@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净质量，包括与产品一同销售的可食用填充介质，不包括一级、二级和三级包装 |
 | How well | 符合所声明的产品身份、路线、呈现形式、填充介质、法定适用质量和安全规范；按所引用 Codex 酸性保藏产品定义建模时，平衡 pH 不高于 4.6 |
 | How long or cycle | 稳定化后工厂门口的一个生产批次；不声明使用期服务时长 |
-| reference_flow_link | `filling_sealing_stabilization` 输出的 1 kg 最终保藏产品 |
+| reference_flow_link | `final_preserved_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 产品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 黄瓜 `54b947e7-ab56-45c8-8210-9c91b85eb845` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 生物产品身份；黄瓜或非黄瓜状态；直接酸化或腌制/发酵路线；新鲜或已腌制起始状态；整颗或切分呈现形式；醋或乙酸介质；配方以及相关盐分或可溶性固形物规范；平衡 pH 测试基准；净质量；适用时的沥干质量；包装材料和规格；稳定化方式；生产地域；参考期 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。所选天工 UUID 不能解决更宽泛类别的产品身份：它只能用于黄瓜数据集。非黄瓜数据集在选择并记录语义适当的产品流前，其参考流定义不完整。
+
+产品及交付条件　`filling_sealing_stabilization` 输出的 1 kg 最终保藏产品
+
+计量口径　1 kg 产品净质量
 
 ## 4. 计量与单位规则
 
@@ -102,13 +106,15 @@ sync_with: pcr.en-US.md
 
 记录实际跨越设施入口的生物原料，包括物种、新鲜或已腌制状态、供应商、批次和前处理。不得为非黄瓜原料分配 Cucumbers UUID。
 
+原始记录基准　每 kg 转移的预处理原料。
+
 - 选定流：设施特定的蔬菜、豆类或马铃薯原料
 - 流属性/单位：Mass / kg
 - 数量规则：投入接收和预处理的合格净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的预处理原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation_records`
 - 来源：`unsd-cpc-3-0-21340`; `codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -125,13 +131,15 @@ sync_with: pcr.en-US.md
 
 记录进入清洗、漂洗、浸泡或预处理的计量或按批次推导用水，避免重复计算内部循环水。
 
+原始记录基准　每 kg 转移的预处理原料。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：进入预处理边界的净补充水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移的预处理原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation_records`
 - 来源：`eu-pef-2021-2279`; `codex-cxs-260-2007`
@@ -148,13 +156,15 @@ sync_with: pcr.en-US.md
 
 记录分选、清洗、修整、切分、泵送和内部搬运所用的计量电力及其他能源服务。
 
+原始记录基准　每 kg 转移的预处理原料。
+
 - 选定流：设施特定电力和能源载体
 - 流属性/单位：Energy / 各能源载体的 kWh 或 MJ
 - 数量规则：计量过程能源或有文件依据的分表总量份额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移的预处理原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation_records`
 - 来源：`eu-pef-2021-2279`
@@ -179,13 +189,15 @@ sync_with: pcr.en-US.md
 
 记录转移至所选保藏路线的经检验、清洗、修整和切分原料净质量。
 
+原始记录基准　过程转移质量。
+
 - 选定流：预处理蔬菜、豆类或马铃薯原料
 - 流属性/单位：Mass / kg
 - 数量规则：保藏过程接收的净转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程转移质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation_records`
 - 来源：`codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -204,13 +216,15 @@ sync_with: pcr.en-US.md
 
 分别称量并记录离开过程的不合格产品、果皮、茎、破损单元和修整物，声明去向和含水状态。
 
+原始记录基准　每 kg 转移的预处理原料。
+
 - 选定流：产品特定的有机预处理废物
 - 流属性/单位：Mass / kg
 - 数量规则：离开预处理的废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的预处理原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation_records`
 - 来源：`eu-pef-2021-2279`
@@ -227,13 +241,15 @@ sync_with: pcr.en-US.md
 
 记录清洗、漂洗、浸泡及清洁排放的废水，扣除内部回用水，并声明去向和处理路线。
 
+原始记录基准　每 kg 转移的预处理原料。
+
 - 选定流：预处理废水
 - 流属性/单位：Mass / kg
 - 数量规则：计量排放量或有文件依据的水平衡结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移的预处理原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation_records`
 - 来源：`eu-pef-2021-2279`
@@ -258,13 +274,15 @@ sync_with: pcr.en-US.md
 
 仅使用分配至直接酸化路线的预处理原料，并保留其产品和批次身份。
 
+原始记录基准　每 kg 转移的酸化批次。
+
 - 选定流：预处理蔬菜、豆类或马铃薯原料
 - 流属性/单位：Mass / kg
 - 数量规则：投入直接酸化批次的预处理净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的酸化批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_acidulation_records`
 - 来源：`codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -281,13 +299,15 @@ sync_with: pcr.en-US.md
 
 记录实际醋或食品级乙酸溶液、浓度、供应商和添加质量；不得仅由最终 pH 反推酸质量。
 
+原始记录基准　每 kg 转移的酸化批次。
+
 - 选定流：产品特定的醋或食品级乙酸溶液
 - 流属性/单位：Mass / kg
 - 数量规则：批次配方记录中的净投料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的酸化批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_acidulation_records`
 - 来源：`codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -304,13 +324,15 @@ sync_with: pcr.en-US.md
 
 尽管本紧凑 PCR 卡片合并了采集规则，前景数据集仍须逐项记录各配方投入，并保留配料身份、浓度和质量。
 
+原始记录基准　每 kg 转移的酸化批次。
+
 - 选定流：产品特定的配方水、盐、甜味料、香草、香辛料及允许的配料
 - 流属性/单位：各配料 Mass / kg
 - 数量规则：批准批次配方及领料记录中的各配料净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的酸化批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_acidulation_records`
 - 来源：`codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -327,13 +349,15 @@ sync_with: pcr.en-US.md
 
 记录混合、泵送、加热、冷却、保温及其他路线特定能源，不包括后续灌装和稳定化阶段。
 
+原始记录基准　每 kg 转移的酸化批次。
+
 - 选定流：设施特定电力和能源载体
 - 流属性/单位：Energy / 各能源载体的 kWh 或 MJ
 - 数量规则：计量路线能源或有文件依据的分表能源份额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移的酸化批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_acidulation_records`
 - 来源：`eu-pef-2021-2279`
@@ -358,13 +382,15 @@ sync_with: pcr.en-US.md
 
 记录转移至灌装的产品和介质总质量，并保留配方、时间、温度和平衡 pH 的关联。
 
+原始记录基准　过程转移质量。
+
 - 选定流：直接酸化的蔬菜、豆类或马铃薯批次
 - 流属性/单位：Mass / kg
 - 数量规则：转移至灌装的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程转移质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_acidulation_records`
 - 来源：`codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -383,13 +409,15 @@ sync_with: pcr.en-US.md
 
 前景数据集中应分别记录不合格混合物及排放的酸液或盐水，并声明处理或回收去向。
 
+原始记录基准　每 kg 转移的酸化批次。
+
 - 选定流：产品特定不合格混合物和过程排出液
 - 流属性/单位：各废物流 Mass / kg
 - 数量规则：按去向计量或经质量平衡核实的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移的酸化批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_acidulation_records`
 - 来源：`eu-pef-2021-2279`
@@ -414,13 +442,15 @@ sync_with: pcr.en-US.md
 
 仅使用分配至腌制或发酵路线的原料。若腌制发生在供应商处，则在 `receiving_preparation` 接收已腌制投入并关联其上游过程，不在此重复。
 
+原始记录基准　每 kg 转移的腌制调酸批次。
+
 - 选定流：预处理蔬菜、豆类或马铃薯原料
 - 流属性/单位：Mass / kg
 - 数量规则：投入前景腌制或发酵批次的预处理净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的腌制调酸批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cured_route_records`
 - 来源：`codex-cxs-115-1981`
@@ -437,13 +467,15 @@ sync_with: pcr.en-US.md
 
 分别记录补充水、盐、回用盐水及其他腌制介质投入，并记录浓度和回用周期。
 
+原始记录基准　每 kg 转移的腌制调酸批次。
+
 - 选定流：产品特定的腌制盐水、盐和水
 - 流属性/单位：各投入 Mass / kg
 - 数量规则：批次和罐体记录中的各项净投料，内部循环不得重复计入投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移的腌制调酸批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cured_route_records`
 - 来源：`codex-cxs-115-1981`
@@ -460,13 +492,15 @@ sync_with: pcr.en-US.md
 
 记录腌制期间或之后添加的醋或食品级乙酸溶液及每种配料，包括浓度和实际质量。
 
+原始记录基准　每 kg 转移的腌制调酸批次。
+
 - 选定流：产品特定的醋或乙酸介质及配方配料
 - 流属性/单位：各投入 Mass / kg
 - 数量规则：批准配方和领料记录中的各项净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的腌制调酸批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cured_route_records`
 - 来源：`codex-cxs-115-1981`; `codex-cxs-260-2007`
@@ -483,13 +517,15 @@ sync_with: pcr.en-US.md
 
 记录前景腌制或发酵罐及调酸所分摊的泵送、搅拌、温控、制冷、加热和保温能源。
 
+原始记录基准　每 kg 转移的腌制调酸批次。
+
 - 选定流：设施特定电力和能源载体
 - 流属性/单位：Energy / 各能源载体的 kWh 或 MJ
 - 数量规则：计量路线能源或依据设备使用与占罐时间记录的份额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移的腌制调酸批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cured_route_records`
 - 来源：`eu-pef-2021-2279`
@@ -514,13 +550,15 @@ sync_with: pcr.en-US.md
 
 记录转移至灌装的产品和介质总质量，并保留罐体、发酵或腌制时长、配方和平衡 pH 记录的关联。
 
+原始记录基准　过程转移质量。
+
 - 选定流：腌制调酸的蔬菜、豆类或马铃薯批次
 - 流属性/单位：Mass / kg
 - 数量规则：转移至灌装的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程转移质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cured_route_records`
 - 来源：`codex-cxs-115-1981`; `codex-cxs-260-2007`
@@ -539,13 +577,15 @@ sync_with: pcr.en-US.md
 
 前景数据集中应分别记录废盐水、清洗或脱盐废水、罐体残留和不合格产品，并声明回收或处理去向。
 
+原始记录基准　每 kg 转移的腌制调酸批次。
+
 - 选定流：产品特定废盐水、废水、残留和不合格产品
 - 流属性/单位：各废物流 Mass / kg
 - 数量规则：按去向计量或经质量平衡核实的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移的腌制调酸批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cured_route_records`
 - 来源：`eu-pef-2021-2279`
@@ -575,7 +615,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入灌装的产品及介质净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 最终产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_stabilization_records`
@@ -598,7 +638,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放包装扣除经核实退回量后，除以合格产品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 最终产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_stabilization_records`
@@ -621,7 +661,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量产线能源或有文件依据的分表设备能源份额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 最终产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_stabilization_records`
@@ -644,7 +684,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或水平衡推导的补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 最终产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_stabilization_records`
@@ -670,12 +710,14 @@ sync_with: pcr.en-US.md
 
 这是定量参考。可食用净质量包括随产品销售的填充介质，不包括包装。
 
+产出计量　批次归一化后恰好 1 kg 参考产品。
+
 - 选定流：黄瓜 `54b947e7-ab56-45c8-8210-9c91b85eb845`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：批次归一化后恰好 1 kg 参考产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-pef-2021-2279`
@@ -700,7 +742,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开产线的包装废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 最终产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_stabilization_records`
@@ -723,7 +765,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开产线的产品废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 最终产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_stabilization_records`
@@ -746,7 +788,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放量或有文件依据的水平衡结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 最终产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_stabilization_records`
@@ -776,10 +818,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_preparation_records` | `receiving_preparation` | 全部接收原料、预处理水和能源、预处理输出、不合格物及废水 | 批次、秤量、仪表、领料、转移和废物记录 | 产品身份；供应商和批次；新鲜或已腌制状态；毛重、皮重和净重；水表；能源表和载体；预处理转移质量；不合格物质量；废水体积或质量；去向；时间戳 | 将校准秤单、批次表、公用工程仪表和废物联单对齐至同一批次或声明的分配期并核对 | kg；m3 采用实测密度换算；kWh；MJ | 原料和输出逐批；仪表区间与生产对齐 | 覆盖正常产品和运行变化的声明代表性生产期 | 数据集所含全部设施和产线 | 按产品和路线汇总批次记录，扣除有文件依据的退回和内部回用，再通过 `calc_reference_normalization` 归一化 | 秤和仪表校准；签字批次记录；供应商规范；核对和异常日志 |
-| `cp_direct_acidulation_records` | `direct_acidulation` | 预处理原料、酸介质、每项配料、能源、转移输出、pH 和废物 | 批次配方、领料、仪表、转移、实验室和废物记录 | 路线 id；产品批次；配料 id 和浓度；各项投料质量；各载体能源；转移质量；平衡 pH、取样相和时间；废物流和去向 | 将批准配方和实际领料与校准质量、分项能源表、转移记录及批次测试结果关联 | kg；kWh；MJ；pH units | 每批；连续或区间公用工程数据按设备运行记录分配 | 声明的直接路线代表期 | 范围内全部直接酸化产线 | 保留配料分项行，核对投入和输出质量，仅归一化直接路线输出 | 批准配方；校准；实验室方法和校准；批次放行；质量平衡复核 |
-| `cp_cured_route_records` | `curing_fermentation_acid_adjustment` | 预处理原料、盐水和盐、酸和配料、能源、罐体输出、时长、pH、废盐水、废水及产品废物 | 批次、罐体、配方、领料、仪表、实验室、转移和废物记录 | 路线 id；产品批次；罐体 id；投料和出料质量；盐水浓度和回用；配料浓度和质量；起止时间；温度；各载体能源；平衡 pH；各废物流和去向 | 核对罐体日志、批准配方、实际领料、校准质量、仪表、实验室结果和废物记录 | kg；h；degrees C；kWh；MJ；pH units | 每批或每罐；区间公用工程数据与占罐时间对齐 | 声明的腌制或发酵路线代表期 | 范围内全部腌制或发酵罐及调酸产线 | 内部盐水循环不得重复计入投入，废物流分开，核对质量并归一化路线输出 | 罐体和批次记录；校准；实验室方法和校准；放行记录；质量平衡和回用日志 |
-| `cp_filling_stabilization_records` | `filling_sealing_stabilization` | 保藏批次、包装、水、能源、成品、包装废料、产品损失、废水、pH 和稳定化条件 | 批次、包装清单、领料、仪表、过程控制、放行、废物和实验室记录 | 来源路线和批次；产品与介质质量；包装组件和发放质量；合格单元数；净质量；适用时的沥干质量；时间温度或其他稳定化参数；水和能源；平衡 pH；各废物质量和去向 | 将路线转移与包装领料、校准检重秤或台秤、过程控制、公用工程表、废物记录及放行测试关联 | kg；count；kWh；MJ；degrees C 和 time；pH units | 每批；公用工程和过程控制区间与灌装批次对齐 | 覆盖包装和稳定化变体的声明代表期 | 范围内全部灌装和稳定化产线 | 计算合格产品净质量，分离包装质量，核对产品和包装损失并归一化至 1 kg | 包装规范；秤和仪表校准；过程控制记录；放行记录；实验室证据；核对日志 |
+| `cp_receiving_preparation_records` | `receiving_preparation` | 全部接收原料、预处理水和能源、预处理输出、不合格物及废水 | 批次、秤量、仪表、领料、转移和废物记录 | 产品身份；供应商和批次；新鲜或已腌制状态；毛重、皮重和净重；水表；能源表和载体；预处理转移质量；不合格物质量；废水体积或质量；去向；时间戳 | 将校准秤单、批次表、公用工程仪表和废物联单对齐至同一批次或声明的分配期并核对。按产品和路线汇总批次记录，扣除有文件依据的退回和内部回用，再通过 `calc_reference_normalization` 归一化 | kg；m3 采用实测密度换算；kWh；MJ | 原料和输出逐批；仪表区间与生产对齐 | 覆盖正常产品和运行变化的声明代表性生产期 | 数据集所含全部设施和产线 | 每 1 kg 参考流 | 秤和仪表校准；签字批次记录；供应商规范；核对和异常日志 |
+| `cp_direct_acidulation_records` | `direct_acidulation` | 预处理原料、酸介质、每项配料、能源、转移输出、pH 和废物 | 批次配方、领料、仪表、转移、实验室和废物记录 | 路线 id；产品批次；配料 id 和浓度；各项投料质量；各载体能源；转移质量；平衡 pH、取样相和时间；废物流和去向 | 将批准配方和实际领料与校准质量、分项能源表、转移记录及批次测试结果关联。保留配料分项行，核对投入和输出质量，仅归一化直接路线输出 | kg；kWh；MJ；pH units | 每批；连续或区间公用工程数据按设备运行记录分配 | 声明的直接路线代表期 | 范围内全部直接酸化产线 | 每 1 kg 参考流 | 批准配方；校准；实验室方法和校准；批次放行；质量平衡复核 |
+| `cp_cured_route_records` | `curing_fermentation_acid_adjustment` | 预处理原料、盐水和盐、酸和配料、能源、罐体输出、时长、pH、废盐水、废水及产品废物 | 批次、罐体、配方、领料、仪表、实验室、转移和废物记录 | 路线 id；产品批次；罐体 id；投料和出料质量；盐水浓度和回用；配料浓度和质量；起止时间；温度；各载体能源；平衡 pH；各废物流和去向 | 核对罐体日志、批准配方、实际领料、校准质量、仪表、实验室结果和废物记录。内部盐水循环不得重复计入投入，废物流分开，核对质量并归一化路线输出 | kg；h；degrees C；kWh；MJ；pH units | 每批或每罐；区间公用工程数据与占罐时间对齐 | 声明的腌制或发酵路线代表期 | 范围内全部腌制或发酵罐及调酸产线 | 每 1 kg 参考流 | 罐体和批次记录；校准；实验室方法和校准；放行记录；质量平衡和回用日志 |
+| `cp_filling_stabilization_records` | `filling_sealing_stabilization` | 保藏批次、包装、水、能源、成品、包装废料、产品损失、废水、pH 和稳定化条件 | 批次、包装清单、领料、仪表、过程控制、放行、废物和实验室记录 | 来源路线和批次；产品与介质质量；包装组件和发放质量；合格单元数；净质量；适用时的沥干质量；时间温度或其他稳定化参数；水和能源；平衡 pH；各废物质量和去向 | 将路线转移与包装领料、校准检重秤或台秤、过程控制、公用工程表、废物记录及放行测试关联。计算合格产品净质量，分离包装质量，核对产品和包装损失并归一化至 1 kg | kg；count；kWh；MJ；degrees C 和 time；pH units | 每批；公用工程和过程控制区间与灌装批次对齐 | 覆盖包装和稳定化变体的声明代表期 | 范围内全部灌装和稳定化产线 | 每 1 kg 参考流 | 包装规范；秤和仪表校准；过程控制记录；放行记录；实验室证据；核对日志 |
 
 ### 计算规则
 
@@ -789,6 +831,7 @@ sync_with: pcr.en-US.md
 | `calc_route_exclusivity` | 保藏路线清单 | 每一批次恰好分配一个 route id。仅按 sum(route-normalized amount × route conforming product mass) / total conforming product mass 汇总路线结果。 | 批次路线 id；路线特定流总量；路线特定合格产品质量 | 报告期路线质量加权清单 | `codex-cxs-115-1981`; `codex-cxs-260-2007`; `eu-pef-2021-2279` |
 | `calc_mass_reconciliation` | 每个过程和生产批次 | mass_balance_gap = 实测总质量投入 − 实测产品、废物、回收材料、留存库存变化和实测排放总量。调查并披露重要差额；不得仅为强制闭合而创建基本流排放。 | 投入质量；产品和废物质量；库存变化；排放质量 | 过程质量平衡差额和核对状态 | `eu-pef-2021-2279` |
 | `calc_shared_utility` | 共享计量公用工程 | 尝试拆分后才能分配。采用实测设备消耗或运行时间与额定负荷等因果驱动因子；记录驱动因子并将分配份额与仪表总量核对。 | 仪表总量；设备实测或因果驱动因子；生产记录 | 按过程和路线归属的公用工程量 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

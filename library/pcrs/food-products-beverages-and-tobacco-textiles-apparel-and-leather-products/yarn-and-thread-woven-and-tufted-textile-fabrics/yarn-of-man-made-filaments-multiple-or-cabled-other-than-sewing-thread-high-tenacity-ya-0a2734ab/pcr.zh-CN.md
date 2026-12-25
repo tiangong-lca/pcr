@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 纱线净质量 |
 | How well | 符合 CPC 26421，并声明长丝材料、组分根数、合股或成缆结构、捻向和捻度、线密度及卷装形式 |
 | How long or cycle | 工厂门一个已完成生产批次；不赋予使用阶段服务期限 |
-| reference_flow_link | `doubling_twisting_winding` 的合格输出流净质量 |
+| reference_flow_link | `output_multiple_cabled_yarn` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 纱线净质量 |
+| 参考数量 | 1000 |
 | 参考产品流 | 非供零售的人造长丝纱线，多股纱线或编织纱线（缝纫线，聚酰胺、聚酯或粘胶人造丝的高强力纱线除外） `d3526e15-e0a8-4d96-8688-2738fd9d20ba` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 长丝聚合物或材料；组分根数；合股或成缆结构；S 或 Z 捻向；捻度；线密度；非高强力确认；非零售市场状态；净质量基准；生产地理范围和报告期 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。限定信息缺失时，参考流不完整。
+
+产品及交付条件　`doubling_twisting_winding` 的合格输出流净质量
+
+计量口径　1,000 kg 纱线净质量
 
 ## 4. 计量与单位规则
 
@@ -91,12 +95,14 @@ sync_with: pcr.en-US.md
 
 当采购涤纶长丝作为组分纱进入报告批次时记录。
 
+原始记录基准　每 1,000 kg 合格纱线净输出。
+
 - 选定流：涤纶长丝 `30173859-61d4-4518-ba9e-6846b8491c1b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入批次的前景净质量，与产品输出和涤纶纱废物核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -105,12 +111,14 @@ sync_with: pcr.en-US.md
 
 当普通强度锦纶 6 长丝进入报告批次时记录；高强力聚酰胺纱不属于本 PCR。
 
+原始记录基准　每 1,000 kg 合格纱线净输出。
+
 - 选定流：Nylon 6 filament yarn, non-high-tenacity
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入批次的前景净质量，与产品输出和锦纶 6 纱废物核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -119,12 +127,14 @@ sync_with: pcr.en-US.md
 
 当采购人工长丝纱作为组分纱进入报告批次时记录。
 
+原始记录基准　每 1,000 kg 合格纱线净输出。
+
 - 选定流：人造长丝纱（不包括缝纫线及多股线或缆线），不供零售 `af18d089-ed9e-4dd9-b3e3-5f5decb6c61b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入批次的前景净质量，与产品输出和人工长丝纱废物核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -133,12 +143,14 @@ sync_with: pcr.en-US.md
 
 记录供应给加捻和卷绕设备以及过程边界内直接辅助设备的计量电力。
 
+原始记录基准　每 1,000 kg 合格纱线净输出。
+
 - 选定流：交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：报告批次的前景分表用电量，或经设施总表核对的用电量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
@@ -155,12 +167,14 @@ sync_with: pcr.en-US.md
 
 仅记录满足本 PCR 产品身份和全部排除条件的输出。
 
+产出计量　合格纱线输出的前景净质量；以该测量值作为归一化分母。原始记录基准　1,000 kg 合格纱线净输出。
+
 - 选定流：非供零售的人造长丝纱线，多股纱线或编织纱线（缝纫线，聚酰胺、聚酯或粘胶人造丝的高强力纱线除外） `d3526e15-e0a8-4d96-8688-2738fd9d20ba`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：合格纱线输出的前景净质量；以该测量值作为归一化分母。
+- 数量规则：1000 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -171,12 +185,14 @@ sync_with: pcr.en-US.md
 
 记录作为断头、开机损失、不合格纱或卷绕废料移除的涤纶长丝纱。
 
+原始记录基准　每 1,000 kg 合格纱线净输出。
+
 - 选定流：Waste polyester filament yarn
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开过程或转入场内回收的前景分类废物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -185,12 +201,14 @@ sync_with: pcr.en-US.md
 
 记录作为断头、开机损失、不合格纱或卷绕废料移除的普通强度锦纶 6 长丝纱。
 
+原始记录基准　每 1,000 kg 合格纱线净输出。
+
 - 选定流：Waste Nylon 6 filament yarn
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开过程或转入场内回收的前景分类废物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -199,12 +217,14 @@ sync_with: pcr.en-US.md
 
 记录作为断头、开机损失、不合格纱或卷绕废料移除的人工长丝纱。
 
+原始记录基准　每 1,000 kg 合格纱线净输出。
+
 - 选定流：Waste artificial filament yarn
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开过程或转入场内回收的前景分类废物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格纱线净输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -221,12 +241,14 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_mass_balance` | `doubling_twisting_winding` | 长丝纱输入、合格纱线输出和按聚合物区分的纱线废物 | 地磅、秤、批次台账和质量放行记录 | timestamp; lot_id; material_identity; polymer; high_tenacity_flag; input_mass; accepted_output_mass; waste_mass; carrier_tare; disposition | 使用经校准设备称量每项输入、合格输出和分类废物流；扣除有记录的载具皮重，并将每条记录链接至批次。 | kg | 每批次及每次废物交接 | 整个报告期 | 全部纳入的生产线和班次 | 按 row_id 和批次汇总净质量，再用 `calc_normalize_reference_mass` 归一化 | 校准记录；皮重记录；批次谱系；质量放行状态；废物转移记录 |
-| `cp_electricity_meter` | `doubling_twisting_winding` | `input_medium_voltage_electricity` | 电力分表或经核对的设施总表 | meter_id; timestamp_start; timestamp_end; opening_reading; closing_reading; original_unit; machine_runtime; measured_load; lot_id | 每批次读取专用分表；共用时核对设施读数，并仅凭有记录的运行时间和实测负荷分配。 | 原始电表单位和 MJ | 每批次或电表区间 | 整个报告期 | 全部纳入的加捻、卷绕和直接辅助设备 | 末读数减初读数，剔除有记录的边界外用电，分配共用量，换算为 MJ 并归一化 | 电表身份；电表校准或核验；核对记录；分配记录 |
+| `cp_yarn_mass_balance` | `doubling_twisting_winding` | 长丝纱输入、合格纱线输出和按聚合物区分的纱线废物 | 地磅、秤、批次台账和质量放行记录 | timestamp; lot_id; material_identity; polymer; high_tenacity_flag; input_mass; accepted_output_mass; waste_mass; carrier_tare; disposition | 使用经校准设备称量每项输入、合格输出和分类废物流；扣除有记录的载具皮重，并将每条记录链接至批次。按 row_id 和批次汇总净质量，再用 `calc_normalize_reference_mass` 归一化 | kg | 每批次及每次废物交接 | 整个报告期 | 全部纳入的生产线和班次 | 每 1000 kg 参考流 | 校准记录；皮重记录；批次谱系；质量放行状态；废物转移记录 |
+| `cp_electricity_meter` | `doubling_twisting_winding` | `input_medium_voltage_electricity` | 电力分表或经核对的设施总表 | meter_id; timestamp_start; timestamp_end; opening_reading; closing_reading; original_unit; machine_runtime; measured_load; lot_id | 每批次读取专用分表；共用时核对设施读数，并仅凭有记录的运行时间和实测负荷分配。末读数减初读数，剔除有记录的边界外用电，分配共用量，换算为 MJ 并归一化 | 原始电表单位和 MJ | 每批次或电表区间 | 整个报告期 | 全部纳入的加捻、卷绕和直接辅助设备 | 每 1000 kg 参考流 | 电表身份；电表校准或核验；核对记录；分配记录 |
 
 ### 计算规则
 

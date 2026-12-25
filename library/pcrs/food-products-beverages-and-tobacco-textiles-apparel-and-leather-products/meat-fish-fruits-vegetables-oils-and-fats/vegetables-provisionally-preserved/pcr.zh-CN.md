@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口交接时按声明产品质量口径计的 1 kg |
 | How well | 声明蔬菜身份、预处理状态、所选保藏路线、保藏剂身份和配方、产品与介质的质量口径、包装状态及进一步加工要求 |
 | How long or cycle | 一个生产批次经过声明的保藏和储存时长，直至工厂门口交接 |
-| reference_flow_link | 参考量是 `storage_dispatch` 的定量参考输出 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tomato `4dc258f9-c5fc-47d7-821e-12526fe6b5d7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 蔬菜种类与品种；所选 UUID 仅适用于番茄或已核验替代流；蔬菜形态与预处理状态；保藏路线；保藏剂和配方；毛重、净重或沥干质量口径；是否计入伴随介质；储存温度与时长；包装状态；工厂门口位置；不适合直接食用状态；所需进一步加工 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程注释、参考流注释、产品说明或等效字段中声明。仅当声明的产品质量口径包含保藏介质时，参考量才包含该介质；蔬菜质量和伴随介质质量必须分别记录。
+
+产品及交付条件　参考量是 `storage_dispatch` 的定量参考输出
 
 ## 4. 测量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经校准秤计量的验收蔬菜批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 工厂门口交接参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_incoming_vegetable`
@@ -119,13 +121,15 @@ sync_with: pcr.en-US.md
 
 当清洗、漂洗或其他预处理用水跨越前景边界时，记录其进入量。
 
+原始记录基准　每 kg 已预处理蔬菜输出。
+
 - 选定流：供水，待选择设施适用产品流
 - 流属性/单位：Mass / kg
 - 数量规则：过程供水计量值减去单独计量并绕开该过程的水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已预处理蔬菜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_water`
 - 来源：`codex-cxc-1-1969`
@@ -146,13 +150,15 @@ sync_with: pcr.en-US.md
 
 记录被放行至恰好一条声明保藏路线的已预处理蔬菜质量。
 
+原始记录基准　每 kg 已预处理蔬菜输出。
+
 - 选定流：已预处理蔬菜，待选择产品特定天工流
 - 流属性/单位：Mass / kg
 - 数量规则：转移至所选保藏路线的经校准秤计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已预处理蔬菜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prepared_vegetable`
 - 来源：
@@ -171,13 +177,15 @@ sync_with: pcr.en-US.md
 
 按实际去向记录修整物、腐败物和拒收蔬菜组分；若没有产品功能和市场证据，不得将其视为联产品。
 
+原始记录基准　每 kg 已预处理蔬菜输出。
+
 - 选定流：蔬菜预处理废物，待选择去向特定废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按废物去向测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已预处理蔬菜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_rejects`
 - 来源：
@@ -194,13 +202,15 @@ sync_with: pcr.en-US.md
 
 记录离开预处理的废水，包括处理去向和单独测量的夹带固体。
 
+原始记录基准　每 kg 已预处理蔬菜输出。
+
 - 选定流：废水，待选择处理特定废物流
 - 流属性/单位：Mass / kg
 - 数量规则：排放计量值或经验证的水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已预处理蔬菜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_wastewater`
 - 来源：
@@ -225,13 +235,15 @@ sync_with: pcr.en-US.md
 
 仅记录分配到溶液路线的已预处理蔬菜。
 
+原始记录基准　每 kg 溶液保藏中间产品输出。
+
 - 选定流：已预处理蔬菜，待选择产品特定天工流
 - 流属性/单位：Mass / kg
 - 数量规则：与预处理输出核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 溶液保藏中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solution_route_inputs`
 - 来源：
@@ -248,13 +260,15 @@ sync_with: pcr.en-US.md
 
 在底层数据包中分别记录水、盐及每一种保藏剂或配方组分，并记录实际配方和浓度口径。
 
+原始记录基准　每 kg 溶液保藏中间产品输出。
+
 - 选定流：保藏溶液组分，待选择组分特定产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测配制量与补充量减去在同一批次系统内实测回用的回收溶液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 溶液保藏中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solution_route_inputs`
 - 来源：`codex-cxc-1-1969`
@@ -275,13 +289,15 @@ sync_with: pcr.en-US.md
 
 在合并为任何声明的发运产品质量前，按分别测量的质量口径记录处理后蔬菜和伴随介质。
 
+原始记录基准　每 kg 溶液保藏中间产品输出。
+
 - 选定流：暂时保藏蔬菜，待选择产品特定天工流
 - 流属性/单位：Mass / kg
 - 数量规则：实测蔬菜质量加上声明产品质量口径所包含的伴随介质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 溶液保藏中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_solution_product_mass`
 - 来源：
@@ -300,13 +316,15 @@ sync_with: pcr.en-US.md
 
 记录从过程排出的溶液质量和去向；仍留在同一批次系统内回用的溶液不是边界输出。
 
+原始记录基准　每 kg 溶液保藏中间产品输出。
+
 - 选定流：废保藏溶液，待选择处理特定废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放质量或经验证的溶液质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶液保藏中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_spent_solution`
 - 来源：
@@ -331,13 +349,15 @@ sync_with: pcr.en-US.md
 
 仅记录分配到本路线的已预处理蔬菜。
 
+原始记录基准　每 kg 气相/非溶液处理后中间产品输出。
+
 - 选定流：已预处理蔬菜，待选择产品特定天工流
 - 流属性/单位：Mass / kg
 - 数量规则：与预处理输出核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 气相/非溶液处理后中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_route_inputs`
 - 来源：
@@ -354,13 +374,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种实际处理剂和载体；本候选 PCR 不强制指定任何化学品。
 
+原始记录基准　每 kg 气相/非溶液处理后中间产品输出。
+
 - 选定流：保藏剂，待选择保藏剂特定产品流
 - 流属性/单位：Mass / kg
 - 数量规则：批次领料、钢瓶更换或经校准加料记录中的实测投加质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 气相/非溶液处理后中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_route_inputs`
 - 来源：`codex-cxc-1-1969`
@@ -381,13 +403,15 @@ sync_with: pcr.en-US.md
 
 记录处理后蔬菜的实测质量和声明处理条件。
 
+原始记录基准　每 kg 气相/非溶液处理后中间产品输出。
+
 - 选定流：暂时保藏蔬菜，待选择产品特定天工流
 - 流属性/单位：Mass / kg
 - 数量规则：从声明处理过程放行时的经校准秤计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 气相/非溶液处理后中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_product_mass`
 - 来源：
@@ -406,13 +430,15 @@ sync_with: pcr.en-US.md
 
 仅纳入实际跨越边界进入空气、水或土壤的直接排放。识别物质和环境介质；不得将处理剂投加质量等同于排放质量。
 
+原始记录基准　每 kg 气相/非溶液处理后中间产品输出。
+
 - 选定流：待选择物质和环境介质特定基本流
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量，或根据投加量、产品保留量、回收量和捕集量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 气相/非溶液处理后中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_agent_release`
 - 来源：
@@ -440,7 +466,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入储存的路线输出实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 工厂门口交接参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_selected_route_intermediate`
@@ -463,7 +489,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给交付合格产品的采购或领用包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 工厂门口交接参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_packaging`
@@ -486,7 +512,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于储存和交付的实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 工厂门口交接参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_energy`
@@ -509,7 +535,7 @@ sync_with: pcr.en-US.md
 - 数量规则：sum(铭牌 kW × 记录运行 h × 有依据的负载因子) / 合格参考产品 kg
 - 数值来源模式：模型估算（`modelled_estimate`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：声明设备和运行情景下每 kg 工厂门口交接参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：推理估算（`reasoned_estimate`）
 - 来源：
@@ -530,12 +556,14 @@ sync_with: pcr.en-US.md
 
 这是定量参考输出。代表性番茄数据集使用所选天工流；其他蔬菜在发布前必须使用语义适当的流。
 
+产出计量　按声明产品质量口径恰好为 1 kg。
+
 - 选定流：西红柿 `4dc258f9-c5fc-47d7-821e-12526fe6b5d7`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按声明产品质量口径恰好为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：工厂门口交接的 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`eu-pef-2021-2279`
@@ -564,20 +592,20 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_incoming_vegetable | receipt_preparation | 验收的进厂蔬菜批次 | 收货与秤量记录 | 批次 ID；种类；品种；供应商；进厂状态；毛重；皮重；验收质量；时间戳 | 经校准秤并链接收货记录 | kg | 每批 | 声明的代表性生产期间 | 前景场址的所有供应批次 | 按产品和批次汇总验收质量并归一化至参考输出 | 秤校准；批次追溯；拒收记录 |
-| cp_preparation_water | receipt_preparation | 预处理用水 | 水表记录 | 仪表 ID；期初值；期末值；批次 ID；绕开过程的水量 | 经校准仪表或经核验的容器体积日志 | kg | 每批或连续计量区间 | 声明的代表性生产期间 | 范围内所有预处理线 | 扣除单独路由的水并归一化至预处理输出 | 仪表校准或容器核验；批次链接 |
-| cp_prepared_vegetable | receipt_preparation | 已预处理蔬菜 | 转移秤记录 | 批次 ID；蔬菜身份；毛重；皮重；净重；目标路线 | 路线转移处经校准秤 | kg | 每次批次转移 | 声明的代表性生产期间 | 范围内所有预处理线 | 按所选路线汇总净转移质量 | 秤校准；路线核对 |
-| cp_preparation_rejects | receipt_preparation | 去除的蔬菜物料和拒收物 | 废物日志 | 批次 ID；废物类型；质量；去向；时间戳 | 经校准秤或去向过磅单 | kg | 每次废物转移 | 声明的代表性生产期间 | 范围内所有预处理线 | 按去向分别汇总并归一化至预处理输出 | 秤校准；运输或处理接收单 |
-| cp_preparation_wastewater | receipt_preparation | 预处理废水 | 排放和水量平衡记录 | 批次 ID；排放仪表；进水；保留水；夹带固体；去向 | 排放仪表或经验证的输入输出平衡 | kg | 每批或排放区间 | 声明的代表性生产期间 | 范围内所有预处理线 | 实测排放，或进水减实测保留/另行路由量 | 仪表校准；签字质量平衡评审 |
-| cp_solution_route_inputs | solution_preservation | 溶液路线蔬菜和配方投入 | 配方和领用记录 | 批次 ID；蔬菜质量；组分 ID；组分质量；浓度口径；补充量；回收回用量 | 经校准加料、秤量和配方控制记录 | kg | 每个溶液批次 | 声明的代表性生产期间 | 范围内每条溶液保藏线 | 分别汇总每种组分；仅扣除实测的同系统回用量 | 秤/加料器校准；批准配方；批次核对 |
-| cp_solution_product_mass | solution_preservation | 溶液保藏中间产品 | 产品和介质质量记录 | 批次 ID；蔬菜质量；伴随介质质量；产品质量口径；放行时间戳 | 经校准秤分别测量组分，或经验证的组分质量平衡 | kg | 每次批次放行 | 声明的代表性生产期间 | 范围内每条溶液保藏线 | 仅按声明参考质量口径合并组分 | 校准；批次放行；组分核对 |
-| cp_spent_solution | solution_preservation | 废弃或排放的保藏溶液 | 排放和去向记录 | 批次 ID；排放质量；回收质量；处理去向；若测量则记录固体含量 | 经校准罐体/秤记录或经验证的溶液平衡 | kg | 每次排放 | 声明的代表性生产期间 | 范围内每条溶液保藏线 | 按去向汇总排放量并归一化至路线输出 | 校准；平衡闭合；处理接收单 |
-| cp_gas_route_inputs | gas_non_solution_preservation | 气相路线蔬菜和处理剂 | 处理批次记录 | 批次 ID；蔬菜质量；处理剂身份；投加质量；载体质量；剂量设定；钢瓶或库存变化 | 经校准秤、加料系统或经核对的钢瓶/库存记录 | kg | 每个处理批次 | 声明的代表性生产期间 | 范围内每条气相/非溶液处理线 | 分别汇总每种处理剂并归一化至处理后输出 | 秤/加料器校准；库存核对；批准处理规范 |
-| cp_gas_product_mass | gas_non_solution_preservation | 气相/非溶液处理后中间产品 | 放行秤记录 | 批次 ID；产品身份；毛重；皮重；净重；处理条件 | 处理放行处经校准秤 | kg | 每次批次放行 | 声明的代表性生产期间 | 范围内每条气相/非溶液处理线 | 汇总合格放行质量 | 校准；批次放行记录 |
-| cp_treatment_agent_release | gas_non_solution_preservation | 未捕集处理剂直接排放 | 排放测量或处理剂平衡 | 批次 ID；物质；环境介质；投加量；保留量；回收量；捕集量；实测排放；方法 | 可用时直接监测，否则使用经验证的处理剂平衡 | kg | 每批或监测区间 | 声明的代表性生产期间 | 范围内每个排放点 | 按物质和环境介质分别报告；不得把投加量作为排放量 | 监测仪表校准或签字平衡及捕集效率证据 |
-| cp_selected_route_intermediate | storage_dispatch | 来自所选路线的中间产品 | 储存接收记录 | 批次 ID；路线 ID；产品身份；蔬菜质量；介质质量；接收总质量；时间戳 | 经校准接收秤和批次链接记录 | kg | 每次储存接收 | 声明的代表性生产期间 | 范围内所有储存接收 | 每批次只接受一个路线 ID 并汇总接收质量 | 秤校准；路线谱系；重复路线检查 |
-| cp_dispatch_packaging | storage_dispatch | 随产品交付的包装 | 包装领用记录 | 批次 ID；材料 ID；包装质量；数量；重复使用状态；产品质量 | 采购/领用记录并用抽样称重核验 | kg | 每种包装配置和每批 | 声明的代表性生产期间 | 交付产品使用的全部包装 | 按材料和重复使用状态汇总并归一化至交付产品 | 发票/领用记录；抽样秤校准 |
-| cp_dispatch_energy | storage_dispatch | 实测储存和交付电力 | 电表记录 | 仪表 ID；期初值；期末值；区间；批次 ID；储存时长；分配动因 | 经校准专用电表或经验证的分表分配 | kWh | 连续或每个交付区间 | 声明期间内有代表性的季节和运行模式 | 范围内全部储存和交付设备 | 扣除范围外负荷；按有依据的因果动因分配；归一化至交付产品 | 仪表校准；负荷图；分配核对 |
+| cp_incoming_vegetable | receipt_preparation | 验收的进厂蔬菜批次 | 收货与秤量记录 | 批次 ID；种类；品种；供应商；进厂状态；毛重；皮重；验收质量；时间戳 | 经校准秤并链接收货记录。按产品和批次汇总验收质量并归一化至参考输出 | kg | 每批 | 声明的代表性生产期间 | 前景场址的所有供应批次 | 每 1 kg 参考流 | 秤校准；批次追溯；拒收记录 |
+| cp_preparation_water | receipt_preparation | 预处理用水 | 水表记录 | 仪表 ID；期初值；期末值；批次 ID；绕开过程的水量 | 经校准仪表或经核验的容器体积日志。扣除单独路由的水并归一化至预处理输出 | kg | 每批或连续计量区间 | 声明的代表性生产期间 | 范围内所有预处理线 | 每 1 kg 参考流 | 仪表校准或容器核验；批次链接 |
+| cp_prepared_vegetable | receipt_preparation | 已预处理蔬菜 | 转移秤记录 | 批次 ID；蔬菜身份；毛重；皮重；净重；目标路线 | 路线转移处经校准秤。按所选路线汇总净转移质量 | kg | 每次批次转移 | 声明的代表性生产期间 | 范围内所有预处理线 | 每 1 kg 参考流 | 秤校准；路线核对 |
+| cp_preparation_rejects | receipt_preparation | 去除的蔬菜物料和拒收物 | 废物日志 | 批次 ID；废物类型；质量；去向；时间戳 | 经校准秤或去向过磅单。按去向分别汇总并归一化至预处理输出 | kg | 每次废物转移 | 声明的代表性生产期间 | 范围内所有预处理线 | 每 1 kg 参考流 | 秤校准；运输或处理接收单 |
+| cp_preparation_wastewater | receipt_preparation | 预处理废水 | 排放和水量平衡记录 | 批次 ID；排放仪表；进水；保留水；夹带固体；去向 | 排放仪表或经验证的输入输出平衡。实测排放，或进水减实测保留/另行路由量 | kg | 每批或排放区间 | 声明的代表性生产期间 | 范围内所有预处理线 | 每 1 kg 参考流 | 仪表校准；签字质量平衡评审 |
+| cp_solution_route_inputs | solution_preservation | 溶液路线蔬菜和配方投入 | 配方和领用记录 | 批次 ID；蔬菜质量；组分 ID；组分质量；浓度口径；补充量；回收回用量 | 经校准加料、秤量和配方控制记录。分别汇总每种组分；仅扣除实测的同系统回用量 | kg | 每个溶液批次 | 声明的代表性生产期间 | 范围内每条溶液保藏线 | 每 1 kg 参考流 | 秤/加料器校准；批准配方；批次核对 |
+| cp_solution_product_mass | solution_preservation | 溶液保藏中间产品 | 产品和介质质量记录 | 批次 ID；蔬菜质量；伴随介质质量；产品质量口径；放行时间戳 | 经校准秤分别测量组分，或经验证的组分质量平衡。仅按声明参考质量口径合并组分 | kg | 每次批次放行 | 声明的代表性生产期间 | 范围内每条溶液保藏线 | 每 1 kg 参考流 | 校准；批次放行；组分核对 |
+| cp_spent_solution | solution_preservation | 废弃或排放的保藏溶液 | 排放和去向记录 | 批次 ID；排放质量；回收质量；处理去向；若测量则记录固体含量 | 经校准罐体/秤记录或经验证的溶液平衡。按去向汇总排放量并归一化至路线输出 | kg | 每次排放 | 声明的代表性生产期间 | 范围内每条溶液保藏线 | 每 1 kg 参考流 | 校准；平衡闭合；处理接收单 |
+| cp_gas_route_inputs | gas_non_solution_preservation | 气相路线蔬菜和处理剂 | 处理批次记录 | 批次 ID；蔬菜质量；处理剂身份；投加质量；载体质量；剂量设定；钢瓶或库存变化 | 经校准秤、加料系统或经核对的钢瓶/库存记录。分别汇总每种处理剂并归一化至处理后输出 | kg | 每个处理批次 | 声明的代表性生产期间 | 范围内每条气相/非溶液处理线 | 每 1 kg 参考流 | 秤/加料器校准；库存核对；批准处理规范 |
+| cp_gas_product_mass | gas_non_solution_preservation | 气相/非溶液处理后中间产品 | 放行秤记录 | 批次 ID；产品身份；毛重；皮重；净重；处理条件 | 处理放行处经校准秤。汇总合格放行质量 | kg | 每次批次放行 | 声明的代表性生产期间 | 范围内每条气相/非溶液处理线 | 每 1 kg 参考流 | 校准；批次放行记录 |
+| cp_treatment_agent_release | gas_non_solution_preservation | 未捕集处理剂直接排放 | 排放测量或处理剂平衡 | 批次 ID；物质；环境介质；投加量；保留量；回收量；捕集量；实测排放；方法 | 可用时直接监测，否则使用经验证的处理剂平衡。按物质和环境介质分别报告；不得把投加量作为排放量 | kg | 每批或监测区间 | 声明的代表性生产期间 | 范围内每个排放点 | 每 1 kg 参考流 | 监测仪表校准或签字平衡及捕集效率证据 |
+| cp_selected_route_intermediate | storage_dispatch | 来自所选路线的中间产品 | 储存接收记录 | 批次 ID；路线 ID；产品身份；蔬菜质量；介质质量；接收总质量；时间戳 | 经校准接收秤和批次链接记录。每批次只接受一个路线 ID 并汇总接收质量 | kg | 每次储存接收 | 声明的代表性生产期间 | 范围内所有储存接收 | 每 1 kg 参考流 | 秤校准；路线谱系；重复路线检查 |
+| cp_dispatch_packaging | storage_dispatch | 随产品交付的包装 | 包装领用记录 | 批次 ID；材料 ID；包装质量；数量；重复使用状态；产品质量 | 采购/领用记录并用抽样称重核验。按材料和重复使用状态汇总并归一化至交付产品 | kg | 每种包装配置和每批 | 声明的代表性生产期间 | 交付产品使用的全部包装 | 每 1 kg 参考流 | 发票/领用记录；抽样秤校准 |
+| cp_dispatch_energy | storage_dispatch | 实测储存和交付电力 | 电表记录 | 仪表 ID；期初值；期末值；区间；批次 ID；储存时长；分配动因 | 经校准专用电表或经验证的分表分配。扣除范围外负荷；按有依据的因果动因分配；归一化至交付产品 | kWh | 连续或每个交付区间 | 声明期间内有代表性的季节和运行模式 | 范围内全部储存和交付设备 | 每 1 kg 参考流 | 仪表校准；负荷图；分配核对 |
 | cp_final_product_mass | storage_dispatch | 工厂门口暂时保藏蔬菜 | 交付秤和放行记录 | 批次 ID；蔬菜身份；路线；产品质量口径；蔬菜质量；介质质量；毛重；皮重；合格净重；门口；时间戳 | 经校准交付秤并链接放行证明 | kg | 每个交付批次 | 声明的代表性生产期间 | 所有合格工厂门口输出 | 按一种声明口径汇总合格质量；所有清单量归一化至 1 kg | 校准；放行证明；路线和配方追溯 |
 
 ### 计算规则
@@ -589,6 +617,7 @@ sync_with: pcr.en-US.md
 | `calc_route_mass_balance` | 每个前景过程 | 核对实测输入 = 产品输出 + 废物输出 + 直接排放 + 实测库存变化；报告残差和设施接受理由 | 过程特定质量协议 | 批次质量平衡残差和归一化流 |  |
 | `calc_agent_release` | 处理剂直接排放 | 排放 = 投加处理剂 - 产品保留处理剂 - 回收处理剂 - 捕集处理剂 - 期末库存调整，按物质和环境介质分别计算 | cp_gas_route_inputs；cp_treatment_agent_release | kg 直接基本流 |  |
 | `calc_unmetered_energy_screening` | 临时候选能源估算 | 估算值 = sum(铭牌功率 × 记录运行时间 × 有依据的负载因子) / 合格产品质量；仅适用于声明设备和运行情景，不得与同区间实测能源同时使用 | 设备铭牌；运行日志；负载因子理由；cp_final_product_mass | 临时 kWh/kg 推理估算 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

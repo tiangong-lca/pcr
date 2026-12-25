@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 合格出厂织物的净重，不包括运输包装。 |
 | How well | 符合声明的纤维成分、背衬结构、绒头形式、单位面积质量、可用宽度、整理规格和质量等级。 |
 | How long or cycle | 由前景记录代表的一个生产批次或报告周期。 |
-| reference_flow_link |该功能单元由下面的单个经过验证的参考产品流程实现。 |
+| reference_flow_link | `final_tufted_fabric_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tufted textile fabrics, other than carpets `e9861e6a-cfb3-4e5f-8f40-e3990c2eb7fa` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | Required qualifiers | 按质量计的纤维成分；绒头纱结构；初级底布材料；圈绒/割绒/混合绒；绒高和密度；单位面积质量；可用幅宽；坯布/染色/印花/整理状态；化学整理；背衬或层压系统；质量等级；生产地域；报告期；产品净重的含湿或调湿基准；包装不计入参考质量 |
 
 构建前台数据包时，每个 `Required qualifiers` 项均应在 dataset 元数据、流程注释、参考流程注释、产品描述或等效字段中声明。缺少限定符会使参考流定义不完整。
+
+产品及交付条件　该功能单元由下面的单个经过验证的参考产品流程实现。
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ status: candidate
 - 数量规则： 已测量批量发给簇绒
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -117,7 +119,7 @@ status: candidate
 - 数量规则： 簇绒消耗的测量卷质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -132,7 +134,7 @@ status: candidate
 - 数量规则：适用生产期间计量消耗的电量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -147,7 +149,7 @@ status: candidate
 - 数量规则： 计量或工程计量压缩空气输送
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -170,7 +172,7 @@ status: candidate
 - 数量规则：实测中间卷质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -187,7 +189,7 @@ status: candidate
 - 数量规则： 测量的废物容器质量归因于该产品批次
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -202,7 +204,7 @@ status: candidate
 - 数量规则：实测背衬废料量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -219,7 +221,7 @@ status: candidate
 - 数量规则：减排后排放的测量或合规监测质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_tufting_records`
@@ -240,7 +242,7 @@ status: candidate
 - 数量规则： 实测质量进入机械精加工
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_mechanical_finishing_records`
@@ -255,7 +257,7 @@ status: candidate
 - 数量规则：适用机械精加工操作的计量用电
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 技术特定（`technology_specific`）
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_mechanical_finishing_records`
@@ -278,7 +280,7 @@ status: candidate
 - 数量规则： 测量输出卷质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_mechanical_finishing_records`
@@ -295,7 +297,7 @@ status: candidate
 - 数量规则：实测修剪废料量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_mechanical_finishing_records`
@@ -312,7 +314,7 @@ status: candidate
 - 数量规则：减排后排放的测量或合规监测质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_mechanical_finishing_records`
@@ -333,7 +335,7 @@ status: candidate
 - 数量规则： 湿法加工的实测质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -348,7 +350,7 @@ status: candidate
 - 数量规则：适用湿法工艺批次的计量淡水输入
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -363,7 +365,7 @@ status: candidate
 - 数量规则：适用湿法工艺的计量用电
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -378,7 +380,7 @@ status: candidate
 - 数量规则： 向适用湿法工艺输送的计量蒸汽能
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -393,7 +395,7 @@ status: candidate
 - 数量规则：已称重或开具发票的配方质量发给适用的配方
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -408,7 +410,7 @@ status: candidate
 - 数量规则：已称重或开具发票的配方质量发给适用的配方
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -423,7 +425,7 @@ status: candidate
 - 数量规则：已称重或开具发票的配方质量发给适用的配方
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -446,7 +448,7 @@ status: candidate
 - 数量规则： 测量的干燥或调节后的输出卷质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -463,7 +465,7 @@ status: candidate
 - 数量规则：适用湿法工艺废水计量排放
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -478,7 +480,7 @@ status: candidate
 - 数量规则： 测量污泥质量并记录干固体含量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_wet_processing_records`
@@ -501,7 +503,7 @@ status: candidate
 - 数量规则：进入涂层或层压的测量质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -516,7 +518,7 @@ status: candidate
 - 数量规则： 称重或计量湿配方质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -531,7 +533,7 @@ status: candidate
 - 数量规则： 称重或计量湿配方质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -546,7 +548,7 @@ status: candidate
 - 数量规则：测量消耗的辅助支撑辊质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -561,7 +563,7 @@ status: candidate
 - 数量规则：适用后备业务的计量用电
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -576,7 +578,7 @@ status: candidate
 - 数量规则：适用后备作业消耗的计量低热值燃料能源
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -599,7 +601,7 @@ status: candidate
 - 数量规则： 测量的条件输出卷质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -616,7 +618,7 @@ status: candidate
 - 数量规则：实测涂料废料质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -631,7 +633,7 @@ status: candidate
 - 数量规则： 测量的次背衬质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_backing_records`
@@ -654,7 +656,7 @@ status: candidate
 - 数量规则：实测质量进入终检
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -669,7 +671,7 @@ status: candidate
 - 数量规则：使用测量的或供应商指定的核心质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -684,7 +686,7 @@ LDPE 薄膜仅在用于保护货物的地方进行记录。声明厚度和回收
 - 数量规则： 已测量的薄膜质量发放到产品批次
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -699,7 +701,7 @@ LDPE 薄膜仅在用于保护货物的地方进行记录。声明厚度和回收
 - 数量规则：适用生产期间计量或记录的设备用电
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -717,12 +719,14 @@ LDPE 薄膜仅在用于保护货物的地方进行记录。声明厚度和回收
 
 这是单一声明的工厂参考产品。其织物净质量不包括卷芯、薄膜、托盘和其他运输包装。
 
+产出计量　实测合格产品净质量等于申报的1公斤参考量。
+
 - 选定流：簇绒纺织织物，毡毯除外 `e9861e6a-cfb3-4e5f-8f40-e3990c2eb7fa`
 - 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测合格产品净质量等于申报的1公斤参考量
+- 数量规则：1 kg
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：1公斤参考品
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -739,7 +743,7 @@ LDPE 薄膜仅在用于保护货物的地方进行记录。声明厚度和回收
 - 数量规则： 测量的最终纺织废料质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 产品特定(`product_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -754,7 +758,7 @@ LDPE 薄膜仅在用于保护货物的地方进行记录。声明厚度和回收
 - 数量规则： 测量废弃纸板质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -769,7 +773,7 @@ LDPE 薄膜仅在用于保护货物的地方进行记录。声明厚度和回收
 - 数量规则： 测量废弃LDPE薄膜质量
 - 数值来源模式： 前景记录（`foreground_record`）
 - 适用范围： 场地特定 (`site_specific`)
-- 归一化基准：每1公斤最终合格织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录（`collected_record`）
 - 采集协议： `cp_packaging_records`
@@ -788,15 +792,17 @@ LDPE 薄膜仅在用于保护货物的地方进行记录。声明厚度和回收
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method |单位|频率| temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_tufting_records` | tuft_insertion |每种原子材料、公用事业、中间体、废物和相关的废气排放交换|批签发/退货记录；米；生产日志；废票；排放记录|批次编号；流身份；数量;单元;时间戳；机器;产品产量；目的地;测量依据|校准秤和仪表、ERP 发放/退货记录以及合规性监控 |本地录制单位|每批次或连续米的批次分配 |涵盖正常运营的代表性报告​​期|生产申报产品的所有簇绒设备|将每个原子交换相加并除以最终产品的净质量；从站点边界总数中排除内部传输 |校准证书；米提取物； ERP 记录；废票；路线日志|
-| `cp_mechanical_finishing_records` | mechanical_finishing |各原子中间体、电力、废物及相关废气排放交换|滚动记录；分表；生产日志；废票；排放记录|批次编号；主动操作；流身份；数量;单元;运行时；输出质量；目的地 |校准秤、线分表和生产记录|本地录制单位|每批次或生产活动|涵盖活跃航线的代表性报告​​期|申报产品使用的所有机械精加工设备|仅聚合活跃操作并将每个交换标准化为净合格的最终产品质量 |校准证书；米提取物；路线日志；废票|
-| `cp_wet_processing_records` | wet_processing |各原子材料、化学品、水、能源、废水、污泥及相关排放交换|批量配方；用药记录；仪表;实验室结果；废票|批次编号；配方化学特性；供应浓度；大量的;水;电;蒸汽;废水；酸碱度；温度;污染物结果；输出质量|由配方和实验室记录支持的校准剂量、公用设施和废水计量表|本地录制单位|每批次和连续监测（如适用）涵盖正常批次和异常批次的代表性报告​​期 |所有现场湿法处理和直接相关的处理装置|将每种化学品和公用设施分开；按路线聚合并标准化为净合格的最终产品质量|校准;配方批准；安全数据表/总固体溶解度；米提取物；实验室质量保证/质量控制；治疗记录|
-| `cp_backing_records` | back_coating_lamination |每个原子织物、粘合剂、背衬、能源、废物和相关排放交换|配方批次；滚动问题；仪表;生产日志；废票|批次编号；粘合剂等级；湿质量；固体；支持身份；活力;烤箱设置；输出质量；废物目的地|校准秤、配方罐、生产线仪表和生产记录|本地录制单位|每个配方批次或生产批次|涵盖主动支持路线的代表性报告​​期|申报产品使用的所有涂层、固化和层压设备 |协调湿配方、固体、背衬质量、产量、废物和每净最终产品质量的测量排放量|校准;配方批准；安全数据表/总固体溶解度；米提取物；生产和废物记录|
-| `cp_packaging_records` | inspection_packaging |每个原子产品、包装、电力和废物交换|成品票；包装问题；仪表;废票|产品批次；织物净质量；装运总质量；核心质量；薄膜质量；电;废物量；品质配置|校准的最终秤、ERP 包装问题、线计和检验记录 |本地录制单位|每批成品 |代表性报告​​期|所有最终检验和装运准备设备|将净产品与包装分开；聚合每个组件并标准化为 1 公斤净合格织物 |秤校准；成品票；包装规格；检查和废物记录|
+| `cp_tufting_records` | tuft_insertion | 每种原子材料、公用事业、中间体、废物和相关的废气排放交换 | 批签发/退货记录；米；生产日志；废票；排放记录 | 批次编号；流身份；数量;单元;时间戳；机器;产品产量；目的地;测量依据 | 校准秤和仪表、ERP 发放/退货记录以及合规性监控。将每个原子交换相加并除以最终产品的净质量；从站点边界总数中排除内部传输 | 本地录制单位 | 每批次或连续米的批次分配 | 涵盖正常运营的代表性报告​​期 | 生产申报产品的所有簇绒设备 | 每 1 kg 参考流 | 校准证书；米提取物； ERP 记录；废票；路线日志 |
+| `cp_mechanical_finishing_records` | mechanical_finishing | 各原子中间体、电力、废物及相关废气排放交换 | 滚动记录；分表；生产日志；废票；排放记录 | 批次编号；主动操作；流身份；数量;单元;运行时；输出质量；目的地 | 校准秤、线分表和生产记录。仅聚合活跃操作并将每个交换标准化为净合格的最终产品质量 | 本地录制单位 | 每批次或生产活动 | 涵盖活跃航线的代表性报告​​期 | 申报产品使用的所有机械精加工设备 | 每 1 kg 参考流 | 校准证书；米提取物；路线日志；废票 |
+| `cp_wet_processing_records` | wet_processing | 逐项记录材料、化学品、水、能源、废水、污泥和相关排放 | 批次配方、投加记录、仪表读数、实验室结果和废物联单 | 批次编号；配方中各化学品名称；供货浓度；质量；水；电力；蒸汽；废水；pH；温度；污染物检测结果；产出质量 | 使用经校准的加药、公用工程和排水计量仪表，并以配方和实验室记录核对。各化学品和公用工程用量分别记录，按路线汇总并按最终合格产品净质量归一化 | 原始记录单位 | 逐批记录，适用时连续监测 | 涵盖正常和异常批次的代表性报告期 | 现场所有湿法处理及直接相关的处理设施 | 每 1 kg 参考流 | 校准记录、配方审批记录、安全数据表和技术数据表、仪表读数、实验室质量保证与质量控制记录、处理记录 |
+| `cp_backing_records` | back_coating_lamination | 每个原子织物、粘合剂、背衬、能源、废物和相关排放交换 | 配方批次；滚动问题；仪表;生产日志；废票 | 批次编号；粘合剂等级；湿质量；固体；支持身份；活力;烤箱设置；输出质量；废物目的地 | 校准秤、配方罐、生产线仪表和生产记录。协调湿配方、固体、背衬质量、产量、废物和每净最终产品质量的测量排放量 | 本地录制单位 | 每个配方批次或生产批次 | 涵盖主动支持路线的代表性报告​​期 | 申报产品使用的所有涂层、固化和层压设备 | 每 1 kg 参考流 | 校准;配方批准；安全数据表/总固体溶解度；米提取物；生产和废物记录 |
+| `cp_packaging_records` | inspection_packaging | 每个原子产品、包装、电力和废物交换 | 成品票；包装问题；仪表;废票 | 产品批次；织物净质量；装运总质量；核心质量；薄膜质量；电;废物量；品质配置 | 校准的最终秤、ERP 包装问题、线计和检验记录。将净产品与包装分开；聚合每个组件并标准化为 1 公斤净合格织物 | 本地录制单位 | 每批成品 | 代表性报告​​期 | 所有最终检验和装运准备设备 | 每 1 kg 参考流 | 秤校准；成品票；包装规格；检查和废物记录 |
 
 ### 计算规则
 

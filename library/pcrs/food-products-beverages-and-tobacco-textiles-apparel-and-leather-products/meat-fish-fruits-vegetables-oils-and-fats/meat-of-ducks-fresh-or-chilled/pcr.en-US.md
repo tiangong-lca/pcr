@@ -33,11 +33,11 @@ The PCR covers industrial, small commercial, and equivalent hygienically control
 | How much | 1 kg net product mass |
 | How well | Fit for human consumption under applicable inspection and hygiene controls; never frozen; declared carcass or cut, bone and skin status, packaging, and product temperature |
 | How long or cycle | One production lot at facility-gate release; no use-stage duration is assigned |
-| reference_flow_link | The reference amount is the measured net mass of the declared saleable duck-meat product, excluding transport packaging unless explicitly included and reported separately |
+| reference_flow_link | `reference_duck_meat_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of ducks, fresh or chilled `787f4c92-60eb-4533-8ee0-a0fbeda9d5c8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR covers industrial, small commercial, and equivalent hygienically control
 | Required qualifiers | duck species or commercial type; whole carcass or cut; bone-in or boneless; skin-on or skinless; packaging inclusion; fresh or chilled state; never-frozen confirmation; dispatch temperature; edible-yield convention; facility geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is the measured net mass of the declared saleable duck-meat product, excluding transport packaging unless explicitly included and reported separately
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record live ducks crossing the slaughterhouse receiving gate, including delivere
 - Amount rule: Measured delivered live mass assigned to the processed lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -124,7 +126,7 @@ Record metered water used for scalding, carcass washing, equipment cleaning, and
 - Amount rule: Metered water allocated to slaughter and dressing, less separately metered recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -147,7 +149,7 @@ Record electricity and fuels by carrier for stunning, scalding, defeathering, li
 - Amount rule: Metered or invoice-reconciled facility energy allocated to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -170,7 +172,7 @@ Record purchased and consumed cleaning and sanitation formulations by product an
 - Amount rule: Stock-change-adjusted consumption assigned to the production period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_records`
@@ -200,13 +202,15 @@ Direct water abstraction or on-site fuel combustion inputs are recorded separate
 
 Record the mass passed to chilling after defeathering, evisceration, inspection, and washing, using the facility's declared edible-yield convention.
 
+Source basis — per kg output of this process and reconciled to the reference product.
+
 - Selected flow: Dressed duck carcass; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dressed-carcass mass passed to chilling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg output of this process and reconciled to the reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 - Sources: `fao-leap-poultry-2016`
@@ -223,13 +227,15 @@ Record the mass passed to chilling after defeathering, evisceration, inspection,
 
 Record edible offal and any other separately marketed material by distinct product and destination; these outputs are not part of the reference duck-meat mass.
 
+Source basis — per 1 kg delivered live duck and per 1 kg reference product.
+
 - Selected flow: Declared duck-slaughter co-products; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by co-product stream and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered live duck and per 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_waste_records`
 - Sources: `fao-leap-poultry-2016`
@@ -253,7 +259,7 @@ Record condemned birds or parts, feathers, blood, viscera, and other inedible ma
 - Amount rule: Measured mass by stream and destination, with waste and marketable co-product status kept separate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_waste_records`
@@ -276,7 +282,7 @@ Record wastewater volume and, where available, pollutant concentrations or loads
 - Amount rule: Metered discharge volume and sampled concentration by reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -309,7 +315,7 @@ Transfer the measured dressed-carcass mass from the preceding process without ad
 - Amount rule: Equal to the transferred output of `dressed_duck_carcass`, adjusted only for documented storage transfer differences
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -324,7 +330,7 @@ Record metered electricity for chilling, cold storage before release, cutting, p
 - Amount rule: Submetered use or documented allocation from facility electricity records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -347,7 +353,7 @@ Record refrigerant purchases and stock changes for systems serving the declared 
 - Amount rule: Annual make-up mass allocated to the system served, with opening and closing stocks reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -370,7 +376,7 @@ Record each packaging material placed with the product or consumed before the fa
 - Amount rule: Purchased quantity minus stock change and separately measured packaging waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_records`
@@ -400,12 +406,14 @@ No elementary input is prescribed beyond any directly abstracted water or on-sit
 
 Record measured net mass at facility-gate release, aligned with all declared reference-flow qualifiers.
 
+Output measurement — 1 kg reference output after measured net-mass normalization.
+
 - Selected flow: Meat of ducks, fresh or chilled `787f4c92-60eb-4533-8ee0-a0fbeda9d5c8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg reference output after measured net-mass normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -431,7 +439,7 @@ Record packaging scrap, non-marketable trim, and rejected product by material an
 - Amount rule: Measured waste mass by stream and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_waste_records`
@@ -456,7 +464,7 @@ Record refrigerant leakage by chemical when it is not already included in a link
 - Amount rule: Reconciled make-up minus documented recovery and stock change, allocated to the systems served
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -485,7 +493,7 @@ When treatment is on site, record electricity, fuels, treatment chemicals, and a
 - Amount rule: Metered or stock-reconciled use assigned to the treatment operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference duck-meat output and per m3 or kg treated stream
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -510,7 +518,7 @@ Transfer each wastewater, sludge, condemned-material, and inedible-residual stre
 - Amount rule: Equal to the linked producing-process output after documented storage changes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_records`
@@ -528,13 +536,15 @@ No elementary input is prescribed except direct abstraction or resources that cr
 
 Record any saleable rendered material, recovered fat, meal, or energy as a distinct product with measured quantity, destination, and revenue evidence.
 
+Source basis — per 1 kg reference duck-meat output.
+
 - Selected flow: Recovered products by actual identity; Tiangong UUIDs unresolved
 - Flow property / unit: Mass or Energy / kg, kWh, or MJ
 - Amount rule: Measured output by product and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_waste_records`
 - Sources: `fao-leap-poultry-2016`; `eu-sa-bref-2023`
@@ -550,7 +560,7 @@ Record sludge and final residues by dry or wet mass basis, moisture convention, 
 - Amount rule: Measured output by stream and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -575,7 +585,7 @@ Record discharged volume and measured pollutant loads after on-site treatment; u
 - Amount rule: Discharge volume multiplied by representative concentration for each pollutant, with sampling basis retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference duck-meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -605,14 +615,14 @@ Record discharged volume and measured pollutant loads after on-site treatment; u
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass_balance` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | Live input, dressed carcass, saleable meat, rework, loss, and stock change | Weighbridge, calibrated scale, batch and production records | lot_id; duck_type; live_mass; dead_or_condemned_mass; dressed_mass; saleable_mass; rework_mass; stock_change; cut_form; bone_skin_status | Reconcile batch scales to daily production totals and investigate unmatched mass | kg | Each lot, aggregated daily and monthly | At least 12 consecutive representative months where practicable | Each included facility and line | Sum compatible wet-mass fields; retain lot-level traceability; normalize only after monthly reconciliation | Calibration records, lot logs, reconciliation sign-off, and documented moisture or drip-loss convention |
-| `cp_water_and_wastewater` | `duck_slaughter_dressing`; `residuals_and_wastewater_management` | Supplied water, reused water, wastewater volume, and pollutant load | Meters, invoices, flow meters, and representative laboratory samples | meter_start; meter_end; source; reuse_volume; discharge_volume; sample_time; COD; BOD; TSS; nitrogen; phosphorus; other_regulated_parameters | Read meters at consistent intervals and pair flow-weighted or justified representative concentrations with discharge volumes | m3 and mg/L or kg/m3 | Metered continuously or daily; sampling per permit and process variability | At least 12 representative months | Each facility; submeter major operations where available | Purchased or abstracted water minus documented non-process uses; pollutant load = volume × concentration with unit conversion | Meter calibration, invoice reconciliation, laboratory accreditation or validated method, sampling plan |
-| `cp_energy_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | Electricity and fuel by process | Submeters, utility invoices, fuel receipts, tank and stock records | carrier; meter_start; meter_end; purchase; opening_stock; closing_stock; process_share; heating_value; conversion_factor | Prefer submeters; otherwise allocate facility totals using documented equipment, runtime, or engineering evidence | kWh, MJ, kg, L, or m3 by carrier | Monthly, with interval data retained when available | At least 12 representative months | Each facility and major energy system | Reconcile purchases and stock; preserve carrier-specific totals; convert with documented lower or higher heating value consistently | Meter and invoice reconciliation, fuel specifications, allocation worksheet, and energy-balance review |
-| `cp_material_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | Cleaning agents and packaging | Purchase, formulation, stock, and waste records | material_id; formulation; active_concentration; purchase_mass; opening_stock; closing_stock; returned_mass; waste_mass; product_assignment | Stock-change-adjusted material balance by declared formulation and packaging material | kg | Monthly | At least 12 representative months | Each facility and product family | Consumption = purchases + opening stock - closing stock - returns; reconcile packaging to packed output and waste | Invoices, stock counts, bill of materials, packaging specifications, chemical safety data sheets |
+| `cp_batch_mass_balance` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | Live input, dressed carcass, saleable meat, rework, loss, and stock change | Weighbridge, calibrated scale, batch and production records | lot_id; duck_type; live_mass; dead_or_condemned_mass; dressed_mass; saleable_mass; rework_mass; stock_change; cut_form; bone_skin_status | Reconcile batch scales to daily production totals and investigate unmatched mass. Sum compatible wet-mass fields; retain lot-level traceability; normalize only after monthly reconciliation | kg | Each lot, aggregated daily and monthly | At least 12 consecutive representative months where practicable | Each included facility and line | per 1 kg reference flow | Calibration records, lot logs, reconciliation sign-off, and documented moisture or drip-loss convention |
+| `cp_water_and_wastewater` | `duck_slaughter_dressing`; `residuals_and_wastewater_management` | Supplied water, reused water, wastewater volume, and pollutant load | Meters, invoices, flow meters, and representative laboratory samples | meter_start; meter_end; source; reuse_volume; discharge_volume; sample_time; COD; BOD; TSS; nitrogen; phosphorus; other_regulated_parameters | Read meters at consistent intervals and pair flow-weighted or justified representative concentrations with discharge volumes. Purchased or abstracted water minus documented non-process uses; pollutant load = volume × concentration with unit conversion | m3 and mg/L or kg/m3 | Metered continuously or daily; sampling per permit and process variability | At least 12 representative months | Each facility; submeter major operations where available | per 1 kg reference flow | Meter calibration, invoice reconciliation, laboratory accreditation or validated method, sampling plan |
+| `cp_energy_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | Electricity and fuel by process | Submeters, utility invoices, fuel receipts, tank and stock records | carrier; meter_start; meter_end; purchase; opening_stock; closing_stock; process_share; heating_value; conversion_factor | Prefer submeters; otherwise allocate facility totals using documented equipment, runtime, or engineering evidence. Reconcile purchases and stock; preserve carrier-specific totals; convert with documented lower or higher heating value consistently | kWh, MJ, kg, L, or m3 by carrier | Monthly, with interval data retained when available | At least 12 representative months | Each facility and major energy system | per 1 kg reference flow | Meter and invoice reconciliation, fuel specifications, allocation worksheet, and energy-balance review |
+| `cp_material_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging` | Cleaning agents and packaging | Purchase, formulation, stock, and waste records | material_id; formulation; active_concentration; purchase_mass; opening_stock; closing_stock; returned_mass; waste_mass; product_assignment | Stock-change-adjusted material balance by declared formulation and packaging material. Consumption = purchases + opening stock - closing stock - returns; reconcile packaging to packed output and waste | kg | Monthly | At least 12 representative months | Each facility and product family | per 1 kg reference flow | Invoices, stock counts, bill of materials, packaging specifications, chemical safety data sheets |
 | `cp_temperature_records` | `duck_chilling_cutting_packaging` | Chilling and facility-gate product state | Calibrated probes, continuous loggers, and release records | lot_id; timestamp; location; product_temperature; room_temperature; corrective_action; release_status; never_frozen_confirmation | Measure representative product points and retain time-temperature history under the applicable food-safety plan | °C | Continuous room monitoring and each lot at release | Full reporting period | Each chilling, cutting, storage, and dispatch area | Retain raw values; report lot maxima and exceptions without averaging away non-conformance | Probe calibration, logger records, HACCP verification, release authorization, corrective-action record |
-| `cp_coproduct_and_waste_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | Co-products, residuals, condemned material, and waste | Scales, transfer notes, invoices, disposal records, and destination confirmations | stream_id; status; mass; moisture_basis; destination; revenue; treatment_cost; currency; date; transport_inclusion | Weigh each material stream where practicable and retain evidence distinguishing product, residual, and waste status | kg and currency | Each shipment, aggregated monthly | Same period as the main production data | Each facility and external destination | Sum by stream and status; use consistent net-revenue period for allocation; reconcile to mass balance | Scale records, invoices, waste manifests, destination receipts, legal classification, allocation review |
-| `cp_refrigerant_records` | `duck_chilling_cutting_packaging` | Refrigerant stock, make-up, recovery, and leakage | Service logs, cylinder records, leak inspections, and equipment inventory | refrigerant; charge; opening_stock; purchases; recovered; closing_stock; system_served; leak_event | Reconcile each chemical and system; do not infer leakage from a generic factor when service records exist | kg | Each service event and annual reconciliation | At least 12 representative months | Each refrigeration system serving the foreground boundary | Estimated release = purchases + opening stock - closing stock - recovered - documented transfers, subject to non-negative reconciliation | Certified service records, cylinder receipts, leak-test results, equipment inventory |
-| `cp_treatment_records` | `residuals_and_wastewater_management` | On-site treatment inputs and outputs | Treatment meters, operator logs, laboratory results, and transfer records | treatment_route; input_mass_or_volume; energy; chemicals; recovered_product; sludge; discharge; operating_time | Reconcile each treatment route to accepted streams and measured outputs | kg, m3, kWh, and MJ | Daily or each batch, aggregated monthly | Same period as production data | Each on-site treatment unit | Sum by treatment route; maintain dry/wet basis and pollutant-load calculations separately | Operator logs, meter calibration, laboratory results, treatment performance review |
+| `cp_coproduct_and_waste_records` | `duck_slaughter_dressing`; `duck_chilling_cutting_packaging`; `residuals_and_wastewater_management` | Co-products, residuals, condemned material, and waste | Scales, transfer notes, invoices, disposal records, and destination confirmations | stream_id; status; mass; moisture_basis; destination; revenue; treatment_cost; currency; date; transport_inclusion | Weigh each material stream where practicable and retain evidence distinguishing product, residual, and waste status. Sum by stream and status; use consistent net-revenue period for allocation; reconcile to mass balance | kg and currency | Each shipment, aggregated monthly | Same period as the main production data | Each facility and external destination | per 1 kg reference flow | Scale records, invoices, waste manifests, destination receipts, legal classification, allocation review |
+| `cp_refrigerant_records` | `duck_chilling_cutting_packaging` | Refrigerant stock, make-up, recovery, and leakage | Service logs, cylinder records, leak inspections, and equipment inventory | refrigerant; charge; opening_stock; purchases; recovered; closing_stock; system_served; leak_event | Reconcile each chemical and system; do not infer leakage from a generic factor when service records exist. Estimated release = purchases + opening stock - closing stock - recovered - documented transfers, subject to non-negative reconciliation | kg | Each service event and annual reconciliation | At least 12 representative months | Each refrigeration system serving the foreground boundary | per 1 kg reference flow | Certified service records, cylinder receipts, leak-test results, equipment inventory |
+| `cp_treatment_records` | `residuals_and_wastewater_management` | On-site treatment inputs and outputs | Treatment meters, operator logs, laboratory results, and transfer records | treatment_route; input_mass_or_volume; energy; chemicals; recovered_product; sludge; discharge; operating_time | Reconcile each treatment route to accepted streams and measured outputs. Sum by treatment route; maintain dry/wet basis and pollutant-load calculations separately | kg, m3, kWh, and MJ | Daily or each batch, aggregated monthly | Same period as production data | Each on-site treatment unit | per 1 kg reference flow | Operator logs, meter calibration, laboratory results, treatment performance review |
 
 ### Calculation Rules
 
@@ -623,6 +633,7 @@ Record discharged volume and measured pollutant loads after on-site treatment; u
 | `calc_material_consumption` | Cleaning agents, packaging, fuels, and refrigerants | Consumption = purchases + opening stock - closing stock - returns or documented transfers; preserve chemical or carrier identity | Purchase and stock records | Consumed mass or energy by material | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_wastewater_load` | Wastewater pollutant rows | Pollutant load = representative discharge volume × concentration, with concentration and volume units converted explicitly; use flow-weighted averaging where data support it | Discharge volume; concentration; sampling basis | kg pollutant per period and per kg reference product | `fao-leap-poultry-2016`; `eu-sa-bref-2023` |
 | `calc_joint_economic_allocation` | Remaining indivisible joint burdens | Allocation fraction for product group i = net revenue of group i / sum of positive net revenues of all allocated product groups for the same facility and period | Product quantities; contemporaneous prices or revenues; separable burdens | Allocated foreground burden by product group | `fao-leap-poultry-2016` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

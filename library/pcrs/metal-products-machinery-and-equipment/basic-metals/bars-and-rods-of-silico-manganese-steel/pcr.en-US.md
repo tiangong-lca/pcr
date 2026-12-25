@@ -33,11 +33,11 @@ The category covers straight or cut-length solid silico-manganese-steel bars and
 | How much | 1,000 kg net saleable product |
 | How well | Conforms to the declared silico-manganese steel grade, composition, mechanical properties, dimensions, tolerances, surface condition and delivery specification |
 | How long or cycle | One reporting-period production aggregate, traceable to heats, lots or campaigns and normalized to 1,000 kg saleable output |
-| reference_flow_link | The functional unit is realized by the single reference product flow below; no packaging or upstream semi-finished steel is part of the reference amount |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Bars and rods of silico-manganese steel `41d463a0-f0b7-42cd-a183-f69f39a31b01` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The category covers straight or cut-length solid silico-manganese-steel bars and
 | Required qualifiers | silico-manganese steel grade and governing specification; heat or lot identity; bar or rod form; solid cross-section and nominal dimensions; forming route; any cold finishing, heat treatment or surface conditioning; mechanical properties and tolerances; surface and delivery condition; site and geography; reporting period; upstream billet-or-bloom and reheating datasets; electricity voltage and supply geography; gas and oxygen reference conditions; water recirculation boundary; scrap and scale destination; net product mass; packaging exclusion; mill-gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the single reference product flow below; no packaging or upstream semi-finished steel is part of the reference amount
 
 ## 4. Measurement and Unit Rules
 
@@ -94,12 +96,14 @@ This integrated foreground process covers the actual forming line and all on-sit
 
 Record grade-matched reheated semi-finished steel entering the forming line. Reconcile received mass, return material and stock change to the same reporting period.
 
+Source basis — per 1,000 kg conforming silico-manganese-steel bars or rods.
+
 - Selected flow: Reheated billet or bloom for rolling, silico-manganese steel `6a4763f3-b854-41b4-9780-6e06eedeb322`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass entering the foreground forming line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming silico-manganese-steel bars or rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -109,12 +113,14 @@ Record grade-matched reheated semi-finished steel entering the forming line. Rec
 
 Record delivered medium-voltage electrical energy consumed by rolling, drives, cooling, cutting, finishing, controls and allocated auxiliaries. The exact Tiangong UUID remains unresolved; declare voltage, grid geography, supplier and metering boundary.
 
+Source basis — per 1,000 kg conforming silico-manganese-steel bars or rods.
+
 - Selected flow: Medium-voltage electricity
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased electricity less separately metered exports, converted without changing the recorded supply attributes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming silico-manganese-steel bars or rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gases`
@@ -124,12 +130,14 @@ Record delivered medium-voltage electrical energy consumed by rolling, drives, c
 
 Include natural gas only when it crosses the boundary for post-heating, heat treatment, direct-fired conditioning or another declared on-site operation. Do not include upstream electricity-generation fuel.
 
+Source basis — per 1,000 kg conforming product for routes using natural gas.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered gas volume at the declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming product for routes using natural gas
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gases`
@@ -139,12 +147,14 @@ Include natural gas only when it crosses the boundary for post-heating, heat tre
 
 Include purchased or boundary-crossing industrial oxygen only for declared oxy-fuel heating, oxygen-assisted scarfing or another measured route operation. Exclude oxygen already embodied in an upstream dataset.
 
+Source basis — per 1,000 kg conforming product for routes using industrial oxygen.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered oxygen volume at the declared purity and reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming product for routes using industrial oxygen
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gases`
@@ -154,12 +164,14 @@ Include purchased or boundary-crossing industrial oxygen only for declared oxy-f
 
 Record make-up process water entering wet descaling, roll cooling, product cooling, quenching, cleaning or emission control. Measure make-up separately from recirculated internal water.
 
+Source basis — per 1,000 kg conforming silico-manganese-steel bars or rods.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered make-up water crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming silico-manganese-steel bars or rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -181,12 +193,14 @@ No elementary input is prescribed. Add any measured resource withdrawal that cro
 
 Record net saleable output passing the declared specification and inspection criteria. Packaging is excluded from this mass.
 
+Output measurement — Fixed reference output after period normalization. Source basis — 1,000 kg net conforming product.
+
 - Selected flow: Bars and rods of silico-manganese steel `41d463a0-f0b7-42cd-a183-f69f39a31b01`
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference output after period normalization
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net conforming product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_product`
@@ -198,12 +212,14 @@ Record net saleable output passing the declared specification and inspection cri
 
 Record crop ends, cobbles, test pieces and rejected steel leaving the product system as post-industrial scrap. Keep internally recirculated steel visible in the mass balance and disclose its treatment separately.
 
+Source basis — per 1,000 kg conforming silico-manganese-steel bars or rods.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed scrap crossing the foreground boundary, net of documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming silico-manganese-steel bars or rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_and_wastewater`
@@ -213,12 +229,14 @@ Record crop ends, cobbles, test pieces and rejected steel leaving the product sy
 
 Record iron-oxide scale removed from the product or recovered from water treatment. Declare oil content, collection point and reuse or disposal destination.
 
+Source basis — per 1,000 kg conforming silico-manganese-steel bars or rods.
+
 - Selected flow: Mill scale `763bdad1-b443-428a-89b6-371a6807fc6c`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed recovered scale crossing the foreground boundary, corrected for declared moisture only when the correction is documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming silico-manganese-steel bars or rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_and_wastewater`
@@ -228,12 +246,14 @@ Record iron-oxide scale removed from the product or recovered from water treatme
 
 Include treated wastewater only when it leaves the foreground boundary. Keep process-water recirculation internal and declare treatment level, destination and monitored characteristics; the exact Tiangong UUID remains unresolved.
 
+Source basis — per 1,000 kg conforming silico-manganese-steel bars or rods.
+
 - Selected flow: Treated steel-rolling wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered wastewater discharged across the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming silico-manganese-steel bars or rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_and_wastewater`
@@ -245,12 +265,14 @@ Include treated wastewater only when it leaves the foreground boundary. Keep pro
 
 Record direct fossil carbon dioxide from on-site natural-gas combustion used within this foreground process. Exclude emissions already represented in purchased electricity or upstream datasets.
 
+Source basis — per 1,000 kg conforming product for routes using fossil fuel on site.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured direct stack mass or a disclosed site calculation from metered fuel and verified carbon data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming product for routes using fossil fuel on site
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -260,12 +282,14 @@ Record direct fossil carbon dioxide from on-site natural-gas combustion used wit
 
 Record total direct particulate matter of unspecified size emitted from in-scope mechanical processing, scarfing, descaling, rolling or finishing after installed controls. Do not double count a separately reported size fraction.
 
+Source basis — per 1,000 kg conforming silico-manganese-steel bars or rods.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass / kg
 - Amount rule: Source-resolved measured or mass-flow-calculated direct emission after controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming silico-manganese-steel bars or rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -275,12 +299,14 @@ Record total direct particulate matter of unspecified size emitted from in-scope
 
 Include nitrogen oxides from in-scope natural-gas combustion or other declared combustion only when emitted directly by the foreground process. The exact Tiangong UUID remains unresolved; state whether measurements and factors are reported as NO2-equivalent.
 
+Source basis — per 1,000 kg conforming product for routes with in-scope combustion.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Source-resolved measured emission or disclosed calculation from monitored concentration and gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming product for routes with in-scope combustion
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -297,16 +323,18 @@ Include nitrogen oxides from in-scope natural-gas combustion or other declared c
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `bar_rod_conversion` | reheated billet input and steel mass reconciliation | weighbridge, scale, heat and stock records | heat_or_lot_id; grade; input_mass; return_mass; stock_open; stock_close; timestamp; meter_id | reconcile calibrated scales to heat/lot and reporting-period stock movement | kg | each receipt or heat; monthly close | full representative reporting period | all lines producing declared product | sum grade-specific boundary input and reconcile stock change before normalization | calibration certificates; heat genealogy; stock reconciliation; exception log |
-| `cp_energy_and_gases` | `bar_rod_conversion` | electricity, natural gas and industrial oxygen | utility meters, invoices and equipment sub-meters | carrier; meter_id; opening; closing; export; unit; voltage; supplier; geography; temperature; pressure; heating_value; purity; operating_route | read boundary and sub-meters and reconcile to invoices; separate route and non-production loads | MJ, kWh, m3 | shift or daily meter; monthly invoice close | same period as product mass | all in-scope equipment and allocated auxiliaries | aggregate by carrier and route, deduct separately metered exports only, then normalize | meter calibration; invoices; conversion sheet; outage and allocation log |
-| `cp_water_balance` | `bar_rod_conversion` | process-water make-up and internal recirculation | inlet meters and water-balance records | inlet_mass_or_volume; source; recirculated_volume; blowdown; leak; meter_id; timestamp | meter boundary make-up and reconcile closed or semi-closed circuits | kg or m3 | daily or shift; monthly balance | same period as product mass | all in-scope water circuits | count only boundary-crossing make-up as input; retain recirculation as a disclosed internal metric | meter calibration; annual water audit; balance closure; maintenance log |
+| `cp_material_mass_balance` | `bar_rod_conversion` | reheated billet input and steel mass reconciliation | weighbridge, scale, heat and stock records | heat_or_lot_id; grade; input_mass; return_mass; stock_open; stock_close; timestamp; meter_id | reconcile calibrated scales to heat/lot and reporting-period stock movement. sum grade-specific boundary input and reconcile stock change before normalization | kg | each receipt or heat; monthly close | full representative reporting period | all lines producing declared product | per 1000 kg reference flow | calibration certificates; heat genealogy; stock reconciliation; exception log |
+| `cp_energy_and_gases` | `bar_rod_conversion` | electricity, natural gas and industrial oxygen | utility meters, invoices and equipment sub-meters | carrier; meter_id; opening; closing; export; unit; voltage; supplier; geography; temperature; pressure; heating_value; purity; operating_route | read boundary and sub-meters and reconcile to invoices; separate route and non-production loads. aggregate by carrier and route, deduct separately metered exports only, then normalize | MJ, kWh, m3 | shift or daily meter; monthly invoice close | same period as product mass | all in-scope equipment and allocated auxiliaries | per 1000 kg reference flow | meter calibration; invoices; conversion sheet; outage and allocation log |
+| `cp_water_balance` | `bar_rod_conversion` | process-water make-up and internal recirculation | inlet meters and water-balance records | inlet_mass_or_volume; source; recirculated_volume; blowdown; leak; meter_id; timestamp | meter boundary make-up and reconcile closed or semi-closed circuits. count only boundary-crossing make-up as input; retain recirculation as a disclosed internal metric | kg or m3 | daily or shift; monthly balance | same period as product mass | all in-scope water circuits | per 1000 kg reference flow | meter calibration; annual water audit; balance closure; maintenance log |
 | `cp_finished_product` | `bar_rod_conversion` | conforming reference product | certified product scale, inspection and dispatch records | heat_or_lot_id; grade; product_form; dimensions; net_mass; disposition; inspection_status; timestamp | sum only specification-conforming net product mass; exclude packaging and rejected output | kg | each lot or dispatch; monthly close | full representative reporting period | all in-scope lines | aggregate conforming mass by declared product and normalize inventory to 1,000 kg | calibration; inspection certificate; dispatch record; rejection log |
-| `cp_residues_and_wastewater` | `bar_rod_conversion` | scrap, mill scale and wastewater | waste scales, transfer notes, treatment logs and outlet meters | stream_id; material_or_water_identity; gross_mass; tare; moisture; oil_content; treatment; destination; outlet_reading; timestamp | weigh each solid stream and meter each liquid discharge separately; reconcile storage change | kg | each transfer or continuous meter; monthly close | same period as product mass | all residue stores and wastewater outlets serving in-scope operations | aggregate without netting unlike streams; separate internal return, external recovery and disposal | calibrated scale/meter; transfer manifest; laboratory result; treatment and stock log |
-| `cp_direct_air_emissions` | `bar_rod_conversion` | fossil CO2, particulate matter and nitrogen oxides | continuous monitor, stack test, fuel meter and operating log | source_id; pollutant; concentration; gas_flow; duration; measured_mass; fuel_use; factor; factor_basis; control_status; timestamp | calculate source-specific mass from validated monitors or a documented fuel/emission calculation; exclude upstream emissions | kg | continuous where available or representative campaign; monthly aggregation | captures normal and documented abnormal operation in the reporting period | every in-scope direct emission source | sum pollutant mass by source, avoid overlap between total particulate and size fractions, then normalize | monitor QA/QC; accredited stack test; fuel analysis; factor provenance; control downtime log |
+| `cp_residues_and_wastewater` | `bar_rod_conversion` | scrap, mill scale and wastewater | waste scales, transfer notes, treatment logs and outlet meters | stream_id; material_or_water_identity; gross_mass; tare; moisture; oil_content; treatment; destination; outlet_reading; timestamp | weigh each solid stream and meter each liquid discharge separately; reconcile storage change. aggregate without netting unlike streams; separate internal return, external recovery and disposal | kg | each transfer or continuous meter; monthly close | same period as product mass | all residue stores and wastewater outlets serving in-scope operations | per 1000 kg reference flow | calibrated scale/meter; transfer manifest; laboratory result; treatment and stock log |
+| `cp_direct_air_emissions` | `bar_rod_conversion` | fossil CO2, particulate matter and nitrogen oxides | continuous monitor, stack test, fuel meter and operating log | source_id; pollutant; concentration; gas_flow; duration; measured_mass; fuel_use; factor; factor_basis; control_status; timestamp | calculate source-specific mass from validated monitors or a documented fuel/emission calculation; exclude upstream emissions. sum pollutant mass by source, avoid overlap between total particulate and size fractions, then normalize | kg | continuous where available or representative campaign; monthly aggregation | captures normal and documented abnormal operation in the reporting period | every in-scope direct emission source | per 1000 kg reference flow | monitor QA/QC; accredited stack test; fuel analysis; factor provenance; control downtime log |
 
 ### Calculation Rules
 

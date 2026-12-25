@@ -35,11 +35,11 @@ Because this subclass contains products with different functions and routes, the
 | How much | 1 kg net mass of finished hand tools at the factory gate |
 | How well | Meets the declared product specification for tool type, dimensions, material grade, hardness or strength, surface finish and rated capacity where applicable |
 | How long or cycle | Service life is not normalized into the reference amount; declare the warranted or expected service life, cycles or sharpening regime when relevant to comparison |
-| reference_flow_link | The reference flow is exactly 1 kg net finished hand-tool output; packaging is excluded from reference mass and recorded as a separate input |
+| reference_flow_link | `finished_hand_tool` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished hand tools |
+| Reference amount | 1 |
 | Reference product flow | Hand tools (including hand tools of a kind used in agriculture, horticulture or forestry, hand saws, files, pliers and metal cutting shears, hand-operated spanners, blow-lamps and clamps) `14c9d93f-f86e-4be7-8173-0b5c67c6d704` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Because this subclass contains products with different functions and routes, the
 | Required qualifiers | product type and model or product-group definition; product-group production weighting; tool function; net tool mass; material composition and alloy grades; received stock or purchased-part state; forming and machining technologies; heat-treatment route; surface preparation and finish; handle or grip material; product-specific quality or rated-capacity specification; packaging system; manufacturing site and geography; data period; expected service life or cycle statement |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is exactly 1 kg net finished hand-tool output; packaging is excluded from reference mass and recorded as a separate input
+
+Quantity basis — 1 kg net finished hand tools
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +109,7 @@ Further-worked alloy-steel bar or rod is recorded when issued to on-site cutting
 - Amount rule: measured as-issued alloy-steel stock mass minus documented unused material returned to controlled stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -120,7 +124,7 @@ Purchased electricity crossing the process boundary is allocated from a dedicate
 - Amount rule: metered electricity consumed by cutting, forming and machining during the production period, allocated to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -135,7 +139,7 @@ Cutting fluid is recorded when make-up fluid is supplied to machining. Record on
 - Amount rule: measured cutting-fluid make-up mass issued to the process, net of unopened returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -162,7 +166,7 @@ This internal product flow carries the measured mass of conforming and work-in-p
 - Amount rule: measured mass transferred out of forming and machining, excluding separately measured scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_mass`
@@ -179,7 +183,7 @@ Steel cuttings, turnings and rejected steel parts leaving the process for recove
 - Amount rule: measured outgoing post-industrial steel-scrap mass, net of internally recirculated metal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -204,7 +208,7 @@ Record the internal mass entering on-site heat treatment.
 - Amount rule: measured mass accepted by the heat-treatment operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_mass`
@@ -219,7 +223,7 @@ Include electricity for electric furnaces, fans, pumps and directly associated c
 - Amount rule: metered heat-treatment electricity allocated to treated conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -234,7 +238,7 @@ Include gaseous natural gas only when a gas-fired furnace or burner operates ins
 - Amount rule: metered delivered natural-gas volume consumed by heat treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -261,7 +265,7 @@ Record the internal mass transferred from heat treatment to finishing or final a
 - Amount rule: measured conforming mass transferred after heat treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_mass`
@@ -282,7 +286,7 @@ This row includes only direct fossil carbon dioxide released by on-site natural-
 - Amount rule: direct measured stack emission or carbon balance calculated from collected natural-gas quantity, supplier carbon content and documented oxidation fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_emissions`
@@ -303,7 +307,7 @@ Record the internal mass entering the on-site aqueous finishing route.
 - Amount rule: measured mass accepted by the surface-finishing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_mass`
@@ -318,7 +322,7 @@ Include supplied process water when it crosses the finishing boundary. Cooling w
 - Amount rule: measured water supplied to aqueous cleaning, pickling and rinsing, net of separately measured recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -333,7 +337,7 @@ Include sodium hydroxide only when it is supplied to an alkaline cleaning bath. 
 - Amount rule: measured as-supplied sodium-hydroxide product mass added to the bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -348,7 +352,7 @@ Include this row only when the supplied product is a 32% hydrochloric-acid solut
 - Amount rule: measured as-supplied mass of 32% hydrochloric-acid solution added to the pickling bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -363,7 +367,7 @@ Include electricity for bath heating, pumps, ventilation and directly associated
 - Amount rule: metered surface-finishing electricity allocated to finished conforming parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -390,7 +394,7 @@ Record the internal mass transferred from surface finishing to assembly.
 - Amount rule: measured conforming mass transferred after surface finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_mass`
@@ -407,7 +411,7 @@ Record the combined aqueous discharge from cleaning, pickling and rinsing only a
 - Amount rule: measured discharge mass, or measured volume converted using retained density data, sent to on-site or off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -432,7 +436,7 @@ Record the internal part mass entering final assembly and inspection.
 - Amount rule: measured mass accepted by assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_mass`
@@ -447,7 +451,7 @@ Include this row only for a product assembled with a dimensioned, dried hardwood
 - Amount rule: measured mass of conforming hardwood handles issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -462,7 +466,7 @@ Include this row only when polypropylene granulate is processed on-site into a h
 - Amount rule: measured polypropylene granulate issued to handle or grip moulding, net of controlled material returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -477,7 +481,7 @@ Include electricity for on-site handle or grip processing, assembly, inspection 
 - Amount rule: metered assembly and packaging electricity allocated to conforming net product output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -492,7 +496,7 @@ Include corrugated-board boxes issued as product-specific packaging. Pallets and
 - Amount rule: measured corrugated-board-box mass issued for the packaged reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -514,12 +518,14 @@ None prescribed as an input.
 
 The reference-product output is the net mass of conforming finished hand tools after inspection and before adding packaging mass.
 
+Output measurement — exactly 1 kg net conforming finished hand-tool output after normalization.
+
 - Selected flow: Hand tools (including hand tools of a kind used in agriculture, horticulture or forestry, hand saws, files, pliers and metal cutting shears, hand-operated spanners, blow-lamps and clamps) `14c9d93f-f86e-4be7-8173-0b5c67c6d704`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net conforming finished hand-tool output after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1 kg net finished hand tools
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -544,16 +550,18 @@ None prescribed.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `forming_machining`; `surface_finishing`; `assembly_packaging` | purchased and issued materials, chemicals, handles, resins and packaging | weighbridge ticket, purchase or issue record, formulation sheet, bill of materials | material identity; UUID when available; supplier; grade or formulation; concentration; gross and tare mass; issued mass; returned mass; lot; date; process and product order | reconcile purchase, issue and return records with calibrated scale or supplier mass evidence | kg | each receipt and issue; aggregate monthly | at least one representative 12-month production period or the full shorter campaign | all sites and lines producing the declared product | sum net material crossing each process boundary, allocate by production order, then divide by net conforming product mass | scale calibration; supplier specification; lot traceability; purchase-to-inventory reconciliation |
-| `cp_energy_records` | `forming_machining`; `heat_treatment`; `surface_finishing`; `assembly_packaging` | purchased electricity and natural gas | utility meter, submeter, invoice and machine-hour record | meter start and end; unit; period; line; product order; downtime; allocation driver; gas reference conditions; grid and supplier | use dedicated meters where available; otherwise reconcile invoices to submeters and allocate documented residuals | kWh, MJ, m3 | continuous or per batch; aggregate monthly | same production period as product output | all included production lines and directly associated equipment | subtract non-production and excluded uses, allocate shared consumption with the approved physical driver, convert units, divide by net conforming product mass | meter calibration; invoice reconciliation; allocation worksheet; retained conversion record |
-| `cp_intermediate_mass` | `forming_machining`; `heat_treatment`; `surface_finishing`; `assembly_packaging` | internal semi-finished hand-tool blanks and parts | batch traveller, production order and calibrated scale record | input mass; output mass; rejects; returned material; process stage; product order; timestamp | weigh or count with a verified unit-mass conversion at each process transfer | kg | each batch or production order | same production period as product output | every included transfer between foreground processes | aggregate stage transfers by product order; retain them for process mass balance and cancel internal transfers in the aggregated external inventory | scale calibration; batch reconciliation; documented count-to-mass factor where used |
-| `cp_waste_mass` | `forming_machining` | post-industrial steel scrap | waste scale ticket and transfer record | waste identity; mass; contamination; internal return; destination; date; product order | weigh each container or shipment and reconcile accumulation to production orders | kg | each container or shipment; aggregate monthly | same production period as product output | all included cutting, forming and machining areas | sum outgoing scrap excluding internal returns, allocate shared containers by documented composition or production records, divide by net conforming product mass | calibrated scale; consignee ticket; destination evidence; mass-balance reconciliation |
-| `cp_wastewater_records` | `surface_finishing` | aqueous metal-finishing wastewater | flow-meter, tank-transfer and laboratory record | discharge volume or mass; density; sampling point; date; batch; treatment destination; pH; relevant metals and contaminants | meter discharge at the defined collection point; convert volume using retained density if mass is not measured | kg | continuous or each discharge; composition at representative frequency | same production period as product output | all included aqueous cleaning, pickling and rinsing lines | sum discharge mass at the consistent boundary, exclude separately managed concentrated baths and sludge, divide by finished product mass | meter calibration; sampling plan; laboratory results; treatment transfer record |
-| `cp_direct_combustion_emissions` | `heat_treatment` | direct fossil carbon dioxide | fuel meter, supplier composition, carbon analysis, oxidation record or stack measurement | fuel quantity; reference conditions; carbon content; fossil fraction; oxidation fraction; measured CO2; period; furnace; product order | use calibrated direct measurement or a transparent carbon balance based only on collected fuel-specific data | kg CO2 | each campaign or continuous; aggregate monthly | same production period as product output | all on-site natural-gas heat-treatment sources | sum direct fossil CO2 and allocate using measured furnace throughput or another causal physical driver; exclude upstream supply emissions | meter calibration; supplier certificate or laboratory analysis; calculation worksheet; stack test where available |
+| `cp_material_mass` | `forming_machining`; `surface_finishing`; `assembly_packaging` | purchased and issued materials, chemicals, handles, resins and packaging | weighbridge ticket, purchase or issue record, formulation sheet, bill of materials | material identity; UUID when available; supplier; grade or formulation; concentration; gross and tare mass; issued mass; returned mass; lot; date; process and product order | reconcile purchase, issue and return records with calibrated scale or supplier mass evidence. sum net material crossing each process boundary, allocate by production order, then divide by net conforming product mass | kg | each receipt and issue; aggregate monthly | at least one representative 12-month production period or the full shorter campaign | all sites and lines producing the declared product | per 1 kg reference flow | scale calibration; supplier specification; lot traceability; purchase-to-inventory reconciliation |
+| `cp_energy_records` | `forming_machining`; `heat_treatment`; `surface_finishing`; `assembly_packaging` | purchased electricity and natural gas | utility meter, submeter, invoice and machine-hour record | meter start and end; unit; period; line; product order; downtime; allocation driver; gas reference conditions; grid and supplier | use dedicated meters where available; otherwise reconcile invoices to submeters and allocate documented residuals. subtract non-production and excluded uses, allocate shared consumption with the approved physical driver, convert units, divide by net conforming product mass | kWh, MJ, m3 | continuous or per batch; aggregate monthly | same production period as product output | all included production lines and directly associated equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet; retained conversion record |
+| `cp_intermediate_mass` | `forming_machining`; `heat_treatment`; `surface_finishing`; `assembly_packaging` | internal semi-finished hand-tool blanks and parts | batch traveller, production order and calibrated scale record | input mass; output mass; rejects; returned material; process stage; product order; timestamp | weigh or count with a verified unit-mass conversion at each process transfer. aggregate stage transfers by product order; retain them for process mass balance and cancel internal transfers in the aggregated external inventory | kg | each batch or production order | same production period as product output | every included transfer between foreground processes | per 1 kg reference flow | scale calibration; batch reconciliation; documented count-to-mass factor where used |
+| `cp_waste_mass` | `forming_machining` | post-industrial steel scrap | waste scale ticket and transfer record | waste identity; mass; contamination; internal return; destination; date; product order | weigh each container or shipment and reconcile accumulation to production orders. sum outgoing scrap excluding internal returns, allocate shared containers by documented composition or production records, divide by net conforming product mass | kg | each container or shipment; aggregate monthly | same production period as product output | all included cutting, forming and machining areas | per 1 kg reference flow | calibrated scale; consignee ticket; destination evidence; mass-balance reconciliation |
+| `cp_wastewater_records` | `surface_finishing` | aqueous metal-finishing wastewater | flow-meter, tank-transfer and laboratory record | discharge volume or mass; density; sampling point; date; batch; treatment destination; pH; relevant metals and contaminants | meter discharge at the defined collection point; convert volume using retained density if mass is not measured. sum discharge mass at the consistent boundary, exclude separately managed concentrated baths and sludge, divide by finished product mass | kg | continuous or each discharge; composition at representative frequency | same production period as product output | all included aqueous cleaning, pickling and rinsing lines | per 1 kg reference flow | meter calibration; sampling plan; laboratory results; treatment transfer record |
+| `cp_direct_combustion_emissions` | `heat_treatment` | direct fossil carbon dioxide | fuel meter, supplier composition, carbon analysis, oxidation record or stack measurement | fuel quantity; reference conditions; carbon content; fossil fraction; oxidation fraction; measured CO2; period; furnace; product order | use calibrated direct measurement or a transparent carbon balance based only on collected fuel-specific data. sum direct fossil CO2 and allocate using measured furnace throughput or another causal physical driver; exclude upstream supply emissions | kg CO2 | each campaign or continuous; aggregate monthly | same production period as product output | all on-site natural-gas heat-treatment sources | per 1 kg reference flow | meter calibration; supplier certificate or laboratory analysis; calculation worksheet; stack test where available |
 | `cp_product_output` | `assembly_packaging` | net conforming finished hand tools | production count, product weight, quality release and packaging record | product model; conforming count; unit net mass; total net mass; rejects; quality status; packaging mass; date; site | weigh net product before packaging or multiply conforming count by a verified model-specific net mass | kg | each batch or production order; aggregate monthly | same period as all inputs and outputs | all sites and lines in the declared dataset | sum conforming net product mass; use it as the denominator and normalize to exactly 1 kg | calibrated scale; quality release; model-specific mass verification; reconciliation to sales or warehouse receipt |
 
 ### Calculation Rules

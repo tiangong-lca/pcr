@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品质量，不含包装 |
 | How well | 符合声明的产品规范，保持鲜或冷藏且未进入冷冻状态，并排除可食火鸡杂碎 |
 | How long or cycle | 一个声明的屠宰与生产批次或生产周期；不指定服务期限 |
-| reference_flow_link | 经冷却、条件性分割以及包装或散装放行后，在设施门口交付的净合格鲜或冷藏火鸡肉质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格产品，不含包装质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 火鸡肉，新鲜或冷藏 `653bdb6e-5456-4a7d-88d3-8493b1f27bc7` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 整只胴体或具名分割件；带骨或去骨状态；带皮或去皮状态；鲜或冷藏状态；发运温度；保鲜方法；包装或散装形式；净产品质量；屠宰、冷却、分割和包装路线；设施地理位置；生产批次或周期；产品未冷冻的证据；排除可食杂碎的证据 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明 `必需限定信息` 的每一项。缺失限定信息将使参考流定义不完整。上述已核验 UUID 均不带数据集版本。
+
+产品及交付条件　经冷却、条件性分割以及包装或散装放行后，在设施门口交付的净合格鲜或冷藏火鸡肉质量
+
+计量口径　1 kg 净合格产品，不含包装质量
 
 ## 4. 计量与单位规则
 
@@ -112,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_turkey_receipt`
@@ -127,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表批次或生产周期的质量，或依据同一水流的密度和温度记录将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_turkey_receipt`
@@ -142,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_turkey_receipt`
@@ -165,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_turkey_receipt`
@@ -182,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_turkey_receipt`
@@ -197,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_turkey_receipt`
@@ -212,7 +216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_turkey_receipt`
@@ -235,7 +239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -250,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表批次或生产周期的质量，或依据同一水流的密度和温度记录将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -265,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -280,7 +284,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -295,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -310,7 +314,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -325,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -340,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -355,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -378,7 +382,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -393,7 +397,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -408,7 +412,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -423,7 +427,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -438,7 +442,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -453,7 +457,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -468,7 +472,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -483,7 +487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -500,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -515,7 +519,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -530,7 +534,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -545,7 +549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -560,7 +564,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -575,7 +579,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -590,7 +594,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_operations`
@@ -607,7 +611,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_operations`
@@ -622,7 +626,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_operations`
@@ -637,7 +641,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_operations`
@@ -652,7 +656,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_operations`
@@ -667,7 +671,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_operations`
@@ -682,7 +686,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_operations`
@@ -697,7 +701,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_operations`
@@ -718,7 +722,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -733,7 +737,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表批次或生产周期的质量，或依据同一水流的密度和温度记录将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -748,7 +752,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -771,7 +775,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -786,7 +790,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -801,7 +805,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -816,7 +820,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -833,7 +837,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -848,7 +852,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carcass_dressing`
@@ -871,7 +875,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -886,7 +890,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表批次或生产周期的质量，或依据同一水流的密度和温度记录将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -901,7 +905,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -916,7 +920,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -931,7 +935,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -946,7 +950,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -961,7 +965,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -984,7 +988,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -1001,7 +1005,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -1016,7 +1020,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -1033,7 +1037,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按每条制冷回路，以期初充注量加补充量减回收量、期末充注量和有记录的转移量，计算该制冷剂身份的排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -1048,7 +1052,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按每条制冷回路，以期初充注量加补充量减回收量、期末充注量和有记录的转移量，计算该制冷剂身份的排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -1063,7 +1067,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按每条制冷回路，以期初充注量加补充量减回收量、期末充注量和有记录的转移量，计算该制冷剂身份的排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -1078,7 +1082,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按每条制冷回路，以期初充注量加补充量减回收量、期末充注量和有记录的转移量，计算该制冷剂身份的排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_refrigeration`
@@ -1099,7 +1103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1114,7 +1118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表批次或生产周期的质量，或依据同一水流的密度和温度记录将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1129,7 +1133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1152,7 +1156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1167,7 +1171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1182,7 +1186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1197,7 +1201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1212,7 +1216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1227,7 +1231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1242,7 +1246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1257,7 +1261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1274,7 +1278,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1289,7 +1293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
@@ -1312,7 +1316,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1327,7 +1331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1342,7 +1346,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1357,7 +1361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1372,7 +1376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1387,7 +1391,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1402,7 +1406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1417,7 +1421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1432,7 +1436,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1447,7 +1451,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1462,7 +1466,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1477,7 +1481,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1492,7 +1496,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1507,7 +1511,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1522,7 +1526,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1537,7 +1541,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1552,7 +1556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1567,7 +1571,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1582,7 +1586,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1600,12 +1604,14 @@ sync_with: pcr.en-US.md
 
 该已核验产品产出是定量参考：设施门口鲜或冷藏状态的净合格火鸡肉 1 kg。冷冻火鸡肉、可食火鸡杂碎和包装质量均不计入。
 
+产出计量　设施门口净合格产品恰为 1 kg；不计包装质量。
+
 - 选定流：火鸡肉，新鲜或冷藏 `653bdb6e-5456-4a7d-88d3-8493b1f27bc7`
 - 流属性/单位：Mass / kg
-- 数量规则：设施门口净合格产品恰为 1 kg；不计包装质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`unsd-cpc-3-21124`；`eu-pef-2021-2279`
@@ -1621,7 +1627,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1636,7 +1642,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1651,7 +1657,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1666,7 +1672,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1681,7 +1687,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1696,7 +1702,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1711,7 +1717,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1726,7 +1732,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1741,7 +1747,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1756,7 +1762,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1771,7 +1777,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1788,7 +1794,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -1803,7 +1809,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -1824,7 +1830,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表批次或生产周期的质量，或依据同一水流的密度和温度记录将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1839,7 +1845,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1854,7 +1860,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1869,7 +1875,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1884,7 +1890,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1899,7 +1905,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1914,7 +1920,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1929,7 +1935,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1944,7 +1950,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1959,7 +1965,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1974,7 +1980,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -1989,7 +1995,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2004,7 +2010,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2029,7 +2035,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2044,7 +2050,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2059,7 +2065,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2074,7 +2080,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2089,7 +2095,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2104,7 +2110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2119,7 +2125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2134,7 +2140,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2151,7 +2157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2166,7 +2172,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2181,7 +2187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2196,7 +2202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2211,7 +2217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection`
@@ -2232,7 +2238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表期内该具名能源载体的数量，采用有记录的因果驱动因素分配，且不得合并载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2247,7 +2253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2262,7 +2268,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2277,7 +2283,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2292,7 +2298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该具名物质的领用或投加质量，并修正退料及有记录的回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2307,7 +2313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量代表批次或生产周期的质量，或依据同一水流的密度和温度记录将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2324,7 +2330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2339,7 +2345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2354,7 +2360,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2369,7 +2375,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2384,7 +2390,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2399,7 +2405,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2414,7 +2420,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2429,7 +2435,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2444,7 +2450,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2459,7 +2465,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2474,7 +2480,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2489,7 +2495,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据代表批次或生产周期的校准秤、储罐、领用、转序、发运、实验室或废物记录计量该具名交换的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2512,7 +2518,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2527,7 +2533,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2542,7 +2548,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2557,7 +2563,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或通过物料平衡核算该具名废物的数量，并保留处理去向和批次身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2574,7 +2580,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据校准秤、容器、转序记录或批次物料平衡计量或核算该具名产出的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2589,7 +2595,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一采样期匹配的处理后水量和该具名污染物实验室浓度计算，并显式换算单位
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2604,7 +2610,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一采样期匹配的处理后水量和该具名污染物实验室浓度计算，并显式换算单位
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2619,7 +2625,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一采样期匹配的处理后水量和该具名污染物实验室浓度计算，并显式换算单位
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2634,7 +2640,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一采样期匹配的处理后水量和该具名污染物实验室浓度计算，并显式换算单位
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2649,7 +2655,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一采样期匹配的处理后水量和该具名污染物实验室浓度计算，并显式换算单位
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2664,7 +2670,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一采样期匹配的处理后水量和该具名污染物实验室浓度计算，并显式换算单位
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2679,7 +2685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一采样期匹配的处理后水量和该具名污染物实验室浓度计算，并显式换算单位
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2694,7 +2700,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2709,7 +2715,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2724,7 +2730,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的燃料、气体或过程记录以及有记录的适用因子或质量平衡，单独计算该具名基本物质；不得把 BREF 性能值作为清单因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 设施门口净合格鲜或冷藏火鸡肉，不含包装质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
@@ -2743,18 +2749,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_turkey_receipt` | `turkey_receipt_and_lairage` | 活火鸡、水、电力、验收禽只、死亡、粪便和暂养废水 | 地磅、禽群、仪表、死亡、粪便、清洗与转序记录 | 供应方；禽群 id；交付 id；接收时间；活重；作为背景保留的禽只数；验收质量；到厂死亡质量；水；电力；粪便；废水；去向；校准 id | 把每次交付和禽群记录与校准进厂质量及代表屠宰批次关联 | kg；kWh | 每次交付和每个屠宰批次 | 完整代表屠宰期 | 服务于产品的每个接收点和暂养区 | 仅汇总兼容禽群并保持每项具名交换独立；批次核对后归一化 | 地磅校准、交付单、禽群记录、死亡记录、仪表记录、废物联单和签字核对 |
-| `cp_slaughter_operations` | `slaughter_bleeding_defeathering_evisceration` | 验收禽只、工艺投入、胴体、每项共产品、每项废物、废水和空气排放 | 屠宰线、秤、仪表、燃料、气体、检验、容器、废水和烟气记录 | 验收活重；水；电力；蒸汽；热水；每种燃料；致昏气体；去内脏胴体；每项具名共产品；每项具名废物；废水；燃料因子；烟气结果；运行时间；去向 | 在同一批次或周期边界上采集原子化产线记录，并核对活禽物料平衡 | kg；kWh；MJ | 每个屠宰批次或周期，并与公用工程期间核对 | 完整代表屠宰期 | 每条屠宰线、公用工程系统和排放点 | 仅汇总相同交换；以有记录的因果驱动因素分配共用公用工程，并保留逐燃料计算 | 校准、批次单、检验记录、仪表、发票、气体记录、烟气记录、因子来源、废物联单和物料平衡批准 |
-| `cp_carcass_dressing` | `carcass_dressing` | 去内脏胴体、水、电力、已整理胴体、颈、脂、皮、判废肉和废水 | 产线秤、水表、电表、检验、转序、废物和排放记录 | 去内脏质量；水；电力；已整理质量；颈；脂；皮；判废肉；废水；期初滞留；期末滞留；校准 id | 对同一整理批次的每项具名交换进行计量和核对 | kg；kWh | 每个批次或周期 | 完整代表生产期 | 每条胴体整理线 | 仅汇总相同产品形态，并把核对后总量归一化至参考产品 | 秤和仪表校准、检验日志、转序记录、废物联单、排放记录和核对 |
-| `cp_chilling_refrigeration` | `chilling_and_cold_storage` | 胴体、水、冰、电力、每种制冷剂、废水、压缩机油和冷藏产出 | 冷却器、冷库、水、冰、电力、温度、制冷剂服务、油和排放记录 | 胴体质量；水；冰；电力；产品温度；储存时间；制冷剂身份；期初充注；补充；回收；期末充注；转移；废水；压缩机油；校准 id | 为代表批次和期间匹配产品、水、能源、温度与回路级制冷剂记录 | kg；kWh | 每个批次及每次制冷剂服务事件；每月核对公用工程 | 完整代表冷却与储存期 | 每台冷却器、冷库和制冷回路 | 保持每种制冷剂身份独立；仅汇总兼容产品状态并归一化至参考产品 | 仪表与传感器校准、温度日志、服务记录、采购记录、回收记录、油品联单和制冷剂平衡 |
-| `cp_cutting_portioning` | `cutting_and_portioning` | 冷藏胴体、水、电力、每种肉分割件、每项共产品、判废肉和废水 | 分割线、秤、仪表、规格、检验、转序、废物和排放记录 | 冷藏胴体投入；水；电力；胸肉；大腿肉；小腿肉；翅肉；边料；脂；骨；皮；判废肉；废水；期初滞留；期末滞留 | 对同一分割批次的每种具名分割件和残余流进行核对 | kg；kWh | 每个分割批次或周期 | 完整代表分割期 | 每条分割线和产品规格 | 不得汇总不同分割件、带骨状态或带皮状态；仅归一化兼容的已核对批次 | 秤和仪表校准、分割规格、批次单、检验记录、转序记录、废物联单和核对 |
-| `cp_packaging_release` | `packaging_and_release` | 每种产品形态、电力、每个包装组件、每种包装气体、参考产品、包装废物和气体吹扫 | 包装 BOM、领用、退料、灌装、气体、仪表、秤、废物和发运记录 | 产品形态；散装投入；电力；组件身份；组件数量；组件质量；领用；退回；未用；气体身份；气体用量；吹扫；净放行产品；不合格产品；包装废物；批次 id | 对同一批次的产品、每个包装组件、包装气体和净发运质量进行核对 | kg；kWh；换算前保留件数 | 每个包装批次或散装发运 | 完整代表放行期 | 每条包装线和散装放行点 | 以实测组件质量换算件数；保持每种材料和气体独立；参考质量不含包装 | 批准 BOM、秤和仪表校准、领退料记录、气体记录、废物联单和发运记录 |
-| `cp_cleaning_disinfection` | `cleaning_and_disinfection` | 水、电力、蒸汽、热水、每种燃料、每种化学品、每股卫生废水、地面清扫物和燃烧排放 | 清洗控制器、水、能源、燃料、投加、化学品领用、废水、清扫物和烟气记录 | 周期 id；设备回路；水；电力；蒸汽；热水；每种燃料；化学品身份；浓度；剂量；回用；废水身份；废水质量；清扫物；燃料因子；烟气结果；去向 | 采集周期级原子投入和产出，仅分配可归属于代表设备和期间的周期 | kg；kWh；MJ | 每个卫生周期或排放事件，并与公用工程期间核对 | 与代表屠宰生产相同的期间 | 每条卫生回路、公用工程系统和排放点 | 保持载体、燃料、化学品、废水和排放独立；仅归一化可归属周期 | 控制器导出、仪表校准、燃料发票、投加记录、化学品台账、排放日志、烟气记录、废物联单和分配工作表 |
-| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | 每股废水投入、处理投入、残余物、处理后水、水污染物和处理空气排放 | 进水、投加、能源、流量、实验室、污泥、油脂、烟气或气体和排放记录 | 废水身份；进水体积；电力；水；每种化学品；剂量；处理后流量；BOD5；COD；TSS；总氮；总磷；氯化物；铵；筛渣；DAF 污泥；生物污泥；油脂；甲烷；生物源二氧化碳；氧化亚氮；采样时间 | 把每项流量和实验室结果与同一处理和采样期匹配，并显式换算单位 | kg；kWh；换算前保留浓度单位 | 每个处理批次、排放、采样或监测事件 | 完整代表处理期 | 每套场内处理系统和排放点 | 保持每股进水、化学品、残余物、污染物和空气排放独立；按实测体积和负荷分配 | 流量计校准、投加记录、实验室报告、样品流转记录、污泥联单、气体记录、排放许可记录和分配工作表 |
+| `cp_live_turkey_receipt` | `turkey_receipt_and_lairage` | 活火鸡、水、电力、验收禽只、死亡、粪便和暂养废水 | 地磅、禽群、仪表、死亡、粪便、清洗与转序记录 | 供应方；禽群 id；交付 id；接收时间；活重；作为背景保留的禽只数；验收质量；到厂死亡质量；水；电力；粪便；废水；去向；校准 id | 把每次交付和禽群记录与校准进厂质量及代表屠宰批次关联。仅汇总兼容禽群并保持每项具名交换独立；批次核对后归一化 | kg；kWh | 每次交付和每个屠宰批次 | 完整代表屠宰期 | 服务于产品的每个接收点和暂养区 | 每 1 kg 参考流 | 地磅校准、交付单、禽群记录、死亡记录、仪表记录、废物联单和签字核对 |
+| `cp_slaughter_operations` | `slaughter_bleeding_defeathering_evisceration` | 验收禽只、工艺投入、胴体、每项共产品、每项废物、废水和空气排放 | 屠宰线、秤、仪表、燃料、气体、检验、容器、废水和烟气记录 | 验收活重；水；电力；蒸汽；热水；每种燃料；致昏气体；去内脏胴体；每项具名共产品；每项具名废物；废水；燃料因子；烟气结果；运行时间；去向 | 在同一批次或周期边界上采集原子化产线记录，并核对活禽物料平衡。仅汇总相同交换；以有记录的因果驱动因素分配共用公用工程，并保留逐燃料计算 | kg；kWh；MJ | 每个屠宰批次或周期，并与公用工程期间核对 | 完整代表屠宰期 | 每条屠宰线、公用工程系统和排放点 | 每 1 kg 参考流 | 校准、批次单、检验记录、仪表、发票、气体记录、烟气记录、因子来源、废物联单和物料平衡批准 |
+| `cp_carcass_dressing` | `carcass_dressing` | 去内脏胴体、水、电力、已整理胴体、颈、脂、皮、判废肉和废水 | 产线秤、水表、电表、检验、转序、废物和排放记录 | 去内脏质量；水；电力；已整理质量；颈；脂；皮；判废肉；废水；期初滞留；期末滞留；校准 id | 对同一整理批次的每项具名交换进行计量和核对。仅汇总相同产品形态，并把核对后总量归一化至参考产品 | kg；kWh | 每个批次或周期 | 完整代表生产期 | 每条胴体整理线 | 每 1 kg 参考流 | 秤和仪表校准、检验日志、转序记录、废物联单、排放记录和核对 |
+| `cp_chilling_refrigeration` | `chilling_and_cold_storage` | 胴体、水、冰、电力、每种制冷剂、废水、压缩机油和冷藏产出 | 冷却器、冷库、水、冰、电力、温度、制冷剂服务、油和排放记录 | 胴体质量；水；冰；电力；产品温度；储存时间；制冷剂身份；期初充注；补充；回收；期末充注；转移；废水；压缩机油；校准 id | 为代表批次和期间匹配产品、水、能源、温度与回路级制冷剂记录。保持每种制冷剂身份独立；仅汇总兼容产品状态并归一化至参考产品 | kg；kWh | 每个批次及每次制冷剂服务事件；每月核对公用工程 | 完整代表冷却与储存期 | 每台冷却器、冷库和制冷回路 | 每 1 kg 参考流 | 仪表与传感器校准、温度日志、服务记录、采购记录、回收记录、油品联单和制冷剂平衡 |
+| `cp_cutting_portioning` | `cutting_and_portioning` | 冷藏胴体、水、电力、每种肉分割件、每项共产品、判废肉和废水 | 分割线、秤、仪表、规格、检验、转序、废物和排放记录 | 冷藏胴体投入；水；电力；胸肉；大腿肉；小腿肉；翅肉；边料；脂；骨；皮；判废肉；废水；期初滞留；期末滞留 | 对同一分割批次的每种具名分割件和残余流进行核对。不得汇总不同分割件、带骨状态或带皮状态；仅归一化兼容的已核对批次 | kg；kWh | 每个分割批次或周期 | 完整代表分割期 | 每条分割线和产品规格 | 每 1 kg 参考流 | 秤和仪表校准、分割规格、批次单、检验记录、转序记录、废物联单和核对 |
+| `cp_packaging_release` | `packaging_and_release` | 每种产品形态、电力、每个包装组件、每种包装气体、参考产品、包装废物和气体吹扫 | 包装 BOM、领用、退料、灌装、气体、仪表、秤、废物和发运记录 | 产品形态；散装投入；电力；组件身份；组件数量；组件质量；领用；退回；未用；气体身份；气体用量；吹扫；净放行产品；不合格产品；包装废物；批次 id | 对同一批次的产品、每个包装组件、包装气体和净发运质量进行核对。以实测组件质量换算件数；保持每种材料和气体独立；参考质量不含包装 | kg；kWh；换算前保留件数 | 每个包装批次或散装发运 | 完整代表放行期 | 每条包装线和散装放行点 | 每 1 kg 参考流 | 批准 BOM、秤和仪表校准、领退料记录、气体记录、废物联单和发运记录 |
+| `cp_cleaning_disinfection` | `cleaning_and_disinfection` | 水、电力、蒸汽、热水、每种燃料、每种化学品、每股卫生废水、地面清扫物和燃烧排放 | 清洗控制器、水、能源、燃料、投加、化学品领用、废水、清扫物和烟气记录 | 周期 id；设备回路；水；电力；蒸汽；热水；每种燃料；化学品身份；浓度；剂量；回用；废水身份；废水质量；清扫物；燃料因子；烟气结果；去向 | 采集周期级原子投入和产出，仅分配可归属于代表设备和期间的周期。保持载体、燃料、化学品、废水和排放独立；仅归一化可归属周期 | kg；kWh；MJ | 每个卫生周期或排放事件，并与公用工程期间核对 | 与代表屠宰生产相同的期间 | 每条卫生回路、公用工程系统和排放点 | 每 1 kg 参考流 | 控制器导出、仪表校准、燃料发票、投加记录、化学品台账、排放日志、烟气记录、废物联单和分配工作表 |
+| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | 每股废水投入、处理投入、残余物、处理后水、水污染物和处理空气排放 | 进水、投加、能源、流量、实验室、污泥、油脂、烟气或气体和排放记录 | 废水身份；进水体积；电力；水；每种化学品；剂量；处理后流量；BOD5；COD；TSS；总氮；总磷；氯化物；铵；筛渣；DAF 污泥；生物污泥；油脂；甲烷；生物源二氧化碳；氧化亚氮；采样时间 | 把每项流量和实验室结果与同一处理和采样期匹配，并显式换算单位。保持每股进水、化学品、残余物、污染物和空气排放独立；按实测体积和负荷分配 | kg；kWh；换算前保留浓度单位 | 每个处理批次、排放、采样或监测事件 | 完整代表处理期 | 每套场内处理系统和排放点 | 每 1 kg 参考流 | 流量计校准、投加记录、实验室报告、样品流转记录、污泥联单、气体记录、排放许可记录和分配工作表 |
 
 ### 计算规则
 

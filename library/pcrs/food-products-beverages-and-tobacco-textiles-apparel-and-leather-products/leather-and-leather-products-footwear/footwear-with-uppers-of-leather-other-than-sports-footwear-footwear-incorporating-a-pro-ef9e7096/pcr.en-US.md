@@ -39,7 +39,7 @@ Sports footwear, footwear incorporating a protective metal toe-cap, miscellaneou
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Other Leather Shoes `985ca5fa-699a-411e-b304-0398fc7b4865` |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Number of items unit group `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -104,7 +104,7 @@ Record the finished leather entering upper cutting. Declare animal species, tann
 - Amount rule: measured gross input mass from lot issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -119,7 +119,7 @@ Record finished lining leather only when used. Keep it separate from upper leath
 - Amount rule: measured gross input mass from lot issue and return records; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -134,7 +134,7 @@ Record the vulcanized rubber outsole or outsole blank when this construction is 
 - Amount rule: measured received and issued mass; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -149,7 +149,7 @@ Record the polyurethane outsole or outsole compound when this construction is us
 - Amount rule: measured received and issued mass; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -164,7 +164,7 @@ Record the thermoplastic polyurethane outsole or compound when this construction
 - Amount rule: measured received and issued mass; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -179,7 +179,7 @@ Record the ethylene-vinyl acetate foam midsole or sheet when used.
 - Amount rule: measured received and issued mass; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -194,7 +194,7 @@ Record metered grid electricity attributable to cutting, skiving, forming, and c
 - Amount rule: submetered electricity or allocated meter total for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -213,7 +213,7 @@ Record the net mass of cut leather upper components transferred to stitching.
 - Amount rule: measured transfer mass reconciled to leather input and cutting offcuts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_yield_records`
@@ -230,7 +230,7 @@ Record leather offcuts leaving cutting as one waste stream, with destination and
 - Amount rule: weighed leather offcuts by product lot or reconciled production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -245,7 +245,7 @@ Record vulcanized rubber offcuts separately from other sole-material wastes.
 - Amount rule: weighed waste; not applicable when no vulcanized rubber is cut
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -260,7 +260,7 @@ Record polyurethane outsole scrap separately from other polymer wastes.
 - Amount rule: weighed waste; not applicable when no polyurethane outsole is prepared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -275,7 +275,7 @@ Record thermoplastic polyurethane outsole scrap separately from other polymer wa
 - Amount rule: weighed waste; not applicable when no thermoplastic polyurethane outsole is prepared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -290,7 +290,7 @@ Record ethylene-vinyl acetate foam offcuts separately from other polymer wastes.
 - Amount rule: weighed waste; not applicable when no ethylene-vinyl acetate foam is prepared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -311,7 +311,7 @@ Record the cut leather upper components received from preparation.
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_yield_records`
@@ -326,7 +326,7 @@ Record polyester sewing thread used in the upper; other actual thread materials 
 - Amount rule: issued mass less documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -341,7 +341,7 @@ Record metered grid electricity attributable to stitching and upper subassembly.
 - Amount rule: submetered electricity or allocated meter total for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -360,7 +360,7 @@ Record the stitched leather upper assembly transferred to final assembly.
 - Amount rule: measured transfer mass and accepted upper count
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_yield_records`
@@ -377,7 +377,7 @@ Record polyester thread trimmings separately from leather offcuts and rejected u
 - Amount rule: weighed or reconciled thread trimmings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -398,7 +398,7 @@ Record the stitched leather upper assembly entering lasting and final assembly.
 - Amount rule: measured transfer mass and accepted upper count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_yield_records`
@@ -413,7 +413,7 @@ Record cellulose insole board incorporated into the declared product.
 - Amount rule: issued mass less documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -428,7 +428,7 @@ Record polyester shoelaces when fitted; other lace materials require separate at
 - Amount rule: issued quantity converted to mass using product-specific component records; not applicable for laceless models
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_material_records`
@@ -443,7 +443,7 @@ Record steel eyelets when fitted; other eyelet materials require separate atomic
 - Amount rule: issued count converted to mass using measured component mass; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_material_records`
@@ -458,7 +458,7 @@ Record solvent-borne polyurethane footwear adhesive when used and retain its for
 - Amount rule: issued mass less returns and separately weighed residue; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -473,7 +473,7 @@ Record water-borne polyurethane footwear adhesive separately from solvent-borne 
 - Amount rule: issued mass less returns and separately weighed residue; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -488,7 +488,7 @@ Record water-borne acrylic finish when applied to the assembled footwear.
 - Amount rule: issued mass less returns and separately weighed residue; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -503,7 +503,7 @@ Record process water used for cleaning or water-based finishing; do not combine 
 - Amount rule: submetered or reconciled supplied volume; not applicable when no process water is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -518,7 +518,7 @@ Record grid electricity attributable to lasting, sole attachment, assembly, fini
 - Amount rule: submetered electricity or allocated meter total for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -533,7 +533,7 @@ Record purchased steam as its own carrier when supplied to the process.
 - Amount rule: metered steam energy or mass converted with documented pressure and enthalpy; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -548,7 +548,7 @@ Record purchased heat separately from steam and fuels.
 - Amount rule: metered purchased heat; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -563,7 +563,7 @@ Record natural gas combusted on site separately from electricity, steam, and pur
 - Amount rule: metered or invoiced volume converted with supplier net calorific value; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -578,7 +578,7 @@ Record HFC-134a charged to directly attributable cooling equipment; other refrig
 - Amount rule: service-record charge attributable to the declared process; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -597,7 +597,7 @@ Record conforming whole other leather-upper footwear transferred to packaging.
 - Amount rule: accepted output count before packaging, using the declared Item(s) convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_records`
@@ -614,7 +614,7 @@ Record unused or cured polyurethane adhesive residue transferred as waste.
 - Amount rule: weighed residue from containers, mixing, and application; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -629,7 +629,7 @@ Record rejected whole leather-upper footwear separately from component offcuts.
 - Amount rule: rejected count using the same Item(s) convention as conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -644,7 +644,7 @@ Record wastewater discharged from controlled cleaning or water-based finishing a
 - Amount rule: metered or balance-derived discharge volume; not applicable when no process wastewater is generated
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -661,7 +661,7 @@ Record acetone released to air from adhesives or finishing when acetone is prese
 - Amount rule: compound-specific measured release or calculation from formulation, use, capture, transfer, and retention records; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -676,7 +676,7 @@ Record ethyl acetate released to air when present; keep it separate from acetone
 - Amount rule: compound-specific measured release or calculation from formulation, use, capture, transfer, and retention records; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -691,7 +691,7 @@ Record toluene released to air when present; keep it separate from acetone and e
 - Amount rule: compound-specific measured release or calculation from formulation, use, capture, transfer, and retention records; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -706,7 +706,7 @@ Record HFC-134a leakage to air from directly attributable cooling equipment; oth
 - Amount rule: charge minus recovered mass and documented stock change; not applicable when HFC-134a is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -727,7 +727,7 @@ Record the conforming whole footwear received from final assembly and finishing.
 - Amount rule: accepted transfer count using the declared Item(s) convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_records`
@@ -742,7 +742,7 @@ Record the paperboard shoe box supplied with the reference product.
 - Amount rule: issued count converted with measured empty-box mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -757,7 +757,7 @@ Record tissue paper used inside the shoe box.
 - Amount rule: issued mass or count converted with measured sheet mass; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -772,7 +772,7 @@ Record the allocated corrugated board shipping carton mass for outbound grouping
 - Amount rule: carton mass divided by the documented number of reference items packed in that carton
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -787,7 +787,7 @@ Record low-density polyethylene film used in packaging separately from paper mat
 - Amount rule: issued mass less documented returns; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -802,7 +802,7 @@ Record grid electricity attributable to packaging equipment.
 - Amount rule: submetered electricity or allocated meter total for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -816,12 +816,14 @@ Record grid electricity attributable to packaging equipment.
 
 This is the whole packaged reference product and must not be replaced by a shoe part, leather intermediate, use service, or a narrower footwear type.
 
+Output measurement — exactly 1 Item(s) of conforming packaged output after normalization, using the declared counting convention.
+
 - Selected flow: Other Leather Shoes `985ca5fa-699a-411e-b304-0398fc7b4865`
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: exactly 1 Item(s) of conforming packaged output after normalization, using the declared counting convention
+- Amount rule: 1 Item(s)
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 Item(s) reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output_records`
@@ -838,7 +840,7 @@ Record damaged or rejected paperboard shoe boxes leaving packaging as waste.
 - Amount rule: weighed rejected boxes or rejected count converted with measured box mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -853,7 +855,7 @@ Record rejected low-density polyethylene film separately from paperboard waste.
 - Amount rule: weighed waste film; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 Item(s) conforming packaged output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -871,20 +873,22 @@ Record rejected low-density polyethylene film separately from paperboard waste.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_material_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | incorporated material or component | BOM, purchase, issue, return, and stock records | material identity; supplier; lot; issued quantity; returned quantity; stock change; component count; measured unit mass | reconcile product BOM to stores and production records | kg and item count | each lot, aggregated monthly | full declared production period | all sites and contractors producing the declared item | gross issues minus returns and stock increase, normalized to conforming output | approved BOM; invoices; issue slips; scale calibration; supplier specification |
-| `cp_component_yield_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | intermediate transfer and yield | batch transfer and acceptance records | input mass; transferred mass; accepted count; rejected count; work-in-progress change | reconcile each component stage by batch or production period | kg and item count | each batch, aggregated monthly | full declared production period | every controlled or outsourced component stage | transferred output plus specific waste and stock change reconciles to input | signed transfer records; batch traveller; acceptance record |
-| `cp_utility_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing`; `packaging` | electricity, steam, purchased heat, fuel, or water | meters, invoices, and operating logs | carrier identity; meter start and end; invoice quantity; equipment hours; production count; conversion factor | read dedicated meters where available; otherwise allocate a reconciled shared meter using the applicable allocation rule | kWh, MJ, m3 | meter interval or invoice period, aggregated monthly | full declared production period | all included production and directly attributable support areas | carrier-specific total normalized to conforming output; no carrier netting | meter calibration; invoices; meter map; conversion record |
-| `cp_chemical_records` | `final_assembly_finishing` | adhesive or finish | formulation, SDS, issue, return, and residue records | product name; supplier; formulation; density; issued mass; returned mass; residue mass | reconcile each chemical product separately | kg | each batch, aggregated monthly | full declared production period | all assembly and finishing sites | issued mass minus returns, with residue and emissions separately reported | current SDS; formulation statement; calibrated scale; issue record |
-| `cp_refrigerant_records` | `final_assembly_finishing` | HFC-134a charge and release | equipment inventory and service records | equipment id; refrigerant identity; opening stock; charge; recovery; closing stock | equipment-level refrigerant balance | kg | each service event and annual reconciliation | full declared production period | directly attributable cooling equipment | charge minus recovery and stock increase equals calculated release, with discrepancy disclosed | service certificate; cylinder log; equipment register |
-| `cp_waste_records` | all included processes | material-specific waste | weigh tickets and destination records | waste identity; process; mass or count; container tare; destination; treatment route | weigh each segregated stream or use documented count-to-mass conversion | kg or Item(s) | each shipment, aggregated monthly | full declared production period | all included sites and contractors | sum by row_id and destination, normalized to conforming output | calibrated scale; weigh ticket; waste transfer note |
-| `cp_water_wastewater_records` | `final_assembly_finishing` | process water and wastewater | water meters, discharge meters, and treatment records | supplied volume; discharged volume; stock or evaporation adjustment; destination | separate supply and discharge measurements with a documented water balance | m3 | meter interval, aggregated monthly | full declared production period | assembly and finishing areas using water | normalize each stream separately to conforming output | meter calibration; discharge record; treatment invoice |
-| `cp_direct_emission_records` | `final_assembly_finishing` | compound-specific air emission | SDS, formulation, use, capture, recovery, transfer, and monitoring records | compound identity; concentration; product use; captured mass; transferred mass; retained mass; measured exhaust concentration and flow when available | calculate or measure each emitted compound separately | kg | each formulation and monitoring period, aggregated monthly | full declared production period | all adhesive, cleaning, and finishing emission points | compound input minus captured, transferred, retained, and stock-change mass; reconcile with monitoring | SDS; formulation; monitoring report; capture and waste records |
-| `cp_packaging_records` | `packaging` | packaging component | packaging specification, issue, and rejection records | packaging identity; component count; measured empty mass; items per carton; issued quantity; rejected quantity | component-specific count and mass reconciliation | kg and item count | each packaging lot, aggregated monthly | full declared production period | all packaging sites | net issued packaging normalized to conforming packaged output | packaging specification; scale record; issue and rejection log |
-| `cp_product_output_records` | `final_assembly_finishing`; `packaging` | reference and intermediate footwear output | production, quality acceptance, and packaging records | accepted count; rejected count; physical-shoe count; marketed-pair count; Item(s) convention; model; size | reconcile assembly output, packaging input, and packaged output | Item(s) and physical-shoe count | each batch, aggregated monthly | full declared production period | all final assembly and packaging sites | accepted packaged output is the normalization denominator; discrepancies are investigated | production order; quality release; packaging record; counting-convention statement |
+| `cp_bom_material_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | incorporated material or component | BOM, purchase, issue, return, and stock records | material identity; supplier; lot; issued quantity; returned quantity; stock change; component count; measured unit mass | reconcile product BOM to stores and production records. gross issues minus returns and stock increase, normalized to conforming output | kg and item count | each lot, aggregated monthly | full declared production period | all sites and contractors producing the declared item | per reference flow | approved BOM; invoices; issue slips; scale calibration; supplier specification |
+| `cp_component_yield_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | intermediate transfer and yield | batch transfer and acceptance records | input mass; transferred mass; accepted count; rejected count; work-in-progress change | reconcile each component stage by batch or production period. transferred output plus specific waste and stock change reconciles to input | kg and item count | each batch, aggregated monthly | full declared production period | every controlled or outsourced component stage | per reference flow | signed transfer records; batch traveller; acceptance record |
+| `cp_utility_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing`; `packaging` | electricity, steam, purchased heat, fuel, or water | meters, invoices, and operating logs | carrier identity; meter start and end; invoice quantity; equipment hours; production count; conversion factor | read dedicated meters where available; otherwise allocate a reconciled shared meter using the applicable allocation rule. carrier-specific total normalized to conforming output; no carrier netting | kWh, MJ, m3 | meter interval or invoice period, aggregated monthly | full declared production period | all included production and directly attributable support areas | per reference flow | meter calibration; invoices; meter map; conversion record |
+| `cp_chemical_records` | `final_assembly_finishing` | adhesive or finish | formulation, SDS, issue, return, and residue records | product name; supplier; formulation; density; issued mass; returned mass; residue mass | reconcile each chemical product separately. issued mass minus returns, with residue and emissions separately reported | kg | each batch, aggregated monthly | full declared production period | all assembly and finishing sites | per reference flow | current SDS; formulation statement; calibrated scale; issue record |
+| `cp_refrigerant_records` | `final_assembly_finishing` | HFC-134a charge and release | equipment inventory and service records | equipment id; refrigerant identity; opening stock; charge; recovery; closing stock | equipment-level refrigerant balance. charge minus recovery and stock increase equals calculated release, with discrepancy disclosed | kg | each service event and annual reconciliation | full declared production period | directly attributable cooling equipment | per reference flow | service certificate; cylinder log; equipment register |
+| `cp_waste_records` | all included processes | material-specific waste | weigh tickets and destination records | waste identity; process; mass or count; container tare; destination; treatment route | weigh each segregated stream or use documented count-to-mass conversion. sum by row_id and destination, normalized to conforming output | kg or Item(s) | each shipment, aggregated monthly | full declared production period | all included sites and contractors | per reference flow | calibrated scale; weigh ticket; waste transfer note |
+| `cp_water_wastewater_records` | `final_assembly_finishing` | process water and wastewater | water meters, discharge meters, and treatment records | supplied volume; discharged volume; stock or evaporation adjustment; destination | separate supply and discharge measurements with a documented water balance. normalize each stream separately to conforming output | m3 | meter interval, aggregated monthly | full declared production period | assembly and finishing areas using water | per reference flow | meter calibration; discharge record; treatment invoice |
+| `cp_direct_emission_records` | `final_assembly_finishing` | compound-specific air emission | SDS, formulation, use, capture, recovery, transfer, and monitoring records | compound identity; concentration; product use; captured mass; transferred mass; retained mass; measured exhaust concentration and flow when available | calculate or measure each emitted compound separately. compound input minus captured, transferred, retained, and stock-change mass; reconcile with monitoring | kg | each formulation and monitoring period, aggregated monthly | full declared production period | all adhesive, cleaning, and finishing emission points | per reference flow | SDS; formulation; monitoring report; capture and waste records |
+| `cp_packaging_records` | `packaging` | packaging component | packaging specification, issue, and rejection records | packaging identity; component count; measured empty mass; items per carton; issued quantity; rejected quantity | component-specific count and mass reconciliation. net issued packaging normalized to conforming packaged output | kg and item count | each packaging lot, aggregated monthly | full declared production period | all packaging sites | per reference flow | packaging specification; scale record; issue and rejection log |
+| `cp_product_output_records` | `final_assembly_finishing`; `packaging` | reference and intermediate footwear output | production, quality acceptance, and packaging records | accepted count; rejected count; physical-shoe count; marketed-pair count; Item(s) convention; model; size | reconcile assembly output, packaging input, and packaged output. accepted packaged output is the normalization denominator; discrepancies are investigated | Item(s) and physical-shoe count | each batch, aggregated monthly | full declared production period | all final assembly and packaging sites | per reference flow | production order; quality release; packaging record; counting-convention statement |
 
 ### Calculation Rules
 

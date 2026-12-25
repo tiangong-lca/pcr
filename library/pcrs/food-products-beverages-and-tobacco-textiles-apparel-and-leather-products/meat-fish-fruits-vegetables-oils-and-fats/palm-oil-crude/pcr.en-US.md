@@ -41,7 +41,7 @@ The PCR applies to batch, semi-continuous, and continuous routes. The dataset mu
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Palm oil, crude `c25748fe-ebcf-4a0e-bcf9-544edb1645b1` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Fresh fruit bunches cross the mill foreground boundary as the principal raw-mate
 - Amount rule: measured weighbridge or calibrated scale mass received, adjusted for documented rejects and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ffb_receipt`
@@ -129,7 +129,7 @@ Record water and externally supplied steam used to sterilize or cook fruit. Inte
 - Amount rule: metered use or calculated use from calibrated batch volume, cycle count, and condensate return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_energy_records`
@@ -157,7 +157,7 @@ Record the mass transferred to digestion and pressing as an internal product flo
 - Amount rule: measured transfer mass or mass balance from received fruit, rejected fruit, empty bunches, condensate, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coproduct_residue_records`
@@ -174,7 +174,7 @@ Record separated empty bunches and rejected or spoiled fruit by actual destinati
 - Amount rule: measured mass by disposition or documented mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coproduct_residue_records`
@@ -189,7 +189,7 @@ Record condensate or wastewater leaving fruit preparation and link it to reuse, 
 - Amount rule: measured flow or calculated tank and cycle balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_emissions`
@@ -210,7 +210,7 @@ Receive the internal prepared-fruit transfer from `ffb_reception_preparation` on
 - Amount rule: equal to `prepared_fruit_transfer` after documented transfer losses and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coproduct_residue_records`
@@ -225,7 +225,7 @@ Record hot-water dilution, equipment cleaning, and other water used in extractio
 - Amount rule: metered water or calculated use from calibrated vessel volume and operating cycles
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_energy_records`
@@ -249,7 +249,7 @@ Record electricity used by digesters, presses, pumps, screens, centrifuges, kern
 - Amount rule: submetered use or calculated allocation from mill meter readings and documented equipment operating data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_energy_records`
@@ -272,12 +272,14 @@ Record electricity used by digesters, presses, pumps, screens, centrifuges, kern
 
 Record saleable crude palm oil after clarification and drying and before refining or fractionation. Off-spec oil and recovered technical oil are recorded separately.
 
+Output measurement — fixed reference amount based on calibrated tank, scale, or custody-transfer records.
+
 - Selected flow: Palm oil, crude `c25748fe-ebcf-4a0e-bcf9-544edb1645b1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount based on calibrated tank, scale, or custody-transfer records
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -291,7 +293,7 @@ Record dry recovered palm kernels as a co-product when they leave the mill for f
 - Amount rule: measured dispatch mass plus stock change, corrected only with recorded moisture data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_residue_records`
@@ -308,7 +310,7 @@ Record fibre and shells separately where measured, including quantities used as 
 - Amount rule: measured mass by residue type and destination or documented mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coproduct_residue_records`
@@ -323,7 +325,7 @@ Record wastewater, sludge, and oil-bearing liquid sent to recovery, treatment, l
 - Amount rule: measured flow and sampled composition or calculated water balance with documented uncertainty
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_emissions`
@@ -353,7 +355,7 @@ Record fibre, shells, or empty bunches used in mill boilers as internal transfer
 - Amount rule: measured feed mass by residue type and moisture content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_energy_records`
@@ -368,7 +370,7 @@ Record all purchased fossil or biogenic fuel and electricity used for steam, pow
 - Amount rule: invoice, calibrated meter, or tank-dip records by energy carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_energy_records`
@@ -394,7 +396,7 @@ Receive mill effluent, empty bunches, fibre, shells, ash, and other residues by 
 - Amount rule: equal to recorded upstream residue transfers after documented recovery and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_emissions`
@@ -413,7 +415,7 @@ Record useful steam and electricity generated on site and transferred to mill op
 - Amount rule: metered generation and internal delivery, with conversion efficiency documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_energy_records`
@@ -428,7 +430,7 @@ Record each exported co-product separately with its mass or energy, destination,
 - Amount rule: measured dispatch quantity plus stock change by co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_residue_records`
@@ -445,7 +447,7 @@ Record final wastes by type and actual treatment or disposal route. Ash, sludge,
 - Amount rule: measured dispatch mass or documented treatment mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_emissions`
@@ -462,7 +464,7 @@ Record measured emissions or calculate them from collected fuel, treatment, and 
 - Amount rule: direct measurement or activity data multiplied by a documented, study-selected emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_emissions`
@@ -477,7 +479,7 @@ Record final discharged water volume or mass and measured pollutant loads by rec
 - Amount rule: measured discharge multiplied by sampled concentration, with sampling coverage and detection-limit treatment documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude palm oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_emissions`
@@ -494,14 +496,16 @@ Record final discharged water volume or mass and measured pollutant loads by rec
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ffb_receipt` | `ffb_reception_preparation` | fresh fruit bunch receipt and origin | weighbridge ticket, supplier record, harvest or dispatch record | timestamp; supplier or estate; gross mass; tare mass; net mass; rejected mass; origin; transport mode and distance; receipt condition | calibrated weighbridge or scale reconciled to supplier and inventory records | kg | every delivery or batch | full reporting period | all fruit received by the declared mill | sum accepted net mass by origin; reconcile rejects and opening or closing stock | calibration certificate; ticket sequence check; supplier reconciliation |
-| `cp_water_energy_records` | all processes | water, electricity, fuel, steam, and internally generated energy | meter reading, invoice, tank record, fuel analysis, operating log | meter id; opening and closing reading; purchase quantity; fuel type; heating-value basis; biomass moisture; steam or electricity generation; internal delivery; downtime | calibrated meters and invoice or stock reconciliation; engineering calculation only from recorded operating data | kg water; kWh electricity; MJ fuel or steam | continuous or each receipt, aggregated monthly | full reporting period | all foreground operations and shared utilities | subtract documented non-PCR users and stock change; normalize attributable net use to crude palm oil output | meter calibration; invoices; fuel certificates; reconciliation worksheet |
-| `cp_coproduct_residue_records` | all processes | crude oil, kernels, internal transfers, co-products, residues, and stock changes | calibrated scale or tank record, dispatch note, laboratory moisture result, inventory record | flow type; origin process; destination; gross and net mass; moisture; quality grade; opening stock; closing stock; dispatch quantity; revenue status | direct weighing or calibrated tank volume with density and temperature record; documented mass balance where direct weighing is unavailable | kg | each batch or dispatch, aggregated monthly | full reporting period | all production lines, storage tanks, and residue destinations | sum by flow and destination; correct only with measured moisture, density, and stock data | scale or tank calibration; dispatch reconciliation; laboratory result; mass-balance review |
-| `cp_effluent_emissions` | `mill_energy_residue_management` | effluent, treatment, final waste, and direct emissions | flow meter, sampling result, fuel record, treatment log, waste manifest, emission monitoring record | flow or mass; sampling time; concentration; detection limit; treatment technology; capture or flare operation; fuel quantity; factor identity; discharge compartment; waste destination | continuous or batch flow measurement plus representative sampling; direct emissions monitoring or calculation from collected activity data and cited factors | kg; m3; kg substance; operating hours | continuous or each batch with sampling at a documented representative frequency | full reporting period including shutdown and upset events | every treatment unit, discharge point, boiler, generator, flare, and final waste route | calculate pollutant load as measured flow times concentration; aggregate by compartment and event; retain zeros only when measurement supports them | meter calibration; laboratory QA/QC; chain of custody; factor citation; treatment and flare logs; waste manifests |
+| `cp_ffb_receipt` | `ffb_reception_preparation` | fresh fruit bunch receipt and origin | weighbridge ticket, supplier record, harvest or dispatch record | timestamp; supplier or estate; gross mass; tare mass; net mass; rejected mass; origin; transport mode and distance; receipt condition | calibrated weighbridge or scale reconciled to supplier and inventory records. sum accepted net mass by origin; reconcile rejects and opening or closing stock | kg | every delivery or batch | full reporting period | all fruit received by the declared mill | per 1 kg reference flow | calibration certificate; ticket sequence check; supplier reconciliation |
+| `cp_water_energy_records` | all processes | water, electricity, fuel, steam, and internally generated energy | meter reading, invoice, tank record, fuel analysis, operating log | meter id; opening and closing reading; purchase quantity; fuel type; heating-value basis; biomass moisture; steam or electricity generation; internal delivery; downtime | calibrated meters and invoice or stock reconciliation; engineering calculation only from recorded operating data. subtract documented non-PCR users and stock change; normalize attributable net use to crude palm oil output | kg water; kWh electricity; MJ fuel or steam | continuous or each receipt, aggregated monthly | full reporting period | all foreground operations and shared utilities | per 1 kg reference flow | meter calibration; invoices; fuel certificates; reconciliation worksheet |
+| `cp_coproduct_residue_records` | all processes | crude oil, kernels, internal transfers, co-products, residues, and stock changes | calibrated scale or tank record, dispatch note, laboratory moisture result, inventory record | flow type; origin process; destination; gross and net mass; moisture; quality grade; opening stock; closing stock; dispatch quantity; revenue status | direct weighing or calibrated tank volume with density and temperature record; documented mass balance where direct weighing is unavailable. sum by flow and destination; correct only with measured moisture, density, and stock data | kg | each batch or dispatch, aggregated monthly | full reporting period | all production lines, storage tanks, and residue destinations | per 1 kg reference flow | scale or tank calibration; dispatch reconciliation; laboratory result; mass-balance review |
+| `cp_effluent_emissions` | `mill_energy_residue_management` | effluent, treatment, final waste, and direct emissions | flow meter, sampling result, fuel record, treatment log, waste manifest, emission monitoring record | flow or mass; sampling time; concentration; detection limit; treatment technology; capture or flare operation; fuel quantity; factor identity; discharge compartment; waste destination | continuous or batch flow measurement plus representative sampling; direct emissions monitoring or calculation from collected activity data and cited factors. calculate pollutant load as measured flow times concentration; aggregate by compartment and event; retain zeros only when measurement supports them | kg; m3; kg substance; operating hours | continuous or each batch with sampling at a documented representative frequency | full reporting period including shutdown and upset events | every treatment unit, discharge point, boiler, generator, flare, and final waste route | per 1 kg reference flow | meter calibration; laboratory QA/QC; chain of custody; factor citation; treatment and flare logs; waste manifests |
 
 ### Calculation Rules
 

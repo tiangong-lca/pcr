@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 以1 kg合格打印机净输出作为制造声明单位；保留型号特定的单台质量。 |
 | How well | 通过有记录的连接、进纸和打印质量验收；声明分辨率、打印宽度、速度及介质兼容性。 |
 | How long or cycle | 一个制造交付周期。不预设使用寿命及全寿命打印量；下游服务比较须采集这些信息。 |
-| reference_flow_link | finished_printer |
+| reference_flow_link | `finished_printer` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 与数据处理设备一起使用的其他打印机 `ab2017fe-300f-4fa2-ab9c-10bfd897b2d7` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,7 +96,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -110,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -124,7 +124,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -138,7 +138,7 @@ inclusion_condition：针式打印路线。采购的一体化机架、打印头�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -152,7 +152,7 @@ inclusion_condition：直接热敏或热转印路线。采购的一体化打印�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -166,7 +166,7 @@ inclusion_condition：直接热敏或热转印路线。采购的一体化打印�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -180,7 +180,7 @@ inclusion_condition：针式打印测试或随附初始色带盒。记录色带�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -194,7 +194,7 @@ inclusion_condition：使用蜡基色带的热转印路线。计量卷材领用�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -208,7 +208,7 @@ inclusion_condition：使用未涂布无机械木浆纸测试。称量工厂验�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -222,7 +222,7 @@ inclusion_condition：直接热敏测试。计量涂层纸而不含可重复使�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -236,7 +236,7 @@ inclusion_condition：随附瓦楞运输纸箱。纸箱质量单独记录，不�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -249,12 +249,14 @@ inclusion_condition：随附瓦楞运输纸箱。纸箱质量单独记录，不�
 
 出厂验收合格的完整打印机；参考输出为1 kg产品净重，包括声明的随附电源及初始色带盒，不包括运输包装。
 
+产出计量　以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
+
 - 选定流：与数据处理设备一起使用的其他打印机 `ab2017fe-300f-4fa2-ab9c-10bfd897b2d7`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -270,7 +272,7 @@ inclusion_condition：普通纸张测试废纸离开生产线。与热敏废纸�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -284,7 +286,7 @@ inclusion_condition：热敏测试纸被丢弃。记录涂层化学成分及实�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -298,7 +300,7 @@ inclusion_condition：测试中丢弃耗尽的针式打印色带盒。记录整�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -312,7 +314,7 @@ inclusion_condition：整机测试不合格后报废。记录实际质量；返�
 - 数量规则：以批次交换台账除以合格打印机净质量；明确记录路线中不存在的流为不适用。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格打印机净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly`
@@ -327,11 +329,13 @@ inclusion_condition：整机测试不合格后报废。记录实际质量；返�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_assembly | assembly | 全部所列交换 | 批次台账及计量记录 | 型号、批次、日期、技术、物料编号、随附内容、领料、退料、库存变动、合格台数及质量、报废品、测试纸及色带、表读数、废物接收方 | 将称量的领退料与物料清单、计量日志、验收记录及废物转移记录核对 | kg; MJ; item | 每批次及计量间隔 | 一个已披露的连续生产期，包含停机及返工；报告季节代表性 | 一个工厂及已识别生产线 | 汇总可归属数量后除以合格净输出质量；批次比率须按输出加权 | 校准、供应商声明、物料清单版本、可追溯日志及平衡核对 |
+| cp_assembly | assembly | 全部所列交换 | 批次台账及计量记录 | 型号、批次、日期、技术、物料编号、随附内容、领料、退料、库存变动、合格台数及质量、报废品、测试纸及色带、表读数、废物接收方 | 将称量的领退料与物料清单、计量日志、验收记录及废物转移记录核对。汇总可归属数量后除以合格净输出质量；批次比率须按输出加权 | kg; MJ; item | 每批次及计量间隔 | 一个已披露的连续生产期，包含停机及返工；报告季节代表性 | 一个工厂及已识别生产线 | 每 1 kg 参考流 | 校准、供应商声明、物料清单版本、可追溯日志及平衡核对 |
 
 ### 计算规则
 

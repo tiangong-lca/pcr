@@ -35,11 +35,11 @@ The foreground data package shall represent one declared product specification, 
 | How much | 1 kg net mass of quality-conforming finished apparel at the manufacturing-site gate |
 | How well | Meets the declared style, size, shell-material identity, composition-leather content where applicable, lining, closure, finish, and factory quality specification |
 | How long or cycle | One completed manufacturing lot and its declared reporting period; no use-life claim is represented |
-| reference_flow_link | The reference amount is the net mass of conforming packaged-or-unpackaged apparel as declared; separately supplied packaging is not part of the 1 kg product mass |
+| reference_flow_link | `p5_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Apparel of leather or of composition leather `971103ee-8ef5-4165-853c-6a3e98a692d8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground data package shall represent one declared product specification, 
 | Required qualifiers | exact CPC 3.0 code 28241; garment type and style identifier; leather species or composition-leather identity; shell material mass fraction; lining and interlining identities; closure and trim identities; surface finish or coating; size or size range; packaging inclusion convention; manufacturing site or site group; production technology; reporting period; net conforming product mass |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is the net mass of conforming packaged-or-unpackaged apparel as declared; separately supplied packaging is not part of the 1 kg product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -103,13 +105,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Finished bovine leather crosses the boundary as a received shell material when used by the declared garment. Record the issued mass net of documented returns.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Finished bovine leather sheet
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_materials`
 - Sources: `jrc-tan-bref-2013`; `ec-pef-method-2021`
@@ -118,13 +122,15 @@ Finished bovine leather crosses the boundary as a received shell material when u
 
 Finished sheep leather is a separate shell-material exchange when present in the product bill of materials. Record its lot-specific issued mass.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Finished sheep leather sheet
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_materials`
 - Sources: `jrc-tan-bref-2013`; `ec-pef-method-2021`
@@ -133,13 +139,15 @@ Finished sheep leather is a separate shell-material exchange when present in the
 
 Finished goat leather is recorded independently when it forms any part of the declared shell. Use receiving and issue records for the identified material lot.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Finished goat leather sheet
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_materials`
 - Sources: `jrc-tan-bref-2013`; `ec-pef-method-2021`
@@ -148,13 +156,15 @@ Finished goat leather is recorded independently when it forms any part of the de
 
 Composition leather is recorded as its own received shell-material exchange and shall not be merged with natural leather. Retain supplier composition and binder information.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Composition leather sheet
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_materials`
 - Sources: `ec-pef-method-2021`
@@ -163,13 +173,15 @@ Composition leather is recorded as its own received shell-material exchange and 
 
 Woven polyester lining fabric crosses the cutting boundary when used as the garment lining. Record the issued mass using measured roll or cut-lot conversion evidence.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Woven polyester lining fabric
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_materials`
 - Sources: `unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -178,13 +190,15 @@ Woven polyester lining fabric crosses the cutting boundary when used as the garm
 
 Polyester fusible interlining is a separate material exchange where it is cut or fused into the garment. Preserve the supplier material identity and issued mass.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Polyester fusible interlining fabric
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_materials`
 - Sources: `unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -193,13 +207,15 @@ Polyester fusible interlining is a separate material exchange where it is cut or
 
 Electricity supplied to nesting, cutting, fusing, extraction, lighting, and allocated shared services crosses this process boundary. Obtain the amount from meters or an auditable equipment allocation.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Electricity, medium voltage, at grid
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or auditable allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_energy`
 - Sources: `ec-pef-method-2021`
@@ -220,13 +236,15 @@ No elementary input is prescribed for this process.
 
 The matched set of cut leather or composition-leather shell pieces is the physical output transferred to preparation. Determine its mass by lot measurement or reconciled material balance.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Cut leather shell component set
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass or calculated material balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_outputs`
 - Sources: `unido-leather-garment-15189`
@@ -235,13 +253,15 @@ The matched set of cut leather or composition-leather shell pieces is the physic
 
 The matched set of cut polyester lining and interlining pieces is transferred as one identified intermediate product. Record its measured or reconciled mass.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Cut polyester lining component set
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass or calculated material balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_outputs`
 - Sources: `unido-leather-garment-15189`
@@ -252,13 +272,15 @@ The matched set of cut polyester lining and interlining pieces is transferred as
 
 Bovine leather pieces rejected by the approved marker are a separate waste output when bovine leather is cut. Weigh or reconcile them by material lot and destination.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Waste bovine leather cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_outputs`
 - Sources: `unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -267,13 +289,15 @@ Bovine leather pieces rejected by the approved marker are a separate waste outpu
 
 Sheep leather pieces excluded from the marker are recorded separately from other leather wastes. Preserve the material-lot and treatment destination link.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Waste sheep leather cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_outputs`
 - Sources: `unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -282,13 +306,15 @@ Sheep leather pieces excluded from the marker are recorded separately from other
 
 Goat leather pieces excluded from the marker are a distinct waste exchange when the material is used. Record measured mass and treatment destination.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Waste goat leather cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_outputs`
 - Sources: `unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -297,13 +323,15 @@ Goat leather pieces excluded from the marker are a distinct waste exchange when 
 
 Composition-leather pieces outside the approved marker are kept distinct because their material composition and treatment route differ from natural leather. Record their measured mass.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Waste composition leather cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_outputs`
 - Sources: `ec-pef-method-2021`
@@ -312,13 +340,15 @@ Composition-leather pieces outside the approved marker are kept distinct because
 
 Polyester lining and interlining scraps from cutting are one specific polymer-textile waste output. Weigh them separately from leather residues.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Waste polyester textile cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_outputs`
 - Sources: `unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -337,13 +367,15 @@ No direct elementary output is prescribed for this process.
 
 The matched cut shell set crosses into skiving, folding, fusing, and cementing operations. Record the transferred mass from the cutting process.
 
+Source basis — per 1 kg prepared component output.
+
 - Selected flow: Cut leather shell component set
 - Flow property / unit: Mass / kg
 - Amount rule: transferred intermediate-product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
 - Sources: `unido-leather-garment-08631`
@@ -352,13 +384,15 @@ The matched cut shell set crosses into skiving, folding, fusing, and cementing o
 
 Waterborne polyurethane adhesive crosses the boundary when used for seam turning, folding, or temporary assembly. Record the exact product identity, solids, VOC fraction, and issued mass.
 
+Source basis — per 1 kg prepared component output.
+
 - Selected flow: Waterborne polyurethane assembly adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass net of returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
 - Sources: `unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -367,13 +401,15 @@ Waterborne polyurethane adhesive crosses the boundary when used for seam turning
 
 Electricity powers skiving, fusing, folding, extraction, and preparation equipment. Use submetered consumption or an auditable equipment allocation.
 
+Source basis — per 1 kg prepared component output.
+
 - Selected flow: Electricity, medium voltage, at grid
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or auditable allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
 - Sources: `ec-pef-method-2021`
@@ -382,13 +418,15 @@ Electricity powers skiving, fusing, folding, extraction, and preparation equipme
 
 Purchased or centrally generated compressed air crosses this process boundary when used by preparation equipment. Record metered volume and declared delivery pressure.
 
+Source basis — per 1 kg prepared component output.
+
 - Selected flow: Compressed air at 7 bar
 - Flow property / unit: Volume / m3
 - Amount rule: metered volume or auditable equipment calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
 - Sources: `ec-pef-method-2021`
@@ -409,13 +447,15 @@ No elementary input is prescribed for this process.
 
 The skived, folded, fused, or cemented shell set is the intermediate output transferred to garment assembly. Determine its mass from transfer records and the preparation mass balance.
 
+Source basis — per 1 kg prepared component output.
+
 - Selected flow: Prepared leather shell component set
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated material balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
 - Sources: `unido-leather-garment-08631`
@@ -426,13 +466,15 @@ The skived, folded, fused, or cemented shell set is the intermediate output tran
 
 Thin leather shavings removed during edge reduction are recorded as a distinct leather waste. Weigh them or reconcile them from controlled collection containers.
 
+Source basis — per 1 kg prepared component output.
+
 - Selected flow: Waste leather skiving shavings
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
 - Sources: `unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -441,13 +483,15 @@ Thin leather shavings removed during edge reduction are recorded as a distinct l
 
 Cured waterborne polyurethane adhesive removed from equipment or rejected components is a separate chemical waste output. Record its collected mass and treatment destination.
 
+Source basis — per 1 kg prepared component output.
+
 - Selected flow: Waste cured polyurethane adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
 - Sources: `ec-pef-method-2021`
@@ -458,13 +502,15 @@ Cured waterborne polyurethane adhesive removed from equipment or rejected compon
 
 NMVOC released from the identified adhesive is recorded as one direct air emission. Calculate it from issued adhesive, supplier VOC fraction, retained product mass, recovered waste, and verified abatement.
 
+Calculation — calculation under `cr_nmvoc_balance`. Source basis — per 1 kg prepared component output.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
-- Amount rule: calculation under `cr_nmvoc_balance`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
 - Sources: `ec-pef-method-2021`
@@ -479,13 +525,15 @@ NMVOC released from the identified adhesive is recorded as one direct air emissi
 
 The prepared shell set crosses into sewing and final garment assembly. Use production-bundle transfer records for its mass.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Prepared leather shell component set
 - Flow property / unit: Mass / kg
 - Amount rule: transferred intermediate-product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
 - Sources: `unido-leather-garment-08631`
@@ -494,13 +542,15 @@ The prepared shell set crosses into sewing and final garment assembly. Use produ
 
 The matched cut lining set enters assembly as one identified intermediate product. Record its transferred mass by production bundle.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Cut polyester lining component set
 - Flow property / unit: Mass / kg
 - Amount rule: transferred intermediate-product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
 - Sources: `unido-leather-garment-08631`
@@ -509,13 +559,15 @@ The matched cut lining set enters assembly as one identified intermediate produc
 
 Polyester sewing thread crosses the process boundary as the declared seam material. Determine consumption from issued and returned spool mass or product-specific length-to-mass measurements.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass net of returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
 - Sources: `unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -524,13 +576,15 @@ Polyester sewing thread crosses the process boundary as the declared seam materi
 
 A brass zipper is recorded as a separate closure exchange when present in the declared style. Use purchase or issue mass linked to the product bill of materials.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Brass garment zipper
 - Flow property / unit: Mass / kg
 - Amount rule: bill-of-material quantity converted with measured item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_inputs`
 - Sources: `afw-pefcr-2025`; `ec-pef-method-2021`
@@ -539,13 +593,15 @@ A brass zipper is recorded as a separate closure exchange when present in the de
 
 A brass snap fastener is kept distinct from the zipper and other trims when used. Record item count and measured item mass for the style.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Brass snap fastener
 - Flow property / unit: Mass / kg
 - Amount rule: bill-of-material quantity converted with measured item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_inputs`
 - Sources: `afw-pefcr-2025`; `ec-pef-method-2021`
@@ -554,13 +610,15 @@ A brass snap fastener is kept distinct from the zipper and other trims when used
 
 The woven polyester label is one specific trim input and is recorded only when supplied with the garment. Convert label count using measured label mass.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Woven polyester garment label
 - Flow property / unit: Mass / kg
 - Amount rule: bill-of-material quantity converted with measured item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_inputs`
 - Sources: `afw-pefcr-2025`; `ec-pef-method-2021`
@@ -569,13 +627,15 @@ The woven polyester label is one specific trim input and is recorded only when s
 
 Electricity used by sewing, overlock, attachment, lighting, extraction, and allocated shared services crosses the assembly boundary. Use submetering or auditable equipment allocation.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Electricity, medium voltage, at grid
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or auditable allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
 - Sources: `ec-pef-method-2021`
@@ -596,13 +656,15 @@ No elementary input is prescribed for this process.
 
 The sewn shell, lining, closures, and labels form the garment transferred to finishing and inspection. Record its measured transfer mass or calculate it from the assembly mass balance.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Assembled leather garment
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated material balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_outputs`
 - Sources: `unido-leather-garment-08631`
@@ -613,13 +675,15 @@ The sewn shell, lining, closures, and labels form the garment transferred to fin
 
 Thread ends, damaged thread, and unrecoverable spool remnants are recorded as a specific polyester waste. Determine mass from collected containers or spool reconciliation.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Waste polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_outputs`
 - Sources: `ec-pef-method-2021`
@@ -628,13 +692,15 @@ Thread ends, damaged thread, and unrecoverable spool remnants are recorded as a 
 
 An assembled garment rejected before finishing is a separate waste output unless it is fully reworked within the reporting period. Record mass, reason, rework status, and destination.
 
+Source basis — per 1 kg assembled garment output.
+
 - Selected flow: Waste rejected assembled leather garment
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass sent outside the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled garment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_outputs`
 - Sources: `unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -653,13 +719,15 @@ No direct elementary output is prescribed for this process.
 
 The assembled garment crosses into garment-level cleaning, optional coating, pressing, and final inspection. Use measured production-bundle transfer mass.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Assembled leather garment
 - Flow property / unit: Mass / kg
 - Amount rule: transferred intermediate-product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inputs`
 - Sources: `unido-leather-garment-08631`
@@ -668,13 +736,15 @@ The assembled garment crosses into garment-level cleaning, optional coating, pre
 
 Electricity powers pressing, ventilation, cleaning equipment, inspection lighting, and allocated site cooling. Obtain the amount from meters or an auditable allocation.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Electricity, medium voltage, at grid
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or auditable allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
 - Sources: `ec-pef-method-2021`
@@ -683,13 +753,15 @@ Electricity powers pressing, ventilation, cleaning equipment, inspection lightin
 
 Purchased saturated steam is recorded separately when delivered to presses or finishing equipment. Convert metered steam mass using supplier pressure and enthalpy data.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Purchased saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: calculated delivered steam energy from collected meter and supplier fields
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_utilities`
 - Sources: `ec-pef-method-2021`
@@ -698,13 +770,15 @@ Purchased saturated steam is recorded separately when delivered to presses or fi
 
 Natural gas is a distinct product input when combusted on site for steam or finishing heat. Record supplier-metered volume and site-specific energy conversion data.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: calculated energy from metered volume and documented net calorific value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_utilities`
 - Sources: `ec-pef-method-2021`
@@ -713,13 +787,15 @@ Natural gas is a distinct product input when combusted on site for steam or fini
 
 Liquefied petroleum gas is recorded separately when combusted by pressing or finishing equipment. Use delivery and tank inventory records for the actual LPG grade.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: foreground delivery-and-inventory consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
 - Sources: `ec-pef-method-2021`
@@ -728,13 +804,15 @@ Liquefied petroleum gas is recorded separately when combusted by pressing or fin
 
 Diesel is a separate product input when used by an on-site boiler serving this process. Determine consumption from calibrated tank, delivery, and opening/closing inventory records.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: foreground delivery-and-inventory consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
 - Sources: `ec-pef-method-2021`
@@ -743,13 +821,15 @@ Diesel is a separate product input when used by an on-site boiler serving this p
 
 Waterborne polyurethane topcoat is recorded as a specific chemical input only when applied to the assembled garment. Preserve product identity, solids, VOC fraction, issued mass, and return mass.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Waterborne polyurethane garment topcoat
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass net of documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_chemicals`
 - Sources: `ec-pef-method-2021`
@@ -758,13 +838,15 @@ Waterborne polyurethane topcoat is recorded as a specific chemical input only wh
 
 Isopropanol is a separate chemical input when used for garment or equipment cleaning allocated to the product. Record purchase, issue, return, and recovered-solvent mass.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Isopropanol
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass net of returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_chemicals`
 - Sources: `ec-pef-method-2021`
@@ -773,13 +855,15 @@ Isopropanol is a separate chemical input when used for garment or equipment clea
 
 R-410A crosses the process boundary as make-up refrigerant when leakage from allocated cooling equipment is replenished. Use service and cylinder inventory records.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Refrigerant R-410A
 - Flow property / unit: Mass / kg
 - Amount rule: foreground refrigerant make-up mass allocated to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
 - Sources: `ec-pef-method-2021`
@@ -800,13 +884,15 @@ No elementary input is prescribed for this process.
 
 The cleaned, pressed, inspected garment is transferred to packaging as a finished unpackaged product. Record its measured mass after removal of rejects.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Finished unpackaged leather apparel
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_outputs`
 - Sources: `unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -817,13 +903,15 @@ The cleaned, pressed, inspected garment is transferred to packaging as a finishe
 
 Unused or contaminated waterborne polyurethane topcoat sent to treatment is a separate liquid chemical waste. Record its measured mass and treatment destination.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Waste liquid waterborne polyurethane topcoat
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_outputs`
 - Sources: `ec-pef-method-2021`
@@ -832,13 +920,15 @@ Unused or contaminated waterborne polyurethane topcoat sent to treatment is a se
 
 Recovered isopropanol cleaning liquid sent off site is a distinct waste exchange. Determine mass from container and consignment records.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Waste spent isopropanol cleaning solvent
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_outputs`
 - Sources: `ec-pef-method-2021`
@@ -849,13 +939,15 @@ Recovered isopropanol cleaning liquid sent off site is a distinct waste exchange
 
 Fossil carbon dioxide from the declared natural-gas, LPG, or diesel combustion is one direct air emission. Calculate each fuel contribution from collected consumption, carbon content, and oxidation evidence before summing this single substance flow.
 
+Calculation — calculation under `cr_fossil_co2`. Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: calculation under `cr_fossil_co2`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_emissions`
 - Sources: `ec-pef-method-2021`
@@ -864,13 +956,15 @@ Fossil carbon dioxide from the declared natural-gas, LPG, or diesel combustion i
 
 Nitrogen oxides emitted by the site boiler or pressing burner are recorded as one direct air emission. Use stack monitoring, a current permit test, or equipment-specific factor evidence.
 
+Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured or equipment-specific calculated emission mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_emissions`
 - Sources: `ec-pef-method-2021`
@@ -879,13 +973,15 @@ Nitrogen oxides emitted by the site boiler or pressing burner are recorded as on
 
 NMVOC emitted from the declared topcoat and isopropanol is recorded as a single substance flow. Apply the material balance separately to each chemical and aggregate only the resulting NMVOC mass.
 
+Calculation — calculation under `cr_nmvoc_balance`. Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
-- Amount rule: calculation under `cr_nmvoc_balance`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_emissions`
 - Sources: `ec-pef-method-2021`
@@ -894,13 +990,15 @@ NMVOC emitted from the declared topcoat and isopropanol is recorded as a single 
 
 R-410A lost from allocated cooling equipment is one direct air emission and shall remain separate from refrigerant product input. Calculate leakage by inventory reconciliation.
 
+Calculation — calculation under `cr_refrigerant_loss`. Source basis — per 1 kg finished unpackaged apparel output.
+
 - Selected flow: Refrigerant R-410A to air
 - Flow property / unit: Mass / kg
-- Amount rule: calculation under `cr_refrigerant_loss`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished unpackaged apparel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_emissions`
 - Sources: `ec-pef-method-2021`
@@ -920,7 +1018,7 @@ The conforming unpackaged garment enters final release and packaging. Use the tr
 - Amount rule: transferred conforming product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -935,7 +1033,7 @@ Electricity for final inspection, label printing, sealing, and allocated packagi
 - Amount rule: metered or auditable allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -950,7 +1048,7 @@ The paper hangtag is one packaging or information component supplied with the pr
 - Amount rule: item count multiplied by measured item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inputs`
@@ -965,7 +1063,7 @@ The LDPE garment bag is recorded as a separate packaging component when supplied
 - Amount rule: bag count multiplied by measured bag mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inputs`
@@ -980,7 +1078,7 @@ The corrugated fibreboard box is a distinct distribution-packaging input. Alloca
 - Amount rule: measured box mass allocated by actual packed product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inputs`
@@ -995,7 +1093,7 @@ Polypropylene tape used to seal outgoing boxes is kept separate from the box. De
 - Amount rule: issued tape mass net of returns allocated to packed product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -1017,12 +1115,14 @@ No elementary input is prescribed for this process.
 
 The quality-released finished garment is the reference product crossing the manufacturing-site gate. Its net apparel mass is fixed to the PCR reference amount and excludes separately supplied packaging.
 
+Output measurement — 1 kg net conforming apparel mass.
+
 - Selected flow: Apparel of leather or of composition leather `971103ee-8ef5-4165-853c-6a3e98a692d8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net conforming apparel mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_reference_product_mass`
@@ -1039,7 +1139,7 @@ Misprinted or damaged paper hangtags discarded at packaging are one paper waste 
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_outputs`
@@ -1054,7 +1154,7 @@ Damaged or unused LDPE garment bags discarded by the site are recorded separatel
 - Amount rule: measured or item-converted waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_outputs`
@@ -1069,7 +1169,7 @@ Damaged corrugated fibreboard boxes discarded during packing form a separate pap
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_outputs`
@@ -1084,7 +1184,7 @@ Discarded polypropylene tape and roll remnants are recorded as one polymer-speci
 - Amount rule: measured or reconciled waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_outputs`
@@ -1110,20 +1210,20 @@ No direct elementary output is prescribed for this process.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cutting_materials` | `p1_material_cutting` | received shell, lining, and interlining inputs | purchase, receiving, issue, return, and bill-of-material records | supplier item; lot; material identity; species; finish; composition; issued mass; returned mass; area or length; measured conversion factor | reconcile warehouse issues and returns to production lots; verify conversions by lot sampling | kg | each lot, monthly reconciliation | representative reporting period, normally at least 12 consecutive months or full campaign | each site and declared site group | sum net issued mass by exact material and lot, then normalize under `cr_normalize` | purchase invoice; supplier specification; calibrated scale record; lot reconciliation |
-| `cp_cutting_energy` | `p1_material_cutting` | cutting electricity | meter and equipment-runtime records | meter start/end; kWh; equipment power; runtime; shared-service driver; output mass | read submeters or calculate an auditable equipment allocation | kWh | monthly or finer | same period as product output | each site | sum applicable kWh, subtract documented non-production use, allocate under `al_shared_services`, then normalize | meter calibration; utility invoice; equipment log; allocation worksheet |
-| `cp_cutting_outputs` | `p1_material_cutting` | cut components and specific cutting wastes | scale, production bundle, waste container, and consignment records | output mass; material identity; waste mass; container tare; destination; lot | weigh transfers and each segregated waste; reconcile inputs to outputs | kg | each lot with monthly reconciliation | same period as cutting inputs | each site | sum by exact output or waste identity and destination, then normalize | calibrated scale; bundle ticket; waste ticket; mass-balance worksheet |
-| `cp_preparation_inputs` | `p2_component_preparation` | component, adhesive, electricity, and compressed-air inputs | transfer, chemical issue, SDS, meter, and runtime records | component mass; adhesive product; issued and returned mass; solids; VOC fraction; kWh; compressed-air m3; pressure | reconcile transfers and chemical issues; meter or auditably allocate utilities | kg, kWh, m3 | each lot and monthly utilities | same period as prepared output | each site | sum each atomic exchange separately, allocate shared utilities, then normalize | transfer ticket; SDS; issue record; meter log; allocation worksheet |
-| `cp_preparation_outputs` | `p2_component_preparation` | prepared components, skiving waste, adhesive waste, and NMVOC | transfer, waste, chemical-balance, and abatement records | prepared mass; waste mass; issued chemical; VOC fraction; retained mass; recovered mass; abatement capture | weigh outputs and apply `cr_nmvoc_balance` from collected fields | kg | each lot with monthly reconciliation | same period as preparation inputs | each site | sum each specific output and normalize | calibrated scale; waste ticket; SDS; abatement record; calculation worksheet |
-| `cp_assembly_inputs` | `p3_garment_assembly` | prepared parts, thread, closures, labels, and electricity | transfer, bill-of-material, issue/return, item-count, measured-item-mass, and meter records | component mass; item identity; count; item mass; issued mass; returned mass; kWh | reconcile production bundles and bill-of-material issues; meter or allocate electricity | kg, item, kWh | each lot and monthly utilities | same period as assembly output | each site | convert item counts with measured item mass, preserve each exchange, then normalize | bundle ticket; bill of materials; calibrated scale; meter log |
-| `cp_assembly_outputs` | `p3_garment_assembly` | assembled garment, thread waste, and rejected assembly | transfer, scale, rejection, rework, and waste records | output mass; reject mass; rework status; thread waste mass; destination | weigh output and segregated wastes; close rework within the reporting period | kg | each lot | same period as assembly inputs | each site | exclude completed internal rework from waste; sum external wastes by destination and normalize | transfer ticket; rejection log; calibrated scale; waste ticket |
-| `cp_finishing_inputs` | `p4_finishing_pressing` | assembled garment input | production-bundle transfer record | style; lot; transferred mass; time | weigh or reconcile bundle transfer | kg | each lot | same period as finishing output | each site | sum conforming transferred mass and normalize | bundle ticket; calibrated scale |
-| `cp_finishing_utilities` | `p4_finishing_pressing` | electricity, steam, natural gas, LPG, diesel, and R-410A inputs | meter, invoice, tank, cylinder, service, pressure, enthalpy, density, and calorific records | kWh; steam mass; pressure; condensate; gas volume; LPG mass; diesel mass; net calorific value; refrigerant charge and make-up | read meters and inventories; preserve each utility as a distinct exchange | kWh, MJ, kg, m3 | monthly and each service event | same period as finishing output | each site | calculate applicable conversions, allocate under `al_shared_services`, then normalize | calibration record; invoice; tank log; boiler log; refrigerant service record |
-| `cp_finishing_chemicals` | `p4_finishing_pressing` | topcoat and isopropanol inputs | purchase, issue/return, SDS, product specification, and recovery records | chemical identity; issued mass; returned mass; solids; VOC fraction; recovered mass | reconcile exact chemical products to production lots | kg | each lot with monthly reconciliation | same period as finishing output | each site | net issues by chemical identity, then normalize | SDS; supplier specification; issue record; recovery record |
-| `cp_finishing_outputs` | `p4_finishing_pressing` | finished product and chemical wastes | scale, transfer, waste-container, and consignment records | conforming mass; waste identity; waste mass; tare; destination | weigh finished output and each segregated waste | kg | each lot with monthly reconciliation | same period as finishing inputs | each site | sum each output and waste destination separately, then normalize | calibrated scale; transfer ticket; waste consignment |
-| `cp_finishing_emissions` | `p4_finishing_pressing` | CO2, NOx, NMVOC, and R-410A emissions | fuel composition, stack test, SDS, chemical balance, refrigerant inventory, and abatement records | fuel use; carbon fraction; oxidation fraction; NOx result; chemical mass; VOC fraction; recovered VOC; refrigerant opening, additions, removals, closing | use direct monitoring where available; otherwise apply the named calculation rule to collected fields | kg | monthly, each stack test, and each refrigerant service event | same period as finishing output | each emitting source at each site | calculate each substance separately, aggregate only identical elementary flows, then normalize | laboratory/permit report; supplier certificate; SDS; refrigerant service log; signed calculation worksheet |
-| `cp_packaging_inputs` | `p5_packaging_release` | finished product, electricity, hangtag, bag, box, and tape inputs | transfer, packing list, bill-of-material, issue/return, item-mass, and meter records | product mass; packaging identity; item count; item mass; issued and returned mass; kWh; packed mass per box | reconcile packaging issues to actual packing records and meter or allocate electricity | kg, item, kWh | each packing lot with monthly reconciliation | same period as released product | each site | keep each packaging component separate, allocate boxes by actual contained product mass, then normalize | packing list; purchase specification; calibrated scale; meter log |
-| `cp_packaging_outputs` | `p5_packaging_release` | packaging wastes | waste, rejected-item, and consignment records | exact material; item count; measured item mass; waste mass; destination | weigh or item-convert each segregated packaging waste | kg | each packing lot with monthly reconciliation | same period as packaging inputs | each site | sum each material and destination separately, then normalize | calibrated scale; reject log; waste ticket |
+| `cp_cutting_materials` | `p1_material_cutting` | received shell, lining, and interlining inputs | purchase, receiving, issue, return, and bill-of-material records | supplier item; lot; material identity; species; finish; composition; issued mass; returned mass; area or length; measured conversion factor | reconcile warehouse issues and returns to production lots; verify conversions by lot sampling. sum net issued mass by exact material and lot, then normalize under `cr_normalize` | kg | each lot, monthly reconciliation | representative reporting period, normally at least 12 consecutive months or full campaign | each site and declared site group | per 1 kg reference flow | purchase invoice; supplier specification; calibrated scale record; lot reconciliation |
+| `cp_cutting_energy` | `p1_material_cutting` | cutting electricity | meter and equipment-runtime records | meter start/end; kWh; equipment power; runtime; shared-service driver; output mass | read submeters or calculate an auditable equipment allocation. sum applicable kWh, subtract documented non-production use, allocate under `al_shared_services`, then normalize | kWh | monthly or finer | same period as product output | each site | per 1 kg reference flow | meter calibration; utility invoice; equipment log; allocation worksheet |
+| `cp_cutting_outputs` | `p1_material_cutting` | cut components and specific cutting wastes | scale, production bundle, waste container, and consignment records | output mass; material identity; waste mass; container tare; destination; lot | weigh transfers and each segregated waste; reconcile inputs to outputs. sum by exact output or waste identity and destination, then normalize | kg | each lot with monthly reconciliation | same period as cutting inputs | each site | per 1 kg reference flow | calibrated scale; bundle ticket; waste ticket; mass-balance worksheet |
+| `cp_preparation_inputs` | `p2_component_preparation` | component, adhesive, electricity, and compressed-air inputs | transfer, chemical issue, SDS, meter, and runtime records | component mass; adhesive product; issued and returned mass; solids; VOC fraction; kWh; compressed-air m3; pressure | reconcile transfers and chemical issues; meter or auditably allocate utilities. sum each atomic exchange separately, allocate shared utilities, then normalize | kg, kWh, m3 | each lot and monthly utilities | same period as prepared output | each site | per 1 kg reference flow | transfer ticket; SDS; issue record; meter log; allocation worksheet |
+| `cp_preparation_outputs` | `p2_component_preparation` | prepared components, skiving waste, adhesive waste, and NMVOC | transfer, waste, chemical-balance, and abatement records | prepared mass; waste mass; issued chemical; VOC fraction; retained mass; recovered mass; abatement capture | weigh outputs and apply `cr_nmvoc_balance` from collected fields. sum each specific output and normalize | kg | each lot with monthly reconciliation | same period as preparation inputs | each site | per 1 kg reference flow | calibrated scale; waste ticket; SDS; abatement record; calculation worksheet |
+| `cp_assembly_inputs` | `p3_garment_assembly` | prepared parts, thread, closures, labels, and electricity | transfer, bill-of-material, issue/return, item-count, measured-item-mass, and meter records | component mass; item identity; count; item mass; issued mass; returned mass; kWh | reconcile production bundles and bill-of-material issues; meter or allocate electricity. convert item counts with measured item mass, preserve each exchange, then normalize | kg, item, kWh | each lot and monthly utilities | same period as assembly output | each site | per 1 kg reference flow | bundle ticket; bill of materials; calibrated scale; meter log |
+| `cp_assembly_outputs` | `p3_garment_assembly` | assembled garment, thread waste, and rejected assembly | transfer, scale, rejection, rework, and waste records | output mass; reject mass; rework status; thread waste mass; destination | weigh output and segregated wastes; close rework within the reporting period. exclude completed internal rework from waste; sum external wastes by destination and normalize | kg | each lot | same period as assembly inputs | each site | per 1 kg reference flow | transfer ticket; rejection log; calibrated scale; waste ticket |
+| `cp_finishing_inputs` | `p4_finishing_pressing` | assembled garment input | production-bundle transfer record | style; lot; transferred mass; time | weigh or reconcile bundle transfer. sum conforming transferred mass and normalize | kg | each lot | same period as finishing output | each site | per 1 kg reference flow | bundle ticket; calibrated scale |
+| `cp_finishing_utilities` | `p4_finishing_pressing` | electricity, steam, natural gas, LPG, diesel, and R-410A inputs | meter, invoice, tank, cylinder, service, pressure, enthalpy, density, and calorific records | kWh; steam mass; pressure; condensate; gas volume; LPG mass; diesel mass; net calorific value; refrigerant charge and make-up | read meters and inventories; preserve each utility as a distinct exchange. calculate applicable conversions, allocate under `al_shared_services`, then normalize | kWh, MJ, kg, m3 | monthly and each service event | same period as finishing output | each site | per 1 kg reference flow | calibration record; invoice; tank log; boiler log; refrigerant service record |
+| `cp_finishing_chemicals` | `p4_finishing_pressing` | topcoat and isopropanol inputs | purchase, issue/return, SDS, product specification, and recovery records | chemical identity; issued mass; returned mass; solids; VOC fraction; recovered mass | reconcile exact chemical products to production lots. net issues by chemical identity, then normalize | kg | each lot with monthly reconciliation | same period as finishing output | each site | per 1 kg reference flow | SDS; supplier specification; issue record; recovery record |
+| `cp_finishing_outputs` | `p4_finishing_pressing` | finished product and chemical wastes | scale, transfer, waste-container, and consignment records | conforming mass; waste identity; waste mass; tare; destination | weigh finished output and each segregated waste. sum each output and waste destination separately, then normalize | kg | each lot with monthly reconciliation | same period as finishing inputs | each site | per 1 kg reference flow | calibrated scale; transfer ticket; waste consignment |
+| `cp_finishing_emissions` | `p4_finishing_pressing` | CO2, NOx, NMVOC, and R-410A emissions | fuel composition, stack test, SDS, chemical balance, refrigerant inventory, and abatement records | fuel use; carbon fraction; oxidation fraction; NOx result; chemical mass; VOC fraction; recovered VOC; refrigerant opening, additions, removals, closing | use direct monitoring where available; otherwise apply the named calculation rule to collected fields. calculate each substance separately, aggregate only identical elementary flows, then normalize | kg | monthly, each stack test, and each refrigerant service event | same period as finishing output | each emitting source at each site | per 1 kg reference flow | laboratory/permit report; supplier certificate; SDS; refrigerant service log; signed calculation worksheet |
+| `cp_packaging_inputs` | `p5_packaging_release` | finished product, electricity, hangtag, bag, box, and tape inputs | transfer, packing list, bill-of-material, issue/return, item-mass, and meter records | product mass; packaging identity; item count; item mass; issued and returned mass; kWh; packed mass per box | reconcile packaging issues to actual packing records and meter or allocate electricity. keep each packaging component separate, allocate boxes by actual contained product mass, then normalize | kg, item, kWh | each packing lot with monthly reconciliation | same period as released product | each site | per 1 kg reference flow | packing list; purchase specification; calibrated scale; meter log |
+| `cp_packaging_outputs` | `p5_packaging_release` | packaging wastes | waste, rejected-item, and consignment records | exact material; item count; measured item mass; waste mass; destination | weigh or item-convert each segregated packaging waste. sum each material and destination separately, then normalize | kg | each packing lot with monthly reconciliation | same period as packaging inputs | each site | per 1 kg reference flow | calibrated scale; reject log; waste ticket |
 | `cp_reference_product_mass` | `p5_packaging_release` | reference product | final inspection, production release, and calibrated scale records | style; lot; CPC; conforming count; net apparel mass; packaging mass; release status | weigh released apparel separately from supplied packaging and reconcile to production release | kg | each lot | same period as all foreground records | each site and declared site group | sum net mass of conforming released apparel only; normalize to exactly 1 kg | calibrated scale certificate; release record; inspection record; mass reconciliation |
 
 ### Calculation Rules
@@ -1137,6 +1237,7 @@ No direct elementary output is prescribed for this process.
 | `cr_fossil_co2` | each on-site fossil fuel | fossil CO2 = fuel amount × documented carbon content × documented oxidation fraction × 44/12; calculate by fuel before summing identical fossil CO2 | fuel amount; carbon content; oxidation fraction | kg fossil CO2 to air | `ec-pef-method-2021` |
 | `cr_refrigerant_loss` | R-410A cooling system | R-410A loss = opening inventory + additions − removals − closing inventory, adjusted for documented stock transfer; allocate only equipment serving the declared site processes | cylinder and equipment inventories; service additions and removals; allocation driver | kg R-410A to air | `ec-pef-method-2021` |
 | `cr_steam_energy` | purchased saturated steam | delivered energy = metered steam mass × (steam enthalpy at supplier condition − returned condensate enthalpy); retain the supplier thermodynamic basis | steam mass; pressure or temperature; condensate return and condition | MJ delivered steam | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ Cable construction, fibre count and type, sheath formulation, fire-performance c
 | How much | 1 kg of saleable cable at the factory gate, excluding dispatch packaging mass |
 | How well | Meets the declared optical attenuation, fibre type and count, tensile, crush, impact, bending, temperature, water-blocking, and applicable fire-performance specifications |
 | How long or cycle | One manufacturing output at factory gate; service life is not normalized in this cradle-to-gate PCR |
-| reference_flow_link | One kilogram of tested saleable cable output after process loss, with length-per-kilogram and fibre-kilometres disclosed for functional comparison |
+| reference_flow_link | `reference_optical_fibre_cable` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Optical fibre cable made up of individually sheathed fibres |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Cable construction, fibre count and type, sheath formulation, fire-performance c
 | Required qualifiers | cable construction and application; fibre type and count; fibre-kilometres and cable length per kg; sheath polymer and fire-performance class; water-blocking and reinforcement system; metallic armour or incorporated conductor type and mass; connector state and interface; factory geography and technology; dispatch packaging; reference product UUID unresolved |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference flow comment, product description, or an equivalent field. The mass reference supports material and manufacturing inventory normalization; length and fibre-kilometres must also be disclosed because transmission function is construction-dependent.
+
+Product and gate — One kilogram of tested saleable cable output after process loss, with length-per-kilogram and fibre-kilometres disclosed for functional comparison
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record the mass of purchased silica optical fibres entering the cable line, incl
 - Amount rule: Measured net mass consumed in saleable and rejected cable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -118,7 +120,7 @@ Record PBT granules consumed when fibre buffers, loose tubes, or micromodules ar
 - Amount rule: Measured net PBT mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -133,7 +135,7 @@ Record polyester yarn impregnated or coated to provide the declared cable water-
 - Amount rule: Measured net yarn mass consumed; zero only when absence is demonstrated by the bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -148,7 +150,7 @@ Record primary-form HDPE compounded for outer-sheath extrusion; disclose grade, 
 - Amount rule: Measured net HDPE compound mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -163,7 +165,7 @@ Record glass-fibre-reinforced polymer rods or equivalent strength members incorp
 - Amount rule: Measured mass incorporated plus separately recorded production offcuts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -178,7 +180,7 @@ Record aramid yarn only for cable constructions that incorporate it as tensile r
 - Amount rule: Measured net aramid yarn mass consumed; zero only when absence is demonstrated by the bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -193,7 +195,7 @@ Record the mass of an insulated copper conductor only when it is assembled into 
 - Amount rule: Measured mass incorporated into the reference cable; zero only when the product specification confirms no electric conductor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -208,7 +210,7 @@ Record finished optical-fibre connectors only when fitted at the manufacturing s
 - Amount rule: Measured connector mass incorporated into the reference cable; zero only when the cable is supplied unterminated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -223,7 +225,7 @@ Record the specific ink formulation consumed for sheath or tube identification a
 - Amount rule: Measured or stock-balanced ink mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -238,7 +240,7 @@ Record purchased electricity consumed by the included cable line and allocated s
 - Amount rule: Metered electricity converted from kWh to MJ and allocated according to Section 7
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity`
@@ -253,7 +255,7 @@ Record the mass of wooden drums and staves supplied with the cable; identify reu
 - Amount rule: Measured dispatch mass attributable to the reference cable shipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -268,7 +270,7 @@ Record the mass of finished steel baling band used to secure the cable drum or i
 - Amount rule: Measured dispatch mass attributable to the reference cable shipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -283,7 +285,7 @@ Record the mass of the plastic-coated paperboard protector wrapped around the di
 - Amount rule: Measured dispatch mass attributable to the reference cable shipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -303,12 +305,14 @@ No direct elementary exchange is prescribed without a demonstrated on-site relea
 
 Record the tested cable output excluding the mass of its wooden drum, steel band, and protective film. The exact TianGong reference-product UUID remains unresolved.
 
+Output measurement — 1 kg after normalization from measured net saleable output.
+
 - Selected flow: Optical fibre cable made up of individually sheathed fibres
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg after normalization from measured net saleable output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_mass`
@@ -325,7 +329,7 @@ Record clean or contaminated polyethylene start-up pieces, trim, and rejected sh
 - Amount rule: Measured net waste mass sent off site, by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -340,7 +344,7 @@ Record PBT start-up pieces, trim, and rejected buffer tube that leave the foregr
 - Amount rule: Measured net waste mass sent off site, by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -355,7 +359,7 @@ Record cut lengths and rejected silica optical fibre that leave the foreground b
 - Amount rule: Measured net waste mass sent off site, by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -370,7 +374,7 @@ Record rejected or trimmed glass-reinforced plastic strength members that leave 
 - Amount rule: Measured net waste mass sent off site, by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tested saleable cable output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -391,15 +395,17 @@ No product-stage elementary output is prescribed without direct site evidence. R
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `cable_manufacturing_and_packaging` | Each cable material input | ERP issue and return records, purchase receipts, stock counts, bill of materials | material identity; supplier; grade; opening stock; receipts; closing stock; returns; internal regrind; cable product code | Reconcile stock balance to cable-line issue records and approved bill of materials | kg | Per batch with monthly reconciliation | Representative continuous twelve-month period or justified campaign | Each included factory and cable line | Net consumption by material and product code, then allocate only shared residues under Section 7 | Purchase documents, supplier specifications, stock reconciliation, and approved bill of materials |
-| `cp_electricity` | `cable_manufacturing_and_packaging` | Purchased electricity | Utility invoices and calibrated submeter readings | meter id; opening and closing reading; kWh; voltage; supplier; grid product; line hours; reporting period | Prefer dedicated cable-line meters; reconcile submeters to site invoice and allocate documented shared loads | kWh | Continuous or batch-level, reconciled monthly | Same period as output records | Each included factory and cable line | Convert kWh to MJ and divide by allocated saleable cable mass | Invoice, meter calibration or verification, reconciliation, and allocation worksheet |
-| `cp_packaging_mass` | `cable_manufacturing_and_packaging` | Each dispatch-packaging component | Packing list, packaging issue record, and scale record | component identity; material; supplier; reused status; gross mass; tare mass; shipment; cable product code | Weigh each component or use verified supplier mass per item multiplied by dispatched count | kg | Per shipment | Same period as output records | Each included factory | Sum each component separately and divide by associated saleable cable mass | Packing list, scale record or supplier specification, and reuse-cycle evidence |
+| `cp_material_mass` | `cable_manufacturing_and_packaging` | Each cable material input | ERP issue and return records, purchase receipts, stock counts, bill of materials | material identity; supplier; grade; opening stock; receipts; closing stock; returns; internal regrind; cable product code | Reconcile stock balance to cable-line issue records and approved bill of materials. Net consumption by material and product code, then allocate only shared residues under Section 7 | kg | Per batch with monthly reconciliation | Representative continuous twelve-month period or justified campaign | Each included factory and cable line | per 1 kg reference flow | Purchase documents, supplier specifications, stock reconciliation, and approved bill of materials |
+| `cp_electricity` | `cable_manufacturing_and_packaging` | Purchased electricity | Utility invoices and calibrated submeter readings | meter id; opening and closing reading; kWh; voltage; supplier; grid product; line hours; reporting period | Prefer dedicated cable-line meters; reconcile submeters to site invoice and allocate documented shared loads. Convert kWh to MJ and divide by allocated saleable cable mass | kWh | Continuous or batch-level, reconciled monthly | Same period as output records | Each included factory and cable line | per 1 kg reference flow | Invoice, meter calibration or verification, reconciliation, and allocation worksheet |
+| `cp_packaging_mass` | `cable_manufacturing_and_packaging` | Each dispatch-packaging component | Packing list, packaging issue record, and scale record | component identity; material; supplier; reused status; gross mass; tare mass; shipment; cable product code | Weigh each component or use verified supplier mass per item multiplied by dispatched count. Sum each component separately and divide by associated saleable cable mass | kg | Per shipment | Same period as output records | Each included factory | per 1 kg reference flow | Packing list, scale record or supplier specification, and reuse-cycle evidence |
 | `cp_output_mass` | `cable_manufacturing_and_packaging` | Tested saleable cable output | Production counter, length meter, scale, and final-test record | product code; batch; cable length; cable net mass; fibre count; test disposition; drum tare; packaging mass | Weigh net cable or subtract verified packaging tare from gross mass; reconcile length and mass to accepted test disposition | kg, m, fibre-km | Per finished drum or batch | Same period as input records | Each included factory and cable line | Sum accepted net cable mass; exclude rejected output and dispatch packaging | Calibrated scale and length meter, test certificate, and production reconciliation |
-| `cp_waste_mass` | `cable_manufacturing_and_packaging` | Each distinct waste output | Waste scale ticket, container log, and contractor receipt | waste identity; source process; gross and tare mass; moisture; contamination; internal regrind; destination; treatment route | Weigh each waste separately at dispatch; reconcile to contractor receipts and exclude internal regrind | kg | Per dispatch with monthly reconciliation | Same period as input and output records | Each included factory and cable line | Net each waste by identity and route; divide by saleable cable mass | Scale ticket, contractor receipt, container log, and mass-balance reconciliation |
+| `cp_waste_mass` | `cable_manufacturing_and_packaging` | Each distinct waste output | Waste scale ticket, container log, and contractor receipt | waste identity; source process; gross and tare mass; moisture; contamination; internal regrind; destination; treatment route | Weigh each waste separately at dispatch; reconcile to contractor receipts and exclude internal regrind. Net each waste by identity and route; divide by saleable cable mass | kg | Per dispatch with monthly reconciliation | Same period as input and output records | Each included factory and cable line | per 1 kg reference flow | Scale ticket, contractor receipt, container log, and mass-balance reconciliation |
 
 ### Calculation Rules
 

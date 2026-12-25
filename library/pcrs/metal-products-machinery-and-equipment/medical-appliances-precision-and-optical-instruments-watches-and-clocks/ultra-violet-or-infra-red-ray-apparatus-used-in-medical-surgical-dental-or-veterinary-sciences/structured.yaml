@@ -14,7 +14,7 @@ functional_unit:
   how_much: "Operation of one complete apparatus under the declared utilization profile"
   how_well: "At the declared wavelength band, radiant output or irradiance, treatment or diagnostic performance, exposure-control configuration, and applicable safety classification"
   how_long_or_cycle: "The declared reference service life, stated in years and operating hours or treatment cycles, including the declared maintenance and source-replacement regime"
-  reference_flow_link: "One market-ready apparatus, with lifecycle exchanges normalized to that apparatus and its declared reference service life"
+  reference_flow_link: "packaged_apparatus"
 system_boundary:
   rules:
     - rule_id: boundary_base_gate
@@ -54,7 +54,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased component, material, packaging item, electricity supply, water supply, and transport service must link to a geographically and technologically representative upstream dataset or carry a documented unresolved-data gap"
   disclosure: "Declare assembly and packaging sites, included lifecycle modules, cut-offs, shared-facility treatment, product configuration, software/control content, sterilization or cleaning steps, supplier data coverage, electricity geography, distribution routes, use profile, maintenance, and end-of-life scenario"
 reference_flow_definition:
-  reference_amount: "1 Item(s)"
+  reference_amount: "1"
   product_flow_ref:
     name: "Market-ready ultra-violet or infra-red medical apparatus (Tiangong UUID unresolved)"
     uuid: ""
@@ -163,14 +163,14 @@ process_inventory:
           name: "Ultraviolet light-source module (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record one ultraviolet emitter module when it is installed in the declared apparatus; omit this row only for an infrared-only configuration."
+          description: "Record one ultraviolet emitter module when it is installed in the declared apparatus; omit this row only for an infrared-only configuration. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Measured accepted mass of ultraviolet emitter modules installed in accepted apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_bom
@@ -182,14 +182,14 @@ process_inventory:
           name: "Infrared light-source module (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record one infrared emitter module when it is installed in the declared apparatus; omit this row only for an ultraviolet-only configuration."
+          description: "Record one infrared emitter module when it is installed in the declared apparatus; omit this row only for an ultraviolet-only configuration. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Measured accepted mass of infrared emitter modules installed in accepted apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_bom
@@ -203,14 +203,14 @@ process_inventory:
           flow_ref:
             uuid: "a8bd954c-59b3-4317-b4de-02a17d6da5ca"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record this input only when an unpopulated printed wire board crosses the assembly boundary; a purchased populated control assembly requires its own future exact flow identity."
+          description: "Record this input only when an unpopulated printed wire board crosses the assembly boundary; a purchased populated control assembly requires its own future exact flow identity. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Measured accepted mass of printed wire boards installed in accepted apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_bom
@@ -221,14 +221,14 @@ process_inventory:
           name: "Aluminium-alloy apparatus housing (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the finished aluminium-alloy housing when it crosses the boundary as one purchased apparatus component."
+          description: "Record the finished aluminium-alloy housing when it crosses the boundary as one purchased apparatus component. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Measured accepted housing mass installed in accepted apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_bom
@@ -239,14 +239,14 @@ process_inventory:
           name: "Stainless-steel apparatus housing (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the finished stainless-steel housing when it crosses the boundary as one purchased apparatus component."
+          description: "Record the finished stainless-steel housing when it crosses the boundary as one purchased apparatus component. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Measured accepted housing mass installed in accepted apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_bom
@@ -259,14 +259,14 @@ process_inventory:
           flow_ref:
             uuid: "a68c2948-174f-4e17-a3ee-f2b289d50d18"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record this input only when an optical glass pressing blank is processed at the assembly site; purchased finished optics require their own product identity."
+          description: "Record this input only when an optical glass pressing blank is processed at the assembly site; purchased finished optics require their own product identity. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Measured accepted mass of optical glass pressing blanks consumed in accepted apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_bom
@@ -277,14 +277,14 @@ process_inventory:
           name: "Medical apparatus power cable (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the supplied mains power cable or internal power-cable assembly as one product input when present."
+          description: "Record the supplied mains power cable or internal power-cable assembly as one product input when present. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Measured accepted mass of power cables installed in or supplied with accepted apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_bom
@@ -297,14 +297,14 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record metered electricity used for mechanical and electrical assembly, control configuration, burn-in, and final electrical and optical/radiometric testing."
+          description: "Record metered electricity used for mechanical and electrical assembly, control configuration, burn-in, and final electrical and optical/radiometric testing. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Metered or facility-submetered electricity attributable to accepted apparatus"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_utilities
@@ -317,14 +317,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record process water used for component or apparatus cleaning at the assembly site when it crosses the process boundary."
+          description: "Record process water used for component or apparatus cleaning at the assembly site when it crosses the process boundary. Source basis — per accepted assembled apparatus."
           amount:
             expression: "Metered or batch-record process-water mass attributable to accepted apparatus"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per accepted assembled apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_utilities
@@ -341,14 +341,14 @@ process_inventory:
           name: "Assembled ultra-violet or infra-red medical apparatus (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Number of items / item"
-          description: "Record complete apparatus that passed the declared electrical, optical/radiometric, software/control, and release tests before sales packaging."
+          description: "Record complete apparatus that passed the declared electrical, optical/radiometric, software/control, and release tests before sales packaging. Source basis — per apparatus assembly campaign."
           amount:
             expression: "Count of accepted assembled apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per apparatus assembly campaign"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_units
@@ -371,14 +371,14 @@ process_inventory:
           flow_ref:
             uuid: "4f197bec-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record corrugated-board sales and transit boxes consumed for the reference apparatus."
+          description: "Record corrugated-board sales and transit boxes consumed for the reference apparatus. Source basis — per released packaged apparatus."
           amount:
             expression: "Measured box mass consumed for released packaged apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per released packaged apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_bom
@@ -391,14 +391,14 @@ process_inventory:
           flow_ref:
             uuid: "1ff32f1d-77ac-4a6f-b91c-67b08b13e55a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record non-cellular polyethylene film consumed as bag, wrap, or protective film; retain film grade and thickness as foreground qualifiers."
+          description: "Record non-cellular polyethylene film consumed as bag, wrap, or protective film; retain film grade and thickness as foreground qualifiers. Source basis — per released packaged apparatus."
           amount:
             expression: "Measured polyethylene film mass consumed for released packaged apparatus"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per released packaged apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_bom
@@ -411,14 +411,14 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record electricity used by packaging equipment and final release operations when separately metered or allocated by a physical driver."
+          description: "Record electricity used by packaging equipment and final release operations when separately metered or allocated by a physical driver. Source basis — per released packaged apparatus."
           amount:
             expression: "Metered packaging electricity attributable to released apparatus"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per released packaged apparatus"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_utilities
@@ -434,15 +434,15 @@ process_inventory:
           role: "Market-ready packaged apparatus"
           name: "Market-ready ultra-violet or infra-red medical apparatus (Tiangong UUID unresolved)"
           flow_type: "product"
-          property_unit: "Number of items / item"
-          description: "Record the released reference product with all included accessories, instructions, and sales packaging."
+          property_unit: "Number of items / Item(s)"
+          description: "Record the released reference product with all included accessories, instructions, and sales packaging. Output measurement — Count of released packaged apparatus. Source basis — per packaging campaign."
           amount:
-            expression: "Count of released packaged apparatus"
+            expression: "1 Item(s)"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packaging campaign"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_units
@@ -464,13 +464,13 @@ process_inventory:
           flow_ref:
             uuid: "482c5e1a-bd9d-53d0-afeb-f2d3b56e8179"
           property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km; unit group Unit of kg*km 3620148f-c5db-48ce-9065-a10092089aca"
-          description: "Record each road leg for the packaged apparatus using actual shipped mass and route distance."
+          description: "Record each road leg for the packaged apparatus using actual shipped mass and route distance. Source basis — per delivered reference apparatus."
           amount:
             expression: "Shipped mass multiplied by road-route distance for each leg"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per delivered reference apparatus"
+              text: "per reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -485,13 +485,13 @@ process_inventory:
           flow_ref:
             uuid: "eb46993a-20d8-400e-81eb-66732ff4900b"
           property_unit: "mass*distance 118f2a40-50ec-457c-aa60-9bc6b6af9931 / kg*km; unit group Unit of kg*km 3620148f-c5db-48ce-9065-a10092089aca"
-          description: "Record container-ship sea transport only when it occurs in the declared distribution route."
+          description: "Record container-ship sea transport only when it occurs in the declared distribution route. Source basis — per delivered reference apparatus."
           amount:
             expression: "Shipped mass multiplied by sea-route distance for each container-ship leg"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per delivered reference apparatus"
+              text: "per reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -527,7 +527,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per reference apparatus service life"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -549,7 +549,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per reference apparatus service life"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -568,7 +568,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per reference apparatus service life"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -588,7 +588,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per reference apparatus service life"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -616,7 +616,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per reference apparatus service life"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -636,7 +636,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per reference apparatus service life"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -664,7 +664,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per discarded reference apparatus"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -711,96 +711,96 @@ dataset_production:
       flow_role: "installed component input"
       record_type: "approved BOM, goods receipt, and production issue"
       raw_fields: "model; revision; component identity; supplier; batch; accepted mass; issued mass; return mass; accepted apparatus count"
-      collection_method: "Reconcile approved BOM to warehouse issues and accepted build records"
+      collection_method: "Reconcile approved BOM to warehouse issues and accepted build records. Net accepted component mass divided by accepted assembled apparatus; keep configuration-specific records separate"
       unit: "kg and item"
       frequency: "each batch or campaign"
       temporal_coverage: "representative continuous 12-month period or all production if shorter"
       site_scope: "every assembly site in scope"
-      aggregation_rule: "Net accepted component mass divided by accepted assembled apparatus; keep configuration-specific records separate"
+      aggregation_rule: "per reference flow"
       quality_evidence: "approved BOM revision, supplier specification, calibrated scale record, and reconciliation sign-off"
     - protocol_id: cp_assembly_utilities
       process_id: "apparatus_assembly_packaging_release"
       flow_role: "electricity and process water"
       record_type: "utility meter, submeter, and production log"
       raw_fields: "meter start/end; kWh; water mass or volume; density assumption if converted; operating hours; apparatus count; allocation driver"
-      collection_method: "Read dedicated meters where available; otherwise allocate a reconciled facility meter using a causal physical driver"
+      collection_method: "Read dedicated meters where available; otherwise allocate a reconciled facility meter using a causal physical driver. Subtract documented non-production loads, allocate by the declared driver, and divide by accepted output"
       unit: "kWh, MJ, kg, and h"
       frequency: "monthly and each representative campaign"
       temporal_coverage: "representative continuous 12-month period or all production if shorter"
       site_scope: "each assembly and packaging site"
-      aggregation_rule: "Subtract documented non-production loads, allocate by the declared driver, and divide by accepted output"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration, invoice reconciliation, downtime log, and allocation worksheet"
     - protocol_id: cp_output_units
       process_id: "apparatus_assembly_packaging_release"
       flow_role: "accepted output"
       record_type: "release and test record"
       raw_fields: "serial or lot; model; configuration; accepted count; rejected count; net mass; packaged mass; test status"
-      collection_method: "Count only units passing the declared release tests and measure representative net and gross masses"
+      collection_method: "Count only units passing the declared release tests and measure representative net and gross masses. Sum accepted units by configuration; do not net rejects into accepted output"
       unit: "item and kg"
       frequency: "each batch"
       temporal_coverage: "entire reporting period"
       site_scope: "every release site"
-      aggregation_rule: "Sum accepted units by configuration; do not net rejects into accepted output"
+      aggregation_rule: "per reference flow"
       quality_evidence: "signed release record, test result, and scale calibration"
     - protocol_id: cp_packaging_bom
       process_id: "packaging_release"
       flow_role: "packaging input"
       record_type: "packaging specification and issue record"
       raw_fields: "packaging component identity; material; grade; unit mass; issued count; return or scrap count; released apparatus count"
-      collection_method: "Reconcile packaging BOM to issued quantities and released units"
+      collection_method: "Reconcile packaging BOM to issued quantities and released units. Net packaging mass divided by released apparatus; separate reusable transport packaging"
       unit: "kg and item"
       frequency: "each packaging configuration and revision"
       temporal_coverage: "reporting period"
       site_scope: "every packaging site"
-      aggregation_rule: "Net packaging mass divided by released apparatus; separate reusable transport packaging"
+      aggregation_rule: "per reference flow"
       quality_evidence: "approved packaging specification, supplier declaration, and issue reconciliation"
     - protocol_id: cp_distribution_routes
       process_id: "distribution"
       flow_role: "freight service"
       record_type: "shipment and route record"
       raw_fields: "origin; destination; mode; vehicle or vessel class; shipped gross mass; distance; load factor convention; empty return; delivered units"
-      collection_method: "Match carrier documents to geospatial or carrier distance records"
+      collection_method: "Match carrier documents to geospatial or carrier distance records. Calculate each mode and leg separately, then divide by delivered reference apparatus"
       unit: "kg, km, and kg*km"
       frequency: "each shipment or representative route stratum"
       temporal_coverage: "reporting period"
       site_scope: "all included distribution routes"
-      aggregation_rule: "Calculate each mode and leg separately, then divide by delivered reference apparatus"
+      aggregation_rule: "per reference flow"
       quality_evidence: "bill of lading, carrier invoice, route record, and mass reconciliation"
     - protocol_id: cp_use_logs
       process_id: "use_maintenance"
       flow_role: "use electricity and cleaning water"
       record_type: "meter, treatment log, and validated instructions"
       raw_fields: "model; operating mode; power; duration; treatments; standby time; cleaning events; water per event; service-life basis"
-      collection_method: "Meter representative apparatus or use validated mode-specific power data with recorded utilization"
+      collection_method: "Meter representative apparatus or use validated mode-specific power data with recorded utilization. Sum mode energy and event water over the declared utilization profile; keep user settings separate"
       unit: "kWh, MJ, h, cycle, and kg water"
       frequency: "per test campaign with annual utilization update"
       temporal_coverage: "declared reference service life scenario"
       site_scope: "declared user geography and setting"
-      aggregation_rule: "Sum mode energy and event water over the declared utilization profile; keep user settings separate"
+      aggregation_rule: "per reference flow"
       quality_evidence: "calibrated meter, protocol, instructions for use, and scenario approval"
     - protocol_id: cp_maintenance_logs
       process_id: "use_maintenance"
       flow_role: "replacement emitter and spent lamp"
       record_type: "service and parts record"
       raw_fields: "serial; date; emitter type; part number; installed mass; removed mass; failure mode; operating hours; treatment route"
-      collection_method: "Reconcile service tickets, parts issues, and removed-component records"
+      collection_method: "Reconcile service tickets, parts issues, and removed-component records. Sum installed and removed mass by source technology per reference apparatus"
       unit: "item, kg, and h"
       frequency: "each maintenance event"
       temporal_coverage: "declared reference service life"
       site_scope: "included installed base or representative service sample"
-      aggregation_rule: "Sum installed and removed mass by source technology per reference apparatus"
+      aggregation_rule: "per reference flow"
       quality_evidence: "service ticket, part specification, scale record, and waste consignment note"
     - protocol_id: cp_end_of_life_records
       process_id: "end_of_life"
       flow_role: "discarded apparatus"
       record_type: "collection and treatment record"
       raw_fields: "model; net mass; contamination status; collection route; treatment facility; downstream dataset; geography"
-      collection_method: "Match asset retirement to collection and treatment documentation"
+      collection_method: "Match asset retirement to collection and treatment documentation. Keep collected, reused, treated, recovered, recycled, and disposed routes separate; normalize to one discarded apparatus"
       unit: "item and kg"
       frequency: "each disposal event or representative scenario update"
       temporal_coverage: "declared end-of-life scenario year"
       site_scope: "declared end-of-life geography"
-      aggregation_rule: "Keep collected, reused, treated, recovered, recycled, and disposed routes separate; normalize to one discarded apparatus"
+      aggregation_rule: "per reference flow"
       quality_evidence: "asset retirement record, waste transfer note, facility evidence, and scenario approval"
   calculation_rules:
     - id: calc_component_per_item
@@ -850,6 +850,15 @@ dataset_production:
       output: "kg replacement product and kg spent lamp per reference service life"
       source_ids:
         - eu-mdr-2017-745
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 Item(s) reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference apparatus"
@@ -955,19 +964,19 @@ data_sources:
     used_for: "Conditional electrical-equipment end-of-life boundary, separate collection, contamination exception, treatment, and recovery/recycling records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b4eb5a131731c88443aaedd24bc5874a0926ac2a538039def7e943112c81852d"
+  source_sha256: "sha256:58ebb0e485c45115d9b598e963434d3edf5fc8d47b871786877478a4718a16ca"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7580"
+    - unit_id: "normative_7613"
       family: "system_boundary"
       span:
         start:
-          offset: 7580
-          line: 61
+          offset: 7613
+          line: 63
           column: 1
         end:
-          offset: 10777
-          line: 82
+          offset: 10810
+          line: 84
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Components and materials accepted at the apparatus assembly site, with supplier identities, product states, masses, origins, and upstream dataset links declared |\n| starting_condition_role | Foreground entry point for apparatus manufacturing; upstream component and material production remains represented by linked secondary or background datasets |\n| product_classification_scope | The semantic ultraviolet/infrared medical-apparatus boundary described in sections 1 and 2; CPC 48122 is classification context rather than canonical identity authority |\n| recursive_input_rule | A same-category apparatus or subassembly purchased for integration is recorded once as an incoming product flow with its upstream dataset; it is not recursively decomposed again inside the receiving process |\n| upstream_dataset_requirement | Every purchased component, material, packaging item, electricity supply, water supply, and transport service must link to a geographically and technologically representative upstream dataset or carry a documented unresolved-data gap |\n| disclosure | Declare assembly and packaging sites, included lifecycle modules, cut-offs, shared-facility treatment, product configuration, software/control content, sterilization or cleaning steps, supplier data coverage, electricity geography, distribution routes, use profile, maintenance, and end-of-life scenario |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_base_gate` | manufacturing foreground | Include accepted components and materials, assembly, configuration, final electrical and optical/radiometric testing, process utilities, cleaning where performed, packaging, rejects actually generated, and release to the factory gate. | `eu-pef-2021-2279`; `eu-mdr-2017-745` |\n| `boundary_lifecycle_modules` | lifecycle claims | A cradle-to-grave or downstream claim must add distribution, installation if material, use electricity, cleaning or disinfection when prescribed, maintenance and source replacement, and end-of-life collection and treatment. A factory-gate dataset must state that these modules are excluded. | `eu-pef-2021-2279`; `eu-mdr-2017-745` |\n| `boundary_configuration` | product variants | Model one declared apparatus configuration. Include ultraviolet and infrared source rows only when present; do not average incompatible source technologies, intended purposes, service lives, or sterile/reusable states without disclosed weighting. | `iec-60601-2-57-2023`; `eu-mdr-2017-745` |\n| `boundary_upstream_links` | purchased inputs | Represent purchased inputs by specific product flows and representative upstream datasets. Do not replace a missing component identity with an umbrella material or utility flow. | `eu-pef-2021-2279` |\n| `boundary_end_of_life` | discarded equipment | When end of life is included, keep the discarded apparatus and spent ultraviolet or infrared lamps as separate waste flows and apply jurisdiction-specific collection, contamination, dismantling, recovery, recycling, or disposal scenarios. | `eu-weee-2012-19`; `eu-mdr-2017-745` |\n\n"
       headings:
@@ -986,12 +995,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7580
-              line: 61
+              offset: 7613
+              line: 63
               column: 1
             end:
-              offset: 7601
-              line: 61
+              offset: 7634
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1006,16 +1015,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31432"
+    - unit_id: "normative_31953"
       family: "allocation"
       span:
         start:
-          offset: 31432
-          line: 529
+          offset: 31953
+          line: 563
           column: 1
         end:
-          offset: 32839
-          line: 538
+          offset: 33360
+          line: 572
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | multi-product and shared processes | Avoid allocation by subdividing assembly, test, packaging, and utility records to the declared apparatus family whenever separate measurements or production records are available. | `eu-pef-2021-2279` |\n| `allocation_physical_driver` | residual shared burdens | When subdivision is not possible, allocate shared electricity, water, cleaning, and packaging operations using a documented causal physical driver such as machine time, test time, metered energy, processed mass, or accepted unit count. Economic allocation requires a documented reason that no causal physical relation is practicable. | `eu-pef-2021-2279` |\n| `allocation_rejects` | rejected apparatus and components | Attribute burdens through the point of rejection using measured process participation; do not distribute post-rejection rework or treatment to accepted output unless the chosen physical driver causally requires it. | `eu-pef-2021-2279` |\n| `allocation_recycling` | end-of-life recovery | State the recycled-content and end-of-life attribution convention, use it consistently for incoming and recovered materials, and prevent double credit between the apparatus system and downstream material systems. | `eu-pef-2021-2279`; `eu-weee-2012-19` |\n\n"
       headings:
@@ -1034,12 +1043,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31432
-              line: 529
+              offset: 31953
+              line: 563
               column: 1
             end:
-              offset: 31472
-              line: 529
+              offset: 31993
+              line: 563
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1054,16 +1063,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41586"
+    - unit_id: "normative_42816"
       family: "validation"
       span:
         start:
-          offset: 41586
-          line: 574
+          offset: 42816
+          line: 609
           column: 1
         end:
-          offset: 43846
-          line: 588
+          offset: 45076
+          line: 623
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference flow | Fail validation when intended purpose, ultraviolet/infrared configuration, wavelength band, source technology, model, service-life basis, or market state is missing. | `un-cpc-3-0-structure-2025`; `iec-60601-2-57-2023`; `eu-mdr-2017-745` |\n| `validate_reference_count` | normalization | Require exactly one released apparatus as the reference amount and require net mass plus packaged mass as separate metadata; lamp count cannot replace apparatus count. |  |\n| `validate_atomic_rows` | inventory | Reject combined utilities, combined ultraviolet/infrared emitter rows, unspecified packaging, unspecified waste, or any row that cannot resolve to one concrete exchange. |  |\n| `validate_variant_conditions` | inventory applicability | Require ultraviolet rows only for ultraviolet-containing configurations and infrared rows only for infrared-containing configurations; require an explicit zero or not-applicable record for demonstrably absent conditional flows. | `iec-60601-2-57-2023` |\n| `validate_energy` | electricity | Require kWh source records, the exact 3.6 MJ/kWh conversion, electricity geography, and separate manufacturing, packaging, and use-stage values. |  |\n| `validate_transport` | distribution | Require mass, distance, mode, vehicle or vessel class, and route for each included transport leg; do not merge road and sea services. | `eu-pef-2021-2279` |\n| `validate_lifecycle_claim` | system boundary | Reject a cradle-to-grave claim unless distribution, use/maintenance, replacement, and end-of-life modules are complete or each exclusion is justified as not applicable to the declared configuration. | `eu-pef-2021-2279`; `eu-mdr-2017-745`; `eu-weee-2012-19` |\n| `validate_uuid_gaps` | unresolved flow identity | Keep every unresolved UUID explicit and prevent substitution of rejected broad, mismatched, or unspecified candidates. |  |\n| `validate_no_external_ranges` | quantitative evidence | Treat all amounts as foreground collection or calculation requirements until at least two independent, original-text-verified, boundary-compatible sources or reviewed foreground datasets justify a range. |  |\n\n"
       headings:
@@ -1082,12 +1091,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41586
-              line: 574
+              offset: 42816
+              line: 609
               column: 1
             end:
-              offset: 41608
-              line: 574
+              offset: 42838
+              line: 609
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1106,285 +1115,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_base_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7580"
+      unit_id: "normative_7613"
       source_span:
         start:
-          offset: 9143
-          line: 76
+          offset: 9176
+          line: 78
           column: 1
         end:
-          offset: 9471
-          line: 76
+          offset: 9504
+          line: 78
           column: 329
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_lifecycle_modules"
       identity_kind: "explicit"
-      unit_id: "normative_7580"
+      unit_id: "normative_7613"
       source_span:
         start:
-          offset: 9472
-          line: 77
+          offset: 9505
+          line: 79
           column: 1
         end:
-          offset: 9856
-          line: 77
+          offset: 9889
+          line: 79
           column: 385
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_7580"
+      unit_id: "normative_7613"
       source_span:
         start:
-          offset: 9857
-          line: 78
+          offset: 9890
+          line: 80
           column: 1
         end:
-          offset: 10196
-          line: 78
+          offset: 10229
+          line: 80
           column: 340
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_7580"
+      unit_id: "normative_7613"
       source_span:
         start:
-          offset: 10197
-          line: 79
+          offset: 10230
+          line: 81
           column: 1
         end:
-          offset: 10446
-          line: 79
+          offset: 10479
+          line: 81
           column: 250
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_end_of_life"
       identity_kind: "explicit"
-      unit_id: "normative_7580"
+      unit_id: "normative_7613"
       source_span:
         start:
-          offset: 10447
-          line: 80
+          offset: 10480
+          line: 82
           column: 1
         end:
-          offset: 10775
-          line: 80
+          offset: 10808
+          line: 82
           column: 329
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_31432"
+      unit_id: "normative_31953"
       source_span:
         start:
-          offset: 31545
-          line: 533
+          offset: 32066
+          line: 567
           column: 1
         end:
-          offset: 31817
-          line: 533
+          offset: 32338
+          line: 567
           column: 273
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_31432"
+      unit_id: "normative_31953"
       source_span:
         start:
-          offset: 31818
-          line: 534
+          offset: 32339
+          line: 568
           column: 1
         end:
-          offset: 32233
-          line: 534
+          offset: 32754
+          line: 568
           column: 416
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_31432"
+      unit_id: "normative_31953"
       source_span:
         start:
-          offset: 32234
-          line: 535
+          offset: 32755
+          line: 569
           column: 1
         end:
-          offset: 32532
-          line: 535
+          offset: 33053
+          line: 569
           column: 299
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_31432"
+      unit_id: "normative_31953"
       source_span:
         start:
-          offset: 32533
-          line: 536
+          offset: 33054
+          line: 570
           column: 1
         end:
-          offset: 32837
-          line: 536
+          offset: 33358
+          line: 570
           column: 305
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 41681
-          line: 578
+          offset: 42911
+          line: 613
           column: 1
         end:
-          offset: 41961
-          line: 578
+          offset: 43191
+          line: 613
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_count"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 41962
-          line: 579
+          offset: 43192
+          line: 614
           column: 1
         end:
-          offset: 42181
-          line: 579
+          offset: 43411
+          line: 614
           column: 220
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 42182
-          line: 580
+          offset: 43412
+          line: 615
           column: 1
         end:
-          offset: 42395
-          line: 580
+          offset: 43625
+          line: 615
           column: 214
     - pointer: "/validation_rules/3"
       rule_id: "validate_variant_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 42396
-          line: 581
+          offset: 43626
+          line: 616
           column: 1
         end:
-          offset: 42709
-          line: 581
+          offset: 43939
+          line: 616
           column: 314
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 42710
-          line: 582
+          offset: 43940
+          line: 617
           column: 1
         end:
-          offset: 42895
-          line: 582
+          offset: 44125
+          line: 617
           column: 186
     - pointer: "/validation_rules/5"
       rule_id: "validate_transport"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 42896
-          line: 583
+          offset: 44126
+          line: 618
           column: 1
         end:
-          offset: 43092
-          line: 583
+          offset: 44322
+          line: 618
           column: 197
     - pointer: "/validation_rules/6"
       rule_id: "validate_lifecycle_claim"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 43093
-          line: 584
+          offset: 44323
+          line: 619
           column: 1
         end:
-          offset: 43401
-          line: 584
+          offset: 44631
+          line: 619
           column: 309
     - pointer: "/validation_rules/7"
       rule_id: "validate_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 43402
-          line: 585
+          offset: 44632
+          line: 620
           column: 1
         end:
-          offset: 43577
-          line: 585
+          offset: 44807
+          line: 620
           column: 176
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_external_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 43578
-          line: 586
+          offset: 44808
+          line: 621
           column: 1
         end:
-          offset: 43844
-          line: 586
+          offset: 45074
+          line: 621
           column: 267
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7580"
+      unit_id: "normative_7613"
       source_span:
         start:
-          offset: 7580
-          line: 61
+          offset: 7613
+          line: 63
           column: 1
         end:
-          offset: 7601
-          line: 61
+          offset: 7634
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7580"
+      unit_id: "normative_7613"
       source_span:
         start:
-          offset: 7629
-          line: 65
+          offset: 7662
+          line: 67
           column: 1
         end:
-          offset: 9070
-          line: 72
+          offset: 9103
+          line: 74
           column: 321
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31432"
+      unit_id: "normative_31953"
       source_span:
         start:
-          offset: 31432
-          line: 529
+          offset: 31953
+          line: 563
           column: 1
         end:
-          offset: 31472
-          line: 529
+          offset: 31993
+          line: 563
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41586"
+      unit_id: "normative_42816"
       source_span:
         start:
-          offset: 41586
-          line: 574
+          offset: 42816
+          line: 609
           column: 1
         end:
-          offset: 41608
-          line: 574
+          offset: 42838
+          line: 609
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1393,5 +1402,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b4eb5a131731c88443aaedd24bc5874a0926ac2a538039def7e943112c81852d"
-  generated_content_sha256: "sha256:b8a18493db9205d8cbfe6b50dfd42b1ba8b1e500d735668c3bda93aae33a1211"
+    sha256: "sha256:58ebb0e485c45115d9b598e963434d3edf5fc8d47b871786877478a4718a16ca"
+  generated_content_sha256: "sha256:483f5af58ccb1c03c8a23429879d96c486cc16853002b9dbd5bb650da0e0bc99"

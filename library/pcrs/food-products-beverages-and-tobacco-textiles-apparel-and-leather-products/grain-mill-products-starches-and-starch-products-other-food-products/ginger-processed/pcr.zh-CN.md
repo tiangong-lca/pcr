@@ -40,7 +40,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格加工姜，包装质量除外。 |
+| 参考数量 | 1 |
 | 参考产品流 | 加工生姜 `5dfbf3ec-4630-4bae-bbc6-fc931194cf64` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | route; botanical species; raw-material state; preparation style; final form; moisture basis; particle-size specification and result when applicable; brine composition, thermal treatment, net contents and drained ginger mass when applicable; packaging specification; site; line; production period; release specification |
 
 构建前景数据包时，`必需限定信息` 中的项目必须在数据集元数据、过程注释、参考流注释、产品描述或等效字段中声明。缺失任一必需限定项即表示该数据包的参考流定义不完整。
+
+计量口径　1 kg 净合格加工姜，包装质量除外。
 
 ## 4. 计量与单位规则
 
@@ -118,12 +120,14 @@ sync_with: pcr.en-US.md
 
 当 Fresh mature ginger rhizomes 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+原始记录基准　按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外。
+
 - 选定流: Fresh mature ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 按批次接收称量并扣除皮重。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -133,12 +137,14 @@ sync_with: pcr.en-US.md
 
 当 Fresh tender ginger rhizomes 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Fresh tender ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 按批次接收称量并扣除皮重。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -148,12 +154,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased dried whole ginger 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased dried whole ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 依据接收称量和供应商文件计量干姜净质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -163,12 +171,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取接收区分表，或依据有记录的设备运行时间分配共享电表。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -178,12 +188,14 @@ sync_with: pcr.en-US.md
 
 当 Diesel fuel 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Diesel fuel
 - 流属性/单位: Mass / kg
 - 数量规则: 记录可归属于接收设备的采购或油罐领用柴油。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -193,12 +205,14 @@ sync_with: pcr.en-US.md
 
 当 Liquefied petroleum gas 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Liquefied petroleum gas
 - 流属性/单位: Mass / kg
 - 数量规则: 记录可归属于接收设备的钢瓶或储罐领用量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -216,12 +230,14 @@ sync_with: pcr.en-US.md
 
 当 Accepted mature ginger rhizomes 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Accepted mature ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 检验并分批后称量验收合格净质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -231,12 +247,14 @@ sync_with: pcr.en-US.md
 
 当 Accepted tender ginger rhizomes 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Accepted tender ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 检验并分批后称量验收合格净质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -246,12 +264,14 @@ sync_with: pcr.en-US.md
 
 当 Accepted purchased dried whole ginger 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Accepted purchased dried whole ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 称量验收合格净质量，并保留水分或状态证据。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -263,12 +283,14 @@ sync_with: pcr.en-US.md
 
 当 Rejected mature ginger rhizomes 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Rejected mature ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 按去向称量不合格成熟姜根茎。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -278,12 +300,14 @@ sync_with: pcr.en-US.md
 
 当 Rejected tender ginger rhizomes 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Rejected tender ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 按去向称量不合格嫩姜根茎。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -293,12 +317,14 @@ sync_with: pcr.en-US.md
 
 当 Rejected purchased dried ginger 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Rejected purchased dried ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 按去向称量不合格外购干姜。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -308,12 +334,14 @@ sync_with: pcr.en-US.md
 
 当 Discarded jute ginger sack 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Discarded jute ginger sack
 - 流属性/单位: Mass / kg
 - 数量规则: 与其他包装废物分开称量废弃黄麻袋。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -323,12 +351,14 @@ sync_with: pcr.en-US.md
 
 当 Discarded polyethylene ginger sack 跨越“路线与原料状态锁定；接收”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Discarded polyethylene ginger sack
 - 流属性/单位: Mass / kg
 - 数量规则: 与其他包装废物分开称量废弃聚乙烯袋。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_route_scope_receiving`
@@ -346,12 +376,14 @@ sync_with: pcr.en-US.md
 
 当 Accepted mature ginger rhizomes 跨越“清洗与修整”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Accepted mature ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 承接接收批次记录中的合格质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -361,12 +393,14 @@ sync_with: pcr.en-US.md
 
 当 Accepted tender ginger rhizomes 跨越“清洗与修整”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Accepted tender ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 承接接收批次记录中的合格质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -376,12 +410,14 @@ sync_with: pcr.en-US.md
 
 当 Process water for ginger washing 跨越“清洗与修整”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Process water for ginger washing
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入姜清洗机或清洗槽的补充水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -391,12 +427,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“清洗与修整”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取清洗修整分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -414,12 +452,14 @@ sync_with: pcr.en-US.md
 
 当 Washed mature ginger rhizomes 跨越“清洗与修整”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Washed mature ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 在批次转序时称量洗净成熟姜质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -429,12 +469,14 @@ sync_with: pcr.en-US.md
 
 当 Washed tender ginger rhizomes 跨越“清洗与修整”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Washed tender ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 在批次转序时称量洗净嫩姜质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -446,12 +488,14 @@ sync_with: pcr.en-US.md
 
 当 Removed ginger shoots 跨越“清洗与修整”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Removed ginger shoots
 - 流属性/单位: Mass / kg
 - 数量规则: 在储存或外运前称量去除的姜芽。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -461,12 +505,14 @@ sync_with: pcr.en-US.md
 
 当 Removed ginger roots 跨越“清洗与修整”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Removed ginger roots
 - 流属性/单位: Mass / kg
 - 数量规则: 在储存或外运前称量去除的姜根。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -476,12 +522,14 @@ sync_with: pcr.en-US.md
 
 当 Mineral soil removed from ginger 跨越“清洗与修整”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Mineral soil removed from ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 按批次称量清洗机或集污装置收集的矿物土。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -491,12 +539,14 @@ sync_with: pcr.en-US.md
 
 当 Stones removed from ginger 跨越“清洗与修整”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Stones removed from ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 将姜中去除的石块与矿物土分开称量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -506,12 +556,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger washing wastewater 跨越“清洗与修整”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger washing wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在场内或外部处理前计量该股废水体积或质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_washing_trimming`
@@ -523,12 +575,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger solids to water 跨越“清洗与修整”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger solids to water
 - 流属性/单位: Mass / kg
 - 数量规则: 由排放点实测姜悬浮固体浓度和清洗水流量计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_washing_trimming`
@@ -544,12 +598,14 @@ sync_with: pcr.en-US.md
 
 当 Washed mature ginger rhizomes 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Washed mature ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 承接清洗工序的批次实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -559,12 +615,14 @@ sync_with: pcr.en-US.md
 
 当 Washed tender ginger rhizomes 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Washed tender ginger rhizomes
 - 流属性/单位: Mass / kg
 - 数量规则: 承接清洗工序的批次实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -574,12 +632,14 @@ sync_with: pcr.en-US.md
 
 当 Process water for ginger preparation 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Process water for ginger preparation
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入声明刮皮、去皮或切片操作的水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -589,12 +649,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取制备设备分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -612,12 +674,14 @@ sync_with: pcr.en-US.md
 
 当 Scraped whole mature ginger 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scraped whole mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 在批次转序时称量声明的刮皮整粒产出。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -627,12 +691,14 @@ sync_with: pcr.en-US.md
 
 当 Sliced mature ginger 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sliced mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 称量成熟姜片质量并记录切片规格。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -642,12 +708,14 @@ sync_with: pcr.en-US.md
 
 当 Scraped whole tender ginger 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scraped whole tender ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 称量声明的刮皮整粒嫩姜产出。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -657,12 +725,14 @@ sync_with: pcr.en-US.md
 
 当 Sliced tender ginger 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sliced tender ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 称量嫩姜片质量并记录切片规格。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -674,12 +744,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger peel 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger peel
 - 流属性/单位: Mass / kg
 - 数量规则: 在收集点单独称量姜皮。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -689,12 +761,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger trimming pieces 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger trimming pieces
 - 流属性/单位: Mass / kg
 - 数量规则: 将修整碎片与姜皮及不合格整根姜分开称量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -704,12 +778,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger preparation wastewater 跨越“刮皮、去皮与切片”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger preparation wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理或外运前计量制备废水流。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_scraping_peeling_slicing`
@@ -727,12 +803,14 @@ sync_with: pcr.en-US.md
 
 当 Scraped whole mature ginger 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scraped whole mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接制备工序的刮皮整粒实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -742,12 +820,14 @@ sync_with: pcr.en-US.md
 
 当 Sliced mature ginger 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sliced mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接制备工序的姜片实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -757,12 +837,14 @@ sync_with: pcr.en-US.md
 
 当 Process water for ginger scalding 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Process water for ginger scalding
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入烫漂容器的水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -772,12 +854,14 @@ sync_with: pcr.en-US.md
 
 当 Calcium oxide 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Calcium oxide
 - 流属性/单位: Mass / kg
 - 数量规则: 依据批次投料记录记录氧化钙实际质量；不得采用默认投加量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -787,12 +871,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取预处理分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -802,12 +888,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased saturated steam 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased saturated steam
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至预处理边界的外购蒸汽能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -817,12 +905,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased hot water 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased hot water
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至预处理边界的外购热水能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -832,12 +922,14 @@ sync_with: pcr.en-US.md
 
 当 Natural gas 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Natural gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入预处理加热器的天然气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -847,12 +939,14 @@ sync_with: pcr.en-US.md
 
 当 Diesel fuel 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Diesel fuel
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入预处理加热器的柴油。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -862,12 +956,14 @@ sync_with: pcr.en-US.md
 
 当 Liquefied petroleum gas 跨越“干制预处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Liquefied petroleum gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入预处理加热器的液化石油气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -885,12 +981,14 @@ sync_with: pcr.en-US.md
 
 当 Scalded whole mature ginger 跨越“干制预处理”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scalded whole mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 在转入干燥时称量烫漂整粒姜质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -900,12 +998,14 @@ sync_with: pcr.en-US.md
 
 当 Scalded sliced mature ginger 跨越“干制预处理”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scalded sliced mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 在转入干燥时称量烫漂姜片质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -917,12 +1017,14 @@ sync_with: pcr.en-US.md
 
 当 Spent ginger scalding water 跨越“干制预处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent ginger scalding water
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理或外运前计量烫漂废水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -932,12 +1034,14 @@ sync_with: pcr.en-US.md
 
 当 Calcium-containing ginger pretreatment wastewater 跨越“干制预处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Calcium-containing ginger pretreatment wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 使用氧化钙漂白时单独计量该股废水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying_pretreatment`
@@ -955,12 +1059,14 @@ sync_with: pcr.en-US.md
 
 当 Scraped whole mature ginger 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scraped whole mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 不运行预处理时承接制备实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -970,12 +1076,14 @@ sync_with: pcr.en-US.md
 
 当 Sliced mature ginger 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sliced mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 不运行预处理时承接制备实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -985,12 +1093,14 @@ sync_with: pcr.en-US.md
 
 当 Scalded whole mature ginger 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scalded whole mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接预处理实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1000,12 +1110,14 @@ sync_with: pcr.en-US.md
 
 当 Scalded sliced mature ginger 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scalded sliced mature ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接预处理实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1015,12 +1127,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取干燥机和风机分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1030,12 +1144,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased saturated steam 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased saturated steam
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至干燥换热器的蒸汽能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1045,12 +1161,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased hot water 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased hot water
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至干燥系统的热水能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1060,12 +1178,14 @@ sync_with: pcr.en-US.md
 
 当 Natural gas 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Natural gas
 - 流属性/单位: Mass / kg
 - 数量规则: 在干燥机燃烧器处计量天然气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1075,12 +1195,14 @@ sync_with: pcr.en-US.md
 
 当 Diesel fuel 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Diesel fuel
 - 流属性/单位: Mass / kg
 - 数量规则: 在干燥机燃烧器或发电机处计量柴油。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1090,12 +1212,14 @@ sync_with: pcr.en-US.md
 
 当 Liquefied petroleum gas 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Liquefied petroleum gas
 - 流属性/单位: Mass / kg
 - 数量规则: 在干燥机燃烧器处计量液化石油气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1105,12 +1229,14 @@ sync_with: pcr.en-US.md
 
 当 Ammonia refrigerant (R717) 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ammonia refrigerant (R717)
 - 流属性/单位: Mass / kg
 - 数量规则: 依据维护日志记录干燥回路补充质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1120,12 +1246,14 @@ sync_with: pcr.en-US.md
 
 当 Carbon dioxide refrigerant (R744) 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Carbon dioxide refrigerant (R744)
 - 流属性/单位: Mass / kg
 - 数量规则: 依据维护日志记录干燥回路补充质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1135,12 +1263,14 @@ sync_with: pcr.en-US.md
 
 当 R404A refrigerant 跨越“干燥”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: R404A refrigerant
 - 流属性/单位: Mass / kg
 - 数量规则: 仅在安装该确切制冷剂时依据维护日志记录补充质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1158,12 +1288,14 @@ sync_with: pcr.en-US.md
 
 当 Dried whole ginger 跨越“干燥”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Dried whole ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 称量整粒干姜质量并记录水分放行结果。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1173,12 +1305,14 @@ sync_with: pcr.en-US.md
 
 当 Dried ginger pieces 跨越“干燥”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Dried ginger pieces
 - 流属性/单位: Mass / kg
 - 数量规则: 称量干姜片或块质量，并记录形态和水分放行结果。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1190,12 +1324,14 @@ sync_with: pcr.en-US.md
 
 当 Off-specification dried ginger 跨越“干燥”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Off-specification dried ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 按处置去向单独称量不合格干姜。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_drying`
@@ -1207,12 +1343,14 @@ sync_with: pcr.en-US.md
 
 当 Water vapour to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Water vapour to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据核对后的投入与干品水分质量计算，或计量冷凝当量损失。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1222,12 +1360,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger particulate matter to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger particulate matter to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测出口浓度与气流量或有记录的场址质量平衡计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1237,12 +1377,14 @@ sync_with: pcr.en-US.md
 
 当 Carbon dioxide, fossil, to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Carbon dioxide, fossil, to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1252,12 +1394,14 @@ sync_with: pcr.en-US.md
 
 当 Nitrogen monoxide to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Nitrogen monoxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1267,12 +1411,14 @@ sync_with: pcr.en-US.md
 
 当 Nitrogen dioxide to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Nitrogen dioxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1282,12 +1428,14 @@ sync_with: pcr.en-US.md
 
 当 Sulfur dioxide to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sulfur dioxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1297,12 +1445,14 @@ sync_with: pcr.en-US.md
 
 当 Particulate matter, diameter below 2.5 µm, to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Particulate matter, diameter below 2.5 µm, to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1312,12 +1462,14 @@ sync_with: pcr.en-US.md
 
 当 Ammonia (R717) to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ammonia (R717) to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据回路库存和回收记录计算该制冷剂单项损失。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1327,12 +1479,14 @@ sync_with: pcr.en-US.md
 
 当 Carbon dioxide refrigerant (R744) to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Carbon dioxide refrigerant (R744) to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据回路库存和回收记录计算该制冷剂单项损失。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1342,12 +1496,14 @@ sync_with: pcr.en-US.md
 
 当 R404A refrigerant to air 跨越“干燥”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: R404A refrigerant to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据回路库存和回收记录计算该制冷剂单项损失。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_drying`
@@ -1363,12 +1519,14 @@ sync_with: pcr.en-US.md
 
 当 Dried whole ginger 跨越“干式清理与分级”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Dried whole ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接干燥工序实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1378,12 +1536,14 @@ sync_with: pcr.en-US.md
 
 当 Dried ginger pieces 跨越“干式清理与分级”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Dried ginger pieces
 - 流属性/单位: Mass / kg
 - 数量规则: 承接干燥工序实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1393,12 +1553,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“干式清理与分级”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取风筛和分离设备分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1408,12 +1570,14 @@ sync_with: pcr.en-US.md
 
 当 Compressed air 跨越“干式清理与分级”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Compressed air
 - 流属性/单位: Volume / m3
 - 数量规则: 计量压缩空气体积，并在需要时依据有记录的空压机比能耗关系换算。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1431,12 +1595,14 @@ sync_with: pcr.en-US.md
 
 当 Cleaned graded dried whole ginger 跨越“干式清理与分级”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Cleaned graded dried whole ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 按声明等级称量清理后的整粒干姜。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1446,12 +1612,14 @@ sync_with: pcr.en-US.md
 
 当 Cleaned graded dried ginger pieces 跨越“干式清理与分级”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Cleaned graded dried ginger pieces
 - 流属性/单位: Mass / kg
 - 数量规则: 按声明形态和等级称量清理后的干姜片或块。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1463,12 +1631,14 @@ sync_with: pcr.en-US.md
 
 当 Dried ginger screenings 跨越“干式清理与分级”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Dried ginger screenings
 - 流属性/单位: Mass / kg
 - 数量规则: 在分离设备排出口称量筛下物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1478,12 +1648,14 @@ sync_with: pcr.en-US.md
 
 当 Foreign matter removed from dried ginger 跨越“干式清理与分级”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Foreign matter removed from dried ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 将异物与干姜筛下物分开称量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1493,12 +1665,14 @@ sync_with: pcr.en-US.md
 
 当 Collected ginger dust 跨越“干式清理与分级”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Collected ginger dust
 - 流属性/单位: Mass / kg
 - 数量规则: 称量真空、旋风或过滤装置收集的姜粉尘。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1510,12 +1684,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger particulate matter to air 跨越“干式清理与分级”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger particulate matter to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出口浓度与气流量或有记录的粉尘质量平衡计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_dry_cleaning_grading`
@@ -1531,12 +1707,14 @@ sync_with: pcr.en-US.md
 
 当 Cleaned graded dried whole ginger 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Cleaned graded dried whole ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接干式清理分级或接收工序实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1546,12 +1724,14 @@ sync_with: pcr.en-US.md
 
 当 Cleaned graded dried ginger pieces 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Cleaned graded dried ginger pieces
 - 流属性/单位: Mass / kg
 - 数量规则: 承接干式清理分级实测质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1561,12 +1741,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取磨机和筛分设备分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1584,12 +1766,14 @@ sync_with: pcr.en-US.md
 
 当 Crushed dried ginger 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Crushed dried ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 称量破碎姜质量，并记录设备和粒度规格。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1599,12 +1783,14 @@ sync_with: pcr.en-US.md
 
 当 Ground dried ginger powder 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ground dried ginger powder
 - 流属性/单位: Mass / kg
 - 数量规则: 称量干姜粉质量，并记录磨机和粒度规格。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1614,12 +1800,14 @@ sync_with: pcr.en-US.md
 
 当 Oversize dried ginger particles for internal regrinding 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Oversize dried ginger particles for internal regrinding
 - 流属性/单位: Mass / kg
 - 数量规则: 计量返回同一锁定批次的粗粒，并避免重复计算。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1631,12 +1819,14 @@ sync_with: pcr.en-US.md
 
 当 Undersize ginger powder screenings 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Undersize ginger powder screenings
 - 流属性/单位: Mass / kg
 - 数量规则: 按去向称量离开产品路线的细筛下物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1646,12 +1836,14 @@ sync_with: pcr.en-US.md
 
 当 Collected ginger grinding dust 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Collected ginger grinding dust
 - 流属性/单位: Mass / kg
 - 数量规则: 称量磨机除尘系统收集的粉尘。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1663,12 +1855,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger particulate matter to air 跨越“破碎、研磨与筛分”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger particulate matter to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出口浓度与气流量或有记录的粉尘质量平衡计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_crushing_grinding_sieving`
@@ -1684,12 +1878,14 @@ sync_with: pcr.en-US.md
 
 当 Process water for sodium chloride brine 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Process water for sodium chloride brine
 - 流属性/单位: Mass / kg
 - 数量规则: 计量投入盐水配制罐的水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1699,12 +1895,14 @@ sync_with: pcr.en-US.md
 
 当 Sodium chloride 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sodium chloride
 - 流属性/单位: Mass / kg
 - 数量规则: 依据锁定批次配方记录氯化钠实际质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1714,12 +1912,14 @@ sync_with: pcr.en-US.md
 
 当 Acetic acid 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Acetic acid
 - 流属性/单位: Mass / kg
 - 数量规则: 仅在规格要求且当前获准时记录实际投加量；不得由类别许可推定用量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1729,12 +1929,14 @@ sync_with: pcr.en-US.md
 
 当 Citric acid 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Citric acid
 - 流属性/单位: Mass / kg
 - 数量规则: 仅在规格要求且当前获准时记录实际投加量；不得由类别许可推定用量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1744,12 +1946,14 @@ sync_with: pcr.en-US.md
 
 当 Sodium benzoate 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sodium benzoate
 - 流属性/单位: Mass / kg
 - 数量规则: 仅在实际使用该确切防腐剂且其对产品和市场当前获准时记录实际投加量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1759,12 +1963,14 @@ sync_with: pcr.en-US.md
 
 当 Potassium sorbate 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Potassium sorbate
 - 流属性/单位: Mass / kg
 - 数量规则: 仅在实际使用该确切防腐剂且其对产品和市场当前获准时记录实际投加量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1774,12 +1980,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取盐水间分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1789,12 +1997,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased saturated steam 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased saturated steam
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至盐水配制罐的外购蒸汽能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1804,12 +2014,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased hot water 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased hot water
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至盐水配制工序的外购热水能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1819,12 +2031,14 @@ sync_with: pcr.en-US.md
 
 当 Natural gas 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Natural gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入盐水加热器的天然气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1834,12 +2048,14 @@ sync_with: pcr.en-US.md
 
 当 Diesel fuel 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Diesel fuel
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入盐水加热器或发电机的柴油。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1849,12 +2065,14 @@ sync_with: pcr.en-US.md
 
 当 Liquefied petroleum gas 跨越“盐水配制”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Liquefied petroleum gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入盐水加热器的液化石油气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1872,12 +2090,14 @@ sync_with: pcr.en-US.md
 
 当 Sodium chloride brine for ginger preservation 跨越“盐水配制”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sodium chloride brine for ginger preservation
 - 流属性/单位: Mass / kg
 - 数量规则: 计量配制盐水质量，并保留锁定配方、浓度和 pH 记录。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1889,12 +2109,14 @@ sync_with: pcr.en-US.md
 
 当 Off-specification sodium chloride brine 跨越“盐水配制”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Off-specification sodium chloride brine
 - 流属性/单位: Mass / kg
 - 数量规则: 在回收、处理或处置前单独计量不合格盐水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_preparation`
@@ -1912,12 +2134,14 @@ sync_with: pcr.en-US.md
 
 当 Scraped whole tender ginger 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Scraped whole tender ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定整粒形态的实测制备质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -1927,12 +2151,14 @@ sync_with: pcr.en-US.md
 
 当 Sliced tender ginger 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sliced tender ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定切片形态的实测制备质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -1942,12 +2168,14 @@ sync_with: pcr.en-US.md
 
 当 Sodium chloride brine for ginger preservation 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sodium chloride brine for ginger preservation
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入灌装机的盐水，并核对洒漏量和产品中保留的灌装介质。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -1957,12 +2185,14 @@ sync_with: pcr.en-US.md
 
 当 Glass jar 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Glass jar
 - 流属性/单位: Mass / kg
 - 数量规则: 记录实际玻璃罐皮重和耗用数量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -1972,12 +2202,14 @@ sync_with: pcr.en-US.md
 
 当 Tinplate steel jar lid 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Tinplate steel jar lid
 - 流属性/单位: Mass / kg
 - 数量规则: 记录实际罐盖质量和耗用数量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -1987,12 +2219,14 @@ sync_with: pcr.en-US.md
 
 当 High-density polyethylene pail 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: High-density polyethylene pail
 - 流属性/单位: Mass / kg
 - 数量规则: 记录实际桶质量和耗用数量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2002,12 +2236,14 @@ sync_with: pcr.en-US.md
 
 当 Polypropylene pail lid 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Polypropylene pail lid
 - 流属性/单位: Mass / kg
 - 数量规则: 记录实际桶盖质量和耗用数量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2017,12 +2253,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取灌装、封口和热处理分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2032,12 +2270,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased saturated steam 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased saturated steam
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至热处理过程的外购蒸汽能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2047,12 +2287,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased hot water 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased hot water
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至热处理过程的外购热水能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2062,12 +2304,14 @@ sync_with: pcr.en-US.md
 
 当 Natural gas 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Natural gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入热处理加热器的天然气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2077,12 +2321,14 @@ sync_with: pcr.en-US.md
 
 当 Diesel fuel 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Diesel fuel
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入热处理加热器或发电机的柴油。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2092,12 +2338,14 @@ sync_with: pcr.en-US.md
 
 当 Liquefied petroleum gas 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Liquefied petroleum gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入热处理加热器的液化石油气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2107,12 +2355,14 @@ sync_with: pcr.en-US.md
 
 当 Process cooling water 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Process cooling water
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入冷却边界的补充水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2122,12 +2372,14 @@ sync_with: pcr.en-US.md
 
 当 Ammonia refrigerant (R717) 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ammonia refrigerant (R717)
 - 流属性/单位: Mass / kg
 - 数量规则: 依据维护日志记录冷却回路补充质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2137,12 +2389,14 @@ sync_with: pcr.en-US.md
 
 当 Carbon dioxide refrigerant (R744) 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Carbon dioxide refrigerant (R744)
 - 流属性/单位: Mass / kg
 - 数量规则: 依据维护日志记录冷却回路补充质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2152,12 +2406,14 @@ sync_with: pcr.en-US.md
 
 当 R404A refrigerant 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: R404A refrigerant
 - 流属性/单位: Mass / kg
 - 数量规则: 仅在安装该确切制冷剂时依据维护日志记录补充质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2175,12 +2431,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger in brine in a sealed glass jar 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger in brine in a sealed glass jar
 - 流属性/单位: Mass / kg
 - 数量规则: 将产品净含量与玻璃罐及钢盖皮重分开计量；记录沥干姜质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2190,12 +2448,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger in brine in a sealed high-density polyethylene pail 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子产品产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger in brine in a sealed high-density polyethylene pail
 - 流属性/单位: Mass / kg
 - 数量规则: 将产品净含量与桶及桶盖皮重分开计量；记录沥干姜质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2207,12 +2467,14 @@ sync_with: pcr.en-US.md
 
 当 Spent sodium chloride brine 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent sodium chloride brine
 - 流属性/单位: Mass / kg
 - 数量规则: 在再利用、处理或外运前计量废盐水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2222,12 +2484,14 @@ sync_with: pcr.en-US.md
 
 当 Brine filling wastewater 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Brine filling wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 将盐水灌装废水与冷却、清洗及设备清洁废水分开计量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2237,12 +2501,14 @@ sync_with: pcr.en-US.md
 
 当 Brined-ginger cooling wastewater 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Brined-ginger cooling wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 将盐水姜冷却废水与灌装、清洗及设备清洁废水分开计量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2252,12 +2518,14 @@ sync_with: pcr.en-US.md
 
 当 Off-specification ginger in brine 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Off-specification ginger in brine
 - 流属性/单位: Mass / kg
 - 数量规则: 按去向称量不合格盐水姜及其中保留的盐水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2267,12 +2535,14 @@ sync_with: pcr.en-US.md
 
 当 Broken glass jar waste 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Broken glass jar waste
 - 流属性/单位: Mass / kg
 - 数量规则: 单独称量破损玻璃，并从该包装废物行中排除所含姜或盐水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2282,12 +2552,14 @@ sync_with: pcr.en-US.md
 
 当 Tinplate steel lid waste 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Tinplate steel lid waste
 - 流属性/单位: Mass / kg
 - 数量规则: 单独称量报废钢盖。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2297,12 +2569,14 @@ sync_with: pcr.en-US.md
 
 当 High-density polyethylene pail waste 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: High-density polyethylene pail waste
 - 流属性/单位: Mass / kg
 - 数量规则: 单独称量报废高密度聚乙烯桶。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2312,12 +2586,14 @@ sync_with: pcr.en-US.md
 
 当 Polypropylene pail-lid waste 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Polypropylene pail-lid waste
 - 流属性/单位: Mass / kg
 - 数量规则: 单独称量报废聚丙烯桶盖。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2329,12 +2605,14 @@ sync_with: pcr.en-US.md
 
 当 Carbon dioxide, fossil, to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Carbon dioxide, fossil, to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2344,12 +2622,14 @@ sync_with: pcr.en-US.md
 
 当 Nitrogen monoxide to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Nitrogen monoxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2359,12 +2639,14 @@ sync_with: pcr.en-US.md
 
 当 Nitrogen dioxide to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Nitrogen dioxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2374,12 +2656,14 @@ sync_with: pcr.en-US.md
 
 当 Sulfur dioxide to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sulfur dioxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2389,12 +2673,14 @@ sync_with: pcr.en-US.md
 
 当 Particulate matter, diameter below 2.5 µm, to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Particulate matter, diameter below 2.5 µm, to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2404,12 +2690,14 @@ sync_with: pcr.en-US.md
 
 当 Ammonia (R717) to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ammonia (R717) to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据回路库存和回收记录计算该制冷剂单项损失。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2419,12 +2707,14 @@ sync_with: pcr.en-US.md
 
 当 Carbon dioxide refrigerant (R744) to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Carbon dioxide refrigerant (R744) to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据回路库存和回收记录计算该制冷剂单项损失。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2434,12 +2724,14 @@ sync_with: pcr.en-US.md
 
 当 R404A refrigerant to air 跨越“盐水灌装、封口及条件性热处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: R404A refrigerant to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据回路库存和回收记录计算该制冷剂单项损失。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_brine_filling_thermal`
@@ -2455,12 +2747,14 @@ sync_with: pcr.en-US.md
 
 当 Cleaned graded dried whole ginger 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Cleaned graded dried whole ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定单一产品形态的实测合格产品质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2470,12 +2764,14 @@ sync_with: pcr.en-US.md
 
 当 Cleaned graded dried ginger pieces 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Cleaned graded dried ginger pieces
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定单一产品形态的实测合格产品质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2485,12 +2781,14 @@ sync_with: pcr.en-US.md
 
 当 Crushed dried ginger 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Crushed dried ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定单一产品形态的实测合格产品质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2500,12 +2798,14 @@ sync_with: pcr.en-US.md
 
 当 Ground dried ginger powder 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ground dried ginger powder
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定单一产品形态的实测合格产品质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2515,12 +2815,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger in brine in a sealed glass jar 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger in brine in a sealed glass jar
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定单一产品形态的实测合格产品质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2530,12 +2832,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger in brine in a sealed high-density polyethylene pail 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger in brine in a sealed high-density polyethylene pail
 - 流属性/单位: Mass / kg
 - 数量规则: 承接锁定单一产品形态的实测合格产品质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2545,12 +2849,14 @@ sync_with: pcr.en-US.md
 
 当 Kraft-paper laminated multiwall bag 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Kraft-paper laminated multiwall bag
 - 流属性/单位: Mass / kg
 - 数量规则: 记录合格放行产品实际耗用的该包装部件质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2560,12 +2866,14 @@ sync_with: pcr.en-US.md
 
 当 Low-density polyethylene inner liner 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Low-density polyethylene inner liner
 - 流属性/单位: Mass / kg
 - 数量规则: 记录合格放行产品实际耗用的该包装部件质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2575,12 +2883,14 @@ sync_with: pcr.en-US.md
 
 当 Corrugated fibreboard box 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Corrugated fibreboard box
 - 流属性/单位: Mass / kg
 - 数量规则: 记录合格放行产品实际耗用的该包装部件质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2590,12 +2900,14 @@ sync_with: pcr.en-US.md
 
 当 Paper product label 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Paper product label
 - 流属性/单位: Mass / kg
 - 数量规则: 记录合格放行产品实际耗用的该包装部件质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2605,12 +2917,14 @@ sync_with: pcr.en-US.md
 
 当 Wooden pallet 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Wooden pallet
 - 流属性/单位: Mass / kg
 - 数量规则: 记录合格放行产品实际耗用的该包装部件质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2620,12 +2934,14 @@ sync_with: pcr.en-US.md
 
 当 Linear low-density polyethylene stretch film 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Linear low-density polyethylene stretch film
 - 流属性/单位: Mass / kg
 - 数量规则: 记录合格放行产品实际耗用的该包装部件质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2635,12 +2951,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取包装线分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2658,12 +2976,14 @@ sync_with: pcr.en-US.md
 
 这是唯一的 CPC 23927 参考产品交换。它表示锁定的一个干制或盐水姜产品形态并排除包装质量；已核验的天工产品 UUID 仅用于本行。
 
+产出计量　由锁定路线下核对后的净合格放行产品质量计算 1 kg；排除包装质量，并在适用时披露盐水质量口径。
+
 - 选定流: Ginger, processed `5dfbf3ec-4630-4bae-bbc6-fc931194cf64`
 - 流属性/单位: Mass / kg
-- 数量规则: 由锁定路线下核对后的净合格放行产品质量计算 1 kg；排除包装质量，并在适用时披露盐水质量口径。
+- 数量规则: 1 kg
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_packaging_release`
@@ -2675,12 +2995,14 @@ sync_with: pcr.en-US.md
 
 当 Off-specification packaged processed ginger 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Off-specification packaged processed ginger
 - 流属性/单位: Mass / kg
 - 数量规则: 将产品内容物与每一种废弃包装部件分开称量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2690,12 +3012,14 @@ sync_with: pcr.en-US.md
 
 当 Kraft-paper laminated bag waste 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Kraft-paper laminated bag waste
 - 流属性/单位: Mass / kg
 - 数量规则: 在包装线单独称量该包装废物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2705,12 +3029,14 @@ sync_with: pcr.en-US.md
 
 当 Low-density polyethylene liner waste 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Low-density polyethylene liner waste
 - 流属性/单位: Mass / kg
 - 数量规则: 在包装线单独称量该包装废物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2720,12 +3046,14 @@ sync_with: pcr.en-US.md
 
 当 Corrugated fibreboard box waste 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Corrugated fibreboard box waste
 - 流属性/单位: Mass / kg
 - 数量规则: 在包装线单独称量该包装废物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2735,12 +3063,14 @@ sync_with: pcr.en-US.md
 
 当 Paper label waste 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Paper label waste
 - 流属性/单位: Mass / kg
 - 数量规则: 在包装线单独称量该包装废物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2750,12 +3080,14 @@ sync_with: pcr.en-US.md
 
 当 Wood pallet waste 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Wood pallet waste
 - 流属性/单位: Mass / kg
 - 数量规则: 在包装线单独称量该包装废物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2765,12 +3097,14 @@ sync_with: pcr.en-US.md
 
 当 Linear low-density polyethylene stretch-film waste 跨越“包装、规格检查与放行”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Linear low-density polyethylene stretch-film waste
 - 流属性/单位: Mass / kg
 - 数量规则: 在包装线单独称量该包装废物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_release`
@@ -2788,12 +3122,14 @@ sync_with: pcr.en-US.md
 
 当 Process water for equipment cleaning 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Process water for equipment cleaning
 - 流属性/单位: Mass / kg
 - 数量规则: 按清洁事件和路线归属计量清洁补充水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2803,12 +3139,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取卫生消毒分表，或按清洁时间记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2818,12 +3156,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased saturated steam 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased saturated steam
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至清洁过程的外购蒸汽能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2833,12 +3173,14 @@ sync_with: pcr.en-US.md
 
 当 Purchased hot water 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Purchased hot water
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量输送至清洁过程的外购热水能量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2848,12 +3190,14 @@ sync_with: pcr.en-US.md
 
 当 Natural gas 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Natural gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入清洁水加热器的天然气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2863,12 +3207,14 @@ sync_with: pcr.en-US.md
 
 当 Diesel fuel 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Diesel fuel
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入清洁水加热器或发电机的柴油。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2878,12 +3224,14 @@ sync_with: pcr.en-US.md
 
 当 Liquefied petroleum gas 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Liquefied petroleum gas
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入清洁水加热器的液化石油气。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2893,12 +3241,14 @@ sync_with: pcr.en-US.md
 
 当 Sodium hydroxide 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sodium hydroxide
 - 流属性/单位: Mass / kg
 - 数量规则: 依据清洁事件记录化学品实际质量；标明浓度，并从该化学品行排除载体水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2908,12 +3258,14 @@ sync_with: pcr.en-US.md
 
 当 Nitric acid 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Nitric acid
 - 流属性/单位: Mass / kg
 - 数量规则: 依据清洁事件记录化学品实际质量；标明浓度，并从该化学品行排除载体水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2923,12 +3275,14 @@ sync_with: pcr.en-US.md
 
 当 Phosphoric acid 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Phosphoric acid
 - 流属性/单位: Mass / kg
 - 数量规则: 依据清洁事件记录化学品实际质量；标明浓度，并从该化学品行排除载体水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2938,12 +3292,14 @@ sync_with: pcr.en-US.md
 
 当 Peracetic acid 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Peracetic acid
 - 流属性/单位: Mass / kg
 - 数量规则: 依据清洁事件记录化学品实际质量；标明浓度，并从该化学品行排除载体水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2953,12 +3309,14 @@ sync_with: pcr.en-US.md
 
 当 Sodium hypochlorite 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sodium hypochlorite
 - 流属性/单位: Mass / kg
 - 数量规则: 依据清洁事件记录化学品实际质量；标明浓度，并从该化学品行排除载体水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2968,12 +3326,14 @@ sync_with: pcr.en-US.md
 
 当 Ethanol 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ethanol
 - 流属性/单位: Mass / kg
 - 数量规则: 依据清洁事件记录化学品实际质量；标明浓度，并从该化学品行排除载体水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -2993,12 +3353,14 @@ sync_with: pcr.en-US.md
 
 当 Spent sodium hydroxide cleaning solution 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent sodium hydroxide cleaning solution
 - 流属性/单位: Mass / kg
 - 数量规则: 在混合、回收或处理前单独计量该废液。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3008,12 +3370,14 @@ sync_with: pcr.en-US.md
 
 当 Spent nitric acid cleaning solution 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent nitric acid cleaning solution
 - 流属性/单位: Mass / kg
 - 数量规则: 在混合、回收或处理前单独计量该废液。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3023,12 +3387,14 @@ sync_with: pcr.en-US.md
 
 当 Spent phosphoric acid cleaning solution 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent phosphoric acid cleaning solution
 - 流属性/单位: Mass / kg
 - 数量规则: 在混合、回收或处理前单独计量该废液。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3038,12 +3404,14 @@ sync_with: pcr.en-US.md
 
 当 Spent peracetic acid disinfecting solution 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent peracetic acid disinfecting solution
 - 流属性/单位: Mass / kg
 - 数量规则: 在混合、回收或处理前单独计量该废液。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3053,12 +3421,14 @@ sync_with: pcr.en-US.md
 
 当 Spent sodium hypochlorite disinfecting solution 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent sodium hypochlorite disinfecting solution
 - 流属性/单位: Mass / kg
 - 数量规则: 在混合、回收或处理前单独计量该废液。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3068,12 +3438,14 @@ sync_with: pcr.en-US.md
 
 当 Spent ethanol sanitising solution 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent ethanol sanitising solution
 - 流属性/单位: Mass / kg
 - 数量规则: 在混合、回收或处理前单独计量该废液。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3083,12 +3455,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger-processing equipment cleaning wastewater 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger-processing equipment cleaning wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 将湿式清洁废水与姜清洗废水和盐水灌装废水分开计量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3098,12 +3472,14 @@ sync_with: pcr.en-US.md
 
 当 Dry-collected ginger processing residue 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Dry-collected ginger processing residue
 - 流属性/单位: Mass / kg
 - 数量规则: 在湿式清洁前称量刷扫、刮除或真空收集的残留物。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3115,12 +3491,14 @@ sync_with: pcr.en-US.md
 
 当 Carbon dioxide, fossil, to air 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Carbon dioxide, fossil, to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3130,12 +3508,14 @@ sync_with: pcr.en-US.md
 
 当 Nitrogen monoxide to air 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Nitrogen monoxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3145,12 +3525,14 @@ sync_with: pcr.en-US.md
 
 当 Nitrogen dioxide to air 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Nitrogen dioxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3160,12 +3542,14 @@ sync_with: pcr.en-US.md
 
 当 Sulfur dioxide to air 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sulfur dioxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3175,12 +3559,14 @@ sync_with: pcr.en-US.md
 
 当 Particulate matter, diameter below 2.5 µm, to air 跨越“清洗与卫生消毒”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Particulate matter, diameter below 2.5 µm, to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测燃料用量和有记录的场址特定或适用排放因子分别计算。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_cleaning_sanitation`
@@ -3196,12 +3582,14 @@ sync_with: pcr.en-US.md
 
 当 Grid electricity 跨越“场内废水处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Grid electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 读取处理设施分表，或记录因果分配。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3211,12 +3599,14 @@ sync_with: pcr.en-US.md
 
 当 Ferric chloride 跨越“场内废水处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ferric chloride
 - 流属性/单位: Mass / kg
 - 数量规则: 依据投加记录记录氯化铁实际质量；注明商品浓度。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3226,12 +3616,14 @@ sync_with: pcr.en-US.md
 
 当 Polyacrylamide flocculant 跨越“场内废水处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Polyacrylamide flocculant
 - 流属性/单位: Mass / kg
 - 数量规则: 依据投加记录记录聚丙烯酰胺实际质量；注明配方。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3241,12 +3633,14 @@ sync_with: pcr.en-US.md
 
 当 Sodium hydroxide 跨越“场内废水处理”前景边界时，将其作为一个原子产品投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Sodium hydroxide
 - 流属性/单位: Mass / kg
 - 数量规则: 依据处理投加记录记录氢氧化钠实际质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3258,12 +3652,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger washing wastewater 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger washing wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量该股来水；不得在清单行中与其他废水来源合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3273,12 +3669,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger preparation wastewater 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger preparation wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量该股来水；不得在清单行中与其他废水来源合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3288,12 +3686,14 @@ sync_with: pcr.en-US.md
 
 当 Spent ginger scalding water 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent ginger scalding water
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量该股来水；不得在清单行中与其他废水来源合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3303,12 +3703,14 @@ sync_with: pcr.en-US.md
 
 当 Calcium-containing ginger pretreatment wastewater 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Calcium-containing ginger pretreatment wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量该股来水；不得在清单行中与其他废水来源合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3318,12 +3720,14 @@ sync_with: pcr.en-US.md
 
 当 Brine filling wastewater 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Brine filling wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量盐水灌装废水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3333,12 +3737,14 @@ sync_with: pcr.en-US.md
 
 当 Brined-ginger cooling wastewater 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Brined-ginger cooling wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量盐水姜冷却废水。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3348,12 +3754,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger-processing equipment cleaning wastewater 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger-processing equipment cleaning wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量该股来水；不得在清单行中与其他废水来源合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3363,12 +3771,14 @@ sync_with: pcr.en-US.md
 
 当 Spent sodium chloride brine 跨越“场内废水处理”前景边界时，将其作为一个原子废物投入记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Spent sodium chloride brine
 - 流属性/单位: Mass / kg
 - 数量规则: 在处理入口单独计量该股来水；不得在清单行中与其他废水来源合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3386,12 +3796,14 @@ sync_with: pcr.en-US.md
 
 当 Treated ginger-processing wastewater 跨越“场内废水处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Treated ginger-processing wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 在排放边界计量处理后出水质量或体积。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3401,12 +3813,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger-processing wastewater screenings 跨越“场内废水处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger-processing wastewater screenings
 - 流属性/单位: Mass / kg
 - 数量规则: 脱水后称量栅渣，并记录湿基或干基。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3416,12 +3830,14 @@ sync_with: pcr.en-US.md
 
 当 Ginger-processing wastewater treatment sludge 跨越“场内废水处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Ginger-processing wastewater treatment sludge
 - 流属性/单位: Mass / kg
 - 数量规则: 按外运批次称量污泥并记录固含量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3431,12 +3847,14 @@ sync_with: pcr.en-US.md
 
 当 Concentrated sodium chloride brine waste 跨越“场内废水处理”前景边界时，将其作为一个原子废物产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Concentrated sodium chloride brine waste
 - 流属性/单位: Mass / kg
 - 数量规则: 盐水被分流或浓缩时单独计量浓缩液。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3448,12 +3866,14 @@ sync_with: pcr.en-US.md
 
 当 Chemical oxygen demand to water 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Chemical oxygen demand to water
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出水流量和有代表性的实测浓度计算该单项污染物负荷。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3463,12 +3883,14 @@ sync_with: pcr.en-US.md
 
 当 Biochemical oxygen demand, 5 days, to water 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Biochemical oxygen demand, 5 days, to water
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出水流量和有代表性的实测浓度计算该单项污染物负荷。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3478,12 +3900,14 @@ sync_with: pcr.en-US.md
 
 当 Total organic carbon to water 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Total organic carbon to water
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出水流量和有代表性的实测浓度计算该单项污染物负荷。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3493,12 +3917,14 @@ sync_with: pcr.en-US.md
 
 当 Total suspended solids to water 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Total suspended solids to water
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出水流量和有代表性的实测浓度计算该单项污染物负荷。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3508,12 +3934,14 @@ sync_with: pcr.en-US.md
 
 当 Total nitrogen to water 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Total nitrogen to water
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出水流量和有代表性的实测浓度计算该单项污染物负荷。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3523,12 +3951,14 @@ sync_with: pcr.en-US.md
 
 当 Total phosphorus to water 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Total phosphorus to water
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出水流量和有代表性的实测浓度计算该单项污染物负荷。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3538,12 +3968,14 @@ sync_with: pcr.en-US.md
 
 当 Chloride to water 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Chloride to water
 - 流属性/单位: Mass / kg
 - 数量规则: 依据实测出水流量和有代表性的实测浓度计算该单项污染物负荷。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3553,12 +3985,14 @@ sync_with: pcr.en-US.md
 
 当 Methane to air 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Methane to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据场址监测或有记录的设施特定处理模型计算；不得采用未说明的默认值。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3568,12 +4002,14 @@ sync_with: pcr.en-US.md
 
 当 Dinitrogen monoxide to air 跨越“场内废水处理”前景边界时，将其作为一个原子基本产出记录；仅在锁定路线和场址记录证明该交换存在时纳入。
 
+按声明加工路线的合格姜制品批次净产量计量，扣除包装质量。
+
 - 选定流: Dinitrogen monoxide to air
 - 流属性/单位: Mass / kg
 - 数量规则: 依据场址监测或有记录的设施特定处理模型计算；不得采用未说明的默认值。
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 按声明路线批次记录，并归一化至 1 kg 净合格 Ginger, processed 产出，包装质量除外
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 依据采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_onsite_wastewater_treatment`
@@ -3591,22 +4027,24 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_route_scope_receiving` | `route_scope_receiving` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_washing_trimming` | `washing_trimming` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_scraping_peeling_slicing` | `scraping_peeling_slicing` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_drying_pretreatment` | `drying_pretreatment` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_drying` | `drying` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_dry_cleaning_grading` | `dry_cleaning_grading` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_crushing_grinding_sieving` | `crushing_grinding_sieving` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_brine_preparation` | `brine_preparation` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_brine_filling_thermal` | `brine_filling_thermal` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_packaging_release` | `packaging_release` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
-| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_route_scope_receiving` | `route_scope_receiving` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_washing_trimming` | `washing_trimming` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_scraping_peeling_slicing` | `scraping_peeling_slicing` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_drying_pretreatment` | `drying_pretreatment` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_drying` | `drying` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_dry_cleaning_grading` | `dry_cleaning_grading` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_crushing_grinding_sieving` | `crushing_grinding_sieving` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_brine_preparation` | `brine_preparation` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_brine_filling_thermal` | `brine_filling_thermal` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_packaging_release` | `packaging_release` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
+| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | 全部原子交换 | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | 在交换发生点采集路线特定的一手记录；与批次质量平衡核对并保留原始凭证。仅汇总路线、原料状态、产品形态、粒度规格和包装相同的同质批次；核对后再归一化。 | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | 每 1 kg 参考流 | 校准记录、发票或联单、实验室方法、批次追溯、平衡核对及复核签字 |
 
 ### 计算规则
 

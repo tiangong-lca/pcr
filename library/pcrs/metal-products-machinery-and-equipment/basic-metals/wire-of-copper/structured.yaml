@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net mass of conforming wire at the factory gate, excluding reel, spool, and packaging mass"
   how_well: "Meets the declared product specification for composition or purity, dimensions and tolerances, temper, surface condition, and applicable electrical and mechanical properties"
   how_long_or_cycle: "Production during the declared reporting period; no use-phase service is included"
-  reference_flow_link: "Factory-gate output of finishing_inspection_and_packaging"
+  reference_flow_link: "conforming_copper_wire_output"
 system_boundary:
   rules:
     - rule_id: boundary_start_at_wire_rod
@@ -61,7 +61,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Match the rod's grade or composition, source geography, technology, primary/secondary route, and reference period; document any proxy and its expected direction of bias."
   disclosure: "Declare rod supplier or internal source, rod grade and dimensions, cathode/secondary route information where available, surface preparation, drawing sequence, annealing state, surface treatment, and the exact factory gate."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "copper wire"
     uuid: "4f197beb-7b3b-11dd-ad8b-0800200c9a66"
@@ -162,13 +162,13 @@ process_inventory:
           name: "Copper or copper-alloy wire rod"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the gross metal-bearing rod crossing the foreground boundary. No default UUID is assigned until an identity matching the declared grade, route, dimensions, and quantitative reference is confirmed."
+          description: "Record the gross metal-bearing rod crossing the foreground boundary. No default UUID is assigned until an identity matching the declared grade, route, dimensions, and quantitative reference is confirmed. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured gross rod input on the declared metal-mass basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -182,13 +182,13 @@ process_inventory:
           name: "Surface-preparation chemical by substance or formulation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record cleaning, descaling, or pickling agents only when consumed by the declared route, separated by substance or formulation."
+          description: "Record cleaning, descaling, or pickling agents only when consumed by the declared route, separated by substance or formulation. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "net consumed mass from issue, inventory, return, and disposal records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -201,13 +201,13 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record freshwater or supplied process water used for cleaning, rinsing, or pickling and distinguish gross circulation from net intake."
+          description: "Record freshwater or supplied process water used for cleaning, rinsing, or pickling and distinguish gross circulation from net intake. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured or balanced net water intake"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -226,14 +226,14 @@ process_inventory:
           name: "Prepared copper or copper-alloy wire rod"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the metal mass transferred to the first drawing pass after any surface preparation."
+          description: "Record the metal mass transferred to the first drawing pass after any surface preparation. Source basis — process reference."
           amount:
             expression: "measured transfer mass or calculated mass balance from rod input and preparation losses"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "process reference"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_stage_mass_balance_records
@@ -246,13 +246,13 @@ process_inventory:
           name: "Copper-bearing preparation residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record collected oxide, scale, sludge, and copper-bearing cleaning residues by treatment destination."
+          description: "Record collected oxide, scale, sludge, and copper-bearing cleaning residues by treatment destination. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured collected waste mass, including moisture-basis disclosure where material"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -265,13 +265,13 @@ process_inventory:
           name: "Spent preparation bath or rinse"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent cleaning or pickling bath and rinse-water waste when discharged or sent to treatment."
+          description: "Record spent cleaning or pickling bath and rinse-water waste when discharged or sent to treatment. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured or balanced mass sent to onsite or offsite treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -290,14 +290,14 @@ process_inventory:
           name: "Prepared copper or copper-alloy rod or prior-pass wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the copper-bearing transfer entering the represented drawing sequence."
+          description: "Record the copper-bearing transfer entering the represented drawing sequence. Source basis — process reference."
           amount:
             expression: "measured transfer mass or calculated stage balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "process reference"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_stage_mass_balance_records
@@ -309,13 +309,13 @@ process_inventory:
           name: "Electricity supplied to drawing"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Include rod breakdown, intermediate and fine drawing, capstans, pumps, cooling, filtration, and line auxiliaries represented by the meter boundary."
+          description: "Include rod breakdown, intermediate and fine drawing, capstans, pumps, cooling, filtration, and line auxiliaries represented by the meter boundary. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "submetered use or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -328,13 +328,13 @@ process_inventory:
           name: "Drawing lubricant or emulsion component"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each lubricant, emulsion concentrate, additive, and make-up component separately; do not count the circulating bath charge as consumed material."
+          description: "Record each lubricant, emulsion concentrate, additive, and make-up component separately; do not count the circulating bath charge as consumed material. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "net consumed mass from issue, inventory, recovery, and disposal records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -347,13 +347,13 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record make-up and discharged water for drawing cooling, emulsion preparation, and cleaning, excluding closed-loop recirculation."
+          description: "Record make-up and discharged water for drawing cooling, emulsion preparation, and cleaning, excluding closed-loop recirculation. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured or balanced net water intake"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -372,14 +372,14 @@ process_inventory:
           name: "Drawn copper or copper-alloy wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record wire leaving the represented drawing sequence before conditional annealing or finishing."
+          description: "Record wire leaving the represented drawing sequence before conditional annealing or finishing. Source basis — process reference."
           amount:
             expression: "measured transfer mass or calculated stage balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "process reference"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_stage_mass_balance_records
@@ -393,13 +393,13 @@ process_inventory:
           name: "Copper-bearing drawing scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record breaks, end cuts, start-up wire, and other copper-bearing drawing scrap, distinguishing internal return from offsite recovery."
+          description: "Record breaks, end cuts, start-up wire, and other copper-bearing drawing scrap, distinguishing internal return from offsite recovery. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured mass by destination and internal-return status"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -412,13 +412,13 @@ process_inventory:
           name: "Spent drawing fluid and wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent drawing fluid, filter residue, and wastewater by onsite or offsite treatment route."
+          description: "Record spent drawing fluid, filter residue, and wastewater by onsite or offsite treatment route. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured or balanced mass leaving the drawing loop for treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -437,14 +437,14 @@ process_inventory:
           name: "Hard-drawn copper or copper-alloy wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the wire mass entering batch, strand, resistance, induction, or other declared annealing equipment."
+          description: "Record the wire mass entering batch, strand, resistance, induction, or other declared annealing equipment. Source basis — process reference."
           amount:
             expression: "measured transfer mass or calculated stage balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "process reference"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_stage_mass_balance_records
@@ -457,13 +457,13 @@ process_inventory:
           name: "Electricity supplied to annealing"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for heating, drives, protective-atmosphere equipment, cooling, drying, and included auxiliaries."
+          description: "Record electricity for heating, drives, protective-atmosphere equipment, cooling, drying, and included auxiliaries. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "submetered use or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -476,13 +476,13 @@ process_inventory:
           name: "Annealing fuel or process auxiliary by substance"
           flow_type: "product"
           property_unit: "Mass or energy / kg or MJ"
-          description: "Record direct fuel, protective atmosphere gas, cooling or annealing fluid, and make-up water as separate flows when used."
+          description: "Record direct fuel, protective atmosphere gas, cooling or annealing fluid, and make-up water as separate flows when used. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured net consumption by fuel, gas, fluid, or water type"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -501,14 +501,14 @@ process_inventory:
           name: "Annealed copper or copper-alloy wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record wire transferred from annealing to finishing with the achieved temper and surface state declared."
+          description: "Record wire transferred from annealing to finishing with the achieved temper and surface state declared. Source basis — process reference."
           amount:
             expression: "measured transfer mass or calculated stage balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "process reference"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_stage_mass_balance_records
@@ -522,13 +522,13 @@ process_inventory:
           name: "Annealing scrap or spent fluid by material"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record annealing rejects, copper scrap, spent fluid, and wastewater separately by material and destination."
+          description: "Record annealing rejects, copper scrap, spent fluid, and wastewater separately by material and destination. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured mass by material, treatment destination, and internal-return status"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -547,14 +547,14 @@ process_inventory:
           name: "Drawn or annealed copper or copper-alloy wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the wire mass entering cleaning, drying, dimensional and property inspection, spooling, and packing."
+          description: "Record the wire mass entering cleaning, drying, dimensional and property inspection, spooling, and packing. Source basis — process reference."
           amount:
             expression: "measured transfer mass or calculated stage balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "process reference"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_stage_mass_balance_records
@@ -568,13 +568,13 @@ process_inventory:
           name: "Packaging material by material and item type"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record reels, spools, coils, liners, wraps, pallets, and other packaging separately from the reference-product mass."
+          description: "Record reels, spools, coils, liners, wraps, pallets, and other packaging separately from the reference-product mass. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured or purchasing-record mass supplied to conforming product"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -594,13 +594,13 @@ process_inventory:
           flow_ref:
             uuid: "4f197beb-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
-          description: "This is the reference product. Record only uninsulated individual wire meeting the declared grade, dimensions, temper, surface state, and quality specification."
+          description: "This is the reference product. Record only uninsulated individual wire meeting the declared grade, dimensions, temper, surface state, and quality specification. Output measurement — measured net conforming product mass excluding reel, spool, pallet, and packaging. Source basis — 1,000 kg conforming copper wire output."
           amount:
-            expression: "measured net conforming product mass excluding reel, spool, pallet, and packaging"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -617,13 +617,13 @@ process_inventory:
           name: "Off-specification copper wire and end cuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected wire and end cuts separately from conforming output and distinguish rework, internal return, and offsite recovery."
+          description: "Record rejected wire and end cuts separately from conforming output and distinguish rework, internal return, and offsite recovery. Source basis — per 1,000 kg conforming copper wire output."
           amount:
             expression: "measured mass by disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming copper wire output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -666,108 +666,108 @@ dataset_production:
       flow_role: "Copper or copper-alloy wire rod"
       record_type: "receiving or internal-transfer record"
       raw_fields: "lot id; supplier or source; grade; composition or purity; diameter; mass; date; primary/recycled-content basis if claimed"
-      collection_method: "calibrated scale or weighbridge reconciled to inventory"
+      collection_method: "calibrated scale or weighbridge reconciled to inventory. sum matching lots; preserve grade and route strata; normalize by conforming output"
       unit: "kg"
       frequency: "per lot or transfer"
       temporal_coverage: "full reporting period"
       site_scope: "all represented wire-production sites"
-      aggregation_rule: "sum matching lots; preserve grade and route strata; normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; lot certificate; supplier declaration; inventory reconciliation"
     - protocol_id: cp_surface_preparation_records
       process_id: "rod_receipt_and_preparation"
       flow_role: "Surface-preparation chemicals and water"
       record_type: "chemical issue, bath, and meter record"
       raw_fields: "substance; concentration where relevant; opening stock; receipts; closing stock; recovery; disposal; water intake; batch or line"
-      collection_method: "inventory balance and calibrated meter"
+      collection_method: "inventory balance and calibrated meter. calculate net consumption; separate circulation from make-up and discharge"
       unit: "kg; m3"
       frequency: "per batch with monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "each represented preparation line"
-      aggregation_rule: "calculate net consumption; separate circulation from make-up and discharge"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stock reconciliation; meter calibration; bath log; waste manifest"
     - protocol_id: cp_drawing_energy_records
       process_id: "wire_drawing"
       flow_role: "Drawing electricity"
       record_type: "electricity meter and production log"
       raw_fields: "meter id; opening and closing reading; line; machine state; operating time; wire mass; product family"
-      collection_method: "line submeter or documented shared-meter allocation"
+      collection_method: "line submeter or documented shared-meter allocation. subtract excluded loads; aggregate by product stratum; normalize by conforming output"
       unit: "kWh"
       frequency: "continuous or per shift"
       temporal_coverage: "full reporting period including representative operating states"
       site_scope: "each represented drawing line"
-      aggregation_rule: "subtract excluded loads; aggregate by product stratum; normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; energy bill reconciliation; allocation worksheet"
     - protocol_id: cp_drawing_auxiliary_records
       process_id: "wire_drawing"
       flow_role: "Drawing lubricant, emulsion, and process water"
       record_type: "issue, inventory, bath, and water-meter record"
       raw_fields: "formulation; concentrate; additives; opening stock; receipts; closing stock; recovered quantity; disposal; water intake"
-      collection_method: "inventory balance, purchase/issue record, and meter"
+      collection_method: "inventory balance, purchase/issue record, and meter. report net consumption; exclude circulating charge; normalize by conforming output"
       unit: "kg; m3"
       frequency: "per issue or batch with monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "each represented drawing line"
-      aggregation_rule: "report net consumption; exclude circulating charge; normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "inventory reconciliation; formulation data; meter calibration; treatment record"
     - protocol_id: cp_annealing_energy_records
       process_id: "annealing"
       flow_role: "Annealing electricity and fuel"
       record_type: "meter, fuel, and production log"
       raw_fields: "equipment; batch or run; electricity; fuel quantity; calorific value; operating time; wire mass; temper"
-      collection_method: "equipment submeter, fuel meter, or documented shared-meter allocation"
+      collection_method: "equipment submeter, fuel meter, or documented shared-meter allocation. aggregate by annealing route and temper; normalize by conforming output"
       unit: "kWh; MJ"
       frequency: "per batch or continuous run"
       temporal_coverage: "full reporting period including start-up and normal operation"
       site_scope: "each represented annealing unit"
-      aggregation_rule: "aggregate by annealing route and temper; normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; fuel invoice; calorific-value source; allocation worksheet"
     - protocol_id: cp_annealing_auxiliary_records
       process_id: "annealing"
       flow_role: "Protective gas, fluid, and water"
       record_type: "issue, inventory, flow-meter, and treatment record"
       raw_fields: "substance; quantity; opening and closing stock; recovery; discharge; batch or run"
-      collection_method: "inventory balance and calibrated flow meter"
+      collection_method: "inventory balance and calibrated flow meter. report net consumption and discharge by substance; normalize by conforming output"
       unit: "kg; m3"
       frequency: "per batch or shift with monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "each represented annealing unit"
-      aggregation_rule: "report net consumption and discharge by substance; normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "inventory reconciliation; meter calibration; treatment record"
     - protocol_id: cp_stage_mass_balance_records
       process_id: "rod_receipt_and_preparation_wire_drawing_annealing_finishing_inspection_and_packaging"
       flow_role: "Interstage copper-bearing transfers"
       record_type: "production, coil, reel, and scale record"
       raw_fields: "lot or coil id; input mass; output mass; breaks; end cuts; rejects; internal return; exported scrap; date"
-      collection_method: "calibrated scale plus production tracking"
+      collection_method: "calibrated scale plus production tracking. reconcile each stage and the total metal balance; preserve rework and internal-return loops"
       unit: "kg"
       frequency: "per lot, coil, or batch"
       temporal_coverage: "full reporting period"
       site_scope: "all represented foreground stages"
-      aggregation_rule: "reconcile each stage and the total metal balance; preserve rework and internal-return loops"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; lot genealogy; production reconciliation"
     - protocol_id: cp_waste_and_recovery_records
       process_id: "rod_receipt_and_preparation_wire_drawing_annealing_finishing_inspection_and_packaging"
       flow_role: "Copper scrap, residues, spent fluid, and wastewater"
       record_type: "waste, recovery, and treatment record"
       raw_fields: "material; mass; moisture basis where relevant; composition; internal return; rework; carrier; destination; treatment"
-      collection_method: "calibrated scale, tank balance, manifest, and internal-return ledger"
+      collection_method: "calibrated scale, tank balance, manifest, and internal-return ledger. aggregate by material and destination; do not net internal return against exported waste"
       unit: "kg"
       frequency: "per movement with monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "all represented foreground stages and onsite treatment"
-      aggregation_rule: "aggregate by material and destination; do not net internal return against exported waste"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; manifest; treatment invoice; internal-return reconciliation"
     - protocol_id: cp_packaging_records
       process_id: "finishing_inspection_and_packaging"
       flow_role: "Packaging materials"
       record_type: "bill of materials, issue, and purchasing record"
       raw_fields: "material; item type; item mass; quantity; reuse status; product lot"
-      collection_method: "measured item mass or supplier specification reconciled to issues"
+      collection_method: "measured item mass or supplier specification reconciled to issues. sum packaging by material; exclude from reference-product mass"
       unit: "kg"
       frequency: "per product lot with monthly reconciliation"
       temporal_coverage: "full reporting period"
       site_scope: "represented packing operations"
-      aggregation_rule: "sum packaging by material; exclude from reference-product mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "bill of materials; supplier specification; issue reconciliation"
     - protocol_id: cp_final_output_and_quality_records
       process_id: "finishing_inspection_and_packaging"
@@ -840,6 +840,15 @@ dataset_production:
       output: "internal-loop disclosure and non-double-counted inventory"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and represented strata"
@@ -971,19 +980,19 @@ data_sources:
     used_for: "Upstream copper supply and primary/secondary route metadata context; no numerical inventory copied"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f375e413b22b5930feaae26c1af45d4bd2f6d6189d7eb0bb171bd09968f55f02"
+  source_sha256: "sha256:7a038ec005ab16c8b195561f69691b2499196e16bfbc99453353559c1b307235"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6126"
+    - unit_id: "normative_6174"
       family: "system_boundary"
       span:
         start:
-          offset: 6126
-          line: 60
+          offset: 6174
+          line: 62
           column: 1
         end:
-          offset: 9244
-          line: 84
+          offset: 9292
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nRules:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_start_at_wire_rod` | Foreground starting condition | Start at receipt or internal transfer of copper or copper-alloy wire rod and disclose grade, source facility or supplier, production route, and primary/recycled-content basis where available. | `astm-b250-2026`; `asm-copper-wire-cable-1998` |\n| `boundary_include_foreground_operations` | Foreground manufacturing | Include surface preparation when used, all drawing passes represented by the dataset, conditional annealing, cleaning, cooling, inspection, spooling, packaging, utilities, auxiliaries, yield losses, wastes, and onsite treatment attributable to the wire. | `bechem-wire-drawing`; `asm-copper-wire-cable-1998` |\n| `boundary_recursive_wire_input` | Same-category input | If purchased or transferred drawn wire already classified in CPC 41513 is an input, record it as a disclosed product input and do not recursively reproduce its drawing operations in the receiving foreground process. | `unsd-cpc-3-0-2025` |\n| `boundary_upstream_wire_rod` | Upstream supply | Link wire rod to an upstream dataset matching grade or composition, geography, technology, and declared primary/secondary route; do not substitute a narrow or contradictory identity merely to obtain a UUID. | `ica-copper-environmental-profile-2023`; `aoyama-copper-wire-annealing-1989` |\n| `boundary_exclude_downstream_products` | Product-category end point | End at uninsulated individual wire before stranding, bunching, cabling, insulation, winding-component fabrication, cable-core manufacture, or harness assembly. Do not extrapolate a bare-wire dataset to these downstream products. | `unsd-cpc-3-0-2025`; `astm-b8-2023`; `iec-60228-2023` |\n| `boundary_surface_variant` | Surface treatment | Treat uncoated bare wire as representative. Include metallic surface treatment only when explicitly declared and inventoried; exclude polymeric, enamel, or other electrical insulation. | `astm-b1-2018`; `astm-b3-2024` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | copper_or_copper_alloy_wire_rod_at_receipt_or_internal_transfer |\n| starting_condition_role | disclosed_foreground_input_and_upstream_link |\n| product_classification_scope | CPC 3.0 `41513`, individual wire of copper; ends before CPC `42942` stranded copper products and CPC group `463` insulated wire and cable |\n| recursive_input_rule | A same-category drawn-wire input is recorded as a declared product input with supplier and product qualifiers; its prior drawing is represented only by the linked upstream dataset. |\n| upstream_dataset_requirement | Match the rod's grade or composition, source geography, technology, primary/secondary route, and reference period; document any proxy and its expected direction of bias. |\n| disclosure | Declare rod supplier or internal source, rod grade and dimensions, cathode/secondary route information where available, surface preparation, drawing sequence, annealing state, surface treatment, and the exact factory gate. |\n\n"
       headings:
@@ -1002,12 +1011,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6126
-              line: 60
+              offset: 6174
+              line: 62
               column: 1
             end:
-              offset: 6147
-              line: 60
+              offset: 6195
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1022,16 +1031,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26901"
+    - unit_id: "normative_27947"
       family: "allocation"
       span:
         start:
-          offset: 26901
-          line: 497
+          offset: 27947
+          line: 543
           column: 1
         end:
-          offset: 28430
-          line: 509
+          offset: 29476
+          line: 555
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nRules:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | Multi-product lines | Prefer submetering, batch records, and subdivision by drawing line, diameter family, alloy, and temper before applying allocation. | `iso-14044-2006` |\n| `allocation_shared_utilities_physical` | Shared electricity, fuel, water, and auxiliaries | Allocate residual shared inputs by a documented physical driver that reflects consumption, such as machine operating time and load, metered line demand, or mass throughput; do not default to revenue. | `iso-14044-2006` |\n| `allocation_internal_scrap_closed_loop` | Internal copper return | Track internally returned copper separately and do not count it as both an external waste output and a new external raw-material input. Include remelting or reprocessing utilities and losses when they occur inside the declared boundary. | `iso-14044-2006` |\n| `allocation_exported_scrap_no_avoided_burden` | Copper scrap leaving the boundary | Report exported scrap by mass, composition, condition, and destination. Do not apply an avoided-burden credit by default; any alternative allocation shall be separately declared and sensitivity-tested. | `iso-14044-2006` |\n| `allocation_rework` | Reworked off-specification wire | Assign the additional drawing, annealing, finishing, and handling inputs to the product system that generates the rework, using recorded rework mass and operations. | `iso-14044-2006` |\n\n"
       headings:
@@ -1050,12 +1059,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26901
-              line: 497
+              offset: 27947
+              line: 543
               column: 1
             end:
-              offset: 26941
-              line: 497
+              offset: 27987
+              line: 543
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1070,16 +1079,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39316"
+    - unit_id: "normative_41163"
       family: "validation"
       span:
         start:
-          offset: 39316
-          line: 549
+          offset: 41163
+          line: 596
           column: 1
         end:
-          offset: 41615
-          line: 564
+          offset: 43462
+          line: 611
           column: 1
       markdown: "## 9. Validation Rules\n\nRules:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Confirm the Tiangong product-flow, Mass property, Units of mass group, and kg unit; verify all required product qualifiers and the uninsulated individual-wire state are declared. | `unsd-cpc-3-0-2025`; `astm-b1-2018`; `astm-b3-2024`; `astm-b250-2026` |\n| `validate_reference_mass` | Reference amount | Confirm the reference output is exactly 1,000 kg net conforming wire and excludes reel, spool, pallet, and packaging mass. | `iso-14044-2006` |\n| `validate_process_energy` | Drawing and conditional annealing | Confirm drawing energy is present and annealing energy is present when annealing occurs; check meter scope, allocation driver, and consistency with production records. | `bechem-wire-drawing` |\n| `validate_yield_and_scrap` | Metal mass balance | Recalculate stage and total yield; confirm internal return, rework, exported scrap, residues, and unresolved variance are separately visible and not double counted. | `iso-14044-2006` |\n| `validate_auxiliary_and_waste` | Lubrication, preparation, cooling, and annealing systems | Confirm lubricant or emulsion, cleaning or pickling agents when used, water, process gas when used, spent fluid, wastewater, and treatment routes are recorded on a net-consumption or discharge basis. | `bechem-wire-drawing` |\n| `validate_boundary_exclusions` | Product scope | Reject use as a category-wide default for stranded or bunched conductor, insulated or enamelled wire and cable, winding components, cable cores, photovoltaic or charging cable, harnesses, and other downstream assemblies. | `unsd-cpc-3-0-2025`; `astm-b8-2023`; `iec-60228-2023` |\n| `validate_upstream_rod` | Wire-rod dataset | Confirm the upstream rod dataset matches the declared grade/composition, source, geography, technology, and primary/secondary route or that each proxy limitation is disclosed. | `ica-copper-environmental-profile-2023`; `aoyama-copper-wire-annealing-1989` |\n| `validate_temporal_completeness` | Foreground evidence | Confirm data cover the declared period, represented sites and product strata, and material operating states; flag unexplained omissions or unrepresentative sampling. | `iso-14044-2006` |\n\n"
       headings:
@@ -1098,12 +1107,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39316
-              line: 549
+              offset: 41163
+              line: 596
               column: 1
             end:
-              offset: 39338
-              line: 549
+              offset: 41185
+              line: 596
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1122,298 +1131,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_start_at_wire_rod"
       identity_kind: "explicit"
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 6228
-          line: 66
+          offset: 6276
+          line: 68
           column: 1
         end:
-          offset: 6535
-          line: 66
+          offset: 6583
+          line: 68
           column: 308
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_include_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 6536
-          line: 67
+          offset: 6584
+          line: 69
           column: 1
         end:
-          offset: 6917
-          line: 67
+          offset: 6965
+          line: 69
           column: 382
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_recursive_wire_input"
       identity_kind: "explicit"
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 6918
-          line: 68
+          offset: 6966
+          line: 70
           column: 1
         end:
-          offset: 7215
-          line: 68
+          offset: 7263
+          line: 70
           column: 298
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_wire_rod"
       identity_kind: "explicit"
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 7216
-          line: 69
+          offset: 7264
+          line: 71
           column: 1
         end:
-          offset: 7554
-          line: 69
+          offset: 7602
+          line: 71
           column: 339
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_exclude_downstream_products"
       identity_kind: "explicit"
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 7555
-          line: 70
+          offset: 7603
+          line: 72
           column: 1
         end:
-          offset: 7913
-          line: 70
+          offset: 7961
+          line: 72
           column: 359
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_surface_variant"
       identity_kind: "explicit"
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 7914
-          line: 71
+          offset: 7962
+          line: 73
           column: 1
         end:
-          offset: 8184
-          line: 71
+          offset: 8232
+          line: 73
           column: 271
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_26901"
+      unit_id: "normative_27947"
       source_span:
         start:
-          offset: 27022
-          line: 503
+          offset: 28068
+          line: 549
           column: 1
         end:
-          offset: 27233
-          line: 503
+          offset: 28279
+          line: 549
           column: 212
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities_physical"
       identity_kind: "explicit"
-      unit_id: "normative_26901"
+      unit_id: "normative_27947"
       source_span:
         start:
-          offset: 27234
-          line: 504
+          offset: 28280
+          line: 550
           column: 1
         end:
-          offset: 27548
-          line: 504
+          offset: 28594
+          line: 550
           column: 315
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_scrap_closed_loop"
       identity_kind: "explicit"
-      unit_id: "normative_26901"
+      unit_id: "normative_27947"
       source_span:
         start:
-          offset: 27549
-          line: 505
+          offset: 28595
+          line: 551
           column: 1
         end:
-          offset: 27875
-          line: 505
+          offset: 28921
+          line: 551
           column: 327
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_exported_scrap_no_avoided_burden"
       identity_kind: "explicit"
-      unit_id: "normative_26901"
+      unit_id: "normative_27947"
       source_span:
         start:
-          offset: 27876
-          line: 506
+          offset: 28922
+          line: 552
           column: 1
         end:
-          offset: 28184
-          line: 506
+          offset: 29230
+          line: 552
           column: 309
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_26901"
+      unit_id: "normative_27947"
       source_span:
         start:
-          offset: 28185
-          line: 507
+          offset: 29231
+          line: 553
           column: 1
         end:
-          offset: 28428
-          line: 507
+          offset: 29474
+          line: 553
           column: 244
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 39419
-          line: 555
+          offset: 41266
+          line: 602
           column: 1
         end:
-          offset: 39722
-          line: 555
+          offset: 41569
+          line: 602
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 39723
-          line: 556
+          offset: 41570
+          line: 603
           column: 1
         end:
-          offset: 39915
-          line: 556
+          offset: 41762
+          line: 603
           column: 193
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_energy"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 39916
-          line: 557
+          offset: 41763
+          line: 604
           column: 1
         end:
-          offset: 40175
-          line: 557
+          offset: 42022
+          line: 604
           column: 260
     - pointer: "/validation_rules/3"
       rule_id: "validate_yield_and_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 40176
-          line: 558
+          offset: 42023
+          line: 605
           column: 1
         end:
-          offset: 40413
-          line: 558
+          offset: 42260
+          line: 605
           column: 238
     - pointer: "/validation_rules/4"
       rule_id: "validate_auxiliary_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 40414
-          line: 559
+          offset: 42261
+          line: 606
           column: 1
         end:
-          offset: 40733
-          line: 559
+          offset: 42580
+          line: 606
           column: 320
     - pointer: "/validation_rules/5"
       rule_id: "validate_boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 40734
-          line: 560
+          offset: 42581
+          line: 607
           column: 1
         end:
-          offset: 41063
-          line: 560
+          offset: 42910
+          line: 607
           column: 330
     - pointer: "/validation_rules/6"
       rule_id: "validate_upstream_rod"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 41064
-          line: 561
+          offset: 42911
+          line: 608
           column: 1
         end:
-          offset: 41367
-          line: 561
+          offset: 43214
+          line: 608
           column: 304
     - pointer: "/validation_rules/7"
       rule_id: "validate_temporal_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 41368
-          line: 562
+          offset: 43215
+          line: 609
           column: 1
         end:
-          offset: 41613
-          line: 562
+          offset: 43460
+          line: 609
           column: 246
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 6126
-          line: 60
+          offset: 6174
+          line: 62
           column: 1
         end:
-          offset: 6147
-          line: 60
+          offset: 6195
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6126"
+      unit_id: "normative_6174"
       source_span:
         start:
-          offset: 8212
-          line: 75
+          offset: 8260
+          line: 77
           column: 1
         end:
-          offset: 9242
-          line: 82
+          offset: 9290
+          line: 84
           column: 240
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26901"
+      unit_id: "normative_27947"
       source_span:
         start:
-          offset: 26901
-          line: 497
+          offset: 27947
+          line: 543
           column: 1
         end:
-          offset: 26941
-          line: 497
+          offset: 27987
+          line: 543
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39316"
+      unit_id: "normative_41163"
       source_span:
         start:
-          offset: 39316
-          line: 549
+          offset: 41163
+          line: 596
           column: 1
         end:
-          offset: 39338
-          line: 549
+          offset: 41185
+          line: 596
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1422,5 +1431,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f375e413b22b5930feaae26c1af45d4bd2f6d6189d7eb0bb171bd09968f55f02"
-  generated_content_sha256: "sha256:59622e071327334ddc6e13c36b377f3a8b7993de8801dc0204f796b12d9a04f2"
+    sha256: "sha256:7a038ec005ab16c8b195561f69691b2499196e16bfbc99453353559c1b307235"
+  generated_content_sha256: "sha256:7100e18d034ae704c859315f4c0fb335de5d16d7ae5abd6864673b9b5a3314e0"

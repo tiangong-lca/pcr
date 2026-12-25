@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net conforming product, excluding packaging unless packaging is explicitly included in the study boundary"
   how_well: "Meets the producer's declared zinc content or alloy composition, particle-size distribution, morphology, apparent or tapped density, and moisture or residual-solvent specification"
   how_long_or_cycle: "One production batch or campaign; no service lifetime is assigned"
-  reference_flow_link: "The reference amount equals the net mass of conforming product after internal recycle, off-spec material, and retained process media are accounted for"
+  reference_flow_link: "ar_zinc_dust_out"
 system_boundary:
   rules:
     - rule_id: sb_route_selection
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each purchased material, fuel, electricity, gas, water, solvent, and additive to a geography-, technology-, and time-representative upstream dataset"
   disclosure: "Declare route, starting material, zinc grade, product form, internal recycle, abatement, packaging inclusion, and any omitted route-specific exchange"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Zinc dust"
     uuid: "4d92b8d4-6633-4238-b0e2-9096db3e8882"
@@ -142,7 +142,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -157,14 +157,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Meter electricity used by charging, induction or resistance heating, pumps, and local extraction assigned to this process."
+          description: "Meter electricity used by charging, induction or resistance heating, pumps, and local extraction assigned to this process. Source basis — per 1 kg molten zinc transferred."
           amount:
             expression: "Metered electricity allocated to the melting campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg molten zinc transferred"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_feed_melting_inputs
@@ -177,14 +177,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Include only when gaseous natural gas is combusted in the melter or holding furnace."
+          description: "Include only when gaseous natural gas is combusted in the melter or holding furnace. Source basis — per 1 kg molten zinc transferred."
           amount:
             expression: "Reference-condition-corrected metered natural-gas volume"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg molten zinc transferred"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_feed_melting_inputs
@@ -201,14 +201,14 @@ process_inventory:
           name: "Molten zinc"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is a foreground-only intermediate linked directly to ar_molten_zinc_in."
+          description: "This is a foreground-only intermediate linked directly to ar_molten_zinc_in. Source basis — per melting campaign."
           amount:
             expression: "Weighed or mass-balance-calculated molten zinc transferred from the melter"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per melting campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_feed_melting_outputs
@@ -221,14 +221,14 @@ process_inventory:
           name: "Zinc dross"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record net zinc dross leaving the foreground after any measured internal return."
+          description: "Record net zinc dross leaving the foreground after any measured internal return. Source basis — per 1 kg molten zinc transferred."
           amount:
             expression: "Weighed net dross by destination and treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg molten zinc transferred"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_feed_melting_outputs
@@ -243,14 +243,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Include direct fossil carbon dioxide only when on-site natural-gas combustion occurs."
+          description: "Include direct fossil carbon dioxide only when on-site natural-gas combustion occurs. Source basis — per 1 kg molten zinc transferred."
           amount:
             expression: "Stack measurement or calculation from metered fuel using a documented carbon-balance factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg molten zinc transferred"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_feed_melting_outputs
@@ -263,14 +263,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94e3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Report measured zinc passing the final air-emission control boundary."
+          description: "Report measured zinc passing the final air-emission control boundary. Source basis — per 1 kg molten zinc transferred."
           amount:
             expression: "Measured concentration multiplied by corrected dry gas volume for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg molten zinc transferred"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_feed_melting_outputs
@@ -286,14 +286,14 @@ process_inventory:
           name: "Molten zinc"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use the same foreground internal-flow identity and quantity as fm_molten_zinc_out, or measure purchased molten zinc at receipt."
+          description: "Use the same foreground internal-flow identity and quantity as fm_molten_zinc_out, or measure purchased molten zinc at receipt. Source basis — per 1 kg net conforming atomized product."
           amount:
             expression: "Matched inter-process transfer or measured purchased molten-zinc mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming atomized product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_atomization_inputs
@@ -307,14 +307,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Meter electricity for pressure generation, atomizer drives, cooling, conveying, filtration, and classification."
+          description: "Meter electricity for pressure generation, atomizer drives, cooling, conveying, filtration, and classification. Source basis — per 1 kg net conforming atomized product."
           amount:
             expression: "Metered electricity allocated to the atomization campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming atomized product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_atomization_inputs
@@ -328,14 +328,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume / m3"
-          description: "Include only for air-atomized production and record delivered air at declared reference conditions."
+          description: "Include only for air-atomized production and record delivered air at declared reference conditions. Source basis — per 1 kg net conforming atomized product."
           amount:
             expression: "Reference-condition-corrected metered compressed-air volume"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming atomized product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_atomization_inputs
@@ -349,14 +349,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Include only water crossing the foreground boundary for water atomization or cooling-system make-up; exclude recirculated internal water."
+          description: "Include only water crossing the foreground boundary for water atomization or cooling-system make-up; exclude recirculated internal water. Source basis — per 1 kg net conforming atomized product."
           amount:
             expression: "Metered make-up water mass or volume converted using documented density"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming atomized product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_atomization_inputs
@@ -370,14 +370,14 @@ process_inventory:
           flow_ref:
             uuid: "92233c86-8e75-441c-94de-03cc91bc7c10"
           property_unit: "Mass / kg"
-          description: "Include when purchased or on-site-supplied gaseous nitrogen crosses the atomizer boundary."
+          description: "Include when purchased or on-site-supplied gaseous nitrogen crosses the atomizer boundary. Source basis — per 1 kg net conforming atomized product."
           amount:
             expression: "Metered or supplier-recorded nitrogen gas mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming atomized product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_atomization_inputs
@@ -397,13 +397,13 @@ process_inventory:
           flow_ref:
             uuid: "4d92b8d4-6633-4238-b0e2-9096db3e8882"
           property_unit: "Mass / kg"
-          description: "Record saleable material after cooling, fabric-filter recovery, classification, and internal recycle."
+          description: "Record saleable material after cooling, fabric-filter recovery, classification, and internal recycle. Measurement basis — Weighed net conforming product leaving the foreground boundary. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "Weighed net conforming product leaving the foreground boundary"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -421,14 +421,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94e3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Report measured zinc passing the final fabric filter or other air-emission control boundary."
+          description: "Report measured zinc passing the final fabric filter or other air-emission control boundary. Source basis — per 1 kg net conforming atomized product."
           amount:
             expression: "Measured concentration multiplied by corrected dry gas volume for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming atomized product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_atomization_outputs
@@ -446,14 +446,14 @@ process_inventory:
           flow_ref:
             uuid: "1512d759-45f7-4cf2-a42c-d02a8f71a19f"
           property_unit: "Mass / kg"
-          description: "Include only externally supplied zinc oxide crossing the selected recovery-process boundary."
+          description: "Include only externally supplied zinc oxide crossing the selected recovery-process boundary. Source basis — per 1 kg net conforming recovered zinc dust."
           amount:
             expression: "Weighed dry-basis zinc oxide feed with composition recorded"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming recovered zinc dust"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dust_recovery_inputs
@@ -467,14 +467,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Meter electricity for recovery equipment, conveying, filtration, and classification."
+          description: "Meter electricity for recovery equipment, conveying, filtration, and classification. Source basis — per 1 kg net conforming recovered zinc dust."
           amount:
             expression: "Metered electricity allocated to the recovery campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming recovered zinc dust"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dust_recovery_inputs
@@ -499,7 +499,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -517,14 +517,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94e3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Report measured zinc passing the final air-emission control boundary."
+          description: "Report measured zinc passing the final air-emission control boundary. Source basis — per 1 kg net conforming recovered zinc dust."
           amount:
             expression: "Measured concentration multiplied by corrected dry gas volume for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming recovered zinc dust"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dust_recovery_outputs
@@ -541,14 +541,14 @@ process_inventory:
           flow_ref:
             uuid: "4d92b8d4-6633-4238-b0e2-9096db3e8882"
           property_unit: "Mass / kg"
-          description: "Record purchased or transferred zinc particles used as the milling feed and declare their grade and particle-size distribution."
+          description: "Record purchased or transferred zinc particles used as the milling feed and declare their grade and particle-size distribution. Source basis — per 1 kg net conforming zinc flake."
           amount:
             expression: "Weighed zinc-particle feed to the milling campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming zinc flake"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_flake_milling_inputs
@@ -562,14 +562,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Meter electricity for milling, cooling, solvent recovery, drying, conveying, and classification."
+          description: "Meter electricity for milling, cooling, solvent recovery, drying, conveying, and classification. Source basis — per 1 kg net conforming zinc flake."
           amount:
             expression: "Metered electricity allocated to the flake-production campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming zinc flake"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_flake_milling_inputs
@@ -583,14 +583,14 @@ process_inventory:
           flow_ref:
             uuid: "5fb93398-c4c6-4b60-bb16-ca956bc35985"
           property_unit: "Mass / kg"
-          description: "Include only fresh and externally supplied white spirit used as the wet-milling solvent; account for recovered internal solvent separately in the mass balance."
+          description: "Include only fresh and externally supplied white spirit used as the wet-milling solvent; account for recovered internal solvent separately in the mass balance. Source basis — per 1 kg net conforming zinc flake."
           amount:
             expression: "Weighed fresh solvent make-up entering the milling campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming zinc flake"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_flake_milling_inputs
@@ -602,14 +602,14 @@ process_inventory:
           name: "Stearic acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when stearic acid is actually added to the milling recipe; record other lubricants as separate atomic rows."
+          description: "Include only when stearic acid is actually added to the milling recipe; record other lubricants as separate atomic rows. Source basis — per 1 kg net conforming zinc flake."
           amount:
             expression: "Batch-weighed fresh stearic acid addition"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming zinc flake"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_flake_milling_inputs
@@ -623,14 +623,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Include only water crossing the foreground boundary as cooling-system make-up; exclude recirculated internal water."
+          description: "Include only water crossing the foreground boundary as cooling-system make-up; exclude recirculated internal water. Source basis — per 1 kg net conforming zinc flake."
           amount:
             expression: "Metered make-up water mass or volume converted using documented density"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming zinc flake"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_flake_milling_inputs
@@ -654,7 +654,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -672,14 +672,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94e3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Report measured zinc passing the final air-emission control boundary."
+          description: "Report measured zinc passing the final air-emission control boundary. Source basis — per 1 kg net conforming zinc flake."
           amount:
             expression: "Measured concentration multiplied by corrected dry gas volume for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming zinc flake"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_flake_milling_outputs
@@ -711,96 +711,96 @@ dataset_production:
       flow_role: "External zinc, electricity, and natural-gas inputs"
       record_type: "Scale tickets; batch sheets; electricity meter; gas meter"
       raw_fields: "input identity; gross and tare mass; meter opening and closing; reference conditions; batch id"
-      collection_method: "Reconcile calibrated meters and batch weights to the same campaign"
+      collection_method: "Reconcile calibrated meters and batch weights to the same campaign. Sum external inputs; allocate shared meters by documented operating time or submeter; normalize to molten zinc transferred"
       unit: "kg; MJ; m3"
       frequency: "Each batch and monthly meter reconciliation"
       temporal_coverage: "Complete declared representative production period"
       site_scope: "All equipment serving the declared melting route"
-      aggregation_rule: "Sum external inputs; allocate shared meters by documented operating time or submeter; normalize to molten zinc transferred"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; invoices; batch reconciliation; meter logs"
     - protocol_id: cp_feed_melting_outputs
       process_id: "feed_melting"
       flow_role: "Molten zinc, dross, fossil CO2, and zinc-to-air outputs"
       record_type: "Transfer scale; residue tickets; fuel analysis; stack records"
       raw_fields: "transferred mass; dross mass; fuel carbon; gas flow; zinc concentration; moisture; oxygen; operating hours"
-      collection_method: "Match output and emission records to the melting campaign and final abatement boundary"
+      collection_method: "Match output and emission records to the melting campaign and final abatement boundary. Calculate net transferred zinc and period emissions; retain destination-specific dross totals"
       unit: "kg; Nm3"
       frequency: "Each transfer or residue shipment; emissions at permit frequency"
       temporal_coverage: "Same period as melting inputs"
       site_scope: "Melter, holding furnace, and assigned abatement"
-      aggregation_rule: "Calculate net transferred zinc and period emissions; retain destination-specific dross totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; laboratory reports; stack-test QA; carbon-balance worksheet"
     - protocol_id: cp_atomization_inputs
       process_id: "atomization_finishing"
       flow_role: "Molten zinc, electricity, compressed air, process water, and nitrogen"
       record_type: "Transfer scale; batch sheet; utility meters"
       raw_fields: "zinc mass; electricity; gas or air volume and reference conditions; water make-up; route id"
-      collection_method: "Record only utilities used by the declared atomization route"
+      collection_method: "Record only utilities used by the declared atomization route. Sum by campaign; exclude recirculated water and internal gases; normalize to conforming output"
       unit: "kg; MJ; m3"
       frequency: "Each campaign with monthly reconciliation"
       temporal_coverage: "Complete declared representative production period"
       site_scope: "Atomizer, cooling, conveying, and filtration equipment"
-      aggregation_rule: "Sum by campaign; exclude recirculated water and internal gases; normalize to conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; batch route record; meter reconciliation"
     - protocol_id: cp_atomization_outputs
       process_id: "atomization_finishing"
       flow_role: "Conforming product and zinc-to-air emission"
       record_type: "Product scales; classifier records; filter records; stack measurements"
       raw_fields: "product mass; product grade; particle-size distribution; gas flow; zinc concentration"
-      collection_method: "Reconcile product, internal returns, collected dust, and emitted zinc"
+      collection_method: "Reconcile product, internal returns, collected dust, and emitted zinc. Net saleable product equals dispatched conforming mass; calculate emitted zinc from corrected gas and concentration"
       unit: "kg; Nm3"
       frequency: "Each batch; emissions at permit frequency"
       temporal_coverage: "Same period as atomization inputs"
       site_scope: "Atomizer through final classifier and abatement outlet"
-      aggregation_rule: "Net saleable product equals dispatched conforming mass; calculate emitted zinc from corrected gas and concentration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; particle-size report; stack-test QA; mass balance"
     - protocol_id: cp_dust_recovery_inputs
       process_id: "dust_recovery_finishing"
       flow_role: "Zinc oxide and electricity inputs"
       record_type: "Feed scale; composition certificate; electricity meter"
       raw_fields: "dry feed mass; zinc content; moisture; electricity; campaign id"
-      collection_method: "Reconcile dry-basis feed and energy to each recovery campaign"
+      collection_method: "Reconcile dry-basis feed and energy to each recovery campaign. Convert feed to dry basis; sum electricity; normalize to conforming recovered dust"
       unit: "kg; MJ"
       frequency: "Each campaign with monthly reconciliation"
       temporal_coverage: "Complete declared representative production period"
       site_scope: "Recovery bed, conveying, and classification equipment"
-      aggregation_rule: "Convert feed to dry basis; sum electricity; normalize to conforming recovered dust"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter calibration; supplier certificate; laboratory assay"
     - protocol_id: cp_dust_recovery_outputs
       process_id: "dust_recovery_finishing"
       flow_role: "Conforming recovered dust and zinc-to-air emission"
       record_type: "Product scales; classifier records; stack measurements"
       raw_fields: "product mass; zinc content; particle-size distribution; gas flow; zinc concentration"
-      collection_method: "Reconcile recovered dust and measured final releases to the campaign"
+      collection_method: "Reconcile recovered dust and measured final releases to the campaign. Sum net conforming product and calculate period zinc release"
       unit: "kg; Nm3"
       frequency: "Each batch; emissions at permit frequency"
       temporal_coverage: "Same period as recovery inputs"
       site_scope: "Recovery unit through final classifier and abatement outlet"
-      aggregation_rule: "Sum net conforming product and calculate period zinc release"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; laboratory assay; stack-test QA; mass balance"
     - protocol_id: cp_flake_milling_inputs
       process_id: "flake_milling_finishing"
       flow_role: "Zinc feed, electricity, solvent, lubricant, and cooling-water inputs"
       record_type: "Batch sheets; scales; utility meters; solvent inventory"
       raw_fields: "zinc mass; electricity; fresh solvent; recovered solvent; lubricant; water make-up; route id"
-      collection_method: "Record fresh external inputs separately from internal recovery"
+      collection_method: "Record fresh external inputs separately from internal recovery. Sum fresh inputs by campaign; do not count recovered internal solvent as a new external input"
       unit: "kg; MJ"
       frequency: "Each milling campaign with monthly reconciliation"
       temporal_coverage: "Complete declared representative production period"
       site_scope: "Mill, cooling, solvent recovery, drying, and classifier"
-      aggregation_rule: "Sum fresh inputs by campaign; do not count recovered internal solvent as a new external input"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter calibration; material issue slips; solvent inventory closure"
     - protocol_id: cp_flake_milling_outputs
       process_id: "flake_milling_finishing"
       flow_role: "Conforming zinc flake and zinc-to-air emission"
       record_type: "Product scales; morphology and size tests; stack measurements"
       raw_fields: "product mass; zinc content; morphology; particle-size distribution; gas flow; zinc concentration"
-      collection_method: "Reconcile product, internal returns, retained solvent, and final zinc release"
+      collection_method: "Reconcile product, internal returns, retained solvent, and final zinc release. Sum net conforming product; calculate period zinc emission; normalize to reference flow"
       unit: "kg; Nm3"
       frequency: "Each batch; emissions at permit frequency"
       temporal_coverage: "Same period as milling inputs"
       site_scope: "Mill through final classifier and abatement outlet"
-      aggregation_rule: "Sum net conforming product; calculate period zinc emission; normalize to reference flow"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; morphology and size reports; stack-test QA; campaign mass balance"
   calculation_rules:
     - id: calc_reference_normalization
@@ -846,6 +846,25 @@ dataset_production:
         - "purchase records"
         - "internal return records"
       output: "net external input"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Select ar_zinc_dust_out for atomized dust, dr_zinc_dust_out for recovered dust or fl_zinc_flake_out for flake. Dust sent for milling is an intermediate. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -937,19 +956,19 @@ data_sources:
     used_for: "Professional Chinese product terminology for zinc dust, zinc powder, and flake-form powder"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:efdbc4c03804a3d3b455baa875874a2daa3223a1997f43892158fc2fc3979cc7"
+  source_sha256: "sha256:922a0c1343f9e8c83b921ab81d38de0743b145a3524df9fa4c75f0679d63e183"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5246"
+    - unit_id: "normative_5449"
       family: "system_boundary"
       span:
         start:
-          offset: 5246
-          line: 61
+          offset: 5449
+          line: 65
           column: 1
         end:
-          offset: 7292
-          line: 81
+          offset: 7495
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased zinc, zinc oxide, or zinc powder at the facility receiving point, with grade and physical state declared |\n| starting_condition_role | Foreground product input linked to an upstream dataset |\n| product_classification_scope | Metallic zinc dust, powders, and flakes corresponding to CPC 3.0 subclass 41544 |\n| recursive_input_rule | When zinc dust or powder in this same category is used to make flakes, record the upstream supplier dataset once as an input and do not recursively rebuild it under this PCR |\n| upstream_dataset_requirement | Link each purchased material, fuel, electricity, gas, water, solvent, and additive to a geography-, technology-, and time-representative upstream dataset |\n| disclosure | Declare route, starting material, zinc grade, product form, internal recycle, abatement, packaging inclusion, and any omitted route-specific exchange |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_route_selection` | foreground_system_boundary | Include only the declared route processes, but include every operation from the selected starting material through recovery, classification, and net conforming product at the facility gate. | `eu-jrc-nfm-bref-2017`; `eu-cn-explanatory-notes-zinc-2019`; `us-patent-7021573-zinc-flake` |\n| `sb_upstream_linkage` | purchased_inputs | Treat purchased inputs as product flows with upstream datasets; do not absorb upstream production into the foreground unit process. |  |\n| `sb_direct_releases` | direct_environmental_exchanges | Report measured direct releases after abatement as elementary flows and report collected residues separately from emitted material. | `eu-jrc-nfm-bref-2017` |\n| `sb_packaging` | packaging | Exclude packaging from the reference product mass and default boundary; when packaging is included by study scope, add each actual packaging component as a separate atomic product input and disclose the change. |  |\n\n"
       headings:
@@ -968,12 +987,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5246
-              line: 61
+              offset: 5449
+              line: 65
               column: 1
             end:
-              offset: 5267
-              line: 61
+              offset: 5470
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -988,16 +1007,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27295"
+    - unit_id: "normative_28529"
       family: "allocation"
       span:
         start:
-          offset: 27295
-          line: 541
+          offset: 28529
+          line: 591
           column: 1
         end:
-          offset: 28429
-          line: 550
+          offset: 29663
+          line: 600
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | multi_route_or_shared_equipment | Prefer process subdivision, route-specific meters, batch records, and operating-time attribution before applying allocation. |  |\n| `allocation_internal_recycle` | internal_zinc_recycle | Do not allocate burdens to zinc dust, off-spec particles, or dross returned within the same foreground system; subtract internal returns once so they are neither new external inputs nor additional outputs. | `eu-jrc-nfm-bref-2017` |\n| `allocation_exported_coproduct` | exported_zinc_bearing_output | When a zinc-bearing output has an intended external use and independently measured quantity, apply a documented physical causal relation where defensible; otherwise apply mass allocation and report a sensitivity case. |  |\n| `allocation_waste_treatment` | wastes | Assign collection and treatment burdens to the foreground product unless a reviewed downstream dataset documents a different cut-off; do not use an avoided-burden credit without explicit disclosure. |  |\n\n"
       headings:
@@ -1016,12 +1035,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27295
-              line: 541
+              offset: 28529
+              line: 591
               column: 1
             end:
-              offset: 27335
-              line: 541
+              offset: 28569
+              line: 591
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1036,16 +1055,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37160"
+    - unit_id: "normative_39615"
       family: "validation"
       span:
         start:
-          offset: 37160
-          line: 586
+          offset: 39615
+          line: 638
           column: 1
         end:
-          offset: 38882
-          line: 598
+          offset: 41337
+          line: 650
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_flow` | foreground_dataset_conformance | Confirm that the reference output is exactly 1 kg net conforming product after normalization and that all required qualifiers are populated. |  |\n| `val_route_completeness` | process_map | Confirm that at least one product-forming route is included, each included process has all applicable atomic exchanges, and every omitted conditional row has a documented reason. | `eu-jrc-nfm-bref-2017`; `eu-cn-explanatory-notes-zinc-2019`; `us-patent-7021573-zinc-flake` |\n| `val_uuid_semantics` | uuid_bearing_rows | Confirm each UUID remains state 100 and matches the selected flow's English and Chinese baseName, flow type, classification, property, unit group, and product state. |  |\n| `val_internal_transfer` | internal_molten_zinc | Confirm `fm_molten_zinc_out` equals `ar_molten_zinc_in` for every linked campaign and is not counted as an external input. |  |\n| `val_zinc_balance` | zinc_mass_balance | Confirm all zinc-bearing inputs, products, residues, internal returns, stock changes, and direct zinc releases reconcile for the declared period; report the imbalance and investigation threshold used. | `eu-jrc-nfm-bref-2017` |\n| `val_air_emissions` | direct_air_releases | Confirm zinc and fossil carbon dioxide rows represent direct foreground releases after abatement and do not duplicate upstream electricity or fuel-supply emissions. | `eu-jrc-nfm-bref-2017` |\n| `val_no_unresolved_proxy` | publication_readiness | Reject publication if any unresolved flow is replaced by a semantic proxy or if unresolved UUID and range-evidence needs remain undisclosed. |  |\n\n"
       headings:
@@ -1064,12 +1083,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37160
-              line: 586
+              offset: 39615
+              line: 638
               column: 1
             end:
-              offset: 37182
-              line: 586
+              offset: 39637
+              line: 638
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1088,246 +1107,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_route_selection"
       identity_kind: "explicit"
-      unit_id: "normative_5246"
+      unit_id: "normative_5449"
       source_span:
         start:
-          offset: 6305
-          line: 76
+          offset: 6508
+          line: 80
           column: 1
         end:
-          offset: 6644
-          line: 76
+          offset: 6847
+          line: 80
           column: 340
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_5246"
+      unit_id: "normative_5449"
       source_span:
         start:
-          offset: 6645
-          line: 77
+          offset: 6848
+          line: 81
           column: 1
         end:
-          offset: 6826
-          line: 77
+          offset: 7029
+          line: 81
           column: 182
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_5246"
+      unit_id: "normative_5449"
       source_span:
         start:
-          offset: 6827
-          line: 78
+          offset: 7030
+          line: 82
           column: 1
         end:
-          offset: 7043
-          line: 78
+          offset: 7246
+          line: 82
           column: 217
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_5246"
+      unit_id: "normative_5449"
       source_span:
         start:
-          offset: 7044
-          line: 79
+          offset: 7247
+          line: 83
           column: 1
         end:
-          offset: 7290
-          line: 79
+          offset: 7493
+          line: 83
           column: 247
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_27295"
+      unit_id: "normative_28529"
       source_span:
         start:
-          offset: 27408
-          line: 545
+          offset: 28642
+          line: 595
           column: 1
         end:
-          offset: 27600
-          line: 545
+          offset: 28834
+          line: 595
           column: 193
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_27295"
+      unit_id: "normative_28529"
       source_span:
         start:
-          offset: 27601
-          line: 546
+          offset: 28835
+          line: 596
           column: 1
         end:
-          offset: 27891
-          line: 546
+          offset: 29125
+          line: 596
           column: 291
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_exported_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_27295"
+      unit_id: "normative_28529"
       source_span:
         start:
-          offset: 27892
-          line: 547
+          offset: 29126
+          line: 597
           column: 1
         end:
-          offset: 28181
-          line: 547
+          offset: 29415
+          line: 597
           column: 290
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_27295"
+      unit_id: "normative_28529"
       source_span:
         start:
-          offset: 28182
-          line: 548
+          offset: 29416
+          line: 598
           column: 1
         end:
-          offset: 28427
-          line: 548
+          offset: 29661
+          line: 598
           column: 246
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 37255
-          line: 590
+          offset: 39710
+          line: 642
           column: 1
         end:
-          offset: 37458
-          line: 590
+          offset: 39913
+          line: 642
           column: 204
     - pointer: "/validation_rules/1"
       rule_id: "val_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 37459
-          line: 591
+          offset: 39914
+          line: 643
           column: 1
         end:
-          offset: 37776
-          line: 591
+          offset: 40231
+          line: 643
           column: 318
     - pointer: "/validation_rules/2"
       rule_id: "val_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 37777
-          line: 592
+          offset: 40232
+          line: 644
           column: 1
         end:
-          offset: 37992
-          line: 592
+          offset: 40447
+          line: 644
           column: 216
     - pointer: "/validation_rules/3"
       rule_id: "val_internal_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 37993
-          line: 593
+          offset: 40448
+          line: 645
           column: 1
         end:
-          offset: 38171
-          line: 593
+          offset: 40626
+          line: 645
           column: 179
     - pointer: "/validation_rules/4"
       rule_id: "val_zinc_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 38172
-          line: 594
+          offset: 40627
+          line: 646
           column: 1
         end:
-          offset: 38442
-          line: 594
+          offset: 40897
+          line: 646
           column: 271
     - pointer: "/validation_rules/5"
       rule_id: "val_air_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 38443
-          line: 595
+          offset: 40898
+          line: 647
           column: 1
         end:
-          offset: 38680
-          line: 595
+          offset: 41135
+          line: 647
           column: 238
     - pointer: "/validation_rules/6"
       rule_id: "val_no_unresolved_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 38681
-          line: 596
+          offset: 41136
+          line: 648
           column: 1
         end:
-          offset: 38880
-          line: 596
+          offset: 41335
+          line: 648
           column: 200
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5246"
+      unit_id: "normative_5449"
       source_span:
         start:
-          offset: 5246
-          line: 61
-          column: 1
-        end:
-          offset: 5267
-          line: 61
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5246"
-      source_span:
-        start:
-          offset: 5295
+          offset: 5449
           line: 65
           column: 1
         end:
-          offset: 6232
-          line: 72
+          offset: 5470
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5449"
+      source_span:
+        start:
+          offset: 5498
+          line: 69
+          column: 1
+        end:
+          offset: 6435
+          line: 76
           column: 167
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27295"
+      unit_id: "normative_28529"
       source_span:
         start:
-          offset: 27295
-          line: 541
+          offset: 28529
+          line: 591
           column: 1
         end:
-          offset: 27335
-          line: 541
+          offset: 28569
+          line: 591
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37160"
+      unit_id: "normative_39615"
       source_span:
         start:
-          offset: 37160
-          line: 586
+          offset: 39615
+          line: 638
           column: 1
         end:
-          offset: 37182
-          line: 586
+          offset: 39637
+          line: 638
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1336,5 +1355,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:efdbc4c03804a3d3b455baa875874a2daa3223a1997f43892158fc2fc3979cc7"
-  generated_content_sha256: "sha256:c3524ae4b43691bdcd919a19c9a1c014ba089abb2a584de013df46d98c7245c0"
+    sha256: "sha256:922a0c1343f9e8c83b921ab81d38de0743b145a3524df9fa4c75f0679d63e183"
+  generated_content_sha256: "sha256:e42532db841960b4c84df0287b81a04d7bc64cb91185722f97e010495f445ebe"

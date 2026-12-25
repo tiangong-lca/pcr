@@ -35,11 +35,11 @@ The PCR excludes aqueous ammonia, ammonium hydroxide, ammonia solutions, downstr
 | How much | 1 kg NH3 on a 100% NH3-equivalent mass basis |
 | How well | Product qualifies as anhydrous ammonia under the declared grade or specification; actual purity and water content are reported and aqueous ammonia is excluded |
 | How long or cycle | One reporting period representative of the declared plant, route, and operating campaign |
-| reference_flow_link | Net saleable anhydrous ammonia leaving final conditioning and entering plant-gate storage or loading |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Ammonia, anhydrous `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The PCR excludes aqueous ammonia, ammonium hydroxide, ammonia solutions, downstr
 | Required qualifiers | product grade or specification; NH3 purity; water content; physical state; production route; hydrogen source and production route; fossil or biogenic feedstock; plant and geography; reporting period; electricity and thermal-energy supply; upstream methane boundary and data source; carbon capture point, gross capture, disposition, transport, storage and permanence boundary; co-products and allocation method; storage temperature; storage pressure; plant-gate condition |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net saleable anhydrous ammonia leaving final conditioning and entering plant-gate storage or loading
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record every feedstock that supplies hydrogen or carbon to the route, or separat
 - Amount rule: measured custody-transfer or production records, segregated by feedstock and hydrogen route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_materials`
@@ -121,7 +123,7 @@ Record electricity, fuels, imported steam, and exported energy separately from n
 - Amount rule: metered consumption minus evidenced export, with each carrier reported separately
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -138,7 +140,7 @@ Record route-specific solid and liquid residues when they leave the foreground s
 - Amount rule: weighed shipment or inventory-change records by waste type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -155,7 +157,7 @@ Represent methane emitted across the declared hydrocarbon supply chain; keep mea
 - Amount rule: supplier-specific upstream inventory or calculated route inventory linked to feedstock quantity, geography, period, and source
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_upstream_methane`
@@ -169,13 +171,15 @@ Represent methane emitted across the declared hydrocarbon supply chain; keep mea
 
 Report hydrogen or raw synthesis gas transferred to conditioning with composition and pressure basis.
 
+Source basis — per process output transferred to gas conditioning.
+
 - Selected flow: Route-specific hydrogen or raw synthesis gas
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer quantity with dry-gas composition and hydrogen content
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per process output transferred to gas conditioning
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_syngas_transfer`
 - Sources: `us-epa-ap42-ammonia`
@@ -193,7 +197,7 @@ Record measured or calculated CO2, CH4, and N2O emissions from feedstock convers
 - Amount rule: stack or continuous monitoring, carbon balance, or approved calculation by gas and source
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -209,13 +213,15 @@ Record measured or calculated CO2, CH4, and N2O emissions from feedstock convers
 
 Receive the declared raw synthesis gas or hydrogen stream and retain its composition and upstream dataset link.
 
+Source basis — per process output of conditioned synthesis gas.
+
 - Selected flow: Route-specific hydrogen or raw synthesis gas
 - Flow property / unit: Mass / kg
 - Amount rule: transferred amount reconciled to the upstream process output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per process output of conditioned synthesis gas
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_syngas_transfer`
 - Sources: `us-epa-ap42-ammonia`
@@ -229,7 +235,7 @@ Record the nitrogen source, air-separation route where applicable, and associate
 - Amount rule: measured flow and composition or mass balance from synthesis-loop records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_syngas_transfer`
@@ -246,7 +252,7 @@ Record spent sorbents, treatment residues, and process condensate by destination
 - Amount rule: measured discharge, shipment, or inventory-change record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -262,13 +268,15 @@ Record spent sorbents, treatment residues, and process condensate by destination
 
 Report the nitrogen-hydrogen feed transferred to the synthesis loop with composition and impurity specification.
 
+Source basis — per process output transferred to ammonia synthesis.
+
 - Selected flow: Conditioned synthesis gas for ammonia synthesis
 - Flow property / unit: Mass / kg
 - Amount rule: measured flow or reconciled dry-gas mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per process output transferred to ammonia synthesis
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_syngas_transfer`
 - Sources: `us-epa-ap42-ammonia`
@@ -282,7 +290,7 @@ Keep physical CO2 separation distinct from subsequent capture, utilization, tran
 - Amount rule: metered stream or carbon balance with composition, pressure, and moisture basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbon_capture`
@@ -301,7 +309,7 @@ Record CO2, CO, methane, ammonia, and other reported pollutants released during 
 - Amount rule: monitoring result or source-specific calculation by pollutant and emission point
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -317,13 +325,15 @@ Record CO2, CO, methane, ammonia, and other reported pollutants released during 
 
 Record feed composition, recycle basis, and make-up gas separately so loop recycle is not double-counted as an external input.
 
+Source basis — per 1 kg NH3-equivalent synthesis output.
+
 - Selected flow: Conditioned synthesis gas for ammonia synthesis
 - Flow property / unit: Mass / kg
 - Amount rule: make-up gas entering the loop, reconciled to composition and production records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg NH3-equivalent synthesis output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_synthesis_operations`
 - Sources: `us-epa-ap42-ammonia`
@@ -332,13 +342,15 @@ Record feed composition, recycle basis, and make-up gas separately so loop recyc
 
 Record compression, circulation, heating, cooling, and refrigeration energy by carrier without netting undocumented exports.
 
+Source basis — per 1 kg NH3-equivalent synthesis output.
+
 - Selected flow: Electricity, steam, fuel, and cooling utility supplied to the synthesis loop
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: metered carrier-specific consumption allocated to the synthesis loop
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent synthesis output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
 - Sources: `iea-ammonia-roadmap-2021`
@@ -349,13 +361,15 @@ Record compression, circulation, heating, cooling, and refrigeration energy by c
 
 Record catalyst replacement and destination over a representative operating period.
 
+Source basis — per 1 kg NH3-equivalent synthesis output.
+
 - Selected flow: Spent ammonia-synthesis catalyst
 - Flow property / unit: Mass / kg
 - Amount rule: replacement mass normalized over production during the catalyst service interval
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg NH3-equivalent synthesis output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
 - Sources: `us-epa-ap42-ammonia`
@@ -370,13 +384,15 @@ Record catalyst replacement and destination over a representative operating peri
 
 Transfer condensed ammonia to final conditioning with production mass, purity, and water content.
 
+Source basis — per process output of crude anhydrous ammonia.
+
 - Selected flow: Ammonia, anhydrous `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225`
 - Flow property / unit: Mass / kg
 - Amount rule: measured condensed-ammonia mass corrected using the measured NH3 mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output of crude anhydrous ammonia
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_quality`
 - Sources: `iso-7105-1985`
@@ -385,13 +401,15 @@ Transfer condensed ammonia to final conditioning with production mass, purity, a
 
 Record recovered purge gas, hydrogen, fuel gas, or exported steam as separate co-product flows when they leave the process boundary.
 
+Source basis — per 1 kg NH3-equivalent synthesis output.
+
 - Selected flow: Declared recovered purge gas, hydrogen, fuel gas, or exported energy
 - Flow property / unit: Mass or energy / kg or MJ
 - Amount rule: measured export with composition or energy content and destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent synthesis output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coproducts`
 - Sources: `us-epa-ap42-ammonia`
@@ -404,13 +422,15 @@ Record recovered purge gas, hydrogen, fuel gas, or exported steam as separate co
 
 Record ammonia, hydrogen, methane, and other reportable releases from purge, vent, flare, seals, and relief events.
 
+Source basis — per 1 kg NH3-equivalent synthesis output.
+
 - Selected flow: Declared synthesis-loop emission to air
 - Flow property / unit: Mass / kg
 - Amount rule: monitoring, event log, flare calculation, or reconciled mass balance by pollutant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent synthesis output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `us-epa-ap42-ammonia`
@@ -430,7 +450,7 @@ Treat upstream anhydrous ammonia as a recursive same-category input and link its
 - Amount rule: measured transfer from synthesis reconciled to storage inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -445,7 +465,7 @@ Record energy used to maintain declared storage pressure and temperature and to 
 - Amount rule: metered consumption assigned to the storage and loading system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -462,7 +482,7 @@ Record contaminated water, maintenance waste, and recovered material sent to tre
 - Amount rule: measured discharge or shipment by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -478,12 +498,14 @@ Record contaminated water, maintenance waste, and recovered material sent to tre
 
 This is the reference product after quality verification and inventory reconciliation at the declared plant gate.
 
+Output measurement — 1 kg NH3 equivalent calculated from net saleable mass and measured NH3 mass fraction.
+
 - Selected flow: Ammonia, anhydrous `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg NH3 equivalent calculated from net saleable mass and measured NH3 mass fraction
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg NH3-equivalent reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_product_output`
@@ -502,7 +524,7 @@ Record routine and non-routine ammonia releases, recovered boil-off, flare outco
 - Amount rule: measured release plus event-based calculation, reconciled to opening inventory, receipts, production, deliveries, recovery, and closing inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_operations`
@@ -523,7 +545,7 @@ Receive the metered separated CO2 stream with composition and chain-of-custody e
 - Amount rule: metered transfer reconciled to the conditioning-process output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbon_capture`
@@ -538,10 +560,10 @@ Record all energy and materials used after CO2 separation for the claimed dispos
 - Amount rule: metered or invoice-based quantity assigned to the handled CO2 stream
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
-- Collection protocol: `cp_carbon_capture`
+- Collection protocol: `cp_energy_records`
 - Sources: `eu-cbam-2023-1773`
 
 ##### Waste flows
@@ -561,7 +583,7 @@ Report CO2 delivered to another product system as an exported co-product; do not
 - Amount rule: custody-transfer mass with recipient and intended use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbon_capture`
@@ -576,7 +598,7 @@ Report only CO2 with traceable transport, injection, and permanence evidence as 
 - Amount rule: verified injected mass minus documented leakage or reversal within the selected method boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbon_capture`
@@ -595,7 +617,7 @@ Record uncaptured, bypassed, vented, transport-loss, and storage-loss CO2 as emi
 - Amount rule: carbon balance of generated CO2 minus measured exported, used, and stored streams, reconciled with direct monitoring
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg NH3-equivalent final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbon_capture`
@@ -617,18 +639,18 @@ Record uncaptured, bypassed, vented, transport-loss, and storage-loss CO2 as emi
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_route_materials` | `hydrogen_syngas_supply` | route feedstock and supplied hydrogen | meter, invoice, supplier certificate, composition test | material id; source; mass; energy content; carbon content; hydrogen content; route; opening and closing stock | calibrated custody-transfer meter or reconciled inventory | kg, m3, or MJ with conversion basis | batch and monthly | same reporting period as product output | all route-defining supply to the declared plant | sum receipts plus opening stock minus closing stock, segregated by source and energetic or non-energetic use | calibration, invoice, laboratory certificate, and reconciliation record |
-| `cp_energy_records` | all processes | electricity, fuels, steam, cooling, and exported energy | meter, fuel ticket, invoice, utility balance | carrier; meter id; quantity; unit; conversion factor; import; export; process assignment | calibrated meter and energy balance | kWh or MJ | hourly to monthly | complete reporting period | all included plant units | sum by carrier and process; report gross imports and exports before net result | meter calibration, invoices, and energy-balance closure |
-| `cp_upstream_methane` | `hydrogen_syngas_supply` | hydrocarbon upstream methane | supplier inventory or route model | feedstock source; geography; period; quantity; methane stages; emission factor or measured loss; uncertainty | supplier-specific data preferred; otherwise traceable route model | kg CH4 and kg feedstock or MJ | supplier period, at least annual | period aligned or temporally adjusted | all hydrocarbon feedstock suppliers | quantity-weighted supplier result; do not mix measured and modelled results without disclosure | supplier assurance, model version, source citation, and uncertainty |
-| `cp_syngas_transfer` | `hydrogen_syngas_supply`; `gas_conditioning` | hydrogen, raw syngas, nitrogen, and conditioned syngas | flow meter and composition analysis | dry and wet flow; H2; N2; CO; CO2; CH4; water; pressure; temperature | calibrated flow measurement and gas analysis | kg or Nm3 with reference conditions | continuous or shift | representative operating campaign and annual reconciliation | all transfer points between route steps | convert to a common dry-gas basis and reconcile H, N, and C balances | analyzer calibration, reference conditions, and balance closure |
-| `cp_synthesis_operations` | `ammonia_synthesis` | make-up gas, recycle, purge, and ammonia production | distributed control system and production log | make-up flow; recycle flow; purge flow; composition; pressure; temperature; catalyst period; condensed NH3 | continuous process instrumentation | kg, Nm3, deg C, and pressure with basis | continuous | complete reporting period with outages disclosed | synthesis loop and associated refrigeration | external input excludes internal recycle; aggregate production-weighted operating periods | instrument calibration, outage log, and synthesis-loop balance |
-| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | NH3 purity and water content | representative product sample and laboratory result | sample id; lot or tank; sampling time; sampling method; NH3 fraction; water; oil or other grade parameters | declared safe sampling procedure and validated analytical method | mass fraction, mg/kg, or declared grade unit | each lot, tank, or statistically justified campaign | same lots and period as reported product | all saleable product represented by the dataset | mass-weighted result; retain out-of-spec dispositions separately | chain of custody, method identifier, laboratory QA, and repeatability |
-| `cp_product_output` | `product_conditioning_storage` | net saleable product and inventory | custody meter, weighbridge, tank gauge, and sales record | gross product mass; deliveries; returns; opening and closing inventory; purity; temperature; pressure | calibrated mass measurement with inventory reconciliation | kg | batch and monthly | complete reporting period | all product tanks and loading points | net saleable mass multiplied by measured NH3 mass fraction | calibration, sales reconciliation, and tank inventory closure |
-| `cp_direct_emissions` | all processes | stack, vent, flare, fugitive, and wastewater emissions | continuous monitor, stack test, leak survey, event log, or calculation | source id; pollutant; concentration; flow; duration; event; recovery; flare efficiency; method | source-appropriate monitoring or documented mass balance | kg pollutant | continuous, event, or test campaign | complete reporting period including start-up and shutdown | every included emission point | calculate by pollutant and source, then sum without double counting routed streams | monitor QA, test report, leak survey, event log, and calculation sheet |
-| `cp_carbon_capture` | `gas_conditioning`; `carbon_handling` | generated, separated, captured, used, transported, stored, and vented CO2 | meter, carbon balance, custody transfer, transport and injection record | stream mass; carbon content; capture point; destination; transport loss; injected mass; leakage; permanence evidence | metering and chain-of-custody reconciliation | kg CO2 | continuous and shipment | complete reporting period and applicable storage monitoring period | all CO2 streams connected to ammonia production | generated equals emitted plus exported for use plus stored plus inventory change and documented losses | meter calibration, recipient record, injection verification, and balance closure |
-| `cp_coproducts` | all multi-output processes | oxygen, purge gas, hydrogen, steam, electricity, and CO2 co-products | meter, invoice, and use record | product; quantity; quality; energy content; destination; internal or external use; allocation key | calibrated measurement and transaction record | kg, MJ, or kWh | batch and monthly | complete reporting period | all material co-products and exports | report gross quantities before allocation and reconcile internal use | meter calibration, invoice, destination evidence, and allocation worksheet |
-| `cp_storage_operations` | `product_conditioning_storage` | storage conditions, inventory change, loading, and releases | tank gauge, temperature and pressure historian, loading log, relief and maintenance log | tank id; opening and closing mass; temperature; pressure; pressure basis; receipts; deliveries; recovered boil-off; vents; relief events | calibrated tank instrumentation and event reconciliation | kg, deg C, and pressure with basis | continuous and event | complete reporting period | all ammonia storage and loading equipment | mass balance by tank and total system; report routine and non-routine losses separately | gauge calibration, historian completeness, and signed event records |
-| `cp_waste_records` | all processes | wastewater and solid or liquid waste | discharge meter, manifest, laboratory analysis, and inventory | waste id; mass or volume; composition; hazard status; destination; recovery or treatment | measured discharge or weighed shipment | kg or m3 | shipment and monthly | complete reporting period | all included process areas | sum by waste type and destination; reconcile stored waste inventory | manifest, analysis, treatment receipt, and inventory closure |
+| `cp_route_materials` | `hydrogen_syngas_supply` | route feedstock and supplied hydrogen | meter, invoice, supplier certificate, composition test | material id; source; mass; energy content; carbon content; hydrogen content; route; opening and closing stock | calibrated custody-transfer meter or reconciled inventory. sum receipts plus opening stock minus closing stock, segregated by source and energetic or non-energetic use | kg, m3, or MJ with conversion basis | batch and monthly | same reporting period as product output | all route-defining supply to the declared plant | per 1 kg reference flow | calibration, invoice, laboratory certificate, and reconciliation record |
+| `cp_energy_records` | all processes | electricity, fuels, steam, cooling, and exported energy | meter, fuel ticket, invoice, utility balance | carrier; meter id; quantity; unit; conversion factor; import; export; process assignment | calibrated meter and energy balance. sum by carrier and process; report gross imports and exports before net result | kWh or MJ | hourly to monthly | complete reporting period | all included plant units | per 1 kg reference flow | meter calibration, invoices, and energy-balance closure |
+| `cp_upstream_methane` | `hydrogen_syngas_supply` | hydrocarbon upstream methane | supplier inventory or route model | feedstock source; geography; period; quantity; methane stages; emission factor or measured loss; uncertainty | supplier-specific data preferred; otherwise traceable route model. quantity-weighted supplier result; do not mix measured and modelled results without disclosure | kg CH4 and kg feedstock or MJ | supplier period, at least annual | period aligned or temporally adjusted | all hydrocarbon feedstock suppliers | per 1 kg reference flow | supplier assurance, model version, source citation, and uncertainty |
+| `cp_syngas_transfer` | `hydrogen_syngas_supply`; `gas_conditioning` | hydrogen, raw syngas, nitrogen, and conditioned syngas | flow meter and composition analysis | dry and wet flow; H2; N2; CO; CO2; CH4; water; pressure; temperature | calibrated flow measurement and gas analysis. convert to a common dry-gas basis and reconcile H, N, and C balances | kg or Nm3 with reference conditions | continuous or shift | representative operating campaign and annual reconciliation | all transfer points between route steps | per 1 kg reference flow | analyzer calibration, reference conditions, and balance closure |
+| `cp_synthesis_operations` | `ammonia_synthesis` | make-up gas, recycle, purge, and ammonia production | distributed control system and production log | make-up flow; recycle flow; purge flow; composition; pressure; temperature; catalyst period; condensed NH3 | continuous process instrumentation. external input excludes internal recycle; aggregate production-weighted operating periods | kg, Nm3, deg C, and pressure with basis | continuous | complete reporting period with outages disclosed | synthesis loop and associated refrigeration | per 1 kg reference flow | instrument calibration, outage log, and synthesis-loop balance |
+| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | NH3 purity and water content | representative product sample and laboratory result | sample id; lot or tank; sampling time; sampling method; NH3 fraction; water; oil or other grade parameters | declared safe sampling procedure and validated analytical method. mass-weighted result; retain out-of-spec dispositions separately | mass fraction, mg/kg, or declared grade unit | each lot, tank, or statistically justified campaign | same lots and period as reported product | all saleable product represented by the dataset | per 1 kg reference flow | chain of custody, method identifier, laboratory QA, and repeatability |
+| `cp_product_output` | `product_conditioning_storage` | net saleable product and inventory | custody meter, weighbridge, tank gauge, and sales record | gross product mass; deliveries; returns; opening and closing inventory; purity; temperature; pressure | calibrated mass measurement with inventory reconciliation. net saleable mass multiplied by measured NH3 mass fraction | kg | batch and monthly | complete reporting period | all product tanks and loading points | per 1 kg reference flow | calibration, sales reconciliation, and tank inventory closure |
+| `cp_direct_emissions` | all processes | stack, vent, flare, fugitive, and wastewater emissions | continuous monitor, stack test, leak survey, event log, or calculation | source id; pollutant; concentration; flow; duration; event; recovery; flare efficiency; method | source-appropriate monitoring or documented mass balance. calculate by pollutant and source, then sum without double counting routed streams | kg pollutant | continuous, event, or test campaign | complete reporting period including start-up and shutdown | every included emission point | per 1 kg reference flow | monitor QA, test report, leak survey, event log, and calculation sheet |
+| `cp_carbon_capture` | `gas_conditioning`; `carbon_handling` | generated, separated, captured, used, transported, stored, and vented CO2 | meter, carbon balance, custody transfer, transport and injection record | stream mass; carbon content; capture point; destination; transport loss; injected mass; leakage; permanence evidence | metering and chain-of-custody reconciliation. generated equals emitted plus exported for use plus stored plus inventory change and documented losses | kg CO2 | continuous and shipment | complete reporting period and applicable storage monitoring period | all CO2 streams connected to ammonia production | per 1 kg reference flow | meter calibration, recipient record, injection verification, and balance closure |
+| `cp_coproducts` | all multi-output processes | oxygen, purge gas, hydrogen, steam, electricity, and CO2 co-products | meter, invoice, and use record | product; quantity; quality; energy content; destination; internal or external use; allocation key | calibrated measurement and transaction record. report gross quantities before allocation and reconcile internal use | kg, MJ, or kWh | batch and monthly | complete reporting period | all material co-products and exports | per 1 kg reference flow | meter calibration, invoice, destination evidence, and allocation worksheet |
+| `cp_storage_operations` | `product_conditioning_storage` | storage conditions, inventory change, loading, and releases | tank gauge, temperature and pressure historian, loading log, relief and maintenance log | tank id; opening and closing mass; temperature; pressure; pressure basis; receipts; deliveries; recovered boil-off; vents; relief events | calibrated tank instrumentation and event reconciliation. mass balance by tank and total system; report routine and non-routine losses separately | kg, deg C, and pressure with basis | continuous and event | complete reporting period | all ammonia storage and loading equipment | per 1 kg reference flow | gauge calibration, historian completeness, and signed event records |
+| `cp_waste_records` | all processes | wastewater and solid or liquid waste | discharge meter, manifest, laboratory analysis, and inventory | waste id; mass or volume; composition; hazard status; destination; recovery or treatment | measured discharge or weighed shipment. sum by waste type and destination; reconcile stored waste inventory | kg or m3 | shipment and monthly | complete reporting period | all included process areas | per 1 kg reference flow | manifest, analysis, treatment receipt, and inventory closure |
 
 ### Calculation Rules
 
@@ -642,6 +664,7 @@ Record uncaptured, bypassed, vented, transport-loss, and storage-loss CO2 as emi
 | `calc_capture_balance` | carbon dioxide handling | Generated CO2 = vented or emitted CO2 + CO2 exported for use + CO2 delivered to verified storage + inventory change + documented handling losses. Separation alone is not storage. | generated, separated, exported, used, injected, leaked, vented, and inventory records | carbon-capture balance and disposition shares | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `calc_allocation_closure` | multi-output processes | Allocated burdens across ammonia and co-products must equal the unallocated process total for every inventory row after subdivision and internal-use reconciliation. | unallocated inventory; co-product quantities; allocation keys | allocated inventory and closure difference | `eu-cbam-2023-1773` |
 | `calc_storage_balance` | product conditioning and storage | Opening inventory + receipts + production = deliveries + closing inventory + recovered exports + measured releases + unexplained difference; investigate rather than silently allocate unexplained difference. | tank inventory; receipts; production; deliveries; recovery; release logs | storage mass balance and loss quantity | `cdc-niosh-ammonia` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

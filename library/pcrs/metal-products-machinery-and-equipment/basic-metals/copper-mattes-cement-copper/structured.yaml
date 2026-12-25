@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link supply datasets for copper concentrate, quartz stone, natural gas, industrial oxygen, electricity, pregnant leach solution, and steel scrap when those inputs cross the foreground boundary."
   disclosure: "Declare selected branch, start material state and assays, technology, pollution controls, internal recycle, co-product recovery, producer geography, reporting period, cut-offs, and every deviation from the default gate-to-gate boundary."
 reference_flow_definition:
-  reference_amount: "1,000 kg dry product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Copper matte"
     uuid: ""
@@ -137,13 +137,13 @@ process_inventory:
           name: "Copper concentrate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Copper concentrate crosses the smelter foreground boundary as the principal copper- and sulfur-bearing feed. Record dry mass, moisture, copper, sulfur, iron, gangue, and relevant trace-element assays by batch or reconciled campaign."
+          description: "Copper concentrate crosses the smelter foreground boundary as the principal copper- and sulfur-bearing feed. Record dry mass, moisture, copper, sulfur, iron, gangue, and relevant trace-element assays by batch or reconciled campaign. Source basis — per 1,000 kg dry copper matte output."
           amount:
             expression: "calculate dry concentrate consumed from reconciled receipt, stock-change, return, and moisture records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -158,13 +158,13 @@ process_inventory:
           flow_ref:
             uuid: "e3cb4771-a491-487e-a16b-8482d3ebf6ff"
           property_unit: "Mass / kg"
-          description: "Quartz stone is recorded only when it is the separately supplied siliceous flux. If another specific flux crosses the boundary, add that material as its own atomic product-flow row rather than relabelling this row."
+          description: "Quartz stone is recorded only when it is the separately supplied siliceous flux. If another specific flux crosses the boundary, add that material as its own atomic product-flow row rather than relabelling this row. Source basis — per 1,000 kg dry copper matte output."
           amount:
             expression: "calculate dry quartz stone charged from weighbridge, bin, and stock-change records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -179,13 +179,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Natural gas is recorded when it crosses the foreground boundary for furnace, dryer, roaster, holding, or auxiliary combustion. Exclude upstream supply emissions from direct emissions and link them through the natural-gas supply dataset."
+          description: "Natural gas is recorded when it crosses the foreground boundary for furnace, dryer, roaster, holding, or auxiliary combustion. Exclude upstream supply emissions from direct emissions and link them through the natural-gas supply dataset. Source basis — m3 per 1,000 kg dry copper matte output."
           amount:
             expression: "meter purchased natural gas and convert it to the declared reference temperature and pressure"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "m3 per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -200,13 +200,13 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume / m3"
-          description: "Purchased industrial oxygen is recorded when used for oxygen enrichment or oxygen-blown smelting. When oxygen is produced on site, include its production inputs inside the foreground boundary and keep this purchased-flow row not applicable."
+          description: "Purchased industrial oxygen is recorded when used for oxygen enrichment or oxygen-blown smelting. When oxygen is produced on site, include its production inputs inside the foreground boundary and keep this purchased-flow row not applicable. Source basis — m3 per 1,000 kg dry copper matte output."
           amount:
             expression: "meter supplied oxygen at declared reference conditions and record oxygen purity"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "m3 per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -219,13 +219,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record active electricity imported for electric smelting and all in-boundary drives, fans, pumps, gas cleaning, and product handling. Separately meter exported or on-site generated electricity."
+          description: "Record active electricity imported for electric smelting and all in-boundary drives, fans, pumps, gas cleaning, and product handling. Separately meter exported or on-site generated electricity. Source basis — kWh per 1,000 kg dry copper matte output."
           amount:
             expression: "reconcile imported active electricity, on-site generation, exports, and stock-independent submeter totals for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kWh per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -245,13 +245,13 @@ process_inventory:
           name: "Copper matte"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Copper matte is the reference output for the matte branch. Record tapped and released product mass on a dry basis and retain moisture, copper, sulfur, iron, physical state, and impurity assay data."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Copper matte is the reference output for the matte branch. Record tapped and released product mass on a dry basis and retain moisture, copper, sulfur, iron, physical state, and impurity assay data. Output measurement — calculate dry copper matte released from measured product mass and representative moisture determination. Source basis — 1,000 kg dry copper matte output."
           amount:
-            expression: "calculate dry copper matte released from measured product mass and representative moisture determination"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -267,13 +267,13 @@ process_inventory:
           flow_ref:
             uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
           property_unit: "Mass / kg"
-          description: "Sulfuric acid is recorded as a separate co-product only when sulfur dioxide is converted to acid inside the declared foreground boundary and the acid leaves the process as a usable product. Record concentration and commercial disposition."
+          description: "Sulfuric acid is recorded as a separate co-product only when sulfur dioxide is converted to acid inside the declared foreground boundary and the acid leaves the process as a usable product. Record concentration and commercial disposition. Source basis — kg sulfuric acid at declared concentration per 1,000 kg dry copper matte output."
           amount:
             expression: "calculate acid product mass at measured concentration from product dispatch and inventory-change records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "kg sulfuric acid at declared concentration per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -289,13 +289,13 @@ process_inventory:
           flow_ref:
             uuid: "3b318911-2500-490f-8f56-fea047c8fbea"
           property_unit: "Mass / kg"
-          description: "Record the copper-bearing slag leaving smelting or slag cleaning as a waste flow until it demonstrably meets the site's declared co-product criteria. Internal slag recycle is an internal transfer and is not counted again as an external input or output."
+          description: "Record the copper-bearing slag leaving smelting or slag cleaning as a waste flow until it demonstrably meets the site's declared co-product criteria. Internal slag recycle is an internal transfer and is not counted again as an external input or output. Source basis — kg dry copper slag per 1,000 kg dry copper matte output."
           amount:
             expression: "calculate dry external slag from dispatch, weighing, moisture, and stock-change records after subtracting internal recycle"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "kg dry copper slag per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -309,13 +309,13 @@ process_inventory:
           name: "sulfur dioxide to air, unspecified"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record sulfur dioxide released after the declared gas collection and abatement system. Do not record sulfur routed into recovered sulfuric acid as an emission."
+          description: "Record sulfur dioxide released after the declared gas collection and abatement system. Do not record sulfur routed into recovered sulfuric acid as an emission. Source basis — kg sulfur dioxide per 1,000 kg dry copper matte output."
           amount:
             expression: "calculate post-control release from validated continuous monitoring, stack tests, or a reconciled sulfur balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kg sulfur dioxide per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -328,13 +328,13 @@ process_inventory:
           name: "Particulate matter, total, to air, unspecified"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record total particulate matter released after control to the declared air compartment. Add measured size fractions or metal species as separate elementary flows when available; do not treat a PM2.5 UUID as total particulate matter."
+          description: "Record total particulate matter released after control to the declared air compartment. Add measured size fractions or metal species as separate elementary flows when available; do not treat a PM2.5 UUID as total particulate matter. Source basis — kg total particulate matter per 1,000 kg dry copper matte output."
           amount:
             expression: "calculate post-control total particulate release from validated stack tests or continuous measurements and operating hours"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kg total particulate matter per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -349,13 +349,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record only direct fossil carbon dioxide from in-boundary fuel combustion and carbon-bearing reductants. Upstream electricity and fuel-supply emissions remain in linked supply datasets."
+          description: "Record only direct fossil carbon dioxide from in-boundary fuel combustion and carbon-bearing reductants. Upstream electricity and fuel-supply emissions remain in linked supply datasets. Source basis — kg fossil carbon dioxide per 1,000 kg dry copper matte output."
           amount:
             expression: "calculate direct fossil carbon dioxide from metered fuel, declared carbon content, oxidation, and any measured stack reconciliation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kg fossil carbon dioxide per 1,000 kg dry copper matte output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -372,13 +372,13 @@ process_inventory:
           name: "Copper sulfate pregnant leach solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the aqueous pregnant solution that crosses into cementation. Retain solution volume or mass, density, copper concentration, total iron, acidity, sulfate, suspended solids, temperature, source process, and recycle status."
+          description: "Record the aqueous pregnant solution that crosses into cementation. Retain solution volume or mass, density, copper concentration, total iron, acidity, sulfate, suspended solids, temperature, source process, and recycle status. Source basis — kg pregnant leach solution per 1,000 kg dry cement copper output."
           amount:
             expression: "calculate solution mass from reconciled flow measurement and density for the cementation reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kg pregnant leach solution per 1,000 kg dry cement copper output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -393,13 +393,13 @@ process_inventory:
           flow_ref:
             uuid: "6cb5e364-ba39-4009-8b40-a76fdc88bc42"
           property_unit: "Mass / kg"
-          description: "Record steel scrap added as the iron cementing material. Retain grade, coating, contamination, total iron, unreacted return, and whether any burden from a prior product system is assigned."
+          description: "Record steel scrap added as the iron cementing material. Retain grade, coating, contamination, total iron, unreacted return, and whether any burden from a prior product system is assigned. Source basis — kg steel scrap consumed per 1,000 kg dry cement copper output."
           amount:
             expression: "calculate net steel scrap consumed from charged, recovered unreacted, and stock-change masses"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "kg steel scrap consumed per 1,000 kg dry cement copper output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -412,13 +412,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record active electricity imported for solution transfer, agitation, precipitation equipment, separation, ventilation, and product handling inside the cementation boundary."
+          description: "Record active electricity imported for solution transfer, agitation, precipitation equipment, separation, ventilation, and product handling inside the cementation boundary. Source basis — kWh per 1,000 kg dry cement copper output."
           amount:
             expression: "reconcile imported active electricity, on-site generation, exports, and applicable submeters for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kWh per 1,000 kg dry cement copper output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -438,13 +438,13 @@ process_inventory:
           name: "Cement copper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the separated cement copper product on a dry basis. Retain as-received mass, moisture, copper grade, residual iron, insoluble material, physical state, and release specification."
+          description: "Record the separated cement copper product on a dry basis. Retain as-received mass, moisture, copper grade, residual iron, insoluble material, physical state, and release specification. Source basis — 1,000 kg dry cement copper output."
           amount:
             expression: "calculate dry cement copper released from measured product mass and representative moisture determination"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry cement copper output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -459,13 +459,13 @@ process_inventory:
           name: "Iron-sulfate-bearing spent copper leach solution"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record the liquid stream leaving cementation after copper precipitation when it crosses to recycle, treatment, discharge, or another process. Record the external transfer only once and disclose its destination."
+          description: "Record the liquid stream leaving cementation after copper precipitation when it crosses to recycle, treatment, discharge, or another process. Record the external transfer only once and disclose its destination. Source basis — kg spent solution per 1,000 kg dry cement copper output."
           amount:
             expression: "calculate external spent-solution mass from measured volume, density, recycle, purge, and stock-change records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kg spent solution per 1,000 kg dry cement copper output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -481,13 +481,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-949c-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record hydrogen released by reaction of excess acidity with iron when the release occurs and crosses the foreground boundary. Do not infer a non-zero quantity without measured or reconciled reaction data."
+          description: "Record hydrogen released by reaction of excess acidity with iron when the release occurs and crosses the foreground boundary. Do not infer a non-zero quantity without measured or reconciled reaction data. Source basis — kg hydrogen per 1,000 kg dry cement copper output."
           amount:
             expression: "calculate or measure direct hydrogen release from reconciled iron consumption, solution acidity, copper precipitation, and vent data"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "kg hydrogen per 1,000 kg dry cement copper output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -525,60 +525,60 @@ dataset_production:
       flow_role: "copper concentrate and quartz stone inputs"
       record_type: "weighbridge, batch, assay, moisture, and inventory records"
       raw_fields: "received mass; returned mass; opening and closing stock; moisture; copper; sulfur; iron; gangue; trace elements; quartz composition"
-      collection_method: "reconcile calibrated weighing and representative laboratory samples to each batch or campaign"
+      collection_method: "reconcile calibrated weighing and representative laboratory samples to each batch or campaign. net dry input equals receipts plus opening stock minus returns and closing stock, normalized to dry matte output"
       unit: "kg and mass fraction"
       frequency: "each receipt and batch; monthly reconciliation"
       temporal_coverage: "at least one representative operating year or the full campaign if shorter"
       site_scope: "all foreground smelting units supplying the declared product"
-      aggregation_rule: "net dry input equals receipts plus opening stock minus returns and closing stock, normalized to dry matte output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; sample plan; laboratory method; chain of custody; reconciliation residual"
     - protocol_id: cp_matte_energy_and_gases
       process_id: "p_matte_smelting"
       flow_role: "natural gas, industrial oxygen, and electricity"
       record_type: "fiscal meter, submeter, invoice, and operating log"
       raw_fields: "gas volume; temperature; pressure; oxygen volume and purity; electricity import; generation; export; downtime; production allocation driver"
-      collection_method: "time-align calibrated meters and invoices with the smelting reporting period"
+      collection_method: "time-align calibrated meters and invoices with the smelting reporting period. net imported quantity minus exports, apportioned only by documented physical drivers, normalized to dry matte output"
       unit: "m3 and kWh"
       frequency: "continuous or each delivery; monthly reconciliation"
       temporal_coverage: "same period as product output, covering seasonal and campaign variability"
       site_scope: "all in-boundary furnaces, gas cleaning, and auxiliaries"
-      aggregation_rule: "net imported quantity minus exports, apportioned only by documented physical drivers, normalized to dry matte output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; missing-data log; reference-condition conversion"
     - protocol_id: cp_matte_outputs_and_emissions
       process_id: "p_matte_smelting"
       flow_role: "copper matte, sulfuric acid, copper slag, sulfur dioxide, particulate matter, and fossil carbon dioxide"
       record_type: "product dispatch, stock, assay, stack-monitoring, stack-test, fuel, and residue records"
       raw_fields: "product and slag mass; moisture; copper; sulfur; iron; acid mass and concentration; stack flow; pollutant concentration; operating hours; fuel carbon; internal recycle"
-      collection_method: "reconcile product and residue balances with validated emissions monitoring after controls"
+      collection_method: "reconcile product and residue balances with validated emissions monitoring after controls. calculate dry outputs and post-control releases, subtract internal recycle, and normalize to dry matte output"
       unit: "kg, mass fraction, concentration, and gas volume"
       frequency: "each batch or dispatch; continuous monitoring where installed; stack tests per permit"
       temporal_coverage: "same representative year or full campaign as inputs"
       site_scope: "all product tapping, gas treatment, residue handling, and release points inside the boundary"
-      aggregation_rule: "calculate dry outputs and post-control releases, subtract internal recycle, and normalize to dry matte output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "weighing and laboratory QA; CEMS QA; stack-test report; sulfur and carbon balance closure; inventory reconciliation"
     - protocol_id: cp_cement_inputs_and_energy
       process_id: "p_cement_copper_production"
       flow_role: "pregnant solution, steel scrap, and electricity"
       record_type: "flowmeter, tank, assay, weighbridge, stock, meter, and invoice records"
       raw_fields: "solution volume and density; copper; iron; acidity; sulfate; suspended solids; temperature; scrap charge and return; scrap iron content and coating; electricity import, generation, and export"
-      collection_method: "time-align calibrated solution, mass, assay, and electricity records with cementation batches"
+      collection_method: "time-align calibrated solution, mass, assay, and electricity records with cementation batches. calculate net solution, scrap, and electricity inputs and normalize to dry cement copper output"
       unit: "kg, m3, mass concentration, mass fraction, and kWh"
       frequency: "each batch or continuous flow; monthly reconciliation"
       temporal_coverage: "at least one representative operating year or full campaign if shorter"
       site_scope: "all cementation, separation, ventilation, and product-handling units inside the boundary"
-      aggregation_rule: "calculate net solution, scrap, and electricity inputs and normalize to dry cement copper output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter and scale calibration; sampling plan; laboratory QA; invoice reconciliation; reaction-balance residual"
     - protocol_id: cp_cement_outputs_and_releases
       process_id: "p_cement_copper_production"
       flow_role: "cement copper, spent solution, and hydrogen"
       record_type: "product mass, moisture, assay, solution-flow, tank, vent, and reaction-balance records"
       raw_fields: "product mass; moisture; copper; iron; insolubles; spent-solution volume and density; copper; ferrous and ferric iron; acidity; sulfate; recycle and purge; hydrogen measurement or calculation inputs"
-      collection_method: "reconcile dry product, solution, copper, iron, and vent balances for each batch or reporting period"
+      collection_method: "reconcile dry product, solution, copper, iron, and vent balances for each batch or reporting period. calculate external outputs after subtracting internal recycle and normalize to dry cement copper output"
       unit: "kg, m3, mass concentration, and mass fraction"
       frequency: "each batch or continuous flow; monthly reconciliation"
       temporal_coverage: "same period as cementation inputs"
       site_scope: "all separation, recycle, purge, product-conditioning, and vent points inside the boundary"
-      aggregation_rule: "calculate external outputs after subtracting internal recycle and normalize to dry cement copper output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale and flowmeter calibration; representative moisture sample; laboratory QA; copper and iron balance closure; vent method documentation"
   calculation_rules:
     - id: calc_dry_product_mass
@@ -643,6 +643,16 @@ dataset_production:
       output: "kg pollutant released"
       source_ids:
         - us-epa-ap42-primary-copper-smelting-1995
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Select reference_product_copper_matte for copper matte or cement_copper_product for cement copper on the declared mass basis. Keep their composition corrections separate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -737,19 +747,19 @@ data_sources:
     used_for: "Company-specific manufacturing data, completeness, transparency, normalization, data quality, and multi-functionality hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:340e05378ff3c22f2175817a37470dabc32646017861eb35dbfc05c1c53d6fe4"
+  source_sha256: "sha256:43365fae07424b5a355d4eaf79106c300c4fee5e9e593475921c530289fc4370"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5647"
+    - unit_id: "normative_5672"
       family: "system_boundary"
       span:
         start:
-          offset: 5647
-          line: 63
+          offset: 5672
+          line: 65
           column: 1
         end:
-          offset: 9008
-          line: 84
+          offset: 9033
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Matte branch: copper concentrate and separately purchased flux received at the smelter gate. Cement branch: copper-bearing pregnant leach solution and cementing steel scrap received at the cementation operation. |\n| starting_condition_role | Foreground production input gate; upstream extraction, beneficiation, concentrate production, or leaching is represented by linked upstream datasets rather than re-created inside this PCR. |\n| product_classification_scope | CPC 3.0 subclass 41411, while canonical PCR meaning is limited to the two declared copper-bearing intermediate products and their production routes. |\n| recursive_input_rule | If copper matte or cement copper is used internally as an input, record the measured internal transfer and do not recursively apply this PCR to that transfer; use a separate upstream dataset only when it crosses the declared foreground boundary. |\n| upstream_dataset_requirement | Link supply datasets for copper concentrate, quartz stone, natural gas, industrial oxygen, electricity, pregnant leach solution, and steel scrap when those inputs cross the foreground boundary. |\n| disclosure | Declare selected branch, start material state and assays, technology, pollution controls, internal recycle, co-product recovery, producer geography, reporting period, cut-offs, and every deviation from the default gate-to-gate boundary. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_branch_selection` | Foreground model | Select copper matte or cement copper as the reference product. Include the corresponding process branch and exclude the other branch unless the facility actually operates both and the data are subdivided. | `unsd-cpc-3-0-structure-2025`, `us-epa-ap42-primary-copper-smelting-1995`, `us-bureau-mines-copper-materials-survey-1965` |\n| `boundary_matte_operations` | Copper matte branch | Include concentrate and flux receipt, drying or roasting when used, smelting, matte tapping and conditioning, slag handling, direct energy, oxygen, post-control emissions, and on-site off-gas treatment that is operationally integrated with matte production. | `us-epa-ap42-primary-copper-smelting-1995` |\n| `boundary_cement_operations` | Cement copper branch | Include solution transfer, iron cementation, agitation or pumping, separation of the precipitate, product conditioning, spent-solution handling, and direct releases from the cementation operation. | `us-bureau-mines-copper-materials-survey-1965` |\n| `boundary_upstream_and_downstream` | Both branches | Represent upstream supplied inputs with linked datasets. Exclude downstream converting and refining from the reference-product foreground result, and do not credit future recycling or downstream metal recovery unless the study applies and discloses a separate consequential scenario. | `us-epa-ap42-primary-copper-smelting-1995`, `eu-commission-pef-method-2021` |\n| `boundary_completeness` | Both branches | Include every environmentally relevant material, energy, waste, and direct elementary exchange inside the declared boundary. Add any site-specific species or material as a separate atomic flow row rather than aggregating it under a generic collection label. | `eu-commission-pef-method-2021` |\n\n"
       headings:
@@ -768,12 +778,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5647
-              line: 63
+              offset: 5672
+              line: 65
               column: 1
             end:
-              offset: 5668
-              line: 63
+              offset: 5693
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -788,16 +798,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25614"
+    - unit_id: "normative_26509"
       family: "allocation"
       span:
         start:
-          offset: 25614
-          line: 384
+          offset: 26509
+          line: 422
           column: 1
         end:
-          offset: 27194
-          line: 393
+          offset: 28089
+          line: 431
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_branches` | Facilities producing copper matte and cement copper | First subdivide process trains, meters, batches, and stock changes so each declared reference product receives directly attributable foreground inputs and outputs. | `eu-commission-pef-method-2021` |\n| `allocation_shared_services` | Shared utilities and treatment | Allocate only genuinely shared services that cannot be subdivided. Use a documented physical driver that represents causation, such as metered energy, treated gas volume, solution volume, or dry mass throughput; do not allocate by total product mass merely for convenience. | `eu-commission-pef-method-2021` |\n| `allocation_sulfuric_acid` | Recovered sulfuric acid | Keep recovered sulfuric acid as a separate product output. Prefer subdivision or system expansion; if neither is feasible, use and justify a relevant physical relationship before considering an economic relationship. Report acid concentration and allocation sensitivity. | `us-epa-ap42-primary-copper-smelting-1995`, `eu-commission-pef-method-2021` |\n| `allocation_slag_and_recycle` | Copper slag and internal recycle | Treat internal slag return as an internal transfer with no second upstream burden. Keep externally transferred slag as waste unless documented product status applies; disclose any treatment, recovery credit, or burden partitioning separately. | `us-epa-ap42-primary-copper-smelting-1995`, `eu-commission-pef-method-2021` |\n\n"
       headings:
@@ -816,12 +826,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25614
-              line: 384
+              offset: 26509
+              line: 422
               column: 1
             end:
-              offset: 25654
-              line: 384
+              offset: 26549
+              line: 422
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -836,16 +846,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36481"
+    - unit_id: "normative_38149"
       family: "validation"
       span:
         start:
-          offset: 36481
-          line: 427
+          offset: 38149
+          line: 468
           column: 1
         end:
-          offset: 38806
-          line: 439
+          offset: 40474
+          line: 480
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_branch` | Dataset identity | Confirm CPC 41411 scope, declare exactly one reference-product branch, and reject copper ore, concentrate, blister copper, anode copper, refined copper, copper alloys, powder, or scrap as the reference product. | `unsd-cpc-3-0-structure-2025` |\n| `validate_reference_mass` | Reference flow | Confirm that the reference output equals 1,000 kg dry product after the documented moisture conversion and that every inventory amount uses the same denominator. | `eu-commission-pef-method-2021` |\n| `validate_process_completeness` | Process inventory | For the selected branch, verify all relevant process steps, material and energy inputs, product and co-product outputs, wastes, and post-control elementary releases; skipped rows require a documented not-applicable basis. | `us-epa-ap42-primary-copper-smelting-1995`, `us-bureau-mines-copper-materials-survey-1965`, `eu-commission-pef-method-2021` |\n| `validate_no_double_counting` | Upstream and internal flows | Confirm upstream supply burdens appear only in linked datasets, internal recycle is not counted as a second external exchange, and sulfur routed to acid is not also recorded as sulfur-dioxide emission. | `us-epa-ap42-primary-copper-smelting-1995` |\n| `validate_balances` | Mass, copper, sulfur, and iron | Check total mass and copper closure for both branches, sulfur closure for matte, and iron closure for cementation. Report residuals, thresholds, investigations, and corrections without inventing balancing flows. | `us-epa-ap42-primary-copper-smelting-1995`, `us-bureau-mines-copper-materials-survey-1965` |\n| `validate_allocation` | Multi-output operations | Confirm subdivision was attempted first, every remaining shared burden has a causal driver, recovered sulfuric acid is a separate output, and any physical, system-expansion, or economic allocation is fully disclosed with sensitivity. | `eu-commission-pef-method-2021` |\n| `validate_uuid_status` | Tiangong flow identities | Use only directly verified state-100 UUIDs. Keep the nine declared unresolved rows UUID-empty until an exact public identity with compatible flow type, classification, product state, property, and unit group is verified. |  |\n\n"
       headings:
@@ -864,12 +874,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36481
-              line: 427
+              offset: 38149
+              line: 468
               column: 1
             end:
-              offset: 36503
-              line: 427
+              offset: 38171
+              line: 468
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -888,259 +898,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_branch_selection"
       identity_kind: "explicit"
-      unit_id: "normative_5647"
+      unit_id: "normative_5672"
       source_span:
         start:
-          offset: 7205
-          line: 78
+          offset: 7230
+          line: 80
           column: 1
         end:
-          offset: 7586
-          line: 78
+          offset: 7611
+          line: 80
           column: 382
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_matte_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5647"
+      unit_id: "normative_5672"
       source_span:
         start:
-          offset: 7587
-          line: 79
+          offset: 7612
+          line: 81
           column: 1
         end:
-          offset: 7945
-          line: 79
+          offset: 7970
+          line: 81
           column: 359
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cement_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5647"
+      unit_id: "normative_5672"
       source_span:
         start:
-          offset: 7946
-          line: 80
+          offset: 7971
+          line: 82
           column: 1
         end:
-          offset: 8249
-          line: 80
+          offset: 8274
+          line: 82
           column: 304
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_and_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_5647"
+      unit_id: "normative_5672"
       source_span:
         start:
-          offset: 8250
-          line: 81
+          offset: 8275
+          line: 83
           column: 1
         end:
-          offset: 8668
-          line: 81
+          offset: 8693
+          line: 83
           column: 419
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5647"
+      unit_id: "normative_5672"
       source_span:
         start:
-          offset: 8669
-          line: 82
+          offset: 8694
+          line: 84
           column: 1
         end:
-          offset: 9006
-          line: 82
+          offset: 9031
+          line: 84
           column: 338
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_branches"
       identity_kind: "explicit"
-      unit_id: "normative_25614"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 25727
-          line: 388
+          offset: 26622
+          line: 426
           column: 1
         end:
-          offset: 26016
-          line: 388
+          offset: 26911
+          line: 426
           column: 290
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_services"
       identity_kind: "explicit"
-      unit_id: "normative_25614"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 26017
-          line: 389
+          offset: 26912
+          line: 427
           column: 1
         end:
-          offset: 26392
-          line: 389
+          offset: 27287
+          line: 427
           column: 376
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_sulfuric_acid"
       identity_kind: "explicit"
-      unit_id: "normative_25614"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 26393
-          line: 390
+          offset: 27288
+          line: 428
           column: 1
         end:
-          offset: 26800
-          line: 390
+          offset: 27695
+          line: 428
           column: 408
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_slag_and_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_25614"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 26801
-          line: 391
+          offset: 27696
+          line: 429
           column: 1
         end:
-          offset: 27192
-          line: 391
+          offset: 28087
+          line: 429
           column: 392
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_branch"
       identity_kind: "explicit"
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 36576
-          line: 431
+          offset: 38244
+          line: 472
           column: 1
         end:
-          offset: 36874
-          line: 431
+          offset: 38542
+          line: 472
           column: 299
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 36875
-          line: 432
+          offset: 38543
+          line: 473
           column: 1
         end:
-          offset: 37119
-          line: 432
+          offset: 38787
+          line: 473
           column: 245
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 37120
-          line: 433
+          offset: 38788
+          line: 474
           column: 1
         end:
-          offset: 37525
-          line: 433
+          offset: 39193
+          line: 474
           column: 406
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 37526
-          line: 434
+          offset: 39194
+          line: 475
           column: 1
         end:
-          offset: 37838
-          line: 434
+          offset: 39506
+          line: 475
           column: 313
     - pointer: "/validation_rules/4"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 37839
-          line: 435
+          offset: 39507
+          line: 476
           column: 1
         end:
-          offset: 38202
-          line: 435
+          offset: 39870
+          line: 476
           column: 364
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 38203
-          line: 436
+          offset: 39871
+          line: 477
           column: 1
         end:
-          offset: 38524
-          line: 436
+          offset: 40192
+          line: 477
           column: 322
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 38525
-          line: 437
+          offset: 40193
+          line: 478
           column: 1
         end:
-          offset: 38804
-          line: 437
+          offset: 40472
+          line: 478
           column: 280
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5647"
+      unit_id: "normative_5672"
       source_span:
         start:
-          offset: 5647
-          line: 63
+          offset: 5672
+          line: 65
           column: 1
         end:
-          offset: 5668
-          line: 63
+          offset: 5693
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5647"
+      unit_id: "normative_5672"
       source_span:
         start:
-          offset: 5696
-          line: 67
+          offset: 5721
+          line: 69
           column: 1
         end:
-          offset: 7132
-          line: 74
+          offset: 7157
+          line: 76
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25614"
+      unit_id: "normative_26509"
       source_span:
         start:
-          offset: 25614
-          line: 384
+          offset: 26509
+          line: 422
           column: 1
         end:
-          offset: 25654
-          line: 384
+          offset: 26549
+          line: 422
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36481"
+      unit_id: "normative_38149"
       source_span:
         start:
-          offset: 36481
-          line: 427
+          offset: 38149
+          line: 468
           column: 1
         end:
-          offset: 36503
-          line: 427
+          offset: 38171
+          line: 468
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1149,5 +1159,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:340e05378ff3c22f2175817a37470dabc32646017861eb35dbfc05c1c53d6fe4"
-  generated_content_sha256: "sha256:3c7ce9a9ea412988d3cb23df95a69d581260487de69f67384206c7ea17e423db"
+    sha256: "sha256:43365fae07424b5a355d4eaf79106c300c4fee5e9e593475921c530289fc4370"
+  generated_content_sha256: "sha256:c945494a4e428c4f7fac81723f0f0cc45a0ba6311ef086f14727394669fcb6b6"

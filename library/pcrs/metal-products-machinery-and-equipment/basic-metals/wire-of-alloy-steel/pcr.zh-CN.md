@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 合格合金钢丝净质量 |
 | How well | 符合所声明的买方或产品规范，包括合金牌号、公称直径和公差、抗拉或热处理状态、表面或镀层状态，以及盘卷或线轴形式 |
 | How long or cycle | 一个通过最终检验的生产批次；不建模使用寿命 |
-| reference_flow_link | 行 `reference_product_alloy_steel_wire` 中的净称量输出 |
+| reference_flow_link | `reference_product_alloy_steel_wire` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 合金钢丝 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 合金牌号及适用规范；不锈钢、硅锰钢或其他合金钢类别；公称直径和公差；抗拉或热处理状态；未镀层、涂油或连续镀锌表面状态；适用时的锌镀层质量；干式或湿式拉丝路线；设施地理位置；生产期间；盘卷、线轴或直条形式；包装配置 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明全部必需限定信息。信息缺失时，参考流不完整。TianGong 中的精确参考产品 UUID 尚未解决，不得以通用钢丝代理流替代。
+
+产品及交付条件　行 `reference_product_alloy_steel_wire` 中的净称量输出
 
 ## 4. 计量与单位规则
 
@@ -102,12 +104,14 @@ sync_with: pcr.en-US.md
 
 记录进入设施的合金钢盘条或已部分拉拔钢丝的称量值，并注明牌号和上游数据集。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：合金钢盘条
 - 流属性/单位：质量 / kg
 - 数量规则：批次投入实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
@@ -117,13 +121,15 @@ sync_with: pcr.en-US.md
 
 纳入进入酸洗、漂洗或湿式机械除鳞的新水；内部循环水不计入总投入。
 
+原始记录基准　每 1,000 kg 预处理盘条。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：质量 / kg
 - 数量规则：表面预处理消耗的补充水实测质量；仅计量体积时，采用该批次实测密度换算，并保留体积参考条件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 预处理盘条
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_preparation`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -132,13 +138,15 @@ sync_with: pcr.en-US.md
 
 仅在采用盐酸酸洗时纳入；记录交付溶液质量和浓度。
 
+原始记录基准　每 1,000 kg 酸洗盘条。
+
 - 选定流：盐酸溶液
 - 流属性/单位：质量 / kg
 - 数量规则：实测消耗的交付溶液，并附 HCl 质量分数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 酸洗盘条
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_preparation`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -155,13 +163,15 @@ sync_with: pcr.en-US.md
 
 记录除鳞和漂洗后、进入模具拉拔前的内部转移实测质量。
 
+原始记录基准　每个表面预处理批次。
+
 - 选定流：预处理合金钢盘条
 - 流属性/单位：质量 / kg
 - 数量规则：内部转移实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个表面预处理批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -172,13 +182,15 @@ sync_with: pcr.en-US.md
 
 将机械除鳞收集或浴液清理去除的氧化皮作为单独称量废物纳入。
 
+原始记录基准　每 1,000 kg 预处理盘条。
+
 - 选定流：氧化铁皮 `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - 流属性/单位：质量 / kg
 - 数量规则：实测湿基或干基废物质量，并声明含水基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 预处理盘条
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_preparation`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -187,13 +199,15 @@ sync_with: pcr.en-US.md
 
 仅适用于盐酸酸洗，并报告废液质量、酸浓度、溶解金属和去向。
 
+原始记录基准　每 1,000 kg 酸洗盘条。
+
 - 选定流：废盐酸酸洗液
 - 流属性/单位：质量 / kg
 - 数量规则：送往回收或处理的实测废液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 酸洗盘条
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_preparation`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -210,13 +224,15 @@ sync_with: pcr.en-US.md
 
 记录进入拉丝机的内部预处理盘条质量。
 
+原始记录基准　每个拉丝批次。
+
 - 选定流：预处理合金钢盘条
 - 流属性/单位：质量 / kg
 - 数量规则：内部投入实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个拉丝批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -225,13 +241,15 @@ sync_with: pcr.en-US.md
 
 记录拉丝机以及直接相关抽风和润滑剂循环装置的计量交流电。
 
+原始记录基准　每 1,000 kg 拉拔钢丝。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：分表计量电量由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 拉拔钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -240,13 +258,15 @@ sync_with: pcr.en-US.md
 
 仅在干式拉丝消耗硬脂酸钙润滑剂时纳入。
 
+原始记录基准　每 1,000 kg 干拉钢丝。
+
 - 选定流：硬脂酸钙
 - 流属性/单位：质量 / kg
 - 数量规则：新加入润滑剂减去单独回收的未用润滑剂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 干拉钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drawing_lubricant`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -255,13 +275,15 @@ sync_with: pcr.en-US.md
 
 仅在湿式拉丝使用水包油乳化液时纳入；统一报告浓缩液和补充水。
 
+原始记录基准　每 1,000 kg 湿拉钢丝。
+
 - 选定流：水包油拉丝乳化液
 - 流属性/单位：质量 / kg
 - 数量规则：进入拉丝循环的新乳化液浓缩物和补充液实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 湿拉钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drawing_lubricant`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -278,13 +300,15 @@ sync_with: pcr.en-US.md
 
 记录进行按条件适用的热处理、镀层或精整前的内部拉拔钢丝质量。
 
+原始记录基准　每个拉丝批次。
+
 - 选定流：拉拔合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：内部转移实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个拉丝批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -295,13 +319,15 @@ sync_with: pcr.en-US.md
 
 记录拉丝产生的切头、断丝及其他单独收集的合金钢废料。
 
+原始记录基准　每 1,000 kg 拉拔钢丝。
+
 - 选定流：合金钢拉丝废料
 - 流属性/单位：质量 / kg
 - 数量规则：按批次实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 拉拔钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：
@@ -310,13 +336,15 @@ sync_with: pcr.en-US.md
 
 仅在湿式拉丝乳化液排出循环时纳入；内部净化回用部分不计入。
 
+原始记录基准　每 1,000 kg 湿拉钢丝。
+
 - 选定流：废水包油拉丝乳化液
 - 流属性/单位：质量 / kg
 - 数量规则：送往场外回收或处理的实测排放液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 湿拉钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drawing_lubricant`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -333,13 +361,15 @@ sync_with: pcr.en-US.md
 
 所声明产品在拉丝后接受范围内热处理时纳入。
 
+原始记录基准　每个热处理批次。
+
 - 选定流：拉拔合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：进入炉窑的内部实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个热处理批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -348,13 +378,15 @@ sync_with: pcr.en-US.md
 
 仅用于天然气加热炉，并声明供气地理范围和参考体积条件。
 
+原始记录基准　每 1,000 kg 热处理钢丝。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：体积 / m3
 - 数量规则：炉窑天然气计量消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 热处理钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_energy`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -363,13 +395,15 @@ sync_with: pcr.en-US.md
 
 仅在采用电加热及其配套处理设备时纳入。
 
+原始记录基准　每 1,000 kg 热处理钢丝。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：热处理分表电量由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 热处理钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -386,13 +420,15 @@ sync_with: pcr.en-US.md
 
 记录所声明热处理后、镀层或精整前的内部转移质量。
 
+原始记录基准　每个热处理批次。
+
 - 选定流：热处理合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：内部转移实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个热处理批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -405,13 +441,15 @@ sync_with: pcr.en-US.md
 
 仅用于天然气燃烧；采用场址测量或有记录的燃料能量和化石碳计算。
 
+原始记录基准　每 1,000 kg 热处理钢丝。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
 - 数量规则：实测烟气质量，或根据计量燃料能量和有记录的因子计算化石 CO2
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 热处理钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_co2`
 - 来源：`ipcc-2006-stationary-combustion`
@@ -426,13 +464,15 @@ sync_with: pcr.en-US.md
 
 记录进入镀层线的、按路线限定的拉拔或热处理内部钢丝流。
 
+原始记录基准　每个镀锌生产期。
+
 - 选定流：连续镀锌用合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：内部投入实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个镀锌生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -441,13 +481,15 @@ sync_with: pcr.en-US.md
 
 连续镀锌线实施盐酸酸洗时纳入。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：盐酸溶液
 - 流属性/单位：质量 / kg
 - 数量规则：实测消耗的交付溶液，并附 HCl 质量分数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanising_materials`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -456,13 +498,15 @@ sync_with: pcr.en-US.md
 
 记录加入连续镀层浴的锌，并注明纯度、供应商和再生料含量。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：精炼锌
 - 流属性/单位：质量 / kg
 - 数量规则：锌实测加入量，并按镀浴期初和期末库存调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanising_materials`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -471,13 +515,15 @@ sync_with: pcr.en-US.md
 
 仅在浸锌前使用所声明的该助镀剂配方时纳入。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：锌铵氯化物镀锌助剂
 - 流属性/单位：质量 / kg
 - 数量规则：实测新鲜助镀剂消耗量，并声明配方
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanising_materials`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -486,13 +532,15 @@ sync_with: pcr.en-US.md
 
 仅在镀层浴或直接相关原料加热使用天然气时纳入。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：体积 / m3
 - 数量规则：镀锌线天然气计量消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_energy`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -501,13 +549,15 @@ sync_with: pcr.en-US.md
 
 记录镀层线、镀浴设备、抽风和精整设备的计量电力。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：镀锌分表电量由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -524,13 +574,15 @@ sync_with: pcr.en-US.md
 
 记录锌浴后、最终精整前的镀层钢丝质量。
 
+原始记录基准　每个镀锌生产期。
+
 - 选定流：连续镀锌合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：内部转移实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个镀锌生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：`eu-jrc-fmp-bref-2022`
@@ -541,13 +593,15 @@ sync_with: pcr.en-US.md
 
 纳入镀层线排出的酸洗液，并报告酸和溶解金属组成。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：废镀锌盐酸酸洗液
 - 流属性/单位：质量 / kg
 - 数量规则：送往回收或处理的实测废液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanising_wastes`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -556,13 +610,15 @@ sync_with: pcr.en-US.md
 
 将从锌浴去除的锌渣与可销售镀层钢丝分开记录。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：钢丝连续镀锌锌渣
 - 流属性/单位：质量 / kg
 - 数量规则：实测锌渣质量和锌含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanising_wastes`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -571,13 +627,15 @@ sync_with: pcr.en-US.md
 
 记录内部回用后排出的酸性废水，并注明处理去向和组成。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：钢丝连续镀锌酸性废水
 - 流属性/单位：体积 / m3
 - 数量规则：内部循环后实测排放体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanising_wastes`
 - 来源：`eu-bat-ferrous-2022-2110`
@@ -588,13 +646,15 @@ sync_with: pcr.en-US.md
 
 仅纳入为连续镀锌线服务的场内天然气燃烧。
 
+原始记录基准　每 1,000 kg 镀锌钢丝。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
 - 数量规则：实测烟气质量，或根据计量燃料能量和有记录的因子计算化石 CO2
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 镀锌钢丝
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_co2`
 - 来源：`ipcc-2006-stationary-combustion`
@@ -609,13 +669,15 @@ sync_with: pcr.en-US.md
 
 仅在成品为未经范围内热处理或连续镀锌的拉拔钢丝时使用。
 
+原始记录基准　每个精整批次。
+
 - 选定流：拉拔合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：内部投入实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个精整批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：
@@ -624,13 +686,15 @@ sync_with: pcr.en-US.md
 
 仅在纳入热处理且不纳入连续镀锌时使用。
 
+原始记录基准　每个精整批次。
+
 - 选定流：热处理合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：内部投入实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个精整批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：
@@ -639,13 +703,15 @@ sync_with: pcr.en-US.md
 
 仅在纳入连续镀锌时使用。
 
+原始记录基准　每个精整批次。
+
 - 选定流：连续镀锌合金钢丝
 - 流属性/单位：质量 / kg
 - 数量规则：内部投入实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个精整批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_mass_balance`
 - 来源：
@@ -654,12 +720,14 @@ sync_with: pcr.en-US.md
 
 记录适用时的矫直、卷绕、检验和包装设备用电。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：净热值 / MJ
 - 数量规则：精整分表电量由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -669,12 +737,14 @@ sync_with: pcr.en-US.md
 
 仅在有意施用矿物油且矿物油留在销售钢丝表面时纳入。
 
+原始记录基准　每 1,000 kg 涂油钢丝。
+
 - 选定流：防锈矿物油
 - 流属性/单位：质量 / kg
 - 数量规则：实测新油施用量减去收集回流量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 涂油钢丝
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -684,12 +754,14 @@ sync_with: pcr.en-US.md
 
 纳入随参考产品离开设施的实测钢质捆扎带。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：钢打包带 `56fe4f71-b594-4b55-8553-c87f2516737d`
 - 流属性/单位：质量 / kg
 - 数量规则：随产品发运的捆扎带实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -699,12 +771,14 @@ sync_with: pcr.en-US.md
 
 仅在托盘随产品离开设施时纳入，并声明重复使用状态。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：木制托盘、箱式托盘和其他装载板，木制托盘套环 `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - 流属性/单位：质量 / kg
 - 数量规则：托盘数量乘以实测或供应商声明的单位质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -714,12 +788,14 @@ sync_with: pcr.en-US.md
 
 仅在低密度聚乙烯薄膜随产品离开设施时纳入。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：低密度聚乙烯薄膜（PE-LD） `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - 流属性/单位：质量 / kg
 - 数量规则：随产品发运的薄膜实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -737,12 +813,14 @@ sync_with: pcr.en-US.md
 
 这是最终检验和称重后的参考产品；不包括包装质量。
 
+产出计量　1,000 kg 合格产品净质量。
+
 - 选定流：合金钢丝
 - 流属性/单位：质量 / kg
-- 数量规则：1,000 kg 合格产品净质量
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每个参考流
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_final_product`
@@ -754,12 +832,14 @@ sync_with: pcr.en-US.md
 
 将场内捆扎带边角料与随产品发运的捆扎带分开记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：钢质包装捆扎带边角料
 - 流属性/单位：质量 / kg
 - 数量规则：边角料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -769,12 +849,14 @@ sync_with: pcr.en-US.md
 
 将场内薄膜边角料与随产品发运的薄膜分开记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：低密度聚乙烯薄膜边角料
 - 流属性/单位：质量 / kg
 - 数量规则：边角料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -797,16 +879,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_metal_mass_balance` | `surface_preparation`; `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | 合金钢投入、内部转移、产品和金属废物 | 磅单、批次流转单和库存日志 | 批次编号；合金牌号；期初和期末在制品；投入质量；转移质量；产品质量；废料质量；含水基准 | 读取经校准秤数据，并逐生产批次核对各过程边界。 | kg | 每批，按月核对 | 具有代表性的连续 12 个月；按生产期生产时覆盖每个生产期 | 前景设施内全部设备和储存地点 | 汇总合格流和库存变化，再归一化至 1,000 kg 合格产品。 | 校准证书、签字批次记录和有记录的核对结果 |
-| `cp_surface_preparation` | `surface_preparation` | 水、酸、氧化皮和废酸洗液 | 仪表、领料单、槽液日志和废物联单 | 路线；水表；溶液质量；HCl 分数；槽液期初和期末库存；氧化皮质量；废酸液质量；含水量；去向 | 使用工序分表、储罐或称量记录；扣除内部回用和库存变化。 | m3；kg | 每批或每日抄表 | 与参考产品相同的生产期间 | 仅表面预处理线 | 仅在缺少因果分表时按加工质量分配共用日总量，并披露分配。 | 仪表检查、供应商证书、槽液分析和废物联单 |
-| `cp_electricity` | `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | 交流电 | 结算电表和工序分表 | 电表编号；电压；供应商；地理范围；期初和期末 kWh；生产质量；停机时间 | 读取经校准电表差值；除非有因果分配并披露，否则排除非生产负荷。 | kWh 和 MJ | 每班或每批 | 与参考产品相同的生产期间 | 每个纳入工序及其直接相关控制设备 | 将 kWh 换算为 MJ，并按适用过程输出归一化。 | 电表校准、账单核对和负荷分配记录 |
-| `cp_drawing_lubricant` | `wire_drawing` | 硬脂酸钙、新乳化液和废乳化液 | 领料、储罐平衡和废物联单 | 配方；新加入量；退回未用质量；循环期初和期末库存；排放液质量；回收去向 | 对每条路线完成干式润滑剂或湿式乳化液物料平衡。 | kg | 每批，按月核对 | 与参考产品相同的生产期间 | 拉丝机和润滑剂处理回路 | 新投入减去退回量和库存增加量；净化后内部回用的润滑剂作为内部循环报告。 | 供应商配方、储罐测量和回收记录 |
-| `cp_thermal_energy` | `thermal_treatment`; `continuous_galvanising` | 天然气 | 燃气表和供应商证书 | 仪表编号；体积；温度；压力；含湿基准；净热值；炉窑分配；生产质量 | 读取经校准燃气表差值，仅分配给纳入的炉窑或镀层浴加热。 | m3 和 MJ | 每班或每个生产期 | 与参考产品相同的生产期间 | 仅纳入的热工设备 | 将参考条件体积和能量归一化至适用过程输出。 | 仪表校准和供应商燃气质量证书 |
-| `cp_combustion_co2` | `thermal_treatment`; `continuous_galvanising` | 化石二氧化碳 | 烟道试验或燃料碳计算表 | 燃料能量；碳或 CO2 因子；氧化因子；适用时的烟道测量；炉窑分配 | 优先使用有代表性的实测质量；否则根据采集的燃料活动数据和有记录的场址特定或符合 IPCC 的因子计算。 | kg CO2 | 每个报告期及燃料变化后 | 与燃料投入相同的生产期间 | 纳入的天然气燃烧源 | 汇总各源 CO2 并归一化至适用过程输出，不得重复计入供应商上游排放。 | 烟道报告或附因子来源的签字计算 |
-| `cp_galvanising_materials` | `continuous_galvanising` | 酸、锌和助镀剂 | 领料、储罐平衡和镀层试验 | 溶液质量和浓度；锌加入量；镀浴库存；助镀剂配方和加入量；镀层质量 | 完成连续镀层线的化学品和金属平衡。 | kg | 每个生产期，按月核对 | 与镀锌输出相同的生产期间 | 仅钢丝连续镀锌线 | 扣除期末库存增加和内部退回；核对沉积锌和锌渣。 | 供应商证书、镀浴分析和镀层试验记录 |
-| `cp_galvanising_wastes` | `continuous_galvanising` | 废酸洗液、锌渣和酸性废水 | 废物联单、储罐记录和排水表 | 流身份；质量或体积；pH；酸；悬浮物；锌及相关合金金属；去向 | 在内部回用后、跨越设施边界前测量每股流。 | kg；m3 | 每次外运及连续或每日排放读数 | 与镀锌输出相同的生产期间 | 钢丝连续镀锌线及其处理设备 | 按流和去向分别汇总；不得合并危险和非危险流。 | 认可实验室分析、仪表检查和废物转移记录 |
-| `cp_finishing_materials` | `finishing_and_dispatch` | 防锈油 | 领料和施用平衡 | 油品身份；新领用量；回收回流量；期初和期末库存；产品质量 | 对涂油产品完成施用系统物料平衡。 | kg | 每批，按月核对 | 与涂油输出相同的生产期间 | 仅精整线 | 新领用量减去回流和库存增加，再按涂油钢丝质量归一化。 | 供应商安全数据、领料记录和储罐测量 |
-| `cp_packaging` | `finishing_and_dispatch` | 钢质捆扎带、托盘、低密度聚乙烯薄膜和边角料 | 材料清单、计数记录和称量记录 | 材料身份；单位质量；使用数量；发运质量；边角料质量；托盘重复使用状态 | 对代表性包装组件称重，并记录每种发运配置的数量。 | kg；件 | 每种发运配置 | 与参考产品相同的生产期间 | 发运包装区 | 以核实的单位质量计算按件计量质量；分开发运材料和场内边角料。 | 供应商规范、称量记录和包装材料清单 |
+| `cp_metal_mass_balance` | `surface_preparation`; `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | 合金钢投入、内部转移、产品和金属废物 | 磅单、批次流转单和库存日志 | 批次编号；合金牌号；期初和期末在制品；投入质量；转移质量；产品质量；废料质量；含水基准 | 读取经校准秤数据，并逐生产批次核对各过程边界。汇总合格流和库存变化，再归一化至 1,000 kg 合格产品。 | kg | 每批，按月核对 | 具有代表性的连续 12 个月；按生产期生产时覆盖每个生产期 | 前景设施内全部设备和储存地点 | 每 1000 kg 参考流 | 校准证书、签字批次记录和有记录的核对结果 |
+| `cp_surface_preparation` | `surface_preparation` | 水、酸、氧化皮和废酸洗液 | 仪表、领料单、槽液日志和废物联单 | 路线；水表；溶液质量；HCl 分数；槽液期初和期末库存；氧化皮质量；废酸液质量；含水量；去向 | 使用工序分表、储罐或称量记录；扣除内部回用和库存变化。仅在缺少因果分表时按加工质量分配共用日总量，并披露分配。 | m3；kg | 每批或每日抄表 | 与参考产品相同的生产期间 | 仅表面预处理线 | 每 1000 kg 参考流 | 仪表检查、供应商证书、槽液分析和废物联单 |
+| `cp_electricity` | `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | 交流电 | 结算电表和工序分表 | 电表编号；电压；供应商；地理范围；期初和期末 kWh；生产质量；停机时间 | 读取经校准电表差值；除非有因果分配并披露，否则排除非生产负荷。将 kWh 换算为 MJ，并按适用过程输出归一化。 | kWh 和 MJ | 每班或每批 | 与参考产品相同的生产期间 | 每个纳入工序及其直接相关控制设备 | 每 1000 kg 参考流 | 电表校准、账单核对和负荷分配记录 |
+| `cp_drawing_lubricant` | `wire_drawing` | 硬脂酸钙、新乳化液和废乳化液 | 领料、储罐平衡和废物联单 | 配方；新加入量；退回未用质量；循环期初和期末库存；排放液质量；回收去向 | 对每条路线完成干式润滑剂或湿式乳化液物料平衡。新投入减去退回量和库存增加量；净化后内部回用的润滑剂作为内部循环报告。 | kg | 每批，按月核对 | 与参考产品相同的生产期间 | 拉丝机和润滑剂处理回路 | 每 1000 kg 参考流 | 供应商配方、储罐测量和回收记录 |
+| `cp_thermal_energy` | `thermal_treatment`; `continuous_galvanising` | 天然气 | 燃气表和供应商证书 | 仪表编号；体积；温度；压力；含湿基准；净热值；炉窑分配；生产质量 | 读取经校准燃气表差值，仅分配给纳入的炉窑或镀层浴加热。将参考条件体积和能量归一化至适用过程输出。 | m3 和 MJ | 每班或每个生产期 | 与参考产品相同的生产期间 | 仅纳入的热工设备 | 每 1000 kg 参考流 | 仪表校准和供应商燃气质量证书 |
+| `cp_combustion_co2` | `thermal_treatment`; `continuous_galvanising` | 化石二氧化碳 | 烟道试验或燃料碳计算表 | 燃料能量；碳或 CO2 因子；氧化因子；适用时的烟道测量；炉窑分配 | 优先使用有代表性的实测质量；否则根据采集的燃料活动数据和有记录的场址特定或符合 IPCC 的因子计算。汇总各源 CO2 并归一化至适用过程输出，不得重复计入供应商上游排放。 | kg CO2 | 每个报告期及燃料变化后 | 与燃料投入相同的生产期间 | 纳入的天然气燃烧源 | 每 1000 kg 参考流 | 烟道报告或附因子来源的签字计算 |
+| `cp_galvanising_materials` | `continuous_galvanising` | 酸、锌和助镀剂 | 领料、储罐平衡和镀层试验 | 溶液质量和浓度；锌加入量；镀浴库存；助镀剂配方和加入量；镀层质量 | 完成连续镀层线的化学品和金属平衡。扣除期末库存增加和内部退回；核对沉积锌和锌渣。 | kg | 每个生产期，按月核对 | 与镀锌输出相同的生产期间 | 仅钢丝连续镀锌线 | 每 1000 kg 参考流 | 供应商证书、镀浴分析和镀层试验记录 |
+| `cp_galvanising_wastes` | `continuous_galvanising` | 废酸洗液、锌渣和酸性废水 | 废物联单、储罐记录和排水表 | 流身份；质量或体积；pH；酸；悬浮物；锌及相关合金金属；去向 | 在内部回用后、跨越设施边界前测量每股流。按流和去向分别汇总；不得合并危险和非危险流。 | kg；m3 | 每次外运及连续或每日排放读数 | 与镀锌输出相同的生产期间 | 钢丝连续镀锌线及其处理设备 | 每 1000 kg 参考流 | 认可实验室分析、仪表检查和废物转移记录 |
+| `cp_finishing_materials` | `finishing_and_dispatch` | 防锈油 | 领料和施用平衡 | 油品身份；新领用量；回收回流量；期初和期末库存；产品质量 | 对涂油产品完成施用系统物料平衡。新领用量减去回流和库存增加，再按涂油钢丝质量归一化。 | kg | 每批，按月核对 | 与涂油输出相同的生产期间 | 仅精整线 | 每 1000 kg 参考流 | 供应商安全数据、领料记录和储罐测量 |
+| `cp_packaging` | `finishing_and_dispatch` | 钢质捆扎带、托盘、低密度聚乙烯薄膜和边角料 | 材料清单、计数记录和称量记录 | 材料身份；单位质量；使用数量；发运质量；边角料质量；托盘重复使用状态 | 对代表性包装组件称重，并记录每种发运配置的数量。以核实的单位质量计算按件计量质量；分开发运材料和场内边角料。 | kg；件 | 每种发运配置 | 与参考产品相同的生产期间 | 发运包装区 | 每 1000 kg 参考流 | 供应商规范、称量记录和包装材料清单 |
 | `cp_final_product` | `finishing_and_dispatch` | 合格参考产品 | 最终磅单和检验记录 | 批次编号；合金牌号；直径；公差；力学状态；表面状态；镀层质量；钢丝净质量；包装皮重；处置 | 合格钢丝检验后称重，并扣除经核实的包装皮重。 | kg | 每批 | 与全部前景投入相同的生产期间 | 设施发运门 | 仅汇总合格钢丝净质量，并将清单归一化至 1,000 kg。 | 经校准秤记录、检验证书和皮重记录 |
 
 ### 计算规则
@@ -819,6 +901,7 @@ sync_with: pcr.en-US.md
 | `calc_zinc_deposition` | 连续镀锌 | 沉积锌 = 镀层钢丝质量 - 进入的未镀层钢丝质量，并校正其他实测材料变化；使用表面积和镀层试验记录交叉检查 | 进入钢丝质量；镀层钢丝质量；镀层试验；钢丝几何尺寸 | 沉积锌质量 | `eu-jrc-fmp-bref-2022` |
 | `calc_fossil_co2` | 天然气燃烧 | 化石 CO2 = 燃料能量 × 有记录的 CO2 排放因子；可获得时使用场址特定碳含量和氧化数据，并保留因子基准 | 归一化燃料能量；CO2 因子；氧化基准 | kg 化石 CO2 | `ipcc-2006-stationary-combustion` |
 | `calc_packaging_mass` | 按件计量包装 | 包装质量 = 核实的单位质量 × 发运数量；仅当领料和边角料测量边界一致时，才从领料中扣除单独称量的边角料 | 组件数量；核实的单位质量；边角料质量 | kg 发运包装和 kg 边角料 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

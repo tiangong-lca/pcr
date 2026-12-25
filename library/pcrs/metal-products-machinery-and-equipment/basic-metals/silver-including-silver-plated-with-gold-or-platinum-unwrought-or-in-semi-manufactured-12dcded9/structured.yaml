@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net saleable product at the factory gate"
   how_well: "Meets the declared physical form, silver purity or grade, dimensions or particle-size specification, and gold/platinum plating specification where applicable"
   how_long_or_cycle: "One production lot; no use-stage duration is assigned"
-  reference_flow_link: "silver_product_reference"
+  reference_flow_link: "dr_refined_silver"
 system_boundary:
   rules:
     - rule_id: sb_facility_gate
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each purchased silver feed, metal, chemical, fuel, electricity, water, gold, and platinum input to a geographically and technologically representative upstream dataset."
   disclosure: "Declare feed identity and assay, recycled-feed share, included route processes, product form and purity, coating state, facility geography, technologies, allocation method, internal recycling loops, waste destinations, and any excluded on-site activity."
 reference_flow_definition:
-  reference_amount: "1 kg net saleable product"
+  reference_amount: "1"
   product_flow_ref:
     name: "silver"
     uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
@@ -153,14 +153,14 @@ process_inventory:
           name: "Silver-bearing doré alloy"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only assayed doré that crosses the refinery gate; include when the doré route applies."
+          description: "Record only assayed doré that crosses the refinery gate; include when the doré route applies. Source basis — per kg refined silver output."
           amount:
             expression: "measured received mass by lot"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -172,14 +172,14 @@ process_inventory:
           name: "Silver scrap for recycling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record assayed silver scrap accepted as refinery feed; include only for the secondary route."
+          description: "Record assayed silver scrap accepted as refinery feed; include only for the secondary route. Source basis — per kg refined silver output."
           amount:
             expression: "measured received mass by lot, with silver assay recorded separately"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -191,14 +191,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record alternating current metered to refining, electrolysis, pumps, extraction, and abatement."
+          description: "Record alternating current metered to refining, electrolysis, pumps, extraction, and abatement. Source basis — per kg refined silver output."
           amount:
             expression: "submetered consumption, or allocated facility meter consumption when documented"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -212,14 +212,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Include only gaseous natural gas combusted in refining furnaces or dryers."
+          description: "Include only gaseous natural gas combusted in refining furnaces or dryers. Source basis — per kg refined silver output."
           amount:
             expression: "metered volume at documented reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -233,14 +233,14 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume / m3"
-          description: "Include industrial oxygen supplied to oxidation, cupellation, or oxy-fuel equipment."
+          description: "Include industrial oxygen supplied to oxidation, cupellation, or oxy-fuel equipment. Source basis — per kg refined silver output."
           amount:
             expression: "metered or supplier-recorded volume at documented reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -254,14 +254,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record make-up water supplied to electrolysis, washing, leaching, and wet abatement without netting wastewater."
+          description: "Record make-up water supplied to electrolysis, washing, leaching, and wet abatement without netting wastewater. Source basis — per kg refined silver output."
           amount:
             expression: "measured make-up water mass or volume converted with documented density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -273,14 +273,14 @@ process_inventory:
           name: "Nitric acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include as-supplied nitric acid only when the declared leaching or dissolution route uses it; record concentration."
+          description: "Include as-supplied nitric acid only when the declared leaching or dissolution route uses it; record concentration. Source basis — per kg refined silver output."
           amount:
             expression: "measured as-supplied mass and active-acid concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -294,14 +294,14 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Include sodium hydroxide used for treatment, neutralization, or alkaline scrubbing; record solution concentration."
+          description: "Include sodium hydroxide used for treatment, neutralization, or alkaline scrubbing; record solution concentration. Source basis — per kg refined silver output."
           amount:
             expression: "measured as-supplied mass and concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -321,14 +321,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record net refined silver leaving this process for sale or downstream foreground conversion."
+          description: "Record net refined silver leaving this process for sale or downstream foreground conversion. Source basis — per kg refined silver output. Measurement basis — measured dry saleable or transferred mass after deducting internal returns. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "measured dry saleable or transferred mass after deducting internal returns"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -343,14 +343,14 @@ process_inventory:
           flow_ref:
             uuid: "d7184b4f-1fa2-4f86-b004-3b1e9752f060"
           property_unit: "Mass / kg"
-          description: "Record slag leaving refining after internal precious-metal recovery; disclose assay and destination."
+          description: "Record slag leaving refining after internal precious-metal recovery; disclose assay and destination. Source basis — per kg refined silver output."
           amount:
             expression: "measured outbound mass after internal recycle"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -364,14 +364,14 @@ process_inventory:
           flow_ref:
             uuid: "d2d44ce1-c0f4-461d-9413-f4b33e0d200f"
           property_unit: "Mass / kg"
-          description: "Record wastewater transferred to on-site or external treatment; disclose dissolved metals and destination."
+          description: "Record wastewater transferred to on-site or external treatment; disclose dissolved metals and destination. Source basis — per kg refined silver output."
           amount:
             expression: "measured discharged mass or volume converted with documented density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_records
@@ -386,14 +386,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Report direct fossil carbon dioxide from on-site fuel or carbon-bearing reductant use; exclude upstream electricity emissions."
+          description: "Report direct fossil carbon dioxide from on-site fuel or carbon-bearing reductant use; exclude upstream electricity emissions. Calculation — calculate from measured fossil carbon oxidation using calc_fossil_co2. Source basis — per kg refined silver output."
           amount:
-            expression: "calculate from measured fossil carbon oxidation using calc_fossil_co2"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refining_records
@@ -406,14 +406,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record post-abatement particulate matter emitted directly to air with particle size unspecified."
+          description: "Record post-abatement particulate matter emitted directly to air with particle size unspecified. Source basis — per kg refined silver output."
           amount:
             expression: "measured stack mass or calculated from monitored concentration and dry gas volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refining_records
@@ -427,14 +427,14 @@ process_inventory:
           flow_ref:
             uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
           property_unit: "Mass / kg"
-          description: "Record post-abatement nitrogen oxides emitted directly to air on the facility reporting basis."
+          description: "Record post-abatement nitrogen oxides emitted directly to air on the facility reporting basis. Source basis — per kg refined silver output."
           amount:
             expression: "measured stack mass or calculated from monitored concentration and dry gas volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg refined silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refining_records
@@ -452,14 +452,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record silver transferred or purchased for melting, preserving upstream dataset linkage."
+          description: "Record silver transferred or purchased for melting, preserving upstream dataset linkage. Source basis — per kg cast silver output."
           amount:
             expression: "measured charged mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_casting_records
@@ -488,14 +488,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record silver billet, bar, grain, or other declared feed entering rolling, extrusion, or drawing."
+          description: "Record silver billet, bar, grain, or other declared feed entering rolling, extrusion, or drawing. Source basis — per kg saleable semi-manufactured silver."
           amount:
             expression: "measured charged mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable semi-manufactured silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_records
@@ -507,14 +507,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record alternating current used by forming, annealing, finishing, extraction, and ancillary equipment."
+          description: "Record alternating current used by forming, annealing, finishing, extraction, and ancillary equipment. Source basis — per kg saleable semi-manufactured silver."
           amount:
             expression: "submetered or documented allocated meter consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg saleable semi-manufactured silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_records
@@ -526,14 +526,14 @@ process_inventory:
           name: "Lubricating oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include purchased lubricating oil that is consumed or leaves with waste; record grade and recirculation."
+          description: "Include purchased lubricating oil that is consumed or leaves with waste; record grade and recirculation. Source basis — per kg saleable semi-manufactured silver."
           amount:
             expression: "inventory balance of make-up oil"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable semi-manufactured silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_forming_records
@@ -552,14 +552,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record one declared saleable sheet, strip, foil, rod, wire, or other semi-manufactured form."
+          description: "Record one declared saleable sheet, strip, foil, rod, wire, or other semi-manufactured form. Source basis — per kg saleable semi-manufactured silver."
           amount:
             expression: "measured net conforming product mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable semi-manufactured silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_records
@@ -572,14 +572,14 @@ process_inventory:
           name: "Silver-bearing process scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record solid offcuts, trimmings, or rejected formed silver leaving the process; internal returns remain in the mass balance without double counting."
+          description: "Record solid offcuts, trimmings, or rejected formed silver leaving the process; internal returns remain in the mass balance without double counting. Source basis — per kg saleable semi-manufactured silver."
           amount:
             expression: "measured outbound mass after internal return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable semi-manufactured silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_records
@@ -598,14 +598,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record silver metal entering the declared powder technology."
+          description: "Record silver metal entering the declared powder technology. Source basis — per kg saleable silver powder."
           amount:
             expression: "measured charged mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_powder_records
@@ -617,14 +617,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record alternating current used by atomization or wet processing, drying, classification, ventilation, and abatement."
+          description: "Record alternating current used by atomization or wet processing, drying, classification, ventilation, and abatement. Source basis — per kg saleable silver powder."
           amount:
             expression: "submetered or documented allocated meter consumption"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_powder_records
@@ -636,14 +636,14 @@ process_inventory:
           name: "Gaseous nitrogen"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Include gaseous nitrogen only when the declared atomization or inerting technology consumes it."
+          description: "Include gaseous nitrogen only when the declared atomization or inerting technology consumes it. Source basis — per kg saleable silver powder."
           amount:
             expression: "metered or supplier-recorded volume at documented reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_powder_records
@@ -656,14 +656,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Include make-up water only when the declared wet-chemical powder route uses it."
+          description: "Include make-up water only when the declared wet-chemical powder route uses it. Source basis — per kg saleable silver powder."
           amount:
             expression: "measured make-up water mass or volume converted with documented density"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_powder_records
@@ -675,14 +675,14 @@ process_inventory:
           name: "Nitric acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include as-supplied nitric acid only when the declared dissolution or precipitation route uses it; record concentration."
+          description: "Include as-supplied nitric acid only when the declared dissolution or precipitation route uses it; record concentration. Source basis — per kg saleable silver powder."
           amount:
             expression: "measured as-supplied mass and active-acid concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_powder_records
@@ -702,14 +702,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record net saleable silver powder and declare particle-size distribution, moisture, purity, and surface treatment."
+          description: "Record net saleable silver powder and declare particle-size distribution, moisture, purity, and surface treatment. Source basis — per kg saleable silver powder."
           amount:
             expression: "measured net conforming powder mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_powder_records
@@ -724,14 +724,14 @@ process_inventory:
           flow_ref:
             uuid: "d2d44ce1-c0f4-461d-9413-f4b33e0d200f"
           property_unit: "Mass / kg"
-          description: "Include wastewater only for a wet route; disclose dissolved silver, treatment, and destination."
+          description: "Include wastewater only for a wet route; disclose dissolved silver, treatment, and destination. Source basis — per kg saleable silver powder."
           amount:
             expression: "measured discharged mass or volume converted with documented density"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_powder_records
@@ -746,14 +746,14 @@ process_inventory:
           flow_ref:
             uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
           property_unit: "Mass / kg"
-          description: "Include post-abatement nitrogen oxides only when nitric-acid processing generates a direct air emission."
+          description: "Include post-abatement nitrogen oxides only when nitric-acid processing generates a direct air emission. Source basis — per kg saleable silver powder."
           amount:
             expression: "measured stack mass or calculated from monitored concentration and dry gas volume"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable silver powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_powder_records
@@ -771,14 +771,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record the cleaned silver substrate entering the plating line."
+          description: "Record the cleaned silver substrate entering the plating line. Source basis — per kg saleable plated silver."
           amount:
             expression: "measured substrate mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_plating_records
@@ -792,14 +792,14 @@ process_inventory:
           flow_ref:
             uuid: "4ceb691b-15cf-4775-b55e-06a0370973a7"
           property_unit: "Mass / kg"
-          description: "Include only for gold plating; quantify the net gold entering the product plus measured gold losses from all supplied gold-bearing materials."
+          description: "Include only for gold plating; quantify the net gold entering the product plus measured gold losses from all supplied gold-bearing materials. Source basis — per kg saleable gold-plated silver."
           amount:
             expression: "calculated gold mass balance from bath replenishment, inventory change, recovered gold, waste, and coating assay"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable gold-plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_plating_records
@@ -811,14 +811,14 @@ process_inventory:
           name: "Platinum"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only for platinum plating; quantify the net platinum entering the product plus measured platinum losses from all supplied platinum-bearing materials."
+          description: "Include only for platinum plating; quantify the net platinum entering the product plus measured platinum losses from all supplied platinum-bearing materials. Source basis — per kg saleable platinum-plated silver."
           amount:
             expression: "calculated platinum mass balance from bath replenishment, inventory change, recovered platinum, waste, and coating assay"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable platinum-plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_plating_records
@@ -830,14 +830,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record alternating current used by electrochemical treatment, pumps, heating, drying, ventilation, and abatement."
+          description: "Record alternating current used by electrochemical treatment, pumps, heating, drying, ventilation, and abatement. Source basis — per kg saleable plated silver."
           amount:
             expression: "submetered or documented allocated meter consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg saleable plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_plating_records
@@ -851,14 +851,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record make-up water supplied to pretreatment, baths, rinsing, and abatement without netting wastewater."
+          description: "Record make-up water supplied to pretreatment, baths, rinsing, and abatement without netting wastewater. Source basis — per kg saleable plated silver."
           amount:
             expression: "measured make-up water mass or volume converted with documented density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg saleable plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_plating_records
@@ -872,14 +872,14 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Include sodium hydroxide used in cleaning, pH control, or wastewater and exhaust treatment; record concentration."
+          description: "Include sodium hydroxide used in cleaning, pH control, or wastewater and exhaust treatment; record concentration. Source basis — per kg saleable plated silver."
           amount:
             expression: "measured as-supplied mass and concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg saleable plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_plating_records
@@ -899,14 +899,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record net saleable gold-plated or platinum-plated silver and declare exactly one coating metal and specification."
+          description: "Record net saleable gold-plated or platinum-plated silver and declare exactly one coating metal and specification. Source basis — per kg saleable plated silver."
           amount:
             expression: "measured total product mass with substrate and coating masses reported separately"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_plating_records
@@ -922,14 +922,14 @@ process_inventory:
           flow_ref:
             uuid: "d2d44ce1-c0f4-461d-9413-f4b33e0d200f"
           property_unit: "Mass / kg"
-          description: "Record wastewater transferred to treatment; disclose gold, platinum, silver, cyanide where relevant, and destination."
+          description: "Record wastewater transferred to treatment; disclose gold, platinum, silver, cyanide where relevant, and destination. Source basis — per kg saleable plated silver."
           amount:
             expression: "measured discharged mass or volume converted with documented density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg saleable plated silver"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_plating_records
@@ -947,14 +947,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record alternating current used by melting, holding, casting, extraction, and abatement equipment."
+          description: "Record alternating current used by melting, holding, casting, extraction, and abatement equipment. Source basis — per kg cast silver output."
           amount:
             expression: "submetered or documented allocated meter consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_casting_records
@@ -968,14 +968,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Include only gaseous natural gas combusted in melting or holding furnaces."
+          description: "Include only gaseous natural gas combusted in melting or holding furnaces. Source basis — per kg cast silver output."
           amount:
             expression: "metered volume at documented reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_casting_records
@@ -989,14 +989,14 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume / m3"
-          description: "Include industrial oxygen only for an oxy-fuel or oxidation step in the declared casting route."
+          description: "Include industrial oxygen only for an oxy-fuel or oxidation step in the declared casting route. Source basis — per kg cast silver output."
           amount:
             expression: "metered or supplier-recorded volume at documented reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_casting_records
@@ -1016,14 +1016,14 @@ process_inventory:
           flow_ref:
             uuid: "7db0c01b-7605-4e92-90a1-c4bc6dd8e157"
           property_unit: "Mass / kg"
-          description: "Record net silver grain, ingot, bar, or billet; declare exactly one output form in the dataset."
+          description: "Record net silver grain, ingot, bar, or billet; declare exactly one output form in the dataset. Source basis — per kg cast silver output."
           amount:
             expression: "measured net cast product mass after internal returns"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_casting_records
@@ -1038,14 +1038,14 @@ process_inventory:
           flow_ref:
             uuid: "d7184b4f-1fa2-4f86-b004-3b1e9752f060"
           property_unit: "Mass / kg"
-          description: "Record slag or dross leaving casting after internal silver recovery; disclose assay and destination."
+          description: "Record slag or dross leaving casting after internal silver recovery; disclose assay and destination. Source basis — per kg cast silver output."
           amount:
             expression: "measured outbound mass after internal recycle"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_casting_records
@@ -1060,14 +1060,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Report direct fossil carbon dioxide from on-site casting fuel; exclude upstream electricity emissions."
+          description: "Report direct fossil carbon dioxide from on-site casting fuel; exclude upstream electricity emissions. Calculation — calculate from measured fossil carbon oxidation using calc_fossil_co2. Source basis — per kg cast silver output."
           amount:
-            expression: "calculate from measured fossil carbon oxidation using calc_fossil_co2"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_casting_records
@@ -1080,14 +1080,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record post-abatement particulate matter emitted directly to air with particle size unspecified."
+          description: "Record post-abatement particulate matter emitted directly to air with particle size unspecified. Source basis — per kg cast silver output."
           amount:
             expression: "measured stack mass or calculated from monitored concentration and dry gas volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg cast silver output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_casting_records
@@ -1120,60 +1120,60 @@ dataset_production:
       flow_role: "all refining exchanges"
       record_type: "meter, weighbridge, assay, batch, invoice, and stack records"
       raw_fields: "lot id; feed mass and assay; utilities; reagents; product; residues; wastewater; stack data"
-      collection_method: "reconcile batches to calibrated meters and assays"
+      collection_method: "reconcile batches to calibrated meters and assays. sum valid records, subtract internal returns, divide by net output"
       unit: "native units per kg refined silver"
       frequency: "each lot or shift, monthly aggregation"
       temporal_coverage: "12 representative months or full shorter campaign"
       site_scope: "refinery and its abatement"
-      aggregation_rule: "sum valid records, subtract internal returns, divide by net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, assay, coverage, missing-data log, mass balance"
     - protocol_id: cp_casting_records
       process_id: "melting_casting"
       flow_role: "all casting exchanges"
       record_type: "batch, meter, scale, fuel, and stack records"
       raw_fields: "heat id; charge; utilities; product; slag; carbon; stack data"
-      collection_method: "reconcile heat sheets to meters and scales"
+      collection_method: "reconcile heat sheets to meters and scales. sum valid heats divided by net cast output"
       unit: "native units per kg cast silver"
       frequency: "each heat, monthly aggregation"
       temporal_coverage: "12 representative months or full shorter campaign"
       site_scope: "melting, casting, extraction, and abatement"
-      aggregation_rule: "sum valid heats divided by net cast output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, heat reconciliation, assay, monitoring QA"
     - protocol_id: cp_forming_records
       process_id: "semi_manufacturing"
       flow_role: "forming exchanges"
       record_type: "order, meter, scale, and inventory records"
       raw_fields: "order; form; input; output; scrap; electricity; lubricant stocks"
-      collection_method: "reconcile orders and inventories"
+      collection_method: "reconcile orders and inventories. production-weighted sum divided by net output"
       unit: "kg and kWh per kg product"
       frequency: "each order, monthly aggregation"
       temporal_coverage: "12 representative months or full shorter campaign"
       site_scope: "declared forming and ancillary equipment"
-      aggregation_rule: "production-weighted sum divided by net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, stock reconciliation, reject log"
     - protocol_id: cp_powder_records
       process_id: "powder_manufacturing"
       flow_role: "powder exchanges"
       record_type: "batch, meter, scale, laboratory, and stack records"
       raw_fields: "technology; feed; utilities; reagents; powder; particle size; moisture; wastewater; stack data"
-      collection_method: "reconcile batches, meters, scales, laboratory and abatement records"
+      collection_method: "reconcile batches, meters, scales, laboratory and abatement records. keep atomization and wet routes separate unless disclosed production weighting is used"
       unit: "native units per kg powder"
       frequency: "each batch, monthly aggregation"
       temporal_coverage: "12 representative months or full shorter campaign"
       site_scope: "declared powder technology and abatement"
-      aggregation_rule: "keep atomization and wet routes separate unless disclosed production weighting is used"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, assay, particle-size and moisture methods, mass balance"
     - protocol_id: cp_plating_records
       process_id: "precious_metal_plating"
       flow_role: "plating exchanges"
       record_type: "order, bath, meter, scale, assay, and wastewater records"
       raw_fields: "order; coating metal; substrate; bath additions and inventory; recovery; coating assay; utilities; product; wastewater"
-      collection_method: "reconcile order and bath metal balances to coating assay"
+      collection_method: "reconcile order and bath metal balances to coating assay. calculate deposited and lost coating metal separately, divide by net output"
       unit: "native units per kg plated silver"
       frequency: "each order and bath addition, monthly aggregation"
       temporal_coverage: "12 representative months or full shorter campaign"
       site_scope: "pretreatment through treatment"
-      aggregation_rule: "calculate deposited and lost coating metal separately, divide by net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, bath reconciliation, coating assay, wastewater analysis"
   calculation_rules:
     - id: calc_normalize_output
@@ -1224,6 +1224,25 @@ dataset_production:
       output: "kg gold or platinum by destination"
       source_ids:
         - eu-jrc-stm-bref-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use dr_refined_silver for refined silver sold directly. Match the final form to mc_cast_silver for cast metal, sm_silver_product for semi-manufactures, pw_silver_powder for powder or pl_plated_silver for plated silver. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and inputs"
@@ -1302,19 +1321,19 @@ data_sources:
     used_for: "Plating pretreatment, processing, rinsing, drying, energy, water, materials, wastewater, and waste"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d2f52aa537ee1bd4a62be48b97c109cc646756cddd8217fba8881c8de3968e82"
+  source_sha256: "sha256:d7cc63a913d4b52aa6928d8768f873be46929d0d9cd6d27907c8422ef79175bd"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5474"
+    - unit_id: "normative_5903"
       family: "system_boundary"
       span:
         start:
-          offset: 5474
-          line: 63
+          offset: 5903
+          line: 69
           column: 1
         end:
-          offset: 7838
-          line: 83
+          offset: 8267
+          line: 89
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Incoming silver-bearing doré, silver scrap for refining, or purchased silver metal at a stated purity, form, ownership, and delivery condition |\n| starting_condition_role | Foreground gate at receipt into the reporting facility |\n| product_classification_scope | Silver metal products in the semantic boundary above; classification code is context, not canonical identity |\n| recursive_input_rule | A silver input already within this PCR category is recorded once as a product input with its upstream dataset; do not recursively recreate its upstream silver-production chain inside the receiving process. |\n| upstream_dataset_requirement | Link each purchased silver feed, metal, chemical, fuel, electricity, water, gold, and platinum input to a geographically and technologically representative upstream dataset. |\n| disclosure | Declare feed identity and assay, recycled-feed share, included route processes, product form and purity, coating state, facility geography, technologies, allocation method, internal recycling loops, waste destinations, and any excluded on-site activity. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_facility_gate` | foreground_system_boundary | Include receipt and preparation of declared feed, every applicable refining, casting, forming, powder, and plating operation, on-site abatement, internal recovery, direct emissions, wastes, and release of net saleable product. | eu-jrc-nfm-bref-2017; eu-jrc-stm-bref-2006 |\n| `sb_upstream_links` | purchased_inputs | Exclude upstream production from foreground quantities but require linked upstream datasets for every purchased input and energy carrier. |  |\n| `sb_silver_loops` | silver_bearing_returns | Track silver-bearing dust, slag, sludge, electrolyte residue, dross, and process scrap separately; report internal returns without double counting and model exported streams at the actual recovery or treatment boundary. | eu-jrc-nfm-bref-2017 |\n| `sb_route_integrity` | conditional_routes | Include only route cards whose stated condition applies, but do not combine different product forms or technologies into one average unless production-weighted records and the averaging rationale are disclosed. | un-cpc-3-0-structure-2025 |\n\n"
       headings:
@@ -1333,12 +1352,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5474
-              line: 63
+              offset: 5903
+              line: 69
               column: 1
             end:
-              offset: 5495
-              line: 63
+              offset: 5924
+              line: 69
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1353,16 +1372,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39475"
+    - unit_id: "normative_42130"
       family: "allocation"
       span:
         start:
-          offset: 39475
-          line: 837
+          offset: 42130
+          line: 933
           column: 1
         end:
-          offset: 40720
-          line: 846
+          offset: 43375
+          line: 942
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_subdivide` | foreground_processes | Avoid allocation by separately metering refining, casting, forming, powder, plating, abatement, and internal recovery operations whenever their inputs and outputs can be measured. |  |\n| `alloc_internal_returns` | internal_silver_loops | Treat internal silver-bearing returns as transfers within the foreground system: record their mass and recovery losses, but do not create a second burden-bearing product output. | eu-jrc-nfm-bref-2017 |\n| `alloc_multi_metal` | inseparable_precious_metal_outputs | When subdivision or a documented physical causal relation is unavailable, allocate shared burdens among saleable silver, gold, and platinum-group outputs using production-period net revenue; disclose prices, period, currency, downstream deductions, and a mass-allocation sensitivity result. | eu-jrc-nfm-bref-2017 |\n| `alloc_waste_recovery` | exported_residues | Classify an exported stream as a co-product only when it meets the receiving market's product specification and has positive net revenue; otherwise model it as waste to the documented treatment or recovery boundary. |  |\n\n"
       headings:
@@ -1381,12 +1400,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39475
-              line: 837
+              offset: 42130
+              line: 933
               column: 1
             end:
-              offset: 39515
-              line: 837
+              offset: 42170
+              line: 933
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1401,16 +1420,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46789"
+    - unit_id: "normative_50660"
       family: "validation"
       span:
         start:
-          offset: 46789
-          line: 878
+          offset: 50660
+          line: 976
           column: 1
         end:
-          offset: 48199
-          line: 889
+          offset: 52070
+          line: 987
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_flow` | reference_product | Confirm exactly 1 kg net saleable product and declared form, purity, plating state, dimensions or particle size, route, geography, and period. | un-cpc-3-0-structure-2025 |\n| `val_route_processes` | process_map | Confirm every applicable facility process has detailed inventory and each conditional row appears only when its route condition applies. | eu-jrc-nfm-bref-2017; eu-jrc-stm-bref-2006 |\n| `val_atomic_inventory` | process_inventory | Confirm each row is one atomic exchange, every UUID matches flow type/property/unit, and each UUID-empty row remains unresolved rather than proxied. |  |\n| `val_metal_balance` | silver_gold_platinum_balances | Recompute silver and applicable coating-metal balances, report closure and uncertainty, and investigate unexplained differences. | eu-jrc-nfm-bref-2017; eu-jrc-stm-bref-2006 |\n| `val_no_double_counting` | internal_recovery_and_upstream | Confirm internal returns carry no duplicate product burden and upstream electricity emissions are not direct foreground emissions. |  |\n| `val_ranges` | quantitative_ranges | Reject externally inferred ranges unless two independent original sources have compatible boundary, unit, product state, geography, and technology; unresolved needs remain collection requirements. |  |\n\n"
       headings:
@@ -1429,12 +1448,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46789
-              line: 878
+              offset: 50660
+              line: 976
               column: 1
             end:
-              offset: 46811
-              line: 878
+              offset: 50682
+              line: 976
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1453,233 +1472,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_facility_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5474"
+      unit_id: "normative_5903"
       source_span:
         start:
-          offset: 6746
-          line: 78
+          offset: 7175
+          line: 84
           column: 1
         end:
-          offset: 7071
-          line: 78
+          offset: 7500
+          line: 84
           column: 326
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5474"
+      unit_id: "normative_5903"
       source_span:
         start:
-          offset: 7072
-          line: 79
+          offset: 7501
+          line: 85
           column: 1
         end:
-          offset: 7257
-          line: 79
+          offset: 7686
+          line: 85
           column: 186
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_silver_loops"
       identity_kind: "explicit"
-      unit_id: "normative_5474"
+      unit_id: "normative_5903"
       source_span:
         start:
-          offset: 7258
-          line: 80
+          offset: 7687
+          line: 86
           column: 1
         end:
-          offset: 7549
-          line: 80
+          offset: 7978
+          line: 86
           column: 292
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_route_integrity"
       identity_kind: "explicit"
-      unit_id: "normative_5474"
+      unit_id: "normative_5903"
       source_span:
         start:
-          offset: 7550
-          line: 81
+          offset: 7979
+          line: 87
           column: 1
         end:
-          offset: 7836
-          line: 81
+          offset: 8265
+          line: 87
           column: 287
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_39475"
+      unit_id: "normative_42130"
       source_span:
         start:
-          offset: 39588
-          line: 841
+          offset: 42243
+          line: 937
           column: 1
         end:
-          offset: 39817
-          line: 841
+          offset: 42472
+          line: 937
           column: 230
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_internal_returns"
       identity_kind: "explicit"
-      unit_id: "normative_39475"
+      unit_id: "normative_42130"
       source_span:
         start:
-          offset: 39818
-          line: 842
+          offset: 42473
+          line: 938
           column: 1
         end:
-          offset: 40073
-          line: 842
+          offset: 42728
+          line: 938
           column: 256
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_multi_metal"
       identity_kind: "explicit"
-      unit_id: "normative_39475"
+      unit_id: "normative_42130"
       source_span:
         start:
-          offset: 40074
-          line: 843
+          offset: 42729
+          line: 939
           column: 1
         end:
-          offset: 40450
-          line: 843
+          offset: 43105
+          line: 939
           column: 377
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_waste_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_39475"
+      unit_id: "normative_42130"
       source_span:
         start:
-          offset: 40451
-          line: 844
+          offset: 43106
+          line: 940
           column: 1
         end:
-          offset: 40718
-          line: 844
+          offset: 43373
+          line: 940
           column: 268
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_46789"
+      unit_id: "normative_50660"
       source_span:
         start:
-          offset: 46884
-          line: 882
+          offset: 50755
+          line: 980
           column: 1
         end:
-          offset: 47101
-          line: 882
+          offset: 50972
+          line: 980
           column: 218
     - pointer: "/validation_rules/1"
       rule_id: "val_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_46789"
+      unit_id: "normative_50660"
       source_span:
         start:
-          offset: 47102
-          line: 883
+          offset: 50973
+          line: 981
           column: 1
         end:
-          offset: 47325
-          line: 883
+          offset: 51196
+          line: 981
           column: 224
     - pointer: "/validation_rules/2"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_46789"
+      unit_id: "normative_50660"
       source_span:
         start:
-          offset: 47326
-          line: 884
+          offset: 51197
+          line: 982
           column: 1
         end:
-          offset: 47526
-          line: 884
+          offset: 51397
+          line: 982
           column: 201
     - pointer: "/validation_rules/3"
       rule_id: "val_metal_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46789"
+      unit_id: "normative_50660"
       source_span:
         start:
-          offset: 47527
-          line: 885
+          offset: 51398
+          line: 983
           column: 1
         end:
-          offset: 47758
-          line: 885
+          offset: 51629
+          line: 983
           column: 232
     - pointer: "/validation_rules/4"
       rule_id: "val_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_46789"
+      unit_id: "normative_50660"
       source_span:
         start:
-          offset: 47759
-          line: 886
+          offset: 51630
+          line: 984
           column: 1
         end:
-          offset: 47956
-          line: 886
+          offset: 51827
+          line: 984
           column: 198
     - pointer: "/validation_rules/5"
       rule_id: "val_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_46789"
+      unit_id: "normative_50660"
       source_span:
         start:
-          offset: 47957
-          line: 887
+          offset: 51828
+          line: 985
           column: 1
         end:
-          offset: 48197
-          line: 887
+          offset: 52068
+          line: 985
           column: 241
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5474"
+      unit_id: "normative_5903"
       source_span:
         start:
-          offset: 5474
-          line: 63
+          offset: 5903
+          line: 69
           column: 1
         end:
-          offset: 5495
-          line: 63
+          offset: 5924
+          line: 69
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5474"
+      unit_id: "normative_5903"
       source_span:
         start:
-          offset: 5523
-          line: 67
+          offset: 5952
+          line: 73
           column: 1
         end:
-          offset: 6673
-          line: 74
+          offset: 7102
+          line: 80
           column: 271
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39475"
+      unit_id: "normative_42130"
       source_span:
         start:
-          offset: 39475
-          line: 837
+          offset: 42130
+          line: 933
           column: 1
         end:
-          offset: 39515
-          line: 837
+          offset: 42170
+          line: 933
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46789"
+      unit_id: "normative_50660"
       source_span:
         start:
-          offset: 46789
-          line: 878
+          offset: 50660
+          line: 976
           column: 1
         end:
-          offset: 46811
-          line: 878
+          offset: 50682
+          line: 976
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1688,5 +1707,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d2f52aa537ee1bd4a62be48b97c109cc646756cddd8217fba8881c8de3968e82"
-  generated_content_sha256: "sha256:5c1e38c8baca1963356e6223be121ca3b7be1098f878da4f16e9f476eac22411"
+    sha256: "sha256:d7cc63a913d4b52aa6928d8768f873be46929d0d9cd6d27907c8422ef79175bd"
+  generated_content_sha256: "sha256:9789b7c168f52c39df95859b3d4b93751f556314081ea231628e5b899de485cb"

@@ -37,7 +37,7 @@ The foreground boundary starts with prepared staple fibre at the spinning mill. 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net conforming yarn |
+| Reference amount | 1000 |
 | Reference product flow | Yarn (other than sewing thread) of artificial staple fibres, put up for retail sale `9cb2deeb-5eb3-4128-a175-ccbf63b8a2cc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground boundary starts with prepared staple fibre at the spinning mill. 
 | Required qualifiers | artificial staple-fibre family; mass fraction of every fibre component; yarn count system and value; twist direction and level; spinning system; colour state at fibre receipt and at output; moisture or conditioning state; quality grade; retail package form; net yarn mass; packaging component masses; production geography; reference period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. A missing qualifier makes the reference-flow definition incomplete.
+
+Quantity basis — 1,000 kg net conforming yarn
 
 ## 4. Measurement and Unit Rules
 
@@ -94,12 +96,14 @@ The recorded process sequence shall identify drawing, roving where used, spinnin
 
 This is the artificial staple fibre received at the declared foreground boundary and consumed in yarn production.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Artificial staple fibres, carded, combed or otherwise processed for spinning
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier delivery mass accepted into the production batch, reconciled with inventory movements and the declared moisture or conditioning state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_reconciliation`
@@ -109,12 +113,14 @@ This is the artificial staple fibre received at the declared foreground boundary
 
 This exchange records the low-voltage alternating-current consumption mix delivered to the reporting site; its country or grid region shall be explicit.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Low-voltage alternating-current grid consumption mix supplied to the reporting site
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity allocated to the process for the reporting period, including spinning, suction, winding, inspection, environmental controls, and pack-out equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_electricity_meter`
@@ -124,12 +130,14 @@ This exchange records the low-voltage alternating-current consumption mix delive
 
 This exchange records the specific biodegradable ester-based spinning lubricant applied to fibre or yarn during the foreground process.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Biodegradable ester-based textile spinning lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: Issued mass minus returned unused lubricant for the production batch; identify the commercial formulation and retained safety or technical data sheet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_issue_record`
@@ -139,12 +147,14 @@ This exchange records the specific biodegradable ester-based spinning lubricant 
 
 Record the paperboard tube or paper core incorporated in the sold yarn package when the declared package form uses a core.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Cardboard tube or Paper core `78bf7f6e-519e-4b3d-82f0-eda15b2fee61`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of cores incorporated in accepted retail packages for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_reconciliation`
@@ -154,12 +164,14 @@ Record the paperboard tube or paper core incorporated in the sold yarn package w
 
 Record the paper label physically incorporated in the retail package.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Label, paper `7b25a54f-baa6-4593-9670-4240a3315eed`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of paper labels incorporated in accepted retail packages for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_reconciliation`
@@ -169,12 +181,14 @@ Record the paper label physically incorporated in the retail package.
 
 Record low-density polyethylene film physically incorporated in the retail yarn package when wrapping film is used.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Low-density polyethylene film for retail yarn wrapping
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of LDPE wrapping film incorporated in accepted retail packages for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_reconciliation`
@@ -184,12 +198,14 @@ Record low-density polyethylene film physically incorporated in the retail yarn 
 
 Record corrugated board boxes leaving the mill with the accepted retail yarn batch.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of corrugated board boxes used for the accepted batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_reconciliation`
@@ -207,12 +223,14 @@ Record corrugated board boxes leaving the mill with the accepted retail yarn bat
 
 This is the reference product accepted at the spinning-mill gate; its net yarn mass excludes every packaging component.
 
+Output measurement — 1,000 kg net conforming yarn after inspection and before addition of packaging tare. Source basis — 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Yarn (other than sewing thread) of artificial staple fibres, put up for retail sale `9cb2deeb-5eb3-4128-a175-ccbf63b8a2cc`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1,000 kg net conforming yarn after inspection and before addition of packaging tare
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_reconciliation`
@@ -224,12 +242,14 @@ This is the reference product accepted at the spinning-mill gate; its net yarn m
 
 Record loose artificial staple fibres removed and collected by housekeeping or suction systems before they become an off-spec yarn product.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Captured loose artificial staple-fibre waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass sent to the declared reuse, recycling, treatment, or disposal destination for the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -239,12 +259,14 @@ Record loose artificial staple fibres removed and collected by housekeeping or s
 
 Record yarn that has been formed but rejected from sale because it fails the declared yarn specification.
 
+Source basis — per 1,000 kg net conforming retail-sale yarn output.
+
 - Selected flow: Off-spec artificial staple-fibre yarn waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected-yarn mass sent to the declared reuse, recycling, treatment, or disposal destination for the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming retail-sale yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -262,15 +284,17 @@ Record yarn that has been formed but rejected from sale because it fails the dec
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_reconciliation` | `p1_dry_spinning_retail_packout` | prepared fibre input and accepted yarn output | weighbridge, scale, warehouse, and production records | batch_id; fibre_receipts_kg; opening_inventory_kg; closing_inventory_kg; accepted_net_yarn_kg; moisture_state; product_grade | Calibrated mass measurement reconciled to batch and warehouse movements | kg | Each batch, aggregated over the reference period | Complete declared reference period | Reporting spinning site | Sum accepted quantities by product identity and reconcile opening stock + receipts - closing stock against yarn output and recorded waste | Calibration records; batch tickets; stock ledger; acceptance records; reconciliation sign-off |
-| `cp_site_electricity_meter` | `p1_dry_spinning_retail_packout` | site low-voltage electricity | utility meter, submeter, or invoice | meter_id; grid_region; opening_reading_kwh; closing_reading_kwh; process_share_basis; downtime; reference_period | Prefer process submetering; otherwise allocate a reconciled site meter total using documented operating records | kWh | At least monthly and for the complete reference period | Complete declared reference period | Reporting spinning site | Sum interval consumption, subtract separately metered excluded loads, and assign the documented process share | Meter specification; calibration or utility invoice; operating-hour record; reconciliation worksheet |
-| `cp_lubricant_issue_record` | `p1_dry_spinning_retail_packout` | textile spinning lubricant | stores issue/return record and formulation record | batch_id; formulation_name; supplier; issued_kg; returned_kg; safety_data_sheet_id; application_point | Weigh or record issued and returned lubricant for the process batch | kg | Each issue and return, aggregated by batch | Complete declared reference period | Reporting spinning site | Sum issued mass minus returned unused mass for the accepted production batch | Store ledger; scale record; formulation technical data sheet; batch operator sign-off |
-| `cp_packaging_mass_reconciliation` | `p1_dry_spinning_retail_packout` | paperboard core, paper label, LDPE film, and corrugated box | packaging bill of materials, issue record, and component weighing | package_sku; component_flow_id; component_description; component_count; sample_mass_kg; issued_mass_kg; returned_mass_kg; accepted_package_count | Weigh each distinct packaging component and reconcile issued, returned, and incorporated quantities | kg | Each package SKU and batch | Complete declared reference period | Reporting pack-out line | Calculate each component separately; never aggregate unlike packaging materials into one flow | Packaging specification; scale record; issue/return ledger; accepted pack count; reconciliation sign-off |
-| `cp_waste_mass_records` | `p1_dry_spinning_retail_packout` | captured loose fibre and off-spec yarn | waste container weighing and transfer record | waste_row_id; container_id; gross_kg; tare_kg; net_kg; fibre_identity; destination; transfer_date | Weigh each waste stream separately at transfer; preserve destination and treatment identity | kg | Each transfer, aggregated by waste row and reference period | Complete declared reference period | Reporting spinning site | Sum net mass separately for each waste identity and destination | Scale record; waste transfer note; destination receipt; batch linkage |
+| `cp_material_mass_reconciliation` | `p1_dry_spinning_retail_packout` | prepared fibre input and accepted yarn output | weighbridge, scale, warehouse, and production records | batch_id; fibre_receipts_kg; opening_inventory_kg; closing_inventory_kg; accepted_net_yarn_kg; moisture_state; product_grade | Calibrated mass measurement reconciled to batch and warehouse movements. Sum accepted quantities by product identity and reconcile opening stock + receipts - closing stock against yarn output and recorded waste | kg | Each batch, aggregated over the reference period | Complete declared reference period | Reporting spinning site | per 1000 kg reference flow | Calibration records; batch tickets; stock ledger; acceptance records; reconciliation sign-off |
+| `cp_site_electricity_meter` | `p1_dry_spinning_retail_packout` | site low-voltage electricity | utility meter, submeter, or invoice | meter_id; grid_region; opening_reading_kwh; closing_reading_kwh; process_share_basis; downtime; reference_period | Prefer process submetering; otherwise allocate a reconciled site meter total using documented operating records. Sum interval consumption, subtract separately metered excluded loads, and assign the documented process share | kWh | At least monthly and for the complete reference period | Complete declared reference period | Reporting spinning site | per 1000 kg reference flow | Meter specification; calibration or utility invoice; operating-hour record; reconciliation worksheet |
+| `cp_lubricant_issue_record` | `p1_dry_spinning_retail_packout` | textile spinning lubricant | stores issue/return record and formulation record | batch_id; formulation_name; supplier; issued_kg; returned_kg; safety_data_sheet_id; application_point | Weigh or record issued and returned lubricant for the process batch. Sum issued mass minus returned unused mass for the accepted production batch | kg | Each issue and return, aggregated by batch | Complete declared reference period | Reporting spinning site | per 1000 kg reference flow | Store ledger; scale record; formulation technical data sheet; batch operator sign-off |
+| `cp_packaging_mass_reconciliation` | `p1_dry_spinning_retail_packout` | paperboard core, paper label, LDPE film, and corrugated box | packaging bill of materials, issue record, and component weighing | package_sku; component_flow_id; component_description; component_count; sample_mass_kg; issued_mass_kg; returned_mass_kg; accepted_package_count | Weigh each distinct packaging component and reconcile issued, returned, and incorporated quantities. Calculate each component separately; never aggregate unlike packaging materials into one flow | kg | Each package SKU and batch | Complete declared reference period | Reporting pack-out line | per 1000 kg reference flow | Packaging specification; scale record; issue/return ledger; accepted pack count; reconciliation sign-off |
+| `cp_waste_mass_records` | `p1_dry_spinning_retail_packout` | captured loose fibre and off-spec yarn | waste container weighing and transfer record | waste_row_id; container_id; gross_kg; tare_kg; net_kg; fibre_identity; destination; transfer_date | Weigh each waste stream separately at transfer; preserve destination and treatment identity. Sum net mass separately for each waste identity and destination | kg | Each transfer, aggregated by waste row and reference period | Complete declared reference period | Reporting spinning site | per 1000 kg reference flow | Scale record; waste transfer note; destination receipt; batch linkage |
 
 ### Calculation Rules
 

@@ -35,11 +35,11 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 | How much | 1 kg 饮料净产品，不含一级、二级和三级包装。 |
 | How well | 符合所代表生产批次的声明配方、热量状态、浓度或稀释说明、碳酸化状态、颗粒状态和放行规范。 |
 | How long or cycle | 在制造厂门交付的一个生产批次；不赋予使用寿命。 |
-| reference_flow_link | `rf_net_beverage_mass` |
+| reference_flow_link | `reference_beverage_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 处于销售浓度的饮料净产品。 |
+| 参考数量 | 1 |
 | 参考产品流 | 碳酸饮料 `b6cb89fa-5fac-4d09-85d6-f6e1934200b2` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 | 必需限定信息 | 实际产品名称和配方类别；热量配料及热量状态依据；即饮型或浓缩型；销售浓度及适用时的制备稀释比；碳酸或非碳酸状态及适用时的碳酸化规范；澄清/浑浊/含颗粒状态；饮料净质量；包装类型和灌装规格；生产技术；地理范围；参考期；代表性 Tiangong 流为精确匹配还是有限代理的明确说明。 |
 
 构建前景数据包时，`必需限定信息` 中的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失任一必需限定信息时，该数据包的参考流定义不完整。若存在更具体且匹配实际饮料的公开 Tiangong 产品流，必须以其替换 `Carbonated beverage`；除非所选公开记录要求经评审的替代方案，否则仍使用 Mass 属性、Units of mass 单位组和 kg 参考单位。
+
+产品及交付条件　`rf_net_beverage_mass`
+
+计量口径　1 kg 处于销售浓度的饮料净产品。
 
 ## 4. 计量与单位规则
 
@@ -110,7 +114,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -126,7 +130,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -142,7 +146,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -158,7 +162,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -174,7 +178,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -190,7 +194,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -212,7 +216,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -228,7 +232,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -244,7 +248,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -258,14 +262,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将制备后的工艺用水作为一项独立交换记录。
 
+原始记录基准　每 kg 制备水产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 适用条件：用于非去离子制备水；同一转移量不得同时计入去离子水行。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备水产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
 - 来源：
@@ -274,14 +280,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将制备后的去离子水作为一项独立交换记录。
 
+原始记录基准　每 kg 制备水产出。
+
 - 选定流：去离子水 `5b3acbab-2518-4406-8736-d21f222d757a`
 - 适用条件：仅用于去离子水产出；同一转移量不得同时计入一般工艺用水行。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备水产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
 - 来源：
@@ -298,7 +306,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -314,7 +322,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -330,7 +338,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_preparation`
@@ -356,7 +364,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -372,7 +380,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -388,7 +396,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -404,7 +412,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -420,7 +428,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -436,7 +444,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -452,7 +460,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -468,7 +476,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -484,7 +492,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -500,7 +508,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -516,7 +524,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -532,7 +540,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -548,7 +556,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -564,7 +572,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -580,7 +588,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -596,7 +604,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -612,7 +620,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -628,7 +636,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -644,7 +652,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -660,7 +668,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -676,7 +684,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -692,7 +700,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -708,7 +716,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -724,7 +732,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -740,7 +748,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -756,7 +764,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -772,7 +780,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -788,7 +796,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -804,7 +812,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -826,14 +834,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将混合饮料中间体作为一项独立交换记录。
 
+原始记录基准　每 kg 混合饮料产出。
+
 - 选定流：Blended beverage intermediate
 - 适用条件：仅在混合饮料中间体跨越本过程边界时纳入；否则省略。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 混合饮料产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
 - 来源：
@@ -850,7 +860,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -866,7 +876,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -882,7 +892,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -898,7 +908,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -914,7 +924,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -930,7 +940,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -946,7 +956,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -962,7 +972,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -978,7 +988,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -994,7 +1004,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1010,7 +1020,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1026,7 +1036,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1042,7 +1052,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1058,7 +1068,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1074,7 +1084,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1090,7 +1100,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1106,7 +1116,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1122,7 +1132,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_formulation_batch`
@@ -1142,14 +1152,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将进入调理的混合饮料作为一项独立交换记录。
 
+原始记录基准　每 kg 调理后饮料产出。
+
 - 选定流：Blended beverage intermediate
 - 适用条件：仅在进入调理的混合饮料跨越本过程边界时纳入；否则省略。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 调理后饮料产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
 - 来源：
@@ -1164,7 +1176,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1180,7 +1192,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1196,7 +1208,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1212,7 +1224,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1228,7 +1240,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1244,7 +1256,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1260,7 +1272,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1276,7 +1288,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1292,7 +1304,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1308,7 +1320,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1324,7 +1336,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1340,7 +1352,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1356,7 +1368,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1372,7 +1384,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1388,7 +1400,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1404,7 +1416,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1420,7 +1432,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1436,7 +1448,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1458,14 +1470,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将调理后饮料中间体作为一项独立交换记录。
 
+原始记录基准　每 kg 调理后饮料产出。
+
 - 选定流：Conditioned beverage intermediate
 - 适用条件：仅在调理后饮料中间体跨越本过程边界时纳入；否则省略。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 调理后饮料产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
 - 来源：
@@ -1482,7 +1496,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1498,7 +1512,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1514,7 +1528,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_conditioning_operation`
@@ -1532,7 +1546,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_conditioning_operation`
@@ -1548,7 +1562,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_conditioning_operation`
@@ -1564,7 +1578,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_conditioning_operation`
@@ -1580,7 +1594,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_conditioning_operation`
@@ -1596,14 +1610,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将进入碳酸化的混合饮料作为一项独立交换记录。
 
+原始记录基准　每 kg 离开碳酸化的饮料。
+
 - 选定流：Blended beverage intermediate
 - 适用条件：仅用于碳酸化直接接续混合且无调理的路线；同一质量不得计入调理后进料行。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 离开碳酸化的饮料
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
 - 来源：
@@ -1612,14 +1628,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将进入碳酸化的调理后饮料作为一项独立交换记录。
 
+原始记录基准　每 kg 离开碳酸化的饮料。
+
 - 选定流：Conditioned beverage intermediate
 - 适用条件：仅用于碳酸化接续调理的路线；同一质量不得计入混合饮料进料行。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 离开碳酸化的饮料
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
 - 来源：
@@ -1634,7 +1652,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1650,7 +1668,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1666,7 +1684,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1682,7 +1700,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1698,7 +1716,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1714,7 +1732,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1730,7 +1748,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1752,14 +1770,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将碳酸饮料中间体作为一项独立交换记录。
 
+原始记录基准　每 kg 离开碳酸化的饮料。
+
 - 选定流：碳酸饮料 `b6cb89fa-5fac-4d09-85d6-f6e1934200b2`
 - 适用条件：仅在碳酸饮料中间体跨越本过程边界时纳入；否则省略。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 离开碳酸化的饮料
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
 - 来源：
@@ -1776,7 +1796,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_carbonation_run`
@@ -1794,7 +1814,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_carbonation_run`
@@ -1810,7 +1830,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_carbonation_run`
@@ -1826,7 +1846,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_carbonation_run`
@@ -1842,14 +1862,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将送入灌装的混合饮料作为一项独立交换记录。
 
+原始记录基准　每 1 kg 合格饮料净产出。
+
 - 选定流：Blended beverage intermediate
 - 适用条件：仅用于无调理且无碳酸化的路线；同一质量不得计入另两项进料行。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 合格饮料净产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
 - 来源：
@@ -1858,14 +1880,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将送入灌装的调理后饮料作为一项独立交换记录。
 
+原始记录基准　每 1 kg 合格饮料净产出。
+
 - 选定流：Conditioned beverage intermediate
 - 适用条件：仅用于调理后的非碳酸路线；同一质量不得计入另两项进料行。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 合格饮料净产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
 - 来源：
@@ -1874,14 +1898,16 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将送入灌装的碳酸饮料作为一项独立交换记录。
 
+原始记录基准　每 1 kg 合格饮料净产出。
+
 - 选定流：碳酸饮料 `b6cb89fa-5fac-4d09-85d6-f6e1934200b2`
 - 适用条件：仅用于碳酸路线；同一质量不得计入另两项进料行。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 合格饮料净产出
-- 基准类型：过程产出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
 - 来源：
@@ -1896,7 +1922,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -1912,7 +1938,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -1928,7 +1954,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -1944,7 +1970,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -1960,7 +1986,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -1976,7 +2002,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -1992,7 +2018,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -2008,7 +2034,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -2024,7 +2050,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -2040,7 +2066,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -2056,7 +2082,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -2072,7 +2098,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -2088,7 +2114,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：领用量扣除经核实的退回量和期末库存，并与包装产出及产线废物核对。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_filling_packaging`
@@ -2104,7 +2130,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2120,7 +2146,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2136,7 +2162,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2152,7 +2178,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2168,7 +2194,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2190,13 +2216,15 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 
 将制造厂门处合格饮料净产品作为一项独立交换记录。
 
+产出计量　恰好 1 kg 销售浓度下的合格饮料净产品，不含包装。
+
 - 选定流：碳酸饮料 `b6cb89fa-5fac-4d09-85d6-f6e1934200b2`
 - 适用条件：仅按第 3 节参考流身份及强制替换规则使用。
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 销售浓度下的合格饮料净产品，不含包装
+- 数量规则：1 kg
 - 数值来源模式：固定值 (`fixed_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：身份引用 (`identity_reference`)
 - 来源：
@@ -2213,7 +2241,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2229,7 +2257,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2245,7 +2273,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2261,7 +2289,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2277,7 +2305,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2293,7 +2321,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2309,7 +2337,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2325,7 +2353,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2341,7 +2369,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2357,7 +2385,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_filling_packaging`
@@ -2383,7 +2411,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2399,7 +2427,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2415,7 +2443,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量或结算水量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2431,7 +2459,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2447,7 +2475,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2463,7 +2491,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2479,7 +2507,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2495,7 +2523,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：批次领用、投加或库存平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2511,7 +2539,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2527,7 +2555,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2543,7 +2571,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2559,7 +2587,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2575,7 +2603,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2591,7 +2619,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2607,7 +2635,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2623,7 +2651,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2639,7 +2667,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2655,7 +2683,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量用量或工程分配量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2683,7 +2711,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2699,7 +2727,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：计量转移量或质量平衡。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2717,7 +2745,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2733,7 +2761,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2749,7 +2777,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：离开过程的称量、计量或质量平衡数量。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2767,7 +2795,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2783,7 +2811,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2799,7 +2827,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2815,7 +2843,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2831,7 +2859,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 - 数量规则：实测排放量或依据匹配活动记录和质量平衡计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 饮料净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集数据计算 (`calculated_from_collection`)
 - 采集协议：`cp_cleaning_wastewater`
@@ -2855,12 +2883,12 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_identity` | `filling_packaging` | 参考产品身份与限定信息 | 放行规范和产品主数据 | 产品名；配方版本；热量配料；销售浓度；稀释说明；碳酸化规范；颗粒状态；包装；批次；净质量 | 核对批准配方、产品规范和批次放行记录 | kg 和声明产品描述 | 每个产品和配方版本；每报告期核实 | 与前景清单相同期间 | 各代表产品、场址和产线 | 每产品/路线保留一份身份记录并链接全部纳入批次 | 批准规范、放行记录、校准净含量证据和 Tiangong 流选择理由 |
-| `cp_water_preparation` | `water_preparation` | 原水、制备水、排水、电力和处理介质 | 仪表、账单、库存和维护记录 | 水源类型；期初/期末表数；制备水转移；排水；电力；介质领用；批次/时间 | 校准仪表并与账单和处理日志核对 | kg 水；kWh；kg 介质 | 连续或逐批，并按月核对 | 覆盖清洗和季节运行的代表期 | 代表场址各供水系统 | 按水源汇总，共用量仅按有文件依据方法分配后再归一化 | 仪表校准、账单核对、处理日志和平衡检查 |
-| `cp_formulation_batch` | `formulation_blending` | 配料、水、能源、中间产出和损失 | 批配方、投料、库存和仪表记录 | 批次；配方版本；配料身份/浓度/领用质量；水；能源；产出；返工；损失 | 电子批记录及校准投料/公用工程仪表，并与库存核对 | kg；kWh；MJ | 每批并按报告期核对 | 覆盖声明配方的代表生产期 | 各代表产品和混合线 | 分开配方版本并按合格净产出归一化 | 投料校准、库存核对、配方批准和批次质量平衡 |
-| `cp_conditioning_operation` | `product_conditioning` | 调理进料、公用工程、耗材、产出和排出物 | 运行日志、仪表、耗材领用和质量平衡 | 操作类型；设备；进出质量；温度/时间；能源；耗材；排出物 | 运行特定过程记录和校准仪表 | kg；kWh；MJ | 每次运行或连续生产批 | 与代表生产相同期间 | 各调理单元 | 仅汇总等效技术和产品状态 | 仪表校准、运行日志、放行规范和质量平衡 |
-| `cp_carbonation_run` | `carbonation` | 饮料进出、CO2 投入、能源、产品保留/回收/放空和损失 | 供应库存、质量流量、产品测试和运行日志 | CO2 库存/采购/投加/回收；饮料进出；碳酸化测试；能源；损失 | 储罐/钢瓶库存核对、校准质量流量和产品规范测试 | kg；kWh；MJ | 每次运行并按报告期核对库存 | 与碳酸产品产出相同期间 | 各碳酸化器和产品 | 按运行或生产批计算净 CO2 使用和放空并按合格产出归一化 | 供应记录、秤/流量校准、库存核对和碳酸化测试 |
-| `cp_filling_packaging` | `filling_packaging` | 饮料进出、包装、能源、次品和包装废物 | 灌装计量、净含量、部件领用、产线计数、废物称量和能源仪表 | 产品/批次；饮料进料；合格数量/净质量；部件身份/材料/质量；领退；次品；废物；能源 | 校准灌装记录、净含量检查、包装库存核对和废物称量 | kg；件；kWh；MJ | 每次运行并按报告期核对 | 与包装产品相同期间 | 各包装规格和灌装线 | 分开包装规格，计算每合格产出的饮料净量和包装 | 秤和仪表校准、包装清单、库存平衡和次品核对 |
-| `cp_cleaning_wastewater` | `cleaning_wastewater` | 清洗水、化学品、能源、回收流、废水、残余物和排放 | 原位清洗日志、仪表、投加、实验室和废物记录 | 清洗批次/产线；水；化学品/浓度；能源；回收量；废水流量；pH；温度；相关污染物浓度；污泥质量/干物质；去向 | 校准流量和投加仪表，配合时间匹配且受质量控制的采样和废物文件 | kg；m3；kWh；MJ；浓度单位 | 逐清洗批次采集用量；连续或逐排放采集废水流量；按有依据频率采样 | 包含开机、换产和清洗的代表期 | 各产线、清洗回路和排口 | 优先按清洗批次归属，否则用有文件依据物理驱动；浓度须与对应流量匹配 | 仪表校准、化学品库存核对、采样计划、实验室 QA 和处理文件 |
+| `cp_water_preparation` | `water_preparation` | 原水、制备水、排水、电力和处理介质 | 仪表、账单、库存和维护记录 | 水源类型；期初/期末表数；制备水转移；排水；电力；介质领用；批次/时间 | 校准仪表并与账单和处理日志核对。按水源汇总，共用量仅按有文件依据方法分配后再归一化 | kg 水；kWh；kg 介质 | 连续或逐批，并按月核对 | 覆盖清洗和季节运行的代表期 | 代表场址各供水系统 | 每 1 kg 参考流 | 仪表校准、账单核对、处理日志和平衡检查 |
+| `cp_formulation_batch` | `formulation_blending` | 配料、水、能源、中间产出和损失 | 批配方、投料、库存和仪表记录 | 批次；配方版本；配料身份/浓度/领用质量；水；能源；产出；返工；损失 | 电子批记录及校准投料/公用工程仪表，并与库存核对。分开配方版本并按合格净产出归一化 | kg；kWh；MJ | 每批并按报告期核对 | 覆盖声明配方的代表生产期 | 各代表产品和混合线 | 每 1 kg 参考流 | 投料校准、库存核对、配方批准和批次质量平衡 |
+| `cp_conditioning_operation` | `product_conditioning` | 调理进料、公用工程、耗材、产出和排出物 | 运行日志、仪表、耗材领用和质量平衡 | 操作类型；设备；进出质量；温度/时间；能源；耗材；排出物 | 运行特定过程记录和校准仪表。仅汇总等效技术和产品状态 | kg；kWh；MJ | 每次运行或连续生产批 | 与代表生产相同期间 | 各调理单元 | 每 1 kg 参考流 | 仪表校准、运行日志、放行规范和质量平衡 |
+| `cp_carbonation_run` | `carbonation` | 饮料进出、CO2 投入、能源、产品保留/回收/放空和损失 | 供应库存、质量流量、产品测试和运行日志 | CO2 库存/采购/投加/回收；饮料进出；碳酸化测试；能源；损失 | 储罐/钢瓶库存核对、校准质量流量和产品规范测试。按运行或生产批计算净 CO2 使用和放空并按合格产出归一化 | kg；kWh；MJ | 每次运行并按报告期核对库存 | 与碳酸产品产出相同期间 | 各碳酸化器和产品 | 每 1 kg 参考流 | 供应记录、秤/流量校准、库存核对和碳酸化测试 |
+| `cp_filling_packaging` | `filling_packaging` | 饮料进出、包装、能源、次品和包装废物 | 灌装计量、净含量、部件领用、产线计数、废物称量和能源仪表 | 产品/批次；饮料进料；合格数量/净质量；部件身份/材料/质量；领退；次品；废物；能源 | 校准灌装记录、净含量检查、包装库存核对和废物称量。分开包装规格，计算每合格产出的饮料净量和包装 | kg；件；kWh；MJ | 每次运行并按报告期核对 | 与包装产品相同期间 | 各包装规格和灌装线 | 每 1 kg 参考流 | 秤和仪表校准、包装清单、库存平衡和次品核对 |
+| `cp_cleaning_wastewater` | `cleaning_wastewater` | 清洗水、化学品、能源、回收流、废水、残余物和排放 | 原位清洗日志、仪表、投加、实验室和废物记录 | 清洗批次/产线；水；化学品/浓度；能源；回收量；废水流量；pH；温度；相关污染物浓度；污泥质量/干物质；去向 | 校准流量和投加仪表，配合时间匹配且受质量控制的采样和废物文件。优先按清洗批次归属，否则用有文件依据物理驱动；浓度须与对应流量匹配 | kg；m3；kWh；MJ；浓度单位 | 逐清洗批次采集用量；连续或逐排放采集废水流量；按有依据频率采样 | 包含开机、换产和清洗的代表期 | 各产线、清洗回路和排口 | 每 1 kg 参考流 | 仪表校准、化学品库存核对、采样计划、实验室 QA 和处理文件 |
 
 ### 计算规则
 
@@ -2872,6 +2900,7 @@ Tiangong 流 `Carbonated beverage` 仅代表碳酸即饮形态，并非整个类
 | `calc_carbon_dioxide_vent` | 碳酸化直接排放 | CO2 放空 = CO2 供应 + 期初库存 - 期末库存 - 合格产品保留 CO2 - 回收 CO2 - 单独实测产品损失中的 CO2；不得报告负放空。 | 供应/库存记录；保留/回收 CO2；产品损失 | 每 1 kg 饮料净产品放空的 kg CO2 | `eu-fdm-bat-2019` |
 | `calc_wastewater_load` | 直接水体排放 | 污染物负荷 = 时间匹配浓度 × 排水量，并记录单位和密度换算；仅在研究方法明确要求净去除且进出均实测时扣除进水负荷。 | 排水流量；污染物浓度；采样区间 | 每 1 kg 饮料净产品排入接收环境的污染物 kg | `eu-fdm-bat-2019` |
 | `calc_mass_balance` | 各过程和设施总计 | 平衡差 = 物料投入总量 - 产品产出 - 废物产出 - 实测直接物料排放 - 库存增加。报告并调查差值，不得添加不明流强制归零。 | 一致湿质量基准的全部质量记录和库存变动 | 披露的质量平衡结果 | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

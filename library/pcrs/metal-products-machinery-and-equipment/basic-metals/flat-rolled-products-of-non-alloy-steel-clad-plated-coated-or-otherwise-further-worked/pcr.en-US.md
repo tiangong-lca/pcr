@@ -41,7 +41,7 @@ Stainless-steel or other alloy-steel substrate products, silicon-electrical stee
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Flat-rolled products of non-alloy steel, clad, plated, coated or otherwise further worked (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,12 +105,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 The actual received hot-rolled or cold-rolled substrate crosses the foreground boundary and is reconciled to accepted product and losses.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Flat-rolled non-alloy steel substrate, declared hot-rolled or cold-rolled state (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed received mass allocated to the represented production and normalized to accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -120,12 +122,14 @@ The actual received hot-rolled or cold-rolled substrate crosses the foreground b
 
 Record alternating-current electricity consumed by entry handling, cleaning, brushing, rinsing, pumping, drying, and extraction assigned to this process.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -135,12 +139,14 @@ Record alternating-current electricity consumed by entry handling, cleaning, bru
 
 Include hydrochloric acid only when hot-rolled scale or another declared surface condition is removed by hydrochloric-acid pickling; record purchased solution and concentration.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Hydrochloric acid, aqueous solution with declared concentration (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net acid-solution issue to the line after inventory correction; zero only when no hydrochloric-acid pickling occurs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -150,12 +156,14 @@ Include hydrochloric acid only when hot-rolled scale or another declared surface
 
 Include sodium hydroxide when alkaline degreasing is performed and preserve the purchased solution concentration, supply state, and make-up records as foreground qualifiers.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net sodium-hydroxide solution issue after inventory correction; zero only when alkaline degreasing is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -165,12 +173,14 @@ Include sodium hydroxide when alkaline degreasing is performed and preserve the 
 
 Record supplied water used for preparation baths, rinsing, brushing, and scrubbers, net of separately measured closed-loop recirculation. Retain the water source, quality, site supply boundary, and density-conversion conditions as foreground qualifiers.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or tank-balance make-up water assigned to substrate preparation, reported as mass or converted from measured volume using documented density at the declared conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_effluent`
@@ -188,12 +198,14 @@ Record supplied water used for preparation baths, rinsing, brushing, and scrubbe
 
 Record the dry prepared strip transferred to the next foreground operation as an internal intermediate.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Prepared flat-rolled non-alloy steel substrate (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced dry output transferred from preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -205,12 +217,14 @@ Record the dry prepared strip transferred to the next foreground operation as an
 
 Record the removed acidic liquor as one waste stream when hydrochloric-acid pickling is used.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Spent hydrochloric-acid steel pickling liquor (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or volume-and-density-calculated liquor removed from the bath, net of returned regeneration liquor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -220,12 +234,14 @@ Record the removed acidic liquor as one waste stream when hydrochloric-acid pick
 
 Record removed alkaline degreasing solution separately from rinse wastewater.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Spent alkaline steel degreasing solution (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or volume-and-density-calculated solution removed from the line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -235,12 +251,14 @@ Record removed alkaline degreasing solution separately from rinse wastewater.
 
 Record the combined aqueous stream from the declared preparation line before on-site or external treatment; do not combine it with unrelated plant effluent.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Wastewater from flat-steel rinsing and degreasing (Tiangong UUID unresolved)
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered discharge from substrate preparation to the treatment boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_effluent`
@@ -252,12 +270,14 @@ Record the combined aqueous stream from the declared preparation line before on-
 
 Include measured or permit-calculated hydrochloric acid released from pickling capture and exhaust when that route operates.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: hydrogen chloride `fe0acd60-3ddc-11dd-aab0-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Stack measurement or documented regulatory mass-flow calculation assigned to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -273,12 +293,14 @@ Include measured or permit-calculated hydrochloric acid released from pickling c
 
 Record the internal prepared strip entering annealing, heating, drying, or curing.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Prepared flat-rolled non-alloy steel entering thermal conditioning (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced process input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -288,12 +310,14 @@ Record the internal prepared strip entering annealing, heating, drying, or curin
 
 Record alternating-current electricity used by thermal equipment and associated fans and controls.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -303,12 +327,14 @@ Record alternating-current electricity used by thermal equipment and associated 
 
 Record natural gas burned in directly or indirectly fired heating, drying, annealing, or curing equipment.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered gas corrected to declared reference conditions and allocated to thermal conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_metering`
@@ -326,12 +352,14 @@ Record natural gas burned in directly or indirectly fired heating, drying, annea
 
 Record the conditioned strip transferred to coating or finishing.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Heat-treated flat-rolled non-alloy steel strip (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced dry output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -345,12 +373,14 @@ Record the conditioned strip transferred to coating or finishing.
 
 Calculate or measure direct fossil carbon dioxide from natural-gas combustion in this process.
 
+Calculation — Calculate from metered fuel, supplier carbon data, and oxidation assumptions under `calc_fossil_co2`, or use quality-assured stack mass data without double counting. Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Calculate from metered fuel, supplier carbon data, and oxidation assumptions under `calc_fossil_co2`, or use quality-assured stack mass data without double counting
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_metering`
@@ -360,12 +390,14 @@ Calculate or measure direct fossil carbon dioxide from natural-gas combustion in
 
 Record the regulated nitrogen-oxides mass as nitrogen-dioxide equivalent and disclose this reporting convention.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Nitrogen oxides emitted to air, reported as nitrogen dioxide (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Quality-assured stack mass or permit calculation assigned to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -375,12 +407,14 @@ Record the regulated nitrogen-oxides mass as nitrogen-dioxide equivalent and dis
 
 Record carbon monoxide released from combustion equipment when monitored or calculated.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Quality-assured stack mass or permit calculation assigned to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -396,12 +430,14 @@ Record carbon monoxide released from combustion equipment when monitored or calc
 
 Record the prepared or heat-treated strip entering the metallic coating step.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Conditioned flat-rolled non-alloy steel entering metallic coating (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced process input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -411,12 +447,14 @@ Record the prepared or heat-treated strip entering the metallic coating step.
 
 Include zinc only when it is consumed in a zinc-containing metallic layer and declare alloy composition and bath inventory change.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Zinc, coating grade, declared purity and physical state (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net zinc input from purchases plus opening stock minus closing stock and measured recoverable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -426,12 +464,14 @@ Include zinc only when it is consumed in a zinc-containing metallic layer and de
 
 Include aluminium only when it is consumed in an aluminium-containing metallic layer and declare alloy composition.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminium, coating grade, declared purity and physical state (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net aluminium input from purchases and bath stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -441,12 +481,14 @@ Include aluminium only when it is consumed in an aluminium-containing metallic l
 
 Include tin only when a tin layer is applied and preserve plating-bath or molten-bath stock records.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Tin, coating grade, declared purity and physical state (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net tin input from purchases and bath stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -456,12 +498,14 @@ Include tin only when a tin layer is applied and preserve plating-bath or molten
 
 Record electricity for coating drives, pumps, electrical plating, air knives, controls, and assigned extraction.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -471,12 +515,14 @@ Record electricity for coating drives, pumps, electrical plating, air knives, co
 
 Record natural gas burned for the coating bath, associated drying, or line heating assigned to this process.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered gas corrected to declared reference conditions and allocated to metallic coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_metering`
@@ -486,12 +532,14 @@ Record natural gas burned for the coating bath, associated drying, or line heati
 
 Record industrial nitrogen supplied to a protective atmosphere only when consumed by the declared metallic-coating route. Retain purity, supply geography, technology, delivery boundary, and physical state as foreground qualifiers.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Nitrogen gas `92233c86-8e75-441c-94de-03cc91bc7c10`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or supplier-recorded nitrogen mass, or mass converted from measured gas volume using documented density and declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -501,12 +549,14 @@ Record industrial nitrogen supplied to a protective atmosphere only when consume
 
 Record industrial hydrogen supplied to a protective atmosphere only when consumed by the declared metallic-coating route.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Industrial hydrogen gas with declared purity and supply state (Tiangong UUID unresolved)
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered or supplier-recorded hydrogen at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -524,12 +574,14 @@ Record industrial hydrogen supplied to a protective atmosphere only when consume
 
 Record the strip with its retained metallic layer before later finishing.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Metallic-coated flat-rolled non-alloy steel strip (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced dry output including retained metallic layer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -541,12 +593,14 @@ Record the strip with its retained metallic layer before later finishing.
 
 Record oxidised zinc-rich ash removed from the bath surface as a separate waste or recovered co-product.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Zinc ash from metallic coating bath (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed removed lot allocated to represented production; disclose destination and whether waste or co-product treatment is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -556,12 +610,14 @@ Record oxidised zinc-rich ash removed from the bath surface as a separate waste 
 
 Record dense zinc-iron dross removed from the bath separately from zinc ash.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Zinc-iron bottom dross from metallic coating bath (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed removed lot allocated to represented production; disclose destination and whether waste or co-product treatment is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -573,12 +629,14 @@ Record dense zinc-iron dross removed from the bath separately from zinc ash.
 
 Calculate or measure direct fossil carbon dioxide from natural gas assigned to metallic coating.
 
+Calculation — Calculate from metered fuel under `calc_fossil_co2`, or use non-duplicative quality-assured stack mass data. Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Calculate from metered fuel under `calc_fossil_co2`, or use non-duplicative quality-assured stack mass data
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_metering`
@@ -588,12 +646,14 @@ Calculate or measure direct fossil carbon dioxide from natural gas assigned to m
 
 Record zinc released to air from coating-bath and finishing exhaust when measured or permit-calculated.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: zinc `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Quality-assured stack mass or permit calculation assigned to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -609,12 +669,14 @@ Record zinc released to air from coating-bath and finishing exhaust when measure
 
 Record the prepared or metallic-coated strip entering the organic coating line.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Flat-rolled non-alloy steel entering organic coating (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced process input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -624,12 +686,14 @@ Record the prepared or metallic-coated strip entering the organic coating line.
 
 Use this row only for the exact purchased polyester coil-coating paint; preserve supplier product, solids content, solvent/water content, and safety data.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Polyester coil-coating paint, exact supplier formulation (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net issued paint after opening/closing inventory and documented return correction; zero when this exact formulation is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -639,12 +703,14 @@ Use this row only for the exact purchased polyester coil-coating paint; preserve
 
 Use this row only for the exact purchased water-borne acrylic coil-coating paint and preserve its supplier formulation.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Water-borne acrylic coil-coating paint, exact supplier formulation (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net issued paint after opening/closing inventory and documented return correction; zero when this exact formulation is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -654,12 +720,14 @@ Use this row only for the exact purchased water-borne acrylic coil-coating paint
 
 Record electricity for roll coaters, pumps, fans, controls, and assigned exhaust treatment.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -669,12 +737,14 @@ Record electricity for roll coaters, pumps, fans, controls, and assigned exhaust
 
 Record natural gas burned in paint drying or curing assigned to the organic-coating process.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered gas corrected to declared reference conditions and allocated to curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_metering`
@@ -692,12 +762,14 @@ Record natural gas burned in paint drying or curing assigned to the organic-coat
 
 Record the dry coated strip including retained organic layers.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Organic-coated flat-rolled non-alloy steel strip (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced dry output including retained organic layers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -709,12 +781,14 @@ Record the dry coated strip including retained organic layers.
 
 Record removed or discarded paint separately from wastewater and packaging.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Spent coil-coating paint, exact declared formulation (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed discarded paint assigned to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -726,12 +800,14 @@ Record removed or discarded paint separately from wastewater and packaging.
 
 Calculate or measure direct fossil carbon dioxide from natural gas assigned to paint curing.
 
+Calculation — Calculate from metered fuel under `calc_fossil_co2`, or use non-duplicative quality-assured stack mass data. Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Calculate from metered fuel under `calc_fossil_co2`, or use non-duplicative quality-assured stack mass data
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_metering`
@@ -747,12 +823,14 @@ Calculate or measure direct fossil carbon dioxide from natural gas assigned to p
 
 Record the non-alloy steel substrate entering the cladding operation.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Flat-rolled non-alloy steel entering metal cladding (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced process input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -762,12 +840,14 @@ Record the non-alloy steel substrate entering the cladding operation.
 
 Include the exact stainless grade only when a discrete stainless-steel sheet is retained as the cladding layer.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Stainless-steel cladding sheet, exact declared grade (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed cladding sheet entering the bond, corrected for separately weighed offcuts; zero when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -777,12 +857,14 @@ Include the exact stainless grade only when a discrete stainless-steel sheet is 
 
 Include the exact aluminium alloy only when a discrete aluminium sheet is retained as the cladding layer. Retain the exact alloy, sheet state, supplier geography, and cladding application as foreground qualifiers.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: aluminium sheet `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed cladding sheet entering the bond, corrected for separately weighed offcuts; zero when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -792,12 +874,14 @@ Include the exact aluminium alloy only when a discrete aluminium sheet is retain
 
 Record alternating-current electricity assigned to roll bonding, handling, and cladding-line auxiliaries.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -815,12 +899,14 @@ Record alternating-current electricity assigned to roll bonding, handling, and c
 
 Record the bonded clad product before final finishing.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Metal-clad flat-rolled non-alloy steel (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced output including retained cladding layer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -832,12 +918,14 @@ Record the bonded clad product before final finishing.
 
 Record segregated or mixed cladding offcuts with their actual composition.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Metal-cladding offcut scrap from flat-steel production (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed scrap removed from the cladding process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -855,12 +943,14 @@ Record segregated or mixed cladding offcuts with their actual composition.
 
 Record the route-specific internal strip entering the declared mechanical operation.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Coated or clad flat-rolled non-alloy steel entering mechanical further working (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced process input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -870,12 +960,14 @@ Record the route-specific internal strip entering the declared mechanical operat
 
 Record alternating-current electricity for skin passing, levelling, corrugating, trimming, or the other declared mechanical operation.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -885,12 +977,14 @@ Record alternating-current electricity for skin passing, levelling, corrugating,
 
 Include the exact mineral rolling or forming lubricant when it is issued to the mechanical operation.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Mineral rolling lubricant, exact supplier grade (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net lubricant issue after inventory and recovery correction; zero when no lubricant is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -908,12 +1002,14 @@ Include the exact mineral rolling or forming lubricant when it is issued to the 
 
 Record the strip after the declared mechanical operation and before final acceptance.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Mechanically further-worked flat-rolled non-alloy steel (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -925,12 +1021,14 @@ Record the strip after the declared mechanical operation and before final accept
 
 Record clean edge trim separately from off-spec product and mixed cladding scrap.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Non-alloy steel edge-trim scrap from flat-rolled product finishing (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed segregated trim scrap removed from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -940,12 +1038,14 @@ Record clean edge trim separately from off-spec product and mixed cladding scrap
 
 Record removed spent lubricant as a separate waste flow. Retain the rolling-process origin, lubricant formulation, contamination, and destination as foreground qualifiers.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Used lubricating oil `55d93375-7f04-4166-b2a2-88ce929051a5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed removed lubricant assigned to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -963,12 +1063,14 @@ Record removed spent lubricant as a separate waste flow. Retain the rolling-proc
 
 Record the actual coated, clad, or otherwise further-worked internal product entering final acceptance.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Further-worked flat-rolled non-alloy steel before final finishing (foreground internal flow; Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or mass-balanced process input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -978,12 +1080,14 @@ Record the actual coated, clad, or otherwise further-worked internal product ent
 
 Record alternating-current electricity for final levelling or inspection, weighing, handling, and packaging.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -993,12 +1097,14 @@ Record alternating-current electricity for final levelling or inspection, weighi
 
 Include the exact protective oil when it remains on the delivered product and distinguish it from process lubricant.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Protective mineral oil for flat steel, exact supplier grade (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net oil issue or coating-mass measurement; zero when the delivered product is unoiled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -1008,12 +1114,14 @@ Include the exact protective oil when it remains on the delivered product and di
 
 Record steel strap supplied with coil or sheet-pack packaging separately from product mass. Retain dimensions, coating state, supplier geography, and packaging application as foreground qualifiers.
 
+Source basis — per 1,000 kg accepted reference product, packaging excluded from reference-product mass.
+
 - Selected flow: Steel baling band `56fe4f71-b594-4b55-8553-c87f2516737d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or purchase-count-converted strap applied to shipped product; zero when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product, packaging excluded from reference-product mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1023,12 +1131,14 @@ Record steel strap supplied with coil or sheet-pack packaging separately from pr
 
 Record kraft paper supplied with the shipping package separately from product mass.
 
+Source basis — per 1,000 kg accepted reference product, packaging excluded from reference-product mass.
+
 - Selected flow: Kraft protective-wrapping paper (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or purchase-count-converted paper applied to shipped product; zero when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product, packaging excluded from reference-product mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1046,12 +1156,14 @@ Record kraft paper supplied with the shipping package separately from product ma
 
 This is the only reference-product output and includes the non-alloy steel substrate and all retained product layers.
 
+Output measurement — Fixed normalization to 1,000 kg accepted product based on quality-released mass. Source basis — 1,000 kg accepted reference product.
+
 - Selected flow: Flat-rolled products of non-alloy steel, clad, plated, coated or otherwise further worked (Tiangong UUID unresolved)
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Fixed normalization to 1,000 kg accepted product based on quality-released mass
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -1063,12 +1175,14 @@ This is the only reference-product output and includes the non-alloy steel subst
 
 Record rejected finished or semi-finished coated product separately from clean edge trim.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Off-spec coated non-alloy steel scrap (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed rejected product not internally reworked within the represented period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -1086,12 +1200,14 @@ Record rejected finished or semi-finished coated product separately from clean e
 
 Record the internal process-wastewater stream entering on-site treatment.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Process wastewater from flat-steel preparation and coating (foreground internal waste flow; Tiangong UUID unresolved)
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered influent assigned to represented production without duplicating the generating-process waste flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_effluent`
@@ -1101,12 +1217,14 @@ Record the internal process-wastewater stream entering on-site treatment.
 
 Record alternating-current electricity for pumping, agitation, dosing, clarification, and dewatering.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or documented allocated electricity, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -1116,12 +1234,14 @@ Record alternating-current electricity for pumping, agitation, dosing, clarifica
 
 Include sodium hydroxide only when used in on-site neutralisation and preserve the neutralisation solution concentration and supply state as foreground qualifiers.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net solution issue assigned to represented wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -1131,12 +1251,14 @@ Include sodium hydroxide only when used in on-site neutralisation and preserve t
 
 Include ferric chloride only when used to precipitate metals or suspended solids and preserve solution concentration.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Ferric chloride, aqueous solution with declared concentration (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net solution issue assigned to represented wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -1156,12 +1278,14 @@ Include ferric chloride only when used to precipitate metals or suspended solids
 
 Record the treated aqueous effluent at the site discharge or external-treatment boundary.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Treated wastewater from flat-steel surface treatment (Tiangong UUID unresolved)
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered treated effluent assigned to represented production; disclose receiving boundary and quality data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_effluent`
@@ -1171,12 +1295,14 @@ Record the treated aqueous effluent at the site discharge or external-treatment 
 
 Record dewatered treatment sludge separately from spent baths and coating-bath residues.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Dewatered metal-bearing sludge from flat-steel process-wastewater treatment (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed wet sludge with measured dry-solids fraction and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues`
@@ -1196,18 +1322,20 @@ Record dewatered treatment sludge separately from spent baths and coating-bath r
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | all applicable production processes | substrate, intermediate, cladding sheet, and accepted product mass | scale ticket, coil record, production record, or dimensional calculation | timestamp; material or coil id; product grade; route; gross/tare/net mass; dimensions; density if calculated; accepted/rejected status | calibrated weighing preferred; dimensional calculation only with verified dimensions and density | kg | each receipt, transfer, and released lot | representative 12 consecutive months; shorter period justified | all included lines at the reporting site | sum by product-route lot; correct opening/closing work in progress; normalize to accepted mass | calibration records; lot traceability; reconciliation to production ledger |
-| `cp_energy_metering` | all applicable processes | alternating-current electricity | meter or invoice submeter record | meter id; timestamp; opening/closing reading; kWh; voltage; supplier/market; shared-meter allocation key | dedicated meter preferred; documented engineering allocation otherwise | kWh retained and MJ reported | continuous or monthly reading | same period as production | all included lines and assigned auxiliaries | subtract opening from closing; allocate shared use; convert at 3.6 MJ/kWh | meter calibration or invoice reconciliation; allocation worksheet |
-| `cp_fuel_metering` | thermal_conditioning; metallic_coating; organic_coating | gaseous natural gas | corrected gas meter and supplier quality record | meter id; volume; temperature; pressure; moisture basis; calorific value; carbon content when available; allocation key | corrected meter reading with supplier statement | m3 at declared conditions | continuous or monthly reading | same period as production | all included combustion units | allocate corrected volume to process; retain quality data for emission calculation | meter verification; supplier statement; fuel-to-stack reconciliation |
-| `cp_process_chemicals` | substrate_preparation; metallic_coating; organic_coating; mechanical_further_working; finishing_packaging; wastewater_treatment | acids, alkalis, coating metals, gases, paints, oils, and treatment chemicals | purchase, tank, bath, issue, and stock records | exact product; supplier; concentration/purity; batch; opening stock; receipts; returns; closing stock; process destination | material balance by exact purchased product | kg or m3 at declared conditions | each delivery and issue; monthly stock close | same period as production | all included processes at the reporting site | receipts plus opening stock minus closing stock, returns, and unrelated use | invoices; stock counts; bath analysis; supplier technical and safety data |
-| `cp_water_effluent` | substrate_preparation; wastewater_treatment | supplied water and process wastewater | water and effluent meter, tank, or permit record | meter id; mass or volume; density and reference conditions when converting; source; recirculated volume; discharge point; pH; temperature; conductivity; relevant pollutant concentrations | dedicated meter preferred; tank balance only when documented | kg for Process Water; m3 for UUID-unresolved wastewater rows; preserve measured volume and density when converting | continuous or batch; at least monthly summary | same period as production | all included water-use and discharge points | net external make-up; do not count internal recirculation as new input; align influent and effluent boundaries | meter checks; laboratory reports; density evidence; water balance |
-| `cp_direct_emissions` | substrate_preparation; thermal_conditioning; metallic_coating | direct air emissions | continuous monitor, stack test, or permit mass-flow calculation | stack id; species; concentration; flow; oxygen basis; operating hours; method; detection limit; production assignment | quality-assured monitoring or documented regulatory calculation | kg species | continuous monitor or prescribed test frequency | representative operating conditions in production period | every included emission point | concentration times corrected gas flow and operating time; allocate to represented production | calibration; accredited test report; uncertainty and non-detect treatment |
-| `cp_residues` | all applicable processes | spent baths, paint, scrap, ash, dross, oil, sludge, and off-spec product | weighbridge ticket, container log, manifest, and analysis | exact residue; gross/tare/net mass; dry solids if relevant; composition; date; destination; waste/co-product status | weigh each outgoing lot or calibrated container | kg; dry-solids fraction where relevant | each removal | same period as production | all included processes at the reporting site | sum by exact residue; correct storage inventory changes | scale calibration; transfer document; laboratory analysis; receiver confirmation |
-| `cp_packaging` | finishing_packaging | supplied steel strap and kraft paper | packaging bill, issue record, or count-to-mass record | component; supplier; unit mass; count or length; issued quantity; product lot | weigh representative units and multiply by issued count/length | kg | each packaging lot or monthly issue | same period as production | packaging supplied with accepted product | sum exact components supplied with accepted product; exclude from reference-product mass | purchase records; unit-mass checks; packaging specification |
+| `cp_material_mass` | all applicable production processes | substrate, intermediate, cladding sheet, and accepted product mass | scale ticket, coil record, production record, or dimensional calculation | timestamp; material or coil id; product grade; route; gross/tare/net mass; dimensions; density if calculated; accepted/rejected status | calibrated weighing preferred; dimensional calculation only with verified dimensions and density. sum by product-route lot; correct opening/closing work in progress; normalize to accepted mass | kg | each receipt, transfer, and released lot | representative 12 consecutive months; shorter period justified | all included lines at the reporting site | per 1000 kg reference flow | calibration records; lot traceability; reconciliation to production ledger |
+| `cp_energy_metering` | all applicable processes | alternating-current electricity | meter or invoice submeter record | meter id; timestamp; opening/closing reading; kWh; voltage; supplier/market; shared-meter allocation key | dedicated meter preferred; documented engineering allocation otherwise. subtract opening from closing; allocate shared use; convert at 3.6 MJ/kWh | kWh retained and MJ reported | continuous or monthly reading | same period as production | all included lines and assigned auxiliaries | per 1000 kg reference flow | meter calibration or invoice reconciliation; allocation worksheet |
+| `cp_fuel_metering` | thermal_conditioning; metallic_coating; organic_coating | gaseous natural gas | corrected gas meter and supplier quality record | meter id; volume; temperature; pressure; moisture basis; calorific value; carbon content when available; allocation key | corrected meter reading with supplier statement. allocate corrected volume to process; retain quality data for emission calculation | m3 at declared conditions | continuous or monthly reading | same period as production | all included combustion units | per 1000 kg reference flow | meter verification; supplier statement; fuel-to-stack reconciliation |
+| `cp_process_chemicals` | substrate_preparation; metallic_coating; organic_coating; mechanical_further_working; finishing_packaging; wastewater_treatment | acids, alkalis, coating metals, gases, paints, oils, and treatment chemicals | purchase, tank, bath, issue, and stock records | exact product; supplier; concentration/purity; batch; opening stock; receipts; returns; closing stock; process destination | material balance by exact purchased product. receipts plus opening stock minus closing stock, returns, and unrelated use | kg or m3 at declared conditions | each delivery and issue; monthly stock close | same period as production | all included processes at the reporting site | per 1000 kg reference flow | invoices; stock counts; bath analysis; supplier technical and safety data |
+| `cp_water_effluent` | substrate_preparation; wastewater_treatment | supplied water and process wastewater | water and effluent meter, tank, or permit record | meter id; mass or volume; density and reference conditions when converting; source; recirculated volume; discharge point; pH; temperature; conductivity; relevant pollutant concentrations | dedicated meter preferred; tank balance only when documented. net external make-up; do not count internal recirculation as new input; align influent and effluent boundaries | kg for Process Water; m3 for UUID-unresolved wastewater rows; preserve measured volume and density when converting | continuous or batch; at least monthly summary | same period as production | all included water-use and discharge points | per 1000 kg reference flow | meter checks; laboratory reports; density evidence; water balance |
+| `cp_direct_emissions` | substrate_preparation; thermal_conditioning; metallic_coating | direct air emissions | continuous monitor, stack test, or permit mass-flow calculation | stack id; species; concentration; flow; oxygen basis; operating hours; method; detection limit; production assignment | quality-assured monitoring or documented regulatory calculation. concentration times corrected gas flow and operating time; allocate to represented production | kg species | continuous monitor or prescribed test frequency | representative operating conditions in production period | every included emission point | per 1000 kg reference flow | calibration; accredited test report; uncertainty and non-detect treatment |
+| `cp_residues` | all applicable processes | spent baths, paint, scrap, ash, dross, oil, sludge, and off-spec product | weighbridge ticket, container log, manifest, and analysis | exact residue; gross/tare/net mass; dry solids if relevant; composition; date; destination; waste/co-product status | weigh each outgoing lot or calibrated container. sum by exact residue; correct storage inventory changes | kg; dry-solids fraction where relevant | each removal | same period as production | all included processes at the reporting site | per 1000 kg reference flow | scale calibration; transfer document; laboratory analysis; receiver confirmation |
+| `cp_packaging` | finishing_packaging | supplied steel strap and kraft paper | packaging bill, issue record, or count-to-mass record | component; supplier; unit mass; count or length; issued quantity; product lot | weigh representative units and multiply by issued count/length. sum exact components supplied with accepted product; exclude from reference-product mass | kg | each packaging lot or monthly issue | same period as production | packaging supplied with accepted product | per 1000 kg reference flow | purchase records; unit-mass checks; packaging specification |
 | `cp_coating_measurement` | metallic_coating; organic_coating; finishing_packaging | retained coating, cladding, passivation, and oil | product test and line-control record | product id; side; area; coating mass or thickness; method; density; retained layer material; acceptance result | specified gravimetric, XRF, beta-backscatter, wet-chemical, or validated thickness method | g/m2, micrometre, and calculated kg | each product campaign at specification frequency | same period as production | each represented product specification | production-weighted result by exact product specification | calibrated instrument; test method; duplicate samples; acceptance record |
 
 ### Calculation Rules

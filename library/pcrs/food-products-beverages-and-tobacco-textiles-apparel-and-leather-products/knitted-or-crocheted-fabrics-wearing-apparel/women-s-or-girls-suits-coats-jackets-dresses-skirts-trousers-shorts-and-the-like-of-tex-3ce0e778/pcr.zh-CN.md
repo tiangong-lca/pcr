@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门处 1 kg 验收合格的已包装成衣 |
 | How well | 符合申报的服装规格、参考尺码或尺码分布、纤维组成、织物结构、整理方式、质量验收准则和包装配置 |
 | How long or cycle | 一个申报生产批次或具有代表性的年度生产期；不表示消费者使用寿命 |
-| reference_flow_link | 验收输出质量与下列 Tiangong CPC 28233 产品流一一对应 |
+| reference_flow_link | `finished_packaged_garment_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 非针织或钩编而成的纺织品女装、女童装、外衣、夹克衫、礼服、裙子、长裤、短裤及其类似物品 `27320bfc-4629-4ed1-8139-2abf1f1ea14e` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 服装子类别；女式或女童尺码基准；各部件纤维组成；面料结构；里料、衬料和填料是否存在；辅料规格；湿整理状态；干整理状态；生产地域；设施；批次或参考期；成品净质量；包装配置 |
 
 构建前景数据包时，每项必需限定信息都必须在元数据、产品描述、参考流备注或等效受控字段中声明。验收包装输出质量不含可重复使用的运输资产，但包含随产品离厂的一次性包装；还应分别报告产品质量和包装质量。
+
+产品及交付条件　验收输出质量与下列 Tiangong CPC 28233 产品流一一对应
 
 ## 4. 计量与单位规则
 
@@ -107,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：裁剪批次领用实测质量减去退回受控库存的未使用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -122,7 +124,7 @@ sync_with: pcr.en-US.md
 - 数量规则：裁剪批次领用里料实测质量减去退回受控库存的未使用里料；仅 BOM 确认无里料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -137,7 +139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：裁剪批次领用衬料实测质量减去退回受控库存的未使用衬料；仅 BOM 确认无衬料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -152,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次裁剪实测电耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_electricity`
@@ -175,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至缝制的合格面料裁片实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -190,7 +192,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至缝制的合格里料裁片实测质量；仅未指定里料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -205,7 +207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至缝制的合格衬料裁片实测质量；仅未指定衬料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -222,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：裁剪批次产生的面料边角料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -237,7 +239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：裁剪批次产生的里料边角料实测质量；仅未使用里料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -252,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：裁剪批次产生的衬料边角料实测质量；仅未使用衬料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_and_bom`
@@ -275,7 +277,7 @@ sync_with: pcr.en-US.md
 - 数量规则：缝制接收的面料裁片实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -290,7 +292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：缝制接收的里料裁片实测质量；仅未指定里料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -305,7 +307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：缝制接收的衬料裁片实测质量；仅未指定衬料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -320,7 +322,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用线质量减去退回受控库存的未用线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -335,7 +337,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装于合格和不合格件的拉链实测质量；仅 BOM 确认无拉链时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -350,7 +352,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装于合格和不合格件的纽扣实测质量；仅 BOM 确认无纽扣时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -365,7 +367,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装于合格和不合格件的护理标签实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -380,7 +382,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次缝制与组装实测电耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_electricity`
@@ -403,7 +405,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至下一过程的组装成衣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -420,7 +422,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次产生的缝纫线废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sewing_materials`
@@ -443,7 +445,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入成衣湿整理的组装成衣实测质量；仅本过程不适用时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -458,7 +460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：成衣湿整理批次实测供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -473,7 +475,7 @@ sync_with: pcr.en-US.md
 - 数量规则：成衣湿整理批次实测电耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -488,7 +490,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供给成衣湿整理批次的实测蒸汽；仅未使用蒸汽时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -503,7 +505,7 @@ sync_with: pcr.en-US.md
 - 数量规则：成衣湿整理批次投加的洗涤剂配方实测质量；仅配方确认无洗涤剂时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -526,7 +528,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至熨烫的合格湿整理成衣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -543,7 +545,7 @@ sync_with: pcr.en-US.md
 - 数量规则：成衣湿整理批次实测排放废水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -558,7 +560,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于成衣湿整理的实测污泥质量；仅未产生可归属现场污泥时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
@@ -581,7 +583,7 @@ sync_with: pcr.en-US.md
 - 数量规则：未经过成衣湿整理而进入熨烫的组装成衣实测质量；采用湿整理路径时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_and_quality`
@@ -596,7 +598,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入熨烫的湿整理成衣实测质量；未进行成衣湿整理时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_and_quality`
@@ -611,7 +613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次熨烫与最终质检实测电耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_and_quality`
@@ -626,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供给生产批次熨烫的实测蒸汽；仅未使用蒸汽时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_and_quality`
@@ -649,7 +651,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终质量检验验收的未包装成衣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_and_quality`
@@ -666,7 +668,7 @@ sync_with: pcr.en-US.md
 - 数量规则：未返回合格生产的不合格成衣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_and_quality`
@@ -689,7 +691,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装接收的合格未包装成衣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -704,7 +706,7 @@ sync_with: pcr.en-US.md
 - 数量规则：运输批次消耗的 LDPE 成衣胶袋实测质量；仅无此包装时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -719,7 +721,7 @@ sync_with: pcr.en-US.md
 - 数量规则：运输批次消耗的纸吊牌实测质量；仅未使用纸吊牌时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -734,7 +736,7 @@ sync_with: pcr.en-US.md
 - 数量规则：运输批次使用的瓦楞纸板箱实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -749,7 +751,7 @@ sync_with: pcr.en-US.md
 - 数量规则：托盘实测质量除以有文件支持的预期使用次数后分配至运输批次；仅未使用木托盘时为零
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_materials`
@@ -764,7 +766,7 @@ sync_with: pcr.en-US.md
 - 数量规则：运输批次消耗的 LDPE 收缩膜实测质量；仅未使用收缩膜时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -779,7 +781,7 @@ sync_with: pcr.en-US.md
 - 数量规则：运输批次包装实测电耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -797,12 +799,14 @@ sync_with: pcr.en-US.md
 
 验收合格的已包装成衣作为参考产品在工厂门离开前景系统。其身份为经双核确认、以质量为定量参考的 Tiangong CPC 28233 产品流。
 
+产出计量　验收包装输出实测质量；归一化后恰为 1 kg。
+
 - 选定流：非针织或钩编而成的纺织品女装、女童装、外衣、夹克衫、礼服、裙子、长裤、短裤及其类似物品 `27320bfc-4629-4ed1-8139-2abf1f1ea14e`
 - 流属性/单位：Mass / kg
-- 数量规则：验收包装输出实测质量；归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：工厂门处 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_output`
@@ -819,7 +823,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装过程产生的废成衣胶袋膜实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -834,7 +838,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装过程产生的废收缩膜实测质量；仅未使用收缩膜时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -849,7 +853,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装过程产生的废纸吊牌实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -864,7 +868,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装过程产生的废瓦楞纸板实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的已包装成衣
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_materials`
@@ -884,17 +888,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cutting_mass_and_bom` | `material_cutting` | 面料投入、裁片转移和分类边角料 | BOM、仓库领退料、批次转移和校准秤记录 | batch_id; product_reference; size_distribution; component_id; fibre_composition; fabric_construction; issued_mass_kg; returned_mass_kg; transferred_mass_kg; offcut_mass_kg; waste_destination | 将 BOM 和仓库移动与合格裁片及各边角料直接称量核对 | kg | 每个裁剪批次 | 申报参考期内全部批次 | 每个纳入的裁剪场址和受控承包商 | 按产品参考和材料部件汇总，再用 `calc_normalize_to_reference_mass` 归一化 | 秤具校准、签字领退料单、转移单、废物票据和 BOM 修订版 |
-| `cp_cutting_electricity` | `material_cutting` | 裁剪电力 | 收费电表、分表或设备能耗记录 | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; allocation_driver | 优先专用计量，否则采用 `calc_shared_meter_allocation` | kWh | 每批或按月分配至批次 | 与输出质量相同期间 | 每个纳入裁剪场址 | 汇总专用耗电或分配共用耗电后归一化 | 电表校准、账单、设备日志和分配工作表 |
-| `cp_sewing_materials` | `sewing_assembly` | 裁片、缝纫线、辅料、组装输出和线废料 | BOM、产线领退料、转移和校准秤记录 | batch_id; component_id; material_specification; issued_mass_kg; returned_mass_kg; installed_mass_kg; output_mass_kg; waste_mass_kg | 将 BOM 与产线领用、退回、验收输出和缝纫线废料单独称量核对 | kg | 每个缝制批次 | 申报参考期内全部批次 | 每个纳入缝制场址和受控承包商 | 按部件和产品参考汇总后归一化 | BOM 修订版、签字物料票据、秤具校准和转移记录 |
-| `cp_sewing_electricity` | `sewing_assembly` | 缝制电力 | 分表或设备能耗记录 | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; accepted_units; accepted_mass_kg | 优先专用计量，否则采用单位分配和 `calc_shared_meter_allocation` | kWh | 每批或按月分配至批次 | 与输出质量相同期间 | 每个纳入缝制场址 | 汇总或分配至验收件数，再按验收质量归一化 | 电表校准、生产计数和分配工作表 |
-| `cp_wet_finishing_records` | `garment_wet_finishing` | 成衣装载、水、电力、蒸汽、洗涤剂、合格输出、废水和污泥 | 配方、批次单、公用工程计量、加料、排水和废物记录 | batch_id; garment_input_mass_kg; water_m3; electricity_kwh; steam_mj; detergent_mass_kg; accepted_output_mass_kg; wastewater_m3; sludge_mass_kg; sludge_basis; destination | 读取专用批次记录和计量；保留配方身份以及不存在交换的零声明 | kg; m3; kWh; MJ | 每个湿整理批次 | 申报参考期内所有适用批次 | 每个纳入湿整理场址和受控承包商 | 按产品参考汇总并归一化；共用批次按处理服装质量分配 | 计量和秤具校准、签字配方、加料日志、排水记录和废物联单 |
-| `cp_pressing_and_quality` | `pressing_quality_control` | 成衣转移、电力、蒸汽、验收输出和不合格成衣废物 | 批次转移、公用工程计量、检验和校准秤记录 | batch_id; input_route; input_mass_kg; electricity_kwh; steam_mj; accepted_mass_kg; rejected_mass_kg; rework_return_mass_kg; disposition | 将转移投入与验收输出、返修退回和最终淘汰单独称量核对 | kg; kWh; MJ | 每批 | 申报参考期内全部批次 | 每个纳入熨烫与检验场址 | 按产品参考汇总并归一化；共用公用工程按处理质量分配 | 计量和秤具校准、检验放行、淘汰去向和返修记录 |
-| `cp_packaging_materials` | `packaging` | 未包装成衣、各包装材料、包装电力和各包装废料流 | 包装 BOM、仓库领退料、运输批次、托盘登记、计量和废物记录 | shipment_lot; product_reference; unpackaged_mass_kg; material_id; issued_mass_kg; returned_mass_kg; scrap_mass_kg; packed_mass_kg; pallet_mass_kg; expected_reuses; electricity_kwh | 各包装材料分别核对；保留托盘重复使用证据并分别称量各废料 | kg; kWh | 每个运输批次 | 申报参考期内全部运输批次 | 每个纳入包装场址 | 按材料汇总净消耗，计算可重复托盘份额，分配至包装质量后归一化 | 包装规格、领退料票据、秤具校准、托盘池记录、电表和废物票据 |
+| `cp_cutting_mass_and_bom` | `material_cutting` | 面料投入、裁片转移和分类边角料 | BOM、仓库领退料、批次转移和校准秤记录 | batch_id; product_reference; size_distribution; component_id; fibre_composition; fabric_construction; issued_mass_kg; returned_mass_kg; transferred_mass_kg; offcut_mass_kg; waste_destination | 将 BOM 和仓库移动与合格裁片及各边角料直接称量核对。按产品参考和材料部件汇总，再用 `calc_normalize_to_reference_mass` 归一化 | kg | 每个裁剪批次 | 申报参考期内全部批次 | 每个纳入的裁剪场址和受控承包商 | 每 1 kg 参考流 | 秤具校准、签字领退料单、转移单、废物票据和 BOM 修订版 |
+| `cp_cutting_electricity` | `material_cutting` | 裁剪电力 | 收费电表、分表或设备能耗记录 | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; allocation_driver | 优先专用计量，否则采用 `calc_shared_meter_allocation`。汇总专用耗电或分配共用耗电后归一化 | kWh | 每批或按月分配至批次 | 与输出质量相同期间 | 每个纳入裁剪场址 | 每 1 kg 参考流 | 电表校准、账单、设备日志和分配工作表 |
+| `cp_sewing_materials` | `sewing_assembly` | 裁片、缝纫线、辅料、组装输出和线废料 | BOM、产线领退料、转移和校准秤记录 | batch_id; component_id; material_specification; issued_mass_kg; returned_mass_kg; installed_mass_kg; output_mass_kg; waste_mass_kg | 将 BOM 与产线领用、退回、验收输出和缝纫线废料单独称量核对。按部件和产品参考汇总后归一化 | kg | 每个缝制批次 | 申报参考期内全部批次 | 每个纳入缝制场址和受控承包商 | 每 1 kg 参考流 | BOM 修订版、签字物料票据、秤具校准和转移记录 |
+| `cp_sewing_electricity` | `sewing_assembly` | 缝制电力 | 分表或设备能耗记录 | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; accepted_units; accepted_mass_kg | 优先专用计量，否则采用单位分配和 `calc_shared_meter_allocation`。汇总或分配至验收件数，再按验收质量归一化 | kWh | 每批或按月分配至批次 | 与输出质量相同期间 | 每个纳入缝制场址 | 每 1 kg 参考流 | 电表校准、生产计数和分配工作表 |
+| `cp_wet_finishing_records` | `garment_wet_finishing` | 成衣装载、水、电力、蒸汽、洗涤剂、合格输出、废水和污泥 | 配方、批次单、公用工程计量、加料、排水和废物记录 | batch_id; garment_input_mass_kg; water_m3; electricity_kwh; steam_mj; detergent_mass_kg; accepted_output_mass_kg; wastewater_m3; sludge_mass_kg; sludge_basis; destination | 读取专用批次记录和计量；保留配方身份以及不存在交换的零声明。按产品参考汇总并归一化；共用批次按处理服装质量分配 | kg; m3; kWh; MJ | 每个湿整理批次 | 申报参考期内所有适用批次 | 每个纳入湿整理场址和受控承包商 | 每 1 kg 参考流 | 计量和秤具校准、签字配方、加料日志、排水记录和废物联单 |
+| `cp_pressing_and_quality` | `pressing_quality_control` | 成衣转移、电力、蒸汽、验收输出和不合格成衣废物 | 批次转移、公用工程计量、检验和校准秤记录 | batch_id; input_route; input_mass_kg; electricity_kwh; steam_mj; accepted_mass_kg; rejected_mass_kg; rework_return_mass_kg; disposition | 将转移投入与验收输出、返修退回和最终淘汰单独称量核对。按产品参考汇总并归一化；共用公用工程按处理质量分配 | kg; kWh; MJ | 每批 | 申报参考期内全部批次 | 每个纳入熨烫与检验场址 | 每 1 kg 参考流 | 计量和秤具校准、检验放行、淘汰去向和返修记录 |
+| `cp_packaging_materials` | `packaging` | 未包装成衣、各包装材料、包装电力和各包装废料流 | 包装 BOM、仓库领退料、运输批次、托盘登记、计量和废物记录 | shipment_lot; product_reference; unpackaged_mass_kg; material_id; issued_mass_kg; returned_mass_kg; scrap_mass_kg; packed_mass_kg; pallet_mass_kg; expected_reuses; electricity_kwh | 各包装材料分别核对；保留托盘重复使用证据并分别称量各废料。按材料汇总净消耗，计算可重复托盘份额，分配至包装质量后归一化 | kg; kWh | 每个运输批次 | 申报参考期内全部运输批次 | 每个纳入包装场址 | 每 1 kg 参考流 | 包装规格、领退料票据、秤具校准、托盘池记录、电表和废物票据 |
 | `cp_reference_output` | `packaging` | CPC 28233 验收包装产品 | 最终放行、校准秤和运输记录 | batch_id; shipment_lot; product_reference; garment_subcategory; size_basis; fibre_composition; net_product_mass_kg; disposable_packaging_mass_kg; accepted_packaged_mass_kg; rejected_mass_kg | 包装后称量验收放行产品；分别报告成衣净质量和一次性包装质量 | kg | 每个运输批次 | 申报参考期内全部验收输出 | 每个纳入工厂门 | 汇总验收质量并将清单归一化为恰好 1 kg | 最终放行签字、秤具校准、装箱单和生产件数核对 |
 
 ### 计算规则

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net grape juice, excluding packaging mass"
   how_well: "Conforming released product with declared route, soluble-solids basis, clear/cloudy state, preservation method, packaging format and storage condition"
   how_long_or_cycle: "One production and release cycle ending at the factory gate; no service duration is assigned to the beverage"
-  reference_flow_link: "rf_grape_juice"
+  reference_flow_link: "released_grape_juice_output"
 system_boundary:
   rules:
     - rule_id: boundary_product_identity
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use representative upstream datasets for grapes, purchased concentrate or juice intermediates, water, energy carriers, processing aids, cleaning materials and packaging. Disclose geography, technology, time, allocation and data-quality mismatches."
   disclosure: "Declare route, starting material, included unit operations, outsourced operations, concentration/reconstitution steps, preservation and filling method, storage condition, product and packaging state, cut-offs, co-product destinations and excluded life-cycle stages."
 reference_flow_definition:
-  reference_amount: "1 kg net as-received grape juice at the factory gate"
+  reference_amount: "1"
   product_flow_ref:
     name: "Grape juice"
     uuid: "d030caf4-ad0f-4371-8e04-b15ce67cc4fb"
@@ -179,7 +179,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -206,7 +206,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -232,7 +232,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -258,14 +258,14 @@ process_inventory:
           name: "Prepared grapes for extraction (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure the mass transferred after sorting and preparation and retain the link to the receiving lot."
+          description: "Measure the mass transferred after sorting and preparation and retain the link to the receiving lot. Source basis — per kg accepted grapes or per 1 kg released net grape juice, with basis declared."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted grapes or per 1 kg released net grape juice, with basis declared"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_batch_records
@@ -283,7 +283,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -309,7 +309,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -335,14 +335,14 @@ process_inventory:
           name: "Prepared grapes for extraction (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Link the measured prepared-grape transfer from the preceding process and preserve lot identity."
+          description: "Link the measured prepared-grape transfer from the preceding process and preserve lot identity. Source basis — per kg extracted juice intermediate."
           amount:
             expression: "measured mass entering extraction"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg extracted juice intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_batch_records
@@ -360,7 +360,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -386,7 +386,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -413,7 +413,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -439,14 +439,14 @@ process_inventory:
           name: "Grape juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure intermediate juice mass and concentration after the declared extraction and conditioning steps."
+          description: "Measure intermediate juice mass and concentration after the declared extraction and conditioning steps. Source basis — per extraction batch and per 1 kg released net grape juice."
           amount:
             expression: "measured intermediate mass with separately recorded soluble-solids or concentration result"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per extraction batch and per 1 kg released net grape juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_batch_records
@@ -465,7 +465,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -491,7 +491,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -517,14 +517,14 @@ process_inventory:
           name: "Grape juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record feed mass and concentration immediately before concentration."
+          description: "Record feed mass and concentration immediately before concentration. Source basis — per kg concentrate produced."
           amount:
             expression: "measured feed mass with measured soluble-solids or concentration result"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg concentrate produced"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_batch_records
@@ -542,7 +542,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -568,14 +568,14 @@ process_inventory:
           name: "Grape-juice concentrate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure concentrate mass and final concentration; record recovered aroma or components separately where relevant."
+          description: "Measure concentrate mass and final concentration; record recovered aroma or components separately where relevant. Source basis — per concentration batch and per 1 kg released net grape juice."
           amount:
             expression: "measured concentrate mass with measured concentration"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per concentration batch and per 1 kg released net grape juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_batch_records
@@ -595,7 +595,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -627,7 +627,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -655,7 +655,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -683,14 +683,14 @@ process_inventory:
           name: "Reconstituted grape juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure output mass and verify the route-specific product specification without assuming a fixed formulation across concentrate lots."
+          description: "Measure output mass and verify the route-specific product specification without assuming a fixed formulation across concentrate lots. Source basis — per reconstitution batch."
           amount:
             expression: "calculated batch mass reconciled to measured transfer mass and concentration result"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per reconstitution batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_intermediate_batch_records
@@ -710,7 +710,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -736,14 +736,14 @@ process_inventory:
           name: "Grape juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the mass, route, concentration, clear/cloudy state and transfer source of juice entering the final preservation and filling system."
+          description: "Record the mass, route, concentration, clear/cloudy state and transfer source of juice entering the final preservation and filling system. Source basis — per filling batch."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per filling batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_batch_records
@@ -761,7 +761,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -788,7 +788,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -814,7 +814,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -842,13 +842,13 @@ process_inventory:
           flow_ref:
             uuid: "d030caf4-ad0f-4371-8e04-b15ce67cc4fb"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference product. Record accepted net product mass after all in-scope losses and keep packaging mass separate."
+          description: "This is the reference product. Record accepted net product mass after all in-scope losses and keep packaging mass separate. Output measurement — exactly 1 kg net released grape juice after normalization."
           amount:
-            expression: "exactly 1 kg net released grape juice after normalization"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -868,7 +868,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net grape juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -896,14 +896,14 @@ process_inventory:
           flow_ref:
             uuid: "d030caf4-ad0f-4371-8e04-b15ce67cc4fb"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record product mass, packaging configuration, storage temperature class and storage duration before factory-gate dispatch."
+          description: "Record product mass, packaging configuration, storage temperature class and storage duration before factory-gate dispatch. Source basis — per 1 kg grape juice dispatched."
           amount:
             expression: "measured net product entering storage"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg grape juice dispatched"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_storage_dispatch_records
@@ -914,13 +914,13 @@ process_inventory:
           name: "Electricity supplied at facility gate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Energy / kWh (Tiangong flow-property UUID unresolved)"
-          description: "Record metered or allocated electricity for chilled or frozen storage and material-handling equipment before dispatch."
+          description: "Record metered or allocated electricity for chilled or frozen storage and material-handling equipment before dispatch. Source basis — per 1 kg grape juice dispatched."
           amount:
             expression: "measured electricity multiplied by documented storage allocation share"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg grape juice dispatched"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -954,7 +954,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -998,84 +998,84 @@ dataset_production:
       flow_role: "Grapes, concentrate, processing aids and cleaning materials"
       record_type: "Weighbridge, receiving, formulation, stock issue and lot records"
       raw_fields: "material identity; supplier; lot; origin; route; gross/tare/net mass; concentration; moisture or active basis; timestamp; batch"
-      collection_method: "Calibrated scale or verified inventory issue reconciled to production batch"
+      collection_method: "Calibrated scale or verified inventory issue reconciled to production batch. Sum net material by batch and route; subtract documented returns; normalize to released net product mass"
       unit: "kg and declared concentration basis"
       frequency: "Each lot or batch"
       temporal_coverage: "Entire representative production period"
       site_scope: "Each foreground facility and outsourced operation included in scope"
-      aggregation_rule: "Sum net material by batch and route; subtract documented returns; normalize to released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; supplier certificate where relevant; lot traceability; reconciliation sign-off"
     - protocol_id: cp_water_records
       process_id: "all_applicable_processes"
       flow_role: "Ingredient, reconstitution, process, cleaning and utility water"
       record_type: "Meter, batch formulation and quality-test records"
       raw_fields: "meter start/end; water use; batch; source; treatment; quality result; timestamp"
-      collection_method: "Calibrated meter preferred; batch tank or engineering calculation only when documented"
+      collection_method: "Calibrated meter preferred; batch tank or engineering calculation only when documented. Convert to mass with documented density when needed; allocate shared use by a recorded causal driver"
       unit: "kg or m3 with measured density/conversion"
       frequency: "Each batch or meter interval"
       temporal_coverage: "Entire representative production period"
       site_scope: "Each facility; separate major use and reconstitution water"
-      aggregation_rule: "Convert to mass with documented density when needed; allocate shared use by a recorded causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; water-quality result; completeness reconciliation"
     - protocol_id: cp_energy_records
       process_id: "all_applicable_processes"
       flow_role: "Electricity, fuels, steam, heat, cooling and compressed utilities"
       record_type: "Meter, sub-meter, invoice and equipment-log records"
       raw_fields: "carrier; meter start/end; quantity; unit; heating-value basis; batch or period; equipment; allocation driver"
-      collection_method: "Direct metering preferred; documented allocation from facility meter where sub-metering is unavailable"
+      collection_method: "Direct metering preferred; documented allocation from facility meter where sub-metering is unavailable. Preserve carriers; subtract unrelated loads; allocate shared utilities by metered time, mass throughput or documented engineering driver"
       unit: "carrier unit, kWh or MJ"
       frequency: "Continuous, batch or billing interval"
       temporal_coverage: "Entire representative production period including seasonal operation"
       site_scope: "Each facility and in-scope utility system"
-      aggregation_rule: "Preserve carriers; subtract unrelated loads; allocate shared utilities by metered time, mass throughput or documented engineering driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; conversion-factor source; allocation review"
     - protocol_id: cp_intermediate_batch_records
       process_id: "grape_receipt_preparation_juice_extraction_conditioning_juice_concentration_juice_reconstitution_preservation_filling"
       flow_role: "Prepared grapes, juice, concentrate, condensate and transfers"
       record_type: "Batch sheet, tank level, scale, flow meter and laboratory records"
       raw_fields: "batch; input/output mass or volume; density; soluble solids or concentration; route; tank; timestamp; recovered components"
-      collection_method: "Calibrated mass or flow measurement linked to representative sampling"
+      collection_method: "Calibrated mass or flow measurement linked to representative sampling. Reconcile transfers and calculate route-specific yields from measured states"
       unit: "kg plus declared analytical unit"
       frequency: "Each batch and transfer"
       temporal_coverage: "Entire representative production period"
       site_scope: "Each relevant process line"
-      aggregation_rule: "Reconcile transfers and calculate route-specific yields from measured states"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; sampling method; laboratory QA; batch sign-off"
     - protocol_id: cp_residue_wastewater_records
       process_id: "all_applicable_processes"
       flow_role: "Rejects, pomace, lees, off-spec product, packaging scrap, wastewater and treatment outputs"
       record_type: "Scale, container, manifest, meter, treatment and destination records"
       raw_fields: "stream; mass or volume; density; moisture; composition; destination; waste/co-product status; date; batch"
-      collection_method: "Direct weighing or metering; documented water balance only for unmetered wastewater"
+      collection_method: "Direct weighing or metering; documented water balance only for unmetered wastewater. Aggregate separately by stream, state and destination; do not net co-products against inputs"
       unit: "kg or m3 with conversion"
       frequency: "Each shipment, batch or meter interval"
       temporal_coverage: "Entire representative production period"
       site_scope: "Each facility and destination"
-      aggregation_rule: "Aggregate separately by stream, state and destination; do not net co-products against inputs"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale/meter calibration; transfer document; treatment record; destination confirmation"
     - protocol_id: cp_packaging_release_records
       process_id: "preservation_filling"
       flow_role: "Packaging and released product"
       record_type: "Packaging bill of materials, filling counter, net-content, scale, QA release and rejection records"
       raw_fields: "SKU; packaging component; material; component mass; units filled; net content; accepted/rejected quantity; batch; release status"
-      collection_method: "Verified bill of materials plus calibrated net-mass and line-count records"
+      collection_method: "Verified bill of materials plus calibrated net-mass and line-count records. Convert counts to mass by verified component mass; normalize accepted net juice separately from packaging"
       unit: "kg and item count"
       frequency: "Each SKU and batch"
       temporal_coverage: "Entire representative production period"
       site_scope: "Each filling line and product configuration"
-      aggregation_rule: "Convert counts to mass by verified component mass; normalize accepted net juice separately from packaging"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; bill-of-material revision; release certificate; reconciliation"
     - protocol_id: cp_storage_dispatch_records
       process_id: "finished_storage"
       flow_role: "Stored product, storage energy, loss and dispatch"
       record_type: "Warehouse inventory, temperature, time, meter and dispatch records"
       raw_fields: "batch; mass; entry/exit time; temperature class; meter quantity; loss; destination"
-      collection_method: "Inventory transaction linked to monitored storage condition and meter period"
+      collection_method: "Inventory transaction linked to monitored storage condition and meter period. Allocate energy by occupied mass-time or another documented causal driver; reconcile entry, dispatch and loss"
       unit: "kg, h or day, temperature and kWh"
       frequency: "Each lot and meter interval"
       temporal_coverage: "Entire in-scope storage period"
       site_scope: "Each ambient, chilled or frozen zone"
-      aggregation_rule: "Allocate energy by occupied mass-time or another documented causal driver; reconcile entry, dispatch and loss"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Temperature log; meter evidence; inventory reconciliation; dispatch record"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1160,6 +1160,15 @@ dataset_production:
         - "residence time"
         - "total occupied mass-time"
       output: "storage electricity per kg dispatched product"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -1284,19 +1293,19 @@ data_sources:
     used_for: "LCI scope, inventory normalization, allocation hierarchy, reporting, interpretation and review framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:938d437f1dc197e226fe65fe47c984b2c2aa10a9ec47d4127d345a6f8568abf9"
+  source_sha256: "sha256:3e315993d3b5decc4f4dc56a697f8cd68063404cb5b1725c87087c2ddbfd1336"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6658"
+    - unit_id: "normative_6728"
       family: "system_boundary"
       span:
         start:
-          offset: 6658
-          line: 63
+          offset: 6728
+          line: 67
           column: 1
         end:
-          offset: 10004
-          line: 84
+          offset: 10074
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | For directly expressed juice, sound grapes measured at the processing-facility receiving point; for juice from concentrate, grape-juice concentrate and reconstitution water measured at the reconstitution facility receiving point; identify any upstream step brought into the foreground. |\n| starting_condition_role | The declared starting material is the first foreground technosphere input; its upstream production remains represented by a linked dataset rather than being recreated inside this PCR. |\n| product_classification_scope | Single-fruit grape juice corresponding to CPC 3.0 code 21434; classification is mapping context and does not override the semantic exclusions in this PCR. |\n| recursive_input_rule | When grape juice or grape-juice concentrate enters from outside the foreground system, record it as a purchased intermediate with route, concentration, origin and supplier-dataset reference; do not recursively model it as the same foreground output. |\n| upstream_dataset_requirement | Use representative upstream datasets for grapes, purchased concentrate or juice intermediates, water, energy carriers, processing aids, cleaning materials and packaging. Disclose geography, technology, time, allocation and data-quality mismatches. |\n| disclosure | Declare route, starting material, included unit operations, outsourced operations, concentration/reconstitution steps, preservation and filling method, storage condition, product and packaging state, cut-offs, co-product destinations and excluded life-cycle stages. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_product_identity` | Product scope | Include only unfermented grape juice made by a declared directly expressed or from-concentrate route. Keep nectars, mixed juices, fermented products and concentrate sold as the reference product outside this PCR. | `codex-cxs-247-2005`; `eu-directive-2001-112-ec` |\n| `boundary_factory_gate` | Foreground processes | Include receipt and preparation, juice recovery or reconstitution, all site clarification/stabilization operations, preservation, filling, in-scope storage, cleaning, utilities, wastewater generation, product losses and packaging used before the declared factory gate. | `codex-cxs-247-2005` |\n| `boundary_route_specificity` | Direct and from-concentrate routes | Model only operations actually performed. If concentrate or an intermediate is purchased, link its upstream dataset and do not add a fictitious concentration step at the reconstitution site. | `codex-cxs-247-2005`; `eu-directive-2001-112-ec` |\n| `boundary_food_safety_controls` | Safety-related operations | Record the actual preservation or pathogen-control operation and its monitored parameters. Apply jurisdiction-specific HACCP and pathogen-reduction requirements only where legally or contractually applicable. | `codex-cxs-247-2005`; `us-ecfr-21-cfr-120` |\n| `boundary_excluded_life_cycle` | Upstream and downstream stages | Vineyard cultivation, off-site production of purchased inputs, distribution after the factory gate, retail, use and end-of-life require linked datasets or explicit scope extension; they are not silently absorbed into the foreground inventory. | `iso-14044-2006` |\n\n"
       headings:
@@ -1315,12 +1324,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6658
-              line: 63
+              offset: 6728
+              line: 67
               column: 1
             end:
-              offset: 6679
-              line: 63
+              offset: 6749
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1335,16 +1344,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44659"
+    - unit_id: "normative_44944"
       family: "allocation"
       span:
         start:
-          offset: 44659
-          line: 853
+          offset: 44944
+          line: 877
           column: 1
         end:
-          offset: 46376
-          line: 863
+          offset: 46661
+          line: 887
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | Multi-output foreground processes | First avoid allocation by separately measuring and subdividing processes or by expanding the system only when the substituted function and linked dataset are explicitly justified. | `iso-14044-2006` |\n| `allocation_residue_status` | Pomace, seeds, stems, lees, recovered aroma, concentrate by-products and off-spec juice | Determine from the actual destination and applicable rules whether each output is waste, internal reuse or a co-product. Do not assign an avoided burden or co-product credit merely because a stream has a possible use. | `iso-14044-2006` |\n| `allocation_physical_then_other` | Unavoidable allocation | Use a documented causal physical relation where it represents the joint process. If no defensible physical relation exists, use another declared relation such as economic value with geography, period, prices, sensitivity and zero-value treatment disclosed. | `iso-14044-2006` |\n| `allocation_internal_recycling` | Internal juice recirculation, rework, water recovery and recovered heat | Keep internal loops inside the foreground process and count only net external inputs and outputs. Disclose loop losses and do not credit the same recovery twice. | `iso-14044-2006` |\n| `allocation_route_mix` | Datasets representing more than one production route or product configuration | Calculate route-specific inventories first and weight them by actual released net product mass for the declared production period. Do not average directly expressed and from-concentrate routes without route shares. | `iso-14044-2006` |\n\n"
       headings:
@@ -1363,12 +1372,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44659
-              line: 853
+              offset: 44944
+              line: 877
               column: 1
             end:
-              offset: 44699
-              line: 853
+              offset: 44984
+              line: 877
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1383,16 +1392,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57119"
+    - unit_id: "normative_58118"
       family: "validation"
       span:
         start:
-          offset: 57119
-          line: 903
+          offset: 58118
+          line: 928
           column: 1
         end:
-          offset: 60836
-          line: 921
+          offset: 61835
+          line: 946
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The selected reference product must resolve to Grape juice `d030caf4-ad0f-4371-8e04-b15ce67cc4fb`, a public state-100 Product flow classified as CPC 21434, with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg as the reference unit. |  |\n| `validate_product_scope` | Product identity | Reject datasets for grape nectar, mixed juice, concentrate sold as the product, fermented products or other excluded products; require the declared direct or from-concentrate route. | `codex-cxs-247-2005`; `eu-directive-2001-112-ec` |\n| `validate_reference_quantity` | Reference amount | Confirm exactly 1 kg net released grape juice after in-scope loss, with packaging mass excluded and all required qualifiers present. |  |\n| `validate_route_processes` | Process map | Require preservation and filling and every route-triggered conditional process; prohibit a fictitious concentration or extraction step when the corresponding intermediate is purchased. | `codex-cxs-247-2005`; `eu-directive-2001-112-ec` |\n| `validate_concentration_reconstitution` | Concentrated and from-concentrate routes | Require measured mass and concentration evidence for feed, concentrate, water, restored components, output and losses; do not accept an unsupported universal dilution factor. | `codex-cxs-247-2005`; `eu-directive-2001-112-ec` |\n| `validate_inventory_completeness` | Foreground inventory | Check grapes or concentrate, water by use, electricity, thermal carriers, processing aids, cleaning, packaging, products, residues, wastewater, losses and direct emissions; every omission must be explicitly zero, not applicable or outside scope. |  |\n| `validate_mass_balance` | Each route and process | Require a disclosed mass-balance residual, investigation threshold and reviewer decision; wet, dry, concentrated and diluted states shall be traceably converted. |  |\n| `validate_safety_control` | Preservation and release | Require actual preservation or pathogen-control parameters and release evidence. Where 21 CFR Part 120 applies, require the facility-specific hazard analysis, HACCP records and applicable pathogen-reduction evidence rather than assuming a generic treatment. | `codex-cxs-247-2005`; `us-ecfr-21-cfr-120` |\n| `validate_allocation` | Co-products and shared processes | Require output destination and waste/co-product status, allocation-avoidance review, selected allocation relation, parameters and sensitivity; reject automatic credits for possible but unverified uses. | `iso-14044-2006` |\n| `validate_route_weighting` | Multi-route or multi-SKU dataset | Require actual released-mass shares and route-specific inventories before aggregation; packaging and storage configurations must remain traceable. | `iso-14044-2006` |\n| `validate_uuid_resolution` | Inventory identity | The reference product and Mass support chain are resolved. Every other Tiangong inventory flow or property UUID remains unresolved until independently confirmed; no semantic candidate may be presented as an exact database identity. |  |\n| `validate_provisional_ranges` | QA ranges | Flag values outside a provisional guardrail for review, but do not substitute the guardrail for foreground data. Publication review must replace, explicitly accept, or remove each `reasoned_estimate` range. |  |\n| `validate_source_traceability` | Evidence | Every externally constrained boundary, identity, safety, quality or allocation rule must reference a listed source; web retrieval notes and Tiangong command traces must remain outside the PCR. |  |\n\n"
       headings:
@@ -1411,12 +1420,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57119
-              line: 903
+              offset: 58118
+              line: 928
               column: 1
             end:
-              offset: 57141
-              line: 903
+              offset: 58140
+              line: 928
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1435,350 +1444,350 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_6658"
+      unit_id: "normative_6728"
       source_span:
         start:
-          offset: 8378
-          line: 78
+          offset: 8448
+          line: 82
           column: 1
         end:
-          offset: 8691
-          line: 78
+          offset: 8761
+          line: 82
           column: 314
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6658"
+      unit_id: "normative_6728"
       source_span:
         start:
-          offset: 8692
-          line: 79
+          offset: 8762
+          line: 83
           column: 1
         end:
-          offset: 9036
-          line: 79
+          offset: 9106
+          line: 83
           column: 345
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_6658"
+      unit_id: "normative_6728"
       source_span:
         start:
-          offset: 9037
-          line: 80
+          offset: 9107
+          line: 84
           column: 1
         end:
-          offset: 9350
-          line: 80
+          offset: 9420
+          line: 84
           column: 314
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_food_safety_controls"
       identity_kind: "explicit"
-      unit_id: "normative_6658"
+      unit_id: "normative_6728"
       source_span:
         start:
-          offset: 9351
-          line: 81
+          offset: 9421
+          line: 85
           column: 1
         end:
-          offset: 9670
-          line: 81
+          offset: 9740
+          line: 85
           column: 320
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_excluded_life_cycle"
       identity_kind: "explicit"
-      unit_id: "normative_6658"
+      unit_id: "normative_6728"
       source_span:
         start:
-          offset: 9671
-          line: 82
+          offset: 9741
+          line: 86
           column: 1
         end:
-          offset: 10002
-          line: 82
+          offset: 10072
+          line: 86
           column: 332
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_44659"
+      unit_id: "normative_44944"
       source_span:
         start:
-          offset: 44772
-          line: 857
+          offset: 45057
+          line: 881
           column: 1
         end:
-          offset: 45037
-          line: 857
+          offset: 45322
+          line: 881
           column: 266
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_44659"
+      unit_id: "normative_44944"
       source_span:
         start:
-          offset: 45038
-          line: 858
+          offset: 45323
+          line: 882
           column: 1
         end:
-          offset: 45398
-          line: 858
+          offset: 45683
+          line: 882
           column: 361
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_then_other"
       identity_kind: "explicit"
-      unit_id: "normative_44659"
+      unit_id: "normative_44944"
       source_span:
         start:
-          offset: 45399
-          line: 859
+          offset: 45684
+          line: 883
           column: 1
         end:
-          offset: 45738
-          line: 859
+          offset: 46023
+          line: 883
           column: 340
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_44659"
+      unit_id: "normative_44944"
       source_span:
         start:
-          offset: 45739
-          line: 860
+          offset: 46024
+          line: 884
           column: 1
         end:
-          offset: 46031
-          line: 860
+          offset: 46316
+          line: 884
           column: 293
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_route_mix"
       identity_kind: "explicit"
-      unit_id: "normative_44659"
+      unit_id: "normative_44944"
       source_span:
         start:
-          offset: 46032
-          line: 861
+          offset: 46317
+          line: 885
           column: 1
         end:
-          offset: 46374
-          line: 861
+          offset: 46659
+          line: 885
           column: 343
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 57214
-          line: 907
+          offset: 58213
+          line: 932
           column: 1
         end:
-          offset: 57559
-          line: 907
+          offset: 58558
+          line: 932
           column: 346
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 57560
-          line: 908
+          offset: 58559
+          line: 933
           column: 1
         end:
-          offset: 57842
-          line: 908
+          offset: 58841
+          line: 933
           column: 283
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 57843
-          line: 909
+          offset: 58842
+          line: 934
           column: 1
         end:
-          offset: 58033
-          line: 909
+          offset: 59032
+          line: 934
           column: 191
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 58034
-          line: 910
+          offset: 59033
+          line: 935
           column: 1
         end:
-          offset: 58316
-          line: 910
+          offset: 59315
+          line: 935
           column: 283
     - pointer: "/validation_rules/4"
       rule_id: "validate_concentration_reconstitution"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 58317
-          line: 911
+          offset: 59316
+          line: 936
           column: 1
         end:
-          offset: 58631
-          line: 911
+          offset: 59630
+          line: 936
           column: 315
     - pointer: "/validation_rules/5"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 58632
-          line: 912
+          offset: 59631
+          line: 937
           column: 1
         end:
-          offset: 58943
-          line: 912
+          offset: 59942
+          line: 937
           column: 312
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 58944
-          line: 913
+          offset: 59943
+          line: 938
           column: 1
         end:
-          offset: 59163
-          line: 913
+          offset: 60162
+          line: 938
           column: 220
     - pointer: "/validation_rules/7"
       rule_id: "validate_safety_control"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 59164
-          line: 914
+          offset: 60163
+          line: 939
           column: 1
         end:
-          offset: 59525
-          line: 914
+          offset: 60524
+          line: 939
           column: 362
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 59526
-          line: 915
+          offset: 60525
+          line: 940
           column: 1
         end:
-          offset: 59809
-          line: 915
+          offset: 60808
+          line: 940
           column: 284
     - pointer: "/validation_rules/9"
       rule_id: "validate_route_weighting"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 59810
-          line: 916
+          offset: 60809
+          line: 941
           column: 1
         end:
-          offset: 60043
-          line: 916
+          offset: 61042
+          line: 941
           column: 234
     - pointer: "/validation_rules/10"
       rule_id: "validate_uuid_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 60044
-          line: 917
+          offset: 61043
+          line: 942
           column: 1
         end:
-          offset: 60332
-          line: 917
+          offset: 61331
+          line: 942
           column: 289
     - pointer: "/validation_rules/11"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 60333
-          line: 918
+          offset: 61332
+          line: 943
           column: 1
         end:
-          offset: 60590
-          line: 918
+          offset: 61589
+          line: 943
           column: 258
     - pointer: "/validation_rules/12"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 60591
-          line: 919
+          offset: 61590
+          line: 944
           column: 1
         end:
-          offset: 60834
-          line: 919
+          offset: 61833
+          line: 944
           column: 244
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6658"
+      unit_id: "normative_6728"
       source_span:
         start:
-          offset: 6658
-          line: 63
-          column: 1
-        end:
-          offset: 6679
-          line: 63
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6658"
-      source_span:
-        start:
-          offset: 6707
+          offset: 6728
           line: 67
           column: 1
         end:
-          offset: 8305
-          line: 74
+          offset: 6749
+          line: 67
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6728"
+      source_span:
+        start:
+          offset: 6777
+          line: 71
+          column: 1
+        end:
+          offset: 8375
+          line: 78
           column: 283
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44659"
+      unit_id: "normative_44944"
       source_span:
         start:
-          offset: 44659
-          line: 853
+          offset: 44944
+          line: 877
           column: 1
         end:
-          offset: 44699
-          line: 853
+          offset: 44984
+          line: 877
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57119"
+      unit_id: "normative_58118"
       source_span:
         start:
-          offset: 57119
-          line: 903
+          offset: 58118
+          line: 928
           column: 1
         end:
-          offset: 57141
-          line: 903
+          offset: 58140
+          line: 928
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1787,5 +1796,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:938d437f1dc197e226fe65fe47c984b2c2aa10a9ec47d4127d345a6f8568abf9"
-  generated_content_sha256: "sha256:9fdfb78f9608913ebe54573a391a2baa9db756ec32e8b2860e127b4ff4f6a2b2"
+    sha256: "sha256:3e315993d3b5decc4f4dc56a697f8cd68063404cb5b1725c87087c2ddbfd1336"
+  generated_content_sha256: "sha256:0a37b2a555391239ed02d3709d137b2f2c4468508bbdc69cbc4368335adfebb9"

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of dried fruit, excluding the mass of packaging."
   how_well: "Meets the declared sale specification for fruit composition, preparation form, moisture content or water activity, additive treatment, food safety, and package integrity."
   how_long_or_cycle: "One production output at processor-gate handover; shelf life, distribution, and use are not included."
-  reference_flow_link: "The reference flow is the net mass of conforming dried fruit required to provide the functional unit."
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_steps
@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link fruit, other ingredients, packaging components, electricity, heat, fuels, water supply, chemicals, refrigerants, and external waste treatment to geographically and technologically representative upstream datasets."
   disclosure: "Disclose fruit identity, preparation and drying route, optional processes, utility generation, on-site or external treatment, package format, storage, cut-offs, allocation, and any missing upstream dataset."
 reference_flow_definition:
-  reference_amount: "1 kg net dried fruit"
+  reference_amount: "1"
   product_flow_ref:
     name: "Other dried fruit, n.e.c."
     uuid: ""
@@ -202,7 +202,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -215,14 +215,14 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Potable water entering fruit washing is recorded separately from recirculated water."
+          description: "Potable water entering fruit washing is recorded separately from recirculated water. Source basis — per kg fruit ready for drying."
           amount:
             expression: "Metered or tank-balance make-up water supplied to fruit washing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg fruit ready for drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_wastewater
@@ -234,14 +234,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for conveyors, washers, peelers, cutters, and preparation ventilation is metered or allocated from operating records."
+          description: "Electricity for conveyors, washers, peelers, cutters, and preparation ventilation is metered or allocated from operating records. Source basis — per kg fruit ready for drying."
           amount:
             expression: "Metered electricity or calculated share of a documented common meter"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg fruit ready for drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -258,14 +258,14 @@ process_inventory:
           name: "Fruit ready for drying"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Accepted washed and prepared fruit is weighed before any optional pretreatment or direct drying."
+          description: "Accepted washed and prepared fruit is weighed before any optional pretreatment or direct drying. Source basis — per preparation batch."
           amount:
             expression: "Measured mass transferred to pretreatment or drying"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per preparation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -278,14 +278,14 @@ process_inventory:
           name: "Rejected fresh fruit"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Fruit rejected as damaged, rotten, contaminated, or otherwise unfit is weighed before its treatment route is assigned."
+          description: "Fruit rejected as damaged, rotten, contaminated, or otherwise unfit is weighed before its treatment route is assigned. Source basis — per kg fruit ready for drying."
           amount:
             expression: "Measured rejected mass by destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg fruit ready for drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -297,14 +297,14 @@ process_inventory:
           name: "Fruit peel waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Removed fruit peel is recorded independently when peeling is applied."
+          description: "Removed fruit peel is recorded independently when peeling is applied. Source basis — per kg fruit ready for drying."
           amount:
             expression: "Measured peel mass by treatment or recovery destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg fruit ready for drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -315,14 +315,14 @@ process_inventory:
           name: "Fruit pit and stone waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Removed pits or stones are weighed separately from other preparation residues."
+          description: "Removed pits or stones are weighed separately from other preparation residues. Source basis — per kg fruit ready for drying."
           amount:
             expression: "Measured pit and stone mass by destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg fruit ready for drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -333,14 +333,14 @@ process_inventory:
           name: "Fruit core waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Removed cores are weighed independently when coring is applied."
+          description: "Removed cores are weighed independently when coring is applied. Source basis — per kg fruit ready for drying."
           amount:
             expression: "Measured core mass by destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg fruit ready for drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -351,14 +351,14 @@ process_inventory:
           name: "Fruit washing wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Wastewater leaving fruit washing is measured before on-site or external treatment."
+          description: "Wastewater leaving fruit washing is measured before on-site or external treatment. Source basis — per kg fruit ready for drying."
           amount:
             expression: "Metered discharge or water balance, with treatment destination"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg fruit ready for drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -376,14 +376,14 @@ process_inventory:
           name: "Fruit prepared for blanching"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Prepared fruit entering the conditional blanching operation is weighed by batch."
+          description: "Prepared fruit entering the conditional blanching operation is weighed by batch. Source basis — per blanching batch."
           amount:
             expression: "Measured batch input mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blanching batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -395,14 +395,14 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Make-up water supplied to hot-water blanching is recorded when that route is used."
+          description: "Make-up water supplied to hot-water blanching is recorded when that route is used. Source basis — per kg blanched fruit output."
           amount:
             expression: "Metered or tank-balance make-up water"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg blanched fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_wastewater
@@ -414,14 +414,14 @@ process_inventory:
           name: "Steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased steam supplied to steam blanching is recorded separately from other heat carriers."
+          description: "Purchased steam supplied to steam blanching is recorded separately from other heat carriers. Source basis — per kg blanched fruit output."
           amount:
             expression: "Delivered steam energy calculated from measured steam mass and documented state"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg blanched fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -432,14 +432,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for pumps, controls, and blanching equipment is recorded when blanching is operated."
+          description: "Electricity for pumps, controls, and blanching equipment is recorded when blanching is operated. Source basis — per kg blanched fruit output."
           amount:
             expression: "Metered electricity or calculated share of a documented common meter"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg blanched fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -450,14 +450,14 @@ process_inventory:
           name: "Citric acid"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Food-grade citric acid used in an anti-browning or pretreatment bath is recorded by batch."
+          description: "Food-grade citric acid used in an anti-browning or pretreatment bath is recorded by batch. Source basis — per kg blanched fruit output."
           amount:
             expression: "Measured citric acid charged to the blanching or pretreatment bath"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blanched fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -475,14 +475,14 @@ process_inventory:
           name: "Blanched fruit ready for drying"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Blanched fruit is weighed after draining and before drying or further pretreatment."
+          description: "Blanched fruit is weighed after draining and before drying or further pretreatment. Source basis — per blanching batch."
           amount:
             expression: "Measured drained output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blanching batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -494,14 +494,14 @@ process_inventory:
           name: "Fruit blanching wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Spent blanching water and drained bath liquid are measured before treatment."
+          description: "Spent blanching water and drained bath liquid are measured before treatment. Source basis — per kg blanched fruit output."
           amount:
             expression: "Metered discharge or bath mass balance, with treatment destination"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg blanched fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -518,14 +518,14 @@ process_inventory:
           name: "Fruit prepared for sulphiting"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Prepared or blanched fruit entering sulphur treatment is weighed by batch."
+          description: "Prepared or blanched fruit entering sulphur treatment is weighed by batch. Source basis — per sulphiting batch."
           amount:
             expression: "Measured batch input mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per sulphiting batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -538,14 +538,14 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Water used to prepare a sulphite dip is measured when wet sulphiting is applied."
+          description: "Water used to prepare a sulphite dip is measured when wet sulphiting is applied. Source basis — per kg sulphited fruit output."
           amount:
             expression: "Measured water charged to sulphite solution"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sulphited fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_wastewater
@@ -557,14 +557,14 @@ process_inventory:
           name: "Sodium metabisulphite"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Food-grade sodium metabisulphite is recorded independently when used as the sulphiting agent."
+          description: "Food-grade sodium metabisulphite is recorded independently when used as the sulphiting agent. Source basis — per kg sulphited fruit output."
           amount:
             expression: "Measured mass charged by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg sulphited fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -576,14 +576,14 @@ process_inventory:
           name: "Potassium metabisulphite"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Food-grade potassium metabisulphite is recorded independently when used instead of sodium metabisulphite."
+          description: "Food-grade potassium metabisulphite is recorded independently when used instead of sodium metabisulphite. Source basis — per kg sulphited fruit output."
           amount:
             expression: "Measured mass charged by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg sulphited fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -595,14 +595,14 @@ process_inventory:
           name: "Sulphur"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Elemental sulphur burned in a sulphuring chamber is recorded independently when dry sulphuring is applied."
+          description: "Elemental sulphur burned in a sulphuring chamber is recorded independently when dry sulphuring is applied. Source basis — per kg sulphured fruit output."
           amount:
             expression: "Measured sulphur charged and unburned residue returned or discarded"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sulphured fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -614,14 +614,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for solution preparation, pumping, and chamber ventilation is recorded when used."
+          description: "Electricity for solution preparation, pumping, and chamber ventilation is recorded when used. Source basis — per kg sulphited fruit output."
           amount:
             expression: "Metered electricity or calculated share of a documented common meter"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg sulphited fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -638,14 +638,14 @@ process_inventory:
           name: "Sulphited fruit ready for drying"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Treated fruit is weighed after draining or chamber treatment and before drying."
+          description: "Treated fruit is weighed after draining or chamber treatment and before drying. Source basis — per sulphiting batch."
           amount:
             expression: "Measured treated output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per sulphiting batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -657,14 +657,14 @@ process_inventory:
           name: "Spent sulphite solution"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Spent sulphite dip is measured separately from other wastewater and assigned to its actual treatment route."
+          description: "Spent sulphite dip is measured separately from other wastewater and assigned to its actual treatment route. Source basis — per kg sulphited fruit output."
           amount:
             expression: "Measured bath discharge mass and residual sulphite concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sulphited fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_wastewater
@@ -677,14 +677,14 @@ process_inventory:
           name: "Sulphur dioxide, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Sulphur dioxide released from the sulphuring chamber is calculated from sulphur use and verified capture or residual records, or measured directly."
+          description: "Sulphur dioxide released from the sulphuring chamber is calculated from sulphur use and verified capture or residual records, or measured directly. Source basis — per kg sulphured fruit output."
           amount:
             expression: "Site measurement or batch sulphur balance excluding retained product sulphur and recovered residues"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg sulphured fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -700,14 +700,14 @@ process_inventory:
           name: "Fruit ready for drying"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Fruit entering the declared drying technology is weighed and its moisture basis is recorded."
+          description: "Fruit entering the declared drying technology is weighed and its moisture basis is recorded. Source basis — per drying batch."
           amount:
             expression: "Measured input mass with moisture content and wet or dry basis"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per drying batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_operation
@@ -719,14 +719,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for fans, heat pumps, vacuum pumps, refrigeration, microwave or infrared generators, controls, and conveyors is recorded together under one electricity exchange but not combined with heat or fuels."
+          description: "Electricity for fans, heat pumps, vacuum pumps, refrigeration, microwave or infrared generators, controls, and conveyors is recorded together under one electricity exchange but not combined with heat or fuels. Source basis — per kg dried fruit output."
           amount:
             expression: "Metered dryer-system electricity for the production represented"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_fuel
@@ -738,14 +738,14 @@ process_inventory:
           name: "Steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased steam crossing the dryer boundary is recorded separately when used."
+          description: "Purchased steam crossing the dryer boundary is recorded separately when used. Source basis — per kg dried fruit output."
           amount:
             expression: "Delivered energy from steam mass and documented supply and condensate states"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -756,14 +756,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas burned on site for drying heat is recorded independently from all other fuels."
+          description: "Natural gas burned on site for drying heat is recorded independently from all other fuels. Source basis — per kg dried fruit output."
           amount:
             expression: "Metered fuel converted with documented heating value"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -774,14 +774,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "LPG burned on site for drying heat is recorded independently from natural gas and diesel."
+          description: "LPG burned on site for drying heat is recorded independently from natural gas and diesel. Source basis — per kg dried fruit output."
           amount:
             expression: "Measured LPG mass from invoices and inventory change"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -792,14 +792,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Diesel burned on site for drying heat or a dedicated generator is recorded independently."
+          description: "Diesel burned on site for drying heat or a dedicated generator is recorded independently. Source basis — per kg dried fruit output."
           amount:
             expression: "Measured diesel mass from delivery and stock records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -810,14 +810,14 @@ process_inventory:
           name: "Wood pellets"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Wood pellets burned on site for drying heat are recorded independently from fossil fuels."
+          description: "Wood pellets burned on site for drying heat are recorded independently from fossil fuels. Source basis — per kg dried fruit output."
           amount:
             expression: "Measured pellet mass with moisture and heating-value records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -828,14 +828,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R134a)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "R134a added to heat-pump or refrigeration-assisted drying equipment is recorded independently when that refrigerant is used."
+          description: "R134a added to heat-pump or refrigeration-assisted drying equipment is recorded independently when that refrigerant is used. Source basis — per kg dried fruit output."
           amount:
             expression: "Refrigerant purchase plus opening stock minus closing stock and recovered amount"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant
@@ -846,14 +846,14 @@ process_inventory:
           name: "Ammonia (R717)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Ammonia added to refrigeration-assisted drying equipment is recorded independently when R717 is used."
+          description: "Ammonia added to refrigeration-assisted drying equipment is recorded independently when R717 is used. Source basis — per kg dried fruit output."
           amount:
             expression: "Refrigerant purchase plus opening stock minus closing stock and recovered amount"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant
@@ -870,14 +870,14 @@ process_inventory:
           name: "Dried fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Dryer output is weighed after cooling and tested against the declared moisture or water activity specification."
+          description: "Dryer output is weighed after cooling and tested against the declared moisture or water activity specification. Source basis — per drying batch."
           amount:
             expression: "Measured conforming dryer output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per drying batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_operation
@@ -890,14 +890,14 @@ process_inventory:
           name: "Fruit drying condensate"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Condensate removed by heat-pump, vacuum, or freeze-drying systems is measured separately from wash and cleaning wastewater."
+          description: "Condensate removed by heat-pump, vacuum, or freeze-drying systems is measured separately from wash and cleaning wastewater. Source basis — per kg dried fruit output."
           amount:
             expression: "Metered or vessel-balance condensate sent to treatment or reuse"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -909,14 +909,14 @@ process_inventory:
           name: "Water, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Water removed from fruit and vented to air is derived from the measured fruit moisture balance after subtracting collected condensate."
+          description: "Water removed from fruit and vented to air is derived from the measured fruit moisture balance after subtracting collected condensate. Source basis — per kg dried fruit output."
           amount:
             expression: "Moisture mass balance from input fruit, dried output, collected condensate, and other measured water losses"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_operation
@@ -927,14 +927,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct fossil carbon dioxide from on-site natural-gas, LPG, or diesel combustion is reported separately from biogenic carbon dioxide."
+          description: "Direct fossil carbon dioxide from on-site natural-gas, LPG, or diesel combustion is reported separately from biogenic carbon dioxide. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or fuel-specific calculation using collected fuel quantity, carbon content, and oxidation factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -945,14 +945,14 @@ process_inventory:
           name: "Carbon dioxide, biogenic, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct biogenic carbon dioxide from wood-pellet combustion is reported independently from fossil carbon dioxide."
+          description: "Direct biogenic carbon dioxide from wood-pellet combustion is reported independently from fossil carbon dioxide. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or biomass carbon balance using collected pellet quantity, carbon content, and oxidation factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -963,14 +963,14 @@ process_inventory:
           name: "Methane, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct methane from all on-site drying-fuel combustion is quantified as one pollutant flow from fuel-specific records."
+          description: "Direct methane from all on-site drying-fuel combustion is quantified as one pollutant flow from fuel-specific records. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or sum of fuel-specific quantities multiplied by documented methane factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -981,14 +981,14 @@ process_inventory:
           name: "Nitrous oxide, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct nitrous oxide from on-site drying-fuel combustion is quantified independently."
+          description: "Direct nitrous oxide from on-site drying-fuel combustion is quantified independently. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or sum of fuel-specific quantities multiplied by documented nitrous-oxide factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -999,14 +999,14 @@ process_inventory:
           name: "Nitrogen oxides, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct nitrogen oxides from on-site drying-fuel combustion are quantified separately from other air pollutants."
+          description: "Direct nitrogen oxides from on-site drying-fuel combustion are quantified separately from other air pollutants. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or sum of fuel-specific quantities multiplied by documented nitrogen-oxides factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -1017,14 +1017,14 @@ process_inventory:
           name: "Sulphur dioxide, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct sulphur dioxide from on-site fuel combustion is quantified independently from sulphuring emissions."
+          description: "Direct sulphur dioxide from on-site fuel combustion is quantified independently from sulphuring emissions. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or fuel sulphur balance using collected fuel composition"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -1035,14 +1035,14 @@ process_inventory:
           name: "Carbon monoxide, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct carbon monoxide from on-site drying-fuel combustion is quantified independently."
+          description: "Direct carbon monoxide from on-site drying-fuel combustion is quantified independently. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or sum of fuel-specific quantities multiplied by documented carbon-monoxide factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -1053,14 +1053,14 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Direct particulate matter with aerodynamic diameter at or below 2.5 micrometres is quantified independently when fuel is burned on site."
+          description: "Direct particulate matter with aerodynamic diameter at or below 2.5 micrometres is quantified independently when fuel is burned on site. Source basis — per kg dried fruit output."
           amount:
             expression: "Stack measurement or sum of fuel-specific quantities multiplied by documented PM2.5 factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -1071,14 +1071,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R134a), air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "R134a emitted from drying equipment is calculated from the refrigerant balance and reported independently."
+          description: "R134a emitted from drying equipment is calculated from the refrigerant balance and reported independently. Source basis — per kg dried fruit output."
           amount:
             expression: "Refrigerant balance less recovered and transferred amounts"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant
@@ -1089,14 +1089,14 @@ process_inventory:
           name: "Ammonia (R717), air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Ammonia emitted from drying equipment is calculated from the refrigerant balance and reported independently."
+          description: "Ammonia emitted from drying equipment is calculated from the refrigerant balance and reported independently. Source basis — per kg dried fruit output."
           amount:
             expression: "Refrigerant balance less recovered and transferred amounts"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried fruit output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant
@@ -1111,14 +1111,14 @@ process_inventory:
           name: "Dried fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Dried fruit transferred from the dryer is weighed before conditioning and final sorting."
+          description: "Dried fruit transferred from the dryer is weighed before conditioning and final sorting. Source basis — per conditioning batch."
           amount:
             expression: "Measured input mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per conditioning batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -1130,14 +1130,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for conveyors, inspection, grading, and conditioning equipment is recorded."
+          description: "Electricity for conveyors, inspection, grading, and conditioning equipment is recorded. Source basis — per kg conditioned dried fruit."
           amount:
             expression: "Metered electricity or calculated share of a documented common meter"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg conditioned dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -1154,14 +1154,14 @@ process_inventory:
           name: "Conditioned dried fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Conforming dried fruit after moisture equalization, inspection, and sorting is weighed before packaging."
+          description: "Conforming dried fruit after moisture equalization, inspection, and sorting is weighed before packaging. Source basis — per conditioning batch."
           amount:
             expression: "Measured conforming output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per conditioning batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -1173,14 +1173,14 @@ process_inventory:
           name: "Dried fruit fines"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Small particles and fines removed during grading are weighed and assigned to their actual destination."
+          description: "Small particles and fines removed during grading are weighed and assigned to their actual destination. Source basis — per kg conditioned dried fruit."
           amount:
             expression: "Measured fines mass by destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conditioned dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -1191,14 +1191,14 @@ process_inventory:
           name: "Rejected dried fruit"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Mouldy, scorched, contaminated, or otherwise nonconforming dried fruit removed at final inspection is weighed separately."
+          description: "Mouldy, scorched, contaminated, or otherwise nonconforming dried fruit removed at final inspection is weighed separately. Source basis — per kg conditioned dried fruit."
           amount:
             expression: "Measured reject mass by cause and destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conditioned dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -1216,14 +1216,14 @@ process_inventory:
           name: "Conditioned dried fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Conditioned fruit entering packaging is weighed independently of packaging materials."
+          description: "Conditioned fruit entering packaging is weighed independently of packaging materials. Source basis — per packaging batch."
           amount:
             expression: "Measured net fruit mass entering the filler"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packaging batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -1234,14 +1234,14 @@ process_inventory:
           name: "Low-density polyethylene film"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "LDPE used as primary pouch or sealant film is weighed independently when present."
+          description: "LDPE used as primary pouch or sealant film is weighed independently when present. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Issued film mass minus returned usable film, reconciled with package count"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging
@@ -1253,14 +1253,14 @@ process_inventory:
           name: "Polypropylene film"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Polypropylene film is weighed independently when used in the package."
+          description: "Polypropylene film is weighed independently when used in the package. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Issued film mass minus returned usable film, reconciled with package count"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging
@@ -1271,14 +1271,14 @@ process_inventory:
           name: "Polyethylene terephthalate film"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "PET film is weighed independently when used as a laminate layer or primary film."
+          description: "PET film is weighed independently when used as a laminate layer or primary film. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Issued film mass minus returned usable film, reconciled with package count"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging
@@ -1289,14 +1289,14 @@ process_inventory:
           name: "Corrugated board"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Corrugated board used for secondary cartons is weighed separately from primary packaging."
+          description: "Corrugated board used for secondary cartons is weighed separately from primary packaging. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Carton count multiplied by verified unit mass, reconciled with receipts and stock change"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging
@@ -1307,14 +1307,14 @@ process_inventory:
           name: "Paper label"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Paper labels are recorded as a separate package component when used."
+          description: "Paper labels are recorded as a separate package component when used. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Label count multiplied by verified unit mass"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging
@@ -1325,14 +1325,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for filling, sealing, coding, labelling, and case packing is recorded separately from packaging materials."
+          description: "Electricity for filling, sealing, coding, labelling, and case packing is recorded separately from packaging materials. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Metered electricity or calculated share of a documented common meter"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_fuel
@@ -1349,13 +1349,13 @@ process_inventory:
           name: "Other dried fruit, n.e.c."
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Conforming packaged dried fruit is reported as net fruit mass; packaging mass remains in separate input rows."
+          description: "Conforming packaged dried fruit is reported as net fruit mass; packaging mass remains in separate input rows. Output measurement — 1 kg net conforming dried-fruit output."
           amount:
-            expression: "1 kg net conforming dried-fruit output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -1368,14 +1368,14 @@ process_inventory:
           name: "Waste low-density polyethylene film"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "LDPE trim and rejected LDPE packages are weighed separately."
+          description: "LDPE trim and rejected LDPE packages are weighed separately. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Measured scrap mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1386,14 +1386,14 @@ process_inventory:
           name: "Waste polypropylene film"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Polypropylene trim and rejected polypropylene packages are weighed separately."
+          description: "Polypropylene trim and rejected polypropylene packages are weighed separately. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Measured scrap mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1404,14 +1404,14 @@ process_inventory:
           name: "Waste polyethylene terephthalate film"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "PET trim and rejected PET packages are weighed separately."
+          description: "PET trim and rejected PET packages are weighed separately. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Measured scrap mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1422,14 +1422,14 @@ process_inventory:
           name: "Waste corrugated board"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Damaged cartons and corrugated offcuts are weighed separately from plastic scrap."
+          description: "Damaged cartons and corrugated offcuts are weighed separately from plastic scrap. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Measured scrap mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1440,14 +1440,14 @@ process_inventory:
           name: "Waste paper label"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Rejected paper labels and release-paper waste are weighed separately when material."
+          description: "Rejected paper labels and release-paper waste are weighed separately when material. Source basis — per kg packaged dried fruit."
           amount:
             expression: "Measured scrap mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg packaged dried fruit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1464,13 +1464,13 @@ process_inventory:
           name: "Packaged dried fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Packaged dried fruit entering controlled cold storage is measured with its residence time."
+          description: "Packaged dried fruit entering controlled cold storage is measured with its residence time. Source basis — per kg stored packaged dried fruit."
           amount:
             expression: "Measured product mass and storage duration"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg stored packaged dried fruit"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -1483,13 +1483,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for refrigeration, fans, lighting, and controls is allocated by measured storage load and duration."
+          description: "Electricity for refrigeration, fans, lighting, and controls is allocated by measured storage load and duration. Source basis — per kg stored packaged dried fruit and declared storage duration."
           amount:
             expression: "Metered storage electricity allocated by documented mass-time or chamber record"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per kg stored packaged dried fruit and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1501,13 +1501,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R134a)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "R134a added to the cold-storage system is recorded independently when used."
+          description: "R134a added to the cold-storage system is recorded independently when used. Source basis — per kg stored packaged dried fruit and declared storage duration."
           amount:
             expression: "Refrigerant purchase plus opening stock minus closing stock and recovered amount"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg stored packaged dried fruit and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1519,13 +1519,13 @@ process_inventory:
           name: "Refrigerant R404A"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "R404A added to the cold-storage system is recorded independently when used."
+          description: "R404A added to the cold-storage system is recorded independently when used. Source basis — per kg stored packaged dried fruit and declared storage duration."
           amount:
             expression: "Refrigerant purchase plus opening stock minus closing stock and recovered amount"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg stored packaged dried fruit and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1543,13 +1543,13 @@ process_inventory:
           name: "Packaged dried fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Packaged product leaving storage is weighed and reconciled with holds, rejects, and opening inventory."
+          description: "Packaged product leaving storage is weighed and reconciled with holds, rejects, and opening inventory. Source basis — per storage campaign."
           amount:
             expression: "Measured released product mass"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per storage campaign"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -1564,13 +1564,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R134a), air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "R134a emitted from the cold-storage system is calculated from the refrigerant balance."
+          description: "R134a emitted from the cold-storage system is calculated from the refrigerant balance. Source basis — per kg stored packaged dried fruit and declared storage duration."
           amount:
             expression: "Refrigerant balance less recovered and transferred amounts"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg stored packaged dried fruit and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1582,13 +1582,13 @@ process_inventory:
           name: "Refrigerant R404A, air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "R404A emitted from the cold-storage system is calculated from the refrigerant balance."
+          description: "R404A emitted from the cold-storage system is calculated from the refrigerant balance. Source basis — per kg stored packaged dried fruit and declared storage duration."
           amount:
             expression: "Refrigerant balance less recovered and transferred amounts"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg stored packaged dried fruit and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1610,7 +1610,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1630,7 +1630,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1648,7 +1648,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1666,7 +1666,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1692,7 +1692,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1710,14 +1710,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity used by on-site wastewater pumps, aeration, mixing, and dewatering is recorded separately."
+          description: "Electricity used by on-site wastewater pumps, aeration, mixing, and dewatering is recorded separately. Source basis — per kg treated wastewater."
           amount:
             expression: "Metered treatment electricity allocated to dried-fruit wastewater by influent records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1728,14 +1728,14 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Sodium hydroxide dosed for pH control in on-site treatment is recorded independently from cleaning use."
+          description: "Sodium hydroxide dosed for pH control in on-site treatment is recorded independently from cleaning use. Source basis — per kg treated wastewater."
           amount:
             expression: "Measured active sodium hydroxide mass dosed to treatment"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1747,14 +1747,14 @@ process_inventory:
           name: "Fruit washing wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Fruit washing wastewater received by on-site treatment is measured as a separate influent stream."
+          description: "Fruit washing wastewater received by on-site treatment is measured as a separate influent stream. Source basis — per kg treated wastewater."
           amount:
             expression: "Metered influent mass reconciled with the preparation-process output"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1765,14 +1765,14 @@ process_inventory:
           name: "Fruit blanching wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Blanching wastewater received by on-site treatment is measured as a separate influent stream."
+          description: "Blanching wastewater received by on-site treatment is measured as a separate influent stream. Source basis — per kg treated wastewater."
           amount:
             expression: "Metered influent mass reconciled with the blanching-process output"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1783,14 +1783,14 @@ process_inventory:
           name: "Spent sulphite solution"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Spent sulphite solution received by on-site treatment is measured independently because of its sulphite load."
+          description: "Spent sulphite solution received by on-site treatment is measured independently because of its sulphite load. Source basis — per kg treated wastewater."
           amount:
             expression: "Measured influent mass reconciled with the sulphiting-process output"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1801,14 +1801,14 @@ process_inventory:
           name: "Food-processing cleaning wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Cleaning wastewater received by on-site treatment is measured as a separate influent stream."
+          description: "Cleaning wastewater received by on-site treatment is measured as a separate influent stream. Source basis — per kg treated wastewater."
           amount:
             expression: "Metered influent mass reconciled with the sanitation-process output"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1819,14 +1819,14 @@ process_inventory:
           name: "Fruit drying condensate"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Drying condensate received by on-site treatment is measured separately from other influent streams."
+          description: "Drying condensate received by on-site treatment is measured separately from other influent streams. Source basis — per kg treated wastewater."
           amount:
             expression: "Metered influent mass reconciled with the drying-process output"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1843,14 +1843,14 @@ process_inventory:
           name: "Wastewater treatment sludge"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Sludge removed from on-site treatment is measured after the declared dewatering state and assigned to its destination."
+          description: "Sludge removed from on-site treatment is measured after the declared dewatering state and assigned to its destination. Source basis — per kg treated wastewater."
           amount:
             expression: "Measured wet sludge mass with dry-solids content and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated wastewater"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -1868,7 +1868,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1886,7 +1886,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1904,7 +1904,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1922,7 +1922,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1940,7 +1940,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1958,7 +1958,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1998,120 +1998,120 @@ dataset_production:
       flow_role: "fruit, additives, intermediate products, rejects, and residues"
       record_type: "scales, batch sheets, inventory and destination records"
       raw_fields: "lot id; fruit identity; gross mass; tare; net mass; moisture basis; additive issue and return; residue destination"
-      collection_method: "calibrated scale and batch reconciliation"
+      collection_method: "calibrated scale and batch reconciliation. sum net masses by process and normalize to conforming reference product"
       unit: "kg"
       frequency: "every batch"
       temporal_coverage: "representative continuous 12-month period or full seasonal campaign"
       site_scope: "all lines and shifts in scope"
-      aggregation_rule: "sum net masses by process and normalize to conforming reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; signed batch sheets; stock reconciliation; destination receipts"
     - protocol_id: cp_water_wastewater
       process_id: "receive_and_prepare_blanching_sulphiting_drying"
       flow_role: "make-up water, wastewater, spent solution, and condensate"
       record_type: "meters, tank levels, batch sheets, and discharge records"
       raw_fields: "meter readings; tank change; recirculation; discharge destination; concentration when relevant"
-      collection_method: "meter difference or documented mass balance"
+      collection_method: "meter difference or documented mass balance. subtract recirculation and allocate shared systems by measured throughput or operating time"
       unit: "kg"
       frequency: "each batch or daily with batch allocation"
       temporal_coverage: "same period as product inventory"
       site_scope: "all water systems serving the processes"
-      aggregation_rule: "subtract recirculation and allocate shared systems by measured throughput or operating time"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; balance closure; treatment receipts"
     - protocol_id: cp_energy_fuel
       process_id: "all_production_processes"
       flow_role: "electricity, steam, natural gas, LPG, diesel, and wood pellets"
       record_type: "meters, invoices, tank and stock records, operating logs"
       raw_fields: "meter readings; fuel quantity; density; heating value basis; steam state; operating time"
-      collection_method: "direct measurement preferred; documented allocation for shared meters"
+      collection_method: "direct measurement preferred; documented allocation for shared meters. convert with documented factors and normalize by conforming process output"
       unit: "kWh, MJ, kg, m3, or L"
       frequency: "each batch, shift, or billing interval"
       temporal_coverage: "same period as product inventory"
       site_scope: "all included equipment and utility systems"
-      aggregation_rule: "convert with documented factors and normalize by conforming process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; stock reconciliation; factor source"
     - protocol_id: cp_drying_operation
       process_id: "drying"
       flow_role: "input fruit, dried output, moisture removal, technology, and operating conditions"
       record_type: "dryer batch logs and laboratory results"
       raw_fields: "fruit mass; initial and final moisture with basis; condensate; time; temperature; humidity; pressure; product status"
-      collection_method: "calibrated scales, sensors, and validated moisture or water-activity method"
+      collection_method: "calibrated scales, sensors, and validated moisture or water-activity method. calculate fruit and water mass balances by declared technology and recipe"
       unit: "kg and declared process units"
       frequency: "every drying batch"
       temporal_coverage: "full represented campaign"
       site_scope: "every dryer and recipe in scope"
-      aggregation_rule: "calculate fruit and water mass balances by declared technology and recipe"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; test method; batch traceability; mass-balance closure"
     - protocol_id: cp_direct_emissions
       process_id: "sulphiting_drying"
       flow_role: "sulphur dioxide and combustion pollutants"
       record_type: "stack tests, continuous monitoring, fuel analysis, and factor calculations"
       raw_fields: "pollutant result; flow rate; operating time; fuel quantity; carbon or sulphur content; oxidation and emission factors; factor source"
-      collection_method: "direct measurement preferred; otherwise fuel-specific calculation"
+      collection_method: "direct measurement preferred; otherwise fuel-specific calculation. sum pollutant mass by source and normalize to process output"
       unit: "kg"
       frequency: "each required test and each inventory period"
       temporal_coverage: "same period as fuel inventory"
       site_scope: "all on-site emission points"
-      aggregation_rule: "sum pollutant mass by source and normalize to process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "accredited test report or documented factor lineage; reconciliation with fuel use"
     - protocol_id: cp_refrigerant
       process_id: "drying_cold_storage"
       flow_role: "refrigerant make-up and leakage"
       record_type: "service logs, purchase records, cylinder weights, recovery records"
       raw_fields: "refrigerant identity; opening stock; purchases; closing stock; recovered; transferred; equipment"
-      collection_method: "equipment-level annual mass balance"
+      collection_method: "equipment-level annual mass balance. calculate loss by named refrigerant and allocate by equipment output or mass-time"
       unit: "kg"
       frequency: "every service event and annually"
       temporal_coverage: "same period as product inventory"
       site_scope: "every refrigerant circuit in scope"
-      aggregation_rule: "calculate loss by named refrigerant and allocate by equipment output or mass-time"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "technician records; cylinder scale calibration; stock reconciliation"
     - protocol_id: cp_packaging
       process_id: "packaging"
       flow_role: "each package component and its scrap"
       record_type: "bills of materials, receipts, counts, unit masses, and scrap scales"
       raw_fields: "material identity; layer or component; count; unit mass; issued; returned; scrap; destination"
-      collection_method: "component mass balance"
+      collection_method: "component mass balance. calculate each component and scrap mass per net kg product"
       unit: "kg"
       frequency: "each packaging batch"
       temporal_coverage: "same period as product inventory"
       site_scope: "every package format in scope"
-      aggregation_rule: "calculate each component and scrap mass per net kg product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification; verified unit mass; stock and scrap reconciliation"
     - protocol_id: cp_storage
       process_id: "cold_storage"
       flow_role: "stored product, electricity, temperature, and duration"
       record_type: "warehouse records, meters, and temperature logs"
       raw_fields: "entry and release mass; timestamps; chamber; temperature; electricity"
-      collection_method: "mass-time inventory and metered energy"
+      collection_method: "mass-time inventory and metered energy. allocate electricity by measured chamber load or mass-time and disclose method"
       unit: "kg, h, kWh, degC"
       frequency: "continuous or each release"
       temporal_coverage: "represented storage period"
       site_scope: "all controlled chambers in scope"
-      aggregation_rule: "allocate electricity by measured chamber load or mass-time and disclose method"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated temperature sensor; inventory reconciliation; meter records"
     - protocol_id: cp_sanitation
       process_id: "sanitation"
       flow_role: "sanitation water, active chemicals, electricity, and wastewater"
       record_type: "sanitation logs, formulation sheets, meters, and chemical issue records"
       raw_fields: "cleaning event; water; formulated product mass; active fraction; electricity; wastewater"
-      collection_method: "event-level measurement and formulation calculation"
+      collection_method: "event-level measurement and formulation calculation. sum events attributable to represented production and normalize to reference product"
       unit: "kg and kWh"
       frequency: "every sanitation event"
       temporal_coverage: "same period as product inventory"
       site_scope: "all food-contact equipment and rooms in scope"
-      aggregation_rule: "sum events attributable to represented production and normalize to reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sanitation sign-off; chemical specification; meter records"
     - protocol_id: cp_wastewater_treatment
       process_id: "wastewater_treatment"
       flow_role: "influent streams, utilities, sludge, final effluent, and pollutant loads"
       record_type: "influent and effluent meters, laboratory results, chemical dosing, electricity, and sludge tickets"
       raw_fields: "stream identity; flow; COD; BOD; total N; total P; suspended solids; chemical dose; electricity; sludge mass and dry solids"
-      collection_method: "flow-proportional sampling and process records"
+      collection_method: "flow-proportional sampling and process records. calculate each pollutant load from flow and concentration; allocate shared treatment by justified load driver"
       unit: "kg, concentration units, and kWh"
       frequency: "continuous flow with representative sampling"
       temporal_coverage: "same period as product inventory"
       site_scope: "on-site treatment and discharge points"
-      aggregation_rule: "calculate each pollutant load from flow and concentration; allocate shared treatment by justified load driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory QA; sampling plan; meter calibration; sludge destination record"
   calculation_rules:
     - id: calc_normalize_reference
@@ -2175,6 +2175,15 @@ dataset_production:
         - "component count and unit mass"
         - "issue and scrap records"
       output: "kg of each package material per reference product"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -2291,19 +2300,19 @@ data_sources:
     used_for: "Reference-flow normalization, complete inventory, company-specific data, allocation hierarchy, cut-off disclosure, direct elementary flows, validation, and data-quality criteria."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bfcb4a06461f8a98ca5ab368f362b0eb64c20ade2fe2f467c47b3b79a98a2035"
+  source_sha256: "sha256:baa64240480eda702deec8fd7ef5ef235704651d96ebb3fce8bc65cb04434905"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6815"
+    - unit_id: "normative_6882"
       family: "system_boundary"
       span:
         start:
-          offset: 6815
-          line: 63
+          offset: 6882
+          line: 67
           column: 1
         end:
-          offset: 9464
-          line: 84
+          offset: 9531
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Food-grade fresh fruit received at the processing facility, or disclosed purchased dried-fruit or nut ingredients for a qualifying mixture. |\n| starting_condition_role | Processor-gate foreground entry; upstream cultivation, harvest, and supplier processing are represented by linked upstream datasets. |\n| product_classification_scope | CPC 3.0 subclass 21419 only, subject to the exclusions and declared market identity in this PCR. |\n| recursive_input_rule | A purchased dried-fruit input in the same category is recorded once as a product input with its upstream dataset; its production is not recursively reconstructed inside this foreground package. |\n| upstream_dataset_requirement | Link fruit, other ingredients, packaging components, electricity, heat, fuels, water supply, chemicals, refrigerants, and external waste treatment to geographically and technologically representative upstream datasets. |\n| disclosure | Disclose fruit identity, preparation and drying route, optional processes, utility generation, on-site or external treatment, package format, storage, cut-offs, allocation, and any missing upstream dataset. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_steps` | foreground production | Include receiving, sorting, washing and preparation, every applied pretreatment, drying, conditioning, packaging, sanitation, and any on-site controlled storage or wastewater treatment. | `fao-processing-dried-fruits-2004`; `codex-cxc-3-1969` |\n| `boundary_complete_inventory` | material, energy, waste, and elementary flows | Inventory every environmentally relevant input, waste, and direct emission crossing the declared boundary; do not omit a flow solely because its quantity is small. | `eu-pef-2021-2279` |\n| `boundary_upstream_links` | purchased inputs | Represent production of fresh fruit, purchased dried ingredients, utilities, fuels, chemicals, refrigerants, and packaging with upstream datasets rather than as burden-free inputs. | `eu-pef-2021-2279` |\n| `boundary_downstream_exclusions` | downstream stages | Exclude distribution, retail, consumer storage and use, and packaging end-of-life unless the study goal explicitly expands the boundary; state any expansion separately. | `eu-pef-2021-2279` |\n| `boundary_hygiene_controls` | food-contact operations | Include measured sanitation water, chemicals, energy, wastewater, and rejected product associated with the hygiene and hazard controls actually operated. | `codex-cxc-1-1969`; `codex-cxc-3-1969` |\n\n"
       headings:
@@ -2322,12 +2331,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6815
-              line: 63
+              offset: 6882
+              line: 67
               column: 1
             end:
-              offset: 6836
-              line: 63
+              offset: 6903
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2342,16 +2351,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79328"
+    - unit_id: "normative_82608"
       family: "allocation"
       span:
         start:
-          offset: 79328
-          line: 1627
+          offset: 82608
+          line: 1789
           column: 1
         end:
-          offset: 80876
-          line: 1637
+          offset: 84156
+          line: 1799
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | multifunctional foreground processes | Avoid allocation first by separately measuring product-specific batches, equipment, meters, and waste streams; use system expansion only when the additional function and substituted product are demonstrable and consistently modelled. | `eu-pef-2021-2279` |\n| `allocation_physical` | unavoidable joint production | If subdivision and system expansion are not feasible, use a documented physical relationship that reflects causation between inputs and co-product functions; do not default to mass merely because mass is available. | `eu-pef-2021-2279` |\n| `allocation_economic` | no defensible physical relationship | Use economic allocation only when no relevant physical relationship can be demonstrated; use representative price and quantity records for the same reference period and disclose sensitivity. | `eu-pef-2021-2279` |\n| `allocation_waste` | rejects, peel, pits, cores, fines, packaging scrap, and sludge | Keep collection and treatment burdens in the product system for discarded waste. Treat a residue as a co-product only when it has a documented market or function, and apply the preceding hierarchy. | `eu-pef-2021-2279` |\n| `allocation_mixtures` | dried-fruit or nut mixtures | Model each purchased component as an input with its own mass and upstream dataset; mixture composition does not justify averaging away component identity. | `unsd-cpc-3-2025` |\n\n"
       headings:
@@ -2370,12 +2379,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79328
-              line: 1627
+              offset: 82608
+              line: 1789
               column: 1
             end:
-              offset: 79368
-              line: 1627
+              offset: 82648
+              line: 1789
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2390,16 +2399,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_91223"
+    - unit_id: "normative_95292"
       family: "validation"
       span:
         start:
-          offset: 91223
-          line: 1677
+          offset: 95292
+          line: 1840
           column: 1
         end:
-          offset: 93870
-          line: 1692
+          offset: 97939
+          line: 1855
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_mass` | reference product | Confirm that the denominator is exactly 1 kg net conforming dried fruit and excludes all packaging mass. | `eu-pef-2021-2279` |\n| `validate_qualifiers` | product identity | Fail conformance when fruit composition, preparation form, pretreatment, drying technology, final moisture or water-activity specification, package format, geography, or reference period is missing. | `unsd-cpc-3-2025`; `codex-cxc-3-1969` |\n| `validate_process_map` | foreground boundary | Confirm that every applied operation has a process inventory and that every conditional operation is either supported by records or explicitly not applicable. | `fao-processing-dried-fruits-2004`; `codex-cxc-3-1969` |\n| `validate_atomic_inventory` | process exchanges | Fail when electricity, steam, any fuel, refrigerant, water, chemical, packaging component, waste stream, or direct emission is combined with another exchange or represented by a selector label. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | fruit and water | Reconcile incoming fruit with conforming product, residues, rejects, condensate, vented water, and inventory change; investigate unexplained imbalance rather than forcing closure. | `codex-cxc-1-1969` |\n| `validate_energy_emissions` | drying utilities and direct emissions | Reconcile each fuel and electricity record to the declared dryer route and verify that each on-site combustion pollutant and each named refrigerant loss is represented separately. | `sagar-kumar-drying-2010`; `eu-pef-2021-2279` |\n| `validate_wastewater` | wastewater and discharge | Reconcile each wastewater stream to treatment or external transfer and verify separate final-effluent loads for COD, BOD, total nitrogen, total phosphorus, and suspended solids when on-site discharge occurs. | `eu-pef-2021-2279` |\n| `validate_food_safety_records` | hygiene and product release | Verify potable water, sanitation, process-control, moisture or water-activity, package integrity, deviation, and release records for the represented batches. | `codex-cxc-1-1969`; `codex-cxc-3-1969` |\n| `validate_allocation` | co-products and shared processes | Verify the allocation hierarchy, driver, same-period quantities and prices where relevant, and sensitivity; fail undocumented burden-free residues or co-products. | `eu-pef-2021-2279` |\n| `validate_data_quality` | dataset | Verify temporal coverage, calibration, representativeness, precision, completeness, proxy disclosure, and calculation lineage before release. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2418,12 +2427,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 91223
-              line: 1677
+              offset: 95292
+              line: 1840
               column: 1
             end:
-              offset: 91245
-              line: 1677
+              offset: 95314
+              line: 1840
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2442,311 +2451,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_steps"
       identity_kind: "explicit"
-      unit_id: "normative_6815"
+      unit_id: "normative_6882"
       source_span:
         start:
-          offset: 8136
-          line: 78
+          offset: 8203
+          line: 82
           column: 1
         end:
-          offset: 8436
-          line: 78
+          offset: 8503
+          line: 82
           column: 301
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_complete_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_6815"
+      unit_id: "normative_6882"
       source_span:
         start:
-          offset: 8437
-          line: 79
+          offset: 8504
+          line: 83
           column: 1
         end:
-          offset: 8705
-          line: 79
+          offset: 8772
+          line: 83
           column: 269
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6815"
+      unit_id: "normative_6882"
       source_span:
         start:
-          offset: 8706
-          line: 80
+          offset: 8773
+          line: 84
           column: 1
         end:
-          offset: 8958
-          line: 80
+          offset: 9025
+          line: 84
           column: 253
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6815"
+      unit_id: "normative_6882"
       source_span:
         start:
-          offset: 8959
-          line: 81
+          offset: 9026
+          line: 85
           column: 1
         end:
-          offset: 9207
-          line: 81
+          offset: 9274
+          line: 85
           column: 249
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_hygiene_controls"
       identity_kind: "explicit"
-      unit_id: "normative_6815"
+      unit_id: "normative_6882"
       source_span:
         start:
-          offset: 9208
-          line: 82
+          offset: 9275
+          line: 86
           column: 1
         end:
-          offset: 9462
-          line: 82
+          offset: 9529
+          line: 86
           column: 255
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_79328"
+      unit_id: "normative_82608"
       source_span:
         start:
-          offset: 79441
-          line: 1631
+          offset: 82721
+          line: 1793
           column: 1
         end:
-          offset: 79759
-          line: 1631
+          offset: 83039
+          line: 1793
           column: 319
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_79328"
+      unit_id: "normative_82608"
       source_span:
         start:
-          offset: 79760
-          line: 1632
+          offset: 83040
+          line: 1794
           column: 1
         end:
-          offset: 80054
-          line: 1632
+          offset: 83334
+          line: 1794
           column: 295
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic"
       identity_kind: "explicit"
-      unit_id: "normative_79328"
+      unit_id: "normative_82608"
       source_span:
         start:
-          offset: 80055
-          line: 1633
+          offset: 83335
+          line: 1795
           column: 1
         end:
-          offset: 80332
-          line: 1633
+          offset: 83612
+          line: 1795
           column: 278
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_79328"
+      unit_id: "normative_82608"
       source_span:
         start:
-          offset: 80333
-          line: 1634
+          offset: 83613
+          line: 1796
           column: 1
         end:
-          offset: 80641
-          line: 1634
+          offset: 83921
+          line: 1796
           column: 309
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_mixtures"
       identity_kind: "explicit"
-      unit_id: "normative_79328"
+      unit_id: "normative_82608"
       source_span:
         start:
-          offset: 80642
-          line: 1635
+          offset: 83922
+          line: 1797
           column: 1
         end:
-          offset: 80874
-          line: 1635
+          offset: 84154
+          line: 1797
           column: 233
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 91318
-          line: 1681
+          offset: 95387
+          line: 1844
           column: 1
         end:
-          offset: 91495
-          line: 1681
+          offset: 95564
+          line: 1844
           column: 178
     - pointer: "/validation_rules/1"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 91496
-          line: 1682
+          offset: 95565
+          line: 1845
           column: 1
         end:
-          offset: 91781
-          line: 1682
+          offset: 95850
+          line: 1845
           column: 286
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_map"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 91782
-          line: 1683
+          offset: 95851
+          line: 1846
           column: 1
         end:
-          offset: 92048
-          line: 1683
+          offset: 96117
+          line: 1846
           column: 267
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 92049
-          line: 1684
+          offset: 96118
+          line: 1847
           column: 1
         end:
-          offset: 92317
-          line: 1684
+          offset: 96386
+          line: 1847
           column: 269
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 92318
-          line: 1685
+          offset: 96387
+          line: 1848
           column: 1
         end:
-          offset: 92566
-          line: 1685
+          offset: 96635
+          line: 1848
           column: 249
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 92567
-          line: 1686
+          offset: 96636
+          line: 1849
           column: 1
         end:
-          offset: 92868
-          line: 1686
+          offset: 96937
+          line: 1849
           column: 302
     - pointer: "/validation_rules/6"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 92869
-          line: 1687
+          offset: 96938
+          line: 1850
           column: 1
         end:
-          offset: 93152
-          line: 1687
+          offset: 97221
+          line: 1850
           column: 284
     - pointer: "/validation_rules/7"
       rule_id: "validate_food_safety_records"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 93153
-          line: 1688
+          offset: 97222
+          line: 1851
           column: 1
         end:
-          offset: 93418
-          line: 1688
+          offset: 97487
+          line: 1851
           column: 266
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 93419
-          line: 1689
+          offset: 97488
+          line: 1852
           column: 1
         end:
-          offset: 93665
-          line: 1689
+          offset: 97734
+          line: 1852
           column: 247
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 93666
-          line: 1690
+          offset: 97735
+          line: 1853
           column: 1
         end:
-          offset: 93868
-          line: 1690
+          offset: 97937
+          line: 1853
           column: 203
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6815"
+      unit_id: "normative_6882"
       source_span:
         start:
-          offset: 6815
-          line: 63
-          column: 1
-        end:
-          offset: 6836
-          line: 63
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6815"
-      source_span:
-        start:
-          offset: 6864
+          offset: 6882
           line: 67
           column: 1
         end:
-          offset: 8063
-          line: 74
+          offset: 6903
+          line: 67
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6882"
+      source_span:
+        start:
+          offset: 6931
+          line: 71
+          column: 1
+        end:
+          offset: 8130
+          line: 78
           column: 224
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79328"
+      unit_id: "normative_82608"
       source_span:
         start:
-          offset: 79328
-          line: 1627
+          offset: 82608
+          line: 1789
           column: 1
         end:
-          offset: 79368
-          line: 1627
+          offset: 82648
+          line: 1789
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_91223"
+      unit_id: "normative_95292"
       source_span:
         start:
-          offset: 91223
-          line: 1677
+          offset: 95292
+          line: 1840
           column: 1
         end:
-          offset: 91245
-          line: 1677
+          offset: 95314
+          line: 1840
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2755,5 +2764,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bfcb4a06461f8a98ca5ab368f362b0eb64c20ade2fe2f467c47b3b79a98a2035"
-  generated_content_sha256: "sha256:9417b3565c9773306ba08bfb729ffcca31296c93852c0f573349c7bf7e067781"
+    sha256: "sha256:baa64240480eda702deec8fd7ef5ef235704651d96ebb3fce8bc65cb04434905"
+  generated_content_sha256: "sha256:35954e82de0805784c4436d1acc335e78a359a2dbaff2929216539c7f1804e4d"

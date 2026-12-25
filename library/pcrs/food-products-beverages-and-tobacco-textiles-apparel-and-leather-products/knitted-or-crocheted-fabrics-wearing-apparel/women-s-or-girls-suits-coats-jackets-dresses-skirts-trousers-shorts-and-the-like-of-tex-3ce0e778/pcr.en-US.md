@@ -37,11 +37,11 @@ The one-kilogram reference flow is intended for production inventory and supplie
 | How much | 1 kg accepted finished packaged garment at the factory gate |
 | How well | Conforms to the declared garment specification, reference size or size distribution, fibre composition, fabric construction, finish, quality acceptance criteria and packaging configuration |
 | How long or cycle | One declared production batch or representative annual production period; consumer use duration is not represented |
-| reference_flow_link | The accepted output mass is linked one-to-one to the Tiangong CPC 28233 product flow below |
+| reference_flow_link | `finished_packaged_garment_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Women's or girls' suits, coats, jackets, dresses, skirts, trousers, shorts and the like, of textile fabric, not knitted or crocheted `27320bfc-4629-4ed1-8139-2abf1f1ea14e` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The one-kilogram reference flow is intended for production inventory and supplie
 | Required qualifiers | garment sub-category; women's or girls' size basis; fibre composition by component; shell fabric construction; lining, interlining and padding presence; trim specification; wet-finish status; dry-finish status; production geography; facility; batch or reference period; net finished mass; packaging configuration |
 
 When constructing a foreground data package, every required qualifier shall be stated in metadata, the product description, the reference flow comment or an equivalent controlled field. The accepted packaged output mass excludes reusable transport assets but includes disposable packaging that leaves the factory with the product; product mass and packaging mass shall also be reported separately.
+
+Product and gate — The accepted output mass is linked one-to-one to the Tiangong CPC 28233 product flow below
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ The declared non-knitted/non-crocheted shell fabric enters cutting as the princi
 - Amount rule: measured mass issued to the cutting batch minus unused material returned to controlled stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -122,7 +124,7 @@ Lining fabric enters cutting only when the declared garment specification contai
 - Amount rule: measured lining mass issued to the cutting batch minus unused lining returned to controlled stock; zero only when the BOM confirms no lining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -137,7 +139,7 @@ Fusible interlining enters cutting only when it is specified for shape retention
 - Amount rule: measured interlining mass issued to the cutting batch minus unused interlining returned to controlled stock; zero only when the BOM confirms no interlining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -152,7 +154,7 @@ Electricity crosses the cutting boundary through cutting tables, blades, vacuum 
 - Amount rule: metered cutting electricity for the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_electricity`
@@ -175,7 +177,7 @@ Accepted cut shell panels leave cutting as a measured internal product transfer.
 - Amount rule: measured accepted cut shell-panel mass transferred to sewing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -190,7 +192,7 @@ Accepted cut lining panels leave cutting only for lined garments. Record the int
 - Amount rule: measured accepted cut lining-panel mass transferred to sewing; zero only when no lining is specified
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -205,7 +207,7 @@ Accepted cut interlining panels leave cutting only when reinforcement is specifi
 - Amount rule: measured accepted cut interlining-panel mass transferred to sewing; zero only when no interlining is specified
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -222,7 +224,7 @@ Shell-fabric offcuts leave cutting as a segregated waste exchange. Record actual
 - Amount rule: measured shell-fabric offcut mass generated by the cutting batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -237,7 +239,7 @@ Lining-fabric offcuts leave cutting as a separate waste exchange when lining is 
 - Amount rule: measured lining-fabric offcut mass generated by the cutting batch; zero only when no lining is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -252,7 +254,7 @@ Interlining offcuts leave cutting as a separate waste exchange when interlining 
 - Amount rule: measured interlining offcut mass generated by the cutting batch; zero only when no interlining is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_and_bom`
@@ -275,7 +277,7 @@ Accepted shell panels enter sewing from the cutting transfer. Their measured mas
 - Amount rule: measured shell-panel mass received by sewing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -290,7 +292,7 @@ Accepted lining panels enter sewing only for lined garments. Record them indepen
 - Amount rule: measured lining-panel mass received by sewing; zero only when no lining is specified
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -305,7 +307,7 @@ Accepted interlining panels enter sewing or fusing only when reinforcement is sp
 - Amount rule: measured interlining-panel mass received by sewing; zero only when no interlining is specified
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -320,7 +322,7 @@ Sewing thread crosses the assembly boundary as a distinct trim material. Declare
 - Amount rule: measured thread mass issued to the batch minus unused thread returned to controlled stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -335,7 +337,7 @@ A zipper enters assembly only when required by the garment BOM. Record its mass 
 - Amount rule: measured zipper mass installed in accepted and rejected units; zero only when the BOM confirms no zipper
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -350,7 +352,7 @@ Buttons enter assembly only when required by the garment BOM. Keep button materi
 - Amount rule: measured button mass installed in accepted and rejected units; zero only when the BOM confirms no buttons
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -365,7 +367,7 @@ The sewn-in care label enters assembly as a distinct textile component. Record i
 - Amount rule: measured care-label mass installed in accepted and rejected units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -380,7 +382,7 @@ Electricity crosses the assembly boundary through sewing, fusing and directly su
 - Amount rule: metered sewing and assembly electricity for the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_electricity`
@@ -403,7 +405,7 @@ The assembled garment leaves sewing before optional wet finishing and final pres
 - Amount rule: measured mass of assembled garments transferred to the next process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -420,7 +422,7 @@ Thread tails and unusable thread leave sewing as a separate waste exchange. Do n
 - Amount rule: measured sewing-thread waste generated by the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewing_materials`
@@ -443,7 +445,7 @@ An assembled garment enters this process only when the declared production route
 - Amount rule: measured assembled-garment mass loaded into garment wet finishing; zero only when this process is not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -458,7 +460,7 @@ Process water enters garment wet finishing through washing, rinsing or formulati
 - Amount rule: metered water supplied to the garment wet-finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -473,7 +475,7 @@ Electricity crosses the wet-finishing boundary through washers, pumps, dosing sy
 - Amount rule: metered electricity for the garment wet-finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -488,7 +490,7 @@ Steam enters wet finishing only when the actual recipe uses indirect or direct s
 - Amount rule: metered steam supplied to the garment wet-finishing batch; zero only when no steam is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -503,7 +505,7 @@ The purchased liquid detergent formulation enters only when it is identified in 
 - Amount rule: measured detergent formulation mass dosed to the garment wet-finishing batch; zero only when the recipe confirms no detergent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -526,7 +528,7 @@ The wet-finished garment leaves this process after the declared washing or treat
 - Amount rule: measured accepted wet-finished garment mass transferred to pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -543,7 +545,7 @@ Wastewater leaves wet finishing as a distinct waste exchange before off-site tre
 - Amount rule: metered wastewater discharged from the garment wet-finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -558,7 +560,7 @@ Sludge leaves the foreground boundary only when generated by on-site treatment a
 - Amount rule: measured sludge mass attributable to garment wet finishing; zero only when no attributable on-site sludge is generated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
@@ -581,7 +583,7 @@ An assembled garment enters pressing directly only when no garment-level wet fin
 - Amount rule: measured assembled-garment mass entering pressing without garment wet finishing; zero when the wet-finishing path applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_and_quality`
@@ -596,7 +598,7 @@ A wet-finished garment enters pressing only when garment wet finishing was perfo
 - Amount rule: measured wet-finished garment mass entering pressing; zero when garment wet finishing is not performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_and_quality`
@@ -611,7 +613,7 @@ Electricity crosses the process boundary through presses, irons, inspection ligh
 - Amount rule: metered pressing and final-quality-control electricity for the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_and_quality`
@@ -626,7 +628,7 @@ Steam enters the pressing process when supplied to irons, bucks or tunnel finish
 - Amount rule: metered steam supplied to pressing for the production batch; zero only when no steam is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_and_quality`
@@ -649,7 +651,7 @@ The finished unpackaged garment leaves pressing after final acceptance. Record a
 - Amount rule: measured mass of unpackaged garments accepted by final quality control
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_and_quality`
@@ -666,7 +668,7 @@ Garments rejected from sale leave quality control as a separate waste exchange u
 - Amount rule: measured mass of nonconforming garments not returned to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_and_quality`
@@ -689,7 +691,7 @@ Accepted unpackaged garments enter packaging as the sole garment input. Record t
 - Amount rule: measured accepted unpackaged garment mass received by packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -704,7 +706,7 @@ The garment polybag enters packaging only when it leaves the factory with the pr
 - Amount rule: measured LDPE garment-polybag mass consumed for the shipment lot; zero only when this packaging is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -719,7 +721,7 @@ The removable paper hangtag enters packaging as a distinct primary-packaging com
 - Amount rule: measured paper hangtag mass consumed for the shipment lot; zero only when no paper hangtag is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -734,7 +736,7 @@ Corrugated cardboard enters packaging as a separate shipping-container exchange.
 - Amount rule: measured corrugated-cardboard carton mass used for the shipment lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -749,7 +751,7 @@ A wood pallet enters the packaging model as a reusable transport asset when used
 - Amount rule: measured pallet mass divided by documented expected uses and allocated to the shipment lot; zero only when no wood pallet is used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -764,7 +766,7 @@ LDPE shrink film enters packaging only when used to stabilize the shipment lot. 
 - Amount rule: measured LDPE shrink-film mass consumed for the shipment lot; zero only when no shrink film is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -779,7 +781,7 @@ Electricity crosses the packaging boundary through bag sealing, labelling, conve
 - Amount rule: metered packaging electricity for the shipment lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -797,12 +799,14 @@ Electricity crosses the packaging boundary through bag sealing, labelling, conve
 
 The accepted packaged garment leaves the foreground system at the factory gate as the reference product. Its identity is the dual-confirmed Tiangong CPC 28233 Product flow with Mass as quantitative reference.
 
+Output measurement — measured accepted packaged output mass; exactly 1 kg after normalization.
+
 - Selected flow: Women's or girls' suits, coats, jackets, dresses, skirts, trousers, shorts and the like, of textile fabric, not knitted or crocheted `27320bfc-4629-4ed1-8139-2abf1f1ea14e`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted packaged output mass; exactly 1 kg after normalization
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished packaged garment at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_output`
@@ -819,7 +823,7 @@ Damaged or excess garment-polybag film leaves packaging as a separate waste exch
 - Amount rule: measured waste garment-polybag film generated during packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -834,7 +838,7 @@ Damaged or excess shrink film leaves packaging as a separate waste exchange. Do 
 - Amount rule: measured waste shrink film generated during packaging; zero only when shrink film is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -849,7 +853,7 @@ Rejected or damaged paper hangtags leave packaging as a separate waste exchange.
 - Amount rule: measured waste paper hangtag mass generated during packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -864,7 +868,7 @@ Damaged or excess corrugated cardboard leaves packaging as a separate waste exch
 - Amount rule: measured waste corrugated-cardboard mass generated during packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -884,17 +888,19 @@ Damaged or excess corrugated cardboard leaves packaging as a separate waste exch
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cutting_mass_and_bom` | `material_cutting` | Fabric inputs, cut-panel transfers and segregated offcuts | BOM, warehouse issue/return record, batch transfer record and calibrated scale record | batch_id; product_reference; size_distribution; component_id; fibre_composition; fabric_construction; issued_mass_kg; returned_mass_kg; transferred_mass_kg; offcut_mass_kg; waste_destination | Reconcile BOM and warehouse movements with direct weighing of accepted panels and each offcut stream | kg | Every cutting batch | All batches in the declared reference period | Every included cutting site and controlled contractor | Sum by product reference and material component, then normalize with `calc_normalize_to_reference_mass` | Scale calibration, signed issue/return tickets, transfer tickets, waste tickets and BOM revision |
-| `cp_cutting_electricity` | `material_cutting` | Cutting electricity | Revenue meter, submeter or machine-energy record | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; allocation_driver | Prefer dedicated metering; otherwise apply `calc_shared_meter_allocation` | kWh | Every batch or monthly with batch allocation | Same period as output mass | Every included cutting site | Sum dedicated consumption or allocated shared consumption, then normalize | Meter calibration, bills, machine logs and allocation worksheet |
-| `cp_sewing_materials` | `sewing_assembly` | Cut components, thread, trims, assembled output and thread waste | BOM, line issue/return record, transfer record and calibrated scale record | batch_id; component_id; material_specification; issued_mass_kg; returned_mass_kg; installed_mass_kg; output_mass_kg; waste_mass_kg | Reconcile BOM with line issues, returns, accepted output and separately weighed thread waste | kg | Every sewing batch | All batches in the declared reference period | Every included sewing site and controlled contractor | Sum by component and product reference, then normalize | BOM revision, signed material tickets, scale calibration and transfer records |
-| `cp_sewing_electricity` | `sewing_assembly` | Sewing electricity | Submeter or machine-energy record | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; accepted_units; accepted_mass_kg | Prefer dedicated metering; otherwise apply unit allocation and `calc_shared_meter_allocation` | kWh | Every batch or monthly with batch allocation | Same period as output mass | Every included sewing site | Sum or allocate to accepted units, then normalize by accepted mass | Meter calibration, production counts and allocation worksheet |
-| `cp_wet_finishing_records` | `garment_wet_finishing` | Garment load, water, electricity, steam, detergent, accepted output, wastewater and sludge | Recipe, batch sheet, utility meters, dosing record, discharge meter and waste record | batch_id; garment_input_mass_kg; water_m3; electricity_kwh; steam_mj; detergent_mass_kg; accepted_output_mass_kg; wastewater_m3; sludge_mass_kg; sludge_basis; destination | Read dedicated batch records and meters; retain recipe identity and zero declarations for absent exchanges | kg; m3; kWh; MJ | Every wet-finishing batch | All applicable batches in the declared reference period | Every included wet-finishing site and controlled contractor | Sum by product reference and normalize; shared batches use treated garment mass | Meter and scale calibration, signed recipe, dosing log, discharge record and waste manifest |
-| `cp_pressing_and_quality` | `pressing_quality_control` | Garment transfer, electricity, steam, accepted output and nonconforming garment waste | Batch transfer, utility meter, inspection and calibrated scale record | batch_id; input_route; input_mass_kg; electricity_kwh; steam_mj; accepted_mass_kg; rejected_mass_kg; rework_return_mass_kg; disposition | Reconcile transferred input with accepted output, rework returns and separately weighed final rejects | kg; kWh; MJ | Every batch | All batches in the declared reference period | Every included pressing and inspection site | Sum by product reference and normalize; shared utilities use treated mass | Meter and scale calibration, inspection release, reject disposition and rework records |
-| `cp_packaging_materials` | `packaging` | Unpackaged garment, each packaging material, packaging electricity and each packaging scrap stream | Packaging BOM, warehouse issue/return, shipment-lot record, pallet register, meter and waste record | shipment_lot; product_reference; unpackaged_mass_kg; material_id; issued_mass_kg; returned_mass_kg; scrap_mass_kg; packed_mass_kg; pallet_mass_kg; expected_reuses; electricity_kwh | Reconcile each packaging material separately; retain pallet reuse evidence and separately weigh each scrap stream | kg; kWh | Every shipment lot | All shipment lots in the declared reference period | Every included packaging site | Sum net consumed mass by material, calculate reusable pallet share, allocate to packed mass and normalize | Packaging specification, issue/return tickets, scale calibration, pallet-pool record, meter and waste tickets |
+| `cp_cutting_mass_and_bom` | `material_cutting` | Fabric inputs, cut-panel transfers and segregated offcuts | BOM, warehouse issue/return record, batch transfer record and calibrated scale record | batch_id; product_reference; size_distribution; component_id; fibre_composition; fabric_construction; issued_mass_kg; returned_mass_kg; transferred_mass_kg; offcut_mass_kg; waste_destination | Reconcile BOM and warehouse movements with direct weighing of accepted panels and each offcut stream. Sum by product reference and material component, then normalize with `calc_normalize_to_reference_mass` | kg | Every cutting batch | All batches in the declared reference period | Every included cutting site and controlled contractor | per 1 kg reference flow | Scale calibration, signed issue/return tickets, transfer tickets, waste tickets and BOM revision |
+| `cp_cutting_electricity` | `material_cutting` | Cutting electricity | Revenue meter, submeter or machine-energy record | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; allocation_driver | Prefer dedicated metering; otherwise apply `calc_shared_meter_allocation`. Sum dedicated consumption or allocated shared consumption, then normalize | kWh | Every batch or monthly with batch allocation | Same period as output mass | Every included cutting site | per 1 kg reference flow | Meter calibration, bills, machine logs and allocation worksheet |
+| `cp_sewing_materials` | `sewing_assembly` | Cut components, thread, trims, assembled output and thread waste | BOM, line issue/return record, transfer record and calibrated scale record | batch_id; component_id; material_specification; issued_mass_kg; returned_mass_kg; installed_mass_kg; output_mass_kg; waste_mass_kg | Reconcile BOM with line issues, returns, accepted output and separately weighed thread waste. Sum by component and product reference, then normalize | kg | Every sewing batch | All batches in the declared reference period | Every included sewing site and controlled contractor | per 1 kg reference flow | BOM revision, signed material tickets, scale calibration and transfer records |
+| `cp_sewing_electricity` | `sewing_assembly` | Sewing electricity | Submeter or machine-energy record | meter_id; timestamp_start; timestamp_end; opening_kwh; closing_kwh; batch_id; accepted_units; accepted_mass_kg | Prefer dedicated metering; otherwise apply unit allocation and `calc_shared_meter_allocation`. Sum or allocate to accepted units, then normalize by accepted mass | kWh | Every batch or monthly with batch allocation | Same period as output mass | Every included sewing site | per 1 kg reference flow | Meter calibration, production counts and allocation worksheet |
+| `cp_wet_finishing_records` | `garment_wet_finishing` | Garment load, water, electricity, steam, detergent, accepted output, wastewater and sludge | Recipe, batch sheet, utility meters, dosing record, discharge meter and waste record | batch_id; garment_input_mass_kg; water_m3; electricity_kwh; steam_mj; detergent_mass_kg; accepted_output_mass_kg; wastewater_m3; sludge_mass_kg; sludge_basis; destination | Read dedicated batch records and meters; retain recipe identity and zero declarations for absent exchanges. Sum by product reference and normalize; shared batches use treated garment mass | kg; m3; kWh; MJ | Every wet-finishing batch | All applicable batches in the declared reference period | Every included wet-finishing site and controlled contractor | per 1 kg reference flow | Meter and scale calibration, signed recipe, dosing log, discharge record and waste manifest |
+| `cp_pressing_and_quality` | `pressing_quality_control` | Garment transfer, electricity, steam, accepted output and nonconforming garment waste | Batch transfer, utility meter, inspection and calibrated scale record | batch_id; input_route; input_mass_kg; electricity_kwh; steam_mj; accepted_mass_kg; rejected_mass_kg; rework_return_mass_kg; disposition | Reconcile transferred input with accepted output, rework returns and separately weighed final rejects. Sum by product reference and normalize; shared utilities use treated mass | kg; kWh; MJ | Every batch | All batches in the declared reference period | Every included pressing and inspection site | per 1 kg reference flow | Meter and scale calibration, inspection release, reject disposition and rework records |
+| `cp_packaging_materials` | `packaging` | Unpackaged garment, each packaging material, packaging electricity and each packaging scrap stream | Packaging BOM, warehouse issue/return, shipment-lot record, pallet register, meter and waste record | shipment_lot; product_reference; unpackaged_mass_kg; material_id; issued_mass_kg; returned_mass_kg; scrap_mass_kg; packed_mass_kg; pallet_mass_kg; expected_reuses; electricity_kwh | Reconcile each packaging material separately; retain pallet reuse evidence and separately weigh each scrap stream. Sum net consumed mass by material, calculate reusable pallet share, allocate to packed mass and normalize | kg; kWh | Every shipment lot | All shipment lots in the declared reference period | Every included packaging site | per 1 kg reference flow | Packaging specification, issue/return tickets, scale calibration, pallet-pool record, meter and waste tickets |
 | `cp_reference_output` | `packaging` | CPC 28233 accepted packaged product | Final release, calibrated scale and shipment record | batch_id; shipment_lot; product_reference; garment_subcategory; size_basis; fibre_composition; net_product_mass_kg; disposable_packaging_mass_kg; accepted_packaged_mass_kg; rejected_mass_kg | Weigh accepted released product after packaging; report net garment and disposable packaging mass separately | kg | Every shipment lot | All accepted output in the declared reference period | Every included factory gate | Sum accepted mass and normalize the inventory to exactly 1 kg | Final release signature, scale calibration, packing list and reconciliation to production count |
 
 ### Calculation Rules

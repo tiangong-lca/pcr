@@ -40,11 +40,11 @@ The official lift c-PCR applies only to lifts and explicitly does not apply to s
 | How much | 1 kg dry mass of the complete factory-gate equipment |
 | How well | Meets the declared equipment subtype, rated load or passenger capacity, travel geometry, rated speed, drive technology, duty or usage category, factory acceptance criteria, and applicable market specification |
 | How long or cycle | One manufacturing reporting period; service life is outside the common manufacturing reference and is mandatory only when a conditional downstream use-stage model is added |
-| reference_flow_link | The 1 kg output is the mass-normalized share of one complete accepted equipment system; whole-unit dry mass must be retained to scale between the PCR reference flow and one installed or sold unit |
+| reference_flow_link | `factory_gate_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Lifts, skip hoists, escalators and moving walkways `71c9140f-5a21-4ba8-ac40-c272cdf45654` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,8 @@ The official lift c-PCR applies only to lifts and explicitly does not apply to s
 | Required qualifiers | equipment_subtype; passenger_goods_or_material_service; complete_or_subsystem_scope; whole_unit_dry_mass_kg; rated_load_or_capacity; vertical_rise_inclined_length_or_horizontal_length; rated_speed; drive_or_traction_technology; duty_or_usage_category; manufacturing_geography; factory_gate_condition; reporting_period; installation_scope; reference_service_life_if_use_stage_included; operational_energy_method_if_use_stage_included |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The 1 kg output is the mass-normalized share of one complete accepted equipment system; whole-unit dry mass must be retained to scale between the PCR reference flow and one installed or sold unit
 
 ## 4. Measurement and Unit Rules
 
@@ -117,7 +119,7 @@ Record the actual materials, purchased components, electronics, drive or hydraul
 - Amount rule: Product-specific received and issued mass from BOM, purchasing, stores, or production records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -132,7 +134,7 @@ Record metered electricity, fuels, compressed air, process heat, and other utili
 - Amount rule: Metered use directly attributable to the equipment or allocated under section 7
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_energy`
@@ -155,7 +157,7 @@ Record the reconciled mass of in-house prepared components released to final ass
 - Amount rule: Accepted component mass calculated from production records and the component mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_materials`
@@ -172,7 +174,7 @@ Separate metal scrap, swarf, spent process chemicals, coating waste, wastewater,
 - Amount rule: Weighed waste, consignment records, or reconciled batch difference with uncertainty disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_waste_and_emissions`
@@ -189,7 +191,7 @@ Record measured or permit-calculated releases to air, water, and soil from inclu
 - Amount rule: Measured emission or calculation from collected activity and an identified method factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_waste_and_emissions`
@@ -210,7 +212,7 @@ Record all purchased and in-house prepared components incorporated in the final 
 - Amount rule: Product-specific issued and incorporated mass from BOM and assembly records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
@@ -225,7 +227,7 @@ Record attributable electricity, fuels, compressed air, lubricants, cleaning age
 - Amount rule: Direct meter, issue record, or section 7 allocation from shared records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
@@ -248,7 +250,7 @@ Record the dry mass of the integrated equipment transferred to factory testing, 
 - Amount rule: BOM-reconciled assembled dry mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
@@ -265,7 +267,7 @@ Record rejected components, offcuts, spills, and other assembly waste separately
 - Amount rule: Weighed waste or reconciled production record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
@@ -288,7 +290,7 @@ Carry the assembled equipment mass into testing without adding a second upstream
 - Amount rule: Transferred assembled dry mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_testing`
@@ -303,7 +305,7 @@ Record electricity, fuels, temporary operating media, hydraulic-fluid make-up, a
 - Amount rule: Test-meter reading or issued-minus-returned quantity for the accepted equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_testing`
@@ -326,7 +328,7 @@ Record only equipment that passes the declared factory acceptance criteria; rewo
 - Amount rule: Accepted dry mass after test and rework reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_testing`
@@ -343,7 +345,7 @@ Record discarded test media, leaked or drained fluids sent to treatment, and tes
 - Amount rule: Weighed, metered, or issued-minus-returned quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_testing`
@@ -360,7 +362,7 @@ Record direct combustion emissions and releases of hydraulic or other operating 
 - Amount rule: Measurement or calculation from collected fuel or fluid loss and an identified method factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_testing`
@@ -381,7 +383,7 @@ Carry the accepted equipment into packaging without duplicating its upstream bur
 - Amount rule: Accepted dry equipment mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -396,7 +398,7 @@ Record pallets, crates, timber, cardboard, plastics, corrosion protection, label
 - Amount rule: Packing-list, issue, or weighed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -414,12 +416,14 @@ Record pallets, crates, timber, cardboard, plastics, corrosion protection, label
 
 This is the quantitative reference output. It represents the dry equipment only; accompanying packaging is reported as a separate product input or output according to the data package design.
 
+Output measurement — exactly 1 kg after normalization from the measured or BOM-reconciled whole-unit dry mass.
+
 - Selected flow: Lifts, skip hoists, escalators and moving walkways `71c9140f-5a21-4ba8-ac40-c272cdf45654`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization from the measured or BOM-reconciled whole-unit dry mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -436,7 +440,7 @@ Record packaging offcuts, damaged packaging, and other release-operation waste b
 - Amount rule: Weighed waste or packing-material reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -459,7 +463,7 @@ Use this internal link only when a separate downstream model includes installati
 - Amount rule: Factory-gate equipment mass linked to the declared installed-unit scenario
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product over the declared service life
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_scenario_identity`
@@ -474,7 +478,7 @@ Record equipment-associated energy using the applicable subtype method and decla
 - Amount rule: Lift annual energy per ISO 25745-2 where applicable; escalator or moving-walk energy per ISO 25745-3 where applicable; skip-hoist metering or documented engineering calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product over the declared service life and duty scenario
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operational_energy`
@@ -489,7 +493,7 @@ Record replaced parts, lubricants, hydraulic fluids, cleaning materials, and ser
 - Amount rule: Maintenance log, invoice, parts issue, service travel, or fluid top-up record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product over the declared service life
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance_records`
@@ -507,13 +511,15 @@ Record replaced parts, lubricants, hydraulic fluids, cleaning materials, and ser
 
 Report the service output only in a subtype-specific downstream model. The service metric must be declared and must not be used to compare unlike equipment subtypes without a reviewed common functional equivalence.
 
+Source basis — per declared installed-unit use scenario.
+
 - Selected flow: Select or create a reviewed service-flow identity appropriate to the declared equipment subtype; no category-wide UUID
 - Flow property / unit: Declared service property / passenger-metre, tonne-metre, cycle, or other reviewed unit
 - Amount rule: Calculated from declared payload or passenger basis, travel distance, completed cycles, availability, and service period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared installed-unit use scenario
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operational_energy`
 - Sources: `iso-25745-2-2015`; `iso-25745-3-2015`
@@ -529,7 +535,7 @@ Record removed parts, spent fluids, cleaning waste, and other maintenance output
 - Amount rule: Maintenance log and waste consignment record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product over the declared service life
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance_records`
@@ -546,7 +552,7 @@ Record only actual or calculated releases to an environmental compartment. Fluid
 - Amount rule: Measured loss or opening-plus-additions-minus-closing-inventory-minus-treatment-bound removal
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg complete factory-gate reference product over the declared service life
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance_records`
@@ -568,15 +574,15 @@ Record only actual or calculated releases to an environmental compartment. Fluid
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_manufacturing_and_preparation` | Material inputs and prepared component outputs | BOM, purchase, stores, batch, and production records | item_id; description; material_or_component_type; supplier; received_mass; issued_mass; accepted_output_mass; lot; unit; date | Reconcile product-specific BOM with receipts, issues, accepted outputs, and inventory change | kg and original unit | Per lot or production order | Full reporting period | All included component operations | Sum by item and production order, subtract documented inventory change, then normalize by accepted factory-gate dry mass | Approved BOM revision, scale calibration, purchase or stores record, and reconciliation log |
-| `cp_component_energy` | `component_manufacturing_and_preparation` | Component-process energy and utilities | Meter, fuel, utility, and machine-hour records | carrier; meter_id; opening; closing; unit; machine_time; production_order; allocation_driver; geography; voltage_or_grade | Direct submeter where available; otherwise allocate a reconciled shared meter under section 7 | kWh, MJ, m3, kg, or original unit | Continuous, shift, batch, or monthly | Full reporting period with start and end | All included component operations | Direct use or shared total multiplied by documented causal allocation factor, then normalized by accepted dry mass | Meter identity and calibration, invoice reconciliation, and allocation worksheet |
-| `cp_component_waste_and_emissions` | `component_manufacturing_and_preparation` | Component waste and direct emissions | Scale, waste consignment, permit monitoring, laboratory, and factor-calculation records | material_or_substance; flow_type; compartment_or_treatment; amount; unit; date; method; factor_source | Measure waste; measure emissions or calculate from collected activity and an identified method factor | kg and original unit | Per batch, shipment, monitoring period, or permit frequency | Full reporting period | All included component operations | Sum by flow identity and destination or compartment, then normalize by accepted dry mass | Scale record, consignment note, laboratory result, permit report, or calculation sheet |
-| `cp_assembly_records` | `final_assembly_and_integration` | BOM inputs, assembly utilities, output, and waste | BOM, issue, meter, work-order, and waste records | equipment_id; item_id; issued_amount; incorporated_amount; utility_amount; output_mass; waste_amount; unit; date; driver | Link all records to the equipment or production order and reconcile material and shared resource use | kg and original unit | Per equipment or production order | Full reporting period | Final assembly line and support operations | Sum direct records; allocate shared records under section 7; normalize by accepted dry mass | BOM revision, work order, meter or issue record, scale record, and waste record |
-| `cp_factory_testing` | `factory_testing_and_acceptance` | Test inputs, accepted output, rework, waste, and direct emissions | Test plan, meter, issue-return, acceptance, rework, and waste records | equipment_id; test_id; test_type; start; end; energy; test_media_issued; test_media_returned; accepted_mass; rework; waste; direct_release; unit | Link each test and rework event to the equipment and distinguish reusable test assets from consumed media | kg, kWh, MJ, or original unit | Per test event | All tests for equipment released in the reporting period | All factory test stations | Sum consumed inputs, rework, wastes, and releases for accepted equipment, then normalize by accepted dry mass | Approved test plan, meter record, issue-return record, acceptance certificate, and rework disposition |
-| `cp_packaging_release` | `packaging_and_factory_gate_release` | Packaging inputs, reference output, and operation waste | Packing list, material issue, scale, release, and waste records | equipment_id; dry_mass; packaging_item; packaging_mass; waste_mass; release_date; unit | Reconcile accepted dry mass with packing and release records while keeping packaging separate | kg | Per released equipment | All equipment released in the reporting period | Factory packing and release boundary | Set reference output to accepted dry mass, aggregate packaging and waste separately, then normalize to 1 kg output | Calibrated scale or BOM mass reconciliation, signed packing list, and release record |
-| `cp_use_scenario_identity` | `operation_and_maintenance` | Installed-unit identity and use scenario | Installation, commissioning, and scenario records | equipment_id; subtype; location; installed_mass; rise_or_length; speed; capacity; drive; duty_category; service_life; scenario_start; scenario_end | Bind the factory-gate product to one declared installed-unit scenario | kg, m, m/s, years, and declared capacity unit | Per scenario and change event | Declared service life or study period | Declared installation | One scenario record per modelled unit; document every change affecting function or energy | Commissioning record, technical specification, scenario approval, and service-life basis |
-| `cp_operational_energy` | `operation_and_maintenance` | Equipment-associated operational energy and service | Meter, controller log, simulation, or engineering calculation | equipment_id; subtype; method; meter_boundary; active_energy; standby_energy; cycles; payload_or_passenger_basis; travel; operating_time; ancillary_loads; period; unit | Apply ISO 25745-2 to applicable lifts, ISO 25745-3 to applicable escalators or moving walks, or foreground measurement/calculation for skip hoists | kWh and declared service unit | Continuous or representative measurement, annual calculation, and at scenario change | Declared study period | Single installed unit | Annualize the accepted measurement or calculation, separate ancillary loads, and scale to declared service life and reference mass | Meter calibration, controller export, model inputs, method version, calculation sheet, and boundary diagram |
-| `cp_maintenance_records` | `operation_and_maintenance` | Maintenance inputs, waste, service travel, and releases | Maintenance log, invoice, parts issue, fluid inventory, travel, and waste records | date; equipment_id; part_or_fluid; input_amount; removed_amount; treatment; travel_distance; mode; opening_inventory; closing_inventory; unit | Capture each maintenance event and reconcile fluids and removed parts | kg, L, km, tkm, and original unit | Per maintenance event | Declared study period | Declared installed unit and service network | Sum by flow and route over the study period, calculate releases by inventory balance where needed, then normalize | Signed maintenance record, invoice or issue record, fluid inventory, travel log, and consignment note |
+| `cp_component_materials` | `component_manufacturing_and_preparation` | Material inputs and prepared component outputs | BOM, purchase, stores, batch, and production records | item_id; description; material_or_component_type; supplier; received_mass; issued_mass; accepted_output_mass; lot; unit; date | Reconcile product-specific BOM with receipts, issues, accepted outputs, and inventory change. Sum by item and production order, subtract documented inventory change, then normalize by accepted factory-gate dry mass | kg and original unit | Per lot or production order | Full reporting period | All included component operations | per 1 kg reference flow | Approved BOM revision, scale calibration, purchase or stores record, and reconciliation log |
+| `cp_component_energy` | `component_manufacturing_and_preparation` | Component-process energy and utilities | Meter, fuel, utility, and machine-hour records | carrier; meter_id; opening; closing; unit; machine_time; production_order; allocation_driver; geography; voltage_or_grade | Direct submeter where available; otherwise allocate a reconciled shared meter under section 7. Direct use or shared total multiplied by documented causal allocation factor, then normalized by accepted dry mass | kWh, MJ, m3, kg, or original unit | Continuous, shift, batch, or monthly | Full reporting period with start and end | All included component operations | per 1 kg reference flow | Meter identity and calibration, invoice reconciliation, and allocation worksheet |
+| `cp_component_waste_and_emissions` | `component_manufacturing_and_preparation` | Component waste and direct emissions | Scale, waste consignment, permit monitoring, laboratory, and factor-calculation records | material_or_substance; flow_type; compartment_or_treatment; amount; unit; date; method; factor_source | Measure waste; measure emissions or calculate from collected activity and an identified method factor. Sum by flow identity and destination or compartment, then normalize by accepted dry mass | kg and original unit | Per batch, shipment, monitoring period, or permit frequency | Full reporting period | All included component operations | per 1 kg reference flow | Scale record, consignment note, laboratory result, permit report, or calculation sheet |
+| `cp_assembly_records` | `final_assembly_and_integration` | BOM inputs, assembly utilities, output, and waste | BOM, issue, meter, work-order, and waste records | equipment_id; item_id; issued_amount; incorporated_amount; utility_amount; output_mass; waste_amount; unit; date; driver | Link all records to the equipment or production order and reconcile material and shared resource use. Sum direct records; allocate shared records under section 7; normalize by accepted dry mass | kg and original unit | Per equipment or production order | Full reporting period | Final assembly line and support operations | per 1 kg reference flow | BOM revision, work order, meter or issue record, scale record, and waste record |
+| `cp_factory_testing` | `factory_testing_and_acceptance` | Test inputs, accepted output, rework, waste, and direct emissions | Test plan, meter, issue-return, acceptance, rework, and waste records | equipment_id; test_id; test_type; start; end; energy; test_media_issued; test_media_returned; accepted_mass; rework; waste; direct_release; unit | Link each test and rework event to the equipment and distinguish reusable test assets from consumed media. Sum consumed inputs, rework, wastes, and releases for accepted equipment, then normalize by accepted dry mass | kg, kWh, MJ, or original unit | Per test event | All tests for equipment released in the reporting period | All factory test stations | per 1 kg reference flow | Approved test plan, meter record, issue-return record, acceptance certificate, and rework disposition |
+| `cp_packaging_release` | `packaging_and_factory_gate_release` | Packaging inputs, reference output, and operation waste | Packing list, material issue, scale, release, and waste records | equipment_id; dry_mass; packaging_item; packaging_mass; waste_mass; release_date; unit | Reconcile accepted dry mass with packing and release records while keeping packaging separate. Set reference output to accepted dry mass, aggregate packaging and waste separately, then normalize to 1 kg output | kg | Per released equipment | All equipment released in the reporting period | Factory packing and release boundary | per 1 kg reference flow | Calibrated scale or BOM mass reconciliation, signed packing list, and release record |
+| `cp_use_scenario_identity` | `operation_and_maintenance` | Installed-unit identity and use scenario | Installation, commissioning, and scenario records | equipment_id; subtype; location; installed_mass; rise_or_length; speed; capacity; drive; duty_category; service_life; scenario_start; scenario_end | Bind the factory-gate product to one declared installed-unit scenario. One scenario record per modelled unit; document every change affecting function or energy | kg, m, m/s, years, and declared capacity unit | Per scenario and change event | Declared service life or study period | Declared installation | per 1 kg reference flow | Commissioning record, technical specification, scenario approval, and service-life basis |
+| `cp_operational_energy` | `operation_and_maintenance` | Equipment-associated operational energy and service | Meter, controller log, simulation, or engineering calculation | equipment_id; subtype; method; meter_boundary; active_energy; standby_energy; cycles; payload_or_passenger_basis; travel; operating_time; ancillary_loads; period; unit | Apply ISO 25745-2 to applicable lifts, ISO 25745-3 to applicable escalators or moving walks, or foreground measurement/calculation for skip hoists. Annualize the accepted measurement or calculation, separate ancillary loads, and scale to declared service life and reference mass | kWh and declared service unit | Continuous or representative measurement, annual calculation, and at scenario change | Declared study period | Single installed unit | per 1 kg reference flow | Meter calibration, controller export, model inputs, method version, calculation sheet, and boundary diagram |
+| `cp_maintenance_records` | `operation_and_maintenance` | Maintenance inputs, waste, service travel, and releases | Maintenance log, invoice, parts issue, fluid inventory, travel, and waste records | date; equipment_id; part_or_fluid; input_amount; removed_amount; treatment; travel_distance; mode; opening_inventory; closing_inventory; unit | Capture each maintenance event and reconcile fluids and removed parts. Sum by flow and route over the study period, calculate releases by inventory balance where needed, then normalize | kg, L, km, tkm, and original unit | Per maintenance event | Declared study period | Declared installed unit and service network | per 1 kg reference flow | Signed maintenance record, invoice or issue record, fluid inventory, travel log, and consignment note |
 
 ### Calculation Rules
 
@@ -589,6 +595,7 @@ Record only actual or calculated releases to an environmental compartment. Fluid
 | `calc_escalator_walk_annual_energy` | Applicable escalator or moving-walk use scenario | Calculate and classify annual equipment energy under ISO 25745-3, retaining operating mode, running time, geometry, and excluded ancillary loads | measured_or_calculated_power; operating_time; operating_mode; rise_or_length; ancillary_loads | kWh/year per installed escalator or moving walk | `iso-25745-1-2023`; `iso-25745-3-2015` |
 | `calc_skip_hoist_energy` | Skip-hoist use scenario | annual_or_period_energy = measured meter difference, or sum of documented drive, standby, and auxiliary energy over payload, travel, and cycle records; no lift or escalator default is imported automatically | meter_readings_or_power; operating_time; cycles; payload; travel; standby; auxiliaries | kWh or MJ per declared duty period |  |
 | `calc_fluid_release_balance` | Operating or hydraulic fluid releases | environmental_release = opening_inventory + additions − closing_inventory − recovered_for_reuse − treatment_bound_removal; negative results are invalid | opening_inventory; additions; closing_inventory; recovered_amount; treatment_bound_amount | Mass released to the declared environmental compartment | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

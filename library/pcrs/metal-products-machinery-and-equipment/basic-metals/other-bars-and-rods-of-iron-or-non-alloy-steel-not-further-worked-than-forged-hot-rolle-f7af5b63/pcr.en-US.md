@@ -37,7 +37,7 @@ Products in irregularly wound coils, stainless or other alloy steel products, op
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Other bars and rods of iron or non-alloy steel, not further worked than forged, hot-rolled, hot-drawn or extruded, but including those twisted after rolling |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,12 +96,14 @@ Upstream steelmaking, purchased energy and water supply, and off-site waste trea
 
 The received billet, bloom, bar blank, or equivalent steel workpiece is recorded as one grade- and state-specific product input. Separate rows shall be created in a concrete dataset when materially different grades or upstream steelmaking routes are used.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Hot-working feedstock of iron or non-alloy steel
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured received mass assigned to the reference-product lot, net of feedstock returned before processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -111,12 +113,14 @@ The received billet, bloom, bar blank, or equivalent steel workpiece is recorded
 
 Electricity crossing the facility boundary for heating, drives, pumps, fans, cutting, straightening, controls, and directly associated treatment is recorded as one metered product input. Supplier and site voltage qualifiers shall accompany the selected TianGong flow.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered electricity assigned to the product lot and converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_metering`
@@ -126,12 +130,14 @@ Electricity crossing the facility boundary for heating, drives, pumps, fans, cut
 
 Natural gas is recorded only when it crosses the facility boundary for a directly associated furnace, heater, or thermal treatment included in the declared route. Do not substitute another gaseous or liquid fuel in this row.
 
+Source basis — per 1,000 kg net saleable reference product at the declared gas-volume reference conditions.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered natural-gas volume assigned to the product lot; report zero or not applicable only when records demonstrate that natural gas is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product at the declared gas-volume reference conditions
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas_metering`
@@ -141,12 +147,14 @@ Natural gas is recorded only when it crosses the facility boundary for a directl
 
 Fresh or externally supplied make-up water is recorded when it crosses the boundary for descaling, cooling, quenching, or directly associated treatment. Recirculated water within the facility is not counted again as an input. Water source, quality, delivery geography, density basis, and metering boundary shall be retained as foreground qualifiers.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Metered make-up water assigned to the product lot, excluding internal recirculation; convert volume records to kg with a documented water density at the stated reference conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -164,12 +172,14 @@ Fresh or externally supplied make-up water is recorded when it crosses the bound
 
 The reference product is the net mass of conforming, uncoated iron or non-alloy steel bars or rods after cooling, straightening, cutting, inspection, and ordinary finishing required for shipment.
 
+Output measurement — 1,000 kg net saleable product by reference-flow normalization. Source basis — 1,000 kg net saleable reference product.
+
 - Selected flow: Other hot-worked iron or non-alloy steel bars and rods
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: 1,000 kg net saleable product by reference-flow normalization
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-3-0-structure-2025`; `worldsteel-lci-methodology-2017`
@@ -180,12 +190,14 @@ The reference product is the net mass of conforming, uncoated iron or non-alloy 
 
 Iron or non-alloy steel crop ends and rejected pieces leaving the foreground process for external recovery or treatment are recorded separately from internal returns. A change to product-flow treatment requires documented market and quality evidence. Grade, crop-end or reject origin, contamination, and destination remain foreground qualifiers.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Iron and steel forming scrap `11d74955-1634-4ef7-94e9-b9e90783c510`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed external scrap mass assigned to the product lot; exclude internally recirculated pieces from boundary-crossing output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -195,12 +207,14 @@ Iron or non-alloy steel crop ends and rejected pieces leaving the foreground pro
 
 Iron-oxide scale physically removed during reheating, descaling, hot working, or cooling is recorded as a distinct waste output when it crosses the foreground boundary. The selected UUID applies to scale generated during hot rolling and descaling and collected after separation from flume wastewater; a different route or separation state requires a separately verified exact flow.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or reconciled dry mass leaving for recovery or treatment, excluding scale retained in internal water-treatment inventories until it leaves the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -210,12 +224,14 @@ Iron-oxide scale physically removed during reheating, descaling, hot working, or
 
 Wastewater containing suspended iron oxides from descaling and cooling is recorded only when it leaves the foreground water-treatment boundary. Internally recirculated water is excluded from this output.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Descaling wastewater containing suspended iron oxides
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered discharge volume assigned to the product lot after internal recirculation and treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -227,12 +243,14 @@ Wastewater containing suspended iron oxides from descaling and cooling is record
 
 Direct fossil carbon dioxide from combustion equipment assigned to the included hot-working route is recorded as an elementary emission to air. Biogenic carbon dioxide, if any, shall not be included in this row.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Source-specific monitored or documented fuel-carbon-balance mass assigned to the product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -242,12 +260,14 @@ Direct fossil carbon dioxide from combustion equipment assigned to the included 
 
 Particulate matter with aerodynamic diameter not exceeding 10 micrometres is recorded for monitored channelled and quantified fugitive emissions attributable to heating, descaling, forging, rolling, cutting, and finishing.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Particulate matter, aerodynamic diameter <= 10 micrometres
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Monitored or mass-balance emission assigned to the product lot; channelled and fugitive quantities shall be retained separately in raw records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -263,15 +283,17 @@ Particulate matter with aerodynamic diameter not exceeding 10 micrometres is rec
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `hot_working_and_finishing` | `steel_feedstock`; `steel_crop_scrap`; `mill_scale`; reference-product verification | weighbridge, certified scale, and production ledger | lot_id; grade; route; feedstock_mass_kg; net_product_mass_kg; external_scrap_mass_kg; internal_return_mass_kg; dry_scale_mass_kg; destination | Record calibrated scale tickets and reconcile them to lot-level production records | kg | Each lot, aggregated monthly | At least 12 consecutive representative months or the full campaign for campaign production | All included lines and shared handling assigned to the declared product | Sum boundary-crossing masses by lot; keep internal returns separate; normalize each output to 1,000 kg net saleable product | Scale calibration, ticket-to-ledger reconciliation, destination records, and signed mass-balance review |
-| `cp_electricity_metering` | `hot_working_and_finishing` | `electricity_input` | revenue/submeter readings and allocation log | meter_id; timestamp; opening_kWh; closing_kWh; line_status; route; lot_mass_kg; supplier; geography; voltage; technology; delivery_boundary | Use calibrated interval or shift meters; subtract documented non-production loads and allocate shared loads by causal operating data | kWh, converted to MJ | Each shift or batch, aggregated monthly | At least 12 consecutive representative months or the full campaign | All included equipment and directly associated treatment | Sum assigned kWh, multiply by 3.6 MJ/kWh, and normalize to 1,000 kg net saleable product | Meter calibration, invoice reconciliation, allocation worksheet, downtime log, and voltage/supplier evidence |
-| `cp_natural_gas_metering` | `hot_working_and_finishing` | `natural_gas_input` | furnace meter and fuel invoice | meter_id; timestamp; opening_m3; closing_m3; reference_temperature; reference_pressure; compressibility_basis; furnace_id; route; lot_mass_kg | Use calibrated furnace or site meters and reconcile to invoices; allocate shared use from firing time and throughput | m3 at declared conditions | Each shift or batch, aggregated monthly | At least 12 consecutive representative months or the full campaign | Every included natural-gas-fired furnace or heater | Sum assigned volume at one declared reference condition and normalize to 1,000 kg net saleable product | Meter calibration, invoice reconciliation, reference-condition statement, and furnace operating log |
-| `cp_water_balance` | `hot_working_and_finishing` | `process_water`; `descaling_wastewater` | intake, make-up, recirculation, discharge, and production meters | meter_id; timestamp; make_up_m3; water_density_kg_per_m3; density_reference_conditions; recirculated_m3; discharge_m3; treatment_status; route; lot_mass_kg | Read calibrated water meters, record the density basis used for mass conversion, and reconcile make-up, recirculation, evaporation/consumption, and discharge | m3 at meter and kg after documented density conversion | Daily or each campaign, aggregated monthly | At least 12 consecutive representative months or the full campaign | All included descaling, cooling, quenching, and wastewater-treatment systems | Count only boundary-crossing make-up and discharge; report process-water input in kg after density conversion and wastewater output in m3; allocate shared systems by measured line flow or documented causal throughput and normalize to 1,000 kg product | Meter calibration, density and reference-condition record, water-balance closure, discharge records, and treatment operating log |
-| `cp_direct_air_emissions` | `hot_working_and_finishing` | `fossil_co2_air`; `pm10_air` | continuous or periodic monitoring and documented fuel-carbon balance | source_id; pollutant; concentration; gas_flow; sampling_duration; standard_conditions; channelled_or_fugitive; fuel_carbon_mass; oxidation_basis; operating_status; route; lot_mass_kg | Use source-specific monitoring or a documented fuel-carbon balance; retain channelled and fugitive results separately | kg per reporting period | Continuous aggregation or each compliant test campaign; reconcile monthly | At least 12 consecutive representative months and representative operating modes | All attributable heating, descaling, forging, rolling, cutting, finishing, and abatement sources | Sum valid source-specific mass over product operating periods, allocate shared sources causally, and normalize to 1,000 kg product | Monitoring method, instrument calibration, sampling report, standard-condition conversion, fuel certificate, and operating log |
+| `cp_material_mass_balance` | `hot_working_and_finishing` | `steel_feedstock`; `steel_crop_scrap`; `mill_scale`; reference-product verification | weighbridge, certified scale, and production ledger | lot_id; grade; route; feedstock_mass_kg; net_product_mass_kg; external_scrap_mass_kg; internal_return_mass_kg; dry_scale_mass_kg; destination | Record calibrated scale tickets and reconcile them to lot-level production records. Sum boundary-crossing masses by lot; keep internal returns separate; normalize each output to 1,000 kg net saleable product | kg | Each lot, aggregated monthly | At least 12 consecutive representative months or the full campaign for campaign production | All included lines and shared handling assigned to the declared product | per 1000 kg reference flow | Scale calibration, ticket-to-ledger reconciliation, destination records, and signed mass-balance review |
+| `cp_electricity_metering` | `hot_working_and_finishing` | `electricity_input` | revenue/submeter readings and allocation log | meter_id; timestamp; opening_kWh; closing_kWh; line_status; route; lot_mass_kg; supplier; geography; voltage; technology; delivery_boundary | Use calibrated interval or shift meters; subtract documented non-production loads and allocate shared loads by causal operating data. Sum assigned kWh, multiply by 3.6 MJ/kWh, and normalize to 1,000 kg net saleable product | kWh, converted to MJ | Each shift or batch, aggregated monthly | At least 12 consecutive representative months or the full campaign | All included equipment and directly associated treatment | per 1000 kg reference flow | Meter calibration, invoice reconciliation, allocation worksheet, downtime log, and voltage/supplier evidence |
+| `cp_natural_gas_metering` | `hot_working_and_finishing` | `natural_gas_input` | furnace meter and fuel invoice | meter_id; timestamp; opening_m3; closing_m3; reference_temperature; reference_pressure; compressibility_basis; furnace_id; route; lot_mass_kg | Use calibrated furnace or site meters and reconcile to invoices; allocate shared use from firing time and throughput. Sum assigned volume at one declared reference condition and normalize to 1,000 kg net saleable product | m3 at declared conditions | Each shift or batch, aggregated monthly | At least 12 consecutive representative months or the full campaign | Every included natural-gas-fired furnace or heater | per 1000 kg reference flow | Meter calibration, invoice reconciliation, reference-condition statement, and furnace operating log |
+| `cp_water_balance` | `hot_working_and_finishing` | `process_water`; `descaling_wastewater` | intake, make-up, recirculation, discharge, and production meters | meter_id; timestamp; make_up_m3; water_density_kg_per_m3; density_reference_conditions; recirculated_m3; discharge_m3; treatment_status; route; lot_mass_kg | Read calibrated water meters, record the density basis used for mass conversion, and reconcile make-up, recirculation, evaporation/consumption, and discharge. Count only boundary-crossing make-up and discharge; report process-water input in kg after density conversion and wastewater output in m3; allocate shared systems by measured line flow or documented causal throughput and normalize to 1,000 kg product | m3 at meter and kg after documented density conversion | Daily or each campaign, aggregated monthly | At least 12 consecutive representative months or the full campaign | All included descaling, cooling, quenching, and wastewater-treatment systems | per 1000 kg reference flow | Meter calibration, density and reference-condition record, water-balance closure, discharge records, and treatment operating log |
+| `cp_direct_air_emissions` | `hot_working_and_finishing` | `fossil_co2_air`; `pm10_air` | continuous or periodic monitoring and documented fuel-carbon balance | source_id; pollutant; concentration; gas_flow; sampling_duration; standard_conditions; channelled_or_fugitive; fuel_carbon_mass; oxidation_basis; operating_status; route; lot_mass_kg | Use source-specific monitoring or a documented fuel-carbon balance; retain channelled and fugitive results separately. Sum valid source-specific mass over product operating periods, allocate shared sources causally, and normalize to 1,000 kg product | kg per reporting period | Continuous aggregation or each compliant test campaign; reconcile monthly | At least 12 consecutive representative months and representative operating modes | All attributable heating, descaling, forging, rolling, cutting, finishing, and abatement sources | per 1000 kg reference flow | Monitoring method, instrument calibration, sampling report, standard-condition conversion, fuel certificate, and operating log |
 
 ### Calculation Rules
 

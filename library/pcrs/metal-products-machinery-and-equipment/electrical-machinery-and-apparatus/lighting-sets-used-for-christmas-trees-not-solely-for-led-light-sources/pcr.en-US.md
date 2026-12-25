@@ -103,7 +103,7 @@ Record the measured mass of insulated copper cable consumed, including cable in 
 - Amount rule: measured net cable input allocated to saleable output and attributable rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -118,7 +118,7 @@ Record all miniature incandescent lamps entering assembly. At least one non-LED 
 - Amount rule: measured mass of accepted and installed lamps attributable to one finished set
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -133,7 +133,7 @@ Record LED modules only when the finished set combines LED and non-LED light sou
 - Amount rule: measured mass of LED modules installed in the mixed-source finished set; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 complete mixed-source finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -148,7 +148,7 @@ Record the measured mass of moulded thermoplastic lamp holders or sockets instal
 - Amount rule: measured mass installed in saleable output and attributable rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -163,7 +163,7 @@ Record the measured mass of the mains plug when a mains-direct plug is supplied 
 - Amount rule: measured mass of the supplied mains plug; not applicable when the set has no mains plug
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -178,7 +178,7 @@ Record the measured mass of the AC/DC power supply when supplied with an extra-l
 - Amount rule: measured mass of the supplied power supply; not applicable when no separate power supply is supplied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -193,7 +193,7 @@ Record the measured mass of the electronic controller when the finished set prov
 - Amount rule: measured controller mass; not applicable when the finished set has no controller
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -208,7 +208,7 @@ Record electricity consumed by cable preparation, assembly, electrical testing, 
 - Amount rule: submetered electricity or documented allocation from a facility meter, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
@@ -226,12 +226,14 @@ Record electricity consumed by cable preparation, assembly, electrical testing, 
 
 Record saleable sets that passed the declared electrical and visual acceptance tests. This is the reference product output.
 
+Output measurement — exactly 1 complete saleable set after normalization.
+
 - Selected flow: Finished Christmas-tree lighting set, not solely LED
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: exactly 1 complete saleable set after normalization
+- Amount rule: 1 Item(s)
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_production_outputs`
@@ -248,7 +250,7 @@ Record composite insulated copper cable offcuts leaving the assembly process as 
 - Amount rule: measured mass leaving the assembly boundary as cable offcut waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_outputs`
@@ -263,7 +265,7 @@ Record fully or substantially assembled lighting sets discarded after failed tes
 - Amount rule: measured mass of defective sets sent to waste treatment, excluding successfully reworked units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 complete finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_outputs`
@@ -286,7 +288,7 @@ Record the net mass of each corrugated board box supplied with the reference pro
 - Amount rule: measured box mass supplied with one finished set
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 packaged finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -301,7 +303,7 @@ Record the net mass of the polyethylene bag when one is supplied around or withi
 - Amount rule: measured bag mass supplied with one finished set; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 packaged finished lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -334,7 +336,7 @@ Calculate electricity only for a declared operating scenario, using measured rat
 - Amount rule: rated input power in kW × operating hours × duty cycle × 3.6 MJ/kWh over declared service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 lighting set over the declared service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_scenario`
@@ -369,7 +371,7 @@ Record the discarded product as waste electrical and electronic equipment when e
 - Amount rule: measured product mass excluding packaging, adjusted by the declared collection rate when the scenario does not collect all discarded sets
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 discarded lighting set
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -396,16 +398,18 @@ Record the discarded product as waste electrical and electronic equipment when e
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `final_assembly_and_test` | received components installed or lost | approved bill of materials, purchase receipts, issue records, and representative component weighing | component identity; supplier; material or technology; units issued; units returned; measured unit mass; product configuration; accepted output count | Reconcile BOM and stock issues to the reporting lot and verify representative masses on calibrated scales | kg and Item(s) | Each product configuration and production lot | Complete reporting period, normally at least 12 consecutive months or the full campaign | All facilities producing the declared reference product | Sum net issued mass by atomic component and divide by saleable-set output; retain losses in the applicable waste row | BOM revision, supplier specification, scale calibration, stock reconciliation, and lot records |
-| `cp_assembly_energy` | `final_assembly_and_test` | assembly and test electricity | submeter or facility electricity meter with allocation record | meter start and end; kWh; equipment scope; operating time; tested-set count; allocation driver; transformer or standby inclusion | Prefer product-line submetering; otherwise reconcile to facility invoices and allocate with a documented physical driver | kWh, converted to MJ | Monthly and each production campaign | Same period as production output | All assembly and test operations in the declared boundary | Sum attributable kWh, convert to MJ, and divide by saleable-set output | Meter calibration or invoice reconciliation and allocation worksheet |
-| `cp_production_outputs` | `final_assembly_and_test` | saleable output and manufacturing wastes | production count, test log, rework log, and waste scale ticket | produced count; passed count; reworked count; rejected count; waste identity; gross and tare mass; treatment destination | Reconcile test disposition to production counts and weigh each segregated waste stream | Item(s) and kg | Each lot; wastes at each shipment | Same period as component and energy records | All included assembly facilities | Normalize passed output to one set; divide each net waste mass by passed-set count | Test records, rework disposition, calibrated scale evidence, and waste transfer note |
-| `cp_packaging_bom` | `packaging` | sales packaging supplied | packaging BOM, supplier specification, and representative weighing | package identity; material; grade; recycled content; unit mass; units per set; supplier | Weigh each packaging component and reconcile count per finished set | kg and Item(s) | Each packaging specification change and representative lot | Same period as reference product | Packaging applied to the declared product | Multiply verified unit mass by units per set and normalize to one packaged set | Packaging drawing, supplier specification, scale calibration, and BOM revision |
-| `cp_use_scenario` | `use_phase` | electricity during use | product electrical test and declared scenario | measured input power by mode; operating hours per year; duty cycle; service life; transformer losses; standby power; geography; grid dataset | Measure input power for the declared configuration and combine it with an explicitly named operating scenario | W, h, years, and MJ | Each product configuration and scenario revision | Measurement date and scenario reference year stated | Declared market and use geography | Sum mode-specific kW × hours × duty cycle, multiply by service years, and convert kWh to MJ | Calibrated power measurement, rated label, scenario rationale, and calculation worksheet |
-| `cp_end_of_life_scenario` | `end_of_life` | discarded electrical equipment | product weighing and collection/treatment scenario | product mass excluding packaging; collection rate; treatment route; geography; reference year | Weigh the product and apply only a documented scenario-specific collection rate | kg and fraction | Each product configuration and scenario revision | Scenario reference year stated | Declared market and collection geography | Product mass × declared collection rate per discarded set | Scale calibration, scenario source, collection-system description, and treatment route |
+| `cp_component_bom` | `final_assembly_and_test` | received components installed or lost | approved bill of materials, purchase receipts, issue records, and representative component weighing | component identity; supplier; material or technology; units issued; units returned; measured unit mass; product configuration; accepted output count | Reconcile BOM and stock issues to the reporting lot and verify representative masses on calibrated scales. Sum net issued mass by atomic component and divide by saleable-set output; retain losses in the applicable waste row | kg and Item(s) | Each product configuration and production lot | Complete reporting period, normally at least 12 consecutive months or the full campaign | All facilities producing the declared reference product | per reference flow | BOM revision, supplier specification, scale calibration, stock reconciliation, and lot records |
+| `cp_assembly_energy` | `final_assembly_and_test` | assembly and test electricity | submeter or facility electricity meter with allocation record | meter start and end; kWh; equipment scope; operating time; tested-set count; allocation driver; transformer or standby inclusion | Prefer product-line submetering; otherwise reconcile to facility invoices and allocate with a documented physical driver. Sum attributable kWh, convert to MJ, and divide by saleable-set output | kWh, converted to MJ | Monthly and each production campaign | Same period as production output | All assembly and test operations in the declared boundary | per reference flow | Meter calibration or invoice reconciliation and allocation worksheet |
+| `cp_production_outputs` | `final_assembly_and_test` | saleable output and manufacturing wastes | production count, test log, rework log, and waste scale ticket | produced count; passed count; reworked count; rejected count; waste identity; gross and tare mass; treatment destination | Reconcile test disposition to production counts and weigh each segregated waste stream. Normalize passed output to one set; divide each net waste mass by passed-set count | Item(s) and kg | Each lot; wastes at each shipment | Same period as component and energy records | All included assembly facilities | per reference flow | Test records, rework disposition, calibrated scale evidence, and waste transfer note |
+| `cp_packaging_bom` | `packaging` | sales packaging supplied | packaging BOM, supplier specification, and representative weighing | package identity; material; grade; recycled content; unit mass; units per set; supplier | Weigh each packaging component and reconcile count per finished set. Multiply verified unit mass by units per set and normalize to one packaged set | kg and Item(s) | Each packaging specification change and representative lot | Same period as reference product | Packaging applied to the declared product | per reference flow | Packaging drawing, supplier specification, scale calibration, and BOM revision |
+| `cp_use_scenario` | `use_phase` | electricity during use | product electrical test and declared scenario | measured input power by mode; operating hours per year; duty cycle; service life; transformer losses; standby power; geography; grid dataset | Measure input power for the declared configuration and combine it with an explicitly named operating scenario. Sum mode-specific kW × hours × duty cycle, multiply by service years, and convert kWh to MJ | W, h, years, and MJ | Each product configuration and scenario revision | Measurement date and scenario reference year stated | Declared market and use geography | per reference flow | Calibrated power measurement, rated label, scenario rationale, and calculation worksheet |
+| `cp_end_of_life_scenario` | `end_of_life` | discarded electrical equipment | product weighing and collection/treatment scenario | product mass excluding packaging; collection rate; treatment route; geography; reference year | Weigh the product and apply only a documented scenario-specific collection rate. Product mass × declared collection rate per discarded set | kg and fraction | Each product configuration and scenario revision | Scenario reference year stated | Declared market and collection geography | per reference flow | Scale calibration, scenario source, collection-system description, and treatment route |
 
 ### Calculation Rules
 

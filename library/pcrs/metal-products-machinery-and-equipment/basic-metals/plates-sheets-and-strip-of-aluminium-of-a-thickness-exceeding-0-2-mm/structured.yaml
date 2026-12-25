@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net saleable product, excluding packaging"
   how_well: "Conforms to the declared alloy designation, temper, nominal thickness and tolerance, geometry, surface treatment, finish and delivery specification"
   how_long_or_cycle: "One production campaign or reporting-period allocation normalized to the reference amount"
-  reference_flow_link: "4f197be4-7b3b-11dd-ad8b-0800200c9a66"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier-specific or otherwise representative datasets for primary aluminium, recycled wrought-alloy ingot, cast stock, alloying additions, energy, chemicals, water, packaging and off-site waste treatment; disclose geography, technology and temporal mismatch"
   disclosure: "Declare route, cast-stock source, alloy/temper, gauge, annealing, surface treatment, primary/recycled shares, internal and exported scrap routes, delivery state, cut-offs and any operation performed outside the reporting plant"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "aluminium sheet"
     uuid: "4f197be4-7b3b-11dd-ad8b-0800200c9a66"
@@ -176,14 +176,14 @@ process_inventory:
           name: "Primary aluminium, recycled aluminium, alloying material, molten aluminium, rolling ingot/slab or purchased reroll stock; one exchange per distinct material identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each primary aluminium, recycled wrought-alloy ingot, alloying addition, rolling slab, molten-metal or purchased reroll-stock input separately. Retain supplier, alloy, mass, pre-/post-consumer origin and whether the material is an internal return."
+          description: "Record each primary aluminium, recycled wrought-alloy ingot, alloying addition, rolling slab, molten-metal or purchased reroll-stock input separately. Retain supplier, alloy, mass, pre-/post-consumer origin and whether the material is an internal return. Source basis — per 1,000 kg output from cast_stock_preparation."
           amount:
             expression: "measured accepted mass adjusted for documented stock change"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg output from cast_stock_preparation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cast_stock_records
@@ -195,14 +195,14 @@ process_inventory:
           name: "carrier- or material-specific product flow; no aggregated generic substitute"
           flow_type: "product"
           property_unit: "Energy or Mass / measured carrier unit, MJ, kWh or kg"
-          description: "When on-site melting or casting is included, record electricity, fuels, fluxes, grain refiners, degassing media, cooling water and other consumables as separate exchanges."
+          description: "When on-site melting or casting is included, record electricity, fuels, fluxes, grain refiners, degassing media, cooling water and other consumables as separate exchanges. Source basis — per 1,000 kg output from cast_stock_preparation."
           amount:
             expression: "metered or purchased quantity attributable to the included campaign"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg output from cast_stock_preparation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cast_stock_records
@@ -220,14 +220,14 @@ process_inventory:
           name: "alloy- and route-specific rolling stock"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the alloyed slab, ingot or other route-specific rolling stock transferred to the next included operation."
+          description: "Record the alloyed slab, ingot or other route-specific rolling stock transferred to the next included operation. Source basis — per 1,000 kg output from cast_stock_preparation."
           amount:
             expression: "measured transferred mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg output from cast_stock_preparation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cast_stock_records
@@ -240,14 +240,14 @@ process_inventory:
           name: "destination-specific aluminium-bearing residue or waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Keep dross, skimmings, filter residues and other metal-bearing residues separate by actual destination and metal recovery route."
+          description: "Keep dross, skimmings, filter residues and other metal-bearing residues separate by actual destination and metal recovery route. Source basis — per 1,000 kg output from cast_stock_preparation."
           amount:
             expression: "measured dispatched or internally treated mass and measured recovered metal"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg output from cast_stock_preparation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cast_stock_records
@@ -260,14 +260,14 @@ process_inventory:
           name: "substance-specific Tiangong elementary flow confirmed during dataset construction"
           flow_type: "elementary"
           property_unit: "substance-appropriate property / measured reporting unit"
-          description: "Create a separate elementary exchange for each monitored direct air or water release attributable to included melting and casting operations."
+          description: "Create a separate elementary exchange for each monitored direct air or water release attributable to included melting and casting operations. Source basis — per 1,000 kg output from cast_stock_preparation."
           amount:
             expression: "monitored release or permitted mass-balance calculation, without substituting a generic emission flow"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg output from cast_stock_preparation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cast_stock_records
@@ -282,14 +282,14 @@ process_inventory:
           name: "route-specific rolling stock plus separate carrier- and material-specific inputs"
           flow_type: "product"
           property_unit: "Mass or Energy / kg, kWh, MJ or measured carrier unit"
-          description: "Record rolling stock, fuel, electricity, rolling oil, cooling water and roll-shop consumables as separate exchanges; preserve the slab/ingot source and alloy identity."
+          description: "Record rolling stock, fuel, electricity, rolling oil, cooling water and roll-shop consumables as separate exchanges; preserve the slab/ingot source and alloy identity. Source basis — per 1,000 kg hot-rolled output."
           amount:
             expression: "measured issue, meter or purchase records attributable to the hot-rolling campaign"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_rolling_records
@@ -307,14 +307,14 @@ process_inventory:
           name: "alloy-, gauge- and route-specific hot-rolled intermediate or saleable product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Preserve the alloy, outgoing gauge, route and whether the output is an intermediate or the declared saleable state."
+          description: "Preserve the alloy, outgoing gauge, route and whether the output is an intermediate or the declared saleable state. Source basis — per 1,000 kg hot-rolled output."
           amount:
             expression: "measured accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg hot-rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_rolling_records
@@ -326,14 +326,14 @@ process_inventory:
           name: "route- and destination-specific aluminium scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Distinguish scrap returned inside the product system from scrap crossing the boundary; record alloy segregation and destination."
+          description: "Distinguish scrap returned inside the product system from scrap crossing the boundary; record alloy segregation and destination. Source basis — per 1,000 kg hot-rolled output."
           amount:
             expression: "measured scrap mass before remelting or dispatch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_rolling_records
@@ -346,14 +346,14 @@ process_inventory:
           name: "separate substance-specific elementary flow for each monitored direct release"
           flow_type: "elementary"
           property_unit: "substance-appropriate property / measured reporting unit"
-          description: "Record each monitored release separately and retain its link to the rolling campaign and relevant control equipment."
+          description: "Record each monitored release separately and retain its link to the rolling campaign and relevant control equipment. Source basis — per 1,000 kg hot-rolled output."
           amount:
             expression: "monitored furnace, air-control and wastewater release attributable to the campaign"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_rolling_records
@@ -368,14 +368,14 @@ process_inventory:
           name: "route-specific molten-metal feed plus separate carrier- and material-specific inputs"
           flow_type: "product"
           property_unit: "Mass or Energy / kg, kWh, MJ or measured carrier unit"
-          description: "Record molten aluminium or other declared metallic feed, electricity, fuel, cooling water, lubricant and casting-roll consumables separately."
+          description: "Record molten aluminium or other declared metallic feed, electricity, fuel, cooling water, lubricant and casting-roll consumables separately. Source basis — per 1,000 kg continuous-cast/rolled output."
           amount:
             expression: "measured feed, meter or purchase records attributable to the campaign"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg continuous-cast/rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_continuous_route_records
@@ -393,14 +393,14 @@ process_inventory:
           name: "alloy-, gauge- and route-specific continuous-cast strip, thin slab or rolled coil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Preserve alloy, outgoing gauge and the continuous-casting or strip-casting route identity through later operations."
+          description: "Preserve alloy, outgoing gauge and the continuous-casting or strip-casting route identity through later operations. Source basis — per 1,000 kg continuous-cast/rolled output."
           amount:
             expression: "measured accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg continuous-cast/rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_continuous_route_records
@@ -412,14 +412,14 @@ process_inventory:
           name: "destination-specific aluminium scrap, dross or casting residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Separate internally returned metal from residues or scrap sent to another treatment or recovery route."
+          description: "Separate internally returned metal from residues or scrap sent to another treatment or recovery route. Source basis — per 1,000 kg continuous-cast/rolled output."
           amount:
             expression: "measured mass before internal return, treatment or dispatch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg continuous-cast/rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_continuous_route_records
@@ -437,14 +437,14 @@ process_inventory:
           name: "declared incoming aluminium stock plus separate carrier- and material-specific inputs"
           flow_type: "product"
           property_unit: "Mass or Energy / kg, kWh, MJ or measured carrier unit"
-          description: "Record the incoming hot-rolled or continuous-cast stock, electricity, rolling lubricant, coolant and cleaning media separately."
+          description: "Record the incoming hot-rolled or continuous-cast stock, electricity, rolling lubricant, coolant and cleaning media separately. Source basis — per 1,000 kg cold-rolled output."
           amount:
             expression: "measured issue, meter or purchase records attributable to the campaign"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg cold-rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_rolling_records
@@ -462,14 +462,14 @@ process_inventory:
           name: "alloy-, gauge-, temper-stage- and route-specific cold-rolled intermediate or saleable product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Preserve the incoming route, achieved gauge, alloy and temper stage for the output transferred or sold."
+          description: "Preserve the incoming route, achieved gauge, alloy and temper stage for the output transferred or sold. Source basis — per 1,000 kg cold-rolled output."
           amount:
             expression: "measured accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg cold-rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_rolling_records
@@ -481,14 +481,14 @@ process_inventory:
           name: "destination-specific aluminium scrap or non-metal waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Keep aluminium trim scrap separate from spent rolling oil, filters and wastewater-treatment residues."
+          description: "Keep aluminium trim scrap separate from spent rolling oil, filters and wastewater-treatment residues. Source basis — per 1,000 kg cold-rolled output."
           amount:
             expression: "measured generated mass by waste identity and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg cold-rolled output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_rolling_records
@@ -506,14 +506,14 @@ process_inventory:
           name: "declared aluminium intermediate plus separate energy-carrier and process-gas flows"
           flow_type: "product"
           property_unit: "Mass or Energy / kg, kWh, MJ or measured carrier unit"
-          description: "Record the aluminium intermediate, electricity, each furnace fuel and protective or process gas separately, and identify batch versus continuous treatment."
+          description: "Record the aluminium intermediate, electricity, each furnace fuel and protective or process gas separately, and identify batch versus continuous treatment. Source basis — per 1,000 kg treated output."
           amount:
             expression: "measured charge, meter and purchase records attributable to the heat-treatment cycle"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg treated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_heat_treatment_records
@@ -531,14 +531,14 @@ process_inventory:
           name: "alloy-, temper-, gauge- and route-specific treated intermediate or saleable product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Link the accepted output to its furnace cycle and retain the alloy, gauge and resulting temper designation."
+          description: "Link the accepted output to its furnace cycle and retain the alloy, gauge and resulting temper designation. Source basis — per 1,000 kg treated output."
           amount:
             expression: "measured accepted output mass associated with the recorded furnace cycle"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg treated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_heat_treatment_records
@@ -552,14 +552,14 @@ process_inventory:
           name: "separate substance-specific elementary flow for each monitored direct release"
           flow_type: "elementary"
           property_unit: "substance-appropriate property / measured reporting unit"
-          description: "Calculate only releases attributable to the recorded treatment cycle and keep each emitted substance separate."
+          description: "Calculate only releases attributable to the recorded treatment cycle and keep each emitted substance separate. Source basis — per 1,000 kg treated output."
           amount:
             expression: "monitored or fuel-balanced direct furnace emissions attributable to the treatment cycle"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg treated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_heat_treatment_records
@@ -574,14 +574,14 @@ process_inventory:
           name: "declared aluminium substrate plus treatment-specific material, water and energy flows"
           flow_type: "product"
           property_unit: "Mass, volume or Energy / kg, m3, kWh, MJ or measured unit"
-          description: "Record the aluminium substrate, water, electricity, cleaners, etchants, conversion chemicals, anodizing electrolyte, cladding material, paint or other coating material as separate exchanges."
+          description: "Record the aluminium substrate, water, electricity, cleaners, etchants, conversion chemicals, anodizing electrolyte, cladding material, paint or other coating material as separate exchanges. Source basis — per 1,000 kg treated output."
           amount:
             expression: "measured issue, bath make-up, meter or purchase records attributable to the treated product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg treated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -599,14 +599,14 @@ process_inventory:
           name: "product-specific treated plate, sheet or strip; do not use it as an untreated category proxy"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Preserve the substrate, treatment identity and retained treatment-material mass in the product record."
+          description: "Preserve the substrate, treatment identity and retained treatment-material mass in the product record. Source basis — per 1,000 kg treated output."
           amount:
             expression: "measured accepted output including retained coating mass, with aluminium substrate and coating masses disclosed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg treated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -618,14 +618,14 @@ process_inventory:
           name: "destination-specific wastewater, spent bath, sludge, filter or coating waste"
           flow_type: "waste"
           property_unit: "Mass or volume / kg or m3"
-          description: "Keep liquid, sludge, filter and coating wastes separate by composition and actual treatment destination."
+          description: "Keep liquid, sludge, filter and coating wastes separate by composition and actual treatment destination. Source basis — per 1,000 kg treated output."
           amount:
             expression: "measured discharge or dispatched mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg treated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -637,14 +637,14 @@ process_inventory:
           name: "separate substance-specific elementary flow for each monitored release after on-site treatment"
           flow_type: "elementary"
           property_unit: "substance-appropriate property / measured reporting unit"
-          description: "Record monitored residual releases after on-site treatment as separate substance-specific elementary exchanges."
+          description: "Record monitored residual releases after on-site treatment as separate substance-specific elementary exchanges. Source basis — per 1,000 kg treated output."
           amount:
             expression: "monitored air or water release attributable to the treated product"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg treated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -659,13 +659,13 @@ process_inventory:
           name: "declared aluminium intermediate plus separate energy and packaging material flows"
           flow_type: "product"
           property_unit: "Mass or Energy / kg, kWh, MJ or measured unit"
-          description: "Record the incoming aluminium product, electricity, protective film, paper, pallets, straps and other packaging separately."
+          description: "Record the incoming aluminium product, electricity, protective film, paper, pallets, straps and other packaging separately. Source basis — per 1,000 kg net saleable product."
           amount:
             expression: "measured issue, meter or purchase records attributable to saleable output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -685,13 +685,13 @@ process_inventory:
           flow_ref:
             uuid: "4f197be4-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference product only after all declared route, heat-treatment, surface and delivery-state requirements have been met."
+          description: "This is the reference product only after all declared route, heat-treatment, surface and delivery-state requirements have been met. Output measurement — exactly 1,000 kg net saleable unpackaged product."
           amount:
-            expression: "exactly 1,000 kg net saleable unpackaged product"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -703,13 +703,13 @@ process_inventory:
           name: "destination-specific aluminium scrap or packaging waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record final trim/slitting scrap separately from packaging waste and state whether each scrap flow returns inside the product system or crosses the system boundary."
+          description: "Record final trim/slitting scrap separately from packaging waste and state whether each scrap flow returns inside the product system or crosses the system boundary. Source basis — per 1,000 kg net saleable product."
           amount:
             expression: "measured generated mass by identity and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -757,84 +757,84 @@ dataset_production:
       flow_role: "metallic charge, cast stock, utilities, residues and direct releases"
       record_type: "weighbridge, charge sheet, inventory movement, meter, laboratory and environmental record"
       raw_fields: "batch id; supplier; alloy; origin category; input/output mass; stock change; carrier quantity; residue mass; recovered metal; release quantity"
-      collection_method: "reconcile charge, production and environmental records by cast campaign"
+      collection_method: "reconcile charge, production and environmental records by cast campaign. sum accepted records, subtract documented stock change and normalize to accepted cast-stock output"
       unit: "kg, kWh, MJ, m3 or substance reporting unit"
       frequency: "each cast/campaign with monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or declared campaign"
       site_scope: "all included melting/casting lines and outsourced steps identified"
-      aggregation_rule: "sum accepted records, subtract documented stock change and normalize to accepted cast-stock output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales/meters, certificates of analysis, supplier declarations, manifests and environmental reports"
     - protocol_id: cp_hot_rolling_records
       process_id: "hot_rolling"
       flow_role: "rolling stock, energy, consumables, product, scrap and releases"
       record_type: "production order, meter, tank, weighbridge and environmental record"
       raw_fields: "campaign; slab id; alloy; input/output mass; fuel; electricity; oil; water; scrap mass/destination; release quantity"
-      collection_method: "join records by rolling campaign and reconcile metal mass"
+      collection_method: "join records by rolling campaign and reconcile metal mass. allocate direct records first, then documented causal physical driver"
       unit: "kg, kWh, MJ, m3 or substance reporting unit"
       frequency: "each campaign with monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or declared campaign"
       site_scope: "all included hot mills and reheating furnaces"
-      aggregation_rule: "allocate direct records first, then documented causal physical driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration records, production reconciliation and waste manifests"
     - protocol_id: cp_continuous_route_records
       process_id: "continuous_casting_rolling"
       flow_role: "molten feed, energy, consumables, strip, scrap and residues"
       record_type: "cast log, meter, tank, weighbridge and environmental record"
       raw_fields: "campaign; alloy; molten input; strip output; fuel; electricity; water; lubricant; scrap/residue mass and destination"
-      collection_method: "join records by casting campaign and reconcile metal mass"
+      collection_method: "join records by casting campaign and reconcile metal mass. allocate direct records first, then documented causal physical driver"
       unit: "kg, kWh, MJ, m3 or substance reporting unit"
       frequency: "each campaign with monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or declared campaign"
       site_scope: "all included casting/rolling lines"
-      aggregation_rule: "allocate direct records first, then documented causal physical driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated meters/scales, cast logs and waste manifests"
     - protocol_id: cp_cold_rolling_records
       process_id: "cold_rolling"
       flow_role: "incoming stock, energy, lubricant, output and wastes"
       record_type: "coil genealogy, production order, meter, lubricant and waste record"
       raw_fields: "coil id; alloy; temper stage; thickness in/out; input/output mass; electricity; lubricant; water; scrap; spent media"
-      collection_method: "join by coil/campaign and reconcile metal mass"
+      collection_method: "join by coil/campaign and reconcile metal mass. sum product-specific records; shared loads use disclosed physical driver"
       unit: "kg, kWh, m3 or measured unit"
       frequency: "each coil/campaign with monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or declared campaign"
       site_scope: "all included cold mills"
-      aggregation_rule: "sum product-specific records; shared loads use disclosed physical driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "coil genealogy, calibrated meters/scales and waste manifests"
     - protocol_id: cp_heat_treatment_records
       process_id: "annealing_heat_treatment"
       flow_role: "charge, energy, gas, output and direct emissions"
       record_type: "furnace batch, recipe, meter and emission record"
       raw_fields: "furnace; cycle; alloy; temper in/out; charge/output mass; time/temperature; fuel; electricity; gas; monitored emissions"
-      collection_method: "join furnace cycle to treated lots and normalize to accepted output"
+      collection_method: "join furnace cycle to treated lots and normalize to accepted output. direct batch record or occupancy/treated-mass allocation with basis disclosed"
       unit: "kg, kWh, MJ, Nm3 or substance reporting unit"
       frequency: "each furnace cycle"
       temporal_coverage: "representative 12 consecutive months or declared campaign"
       site_scope: "all included furnaces and outsourced treatment identified"
-      aggregation_rule: "direct batch record or occupancy/treated-mass allocation with basis disclosed"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "furnace logs, calibrated meters and conformance test records"
     - protocol_id: cp_surface_treatment_records
       process_id: "surface_treatment"
       flow_role: "substrate, chemicals, coating, water, energy, product, wastewater and releases"
       record_type: "treatment lot, bath log, coating record, meter, discharge and waste record"
       raw_fields: "lot; treatment; substrate/coating mass; chemical make-up; water; energy; wastewater; sludge; release quantity"
-      collection_method: "join treatment lot and bath records; allocate shared bath losses by causal driver"
+      collection_method: "join treatment lot and bath records; allocate shared bath losses by causal driver. direct lot record or documented area/mass/line-time driver"
       unit: "kg, m3, kWh, MJ or substance reporting unit"
       frequency: "each lot with bath and monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or declared campaign"
       site_scope: "every included treatment/coating line and outsourced step"
-      aggregation_rule: "direct lot record or documented area/mass/line-time driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "bath analyses, coating tests, meter calibration, discharge reports and manifests"
     - protocol_id: cp_finishing_records
       process_id: "finishing_delivery"
       flow_role: "incoming product, saleable output, trim scrap, packaging and energy"
       record_type: "coil/cut-length genealogy, scale, inspection, packing and dispatch record"
       raw_fields: "product id; alloy; temper; thickness; route; surface; input/output mass; scrap; package mass; delivery state"
-      collection_method: "join final genealogy to accepted output and dispatch; exclude packaging from reference mass"
+      collection_method: "join final genealogy to accepted output and dispatch; exclude packaging from reference mass. sum accepted lot records to 1,000 kg reference product"
       unit: "kg, kWh or measured unit"
       frequency: "each saleable lot with monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or declared campaign"
       site_scope: "all finishing and packing lines"
-      aggregation_rule: "sum accepted lot records to 1,000 kg reference product"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scale, inspection certificate, packing list and dispatch record"
   calculation_rules:
     - id: calc_reference_normalization
@@ -892,6 +892,15 @@ dataset_production:
       output: "allocated foreground exchange by product group"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -999,19 +1008,19 @@ data_sources:
     used_for: "Internal versus process scrap definitions, recycled-content disclosure, dross treatment and consistent cut-off/substitution/co-product modelling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:290c45c2a5d2096998dea8574deff8b019622a6033db05ad2aaa935837c300e7"
+  source_sha256: "sha256:635de59f91fcd65ac9956b954b9b0f5223664f8136f4b72a29bc5d47b42e8a30"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6357"
+    - unit_id: "normative_6393"
       family: "system_boundary"
       span:
         start:
-          offset: 6357
-          line: 64
+          offset: 6393
+          line: 66
           column: 1
         end:
-          offset: 9907
-          line: 86
+          offset: 9943
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins with receipt of the declared metallic feedstock at the reporting plant, or with molten metal receipt when casting is controlled by the same product system, and ends with net saleable plate, sheet or strip in its declared delivery state at the producer gate. Include all selected route operations, utilities, consumables, direct releases, treatment of on-site wastes and internal scrap-remelting operations controlled within this boundary. Upstream primary aluminium, recycled ingot, alloying material, electricity, fuel, chemicals, water, packaging and off-site treatment remain linked product or waste inputs with appropriate upstream datasets.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of identified ingot, rolling slab, molten aluminium, continuous-cast strip feedstock or purchased reroll stock at the reporting plant |\n| starting_condition_role | Upstream product input whose primary/recycled origin, alloy family, geography and supplier dataset are disclosed; on-site casting is foreground when controlled by the reporting system |\n| product_classification_scope | CPC 3.0 41534 plate, sheet and strip with finished thickness > 0.2 mm; foil ≤ 0.2 mm and other aluminium product forms are outside scope |\n| recursive_input_rule | Purchased plate, sheet, strip or reroll stock in the same category remains an explicit product input; model only the downstream transformations performed in the foreground and link the purchased input to its upstream dataset instead of recreating the same category recursively |\n| upstream_dataset_requirement | Use supplier-specific or otherwise representative datasets for primary aluminium, recycled wrought-alloy ingot, cast stock, alloying additions, energy, chemicals, water, packaging and off-site waste treatment; disclose geography, technology and temporal mismatch |\n| disclosure | Declare route, cast-stock source, alloy/temper, gauge, annealing, surface treatment, primary/recycled shares, internal and exported scrap routes, delivery state, cut-offs and any operation performed outside the reporting plant |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_complete` | Foreground production route | Include every controlled operation needed to reach the declared delivery state: feedstock preparation or on-site casting where applicable, hot or continuous casting/rolling route, cold rolling where used, annealing/heat treatment, surface treatment, trimming/slitting, internal scrap handling and packaging. | `european-aluminium-epr-2024` |\n| `boundary_upstream_visible` | Purchased metallic feedstock | Keep primary aluminium, recycled wrought-alloy ingot, slab, molten metal and reroll stock visible as upstream product inputs with source-specific datasets and disclosed primary/recycled shares. | `european-aluminium-epr-2024` |\n| `boundary_recursive_input` | Same-category purchased input | Do not recursively model purchased same-category plate, sheet or strip as if produced by the reporting plant; link it to an upstream dataset and include only the actual downstream transformation. | `iso-14044-2006` |\n| `boundary_downstream_excluded` | Downstream application | Exclude fabrication into battery cases, photovoltaic supports, vehicles, building products or other components, and exclude distribution beyond the producer gate, installation, use and end-of-life unless a separately declared study extends the system. | `unsd-cpc-3-0-41534` |\n\n"
       headings:
@@ -1030,12 +1039,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6357
-              line: 64
+              offset: 6393
+              line: 66
               column: 1
             end:
-              offset: 6378
-              line: 64
+              offset: 6414
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1050,16 +1059,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32716"
+    - unit_id: "normative_33839"
       family: "allocation"
       span:
         start:
-          offset: 32716
-          line: 574
+          offset: 33839
+          line: 626
           column: 1
         end:
-          offset: 34680
-          line: 585
+          offset: 35803
+          line: 637
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide` | Multiple alloys, gauges, tempers, routes or surface states | Prefer campaign, line and process subdivision and direct metering. A single-alloy, single-coating or single-application dataset shall not be extrapolated to the category. | `iso-14044-2006` |\n| `allocation_shared_operations` | Shared utilities and finishing operations | Use a physical relationship that reflects causality, such as metered energy, furnace occupancy, line time or processed mass; disclose the basis and test sensitivity when the choice materially changes results. | `iso-14044-2006` |\n| `allocation_internal_scrap` | Edge, crop and trim scrap returned inside the same product system | Keep the return loop visible through gross scrap generation and remelting/return records, include controlled remelting burdens, and do not count the same internal scrap as both avoided primary aluminium and external recycled-content input. | `iai-aluminium-scrap-2025` |\n| `allocation_boundary_scrap` | Process scrap entering or leaving the product-system boundary | State whether cut-off, substitution or co-product treatment is used and apply it consistently to both scrap generation and scrap use; do not combine credits from more than one approach. | `iai-aluminium-scrap-2025` |\n| `allocation_recycled_content` | Primary and recycled aluminium shares | Calculate shares from traceable metallic charge after separately identifying internal return, pre-consumer and post-consumer scrap; disclose the product-system boundary and recycled-content definition. | `iai-aluminium-scrap-2025` |\n| `allocation_dross` | Dross and skimmings | Record treatment and recovered metal explicitly; model residues and recovery operations according to their actual boundary and destination rather than assuming all dross is saleable co-product. | `iai-aluminium-scrap-2025` |\n\n"
       headings:
@@ -1078,12 +1087,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32716
-              line: 574
+              offset: 33839
+              line: 626
               column: 1
             end:
-              offset: 32756
-              line: 574
+              offset: 33879
+              line: 626
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1098,16 +1107,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43730"
+    - unit_id: "normative_45598"
       family: "validation"
       span:
         start:
-          offset: 43730
-          line: 620
+          offset: 45598
+          line: 673
           column: 1
         end:
-          offset: 46251
-          line: 634
+          offset: 48119
+          line: 687
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require product flow `4f197be4-7b3b-11dd-ad8b-0800200c9a66`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, kg and exactly 1,000 kg net unpackaged product. | `unsd-cpc-3-0-41534` |\n| `validate_thickness_scope` | Product scope | Reject any represented product with finished nominal thickness not greater than 0.2 mm and reject foil, extrusion, casting or fabricated-component outputs. | `unsd-cpc-3-0-41534` |\n| `validate_required_qualifiers` | Dataset metadata | Reject a package missing alloy/temper, thickness, route, cast-stock source, annealing, surface treatment, primary/recycled shares, scrap-return route or delivery-state declarations; explicit not-applicable values require justification. | `iso-6361-1-2011`; `iso-2107-2023` |\n| `validate_no_narrow_proxy` | Representativeness claim | Reject a category-average claim based only on one alloy, temper, coating, gauge, application or narrow Tiangong candidate unless the dataset is labelled product-specific and makes no category-average claim. | `iso-14044-2006` |\n| `validate_route_sequence` | Process map | Require one declared cast-stock starting condition and the complete applicable sequence of hot rolling or continuous casting/rolling, cold rolling, heat treatment, surface treatment and finishing; exclude inapplicable steps explicitly. | `european-aluminium-epr-2024` |\n| `validate_metal_balance` | Aluminium-bearing flows | Require a disclosed metal-balance equation, stock change and reconciliation difference; internal return scrap must not be double-counted as external input or net output. | `iai-aluminium-scrap-2025` |\n| `validate_scrap_method` | Scrap and recycled content | Require separate internal, pre-consumer and post-consumer quantities and one consistently applied, disclosed cut-off, substitution or co-product approach for boundary-crossing process scrap. | `iai-aluminium-scrap-2025` |\n| `validate_surface_mass` | Surface-treated products | Require treatment identity and retained coating/cladding mass; do not use a coated product dataset as an untreated or whole-category default. | `iso-6361-1-2011` |\n| `validate_data_period` | Foreground data quality | Require declared geography, plants/lines, reference period, product-mix coverage, allocation drivers and evidence for outsourced operations. | `iso-14044-2006` |\n\n"
       headings:
@@ -1126,12 +1135,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43730
-              line: 620
+              offset: 45598
+              line: 673
               column: 1
             end:
-              offset: 43752
-              line: 620
+              offset: 45620
+              line: 673
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1150,311 +1159,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6357"
+      unit_id: "normative_6393"
       source_span:
         start:
-          offset: 6380
-          line: 66
+          offset: 6416
+          line: 68
           column: 1
         end:
-          offset: 7056
-          line: 66
+          offset: 7092
+          line: 68
           column: 677
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_complete"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6393"
       source_span:
         start:
-          offset: 8596
-          line: 81
+          offset: 8632
+          line: 83
           column: 1
         end:
-          offset: 8997
-          line: 81
+          offset: 9033
+          line: 83
           column: 402
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_visible"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6393"
       source_span:
         start:
-          offset: 8998
-          line: 82
+          offset: 9034
+          line: 84
           column: 1
         end:
-          offset: 9288
-          line: 82
+          offset: 9324
+          line: 84
           column: 291
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6393"
       source_span:
         start:
-          offset: 9289
-          line: 83
+          offset: 9325
+          line: 85
           column: 1
         end:
-          offset: 9568
-          line: 83
+          offset: 9604
+          line: 85
           column: 280
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_downstream_excluded"
       identity_kind: "explicit"
-      unit_id: "normative_6357"
+      unit_id: "normative_6393"
       source_span:
         start:
-          offset: 9569
-          line: 84
+          offset: 9605
+          line: 86
           column: 1
         end:
-          offset: 9905
-          line: 84
+          offset: 9941
+          line: 86
           column: 337
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_32716"
+      unit_id: "normative_33839"
       source_span:
         start:
-          offset: 32829
-          line: 578
+          offset: 33952
+          line: 630
           column: 1
         end:
-          offset: 33108
-          line: 578
+          offset: 34231
+          line: 630
           column: 280
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_32716"
+      unit_id: "normative_33839"
       source_span:
         start:
-          offset: 33109
-          line: 579
+          offset: 34232
+          line: 631
           column: 1
         end:
-          offset: 33417
-          line: 579
+          offset: 34540
+          line: 631
           column: 309
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_32716"
+      unit_id: "normative_33839"
       source_span:
         start:
-          offset: 33418
-          line: 580
+          offset: 34541
+          line: 632
           column: 1
         end:
-          offset: 33788
-          line: 580
+          offset: 34911
+          line: 632
           column: 371
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_boundary_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_32716"
+      unit_id: "normative_33839"
       source_span:
         start:
-          offset: 33789
-          line: 581
+          offset: 34912
+          line: 633
           column: 1
         end:
-          offset: 34101
-          line: 581
+          offset: 35224
+          line: 633
           column: 313
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recycled_content"
       identity_kind: "explicit"
-      unit_id: "normative_32716"
+      unit_id: "normative_33839"
       source_span:
         start:
-          offset: 34102
-          line: 582
+          offset: 35225
+          line: 634
           column: 1
         end:
-          offset: 34408
-          line: 582
+          offset: 35531
+          line: 634
           column: 307
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_dross"
       identity_kind: "explicit"
-      unit_id: "normative_32716"
+      unit_id: "normative_33839"
       source_span:
         start:
-          offset: 34409
-          line: 583
+          offset: 35532
+          line: 635
           column: 1
         end:
-          offset: 34678
-          line: 583
+          offset: 35801
+          line: 635
           column: 270
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 43825
-          line: 624
+          offset: 45693
+          line: 677
           column: 1
         end:
-          offset: 44123
-          line: 624
+          offset: 45991
+          line: 677
           column: 299
     - pointer: "/validation_rules/1"
       rule_id: "validate_thickness_scope"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 44124
-          line: 625
+          offset: 45992
+          line: 678
           column: 1
         end:
-          offset: 44351
-          line: 625
+          offset: 46219
+          line: 678
           column: 228
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 44352
-          line: 626
+          offset: 46220
+          line: 679
           column: 1
         end:
-          offset: 44680
-          line: 626
+          offset: 46548
+          line: 679
           column: 329
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_narrow_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 44681
-          line: 627
+          offset: 46549
+          line: 680
           column: 1
         end:
-          offset: 44966
-          line: 627
+          offset: 46834
+          line: 680
           column: 286
     - pointer: "/validation_rules/4"
       rule_id: "validate_route_sequence"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 44967
-          line: 628
+          offset: 46835
+          line: 681
           column: 1
         end:
-          offset: 45280
-          line: 628
+          offset: 47148
+          line: 681
           column: 314
     - pointer: "/validation_rules/5"
       rule_id: "validate_metal_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 45281
-          line: 629
+          offset: 47149
+          line: 682
           column: 1
         end:
-          offset: 45536
-          line: 629
+          offset: 47404
+          line: 682
           column: 256
     - pointer: "/validation_rules/6"
       rule_id: "validate_scrap_method"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 45537
-          line: 630
+          offset: 47405
+          line: 683
           column: 1
         end:
-          offset: 45815
-          line: 630
+          offset: 47683
+          line: 683
           column: 279
     - pointer: "/validation_rules/7"
       rule_id: "validate_surface_mass"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 45816
-          line: 631
+          offset: 47684
+          line: 684
           column: 1
         end:
-          offset: 46034
-          line: 631
+          offset: 47902
+          line: 684
           column: 219
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_period"
       identity_kind: "explicit"
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 46035
-          line: 632
+          offset: 47903
+          line: 685
           column: 1
         end:
-          offset: 46249
-          line: 632
+          offset: 48117
+          line: 685
           column: 215
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6357"
+      unit_id: "normative_6393"
       source_span:
         start:
-          offset: 6357
-          line: 64
+          offset: 6393
+          line: 66
           column: 1
         end:
-          offset: 6378
-          line: 64
+          offset: 6414
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6357"
+      unit_id: "normative_6393"
       source_span:
         start:
-          offset: 7084
-          line: 70
+          offset: 7120
+          line: 72
           column: 1
         end:
-          offset: 8523
-          line: 77
+          offset: 8559
+          line: 79
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32716"
+      unit_id: "normative_33839"
       source_span:
         start:
-          offset: 32716
-          line: 574
+          offset: 33839
+          line: 626
           column: 1
         end:
-          offset: 32756
-          line: 574
+          offset: 33879
+          line: 626
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43730"
+      unit_id: "normative_45598"
       source_span:
         start:
-          offset: 43730
-          line: 620
+          offset: 45598
+          line: 673
           column: 1
         end:
-          offset: 43752
-          line: 620
+          offset: 45620
+          line: 673
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1463,5 +1472,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:290c45c2a5d2096998dea8574deff8b019622a6033db05ad2aaa935837c300e7"
-  generated_content_sha256: "sha256:090c329689dfa011849064a1cc85d66f6f274bbfbc7cd77460363bf3bc69dfed"
+    sha256: "sha256:635de59f91fcd65ac9956b954b9b0f5223664f8136f4b72a29bc5d47b42e8a30"
+  generated_content_sha256: "sha256:b63b57d63f837e404792610ca90d97c2e035e069024dfd2369ffbfe733fa4ae0"

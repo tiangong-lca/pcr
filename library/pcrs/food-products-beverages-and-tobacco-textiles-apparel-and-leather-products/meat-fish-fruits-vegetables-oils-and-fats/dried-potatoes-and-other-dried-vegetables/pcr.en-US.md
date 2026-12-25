@@ -35,11 +35,11 @@ Excluded products are potato flour, meal, powder, flakes, granules, and pellets 
 | How much | 1 kg net mass of dried product, excluding packaging |
 | How well | Vegetable identity, product form, finished-product moisture value and wet/dry measurement basis, pretreatment, drying route and technology, and packaging state are declared; the product meets the applicable commercial and food-safety specification |
 | How long or cycle | One production lot delivered at the manufacturer gate; no use duration is assigned to this intermediate product |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the reference product flow at the declared finished-product moisture |
+| reference_flow_link | `dried_vegetables_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net dried product |
+| Reference amount | 1 |
 | Reference product flow | Dried Vegetables `dc43358a-8159-496d-b2e9-a30c8fb3e38a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Excluded products are potato flour, meal, powder, flakes, granules, and pellets 
 | Required qualifiers | vegetable common and, where material, botanical identity; product form and particle-size or cut description; incoming moisture value and wet/dry basis; finished-product moisture value and wet/dry basis; pretreatment sequence and aids; drying route and technology; drying medium or direct-contact fuel status; bulk or packaging format; net-mass basis; geography; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the reference product flow at the declared finished-product moisture
+
+Quantity basis — 1 kg net dried product
 
 ## 4. Measurement and Unit Rules
 
@@ -97,13 +101,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the actual potato or vegetable entering the facility, including its identity, origin, received form, incoming moisture basis, and any prior treatment.
 
+Source basis — per kg prepared wet vegetable sent to drying.
+
 - Selected flow: Product-specific fresh or succulent potato or vegetable flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured net received mass allocated to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared wet vegetable sent to drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material`
 
@@ -111,13 +117,15 @@ Record the actual potato or vegetable entering the facility, including its ident
 
 Record water crossing the process boundary for washing, conveying, blanching, cooling, or other declared preparation; separate reused water and make-up water where material.
 
+Source basis — per kg prepared wet vegetable sent to drying.
+
 - Selected flow: Process water appropriate to the site supply
 - Flow property / unit: Volume or Mass / m3 or kg
 - Amount rule: metered or batch-record water supplied, net of documented internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wet vegetable sent to drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
 - Sources: `codex-cxc-5-1971`
@@ -126,13 +134,15 @@ Record water crossing the process boundary for washing, conveying, blanching, co
 
 Record each declared peeling aid, anti-browning agent, firming agent, preservative, or other processing aid separately when used; do not assume a treatment applies to all vegetables.
 
+Source basis — per kg prepared wet vegetable sent to drying.
+
 - Selected flow: Substance-specific product flow selected for the actual pretreatment
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue or batch recipe amount for each substance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared wet vegetable sent to drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
 - Sources: `codex-cxc-5-1971`
@@ -149,13 +159,15 @@ Record each declared peeling aid, anti-browning agent, firming agent, preservati
 
 Calculate the mass transferred to the declared dryer after sorting and pretreatment, with identity, form, pretreatment, and measured moisture basis retained.
 
+Source basis — per kg prepared wet vegetable sent to drying.
+
 - Selected flow: Product-specific prepared wet vegetable flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated input less measured removals
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared wet vegetable sent to drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material`
 - Sources: `codex-cxc-5-1971`
@@ -166,13 +178,15 @@ Calculate the mass transferred to the declared dryer after sorting and pretreatm
 
 Record soil-bearing rejects, peel, trimmings, damaged material, and other removed vegetable fractions by actual destination and regulatory classification.
 
+Source basis — per kg prepared wet vegetable sent to drying.
+
 - Selected flow: Destination-specific biogenic residue or waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured residue mass by destination or a disclosed lot mass-balance residual
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wet vegetable sent to drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material`
 - Sources: `codex-cxc-5-1971`
@@ -181,13 +195,15 @@ Record soil-bearing rejects, peel, trimmings, damaged material, and other remove
 
 Record wastewater leaving the foreground process, including treatment destination and materially altered characteristics where available.
 
+Source basis — per kg prepared wet vegetable sent to drying.
+
 - Selected flow: Site-specific wastewater flow to the actual treatment route
 - Flow property / unit: Volume or Mass / m3 or kg
 - Amount rule: metered discharge or calculated water input less documented retained, evaporated, and recirculated water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wet vegetable sent to drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_inputs`
 - Sources: `codex-cxc-5-1971`
@@ -204,13 +220,15 @@ Record wastewater leaving the foreground process, including treatment destinatio
 
 Record the prepared vegetable entering the selected dryer, preserving vegetable identity, product form, pretreatment, feed moisture value, and moisture basis.
 
+Source basis — per kg dried vegetable leaving the dryer.
+
 - Selected flow: Product-specific prepared wet vegetable flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured dryer feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried vegetable leaving the dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_route`
 
@@ -218,13 +236,15 @@ Record the prepared vegetable entering the selected dryer, preserving vegetable 
 
 Record metered electricity for the declared dryer and its integral fans, pumps, vacuum, refrigeration, controls, and material handling; allocate shared meters transparently.
 
+Source basis — per kg dried vegetable leaving the dryer.
+
 - Selected flow: Geography- and voltage-specific electricity supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity or documented engineering allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried vegetable leaving the dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_route`
 - Sources: `eu-pef-2021-2279`
@@ -233,13 +253,15 @@ Record metered electricity for the declared dryer and its integral fans, pumps, 
 
 Record purchased heat and each fuel separately when used by the declared route. State whether combustion is on site and whether combustion gases contact the product.
 
+Source basis — per kg dried vegetable leaving the dryer.
+
 - Selected flow: Carrier-specific purchased heat or fuel flow
 - Flow property / unit: Energy, Mass, or Volume / MJ, kWh, kg, or m3 as metered
 - Amount rule: metered delivery or consumption for the production lot, separately by carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried vegetable leaving the dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_route`
 - Sources: `codex-cxc-5-1971`; `eu-pef-2021-2279`
@@ -256,13 +278,15 @@ Record purchased heat and each fuel separately when used by the declared route. 
 
 Record dried output mass and measured moisture at dryer discharge. The record remains specific to the declared route and is not averaged with another technology.
 
+Source basis — per kg dried vegetable leaving the dryer.
+
 - Selected flow: Product-specific dried vegetable intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured net dryer output at measured moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried vegetable leaving the dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_route`
 - Sources: `codex-cxc-5-1971`
@@ -273,13 +297,15 @@ Record dried output mass and measured moisture at dryer discharge. The record re
 
 Record scorched, contaminated, spilled, or otherwise off-specification dried material by actual recovery or treatment destination.
 
+Source basis — per kg dried vegetable leaving the dryer.
+
 - Selected flow: Destination-specific dried vegetable residue or waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dried vegetable leaving the dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_route`
 
@@ -289,13 +315,15 @@ Record scorched, contaminated, spilled, or otherwise off-specification dried mat
 
 When fuel is combusted on site, record each relevant elementary emission separately from measured fuel use and a documented current factor or direct measurement; do not double count emissions embedded in a purchased-energy dataset.
 
+Source basis — per kg dried vegetable leaving the dryer.
+
 - Selected flow: Substance-specific elementary emission flow
 - Flow property / unit: Mass / kg
 - Amount rule: direct measurement or measured fuel consumption multiplied by a disclosed applicable emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried vegetable leaving the dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_route`
 - Sources: `eu-pef-2021-2279`
@@ -315,7 +343,7 @@ Record the route-specific dried intermediate entering cooling, equilibration, in
 - Amount rule: measured transferred mass at measured moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net factory-gate dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -329,7 +357,7 @@ Record each primary, secondary, and tertiary packaging material when supplied wi
 - Amount rule: measured packaging mass or bill-of-material amount per packed net product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net factory-gate dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -344,7 +372,7 @@ Record electricity for cooling, equilibration, inspection, sizing, conveying, me
 - Amount rule: metered electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net factory-gate dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -361,12 +389,14 @@ Record electricity for cooling, equilibration, inspection, sizing, conveying, me
 
 Report exactly 1 kg net dried vegetable at the declared finished-product moisture and with all required qualifiers. Packaging mass is not part of the reference amount.
 
+Output measurement — fixed reference output of 1 kg net dried product.
+
 - Selected flow: Dried Vegetables `dc43358a-8159-496d-b2e9-a30c8fb3e38a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg net dried product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net factory-gate dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -381,7 +411,7 @@ Record product fines or rejects and packaging scrap separately by material and a
 - Amount rule: measured mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net factory-gate dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -403,10 +433,10 @@ Record product fines or rejects and packaging scrap separately by material and a
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material` | `raw_preparation` | Vegetable receipt, transfer, rejects, and identity | Lot receipt, weighbridge, scale, moisture test, and disposition records | vegetable identity; origin; received form; received mass; incoming moisture value; moisture basis; rejected mass; prepared transfer mass; dates; lot id | Reconcile calibrated mass records and representative moisture tests to each production lot | kg; % or kg water/kg material | Each lot, with moisture sampling appropriate to within-lot variability | Representative production period, normally at least 12 consecutive months or a justified shorter campaign | Each facility and product identity | Sum masses by lot; calculate mass-weighted moisture only among records with the same basis; normalize to prepared output | Calibration records; sampling plan; laboratory method; lot reconciliation; origin and identity records |
-| `cp_preparation_inputs` | `raw_preparation` | Water, pretreatment inputs, and wastewater | Meter, batch sheet, recipe, purchasing, and discharge records | water make-up; recirculation; discharge; each aid identity and mass; operating time; treated mass; wastewater destination | Prefer dedicated meters and verified batch issues; document shared-meter allocation | m3; kg; h | Each lot or meter interval linked to production | Same period as represented production | Each preparation line and facility | Subtract documented internal recirculation only once; aggregate each material separately and normalize to prepared output | Meter checks; batch sheets; formulation approval; invoices; discharge records |
-| `cp_drying_route` | `declared_drying` | Route identity, feed/output, moisture, energy, rejects, and direct emissions | Dryer batch, control-system, meter, fuel, laboratory, and maintenance records | route; equipment; feed mass and moisture basis; output mass and moisture basis; electricity; purchased heat; fuel by carrier; direct-contact status; time; temperature/pressure as relevant; rejects; emission measurement or factor reference | Use calibrated meters and representative moisture sampling; retain route configuration and factor provenance | kg; % or kg water/kg material; kWh; MJ; fuel unit; h; process-condition unit | Each lot or meter interval linked to one route | Route-representative production period, normally at least 12 consecutive months or a justified seasonal campaign | Each dryer and facility; never pool incompatible technologies without separate datasets | Reconcile feed dry solids and output; aggregate each carrier separately; normalize to measured dryer output at declared moisture | Meter calibration; lab method; control-system export; fuel invoices; route diagram; maintenance and factor records |
-| `cp_finishing_packaging` | `finishing_packaging` | Net product, packaging, electricity, and finishing wastes | Packing, scale, bill-of-material, meter, quality-release, and waste records | product identity; route link; input and net output mass; final moisture and basis; form; package format; each packaging mass; electricity; rejects; scrap destination; lot id | Reconcile calibrated net-content and packaging records to released lots | kg; % or kg water/kg material; kWh | Each released lot or meter interval | Same period as represented production | Each finishing or packaging line and facility | Sum released net product excluding packaging; keep packaging materials and waste destinations separate; normalize to 1 kg net product | Scale calibration; bill of materials; quality certificate; packaging specification; meter and waste records |
+| `cp_raw_material` | `raw_preparation` | Vegetable receipt, transfer, rejects, and identity | Lot receipt, weighbridge, scale, moisture test, and disposition records | vegetable identity; origin; received form; received mass; incoming moisture value; moisture basis; rejected mass; prepared transfer mass; dates; lot id | Reconcile calibrated mass records and representative moisture tests to each production lot. Sum masses by lot; calculate mass-weighted moisture only among records with the same basis; normalize to prepared output | kg; % or kg water/kg material | Each lot, with moisture sampling appropriate to within-lot variability | Representative production period, normally at least 12 consecutive months or a justified shorter campaign | Each facility and product identity | per 1 kg reference flow | Calibration records; sampling plan; laboratory method; lot reconciliation; origin and identity records |
+| `cp_preparation_inputs` | `raw_preparation` | Water, pretreatment inputs, and wastewater | Meter, batch sheet, recipe, purchasing, and discharge records | water make-up; recirculation; discharge; each aid identity and mass; operating time; treated mass; wastewater destination | Prefer dedicated meters and verified batch issues; document shared-meter allocation. Subtract documented internal recirculation only once; aggregate each material separately and normalize to prepared output | m3; kg; h | Each lot or meter interval linked to production | Same period as represented production | Each preparation line and facility | per 1 kg reference flow | Meter checks; batch sheets; formulation approval; invoices; discharge records |
+| `cp_drying_route` | `declared_drying` | Route identity, feed/output, moisture, energy, rejects, and direct emissions | Dryer batch, control-system, meter, fuel, laboratory, and maintenance records | route; equipment; feed mass and moisture basis; output mass and moisture basis; electricity; purchased heat; fuel by carrier; direct-contact status; time; temperature/pressure as relevant; rejects; emission measurement or factor reference | Use calibrated meters and representative moisture sampling; retain route configuration and factor provenance. Reconcile feed dry solids and output; aggregate each carrier separately; normalize to measured dryer output at declared moisture | kg; % or kg water/kg material; kWh; MJ; fuel unit; h; process-condition unit | Each lot or meter interval linked to one route | Route-representative production period, normally at least 12 consecutive months or a justified seasonal campaign | Each dryer and facility; never pool incompatible technologies without separate datasets | per 1 kg reference flow | Meter calibration; lab method; control-system export; fuel invoices; route diagram; maintenance and factor records |
+| `cp_finishing_packaging` | `finishing_packaging` | Net product, packaging, electricity, and finishing wastes | Packing, scale, bill-of-material, meter, quality-release, and waste records | product identity; route link; input and net output mass; final moisture and basis; form; package format; each packaging mass; electricity; rejects; scrap destination; lot id | Reconcile calibrated net-content and packaging records to released lots. Sum released net product excluding packaging; keep packaging materials and waste destinations separate; normalize to 1 kg net product | kg; % or kg water/kg material; kWh | Each released lot or meter interval | Same period as represented production | Each finishing or packaging line and facility | per 1 kg reference flow | Scale calibration; bill of materials; quality certificate; packaging specification; meter and waste records |
 
 ### Calculation Rules
 
@@ -417,6 +447,7 @@ Record product fines or rejects and packaging scrap separately by material and a
 | `calc_removed_water` | Declared drying route | removed water = feed water − product water − measured water in removed material; report unmeasured condensate or exhaust moisture as the balance term, not as freshwater consumption | feed and output mass/moisture; reject mass/moisture | kg water removed per kg dryer output |  |
 | `calc_route_mix` | Higher-level production or market mix only | combine separately normalized route datasets using documented net-product mass shares summing to 1 for the same product specification and reference period | route-specific datasets; production shares; common qualifier set | qualified mixed-production dataset | `eu-pef-2021-2279` |
 | `calc_on_site_emissions` | On-site fuel combustion | calculate each emission from measured fuel and a disclosed applicable factor, or use direct measurement; do not add the same combustion emission when it is already included in a purchased-energy dataset | fuel consumption; factor or measurement; energy dataset boundary | substance-specific elementary emission per reference flow | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

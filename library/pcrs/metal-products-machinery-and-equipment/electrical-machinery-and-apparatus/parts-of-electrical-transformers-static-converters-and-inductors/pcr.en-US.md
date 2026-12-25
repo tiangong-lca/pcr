@@ -33,11 +33,11 @@ This PCR covers factory production of physical parts designed principally for el
 | How much | 1 kg net conforming product, excluding removable shipment packaging |
 | How well | Meets declared drawing, part number, material/insulation specification, acceptance criteria, and quality plan |
 | How long or cycle | One production lot at factory gate; no use-stage duration |
-| reference_flow_link | Output row `reference_product_output`, normalized to 1 kg |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts of electrical transformers, static converters and inductors `d4ea4c05-fc8a-4f2b-b6e9-0ecae8795a95` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ This PCR covers factory production of physical parts designed principally for el
 | Required qualifiers | part family/number; recipient apparatus; conductor/core material; insulation system; board population state; route; treatment; site; period; packaging; net-mass basis |
 
 Required qualifiers must appear in the foreground data package; otherwise its reference flow is incomplete.
+
+Product and gate — Output row `reference_product_output`, normalized to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -97,7 +99,7 @@ Only for laminated or wound steel cores; declare grade and coating.
 - Amount rule: Measured net issued mass minus returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -112,7 +114,7 @@ Only for winding routes; declare copper or aluminium conductor, insulation chemi
 - Amount rule: Measured net issued magnet-wire mass minus returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -127,7 +129,7 @@ Only for ferrite-based parts; declare material family, geometry, and state.
 - Amount rule: Measured ferrite-core mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -142,7 +144,7 @@ Only when retained as insulation; declare grade, thickness, treatment, and moist
 - Amount rule: Measured net issued dry mass minus returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -157,7 +159,7 @@ Only when fabricated into the declared enclosure, bracket, terminal, or cooling 
 - Amount rule: Measured net issued steel mass minus returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -172,7 +174,7 @@ Only when populated or integrated on site; declare area, layer count, substrate,
 - Amount rule: Measured mass of boards issued
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -187,7 +189,7 @@ Only for flux-free lead-free joining; other solder states require separate rows.
 - Amount rule: Measured net solder consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -202,7 +204,7 @@ Only for converter parts; declare one actual device family per data package.
 - Amount rule: Measured mass of the declared device family
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -217,7 +219,7 @@ Only for on-site molding; declare polymer grade, fibre fraction, and recycled co
 - Amount rule: Measured dry granulate issued
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -232,7 +234,7 @@ Include applicable fabrication, assembly, testing, ventilation, and packing elec
 - Amount rule: Submetered electricity converted to MJ and causally allocated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -247,7 +249,7 @@ Only for direct on-site drying, curing, or heating; purchased heat is separate.
 - Amount rule: Metered gas allocated and corrected to declared conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -262,7 +264,7 @@ Only for oxygen-assisted cutting or joining; declare purity and reference condit
 - Amount rule: Metered or cylinder-inventory consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -277,7 +279,7 @@ Only for applicable cleaning, rinsing, or alkaline treatment; cooling water is s
 - Amount rule: Metered mass allocated to the treatment lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -292,7 +294,7 @@ Only for an applicable treatment bath; declare supplied state and concentration.
 - Amount rule: Measured product mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_mass`
@@ -307,7 +309,7 @@ Only when applied before the factory gate; exclude from reference-product mass.
 - Amount rule: Measured box mass issued
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -322,7 +324,7 @@ Only when applied before the factory gate; exclude from reference-product mass.
 - Amount rule: Measured film mass issued
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -340,12 +342,14 @@ Only when applied before the factory gate; exclude from reference-product mass.
 
 Record only conforming parts; removable shipment packaging is excluded.
 
+Output measurement — Measured dry net conforming mass, normalized to exactly 1 kg.
+
 - Selected flow: Parts of electrical transformers, static converters and inductors `d4ea4c05-fc8a-4f2b-b6e9-0ecae8795a95`
 - Flow property / unit: Mass / kg
-- Amount rule: Measured dry net conforming mass, normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_mass`
@@ -362,7 +366,7 @@ Separately collect and retain alloy and coating composition.
 - Amount rule: Weighed ferrous scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_mass`
@@ -377,7 +381,7 @@ Keep separate from aluminium and mixed metal; retain insulation details.
 - Amount rule: Weighed copper scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_mass`
@@ -392,7 +396,7 @@ Keep separate from copper, steel, and mixed metal.
 - Amount rule: Weighed aluminium offcuts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_mass`
@@ -407,7 +411,7 @@ Use only after population; bare-board scrap is separate.
 - Amount rule: Weighed populated-board rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_mass`
@@ -422,7 +426,7 @@ Keep separate from rinse water; declare pH, NaOH and metal content.
 - Amount rule: Measured purge mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_mass`
@@ -439,7 +443,7 @@ Record only direct fossil CO2 from on-site combustion attributable to the lot; e
 - Amount rule: Measured stack emission or verified site direct-emission record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -455,15 +459,17 @@ Record only direct fossil CO2 from on-site combustion attributable to the lot; e
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_mass` | `part_fabrication_assembly` | materials/components/chemicals | ERP issues/returns; supplier/BOM | identity; lot; issued/returned mass; state; route | Reconcile issue minus return to lot | kg | each lot; monthly reconcile | 12 months or full campaign | all controlled facilities | sum atomic net input / conforming mass | specifications; scales; transactions; BOM log |
-| `cp_utility_records` | `part_fabrication_assembly` | electricity/gas/oxygen/water | meters; invoices; cylinders; logs | readings; unit; conditions; hours; route; driver | subtract readings, correct conditions, causally allocate | native and normalized units | continuous/lot; monthly | same as output | all facilities | sum and normalize after allocation | calibration; invoice reconcile; coverage map |
-| `cp_packaging_mass` | `part_fabrication_assembly` | shipment packaging | issues; specifications | material; count; unit mass; returnability | weigh or count × verified unit mass | kg | configuration/lot | same as output | packing sites | sum non-returnable packaging / net product | scale; drawing; purchase spec |
-| `cp_output_waste_mass` | `part_fabrication_assembly` | product/waste | scales; reject log; waste tickets | part; lot; product/waste mass; composition; destination | weigh and reconcile each atomic output | kg | lot/dispatch | same as inputs | all facilities | sum by output / conforming mass | calibration; release; transfer note; mass balance |
-| `cp_direct_emission_records` | `part_fabrication_assembly` | fossil CO2 | stack or verified inventory | source; fuel; mass; period; route; driver | use verified direct emissions and causally allocate | kg CO2 | monitoring interval; annual reconcile | same as fuel/output | on-site combustion | sum by source / conforming mass | monitoring; verification; fuel reconcile |
+| `cp_material_component_mass` | `part_fabrication_assembly` | materials/components/chemicals | ERP issues/returns; supplier/BOM | identity; lot; issued/returned mass; state; route | Reconcile issue minus return to lot. sum atomic net input / conforming mass | kg | each lot; monthly reconcile | 12 months or full campaign | all controlled facilities | per 1 kg reference flow | specifications; scales; transactions; BOM log |
+| `cp_utility_records` | `part_fabrication_assembly` | electricity/gas/oxygen/water | meters; invoices; cylinders; logs | readings; unit; conditions; hours; route; driver | subtract readings, correct conditions, causally allocate. sum and normalize after allocation | native and normalized units | continuous/lot; monthly | same as output | all facilities | per 1 kg reference flow | calibration; invoice reconcile; coverage map |
+| `cp_packaging_mass` | `part_fabrication_assembly` | shipment packaging | issues; specifications | material; count; unit mass; returnability | weigh or count × verified unit mass. sum non-returnable packaging / net product | kg | configuration/lot | same as output | packing sites | per 1 kg reference flow | scale; drawing; purchase spec |
+| `cp_output_waste_mass` | `part_fabrication_assembly` | product/waste | scales; reject log; waste tickets | part; lot; product/waste mass; composition; destination | weigh and reconcile each atomic output. sum by output / conforming mass | kg | lot/dispatch | same as inputs | all facilities | per 1 kg reference flow | calibration; release; transfer note; mass balance |
+| `cp_direct_emission_records` | `part_fabrication_assembly` | fossil CO2 | stack or verified inventory | source; fuel; mass; period; route; driver | use verified direct emissions and causally allocate. sum by source / conforming mass | kg CO2 | monitoring interval; annual reconcile | same as fuel/output | on-site combustion | per 1 kg reference flow | monitoring; verification; fuel reconcile |
 
 ### Calculation Rules
 

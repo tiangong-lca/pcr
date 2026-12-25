@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1000 kg 成品净质量，不含外部运输包装 |
 | How well | 声明产品类型、适用时的安防或防火性能标识、锁具配置、主要屏障结构及出厂验收状态 |
 | How long or cycle | 一件完成制造并放行的产品；使用寿命单独披露，不嵌入参考数量 |
-| reference_flow_link | finished_secure_storage_product |
+| reference_flow_link | `finished_secure_storage_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 贱金属制的装甲或加强保险柜、保险箱、保险库的门和保险锁、现金契据收藏箱及类似品 35affc80-58a8-406b-9e08-574796726703 |
 | 参考流属性 | 质量 (93a60a56-a3c8-11da-a746-0800200b9a66) |
 | 参考单位组 | 质量 (93a60a57-a4c8-11da-a746-0800200c9a66) |
@@ -98,12 +98,14 @@ sync_with: pcr.en-US.md
 
 具体板材进入场址，经切割、成形和焊接形成柜体与门。以领用质量扣除可追溯退料并结合库存变动确定消耗量。
 
+计算依据　测量板材净消耗量，并以 `calc_mass_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：未涂层碳钢薄板
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：测量板材净消耗量，并以 `calc_mass_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_body_materials
@@ -113,12 +115,14 @@ sync_with: pcr.en-US.md
 
 仅在采用气体保护金属电弧焊或其他有记录的实芯焊丝路线时，该消耗性电极才跨越过程边界。根据焊丝盘领用、退回和库存变动确定净消耗量。
 
+原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：实芯焊丝
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
 - 数量规则：适用焊接路线记录实测消耗量；否则记录为零或不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_body_materials
@@ -128,12 +132,14 @@ sync_with: pcr.en-US.md
 
 采用药芯焊丝电弧焊路线时，药芯消耗性焊丝跨越过程边界。根据焊丝盘领用、退回和库存变动确定净消耗量。
 
+原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：药芯焊丝 1b74a576-06e0-4764-97ce-11a73f8a4752
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
 - 数量规则：采用药芯焊丝电弧焊时记录实测消耗量；否则记录为零或不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_body_materials
@@ -143,12 +149,14 @@ sync_with: pcr.en-US.md
 
 电力进入过程，用于切割、成形、抽风和焊接设备。优先采用分表计量；无专用电表时采用有记录的设备负荷分配。
 
+计算依据　记录交付电力，并以 `calc_energy_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：电力 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
 - 流属性/单位：净热值 (93a60a56-a3c8-11da-a746-0800200b9a66)；能量 (93a60a57-a3c8-11da-a746-0800200c9a66)；MJ
-- 数量规则：记录交付电力，并以 `calc_energy_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_fabrication_electricity
@@ -168,12 +176,14 @@ sync_with: pcr.en-US.md
 
 边角料和不合格钢制件作为单独计量的废物流离开制作过程。记录收集废钢总量，扣除经核实在同一过程系统内直接再用且未离开边界的部分。
 
+计算依据　按磅单测量外运废钢，并以 `calc_mass_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：废钢 c3fc5605-baa3-4b25-9934-ecf7fcbc72da
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：按磅单测量外运废钢，并以 `calc_mass_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_fabrication_waste
@@ -185,12 +195,14 @@ sync_with: pcr.en-US.md
 
 焊接产生的空气颗粒物在计及捕集和排风控制后跨越过程边界。除非测量能确认其他准确基本流身份，否则保留经审计的“粒径未特指”身份。
 
+计算依据　使用实测释放质量，或依据 `calc_welding_particulate` 采用特定工艺及焊材的有据计算。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：颗粒物，粒径未特指 0ce3dedb-caca-407b-a856-a90470eb8ec0
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：使用实测释放质量，或依据 `calc_welding_particulate` 采用特定工艺及焊材的有据计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：cp_welding_emissions
@@ -206,12 +218,14 @@ sync_with: pcr.en-US.md
 
 配制的水泥基复合料进入装配过程，用于填充或安装加强屏障。把完整供应混合物作为单一产品交换计量，并披露其配方口径，不得拆分为未经核实的组分。
 
+计算依据　核对批次投入、退料及残余废物后，以 `calc_mass_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：水泥基安防屏障复合料
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：核对批次投入、退料及残余废物后，以 `calc_mass_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_assembly_materials
@@ -221,12 +235,14 @@ sync_with: pcr.en-US.md
 
 完整的声明锁具总成进入场址并安装于门或箱体。记录外购总成质量，并披露机械式、电子式或组合式配置。
 
+计算依据　汇总已放行产品安装的合格锁具总成，并以 `calc_mass_normalization` 归一化其质量。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：安全储存产品锁具总成
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：汇总已放行产品安装的合格锁具总成，并以 `calc_mass_normalization` 归一化其质量。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_assembly_materials
@@ -236,12 +252,14 @@ sync_with: pcr.en-US.md
 
 电力进入过程，用于混合、填充、辅助固化、装配定位及锁具或五金装配。采用专用电表，或依据设备运行时间进行有记录的分配。
 
+计算依据　记录交付电力，并以 `calc_energy_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：电力 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
 - 流属性/单位：净热值 (93a60a56-a3c8-11da-a746-0800200b9a66)；能量 (93a60a57-a3c8-11da-a746-0800200c9a66)；MJ
-- 数量规则：记录交付电力，并以 `calc_energy_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_assembly_electricity
@@ -261,12 +279,14 @@ sync_with: pcr.en-US.md
 
 不合格、洒漏或残余水泥基屏障复合料作为单独量化的废物离开装配过程。报告其湿态或固化态及下游处理路线。
 
+计算依据　按批次或容器质量测量所收集废物，并以 `calc_mass_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：水泥基安防屏障复合料废物
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：按批次或容器质量测量所收集废物，并以 `calc_mass_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_assembly_waste
@@ -284,12 +304,14 @@ sync_with: pcr.en-US.md
 
 产品在场址采用粉末涂装路线时，粉末涂层进入过程。依据粉末领用量、可回收循环量、库存变动及单独收集废物确定净消耗量。
 
+原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：粉末涂层 0c581697-0eed-4b86-a070-b94966eb7344
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
 - 数量规则：记录新粉末净消耗量；非粉末路线记录为零或不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_finishing_materials
@@ -299,12 +321,14 @@ sync_with: pcr.en-US.md
 
 场址进行水洗或水性预处理时，工艺用水进入边界。补充水须与过程内循环水分开记录。
 
+原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：工艺用水 94a04f7e-2d5c-41f0-b182-d54a3b373a02
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
 - 数量规则：适用路线记录补充水净量；否则记录为零或不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_finishing_utilities
@@ -314,12 +338,14 @@ sync_with: pcr.en-US.md
 
 电力进入过程，用于预处理设备、喷房、抽风、回收和固化。按路线分表计量，或按有记录的设备运行时间和负荷分配共用电表。
 
+计算依据　记录适用表面处理路线的交付电力，并以 `calc_energy_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：电力 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
 - 流属性/单位：净热值 (93a60a56-a3c8-11da-a746-0800200b9a66)；能量 (93a60a57-a3c8-11da-a746-0800200c9a66)；MJ
-- 数量规则：记录适用表面处理路线的交付电力，并以 `calc_energy_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_finishing_utilities
@@ -339,12 +365,14 @@ sync_with: pcr.en-US.md
 
 废弃或无法回收的涂装粉末作为独立废物流离开表面处理过程。仍在同一过程回路内循环的回收粉末不计入该废物流。
 
+计算依据　测量外运或处理废物质量，并以 `calc_mass_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：粉末涂装废弃物 9aa53a82-5462-400e-9096-efab7718201f
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：测量外运或处理废物质量，并以 `calc_mass_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_finishing_wastes
@@ -354,12 +382,14 @@ sync_with: pcr.en-US.md
 
 水洗或水性预处理产生的废水作为独立液体废物流离开表面处理过程。记录排放质量，并披露在测量边界点前是否经过现场处理。
 
+计算依据　适用路线测量排放废水并以 `calc_mass_normalization` 归一化；否则记录为零或不适用。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：水性表面处理废水
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：适用路线测量排放废水并以 `calc_mass_normalization` 归一化；否则记录为零或不适用。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_finishing_wastes
@@ -377,12 +407,14 @@ sync_with: pcr.en-US.md
 
 瓦楞纸板作为产品特定运输包装进入过程。测量安装在已放行产品上的质量，不计退回或未使用库存。
 
+计算依据　测量包装质量，并以 `calc_mass_normalization` 归一化。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：瓦楞纸板 8bde297e-98df-463f-bcb4-0db52bf6e0b5
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：测量包装质量，并以 `calc_mass_normalization` 归一化。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_packaging_materials
@@ -392,12 +424,14 @@ sync_with: pcr.en-US.md
 
 随产品发运时，松木托盘进入过程边界。记录托盘干质量或收货状态质量，并单独说明再使用假设。
 
+计算依据　测量随已放行产品发运的托盘质量，并以 `calc_mass_normalization` 归一化；否则记录为零或不适用。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：松木托盘
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：测量随已放行产品发运的托盘质量，并以 `calc_mass_normalization` 归一化；否则记录为零或不适用。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_packaging_materials
@@ -407,12 +441,14 @@ sync_with: pcr.en-US.md
 
 使用时，塑料薄膜作为包覆或保护包装进入过程。根据领用和产品包装记录确定装配薄膜质量。
 
+计算依据　测量随已放行产品发运的薄膜质量，并以 `calc_mass_normalization` 归一化；否则记录为零或不适用。原始记录基准　1000 kg 安全储存成品。
+
 - 选定流：塑料薄膜 8c3dd40c-a22b-48b5-bdec-7da4d3282bfa
 - 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：测量随已放行产品发运的薄膜质量，并以 `calc_mass_normalization` 归一化；否则记录为零或不适用。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1000 kg 安全储存成品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_packaging_materials
@@ -430,12 +466,14 @@ sync_with: pcr.en-US.md
 
 经合格验收的完整保险柜、保险箱、金库门、保管箱、现金箱、契据箱或类似产品作为定量参考离开最终放行过程。记录添加外部运输包装前的成品净质量。
 
+产出计量　核对实测合格产量后，把归一化输出设为恰好 1000 kg。
+
 - 选定流：贱金属制的装甲或加强保险柜、保险箱、保险库的门和保险锁、现金契据收藏箱及类似品 35affc80-58a8-406b-9e08-574796726703
-- 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66)；kg
-- 数量规则：核对实测合格产量后，把归一化输出设为恰好 1000 kg。
+- 流属性/单位：质量 (93a60a56-a3c8-11da-a746-0800200b9a66)；质量 (93a60a57-a4c8-11da-a746-0800200c9a66) / kg
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：cp_finished_product
@@ -457,21 +495,23 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_body_materials | body_fabrication_and_welding | 钢板及路线特定焊丝输入 | 收货与库存记录 | 物料身份；批号；期初库存；收货；领用；退料；期末库存；质量 | 企业记录与实物库存核对 | kg | 每批及月末 | 至少连续 12 个有代表性的月份 | 服务于声明产品的所有制作线 | 按准确材料身份及焊接路线汇总净消耗量 | 采购记录；经校准秤具；库存核对 |
-| cp_fabrication_electricity | body_fabrication_and_welding | electricity_fabrication | 电表与设备日志 | 电表起止读数；设备；运行时间；负荷；损耗 | 专用分表或有记录的负荷时间分配 | kWh 和 MJ | 连续或每班 | 与生产相同的代表期 | 所有纳入的制作设备 | 汇总交付能量，并把保留的 kWh 读数换算为 MJ | 电表校准；分配工作表 |
-| cp_fabrication_waste | body_fabrication_and_welding | steel_scrap | 废物外运记录 | 废物身份；容器皮重；毛重；去向；日期 | 经校准秤具及外运磅单 | kg | 每次外运 | 与生产相同的代表期 | 制作废物收集点 | 按去向汇总净外运质量 | 秤具校准；磅单；回收方回执 |
-| cp_welding_emissions | body_fabrication_and_welding | welding_particulate | 排放测试或运行记录 | 工艺；焊材；消耗质量；捕集效率；排风测量；因子引用 | 源测试或工艺特定计算 | kg | 每次测试及每月活动量 | 代表性工况及年度化数据期 | 范围内每种焊接路线 | 在有记录的控制措施后计算释放质量，并按路线汇总 | 测试报告；因子版本；控制装置检查 |
-| cp_assembly_materials | barrier_and_lock_assembly | cementitious_barrier 和 lock_assembly | 批次与部件领用记录 | 身份；配方或型号；批次；收货；领用；退料；库存变动；质量 | 批次核对及已装部件计数或称量 | kg | 每批或每个生产订单 | 至少连续 12 个有代表性的月份 | 服务于声明产品的所有装配线 | 按准确部件汇总净装配或消耗质量 | 批次单；物料清单；称量记录 |
-| cp_assembly_electricity | barrier_and_lock_assembly | electricity_assembly | 电表与设备日志 | 电表读数；设备；运行时间；负荷 | 分表或有记录的负荷时间分配 | kWh 和 MJ | 连续或每班 | 与生产相同的代表期 | 所有纳入的装配设备 | 按产品系列汇总交付能量 | 电表校准；分配工作表 |
-| cp_assembly_waste | barrier_and_lock_assembly | barrier_compound_waste | 批次残余及废物记录 | 状态；批次；容器皮重；毛重；去向 | 批次核对及经校准称量 | kg | 每批或每次外运 | 与生产相同的代表期 | 所有屏障准备与填充点 | 按状态和去向汇总净废物质量 | 称量记录；废物联单 |
-| cp_finishing_materials | surface_finishing | powder_coating | 涂料领用与回收记录 | 涂料身份；批次；新料领用；回收退料；库存变动；废物 | 喷房级物料平衡 | kg | 每批及月末 | 与生产相同的代表期 | 每条实际使用的表面处理路线 | 新料领用加期初库存减退料和期末库存 | 批次单；库存记录；秤具校准 |
-| cp_finishing_utilities | surface_finishing | process_water 和 electricity_finishing | 公用工程计量表 | 起止读数；路线；运行时间；需要时的密度假设 | 专用计量或有记录的路线分配 | kg；kWh；MJ | 连续或每班 | 与生产相同的代表期 | 所有纳入的预处理、喷房、回收及固化设备 | 按路线汇总并依据第 4 节换算单位 | 仪表校准；分配与换算工作表 |
-| cp_finishing_wastes | surface_finishing | powder_coating_waste 和 surface_treatment_wastewater | 废物与排放记录 | 身份；状态；体积或质量；密度；处理点；去向 | 在声明边界点经校准称量或流量计量 | kg | 每次外运或连续排放 | 与生产相同的代表期 | 每条纳入的表面处理路线 | 按准确废物身份和处理路线分别汇总 | 废物联单；仪表校准；处理日志 |
-| cp_packaging_materials | packaging_and_final_release | 瓦楞纸板、松木托盘和塑料薄膜 | 包装领用与包装记录 | 材料身份；供应商；件数；单位质量；领用；退回；发运量 | 称量代表性包装件，并将领用量与放行产品核对 | kg | 每种包装设计及月末 | 与生产相同的代表期 | 声明产品的所有包装工位 | 分别汇总每种包装材料的装配质量 | 包装规范；称量记录；库存核对 |
+| cp_body_materials | body_fabrication_and_welding | 钢板及路线特定焊丝输入 | 收货与库存记录 | 物料身份；批号；期初库存；收货；领用；退料；期末库存；质量 | 企业记录与实物库存核对。按准确材料身份及焊接路线汇总净消耗量 | kg | 每批及月末 | 至少连续 12 个有代表性的月份 | 服务于声明产品的所有制作线 | 每 1000 kg 参考流 | 采购记录；经校准秤具；库存核对 |
+| cp_fabrication_electricity | body_fabrication_and_welding | electricity_fabrication | 电表与设备日志 | 电表起止读数；设备；运行时间；负荷；损耗 | 专用分表或有记录的负荷时间分配。汇总交付能量，并把保留的 kWh 读数换算为 MJ | kWh 和 MJ | 连续或每班 | 与生产相同的代表期 | 所有纳入的制作设备 | 每 1000 kg 参考流 | 电表校准；分配工作表 |
+| cp_fabrication_waste | body_fabrication_and_welding | steel_scrap | 废物外运记录 | 废物身份；容器皮重；毛重；去向；日期 | 经校准秤具及外运磅单。按去向汇总净外运质量 | kg | 每次外运 | 与生产相同的代表期 | 制作废物收集点 | 每 1000 kg 参考流 | 秤具校准；磅单；回收方回执 |
+| cp_welding_emissions | body_fabrication_and_welding | welding_particulate | 排放测试或运行记录 | 工艺；焊材；消耗质量；捕集效率；排风测量；因子引用 | 源测试或工艺特定计算。在有记录的控制措施后计算释放质量，并按路线汇总 | kg | 每次测试及每月活动量 | 代表性工况及年度化数据期 | 范围内每种焊接路线 | 每 1000 kg 参考流 | 测试报告；因子版本；控制装置检查 |
+| cp_assembly_materials | barrier_and_lock_assembly | cementitious_barrier 和 lock_assembly | 批次与部件领用记录 | 身份；配方或型号；批次；收货；领用；退料；库存变动；质量 | 批次核对及已装部件计数或称量。按准确部件汇总净装配或消耗质量 | kg | 每批或每个生产订单 | 至少连续 12 个有代表性的月份 | 服务于声明产品的所有装配线 | 每 1000 kg 参考流 | 批次单；物料清单；称量记录 |
+| cp_assembly_electricity | barrier_and_lock_assembly | electricity_assembly | 电表与设备日志 | 电表读数；设备；运行时间；负荷 | 分表或有记录的负荷时间分配。按产品系列汇总交付能量 | kWh 和 MJ | 连续或每班 | 与生产相同的代表期 | 所有纳入的装配设备 | 每 1000 kg 参考流 | 电表校准；分配工作表 |
+| cp_assembly_waste | barrier_and_lock_assembly | barrier_compound_waste | 批次残余及废物记录 | 状态；批次；容器皮重；毛重；去向 | 批次核对及经校准称量。按状态和去向汇总净废物质量 | kg | 每批或每次外运 | 与生产相同的代表期 | 所有屏障准备与填充点 | 每 1000 kg 参考流 | 称量记录；废物联单 |
+| cp_finishing_materials | surface_finishing | powder_coating | 涂料领用与回收记录 | 涂料身份；批次；新料领用；回收退料；库存变动；废物 | 喷房级物料平衡。新料领用加期初库存减退料和期末库存 | kg | 每批及月末 | 与生产相同的代表期 | 每条实际使用的表面处理路线 | 每 1000 kg 参考流 | 批次单；库存记录；秤具校准 |
+| cp_finishing_utilities | surface_finishing | process_water 和 electricity_finishing | 公用工程计量表 | 起止读数；路线；运行时间；需要时的密度假设 | 专用计量或有记录的路线分配。按路线汇总并依据第 4 节换算单位 | kg；kWh；MJ | 连续或每班 | 与生产相同的代表期 | 所有纳入的预处理、喷房、回收及固化设备 | 每 1000 kg 参考流 | 仪表校准；分配与换算工作表 |
+| cp_finishing_wastes | surface_finishing | powder_coating_waste 和 surface_treatment_wastewater | 废物与排放记录 | 身份；状态；体积或质量；密度；处理点；去向 | 在声明边界点经校准称量或流量计量。按准确废物身份和处理路线分别汇总 | kg | 每次外运或连续排放 | 与生产相同的代表期 | 每条纳入的表面处理路线 | 每 1000 kg 参考流 | 废物联单；仪表校准；处理日志 |
+| cp_packaging_materials | packaging_and_final_release | 瓦楞纸板、松木托盘和塑料薄膜 | 包装领用与包装记录 | 材料身份；供应商；件数；单位质量；领用；退回；发运量 | 称量代表性包装件，并将领用量与放行产品核对。分别汇总每种包装材料的装配质量 | kg | 每种包装设计及月末 | 与生产相同的代表期 | 声明产品的所有包装工位 | 每 1000 kg 参考流 | 包装规范；称量记录；库存核对 |
 | cp_finished_product | packaging_and_final_release | finished_secure_storage_product | 最终检验与生产记录 | 产品类型；型号；防护标识；锁具配置；合格数量；净质量；不合格数量 | 经校准称量及验收记录 | kg | 每件产品或具有统计依据的同质批次 | 与所有输入相同的代表期 | 声明产品的所有放行点 | 汇总包装前合格净质量；归一化至 1000 kg | 秤具校准；检验放行；生产台账 |
 
 ### 计算规则

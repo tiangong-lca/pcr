@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 一台验收合格设备，以实测产品净质量（kg）表示 |
 | How well | 符合申报的设备子类型、额定制冷和/或制热能力、温度等级、电源、制冷剂种类与出厂充注量以及最终验收测试准则 |
 | How long or cycle | 一个工厂生产与验收周期；不含使用寿命内的运行 |
-| reference_flow_link | 输出 `finished_equipment` 是全部前景交换的唯一量化参考 |
+| reference_flow_link | `finished_equipment` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一台验收合格设备的实际净质量（kg） |
+| 参考数量 | M |
 | 参考产品流 | 冷藏及冷冻设备及热泵，家用型设备除外 `0c1bef08-e0fc-465a-aff0-c3a43837edbc` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 设备子类型及型号或产品系列；额定制冷和/或制热能力及测试标准与条件；运行温度等级；制冷剂种类及出厂充注量；冷热源配置；电源；产品净质量；安装配置；工厂大门地理范围；生产期；包装状态 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中申报。天工产品流为质量属性；件数仅作描述，必须同时给出合格设备的实测质量。
+
+产品及交付条件　输出 `finished_equipment` 是全部前景交换的唯一量化参考
+
+计量口径　一台验收合格设备的实际净质量（kg）
 
 ## 4. 计量与单位规则
 
@@ -57,6 +61,7 @@ sync_with: pcr.en-US.md
 | `electricity_energy` | `manufacturing_electricity` | 净热值 `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表 kWh 原始记录，仅在投影时按 1 kWh = 3.6 MJ 换算；记录电表边界、分配因子、电压等级、地理范围和供电合同。 |
 | `refrigerant_species_balance` | 制冷剂投入及厂内制冷剂排放 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 每种制冷剂或混合物单列，以期初库存、采购、期末库存、产品充注、回收、退回及实测或计算损失闭合报告期质量平衡；不得以其他制冷剂替代。 |
 | `gas_reference_conditions` | `gaseous_nitrogen_test_gas` 及 `helium_test_gas` | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 原始记录为体积时，保留温度和压力，仅可使用供应商证书或相同基准条件下的有据密度换算为质量。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -98,13 +103,15 @@ sync_with: pcr.en-US.md
 
 碳钢板在被切割或成形为设备面板、框架、底座、罐体或支架时跨越工厂边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：碳钢板
 - 流属性/单位：质量 / kg
 - 数量规则：根据领料、下料方案或型号 BOM 记录每台合格设备的净领用质量；仅在使用碳钢板时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：`epd-international-25543`
@@ -113,13 +120,15 @@ sync_with: pcr.en-US.md
 
 铝板材作为外壳、面板、翅片或其他型号特定零件装入设备时跨越工厂边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：铝板材 `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台合格设备的 BOM 或领料质量；仅在装入铝板材时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：
@@ -128,13 +137,15 @@ sync_with: pcr.en-US.md
 
 铜管材作为制冷剂或液压回路管路装入设备时跨越工厂边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：铜管材 `0d80f4b8-8f26-4eee-8b81-df499c4c9dff`
 - 流属性/单位：质量 / kg
 - 数量规则：记录型号 BOM、实测领料质量，或以有据的管材尺寸和密度将长度换算为质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：`epd-international-25543`
@@ -143,13 +154,15 @@ sync_with: pcr.en-US.md
 
 仅当型号装入此类压缩机时，才将完整的全封闭压缩机记录为采购部件。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：全封闭制冷压缩机 `a2a3427c-5d93-494b-a1fd-bcab42fea432`
 - 流属性/单位：质量 / kg
 - 数量规则：汇总一台合格设备内安装数量的经核实供应商质量；不得用于半封闭式、开启式或其他压缩机。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：`epd-international-25543`
@@ -158,13 +171,15 @@ sync_with: pcr.en-US.md
 
 采购的完整盘管或换热器总成装入设备时，将翅片式换热器记录为跨边界投入。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：翅片式换热器
 - 流属性/单位：质量 / kg
 - 数量规则：汇总一台合格设备内采购完整换热器的供应商证明或收货质量；仅适用于采购完整换热器。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：`epd-international-25543`
@@ -173,13 +188,15 @@ sync_with: pcr.en-US.md
 
 采购的电动轴流风机装入设备用于空气流动时跨越工厂边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：电动轴流风机
 - 流属性/单位：质量 / kg
 - 数量规则：汇总一台合格设备内电动轴流风机的供应商证明或收货质量；仅适用于该风机类型。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：`epd-international-25543`
@@ -188,13 +205,15 @@ sync_with: pcr.en-US.md
 
 电子控制单元装入申报型号时记录为采购部件。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：电子控制单元 `ff5a65c8-7726-48b4-b794-6bacd21ab77e`
 - 流属性/单位：质量 / kg
 - 数量规则：汇总一台合格设备所安装控制单元的供应商证明或 BOM 质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：`epd-international-25543`
@@ -203,13 +222,15 @@ sync_with: pcr.en-US.md
 
 硬质聚氨酯保温泡沫装入保温板、罐体、柜体或管道时跨越工厂边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：硬质聚氨酯保温泡沫
 - 流属性/单位：质量 / kg
 - 数量规则：根据 BOM、发泡记录或板材供应商声明记录每台合格设备的固化泡沫质量；仅在含此保温材料时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
 - 来源：
@@ -218,13 +239,15 @@ sync_with: pcr.en-US.md
 
 采购电力用于可归属的切割、成形、钎焊、装配、抽真空、测试及辅助作业时跨越工厂边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：净热值 / MJ
 - 数量规则：以分表或有据的因果驱动因子将计量电力分配至合格型号产出；按 `electricity_energy` 换算保留的 kWh 记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_electricity`
 - 来源：
@@ -241,13 +264,15 @@ sync_with: pcr.en-US.md
 
 厂内产生并离开装配过程的分类钢材边角料和报废钢件记录为废物。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：废钢 `b973529f-a945-4cb9-9600-ecbcc745a4c6`
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台合格设备对应的工厂边界内产生并移出的实测废钢；仅在厂内制备钢材时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_scrap_records`
 - 来源：
@@ -256,13 +281,15 @@ sync_with: pcr.en-US.md
 
 厂内产生并离开装配过程的分类铝材边角料和报废铝件记录为废物。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：铝废料 `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台合格设备对应的工厂边界内产生并移出的实测铝废料；仅在厂内制备铝材时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_scrap_records`
 - 来源：
@@ -271,13 +298,15 @@ sync_with: pcr.en-US.md
 
 厂内产生并离开装配过程的分类铜管边角料和报废铜件记录为废物。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：废铜 `4fbbb5f1-560a-4052-ba0c-652c5dfc282e`
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台合格设备对应的工厂边界内产生并移出的实测废铜；仅在厂内制备铜材时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_scrap_records`
 - 来源：
@@ -294,13 +323,15 @@ sync_with: pcr.en-US.md
 
 气态氮用于回路加压、吹扫或检漏而被消耗时跨越边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：气态氮测试气体
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台合格设备对应的钢瓶或储罐领用量减实测回收量；仅在使用气态氮时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_materials`
 - 来源：`epd-international-25543`
@@ -309,13 +340,15 @@ sync_with: pcr.en-US.md
 
 氦气作为检漏示踪气体被消耗时跨越边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：氦气测试气体
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台合格设备对应的钢瓶或储罐领用量减实测回收量；仅在采用氦检漏时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_materials`
 - 来源：`epd-international-25543`
@@ -324,13 +357,15 @@ sync_with: pcr.en-US.md
 
 仅当工艺用水用于申报路线内的工厂液压测试、清洗或湿式调试时跨越边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：质量 / kg
 - 数量规则：记录进入纳入作业的计量或批次核算水量，扣除单独计量的循环量；不得用于冷却水或排放废水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_materials`
 - 来源：
@@ -339,13 +374,15 @@ sync_with: pcr.en-US.md
 
 仅对出厂充注该混合制冷剂的设备，将 R410A 作为产品投入记录。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：制冷剂R410A `7d38fb13-97b6-4c65-a866-0d89444afbe4`
 - 流属性/单位：质量 / kg
 - 数量规则：记录合格设备内保留的 R410A 质量，并与该制冷剂的工厂质量平衡核对；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -354,13 +391,15 @@ sync_with: pcr.en-US.md
 
 仅对出厂充注该混合制冷剂的设备，将 R404A 作为产品投入记录。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：制冷剂，R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
 - 流属性/单位：质量 / kg
 - 数量规则：记录合格设备内保留的 R404A 质量，并与该制冷剂的工厂质量平衡核对；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -369,13 +408,15 @@ sync_with: pcr.en-US.md
 
 仅对出厂充注该制冷剂的设备，将 R134a 作为产品投入记录。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：制冷剂R134a `1ed335ef-341f-46cc-be90-6bf805244f28`
 - 流属性/单位：质量 / kg
 - 数量规则：记录合格设备内保留的 R134a 质量，并与该制冷剂的工厂质量平衡核对；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -384,13 +425,15 @@ sync_with: pcr.en-US.md
 
 仅对出厂充注 R290 的设备，将制冷剂级丙烷记录为跨边界投入。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：丙烷 `9c0d706a-c414-4afb-ad0c-4777c4072311`
 - 流属性/单位：质量 / kg
 - 数量规则：记录合格设备内保留的制冷剂级 R290 质量和纯度，并与该制冷剂的工厂质量平衡核对；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -399,13 +442,15 @@ sync_with: pcr.en-US.md
 
 仅对出厂充注 R744 的设备，将制冷剂级二氧化碳记录为跨边界投入。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：制冷剂级二氧化碳（R744）
 - 流属性/单位：质量 / kg
 - 数量规则：记录合格设备内保留的 R744 质量、纯度和供应状态，并与该制冷剂的工厂质量平衡核对；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -414,13 +459,15 @@ sync_with: pcr.en-US.md
 
 仅对出厂充注 R717 的设备，将无水制冷剂级氨记录为跨边界投入。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：氨 `9874382d-672c-4601-a3ce-9a4ae21e663b`
 - 流属性/单位：质量 / kg
 - 数量规则：记录合格设备内保留的无水制冷剂级 R717 质量和纯度，并与该制冷剂的工厂质量平衡核对；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`eu-2024-573-fgas`
@@ -441,13 +488,15 @@ sync_with: pcr.en-US.md
 
 只有按制冷剂种类建立的工厂质量平衡证明确有未回收的大气损失时，才将 R410A 记录为基本流输出。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：制冷剂R410A排放至空气
 - 流属性/单位：质量 / kg
 - 数量规则：在扣除充注、回收、退回和期末库存后，根据闭合工厂质量平衡计算非负 R410A 损失；不纳入上游制冷剂生产排放，也不以组分排放替代。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`eu-2024-573-fgas`
@@ -462,13 +511,15 @@ sync_with: pcr.en-US.md
 
 瓦楞纸箱随申报的工厂大门设备交付时，作为出厂包装跨越边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：瓦楞纸箱 `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台放行设备对应的实际包装 BOM 或称量质量；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom`
 - 来源：`epd-international-25543`
@@ -477,13 +528,15 @@ sync_with: pcr.en-US.md
 
 欧标木托盘随设备交付且不是可重复使用的厂内工装时跨越边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：木托盘（欧标） `96b2b9ac-cfb6-46bf-8ad1-c056e338950a`
 - 流属性/单位：质量 / kg
 - 数量规则：以托盘质量除以实际承载的放行设备数；否则标记为不适用，并单独披露循环共用安排。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom`
 - 来源：`epd-international-25543`
@@ -492,13 +545,15 @@ sync_with: pcr.en-US.md
 
 低密度聚乙烯薄膜用于包裹或保护放行设备时跨越边界。
 
+原始记录基准　每台验收合格设备。
+
 - 选定流：低密度聚乙烯薄膜（PE-LD） `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - 流属性/单位：质量 / kg
 - 数量规则：记录每台放行设备对应的包装 BOM、卷材消耗或称量质量；否则标记为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom`
 - 来源：`epd-international-25543`
@@ -515,13 +570,15 @@ sync_with: pcr.en-US.md
 
 完整设备通过所需最终测试并放行后，作为参考产品离开前景制造边界。
 
+产出计量　记录一台合格设备的实测或可审计 BOM 净质量，并与申报件数及包装排除项核对。原始记录基准　一台验收合格设备。
+
 - 选定流：冷藏及冷冻设备及热泵，家用型设备除外 `0c1bef08-e0fc-465a-aff0-c3a43837edbc`
 - 流属性/单位：质量 / kg
-- 数量规则：记录一台合格设备的实测或可审计 BOM 净质量，并与申报件数及包装排除项核对。
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一台验收合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_record`
 - 来源：`un-cpc-3-0-structure-2025`; `epd-international-25543`
@@ -545,13 +602,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `component_preparation_and_assembly` | 结构材料和装入部件 | 型号 BOM、采购规格、收货、领料、下料方案 | 型号、零件号、材料规格、数量、单位质量、领用质量、装入质量、供应商 | 将批准 BOM 与生产订单领料及供应商质量证据核对 | kg | 每次型号修订及生产订单 | 有代表性的生产期，通常至少连续 12 个月或完整较短生产批次 | 报告工厂 | 汇总合格装入量及可归属领用量，按合格设备归一化 | 批准的 BOM 版本、供应商数据表或发票、库存台账、生产订单核对 |
-| `cp_factory_electricity` | `component_preparation_and_assembly` | 制造用电 | 总表/分表读数、区间数据、生产工时 | 电表编号、起止读数、kWh、区域或设备、型号产出、停机 | 优先使用分表；否则核对场址账单并以因果运行因子分配 | 保留 kWh；投影 MJ | 每月或更高频 | 与生产产出相同的代表期 | 报告工厂及纳入的生产区域 | 扣除排除负荷、分配纳入负荷、除以合格设备数并按 3.6 MJ/kWh 换算 | 校准电表记录、供电发票、核对及分配工作表 |
-| `cp_scrap_records` | `component_preparation_and_assembly` | 分类钢、铝、铜废料 | 称重单、料箱日志、回收商收据 | 材料、毛重、皮重、日期、生产区域、去向 | 称量每项分类废料并核对料箱期初/期末库存 | kg | 每次移出，按月汇总 | 与生产产出相同的代表期 | 报告工厂 | 按材料汇总净产生量并按合格设备归一化 | 校准秤或外部地磅单及回收商收据 |
-| `cp_test_materials` | `refrigerant_circuit_charging_and_test` | 氮气、氦气及工艺用水 | 钢瓶/储罐库存、仪表、批次测试日志 | 介质、纯度、期初库存、采购、期末库存、回收量、基准条件、水表 | 闭合介质特定库存平衡并与测试序列号关联 | kg | 每批次、换瓶或仪表周期 | 与测试合格产出相同的代表期 | 充注及测试工位 | 净消耗质量除以合格测试设备数；保留气体换算证据 | 钢瓶证书、校准仪表、回收日志、测试记录 |
-| `cp_refrigerant_balance` | `refrigerant_circuit_charging_and_test` | 按种类的制冷剂充注及厂内损失 | 制冷剂库存、采购、充注机、回收、退回及序列号充注日志 | 种类、混合物名称、纯度、期初库存、采购、期末库存、充注质量、回收质量、退回质量、序列号 | 分别闭合每种制冷剂或混合物的质量平衡 | kg | 每次充注并按月闭合 | 与充注合格产出相同的代表期 | 全部工厂储存及充注点 | 产品充注量取合格序列号充注；损失为扣除回收和退回后的平衡残差，出现负值须调查 | 校准充注设备、采购/退回记录、回收日志、签署的平衡表 |
-| `cp_packaging_bom` | `final_packaging_and_release` | 瓦楞纸箱、欧标托盘及 LDPE 薄膜 | 包装 BOM、领用、称量记录 | 包装类型、材料、单位质量、领用数量、循环状态、每托设备数 | 将包装领用与放行序列号核对并称量代表性包装 | kg | 每次包装设计修订及生产订单 | 与放行产出相同的代表期 | 报告工厂发运边界 | 汇总随一台设备供应的包装；共享托盘按实际设备数分配 | 批准的包装规格、称量记录、领用与发运核对 |
+| `cp_component_bom` | `component_preparation_and_assembly` | 结构材料和装入部件 | 型号 BOM、采购规格、收货、领料、下料方案 | 型号、零件号、材料规格、数量、单位质量、领用质量、装入质量、供应商 | 将批准 BOM 与生产订单领料及供应商质量证据核对。汇总合格装入量及可归属领用量，按合格设备归一化 | kg | 每次型号修订及生产订单 | 有代表性的生产期，通常至少连续 12 个月或完整较短生产批次 | 报告工厂 | 每个参考流 | 批准的 BOM 版本、供应商数据表或发票、库存台账、生产订单核对 |
+| `cp_factory_electricity` | `component_preparation_and_assembly` | 制造用电 | 总表/分表读数、区间数据、生产工时 | 电表编号、起止读数、kWh、区域或设备、型号产出、停机 | 优先使用分表；否则核对场址账单并以因果运行因子分配。扣除排除负荷、分配纳入负荷、除以合格设备数并按 3.6 MJ/kWh 换算 | 保留 kWh；投影 MJ | 每月或更高频 | 与生产产出相同的代表期 | 报告工厂及纳入的生产区域 | 每个参考流 | 校准电表记录、供电发票、核对及分配工作表 |
+| `cp_scrap_records` | `component_preparation_and_assembly` | 分类钢、铝、铜废料 | 称重单、料箱日志、回收商收据 | 材料、毛重、皮重、日期、生产区域、去向 | 称量每项分类废料并核对料箱期初/期末库存。按材料汇总净产生量并按合格设备归一化 | kg | 每次移出，按月汇总 | 与生产产出相同的代表期 | 报告工厂 | 每个参考流 | 校准秤或外部地磅单及回收商收据 |
+| `cp_test_materials` | `refrigerant_circuit_charging_and_test` | 氮气、氦气及工艺用水 | 钢瓶/储罐库存、仪表、批次测试日志 | 介质、纯度、期初库存、采购、期末库存、回收量、基准条件、水表 | 闭合介质特定库存平衡并与测试序列号关联。净消耗质量除以合格测试设备数；保留气体换算证据 | kg | 每批次、换瓶或仪表周期 | 与测试合格产出相同的代表期 | 充注及测试工位 | 每个参考流 | 钢瓶证书、校准仪表、回收日志、测试记录 |
+| `cp_refrigerant_balance` | `refrigerant_circuit_charging_and_test` | 按种类的制冷剂充注及厂内损失 | 制冷剂库存、采购、充注机、回收、退回及序列号充注日志 | 种类、混合物名称、纯度、期初库存、采购、期末库存、充注质量、回收质量、退回质量、序列号 | 分别闭合每种制冷剂或混合物的质量平衡。产品充注量取合格序列号充注；损失为扣除回收和退回后的平衡残差，出现负值须调查 | kg | 每次充注并按月闭合 | 与充注合格产出相同的代表期 | 全部工厂储存及充注点 | 每个参考流 | 校准充注设备、采购/退回记录、回收日志、签署的平衡表 |
+| `cp_packaging_bom` | `final_packaging_and_release` | 瓦楞纸箱、欧标托盘及 LDPE 薄膜 | 包装 BOM、领用、称量记录 | 包装类型、材料、单位质量、领用数量、循环状态、每托设备数 | 将包装领用与放行序列号核对并称量代表性包装。汇总随一台设备供应的包装；共享托盘按实际设备数分配 | kg | 每次包装设计修订及生产订单 | 与放行产出相同的代表期 | 报告工厂发运边界 | 每个参考流 | 批准的包装规格、称量记录、领用与发运核对 |
 | `cp_acceptance_record` | `final_packaging_and_release` | 成品设备参考产品 | 序列号、型号、净质量、性能、电气及放行记录 | 序列号、型号、子类型、能力、测试标准与条件、温度等级、电源、制冷剂、充注量、净质量、验收状态、放行日期 | 将校准的最终测试结果和质量记录关联至每个合格序列号或统计受控型号系列 | 台和 kg | 每台合格设备 | 与全部投入记录相同的代表期 | 最终测试及发运大门 | 统计合格设备并报告每台的实测或 BOM 核对净质量 | 签署的验收记录、校准测试结果、秤或受控 BOM、不合格处置 |
+| `cp_accepted_unit_mass` | `final_packaging_and_release` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或可审计的对应型号物料清单核实验收质量。 |
 
 ### 计算规则
 
@@ -562,6 +620,8 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_charge` | 制冷剂投入行 | 分别汇总每种制冷剂在合格序列号中保留的经核实充注量，再除以该设计的合格充注设备数。 | 序列号充注日志；合格充注设备数 | 每台合格设备的制冷剂充注 kg | `eu-2015-1095-professional-refrigeration`; `eu-2024-573-fgas` |
 | `calc_refrigerant_loss` | `r410a_emission_to_air` | 损失 = 期初库存 + 采购 − 期末库存 − 合格产品充注 − 回收 − 退回；调查负值或无法解释的平衡，仅报告证实的非负大气损失。 | 库存、采购、充注、回收、退回 | 每台合格设备排放至空气的 R410A kg | `eu-2024-573-fgas` |
 | `calc_scrap_by_material` | 金属废物输出 | 按金属分别计算：产生废料 = 外运废料 + 期末场内废料 − 期初场内废料；型号归属后按合格设备归一化。 | 材料特定料箱库存及外运称量 | 每台合格设备分金属废物质量 |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的同一配置的合格数量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 M kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

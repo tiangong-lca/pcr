@@ -40,11 +40,11 @@ sync_with: pcr.en-US.md
 | How much | 完整工厂门口设备干质量 1 kg |
 | How well | 符合所声明设备子型、额定载荷或载客量、运行几何、额定速度、驱动技术、负载或使用类别、出厂验收准则和适用市场规范 |
 | How long or cycle | 一个制造报告期；共同制造参考不含使用寿命，只有加入条件性下游使用阶段模型时才必须声明使用寿命 |
-| reference_flow_link | 1 kg 输出是一套完整验收设备的质量归一化份额；必须保留整机干质量，以便在 PCR 参考流与一套安装或销售设备之间换算 |
+| reference_flow_link | `factory_gate_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 起重机、箕斗提升机、自动扶梯及自动通道 `71c9140f-5a21-4ba8-ac40-c272cdf45654` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | equipment_subtype; passenger_goods_or_material_service; complete_or_subsystem_scope; whole_unit_dry_mass_kg; rated_load_or_capacity; vertical_rise_inclined_length_or_horizontal_length; rated_speed; drive_or_traction_technology; duty_or_usage_category; manufacturing_geography; factory_gate_condition; reporting_period; installation_scope; reference_service_life_if_use_stage_included; operational_energy_method_if_use_stage_included |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　1 kg 输出是一套完整验收设备的质量归一化份额；必须保留整机干质量，以便在 PCR 参考流与一套安装或销售设备之间换算
 
 ## 4. 计量与单位规则
 
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 BOM、采购、仓储或生产记录的产品特定接收和领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接归属于设备的计量用量，或按第 7 节分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_energy`
@@ -155,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据生产记录和零部件质量平衡计算的验收零部件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_materials`
@@ -172,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物、转移联单，或披露不确定性的批次核对差额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_waste_and_emissions`
@@ -189,7 +191,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放，或由采集活动量与已识别方法因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_waste_and_emissions`
@@ -210,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 BOM 和装配记录的产品特定领用与装入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
@@ -225,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接计量、领用记录，或按第 7 节由共享记录分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
@@ -248,7 +250,7 @@ sync_with: pcr.en-US.md
 - 数量规则：BOM 核对的装配后干质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
@@ -265,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物或生产记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
@@ -288,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入的装配后干质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_testing`
@@ -303,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：验收设备的试验计量读数，或领用量减退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_testing`
@@ -326,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：试验与返工核对后的验收干质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_testing`
@@ -343,7 +345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量、计量或领用量减退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_testing`
@@ -360,7 +362,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量，或由采集燃料或流体损失与已识别方法因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_testing`
@@ -381,7 +383,7 @@ sync_with: pcr.en-US.md
 - 数量规则：验收设备干质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -396,7 +398,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装箱单、领用记录或称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -414,12 +416,14 @@ sync_with: pcr.en-US.md
 
 这是定量参考输出，仅表示设备干质量；随附包装应按数据包设计作为独立产品投入或输出报告。
 
+产出计量　由实测或 BOM 核对整机干质量归一化后恰为 1 kg。
+
 - 选定流：起重机、箕斗提升机、自动扶梯及自动通道 `71c9140f-5a21-4ba8-ac40-c272cdf45654`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：由实测或 BOM 核对整机干质量归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -436,7 +440,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物或包装材料核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -459,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：连接到声明安装单元情景的工厂门口设备质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品及声明使用寿命
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_use_scenario_identity`
@@ -474,7 +478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：适用电梯按 ISO 25745-2；适用自动扶梯或自动人行道按 ISO 25745-3；箕斗提升机按计量或有记录工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品及声明使用寿命和负载情景
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_operational_energy`
@@ -489,7 +493,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维护日志、发票、零件领用、服务运输或流体补充记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品及声明使用寿命
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance_records`
@@ -507,13 +511,15 @@ sync_with: pcr.en-US.md
 
 服务输出仅在子型特定下游模型中报告。必须声明服务计量；没有经审查共同功能等效关系时，不得用于比较不同设备子型。
 
+原始记录基准　每个声明安装单元使用情景。
+
 - 选定流：选择或创建适合设备子型并经审查的服务流身份；无类别通用 UUID
 - 流属性/单位：声明服务属性 / passenger-metre、tonne-metre、cycle 或其他经审查单位
 - 数量规则：由声明载荷或乘客基准、行程、完成循环、可用率和服务期间计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个声明安装单元使用情景
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_operational_energy`
 - 来源：`iso-25745-2-2015`; `iso-25745-3-2015`
@@ -529,7 +535,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维护日志与废物转移联单
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品及声明使用寿命
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maintenance_records`
@@ -546,7 +552,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初库存 + 补加量 − 期末库存 − 回收复用量 − 送处理量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 完整工厂门口参考产品及声明使用寿命
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance_records`
@@ -568,15 +574,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_manufacturing_and_preparation` | 材料投入与已准备零部件输出 | BOM、采购、仓储、批次和生产记录 | item_id; description; material_or_component_type; supplier; received_mass; issued_mass; accepted_output_mass; lot; unit; date | 将产品特定 BOM 与收货、领用、验收输出和库存变化核对 | kg 和原始单位 | 每批次或生产订单 | 完整报告期 | 所有纳入零部件作业 | 按项目和生产订单求和，扣除有记录库存变化，再按验收工厂门口干质量归一化 | 批准 BOM 版本、秤校准、采购或仓储记录及核对日志 |
-| `cp_component_energy` | `component_manufacturing_and_preparation` | 零部件过程能耗与公用工程 | 电表、燃料、公用工程和机器工时记录 | carrier; meter_id; opening; closing; unit; machine_time; production_order; allocation_driver; geography; voltage_or_grade | 可用时直接分表计量，否则按第 7 节分配已核对共享表 | kWh、MJ、m3、kg 或原始单位 | 连续、每班、每批或每月 | 完整报告期 | 所有纳入零部件作业 | 直接用量或共享总量乘有记录因果分配因子，再按验收干质量归一化 | 电表身份与校准、发票核对和分配工作表 |
-| `cp_component_waste_and_emissions` | `component_manufacturing_and_preparation` | 零部件废物与直接排放 | 秤、废物联单、许可监测、实验室和因子计算记录 | material_or_substance; flow_type; compartment_or_treatment; amount; unit; date; method; factor_source | 废物采用测量；排放采用测量或由采集活动量和已识别方法因子计算 | kg 和原始单位 | 每批、每次转移、每个监测期或许可频次 | 完整报告期 | 所有纳入零部件作业 | 按流身份和去向或环境介质汇总，再按验收干质量归一化 | 秤记录、联单、实验室结果、许可报告或计算表 |
-| `cp_assembly_records` | `final_assembly_and_integration` | BOM 投入、装配公用工程、输出与废物 | BOM、领用、电表、工单和废物记录 | equipment_id; item_id; issued_amount; incorporated_amount; utility_amount; output_mass; waste_amount; unit; date; driver | 将所有记录链接到设备或生产订单，并核对材料和共享资源使用 | kg 和原始单位 | 每台设备或生产订单 | 完整报告期 | 总装线及其支持作业 | 汇总直接记录；共享记录按第 7 节分配；按验收干质量归一化 | BOM 版本、工单、电表或领用记录、秤记录和废物记录 |
-| `cp_factory_testing` | `factory_testing_and_acceptance` | 试验投入、验收输出、返工、废物和直接排放 | 试验计划、电表、领退、验收、返工和废物记录 | equipment_id; test_id; test_type; start; end; energy; test_media_issued; test_media_returned; accepted_mass; rework; waste; direct_release; unit | 将每次试验和返工事件链接至设备，并区分可复用试验资产与消耗介质 | kg、kWh、MJ 或原始单位 | 每个试验事件 | 报告期放行设备的全部试验 | 全部出厂试验台 | 汇总验收设备消耗投入、返工、废物和排放，再按验收干质量归一化 | 批准试验计划、电表记录、领退记录、验收证书和返工处置 |
-| `cp_packaging_release` | `packaging_and_factory_gate_release` | 包装投入、参考输出与作业废物 | 装箱单、材料领用、秤、放行和废物记录 | equipment_id; dry_mass; packaging_item; packaging_mass; waste_mass; release_date; unit | 核对验收干质量、包装和放行记录，包装保持独立 | kg | 每台放行设备 | 报告期全部放行设备 | 工厂包装与放行边界 | 参考输出设为验收干质量，包装和废物分别汇总，再归一化到 1 kg 输出 | 校准秤或 BOM 质量核对、签署装箱单和放行记录 |
-| `cp_use_scenario_identity` | `operation_and_maintenance` | 安装单元身份与使用情景 | 安装、调试和情景记录 | equipment_id; subtype; location; installed_mass; rise_or_length; speed; capacity; drive; duty_category; service_life; scenario_start; scenario_end | 将工厂门口产品绑定至一个声明安装单元情景 | kg、m、m/s、years 和声明容量单位 | 每个情景及变更事件 | 声明使用寿命或研究期 | 声明安装点 | 每个建模单元一份情景记录；记录每项影响功能或能耗的变更 | 调试记录、技术规格、情景批准和使用寿命依据 |
-| `cp_operational_energy` | `operation_and_maintenance` | 设备相关运行能耗与服务 | 电表、控制器日志、模拟或工程计算 | equipment_id; subtype; method; meter_boundary; active_energy; standby_energy; cycles; payload_or_passenger_basis; travel; operating_time; ancillary_loads; period; unit | 适用电梯采用 ISO 25745-2，适用自动扶梯或自动人行道采用 ISO 25745-3，箕斗提升机采用前景测量或计算 | kWh 和声明服务单位 | 连续或代表性测量、年度计算及情景变更时 | 声明研究期 | 单台安装设备 | 将接受的测量或计算年化，分开辅助负载，并按声明使用寿命和参考质量缩放 | 电表校准、控制器导出、模型输入、方法版本、计算表和边界图 |
-| `cp_maintenance_records` | `operation_and_maintenance` | 维护投入、废物、服务运输与释放 | 维护日志、发票、零件领用、流体库存、运输和废物记录 | date; equipment_id; part_or_fluid; input_amount; removed_amount; treatment; travel_distance; mode; opening_inventory; closing_inventory; unit | 采集每次维护事件并核对流体和拆下零件 | kg、L、km、tkm 和原始单位 | 每次维护事件 | 声明研究期 | 声明安装单元和服务网络 | 按流和路线汇总研究期记录，需要时按库存平衡计算释放并归一化 | 签署维护记录、发票或领用记录、流体库存、运输日志和联单 |
+| `cp_component_materials` | `component_manufacturing_and_preparation` | 材料投入与已准备零部件输出 | BOM、采购、仓储、批次和生产记录 | item_id; description; material_or_component_type; supplier; received_mass; issued_mass; accepted_output_mass; lot; unit; date | 将产品特定 BOM 与收货、领用、验收输出和库存变化核对。按项目和生产订单求和，扣除有记录库存变化，再按验收工厂门口干质量归一化 | kg 和原始单位 | 每批次或生产订单 | 完整报告期 | 所有纳入零部件作业 | 每 1 kg 参考流 | 批准 BOM 版本、秤校准、采购或仓储记录及核对日志 |
+| `cp_component_energy` | `component_manufacturing_and_preparation` | 零部件过程能耗与公用工程 | 电表、燃料、公用工程和机器工时记录 | carrier; meter_id; opening; closing; unit; machine_time; production_order; allocation_driver; geography; voltage_or_grade | 可用时直接分表计量，否则按第 7 节分配已核对共享表。直接用量或共享总量乘有记录因果分配因子，再按验收干质量归一化 | kWh、MJ、m3、kg 或原始单位 | 连续、每班、每批或每月 | 完整报告期 | 所有纳入零部件作业 | 每 1 kg 参考流 | 电表身份与校准、发票核对和分配工作表 |
+| `cp_component_waste_and_emissions` | `component_manufacturing_and_preparation` | 零部件废物与直接排放 | 秤、废物联单、许可监测、实验室和因子计算记录 | material_or_substance; flow_type; compartment_or_treatment; amount; unit; date; method; factor_source | 废物采用测量；排放采用测量或由采集活动量和已识别方法因子计算。按流身份和去向或环境介质汇总，再按验收干质量归一化 | kg 和原始单位 | 每批、每次转移、每个监测期或许可频次 | 完整报告期 | 所有纳入零部件作业 | 每 1 kg 参考流 | 秤记录、联单、实验室结果、许可报告或计算表 |
+| `cp_assembly_records` | `final_assembly_and_integration` | BOM 投入、装配公用工程、输出与废物 | BOM、领用、电表、工单和废物记录 | equipment_id; item_id; issued_amount; incorporated_amount; utility_amount; output_mass; waste_amount; unit; date; driver | 将所有记录链接到设备或生产订单，并核对材料和共享资源使用。汇总直接记录；共享记录按第 7 节分配；按验收干质量归一化 | kg 和原始单位 | 每台设备或生产订单 | 完整报告期 | 总装线及其支持作业 | 每 1 kg 参考流 | BOM 版本、工单、电表或领用记录、秤记录和废物记录 |
+| `cp_factory_testing` | `factory_testing_and_acceptance` | 试验投入、验收输出、返工、废物和直接排放 | 试验计划、电表、领退、验收、返工和废物记录 | equipment_id; test_id; test_type; start; end; energy; test_media_issued; test_media_returned; accepted_mass; rework; waste; direct_release; unit | 将每次试验和返工事件链接至设备，并区分可复用试验资产与消耗介质。汇总验收设备消耗投入、返工、废物和排放，再按验收干质量归一化 | kg、kWh、MJ 或原始单位 | 每个试验事件 | 报告期放行设备的全部试验 | 全部出厂试验台 | 每 1 kg 参考流 | 批准试验计划、电表记录、领退记录、验收证书和返工处置 |
+| `cp_packaging_release` | `packaging_and_factory_gate_release` | 包装投入、参考输出与作业废物 | 装箱单、材料领用、秤、放行和废物记录 | equipment_id; dry_mass; packaging_item; packaging_mass; waste_mass; release_date; unit | 核对验收干质量、包装和放行记录，包装保持独立。参考输出设为验收干质量，包装和废物分别汇总，再归一化到 1 kg 输出 | kg | 每台放行设备 | 报告期全部放行设备 | 工厂包装与放行边界 | 每 1 kg 参考流 | 校准秤或 BOM 质量核对、签署装箱单和放行记录 |
+| `cp_use_scenario_identity` | `operation_and_maintenance` | 安装单元身份与使用情景 | 安装、调试和情景记录 | equipment_id; subtype; location; installed_mass; rise_or_length; speed; capacity; drive; duty_category; service_life; scenario_start; scenario_end | 将工厂门口产品绑定至一个声明安装单元情景。每个建模单元一份情景记录；记录每项影响功能或能耗的变更 | kg、m、m/s、years 和声明容量单位 | 每个情景及变更事件 | 声明使用寿命或研究期 | 声明安装点 | 每 1 kg 参考流 | 调试记录、技术规格、情景批准和使用寿命依据 |
+| `cp_operational_energy` | `operation_and_maintenance` | 设备相关运行能耗与服务 | 电表、控制器日志、模拟或工程计算 | equipment_id; subtype; method; meter_boundary; active_energy; standby_energy; cycles; payload_or_passenger_basis; travel; operating_time; ancillary_loads; period; unit | 适用电梯采用 ISO 25745-2，适用自动扶梯或自动人行道采用 ISO 25745-3，箕斗提升机采用前景测量或计算。将接受的测量或计算年化，分开辅助负载，并按声明使用寿命和参考质量缩放 | kWh 和声明服务单位 | 连续或代表性测量、年度计算及情景变更时 | 声明研究期 | 单台安装设备 | 每 1 kg 参考流 | 电表校准、控制器导出、模型输入、方法版本、计算表和边界图 |
+| `cp_maintenance_records` | `operation_and_maintenance` | 维护投入、废物、服务运输与释放 | 维护日志、发票、零件领用、流体库存、运输和废物记录 | date; equipment_id; part_or_fluid; input_amount; removed_amount; treatment; travel_distance; mode; opening_inventory; closing_inventory; unit | 采集每次维护事件并核对流体和拆下零件。按流和路线汇总研究期记录，需要时按库存平衡计算释放并归一化 | kg、L、km、tkm 和原始单位 | 每次维护事件 | 声明研究期 | 声明安装单元和服务网络 | 每 1 kg 参考流 | 签署维护记录、发票或领用记录、流体库存、运输日志和联单 |
 
 ### 计算规则
 
@@ -589,6 +595,7 @@ sync_with: pcr.en-US.md
 | `calc_escalator_walk_annual_energy` | 适用自动扶梯或自动人行道情景 | 按 ISO 25745-3 计算和分类年度设备能耗，保留运行模式、运行时间、几何和排除辅助负载 | measured_or_calculated_power; operating_time; operating_mode; rise_or_length; ancillary_loads | 每台安装自动扶梯或自动人行道 kWh/year | `iso-25745-1-2023`; `iso-25745-3-2015` |
 | `calc_skip_hoist_energy` | 箕斗提升机使用情景 | annual_or_period_energy = 实测电表差，或由功率、待机、辅助设备、载荷、行程和循环记录求和；不得自动导入电梯或自动扶梯默认值 | meter_readings_or_power; operating_time; cycles; payload; travel; standby; auxiliaries | 每个声明负载期间的 kWh 或 MJ |  |
 | `calc_fluid_release_balance` | 运行或液压流体释放 | environmental_release = opening_inventory + additions − closing_inventory − recovered_for_reuse − treatment_bound_removal；负值无效 | opening_inventory; additions; closing_inventory; recovered_amount; treatment_bound_amount | 释放到声明环境介质的质量 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

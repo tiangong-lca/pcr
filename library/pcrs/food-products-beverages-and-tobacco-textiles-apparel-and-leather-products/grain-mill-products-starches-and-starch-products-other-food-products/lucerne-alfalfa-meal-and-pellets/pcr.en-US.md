@@ -39,11 +39,11 @@ The category identity is fixed by the exact CPC 23320 title and by the verified 
 | How much | 1 kg net conforming product as released at the producing facility gate |
 | How well | Meets the declared final-form, moisture, particle-size or pellet-dimension, feed-grade, and quality-release specification |
 | How long or cycle | One production lot or a declared representative production period with route-specific records |
-| reference_flow_link | All foreground exchanges are normalized to the net mass of the declared meal or pellet product released from the same route and period |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product; packaging mass excluded |
+| Reference amount | 1 |
 | Reference product flow | Lucerne (alfalfa) meal and pellets `f984b084-e66e-4d11-8365-354ae0ad5a74` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ The category identity is fixed by the exact CPC 23320 title and by the verified 
 | Required qualifiers | final_product_form; raw_alfalfa_state_at_receipt; drying_technology_or_none; dryer_heat_source_or_none; grinding_and_screen_specification; pelleting_route_or_none; conditioning_medium_or_none; binder_substance_and_mass_or_none; moisture_content_at_release; declared_feed_grade; bulk_or_packaged; packaging_configuration_or_none; production_site; production_period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. If a binder, cleaning chemical, water-treatment reagent, fuel, packaging component, waste, or emission not listed in this PCR is actually used or released, the producer shall add one new card naming that single exact substance or physical flow before the package can conform; a generic selector is not acceptable.
+
+Product and gate — All foreground exchanges are normalized to the net mass of the declared meal or pellet product released from the same route and period
+
+Quantity basis — 1 kg net product; packaging mass excluded
 
 ## 4. Measurement and Unit Rules
 
@@ -114,13 +118,15 @@ No source example value in this PCR is a default amount, allowed interval, or su
 
 Record electricity used by the dryer feed system, drum or alternative dryer drives, fans, cyclones, controls, and product transfer assigned to the declared drying technology.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Drying-stage submeter record or documented equipment-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `fefac-pefcr-feed-data-2021`
@@ -129,13 +135,15 @@ Record electricity used by the dryer feed system, drum or alternative dryer driv
 
 Record purchased steam only when it supplies heat to the declared indirect or hybrid drying technology; keep it separate from steam used in pellet conditioning.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered steam energy using recorded mass, pressure, enthalpy, and condensate return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279`
@@ -144,13 +152,15 @@ Record purchased steam only when it supplies heat to the declared indirect or hy
 
 Record purchased hot water as its own heat carrier only when it crosses the drying-process boundary.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered hot-water mass flow multiplied by the documented inlet-to-return enthalpy difference
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279`
@@ -159,13 +169,15 @@ Record purchased hot water as its own heat carrier only when it crosses the dryi
 
 Record natural gas consumed by the declared dryer burner without combining it with any other fuel.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Metered gas volume converted with the supplier composition, pressure, temperature, and declared net-calorific-value convention
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -174,13 +186,15 @@ Record natural gas consumed by the declared dryer burner without combining it wi
 
 Record diesel delivered to the dryer heat system only when this exact fuel is used; do not merge it with receiving-stage diesel.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Burner fuel meter, calibrated tank balance, or purchase-and-stock record assigned to the drying period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-pef-2021-2279`
@@ -189,13 +203,15 @@ Record diesel delivered to the dryer heat system only when this exact fuel is us
 
 Record liquefied petroleum gas only for a dryer burner using this fuel and retain its supplier composition.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Calibrated delivery or tank-mass record assigned to the declared dryer and period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-pef-2021-2279`
@@ -204,13 +220,15 @@ Record liquefied petroleum gas only for a dryer burner using this fuel and retai
 
 Record hard coal only when the declared dryer is coal-fired; retain grade, moisture, ash, sulfur, and calorific-value records.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Hard coal
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed coal delivered from the dryer fuel store, corrected only with documented stock changes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -219,13 +237,15 @@ Record hard coal only when the declared dryer is coal-fired; retain grade, moist
 
 Record wood chips only when this exact biomass fuel supplies the dryer; retain species or source class, moisture, ash, and calorific-value records.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Wood chips
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed wood-chip consumption from delivery and stock records for the dryer period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -234,13 +254,15 @@ Record wood chips only when this exact biomass fuel supplies the dryer; retain s
 
 Record heat recovered from the alfalfa dryer exhaust and returned for predrying only when measured across the recovery boundary; do not treat avoided purchased heat as a negative input.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Recovered alfalfa-dryer exhaust heat
 - Flow property / unit: Energy / MJ
 - Amount rule: Calculated recovered heat from measured gas or secondary-fluid flow, inlet and outlet state, and documented heat capacity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-fdm-bat-2019`
@@ -261,13 +283,15 @@ No elementary input is prescribed for this process.
 
 Record fossil carbon dioxide released by the dryer burner from natural gas, diesel, LPG, or hard coal separately from biogenic carbon dioxide.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from measured fossil-fuel consumption, supplier carbon content or a documented applicable factor, and oxidation evidence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-pef-2021-2279`
@@ -276,13 +300,15 @@ Record fossil carbon dioxide released by the dryer burner from natural gas, dies
 
 Record carbon dioxide from wood-chip combustion separately and do not include fossil carbon from auxiliary fuels in this card.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from measured wood-chip consumption, documented dry-matter carbon content, and oxidation evidence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-pef-2021-2279`
@@ -291,13 +317,15 @@ Record carbon dioxide from wood-chip combustion separately and do not include fo
 
 Record unburned fossil methane only for fossil-fuel dryer combustion and keep any biogenic wastewater methane in its own card.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Methane, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or calculation from fuel-specific site activity and a documented applicable emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-pef-2021-2279`
@@ -306,13 +334,15 @@ Record unburned fossil methane only for fossil-fuel dryer combustion and keep an
 
 Record nitrous oxide from dryer fuel combustion as one chemical emission distinct from nitric oxide and nitrogen dioxide.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Dinitrogen monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or calculation from measured fuel consumption and a documented fuel- and technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-pef-2021-2279`
@@ -321,13 +351,15 @@ Record nitrous oxide from dryer fuel combustion as one chemical emission distinc
 
 Record carbon monoxide released by the declared dryer burner from measured stack data or a documented fuel-specific calculation.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or calculation from measured fuel consumption and a documented applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -336,13 +368,15 @@ Record carbon monoxide released by the declared dryer burner from measured stack
 
 Record nitric oxide as its own measured or calculated chemical emission; do not use a combined nitrogen-oxides selector.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Nitric oxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured species-resolved stack load or calculation from measured fuel use and a documented species-resolved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -351,13 +385,15 @@ Record nitric oxide as its own measured or calculated chemical emission; do not 
 
 Record nitrogen dioxide as its own measured or calculated chemical emission, separate from nitric oxide.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Nitrogen dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured species-resolved stack load or calculation from measured fuel use and a documented species-resolved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -366,13 +402,15 @@ Record nitrogen dioxide as its own measured or calculated chemical emission, sep
 
 Record sulfur dioxide from sulfur-bearing dryer fuel using the measured fuel sulfur balance or stack measurement; do not use a combined sulfur-oxides selector.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or calculation from measured fuel mass, sulfur content, retention, and documented oxidation convention
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -381,13 +419,15 @@ Record sulfur dioxide from sulfur-bearing dryer fuel using the measured fuel sul
 
 Record the post-control dryer particulate fraction below 2.5 µm from the declared dryer and dust-control configuration.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Particulate matter, diameter below 2.5 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or size-resolved calculation from documented dryer tests and actual operating data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -396,13 +436,15 @@ Record the post-control dryer particulate fraction below 2.5 µm from the declar
 
 Record the non-overlapping post-control dryer particulate fraction from 2.5 µm through 10 µm and do not duplicate the fine fraction.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Particulate matter, diameter 2.5–10 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or size-resolved calculation from documented dryer tests and actual operating data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -415,13 +457,15 @@ Record the non-overlapping post-control dryer particulate fraction from 2.5 µm 
 
 Record the dried chopped lucerne leaving the dryer and primary product-recovery system before grinding, with moisture measured for the same production lot.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Dried lucerne (alfalfa) chops
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discharge mass reconciled with inlet mass, moisture removed, recovered dust, wastes, and releases
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`
@@ -430,13 +474,15 @@ Record the dried chopped lucerne leaving the dryer and primary product-recovery 
 
 Record lucerne solids recovered by the primary cyclone or equivalent device when they are returned to production or transferred as a separately tracked material.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Recovered lucerne (alfalfa) dryer dust
 - Flow property / unit: Mass / kg
 - Amount rule: Measured recovered dry mass by collection device and destination before any internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -447,13 +493,15 @@ Record lucerne solids recovered by the primary cyclone or equivalent device when
 
 Record recovered alfalfa dryer dust sent to waste management rather than returned as product material.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Discarded lucerne (alfalfa) dryer dust
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dry mass removed from the dust-control system, with destination and moisture recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -462,13 +510,15 @@ Record recovered alfalfa dryer dust sent to waste management rather than returne
 
 Record ash generated only by hard-coal combustion in the dryer and keep it separate from biomass ash.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Coal combustion ash
 - Flow property / unit: Mass / kg
 - Amount rule: Measured ash removed from the coal-fired dryer furnace and air-pollution-control system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -477,13 +527,15 @@ Record ash generated only by hard-coal combustion in the dryer and keep it separ
 
 Record ash generated only by wood-chip combustion in the dryer and keep it separate from coal ash and product dust.
 
+Source basis — Per 1 kg dried lucerne chops from the declared dryer.
+
 - Selected flow: Wood combustion ash
 - Flow property / unit: Mass / kg
 - Amount rule: Measured ash removed from the wood-fired dryer furnace and air-pollution-control system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried lucerne chops from the declared dryer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -502,13 +554,15 @@ The dryer combustion and particulate releases are listed above under this output
 
 Record electricity used by the hammermill or declared mill, pneumatic transfer, meal cyclone, bag filter, and sieving equipment.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Grinding-stage submeter record or documented equipment-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `fefac-pefcr-feed-data-2021`
@@ -517,13 +571,15 @@ Record electricity used by the hammermill or declared mill, pneumatic transfer, 
 
 Record purchased or centrally generated compressed air only when its quantity is metered or calculated for pneumatic meal transfer or filter cleaning.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Compressed air
 - Flow property / unit: Volume / Nm3
 - Amount rule: Metered standard volume or calculated volume from logged compressor output and grinding-stage demand
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279`
@@ -544,13 +600,15 @@ No elementary input is prescribed for this process.
 
 Record meal after the declared grinding and sieving configuration before final meal release or pellet conditioning.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Lucerne (alfalfa) meal
 - Flow property / unit: Mass / kg
 - Amount rule: Measured meal mass reconciled with dried lucerne input, coarse screenings, recovered dust, discarded dust, and moisture change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `us-epa-ap42-alfalfa-1996`
@@ -559,13 +617,15 @@ Record meal after the declared grinding and sieving configuration before final m
 
 Record the coarse lucerne fraction separated by the declared screen before any return to the mill or external transfer.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Coarse lucerne (alfalfa) screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass collected from the coarse screen outlet by destination and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -574,13 +634,15 @@ Record the coarse lucerne fraction separated by the declared screen before any r
 
 Record dust collected by the meal cyclone or bag filter when it is returned to the meal or pelleting route.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Recovered lucerne (alfalfa) grinding dust
 - Flow property / unit: Mass / kg
 - Amount rule: Measured recovered dry mass by collection device before internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -591,13 +653,15 @@ Record dust collected by the meal cyclone or bag filter when it is returned to t
 
 Record collected grinding dust removed from production for waste management, separately from dust returned as product material.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Discarded lucerne (alfalfa) grinding dust
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dry mass removed from each dust collector with destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -608,13 +672,15 @@ Record collected grinding dust removed from production for waste management, sep
 
 Record the post-control grinding and meal-transfer particulate fraction below 2.5 µm.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Particulate matter, diameter below 2.5 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for grinding and sieving
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -623,13 +689,15 @@ Record the post-control grinding and meal-transfer particulate fraction below 2.
 
 Record the non-overlapping post-control grinding and meal-transfer particulate fraction from 2.5 µm through 10 µm.
 
+Source basis — Per 1 kg lucerne meal leaving grinding and sieving.
+
 - Selected flow: Particulate matter, diameter 2.5–10 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for grinding and sieving
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg lucerne meal leaving grinding and sieving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -649,7 +717,7 @@ Use this card only for fresh or field-wilted lucerne delivered as wet chops; rec
 - Amount rule: Net accepted mass from calibrated receiving scales, separately by lot and moisture test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product from the same raw-state route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -664,7 +732,7 @@ Use this card only for lucerne dried primarily in the field before facility rece
 - Amount rule: Net accepted mass from calibrated receiving scales, separately by lot, field-drying declaration, and moisture test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product from the same raw-state route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -679,7 +747,7 @@ Use this card for purchased artificially dehydrated lucerne that enters the fore
 - Amount rule: Net accepted mass from calibrated receiving scales, separately by supplier lot, upstream drying declaration, and moisture test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product from the same purchased-dehydrated route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -694,7 +762,7 @@ Record only electricity used by unloading, conveying, inspection, sampling, and 
 - Amount rule: Submetered receiving-stage consumption or calculated allocation from a documented equipment-time meter record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the same route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -709,7 +777,7 @@ Record diesel crossing the foreground boundary for receiving-stage mobile equipm
 - Amount rule: Fuel issue, tank balance, or equipment fuel-meter record attributable to receiving operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the same route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -740,7 +808,7 @@ Record fresh or wilted lucerne rejected at receiving because it does not meet th
 - Amount rule: Measured rejected wet mass by lot, reason, destination, and moisture content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product from the same raw-state route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -755,7 +823,7 @@ Record field-dried or purchased dehydrated lucerne rejected at receiving, keepin
 - Amount rule: Measured rejected dry-material mass by lot, reason, destination, and moisture content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product from the same raw-state route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -770,7 +838,7 @@ Record soil separated from the received lucerne before drying or grinding; do no
 - Amount rule: Measured mass of separated soil by collection container and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the same route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -785,7 +853,7 @@ Record stones separated from received lucerne as one physical waste flow distinc
 - Amount rule: Measured mass of separated stones by collection container and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the same route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -802,7 +870,7 @@ Record the measured or calculated fine particulate release from unloading and co
 - Amount rule: Pollutant mass from measured exhaust or fugitive-dust data for the receiving stage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the same route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -817,7 +885,7 @@ Record the non-overlapping 2.5–10 µm particulate release from unloading and c
 - Amount rule: Pollutant mass from measured exhaust or fugitive-dust data for the receiving stage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the same route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -833,13 +901,15 @@ Record the non-overlapping 2.5–10 µm particulate release from unloading and c
 
 Record only lucerne meal entering the declared pellet route and reconcile it to the grinding output and any stored meal inventory change.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Lucerne (alfalfa) meal
 - Flow property / unit: Mass / kg
 - Amount rule: Measured pellet-mill feed mass by production lot and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -848,13 +918,15 @@ Record only lucerne meal entering the declared pellet route and reconcile it to 
 
 Record liquid water deliberately added in the pellet-conditioning chamber separately from steam condensate and cleaning water.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Conditioning water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered liquid-water mass added to the declared pellet lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `fao-feed-milling`; `eu-pef-2021-2279`
@@ -863,13 +935,15 @@ Record liquid water deliberately added in the pellet-conditioning chamber separa
 
 Record steam introduced to the pellet conditioner separately from drying steam and liquid conditioning water.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Calculated delivered steam energy from measured steam mass, pressure, temperature, and condensate condition
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -878,13 +952,15 @@ Record steam introduced to the pellet conditioner separately from drying steam a
 
 Record electricity used by the conditioner, feeders, pellet mill, cutting equipment, and local extraction assigned to the pellet-forming stage.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Pelleting-stage submeter record or documented equipment-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `fao-feed-milling`; `fefac-pefcr-feed-data-2021`
@@ -907,13 +983,15 @@ No elementary input is prescribed for this process.
 
 Record pellets at pellet-mill discharge before cooling and final screening.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Hot lucerne (alfalfa) pellets
 - Flow property / unit: Mass / kg
 - Amount rule: Measured pellet-mill discharge mass reconciled with meal, water, steam condensate, start-up reject, dust, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -924,13 +1002,15 @@ Record pellets at pellet-mill discharge before cooling and final screening.
 
 Record lucerne material discharged during pellet-mill start-up or upset that is not returned to production.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Lucerne (alfalfa) pellet-mill start-up reject
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by event, cause, moisture, and waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `eu-pef-2021-2279`
@@ -941,13 +1021,15 @@ Record lucerne material discharged during pellet-mill start-up or upset that is 
 
 Record the post-control particulate fraction below 2.5 µm from pellet-mill feeding, extrusion, cutting, and transfer.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Particulate matter, diameter below 2.5 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for pelleting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -956,13 +1038,15 @@ Record the post-control particulate fraction below 2.5 µm from pellet-mill feed
 
 Record the non-overlapping post-control particulate fraction from 2.5 µm through 10 µm from pelleting operations.
 
+Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill.
+
 - Selected flow: Particulate matter, diameter 2.5–10 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for pelleting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg hot lucerne pellets leaving the pellet mill
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pelleting_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -977,13 +1061,15 @@ Record the non-overlapping post-control particulate fraction from 2.5 µm throug
 
 Record hot lucerne pellets entering the cooler and screen, reconciled to the pellet-mill discharge.
 
+Source basis — Per 1 kg cooled screened lucerne pellets.
+
 - Selected flow: Hot lucerne (alfalfa) pellets
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass or reconciled pellet-mill output for the same lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cooled screened lucerne pellets
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -992,13 +1078,15 @@ Record hot lucerne pellets entering the cooler and screen, reconciled to the pel
 
 Record electricity used by cooler fans, conveyors, screens, cyclones, and local dust controls.
 
+Source basis — Per 1 kg cooled screened lucerne pellets.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Cooling-stage submeter record or documented equipment-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg cooled screened lucerne pellets
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `fefac-pefcr-feed-data-2021`
@@ -1019,13 +1107,15 @@ No elementary input is prescribed for this process.
 
 Record pellets after the declared cooling and screen specification and before packaging or bulk storage.
 
+Source basis — Per 1 kg cooled screened lucerne pellets.
+
 - Selected flow: Cooled screened lucerne (alfalfa) pellets
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted pellet mass reconciled with hot pellets, recovered fines, discarded fines, dust, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cooled screened lucerne pellets
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -1034,13 +1124,15 @@ Record pellets after the declared cooling and screen specification and before pa
 
 Record fines separated by the pellet screen before they are returned to the meal bin or pellet mill.
 
+Source basis — Per 1 kg cooled screened lucerne pellets.
+
 - Selected flow: Recovered lucerne (alfalfa) pellet fines
 - Flow property / unit: Mass / kg
 - Amount rule: Measured fines mass by screen outlet and documented internal-return destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg cooled screened lucerne pellets
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -1051,13 +1143,15 @@ Record fines separated by the pellet screen before they are returned to the meal
 
 Record pellet fines sent to waste management instead of being returned to production or sold as feed material.
 
+Source basis — Per 1 kg cooled screened lucerne pellets.
+
 - Selected flow: Discarded lucerne (alfalfa) pellet fines
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded fines mass with destination and moisture recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg cooled screened lucerne pellets
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -1068,13 +1162,15 @@ Record pellet fines sent to waste management instead of being returned to produc
 
 Record the post-control particulate fraction below 2.5 µm from pellet cooling, screening, and transfer.
 
+Source basis — Per 1 kg cooled screened lucerne pellets.
+
 - Selected flow: Particulate matter, diameter below 2.5 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for cooling and screening
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg cooled screened lucerne pellets
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -1083,13 +1179,15 @@ Record the post-control particulate fraction below 2.5 µm from pellet cooling, 
 
 Record the non-overlapping post-control particulate fraction from 2.5 µm through 10 µm from cooling and screening.
 
+Source basis — Per 1 kg cooled screened lucerne pellets.
+
 - Selected flow: Particulate matter, diameter 2.5–10 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for cooling and screening
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg cooled screened lucerne pellets
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -1109,7 +1207,7 @@ Use this card only for a meal-form route and reconcile it to accepted meal from 
 - Amount rule: Measured meal mass entering bulk load-out or packaging by lot and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1124,7 +1222,7 @@ Use this card only for a pellet-form route and reconcile it to accepted cooled s
 - Amount rule: Measured pellet mass entering bulk load-out or packaging by lot and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1139,7 +1237,7 @@ Record electricity for bagging or bulk load-out, conveyors, warehouse ventilatio
 - Amount rule: Submeter record or documented equipment-time and storage allocation for the declared product form
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1154,7 +1252,7 @@ Record the mass of polypropylene woven sacks incorporated in the declared sales 
 - Amount rule: Count of used sacks multiplied by verified empty-sack mass, reconciled with packaging inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1169,7 +1267,7 @@ Record kraft paper sacks as a separate packaging component only when they are us
 - Amount rule: Count of used sacks multiplied by verified empty-sack mass, reconciled with packaging inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1184,7 +1282,7 @@ Record an LDPE liner separately from the outer sack and stretch film when this e
 - Amount rule: Count of used liners multiplied by verified liner mass, reconciled with packaging inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1199,7 +1297,7 @@ Record stretch film used to secure released pallet loads, separately from sack l
 - Amount rule: Measured film roll consumption corrected for opening and closing stock for the declared product loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1214,7 +1312,7 @@ Record wood pallet mass allocated to the declared released product, with reuse c
 - Amount rule: Pallet count multiplied by verified pallet mass and divided only by documented foreground reuse cycles assigned to released loads
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net palletized reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1238,12 +1336,14 @@ No elementary input is prescribed for this process.
 
 This is the sole UUID-bearing reference exchange and represents the declared meal or pellet form after conformity release.
 
+Output measurement — Exactly 1 kg net conforming released product; packaging mass excluded.
+
 - Selected flow: Lucerne (alfalfa) meal and pellets `f984b084-e66e-4d11-8365-354ae0ad5a74`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net conforming released product; packaging mass excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference product at the producing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1260,7 +1360,7 @@ Record meal rejected during storage, load-out, or release and not returned to pr
 - Amount rule: Measured rejected meal mass by lot, reason, moisture, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1275,7 +1375,7 @@ Record pellets rejected during storage, load-out, or release and not returned to
 - Amount rule: Measured rejected pellet mass by lot, reason, moisture, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1290,7 +1390,7 @@ Record damaged or unused polypropylene woven sacks discarded on site, separate f
 - Amount rule: Measured discarded polypropylene sack mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1305,7 +1405,7 @@ Record damaged or unused kraft paper sacks discarded on site as their own waste 
 - Amount rule: Measured discarded kraft paper sack mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1320,7 +1420,7 @@ Record discarded low-density polyethylene liners separately from other plastic p
 - Amount rule: Measured discarded LDPE liner mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1335,7 +1435,7 @@ Record discarded polyethylene stretch film separately from sacks and liners.
 - Amount rule: Measured discarded stretch-film mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1350,7 +1450,7 @@ Record wood pallets discarded within the foreground ownership boundary after doc
 - Amount rule: Measured discarded pallet mass assigned to the declared route using documented pallet tracking
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1367,7 +1467,7 @@ Record the post-control particulate fraction below 2.5 µm from bagging, bulk lo
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for packaging and load-out
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1382,7 +1482,7 @@ Record the non-overlapping post-control particulate fraction from 2.5 µm throug
 - Amount rule: Pollutant mass from measured channelled and documented fugitive releases for packaging and load-out
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1403,7 +1503,7 @@ Record electricity used by vacuum cleaning, local extraction, filter maintenance
 - Amount rule: Cleaning-stage submeter record or documented equipment-time allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the cleaned route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1418,7 +1518,7 @@ Record compressed air used for dry cleaning only when its use is permitted and q
 - Amount rule: Metered standard volume or calculated volume from logged compressor output and cleaning demand
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the cleaned route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1433,7 +1533,7 @@ Record liquid water used to wash alfalfa-contact equipment only when wet cleanin
 - Amount rule: Metered wet-cleaning water mass by cleaning event and equipment train
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the cleaned route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1466,7 +1566,7 @@ Record dry lucerne material removed from floors and equipment by sweeping or vac
 - Amount rule: Measured dry mass by cleaning event and waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the cleaned route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1481,7 +1581,7 @@ Record wastewater generated by washing alfalfa-contact equipment before any on-s
 - Amount rule: Metered or tank-calibrated wastewater volume by cleaning event, with destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product from the cleaned route and period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1496,7 +1596,7 @@ Record spent filter fabric removed from alfalfa dust-control equipment as one ma
 - Amount rule: Measured removed fabric mass assigned to the route by documented service period and dust-control equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product over the filter service period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1516,13 +1616,15 @@ No elementary output is prescribed beyond separately measured dust releases alre
 
 Record electricity used by screening, pumping, aeration, mixing, settling, filtration, or sludge handling for alfalfa-process wastewater.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Treatment-system submeter record or documented equipment-time allocation to alfalfa-process wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1535,13 +1637,15 @@ Every coagulant, neutralizing agent, nutrient, antifoam, or other treatment chem
 
 Record only the alfalfa equipment-wash wastewater entering the on-site treatment train and reconcile it to the cleaning-process output and buffer-storage change.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Lucerne (alfalfa) equipment-wash wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Influent flow-meter or calibrated-tank volume for the declared treatment period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `eu-fdm-bat-2019`
@@ -1562,13 +1666,15 @@ No saleable product is prescribed for this treatment process.
 
 Record the treated wastewater volume leaving the on-site treatment boundary before direct discharge, sewer transfer, or another declared destination.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Treated lucerne (alfalfa) process effluent
 - Flow property / unit: Volume / m3
 - Amount rule: Effluent flow-meter volume reconciled with influent, recycled water, evaporation, sludge water, and storage change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `eu-fdm-bat-2019`
@@ -1577,13 +1683,15 @@ Record the treated wastewater volume leaving the on-site treatment boundary befo
 
 Record gross alfalfa solids removed by screens or sieves before biological or physicochemical treatment.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Lucerne (alfalfa) wastewater-treatment screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet mass with moisture or dry-solids test and destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1592,13 +1700,15 @@ Record gross alfalfa solids removed by screens or sieves before biological or ph
 
 Record sludge removed from the treatment process with wet mass, dry solids, treatment route, and destination.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Lucerne (alfalfa) wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet sludge mass multiplied by measured dry-solids fraction when a dry-mass result is required
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1609,13 +1719,15 @@ Record sludge removed from the treatment process with wet mass, dry solids, trea
 
 Record the chemical oxygen demand load in the treated effluent as the official aggregate water-quality parameter, without combining it with BOD5 or suspended solids.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent volume multiplied by paired flow-weighted COD concentration for the same discharge period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1624,13 +1736,15 @@ Record the chemical oxygen demand load in the treated effluent as the official a
 
 Record five-day biochemical oxygen demand as a separate effluent parameter with the test duration retained.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Biochemical oxygen demand, 5 days, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent volume multiplied by paired flow-weighted BOD5 concentration for the same discharge period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1639,13 +1753,15 @@ Record five-day biochemical oxygen demand as a separate effluent parameter with 
 
 Record total suspended solids in the treated effluent separately from COD, BOD5, nitrogen, and phosphorus.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Total suspended solids, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent volume multiplied by paired flow-weighted TSS concentration for the same discharge period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1654,13 +1770,15 @@ Record total suspended solids in the treated effluent separately from COD, BOD5,
 
 Record total nitrogen in treated effluent as the official water-quality parameter and retain the analytical method; do not merge it with total phosphorus.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Total nitrogen, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent volume multiplied by paired flow-weighted total-nitrogen concentration for the same discharge period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1669,13 +1787,15 @@ Record total nitrogen in treated effluent as the official water-quality paramete
 
 Record total phosphorus in treated effluent as its own official water-quality parameter.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Total phosphorus, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent volume multiplied by paired flow-weighted total-phosphorus concentration for the same discharge period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1684,13 +1804,15 @@ Record total phosphorus in treated effluent as its own official water-quality pa
 
 Record biogenic methane released by an anaerobic or mixed treatment stage, excluding captured methane transferred as biogas.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Methane, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured uncaptured methane load or calculation from measured degradable load, treatment performance, capture, and oxidation records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1699,13 +1821,15 @@ Record biogenic methane released by an anaerobic or mixed treatment stage, exclu
 
 Record nitrous oxide released by a nitrogen-removal treatment stage as one chemical emission when that stage operates.
 
+Source basis — Per 1 m3 alfalfa-process wastewater treated.
+
 - Selected flow: Dinitrogen monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emission load or calculation from measured nitrogen throughput and a documented treatment-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 m3 alfalfa-process wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1727,14 +1851,14 @@ Record nitrous oxide released by a nitrogen-removal treatment stage as one chemi
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `raw_material_receiving` | Received lucerne by state; receiving utilities; rejects; removed soil and stones; receiving dust | Scale, meter, inspection, moisture, waste, and emission records | lot_id; received_state; supplier; origin; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture; electricity; diesel; separated_soil; separated_stones; dust_measurement | Calibrated weighbridge or hopper scale, moisture method, utility records, waste-container weights, and stage emission measurement or calculation | kg; % moisture; kWh; kg fuel; kg emission | Each lot and each receiving operating shift | Representative contiguous production period, normally at least 12 months or all campaigns if seasonal | One identified production site | Sum state-specific accepted and rejected masses and utilities; normalize only to output from the linked route | Scale and meter calibration; lot tickets; moisture reports; fuel records; waste manifests; emission method and calculation workbook |
-| `cp_drying_records` | `thermal_drying` | Dryer utilities, fuels, recovered heat, dried chops, recovered dust, ash, and individual air emissions | Stage meters, fuel stocks, mass and moisture balance, control-device records, and stack measurements | dryer_id; dryer_type; fuel_identity; fuel_quantity; fuel_quality; electricity; steam_state; hot_water_state; recovered_heat_states; inlet_mass_and_moisture; outlet_mass_and_moisture; dust_mass; ash_mass; stack_flow; pollutant_concentrations; operating_hours | Read calibrated meters and scales; retain fuel analyses and emission-test data; calculate heat and species-resolved loads using declared equations | kWh; MJ; kg; % moisture; Nm3; kg pollutant | Per batch or shift for activity data and at the legally or technically applicable emission-monitoring frequency | Complete declared drying campaign or representative annual period | One identified dryer system at one site | Aggregate only one dryer technology and fuel configuration; calculate mass, heat, and pollutant totals before normalization | Meter and scale calibration; supplier certificates; moisture tests; stack-test reports; control-device logs; calculation workbook |
-| `cp_grinding_records` | `grinding_and_sieving` | Grinding utilities, meal, screenings, recovered and discarded dust, and individual particulate fractions | Stage meters, scales, screen records, dust-collector records, and emission measurements | mill_id; screen_specification; feed_mass; feed_moisture; electricity; compressed_air; meal_mass; screenings_mass; recovered_dust_mass; discarded_dust_mass; stack_flow; pm25; pm_coarse | Submeter and calibrated mass records linked to mill and screen settings; size-resolved emission measurement or documented calculation | kWh; Nm3; kg; % moisture; kg pollutant | Each production lot or shift | Complete declared route period | One identified grinding and sieving train | Reconcile inputs, internal returns, meal, screenings, discarded dust, and releases before normalization | Meter and scale calibration; screen specification; filter and cyclone logs; emission reports; mass-balance workbook |
-| `cp_pelleting_records` | `steam_conditioning_and_pelleting` | Meal, exact binder cards if any, conditioning water, steam, electricity, hot pellets, reject, and particulate | Batch formulation, meters, scales, pellet-mill operating and emission records | lot_id; meal_mass_and_moisture; binder_substance_and_mass_or_none; water_mass; steam_mass_pressure_temperature; electricity; hot_pellet_mass_and_moisture; reject_mass; stack_flow; pm25; pm_coarse | Link product-specific formulation and mill settings to calibrated feed, water, steam, power, output, reject, and emission records | kg; % moisture; MJ; kWh; kg pollutant | Each pellet lot or shift | Complete declared pellet route period | One identified conditioner and pellet mill | Keep every exact binder separate; reconcile meal, added water, steam condensate, product, reject, dust, and inventory change | Formulation and legal identity; meter and scale calibration; pellet-mill logs; release tests; emission reports |
-| `cp_cooling_records` | `pellet_cooling_and_screening` | Hot pellets, cooling electricity, accepted pellets, recovered and discarded fines, and particulate | Stage meters, scales, screen and cooler records, and emission measurements | lot_id; cooler_id; screen_specification; hot_pellet_mass; electricity; accepted_pellet_mass; recovered_fines_mass; discarded_fines_mass; inlet_and_outlet_temperature; moisture; stack_flow; pm25; pm_coarse | Calibrated mass and power measurements linked to cooler and screen settings, with size-resolved release measurement or calculation | kg; kWh; °C; % moisture; kg pollutant | Each pellet lot or shift | Complete declared pellet route period | One identified cooler and screen train | Reconcile hot pellets, accepted pellets, internal fines, discarded fines, dust, and inventory change before normalization | Meter and scale calibration; screen specification; cooler logs; moisture tests; emission reports |
-| `cp_packaging_release_records` | `packaging_storage_and_release` | Meal or pellets, electricity, each packaging component, net reference output, off-spec product, packaging waste, and load-out dust | Packaging issue, scale, warehouse, release, waste, and emission records | final_form; lot_id; product_input_mass; moisture; grade; packaging_component_identity_and_mass; pallet_tracking; electricity; net_released_mass; offspec_mass; each_packaging_waste_mass; stack_flow; pm25; pm_coarse | Calibrated product scales, packaging stock reconciliation, pallet records, quality release, warehouse meters, waste weights, and emission measurement or calculation | kg; kWh; % moisture; kg pollutant | Each released lot and monthly inventory reconciliation | Complete declared release period | One identified site and packaging or bulk line | Keep meal and pellet routes and each packaging material separate; use net released mass as denominator | Scale and meter calibration; packaging specifications and invoices; stock records; quality certificates; waste manifests; emission reports |
-| `cp_cleaning_records` | `cleaning_and_maintenance` | Electricity, compressed air, wet-cleaning water, exact chemicals if any, sweepings, wash wastewater, and filter fabric | Cleaning event, utility, chemical issue, waste, wastewater, and maintenance records | event_id; equipment_train; dry_or_wet_method; electricity; compressed_air; water_mass; exact_chemical_identity_and_mass; sweepings_mass; wastewater_volume; used_filter_mass; destination | Event-level log linked to calibrated utility meters, material issues, waste weights, wastewater meters or tanks, and maintenance work orders | kWh; Nm3; kg; m3 | Each cleaning or maintenance event | Same period as linked production routes | One identified site and equipment train | Assign each event to the cleaned route by equipment time or processed mass and keep each chemical and waste separate | Cleaning logs; meter calibration; safety and product specifications; chemical issue records; waste manifests; maintenance orders |
-| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | Wastewater, electricity, exact reagents if any, effluent, screenings, sludge, five water parameters, methane, and nitrous oxide | Flow, laboratory, treatment-operation, chemical, waste, and gas records | influent_volume; effluent_volume; recycle_and_storage; electricity; exact_reagent_identity_and_mass; screenings_mass_and_solids; sludge_mass_and_solids; cod; bod5; tss; total_nitrogen; total_phosphorus; methane; nitrous_oxide; sampling_times | Calibrated flow and power meters, representative paired samples, accredited or documented analytical methods, waste weights, and gas measurement or calculation | m3; kWh; kg; mg/L; kg pollutant | Continuous or daily flow totals; sampling at applicable permit or BAT frequency | Complete declared treatment and discharge period | One identified on-site treatment train | Use flow-weighted pollutant loads; reconcile water balance and assign shared treatment by actual influent volume and pollutant load | Meter calibration; chain of custody; laboratory reports; treatment logs; reagent records; waste manifests; emissions calculation workbook |
+| `cp_receiving_records` | `raw_material_receiving` | Received lucerne by state; receiving utilities; rejects; removed soil and stones; receiving dust | Scale, meter, inspection, moisture, waste, and emission records | lot_id; received_state; supplier; origin; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture; electricity; diesel; separated_soil; separated_stones; dust_measurement | Calibrated weighbridge or hopper scale, moisture method, utility records, waste-container weights, and stage emission measurement or calculation. Sum state-specific accepted and rejected masses and utilities; normalize only to output from the linked route | kg; % moisture; kWh; kg fuel; kg emission | Each lot and each receiving operating shift | Representative contiguous production period, normally at least 12 months or all campaigns if seasonal | One identified production site | per 1 kg reference flow | Scale and meter calibration; lot tickets; moisture reports; fuel records; waste manifests; emission method and calculation workbook |
+| `cp_drying_records` | `thermal_drying` | Dryer utilities, fuels, recovered heat, dried chops, recovered dust, ash, and individual air emissions | Stage meters, fuel stocks, mass and moisture balance, control-device records, and stack measurements | dryer_id; dryer_type; fuel_identity; fuel_quantity; fuel_quality; electricity; steam_state; hot_water_state; recovered_heat_states; inlet_mass_and_moisture; outlet_mass_and_moisture; dust_mass; ash_mass; stack_flow; pollutant_concentrations; operating_hours | Read calibrated meters and scales; retain fuel analyses and emission-test data; calculate heat and species-resolved loads using declared equations. Aggregate only one dryer technology and fuel configuration; calculate mass, heat, and pollutant totals before normalization | kWh; MJ; kg; % moisture; Nm3; kg pollutant | Per batch or shift for activity data and at the legally or technically applicable emission-monitoring frequency | Complete declared drying campaign or representative annual period | One identified dryer system at one site | per 1 kg reference flow | Meter and scale calibration; supplier certificates; moisture tests; stack-test reports; control-device logs; calculation workbook |
+| `cp_grinding_records` | `grinding_and_sieving` | Grinding utilities, meal, screenings, recovered and discarded dust, and individual particulate fractions | Stage meters, scales, screen records, dust-collector records, and emission measurements | mill_id; screen_specification; feed_mass; feed_moisture; electricity; compressed_air; meal_mass; screenings_mass; recovered_dust_mass; discarded_dust_mass; stack_flow; pm25; pm_coarse | Submeter and calibrated mass records linked to mill and screen settings; size-resolved emission measurement or documented calculation. Reconcile inputs, internal returns, meal, screenings, discarded dust, and releases before normalization | kWh; Nm3; kg; % moisture; kg pollutant | Each production lot or shift | Complete declared route period | One identified grinding and sieving train | per 1 kg reference flow | Meter and scale calibration; screen specification; filter and cyclone logs; emission reports; mass-balance workbook |
+| `cp_pelleting_records` | `steam_conditioning_and_pelleting` | Meal, exact binder cards if any, conditioning water, steam, electricity, hot pellets, reject, and particulate | Batch formulation, meters, scales, pellet-mill operating and emission records | lot_id; meal_mass_and_moisture; binder_substance_and_mass_or_none; water_mass; steam_mass_pressure_temperature; electricity; hot_pellet_mass_and_moisture; reject_mass; stack_flow; pm25; pm_coarse | Link product-specific formulation and mill settings to calibrated feed, water, steam, power, output, reject, and emission records. Keep every exact binder separate; reconcile meal, added water, steam condensate, product, reject, dust, and inventory change | kg; % moisture; MJ; kWh; kg pollutant | Each pellet lot or shift | Complete declared pellet route period | One identified conditioner and pellet mill | per 1 kg reference flow | Formulation and legal identity; meter and scale calibration; pellet-mill logs; release tests; emission reports |
+| `cp_cooling_records` | `pellet_cooling_and_screening` | Hot pellets, cooling electricity, accepted pellets, recovered and discarded fines, and particulate | Stage meters, scales, screen and cooler records, and emission measurements | lot_id; cooler_id; screen_specification; hot_pellet_mass; electricity; accepted_pellet_mass; recovered_fines_mass; discarded_fines_mass; inlet_and_outlet_temperature; moisture; stack_flow; pm25; pm_coarse | Calibrated mass and power measurements linked to cooler and screen settings, with size-resolved release measurement or calculation. Reconcile hot pellets, accepted pellets, internal fines, discarded fines, dust, and inventory change before normalization | kg; kWh; °C; % moisture; kg pollutant | Each pellet lot or shift | Complete declared pellet route period | One identified cooler and screen train | per 1 kg reference flow | Meter and scale calibration; screen specification; cooler logs; moisture tests; emission reports |
+| `cp_packaging_release_records` | `packaging_storage_and_release` | Meal or pellets, electricity, each packaging component, net reference output, off-spec product, packaging waste, and load-out dust | Packaging issue, scale, warehouse, release, waste, and emission records | final_form; lot_id; product_input_mass; moisture; grade; packaging_component_identity_and_mass; pallet_tracking; electricity; net_released_mass; offspec_mass; each_packaging_waste_mass; stack_flow; pm25; pm_coarse | Calibrated product scales, packaging stock reconciliation, pallet records, quality release, warehouse meters, waste weights, and emission measurement or calculation. Keep meal and pellet routes and each packaging material separate; use net released mass as denominator | kg; kWh; % moisture; kg pollutant | Each released lot and monthly inventory reconciliation | Complete declared release period | One identified site and packaging or bulk line | per 1 kg reference flow | Scale and meter calibration; packaging specifications and invoices; stock records; quality certificates; waste manifests; emission reports |
+| `cp_cleaning_records` | `cleaning_and_maintenance` | Electricity, compressed air, wet-cleaning water, exact chemicals if any, sweepings, wash wastewater, and filter fabric | Cleaning event, utility, chemical issue, waste, wastewater, and maintenance records | event_id; equipment_train; dry_or_wet_method; electricity; compressed_air; water_mass; exact_chemical_identity_and_mass; sweepings_mass; wastewater_volume; used_filter_mass; destination | Event-level log linked to calibrated utility meters, material issues, waste weights, wastewater meters or tanks, and maintenance work orders. Assign each event to the cleaned route by equipment time or processed mass and keep each chemical and waste separate | kWh; Nm3; kg; m3 | Each cleaning or maintenance event | Same period as linked production routes | One identified site and equipment train | per 1 kg reference flow | Cleaning logs; meter calibration; safety and product specifications; chemical issue records; waste manifests; maintenance orders |
+| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | Wastewater, electricity, exact reagents if any, effluent, screenings, sludge, five water parameters, methane, and nitrous oxide | Flow, laboratory, treatment-operation, chemical, waste, and gas records | influent_volume; effluent_volume; recycle_and_storage; electricity; exact_reagent_identity_and_mass; screenings_mass_and_solids; sludge_mass_and_solids; cod; bod5; tss; total_nitrogen; total_phosphorus; methane; nitrous_oxide; sampling_times | Calibrated flow and power meters, representative paired samples, accredited or documented analytical methods, waste weights, and gas measurement or calculation. Use flow-weighted pollutant loads; reconcile water balance and assign shared treatment by actual influent volume and pollutant load | m3; kWh; kg; mg/L; kg pollutant | Continuous or daily flow totals; sampling at applicable permit or BAT frequency | Complete declared treatment and discharge period | One identified on-site treatment train | per 1 kg reference flow | Meter calibration; chain of custody; laboratory reports; treatment logs; reagent records; waste manifests; emissions calculation workbook |
 
 ### Calculation Rules
 
@@ -1750,6 +1874,7 @@ Record nitrous oxide released by a nitrogen-removal treatment stage as one chemi
 | `calc_packaging_mass` | Each packaging component | Component mass = verified unit mass multiplied by units consumed, corrected with opening and closing stock and documented pallet reuse where applicable. | unit mass; count; opening stock; receipts; closing stock; reuse cycles | kg of one named packaging material | `fefac-pefcr-feed-data-2021`; `eu-pef-2021-2279` |
 | `calc_effluent_pollutant_load` | COD, BOD5, TSS, total nitrogen, or total phosphorus | Pollutant load = paired flow-weighted effluent concentration multiplied by discharged effluent volume with unit conversion documented. | effluent volume; one pollutant concentration; sample coverage | kg of one named water parameter to water | `eu-fdm-bat-2019`; `eu-pef-2021-2279` |
 | `calc_route_mass_balance` | Each process and complete route | Residual = measured inputs minus measured products, internal transfers, wastes, releases, measured inventory change, and documented moisture change; investigate rather than force-close material residuals. | all measured mass terms; moisture; inventory change | Disclosed mass-balance residual and reconciliation result | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

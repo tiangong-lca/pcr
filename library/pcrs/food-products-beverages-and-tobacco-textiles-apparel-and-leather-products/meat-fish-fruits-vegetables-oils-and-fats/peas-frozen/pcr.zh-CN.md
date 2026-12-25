@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净冷冻豌豆 |
+| 参考数量 | 1 |
 | 参考产品流 | 冷冻豌豆 `7ee41d34-76b1-42c5-8f39-c3cdae327118` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 豌豆物种及声明的品种或类型；分级与否及声明粒径等级；IQF 或块冻呈现；配料与添加剂说明；适用等级或质量规范；散装或包装形式；净质量基准；鲜豌豆接收状态；生产地域与期间；冻结技术；产品放行温度；场内冷冻储存时长；前景分配方法；冷链边界 |
 
 构建前景数据包时，`必需限定信息` 中每项信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中明确声明。缺失限定信息即视为参考流不完整。
+
+计量口径　1 kg 净冷冻豌豆
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的已接收及剔除质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_quality`
@@ -120,13 +122,15 @@ sync_with: pcr.en-US.md
 
 记录清洗、输送和预处理的净外购水；循环水单独计量且不重复作为外购输入。
 
+原始记录基准　每 1,000 kg 加工原料豌豆。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：预处理工段计量或与发票核对的净供水量，以过程表计或有记录工程计算分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 加工原料豌豆
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_metering`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -144,13 +148,15 @@ sync_with: pcr.en-US.md
 
 记录输送机、脱荚机、分选机、清洗机及预处理设备的电力。
 
+原始记录基准　每 1,000 kg 冷冻豌豆成品。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表电量，或运行小时乘以实测设备功率
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 冷冻豌豆成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -181,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，或鲜豌豆输入减实测预处理剔除物
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lot_mass_quality`
@@ -198,7 +204,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测剔除质量；未应用分配规则不得扣除可销售材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_wastewater`
@@ -229,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录转移损失后等于 `prepared_peas_output`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lot_mass_quality`
@@ -239,13 +245,15 @@ sync_with: pcr.en-US.md
 
 记录达到经验证漂烫计划所用的外购蒸汽、燃料或热，各载体分开保留。
 
+原始记录基准　每 1 kg 冷却漂烫豌豆。
+
 - 选定流：Purchased steam, fuel or heat
 - 流属性/单位：Energy or Mass / MJ、kWh 或 kg
 - 数量规则：计量的载体用量，或由锅炉燃料和有记录效率计算的用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷却漂烫豌豆
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
 - 来源：`codex-cxc-8-1976`; `eu-jrc-fdm-bref-2019`
@@ -262,13 +270,15 @@ sync_with: pcr.en-US.md
 
 记录分配给该阶段的漂烫机驱动、泵、风机和过程冷却电力。
 
+原始记录基准　每 1,000 kg 冷冻豌豆成品。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表用电，或运行小时乘实测设备功率
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 冷冻豌豆成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -299,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量；与预处理豌豆质量、去除固体及废水所带产品损失核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_quality`
@@ -311,13 +321,15 @@ sync_with: pcr.en-US.md
 
 记录内部回用后的漂烫和冷却排水，并记录处理去向及可获得的污染负荷指标。
 
+原始记录基准　每 1,000 kg 冷冻豌豆成品。
+
 - 选定流：Food-processing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：分配至批次的实测排水量；可获得时保留 BOD、COD、悬浮物、氮和磷分析
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 冷冻豌豆成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_wastewater`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -347,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录转移损失后等于 `cooled_blanched_peas`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lot_mass_quality`
@@ -357,13 +369,15 @@ sync_with: pcr.en-US.md
 
 记录冻结系统、风机、输送机、泵及所分配除霜作业电力，不含另行记录的冷库电力。
 
+原始记录基准　每 1,000 kg 冻结出口冷冻豌豆。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表电力，或以有记录运行数据分配的压缩机系统电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 冻结出口冷冻豌豆
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -386,7 +400,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初库存加购入减期末库存和有记录回收量，并在冻结和储存间分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -417,7 +431,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转往检验包装的冷冻豌豆净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_quality`
@@ -436,7 +450,7 @@ sync_with: pcr.en-US.md
 - 数量规则：制冷剂质量平衡减有记录回收量与留存库存，分配至生产期间
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -465,7 +479,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录转移损失后等于 `frozen_peas_bulk`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lot_mass_quality`
@@ -480,7 +494,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购或物料清单质量经库存变化调整，分配至包装净产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -498,12 +512,14 @@ sync_with: pcr.en-US.md
 
 采用容积、托盘空间、质量-时间或直接分表计量冻结出口至工厂放行间的场内储存电力。
 
+原始记录基准　每 m3 占用冷库容积每年。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表用电，或按冷库电量、占用体积和储存时长进行有记录分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 占用冷库容积每年
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_temperature_storage`
@@ -530,12 +546,14 @@ sync_with: pcr.en-US.md
 
 该包装或声明散装冷冻豌豆输出在工厂冷库放行时实现功能单位。
 
+产出计量　归一化后恰好 1 kg 净产品；不含包装。
+
 - 选定流：冷冻豌豆 `7ee41d34-76b1-42c5-8f39-c3cdae327118`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰好 1 kg 净产品；不含包装
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`codex-cxs-320-2015`; `eu-pef-2021-2279`
@@ -551,7 +569,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测剔除质量减有记录内部返工质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净冷冻豌豆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_wastewater`
@@ -582,13 +600,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_quality` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | 豌豆输入、中间物、成品输出及产品质量 | 秤单、批记录及实验室或质量控制记录 | lot_id; timestamp; gross_mass; tare_mass; net_mass; process_point; supplier; pea_type; size_grade; reject_reason; blanch_schedule; freezer_exit_temperature; final_grade | 经校准秤具和以批次关联的书面抽样/放行检测 | kg; °C; min | 每批及每次材料转移 | 完整申报生产季；汇总至少覆盖一个完整代表性生产季 | 数据集所代表的全部前景生产线与储存位置 | 汇总可比净质量；保留批次追踪；计算每 kg 放行产品的质量加权值 | 校准记录、去皮检查、抽样计划、放行批准、异常值日志 |
-| `cp_water_metering` | `pea_receipt_preparation`; `blanching_cooling` | 外购水、回用水及排水 | 表计日志、发票及回用回路记录 | meter_id; opening_reading; closing_reading; timestamp; process_area; reuse_volume; downtime; production_mass | 校准表计与发票核对；缺少表计时仅使用有记录工程计算 | m3 | 每日或每批，按月核对 | 与生产数据相同期间 | 覆盖清洗、漂烫、冷却和清洁的场址及工段表计 | 净外购水为总供水减有记录非生产用途；内部回用单列 | 表计校准、发票核对、缺失数据日志 |
-| `cp_energy_metering` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | 电力与热能载体 | 分表、燃料发票、锅炉及设备日志 | carrier; meter_id; opening_reading; closing_reading; fuel_mass_or_volume; steam_mass; operating_hours; equipment_power; production_mass | 载体特定表计或发票核对；仅在无分表时工程计算 | kWh; MJ; kg; m3 | 连续或每日，按月核对 | 与生产数据及季节性生产季相同期间 | 全部加工、制冷、储存和所分配共用公用工程 | 保留载体；扣除有记录非生产用途；按因果驱动分配共用负荷 | 表计校准、发票核对、设备运行日志、换算因子来源 |
-| `cp_waste_wastewater` | `pea_receipt_preparation`; `blanching_cooling`; `packing_cold_storage` | 固体残余、剔除物、包装废物及废水 | 地磅单、废物联单、排水表计及实验室结果 | waste_type; mass; volume; destination; regulatory_status; rework_mass; BOD; COD; TSS; nitrogen; phosphorus; sampling_time | 按流称量与计量；依场址适用方法做实验室分析 | kg; m3; mg/L | 每次外运或连续排放并代表性采样 | 与生产数据相同期间 | 全部场内废物和废水出口 | 按流及去向汇总；出厂废物中扣除有记录内部返工 | 秤具与表计检查、联单、实验室报告、样品监管链 |
-| `cp_refrigerant_inventory` | `quick_freezing`; `packing_cold_storage` | 制冷剂补充、回收及排放 | 制冷剂库存、采购、维护和回收记录 | refrigerant_species; opening_inventory; purchases; additions; recovered_mass; closing_inventory; equipment_id; service_date | 按制冷剂种类和设备系统做年度或生产季质量平衡 | kg | 每次维护；每年或完整生产季核对 | 与生产数据相同期间，含停机维护 | 服务冻结和场内冷库的全部制冷设备 | 排放为期初加采购减期末库存及有记录回收量，披露未解释差额 | 合格维修记录、钢瓶称重、库存核对 |
-| `cp_packaging_records` | `packing_cold_storage` | 包装材料输入 | 物料清单、采购及库存记录 | packaging_format; material; unit_mass; units_used; opening_stock; purchases; closing_stock; packed_product_mass | 经核实物料清单与库存变化核对 | kg | 每种包装形式；按月核对 | 与生产数据相同期间 | 全部初级、次级及可归属三级包装 | 每 kg 净包装产品的材料质量；有证据的无包装散装产品报零 | 供应商规范、抽样称重、库存核对 |
-| `cp_temperature_storage` | `quick_freezing`; `packing_cold_storage` | 冻结完成、冷库温度及储存电力分配 | 产品探针读数、连续记录器和仓储记录 | lot_id; probe_id; location; timestamp; product_temperature; store_temperature; pallet_days; occupied_volume; electricity; alarms; corrective_action | 经验证温度探针及与库存移动关联的连续冷库监测 | °C; day; m3; kWh | 每批冻结出口；储存连续监测 | 所纳入批次的完整场内储存期 | 全部冻结出口及数据集所用冷库 | 计算质量或容积-时间加权储存需求；温度偏离单列 | 探针校准、记录完整性、报警与纠正措施记录 |
+| `cp_lot_mass_quality` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | 豌豆输入、中间物、成品输出及产品质量 | 秤单、批记录及实验室或质量控制记录 | lot_id; timestamp; gross_mass; tare_mass; net_mass; process_point; supplier; pea_type; size_grade; reject_reason; blanch_schedule; freezer_exit_temperature; final_grade | 经校准秤具和以批次关联的书面抽样/放行检测。汇总可比净质量；保留批次追踪；计算每 kg 放行产品的质量加权值 | kg; °C; min | 每批及每次材料转移 | 完整申报生产季；汇总至少覆盖一个完整代表性生产季 | 数据集所代表的全部前景生产线与储存位置 | 每 1 kg 参考流 | 校准记录、去皮检查、抽样计划、放行批准、异常值日志 |
+| `cp_water_metering` | `pea_receipt_preparation`; `blanching_cooling` | 外购水、回用水及排水 | 表计日志、发票及回用回路记录 | meter_id; opening_reading; closing_reading; timestamp; process_area; reuse_volume; downtime; production_mass | 校准表计与发票核对；缺少表计时仅使用有记录工程计算。净外购水为总供水减有记录非生产用途；内部回用单列 | m3 | 每日或每批，按月核对 | 与生产数据相同期间 | 覆盖清洗、漂烫、冷却和清洁的场址及工段表计 | 每 1 kg 参考流 | 表计校准、发票核对、缺失数据日志 |
+| `cp_energy_metering` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | 电力与热能载体 | 分表、燃料发票、锅炉及设备日志 | carrier; meter_id; opening_reading; closing_reading; fuel_mass_or_volume; steam_mass; operating_hours; equipment_power; production_mass | 载体特定表计或发票核对；仅在无分表时工程计算。保留载体；扣除有记录非生产用途；按因果驱动分配共用负荷 | kWh; MJ; kg; m3 | 连续或每日，按月核对 | 与生产数据及季节性生产季相同期间 | 全部加工、制冷、储存和所分配共用公用工程 | 每 1 kg 参考流 | 表计校准、发票核对、设备运行日志、换算因子来源 |
+| `cp_waste_wastewater` | `pea_receipt_preparation`; `blanching_cooling`; `packing_cold_storage` | 固体残余、剔除物、包装废物及废水 | 地磅单、废物联单、排水表计及实验室结果 | waste_type; mass; volume; destination; regulatory_status; rework_mass; BOD; COD; TSS; nitrogen; phosphorus; sampling_time | 按流称量与计量；依场址适用方法做实验室分析。按流及去向汇总；出厂废物中扣除有记录内部返工 | kg; m3; mg/L | 每次外运或连续排放并代表性采样 | 与生产数据相同期间 | 全部场内废物和废水出口 | 每 1 kg 参考流 | 秤具与表计检查、联单、实验室报告、样品监管链 |
+| `cp_refrigerant_inventory` | `quick_freezing`; `packing_cold_storage` | 制冷剂补充、回收及排放 | 制冷剂库存、采购、维护和回收记录 | refrigerant_species; opening_inventory; purchases; additions; recovered_mass; closing_inventory; equipment_id; service_date | 按制冷剂种类和设备系统做年度或生产季质量平衡。排放为期初加采购减期末库存及有记录回收量，披露未解释差额 | kg | 每次维护；每年或完整生产季核对 | 与生产数据相同期间，含停机维护 | 服务冻结和场内冷库的全部制冷设备 | 每 1 kg 参考流 | 合格维修记录、钢瓶称重、库存核对 |
+| `cp_packaging_records` | `packing_cold_storage` | 包装材料输入 | 物料清单、采购及库存记录 | packaging_format; material; unit_mass; units_used; opening_stock; purchases; closing_stock; packed_product_mass | 经核实物料清单与库存变化核对。每 kg 净包装产品的材料质量；有证据的无包装散装产品报零 | kg | 每种包装形式；按月核对 | 与生产数据相同期间 | 全部初级、次级及可归属三级包装 | 每 1 kg 参考流 | 供应商规范、抽样称重、库存核对 |
+| `cp_temperature_storage` | `quick_freezing`; `packing_cold_storage` | 冻结完成、冷库温度及储存电力分配 | 产品探针读数、连续记录器和仓储记录 | lot_id; probe_id; location; timestamp; product_temperature; store_temperature; pallet_days; occupied_volume; electricity; alarms; corrective_action | 经验证温度探针及与库存移动关联的连续冷库监测。计算质量或容积-时间加权储存需求；温度偏离单列 | °C; day; m3; kWh | 每批冻结出口；储存连续监测 | 所纳入批次的完整场内储存期 | 全部冻结出口及数据集所用冷库 | 每 1 kg 参考流 | 探针校准、记录完整性、报警与纠正措施记录 |
 
 ### 计算规则
 
@@ -599,6 +617,8 @@ sync_with: pcr.en-US.md
 | `calc_net_water` | 外购水及回用水 | 净技术系统水输入 = 场址总供水 - 有记录非生产用途；内部回用报告但不重复相加 | `cp_water_metering` 表计与发票字段 | 净外购水及回用指标 | `eu-jrc-fdm-bref-2019` |
 | `calc_refrigerant_release` | 制冷系统 | 排放 = 期初库存 + 采购 - 期末库存 - 有记录回收量；负值或未解释值须调查 | `cp_refrigerant_inventory` 制冷剂字段 | 分种类直接空气排放 | `codex-cxc-8-1976` |
 | `calc_storage_energy` | 场内冷库 | 分配储存电力 = 冷库电力 × 批次占用容积-时间 / 总占用容积-时间；有直接分表时优先分表 | `cp_temperature_storage` 的 kWh、占用 m3 及时长 | 每 kg 参考流 kWh | `eu-jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net whole milk powder"
   how_well: "Conforms to the declared market specification and, at minimum for Codex identity, contains at least 26% and less than 42% milk fat, no more than 5% water, and at least 34% milk protein in milk solids-not-fat"
   how_long_or_cycle: "One production batch at factory gate; no use duration is assigned; declared shelf-life and storage conditions are product metadata"
-  reference_flow_link: "Exactly 1 kg net output of the Tiangong Whole milk powder product flow after final quality release"
+  reference_flow_link: "reference_whole_milk_powder"
 system_boundary:
   rules:
     - rule_id: boundary_rule_1
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically, temporally, technologically, and species-representative datasets for raw milk, ingredients, packaging, electricity, fuels, heat, water supply, transport, waste treatment, and wastewater treatment"
   disclosure: "Declare starting geography and time, raw-milk composition and mass, transport to dairy, included unit operations, packaging state, allocation choices, recycled fines and condensate treatment, exclusions, and any change from the default factory-gate boundary"
 reference_flow_definition:
-  reference_amount: "1 kg net product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Whole milk powder"
     uuid: "f268b0b6-9cf3-4bba-aaf7-7b57e4f3fac0"
@@ -164,7 +164,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -183,7 +183,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -203,7 +203,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -220,14 +220,14 @@ process_inventory:
           name: "Internal standardised whole milk intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The output carries the measured fat, protein, and total-solids composition used for downstream heat and mass balances."
+          description: "The output carries the measured fat, protein, and total-solids composition used for downstream heat and mass balances. Source basis — per kg standardised milk sent to heat treatment."
           amount:
             expression: "measured transfer mass with laboratory composition record"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg standardised milk sent to heat treatment"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_standardisation_balance
@@ -247,14 +247,14 @@ process_inventory:
           name: "Internal standardised whole milk intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Standardised milk enters the declared heat-treatment and evaporation train."
+          description: "Standardised milk enters the declared heat-treatment and evaporation train. Source basis — per kg concentrate output."
           amount:
             expression: "measured transfer mass from standardisation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_evaporation_mass_balance
@@ -266,14 +266,14 @@ process_inventory:
           name: "Dataset-specific fuel, steam, or purchased heat product flow"
           flow_type: "product"
           property_unit: "Energy / MJ; steam may additionally be recorded in kg with enthalpy calculation"
-          description: "Record purchased heat, steam, or fuel by carrier. Where steam is generated on-site, record fuel and boiler inputs and avoid double counting purchased heat."
+          description: "Record purchased heat, steam, or fuel by carrier. Where steam is generated on-site, record fuel and boiler inputs and avoid double counting purchased heat. Source basis — per kg concentrate output and per 1 kg net released whole milk powder."
           amount:
             expression: "metered carrier quantity allocated to the batch and converted with documented net energy or enthalpy factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg concentrate output and per 1 kg net released whole milk powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_and_utilities
@@ -285,14 +285,14 @@ process_inventory:
           name: "Geography- and period-specific electricity product flow"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record sub-metered electricity or allocate a complete meter balance using operating time and rated load only when sub-metering is unavailable."
+          description: "Record sub-metered electricity or allocate a complete meter balance using operating time and rated load only when sub-metering is unavailable. Source basis — per kg concentrate output and per 1 kg net released whole milk powder."
           amount:
             expression: "metered or transparently allocated electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg concentrate output and per 1 kg net released whole milk powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_utilities
@@ -311,7 +311,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -328,14 +328,14 @@ process_inventory:
           name: "Internal concentrated whole milk intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Concentrate mass and total-solids fraction are measured at the dryer feed boundary."
+          description: "Concentrate mass and total-solids fraction are measured at the dryer feed boundary. Source basis — per kg concentrate sent to drying."
           amount:
             expression: "measured concentrate mass and total-solids fraction"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg concentrate sent to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_evaporation_mass_balance
@@ -347,14 +347,14 @@ process_inventory:
           name: "Internal recovered water or dataset-specific wastewater/product-water flow"
           flow_type: "product"
           property_unit: "Mass or volume / kg or m3"
-          description: "Condensate is tracked separately as an internal reuse stream, discharged water, or exported product according to actual quality and routing."
+          description: "Condensate is tracked separately as an internal reuse stream, discharged water, or exported product according to actual quality and routing. Source basis — per kg concentrate output."
           amount:
             expression: "measured condensate quantity by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -369,13 +369,13 @@ process_inventory:
           name: "Pollutant-specific elementary flow to the measured environmental compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or source-factor-calculated emissions from on-site combustion and refrigerant leakage without duplicating emissions already embedded in purchased energy datasets."
+          description: "Record measured or source-factor-calculated emissions from on-site combustion and refrigerant leakage without duplicating emissions already embedded in purchased energy datasets. Source basis — per 1 kg net released whole milk powder."
           amount:
             expression: "continuous measurement, periodic test, refrigerant inventory balance, or documented factor multiplied by collected fuel activity"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -392,14 +392,14 @@ process_inventory:
           name: "Internal concentrated whole milk intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The dryer feed includes concentrate and any declared permitted fortification or instantisation ingredients added before drying."
+          description: "The dryer feed includes concentrate and any declared permitted fortification or instantisation ingredients added before drying. Source basis — per kg powder leaving drying and fluid-bed stages."
           amount:
             expression: "measured dryer-feed mass and total-solids fraction"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg powder leaving drying and fluid-bed stages"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dryer_mass_balance
@@ -411,14 +411,14 @@ process_inventory:
           name: "Dataset-specific fuel, steam, or purchased heat product flow"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record fuel, steam, or purchased heat used to heat drying air and fluid beds by carrier and actual metering boundary."
+          description: "Record fuel, steam, or purchased heat used to heat drying air and fluid beds by carrier and actual metering boundary. Source basis — per kg powder leaving drying and per 1 kg net released whole milk powder."
           amount:
             expression: "metered or calculated energy allocated to dryer operation for the batch"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg powder leaving drying and per 1 kg net released whole milk powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_and_utilities
@@ -431,14 +431,14 @@ process_inventory:
           name: "Geography- and period-specific electricity product flow"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for the homogeniser when used, feed pumps, atomiser, fans, cyclones or filters, fluid beds, cooling, and powder conveying."
+          description: "Record electricity for the homogeniser when used, feed pumps, atomiser, fans, cyclones or filters, fluid beds, cooling, and powder conveying. Source basis — per kg powder leaving drying and per 1 kg net released whole milk powder."
           amount:
             expression: "sub-metered electricity or documented allocation from complete equipment records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg powder leaving drying and per 1 kg net released whole milk powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_utilities
@@ -458,7 +458,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -477,14 +477,14 @@ process_inventory:
           flow_ref:
             uuid: "f268b0b6-9cf3-4bba-aaf7-7b57e4f3fac0"
           property_unit: "Mass / kg"
-          description: "Powder output is measured before final packaging and carries moisture, fat, protein, bulk-density, and route-specific quality results."
+          description: "Powder output is measured before final packaging and carries moisture, fat, protein, bulk-density, and route-specific quality results. Source basis — per kg powder leaving drying."
           amount:
             expression: "measured powder mass leaving the dryer and fluid-bed system, including recovered fines only once"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg powder leaving drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dryer_mass_balance
@@ -500,14 +500,14 @@ process_inventory:
           name: "Particulate matter elementary flow to air matching the reported size fraction and compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record particulate that passes final control equipment as an elementary emission; do not treat internally recovered cyclone or filter powder as an emission."
+          description: "Record particulate that passes final control equipment as an elementary emission; do not treat internally recovered cyclone or filter powder as an emission. Source basis — per 1 kg net released whole milk powder."
           amount:
             expression: "stack measurement or site-specific emission factor multiplied by dryer throughput"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -525,14 +525,14 @@ process_inventory:
           flow_ref:
             uuid: "f268b0b6-9cf3-4bba-aaf7-7b57e4f3fac0"
           property_unit: "Mass / kg"
-          description: "Dryer powder enters final blending, sieving, agglomeration or lecithination when used, quality release, and packaging."
+          description: "Dryer powder enters final blending, sieving, agglomeration or lecithination when used, quality release, and packaging. Source basis — per kg net released whole milk powder."
           amount:
             expression: "measured transfer mass into finishing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net released whole milk powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_output_quality
@@ -550,7 +550,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -570,7 +570,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -589,7 +589,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -609,7 +609,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -628,13 +628,13 @@ process_inventory:
           flow_ref:
             uuid: "f268b0b6-9cf3-4bba-aaf7-7b57e4f3fac0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference. Net mass and composition are based on released lots only; packaging tare is excluded from the 1 kg product mass."
+          description: "This is the quantitative reference. Net mass and composition are based on released lots only; packaging tare is excluded from the 1 kg product mass. Output measurement — exactly 1 kg net released product after quality acceptance."
           amount:
-            expression: "exactly 1 kg net released product after quality acceptance"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -662,7 +662,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -682,7 +682,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -710,7 +710,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -730,7 +730,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -750,7 +750,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released whole milk powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -796,144 +796,144 @@ dataset_production:
       flow_role: "raw milk quantity, composition, origin, and transport"
       record_type: "weighbridge or calibrated flowmeter plus intake laboratory record and delivery log"
       raw_fields: "accepted mass; rejected mass; species; supplier/origin; collection date; fat; protein; total solids or water; transport distance and mode"
-      collection_method: "reconcile delivery tickets to intake meter and laboratory sample identifier"
+      collection_method: "reconcile delivery tickets to intake meter and laboratory sample identifier. sum accepted mass and mass-weight composition by batch; retain supplier stratification"
       unit: "kg; % m/m; km"
       frequency: "each delivery and batch"
       temporal_coverage: "representative continuous 12-month period or declared seasonal campaign"
       site_scope: "all suppliers and receiving points serving the product"
-      aggregation_rule: "sum accepted mass and mass-weight composition by batch; retain supplier stratification"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; sampling plan; laboratory method; delivery-ticket reconciliation"
     - protocol_id: cp_standardisation_balance
       process_id: "milk_reception_standardisation"
       flow_role: "standardised milk and adjustment constituents"
       record_type: "calibrated meters, tank levels, and laboratory composition results"
       raw_fields: "input and output masses; fat; protein; total solids; cream/skim/retentate/permeate/lactose additions or withdrawals"
-      collection_method: "closed batch mass and milk-solids balance"
+      collection_method: "closed batch mass and milk-solids balance. reconcile inputs, outputs, inventory change, and losses"
       unit: "kg; % m/m"
       frequency: "each batch"
       temporal_coverage: "same period as product output"
       site_scope: "all standardisation trains"
-      aggregation_rule: "reconcile inputs, outputs, inventory change, and losses"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; sample chain; balance closure"
     - protocol_id: cp_evaporation_mass_balance
       process_id: "heat_treatment_evaporation"
       flow_role: "heat treatment and concentrate production"
       record_type: "batch records, time-temperature recorder, flowmeters, density and total-solids tests"
       raw_fields: "feed mass; feed solids; time-temperature; concentrate mass; concentrate solids; condensate by destination; start-up/shutdown loss"
-      collection_method: "link control-system records to batch identifier"
+      collection_method: "link control-system records to batch identifier. dry-matter and water balance by batch, then production-weight average"
       unit: "kg; % m/m; °C; s or min"
       frequency: "each batch"
       temporal_coverage: "same period as product output"
       site_scope: "all heat-treatment and evaporator lines"
-      aggregation_rule: "dry-matter and water balance by batch, then production-weight average"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sensor calibration; laboratory duplicates; condensate meter check"
     - protocol_id: cp_dryer_mass_balance
       process_id: "homogenisation_spray_drying"
       flow_role: "dryer feed, powder, fines, rejects, and emissions activity"
       record_type: "feed and powder meters, hopper or silo inventory, total-solids and moisture tests, filter or cyclone recovery logs"
       raw_fields: "concentrate feed mass and solids; powder output and moisture; recovered fines; rework; rejects; inventory change; dryer hours"
-      collection_method: "reconcile milk-solids entering and leaving dryer system"
+      collection_method: "reconcile milk-solids entering and leaving dryer system. dry-matter balance with recycled fines counted once"
       unit: "kg; % m/m; h"
       frequency: "each batch or shift"
       temporal_coverage: "same period as product output"
       site_scope: "all dryers and powder recovery equipment"
-      aggregation_rule: "dry-matter balance with recycled fines counted once"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; moisture method; inventory reconciliation; exception log"
     - protocol_id: cp_batch_output_quality
       process_id: "powder_finishing_packaging"
       flow_role: "net released product and product identity"
       record_type: "released-lot weights, packaging tare, and certificate of analysis"
       raw_fields: "gross mass; tare; net mass; fat; water; protein in milk solids-not-fat; product form; heat class; lot status"
-      collection_method: "sum released net mass and link laboratory results to lots"
+      collection_method: "sum released net mass and link laboratory results to lots. exclude rejected lots until release or rework; production-weight quality results"
       unit: "kg; % m/m"
       frequency: "each released lot"
       temporal_coverage: "same period as inventory"
       site_scope: "all finished-product silos and packing lines"
-      aggregation_rule: "exclude rejected lots until release or rework; production-weight quality results"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; laboratory accreditation or QA; release authorisation"
     - protocol_id: cp_finishing_ingredients
       process_id: "powder_finishing_packaging"
       flow_role: "lecithin, vitamins, minerals, and other additions"
       record_type: "batch dosing records and inventory balance"
       raw_fields: "ingredient identity; supplier lot; mass added; concentration; destination batch"
-      collection_method: "reconcile weighed additions with stock issue and returns"
+      collection_method: "reconcile weighed additions with stock issue and returns. sum by ingredient and divide by released product"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "same period as product output"
       site_scope: "all finishing lines"
-      aggregation_rule: "sum by ingredient and divide by released product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales; formulation approval; lot traceability"
     - protocol_id: cp_packaging_records
       process_id: "powder_finishing_packaging"
       flow_role: "primary, secondary, and tertiary packaging and gases"
       record_type: "bill of materials, issue/return records, packaged-unit counts, and scrap logs"
       raw_fields: "material; unit mass; units used; unused returns; scrap; gas mass; product format"
-      collection_method: "material balance by packaging format"
+      collection_method: "material balance by packaging format. net issued material divided by released net product"
       unit: "kg"
       frequency: "each lot or shift"
       temporal_coverage: "representative 12 months or declared campaign"
       site_scope: "all packaging lines for the product"
-      aggregation_rule: "net issued material divided by released net product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification; unit-mass check; inventory reconciliation"
     - protocol_id: cp_energy_and_utilities
       process_id: "all_foreground_processes"
       flow_role: "electricity, fuels, steam, heat, compressed air, and refrigeration"
       record_type: "calibrated sub-meters, utility invoices, fuel meters, and operating logs"
       raw_fields: "carrier; meter start/end; fuel mass or volume; lower heating value; steam mass, pressure and enthalpy; operating hours; allocation driver"
-      collection_method: "direct assignment first; reconcile residual allocation to site totals"
+      collection_method: "direct assignment first; reconcile residual allocation to site totals. sum by carrier and process; normalize to released product after allocation"
       unit: "kWh; MJ; kg; m3"
       frequency: "continuous or each shift; invoice monthly"
       temporal_coverage: "at least 12 representative months or full campaign"
       site_scope: "all relevant equipment and shared utility systems"
-      aggregation_rule: "sum by carrier and process; normalize to released product after allocation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; documented conversion factors"
     - protocol_id: cp_water_and_wastewater
       process_id: "cleaning_wastewater_management"
       flow_role: "water intake, condensate reuse, wastewater, and sludge"
       record_type: "source and discharge meters, sampling, treatment logs, and sludge tickets"
       raw_fields: "water by source/use; condensate by destination; discharge volume; COD; BOD; total nitrogen; total phosphorus; sludge wet mass and solids; treatment route"
-      collection_method: "meter balance plus representative composite sampling"
+      collection_method: "meter balance plus representative composite sampling. reconcile intake, reuse, evaporation, product water, discharge, and inventory"
       unit: "m3; kg pollutant; kg sludge"
       frequency: "continuous volume; representative samples by permit or operating plan"
       temporal_coverage: "at least 12 representative months or full campaign"
       site_scope: "all water sources, clean-in-place circuits, and treatment routes serving product"
-      aggregation_rule: "reconcile intake, reuse, evaporation, product water, discharge, and inventory"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; sample chain; laboratory QA; permit reports"
     - protocol_id: cp_cleaning_records
       process_id: "cleaning_wastewater_management"
       flow_role: "cleaning and sanitation chemicals"
       record_type: "clean-in-place recipe, dosing meter, chemical issue record, and inventory balance"
       raw_fields: "chemical identity; concentration; dose; cycle count; circuit; recovered or discarded solution"
-      collection_method: "sum active product by circuit and allocate residual shared cycles causally"
+      collection_method: "sum active product by circuit and allocate residual shared cycles causally. direct assignment by circuit; reconcile to purchases and inventory"
       unit: "kg product and kg active substance"
       frequency: "each cleaning cycle"
       temporal_coverage: "same period as production"
       site_scope: "all circuits used by covered processes"
-      aggregation_rule: "direct assignment by circuit; reconcile to purchases and inventory"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "dosing calibration; concentration verification; cycle log"
     - protocol_id: cp_material_losses
       process_id: "all_foreground_processes"
       flow_role: "spills, rejects, rework, waste, and co-products"
       record_type: "incident, rework, waste transfer, and sales records"
       raw_fields: "material identity; wet mass; solids; destination; recovered quantity; treatment; batch"
-      collection_method: "reconcile losses and destinations with process mass balances"
+      collection_method: "reconcile losses and destinations with process mass balances. sum by material and destination; count rework only at final destination"
       unit: "kg wet mass; kg dry matter"
       frequency: "each event and batch"
       temporal_coverage: "same period as production"
       site_scope: "all covered lines and storage areas"
-      aggregation_rule: "sum by material and destination; count rework only at final destination"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "weigh tickets; transfer records; mass-balance closure"
     - protocol_id: cp_direct_emissions
       process_id: "relevant_foreground_processes"
       flow_role: "combustion, refrigerant, particulate, and treatment emissions"
       record_type: "stack test or continuous monitor, fuel records, refrigerant inventory, maintenance logs, and treatment activity"
       raw_fields: "pollutant; compartment; measured concentration and flow; test period; fuel activity; refrigerant charge and refill; emission factor and source"
-      collection_method: "use measurements where representative; otherwise multiply collected activity by disclosed factor"
+      collection_method: "use measurements where representative; otherwise multiply collected activity by disclosed factor. aggregate by pollutant and compartment; prevent overlap between measurement and factor methods"
       unit: "kg pollutant; mg/Nm3; Nm3; kg refrigerant"
       frequency: "continuous, periodic test, or annual inventory as applicable"
       temporal_coverage: "representative operating states in the production period"
       site_scope: "all direct emission points serving covered processes"
-      aggregation_rule: "aggregate by pollutant and compartment; prevent overlap between measurement and factor methods"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "method, detection limit, calibration, operating-state evidence, factor reference"
   calculation_rules:
     - id: calc_reference_mass
@@ -1000,6 +1000,15 @@ dataset_production:
       output: "kg packaging material per kg net product"
       source_ids:
         - idf-bulletin-445-2010
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and reference flow"
@@ -1105,19 +1114,19 @@ data_sources:
     used_for: "whole-milk-powder route, standardisation, pasteurisation, evaporation, homogenisation, spray and multi-stage drying, fines recovery, agglomeration and product quality fields"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a58ad2490eaed7e77299d1704a50c8c0c8bb873b934125b3b878ceeaa59887eb"
+  source_sha256: "sha256:6e70a738f00ecb071e44681cd0bc76de1ad1dd2e960b6e220c2a27ddf2b60ace"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6563"
+    - unit_id: "normative_6633"
       family: "system_boundary"
       span:
         start:
-          offset: 6563
-          line: 62
+          offset: 6633
+          line: 66
           column: 1
         end:
-          offset: 9710
-          line: 83
+          offset: 9780
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Raw whole milk is available at the farm gate with measured mass, animal species, origin, collection period, fat, protein, and total-solids or water content; any cream, skim milk, retentate, permeate, or lactose used for composition adjustment is separately identified |\n| starting_condition_role | Upstream product input to the foreground dairy-processing system |\n| product_classification_scope | Whole milk powder only; classification references describe mapping context and do not broaden the PCR to other milk, whey, cream, or formulated powders |\n| recursive_input_rule | Purchased whole milk powder used as an input must be represented by a separately sourced upstream whole-milk-powder dataset and its purpose and mass disclosed; do not recursively recreate its production inside the same foreground system |\n| upstream_dataset_requirement | Use geographically, temporally, technologically, and species-representative datasets for raw milk, ingredients, packaging, electricity, fuels, heat, water supply, transport, waste treatment, and wastewater treatment |\n| disclosure | Declare starting geography and time, raw-milk composition and mass, transport to dairy, included unit operations, packaging state, allocation choices, recycled fines and condensate treatment, exclusions, and any change from the default factory-gate boundary |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_rule_1` | default foreground system | Include transport of raw milk from farm gate to dairy, reception and storage, standardisation, heat treatment, concentration, drying, powder recovery and finishing, packaging when supplied with the product, on-site utilities, cleaning, wastewater, direct air emissions, refrigerant losses, and waste handling through the dairy factory gate. | `idf-bulletin-445-2010`; `fao-dairy-industry` |\n| `boundary_rule_2` | upstream inputs | Represent raw-milk production and production of purchased ingredients, operating materials, packaging, electricity, fuels, heat, and water with upstream datasets rather than treating those inputs as burden-free. | `idf-bulletin-445-2010` |\n| `boundary_rule_3` | downstream stages | Exclude post-factory-gate distribution, retail, storage, reconstitution, use, and end-of-life from the default foreground package; include them only in an explicitly extended lifecycle model and disclose the extension. | `idf-bulletin-445-2010` |\n| `boundary_rule_4` | completeness | Do not omit known material, energy, water, refrigerant, wastewater, waste, or direct-emission streams merely because they are not separately metered. Estimate or bound them transparently, and disclose justified exclusions and their expected significance. | `idf-bulletin-445-2010` |\n| `boundary_rule_5` | product identity | Keep fat-filled powders, skim or partly skimmed powders, cream powder, whey powder, and formulated nutritional powders outside this product system unless represented as separate co-products or upstream/downstream products. | `codex-cxs-207-1999` |\n\n"
       headings:
@@ -1136,12 +1145,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6563
-              line: 62
+              offset: 6633
+              line: 66
               column: 1
             end:
-              offset: 6584
-              line: 62
+              offset: 6654
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1156,16 +1165,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36548"
+    - unit_id: "normative_36945"
       family: "allocation"
       span:
         start:
-          offset: 36548
-          line: 631
+          offset: 36945
+          line: 663
           column: 1
         end:
-          offset: 38678
-          line: 642
+          offset: 39075
+          line: 674
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | separately metered unit operations | Avoid allocation by subdividing reception, standardisation, evaporation, drying, finishing, cleaning, and packaging wherever process meters and mass balances permit direct assignment. | `idf-bulletin-445-2010` |\n| `allocation_rule_2` | internal fines, condensate, heat recovery, and rework | Treat material or energy returned to the same production system as an internal loop. Record gross generation and return where available, but do not create a co-product credit or double count the returned flow. | `idf-bulletin-445-2010` |\n| `allocation_rule_3` | cream, skim milk, or other saleable dairy co-products from standardisation | When subdivision cannot assign shared burdens, use a documented physicochemical allocation reflecting milk-component and resource relationships. Apply factors to each shared input or emission category rather than assuming one mass-only factor for all resources. | `idf-bulletin-445-2010` |\n| `allocation_rule_4` | residual shared burdens without a defensible physicochemical relationship | Use economic allocation only as a disclosed fallback or sensitivity case, based on representative multi-year prices where available. Report quantities, prices, period, geography, and resulting factors. | `idf-bulletin-445-2010` |\n| `allocation_rule_5` | off-specification powder and material sent to feed, rework, or disposal | Classify the output according to its actual destination and market function. Do not assign avoided-burden credits unless an explicitly extended lifecycle model applies system expansion and reports the substituted product and sensitivity. | `idf-bulletin-445-2010` |\n| `allocation_rule_6` | shared site utilities and cleaning | Allocate only the residual shared quantity after direct metering, using documented causal drivers such as operating time, clean-in-place circuit volume, heat duty, throughput, or wastewater load; disclose the driver and reconciliation to site totals. | `idf-bulletin-445-2010` |\n\n"
       headings:
@@ -1184,12 +1193,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36548
-              line: 631
+              offset: 36945
+              line: 663
               column: 1
             end:
-              offset: 36588
-              line: 631
+              offset: 36985
+              line: 663
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1204,16 +1213,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51920"
+    - unit_id: "normative_53156"
       family: "validation"
       span:
         start:
-          offset: 51920
-          line: 685
+          offset: 53156
+          line: 718
           column: 1
         end:
-          offset: 54417
-          line: 698
+          offset: 55653
+          line: 731
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | PCR and reference identity | The manifest id, Markdown `canonical_pcr_id`, and reference product flow must identify whole milk powder, and the reference amount must be exactly 1 kg net product using Mass and the Units of mass unit group. | `codex-cxs-207-1999` |\n| `validation_rule_2` | released product composition | Reject the dataset as outside this PCR if released powder has milk fat below 26% or at or above 42% m/m, water above 5% m/m, or milk protein below 34% m/m of milk solids-not-fat. | `codex-cxs-207-1999` |\n| `validation_rule_3` | required qualifiers | Fail completeness when species/origin, composition, product form, heat treatment, drying route, packaging state, geography/time, allocation method, or factory-gate release specification is missing. | `codex-cxs-207-1999`; `idf-bulletin-445-2010` |\n| `validation_rule_4` | process coverage | Require records for reception and standardisation, heat treatment and evaporation, drying, finishing and packaging, cleaning and wastewater, and all applicable transport, utilities, refrigerants, wastes, and direct emissions; mark a step not applicable only with evidence. | `idf-bulletin-445-2010`; `fao-dairy-industry`; `tetra-pak-milk-powder-handbook` |\n| `validation_rule_5` | mass and water balances | Require a common batch or production period for milk-solids and water balances. Report unexplained differences and block review when balance scope, inventory change, or recycled fines could cause material double counting. | `idf-bulletin-445-2010`; `tetra-pak-milk-powder-handbook` |\n| `validation_rule_6` | allocation | Require subdivision before allocation, documented factors for every residual shared burden, factors summing to one for each shared burden, and reconciliation of allocated quantities to site totals. | `idf-bulletin-445-2010` |\n| `validation_rule_7` | data provenance | Every foreground or calculated value must link to a collection protocol and period; every external factor or rule must link to a listed source id. Tiangong UUID lookup is identity evidence and is not listed as an external data source. | `idf-bulletin-445-2010` |\n| `validation_rule_8` | double counting | Internal fines, condensate, heat recovery, rework, and shared-site utility allocation must be checked so generation and reuse are visible without counting the same burden or product twice. | `idf-bulletin-445-2010` |\n\n"
       headings:
@@ -1232,12 +1241,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51920
-              line: 685
+              offset: 53156
+              line: 718
               column: 1
             end:
-              offset: 51942
-              line: 685
+              offset: 53178
+              line: 718
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1256,298 +1265,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_6563"
+      unit_id: "normative_6633"
       source_span:
         start:
-          offset: 8090
-          line: 77
+          offset: 8160
+          line: 81
           column: 1
         end:
-          offset: 8530
-          line: 77
+          offset: 8600
+          line: 81
           column: 441
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_6563"
+      unit_id: "normative_6633"
       source_span:
         start:
-          offset: 8531
-          line: 78
+          offset: 8601
+          line: 82
           column: 1
         end:
-          offset: 8810
-          line: 78
+          offset: 8880
+          line: 82
           column: 280
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_6563"
+      unit_id: "normative_6633"
       source_span:
         start:
-          offset: 8811
-          line: 79
+          offset: 8881
+          line: 83
           column: 1
         end:
-          offset: 9099
-          line: 79
+          offset: 9169
+          line: 83
           column: 289
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_6563"
+      unit_id: "normative_6633"
       source_span:
         start:
-          offset: 9100
-          line: 80
+          offset: 9170
+          line: 84
           column: 1
         end:
-          offset: 9419
-          line: 80
+          offset: 9489
+          line: 84
           column: 320
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_6563"
+      unit_id: "normative_6633"
       source_span:
         start:
-          offset: 9420
-          line: 81
+          offset: 9490
+          line: 85
           column: 1
         end:
-          offset: 9708
-          line: 81
+          offset: 9778
+          line: 85
           column: 289
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_36548"
+      unit_id: "normative_36945"
       source_span:
         start:
-          offset: 36661
-          line: 635
+          offset: 37058
+          line: 667
           column: 1
         end:
-          offset: 36933
-          line: 635
+          offset: 37330
+          line: 667
           column: 273
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_36548"
+      unit_id: "normative_36945"
       source_span:
         start:
-          offset: 36934
-          line: 636
+          offset: 37331
+          line: 668
           column: 1
         end:
-          offset: 37251
-          line: 636
+          offset: 37648
+          line: 668
           column: 318
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_36548"
+      unit_id: "normative_36945"
       source_span:
         start:
-          offset: 37252
-          line: 637
+          offset: 37649
+          line: 669
           column: 1
         end:
-          offset: 37642
-          line: 637
+          offset: 38039
+          line: 669
           column: 391
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_36548"
+      unit_id: "normative_36945"
       source_span:
         start:
-          offset: 37643
-          line: 638
+          offset: 38040
+          line: 670
           column: 1
         end:
-          offset: 37972
-          line: 638
+          offset: 38369
+          line: 670
           column: 330
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_36548"
+      unit_id: "normative_36945"
       source_span:
         start:
-          offset: 37973
-          line: 639
+          offset: 38370
+          line: 671
           column: 1
         end:
-          offset: 38336
-          line: 639
+          offset: 38733
+          line: 671
           column: 364
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_36548"
+      unit_id: "normative_36945"
       source_span:
         start:
-          offset: 38337
-          line: 640
+          offset: 38734
+          line: 672
           column: 1
         end:
-          offset: 38676
-          line: 640
+          offset: 39073
+          line: 672
           column: 340
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 52015
-          line: 689
+          offset: 53251
+          line: 722
           column: 1
         end:
-          offset: 52301
-          line: 689
+          offset: 53537
+          line: 722
           column: 287
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 52302
-          line: 690
+          offset: 53538
+          line: 723
           column: 1
         end:
-          offset: 52560
-          line: 690
+          offset: 53796
+          line: 723
           column: 259
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 52561
-          line: 691
+          offset: 53797
+          line: 724
           column: 1
         end:
-          offset: 52854
-          line: 691
+          offset: 54090
+          line: 724
           column: 294
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 52855
-          line: 692
+          offset: 54091
+          line: 725
           column: 1
         end:
-          offset: 53254
-          line: 692
+          offset: 54490
+          line: 725
           column: 400
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 53255
-          line: 693
+          offset: 54491
+          line: 726
           column: 1
         end:
-          offset: 53588
-          line: 693
+          offset: 54824
+          line: 726
           column: 334
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 53589
-          line: 694
+          offset: 54825
+          line: 727
           column: 1
         end:
-          offset: 53851
-          line: 694
+          offset: 55087
+          line: 727
           column: 263
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 53852
-          line: 695
+          offset: 55088
+          line: 728
           column: 1
         end:
-          offset: 54156
-          line: 695
+          offset: 55392
+          line: 728
           column: 305
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 54157
-          line: 696
+          offset: 55393
+          line: 729
           column: 1
         end:
-          offset: 54415
-          line: 696
+          offset: 55651
+          line: 729
           column: 259
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6563"
+      unit_id: "normative_6633"
       source_span:
         start:
-          offset: 6563
-          line: 62
-          column: 1
-        end:
-          offset: 6584
-          line: 62
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6563"
-      source_span:
-        start:
-          offset: 6612
+          offset: 6633
           line: 66
           column: 1
         end:
-          offset: 8017
-          line: 73
+          offset: 6654
+          line: 66
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6633"
+      source_span:
+        start:
+          offset: 6682
+          line: 70
+          column: 1
+        end:
+          offset: 8087
+          line: 77
           column: 275
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36548"
+      unit_id: "normative_36945"
       source_span:
         start:
-          offset: 36548
-          line: 631
+          offset: 36945
+          line: 663
           column: 1
         end:
-          offset: 36588
-          line: 631
+          offset: 36985
+          line: 663
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51920"
+      unit_id: "normative_53156"
       source_span:
         start:
-          offset: 51920
-          line: 685
+          offset: 53156
+          line: 718
           column: 1
         end:
-          offset: 51942
-          line: 685
+          offset: 53178
+          line: 718
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1556,5 +1565,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a58ad2490eaed7e77299d1704a50c8c0c8bb873b934125b3b878ceeaa59887eb"
-  generated_content_sha256: "sha256:cc024cdead4288bcd2ef6fbe0171885a8728ba4b93c7faabb08f570a1f33a887"
+    sha256: "sha256:6e70a738f00ecb071e44681cd0bc76de1ad1dd2e960b6e220c2a27ddf2b60ace"
+  generated_content_sha256: "sha256:2e98822872031057a890aac2137b58bc793e5023500fd7e820580c308704f1aa"

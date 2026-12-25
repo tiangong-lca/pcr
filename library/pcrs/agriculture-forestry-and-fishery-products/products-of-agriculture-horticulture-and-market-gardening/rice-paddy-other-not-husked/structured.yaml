@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg as-received wet mass at farm-gate handover"
   how_well: "Cultivar or species, production geography, crop season, establishment method, water regime, farm-gate condition, moisture content, impurity basis, drying or storage status, residue fate, and allocation method are declared"
   how_long_or_cycle: "One complete crop cycle from the declared starting condition through farm-gate handover"
-  reference_flow_link: "Exact TianGong product flow UUID bdbb913b-620c-42a0-baf6-c5802a2b6c4b"
+  reference_flow_link: "reference_paddy_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_operations
@@ -56,7 +56,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geography-, technology-, and time-representative upstream datasets and disclose substitutions or proxies"
   disclosure: "Declare all included on-farm post-harvest operations, excluded activities, cut-offs, and any boundary deviations"
 reference_flow_definition:
-  reference_amount: "1,000 kg as-received wet mass"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Rice paddy, other (not husked), UUID"
     uuid: "bdbb913b-620c-42a0-baf6-c5802a2b6c4b"
@@ -142,14 +142,14 @@ process_inventory:
           flow_ref:
             uuid: "14c42414-b19b-47c4-863f-1b86b50ff6bf"
           property_unit: "Mass / kg, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record seed placed into the crop, distinguishing purchased and internally retained seed and avoiding double counting."
+          description: "Record seed placed into the crop, distinguishing purchased and internally retained seed and avoiding double counting. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Foreground mass applied during the crop cycle, normalized to the reference output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_inputs
@@ -163,14 +163,14 @@ process_inventory:
           flow_ref:
             uuid: "4ad684b1-8e85-4dee-8d9c-55d1fa2d4432"
           property_unit: "Mass / kg, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record water delivered to the field, not rainfall. Preserve measurement points and conversion assumptions."
+          description: "Record water delivered to the field, not rainfall. Preserve measurement points and conversion assumptions. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Metered or calculated delivered field water for the crop cycle; convert volume only with a disclosed density assumption"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_management
@@ -183,14 +183,14 @@ process_inventory:
           name: "Dataset-specific fertilizer or amendment product flow; resolve at construction time"
           flow_type: "product"
           property_unit: "Mass / kg product and kg nutrient where applicable"
-          description: "Record each commercial mineral fertilizer, organic amendment, lime, and urea separately. Resolve the exact TianGong product flow matching the actual product; no generic UUID is prescribed."
+          description: "Record each commercial mineral fertilizer, organic amendment, lime, and urea separately. Resolve the exact TianGong product flow matching the actual product; no generic UUID is prescribed. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Foreground applied mass by product, nutrient content, application date, and method"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_inputs
@@ -203,14 +203,14 @@ process_inventory:
           name: "Dataset-specific product flow; resolve at construction time"
           flow_type: "product"
           property_unit: "Mass / kg formulated product or kg active ingredient, explicitly identified"
-          description: "Record each herbicide, insecticide, fungicide, or other crop-protection product separately and state whether the quantity is formulated product or active ingredient."
+          description: "Record each herbicide, insecticide, fungicide, or other crop-protection product separately and state whether the quantity is formulated product or active ingredient. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Foreground applied mass by product, active substance, date, and application method"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_inputs
@@ -224,14 +224,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass / kg, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record diesel consumed by tractors, pumps, harvesters, dryers, and other included on-farm operations."
+          description: "Record diesel consumed by tractors, pumps, harvesters, dryers, and other included on-farm operations. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Foreground fuel use allocated to the crop cycle; disclose density conversion from volume where used"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_operations
@@ -243,14 +243,14 @@ process_inventory:
           name: "Dataset-specific electricity flow; resolve at construction time"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ, consistent with the selected flow"
-          description: "Record metered electricity used for pumping, drying, storage, and other included operations. Resolve a geography-, voltage-, and market-appropriate TianGong electricity flow; the investigated candidate is not a valid default because its property and applicability do not match this PCR's requirements."
+          description: "Record metered electricity used for pumping, drying, storage, and other included operations. Resolve a geography-, voltage-, and market-appropriate TianGong electricity flow; the investigated candidate is not a valid default because its property and applicability do not match this PCR's requirements. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Metered consumption assigned to the crop cycle and included operations"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_operations
@@ -266,13 +266,13 @@ process_inventory:
           name: "Location- and land-class-specific elementary flow; resolve at construction time"
           flow_type: "elementary"
           property_unit: "Area or area-time / ha, m2, or m2·a as required by the selected flow"
-          description: "Record cultivated area and applicable land occupation or transformation using the location-specific elementary flow available in TianGong. No universal land-use UUID is prescribed."
+          description: "Record cultivated area and applicable land occupation or transformation using the location-specific elementary flow available in TianGong. No universal land-use UUID is prescribed. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Foreground area attributable to the crop cycle, with prior land-use state and transformation timing documented where relevant"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -288,14 +288,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "bdbb913b-620c-42a0-baf6-c5802a2b6c4b"
-          property_unit: "Mass / kg, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This is the quantitative reference output. Record as-received wet mass and measured moisture at handover."
+          property_unit: "Mass, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This is the quantitative reference output. Record as-received wet mass and measured moisture at handover. Output measurement — Normalize the as-received output to 1,000 kg after recording the unnormalized crop-cycle output. Source basis — 1,000 kg reference paddy."
           amount:
-            expression: "Normalize the as-received output to 1,000 kg after recording the unnormalized crop-cycle output"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -311,14 +311,14 @@ process_inventory:
           flow_ref:
             uuid: "b1dd1313-1bc0-4baf-8cfb-50e8ea2a307c"
           property_unit: "Mass / kg dry matter, with moisture recorded"
-          description: "Include only straw that leaves the foreground system as a feed-grade product. If the destination or grade differs, resolve the actual product or waste flow instead."
+          description: "Include only straw that leaves the foreground system as a feed-grade product. If the destination or grade differs, resolve the actual product or waste flow instead. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Measured exported mass converted to dry matter using measured moisture"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_residue_management
@@ -331,14 +331,14 @@ process_inventory:
           name: "Dataset-specific waste flow; resolve at construction time"
           flow_type: "waste"
           property_unit: "Mass / kg, with moisture or dry-matter basis declared"
-          description: "Record rejected or damaged paddy and residues leaving the system as waste under their actual destination and waste status; no universal UUID is prescribed."
+          description: "Record rejected or damaged paddy and residues leaving the system as waste under their actual destination and waste status; no universal UUID is prescribed. Source basis — 1,000 kg reference paddy."
           amount:
             expression: "Measured mass leaving the foreground boundary as waste"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residue_management
@@ -354,14 +354,14 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a8e8-0050c2490048"
           property_unit: "Mass / kg, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Calculate methane from rice cultivation using the applicable IPCC tier and locally appropriate water-regime, pre-season, organic-amendment, soil, and cultivar factors."
+          description: "Calculate methane from rice cultivation using the applicable IPCC tier and locally appropriate water-regime, pre-season, organic-amendment, soil, and cultivar factors. Calculation — calc_rice_methane_ipcc. Source basis — 1,000 kg reference paddy."
           amount:
-            expression: "calc_rice_methane_ipcc"
+            expression: "Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_water_management
@@ -375,14 +375,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Calculate direct and indirect N2O from managed soils using the applicable IPCC tier and the collected nitrogen and residue records."
+          description: "Calculate direct and indirect N2O from managed soils using the applicable IPCC tier and the collected nitrogen and residue records. Calculation — calc_soil_n2o_ipcc. Source basis — 1,000 kg reference paddy."
           amount:
-            expression: "calc_soil_n2o_ipcc"
+            expression: "Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_material_inputs
@@ -396,14 +396,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg, UUID 93a60a56-a3c8-11da-a746-0800200b9a66, unit group UUID 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Calculate CO2 released from lime and urea applications where those materials are used. Fuel combustion emissions belong to the applicable fuel-use modelling path and must not be double counted."
+          description: "Calculate CO2 released from lime and urea applications where those materials are used. Fuel combustion emissions belong to the applicable fuel-use modelling path and must not be double counted. Calculation — calc_lime_urea_co2_ipcc. Source basis — 1,000 kg reference paddy."
           amount:
-            expression: "calc_lime_urea_co2_ipcc"
+            expression: "Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference paddy"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_material_inputs
@@ -443,60 +443,60 @@ dataset_production:
       flow_role: "Crop identity, area, dates, output, land"
       record_type: "Field and harvest record"
       raw_fields: "cultivar/species; field ID; geography; area; establishment method; sowing/transplanting and harvest dates; harvested wet mass; moisture; impurities; losses"
-      collection_method: "Field log, calibrated scale, moisture meter, and geospatial or cadastral record"
+      collection_method: "Field log, calibrated scale, moisture meter, and geospatial or cadastral record. Sum mass and area only after preserving field strata; report weighted moisture method"
       unit: "ha; day; kg; % wet basis"
       frequency: "Each field and crop cycle"
       temporal_coverage: "Complete crop cycle"
       site_scope: "Each included farm or field stratum"
-      aggregation_rule: "Sum mass and area only after preserving field strata; report weighted moisture method"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Instrument IDs, calibration, field logs, weighbridge or scale tickets"
     - protocol_id: cp_material_inputs
       process_id: "paddy_cultivation_and_farm_gate_handoff"
       flow_role: "Seed, fertilizer, amendments, crop protection"
       record_type: "Purchase and application record"
       raw_fields: "product; supplier; amount; nutrient or active content; application date; method; field; retained-seed status"
-      collection_method: "Invoice plus application log and stock reconciliation"
+      collection_method: "Invoice plus application log and stock reconciliation. Sum by exact product and field; do not combine product mass with nutrient or active mass"
       unit: "kg product; kg nutrient or active ingredient"
       frequency: "Each application"
       temporal_coverage: "Complete crop cycle"
       site_scope: "Each included farm or field stratum"
-      aggregation_rule: "Sum by exact product and field; do not combine product mass with nutrient or active mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Invoices, labels, application logs, stock records"
     - protocol_id: cp_water_management
       process_id: "paddy_cultivation_and_farm_gate_handoff"
       flow_role: "Irrigation and methane controls"
       record_type: "Meter, pump, and field-water record"
       raw_fields: "delivered water; source; pump energy; flooding/drainage dates; water depth; pre-season regime; organic amendments; cultivation period"
-      collection_method: "Meter or calibrated pump record plus field observation; AWD tube where AWD is claimed"
+      collection_method: "Meter or calibrated pump record plus field observation; AWD tube where AWD is claimed. Sum delivered water; preserve regime-day strata for methane calculation"
       unit: "m3 or kg; day; cm"
       frequency: "Each irrigation event and regime change"
       temporal_coverage: "Pre-season and complete crop cycle"
       site_scope: "Each included field or water-management stratum"
-      aggregation_rule: "Sum delivered water; preserve regime-day strata for methane calculation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, pump curve, field log, AWD tube observations"
     - protocol_id: cp_energy_operations
       process_id: "paddy_cultivation_and_farm_gate_handoff"
       flow_role: "Fuel, electricity, machinery, drying"
       record_type: "Meter, purchase, and operating-hour record"
       raw_fields: "fuel type and amount; electricity; equipment; hours; operation; drying load; allocation key"
-      collection_method: "Meter, invoice, fuel log, and equipment-hour record"
+      collection_method: "Meter, invoice, fuel log, and equipment-hour record. Allocate shared use using documented physical driver; disclose conversion factors"
       unit: "kg, L, kWh, MJ, h"
       frequency: "Each operation or billing period"
       temporal_coverage: "Complete crop cycle and included storage"
       site_scope: "Each farm and shared facility"
-      aggregation_rule: "Allocate shared use using documented physical driver; disclose conversion factors"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Invoices, meter readings, equipment logs, calibration or density source"
     - protocol_id: cp_residue_management
       process_id: "paddy_cultivation_and_farm_gate_handoff"
       flow_role: "Straw, residues, rejects"
       record_type: "Mass and destination record"
       raw_fields: "residue type; fresh mass; moisture; dry mass; retained/incorporated/burned/exported fate; buyer or waste destination"
-      collection_method: "Scale or sampled yield ratio with measured moisture; destination document"
+      collection_method: "Scale or sampled yield ratio with measured moisture; destination document. Sum by fate and destination; estimated amounts remain separately flagged"
       unit: "kg fresh; % moisture; kg dry matter"
       frequency: "Each harvest and removal"
       temporal_coverage: "Complete crop cycle"
       site_scope: "Each included field or facility"
-      aggregation_rule: "Sum by fate and destination; estimated amounts remain separately flagged"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale tickets, sampling record, sales or waste transfer record"
     - protocol_id: cp_postharvest_condition
       process_id: "paddy_cultivation_and_farm_gate_handoff"
@@ -590,6 +590,15 @@ dataset_production:
       output: "Allocated inventory and reconciliation"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and production route"
@@ -712,19 +721,19 @@ data_sources:
     used_for: "Conditional AWD field protocol and water-regime observations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:eb57161c009ab86a9aa31971047a067b34e74672a94d4b1fd19e35efe4c8f946"
+  source_sha256: "sha256:d83a5e7d2f7967ff7615b8ee722073d6c6e4e7902514af6420186966546011ef"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6028"
+    - unit_id: "normative_6096"
       family: "system_boundary"
       span:
         start:
-          offset: 6028
-          line: 62
+          offset: 6096
+          line: 66
           column: 1
         end:
-          offset: 8586
-          line: 84
+          offset: 8654
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | Paddy cultivation foreground | Include land or seed-bed preparation, establishment, nutrient and crop-protection management, irrigation and drainage management, other field operations, harvest, threshing, and on-farm cleaning, drying, or storage before handover when performed. | `fao-rice-production-guidelines` |\n| `boundary_upstream_inputs` | Purchased inputs | Link upstream datasets for seed, fertilizers and soil amendments, crop-protection products, irrigation-water supply, fuels, electricity, and other material inputs. | `epd-international-food-beverage-2025-03` |\n| `boundary_direct_field_emissions` | Managed paddy field | Include rice methane and managed-soil direct and indirect N2O; include CO2 from urea and liming where relevant. | `ipcc-2019-cropland-rice`; `ipcc-2019-managed-soils` |\n| `boundary_postharvest_condition` | On-farm post-harvest operations | Include cleaning, drying, and storage only when they occur before the declared farm-gate handover; identify their energy, losses, duration, and final moisture. | `fao-rice-postharvest-operations` |\n| `boundary_exclusions` | Downstream activities | Exclude husking, milling, parboiling, off-farm processing, consumer packaging, and transport after farm-gate handover. | `epd-international-food-beverage-2025-03` |\n| `boundary_same_category_input` | Re-entering paddy or seed | Treat externally supplied seed as an upstream product input. Do not count internally retained seed or recirculating paddy both as output and purchased input; document the accounting treatment. | `fao-rice-production-guidelines` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Managed field available immediately before the first land-preparation or seed-bed activity attributable to the crop cycle |\n| starting_condition_role | Foreground crop-cycle start; prior land-use change is separately assessed and linked when applicable |\n| product_classification_scope | CPC 3.0 `01132` only |\n| recursive_input_rule | Purchased inputs cross the foreground boundary once and require upstream datasets; internal recirculation is recorded without double counting |\n| upstream_dataset_requirement | Use geography-, technology-, and time-representative upstream datasets and disclose substitutions or proxies |\n| disclosure | Declare all included on-farm post-harvest operations, excluded activities, cut-offs, and any boundary deviations |\n\n"
       headings:
@@ -743,12 +752,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6028
-              line: 62
+              offset: 6096
+              line: 66
               column: 1
             end:
-              offset: 6049
-              line: 62
+              offset: 6117
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -763,16 +772,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20864"
+    - unit_id: "normative_21996"
       family: "allocation"
       span:
         start:
-          offset: 20864
-          line: 309
+          offset: 21996
+          line: 339
           column: 1
         end:
-          offset: 22199
-          line: 319
+          offset: 23331
+          line: 349
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | Multi-output operations | First avoid allocation by process subdivision or system expansion where technically justified and consistently modelled. | `eu-pef-2021-2279` |\n| `allocation_residue_status` | Straw and other residues | Straw retained, incorporated, or burned in-field is not a co-product output; record its fate and associated inputs or emissions. Straw leaving as a product or waste must be classified by actual destination. | `ipcc-2019-managed-soils` |\n| `allocation_physical_relation` | Unavoidable allocation | If allocation cannot be avoided, use a relevant underlying physical relationship between inputs, outputs, and functions and document it. | `eu-pef-2021-2279` |\n| `allocation_other_relation` | No defensible physical relation | Use another relationship, including economic allocation, only when a physical relationship is not possible; disclose prices, reference period, and a sensitivity result. | `eu-pef-2021-2279` |\n| `allocation_disclosure` | All allocated datasets | Report unallocated totals, allocation factors, allocated totals, method rationale, and mass-balance reconciliation. This PCR prescribes no universal straw allocation factor. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -791,12 +800,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20864
-              line: 309
+              offset: 21996
+              line: 339
               column: 1
             end:
-              offset: 20904
-              line: 309
+              offset: 22036
+              line: 339
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -811,16 +820,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30886"
+    - unit_id: "normative_32707"
       family: "validation"
       span:
         start:
-          offset: 30886
-          line: 358
+          offset: 32707
+          line: 389
           column: 1
         end:
-          offset: 33438
-          line: 372
+          offset: 35259
+          line: 403
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Dataset identity | Fail if the product is seed rice, husked, milled, broken, parboiled, or otherwise outside CPC 01132, or if the reference flow UUID is not `bdbb913b-620c-42a0-baf6-c5802a2b6c4b`. | `epd-international-food-beverage-2025-03` |\n| `validate_reference_mass` | Quantitative reference | Fail if the reference output is not 1,000 kg as-received wet mass using the specified Mass property and Units of mass group, or if moisture basis is absent. | `fao-rice-postharvest-operations` |\n| `validate_qualifiers` | Required metadata | Fail if any required reference-flow qualifier is missing; report whether the absence blocks comparability or calculation. | `fao-rice-production-guidelines`; `ipcc-2019-cropland-rice` |\n| `validate_boundary` | Included and excluded activities | Fail if a required foreground operation or applicable direct field emission is omitted without justification, or if downstream milling or off-farm processing is included without an explicit boundary deviation. | `fao-rice-production-guidelines`; `ipcc-2019-managed-soils` |\n| `validate_activity_data` | Foreground records | Fail if seed, material, water, energy, output, or residue records rely on an unlabelled default; flag missing calibration, unit basis, time, field, or product identity. | `fao-rice-production-guidelines`; `irri-alternate-wetting-drying` |\n| `validate_emissions` | CH4, N2O, and lime/urea CO2 | Fail if applicable direct emissions are absent, double counted, or calculated without traceable activity data, tier, factors, equations, and normalization. | `ipcc-2019-cropland-rice`; `ipcc-2019-managed-soils` |\n| `validate_allocation` | Co-products and residues | Fail if allocation is used before avoidance is considered, residue status is unclear, factors do not reconcile, or an economic method lacks price-period disclosure and sensitivity. | `eu-pef-2021-2279` |\n| `validate_storage_ready` | Storage-ready claim | When storage-ready paddy is claimed, fail if measured moisture exceeds 14% wet basis or if drying timing and storage status are not recorded. Do not apply this rule to paddy explicitly declared as harvested or otherwise not storage-ready. | `fao-rice-postharvest-operations` |\n| `validate_traceability` | Sources and calculations | Fail if source IDs, TianGong flow UUIDs, foreground records, conversion factors, or calculation workbooks cannot be traced to the submitted data package. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -839,12 +848,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30886
-              line: 358
+              offset: 32707
+              line: 389
               column: 1
             end:
-              offset: 30908
-              line: 358
+              offset: 32729
+              line: 389
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -863,311 +872,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 6122
-          line: 66
+          offset: 6190
+          line: 70
           column: 1
         end:
-          offset: 6473
-          line: 66
+          offset: 6541
+          line: 70
           column: 352
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 6474
-          line: 67
+          offset: 6542
+          line: 71
           column: 1
         end:
-          offset: 6733
-          line: 67
+          offset: 6801
+          line: 71
           column: 260
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_field_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 6734
-          line: 68
+          offset: 6802
+          line: 72
           column: 1
         end:
-          offset: 6962
-          line: 68
+          offset: 7030
+          line: 72
           column: 229
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_postharvest_condition"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 6963
-          line: 69
+          offset: 7031
+          line: 73
           column: 1
         end:
-          offset: 7231
-          line: 69
+          offset: 7299
+          line: 73
           column: 269
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 7232
-          line: 70
+          offset: 7300
+          line: 74
           column: 1
         end:
-          offset: 7446
-          line: 70
+          offset: 7514
+          line: 74
           column: 215
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_same_category_input"
       identity_kind: "explicit"
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 7447
-          line: 71
+          offset: 7515
+          line: 75
           column: 1
         end:
-          offset: 7739
-          line: 71
+          offset: 7807
+          line: 75
           column: 293
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_20864"
+      unit_id: "normative_21996"
       source_span:
         start:
-          offset: 20977
-          line: 313
+          offset: 22109
+          line: 343
           column: 1
         end:
-          offset: 21173
-          line: 313
+          offset: 22305
+          line: 343
           column: 197
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_20864"
+      unit_id: "normative_21996"
       source_span:
         start:
-          offset: 21174
-          line: 314
+          offset: 22306
+          line: 344
           column: 1
         end:
-          offset: 21469
-          line: 314
+          offset: 22601
+          line: 344
           column: 296
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_20864"
+      unit_id: "normative_21996"
       source_span:
         start:
-          offset: 21470
-          line: 315
+          offset: 22602
+          line: 345
           column: 1
         end:
-          offset: 21689
-          line: 315
+          offset: 22821
+          line: 345
           column: 220
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_20864"
+      unit_id: "normative_21996"
       source_span:
         start:
-          offset: 21690
-          line: 316
+          offset: 22822
+          line: 346
           column: 1
         end:
-          offset: 21947
-          line: 316
+          offset: 23079
+          line: 346
           column: 258
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_20864"
+      unit_id: "normative_21996"
       source_span:
         start:
-          offset: 21948
-          line: 317
+          offset: 23080
+          line: 347
           column: 1
         end:
-          offset: 22197
-          line: 317
+          offset: 23329
+          line: 347
           column: 250
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 30981
-          line: 362
+          offset: 32802
+          line: 393
           column: 1
         end:
-          offset: 31247
-          line: 362
+          offset: 33068
+          line: 393
           column: 267
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 31248
-          line: 363
+          offset: 33069
+          line: 394
           column: 1
         end:
-          offset: 31497
-          line: 363
+          offset: 33318
+          line: 394
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 31498
-          line: 364
+          offset: 33319
+          line: 395
           column: 1
         end:
-          offset: 31729
-          line: 364
+          offset: 33550
+          line: 395
           column: 232
     - pointer: "/validation_rules/3"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 31730
-          line: 365
+          offset: 33551
+          line: 396
           column: 1
         end:
-          offset: 32062
-          line: 365
+          offset: 33883
+          line: 396
           column: 333
     - pointer: "/validation_rules/4"
       rule_id: "validate_activity_data"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 32063
-          line: 366
+          offset: 33884
+          line: 397
           column: 1
         end:
-          offset: 32351
-          line: 366
+          offset: 34172
+          line: 397
           column: 289
     - pointer: "/validation_rules/5"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 32352
-          line: 367
+          offset: 34173
+          line: 398
           column: 1
         end:
-          offset: 32619
-          line: 367
+          offset: 34440
+          line: 398
           column: 268
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 32620
-          line: 368
+          offset: 34441
+          line: 399
           column: 1
         end:
-          offset: 32876
-          line: 368
+          offset: 34697
+          line: 399
           column: 257
     - pointer: "/validation_rules/7"
       rule_id: "validate_storage_ready"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 32877
-          line: 369
+          offset: 34698
+          line: 400
           column: 1
         end:
-          offset: 33204
-          line: 369
+          offset: 35025
+          line: 400
           column: 328
     - pointer: "/validation_rules/8"
       rule_id: "validate_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 33205
-          line: 370
+          offset: 35026
+          line: 401
           column: 1
         end:
-          offset: 33436
-          line: 370
+          offset: 35257
+          line: 401
           column: 232
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 6028
-          line: 62
+          offset: 6096
+          line: 66
           column: 1
         end:
-          offset: 6049
-          line: 62
+          offset: 6117
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6028"
+      unit_id: "normative_6096"
       source_span:
         start:
-          offset: 7767
-          line: 75
+          offset: 7835
+          line: 79
           column: 1
         end:
-          offset: 8584
-          line: 82
+          offset: 8652
+          line: 86
           column: 130
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20864"
+      unit_id: "normative_21996"
       source_span:
         start:
-          offset: 20864
-          line: 309
+          offset: 21996
+          line: 339
           column: 1
         end:
-          offset: 20904
-          line: 309
+          offset: 22036
+          line: 339
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30886"
+      unit_id: "normative_32707"
       source_span:
         start:
-          offset: 30886
-          line: 358
+          offset: 32707
+          line: 389
           column: 1
         end:
-          offset: 30908
-          line: 358
+          offset: 32729
+          line: 389
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1176,5 +1185,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:eb57161c009ab86a9aa31971047a067b34e74672a94d4b1fd19e35efe4c8f946"
-  generated_content_sha256: "sha256:6f71f7d4a9fc30623065782a50095fc466e067f512aa8aee227d41bd84927044"
+    sha256: "sha256:d83a5e7d2f7967ff7615b8ee722073d6c6e4e7902514af6420186966546011ef"
+  generated_content_sha256: "sha256:09eca7e1b19b544d8ee38e95eb4f672719b5449bab0c34337a9508d737f9db4e"

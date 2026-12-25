@@ -33,11 +33,11 @@ Electric blankets and any product incorporating an electrical device or electric
 | How much | 1 kg net mass of finished saleable product |
 | How well | conforms to the declared fibre composition, construction, dimensions, mass per item, finishing route, and applicable fitness-for-use specification |
 | How long or cycle | factory-gate product; service life is not asserted by this mass-based production reference |
-| reference_flow_link | the reference amount is the dry net mass of the quality-released product before optional transport packaging |
+| reference_flow_link | `reference_blanket_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Blanket `b7478885-d1a2-4ced-9240-4737fc0b8020` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Electric blankets and any product incorporating an electrical device or electric
 | Required qualifiers | fibre composition by mass; textile construction; finishing route and applied functional finishes; finished dimensions; mass per item; moisture-conditioning basis; packaging state; production geography and reference year |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — the reference amount is the dry net mass of the quality-released product before optional transport packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -96,13 +98,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the specific received textile that becomes the blanket body, including fibre composition, construction, finish, supplier lot, and conditioned mass. Its UUID remains unresolved because generic fabric records do not preserve these qualifiers.
 
+Source basis — per kg conditioned blanket body textile released to cutting.
+
 - Selected flow: Ready-to-make blanket body textile
 - Flow property / unit: Mass / kg
 - Amount rule: weigh or reconcile supplier-certified conditioned textile mass received for the declared product lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conditioned blanket body textile released to cutting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `eu-ecolabel-textiles-2014`
@@ -119,13 +123,15 @@ Record the specific received textile that becomes the blanket body, including fi
 
 This intermediate is the measured textile released after quarantine, identification, and conditioning; it is distinct from generic fabric and therefore remains UUID-unresolved.
 
+Source basis — per kg conditioned blanket body textile released to cutting.
+
 - Selected flow: Conditioned blanket body textile
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned mass released to cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conditioned blanket body textile released to cutting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources:
@@ -144,13 +150,15 @@ This intermediate is the measured textile released after quarantine, identificat
 
 Record the conditioned material issued to cutting by product lot; the unresolved UUID must match the output identity declared by the preceding process.
 
+Source basis — per kg unfinished blanket output.
+
 - Selected flow: Conditioned blanket body textile
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned textile issued to cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unfinished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources:
@@ -159,13 +167,15 @@ Record the conditioned material issued to cutting by product lot; the unresolved
 
 Record each actual sewing-thread material and linear-density specification separately in the foreground package; this card represents the single sewing-thread exchange used for the declared product.
 
+Source basis — per kg unfinished blanket output.
+
 - Selected flow: Sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: weigh issued thread less returned usable thread, or convert verified length by supplier linear density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unfinished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources:
@@ -174,13 +184,15 @@ Record each actual sewing-thread material and linear-density specification separ
 
 Record metered purchased electricity for cutting, sewing, trimming, and local extraction. The UUID is unresolved until voltage level and supply geography are matched to one compatible public flow.
 
+Source basis — per kg unfinished blanket output.
+
 - Selected flow: Purchased grid electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity; otherwise reconciled site-meter electricity allocated by documented machine runtime and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfinished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `eu-textiles-bat-2022`
@@ -197,13 +209,15 @@ Record metered purchased electricity for cutting, sewing, trimming, and local ex
 
 Record the mass of assembled blanket output before any declared wet finishing and final packaging; no exact public intermediate identity was verified.
 
+Source basis — per kg unfinished blanket output.
+
 - Selected flow: Unfinished assembled blanket
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output from cutting and make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unfinished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources:
@@ -214,13 +228,15 @@ Record the mass of assembled blanket output before any declared wet finishing an
 
 Record separately weighed blanket-body offcuts leaving cutting as a waste flow; reusable components returned to production are internal loops, not waste outputs.
 
+Source basis — per kg unfinished blanket output.
+
 - Selected flow: Waste fiber fabric `cd3a2b81-3287-457e-9501-2a39f59cec99`
 - Flow property / unit: Mass / kg
 - Amount rule: measured offcut mass by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unfinished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources:
@@ -237,13 +253,15 @@ Record separately weighed blanket-body offcuts leaving cutting as a waste flow; 
 
 Record the unfinished blanket entering the specific wet-finishing route; the intermediate UUID remains unresolved.
 
+Source basis — per kg dry wet-finished blanket output.
+
 - Selected flow: Unfinished assembled blanket
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass charged to the wet-finishing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dry wet-finished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_process_batch`
 - Sources: `jrc-textiles-bref-2023`
@@ -252,13 +270,15 @@ Record the unfinished blanket entering the specific wet-finishing route; the int
 
 Record water entering washing, preparation, finishing, and rinsing from meters or batch recipes, without merging it with wastewater output.
 
+Source basis — per kg dry wet-finished blanket output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered or tank-volume water charged to included wet operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dry wet-finished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_process_batch`
 - Sources: `eu-textiles-bat-2022`; `ifc-textile-ehs-2007`
@@ -267,13 +287,15 @@ Record water entering washing, preparation, finishing, and rinsing from meters o
 
 Record the formulated liquid detergent charged to the blanket washing operation; other chemicals must be added as separate atomic exchanges.
 
+Source basis — per kg dry wet-finished blanket output.
+
 - Selected flow: Liquid Detergent `c1214ed0-28a4-4273-a8c9-a4f29351747a`
 - Flow property / unit: Mass / kg
 - Amount rule: batch issue or dosing-system mass for the declared product lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dry wet-finished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_dosing`
 - Sources: `eu-ecolabel-textiles-2014`; `eu-textiles-bat-2022`
@@ -282,13 +304,15 @@ Record the formulated liquid detergent charged to the blanket washing operation;
 
 Record the single formulated finishing agent used for the declared blanket route, with product name, function, composition disclosure, and batch dose; additional agents require additional cards in the foreground package.
 
+Source basis — per kg dry wet-finished blanket output.
+
 - Selected flow: Textile finishing agent `2289d57c-b3aa-4288-a69c-c0f7aa016702`
 - Flow property / unit: Mass / kg
 - Amount rule: batch issue or calibrated dosing-system mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dry wet-finished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_dosing`
 - Sources: `eu-ecolabel-textiles-2014`; `eu-textiles-bat-2022`
@@ -297,13 +321,15 @@ Record the single formulated finishing agent used for the declared blanket route
 
 Record purchased steam crossing the site boundary for wet processing or drying; exclude steam generated inside the separately modelled on-site heat process.
 
+Source basis — per kg dry wet-finished blanket output.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Mass / kg
 - Amount rule: metered steam mass supplied to the included wet-finishing and drying operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dry wet-finished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `eu-textiles-bat-2022`
@@ -320,13 +346,15 @@ Record purchased steam crossing the site boundary for wet processing or drying; 
 
 Record the dry, conditioned blanket leaving the declared wet-finishing route; the UUID remains unresolved until an exact intermediate record exists.
 
+Source basis — per kg dry wet-finished blanket output.
+
 - Selected flow: Wet-finished blanket
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry conditioned output accepted for inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dry wet-finished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_process_batch`
 - Sources:
@@ -337,13 +365,15 @@ Record the dry, conditioned blanket leaving the declared wet-finishing route; th
 
 Record wastewater transferred to on-site or off-site treatment, preserving the discharge/treatment route and the batch or meter link.
 
+Source basis — per kg dry wet-finished blanket output.
+
 - Selected flow: Wastewater, textile process (to water) `48438fa9-4988-405c-ba44-646f134e2ecc`
 - Flow property / unit: Mass / kg
 - Amount rule: measured wastewater mass or measured volume converted with documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dry wet-finished blanket output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022`; `ifc-textile-ehs-2007`
@@ -360,12 +390,14 @@ Record wastewater transferred to on-site or off-site treatment, preserving the d
 
 Record natural gas consumed for direct or indirect process heat from calibrated fuel meters or reconciled invoices; do not combine it with purchased steam.
 
+Source basis — per MJ gross calorific value natural gas consumed.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Flow property / unit: Gross calorific value / MJ
 - Amount rule: metered gas quantity converted with the supplier gross calorific value for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ gross calorific value natural gas consumed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_combustion`
@@ -387,12 +419,14 @@ Record natural gas consumed for direct or indirect process heat from calibrated 
 
 Record direct fossil carbon dioxide from the same natural-gas inventory using a measured stack result or an explicitly documented accepted combustion-factor calculation.
 
+Source basis — per MJ gross calorific value natural gas consumed.
+
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or calculated from metered fuel and a documented accepted factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ gross calorific value natural gas consumed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_combustion`
@@ -413,7 +447,7 @@ Record the dry blanket released to final inspection; for routes without wet fini
 - Amount rule: measured net mass entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished blanket output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -428,7 +462,7 @@ Record electricity for inspection, folding, labelling, sealing, and packing; the
 - Amount rule: submetered electricity; otherwise reconciled site-meter electricity allocated by documented runtime and load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net finished blanket output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -443,7 +477,7 @@ Record the mass of corrugated board boxes consumed for the declared saleable pac
 - Amount rule: issued packaging mass less unused returns, reconciled to packed units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished blanket output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -458,7 +492,7 @@ Record the single polyethylene film exchange used for bags, sleeves, or wrapping
 - Amount rule: issued film mass less unused returns, reconciled to packed units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished blanket output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -473,7 +507,7 @@ Record paper labels attached to or packed with the declared product, converting 
 - Amount rule: issued label count multiplied by verified mass per label, less unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished blanket output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -491,12 +525,14 @@ Record paper labels attached to or packed with the declared product, converting 
 
 This is the declared reference product after final inspection, at dry net mass and with its packaging state separately disclosed.
 
+Output measurement — measured dry net mass of quality-released blanket output.
+
 - Selected flow: Blanket `b7478885-d1a2-4ced-9240-4737fc0b8020`
 - Flow property / unit: Mass / kg
-- Amount rule: measured dry net mass of quality-released blanket output
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net finished blanket output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -521,14 +557,14 @@ This is the declared reference product after final inspection, at dry net mass a
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `material_receipt_conditioning` | received and conditioned textile mass | weighbridge, scale, receipt, and lot release records | material identity, fibre composition, construction, supplier lot, gross mass, tare, conditioned mass, moisture basis, release status | calibrated weighing and lot reconciliation | kg | each receipt and release lot | representative reporting year | all supplying stores and conditioning areas serving the product | sum accepted lot mass and reconcile opening stock plus receipts minus issues and closing stock | scale calibration, supplier specification, lot traceability, stock reconciliation |
-| `cp_cutting_mass_balance` | `cutting_makeup` | textile, thread, output, and offcut mass | issue, return, scale, and production records | SKU, lot, issued textile, returned textile, thread issue/return, accepted output, offcuts, rejects | calibrated weighing; verified thread length-to-mass conversion only where weighing is impracticable | kg | each production lot | representative reporting year | all cutting and make-up lines | reconcile material inputs with accepted output, offcuts, rejects, and inventory change | scale calibration, batch reconciliation, exception log |
-| `cp_wet_process_batch` | `wet_finishing_drying` | blanket and process-water balance | batch sheet, water meter, tank level, and conditioned mass records | route, batch, textile charge, water meter start/end, tank volume, dry output, moisture basis | batch-linked meters and calibrated weighing | kg | each wet-process batch | representative reporting year | all included wet-finishing and drying equipment | sum batch records and normalize by accepted dry output | meter calibration, recipe version, mass/water reconciliation |
-| `cp_chemical_dosing` | `wet_finishing_drying` | detergent and finishing-agent dose | recipe, issue, return, and dosing-system records | product name, supplier, function, composition/SDS reference, batch, dose, returned quantity | calibrated dosing system or issue-minus-return weighing | kg | each batch | representative reporting year | all chemical preparation and dosing points | sum net dose by named chemical and product route | calibration, approved recipe, purchase/stock reconciliation, SDS |
-| `cp_wastewater_records` | `wet_finishing_drying` | wastewater to treatment | flow meter, batch discharge, treatment transfer, and sampling records | route, volume or mass, density if converted, destination, sampling time, monitored parameters | continuous meter or batch tank measurement linked to discharge route | kg | each batch or continuous meter interval | representative reporting year | all included wet-process discharges | sum by treatment destination; convert volume only with documented density | meter calibration, sample chain of custody, influent/effluent reconciliation |
-| `cp_energy_records` | `cutting_makeup` | purchased electricity and steam | utility meters, invoices, runtime, and load records | meter start/end, carrier, voltage or steam condition, runtime, load, allocation driver, product output | submeter; otherwise reconciled site meter with documented causal allocation | kWh or kg | meter interval and monthly reconciliation | representative reporting year | all included equipment and utility headers | sum direct readings; allocate documented shared remainder and reconcile to invoice/site meter | meter calibration, invoice reconciliation, allocation worksheet |
-| `cp_fuel_combustion` | `onsite_heat_generation` | natural gas and direct fossil CO2 | fuel meter, supplier calorific value, stack measurement, and calculation record | gas quantity, unit, gross calorific value, meter period, equipment, operating hours, measured emission or factor identity | calibrated fuel meter plus stack result or documented accepted factor calculation | MJ and kg | meter interval and reporting period | representative reporting year | all on-site combustion serving included operations | convert each period to MJ GCV and link emissions to the same fuel inventory | meter calibration, supplier certificate, stack report or factor provenance, reconciliation |
-| `cp_packaging_release` | `inspection_packaging` | packaging inputs and reference output | packaging issue/return, label count, scale, inspection, and release records | SKU, lot, blanket count, net product mass, box mass, film mass, label count/mass, rejected units, packaging state | calibrated weighing plus count-to-mass conversion from verified component mass | kg | each packing lot | representative reporting year | all inspection and packing lines | reconcile net released product and each packaging material separately | scale calibration, component specification, release record, packaging reconciliation |
+| `cp_material_mass_balance` | `material_receipt_conditioning` | received and conditioned textile mass | weighbridge, scale, receipt, and lot release records | material identity, fibre composition, construction, supplier lot, gross mass, tare, conditioned mass, moisture basis, release status | calibrated weighing and lot reconciliation. sum accepted lot mass and reconcile opening stock plus receipts minus issues and closing stock | kg | each receipt and release lot | representative reporting year | all supplying stores and conditioning areas serving the product | per 1 kg reference flow | scale calibration, supplier specification, lot traceability, stock reconciliation |
+| `cp_cutting_mass_balance` | `cutting_makeup` | textile, thread, output, and offcut mass | issue, return, scale, and production records | SKU, lot, issued textile, returned textile, thread issue/return, accepted output, offcuts, rejects | calibrated weighing; verified thread length-to-mass conversion only where weighing is impracticable. reconcile material inputs with accepted output, offcuts, rejects, and inventory change | kg | each production lot | representative reporting year | all cutting and make-up lines | per 1 kg reference flow | scale calibration, batch reconciliation, exception log |
+| `cp_wet_process_batch` | `wet_finishing_drying` | blanket and process-water balance | batch sheet, water meter, tank level, and conditioned mass records | route, batch, textile charge, water meter start/end, tank volume, dry output, moisture basis | batch-linked meters and calibrated weighing. sum batch records and normalize by accepted dry output | kg | each wet-process batch | representative reporting year | all included wet-finishing and drying equipment | per 1 kg reference flow | meter calibration, recipe version, mass/water reconciliation |
+| `cp_chemical_dosing` | `wet_finishing_drying` | detergent and finishing-agent dose | recipe, issue, return, and dosing-system records | product name, supplier, function, composition/SDS reference, batch, dose, returned quantity | calibrated dosing system or issue-minus-return weighing. sum net dose by named chemical and product route | kg | each batch | representative reporting year | all chemical preparation and dosing points | per 1 kg reference flow | calibration, approved recipe, purchase/stock reconciliation, SDS |
+| `cp_wastewater_records` | `wet_finishing_drying` | wastewater to treatment | flow meter, batch discharge, treatment transfer, and sampling records | route, volume or mass, density if converted, destination, sampling time, monitored parameters | continuous meter or batch tank measurement linked to discharge route. sum by treatment destination; convert volume only with documented density | kg | each batch or continuous meter interval | representative reporting year | all included wet-process discharges | per 1 kg reference flow | meter calibration, sample chain of custody, influent/effluent reconciliation |
+| `cp_energy_records` | `cutting_makeup` | purchased electricity and steam | utility meters, invoices, runtime, and load records | meter start/end, carrier, voltage or steam condition, runtime, load, allocation driver, product output | submeter; otherwise reconciled site meter with documented causal allocation. sum direct readings; allocate documented shared remainder and reconcile to invoice/site meter | kWh or kg | meter interval and monthly reconciliation | representative reporting year | all included equipment and utility headers | per 1 kg reference flow | meter calibration, invoice reconciliation, allocation worksheet |
+| `cp_fuel_combustion` | `onsite_heat_generation` | natural gas and direct fossil CO2 | fuel meter, supplier calorific value, stack measurement, and calculation record | gas quantity, unit, gross calorific value, meter period, equipment, operating hours, measured emission or factor identity | calibrated fuel meter plus stack result or documented accepted factor calculation. convert each period to MJ GCV and link emissions to the same fuel inventory | MJ and kg | meter interval and reporting period | representative reporting year | all on-site combustion serving included operations | per 1 kg reference flow | meter calibration, supplier certificate, stack report or factor provenance, reconciliation |
+| `cp_packaging_release` | `inspection_packaging` | packaging inputs and reference output | packaging issue/return, label count, scale, inspection, and release records | SKU, lot, blanket count, net product mass, box mass, film mass, label count/mass, rejected units, packaging state | calibrated weighing plus count-to-mass conversion from verified component mass. reconcile net released product and each packaging material separately | kg | each packing lot | representative reporting year | all inspection and packing lines | per 1 kg reference flow | scale calibration, component specification, release record, packaging reconciliation |
 
 ### Calculation Rules
 
@@ -539,6 +575,7 @@ This is the declared reference product after final inspection, at dry net mass a
 | `calc_water_volume_mass` | water and wastewater records | mass = measured volume multiplied by documented density at the applicable condition; retain original volume | volume; density; temperature or declared condition | kg | `iso-14048-2002` |
 | `calc_natural_gas_energy` | natural gas input | energy = metered gas quantity multiplied by supplier gross calorific value for the same reporting period | gas quantity; gross calorific value | MJ GCV | `eu-textiles-bat-2022` |
 | `calc_mass_balance` | material and wet-process batches | reconcile inputs = accepted outputs + wastes + emissions/transfers + inventory change; investigate and disclose unresolved imbalance | measured inputs; outputs; wastes; transfers; inventory change | batch balance and unexplained difference | `eu-textiles-bat-2022`; `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

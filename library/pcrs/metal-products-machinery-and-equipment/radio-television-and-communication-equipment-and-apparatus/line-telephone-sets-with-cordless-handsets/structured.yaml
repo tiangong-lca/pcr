@@ -14,7 +14,7 @@ functional_unit:
   how_much: "The service associated with 1 kg of complete reference product mass for the declared configuration"
   how_well: "The declared base and handset count, radio standard and band, network interface, charging arrangement, battery specification and replaceability, display/keypad functions and supplied accessories are preserved"
   how_long_or_cycle: "One declared reference service life and use profile; manufacturing, distribution, use and end-of-life results are normalized to 1 kg of reference product mass"
-  reference_flow_link: "1 kg of Line telephone sets with cordless handsets ec74af79-0aac-4d55-bf93-f30369e74bfb"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -61,7 +61,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Supplier-specific or technologically representative cradle-to-gate datasets are required for PCBs, display, keypad, housings, acoustic parts, batteries, power supplies, chargers, cables and packaging; identity, geography, technology and time shall be disclosed"
   disclosure: "Declare configuration, included and excluded accessories, production sites, supplier-data substitutions, transport, radio and network interface, power modes and durations, service life, repairs and battery replacements, packaging and end-of-life scenario"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Line telephone sets with cordless handsets"
     uuid: "ec74af79-0aac-4d55-bf93-f30369e74bfb"
@@ -177,7 +177,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -197,7 +197,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -218,7 +218,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -238,7 +238,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -259,7 +259,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -280,7 +280,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -299,7 +299,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -320,13 +320,13 @@ process_inventory:
           flow_ref:
             uuid: "ec74af79-0aac-4d55-bf93-f30369e74bfb"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The accepted unpackaged set is the quantitative reference output. Packaging is reported as a separate input and downstream waste."
+          description: "The accepted unpackaged set is the quantitative reference output. Packaging is reported as a separate input and downstream waste. Output measurement — exactly 1 kg after normalization."
           amount:
-            expression: "exactly 1 kg after normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -344,7 +344,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -363,13 +363,13 @@ process_inventory:
           name: "Mode-specific freight transport service"
           flow_type: "product"
           property_unit: "Transport service / tonne-km"
-          description: "Record each actual transport leg for the packaged set from the final logistics platform to the place of use."
+          description: "Record each actual transport leg for the packaged set from the final logistics platform to the place of use. Source basis — per 1 kg accepted unpackaged set."
           amount:
             expression: "packaged shipment mass in tonnes multiplied by route distance in km for each transport leg"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -396,7 +396,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg accepted unpackaged set"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -421,7 +421,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "declared reference service life per 1 kg product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -451,7 +451,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "declared reference service life per 1 kg product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -481,7 +481,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "declared reference service life per 1 kg product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -501,7 +501,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "declared reference service life per 1 kg product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -530,7 +530,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "declared reference service life per 1 kg product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -551,13 +551,13 @@ process_inventory:
           name: "Mode-specific waste collection transport service"
           flow_type: "product"
           property_unit: "Transport service / tonne-km"
-          description: "Record transport from the collection point to dismantling and final treatment using the declared geography and routes."
+          description: "Record transport from the collection point to dismantling and final treatment using the declared geography and routes. Source basis — per 1 kg discarded reference product."
           amount:
             expression: "transported waste mass in tonnes multiplied by route distance in km"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg discarded reference product"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -577,7 +577,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg product placed on the market"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -601,7 +601,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg discarded reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -622,7 +622,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg discarded reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -661,72 +661,72 @@ dataset_production:
       flow_role: "configuration, components and packaging"
       record_type: "controlled BOM, supplier declaration and measured mass record"
       raw_fields: "model and revision; base count; handset count; component and material identity; part and supplier; PCB count and mass; display/keypad/acoustic parts; housing material; battery chemistry, capacity, size, count and replaceability; power and charging equipment; cable/accessory count; product mass; packaging material and mass"
-      collection_method: "Freeze one saleable configuration, verify against teardown or incoming inspection, weigh product and packaging separately, and reconcile the BOM"
+      collection_method: "Freeze one saleable configuration, verify against teardown or incoming inspection, weigh product and packaging separately, and reconcile the BOM. normalize each mass to accepted unpackaged product kg; keep site and supplier strata before aggregation"
       unit: "kg, count, V, Ah or Wh as applicable"
       frequency: "each model revision and representative production batch"
       temporal_coverage: "declared representative production period"
       site_scope: "every final assembly site and material supplier represented"
-      aggregation_rule: "normalize each mass to accepted unpackaged product kg; keep site and supplier strata before aggregation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "signed BOM revision, scale calibration, supplier specification, teardown or incoming-inspection record and mass reconciliation"
     - protocol_id: cp_assembly_energy_and_waste
       process_id: "final_assembly_and_packaging"
       flow_role: "assembly electricity and waste"
       record_type: "meter, invoice, production and waste records"
       raw_fields: "meter start and end; production quantity and mass; accepted output; rejects; rework; waste stream and destination"
-      collection_method: "Submeter where feasible; otherwise allocate documented site records using the approved allocation rule"
+      collection_method: "Submeter where feasible; otherwise allocate documented site records using the approved allocation rule. subtract documented non-product loads where separately metered, allocate shared loads, and divide by accepted product mass"
       unit: "kWh, kg"
       frequency: "each production reporting period"
       temporal_coverage: "declared period representative of normal production"
       site_scope: "every final assembly and test site represented"
-      aggregation_rule: "subtract documented non-product loads where separately metered, allocate shared loads, and divide by accepted product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter and scale calibration, invoice reconciliation, production logs and waste transfer records"
     - protocol_id: cp_distribution_records
       process_id: "distribution"
       flow_role: "routes and packaging fate"
       record_type: "shipment and logistics records"
       raw_fields: "packaged mass; origin; destination; mode; distance; load factor; returned or reusable packaging; packaging treatment"
-      collection_method: "Use actual shipment records; identify every leg and packaging handoff"
+      collection_method: "Use actual shipment records; identify every leg and packaging handoff. calculate each leg separately and sum after normalization to unpackaged product kg"
       unit: "kg, km, tonne-km"
       frequency: "representative shipments and whenever routes change"
       temporal_coverage: "declared sales and distribution period"
       site_scope: "target-market routes represented"
-      aggregation_rule: "calculate each leg separately and sum after normalization to unpackaged product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "freight documents, route source, mass record and packaging return evidence"
     - protocol_id: cp_power_mode_records
       process_id: "use_and_charging"
       flow_role: "standby, call and charging electricity"
       record_type: "laboratory power test and use-profile record"
       raw_fields: "base and cradle count; firmware and factory settings; landline interface; radio standard and frequency band; supply voltage and frequency; handset position; battery state; display/audio mode; standby, call and charging power; stabilization and averaging interval; hours by mode; service life; electricity geography"
-      collection_method: "Measure the saleable configuration with calibrated instruments and retain separate results for base standby with handset on and off, each separate cradle, active call and charging"
+      collection_method: "Measure the saleable configuration with calibrated instruments and retain separate results for base standby with handset on and off, each separate cradle, active call and charging. calculate mode electricity separately, sum over the service life, and divide by unpackaged product mass"
       unit: "W, h, kWh"
       frequency: "each hardware, firmware, power-supply or configuration revision"
       temporal_coverage: "test date plus declared service-life use scenario"
       site_scope: "each target-market electrical and radio configuration represented"
-      aggregation_rule: "calculate mode electricity separately, sum over the service life, and divide by unpackaged product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "test report, instrument calibration, configuration photographs, firmware record and use-scenario source"
     - protocol_id: cp_repair_and_replacement_records
       process_id: "use_and_charging"
       flow_role: "batteries and replacement parts"
       record_type: "service, warranty, supplier and scenario records"
       raw_fields: "part type; battery chemistry, size, capacity and mass; replacement cause; replacement count; service-life timing; replaced-part destination"
-      collection_method: "Use observed service records when available; otherwise declare the reviewed replacement scenario without presenting it as an observed rate"
+      collection_method: "Use observed service records when available; otherwise declare the reviewed replacement scenario without presenting it as an observed rate. multiply part mass by documented replacements and keep batteries separate from other parts"
       unit: "kg, count"
       frequency: "each model and service-life scenario update"
       temporal_coverage: "declared service life"
       site_scope: "target market and repair channel represented"
-      aggregation_rule: "multiply part mass by documented replacements and keep batteries separate from other parts"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "service logs, warranty summary, spare-part specification and scenario approval"
     - protocol_id: cp_end_of_life_scenario
       process_id: "end_of_life"
       flow_role: "collection, dismantling and treatment"
       record_type: "operator mass balance and route record"
       raw_fields: "collection rate; transport; reuse; battery, PCB, display, cable and plastic separation; recovered fractions; residual treatment; geography"
-      collection_method: "Prefer operator-specific data; otherwise use a documented geographically representative treatment scenario and disclose substitutions"
+      collection_method: "Prefer operator-specific data; otherwise use a documented geographically representative treatment scenario and disclose substitutions. reconcile incoming discarded mass with reuse, recovered outputs, regulated fractions, emissions and final residues"
       unit: "kg, km, tonne-km"
       frequency: "each treatment scenario or operator update"
       temporal_coverage: "declared scenario reference period"
       site_scope: "market-specific collection and treatment system"
-      aggregation_rule: "reconcile incoming discarded mass with reuse, recovered outputs, regulated fractions, emissions and final residues"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "operator report, weighing records, permits, chain-of-custody documents and mass balance"
   calculation_rules:
     - id: calc_component_normalization
@@ -898,19 +898,19 @@ data_sources:
     used_for: "ICT-specific LCA framing, life-cycle inventory, data quality, uncertainty and reporting"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7a22653b6eee0ec5f2f6d00b6ea8cf84bf2add61b3d6035507fb6a29a5a837ea"
+  source_sha256: "sha256:207f61ff293f8591dab00a1d1dddfd9fc0c1d8113f825e976a3705d085c1b850"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7324"
+    - unit_id: "normative_7368"
       family: "system_boundary"
       span:
         start:
-          offset: 7324
-          line: 64
+          offset: 7368
+          line: 66
           column: 1
         end:
-          offset: 10918
-          line: 87
+          offset: 10962
+          line: 89
           column: 1
       markdown: "## 5. System Boundary\n\nThe required boundary is cradle-to-grave for the declared complete set. It includes raw-material and component production, PCB assembly, housing and keypad manufacture, display and acoustic subassemblies, rechargeable batteries, external power supplies and charging equipment, final assembly and testing, packaging, distribution, electricity during standby, calling and charging over the declared service life, replacement batteries and other declared replacement parts, collection, dismantling, recycling, recovery and final treatment.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified materials and supplier components at their production origin, with final-manufacturing-site records for assembly, testing and packaging |\n| starting_condition_role | Cradle-to-grave electronic product system with primary foreground assembly data and traceable upstream component datasets |\n| product_classification_scope | Complete fixed-line cordless telephone sets semantically equivalent to CPC 3.0 code 47221; classification is context, not canonical PCR identity |\n| recursive_input_rule | If a complete same-category cordless telephone set crosses the boundary as an input, record it once as a traceable upstream product dataset and do not recursively expand the same PCR inside that dataset |\n| upstream_dataset_requirement | Supplier-specific or technologically representative cradle-to-gate datasets are required for PCBs, display, keypad, housings, acoustic parts, batteries, power supplies, chargers, cables and packaging; identity, geography, technology and time shall be disclosed |\n| disclosure | Declare configuration, included and excluded accessories, production sites, supplier-data substitutions, transport, radio and network interface, power modes and durations, service life, repairs and battery replacements, packaging and end-of-life scenario |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_complete_lifecycle` | declared_product_system | Include manufacturing, distribution, installation where material, use and end-of-life stages; report any optional benefits and loads beyond the system boundary separately. | `pep-pcr-ed4-electrical-electronic`; `itu-t-l1410-2024` |\n| `boundary_configuration_integrity` | reference_configuration | Model one internally consistent base-and-handset configuration. Do not combine a cordless set with cellular phones, corded-only phones or an independent base station. | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3` |\n| `boundary_component_completeness` | manufacturing | Include the declared PCB, display, keypad, housing, acoustic, battery, power-supply, charging, cable, accessory and packaging inventories; justify any missing supplier dataset and retain its mass in the completeness check. | `pep-pcr-ed4-electrical-electronic`; `eu-2023-1670-cordless-phones`; `eu-weee-2012-19-annex-vii` |\n| `boundary_use_modes` | use_stage | Include measured base and cradle standby, active call and battery charging electricity for the declared configuration and use profile; do not substitute a certification limit for measured foreground power. | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3`; `pep-pcr-ed4-electrical-electronic` |\n| `boundary_end_of_life` | end_of_life | Include separate handling of batteries, relevant circuit boards, displays, external cables and other regulated components before downstream recycling, recovery or disposal. | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |\n\n"
       headings:
@@ -929,12 +929,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7324
-              line: 64
+              offset: 7368
+              line: 66
               column: 1
             end:
-              offset: 7345
-              line: 64
+              offset: 7389
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -949,16 +949,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30484"
+    - unit_id: "normative_30387"
       family: "allocation"
       span:
         start:
-          offset: 30484
-          line: 487
+          offset: 30387
+          line: 495
           column: 1
         end:
-          offset: 31635
-          line: 496
+          offset: 31538
+          line: 504
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | foreground_manufacturing | Avoid allocation by separately metering assembly, test, packaging and waste processes for the declared product configuration wherever feasible. | `pep-pcr-ed4-electrical-electronic` |\n| `allocation_physical` | shared_processes | When allocation cannot be avoided, use a physical relationship that represents the shared process, such as accepted product mass, board area, machine time or units produced, and document the choice. | `pep-pcr-ed4-electrical-electronic` |\n| `allocation_economic_fallback` | shared_processes | Use economic allocation only when no defensible physical relationship exists; disclose the prices, period, currency and sensitivity of the result. | `pep-pcr-ed4-electrical-electronic` |\n| `allocation_recycling` | end_of_life | Keep treatment burdens inside the declared end-of-life boundary and report benefits or loads from recovered materials beyond the system boundary separately; do not double count avoided production. | `pep-pcr-ed4-electrical-electronic` |\n\n"
       headings:
@@ -977,12 +977,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30484
-              line: 487
+              offset: 30387
+              line: 495
               column: 1
             end:
-              offset: 30524
-              line: 487
+              offset: 30427
+              line: 495
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -997,16 +997,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40835"
+    - unit_id: "normative_41030"
       family: "validation"
       span:
         start:
-          offset: 40835
-          line: 531
+          offset: 41030
+          line: 541
           column: 1
         end:
-          offset: 43583
-          line: 544
+          offset: 43778
+          line: 554
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope_configuration` | dataset_identity | Fail if the dataset mixes cellular phones, corded-only phones, independent base stations, independent cradles or separately sold handsets with the complete cordless line telephone set. | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3` |\n| `validate_reference_flow` | reference_flow | Require product flow `ec74af79-0aac-4d55-bf93-f30369e74bfb`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` and kg, with exactly 1 kg after normalization. |  |\n| `validate_radio_and_network` | required_qualifiers | Require the base and handset count, landline interface, radio standard, operating frequency band and target market; reject a generic DECT label without the actual market band. | `etsi-en-300-175-1`; `eu-2023-1670-cordless-phones` |\n| `validate_component_and_packaging_inventory` | manufacturing_inventory | Require explicit rows or traceable upstream datasets for PCB assemblies, display, keypad/buttons, housings, acoustic parts, batteries, power supplies, charging equipment, cables and packaging, with packaging mass separate from product mass. | `pep-pcr-ed4-electrical-electronic`; `eu-2023-1670-cordless-phones`; `eu-weee-2012-19-annex-vii` |\n| `validate_power_modes` | use_stage | Require measured base standby, separate-cradle standby where present, active call and charging power, plus mode hours and service life; fail if standby limits or brochure values are substituted for measured lifetime electricity without disclosure. | `eu-2023-1670-cordless-phones`; `energy-star-telephony-v3`; `pep-pcr-ed4-electrical-electronic` |\n| `validate_eu_standby_limits` | eu_market_claim | For products declared compliant with Regulation (EU) 2023/1670, require base-station networked standby at or below 1 W and separate-cradle standby with a charged handset at or below 0.6 W; also retain the required test settings. | `eu-2023-1670-cordless-phones` |\n| `validate_battery_replaceability` | battery_inventory | Require rechargeable battery chemistry, capacity, standardized physical size, count, mass and replacement method. For applicable EU market claims, verify the relevant end-user replacement and spare-part requirements rather than assuming compliance. | `eu-2023-1670-cordless-phones`; `eu-2023-1542-batteries` |\n| `validate_eol_separation` | end_of_life | Require an end-of-life mass balance and separate treatment records for batteries, relevant PCBs, displays, external cables and any brominated-flame-retardant plastics or other regulated fractions present. | `eu-weee-2012-19-annex-vii`; `pep-pcr-ed4-electrical-electronic` |\n\n"
       headings:
@@ -1025,12 +1025,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40835
-              line: 531
+              offset: 41030
+              line: 541
               column: 1
             end:
-              offset: 40857
-              line: 531
+              offset: 41052
+              line: 541
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1049,285 +1049,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 7347
-          line: 66
+          offset: 7391
+          line: 68
           column: 1
         end:
-          offset: 7883
-          line: 66
+          offset: 7927
+          line: 68
           column: 537
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_complete_lifecycle"
       identity_kind: "explicit"
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 9326
-          line: 81
+          offset: 9370
+          line: 83
           column: 1
         end:
-          offset: 9617
-          line: 81
+          offset: 9661
+          line: 83
           column: 292
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_configuration_integrity"
       identity_kind: "explicit"
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 9618
-          line: 82
+          offset: 9662
+          line: 84
           column: 1
         end:
-          offset: 9912
-          line: 82
+          offset: 9956
+          line: 84
           column: 295
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_component_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 9913
-          line: 83
+          offset: 9957
+          line: 85
           column: 1
         end:
-          offset: 10290
-          line: 83
+          offset: 10334
+          line: 85
           column: 378
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_use_modes"
       identity_kind: "explicit"
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 10291
-          line: 84
+          offset: 10335
+          line: 86
           column: 1
         end:
-          offset: 10633
-          line: 84
+          offset: 10677
+          line: 86
           column: 343
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_end_of_life"
       identity_kind: "explicit"
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 10634
-          line: 85
+          offset: 10678
+          line: 87
           column: 1
         end:
-          offset: 10916
-          line: 85
+          offset: 10960
+          line: 87
           column: 283
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_30484"
+      unit_id: "normative_30387"
       source_span:
         start:
-          offset: 30597
-          line: 491
+          offset: 30500
+          line: 499
           column: 1
         end:
-          offset: 30830
-          line: 491
+          offset: 30733
+          line: 499
           column: 234
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_30484"
+      unit_id: "normative_30387"
       source_span:
         start:
-          offset: 30831
-          line: 492
+          offset: 30734
+          line: 500
           column: 1
         end:
-          offset: 31114
-          line: 492
+          offset: 31017
+          line: 500
           column: 284
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_30484"
+      unit_id: "normative_30387"
       source_span:
         start:
-          offset: 31115
-          line: 493
+          offset: 31018
+          line: 501
           column: 1
         end:
-          offset: 31355
-          line: 493
+          offset: 31258
+          line: 501
           column: 241
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_30484"
+      unit_id: "normative_30387"
       source_span:
         start:
-          offset: 31356
-          line: 494
+          offset: 31259
+          line: 502
           column: 1
         end:
-          offset: 31633
-          line: 494
+          offset: 31536
+          line: 502
           column: 278
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 40930
-          line: 535
+          offset: 41125
+          line: 545
           column: 1
         end:
-          offset: 41231
-          line: 535
+          offset: 41426
+          line: 545
           column: 302
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 41232
-          line: 536
+          offset: 41427
+          line: 546
           column: 1
         end:
-          offset: 41489
-          line: 536
+          offset: 41684
+          line: 546
           column: 258
     - pointer: "/validation_rules/2"
       rule_id: "validate_radio_and_network"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 41490
-          line: 537
+          offset: 41685
+          line: 547
           column: 1
         end:
-          offset: 41776
-          line: 537
+          offset: 41971
+          line: 547
           column: 287
     - pointer: "/validation_rules/3"
       rule_id: "validate_component_and_packaging_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 41777
-          line: 538
+          offset: 41972
+          line: 548
           column: 1
         end:
-          offset: 42193
-          line: 538
+          offset: 42388
+          line: 548
           column: 417
     - pointer: "/validation_rules/4"
       rule_id: "validate_power_modes"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 42194
-          line: 539
+          offset: 42389
+          line: 549
           column: 1
         end:
-          offset: 42580
-          line: 539
+          offset: 42775
+          line: 549
           column: 387
     - pointer: "/validation_rules/5"
       rule_id: "validate_eu_standby_limits"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 42581
-          line: 540
+          offset: 42776
+          line: 550
           column: 1
         end:
-          offset: 42895
-          line: 540
+          offset: 43090
+          line: 550
           column: 315
     - pointer: "/validation_rules/6"
       rule_id: "validate_battery_replaceability"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 42896
-          line: 541
+          offset: 43091
+          line: 551
           column: 1
         end:
-          offset: 43263
-          line: 541
+          offset: 43458
+          line: 551
           column: 368
     - pointer: "/validation_rules/7"
       rule_id: "validate_eol_separation"
       identity_kind: "explicit"
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 43264
-          line: 542
+          offset: 43459
+          line: 552
           column: 1
         end:
-          offset: 43581
-          line: 542
+          offset: 43776
+          line: 552
           column: 318
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 7324
-          line: 64
+          offset: 7368
+          line: 66
           column: 1
         end:
-          offset: 7345
-          line: 64
+          offset: 7389
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7324"
+      unit_id: "normative_7368"
       source_span:
         start:
-          offset: 7911
-          line: 70
+          offset: 7955
+          line: 72
           column: 1
         end:
-          offset: 9253
-          line: 77
+          offset: 9297
+          line: 79
           column: 272
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30484"
+      unit_id: "normative_30387"
       source_span:
         start:
-          offset: 30484
-          line: 487
+          offset: 30387
+          line: 495
           column: 1
         end:
-          offset: 30524
-          line: 487
+          offset: 30427
+          line: 495
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40835"
+      unit_id: "normative_41030"
       source_span:
         start:
-          offset: 40835
-          line: 531
+          offset: 41030
+          line: 541
           column: 1
         end:
-          offset: 40857
-          line: 531
+          offset: 41052
+          line: 541
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1336,5 +1336,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7a22653b6eee0ec5f2f6d00b6ea8cf84bf2add61b3d6035507fb6a29a5a837ea"
-  generated_content_sha256: "sha256:ecb72b1c251e839b1ddfd587db2364baaa8e1dac324806f8a9e3ac84dc2ae1be"
+    sha256: "sha256:207f61ff293f8591dab00a1d1dddfd9fc0c1d8113f825e976a3705d085c1b850"
+  generated_content_sha256: "sha256:d3988306b3461c26628522939150f5785e964b47ca92c1f7256d33d3a4f7f66f"

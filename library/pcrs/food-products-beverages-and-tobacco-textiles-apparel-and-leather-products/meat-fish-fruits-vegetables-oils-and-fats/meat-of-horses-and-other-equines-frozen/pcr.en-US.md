@@ -35,11 +35,11 @@ The reference quantity is 1 kg net frozen product. Equine raising and inbound tr
 | How much | 1 kg net product, excluding every packaging component |
 | How well | Meets the declared commercial and food-safety release specification; species, carcass or cut form, bone state, and frozen state are declared |
 | How long or cycle | One production lot through frozen-store release; storage duration and release condition are declared |
-| reference_flow_link | Reference output row `pkg_reference_frozen_equine_meat` in process `packaging_frozen_storage_and_release` |
+| reference_flow_link | `pkg_reference_frozen_equine_meat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming frozen product; packaging mass excluded |
+| Reference amount | 1 |
 | Reference product flow | Meat of horses and other equines, frozen `b1d61fc0-90f2-4ef0-959b-b62596caca1a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The reference quantity is 1 kg net frozen product. Equine raising and inbound tr
 | Required qualifiers | equine species; carcass or cut form; bone state; frozen state at release; reporting facility; geography; reporting period; frozen-storage duration; frozen-storage condition; packaging configuration; co-product status; allocation method |
 
 When constructing a foreground data package, every required qualifier shall appear in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete.
+
+Product and gate — Reference output row `pkg_reference_frozen_equine_meat` in process `packaging_frozen_storage_and_release`
+
+Quantity basis — 1 kg net conforming frozen product; packaging mass excluded
 
 ## 4. Measurement and Unit Rules
 
@@ -114,13 +118,15 @@ When constructing a foreground data package, every required qualifier shall appe
 
 The live equine animal crosses the foreground boundary at the slaughter facility gate; species and supplier lot remain declared attributes of this one input.
 
+Source basis — per kg accepted live equine animal.
+
 - Selected flow: Live equine animal
 - Flow property / unit: Mass / kg live weight
 - Amount rule: Record verified net live weight by lot from calibrated scales after tare correction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -134,8 +140,8 @@ Process water crosses the live equine receiving and lairage boundary for equipme
 - Amount rule: Record the metered or reconciled volume consumed by this stage during the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -149,8 +155,8 @@ Grid electricity crosses the live equine receiving and lairage boundary to opera
 - Amount rule: Record the stage meter reading; when only a shared meter exists, allocate the measured total with a documented operating driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -164,8 +170,8 @@ Purchased steam crosses the live equine receiving and lairage boundary when the 
 - Amount rule: Record the metered or supplier-reconciled steam mass attributable to this stage; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -179,8 +185,8 @@ Purchased hot water crosses the live equine receiving and lairage boundary when 
 - Amount rule: Record the delivered hot-water mass attributable to this stage from meters, delivery records, or a documented balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -194,8 +200,8 @@ Natural gas crosses the live equine receiving and lairage boundary when directly
 - Amount rule: Record fuel consumption and convert to energy using the declared metering and calorific-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -209,8 +215,8 @@ Diesel fuel crosses the live equine receiving and lairage boundary when stationa
 - Amount rule: Record issued or metered diesel mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -224,8 +230,8 @@ Liquefied petroleum gas crosses the live equine receiving and lairage boundary w
 - Amount rule: Record delivered or issued LPG mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -247,8 +253,8 @@ The accepted animal leaves reception as the quantified internal product transfer
 - Amount rule: Record net accepted live weight after documented reception rejection and mortality adjustments.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -264,8 +270,8 @@ A dead equine carcass leaves reception as a separately weighed waste stream with
 - Amount rule: Record actual carcass mass or a documented scale-based mass balance for each event.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -279,8 +285,8 @@ Lairage manure leaves the reception area as a distinct solid or semi-solid waste
 - Amount rule: Record collected wet mass and the documented destination for the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -294,8 +300,8 @@ Lairage wash wastewater leaves reception as one separately quantified liquid was
 - Amount rule: Record metered discharge volume or calculate it from the documented water balance for this area.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -311,8 +317,8 @@ Fossil carbon dioxide emission crosses from live equine receiving and lairage eq
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -326,8 +332,8 @@ Nitrogen oxides emission crosses from live equine receiving and lairage equipmen
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -341,8 +347,8 @@ Sulfur dioxide emission crosses from live equine receiving and lairage equipment
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -356,8 +362,8 @@ Fine particulate emission crosses from live equine receiving and lairage equipme
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live equine animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_equine_receiving_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -372,13 +378,15 @@ Fine particulate emission crosses from live equine receiving and lairage equipme
 
 The accepted live animal enters slaughter as the quantified internal input from reception.
 
+Source basis — per kg equine carcass output.
+
 - Selected flow: Accepted live equine animal
 - Flow property / unit: Mass / kg live weight
 - Amount rule: Use the reconciled accepted live weight transferred from reception by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -392,8 +400,8 @@ Process water crosses the equine slaughter, bleeding, skinning, and evisceration
 - Amount rule: Record the metered or reconciled volume consumed by this stage during the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -407,8 +415,8 @@ Grid electricity crosses the equine slaughter, bleeding, skinning, and eviscerat
 - Amount rule: Record the stage meter reading; when only a shared meter exists, allocate the measured total with a documented operating driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -422,8 +430,8 @@ Purchased steam crosses the equine slaughter, bleeding, skinning, and eviscerati
 - Amount rule: Record the metered or supplier-reconciled steam mass attributable to this stage; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -437,8 +445,8 @@ Purchased hot water crosses the equine slaughter, bleeding, skinning, and evisce
 - Amount rule: Record the delivered hot-water mass attributable to this stage from meters, delivery records, or a documented balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -452,8 +460,8 @@ Natural gas crosses the equine slaughter, bleeding, skinning, and evisceration b
 - Amount rule: Record fuel consumption and convert to energy using the declared metering and calorific-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -467,8 +475,8 @@ Diesel fuel crosses the equine slaughter, bleeding, skinning, and evisceration b
 - Amount rule: Record issued or metered diesel mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -482,8 +490,8 @@ Liquefied petroleum gas crosses the equine slaughter, bleeding, skinning, and ev
 - Amount rule: Record delivered or issued LPG mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -505,8 +513,8 @@ The dressed but uncut equine carcass leaves primary slaughter as the internal pr
 - Amount rule: Record verified warm carcass mass by lot after the declared dressing point.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -520,8 +528,8 @@ Equine blood leaves the bleeding step as a separately recovered co-product only 
 - Amount rule: Record collected blood mass delivered to the documented product destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -535,8 +543,8 @@ The raw equine hide leaves skinning as one separately weighed co-product when tr
 - Amount rule: Record net hide mass by lot after removing unassociated foreign material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -550,8 +558,8 @@ Equine edible organs leave evisceration as one segregated co-product stream when
 - Amount rule: Record accepted organ mass from inspection and dispatch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -567,8 +575,8 @@ Blood not accepted as a product leaves the bleeding step as a separately quantif
 - Amount rule: Record the segregated wet mass and treatment destination from lot or dispatch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -582,8 +590,8 @@ A hide rejected from product use leaves skinning as a separately weighed waste s
 - Amount rule: Record the segregated wet mass and treatment destination from lot or dispatch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -597,8 +605,8 @@ Organs classified as inedible leave evisceration as one separately recorded wast
 - Amount rule: Record the segregated wet mass and treatment destination from lot or dispatch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -612,8 +620,8 @@ Stomach contents leave evisceration as a distinct wet waste stream before treatm
 - Amount rule: Record the segregated wet mass and treatment destination from lot or dispatch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -627,8 +635,8 @@ Intestinal contents leave evisceration as a distinct wet waste stream before tre
 - Amount rule: Record the segregated wet mass and treatment destination from lot or dispatch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -642,8 +650,8 @@ A carcass condemned at slaughter leaves as a separately weighed waste stream wit
 - Amount rule: Record the segregated wet mass and treatment destination from lot or dispatch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -657,8 +665,8 @@ Blood-contaminated slaughter wastewater leaves this stage as one separately quan
 - Amount rule: Record the segregated flow-meter volume or calculate it from a documented area water balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -674,8 +682,8 @@ Fossil carbon dioxide emission crosses from equine slaughter, bleeding, skinning
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -689,8 +697,8 @@ Nitrogen oxides emission crosses from equine slaughter, bleeding, skinning, and 
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -704,8 +712,8 @@ Sulfur dioxide emission crosses from equine slaughter, bleeding, skinning, and e
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -719,8 +727,8 @@ Fine particulate emission crosses from equine slaughter, bleeding, skinning, and
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equine carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -735,13 +743,15 @@ Fine particulate emission crosses from equine slaughter, bleeding, skinning, and
 
 The equine carcass enters dressing and cutting as the quantified internal product from slaughter.
 
+Source basis — per kg unfrozen equine meat cuts.
+
 - Selected flow: Equine carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Use the reconciled carcass mass transferred from slaughter by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -755,8 +765,8 @@ Process water crosses the equine carcass dressing and cutting boundary for equip
 - Amount rule: Record the metered or reconciled volume consumed by this stage during the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -770,8 +780,8 @@ Grid electricity crosses the equine carcass dressing and cutting boundary to ope
 - Amount rule: Record the stage meter reading; when only a shared meter exists, allocate the measured total with a documented operating driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -785,8 +795,8 @@ Purchased steam crosses the equine carcass dressing and cutting boundary when th
 - Amount rule: Record the metered or supplier-reconciled steam mass attributable to this stage; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -800,8 +810,8 @@ Purchased hot water crosses the equine carcass dressing and cutting boundary whe
 - Amount rule: Record the delivered hot-water mass attributable to this stage from meters, delivery records, or a documented balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -815,8 +825,8 @@ Natural gas crosses the equine carcass dressing and cutting boundary when direct
 - Amount rule: Record fuel consumption and convert to energy using the declared metering and calorific-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -830,8 +840,8 @@ Diesel fuel crosses the equine carcass dressing and cutting boundary when statio
 - Amount rule: Record issued or metered diesel mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -845,8 +855,8 @@ Liquefied petroleum gas crosses the equine carcass dressing and cutting boundary
 - Amount rule: Record delivered or issued LPG mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -868,8 +878,8 @@ Conforming unfrozen equine meat cuts leave cutting as the internal product trans
 - Amount rule: Record verified net meat mass by lot after trimming and before prechilling.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -883,8 +893,8 @@ Segregated equine fat leaves cutting as a co-product only when a documented prod
 - Amount rule: Record weighed accepted fat mass and its dispatch destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -898,8 +908,8 @@ Segregated equine bones leave cutting as a co-product only when a documented pro
 - Amount rule: Record weighed accepted bone mass and its dispatch destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -913,8 +923,8 @@ Edible meat trimmings leave cutting as a segregated co-product when accepted for
 - Amount rule: Record weighed accepted trimming mass by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -930,8 +940,8 @@ Fat not accepted as a product leaves cutting as a separately weighed waste strea
 - Amount rule: Record segregated wet mass and documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -945,8 +955,8 @@ Bones not accepted as a product leave cutting as a separately weighed waste stre
 - Amount rule: Record segregated wet mass and documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -960,8 +970,8 @@ Meat condemned during dressing or cutting leaves as a separately weighed waste s
 - Amount rule: Record segregated wet mass and documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -975,8 +985,8 @@ Inedible muscle tissue removed during trimming leaves as one separately recorded
 - Amount rule: Record segregated wet mass and documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -990,8 +1000,8 @@ Cutting-floor wash wastewater leaves this stage as one separately quantified liq
 - Amount rule: Record metered discharge volume or calculate it from the documented cutting-area water balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1007,8 +1017,8 @@ Fossil carbon dioxide emission crosses from equine carcass dressing and cutting 
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1022,8 +1032,8 @@ Nitrogen oxides emission crosses from equine carcass dressing and cutting equipm
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1037,8 +1047,8 @@ Sulfur dioxide emission crosses from equine carcass dressing and cutting equipme
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1052,8 +1062,8 @@ Fine particulate emission crosses from equine carcass dressing and cutting equip
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unfrozen equine meat cuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_equine_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1068,13 +1078,15 @@ Fine particulate emission crosses from equine carcass dressing and cutting equip
 
 Unfrozen equine meat cuts enter prechilling and freezing as the quantified internal product from cutting.
 
+Source basis — per kg frozen equine meat before packaging.
+
 - Selected flow: Unfrozen equine meat cuts
 - Flow property / unit: Mass / kg
 - Amount rule: Use the reconciled net meat mass transferred from cutting by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1088,8 +1100,8 @@ Process water crosses the prechilling and freezing boundary for equipment operat
 - Amount rule: Record the metered or reconciled volume consumed by this stage during the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1103,8 +1115,8 @@ Grid electricity crosses the prechilling and freezing boundary to operate equipm
 - Amount rule: Record the stage meter reading; when only a shared meter exists, allocate the measured total with a documented operating driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1118,8 +1130,8 @@ Purchased steam crosses the prechilling and freezing boundary when the facility 
 - Amount rule: Record the metered or supplier-reconciled steam mass attributable to this stage; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1133,8 +1145,8 @@ Purchased hot water crosses the prechilling and freezing boundary when hot water
 - Amount rule: Record the delivered hot-water mass attributable to this stage from meters, delivery records, or a documented balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1148,8 +1160,8 @@ Natural gas crosses the prechilling and freezing boundary when directly combuste
 - Amount rule: Record fuel consumption and convert to energy using the declared metering and calorific-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1163,8 +1175,8 @@ Diesel fuel crosses the prechilling and freezing boundary when stationary or mob
 - Amount rule: Record issued or metered diesel mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1178,8 +1190,8 @@ Liquefied petroleum gas crosses the prechilling and freezing boundary when equip
 - Amount rule: Record delivered or issued LPG mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1193,8 +1205,8 @@ Ammonia refrigerant make-up crosses the freezing boundary only when the site's R
 - Amount rule: Record the stage-attributed purchased or issued make-up mass from refrigerant service logs; report zero only with an intact-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1208,8 +1220,8 @@ R-134a refrigerant make-up crosses the freezing boundary only when the site's R-
 - Amount rule: Record the stage-attributed purchased or issued make-up mass from refrigerant service logs; report zero only with an intact-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1231,8 +1243,8 @@ Conforming frozen equine meat leaves freezing as the internal product transferre
 - Amount rule: Record verified net frozen meat mass by lot at release to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1248,8 +1260,8 @@ Freezer defrost wastewater leaves the freezing stage as one separately quantifie
 - Amount rule: Record metered volume or calculate it from documented defrost-cycle water records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1265,8 +1277,8 @@ Ammonia refrigerant emission crosses from the freezing refrigeration circuit to 
 - Amount rule: Calculate the stage loss from opening inventory, documented additions, closing inventory, and recovered mass; assign no default leakage rate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1280,8 +1292,8 @@ R-134a refrigerant emission crosses from the freezing refrigeration circuit to a
 - Amount rule: Calculate the stage loss from opening inventory, documented additions, closing inventory, and recovered mass; assign no default leakage rate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1295,8 +1307,8 @@ Fossil carbon dioxide emission crosses from prechilling and freezing equipment t
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1310,8 +1322,8 @@ Nitrogen oxides emission crosses from prechilling and freezing equipment to air 
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1325,8 +1337,8 @@ Sulfur dioxide emission crosses from prechilling and freezing equipment to air a
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1340,8 +1352,8 @@ Fine particulate emission crosses from prechilling and freezing equipment to air
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg frozen equine meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prechilling_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1361,7 +1373,7 @@ Frozen equine meat enters packaging as the quantified internal product from the 
 - Amount rule: Use the reconciled net frozen meat mass transferred from freezing by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1376,7 +1388,7 @@ Process water crosses the packaging, frozen storage, and release boundary for eq
 - Amount rule: Record the metered or reconciled volume consumed by this stage during the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1391,7 +1403,7 @@ Grid electricity crosses the packaging, frozen storage, and release boundary to 
 - Amount rule: Record the stage meter reading; when only a shared meter exists, allocate the measured total with a documented operating driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1406,7 +1418,7 @@ Purchased steam crosses the packaging, frozen storage, and release boundary when
 - Amount rule: Record the metered or supplier-reconciled steam mass attributable to this stage; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1421,7 +1433,7 @@ Purchased hot water crosses the packaging, frozen storage, and release boundary 
 - Amount rule: Record the delivered hot-water mass attributable to this stage from meters, delivery records, or a documented balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1436,7 +1448,7 @@ Natural gas crosses the packaging, frozen storage, and release boundary when dir
 - Amount rule: Record fuel consumption and convert to energy using the declared metering and calorific-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1451,7 +1463,7 @@ Diesel fuel crosses the packaging, frozen storage, and release boundary when sta
 - Amount rule: Record issued or metered diesel mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1466,7 +1478,7 @@ Liquefied petroleum gas crosses the packaging, frozen storage, and release bound
 - Amount rule: Record delivered or issued LPG mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1481,7 +1493,7 @@ Ammonia refrigerant make-up crosses the frozen-storage boundary only when the si
 - Amount rule: Record the frozen-store-attributed purchased or issued make-up mass from refrigerant service logs; report zero only with an intact-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1496,7 +1508,7 @@ R-134a refrigerant make-up crosses the frozen-storage boundary only when the sit
 - Amount rule: Record the frozen-store-attributed purchased or issued make-up mass from refrigerant service logs; report zero only with an intact-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1511,7 +1523,7 @@ Low-density polyethylene film crosses the packaging boundary as one material-spe
 - Amount rule: Record issued net material mass attributable to released product after documented reuse allocation where relevant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1526,7 +1538,7 @@ Polyamide film crosses the packaging boundary as one material-specific barrier p
 - Amount rule: Record issued net material mass attributable to released product after documented reuse allocation where relevant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1541,7 +1553,7 @@ A corrugated paperboard carton crosses the packaging boundary as one secondary p
 - Amount rule: Record issued net material mass attributable to released product after documented reuse allocation where relevant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1556,7 +1568,7 @@ A high-density polyethylene reusable crate crosses the packaging boundary as one
 - Amount rule: Record issued net material mass attributable to released product after documented reuse allocation where relevant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1571,7 +1583,7 @@ A wooden pallet crosses the packaging boundary as one transport packaging compon
 - Amount rule: Record issued net material mass attributable to released product after documented reuse allocation where relevant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1589,12 +1601,14 @@ A wooden pallet crosses the packaging boundary as one transport packaging compon
 
 The verified Tiangong Product flow is the sole reference output; it represents net conforming frozen equine meat at frozen-store release, excluding packaging mass.
 
+Output measurement — Set exactly 1 kg net reference product after excluding all packaging mass.
+
 - Selected flow: Meat of horses and other equines, frozen `b1d61fc0-90f2-4ef0-959b-b62596caca1a`
 - Flow property / unit: Mass / kg
-- Amount rule: Set exactly 1 kg net reference product after excluding all packaging mass.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1611,7 +1625,7 @@ Packaging-area wash wastewater leaves packaging as one separately quantified liq
 - Amount rule: Record metered volume or calculate it from the documented area water balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1626,7 +1640,7 @@ Frozen-store defrost wastewater leaves frozen storage as one separately quantifi
 - Amount rule: Record metered volume or calculate it from the documented area water balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1641,7 +1655,7 @@ Discarded low-density polyethylene film leaves packaging as one material-specifi
 - Amount rule: Record segregated net mass and the documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1656,7 +1670,7 @@ Discarded polyamide film leaves packaging as one material-specific waste stream.
 - Amount rule: Record segregated net mass and the documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1671,7 +1685,7 @@ Discarded corrugated paperboard cartons leave packaging as one material-specific
 - Amount rule: Record segregated net mass and the documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1686,7 +1700,7 @@ A damaged high-density polyethylene crate leaves packaging as one material-speci
 - Amount rule: Record segregated net mass and the documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1701,7 +1715,7 @@ A discarded wooden pallet leaves packaging as one material-specific waste stream
 - Amount rule: Record segregated net mass and the documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1716,7 +1730,7 @@ Frozen equine meat rejected before release leaves as a separately weighed produc
 - Amount rule: Record segregated net mass and the documented treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1733,7 +1747,7 @@ Ammonia refrigerant emission crosses from the frozen-storage refrigeration circu
 - Amount rule: Calculate the frozen-store loss from opening inventory, documented additions, closing inventory, and recovered mass; assign no default leakage rate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1748,7 +1762,7 @@ R-134a refrigerant emission crosses from the frozen-storage refrigeration circui
 - Amount rule: Calculate the frozen-store loss from opening inventory, documented additions, closing inventory, and recovered mass; assign no default leakage rate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1763,7 +1777,7 @@ Fossil carbon dioxide emission crosses from packaging, frozen storage, and relea
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1778,7 +1792,7 @@ Nitrogen oxides emission crosses from packaging, frozen storage, and release equ
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1793,7 +1807,7 @@ Sulfur dioxide emission crosses from packaging, frozen storage, and release equi
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1808,7 +1822,7 @@ Fine particulate emission crosses from packaging, frozen storage, and release eq
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_frozen_storage_release_records`
@@ -1829,7 +1843,7 @@ Process water crosses the cleaning and disinfection boundary for equipment opera
 - Amount rule: Record the metered or reconciled volume consumed by this stage during the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1844,7 +1858,7 @@ Grid electricity crosses the cleaning and disinfection boundary to operate equip
 - Amount rule: Record the stage meter reading; when only a shared meter exists, allocate the measured total with a documented operating driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1859,7 +1873,7 @@ Purchased steam crosses the cleaning and disinfection boundary when the facility
 - Amount rule: Record the metered or supplier-reconciled steam mass attributable to this stage; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1874,7 +1888,7 @@ Purchased hot water crosses the cleaning and disinfection boundary when hot wate
 - Amount rule: Record the delivered hot-water mass attributable to this stage from meters, delivery records, or a documented balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1889,7 +1903,7 @@ Natural gas crosses the cleaning and disinfection boundary when directly combust
 - Amount rule: Record fuel consumption and convert to energy using the declared metering and calorific-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1904,7 +1918,7 @@ Diesel fuel crosses the cleaning and disinfection boundary when stationary or mo
 - Amount rule: Record issued or metered diesel mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1919,7 +1933,7 @@ Liquefied petroleum gas crosses the cleaning and disinfection boundary when equi
 - Amount rule: Record delivered or issued LPG mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1934,7 +1948,7 @@ Sodium hydroxide cleaning solution crosses the sanitation boundary only when a s
 - Amount rule: Record issued solution mass and concentration from stock, dosing, and batch records; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1949,7 +1963,7 @@ Nitric acid cleaning solution crosses the sanitation boundary only when a site r
 - Amount rule: Record issued solution mass and concentration from stock, dosing, and batch records; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1964,7 +1978,7 @@ Sodium hypochlorite disinfectant crosses the sanitation boundary only when a sit
 - Amount rule: Record issued solution mass and concentration from stock, dosing, and batch records; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1979,7 +1993,7 @@ Peracetic acid disinfectant crosses the sanitation boundary only when a site rec
 - Amount rule: Record issued solution mass and concentration from stock, dosing, and batch records; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2004,7 +2018,7 @@ Sanitation wastewater leaves cleaning and disinfection as one separately quantif
 - Amount rule: Record metered discharge volume or calculate it from the documented sanitation water balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2021,7 +2035,7 @@ Fossil carbon dioxide emission crosses from cleaning and disinfection equipment 
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2036,7 +2050,7 @@ Nitrogen oxides emission crosses from cleaning and disinfection equipment to air
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2051,7 +2065,7 @@ Sulfur dioxide emission crosses from cleaning and disinfection equipment to air 
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2066,7 +2080,7 @@ Fine particulate emission crosses from cleaning and disinfection equipment to ai
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using a documented sanitation allocation driver
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2082,12 +2096,14 @@ Fine particulate emission crosses from cleaning and disinfection equipment to ai
 
 Process water crosses the on-site wastewater treatment boundary for equipment operation, washing, or hygiene duties assigned to this stage.
 
+Source basis — per 1 kg net reference product using measured treated volume.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Record the metered or reconciled volume consumed by this stage during the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2102,7 +2118,7 @@ Grid electricity crosses the on-site wastewater treatment boundary to operate eq
 - Amount rule: Record the stage meter reading; when only a shared meter exists, allocate the measured total with a documented operating driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2117,7 +2133,7 @@ Purchased steam crosses the on-site wastewater treatment boundary when the facil
 - Amount rule: Record the metered or supplier-reconciled steam mass attributable to this stage; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2132,7 +2148,7 @@ Purchased hot water crosses the on-site wastewater treatment boundary when hot w
 - Amount rule: Record the delivered hot-water mass attributable to this stage from meters, delivery records, or a documented balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2147,7 +2163,7 @@ Natural gas crosses the on-site wastewater treatment boundary when directly comb
 - Amount rule: Record fuel consumption and convert to energy using the declared metering and calorific-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2162,7 +2178,7 @@ Diesel fuel crosses the on-site wastewater treatment boundary when stationary or
 - Amount rule: Record issued or metered diesel mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2177,7 +2193,7 @@ Liquefied petroleum gas crosses the on-site wastewater treatment boundary when e
 - Amount rule: Record delivered or issued LPG mass assigned to this stage and reconcile it to stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2192,7 +2208,7 @@ Ferric chloride solution crosses the wastewater-treatment boundary only when a d
 - Amount rule: Record dosed solution mass and concentration from treatment logs; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2207,7 +2223,7 @@ Polyacrylamide flocculant crosses the wastewater-treatment boundary only when a 
 - Amount rule: Record dosed solution mass and concentration from treatment logs; report zero only with evidence of absence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2224,7 +2240,7 @@ Lairage wash wastewater enters on-site treatment as one separately reconciled wa
 - Amount rule: Use the originating stage volume and reconcile it to the treatment inlet flow balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2239,7 +2255,7 @@ High-organic-load slaughter wastewater enters on-site treatment as one separatel
 - Amount rule: Use the originating stage volume and reconcile it to the treatment inlet flow balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2254,7 +2270,7 @@ Cutting-floor wash wastewater enters on-site treatment as one separately reconci
 - Amount rule: Use the originating stage volume and reconcile it to the treatment inlet flow balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2269,7 +2285,7 @@ Freezer defrost wastewater enters on-site treatment as one separately reconciled
 - Amount rule: Use the originating stage volume and reconcile it to the treatment inlet flow balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2284,7 +2300,7 @@ Packaging-area wash wastewater enters on-site treatment as one separately reconc
 - Amount rule: Use the originating stage volume and reconcile it to the treatment inlet flow balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2299,7 +2315,7 @@ Frozen-store defrost wastewater enters on-site treatment as one separately recon
 - Amount rule: Use the originating stage volume and reconcile it to the treatment inlet flow balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2314,7 +2330,7 @@ Sanitation wastewater enters on-site treatment as one separately reconciled wast
 - Amount rule: Use the originating stage volume and reconcile it to the treatment inlet flow balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2337,7 +2353,7 @@ Treated slaughterhouse wastewater leaves on-site treatment as one quantified wat
 - Amount rule: Record final effluent flow-meter volume and discharge or transfer destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2352,7 +2368,7 @@ Wastewater-treatment sludge leaves the treatment process as one separately weigh
 - Amount rule: Record dewatered wet mass and treatment destination from operating records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2367,7 +2383,7 @@ Screenings removed from slaughterhouse wastewater leave treatment as one separat
 - Amount rule: Record dewatered wet mass and treatment destination from operating records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2384,7 +2400,7 @@ Chemical oxygen demand discharge crosses from the on-site treatment outlet to th
 - Amount rule: Calculate discharged COD mass from matched effluent volume and laboratory concentration records after blank, unit, and time alignment checks.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2399,7 +2415,7 @@ Total nitrogen discharge crosses from the on-site treatment outlet to the receiv
 - Amount rule: Calculate discharged total nitrogen mass from matched effluent volume and laboratory concentration records after blank, unit, and time alignment checks.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2414,7 +2430,7 @@ Total phosphorus discharge crosses from the on-site treatment outlet to the rece
 - Amount rule: Calculate discharged total phosphorus mass from matched effluent volume and laboratory concentration records after blank, unit, and time alignment checks.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2429,7 +2445,7 @@ Total suspended solids discharge crosses from the on-site treatment outlet to th
 - Amount rule: Calculate discharged total suspended solids mass from matched effluent volume and laboratory concentration records after blank, unit, and time alignment checks.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2444,7 +2460,7 @@ Fossil carbon dioxide emission crosses from on-site wastewater treatment equipme
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2459,7 +2475,7 @@ Nitrogen oxides emission crosses from on-site wastewater treatment equipment to 
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2474,7 +2490,7 @@ Sulfur dioxide emission crosses from on-site wastewater treatment equipment to a
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2489,7 +2505,7 @@ Fine particulate emission crosses from on-site wastewater treatment equipment to
 - Amount rule: Calculate from collected stage fuel records and the dataset's disclosed measurement or emission-factor basis; assign no PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product using measured treated volume
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment_records`
@@ -2515,13 +2531,13 @@ Foreground quantities come from facility measurements, logs, invoices, stock mov
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_equine_receiving_records` | `live_equine_receiving_and_lairage` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;evidence_ref | direct_measurement_plus_record_reconciliation | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;stock_record;dispatch_record |
-| `cp_equine_slaughter_records` | `equine_slaughter_bleeding_skinning_evisceration` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
-| `cp_equine_cutting_records` | `equine_carcass_dressing_and_cutting` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
-| `cp_prechilling_freezing_records` | `prechilling_and_freezing` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;refrigerant_service_log;stock_record |
-| `cp_packaging_frozen_storage_release_records` | `packaging_frozen_storage_and_release` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;issued_mass;returned_mass;waste_mass;product_net_mass;meter_reading;storage_duration;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_reference_output | calibration_log;weigh_ticket;meter_log;invoice;packaging_issue_record;release_record;refrigerant_service_log |
-| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | all_atomic_exchanges | site_measurement_record | timestamp;cleaning_event;flow_name;issued_mass;solution_concentration;meter_reading;discharge_volume;unit;served_area;served_process;evidence_ref | direct_measurement_plus_sanitation_allocation | native_record_unit_then_card_unit | per_cleaning_event_plus_continuous_meter | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_allocate_with_documented_sanitation_driver | meter_log;dosing_log;stock_record;cleaning_schedule;calibration_log |
-| `cp_onsite_wastewater_treatment_records` | `onsite_wastewater_treatment` | all_atomic_exchanges | site_measurement_record | timestamp;flow_name;inlet_volume;outlet_volume;chemical_dose;wet_residue_mass;sample_time;concentration;unit;destination;evidence_ref | direct_measurement_plus_matched_flow_concentration_calculation | native_record_unit_then_card_unit | continuous_flow_plus_each_compliance_sample | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | time_align_valid_records_then_normalize_to_reference_output | flow_meter_log;laboratory_report;chain_of_custody;dosing_log;residue_dispatch_record;calibration_log |
+| `cp_live_equine_receiving_records` | `live_equine_receiving_and_lairage` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;evidence_ref | direct_measurement_plus_record_reconciliation. sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | per 1 kg reference flow | calibration_log;weigh_ticket;meter_log;invoice;stock_record;dispatch_record |
+| `cp_equine_slaughter_records` | `equine_slaughter_bleeding_skinning_evisceration` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation. sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | per 1 kg reference flow | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
+| `cp_equine_cutting_records` | `equine_carcass_dressing_and_cutting` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation. sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | per 1 kg reference flow | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
+| `cp_prechilling_freezing_records` | `prechilling_and_freezing` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance. sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | per 1 kg reference flow | calibration_log;weigh_ticket;meter_log;invoice;refrigerant_service_log;stock_record |
+| `cp_packaging_frozen_storage_release_records` | `packaging_frozen_storage_and_release` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;issued_mass;returned_mass;waste_mass;product_net_mass;meter_reading;storage_duration;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance. sum_valid_records_then_normalize_to_reference_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | per 1 kg reference flow | calibration_log;weigh_ticket;meter_log;invoice;packaging_issue_record;release_record;refrigerant_service_log |
+| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | all_atomic_exchanges | site_measurement_record | timestamp;cleaning_event;flow_name;issued_mass;solution_concentration;meter_reading;discharge_volume;unit;served_area;served_process;evidence_ref | direct_measurement_plus_sanitation_allocation. sum_valid_records_then_allocate_with_documented_sanitation_driver | native_record_unit_then_card_unit | per_cleaning_event_plus_continuous_meter | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | per 1 kg reference flow | meter_log;dosing_log;stock_record;cleaning_schedule;calibration_log |
+| `cp_onsite_wastewater_treatment_records` | `onsite_wastewater_treatment` | all_atomic_exchanges | site_measurement_record | timestamp;flow_name;inlet_volume;outlet_volume;chemical_dose;wet_residue_mass;sample_time;concentration;unit;destination;evidence_ref | direct_measurement_plus_matched_flow_concentration_calculation. time_align_valid_records_then_normalize_to_reference_output | native_record_unit_then_card_unit | continuous_flow_plus_each_compliance_sample | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | per 1 kg reference flow | flow_meter_log;laboratory_report;chain_of_custody;dosing_log;residue_dispatch_record;calibration_log |
 
 ### Calculation Rules
 
@@ -2537,6 +2553,7 @@ Foreground quantities come from facility measurements, logs, invoices, stock mov
 | `calc_wastewater_flow_balance` | on-site wastewater treatment | treated volume balance = sum of separately recorded inlet wastewater volumes plus treatment water - treated wastewater volume - documented water retained in sludge - documented evaporation | each inlet volume; treatment water; effluent volume; sludge water; evaporation record | wastewater-treatment volume-balance residual | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_effluent_pollutant_load` | each water emission | discharged mass = time-matched final-effluent volume multiplied by validated final-effluent concentration with unit conversion; calculate each analyte separately | final-effluent volume; analyte concentration; sample time; unit conversion | single water-emission mass | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_reference_product_mass` | reference product | net reference mass = gross released packaged lot mass - all packaging-component mass; normalize the foreground inventory to exactly 1 kg net conforming frozen product | gross released mass; each packaging-component mass; release status | 1 kg net reference product | `un-cpc-3-0`; `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

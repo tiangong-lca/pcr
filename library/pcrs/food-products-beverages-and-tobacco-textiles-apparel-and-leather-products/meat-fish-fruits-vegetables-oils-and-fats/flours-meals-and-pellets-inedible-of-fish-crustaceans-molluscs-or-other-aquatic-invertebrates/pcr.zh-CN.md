@@ -41,7 +41,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 鱼类、甲壳动物、软体动物或其他水生无脊椎动物的不宜食用的粉、粗粉和丸子 `c14df87e-86ae-4718-a6a6-f8808c8fe661` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：预处理损失前按批次测量接收湿质量或已声明干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：接收质量减去测得拒收物、去除游离液和库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -143,13 +143,15 @@ sync_with: pcr.en-US.md
 
 按实际处理去向记录拒收原料、异物和单独去除的物料；不得将可销售的输出归类为废物。
 
+原始记录基准　每 kg 接收原料。
+
 - 选定流：Receiving rejects（场址选择的天工废物流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按批次和处理去向测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接收原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 数量范围：暂定拒收比例筛查；仅在无法使用经校准的拒收称量时适用，获得代表性批次记录后必须替换
@@ -171,13 +173,15 @@ sync_with: pcr.en-US.md
 
 仅记录分配至本路线的物料。同一物料不得进入 `direct_drying_conversion`。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Prepared aquatic-animal material（场址选择的天工流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：测量路线进料质量并与 `prepared_material_output` 核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
 - 来源：`codex-cxc-52-2003`
@@ -186,13 +190,15 @@ sync_with: pcr.en-US.md
 
 记录本路线蒸煮控制、压榨、泵送、干燥辅助和粉碎的计量或分摊电力。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Electricity, supplied（场址选择的天工流；UUID 待解决）
 - 流属性/单位：Energy / kWh
 - 数量规则：路线计量电力，或由已记录的分表计算分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
 - 数量范围：暂定电力筛查；仅在获得代表性路线计量前适用，取得计量运行期数据后必须替换
@@ -208,13 +214,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种购入蒸汽、热量或燃料载体；在相应基本流中记录直接燃烧排放。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Thermal energy carrier（载体特定天工流；UUID 待解决）
 - 流属性/单位：Energy / MJ
 - 数量规则：计量载体消耗，并声明低位或高位热值约定
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
 - 数量范围：暂定热能筛查；仅在获得代表性路线计量前适用，取得载体特定计量数据后必须替换
@@ -234,13 +242,15 @@ sync_with: pcr.en-US.md
 
 测量送至最终处理的干燥中间物，并记录转移点水分。
 
+原始记录基准　每 kg 预处理物料输入。
+
 - 选定流：Inedible aquatic-animal meal intermediate（场址选择的天工流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按已声明水分基准测量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 预处理物料输入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
 - 数量范围：暂定中间物收率筛查；仅在完整路线质量平衡通过审查前适用，此后必须以设施证据替换
@@ -256,13 +266,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种可销售的分离输出。没有共产品时将本行标记为不适用，而不是假定其承担零负荷。
 
+原始记录基准　每 kg 预处理物料输入。
+
 - 选定流：Recovered aquatic-animal co-product（共产品特定天工流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按类型和去向测量可销售共产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 预处理物料输入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
 - 数量范围：暂定共产品收率筛查；仅在回收共产品且尚无代表性分离记录时适用，取得记录后必须替换
@@ -280,13 +292,15 @@ sync_with: pcr.en-US.md
 
 在前景数据集中按处理去向分别记录废水和固体残余物；本卡片定义共同采集规则，不表示合并的数据库流。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Wastewater or process residue（废物特定天工流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：测量各废物类型的排放或转移数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
 - 数量范围：暂定废物输出筛查；仅在废物特定测量前适用，获得监测排放和转移记录后必须替换
@@ -304,13 +318,15 @@ sync_with: pcr.en-US.md
 
 直接燃烧、干燥或粉尘排放跨越环境边界时，将每种测量或计算排放分别记录为基本流。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Direct emission（物质特定天工基本流；UUID 待解决）
 - 流属性/单位：物质特定属性/物质特定单位
 - 数量规则：监测值，或依据采集的载体用量和经审查因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_route_records`
 
@@ -324,13 +340,15 @@ sync_with: pcr.en-US.md
 
 仅记录分配至不设压榨/分离段的直接干燥路线的物料。同一物料不得进入 `wet_thermal_conversion`。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Prepared aquatic-animal material（场址选择的天工流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：测量路线进料质量并与 `prepared_material_output` 核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_route_records`
 
@@ -338,13 +356,15 @@ sync_with: pcr.en-US.md
 
 在前景数据集中将电力和每种热能载体记录为单独的产品流交换，并采用本共同路线采集规则。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Electricity or thermal energy carrier（载体特定天工流；UUID 待解决）
 - 流属性/单位：Energy / kWh 或 MJ，按载体保留
 - 数量规则：计量载体特定消耗；不得合并不同单位
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_route_records`
 - 数量范围：暂定路线能源合计筛查；仅用于首轮完整性审查，获得代表性计量后必须以分载体范围替换
@@ -364,13 +384,15 @@ sync_with: pcr.en-US.md
 
 测量送至最终处理的干燥粉碎中间物，并记录转移点水分。
 
+原始记录基准　每 kg 预处理物料输入。
+
 - 选定流：Inedible aquatic-animal meal intermediate（场址选择的天工流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按已声明水分基准测量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 预处理物料输入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_route_records`
 - 数量范围：暂定直接路线收率筛查；仅在完整路线质量平衡通过审查前适用，此后必须以设施证据替换
@@ -388,13 +410,15 @@ sync_with: pcr.en-US.md
 
 按处理去向记录未循环的拒收物、除尘残余物和不合格物料；内部循环单独记录，不得作为废物重复计算。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Direct-route process waste（废物特定天工流；UUID 待解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：测量废物转移质量并减去已记录的内部循环
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_route_records`
 - 数量范围：暂定直接路线废物筛查；仅在具有代表性的废物称量前适用，获得路线特定记录后必须替换
@@ -412,13 +436,15 @@ sync_with: pcr.en-US.md
 
 直接燃烧或颗粒物排放跨越环境边界时，将每种测量或计算排放分别记录为基本流。
 
+原始记录基准　每 kg 干燥粗粉中间物。
+
 - 选定流：Direct emission（物质特定天工基本流；UUID 待解决）
 - 流属性/单位：物质特定属性/物质特定单位
 - 数量规则：监测值，或依据采集的载体用量和经审查因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥粗粉中间物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_route_records`
 
@@ -437,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量输入，并与所选路线输出和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_conditioning_records`
@@ -451,7 +477,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量电力或已记录的设备级计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_conditioning_records`
@@ -473,7 +499,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量或按采购核对的包装消耗，扣除未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_conditioning_records`
@@ -494,12 +520,14 @@ sync_with: pcr.en-US.md
 
 仅在确认非食品属性、声明产品形态及必需质量基准限定信息后放行参考产品。
 
+产出计量　固定参考输出 1 kg 净合格产品。
+
 - 选定流：鱼类、甲壳动物、软体动物或其他水生无脊椎动物的不宜食用的粉、粗粉和丸子 `c14df87e-86ae-4718-a6a6-f8808c8fe661`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：固定参考输出 1 kg 净合格产品
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`；Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -514,7 +542,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量质量并减去已记录的内部循环
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_conditioning_records`
@@ -541,10 +569,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `raw_material_receiving` | 接收物料、预处理转移、去除液体和拒收物 | 批次票据、称量记录、检验和规格记录 | lot_id; source composition; inedible status; gross_mass; net/drained/deglazed_mass; moisture; salt_or_salinity; free_liquid_or_glaze; rejects; inventory_change | 经校准称量、批次检验和代表性取样 | kg 和已声明比例 | 每批次 | 包括物料变化的代表性生产期间 | 范围内所有接收点 | 将接收输入与预处理转移、拒收物、去除液体和库存变化核对；归一化至净参考输出 | 秤校准；取样/试验方法；批次追溯；核对签字 |
-| `cp_wet_route_records` | `wet_thermal_conversion` | 路线进料、公用工程、中间物、共产品、废物和直接排放 | 批次日志、仪表、发票、实验室结果和废物记录 | batch_id; feed_mass; feed_moisture; electricity; carrier_energy; water; intermediate_mass/moisture; co-product_mass; wastewater; residue; emission_activity_data; inventory_change | 路线分表和批次质量平衡；仅采用经审查因子计算排放 | kg、kWh、MJ 和物质特定单位 | 每批次或仪表期间 | 覆盖负荷和原料变化的代表性运行期间 | 分配至湿法路线的所有设备 | 仅汇总兼容批次；先归一化至干燥中间物，再归一化至净参考输出 | 仪表校准；载体换算约定；水分方法；质量平衡闭合；因子身份 |
-| `cp_direct_route_records` | `direct_drying_conversion` | 路线进料、能源、中间物、废物和直接排放 | 批次日志、仪表、发票、实验室结果和废物记录 | batch_id; feed_mass/moisture; electricity; thermal_carrier; intermediate_mass/moisture; rejects; fines; emission_activity_data; inventory_change | 路线分表和批次质量平衡；保持能源载体分开 | kg、kWh、MJ 和物质特定单位 | 每批次或仪表期间 | 覆盖负荷和原料变化的代表性运行期间 | 分配至直接路线的所有设备 | 仅汇总兼容批次；先归一化至干燥中间物，再归一化至净参考输出 | 仪表校准；水分方法；质量平衡闭合；因子身份 |
-| `cp_final_conditioning_records` | `final_conditioning` | 所选中间物、粒度处理/制粒能源、包装、产品和拒收物 | 生产订单、仪表、物料清单、秤和放行规格 | lot_id; route_id; intermediate_mass/moisture; electricity; product_form; packaging_by_material; gross_mass; net_mass; product_moisture; salt_or_salinity; rejects; inventory_change | 经校准称量、计量、包装核对和放行取样 | kg、kWh 和已声明比例 | 每生产批次 | 与所选路线相同的代表性期间 | 范围内所有最终处理和包装线 | 将路线输入与净产品、拒收物和库存变化核对；从参考质量中排除包装/游离液/可去除冰衣 | 秤/仪表校准；物料清单；放行试验；路线追溯；核对签字 |
+| `cp_receiving_records` | `raw_material_receiving` | 接收物料、预处理转移、去除液体和拒收物 | 批次票据、称量记录、检验和规格记录 | lot_id; source composition; inedible status; gross_mass; net/drained/deglazed_mass; moisture; salt_or_salinity; free_liquid_or_glaze; rejects; inventory_change | 经校准称量、批次检验和代表性取样。将接收输入与预处理转移、拒收物、去除液体和库存变化核对；归一化至净参考输出 | kg 和已声明比例 | 每批次 | 包括物料变化的代表性生产期间 | 范围内所有接收点 | 每 1 kg 参考流 | 秤校准；取样/试验方法；批次追溯；核对签字 |
+| `cp_wet_route_records` | `wet_thermal_conversion` | 路线进料、公用工程、中间物、共产品、废物和直接排放 | 批次日志、仪表、发票、实验室结果和废物记录 | batch_id; feed_mass; feed_moisture; electricity; carrier_energy; water; intermediate_mass/moisture; co-product_mass; wastewater; residue; emission_activity_data; inventory_change | 路线分表和批次质量平衡；仅采用经审查因子计算排放。仅汇总兼容批次；先归一化至干燥中间物，再归一化至净参考输出 | kg、kWh、MJ 和物质特定单位 | 每批次或仪表期间 | 覆盖负荷和原料变化的代表性运行期间 | 分配至湿法路线的所有设备 | 每 1 kg 参考流 | 仪表校准；载体换算约定；水分方法；质量平衡闭合；因子身份 |
+| `cp_direct_route_records` | `direct_drying_conversion` | 路线进料、能源、中间物、废物和直接排放 | 批次日志、仪表、发票、实验室结果和废物记录 | batch_id; feed_mass/moisture; electricity; thermal_carrier; intermediate_mass/moisture; rejects; fines; emission_activity_data; inventory_change | 路线分表和批次质量平衡；保持能源载体分开。仅汇总兼容批次；先归一化至干燥中间物，再归一化至净参考输出 | kg、kWh、MJ 和物质特定单位 | 每批次或仪表期间 | 覆盖负荷和原料变化的代表性运行期间 | 分配至直接路线的所有设备 | 每 1 kg 参考流 | 仪表校准；水分方法；质量平衡闭合；因子身份 |
+| `cp_final_conditioning_records` | `final_conditioning` | 所选中间物、粒度处理/制粒能源、包装、产品和拒收物 | 生产订单、仪表、物料清单、秤和放行规格 | lot_id; route_id; intermediate_mass/moisture; electricity; product_form; packaging_by_material; gross_mass; net_mass; product_moisture; salt_or_salinity; rejects; inventory_change | 经校准称量、计量、包装核对和放行取样。将路线输入与净产品、拒收物和库存变化核对；从参考质量中排除包装/游离液/可去除冰衣 | kg、kWh 和已声明比例 | 每生产批次 | 与所选路线相同的代表性期间 | 范围内所有最终处理和包装线 | 每 1 kg 参考流 | 秤/仪表校准；物料清单；放行试验；路线追溯；核对签字 |
 
 ### 计算规则
 
@@ -554,6 +582,7 @@ sync_with: pcr.en-US.md
 | `calc_dry_matter` | 每个物料平衡点 | dry_matter_mass = measured_mass × (1 - moisture_mass_fraction)；仅在水分以 0 至 1 湿基质量比例表示时使用，并保留试验方法 | measured_mass; moisture_mass_fraction; basis declaration | kg 干物质 |  |
 | `calc_normalized_exchange` | 每项清单交换 | normalized_amount = compatible-period exchange amount / compatible-period net conforming reference-product output | exchange amount; net output; route and period identifiers | 每 1 kg 净参考产品的数量 | `eu-pef-2021-2279` |
 | `calc_mass_balance` | 每个过程和完整前景系统 | discrepancy = inputs + opening_stock - products - co-products - wastes - removed_liquids - closing_stock；水分变化有实质影响时，按已声明湿质量和干物质分别计算 | all mass inputs/outputs; stock change; moisture data | 带符号和百分比的差异及调查说明 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -39,7 +39,7 @@ The rule covers WC-Co cemented carbides and Ti(C,N)-based cermets as representat
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net dry saleable product |
+| Reference amount | 1 |
 | Reference product flow | Sintered unmounted cermet blank |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The rule covers WC-Co cemented carbides and Ti(C,N)-based cermets as representat
 | Required qualifiers | ceramic phase and grade; metallic binder and grade; mass fractions and assay basis; recycled-content accounting; powder or article form; density or porosity; dimensions or particle-size distribution; shaping route; sintering and pressure-assistance route; finishing state; coating state; site; geography; production period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, the product description, the reference-flow comment, or an equivalent field. The reference-product UUID remains unresolved; the foreground data package shall not substitute a narrower tool-part flow or a composition-unspecified proxy.
+
+Quantity basis — 1 kg net dry saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record tungsten carbide powder when the declared formulation contains WC. The am
 - Amount rule: Measured dry WC powder charged to attributable production batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -116,7 +118,7 @@ Record titanium carbonitride powder only when Ti(C,N) is charged as one declared
 - Amount rule: Measured dry Ti(C,N) powder charged to attributable production batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -131,7 +133,7 @@ Record cobalt powder only when it is a separately purchased binder constituent. 
 - Amount rule: Gross cobalt-powder mass multiplied by batch-specific cobalt mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_inputs`
@@ -146,7 +148,7 @@ Record nickel powder only when it is charged as one declared metallic binder con
 - Amount rule: Measured dry nickel powder charged to attributable production batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -161,7 +163,7 @@ Record paraffin wax when it is charged as the binder or pressing aid. Other bind
 - Amount rule: Measured paraffin wax charged, net of separately metered recovered wax returned to the same batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -176,7 +178,7 @@ Record heptane when n-heptane is charged to wet milling. Hexane, ethanol, water,
 - Amount rule: Gross fresh n-heptane make-up crossing the site boundary, excluding internally recovered solvent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -191,7 +193,7 @@ Record process water that crosses the site boundary and is consumed in aqueous m
 - Amount rule: Metered or tank-balance fresh process-water input attributable to the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_gas_inputs`
@@ -206,7 +208,7 @@ Record gaseous nitrogen supplied to spray drying, inert handling, or controlled-
 - Amount rule: Reference-condition volume of gaseous nitrogen consumed, net of metered closed-loop recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_gas_inputs`
@@ -221,7 +223,7 @@ Record electricity used by handling, milling, granulation, shaping, debinding, s
 - Amount rule: Metered electricity attributable to the foreground process, including allocated shared auxiliary loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -236,7 +238,7 @@ Record gaseous natural gas only when it crosses the site boundary and is combust
 - Amount rule: Reference-condition metered natural-gas volume attributable to the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -254,12 +256,14 @@ Record gaseous natural gas only when it crosses the site boundary and is combust
 
 This row is the quantitative reference output. Record conforming product after debinding, sintering, inspection, and any finishing inside the declared boundary; exclude mounted components and downstream assemblies.
 
+Output measurement — Measured net dry conforming product mass; equals 1 kg on the normalized reference basis.
+
 - Selected flow: Sintered unmounted cermet blank
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured net dry conforming product mass; equals 1 kg on the normalized reference basis
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -276,7 +280,7 @@ Record composition-declared powder blend that leaves the foreground as waste. Po
 - Amount rule: Weighed powder blend sent off-site as waste, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -291,7 +295,7 @@ Record a nonconforming sintered cermet body that leaves the foreground for off-s
 - Amount rule: Weighed sintered reject mass crossing the site boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -306,7 +310,7 @@ Record wet sludge generated by grinding the declared cermet composition when it 
 - Amount rule: Weighed wet sludge crossing the site boundary, with dry-solids fraction and retained liquid reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -323,7 +327,7 @@ Record measured or solvent-balance n-heptane released after recovery and abateme
 - Amount rule: Fresh n-heptane input minus recovered inventory, waste transfers, product retention, and closing-stock change, reconciled to monitored release
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -338,7 +342,7 @@ Record paraffin-wax vapour released during debinding or sintering after recovery
 - Amount rule: Paraffin charged minus recovered material, waste transfers, retained carbon or product, and closing-stock change, reconciled to monitored release
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -353,7 +357,7 @@ Record particulate matter released after capture and abatement from powder handl
 - Amount rule: Stack and fugitive particulate release attributable to the product after abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -368,7 +372,7 @@ Record direct fossil carbon dioxide only when natural gas is combusted inside th
 - Amount rule: Site-specific monitored or fuel-carbon-balance fossil CO2 attributable to the foreground natural-gas input
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry saleable cermet product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -385,16 +389,18 @@ Record direct fossil carbon dioxide only when natural gas is combusted inside th
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `cermet_manufacture` | Each separately purchased ceramic powder, metallic binder powder, paraffin wax, and heptane input | weigh ticket, batch recipe, issue/return record, supplier certificate | material identity; lot; gross mass; dry mass; assay; recycled content; issue; return; opening and closing inventory; batch id | Calibrated scale plus batch and inventory reconciliation | kg and mass fraction | Every receipt and batch | At least 12 consecutive representative months or all batches for a shorter campaign | All reporting-site lines producing the declared product | Sum net site-boundary input by atomic material, then divide by net dry conforming product mass | Calibration records; supplier certificate; batch genealogy; inventory reconciliation |
-| `cp_water_and_gas_inputs` | `cermet_manufacture` | Process water and gaseous nitrogen | meter, tank balance, purchase and inventory record | flow identity; meter reading; pressure; temperature; wet/dry basis; purity; recovery; opening and closing stock; batch or line | Calibrated meter or documented tank balance | kg for water; m3 for gas | Continuous or each batch | Same period as product output | All attributable process and abatement uses | Convert gas to declared reference conditions, subtract documented closed-loop recovery, and allocate shared use by causal driver | Meter calibration; condition-conversion record; balance closure |
-| `cp_energy_inputs` | `cermet_manufacture` | Electricity and natural gas | utility meter, submeter, invoice, equipment log | carrier; meter start/end; unit; voltage or gas reference conditions; equipment time; shared-load driver; batch | Prefer direct submetering; reconcile to site utility records | MJ and m3 | Continuous or each production campaign | Same period as product output | All production, ventilation, abatement, inspection, and finishing inside the boundary | Sum direct meters and allocate shared loads using documented causal drivers | Meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_material_inputs` | `cermet_manufacture` | Each separately purchased ceramic powder, metallic binder powder, paraffin wax, and heptane input | weigh ticket, batch recipe, issue/return record, supplier certificate | material identity; lot; gross mass; dry mass; assay; recycled content; issue; return; opening and closing inventory; batch id | Calibrated scale plus batch and inventory reconciliation. Sum net site-boundary input by atomic material, then divide by net dry conforming product mass | kg and mass fraction | Every receipt and batch | At least 12 consecutive representative months or all batches for a shorter campaign | All reporting-site lines producing the declared product | per 1 kg reference flow | Calibration records; supplier certificate; batch genealogy; inventory reconciliation |
+| `cp_water_and_gas_inputs` | `cermet_manufacture` | Process water and gaseous nitrogen | meter, tank balance, purchase and inventory record | flow identity; meter reading; pressure; temperature; wet/dry basis; purity; recovery; opening and closing stock; batch or line | Calibrated meter or documented tank balance. Convert gas to declared reference conditions, subtract documented closed-loop recovery, and allocate shared use by causal driver | kg for water; m3 for gas | Continuous or each batch | Same period as product output | All attributable process and abatement uses | per 1 kg reference flow | Meter calibration; condition-conversion record; balance closure |
+| `cp_energy_inputs` | `cermet_manufacture` | Electricity and natural gas | utility meter, submeter, invoice, equipment log | carrier; meter start/end; unit; voltage or gas reference conditions; equipment time; shared-load driver; batch | Prefer direct submetering; reconcile to site utility records. Sum direct meters and allocate shared loads using documented causal drivers | MJ and m3 | Continuous or each production campaign | Same period as product output | All production, ventilation, abatement, inspection, and finishing inside the boundary | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet |
 | `cp_product_output` | `cermet_manufacture` | Reference product | calibrated scale, release record, inspection and laboratory record | product id; formulation; lot; gross mass; dry mass; moisture or retained aid; density or porosity; dimensions or particle size; coating and assembly state; disposition | Weigh conforming product after final in-boundary operation and link to release inspection | kg | Every lot | Same period as inputs | All conforming product leaving the reporting site | Sum net dry conforming product; exclude work in progress and nonconforming output | Scale calibration; release certificate; batch genealogy; test results |
-| `cp_waste_outputs` | `cermet_manufacture` | Each powder, sintered-reject, and wet-grinding-sludge waste | weigh ticket, container log, manifest, treatment receipt | waste identity; composition; physical state; gross and dry mass; moisture; origin; destination; treatment; internal return; date | Weigh each outgoing waste and reconcile storage change and internal return | kg | Each shipment and monthly stocktake | Same period as product output | All waste crossing the reporting-site boundary | Sum outgoing mass by atomic waste identity; do not count internally returned material | Calibrated scale; waste manifest; storage inventory; treatment receipt |
-| `cp_air_emissions` | `cermet_manufacture` | Each n-heptane, paraffin-wax vapour, particulate, and fossil-CO2 release | stack test, continuous monitor, solvent balance, fuel-carbon balance, capture and abatement log | substance; compartment; concentration; flow; duration; input; recovered mass; waste transfer; stock change; abatement efficiency; uncertainty | Direct monitoring where available; otherwise close a substance-specific balance and reconcile to monitoring | kg | Continuous, campaign, or representative test under declared operating state | Same period as product output and representative of all declared routes | All point and fugitive releases after abatement | Integrate concentration and flow or apply a closed substance balance; normalize to net dry product | Accredited test report; monitor calibration; balance closure; operating-state record |
+| `cp_waste_outputs` | `cermet_manufacture` | Each powder, sintered-reject, and wet-grinding-sludge waste | weigh ticket, container log, manifest, treatment receipt | waste identity; composition; physical state; gross and dry mass; moisture; origin; destination; treatment; internal return; date | Weigh each outgoing waste and reconcile storage change and internal return. Sum outgoing mass by atomic waste identity; do not count internally returned material | kg | Each shipment and monthly stocktake | Same period as product output | All waste crossing the reporting-site boundary | per 1 kg reference flow | Calibrated scale; waste manifest; storage inventory; treatment receipt |
+| `cp_air_emissions` | `cermet_manufacture` | Each n-heptane, paraffin-wax vapour, particulate, and fossil-CO2 release | stack test, continuous monitor, solvent balance, fuel-carbon balance, capture and abatement log | substance; compartment; concentration; flow; duration; input; recovered mass; waste transfer; stock change; abatement efficiency; uncertainty | Direct monitoring where available; otherwise close a substance-specific balance and reconcile to monitoring. Integrate concentration and flow or apply a closed substance balance; normalize to net dry product | kg | Continuous, campaign, or representative test under declared operating state | Same period as product output and representative of all declared routes | All point and fugitive releases after abatement | per 1 kg reference flow | Accredited test report; monitor calibration; balance closure; operating-state record |
 
 ### Calculation Rules
 

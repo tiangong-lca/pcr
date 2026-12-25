@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 交付参考产品 |
 | How well | 声明纤维种类、产品状态、等级或质量类别、含水基准、配批油或乳液处理，以及产品或废物状态 |
 | How long or cycle | 准备工厂门处的一个生产批次；不指定使用期限 |
-| reference_flow_link | 下列参考数量和 Tiangong 产品流表示所交付的 CPC 26170 批次 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 加工过但未纺过的黄麻及其他纺织用韧皮纤维（亚麻、大麻和苎麻除外），此类纤维的落纤和下脚料 `f3c8c841-9fe8-4c84-9f01-5dac913d827b` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 纤维种类；已准备纤维、梳理纤维、并条纤维条、落纤或产品级下脚料状态；等级或质量类别；含水量及湿基或干基约定；配批油或乳液处理；打包或散装形式；地理和时间代表性；产品或废物法规状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　下列参考数量和 Tiangong 产品流表示所交付的 CPC 26170 批次
 
 ## 4. 计量与单位规则
 
@@ -96,12 +98,14 @@ sync_with: pcr.en-US.md
 
 这是进入准备过程的已验收黄麻纤维批次。数量来自供应商质量、含水量、种类和等级记录。
 
+原始记录基准　每 1,000 kg 声明含水基准的参考产品。
+
 - 选定流：原状或已沤制黄麻纤维
 - 流属性/单位：质量 / kg
 - 数量规则：记录经校准的验收批次质量，包装和剔除异物另计。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 声明含水基准的参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
@@ -111,13 +115,15 @@ sync_with: pcr.en-US.md
 
 仅在实际使用时，记录加入配批乳液、喷淋调湿或设备清洗并跨越过程边界的水。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：过程水
 - 流属性/单位：体积 / m3
 - 数量规则：用水表或罐体平衡记录用水，与无关的工厂用水分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batching_materials`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -126,13 +132,15 @@ sync_with: pcr.en-US.md
 
 将所供应的一种配批油配方作为单独投入记录，并在数据集元数据中标明商品名和组成。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：黄麻配批油
 - 流属性/单位：质量 / kg
 - 数量规则：记录配批单或库存领用质量；仅在有无油路线证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batching_materials`
 - 来源：`bis-jute-certification-manual`
@@ -141,13 +149,15 @@ sync_with: pcr.en-US.md
 
 当非离子表面活性剂是配批乳液的成分时，须单独记录。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：非离子表面活性剂
 - 流属性/单位：质量 / kg
 - 数量规则：记录配批单或库存领用质量；未使用表面活性剂时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batching_materials`
 - 来源：`bis-jute-certification-manual`
@@ -156,13 +166,15 @@ sync_with: pcr.en-US.md
 
 本过程的一项计量电力交换包括物料搬运、乳液制备、喷淋、软化和通风设备的用电。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：记录过程分表用电，或记录从工厂总表按设备分配的方法。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -179,13 +191,15 @@ sync_with: pcr.en-US.md
 
 这是完成实际添加和停放时间后离开选料及配批过程的中间产品。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：调湿黄麻纤维
 - 流属性/单位：质量 / kg
 - 数量规则：在转移至梳理或最终交付准备时记录产出批次质量和含水量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
 - 来源：`bis-jute-certification-manual`
@@ -196,13 +210,15 @@ sync_with: pcr.en-US.md
 
 喂入准备时去除的根端料按实际去向分类为产品或废物；本卡仅用于作为废物的情形。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：黄麻根部切除废料
 - 流属性/单位：质量 / kg
 - 数量规则：称量单独收集并送往废物处理的根部切除料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
 - 来源：`bis-jute-certification-manual`
@@ -211,13 +227,15 @@ sync_with: pcr.en-US.md
 
 未返回生产的地面及开松线纤维清扫料作为一项单独称量的废物流记录。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：黄麻纤维清扫废料
 - 流属性/单位：质量 / kg
 - 数量规则：扣除容器皮重后称量清扫料并记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
 - 来源：`ec-pef-2021-2279`
@@ -226,13 +244,15 @@ sync_with: pcr.en-US.md
 
 乳液损失、地面清洗或设备清洗产生的废水在处理或排放前作为一项废物流记录。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：配批废水
 - 流属性/单位：体积 / m3
 - 数量规则：用水表或罐体平衡计量废水体积并识别处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume_quality`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -243,13 +263,15 @@ sync_with: pcr.en-US.md
 
 排出厂房或控制装置的纤维粉尘作为空气排放记录，不与捕集固体废物合并。
 
+原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：未指定粒径颗粒物，排入空气
 - 流属性/单位：质量 / kg
 - 数量规则：采用实测出口负荷，或根据浓度和排风量形成有文件依据的场址特定计算值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_particulate`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -258,13 +280,15 @@ sync_with: pcr.en-US.md
 
 配批废水经场内或外部处理后排放时，COD 负荷须单独记录。
 
+计算依据　按 `calc_wastewater_load` 用实测 COD 浓度及对应废水体积计算。原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位：质量 / kg
-- 数量规则：按 `calc_wastewater_load` 用实测 COD 浓度及对应废水体积计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_volume_quality`
 - 来源：`ec-pef-2021-2279`
@@ -273,13 +297,15 @@ sync_with: pcr.en-US.md
 
 排放许可或接收处理要求 BOD5 时，将其作为单独水排放记录。
 
+计算依据　按 `calc_wastewater_load` 用实测 BOD5 浓度及对应废水体积计算。原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：五日生化需氧量，排入水体
 - 流属性/单位：质量 / kg
-- 数量规则：按 `calc_wastewater_load` 用实测 BOD5 浓度及对应废水体积计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_volume_quality`
 - 来源：`ec-pef-2021-2279`
@@ -288,13 +314,15 @@ sync_with: pcr.en-US.md
 
 含油配批废水在实测或许可证要求时，须单独记录油脂负荷。
 
+计算依据　按 `calc_wastewater_load` 用实测油脂浓度及对应废水体积计算。原始记录基准　每 1,000 kg 调湿纤维产出。
+
 - 选定流：油脂，排入水体
 - 流属性/单位：质量 / kg
-- 数量规则：按 `calc_wastewater_load` 用实测油脂浓度及对应废水体积计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调湿纤维产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_volume_quality`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -309,13 +337,15 @@ sync_with: pcr.en-US.md
 
 这是转入梳理线并称量的调湿纤维。
 
+原始记录基准　每 1,000 kg 梳理纤维条产出。
+
 - 选定流：调湿黄麻纤维
 - 流属性/单位：质量 / kg
 - 数量规则：记录梳理生产批次的转移质量和含水量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 梳理纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
 - 来源：`bis-jute-certification-manual`
@@ -324,13 +354,15 @@ sync_with: pcr.en-US.md
 
 梳理用电包括梳理电机、喂料机、除尘和相关生产线驱动装置。
 
+原始记录基准　每 1,000 kg 梳理纤维条产出。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：记录梳理生产批次的分表用电或有文件依据的设备分配量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 梳理纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -347,13 +379,15 @@ sync_with: pcr.en-US.md
 
 形成纤维条的梳理纤维在进入并条或最终销售时按主要中间产品称量。
 
+原始记录基准　每 1,000 kg 梳理纤维条产出。
+
 - 选定流：梳理黄麻纤维条
 - 流属性/单位：质量 / kg
 - 数量规则：记录产出质量、含水量和梳理生产线标识。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 梳理纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
 - 来源：`bis-jute-certification-manual`
@@ -362,13 +396,15 @@ sync_with: pcr.en-US.md
 
 作为可单独销售落纤产品回收的短纤维须作为一项共产品交换记录。
 
+原始记录基准　每 1,000 kg 梳理纤维条产出。
+
 - 选定流：加工过但未纺过的黄麻落纤
 - 流属性/单位：质量 / kg
 - 数量规则：单独称量可销售落纤，并保留销售或转移去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 梳理纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
 - 来源：`unsd-cpc-ver-3-2025`; `ec-pef-2021-2279`
@@ -379,13 +415,15 @@ sync_with: pcr.en-US.md
 
 不作为产品销售且不在内部返回的梳理落杂作为一项废物流记录。
 
+原始记录基准　每 1,000 kg 梳理纤维条产出。
+
 - 选定流：黄麻梳理落杂废料
 - 流属性/单位：质量 / kg
 - 数量规则：单独称量梳理落杂并记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 梳理纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -396,13 +434,15 @@ sync_with: pcr.en-US.md
 
 梳理线未捕集的纤维粉尘须与已捕集梳理落杂分开记录。
 
+原始记录基准　每 1,000 kg 梳理纤维条产出。
+
 - 选定流：未指定粒径颗粒物，排入空气
 - 流属性/单位：质量 / kg
 - 数量规则：采用实测出口负荷，或根据浓度和排风量形成有文件依据的计算值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 梳理纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_particulate`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -417,13 +457,15 @@ sync_with: pcr.en-US.md
 
 转入并条机并称量的梳理纤维条是本卡唯一物料投入。
 
+原始记录基准　每 1,000 kg 并条纤维条产出。
+
 - 选定流：梳理黄麻纤维条
 - 流属性/单位：质量 / kg
 - 数量规则：记录并条生产批次的转移质量和含水量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 并条纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
 - 来源：`bis-jute-certification-manual`
@@ -432,13 +474,15 @@ sync_with: pcr.en-US.md
 
 并条机及其专用辅助设备的电力须与梳理用电分开记录。
 
+原始记录基准　每 1,000 kg 并条纤维条产出。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：记录并条生产批次的分表用电或有文件依据的设备分配量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 并条纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -455,13 +499,15 @@ sync_with: pcr.en-US.md
 
 未纺的并条纤维条在最终交付准备前作为主要中间产品或可销售产品称量。
 
+原始记录基准　每 1,000 kg 并条纤维条产出。
+
 - 选定流：未纺的并条黄麻纤维条
 - 流属性/单位：质量 / kg
 - 数量规则：记录产出质量、含水量、并条道数和声明等级。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 并条纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
 - 来源：`bis-jute-certification-manual`; `unsd-cpc-ver-3-2025`
@@ -470,13 +516,15 @@ sync_with: pcr.en-US.md
 
 从并条过程回收并作为落纤销售的短纤维须与主纤维条分开记录。
 
+原始记录基准　每 1,000 kg 并条纤维条产出。
+
 - 选定流：加工过但未纺过的黄麻落纤
 - 流属性/单位：质量 / kg
 - 数量规则：单独称量可销售落纤，并保留转移或销售证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 并条纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
 - 来源：`unsd-cpc-ver-3-2025`; `ec-pef-2021-2279`
@@ -487,13 +535,15 @@ sync_with: pcr.en-US.md
 
 无产品去向的纤维条废料作为废物记录，不与可销售落纤合并。
 
+原始记录基准　每 1,000 kg 并条纤维条产出。
+
 - 选定流：黄麻纤维条废料
 - 流属性/单位：质量 / kg
 - 数量规则：单独称量并记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 并条纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
 - 来源：`ec-pef-2021-2279`
@@ -504,13 +554,15 @@ sync_with: pcr.en-US.md
 
 并条机未捕集的纤维粉尘须与梳理排放分开记录。
 
+原始记录基准　每 1,000 kg 并条纤维条产出。
+
 - 选定流：未指定粒径颗粒物，排入空气
 - 流属性/单位：质量 / kg
 - 数量规则：采用实测出口负荷，或根据浓度和排风量形成有文件依据的计算值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 并条纤维条产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_particulate`
 - 来源：`bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -530,7 +582,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录转移质量和含水量；纤维条或落纤参考产品时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
@@ -545,7 +597,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录转移质量和含水量；其他产品状态时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
@@ -560,7 +612,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录转移质量和含水量；其他产品状态时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
@@ -575,7 +627,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录最终交付准备的分表用电或有文件依据的设备分配量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -590,7 +642,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录领用量或每包直接质量；使用其他固定系统时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -605,7 +657,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录领用量或每包直接质量；未使用聚丙烯带时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -623,12 +675,14 @@ sync_with: pcr.en-US.md
 
 这是唯一交付参考产品。必需限定信息决定该批次属于已准备纤维、纤维条、落纤还是产品级纤维下脚料。
 
+批次核对时，按声明含水基准采用校准后的交付批次质量。每 1,000 kg 的清单除以 1,000 后按 1 kg 申报。
+
 - 选定流：加工过但未纺过的黄麻及其他纺织用韧皮纤维（亚麻、大麻和苎麻除外），此类纤维的落纤和下脚料 `f3c8c841-9fe8-4c84-9f01-5dac913d827b`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按声明含水基准采用经校准的交付批次质量，并将数据集归一化到 1 kg 或 1,000 kg。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_identity`
@@ -645,7 +699,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单独称量拒收纤维，并记录处理去向和不合格原因。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
@@ -668,13 +722,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_identity` | 全部 | 纤维投入、中间产品和最终产品 | 称量单及批次记录 | 毛重；皮重；净重；含水量；种类；等级；产品状态；批次 id；时间戳 | 经校准的秤及代表性含水样品 | kg；百分比 | 每批及每次过程转移 | 至少一个有代表性的生产年度，或披露的生产批次期 | 全部纳入生产线和班次 | 按批次和过程状态汇总净重；归一化前保留含水基准 | 校准证书；取样记录；与库存和销售核对 |
-| `cp_batching_materials` | `selection_batching` | 过程水、配批油和表面活性剂 | 仪表、配批单和库存领用记录 | 物料身份；供应商；批次；期初和期末库存；添加量；退料；水表值 | 每项原子物料直接计量或质量平衡 | m3 或 kg | 每配批，按月汇总 | 与产品相同参考期 | 每条配批线 | 每项物料分别汇总；不得使用合并乳液占位 | 仪表校准；配批单；采购和库存核对 |
-| `cp_process_electricity` | 全部 | 电力 | 分表或设备分配记录 | 电表起止值；设备 id；运行时间；功率；生产批次 | 优先分表，否则采用与工厂电费单核对的工程分配 | kWh | 每班或每生产批次 | 与产品相同参考期 | 全部纳入设备及辅助设备 | 按过程汇总，并以实际过程产出归一化 | 仪表校准或电费单核对；分配工作表 |
-| `cp_waste_mass_destination` | 全部 | 每项产品共输出及废物流 | 容器称量单及去向记录 | 流身份；毛重；皮重；净重；产品/废物状态；内部返回；接收方；处理方式 | 分开容器和经校准称量 | kg | 每次移出或每批 | 与产品相同参考期 | 全部纳入生产线 | 每个具名流分别汇总；内部返回只扣除一次 | 秤校准；销售发票、转移单或废物联单 |
-| `cp_wastewater_volume_quality` | `selection_batching` | 废水体积、COD、BOD5、油脂 | 流量计及实验室结果 | 排放体积；采样时间；浓度；处理阶段；去向 | 连续体积计量，并在可行时采用代表性混合样 | m3；mg/L | 体积连续或逐批；水质按许可或代表性频次 | 与产品相同参考期 | 每个可归属于纳入过程的排放口 | 浓度与对应体积匹配，每项污染物分别计算 | 实验室方法、样品传递链、仪表校准、处理记录 |
-| `cp_air_particulate` | `selection_batching`; `carding`; `drawing` | 排入空气的颗粒物 | 排口测试及通风运行记录 | 浓度；气体体积；持续时间；控制装置状态；过程产量 | 直接测量或有文件依据的场址特定计算 | mg/m3；m3；h；kg | 许可频次及物料或控制变化后 | 参考期内代表性运行条件 | 每个物料粉尘排口 | 按过程分别计算出口质量；捕集粉尘仍为废物流 | 有资质测试报告；仪器校准；控制装置日志 |
-| `cp_packaging_components` | `product_presentation` | 钢丝和聚丙烯带 | 采购领用或每包直接物料清单 | 组件身份；单位质量；每包数量；返回或重复使用 | 直接称量或经抽样核对的供应商规格 | kg | 每种包装设计及每月核对 | 参考期采用的现行包装设计 | 全部交付形式 | 每个组件按交付质量分别计算 | 供应商规格；抽样质量；采购核对 |
+| `cp_lot_mass_identity` | 全部 | 纤维投入、中间产品和最终产品 | 称量单及批次记录 | 毛重；皮重；净重；含水量；种类；等级；产品状态；批次 id；时间戳 | 经校准的秤及代表性含水样品。按批次和过程状态汇总净重；归一化前保留含水基准 | kg；百分比 | 每批及每次过程转移 | 至少一个有代表性的生产年度，或披露的生产批次期 | 全部纳入生产线和班次 | 每 1 kg 参考流 | 校准证书；取样记录；与库存和销售核对 |
+| `cp_batching_materials` | `selection_batching` | 过程水、配批油和表面活性剂 | 仪表、配批单和库存领用记录 | 物料身份；供应商；批次；期初和期末库存；添加量；退料；水表值 | 每项原子物料直接计量或质量平衡。每项物料分别汇总；不得使用合并乳液占位 | m3 或 kg | 每配批，按月汇总 | 与产品相同参考期 | 每条配批线 | 每 1 kg 参考流 | 仪表校准；配批单；采购和库存核对 |
+| `cp_process_electricity` | 全部 | 电力 | 分表或设备分配记录 | 电表起止值；设备 id；运行时间；功率；生产批次 | 优先分表，否则采用与工厂电费单核对的工程分配。按过程汇总，并以实际过程产出归一化 | kWh | 每班或每生产批次 | 与产品相同参考期 | 全部纳入设备及辅助设备 | 每 1 kg 参考流 | 仪表校准或电费单核对；分配工作表 |
+| `cp_waste_mass_destination` | 全部 | 每项产品共输出及废物流 | 容器称量单及去向记录 | 流身份；毛重；皮重；净重；产品/废物状态；内部返回；接收方；处理方式 | 分开容器和经校准称量。每个具名流分别汇总；内部返回只扣除一次 | kg | 每次移出或每批 | 与产品相同参考期 | 全部纳入生产线 | 每 1 kg 参考流 | 秤校准；销售发票、转移单或废物联单 |
+| `cp_wastewater_volume_quality` | `selection_batching` | 废水体积、COD、BOD5、油脂 | 流量计及实验室结果 | 排放体积；采样时间；浓度；处理阶段；去向 | 连续体积计量，并在可行时采用代表性混合样。浓度与对应体积匹配，每项污染物分别计算 | m3；mg/L | 体积连续或逐批；水质按许可或代表性频次 | 与产品相同参考期 | 每个可归属于纳入过程的排放口 | 每 1 kg 参考流 | 实验室方法、样品传递链、仪表校准、处理记录 |
+| `cp_air_particulate` | `selection_batching`; `carding`; `drawing` | 排入空气的颗粒物 | 排口测试及通风运行记录 | 浓度；气体体积；持续时间；控制装置状态；过程产量 | 直接测量或有文件依据的场址特定计算。按过程分别计算出口质量；捕集粉尘仍为废物流 | mg/m3；m3；h；kg | 许可频次及物料或控制变化后 | 参考期内代表性运行条件 | 每个物料粉尘排口 | 每 1 kg 参考流 | 有资质测试报告；仪器校准；控制装置日志 |
+| `cp_packaging_components` | `product_presentation` | 钢丝和聚丙烯带 | 采购领用或每包直接物料清单 | 组件身份；单位质量；每包数量；返回或重复使用 | 直接称量或经抽样核对的供应商规格。每个组件按交付质量分别计算 | kg | 每种包装设计及每月核对 | 参考期采用的现行包装设计 | 全部交付形式 | 每 1 kg 参考流 | 供应商规格；抽样质量；采购核对 |
 
 ### 计算规则
 
@@ -684,6 +738,8 @@ sync_with: pcr.en-US.md
 | `calc_moisture_conversion` | 需要统一含水基准的纤维质量 | 干质量 = 收到时质量 ×（1 − 湿基含水分数）；转换回声明含水基准时必须说明约定和因子 | 收到时质量；实测含水量；基准约定 | 声明基准上的纤维质量 | `ec-pef-2021-2279` |
 | `calc_wastewater_load` | 每项 COD、BOD5 或油脂卡 | 污染物负荷（kg）= 浓度（mg/L）× 废水体积（m3）/ 1,000 | 匹配的浓度和排放体积 | 排入水体的污染物质量 | `ec-pef-2021-2279` |
 | `calc_mass_balance` | 每个过程及报告期 | 投入纤维质量加单独计量添加物 = 产品产出加产品共输出加废物加实测库存变化加有文件依据的含水变化；调查而不是强行闭合无法解释的差额 | 投入、产出、废物、库存和含水记录 | 核对结果和无法解释的质量差额 | `ec-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

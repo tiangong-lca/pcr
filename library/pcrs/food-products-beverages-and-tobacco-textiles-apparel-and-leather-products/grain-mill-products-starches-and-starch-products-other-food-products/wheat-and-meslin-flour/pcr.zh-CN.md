@@ -38,11 +38,11 @@ sync_with: pcr.en-US.md
 | How much | 磨厂门 1 kg 湿基成品面粉 |
 | How well | 食品级；已声明谷物组成、面粉等级或出粉率口径、水分、添加或强化情况以及包装状态 |
 | How long or cycle | 一个有代表性的生产批次或生产期，包括在磨厂门转移前的储存 |
-| reference_flow_link | 定量参考为 `blending_finishing_packaging` 输出的 1 kg 所选 Tiangong 产品流 |
+| reference_flow_link | `finished_flour_reference` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 湿基成品面粉 |
+| 参考数量 | 1 |
 | 参考产品流 | 小麦和中筋面粉 `2e07a69d-fe87-4f0f-9d12-b50ecdb9d8b4` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 小麦或混合麦身份及小麦/黑麦比例；适用时的物种或谷物类别；精制、直出、高出粉率或全麦标识；出粉率口径；湿基面粉水分；添加、强化、漂白或处理状态；散装或包装状态及包装物料清单；工厂地域和技术；适用食品规格 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　定量参考为 `blending_finishing_packaging` 输出的 1 kg 所选 Tiangong 产品流
+
+计量口径　1 kg 湿基成品面粉
 
 ## 4. 计量与单位规则
 
@@ -108,7 +112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给合格生产批次的称量接收质量，仅通过显式水分规则修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grain_lot_mass_quality`
@@ -123,7 +127,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量消耗扣除无关负荷，归一化至合格清洁谷物或成品面粉
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -140,7 +144,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量或衡算的残渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass_balance`
@@ -158,13 +162,15 @@ sync_with: pcr.en-US.md
 
 以内部前景流转移清洁谷物，并保留批次身份和水分。
 
+原始记录基准　每 kg 清洁谷物输出。
+
 - 选定流：清洁磨粉谷物，内部流
 - 流属性/单位：Mass / kg
 - 数量规则：送往润麦的称量或质量衡算清洁谷物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 清洁谷物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grain_lot_mass_quality`
 - 来源：`us-epa-ap42-wheat-milling-2003`
@@ -187,13 +193,15 @@ sync_with: pcr.en-US.md
 
 将清洁谷物内部批次带入调质，不重复其上游负担。
 
+原始记录基准　每 kg 调质谷物输出。
+
 - 选定流：清洁磨粉谷物，内部流
 - 流属性/单位：Mass / kg
 - 数量规则：等于 `cleaned_grain_internal` 转移输出，并记录储存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 调质谷物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tempering_water_moisture`
 - 来源：`usda-ars-soft-wheat-milling-methods`
@@ -202,13 +210,15 @@ sync_with: pcr.en-US.md
 
 记录为达到已声明目标水分而实际加入的水；物质性损失或循环水另行记录。
 
+原始记录基准　每 kg 调质谷物输出。
+
 - 选定流：适配工厂供水的工艺用水
 - 流属性/单位：Mass / kg
 - 数量规则：计量或批量加水，并与谷物调质前后质量和水分衡算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 调质谷物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tempering_water_moisture`
 - 来源：`usda-ars-soft-wheat-milling-methods`
@@ -222,7 +232,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用量或已记录的共享仪表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -244,13 +254,15 @@ sync_with: pcr.en-US.md
 
 将调质谷物转移至研磨过程，并记录实测水分和润麦时间。
 
+原始记录基准　每 kg 调质谷物输出。
+
 - 选定流：调质小麦或混合麦，内部流
 - 流属性/单位：Mass / kg
 - 数量规则：加水和保持后实测的调质谷物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 调质谷物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tempering_water_moisture`
 - 来源：`usda-ars-soft-wheat-milling-methods`
@@ -278,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于 `conditioned_grain_internal` 转移输出，扣除另行实测的搬运损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass_balance`
@@ -293,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将研磨阶段计量能源归一化到成品面粉；范围仅作筛选，不得作为默认值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -319,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量收集量或经衡算的粉尘控制记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_and_air_records`
@@ -336,7 +348,7 @@ sync_with: pcr.en-US.md
 - 数量规则：控制后烟道或许可结果，或以通量乘以有记录的场址特定因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_and_air_records`
@@ -355,7 +367,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按流和等级称量的面粉输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass_balance`
@@ -379,7 +391,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按组分和批次称量的输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass_balance`
@@ -408,7 +420,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给所代表产品的转移面粉流之和
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass_balance`
@@ -423,7 +435,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给放行产品的批次单或加料系统数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blend_pack_dispatch`
@@ -438,7 +450,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购或领用包装扣除经核实损失，再除以包装面粉输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blend_pack_dispatch`
@@ -453,7 +465,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用量或已记录的共享仪表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 磨厂门成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -475,12 +487,14 @@ sync_with: pcr.en-US.md
 
 该输出承载定量参考和全部必需产品限定信息。
 
+产出计量　磨厂门恰好 1 kg 湿基放行成品面粉。
+
 - 选定流：小麦和中筋面粉 `2e07a69d-fe87-4f0f-9d12-b50ecdb9d8b4`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：磨厂门恰好 1 kg 湿基放行成品面粉
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：磨厂门 1 kg 成品面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_blend_pack_dispatch`
@@ -509,12 +523,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_grain_lot_mass_quality` | `grain_receiving_cleaning` | 接收谷物和清洁谷物 | 地磅、进料和实验室记录 | 批号；供应商；物种；小麦/黑麦比例；毛重和净重；水分；质量等级；拒收 | 校准秤和代表性水分、质量采样 | kg；质量 % | 每批 | 代表期内全部批次 | 报告磨厂 | 汇总合格批次质量；保留批次质量加权水分和组成 | 校准、采样和验收记录 |
-| `cp_tempering_water_moisture` | `conditioning_tempering` | 清洁谷物、用水和调质谷物 | 批次和实验室记录 | 批号；调质前后谷物质量；调质前后水分；加水量；保持时间 | 校准加水计量或批量加水，并进行水分检测 | kg；质量 %；h | 每批或每班 | 代表性生产期和季节 | 报告磨厂 | 按批衡算加水和水分变化，再按质量加权 | 仪表检查、水分方法、批次衡算 |
-| `cp_process_energy` | 全部前景过程 | 电力和燃料 | 仪表、账单、运行时间和设备记录 | 仪表编号；始末读数；载体；设备工时；生产量；分配驱动 | 优先分表；否则采用有记录的共享仪表分配 | kWh；MJ；载体单位 | 连续或每班；按月与账单核对 | 季节性重要时至少覆盖 12 个代表月 | 报告磨厂 | 扣除无关负荷，按有记录单位换算并归一化到放行面粉 | 仪表校准、账单、运行日志、核对 |
-| `cp_output_mass_balance` | `grain_receiving_cleaning`; `milling_fractionation`; `blending_finishing_packaging` | 面粉、共产品、残渣和转移 | 生产、筒仓、包装、发运和废物记录 | 输入输出质量；水分；流身份；去向；返工；库存变化 | 校准秤和库存核对 | kg；质量 % | 每批或每班 | 包含期初期末库存的代表生产期 | 报告磨厂 | 按流汇总，计入库存变化，并按湿基与干物质衡算 | 秤校准、筒仓核对、签署的发运或废物记录 |
-| `cp_dust_and_air_records` | `grain_receiving_cleaning`; `milling_fractionation` | 捕集粉尘和颗粒物排放 | 收集、烟道测试、许可和控制记录 | 来源；粒径；环境舱室；控制状态；捕集质量；排放浓度；气体流量；时长 | 称量捕集物，排放采用场址测试或许可数据 | kg；mg/m3；m3；h | 每次收集和测试；与运行期核对 | 代表性运行期 | 全部相关排放点 | 捕集物与排放基本流分开，并按粒径汇总 | 测试报告、许可、控制运行日志 |
-| `cp_blend_pack_dispatch` | `blending_finishing_packaging` | 配料、包装和成品面粉 | 批次单、加料、包装领用和发运记录 | 配方；剂量；包装材料和质量；包装或散装数量；产品水分；放行规格 | 校准加料与包装设备，并进行放行检测 | kg；质量 % | 每批或每产品代码 | 代表性产品组合 | 报告磨厂 | 按产品代码直接归属；核对领用包装和放行输出 | 批准批次单、包装 BOM、放行证明 |
+| `cp_grain_lot_mass_quality` | `grain_receiving_cleaning` | 接收谷物和清洁谷物 | 地磅、进料和实验室记录 | 批号；供应商；物种；小麦/黑麦比例；毛重和净重；水分；质量等级；拒收 | 校准秤和代表性水分、质量采样。汇总合格批次质量；保留批次质量加权水分和组成 | kg；质量 % | 每批 | 代表期内全部批次 | 报告磨厂 | 每 1 kg 参考流 | 校准、采样和验收记录 |
+| `cp_tempering_water_moisture` | `conditioning_tempering` | 清洁谷物、用水和调质谷物 | 批次和实验室记录 | 批号；调质前后谷物质量；调质前后水分；加水量；保持时间 | 校准加水计量或批量加水，并进行水分检测。按批衡算加水和水分变化，再按质量加权 | kg；质量 %；h | 每批或每班 | 代表性生产期和季节 | 报告磨厂 | 每 1 kg 参考流 | 仪表检查、水分方法、批次衡算 |
+| `cp_process_energy` | 全部前景过程 | 电力和燃料 | 仪表、账单、运行时间和设备记录 | 仪表编号；始末读数；载体；设备工时；生产量；分配驱动 | 优先分表；否则采用有记录的共享仪表分配。扣除无关负荷，按有记录单位换算并归一化到放行面粉 | kWh；MJ；载体单位 | 连续或每班；按月与账单核对 | 季节性重要时至少覆盖 12 个代表月 | 报告磨厂 | 每 1 kg 参考流 | 仪表校准、账单、运行日志、核对 |
+| `cp_output_mass_balance` | `grain_receiving_cleaning`; `milling_fractionation`; `blending_finishing_packaging` | 面粉、共产品、残渣和转移 | 生产、筒仓、包装、发运和废物记录 | 输入输出质量；水分；流身份；去向；返工；库存变化 | 校准秤和库存核对。按流汇总，计入库存变化，并按湿基与干物质衡算 | kg；质量 % | 每批或每班 | 包含期初期末库存的代表生产期 | 报告磨厂 | 每 1 kg 参考流 | 秤校准、筒仓核对、签署的发运或废物记录 |
+| `cp_dust_and_air_records` | `grain_receiving_cleaning`; `milling_fractionation` | 捕集粉尘和颗粒物排放 | 收集、烟道测试、许可和控制记录 | 来源；粒径；环境舱室；控制状态；捕集质量；排放浓度；气体流量；时长 | 称量捕集物，排放采用场址测试或许可数据。捕集物与排放基本流分开，并按粒径汇总 | kg；mg/m3；m3；h | 每次收集和测试；与运行期核对 | 代表性运行期 | 全部相关排放点 | 每 1 kg 参考流 | 测试报告、许可、控制运行日志 |
+| `cp_blend_pack_dispatch` | `blending_finishing_packaging` | 配料、包装和成品面粉 | 批次单、加料、包装领用和发运记录 | 配方；剂量；包装材料和质量；包装或散装数量；产品水分；放行规格 | 校准加料与包装设备，并进行放行检测。按产品代码直接归属；核对领用包装和放行输出 | kg；质量 % | 每批或每产品代码 | 代表性产品组合 | 报告磨厂 | 每 1 kg 参考流 | 批准批次单、包装 BOM、放行证明 |
 
 ### 计算规则
 
@@ -526,6 +540,7 @@ sync_with: pcr.en-US.md
 | `calc_rule_4` | 能源换算 | `MJ = kWh × 3.6`；没有已记录的一次能源系数时，不得把文献中的一次能源值换算为电力。 | 计量 kWh | 终端能源 MJ |  |
 | `calc_rule_5` | 过程质量平衡 | 按湿基和干物质口径衡算谷物、润麦水、留存配料、输出、废物、实测排放和库存变化；发布前调查不明差异。 | 全部过程输入、输出、水分和库存变化 | 平衡闭合及不明差异 | `eu-pef-method-2021` |
 | `calc_rule_6` | 分配 | 对经衡算的联合清单按第 7 节顺序层级处理，保留未分配数量和系数供审核。 | 联合清单；共产品数量；因果关系或经济数据 | 每参考流的分配清单 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

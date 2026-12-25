@@ -33,11 +33,11 @@ The PCR includes copper-alloy propellers and blades covered by IACS UR W24 and m
 | How much | 1 kg net mass of finished product at the manufacturer gate |
 | How well | Conforms to the declared drawing, propeller type, alloy specification, dimensional and geometrical tolerance class, balance criterion, surface-finish criterion, and inspection acceptance status |
 | How long or cycle | One released manufacturing output; service life and vessel operation are not part of the normalization |
-| reference_flow_link | Exactly 1 kg of the released reference product described by the reference-flow object and all required qualifiers below |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Ships' propellers and blades therefor `8f01d846-f812-4209-a4c1-9f2daa531e79` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR includes copper-alloy propellers and blades covered by IACS UR W24 and m
 | Required qualifiers | product form (complete propeller or separate blade); fixed-pitch or controllable-pitch application; alloy designation and primary/secondary content; net product mass; diameter or blade principal dimensions; blade count where applicable; drawing or design identifier; tolerance class; balance criterion; inspection and acceptance standard; surface finish; manufacturing route; site geography; production period; packaging inclusion; factory-gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Exactly 1 kg of the released reference product described by the reference-flow object and all required qualifiers below
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ Record each composition-controlled batch of purchased primary and secondary allo
 - Amount rule: measured net external alloy charge assigned to the production order after excluding internal same-batch returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
@@ -115,7 +117,7 @@ Record wood that is consumed to make or maintain the production pattern when a w
 - Amount rule: purchased wood plus inventory decrease and documented replacement, less reusable pattern remaining, allocated to the production order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output for the wooden-pattern route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mould_materials`
@@ -130,7 +132,7 @@ Record the virgin silica-sand fraction added to the mould system after any inter
 - Amount rule: measured virgin silica sand entering mould preparation, net of unopened returns to supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_materials`
@@ -145,7 +147,7 @@ Record cement separately when it is incorporated in the declared mould recipe. D
 - Amount rule: measured cement added to mould batches assigned to the production order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output for a cement-bound mould
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_materials`
@@ -160,7 +162,7 @@ Record electricity used for pattern and mould preparation, mould drying, inducti
 - Amount rule: submetered electricity or allocated site-meter electricity for the production order, converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mould_cast_energy`
@@ -175,7 +177,7 @@ Record gaseous natural gas when gas burners preheat a melting pot, ladle, or oth
 - Amount rule: metered or supplier-accounted natural-gas volume at declared reference conditions assigned to the production order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output for the gas-fired preheating route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mould_cast_energy`
@@ -198,7 +200,7 @@ Record the cleaned but unfinished casting transferred from foundry operations to
 - Amount rule: measured mass of cleaned rough castings transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
@@ -215,7 +217,7 @@ Record spent sand and its retained binder as the concrete moulding-material wast
 - Amount rule: weighed outgoing spent moulding sand assigned to the production order after internal sand reclamation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mould_materials`
@@ -230,7 +232,7 @@ Record gates, risers, rejected casting metal, and other composition-controlled c
 - Amount rule: weighed alloy scrap crossing the site boundary, separated by alloy and destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_metal_mass_balance`
@@ -247,7 +249,7 @@ Record direct fossil carbon dioxide released by natural-gas combustion or anothe
 - Amount rule: measured stack emission or verified facility direct-emissions ledger amount allocated to the production order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -268,7 +270,7 @@ Record the unfinished casting received from `p_mould_and_cast`; its mass and bat
 - Amount rule: measured mass of cleaned rough castings received for machining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
@@ -283,7 +285,7 @@ Record electricity for machining, grinding, polishing, balancing, dimensional me
 - Amount rule: submetered electricity or allocated site-meter electricity for the production order, converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finish_energy`
@@ -298,7 +300,7 @@ Record the formulated cutting fluid supplied to wet machining after accounting f
 - Amount rule: measured cutting-fluid make-up crossing the foreground boundary, reported as supplied product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output for wet machining
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_cutting_fluid`
@@ -313,7 +315,7 @@ Record process water when it is added to cutting-fluid preparation, wet machinin
 - Amount rule: metered or weighed net process-water make-up after recirculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output for the applicable wet route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cutting_fluid`
@@ -331,12 +333,14 @@ Record process water when it is added to cutting-fluid preparation, wet machinin
 
 Record only the net mass that passes final dimensional, balance, surface, material, and inspection acceptance and crosses the manufacturer gate as the declared product.
 
+Output measurement — exactly 1 kg after normalization from the measured accepted product mass.
+
 - Selected flow: Ships' propellers and blades therefor `8f01d846-f812-4209-a4c1-9f2daa531e79`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg after normalization from the measured accepted product mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: exactly 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_release`
@@ -353,7 +357,7 @@ Record chips, swarf, grinding removals, and balancing removals that leave finish
 - Amount rule: weighed or metal-balance-derived machining removals crossing the foreground boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_metal_mass_balance`
@@ -368,7 +372,7 @@ Record the composition-declared cutting-fluid waste purged from wet machining an
 - Amount rule: measured spent cutting-fluid mass leaving the foreground system after recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted propeller or blade output for wet machining
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_cutting_fluid`
@@ -388,16 +392,18 @@ Record the composition-declared cutting-fluid waste purged from wet machining an
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_metal_mass_balance` | `p_mould_and_cast`; `p_finish_and_release` | alloy charge, rough casting, internal returns, external scrap and swarf | batch weigh tickets and inventory movements | batch id; alloy designation; charge mass; rough-casting mass; internal-return mass; external-scrap mass; swarf mass; other metal loss; destination | calibrated scales linked to production and waste-transfer records | kg | each batch and transfer | complete reporting period, normally at least 12 consecutive months or all production when shorter | all in-scope foundry and finishing operations | reconcile by alloy and batch, allocate only documented shared streams, then divide by accepted product mass | calibration certificates; batch heat records; weigh tickets; recycler receipts; signed reconciliation |
-| `cp_mould_materials` | `p_mould_and_cast` | wood, silica sand, cement and spent moulding sand | purchase, issue, recipe, inventory and waste records | material identity; supplier; received mass; batch issue; reclaimed sand; pattern life output; closing inventory; spent-sand mass; binder system | weigh incoming and issued materials; reconcile pattern inventory and sand reclamation | kg | each receipt, mould batch and waste transfer | complete reporting period | all in-scope mould preparation, reclamation and knock-out | net external input or output divided by accepted product mass; reusable wood is amortized over documented lifetime output | scale calibration; recipe sheets; stock counts; pattern register; waste manifests |
-| `cp_mould_cast_energy` | `p_mould_and_cast` | electricity and natural gas | submeters, production logs and supplier invoices | meter id; opening and closing reading; unit; reference conditions; furnace or burner id; batch id; operating hours; allocation driver | direct submetering preferred; reconcile to invoice totals | MJ for electricity; m3 for natural gas | each batch or meter interval | complete reporting period | all in-scope pattern, mould and casting equipment | convert electricity using 3.6 MJ/kWh; allocate verified shared meter totals causally; divide by accepted product mass | meter calibration; invoices; production logs; reconciliation statement |
-| `cp_finish_energy` | `p_finish_and_release` | electricity | submeters, machine logs and supplier invoices | meter id; readings; machine id; production order; operating hours; accepted output | direct machine or cell submetering preferred | MJ | each production order or meter interval | complete reporting period | all in-scope machining, grinding, polishing, balancing and inspection equipment | convert using 3.6 MJ/kWh, reconcile shared totals and divide by accepted product mass | meter calibration; invoices; machine logs; allocation workbook |
-| `cp_water_and_cutting_fluid` | `p_finish_and_release` | process water, cutting-fluid make-up and spent cutting fluid | meters, purchase/issue records, tank inventory and waste manifests | formulation; concentration; received mass; water volume; density; tank opening and closing stock; make-up; purge; waste mass; treatment route | meter or weigh net make-up and outgoing purge after recirculation | kg | each make-up, purge or reporting interval | complete reporting period | all in-scope wet machining and aqueous cleaning | reconcile formulation-specific input, retained inventory and output; divide net boundary crossings by accepted product mass | meter calibration; safety data sheet; density/concentration tests; stock reconciliation; waste manifest |
-| `cp_direct_emissions` | `p_mould_and_cast` | direct fossil carbon dioxide | stack monitoring or verified facility emissions ledger | source id; fuel type; monitoring result; production order; allocation driver; excluded upstream emissions | direct measurement preferred; otherwise use a facility ledger already verified under the declared reporting method | kg | each monitored campaign or reporting interval | complete reporting period | in-scope on-site combustion sources only | remove out-of-boundary sources, allocate by documented causal driver and divide by accepted product mass | monitoring QA; instrument calibration; verified ledger; source-boundary reconciliation |
+| `cp_metal_mass_balance` | `p_mould_and_cast`; `p_finish_and_release` | alloy charge, rough casting, internal returns, external scrap and swarf | batch weigh tickets and inventory movements | batch id; alloy designation; charge mass; rough-casting mass; internal-return mass; external-scrap mass; swarf mass; other metal loss; destination | calibrated scales linked to production and waste-transfer records. reconcile by alloy and batch, allocate only documented shared streams, then divide by accepted product mass | kg | each batch and transfer | complete reporting period, normally at least 12 consecutive months or all production when shorter | all in-scope foundry and finishing operations | per 1 kg reference flow | calibration certificates; batch heat records; weigh tickets; recycler receipts; signed reconciliation |
+| `cp_mould_materials` | `p_mould_and_cast` | wood, silica sand, cement and spent moulding sand | purchase, issue, recipe, inventory and waste records | material identity; supplier; received mass; batch issue; reclaimed sand; pattern life output; closing inventory; spent-sand mass; binder system | weigh incoming and issued materials; reconcile pattern inventory and sand reclamation. net external input or output divided by accepted product mass; reusable wood is amortized over documented lifetime output | kg | each receipt, mould batch and waste transfer | complete reporting period | all in-scope mould preparation, reclamation and knock-out | per 1 kg reference flow | scale calibration; recipe sheets; stock counts; pattern register; waste manifests |
+| `cp_mould_cast_energy` | `p_mould_and_cast` | electricity and natural gas | submeters, production logs and supplier invoices | meter id; opening and closing reading; unit; reference conditions; furnace or burner id; batch id; operating hours; allocation driver | direct submetering preferred; reconcile to invoice totals. convert electricity using 3.6 MJ/kWh; allocate verified shared meter totals causally; divide by accepted product mass | MJ for electricity; m3 for natural gas | each batch or meter interval | complete reporting period | all in-scope pattern, mould and casting equipment | per 1 kg reference flow | meter calibration; invoices; production logs; reconciliation statement |
+| `cp_finish_energy` | `p_finish_and_release` | electricity | submeters, machine logs and supplier invoices | meter id; readings; machine id; production order; operating hours; accepted output | direct machine or cell submetering preferred. convert using 3.6 MJ/kWh, reconcile shared totals and divide by accepted product mass | MJ | each production order or meter interval | complete reporting period | all in-scope machining, grinding, polishing, balancing and inspection equipment | per 1 kg reference flow | meter calibration; invoices; machine logs; allocation workbook |
+| `cp_water_and_cutting_fluid` | `p_finish_and_release` | process water, cutting-fluid make-up and spent cutting fluid | meters, purchase/issue records, tank inventory and waste manifests | formulation; concentration; received mass; water volume; density; tank opening and closing stock; make-up; purge; waste mass; treatment route | meter or weigh net make-up and outgoing purge after recirculation. reconcile formulation-specific input, retained inventory and output; divide net boundary crossings by accepted product mass | kg | each make-up, purge or reporting interval | complete reporting period | all in-scope wet machining and aqueous cleaning | per 1 kg reference flow | meter calibration; safety data sheet; density/concentration tests; stock reconciliation; waste manifest |
+| `cp_direct_emissions` | `p_mould_and_cast` | direct fossil carbon dioxide | stack monitoring or verified facility emissions ledger | source id; fuel type; monitoring result; production order; allocation driver; excluded upstream emissions | direct measurement preferred; otherwise use a facility ledger already verified under the declared reporting method. remove out-of-boundary sources, allocate by documented causal driver and divide by accepted product mass | kg | each monitored campaign or reporting interval | complete reporting period | in-scope on-site combustion sources only | per 1 kg reference flow | monitoring QA; instrument calibration; verified ledger; source-boundary reconciliation |
 | `cp_product_release` | `p_finish_and_release` | accepted reference product | final inspection and dispatch records | serial/order id; product form; alloy; drawing; net mass; dimensions; blade count; tolerance class; balance result; NDT result; surface finish; acceptance; dispatch date | calibrated final weighing linked to approved inspection dossier | kg | each released product | complete reporting period | all in-scope accepted output | sum accepted net mass only; exclude rejects, packaging and unaccepted work in progress; normalize inventory to 1 kg | scale calibration; dimensional report; balance report; material certificate; NDT report; release certificate |
 
 ### Calculation Rules

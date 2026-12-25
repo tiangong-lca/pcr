@@ -41,7 +41,7 @@ The data producer shall declare the recipe, seafood species and production origi
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable prepared seafood meal |
+| Reference amount | 1 |
 | Reference product flow | Prepared dish or meal based on fish, molluscs or crustaceans |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The data producer shall declare the recipe, seafood species and production origi
 | Required qualifiers | recipe identifier and version; seafood species and capture or aquaculture origin; seafood input state; seafood mass fraction; other ingredient composition; ready-to-eat or heat-and-eat status; preservation and thermal-treatment route; chilled, frozen, or shelf-stable state; declared storage temperature; shelf-life basis; primary package materials and format; net mass; production geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net saleable prepared seafood meal
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: accepted mass of each declared fish species entering the lot; create separate dataset exchanges by species and origin when identities differ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -124,7 +126,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: accepted mass of each declared mollusc species entering the lot, excluding shell unless the whole animal is intentionally processed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -139,7 +141,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: accepted mass of each declared crustacean species entering the lot, excluding shell unless the whole animal is intentionally processed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -149,13 +151,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: Food-grade ice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured ice supplied for seafood temperature control and not already included in a supplier product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
 - Sources: `codex-cxc-52-2003`
@@ -164,12 +168,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered cold-room and frozen-storage electricity allocated to the production lot using measured occupancy time and stored mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_meter`
@@ -179,12 +185,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: Ammonia
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: ammonia make-up attributable to storage equipment from the annual refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -193,12 +201,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: Pentafluoroethane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: HFC-125 component of refrigerant make-up attributable to storage equipment from charge composition and annual mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -207,12 +217,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: 1,1,1-Trifluoroethane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: HFC-143a component of refrigerant make-up attributable to storage equipment from charge composition and annual mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -221,12 +233,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: HFC-134a component of refrigerant make-up attributable to storage equipment from charge composition and annual mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -243,13 +257,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per receipt lot.
+
 - Selected flow: Accepted edible seafood ingredient
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed seafood released from receipt inspection and storage to preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receipt lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `codex-cxc-52-2003`
@@ -260,13 +276,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per receipt lot.
+
 - Selected flow: Rejected edible seafood
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed seafood rejected at receipt or discarded during storage, excluding packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receipt lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -276,12 +294,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: ammonia loss calculated from the storage-system refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -290,12 +310,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: Pentafluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: leaked HFC-125 calculated from refrigerant composition and the storage-system mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -304,12 +326,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: 1,1,1-Trifluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: leaked HFC-143a calculated from refrigerant composition and the storage-system mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -318,12 +342,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg accepted seafood ingredient.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: leaked HFC-134a calculated from refrigerant composition and the storage-system mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted seafood ingredient
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -338,13 +364,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Accepted edible seafood ingredient
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: transferred mass from `accepted_seafood`, separated by fish, mollusc, or crustacean identity in the dataset
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -352,13 +380,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Potato
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: as-received potato mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -366,13 +396,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Rice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: as-received rice mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -380,13 +412,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Dried wheat pasta
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: as-received dried pasta mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -394,13 +428,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Onion
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: as-received onion mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -408,13 +444,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Carrot
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: as-received carrot mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -422,13 +460,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Green pea
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: as-received green-pea mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -436,13 +476,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Cow milk
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: milk mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -450,13 +492,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Dairy cream
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: cream mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -464,13 +508,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Butter
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: butter mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -478,13 +524,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Wheat flour
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: flour mass added to the declared recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -492,13 +540,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Refined rapeseed oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: rapeseed oil mass added to the declared recipe; another named oil shall be a separate atomic exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -506,13 +556,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: sodium chloride mass added to the declared recipe or brine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -520,13 +572,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Potable water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: metered or batch-weighed water incorporated into the meal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
 
@@ -534,13 +588,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity for trimming, cutting, washing, mixing, and conveying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 
@@ -556,13 +612,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per production lot.
+
 - Selected flow: Formulated uncooked seafood meal mix
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed formulated mix transferred to cooking or preservation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -572,13 +630,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Fish bones
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed fish bones removed during preparation and classified as waste at the facility gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -586,13 +646,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Fish skin
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed fish skin removed during preparation and classified as waste at the facility gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -600,13 +662,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Fish viscera
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed viscera removed on site and classified as waste at the facility gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -614,13 +678,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Mollusc shells
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed shells removed from molluscs on site and classified as waste at the facility gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -628,13 +694,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Crustacean shells
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed shells removed from crustaceans on site and classified as waste at the facility gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -642,13 +710,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Vegetable trimmings
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed inedible vegetable peelings and trimmings classified as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -656,13 +726,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg formulated uncooked meal mix.
+
 - Selected flow: Seafood preparation wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: metered or balanced wastewater from thawing, washing, trimming, and equipment rinsing before treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg formulated uncooked meal mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
 - Sources: `fao-fisheries-technical-paper-355`; `us-epa-seafood-effluent-guidelines`
@@ -679,13 +751,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per cooking or preservation batch.
+
 - Selected flow: Formulated uncooked seafood meal mix
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed transfer from `formulated_meal_mix`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cooking or preservation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -693,13 +767,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity for ovens, kettles, fryers, retorts, pumps, controls, and ventilation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 - Sources: `schmidt-rivera-azapagic-2019-ready-meals`
@@ -708,13 +784,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered purchased steam supplied to cooking or retort equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
 
@@ -722,12 +800,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Natural gas
 - Flow property / unit: Volume / m3
 - Amount rule: metered natural gas combusted on site for cooking or steam generation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -736,12 +816,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Light fuel oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured fuel oil combusted on site for cooking or steam generation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -759,13 +841,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per treatment batch.
+
 - Selected flow: Cooked or preserved seafood meal base
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed acceptable meal base released to portioning after validated treatment and yield reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `codex-cxc-52-2003`
@@ -776,13 +860,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Out-of-spec cooked seafood meal
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed cooked material rejected after treatment or lost during transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -792,12 +878,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: calculate from each on-site fuel quantity and documented carbon content or measure directly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack_emissions`
@@ -806,12 +894,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Methane, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured emission or fuel-specific calculation for on-site combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack_emissions`
@@ -820,12 +910,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Nitrous oxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured emission or fuel-specific calculation for on-site combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack_emissions`
@@ -834,12 +926,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured emission or fuel- and boiler-specific calculation expressed consistently as the selected flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack_emissions`
@@ -848,12 +942,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured emission or calculation from fuel sulfur content and control efficiency
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack_emissions`
@@ -862,12 +958,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured emission or fuel- and boiler-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack_emissions`
@@ -876,12 +974,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg cooked or preserved meal base.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured emission or fuel- and control-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooked or preserved meal base
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stack_emissions`
@@ -896,13 +996,15 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per packaging lot.
+
 - Selected flow: Cooked or preserved seafood meal base
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed transfer from `cooked_meal_base`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -915,7 +1017,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: bill-of-material mass of PET trays consumed, including production scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -930,7 +1032,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: bill-of-material mass of sealing film consumed, including trim
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -945,7 +1047,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: bill-of-material mass of paperboard sleeves consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -959,7 +1061,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: mass of transport cartons consumed and allocated across contained saleable meals
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -974,7 +1076,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: bill-of-material mass of labels consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -988,7 +1090,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: measured food-grade carbon dioxide supplied to modified-atmosphere packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -1003,7 +1105,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: measured food-grade nitrogen supplied to modified-atmosphere packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -1018,7 +1120,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: measured food-grade oxygen supplied to modified-atmosphere packs when the declared gas recipe uses oxygen
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -1033,7 +1135,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: submetered electricity for filling, sealing, metal detection, cooling, freezing, conveyors, and finished-product cold storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
@@ -1043,12 +1145,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: Ammonia
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: ammonia make-up attributable to cooling, freezing, and finished-product storage from the annual refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1057,12 +1161,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: Pentafluoroethane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: HFC-125 component of refrigerant make-up attributable to finished-product refrigeration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1071,12 +1177,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: 1,1,1-Trifluoroethane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: HFC-143a component of refrigerant make-up attributable to finished-product refrigeration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1085,12 +1193,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: HFC-134a component of refrigerant make-up attributable to finished-product refrigeration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1107,12 +1217,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Output measurement — 1 kg net saleable meal excluding packaging, verified from accepted pack count and net fill mass.
+
 - Selected flow: Prepared dish or meal based on fish, molluscs or crustaceans
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: 1 kg net saleable meal excluding packaging, verified from accepted pack count and net fill mass
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-2021-2279`
@@ -1128,7 +1240,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: weighed sealing-film trim and rejected film classified as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -1142,7 +1254,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: net food mass in sealed units rejected during packaging and cooling; record rejected packaging components separately when recovered
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -1153,12 +1265,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: ammonia loss calculated from cooling, freezing, and finished-product storage refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1167,12 +1281,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: Pentafluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: leaked HFC-125 calculated from refrigerant composition and the finished-product refrigeration mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1181,12 +1297,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: 1,1,1-Trifluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: leaked HFC-143a calculated from refrigerant composition and the finished-product refrigeration mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1195,12 +1313,14 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below.
 
+Source basis — per 1 kg net saleable meal.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: leaked HFC-134a calculated from refrigerant composition and the finished-product refrigeration mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1220,7 +1340,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: metered water used for pre-rinsing, cleaning, disinfection, and final rinsing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -1235,7 +1355,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: active sodium-hydroxide mass in cleaning solution consumed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemicals`
@@ -1249,7 +1369,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: active sodium-hypochlorite mass in disinfectant consumed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemicals`
@@ -1263,7 +1383,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: submetered electricity for screening, pumping, flotation, aeration, and sludge handling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
@@ -1278,7 +1398,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: transferred mass from `preparation_wastewater`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1302,7 +1422,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: metered wastewater transferred to external treatment when no on-site treatment is operated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1317,7 +1437,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: weighed wet sludge leaving on-site wastewater treatment, with dry-solids content retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1332,7 +1452,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: weighed oil and grease removed by traps or flotation and sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1349,7 +1469,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: treated-effluent volume multiplied by paired final-effluent BOD concentration for the same reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1364,7 +1484,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: treated-effluent volume multiplied by paired final-effluent COD concentration for the same reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1379,7 +1499,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: treated-effluent volume multiplied by paired final-effluent total-nitrogen concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1394,7 +1514,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: treated-effluent volume multiplied by paired final-effluent total-phosphorus concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1409,7 +1529,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: treated-effluent volume multiplied by paired final-effluent total-suspended-solids concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1424,7 +1544,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 - Amount rule: treated-effluent volume multiplied by paired final-effluent oil-and-grease concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -1445,16 +1565,16 @@ This card records the named atomic exchange when it crosses the declared foregro
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `receipt_cold_storage`; `seafood_preparation_formulation`; `cooking_preservation`; `packaging_cooling` | seafood and recipe material inputs | receiving records, batch sheets, scales, recipe system | material identity; supplier; species; origin; input state; lot; gross mass; tare; accepted mass; recipe issue | calibrated scale and controlled batch record | kg | every receipt and batch | representative continuous 12-month period, or full shorter campaign | all facilities producing the declared product | sum accepted mass by atomic material and lot; normalize to accepted process output and reference flow | scale calibration, supplier lot traceability, recipe version, acceptance record |
-| `cp_output_mass` | all production processes | intermediate and final product output | batch yield and pack records | batch id; output identity; good mass; rework mass; retained inventory; pack count; net fill | calibrated scale and verified pack-count reconciliation | kg | every batch | same period as input records | all included lines and sites | sum accepted outputs and reconcile transfers between processes | scale calibration, release record, mass-balance sign-off |
-| `cp_energy_meter` | all production processes | electricity, steam, and purchased heat | submeters, utility meters, invoices, equipment logs | carrier; meter id; opening and closing reading; batch time; load; production mass | prefer direct submetering; otherwise allocate by documented physical driver | kWh or MJ | continuous or each batch; invoice reconciliation monthly | representative continuous 12-month period | every included line and support system | subtract baseline where justified, allocate by causal driver, normalize to process output | meter calibration or verification, invoice reconciliation, allocation worksheet |
-| `cp_fuel_records` | `cooking_preservation` | each on-site fuel | fuel meter, tank dip, delivery invoice, boiler log | fuel identity; quantity; density; lower heating value; sulfur and carbon content; boiler id; operating time | meter or stock balance reconciled to deliveries | m3 or kg | each batch or daily; monthly reconciliation | representative continuous 12-month period | all included boilers and direct-fired equipment | sum each fuel separately and normalize to treated meal output | meter check, invoice, stock reconciliation, fuel specification |
-| `cp_water_chemicals` | `receipt_cold_storage`; `seafood_preparation_formulation`; `sanitation_wastewater` | ice, water, cleaner, and disinfectant | water meters, batch dosing records, purchase and stock records | material identity; solution concentration; active content; opening and closing meter or stock; batch id | dedicated meter or mass/stock balance; calculate active chemical from solution mass and assay | kg or m3 | each batch or shift; monthly reconciliation | representative continuous 12-month period | all included preparation and sanitation areas | sum by atomic material and role; normalize to process output | meter calibration, chemical certificate, dosing-system check, stock reconciliation |
-| `cp_packaging_bom` | `packaging_cooling` | packaging components and MAP gases | approved bill of materials, issue records, scrap records, gas meter | component material and layer; item mass; units issued; units returned; trim; rejected packs; gas identity and use | component weighing plus inventory issue and return; gas meter or cylinder balance | kg | each packaging lot | representative continuous 12-month period | all included package formats and lines | calculate consumed mass per component, subtract returned stock, include scrap, normalize to net meal mass | packaging specification, scale check, stock reconciliation, approved artwork and gas recipe |
-| `cp_refrigerant_balance` | `receipt_cold_storage`; `packaging_cooling` | refrigerant make-up and direct emissions | equipment register, service log, purchase, recovery, and stock records | equipment id; refrigerant trade name; component composition; charge; additions; recovery; disposal; opening and closing stock | annual mass balance for each equipment system and each chemical component | kg | every service event with annual reconciliation | representative continuous 12-month period | all included cold stores, chillers, and freezers | loss = opening stock + purchases + additions - recovered - transferred - closing stock; apportion by equipment service and physical storage driver | technician record, cylinder weights, refrigerant specification, balance closure |
-| `cp_waste_mass` | all production processes | each solid or liquid waste | waste scales, bins, transfer notes, destruction and recovery records | waste identity; process source; legal status; wet mass; dry solids where relevant; destination; date | dedicated weighing or verified container count and average mass | kg | every batch or waste collection | representative continuous 12-month period | all included lines and waste areas | sum separately by atomic waste and destination; normalize to process output | scale calibration, transfer note, destination contract, classification record |
-| `cp_effluent_monitoring` | `seafood_preparation_formulation`; `sanitation_wastewater` | wastewater, sludge, and direct water emissions | flow meter, composite samples, laboratory reports, sludge records | wastewater source; volume or mass; sampling period; BOD; COD; total nitrogen; total phosphorus; TSS; oil and grease; sludge wet mass and dry solids | flow-proportional composite sampling where practicable and accredited laboratory analysis | m3, kg, or mg/L | continuous flow; pollutant sampling at permit or representative operating frequency | same representative period as production | all included drains and treatment units; separate external-transfer and direct-discharge routes | pair concentration with flow for the same period; calculate pollutant mass; normalize to reference flow | meter calibration, chain of custody, laboratory accreditation, sampling plan, permit report |
-| `cp_stack_emissions` | `cooking_preservation` | direct combustion emissions | continuous or periodic stack measurements, fuel records, equipment-specific factors | pollutant; concentration; exhaust flow; operating time; fuel quantity; factor source; control efficiency | direct measurement preferred; otherwise calculate from atomic fuel records and documented factors | kg | continuous or permit test; calculate for each reporting period | same period as fuel inventory | every included combustion unit | calculate each pollutant separately and normalize to treated meal output | calibration and test report or factor reference, fuel specification, calculation sheet |
+| `cp_material_mass` | `receipt_cold_storage`; `seafood_preparation_formulation`; `cooking_preservation`; `packaging_cooling` | seafood and recipe material inputs | receiving records, batch sheets, scales, recipe system | material identity; supplier; species; origin; input state; lot; gross mass; tare; accepted mass; recipe issue | calibrated scale and controlled batch record. sum accepted mass by atomic material and lot; normalize to accepted process output and reference flow | kg | every receipt and batch | representative continuous 12-month period, or full shorter campaign | all facilities producing the declared product | per 1 kg reference flow | scale calibration, supplier lot traceability, recipe version, acceptance record |
+| `cp_output_mass` | all production processes | intermediate and final product output | batch yield and pack records | batch id; output identity; good mass; rework mass; retained inventory; pack count; net fill | calibrated scale and verified pack-count reconciliation. sum accepted outputs and reconcile transfers between processes | kg | every batch | same period as input records | all included lines and sites | per 1 kg reference flow | scale calibration, release record, mass-balance sign-off |
+| `cp_energy_meter` | all production processes | electricity, steam, and purchased heat | submeters, utility meters, invoices, equipment logs | carrier; meter id; opening and closing reading; batch time; load; production mass | prefer direct submetering; otherwise allocate by documented physical driver. subtract baseline where justified, allocate by causal driver, normalize to process output | kWh or MJ | continuous or each batch; invoice reconciliation monthly | representative continuous 12-month period | every included line and support system | per 1 kg reference flow | meter calibration or verification, invoice reconciliation, allocation worksheet |
+| `cp_fuel_records` | `cooking_preservation` | each on-site fuel | fuel meter, tank dip, delivery invoice, boiler log | fuel identity; quantity; density; lower heating value; sulfur and carbon content; boiler id; operating time | meter or stock balance reconciled to deliveries. sum each fuel separately and normalize to treated meal output | m3 or kg | each batch or daily; monthly reconciliation | representative continuous 12-month period | all included boilers and direct-fired equipment | per 1 kg reference flow | meter check, invoice, stock reconciliation, fuel specification |
+| `cp_water_chemicals` | `receipt_cold_storage`; `seafood_preparation_formulation`; `sanitation_wastewater` | ice, water, cleaner, and disinfectant | water meters, batch dosing records, purchase and stock records | material identity; solution concentration; active content; opening and closing meter or stock; batch id | dedicated meter or mass/stock balance; calculate active chemical from solution mass and assay. sum by atomic material and role; normalize to process output | kg or m3 | each batch or shift; monthly reconciliation | representative continuous 12-month period | all included preparation and sanitation areas | per 1 kg reference flow | meter calibration, chemical certificate, dosing-system check, stock reconciliation |
+| `cp_packaging_bom` | `packaging_cooling` | packaging components and MAP gases | approved bill of materials, issue records, scrap records, gas meter | component material and layer; item mass; units issued; units returned; trim; rejected packs; gas identity and use | component weighing plus inventory issue and return; gas meter or cylinder balance. calculate consumed mass per component, subtract returned stock, include scrap, normalize to net meal mass | kg | each packaging lot | representative continuous 12-month period | all included package formats and lines | per 1 kg reference flow | packaging specification, scale check, stock reconciliation, approved artwork and gas recipe |
+| `cp_refrigerant_balance` | `receipt_cold_storage`; `packaging_cooling` | refrigerant make-up and direct emissions | equipment register, service log, purchase, recovery, and stock records | equipment id; refrigerant trade name; component composition; charge; additions; recovery; disposal; opening and closing stock | annual mass balance for each equipment system and each chemical component. loss = opening stock + purchases + additions - recovered - transferred - closing stock; apportion by equipment service and physical storage driver | kg | every service event with annual reconciliation | representative continuous 12-month period | all included cold stores, chillers, and freezers | per 1 kg reference flow | technician record, cylinder weights, refrigerant specification, balance closure |
+| `cp_waste_mass` | all production processes | each solid or liquid waste | waste scales, bins, transfer notes, destruction and recovery records | waste identity; process source; legal status; wet mass; dry solids where relevant; destination; date | dedicated weighing or verified container count and average mass. sum separately by atomic waste and destination; normalize to process output | kg | every batch or waste collection | representative continuous 12-month period | all included lines and waste areas | per 1 kg reference flow | scale calibration, transfer note, destination contract, classification record |
+| `cp_effluent_monitoring` | `seafood_preparation_formulation`; `sanitation_wastewater` | wastewater, sludge, and direct water emissions | flow meter, composite samples, laboratory reports, sludge records | wastewater source; volume or mass; sampling period; BOD; COD; total nitrogen; total phosphorus; TSS; oil and grease; sludge wet mass and dry solids | flow-proportional composite sampling where practicable and accredited laboratory analysis. pair concentration with flow for the same period; calculate pollutant mass; normalize to reference flow | m3, kg, or mg/L | continuous flow; pollutant sampling at permit or representative operating frequency | same representative period as production | all included drains and treatment units; separate external-transfer and direct-discharge routes | per 1 kg reference flow | meter calibration, chain of custody, laboratory accreditation, sampling plan, permit report |
+| `cp_stack_emissions` | `cooking_preservation` | direct combustion emissions | continuous or periodic stack measurements, fuel records, equipment-specific factors | pollutant; concentration; exhaust flow; operating time; fuel quantity; factor source; control efficiency | direct measurement preferred; otherwise calculate from atomic fuel records and documented factors. calculate each pollutant separately and normalize to treated meal output | kg | continuous or permit test; calculate for each reporting period | same period as fuel inventory | every included combustion unit | per 1 kg reference flow | calibration and test report or factor reference, fuel specification, calculation sheet |
 
 ### Calculation Rules
 
@@ -1466,6 +1586,7 @@ This card records the named atomic exchange when it crosses the declared foregro
 | `calc_refrigerant_components` | refrigeration | allocate system loss to each chemical component using the documented refrigerant composition; do not report only the blend trade name | system mass loss; component mass fractions; equipment service | kg of each refrigerant component emitted | `eu-pef-2021-2279` |
 | `calc_effluent_load` | direct discharge | pollutant mass = paired treated-effluent volume × pollutant concentration with consistent units | flow and BOD, COD, total nitrogen, total phosphorus, TSS, or oil-and-grease concentration | kg of each pollutant to water | `fao-fisheries-technical-paper-355`; `us-epa-seafood-effluent-guidelines` |
 | `calc_shared_utility` | shared support systems | allocated quantity = measured shared quantity × product-specific causal driver / sum of drivers for all products; mass is allowed only when it represents the causal relationship | shared meter; equipment time/load, storage volume-time, wastewater load, or throughput | product-attributed utility quantity | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

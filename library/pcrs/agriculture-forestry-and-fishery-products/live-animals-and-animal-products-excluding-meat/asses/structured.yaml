@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg live weight"
   how_well: "declared age class, sex, breed or type, intended use, health status, live-weight measurement basis, and production system"
   how_long_or_cycle: "one animal rearing cycle from declared starting condition to transfer gate; herd maintenance period declared when breeding herd burdens are included"
-  reference_flow_link: "Reference amount and product flow below"
+  reference_flow_link: "marketable_live_ass_at_farm_gate"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "disclose source, live weight, age class, sex, breed or type, health status, acquisition date, and whether upstream live-animal burdens are included, excluded, or represented by secondary data"
   disclosure: "record production system, herd or lot boundary, live-weight basis, animal movement, mortality and cull fate, manure-management system, grazing or housing split, and declared gate"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Asses"
     uuid: "40fd68b3-1ea0-4828-8532-f64140fc3ea3"
@@ -57,7 +57,7 @@ reference_flow_definition:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
     uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
-  reference_unit: "kg live weight"
+  reference_unit: "kg"
   required_qualifiers:
     - "age class"
     - sex
@@ -150,13 +150,13 @@ process_inventory:
           flow_ref:
             uuid: "40fd68b3-1ea0-4828-8532-f64140fc3ea3"
           property_unit: "Mass / kg live weight"
-          description: "Declared breeding herd, foals, or purchased replacement animals are recorded as the live-animal starting condition for the foreground package."
+          description: "Declared breeding herd, foals, or purchased replacement animals are recorded as the live-animal starting condition for the foreground package. Source basis — per animal lot or herd entering the foreground system"
           amount:
             expression: "measured live weight and head count at system entry"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per animal lot or herd entering the foreground system"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -178,13 +178,13 @@ process_inventory:
           flow_ref:
             uuid: "cb2b142b-0ed1-4d6f-9283-cfef94451a75"
           property_unit: "Mass / kg dry matter and kg as-fed"
-          description: "Feed and forage used to maintain breeding or replacement stock before allocation to marketable animals are recorded by feed type and moisture basis."
+          description: "Feed and forage used to maintain breeding or replacement stock before allocation to marketable animals are recorded by feed type and moisture basis. Source basis — per herd maintenance period or allocated kg live-weight output"
           amount:
             expression: "measured purchased or produced feed mass, converted to dry matter where needed"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per herd maintenance period or allocated kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -208,13 +208,13 @@ process_inventory:
           name: "Select applicable land occupation elementary flow"
           flow_type: "elementary"
           property_unit: "Area-time / ha a or m2 a"
-          description: "Land occupation is recorded when grazing area, yard area, housing area, or feedlot occupation is included in the foreground scope."
+          description: "Land occupation is recorded when grazing area, yard area, housing area, or feedlot occupation is included in the foreground scope. Source basis — per herd maintenance period or animal lot"
           amount:
             expression: "measured area and occupation duration"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per herd maintenance period or animal lot"
+              text: "per 1 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -230,13 +230,13 @@ process_inventory:
           flow_ref:
             uuid: "40fd68b3-1ea0-4828-8532-f64140fc3ea3"
           property_unit: "Mass / kg live weight"
-          description: "Live ass stock entering rearing is recorded as the product output from stock entry and breeding basis."
+          description: "Live ass stock entering rearing is recorded as the product output from stock entry and breeding basis. Source basis — stock entry process output"
           amount:
             expression: "measured live weight at transfer into rearing or husbandry process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "stock entry process output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -249,13 +249,13 @@ process_inventory:
           name: "Select applicable animal mortality, carcass, or biological waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Mortality or non-marketable cull animals are recorded with mass and fate when they occur before rearing allocation."
+          description: "Mortality or non-marketable cull animals are recorded with mass and fate when they occur before rearing allocation. Source basis — per animal lot"
           amount:
             expression: "measured or estimated live weight or carcass mass and disposal route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per animal lot"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -283,13 +283,13 @@ process_inventory:
           flow_ref:
             uuid: "40fd68b3-1ea0-4828-8532-f64140fc3ea3"
           property_unit: "Mass / kg live weight"
-          description: "Live ass stock for rearing is the animal input from breeding, purchase, or stock entry records."
+          description: "Live ass stock for rearing is the animal input from breeding, purchase, or stock entry records. Source basis — per animal lot"
           amount:
             expression: "measured live weight entering the rearing period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per animal lot"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -303,13 +303,13 @@ process_inventory:
           flow_ref:
             uuid: "cb2b142b-0ed1-4d6f-9283-cfef94451a75"
           property_unit: "Mass / kg dry matter and kg as-fed"
-          description: "Feed, forage, crop residues, grazing intake estimates, concentrates, mineral supplements, and purchased feed are recorded separately when records allow."
+          description: "Feed, forage, crop residues, grazing intake estimates, concentrates, mineral supplements, and purchased feed are recorded separately when records allow. Source basis — per kg live-weight output or animal-day"
           amount:
             expression: "measured feed issue, grazing estimate, or feed balance by animal class"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg live-weight output or animal-day"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -332,13 +332,13 @@ process_inventory:
           flow_ref:
             uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
           property_unit: "Mass or volume / kg, L, or m3"
-          description: "Water used for drinking, cleaning, cooling, and animal handling is recorded by source and use where possible."
+          description: "Water used for drinking, cleaning, cooling, and animal handling is recorded by source and use where possible. Source basis — per kg live-weight output or animal-day"
           amount:
             expression: "measured water meter, tank fill, well pump, or estimated drinking-water use by animal class"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg live-weight output or animal-day"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -358,13 +358,13 @@ process_inventory:
           name: "Select applicable bedding or housing material flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Bedding, litter, disinfectants, and housing consumables are recorded when they cross the foreground boundary."
+          description: "Bedding, litter, disinfectants, and housing consumables are recorded when they cross the foreground boundary. Source basis — per animal-day or kg live-weight output"
           amount:
             expression: "measured purchased or produced bedding mass and bedding replacement frequency"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per animal-day or kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -376,13 +376,13 @@ process_inventory:
           name: "Select applicable veterinary, medicine, disinfectant, or identification material flow"
           flow_type: "product"
           property_unit: "Mass, volume, or number of items"
-          description: "Veterinary products, vaccines, medicines, disinfectants, ear tags, and identification materials are recorded when material to the study goal and scope."
+          description: "Veterinary products, vaccines, medicines, disinfectants, ear tags, and identification materials are recorded when material to the study goal and scope. Source basis — per animal lot or kg live-weight output"
           amount:
             expression: "measured product amount, dose, or item count by animal lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per animal lot or kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -396,13 +396,13 @@ process_inventory:
           flow_ref:
             uuid: "f872677d-2f66-428a-a94e-f0fba61231df"
           property_unit: "Net calorific value / MJ or kWh"
-          description: "Electricity and fuel used for pumping, lighting, housing, feed handling, manure movement, weighing, and internal transport are recorded by carrier."
+          description: "Electricity and fuel used for pumping, lighting, housing, feed handling, manure movement, weighing, and internal transport are recorded by carrier. Source basis — per animal lot or kg live-weight output"
           amount:
             expression: "measured meter, fuel invoice, equipment log, or allocation to animal class"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per animal lot or kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "collected_record"
@@ -427,13 +427,13 @@ process_inventory:
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
           property_unit: "Mass / kg"
-          description: "Water withdrawal is calculated from drinking and husbandry water records when the data package reports elementary water flows."
+          description: "Water withdrawal is calculated from drinking and husbandry water records when the data package reports elementary water flows. Source basis — per kg live-weight output"
           amount:
             expression: "calculated from water source and quantity records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "calculated_from_collection"
@@ -456,14 +456,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "40fd68b3-1ea0-4828-8532-f64140fc3ea3"
-          property_unit: "Mass / kg live weight"
-          description: "Marketable live ass at farm gate is the reference product output."
+          property_unit: "Mass / kg"
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Gate measurement — measured live weight at declared gate. Marketable live ass at farm gate is the reference product output."
           amount:
-            expression: "measured live weight at declared gate"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "PCR reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -485,13 +485,13 @@ process_inventory:
           name: "Select applicable animal mortality, carcass, or biological waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Mortality and non-marketable culls are recorded with mass, cause category when available, and fate."
+          description: "Mortality and non-marketable culls are recorded with mass, cause category when available, and fate. Source basis — per kg live-weight output"
           amount:
             expression: "measured or estimated mass by event and disposal route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -514,13 +514,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from farm energy is calculated from fuel and electricity records with declared emission factors."
+          description: "Fossil carbon dioxide from farm energy is calculated from fuel and electricity records with declared emission factors. Source basis — per fuel inventory"
           amount:
             expression: "energy quantity multiplied by declared fuel or electricity emission factor"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "per fuel inventory"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -546,13 +546,13 @@ process_inventory:
           flow_ref:
             uuid: "e7f0099e-ecb6-48b5-a683-c0da022022b4"
           property_unit: "Mass / kg wet mass, kg dry matter, kg volatile solids, and kg N where applicable"
-          description: "Manure, urine, bedding, and excreta are tracked from housing, yards, storage, grazing deposition, or collection systems into the declared management route."
+          description: "Manure, urine, bedding, and excreta are tracked from housing, yards, storage, grazing deposition, or collection systems into the declared management route. Source basis — per animal lot or kg live-weight output"
           amount:
             expression: "measured manure mass, bedding mass, manure storage records, or calculated excretion by animal class"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per animal lot or kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -582,13 +582,13 @@ process_inventory:
           flow_ref:
             uuid: "e7f0099e-ecb6-48b5-a683-c0da022022b4"
           property_unit: "Mass / kg and kg N where applicable"
-          description: "Manure, compost, or nutrient products are product outputs only when sold, transferred, or intentionally used as a co-product outside the live-animal reference flow."
+          description: "Manure, compost, or nutrient products are product outputs only when sold, transferred, or intentionally used as a co-product outside the live-animal reference flow. Source basis — per manure product output and kg live-weight output"
           amount:
             expression: "measured manure product mass and nutrient content when marketed or transferred"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per manure product output and kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -609,13 +609,13 @@ process_inventory:
           name: "Select applicable manure, bedding, or biological waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Manure, soiled bedding, and deadstock residues sent to treatment or disposal are waste outputs when no co-product credit is claimed."
+          description: "Manure, soiled bedding, and deadstock residues sent to treatment or disposal are waste outputs when no co-product credit is claimed. Source basis — per kg live-weight output"
           amount:
             expression: "measured waste mass and fate by management route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -638,13 +638,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a8ea-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Enteric methane is calculated using the declared IPCC tier or reviewed regional method for non-ruminant equines."
+          description: "Enteric methane is calculated using the declared IPCC tier or reviewed regional method for non-ruminant equines. Source basis — per animal-year or kg live-weight output"
           amount:
             expression: "calculate from animal population, animal class, live weight, feed intake, and declared IPCC or regional emission factor"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "per animal-year or kg live-weight output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "method_formula"
@@ -667,13 +667,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a8ea-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Manure methane is calculated from manure-management system, climate, volatile solids, and storage or deposition route."
+          description: "Manure methane is calculated from manure-management system, climate, volatile solids, and storage or deposition route. Source basis — per manure-management route"
           amount:
             expression: "calculate from volatile solids and declared manure-management methane method"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per manure-management route"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "method_formula"
@@ -696,13 +696,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Manure nitrous oxide is calculated from nitrogen excretion, manure-management system, and direct or indirect N2O method."
+          description: "Manure nitrous oxide is calculated from nitrogen excretion, manure-management system, and direct or indirect N2O method. Source basis — per manure-management route or N input"
           amount:
             expression: "calculate from manure nitrogen and declared direct or indirect N2O method"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per manure-management route or N input"
+              text: "per 1 kg reference flow"
               kind: "n_input"
             evidence:
               kind: "method_formula"
@@ -725,13 +725,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-a2a9-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Ammonia volatilization is calculated or recorded for housing, storage, field application under farm control, and grazing deposition where in scope."
+          description: "Ammonia volatilization is calculated or recorded for housing, storage, field application under farm control, and grazing deposition where in scope. Source basis — per manure-management route or N input"
           amount:
             expression: "calculate from manure nitrogen, management route, climate or storage condition, and declared NH3 method"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per manure-management route or N input"
+              text: "per 1 kg reference flow"
               kind: "n_input"
             evidence:
               kind: "method_formula"
@@ -750,13 +750,13 @@ process_inventory:
           flow_ref:
             uuid: "40fd68b3-1ea0-4828-8532-f64140fc3ea3"
           property_unit: "Mass / kg live weight"
-          description: "Live animals entering pre-sale holding, quarantine, sorting, loading, or delivery are recorded when those activities are inside the declared gate."
+          description: "Live animals entering pre-sale holding, quarantine, sorting, loading, or delivery are recorded when those activities are inside the declared gate. Source basis — handling process input"
           amount:
             expression: "measured live weight entering handling or delivery period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "handling process input"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -770,13 +770,13 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Net calorific value or transport service / MJ, kWh, or tonne-km"
-          description: "Electricity, fuel, loading equipment, and route-specific transport service are recorded when the declared gate includes handling or delivery beyond normal farm-gate transfer."
+          description: "Electricity, fuel, loading equipment, and route-specific transport service are recorded when the declared gate includes handling or delivery beyond normal farm-gate transfer. Source basis — per delivered kg live weight"
           amount:
             expression: "measured fuel, electricity, carrier invoice, or route-specific transport service"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per delivered kg live weight"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "collected_record"
@@ -803,14 +803,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "40fd68b3-1ea0-4828-8532-f64140fc3ea3"
-          property_unit: "Mass / kg live weight"
-          description: "Declared transferred live ass is the live animal output at the declared gate."
+          property_unit: "Mass / kg"
+          description: "Declared transferred live ass is the live animal output at the declared gate. Use the measured live weight at the declared transfer gate."
           amount:
-            expression: "measured live weight at declared transfer gate"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "PCR reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -827,13 +827,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from handling and delivery energy is calculated from fuel and energy records."
+          description: "Fossil carbon dioxide from handling and delivery energy is calculated from fuel and energy records. Source basis — per delivery or handling energy inventory"
           amount:
             expression: "energy or transport fuel quantity multiplied by declared emission factor"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per delivery or handling energy inventory"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -876,132 +876,132 @@ dataset_production:
       flow_role: "declared breeding herd or purchased stock entry"
       record_type: "animal receiving, birth, purchase, or herd inventory record"
       raw_fields: "animal or lot id; source; age class; sex; breed or type; intended use; live weight; acquisition or birth date; health status; upstream burden treatment"
-      collection_method: "scale record, veterinary certificate, herd book, purchase invoice, or birth record"
+      collection_method: "scale record, veterinary certificate, herd book, purchase invoice, or birth record. Sum live weight by animal class and allocate breeding-basis burdens to live-weight output when included."
       unit: "head and kg live weight"
       frequency: "per birth, purchase, transfer, or inventory period"
       temporal_coverage: "rearing cycle or herd maintenance period"
       site_scope: "declared herd, farm, or lot"
-      aggregation_rule: "sum live weight by animal class and allocate breeding-basis burdens to live-weight output when included"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, herd book, animal movement record, purchase invoice, health certificate"
     - protocol_id: cp_live_weight_records
       process_id: "rearing_and_husbandry_farm_gate_handling_and_delivery"
       flow_role: "live ass weight and output"
       record_type: "weighing, sale, dispatch, or animal movement record"
       raw_fields: "animal or lot id; age class; sex; breed or type; weighing date; live weight; gate; buyer or destination; health status"
-      collection_method: "calibrated scale, weigh tape with conversion, sale ticket, or animal movement record"
+      collection_method: "calibrated scale, weigh tape with conversion, sale ticket, or animal movement record. Sum live weight at declared gate and reconcile with entries, births, purchases, deaths, and sales."
       unit: "kg live weight and head"
       frequency: "per weighing, sale, or dispatch event"
       temporal_coverage: "rearing cycle and delivery period"
       site_scope: "animal lot, farm, and transfer gate"
-      aggregation_rule: "sum live weight at declared gate and reconcile with entries, births, purchases, deaths, and sales"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, sale ticket, movement certificate, dispatch note"
     - protocol_id: cp_feed_and_forage_records
       process_id: "stock_entry_and_breeding_basis_rearing_and_husbandry"
       flow_role: "feed and forage"
       record_type: "feed purchase, grazing, feed issue, or feed balance record"
       raw_fields: "feed type; source; dry matter or as-fed basis; quantity; moisture; animal class; feeding period"
-      collection_method: "invoice, feed issue log, pasture allocation record, feed inventory, or nutrition record"
+      collection_method: "invoice, feed issue log, pasture allocation record, feed inventory, or nutrition record. Convert to dry matter where needed; allocate by animal-days, live weight, or documented ration group."
       unit: "kg as-fed and kg dry matter"
       frequency: "daily, batch, month, or feeding period"
       temporal_coverage: "rearing cycle or herd maintenance period"
       site_scope: "farm, pasture, housing unit, or animal class"
-      aggregation_rule: "convert to dry matter where needed; allocate by animal-days, live weight, or documented ration group"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, feed analysis, inventory reconciliation, pasture record"
     - protocol_id: cp_water_records
       process_id: "rearing_and_husbandry"
       flow_role: "drinking and husbandry water"
       record_type: "water meter, tank fill, pump, well, or use estimate record"
       raw_fields: "source; volume; period; animal class; use type; allocation method"
-      collection_method: "meter reading, pump log, water invoice, tank record, or documented estimate"
+      collection_method: "meter reading, pump log, water invoice, tank record, or documented estimate. Sum by source and convert to kg where needed; allocate by animal-days or live weight."
       unit: "L, m3, or kg"
       frequency: "daily, month, batch, or reporting period"
       temporal_coverage: "rearing cycle"
       site_scope: "water source, housing unit, pasture, or animal lot"
-      aggregation_rule: "sum by source and convert to kg where needed; allocate by animal-days or live weight"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, pump log, water invoice, documented estimate"
     - protocol_id: cp_bedding_and_housing_records
       process_id: "rearing_and_husbandry"
       flow_role: "bedding and housing materials"
       record_type: "bedding purchase, issue, or replacement record"
       raw_fields: "material type; quantity; moisture where relevant; replacement frequency; housing unit; fate"
-      collection_method: "invoice, stock issue log, housing operation record, or bedding balance"
+      collection_method: "invoice, stock issue log, housing operation record, or bedding balance. Sum bedding input and assign to manure or waste route where relevant."
       unit: "kg"
       frequency: "per delivery, replacement, or reporting period"
       temporal_coverage: "rearing cycle"
       site_scope: "housing unit or animal lot"
-      aggregation_rule: "sum bedding input and assign to manure or waste route where relevant"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, inventory log, housing record"
     - protocol_id: cp_veterinary_and_health_records
       process_id: "rearing_and_husbandry"
       flow_role: "veterinary and animal health inputs"
       record_type: "treatment, vaccine, medicine, disinfectant, or identification record"
       raw_fields: "product; active ingredient if applicable; dose; item count; treated animals; date; reason"
-      collection_method: "veterinary log, invoice, product label, treatment certificate, or farm health record"
+      collection_method: "veterinary log, invoice, product label, treatment certificate, or farm health record. Sum product amount by animal lot and normalize to live-weight output when material."
       unit: "kg, L, dose, item, or product-specific unit"
       frequency: "per treatment event or reporting period"
       temporal_coverage: "rearing cycle"
       site_scope: "animal lot or farm"
-      aggregation_rule: "sum product amount by animal lot and normalize to live-weight output when material"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "veterinary record, invoice, treatment log, product label"
     - protocol_id: cp_energy_records
       process_id: "rearing_and_husbandry"
       flow_role: "farm energy"
       record_type: "electricity, fuel, equipment, or service energy record"
       raw_fields: "carrier; quantity; meter or invoice id; operation; period; allocation method"
-      collection_method: "utility bill, meter reading, fuel invoice, equipment log, or telematics"
+      collection_method: "utility bill, meter reading, fuel invoice, equipment log, or telematics. Convert to MJ or kWh and allocate to live-ass production using documented basis."
       unit: "kWh, MJ, L, or kg fuel"
       frequency: "month, batch, or operation"
       temporal_coverage: "rearing cycle"
       site_scope: "farm, housing unit, pump, feed system, or manure system"
-      aggregation_rule: "convert to MJ or kWh and allocate to live-ass production using documented basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, meter record, fuel log, equipment record"
     - protocol_id: cp_manure_and_excreta_records
       process_id: "manure_and_excreta_management"
       flow_role: "manure, urine, bedding, and excreta"
       record_type: "manure collection, storage, grazing, field application, transfer, or treatment record"
       raw_fields: "animal class; manure-management system; mass or volume; dry matter; volatile solids; N content where available; storage duration; climate or temperature; fate"
-      collection_method: "scale, storage volume estimate, manure analysis, farm log, grazing record, or transfer ticket"
+      collection_method: "scale, storage volume estimate, manure analysis, farm log, grazing record, or transfer ticket. Reconcile manure generated, stored, treated, deposited, transferred, sold, or disposed; calculate emissions by declared method."
       unit: "kg wet mass, kg dry matter, kg VS, kg N, m3"
       frequency: "daily, batch, storage cycle, application event, or reporting period"
       temporal_coverage: "rearing cycle and manure storage period"
       site_scope: "housing, yard, pasture, storage, field, or transfer point"
-      aggregation_rule: "reconcile manure generated, stored, treated, deposited, transferred, sold, or disposed; calculate emissions by declared method"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "manure analysis, storage log, transfer ticket, application record, IPCC or EMEP method documentation"
     - protocol_id: cp_mortality_and_cull_records
       process_id: "stock_entry_and_breeding_basis_rearing_and_husbandry"
       flow_role: "mortality and non-marketable culls"
       record_type: "animal death, cull, disposal, or rendering record"
       raw_fields: "animal id or lot; date; age class; estimated live weight or carcass mass; cause category when available; fate"
-      collection_method: "farm mortality log, veterinary record, disposal ticket, rendering receipt, or burial/compost record"
+      collection_method: "farm mortality log, veterinary record, disposal ticket, rendering receipt, or burial/compost record. Sum mortality and cull mass by fate and normalize to live-weight output."
       unit: "head and kg"
       frequency: "per event or reporting period"
       temporal_coverage: "rearing cycle"
       site_scope: "farm or animal lot"
-      aggregation_rule: "sum mortality and cull mass by fate and normalize to live-weight output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "veterinary note, disposal ticket, mortality log"
     - protocol_id: cp_land_and_housing_records
       process_id: "stock_entry_and_breeding_basis_rearing_and_husbandry"
       flow_role: "land occupation and housing area"
       record_type: "pasture, yard, housing, or GIS area record"
       raw_fields: "area; duration; animal class; stocking period; housing or grazing system"
-      collection_method: "GIS record, pasture map, farm record, housing plan, or stocking log"
+      collection_method: "GIS record, pasture map, farm record, housing plan, or stocking log. Multiply area by occupation duration and allocate by animal-days or live weight."
       unit: "ha a, m2 a, ha, or m2"
       frequency: "season, month, or rearing cycle"
       temporal_coverage: "rearing cycle"
       site_scope: "pasture, yard, housing unit, or farm"
-      aggregation_rule: "multiply area by occupation duration and allocate by animal-days or live weight"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "GIS file, farm map, stocking log"
     - protocol_id: cp_gate_handling_and_transport_records
       process_id: "farm_gate_handling_and_delivery"
       flow_role: "handling and delivery"
       record_type: "pre-sale holding, loading, quarantine, carrier, or transport record"
       raw_fields: "gate; holding duration; live weight; route; distance; vehicle; fuel; electricity; carrier invoice; tonne-km"
-      collection_method: "dispatch note, carrier invoice, route log, fuel log, or meter record"
+      collection_method: "dispatch note, carrier invoice, route log, fuel log, or meter record. Normalize handling and route-specific energy to delivered kg live weight."
       unit: "kg live weight, km, tonne-km, L fuel, kWh, MJ"
       frequency: "per shipment or handling period"
       temporal_coverage: "delivery period"
       site_scope: "declared gate, holding area, and delivery route"
-      aggregation_rule: "normalize handling and route-specific energy to delivered kg live weight"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "dispatch record, carrier invoice, route record, fuel or energy record"
   calculation_rules:
     - id: normalize_live_weight_output
@@ -1074,6 +1074,16 @@ dataset_production:
         - cp_feed_and_forage_records
         - cp_live_weight_records
       output: "breeding-basis burden per kg live-weight output"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use marketable_live_ass_at_farm_gate for farm release. For included handling or delivery use declared_transferred_live_ass at transfer. Reconcile actual live weights at both gates. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
       source_ids: []
   data_quality_requirements:
     - id: dq_animal_identity
@@ -1172,18 +1182,18 @@ data_sources:
     used_for: "QA guardrails for reference outputs and animal mass-balance checks"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4f3ad7f4f09928f3e9c8d0345bc71ddb8b7bbf3b665c686c7b0f22d750c10f2f"
+  source_sha256: "sha256:97f97abf743bd6dcefee51832eeac8ea4eb852bcc64ba48a3bf84fafd94d4262"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5143"
+    - unit_id: "normative_5123"
       family: "system_boundary"
       span:
         start:
-          offset: 5143
+          offset: 5123
           line: 62
           column: 1
         end:
-          offset: 7496
+          offset: 7476
           line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary is foreground data collection to the declared live-animal transfer gate:\n\n1. Breeding herd, purchased foals or replacement animals, feed, forage, bedding, water, veterinary inputs, fuel, electricity, and purchased services when they are part of the foreground data package.\n2. Animal housing, grazing or yard management, feeding, watering, health management, bedding management, weighing, identification, and routine husbandry.\n3. Manure, urine, bedding, and excreta collection, storage, treatment, deposition during grazing, field application controlled by the farm, or transfer to a manure handler.\n4. Farm-gate sorting, quarantine or pre-sale holding, loading, and short-distance delivery when the declared gate is delivered live animal.\n\nThe completed foreground package represents live-animal production to the declared gate. Downstream work service, transport service performed by the animal, slaughter, hide recovery, milk production, and product use after sale are outside the default boundary unless a study explicitly expands scope.\n\nThis boundary is a data-production abstraction. Declared breeding stock, purchased foals, or replacement animals are starting-condition records for the foreground package. Same-category live-ass inputs are not recursively traced as a new live-ass PCR inside the same package; their identity, mass, source, and prior-burden treatment are disclosed.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | breeding_herd_or_live_ass_stock_entry |\n| starting_condition_role | animal_identity_and_reproduction_condition |\n| product_classification_scope | current CPC 3.0 product category `02132`, `Asses` |\n| recursive_input_rule | input flow in the same product category that causes recursive tracing is recorded as declared starting condition or purchased stock entry, with prior-burden treatment disclosed |\n| upstream_dataset_requirement | disclose source, live weight, age class, sex, breed or type, health status, acquisition date, and whether upstream live-animal burdens are included, excluded, or represented by secondary data |\n| disclosure | record production system, herd or lot boundary, live-weight basis, animal movement, mortality and cull fate, manure-management system, grazing or housing split, and declared gate |\n\n"
@@ -1203,11 +1213,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5143
+              offset: 5123
               line: 62
               column: 1
             end:
-              offset: 5164
+              offset: 5144
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -1223,16 +1233,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36439"
+    - unit_id: "normative_37473"
       family: "allocation"
       span:
         start:
-          offset: 36439
-          line: 701
+          offset: 37473
+          line: 730
           column: 1
         end:
-          offset: 37434
-          line: 712
+          offset: 38468
+          line: 741
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nNo allocation is required when the only product output is the transferred live ass and manure or mortalities are treated as wastes with declared treatment. If manure, compost, draught service during the rearing period, milk, hide, breeding service, or another co-product is intentionally marketed inside the foreground boundary, allocation must be declared before publication.\n\nPreferred hierarchy:\n\n1. Subdivide processes when records separate live-animal production from manure product preparation, milk production, work service, or another co-product route.\n2. Use physical allocation only when a causal physical relationship is documented, such as nutrient content for marketed manure products.\n3. Use economic allocation when physical allocation is not defensible and market values are available.\n4. Report system expansion or substitution only as an additional scenario, with substituted product, geography, and avoided-burden dataset disclosed.\n\n"
       headings:
@@ -1251,12 +1261,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36439
-              line: 701
+              offset: 37473
+              line: 730
               column: 1
             end:
-              offset: 36479
-              line: 701
+              offset: 37513
+              line: 730
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1271,16 +1281,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49017"
+    - unit_id: "normative_50815"
       family: "validation"
       span:
         start:
-          offset: 49017
-          line: 754
+          offset: 50815
+          line: 784
           column: 1
         end:
-          offset: 50342
-          line: 769
+          offset: 52140
+          line: 799
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow is expressed as kg live ass and includes age class, sex, breed or type, intended use, production system, health status, geography, and declared gate\n- live-ass product is not confused with horses, mules and hinnies, equine meat, hides, milk, semen, embryos, or animal work service\n- starting-condition treatment for breeding herd, foals, purchased stock, and same-category live-ass inputs is declared\n- feed quantities preserve dry matter or as-fed basis and animal class allocation\n- water, bedding where used, veterinary inputs when material, energy, land occupation when in scope, and handling or delivery transport are addressed\n- manure-management system, grazing deposition, storage, transfer, and field application under farm control are declared\n- enteric CH4, manure CH4, manure N2O, manure NH3, and fossil CO2 from energy are calculated only with declared methods and source references\n- mortality, culls, manure products, bedding waste, and other outputs have declared fates\n- allocation or subdivision is declared when manure, milk, work service, breeding service, or other co-products are credited\n- values outside provisional screening ranges include source notes, corrected data, or method rationale\n\n"
       headings:
@@ -1299,12 +1309,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49017
-              line: 754
+              offset: 50815
+              line: 784
               column: 1
             end:
-              offset: 49039
-              line: 754
+              offset: 50837
+              line: 784
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1323,324 +1333,324 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 5261
+          offset: 5241
           line: 66
           column: 1
         end:
-          offset: 5460
+          offset: 5440
           line: 66
           column: 200
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 5461
+          offset: 5441
           line: 67
           column: 1
         end:
-          offset: 5614
+          offset: 5594
           line: 67
           column: 154
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 5615
+          offset: 5595
           line: 68
           column: 1
         end:
-          offset: 5787
+          offset: 5767
           line: 68
           column: 173
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 5788
+          offset: 5768
           line: 69
           column: 1
         end:
-          offset: 5927
+          offset: 5907
           line: 69
           column: 140
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 5929
+          offset: 5909
           line: 71
           column: 1
         end:
-          offset: 6229
+          offset: 6209
           line: 71
           column: 301
     - pointer: "/system_boundary/rules/5"
       rule_id: "system_boundary_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 6231
+          offset: 6211
           line: 73
           column: 1
         end:
-          offset: 6578
+          offset: 6558
           line: 73
           column: 348
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36439"
+      unit_id: "normative_37473"
       source_span:
         start:
-          offset: 36481
-          line: 703
+          offset: 37515
+          line: 732
           column: 1
         end:
-          offset: 36857
-          line: 703
+          offset: 37891
+          line: 732
           column: 377
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36439"
+      unit_id: "normative_37473"
       source_span:
         start:
-          offset: 36881
-          line: 707
+          offset: 37915
+          line: 736
           column: 1
         end:
-          offset: 37041
-          line: 707
+          offset: 38075
+          line: 736
           column: 161
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36439"
+      unit_id: "normative_37473"
       source_span:
         start:
-          offset: 37042
-          line: 708
+          offset: 38076
+          line: 737
           column: 1
         end:
-          offset: 37179
-          line: 708
+          offset: 38213
+          line: 737
           column: 138
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36439"
+      unit_id: "normative_37473"
       source_span:
         start:
-          offset: 37180
-          line: 709
+          offset: 38214
+          line: 738
           column: 1
         end:
-          offset: 37282
-          line: 709
+          offset: 38316
+          line: 738
           column: 103
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36439"
+      unit_id: "normative_37473"
       source_span:
         start:
-          offset: 37283
-          line: 710
+          offset: 38317
+          line: 739
           column: 1
         end:
-          offset: 37432
-          line: 710
+          offset: 38466
+          line: 739
           column: 150
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49109
-          line: 758
+          offset: 50907
+          line: 788
           column: 1
         end:
-          offset: 49274
-          line: 758
+          offset: 51072
+          line: 788
           column: 166
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49275
-          line: 759
+          offset: 51073
+          line: 789
           column: 1
         end:
-          offset: 49406
-          line: 759
+          offset: 51204
+          line: 789
           column: 132
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49407
-          line: 760
+          offset: 51205
+          line: 790
           column: 1
         end:
-          offset: 49526
-          line: 760
+          offset: 51324
+          line: 790
           column: 120
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49527
-          line: 761
+          offset: 51325
+          line: 791
           column: 1
         end:
-          offset: 49608
-          line: 761
+          offset: 51406
+          line: 791
           column: 82
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49609
-          line: 762
+          offset: 51407
+          line: 792
           column: 1
         end:
-          offset: 49758
-          line: 762
+          offset: 51556
+          line: 792
           column: 150
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49759
-          line: 763
+          offset: 51557
+          line: 793
           column: 1
         end:
-          offset: 49879
-          line: 763
+          offset: 51677
+          line: 793
           column: 121
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49880
-          line: 764
+          offset: 51678
+          line: 794
           column: 1
         end:
-          offset: 50021
-          line: 764
+          offset: 51819
+          line: 794
           column: 142
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 50022
-          line: 765
+          offset: 51820
+          line: 795
           column: 1
         end:
-          offset: 50111
-          line: 765
+          offset: 51909
+          line: 795
           column: 90
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 50112
-          line: 766
+          offset: 51910
+          line: 796
           column: 1
         end:
-          offset: 50236
-          line: 766
+          offset: 52034
+          line: 796
           column: 125
     - pointer: "/validation_rules/9"
       rule_id: "validation_rule_10"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 50237
-          line: 767
+          offset: 52035
+          line: 797
           column: 1
         end:
-          offset: 50340
-          line: 767
+          offset: 52138
+          line: 797
           column: 104
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 5143
+          offset: 5123
           line: 62
           column: 1
         end:
-          offset: 5164
+          offset: 5144
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5143"
+      unit_id: "normative_5123"
       source_span:
         start:
-          offset: 6606
+          offset: 6586
           line: 77
           column: 1
         end:
-          offset: 7494
+          offset: 7474
           line: 84
           column: 196
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36439"
+      unit_id: "normative_37473"
       source_span:
         start:
-          offset: 36439
-          line: 701
+          offset: 37473
+          line: 730
           column: 1
         end:
-          offset: 36479
-          line: 701
+          offset: 37513
+          line: 730
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49017"
+      unit_id: "normative_50815"
       source_span:
         start:
-          offset: 49017
-          line: 754
+          offset: 50815
+          line: 784
           column: 1
         end:
-          offset: 49039
-          line: 754
+          offset: 50837
+          line: 784
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1649,5 +1659,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4f3ad7f4f09928f3e9c8d0345bc71ddb8b7bbf3b665c686c7b0f22d750c10f2f"
-  generated_content_sha256: "sha256:d53ce749aedcfd2c9632f1694355f3c366f5f8d374c2b0bd1b37c2858804d115"
+    sha256: "sha256:97f97abf743bd6dcefee51832eeac8ea4eb852bcc64ba48a3bf84fafd94d4262"
+  generated_content_sha256: "sha256:629d6907f3fbadac471317bf8f166f97fd3212c4ee0b8454b3f37d62dae4acee"

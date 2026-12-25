@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use grade- and route-specific upstream datasets for each liner, fluting medium, adhesive, electricity mix, heat or steam supply, water supply, and external waste treatment."
   disclosure: "Declare site, geography, reporting period, wall and flute construction, product mix, integrated or non-integrated operations, included finishing, upstream dataset substitutions, onsite utility generation, wastewater treatment, and all cut-offs."
 reference_flow_definition:
-  reference_amount: "1,000 kg net saleable product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Corrugated cardboard"
     uuid: "8bde297e-98df-463f-bcb4-0db52bf6e0b5"
@@ -139,13 +139,13 @@ process_inventory:
           flow_ref:
             uuid: "51b5350f-bd87-4d08-9f00-f9ae3c6e1767"
           property_unit: "Mass / kg"
-          description: "All liner and fluting grades crossing the site boundary are collected by grade and supplier route. The selected aggregate flow provides one stable inventory role; the foreground package should preserve separate exchanges for materially different upstream grades where possible."
+          description: "All liner and fluting grades crossing the site boundary are collected by grade and supplier route. The selected aggregate flow provides one stable inventory role; the foreground package should preserve separate exchanges for materially different upstream grades where possible. Source basis — per 1,000 kg net saleable corrugated board."
           amount:
             expression: "Sum weighed mass of all liner and fluting reels consumed, adjusted for documented inventory changes; retain grade-level masses and upstream dataset identities."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable corrugated board"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -170,13 +170,13 @@ process_inventory:
           flow_ref:
             uuid: "2a847cb1-f8c0-4fd4-8c7c-2f26f1dcec70"
           property_unit: "Mass / kg"
-          description: "Record the prepared starch adhesive or its dry starch and formulation constituents without double counting. The formulation basis and water content must be retained."
+          description: "Record the prepared starch adhesive or its dry starch and formulation constituents without double counting. The formulation basis and water content must be retained. Source basis — per 1,000 kg net saleable corrugated board."
           amount:
             expression: "Measured adhesive consumption from batch preparation, issue records, or tank balance, reported on the declared wet or dry basis."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable corrugated board"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -200,13 +200,13 @@ process_inventory:
           flow_ref:
             uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
           property_unit: "Mass / kg"
-          description: "Record water entering adhesive preparation, steam or humidification systems when not included in purchased steam, cleaning, and other corrugator operations. Avoid double counting recirculated water."
+          description: "Record water entering adhesive preparation, steam or humidification systems when not included in purchased steam, cleaning, and other corrugator operations. Avoid double counting recirculated water. Source basis — per 1,000 kg net saleable corrugated board."
           amount:
             expression: "Metered or allocated site water supplied to the corrugator boundary, net of documented internal recirculation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable corrugated board"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -229,13 +229,13 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Record corrugator drives, fans, pumps, cutting and stacking equipment, and allocated supporting electricity. Use the actual site electricity mix or supplier-specific dataset."
+          description: "Record corrugator drives, fans, pumps, cutting and stacking equipment, and allocated supporting electricity. Use the actual site electricity mix or supplier-specific dataset. Source basis — per 1,000 kg net saleable corrugated board."
           amount:
             expression: "Metered corrugator electricity plus a documented allocation of shared site electricity."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable corrugated board"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -258,13 +258,13 @@ process_inventory:
           flow_ref:
             uuid: "74d07391-d5e4-4beb-bd80-4fe9a7617cf1"
           property_unit: "Gross calorific value / MJ"
-          description: "Record purchased steam or heat used for paper conditioning and adhesive setting. If heat is generated onsite, replace this exchange with fuel and direct-emission rows under the same site boundary."
+          description: "Record purchased steam or heat used for paper conditioning and adhesive setting. If heat is generated onsite, replace this exchange with fuel and direct-emission rows under the same site boundary. Source basis — per 1,000 kg net saleable corrugated board."
           amount:
             expression: "Metered heat or steam enthalpy delivered to the corrugator; document pressure, temperature, condensate return, and conversion assumptions."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable corrugated board"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -294,13 +294,13 @@ process_inventory:
           flow_ref:
             uuid: "8bde297e-98df-463f-bcb4-0db52bf6e0b5"
           property_unit: "Mass / kg"
-          description: "The reference product is weighed after corrugating, setting or drying, slitting, cutting or reeling, and normal internal quality rejection, but before box conversion."
+          description: "The reference product is weighed after corrugating, setting or drying, slitting, cutting or reeling, and normal internal quality rejection, but before box conversion. Output measurement — Normalize the reporting-period net saleable product mass to exactly 1,000 kg while retaining the measured unnormalized mass and moisture basis. Source basis — 1,000 kg net saleable corrugated board."
           amount:
-            expression: "Normalize the reporting-period net saleable product mass to exactly 1,000 kg while retaining the measured unnormalized mass and moisture basis."
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net saleable corrugated board"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -325,13 +325,13 @@ process_inventory:
           flow_ref:
             uuid: "72270223-04b1-4986-a546-94e5a0821317"
           property_unit: "Mass / kg"
-          description: "Record corrugator trim, cuttings, and quality rejects leaving the process boundary. Internal rework is not an output; offsite recycling or treatment destinations must be disclosed."
+          description: "Record corrugator trim, cuttings, and quality rejects leaving the process boundary. Internal rework is not an output; offsite recycling or treatment destinations must be disclosed. Source basis — per 1,000 kg net saleable corrugated board."
           amount:
             expression: "Weighed shavings and rejected board leaving the boundary, classified by destination; do not subtract the amount from paper input without retaining the explicit output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable corrugated board"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -392,48 +392,48 @@ dataset_production:
       flow_role: "liner and fluting base papers"
       record_type: "receiving, issue, and inventory record"
       raw_fields: "supplier; mill; grade; liner or fluting role; primary or recovered fibre status; flow UUID; upstream dataset; reel mass; issue mass; opening inventory; closing inventory; moisture basis"
-      collection_method: "Calibrated receiving or process scales and inventory ledger"
+      collection_method: "Calibrated receiving or process scales and inventory ledger. Consumption = opening inventory + receipts - closing inventory - documented transfers; preserve grade-level values"
       unit: "kg"
       frequency: "Each delivery and issue, reconciled monthly"
       temporal_coverage: "Same reporting period as product output"
       site_scope: "All base-paper inputs to included corrugator lines"
-      aggregation_rule: "Consumption = opening inventory + receipts - closing inventory - documented transfers; preserve grade-level values"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration; supplier specification; invoice or goods receipt; inventory reconciliation"
     - protocol_id: cp_adhesive_records
       process_id: "corrugator_conversion"
       flow_role: "starch adhesive and formulation constituents"
       record_type: "batch sheet, purchase issue, and tank balance"
       raw_fields: "batch id; dry starch; water; caustic soda; borax or alternatives; wet-strength agent; prepared adhesive mass; return or loss; solids content"
-      collection_method: "Batch weighing or flowmeter plus stock reconciliation"
+      collection_method: "Batch weighing or flowmeter plus stock reconciliation. Report prepared adhesive and dry constituents on explicitly declared bases; prevent double counting water and formulation components"
       unit: "kg"
       frequency: "Each batch, aggregated monthly"
       temporal_coverage: "Same reporting period as product output"
       site_scope: "All adhesive preparation serving included lines"
-      aggregation_rule: "Report prepared adhesive and dry constituents on explicitly declared bases; prevent double counting water and formulation components"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibrated scales or meters; formulation sheet; stock reconciliation"
     - protocol_id: cp_utility_meters
       process_id: "corrugator_conversion"
       flow_role: "electricity, heat or steam, and process water"
       record_type: "utility meter and allocation record"
       raw_fields: "meter id; start and end readings; unit; pressure; temperature; condensate return; shared-load driver; downtime"
-      collection_method: "Dedicated meters where available; otherwise documented engineering allocation from site meters"
+      collection_method: "Dedicated meters where available; otherwise documented engineering allocation from site meters. Subtract documented non-production loads; allocate shared utilities by measured machine time, throughput, or engineering heat balance before normalization"
       unit: "kWh; MJ; kg"
       frequency: "Continuous or per shift, aggregated monthly"
       temporal_coverage: "Same reporting period as product output"
       site_scope: "Corrugator and included supporting operations"
-      aggregation_rule: "Subtract documented non-production loads; allocate shared utilities by measured machine time, throughput, or engineering heat balance before normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; invoices; allocation worksheet; completeness reconciliation"
     - protocol_id: cp_shavings_records
       process_id: "corrugator_conversion"
       flow_role: "shavings and rejected board"
       record_type: "waste dispatch and production-reject record"
       raw_fields: "weight ticket; container id; product grade; internal rework; external destination; recycler or treatment route; moisture basis"
-      collection_method: "Dedicated waste scale, baler scale, or verified collector weight ticket"
+      collection_method: "Dedicated waste scale, baler scale, or verified collector weight ticket. Exclude internal rework from external output; sum gross external shavings and rejects by destination"
       unit: "kg"
       frequency: "Each dispatch or production shift, aggregated monthly"
       temporal_coverage: "Same reporting period as product output"
       site_scope: "All trim and rejects from included lines"
-      aggregation_rule: "Exclude internal rework from external output; sum gross external shavings and rejects by destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration; recycler receipt; waste manifest; reconciliation to paper mass balance"
   calculation_rules:
     - id: calc_reference_normalization
@@ -619,19 +619,19 @@ data_sources:
     used_for: "Allocation hierarchy, company-specific activity data, cut-off disclosure, and data-quality dimensions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3f47ff7709f68d63051930a92c8e8f0eda7571f4c30bed63e02d265e6930f72f"
+  source_sha256: "sha256:362fd0c993b08ef36f198cbe5db8b66f181590e5e8679f0f8505fb5f07944dba"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6075"
+    - unit_id: "normative_6098"
       family: "system_boundary"
       span:
         start:
-          offset: 6075
-          line: 62
+          offset: 6098
+          line: 64
           column: 1
         end:
-          offset: 9272
-          line: 83
+          offset: 9295
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Liner and fluting reels, starch or prepared adhesive, purchased utilities, and ancillary materials are received at the corrugator site boundary. |\n| starting_condition_role | Foreground gate-to-gate corrugator conversion start; upstream fibre, pulp, recovered-paper preparation, and base-paper production remain represented by supplier or secondary datasets. |\n| product_classification_scope | CPC 3.0 subclass 32151 only; the boundary ends before conversion into CPC 32152 or 32153 sacks, bags, cartons, boxes, cases, or related containers. |\n| recursive_input_rule | Corrugated board returned internally for rework remains an internal loop. Purchased or externally recovered corrugated material crossing the boundary is recorded as a separate input with origin, treatment state, and upstream dataset; it is not silently netted against output. |\n| upstream_dataset_requirement | Use grade- and route-specific upstream datasets for each liner, fluting medium, adhesive, electricity mix, heat or steam supply, water supply, and external waste treatment. |\n| disclosure | Declare site, geography, reporting period, wall and flute construction, product mix, integrated or non-integrated operations, included finishing, upstream dataset substitutions, onsite utility generation, wastewater treatment, and all cut-offs. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_corrugator_conversion` | foreground corrugator conversion | Include liner and fluting unwinding, heat or steam conditioning, corrugating rolls, starch application, single-facing and double-backing, setting or drying, slitting, cutting or reeling, stacking, and directly associated internal handling. | fefco-corrugated-board-production; fefco-corrugated-board-boundaries |\n| `boundary_supporting_operations` | site support operations | Include onsite heat or steam generation, electricity generation, water treatment, wastewater treatment, and solid-waste handling when they occur inside the reporting site boundary; otherwise represent purchased utilities or external treatment as product or waste exchanges. | fefco-corrugated-board-boundaries |\n| `boundary_upstream_base_paper` | upstream liner and fluting production | Exclude pulp and corrugated base-paper manufacture from the foreground corrugator process, but require upstream datasets and actual grade masses for all liners and fluting media. | fefco-corrugated-board-boundaries |\n| `boundary_container_conversion` | downstream container manufacture | Exclude printing, slotting, die-cutting, folding, stitching, and gluing that convert corrugated board into boxes or other containers; create a separate downstream process if these operations are needed. | unstats-cpc-32151; fefco-corrugated-board-production |\n| `boundary_cutoff_disclosure` | inventory completeness | Do not omit known liner, fluting, adhesive, electricity, heat or steam, water, shavings, rejects, or treatment flows. Any other omission must be quantified where feasible and disclosed with its rationale and estimated significance. | eu-pef-2021-2279 |\n\n"
       headings:
@@ -650,12 +650,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6075
-              line: 62
+              offset: 6098
+              line: 64
               column: 1
             end:
-              offset: 6096
-              line: 62
+              offset: 6119
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -670,16 +670,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18901"
+    - unit_id: "normative_19261"
       family: "allocation"
       span:
         start:
-          offset: 18901
-          line: 273
+          offset: 19261
+          line: 289
           column: 1
         end:
-          offset: 20546
-          line: 282
+          offset: 20906
+          line: 298
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_single_product` | corrugator conversion producing corrugated board | Treat corrugated board as the reference product and shavings, rejects, wastewater, and other treatment outputs as explicit waste or residual flows; do not assign them a share of foreground burdens merely because they may have recovery value. | fefco-corrugated-board-closed-loop |\n| `allocation_subdivision_first` | multiple board grades or lines sharing utilities | Subdivide metered data by line, grade, campaign, or machine time wherever technically feasible. Allocate only the unresolved shared remainder, using net saleable mass as the default driver and disclosing the allocation share for every product group. | eu-pef-2021-2279 |\n| `allocation_recycling_separate` | paper shavings and downstream recycling | In this gate-to-gate foreground dataset, report shavings and their destination without an avoided-production credit. If a downstream lifecycle model applies a closed-loop or circular-footprint method, identify the method, geography, period, recycled-content inputs, recovery outputs, and allocation factors separately. | fefco-corrugated-board-closed-loop; eu-pef-2021-2279 |\n| `allocation_no_silent_netting` | internal rework and inventory changes | Internal rework may remain inside the boundary, but purchased or externally recovered board, external waste outputs, and opening or closing inventories must not be silently netted. Preserve gross records and show the normalization calculation. | fefco-corrugated-board-data-2024 |\n\n"
       headings:
@@ -698,12 +698,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18901
-              line: 273
+              offset: 19261
+              line: 289
               column: 1
             end:
-              offset: 18941
-              line: 273
+              offset: 19301
+              line: 289
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -718,16 +718,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28889"
+    - unit_id: "normative_29526"
       family: "validation"
       span:
         start:
-          offset: 28889
-          line: 316
+          offset: 29526
+          line: 334
           column: 1
         end:
-          offset: 31081
-          line: 328
+          offset: 31718
+          line: 346
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity_scope` | product category | Confirm that the output is corrugated paper or paperboard and not base paper, a box, carton, sack, bag, display, or manufacturing service; reject ambiguous product identities. | unstats-cpc-32151; environdec-pcr-2010-14-v4-2026 |\n| `validation_reference_flow` | reference flow | Require exactly 1,000 kg normalized net saleable corrugated board with the mass property and units-of-mass UUIDs, plus every required product qualifier. | fefco-corrugated-board-boundaries; iso-536-2019; iso-287-2017; iso-3034-2011 |\n| `validation_process_coverage` | corrugator boundary | Require documented coverage of paper conditioning, fluting, starch application, liner joining, setting or drying, slitting, cutting or reeling, stacking, and included supporting utilities; separately disclose every excluded onsite operation. | fefco-corrugated-board-production; fefco-corrugated-board-boundaries |\n| `validation_mass_balance` | material inventory | Check gross base-paper input, adhesive constituents, net saleable output, shavings and rejects, moisture basis, and inventory changes as one mass balance; a non-zero unexplained residual is a finding, not an automatic adjustment. | fefco-corrugated-board-data-2024 |\n| `validation_energy_water` | utilities | Require measured or transparently allocated electricity, heat or steam, and process water; require unit and property conversions to be reproducible from retained records. | eu-pef-2021-2279 |\n| `validation_recycling` | shavings and recycling | Require gross shavings or reject output and destination. Reject silent netting or an avoided-production credit inside the gate-to-gate process unless a separately declared downstream recycling method is in scope. | fefco-corrugated-board-closed-loop |\n| `validation_data_quality` | published foreground data package | Require temporal, technological, geographical, completeness, precision, calibration, proxy, and uncertainty disclosures sufficient for downstream secondary or background use. | eu-pef-2021-2279; fefco-corrugated-board-questionnaire-2024 |\n\n"
       headings:
@@ -746,12 +746,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28889
-              line: 316
+              offset: 29526
+              line: 334
               column: 1
             end:
-              offset: 28911
-              line: 316
+              offset: 29548
+              line: 334
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -770,259 +770,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_corrugator_conversion"
       identity_kind: "explicit"
-      unit_id: "normative_6075"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 7577
-          line: 77
+          offset: 7600
+          line: 79
           column: 1
         end:
-          offset: 7961
-          line: 77
+          offset: 7984
+          line: 79
           column: 385
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_supporting_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6075"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 7962
-          line: 78
+          offset: 7985
+          line: 80
           column: 1
         end:
-          offset: 8336
-          line: 78
+          offset: 8359
+          line: 80
           column: 375
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_base_paper"
       identity_kind: "explicit"
-      unit_id: "normative_6075"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 8337
-          line: 79
+          offset: 8360
+          line: 81
           column: 1
         end:
-          offset: 8628
-          line: 79
+          offset: 8651
+          line: 81
           column: 292
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_container_conversion"
       identity_kind: "explicit"
-      unit_id: "normative_6075"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 8629
-          line: 80
+          offset: 8652
+          line: 82
           column: 1
         end:
-          offset: 8959
-          line: 80
+          offset: 8982
+          line: 82
           column: 331
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_6075"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 8960
-          line: 81
+          offset: 8983
+          line: 83
           column: 1
         end:
-          offset: 9270
-          line: 81
+          offset: 9293
+          line: 83
           column: 311
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_single_product"
       identity_kind: "explicit"
-      unit_id: "normative_18901"
+      unit_id: "normative_19261"
       source_span:
         start:
-          offset: 19014
-          line: 277
+          offset: 19374
+          line: 293
           column: 1
         end:
-          offset: 19377
-          line: 277
+          offset: 19737
+          line: 293
           column: 364
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_18901"
+      unit_id: "normative_19261"
       source_span:
         start:
-          offset: 19378
-          line: 278
+          offset: 19738
+          line: 294
           column: 1
         end:
-          offset: 19734
-          line: 278
+          offset: 20094
+          line: 294
           column: 357
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recycling_separate"
       identity_kind: "explicit"
-      unit_id: "normative_18901"
+      unit_id: "normative_19261"
       source_span:
         start:
-          offset: 19735
-          line: 279
+          offset: 20095
+          line: 295
           column: 1
         end:
-          offset: 20188
-          line: 279
+          offset: 20548
+          line: 295
           column: 454
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_no_silent_netting"
       identity_kind: "explicit"
-      unit_id: "normative_18901"
+      unit_id: "normative_19261"
       source_span:
         start:
-          offset: 20189
-          line: 280
+          offset: 20549
+          line: 296
           column: 1
         end:
-          offset: 20544
-          line: 280
+          offset: 20904
+          line: 296
           column: 356
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 28984
-          line: 320
+          offset: 29621
+          line: 338
           column: 1
         end:
-          offset: 29264
-          line: 320
+          offset: 29901
+          line: 338
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 29265
-          line: 321
+          offset: 29902
+          line: 339
           column: 1
         end:
-          offset: 29547
-          line: 321
+          offset: 30184
+          line: 339
           column: 283
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 29548
-          line: 322
+          offset: 30185
+          line: 340
           column: 1
         end:
-          offset: 29918
-          line: 322
+          offset: 30555
+          line: 340
           column: 371
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 29919
-          line: 323
+          offset: 30556
+          line: 341
           column: 1
         end:
-          offset: 30236
-          line: 323
+          offset: 30873
+          line: 341
           column: 318
     - pointer: "/validation_rules/4"
       rule_id: "validation_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 30237
-          line: 324
+          offset: 30874
+          line: 342
           column: 1
         end:
-          offset: 30470
-          line: 324
+          offset: 31107
+          line: 342
           column: 234
     - pointer: "/validation_rules/5"
       rule_id: "validation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 30471
-          line: 325
+          offset: 31108
+          line: 343
           column: 1
         end:
-          offset: 30774
-          line: 325
+          offset: 31411
+          line: 343
           column: 304
     - pointer: "/validation_rules/6"
       rule_id: "validation_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 30775
-          line: 326
+          offset: 31412
+          line: 344
           column: 1
         end:
-          offset: 31079
-          line: 326
+          offset: 31716
+          line: 344
           column: 305
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6075"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 6075
-          line: 62
+          offset: 6098
+          line: 64
           column: 1
         end:
-          offset: 6096
-          line: 62
+          offset: 6119
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6075"
+      unit_id: "normative_6098"
       source_span:
         start:
-          offset: 6124
-          line: 66
+          offset: 6147
+          line: 68
           column: 1
         end:
-          offset: 7504
-          line: 73
+          offset: 7527
+          line: 75
           column: 262
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18901"
+      unit_id: "normative_19261"
       source_span:
         start:
-          offset: 18901
-          line: 273
+          offset: 19261
+          line: 289
           column: 1
         end:
-          offset: 18941
-          line: 273
+          offset: 19301
+          line: 289
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28889"
+      unit_id: "normative_29526"
       source_span:
         start:
-          offset: 28889
-          line: 316
+          offset: 29526
+          line: 334
           column: 1
         end:
-          offset: 28911
-          line: 316
+          offset: 29548
+          line: 334
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1031,5 +1031,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3f47ff7709f68d63051930a92c8e8f0eda7571f4c30bed63e02d265e6930f72f"
-  generated_content_sha256: "sha256:992069cbb00437e3b1ff550738e1c2de7f39ac8edb9e347a95372f2454c47d7e"
+    sha256: "sha256:362fd0c993b08ef36f198cbe5db8b66f181590e5e8679f0f8505fb5f07944dba"
+  generated_content_sha256: "sha256:3c51b598d5e5ed22e289564d42f898d4101c2e04c61daecf15214753e1d48bfa"

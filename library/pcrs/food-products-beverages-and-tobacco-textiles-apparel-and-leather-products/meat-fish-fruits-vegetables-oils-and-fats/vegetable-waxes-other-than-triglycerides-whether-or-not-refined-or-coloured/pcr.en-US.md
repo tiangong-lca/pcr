@@ -35,11 +35,11 @@ It covers source-material receiving within the declared gate, botanical wax reco
 | How much | 1 kg net product mass, excluding all packaging |
 | How well | Meets the declared customer or regulatory specification for identity, refined state, colour state, purity, moisture, physical form and release status |
 | How long or cycle | One completed reporting batch or campaign at the reporting-site gate; no service life is assigned |
-| reference_flow_link | Tiangong Product flow `1933406f-ca56-4672-9678-ae3925128a03` |
+| reference_flow_link | `reference_vegetable_wax` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Vegetable waxes (other than triglycerides), whether or not refined or coloured `1933406f-ca56-4672-9678-ae3925128a03` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ It covers source-material receiving within the declared gate, botanical wax reco
 | Required qualifiers | botanical source; scientific or supplier identity; extraction or purchased-crude starting condition; exact route; refined state; colour state; physical form; grade/specification; net mass and moisture basis; production site; reporting period; packaging excluded from reference mass |
 
 When constructing a foreground data package, every required qualifier must be declared in metadata, process notes, the reference-flow comment, product description or an equivalent field. Missing qualifiers make the reference flow incomplete and prohibit aggregation with a differently sourced or differently processed wax.
+
+Product and gate — Tiangong Product flow `1933406f-ca56-4672-9678-ae3925128a03`
 
 ## 4. Measurement and Unit Rules
 
@@ -103,12 +105,14 @@ The foreground starts at receipt of one declared source material or purchased cr
 
 Carnauba palm leaves enters this unit process as one separately recorded exchange. Use only for a carnauba leaf-extraction dataset and record moisture or drying condition.
 
+Source basis — per declared production batch and normalized to 1 kg net conforming reference product.
+
 - Selected flow: Carnauba palm leaves
 - Flow property / unit: Mass / kg
 - Amount rule: weighed mass of carnauba palm leaves accepted at the receiving scale
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -123,7 +127,7 @@ Dried candelilla stalks enters this unit process as one separately recorded exch
 - Amount rule: weighed mass of dried candelilla stalks accepted at the receiving scale
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -138,7 +142,7 @@ Crude rice bran oil enters this unit process as one separately recorded exchange
 - Amount rule: weighed mass of crude rice bran oil accepted for the declared winterization route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -153,7 +157,7 @@ Crude carnauba wax enters this unit process as one separately recorded exchange.
 - Amount rule: weighed mass of purchased crude carnauba wax accepted for refining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -168,7 +172,7 @@ Crude candelilla wax enters this unit process as one separately recorded exchang
 - Amount rule: weighed mass of purchased crude candelilla wax accepted for refining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -183,7 +187,7 @@ Crude rice bran wax enters this unit process as one separately recorded exchange
 - Amount rule: weighed mass of purchased crude rice bran wax accepted for refining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -198,7 +202,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity used by receiving, inspection and internal handling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -213,7 +217,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Record
 - Amount rule: fuel issue or meter record for diesel-powered receiving equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -228,7 +232,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for LPG-powered receiving equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -255,7 +259,7 @@ Accepted carnauba palm leaves leaves this unit process as one separately recorde
 - Amount rule: weighed accepted carnauba palm leaves transferred to mechanical recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -270,7 +274,7 @@ Accepted dried candelilla stalks leaves this unit process as one separately reco
 - Amount rule: weighed accepted dried candelilla stalks transferred to hot-water extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -285,7 +289,7 @@ Accepted crude rice bran oil leaves this unit process as one separately recorded
 - Amount rule: weighed accepted crude rice bran oil transferred to wax recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -300,7 +304,7 @@ Accepted crude carnauba wax leaves this unit process as one separately recorded 
 - Amount rule: weighed accepted crude carnauba wax transferred to refining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -315,7 +319,7 @@ Accepted crude candelilla wax leaves this unit process as one separately recorde
 - Amount rule: weighed accepted crude candelilla wax transferred to refining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -330,7 +334,7 @@ Accepted crude rice bran wax leaves this unit process as one separately recorded
 - Amount rule: weighed accepted crude rice bran wax transferred to refining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -347,7 +351,7 @@ Rejected carnauba palm leaves leaves this unit process as one separately recorde
 - Amount rule: weighed rejected carnauba palm leaves sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -362,7 +366,7 @@ Rejected dried candelilla stalks leaves this unit process as one separately reco
 - Amount rule: weighed rejected dried candelilla stalks sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -377,7 +381,7 @@ Rejected crude rice bran oil leaves this unit process as one separately recorded
 - Amount rule: weighed rejected crude rice bran oil sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_receiving`
@@ -402,7 +406,7 @@ Accepted carnauba palm leaves enters this unit process as one separately recorde
 - Amount rule: weighed accepted leaf mass charged to drying and beating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -417,7 +421,7 @@ Process water enters this unit process as one separately recorded exchange. Excl
 - Amount rule: metered water charged to carnauba wax melting or washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -432,7 +436,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for drying fans, beating, scraping, pumping and straining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -447,7 +451,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to carnauba melting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -462,7 +466,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water to carnauba melting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -477,7 +481,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for direct or boiler heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -492,7 +496,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Record
 - Amount rule: fuel issue or meter record for diesel heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -507,7 +511,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for LPG heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -534,7 +538,7 @@ Crude carnauba wax leaves this unit process as one separately recorded exchange.
 - Amount rule: weighed crude carnauba wax recovered after melting, straining and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -549,7 +553,7 @@ Carnauba wax powder leaves this unit process as one separately recorded exchange
 - Amount rule: weighed wax powder recovered after leaf beating or scraping and routed to declared solvent extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -566,7 +570,7 @@ Spent carnauba palm leaves leaves this unit process as one separately recorded e
 - Amount rule: weighed dry leaf residue leaving powder recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -581,7 +585,7 @@ Carnauba wax recovery wastewater leaves this unit process as one separately reco
 - Amount rule: metered wastewater from melting, straining or washing discharged to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -598,7 +602,7 @@ Carbon dioxide, fossil, to air leaves this unit process as one separately record
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -613,7 +617,7 @@ Nitrogen monoxide to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -628,7 +632,7 @@ Nitrogen dioxide to air leaves this unit process as one separately recorded exch
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -643,7 +647,7 @@ Sulfur dioxide to air leaves this unit process as one separately recorded exchan
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -658,7 +662,7 @@ Particulate matter, PM2.5, to air leaves this unit process as one separately rec
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_mechanical_recovery`
@@ -679,7 +683,7 @@ Accepted dried candelilla stalks enters this unit process as one separately reco
 - Amount rule: weighed dried stalk mass charged to the extraction vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -694,7 +698,7 @@ Process water enters this unit process as one separately recorded exchange. Keep
 - Amount rule: metered water charged to acidified boiling and subsequent treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -709,7 +713,7 @@ Sulfuric acid enters this unit process as one separately recorded exchange. Reco
 - Amount rule: weighed sulfuric acid charged to water acidification and declared further treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -724,7 +728,7 @@ Cellulose filter paper enters this unit process as one separately recorded excha
 - Amount rule: weighed filter paper installed in the candelilla filter press
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -739,7 +743,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for agitation, pumping, skimming and filter pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -754,7 +758,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to the extraction vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -769,7 +773,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -784,7 +788,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for extraction heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -799,7 +803,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Record
 - Amount rule: fuel issue or meter record for diesel heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -814,7 +818,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for LPG heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -841,7 +845,7 @@ Crude candelilla wax slab leaves this unit process as one separately recorded ex
 - Amount rule: weighed solidified wax skimmed from the extraction vessel and released from filter pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -858,7 +862,7 @@ Spent candelilla stalks leaves this unit process as one separately recorded exch
 - Amount rule: weighed extracted stalk residue leaving the vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -873,7 +877,7 @@ Spent cellulose filter paper leaves this unit process as one separately recorded
 - Amount rule: weighed used filter paper removed from the filter press
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -888,7 +892,7 @@ Sulfuric-acid candelilla extraction wastewater leaves this unit process as one s
 - Amount rule: metered acidified extraction water sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -905,7 +909,7 @@ Carbon dioxide, fossil, to air leaves this unit process as one separately record
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -920,7 +924,7 @@ Nitrogen monoxide to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -935,7 +939,7 @@ Nitrogen dioxide to air leaves this unit process as one separately recorded exch
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -950,7 +954,7 @@ Sulfur dioxide to air leaves this unit process as one separately recorded exchan
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -965,7 +969,7 @@ Particulate matter, PM2.5, to air leaves this unit process as one separately rec
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_candelilla_hot_water_extraction`
@@ -986,7 +990,7 @@ Accepted crude rice bran oil enters this unit process as one separately recorded
 - Amount rule: weighed crude rice bran oil charged to the selected wax-recovery technology
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1001,7 +1005,7 @@ Process water enters this unit process as one separately recorded exchange. Reco
 - Amount rule: metered water charged to the selected wet-recovery operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1016,7 +1020,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for cooling, agitation, separation, pumping and recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1031,7 +1035,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to oil heating or solvent recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1046,7 +1050,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1061,7 +1065,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for process heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1076,7 +1080,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Record
 - Amount rule: fuel issue or meter record for diesel heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1091,7 +1095,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for LPG heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1106,7 +1110,7 @@ n-Hexane enters this unit process as one separately recorded exchange. Record on
 - Amount rule: weighed make-up n-hexane charged to the declared solvent route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1121,7 +1125,7 @@ Carbon dioxide for supercritical extraction enters this unit process as one sepa
 - Amount rule: weighed make-up carbon dioxide charged to the declared supercritical route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1136,7 +1140,7 @@ Ammonia refrigerant R717 enters this unit process as one separately recorded exc
 - Amount rule: weighed refrigerant make-up assigned to the recovery refrigeration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1151,7 +1155,7 @@ Carbon dioxide refrigerant R744 enters this unit process as one separately recor
 - Amount rule: weighed refrigerant make-up assigned to the recovery refrigeration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1166,7 +1170,7 @@ Refrigerant R404A enters this unit process as one separately recorded exchange. 
 - Amount rule: weighed refrigerant make-up assigned to the recovery refrigeration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1193,7 +1197,7 @@ Crude rice bran wax leaves this unit process as one separately recorded exchange
 - Amount rule: weighed wax fraction recovered by the declared technology
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1208,7 +1212,7 @@ Dewaxed rice bran oil leaves this unit process as one separately recorded exchan
 - Amount rule: weighed dewaxed oil co-product leaving wax recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1223,7 +1227,7 @@ Recovered n-hexane leaves this unit process as one separately recorded exchange.
 - Amount rule: measured n-hexane recovered for reuse or transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1240,7 +1244,7 @@ Rice-bran-wax filter residue leaves this unit process as one separately recorded
 - Amount rule: weighed filter residue sent to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1255,7 +1259,7 @@ Rice-bran-wax recovery wastewater leaves this unit process as one separately rec
 - Amount rule: metered process wastewater sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1272,7 +1276,7 @@ n-Hexane to air leaves this unit process as one separately recorded exchange. Ke
 - Amount rule: calculated from measured solvent inventory balance and independently measured recovered solvent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1287,7 +1291,7 @@ Ammonia refrigerant R717 to air leaves this unit process as one separately recor
 - Amount rule: calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1302,7 +1306,7 @@ Carbon dioxide refrigerant R744 to air leaves this unit process as one separatel
 - Amount rule: calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1317,7 +1321,7 @@ Refrigerant R404A to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1332,7 +1336,7 @@ Carbon dioxide, fossil, to air leaves this unit process as one separately record
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1347,7 +1351,7 @@ Nitrogen monoxide to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1362,7 +1366,7 @@ Nitrogen dioxide to air leaves this unit process as one separately recorded exch
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1377,7 +1381,7 @@ Sulfur dioxide to air leaves this unit process as one separately recorded exchan
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1392,7 +1396,7 @@ Particulate matter, PM2.5, to air leaves this unit process as one separately rec
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_bran_wax_recovery`
@@ -1413,7 +1417,7 @@ Carnauba wax powder enters this unit process as one separately recorded exchange
 - Amount rule: weighed wax powder charged to the extraction vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1428,7 +1432,7 @@ n-Heptane enters this unit process as one separately recorded exchange. Use only
 - Amount rule: weighed make-up n-Heptane charged to the declared extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1443,7 +1447,7 @@ n-Hexane enters this unit process as one separately recorded exchange. Use only 
 - Amount rule: weighed make-up n-Hexane charged to the declared extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1458,7 +1462,7 @@ Aliphatic naphtha enters this unit process as one separately recorded exchange. 
 - Amount rule: weighed make-up Aliphatic naphtha charged to the declared extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1473,7 +1477,7 @@ Gum turpentine enters this unit process as one separately recorded exchange. Use
 - Amount rule: weighed make-up Gum turpentine charged to the declared extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1488,7 +1492,7 @@ Benzene enters this unit process as one separately recorded exchange. Use only i
 - Amount rule: weighed make-up Benzene charged to the declared extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1503,7 +1507,7 @@ Diethyl ether enters this unit process as one separately recorded exchange. Use 
 - Amount rule: weighed make-up Diethyl ether charged to the declared extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1518,7 +1522,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for extraction, pumping, separation and solvent recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1533,7 +1537,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to extraction or solvent recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1548,7 +1552,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1563,7 +1567,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for extraction or solvent-recovery heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1578,7 +1582,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Keep s
 - Amount rule: fuel issue or meter record for diesel heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1593,7 +1597,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for LPG heat assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1620,7 +1624,7 @@ Solvent-extracted crude carnauba wax leaves this unit process as one separately 
 - Amount rule: weighed crude wax after solvent separation and recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1635,7 +1639,7 @@ Recovered n-heptane leaves this unit process as one separately recorded exchange
 - Amount rule: measured Recovered n-heptane recovered for reuse or transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1650,7 +1654,7 @@ Recovered n-hexane leaves this unit process as one separately recorded exchange.
 - Amount rule: measured Recovered n-hexane recovered for reuse or transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1665,7 +1669,7 @@ Recovered aliphatic naphtha leaves this unit process as one separately recorded 
 - Amount rule: measured Recovered aliphatic naphtha recovered for reuse or transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1680,7 +1684,7 @@ Recovered gum turpentine leaves this unit process as one separately recorded exc
 - Amount rule: measured Recovered gum turpentine recovered for reuse or transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1695,7 +1699,7 @@ Recovered benzene leaves this unit process as one separately recorded exchange. 
 - Amount rule: measured Recovered benzene recovered for reuse or transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1710,7 +1714,7 @@ Recovered diethyl ether leaves this unit process as one separately recorded exch
 - Amount rule: measured Recovered diethyl ether recovered for reuse or transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1727,7 +1731,7 @@ Carnauba solvent-extraction residue leaves this unit process as one separately r
 - Amount rule: weighed insoluble residue sent to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1744,7 +1748,7 @@ n-Heptane to air leaves this unit process as one separately recorded exchange. K
 - Amount rule: calculated from the measured n-Heptane inventory balance and independently measured recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1759,7 +1763,7 @@ n-Hexane to air leaves this unit process as one separately recorded exchange. Ke
 - Amount rule: calculated from the measured n-Hexane inventory balance and independently measured recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1774,7 +1778,7 @@ Aliphatic naphtha to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from the measured Aliphatic naphtha inventory balance and independently measured recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1789,7 +1793,7 @@ Gum turpentine to air leaves this unit process as one separately recorded exchan
 - Amount rule: calculated from the measured Gum turpentine inventory balance and independently measured recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1804,7 +1808,7 @@ Benzene to air leaves this unit process as one separately recorded exchange. Kee
 - Amount rule: calculated from the measured Benzene inventory balance and independently measured recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1819,7 +1823,7 @@ Diethyl ether to air leaves this unit process as one separately recorded exchang
 - Amount rule: calculated from the measured Diethyl ether inventory balance and independently measured recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carnauba_solvent_extraction`
@@ -1840,7 +1844,7 @@ Crude carnauba wax enters this unit process as one separately recorded exchange.
 - Amount rule: weighed mass charged to the clarification vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1855,7 +1859,7 @@ Solvent-extracted crude carnauba wax enters this unit process as one separately 
 - Amount rule: weighed mass charged to the clarification vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1870,7 +1874,7 @@ Crude candelilla wax slab enters this unit process as one separately recorded ex
 - Amount rule: weighed mass charged to the clarification vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1885,7 +1889,7 @@ Crude rice bran wax enters this unit process as one separately recorded exchange
 - Amount rule: weighed mass charged to the clarification vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1900,7 +1904,7 @@ Process water enters this unit process as one separately recorded exchange. Keep
 - Amount rule: metered water charged to the wax clarification operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1915,7 +1919,7 @@ Fuller's earth enters this unit process as one separately recorded exchange. Rec
 - Amount rule: weighed Fuller's earth charged to the declared clarification batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1930,7 +1934,7 @@ Diatomaceous earth enters this unit process as one separately recorded exchange.
 - Amount rule: weighed diatomaceous earth charged as filtration aid
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1945,7 +1949,7 @@ Cotton filter cloth enters this unit process as one separately recorded exchange
 - Amount rule: weighed replacement cotton filter cloth assigned to the batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1960,7 +1964,7 @@ Cellulose filter paper enters this unit process as one separately recorded excha
 - Amount rule: weighed replacement cellulose filter paper assigned to the batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1975,7 +1979,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for melting, agitation, pumping and filtration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -1990,7 +1994,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to wax melting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2005,7 +2009,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2020,7 +2024,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for clarification heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2035,7 +2039,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Keep s
 - Amount rule: fuel issue or meter record for clarification heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2050,7 +2054,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for clarification heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2077,7 +2081,7 @@ Clarified carnauba wax leaves this unit process as one separately recorded excha
 - Amount rule: weighed clarified wax released from filtration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2092,7 +2096,7 @@ Clarified candelilla wax leaves this unit process as one separately recorded exc
 - Amount rule: weighed clarified wax released from filtration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2107,7 +2111,7 @@ Clarified rice bran wax leaves this unit process as one separately recorded exch
 - Amount rule: weighed clarified wax released from filtration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2124,7 +2128,7 @@ Spent Fuller's earth leaves this unit process as one separately recorded exchang
 - Amount rule: weighed spent Fuller's earth removed from filtration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2139,7 +2143,7 @@ Spent diatomaceous earth leaves this unit process as one separately recorded exc
 - Amount rule: weighed spent diatomaceous earth removed from filtration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2154,7 +2158,7 @@ Spent cotton filter cloth leaves this unit process as one separately recorded ex
 - Amount rule: weighed used cotton filter cloth sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2169,7 +2173,7 @@ Spent cellulose filter paper leaves this unit process as one separately recorded
 - Amount rule: weighed used cellulose filter paper sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2184,7 +2188,7 @@ Vegetable-wax clarification wastewater leaves this unit process as one separatel
 - Amount rule: metered clarification wastewater sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melting_clarification_filtration`
@@ -2209,7 +2213,7 @@ Clarified carnauba wax enters this unit process as one separately recorded excha
 - Amount rule: weighed clarified wax charged to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2224,7 +2228,7 @@ Clarified candelilla wax enters this unit process as one separately recorded exc
 - Amount rule: weighed clarified wax charged to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2239,7 +2243,7 @@ Clarified rice bran wax enters this unit process as one separately recorded exch
 - Amount rule: weighed clarified wax charged to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2254,7 +2258,7 @@ Hydrogen peroxide enters this unit process as one separately recorded exchange. 
 - Amount rule: weighed supplied hydrogen peroxide charged to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2269,7 +2273,7 @@ Sulfuric acid enters this unit process as one separately recorded exchange. Reco
 - Amount rule: weighed supplied sulfuric acid charged to candelilla refinement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2284,7 +2288,7 @@ Activated bleaching clay enters this unit process as one separately recorded exc
 - Amount rule: weighed activated bleaching clay charged to the declared batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2299,7 +2303,7 @@ Process water enters this unit process as one separately recorded exchange. Keep
 - Amount rule: metered process water charged to bleaching or acid refinement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2314,7 +2318,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for agitation, pumping and filtration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2329,7 +2333,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to refinement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2344,7 +2348,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2359,7 +2363,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for refining heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2374,7 +2378,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Keep s
 - Amount rule: fuel issue or meter record for refining heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2389,7 +2393,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for refining heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2416,7 +2420,7 @@ Refined carnauba wax leaves this unit process as one separately recorded exchang
 - Amount rule: weighed refined wax released against the locked product specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2431,7 +2435,7 @@ Refined candelilla wax leaves this unit process as one separately recorded excha
 - Amount rule: weighed refined wax released against the locked product specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2446,7 +2450,7 @@ Refined rice bran wax leaves this unit process as one separately recorded exchan
 - Amount rule: weighed refined wax released against the locked product specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2463,7 +2467,7 @@ Spent activated bleaching clay leaves this unit process as one separately record
 - Amount rule: weighed spent activated bleaching clay sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2478,7 +2482,7 @@ Acidic vegetable-wax refining wastewater leaves this unit process as one separat
 - Amount rule: metered acidic wastewater sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2495,7 +2499,7 @@ Carbon dioxide, fossil, to air leaves this unit process as one separately record
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2510,7 +2514,7 @@ Nitrogen monoxide to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2525,7 +2529,7 @@ Nitrogen dioxide to air leaves this unit process as one separately recorded exch
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2540,7 +2544,7 @@ Sulfur dioxide to air leaves this unit process as one separately recorded exchan
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2555,7 +2559,7 @@ Particulate matter, PM2.5, to air leaves this unit process as one separately rec
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bleaching_acid_refinement`
@@ -2576,7 +2580,7 @@ Bulk carnauba wax enters this unit process as one separately recorded exchange. 
 - Amount rule: weighed bulk wax charged to the declared forming line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2591,7 +2595,7 @@ Bulk candelilla wax enters this unit process as one separately recorded exchange
 - Amount rule: weighed bulk wax charged to the declared forming line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2606,7 +2610,7 @@ Bulk rice bran wax enters this unit process as one separately recorded exchange.
 - Amount rule: weighed bulk wax charged to the declared forming line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2621,7 +2625,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for remelting, pumps, flaker or slab equipment and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2636,7 +2640,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to remelting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2651,7 +2655,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2666,7 +2670,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for remelting heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2681,7 +2685,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Keep s
 - Amount rule: fuel issue or meter record for remelting heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2696,7 +2700,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for remelting heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2711,7 +2715,7 @@ Cooling water enters this unit process as one separately recorded exchange. Keep
 - Amount rule: metered make-up cooling water assigned to wax forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2726,7 +2730,7 @@ Ammonia refrigerant R717 enters this unit process as one separately recorded exc
 - Amount rule: weighed refrigerant make-up assigned to the forming refrigeration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2741,7 +2745,7 @@ Carbon dioxide refrigerant R744 enters this unit process as one separately recor
 - Amount rule: weighed refrigerant make-up assigned to the forming refrigeration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2756,7 +2760,7 @@ Refrigerant R404A enters this unit process as one separately recorded exchange. 
 - Amount rule: weighed refrigerant make-up assigned to the forming refrigeration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2783,7 +2787,7 @@ Carnauba wax flakes leaves this unit process as one separately recorded exchange
 - Amount rule: weighed conforming formed wax transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2798,7 +2802,7 @@ Candelilla wax slabs leaves this unit process as one separately recorded exchang
 - Amount rule: weighed conforming formed wax transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2813,7 +2817,7 @@ Rice bran wax flakes leaves this unit process as one separately recorded exchang
 - Amount rule: weighed conforming formed wax transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2830,7 +2834,7 @@ Carnauba wax forming scrap leaves this unit process as one separately recorded e
 - Amount rule: weighed off-spec or trim wax sent to the documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2845,7 +2849,7 @@ Candelilla wax forming scrap leaves this unit process as one separately recorded
 - Amount rule: weighed off-spec or trim wax sent to the documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2860,7 +2864,7 @@ Rice bran wax forming scrap leaves this unit process as one separately recorded 
 - Amount rule: weighed off-spec or trim wax sent to the documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2875,7 +2879,7 @@ Wax-forming cooling-water blowdown leaves this unit process as one separately re
 - Amount rule: metered cooling-water blowdown sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_cooling`
@@ -2892,7 +2896,7 @@ Ammonia refrigerant R717 to air leaves this unit process as one separately recor
 - Amount rule: calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -2907,7 +2911,7 @@ Carbon dioxide refrigerant R744 to air leaves this unit process as one separatel
 - Amount rule: calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -2922,7 +2926,7 @@ Refrigerant R404A to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -2937,7 +2941,7 @@ Carbon dioxide, fossil, to air leaves this unit process as one separately record
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -2952,7 +2956,7 @@ Nitrogen monoxide to air leaves this unit process as one separately recorded exc
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -2967,7 +2971,7 @@ Nitrogen dioxide to air leaves this unit process as one separately recorded exch
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -2982,7 +2986,7 @@ Sulfur dioxide to air leaves this unit process as one separately recorded exchan
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -2997,7 +3001,7 @@ Particulate matter, PM2.5, to air leaves this unit process as one separately rec
 - Amount rule: calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_cooling`
@@ -3018,7 +3022,7 @@ Carnauba wax for packaging enters this unit process as one separately recorded e
 - Amount rule: weighed net wax transferred to the packaging lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3033,7 +3037,7 @@ Candelilla wax for packaging enters this unit process as one separately recorded
 - Amount rule: weighed net wax transferred to the packaging lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3048,7 +3052,7 @@ Rice bran wax for packaging enters this unit process as one separately recorded 
 - Amount rule: weighed net wax transferred to the packaging lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3063,7 +3067,7 @@ Kraft-paper sack enters this unit process as one separately recorded exchange. R
 - Amount rule: weighed Kraft-paper sack consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3078,7 +3082,7 @@ Low-density polyethylene liner enters this unit process as one separately record
 - Amount rule: weighed Low-density polyethylene liner consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3093,7 +3097,7 @@ High-density polyethylene pail enters this unit process as one separately record
 - Amount rule: weighed High-density polyethylene pail consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3108,7 +3112,7 @@ Corrugated fiberboard box enters this unit process as one separately recorded ex
 - Amount rule: weighed Corrugated fiberboard box consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3123,7 +3127,7 @@ Carbon-steel drum enters this unit process as one separately recorded exchange. 
 - Amount rule: weighed Carbon-steel drum consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3138,7 +3142,7 @@ Wooden pallet enters this unit process as one separately recorded exchange. Reco
 - Amount rule: weighed Wooden pallet consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3153,7 +3157,7 @@ Linear low-density polyethylene stretch film enters this unit process as one sep
 - Amount rule: weighed Linear low-density polyethylene stretch film consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3168,7 +3172,7 @@ Paper label enters this unit process as one separately recorded exchange. Record
 - Amount rule: weighed Paper label consumed for released lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3183,7 +3187,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for weighing, filling, sealing, labelling and pallet wrapping
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3198,7 +3202,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Record
 - Amount rule: fuel issue or meter record for diesel-powered packaging handling equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3213,7 +3217,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for LPG-powered packaging handling equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3235,12 +3239,14 @@ No elementary flow is prescribed for this direction.
 
 Vegetable waxes (other than triglycerides), whether or not refined or coloured leaves this unit process as one separately recorded exchange. This is the sole reference-product exchange; declare botanical source, route, refined state, colour state and physical form.
 
+Output measurement — calculated net conforming wax mass normalized to exactly 1 kg, excluding all packaging mass.
+
 - Selected flow: Vegetable waxes (other than triglycerides), whether or not refined or coloured `1933406f-ca56-4672-9678-ae3925128a03`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: calculated net conforming wax mass normalized to exactly 1 kg, excluding all packaging mass
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -3257,7 +3263,7 @@ Kraft-paper sack waste leaves this unit process as one separately recorded excha
 - Amount rule: weighed Kraft-paper sack waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3272,7 +3278,7 @@ Low-density polyethylene liner waste leaves this unit process as one separately 
 - Amount rule: weighed Low-density polyethylene liner waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3287,7 +3293,7 @@ High-density polyethylene pail waste leaves this unit process as one separately 
 - Amount rule: weighed High-density polyethylene pail waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3302,7 +3308,7 @@ Corrugated fiberboard box waste leaves this unit process as one separately recor
 - Amount rule: weighed Corrugated fiberboard box waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3317,7 +3323,7 @@ Carbon-steel drum waste leaves this unit process as one separately recorded exch
 - Amount rule: weighed Carbon-steel drum waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3332,7 +3338,7 @@ Wooden pallet waste leaves this unit process as one separately recorded exchange
 - Amount rule: weighed Wooden pallet waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3347,7 +3353,7 @@ Linear low-density polyethylene stretch-film waste leaves this unit process as o
 - Amount rule: weighed Linear low-density polyethylene stretch-film waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3362,7 +3368,7 @@ Paper label waste leaves this unit process as one separately recorded exchange. 
 - Amount rule: weighed Paper label waste from packaging operations sent to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3377,7 +3383,7 @@ Off-spec packaged vegetable wax leaves this unit process as one separately recor
 - Amount rule: weighed off-spec wax removed before reference-product release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -3402,7 +3408,7 @@ Cleaning water enters this unit process as one separately recorded exchange. Kee
 - Amount rule: metered water used for equipment and line cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3417,7 +3423,7 @@ Grid electricity enters this unit process as one separately recorded exchange. K
 - Amount rule: metered or allocated electricity for cleaning pumps and clean-in-place operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3432,7 +3438,7 @@ Purchased saturated steam enters this unit process as one separately recorded ex
 - Amount rule: metered purchased saturated steam delivered to cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3447,7 +3453,7 @@ Purchased hot water enters this unit process as one separately recorded exchange
 - Amount rule: metered thermal energy delivered as purchased hot water for cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3462,7 +3468,7 @@ Natural gas enters this unit process as one separately recorded exchange. Record
 - Amount rule: metered natural gas combusted for cleaning-water heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3477,7 +3483,7 @@ Diesel fuel enters this unit process as one separately recorded exchange. Keep s
 - Amount rule: fuel issue or meter record for cleaning-water heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3492,7 +3498,7 @@ Liquefied petroleum gas enters this unit process as one separately recorded exch
 - Amount rule: fuel issue or meter record for cleaning-water heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3507,7 +3513,7 @@ Sodium hydroxide enters this unit process as one separately recorded exchange. R
 - Amount rule: weighed supplied Sodium hydroxide used in cleaning or sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3522,7 +3528,7 @@ Nitric acid enters this unit process as one separately recorded exchange. Record
 - Amount rule: weighed supplied Nitric acid used in cleaning or sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3537,7 +3543,7 @@ Phosphoric acid enters this unit process as one separately recorded exchange. Re
 - Amount rule: weighed supplied Phosphoric acid used in cleaning or sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3552,7 +3558,7 @@ Peracetic acid enters this unit process as one separately recorded exchange. Rec
 - Amount rule: weighed supplied Peracetic acid used in cleaning or sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3567,7 +3573,7 @@ Sodium hypochlorite enters this unit process as one separately recorded exchange
 - Amount rule: weighed supplied Sodium hypochlorite used in cleaning or sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3598,7 +3604,7 @@ Sodium-hydroxide cleaning wastewater leaves this unit process as one separately 
 - Amount rule: metered Sodium-hydroxide cleaning wastewater sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3613,7 +3619,7 @@ Nitric-acid cleaning wastewater leaves this unit process as one separately recor
 - Amount rule: metered Nitric-acid cleaning wastewater sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3628,7 +3634,7 @@ Phosphoric-acid cleaning wastewater leaves this unit process as one separately r
 - Amount rule: metered Phosphoric-acid cleaning wastewater sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3643,7 +3649,7 @@ Peracetic-acid cleaning wastewater leaves this unit process as one separately re
 - Amount rule: metered Peracetic-acid cleaning wastewater sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3658,7 +3664,7 @@ Sodium-hypochlorite cleaning wastewater leaves this unit process as one separate
 - Amount rule: metered Sodium-hypochlorite cleaning wastewater sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3683,7 +3689,7 @@ Grid electricity enters this unit process as one separately recorded exchange. A
 - Amount rule: metered electricity used by on-site wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3698,7 +3704,7 @@ Ferric chloride enters this unit process as one separately recorded exchange. Re
 - Amount rule: weighed supplied Ferric chloride consumed by on-site wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3713,7 +3719,7 @@ Sodium hydroxide enters this unit process as one separately recorded exchange. R
 - Amount rule: weighed supplied Sodium hydroxide consumed by on-site wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3728,7 +3734,7 @@ Hydrochloric acid enters this unit process as one separately recorded exchange. 
 - Amount rule: weighed supplied Hydrochloric acid consumed by on-site wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3745,7 +3751,7 @@ Carnauba wax recovery wastewater enters this unit process as one separately reco
 - Amount rule: metered Carnauba wax recovery wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3760,7 +3766,7 @@ Sulfuric-acid candelilla extraction wastewater enters this unit process as one s
 - Amount rule: metered Sulfuric-acid candelilla extraction wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3775,7 +3781,7 @@ Rice-bran-wax recovery wastewater enters this unit process as one separately rec
 - Amount rule: metered Rice-bran-wax recovery wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3790,7 +3796,7 @@ Vegetable-wax clarification wastewater enters this unit process as one separatel
 - Amount rule: metered Vegetable-wax clarification wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3805,7 +3811,7 @@ Acidic vegetable-wax refining wastewater enters this unit process as one separat
 - Amount rule: metered Acidic vegetable-wax refining wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3820,7 +3826,7 @@ Wax-forming cooling-water blowdown enters this unit process as one separately re
 - Amount rule: metered Wax-forming cooling-water blowdown accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3835,7 +3841,7 @@ Sodium-hydroxide cleaning wastewater enters this unit process as one separately 
 - Amount rule: metered Sodium-hydroxide cleaning wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3850,7 +3856,7 @@ Nitric-acid cleaning wastewater enters this unit process as one separately recor
 - Amount rule: metered Nitric-acid cleaning wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3865,7 +3871,7 @@ Phosphoric-acid cleaning wastewater enters this unit process as one separately r
 - Amount rule: metered Phosphoric-acid cleaning wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3880,7 +3886,7 @@ Peracetic-acid cleaning wastewater enters this unit process as one separately re
 - Amount rule: metered Peracetic-acid cleaning wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3895,7 +3901,7 @@ Sodium-hypochlorite cleaning wastewater enters this unit process as one separate
 - Amount rule: metered Sodium-hypochlorite cleaning wastewater accepted by the on-site treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3922,7 +3928,7 @@ Treated vegetable-wax-facility wastewater leaves this unit process as one separa
 - Amount rule: metered treated effluent volume leaving on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3937,7 +3943,7 @@ Vegetable-wax wastewater-treatment sludge leaves this unit process as one separa
 - Amount rule: weighed dewatered sludge leaving treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3952,7 +3958,7 @@ Vegetable-wax wastewater-treatment screenings leaves this unit process as one se
 - Amount rule: weighed screenings leaving treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3969,7 +3975,7 @@ Chemical oxygen demand to water leaves this unit process as one separately recor
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3984,7 +3990,7 @@ Biochemical oxygen demand, five-day, to water leaves this unit process as one se
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3999,7 +4005,7 @@ Total suspended solids to water leaves this unit process as one separately recor
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4014,7 +4020,7 @@ Total nitrogen to water leaves this unit process as one separately recorded exch
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4029,7 +4035,7 @@ Total phosphorus to water leaves this unit process as one separately recorded ex
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4044,7 +4050,7 @@ Chloride to water leaves this unit process as one separately recorded exchange. 
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4059,7 +4065,7 @@ Total organic carbon to water leaves this unit process as one separately recorde
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4074,7 +4080,7 @@ Vegetable wax to water leaves this unit process as one separately recorded excha
 - Amount rule: calculated from matched effluent concentration and treated-water volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4089,7 +4095,7 @@ Methane to air leaves this unit process as one separately recorded exchange. Rec
 - Amount rule: calculated from site-specific biogas measurement or a documented treatment-specific calculation using collected wastewater data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4104,7 +4110,7 @@ Carbon dioxide, biogenic, to air leaves this unit process as one separately reco
 - Amount rule: calculated from site-specific biogas measurement or a documented treatment-specific calculation using collected wastewater data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared production batch and normalized to 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -4118,21 +4124,23 @@ Where one process yields two externally usable products, such as crude wax and d
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_material_receiving` | `source_material_receiving` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_carnauba_mechanical_recovery` | `carnauba_mechanical_recovery` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_candelilla_hot_water_extraction` | `candelilla_hot_water_extraction` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_rice_bran_wax_recovery` | `rice_bran_wax_recovery` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_carnauba_solvent_extraction` | `carnauba_solvent_extraction` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_melting_clarification_filtration` | `melting_clarification_filtration` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_bleaching_acid_refinement` | `bleaching_acid_refinement` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_forming_cooling` | `forming_cooling` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, kWh, MJ, m3 | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_packaging_release` | `packaging_release` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | kg, kWh, MJ, kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | m3, kWh, MJ, kg | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
-| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. | m3, kWh, kg | every batch or meter interval | representative reporting period | reporting site and named equipment | sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_source_material_receiving` | `source_material_receiving` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_carnauba_mechanical_recovery` | `carnauba_mechanical_recovery` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_candelilla_hot_water_extraction` | `candelilla_hot_water_extraction` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_rice_bran_wax_recovery` | `rice_bran_wax_recovery` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_carnauba_solvent_extraction` | `carnauba_solvent_extraction` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_melting_clarification_filtration` | `melting_clarification_filtration` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_bleaching_acid_refinement` | `bleaching_acid_refinement` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, m3, kWh, MJ | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_forming_cooling` | `forming_cooling` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, kWh, MJ, m3 | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_packaging_release` | `packaging_release` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | kg, kWh, MJ, kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | m3, kWh, MJ, kg | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
+| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | every atomic exchange in the process | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | Read calibrated meters, scales, batch sheets, purchase or service records and laboratory results; preserve one record per row_id. sum like-for-like row_id records, convert to the required unit, then normalize to net conforming reference mass; no cross-route averaging | m3, kWh, kg | every batch or meter interval | representative reporting period | reporting site and named equipment | per 1 kg reference flow | calibration, invoice, batch record, laboratory method, reconciliation and reviewer sign-off |
 
 ### Calculation Rules
 

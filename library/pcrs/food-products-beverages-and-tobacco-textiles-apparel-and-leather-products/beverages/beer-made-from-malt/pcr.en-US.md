@@ -33,11 +33,11 @@ Agricultural production, malting, ingredient and packaging manufacture, inbound 
 | How much | 0.1 m3 (1 hl) |
 | How well | Fit for sale; declared beer type, alcoholic strength by volume, and package or bulk-dispatch format |
 | How long or cycle | Declared minimum shelf life of at least one month; continuous 12-month production reporting period |
-| reference_flow_link | Beer `6da29594-9e39-48eb-82d1-c7a4484d3740` |
+| reference_flow_link | `beer_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 0.1 m3 |
+| Reference amount | 0.1 |
 | Reference product flow | Beer `6da29594-9e39-48eb-82d1-c7a4484d3740` |
 | Reference flow property | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` |
 | Reference unit group | Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Agricultural production, malting, ingredient and packaging manufacture, inbound 
 | Required qualifiers | beer type; alcoholic strength by volume; packaged or bulk format; package material and returnability; brewery site; reporting period; minimum shelf life |
 
 When constructing a foreground data package, all required qualifiers must be declared in metadata or equivalent product and process fields. The Tiangong Beer flow is active (`state_code=100`) and carries the exact CPC 24310 classification. For a downstream consumed-beer profile, use 0.102 m3 sold per 0.1 m3 consumed for the Beer PEFCR default 2% loss. Use 7% only when the product cannot preserve its properties for one month, or replace the default with representative evidence. Downstream scaling does not change the brewery-gate reference flow.
+
+Product and gate — Beer `6da29594-9e39-48eb-82d1-c7a4484d3740`
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ The principal fermentable materials cross the brewery boundary here; receipt, re
 - Amount rule: Record each ingredient on a consistent dry or as-received basis and reconcile purchases, stock, and recipe use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -124,7 +126,7 @@ Hops, pellets, or extracts cross into wort production; purchase and recipe recor
 - Amount rule: Record each hop product separately on its purchased basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -139,7 +141,7 @@ Water crosses into mashing, lautering, sparging, and boiling; process metering o
 - Amount rule: Measure process water and exclude cleaning water from this row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -163,7 +165,7 @@ Heat and electricity cross into milling, mashing, boiling, pumping, separation, 
 - Amount rule: Calculate from submetering or equipment load and operating time with documented factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -185,13 +187,15 @@ Heat and electricity cross into milling, mashing, boiling, pumping, separation, 
 
 Cooled hopped wort crosses to fermentation; transfer volume and density or extract records determine quantity.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Cooled hopped wort
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Record at the measurement temperature and reconcile evaporation, trub, and line losses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 0.1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wort_batch_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -200,13 +204,15 @@ Cooled hopped wort crosses to fermentation; transfer volume and density or extra
 
 Spent grain leaves wort separation for use or treatment; weights, moisture measurements, and dispatch records determine quantity.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Wet brewers' spent grain
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record wet mass, moisture, destination, and storage change.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 0.1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -229,12 +235,14 @@ Spent grain leaves wort separation for use or treatment; weights, moisture measu
 
 This intermediate crosses from wort production; matched batch-transfer records determine quantity.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Cooled hopped wort from `wort_production`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Equal the paired `cooled_wort` output after explicit transfer losses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: N-input (`n_input`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -249,7 +257,7 @@ Purchased or propagated yeast crosses into fermentation; propagation and dosing 
 - Amount rule: Record fresh mass and distinguish new, propagated, reused, and surplus yeast.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -264,7 +272,7 @@ Energy crosses into refrigeration, pumping, filtration, stabilization, and carbo
 - Amount rule: Calculate from submetering or equipment load, tank occupancy, and operating time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -286,13 +294,15 @@ Energy crosses into refrigeration, pumping, filtration, stabilization, and carbo
 
 Finished beer crosses to filling or bulk preparation; tank-transfer volume determines quantity after explicit filtration and transfer losses.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Finished beer before filling
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Record at the declared measurement temperature and reconcile tank and filtration losses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 0.1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -301,13 +311,15 @@ Finished beer crosses to filling or bulk preparation; tank-transfer volume deter
 
 Surplus yeast leaves fermentation for reuse, sale, or treatment; tank and dispatch records determine quantity.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Surplus yeast
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record wet mass, dry matter, internal reuse, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 0.1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -318,13 +330,15 @@ Surplus yeast leaves fermentation for reuse, sale, or treatment; tank and dispat
 
 Biogenic carbon dioxide crosses to air unless recovered; extract conversion and recovery records determine generated and emitted quantities.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Biogenic carbon dioxide to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Report generated, recovered, internally reused, sold, and vented quantities separately.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 0.1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -347,12 +361,14 @@ Biogenic carbon dioxide crosses to air unless recovered; extract conversion and 
 
 Finished beer crosses into filling from finishing; matched tank-transfer records determine quantity.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Finished beer from `fermentation_and_finishing`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Equal the paired `finished_beer_before_filling` output after explicit transfer losses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: N-input (`n_input`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -367,7 +383,7 @@ Bottles, cans, kegs, closures, labels, and other packaging cross into filling; b
 - Amount rule: Record each material and format, process losses, and reusable-container trip count separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -390,7 +406,7 @@ Utilities cross into filling, container washing, and packing; meters and operati
 - Amount rule: Record electricity, heat, water, chemicals, and refrigerants in native units; convert energy only for summation and record leakage separately.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -412,12 +428,14 @@ Utilities cross into filling, container washing, and packing; meters and operati
 
 The dispatch-ready product crosses the brewery gate as the quantitative reference output; conforming volume fixes its quantity.
 
+Output measurement — Fixed at 0.1 m3 of conforming finished beer at brewery gate.
+
 - Selected flow: Beer `6da29594-9e39-48eb-82d1-c7a4484d3740`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
-- Amount rule: Fixed at 0.1 m3 of conforming finished beer at brewery gate.
+- Amount rule: 0.1 m3
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 0.1 m3 finished beer at brewery gate
+- Normalization basis: per 0.1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -436,13 +454,15 @@ The dispatch-ready product crosses the brewery gate as the quantitative referenc
 
 Wastewater crosses from brewery operations to external treatment or discharge; effluent metering or water balance determines quantity.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Brewery wastewater before external treatment
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Reconcile intake, beer, evaporation, co-product moisture, recycling, and other losses; record treatment and pollutant loads separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 0.1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-fdm-bref-2019`; `eu-bat-fdm-2019`
@@ -460,13 +480,15 @@ Wastewater crosses from brewery operations to external treatment or discharge; e
 
 Packaging losses cross from filling to recovery or treatment; material reconciliation and waste records determine quantity.
 
+Source basis — per 0.1 m3 finished beer at brewery gate.
+
 - Selected flow: Packaging waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record by material and treatment route; reconcile purchases, stock, packed product, and waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 0.1 m3 finished beer at brewery gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 0.1 m3 reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `brewers-europe-beer-pefcr-2025`
@@ -494,12 +516,12 @@ Packaging losses cross from filling to recovery or treatment; material reconcili
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `wort_production` | brewing ingredients | purchase, recipe, and stock records | material; form; mass; moisture; batch; stock change | Reconcile purchases, transfers, recipe issues, and inventory | kg | per receipt and batch | continuous 12 months | brewery and product | annual net use divided by conforming output | invoices; recipe system; inventory reconciliation |
-| `cp_wort_batch_records` | `wort_production` | wort and residues | brew-house batch record | volume; temperature; extract; evaporation; residue; transfer loss | Capture mash, kettle, separation, cooling, and transfer records | m3; kg | per batch | continuous 12 months | brew house and product | sum conforming batches and normalize | calibrated instruments; batch reconciliation |
-| `cp_utility_meters` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | water and energy | meter and equipment record | meter value; fuel; steam; heat; runtime; factor; scope | Read calibrated meters or calculate from equipment load and logged runtime | native unit; MWh; m3 | daily to monthly | continuous 12 months | meter area and brewery | reconcile site total, subdivide, allocate, normalize | calibration; bills; meter map; calculation sheet |
-| `cp_fermentation_records` | `fermentation_and_finishing` | wort, yeast, beer, carbon dioxide | tank and laboratory record | volume; extract; temperature; yeast; transfer; loss; recovered CO2 | Reconcile tank receipts, fermentation conversion, transfers, recovery, and finished volume | m3; kg | per tank or batch | continuous 12 months | fermentation train and product | sum conforming production and normalize | tank log; laboratory result; recovery meter |
-| `cp_packaging_records` | `filling_and_packaging` | beer and packaging | filler, bill-of-material, and dispatch record | filled volume; rejects; material; package; trip count; loss | Reconcile filler counters, package issues, stock, rejects, and saleable output | m3; kg | per production run | continuous 12 months | line and product | sum conforming runs and normalize | line counter; material issue; dispatch reconciliation |
-| `cp_waste_coproduct_records` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | co-products and wastes | weighbridge, transfer, and treatment record | quantity; moisture; destination; treatment; stock change | Reconcile measured dispatch, storage change, sale, reuse, and treatment | kg; m3 | per movement and monthly | continuous 12 months | brewery | annual net output divided by conforming beer | tickets; contracts; stock survey; treatment record |
+| `cp_material_receipts` | `wort_production` | brewing ingredients | purchase, recipe, and stock records | material; form; mass; moisture; batch; stock change | Reconcile purchases, transfers, recipe issues, and inventory. annual net use divided by conforming output | kg | per receipt and batch | continuous 12 months | brewery and product | per 0.1 m3 reference flow | invoices; recipe system; inventory reconciliation |
+| `cp_wort_batch_records` | `wort_production` | wort and residues | brew-house batch record | volume; temperature; extract; evaporation; residue; transfer loss | Capture mash, kettle, separation, cooling, and transfer records. sum conforming batches and normalize | m3; kg | per batch | continuous 12 months | brew house and product | per 0.1 m3 reference flow | calibrated instruments; batch reconciliation |
+| `cp_utility_meters` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | water and energy | meter and equipment record | meter value; fuel; steam; heat; runtime; factor; scope | Read calibrated meters or calculate from equipment load and logged runtime. reconcile site total, subdivide, allocate, normalize | native unit; MWh; m3 | daily to monthly | continuous 12 months | meter area and brewery | per 0.1 m3 reference flow | calibration; bills; meter map; calculation sheet |
+| `cp_fermentation_records` | `fermentation_and_finishing` | wort, yeast, beer, carbon dioxide | tank and laboratory record | volume; extract; temperature; yeast; transfer; loss; recovered CO2 | Reconcile tank receipts, fermentation conversion, transfers, recovery, and finished volume. sum conforming production and normalize | m3; kg | per tank or batch | continuous 12 months | fermentation train and product | per 0.1 m3 reference flow | tank log; laboratory result; recovery meter |
+| `cp_packaging_records` | `filling_and_packaging` | beer and packaging | filler, bill-of-material, and dispatch record | filled volume; rejects; material; package; trip count; loss | Reconcile filler counters, package issues, stock, rejects, and saleable output. sum conforming runs and normalize | m3; kg | per production run | continuous 12 months | line and product | per 0.1 m3 reference flow | line counter; material issue; dispatch reconciliation |
+| `cp_waste_coproduct_records` | `wort_production`; `fermentation_and_finishing`; `filling_and_packaging` | co-products and wastes | weighbridge, transfer, and treatment record | quantity; moisture; destination; treatment; stock change | Reconcile measured dispatch, storage change, sale, reuse, and treatment. annual net output divided by conforming beer | kg; m3 | per movement and monthly | continuous 12 months | brewery | per 0.1 m3 reference flow | tickets; contracts; stock survey; treatment record |
 
 ### Calculation Rules
 
@@ -512,6 +534,7 @@ Packaging losses cross from filling to recovery or treatment; material reconcili
 | `calc_fermentation_co2` | Fermentation | Calculate generation from measured extract conversion or documented stoichiometry; report generated, recovered, reused, sold, and vented amounts distinctly | extract conversion; recovery and vent records | kg biogenic CO2/hl by route | `ec-jrc-fdm-bref-2019` |
 | `calc_reusable_packaging` | Reusable containers | Divide container manufacture by documented expected trips and include washing, rejection, and replacement; test uncertain trip counts | pool records; packaging and utility data | allocated packaging and washing per hl | `brewers-europe-beer-pefcr-2025` |
 | `calc_downstream_scaling` | Consumed-beer lifecycle profile | Use 0.102 m3 sold per 0.1 m3 consumed for default 2% loss; use 7% only under the shelf-life condition or replace with representative evidence | consumed amount; loss rate | sold amount for downstream model | `brewers-europe-beer-pefcr-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 0.1 / positive conforming final output in m3 for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 0.1 m3 reference flow |  |
 
 ### Data Quality Requirements
 

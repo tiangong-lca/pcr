@@ -41,7 +41,7 @@ The normal reporting boundary is cradle-to-factory-gate: upstream production of 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Linear acting (cylinders) hydraulic and pneumatic power engines and motors `aea61250-788d-4a2b-9c63-ff24b8113469` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Record formed major-part blanks entering on-site machining. Alloy, component mix
 - Amount rule: purchased and internally transferred blank mass consumed, net of documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -119,7 +119,7 @@ Record metered electricity for forming, machining, honing or burnishing, grindin
 - Amount rule: metered or defensibly allocated electricity consumed by in-scope component operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_utilities`
@@ -134,7 +134,7 @@ Record water supplied to wet machining or cleaning only when it crosses the site
 - Amount rule: measured fresh process-water input; exclude recirculated internal water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_utilities`
@@ -149,7 +149,7 @@ Record the formulated water-miscible machining-fluid concentrate or ready-to-use
 - Amount rule: purchased make-up fluid consumed, adjusted for opening and closing stock and off-site returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -164,7 +164,7 @@ Record sodium hydroxide only when the declared cleaning or surface-preparation r
 - Amount rule: neat-equivalent sodium hydroxide consumed, calculated from solution mass and verified concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_chemicals`
@@ -179,7 +179,7 @@ Record industrial oxygen only when high-velocity oxygen-fuel coating is performe
 - Amount rule: metered industrial oxygen supplied to in-scope HVOF coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_utilities`
@@ -198,7 +198,7 @@ Record accepted component mass leaving on-site component manufacture for assembl
 - Amount rule: measured accepted finished-part mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_outputs`
@@ -215,7 +215,7 @@ Record steel machining swarf leaving the process for recycling, recovery, or dis
 - Amount rule: measured wet or dry swarf mass, with moisture and adhering-fluid basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_outputs`
@@ -230,7 +230,7 @@ Record cleaning wastewater sent to on-site treatment, sewer, or off-site treatme
 - Amount rule: measured wastewater leaving cleaning operations; exclude internally recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_outputs`
@@ -251,7 +251,7 @@ Record the total mass of internally transferred and purchased finished cylinder 
 - Amount rule: measured finished-part mass entering assembly, reconciled to the make-or-buy split
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials`
@@ -266,7 +266,7 @@ Record finished rod, piston, wiper, and static seal elements supplied for assemb
 - Amount rule: measured seal-set mass installed plus production losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials`
@@ -281,7 +281,7 @@ Record only net fresh hydraulic-fluid make-up for hydraulic-cylinder testing; do
 - Amount rule: opening inventory plus purchases minus closing inventory, off-site returns, and recovered fluid, apportioned to accepted hydraulic cylinders
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted hydraulic cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_acceptance_testing`
@@ -296,7 +296,7 @@ Record compressed air delivered to the test bench for accepted and rejected pneu
 - Amount rule: metered test-air volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted pneumatic cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_testing`
@@ -311,7 +311,7 @@ Record metered electricity consumed by assembly tools, test benches, handling, a
 - Amount rule: metered or defensibly allocated electricity consumed by the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_utilities`
@@ -326,7 +326,7 @@ Record finished corrugated boxes supplied with the cylinder. Other actual packag
 - Amount rule: measured corrugated-box mass supplied with accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -340,12 +340,14 @@ Record finished corrugated boxes supplied with the cylinder. Other actual packag
 
 This row is the reference product output after acceptance or function testing and packaging.
 
+Output measurement — fixed reference output of 1 kg accepted packaged cylinder product.
+
 - Selected flow: Linear acting (cylinders) hydraulic and pneumatic power engines and motors `aea61250-788d-4a2b-9c63-ff24b8113469`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output of 1 kg accepted packaged cylinder product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg accepted packaged cylinder product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -361,18 +363,20 @@ This row is the reference product output after acceptance or function testing an
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_manufacture` | formed blanks and metalworking fluid | purchase, stock, and transfer records | item identity; supplier; alloy or formulation; opening stock; receipts; closing stock; returns; transferred mass | reconcile procurement and inventory records to production lots | kg | monthly with annual reconciliation | representative continuous 12-month period | all in-scope component operations | consumption = opening + receipts - closing - returns; normalize by accepted product mass | supplier specification, invoices, calibrated scales, stock reconciliation |
-| `cp_component_chemicals` | `component_manufacture` | cleaning and finishing chemicals | batch sheets and concentration records | solution mass or volume; density; active concentration; opening and closing stock; off-site returns | record each concrete chemical separately and calculate neat-equivalent mass | kg | per bath make-up with monthly aggregation | representative continuous 12-month period | every in-scope wet-treatment line | sum neat-equivalent consumption and normalize by accepted product mass | formulation certificate, concentration test, calibrated meter or scale |
-| `cp_component_utilities` | `component_manufacture` | electricity, process water, and industrial oxygen | meter and invoice records | meter id; opening and closing reading; reference conditions; shared-load driver; downtime | direct sub-metering preferred; documented machine-hour allocation permitted | MJ, kg, or m3 as applicable | per batch or monthly | representative continuous 12-month period | all in-scope component operations | subtract excluded loads, allocate shared loads by causal driver, normalize by accepted product mass | meter calibration, invoices, allocation worksheet |
-| `cp_component_outputs` | `component_manufacture` | finished parts, steel swarf, and cleaning wastewater | transfer, scale, and waste records | output mass; reject mass; swarf mass; contamination basis; wastewater mass; destination | weigh accepted parts and outgoing wastes; document wet or dry basis | kg | per batch with monthly reconciliation | representative continuous 12-month period | all in-scope component operations | aggregate accepted output and each waste separately; normalize by accepted cylinder mass | calibrated scales, transfer tickets, waste manifests, water balance |
-| `cp_assembly_materials` | `assembly_test_packaging` | finished parts and seal sets | bills of material, issue, and loss records | component identity; material; quantity; unit mass; issued mass; returned mass; scrap | reconcile lot-level bill of material to actual issue and loss records | kg | per product family and batch | representative continuous 12-month period | all assembly lines in scope | installed plus loss mass, excluding returned reusable stock, normalized by accepted product mass | controlled bill of material, supplier specifications, calibrated scales |
-| `cp_acceptance_testing` | `assembly_test_packaging` | hydraulic fluid and compressed air | test-bench logs and utility records | product route; accepted and rejected units; test procedure; fluid purchases and stock; recovered fluid; air meter readings; pressure; temperature | meter test air and reconcile hydraulic-fluid make-up to test batches | m3 | per test batch with monthly reconciliation | representative continuous 12-month period | all hydraulic and pneumatic test benches in scope | include accepted and rejected tests; allocate only by documented batch records; normalize to accepted route-specific product mass | controlled test procedure, meter calibration, stock reconciliation, acceptance records |
-| `cp_assembly_utilities` | `assembly_test_packaging` | electricity | meter and production records | meter id; readings; operating hours; accepted product mass; excluded loads | direct sub-metering preferred; documented equipment-hour allocation permitted | MJ | monthly | representative continuous 12-month period | assembly, testing, handling, and packaging equipment | subtract excluded loads and normalize by accepted product mass | meter calibration, invoice reconciliation, allocation worksheet |
-| `cp_packaging` | `assembly_test_packaging` | corrugated boxes | packaging issue and product dispatch records | packaging identity; unit mass; issued quantity; returns; accepted shipped mass | weigh representative packaging and reconcile issued quantity to dispatch | kg | per packaging specification with monthly aggregation | representative continuous 12-month period | all supplied factory-gate packaging | net supplied packaging mass normalized by accepted product mass | packaging specification, calibrated scale, issue and dispatch records |
+| `cp_component_materials` | `component_manufacture` | formed blanks and metalworking fluid | purchase, stock, and transfer records | item identity; supplier; alloy or formulation; opening stock; receipts; closing stock; returns; transferred mass | reconcile procurement and inventory records to production lots. consumption = opening + receipts - closing - returns; normalize by accepted product mass | kg | monthly with annual reconciliation | representative continuous 12-month period | all in-scope component operations | per 1 kg reference flow | supplier specification, invoices, calibrated scales, stock reconciliation |
+| `cp_component_chemicals` | `component_manufacture` | cleaning and finishing chemicals | batch sheets and concentration records | solution mass or volume; density; active concentration; opening and closing stock; off-site returns | record each concrete chemical separately and calculate neat-equivalent mass. sum neat-equivalent consumption and normalize by accepted product mass | kg | per bath make-up with monthly aggregation | representative continuous 12-month period | every in-scope wet-treatment line | per 1 kg reference flow | formulation certificate, concentration test, calibrated meter or scale |
+| `cp_component_utilities` | `component_manufacture` | electricity, process water, and industrial oxygen | meter and invoice records | meter id; opening and closing reading; reference conditions; shared-load driver; downtime | direct sub-metering preferred; documented machine-hour allocation permitted. subtract excluded loads, allocate shared loads by causal driver, normalize by accepted product mass | MJ, kg, or m3 as applicable | per batch or monthly | representative continuous 12-month period | all in-scope component operations | per 1 kg reference flow | meter calibration, invoices, allocation worksheet |
+| `cp_component_outputs` | `component_manufacture` | finished parts, steel swarf, and cleaning wastewater | transfer, scale, and waste records | output mass; reject mass; swarf mass; contamination basis; wastewater mass; destination | weigh accepted parts and outgoing wastes; document wet or dry basis. aggregate accepted output and each waste separately; normalize by accepted cylinder mass | kg | per batch with monthly reconciliation | representative continuous 12-month period | all in-scope component operations | per 1 kg reference flow | calibrated scales, transfer tickets, waste manifests, water balance |
+| `cp_assembly_materials` | `assembly_test_packaging` | finished parts and seal sets | bills of material, issue, and loss records | component identity; material; quantity; unit mass; issued mass; returned mass; scrap | reconcile lot-level bill of material to actual issue and loss records. installed plus loss mass, excluding returned reusable stock, normalized by accepted product mass | kg | per product family and batch | representative continuous 12-month period | all assembly lines in scope | per 1 kg reference flow | controlled bill of material, supplier specifications, calibrated scales |
+| `cp_acceptance_testing` | `assembly_test_packaging` | hydraulic fluid and compressed air | test-bench logs and utility records | product route; accepted and rejected units; test procedure; fluid purchases and stock; recovered fluid; air meter readings; pressure; temperature | meter test air and reconcile hydraulic-fluid make-up to test batches. include accepted and rejected tests; allocate only by documented batch records; normalize to accepted route-specific product mass | m3 | per test batch with monthly reconciliation | representative continuous 12-month period | all hydraulic and pneumatic test benches in scope | per 1 kg reference flow | controlled test procedure, meter calibration, stock reconciliation, acceptance records |
+| `cp_assembly_utilities` | `assembly_test_packaging` | electricity | meter and production records | meter id; readings; operating hours; accepted product mass; excluded loads | direct sub-metering preferred; documented equipment-hour allocation permitted. subtract excluded loads and normalize by accepted product mass | MJ | monthly | representative continuous 12-month period | assembly, testing, handling, and packaging equipment | per 1 kg reference flow | meter calibration, invoice reconciliation, allocation worksheet |
+| `cp_packaging` | `assembly_test_packaging` | corrugated boxes | packaging issue and product dispatch records | packaging identity; unit mass; issued quantity; returns; accepted shipped mass | weigh representative packaging and reconcile issued quantity to dispatch. net supplied packaging mass normalized by accepted product mass | kg | per packaging specification with monthly aggregation | representative continuous 12-month period | all supplied factory-gate packaging | per 1 kg reference flow | packaging specification, calibrated scale, issue and dispatch records |
 
 ### Calculation Rules
 

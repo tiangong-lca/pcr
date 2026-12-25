@@ -37,11 +37,11 @@ Because the official category combines dissimilar metals, routes and forms, the 
 | How much | 1 kg net saleable product |
 | How well | Meets the declared chemical composition, purity or grade, form, dimensions where applicable, and acceptance specification at the plant gate |
 | How long or cycle | One production lot or reporting-period production normalized to the reference mass; no use-duration function is credited |
-| reference_flow_link | The reference product is the net conforming output after internal returns, rejects and off-spec material have been removed from saleable output |
+| reference_flow_link | `output_bismuth_metal` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Bismuth metal, unwrought |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Because the official category combines dissimilar metals, routes and forms, the 
 | Required qualifiers | selected metal; product form; chemical composition; purity or grade; primary and secondary feed shares; production and refining route; geography; reporting period; plant-gate boundary; net mass basis; moisture or contamination basis for scrap; packaging inclusion |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent field. Missing qualifiers make the reference flow incomplete. The unresolved representative product UUID shall not be replaced by a mixed scrap, metal compound, ferroalloy or other proxy.
+
+Product and gate — The reference product is the net conforming output after internal returns, rejects and off-spec material have been removed from saleable output
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Record the weighed bismuth-rich crust or equivalent bismuth recovery intermediat
 - Amount rule: measured received mass allocated to the reporting-period bismuth production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -122,7 +124,7 @@ Record sulfuric acid only when it crosses the foreground boundary for a declared
 - Amount rule: measured delivered sulfuric acid solution consumed by the included process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -137,7 +139,7 @@ Record sodium hydroxide only when the declared route uses it for pH adjustment, 
 - Amount rule: measured delivered sodium hydroxide solution consumed by the included process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -152,7 +154,7 @@ Record supplied industrial oxygen only when it is metered into an included oxida
 - Amount rule: metered oxygen volume converted to the declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_volume_records`
@@ -167,7 +169,7 @@ Record electrical energy crossing the foreground boundary for preparation, recov
 - Amount rule: metered purchased plus qualifying on-site electrical energy consumed by the included process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -182,7 +184,7 @@ Record gaseous natural gas only when it is burned in an included furnace, holdin
 - Amount rule: metered natural-gas volume converted to the declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_volume_records`
@@ -197,7 +199,7 @@ Record process water crossing the foreground boundary for leaching, washing, coo
 - Amount rule: measured fresh process-water input net of internally recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_mass_records`
@@ -215,12 +217,14 @@ Record process water crossing the foreground boundary for leaching, washing, coo
 
 Record only saleable unwrought bismuth meeting the declared composition and grade. Internal returns, off-spec metal and co-produced metals are separate mass-balance outputs.
 
+Output measurement — measured net conforming bismuth mass dispatched or transferred as finished product.
+
 - Selected flow: Bismuth metal, unwrought
 - Flow property / unit: Mass / kg
-- Amount rule: measured net conforming bismuth mass dispatched or transferred as finished product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -237,7 +241,7 @@ Record the weighed slag leaving bismuth recovery or refining as one waste flow. 
 - Amount rule: measured slag mass leaving the foreground system for recovery, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_mass_records`
@@ -252,7 +256,7 @@ Record captured bismuth-bearing dust from handling, furnace, casting or gas-clea
 - Amount rule: measured captured dust mass leaving the foreground system for recovery, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_mass_records`
@@ -267,7 +271,7 @@ Record wastewater transferred across the foreground boundary after the last incl
 - Amount rule: measured wastewater mass leaving the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -284,7 +288,7 @@ Record direct fossil carbon dioxide released by included natural-gas combustion 
 - Amount rule: measured direct fossil carbon-dioxide release or a documented calculation from foreground fuel and carbon records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming unwrought bismuth metal at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -301,17 +305,19 @@ Record direct fossil carbon dioxide released by included natural-gas combustion 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `bismuth_recovery_refining` | Bismuth-bearing feed, process chemicals and net product | calibrated scales, tank receipts, stock records and laboratory certificates | opening stock; receipts; transfers; closing stock; solution concentration; moisture; bismuth content; net product mass; grade | reconcile transaction records and calibrated measurements to one production period | kg | each receipt or batch, aggregated monthly | full declared reporting period | all included process areas and storage | opening stock + receipts - closing stock - documented transfers, normalized by net conforming output | calibration certificates, invoices, stock reconciliation and laboratory certificates |
-| `cp_gas_volume_records` | `bismuth_recovery_refining` | Natural gas and industrial oxygen | custody-transfer or submeter records | meter start/end; temperature; absolute pressure; dry/wet basis; gas identity; allocation key | read meters and convert to declared reference conditions | m3 | continuous or each batch, aggregated monthly | full declared reporting period | all included furnaces, refining vessels and abatement units | sum corrected volume assigned to included operations, normalized by net conforming output | meter calibration, gas specification and reference-condition calculation |
-| `cp_electricity_records` | `bismuth_recovery_refining` | Electricity | revenue meter and process submeter records | meter start/end; voltage level; purchased supply; on-site generation; export; losses; allocation key | reconcile facility and process meters | MJ | continuous, aggregated monthly | full declared reporting period | all included preparation, recovery, refining, casting and control operations | purchased + included on-site generation - exports - excluded uses, normalized by net conforming output | meter calibration, utility invoices and reconciliation |
-| `cp_water_mass_records` | `bismuth_recovery_refining` | Fresh process-water input | water meter and tank records | meter start/end; source; density basis; recirculated water; discharge | meter fresh makeup separately from internal circulation and convert volume to mass using documented density | kg | continuous or daily, aggregated monthly | full declared reporting period | all included process and control operations | fresh input only, normalized by net conforming output | meter calibration, density record and water balance |
-| `cp_residue_mass_records` | `bismuth_recovery_refining` | Slag and captured dust | calibrated scale tickets and laboratory records | gross/tare mass; moisture; bismuth content; other metals; destination; internal return | weigh each shipment or batch and reconcile internal returns | kg | each batch or shipment | full declared reporting period | all included recovery, refining, casting and abatement operations | mass leaving the boundary only, normalized by net conforming output | scale calibration, waste manifests and analyses |
-| `cp_wastewater_records` | `bismuth_recovery_refining` | Bismuth-refining wastewater | discharge meter, tank and analytical records | volume or mass; density; treatment stage; suspended solids; dissolved metals; destination | meter the final boundary transfer and retain representative analyses | kg | continuous or each discharge, aggregated monthly | full declared reporting period | final included wastewater-treatment boundary | mass leaving the boundary, normalized by net conforming output | meter calibration, sampling plan, laboratory results and transfer records |
-| `cp_direct_emission_records` | `bismuth_recovery_refining` | Direct fossil carbon dioxide | stack measurement or foreground fuel-and-carbon records | measured CO2; fuel volume; fuel carbon content; oxidation basis; excluded upstream emissions | prefer direct measurement; otherwise calculate with a documented carbon balance and reconcile fuel use | kg | campaign or continuous measurement, aggregated to reporting period | representative operation over the declared reporting period | all included direct combustion and oxidation sources | sum direct fossil CO2 only, normalized by net conforming output | monitoring report, laboratory carbon analysis, calculation and uncertainty record |
+| `cp_material_mass_records` | `bismuth_recovery_refining` | Bismuth-bearing feed, process chemicals and net product | calibrated scales, tank receipts, stock records and laboratory certificates | opening stock; receipts; transfers; closing stock; solution concentration; moisture; bismuth content; net product mass; grade | reconcile transaction records and calibrated measurements to one production period. opening stock + receipts - closing stock - documented transfers, normalized by net conforming output | kg | each receipt or batch, aggregated monthly | full declared reporting period | all included process areas and storage | per 1 kg reference flow | calibration certificates, invoices, stock reconciliation and laboratory certificates |
+| `cp_gas_volume_records` | `bismuth_recovery_refining` | Natural gas and industrial oxygen | custody-transfer or submeter records | meter start/end; temperature; absolute pressure; dry/wet basis; gas identity; allocation key | read meters and convert to declared reference conditions. sum corrected volume assigned to included operations, normalized by net conforming output | m3 | continuous or each batch, aggregated monthly | full declared reporting period | all included furnaces, refining vessels and abatement units | per 1 kg reference flow | meter calibration, gas specification and reference-condition calculation |
+| `cp_electricity_records` | `bismuth_recovery_refining` | Electricity | revenue meter and process submeter records | meter start/end; voltage level; purchased supply; on-site generation; export; losses; allocation key | reconcile facility and process meters. purchased + included on-site generation - exports - excluded uses, normalized by net conforming output | MJ | continuous, aggregated monthly | full declared reporting period | all included preparation, recovery, refining, casting and control operations | per 1 kg reference flow | meter calibration, utility invoices and reconciliation |
+| `cp_water_mass_records` | `bismuth_recovery_refining` | Fresh process-water input | water meter and tank records | meter start/end; source; density basis; recirculated water; discharge | meter fresh makeup separately from internal circulation and convert volume to mass using documented density. fresh input only, normalized by net conforming output | kg | continuous or daily, aggregated monthly | full declared reporting period | all included process and control operations | per 1 kg reference flow | meter calibration, density record and water balance |
+| `cp_residue_mass_records` | `bismuth_recovery_refining` | Slag and captured dust | calibrated scale tickets and laboratory records | gross/tare mass; moisture; bismuth content; other metals; destination; internal return | weigh each shipment or batch and reconcile internal returns. mass leaving the boundary only, normalized by net conforming output | kg | each batch or shipment | full declared reporting period | all included recovery, refining, casting and abatement operations | per 1 kg reference flow | scale calibration, waste manifests and analyses |
+| `cp_wastewater_records` | `bismuth_recovery_refining` | Bismuth-refining wastewater | discharge meter, tank and analytical records | volume or mass; density; treatment stage; suspended solids; dissolved metals; destination | meter the final boundary transfer and retain representative analyses. mass leaving the boundary, normalized by net conforming output | kg | continuous or each discharge, aggregated monthly | full declared reporting period | final included wastewater-treatment boundary | per 1 kg reference flow | meter calibration, sampling plan, laboratory results and transfer records |
+| `cp_direct_emission_records` | `bismuth_recovery_refining` | Direct fossil carbon dioxide | stack measurement or foreground fuel-and-carbon records | measured CO2; fuel volume; fuel carbon content; oxidation basis; excluded upstream emissions | prefer direct measurement; otherwise calculate with a documented carbon balance and reconcile fuel use. sum direct fossil CO2 only, normalized by net conforming output | kg | campaign or continuous measurement, aggregated to reporting period | representative operation over the declared reporting period | all included direct combustion and oxidation sources | per 1 kg reference flow | monitoring report, laboratory carbon analysis, calculation and uncertainty record |
 
 ### Calculation Rules
 

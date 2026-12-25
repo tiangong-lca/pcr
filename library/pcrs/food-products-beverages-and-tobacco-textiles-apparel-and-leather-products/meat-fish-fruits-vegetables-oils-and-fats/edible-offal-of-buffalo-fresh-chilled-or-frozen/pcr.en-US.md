@@ -35,11 +35,11 @@ Buffalo skeletal meat, inedible organs, mixed-species offal, offal from non-buff
 | How much | 1 kg net qualified product, excluding packaging mass |
 | How well | The declared organ passes facility and applicable legal edibility requirements and retains one unambiguous fresh, chilled, or frozen state |
 | How long or cycle | One organ batch from accepted live buffalo through facility-gate release; state-conditioning and storage duration are declared |
-| reference_flow_link | ed9e2fcf-3bf3-4b09-a893-dc5250a65f5c |
+| reference_flow_link | `reference_edible_buffalo_offal` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net qualified edible buffalo offal, excluding packaging mass |
+| Reference amount | 1 |
 | Reference product flow | Edible offal of buffalo, fresh, chilled or frozen `ed9e2fcf-3bf3-4b09-a893-dc5250a65f5c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Buffalo skeletal meat, inedible organs, mixed-species offal, offal from non-buff
 | Required qualifiers | exact organ identity; buffalo species or declared taxon; human-consumption edibility status; exactly one market state; fresh handling time or chilled storage temperature or frozen storage temperature; trimming and cleaning specification; whole organ or declared cut form; packaging or bulk configuration; net product mass excluding packaging; facility; batch; reporting period; evidence excluding skeletal meat; evidence excluding non-edible offal; evidence excluding non-buffalo species |
 
 Every qualifier listed above must appear in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent package field. A data package with a missing organ identity or more than one market state is not conformant.
+
+Product and gate — ed9e2fcf-3bf3-4b09-a893-dc5250a65f5c
+
+Quantity basis — 1 kg net qualified edible buffalo offal, excluding packaging mass
 
 ## 4. Measurement and Unit Rules
 
@@ -119,7 +123,7 @@ Live buffalo enters the Buffalo receipt and holding boundary as the single live 
 - Amount rule: Measure net live mass with a calibrated livestock scale or weighbridge after subtracting documented vehicle or crate tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_live_mass`
@@ -134,7 +138,7 @@ Potable water enters the Buffalo receipt and holding boundary as the single hold
 - Amount rule: Read this water input from a dedicated calibrated meter or document a causal allocation from a reconciled shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
@@ -149,7 +153,7 @@ Electricity, medium voltage enters the Buffalo receipt and holding boundary as t
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
@@ -172,7 +176,7 @@ Accepted live buffalo leaves the Buffalo receipt and holding boundary as the sin
 - Amount rule: Measure net live mass with a calibrated livestock scale or weighbridge after subtracting documented vehicle or crate tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_live_mass`
@@ -189,7 +193,7 @@ Dead-on-arrival buffalo carcass leaves the Buffalo receipt and holding boundary 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_residues`
@@ -204,7 +208,7 @@ Buffalo manure leaves the Buffalo receipt and holding boundary as the single buf
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_residues`
@@ -219,7 +223,7 @@ Buffalo holding-area washwater leaves the Buffalo receipt and holding boundary a
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_residues`
@@ -242,7 +246,7 @@ Accepted live buffalo enters the Slaughter, bleeding, and organ recovery boundar
 - Amount rule: Measure net live mass with a calibrated livestock scale or weighbridge after subtracting documented vehicle or crate tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_live_mass`
@@ -257,7 +261,7 @@ Process water enters the Slaughter, bleeding, and organ recovery boundary as the
 - Amount rule: Read this water input from a dedicated calibrated meter or document a causal allocation from a reconciled shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -272,7 +276,7 @@ Electricity, medium voltage enters the Slaughter, bleeding, and organ recovery b
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -287,7 +291,7 @@ Steam, purchased enters the Slaughter, bleeding, and organ recovery boundary as 
 - Amount rule: Record purchased steam crossing the facility boundary from a heat meter or supplier record, excluding internally generated heat already represented by fuel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -302,7 +306,7 @@ Hot water, purchased enters the Slaughter, bleeding, and organ recovery boundary
 - Amount rule: Record purchased hot-water heat from measured flow and temperature or a supplier heat meter, excluding internally generated heat already represented by fuel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -317,7 +321,7 @@ Natural gas enters the Slaughter, bleeding, and organ recovery boundary as the s
 - Amount rule: Record natural gas consumed for this stage from a calibrated gas meter or a reconciled invoice allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -332,7 +336,7 @@ Diesel fuel enters the Slaughter, bleeding, and organ recovery boundary as the s
 - Amount rule: Reconcile diesel issued to this stage from tank, purchase, and closing-stock records, using a documented density conversion when needed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -347,7 +351,7 @@ Liquefied petroleum gas enters the Slaughter, bleeding, and organ recovery bound
 - Amount rule: Reconcile liquefied-petroleum-gas use from cylinder or tank issue, purchase, return, and stock records for this stage.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -370,7 +374,7 @@ Eviscerated buffalo carcass leaves the Slaughter, bleeding, and organ recovery b
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -385,7 +389,7 @@ Buffalo liver, raw leaves the Slaughter, bleeding, and organ recovery boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -400,7 +404,7 @@ Buffalo heart, raw leaves the Slaughter, bleeding, and organ recovery boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -415,7 +419,7 @@ Buffalo kidney, raw leaves the Slaughter, bleeding, and organ recovery boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -430,7 +434,7 @@ Buffalo tongue, raw leaves the Slaughter, bleeding, and organ recovery boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -445,7 +449,7 @@ Buffalo brain, raw leaves the Slaughter, bleeding, and organ recovery boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -460,7 +464,7 @@ Buffalo tripe, raw leaves the Slaughter, bleeding, and organ recovery boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -475,7 +479,7 @@ Buffalo small intestine, raw leaves the Slaughter, bleeding, and organ recovery 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -490,7 +494,7 @@ Buffalo large intestine, raw leaves the Slaughter, bleeding, and organ recovery 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -505,7 +509,7 @@ Buffalo lung, raw leaves the Slaughter, bleeding, and organ recovery boundary as
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -520,7 +524,7 @@ Buffalo spleen, raw leaves the Slaughter, bleeding, and organ recovery boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_products`
@@ -535,7 +539,7 @@ Recovered buffalo blood leaves the Slaughter, bleeding, and organ recovery bound
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproducts`
@@ -550,7 +554,7 @@ Raw buffalo hide leaves the Slaughter, bleeding, and organ recovery boundary as 
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproducts`
@@ -565,7 +569,7 @@ Buffalo head frame leaves the Slaughter, bleeding, and organ recovery boundary a
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproducts`
@@ -580,7 +584,7 @@ Buffalo horn leaves the Slaughter, bleeding, and organ recovery boundary as the 
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproducts`
@@ -595,7 +599,7 @@ Buffalo hoof leaves the Slaughter, bleeding, and organ recovery boundary as the 
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproducts`
@@ -610,7 +614,7 @@ Recovered buffalo fat leaves the Slaughter, bleeding, and organ recovery boundar
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproducts`
@@ -625,7 +629,7 @@ Buffalo tail leaves the Slaughter, bleeding, and organ recovery boundary as the 
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproducts`
@@ -642,7 +646,7 @@ Discarded buffalo blood leaves the Slaughter, bleeding, and organ recovery bound
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -657,7 +661,7 @@ Discarded raw buffalo hide leaves the Slaughter, bleeding, and organ recovery bo
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -672,7 +676,7 @@ Discarded buffalo head frame leaves the Slaughter, bleeding, and organ recovery 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -687,7 +691,7 @@ Discarded buffalo horn leaves the Slaughter, bleeding, and organ recovery bounda
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -702,7 +706,7 @@ Discarded buffalo hoof leaves the Slaughter, bleeding, and organ recovery bounda
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -717,7 +721,7 @@ Discarded buffalo fat leaves the Slaughter, bleeding, and organ recovery boundar
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -732,7 +736,7 @@ Discarded buffalo tail leaves the Slaughter, bleeding, and organ recovery bounda
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -747,7 +751,7 @@ Buffalo stomach contents leaves the Slaughter, bleeding, and organ recovery boun
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -762,7 +766,7 @@ Buffalo intestinal contents leaves the Slaughter, bleeding, and organ recovery b
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -777,7 +781,7 @@ Condemned buffalo carcass leaves the Slaughter, bleeding, and organ recovery bou
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_residues`
@@ -792,7 +796,7 @@ High-organic-load buffalo slaughter wastewater leaves the Slaughter, bleeding, a
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -809,7 +813,7 @@ Carbon dioxide, fossil, to air leaves the Slaughter, bleeding, and organ recover
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air_emissions`
@@ -824,7 +828,7 @@ Nitrogen oxides, to air leaves the Slaughter, bleeding, and organ recovery bound
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air_emissions`
@@ -839,7 +843,7 @@ Sulfur oxides, to air leaves the Slaughter, bleeding, and organ recovery boundar
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air_emissions`
@@ -854,7 +858,7 @@ Particulate matter, < 2.5 µm, to air leaves the Slaughter, bleeding, and organ 
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air_emissions`
@@ -869,7 +873,7 @@ Particulate matter, 2.5-10 µm, to air leaves the Slaughter, bleeding, and organ
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air_emissions`
@@ -890,7 +894,7 @@ Buffalo liver, raw enters the Offal separation, trimming, and washing boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -905,7 +909,7 @@ Buffalo heart, raw enters the Offal separation, trimming, and washing boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -920,7 +924,7 @@ Buffalo kidney, raw enters the Offal separation, trimming, and washing boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -935,7 +939,7 @@ Buffalo tongue, raw enters the Offal separation, trimming, and washing boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -950,7 +954,7 @@ Buffalo brain, raw enters the Offal separation, trimming, and washing boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -965,7 +969,7 @@ Buffalo tripe, raw enters the Offal separation, trimming, and washing boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -980,7 +984,7 @@ Buffalo small intestine, raw enters the Offal separation, trimming, and washing 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -995,7 +999,7 @@ Buffalo large intestine, raw enters the Offal separation, trimming, and washing 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1010,7 +1014,7 @@ Buffalo lung, raw enters the Offal separation, trimming, and washing boundary as
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1025,7 +1029,7 @@ Buffalo spleen, raw enters the Offal separation, trimming, and washing boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1040,7 +1044,7 @@ Process water enters the Offal separation, trimming, and washing boundary as the
 - Amount rule: Read this water input from a dedicated calibrated meter or document a causal allocation from a reconciled shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_utilities`
@@ -1055,7 +1059,7 @@ Electricity, medium voltage enters the Offal separation, trimming, and washing b
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_utilities`
@@ -1070,7 +1074,7 @@ Steam, purchased enters the Offal separation, trimming, and washing boundary as 
 - Amount rule: Record purchased steam crossing the facility boundary from a heat meter or supplier record, excluding internally generated heat already represented by fuel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_utilities`
@@ -1085,7 +1089,7 @@ Hot water, purchased enters the Offal separation, trimming, and washing boundary
 - Amount rule: Record purchased hot-water heat from measured flow and temperature or a supplier heat meter, excluding internally generated heat already represented by fuel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_utilities`
@@ -1100,7 +1104,7 @@ Natural gas enters the Offal separation, trimming, and washing boundary as the s
 - Amount rule: Record natural gas consumed for this stage from a calibrated gas meter or a reconciled invoice allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_utilities`
@@ -1115,7 +1119,7 @@ Diesel fuel enters the Offal separation, trimming, and washing boundary as the s
 - Amount rule: Reconcile diesel issued to this stage from tank, purchase, and closing-stock records, using a documented density conversion when needed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_utilities`
@@ -1130,7 +1134,7 @@ Liquefied petroleum gas enters the Offal separation, trimming, and washing bound
 - Amount rule: Reconcile liquefied-petroleum-gas use from cylinder or tank issue, purchase, return, and stock records for this stage.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_utilities`
@@ -1153,7 +1157,7 @@ Buffalo liver, cleaned leaves the Offal separation, trimming, and washing bounda
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1168,7 +1172,7 @@ Buffalo heart, cleaned leaves the Offal separation, trimming, and washing bounda
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1183,7 +1187,7 @@ Buffalo kidney, cleaned leaves the Offal separation, trimming, and washing bound
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1198,7 +1202,7 @@ Buffalo tongue, cleaned leaves the Offal separation, trimming, and washing bound
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1213,7 +1217,7 @@ Buffalo brain, cleaned leaves the Offal separation, trimming, and washing bounda
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1228,7 +1232,7 @@ Buffalo tripe, cleaned leaves the Offal separation, trimming, and washing bounda
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1243,7 +1247,7 @@ Buffalo small intestine, cleaned leaves the Offal separation, trimming, and wash
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1258,7 +1262,7 @@ Buffalo large intestine, cleaned leaves the Offal separation, trimming, and wash
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1273,7 +1277,7 @@ Buffalo lung, cleaned leaves the Offal separation, trimming, and washing boundar
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1288,7 +1292,7 @@ Buffalo spleen, cleaned leaves the Offal separation, trimming, and washing bound
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_organ_mass`
@@ -1305,7 +1309,7 @@ Buffalo liver trimming waste leaves the Offal separation, trimming, and washing 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1320,7 +1324,7 @@ Buffalo heart trimming waste leaves the Offal separation, trimming, and washing 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1335,7 +1339,7 @@ Buffalo kidney trimming waste leaves the Offal separation, trimming, and washing
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1350,7 +1354,7 @@ Buffalo tongue trimming waste leaves the Offal separation, trimming, and washing
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1365,7 +1369,7 @@ Buffalo brain trimming waste leaves the Offal separation, trimming, and washing 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1380,7 +1384,7 @@ Buffalo tripe trimming waste leaves the Offal separation, trimming, and washing 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1395,7 +1399,7 @@ Buffalo small-intestine trimming waste leaves the Offal separation, trimming, an
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1410,7 +1414,7 @@ Buffalo large-intestine trimming waste leaves the Offal separation, trimming, an
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1425,7 +1429,7 @@ Buffalo lung trimming waste leaves the Offal separation, trimming, and washing b
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1440,7 +1444,7 @@ Buffalo spleen trimming waste leaves the Offal separation, trimming, and washing
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_solid_residues`
@@ -1455,7 +1459,7 @@ Buffalo liver washwater leaves the Offal separation, trimming, and washing bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1470,7 +1474,7 @@ Buffalo heart washwater leaves the Offal separation, trimming, and washing bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1485,7 +1489,7 @@ Buffalo kidney washwater leaves the Offal separation, trimming, and washing boun
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1500,7 +1504,7 @@ Buffalo tongue washwater leaves the Offal separation, trimming, and washing boun
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1515,7 +1519,7 @@ Buffalo brain washwater leaves the Offal separation, trimming, and washing bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1530,7 +1534,7 @@ Buffalo tripe washwater leaves the Offal separation, trimming, and washing bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1545,7 +1549,7 @@ Buffalo small-intestine washwater leaves the Offal separation, trimming, and was
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1560,7 +1564,7 @@ Buffalo large-intestine washwater leaves the Offal separation, trimming, and was
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1575,7 +1579,7 @@ Buffalo lung washwater leaves the Offal separation, trimming, and washing bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1590,7 +1594,7 @@ Buffalo spleen washwater leaves the Offal separation, trimming, and washing boun
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prep_washwater`
@@ -1607,7 +1611,7 @@ Carbon dioxide, fossil, to air leaves the Offal separation, trimming, and washin
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prep_air_emissions`
@@ -1622,7 +1626,7 @@ Nitrogen oxides, to air leaves the Offal separation, trimming, and washing bound
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prep_air_emissions`
@@ -1637,7 +1641,7 @@ Sulfur oxides, to air leaves the Offal separation, trimming, and washing boundar
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prep_air_emissions`
@@ -1652,7 +1656,7 @@ Particulate matter, < 2.5 µm, to air leaves the Offal separation, trimming, and
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prep_air_emissions`
@@ -1667,7 +1671,7 @@ Particulate matter, 2.5-10 µm, to air leaves the Offal separation, trimming, an
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_prep_air_emissions`
@@ -1688,7 +1692,7 @@ Buffalo liver, cleaned enters the Fresh offal conditioning boundary as the singl
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1703,7 +1707,7 @@ Buffalo heart, cleaned enters the Fresh offal conditioning boundary as the singl
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1718,7 +1722,7 @@ Buffalo kidney, cleaned enters the Fresh offal conditioning boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1733,7 +1737,7 @@ Buffalo tongue, cleaned enters the Fresh offal conditioning boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1748,7 +1752,7 @@ Buffalo brain, cleaned enters the Fresh offal conditioning boundary as the singl
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1763,7 +1767,7 @@ Buffalo tripe, cleaned enters the Fresh offal conditioning boundary as the singl
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1778,7 +1782,7 @@ Buffalo small intestine, cleaned enters the Fresh offal conditioning boundary as
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1793,7 +1797,7 @@ Buffalo large intestine, cleaned enters the Fresh offal conditioning boundary as
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1808,7 +1812,7 @@ Buffalo lung, cleaned enters the Fresh offal conditioning boundary as the single
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1823,7 +1827,7 @@ Buffalo spleen, cleaned enters the Fresh offal conditioning boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1838,7 +1842,7 @@ Electricity, medium voltage enters the Fresh offal conditioning boundary as the 
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_utilities`
@@ -1861,7 +1865,7 @@ Fresh buffalo liver leaves the Fresh offal conditioning boundary as the single f
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1876,7 +1880,7 @@ Fresh buffalo heart leaves the Fresh offal conditioning boundary as the single f
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1891,7 +1895,7 @@ Fresh buffalo kidney leaves the Fresh offal conditioning boundary as the single 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1906,7 +1910,7 @@ Fresh buffalo tongue leaves the Fresh offal conditioning boundary as the single 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1921,7 +1925,7 @@ Fresh buffalo brain leaves the Fresh offal conditioning boundary as the single f
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1936,7 +1940,7 @@ Fresh buffalo tripe leaves the Fresh offal conditioning boundary as the single f
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1951,7 +1955,7 @@ Fresh buffalo small intestine leaves the Fresh offal conditioning boundary as th
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1966,7 +1970,7 @@ Fresh buffalo large intestine leaves the Fresh offal conditioning boundary as th
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1981,7 +1985,7 @@ Fresh buffalo lung leaves the Fresh offal conditioning boundary as the single fr
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -1996,7 +2000,7 @@ Fresh buffalo spleen leaves the Fresh offal conditioning boundary as the single 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_organ_mass`
@@ -2013,7 +2017,7 @@ Rejected fresh buffalo liver leaves the Fresh offal conditioning boundary as the
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2028,7 +2032,7 @@ Rejected fresh buffalo heart leaves the Fresh offal conditioning boundary as the
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2043,7 +2047,7 @@ Rejected fresh buffalo kidney leaves the Fresh offal conditioning boundary as th
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2058,7 +2062,7 @@ Rejected fresh buffalo tongue leaves the Fresh offal conditioning boundary as th
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2073,7 +2077,7 @@ Rejected fresh buffalo brain leaves the Fresh offal conditioning boundary as the
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2088,7 +2092,7 @@ Rejected fresh buffalo tripe leaves the Fresh offal conditioning boundary as the
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2103,7 +2107,7 @@ Rejected fresh buffalo small intestine leaves the Fresh offal conditioning bound
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2118,7 +2122,7 @@ Rejected fresh buffalo large intestine leaves the Fresh offal conditioning bound
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2133,7 +2137,7 @@ Rejected fresh buffalo lung leaves the Fresh offal conditioning boundary as the 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2148,7 +2152,7 @@ Rejected fresh buffalo spleen leaves the Fresh offal conditioning boundary as th
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_rejects`
@@ -2171,7 +2175,7 @@ Buffalo liver, cleaned enters the Chilling and chilled storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2186,7 +2190,7 @@ Buffalo heart, cleaned enters the Chilling and chilled storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2201,7 +2205,7 @@ Buffalo kidney, cleaned enters the Chilling and chilled storage boundary as the 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2216,7 +2220,7 @@ Buffalo tongue, cleaned enters the Chilling and chilled storage boundary as the 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2231,7 +2235,7 @@ Buffalo brain, cleaned enters the Chilling and chilled storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2246,7 +2250,7 @@ Buffalo tripe, cleaned enters the Chilling and chilled storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2261,7 +2265,7 @@ Buffalo small intestine, cleaned enters the Chilling and chilled storage boundar
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2276,7 +2280,7 @@ Buffalo large intestine, cleaned enters the Chilling and chilled storage boundar
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2291,7 +2295,7 @@ Buffalo lung, cleaned enters the Chilling and chilled storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2306,7 +2310,7 @@ Buffalo spleen, cleaned enters the Chilling and chilled storage boundary as the 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2321,7 +2325,7 @@ Process water enters the Chilling and chilled storage boundary as the single chi
 - Amount rule: Read this water input from a dedicated calibrated meter or document a causal allocation from a reconciled shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_utilities`
@@ -2336,7 +2340,7 @@ Ice enters the Chilling and chilled storage boundary as the single chilling ice.
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_utilities`
@@ -2351,7 +2355,7 @@ Electricity, medium voltage enters the Chilling and chilled storage boundary as 
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_utilities`
@@ -2366,7 +2370,7 @@ Ammonia refrigerant R-717 enters the Chilling and chilled storage boundary as th
 - Amount rule: Measure make-up for this refrigerant substance from cylinder weights and reconcile purchases, recovery, transfers, stock, and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_refrigerants`
@@ -2381,7 +2385,7 @@ Ammonia refrigerant R-717 enters the Chilling and chilled storage boundary as th
 - Amount rule: Measure make-up for this refrigerant substance from cylinder weights and reconcile purchases, recovery, transfers, stock, and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_refrigerants`
@@ -2396,7 +2400,7 @@ Carbon dioxide refrigerant R-744 enters the Chilling and chilled storage boundar
 - Amount rule: Measure make-up for this refrigerant substance from cylinder weights and reconcile purchases, recovery, transfers, stock, and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_refrigerants`
@@ -2419,7 +2423,7 @@ Chilled buffalo liver leaves the Chilling and chilled storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2434,7 +2438,7 @@ Chilled buffalo heart leaves the Chilling and chilled storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2449,7 +2453,7 @@ Chilled buffalo kidney leaves the Chilling and chilled storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2464,7 +2468,7 @@ Chilled buffalo tongue leaves the Chilling and chilled storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2479,7 +2483,7 @@ Chilled buffalo brain leaves the Chilling and chilled storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2494,7 +2498,7 @@ Chilled buffalo tripe leaves the Chilling and chilled storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2509,7 +2513,7 @@ Chilled buffalo small intestine leaves the Chilling and chilled storage boundary
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2524,7 +2528,7 @@ Chilled buffalo large intestine leaves the Chilling and chilled storage boundary
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2539,7 +2543,7 @@ Chilled buffalo lung leaves the Chilling and chilled storage boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2554,7 +2558,7 @@ Chilled buffalo spleen leaves the Chilling and chilled storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_organ_mass`
@@ -2571,7 +2575,7 @@ Rejected chilled buffalo liver leaves the Chilling and chilled storage boundary 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2586,7 +2590,7 @@ Rejected chilled buffalo heart leaves the Chilling and chilled storage boundary 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2601,7 +2605,7 @@ Rejected chilled buffalo kidney leaves the Chilling and chilled storage boundary
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2616,7 +2620,7 @@ Rejected chilled buffalo tongue leaves the Chilling and chilled storage boundary
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2631,7 +2635,7 @@ Rejected chilled buffalo brain leaves the Chilling and chilled storage boundary 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2646,7 +2650,7 @@ Rejected chilled buffalo tripe leaves the Chilling and chilled storage boundary 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2661,7 +2665,7 @@ Rejected chilled buffalo small intestine leaves the Chilling and chilled storage
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2676,7 +2680,7 @@ Rejected chilled buffalo large intestine leaves the Chilling and chilled storage
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2691,7 +2695,7 @@ Rejected chilled buffalo lung leaves the Chilling and chilled storage boundary a
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2706,7 +2710,7 @@ Rejected chilled buffalo spleen leaves the Chilling and chilled storage boundary
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2721,7 +2725,7 @@ Buffalo-offal chilling wastewater leaves the Chilling and chilled storage bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2736,7 +2740,7 @@ Chilled-storage defrost wastewater leaves the Chilling and chilled storage bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2751,7 +2755,7 @@ Waste refrigeration compressor oil leaves the Chilling and chilled storage bound
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chill_residues`
@@ -2768,7 +2772,7 @@ Ammonia, to air leaves the Chilling and chilled storage boundary as the single r
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chill_refrigerants`
@@ -2783,7 +2787,7 @@ Ammonia, to air leaves the Chilling and chilled storage boundary as the single r
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chill_refrigerants`
@@ -2798,7 +2802,7 @@ Carbon dioxide, fossil, to air leaves the Chilling and chilled storage boundary 
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chill_refrigerants`
@@ -2813,7 +2817,7 @@ Carbon dioxide, biogenic, to air leaves the Chilling and chilled storage boundar
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chill_refrigerants`
@@ -2834,7 +2838,7 @@ Buffalo liver, cleaned enters the Freezing and frozen storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2849,7 +2853,7 @@ Buffalo heart, cleaned enters the Freezing and frozen storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2864,7 +2868,7 @@ Buffalo kidney, cleaned enters the Freezing and frozen storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2879,7 +2883,7 @@ Buffalo tongue, cleaned enters the Freezing and frozen storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2894,7 +2898,7 @@ Buffalo brain, cleaned enters the Freezing and frozen storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2909,7 +2913,7 @@ Buffalo tripe, cleaned enters the Freezing and frozen storage boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2924,7 +2928,7 @@ Buffalo small intestine, cleaned enters the Freezing and frozen storage boundary
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2939,7 +2943,7 @@ Buffalo large intestine, cleaned enters the Freezing and frozen storage boundary
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2954,7 +2958,7 @@ Buffalo lung, cleaned enters the Freezing and frozen storage boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2969,7 +2973,7 @@ Buffalo spleen, cleaned enters the Freezing and frozen storage boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -2984,7 +2988,7 @@ Process water enters the Freezing and frozen storage boundary as the single free
 - Amount rule: Read this water input from a dedicated calibrated meter or document a causal allocation from a reconciled shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_utilities`
@@ -2999,7 +3003,7 @@ Electricity, medium voltage enters the Freezing and frozen storage boundary as t
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_utilities`
@@ -3014,7 +3018,7 @@ Ammonia refrigerant R-717 enters the Freezing and frozen storage boundary as the
 - Amount rule: Measure make-up for this refrigerant substance from cylinder weights and reconcile purchases, recovery, transfers, stock, and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_refrigerants`
@@ -3029,7 +3033,7 @@ Ammonia refrigerant R-717 enters the Freezing and frozen storage boundary as the
 - Amount rule: Measure make-up for this refrigerant substance from cylinder weights and reconcile purchases, recovery, transfers, stock, and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_refrigerants`
@@ -3044,7 +3048,7 @@ Carbon dioxide refrigerant R-744 enters the Freezing and frozen storage boundary
 - Amount rule: Measure make-up for this refrigerant substance from cylinder weights and reconcile purchases, recovery, transfers, stock, and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_refrigerants`
@@ -3067,7 +3071,7 @@ Frozen buffalo liver leaves the Freezing and frozen storage boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3082,7 +3086,7 @@ Frozen buffalo heart leaves the Freezing and frozen storage boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3097,7 +3101,7 @@ Frozen buffalo kidney leaves the Freezing and frozen storage boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3112,7 +3116,7 @@ Frozen buffalo tongue leaves the Freezing and frozen storage boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3127,7 +3131,7 @@ Frozen buffalo brain leaves the Freezing and frozen storage boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3142,7 +3146,7 @@ Frozen buffalo tripe leaves the Freezing and frozen storage boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3157,7 +3161,7 @@ Frozen buffalo small intestine leaves the Freezing and frozen storage boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3172,7 +3176,7 @@ Frozen buffalo large intestine leaves the Freezing and frozen storage boundary a
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3187,7 +3191,7 @@ Frozen buffalo lung leaves the Freezing and frozen storage boundary as the singl
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3202,7 +3206,7 @@ Frozen buffalo spleen leaves the Freezing and frozen storage boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_organ_mass`
@@ -3219,7 +3223,7 @@ Rejected frozen buffalo liver leaves the Freezing and frozen storage boundary as
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3234,7 +3238,7 @@ Rejected frozen buffalo heart leaves the Freezing and frozen storage boundary as
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3249,7 +3253,7 @@ Rejected frozen buffalo kidney leaves the Freezing and frozen storage boundary a
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3264,7 +3268,7 @@ Rejected frozen buffalo tongue leaves the Freezing and frozen storage boundary a
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3279,7 +3283,7 @@ Rejected frozen buffalo brain leaves the Freezing and frozen storage boundary as
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3294,7 +3298,7 @@ Rejected frozen buffalo tripe leaves the Freezing and frozen storage boundary as
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3309,7 +3313,7 @@ Rejected frozen buffalo small intestine leaves the Freezing and frozen storage b
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3324,7 +3328,7 @@ Rejected frozen buffalo large intestine leaves the Freezing and frozen storage b
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3339,7 +3343,7 @@ Rejected frozen buffalo lung leaves the Freezing and frozen storage boundary as 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3354,7 +3358,7 @@ Rejected frozen buffalo spleen leaves the Freezing and frozen storage boundary a
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3369,7 +3373,7 @@ Buffalo-offal glazing wastewater leaves the Freezing and frozen storage boundary
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3384,7 +3388,7 @@ Frozen-storage defrost wastewater leaves the Freezing and frozen storage boundar
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3399,7 +3403,7 @@ Waste refrigeration compressor oil leaves the Freezing and frozen storage bounda
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freeze_residues`
@@ -3416,7 +3420,7 @@ Ammonia, to air leaves the Freezing and frozen storage boundary as the single r-
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freeze_refrigerants`
@@ -3431,7 +3435,7 @@ Ammonia, to air leaves the Freezing and frozen storage boundary as the single r-
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freeze_refrigerants`
@@ -3446,7 +3450,7 @@ Carbon dioxide, fossil, to air leaves the Freezing and frozen storage boundary a
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freeze_refrigerants`
@@ -3461,7 +3465,7 @@ Carbon dioxide, biogenic, to air leaves the Freezing and frozen storage boundary
 - Amount rule: Calculate loss of this one refrigerant substance from a substance-specific stock balance reconciled to recovery and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freeze_refrigerants`
@@ -3482,7 +3486,7 @@ Fresh buffalo liver enters the Packaging and product release boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3497,7 +3501,7 @@ Fresh buffalo heart enters the Packaging and product release boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3512,7 +3516,7 @@ Fresh buffalo kidney enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3527,7 +3531,7 @@ Fresh buffalo tongue enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3542,7 +3546,7 @@ Fresh buffalo brain enters the Packaging and product release boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3557,7 +3561,7 @@ Fresh buffalo tripe enters the Packaging and product release boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3572,7 +3576,7 @@ Fresh buffalo small intestine enters the Packaging and product release boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3587,7 +3591,7 @@ Fresh buffalo large intestine enters the Packaging and product release boundary 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3602,7 +3606,7 @@ Fresh buffalo lung enters the Packaging and product release boundary as the sing
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3617,7 +3621,7 @@ Fresh buffalo spleen enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3632,7 +3636,7 @@ Chilled buffalo liver enters the Packaging and product release boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3647,7 +3651,7 @@ Chilled buffalo heart enters the Packaging and product release boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3662,7 +3666,7 @@ Chilled buffalo kidney enters the Packaging and product release boundary as the 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3677,7 +3681,7 @@ Chilled buffalo tongue enters the Packaging and product release boundary as the 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3692,7 +3696,7 @@ Chilled buffalo brain enters the Packaging and product release boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3707,7 +3711,7 @@ Chilled buffalo tripe enters the Packaging and product release boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3722,7 +3726,7 @@ Chilled buffalo small intestine enters the Packaging and product release boundar
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3737,7 +3741,7 @@ Chilled buffalo large intestine enters the Packaging and product release boundar
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3752,7 +3756,7 @@ Chilled buffalo lung enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3767,7 +3771,7 @@ Chilled buffalo spleen enters the Packaging and product release boundary as the 
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3782,7 +3786,7 @@ Frozen buffalo liver enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3797,7 +3801,7 @@ Frozen buffalo heart enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3812,7 +3816,7 @@ Frozen buffalo kidney enters the Packaging and product release boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3827,7 +3831,7 @@ Frozen buffalo tongue enters the Packaging and product release boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3842,7 +3846,7 @@ Frozen buffalo brain enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3857,7 +3861,7 @@ Frozen buffalo tripe enters the Packaging and product release boundary as the si
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3872,7 +3876,7 @@ Frozen buffalo small intestine enters the Packaging and product release boundary
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3887,7 +3891,7 @@ Frozen buffalo large intestine enters the Packaging and product release boundary
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3902,7 +3906,7 @@ Frozen buffalo lung enters the Packaging and product release boundary as the sin
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3917,7 +3921,7 @@ Frozen buffalo spleen enters the Packaging and product release boundary as the s
 - Amount rule: Measure the net transferred mass on a calibrated scale and link the result to the organ-specific batch record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_organ_mass`
@@ -3932,7 +3936,7 @@ Electricity, medium voltage enters the Packaging and product release boundary as
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_energy`
@@ -3947,7 +3951,7 @@ Linear low-density polyethylene film enters the Packaging and product release bo
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -3962,7 +3966,7 @@ High-density polyethylene liner enters the Packaging and product release boundar
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -3977,7 +3981,7 @@ Polyamide film enters the Packaging and product release boundary as the single p
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -3992,7 +3996,7 @@ Polypropylene tray enters the Packaging and product release boundary as the sing
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4007,7 +4011,7 @@ Expanded polystyrene tray enters the Packaging and product release boundary as t
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4022,7 +4026,7 @@ Cellulose absorbent pad enters the Packaging and product release boundary as the
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4037,7 +4041,7 @@ Paper label enters the Packaging and product release boundary as the single pape
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4052,7 +4056,7 @@ Corrugated fibreboard box enters the Packaging and product release boundary as t
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4067,7 +4071,7 @@ Polypropylene strap enters the Packaging and product release boundary as the sin
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4082,7 +4086,7 @@ High-density polyethylene reusable crate enters the Packaging and product releas
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4097,7 +4101,7 @@ Wooden pallet enters the Packaging and product release boundary as the single wo
 - Amount rule: Measure net consumption of this single packaging component from issue and stock records; for a reusable item use actual loss or replacement consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -4112,7 +4116,7 @@ Nitrogen gas enters the Packaging and product release boundary as the single nit
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_gases`
@@ -4127,7 +4131,7 @@ Carbon dioxide gas enters the Packaging and product release boundary as the sing
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_gases`
@@ -4142,7 +4146,7 @@ Carbon dioxide, solid enters the Packaging and product release boundary as the s
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_gases`
@@ -4160,12 +4164,14 @@ Carbon dioxide, solid enters the Packaging and product release boundary as the s
 
 Edible offal of buffalo, fresh, chilled or frozen is the sole reference flow. Exactly one organ identity and one market state are declared for its fixed 1 kg net output, with packaging mass excluded.
 
+Output measurement — Fix the reference output at exactly 1 kg net qualified edible buffalo offal in the declared fresh, chilled, or frozen state; exclude packaging mass.
+
 - Selected flow: Edible offal of buffalo, fresh, chilled or frozen `ed9e2fcf-3bf3-4b09-a893-dc5250a65f5c`
 - Flow property / unit: Mass / kg
-- Amount rule: Fix the reference output at exactly 1 kg net qualified edible buffalo offal in the declared fresh, chilled, or frozen state; exclude packaging mass.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-21152`; `eu-pef-2021-2279`
@@ -4181,7 +4187,7 @@ Waste linear low-density polyethylene film leaves the Packaging and product rele
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4196,7 +4202,7 @@ Waste high-density polyethylene liner leaves the Packaging and product release b
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4211,7 +4217,7 @@ Waste polyamide film leaves the Packaging and product release boundary as the si
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4226,7 +4232,7 @@ Waste polypropylene tray leaves the Packaging and product release boundary as th
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4241,7 +4247,7 @@ Waste expanded polystyrene tray leaves the Packaging and product release boundar
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4256,7 +4262,7 @@ Waste cellulose absorbent pad leaves the Packaging and product release boundary 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4271,7 +4277,7 @@ Waste paper label leaves the Packaging and product release boundary as the singl
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4286,7 +4292,7 @@ Waste corrugated fibreboard box leaves the Packaging and product release boundar
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4301,7 +4307,7 @@ Waste polypropylene strap leaves the Packaging and product release boundary as t
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4316,7 +4322,7 @@ Waste high-density polyethylene crate leaves the Packaging and product release b
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4331,7 +4337,7 @@ Waste wooden pallet leaves the Packaging and product release boundary as the sin
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4346,7 +4352,7 @@ Buffalo-offal packaging washwater leaves the Packaging and product release bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -4363,7 +4369,7 @@ Nitrogen, to air leaves the Packaging and product release boundary as the single
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_releases`
@@ -4378,7 +4384,7 @@ Carbon dioxide, fossil, to air leaves the Packaging and product release boundary
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_releases`
@@ -4393,7 +4399,7 @@ Carbon dioxide, biogenic, to air leaves the Packaging and product release bounda
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_releases`
@@ -4408,7 +4414,7 @@ Carbon dioxide, fossil, to air leaves the Packaging and product release boundary
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_releases`
@@ -4423,7 +4429,7 @@ Carbon dioxide, biogenic, to air leaves the Packaging and product release bounda
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_releases`
@@ -4444,7 +4450,7 @@ Process water enters the Cleaning and disinfection boundary as the single sanita
 - Amount rule: Read this water input from a dedicated calibrated meter or document a causal allocation from a reconciled shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -4459,7 +4465,7 @@ Electricity, medium voltage enters the Cleaning and disinfection boundary as the
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -4474,7 +4480,7 @@ Steam, purchased enters the Cleaning and disinfection boundary as the single pur
 - Amount rule: Record purchased steam crossing the facility boundary from a heat meter or supplier record, excluding internally generated heat already represented by fuel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -4489,7 +4495,7 @@ Hot water, purchased enters the Cleaning and disinfection boundary as the single
 - Amount rule: Record purchased hot-water heat from measured flow and temperature or a supplier heat meter, excluding internally generated heat already represented by fuel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -4504,7 +4510,7 @@ Natural gas enters the Cleaning and disinfection boundary as the single sanitati
 - Amount rule: Record natural gas consumed for this stage from a calibrated gas meter or a reconciled invoice allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -4519,7 +4525,7 @@ Diesel fuel enters the Cleaning and disinfection boundary as the single sanitati
 - Amount rule: Reconcile diesel issued to this stage from tank, purchase, and closing-stock records, using a documented density conversion when needed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -4534,7 +4540,7 @@ Liquefied petroleum gas enters the Cleaning and disinfection boundary as the sin
 - Amount rule: Reconcile liquefied-petroleum-gas use from cylinder or tank issue, purchase, return, and stock records for this stage.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -4549,7 +4555,7 @@ Sodium hydroxide enters the Cleaning and disinfection boundary as the single sod
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -4564,7 +4570,7 @@ Nitric acid enters the Cleaning and disinfection boundary as the single nitric-a
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -4579,7 +4585,7 @@ Phosphoric acid enters the Cleaning and disinfection boundary as the single phos
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -4594,7 +4600,7 @@ Peracetic acid enters the Cleaning and disinfection boundary as the single perac
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -4609,7 +4615,7 @@ Sodium hypochlorite enters the Cleaning and disinfection boundary as the single 
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -4624,7 +4630,7 @@ Benzalkonium chloride enters the Cleaning and disinfection boundary as the singl
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -4649,7 +4655,7 @@ Sodium-hydroxide sanitation wastewater leaves the Cleaning and disinfection boun
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4664,7 +4670,7 @@ Nitric-acid sanitation wastewater leaves the Cleaning and disinfection boundary 
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4679,7 +4685,7 @@ Phosphoric-acid sanitation wastewater leaves the Cleaning and disinfection bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4694,7 +4700,7 @@ Peracetic-acid sanitation wastewater leaves the Cleaning and disinfection bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4709,7 +4715,7 @@ Sodium-hypochlorite sanitation wastewater leaves the Cleaning and disinfection b
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4724,7 +4730,7 @@ Benzalkonium-chloride sanitation wastewater leaves the Cleaning and disinfection
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4739,7 +4745,7 @@ Final-rinse sanitation wastewater leaves the Cleaning and disinfection boundary 
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4754,7 +4760,7 @@ Buffalo-offal facility floor sweepings leaves the Cleaning and disinfection boun
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -4771,7 +4777,7 @@ Carbon dioxide, fossil, to air leaves the Cleaning and disinfection boundary as 
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_air_emissions`
@@ -4786,7 +4792,7 @@ Nitrogen oxides, to air leaves the Cleaning and disinfection boundary as the sin
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_air_emissions`
@@ -4801,7 +4807,7 @@ Sulfur oxides, to air leaves the Cleaning and disinfection boundary as the singl
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_air_emissions`
@@ -4816,7 +4822,7 @@ Particulate matter, < 2.5 µm, to air leaves the Cleaning and disinfection bound
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_air_emissions`
@@ -4831,7 +4837,7 @@ Particulate matter, 2.5-10 µm, to air leaves the Cleaning and disinfection boun
 - Amount rule: Calculate this one air pollutant from the matched stage fuel record and a documented facility factor or direct stack measurement; this PCR supplies no default factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_air_emissions`
@@ -4852,7 +4858,7 @@ Electricity, medium voltage enters the On-site wastewater treatment boundary as 
 - Amount rule: Read electricity for this named stage from a submeter or allocate a reconciled shared meter with a documented operating-time, load, or throughput driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumables`
@@ -4867,7 +4873,7 @@ Process water enters the On-site wastewater treatment boundary as the single tre
 - Amount rule: Read this water input from a dedicated calibrated meter or document a causal allocation from a reconciled shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumables`
@@ -4882,7 +4888,7 @@ Ferric chloride enters the On-site wastewater treatment boundary as the single f
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumables`
@@ -4897,7 +4903,7 @@ Anionic polyacrylamide enters the On-site wastewater treatment boundary as the s
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumables`
@@ -4912,7 +4918,7 @@ Sodium hydroxide enters the On-site wastewater treatment boundary as the single 
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumables`
@@ -4927,7 +4933,7 @@ Sulfuric acid enters the On-site wastewater treatment boundary as the single was
 - Amount rule: Reconcile net use of this chemical from concentration, dosing, purchase, return, opening-stock, and closing-stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumables`
@@ -4944,7 +4950,7 @@ Buffalo holding-area washwater enters the On-site wastewater treatment boundary 
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -4959,7 +4965,7 @@ High-organic-load buffalo slaughter wastewater enters the On-site wastewater tre
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -4974,7 +4980,7 @@ Buffalo liver washwater enters the On-site wastewater treatment boundary as the 
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -4989,7 +4995,7 @@ Buffalo heart washwater enters the On-site wastewater treatment boundary as the 
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5004,7 +5010,7 @@ Buffalo kidney washwater enters the On-site wastewater treatment boundary as the
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5019,7 +5025,7 @@ Buffalo tongue washwater enters the On-site wastewater treatment boundary as the
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5034,7 +5040,7 @@ Buffalo brain washwater enters the On-site wastewater treatment boundary as the 
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5049,7 +5055,7 @@ Buffalo tripe washwater enters the On-site wastewater treatment boundary as the 
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5064,7 +5070,7 @@ Buffalo small-intestine washwater enters the On-site wastewater treatment bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5079,7 +5085,7 @@ Buffalo large-intestine washwater enters the On-site wastewater treatment bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5094,7 +5100,7 @@ Buffalo lung washwater enters the On-site wastewater treatment boundary as the s
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5109,7 +5115,7 @@ Buffalo spleen washwater enters the On-site wastewater treatment boundary as the
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5124,7 +5130,7 @@ Buffalo-offal chilling wastewater enters the On-site wastewater treatment bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5139,7 +5145,7 @@ Chilled-storage defrost wastewater enters the On-site wastewater treatment bound
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5154,7 +5160,7 @@ Buffalo-offal glazing wastewater enters the On-site wastewater treatment boundar
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5169,7 +5175,7 @@ Frozen-storage defrost wastewater enters the On-site wastewater treatment bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5184,7 +5190,7 @@ Buffalo-offal packaging washwater enters the On-site wastewater treatment bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5199,7 +5205,7 @@ Sodium-hydroxide sanitation wastewater enters the On-site wastewater treatment b
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5214,7 +5220,7 @@ Nitric-acid sanitation wastewater enters the On-site wastewater treatment bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5229,7 +5235,7 @@ Phosphoric-acid sanitation wastewater enters the On-site wastewater treatment bo
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5244,7 +5250,7 @@ Peracetic-acid sanitation wastewater enters the On-site wastewater treatment bou
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5259,7 +5265,7 @@ Sodium-hypochlorite sanitation wastewater enters the On-site wastewater treatmen
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5274,7 +5280,7 @@ Benzalkonium-chloride sanitation wastewater enters the On-site wastewater treatm
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5289,7 +5295,7 @@ Final-rinse sanitation wastewater enters the On-site wastewater treatment bounda
 - Amount rule: Measure this named wastewater before mixing with a dedicated flow meter, tank record, or documented hydraulic allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent`
@@ -5310,7 +5316,7 @@ Recovered wastewater grease leaves the On-site wastewater treatment boundary as 
 - Amount rule: Measure the separately recovered mass and retain its declared beneficial destination; classify the same mass only once as product or waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_residues`
@@ -5327,7 +5333,7 @@ Wastewater screenings leaves the On-site wastewater treatment boundary as the si
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_residues`
@@ -5342,7 +5348,7 @@ Dissolved-air-flotation sludge leaves the On-site wastewater treatment boundary 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_residues`
@@ -5357,7 +5363,7 @@ Biological wastewater sludge leaves the On-site wastewater treatment boundary as
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_residues`
@@ -5372,7 +5378,7 @@ Discarded wastewater grease leaves the On-site wastewater treatment boundary as 
 - Amount rule: Measure this named waste separately by calibrated container weighing and destination records, preventing duplicate reporting as a recovered product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_residues`
@@ -5389,7 +5395,7 @@ Treated wastewater effluent, to surface water leaves the On-site wastewater trea
 - Amount rule: Record final treated-effluent volume for the same discharge point and period used by the pollutant measurements.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5404,7 +5410,7 @@ Biochemical oxygen demand, 5-day, to water leaves the On-site wastewater treatme
 - Amount rule: Calculate this one water pollutant from discharge volume and a representative concentration measured for the same point and period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5419,7 +5425,7 @@ Chemical oxygen demand, to water leaves the On-site wastewater treatment boundar
 - Amount rule: Calculate this one water pollutant from discharge volume and a representative concentration measured for the same point and period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5434,7 +5440,7 @@ Total suspended solids, to water leaves the On-site wastewater treatment boundar
 - Amount rule: Calculate this one water pollutant from discharge volume and a representative concentration measured for the same point and period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5449,7 +5455,7 @@ Nitrogen, total, to water leaves the On-site wastewater treatment boundary as th
 - Amount rule: Calculate this one water pollutant from discharge volume and a representative concentration measured for the same point and period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5464,7 +5470,7 @@ Phosphorus, total, to water leaves the On-site wastewater treatment boundary as 
 - Amount rule: Calculate this one water pollutant from discharge volume and a representative concentration measured for the same point and period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5479,7 +5485,7 @@ Chloride, to water leaves the On-site wastewater treatment boundary as the singl
 - Amount rule: Calculate this one water pollutant from discharge volume and a representative concentration measured for the same point and period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5494,7 +5500,7 @@ Ammonium, to water leaves the On-site wastewater treatment boundary as the singl
 - Amount rule: Calculate this one water pollutant from discharge volume and a representative concentration measured for the same point and period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge`
@@ -5509,7 +5515,7 @@ Methane, biogenic, to air leaves the On-site wastewater treatment boundary as th
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_releases`
@@ -5524,7 +5530,7 @@ Carbon dioxide, biogenic, to air leaves the On-site wastewater treatment boundar
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_releases`
@@ -5539,7 +5545,7 @@ Nitrous oxide, to air leaves the On-site wastewater treatment boundary as the si
 - Amount rule: Calculate this one gas release from a matched material balance or calibrated direct measurement while retaining origin and air compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified edible buffalo offal at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_releases`
@@ -5558,51 +5564,53 @@ Nitrous oxide, to air leaves the On-site wastewater treatment boundary as the si
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_live_mass` | `buffalo_receipt_and_holding` | Live-buffalo mass at the named boundary | Livestock scale or weighbridge record | row_id; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Measure gross and tare on calibrated equipment, calculate net live mass, and reconcile receipt with accepted, mortality, and slaughter records. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; weigh ticket; animal batch register; reconciliation |
-| `cp_receipt_utilities` | `buffalo_receipt_and_holding` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_receipt_residues` | `buffalo_receipt_and_holding` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
-| `cp_slaughter_live_mass` | `slaughter_bleeding_and_organ_recovery` | Live-buffalo mass at the named boundary | Livestock scale or weighbridge record | row_id; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Measure gross and tare on calibrated equipment, calculate net live mass, and reconcile receipt with accepted, mortality, and slaughter records. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; weigh ticket; animal batch register; reconciliation |
-| `cp_slaughter_utilities` | `slaughter_bleeding_and_organ_recovery` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_slaughter_products` | `slaughter_bleeding_and_organ_recovery` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; batch sheet; release or destination record; mass balance |
-| `cp_slaughter_coproducts` | `slaughter_bleeding_and_organ_recovery` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; batch sheet; release or destination record; mass balance |
-| `cp_slaughter_residues` | `slaughter_bleeding_and_organ_recovery` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
-| `cp_slaughter_wastewater` | `slaughter_bleeding_and_organ_recovery` | One named wastewater stream or one discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; volume; concentration; analyte; unit; method; detection_limit | Measure stream volume before mixing where feasible and pair representative concentration results with the same point and reporting period. | m3 or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; sampling plan; chain of custody; laboratory report; discharge log |
-| `cp_slaughter_air_emissions` | `slaughter_bleeding_and_organ_recovery` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Matched activity record; stack or service record; factor evidence; calculation review |
-| `cp_prep_organ_mass` | `offal_separation_trimming_and_washing` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; batch sheet; release or destination record; mass balance |
-| `cp_prep_utilities` | `offal_separation_trimming_and_washing` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_prep_solid_residues` | `offal_separation_trimming_and_washing` | One named solid waste, reject, or recovered residue | Container scale, waste log, manifest, and destination record | row_id; batch_id; material_identity; container_id; gross_mass; tare_mass; net_mass; destination; legal_status; timestamp | Measure the named material separately and record destination and legal status so one mass is not reported as both product and waste. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; waste log; manifest; destination receipt; mass balance |
-| `cp_prep_washwater` | `offal_separation_trimming_and_washing` | One atomic exchange linked to its row_id | Foreground operating record | row_id; batch_id; timestamp; quantity; unit; record_id; instrument_id | Capture the named exchange separately and preserve an auditable link to its original record. | Unit declared by the flow card | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Instrument status; source record; batch reconciliation; responsible-person approval |
-| `cp_prep_air_emissions` | `offal_separation_trimming_and_washing` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Matched activity record; stack or service record; factor evidence; calculation review |
-| `cp_fresh_organ_mass` | `fresh_offal_conditioning` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; batch sheet; release or destination record; mass balance |
-| `cp_fresh_utilities` | `fresh_offal_conditioning` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_fresh_rejects` | `fresh_offal_conditioning` | One named solid waste, reject, or recovered residue | Container scale, waste log, manifest, and destination record | row_id; batch_id; material_identity; container_id; gross_mass; tare_mass; net_mass; destination; legal_status; timestamp | Measure the named material separately and record destination and legal status so one mass is not reported as both product and waste. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; waste log; manifest; destination receipt; mass balance |
-| `cp_chill_organ_mass` | `chilling_and_chilled_storage` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; batch sheet; release or destination record; mass balance |
-| `cp_chill_utilities` | `chilling_and_chilled_storage` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_chill_refrigerants` | `chilling_and_chilled_storage` | One substance-specific refrigerant make-up or release | Cylinder weight, stock, recovery, transfer, and service record | row_id; substance; equipment_id; opening_stock; receipts; recovered_mass; transferred_mass; closing_stock; direct_loss; unit | Maintain an independent mass balance for this refrigerant substance and reconcile it to recovery and service events. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Cylinder-scale calibration; service log; invoice; recovery certificate; mass-balance review |
-| `cp_chill_residues` | `chilling_and_chilled_storage` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
-| `cp_freeze_organ_mass` | `freezing_and_frozen_storage` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; batch sheet; release or destination record; mass balance |
-| `cp_freeze_utilities` | `freezing_and_frozen_storage` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_freeze_refrigerants` | `freezing_and_frozen_storage` | One substance-specific refrigerant make-up or release | Cylinder weight, stock, recovery, transfer, and service record | row_id; substance; equipment_id; opening_stock; receipts; recovered_mass; transferred_mass; closing_stock; direct_loss; unit | Maintain an independent mass balance for this refrigerant substance and reconcile it to recovery and service events. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Cylinder-scale calibration; service log; invoice; recovery certificate; mass-balance review |
-| `cp_freeze_residues` | `freezing_and_frozen_storage` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
-| `cp_packaging_organ_mass` | `packaging_and_release` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale calibration; batch sheet; release or destination record; mass balance |
-| `cp_packaging_energy` | `packaging_and_release` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_packaging_components` | `packaging_and_release` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Invoice; specification; dosing or issue record; stock reconciliation |
-| `cp_packaging_gases` | `packaging_and_release` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Invoice; specification; dosing or issue record; stock reconciliation |
-| `cp_packaging_waste` | `packaging_and_release` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
-| `cp_packaging_gas_releases` | `packaging_and_release` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Matched activity record; stack or service record; factor evidence; calculation review |
-| `cp_sanitation_utilities` | `cleaning_and_disinfection` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; invoice; stock ledger; allocation worksheet |
-| `cp_sanitation_chemicals` | `cleaning_and_disinfection` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Invoice; specification; dosing or issue record; stock reconciliation |
-| `cp_sanitation_wastewater` | `cleaning_and_disinfection` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
-| `cp_sanitation_air_emissions` | `cleaning_and_disinfection` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Matched activity record; stack or service record; factor evidence; calculation review |
-| `cp_wwt_consumables` | `onsite_wastewater_treatment` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Invoice; specification; dosing or issue record; stock reconciliation |
-| `cp_wwt_influent` | `onsite_wastewater_treatment` | One named wastewater stream or one discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; volume; concentration; analyte; unit; method; detection_limit | Measure stream volume before mixing where feasible and pair representative concentration results with the same point and reporting period. | m3 or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; sampling plan; chain of custody; laboratory report; discharge log |
-| `cp_wwt_residues` | `onsite_wastewater_treatment` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
-| `cp_wwt_discharge` | `onsite_wastewater_treatment` | One named wastewater stream or one discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; volume; concentration; analyte; unit; method; detection_limit | Measure stream volume before mixing where feasible and pair representative concentration results with the same point and reporting period. | m3 or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Meter calibration; sampling plan; chain of custody; laboratory report; discharge log |
-| `cp_wwt_air_releases` | `onsite_wastewater_treatment` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Matched activity record; stack or service record; factor evidence; calculation review |
+| `cp_receipt_live_mass` | `buffalo_receipt_and_holding` | Live-buffalo mass at the named boundary | Livestock scale or weighbridge record | row_id; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Measure gross and tare on calibrated equipment, calculate net live mass, and reconcile receipt with accepted, mortality, and slaughter records. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; weigh ticket; animal batch register; reconciliation |
+| `cp_receipt_utilities` | `buffalo_receipt_and_holding` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_receipt_residues` | `buffalo_receipt_and_holding` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
+| `cp_slaughter_live_mass` | `slaughter_bleeding_and_organ_recovery` | Live-buffalo mass at the named boundary | Livestock scale or weighbridge record | row_id; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Measure gross and tare on calibrated equipment, calculate net live mass, and reconcile receipt with accepted, mortality, and slaughter records. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; weigh ticket; animal batch register; reconciliation |
+| `cp_slaughter_utilities` | `slaughter_bleeding_and_organ_recovery` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_slaughter_products` | `slaughter_bleeding_and_organ_recovery` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; batch sheet; release or destination record; mass balance |
+| `cp_slaughter_coproducts` | `slaughter_bleeding_and_organ_recovery` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; batch sheet; release or destination record; mass balance |
+| `cp_slaughter_residues` | `slaughter_bleeding_and_organ_recovery` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
+| `cp_slaughter_wastewater` | `slaughter_bleeding_and_organ_recovery` | One named wastewater stream or one discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; volume; concentration; analyte; unit; method; detection_limit | Measure stream volume before mixing where feasible and pair representative concentration results with the same point and reporting period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3 or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; sampling plan; chain of custody; laboratory report; discharge log |
+| `cp_slaughter_air_emissions` | `slaughter_bleeding_and_organ_recovery` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Matched activity record; stack or service record; factor evidence; calculation review |
+| `cp_prep_organ_mass` | `offal_separation_trimming_and_washing` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; batch sheet; release or destination record; mass balance |
+| `cp_prep_utilities` | `offal_separation_trimming_and_washing` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_prep_solid_residues` | `offal_separation_trimming_and_washing` | One named solid waste, reject, or recovered residue | Container scale, waste log, manifest, and destination record | row_id; batch_id; material_identity; container_id; gross_mass; tare_mass; net_mass; destination; legal_status; timestamp | Measure the named material separately and record destination and legal status so one mass is not reported as both product and waste. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; waste log; manifest; destination receipt; mass balance |
+| `cp_prep_washwater` | `offal_separation_trimming_and_washing` | One atomic exchange linked to its row_id | Foreground operating record | row_id; batch_id; timestamp; quantity; unit; record_id; instrument_id | Capture the named exchange separately and preserve an auditable link to its original record. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | Unit declared by the flow card | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Instrument status; source record; batch reconciliation; responsible-person approval |
+| `cp_prep_air_emissions` | `offal_separation_trimming_and_washing` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Matched activity record; stack or service record; factor evidence; calculation review |
+| `cp_fresh_organ_mass` | `fresh_offal_conditioning` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; batch sheet; release or destination record; mass balance |
+| `cp_fresh_utilities` | `fresh_offal_conditioning` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_fresh_rejects` | `fresh_offal_conditioning` | One named solid waste, reject, or recovered residue | Container scale, waste log, manifest, and destination record | row_id; batch_id; material_identity; container_id; gross_mass; tare_mass; net_mass; destination; legal_status; timestamp | Measure the named material separately and record destination and legal status so one mass is not reported as both product and waste. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; waste log; manifest; destination receipt; mass balance |
+| `cp_chill_organ_mass` | `chilling_and_chilled_storage` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; batch sheet; release or destination record; mass balance |
+| `cp_chill_utilities` | `chilling_and_chilled_storage` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_chill_refrigerants` | `chilling_and_chilled_storage` | One substance-specific refrigerant make-up or release | Cylinder weight, stock, recovery, transfer, and service record | row_id; substance; equipment_id; opening_stock; receipts; recovered_mass; transferred_mass; closing_stock; direct_loss; unit | Maintain an independent mass balance for this refrigerant substance and reconcile it to recovery and service events. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Cylinder-scale calibration; service log; invoice; recovery certificate; mass-balance review |
+| `cp_chill_residues` | `chilling_and_chilled_storage` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
+| `cp_freeze_organ_mass` | `freezing_and_frozen_storage` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; batch sheet; release or destination record; mass balance |
+| `cp_freeze_utilities` | `freezing_and_frozen_storage` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_freeze_refrigerants` | `freezing_and_frozen_storage` | One substance-specific refrigerant make-up or release | Cylinder weight, stock, recovery, transfer, and service record | row_id; substance; equipment_id; opening_stock; receipts; recovered_mass; transferred_mass; closing_stock; direct_loss; unit | Maintain an independent mass balance for this refrigerant substance and reconcile it to recovery and service events. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Cylinder-scale calibration; service log; invoice; recovery certificate; mass-balance review |
+| `cp_freeze_residues` | `freezing_and_frozen_storage` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
+| `cp_packaging_organ_mass` | `packaging_and_release` | One organ-specific or co-product mass | Calibrated scale and batch transfer record | row_id; organ_or_material; state; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id | Weigh each named organ or recovered output separately and link its identity, state, disposition, and batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale calibration; batch sheet; release or destination record; mass balance |
+| `cp_packaging_energy` | `packaging_and_release` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_packaging_components` | `packaging_and_release` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Invoice; specification; dosing or issue record; stock reconciliation |
+| `cp_packaging_gases` | `packaging_and_release` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Invoice; specification; dosing or issue record; stock reconciliation |
+| `cp_packaging_waste` | `packaging_and_release` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
+| `cp_packaging_gas_releases` | `packaging_and_release` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Matched activity record; stack or service record; factor evidence; calculation review |
+| `cp_sanitation_utilities` | `cleaning_and_disinfection` | One water, electricity, steam, hot-water, or fuel input | Meter, supplier, stock, tank, or cylinder record | row_id; meter_or_stock_id; opening_reading; closing_reading; receipt; return; unit; allocation_driver; batch_id | Collect each carrier independently, reconcile purchases and stock, and document any shared-meter allocation without combining carriers. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3, kWh, MJ, or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; invoice; stock ledger; allocation worksheet |
+| `cp_sanitation_chemicals` | `cleaning_and_disinfection` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Invoice; specification; dosing or issue record; stock reconciliation |
+| `cp_sanitation_wastewater` | `cleaning_and_disinfection` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
+| `cp_sanitation_air_emissions` | `cleaning_and_disinfection` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Matched activity record; stack or service record; factor evidence; calculation review |
+| `cp_wwt_consumables` | `onsite_wastewater_treatment` | One chemical, treatment consumable, packaging component, or packaging gas | Purchase, dosing, issue, return, and stock record | row_id; material_identity; grade_or_concentration; opening_stock; receipts; issued_quantity; returns; closing_stock; unit; batch_id | Reconcile the named material independently and link net consumption to the applicable organ batch. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg, m3, kWh, or MJ as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Invoice; specification; dosing or issue record; stock reconciliation |
+| `cp_wwt_influent` | `onsite_wastewater_treatment` | One named wastewater stream or one discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; volume; concentration; analyte; unit; method; detection_limit | Measure stream volume before mixing where feasible and pair representative concentration results with the same point and reporting period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3 or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; sampling plan; chain of custody; laboratory report; discharge log |
+| `cp_wwt_residues` | `onsite_wastewater_treatment` | One named waste, wastewater, reject, sludge, grease, or residue | Scale, flow-meter, container, manifest, and destination record | row_id; batch_id; material_identity; gross_quantity; tare_quantity; net_quantity; unit; destination; legal_status; timestamp | Measure the named stream independently, retain its destination and legal status, and reconcile it without duplicate product classification. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg or m3 as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Scale or meter calibration; waste record; manifest; destination receipt; balance reconciliation |
+| `cp_wwt_discharge` | `onsite_wastewater_treatment` | One named wastewater stream or one discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; volume; concentration; analyte; unit; method; detection_limit | Measure stream volume before mixing where feasible and pair representative concentration results with the same point and reporting period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | m3 or kg as declared | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Meter calibration; sampling plan; chain of custody; laboratory report; discharge log |
+| `cp_wwt_air_releases` | `onsite_wastewater_treatment` | One named emission to air | Fuel, material-balance, stack, direct-measurement, and calculation record | row_id; source_row_id; activity_quantity; activity_unit; factor_or_measurement; factor_unit; origin; calculated_mass; period | Calculate or measure each emitted substance separately and retain the matched activity, origin, compartment, factor provenance, and period. Sum only records assigned to this process and row_id, prevent duplicate assignment, then normalize by net qualified reference-product mass. | kg | Each batch with reporting-period reconciliation | Complete declared foreground reporting period | Foreground slaughterhouse or offal-processing facility | per 1 kg reference flow | Matched activity record; stack or service record; factor evidence; calculation review |
 
 ### Calculation Rules
 

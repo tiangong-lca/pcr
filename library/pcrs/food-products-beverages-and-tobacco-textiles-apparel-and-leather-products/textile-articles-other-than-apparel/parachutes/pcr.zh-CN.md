@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 不含包装净产品质量 |
 | How well | 已按声明的技术规范、检验计划、功能试验和适用认证或标准放行 |
 | How long or cycle | 一个已放行生产批次归一化到 1 kg；声明的使用寿命或退役限制属于元数据，不改变参考数量 |
-| reference_flow_link | `parachute_manufacturing` 中的 `reference_output` |
+| reference_flow_link | `reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 降落伞 `887e7332-42b2-496b-aea3-0e9308ff8f17` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 降落伞用途类别和类型；伞衣几何形状和标称尺寸；伞衣纤维、结构、涂层和整理；悬挂绳材料和类型；绳长调整或声明的绳系配置；织带材料；所含背带、容器、开伞装置和连接五金配置；适用时的最小和最大工作质量；适用时的最大开伞速度；适用认证或标准；放行检验和功能试验；使用寿命或退役限制；所含附件；包装纳入范围和皮重；制造场址；地理范围；生产期；分配基础 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`parachute_manufacturing` 中的 `reference_output`
 
 ## 4. 计量与单位规则
 
@@ -97,13 +99,15 @@ status: candidate
 
 当机织聚酰胺 6.6 降落伞伞衣织物发往声明产品的裁剪工序时，其跨越边界。数量为该生产批次实际领用质量减去受控退料。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Woven polyamide 6.6 parachute-canopy fabric
 - 流属性/单位：Mass / kg
 - 数量规则：记录合格生产批次的领用质量减去退回的未用织物。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -112,13 +116,15 @@ status: candidate
 
 当机织聚酯降落伞伞衣织物是声明的伞衣材料时，其跨越边界。应与聚酰胺织物分开记录，且仅用于适用配置。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Woven polyester parachute-canopy fabric
 - 流属性/单位：Mass / kg
 - 数量规则：记录合格生产批次的领用质量减去退回的未用织物。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -127,13 +133,15 @@ status: candidate
 
 聚酯缝纫线发往接缝、加强和连接操作时跨越边界。质量取自受控领退料记录或核验过的线轴称量记录。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：聚酯缝纫线
 - 流属性/单位：Mass / kg
 - 数量规则：记录合格生产批次的领用缝纫线质量减去未用退料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -142,13 +150,15 @@ status: candidate
 
 聚酰胺 6.6 降落伞织带在为所声明承载配置裁切和装配时跨越边界。使用实际领用与退料质量，不得使用通用背带估算。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Polyamide 6.6 parachute webbing
 - 流属性/单位：Mass / kg
 - 数量规则：记录合格生产批次的领用织带质量减去未用退料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -157,13 +167,15 @@ status: candidate
 
 编织聚酯降落伞悬挂绳为所声明绳系配置裁切、调整和连接时跨越边界。应与 UHMWPE 绳分开记录。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Braided polyester parachute suspension cord
 - 流属性/单位：Mass / kg
 - 数量规则：记录合格生产批次的领用绳质量减去未用退料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -172,13 +184,15 @@ status: candidate
 
 当编织超高分子量聚乙烯降落伞悬挂绳用于声明的绳系配置时，其跨越边界。由于材料身份不同，应与聚酯绳分开记录。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Braided ultra-high-molecular-weight polyethylene parachute suspension cord
 - 流属性/单位：Mass / kg
 - 数量规则：记录合格生产批次的领用绳质量减去未用退料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -187,13 +201,15 @@ status: candidate
 
 成品不锈钢降落伞连接五金安装到所声明配置时跨越边界。记录实际合格五金质量和零件身份。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Finished stainless-steel parachute connector hardware
 - 流属性/单位：Mass / kg
 - 数量规则：依据受控领料和检验记录，记录已安装质量以及单独记录的不合格件。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -202,13 +218,15 @@ status: candidate
 
 成品铝合金降落伞连接五金安装到所声明配置时跨越边界。应与不锈钢五金分开记录。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Finished aluminium-alloy parachute connector hardware
 - 流属性/单位：Mass / kg
 - 数量规则：依据受控领料和检验记录，记录已安装质量以及单独记录的不合格件。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
 - 来源：`faa-parachute-rigger-handbook-2015`
@@ -217,13 +235,15 @@ status: candidate
 
 低于 1 kV 的交流电通过场址电表跨越边界，用于裁剪、缝制、装配、检验和包装。数据包必须识别实际供电组合与地理范围。
 
+计算依据　记录纳入操作的计量电力，并按 `calc_shared_electricity` 分配共用电表。原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Alternating-current electricity, below 1 kV, site consumption mix
 - 流属性/单位：Energy / kWh
-- 数量规则：记录纳入操作的计量电力，并按 `calc_shared_electricity` 分配共用电表。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -231,13 +251,15 @@ status: candidate
 
 瓦楞纸箱作为所声明产品的销售包装被消耗时跨越边界。记录实际包装质量；除非所有权转移，否则排除可重复使用运输包装。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：瓦楞纸箱 `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass / kg
 - 数量规则：记录已放行生产批次消耗的纸箱质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 
@@ -245,13 +267,15 @@ status: candidate
 
 聚乙烯薄膜作为所声明产品的单项销售包装被消耗时跨越边界。薄膜应与瓦楞纸箱分开记录。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：聚乙烯薄膜 `e64eb06c-6dc9-45f1-b003-3dc6c44b27e2`
 - 流属性/单位：Mass / kg
 - 数量规则：记录已放行生产批次消耗的薄膜质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 
@@ -271,12 +295,14 @@ status: candidate
 
 合格成品降落伞是完成最终检验和功能放行后的定量参考输出。其固定数量是所有其他交换的归一化分母。
 
+产出计量　固定为 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：降落伞 `887e7332-42b2-496b-aea3-0e9308ff8f17`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定为 1 kg 不含包装的合格降落伞净输出。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -286,13 +312,15 @@ status: candidate
 
 当裁剪损耗未在同一生产期内部复用时，聚酰胺 6.6 机织伞衣织物边角料离开过程。记录其实测质量和实际去向。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Polyamide 6.6 woven parachute-fabric offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有文件记录的内部复用后，记录离开过程的分类边角料质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 
@@ -300,13 +328,15 @@ status: candidate
 
 当裁剪损耗未在同一生产期内部复用时，聚酯机织伞衣织物边角料离开过程。此废物应与聚酰胺边角料分开记录。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Polyester woven parachute-fabric offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有文件记录的内部复用后，记录离开过程的分类边角料质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 
@@ -314,13 +344,15 @@ status: candidate
 
 聚酯缝纫线头和不可用余料作为独立废物交换离开过程。质量由分类称量或有文件记录的领退料平衡确定。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Polyester sewing-thread offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有文件记录的内部复用后，记录离开过程的分类线废物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 
@@ -328,13 +360,15 @@ status: candidate
 
 聚酯悬挂绳切头和不合格修剪段作为材料特定废物交换离开过程。不得与织物或缝纫线废物合并。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Polyester suspension-cord offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有文件记录的内部复用后，记录离开过程的分类绳索废物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 
@@ -342,13 +376,15 @@ status: candidate
 
 检验不合格且不能退回库存或供应商时，不合格不锈钢降落伞连接五金离开过程。质量应与铝合金五金分开记录。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Rejected stainless-steel parachute connector hardware
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开过程的不合格五金称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 
@@ -356,13 +392,15 @@ status: candidate
 
 检验不合格且不能退回库存或供应商时，不合格铝合金降落伞连接五金离开过程。应将其记录为独立原子废物交换。
 
+原始记录基准　每 1 kg 不含包装的合格降落伞净输出。
+
 - 选定流：Rejected aluminium-alloy parachute connector hardware
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开过程的不合格五金称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 不含包装的合格降落伞净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 
@@ -386,10 +424,10 @@ status: candidate
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_output_release` | `parachute_manufacturing` | `reference_output` | 放行与称量记录 | product type; part number; lot; configuration; accepted units; net mass; packaging tare; operating limits; inspection status; functional-test status | 校准称量并关联受控放行记录 | kg | 每个已放行批次 | 与清单投入相同批次或所声明生产期 | 报告制造场址 | 仅汇总合格产品净质量 | 校准记录；放行证书；检验与试验记录 |
-| `cp_material_bom` | `parachute_manufacturing` | Material and component inputs | BOM、接收、领料、退料和检验记录 | row_id; material or component name; specification; supplier; part number; lot; issued quantity and mass; return quantity and mass; rejected quantity and mass | 核对受控 BOM、仓库领退料和校准质量记录 | kg | 每个生产批次 | 与输出相同批次或所声明生产期 | 报告制造场址 | 领用减未用退料，并保留材料特定行 | 批准 BOM；采购/接收记录；秤校准；批次追溯 |
-| `cp_energy_records` | `parachute_manufacturing` | `low_voltage_electricity_input` | 电表与运行记录 | meter id; opening and closing readings; interval; machine or area; machine time; allocation driver; supply mix; geography | 读取专用或共用电表并记录因果分配驱动因素 | kWh | 电表区间和每个报告期 | 覆盖同一声明生产期 | 报告制造场址 | 汇总纳入用电，扣除有记录的非生产负荷，再按 `calc_shared_electricity` 分配 | 电表校准或电费账单；运行日志；分配工作表 |
-| `cp_waste_records` | `parachute_manufacturing` | Waste outputs | 分类称量与去向记录 | row_id; material identity; container tare; gross and net mass; lot; internal reuse; return to supplier; destination | 称量每项材料特定废物流并核对内部复用或退回 | kg | 每次废物收集事件 | 与输出相同批次或所声明生产期 | 报告制造场址 | 按 row_id 汇总净质量；排除有记录的同周期内部复用 | 秤校准；废物日志；转移或退回记录 |
-| `cp_packaging_records` | `parachute_manufacturing` | Packaging inputs | 包装与材料领用记录 | row_id; packaging specification; quantity; unit mass; total mass; reusable status; ownership transfer; lot | 称量代表性包装部件并将消耗数量与已放行件数核对 | kg | 每个已放行批次 | 与输出相同批次或所声明生产期 | 报告制造场址 | 汇总随产品转移的包装质量；单独报告可重复使用运输物 | 包装规范；秤校准；包装记录 |
+| `cp_material_bom` | `parachute_manufacturing` | Material and component inputs | BOM、接收、领料、退料和检验记录 | row_id; material or component name; specification; supplier; part number; lot; issued quantity and mass; return quantity and mass; rejected quantity and mass | 核对受控 BOM、仓库领退料和校准质量记录。领用减未用退料，并保留材料特定行 | kg | 每个生产批次 | 与输出相同批次或所声明生产期 | 报告制造场址 | 每 1 kg 参考流 | 批准 BOM；采购/接收记录；秤校准；批次追溯 |
+| `cp_energy_records` | `parachute_manufacturing` | `low_voltage_electricity_input` | 电表与运行记录 | meter id; opening and closing readings; interval; machine or area; machine time; allocation driver; supply mix; geography | 读取专用或共用电表并记录因果分配驱动因素。汇总纳入用电，扣除有记录的非生产负荷，再按 `calc_shared_electricity` 分配 | kWh | 电表区间和每个报告期 | 覆盖同一声明生产期 | 报告制造场址 | 每 1 kg 参考流 | 电表校准或电费账单；运行日志；分配工作表 |
+| `cp_waste_records` | `parachute_manufacturing` | Waste outputs | 分类称量与去向记录 | row_id; material identity; container tare; gross and net mass; lot; internal reuse; return to supplier; destination | 称量每项材料特定废物流并核对内部复用或退回。按 row_id 汇总净质量；排除有记录的同周期内部复用 | kg | 每次废物收集事件 | 与输出相同批次或所声明生产期 | 报告制造场址 | 每 1 kg 参考流 | 秤校准；废物日志；转移或退回记录 |
+| `cp_packaging_records` | `parachute_manufacturing` | Packaging inputs | 包装与材料领用记录 | row_id; packaging specification; quantity; unit mass; total mass; reusable status; ownership transfer; lot | 称量代表性包装部件并将消耗数量与已放行件数核对。汇总随产品转移的包装质量；单独报告可重复使用运输物 | kg | 每个已放行批次 | 与输出相同批次或所声明生产期 | 报告制造场址 | 每 1 kg 参考流 | 包装规范；秤校准；包装记录 |
 
 ### 计算规则
 
@@ -399,6 +437,7 @@ status: candidate
 | `calc_shared_electricity` | `low_voltage_electricity_input` | 归属电量 = 纳入电表总用电量乘以所声明因果驱动份额；记录排除负荷和驱动因素分母 | 电表读数；运行日志；因果驱动总量 | 参考归一化前的归属 kWh | `iso-14044-2006` |
 | `calc_material_balance` | 材料和固体废物交换 | 对每个材料族核对领用质量、未用退料、合格产品纳入量、内部复用和外排废物；调查并披露残差 | `cp_material_bom`; `cp_output_release`; `cp_waste_records` | 材料族平衡与残差 | `eu-environmental-footprint-2021` |
 | `calc_packaging_normalization` | `corrugated_board_box_input`; `polyethylene_film_input` | 包装数量 = 随产品转移的包装质量除以合格的不含包装输出净质量 | `cp_packaging_records`; `cp_output_release` | 每 kg 参考输出的包装 kg 数 | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

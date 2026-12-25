@@ -35,11 +35,11 @@ The PCR excludes alloy-steel and stainless-steel wire rod, straight hot-rolled b
 | How much | 1 metric tonne (1,000 kg) of accepted wire rod. |
 | How well | Conforms to the declared grade or purchase specification, chemical composition, cross-section, dimensions and tolerances, mechanical or metallurgical condition, surface condition and coil acceptance criteria. |
 | How long or cycle | One production output at the steelworks gate; no use-stage service duration is represented. |
-| reference_flow_link | Output row `reference_product_wire_rod` of process `wire_rod_hot_rolling`. |
+| reference_flow_link | `reference_product_wire_rod` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Bars and rods, hot-rolled, in irregularly wound coils, of iron or non-alloy steel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The PCR excludes alloy-steel and stainless-steel wire rod, straight hot-rolled b
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
 The exact TianGong reference-product UUID remains unresolved. Do not substitute a flat-rolled coil, straight bar, alloy-steel rod, engineering-steel proxy or generic steel flow solely to populate the UUID field.
+
+Product and gate — Output row `reference_product_wire_rod` of process `wire_rod_hot_rolling`.
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +101,14 @@ The exact TianGong reference-product UUID remains unresolved. Do not substitute 
 
 The identified semi-finished steel feed crosses into the wire-rod mill boundary. Record received mass by grade and lot, net of returnable transport items, and link the supplier or captive upstream dataset.
 
+Calculation — Sum accepted billet or bloom mass charged to production and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Billet `7de70586-42d8-40bb-a687-e0e0c05722e4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Sum accepted billet or bloom mass charged to production and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_energy`
@@ -114,12 +118,14 @@ The identified semi-finished steel feed crosses into the wire-rod mill boundary.
 
 Meter gaseous natural gas supplied to the billet reheating furnace. The flow is applicable only where the declared furnace actually consumes natural gas; absence is demonstrated by fuel and furnace records.
 
+Calculation — Meter furnace natural-gas volume at declared reference conditions and normalize with `calc_normalize_one_tonne`; record zero only when another documented furnace energy source is used. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
-- Amount rule: Meter furnace natural-gas volume at declared reference conditions and normalize with `calc_normalize_one_tonne`; record zero only when another documented furnace energy source is used.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_energy`
@@ -129,12 +135,14 @@ Meter gaseous natural gas supplied to the billet reheating furnace. The flow is 
 
 Meter alternating-current electricity used by furnace auxiliaries, descaling pumps, rolling stands, cooling systems, coil handling, inspection and attributable treatment equipment. Allocate shared meters by documented submetering or a physical driver.
 
+Calculation — Sum metered electricity attributable to the production period, convert to MJ, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Sum metered electricity attributable to the production period, convert to MJ, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_energy`
@@ -144,12 +152,14 @@ Meter alternating-current electricity used by furnace auxiliaries, descaling pum
 
 Record fresh or externally supplied make-up water entering cooling, descaling and water-treatment loops. Do not report the gross recirculating loop flow as a boundary input.
 
+Calculation — Meter make-up water entering the declared mill water system, subtract documented water supplied to out-of-scope users, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Meter make-up water entering the declared mill water system, subtract documented water supplied to out-of-scope users, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_energy`
@@ -159,12 +169,14 @@ Record fresh or externally supplied make-up water entering cooling, descaling an
 
 Record the specific lubricant oil crossing the process boundary for rolling and mill equipment when it is consumed or lost. Recovered oil returned to the same system is not counted again as a new input.
 
+Calculation — Sum lubricant issued to the mill minus measured uncontaminated returns and inventory change, then normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Hot rolling oil `b6d54639-2da8-49b3-89d2-e14324bb14c8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Sum lubricant issued to the mill minus measured uncontaminated returns and inventory change, then normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_energy`
@@ -186,12 +198,14 @@ No elementary flow enters this foreground process. Water supplied as a technosph
 
 This is the quantitative-reference output after cooling, coil formation and acceptance inspection. The exact TianGong product-flow UUID remains unresolved and must not be replaced by a proxy.
 
+Output measurement — Fixed reference output of 1,000 kg accepted product; retain actual gross and accepted output masses for yield and allocation calculations. Source basis — 1,000 kg accepted wire rod at the factory gate.
+
 - Selected flow: Bars and rods, hot-rolled, in irregularly wound coils, of iron or non-alloy steel
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference output of 1,000 kg accepted product; retain actual gross and accepted output masses for yield and allocation calculations.
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg accepted wire rod at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `unsd-cpc-3-0-2025`, `worldsteel-wire-rod-2022`
@@ -202,12 +216,14 @@ This is the quantitative-reference output after cooling, coil formation and acce
 
 Record clean steel crop ends, cobbles and rejected steel leaving the foreground process for internal remelting, external recovery or disposal. Keep each destination quantity separate in the underlying records.
 
+Calculation — Weigh or reconcile generated scrap by destination and normalize with `calc_normalize_one_tonne`; subtract only material demonstrably returned within the same measured foreground system. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weigh or reconcile generated scrap by destination and normalize with `calc_normalize_one_tonne`; subtract only material demonstrably returned within the same measured foreground system.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_waste`
@@ -217,12 +233,14 @@ Record clean steel crop ends, cobbles and rejected steel leaving the foreground 
 
 Record mill scale separated during reheating, descaling, rolling and water treatment. Retain oil and moisture basis and the declared fate because clean recovered scale and oily scale are not interchangeable.
 
+Calculation — Sum weighed scale by oil-content class and destination, convert to the declared wet or dry basis, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Mill scale `763bdad1-b443-428a-89b6-371a6807fc6c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Sum weighed scale by oil-content class and destination, convert to the declared wet or dry basis, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_waste`
@@ -232,12 +250,14 @@ Record mill scale separated during reheating, descaling, rolling and water treat
 
 Record blowdown or wastewater leaving the declared mill water loop for on-site or external treatment. A closed loop with no discharge is recorded as zero with water-balance evidence.
 
+Calculation — Meter discharged wastewater volume at declared reference conditions, distinguish on-site from external treatment, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Wastewater `ba1c2ea5-0ea3-4981-a893-45a0650fea62`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
-- Amount rule: Meter discharged wastewater volume at declared reference conditions, distinguish on-site from external treatment, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_waste`
@@ -247,12 +267,14 @@ Record blowdown or wastewater leaving the declared mill water loop for on-site o
 
 Record oily sludge removed from the hot-rolling water-treatment system. Retain moisture, oil and iron-oxide content and the recovery or disposal destination.
 
+Calculation — Sum weighed wet sludge by destination, retain analysis and moisture basis, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Oily iron-bearing water-treatment sludge
 - Flow property / unit: Mass / kg
-- Amount rule: Sum weighed wet sludge by destination, retain analysis and moisture basis, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_waste`
@@ -264,12 +286,14 @@ Record oily sludge removed from the hot-rolling water-treatment system. Retain m
 
 Record direct fossil carbon dioxide from reheating-fuel combustion and other foreground fossil-carbon oxidation. Do not include upstream electricity or billet-production emissions in this row.
 
+Calculation — Use validated stack or mass-balance records attributable to the foreground mill and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Use validated stack or mass-balance records attributable to the foreground mill and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -279,12 +303,14 @@ Record direct fossil carbon dioxide from reheating-fuel combustion and other for
 
 Record the monitored nitrogen-oxides emission from reheating combustion using the facility's declared reporting basis expressed as nitrogen dioxide.
 
+Calculation — Multiply validated concentration by dry or wet stack-gas volume on the same oxygen and reference-condition basis, or use the validated annual mass report, then normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Nitrogen oxides to air, expressed as nitrogen dioxide
 - Flow property / unit: Mass / kg
-- Amount rule: Multiply validated concentration by dry or wet stack-gas volume on the same oxygen and reference-condition basis, or use the validated annual mass report, then normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -294,12 +320,14 @@ Record the monitored nitrogen-oxides emission from reheating combustion using th
 
 Record sulphur dioxide emitted by the declared reheating fuel. Where the fuel and verified monitoring demonstrate no reportable emission, retain the evidence for the zero value.
 
+Calculation — Use validated stack mass or a documented fuel-sulphur balance for the same production period and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Sulphur dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use validated stack mass or a documented fuel-sulphur balance for the same production period and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -309,12 +337,14 @@ Record sulphur dioxide emitted by the declared reheating fuel. Where the fuel an
 
 Record carbon monoxide from incomplete combustion in the reheating system on the facility's validated reporting basis.
 
+Calculation — Multiply validated concentration by stack-gas volume on consistent conditions, or use the validated annual mass report, then normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Multiply validated concentration by stack-gas volume on consistent conditions, or use the validated annual mass report, then normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -324,12 +354,14 @@ Record carbon monoxide from incomplete combustion in the reheating system on the
 
 Record total particulate matter emitted from the reheating furnace, descaling and rolling sources after declared controls. Keep source-level measurements so unlike sampling methods are not silently merged.
 
+Calculation — Sum validated source-specific particulate mass for the production period and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Sum validated source-specific particulate mass for the production period and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -339,12 +371,14 @@ Record total particulate matter emitted from the reheating furnace, descaling an
 
 Record iron in treated effluent discharged across the environment boundary. Subtract measured iron already present in intake water when required by the selected water-accounting method.
 
+Calculation — Multiply representative iron concentration by matched discharge volume, subtract documented intake load, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: iron `08a91e70-3ddc-11dd-9597-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Multiply representative iron concentration by matched discharge volume, subtract documented intake load, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
@@ -354,12 +388,14 @@ Record iron in treated effluent discharged across the environment boundary. Subt
 
 Record mineral oil in treated effluent discharged across the environment boundary using the declared analytical method.
 
+Calculation — Multiply representative mineral-oil concentration by matched discharge volume, subtract documented intake load where relevant, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Mineral oil to water
 - Flow property / unit: Mass / kg
-- Amount rule: Multiply representative mineral-oil concentration by matched discharge volume, subtract documented intake load where relevant, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
@@ -369,12 +405,14 @@ Record mineral oil in treated effluent discharged across the environment boundar
 
 Record suspended solids in treated effluent discharged across the environment boundary using the declared filtration and drying method.
 
+Calculation — Multiply representative suspended-solids concentration by matched discharge volume, subtract documented intake load, and normalize with `calc_normalize_one_tonne`. Source basis — per 1,000 kg accepted wire rod.
+
 - Selected flow: Suspended solids to water
 - Flow property / unit: Mass / kg
-- Amount rule: Multiply representative suspended-solids concentration by matched discharge volume, subtract documented intake load, and normalize with `calc_normalize_one_tonne`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted wire rod
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
@@ -392,14 +430,16 @@ Record suspended solids in treated effluent discharged across the environment bo
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_energy` | `wire_rod_hot_rolling` | billet, natural gas, electricity, process-water make-up and lubricant inputs | weighbridge, production ledger, invoice, tank or stock record and calibrated meter | timestamp; grade and lot; gross and net mass; meter start and end; unit; gas temperature and pressure basis; electricity kWh; water source; lubricant issue, return and stock change; product attribution | Reconcile records to production campaigns; use dedicated meters where available and a documented physical driver for shared services. | kg; m3; kWh; MJ | continuous or per batch with monthly reconciliation | Normally 12 consecutive months; a shorter period of at least 6 months requires justification and correction for predictable operating or seasonal variation. | All equipment and utilities attributable to the declared wire-rod mill at the site. | Sum boundary-crossing quantities for the period, resolve stock changes and returns, then normalize to accepted output. | Calibration certificates; meter hierarchy; invoices; weighbridge tickets; stock reconciliation; campaign log; allocation worksheet. |
-| `cp_outputs_waste` | `wire_rod_hot_rolling` | accepted product, steel scrap, mill scale, wastewater and oily sludge | product scale, waste scale, dispatch record, water meter and treatment record | output grade and mass; acceptance status; scrap mass and destination; scale wet or dry mass, oil and moisture; wastewater volume and destination; sludge wet mass and analysis | Reconcile accepted, downgraded, internally returned, externally recovered and disposed outputs to the same production period. | kg; m3 | per batch or shipment with monthly reconciliation | Same representative period as `cp_material_energy`. | Foreground mill and attributable on-site treatment. | Sum each physical output and destination separately; retain internal-loop records; normalize to accepted product. | Product certificates; calibrated scales; waste transfer notes; recovery receipts; water balance; sludge laboratory results. |
-| `cp_air_emissions` | `wire_rod_hot_rolling` | direct fossil carbon dioxide, nitrogen oxides, sulphur dioxide, carbon monoxide and total particulate matter | continuous emissions monitoring, periodic stack test, mass balance or regulated annual mass report | source id; operating hours; concentration; reference oxygen; wet or dry basis; temperature and pressure; gas volume; fuel carbon and sulphur where used; control status; uncertainty | Match concentration and gas-flow conditions; aggregate only attributable source masses; retain calculation and monitoring hierarchy. | kg; mg/Nm3; Nm3 | continuous where monitored, otherwise each valid test and annual reconciliation | Same representative period as production data; document test representativeness. | Reheating furnace and other declared mill air-emission points. | Calculate source mass for the production period, avoid double counting measured and calculated reports, and normalize to accepted product. | Monitoring certificates; laboratory reports; reference-condition calculations; fuel analysis; regulatory submissions; data-gap log. |
-| `cp_water_emissions` | `wire_rod_hot_rolling` | iron, mineral oil and suspended solids discharged to water | flow-proportional or representative sample paired with discharge meter | outfall; sample time; analytical method; concentration; discharge volume; intake concentration where applicable; treatment status; detection limit; uncertainty | Pair representative concentrations with matched discharge volumes; subtract documented intake load where the accounting method requires it. | kg; mg/L; m3 | per permit and process variability, with monthly and annual reconciliation | Same representative period as production and water-balance data. | Attributable final outfalls from the mill or shared treatment after allocation. | Calculate each pollutant mass separately, handle non-detects by the declared rule, and normalize to accepted product. | Accredited laboratory reports; chain of custody; meter calibration; permit reports; intake and outfall balance; allocation worksheet. |
+| `cp_material_energy` | `wire_rod_hot_rolling` | billet, natural gas, electricity, process-water make-up and lubricant inputs | weighbridge, production ledger, invoice, tank or stock record and calibrated meter | timestamp; grade and lot; gross and net mass; meter start and end; unit; gas temperature and pressure basis; electricity kWh; water source; lubricant issue, return and stock change; product attribution | Reconcile records to production campaigns; use dedicated meters where available and a documented physical driver for shared services. Sum boundary-crossing quantities for the period, resolve stock changes and returns, then normalize to accepted output. | kg; m3; kWh; MJ | continuous or per batch with monthly reconciliation | Normally 12 consecutive months; a shorter period of at least 6 months requires justification and correction for predictable operating or seasonal variation. | All equipment and utilities attributable to the declared wire-rod mill at the site. | per 1000 kg reference flow | Calibration certificates; meter hierarchy; invoices; weighbridge tickets; stock reconciliation; campaign log; allocation worksheet. |
+| `cp_outputs_waste` | `wire_rod_hot_rolling` | accepted product, steel scrap, mill scale, wastewater and oily sludge | product scale, waste scale, dispatch record, water meter and treatment record | output grade and mass; acceptance status; scrap mass and destination; scale wet or dry mass, oil and moisture; wastewater volume and destination; sludge wet mass and analysis | Reconcile accepted, downgraded, internally returned, externally recovered and disposed outputs to the same production period. Sum each physical output and destination separately; retain internal-loop records; normalize to accepted product. | kg; m3 | per batch or shipment with monthly reconciliation | Same representative period as `cp_material_energy`. | Foreground mill and attributable on-site treatment. | per 1000 kg reference flow | Product certificates; calibrated scales; waste transfer notes; recovery receipts; water balance; sludge laboratory results. |
+| `cp_air_emissions` | `wire_rod_hot_rolling` | direct fossil carbon dioxide, nitrogen oxides, sulphur dioxide, carbon monoxide and total particulate matter | continuous emissions monitoring, periodic stack test, mass balance or regulated annual mass report | source id; operating hours; concentration; reference oxygen; wet or dry basis; temperature and pressure; gas volume; fuel carbon and sulphur where used; control status; uncertainty | Match concentration and gas-flow conditions; aggregate only attributable source masses; retain calculation and monitoring hierarchy. Calculate source mass for the production period, avoid double counting measured and calculated reports, and normalize to accepted product. | kg; mg/Nm3; Nm3 | continuous where monitored, otherwise each valid test and annual reconciliation | Same representative period as production data; document test representativeness. | Reheating furnace and other declared mill air-emission points. | per 1000 kg reference flow | Monitoring certificates; laboratory reports; reference-condition calculations; fuel analysis; regulatory submissions; data-gap log. |
+| `cp_water_emissions` | `wire_rod_hot_rolling` | iron, mineral oil and suspended solids discharged to water | flow-proportional or representative sample paired with discharge meter | outfall; sample time; analytical method; concentration; discharge volume; intake concentration where applicable; treatment status; detection limit; uncertainty | Pair representative concentrations with matched discharge volumes; subtract documented intake load where the accounting method requires it. Calculate each pollutant mass separately, handle non-detects by the declared rule, and normalize to accepted product. | kg; mg/L; m3 | per permit and process variability, with monthly and annual reconciliation | Same representative period as production and water-balance data. | Attributable final outfalls from the mill or shared treatment after allocation. | per 1000 kg reference flow | Accredited laboratory reports; chain of custody; meter calibration; permit reports; intake and outfall balance; allocation worksheet. |
 
 ### Calculation Rules
 

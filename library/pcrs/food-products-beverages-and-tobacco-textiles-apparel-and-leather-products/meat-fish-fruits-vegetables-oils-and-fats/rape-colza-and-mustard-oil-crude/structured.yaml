@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "Product identity, seed species/type, low-erucic or canola claim when applicable, extraction route, crude-oil conditioning state, mass basis, and plant-gate state are declared; refined oil is excluded"
   how_long_or_cycle: "One production batch or a documented reporting-period production mix normalized to 1 kg of qualifying crude oil output"
-  reference_flow_link: "The functional unit is realized by the declared 1 kg reference product flow at the oil-mill or extraction-plant gate"
+  reference_flow_link: "reference_crude_oil_output"
 system_boundary:
   rules:
     - rule_id: boundary_crude_oil_gate
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use separate upstream datasets for seed cultivation and transport to the oil mill. Their geography, technology, temporal coverage, and mass basis must be compatible with the declared seed supply"
   disclosure: "Declare seed types and shares, extraction and solvent route, included preparation/clarification steps, allocation method, co-products, cut-offs, reporting period, site coverage, purchased intermediate crude oil, and departures from this boundary"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Rape, colza and mustard oil, crude"
     uuid: "092932e3-7b6d-430d-b6e5-722b8f4e1c6d"
@@ -123,14 +123,14 @@ process_inventory:
           flow_ref:
             uuid: "be87e81e-303f-4607-a1f5-0cb5ef2d8f74"
           property_unit: "Mass / kg"
-          description: "Record each rape/rapeseed, colza, or mustard seed stream that crosses the oil-mill boundary. Preserve species/type, supplier, origin, moisture, foreign matter, and mass basis rather than merging unlike seed streams before quality checks."
+          description: "Record each rape/rapeseed, colza, or mustard seed stream that crosses the oil-mill boundary. Preserve species/type, supplier, origin, moisture, foreign matter, and mass basis rather than merging unlike seed streams before quality checks. Source basis — Per kg prepared seed delivered to extraction and subsequently normalized to 1 kg reference crude oil."
           amount:
             expression: "Measured inbound accepted seed mass, adjusted only by documented weighbridge corrections and reported on the declared mass basis"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg prepared seed delivered to extraction and subsequently normalized to 1 kg reference crude oil"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_seed_receipts
@@ -143,14 +143,14 @@ process_inventory:
           name: "Site-specific purchased electricity and thermal-energy carrier matching invoices and meters"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record metered or allocated electricity and each thermal-energy carrier used for conveying, cleaning, drying, cracking, conditioning, dehulling, flaking, or pressing preparation."
+          description: "Record metered or allocated electricity and each thermal-energy carrier used for conveying, cleaning, drying, cracking, conditioning, dehulling, flaking, or pressing preparation. Source basis — Per kg prepared seed delivered to extraction."
           amount:
             expression: "Metered use, or an explicitly documented allocation from a shared meter to this process"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg prepared seed delivered to extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_utilities
@@ -168,14 +168,14 @@ process_inventory:
           name: "Internal prepared rape/colza/mustard seed intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the prepared seed mass after removal of foreign matter and route-specific hull fractions. This is an internal foreground transfer and must reconcile with seed input, removed material, moisture change, and recorded losses."
+          description: "Record the prepared seed mass after removal of foreign matter and route-specific hull fractions. This is an internal foreground transfer and must reconcile with seed input, removed material, moisture change, and recorded losses. Source basis — Per kg prepared seed delivered to extraction."
           amount:
             expression: "Measured transfer mass or calculated mass balance from accepted seed, removed material, and measured moisture change"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per kg prepared seed delivered to extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_seed_receipts
@@ -188,14 +188,14 @@ process_inventory:
           name: "Site-specific seed-cleaning residue or rejected-seed waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record foreign material, rejected seed, and route-specific separated material according to its actual destination. A material sold or used as a co-product must be a product flow rather than waste."
+          description: "Record foreign material, rejected seed, and route-specific separated material according to its actual destination. A material sold or used as a co-product must be a product flow rather than waste. Source basis — Per kg prepared seed delivered to extraction."
           amount:
             expression: "Weighed or otherwise measured outbound quantity by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg prepared seed delivered to extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_outputs
@@ -208,14 +208,14 @@ process_inventory:
           name: "Site-specific particulate matter emission flow with compartment declared"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or permitted particulate emissions from receiving, conveying, cleaning, drying, cracking, dehulling, and flaking when these emissions cross the environment boundary. Do not use AP-42 factors as facility measurements when site records are available."
+          description: "Record measured or permitted particulate emissions from receiving, conveying, cleaning, drying, cracking, dehulling, and flaking when these emissions cross the environment boundary. Do not use AP-42 factors as facility measurements when site records are available. Source basis — Per kg prepared seed delivered to extraction."
           amount:
             expression: "Stack or fugitive-emission measurement, permit inventory, or disclosed site model; report the method and control device"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg prepared seed delivered to extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_emissions_wastewater
@@ -231,14 +231,14 @@ process_inventory:
           name: "Internal prepared rape/colza/mustard seed intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal prepared-seed transfer using the same batch identity, mass basis, and amount as the upstream prepared-seed output."
+          description: "Record the internal prepared-seed transfer using the same batch identity, mass basis, and amount as the upstream prepared-seed output. Source basis — Per kg crude-oil intermediate recovered."
           amount:
             expression: "Equal to prepared_seed_output for the linked batch or reporting-period balance"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per kg crude-oil intermediate recovered"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_seed_receipts
@@ -250,14 +250,14 @@ process_inventory:
           name: "Site-specific purchased electricity and thermal-energy carrier matching invoices and meters"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and every fuel, steam, or heat carrier used by presses, extractors, evaporators, desolventizers, condensers, pumps, dryers, and solvent recovery equipment."
+          description: "Record electricity and every fuel, steam, or heat carrier used by presses, extractors, evaporators, desolventizers, condensers, pumps, dryers, and solvent recovery equipment. Source basis — Per kg crude-oil intermediate recovered."
           amount:
             expression: "Metered use or documented shared-utility allocation to the extraction process"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg crude-oil intermediate recovered"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_utilities
@@ -270,14 +270,14 @@ process_inventory:
           name: "Site-specific extraction solvent product flow, normally hexane where facility records identify hexane"
           flow_type: "product"
           property_unit: "Mass / kg or Volume / L, consistently with the solvent balance"
-          description: "Include this row only for a solvent-extraction route. Select the actual solvent product flow; do not substitute a generic organic-solvent UUID when the purchased material is known."
+          description: "Include this row only for a solvent-extraction route. Select the actual solvent product flow; do not substitute a generic organic-solvent UUID when the purchased material is known. Source basis — Per kg crude-oil intermediate recovered."
           amount:
             expression: "Purchases plus opening stock minus closing stock, corrected for transfers and recovered solvent returned from outside the balance boundary"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg crude-oil intermediate recovered"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_solvent_balance
@@ -297,14 +297,14 @@ process_inventory:
           flow_ref:
             uuid: "092932e3-7b6d-430d-b6e5-722b8f4e1c6d"
           property_unit: "Mass / kg"
-          description: "Record crude oil after pressing and/or solvent removal and before final plant-gate clarification or bulk-storage adjustments."
+          description: "Record crude oil after pressing and/or solvent removal and before final plant-gate clarification or bulk-storage adjustments. Source basis — Per kg crude-oil intermediate recovered."
           amount:
             expression: "Measured transfer mass to crude-oil clarification or storage"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg crude-oil intermediate recovered"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_outputs
@@ -317,14 +317,14 @@ process_inventory:
           name: "Route- and feedstock-specific meal, press-cake, or hull product flow resolved from foreground output identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each marketable meal, press cake, hull, or other co-product separately with its actual identity, composition basis, mass, and destination. Do not use a soybean-meal flow for rape/colza/mustard meal."
+          description: "Record each marketable meal, press cake, hull, or other co-product separately with its actual identity, composition basis, mass, and destination. Do not use a soybean-meal flow for rape/colza/mustard meal. Source basis — Per kg crude-oil intermediate recovered."
           amount:
             expression: "Weighed outbound or internal-transfer mass by co-product and destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg crude-oil intermediate recovered"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_outputs
@@ -338,14 +338,14 @@ process_inventory:
           name: "Site-specific waste flow by composition and treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent filters, unrecovered sludge, contaminated absorbents, off-spec material, and other wastes by treatment destination. Materials recovered as products or recycled solvent are not waste flows."
+          description: "Record spent filters, unrecovered sludge, contaminated absorbents, off-spec material, and other wastes by treatment destination. Materials recovered as products or recycled solvent are not waste flows. Source basis — Per kg crude-oil intermediate recovered."
           amount:
             expression: "Weighed shipment, waste manifest, or inventory-change balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg crude-oil intermediate recovered"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_outputs
@@ -358,14 +358,14 @@ process_inventory:
           name: "Actual solvent emitted to air with compartment declared"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include this row only when solvent is used. Calculate the loss from a closed solvent balance and reconcile it with available measured or permitted air emissions, wastewater carryover, and solvent retained in products or co-products."
+          description: "Include this row only when solvent is used. Calculate the loss from a closed solvent balance and reconcile it with available measured or permitted air emissions, wastewater carryover, and solvent retained in products or co-products. Source basis — Per kg crude-oil intermediate recovered."
           amount:
             expression: "Closed solvent balance, with measured emissions preferred and all non-air destinations separately recorded"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per kg crude-oil intermediate recovered"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_solvent_balance
@@ -389,7 +389,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg qualifying crude-oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -408,7 +408,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg qualifying crude-oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -430,13 +430,13 @@ process_inventory:
           flow_ref:
             uuid: "092932e3-7b6d-430d-b6e5-722b8f4e1c6d"
           property_unit: "Mass / kg"
-          description: "This is the reference output. It must remain crude oil and must not include alkali refining, bleaching, deodorisation, or other downstream refining operations."
+          description: "This is the reference output. It must remain crude oil and must not include alkali refining, bleaching, deodorisation, or other downstream refining operations. Output measurement — Exactly 1 kg after normalization; retain the measured unnormalized output and declared mass basis."
           amount:
-            expression: "Exactly 1 kg after normalization; retain the measured unnormalized output and declared mass basis"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -456,7 +456,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg qualifying crude-oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -490,60 +490,60 @@ dataset_production:
       flow_role: "Seed input and prepared-seed transfer"
       record_type: "Weighbridge, intake inspection, moisture test, and batch record"
       raw_fields: "date; batch_id; supplier; origin; seed species/type; low-erucic/canola claim; gross_mass; tare_mass; accepted_mass; moisture; foreign_matter; rejected_mass; mass_basis"
-      collection_method: "Calibrated weighbridge and documented sampling/test method"
+      collection_method: "Calibrated weighbridge and documented sampling/test method. Sum accepted mass by seed type and batch; keep moisture-basis conversions separate"
       unit: "kg; %"
       frequency: "Each delivery or batch"
       temporal_coverage: "Complete reporting period, normally 12 consecutive months or the full seasonal campaign"
       site_scope: "Every facility and included intake line"
-      aggregation_rule: "Sum accepted mass by seed type and batch; keep moisture-basis conversions separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; laboratory method; reconciliation to supplier invoice and stock movement"
     - protocol_id: cp_energy_utilities
       process_id: "all"
       flow_role: "Electricity, fuel, steam, heat, water, inert gas, and processing aids"
       record_type: "Meter, invoice, tank dip, or inventory record"
       raw_fields: "timestamp; meter_id; opening; closing; purchases; stock_change; carrier; unit; process_assignment; allocation_key"
-      collection_method: "Calibrated submeter preferred; otherwise documented allocation from facility total"
+      collection_method: "Calibrated submeter preferred; otherwise documented allocation from facility total. Sum direct meters; allocate only shared use with documented causal key"
       unit: "kWh; MJ; kg; L; m3"
       frequency: "Meter interval and monthly close"
       temporal_coverage: "Same period as product output"
       site_scope: "Each facility and utility system"
-      aggregation_rule: "Sum direct meters; allocate only shared use with documented causal key"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoices; stock reconciliation; allocation worksheet"
     - protocol_id: cp_material_outputs
       process_id: "all"
       flow_role: "Crude oil, prepared seed, meal/cake, hulls, residues, and other outputs"
       record_type: "Scale ticket, production log, tank gauge, shipment, or inventory record"
       raw_fields: "date; batch_id; material_identity; product_or_waste; gross_mass; tare_mass; moisture_or_volatiles; destination; opening_stock; closing_stock"
-      collection_method: "Calibrated scale or tank measurement with documented density where volume is converted"
+      collection_method: "Calibrated scale or tank measurement with documented density where volume is converted. Sum by identity and destination; reconcile transfers and stock change; normalize only after period closure"
       unit: "kg; L; m3; %"
       frequency: "Each batch or transfer and monthly close"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every included process and storage location"
-      aggregation_rule: "Sum by identity and destination; reconcile transfers and stock change; normalize only after period closure"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; delivery/manifest records; stock reconciliation; product test certificate"
     - protocol_id: cp_solvent_balance
       process_id: "oil_extraction_recovery"
       flow_role: "Solvent make-up, recovery, stock, carryover, wastewater, and air loss"
       record_type: "Purchase, tank, recovery meter, laboratory, emission, and wastewater records"
       raw_fields: "solvent_identity; purchases; opening_stock; closing_stock; recovered_internal; offsite_transfer; oil_carryover; meal_carryover; wastewater_load; measured_air_release; density; unit"
-      collection_method: "Closed mass balance using consistent unit; reconcile with measured emissions and discharge data"
+      collection_method: "Closed mass balance using consistent unit; reconcile with measured emissions and discharge data. Inputs minus stocks, outputs, recovered transfers, and non-air destinations equals residual loss; explain imbalance"
       unit: "kg or L"
       frequency: "Daily or batch record with monthly closure"
       temporal_coverage: "Entire solvent-route reporting period"
       site_scope: "Complete solvent system including tanks and recovery"
-      aggregation_rule: "Inputs minus stocks, outputs, recovered transfers, and non-air destinations equals residual loss; explain imbalance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Tank calibration; invoices; laboratory tests; emission and discharge reports; signed balance review"
     - protocol_id: cp_emissions_wastewater
       process_id: "all"
       flow_role: "Particulate, solvent, wastewater, and treatment residues"
       record_type: "Stack/fugitive test, permit inventory, wastewater meter/sample, and waste manifest"
       raw_fields: "source; substance; compartment; concentration; flow_rate; duration; volume; treatment; destination; method; detection_limit"
-      collection_method: "Site measurement or disclosed regulatory calculation"
+      collection_method: "Site measurement or disclosed regulatory calculation. Integrate measured load over operating time; subtract neither treatment nor recovery without records"
       unit: "kg; m3"
       frequency: "By monitoring plan and each shipment"
       temporal_coverage: "Same period as production"
       site_scope: "Every included emission point and discharge"
-      aggregation_rule: "Integrate measured load over operating time; subtract neither treatment nor recovery without records"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Accredited test or method reference; permit report; manifest; detection-limit handling"
   calculation_rules:
     - id: calc_net_seed_mass
@@ -596,6 +596,15 @@ dataset_production:
       source_ids:
         - eu-pef-2021-2279
         - ilcd-format-1-1-process
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and seed inputs"
@@ -677,19 +686,19 @@ data_sources:
     used_for: "Allocation fraction documentation, modelling and validation metadata, completeness, review, and data-quality disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bfbe55ede5b748bd4db1018d133a1d72f6a734fd6bcc4838b8a886fd1622a36d"
+  source_sha256: "sha256:8bf2c63439655b5512aff7fd132234da1a5936d3ffc2e78d68b3fabd86120ae0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6162"
+    - unit_id: "normative_6208"
       family: "system_boundary"
       span:
         start:
-          offset: 6162
-          line: 62
+          offset: 6208
+          line: 64
           column: 1
         end:
-          offset: 8464
-          line: 81
+          offset: 8510
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Oil-bearing rape/rapeseed, colza, or mustard seed received at the oil-mill gate, with species/type, supplier origin, moisture, foreign matter, and mass basis declared |\n| starting_condition_role | Upstream product input to the foreground oil-mill processes |\n| product_classification_scope | Crude rape, colza, and mustard oil only; the boundary ends before refining to CPC 21642 or another refined-oil product |\n| recursive_input_rule | If qualifying crude oil of the same category is purchased as an intermediate input, record it once as a separate upstream product dataset and exclude the corresponding extraction operations from the foreground package; disclose the amount, origin, conditioning state, and aggregation rule |\n| upstream_dataset_requirement | Use separate upstream datasets for seed cultivation and transport to the oil mill. Their geography, technology, temporal coverage, and mass basis must be compatible with the declared seed supply |\n| disclosure | Declare seed types and shares, extraction and solvent route, included preparation/clarification steps, allocation method, co-products, cut-offs, reporting period, site coverage, purchased intermediate crude oil, and departures from this boundary |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_crude_oil_gate` | All conforming datasets | Include foreground operations from seed receipt through qualifying bulk crude-oil storage or dispatch; exclude downstream refining, filling, distribution, use, and end-of-life. | us-epa-ap42-9-11-1-vegetable-oil-processing; codex-cxs-210-named-vegetable-oils |\n| `boundary_route_condition` | Mechanical and solvent routes | Include only route steps that actually occur. Solvent extraction requires extraction, oil and meal desolventizing, solvent recovery, and relevant emission/wastewater records; a mechanical-only route must not inherit solvent operations. | us-epa-ap42-9-11-1-vegetable-oil-processing |\n| `boundary_upstream_seed` | Seed supply | Represent seed cultivation and inbound transport with compatible upstream datasets and prevent double counting when site records already aggregate an upstream stage. | eu-pef-2021-2279 |\n\n"
       headings:
@@ -708,12 +717,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6162
-              line: 62
+              offset: 6208
+              line: 64
               column: 1
             end:
-              offset: 6183
-              line: 62
+              offset: 6229
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -728,16 +737,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24673"
+    - unit_id: "normative_25205"
       family: "allocation"
       span:
         start:
-          offset: 24673
-          line: 379
+          offset: 25205
+          line: 407
           column: 1
         end:
-          offset: 25924
-          line: 387
+          offset: 26456
+          line: 415
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | Multi-output preparation and extraction processes | First subdivide directly attributable operations or expand the system when justified by the study goal. Do not allocate burdens that can be assigned from separate meters, batches, or process records. | eu-pef-2021-2279 |\n| `allocation_physical_then_other` | Remaining shared burdens among crude oil, meal/cake, hulls, and other co-products | If allocation cannot be avoided, use a documented relevant physical relationship. If no relevant physical relationship can be demonstrated, use another justified relationship such as economic value with a representative price period. Apply one internally consistent method and disclose the rationale. | eu-pef-2021-2279; ilcd-format-1-1-process |\n| `allocation_fraction_check` | Every allocated multi-output process | Allocation fractions must cover all co-products, use the same reporting period and basis, and sum to 1.000 within rounding tolerance. Report unallocated wastes separately and perform a sensitivity result when allocation choice materially changes the crude-oil result. | ilcd-format-1-1-process |\n\n"
       headings:
@@ -756,12 +765,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24673
-              line: 379
+              offset: 25205
+              line: 407
               column: 1
             end:
-              offset: 24713
-              line: 379
+              offset: 25245
+              line: 407
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -776,16 +785,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33414"
+    - unit_id: "normative_34610"
       family: "validation"
       span:
         start:
-          offset: 33414
-          line: 419
+          offset: 34610
+          line: 448
           column: 1
         end:
-          offset: 35409
-          line: 430
+          offset: 36605
+          line: 459
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The reference product UUID must be `092932e3-7b6d-430d-b6e5-722b8f4e1c6d`, the property must be Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, the unit group must be Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and normalized amount must equal 1 kg. | codex-cxs-210-named-vegetable-oils |\n| `validate_crude_state` | Product identity and boundary | Reject a package that includes alkali neutralisation, bleaching, deodorisation, or another refining step in the reference-product process without separating it into a downstream refined-oil dataset. Require the declared clarification/degumming state. | codex-cxs-210-named-vegetable-oils; us-epa-ap42-9-11-1-vegetable-oil-processing |\n| `validate_route_completeness` | Mechanical and solvent routes | The process map and inventory must match the declared route. If solvent is used, require solvent identity, make-up, recovery, stock, carryover, wastewater, and air-loss reconciliation; if not used, mark those checks not applicable. | us-epa-ap42-9-11-1-vegetable-oil-processing |\n| `validate_mass_balance` | Seed preparation, extraction, and storage | Require linked internal transfers and a disclosed mass balance across seed, crude oil, co-products, wastes, moisture change, and stocks. Unexplained imbalance must be reported and reviewed. | eu-pef-2021-2279 |\n| `validate_allocation` | Multi-output processes | Require allocation hierarchy, basis, period, fractions, co-product list, and fractions summing to 1.000 within rounding tolerance; reject soybean-meal or other semantically mismatched proxy identities. | eu-pef-2021-2279; ilcd-format-1-1-process |\n| `validate_qualifiers` | Dataset metadata | Require all reference-flow qualifiers, site/geography, reporting period, source ids, measurement basis, and unresolved UUID declarations before publication. | ilcd-format-1-1-process |\n\n"
       headings:
@@ -804,12 +813,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33414
-              line: 419
+              offset: 34610
+              line: 448
               column: 1
             end:
-              offset: 33436
-              line: 419
+              offset: 34632
+              line: 448
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -828,207 +837,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_crude_oil_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6162"
+      unit_id: "normative_6208"
       source_span:
         start:
-          offset: 7569
-          line: 77
+          offset: 7615
+          line: 79
           column: 1
         end:
-          offset: 7885
-          line: 77
+          offset: 7931
+          line: 79
           column: 317
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_condition"
       identity_kind: "explicit"
-      unit_id: "normative_6162"
+      unit_id: "normative_6208"
       source_span:
         start:
-          offset: 7886
-          line: 78
+          offset: 7932
+          line: 80
           column: 1
         end:
-          offset: 8232
-          line: 78
+          offset: 8278
+          line: 80
           column: 347
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_seed"
       identity_kind: "explicit"
-      unit_id: "normative_6162"
+      unit_id: "normative_6208"
       source_span:
         start:
-          offset: 8233
-          line: 79
+          offset: 8279
+          line: 81
           column: 1
         end:
-          offset: 8462
-          line: 79
+          offset: 8508
+          line: 81
           column: 230
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_24673"
+      unit_id: "normative_25205"
       source_span:
         start:
-          offset: 24786
-          line: 383
+          offset: 25318
+          line: 411
           column: 1
         end:
-          offset: 25087
-          line: 383
+          offset: 25619
+          line: 411
           column: 302
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_other"
       identity_kind: "explicit"
-      unit_id: "normative_24673"
+      unit_id: "normative_25205"
       source_span:
         start:
-          offset: 25088
-          line: 384
+          offset: 25620
+          line: 412
           column: 1
         end:
-          offset: 25555
-          line: 384
+          offset: 26087
+          line: 412
           column: 468
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_fraction_check"
       identity_kind: "explicit"
-      unit_id: "normative_24673"
+      unit_id: "normative_25205"
       source_span:
         start:
-          offset: 25556
-          line: 385
+          offset: 26088
+          line: 413
           column: 1
         end:
-          offset: 25922
-          line: 385
+          offset: 26454
+          line: 413
           column: 367
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_33414"
+      unit_id: "normative_34610"
       source_span:
         start:
-          offset: 33509
-          line: 423
+          offset: 34705
+          line: 452
           column: 1
         end:
-          offset: 33855
-          line: 423
+          offset: 35051
+          line: 452
           column: 347
     - pointer: "/validation_rules/1"
       rule_id: "validate_crude_state"
       identity_kind: "explicit"
-      unit_id: "normative_33414"
+      unit_id: "normative_34610"
       source_span:
         start:
-          offset: 33856
-          line: 424
+          offset: 35052
+          line: 453
           column: 1
         end:
-          offset: 34249
-          line: 424
+          offset: 35445
+          line: 453
           column: 394
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33414"
+      unit_id: "normative_34610"
       source_span:
         start:
-          offset: 34250
-          line: 425
+          offset: 35446
+          line: 454
           column: 1
         end:
-          offset: 34595
-          line: 425
+          offset: 35791
+          line: 454
           column: 346
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_33414"
+      unit_id: "normative_34610"
       source_span:
         start:
-          offset: 34596
-          line: 426
+          offset: 35792
+          line: 455
           column: 1
         end:
-          offset: 34878
-          line: 426
+          offset: 36074
+          line: 455
           column: 283
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_33414"
+      unit_id: "normative_34610"
       source_span:
         start:
-          offset: 34879
-          line: 427
+          offset: 36075
+          line: 456
           column: 1
         end:
-          offset: 35177
-          line: 427
+          offset: 36373
+          line: 456
           column: 299
     - pointer: "/validation_rules/5"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_33414"
+      unit_id: "normative_34610"
       source_span:
         start:
-          offset: 35178
-          line: 428
+          offset: 36374
+          line: 457
           column: 1
         end:
-          offset: 35407
-          line: 428
+          offset: 36603
+          line: 457
           column: 230
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6162"
+      unit_id: "normative_6208"
       source_span:
         start:
-          offset: 6162
-          line: 62
+          offset: 6208
+          line: 64
           column: 1
         end:
-          offset: 6183
-          line: 62
+          offset: 6229
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6162"
+      unit_id: "normative_6208"
       source_span:
         start:
-          offset: 6211
-          line: 66
+          offset: 6257
+          line: 68
           column: 1
         end:
-          offset: 7496
-          line: 73
+          offset: 7542
+          line: 75
           column: 263
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24673"
+      unit_id: "normative_25205"
       source_span:
         start:
-          offset: 24673
-          line: 379
+          offset: 25205
+          line: 407
           column: 1
         end:
-          offset: 24713
-          line: 379
+          offset: 25245
+          line: 407
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33414"
+      unit_id: "normative_34610"
       source_span:
         start:
-          offset: 33414
-          line: 419
+          offset: 34610
+          line: 448
           column: 1
         end:
-          offset: 33436
-          line: 419
+          offset: 34632
+          line: 448
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1037,5 +1046,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bfbe55ede5b748bd4db1018d133a1d72f6a734fd6bcc4838b8a886fd1622a36d"
-  generated_content_sha256: "sha256:611ed32e9620270e2d17269944e430be8716bf441a35865166a7a4206551516a"
+    sha256: "sha256:8bf2c63439655b5512aff7fd132234da1a5936d3ffc2e78d68b3fabd86120ae0"
+  generated_content_sha256: "sha256:1700cc7eba2b8a51cbd86d802a4ac01663fab5dc6e4fa6638c67f428c7658953"

@@ -35,11 +35,11 @@ The foreground boundary is gate-to-gate from receipt of purchased components and
 | How much | 1 kg net mass of complete projector, excluding sales packaging |
 | How well | Meets the manufacturer's declared film-gauge, image, film-path, lamp, sound-system, electrical-safety, and functional acceptance criteria |
 | How long or cycle | One finished product at the factory gate; service life and use cycles are outside this gate-to-gate reference |
-| reference_flow_link | Quantitative reference output of `projector_assembly_test_packaging` |
+| reference_flow_link | `cinematographic_projector` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cinematographic projectors `48b51d36-b781-4d3a-9c2d-305985200940` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground boundary is gate-to-gate from receipt of purchased components and
 | Required qualifiers | film gauge and frame format; projector technology; light-source type; rated electrical input; integrated sound-system status; net product mass; sales-packaging inclusion; manufacturing geography; reference year |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete.
+
+Product and gate — Quantitative reference output of `projector_assembly_test_packaging`
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ The purchased objective lens crosses the boundary as the optical component formi
 - Amount rule: Calculate consumed mass from accepted and scrapped lot quantities multiplied by lot-specific measured or supplier-declared unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net mass of complete tested projector
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_mass`
@@ -114,7 +116,7 @@ The projector drive motor crosses the boundary as one electromechanical componen
 - Amount rule: Calculate consumed mass from accepted and scrapped lot quantities multiplied by lot-specific measured or supplier-declared unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net mass of complete tested projector
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_mass`
@@ -129,7 +131,7 @@ Record this purchased lamp only when the declared projector is supplied with a x
 - Amount rule: Calculate installed and assembly-reject mass from purchase, issue, return, and reject records; zero is allowed only when an alternative light-source architecture is documented.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net mass of complete tested projector
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_mass`
@@ -144,7 +146,7 @@ Electricity crosses the boundary through assembly equipment, alignment stations,
 - Amount rule: Use submetered electricity or allocate a complete reconciled area meter with a documented causal driver; convert to MJ and normalize to conforming output.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of complete tested projector
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_electricity`
@@ -166,12 +168,14 @@ No default direct elementary flow is imposed. Add each direct release as its own
 
 The reference output is a complete projector that passed the declared factory acceptance and film-projection tests. Measure net mass before sales packaging.
 
+Output measurement — Fixed at 1 kg after normalization from measured conforming net output mass.
+
 - Selected flow: Cinematographic projectors `48b51d36-b781-4d3a-9c2d-305985200940`
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed at 1 kg after normalization from measured conforming net output mass.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net mass of complete tested projector
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reference_output`
@@ -195,12 +199,14 @@ No default direct elementary output is imposed.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_mass` | `projector_assembly_test_packaging` | objective_lens; electric_motor; xenon_arc_lamp | Purchase, issue, return, reject, and mass records | part_id; supplier; lot; quantities; measured_or_supplier_unit_mass; specification | Reconcile material-control records to lots and verify representative unit mass by weighing or supplier documentation. | kg | Each lot; aggregate monthly | At least 12 representative months or full shorter campaign | All lines producing the declared projector | Sum net consumed mass by component and divide by conforming net output mass. | Ledger, reconciliation, weighing record or supplier specification |
-| `cp_assembly_electricity` | `projector_assembly_test_packaging` | assembly_electricity | Submeter or reconciled area-meter record | meter_id; readings; unit; production_time; test_time; allocation_driver; output_mass | Prefer process submeters; otherwise reconcile an area meter and allocate with the declared causal driver. | kWh and MJ | Monthly and each campaign | Same period as component and output records | All included operations | Subtract excluded loads, allocate shared use, convert kWh to MJ, and divide by output mass. | Meter register, calibration, reconciliation, allocation worksheet |
+| `cp_component_mass` | `projector_assembly_test_packaging` | objective_lens; electric_motor; xenon_arc_lamp | Purchase, issue, return, reject, and mass records | part_id; supplier; lot; quantities; measured_or_supplier_unit_mass; specification | Reconcile material-control records to lots and verify representative unit mass by weighing or supplier documentation. Sum net consumed mass by component and divide by conforming net output mass. | kg | Each lot; aggregate monthly | At least 12 representative months or full shorter campaign | All lines producing the declared projector | per 1 kg reference flow | Ledger, reconciliation, weighing record or supplier specification |
+| `cp_assembly_electricity` | `projector_assembly_test_packaging` | assembly_electricity | Submeter or reconciled area-meter record | meter_id; readings; unit; production_time; test_time; allocation_driver; output_mass | Prefer process submeters; otherwise reconcile an area meter and allocate with the declared causal driver. Subtract excluded loads, allocate shared use, convert kWh to MJ, and divide by output mass. | kWh and MJ | Monthly and each campaign | Same period as component and output records | All included operations | per 1 kg reference flow | Meter register, calibration, reconciliation, allocation worksheet |
 | `cp_reference_output` | `projector_assembly_test_packaging` | cinematographic_projector | Finished-goods, scale, and acceptance-test records | model; lot; film_gauge; light_source; sound_system; net_mass; test_result; reject_status | Weigh conforming projectors before packaging and link mass to passed acceptance tests. | kg | Each model and lot | Same period as inputs | All included lines | Sum conforming net mass; exclude units until acceptance. | Calibrated-scale and signed acceptance-test records |
 
 ### Calculation Rules

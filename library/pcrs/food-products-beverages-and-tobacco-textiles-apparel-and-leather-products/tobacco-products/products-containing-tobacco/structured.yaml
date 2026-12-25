@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net conforming tobacco-containing product, excluding separately inventoried packaging mass"
   how_well: "Conforms to the declared formulation, tobacco-content, product architecture, unit-mass, moisture, physical-performance, chemical and target-market specifications"
   how_long_or_cycle: "One completed production and release batch at the factory gate; shelf life is declared but no consumer service life is assigned"
-  reference_flow_link: "Net released mass of conforming finished tobacco-containing consumables after documented rejects and rework"
+  reference_flow_link: "finished_product"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link tobacco cultivation and curing, purchased tobacco preparation or reconstituted-sheet production, electricity, steam, natural gas, water, chemicals, polymers, paper, adhesives, packaging and off-site treatment to representative upstream datasets"
   disclosure: "Declare product route; foreground starting materials; on-site versus purchased tobacco preparation; device exclusion; energy and water metering; reject and rework routing; wastewater treatment; air controls; packaging boundary; storage conditions; and all cut-offs"
 reference_flow_definition:
-  reference_amount: "1,000 kg net finished product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Products containing tobacco"
     uuid: "653e40de-b5ea-4e0c-8542-98a32e6bae12"
@@ -161,14 +161,14 @@ process_inventory:
           name: "Blended tobacco for manufactured tobacco"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Net accepted mass from calibrated receiving and issue records, with tobacco form and moisture stated."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tobacco_materials
@@ -180,14 +180,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Metered or batch-dosed water entering conditioning, extraction, slurry or formulation; exclude cleaning water."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -200,14 +200,14 @@ process_inventory:
           name: "Glycerol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Weighed glycerol issued to the formulation batch; mark not applicable only when absent from the declared formulation."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -219,14 +219,14 @@ process_inventory:
           name: "Propylene glycol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Weighed propylene glycol issued to the formulation batch when present."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -238,14 +238,14 @@ process_inventory:
           name: "Guar gum"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Weighed guar gum issued to the reconstituted-tobacco or tobacco-plug formulation when present."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -257,14 +257,14 @@ process_inventory:
           name: "Cellulose fibre"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Weighed cellulose fibre added during sheet or plug formulation when present."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -276,14 +276,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Metered or defensibly sub-metered electricity for conveying, grinding, mixing, extraction, evaporation, sheet forming, drying and cutting actually performed."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_records
@@ -295,14 +295,14 @@ process_inventory:
           name: "Steam, at plant"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Metered purchased steam entering conditioning, evaporation or drying; exclude steam generated from separately inventoried on-site natural gas."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_steam_records
@@ -314,14 +314,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Metered natural gas consumed by directly controlled dryers or boilers, on lower- or higher-heating-value basis as declared."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_natural_gas_records
@@ -339,14 +339,14 @@ process_inventory:
           name: "Prepared tobacco material for non-combustion product assembly"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product flow leaves the process boundary as the stated intermediate or reference output. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This product flow leaves the process boundary as the stated intermediate or reference output. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Net transferred mass after conditioning, formulation, sheet forming, drying and cutting actually performed."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tobacco_materials
@@ -360,14 +360,14 @@ process_inventory:
           name: "Tobacco sheet-trim waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Measured net tobacco sheet-trim waste sent to recovery, treatment or disposal, with destination declared."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -379,14 +379,14 @@ process_inventory:
           name: "Tobacco-processing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Measured wastewater from sheet forming, extract loss, equipment washing, air-control blowdown and other included tobacco-preparation operations before treatment."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_records
@@ -399,14 +399,14 @@ process_inventory:
           name: "Particulate matter, less than 10 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Stack or fugitive PM10 mass from measured concentration and airflow, or a documented site emission calculation for included tobacco-handling equipment."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -418,14 +418,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Calculate from metered natural gas and a documented site or jurisdictional combustion factor; mark not applicable when no on-site natural gas is burned."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -437,14 +437,14 @@ process_inventory:
           name: "Nitrogen oxides, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per kg prepared tobacco material."
           amount:
             expression: "Stack measurement or calculation from metered natural gas and the applicable equipment-specific factor; mark not applicable when no on-site combustion occurs."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared tobacco material"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -460,14 +460,14 @@ process_inventory:
           name: "Prepared tobacco material for non-combustion product assembly"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Measured issued mass from on-site preparation or purchased prepared-tobacco receipt records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -479,14 +479,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Metered or defensibly sub-metered electricity for crimping, forming, cutting, wrapping, gluing, filter insertion, conveying and inspection."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_records
@@ -499,14 +499,14 @@ process_inventory:
           name: "Cellulose acetate hollow tube"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net issued component mass when the declared architecture contains a hollow acetate tube."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -518,14 +518,14 @@ process_inventory:
           name: "Polylactic acid filter element"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net issued component mass when a polylactic-acid cooling element is present."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -537,14 +537,14 @@ process_inventory:
           name: "Cellulose acetate mouthpiece filter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net issued component mass when a cellulose-acetate mouthpiece is present."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -556,14 +556,14 @@ process_inventory:
           name: "Tobacco-plug wrap paper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net issued mass of the paper directly wrapping the tobacco portion."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -575,14 +575,14 @@ process_inventory:
           name: "Outer structural paper for tobacco consumable"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net issued mass of the outer paper used to hold the assembled consumable together."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -594,14 +594,14 @@ process_inventory:
           name: "Tipping paper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net issued mass joining the mouthpiece or downstream component to the tobacco portion when present."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -613,14 +613,14 @@ process_inventory:
           name: "Ethylene-vinyl acetate adhesive"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net adhesive mass issued to structural and tipping-paper bonding after documented returns."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_materials
@@ -638,14 +638,14 @@ process_inventory:
           name: "Unpacked product containing tobacco"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product flow leaves the process boundary as the stated intermediate or reference output. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This product flow leaves the process boundary as the stated intermediate or reference output. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Net conforming mass passing in-process physical and formulation checks before retail packaging."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_release
@@ -658,14 +658,14 @@ process_inventory:
           name: "Off-specification product containing tobacco"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Measured rejected product mass, separated by internal rework, tobacco recovery, treatment and disposal destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -677,14 +677,14 @@ process_inventory:
           name: "Paper trim waste from product assembly"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Measured paper offcuts and rejected wraps leaving assembly, net of documented internal return."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -696,14 +696,14 @@ process_inventory:
           name: "Plastic filter trim waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Measured cellulose-acetate and polylactic-acid trim or rejected filter mass; keep destination and polymer identity."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -715,14 +715,14 @@ process_inventory:
           name: "Solid waste contaminated with ethylene-vinyl acetate adhesive"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per kg unpacked conforming product."
           amount:
             expression: "Measured discarded adhesive residue, wipes or contaminated packaging sent to the declared treatment route."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -740,13 +740,13 @@ process_inventory:
           name: "Unpacked product containing tobacco"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Net conforming product mass transferred from assembly to packaging."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -759,13 +759,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Metered or defensibly sub-metered electricity for inspection, packing, coding, case packing, pallet handling and conditioned storage attributable to the batch."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -778,13 +778,13 @@ process_inventory:
           name: "Paperboard folding carton"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Net paperboard mass placed around sale units from issue, return and component-weight records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -797,13 +797,13 @@ process_inventory:
           name: "Polypropylene packaging film"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Net polypropylene film placed on market when the declared retail pack uses film overwrap."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -816,13 +816,13 @@ process_inventory:
           name: "Corrugated fibreboard box"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Net corrugated-board mass used for transport cases attributable to the released product."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -835,13 +835,13 @@ process_inventory:
           name: "Wooden pallet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Allocate measured pallet mass to the batch by documented trips or one-way use; declare reuse count."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -854,13 +854,13 @@ process_inventory:
           name: "Refrigerant R-410A"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Annual R-410A make-up charged to packaging or conditioned-storage HVAC, allocated by measured operating time; mark not applicable when R-410A is not used."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -881,13 +881,13 @@ process_inventory:
           flow_ref:
             uuid: "653e40de-b5ea-4e0c-8542-98a32e6bae12"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This product flow leaves the process boundary as the stated intermediate or reference output. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This product flow leaves the process boundary as the stated intermediate or reference output. Its quantity is obtained from the foreground record according to the rule below. Output measurement — Exactly 1,000 kg net conforming finished product; packaging mass is excluded and recorded separately. Source basis — per 1,000 kg net released product."
           amount:
-            expression: "Exactly 1,000 kg net conforming finished product; packaging mass is excluded and recorded separately."
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -901,13 +901,13 @@ process_inventory:
           name: "Waste paperboard"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Measured rejected retail-carton and corrugated-board mass leaving packaging, net of internal reuse."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -920,13 +920,13 @@ process_inventory:
           name: "Waste polypropylene film"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Measured polypropylene film offcuts and rejected overwrap leaving packaging."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -939,13 +939,13 @@ process_inventory:
           name: "Waste wood from pallets"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Measured pallet wood removed from service and attributable to the batch through the declared reuse allocation."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -959,13 +959,13 @@ process_inventory:
           name: "Refrigerant R-410A, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per 1,000 kg net released product."
           amount:
             expression: "Equal to documented R-410A make-up adjusted for inventory change and recovery; mark not applicable when R-410A is not used."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net released product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -981,14 +981,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Metered electricity for screening, pumping, aeration, mixing, clarification and sludge dewatering."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_records
@@ -1000,14 +1000,14 @@ process_inventory:
           name: "Ferric chloride"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Active ferric-chloride mass calculated from formulation concentration and dosed solution mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_treatment_chemicals
@@ -1019,14 +1019,14 @@ process_inventory:
           name: "Sodium hypochlorite"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This material or energy input enters the process boundary because it is consumed in the stated operation. Its quantity is obtained from the foreground record according to the rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Active sodium-hypochlorite mass calculated from solution concentration and dosed volume when chlorination is used."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_treatment_chemicals
@@ -1039,14 +1039,14 @@ process_inventory:
           name: "Tobacco-processing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This wastewater crosses into the treatment process as the treated waste input. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This wastewater crosses into the treatment process as the treated waste input. Its quantity is obtained from the foreground record according to the rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Metered wastewater entering the on-site treatment train from included foreground processes."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_records
@@ -1064,14 +1064,14 @@ process_inventory:
           name: "Dewatered tobacco-wastewater treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below."
+          description: "This waste flow leaves the process boundary for recovery, treatment or disposal and is recorded separately from other wastes. Its quantity is obtained from the foreground record according to the rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Measured wet sludge mass leaving belt presses, with dry-solids content and destination retained."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1084,14 +1084,14 @@ process_inventory:
           name: "Chemical oxygen demand, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Matched treated-effluent volume multiplied by measured COD concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_discharge_monitoring
@@ -1103,14 +1103,14 @@ process_inventory:
           name: "Nitrogen, total, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Matched treated-effluent volume multiplied by measured total-nitrogen concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_discharge_monitoring
@@ -1122,14 +1122,14 @@ process_inventory:
           name: "Phosphorus, total, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Matched treated-effluent volume multiplied by measured total-phosphorus concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_discharge_monitoring
@@ -1141,14 +1141,14 @@ process_inventory:
           name: "Suspended solids, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below."
+          description: "This elementary flow crosses the process boundary to the stated environmental compartment and is recorded separately from other emissions. Its quantity is obtained from the foreground record or calculation rule below. Source basis — per m3 wastewater treated."
           amount:
             expression: "Matched treated-effluent volume multiplied by measured total-suspended-solids concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_discharge_monitoring
@@ -1179,180 +1179,180 @@ dataset_production:
       flow_role: "tobacco input and prepared output"
       record_type: "receiving, issue, transfer and moisture records"
       raw_fields: "material id; supplier; tobacco form; gross and tare mass; moisture; batch; transfer mass"
-      collection_method: "calibrated scales and batch reconciliation"
+      collection_method: "calibrated scales and batch reconciliation. sum net dry- or as-received mass consistently; reconcile opening and closing inventory"
       unit: "kg"
       frequency: "each lot and batch"
       temporal_coverage: "complete reference period"
       site_scope: "all included lines"
-      aggregation_rule: "sum net dry- or as-received mass consistently; reconcile opening and closing inventory"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration, supplier specification, lot traceability and signed batch record"
     - protocol_id: cp_formulation_ingredients
       process_id: "tobacco_preparation"
       flow_role: "each formulation ingredient"
       record_type: "formulation and issue records"
       raw_fields: "ingredient id; concentration; issued mass; return mass; batch"
-      collection_method: "calibrated dispensing and recipe-system export"
+      collection_method: "calibrated dispensing and recipe-system export. sum net issued mass separately by ingredient and normalize to output"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "complete reference period"
       site_scope: "all formulations in scope"
-      aggregation_rule: "sum net issued mass separately by ingredient and normalize to output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, approved formula and material certificate"
     - protocol_id: cp_water_records
       process_id: "tobacco_preparation"
       flow_role: "product and process water"
       record_type: "meter and batch-dose records"
       raw_fields: "meter id; start/end reading; batch dose; use role; process"
-      collection_method: "dedicated meter or calibrated dosing system"
+      collection_method: "dedicated meter or calibrated dosing system. subtract verified non-process uses and aggregate by role"
       unit: "m3 or kg"
       frequency: "each batch or daily"
       temporal_coverage: "representative full production period"
       site_scope: "each included process"
-      aggregation_rule: "subtract verified non-process uses and aggregate by role"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and water balance"
     - protocol_id: cp_electricity_records
       process_id: "all_processes"
       flow_role: "electricity"
       record_type: "meter and equipment records"
       raw_fields: "meter id; readings; interval; operating time; rated load; process"
-      collection_method: "sub-meter; otherwise documented engineering allocation"
+      collection_method: "sub-meter; otherwise documented engineering allocation. sum metered use; allocate shared use by documented causal driver"
       unit: "kWh"
       frequency: "continuous or each shift"
       temporal_coverage: "at least one representative year or full campaign"
       site_scope: "all included lines and treatment"
-      aggregation_rule: "sum metered use; allocate shared use by documented causal driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, coverage and allocation reconciliation"
     - protocol_id: cp_steam_records
       process_id: "tobacco_preparation"
       flow_role: "purchased steam"
       record_type: "supplier meter and condensate records"
       raw_fields: "steam mass or energy; pressure; temperature; condensate return"
-      collection_method: "calibrated custody or process meter"
+      collection_method: "calibrated custody or process meter. convert to declared energy basis and subtract documented return credit only once"
       unit: "kg steam or MJ"
       frequency: "continuous or each batch"
       temporal_coverage: "complete reference period"
       site_scope: "included thermal equipment"
-      aggregation_rule: "convert to declared energy basis and subtract documented return credit only once"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and thermodynamic conversion record"
     - protocol_id: cp_natural_gas_records
       process_id: "tobacco_preparation"
       flow_role: "natural gas"
       record_type: "fuel meter and invoice records"
       raw_fields: "meter readings; volume; temperature; pressure; heating value"
-      collection_method: "calibrated meter reconciled to invoices"
+      collection_method: "calibrated meter reconciled to invoices. convert using declared heating value and allocate by metered or operating-hour driver"
       unit: "m3 and MJ"
       frequency: "monthly with batch allocation"
       temporal_coverage: "complete reference period"
       site_scope: "included boilers and dryers"
-      aggregation_rule: "convert using declared heating value and allocate by metered or operating-hour driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoice reconciliation and meter calibration"
     - protocol_id: cp_component_materials
       process_id: "forming_assembly"
       flow_role: "tobacco, tube, filter, paper and adhesive components"
       record_type: "bill of materials, issue, return and component-weight records"
       raw_fields: "component id; supplier; count; mean mass; issue; return; batch"
-      collection_method: "ERP issue records plus verified component mass"
+      collection_method: "ERP issue records plus verified component mass. net issue by atomic component; reconcile to product and waste mass"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "complete reference period"
       site_scope: "all assembly lines"
-      aggregation_rule: "net issue by atomic component; reconcile to product and waste mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "approved bill of materials, certificates and scale checks"
     - protocol_id: cp_product_release
       process_id: "forming_assembly_packaging_release"
       flow_role: "conforming intermediate and finished output"
       record_type: "batch, count, mass and release records"
       raw_fields: "product id; unit count; sample mass; net batch mass; rejects; release status"
-      collection_method: "calibrated scale and quality-release system"
+      collection_method: "calibrated scale and quality-release system. sum released net mass only; exclude package mass"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "complete reference period"
       site_scope: "all products in scope"
-      aggregation_rule: "sum released net mass only; exclude package mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "release certificate, sampling plan and mass-balance reconciliation"
     - protocol_id: cp_packaging_components
       process_id: "packaging_release"
       flow_role: "each package component"
       record_type: "packaging issue, return and specification records"
       raw_fields: "component id; material; count; unit mass; issue; return; reuse trips"
-      collection_method: "ERP issue records and component weighing"
+      collection_method: "ERP issue records and component weighing. net component mass placed on market; allocate reusable pallets by recorded trips"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "complete reference period"
       site_scope: "all package formats"
-      aggregation_rule: "net component mass placed on market; allocate reusable pallets by recorded trips"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier specification, sample weights and return log"
     - protocol_id: cp_waste_records
       process_id: "all_processes"
       flow_role: "each waste stream"
       record_type: "container, scale and destination records"
       raw_fields: "waste id; gross/tare; dry solids where relevant; destination; treatment"
-      collection_method: "calibrated scale or verified contractor ticket"
+      collection_method: "calibrated scale or verified contractor ticket. sum separately by atomic waste and destination; do not net against product inputs"
       unit: "kg"
       frequency: "each container or shipment"
       temporal_coverage: "complete reference period"
       site_scope: "all included operations"
-      aggregation_rule: "sum separately by atomic waste and destination; do not net against product inputs"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "weigh tickets, manifests and mass-balance check"
     - protocol_id: cp_wastewater_records
       process_id: "tobacco_preparation_onsite_wastewater_treatment"
       flow_role: "tobacco-process wastewater"
       record_type: "flow-meter and route records"
       raw_fields: "inlet/outlet volume; source process; date; treatment route"
-      collection_method: "calibrated flow meter or validated water balance"
+      collection_method: "calibrated flow meter or validated water balance. aggregate by source and treatment route without sanitary water"
       unit: "m3"
       frequency: "continuous or daily"
       temporal_coverage: "representative full production period"
       site_scope: "all process drains in scope"
-      aggregation_rule: "aggregate by source and treatment route without sanitary water"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, drainage map and water balance"
     - protocol_id: cp_direct_emissions
       process_id: "tobacco_preparation"
       flow_role: "PM10 and combustion emissions"
       record_type: "stack, airflow, fuel and operating records"
       raw_fields: "concentration; airflow; duration; fuel use; equipment; factor version"
-      collection_method: "compliant stack test or documented calculation"
+      collection_method: "compliant stack test or documented calculation. calculate each pollutant separately and allocate by causal operation"
       unit: "kg"
       frequency: "permit frequency plus batch allocation"
       temporal_coverage: "representative operating states"
       site_scope: "all included emission points"
-      aggregation_rule: "calculate each pollutant separately and allocate by causal operation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "test report, laboratory QA and factor provenance"
     - protocol_id: cp_refrigerant_records
       process_id: "packaging_release"
       flow_role: "R-410A make-up and loss"
       record_type: "service and refrigerant inventory records"
       raw_fields: "opening stock; purchases; charge; recovery; closing stock; equipment"
-      collection_method: "mass-balance from certified service records"
+      collection_method: "mass-balance from certified service records. loss = opening + purchases - closing - recovered - transferred; allocate by operating time"
       unit: "kg"
       frequency: "each service event and annual"
       temporal_coverage: "complete reference year"
       site_scope: "attributable HVAC equipment"
-      aggregation_rule: "loss = opening + purchases - closing - recovered - transferred; allocate by operating time"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "technician records and inventory reconciliation"
     - protocol_id: cp_treatment_chemicals
       process_id: "onsite_wastewater_treatment"
       flow_role: "ferric chloride and sodium hypochlorite"
       record_type: "dosing and concentration records"
       raw_fields: "chemical id; solution mass or volume; concentration; batch"
-      collection_method: "calibrated dosing pump and supplier assay"
+      collection_method: "calibrated dosing pump and supplier assay. calculate active mass separately for each chemical"
       unit: "kg active substance"
       frequency: "daily"
       temporal_coverage: "complete treatment period"
       site_scope: "on-site treatment"
-      aggregation_rule: "calculate active mass separately for each chemical"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "dosing calibration and certificate of analysis"
     - protocol_id: cp_discharge_monitoring
       process_id: "onsite_wastewater_treatment"
       flow_role: "each pollutant to water"
       record_type: "flow and laboratory records"
       raw_fields: "discharge volume; sample time; COD; total N; total P; TSS; method"
-      collection_method: "flow-proportional sampling and accredited analysis"
+      collection_method: "flow-proportional sampling and accredited analysis. pair concentration with matching volume; report each pollutant separately"
       unit: "m3; mg/L; kg"
       frequency: "permit frequency"
       temporal_coverage: "representative full production period"
       site_scope: "final controlled discharge"
-      aggregation_rule: "pair concentration with matching volume; report each pollutant separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "chain of custody, method detection limit and laboratory accreditation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1399,6 +1399,15 @@ dataset_production:
       inputs:
         - "annual refrigerant inventory and service records"
       output: "kg R-410A to air"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -1495,19 +1504,19 @@ data_sources:
     used_for: "Inventory completeness, multifunctionality hierarchy, packaging and data-quality principles"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c1ebe69ccfa9053c70203f7c524fa79fc9440111d7d879a3ccf96ead4b690601"
+  source_sha256: "sha256:51e992916f299f9fb97d3e66422050f380217d9f84f17b3744119804db370da8"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7788"
+    - unit_id: "normative_7850"
       family: "system_boundary"
       span:
         start:
-          offset: 7788
-          line: 63
+          offset: 7850
+          line: 67
           column: 1
         end:
-          offset: 10733
-          line: 83
+          offset: 10795
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Tobacco blend, tobacco stems/fines, purchased reconstituted tobacco, and non-tobacco ingredients and components received at the reporting facility gate; the selected starting materials and any on-site reconstitution route are declared |\n| starting_condition_role | Upstream product inputs to the foreground manufacture of the finished tobacco-containing consumable |\n| product_classification_scope | Finished products physically containing tobacco or reconstituted tobacco and intended for inhalation without combustion; nicotine-only, tobacco-free, combustible and reusable-device products are excluded |\n| recursive_input_rule | Returned or reworked product already in this category is recorded as a separately quantified same-category product input with its prior burdens retained; it is not silently treated as virgin tobacco or burden-free material |\n| upstream_dataset_requirement | Link tobacco cultivation and curing, purchased tobacco preparation or reconstituted-sheet production, electricity, steam, natural gas, water, chemicals, polymers, paper, adhesives, packaging and off-site treatment to representative upstream datasets |\n| disclosure | Declare product route; foreground starting materials; on-site versus purchased tobacco preparation; device exclusion; energy and water metering; reject and rework routing; wastewater treatment; air controls; packaging boundary; storage conditions; and all cut-offs |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground production | Include directly controlled operations from receipt of declared tobacco materials and components through quality release and factory-gate dispatch of the finished product. | `us-fda-iqos-tpl-2019`; `us-epa-tobacco-processing-2006` |\n| `boundary_route_specific` | tobacco preparation and product architecture | Include reconstitution, conditioning, steam use, drying, cutting, forming, filters, tubes, papers and adhesives only when performed or used in the declared product route; disclose purchased intermediates as upstream datasets. | `us-fda-iqos-tpl-2019`; `us-epa-tobacco-processing-2006` |\n| `boundary_complete_inventory` | every included process | Inventory electricity, purchased steam, natural gas, process water, each ingredient, each product component, each package component, each waste stream, each direct air emission, wastewater and each wastewater pollutant as separate exchanges. | `us-epa-tobacco-processing-2006`; `eu-pef-2021` |\n| `boundary_device_exclusion` | tobacco consumable and reusable heater | Exclude the reusable heating device from this consumable-product reference flow. A study that includes the device shall model it as a separate product system and disclose the allocation over device lifetime. | `us-fda-iqos-tpl-2019`; `wco-hs-2022-chapter-24` |\n\n"
       headings:
@@ -1526,12 +1535,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7788
-              line: 63
+              offset: 7850
+              line: 67
               column: 1
             end:
-              offset: 7809
-              line: 63
+              offset: 7871
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1546,16 +1555,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53468"
+    - unit_id: "normative_55759"
       family: "allocation"
       span:
         start:
-          offset: 53468
-          line: 897
+          offset: 55759
+          line: 1001
           column: 1
         end:
-          offset: 54605
-          line: 905
+          offset: 56896
+          line: 1009
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared utilities and multi-output operations | Avoid allocation by sub-metering or subdivision. If impossible, apply a documented physical relationship relevant to the process output; use another relationship such as economic value only after documenting why subdivision, system expansion and physical allocation are infeasible. | `eu-pef-2021` |\n| `allocation_internal_rework` | tobacco, sheet and finished-product rework | Return internal rework to the process mass balance without a second product credit. Retain all burdens incurred before rejection and quantify any additional reprocessing inputs. | `us-epa-tobacco-processing-2006`; `eu-pef-2021` |\n| `allocation_exported_tobacco_residue` | tobacco residue sold as a co-product | Treat a residue as waste unless it has a documented specification, customer and positive economic value. For a co-product, apply the hierarchy in `allocation_subdivision_first` and disclose quantities, prices, period and sensitivity. | `eu-pef-2021` |\n\n"
       headings:
@@ -1574,12 +1583,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53468
-              line: 897
+              offset: 55759
+              line: 1001
               column: 1
             end:
-              offset: 53508
-              line: 897
+              offset: 55799
+              line: 1001
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1594,16 +1603,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_65117"
+    - unit_id: "normative_68377"
       family: "validation"
       span:
         start:
-          offset: 65117
-          line: 948
+          offset: 68377
+          line: 1053
           column: 1
         end:
-          offset: 66992
-          line: 960
+          offset: 70252
+          line: 1065
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference flow | Fail if the product does not physically contain tobacco or reconstituted tobacco, is intended for combustion, is a nicotine-only or tobacco-free product, or includes reusable device mass without a separate model. | `un-cpc-3-2025`; `wco-hs-2022-chapter-24`; `us-fda-iqos-tpl-2019` |\n| `validate_reference_mass` | reference amount | Fail if net conforming product is not exactly 1,000 kg after normalization or if packaging mass is included in the reference amount. |  |\n| `validate_atomic_inventory` | all inventory rows | Fail if electricity, steam, natural gas, water, ingredients, components, packaging, wastes, refrigerants or emissions are combined into collection rows rather than individual exchanges. | `eu-pef-2021`; `us-epa-tobacco-processing-2006` |\n| `validate_route_completeness` | process map | Fail if forming and assembly or packaging and release are absent; require a documented applicability decision for tobacco preparation and on-site wastewater treatment. | `us-fda-iqos-tpl-2019`; `us-epa-tobacco-processing-2006` |\n| `validate_formula_and_mass_balance` | foreground package | Fail if the controlled formulation, atomic component quantities, released mass, rework and wastes do not reconcile or if a discrepancy lacks investigation. | `us-fda-iqos-tpl-2019`; `us-epa-tobacco-processing-2006` |\n| `validate_allocation` | shared operations and co-products | Fail if allocation is used without documenting why subdivision or system expansion is infeasible, the selected relationship, data period and sensitivity. | `eu-pef-2021` |\n| `validate_uuid_support` | UUID-bearing reference product | Fail if the product-flow UUID, Mass property UUID, Units of mass UUID or kg reference unit does not resolve consistently. |  |\n\n"
       headings:
@@ -1622,12 +1631,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 65117
-              line: 948
+              offset: 68377
+              line: 1053
               column: 1
             end:
-              offset: 65139
-              line: 948
+              offset: 68399
+              line: 1053
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1646,233 +1655,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7788"
+      unit_id: "normative_7850"
       source_span:
         start:
-          offset: 9396
-          line: 78
+          offset: 9458
+          line: 82
           column: 1
         end:
-          offset: 9680
-          line: 78
+          offset: 9742
+          line: 82
           column: 285
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_specific"
       identity_kind: "explicit"
-      unit_id: "normative_7788"
+      unit_id: "normative_7850"
       source_span:
         start:
-          offset: 9681
-          line: 79
+          offset: 9743
+          line: 83
           column: 1
         end:
-          offset: 10044
-          line: 79
+          offset: 10106
+          line: 83
           column: 364
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_complete_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_7788"
+      unit_id: "normative_7850"
       source_span:
         start:
-          offset: 10045
-          line: 80
+          offset: 10107
+          line: 84
           column: 1
         end:
-          offset: 10397
-          line: 80
+          offset: 10459
+          line: 84
           column: 353
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_device_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_7788"
+      unit_id: "normative_7850"
       source_span:
         start:
-          offset: 10398
-          line: 81
+          offset: 10460
+          line: 85
           column: 1
         end:
-          offset: 10731
-          line: 81
+          offset: 10793
+          line: 85
           column: 334
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_53468"
+      unit_id: "normative_55759"
       source_span:
         start:
-          offset: 53581
-          line: 901
+          offset: 55872
+          line: 1005
           column: 1
         end:
-          offset: 53962
-          line: 901
+          offset: 56253
+          line: 1005
           column: 382
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_rework"
       identity_kind: "explicit"
-      unit_id: "normative_53468"
+      unit_id: "normative_55759"
       source_span:
         start:
-          offset: 53963
-          line: 902
+          offset: 56254
+          line: 1006
           column: 1
         end:
-          offset: 54270
-          line: 902
+          offset: 56561
+          line: 1006
           column: 308
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_exported_tobacco_residue"
       identity_kind: "explicit"
-      unit_id: "normative_53468"
+      unit_id: "normative_55759"
       source_span:
         start:
-          offset: 54271
-          line: 903
+          offset: 56562
+          line: 1007
           column: 1
         end:
-          offset: 54603
-          line: 903
+          offset: 56894
+          line: 1007
           column: 333
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 65212
-          line: 952
+          offset: 68472
+          line: 1057
           column: 1
         end:
-          offset: 65535
-          line: 952
+          offset: 68795
+          line: 1057
           column: 324
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 65536
-          line: 953
+          offset: 68796
+          line: 1058
           column: 1
         end:
-          offset: 65722
-          line: 953
+          offset: 68982
+          line: 1058
           column: 187
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 65723
-          line: 954
+          offset: 68983
+          line: 1059
           column: 1
         end:
-          offset: 66013
-          line: 954
+          offset: 69273
+          line: 1059
           column: 291
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 66014
-          line: 955
+          offset: 69274
+          line: 1060
           column: 1
         end:
-          offset: 66290
-          line: 955
+          offset: 69550
+          line: 1060
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validate_formula_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 66291
-          line: 956
+          offset: 69551
+          line: 1061
           column: 1
         end:
-          offset: 66568
-          line: 956
+          offset: 69828
+          line: 1061
           column: 278
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 66569
-          line: 957
+          offset: 69829
+          line: 1062
           column: 1
         end:
-          offset: 66802
-          line: 957
+          offset: 70062
+          line: 1062
           column: 234
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_support"
       identity_kind: "explicit"
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 66803
-          line: 958
+          offset: 70063
+          line: 1063
           column: 1
         end:
-          offset: 66990
-          line: 958
+          offset: 70250
+          line: 1063
           column: 188
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7788"
+      unit_id: "normative_7850"
       source_span:
         start:
-          offset: 7788
-          line: 63
-          column: 1
-        end:
-          offset: 7809
-          line: 63
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7788"
-      source_span:
-        start:
-          offset: 7837
+          offset: 7850
           line: 67
           column: 1
         end:
-          offset: 9323
-          line: 74
+          offset: 7871
+          line: 67
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7850"
+      source_span:
+        start:
+          offset: 7899
+          line: 71
+          column: 1
+        end:
+          offset: 9385
+          line: 78
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53468"
+      unit_id: "normative_55759"
       source_span:
         start:
-          offset: 53468
-          line: 897
+          offset: 55759
+          line: 1001
           column: 1
         end:
-          offset: 53508
-          line: 897
+          offset: 55799
+          line: 1001
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_65117"
+      unit_id: "normative_68377"
       source_span:
         start:
-          offset: 65117
-          line: 948
+          offset: 68377
+          line: 1053
           column: 1
         end:
-          offset: 65139
-          line: 948
+          offset: 68399
+          line: 1053
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1881,5 +1890,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c1ebe69ccfa9053c70203f7c524fa79fc9440111d7d879a3ccf96ead4b690601"
-  generated_content_sha256: "sha256:0e23968b1f2ab3fbf9f95a5d4c5abfff15a8b6c2db8ef770eece4cbc186dcbee"
+    sha256: "sha256:51e992916f299f9fb97d3e66422050f380217d9f84f17b3744119804db370da8"
+  generated_content_sha256: "sha256:7b68e529137544de64723ffa7f5855bae0412a3e4aa824ab56b5e56ca6572173"

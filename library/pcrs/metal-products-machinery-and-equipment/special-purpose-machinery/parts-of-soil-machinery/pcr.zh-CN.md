@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 整地或耕作机械成品零件 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：板材制造路线适用时，计量已领用板材并考虑库存变化后的净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_materials`
@@ -121,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：锻造路线适用时计量合金钢棒材净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_materials`
@@ -136,7 +136,7 @@ sync_with: pcr.en-US.md
 - 数量规则：铸造路线适用时，计量进入熔炼的外部铸铁炉料净量，扣除有记录的内部回炉料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_materials`
@@ -151,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场内采用湿型砂造型时，计量新增硅砂净补充量，扣除有记录的内部再生砂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_materials`
@@ -166,7 +166,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场内使用该粘结剂时，计量进入湿型砂制备的膨润土净补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_materials`
@@ -181,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量实际加入湿型砂的煤粉牌号净质量；记录煤阶和配方，未使用时标记不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_materials`
@@ -196,7 +196,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或合理分配用于路线适用的材料准备、成形、炉窑、机加工、通风和控制的外购电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_energy`
@@ -210,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量路线适用的坯料加热、熔炼、热处理或干燥所燃烧的天然气；全电路线不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_energy`
@@ -224,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在采用氧气燃料切割时，记录计量值或供应商记录的氧气消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_fluids`
@@ -238,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：路线适用的冷却、机加工、清洗或淬火所需且跨越工厂边界的补充水净量；不计闭路循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_fluids`
@@ -252,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：湿式机加工适用时，记录跨越边界的新鲜切削液补充净量，包括按供应状态计量的浓缩液和预混液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_fluids`
@@ -275,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转入涂装或最终放行的合格未涂覆产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_outputs`
@@ -291,7 +291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别称量板材制造路线外运的碳钢边角料、切屑和不合格件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_outputs`
@@ -306,7 +306,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别称量合金钢闭式模锻路线外运的锻造飞边；排除返回同一产品系统内部的飞边
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forging_outputs`
@@ -321,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按不合格原因和去向称量作为废料外运的不合格低合金钢锻件；排除有记录的内部返回或返工
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forging_outputs`
@@ -336,7 +336,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别称量外运回收或处理的锻造氧化皮，并扣除有记录的内部返回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forging_outputs`
@@ -351,7 +351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量外运回收或处置的废硅砂型砂；声明粘结剂、煤粉、金属、含水率和再生状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_outputs`
@@ -366,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别称量铸铁熔体制备产生并外运的炉渣或浮渣，注明炉型、炉料、处理方式和去向；排除有记录的内部返回
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_outputs`
@@ -381,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按不合格原因和去向称量外运回收或处理的不合格铸铁铸件；排除有记录的内部回炉量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_outputs`
@@ -396,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别称量机加工产生的外运铸铁切屑，并扣除有记录的内部回炉量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_outputs`
@@ -410,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量外运处理或回收的废切削液混合物；声明含水率，且不得与废油合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_outputs`
@@ -427,7 +427,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按排放源和控制装置监测或计算场内闭式模锻路线的残余直接颗粒物；只有锻造外包或不存在时才标记不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_particulate`
@@ -442,7 +442,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按排放源和控制装置监测或计算场内铸铁湿型砂路线的残余直接颗粒物；只有铸造外包或不存在时才标记不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_particulate`
@@ -457,7 +457,7 @@ sync_with: pcr.en-US.md
 - 数量规则：当经核实的型砂配方含煤粉或其他含碳替代物时，测量或计算场内铸铁湿型砂路线经收集和治理后的烟囱及无组织残余一氧化碳；不得以一氧化碳定量代替苯、甲苯、二甲苯或二氧化碳
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_additive_gases`
@@ -472,7 +472,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据排放源数据及添加剂碳去向平衡，测量或计算归属于经核实含碳型砂添加剂的残余化石源二氧化碳，包括治理销毁产物；排除燃料燃烧二氧化碳、生物源碳、留存碳以及随残余物外运的碳
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_foundry_additive_gases`
@@ -487,7 +487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量或计算浇注、冷却和落砂经收集及治理后的烟囱与无组织残余苯；仅在实际添加剂配方和排放源评估支持时适用，无成苯添加剂时以证据说明不适用而不得静默赋零
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_additive_gases`
@@ -502,7 +502,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量或计算浇注、冷却和落砂经收集及治理后的烟囱与无组织残余甲苯；仅在实际添加剂配方和排放源评估支持时适用，无成甲苯添加剂时以证据说明不适用而不得静默赋零
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_additive_gases`
@@ -517,7 +517,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量或计算浇注、冷却和落砂经收集及治理后的烟囱与无组织残余二甲苯；保留所报告的异构体或混合二甲苯基准，仅在实际添加剂配方和排放源评估支持时适用，且不得与单独报告的异构体重复
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foundry_additive_gases`
@@ -532,7 +532,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据监测记录或有文件依据的工厂计算，记录制造燃料燃烧产生的场内直接化石源 CO2；排除上游燃料和电力排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_emissions`
@@ -554,7 +554,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入涂装线的未涂覆零件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_materials`
@@ -568,7 +568,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或合理分配用于预处理、施涂、通风、控制和收集的涂装线外购电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_energy`
@@ -582,7 +582,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量涂层流平或固化燃烧的天然气；电加热或外供热路线不适用
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：技术特定（`technology_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_energy`
@@ -597,7 +597,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已声明预处理和漂洗工序的补充水净量，不计循环水
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：场址特定（`site_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_materials`
@@ -611,7 +611,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据供应用清洗液质量和已核实浓度计算进入碱性清洗液的有效氢氧化钠质量；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`)
 - 适用范围：技术特定（`technology_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：由采集记录计算（`calculated_from_collection`)
 - 采集协议：`cp_coating_materials`
@@ -626,7 +626,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据领用量、退回量、回收过喷物和库存变化计算液体涂料净消耗；记录配方、载体和固含量
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：产品特定（`product_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_materials`
@@ -649,7 +649,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转入最终放行的合格涂装分总成产出；单件涂装零件不适用
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：产品特定（`product_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_outputs`
@@ -663,7 +663,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转入最终放行的合格涂装单件零件产出；分总成不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_outputs`
@@ -679,7 +679,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量作为废物外运的液体涂料残渣和未回收过喷物；不含单独记录的漂洗废水和容器
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：技术特定（`technology_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_outputs`
@@ -694,7 +694,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量碱性清洗后单独输送的水性漂洗流质量，并声明 pH 和相关污染物；不含废浓缩槽液
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：技术特定（`technology_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_outputs`
@@ -709,7 +709,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量外运处理或回收的废浓缩碱性槽液，声明组成、浓度、污染物、含水率和去向；排除留在产品系统内或场内再生的槽液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_outputs`
@@ -726,7 +726,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录收集和去除后的实测值或工厂认可的涂装质量平衡排放量，包括施涂、流平、固化、烟囱和无组织排放；不得再叠加单独列出的物种
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：场址特定（`site_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_emissions`
@@ -741,7 +741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据监测记录或有文件依据的工厂计算，记录涂装线燃料燃烧产生的场内直接化石源 CO2；排除上游燃料和电力排放
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：场址特定（`site_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_coating_emissions`
@@ -761,7 +761,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在涂装不适用时，称量进入最终放行的合格未涂覆零件
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：产品特定（`product_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_final_release`
@@ -775,7 +775,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在分总成采用涂装时，称量进入最终放行的合格涂装分总成
 - 数值来源模式：前景记录（`foreground_record`)
 - 适用范围：产品特定（`product_specific`)
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：采集记录（`collected_record`)
 - 采集协议：`cp_final_release`
@@ -789,7 +789,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入最终放行的合格涂装单件零件；分总成和未涂覆产品不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_release`
@@ -806,12 +806,14 @@ sync_with: pcr.en-US.md
 
 质量验收合格的成品零件作为参考产品离开前景系统。
 
+产出计量　将验收合格成品产出质量归一化为恰好 1 kg；声明涂覆状态及所有必需限定信息。
+
 - 选定流：整地或耕作机械成品零件
 - 流属性/单位：Mass / kg
-- 数量规则：将验收合格成品产出质量归一化为恰好 1 kg；声明涂覆状态及所有必需限定信息
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`)
 - 适用范围：产品特定（`product_specific`)
-- 归一化基准：1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`)
 - 证据类型：由采集记录计算（`calculated_from_collection`)
 - 采集协议：`cp_final_release`
@@ -828,7 +830,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料、涂覆状态、不合格原因和去向称量外运回收或处理的最终检验不合格件；排除内部返工返回量并在批次谱系中关联
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_release`
@@ -846,25 +848,27 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_manufacturing_materials` | `manufacture_uncoated_part` | 路线特定金属输入 | 地磅、ERP 领料、采购和库存记录 | 材料身份；牌号；期初库存；接收；领用；退回；期末库存；内部回用 | 每种合金/形态分别与覆盖批次对账 | kg | 每次接收/领用及期末 | 所有覆盖批次和报告期 | 所有纳入制造场址 | 保留期初 + 接收 - 期末 - 退回并排除经核实内部循环的原始量，再以 `cp_final_release` 合格成品质量归一化一次 | 校准秤；供应商证书；库存对账 |
-| `cp_manufacturing_energy` | `manufacture_uncoated_part` | 电力和天然气 | 计量表、发票和分配记录 | 表号；期初/期末读数；单位；燃料；温度/压力；共用驱动量 | 优先直接分表计量，否则采用有文件依据的因果分配 | MJ; m3 | 计量间隔或发票期 | 完整报告期 | 纳入路线设备和共用服务 | 保留路线原始量，再以 `cp_final_release` 合格成品质量归一化一次 | 仪表校准；发票；分配工作表 |
-| `cp_manufacturing_fluids` | `manufacture_uncoated_part` | 氧气、水和切削液 | 仪表、气瓶交付、化学品领用和库存记录 | 物质；配方；浓度；数量；退回；库存变化；循环量 | 分开记录每种物质，仅计算边界净输入 | m3; kg | 每次领用/交付及期末 | 所有覆盖批次 | 纳入制造工序 | 保留各物质原始净输入，再以 `cp_final_release` 合格成品质量归一化一次 | 交付单；仪表检查；浓度证书 |
-| `cp_foundry_materials` | `manufacture_uncoated_part` | 铸铁湿型砂造型用硅砂、膨润土和煤粉 | 采购、批次、砂处理系统、库存和再生记录 | 材料身份；牌号；新增补充量；内部再生量；粘结剂/添加剂配方；期初/期末库存 | 每项原子造型材料分别对账，并从新边界输入中排除内部再生砂 | kg | 每批及期末 | 所有代表性铸铁湿型砂批次 | 纳入场内湿型砂制备 | 保留各材料新增补充原始量，再以 `cp_final_release` 合格成品质量归一化一次 | 供应商规范；批次单；库存和再生对账 |
-| `cp_forging_outputs` | `manufacture_uncoated_part` | 锻造飞边、不合格低合金钢锻件和锻造氧化皮 | 生产、切边、氧化皮箱、不合格、回收和外运记录 | 输出身份；质量；合金；来源工序；不合格原因；内部返回；去向 | 分别称量各项输出；区分外运材料与内部返工或回炉 | kg | 每批或每次外运 | 所有代表性闭式模锻批次 | 纳入场内锻造工序 | 保留各原子流原始质量，扣除有记录的内部返回，再以 `cp_final_release` 合格成品质量归一化一次 | 校准秤；不合格日志；回收或废物联单 |
-| `cp_foundry_outputs` | `manufacture_uncoated_part` | 废硅砂型砂、铸造炉渣或浮渣和不合格铸铁铸件 | 型砂再生、炉窑、不合格、称量、回收和外运记录 | 输出身份；质量；炉型；炉料；粘结剂；污染物；含水率；内部返回；去向 | 扣除有记录的场内型砂再生或金属回炉后，分别称量各项输出 | kg | 每批或每次外运 | 所有代表性铸铁湿型砂批次 | 纳入场内铸造工序 | 保留各原子流原始质量，扣除有记录的内部返回，再以 `cp_final_release` 合格成品质量归一化一次 | 再生平衡；炉窑日志；不合格日志；废物或回收联单 |
-| `cp_manufacturing_outputs` | `manufacture_uncoated_part` | 合格未涂覆零件、板材路线废料、铸铁机加工切屑和废切削液 | 生产、称量、废物联单和回收记录 | 产出身份；质量；合金；不合格原因；含水/含油率；内部回用；去向 | 分别称量合格产出和每项废物流 | kg | 每批或每次外运 | 所有覆盖批次 | 纳入制造工序 | 保留各流身份原始质量，扣除有记录的内部回用，再以 `cp_final_release` 合格成品质量归一化一次 | 校准秤；生产放行；废物联单 |
-| `cp_route_particulate` | `manufacture_uncoated_part` | 锻造和铸造工序直接颗粒物 | 烟囱和无组织监测、源测试、控制装置和运行记录 | 路线；排放源；工序；粒径基准；实测排放；收集；控制效率；运行小时 | 使用一种有文件依据且获工厂认可的方法，分别量化锻造和铸造源的残余排放 | kg | 监测或报告间隔 | 所有代表性场内锻造或铸造工序 | 纳入排放源、收集、控制、烟囱和无组织点 | 保留各路线及排放源原始排放，再以 `cp_final_release` 合格成品质量归一化一次 | 监测 QA；源测试报告；控制日志；计算文件 |
-| `cp_foundry_additive_gases` | `manufacture_uncoated_part` | 含碳湿型砂添加剂产生的一氧化碳、化石源二氧化碳、苯、甲苯和二甲苯 | 型砂配方、添加剂领用、铸造批次、烟囱和无组织监测、收集/治理及残余物表征记录 | 添加剂标识；煤阶或替代物；化石源和生物源碳比例；批次质量；浇注/冷却/落砂排放源；物种及异构体基准；收集量；销毁效率；留存碳；残余排放；运行小时 | 首先记录实际型砂配方。存在煤粉或含碳替代物时，分别量化治理后各适用具名物种的烟囱和无组织残余排放；不存在时保留配方证据说明不适用。不得依据一氧化碳或总有机物测量值推算其他单一物种。 | kg | 每次配方、批次和监测/报告间隔 | 所有代表性场内铸铁湿型砂批次 | 声明产品系统内的型砂制备、浇注、冷却、落砂、收集、治理、烟囱、无组织点、留存型砂和外运残余物 | 保留物种特定原始排放和碳去向项，闭合 `calc_foundry_additive_carbon_fate`，再以 `cp_final_release` 合格成品质量归一化一次 | 供应商规格或 SDS；批次单；源测试或监测 QA；控制日志；残余物分析；碳平衡工作表 |
-| `cp_manufacturing_emissions` | `manufacture_uncoated_part` | 直接化石源二氧化碳 | 连续/定期监测或认可的工厂计算记录 | 排放源；燃料量；碳基准；因子/方法；氧化率；实测排放；运行小时 | 使用监测结果或有文件依据的法规/工厂方法，且不重复上游排放 | kg | 监测/报告间隔 | 所有覆盖热工工序 | 纳入直接燃烧源 | 保留各源原始排放，再以 `cp_final_release` 合格成品质量归一化一次 | 监测 QA；计算文件；燃料记录 |
-| `cp_coating_materials` | `surface_coating` | 未涂覆零件、水、氢氧化钠和涂料 | 批次、仪表、领用、配方、浓度和库存记录 | 零件质量；水表；化学品质量；溶液浓度；涂料领用/退回/回收；固含量 | 对已声明涂装批次的每种材料进行对账 | kg | 每批/领用及期末 | 所有涂装批次 | 纳入涂装线 | 保留各原子流原始净输入，再以 `cp_final_release` 合格成品质量归一化一次 | 批次单；仪表校准；SDS/规范；库存对账 |
-| `cp_coating_energy` | `surface_coating` | 电力和天然气 | 生产线仪表、发票和运行记录 | 表号；读数；单位；运行小时；温度/压力；共用驱动量 | 分表计量或按有文件依据的生产线运行驱动量分配 | MJ; m3 | 计量间隔 | 所有涂装批次 | 纳入涂装线及控制装置 | 保留各能源流原始量，再以 `cp_final_release` 合格成品质量归一化一次 | 校准；发票；分配工作表 |
-| `cp_coating_outputs` | `surface_coating` | 涂装分总成或单件零件、废涂料、碱性漂洗废水和废碱性槽液 | 称量、批次、槽液、废物联单和排放记录 | 产品形态；涂装件质量；不合格或返工质量；废物质量；水质量；槽液库存；pH；浓度；污染物；含水率；去向 | 分别计量每项输出；核对槽液期初、补加、保留库存、再生、排放和内部返回 | kg | 每批、每次换槽或每次外运 | 所有涂装批次 | 纳入涂装线 | 保留各原子流原始输出，再以 `cp_final_release` 合格成品质量归一化一次 | 放行记录；秤检查；槽液平衡；废物/排放联单；实验室结果 |
-| `cp_coating_emissions` | `surface_coating` | NMVOC 和直接化石源二氧化碳 | 烟囱/无组织监测、涂料质量平衡、控制装置和燃料记录 | 涂料/溶剂组成；使用量；收集量；去除效率；实测排放；燃料；方法 | 使用一种有文件依据且获工厂认可的方法，避免 NMVOC 总量与物种重复计算 | kg | 每批和报告间隔 | 所有涂装批次及固化运行 | 施涂、流平、固化、控制、烟囱和无组织点 | 保留各原子流原始排放，再以 `cp_final_release` 合格成品质量归一化一次 | 监测 QA；配方数据；控制日志；计算文件 |
-| `cp_final_release` | `final_release` | 未涂覆、涂装分总成或涂装单件路线输入；合格参考产品；外运最终不合格件 | 检验、不合格、返工、批次谱系、外运和校准秤记录 | 零件 ID；图纸/版本；路线；产品形态；涂覆状态；输入质量；合格质量；不合格质量；内部返工返回；外运不合格件；批次；场址 | 将合格与不合格产出关联至且仅关联至一条路线，称量产品净质量，并区分内部返工与外运不合格件 | kg | 每批 | 所有代表批次 | 所有纳入放行地点 | 以合格成品质量作为所有归一化交换的唯一分母；保留不合格与返工质量供转移平衡 | 检验放行；不合格和返工记录；秤校准；批次谱系；废物或回收联单 |
+| `cp_manufacturing_materials` | `manufacture_uncoated_part` | 路线特定金属输入 | 地磅、ERP 领料、采购和库存记录 | 材料身份；牌号；期初库存；接收；领用；退回；期末库存；内部回用 | 每种合金/形态分别与覆盖批次对账。保留期初 + 接收 - 期末 - 退回并排除经核实内部循环的原始量，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每次接收/领用及期末 | 所有覆盖批次和报告期 | 所有纳入制造场址 | 每 1 kg 参考流 | 校准秤；供应商证书；库存对账 |
+| `cp_manufacturing_energy` | `manufacture_uncoated_part` | 电力和天然气 | 计量表、发票和分配记录 | 表号；期初/期末读数；单位；燃料；温度/压力；共用驱动量 | 优先直接分表计量，否则采用有文件依据的因果分配。保留路线原始量，再以 `cp_final_release` 合格成品质量归一化一次 | MJ; m3 | 计量间隔或发票期 | 完整报告期 | 纳入路线设备和共用服务 | 每 1 kg 参考流 | 仪表校准；发票；分配工作表 |
+| `cp_manufacturing_fluids` | `manufacture_uncoated_part` | 氧气、水和切削液 | 仪表、气瓶交付、化学品领用和库存记录 | 物质；配方；浓度；数量；退回；库存变化；循环量 | 分开记录每种物质，仅计算边界净输入。保留各物质原始净输入，再以 `cp_final_release` 合格成品质量归一化一次 | m3; kg | 每次领用/交付及期末 | 所有覆盖批次 | 纳入制造工序 | 每 1 kg 参考流 | 交付单；仪表检查；浓度证书 |
+| `cp_foundry_materials` | `manufacture_uncoated_part` | 铸铁湿型砂造型用硅砂、膨润土和煤粉 | 采购、批次、砂处理系统、库存和再生记录 | 材料身份；牌号；新增补充量；内部再生量；粘结剂/添加剂配方；期初/期末库存 | 每项原子造型材料分别对账，并从新边界输入中排除内部再生砂。保留各材料新增补充原始量，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每批及期末 | 所有代表性铸铁湿型砂批次 | 纳入场内湿型砂制备 | 每 1 kg 参考流 | 供应商规范；批次单；库存和再生对账 |
+| `cp_forging_outputs` | `manufacture_uncoated_part` | 锻造飞边、不合格低合金钢锻件和锻造氧化皮 | 生产、切边、氧化皮箱、不合格、回收和外运记录 | 输出身份；质量；合金；来源工序；不合格原因；内部返回；去向 | 分别称量各项输出；区分外运材料与内部返工或回炉。保留各原子流原始质量，扣除有记录的内部返回，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每批或每次外运 | 所有代表性闭式模锻批次 | 纳入场内锻造工序 | 每 1 kg 参考流 | 校准秤；不合格日志；回收或废物联单 |
+| `cp_foundry_outputs` | `manufacture_uncoated_part` | 废硅砂型砂、铸造炉渣或浮渣和不合格铸铁铸件 | 型砂再生、炉窑、不合格、称量、回收和外运记录 | 输出身份；质量；炉型；炉料；粘结剂；污染物；含水率；内部返回；去向 | 扣除有记录的场内型砂再生或金属回炉后，分别称量各项输出。保留各原子流原始质量，扣除有记录的内部返回，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每批或每次外运 | 所有代表性铸铁湿型砂批次 | 纳入场内铸造工序 | 每 1 kg 参考流 | 再生平衡；炉窑日志；不合格日志；废物或回收联单 |
+| `cp_manufacturing_outputs` | `manufacture_uncoated_part` | 合格未涂覆零件、板材路线废料、铸铁机加工切屑和废切削液 | 生产、称量、废物联单和回收记录 | 产出身份；质量；合金；不合格原因；含水/含油率；内部回用；去向 | 分别称量合格产出和每项废物流。保留各流身份原始质量，扣除有记录的内部回用，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每批或每次外运 | 所有覆盖批次 | 纳入制造工序 | 每 1 kg 参考流 | 校准秤；生产放行；废物联单 |
+| `cp_route_particulate` | `manufacture_uncoated_part` | 锻造和铸造工序直接颗粒物 | 烟囱和无组织监测、源测试、控制装置和运行记录 | 路线；排放源；工序；粒径基准；实测排放；收集；控制效率；运行小时 | 使用一种有文件依据且获工厂认可的方法，分别量化锻造和铸造源的残余排放。保留各路线及排放源原始排放，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 监测或报告间隔 | 所有代表性场内锻造或铸造工序 | 纳入排放源、收集、控制、烟囱和无组织点 | 每 1 kg 参考流 | 监测 QA；源测试报告；控制日志；计算文件 |
+| `cp_foundry_additive_gases` | `manufacture_uncoated_part` | 含碳湿型砂添加剂产生的一氧化碳、化石源二氧化碳、苯、甲苯和二甲苯 | 型砂配方、添加剂领用、铸造批次、烟囱和无组织监测、收集/治理及残余物表征记录 | 添加剂标识；煤阶或替代物；化石源和生物源碳比例；批次质量；浇注/冷却/落砂排放源；物种及异构体基准；收集量；销毁效率；留存碳；残余排放；运行小时 | 首先记录实际型砂配方。存在煤粉或含碳替代物时，分别量化治理后各适用具名物种的烟囱和无组织残余排放；不存在时保留配方证据说明不适用。不得依据一氧化碳或总有机物测量值推算其他单一物种。保留物种特定原始排放和碳去向项，闭合 `calc_foundry_additive_carbon_fate`，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每次配方、批次和监测/报告间隔 | 所有代表性场内铸铁湿型砂批次 | 声明产品系统内的型砂制备、浇注、冷却、落砂、收集、治理、烟囱、无组织点、留存型砂和外运残余物 | 每 1 kg 参考流 | 供应商规格或 SDS；批次单；源测试或监测 QA；控制日志；残余物分析；碳平衡工作表 |
+| `cp_manufacturing_emissions` | `manufacture_uncoated_part` | 直接化石源二氧化碳 | 连续/定期监测或认可的工厂计算记录 | 排放源；燃料量；碳基准；因子/方法；氧化率；实测排放；运行小时 | 使用监测结果或有文件依据的法规/工厂方法，且不重复上游排放。保留各源原始排放，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 监测/报告间隔 | 所有覆盖热工工序 | 纳入直接燃烧源 | 每 1 kg 参考流 | 监测 QA；计算文件；燃料记录 |
+| `cp_coating_materials` | `surface_coating` | 未涂覆零件、水、氢氧化钠和涂料 | 批次、仪表、领用、配方、浓度和库存记录 | 零件质量；水表；化学品质量；溶液浓度；涂料领用/退回/回收；固含量 | 对已声明涂装批次的每种材料进行对账。保留各原子流原始净输入，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每批/领用及期末 | 所有涂装批次 | 纳入涂装线 | 每 1 kg 参考流 | 批次单；仪表校准；SDS/规范；库存对账 |
+| `cp_coating_energy` | `surface_coating` | 电力和天然气 | 生产线仪表、发票和运行记录 | 表号；读数；单位；运行小时；温度/压力；共用驱动量 | 分表计量或按有文件依据的生产线运行驱动量分配。保留各能源流原始量，再以 `cp_final_release` 合格成品质量归一化一次 | MJ; m3 | 计量间隔 | 所有涂装批次 | 纳入涂装线及控制装置 | 每 1 kg 参考流 | 校准；发票；分配工作表 |
+| `cp_coating_outputs` | `surface_coating` | 涂装分总成或单件零件、废涂料、碱性漂洗废水和废碱性槽液 | 称量、批次、槽液、废物联单和排放记录 | 产品形态；涂装件质量；不合格或返工质量；废物质量；水质量；槽液库存；pH；浓度；污染物；含水率；去向 | 分别计量每项输出；核对槽液期初、补加、保留库存、再生、排放和内部返回。保留各原子流原始输出，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每批、每次换槽或每次外运 | 所有涂装批次 | 纳入涂装线 | 每 1 kg 参考流 | 放行记录；秤检查；槽液平衡；废物/排放联单；实验室结果 |
+| `cp_coating_emissions` | `surface_coating` | NMVOC 和直接化石源二氧化碳 | 烟囱/无组织监测、涂料质量平衡、控制装置和燃料记录 | 涂料/溶剂组成；使用量；收集量；去除效率；实测排放；燃料；方法 | 使用一种有文件依据且获工厂认可的方法，避免 NMVOC 总量与物种重复计算。保留各原子流原始排放，再以 `cp_final_release` 合格成品质量归一化一次 | kg | 每批和报告间隔 | 所有涂装批次及固化运行 | 施涂、流平、固化、控制、烟囱和无组织点 | 每 1 kg 参考流 | 监测 QA；配方数据；控制日志；计算文件 |
+| `cp_final_release` | `final_release` | 未涂覆、涂装分总成或涂装单件路线输入；合格参考产品；外运最终不合格件 | 检验、不合格、返工、批次谱系、外运和校准秤记录 | 零件 ID；图纸/版本；路线；产品形态；涂覆状态；输入质量；合格质量；不合格质量；内部返工返回；外运不合格件；批次；场址 | 将合格与不合格产出关联至且仅关联至一条路线，称量产品净质量，并区分内部返工与外运不合格件。以合格成品质量作为所有归一化交换的唯一分母；保留不合格与返工质量供转移平衡 | kg | 每批 | 所有代表批次 | 所有纳入放行地点 | 每 1 kg 参考流 | 检验放行；不合格和返工记录；秤校准；批次谱系；废物或回收联单 |
 
 ### 计算规则
 

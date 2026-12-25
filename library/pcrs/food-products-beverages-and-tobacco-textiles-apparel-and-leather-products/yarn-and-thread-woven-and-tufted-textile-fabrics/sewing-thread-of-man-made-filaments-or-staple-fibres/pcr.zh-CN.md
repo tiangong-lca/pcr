@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 缝纫线净质量，不含锥筒/线轴和运输包装 |
 | How well | 满足所声明的纤维家族与组成、长丝或短纤路线、线密度、股数、捻向与捻度、拉伸/伸长等级、整理、颜色状态及包装规格 |
 | How long or cycle | 工厂门一个完整生产批次；不声称与任何使用寿命等效 |
-| reference_flow_link | final_sewing_thread |
+| reference_flow_link | `final_sewing_thread` |
 
 | 字段 | 值 |
 | --- | --- |
-| reference_amount | 1 kg |
+| reference_amount | 1 |
 | reference_product_flow | Yarn `c98c206f-fee3-45d6-9549-b22eeb6b058b` |
 | reference_flow_property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | reference_unit_group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,7 +99,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次实际接收并消耗的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
@@ -114,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次实际接收并消耗的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
@@ -129,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次实际接收并消耗的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
@@ -144,7 +144,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用并消耗的实测质量，扣除有记录的退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
@@ -159,7 +159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次期间生产线电表用量或从工厂总表按物理依据分配的用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
@@ -174,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入生产批次的锥筒实测质量或供应商声明质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -189,7 +189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次消耗的纸箱实测质量或供应商声明质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -207,12 +207,14 @@ sync_with: pcr.en-US.md
 
 记录符合要求的工厂门缝纫线净质量。锥筒/线轴和运输包装质量不得计入参考产品数量。
 
+产出计量　经放行的合格缝纫线实测净质量。
+
 - 选定流：纱 `c98c206f-fee3-45d6-9549-b22eeb6b058b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：经放行的合格缝纫线实测净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output`
@@ -229,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：移交至声明废物管理路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售缝纫线净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_output`
@@ -247,15 +249,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input_records` | `thread_conversion_winding_packaging` | 路线适用纱线和纺织加捻油 | 地磅、仓库领料、发票和退料记录 | 材料身份；如已解析则记录 Tiangong UUID；供应商；批次；纤维组成；期初质量；领用质量；退回质量 | 将采购/仓库记录与批次领退料记录核对 | kg | 每批次；每月核对 | 声明报告期 | 全部范围内转换生产线 | 消耗质量 = 领用质量 - 有记录退回质量；按合格缝纫线产出归一化 | 校准秤记录；供应商规格；库存核对 |
-| `cp_electricity_meter` | `thread_conversion_winding_packaging` | 中压交流电 | 电表和生产时间记录 | 电表期初；电表期末；电压等级；生产线；批次时间；共用负荷分配基准 | 优先直接分表；否则从工厂总表按有文件记录的物理依据分配 | kWh | 每批次或班次；每月核对 | 声明报告期 | 全部范围内转换和包装设备 | 扣除有记录的空载/非产品负荷，以合格缝纫线产出归一化分配 kWh | 电表校准；账单核对；分配工作表 |
-| `cp_packaging_records` | `thread_conversion_winding_packaging` | 聚丙烯锥筒和瓦楞纸箱 | 包装领用、供应商质量规格和退回记录 | 组件身份；组件数量；单位质量；领用数量；退回数量 | 称量代表性组件并核对领用减退回数量 | kg | 每个包装批次 | 声明报告期 | 参考产品所用全部包装 | 组件质量 = 净数量 × 已核实单位质量；按缝纫线净产出归一化 | 秤校准；供应商规格；数量核对 |
+| `cp_material_input_records` | `thread_conversion_winding_packaging` | 路线适用纱线和纺织加捻油 | 地磅、仓库领料、发票和退料记录 | 材料身份；如已解析则记录 Tiangong UUID；供应商；批次；纤维组成；期初质量；领用质量；退回质量 | 将采购/仓库记录与批次领退料记录核对。消耗质量 = 领用质量 - 有记录退回质量；按合格缝纫线产出归一化 | kg | 每批次；每月核对 | 声明报告期 | 全部范围内转换生产线 | 每 1 kg 参考流 | 校准秤记录；供应商规格；库存核对 |
+| `cp_electricity_meter` | `thread_conversion_winding_packaging` | 中压交流电 | 电表和生产时间记录 | 电表期初；电表期末；电压等级；生产线；批次时间；共用负荷分配基准 | 优先直接分表；否则从工厂总表按有文件记录的物理依据分配。扣除有记录的空载/非产品负荷，以合格缝纫线产出归一化分配 kWh | kWh | 每批次或班次；每月核对 | 声明报告期 | 全部范围内转换和包装设备 | 每 1 kg 参考流 | 电表校准；账单核对；分配工作表 |
+| `cp_packaging_records` | `thread_conversion_winding_packaging` | 聚丙烯锥筒和瓦楞纸箱 | 包装领用、供应商质量规格和退回记录 | 组件身份；组件数量；单位质量；领用数量；退回数量 | 称量代表性组件并核对领用减退回数量。组件质量 = 净数量 × 已核实单位质量；按缝纫线净产出归一化 | kg | 每个包装批次 | 声明报告期 | 参考产品所用全部包装 | 每 1 kg 参考流 | 秤校准；供应商规格；数量核对 |
 | `cp_product_output` | `thread_conversion_winding_packaging` | 最终缝纫线 | 成品秤和质量放行记录 | 批次；毛质量；皮重；缝纫线净质量；含水/调湿基准；不合格质量 | 称量放行产品，扣除单独测量的锥筒/线轴和包装皮重 | kg | 每批次 | 声明报告期 | 全部放行参考产品 | 仅汇总合格缝纫线净质量 | 校准秤；质量放行；皮重核实 |
-| `cp_waste_output` | `thread_conversion_winding_packaging` | 合成缝纫线边角料 | 废物箱称重票和转移记录 | 废物身份；来源批次；容器皮重；毛质量；去向；日期 | 称量每次转移并扣除容器皮重 | kg | 每次转移；每月核对 | 声明报告期 | 全部范围内转换生产线 | 按批次汇总边角料净质量，并按合格产出归一化 | 校准秤；转移凭证；质量平衡核对 |
+| `cp_waste_output` | `thread_conversion_winding_packaging` | 合成缝纫线边角料 | 废物箱称重票和转移记录 | 废物身份；来源批次；容器皮重；毛质量；去向；日期 | 称量每次转移并扣除容器皮重。按批次汇总边角料净质量，并按合格产出归一化 | kg | 每次转移；每月核对 | 声明报告期 | 全部范围内转换生产线 | 每 1 kg 参考流 | 校准秤；转移凭证；质量平衡核对 |
 
 ### 计算规则
 

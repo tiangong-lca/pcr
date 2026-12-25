@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 一件成品 |
 | How well | 符合制造商声明的预期用途、调节功能、载荷/性能等级、尺寸规范和质量放行准则 |
 | How long or cycle | 一个制造批次；使用寿命和使用阶段性能不属于本从摇篮到工厂门参考，若用于下游须另行声明 |
-| reference_flow_link | 一件成品的实测净质量把按件计的声明单位连接到按质量计的天工参考产品流 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一件质量放行成品的实测净质量（kg），不含运输包装 |
+| 参考数量 | M |
 | 参考产品流 | 医疗、外科、牙科或兽医用的家具，理发椅及类似有旋转、可躺及升降的椅子 `e39dcb5d-76b1-4daa-b234-4016b382ad57` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品子类型和预期用途；型号/配置；手动、液压、气动或电动调节路线；所含电气/电子和牙科设备部件；软包和表面处理规范；载荷/性能等级；产品净质量；包装配置和质量；制造场址和地理范围；报告期；新制或已声明的再制造市场状态 |
 
 构建前景数据包时，`必需限定信息` 中每一项都必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息意味着参考流定义不完整。
+
+产品及交付条件　一件成品的实测净质量把按件计的声明单位连接到按质量计的天工参考产品流
+
+计量口径　一件质量放行成品的实测净质量（kg），不含运输包装
 
 ## 4. 计量与单位规则
 
@@ -57,6 +61,7 @@ sync_with: pcr.en-US.md
 | `electricity_energy_basis` | 采购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表读数，按声明的精确单位恒等关系将计费电能换算为 MJ，并披露电网地理范围、电压等级和损耗边界。 |
 | `gas_volume_basis` | 气态天然气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录计量气体体积以及计费或参考温度和压力；不得混合未经修正体积和标准体积。 |
 | `one_item_normalization` | 全部清单行 | 行特定 | 行特定 | 对同一报告期内的每项交换进行分配或计算，然后归一化到一件合格成品并披露其净质量。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -105,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件合格产品的实测领用质量减去有记录的未用退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_components`
@@ -120,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件合格产品的实测领用质量减去有记录的未用退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_components`
@@ -135,7 +140,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件合格产品的实测领用质量减去有记录的未用退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_components`
@@ -150,7 +155,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件合格产品所含泡沫实测质量，包括废料分拣前可归属的切割损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行软包产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_components`
@@ -165,7 +170,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件合格产品所含供货织物实测质量加可归属的切割损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行软包产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_components`
@@ -180,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件合格产品所装执行器的实测或供应商文件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行电动调节产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_components`
@@ -195,7 +200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件合格产品所装液压缸的实测或供应商文件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行液压调节产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_components`
@@ -210,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：统计已安装螺钉件数，并按批次特定实测或供应商文件质量换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_components`
@@ -225,7 +230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或将报告期电表量分配给合格制造产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -250,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量产生的废钢并扣除有记录的内部回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_scrap`
@@ -265,7 +270,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量产生的铝废料并扣除有记录的内部回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一件含制造铝材的质量放行产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_scrap`
@@ -288,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发出涂料质量减去回收到同一过程的涂料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：一件成品的一套合格涂装部件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_materials`
@@ -303,7 +308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按溶液质量和实测浓度计算加入的有效氢氧化钠质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：一件成品的一套合格处理部件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_materials`
@@ -318,7 +323,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量水质量，或以有文件记录的密度将体积换算为质量并分配给处理部件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：一件成品的一套合格处理部件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_utilities`
@@ -333,7 +338,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量并修正到所声明参考条件的天然气体积，分配给合格涂装部件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：一件成品的一套合格处理部件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_utilities`
@@ -348,7 +353,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或将报告期电表量分配给合格处理部件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：一件成品的一套合格处理部件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_utilities`
@@ -373,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放质量，或按有文件记录的密度将体积换算为质量并分配给处理部件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：一件成品的一套合格处理部件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_wastes`
@@ -388,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转移至已声明处理去向的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：一件成品的一套合格涂装部件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_wastes`
@@ -400,12 +405,14 @@ sync_with: pcr.en-US.md
 
 仅记录场内天然气燃烧直接排放的化石源二氧化碳；本基本流不含天然气上游和外购电力排放。
 
+原始记录基准　一件成品的一套合格处理部件。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气排放质量，或按场址燃料碳平衡计算并分配给合格处理部件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：一件成品的一套合格处理部件
+- 归一化基准：每个参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_direct_emissions`
@@ -426,7 +433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件发运产品所消耗纸箱的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件已包装成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -441,7 +448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一件发运产品所消耗 PE-LD 薄膜的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一件已包装成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -456,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测托盘质量乘以有文件记录的单件发运产品分配份额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一件已包装成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_components`
@@ -471,7 +478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或将报告期电表量分配给质量放行产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -489,12 +496,14 @@ sync_with: pcr.en-US.md
 
 仅在完整产品通过声明的出厂质量和调节功能测试后记录该产品。
 
+产出计量　一件质量放行成品的实测净质量，不含运输包装。
+
 - 选定流：医疗、外科、牙科或兽医用的家具，理发椅及类似有旋转、可躺及升降的椅子 `e39dcb5d-76b1-4daa-b234-4016b382ad57`
 - 流属性/单位：Mass / kg
-- 数量规则：一件质量放行成品的实测净质量，不含运输包装
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一件质量放行成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_product_release`
@@ -520,15 +529,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_components` | `material_fabrication` | 每种具名采购材料或部件 | 经批准材料清单、领退料记录、供应商规格、复核称重 | 型号；批次；物料代码；件数；领用质量；退料质量；装入质量；供应商质量 | 将生产订单与库存领退料核对，并通过称重核实件数到质量的换算 | kg 和件数 | 每个生产订单；每月核对 | 代表性报告年度或声明生产批次 | 数据集内全部制造场址 | 汇总合格产品净领用质量并按质量放行件数归一化 | 经批准 BOM 版本、校准秤记录、供应商证明、库存核对 |
-| `cp_process_electricity` | `material_fabrication`; `assembly_testing_packaging` | 外购电力 | 分表、总表和生产日志 | 表计起止；倍率；过程；运行时间；合格件数 | 读取专用分表，或用有文件记录的物理驱动因子分配场址总表 | MJ | 每月及生产批次边界 | 与生产产出相同期间 | 报告场址边界 | 扣除有记录的非生产负荷，按过程分配并按合格件归一化 | 表计校准/状态、发票核对、分配工作表 |
-| `cp_fabrication_scrap` | `material_fabrication` | 每种具名金属废料 | 磅单、废料箱日志、转移联单 | 材料身份；毛重；皮重；净重；内部回用；去向 | 称量分类废料并与材料质量平衡核对 | kg | 每次转移；每月核对 | 与材料消耗相同期间 | 报告场址制造区域 | 按材料汇总净外运量并按合格件归一化 | 校准秤、转移文件、质量平衡核查 |
-| `cp_surface_materials` | `surface_treatment` | 每种具名涂料或槽液化学品 | 采购、领用、浓度和回收记录 | 产品身份；溶液质量；有效浓度；领用质量；回收质量；批次 | 核对化学品/涂料领用与回收，适用时计算有效物质量 | kg | 每次槽液配制或涂装批次 | 与已处理产出相同期间 | 场内表面处理边界 | 汇总净消耗质量，分配给合格处理部件 | SDS/产品规格、浓度检测、库存核对 |
-| `cp_surface_utilities` | `surface_treatment` | 工艺用水、天然气和电力 | 水/气/电表及处理日志 | 表计起止；修正系数；参考条件；处理批次；合格产出 | 使用专用表计或有文件记录的因果分配 | kg、m3 和 MJ | 可计量时逐批；至少每月 | 与表面处理产出相同期间 | 场内表面处理边界 | 修正单位/参考条件，分配给合格处理部件并按件归一化 | 表计校准/状态、发票、批次记录 |
-| `cp_surface_wastes` | `surface_treatment` | 每种具名废水或涂料废物 | 排放表、罐体/磅单、联单 | 废物身份；数量；密度；处理；去向；日期 | 计量或称量每种分类废物并与投入核对 | kg | 每次排放/转移；每月核对 | 与表面处理投入相同期间 | 从场内产生点到第一废物接收方 | 按废物身份汇总实际外运质量并按件归一化 | 排放记录、密度测量、废物联单、质量平衡核查 |
-| `cp_surface_direct_emissions` | `surface_treatment` | 化石源二氧化碳直接排放 | 烟气测量或场址燃料碳平衡 | 烟气流量；浓度；时间；气体体积；燃料碳含量；氧化基准；分配驱动因子 | 测量烟气排放质量，或根据计量燃料及有文件记录的碳平衡计算 | kg | 每次测试或报告期 | 与固化燃料相同期间 | 场内直接排放边界 | 仅计算直接化石 CO2 并分配给合格处理部件 | 仪器校准、燃料实验室数据、计算工作表 |
-| `cp_packaging_components` | `assembly_testing_packaging` | 每种具名包装组件 | 包装 BOM、领用记录、复核称重、复用日志 | 组件身份；件数；单件质量；消耗质量；复用次数；产品件数 | 称量包装，或将领用件数乘以经核实单件质量 | kg 和件数 | 每种包装配置；每月核对 | 与发运产出相同期间 | 报告场址包装边界 | 按组件和有文件记录的复用情况计算每件发运产品的分配质量 | 经批准包装 BOM、秤记录、托盘复用日志 |
+| `cp_bom_components` | `material_fabrication` | 每种具名采购材料或部件 | 经批准材料清单、领退料记录、供应商规格、复核称重 | 型号；批次；物料代码；件数；领用质量；退料质量；装入质量；供应商质量 | 将生产订单与库存领退料核对，并通过称重核实件数到质量的换算。汇总合格产品净领用质量并按质量放行件数归一化 | kg 和件数 | 每个生产订单；每月核对 | 代表性报告年度或声明生产批次 | 数据集内全部制造场址 | 每个参考流 | 经批准 BOM 版本、校准秤记录、供应商证明、库存核对 |
+| `cp_process_electricity` | `material_fabrication`; `assembly_testing_packaging` | 外购电力 | 分表、总表和生产日志 | 表计起止；倍率；过程；运行时间；合格件数 | 读取专用分表，或用有文件记录的物理驱动因子分配场址总表。扣除有记录的非生产负荷，按过程分配并按合格件归一化 | MJ | 每月及生产批次边界 | 与生产产出相同期间 | 报告场址边界 | 每个参考流 | 表计校准/状态、发票核对、分配工作表 |
+| `cp_fabrication_scrap` | `material_fabrication` | 每种具名金属废料 | 磅单、废料箱日志、转移联单 | 材料身份；毛重；皮重；净重；内部回用；去向 | 称量分类废料并与材料质量平衡核对。按材料汇总净外运量并按合格件归一化 | kg | 每次转移；每月核对 | 与材料消耗相同期间 | 报告场址制造区域 | 每个参考流 | 校准秤、转移文件、质量平衡核查 |
+| `cp_surface_materials` | `surface_treatment` | 每种具名涂料或槽液化学品 | 采购、领用、浓度和回收记录 | 产品身份；溶液质量；有效浓度；领用质量；回收质量；批次 | 核对化学品/涂料领用与回收，适用时计算有效物质量。汇总净消耗质量，分配给合格处理部件 | kg | 每次槽液配制或涂装批次 | 与已处理产出相同期间 | 场内表面处理边界 | 每个参考流 | SDS/产品规格、浓度检测、库存核对 |
+| `cp_surface_utilities` | `surface_treatment` | 工艺用水、天然气和电力 | 水/气/电表及处理日志 | 表计起止；修正系数；参考条件；处理批次；合格产出 | 使用专用表计或有文件记录的因果分配。修正单位/参考条件，分配给合格处理部件并按件归一化 | kg、m3 和 MJ | 可计量时逐批；至少每月 | 与表面处理产出相同期间 | 场内表面处理边界 | 每个参考流 | 表计校准/状态、发票、批次记录 |
+| `cp_surface_wastes` | `surface_treatment` | 每种具名废水或涂料废物 | 排放表、罐体/磅单、联单 | 废物身份；数量；密度；处理；去向；日期 | 计量或称量每种分类废物并与投入核对。按废物身份汇总实际外运质量并按件归一化 | kg | 每次排放/转移；每月核对 | 与表面处理投入相同期间 | 从场内产生点到第一废物接收方 | 每个参考流 | 排放记录、密度测量、废物联单、质量平衡核查 |
+| `cp_surface_direct_emissions` | `surface_treatment` | 化石源二氧化碳直接排放 | 烟气测量或场址燃料碳平衡 | 烟气流量；浓度；时间；气体体积；燃料碳含量；氧化基准；分配驱动因子 | 测量烟气排放质量，或根据计量燃料及有文件记录的碳平衡计算。仅计算直接化石 CO2 并分配给合格处理部件 | kg | 每次测试或报告期 | 与固化燃料相同期间 | 场内直接排放边界 | 每个参考流 | 仪器校准、燃料实验室数据、计算工作表 |
+| `cp_packaging_components` | `assembly_testing_packaging` | 每种具名包装组件 | 包装 BOM、领用记录、复核称重、复用日志 | 组件身份；件数；单件质量；消耗质量；复用次数；产品件数 | 称量包装，或将领用件数乘以经核实单件质量。按组件和有文件记录的复用情况计算每件发运产品的分配质量 | kg 和件数 | 每种包装配置；每月核对 | 与发运产出相同期间 | 报告场址包装边界 | 每个参考流 | 经批准包装 BOM、秤记录、托盘复用日志 |
 | `cp_reference_product_release` | `assembly_testing_packaging` | 参考产品 | 最终质量放行、功能测试和称重记录 | 序列号/型号；配置；净质量；测试结果；处置；日期 | 按要求称量每个型号样本或每件产品，仅计入合格放行产出 | kg 和件数 | 每件或有统计依据的批次 | 完整报告期 | 数据集内全部场址和型号 | 汇总放行净质量和件数，报告单件质量及变异性 | 校准秤、签署测试记录、不符合项日志 |
+| `cp_accepted_unit_mass` | `assembly_testing_packaging` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
 
 ### 计算规则
 
@@ -540,6 +550,7 @@ sync_with: pcr.en-US.md
 | `calc_process_allocation` | 共用公用工程表计 | 单件过程交换 = 修正后报告期过程数量 × 因果分配份额 ÷ 合格件数 | 修正表计量；分配驱动因子；合格件数 | 行单位/件 |  |
 | `calc_surface_fossil_co2` | 固化直接排放 | 使用实测烟气质量，或按计量天然气和有文件记录的燃料碳平衡计算化石 CO2；排除上游供应和电力排放 | 烟气数据或修正气量；燃料碳含量；氧化基准；分配驱动因子 | kg 化石 CO2/件 |  |
 | `calc_mass_balance` | 制造和表面处理 | 将具名材料投入与产品含量、内部退回、具名废物和有记录的库存变化核对，并调查无法解释的差异 | 投入、退回、产品、废物和库存变化质量 | 质量平衡闭合及异常记录 |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

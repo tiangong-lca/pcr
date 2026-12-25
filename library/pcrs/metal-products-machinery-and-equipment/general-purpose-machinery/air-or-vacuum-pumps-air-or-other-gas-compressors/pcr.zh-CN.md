@@ -38,11 +38,11 @@ sync_with: pcr.en-US.md
 | How much | 不含运输包装的 1 kg 质量放行成品设备净质量 |
 | How well | 声明产品类型、工作原理、工作气体、润滑状态、额定流量或抽气速率、进口与出口压力或基础压力、输入功率以及适用的工厂试验方法 |
 | How long or cycle | 一次完整制造及工厂放行事件；不包括使用寿命期服务 |
-| reference_flow_link | `rf_finished_pump_or_compressor` |
+| reference_flow_link | `out_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 制造商大门处 1 kg 成品设备净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 全封闭制冷压缩机 `a2a3427c-5d93-494b-a1fd-bcab42fea432` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 覆盖产品类型；型号/系列；工作原理；工作气体或用途；喷油或无油状态；驱动与控制配置；额定流量、容量或抽气速率；进口与出口压力或基础压力；试验气体与试验条件；额定输入功率；所含附件；净干质量；工厂加注流体质量；包装状态；制造地域；生产期间 |
 
 构建前景数据包时，所有`必需限定信息`必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。适用时，压缩机性能声明应标识与 ISO 1217 相容的试验条件；适用时，真空泵声明应标识 ISO 21360-1 的性能量和方法。超出这两项标准范围的限定信息应声明制造商试验方法。
+
+产品及交付条件　`rf_finished_pump_or_compressor`
+
+计量口径　制造商大门处 1 kg 成品设备净质量
 
 ## 4. 计量与单位规则
 
@@ -108,7 +112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于已声明产品输出的供货状态铸铁质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_procurement`
@@ -123,7 +127,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于已声明产品输出的供货状态碳素钢质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_procurement`
@@ -138,7 +142,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于已声明产品输出的供货状态铝合金质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_procurement`
@@ -153,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量纳入已声明产品输出的绕组线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_procurement`
@@ -186,7 +190,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于范围内机加工和零件清洗的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_cleaning_records`
@@ -201,7 +205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量供应给零件清洗的工艺用水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_cleaning_records`
@@ -216,7 +220,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量新鲜压缩机清洗油投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_cleaning_records`
@@ -231,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量氢氧化钠产品质量，溶液产品同时记录浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_cleaning_records`
@@ -256,7 +260,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往已声明废物管理路线的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_cleaning_records`
@@ -271,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景边界的废油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_cleaning_records`
@@ -286,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景过程的清洗废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_cleaning_records`
@@ -309,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已声明参考条件计量天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_operations_records`
@@ -324,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已声明参考条件计量工业氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_operations_records`
@@ -351,7 +355,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟气实测，或与计量天然气及有记录燃料组成核对的场址特定计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_air_emissions`
@@ -372,7 +376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于装配、工厂试验和包装的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_test_energy`
@@ -387,7 +391,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量每种发运产品配置安装的瓦楞纸板质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -402,7 +406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测托盘质量除以有记录的产品数量；可重复使用托盘还应除以有记录的使用次数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -417,7 +421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量每种发运产品配置安装的聚乙烯薄膜质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -435,12 +439,14 @@ sync_with: pcr.en-US.md
 
 记录通过已声明工厂放行试验的成品设备净质量。Tiangong 身份是精确的质量基准代表产品“全封闭制冷压缩机”；其他覆盖设备类型保留其已声明类型限定信息。
 
+产出计量　1 kg 质量放行成品设备净质量。
+
 - 选定流：全封闭制冷压缩机 `a2a3427c-5d93-494b-a1fd-bcab42fea432`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 质量放行成品设备净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：参考流输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-2025`；`us-doe-10-cfr-431-app-a-2024`；`din-iso-21360-1-2025`
@@ -460,16 +466,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_procurement` | `material_component_preparation` | 产品特定物料清单投入 | 放行物料清单、采购收货、库存领料 | 材料名称；牌号；供应商状态；领料总量；退料；纳入质量；产品型号；批次输出 | 将放行物料清单及称量领退料与生产批次核对 | kg | 每批次或生产订单 | 代表性生产期，通常至少 12 个月；新型号则采用全部可用生产期 | 范围内每个制造场址 | 汇总净纳入及可归属领料质量，再按净合格输出归一化 | 已批准物料清单版本；秤校准；采购与库存核对 |
-| `cp_machining_cleaning_records` | `machining_parts_cleaning` | 机加工能源、清洗投入及过程废物 | 分表、批次日志、化学品领料、水表、废物转移记录 | 电力；水；清洗油；氢氧化钠产品与浓度；批次号；机器小时；钢废料；废油；废水；处理路线 | 读取仪表，并按批次或因果运行时间核对耗材领用和废物联单 | kg；MJ | 每批、班次或仪表区间 | 与产品输出相同期间 | 每个实施该作业的场址 | 扣除有记录的非生产用量，按因果机器时间或产量分配，并按净合格输出归一化 | 仪表校准；槽液日志；废物联单；物料平衡审查 |
-| `cp_thermal_operations_records` | `thermal_joining_surface_operations` | 热作业气体投入 | 气表、气瓶领用、生产日志 | 天然气体积；氧气体积；参考条件；纯度；运行小时；批次输出 | 将气表或气瓶更换与生产订单核对 | m3 | 每批次或仪表区间 | 与产品输出相同期间 | 每个实施该作业的场址 | 转换至统一声明体积基准，按因果作业时间或产量分配，并按净合格输出归一化 | 仪表证书；供应商证书；生产日志 |
-| `cp_direct_air_emissions` | `thermal_joining_surface_operations` | 直接化石源二氧化碳 | 烟气实测或场址排放记录 | CO2 质量或浓度与流量；天然气体积；燃料组成；运行小时；批次输出 | 有条件时采用直接测量；否则保留场址采用的独立、有来源计算记录 | kg | 每个监测期间 | 与热作业投入相同期间 | 范围内每个直接排放源 | 与燃料记录核对并按净合格输出归一化 | 监测报告；仪器校准；燃料证书；计算表 |
-| `cp_assembly_test_energy` | `assembly_testing_packaging` | 装配与放行试验电力 | 分表、试验台日志、生产计数 | 电力；产品型号；试验持续时间；试验气体；进口/出口/基础压力；额定流量或抽气速率；合格输出 | 将试验台和装配能耗关联至放行序列号或生产批次 | MJ | 每批次或试验序列 | 与产品输出相同期间 | 每个装配与试验场址 | 仅在不合格试验能耗及其产品处理另有记录时才排除；按净合格输出归一化 | 校准仪表；试验报告；序列号追溯 |
-| `cp_packaging_records` | `assembly_testing_packaging` | 已安装发运包装 | 包装规范、领用记录、称量记录、托盘台账 | 纸板质量；托盘标准与质量；薄膜聚合物与质量；每托产品数；有记录托盘使用次数；损失 | 称量已批准包装配置，并将包装领用与发运件数核对 | kg | 每种包装设计及每次变更 | 研究期内现行包装配置 | 范围内每种发运配置 | 按记录的产品数和使用次数分配共用及可重复使用包装，再按产品净质量归一化 | 已批准包装规范；秤校准；托盘追踪记录 |
+| `cp_bom_procurement` | `material_component_preparation` | 产品特定物料清单投入 | 放行物料清单、采购收货、库存领料 | 材料名称；牌号；供应商状态；领料总量；退料；纳入质量；产品型号；批次输出 | 将放行物料清单及称量领退料与生产批次核对。汇总净纳入及可归属领料质量，再按净合格输出归一化 | kg | 每批次或生产订单 | 代表性生产期，通常至少 12 个月；新型号则采用全部可用生产期 | 范围内每个制造场址 | 每 1 kg 参考流 | 已批准物料清单版本；秤校准；采购与库存核对 |
+| `cp_machining_cleaning_records` | `machining_parts_cleaning` | 机加工能源、清洗投入及过程废物 | 分表、批次日志、化学品领料、水表、废物转移记录 | 电力；水；清洗油；氢氧化钠产品与浓度；批次号；机器小时；钢废料；废油；废水；处理路线 | 读取仪表，并按批次或因果运行时间核对耗材领用和废物联单。扣除有记录的非生产用量，按因果机器时间或产量分配，并按净合格输出归一化 | kg；MJ | 每批、班次或仪表区间 | 与产品输出相同期间 | 每个实施该作业的场址 | 每 1 kg 参考流 | 仪表校准；槽液日志；废物联单；物料平衡审查 |
+| `cp_thermal_operations_records` | `thermal_joining_surface_operations` | 热作业气体投入 | 气表、气瓶领用、生产日志 | 天然气体积；氧气体积；参考条件；纯度；运行小时；批次输出 | 将气表或气瓶更换与生产订单核对。转换至统一声明体积基准，按因果作业时间或产量分配，并按净合格输出归一化 | m3 | 每批次或仪表区间 | 与产品输出相同期间 | 每个实施该作业的场址 | 每 1 kg 参考流 | 仪表证书；供应商证书；生产日志 |
+| `cp_direct_air_emissions` | `thermal_joining_surface_operations` | 直接化石源二氧化碳 | 烟气实测或场址排放记录 | CO2 质量或浓度与流量；天然气体积；燃料组成；运行小时；批次输出 | 有条件时采用直接测量；否则保留场址采用的独立、有来源计算记录。与燃料记录核对并按净合格输出归一化 | kg | 每个监测期间 | 与热作业投入相同期间 | 范围内每个直接排放源 | 每 1 kg 参考流 | 监测报告；仪器校准；燃料证书；计算表 |
+| `cp_assembly_test_energy` | `assembly_testing_packaging` | 装配与放行试验电力 | 分表、试验台日志、生产计数 | 电力；产品型号；试验持续时间；试验气体；进口/出口/基础压力；额定流量或抽气速率；合格输出 | 将试验台和装配能耗关联至放行序列号或生产批次。仅在不合格试验能耗及其产品处理另有记录时才排除；按净合格输出归一化 | MJ | 每批次或试验序列 | 与产品输出相同期间 | 每个装配与试验场址 | 每 1 kg 参考流 | 校准仪表；试验报告；序列号追溯 |
+| `cp_packaging_records` | `assembly_testing_packaging` | 已安装发运包装 | 包装规范、领用记录、称量记录、托盘台账 | 纸板质量；托盘标准与质量；薄膜聚合物与质量；每托产品数；有记录托盘使用次数；损失 | 称量已批准包装配置，并将包装领用与发运件数核对。按记录的产品数和使用次数分配共用及可重复使用包装，再按产品净质量归一化 | kg | 每种包装设计及每次变更 | 研究期内现行包装配置 | 范围内每种发运配置 | 每 1 kg 参考流 | 已批准包装规范；秤校准；托盘追踪记录 |
 | `cp_finished_output` | `assembly_testing_packaging` | 质量放行产品输出 | 校准秤及放行记录 | 产品型号；序列号或批次；净干质量；加注流体质量；附件；包装质量；合格/不合格结果；试验方法 | 对不含运输包装的质量放行产品称重，并关联工厂试验结果 | kg | 每件或统计控制批次 | 与全部前景投入相同期间 | 每个最终装配场址 | 仅汇总净合格输出，并保留不合格产品处理记录 | 秤校准；放行证书；工厂试验报告 |
 
 ### 计算规则

@@ -101,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入过程中领用的接收状态实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_core_fabrication_batch`
@@ -115,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用于绕组的接收状态实测线材质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_core_fabrication_batch`
@@ -129,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于纳入制造过程的供应发票、气瓶平衡或经校准仪表体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_core_fabrication_batch`
@@ -143,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期过程分表电量或可审计设备负荷计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_core_fabrication_batch`
@@ -161,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：作为含铁废物移出过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_core_fabrication_batch`
@@ -175,7 +175,7 @@ sync_with: pcr.en-US.md
 - 数量规则：作为铜废料移出过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_core_fabrication_batch`
@@ -195,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用于合格单元的线路板实测质量加可归属报废量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_batch`
@@ -209,7 +209,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期过程分表电量或可审计设备负荷计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_batch`
@@ -227,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从电子装配移交的印制线路板废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_batch`
@@ -247,7 +247,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经校准的补水和漂洗水仪表读数或槽体平衡记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_batch`
@@ -261,7 +261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或发票溶液质量乘以经核实浓度所得氢氧化钠含量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_batch`
@@ -275,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期过程分表电量或可审计设备负荷计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_batch`
@@ -293,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：移出过程的废水实测质量，或用已记录密度将实测体积换算所得质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_batch`
@@ -313,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期过程分表电量或可审计设备负荷计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_batch`
@@ -326,12 +326,14 @@ sync_with: pcr.en-US.md
 
 仅记录符合所声明配置和工厂验收准则的合格设备。废品和返工在制品不得计入参考产品质量。
 
+产出计量　在工厂门放行的验收合格成套设备实测净质量。
+
 - 选定流：其他未另分类的成套电气设备
 - 流属性/单位：Mass / kg
-- 数量规则：在工厂门放行的验收合格成套设备实测净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 验收合格成套设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_batch`
@@ -346,14 +348,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_core_fabrication_batch` | `core_fabrication_winding` | 电工硅钢、电磁线、工业氧气、电力、废钢、废铜 | 批次领料、仪表、气瓶、发票和废物移交记录 | product_model; batch_id; accepted_product_mass_kg; electrical_steel_kg; magnet_wire_kg; oxygen_m3; oxygen_reference_conditions; electricity_kwh; steel_scrap_kg; copper_scrap_kg; material_state; destination | 将经校准秤表、物料领退和废物转移票据与同一生产批次核对 | kg; m3; kWh | 每批次并按月核对 | 至少连续 12 个代表性月份；按活动生产时覆盖完整活动 | 每个纳入制造和绕组场址 | 汇总可归属记录，将电力换算为 MJ，并除以合格产品净质量 | 校准记录；发票；领退料记录；批次谱系；废物转移票据 |
-| `cp_electronic_assembly_batch` | `electronic_assembly` | 印制线路板、电力、印制线路板废料 | 批次领料、分表、报废和废物移交记录 | product_model; batch_id; accepted_product_mass_kg; board_mass_kg; board_state; electricity_kwh; board_scrap_kg; destination | 将线路板领用、退回、报废、分表读数和废物移交与合格单元核对 | kg; kWh | 每批次并按月核对 | 至少连续 12 个代表性月份或完整生产活动 | 每个纳入电子装配场址 | 汇总可归属记录，将电力换算为 MJ，并除以合格产品净质量 | 秤表校准；物料清单；报废日志；废物转移票据 |
-| `cp_cleaning_batch` | `aqueous_cleaning_surface_prep` | 工艺用水、氢氧化钠、电力、含金属清洗废水 | 仪表、槽体平衡、化学品领用、分析和废物移交记录 | product_model; batch_id; accepted_product_mass_kg; water_kg; sodium_hydroxide_solution_kg; sodium_hydroxide_mass_fraction; electricity_kwh; wastewater_kg_or_m3; density; pH; dissolved_metals; suspended_metals; treatment_state; destination | 将经校准仪表和槽体平衡与化学品领用、实验室分析和废水移交记录核对 | kg; kWh; mass fraction | 每批次或每次换浴并按月核对 | 至少连续 12 个代表性月份或完整生产活动 | 每个纳入清洗和表面预处理场址 | 计算氢氧化钠含量，将电力换算为 MJ；仅用已记录密度将废水体积换算为质量，然后除以合格产品净质量 | 校准；供应商浓度证书；浴槽日志；实验室报告；移交票据 |
-| `cp_final_assembly_batch` | `final_assembly_test` | 最终用电和验收合格成套设备 | 分表、生产放行、称量、测试和返工记录 | product_model; configuration_revision; batch_id; accepted_units; accepted_net_mass_kg; rejected_mass_kg; rework_status; electricity_kwh; test_specification; test_result; packaging_condition | 将经校准产品秤和过程分表与放行及验收测试记录核对 | kg; kWh | 每个放行批次并按月核对 | 至少连续 12 个代表性月份或完整生产活动 | 每个最终装配和验收测试场址 | 将电力换算为 MJ，排除未处置废品和返工在制品，并按合格净质量归一化所有纳入过程合计 | 秤表校准；放行记录；测试报告；受配置控制的物料清单 |
+| `cp_core_fabrication_batch` | `core_fabrication_winding` | 电工硅钢、电磁线、工业氧气、电力、废钢、废铜 | 批次领料、仪表、气瓶、发票和废物移交记录 | product_model; batch_id; accepted_product_mass_kg; electrical_steel_kg; magnet_wire_kg; oxygen_m3; oxygen_reference_conditions; electricity_kwh; steel_scrap_kg; copper_scrap_kg; material_state; destination | 将经校准秤表、物料领退和废物转移票据与同一生产批次核对。汇总可归属记录，将电力换算为 MJ，并除以合格产品净质量 | kg; m3; kWh | 每批次并按月核对 | 至少连续 12 个代表性月份；按活动生产时覆盖完整活动 | 每个纳入制造和绕组场址 | 每 1 kg 参考流 | 校准记录；发票；领退料记录；批次谱系；废物转移票据 |
+| `cp_electronic_assembly_batch` | `electronic_assembly` | 印制线路板、电力、印制线路板废料 | 批次领料、分表、报废和废物移交记录 | product_model; batch_id; accepted_product_mass_kg; board_mass_kg; board_state; electricity_kwh; board_scrap_kg; destination | 将线路板领用、退回、报废、分表读数和废物移交与合格单元核对。汇总可归属记录，将电力换算为 MJ，并除以合格产品净质量 | kg; kWh | 每批次并按月核对 | 至少连续 12 个代表性月份或完整生产活动 | 每个纳入电子装配场址 | 每 1 kg 参考流 | 秤表校准；物料清单；报废日志；废物转移票据 |
+| `cp_cleaning_batch` | `aqueous_cleaning_surface_prep` | 工艺用水、氢氧化钠、电力、含金属清洗废水 | 仪表、槽体平衡、化学品领用、分析和废物移交记录 | product_model; batch_id; accepted_product_mass_kg; water_kg; sodium_hydroxide_solution_kg; sodium_hydroxide_mass_fraction; electricity_kwh; wastewater_kg_or_m3; density; pH; dissolved_metals; suspended_metals; treatment_state; destination | 将经校准仪表和槽体平衡与化学品领用、实验室分析和废水移交记录核对。计算氢氧化钠含量，将电力换算为 MJ；仅用已记录密度将废水体积换算为质量，然后除以合格产品净质量 | kg; kWh; mass fraction | 每批次或每次换浴并按月核对 | 至少连续 12 个代表性月份或完整生产活动 | 每个纳入清洗和表面预处理场址 | 每 1 kg 参考流 | 校准；供应商浓度证书；浴槽日志；实验室报告；移交票据 |
+| `cp_final_assembly_batch` | `final_assembly_test` | 最终用电和验收合格成套设备 | 分表、生产放行、称量、测试和返工记录 | product_model; configuration_revision; batch_id; accepted_units; accepted_net_mass_kg; rejected_mass_kg; rework_status; electricity_kwh; test_specification; test_result; packaging_condition | 将经校准产品秤和过程分表与放行及验收测试记录核对。将电力换算为 MJ，排除未处置废品和返工在制品，并按合格净质量归一化所有纳入过程合计 | kg; kWh | 每个放行批次并按月核对 | 至少连续 12 个代表性月份或完整生产活动 | 每个最终装配和验收测试场址 | 每 1 kg 参考流 | 秤表校准；放行记录；测试报告；受配置控制的物料清单 |
 
 ### 计算规则
 

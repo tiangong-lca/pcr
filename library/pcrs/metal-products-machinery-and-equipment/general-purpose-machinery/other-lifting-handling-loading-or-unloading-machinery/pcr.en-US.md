@@ -42,7 +42,7 @@ Industrial robots, pulley tackle and hoists, winches, capstans, jacks, derricks,
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Other lifting, handling, loading or unloading machinery |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,12 +104,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record delivered carbon-steel plate only when it is an actual product-specific BOM line crossing the foreground boundary. Grade, thickness, surface condition, recycled-content claim and supplier delivery boundary remain required qualifiers.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Carbon steel plate
 - Flow property / unit: Mass / kg
 - Amount rule: Net accepted mass attributable to the reference product from purchase, receipt and inventory-change records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receipts`
@@ -129,12 +131,14 @@ Record delivered carbon-steel plate only when it is an actual product-specific B
 
 Record metered electricity attributable to cutting, forming, welding, machining and local extraction when these operations are in scope.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered consumption or documented allocation of facility electricity to fabrication orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -144,12 +148,14 @@ Record metered electricity attributable to cutting, forming, welding, machining 
 
 Record industrial oxygen only when oxygen-assisted thermal cutting or another documented fabrication operation consumes it.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: Supplier-meter or cylinder-balance volume attributable to in-scope production orders at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -159,12 +165,14 @@ Record industrial oxygen only when oxygen-assisted thermal cutting or another do
 
 Record process water used in machining, cleaning or other fabrication operations only when it crosses the process boundary.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or tank-balance water attributable to in-scope fabrication orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -184,12 +192,14 @@ Record process water used in machining, cleaning or other fabrication operations
 
 Record segregated ferrous offcuts, chips and rejected steel leaving fabrication as post-industrial waste. Treatment route and any sale as a secondary material are disclosed separately from flow identity.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed outgoing scrap plus verified inventory change attributable to in-scope production orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -207,12 +217,14 @@ Record segregated ferrous offcuts, chips and rejected steel leaving fabrication 
 
 Record this atomic coating only when a wet industrial-maintenance coating is applied. Formulation, solids content, mixing losses, supplier and application method remain foreground qualifiers.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Industrial Maintenance Coatings `46c99c8a-0ae9-4be8-972f-a2b9ab3baaf5`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued coating mass minus sealed return and verified inventory change attributable to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -222,12 +234,14 @@ Record this atomic coating only when a wet industrial-maintenance coating is app
 
 Record powder coating only when the product uses that route. Powder recovery and recirculation remain inside the process; only net fresh input crosses the boundary.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Powder Coating `0c581697-0eed-4b86-a070-b94966eb7344`
 - Flow property / unit: Mass / kg
 - Amount rule: Fresh powder issued minus sealed return and verified inventory change attributable to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -237,12 +251,14 @@ Record powder coating only when the product uses that route. Powder recovery and
 
 Record metered electricity for preparation, ventilation, pumping, application, curing and pollution control attributable to the in-scope coating route.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered consumption or documented allocation to surface-finishing orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -252,12 +268,14 @@ Record metered electricity for preparation, ventilation, pumping, application, c
 
 Record gaseous natural gas only when directly consumed for drying, curing or thermal surface-treatment equipment.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered volume attributable to surface finishing at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -267,12 +285,14 @@ Record gaseous natural gas only when directly consumed for drying, curing or the
 
 Record process water used for washing, rinsing or aqueous surface preparation when that route is present.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or tank-balance water attributable to surface preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -292,12 +312,14 @@ Record process water used for washing, rinsing or aqueous surface preparation wh
 
 Record wastewater leaving aqueous preparation or coating support as a single wastewater waste flow. Declare composition, on-site pretreatment, recipient system and destination.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Wastewater `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discharge mass or metered volume converted using documented density, attributable to surface finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -309,12 +331,14 @@ Record wastewater leaving aqueous preparation or coating support as a single was
 
 Record direct NMVOC released after capture and treatment from the wet-coating route. Do not use this row for methane or for solvent retained in product or transferred as waste.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: non-methane volatile organic compounds `08a91e70-3ddc-11dd-a302-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured released NMVOC mass attributable to the wet-coating route, with monitoring basis and treatment operating state retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -324,12 +348,14 @@ Record direct NMVOC released after capture and treatment from the wet-coating ro
 
 Record only direct fossil carbon dioxide from on-site natural-gas combustion for the coating route. Upstream fuel-supply emissions remain in the natural-gas supplier dataset.
 
+Calculation — Direct measured emission or value calculated by `calc_direct_fossil_co2` from collected fuel and site factor records. Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: Direct measured emission or value calculated by `calc_direct_fossil_co2` from collected fuel and site factor records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_records`
@@ -345,12 +371,14 @@ Record only direct fossil carbon dioxide from on-site natural-gas combustion for
 
 Record electricity for mechanical, electrical and hydraulic assembly, controls configuration, functional testing and acceptance checks.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered consumption or documented allocation to assembly and accepted test orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_test_records`
@@ -360,12 +388,14 @@ Record electricity for mechanical, electrical and hydraulic assembly, controls c
 
 Record diesel fuel only for machines or test rigs that combust diesel during in-scope acceptance testing. Grade and biogenic fraction remain foreground qualifiers.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: Tank, issue or calibrated test-bench fuel balance attributable to accepted product tests
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_test_records`
@@ -387,12 +417,14 @@ Record diesel fuel only for machines or test rigs that combust diesel during in-
 
 Record only direct fossil carbon dioxide from in-scope diesel combustion. Upstream diesel-supply emissions remain in the diesel supplier dataset.
 
+Calculation — Direct measured emission or value calculated by `calc_direct_fossil_co2` from collected diesel and site factor records. Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: Direct measured emission or value calculated by `calc_direct_fossil_co2` from collected diesel and site factor records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_test_records`
@@ -408,12 +440,14 @@ Record only direct fossil carbon dioxide from in-scope diesel combustion. Upstre
 
 Record EURO wooden pallets only when they leave the factory with the reference product. Other pallet designs require their own atomic flow row.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Wooden pallet (EURO) `96b2b9ac-cfb6-46bf-8ad1-c056e338950a`
 - Flow property / unit: Mass / kg
 - Amount rule: Net pallet mass released with accepted reference products, adjusted only by a documented reuse or return rule
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -423,12 +457,14 @@ Record EURO wooden pallets only when they leave the factory with the reference p
 
 Record corrugated cardboard used for protectors, cartons or separators only when it leaves the factory with the reference product.
 
+Source basis — per 1,000 kg accepted net finished machinery.
+
 - Selected flow: Corrugated cardboard `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued corrugated-cardboard mass minus unused return and inventory change attributable to released products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -446,12 +482,14 @@ Record corrugated cardboard used for protectors, cartons or separators only when
 
 Record the net mass of complete, accepted CPC 43562 machinery released at the factory gate. Packaging mass is excluded from net machine mass and recorded in its own input rows when released with the product.
 
+Output measurement — Accepted net finished-machine mass used as the normalization denominator. Source basis — exactly 1,000 kg accepted net finished machinery.
+
 - Selected flow: Other lifting, handling, loading or unloading machinery
 - Flow property / unit: Mass / kg
-- Amount rule: Accepted net finished-machine mass used as the normalization denominator
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1,000 kg accepted net finished machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -472,15 +510,17 @@ Record the net mass of complete, accepted CPC 43562 machinery released at the fa
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_receipts` | `material_preparation` | product-specific material and component inputs | purchase order, BOM, receipt and inventory record | item_id; material_or_component_name; grade_or_specification; supplier; delivery_boundary; received_mass_kg; rejected_mass_kg; opening_stock_kg; closing_stock_kg; production_order | Reconcile engineering BOM with procurement, receiving and stock records; weigh material where records do not provide verified mass | kg | each receipt and production order | representative continuous 12-month period or complete declared campaign | every factory contributing to the declared product | Sum accepted attributable input and inventory change by atomic flow; normalize with `calc_reference_normalization` | approved BOM revision; supplier document; calibrated scale record; stock reconciliation; exception log |
-| `cp_fabrication_records` | `fabrication` | fabrication electricity, oxygen, process water and steel scrap | submeter, cylinder or bulk-gas record, water meter, production order and scrap ticket | order_id; operation; electricity_kWh; oxygen_m3; oxygen_reference_conditions; water_kg_or_m3; water_density; scrap_kg; meter_period; allocation_driver | Read submeters where available; otherwise reconcile facility meter and documented physical allocation driver; weigh outgoing steel scrap | MJ; m3; kg | each production order with at least monthly meter reconciliation | same reference period as product output | every in-scope fabrication site and outsourced operation whose burden is not in a supplier dataset | Attribute by order or approved allocation driver; convert electricity and water under section 4; normalize with `calc_reference_normalization` | calibration records; bills; meter logs; scrap weigh tickets; order routing; allocation worksheet |
-| `cp_coating_records` | `surface_finishing` | coating materials, energy, water, wastewater and direct air emissions | batch issue, meter, wastewater record and emission monitoring record | order_id; coating_route; wet_coating_kg; powder_coating_kg; returned_material_kg; electricity_kWh; natural_gas_m3; gas_reference_conditions; water_kg_or_m3; wastewater_kg_or_m3; nmvoc_kg; fossil_co2_kg; emission_method; treatment_state | Reconcile batch issues and returns; read process meters; measure wastewater; use direct emission monitoring or documented site calculation inputs | kg; MJ; m3 | each coating batch with at least monthly meter and emission reconciliation | same reference period as product output and representative of treatment operation | every in-scope preparation, coating, curing and pollution-control line | Keep wet and powder routes separate; attribute by order, area or documented process driver; normalize with `calc_reference_normalization` | batch sheets; safety or formulation record; meter calibration; discharge record; monitoring report; treatment operating log |
-| `cp_assembly_test_records` | `assembly_testing` | assembly electricity, test diesel and direct fossil CO2 | production order, submeter, fuel issue and test record | order_id; model; accepted_status; electricity_kWh; diesel_kg; diesel_fossil_fraction; test_hours; measured_co2_kg; emission_factor; factor_unit; oxidation_factor | Read test-bench and area meters; reconcile fuel issue and return; retain direct monitoring or site-specific factor evidence | kg; MJ | each assembly and acceptance-test order | same reference period as product output | every in-scope assembly and test site | Include accepted and rejected test activity attributable to released products; normalize with `calc_reference_normalization` | accepted test certificate; meter calibration; fuel log; factor source; rejection and rework record |
-| `cp_release_records` | `release_dispatch` | released packaging and net reference-product output | packing list, scale record and release record | order_id; product_model; cpc_rationale; accepted_units; net_machine_mass_kg; pallet_type; pallet_mass_kg; pallet_reuse_status; corrugated_cardboard_kg; packaging_status; release_date | Weigh or reconcile verified shipping and BOM mass; distinguish net machine mass from packaging and reusable transport fixtures | kg | each released order | same reference period as manufacturing records | every dispatch gate in the declared dataset | Sum accepted net machine mass and attributable packaging by atomic flow; normalize with `calc_reference_normalization` | calibrated scale certificate; packing list; acceptance release; product specification; classification review |
+| `cp_bom_receipts` | `material_preparation` | product-specific material and component inputs | purchase order, BOM, receipt and inventory record | item_id; material_or_component_name; grade_or_specification; supplier; delivery_boundary; received_mass_kg; rejected_mass_kg; opening_stock_kg; closing_stock_kg; production_order | Reconcile engineering BOM with procurement, receiving and stock records; weigh material where records do not provide verified mass. Sum accepted attributable input and inventory change by atomic flow; normalize with `calc_reference_normalization` | kg | each receipt and production order | representative continuous 12-month period or complete declared campaign | every factory contributing to the declared product | per 1000 kg reference flow | approved BOM revision; supplier document; calibrated scale record; stock reconciliation; exception log |
+| `cp_fabrication_records` | `fabrication` | fabrication electricity, oxygen, process water and steel scrap | submeter, cylinder or bulk-gas record, water meter, production order and scrap ticket | order_id; operation; electricity_kWh; oxygen_m3; oxygen_reference_conditions; water_kg_or_m3; water_density; scrap_kg; meter_period; allocation_driver | Read submeters where available; otherwise reconcile facility meter and documented physical allocation driver; weigh outgoing steel scrap. Attribute by order or approved allocation driver; convert electricity and water under section 4; normalize with `calc_reference_normalization` | MJ; m3; kg | each production order with at least monthly meter reconciliation | same reference period as product output | every in-scope fabrication site and outsourced operation whose burden is not in a supplier dataset | per 1000 kg reference flow | calibration records; bills; meter logs; scrap weigh tickets; order routing; allocation worksheet |
+| `cp_coating_records` | `surface_finishing` | coating materials, energy, water, wastewater and direct air emissions | batch issue, meter, wastewater record and emission monitoring record | order_id; coating_route; wet_coating_kg; powder_coating_kg; returned_material_kg; electricity_kWh; natural_gas_m3; gas_reference_conditions; water_kg_or_m3; wastewater_kg_or_m3; nmvoc_kg; fossil_co2_kg; emission_method; treatment_state | Reconcile batch issues and returns; read process meters; measure wastewater; use direct emission monitoring or documented site calculation inputs. Keep wet and powder routes separate; attribute by order, area or documented process driver; normalize with `calc_reference_normalization` | kg; MJ; m3 | each coating batch with at least monthly meter and emission reconciliation | same reference period as product output and representative of treatment operation | every in-scope preparation, coating, curing and pollution-control line | per 1000 kg reference flow | batch sheets; safety or formulation record; meter calibration; discharge record; monitoring report; treatment operating log |
+| `cp_assembly_test_records` | `assembly_testing` | assembly electricity, test diesel and direct fossil CO2 | production order, submeter, fuel issue and test record | order_id; model; accepted_status; electricity_kWh; diesel_kg; diesel_fossil_fraction; test_hours; measured_co2_kg; emission_factor; factor_unit; oxidation_factor | Read test-bench and area meters; reconcile fuel issue and return; retain direct monitoring or site-specific factor evidence. Include accepted and rejected test activity attributable to released products; normalize with `calc_reference_normalization` | kg; MJ | each assembly and acceptance-test order | same reference period as product output | every in-scope assembly and test site | per 1000 kg reference flow | accepted test certificate; meter calibration; fuel log; factor source; rejection and rework record |
+| `cp_release_records` | `release_dispatch` | released packaging and net reference-product output | packing list, scale record and release record | order_id; product_model; cpc_rationale; accepted_units; net_machine_mass_kg; pallet_type; pallet_mass_kg; pallet_reuse_status; corrugated_cardboard_kg; packaging_status; release_date | Weigh or reconcile verified shipping and BOM mass; distinguish net machine mass from packaging and reusable transport fixtures. Sum accepted net machine mass and attributable packaging by atomic flow; normalize with `calc_reference_normalization` | kg | each released order | same reference period as manufacturing records | every dispatch gate in the declared dataset | per 1000 kg reference flow | calibrated scale certificate; packing list; acceptance release; product specification; classification review |
 
 ### Calculation Rules
 

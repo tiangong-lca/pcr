@@ -37,7 +37,7 @@ The scope excludes upstream crude-steel production and casting, non-alloy steel,
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net saleable product |
+| Reference amount | 1000 |
 | Reference product flow | Flat-rolled products of alloy steel, n.e.c., further worked |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The scope excludes upstream crude-steel production and casting, non-alloy steel,
 | Required qualifiers | alloy designation and standard; incoming hot-rolled or cold-rolled state; incoming and final thickness and width; coil, strip, or sheet form; process sequence; annealing technology and atmosphere when used; coating metal and mass when used; surface finish; oiling state; net saleable mass; site; geography; production period |
 
 Required qualifiers shall be declared in dataset metadata, process notes, the reference-flow comment, or an equivalent data-package field.
+
+Quantity basis — 1,000 kg net saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +101,14 @@ Required qualifiers shall be declared in dataset metadata, process notes, the re
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Hot-rolled alloy-steel flat product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured net incoming mass attributable to the campaign; include only when the declared input state is hot-rolled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_mass_balance`
@@ -114,12 +118,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Cold-rolled alloy-steel flat product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured net incoming mass attributable to the campaign; include only when the declared input state is cold-rolled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_mass_balance`
@@ -129,12 +135,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered or equipment-runtime-allocated electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -152,12 +160,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Prepared alloy-steel flat-product intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass to the first declared further-working operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_mass_balance`
@@ -177,12 +187,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy-steel flat-product intermediate entering pickling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured line-entry mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_records`
@@ -192,12 +204,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Hydrochloric acid solution
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: As-supplied consumption from stock balance; include only when used and declare concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_records`
@@ -207,12 +221,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Demineralized water `9385842f-1815-4f19-a6b9-3dbb7ccbbffc`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered fresh make-up volume excluding internal recirculation, converted to mass using measured or documented density at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_records`
@@ -222,12 +238,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented equipment allocation converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -237,12 +255,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Metered gas for bath heating, drying, or attributable acid recovery at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_fuel_and_emissions`
@@ -260,12 +280,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Pickled alloy-steel flat-product intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured rinsed and dried transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_records`
@@ -277,12 +299,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Acidic alloy-steel pickling effluent
 - Flow property / unit: Volume / m3
 - Amount rule: Net treatment-feed volume after internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_records`
@@ -294,12 +318,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculated from pickling natural gas and documented site or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_fuel_and_emissions`
@@ -315,12 +341,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Pickled alloy-steel flat product entering cold reduction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mill-entry mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_rolling_records`
@@ -330,12 +358,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Cold-rolling lubricant oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Fresh rolling-oil make-up from stock balance, excluding recirculated oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_rolling_records`
@@ -345,12 +375,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented equipment allocation converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -368,12 +400,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Cold-rolled alloy-steel flat-product intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mill-exit mass at declared gauge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_rolling_records`
@@ -385,12 +419,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy-steel scrap from cold rolling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed clean edge trim and rejected alloy-steel output with destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_rolling_records`
@@ -408,12 +444,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy-steel flat-product intermediate entering annealing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured furnace-entry mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_records`
@@ -423,12 +461,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Nitrogen gas for protective annealing atmosphere
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or supplier-recorded volume at declared reference conditions; include only when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_records`
@@ -438,12 +478,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity for heating and auxiliaries or documented equipment allocation converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -453,12 +495,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Metered furnace gas at declared reference conditions; include only for gas-fired heat treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_fuel_and_emissions`
@@ -476,12 +520,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Annealed alloy-steel flat-product intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured furnace-exit mass with achieved properties and surface state declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_records`
@@ -495,12 +541,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculated from annealing natural gas and documented site or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_fuel_and_emissions`
@@ -516,12 +564,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy-steel flat-product intermediate entering temper rolling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured temper-mill entry mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temper_finishing_records`
@@ -531,12 +581,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented equipment allocation converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -554,12 +606,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Tempered alloy-steel flat-product intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured temper-mill exit mass with achieved surface and property qualifiers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temper_finishing_records`
@@ -579,12 +633,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy-steel flat-product intermediate entering zinc coating
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured coating-line entry mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -594,12 +650,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Zinc metal for strip coating
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Net zinc input from stock balance; declare grade and add separate atomic rows for any alloy additions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -609,12 +667,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented equipment allocation converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -624,12 +684,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Metered gas for directly associated cleaning, heat treatment, or bath support
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_fuel_and_emissions`
@@ -647,12 +709,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Zinc-coated alloy-steel flat-product intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured coating-line exit mass with coating mass and coated area declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -666,12 +730,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculated from coating-line natural gas and documented site or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_fuel_and_emissions`
@@ -687,12 +753,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Further-worked alloy-steel flat-product intermediate entering finishing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured finishing-line entry mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temper_finishing_records`
@@ -702,12 +770,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Anticorrosion oil for finished alloy-steel strip
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: As-supplied stock-balance consumption; include only when intentionally applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temper_finishing_records`
@@ -717,12 +787,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Steel packaging strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Mass delivered with product, excluding reusable plant-internal bands
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -732,12 +804,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented equipment allocation converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -755,12 +829,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Output measurement — Measured net saleable output normalized to 1,000 kg, excluding removable transport packaging. Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Flat-rolled products of alloy steel, n.e.c., further worked
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured net saleable output normalized to 1,000 kg, excluding removable transport packaging
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_mass_balance`
@@ -780,12 +856,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Sodium hydroxide solution
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: As-supplied stock-balance consumption with concentration declared; include only when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -795,12 +873,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Submetered electricity or documented equipment allocation converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -812,12 +892,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Cold-processing wastewater treatment feed from alloy-steel finishing
 - Flow property / unit: Volume / m3
 - Amount rule: Metered net treatment-feed volume after internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -835,12 +917,14 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 This atomic exchange crosses the declared process boundary when its route condition applies; its quantity is obtained as specified below.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Dewatered metal-hydroxide sludge from cold-processing wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed wet mass with dry-solids fraction, metal content, and destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -858,20 +942,22 @@ This atomic exchange crosses the declared process boundary when its route condit
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_mass_balance` | `feedstock_receiving_preparation`; `finishing_packaging` | Feedstock, intermediate, product mass | Scale and coil-genealogy records | coil id; alloy; state; gross; tare; scrap; saleable mass; time | Reconcile calibrated scales to genealogy | kg | Each coil and campaign | Representative 12 months or full shorter campaign | Included lines | Sum and normalize by net saleable output | Calibration and stock reconciliation |
-| `cp_stage_energy` | All stages | Electricity | Submeters and reconciled main meter | meter; readings; runtime; load; driver; supplier; voltage | Prefer submetering; otherwise documented equipment allocation | kWh, MJ | Monthly and campaign | Same production period | Included equipment | Convert to MJ and normalize by saleable output | Calibration, invoices, allocation worksheet |
-| `cp_stage_fuel_and_emissions` | `pickling_rinsing`; `annealing_heat_treatment`; `metallic_coating` | Natural gas and direct CO2 | Fuel meters, invoices, factors | volume; conditions; calorific value; carbon factor; oxidation factor; attribution | Reconcile meters and calculate CO2 from documented factor | m3, MJ, kg | Monthly and campaign | Same production period | Each combustion unit | Attribute by stage and normalize | Calibration, supplier statement, formula check |
-| `cp_pickling_records` | `pickling_rinsing` | Steel, acid, water, effluent | Line, tank, meter, waste records | input/output mass; acid and concentration; stock; recovery; water; effluent | Reconcile line and inventories | kg, m3, m2 | Campaign and monthly | Same production period | Pickling and recovery | Net make-up and outputs only | Calibration, analysis, manifests |
-| `cp_cold_rolling_records` | `cold_reduction` | Steel, oil, scrap | Mill, stock, waste records | input/output mass; gauge; oil stock; scrap; destination | Reconcile genealogy and inventories | kg | Campaign and monthly | Same production period | Rolling and support equipment | Net make-up and outputs | Calibration and manifests |
-| `cp_annealing_records` | `annealing_heat_treatment` | Steel and nitrogen | Furnace and gas records | coil mass; furnace; cycle; temperature; nitrogen; purity; conditions | Link furnace batches to genealogy | kg, m3 | Batch or campaign | Same production period | Included furnaces | Sum route-specific records | Log completeness and calibration |
-| `cp_temper_finishing_records` | `temper_skin_pass`; `finishing_packaging` | Steel, oil, losses | Line, stock, inspection records | mass; oil; trim; rejects; rework; surface state | Reconcile genealogy and stock | kg | Campaign and monthly | Same production period | Temper and finishing | Count rework once and normalize | Calibration and dispositions |
-| `cp_coating_records` | `metallic_coating` | Substrate, zinc, coated product | Line, metal, coating-test records | substrate/output; zinc stock; area; coating mass | Reconcile metal inventory and measured coating | kg, m2 | Campaign and monthly | Same production period | Zinc coating line | Close zinc and substrate balances | Calibration and coating test |
-| `cp_packaging_records` | `finishing_packaging` | Delivered steel strap | Bill of materials and issue records | material; mass per item; count; return status | Weigh items and reconcile to shipments | kg, item | Configuration and campaign | Same production period | Delivered packaging | Convert counts to mass | Weighing and bill of materials |
-| `cp_wastewater_treatment_records` | `wastewater_treatment` | Feed, NaOH, sludge | Flow, chemical, lab, waste records | feed; pH; reagent concentration; stock; sludge wet/dry mass; metals; destination | Reconcile flow, chemistry, and sludge | m3, kg | Daily or batch and monthly | Same production period | On-site treatment | Allocate by flow and pollutant load | Calibration, lab QA/QC, manifests |
+| `cp_feedstock_mass_balance` | `feedstock_receiving_preparation`; `finishing_packaging` | Feedstock, intermediate, product mass | Scale and coil-genealogy records | coil id; alloy; state; gross; tare; scrap; saleable mass; time | Reconcile calibrated scales to genealogy. Sum and normalize by net saleable output | kg | Each coil and campaign | Representative 12 months or full shorter campaign | Included lines | per 1000 kg reference flow | Calibration and stock reconciliation |
+| `cp_stage_energy` | All stages | Electricity | Submeters and reconciled main meter | meter; readings; runtime; load; driver; supplier; voltage | Prefer submetering; otherwise documented equipment allocation. Convert to MJ and normalize by saleable output | kWh, MJ | Monthly and campaign | Same production period | Included equipment | per 1000 kg reference flow | Calibration, invoices, allocation worksheet |
+| `cp_stage_fuel_and_emissions` | `pickling_rinsing`; `annealing_heat_treatment`; `metallic_coating` | Natural gas and direct CO2 | Fuel meters, invoices, factors | volume; conditions; calorific value; carbon factor; oxidation factor; attribution | Reconcile meters and calculate CO2 from documented factor. Attribute by stage and normalize | m3, MJ, kg | Monthly and campaign | Same production period | Each combustion unit | per 1000 kg reference flow | Calibration, supplier statement, formula check |
+| `cp_pickling_records` | `pickling_rinsing` | Steel, acid, water, effluent | Line, tank, meter, waste records | input/output mass; acid and concentration; stock; recovery; water; effluent | Reconcile line and inventories. Net make-up and outputs only | kg, m3, m2 | Campaign and monthly | Same production period | Pickling and recovery | per 1000 kg reference flow | Calibration, analysis, manifests |
+| `cp_cold_rolling_records` | `cold_reduction` | Steel, oil, scrap | Mill, stock, waste records | input/output mass; gauge; oil stock; scrap; destination | Reconcile genealogy and inventories. Net make-up and outputs | kg | Campaign and monthly | Same production period | Rolling and support equipment | per 1000 kg reference flow | Calibration and manifests |
+| `cp_annealing_records` | `annealing_heat_treatment` | Steel and nitrogen | Furnace and gas records | coil mass; furnace; cycle; temperature; nitrogen; purity; conditions | Link furnace batches to genealogy. Sum route-specific records | kg, m3 | Batch or campaign | Same production period | Included furnaces | per 1000 kg reference flow | Log completeness and calibration |
+| `cp_temper_finishing_records` | `temper_skin_pass`; `finishing_packaging` | Steel, oil, losses | Line, stock, inspection records | mass; oil; trim; rejects; rework; surface state | Reconcile genealogy and stock. Count rework once and normalize | kg | Campaign and monthly | Same production period | Temper and finishing | per 1000 kg reference flow | Calibration and dispositions |
+| `cp_coating_records` | `metallic_coating` | Substrate, zinc, coated product | Line, metal, coating-test records | substrate/output; zinc stock; area; coating mass | Reconcile metal inventory and measured coating. Close zinc and substrate balances | kg, m2 | Campaign and monthly | Same production period | Zinc coating line | per 1000 kg reference flow | Calibration and coating test |
+| `cp_packaging_records` | `finishing_packaging` | Delivered steel strap | Bill of materials and issue records | material; mass per item; count; return status | Weigh items and reconcile to shipments. Convert counts to mass | kg, item | Configuration and campaign | Same production period | Delivered packaging | per 1000 kg reference flow | Weighing and bill of materials |
+| `cp_wastewater_treatment_records` | `wastewater_treatment` | Feed, NaOH, sludge | Flow, chemical, lab, waste records | feed; pH; reagent concentration; stock; sludge wet/dry mass; metals; destination | Reconcile flow, chemistry, and sludge. Allocate by flow and pollutant load | m3, kg | Daily or batch and monthly | Same production period | On-site treatment | per 1000 kg reference flow | Calibration, lab QA/QC, manifests |
 
 ### Calculation Rules
 

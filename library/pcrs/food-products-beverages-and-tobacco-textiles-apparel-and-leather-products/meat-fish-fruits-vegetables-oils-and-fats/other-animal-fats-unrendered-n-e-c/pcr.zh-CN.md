@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净质量，不含包装和未作为产品出售的游离沥液 |
 | How well | 已声明物种/分类群、来源组织或物料、回收路线、未熬制状态、预期等级、物理状态、温度条件及相关水分或夹杂物基准，且不与排除类别重叠 |
 | How long or cycle | 声明交接点的一个生产批次；声明纳入前景清单的冷却、冷冻或贮存持续时间 |
-| reference_flow_link | 1 kg 下述天工产品流满足功能单位 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 产品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 其他动物脂肪，未处理，未另分类 `0907e9e5-7e3d-493d-91a2-3810e2b5bc9a` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 物种或分类群；来源组织或来源物料；屠宰来源组织路线或粗羊毛脂路线；确认未发生熬制、脂肪熔炼、油提取或精炼；预期等级/用途；散装或包装状态；常温、冷却或冷冻状态及交接温度；净质量及水分/游离沥液基准；生产地理范围和期间；发运或交付交接点；分类复核结论 |
 
 构建前景数据包时，`必需限定信息` 中的每项内容都必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失限定信息会使参考流不完整。不同物种、来源物料、等级或回收路线必须作为独立数据集或独立计算分层建模；仅在披露每一分层及聚合权重时才可形成混合聚合数据。
+
+产品及交付条件　1 kg 下述天工产品流满足功能单位
+
+计量口径　1 kg 产品净质量
 
 ## 4. 计量与单位规则
 
@@ -102,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入回收批次的实测净质量，扣除皮重及单独计量的内部再循环物料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_identity_mass`
@@ -125,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应至该批次的计量或分配用水；仅在操作有证据为干式且卫生用水位于计量过程分配之外时可为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resource_use`
@@ -149,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用量或有记录的设备时间分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resource_use`
@@ -173,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次分配的供应商和投加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resource_use`
@@ -194,13 +198,15 @@ sync_with: pcr.en-US.md
 
 记录可选调质和最终交接前通过类别门的实测产出。产出必须保留其路线/物种分层。
 
+原始记录基准　每个回收批次。
+
 - 选定流：其他动物脂肪，未处理，未另分类 `0907e9e5-7e3d-493d-91a2-3810e2b5bc9a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格产出净质量；按批次计算，不合并排除或含糊物料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个回收批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_output_co_product_waste`
 - 来源：`unsd-cpc-3-0-2025`
@@ -209,13 +215,15 @@ sync_with: pcr.en-US.md
 
 记录共享过程边界的肉、皮、骨、其他组织、羊毛、回收非脂物料或其他可售产出。不得隐藏共产品以使合格脂肪看似无负担。
 
+原始记录基准　每个共享回收或上游生产批次。
+
 - 选定流：共产品特定天工流；UUID 未解析，必须在具体数据集中选择
 - 流属性/单位：Mass / kg，或另一有依据的共产品参考属性
 - 数量规则：按共产品和批次实测可售产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个共享回收或上游生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_co_product_waste`
 
@@ -225,12 +233,14 @@ sync_with: pcr.en-US.md
 
 记录因分类、质量、卫生或物理分离控制而剔除的物料及其去向。不得把已熬制或油状产出重新标作剔除物以继续使用本 PCR。
 
+原始记录基准　每个回收批次及每 1 kg 最终合格参考产品。
+
 - 选定流：路线特定废物或残余物；天工 UUID 未解析，必须在具体数据集中选择
 - 流属性/单位：Mass / kg
 - 数量规则：按类型和处理去向实测剔除质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个回收批次及每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_co_product_waste`
@@ -253,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次或报告期计量排放量，或有记录的水平衡计算量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emissions_wastewater`
@@ -270,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或使用有引用因子从采集活动数据计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_wastewater`
@@ -286,13 +296,15 @@ sync_with: pcr.en-US.md
 
 记录从物理回收转入的内部物流，或具有独立上游数据集的外购同类输入。产品必须保持未熬制状态。
 
+原始记录基准　每个调质批次。
+
 - 选定流：其他动物脂肪，未处理，未另分类 `0907e9e5-7e3d-493d-91a2-3810e2b5bc9a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入调质步骤的实测净质量，并标识为内部或外购
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个调质批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_storage`
 
@@ -300,12 +312,14 @@ sync_with: pcr.en-US.md
 
 按实际持续时间和温度条件记录制冷、冷冻、泵送、通风及贮存能源。
 
+原始记录基准　每 1 kg 经调质产品及声明贮存持续时间。
+
 - 选定流：路线特定电力和能源载体；天工 UUID 未解析，必须在具体数据集中选择
 - 流属性/单位：能源载体特定属性与单位
 - 数量规则：计量用量或有记录的设备负荷与运行时间计算量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 经调质产品及声明贮存持续时间
+- 归一化基准：每 1 kg 参考流
 - 基准类型：贮存持续时间（`storage_duration`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_storage`
@@ -336,13 +350,15 @@ sync_with: pcr.en-US.md
 
 记录修整、沥液、清洗、冷却、冷冻或贮存后的产品净质量，并保留声明的物种/物料分层和未熬制状态。
 
+原始记录基准　每个调质批次。
+
 - 选定流：其他动物脂肪，未处理，未另分类 `0907e9e5-7e3d-493d-91a2-3810e2b5bc9a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：声明温度及水分/游离沥液基准下的实测调质产出净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个调质批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_storage`
 
@@ -352,12 +368,14 @@ sync_with: pcr.en-US.md
 
 按去向记录移除组织、沥液、融化损失、清洗残余、受损产品及其他调质损失。
 
+原始记录基准　每个调质批次及每 1 kg 最终合格参考产品。
+
 - 选定流：路线特定废物或沥液；天工 UUID 未解析，必须在具体数据集中选择
 - 流属性/单位：Mass / kg
 - 数量规则：按类型实测或由质量平衡计算的损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个调质批次及每 1 kg 最终合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_storage`
@@ -368,12 +386,14 @@ sync_with: pcr.en-US.md
 
 记录场址控制调质设备发生的制冷剂损失及直接排放。
 
+原始记录基准　每 1 kg 经调质产品及声明贮存持续时间。
+
 - 选定流：基本流特定天工流；UUID 未解析，必须在具体数据集中选择
 - 流属性/单位：流特定属性与单位
 - 数量规则：按报告期分配至批次的维护记录、实测损失或库存平衡计算量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 经调质产品及声明贮存持续时间
+- 归一化基准：每 1 kg 参考流
 - 基准类型：贮存持续时间（`storage_duration`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_storage`
@@ -388,13 +408,15 @@ sync_with: pcr.en-US.md
 
 记录转入最终称量与发运的内部合格产品。外购同类物料必须保留独立上游数据集，且不得计为新回收产出。
 
+原始记录基准　每个发运批次。
+
 - 选定流：其他动物脂肪，未处理，未另分类 `0907e9e5-7e3d-493d-91a2-3810e2b5bc9a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入发运准备的实测产品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个发运批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_dispatch`
 
@@ -407,7 +429,7 @@ sync_with: pcr.en-US.md
 - 数量规则：购入或领用包装质量扣除退回未用包装，并按包装单元或实测批次质量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_dispatch`
@@ -430,7 +452,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用量或有记录的设备时间分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_dispatch`
@@ -452,12 +474,14 @@ sync_with: pcr.en-US.md
 
 记录所有纳入前景操作完成后、声明发运或交付条件下恰好 1 kg 的合格产品净质量。
 
+产出计量　扣除皮重和包装后恰好 1 kg 产品净质量；全部前景清单归一化到该产出。
+
 - 选定流：其他动物脂肪，未处理，未另分类 `0907e9e5-7e3d-493d-91a2-3810e2b5bc9a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：扣除皮重和包装后恰好 1 kg 产品净质量；全部前景清单归一化到该产出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：标识引用（`identity_reference`）
 
@@ -472,7 +496,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按类型和发运批次实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_dispatch`
@@ -497,12 +521,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_identity_mass` | `physical_recovery_separation` | 来源身份与入料质量 | 收货、供应商、分类、秤量和批次记录 | lot_id; supplier; species_or_taxon; source_tissue_or_material; route; intended_grade; rendered_or_extracted_indicator; acceptance_decision; gross_mass; tare_mass; net_mass; scale_id; timestamp | 收货时核验文件身份和物理状态；经校准称量；保留剩余类别接受复核 | kg 及声明描述信息 | 每批 | 代表期内全部批次 | 每个纳入场址和供应商路线 | 保持物种/物料/路线分层；仅以披露权重汇总已接受净质量 | 供应商记录；使用时的照片或规格；分类复核；校准证书；收货日志 |
-| `cp_resource_use` | `physical_recovery_separation` | 水、能源与辅料 | 仪表、发票、投加日志和设备记录 | meter_start; meter_end; fuel_or_energy_type; water_use; auxiliary_name; auxiliary_mass; equipment_time; allocation_driver; lot_id; reporting_period | 优先使用分表计量；否则以有记录的因果驱动分配报告期用量，并与发票核对 | kg; m3; kWh; MJ; 载体特定单位 | 每批或每个仪表区间 | 包含季节/吞吐变化的代表性运行期 | 每个前景场址 | 按资源和分层汇总；归一化到已接受净参考产出；报告分配份额 | 仪表校准；发票；库存核对；设备日志；分配工作表 |
-| `cp_output_co_product_waste` | `physical_recovery_separation` | 产品、共产品、剔除物及废物质量 | 秤量、产率、发运和废物记录 | lot_id; output_type; species_or_taxon; material_state; gross_mass; tare_mass; net_mass; destination; saleable_status; handover_point | 经校准称量每类产出；保留路线和分类分层 | kg 及声明描述信息 | 每批 | 代表期内全部批次 | 每个前景场址 | 归一化前核对投入、产品、共产品、沥液、废水、库存变化及废物 | 校准证书；批次产率表；废物转移单；发运记录；库存核对 |
-| `cp_emissions_wastewater` | `physical_recovery_separation` | 废水与直接排放 | 流量计、采样、维护、燃料及排放记录 | stream_id; flow; pH; temperature; pollutant_or_release; concentration_or_mass; sampling_time; method; refrigerant_addition; fuel_use; destination | 在声明位置监测相关物流；仅根据记录的流量/活动和有记录因子计算负荷 | m3; kg; 浓度及流量特定单位 | 每次排放、采样、事件或报告期 | 识别异常事件的代表期 | 每个前景场址及相关排放点 | 按物流汇总实测负荷；以披露的因果驱动分配共享报告期负荷 | 实验室报告；仪表校准；维护日志；因子引用；排放记录 |
-| `cp_conditioning_storage` | `conditioning_storage` | 产品条件、持续时间、能源、损失及直接排放 | 秤量、温度、时间、仪表、库存及维护记录 | lot_id; input_mass; output_mass; temperature_profile; start_time; end_time; storage_volume_or_mass; energy_use; refrigerant_addition; drainage; reject_mass | 经校准称量和温度记录；分表计量或有记录的负荷—时间计算；制冷剂库存平衡 | kg; °C; hour 或 day; kWh; 制冷剂特定单位 | 每批，温度连续或定期记录 | 纳入的完整调质/贮存持续时间 | 每个纳入冷库、冷冻库或调质线 | 按批次归一化产品和损失；以有记录的质量—时间、体积—时间或实测负荷驱动分配共享能源 | 秤和温度校准；仪表数据；库存核对；维护记录 |
-| `cp_packing_dispatch` | `packing_dispatch_handover` | 包装、最终质量、发运公用工程、废物及保管责任转移 | 物料清单、领退记录、秤量、仪表和发运单据 | lot_id; package_format; material; issued_mass; returned_mass; packed_units; gross_mass; tare_mass; net_product_mass; dispatch_energy; reject_mass; handover_location; handover_time; temperature | 核对包装领用和退回；经校准最终称量；记录保管责任转移和温度条件 | kg; 件数; kWh; °C; 时间戳 | 每个发运批次 | 代表期内全部发运 | 每个包装和发运场址 | 按材料和产品净质量计算包装；以披露驱动归一化场址公用工程与废物 | 包装物料清单；采购/库存记录；校准；发运单；仪表记录 |
+| `cp_lot_identity_mass` | `physical_recovery_separation` | 来源身份与入料质量 | 收货、供应商、分类、秤量和批次记录 | lot_id; supplier; species_or_taxon; source_tissue_or_material; route; intended_grade; rendered_or_extracted_indicator; acceptance_decision; gross_mass; tare_mass; net_mass; scale_id; timestamp | 收货时核验文件身份和物理状态；经校准称量；保留剩余类别接受复核。保持物种/物料/路线分层；仅以披露权重汇总已接受净质量 | kg 及声明描述信息 | 每批 | 代表期内全部批次 | 每个纳入场址和供应商路线 | 每 1 kg 参考流 | 供应商记录；使用时的照片或规格；分类复核；校准证书；收货日志 |
+| `cp_resource_use` | `physical_recovery_separation` | 水、能源与辅料 | 仪表、发票、投加日志和设备记录 | meter_start; meter_end; fuel_or_energy_type; water_use; auxiliary_name; auxiliary_mass; equipment_time; allocation_driver; lot_id; reporting_period | 优先使用分表计量；否则以有记录的因果驱动分配报告期用量，并与发票核对。按资源和分层汇总；归一化到已接受净参考产出；报告分配份额 | kg; m3; kWh; MJ; 载体特定单位 | 每批或每个仪表区间 | 包含季节/吞吐变化的代表性运行期 | 每个前景场址 | 每 1 kg 参考流 | 仪表校准；发票；库存核对；设备日志；分配工作表 |
+| `cp_output_co_product_waste` | `physical_recovery_separation` | 产品、共产品、剔除物及废物质量 | 秤量、产率、发运和废物记录 | lot_id; output_type; species_or_taxon; material_state; gross_mass; tare_mass; net_mass; destination; saleable_status; handover_point | 经校准称量每类产出；保留路线和分类分层。归一化前核对投入、产品、共产品、沥液、废水、库存变化及废物 | kg 及声明描述信息 | 每批 | 代表期内全部批次 | 每个前景场址 | 每 1 kg 参考流 | 校准证书；批次产率表；废物转移单；发运记录；库存核对 |
+| `cp_emissions_wastewater` | `physical_recovery_separation` | 废水与直接排放 | 流量计、采样、维护、燃料及排放记录 | stream_id; flow; pH; temperature; pollutant_or_release; concentration_or_mass; sampling_time; method; refrigerant_addition; fuel_use; destination | 在声明位置监测相关物流；仅根据记录的流量/活动和有记录因子计算负荷。按物流汇总实测负荷；以披露的因果驱动分配共享报告期负荷 | m3; kg; 浓度及流量特定单位 | 每次排放、采样、事件或报告期 | 识别异常事件的代表期 | 每个前景场址及相关排放点 | 每 1 kg 参考流 | 实验室报告；仪表校准；维护日志；因子引用；排放记录 |
+| `cp_conditioning_storage` | `conditioning_storage` | 产品条件、持续时间、能源、损失及直接排放 | 秤量、温度、时间、仪表、库存及维护记录 | lot_id; input_mass; output_mass; temperature_profile; start_time; end_time; storage_volume_or_mass; energy_use; refrigerant_addition; drainage; reject_mass | 经校准称量和温度记录；分表计量或有记录的负荷—时间计算；制冷剂库存平衡。按批次归一化产品和损失；以有记录的质量—时间、体积—时间或实测负荷驱动分配共享能源 | kg; °C; hour 或 day; kWh; 制冷剂特定单位 | 每批，温度连续或定期记录 | 纳入的完整调质/贮存持续时间 | 每个纳入冷库、冷冻库或调质线 | 每 1 kg 参考流 | 秤和温度校准；仪表数据；库存核对；维护记录 |
+| `cp_packing_dispatch` | `packing_dispatch_handover` | 包装、最终质量、发运公用工程、废物及保管责任转移 | 物料清单、领退记录、秤量、仪表和发运单据 | lot_id; package_format; material; issued_mass; returned_mass; packed_units; gross_mass; tare_mass; net_product_mass; dispatch_energy; reject_mass; handover_location; handover_time; temperature | 核对包装领用和退回；经校准最终称量；记录保管责任转移和温度条件。按材料和产品净质量计算包装；以披露驱动归一化场址公用工程与废物 | kg; 件数; kWh; °C; 时间戳 | 每个发运批次 | 代表期内全部发运 | 每个包装和发运场址 | 每 1 kg 参考流 | 包装物料清单；采购/库存记录；校准；发运单；仪表记录 |
 | `cp_allocation_evidence` | `physical_recovery_separation` | 共享过程分配 | 分表、物理驱动、数量及价格记录 | shared_process; co_product; direct_metered_use; physical_driver; co_product_quantity; price_basis; price_period; currency; allocation_factor; hierarchy_step; justification | 先检验细分，再检验相关物理关系，最后检验其他有依据关系；保留因子计算和敏感性输入 | 驱动特定单位; kg; 每声明单位货币 | 每个分配期，以及路线或市场变化时 | 与前景清单同期间或有依据的代表期 | 每个共享设施及路线/物种分层 | 在一个一致多功能边界内计算因子；已分配负担的因子合计为一 | 计量证据；生产台账；发票或市场记录；签署分配工作表；敏感性检验 |
 
 ### 计算规则
@@ -514,6 +538,7 @@ sync_with: pcr.en-US.md
 | `calc_shared_resource_use` | 共享水、能源、辅料和发运记录 | 归一化用量 = 记录总量 × 有记录的前景分配份额 ÷ 合格产品净质量；份额必须使用因果仪表或活动驱动，并按路线/物种分层 | 仪表或发票总量；分配驱动；分配份额；产品净质量 | 每 kg 参考产品的资源用量 | `eu-fdm-bat-2019`; `eu-pef-2021` |
 | `calc_co_product_allocation` | 多功能上游或前景过程 | 按顺序应用层级：细分；相关物理关系；再使用另一有依据关系。记录因子并验证同一共享负担池内分配份额合计为一 | 直接测量；驱动数据；数量；价格；期间；负担池 | 按共产品分配的投入、产出和排放 | `eu-pef-2021` |
 | `calc_reasoned_estimate_replacement` | 暂定 QA 范围 | 推理估算范围只用作筛查标记，绝不代替前景数量。取得经复核批次、计量、物料清单、路线、贮存或分配证据，或物种/物料/技术/边界变化时替换该范围 | 暂定范围；新前景证据；变更触发条件 | 带复核记录的保留、修订或删除 QA 范围 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -33,11 +33,11 @@ One product-family route shall be declared for each foreground data package. The
 | How much | 1 kg net saleable product |
 | How well | Meets the declared geometry, composition, optical-performance, coating or lamination, mounting, and acceptance specifications |
 | How long or cycle | One factory-gate production output; use-stage service life is outside scope |
-| reference_flow_link | Instantiate the applicable route output row; `fibre_saleable_product` is the representative link |
+| reference_flow_link | `fibre_saleable_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable product |
+| Reference amount | 1 |
 | Reference product flow | Coated silica optical fibre |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ One product-family route shall be declared for each foreground data package. The
 | Required qualifiers | product family and exact product name; glass, polymer, crystal, or metal composition and grade; dimensions and net mass conversion; optical attenuation, transmission, reflection, polarization, refractive-index, wavefront, or surface-quality specification as applicable; coating, lamination, buffer, jacket, and mounting state; production technology; geography; reference period; factory-gate acceptance yield |
 
 When constructing a foreground data package, all Required qualifiers shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. A non-fibre product shall replace the representative display name with its exact route output identity while retaining the mass property and all applicable qualifiers; this does not create an additional PCR reference-flow object.
+
+Product and gate — Instantiate the applicable route output row; `fibre_saleable_product` is the representative link
+
+Quantity basis — 1 kg net saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -100,13 +104,15 @@ The foreground boundary begins with receipt of the declared route precursors and
 
 Record the preform mass charged to drawing, including measured remnant change.
 
+Source basis — per 1 kg accepted coated optical fibre.
+
 - Selected flow: High-purity fused-silica optical-fibre preform
 - Flow property / unit: Mass / kg
 - Amount rule: measured preform consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted coated optical fibre
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_drawing_records`
 - Sources: `foa-optical-fiber-manufacturing`
@@ -115,13 +121,15 @@ Record the preform mass charged to drawing, including measured remnant change.
 
 Record each resin formulation as a separate instantiated exchange when formulations differ; this row represents the declared coating resin.
 
+Source basis — per 1 kg accepted coated optical fibre.
+
 - Selected flow: UV-curable acrylate optical-fibre coating resin
 - Flow property / unit: Mass / kg
 - Amount rule: measured resin issued less recoverable return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted coated optical fibre
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_drawing_records`
 - Sources: `foa-optical-fiber-manufacturing`
@@ -130,13 +138,15 @@ Record each resin formulation as a separate instantiated exchange when formulati
 
 Record metered electricity for furnace, cooling, coating cure, winding, and in-line testing within this process.
 
+Source basis — per 1 kg accepted coated optical fibre.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted coated optical fibre
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_drawing_records`
 - Sources: `foa-optical-fiber-manufacturing`
@@ -147,11 +157,15 @@ Record metered electricity for furnace, cooling, coating cure, winding, and in-l
 
 ###### Accepted coated silica optical fibre (`fibre_saleable_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record only fibre passing declared optical, geometry, and proof-test acceptance criteria.
+
+Output measurement — measured accepted saleable output mass.
 
 - Selected flow: Coated silica optical fibre
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted saleable output mass
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -166,13 +180,15 @@ Record only fibre passing declared optical, geometry, and proof-test acceptance 
 
 Record rejected or start-up fibre leaving the process as the declared composite scrap.
 
+Source basis — per 1 kg accepted coated optical fibre.
+
 - Selected flow: Optical-fibre drawing and cured-coating scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted coated optical fibre
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_drawing_records`
 - Sources: `foa-optical-fiber-manufacturing`
@@ -187,13 +203,15 @@ Record rejected or start-up fibre leaving the process as the declared composite 
 
 Record received coated fibre once as a technosphere input under the recursive-input rule.
 
+Source basis — per 1 kg accepted bundle or cable output.
+
 - Selected flow: Coated silica optical fibre
 - Flow property / unit: Mass / kg
 - Amount rule: measured coated-fibre consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted bundle or cable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_cabling_records`
 - Sources: `foa-fiber-optic-cables`
@@ -202,13 +220,15 @@ Record received coated fibre once as a technosphere input under the recursive-in
 
 Record the declared polyethylene jacket compound only when jacketing is performed; exclude it for an unjacketed bundle.
 
+Source basis — per 1 kg accepted jacketed cable output.
+
 - Selected flow: Polyethylene optical-fibre cable jacket compound
 - Flow property / unit: Mass / kg
 - Amount rule: measured compound issued less recoverable return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted jacketed cable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_cabling_records`
 - Sources: `foa-fiber-optic-cables`
@@ -217,13 +237,15 @@ Record the declared polyethylene jacket compound only when jacketing is performe
 
 Record metered electricity for buffering, grouping, extrusion, take-up, and test operations in the selected route.
 
+Source basis — per 1 kg accepted bundle or cable output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted bundle or cable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_cabling_records`
 - Sources: `foa-fiber-optic-cables`
@@ -241,7 +263,7 @@ Record accepted bundle mass only when the declared output is an optical-fibre bu
 - Amount rule: measured accepted bundle output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg bundle reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_cabling_records`
@@ -256,7 +278,7 @@ Record accepted cable mass only when its construction satisfies the stated exclu
 - Amount rule: measured accepted cable output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cable reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_cabling_records`
@@ -268,13 +290,15 @@ Record accepted cable mass only when its construction satisfies the stated exclu
 
 Record measured polyethylene-rich jacket trim leaving the cabling process.
 
+Source basis — per 1 kg accepted jacketed cable output.
+
 - Selected flow: Optical-fibre cable jacket trim
 - Flow property / unit: Mass / kg
 - Amount rule: measured jacket trim transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted jacketed cable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_cabling_records`
 - Sources: `foa-fiber-optic-cables`
@@ -289,13 +313,15 @@ Record measured polyethylene-rich jacket trim leaving the cabling process.
 
 Record the PVA film charged to swelling, dyeing, crosslinking, and stretching.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: Polyvinyl-alcohol polarizer film
 - Flow property / unit: Mass / kg
 - Amount rule: measured PVA film consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -304,13 +330,15 @@ Record the PVA film charged to swelling, dyeing, crosslinking, and stretching.
 
 Record elemental iodine charged to the declared dye bath; other dichroic dyes require separate instantiated exchanges.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: Elemental iodine
 - Flow property / unit: Mass / kg
 - Amount rule: measured iodine make-up consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -319,13 +347,15 @@ Record elemental iodine charged to the declared dye bath; other dichroic dyes re
 
 Record boric-acid product mass before solution preparation and disclose bath concentration.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: Boric acid, anhydrous, powder `c3db6e91-34b8-4748-993b-3dec963167fe`
 - Flow property / unit: Mass / kg
 - Amount rule: measured boric-acid make-up consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -334,13 +364,15 @@ Record boric-acid product mass before solution preparation and disclose bath con
 
 Record TAC protective film laminated to the PVA polarizing layer.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: Triacetyl-cellulose protective film
 - Flow property / unit: Mass / kg
 - Amount rule: measured TAC film consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -349,13 +381,15 @@ Record TAC protective film laminated to the PVA polarizing layer.
 
 Record fresh process water entering swelling, bath make-up, washing, and cleaning.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -364,13 +398,15 @@ Record fresh process water entering swelling, bath make-up, washing, and cleanin
 
 Record metered electricity for film transport, stretching, drying, lamination, and inspection.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -400,13 +436,15 @@ Record accepted net product mass after trimming and release-carrier exclusion.
 
 Record the aqueous waste stream containing iodine-bearing bath and rinse losses before on-site treatment.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: Iodine-bearing polarizer-process wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured wastewater transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -415,13 +453,15 @@ Record the aqueous waste stream containing iodine-bearing bath and rinse losses 
 
 Record composite film trim and rejected laminate separately from packaging waste.
 
+Source basis — per 1 kg accepted polarizing product.
+
 - Selected flow: PVA/TAC polarizer-film trim
 - Flow property / unit: Mass / kg
 - Amount rule: measured film trim transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted polarizing product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polarizer_records`
 - Sources: `yan-et-al-2026-pva-dye-films`
@@ -436,13 +476,15 @@ Record composite film trim and rejected laminate separately from packaging waste
 
 Record the mass of optical glass pressing blanks entering shaping or generating.
 
+Source basis — per 1 kg accepted worked optical element.
+
 - Selected flow: Optical Glass Pressing Blank `a68c2948-174f-4e17-a3ee-f2b289d50d18`
 - Flow property / unit: Mass / kg
 - Amount rule: measured blank consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted worked optical element
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_records`
 - Sources: `anderson-burge-optical-fabrication`
@@ -451,13 +493,15 @@ Record the mass of optical glass pressing blanks entering shaping or generating.
 
 Record cerium-oxide product mass used to prepare or replenish polishing slurry.
 
+Source basis — per 1 kg accepted worked optical element.
+
 - Selected flow: Cerium oxide `b23ee368-01e2-4fcd-8e8f-e8115ee04555`
 - Flow property / unit: Mass / kg
 - Amount rule: measured cerium-oxide consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted worked optical element
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_records`
 - Sources: `anderson-burge-optical-fabrication`
@@ -466,13 +510,15 @@ Record cerium-oxide product mass used to prepare or replenish polishing slurry.
 
 Record magnesium fluoride only when the declared coating recipe uses it.
 
+Source basis — per 1 kg accepted coated optical element.
+
 - Selected flow: Magnesium fluoride `93bc64cc-df82-4a13-aa0f-9f05cb4b40c9`
 - Flow property / unit: Mass / kg
 - Amount rule: measured coating-material consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted coated optical element
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_records`
 - Sources: `anderson-burge-optical-fabrication`
@@ -481,13 +527,15 @@ Record magnesium fluoride only when the declared coating recipe uses it.
 
 Record high-purity aluminium only for a declared reflective-coating route.
 
+Source basis — per 1 kg accepted coated mirror output.
+
 - Selected flow: High-purity aluminium mirror-coating evaporation material
 - Flow property / unit: Mass / kg
 - Amount rule: measured evaporation-material consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted coated mirror output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_records`
 - Sources: `anderson-burge-optical-fabrication`
@@ -496,13 +544,15 @@ Record high-purity aluminium only for a declared reflective-coating route.
 
 Record fresh process water entering grinding, slurry preparation, rinsing, and cleaning.
 
+Source basis — per 1 kg accepted worked optical element.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted worked optical element
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_records`
 - Sources: `anderson-burge-optical-fabrication`
@@ -511,13 +561,15 @@ Record fresh process water entering grinding, slurry preparation, rinsing, and c
 
 Record metered electricity for shaping, grinding, polishing, cleaning, coating, bonding, and inspection within the selected route.
 
+Source basis — per 1 kg accepted worked optical element.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocated metered electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted worked optical element
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_records`
 - Sources: `anderson-burge-optical-fabrication`
@@ -547,13 +599,15 @@ Record the exact accepted lens, prism, mirror, or other worked element; disclose
 
 Record the aqueous slurry waste containing glass particles and spent polishing compound before on-site treatment.
 
+Source basis — per 1 kg accepted worked optical element.
+
 - Selected flow: Optical-glass grinding and polishing sludge
 - Flow property / unit: Mass / kg
 - Amount rule: measured sludge transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted worked optical element
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_records`
 - Sources: `anderson-burge-optical-fabrication`
@@ -573,10 +627,10 @@ Record the aqueous slurry waste containing glass particles and spent polishing c
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fibre_drawing_records` | `fibre_drawing` | all listed fibre-drawing exchanges | purchase and issue records; electricity meters; production and reject logs; waste transfer records | preform mass; resin issue and return; kWh; accepted length and mass; scrap mass; lot and specification | reconcile calibrated meters, scales, inventory issues, and lot records | kg; m; kWh; MJ | each lot or continuous meter with monthly reconciliation | representative 12 consecutive months or full shorter campaign | all in-scope drawing lines at the reporting site | sum by product specification, convert to mass, allocate shared quantities, divide by accepted output kg | calibration records; invoices; stock reconciliation; acceptance and waste tickets |
-| `cp_fibre_cabling_records` | `fibre_cabling` | all listed bundling and cabling exchanges | material issues; electricity meters; production logs; waste transfer records | fibre mass; jacket-compound issue and return; kWh; accepted bundle mass; accepted cable mass; trim mass; construction | reconcile material and energy records by construction and line | kg; m; kWh; MJ | each lot or continuous meter with monthly reconciliation | representative 12 consecutive months or full shorter campaign | all in-scope bundling and cabling lines | keep bundle and cable outputs separate, allocate shared quantities, divide by applicable accepted output kg | calibration; inventory reconciliation; construction record; acceptance and waste tickets |
-| `cp_polarizer_records` | `polarizer_fabrication` | all listed polarizer exchanges | film issues; bath make-up logs; water and electricity meters; production, wastewater, and trim records | PVA, iodine, boric acid, TAC, water, kWh, accepted area and mass, wastewater mass, trim mass, construction | reconcile roll, bath, meter, scale, and waste records | kg; m2; kWh; MJ | each roll or bath; meters monthly | representative 12 consecutive months or full shorter campaign | all in-scope polarizer lines | convert accepted area to mass by same-construction lot evidence, allocate shared quantities, divide by accepted kg | roll genealogy; bath logs; meter calibration; acceptance and waste records |
-| `cp_optical_element_records` | `optical_element_fabrication` | all listed optical-element exchanges | blank and compound issues; water and electricity meters; production, inspection, and sludge records | blank mass; polishing and coating material; water; kWh; accepted count and mass; sludge mass; optical specification | reconcile lot travellers, material issues, meters, scales, and inspection release | kg; item; kWh; MJ | each lot; continuous meters monthly | representative 12 consecutive months or full shorter campaign | all in-scope fabrication cells | convert count to mass using full-lot or documented sample weighing, allocate shared quantities, divide by accepted kg | lot genealogy; calibration; material reconciliation; optical inspection and waste records |
+| `cp_fibre_drawing_records` | `fibre_drawing` | all listed fibre-drawing exchanges | purchase and issue records; electricity meters; production and reject logs; waste transfer records | preform mass; resin issue and return; kWh; accepted length and mass; scrap mass; lot and specification | reconcile calibrated meters, scales, inventory issues, and lot records. sum by product specification, convert to mass, allocate shared quantities, divide by accepted output kg | kg; m; kWh; MJ | each lot or continuous meter with monthly reconciliation | representative 12 consecutive months or full shorter campaign | all in-scope drawing lines at the reporting site | per 1 kg reference flow | calibration records; invoices; stock reconciliation; acceptance and waste tickets |
+| `cp_fibre_cabling_records` | `fibre_cabling` | all listed bundling and cabling exchanges | material issues; electricity meters; production logs; waste transfer records | fibre mass; jacket-compound issue and return; kWh; accepted bundle mass; accepted cable mass; trim mass; construction | reconcile material and energy records by construction and line. keep bundle and cable outputs separate, allocate shared quantities, divide by applicable accepted output kg | kg; m; kWh; MJ | each lot or continuous meter with monthly reconciliation | representative 12 consecutive months or full shorter campaign | all in-scope bundling and cabling lines | per 1 kg reference flow | calibration; inventory reconciliation; construction record; acceptance and waste tickets |
+| `cp_polarizer_records` | `polarizer_fabrication` | all listed polarizer exchanges | film issues; bath make-up logs; water and electricity meters; production, wastewater, and trim records | PVA, iodine, boric acid, TAC, water, kWh, accepted area and mass, wastewater mass, trim mass, construction | reconcile roll, bath, meter, scale, and waste records. convert accepted area to mass by same-construction lot evidence, allocate shared quantities, divide by accepted kg | kg; m2; kWh; MJ | each roll or bath; meters monthly | representative 12 consecutive months or full shorter campaign | all in-scope polarizer lines | per 1 kg reference flow | roll genealogy; bath logs; meter calibration; acceptance and waste records |
+| `cp_optical_element_records` | `optical_element_fabrication` | all listed optical-element exchanges | blank and compound issues; water and electricity meters; production, inspection, and sludge records | blank mass; polishing and coating material; water; kWh; accepted count and mass; sludge mass; optical specification | reconcile lot travellers, material issues, meters, scales, and inspection release. convert count to mass using full-lot or documented sample weighing, allocate shared quantities, divide by accepted kg | kg; item; kWh; MJ | each lot; continuous meters monthly | representative 12 consecutive months or full shorter campaign | all in-scope fabrication cells | per 1 kg reference flow | lot genealogy; calibration; material reconciliation; optical inspection and waste records |
 
 ### Calculation Rules
 
@@ -587,6 +641,8 @@ Record the aqueous slurry waste containing glass particles and spent polishing c
 | `calc_length_mass` | fibre, bundle, and cable outputs | kg = measured length × same-lot measured mass per length; reconcile to scale totals | length; kg/m; scale total | accepted mass |  |
 | `calc_area_mass` | polarizing product | kg = accepted area × same-construction measured areal mass; reconcile to roll mass | accepted m2; kg/m2; roll mass | accepted mass |  |
 | `calc_count_mass` | worked optical elements | kg = accepted item count × representative accepted-item mass, unless full-lot mass is available | count; sampling plan; item mass or full-lot mass | accepted mass |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Choose fibre_saleable_product, fibre_bundle_saleable_product, cable_saleable_product, polarizer_saleable_product or optical_saleable_product by the delivered form. Fibre fed into bundles or cables remains an intermediate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -37,11 +37,11 @@ The PCR does not cover live, fresh, or chilled abalone sold without one of the n
 | How much | 1 kg net saleable product, excluding packaging material; declare whether the mass includes shell or covering brine and report drained abalone mass when brine is present |
 | How well | Conforming to the declared species/source, shell state, preservation route, moisture or water-activity specification where applicable, packaging system, and storage condition |
 | How long or cycle | One production batch normalized to the plant-gate reference output; storage duration through the plant gate shall be declared |
-| reference_flow_link | Abalone, frozen, smoked, dried, salted or in brine `61e83c4f-6657-4762-9a2b-9423a54b7bd5` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable abalone product at the plant gate |
+| Reference amount | 1 |
 | Reference product flow | Abalone, frozen, smoked, dried, salted or in brine `61e83c4f-6657-4762-9a2b-9423a54b7bd5` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The PCR does not cover live, fresh, or chilled abalone sold without one of the n
 | Required qualifiers | scientific or commercial species identification; wild or farmed source and supplier geography; in-shell, shucked, sliced, flour, meal, or pellet form; freezing, hot-smoking, cold-smoking, smoke-drying, drying, dry-salting, wet-salting, or brining route; cooked-before-or-during-smoking status; net-mass convention; shell inclusion; drained-mass and covering-liquid mass for brined product; moisture and water activity where controlled; packaging material and aerobic, vacuum, or modified-atmosphere condition; finished-product storage temperature and duration |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` that applies to the product shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Product masses using different shell or covering-liquid conventions are not directly comparable until converted to the same declared basis.
+
+Product and gate — Abalone, frozen, smoked, dried, salted or in brine `61e83c4f-6657-4762-9a2b-9423a54b7bd5`
+
+Quantity basis — 1 kg net saleable abalone product at the plant gate
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ Record wild *Haliotis* spp. received from a landing or supplier dataset when the
 - Amount rule: measured accepted wild raw-material mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -129,7 +133,7 @@ Record farmed *Haliotis* spp. received from an aquaculture supplier dataset. Sel
 - Amount rule: measured accepted farmed raw-material mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -151,7 +155,7 @@ Record water used for washing, thawing when applicable, de-shelling support, and
 - Amount rule: metered or batch-estimated product-contact water use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_utilities`
@@ -174,7 +178,7 @@ Record electricity for pumps, conveyors, washing, de-shelling, cutting, ice hand
 - Amount rule: metered electricity allocated to receipt and preparation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -204,7 +208,7 @@ Record the mass and state of abalone transferred to preservation, retaining trac
 - Amount rule: measured prepared-abalone mass transferred to preservation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_yield`
@@ -223,13 +227,15 @@ Record the mass and state of abalone transferred to preservation, retaining trac
 
 Record shells, viscera, damaged product, and other preparation residues separately when their treatment or co-product status differs.
 
+Source basis — per 1 kg accepted raw abalone and reported per reference product.
+
 - Selected flow: Abalone shells `8caae24b-92f0-4ece-b1de-730bfbe4d9da`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured residue mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted raw abalone and reported per reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_yield`
 - Range: Provisional residue screening range
@@ -250,7 +256,7 @@ Record product-contact and cleaning water leaving preparation, including destina
 - Amount rule: measured or mass-balance-calculated wastewater sent to treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -280,7 +286,7 @@ Record prepared abalone from the preceding process or a disclosed same-category 
 - Amount rule: measured mass entering each preservation operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
@@ -302,7 +308,7 @@ Record salt only for dry-salting, wet-salting, brining, osmotic pretreatment, or
 - Amount rule: weighed salt charged to the batch, net of documented recovered and reused salt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_materials`
@@ -325,7 +331,7 @@ Record water used for brine preparation, wet salting, thawing, cooking associate
 - Amount rule: metered water charged to the preservation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_materials`
@@ -348,7 +354,7 @@ Record electricity for freezing, refrigeration, fans, pumps, dryers, smoke gener
 - Amount rule: metered electricity allocated to the declared preservation operation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_energy`
@@ -370,7 +376,7 @@ Record the actual fuel, steam, smoke wood, smoke condensate, or other thermal/sm
 - Amount rule: measured purchase, batch charge, or metered thermal energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_energy`
@@ -396,13 +402,15 @@ Record the actual fuel, steam, smoke wood, smoke condensate, or other thermal/sm
 
 Record the product after the actual preservation route, including mass, shell state, salt or covering-liquid state, moisture, water activity where controlled, and temperature.
 
+Source basis — per preservation batch and reported per reference product.
+
 - Selected flow: Abalone, frozen, smoked, dried, salted or in brine `61e83c4f-6657-4762-9a2b-9423a54b7bd5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured preserved-product mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preservation batch and reported per reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 - Sources: `codex-cac-rcp-52-2003`; `codex-cxs-311-2013`; `lemus-mondaca-2018-abalone-drying`
@@ -426,7 +434,7 @@ Record spent brine, thawing water, condensate, and cleaning wastewater by destin
 - Amount rule: measured discharge or mass-balance calculation from water, salt, retained brine, and reuse records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_waste`
@@ -450,7 +458,7 @@ For drying, smoke-drying, and other moisture-removal routes, calculate water rem
 - Amount rule: calculated water loss from route-specific mass and moisture balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_quality`
@@ -468,12 +476,14 @@ For drying, smoke-drying, and other moisture-removal routes, calculate water rem
 
 Record route-specific direct combustion, refrigerant, and smoking emissions when they cross the foreground environmental boundary. Calculate only from measured fuel/refrigerant activity and a cited factor or direct measurement.
 
+Source basis — per 1 kg net saleable reference product.
+
 - Selected flow: Substance-specific elementary flow to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculated emission by substance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_energy`
@@ -502,7 +512,7 @@ Record preserved abalone transferred from the declared route to final packaging,
 - Amount rule: measured product mass entering final pack-out
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -524,7 +534,7 @@ Record the actual food-contact packaging resin, laminate, tray, pouch, or film b
 - Amount rule: purchased packaging issued to conforming packs minus documented returned unused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -546,7 +556,7 @@ Record corrugated board or an alternative secondary material using the actual pu
 - Amount rule: purchased secondary packaging allocated to conforming product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -563,12 +573,14 @@ Record corrugated board or an alternative secondary material using the actual pu
 
 Record sealing, vacuum or modified-atmosphere equipment, conveyors, final freezing or cooling, and finished-product cold-store electricity through the plant gate.
 
+Source basis — per 1 kg net saleable reference product.
+
 - Selected flow: Alternating current, electricity mix, consumption mix, less than 1 kV `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered electricity allocated by documented equipment, batch, storage-volume, and storage-time drivers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_energy`
@@ -594,12 +606,14 @@ Record sealing, vacuum or modified-atmosphere equipment, conveyors, final freezi
 
 This is the quantitative reference output. Record net product, packaging, shell, covering-liquid, and drained-mass fields separately so that the 1 kg normalization can be reproduced.
 
+Output measurement — exactly 1 kg after normalization from measured conforming product mass.
+
 - Selected flow: Abalone, frozen, smoked, dried, salted or in brine `61e83c4f-6657-4762-9a2b-9423a54b7bd5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization from measured conforming product mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_product_mass`
@@ -624,7 +638,7 @@ Record rejected packs, trim, film, board, and damaged packaging by material and 
 - Amount rule: measured packaging waste by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -643,12 +657,14 @@ Record rejected packs, trim, film, board, and damaged packaging by material and 
 
 Record refrigerant losses under processor control from freezing and cold-storage equipment by substance.
 
+Source basis — per 1 kg net saleable reference product.
+
 - Selected flow: Refrigerant-specific elementary flow to air
 - Flow property / unit: Mass / kg
 - Amount rule: annual top-up or leak-test loss allocated to product by documented refrigeration load and storage driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_energy`
@@ -677,17 +693,17 @@ Record refrigerant losses under processor control from freezing and cold-storage
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_batch` | `receipt_and_preparation` | wild and farmed raw abalone | receiving lot record | lot_id; species; wild_or_farmed; supplier; harvest_or_farm_geography; shell_state; receipt_time; receipt_temperature; gross_mass; rejected_mass; accepted_mass; supplier_dataset_ref | calibrated scale, receiving inspection, and supplier traceability record | kg; degrees C | every lot | all lots in reporting period | every included facility | sum accepted mass by source and product route; retain rejected mass separately | scale calibration; lot tickets; supplier certificate; species and source verification |
-| `cp_preparation_utilities` | `receipt_and_preparation` | preparation water, electricity, and wastewater | meter and production log | meter_start; meter_end; submeter_id; batch_id; water_source; wastewater_destination; operating_time; allocation_driver | direct submeter preferred; otherwise reconciled main meter with documented physical allocation | kg water; kWh or MJ electricity; kg wastewater | each batch or shift | complete reporting period | each included preparation line | subtract documented non-process use; allocate only residual shared use with declared driver | meter calibration; invoices; shift logs; water suitability record |
-| `cp_preparation_yield` | `receipt_and_preparation` | prepared product, shells, and residues | batch mass balance | accepted_raw_mass; prepared_mass; shell_mass; viscera_mass; other_residue_mass; retained_product_mass; destinations | calibrated scales at transfer and waste collection points | kg | every batch | complete reporting period | each included line | sum each mass by batch and route; report unresolved imbalance | scale calibration; batch sheet; waste transfer record |
-| `cp_preservation_batch` | `preservation_route` | preservation input and output | route batch record | batch_id; route_sequence; input_mass; output_mass; species; shell_state; cook_status; time; temperature; pressure_if_any; storage_transition | calibrated scales plus validated route control log | kg; minutes or hours; degrees C | every batch | complete reporting period | every route and equipment train | aggregate only batches with equivalent route and product qualifiers | calibration; HACCP or process-control record; batch release result |
-| `cp_preservation_materials` | `preservation_route` | salt, water, brine, and route ingredients | batch formulation record | batch_id; salt_mass; water_mass; reused_brine_mass; discharged_brine_mass; ingredient_identity; food_grade_status; concentration_measurement | weigh tickets, flow meter, and formulation log | kg; mass fraction | every batch | complete reporting period | each route and facility | report virgin, reused, retained, and discharged quantities separately | scale or meter calibration; ingredient specification; formulation approval |
-| `cp_preservation_energy` | `preservation_route` | electricity, thermal fuel, smoke medium, and direct emissions | meter, fuel, and maintenance record | batch_id; electricity_kWh; fuel_quantity; fuel_LHV; steam_quantity; equipment_time; smoke_medium; refrigerant_top_up; emission_factor_id; direct_measurement | submeter and purchase records; direct emissions measurement or cited factor when calculated | kWh; MJ; kg | batch, shift, or monthly with batch allocation | complete reporting period | each preservation equipment train | convert energy units explicitly; allocate shared energy by causal driver; calculate each emission by substance | meter calibration; invoices; fuel certificate; factor citation; leak and stack records |
-| `cp_preservation_quality` | `preservation_route` | moisture, water activity, salt, temperature, and product state | laboratory and process-control record | batch_id; sample_id; sampling_location; moisture_result; moisture_method; aw_result; aw_method; salt_result; core_temperature; storage_requirement; specification_limit | validated laboratory or calibrated in-line method | mass fraction; aw; degrees C | each batch or validated sampling plan | complete reporting period | every declared product specification | retain batch result and report production-weighted summary without replacing specification limits | method identifier; calibration; laboratory result; release decision |
-| `cp_preservation_waste` | `preservation_route` | spent brine, wastewater, condensate, and route residues | discharge and waste record | batch_id; stream_identity; mass_or_volume; density; salt_concentration; destination; treatment; reuse_quantity | flow meter, tank level, weigh ticket, or documented mass balance | kg; m3; mass fraction | each discharge or batch | complete reporting period | each discharge point | convert volume with recorded density; separate reuse, on-site treatment, and off-site treatment | meter calibration; manifest; treatment receipt; mass-balance review |
-| `cp_packaging_materials` | `packaging_and_storage` | primary and secondary packaging and scrap | packaging issue and waste record | material_id; supplier; mass_per_item; items_issued; conforming_packs; unused_returns; reject_mass; destination | bill of materials verified by weigh check and inventory reconciliation | kg; item | each packaging run | complete reporting period | every included pack format | calculate used mass from verified item mass and reconcile issues, returns, and scrap | supplier specification; scale check; inventory and waste records |
-| `cp_packaging_storage_energy` | `packaging_and_storage` | packaging electricity, cold storage, and refrigerant | meter and refrigeration log | equipment_id; electricity_kWh; storage_temperature; entry_time; exit_time; storage_mass; refrigerant_type; top_up_mass; leak_event | equipment submeter or main-meter allocation; temperature logger; maintenance record | kWh; degrees C; kg*h; kg refrigerant | continuous or shift meter; each storage lot | complete reporting period including plant-gate storage | each packaging line and cold room | allocate cold-room electricity by refrigeration-load proxy and mass-time; report refrigerant by substance | meter calibration; continuous temperature record; maintenance invoice; allocation workbook |
-| `cp_final_product_mass` | `packaging_and_storage` | reference product and net-mass convention | pack-out and batch release record | batch_id; gross_pack_mass; packaging_mass; covering_liquid_mass; drained_abalone_mass; shell_included; conforming_product_mass; route; expiry_or_storage_instruction | calibrated scale and declared net/drained-mass procedure | kg | every lot or statistically controlled pack check | complete reporting period | every included product and pack format | normalize inventory to measured conforming mass using the declared net-mass convention | scale calibration; legal-metrology check; label; batch release certificate |
+| `cp_receiving_batch` | `receipt_and_preparation` | wild and farmed raw abalone | receiving lot record | lot_id; species; wild_or_farmed; supplier; harvest_or_farm_geography; shell_state; receipt_time; receipt_temperature; gross_mass; rejected_mass; accepted_mass; supplier_dataset_ref | calibrated scale, receiving inspection, and supplier traceability record. sum accepted mass by source and product route; retain rejected mass separately | kg; degrees C | every lot | all lots in reporting period | every included facility | per 1 kg reference flow | scale calibration; lot tickets; supplier certificate; species and source verification |
+| `cp_preparation_utilities` | `receipt_and_preparation` | preparation water, electricity, and wastewater | meter and production log | meter_start; meter_end; submeter_id; batch_id; water_source; wastewater_destination; operating_time; allocation_driver | direct submeter preferred; otherwise reconciled main meter with documented physical allocation. subtract documented non-process use; allocate only residual shared use with declared driver | kg water; kWh or MJ electricity; kg wastewater | each batch or shift | complete reporting period | each included preparation line | per 1 kg reference flow | meter calibration; invoices; shift logs; water suitability record |
+| `cp_preparation_yield` | `receipt_and_preparation` | prepared product, shells, and residues | batch mass balance | accepted_raw_mass; prepared_mass; shell_mass; viscera_mass; other_residue_mass; retained_product_mass; destinations | calibrated scales at transfer and waste collection points. sum each mass by batch and route; report unresolved imbalance | kg | every batch | complete reporting period | each included line | per 1 kg reference flow | scale calibration; batch sheet; waste transfer record |
+| `cp_preservation_batch` | `preservation_route` | preservation input and output | route batch record | batch_id; route_sequence; input_mass; output_mass; species; shell_state; cook_status; time; temperature; pressure_if_any; storage_transition | calibrated scales plus validated route control log. aggregate only batches with equivalent route and product qualifiers | kg; minutes or hours; degrees C | every batch | complete reporting period | every route and equipment train | per 1 kg reference flow | calibration; HACCP or process-control record; batch release result |
+| `cp_preservation_materials` | `preservation_route` | salt, water, brine, and route ingredients | batch formulation record | batch_id; salt_mass; water_mass; reused_brine_mass; discharged_brine_mass; ingredient_identity; food_grade_status; concentration_measurement | weigh tickets, flow meter, and formulation log. report virgin, reused, retained, and discharged quantities separately | kg; mass fraction | every batch | complete reporting period | each route and facility | per 1 kg reference flow | scale or meter calibration; ingredient specification; formulation approval |
+| `cp_preservation_energy` | `preservation_route` | electricity, thermal fuel, smoke medium, and direct emissions | meter, fuel, and maintenance record | batch_id; electricity_kWh; fuel_quantity; fuel_LHV; steam_quantity; equipment_time; smoke_medium; refrigerant_top_up; emission_factor_id; direct_measurement | submeter and purchase records; direct emissions measurement or cited factor when calculated. convert energy units explicitly; allocate shared energy by causal driver; calculate each emission by substance | kWh; MJ; kg | batch, shift, or monthly with batch allocation | complete reporting period | each preservation equipment train | per 1 kg reference flow | meter calibration; invoices; fuel certificate; factor citation; leak and stack records |
+| `cp_preservation_quality` | `preservation_route` | moisture, water activity, salt, temperature, and product state | laboratory and process-control record | batch_id; sample_id; sampling_location; moisture_result; moisture_method; aw_result; aw_method; salt_result; core_temperature; storage_requirement; specification_limit | validated laboratory or calibrated in-line method. retain batch result and report production-weighted summary without replacing specification limits | mass fraction; aw; degrees C | each batch or validated sampling plan | complete reporting period | every declared product specification | per 1 kg reference flow | method identifier; calibration; laboratory result; release decision |
+| `cp_preservation_waste` | `preservation_route` | spent brine, wastewater, condensate, and route residues | discharge and waste record | batch_id; stream_identity; mass_or_volume; density; salt_concentration; destination; treatment; reuse_quantity | flow meter, tank level, weigh ticket, or documented mass balance. convert volume with recorded density; separate reuse, on-site treatment, and off-site treatment | kg; m3; mass fraction | each discharge or batch | complete reporting period | each discharge point | per 1 kg reference flow | meter calibration; manifest; treatment receipt; mass-balance review |
+| `cp_packaging_materials` | `packaging_and_storage` | primary and secondary packaging and scrap | packaging issue and waste record | material_id; supplier; mass_per_item; items_issued; conforming_packs; unused_returns; reject_mass; destination | bill of materials verified by weigh check and inventory reconciliation. calculate used mass from verified item mass and reconcile issues, returns, and scrap | kg; item | each packaging run | complete reporting period | every included pack format | per 1 kg reference flow | supplier specification; scale check; inventory and waste records |
+| `cp_packaging_storage_energy` | `packaging_and_storage` | packaging electricity, cold storage, and refrigerant | meter and refrigeration log | equipment_id; electricity_kWh; storage_temperature; entry_time; exit_time; storage_mass; refrigerant_type; top_up_mass; leak_event | equipment submeter or main-meter allocation; temperature logger; maintenance record. allocate cold-room electricity by refrigeration-load proxy and mass-time; report refrigerant by substance | kWh; degrees C; kg*h; kg refrigerant | continuous or shift meter; each storage lot | complete reporting period including plant-gate storage | each packaging line and cold room | per 1 kg reference flow | meter calibration; continuous temperature record; maintenance invoice; allocation workbook |
+| `cp_final_product_mass` | `packaging_and_storage` | reference product and net-mass convention | pack-out and batch release record | batch_id; gross_pack_mass; packaging_mass; covering_liquid_mass; drained_abalone_mass; shell_included; conforming_product_mass; route; expiry_or_storage_instruction | calibrated scale and declared net/drained-mass procedure. normalize inventory to measured conforming mass using the declared net-mass convention | kg | every lot or statistically controlled pack check | complete reporting period | every included product and pack format | per 1 kg reference flow | scale calibration; legal-metrology check; label; batch release certificate |
 
 ### Calculation Rules
 
@@ -701,6 +717,7 @@ Record refrigerant losses under processor control from freezing and cold-storage
 | `calc_removed_water` | drying and smoke-drying | removed water = input water mass + added water - output product water mass - liquid waste water mass, with every term based on measured mass and moisture | input/output masses; moisture results; added water; liquid wastes | water removed to air and balance residual | `lemus-mondaca-2018-abalone-drying` |
 | `calc_shared_utilities` | shared meters | allocate shared amount using the documented causal driver; sum allocated amounts back to the measured total and report unallocated residual | meter total; excluded use; equipment time; refrigeration load; mass-time | allocated utility amount and residual | `iso-14044-2006`; `eu-pef-method-2021` |
 | `calc_mass_balance` | each process and reporting period | mass-balance residual = total measured mass inputs - total measured mass outputs; investigate and disclose moisture change, evaporation, sampling, stock change, and measurement uncertainty | all mass inputs; all mass outputs; inventory change | residual mass and explanation | `iso-14044-2006`; `codex-cac-rcp-52-2003` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

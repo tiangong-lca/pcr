@@ -35,11 +35,11 @@ Alcoholic beer outside the declared non-alcoholic specification, unfermented sof
 | How much | 1 kg net beverage mass |
 | How well | Released product meeting declared alcohol content, formulation, carbonation, stabilization, and packaging specifications |
 | How long or cycle | One released production lot at the plant gate; no storage or service duration is included |
-| reference_flow_link | The reference flow is the net beverage mass required to deliver the functional unit; packaging is recorded separately as an input |
+| reference_flow_link | `packaged_non_alcoholic_beer` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Non-alcoholic beer `6fe10289-5a7d-4ca7-a73c-e698bca5a320` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Alcoholic beer outside the declared non-alcoholic specification, unfermented sof
 | Required qualifiers | applicable non-alcoholic definition and threshold; measured alcohol content and test method; formulation family; fermentation and alcohol-control route; carbonation state; pasteurization or sterile-filling status; primary packaging format; production geography and period; density and temperature when volume is converted to mass |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the net beverage mass required to deliver the functional unit; packaging is recorded separately as an input
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record water incorporated into the beverage or used directly in wort preparation
 - Amount rule: Metered or batch-formula water delivered to wort and formulation operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brewhouse_batch_records`
@@ -129,7 +131,7 @@ Record malt, cereal adjuncts, sugars, ginger, herbs, or other declared fermentab
 - Amount rule: Accepted mass from batch sheets, weigh scales, or supplier delivery records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brewhouse_batch_records`
@@ -152,7 +154,7 @@ Record hops or extracts, yeast additions, enzymes, filtration aids, salts, acids
 - Amount rule: Mass issued to the production lot from batch and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brewhouse_batch_records`
@@ -175,7 +177,7 @@ Record metered electricity and delivered fuel or steam used for milling, mashing
 - Amount rule: Metered process energy or allocated facility energy calculated from verified meters and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brewhouse_energy_records`
@@ -206,7 +208,7 @@ Record the mass of wort after solids separation and cooling at the transfer poin
 - Amount rule: Measured vessel transfer mass or volume converted with measured density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brewhouse_batch_records`
@@ -229,7 +231,7 @@ Record separately measured residue only as a product output when it leaves the s
 - Amount rule: Measured wet and, where relevant, dry mass dispatched for beneficial use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brewhouse_batch_records`
@@ -254,7 +256,7 @@ Record residues without documented beneficial use as waste outputs to the actual
 - Amount rule: Measured wet mass leaving brewhouse operations for treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brewhouse_batch_records`
@@ -279,7 +281,7 @@ Record measured or method-calculated particulate matter, combustion emissions, a
 - Amount rule: Pollutant-specific measured emissions or calculation from recorded fuel and approved factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brewhouse_energy_records`
@@ -308,7 +310,7 @@ Record the same transfer quantity reported as cooled wort output from the brewho
 - Amount rule: Matched inter-process transfer mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_batch_records`
@@ -331,7 +333,7 @@ Record electricity and thermal energy for fermentation control, cooling, storage
 - Amount rule: Metered energy or verified allocation from shared refrigeration and utility meters
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_batch_records`
@@ -354,7 +356,7 @@ Record purchased carbon dioxide used for carbonation or inerting; separately rec
 - Amount rule: Supplier quantity or mass-flow record issued to the product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_batch_records`
@@ -385,7 +387,7 @@ Record beer or beer-type beverage after fermentation, aging, clarification, and 
 - Amount rule: Measured transfer mass or volume converted with measured density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_batch_records`
@@ -408,7 +410,7 @@ Record carbon dioxide or yeast as product outputs only when separately measured,
 - Amount rule: Separately measured recovered output mass with destination and quality record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_batch_records`
@@ -433,7 +435,7 @@ Record surplus yeast, filtration media, and conditioning residues sent to treatm
 - Amount rule: Measured wet mass by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_batch_records`
@@ -458,7 +460,7 @@ Record unrecovered biogenic carbon dioxide and measured or method-calculated eth
 - Amount rule: Pollutant-specific measured release or calculation from recorded fermentation and approved factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_batch_records`
@@ -487,7 +489,7 @@ Record the mass and measured alcohol content of the beverage entering a distinct
 - Amount rule: Measured transfer mass and inlet alcohol content
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_alcohol_control_records`
@@ -505,13 +507,15 @@ Record the mass and measured alcohol content of the beverage entering a distinct
 
 Record route-specific electricity, heat, vacuum, water, membrane or adsorbent replacement, and other process aids separately where the route uses them.
 
+Source basis — per 1 kg alcohol-controlled beverage output.
+
 - Selected flow: Alcohol-control energy and process media
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy plus separately recorded replacement media; preserve original units by item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg alcohol-controlled beverage output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alcohol_control_records`
 - Sources:
@@ -541,7 +545,7 @@ Record output mass, measured alcohol content, and route yield before transfer to
 - Amount rule: Measured transfer mass passing the declared alcohol specification
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_alcohol_control_records`
@@ -564,7 +568,7 @@ Record recovered ethanol or concentrate as a product output only when separately
 - Amount rule: Measured recovered mass and composition with destination record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alcohol_control_records`
@@ -584,13 +588,15 @@ Record recovered ethanol or concentrate as a product output only when separately
 
 Record wastewater, spent membranes, adsorbents, and unrecovered concentrates by actual treatment route.
 
+Source basis — per 1 kg alcohol-controlled beverage output.
+
 - Selected flow: Alcohol-control waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste mass or discharge volume converted with measured density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg alcohol-controlled beverage output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alcohol_control_records`
 - Sources:
@@ -620,7 +626,7 @@ Record the qualified bulk beverage entering final stabilization or filling, incl
 - Amount rule: Matched transfer mass entering the packaging process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -643,7 +649,7 @@ Record each packaging material and component separately, including containers, c
 - Amount rule: Measured component mass multiplied by accepted packed units, adjusted for recorded rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -666,7 +672,7 @@ Record electricity and heat for final filtration, pasteurization or sterile fill
 - Amount rule: Metered line energy or verified allocation from packaging-line operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -692,12 +698,14 @@ Record electricity and heat for final filtration, pasteurization or sterile fill
 
 This is the declared reference product output. Its amount is net beverage mass; packaging is not included in the 1 kg reference amount.
 
+Output measurement — 1 kg released net beverage passing product and alcohol-content checks.
+
 - Selected flow: Non-alcoholic beer `6fe10289-5a7d-4ca7-a73c-e698bca5a320`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg released net beverage passing product and alcohol-content checks
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -723,7 +731,7 @@ Record spills, start-up and shutdown losses, damaged packs, and rejected beverag
 - Amount rule: Beverage mass entering packaging minus released product, retained inventory change, and documented recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -746,7 +754,7 @@ Record rejected containers, closures, labels, cartons, films, and other packagin
 - Amount rule: Measured or counted rejected components converted with component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -777,7 +785,7 @@ Record water used for cleaning-in-place, container washing, rinsing, utility gen
 - Amount rule: Metered site or subsystem water less separately metered formulation water, allocated by documented service driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_service_records`
@@ -800,7 +808,7 @@ Record caustic, acid, sanitizer, detergent, water-treatment chemicals, and waste
 - Amount rule: Inventory issue or dosing record allocated to the reporting product and period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_service_records`
@@ -823,7 +831,7 @@ Record shared refrigeration, compressed air, steam, hot water, lighting, and tre
 - Amount rule: Residual metered site energy allocated using documented operating-hour, load, or service-demand drivers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_service_records`
@@ -856,7 +864,7 @@ Record wastewater quantity and route, including alcohol-bearing losses, scrubber
 - Amount rule: Metered discharge or water balance reconciled with water incorporated in product, evaporation, and other outputs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_service_records`
@@ -879,7 +887,7 @@ Record sludge, spent carbon, filters, and other treatment residues by measured m
 - Amount rule: Measured wet or dry mass with basis and destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_service_records`
@@ -904,7 +912,7 @@ Record pollutant-specific combustion, wastewater-treatment, and refrigerant rele
 - Amount rule: Measured releases or calculations from recorded fuel, treatment, and refrigerant activity using approved factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released net beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_service_records`
@@ -933,12 +941,12 @@ Record pollutant-specific combustion, wastewater-treatment, and refrigerant rele
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_brewhouse_batch_records` | `brewhouse_preparation` | ingredients, water, wort, residues, and waste | batch sheets, weigh records, tank levels, density tests, and dispatch records | batch_id; material_id; input_mass; input_volume; density; temperature; wort_output; residue_mass; destination | reconcile signed batch and inventory records to vessel transfers | kg; L; kg/L; °C | each batch | at least one representative continuous 12-month period or all batches if production is shorter | all foreground brewhouse lines producing the declared product | sum batch quantities, adjust opening and closing inventory, then normalize to released net product mass | calibrated scales or meters; batch sign-off; density test; material and destination traceability |
-| `cp_brewhouse_energy_records` | `brewhouse_preparation` | electricity, heat, fuel, and direct emissions | submeter, fuel invoice, steam record, operating log, and emissions test or factor record | meter_id; start_reading; end_reading; fuel_quantity; steam_quantity; operating_hours; pollutant; factor; factor_source | read dedicated meters where available and document causal allocation for shared supply | kWh; MJ; kg fuel; kg pollutant | monthly and each material campaign | same period as product output | all brewhouse equipment and on-site residue drying in scope | convert to MJ, calculate pollutant-specific releases, and normalize to released net product mass | meter calibration; invoice reconciliation; factor identity and version; allocation workbook |
-| `cp_fermentation_batch_records` | `fermentation_conditioning` | wort, energy, fermentation outputs, residues, and air releases | transfer meter, fermentation log, refrigeration meter, gas-flow record, laboratory result, and waste ticket | batch_id; inlet_mass; inlet_density; yeast_mass; energy; outlet_mass; alcohol_content; recovered_co2; recovered_yeast; residue_mass; vent_measurement | reconcile vessel transfers and laboratory release records for each lot | kg; L; kg/L; MJ; % vol | each batch with monthly utility reconciliation | same period as product output | all fermentation, aging, filtration, and conditioning vessels in scope | calculate transfers, recovery, losses, and emissions on a batch basis and normalize to released net product mass | calibrated transfer and gas meters; laboratory QA; vessel reconciliation; waste destination records |
-| `cp_alcohol_control_records` | `alcohol_control` | inlet and outlet beverage, alcohol content, energy, media, recovered alcohol, and waste | process run log, transfer meter, laboratory result, energy meter, media replacement, recovery log, and waste manifest | run_id; route; inlet_mass; inlet_abv; outlet_mass; outlet_abv; energy; water; media_mass; recovered_ethanol; wastewater; waste_destination | record every alcohol-control run and preserve inlet/outlet mass and alcohol analysis | kg; L; % vol; MJ | each run | same period as product output | every alcohol-control unit or contracted operation used for the product | reconcile route-specific mass and alcohol balance and normalize accepted output to released net product mass | analytical method and calibration; meter records; recovery specification; contractor data when outsourced |
-| `cp_packaging_release_records` | `packaging_release` | bulk beverage, packaging, energy, released product, filling loss, and rejects | filler counters, tank levels, component specifications, weigh checks, line meters, release certificate, and reject log | lot_id; inlet_mass; density; packed_units; net_content; component_mass; energy; rejected_units; beverage_loss; release_abv | reconcile line input, released output, rejects, and inventory change for each product-format lot | kg; item; kg/item; MJ; % vol | each packaging lot | same period as product output | all filling and packaging lines producing the declared product | calculate net beverage output and component masses by format, then normalize to 1 kg net beverage | legal metrology or checkweigh records; component specifications; release approval; alcohol test; line reconciliation |
-| `cp_site_service_records` | `site_services` | service water, chemicals, shared energy, wastewater, sludge, and direct releases | site and submeter readings, chemical inventory, utility invoices, discharge meter, laboratory analysis, waste ticket, and refrigerant log | period; meter_id; water; energy; chemical_mass; wastewater; concentration; sludge_mass; refrigerant_added; fuel; allocation_driver | reconcile site totals with submetered processes and document residual service allocation | kg; m3; kWh; MJ; mg/L; kg pollutant | monthly with annual reconciliation | same representative period as product output | complete foreground facility, excluding documented unrelated production before allocation | subtract directly assigned use, allocate residual services by causal drivers, and normalize to released net product mass | calibrated meters; invoice balance; discharge laboratory QA; waste manifests; refrigerant service records; allocation review |
+| `cp_brewhouse_batch_records` | `brewhouse_preparation` | ingredients, water, wort, residues, and waste | batch sheets, weigh records, tank levels, density tests, and dispatch records | batch_id; material_id; input_mass; input_volume; density; temperature; wort_output; residue_mass; destination | reconcile signed batch and inventory records to vessel transfers. sum batch quantities, adjust opening and closing inventory, then normalize to released net product mass | kg; L; kg/L; °C | each batch | at least one representative continuous 12-month period or all batches if production is shorter | all foreground brewhouse lines producing the declared product | per 1 kg reference flow | calibrated scales or meters; batch sign-off; density test; material and destination traceability |
+| `cp_brewhouse_energy_records` | `brewhouse_preparation` | electricity, heat, fuel, and direct emissions | submeter, fuel invoice, steam record, operating log, and emissions test or factor record | meter_id; start_reading; end_reading; fuel_quantity; steam_quantity; operating_hours; pollutant; factor; factor_source | read dedicated meters where available and document causal allocation for shared supply. convert to MJ, calculate pollutant-specific releases, and normalize to released net product mass | kWh; MJ; kg fuel; kg pollutant | monthly and each material campaign | same period as product output | all brewhouse equipment and on-site residue drying in scope | per 1 kg reference flow | meter calibration; invoice reconciliation; factor identity and version; allocation workbook |
+| `cp_fermentation_batch_records` | `fermentation_conditioning` | wort, energy, fermentation outputs, residues, and air releases | transfer meter, fermentation log, refrigeration meter, gas-flow record, laboratory result, and waste ticket | batch_id; inlet_mass; inlet_density; yeast_mass; energy; outlet_mass; alcohol_content; recovered_co2; recovered_yeast; residue_mass; vent_measurement | reconcile vessel transfers and laboratory release records for each lot. calculate transfers, recovery, losses, and emissions on a batch basis and normalize to released net product mass | kg; L; kg/L; MJ; % vol | each batch with monthly utility reconciliation | same period as product output | all fermentation, aging, filtration, and conditioning vessels in scope | per 1 kg reference flow | calibrated transfer and gas meters; laboratory QA; vessel reconciliation; waste destination records |
+| `cp_alcohol_control_records` | `alcohol_control` | inlet and outlet beverage, alcohol content, energy, media, recovered alcohol, and waste | process run log, transfer meter, laboratory result, energy meter, media replacement, recovery log, and waste manifest | run_id; route; inlet_mass; inlet_abv; outlet_mass; outlet_abv; energy; water; media_mass; recovered_ethanol; wastewater; waste_destination | record every alcohol-control run and preserve inlet/outlet mass and alcohol analysis. reconcile route-specific mass and alcohol balance and normalize accepted output to released net product mass | kg; L; % vol; MJ | each run | same period as product output | every alcohol-control unit or contracted operation used for the product | per 1 kg reference flow | analytical method and calibration; meter records; recovery specification; contractor data when outsourced |
+| `cp_packaging_release_records` | `packaging_release` | bulk beverage, packaging, energy, released product, filling loss, and rejects | filler counters, tank levels, component specifications, weigh checks, line meters, release certificate, and reject log | lot_id; inlet_mass; density; packed_units; net_content; component_mass; energy; rejected_units; beverage_loss; release_abv | reconcile line input, released output, rejects, and inventory change for each product-format lot. calculate net beverage output and component masses by format, then normalize to 1 kg net beverage | kg; item; kg/item; MJ; % vol | each packaging lot | same period as product output | all filling and packaging lines producing the declared product | per 1 kg reference flow | legal metrology or checkweigh records; component specifications; release approval; alcohol test; line reconciliation |
+| `cp_site_service_records` | `site_services` | service water, chemicals, shared energy, wastewater, sludge, and direct releases | site and submeter readings, chemical inventory, utility invoices, discharge meter, laboratory analysis, waste ticket, and refrigerant log | period; meter_id; water; energy; chemical_mass; wastewater; concentration; sludge_mass; refrigerant_added; fuel; allocation_driver | reconcile site totals with submetered processes and document residual service allocation. subtract directly assigned use, allocate residual services by causal drivers, and normalize to released net product mass | kg; m3; kWh; MJ; mg/L; kg pollutant | monthly with annual reconciliation | same representative period as product output | complete foreground facility, excluding documented unrelated production before allocation | per 1 kg reference flow | calibrated meters; invoice balance; discharge laboratory QA; waste manifests; refrigerant service records; allocation review |
 
 ### Calculation Rules
 
@@ -951,6 +959,7 @@ Record pollutant-specific combustion, wastewater-treatment, and refrigerant rele
 | `calc_batch_mass_balance` | each production and packaging stage | input mass + opening inventory = outputs + closing inventory + recovered products + wastes + measured or estimated releases; investigate and disclose residual imbalance | all batch mass records and inventory changes | stage balance and unexplained residual | iso-14044-lca-2006 |
 | `calc_alcohol_compliance` | product qualification and alcohol-control output | compare measured alcohol content with the explicitly declared jurisdictional or market threshold and retain the analytical method and decision record | measured alcohol content; analytical method; applicable threshold | pass or fail and declared value | ttb-malt-beverage-alcohol-content-2023 |
 | `calc_wastewater_load` | wastewater emissions where concentration data exist | pollutant load = discharged volume × measured concentration, with unit conversion and sampling representativeness documented | discharge volume; pollutant concentration; sampling period | kg pollutant per 1 kg released net beverage |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

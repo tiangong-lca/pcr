@@ -39,11 +39,11 @@ Codex product standards are used here to identify and describe applicable cheese
 | How much | 1 kg net cheese product at the reporting factory gate |
 | How well | Conforms to the declared product specification and buffalo-only milk-origin claim; no product-quality threshold is used as an LCI factor |
 | How long or cycle | One completed production lot through the declared factory-gate release point, including ripening, brining, packaging, and factory storage only when applicable |
-| reference_flow_link | The functional unit is realized by the single Tiangong product flow and mass reference object below |
+| reference_flow_link | `reference_cheese_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cheese from milk of buffalo, fresh or processed `4b760369-5f64-47c7-b922-9dbe4b8abf98` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ Codex product standards are used here to identify and describe applicable cheese
 | Required qualifiers | milk animal species and buffalo-only evidence; mixed-milk determination if triggered; cheese state as fresh/unripened, ripened, or processed; named variety or product specification; salt and brine state; ingredients and processing aids; packaging format and packaged/unpackaged state; reference net-mass basis; factory-gate storage condition; production lot and reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the single Tiangong product flow and mass reference object below
 
 ## 4. Measurement and Unit Rules
 
@@ -113,7 +115,7 @@ Record each supplier lot of buffalo milk, cream, milk solids, or other buffalo m
 - Amount rule: measured accepted mass by supplier lot and material state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milk_origin_receipts`
@@ -128,7 +130,7 @@ Record water added to product or used directly in preparation separately from cl
 - Amount rule: measured batch use; no default quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -143,7 +145,7 @@ Record metered electricity and delivered fuels, steam, heat, cooling, or compres
 - Amount rule: measured process use or documented allocation from common meters; no default quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
@@ -160,7 +162,7 @@ Record rejected, spilled, or discarded milk-derived material by fate; do not net
 - Amount rule: measured rejected or lost mass by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -176,13 +178,15 @@ Record rejected, spilled, or discarded milk-derived material by fate; do not net
 
 Track the internal prepared-milk quantity and state to support batch mass balance; it does not cross the product system boundary when consumed on site.
 
+Source basis — per batch transferred to cheesemaking.
+
 - Selected flow: Internal prepared buffalo milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch transferred to cheesemaking
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 - Sources:
@@ -201,13 +205,15 @@ Track the internal prepared-milk quantity and state to support batch mass balanc
 
 Record prepared buffalo milk entering the vat by batch and preserve its link to reception lots.
 
+Source basis — per cheesemaking batch.
+
 - Selected flow: Internal prepared buffalo milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured vat input mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cheesemaking batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 - Sources: `codex-cxs-283-1978`
@@ -221,7 +227,7 @@ Record every material added to the cheese, curd, surface, or process, including 
 - Amount rule: batch issue or dosing record; no standard recipe or retention factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_dosing_records`
@@ -236,7 +242,7 @@ Record process water, electricity, heat, steam, cooling, and compressed air cons
 - Amount rule: measured process use or documented common-meter allocation; no default quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_energy_records`
@@ -253,7 +259,7 @@ Record curd fines, spilled material, filters, and off-specification cheese separ
 - Amount rule: measured or mass-balance-reconciled waste by batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -269,13 +275,15 @@ Record curd fines, spilled material, filters, and off-specification cheese separ
 
 Measure cheese leaving the primary cheesemaking step and identify whether it is released as fresh cheese or transferred to ripening, brining, processed-cheese manufacture, or packaging.
 
+Source basis — per cheesemaking batch.
+
 - Selected flow: Cheese from milk of buffalo, fresh or processed `4b760369-5f64-47c7-b922-9dbe4b8abf98`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured batch output at the declared transfer state; no default yield
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cheesemaking batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release_records`
 - Sources: `codex-cxs-283-1978`; `codex-cxs-221-2001`
@@ -284,13 +292,15 @@ Measure cheese leaving the primary cheesemaking step and identify whether it is 
 
 Record whey, cream, whey cream, or recovered milk solids as separate product outputs only when they leave the process for beneficial use and meet the declared destination specification.
 
+Source basis — per cheesemaking batch.
+
 - Selected flow: Co-product-specific flow matched to actual state and destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass by batch and destination; no default whey yield
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cheesemaking batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
 - Sources:
@@ -301,13 +311,15 @@ Record whey, cream, whey cream, or recovered milk solids as separate product out
 
 Whey without a beneficial product destination is a waste output and shall not be reported as a co-product.
 
+Source basis — per cheesemaking batch.
+
 - Selected flow: Whey waste matched to actual treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled mass by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cheesemaking batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
 - Sources:
@@ -324,13 +336,15 @@ Whey without a beneficial product destination is a waste output and shall not be
 
 Record cheese mass and state at entry and link it to the originating batch.
 
+Source basis — per ripening or brining batch.
+
 - Selected flow: Internal buffalo-milk cheese
 - Flow property / unit: Mass / kg
 - Amount rule: measured entry mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per ripening or brining batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ripening_brining_records`
 - Sources: `codex-cxs-283-1978`
@@ -339,13 +353,15 @@ Record cheese mass and state at entry and link it to the originating batch.
 
 Record brine make-up and purge constituents, washing or surface-treatment materials, electricity, cooling, heat, and humidity-control utilities used during the declared operation.
 
+Source basis — per 1 kg cheese leaving ripening or brining.
+
 - Selected flow: Material- and utility-specific flows matched to site supply
 - Flow property / unit: Mass, volume, or energy in original auditable units
 - Amount rule: measured batch or period use, with recirculated internal brine excluded from new external input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cheese leaving ripening or brining
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ripening_brining_records`
 - Sources: `codex-cxs-283-1978`; `eu-fdm-bat-2019`
@@ -360,13 +376,15 @@ Record brine make-up and purge constituents, washing or surface-treatment materi
 
 Record cheese mass, ripening duration, brine state, and release condition. Free brine accompanying the market product remains a separately inventoried material and is not included in net cheese mass.
 
+Source basis — per ripening or brining batch.
+
 - Selected flow: Cheese from milk of buffalo, fresh or processed `4b760369-5f64-47c7-b922-9dbe4b8abf98`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured released cheese mass by batch; no standard aging-loss factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per ripening or brining batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release_records`
 - Sources: `codex-cxs-283-1978`
@@ -377,13 +395,15 @@ Record cheese mass, ripening duration, brine state, and release condition. Free 
 
 Record spent brine, surface material, trim, and spoiled cheese separately by fate.
 
+Source basis — per 1 kg cheese leaving ripening or brining.
+
 - Selected flow: Waste flow matched to material state and destination
 - Flow property / unit: Mass / kg or Volume / m3
 - Amount rule: measured batch or reporting-period output; no default loss factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cheese leaving ripening or brining
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-fdm-bat-2019`
@@ -400,13 +420,15 @@ Record spent brine, surface material, trim, and spoiled cheese separately by fat
 
 Record each cheese, dairy ingredient, water, salt, emulsifying salt, additive, and other formulation input by batch. Every milk-derived input remains subject to the buffalo-only rule.
 
+Source basis — per 1 kg processed cheese output.
+
 - Selected flow: Ingredient-specific flow; buffalo cheese uses the reference product flow when applicable
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch formulation quantity; no standard recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg processed cheese output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_processed_cheese_batch_records`
 - Sources: `codex-cxs-206-1999`
@@ -415,13 +437,15 @@ Record each cheese, dairy ingredient, water, salt, emulsifying salt, additive, a
 
 Record energy for blending, heating/emulsifying, forming, and cooling from meters or documented common-utility allocation.
 
+Source basis — per 1 kg processed cheese output.
+
 - Selected flow: Site-specific electricity and energy-carrier flows
 - Flow property / unit: Energy / kWh or MJ; carrier quantity in original record unit
 - Amount rule: measured batch or reporting-period use; no default quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg processed cheese output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
 - Sources: `eu-fdm-bat-2019`
@@ -436,13 +460,15 @@ Record energy for blending, heating/emulsifying, forming, and cooling from meter
 
 Measure finished processed cheese and retain the complete formulation and animal-species evidence.
 
+Source basis — per processed-cheese batch.
+
 - Selected flow: Cheese from milk of buffalo, fresh or processed `4b760369-5f64-47c7-b922-9dbe4b8abf98`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured batch output; no default conversion yield
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per processed-cheese batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release_records`
 - Sources:
@@ -453,13 +479,15 @@ Measure finished processed cheese and retain the complete formulation and animal
 
 Record residues and off-specification outputs by recovery, rework, or waste route without netting them against product output.
 
+Source basis — per processed-cheese batch.
+
 - Selected flow: Waste or rework flow matched to actual destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch output by fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per processed-cheese batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources:
@@ -481,7 +509,7 @@ Record primary, secondary, and allocated tertiary packaging by material, format,
 - Amount rule: measured issue quantity or item count converted with supplier or measured item mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -496,7 +524,7 @@ Record electricity, heat, cooling, compressed air, and other utilities used befo
 - Amount rule: measured process use or documented common-meter allocation; no default quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
@@ -513,7 +541,7 @@ Record unused or damaged packaging and product losses separately by material and
 - Amount rule: measured reporting-period output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -530,7 +558,7 @@ Calculate direct refrigerant emissions from verified additions, recoveries, stoc
 - Amount rule: calculated loss by refrigerant from collected service and stock records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -542,14 +570,18 @@ Calculate direct refrigerant emissions from verified additions, recoveries, stoc
 
 ###### Factory-gate reference cheese (`reference_cheese_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 This is the declared fresh/unripened, ripened, or processed buffalo-milk cheese released at the factory gate on the net cheese mass basis.
+
+Output measurement — measured net released product mass; normalize all inventory to 1 kg.
 
 - Selected flow: Cheese from milk of buffalo, fresh or processed `4b760369-5f64-47c7-b922-9dbe4b8abf98`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net released product mass; normalize all inventory to 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release_records`
@@ -574,7 +606,7 @@ Record cleaning-in-place and other sanitation water, detergents, disinfectants, 
 - Amount rule: measured use by system or documented allocation from reporting-period totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_treatment_records`
@@ -599,7 +631,7 @@ Record wastewater volume and relevant loads, plus sludge and other residues, at 
 - Amount rule: measured discharge and laboratory or treatment records; no default discharge factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -616,7 +648,7 @@ Record measured or calculated elementary emissions from boilers, refrigeration, 
 - Amount rule: site measurement or calculation from collected operating records and an applicable documented method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference cheese output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -638,22 +670,22 @@ Record measured or calculated elementary emissions from boilers, refrigeration, 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_milk_origin_receipts` | `milk_reception_preparation` | milk and milk-derived inputs | supplier delivery, certificate, and receiving record | supplier; lot; material; animal species; milk origin claim; mass; physical state; acceptance; date | reconcile receiving scale or calibrated meter with supplier documents and identity evidence | kg | every delivery lot | all lots in reporting period | all supplying sites and reporting facility | sum accepted mass by material, species, lot, and state; never merge species before classification check | calibrated measurement; supplier certificate; lot traceability; exception log |
-| `cp_ingredient_dosing_records` | `cheesemaking_separation` | ingredients and processing aids | recipe issue, dosing, and stock record | batch; material; supplier lot; animal species where milk-derived; issued mass; returned mass; function | reconcile batch dosing with inventory movement and formulation | kg or original unit | every batch | representative production period including all declared products | reporting facility | net issued quantity by batch and ingredient; preserve fate and milk species | approved formulation; scale calibration; stock reconciliation |
-| `cp_water_records` | `milk_reception_preparation` | preparation water | meter, batch sheet, and invoice | meter; start; end; batch; use; source; density if converted | direct meter preferred; documented allocation only for unmetered common supply | m3 or kg | every batch or meter interval | full reporting period | reporting facility | subtract verified non-product uses, then normalize to released cheese | meter calibration; reconciliation; allocation record |
-| `cp_water_energy_records` | `cheesemaking_separation` | cheesemaking water and utilities | meter and operating record | utility; meter; start; end; batch; operating hours; carrier quantity | direct process metering or documented common-meter allocation | original meter unit | batch, shift, or meter interval | full reporting period | reporting facility | aggregate by utility and process, then normalize to released cheese | calibration; invoices; meter coverage; allocation key |
-| `cp_energy_utility_records` | multiple | process utilities | meter, fuel invoice, and operating record | process; carrier; meter; start; end; purchase; stock change; conversion factor | reconcile submeter totals with facility purchases and stock changes | kWh, MJ, kg, or m3 | meter interval and monthly reconciliation | full reporting period including seasonal storage | reporting facility | process use first; allocate residual common use with documented causal driver | calibration; invoices; stock reconciliation; conversion source |
-| `cp_batch_mass_balance` | `cheesemaking_separation` | internal transfers and batch balance | batch production record | all material inputs; internal transfers; outputs; losses; start and end stock; state | weigh or meter each material at defined transfer points | kg | every batch | all included batches | reporting facility | reconcile inputs, outputs, and stock change by batch before period aggregation | calibrated scales; batch closure; exception investigation |
-| `cp_product_release_records` | multiple | cheese outputs and reference product | batch release and warehouse record | batch; product; state; net mass; brine state; packaging; release date; disposition | verified production scale and released-stock reconciliation | kg | every released lot | all released lots in reporting period | reporting facility | sum released net cheese mass by declared product state; exclude free brine and packaging | scale calibration; release approval; warehouse reconciliation |
-| `cp_coproduct_records` | `cheesemaking_separation` | whey and milk-derived co-products | transfer and dispatch record | batch; output; state; mass; destination; sale or beneficial use evidence | measure at transfer and reconcile dispatch | kg | every batch or dispatch | full reporting period | reporting facility and direct recipient | sum separately by output state and destination; classify non-beneficial output as waste | calibrated meter or scale; dispatch note; recipient evidence |
-| `cp_ripening_brining_records` | `ripening_brining` | cheese, brine, salt, water, and utilities | batch, brine-management, and storage log | cheese entry and exit mass; dates; brine make-up; purge; carry-over; salt; water; utilities; losses | weigh cheese at entry and exit and meter or reconcile brine materials and utilities | kg, m3, kWh, or MJ | every batch and brine intervention | full ripening or brining duration for released lots | reporting facility | link all records to originating and released lots; distinguish recirculation from external input | scale and meter calibration; brine log; stock and batch reconciliation |
-| `cp_processed_cheese_batch_records` | `processed_cheese_manufacture` | processed-cheese formulation | batch formulation and production record | each input; milk species; mass; output; rework; temperature/time where used for process identity | reconcile issued formulation with measured outputs and residues | kg | every batch | all included processed-cheese batches | reporting facility | aggregate only batches matching declared formulation and buffalo-only rule | approved formulation; calibrated scales; batch closure |
-| `cp_packaging_records` | `packaging_factory_storage` | packaging materials | packaging issue, supplier specification, and reject record | material; format; supplier lot; issued items or mass; returned items; rejects; item mass | reconcile packaging issues with packed output and rejects | kg or item | each packaging lot with monthly reconciliation | full reporting period | reporting facility | convert counts using lot-specific mass and sum by material | supplier specification; measured item mass; stock reconciliation |
-| `cp_waste_records` | multiple | material losses and wastes | waste transfer, scale, and destination record | source process; material; state; mass; destination; recovery; date | measure at collection or dispatch and reconcile with batch or period balance | kg or m3 | each transfer with monthly reconciliation | full reporting period | reporting facility and direct treatment destination | aggregate by source, material, and treatment route without netting against inputs | scale or meter evidence; transfer note; treatment receipt |
-| `cp_cleaning_treatment_records` | `cleaning_wastewater` | cleaning and treatment inputs | cleaning programme, dosing, meter, and stock record | system; chemical; water; dose; operating cycle; stock movement; served processes | direct dosing and water metering or documented allocation | kg or m3 | every cleaning cycle or meter interval | full reporting period | reporting facility | aggregate by served system and allocate residual common cleaning using documented driver | calibration; stock reconciliation; cleaning log |
-| `cp_wastewater_records` | `cleaning_wastewater` | wastewater and residues | flow meter, sample, laboratory, and treatment record | discharge volume; sampling time; concentration; pollutant load; destination; sludge and residue mass | flow measurement and representative sampling appropriate to the discharge | m3, kg, or mg/L with load calculation | continuous or permit/management frequency | full reporting period with variability retained | reporting facility discharge and on-site treatment | calculate loads from matched flow and concentration data; allocate with documented causal drivers | meter calibration; laboratory QA; sample representativeness; treatment reconciliation |
-| `cp_refrigerant_records` | `packaging_factory_storage` | refrigerant losses | equipment inventory, service, purchase, recovery, and stock record | refrigerant; equipment; opening stock; additions; recovery; closing stock; transfer | annual or reporting-period mass balance by refrigerant and equipment system | kg | each service event and period close | full reporting period | systems serving included operations | calculate unrecovered loss and allocate only across served products with documented driver | service certificates; cylinder weights; inventory reconciliation |
-| `cp_direct_emission_records` | `cleaning_wastewater` | direct site emissions | monitoring and operating record | source; substance; compartment; measured value; flow; operating time; method; calculation factor | use applicable monitoring or calculation method and preserve original observations | kg and original measurement unit | method- or permit-specific | full reporting period | included site sources | calculate period mass by substance, then attribute to served operations | method record; calibration; laboratory QA; applicability statement |
+| `cp_milk_origin_receipts` | `milk_reception_preparation` | milk and milk-derived inputs | supplier delivery, certificate, and receiving record | supplier; lot; material; animal species; milk origin claim; mass; physical state; acceptance; date | reconcile receiving scale or calibrated meter with supplier documents and identity evidence. sum accepted mass by material, species, lot, and state; never merge species before classification check | kg | every delivery lot | all lots in reporting period | all supplying sites and reporting facility | per 1 kg reference flow | calibrated measurement; supplier certificate; lot traceability; exception log |
+| `cp_ingredient_dosing_records` | `cheesemaking_separation` | ingredients and processing aids | recipe issue, dosing, and stock record | batch; material; supplier lot; animal species where milk-derived; issued mass; returned mass; function | reconcile batch dosing with inventory movement and formulation. net issued quantity by batch and ingredient; preserve fate and milk species | kg or original unit | every batch | representative production period including all declared products | reporting facility | per 1 kg reference flow | approved formulation; scale calibration; stock reconciliation |
+| `cp_water_records` | `milk_reception_preparation` | preparation water | meter, batch sheet, and invoice | meter; start; end; batch; use; source; density if converted | direct meter preferred; documented allocation only for unmetered common supply. subtract verified non-product uses, then normalize to released cheese | m3 or kg | every batch or meter interval | full reporting period | reporting facility | per 1 kg reference flow | meter calibration; reconciliation; allocation record |
+| `cp_water_energy_records` | `cheesemaking_separation` | cheesemaking water and utilities | meter and operating record | utility; meter; start; end; batch; operating hours; carrier quantity | direct process metering or documented common-meter allocation. aggregate by utility and process, then normalize to released cheese | original meter unit | batch, shift, or meter interval | full reporting period | reporting facility | per 1 kg reference flow | calibration; invoices; meter coverage; allocation key |
+| `cp_energy_utility_records` | multiple | process utilities | meter, fuel invoice, and operating record | process; carrier; meter; start; end; purchase; stock change; conversion factor | reconcile submeter totals with facility purchases and stock changes. process use first; allocate residual common use with documented causal driver | kWh, MJ, kg, or m3 | meter interval and monthly reconciliation | full reporting period including seasonal storage | reporting facility | per 1 kg reference flow | calibration; invoices; stock reconciliation; conversion source |
+| `cp_batch_mass_balance` | `cheesemaking_separation` | internal transfers and batch balance | batch production record | all material inputs; internal transfers; outputs; losses; start and end stock; state | weigh or meter each material at defined transfer points. reconcile inputs, outputs, and stock change by batch before period aggregation | kg | every batch | all included batches | reporting facility | per 1 kg reference flow | calibrated scales; batch closure; exception investigation |
+| `cp_product_release_records` | multiple | cheese outputs and reference product | batch release and warehouse record | batch; product; state; net mass; brine state; packaging; release date; disposition | verified production scale and released-stock reconciliation. sum released net cheese mass by declared product state; exclude free brine and packaging | kg | every released lot | all released lots in reporting period | reporting facility | per 1 kg reference flow | scale calibration; release approval; warehouse reconciliation |
+| `cp_coproduct_records` | `cheesemaking_separation` | whey and milk-derived co-products | transfer and dispatch record | batch; output; state; mass; destination; sale or beneficial use evidence | measure at transfer and reconcile dispatch. sum separately by output state and destination; classify non-beneficial output as waste | kg | every batch or dispatch | full reporting period | reporting facility and direct recipient | per 1 kg reference flow | calibrated meter or scale; dispatch note; recipient evidence |
+| `cp_ripening_brining_records` | `ripening_brining` | cheese, brine, salt, water, and utilities | batch, brine-management, and storage log | cheese entry and exit mass; dates; brine make-up; purge; carry-over; salt; water; utilities; losses | weigh cheese at entry and exit and meter or reconcile brine materials and utilities. link all records to originating and released lots; distinguish recirculation from external input | kg, m3, kWh, or MJ | every batch and brine intervention | full ripening or brining duration for released lots | reporting facility | per 1 kg reference flow | scale and meter calibration; brine log; stock and batch reconciliation |
+| `cp_processed_cheese_batch_records` | `processed_cheese_manufacture` | processed-cheese formulation | batch formulation and production record | each input; milk species; mass; output; rework; temperature/time where used for process identity | reconcile issued formulation with measured outputs and residues. aggregate only batches matching declared formulation and buffalo-only rule | kg | every batch | all included processed-cheese batches | reporting facility | per 1 kg reference flow | approved formulation; calibrated scales; batch closure |
+| `cp_packaging_records` | `packaging_factory_storage` | packaging materials | packaging issue, supplier specification, and reject record | material; format; supplier lot; issued items or mass; returned items; rejects; item mass | reconcile packaging issues with packed output and rejects. convert counts using lot-specific mass and sum by material | kg or item | each packaging lot with monthly reconciliation | full reporting period | reporting facility | per 1 kg reference flow | supplier specification; measured item mass; stock reconciliation |
+| `cp_waste_records` | multiple | material losses and wastes | waste transfer, scale, and destination record | source process; material; state; mass; destination; recovery; date | measure at collection or dispatch and reconcile with batch or period balance. aggregate by source, material, and treatment route without netting against inputs | kg or m3 | each transfer with monthly reconciliation | full reporting period | reporting facility and direct treatment destination | per 1 kg reference flow | scale or meter evidence; transfer note; treatment receipt |
+| `cp_cleaning_treatment_records` | `cleaning_wastewater` | cleaning and treatment inputs | cleaning programme, dosing, meter, and stock record | system; chemical; water; dose; operating cycle; stock movement; served processes | direct dosing and water metering or documented allocation. aggregate by served system and allocate residual common cleaning using documented driver | kg or m3 | every cleaning cycle or meter interval | full reporting period | reporting facility | per 1 kg reference flow | calibration; stock reconciliation; cleaning log |
+| `cp_wastewater_records` | `cleaning_wastewater` | wastewater and residues | flow meter, sample, laboratory, and treatment record | discharge volume; sampling time; concentration; pollutant load; destination; sludge and residue mass | flow measurement and representative sampling appropriate to the discharge. calculate loads from matched flow and concentration data; allocate with documented causal drivers | m3, kg, or mg/L with load calculation | continuous or permit/management frequency | full reporting period with variability retained | reporting facility discharge and on-site treatment | per 1 kg reference flow | meter calibration; laboratory QA; sample representativeness; treatment reconciliation |
+| `cp_refrigerant_records` | `packaging_factory_storage` | refrigerant losses | equipment inventory, service, purchase, recovery, and stock record | refrigerant; equipment; opening stock; additions; recovery; closing stock; transfer | annual or reporting-period mass balance by refrigerant and equipment system. calculate unrecovered loss and allocate only across served products with documented driver | kg | each service event and period close | full reporting period | systems serving included operations | per 1 kg reference flow | service certificates; cylinder weights; inventory reconciliation |
+| `cp_direct_emission_records` | `cleaning_wastewater` | direct site emissions | monitoring and operating record | source; substance; compartment; measured value; flow; operating time; method; calculation factor | use applicable monitoring or calculation method and preserve original observations. calculate period mass by substance, then attribute to served operations | kg and original measurement unit | method- or permit-specific | full reporting period | included site sources | per 1 kg reference flow | method record; calibration; laboratory QA; applicability statement |
 
 ### Calculation Rules
 
@@ -667,6 +699,8 @@ Record measured or calculated elementary emissions from boilers, refrigeration, 
 | `calc_utility_allocation` | common utilities | attributable utility = measured process use; for unmetered residuals, apply a disclosed causal driver over the same period and retain both facility total and allocation denominator | meters; invoices; operating driver; product output | utility by process and product | `eu-fdm-bat-2019`; `eu-pef-2021` |
 | `calc_refrigerant_loss` | refrigeration systems | loss by refrigerant = opening stock + additions + received transfers - closing stock - recovered quantity - outgoing transfers, reconciled with service events | refrigerant stock and service records | kg direct emission by refrigerant | `eu-pef-2021` |
 | `calc_wastewater_load` | wastewater | pollutant load shall be calculated from temporally matched discharge flow and measured concentration using the documented sampling and aggregation method; do not substitute a cheese quality or facility benchmark | flow; concentration; sampling interval | kg pollutant by reporting period | `eu-fdm-bat-2019` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use reference_cheese_output for release after packing or storage. For earlier release use the saleable net mass from the last applicable step, primary_cheese_output, ripened_brined_cheese or processed_cheese_output. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

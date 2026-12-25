@@ -35,11 +35,11 @@ The representative route is assembly and calibration of an analog quartz table c
 | How much | 1 kg of conforming clocks at the declared factory-gate state |
 | How well | Meets the producer's declared timekeeping accuracy, display readability, functional-test acceptance criteria, and power-interface specification |
 | How long or cycle | Declared design service life under the stated duty pattern; service life is a required qualifier and is not embedded in the 1 kg manufacturing reference amount |
-| reference_flow_link | The mass of conforming complete clocks released by `final_clock_assembly` and normalized to 1 kg |
+| reference_flow_link | `clock_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Clocks `24759480-c6f3-43e9-90be-61582a11d717` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The representative route is assembly and calibration of an analog quartz table c
 | Required qualifiers | clock type and intended installation; mechanism and time base; analog or digital display; declared accuracy and test method; power interface; supplied battery chemistry, format, count, and inclusion state; complete-clock net mass excluding sales packaging; factory-gate state; manufacturing geography and technology; data period; declared design service life and duty pattern |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The mass of conforming complete clocks released by `final_clock_assembly` and normalized to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ The complete purchased movement crosses the receiving boundary and provides the 
 - Amount rule: measured accepted movement mass issued to the assembly batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete-clock output before sales packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_receipts`
@@ -117,7 +119,7 @@ The complete case that houses and supports the representative clock crosses the 
 - Amount rule: measured accepted clock-case mass issued to the assembly batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete-clock output before sales packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_receipts`
@@ -132,7 +134,7 @@ The finished analog dial or face crosses the receiving boundary and provides the
 - Amount rule: measured accepted dial mass issued to the assembly batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete-clock output before sales packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_receipts`
@@ -147,7 +149,7 @@ Record one new button-cell battery only when it is physically supplied with the 
 - Amount rule: measured mass of new button-cell batteries installed in or supplied with the conforming batch; absent only when the dataset declares that no battery is supplied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete-clock output before sales packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_receipts`
@@ -162,7 +164,7 @@ Electricity crosses the foreground boundary through assembly-line, calibration-b
 - Amount rule: metered electricity attributable to the assembly batch, converted from kWh to MJ and normalized to conforming output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete-clock output before sales packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_electricity`
@@ -180,12 +182,14 @@ Electricity crosses the foreground boundary through assembly-line, calibration-b
 
 Conforming complete clocks leave assembly after calibration and functional testing. Their net mass establishes the reference output and excludes sales packaging.
 
+Output measurement — exactly 1 kg after normalization from measured conforming batch output.
+
 - Selected flow: Clocks `24759480-c6f3-43e9-90be-61582a11d717`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization from measured conforming batch output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming complete-clock reference flow before sales packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_clock_output`
@@ -202,7 +206,7 @@ Complete clocks rejected after assembly or functional testing cross the process 
 - Amount rule: measured mass of rejected complete clocks leaving the process for treatment, excluding units fully reworked into conforming output in the same batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete-clock output before sales packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defective_clock_waste`
@@ -222,14 +226,16 @@ No direct elementary exchange is prescribed for the representative assembly rout
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_receipts` | `final_clock_assembly` | purchased component input | receiving and issue records plus verified mass measurement | supplier; SKU; component description; movement mechanism; case material and finish; dial type; battery chemistry and format; accepted count; rejected count; tare mass; net mass; batch_id | Reconcile receiving and line-issue records; verify representative unit or lot mass with a calibrated balance; retain component identity by row_id | kg | Each received lot and assembly batch | Same reporting period as clock output, normally at least 12 consecutive months | All component lots used by the reporting facility for the declared clock product | Sum accepted net mass issued to the batch by atomic component row and divide by conforming clock output mass | Purchase/issue reconciliation, supplier specification, balance calibration record, and sampled weighing record |
-| `cp_assembly_electricity` | `final_clock_assembly` | assembly electricity input | submeter or documented meter allocation | meter_id; opening_kWh; closing_kWh; timestamps; production-line operating hours; shared-load allocation basis; batch_id | Read dedicated submeters where available; otherwise allocate a documented parent-meter difference using measured operating hours or equipment load-hours | kWh and MJ | At least monthly and for each production campaign when campaign data exist | Same reporting period as clock output, normally at least 12 consecutive months | Assembly, calibration, testing, and directly attributable support equipment at the reporting facility | Subtract verified non-production loads, convert kWh to MJ, sum the reporting period, and divide by conforming clock output mass | Meter identification, calibration or utility reconciliation, reading log, and allocation worksheet |
+| `cp_component_receipts` | `final_clock_assembly` | purchased component input | receiving and issue records plus verified mass measurement | supplier; SKU; component description; movement mechanism; case material and finish; dial type; battery chemistry and format; accepted count; rejected count; tare mass; net mass; batch_id | Reconcile receiving and line-issue records; verify representative unit or lot mass with a calibrated balance; retain component identity by row_id. Sum accepted net mass issued to the batch by atomic component row and divide by conforming clock output mass | kg | Each received lot and assembly batch | Same reporting period as clock output, normally at least 12 consecutive months | All component lots used by the reporting facility for the declared clock product | per 1 kg reference flow | Purchase/issue reconciliation, supplier specification, balance calibration record, and sampled weighing record |
+| `cp_assembly_electricity` | `final_clock_assembly` | assembly electricity input | submeter or documented meter allocation | meter_id; opening_kWh; closing_kWh; timestamps; production-line operating hours; shared-load allocation basis; batch_id | Read dedicated submeters where available; otherwise allocate a documented parent-meter difference using measured operating hours or equipment load-hours. Subtract verified non-production loads, convert kWh to MJ, sum the reporting period, and divide by conforming clock output mass | kWh and MJ | At least monthly and for each production campaign when campaign data exist | Same reporting period as clock output, normally at least 12 consecutive months | Assembly, calibration, testing, and directly attributable support equipment at the reporting facility | per 1 kg reference flow | Meter identification, calibration or utility reconciliation, reading log, and allocation worksheet |
 | `cp_clock_output` | `final_clock_assembly` | conforming clock product output | production release and mass records | model; mechanism; display; accuracy specification; power interface; supplied battery state; accepted_count; net_unit_mass; total_conforming_mass; release_date; batch_id | Reconcile quality-release counts with calibrated net-mass measurements after testing and before sales packaging | kg | Each released batch | Same period as all input and waste records, normally at least 12 consecutive months | All conforming clock output from the declared line and product system | Sum conforming net clock mass; use it as the denominator and scale all exchanges to exactly 1 kg | Quality-release record, test acceptance record, balance calibration, and batch reconciliation |
-| `cp_defective_clock_waste` | `final_clock_assembly` | defective complete-clock waste output | rejection, rework, weighing, and dispatch records | rejected_count; defect_code; gross_mass; tare_mass; net_mass; rework_status; destination; dispatch_reference; batch_id | Weigh complete rejected clocks before dismantling or dispatch and reconcile units reworked into conforming output | kg | Each batch and each waste dispatch | Same reporting period as clock output, normally at least 12 consecutive months | All complete-clock rejects generated by the declared process | Sum net mass dispatched as waste; exclude successfully reworked clocks and normalize by conforming clock output mass | Rejection log, rework reconciliation, calibrated weighing record, and waste transfer evidence |
+| `cp_defective_clock_waste` | `final_clock_assembly` | defective complete-clock waste output | rejection, rework, weighing, and dispatch records | rejected_count; defect_code; gross_mass; tare_mass; net_mass; rework_status; destination; dispatch_reference; batch_id | Weigh complete rejected clocks before dismantling or dispatch and reconcile units reworked into conforming output. Sum net mass dispatched as waste; exclude successfully reworked clocks and normalize by conforming clock output mass | kg | Each batch and each waste dispatch | Same reporting period as clock output, normally at least 12 consecutive months | All complete-clock rejects generated by the declared process | per 1 kg reference flow | Rejection log, rework reconciliation, calibrated weighing record, and waste transfer evidence |
 
 ### Calculation Rules
 

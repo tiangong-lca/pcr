@@ -35,11 +35,11 @@ Each dataset shall represent one declared product form and route. Route-dependen
 | How much | 1,000 kg net saleable product, excluding offcuts, rejects, reusable carriers, and distribution packaging unless the study explicitly extends the gate |
 | How well | Conforms to the declared purchase specification for alloy grade, geometry, dimensional tolerances, temper, surface condition, and inspection status |
 | How long or cycle | Production-based reference; service life and use cycles are outside this factory-gate PCR |
-| reference_flow_link | `ref_copper_tubing` |
+| reference_flow_link | `product_copper_tubing` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Copper tubing `0d80f4b8-8f26-4eee-8b81-df499c4c9dff` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Each dataset shall represent one declared product form and route. Route-dependen
 | Required qualifiers | product form: tube, pipe, or fitting; alloy designation and composition basis; seamless, welded, or fitting route; outside diameter or nominal size; wall thickness or fitting geometry; straight length or coil; temper; surface condition and coating; net product mass basis; manufacturing geography; reference period; factory-gate and packaging boundary |
 
 The Tiangong reference identity is the CPC 41516 mass-based `Copper tubing` flow. For a fitting dataset, retain this PCR normalization but do not mislabel the product as tubing: disclose that the exact fitting UUID remains unresolved and create or select a reviewed exact fitting flow before publication of a fitting-specific dataset.
+
+Product and gate — `ref_copper_tubing`
 
 ## 4. Measurement and Unit Rules
 
@@ -95,12 +97,14 @@ The Tiangong reference identity is the CPC 41516 mass-based `Copper tubing` flow
 
 Record specification-qualified copper billet only for extrusion or hot-piercing routes. Alloy designation, billet dimensions, supplier, recycled-content claim, and received mass are required.
 
+Source basis — per 1,000 kg net accepted copper tube or pipe output.
+
 - Selected flow: Copper billet
 - Flow property / unit: Mass / kg
 - Amount rule: measured received billet mass consumed by the declared seamless route, net of unchanged returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net accepted copper tube or pipe output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_records`
@@ -110,12 +114,14 @@ Record specification-qualified copper billet only for extrusion or hot-piercing 
 
 Record uncoated copper strip only when a welded-tube route is used. Declare alloy grade, strip dimensions, edge preparation, supplier, and received mass.
 
+Source basis — per 1,000 kg net accepted welded copper tube or pipe output.
+
 - Selected flow: Copper strip
 - Flow property / unit: Mass / kg
 - Amount rule: measured copper-strip mass consumed by the declared welded-tube route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net accepted welded copper tube or pipe output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_records`
@@ -125,12 +131,14 @@ Record uncoated copper strip only when a welded-tube route is used. Declare allo
 
 Record copper tubing only when it is transformed into a fitting. Apply the same-category recursive-input rule and attach the upstream tubing dataset once.
 
+Source basis — per 1,000 kg net accepted copper fitting output.
+
 - Selected flow: Copper tubing `0d80f4b8-8f26-4eee-8b81-df499c4c9dff`
 - Flow property / unit: Mass / kg
 - Amount rule: measured copper-tubing mass consumed in fitting fabrication
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net accepted copper fitting output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_records`
@@ -140,12 +148,14 @@ Record copper tubing only when it is transformed into a fitting. Apply the same-
 
 Record purchased electricity delivered to extrusion, piercing, rolling, drawing, welding, forming, machining, and directly attributable auxiliaries used by the declared route.
 
+Source basis — per 1,000 kg net accepted product output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: route-attributed metered electricity, with documented allocation where a meter is shared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_electricity_meter`
@@ -155,12 +165,14 @@ Record purchased electricity delivered to extrusion, piercing, rolling, drawing,
 
 Record gaseous natural gas only when gas-fired preheating or directly attributable thermal equipment is used in forming.
 
+Source basis — per 1,000 kg net accepted product output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered or invoice-reconciled natural-gas volume attributed to the declared forming route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_gas_meter`
@@ -170,12 +182,14 @@ Record gaseous natural gas only when gas-fired preheating or directly attributab
 
 Record fresh process-water makeup crossing the site boundary for tool cooling, rolling-emulsion preparation, or forming-line use. Exclude internally recirculated water.
 
+Source basis — per 1,000 kg net accepted product output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh makeup water attributed to forming after subtracting documented returned or recirculated volumes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_water_meter`
@@ -185,12 +199,14 @@ Record fresh process-water makeup crossing the site boundary for tool cooling, r
 
 Record the specific purchased drawing lubricant only when drawing is used. Declare product name, formulation class, supplier, and whether lubricant leaves with the product or treatment stream.
 
+Source basis — per 1,000 kg net accepted drawn product output.
+
 - Selected flow: Copper-tube drawing lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: measured net lubricant consumption, equal to purchases plus opening stock minus closing stock and verified returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted drawn product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_material_records`
@@ -200,12 +216,14 @@ Record the specific purchased drawing lubricant only when drawing is used. Decla
 
 Record the specific emulsion concentrate or prepared emulsion crossing the process boundary only when breakdown rolling is used. Exclude internally recirculated solution and disclose water accounting.
 
+Source basis — per 1,000 kg net accepted rolled product output.
+
 - Selected flow: Copper-tube breakdown-rolling emulsion
 - Flow property / unit: Mass / kg
 - Amount rule: measured net fresh emulsion makeup after inventory change and verified recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted rolled product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_material_records`
@@ -223,12 +241,14 @@ Record the specific emulsion concentrate or prepared emulsion crossing the proce
 
 Record this output only for a tube or pipe dataset. Product form, alloy grade, dimensions, temper, surface condition, inspection status, and net mass shall match the reference-flow qualifiers.
 
+Output measurement — net accepted saleable tube or pipe mass after rejection and rework, normalized to the reference amount. Source basis — 1,000 kg net accepted reference product.
+
 - Selected flow: Copper tubing `0d80f4b8-8f26-4eee-8b81-df499c4c9dff`
 - Flow property / unit: Mass / kg
-- Amount rule: net accepted saleable tube or pipe mass after rejection and rework, normalized to the reference amount
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_output_records`
@@ -238,12 +258,14 @@ Record this output only for a tube or pipe dataset. Product form, alloy grade, d
 
 Record this output only for a fitting dataset. Keep the UUID blank until an exact fitting flow is reviewed; do not substitute the copper-tubing UUID.
 
+Source basis — 1,000 kg net accepted reference product.
+
 - Selected flow: Copper tube fitting
 - Flow property / unit: Mass / kg
 - Amount rule: net accepted saleable fitting mass after rejection and rework, normalized to the reference amount
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_output_records`
@@ -255,12 +277,14 @@ Record this output only for a fitting dataset. Keep the UUID blank until an exac
 
 Record net copper offcuts, sawn ends, drawing rejects, and fitting rejects that leave the foreground boundary as segregated copper scrap. Material returned internally to forming is not an output.
 
+Source basis — per 1,000 kg net accepted product output.
+
 - Selected flow: Copper Scrap `4fbbb5f1-560a-4052-ba0c-652c5dfc282e`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed segregated copper scrap exported from the site, net of internal remelt or direct reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_waste_records`
@@ -272,12 +296,14 @@ Record net copper offcuts, sawn ends, drawing rejects, and fitting rejects that 
 
 Record only direct fossil carbon dioxide from on-site forming fuel combustion. Exclude upstream fuel-supply and electricity-generation emissions.
 
+Source basis — per 1,000 kg net accepted product output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from measured forming natural gas and a documented site-specific carbon balance or verified combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_gas_meter`
@@ -293,13 +319,15 @@ Record only direct fossil carbon dioxide from on-site forming fuel combustion. E
 
 Record electricity for annealing auxiliaries, degreasing, pickling, rinsing, drying, pumping, extraction, and on-site treatment only when these operations are in scope.
 
+Source basis — per 1,000 kg net product treated.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributed to included finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_electricity_meter`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -308,13 +336,15 @@ Record electricity for annealing auxiliaries, degreasing, pickling, rinsing, dry
 
 Record gaseous natural gas only when an included annealing, drying, or treatment unit burns natural gas on site.
 
+Source basis — per 1,000 kg net product treated.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered or invoice-reconciled natural-gas volume attributed to included finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net product treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_gas_meter`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -323,13 +353,15 @@ Record gaseous natural gas only when an included annealing, drying, or treatment
 
 Record industrial hydrogen gas only when it is purchased and used in an annealing protection-gas mixture. Keep the UUID blank until an exact public flow is reviewed.
 
+Source basis — per 1,000 kg net product annealed.
+
 - Selected flow: Industrial hydrogen gas
 - Flow property / unit: Volume / m3
 - Amount rule: measured net hydrogen volume consumed, corrected to the declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net product annealed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -338,13 +370,15 @@ Record industrial hydrogen gas only when it is purchased and used in an annealin
 
 Record gaseous nitrogen only when it is purchased and used in an annealing protection-gas mixture.
 
+Source basis — per 1,000 kg net product annealed.
+
 - Selected flow: Nitrogen gas `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - Flow property / unit: Volume / m3
 - Amount rule: measured net nitrogen volume consumed, corrected to the declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net product annealed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -353,13 +387,15 @@ Record gaseous nitrogen only when it is purchased and used in an annealing prote
 
 Record fresh sulfuric acid only when sulfuric-acid pickling is used. Declare concentration, grade, solution preparation, reuse loop, and supplier.
 
+Source basis — per 1,000 kg net product pickled.
+
 - Selected flow: Sulfuric acid `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: Mass / kg
 - Amount rule: net fresh sulfuric-acid mass added after inventory change, recovered acid, and returned solution
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net product pickled
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_material_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -368,13 +404,15 @@ Record fresh sulfuric acid only when sulfuric-acid pickling is used. Declare con
 
 Record sodium hydroxide only when purchased and consumed in on-site neutralization. Declare solution concentration and whether consumption is reported as solution or pure NaOH mass.
 
+Source basis — per 1,000 kg net product treated.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: net purchased sodium-hydroxide mass consumed in treatment, on the declared concentration basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_material_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -383,13 +421,15 @@ Record sodium hydroxide only when purchased and consumed in on-site neutralizati
 
 Record fresh process-water makeup for degreasing, rinsing, solution preparation, and treatment. Exclude water internally cascaded or recirculated.
 
+Source basis — per 1,000 kg net product treated.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh makeup water crossing the site boundary, net of documented return and recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_water_meter`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -408,13 +448,15 @@ Record fresh process-water makeup for degreasing, rinsing, solution preparation,
 
 Record the net liquid wastewater exported to off-site treatment only when acidic copper-bearing rinse water leaves the foreground boundary. Disclose pH, dissolved copper, suspended solids, destination, and whether neutralization occurred on site.
 
+Source basis — per 1,000 kg net product treated.
+
 - Selected flow: Acidic copper-bearing rinse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured net wastewater mass exported after internal cascade reuse, evaporation, recovery, and on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_waste_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -423,13 +465,15 @@ Record the net liquid wastewater exported to off-site treatment only when acidic
 
 Record dewatered copper-bearing sludge exported from pickling-solution or rinse-water treatment. Do not substitute electrorefining anode sludge.
 
+Source basis — per 1,000 kg net product treated.
+
 - Selected flow: Copper-bearing pickling-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: weighed wet or dry sludge exported, with moisture basis and destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_waste_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -440,13 +484,15 @@ Record dewatered copper-bearing sludge exported from pickling-solution or rinse-
 
 Record only direct fossil carbon dioxide from on-site natural-gas combustion in annealing, drying, or treatment. Exclude upstream fuel-supply and electricity-generation emissions.
 
+Source basis — per 1,000 kg net product treated.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from measured finishing natural gas and a documented site-specific carbon balance or verified combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_gas_meter`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -466,17 +512,17 @@ Record only direct fossil carbon dioxide from on-site natural-gas combustion in 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_forming_material_records` | `forming_and_fabrication` | billet, strip, tubing, lubricant, emulsion | receiving, issue, return, and stock records | product identity; supplier; batch; alloy/formulation; opening stock; purchases; issues; returns; closing stock; mass | reconcile calibrated scales, warehouse records, and invoices by product and route | kg | per batch, reconciled monthly | representative continuous 12-month period or all batches in a shorter campaign | all foreground forming lines included in the dataset | purchases + opening stock - closing stock - verified returns, attributed to declared route | scale calibration, invoices, stock reconciliation, product specifications |
-| `cp_forming_electricity_meter` | `forming_and_fabrication` | electricity | interval meter and production-order records | meter id; opening/closing reading; kWh; line; route; operating time; product mass | read dedicated meter or allocate a verified shared meter using causal operating records | kWh | interval or shift, aggregated monthly | same reference period as production | all included forming equipment and auxiliaries | sum attributable kWh, convert to MJ, divide by net accepted product mass, multiply by 1,000 kg | meter calibration, bills, allocation reconciliation |
-| `cp_forming_gas_meter` | `forming_and_fabrication` | natural gas and direct fossil CO2 | gas meter, invoice, fuel quality, and emissions calculation records | volume; pressure; temperature; base conditions; carbon content or factor identity; oxidation basis; equipment; route | reconcile submeter readings with invoices and retain the verified direct-emission calculation | m3 and kg CO2 | shift or monthly | same reference period as production | all included forming combustion units | normalize gas volume; attribute by causal operation; calculate direct CO2 without upstream emissions | meter calibration, invoice reconciliation, factor or carbon-balance record |
-| `cp_forming_water_meter` | `forming_and_fabrication` | process-water makeup | water meter and loop-balance records | fresh intake; returns; recirculation; purge; density basis; line; route | read boundary makeup meter and reconcile internal loop balances | kg or m3 | shift or monthly | same reference period as production | all included forming water systems | report fresh boundary makeup only; convert to kg and normalize by net product | meter calibration, water balance, density basis |
-| `cp_forming_output_records` | `forming_and_fabrication` | accepted product | scale, inspection, and production-order records | product form; alloy; dimensions; temper; finish; gross output; rejects; rework; net accepted mass | reconcile certified scales with final inspection release and production orders | kg | per batch | same reference period as inputs | every product line represented | sum net accepted mass by declared product and normalize to 1,000 kg | scale calibration, inspection release, mass reconciliation |
-| `cp_forming_waste_records` | `forming_and_fabrication` | segregated copper scrap | waste scale tickets and internal-return records | mass; alloy; contamination; source line; internal return; destination | reconcile scrap scales with internal remelt or reuse logs and shipment tickets | kg | per shipment, reconciled monthly | same reference period as production | all included forming lines | exported scrap = generated segregated scrap - verified internal return | scale calibration, shipment tickets, material balance |
-| `cp_finishing_material_records` | `annealing_and_surface_treatment` | hydrogen, nitrogen, sulfuric acid, sodium hydroxide | delivery, tank, cylinder, stock, concentration, and issue records | identity; supplier; concentration/purity; opening stock; receipts; closing stock; returns; reference conditions | reconcile calibrated tank/cylinder/scale readings with purchase and issue records | kg or m3 | per delivery and batch, reconciled monthly | same reference period as treated product | all included finishing lines | net consumption = receipts + opening stock - closing stock - verified returns or recovery | calibration, supplier specification, stock and concentration reconciliation |
-| `cp_finishing_electricity_meter` | `annealing_and_surface_treatment` | electricity | interval meter and production records | meter id; kWh; equipment; operation; treated product mass | read dedicated meter or allocate shared meter using causal operating records | kWh | interval or shift, aggregated monthly | same reference period as treated product | all included finishing and treatment equipment | sum attributable kWh, convert to MJ, normalize by treated product mass | meter calibration, bills, allocation reconciliation |
-| `cp_finishing_gas_meter` | `annealing_and_surface_treatment` | natural gas and direct fossil CO2 | gas meter, invoice, fuel quality, and emissions calculation records | volume; pressure; temperature; base conditions; factor identity or carbon content; equipment | reconcile submeter readings with invoices and retain verified direct-emission calculation | m3 and kg CO2 | shift or monthly | same reference period as treated product | all included finishing combustion units | normalize gas volume; attribute by causal operation; calculate direct CO2 without upstream emissions | meter calibration, invoice reconciliation, factor or carbon-balance record |
-| `cp_finishing_water_meter` | `annealing_and_surface_treatment` | fresh process-water makeup | intake meter and cascade/recirculation balance | fresh intake; cascade reuse; recirculation; purge; evaporation; density basis | read site-boundary makeup and reconcile the finishing-water balance | kg or m3 | shift or monthly | same reference period as treated product | all included surface-treatment and treatment lines | report fresh boundary makeup only and normalize by treated product mass | meter calibration, water balance, density basis |
-| `cp_finishing_waste_records` | `annealing_and_surface_treatment` | wastewater and sludge | effluent meter, laboratory, dewatering, and shipment records | wastewater volume/mass; pH; dissolved copper; suspended solids; sludge mass; moisture; destination | combine calibrated flow/scale records with representative laboratory results and shipment manifests | kg | per discharge or shipment, reconciled monthly | same reference period as treated product | all included pickling and treatment lines | report net boundary exports after internal reuse, recovery, evaporation, and on-site treatment | instrument calibration, laboratory QA, manifests, treatment balance |
+| `cp_forming_material_records` | `forming_and_fabrication` | billet, strip, tubing, lubricant, emulsion | receiving, issue, return, and stock records | product identity; supplier; batch; alloy/formulation; opening stock; purchases; issues; returns; closing stock; mass | reconcile calibrated scales, warehouse records, and invoices by product and route. purchases + opening stock - closing stock - verified returns, attributed to declared route | kg | per batch, reconciled monthly | representative continuous 12-month period or all batches in a shorter campaign | all foreground forming lines included in the dataset | per 1000 kg reference flow | scale calibration, invoices, stock reconciliation, product specifications |
+| `cp_forming_electricity_meter` | `forming_and_fabrication` | electricity | interval meter and production-order records | meter id; opening/closing reading; kWh; line; route; operating time; product mass | read dedicated meter or allocate a verified shared meter using causal operating records. sum attributable kWh, convert to MJ, divide by net accepted product mass, multiply by 1,000 kg | kWh | interval or shift, aggregated monthly | same reference period as production | all included forming equipment and auxiliaries | per 1000 kg reference flow | meter calibration, bills, allocation reconciliation |
+| `cp_forming_gas_meter` | `forming_and_fabrication` | natural gas and direct fossil CO2 | gas meter, invoice, fuel quality, and emissions calculation records | volume; pressure; temperature; base conditions; carbon content or factor identity; oxidation basis; equipment; route | reconcile submeter readings with invoices and retain the verified direct-emission calculation. normalize gas volume; attribute by causal operation; calculate direct CO2 without upstream emissions | m3 and kg CO2 | shift or monthly | same reference period as production | all included forming combustion units | per 1000 kg reference flow | meter calibration, invoice reconciliation, factor or carbon-balance record |
+| `cp_forming_water_meter` | `forming_and_fabrication` | process-water makeup | water meter and loop-balance records | fresh intake; returns; recirculation; purge; density basis; line; route | read boundary makeup meter and reconcile internal loop balances. report fresh boundary makeup only; convert to kg and normalize by net product | kg or m3 | shift or monthly | same reference period as production | all included forming water systems | per 1000 kg reference flow | meter calibration, water balance, density basis |
+| `cp_forming_output_records` | `forming_and_fabrication` | accepted product | scale, inspection, and production-order records | product form; alloy; dimensions; temper; finish; gross output; rejects; rework; net accepted mass | reconcile certified scales with final inspection release and production orders. sum net accepted mass by declared product and normalize to 1,000 kg | kg | per batch | same reference period as inputs | every product line represented | per 1000 kg reference flow | scale calibration, inspection release, mass reconciliation |
+| `cp_forming_waste_records` | `forming_and_fabrication` | segregated copper scrap | waste scale tickets and internal-return records | mass; alloy; contamination; source line; internal return; destination | reconcile scrap scales with internal remelt or reuse logs and shipment tickets. exported scrap = generated segregated scrap - verified internal return | kg | per shipment, reconciled monthly | same reference period as production | all included forming lines | per 1000 kg reference flow | scale calibration, shipment tickets, material balance |
+| `cp_finishing_material_records` | `annealing_and_surface_treatment` | hydrogen, nitrogen, sulfuric acid, sodium hydroxide | delivery, tank, cylinder, stock, concentration, and issue records | identity; supplier; concentration/purity; opening stock; receipts; closing stock; returns; reference conditions | reconcile calibrated tank/cylinder/scale readings with purchase and issue records. net consumption = receipts + opening stock - closing stock - verified returns or recovery | kg or m3 | per delivery and batch, reconciled monthly | same reference period as treated product | all included finishing lines | per 1000 kg reference flow | calibration, supplier specification, stock and concentration reconciliation |
+| `cp_finishing_electricity_meter` | `annealing_and_surface_treatment` | electricity | interval meter and production records | meter id; kWh; equipment; operation; treated product mass | read dedicated meter or allocate shared meter using causal operating records. sum attributable kWh, convert to MJ, normalize by treated product mass | kWh | interval or shift, aggregated monthly | same reference period as treated product | all included finishing and treatment equipment | per 1000 kg reference flow | meter calibration, bills, allocation reconciliation |
+| `cp_finishing_gas_meter` | `annealing_and_surface_treatment` | natural gas and direct fossil CO2 | gas meter, invoice, fuel quality, and emissions calculation records | volume; pressure; temperature; base conditions; factor identity or carbon content; equipment | reconcile submeter readings with invoices and retain verified direct-emission calculation. normalize gas volume; attribute by causal operation; calculate direct CO2 without upstream emissions | m3 and kg CO2 | shift or monthly | same reference period as treated product | all included finishing combustion units | per 1000 kg reference flow | meter calibration, invoice reconciliation, factor or carbon-balance record |
+| `cp_finishing_water_meter` | `annealing_and_surface_treatment` | fresh process-water makeup | intake meter and cascade/recirculation balance | fresh intake; cascade reuse; recirculation; purge; evaporation; density basis | read site-boundary makeup and reconcile the finishing-water balance. report fresh boundary makeup only and normalize by treated product mass | kg or m3 | shift or monthly | same reference period as treated product | all included surface-treatment and treatment lines | per 1000 kg reference flow | meter calibration, water balance, density basis |
+| `cp_finishing_waste_records` | `annealing_and_surface_treatment` | wastewater and sludge | effluent meter, laboratory, dewatering, and shipment records | wastewater volume/mass; pH; dissolved copper; suspended solids; sludge mass; moisture; destination | combine calibrated flow/scale records with representative laboratory results and shipment manifests. report net boundary exports after internal reuse, recovery, evaporation, and on-site treatment | kg | per discharge or shipment, reconciled monthly | same reference period as treated product | all included pickling and treatment lines | per 1000 kg reference flow | instrument calibration, laboratory QA, manifests, treatment balance |
 
 ### Calculation Rules
 
@@ -486,6 +532,7 @@ Record only direct fossil carbon dioxide from on-site natural-gas combustion in 
 | `calc_stock_consumption` | lubricants, emulsion, acids, alkali, and protection gases | net consumption = opening stock + receipts - closing stock - verified returns or recovered quantity; use consistent concentration and reference-condition bases | stock, receipt, return, recovery, concentration, and gas-condition records | net consumed mass or volume |  |
 | `calc_direct_fossil_co2` | `forming_fossil_co2`; `finishing_fossil_co2` | calculate direct fossil CO2 from normalized measured fuel and a documented site-specific carbon balance or verified combustion factor; identify factor source, oxidation basis, and units; never include upstream emissions | normalized natural-gas record; documented carbon content or verified factor; oxidation basis | kg direct fossil CO2 per 1,000 kg product |  |
 | `calc_copper_mass_balance` | forming route | input copper mass = net accepted copper product + exported copper scrap + measured copper-bearing losses + inventory change; investigate rather than force-close unexplained difference | billet/strip/tubing mass; accepted product; scrap; copper-bearing waste; work-in-process change | disclosed copper mass-balance closure | `eu-jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

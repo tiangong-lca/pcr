@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 冷冻淡水鱼净质量 |
 | How well | 产品保持在所声明的冷冻状态，并符合生产者形成文件的接收和食品安全规范 |
 | How long or cycle | 一个生产批次从接收，经初加工、冻结、可选挂冰、包装和冷冻储存，直至设施大门交付 |
-| reference_flow_link | 一个声明的输出行 `frozen_freshwater_fish_reference`，归一化为 1 kg 净产品 |
+| reference_flow_link | `frozen_freshwater_fish_reference` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 冷冻淡水鱼 `1c2a109f-6b9a-47eb-88a7-232025a03c81` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 物种或物种组；野生或养殖来源；上游来源地理范围；整条或所声明修整状态；接收状态；冻结技术；挂冰状态及挂冰是否计入所声明净质量；包装形式及包装是否计入；储存温度；冷冻储存时长；设施地理范围；报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　一个声明的输出行 `frozen_freshwater_fish_reference`，归一化为 1 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每个接收批次的实测验收质量，按最终参考产品归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷冻淡水鱼净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_received_fish`
@@ -122,13 +124,15 @@ sync_with: pcr.en-US.md
 
 记录可归属于所纳入初加工操作的清洗、修整、设备清洁和卫生用水。
 
+原始记录基准　每 1 kg 已初加工鱼输出。
+
 - 选定流：Process water（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量或以其他方式形成文件的可归属供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已初加工鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 来源：`codex-cxc-52-2003`
@@ -153,13 +157,15 @@ sync_with: pcr.en-US.md
 
 计算所声明修整和沥水操作后转入冻结的验收鱼质量。
 
+原始记录基准　每 1 kg 转入冻结的已初加工鱼。
+
 - 选定流：已初加工淡水鱼中间产品（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量，或根据接收鱼、保留鱼、残余物和库存变化计算的批次质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 转入冻结的已初加工鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_prepared_transfer`
 - 来源：`codex-cxc-52-2003`; `reference-mass-identity`
@@ -178,13 +184,15 @@ sync_with: pcr.en-US.md
 
 按实际去向记录鱼头、内脏、鱼鳞、修整残余、变质鱼及其他不合格物料；作为产品出售的副产品应重新分类并按分配规则处理。
 
+原始记录基准　每 1 kg 已初加工鱼输出。
+
 - 选定流：鱼加工残余物或去向特定废物（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按去向实测残余物和不合格物料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已初加工鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 - 来源：`codex-cxc-52-2003`
@@ -201,13 +209,15 @@ sync_with: pcr.en-US.md
 
 记录转入场内或场外处理的废水，并避免与产品、残余物或库存中保留的水重复计算。
 
+原始记录基准　每 1 kg 已初加工鱼输出。
+
 - 选定流：转至所声明处理路线的废水（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量废水，或按处理去向形成可靠用水平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已初加工鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
 - 来源：`reference-mass-identity`
@@ -232,13 +242,15 @@ sync_with: pcr.en-US.md
 
 记录从 `receiving_preparation` 转入的已初加工中间产品，并保留批次身份。
 
+原始记录基准　每 1 kg 转入包装的冷冻鱼。
+
 - 选定流：已初加工淡水鱼中间产品（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：与上游过程输出核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 转入包装的冷冻鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prepared_transfer`
 - 来源：`reference-mass-identity`
@@ -255,13 +267,15 @@ sync_with: pcr.en-US.md
 
 记录冻结设备及可归属辅助负荷的计量用电，不包括另行记录的冷冻储存用电。
 
+原始记录基准　每 1 kg 转入包装的冷冻鱼。
+
 - 选定流：电力，声明电网或供应商组合（Tiangong UUID 未解析）
 - 流属性/单位：Energy / kWh（UUID 未解析）
 - 数量规则：分配至冻结并按冷冻输出归一化的计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转入包装的冷冻鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`eu-pef-2021-2279`
@@ -278,13 +292,15 @@ sync_with: pcr.en-US.md
 
 仅在施加冰衣时记录挂冰用水；声明冰衣是否计入商业产品质量和参考质量口径。
 
+原始记录基准　每 1 kg 转入包装的冷冻鱼。
+
 - 选定流：饮用级挂冰用水（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：供水量减去单独计量的未保留水，或直接测量冰衣质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 转入包装的冷冻鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_glaze_records`
 - 来源：`codex-cxc-52-2003`
@@ -301,13 +317,15 @@ sync_with: pcr.en-US.md
 
 无法获得直接泄漏记录时，记录可归属于冻结设备的制冷剂采购或充注补充量。
 
+原始记录基准　每 1 kg 转入包装的冷冻鱼。
+
 - 选定流：设施特定制冷剂（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分配至冻结设备和报告期的实测补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转入包装的冷冻鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
 - 来源：`eu-pef-2021-2279`
@@ -332,13 +350,15 @@ sync_with: pcr.en-US.md
 
 记录添加包装之前转入包装的冷冻鱼，并与已初加工鱼、保留冰衣、不合格物料和库存变化进行核对。
 
+原始记录基准　每 1 kg 转入包装的冷冻鱼。
+
 - 选定流：冷冻淡水鱼中间产品（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按所声明挂冰口径测得的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 转入包装的冷冻鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_transfer`
 - 来源：`codex-cxc-52-2003`; `reference-mass-identity`
@@ -359,13 +379,15 @@ sync_with: pcr.en-US.md
 
 根据所声明冻结设备的维修和库存记录计算制冷剂排放；区分回收、销毁、转移和排放数量。
 
+原始记录基准　每 1 kg 转入包装的冷冻鱼。
+
 - 选定流：排放到空气的设施特定制冷剂（Tiangong UUID 未解析）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分配至冻结设备并按冷冻输出归一化的制冷剂损失计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转入包装的冷冻鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
 - 来源：`eu-pef-2021-2279`; `reference-mass-identity`
@@ -393,7 +415,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与上游过程输出核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷冻淡水鱼净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_transfer`
@@ -416,7 +438,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向产品批次发放的实测或物料清单包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷冻淡水鱼净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -434,12 +456,14 @@ sync_with: pcr.en-US.md
 
 记录在所声明批次质量加权储存时长内冷库和可归属辅助负荷的计量用电。
 
+原始记录基准　每 1 kg 冷冻淡水鱼净质量参考产品。
+
 - 选定流：电力，声明电网或供应商组合（Tiangong UUID 未解析）
 - 流属性/单位：Energy / kWh（UUID 未解析）
 - 数量规则：按形成文件的因果驱动因素分配，并按已交付参考产品归一化的储存计量电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻淡水鱼净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_records`
@@ -465,12 +489,14 @@ sync_with: pcr.en-US.md
 
 这是设施大门交付处唯一声明的参考输出。
 
+产出计量　1 kg 冷冻淡水鱼净质量的固定参考数量。
+
 - 选定流：冷冻淡水鱼 `1c2a109f-6b9a-47eb-88a7-232025a03c81`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 冷冻淡水鱼净质量的固定参考数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`reference-mass-identity`
@@ -495,7 +521,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移到各处理去向的实测包装废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻淡水鱼净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -526,17 +552,17 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_received_fish` | `receiving_preparation` | 接收淡水鱼 | 接收记录 | lot_id; supplier; species; wild_or_farmed; source_geography; received_form; temperature_state; gross_mass; accepted_mass; receipt_time | 校准秤和验收日志 | kg; °C; timestamp | 每批 | 完整报告期 | 所有纳入的接收点 | 按所声明产品和来源汇总验收质量；保留排除批次记录 | 秤校准；供应商文件；批次可追溯性；温度记录 |
-| `cp_water_records` | `receiving_preparation` | 加工和清洁用水 | 仪表或公用工程记录 | meter_id; opening_reading; closing_reading; period; shared_users; allocation_driver | 独立水表或经核对的设施用水平衡 | kg 或 m3，并有实测换算口径 | 仪表周期且至少每月 | 完整报告期 | 纳入的初加工和清洁区域 | 扣除不相关用水，并按形成文件的因果驱动因素分配共享用水 | 仪表校准；公用事业账单；核对记录 |
-| `cp_prepared_transfer` | `receiving_preparation` | 已初加工鱼转移 | 批次质量平衡记录 | lot_id; accepted_mass; transfer_mass; residue_mass; wastewater_mass; inventory_change; timestamp | 校准秤和批次核对 | kg | 每批 | 完整报告期 | 所有纳入的初加工线 | 汇总转移质量并按批次核对未解释差异 | 秤校准；签字批次表；平衡异常日志 |
-| `cp_residue_records` | `receiving_preparation` | 残余物和不合格物料 | 废物或副产品交付记录 | lot_id; material_type; mass; destination; product_or_waste_status; dispatch_reference | 校准秤和去向文件 | kg | 每次转移 | 完整报告期 | 所有纳入的初加工线 | 按材料、状态和去向分别汇总 | 秤校准；发票或废物转移联单 |
-| `cp_wastewater_records` | `receiving_preparation` | 转入处理的废水 | 仪表或用水平衡记录 | meter_reading; water_input; retained_water; residue_water; discharge_or_transfer; treatment_route | 独立仪表或经核对的用水平衡 | kg 或 m3，并有实测换算口径 | 仪表周期且至少每月 | 完整报告期 | 所有纳入的工艺排水口 | 按处理路线汇总，并与可归属供水进行核对 | 仪表校准；采样或转移记录；核对记录 |
-| `cp_energy_records` | `freezing_glazing` | 冻结用电 | 电表记录 | meter_id; opening_reading; closing_reading; period; frozen_output; shared_loads; allocation_driver | 独立分表或根据设施总表形成文件的分配 | kWh | 仪表周期且至少每月 | 完整报告期 | 纳入的冻结设备及辅助设施 | 扣除单独计量负荷，并用可归属 kWh 除以冷冻转移输出 | 仪表校准；账单；分配工作表 |
-| `cp_glaze_records` | `freezing_glazing` | 保留冰衣 | 批次质量记录 | lot_id; pre_glaze_mass; post_glaze_mass; supplied_water; nonretained_water; glaze_convention | 校准秤和批次用水记录 | kg | 每个挂冰批次 | 完整报告期 | 所有挂冰线 | 保留冰衣 = 挂冰后质量 - 挂冰前质量，并与用水平衡交叉核对 | 秤校准；批次记录；挂冰口径批准记录 |
-| `cp_refrigerant_records` | `freezing_glazing` | 制冷剂补充和排放 | 设备维修和库存记录 | equipment_id; refrigerant_type; opening_charge; additions; recoveries; transfers; closing_charge; service_date; process_assignment | 维修日志和制冷剂库存核对 | kg | 每次维修事件并每年核对 | 完整报告期 | 所有纳入的冻结和储存设备，尽可能分别归属 | 损失 = 期初充注 + 补充 - 回收 - 转移 - 期末充注；仅分配共享设备 | 技师记录；采购记录；充注核对 |
-| `cp_frozen_transfer` | `freezing_glazing` | 冷冻中间产品转移 | 批次转移记录 | lot_id; prefreeze_mass; retained_glaze; reject_mass; frozen_transfer_mass; inventory_change; temperature; timestamp | 校准秤和转移日志 | kg; °C; timestamp | 每批 | 完整报告期 | 所有冻结线 | 按所声明挂冰口径汇总转移，并核对批次平衡 | 秤校准；批次可追溯性；温度记录 |
-| `cp_packaging_records` | `packaging_storage` | 包装投入和废物 | 物料清单和发料记录 | packaging_material; issued_mass; returned_mass; scrap_mass; packed_output; reusable_cycles | 秤、采购记录和生产发料记录 | kg；以实测单件质量换算时可用 count | 每批并在报告期核对 | 完整报告期 | 所有纳入的包装线 | 包装净投入 = 发放 - 未用退回；分别记录废料和可重复使用包装分配 | 供应商规范；秤校准；核对记录 |
-| `cp_storage_records` | `packaging_storage` | 冷冻储存和交付 | 仪表和仓库记录 | meter_id; electricity; lot_id; entry_time; dispatch_time; stored_mass; storage_temperature; shared_users; allocation_driver | 电表加仓库管理记录 | kWh; kg; °C; timestamp | 仪表周期和每次批次移动 | 完整报告期 | 所有纳入的冷库和交付点 | 按形成文件的因果驱动因素分配共享用电，并计算批次质量加权储存天数 | 仪表校准；温度日志；库存核对；交付记录 |
+| `cp_received_fish` | `receiving_preparation` | 接收淡水鱼 | 接收记录 | lot_id; supplier; species; wild_or_farmed; source_geography; received_form; temperature_state; gross_mass; accepted_mass; receipt_time | 校准秤和验收日志。按所声明产品和来源汇总验收质量；保留排除批次记录 | kg; °C; timestamp | 每批 | 完整报告期 | 所有纳入的接收点 | 每 1 kg 参考流 | 秤校准；供应商文件；批次可追溯性；温度记录 |
+| `cp_water_records` | `receiving_preparation` | 加工和清洁用水 | 仪表或公用工程记录 | meter_id; opening_reading; closing_reading; period; shared_users; allocation_driver | 独立水表或经核对的设施用水平衡。扣除不相关用水，并按形成文件的因果驱动因素分配共享用水 | kg 或 m3，并有实测换算口径 | 仪表周期且至少每月 | 完整报告期 | 纳入的初加工和清洁区域 | 每 1 kg 参考流 | 仪表校准；公用事业账单；核对记录 |
+| `cp_prepared_transfer` | `receiving_preparation` | 已初加工鱼转移 | 批次质量平衡记录 | lot_id; accepted_mass; transfer_mass; residue_mass; wastewater_mass; inventory_change; timestamp | 校准秤和批次核对。汇总转移质量并按批次核对未解释差异 | kg | 每批 | 完整报告期 | 所有纳入的初加工线 | 每 1 kg 参考流 | 秤校准；签字批次表；平衡异常日志 |
+| `cp_residue_records` | `receiving_preparation` | 残余物和不合格物料 | 废物或副产品交付记录 | lot_id; material_type; mass; destination; product_or_waste_status; dispatch_reference | 校准秤和去向文件。按材料、状态和去向分别汇总 | kg | 每次转移 | 完整报告期 | 所有纳入的初加工线 | 每 1 kg 参考流 | 秤校准；发票或废物转移联单 |
+| `cp_wastewater_records` | `receiving_preparation` | 转入处理的废水 | 仪表或用水平衡记录 | meter_reading; water_input; retained_water; residue_water; discharge_or_transfer; treatment_route | 独立仪表或经核对的用水平衡。按处理路线汇总，并与可归属供水进行核对 | kg 或 m3，并有实测换算口径 | 仪表周期且至少每月 | 完整报告期 | 所有纳入的工艺排水口 | 每 1 kg 参考流 | 仪表校准；采样或转移记录；核对记录 |
+| `cp_energy_records` | `freezing_glazing` | 冻结用电 | 电表记录 | meter_id; opening_reading; closing_reading; period; frozen_output; shared_loads; allocation_driver | 独立分表或根据设施总表形成文件的分配。扣除单独计量负荷，并用可归属 kWh 除以冷冻转移输出 | kWh | 仪表周期且至少每月 | 完整报告期 | 纳入的冻结设备及辅助设施 | 每 1 kg 参考流 | 仪表校准；账单；分配工作表 |
+| `cp_glaze_records` | `freezing_glazing` | 保留冰衣 | 批次质量记录 | lot_id; pre_glaze_mass; post_glaze_mass; supplied_water; nonretained_water; glaze_convention | 校准秤和批次用水记录。保留冰衣 = 挂冰后质量 - 挂冰前质量，并与用水平衡交叉核对 | kg | 每个挂冰批次 | 完整报告期 | 所有挂冰线 | 每 1 kg 参考流 | 秤校准；批次记录；挂冰口径批准记录 |
+| `cp_refrigerant_records` | `freezing_glazing` | 制冷剂补充和排放 | 设备维修和库存记录 | equipment_id; refrigerant_type; opening_charge; additions; recoveries; transfers; closing_charge; service_date; process_assignment | 维修日志和制冷剂库存核对。损失 = 期初充注 + 补充 - 回收 - 转移 - 期末充注；仅分配共享设备 | kg | 每次维修事件并每年核对 | 完整报告期 | 所有纳入的冻结和储存设备，尽可能分别归属 | 每 1 kg 参考流 | 技师记录；采购记录；充注核对 |
+| `cp_frozen_transfer` | `freezing_glazing` | 冷冻中间产品转移 | 批次转移记录 | lot_id; prefreeze_mass; retained_glaze; reject_mass; frozen_transfer_mass; inventory_change; temperature; timestamp | 校准秤和转移日志。按所声明挂冰口径汇总转移，并核对批次平衡 | kg; °C; timestamp | 每批 | 完整报告期 | 所有冻结线 | 每 1 kg 参考流 | 秤校准；批次可追溯性；温度记录 |
+| `cp_packaging_records` | `packaging_storage` | 包装投入和废物 | 物料清单和发料记录 | packaging_material; issued_mass; returned_mass; scrap_mass; packed_output; reusable_cycles | 秤、采购记录和生产发料记录。包装净投入 = 发放 - 未用退回；分别记录废料和可重复使用包装分配 | kg；以实测单件质量换算时可用 count | 每批并在报告期核对 | 完整报告期 | 所有纳入的包装线 | 每 1 kg 参考流 | 供应商规范；秤校准；核对记录 |
+| `cp_storage_records` | `packaging_storage` | 冷冻储存和交付 | 仪表和仓库记录 | meter_id; electricity; lot_id; entry_time; dispatch_time; stored_mass; storage_temperature; shared_users; allocation_driver | 电表加仓库管理记录。按形成文件的因果驱动因素分配共享用电，并计算批次质量加权储存天数 | kWh; kg; °C; timestamp | 仪表周期和每次批次移动 | 完整报告期 | 所有纳入的冷库和交付点 | 每 1 kg 参考流 | 仪表校准；温度日志；库存核对；交付记录 |
 
 ### 计算规则
 
@@ -548,6 +574,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 冻结和储存设备 | 损失 = 期初充注 + 补充 - 回收 - 转移 - 期末充注；按形成文件的设备驱动因素分配共享损失 | 充注和维修库存；设备归属 | 各过程排放的 kg 制冷剂 | `reference-mass-identity`; `eu-pef-2021-2279` |
 | `calc_storage_duration` | 冷冻储存 | 批次质量加权储存天数 = sum（批次质量 × 经过天数）/ sum（已交付批次质量） | 入库时间；交付时间；批次质量 | day | `reference-mass-identity` |
 | `calc_packaging_mass` | 包装 | 包装净投入 = 发放质量 - 未使用退回质量；可重复使用包装负担采用形成文件的寿命周转次数和损失 | 发放、退回、废料、重复使用次数和输出记录 | 每参考产品的 kg 包装和 kg 废料 | `reference-mass-identity`; `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

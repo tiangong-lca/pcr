@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 完整成品灯具，不含包装 |
 | How well | 声明配置通过适用的灯具安全和功能检查，并有文件记录灯具输出光通量、开启模式总功率、指定寿命、LED 可更换性、驱动器或控制装置配置以及参考控制设置 |
 | How long or cycle | 一个有代表性的生产期；保留把结果转换为 35,000 运行小时内提供 1,000 lm 灯具输出人工光通量所需的产品数据 |
-| reference_flow_link | `led_luminaire_finished_mass` |
+| reference_flow_link | `finished_led_luminaire` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 专为发光二极管（LED）光源设计的灯具和照明配件 `3253c9d6-cf81-41e6-8997-f59f437c3f2d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 完整灯具配置；每参考 kg 的产品数量；不含包装的产品净质量；室内、室外、建筑或道路应用；集成式或可更换 LED 光源状态；LED 模组身份；驱动器或控制装置身份及其集成状态；以 lm 表示的灯具输出光通量；参考控制设置下以 W 表示的开启模式总功率；以 h 表示的指定寿命及支持方法；相关色温；控制与调光功能；供电电压；适用时的 IP 和 IK 等级；制造地域；制造商门口；生产期 |
 
 构建前景数据包时，每一项必需限定信息都必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。裸 LED、LED 模组、驱动器、外壳、光学部件或未明确的照明产品不能作为本 PCR 的合格参考产品。
+
+产品及交付条件　`led_luminaire_finished_mass`
 
 ## 4. 计量与单位规则
 
@@ -103,13 +105,15 @@ sync_with: pcr.en-US.md
 
 分别记录各材料和部件类别，包括结构与外壳材料、散热器、光学玻璃或聚合物、反射器与扩散器、LED 模组或光源、印制电路组件、驱动器或控制装置、布线、连接器、密封件、紧固件、传感器、控制器、涂层、标签和随产品供应的安装附件。
 
+原始记录基准　每合格部件与子组件输出，并最终归一到每 1 kg 灯具成品。
+
 - 选定流：与记录物项匹配的供应商特定材料、部件或子组件流
 - 流属性/单位：Mass / kg
 - 数量规则：合格生产所消耗的收货质量，扣除退货和库存变化；无法取得质量发票时，部件数量必须用实测单件质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每合格部件与子组件输出，并最终归一到每 1 kg 灯具成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_component_receipts`
 - 来源：`pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023`
@@ -118,13 +122,15 @@ sync_with: pcr.en-US.md
 
 记录铸造、成形、机加工、注塑、涂覆、印制电路装配、焊接、固化及其他场内部件工序的计量电力、燃料和外购热能。已由完整上游数据集表示的供应商工序不得重复计入。
 
+原始记录基准　每合格部件与子组件输出。
+
 - 选定流：场址和载能体特定的电力、燃料或热能流
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：计量过程能源，或按工程方法把经核对的设施能源分配至声明生产线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每合格部件与子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -137,13 +143,15 @@ sync_with: pcr.en-US.md
 
 记录转入灯具装配的合格部件与子组件质量，并按物料清单所用相同类别分别记录。
 
+原始记录基准　过程输出。
+
 - 选定流：合格灯具部件与子组件集合
 - 流属性/单位：Mass / kg
 - 数量规则：实测或经核对的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_output`
 - 来源：`pep-ecopassport-psr-0014-2023`
@@ -154,13 +162,15 @@ sync_with: pcr.en-US.md
 
 按处理路线分别记录金属、聚合物、玻璃、电子、涂层、溶剂、污泥和混合废料，包括未退回供应商的不合格外购件。
 
+原始记录基准　每合格部件与子组件输出。
+
 - 选定流：材料和处理路线特定的制造废物流
 - 流属性/单位：Mass / kg
 - 数量规则：离开过程的称量废物，并与库存变化和供应商退货核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每合格部件与子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
 - 来源：`pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023`
@@ -171,13 +181,15 @@ sync_with: pcr.en-US.md
 
 记录场内制造、表面处理、涂覆、焊接、清洗或废水处理产生的空气和水体实测或许可报告直接排放。不得重复计入已包含于外购能源或供应商数据集的排放。
 
+原始记录基准　每合格部件与子组件输出。
+
 - 选定流：物质和环境介质特定的基本流
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于声明过程的烟气、排放、溶剂平衡或许可记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每合格部件与子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_releases`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -192,13 +204,15 @@ sync_with: pcr.en-US.md
 
 记录进入装配的合格部件集合，包括使声明灯具按销售或指定方式正常工作的全部必要物项。
 
+原始记录基准　每已装配灯具输出。
+
 - 选定流：合格灯具部件与子组件集合
 - 流属性/单位：Mass / kg
 - 数量规则：按发料质量和数量记录，并与合格装配输出及退料核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每已装配灯具输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_material_issue`
 - 来源：`pep-ecopassport-psr-0014-2023`
@@ -207,13 +221,15 @@ sync_with: pcr.en-US.md
 
 记录跨越装配边界的焊料、电线、连接器、热界面材料、胶粘剂、密封剂、润滑剂、清洗剂、涂层、标签和其他消耗品。
 
+原始记录基准　每已装配灯具输出。
+
 - 选定流：产品特定的辅助材料流
 - 流属性/单位：Mass / kg
 - 数量规则：采购或发放数量，扣除库存变化、退料和单独记录的废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每已装配灯具输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_auxiliary_materials`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -222,13 +238,15 @@ sync_with: pcr.en-US.md
 
 记录装配、布线、紧固、密封、固化、清洗和表面处理所用电力、燃料及热能。
 
+原始记录基准　每已装配灯具输出。
+
 - 选定流：场址和载能体特定的电力、燃料或热能流
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：计量生产线能源，或按有文件记录的方法分配经核对的设施能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每已装配灯具输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -241,13 +259,15 @@ sync_with: pcr.en-US.md
 
 记录转入测试的完整已装配灯具的质量和数量，包括集成或指定的 LED 光源与控制装置。
 
+原始记录基准　过程输出。
+
 - 选定流：专为发光二极管（LED）光源设计的灯具和照明配件 `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - 流属性/单位：Mass / kg
 - 数量规则：实测或经核对的装配质量和合格件数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_output`
 - 来源：`pep-ecopassport-psr-0014-2023`
@@ -258,13 +278,15 @@ sync_with: pcr.en-US.md
 
 分别记录离开过程的电子、金属、聚合物、玻璃、电缆、焊料、胶粘剂、溶剂、擦拭物和混合废物，包括返工损失。
 
+原始记录基准　每已装配灯具输出。
+
 - 选定流：材料和处理路线特定的装配废物流
 - 流属性/单位：Mass / kg
 - 数量规则：离开过程的称量废物和不合格件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每已装配灯具输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -279,13 +301,15 @@ sync_with: pcr.en-US.md
 
 记录提交功能、安全、电气和光度验收的完整已装配灯具质量和数量。
 
+原始记录基准　每合格经测灯具输出。
+
 - 选定流：专为发光二极管（LED）光源设计的灯具和照明配件 `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - 流属性/单位：Mass / kg
 - 数量规则：测试批次记录中的受测质量和件数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每合格经测灯具输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_performance`
 - 来源：`iec-60598-1-2024`; `pep-ecopassport-psr-0014-2023`
@@ -294,13 +318,15 @@ sync_with: pcr.en-US.md
 
 记录老化、安全、电气、控制功能和光度测试消耗且未计入设施分配的电力。
 
+原始记录基准　每合格经测灯具输出。
+
 - 选定流：场址特定的电力供应流
 - 流属性/单位：Energy / kWh
 - 数量规则：计量测试台电力，或受测功率乘以记录的测试时长
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每合格经测灯具输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_test_performance`
 - 来源：`iec-60598-1-2024`
@@ -313,13 +339,15 @@ sync_with: pcr.en-US.md
 
 针对准确的声明配置，记录产品净质量、合格数量、灯具输出光通量、开启模式总功率、控制设置、指定寿命证据以及适用的安全或合规报告标识。
 
+原始记录基准　过程输出。
+
 - 选定流：专为发光二极管（LED）光源设计的灯具和照明配件 `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - 流属性/单位：Mass / kg
 - 数量规则：不含包装的合格经测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_performance`
 - 来源：`iec-60598-1-2024`; `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources`
@@ -330,13 +358,15 @@ sync_with: pcr.en-US.md
 
 按质量和处理路线记录不合格灯具以及失效的 LED 模组、驱动器、控制装置和其他更换部件；成功返工的灯具仍保留在产品平衡中，并记录增加的材料和能源。
 
+原始记录基准　每合格经测灯具输出。
+
 - 选定流：产品和处理路线特定的电子设备废物流
 - 流属性/单位：Mass / kg
 - 数量规则：离开测试或返工系统的失效整机和部件称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每合格经测灯具输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -351,13 +381,15 @@ sync_with: pcr.en-US.md
 
 记录转入最终检验和包装的完整合格灯具质量和数量。
 
+原始记录基准　每制造商门口成品灯具。
+
 - 选定流：专为发光二极管（LED）光源设计的灯具和照明配件 `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - 流属性/单位：Mass / kg
 - 数量规则：转入的产品净质量和数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每制造商门口成品灯具
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`pep-ecopassport-psr-0014-2023`
@@ -366,13 +398,15 @@ sync_with: pcr.en-US.md
 
 按材料和质量记录包装箱、纸和塑料防护、薄膜、泡沫、托盘、标签与说明书；可重复使用包装的循环次数应单独记录。
 
+原始记录基准　每制造商门口成品灯具。
+
 - 选定流：材料特定的包装流
 - 流属性/单位：Mass / kg
 - 数量规则：每个包装产品的包装发放量，按重复使用次数和包装废料校正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每制造商门口成品灯具
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023`
@@ -385,12 +419,14 @@ sync_with: pcr.en-US.md
 
 该输出是参考产品。包装计入产品系统清单，但不计入 1 kg 产品质量。
 
+产出计量　固定参考输出为 1 kg 完整灯具净质量，并保留产品数量。
+
 - 选定流：专为发光二极管（LED）光源设计的灯具和照明配件 `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - 流属性/单位：Mass / kg
-- 数量规则：固定参考输出为 1 kg 完整灯具净质量，并保留产品数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_records`
@@ -402,13 +438,15 @@ sync_with: pcr.en-US.md
 
 按质量和处理路线记录损坏或裁切产生的纸板、纸、薄膜、泡沫、木材和其他包装废物。
 
+原始记录基准　每制造商门口成品灯具。
+
 - 选定流：材料和处理路线特定的包装废物流
 - 流属性/单位：Mass / kg
 - 数量规则：声明包装作业产生的包装废物称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每制造商门口成品灯具
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -428,7 +466,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由产品质量、发运和安装记录得到的情景数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每声明完整灯具配置或服务参考
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distribution_installation`
@@ -443,7 +481,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据记录的功率、运行和待机小时、控制日程及部件更换记录计算；不得把通用节能假设作为前景事实
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每声明完整灯具配置或服务参考
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_use_maintenance`
@@ -462,7 +500,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明情景的实测或计算服务性能及废旧产品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每声明完整灯具配置或服务参考
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_use_maintenance`
@@ -479,7 +517,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由安装和维护记录得到的称量废物或按部件质量换算的废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每声明完整灯具配置或服务参考
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use_maintenance`
@@ -500,7 +538,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与安装产品和维护更换相核对的情景质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每声明完整灯具配置或服务参考
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life`
@@ -514,13 +552,15 @@ sync_with: pcr.en-US.md
 
 仅记录达到声明废物终止边界的材料输出，按材料分开并由处理记录支持。可选的替代收益应保持在产品系统清单之外并单独报告。
 
+原始记录基准　每处理废旧灯具质量。
+
 - 选定流：材料特定的回收产品流
 - 流属性/单位：Mass / kg
 - 数量规则：处理后实测或由运营方报告的回收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每处理废旧灯具质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life`
 - 来源：`pep-ecopassport-pcr-ed4-2021`; `eu-2012-19-weee`
@@ -531,13 +571,15 @@ sync_with: pcr.en-US.md
 
 记录送往再循环、能源回收、焚烧和填埋的残余物，不得用未经核实的通用比例代替实际情景证据。
 
+原始记录基准　每处理废旧灯具质量。
+
 - 选定流：材料和处理路线特定的最终残余物流
 - 流属性/单位：Mass / kg
 - 数量规则：处理运营方按路线提供的质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每处理废旧灯具质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life`
 - 来源：`pep-ecopassport-psr-0014-2023`; `eu-2012-19-weee`
@@ -548,13 +590,15 @@ sync_with: pcr.en-US.md
 
 当所选处理数据集尚未表示时，记录处理设施向空气、水体和土壤的直接排放。
 
+原始记录基准　每处理废旧灯具质量。
+
 - 选定流：物质和环境介质特定的基本流
 - 流属性/单位：Mass / kg
 - 数量规则：处理运营方测量、许可报告或经核实的设施清单
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每处理废旧灯具质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life`
 - 来源：`eu-2012-19-weee`
@@ -574,19 +618,19 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_component_receipts` | `component_and_subassembly_supply` | 材料、部件和子组件投入 | ERP 采购、收货、BOM 与供应商记录 | 物项 id；供应商；场址；数量；单位；单件质量；材料类别；再生含量；退货数量；期初和期末库存；上游数据集引用 | 核对 BOM 发料、收货、退货和库存变化；核实有代表性的单件质量 | kg; item | 每批次或每次收货 | 有代表性的生产期，通常至少连续 12 个月 | 范围内所有生产与分包场址 | 按物项和场址汇总，再归一到合格部件输出和 1 kg 成品 | 批准的 BOM；发票或收货记录；校准称量记录；供应商声明；上游数据集身份 |
-| `cp_process_energy` | `component_and_subassembly_supply`; `luminaire_assembly` | 制造、装配和表面处理能源 | 仪表、燃料交付和公用事业账单 | 仪表 id；载能体；起止读数；燃料量；换算因子；生产线运行时间；设施总量；分配因子 | 优先采用分表计量；否则核对账单并采用有文件记录的因果驱动因素分配 | kWh; MJ | 每月，可获得时按生产批次 | 与生产输出相同期间 | 每个纳入的场址和生产线 | 按载能体和场址求和，扣除排除负荷，分配并归一到过程输出 | 仪表校准；账单核对；分配工作表 |
-| `cp_component_output` | `component_and_subassembly_supply` | 合格部件与子组件 | 生产与质量记录 | 物项 id；合格质量；合格数量；废品质量；日期；去向 | 校准称量，或合格数量乘以经核实的单件质量 | kg; item | 每批次 | 有代表性的生产期 | 每个纳入的制造或供应场址 | 按类别汇总合格输出，并与投入和废物核对 | 秤校准；质量放行记录；单件质量研究 |
-| `cp_waste_and_rejects` | `component_and_subassembly_supply`; `luminaire_assembly`; `functional_safety_photometric_testing`; `final_packaging` | 废料、废品和过程废物 | 废物联单、废品日志和库存记录 | 废物类型；材料；质量；处理路线；运输方；接收方；不合格物项数量；退回供应商数量；期初和期末库存 | 称量外运废物，并核对废品日志、退货和库存变化 | kg | 每次外运和每月 | 与生产输出相同期间 | 所有纳入场址 | 按过程、材料和处理路线汇总；归一到合格输出 | 校准地磅；废物转移联单；接收证明；废品处置记录 |
-| `cp_direct_releases` | `component_and_subassembly_supply` | 向空气、水体和土壤的直接排放 | 烟气、排水、溶剂平衡和许可记录 | 物质；环境介质；实测浓度；流量；时长；计算质量；方法；检出限 | 使用设施监测或有文件记录的质量平衡，并分离声明过程的贡献 | kg | 按监测频率且至少每年 | 与生产输出相同期间 | 范围内每个排放场址 | 按物质计算质量，仅采用有文件记录的因果驱动因素分配 | 实验室报告；许可报告；监测校准；质量平衡工作表 |
-| `cp_assembly_material_issue` | `luminaire_assembly` | 发料部件与已装配产品 | 工单、材料发放与退料记录 | 工单；产品配置；物项 id；发放数量；退料数量；合格件数；产品质量 | 核对发放和退回物项与合格装配输出 | kg; item | 每工单 | 有代表性的生产期 | 每个装配场址 | 按配置和场址汇总，再归一到装配输出 | 受控 BOM；工单完结记录；称量记录 |
-| `cp_auxiliary_materials` | `luminaire_assembly` | 焊料、胶粘剂、密封剂、清洗剂及其他辅料 | 采购、发放和库存记录 | 材料 id；数量；单位；库存变化；退料量；废物量 | 核对采购或发放与库存变化和废物 | kg | 每月或每生产批次 | 有代表性的生产期 | 每个装配场址 | 按材料汇总并归一到装配输出 | 发票；材料发放；库存核对；安全数据表 |
-| `cp_assembly_output` | `luminaire_assembly` | 完整已装配灯具 | 生产完工记录 | 配置；合格数量；单件净质量；返工数量；日期 | 合格数量乘以经核实的单件质量，或总量校准称量 | kg; item | 每批次 | 有代表性的生产期 | 每个装配场址 | 汇总合格质量和数量；与部件投入和废物核对 | 秤校准；最终装配记录；BOM 核对 |
-| `cp_test_performance` | `functional_safety_photometric_testing` | 受测产品、测试电力和声明性能 | 测试批次记录以及认可或受控测试报告 | 配置；序列号或批次 id；测试数量；合格/不合格；测试时长；功率；灯具输出光通量；控制设置；供电电压；CCT；适用时 IP/IK；寿命证据；报告 id | 对完整声明配置采用相关灯具测试方法；把结果与生产批次关联 | kg; item; h; W; kWh; lm; K | 每次定型和常规测试计划 | 当前产品设计和生产期 | 每个受测配置和责任实验室 | 汇总常规测试能源和废品；保留配置特定性能，不平均不兼容变型 | 实验室认可或能力证据；测试方法；设备校准；签署报告；合规记录 |
-| `cp_packaging_records` | `final_packaging` | 制造商门口的产品与包装 | 包装 BOM、发放、重复使用和发运记录 | 包装物项；材料；质量；每产品用量；重复使用次数；产品数量；产品净质量；发运日期 | 称量有代表性的包装物项，并核对发放与包装输出 | kg; item; reuse cycle | 每种包装设计和发运期 | 有代表性的生产期 | 每个包装场址 | 按材料汇总，可重复使用包装按有文件记录的使用次数分摊，并归一到 1 kg 产品净质量 | 包装规范；称量记录；发放记录；重复使用日志 |
-| `cp_distribution_installation` | `distribution_installation_use_maintenance` | 分销与安装情景 | 发运与安装记录 | 起点；终点；运输方式；距离；装载率；产品和包装质量；远置电源；固定件和连接器；安装废物 | 使用实际物流和安装记录，或单独标识且有理由支持的情景 | kg; km; tkm | 每路线或项目 | 声明情景期 | 声明市场与安装场址 | 计算每声明配置的运输工作量和安装物项清单 | 提单；路线证据；安装规范；项目记录 |
-| `cp_use_maintenance` | `distribution_installation_use_maintenance` | 使用电力、服务与更换 | 功率测试、运行日程、控制日志与维护记录 | 开启模式功率；待机功率；控制设置；运行小时；灯具输出光通量；指定寿命；部件寿命；更换日期和质量；电力地域 | 把参考设置下完整灯具功率与记录或明确情景定义的运行小时结合；可获得时使用实际维护记录 | W; kWh; h; lm; kg | 连续记录或每次运行和维护事件 | 声明服务情景 | 声明应用与地域 | 按配置和服务参考计算能源与更换；实测事实与情景假设分开 | 功率和光度测试报告；控制系统日志；维护工单；部件声明 |
-| `cp_end_of_life` | `end_of_life_treatment` | 收集、分选、回收与最终残余物 | 回收、再生和处理记录 | 收集质量；部件或材料类别；运输；处理路线；回收输出；残余物；去向；运营方与许可 | 使用实际体系或运营方质量平衡；识别任何单独建模的情景 | kg; km; tkm | 每批次或每报告年度 | 声明报废情景 | 声明市场与处理体系 | 核对投入质量、回收输出和残余物，并归一到处理产品 | 转移联单；处理证明；运营方质量平衡；许可；生产者责任证据 |
+| `cp_bom_component_receipts` | `component_and_subassembly_supply` | 材料、部件和子组件投入 | ERP 采购、收货、BOM 与供应商记录 | 物项 id；供应商；场址；数量；单位；单件质量；材料类别；再生含量；退货数量；期初和期末库存；上游数据集引用 | 核对 BOM 发料、收货、退货和库存变化；核实有代表性的单件质量。按物项和场址汇总，再归一到合格部件输出和 1 kg 成品 | kg; item | 每批次或每次收货 | 有代表性的生产期，通常至少连续 12 个月 | 范围内所有生产与分包场址 | 每 1 kg 参考流 | 批准的 BOM；发票或收货记录；校准称量记录；供应商声明；上游数据集身份 |
+| `cp_process_energy` | `component_and_subassembly_supply`; `luminaire_assembly` | 制造、装配和表面处理能源 | 仪表、燃料交付和公用事业账单 | 仪表 id；载能体；起止读数；燃料量；换算因子；生产线运行时间；设施总量；分配因子 | 优先采用分表计量；否则核对账单并采用有文件记录的因果驱动因素分配。按载能体和场址求和，扣除排除负荷，分配并归一到过程输出 | kWh; MJ | 每月，可获得时按生产批次 | 与生产输出相同期间 | 每个纳入的场址和生产线 | 每 1 kg 参考流 | 仪表校准；账单核对；分配工作表 |
+| `cp_component_output` | `component_and_subassembly_supply` | 合格部件与子组件 | 生产与质量记录 | 物项 id；合格质量；合格数量；废品质量；日期；去向 | 校准称量，或合格数量乘以经核实的单件质量。按类别汇总合格输出，并与投入和废物核对 | kg; item | 每批次 | 有代表性的生产期 | 每个纳入的制造或供应场址 | 每 1 kg 参考流 | 秤校准；质量放行记录；单件质量研究 |
+| `cp_waste_and_rejects` | `component_and_subassembly_supply`; `luminaire_assembly`; `functional_safety_photometric_testing`; `final_packaging` | 废料、废品和过程废物 | 废物联单、废品日志和库存记录 | 废物类型；材料；质量；处理路线；运输方；接收方；不合格物项数量；退回供应商数量；期初和期末库存 | 称量外运废物，并核对废品日志、退货和库存变化。按过程、材料和处理路线汇总；归一到合格输出 | kg | 每次外运和每月 | 与生产输出相同期间 | 所有纳入场址 | 每 1 kg 参考流 | 校准地磅；废物转移联单；接收证明；废品处置记录 |
+| `cp_direct_releases` | `component_and_subassembly_supply` | 向空气、水体和土壤的直接排放 | 烟气、排水、溶剂平衡和许可记录 | 物质；环境介质；实测浓度；流量；时长；计算质量；方法；检出限 | 使用设施监测或有文件记录的质量平衡，并分离声明过程的贡献。按物质计算质量，仅采用有文件记录的因果驱动因素分配 | kg | 按监测频率且至少每年 | 与生产输出相同期间 | 范围内每个排放场址 | 每 1 kg 参考流 | 实验室报告；许可报告；监测校准；质量平衡工作表 |
+| `cp_assembly_material_issue` | `luminaire_assembly` | 发料部件与已装配产品 | 工单、材料发放与退料记录 | 工单；产品配置；物项 id；发放数量；退料数量；合格件数；产品质量 | 核对发放和退回物项与合格装配输出。按配置和场址汇总，再归一到装配输出 | kg; item | 每工单 | 有代表性的生产期 | 每个装配场址 | 每 1 kg 参考流 | 受控 BOM；工单完结记录；称量记录 |
+| `cp_auxiliary_materials` | `luminaire_assembly` | 焊料、胶粘剂、密封剂、清洗剂及其他辅料 | 采购、发放和库存记录 | 材料 id；数量；单位；库存变化；退料量；废物量 | 核对采购或发放与库存变化和废物。按材料汇总并归一到装配输出 | kg | 每月或每生产批次 | 有代表性的生产期 | 每个装配场址 | 每 1 kg 参考流 | 发票；材料发放；库存核对；安全数据表 |
+| `cp_assembly_output` | `luminaire_assembly` | 完整已装配灯具 | 生产完工记录 | 配置；合格数量；单件净质量；返工数量；日期 | 合格数量乘以经核实的单件质量，或总量校准称量。汇总合格质量和数量；与部件投入和废物核对 | kg; item | 每批次 | 有代表性的生产期 | 每个装配场址 | 每 1 kg 参考流 | 秤校准；最终装配记录；BOM 核对 |
+| `cp_test_performance` | `functional_safety_photometric_testing` | 受测产品、测试电力和声明性能 | 测试批次记录以及认可或受控测试报告 | 配置；序列号或批次 id；测试数量；合格/不合格；测试时长；功率；灯具输出光通量；控制设置；供电电压；CCT；适用时 IP/IK；寿命证据；报告 id | 对完整声明配置采用相关灯具测试方法；把结果与生产批次关联。汇总常规测试能源和废品；保留配置特定性能，不平均不兼容变型 | kg; item; h; W; kWh; lm; K | 每次定型和常规测试计划 | 当前产品设计和生产期 | 每个受测配置和责任实验室 | 每 1 kg 参考流 | 实验室认可或能力证据；测试方法；设备校准；签署报告；合规记录 |
+| `cp_packaging_records` | `final_packaging` | 制造商门口的产品与包装 | 包装 BOM、发放、重复使用和发运记录 | 包装物项；材料；质量；每产品用量；重复使用次数；产品数量；产品净质量；发运日期 | 称量有代表性的包装物项，并核对发放与包装输出。按材料汇总，可重复使用包装按有文件记录的使用次数分摊，并归一到 1 kg 产品净质量 | kg; item; reuse cycle | 每种包装设计和发运期 | 有代表性的生产期 | 每个包装场址 | 每 1 kg 参考流 | 包装规范；称量记录；发放记录；重复使用日志 |
+| `cp_distribution_installation` | `distribution_installation_use_maintenance` | 分销与安装情景 | 发运与安装记录 | 起点；终点；运输方式；距离；装载率；产品和包装质量；远置电源；固定件和连接器；安装废物 | 使用实际物流和安装记录，或单独标识且有理由支持的情景。计算每声明配置的运输工作量和安装物项清单 | kg; km; tkm | 每路线或项目 | 声明情景期 | 声明市场与安装场址 | 每 1 kg 参考流 | 提单；路线证据；安装规范；项目记录 |
+| `cp_use_maintenance` | `distribution_installation_use_maintenance` | 使用电力、服务与更换 | 功率测试、运行日程、控制日志与维护记录 | 开启模式功率；待机功率；控制设置；运行小时；灯具输出光通量；指定寿命；部件寿命；更换日期和质量；电力地域 | 把参考设置下完整灯具功率与记录或明确情景定义的运行小时结合；可获得时使用实际维护记录。按配置和服务参考计算能源与更换；实测事实与情景假设分开 | W; kWh; h; lm; kg | 连续记录或每次运行和维护事件 | 声明服务情景 | 声明应用与地域 | 每 1 kg 参考流 | 功率和光度测试报告；控制系统日志；维护工单；部件声明 |
+| `cp_end_of_life` | `end_of_life_treatment` | 收集、分选、回收与最终残余物 | 回收、再生和处理记录 | 收集质量；部件或材料类别；运输；处理路线；回收输出；残余物；去向；运营方与许可 | 使用实际体系或运营方质量平衡；识别任何单独建模的情景。核对投入质量、回收输出和残余物，并归一到处理产品 | kg; km; tkm | 每批次或每报告年度 | 声明报废情景 | 声明市场与处理体系 | 每 1 kg 参考流 | 转移联单；处理证明；运营方质量平衡；许可；生产者责任证据 |
 
 ### 计算规则
 
@@ -599,6 +643,7 @@ sync_with: pcr.en-US.md
 | `calculate_use_electricity` | 下游使用情景 | 使用电力 = 各运行模式下完整灯具功率（kW）x 该模式记录或声明小时数之和；纳入必需驱动器、控制装置和控制部件，并声明参考控制设置 | `cp_test_performance`; `cp_use_maintenance` | 每声明配置或服务参考的 kWh | `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources` |
 | `calculate_replacements` | 下游维护情景 | 根据有文件记录的部件寿命、可更换性和情景时长计算更换数量；把实际更换次数取整为完整事件；完整产品先报废时不计后续更换 | `cp_test_performance`; `cp_use_maintenance` | 更换部件数量、质量及相关清单 | `pep-ecopassport-psr-0014-2023` |
 | `reconcile_end_of_life` | 报废过程 | 收集投入质量 = 回收产品输出 + 处理残余物 + 实测直接质量排放，仅按有文件记录的库存变化调整 | `cp_end_of_life` | 质量平衡的处理清单 | `pep-ecopassport-pcr-ed4-2021`; `eu-2012-19-weee` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

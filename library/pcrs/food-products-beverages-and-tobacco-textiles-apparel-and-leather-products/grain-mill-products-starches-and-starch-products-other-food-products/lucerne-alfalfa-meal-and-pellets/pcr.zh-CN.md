@@ -39,11 +39,11 @@ sync_with: pcr.en-US.md
 | How much | 在生产场址门口放行的 1 kg 净合格产品 |
 | How well | 满足已声明最终形态、水分、粒度或颗粒尺寸、饲料等级和质量放行规格 |
 | How long or cycle | 一个生产批次，或具有路线特定记录的已声明代表性生产期 |
-| reference_flow_link | 所有前景交换均以同一路线和期间放行的净粗粉或团粒产品质量归一化 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| reference_amount | 1 kg 净产品；不计包装质量 |
+| reference_amount | 1 |
 | reference_product_flow | Lucerne (alfalfa) meal and pellets `f984b084-e66e-4d11-8365-354ae0ad5a74` |
 | reference_flow_property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | reference_unit_group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ sync_with: pcr.en-US.md
 | required_qualifiers | final_product_form; raw_alfalfa_state_at_receipt; drying_technology_or_none; dryer_heat_source_or_none; grinding_and_screen_specification; pelleting_route_or_none; conditioning_medium_or_none; binder_substance_and_mass_or_none; moisture_content_at_release; declared_feed_grade; bulk_or_packaged; packaging_configuration_or_none; production_site; production_period |
 
 构建前景数据包时，应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明 `必需限定信息` 的每一项。若实际使用或释放了本 PCR 未列出的粘结剂、清洁化学品、水处理药剂、燃料、包装组件、废物或排放，生产者应先新增一张只命名该单一准确物质或物理流的卡片，数据包方可符合要求；不得使用通用选择器。
+
+产品及交付条件　所有前景交换均以同一路线和期间放行的净粗粉或团粒产品质量归一化
+
+计量口径　1 kg 净产品；不计包装质量
 
 ## 4. 计量与单位规则
 
@@ -114,13 +118,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“电网电力”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `fefac-pefcr-feed-data-2021`
@@ -129,13 +135,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“外购蒸汽”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：以实测蒸汽质量、压力、焓及冷凝水返回状态计算交付蒸汽能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279`
@@ -144,13 +152,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“外购热水”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：实测热水质量流量乘以有记录的入口至回水焓差
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279`
@@ -159,13 +169,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“天然气”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：天然气
 - 流属性/单位：Net calorific energy / MJ
 - 数量规则：使用供应商组分、压力、温度和声明低位热值约定换算实测燃气体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -174,13 +186,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“柴油”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用归属于该过程和期间的燃料表、校准储罐平衡、称量交付或采购与库存记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-pef-2021-2279`
@@ -189,13 +203,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“液化石油气”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用归属于该过程和期间的燃料表、校准储罐平衡、称量交付或采购与库存记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-pef-2021-2279`
@@ -204,13 +220,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“硬煤”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Hard coal
 - 流属性/单位：Mass / kg
 - 数量规则：使用归属于该过程和期间的燃料表、校准储罐平衡、称量交付或采购与库存记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -219,13 +237,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“木片”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Wood chips
 - 流属性/单位：Mass / kg
 - 数量规则：使用归属于该过程和期间的燃料表、校准储罐平衡、称量交付或采购与库存记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -234,13 +254,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收实际使用的单一输入“回收苜蓿干燥器尾气热”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Recovered alfalfa-dryer exhaust heat
 - 流属性/单位：Energy / MJ
 - 数量规则：根据实测气体或二次流体流量、入口与出口状态及有记录的热容计算回收热
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-fdm-bat-2019`
@@ -261,13 +283,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的化石二氧化碳”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据实测化石燃料消耗、供应商碳含量或有记录的适用因子及氧化证据计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-pef-2021-2279`
@@ -276,13 +300,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的生物源二氧化碳”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：生物源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据实测木片消耗、有记录的干物质碳含量及氧化证据计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-pef-2021-2279`
@@ -291,13 +317,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的化石甲烷”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用同一期间的实测排放负荷；无代表性实测值时，以实际活动数据和有记录的物种专属、技术专属因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-pef-2021-2279`
@@ -306,13 +334,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的一氧化二氮”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Dinitrogen monoxide, to air
 - 流属性/单位：Mass / kg
 - 数量规则：采用同一期间的实测排放负荷；无代表性实测值时，以实际活动数据和有记录的物种专属、技术专属因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-pef-2021-2279`
@@ -321,13 +351,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的一氧化碳”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用同一期间的实测排放负荷；无代表性实测值时，以实际活动数据和有记录的物种专属、技术专属因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -337,13 +369,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的一氧化氮”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Nitric oxide, to air
 - 流属性/单位：Mass / kg
 - 数量规则：采用同一期间的实测排放负荷；无代表性实测值时，以实际活动数据和有记录的物种专属、技术专属因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -352,13 +386,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的二氧化氮”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Nitrogen dioxide, to air
 - 流属性/单位：Mass / kg
 - 数量规则：采用同一期间的实测排放负荷；无代表性实测值时，以实际活动数据和有记录的物种专属、技术专属因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -367,13 +403,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的二氧化硫”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Sulfur dioxide, to air
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测烟囱负荷，或由实测燃料质量、硫含量、保留率和有记录的氧化约定计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -382,13 +420,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的粒径低于 2.5 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Particulate matter, diameter below 2.5 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -397,13 +437,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收向空气释放的单一基本流“向空气排放的粒径 2.5–10 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Particulate matter, diameter 2.5–10 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -416,13 +458,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收产生的单一产品或内部转移流“干苜蓿碎料”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Dried lucerne (alfalfa) chops
 - 流属性/单位：Mass / kg
 - 数量规则：依据同一期间的实测活动数据和有记录的换算关系计算该单一交换，并保留全部输入参数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`
@@ -431,13 +475,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收产生的单一产品或内部转移流“回收苜蓿干燥粉尘”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Recovered lucerne (alfalfa) dryer dust
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -448,13 +494,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收产生的单一废物流“废弃苜蓿干燥粉尘”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Discarded lucerne (alfalfa) dryer dust
 - 流属性/单位：Mass / kg
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -463,13 +511,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收产生的单一废物流“燃煤灰”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Coal combustion ash
 - 流属性/单位：Mass / kg
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -478,13 +528,15 @@ sync_with: pcr.en-US.md
 
 记录人工热干燥与一次粉尘回收产生的单一废物流“木材燃烧灰”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每 1 kg 离开已声明干燥器的干苜蓿碎料。
+
 - 选定流：Wood combustion ash
 - 流属性/单位：Mass / kg
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开已声明干燥器的干苜蓿碎料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -503,13 +555,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分实际使用的单一输入“电网电力”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `fefac-pefcr-feed-data-2021`
@@ -518,13 +572,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分实际使用的单一输入“压缩空气”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：压缩空气
 - 流属性/单位：Volume / Nm3
 - 数量规则：使用标准状态体积计量，或依据记录的压缩机输出与该阶段需求计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grinding_records`
 - 来源：`eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279`
@@ -545,13 +601,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分产生的单一产品或内部转移流“苜蓿粗粉”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：Lucerne (alfalfa) meal
 - 流属性/单位：Mass / kg
 - 数量规则：依据同一期间的实测活动数据和有记录的换算关系计算该单一交换，并保留全部输入参数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grinding_records`
 - 来源：`us-epa-ap42-alfalfa-1996`
@@ -560,13 +618,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分产生的单一产品或内部转移流“苜蓿粗筛物”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：Coarse lucerne (alfalfa) screenings
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -575,13 +635,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分产生的单一产品或内部转移流“回收苜蓿粉碎粉尘”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：Recovered lucerne (alfalfa) grinding dust
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -592,13 +654,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分产生的单一废物流“废弃苜蓿粉碎粉尘”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：Discarded lucerne (alfalfa) grinding dust
 - 流属性/单位：Mass / kg
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -609,13 +673,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分向空气释放的单一基本流“向空气排放的粒径低于 2.5 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：Particulate matter, diameter below 2.5 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grinding_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -624,13 +690,15 @@ sync_with: pcr.en-US.md
 
 记录粉碎、气力输送与筛分向空气释放的单一基本流“向空气排放的粒径 2.5–10 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开粉碎筛分过程的苜蓿粗粉。
+
 - 选定流：Particulate matter, diameter 2.5–10 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开粉碎筛分过程的苜蓿粗粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_grinding_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -650,7 +718,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一原料状态路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -665,7 +733,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一原料状态路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -680,7 +748,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一外购脱水苜蓿路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -695,7 +763,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -710,7 +778,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用归属于该过程和期间的燃料表、校准储罐平衡、称量交付或采购与库存记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -741,7 +809,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一原料状态路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -756,7 +824,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一原料状态路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -771,7 +839,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -786,7 +854,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -803,7 +871,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -818,7 +886,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -834,13 +902,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒实际使用的单一输入“苜蓿粗粉”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：Lucerne (alfalfa) meal
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -849,13 +919,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒实际使用的单一输入“调质水”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：Conditioning water
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准水表或按事件和批次计量该单一液态水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`fao-feed-milling`; `eu-pef-2021-2279`
@@ -864,13 +936,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒实际使用的单一输入“外购蒸汽”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：根据实测蒸汽质量、压力、温度和冷凝水状态计算交付蒸汽能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -879,13 +953,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒实际使用的单一输入“电网电力”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`fao-feed-milling`; `fefac-pefcr-feed-data-2021`
@@ -906,13 +982,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒产生的单一产品或内部转移流“热苜蓿团粒”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：Hot lucerne (alfalfa) pellets
 - 流属性/单位：Mass / kg
 - 数量规则：依据同一期间的实测活动数据和有记录的换算关系计算该单一交换，并保留全部输入参数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -923,13 +1001,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒产生的单一废物流“苜蓿制粒机启动废料”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：Lucerne (alfalfa) pellet-mill start-up reject
 - 流属性/单位：Mass / kg
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`eu-pef-2021-2279`
@@ -940,13 +1020,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒向空气释放的单一基本流“向空气排放的粒径低于 2.5 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：Particulate matter, diameter below 2.5 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -955,13 +1037,15 @@ sync_with: pcr.en-US.md
 
 记录调质与制粒向空气释放的单一基本流“向空气排放的粒径 2.5–10 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 离开制粒机的热苜蓿团粒。
+
 - 选定流：Particulate matter, diameter 2.5–10 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 离开制粒机的热苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pelleting_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -976,13 +1060,15 @@ sync_with: pcr.en-US.md
 
 记录颗粒冷却与最终筛分实际使用的单一输入“热苜蓿团粒”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 冷却筛分苜蓿团粒。
+
 - 选定流：Hot lucerne (alfalfa) pellets
 - 流属性/单位：Mass / kg
 - 数量规则：依据同一期间的实测活动数据和有记录的换算关系计算该单一交换，并保留全部输入参数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却筛分苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -991,13 +1077,15 @@ sync_with: pcr.en-US.md
 
 记录颗粒冷却与最终筛分实际使用的单一输入“电网电力”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每 1 kg 冷却筛分苜蓿团粒。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷却筛分苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooling_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `fefac-pefcr-feed-data-2021`
@@ -1018,13 +1106,15 @@ sync_with: pcr.en-US.md
 
 记录颗粒冷却与最终筛分产生的单一产品或内部转移流“冷却筛分苜蓿团粒”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 冷却筛分苜蓿团粒。
+
 - 选定流：Cooled screened lucerne (alfalfa) pellets
 - 流属性/单位：Mass / kg
 - 数量规则：依据同一期间的实测活动数据和有记录的换算关系计算该单一交换，并保留全部输入参数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却筛分苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -1033,13 +1123,15 @@ sync_with: pcr.en-US.md
 
 记录颗粒冷却与最终筛分产生的单一产品或内部转移流“回收苜蓿颗粒细粉”。按批次和实际去向分别计量，并与该过程投入、回收、废物和库存变化核对。
 
+原始记录基准　每 1 kg 冷却筛分苜蓿团粒。
+
 - 选定流：Recovered lucerne (alfalfa) pellet fines
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷却筛分苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooling_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `fao-feed-milling`
@@ -1050,13 +1142,15 @@ sync_with: pcr.en-US.md
 
 记录颗粒冷却与最终筛分产生的单一废物流“废弃苜蓿颗粒细粉”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每 1 kg 冷却筛分苜蓿团粒。
+
 - 选定流：Discarded lucerne (alfalfa) pellet fines
 - 流属性/单位：Mass / kg
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷却筛分苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooling_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279`
@@ -1067,13 +1161,15 @@ sync_with: pcr.en-US.md
 
 记录颗粒冷却与最终筛分向空气释放的单一基本流“向空气排放的粒径低于 2.5 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 冷却筛分苜蓿团粒。
+
 - 选定流：Particulate matter, diameter below 2.5 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷却筛分苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -1082,13 +1178,15 @@ sync_with: pcr.en-US.md
 
 记录颗粒冷却与最终筛分向空气释放的单一基本流“向空气排放的粒径 2.5–10 µm 颗粒物”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每 1 kg 冷却筛分苜蓿团粒。
+
 - 选定流：Particulate matter, diameter 2.5–10 µm, to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷却筛分苜蓿团粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling_records`
 - 来源：`us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`
@@ -1108,7 +1206,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1123,7 +1221,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用校准秤、流量计、批次记录或可核对的采购与库存记录实测该单一交换，并与同一过程质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1138,7 +1236,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1153,7 +1251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用数量乘以核验的单件空包装质量，并与包装库存平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -1168,7 +1266,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用数量乘以核验的单件空包装质量，并与包装库存平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -1183,7 +1281,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用数量乘以核验的单件空包装质量，并与包装库存平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -1198,7 +1296,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测膜卷消耗，并按声明产品装载期间的期初和期末库存修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1213,7 +1311,7 @@ sync_with: pcr.en-US.md
 - 数量规则：托盘数量乘以核验的托盘质量；仅按有记录且归属于放行货物的前景重复使用次数分摊
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净托盘化参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -1235,12 +1333,14 @@ sync_with: pcr.en-US.md
 
 记录生产场址门口放行的声明最终形态净合格产品；粗粉与团粒路线必须分别建包，包装质量不得计入参考数量。
 
+产出计量　恰为 1 kg 净合格放行产品；不计包装质量。
+
 - 选定流：苜蓿（紫苜蓿）粗粉和团粒 `f984b084-e66e-4d11-8365-354ae0ad5a74`
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
-- 数量规则：恰为 1 kg 净合格放行产品；不计包装质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产场址门口 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_release_records`
@@ -1257,7 +1357,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1272,7 +1372,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1287,7 +1387,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1302,7 +1402,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1317,7 +1417,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1332,7 +1432,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1347,7 +1447,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据同一期间的实测活动数据和有记录的换算关系计算该单一交换，并保留全部输入参数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -1364,7 +1464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -1379,7 +1479,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据该过程有组织排放与有记录的无组织排放实测数据计算该非重叠粒径组分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -1400,7 +1500,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：清洁所对应路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1415,7 +1515,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用标准状态体积计量，或依据记录的压缩机输出与该阶段需求计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：清洁所对应路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_records`
@@ -1430,7 +1530,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用校准水表或按事件和批次计量该单一液态水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：清洁所对应路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1461,7 +1561,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：清洁所对应路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1476,7 +1576,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按清洁事件使用流量计或校准储罐记录废水体积，并记录去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：清洁所对应路线和期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1491,7 +1591,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按有记录的服役期和除尘设备，将实测拆除滤布质量归属于该路线
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：滤布服役期间每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_records`
@@ -1511,13 +1611,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理实际使用的单一输入“电网电力”。仅在声明路线实际使用该流时启用，不得与其他物质、能源或载体合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：使用该阶段分表记录，或依据场址电表和有记录的设备负荷时间进行分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-jrc-fdm-bref-2019`; `eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1528,13 +1630,15 @@ sync_with: pcr.en-US.md
 
 记录进入场内工艺废水处理的单一废物流“苜蓿设备清洗废水”，并以处理边界入口的实测量和同一期间身份为准。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Lucerne (alfalfa) equipment-wash wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-jrc-fdm-bref-2019`; `eu-fdm-bat-2019`
@@ -1555,13 +1659,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理产生的单一废物流“经处理苜蓿工艺出水”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Treated lucerne (alfalfa) process effluent
 - 流属性/单位：Volume / m3
 - 数量规则：以出水流量计体积与进水、回用水、蒸发、污泥含水及储量变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-jrc-fdm-bref-2019`; `eu-fdm-bat-2019`
@@ -1570,13 +1676,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理产生的单一废物流“苜蓿废水处理筛渣”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Lucerne (alfalfa) wastewater-treatment screenings
 - 流属性/单位：Mass / kg
 - 数量规则：按产生事件或批次实测该单一废物流质量或体积，并记录水分或固体分数（如适用）及实际去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1585,13 +1693,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理产生的单一废物流“苜蓿废水处理污泥”。按实际质量或体积、状态和去向分别计量，不得与其他废物合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Lucerne (alfalfa) wastewater-treatment sludge
 - 流属性/单位：Mass / kg
 - 数量规则：实测湿污泥质量；需要干质量时乘以实测干固体分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1602,13 +1712,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理向水体释放的单一基本流“向水体排放的化学需氧量”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位：Mass / kg
 - 数量规则：同一排放期间的配对流量加权浓度乘以出水体积，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1617,13 +1729,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理向水体释放的单一基本流“向水体排放的五日生化需氧量”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Biochemical oxygen demand, 5 days, to water
 - 流属性/单位：Mass / kg
 - 数量规则：同一排放期间的配对流量加权浓度乘以出水体积，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1632,13 +1746,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理向水体释放的单一基本流“向水体排放的总悬浮固体”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Total suspended solids, to water
 - 流属性/单位：Mass / kg
 - 数量规则：同一排放期间的配对流量加权浓度乘以出水体积，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1647,13 +1763,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理向水体释放的单一基本流“向水体排放的总氮”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Total nitrogen, to water
 - 流属性/单位：Mass / kg
 - 数量规则：同一排放期间的配对流量加权浓度乘以出水体积，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1662,13 +1780,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理向水体释放的单一基本流“向水体排放的总磷”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Total phosphorus, to water
 - 流属性/单位：Mass / kg
 - 数量规则：同一排放期间的配对流量加权浓度乘以出水体积，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1677,13 +1797,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理向空气释放的单一基本流“向空气排放的生物源甲烷”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：生物源甲烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用未捕集甲烷实测负荷，或由实测可降解负荷、处理性能、捕集和氧化记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1692,13 +1814,15 @@ sync_with: pcr.en-US.md
 
 记录场内工艺废水处理向空气释放的单一基本流“向空气排放的一氧化二氮”。采用物种或粒径专属负荷，不得与其他污染物或粒径组分合并。
 
+原始记录基准　每处理 1 m3 苜蓿工艺废水。
+
 - 选定流：Dinitrogen monoxide, to air
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放负荷，或由实测氮通量和有记录的处理技术专属因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每处理 1 m3 苜蓿工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -1720,14 +1844,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `raw_material_receiving` | 按状态接收的苜蓿；接收公用工程；拒收物；分离土壤与石块；接收粉尘 | 秤、仪表、检验、水分、废物和排放记录 | lot_id; received_state; supplier; origin; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture; electricity; diesel; separated_soil; separated_stones; dust_measurement | 校准地磅或料斗秤、水分方法、公用工程记录、废物容器称量及阶段排放实测或计算 | kg; % moisture; kWh; kg fuel; kg emission | 每批及每个接收作业班次 | 连续代表性生产期，通常至少 12 个月；季节生产覆盖全部生产季 | 一个已识别生产场址 | 按来料状态汇总接收与拒收质量及公用工程；仅向关联路线产出归一化 | 秤和仪表校准；批次票据；水分报告；燃料记录；废物联单；排放方法及计算工作簿 |
-| `cp_drying_records` | `thermal_drying` | 干燥器公用工程、燃料、回收热、干碎料、回收粉尘、灰及各单项空气排放 | 阶段仪表、燃料库存、质量和水分平衡、控制装置记录及烟囱测量 | dryer_id; dryer_type; fuel_identity; fuel_quantity; fuel_quality; electricity; steam_state; hot_water_state; recovered_heat_states; inlet_mass_and_moisture; outlet_mass_and_moisture; dust_mass; ash_mass; stack_flow; pollutant_concentrations; operating_hours | 读取校准仪表和秤；保留燃料分析及排放测试；用声明方程计算热量和物种专属负荷 | kWh; MJ; kg; % moisture; Nm3; kg pollutant | 活动数据按批次或班次；排放按法规或技术适用频率 | 完整声明干燥季或代表性年度 | 一个场址的一套已识别干燥系统 | 仅汇总一种干燥器技术和燃料配置；先计算质量、热量和污染物总量再归一化 | 仪表和秤校准；供应商证书；水分测试；烟囱测试；控制装置日志；计算工作簿 |
-| `cp_grinding_records` | `grinding_and_sieving` | 粉碎公用工程、粗粉、筛分物、回收和废弃粉尘及各颗粒物粒径组分 | 阶段仪表、秤、筛网、除尘器和排放测量记录 | mill_id; screen_specification; feed_mass; feed_moisture; electricity; compressed_air; meal_mass; screenings_mass; recovered_dust_mass; discarded_dust_mass; stack_flow; pm25; pm_coarse | 与磨机及筛网设置关联的分表和校准质量记录；按粒径实测排放或形成有记录的计算 | kWh; Nm3; kg; % moisture; kg pollutant | 每生产批次或班次 | 完整声明路线期间 | 一条已识别粉碎筛分线 | 归一化前核对投入、内部回流、粗粉、筛分物、废弃粉尘和释放 | 仪表和秤校准；筛网规格；过滤器和旋风器日志；排放报告；质量平衡工作簿 |
-| `cp_pelleting_records` | `steam_conditioning_and_pelleting` | 粗粉、每种实际准确粘结剂、调质水、蒸汽、电力、热团粒、废料及颗粒物 | 配方、仪表、秤、制粒机运行和排放记录 | lot_id; meal_mass_and_moisture; binder_substance_and_mass_or_none; water_mass; steam_mass_pressure_temperature; electricity; hot_pellet_mass_and_moisture; reject_mass; stack_flow; pm25; pm_coarse | 将产品特定配方和制粒机设置关联到校准进料、水、蒸汽、电力、产出、废料和排放记录 | kg; % moisture; MJ; kWh; kg pollutant | 每个制粒批次或班次 | 完整声明团粒路线期间 | 一套已识别调质器和制粒机 | 每种准确粘结剂保持分开；核对粗粉、加水、蒸汽冷凝液、产品、废料、粉尘和库存变化 | 配方及法定身份；仪表和秤校准；制粒机日志；放行测试；排放报告 |
-| `cp_cooling_records` | `pellet_cooling_and_screening` | 热团粒、冷却电力、合格团粒、回收和废弃细粉及颗粒物 | 阶段仪表、秤、筛网、冷却器和排放测量记录 | lot_id; cooler_id; screen_specification; hot_pellet_mass; electricity; accepted_pellet_mass; recovered_fines_mass; discarded_fines_mass; inlet_and_outlet_temperature; moisture; stack_flow; pm25; pm_coarse | 将校准质量和电力测量关联到冷却器及筛网设置，并按粒径实测或计算释放 | kg; kWh; °C; % moisture; kg pollutant | 每个团粒批次或班次 | 完整声明团粒路线期间 | 一条已识别冷却筛分线 | 归一化前核对热团粒、合格团粒、内部细粉、废弃细粉、粉尘和库存变化 | 仪表和秤校准；筛网规格；冷却器日志；水分测试；排放报告 |
-| `cp_packaging_release_records` | `packaging_storage_and_release` | 粗粉或团粒、电力、每种包装组件、净参考产出、不合格产品、包装废物及装料粉尘 | 包装领用、秤、仓库、放行、废物和排放记录 | final_form; lot_id; product_input_mass; moisture; grade; packaging_component_identity_and_mass; pallet_tracking; electricity; net_released_mass; offspec_mass; each_packaging_waste_mass; stack_flow; pm25; pm_coarse | 校准产品秤、包装库存核对、托盘记录、质量放行、仓库仪表、废物称量及排放实测或计算 | kg; kWh; % moisture; kg pollutant | 每个放行批次；每月库存核对 | 完整声明放行期间 | 一个已识别场址和包装或散装线 | 粗粉与团粒路线及每种包装材料分别记录；以净放行质量为分母 | 秤和仪表校准；包装规格及发票；库存记录；质量证书；废物联单；排放报告 |
-| `cp_cleaning_records` | `cleaning_and_maintenance` | 电力、压缩空气、湿式清洁水、每种实际准确化学品、清扫物、清洗废水和滤布 | 清洁事件、公用工程、化学品领用、废物、废水和维护记录 | event_id; equipment_train; dry_or_wet_method; electricity; compressed_air; water_mass; exact_chemical_identity_and_mass; sweepings_mass; wastewater_volume; used_filter_mass; destination | 将事件级日志关联到校准公用工程仪表、物料领用、废物称量、废水表或储罐及维护工单 | kWh; Nm3; kg; m3 | 每次清洁或维护事件 | 与关联生产路线相同期间 | 一个已识别场址和设备线 | 以设备时间或处理质量将每次事件归属于清洁路线，并保持每种化学品和废物分开 | 清洁日志；仪表校准；安全及产品规格；化学品领用；废物联单；维护工单 |
-| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | 废水、电力、每种实际准确药剂、出水、筛渣、污泥、五项水污染参数、甲烷和一氧化二氮 | 流量、实验室、处理运行、化学品、废物和气体记录 | influent_volume; effluent_volume; recycle_and_storage; electricity; exact_reagent_identity_and_mass; screenings_mass_and_solids; sludge_mass_and_solids; cod; bod5; tss; total_nitrogen; total_phosphorus; methane; nitrous_oxide; sampling_times | 校准流量计和电表、代表性配对样品、认可或有记录的分析方法、废物称量及气体实测或计算 | m3; kWh; kg; mg/L; kg pollutant | 流量连续或每日汇总；按适用许可或 BAT 频率采样 | 完整声明处理及排放期间 | 一条已识别场内处理线 | 使用流量加权污染物负荷；核对水量平衡，并按实际进水体积和污染物负荷分配共用处理 | 仪表校准；样品交接链；实验室报告；处理日志；药剂记录；废物联单；排放计算工作簿 |
+| `cp_receiving_records` | `raw_material_receiving` | 按状态接收的苜蓿；接收公用工程；拒收物；分离土壤与石块；接收粉尘 | 秤、仪表、检验、水分、废物和排放记录 | lot_id; received_state; supplier; origin; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture; electricity; diesel; separated_soil; separated_stones; dust_measurement | 校准地磅或料斗秤、水分方法、公用工程记录、废物容器称量及阶段排放实测或计算。按来料状态汇总接收与拒收质量及公用工程；仅向关联路线产出归一化 | kg; % moisture; kWh; kg fuel; kg emission | 每批及每个接收作业班次 | 连续代表性生产期，通常至少 12 个月；季节生产覆盖全部生产季 | 一个已识别生产场址 | 每 1 kg 参考流 | 秤和仪表校准；批次票据；水分报告；燃料记录；废物联单；排放方法及计算工作簿 |
+| `cp_drying_records` | `thermal_drying` | 干燥器公用工程、燃料、回收热、干碎料、回收粉尘、灰及各单项空气排放 | 阶段仪表、燃料库存、质量和水分平衡、控制装置记录及烟囱测量 | dryer_id; dryer_type; fuel_identity; fuel_quantity; fuel_quality; electricity; steam_state; hot_water_state; recovered_heat_states; inlet_mass_and_moisture; outlet_mass_and_moisture; dust_mass; ash_mass; stack_flow; pollutant_concentrations; operating_hours | 读取校准仪表和秤；保留燃料分析及排放测试；用声明方程计算热量和物种专属负荷。仅汇总一种干燥器技术和燃料配置；先计算质量、热量和污染物总量再归一化 | kWh; MJ; kg; % moisture; Nm3; kg pollutant | 活动数据按批次或班次；排放按法规或技术适用频率 | 完整声明干燥季或代表性年度 | 一个场址的一套已识别干燥系统 | 每 1 kg 参考流 | 仪表和秤校准；供应商证书；水分测试；烟囱测试；控制装置日志；计算工作簿 |
+| `cp_grinding_records` | `grinding_and_sieving` | 粉碎公用工程、粗粉、筛分物、回收和废弃粉尘及各颗粒物粒径组分 | 阶段仪表、秤、筛网、除尘器和排放测量记录 | mill_id; screen_specification; feed_mass; feed_moisture; electricity; compressed_air; meal_mass; screenings_mass; recovered_dust_mass; discarded_dust_mass; stack_flow; pm25; pm_coarse | 与磨机及筛网设置关联的分表和校准质量记录；按粒径实测排放或形成有记录的计算。归一化前核对投入、内部回流、粗粉、筛分物、废弃粉尘和释放 | kWh; Nm3; kg; % moisture; kg pollutant | 每生产批次或班次 | 完整声明路线期间 | 一条已识别粉碎筛分线 | 每 1 kg 参考流 | 仪表和秤校准；筛网规格；过滤器和旋风器日志；排放报告；质量平衡工作簿 |
+| `cp_pelleting_records` | `steam_conditioning_and_pelleting` | 粗粉、每种实际准确粘结剂、调质水、蒸汽、电力、热团粒、废料及颗粒物 | 配方、仪表、秤、制粒机运行和排放记录 | lot_id; meal_mass_and_moisture; binder_substance_and_mass_or_none; water_mass; steam_mass_pressure_temperature; electricity; hot_pellet_mass_and_moisture; reject_mass; stack_flow; pm25; pm_coarse | 将产品特定配方和制粒机设置关联到校准进料、水、蒸汽、电力、产出、废料和排放记录。每种准确粘结剂保持分开；核对粗粉、加水、蒸汽冷凝液、产品、废料、粉尘和库存变化 | kg; % moisture; MJ; kWh; kg pollutant | 每个制粒批次或班次 | 完整声明团粒路线期间 | 一套已识别调质器和制粒机 | 每 1 kg 参考流 | 配方及法定身份；仪表和秤校准；制粒机日志；放行测试；排放报告 |
+| `cp_cooling_records` | `pellet_cooling_and_screening` | 热团粒、冷却电力、合格团粒、回收和废弃细粉及颗粒物 | 阶段仪表、秤、筛网、冷却器和排放测量记录 | lot_id; cooler_id; screen_specification; hot_pellet_mass; electricity; accepted_pellet_mass; recovered_fines_mass; discarded_fines_mass; inlet_and_outlet_temperature; moisture; stack_flow; pm25; pm_coarse | 将校准质量和电力测量关联到冷却器及筛网设置，并按粒径实测或计算释放。归一化前核对热团粒、合格团粒、内部细粉、废弃细粉、粉尘和库存变化 | kg; kWh; °C; % moisture; kg pollutant | 每个团粒批次或班次 | 完整声明团粒路线期间 | 一条已识别冷却筛分线 | 每 1 kg 参考流 | 仪表和秤校准；筛网规格；冷却器日志；水分测试；排放报告 |
+| `cp_packaging_release_records` | `packaging_storage_and_release` | 粗粉或团粒、电力、每种包装组件、净参考产出、不合格产品、包装废物及装料粉尘 | 包装领用、秤、仓库、放行、废物和排放记录 | final_form; lot_id; product_input_mass; moisture; grade; packaging_component_identity_and_mass; pallet_tracking; electricity; net_released_mass; offspec_mass; each_packaging_waste_mass; stack_flow; pm25; pm_coarse | 校准产品秤、包装库存核对、托盘记录、质量放行、仓库仪表、废物称量及排放实测或计算。粗粉与团粒路线及每种包装材料分别记录；以净放行质量为分母 | kg; kWh; % moisture; kg pollutant | 每个放行批次；每月库存核对 | 完整声明放行期间 | 一个已识别场址和包装或散装线 | 每 1 kg 参考流 | 秤和仪表校准；包装规格及发票；库存记录；质量证书；废物联单；排放报告 |
+| `cp_cleaning_records` | `cleaning_and_maintenance` | 电力、压缩空气、湿式清洁水、每种实际准确化学品、清扫物、清洗废水和滤布 | 清洁事件、公用工程、化学品领用、废物、废水和维护记录 | event_id; equipment_train; dry_or_wet_method; electricity; compressed_air; water_mass; exact_chemical_identity_and_mass; sweepings_mass; wastewater_volume; used_filter_mass; destination | 将事件级日志关联到校准公用工程仪表、物料领用、废物称量、废水表或储罐及维护工单。以设备时间或处理质量将每次事件归属于清洁路线，并保持每种化学品和废物分开 | kWh; Nm3; kg; m3 | 每次清洁或维护事件 | 与关联生产路线相同期间 | 一个已识别场址和设备线 | 每 1 kg 参考流 | 清洁日志；仪表校准；安全及产品规格；化学品领用；废物联单；维护工单 |
+| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | 废水、电力、每种实际准确药剂、出水、筛渣、污泥、五项水污染参数、甲烷和一氧化二氮 | 流量、实验室、处理运行、化学品、废物和气体记录 | influent_volume; effluent_volume; recycle_and_storage; electricity; exact_reagent_identity_and_mass; screenings_mass_and_solids; sludge_mass_and_solids; cod; bod5; tss; total_nitrogen; total_phosphorus; methane; nitrous_oxide; sampling_times | 校准流量计和电表、代表性配对样品、认可或有记录的分析方法、废物称量及气体实测或计算。使用流量加权污染物负荷；核对水量平衡，并按实际进水体积和污染物负荷分配共用处理 | m3; kWh; kg; mg/L; kg pollutant | 流量连续或每日汇总；按适用许可或 BAT 频率采样 | 完整声明处理及排放期间 | 一条已识别场内处理线 | 每 1 kg 参考流 | 仪表校准；样品交接链；实验室报告；处理日志；药剂记录；废物联单；排放计算工作簿 |
 
 ### 计算规则
 
@@ -1743,6 +1867,7 @@ sync_with: pcr.en-US.md
 | `calc_packaging_mass` | 每种包装组件 | 组件质量等于核验单件质量乘以使用数量，并按期初库存、收货、期末库存及适用且有记录的托盘重复使用次数修正。 | 单件质量；数量；期初库存；收货；期末库存；重复使用次数 | 一种具名包装材料 kg | `fefac-pefcr-feed-data-2021`; `eu-pef-2021-2279` |
 | `calc_effluent_pollutant_load` | COD、BOD5、TSS、总氮或总磷 | 污染物负荷等于配对的流量加权出水浓度乘以排放出水体积，并记录单位换算。 | 出水体积；一种污染物浓度；样品覆盖 | 向水体排放的一种具名水参数 kg | `eu-fdm-bat-2019`; `eu-pef-2021-2279` |
 | `calc_route_mass_balance` | 每个过程及完整路线 | 残差等于实测投入减去实测产品、内部转移、废物、释放、实测库存变化及有记录的水分变化；应调查而非强制闭合物料残差。 | 全部实测质量项；水分；库存变化 | 披露的质量平衡残差及核对结果 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

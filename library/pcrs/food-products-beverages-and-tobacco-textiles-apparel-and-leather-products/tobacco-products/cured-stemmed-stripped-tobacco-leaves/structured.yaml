@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net cured stemmed/stripped tobacco leaves, excluding packaging."
   how_well: "Declared tobacco class/type, cultivar when known, origin, crop year, curing method and location, grade, incoming and final moisture basis, stem-content specification, strip-size specification when used, package configuration, and conformance basis."
   how_long_or_cycle: "One released stemming/redrying production lot at the facility gate; no use duration or aging period is assigned."
-  reference_flow_link: "rf_cured_stemmed_stripped_tobacco_leaves"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_cured_leaf_start
@@ -60,7 +60,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link cultivation, harvesting, curing, and inbound transport for received cured unstemmed leaf; link purchased electricity, steam, water, each fuel, packaging component, and off-site treatment actually used."
   disclosure: "Declare facility and geography, tobacco type, origin and crop year, curing method and location, received-leaf state, process configuration, moisture targets, stem and scrap disposition, fuel and emission calculation, packaging, allocation, exclusions, data gaps, and the unresolved Tiangong route-metadata conflict."
 reference_flow_definition:
-  reference_amount: "1,000 kg net product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Cured stemmed/stripped tobacco leaves"
     uuid: "57a438c1-b4d5-427a-8240-3aacf6c56025"
@@ -165,13 +165,13 @@ process_inventory:
           name: "Cured unstemmed tobacco leaves"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The received lot is cured leaf tobacco whose main stems or midribs have not yet been removed."
+          description: "The received lot is cured leaf tobacco whose main stems or midribs have not yet been removed. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weigh every accepted receipt lot and record moisture, grade, origin, crop year, curing route, and upstream dataset."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -185,14 +185,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only water sprayed or otherwise supplied to condition the tobacco before threshing."
+          description: "Record only water sprayed or otherwise supplied to condition the tobacco before threshing. Source basis — per kg conditioned cured leaf output."
           amount:
             expression: "Meter or weigh water supplied to each represented lot; do not create a default wastewater output when the water is absorbed by the tobacco."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conditioned cured leaf output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_records
@@ -204,14 +204,14 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased steam only when it crosses the process boundary for conditioning."
+          description: "Record purchased steam only when it crosses the process boundary for conditioning. Source basis — per kg conditioned cured leaf output."
           amount:
             expression: "Use the steam meter or calculate energy from measured condensate or steam mass and documented thermodynamic state."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg conditioned cured leaf output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conditioning_records
@@ -223,14 +223,14 @@ process_inventory:
           name: "Electricity, supplied to facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for unloading, opening, conveying, conditioning, inspection, and associated dust control."
+          description: "Record electricity for unloading, opening, conveying, conditioning, inspection, and associated dust control. Source basis — per kg conditioned cured leaf output."
           amount:
             expression: "Use submetered electricity or reconcile facility electricity to equipment operating time with a documented allocation driver."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conditioned cured leaf output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_records
@@ -248,14 +248,14 @@ process_inventory:
           name: "Conditioned cured tobacco leaves"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conditioned leaf is the measured output transferred to mechanical threshing or stemming."
+          description: "Conditioned leaf is the measured output transferred to mechanical threshing or stemming. Source basis — per kg conditioned cured leaf output."
           amount:
             expression: "Weigh or mass-balance the transfer and record moisture immediately before threshing."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conditioned cured leaf output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_records
@@ -268,14 +268,14 @@ process_inventory:
           name: "Waste rejected cured tobacco leaves"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record off-grade, damaged, mold-affected, wet, or otherwise rejected leaf separately from saleable material."
+          description: "Record off-grade, damaged, mold-affected, wet, or otherwise rejected leaf separately from saleable material. Source basis — per kg received cured unstemmed leaf."
           amount:
             expression: "Weigh each rejected lot or container and record its reason and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg received cured unstemmed leaf"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_leaf_receipts
@@ -287,14 +287,14 @@ process_inventory:
           name: "Waste stones from tobacco receiving"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record stones removed from tobacco without combining them with other foreign matter."
+          description: "Record stones removed from tobacco without combining them with other foreign matter. Source basis — per kg received cured unstemmed leaf."
           amount:
             expression: "Weigh collected stones by lot or reporting period and retain destination records."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg received cured unstemmed leaf"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_leaf_receipts
@@ -307,14 +307,14 @@ process_inventory:
           name: "Wastewater from tobacco-conditioning equipment cleaning"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this exchange only when wet cleaning generates a discharge; conditioning mist absorbed by tobacco is not wastewater."
+          description: "Record this exchange only when wet cleaning generates a discharge; conditioning mist absorbed by tobacco is not wastewater. Source basis — per kg conditioned cured leaf output."
           amount:
             expression: "Meter the discharge or calculate it from measured cleaning-water input and separately measured retained or evaporated water."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg conditioned cured leaf output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conditioning_records
@@ -332,14 +332,14 @@ process_inventory:
           name: "Conditioned cured tobacco leaves"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured conditioned-leaf transfer into the threshing line."
+          description: "Record the measured conditioned-leaf transfer into the threshing line. Source basis — per kg separated tobacco lamina output."
           amount:
             expression: "Use the transfer scale and correct for opening and closing line stock."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg separated tobacco lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_separation_records
@@ -351,14 +351,14 @@ process_inventory:
           name: "Electricity, supplied to facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for threshers, conveyors, air separators, screens, fans, and dust collection."
+          description: "Record electricity for threshers, conveyors, air separators, screens, fans, and dust collection. Source basis — per kg separated tobacco lamina output."
           amount:
             expression: "Use a line submeter or reconciled equipment load and operating hours for the represented lot."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg separated tobacco lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_separation_records
@@ -376,14 +376,14 @@ process_inventory:
           name: "Cured tobacco leaf strips"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Separated lamina is the main product transferred to redrying."
+          description: "Separated lamina is the main product transferred to redrying. Source basis — per kg separated tobacco lamina output."
           amount:
             expression: "Weigh the lamina stream and measure moisture at the redryer feed."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg separated tobacco lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_separation_records
@@ -396,14 +396,14 @@ process_inventory:
           name: "Separated cured tobacco stems"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record removed main stems or midribs as a co-product only when they leave for beneficial use; otherwise reclassify the same physical stream as waste with its destination."
+          description: "Record removed main stems or midribs as a co-product only when they leave for beneficial use; otherwise reclassify the same physical stream as waste with its destination. Source basis — per kg separated tobacco lamina output."
           amount:
             expression: "Weigh the separated stem stream and record moisture, purchaser or treatment destination, and revenue when economic allocation is assessed."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg separated tobacco lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_separation_records
@@ -416,14 +416,14 @@ process_inventory:
           name: "Cured tobacco strip scrap"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record screened undersize lamina as a co-product only when it meets a declared saleable specification."
+          description: "Record screened undersize lamina as a co-product only when it meets a declared saleable specification. Source basis — per kg separated tobacco lamina output."
           amount:
             expression: "Weigh saleable strip scrap separately from dust and waste and record moisture, specification, and destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg separated tobacco lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_separation_records
@@ -437,14 +437,14 @@ process_inventory:
           name: "Waste collected tobacco dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dust removed by baghouses or other dust collectors separately from saleable strip scrap."
+          description: "Record dust removed by baghouses or other dust collectors separately from saleable strip scrap. Source basis — per kg separated tobacco lamina output."
           amount:
             expression: "Weigh removed dust or reconcile collector-container mass and record its destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg separated tobacco lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_separation_records
@@ -457,14 +457,14 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record uncaptured fine particulate emissions when monitoring or an applicable factor supports the exchange."
+          description: "Record uncaptured fine particulate emissions when monitoring or an applicable factor supports the exchange. Source basis — per kg separated tobacco lamina output."
           amount:
             expression: "Use measured concentration and exhaust flow or an explicitly cited equipment- and control-specific factor applied to collected activity data."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg separated tobacco lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_air_emissions
@@ -480,14 +480,14 @@ process_inventory:
           name: "Cured tobacco leaf strips"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the lamina mass and moisture entering the redryer."
+          description: "Record the lamina mass and moisture entering the redryer. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Use the redryer feed scale and representative moisture sampling."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_redrying_records
@@ -499,14 +499,14 @@ process_inventory:
           name: "Electricity, supplied to facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for the redryer, fans, conveyors, controls, cooling, and moisture equilibration."
+          description: "Record electricity for the redryer, fans, conveyors, controls, cooling, and moisture equilibration. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Use a line submeter or reconciled equipment load and operating hours."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_redrying_records
@@ -518,14 +518,14 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Activate this card only when purchased steam supplies redrying heat."
+          description: "Activate this card only when purchased steam supplies redrying heat. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Calculate heat from metered steam mass and documented inlet and condensate state."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_redrying_records
@@ -537,14 +537,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Activate this card only when natural gas is combusted onsite for redrying heat."
+          description: "Activate this card only when natural gas is combusted onsite for redrying heat. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Meter gas volume or mass and calculate energy with the supplier heating value and declared basis."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_redrying_records
@@ -556,14 +556,14 @@ process_inventory:
           name: "Biomass fuel pellets"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Activate this card only when biomass pellets are combusted onsite for redrying heat."
+          description: "Activate this card only when biomass pellets are combusted onsite for redrying heat. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Weigh fuel and calculate energy using lot-specific moisture and lower heating value."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_redrying_records
@@ -575,14 +575,14 @@ process_inventory:
           name: "Coal"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Activate this card only when coal is combusted onsite for redrying heat."
+          description: "Activate this card only when coal is combusted onsite for redrying heat. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Weigh fuel and calculate energy using the lot-specific lower heating value and moisture or ash basis."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_redrying_records
@@ -601,14 +601,14 @@ process_inventory:
           name: "Redried cured tobacco leaf strips"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record redried lamina after cooling or equilibration and before packing."
+          description: "Record redried lamina after cooling or equilibration and before packing. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Weigh output and record final moisture, residual stem content, strip-size result, and release status."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_redrying_records
@@ -624,14 +624,14 @@ process_inventory:
           name: "Water, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Calculate evaporated water from moisture-corrected material balances; do not report it as wastewater."
+          description: "Calculate evaporated water from moisture-corrected material balances; do not report it as wastewater. Source basis — per kg redried conforming lamina output."
           amount:
             expression: "Calculate from measured inlet and outlet wet mass and moisture, corrected for stock and other water additions."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg redried conforming lamina output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_redrying_records
@@ -643,13 +643,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record fossil carbon dioxide separately for each combusted fossil fuel inventory."
+          description: "Record fossil carbon dioxide separately for each combusted fossil fuel inventory. Source basis — per MJ onsite fossil fuel input."
           amount:
             expression: "Use stack measurement or a fuel-specific factor applied to collected fuel quantity and heating-value basis."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per MJ onsite fossil fuel input"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -662,13 +662,13 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record biogenic carbon dioxide separately when biomass fuel is combusted onsite."
+          description: "Record biogenic carbon dioxide separately when biomass fuel is combusted onsite. Source basis — per MJ onsite biomass fuel input."
           amount:
             expression: "Use stack measurement or a biomass-fuel-specific factor applied to collected fuel quantity."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per MJ onsite biomass fuel input"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -681,13 +681,13 @@ process_inventory:
           name: "Sulfur dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record sulfur dioxide only for fuels and operating periods for which it is emitted."
+          description: "Record sulfur dioxide only for fuels and operating periods for which it is emitted. Source basis — per MJ onsite fuel input."
           amount:
             expression: "Use stack measurement or a fuel-sulfur-specific factor applied to collected fuel records."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per MJ onsite fuel input"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -700,13 +700,13 @@ process_inventory:
           name: "Nitrogen monoxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrogen monoxide as its own elementary exchange."
+          description: "Record nitrogen monoxide as its own elementary exchange. Source basis — per MJ onsite fuel input."
           amount:
             expression: "Use measured concentration and exhaust flow or a fuel- and technology-specific factor applied to collected activity data."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per MJ onsite fuel input"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -719,13 +719,13 @@ process_inventory:
           name: "Nitrogen dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrogen dioxide separately from nitrogen monoxide."
+          description: "Record nitrogen dioxide separately from nitrogen monoxide. Source basis — per MJ onsite fuel input."
           amount:
             expression: "Use measured concentration and exhaust flow or a fuel- and technology-specific factor applied to collected activity data."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per MJ onsite fuel input"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -738,13 +738,13 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record fine particulate emissions separately from collected baghouse dust."
+          description: "Record fine particulate emissions separately from collected baghouse dust. Source basis — per MJ onsite fuel input."
           amount:
             expression: "Use measured concentration and exhaust flow or a fuel- and control-specific factor applied to collected activity data."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per MJ onsite fuel input"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -761,13 +761,13 @@ process_inventory:
           name: "Redried cured tobacco leaf strips"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the released redried lamina entering the packing line."
+          description: "Record the released redried lamina entering the packing line. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weigh the packing-line input and correct for opening and closing line stock."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -780,13 +780,13 @@ process_inventory:
           name: "Electricity, supplied to facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for conveying, pressing, weighing, sealing, labelling, and attributable storage handling."
+          description: "Record electricity for conveying, pressing, weighing, sealing, labelling, and attributable storage handling. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Use a packaging-line submeter or reconciled equipment load and operating hours."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -799,13 +799,13 @@ process_inventory:
           name: "Corrugated fibreboard packaging box"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record corrugated boxes only when they are part of the declared package."
+          description: "Record corrugated boxes only when they are part of the declared package. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Multiply used box count by verified item mass and reconcile packaging stock."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -818,13 +818,13 @@ process_inventory:
           name: "Polyethylene packaging liner"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the polyethylene liner separately when used."
+          description: "Record the polyethylene liner separately when used. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Multiply used liner count by verified item mass and reconcile packaging stock."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -837,13 +837,13 @@ process_inventory:
           name: "Steel packaging strap"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record steel strap separately when used to secure the package."
+          description: "Record steel strap separately when used to secure the package. Source basis — per 1,000 kg net reference product."
           amount:
-            expression: "Weigh used strap or calculate from measured length and supplier mass per unit length."
+            expression: "Weigh used strap or calculate from measured length and supplier linear mass density."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -864,13 +864,13 @@ process_inventory:
           flow_ref:
             uuid: "57a438c1-b4d5-427a-8240-3aacf6c56025"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the only UUID-bearing inventory row and must use the verified Tiangong reference identity."
+          description: "This is the only UUID-bearing inventory row and must use the verified Tiangong reference identity. Output measurement — Fixed normalization output of 1,000 kg net conforming product; measure gross packed mass and packaging mass separately. Source basis — 1,000 kg net cured stemmed/stripped tobacco leaves."
           amount:
-            expression: "Fixed normalization output of 1,000 kg net conforming product; measure gross packed mass and packaging mass separately."
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net cured stemmed/stripped tobacco leaves"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -884,13 +884,13 @@ process_inventory:
           name: "Waste corrugated fibreboard packaging"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected boxes and fibreboard offcuts separately."
+          description: "Record rejected boxes and fibreboard offcuts separately. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weigh fibreboard waste and record recovery or treatment destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -902,13 +902,13 @@ process_inventory:
           name: "Waste polyethylene packaging film"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected liners and polyethylene offcuts separately."
+          description: "Record rejected liners and polyethylene offcuts separately. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weigh polyethylene waste and record recovery or treatment destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -920,13 +920,13 @@ process_inventory:
           name: "Waste steel packaging strap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected or trimmed steel strap separately."
+          description: "Record rejected or trimmed steel strap separately. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weigh steel strap waste and record recovery or treatment destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -969,72 +969,72 @@ dataset_production:
       flow_role: "Received leaf, rejects, and stones"
       record_type: "Weighbridge, lot, supplier, grade, and inspection records"
       raw_fields: "lot_id; supplier; origin; crop_year; tobacco_type; cultivar; curing_method; curing_location; upstream_dataset; gross_mass; tare_mass; moisture; grade; reject_mass; reject_reason; stone_mass"
-      collection_method: "Calibrated scale plus documented representative sampling and visual inspection"
+      collection_method: "Calibrated scale plus documented representative sampling and visual inspection. Sum net mass and rejected mass; mass-weight moisture; retain lot identity and stock change"
       unit: "kg; mass %"
       frequency: "Every receipt lot"
       temporal_coverage: "Full represented production period"
       site_scope: "Every supplying lot accepted by the represented facility"
-      aggregation_rule: "Sum net mass and rejected mass; mass-weight moisture; retain lot identity and stock change"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration certificate; weigh ticket; supplier document; grade certificate; sampling plan; inspection record"
     - protocol_id: cp_conditioning_records
       process_id: "leaf_receiving_conditioning"
       flow_role: "Conditioned leaf, water, steam, electricity, and cleaning wastewater"
       record_type: "Line scales, water/steam/electricity meters, equipment logs, and cleaning records"
       raw_fields: "lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; water_input; steam_mass; steam_state; electricity; cleaning_water; wastewater; opening_stock; closing_stock"
-      collection_method: "Calibrated transfer scales and utility meters; documented balance only where direct measurement is unavailable"
+      collection_method: "Calibrated transfer scales and utility meters; documented balance only where direct measurement is unavailable. Stock-correct material transfer; reconcile utilities to represented operating hours; keep absorbed mist separate from cleaning discharge"
       unit: "kg; kWh; MJ; mass %"
       frequency: "Each lot, shift, and utility meter period"
       temporal_coverage: "Full represented production period"
       site_scope: "All receiving and conditioning equipment serving the product"
-      aggregation_rule: "Stock-correct material transfer; reconcile utilities to represented operating hours; keep absorbed mist separate from cleaning discharge"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration record; meter record; batch log; steam calculation; cleaning log; water-balance worksheet"
     - protocol_id: cp_separation_records
       process_id: "threshing_separation"
       flow_role: "Lamina, stems, strip scrap, dust, and electricity"
       record_type: "Transfer scales, line logs, collector records, sales and waste records"
       raw_fields: "lot_id; input_mass; input_moisture; lamina_mass; lamina_moisture; stem_mass; stem_moisture; strip_scrap_mass; dust_mass; destination; revenue; electricity; opening_stock; closing_stock"
-      collection_method: "Calibrated scales, line submeter, collector-container weighing, and dispatch reconciliation"
+      collection_method: "Calibrated scales, line submeter, collector-container weighing, and dispatch reconciliation. Reconcile stock-correct inputs and all physical outputs before allocation; sum outputs by destination"
       unit: "kg; kWh; mass %; currency"
       frequency: "Each lot or shift"
       temporal_coverage: "Full represented production period"
       site_scope: "Every threshing, separation, screening, and dust-control line"
-      aggregation_rule: "Reconcile stock-correct inputs and all physical outputs before allocation; sum outputs by destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration record; line log; laboratory result; collector record; sale ticket; waste manifest; stock reconciliation"
     - protocol_id: cp_redrying_records
       process_id: "redrying_cooling"
       flow_role: "Lamina, utilities, fuel, final moisture, and evaporated water"
       record_type: "Feed/output scales, moisture tests, meters, fuel invoices, fuel analyses, and redryer logs"
       raw_fields: "lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; electricity; steam_mass; steam_state; fuel_type; fuel_quantity; heating_value; heating_value_basis; operating_hours; opening_stock; closing_stock"
-      collection_method: "Calibrated scales and meters; representative moisture sampling; fuel stock reconciliation"
+      collection_method: "Calibrated scales and meters; representative moisture sampling; fuel stock reconciliation. Calculate energy from each fuel separately; calculate evaporated water from moisture-corrected balance; never average fuel routes"
       unit: "kg; kWh; MJ; mass %"
       frequency: "Each lot and utility/fuel reporting period"
       temporal_coverage: "Full represented production period"
       site_scope: "Every redryer and cooling/equilibration unit"
-      aggregation_rule: "Calculate energy from each fuel separately; calculate evaporated water from moisture-corrected balance; never average fuel routes"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration record; moisture method; meter record; invoice; fuel analysis; operating log; stock and mass-balance worksheet"
     - protocol_id: cp_air_emissions
       process_id: "threshing_separation_redrying_cooling"
       flow_role: "Substance-specific direct air emissions"
       record_type: "Stack or workplace monitoring, exhaust-flow, fuel, permit, and factor records"
       raw_fields: "emission_point; substance_id; concentration; exhaust_flow; temperature; pressure; duration; fuel_type; fuel_quantity; factor; factor_source; control_device"
-      collection_method: "Direct measurement preferred; otherwise an applicable fuel-, equipment-, and control-specific factor applied to collected activity data"
+      collection_method: "Direct measurement preferred; otherwise an applicable fuel-, equipment-, and control-specific factor applied to collected activity data. Calculate mass by substance and point; do not combine NO with NO2 or emitted particulate with collected dust"
       unit: "kg; mg/m3; m3/s; MJ"
       frequency: "Each monitoring event and reporting period"
       temporal_coverage: "Full represented operating period"
       site_scope: "Every included direct emission point"
-      aggregation_rule: "Calculate mass by substance and point; do not combine NO with NO2 or emitted particulate with collected dust"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration and laboratory report; monitoring plan; permit return; factor source; calculation worksheet; control-device log"
     - protocol_id: cp_packing_records
       process_id: "packing_storage_release"
       flow_role: "Net product, packaging components, packaging waste, and electricity"
       record_type: "Packing batch, scale, bill-of-material, purchase, stock, and waste records"
       raw_fields: "batch_id; product_input; net_product_output; gross_packed_mass; box_count; box_mass; liner_count; liner_mass; strap_length; strap_mass; packaging_waste_mass; electricity; opening_stock; closing_stock"
-      collection_method: "Calibrated product scale plus item mass verification and stock reconciliation"
+      collection_method: "Calibrated product scale plus item mass verification and stock reconciliation. Reconcile net product separately from packaging; convert item counts or length with verified item factors"
       unit: "kg; item count; m; kWh"
       frequency: "Each packing batch"
       temporal_coverage: "Full represented production period"
       site_scope: "Every line and package used for the reference product"
-      aggregation_rule: "Reconcile net product separately from packaging; convert item counts or length with verified item factors"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration; package specification; supplier record; invoice; batch log; waste ticket; stock reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1103,6 +1103,15 @@ dataset_production:
       output: "allocated burden and allocation fraction by output"
       source_ids:
         - eu-2021-2279-environmental-footprint
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_reference_identity
       applies_to: "Reference product"
@@ -1229,19 +1238,19 @@ data_sources:
     used_for: "Company-specific data, completeness, allocation hierarchy and disclosure, data quality, robustness, and downstream dataset use."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f6c8cc6102102e6144bf041e84727a4e221f5ed0e58f6dee8e5dcadff4bc2ca4"
+  source_sha256: "sha256:82e7b39f1dba822e97bdce5ba921cfd49cf390c68b92662c67a7024aa953485e"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6731"
+    - unit_id: "normative_6801"
       family: "system_boundary"
       span:
         start:
-          offset: 6731
-          line: 64
+          offset: 6801
+          line: 68
           column: 1
         end:
-          offset: 10317
-          line: 86
+          offset: 10387
+          line: 90
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Traceable cured unstemmed tobacco leaves accepted at the stemming/redrying facility, with tobacco type, origin, crop year, curing method and location, grade, received mass, moisture basis, and upstream cultivation-curing dataset reference declared. |\n| starting_condition_role | Foreground gate input; cultivation, harvesting, initial curing, and inbound transport are linked upstream systems unless separately added to an extended study. |\n| product_classification_scope | Cured stemmed/stripped tobacco leaves represented by CPC 3.0 code 25010 and restricted to unmanufactured leaf tobacco with the main stems or midribs removed. |\n| recursive_input_rule | Purchased or transferred cured stemmed/stripped tobacco already in this category is recorded once as a distinct input with its upstream dataset; do not reconstruct its stemming/redrying inventory recursively. |\n| upstream_dataset_requirement | Link cultivation, harvesting, curing, and inbound transport for received cured unstemmed leaf; link purchased electricity, steam, water, each fuel, packaging component, and off-site treatment actually used. |\n| disclosure | Declare facility and geography, tobacco type, origin and crop year, curing method and location, received-leaf state, process configuration, moisture targets, stem and scrap disposition, fuel and emission calculation, packaging, allocation, exclusions, data gaps, and the unresolved Tiangong route-metadata conflict. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cured_leaf_start` | Foreground entry | Start the normal foreground boundary at accepted cured unstemmed leaf; represent cultivation, harvest, curing, and inbound transport with linked upstream datasets and declare whether curing was flue-, fire-, or air-curing. | `usda-7cfr-leaf-tobacco`; `fao-rwedp-32` |\n| `boundary_complete_stemming_redrying` | Covered route | Include conditioning, foreign-matter removal, threshing or stemming, lamina/stem separation, screening, redrying, moisture equilibration or cooling, and packing as explicit foreground operations when performed. | `wise-reaves-1997`; `usepa-2006-tobacco-processing` |\n| `boundary_product_state` | Product identity | The reference output must remain unmanufactured cured leaf tobacco in stemmed/stripped form; exclude unstemmed leaf sold as such and all downstream cutting, flavoring, expansion, reconstitution, extraction, and consumer-product manufacture. | `unsd-cpc3-25010`; `usda-7cfr-leaf-tobacco` |\n| `boundary_actual_inputs` | Utilities and materials | Record each actually used water input, electricity supply, steam supply, fuel, cleaning chemical, and packaging component as its own atomic exchange; add a specific card when an actual item is not represented below. | `eu-2021-2279-environmental-footprint` |\n| `boundary_outputs_emissions` | Outputs | Record stems, strip scrap, tobacco dust, rejects, wastewater, and each directly emitted substance separately by destination; do not hide direct emissions in a treatment-service input or net co-products from inputs. | `usepa-2006-tobacco-processing`; `eu-2021-2279-environmental-footprint` |\n| `boundary_tiangong_route_conflict` | Tiangong metadata | Do not use `Fresh, unprocessed produce` / `鲜品，未加工` as route evidence because it contradicts the cured title and CPC identity; disclose the conflict and require resolution or formal review acceptance before publication. | `unsd-cpc3-25010`; `usda-7cfr-leaf-tobacco` |\n\n"
       headings:
@@ -1260,12 +1269,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6731
-              line: 64
+              offset: 6801
+              line: 68
               column: 1
             end:
-              offset: 6752
-              line: 64
+              offset: 6822
+              line: 68
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1280,16 +1289,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39534"
+    - unit_id: "normative_41304"
       family: "allocation"
       span:
         start:
-          offset: 39534
-          line: 740
+          offset: 41304
+          line: 820
           column: 1
         end:
-          offset: 41231
-          line: 750
+          offset: 43001
+          line: 830
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | Every multi-output operation | Prefer subdivision, line-specific measurement, or system expansion that preserves separately measured lamina, stems, strip scrap, dust, rejects, and energy recovery before applying allocation. | `eu-2021-2279-environmental-footprint` |\n| `allocation_output_classification` | Stems and strip scrap | Classify each stream by its actual destination: a saleable or internally used material with an upstream-substitution claim is a co-product; a discarded stream is waste. Do not change classification merely to improve results. | `usda-7cfr-leaf-tobacco`; `eu-2021-2279-environmental-footprint` |\n| `allocation_residual_physical` | Unavoidable shared burdens | When subdivision and system expansion are not applicable, allocate shared conditioning, separation, and redrying burdens by measured dry mass of saleable outputs on a consistent moisture basis. | `eu-2021-2279-environmental-footprint` |\n| `allocation_economic_sensitivity` | Material co-products | When stems or strip scrap have materially different value from lamina, report an economic-allocation sensitivity using period-matched net revenues and disclose the result alongside the primary physical allocation. | `eu-2021-2279-environmental-footprint` |\n| `allocation_no_invisible_credit` | Waste and recovered energy | Do not subtract waste treatment, exported material, recovered heat, or recovered energy directly from an input. Represent the outgoing stream and any substitution or credit as an explicit model choice. | `eu-2021-2279-environmental-footprint` |\n\n"
       headings:
@@ -1308,12 +1317,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39534
-              line: 740
+              offset: 41304
+              line: 820
               column: 1
             end:
-              offset: 39574
-              line: 740
+              offset: 41344
+              line: 820
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1328,16 +1337,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51485"
+    - unit_id: "normative_53972"
       family: "validation"
       span:
         start:
-          offset: 51485
-          line: 787
+          offset: 53972
+          line: 868
           column: 1
         end:
-          offset: 54568
-          line: 802
+          offset: 57055
+          line: 883
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | Fail conformance if the product UUID, Mass UUID, unit-group UUID, reference unit, reference amount, English display, or Chinese display differs from the verified reference object without an approved PCR revision. | `unsd-cpc3-25010` |\n| `val_tiangong_route_conflict` | Publication readiness | Fail publication readiness while the conflicting `Fresh, unprocessed produce` / `鲜品，未加工` route metadata remains unresolved or lacks formal review acceptance; never treat that value as support for a fresh-product boundary. | `unsd-cpc3-25010`; `usda-7cfr-leaf-tobacco` |\n| `val_required_qualifiers` | Dataset metadata | Fail conformance when any required qualifier is absent or product, laboratory, and process records disagree on tobacco type, curing route, moisture, residual stem content, strip specification, or package. | `usda-7cfr-leaf-tobacco` |\n| `val_process_coverage` | Process inventory | Require all four processes and an applicability decision for every conditional utility, fuel, wastewater, packaging, and emission card; an active card must carry amount, basis, protocol, and destination or compartment. | `wise-reaves-1997`; `usepa-2006-tobacco-processing` |\n| `val_atomic_flows` | Inventory exchanges | Fail conformance when a row combines fuels, utilities, packaging materials, wastes, or emitted substances; each card must represent one exchange and unresolved UUIDs must remain blank. | `eu-2021-2279-environmental-footprint` |\n| `val_moisture_mass_balance` | Every process and facility total | Calculate and report material balance on consistent moisture bases; investigate gaps against a documented site tolerance and do not force-close the balance by changing product mass or merging stems, scrap, dust, or evaporation. | `eu-2021-2279-environmental-footprint` |\n| `val_allocation` | Multi-output processes | Verify destination classification, avoidance rationale, allocation driver and period, fractions summing to 1 within reported rounding precision, and economic sensitivity when co-product value differences are material. | `eu-2021-2279-environmental-footprint` |\n| `val_energy_emissions` | Utilities, fuel, and direct emissions | Reconcile meters, invoices, stocks, heating values, operating periods, controls, and substance-specific calculations; do not combine NO and NO2 or fossil and biogenic carbon dioxide. | `zhu-2025-curing-emissions`; `eu-2021-2279-environmental-footprint` |\n| `val_no_inferred_ranges` | Quantitative metadata | Verify that the structured projection contains zero quantity ranges; reject any lower-equals-upper case value or range inferred without two independent boundary-compatible original sources. | `eu-2021-2279-environmental-footprint` |\n| `val_source_resolution` | Evidence register | Verify that every cited source id resolves in Data Sources and that each external factor or rule retains an applicability statement and calculation record. | `eu-2021-2279-environmental-footprint` |\n\n"
       headings:
@@ -1356,12 +1365,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51485
-              line: 787
+              offset: 53972
+              line: 868
               column: 1
             end:
-              offset: 51507
-              line: 787
+              offset: 53994
+              line: 868
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1380,324 +1389,324 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_cured_leaf_start"
       identity_kind: "explicit"
-      unit_id: "normative_6731"
+      unit_id: "normative_6801"
       source_span:
         start:
-          offset: 8361
-          line: 79
+          offset: 8431
+          line: 83
           column: 1
         end:
-          offset: 8679
-          line: 79
+          offset: 8749
+          line: 83
           column: 319
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_complete_stemming_redrying"
       identity_kind: "explicit"
-      unit_id: "normative_6731"
+      unit_id: "normative_6801"
       source_span:
         start:
-          offset: 8680
-          line: 80
+          offset: 8750
+          line: 84
           column: 1
         end:
-          offset: 9004
-          line: 80
+          offset: 9074
+          line: 84
           column: 325
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_6731"
+      unit_id: "normative_6801"
       source_span:
         start:
-          offset: 9005
-          line: 81
+          offset: 9075
+          line: 85
           column: 1
         end:
-          offset: 9341
-          line: 81
+          offset: 9411
+          line: 85
           column: 337
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_actual_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6731"
+      unit_id: "normative_6801"
       source_span:
         start:
-          offset: 9342
-          line: 82
+          offset: 9412
+          line: 86
           column: 1
         end:
-          offset: 9655
-          line: 82
+          offset: 9725
+          line: 86
           column: 314
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_outputs_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_6731"
+      unit_id: "normative_6801"
       source_span:
         start:
-          offset: 9656
-          line: 83
+          offset: 9726
+          line: 87
           column: 1
         end:
-          offset: 9989
-          line: 83
+          offset: 10059
+          line: 87
           column: 334
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_tiangong_route_conflict"
       identity_kind: "explicit"
-      unit_id: "normative_6731"
+      unit_id: "normative_6801"
       source_span:
         start:
-          offset: 9990
-          line: 84
+          offset: 10060
+          line: 88
           column: 1
         end:
-          offset: 10315
-          line: 84
+          offset: 10385
+          line: 88
           column: 326
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_39534"
+      unit_id: "normative_41304"
       source_span:
         start:
-          offset: 39647
-          line: 744
+          offset: 41417
+          line: 824
           column: 1
         end:
-          offset: 39942
-          line: 744
+          offset: 41712
+          line: 824
           column: 296
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_output_classification"
       identity_kind: "explicit"
-      unit_id: "normative_39534"
+      unit_id: "normative_41304"
       source_span:
         start:
-          offset: 39943
-          line: 745
+          offset: 41713
+          line: 825
           column: 1
         end:
-          offset: 40299
-          line: 745
+          offset: 42069
+          line: 825
           column: 357
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual_physical"
       identity_kind: "explicit"
-      unit_id: "normative_39534"
+      unit_id: "normative_41304"
       source_span:
         start:
-          offset: 40300
-          line: 746
+          offset: 42070
+          line: 826
           column: 1
         end:
-          offset: 40600
-          line: 746
+          offset: 42370
+          line: 826
           column: 301
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_economic_sensitivity"
       identity_kind: "explicit"
-      unit_id: "normative_39534"
+      unit_id: "normative_41304"
       source_span:
         start:
-          offset: 40601
-          line: 747
+          offset: 42371
+          line: 827
           column: 1
         end:
-          offset: 40918
-          line: 747
+          offset: 42688
+          line: 827
           column: 318
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_invisible_credit"
       identity_kind: "explicit"
-      unit_id: "normative_39534"
+      unit_id: "normative_41304"
       source_span:
         start:
-          offset: 40919
-          line: 748
+          offset: 42689
+          line: 828
           column: 1
         end:
-          offset: 41229
-          line: 748
+          offset: 42999
+          line: 828
           column: 311
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 51580
-          line: 791
+          offset: 54067
+          line: 872
           column: 1
         end:
-          offset: 51860
-          line: 791
+          offset: 54347
+          line: 872
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "val_tiangong_route_conflict"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 51861
-          line: 792
+          offset: 54348
+          line: 873
           column: 1
         end:
-          offset: 52188
-          line: 792
+          offset: 54675
+          line: 873
           column: 328
     - pointer: "/validation_rules/2"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 52189
-          line: 793
+          offset: 54676
+          line: 874
           column: 1
         end:
-          offset: 52471
-          line: 793
+          offset: 54958
+          line: 874
           column: 283
     - pointer: "/validation_rules/3"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 52472
-          line: 794
+          offset: 54959
+          line: 875
           column: 1
         end:
-          offset: 52793
-          line: 794
+          offset: 55280
+          line: 875
           column: 322
     - pointer: "/validation_rules/4"
       rule_id: "val_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 52794
-          line: 795
+          offset: 55281
+          line: 876
           column: 1
         end:
-          offset: 53066
-          line: 795
+          offset: 55553
+          line: 876
           column: 273
     - pointer: "/validation_rules/5"
       rule_id: "val_moisture_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 53067
-          line: 796
+          offset: 55554
+          line: 877
           column: 1
         end:
-          offset: 53404
-          line: 796
+          offset: 55891
+          line: 877
           column: 338
     - pointer: "/validation_rules/6"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 53405
-          line: 797
+          offset: 55892
+          line: 878
           column: 1
         end:
-          offset: 53711
-          line: 797
+          offset: 56198
+          line: 878
           column: 307
     - pointer: "/validation_rules/7"
       rule_id: "val_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 53712
-          line: 798
+          offset: 56199
+          line: 879
           column: 1
         end:
-          offset: 54033
-          line: 798
+          offset: 56520
+          line: 879
           column: 322
     - pointer: "/validation_rules/8"
       rule_id: "val_no_inferred_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 54034
-          line: 799
+          offset: 56521
+          line: 880
           column: 1
         end:
-          offset: 54319
-          line: 799
+          offset: 56806
+          line: 880
           column: 286
     - pointer: "/validation_rules/9"
       rule_id: "val_source_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 54320
-          line: 800
+          offset: 56807
+          line: 881
           column: 1
         end:
-          offset: 54566
-          line: 800
+          offset: 57053
+          line: 881
           column: 247
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6731"
+      unit_id: "normative_6801"
       source_span:
         start:
-          offset: 6731
-          line: 64
-          column: 1
-        end:
-          offset: 6752
-          line: 64
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6731"
-      source_span:
-        start:
-          offset: 6780
+          offset: 6801
           line: 68
           column: 1
         end:
-          offset: 8288
-          line: 75
+          offset: 6822
+          line: 68
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6801"
+      source_span:
+        start:
+          offset: 6850
+          line: 72
+          column: 1
+        end:
+          offset: 8358
+          line: 79
           column: 333
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39534"
+      unit_id: "normative_41304"
       source_span:
         start:
-          offset: 39534
-          line: 740
+          offset: 41304
+          line: 820
           column: 1
         end:
-          offset: 39574
-          line: 740
+          offset: 41344
+          line: 820
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51485"
+      unit_id: "normative_53972"
       source_span:
         start:
-          offset: 51485
-          line: 787
+          offset: 53972
+          line: 868
           column: 1
         end:
-          offset: 51507
-          line: 787
+          offset: 53994
+          line: 868
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1706,5 +1715,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f6c8cc6102102e6144bf041e84727a4e221f5ed0e58f6dee8e5dcadff4bc2ca4"
-  generated_content_sha256: "sha256:33fdd115d8ad619571f786f05c9461b322c0a6cf16d79d1f9146e9b7fc14699c"
+    sha256: "sha256:82e7b39f1dba822e97bdce5ba921cfd49cf390c68b92662c67a7024aa953485e"
+  generated_content_sha256: "sha256:bd1c69eaf51f99f84b0720a3254d9aa03afd7dc0e16c19144a44b1bd0770f07d"

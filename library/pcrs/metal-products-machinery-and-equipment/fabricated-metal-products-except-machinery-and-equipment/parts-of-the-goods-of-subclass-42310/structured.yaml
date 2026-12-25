@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of accepted finished part"
   how_well: "Conforms to the declared drawing revision, material specification, safety classification, dimensional and other critical-characteristic acceptance criteria, with complete manufacturing and inspection traceability"
   how_long_or_cycle: "One completed manufacturing and acceptance cycle; service life and reactor operation are outside this cradle-to-gate reference"
-  reference_flow_link: "The accepted net product mass reported by final_reactor_part is normalized to exactly 1 kg"
+  reference_flow_link: "final_reactor_part"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Each purchased material, electricity, gas, water and chemical flow requires a geographically, technologically and temporally representative upstream dataset with matching product state and unit"
   disclosure: "Declare the part designation, material and safety classification, included and excluded unit operations, outsourced operations, allocation choices, direct-emission basis, waste destinations and whether any same-category subpart enters the boundary"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Finished nuclear-reactor part (Tiangong UUID unresolved)"
     uuid: ""
@@ -145,7 +145,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -168,7 +168,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -189,7 +189,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -218,7 +218,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -240,7 +240,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -265,7 +265,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -287,7 +287,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -309,7 +309,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -341,7 +341,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -366,7 +366,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -387,7 +387,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -408,7 +408,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -437,7 +437,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -464,7 +464,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -487,7 +487,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -508,13 +508,13 @@ process_inventory:
           name: "Finished nuclear-reactor part (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only product mass released after the declared critical characteristics, inspection status and manufacturing records satisfy the acceptance plan. Rejected or unreleased parts are not reference product."
+          description: "Record only product mass released after the declared critical characteristics, inspection status and manufacturing records satisfy the acceptance plan. Rejected or unreleased parts are not reference product. Output measurement — exactly 1 kg after normalizing the collected accepted net product mass."
           amount:
-            expression: "exactly 1 kg after normalizing the collected accepted net product mass"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished nuclear-reactor part"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -557,96 +557,96 @@ dataset_production:
       flow_role: "qualified forging input"
       record_type: "receiving record, bill of material and material certificate"
       raw_fields: "part_id; drawing_revision; heat_or_lot; material_grade; product_state; received_mass_kg; accepted_mass_kg; certificate_id"
-      collection_method: "reconcile receiving scale data, BOM issues and certificate traceability to the accepted part lot"
+      collection_method: "reconcile receiving scale data, BOM issues and certificate traceability to the accepted part lot. sum accepted forging mass consumed; subtract only documented returns that leave unused"
       unit: "kg"
       frequency: "per receipt and production lot"
       temporal_coverage: "complete declared reference period"
       site_scope: "all sites supplying the foreground part"
-      aggregation_rule: "sum accepted forging mass consumed; subtract only documented returns that leave unused"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scale record; certificate; material acceptance and traceability record"
     - protocol_id: cp_electricity
       process_id: "all_included_processes"
       flow_role: "process electricity"
       record_type: "revenue meter, submeter or equipment energy record"
       raw_fields: "meter_id; process_id; start_reading; end_reading; unit; allocation_driver; accepted_output_kg"
-      collection_method: "prefer process submetering; otherwise physically allocate a common meter using a documented causal driver"
+      collection_method: "prefer process submetering; otherwise physically allocate a common meter using a documented causal driver. sum by process and convert kWh to MJ before normalization"
       unit: "kWh and MJ"
       frequency: "per batch or monthly"
       temporal_coverage: "at least 12 consecutive representative months, or the complete campaign for one-off manufacture"
       site_scope: "all foreground manufacturing and acceptance sites"
-      aggregation_rule: "sum by process and convert kWh to MJ before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; bills; allocation worksheet; outage and anomaly log"
     - protocol_id: cp_water
       process_id: "material_shaping_alkaline_cleaning_inspection_acceptance"
       flow_role: "process-water input"
       record_type: "meter, tank or batch record"
       raw_fields: "source; process_id; volume_or_mass; unit; density; reference_conditions; reuse_volume; discharge_destination"
-      collection_method: "measure boundary-crossing make-up and once-through water; exclude internal recirculation from repeated counting"
+      collection_method: "measure boundary-crossing make-up and once-through water; exclude internal recirculation from repeated counting. sum net boundary input by process and normalize"
       unit: "kg, with original m3 retained when applicable"
       frequency: "per batch or monthly"
       temporal_coverage: "same period as accepted output"
       site_scope: "all foreground sites using water"
-      aggregation_rule: "sum net boundary input by process and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; batch sheet; density or conversion record; water balance"
     - protocol_id: cp_fuel_gas
       process_id: "thermal_operations"
       flow_role: "natural-gas input"
       record_type: "gas meter or supplier invoice"
       raw_fields: "meter_id; volume_m3; pressure; temperature; dry_wet_basis; composition; process_share"
-      collection_method: "meter gas delivered to included burners or physically allocate a common meter"
+      collection_method: "meter gas delivered to included burners or physically allocate a common meter. sum at a common declared reference condition and normalize"
       unit: "m3"
       frequency: "per batch or monthly"
       temporal_coverage: "same period as accepted output"
       site_scope: "included foreground furnaces and burners"
-      aggregation_rule: "sum at a common declared reference condition and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated meter; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_process_gas
       process_id: "thermal_operations"
       flow_role: "industrial-oxygen input"
       record_type: "cylinder, bulk-tank or flowmeter record"
       raw_fields: "supplier; purity; delivery_mode; volume_m3; pressure; temperature; process_id"
-      collection_method: "reconcile supplier deliveries and stock change or use a calibrated process flowmeter"
+      collection_method: "reconcile supplier deliveries and stock change or use a calibrated process flowmeter. deliveries plus opening stock minus closing stock, allocated to the process and normalized"
       unit: "m3"
       frequency: "per batch or delivery period"
       temporal_coverage: "same period as accepted output"
       site_scope: "included thermal-cutting operations"
-      aggregation_rule: "deliveries plus opening stock minus closing stock, allocated to the process and normalized"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices; stock record; meter calibration; reference-condition record"
     - protocol_id: cp_process_chemical
       process_id: "alkaline_cleaning"
       flow_role: "sodium-hydroxide input"
       record_type: "batch formulation and purchasing record"
       raw_fields: "product_state; concentration; solution_mass_kg; sodium_hydroxide_mass_kg; bath_id; additions; carryover"
-      collection_method: "calculate pure sodium-hydroxide product mass from verified product concentration and batch additions"
+      collection_method: "calculate pure sodium-hydroxide product mass from verified product concentration and batch additions. sum sodium-hydroxide mass, not total solution mass, and normalize"
       unit: "kg"
       frequency: "per bath and batch"
       temporal_coverage: "same period as accepted output"
       site_scope: "included alkaline-cleaning lines"
-      aggregation_rule: "sum sodium-hydroxide mass, not total solution mass, and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "safety data sheet; certificate; calibrated scale; batch sheet; concentration check"
     - protocol_id: cp_waste
       process_id: "material_shaping_alkaline_cleaning"
       flow_role: "separated machining chips or waste alkaline liquor"
       record_type: "weighbridge, container scale and waste manifest"
       raw_fields: "row_id; waste_identity; mass_kg; container_tare; date; destination; hazardous_classification; pH_or_contaminants"
-      collection_method: "weigh each separated waste stream before off-site transfer; subtract container tare"
+      collection_method: "weigh each separated waste stream before off-site transfer; subtract container tare. sum by atomic waste identity and destination and normalize"
       unit: "kg"
       frequency: "per container or shipment"
       temporal_coverage: "same period as accepted output"
       site_scope: "all foreground waste collection points"
-      aggregation_rule: "sum by atomic waste identity and destination and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scale; waste manifest; composition or pH evidence; destination receipt"
     - protocol_id: cp_direct_emissions
       process_id: "material_shaping_thermal_operations"
       flow_role: "direct particulate matter or fossil carbon dioxide"
       record_type: "stack test, continuous monitor or regulated site emissions inventory"
       raw_fields: "flow_identity; source_id; concentration; flow_rate; operating_time; measured_mass_kg; control_status; method"
-      collection_method: "use source-specific measurements where available; otherwise use the site's documented emissions inventory without importing upstream emissions"
+      collection_method: "use source-specific measurements where available; otherwise use the site's documented emissions inventory without importing upstream emissions. aggregate by elementary-flow identity and source, then normalize"
       unit: "kg"
       frequency: "per monitoring event with period aggregation"
       temporal_coverage: "same period as accepted output and representative operating conditions"
       site_scope: "all direct foreground emission points"
-      aggregation_rule: "aggregate by elementary-flow identity and source, then normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "method report; calibration; operating log; control-equipment status; emissions inventory reconciliation"
     - protocol_id: cp_accepted_output
       process_id: "inspection_acceptance"
@@ -797,19 +797,19 @@ data_sources:
     used_for: "Company-specific BOM and manufacturing inventory, data collection, allocation hierarchy, data quality and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:71f6207892e1f3192acb5982b848c52c59a104a39903de97bae1412a3402c91e"
+  source_sha256: "sha256:fb38e2aa5d594602960d5f7a4589c005ee4ea400ac0d553e2d8a6072332aa115"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6542"
+    - unit_id: "normative_6580"
       family: "system_boundary"
       span:
         start:
-          offset: 6542
-          line: 61
+          offset: 6580
+          line: 63
           column: 1
         end:
-          offset: 9572
-          line: 84
+          offset: 9610
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins when the qualified low-alloy steel forging is accepted at the component manufacturer's gate. It ends when the finished nuclear-reactor part has passed the declared inspection and acceptance plan and is released at the same manufacturer's gate. Upstream production of the forging, purchased energy, gases, water and chemicals is represented by linked background datasets. The foreground includes on-site shaping, machining, applicable thermal operations, cleaning, direct releases, waste generation, non-destructive examination, hydrostatic testing when required, final acceptance and the share of common services physically attributable to the part.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Qualified low-alloy steel forging received with material identity, heat or lot traceability, specification, mass and acceptance evidence |\n| starting_condition_role | Purchased product input and cradle-to-gate foreground starting point |\n| product_classification_scope | Finished physical parts solely or principally for nuclear reactors; CPC 3.0 42341 is the reviewed exact classification reference |\n| recursive_input_rule | A purchased nuclear-reactor subpart within the same semantic category is recorded once as an individual product input with its own upstream dataset; its manufacture is not recursively reconstructed inside this foreground package |\n| upstream_dataset_requirement | Each purchased material, electricity, gas, water and chemical flow requires a geographically, technologically and temporally representative upstream dataset with matching product state and unit |\n| disclosure | Declare the part designation, material and safety classification, included and excluded unit operations, outsourced operations, allocation choices, direct-emission basis, waste destinations and whether any same-category subpart enters the boundary |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground system | Include manufacturing and acceptance from receipt of a qualified preform through release of the accepted finished part; exclude reactor-site installation, reactor operation, maintenance and decommissioning. | `un-cpc-3-0-structure-2025`; `iaea-tecdoc-2034`; `iaea-pub2068` |\n| `boundary_special_processes` | shaping, machining, welding, forming, cladding, heat treatment, surface treatment and non-destructive testing when performed | Declare every applicable special process, its site or supplier, qualification status and acceptance evidence. Omission is permitted only with an explicit not-applicable justification for the selected part and route. | `iaea-tecdoc-2034`; `iaea-pub2068` |\n| `boundary_company_specific` | bill of materials and foreground manufacturing | Collect company-specific bill-of-material, energy, consumable, waste and direct-emission data for the product and manufacturing processes in scope. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -828,12 +828,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6542
-              line: 61
+              offset: 6580
+              line: 63
               column: 1
             end:
-              offset: 6563
-              line: 61
+              offset: 6601
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -848,16 +848,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25146"
+    - unit_id: "normative_24828"
       family: "allocation"
       span:
         start:
-          offset: 25146
-          line: 407
+          offset: 24828
+          line: 411
           column: 1
         end:
-          offset: 26657
-          line: 416
+          offset: 26339
+          line: 420
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared or multifunctional manufacturing processes | Avoid allocation by subdividing processes or meters so inputs, wastes and direct emissions are assigned to the part and unit operation that caused them. | `eu-pef-2021-2279` |\n| `allocation_physical_driver` | common electricity, gas, water, consumables, waste treatment and emissions | When subdivision is not feasible, use a documented causal physical driver such as machine time, metered energy, treated mass or bath loading. Economic allocation is permitted only after subdivision and physical relationships are shown infeasible and the justification is disclosed. | `eu-pef-2021-2279` |\n| `allocation_scrap_separate_output` | low-alloy machining chips and other recovered material | Record the actual scrap as a separate waste output at the factory gate. Do not silently subtract its mass, sale revenue or an avoided-primary-material credit from the foreground burdens; any recycling allocation belongs to the declared downstream LCA method. | `eu-pef-2021-2279` |\n| `allocation_rework_and_rejects` | rework, rejected parts and destructive-test specimens | Assign measured rework and reject burdens to accepted output from the same reporting period unless a physically separate product system is demonstrated. Disclose excluded abnormal-event campaigns separately. | `eu-pef-2021-2279`; `iaea-tecdoc-2034` |\n\n"
       headings:
@@ -876,12 +876,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25146
-              line: 407
+              offset: 24828
+              line: 411
               column: 1
             end:
-              offset: 25186
-              line: 407
+              offset: 24868
+              line: 411
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -896,16 +896,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36157"
+    - unit_id: "normative_36181"
       family: "validation"
       span:
         start:
-          offset: 36157
-          line: 453
+          offset: 36181
+          line: 459
           column: 1
         end:
-          offset: 38254
-          line: 465
+          offset: 38278
+          line: 471
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_scope` | product and dataset metadata | Confirm that the output is a physical part solely or principally for a nuclear reactor and is not an excluded fuel element, boiler part, general-purpose good or service. | `un-cpc-3-0-structure-2025`; `china-tariff-2026-nuclear-reactor-parts` |\n| `validate_reference_flow` | reference amount | Confirm that accepted clean net product mass is positive and every row is normalized to exactly 1 kg of accepted finished part; packaging, fixtures, test media and rejects are excluded from reference output. | `eu-pef-2021-2279`; `iaea-tecdoc-2034` |\n| `validate_uuid_property_unit` | every UUID-bearing inventory row | Confirm the selected Tiangong UUID, flow type, flow property and unit group match the atomic exchange and that volume rows declare reference conditions. UUID-empty rows remain explicit unresolved findings, not proxy matches. |  |\n| `validate_process_route` | process map and inventory | Confirm required processes are present, conditional processes match the declared route, and every applicable special process has qualification, parameter, inspection and acceptance evidence. | `iaea-tecdoc-2034`; `iaea-pub2068` |\n| `validate_inventory_completeness` | foreground inventory | Confirm that each material, electricity use, gas, water, chemical, waste and direct emission is represented by an atomic row or explicitly documented as not applicable; reconcile material and shared-resource totals. | `eu-pef-2021-2279` |\n| `validate_allocation` | multifunctional and shared operations | Confirm subdivision was attempted first, each residual allocation uses a causal physical driver, totals are conserved and any economic relation is separately justified. | `eu-pef-2021-2279` |\n| `validate_quality_release` | final product | Confirm critical characteristics, inspection status, manufacturing traceability and release evidence are complete before counting the part as reference product. | `iaea-tecdoc-2034`; `iaea-pub2068` |\n\n"
       headings:
@@ -924,12 +924,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36157
-              line: 453
+              offset: 36181
+              line: 459
               column: 1
             end:
-              offset: 36179
-              line: 453
+              offset: 36203
+              line: 459
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -948,246 +948,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6542"
+      unit_id: "normative_6580"
       source_span:
         start:
-          offset: 6565
-          line: 63
+          offset: 6603
+          line: 65
           column: 1
         end:
-          offset: 7245
-          line: 63
+          offset: 7283
+          line: 65
           column: 681
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6542"
+      unit_id: "normative_6580"
       source_span:
         start:
-          offset: 8581
-          line: 80
+          offset: 8619
+          line: 82
           column: 1
         end:
-          offset: 8903
-          line: 80
+          offset: 8941
+          line: 82
           column: 323
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_special_processes"
       identity_kind: "explicit"
-      unit_id: "normative_6542"
+      unit_id: "normative_6580"
       source_span:
         start:
-          offset: 8904
-          line: 81
+          offset: 8942
+          line: 83
           column: 1
         end:
-          offset: 9318
-          line: 81
+          offset: 9356
+          line: 83
           column: 415
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_company_specific"
       identity_kind: "explicit"
-      unit_id: "normative_6542"
+      unit_id: "normative_6580"
       source_span:
         start:
-          offset: 9319
-          line: 82
+          offset: 9357
+          line: 84
           column: 1
         end:
-          offset: 9570
-          line: 82
+          offset: 9608
+          line: 84
           column: 252
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_25146"
+      unit_id: "normative_24828"
       source_span:
         start:
-          offset: 25259
-          line: 411
+          offset: 24941
+          line: 415
           column: 1
         end:
-          offset: 25519
-          line: 411
+          offset: 25201
+          line: 415
           column: 261
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_25146"
+      unit_id: "normative_24828"
       source_span:
         start:
-          offset: 25520
-          line: 412
+          offset: 25202
+          line: 416
           column: 1
         end:
-          offset: 25934
-          line: 412
+          offset: 25616
+          line: 416
           column: 415
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_separate_output"
       identity_kind: "explicit"
-      unit_id: "normative_25146"
+      unit_id: "normative_24828"
       source_span:
         start:
-          offset: 25935
-          line: 413
+          offset: 25617
+          line: 417
           column: 1
         end:
-          offset: 26312
-          line: 413
+          offset: 25994
+          line: 417
           column: 378
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_25146"
+      unit_id: "normative_24828"
       source_span:
         start:
-          offset: 26313
-          line: 414
+          offset: 25995
+          line: 418
           column: 1
         end:
-          offset: 26655
-          line: 414
+          offset: 26337
+          line: 418
           column: 343
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 36252
-          line: 457
+          offset: 36276
+          line: 463
           column: 1
         end:
-          offset: 36561
-          line: 457
+          offset: 36585
+          line: 463
           column: 310
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 36562
-          line: 458
+          offset: 36586
+          line: 464
           column: 1
         end:
-          offset: 36861
-          line: 458
+          offset: 36885
+          line: 464
           column: 300
     - pointer: "/validation_rules/2"
       rule_id: "validate_uuid_property_unit"
       identity_kind: "explicit"
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 36862
-          line: 459
+          offset: 36886
+          line: 465
           column: 1
         end:
-          offset: 37160
-          line: 459
+          offset: 37184
+          line: 465
           column: 299
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 37161
-          line: 460
+          offset: 37185
+          line: 466
           column: 1
         end:
-          offset: 37447
-          line: 460
+          offset: 37471
+          line: 466
           column: 287
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 37448
-          line: 461
+          offset: 37472
+          line: 467
           column: 1
         end:
-          offset: 37747
-          line: 461
+          offset: 37771
+          line: 467
           column: 300
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 37748
-          line: 462
+          offset: 37772
+          line: 468
           column: 1
         end:
-          offset: 38005
-          line: 462
+          offset: 38029
+          line: 468
           column: 258
     - pointer: "/validation_rules/6"
       rule_id: "validate_quality_release"
       identity_kind: "explicit"
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 38006
-          line: 463
+          offset: 38030
+          line: 469
           column: 1
         end:
-          offset: 38252
-          line: 463
+          offset: 38276
+          line: 469
           column: 247
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6542"
+      unit_id: "normative_6580"
       source_span:
         start:
-          offset: 6542
-          line: 61
+          offset: 6580
+          line: 63
           column: 1
         end:
-          offset: 6563
-          line: 61
+          offset: 6601
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6542"
+      unit_id: "normative_6580"
       source_span:
         start:
-          offset: 7273
-          line: 67
+          offset: 7311
+          line: 69
           column: 1
         end:
-          offset: 8488
-          line: 74
+          offset: 8526
+          line: 76
           column: 265
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25146"
+      unit_id: "normative_24828"
       source_span:
         start:
-          offset: 25146
-          line: 407
+          offset: 24828
+          line: 411
           column: 1
         end:
-          offset: 25186
-          line: 407
+          offset: 24868
+          line: 411
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36157"
+      unit_id: "normative_36181"
       source_span:
         start:
-          offset: 36157
-          line: 453
+          offset: 36181
+          line: 459
           column: 1
         end:
-          offset: 36179
-          line: 453
+          offset: 36203
+          line: 459
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1196,5 +1196,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:71f6207892e1f3192acb5982b848c52c59a104a39903de97bae1412a3402c91e"
-  generated_content_sha256: "sha256:b96491d30f632d3699a993dab45f9d04fa46f513c36e9c8d8c6f101a56468419"
+    sha256: "sha256:fb38e2aa5d594602960d5f7a4589c005ee4ea400ac0d553e2d8a6072332aa115"
+  generated_content_sha256: "sha256:f6bf6a654dc5dbc57a74f5b67d5bf59827ff2e093f3ce7f8642135b641925156"

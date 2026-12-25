@@ -34,7 +34,7 @@ This is an explicitly bounded final-assembly, testing and packing foreground mod
 | How much | 1 kg net accepted parts of one model; declare corresponding item count |
 | How well | Meets the model drawing, mounting/interface requirements and documented acceptance test; unlike functions are not interchangeable |
 | How long or cycle | One production and acceptance cycle to the factory gate; service life and host-computer use profile are not inferred |
-| reference_flow_link | `chassis_product` is the representative output; a board-specific package uses `motherboard_product` as its sole reference and updates the concrete reference identity |
+| reference_flow_link | `chassis_product` |
 
 | Field | Value |
 | --- | --- |
@@ -46,6 +46,8 @@ This is an explicitly bounded final-assembly, testing and packing foreground mod
 | Required qualifiers | part model; part function; chassis or incomplete-board route; net mass per item; material composition; supplier starting state; CPU and BIOS presence; interface/drawing revision; acceptance test; production site; reporting period; packaging specification; upstream coverage; factory-gate boundary |
 
 Declare every qualifier in the data package. Reference mass is a normalization choice, not evidence of functional equivalence. A motherboard-specific package must replace the representative chassis identity and acceptance specification with its actual board identity. A board with CPU and BIOS that has the character of a processing unit requires a separate boundary review (`cbp-n025223-2008`).
+
+Product and gate — `chassis_product` is the representative output; a board-specific package uses `motherboard_product` as its sole reference and updates the concrete reference identity
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Chassis route only; purchased shell incorporates the declared forming and surfac
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chassis_materials`
@@ -116,7 +118,7 @@ Include when steel screws are installed; reconcile issued mass, unused returns a
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chassis_materials`
@@ -130,7 +132,7 @@ Meter chassis mechanical completion electricity and its attributable support dem
 - Amount rule: Collect the batch quantity in MJ and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chassis_energy`
@@ -141,14 +143,18 @@ Meter chassis mechanical completion electricity and its attributable support dem
 
 ###### Accepted chassis output (`chassis_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Chassis route only; weigh accepted net chassis and record count. This is the representative reference output, excluding packaging and complete-computer subassemblies.
 
+Output measurement — Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
+
 - Selected flow: Steel computer chassis
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chassis_output`
@@ -164,7 +170,7 @@ Include discarded chassis from the mechanical route; exclude temporary rejects r
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chassis_waste`
@@ -184,7 +190,7 @@ Board route only; supplier completes PCB fabrication and component assembly. Rec
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_board_materials`
@@ -198,7 +204,7 @@ Meter incomplete motherboard acceptance electricity and its attributable support
 - Amount rule: Collect the batch quantity in MJ and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_board_energy`
@@ -216,7 +222,7 @@ Board route only; record accepted board count and net mass. This replaces the re
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_board_output`
@@ -232,7 +238,7 @@ Include irreparable populated-board rejects; retain hazardous-component and wast
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_board_waste`
@@ -252,7 +258,7 @@ Include when corrugated boxes are supplied with the part; weigh cartons separate
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_materials`
@@ -266,7 +272,7 @@ Include only when this specific bag is used; record polymer grade, additives and
 - Amount rule: Collect the batch quantity in kg and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_materials`
@@ -280,7 +286,7 @@ Meter packing electricity and its attributable support demand separately. Includ
 - Amount rule: Collect the batch quantity in MJ and divide by accepted net output mass for the same model and period; preserve raw records and route applicability.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net part of one declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_energy`
@@ -294,20 +300,22 @@ Meter packing electricity and its attributable support demand separately. Includ
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_chassis_materials` | `chassis_completion` | Chassis shell and steel screws | Material ledger | model, lot, item identity, quantity issued, unused returns, stock change, mass per item, supplier, route | Weigh each material separately; reconcile issue records and BOM; retain upstream and shipment records | kg | Each lot | Declared representative production period covering normal and rework operation | Actual finalization site and named suppliers | Sum consumption by atomic flow and model; divide by accepted net model output | Calibrated scales, BOM revision, delivery notes, supplier coverage and receiving checks |
-| `cp_chassis_energy` | `chassis_completion` | Electricity | Meter and test logs | meter start/end, kWh, test time, fixture load, idle load, model, lot, accepted output, allocation driver | Submeter or document an engineering allocation from measured loads and times | kWh then MJ | Each batch or logged test interval | Same period as material and output records | Chassis completion and its attributable support only | Convert kWh by 3.6; reconcile submeters to main meter before model allocation and normalization | Meter calibration, load records and unallocated-energy reconciliation |
+| `cp_chassis_materials` | `chassis_completion` | Chassis shell and steel screws | Material ledger | model, lot, item identity, quantity issued, unused returns, stock change, mass per item, supplier, route | Weigh each material separately; reconcile issue records and BOM; retain upstream and shipment records. Sum consumption by atomic flow and model; divide by accepted net model output | kg | Each lot | Declared representative production period covering normal and rework operation | Actual finalization site and named suppliers | per 1 kg reference flow | Calibrated scales, BOM revision, delivery notes, supplier coverage and receiving checks |
+| `cp_chassis_energy` | `chassis_completion` | Electricity | Meter and test logs | meter start/end, kWh, test time, fixture load, idle load, model, lot, accepted output, allocation driver | Submeter or document an engineering allocation from measured loads and times. Convert kWh by 3.6; reconcile submeters to main meter before model allocation and normalization | kWh then MJ | Each batch or logged test interval | Same period as material and output records | Chassis completion and its attributable support only | per 1 kg reference flow | Meter calibration, load records and unallocated-energy reconciliation |
 | `cp_chassis_output` | `chassis_completion` | Accepted part | Production and quality ledger | model, configuration, counts started/accepted/reworked/rejected, net mass, test criteria and outcome | Weigh accepted units and reconcile lot disposition; document temporary test fixtures | kg and item count | Each lot | Same reporting period | Final acceptance gate | Accepted mass by model is the denominator; never pool chassis and board output | Drawing, signed test acceptance, scale evidence and traceable count reconciliation |
-| `cp_chassis_waste` | `chassis_completion` | Each reject stream | Waste transfer ledger | stream identity, composition, hazardous components, mass, rework return, stock, destination, treatment route | Segregate and weigh each physical waste stream; reconcile transfers and storage change | kg | Each transfer with lot attribution | Same reporting period plus documented storage lag | Site and named waste receiver | Normalize net external discard by model accepted mass; attach treatment dataset without duplicating internal rework | Weigh tickets, receiver evidence and treatment-boundary check |
-| `cp_board_materials` | `board_acceptance` | Populated incomplete motherboard | Material ledger | model, lot, item identity, quantity issued, unused returns, stock change, mass per item, supplier, route | Weigh each material separately; reconcile issue records and BOM; retain upstream and shipment records | kg | Each lot | Declared representative production period covering normal and rework operation | Actual finalization site and named suppliers | Sum consumption by atomic flow and model; divide by accepted net model output | Calibrated scales, BOM revision, delivery notes, supplier coverage and receiving checks |
-| `cp_board_energy` | `board_acceptance` | Electricity | Meter and test logs | meter start/end, kWh, test time, fixture load, idle load, model, lot, accepted output, allocation driver | Submeter or document an engineering allocation from measured loads and times | kWh then MJ | Each batch or logged test interval | Same period as material and output records | Board acceptance testing and its attributable support only | Convert kWh by 3.6; reconcile submeters to main meter before model allocation and normalization | Meter calibration, load records and unallocated-energy reconciliation |
-| `cp_board_output` | `board_acceptance` | Accepted part | Production and quality ledger | model, configuration, counts started/accepted/reworked/rejected, net mass, test criteria and outcome | Weigh accepted units and reconcile lot disposition; document temporary test fixtures | kg and item count | Each lot | Same reporting period | Final acceptance gate | Accepted mass by model is the denominator; never pool chassis and board output | Drawing, signed test acceptance, scale evidence and traceable count reconciliation |
-| `cp_board_waste` | `board_acceptance` | Each reject stream | Waste transfer ledger | stream identity, composition, hazardous components, mass, rework return, stock, destination, treatment route | Segregate and weigh each physical waste stream; reconcile transfers and storage change | kg | Each transfer with lot attribution | Same reporting period plus documented storage lag | Site and named waste receiver | Normalize net external discard by model accepted mass; attach treatment dataset without duplicating internal rework | Weigh tickets, receiver evidence and treatment-boundary check |
-| `cp_packing_materials` | `packing` | Each supplied packaging component | Material ledger | model, lot, item identity, quantity issued, unused returns, stock change, mass per item, supplier, route | Weigh each material separately; reconcile issue records and BOM; retain upstream and shipment records | kg | Each lot | Declared representative production period covering normal and rework operation | Actual finalization site and named suppliers | Sum consumption by atomic flow and model; divide by accepted net model output | Calibrated scales, BOM revision, delivery notes, supplier coverage and receiving checks |
-| `cp_packing_energy` | `packing` | Electricity | Meter and test logs | meter start/end, kWh, test time, fixture load, idle load, model, lot, accepted output, allocation driver | Submeter or document an engineering allocation from measured loads and times | kWh then MJ | Each batch or logged test interval | Same period as material and output records | Packing and its attributable support only | Convert kWh by 3.6; reconcile submeters to main meter before model allocation and normalization | Meter calibration, load records and unallocated-energy reconciliation |
+| `cp_chassis_waste` | `chassis_completion` | Each reject stream | Waste transfer ledger | stream identity, composition, hazardous components, mass, rework return, stock, destination, treatment route | Segregate and weigh each physical waste stream; reconcile transfers and storage change. Normalize net external discard by model accepted mass; attach treatment dataset without duplicating internal rework | kg | Each transfer with lot attribution | Same reporting period plus documented storage lag | Site and named waste receiver | per 1 kg reference flow | Weigh tickets, receiver evidence and treatment-boundary check |
+| `cp_board_materials` | `board_acceptance` | Populated incomplete motherboard | Material ledger | model, lot, item identity, quantity issued, unused returns, stock change, mass per item, supplier, route | Weigh each material separately; reconcile issue records and BOM; retain upstream and shipment records. Sum consumption by atomic flow and model; divide by accepted net model output | kg | Each lot | Declared representative production period covering normal and rework operation | Actual finalization site and named suppliers | per 1 kg reference flow | Calibrated scales, BOM revision, delivery notes, supplier coverage and receiving checks |
+| `cp_board_energy` | `board_acceptance` | Electricity | Meter and test logs | meter start/end, kWh, test time, fixture load, idle load, model, lot, accepted output, allocation driver | Submeter or document an engineering allocation from measured loads and times. Convert kWh by 3.6; reconcile submeters to main meter before model allocation and normalization | kWh then MJ | Each batch or logged test interval | Same period as material and output records | Board acceptance testing and its attributable support only | per 1 kg reference flow | Meter calibration, load records and unallocated-energy reconciliation |
+| `cp_board_output` | `board_acceptance` | Accepted part | Production and quality ledger | model, configuration, counts started/accepted/reworked/rejected, net mass, test criteria and outcome | Weigh accepted units and reconcile lot disposition; document temporary test fixtures. Accepted mass by model is the denominator; never pool chassis and board output | kg and item count | Each lot | Same reporting period | Final acceptance gate | per 1 kg reference flow | Drawing, signed test acceptance, scale evidence and traceable count reconciliation |
+| `cp_board_waste` | `board_acceptance` | Each reject stream | Waste transfer ledger | stream identity, composition, hazardous components, mass, rework return, stock, destination, treatment route | Segregate and weigh each physical waste stream; reconcile transfers and storage change. Normalize net external discard by model accepted mass; attach treatment dataset without duplicating internal rework | kg | Each transfer with lot attribution | Same reporting period plus documented storage lag | Site and named waste receiver | per 1 kg reference flow | Weigh tickets, receiver evidence and treatment-boundary check |
+| `cp_packing_materials` | `packing` | Each supplied packaging component | Material ledger | model, lot, item identity, quantity issued, unused returns, stock change, mass per item, supplier, route | Weigh each material separately; reconcile issue records and BOM; retain upstream and shipment records. Sum consumption by atomic flow and model; divide by accepted net model output | kg | Each lot | Declared representative production period covering normal and rework operation | Actual finalization site and named suppliers | per 1 kg reference flow | Calibrated scales, BOM revision, delivery notes, supplier coverage and receiving checks |
+| `cp_packing_energy` | `packing` | Electricity | Meter and test logs | meter start/end, kWh, test time, fixture load, idle load, model, lot, accepted output, allocation driver | Submeter or document an engineering allocation from measured loads and times. Convert kWh by 3.6; reconcile submeters to main meter before model allocation and normalization | kWh then MJ | Each batch or logged test interval | Same period as material and output records | Packing and its attributable support only | per 1 kg reference flow | Meter calibration, load records and unallocated-energy reconciliation |
 
 ### Calculation Rules
 
@@ -316,6 +324,7 @@ Meter packing electricity and its attributable support demand separately. Includ
 | `batch_normalization` | Each atomic exchange | q_i = Q_i / M_a; M_a is accepted net mass of the same model; reject zero or unknown denominators | Measured batch exchange Q_i and accepted mass M_a | Exchange per kg accepted part | |
 | `count_conversion` | Item-count receipts | M = N times measured mean item mass for the same model and lot; retain sampling and variability | Count N and measured item mass | kg | |
 | `material_check` | Part material | Issued material minus unused returns equals accepted retained material plus discarded material plus net work-in-progress change; investigate residuals against documented measurement uncertainty | Material ledger, output and waste records | Reconciliation residual | |
+| `calc_route_output` | Reference quantity and route selection | Use chassis_product for an assembled chassis or motherboard_product for a motherboard. Apply the matching acceptance record. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

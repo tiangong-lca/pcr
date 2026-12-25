@@ -37,7 +37,7 @@ The foreground boundary starts with receipt of a declared alloy-steel bar or rod
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 |
+| Reference amount | 1000 |
 | Reference product flow | Bars and rods of alloy steel, further worked than hot- or cold-processed `f72c06a2-f974-4d85-9308-b31cbb1d1b9a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -94,12 +94,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the measured mass of received alloy-steel bar or rod crossing the facility gate into the represented campaign.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy steel bar or rod feedstock
 - Flow property / unit: Mass / kg
 - Amount rule: Measured received mass adjusted for opening and closing stock attributable to the represented product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -109,12 +111,14 @@ Record the measured mass of received alloy-steel bar or rod crossing the facilit
 
 Record alternating-current electricity delivered to further-working equipment and directly associated pumps, extraction, treatment, and inspection systems.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered delivered electricity allocated to the represented campaign by submeter or documented equipment-time and load records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -124,12 +128,14 @@ Record alternating-current electricity delivered to further-working equipment an
 
 Record pipeline natural gas only when it is consumed by a furnace, bath heater, dryer, or coating kettle inside the foreground boundary.
 
+Source basis — per 1,000 kg net saleable reference product; zero only when documented electric or non-gas heating is used.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered delivered gas at the declared reference conditions, assigned to the represented campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; zero only when documented electric or non-gas heating is used
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -139,12 +145,14 @@ Record pipeline natural gas only when it is consumed by a furnace, bath heater, 
 
 Record fresh or purchased process water entering washing, cooling, grinding, pickling, rinsing, wet scrubbing, or wastewater treatment loops.
 
+Source basis — per 1,000 kg net saleable reference product; zero only when no water crosses the foreground boundary.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured make-up-water mass assigned to the represented campaign, excluding internally recirculated water; convert metered volume using documented density and reference conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; zero only when no water crosses the foreground boundary
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -154,12 +162,14 @@ Record fresh or purchased process water entering washing, cooling, grinding, pic
 
 Record hydrochloric acid solution entering a declared pickling or surface-treatment bath; retain concentration and fresh-acid mass separately.
 
+Source basis — kg HCl per 1,000 kg net saleable reference product; not applicable when this acid is absent.
+
 - Selected flow: Hydrochloric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued solution mass multiplied by documented active-acid mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg HCl per 1,000 kg net saleable reference product; not applicable when this acid is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -169,12 +179,14 @@ Record hydrochloric acid solution entering a declared pickling or surface-treatm
 
 Record sulfuric acid solution entering a declared pickling or surface-treatment bath; retain concentration and fresh-acid mass separately.
 
+Source basis — kg H2SO4 per 1,000 kg net saleable reference product; not applicable when this acid is absent.
+
 - Selected flow: Sulfuric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued solution mass multiplied by documented active-acid mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg H2SO4 per 1,000 kg net saleable reference product; not applicable when this acid is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -184,12 +196,14 @@ Record sulfuric acid solution entering a declared pickling or surface-treatment 
 
 Record nitric acid solution only when a declared mixed-acid surface-treatment route uses it.
 
+Source basis — kg HNO3 per 1,000 kg net saleable reference product; not applicable when this acid is absent.
+
 - Selected flow: Nitric acid `bf883501-c052-414e-8e21-e6f53cc257ba`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued solution mass multiplied by documented active-acid mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg HNO3 per 1,000 kg net saleable reference product; not applicable when this acid is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -199,12 +213,14 @@ Record nitric acid solution only when a declared mixed-acid surface-treatment ro
 
 Record hydrofluoric acid solution only when a declared mixed-acid surface-treatment route uses it.
 
+Source basis — kg HF per 1,000 kg net saleable reference product; not applicable when this acid is absent.
+
 - Selected flow: Hydrofluoric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued solution mass multiplied by documented active-acid mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg HF per 1,000 kg net saleable reference product; not applicable when this acid is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -214,12 +230,14 @@ Record hydrofluoric acid solution only when a declared mixed-acid surface-treatm
 
 Record sodium hydroxide solution entering declared alkaline cleaning, bath maintenance, or on-site neutralisation.
 
+Source basis — kg NaOH per 1,000 kg net saleable reference product; not applicable when this alkali is absent.
+
 - Selected flow: Sodium hydroxide solution
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued solution mass multiplied by documented active-alkali mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg NaOH per 1,000 kg net saleable reference product; not applicable when this alkali is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -229,12 +247,14 @@ Record sodium hydroxide solution entering declared alkaline cleaning, bath maint
 
 Record the specific lubricating oil formulation crossing the foreground boundary into machining, grinding, sizing, or material-handling equipment.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no lubricant is consumed.
+
 - Selected flow: lubricating oil `aec6f1a5-7b09-4704-870d-434d3ada0edd`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued lubricant adjusted for opening stock, closing stock, and documented recovery for reuse
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no lubricant is consumed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -244,12 +264,14 @@ Record the specific lubricating oil formulation crossing the foreground boundary
 
 Record zinc metal crossing the foreground boundary only when a declared hot-dip metallic-coating operation is included.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no zinc coating is applied.
+
 - Selected flow: Zinc metal
 - Flow property / unit: Mass / kg
 - Amount rule: Zinc receipts plus opening bath stock minus closing bath stock, saleable coating retained on product, and measured zinc-bearing outputs, reconciled over the campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no zinc coating is applied
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_mass_balance`
@@ -271,12 +293,14 @@ No elementary input is prescribed for this gate-to-gate foreground process.
 
 Record the inspected net saleable product mass at the facility gate after all declared further-working operations.
 
+Output measurement — 1,000 kg reference amount after exclusion of packaging, process liquids, rejects, and separately recorded scrap. Source basis — 1,000 kg net saleable reference product.
+
 - Selected flow: Bars and rods of alloy steel, further worked than hot- or cold-processed `f72c06a2-f974-4d85-9308-b31cbb1d1b9a`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg reference amount after exclusion of packaging, process liquids, rejects, and separately recorded scrap
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `worldsteel-lci-study-2021-release`
@@ -287,12 +311,14 @@ Record the inspected net saleable product mass at the facility gate after all de
 
 Record offcuts, turnings, and rejected solid alloy steel leaving the foreground process as a separately weighed scrap stream; retain grade and contamination state.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy steel scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass transferred off site or to a separately modelled recovery process, adjusted for stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -302,12 +328,14 @@ Record offcuts, turnings, and rejected solid alloy steel leaving the foreground 
 
 Record steel-bearing dust captured from grinding or other declared mechanical finishing separately from particulate matter released to air.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no dust-generating operation is used.
+
 - Selected flow: Collected steel grinding dust
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass removed from collectors and transferred to the documented waste destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no dust-generating operation is used
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -317,12 +345,14 @@ Record steel-bearing dust captured from grinding or other declared mechanical fi
 
 Record spent pickling liquor leaving the foreground boundary, with acid system, free-acid concentration, dissolved metals, water content, and recovery or treatment destination declared.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no pickling bath is used.
+
 - Selected flow: Spent pickling liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass transferred to on-site recovery, off-site recovery, treatment, or disposal, adjusted for stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no pickling bath is used
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -332,12 +362,14 @@ Record spent pickling liquor leaving the foreground boundary, with acid system, 
 
 Record acidic process wastewater crossing to off-site treatment or discharge after the included on-site treatment boundary; retain flow, pH, relevant metal, fluoride, oil, and solids measurements.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no acidic water leaves the boundary.
+
 - Selected flow: Acidic process wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered volume leaving the declared on-site treatment boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no acidic water leaves the boundary
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -347,12 +379,14 @@ Record acidic process wastewater crossing to off-site treatment or discharge aft
 
 Record zinc dross removed from a declared hot-dip coating bath separately from zinc retained on product and reusable zinc splashes.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no zinc bath is used.
+
 - Selected flow: Zinc dross
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dross mass transferred to recovery, recycling, treatment, or disposal
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no zinc bath is used
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_mass_balance`
@@ -362,12 +396,14 @@ Record zinc dross removed from a declared hot-dip coating bath separately from z
 
 Record used lubricating oil leaving the foreground boundary after internal reuse, with water and metal contamination declared.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no used lubricant leaves the boundary.
+
 - Selected flow: Used lubricating oil `55d93375-7f04-4166-b2a2-88ce929051a5`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass transferred to recovery, recycling, treatment, or disposal, adjusted for stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no used lubricant leaves the boundary
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -379,12 +415,14 @@ Record used lubricating oil leaving the foreground boundary after internal reuse
 
 Record fossil carbon dioxide released from on-site combustion inside the foreground boundary; exclude upstream fuel-production emissions.
 
+Source basis — per 1,000 kg net saleable reference product; zero only when documented on-site fossil combustion is absent.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from collected fuel volume, supplier net calorific value, documented carbon factor, oxidation basis, and combustion allocation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; zero only when documented on-site fossil combustion is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -394,12 +432,14 @@ Record fossil carbon dioxide released from on-site combustion inside the foregro
 
 Record measured particulate matter passing the final air-emission control boundary from grinding, finishing, or other declared mechanical steel working; retain the measured particle-size convention and source operation.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when no relevant emission source exists.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack concentration multiplied by standardised dry gas volume for the represented campaign, with fugitive releases separately disclosed when quantified
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when no relevant emission source exists
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -409,12 +449,14 @@ Record measured particulate matter passing the final air-emission control bounda
 
 Record hydrogen chloride passing the final air-emission control boundary only when hydrochloric-acid pickling is used.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when hydrochloric-acid pickling is absent.
+
 - Selected flow: hydrogen chloride `fe0acd60-3ddc-11dd-aab0-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack concentration multiplied by standardised dry gas volume for the represented campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when hydrochloric-acid pickling is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -424,12 +466,14 @@ Record hydrogen chloride passing the final air-emission control boundary only wh
 
 Record hydrogen fluoride passing the final air-emission control boundary only when a hydrofluoric-acid-containing treatment bath is used.
 
+Source basis — per 1,000 kg net saleable reference product; not applicable when hydrofluoric acid is absent.
+
 - Selected flow: Hydrogen fluoride
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack concentration multiplied by standardised dry gas volume for the represented campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product; not applicable when hydrofluoric acid is absent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emission_records`
@@ -445,15 +489,17 @@ Record hydrogen fluoride passing the final air-emission control boundary only wh
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `further_working_and_finishing` | steel feedstock, saleable product, scrap, and stock change | scale tickets, batch records, inventory records, inspection disposition | timestamp; batch; grade; product code; gross mass; tare; net mass; opening stock; closing stock; disposition; scale id | Calibrated scales reconciled to production and inventory records | kg | Each receipt and output movement; campaign reconciliation | Same representative period as the reference product, normally at least 12 consecutive months or a justified shorter campaign | All lines and storage areas serving the declared product | Sum grade- and product-specific movements, apply stock change, and normalize to 1,000 kg net saleable product | Calibration certificates, traceable tickets, batch genealogy, inventory reconciliation, and explanation of mass-balance residual |
-| `cp_energy_records` | `further_working_and_finishing` | purchased electricity and natural gas | submeter, invoice, furnace log, equipment operating record | meter id; opening reading; closing reading; timestamp; energy carrier; voltage; gas reference conditions; NCV; equipment id; operating time; product throughput | Read dedicated meters where available; otherwise reconcile invoice totals and allocate by documented equipment load and operating time | MJ for electricity; m3 for natural gas | Continuous or shift readings with monthly reconciliation | Same representative period as production records | All included equipment and directly associated treatment systems | Subtract exported or unrelated energy, assign included consumption by causal driver, convert electricity at 3.6 MJ/kWh, and normalize to reference flow | Meter calibration, invoices, supplier mix and voltage evidence, gas quality statement, downtime logs, and allocation worksheet |
-| `cp_water_chemical_records` | `further_working_and_finishing` | water, acids, alkali, and lubricant | water meter, purchase record, issue record, bath make-up log, stock record | substance identity; concentration; supplier; lot; mass or volume; opening stock; closing stock; bath id; make-up; purge; recovery; product batch | Meter water and reconcile each chemical formulation using purchases, issues, stock changes, and bath logs | kg water, retaining source m3 where metered; kg solution and kg active substance | Each delivery or issue with shift or batch bath logging; monthly reconciliation | Same representative period as production records | Every included water loop, chemical bath, and lubricant system | Exclude internal recirculation, convert water volume with documented density and reference conditions, calculate active substance from documented concentration, assign by treated product mass or bath throughput, and normalize to reference flow | Meter calibration, safety data sheet or certificate of analysis, purchase invoice, stocktake, bath analysis, and reconciliation |
-| `cp_coating_mass_balance` | `further_working_and_finishing` | zinc input, coating retained on product, zinc dross, and recovered zinc | weigh tickets, purchase and stock records, bath analysis, coating test | zinc receipt; opening bath stock; closing bath stock; dross mass; recovered splash mass; product mass; coated area; coating mass or thickness | Reconcile zinc-bearing inputs and outputs over the campaign and verify retained coating by product test | kg | Each material movement and coating test; campaign reconciliation | Same representative period as coated product records | Each included zinc-coating line | Sum zinc receipts and stock change, reconcile retained coating and zinc-bearing outputs, and normalize to reference flow | Calibrated scales, bath inventory, coating test reports, recovery tickets, and zinc mass-balance residual |
-| `cp_waste_emission_records` | `further_working_and_finishing` | wastes, wastewater, and direct air emissions | waste manifest, tank transfer, wastewater meter and sample, stack test, continuous monitor, documented emission calculation | stream identity; mass or volume; composition; pH; metals; fluoride; oil; solids; destination; concentration; gas flow; fuel data; factor source; control status | Measure transfers and monitored releases at the final foreground control boundary; calculate only from traceable collected activity data and documented factors | kg or m3 per stream | Each transfer; continuous monitoring or permit-compliant sampling; monthly reconciliation | Same representative period as production records, including normal operation and disclosed abnormal periods | Every included waste, water, and air-emission point | Keep streams segregated, subtract documented internal reuse only, calculate concentration-times-flow emissions, assign by causal process driver, and normalize to reference flow | Manifests, laboratory accreditation and detection limits, flowmeter calibration, stack-test reports, monitoring completeness, factor provenance, and control-equipment logs |
+| `cp_material_mass_balance` | `further_working_and_finishing` | steel feedstock, saleable product, scrap, and stock change | scale tickets, batch records, inventory records, inspection disposition | timestamp; batch; grade; product code; gross mass; tare; net mass; opening stock; closing stock; disposition; scale id | Calibrated scales reconciled to production and inventory records. Sum grade- and product-specific movements, apply stock change, and normalize to 1,000 kg net saleable product | kg | Each receipt and output movement; campaign reconciliation | Same representative period as the reference product, normally at least 12 consecutive months or a justified shorter campaign | All lines and storage areas serving the declared product | per 1000 kg reference flow | Calibration certificates, traceable tickets, batch genealogy, inventory reconciliation, and explanation of mass-balance residual |
+| `cp_energy_records` | `further_working_and_finishing` | purchased electricity and natural gas | submeter, invoice, furnace log, equipment operating record | meter id; opening reading; closing reading; timestamp; energy carrier; voltage; gas reference conditions; NCV; equipment id; operating time; product throughput | Read dedicated meters where available; otherwise reconcile invoice totals and allocate by documented equipment load and operating time. Subtract exported or unrelated energy, assign included consumption by causal driver, convert electricity at 3.6 MJ/kWh, and normalize to reference flow | MJ for electricity; m3 for natural gas | Continuous or shift readings with monthly reconciliation | Same representative period as production records | All included equipment and directly associated treatment systems | per 1000 kg reference flow | Meter calibration, invoices, supplier mix and voltage evidence, gas quality statement, downtime logs, and allocation worksheet |
+| `cp_water_chemical_records` | `further_working_and_finishing` | water, acids, alkali, and lubricant | water meter, purchase record, issue record, bath make-up log, stock record | substance identity; concentration; supplier; lot; mass or volume; opening stock; closing stock; bath id; make-up; purge; recovery; product batch | Meter water and reconcile each chemical formulation using purchases, issues, stock changes, and bath logs. Exclude internal recirculation, convert water volume with documented density and reference conditions, calculate active substance from documented concentration, assign by treated product mass or bath throughput, and normalize to reference flow | kg water, retaining source m3 where metered; kg solution and kg active substance | Each delivery or issue with shift or batch bath logging; monthly reconciliation | Same representative period as production records | Every included water loop, chemical bath, and lubricant system | per 1000 kg reference flow | Meter calibration, safety data sheet or certificate of analysis, purchase invoice, stocktake, bath analysis, and reconciliation |
+| `cp_coating_mass_balance` | `further_working_and_finishing` | zinc input, coating retained on product, zinc dross, and recovered zinc | weigh tickets, purchase and stock records, bath analysis, coating test | zinc receipt; opening bath stock; closing bath stock; dross mass; recovered splash mass; product mass; coated area; coating mass or thickness | Reconcile zinc-bearing inputs and outputs over the campaign and verify retained coating by product test. Sum zinc receipts and stock change, reconcile retained coating and zinc-bearing outputs, and normalize to reference flow | kg | Each material movement and coating test; campaign reconciliation | Same representative period as coated product records | Each included zinc-coating line | per 1000 kg reference flow | Calibrated scales, bath inventory, coating test reports, recovery tickets, and zinc mass-balance residual |
+| `cp_waste_emission_records` | `further_working_and_finishing` | wastes, wastewater, and direct air emissions | waste manifest, tank transfer, wastewater meter and sample, stack test, continuous monitor, documented emission calculation | stream identity; mass or volume; composition; pH; metals; fluoride; oil; solids; destination; concentration; gas flow; fuel data; factor source; control status | Measure transfers and monitored releases at the final foreground control boundary; calculate only from traceable collected activity data and documented factors. Keep streams segregated, subtract documented internal reuse only, calculate concentration-times-flow emissions, assign by causal process driver, and normalize to reference flow | kg or m3 per stream | Each transfer; continuous monitoring or permit-compliant sampling; monthly reconciliation | Same representative period as production records, including normal operation and disclosed abnormal periods | Every included waste, water, and air-emission point | per 1000 kg reference flow | Manifests, laboratory accreditation and detection limits, flowmeter calibration, stack-test reports, monitoring completeness, factor provenance, and control-equipment logs |
 
 ### Calculation Rules
 

@@ -36,11 +36,15 @@ The two families shall not be combined in one foreground process system and shal
 | How much | 1 kg net product, excluding packaging |
 | How well | Meets the declared formulation, physical state, soluble-solids or moisture specification, food-safety release criteria, and market specification |
 | How long or cycle | One completed manufacturing batch or campaign normalized to 1 kg released product |
-| reference_flow_link | Net mass of the single released product after final quality hold and before distribution |
+| reference_flow_link | `packaged_maple_syrup` |
+
+Use `packaged_maple_syrup` only for family B syrup. Select `packaged_maple_sugar` for family B solid sugar or `packaged_formulated_sugar` for family A. Exclude packaging from net released mass.
+
+Keep the flow identity of the selected output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Maple syrup |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +52,8 @@ The two families shall not be combined in one foreground process system and shal
 | Required qualifiers | product_family A or B; exact product name; cane sugar, beet sugar, or declared blend for Family A; flavouring and colouring status for Family A; syrup or solid_sugar for Family B; maple species or sap source; formulation code; drying applied or not; filtration technology; reverse osmosis applied or not; evaporator and heat technology; fuel types; packaging configuration; geography; reporting period |
 
 The concrete foreground data package shall use one exact product flow for its declared product. `Maple syrup` is the representative identity because no exact Tiangong UUID was resolved during authoring; the UUID gap is registered in the manifest and shall be closed before review or publication.
+
+Product and gate — Net mass of the single released product after final quality hold and before distribution
 
 ## 4. Measurement and Unit Rules
 
@@ -102,13 +108,15 @@ The concrete foreground data package shall use one exact product flow for its de
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Refined cane sugar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted mass; zero when only beet sugar is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_bom`
 
@@ -116,13 +124,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Refined beet sugar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted mass; zero when only cane sugar is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_bom`
 
@@ -130,13 +140,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Food flavouring preparation
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured formulation addition by exact commercial ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_bom`
 
@@ -144,13 +156,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Food colour additive
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured formulation addition by exact colour substance or preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_bom`
 
@@ -158,13 +172,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Silicon dioxide, food grade
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured formulation addition; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_bom`
 
@@ -172,13 +188,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Maltodextrin
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured carrier addition; not applicable when the purchased preparation contains no separately added carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_bom`
 
@@ -186,13 +204,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered or batch-weighed water added to liquid coating or formulation; not applicable for wholly dry mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_operations`
 
@@ -200,13 +220,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use for dosing, mixing, coating, conveying, ventilation, and drying when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_operations`
 
@@ -214,13 +236,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered purchased steam used in coating or drying; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_operations`
 
@@ -228,13 +252,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Thermal energy
 - Flow property / unit: Energy / MJ
 - Amount rule: metered purchased heat used in coating or drying; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_operations`
 
@@ -250,13 +276,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per batch or campaign.
+
 - Selected flow: Formulated refined sugar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted output after mixing/coating and after drying when drying applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch or campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_a_operations`
 
@@ -266,13 +294,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg formulated sugar output.
+
 - Selected flow: Off-spec formulated sugar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured spills, retained powder, coating overspray, rejects, and unrecovered start-up/shutdown sugar leaving as this single waste stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg formulated sugar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
 
@@ -288,13 +318,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Maple sap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted sap mass at the foreground gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 - Sources: `cornell-maple-beginners-notebook-2019`
@@ -303,13 +335,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Diatomaceous earth, food grade
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured filter-aid addition; not applicable when no filter aid is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 - Sources: `cornell-maple-beginners-notebook-2019`
@@ -318,13 +352,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Cellulose filter paper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured consumed filter-paper mass; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 - Sources: `penn-state-maple-syrup-production`
@@ -333,13 +369,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Polyester filter cloth
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured make-up mass allocated over documented service life; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_b_operations`
 - Sources: `penn-state-maple-syrup-production`
@@ -348,13 +386,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered water used for filter preparation, backwash, or product-contact processing, excluding separately recorded cleaning water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 
@@ -362,13 +402,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use for pumps, filtration, optional reverse osmosis, evaporation auxiliaries, and crystallization when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 - Sources: `checkoway-et-al-maple-footprint-2024`
@@ -377,13 +419,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered purchased steam for evaporation or crystallization; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 
@@ -391,13 +435,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Thermal energy
 - Flow property / unit: Energy / MJ
 - Amount rule: metered purchased heat for evaporation or crystallization; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 
@@ -413,13 +459,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per batch or campaign.
+
 - Selected flow: Maple syrup
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted syrup output after concentration and final filtration; not applicable for solid maple sugar after complete further conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch or campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 - Sources: `cornell-maple-beginners-notebook-2019`
@@ -428,13 +476,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per batch or campaign.
+
 - Selected flow: Granulated maple sugar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted sugar after syrup concentration, crystallization, stirring, and screening; applicable only to solid maple sugar
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch or campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_b_operations`
 - Sources: `cornell-maple-beginners-notebook-2019`
@@ -445,13 +495,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Sugar sand with spent diatomaceous earth
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured wet residue removed from syrup filtration; record sugar sand without filter aid as a separate dataset row when that is the actual waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
 - Sources: `penn-state-maple-syrup-production`
@@ -460,13 +512,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Spent cellulose filter paper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured discarded filter paper mass; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
 
@@ -474,13 +528,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Spent polyester filter cloth
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured discarded cloth mass allocated to its recorded service; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_release`
 
@@ -488,13 +544,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Wastewater from maple processing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered or mass-balanced process wastewater excluding separately recorded cleaning wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
 
@@ -502,13 +560,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Off-spec maple syrup
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured off-spec maple syrup; applicable only when Family B produces syrup
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
 
@@ -516,13 +576,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Off-spec maple sugar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured off-spec solid maple sugar; applicable only when Family B includes crystallization and solid-sugar finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
 
@@ -532,13 +594,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per 1 kg maple product output.
+
 - Selected flow: Water vapour to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: calculated from measured sap, product, liquid waste, and retained-water mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg maple product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_b_operations`
 
@@ -552,12 +616,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered to the selected route.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: measured quantity converted with documented net calorific value; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered to the selected route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_heat`
@@ -566,12 +632,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered to the selected route.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: measured quantity converted with documented net calorific value; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered to the selected route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_heat`
@@ -580,12 +648,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered to the selected route.
+
 - Selected flow: Distillate fuel oil
 - Flow property / unit: Energy / MJ
 - Amount rule: measured quantity converted with documented net calorific value; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered to the selected route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_heat`
@@ -595,12 +665,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered to the selected route.
+
 - Selected flow: Fuelwood
 - Flow property / unit: Energy / MJ
 - Amount rule: measured dry or as-fired mass converted with documented moisture and net calorific value; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered to the selected route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_heat`
@@ -610,13 +682,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per kg steam delivered.
+
 - Selected flow: Boiler feedwater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered make-up water entering on-site steam generation; not applicable for direct dry heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_heat`
 
@@ -624,13 +698,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered burner, fan, pump, feed, and control electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_heat`
 
@@ -646,13 +722,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per reporting period.
+
 - Selected flow: Steam from on-site boiler
 - Flow property / unit: Energy / MJ
 - Amount rule: measured delivered steam energy; not applicable when only direct heat is generated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_heat`
 
@@ -660,13 +738,15 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per reporting period.
+
 - Selected flow: Thermal energy from on-site combustion
 - Flow property / unit: Energy / MJ
 - Amount rule: measured or efficiency-calculated useful heat delivered; not applicable when only metered steam is transferred
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_heat`
 
@@ -676,12 +756,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered.
+
 - Selected flow: Wood ash from boiler
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured ash sent to the declared treatment; not applicable when fuelwood is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -692,12 +774,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: calculate separately from each fossil fuel energy input and applicable emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2006-stationary-combustion`
@@ -706,12 +790,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: calculate separately from fuelwood energy input and applicable emission factor; not applicable when fuelwood is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2006-stationary-combustion`
@@ -720,12 +806,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered.
+
 - Selected flow: Methane to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: sum fuel-specific methane emissions calculated from each combusted fuel and technology factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2006-stationary-combustion`
@@ -734,12 +822,14 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Source basis — per MJ useful heat or kg steam delivered.
+
 - Selected flow: Nitrous oxide to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: sum fuel-specific nitrous oxide emissions calculated from each combusted fuel and technology factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful heat or kg steam delivered
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2006-stationary-combustion`
@@ -759,7 +849,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: metered water attributable to selected-route cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -773,7 +863,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured formulated-product mass and concentration; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -787,7 +877,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured formulated-product mass and concentration; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -801,7 +891,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: submetered electricity for clean-in-place pumps and sanitation equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -815,7 +905,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: metered steam used for sanitation; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -839,7 +929,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: metered discharge or inlet-water mass balance, kept separate from maple-process wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -853,7 +943,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured wet mass with solids content and treatment destination; not applicable when treatment is off site and no sludge leaves the foreground
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -875,7 +965,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured transfer to packaging; applicable only to Family A
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -889,7 +979,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured transfer to packaging; applicable only to Family B syrup
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -903,7 +993,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured transfer to packaging; applicable only to Family B solid sugar
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -917,7 +1007,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured purchased mass allocated to released units; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -931,7 +1021,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured purchased mass allocated to released units; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -945,7 +1035,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured purchased mass allocated to released units; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -959,7 +1049,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured purchased mass allocated to released units; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -973,7 +1063,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured purchased mass allocated to released units; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -987,7 +1077,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured purchased mass allocated to released units; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1001,7 +1091,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: counted closure mass converted from verified unit mass; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1015,7 +1105,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: counted closure mass converted from verified unit mass; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1029,7 +1119,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: counted label mass converted from verified unit mass; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1043,7 +1133,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: purchased case mass allocated by packed units; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1057,7 +1147,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured film mass allocated by palletized released product; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1071,7 +1161,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: purchased or pooled pallet mass allocated by documented trips and released product; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1085,7 +1175,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: submetered filling, sealing, labelling, and palletizing electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1107,7 +1197,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured net released product; applicable only to Family A
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference amount 1 kg
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1116,12 +1206,16 @@ This card records the named atomic exchange for the stated route condition.
 
 This card records the named atomic exchange for the stated route condition.
 
+Measurement basis — measured net released product; applicable only to Family B syrup.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Maple syrup
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net released product; applicable only to Family B syrup
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference amount 1 kg
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1136,7 +1230,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured net released product; applicable only to Family B solid sugar
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference amount 1 kg
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1153,7 +1247,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured unrecovered Family A product lost at filling, sealing, inspection, and changeover
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1167,7 +1261,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured unrecovered maple syrup lost at filling, sealing, inspection, and changeover
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1181,7 +1275,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured unrecovered solid maple sugar lost at filling, sealing, inspection, and changeover
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1195,7 +1289,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected or broken glass packaging sent to its declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1209,7 +1303,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected PET packaging sent to its declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1223,7 +1317,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected HDPE packaging sent to its declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1237,7 +1331,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected cans and closures sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1251,7 +1345,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected kraft-paper food bags sent to their declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1265,7 +1359,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected paper labels sent to their declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1279,7 +1373,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected corrugated fibreboard boxes sent to their declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1293,7 +1387,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured rejected pouches and stretch film sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_release`
@@ -1307,7 +1401,7 @@ This card records the named atomic exchange for the stated route condition.
 - Amount rule: measured pallets leaving the reuse pool for treatment, allocated to the selected product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_release`
@@ -1329,13 +1423,13 @@ This card records the named atomic exchange for the stated route condition.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_route_a_bom` | `route_a_formulation` | each Family A ingredient | formulation and receipt records | ingredient identity; supplier; lot; accepted mass; addition mass; formulation code | reconcile controlled recipe, scale tickets, and inventory issues | kg | each batch | full declared reporting period | each formulation site and product | sum each ingredient separately and divide by accepted formulated output | calibrated scale records; recipe approval; supplier specification; inventory reconciliation |
-| `cp_route_a_operations` | `route_a_formulation` | water, electricity, steam, heat, and output | meter and batch records | meter start/end; batch id; drying status; input/output mass; moisture; rejects | submeter or allocate from documented physical driver | kg; kWh; MJ | each batch or meter interval | full declared reporting period | each formulation line | aggregate only batches of the same declared product and route | meter calibration; batch sheets; moisture tests; allocation worksheet |
-| `cp_route_b_operations` | `route_b_maple_processing` | sap, filtration materials, utilities, and maple outputs | scale, meter, and process records | sap mass; initial/final soluble solids; RO status; filter media; evaporation output; crystallization status; syrup/sugar mass | direct measurement with hydrometer/refractometer and equipment logs as applicable | kg; kWh; MJ | each boil or batch | complete declared maple campaign | each sugarhouse and technology route | aggregate only equivalent syrup or solid-sugar routes | instrument calibration; boil log; filter log; product release record |
-| `cp_fuel_and_heat` | `onsite_heat_generation` | each fuel and delivered heat/steam | invoice, tank, scale, moisture, and meter records | fuel identity; mass or volume; density; moisture; net calorific value; steam/heat delivery | reconcile purchases and inventory change; convert each fuel separately | kg; m3; MJ; kWh | each delivery and reporting interval | full declared reporting period | each combustion unit | calculate each fuel energy separately before summing delivered energy | invoices; tank/scale calibration; calorific-value source; boiler meter; efficiency evidence |
-| `cp_cleaning` | `equipment_cleaning` | water, cleaning agents, energy, wastewater | clean-in-place and sanitation logs | route served; water; chemical product; concentration; electricity; steam; discharge | meter, weigh, or use validated dosing records | kg; kWh; MJ | each cleaning event | full declared reporting period | each shared or dedicated cleaning system | direct assignment first; otherwise apply declared physical allocation driver | cleaning log; dosing calibration; chemical specification; discharge meter |
-| `cp_packaging` | `packaging` | each packaging component and packaging energy | purchase, specification, count, and line records | material identity; unit mass; units used; rejects; reuse trips; electricity | verify component mass and reconcile purchases, stocks, and packed units | kg; count; kWh | each packaging lot and reporting interval | full declared reporting period | each packaging line and product | calculate each component separately per kg net released product | supplier specification; sample weighing; stock reconciliation; line meter |
-| `cp_waste_and_release` | all | products, losses, residues, wastewater, sludge, ash, and packaging wastes | scale, discharge, treatment, and release records | stream identity; wet mass; dry solids when relevant; destination; released product mass | weigh or meter each stream and reconcile with mass balance | kg | each batch or disposal event | full declared reporting period | each site and product | keep streams separate by physical identity and destination | scale/meter calibration; waste transfer note; product release; mass-balance worksheet |
+| `cp_route_a_bom` | `route_a_formulation` | each Family A ingredient | formulation and receipt records | ingredient identity; supplier; lot; accepted mass; addition mass; formulation code | reconcile controlled recipe, scale tickets, and inventory issues. sum each ingredient separately and divide by accepted formulated output | kg | each batch | full declared reporting period | each formulation site and product | per 1 kg reference flow | calibrated scale records; recipe approval; supplier specification; inventory reconciliation |
+| `cp_route_a_operations` | `route_a_formulation` | water, electricity, steam, heat, and output | meter and batch records | meter start/end; batch id; drying status; input/output mass; moisture; rejects | submeter or allocate from documented physical driver. aggregate only batches of the same declared product and route | kg; kWh; MJ | each batch or meter interval | full declared reporting period | each formulation line | per 1 kg reference flow | meter calibration; batch sheets; moisture tests; allocation worksheet |
+| `cp_route_b_operations` | `route_b_maple_processing` | sap, filtration materials, utilities, and maple outputs | scale, meter, and process records | sap mass; initial/final soluble solids; RO status; filter media; evaporation output; crystallization status; syrup/sugar mass | direct measurement with hydrometer/refractometer and equipment logs as applicable. aggregate only equivalent syrup or solid-sugar routes | kg; kWh; MJ | each boil or batch | complete declared maple campaign | each sugarhouse and technology route | per 1 kg reference flow | instrument calibration; boil log; filter log; product release record |
+| `cp_fuel_and_heat` | `onsite_heat_generation` | each fuel and delivered heat/steam | invoice, tank, scale, moisture, and meter records | fuel identity; mass or volume; density; moisture; net calorific value; steam/heat delivery | reconcile purchases and inventory change; convert each fuel separately. calculate each fuel energy separately before summing delivered energy | kg; m3; MJ; kWh | each delivery and reporting interval | full declared reporting period | each combustion unit | per 1 kg reference flow | invoices; tank/scale calibration; calorific-value source; boiler meter; efficiency evidence |
+| `cp_cleaning` | `equipment_cleaning` | water, cleaning agents, energy, wastewater | clean-in-place and sanitation logs | route served; water; chemical product; concentration; electricity; steam; discharge | meter, weigh, or use validated dosing records. direct assignment first; otherwise apply declared physical allocation driver | kg; kWh; MJ | each cleaning event | full declared reporting period | each shared or dedicated cleaning system | per 1 kg reference flow | cleaning log; dosing calibration; chemical specification; discharge meter |
+| `cp_packaging` | `packaging` | each packaging component and packaging energy | purchase, specification, count, and line records | material identity; unit mass; units used; rejects; reuse trips; electricity | verify component mass and reconcile purchases, stocks, and packed units. calculate each component separately per kg net released product | kg; count; kWh | each packaging lot and reporting interval | full declared reporting period | each packaging line and product | per 1 kg reference flow | supplier specification; sample weighing; stock reconciliation; line meter |
+| `cp_waste_and_release` | all | products, losses, residues, wastewater, sludge, ash, and packaging wastes | scale, discharge, treatment, and release records | stream identity; wet mass; dry solids when relevant; destination; released product mass | weigh or meter each stream and reconcile with mass balance. keep streams separate by physical identity and destination | kg | each batch or disposal event | full declared reporting period | each site and product | per 1 kg reference flow | scale/meter calibration; waste transfer note; product release; mass-balance worksheet |
 
 ### Calculation Rules
 
@@ -1346,6 +1440,8 @@ This card records the named atomic exchange for the stated route condition.
 | `calc_combustion_emissions` | CO2, CH4, and N2O | emission by gas and fuel = fuel energy × applicable fuel/technology emission factor; sum only after retaining fuel-resolved calculations | MJ by fuel; emission factor by gas and fuel | kg CO2 fossil; kg CO2 biogenic; kg CH4; kg N2O | `ipcc-2006-stationary-combustion` |
 | `calc_mass_balance` | each selected route | mass-balance difference = total measured mass inputs - products - separately measured wastes - wastewater - accounted evaporation or retained water; investigate unexplained differences | ingredient or sap inputs; water; products; wastes; wastewater; water vapour | route mass-balance residual |  |
 | `calc_packaging_mass` | each packaging component | component mass = verified unit mass × consumed units, adjusted for documented reusable trips where applicable | unit mass; units consumed; reuse trips; released product | kg component per 1 kg product | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `packaged_maple_syrup` for family B syrup, `packaged_maple_sugar` for family B solid sugar and `packaged_formulated_sugar` for family A. Measure only the released net contents. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

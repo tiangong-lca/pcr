@@ -33,11 +33,11 @@ The reference product is 1 kg net conforming cattle edible offal at the facility
 | How much | 1 kg |
 | How well | Passed applicable food-safety and product release requirements; packaging mass excluded |
 | How long or cycle | One production lot through facility-gate release |
-| reference_flow_link | Exact public Tiangong Product flow at state 100 and version 01.01.000 |
+| reference_flow_link | `cattle_edible_offal_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Edible offal of cattle, fresh, chilled or frozen `a6673976-2ef4-4502-b9f5-bbc57099bb40` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The reference product is 1 kg net conforming cattle edible offal at the facility
 | Required qualifiers | CPC 21151; cattle species; complete organ composition and each component mass; exactly one market state; net product mass; production site; production period; conditioning technology; storage duration; packaging composition reported separately |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — Exact public Tiangong Product flow at state 100 and version 01.01.000
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -116,7 +120,7 @@ The animal input crosses the foreground boundary after inbound transport ends at
 - Amount rule: Record calibrated live mass entering the receiving area for accepted and rejected cattle.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -134,7 +138,7 @@ Electricity operates receiving, inspection, gates, lighting, and directly associ
 - Amount rule: Record the receiving-area submeter; calculate a lot share only from metered use and a documented activity driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -152,7 +156,7 @@ Water crosses the process boundary for cattle watering and receiving-area operat
 - Amount rule: Record metered water supplied to receiving and lairage for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -178,7 +182,7 @@ This intermediate output transfers accepted cattle to slaughter and is not the C
 - Amount rule: Record calibrated live mass released from receiving to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -198,7 +202,7 @@ Manure removed from lairage is a specific solid waste stream.
 - Amount rule: Record separately collected wet mass using weighed containers and tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -216,7 +220,7 @@ Wash water leaving receiving and lairage is recorded as one specific wastewater 
 - Amount rule: Record the dedicated wastewater meter or calculate volume from matched wash-water records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -244,7 +248,7 @@ This intermediate connects receiving to the slaughter and evisceration line.
 - Amount rule: Use the measured accepted-cattle transfer from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_inputs`
@@ -262,7 +266,7 @@ Electricity operates stunning, hoisting, conveyors, pumps, ventilation, and sepa
 - Amount rule: Record the slaughter and evisceration submeter; allocate shared use only from metered equipment activity.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_separation_inputs`
@@ -280,7 +284,7 @@ This water excludes water assigned to later organ washing and facility cleaning.
 - Amount rule: Record metered water supplied directly to slaughter, evisceration, organ separation, and carcass washing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_inputs`
@@ -306,7 +310,7 @@ The dressed carcass is a separate co-product outside the CPC 21151 reference pro
 - Amount rule: Record hot dressed-carcass mass on a calibrated scale.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -324,7 +328,7 @@ The cattle hide is a co-product only when destination evidence establishes produ
 - Amount rule: Record calibrated hide mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -342,7 +346,7 @@ Recovered blood is kept separate from waste blood.
 - Amount rule: Record calibrated blood mass collected hygienically for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -360,7 +364,7 @@ Recovered fat is a distinct co-product outside the reference product.
 - Amount rule: Record calibrated slaughter-fat mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -378,7 +382,7 @@ The separated liver crosses from slaughter and evisceration into the preparation
 - Amount rule: Record calibrated mass of the separated liver transferred to edible-offal preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -396,7 +400,7 @@ The separated heart crosses from slaughter and evisceration into the preparation
 - Amount rule: Record calibrated mass of the separated heart transferred to edible-offal preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -414,7 +418,7 @@ The separated kidney crosses from slaughter and evisceration into the preparatio
 - Amount rule: Record calibrated mass of the separated kidney transferred to edible-offal preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -432,7 +436,7 @@ The separated tongue crosses from slaughter and evisceration into the preparatio
 - Amount rule: Record calibrated mass of the separated tongue transferred to edible-offal preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -450,7 +454,7 @@ The separated stomach crosses from slaughter and evisceration into the preparati
 - Amount rule: Record calibrated mass of the separated stomach transferred to edible-offal preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -468,7 +472,7 @@ The separated small intestine crosses from slaughter and evisceration into the p
 - Amount rule: Record calibrated mass of the separated small intestine transferred to edible-offal preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -486,7 +490,7 @@ The separated large intestine crosses from slaughter and evisceration into the p
 - Amount rule: Record calibrated mass of the separated large intestine transferred to edible-offal preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -506,7 +510,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass rejected from productive use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -524,7 +528,7 @@ Stomach contents are kept separate from organ tissue and wastewater.
 - Amount rule: Record separately collected wet mass removed from cattle stomachs.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -542,7 +546,7 @@ Small-intestinal contents are recorded separately from large-intestinal contents
 - Amount rule: Record separately collected wet mass removed from the small intestine.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -560,7 +564,7 @@ Large-intestinal contents are recorded separately from small-intestinal contents
 - Amount rule: Record separately collected wet mass removed from the large intestine.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -578,7 +582,7 @@ Bile waste is one chemically and physically distinct slaughter stream.
 - Amount rule: Record calibrated bile mass collected for waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -596,7 +600,7 @@ Gallbladder tissue is recorded separately from bile.
 - Amount rule: Record calibrated gallbladder tissue mass dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -614,7 +618,7 @@ Urinary-bladder tissue is one specific non-edible residual stream.
 - Amount rule: Record calibrated urinary-bladder tissue mass dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -632,7 +636,7 @@ This wastewater carries concentrated aqueous load from bleeding, evisceration, a
 - Amount rule: Record a dedicated flow meter or calculate volume from matched process-water and retained-water records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_separation_outputs`
@@ -652,7 +656,7 @@ Ammonia is one substance-specific direct air release from the slaughter area.
 - Amount rule: Calculate released mass from measured exhaust flow and temporally matched ammonia concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air`
@@ -670,7 +674,7 @@ Hydrogen sulfide is recorded separately from ammonia.
 - Amount rule: Calculate released mass from measured exhaust flow and temporally matched hydrogen sulfide concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air`
@@ -696,7 +700,7 @@ This organ-specific intermediate connects slaughter separation to trimming, wash
 - Amount rule: Use the calibrated separated-liver transfer record from the slaughter process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -714,7 +718,7 @@ This organ-specific intermediate connects slaughter separation to trimming, wash
 - Amount rule: Use the calibrated separated-heart transfer record from the slaughter process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -732,7 +736,7 @@ This organ-specific intermediate connects slaughter separation to trimming, wash
 - Amount rule: Use the calibrated separated-kidney transfer record from the slaughter process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -750,7 +754,7 @@ This organ-specific intermediate connects slaughter separation to trimming, wash
 - Amount rule: Use the calibrated separated-tongue transfer record from the slaughter process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -768,7 +772,7 @@ This organ-specific intermediate connects slaughter separation to trimming, wash
 - Amount rule: Use the calibrated separated-stomach transfer record from the slaughter process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -786,7 +790,7 @@ This organ-specific intermediate connects slaughter separation to trimming, wash
 - Amount rule: Use the calibrated separated-small intestine transfer record from the slaughter process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -804,7 +808,7 @@ This organ-specific intermediate connects slaughter separation to trimming, wash
 - Amount rule: Use the calibrated separated-large intestine transfer record from the slaughter process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -822,7 +826,7 @@ Electricity serves trimming, washing, inspection, conveyors, pumps, and directly
 - Amount rule: Record the offal-preparation submeter; allocate shared use only from documented equipment activity.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_inputs`
@@ -840,7 +844,7 @@ This water excludes facility-cleaning water assigned to the cleaning process.
 - Amount rule: Record metered water supplied directly to organ washing and preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -866,7 +870,7 @@ This liver is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the liver component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -884,7 +888,7 @@ This heart is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the heart component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -902,7 +906,7 @@ This kidney is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the kidney component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -920,7 +924,7 @@ This tongue is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the tongue component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -938,7 +942,7 @@ This stomach is one separately measured component of the cattle edible-offal pro
 - Amount rule: Record calibrated net mass of the stomach component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -956,7 +960,7 @@ This small intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the small intestine component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -974,7 +978,7 @@ This large intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the large intestine component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -994,7 +998,7 @@ Rejected tissue removed from the liver is one organ-specific waste stream.
 - Amount rule: Record calibrated wet mass removed from the liver during trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -1012,7 +1016,7 @@ Rejected tissue removed from the heart is one organ-specific waste stream.
 - Amount rule: Record calibrated wet mass removed from the heart during trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -1030,7 +1034,7 @@ Rejected tissue removed from the kidney is one organ-specific waste stream.
 - Amount rule: Record calibrated wet mass removed from the kidney during trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -1048,7 +1052,7 @@ Rejected tissue removed from the tongue is one organ-specific waste stream.
 - Amount rule: Record calibrated wet mass removed from the tongue during trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -1066,7 +1070,7 @@ Rejected tissue removed from the stomach is one organ-specific waste stream.
 - Amount rule: Record calibrated wet mass removed from the stomach during trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -1084,7 +1088,7 @@ Rejected tissue removed from the small intestine is one organ-specific waste str
 - Amount rule: Record calibrated wet mass removed from the small intestine during trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -1102,7 +1106,7 @@ Rejected tissue removed from the large intestine is one organ-specific waste str
 - Amount rule: Record calibrated wet mass removed from the large intestine during trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_organ_components`
@@ -1120,7 +1124,7 @@ This wastewater leaves organ trimming and washing for treatment.
 - Amount rule: Record a dedicated flow meter or calculate volume from matched organ-washing water records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_organ_components`
@@ -1148,7 +1152,7 @@ This organ-specific input enters the selected chilled or frozen route; the fresh
 - Amount rule: Use the measured prepared fresh liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1166,7 +1170,7 @@ This organ-specific input enters the selected chilled or frozen route; the fresh
 - Amount rule: Use the measured prepared fresh heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1184,7 +1188,7 @@ This organ-specific input enters the selected chilled or frozen route; the fresh
 - Amount rule: Use the measured prepared fresh kidney mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1202,7 +1206,7 @@ This organ-specific input enters the selected chilled or frozen route; the fresh
 - Amount rule: Use the measured prepared fresh tongue mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1220,7 +1224,7 @@ This organ-specific input enters the selected chilled or frozen route; the fresh
 - Amount rule: Use the measured prepared fresh stomach mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1238,7 +1242,7 @@ This organ-specific input enters the selected chilled or frozen route; the fresh
 - Amount rule: Use the measured prepared fresh small intestine mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1256,7 +1260,7 @@ This organ-specific input enters the selected chilled or frozen route; the fresh
 - Amount rule: Use the measured prepared fresh large intestine mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1274,7 +1278,7 @@ This electricity row applies only to chilling equipment.
 - Amount rule: Record the chiller submeter and calculate the lot share from metered operation and product residence time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_records`
@@ -1292,7 +1296,7 @@ This electricity row applies only to freezing equipment.
 - Amount rule: Record the freezer submeter and calculate the lot share from metered operation and product residence time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_records`
@@ -1310,7 +1314,7 @@ Cold-system water includes documented defrost or equipment water supplied inside
 - Amount rule: Record metered water used directly by the cold system, excluding facility-cleaning water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1328,7 +1332,7 @@ R717 is recorded as one refrigerant species and one circuit-specific make-up exc
 - Amount rule: Calculate make-up mass from purchase, cylinder, service, and refrigeration-system inventory records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1346,7 +1350,7 @@ R744 is recorded as one refrigerant species and one circuit-specific make-up exc
 - Amount rule: Calculate make-up mass from purchase, cylinder, service, and refrigeration-system inventory records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1364,7 +1368,7 @@ R290 is recorded as one refrigerant species and one circuit-specific make-up exc
 - Amount rule: Calculate make-up mass from purchase, cylinder, service, and refrigeration-system inventory records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1390,7 +1394,7 @@ This liver is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the liver component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1408,7 +1412,7 @@ This heart is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the heart component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1426,7 +1430,7 @@ This kidney is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the kidney component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1444,7 +1448,7 @@ This tongue is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the tongue component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1462,7 +1466,7 @@ This stomach is one separately measured component of the cattle edible-offal pro
 - Amount rule: Record calibrated net mass of the stomach component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1480,7 +1484,7 @@ This small intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the small intestine component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1498,7 +1502,7 @@ This large intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the large intestine component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1516,7 +1520,7 @@ This liver is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the liver component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1534,7 +1538,7 @@ This heart is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the heart component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1552,7 +1556,7 @@ This kidney is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the kidney component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1570,7 +1574,7 @@ This tongue is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the tongue component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1588,7 +1592,7 @@ This stomach is one separately measured component of the cattle edible-offal pro
 - Amount rule: Record calibrated net mass of the stomach component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1606,7 +1610,7 @@ This small intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the small intestine component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1624,7 +1628,7 @@ This large intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the large intestine component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1644,7 +1648,7 @@ Defrost wastewater is one specific aqueous waste stream.
 - Amount rule: Record the defrost drain meter or calculate volume from metered defrost water less documented evaporation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_records`
@@ -1662,7 +1666,7 @@ Condensate leaving the cold system is recorded separately from defrost wastewate
 - Amount rule: Record the dedicated condensate drain meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -1682,7 +1686,7 @@ The direct release is the same chemical species as the R717 make-up flow.
 - Amount rule: Calculate loss from the reconciled R717 circuit inventory and match it to leak and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1700,7 +1704,7 @@ The direct release is the same chemical species as the R744 make-up flow.
 - Amount rule: Calculate loss from the reconciled R744 circuit inventory and match it to leak and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1718,7 +1722,7 @@ The direct release is the same chemical species as the R290 make-up flow.
 - Amount rule: Calculate loss from the reconciled R290 circuit inventory and match it to leak and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1744,7 +1748,7 @@ This liver is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the liver component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1762,7 +1766,7 @@ This heart is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the heart component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1780,7 +1784,7 @@ This kidney is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the kidney component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1798,7 +1802,7 @@ This tongue is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the tongue component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1816,7 +1820,7 @@ This stomach is one separately measured component of the cattle edible-offal pro
 - Amount rule: Record calibrated net mass of the stomach component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1834,7 +1838,7 @@ This small intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the small intestine component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1852,7 +1856,7 @@ This large intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the large intestine component in the fresh state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1870,7 +1874,7 @@ This liver is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the liver component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1888,7 +1892,7 @@ This heart is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the heart component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1906,7 +1910,7 @@ This kidney is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the kidney component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1924,7 +1928,7 @@ This tongue is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the tongue component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1942,7 +1946,7 @@ This stomach is one separately measured component of the cattle edible-offal pro
 - Amount rule: Record calibrated net mass of the stomach component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1960,7 +1964,7 @@ This small intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the small intestine component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1978,7 +1982,7 @@ This large intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the large intestine component in the chilled state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -1996,7 +2000,7 @@ This liver is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the liver component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -2014,7 +2018,7 @@ This heart is one separately measured component of the cattle edible-offal produ
 - Amount rule: Record calibrated net mass of the heart component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -2032,7 +2036,7 @@ This kidney is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the kidney component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -2050,7 +2054,7 @@ This tongue is one separately measured component of the cattle edible-offal prod
 - Amount rule: Record calibrated net mass of the tongue component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -2068,7 +2072,7 @@ This stomach is one separately measured component of the cattle edible-offal pro
 - Amount rule: Record calibrated net mass of the stomach component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -2086,7 +2090,7 @@ This small intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the small intestine component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -2104,7 +2108,7 @@ This large intestine is one separately measured component of the cattle edible-o
 - Amount rule: Record calibrated net mass of the large intestine component in the frozen state and link it to the declared reference-product composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_composition`
@@ -2122,7 +2126,7 @@ This electricity serves packaging and release equipment.
 - Amount rule: Record the packaging-line submeter and calculate the lot share from metered operation time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2140,7 +2144,7 @@ This electricity row applies only to chilled product storage through release.
 - Amount rule: Record the chilled-store submeter and calculate the lot share from measured occupancy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2158,7 +2162,7 @@ This electricity row applies only to frozen product storage through release.
 - Amount rule: Record the frozen-store submeter and calculate the lot share from measured occupancy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2176,7 +2180,7 @@ LDPE film is one specific packaging material and its mass is excluded from refer
 - Amount rule: Calculate consumed film mass from the product-specific BoM and issued-minus-returned roll mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2194,7 +2198,7 @@ Corrugated fibreboard is recorded separately from polymer, paper, and wood packa
 - Amount rule: Calculate consumed box mass from the product-specific BoM, box count, and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2212,7 +2216,7 @@ Paper labels are recorded separately from fibreboard boxes.
 - Amount rule: Calculate label mass from applied label count and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2230,7 +2234,7 @@ Wood pallets are recorded as one distinct reusable packaging component.
 - Amount rule: Calculate pallet mass from pallet count, verified unit mass, and documented reuse cycles.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2251,12 +2255,14 @@ Wood pallets are recorded as one distinct reusable packaging component.
 
 This is the CPC 21151 quantitative reference output after composition assembly, packaging, storage, quality release, and net-mass determination.
 
+Output measurement — Record 1 kg net conforming cattle edible offal released at the facility gate; exclude packaging mass and require the organ composition and one market state.
+
 - Selected flow: Edible offal of cattle, fresh, chilled or frozen `a6673976-2ef4-4502-b9f5-bbc57099bb40`
 - Flow property / unit: Mass / kg
-- Amount rule: Record 1 kg net conforming cattle edible offal released at the facility gate; exclude packaging mass and require the organ composition and one market state.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2276,7 +2282,7 @@ Rejected liver is kept separate from accepted composition mass and from every pa
 - Amount rule: Record calibrated mass of the liver rejected during packaging, storage, or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2294,7 +2300,7 @@ Rejected heart is kept separate from accepted composition mass and from every pa
 - Amount rule: Record calibrated mass of the heart rejected during packaging, storage, or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2312,7 +2318,7 @@ Rejected kidney is kept separate from accepted composition mass and from every p
 - Amount rule: Record calibrated mass of the kidney rejected during packaging, storage, or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2330,7 +2336,7 @@ Rejected tongue is kept separate from accepted composition mass and from every p
 - Amount rule: Record calibrated mass of the tongue rejected during packaging, storage, or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2348,7 +2354,7 @@ Rejected stomach is kept separate from accepted composition mass and from every 
 - Amount rule: Record calibrated mass of the stomach rejected during packaging, storage, or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2366,7 +2372,7 @@ Rejected small intestine is kept separate from accepted composition mass and fro
 - Amount rule: Record calibrated mass of the small intestine rejected during packaging, storage, or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2384,7 +2390,7 @@ Rejected large intestine is kept separate from accepted composition mass and fro
 - Amount rule: Record calibrated mass of the large intestine rejected during packaging, storage, or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2402,7 +2408,7 @@ LDPE waste is one material-specific packaging waste stream.
 - Amount rule: Record calibrated LDPE film offcut and rejected-film mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2420,7 +2426,7 @@ Fibreboard waste is recorded separately from paper, polymer, and wood waste.
 - Amount rule: Record calibrated damaged-box and fibreboard-offcut mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -2438,7 +2444,7 @@ Paper-label waste is recorded separately from fibreboard waste.
 - Amount rule: Calculate rejected-label mass from count and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste`
@@ -2456,7 +2462,7 @@ Damaged wood pallets are one specific packaging waste stream.
 - Amount rule: Calculate retired pallet mass from verified unit mass and documented lot use.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste`
@@ -2484,7 +2490,7 @@ Electricity operates cleaning pumps, pressure washers, dosing equipment, and ven
 - Amount rule: Record the cleaning-system submeter and calculate the lot share from metered hygiene-cycle operation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -2502,7 +2508,7 @@ Cleaning water is kept separate from process water recorded in production stages
 - Amount rule: Record the cleaning-water meter for hygiene cycles assigned to the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -2520,7 +2526,7 @@ Purchased steam is one imported heat carrier and is not combined with on-site bo
 - Amount rule: Calculate delivered steam energy from supplier meter data and documented steam condition.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -2538,7 +2544,7 @@ Purchased hot water is separate from purchased steam and on-site fuel.
 - Amount rule: Calculate delivered hot-water energy from metered mass or volume and measured temperature change.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -2556,7 +2562,7 @@ Natural gas is one on-site heat-generation route and must not duplicate purchase
 - Amount rule: Calculate energy from the calibrated gas meter and period-matched supplier quality data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -2574,7 +2580,7 @@ Diesel is one on-site heat-generation route and must not duplicate purchased hea
 - Amount rule: Calculate energy from calibrated tank or purchase records and a documented fuel-property record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -2592,7 +2598,7 @@ Liquefied petroleum gas is one on-site heat-generation route and must not duplic
 - Amount rule: Calculate energy from calibrated tank or purchase records and a documented fuel-property record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -2610,7 +2616,7 @@ Sodium hydroxide is one chemical species.
 - Amount rule: Record issued mass from chemical stock and dosing records for assigned hygiene cycles.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -2628,7 +2634,7 @@ Sodium hypochlorite is recorded separately from sodium hydroxide.
 - Amount rule: Record issued mass from chemical stock and dosing records for assigned hygiene cycles.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -2656,7 +2662,7 @@ Routine cleaning wastewater is one distinct stream sent to treatment or an off-s
 - Amount rule: Record the routine cleaning-drain meter for water not classified as high-organic-load wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -2674,7 +2680,7 @@ This stream carries concentrated blood, fat, or tissue residues from hygiene ope
 - Amount rule: Record the segregated high-load drain meter or calculate volume from matched wash-water records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -2694,7 +2700,7 @@ Fossil carbon dioxide is one direct substance-specific combustion release.
 - Amount rule: Calculate mass from measured on-site fuel use and a documented fuel-specific carbon balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -2712,7 +2718,7 @@ Nitrogen monoxide is recorded separately from nitrogen dioxide.
 - Amount rule: Calculate mass from direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -2730,7 +2736,7 @@ Nitrogen dioxide is recorded separately from nitrogen monoxide.
 - Amount rule: Calculate mass from direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -2748,7 +2754,7 @@ Sulfur dioxide is one substance-specific direct release.
 - Amount rule: Calculate mass from measured fuel use and documented sulfur content or direct measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -2766,7 +2772,7 @@ Fine particulate matter is recorded in the stated aerodynamic size fraction.
 - Amount rule: Calculate mass from direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -2784,7 +2790,7 @@ Coarse particulate matter is separate from the below-2.5-micrometre fraction.
 - Amount rule: Calculate mass from direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -2810,7 +2816,7 @@ Electricity operates pumps, aeration, separation, and sludge handling.
 - Amount rule: Record the treatment-plant submeter and calculate the lot share from metered treated volume or pollutant load.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -2828,7 +2834,7 @@ This input excludes wastewater being treated and reclaimed-water recirculation.
 - Amount rule: Record metered clean water used for reagent preparation or equipment operation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -2846,7 +2852,7 @@ Calcium hydroxide is one precipitation or pH-control reagent.
 - Amount rule: Record issued mass from treatment-chemical stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -2864,7 +2870,7 @@ Aluminium sulfate is one phosphorus-precipitation reagent.
 - Amount rule: Record issued mass from treatment-chemical stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -2882,7 +2888,7 @@ Ferric chloride is one phosphorus-precipitation reagent.
 - Amount rule: Record issued mass from treatment-chemical stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -2902,7 +2908,7 @@ Routine wastewater remains separate from high-organic-load wastewater.
 - Amount rule: Sum metered routine wastewater transfers entering on-site treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -2920,7 +2926,7 @@ High-organic-load wastewater is one distinct treatment input.
 - Amount rule: Sum metered high-organic-load wastewater transfers entering on-site treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -2944,7 +2950,7 @@ Treated water is a product output only when quality and destination evidence dem
 - Amount rule: Record the reclaimed-water meter at transfer to an approved productive use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -2964,7 +2970,7 @@ This waste flow is a sewer or off-site-treatment transfer, not a direct surface-
 - Amount rule: Record the final sewer-discharge meter after on-site treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -2982,7 +2988,7 @@ Screening solids are separate from grease skim and sludge.
 - Amount rule: Record wet mass removed by screens and dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -3000,7 +3006,7 @@ Grease skim is separate from biological and chemical sludge.
 - Amount rule: Record wet mass removed by grease separation or flotation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -3018,7 +3024,7 @@ Biological sludge is one distinct treatment residue.
 - Amount rule: Record wet mass and measured dry-matter fraction of biological sludge leaving treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -3036,7 +3042,7 @@ Chemical-precipitation sludge is separate from biological sludge.
 - Amount rule: Record wet mass and measured dry-matter fraction of chemical-precipitation sludge.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -3056,7 +3062,7 @@ COD is one monitored direct water-release parameter.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched COD concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -3074,7 +3080,7 @@ BOD5 is recorded separately from COD.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched BOD5 concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -3092,7 +3098,7 @@ Total nitrogen is one monitored direct water-release parameter.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched total-nitrogen concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -3110,7 +3116,7 @@ Total phosphorus is one monitored direct water-release parameter.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched total-phosphorus concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -3128,7 +3134,7 @@ Total suspended solids are recorded separately from oxygen-demand and nutrient p
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched suspended-solids concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -3146,7 +3152,7 @@ Ammonia is one substance-specific direct air release from treatment.
 - Amount rule: Calculate released mass from measured exhaust flow and temporally matched ammonia concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_air`
@@ -3164,7 +3170,7 @@ Hydrogen sulfide is recorded separately from ammonia.
 - Amount rule: Calculate released mass from measured exhaust flow and temporally matched hydrogen sulfide concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming cattle edible offal at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_air`
@@ -3188,30 +3194,32 @@ Hydrogen sulfide is recorded separately from ammonia.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `cattle_receiving` | live cattle, receiving utilities, accepted transfer, manure, and lairage wastewater | scale ticket; acceptance log; utility meter; waste record | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | Reconcile calibrated measurements and destination records to the production lot. | kg; m3; kWh | each lot | full study period | receiving and lairage | sum each row_id once; allocate shared electricity by documented activity | calibration certificates; signed acceptance and destination records; meter reconciliation |
-| `cp_separation_inputs` | `slaughter_offal_separation` | accepted cattle, separation electricity, and process water | transfer record; electricity meter; water meter | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | Link accepted-cattle transfer and calibrated utility meters to the slaughter lot. | kg; kWh; m3 | each lot | full study period | slaughter and evisceration line | sum direct records; allocate shared meters by documented equipment activity | transfer reconciliation; meter calibration; operating log |
-| `cp_separation_outputs` | `slaughter_offal_separation` | carcass, co-products, organ intermediates, residuals, and slaughter wastewater | scale record; inspection log; destination record; wastewater meter | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | Weigh each physical output separately and establish product or waste status before aggregation. | kg; m3 | each lot | full study period | slaughter and offal-separation area | sum each row_id once; prohibit overlap between productive and waste destinations | scale calibration; inspection record; destination evidence; mass balance |
-| `cp_slaughter_air` | `slaughter_offal_separation` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to exhaust flow and slaughter operation. | kg | monitoring campaign and material change | representative operation within study period | slaughter air-release points | integrate each measured substance mass flow over applicable operating time | laboratory report; method; instrument calibration |
-| `cp_preparation_inputs` | `offal_preparation` | untrimmed organ inputs, preparation electricity, and wash water | transfer scale; utility meter; preparation log | timestamp; lot_id; organ_identity; mass; meter_id; opening_reading; closing_reading | Link every organ-specific transfer and utility record to the preparation lot. | kg; kWh; m3 | each lot | full study period | organ-preparation area | sum each row_id once; allocate shared utilities by documented operation | scale and meter calibration; transfer and preparation records |
-| `cp_organ_components` | `offal_preparation` | fresh organ components, organ-specific trimming waste, and washing wastewater | component scale; inspection record; waste scale; wastewater meter | timestamp; lot_id; organ_identity; accepted_mass; rejected_mass; market_state; destination | Measure accepted and rejected mass separately for every organ identity. | kg; m3 | each lot | full study period | organ-preparation area | sum each organ row once and reconcile organ input to accepted and rejected outputs | scale calibration; food-safety inspection; destination record; mass balance |
-| `cp_conditioning_records` | `temperature_conditioning` | fresh inputs, chilled outputs, frozen outputs, cold-system utilities, and aqueous waste | transfer scale; electricity meter; water meter; temperature and residence log; drain meter | timestamp; lot_id; organ_identity; market_state; mass; meter_reading; temperature; residence_time; drain_volume | Link each organ and declared state to cold-system activity and transfer records. | kg; kWh; m3 | each lot | full study period | chiller and freezer | sum each state-specific row once; prevent fresh, chilled, and frozen state mixing | scale and meter calibration; temperature log; state release record |
-| `cp_refrigerant_inventory` | `temperature_conditioning` | R717, R744, and R290 make-up and releases | purchase; cylinder stock; service log; leak record; circuit inventory | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | Reconcile each refrigerant species and circuit independently. | kg | each service event and annual closure | full study period | cold-system circuits inside boundary | opening stock plus receipts minus closing stock, recovery, and documented transfers | invoice; cylinder weights; service record; leak-detector log |
-| `cp_packaging_composition` | `packaging_storage_release` | fresh, chilled, or frozen organ-component inputs | component scale; composition sheet; market-state release | timestamp; lot_id; organ_identity; market_state; net_mass; composition_share | Measure each organ component separately and use exactly one market state for the reference product. | kg | each lot | full study period | composition assembly and packaging | sum applicable organ-component masses to released net reference-product mass | scale calibration; signed composition sheet; market-state record |
-| `cp_packaging_bom` | `packaging_storage_release` | each packaging component | product-specific BoM; issue-return record; component count | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | Calculate every named packaging component from the product BoM and verified stock records. | kg | each lot | full study period | packaging line | sum each component separately; allocate reusable pallets by documented use cycles | approved BoM; stock ledger; unit-mass test; pallet ledger |
-| `cp_packaging_release` | `packaging_storage_release` | packaging and storage electricity plus reference-product output | electricity submeter; storage occupancy; release scale; quality record | timestamp; lot_id; market_state; output_net_mass; meter_reading; storage_duration; release_status | Determine net conforming product mass and stage electricity for the released lot. | kg; kWh | each lot | full study period | packaging, storage, and release area | sum released net product once; exclude packaging mass | scale and meter calibration; signed release; temperature record |
-| `cp_packaging_waste` | `packaging_storage_release` | organ-specific rejects and each packaging waste | waste scale; reject log; component count | timestamp; lot_id; row_id; organ_identity; gross_mass; tare_mass; count; destination | Measure each organ reject and each material-specific packaging waste separately. | kg | each lot | full study period | packaging and release area | sum each row_id once; prohibit transfer into reference-product mass | waste ticket; reject record; scale calibration |
-| `cp_cleaning_inputs` | `cleaning_thermal_utilities` | cleaning electricity, water, sodium hydroxide, and sodium hypochlorite | submeter; chemical issue and dosing log; hygiene-cycle record | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | Assign measured hygiene resources to the production lot and retain chemical identity. | kg; m3; kWh | each hygiene cycle | full study period | foreground hygiene systems | sum each substance separately; allocate shared cycles by documented time or cleaned area | meter calibration; stock reconciliation; dosing log; sanitation record |
-| `cp_thermal_utility` | `cleaning_thermal_utilities` | purchased steam, purchased hot water, natural gas, diesel, and liquefied petroleum gas | supplier meter; boiler meter; tank and purchase ledger | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | Record each imported heat carrier or on-site fuel separately and reconcile alternative heat routes. | MJ | each hygiene cycle and monthly closure | full study period | thermal systems serving foreground hygiene | convert measured carrier quantity with documented properties; prohibit double counting | supplier invoice; calibrated meter; fuel-quality record; boiler log |
-| `cp_cleaning_wastewater` | `cleaning_thermal_utilities` | routine and high-organic-load cleaning wastewater | segregated drain meter; hygiene-cycle log | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | Measure routine and high-load cleaning wastewater independently. | m3 | each hygiene cycle | full study period | cleaning drains | sum each stream once by destination | drain-meter calibration; flow diagram; transfer record |
-| `cp_combustion_releases` | `cleaning_thermal_utilities` | each named on-site combustion release | fuel meter; direct monitoring; verified equipment factor | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | Determine each substance release from direct measurement or a verified factor applied to measured fuel. | kg | monitoring campaign and reporting period | full study period | on-site combustion equipment | calculate each substance separately; exclude upstream purchased-heat production | monitoring report; fuel record; factor provenance; calculation review |
-| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | wastewater inputs, electricity, water, and each treatment reagent | influent meters; submeter; chemical dosing and stock logs | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | Measure each wastewater stream and reagent independently at the treatment boundary. | kg; m3; kWh | daily and each lot allocation | full study period | on-site wastewater-treatment plant | sum each row_id separately; allocate shared treatment by measured volume or pollutant load | meter calibration; chemical stock reconciliation; treatment log |
-| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | reclaimed water, sewer wastewater, screening solids, grease skim, and each sludge | outlet meter; waste scale; destination and quality record | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | Measure each treatment output separately and establish product or waste status. | kg; m3 | daily and each dispatch | full study period | on-site wastewater-treatment plant | sum each row_id once; keep reuse, sewer, and residue destinations distinct | meter and scale calibration; laboratory result; dispatch record |
-| `cp_water_discharge` | `onsite_wastewater_treatment` | COD, BOD5, total nitrogen, total phosphorus, and total suspended solids releases | final-effluent flow meter and accredited laboratory analysis | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | Match each parameter concentration to the same direct-discharge period. | kg | permit monitoring frequency and material change | full study period | final direct-discharge point | effluent volume multiplied by temporally matched concentration for each parameter | laboratory accreditation; chain of custody; meter calibration; calculation review |
-| `cp_wwtp_air` | `onsite_wastewater_treatment` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to treatment airflow and operating time. | kg | monitoring campaign and material change | representative operation within study period | wastewater-treatment air-release points | integrate each substance mass flow over applicable operating time | laboratory report; method; instrument calibration |
+| `cp_receiving_records` | `cattle_receiving` | live cattle, receiving utilities, accepted transfer, manure, and lairage wastewater | scale ticket; acceptance log; utility meter; waste record | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | Reconcile calibrated measurements and destination records to the production lot. sum each row_id once; allocate shared electricity by documented activity | kg; m3; kWh | each lot | full study period | receiving and lairage | per 1 kg reference flow | calibration certificates; signed acceptance and destination records; meter reconciliation |
+| `cp_separation_inputs` | `slaughter_offal_separation` | accepted cattle, separation electricity, and process water | transfer record; electricity meter; water meter | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | Link accepted-cattle transfer and calibrated utility meters to the slaughter lot. sum direct records; allocate shared meters by documented equipment activity | kg; kWh; m3 | each lot | full study period | slaughter and evisceration line | per 1 kg reference flow | transfer reconciliation; meter calibration; operating log |
+| `cp_separation_outputs` | `slaughter_offal_separation` | carcass, co-products, organ intermediates, residuals, and slaughter wastewater | scale record; inspection log; destination record; wastewater meter | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | Weigh each physical output separately and establish product or waste status before aggregation. sum each row_id once; prohibit overlap between productive and waste destinations | kg; m3 | each lot | full study period | slaughter and offal-separation area | per 1 kg reference flow | scale calibration; inspection record; destination evidence; mass balance |
+| `cp_slaughter_air` | `slaughter_offal_separation` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to exhaust flow and slaughter operation. integrate each measured substance mass flow over applicable operating time | kg | monitoring campaign and material change | representative operation within study period | slaughter air-release points | per 1 kg reference flow | laboratory report; method; instrument calibration |
+| `cp_preparation_inputs` | `offal_preparation` | untrimmed organ inputs, preparation electricity, and wash water | transfer scale; utility meter; preparation log | timestamp; lot_id; organ_identity; mass; meter_id; opening_reading; closing_reading | Link every organ-specific transfer and utility record to the preparation lot. sum each row_id once; allocate shared utilities by documented operation | kg; kWh; m3 | each lot | full study period | organ-preparation area | per 1 kg reference flow | scale and meter calibration; transfer and preparation records |
+| `cp_organ_components` | `offal_preparation` | fresh organ components, organ-specific trimming waste, and washing wastewater | component scale; inspection record; waste scale; wastewater meter | timestamp; lot_id; organ_identity; accepted_mass; rejected_mass; market_state; destination | Measure accepted and rejected mass separately for every organ identity. sum each organ row once and reconcile organ input to accepted and rejected outputs | kg; m3 | each lot | full study period | organ-preparation area | per 1 kg reference flow | scale calibration; food-safety inspection; destination record; mass balance |
+| `cp_conditioning_records` | `temperature_conditioning` | fresh inputs, chilled outputs, frozen outputs, cold-system utilities, and aqueous waste | transfer scale; electricity meter; water meter; temperature and residence log; drain meter | timestamp; lot_id; organ_identity; market_state; mass; meter_reading; temperature; residence_time; drain_volume | Link each organ and declared state to cold-system activity and transfer records. sum each state-specific row once; prevent fresh, chilled, and frozen state mixing | kg; kWh; m3 | each lot | full study period | chiller and freezer | per 1 kg reference flow | scale and meter calibration; temperature log; state release record |
+| `cp_refrigerant_inventory` | `temperature_conditioning` | R717, R744, and R290 make-up and releases | purchase; cylinder stock; service log; leak record; circuit inventory | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | Reconcile each refrigerant species and circuit independently. opening stock plus receipts minus closing stock, recovery, and documented transfers | kg | each service event and annual closure | full study period | cold-system circuits inside boundary | per 1 kg reference flow | invoice; cylinder weights; service record; leak-detector log |
+| `cp_packaging_composition` | `packaging_storage_release` | fresh, chilled, or frozen organ-component inputs | component scale; composition sheet; market-state release | timestamp; lot_id; organ_identity; market_state; net_mass; composition_share | Measure each organ component separately and use exactly one market state for the reference product. sum applicable organ-component masses to released net reference-product mass | kg | each lot | full study period | composition assembly and packaging | per 1 kg reference flow | scale calibration; signed composition sheet; market-state record |
+| `cp_packaging_bom` | `packaging_storage_release` | each packaging component | product-specific BoM; issue-return record; component count | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | Calculate every named packaging component from the product BoM and verified stock records. sum each component separately; allocate reusable pallets by documented use cycles | kg | each lot | full study period | packaging line | per 1 kg reference flow | approved BoM; stock ledger; unit-mass test; pallet ledger |
+| `cp_packaging_release` | `packaging_storage_release` | packaging and storage electricity plus reference-product output | electricity submeter; storage occupancy; release scale; quality record | timestamp; lot_id; market_state; output_net_mass; meter_reading; storage_duration; release_status | Determine net conforming product mass and stage electricity for the released lot. sum released net product once; exclude packaging mass | kg; kWh | each lot | full study period | packaging, storage, and release area | per 1 kg reference flow | scale and meter calibration; signed release; temperature record |
+| `cp_packaging_waste` | `packaging_storage_release` | organ-specific rejects and each packaging waste | waste scale; reject log; component count | timestamp; lot_id; row_id; organ_identity; gross_mass; tare_mass; count; destination | Measure each organ reject and each material-specific packaging waste separately. sum each row_id once; prohibit transfer into reference-product mass | kg | each lot | full study period | packaging and release area | per 1 kg reference flow | waste ticket; reject record; scale calibration |
+| `cp_cleaning_inputs` | `cleaning_thermal_utilities` | cleaning electricity, water, sodium hydroxide, and sodium hypochlorite | submeter; chemical issue and dosing log; hygiene-cycle record | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | Assign measured hygiene resources to the production lot and retain chemical identity. sum each substance separately; allocate shared cycles by documented time or cleaned area | kg; m3; kWh | each hygiene cycle | full study period | foreground hygiene systems | per 1 kg reference flow | meter calibration; stock reconciliation; dosing log; sanitation record |
+| `cp_thermal_utility` | `cleaning_thermal_utilities` | purchased steam, purchased hot water, natural gas, diesel, and liquefied petroleum gas | supplier meter; boiler meter; tank and purchase ledger | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | Record each imported heat carrier or on-site fuel separately and reconcile alternative heat routes. convert measured carrier quantity with documented properties; prohibit double counting | MJ | each hygiene cycle and monthly closure | full study period | thermal systems serving foreground hygiene | per 1 kg reference flow | supplier invoice; calibrated meter; fuel-quality record; boiler log |
+| `cp_cleaning_wastewater` | `cleaning_thermal_utilities` | routine and high-organic-load cleaning wastewater | segregated drain meter; hygiene-cycle log | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | Measure routine and high-load cleaning wastewater independently. sum each stream once by destination | m3 | each hygiene cycle | full study period | cleaning drains | per 1 kg reference flow | drain-meter calibration; flow diagram; transfer record |
+| `cp_combustion_releases` | `cleaning_thermal_utilities` | each named on-site combustion release | fuel meter; direct monitoring; verified equipment factor | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | Determine each substance release from direct measurement or a verified factor applied to measured fuel. calculate each substance separately; exclude upstream purchased-heat production | kg | monitoring campaign and reporting period | full study period | on-site combustion equipment | per 1 kg reference flow | monitoring report; fuel record; factor provenance; calculation review |
+| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | wastewater inputs, electricity, water, and each treatment reagent | influent meters; submeter; chemical dosing and stock logs | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | Measure each wastewater stream and reagent independently at the treatment boundary. sum each row_id separately; allocate shared treatment by measured volume or pollutant load | kg; m3; kWh | daily and each lot allocation | full study period | on-site wastewater-treatment plant | per 1 kg reference flow | meter calibration; chemical stock reconciliation; treatment log |
+| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | reclaimed water, sewer wastewater, screening solids, grease skim, and each sludge | outlet meter; waste scale; destination and quality record | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | Measure each treatment output separately and establish product or waste status. sum each row_id once; keep reuse, sewer, and residue destinations distinct | kg; m3 | daily and each dispatch | full study period | on-site wastewater-treatment plant | per 1 kg reference flow | meter and scale calibration; laboratory result; dispatch record |
+| `cp_water_discharge` | `onsite_wastewater_treatment` | COD, BOD5, total nitrogen, total phosphorus, and total suspended solids releases | final-effluent flow meter and accredited laboratory analysis | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | Match each parameter concentration to the same direct-discharge period. effluent volume multiplied by temporally matched concentration for each parameter | kg | permit monitoring frequency and material change | full study period | final direct-discharge point | per 1 kg reference flow | laboratory accreditation; chain of custody; meter calibration; calculation review |
+| `cp_wwtp_air` | `onsite_wastewater_treatment` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to treatment airflow and operating time. integrate each substance mass flow over applicable operating time | kg | monitoring campaign and material change | representative operation within study period | wastewater-treatment air-release points | per 1 kg reference flow | laboratory report; method; instrument calibration |
 
 ### Calculation Rules
 

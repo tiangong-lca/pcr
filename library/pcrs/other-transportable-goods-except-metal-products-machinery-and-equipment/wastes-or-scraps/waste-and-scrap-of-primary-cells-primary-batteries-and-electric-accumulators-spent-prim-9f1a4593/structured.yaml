@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of waste batteries at the declared reference gate"
   how_well: "The lot is characterized by chemistry, configuration, waste status, charge and safety condition, preparation state, included mass components, collection origin, and destination route; all outgoing fractions retain a documented fate and status"
   how_long_or_cycle: "From the declared first controlled collection or receiving gate through the last foreground operation claimed by the data package"
-  reference_flow_link: "The quantitative reference is the as-received waste-battery mass; stage-specific outputs are reported separately and must not replace it without redefining the data package"
+  reference_flow_link: "delivered_waste_batteries"
 system_boundary:
   rules:
     - rule_id: boundary_waste_identity
@@ -66,7 +66,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Purchased or transferred battery fractions must link to a dataset that declares origin, chemistry, included mass, preparation operations, waste or product status, geography, period, and allocation method"
   disclosure: "Declare every foreground gate, controlled collection segment, chemistry split, preparation step, recovery route, off-site transfer, cut-off, storage change, and final or intermediate output status"
 reference_flow_definition:
-  reference_amount: "1 kg as received at the declared gate"
+  reference_amount: "1"
   product_flow_ref:
     name: "Battery"
     uuid: "921de03b-28b1-4c75-8642-204afbc79d2d"
@@ -194,7 +194,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg waste batteries delivered to the receiving gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -206,13 +206,13 @@ process_inventory:
           name: "Transport service, candidate to be selected for the declared mode and geography"
           flow_type: "product"
           property_unit: "Transport service / tkm"
-          description: "Record each materially different vehicle or mode leg from measured lot mass and route distance; do not substitute a generic route when actual route records exist."
+          description: "Record each materially different vehicle or mode leg from measured lot mass and route distance; do not substitute a generic route when actual route records exist. Source basis — per 1 kg waste batteries delivered to the receiving gate."
           amount:
             expression: "delivered battery mass in tonnes multiplied by measured route distance in kilometres for each leg"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg waste batteries delivered to the receiving gate"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -232,13 +232,13 @@ process_inventory:
           flow_ref:
             uuid: "921de03b-28b1-4c75-8642-204afbc79d2d"
           property_unit: "Mass / kg"
-          description: "The delivered lot remains a waste-battery flow at receipt; delivery does not establish secondary-material status."
+          description: "The 1 kg reference applies at the gate selected by calc_route_output in Section 8. If collection is the reference gate, retain the actual delivered mass per kg collected. Omit this transfer when collection is outside the boundary. The delivered lot remains a waste-battery flow at receipt; delivery does not establish secondary-material status. Output measurement — measured mass unloaded at the receiving gate."
           amount:
-            expression: "measured mass unloaded at the receiving gate"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg waste batteries delivered to the receiving gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -260,13 +260,13 @@ process_inventory:
           flow_ref:
             uuid: "921de03b-28b1-4c75-8642-204afbc79d2d"
           property_unit: "Mass / kg"
-          description: "The quantitative reference enters with all required qualifiers and a traceable weighing record."
+          description: "Record the weighed lot before sorting with all required qualifiers. This mass is the denominator only when receipt is the declared reference gate."
           amount:
             expression: "measured gross mass at receipt"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1 kg as-received reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -292,7 +292,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg as-received reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -311,7 +311,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg as-received reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -331,14 +331,14 @@ process_inventory:
           flow_ref:
             uuid: "921de03b-28b1-4c75-8642-204afbc79d2d"
           property_unit: "Mass / kg"
-          description: "The input is the measured chemistry- and safety-segregated sub-lot entering the declared preparation sequence."
+          description: "The input is the measured chemistry- and safety-segregated sub-lot entering the declared preparation sequence. Source basis — per kg accepted waste batteries entering preparation."
           amount:
             expression: "measured mass entering preparation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted waste batteries entering preparation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_batch
@@ -349,14 +349,14 @@ process_inventory:
           name: "Energy carriers selected for the foreground site; no universal UUID prescribed"
           flow_type: "product"
           property_unit: "Energy or mass / metered unit"
-          description: "Record metered electricity and fuels used for safe-state conditioning, ventilation, dismantling, and material handling; select geography- and technology-matched flows during dataset construction."
+          description: "Record metered electricity and fuels used for safe-state conditioning, ventilation, dismantling, and material handling; select geography- and technology-matched flows during dataset construction. Source basis — per kg prepared battery output."
           amount:
             expression: "metered use allocated to the prepared batch after subdivision where feasible"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared battery output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_batch
@@ -375,14 +375,14 @@ process_inventory:
           flow_ref:
             uuid: "921de03b-28b1-4c75-8642-204afbc79d2d"
           property_unit: "Mass / kg"
-          description: "Record intact cells, modules, or battery fractions after the declared preparation step, retaining chemistry, state, and waste status."
+          description: "Record intact cells, modules, or battery fractions after the declared preparation step, retaining chemistry, state, and waste status. Source basis — per kg waste batteries entering preparation."
           amount:
             expression: "measured prepared output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg waste batteries entering preparation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_batch
@@ -394,14 +394,14 @@ process_inventory:
           name: "Material-specific waste flow; no generic UUID prescribed"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Measure each removal separately and preserve its composition, hazard classification, destination, and waste or product status."
+          description: "Measure each removal separately and preserve its composition, hazard classification, destination, and waste or product status. Source basis — per kg waste batteries entering preparation."
           amount:
             expression: "measured mass by separated fraction and destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg waste batteries entering preparation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_batch
@@ -420,14 +420,14 @@ process_inventory:
           flow_ref:
             uuid: "921de03b-28b1-4c75-8642-204afbc79d2d"
           property_unit: "Mass / kg"
-          description: "Record the exact chemistry, configuration, charge or safe state, and preparation history of the battery-derived feed entering size reduction."
+          description: "Record the exact chemistry, configuration, charge or safe state, and preparation history of the battery-derived feed entering size reduction. Source basis — per kg prepared battery feed."
           amount:
             expression: "measured feed mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared battery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mechanical_balance
@@ -438,14 +438,14 @@ process_inventory:
           name: "Site- and technology-matched inputs selected during dataset construction"
           flow_type: "product"
           property_unit: "Energy, mass, or volume / metered unit"
-          description: "Record electricity, inert gas, cooling, dust-control media, and other auxiliaries actually consumed by the declared equipment."
+          description: "Record electricity, inert gas, cooling, dust-control media, and other auxiliaries actually consumed by the declared equipment. Source basis — per kg prepared battery feed."
           amount:
             expression: "metered or purchased quantity allocated to the processed batch after subdivision where feasible"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared battery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mechanical_balance
@@ -462,14 +462,14 @@ process_inventory:
           name: "Reviewed chemistry- and state-matched product flow; no default UUID prescribed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Use this product output only when composition, moisture, battery origin, acceptance specification, and non-waste or tradable-secondary-material status are documented. Black mass has no universal composition or default UUID."
+          description: "Use this product output only when composition, moisture, battery origin, acceptance specification, and non-waste or tradable-secondary-material status are documented. Black mass has no universal composition or default UUID. Source basis — per kg prepared battery feed."
           amount:
             expression: "measured output mass by lot, with moisture and composition results linked"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared battery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mechanical_balance
@@ -480,14 +480,14 @@ process_inventory:
           name: "Material-specific product flow selected after composition and status review"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record steel, copper, aluminium, plastics, or other fractions as products only when their specification, destination, and status at the gate are documented."
+          description: "Record steel, copper, aluminium, plastics, or other fractions as products only when their specification, destination, and status at the gate are documented. Source basis — per kg prepared battery feed."
           amount:
             expression: "measured output mass by material and lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared battery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mechanical_balance
@@ -499,14 +499,14 @@ process_inventory:
           name: "Chemistry- and state-matched waste flow when available; no default UUID prescribed"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Use this waste output when the fraction requires further treatment or lacks documented product or end-of-waste status; record receiving facility and next operation."
+          description: "Use this waste output when the fraction requires further treatment or lacks documented product or end-of-waste status; record receiving facility and next operation. Source basis — per kg prepared battery feed."
           amount:
             expression: "measured outgoing waste-intermediate mass by lot and destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared battery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mechanical_balance
@@ -517,14 +517,14 @@ process_inventory:
           name: "Residue-specific waste flow selected during dataset construction"
           flow_type: "waste"
           property_unit: "Mass or volume / measured unit"
-          description: "Record dust, filter media, fines, contaminated liquids, and other residues separately by hazard and destination."
+          description: "Record dust, filter media, fines, contaminated liquids, and other residues separately by hazard and destination. Source basis — per kg prepared battery feed."
           amount:
             expression: "measured mass or volume by residue and destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared battery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mechanical_balance
@@ -536,14 +536,14 @@ process_inventory:
           name: "Elementary flow matched to the monitored substance and compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record only releases that cross the environmental boundary after control; captured material remains a waste or product output."
+          description: "Record only releases that cross the environmental boundary after control; captured material remains a waste or product output. Source basis — per kg prepared battery feed."
           amount:
             expression: "monitored release or calculation from measured concentration and exhaust volume"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared battery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_mechanical_emissions
@@ -558,14 +558,14 @@ process_inventory:
           name: "Chemistry- and state-matched feed flow selected after review; no generic UUID prescribed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record black mass, electrode material, cells, alloy, slag, solution, or other battery-derived feed with chemistry, moisture, status, and upstream preparation history."
+          description: "Record black mass, electrode material, cells, alloy, slag, solution, or other battery-derived feed with chemistry, moisture, status, and upstream preparation history. Source basis — per kg battery-derived recovery feed."
           amount:
             expression: "measured feed mass on both the as-received and declared dry basis when relevant"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg battery-derived recovery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recovery_balance
@@ -576,14 +576,14 @@ process_inventory:
           name: "Site-, geography-, and technology-matched input flows selected during dataset construction"
           flow_type: "product"
           property_unit: "Mass, energy, or volume / measured unit"
-          description: "Record actual electricity, fuels, water, acids, bases, reductants, extractants, precipitants, and other route-specific inputs; do not transfer an inventory across chemistries without evidence."
+          description: "Record actual electricity, fuels, water, acids, bases, reductants, extractants, precipitants, and other route-specific inputs; do not transfer an inventory across chemistries without evidence. Source basis — per kg battery-derived recovery feed."
           amount:
             expression: "metered, weighed, or purchased amount attributed to the processed batch after subdivision where feasible"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg battery-derived recovery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recovery_balance
@@ -600,14 +600,14 @@ process_inventory:
           name: "Product-specific flow selected only after composition and specification review"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each metal, salt, alloy, precursor, active material, or other final output separately with composition, purity or specification, mass, destination, and documented status."
+          description: "Record each metal, salt, alloy, precursor, active material, or other final output separately with composition, purity or specification, mass, destination, and documented status. Source basis — per kg battery-derived recovery feed."
           amount:
             expression: "measured saleable or accepted output mass by product lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg battery-derived recovery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recovery_balance
@@ -619,14 +619,14 @@ process_inventory:
           name: "Residue-specific waste flow selected during dataset construction"
           flow_type: "waste"
           property_unit: "Mass or volume / measured unit"
-          description: "Record slags, leach residues, neutralization solids, spent solutions, wastewater, and pollution-control wastes separately with composition, hazard status, and destination."
+          description: "Record slags, leach residues, neutralization solids, spent solutions, wastewater, and pollution-control wastes separately with composition, hazard status, and destination. Source basis — per kg battery-derived recovery feed."
           amount:
             expression: "measured outgoing mass or volume by residue and destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg battery-derived recovery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recovery_balance
@@ -638,14 +638,14 @@ process_inventory:
           name: "Elementary flow matched to the monitored substance and compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record monitored air, water, and soil releases after control by substance and compartment; captured material is not an elementary flow."
+          description: "Record monitored air, water, and soil releases after control by substance and compartment; captured material is not an elementary flow. Source basis — per kg battery-derived recovery feed."
           amount:
             expression: "monitored release or calculation from measured concentration and carrier-flow volume"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg battery-derived recovery feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_recovery_emissions
@@ -691,84 +691,84 @@ dataset_production:
       flow_role: "collected and delivered battery mass; route service"
       record_type: "weighbridge or calibrated scale records; route logs; load manifests"
       raw_fields: "load_id; origin; destination; battery chemistry; safety status; loaded_mass_kg; delivered_mass_kg; vehicle_or_mode; distance_km; packaging; incident_or_loss"
-      collection_method: "Link each load manifest to weighing and route evidence; calculate each leg separately"
+      collection_method: "Link each load manifest to weighing and route evidence; calculate each leg separately. Sum mass by lot and tkm by mode; report losses and rejected loads separately"
       unit: "kg; km; tkm"
       frequency: "every load and route leg"
       temporal_coverage: "entire declared collection period"
       site_scope: "all controlled collection points and vehicles"
-      aggregation_rule: "Sum mass by lot and tkm by mode; report losses and rejected loads separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; route record; chain-of-custody manifest; incident log"
     - protocol_id: cp_receipt_batch
       process_id: "receipt_characterization"
       flow_role: "received, accepted, segregated, and rejected fractions"
       record_type: "receipt log; scale record; inspection and sorting record"
       raw_fields: "lot_id; receipt_time; supplier; origin; gross_mass_kg; net_battery_mass_kg; chemistry; configuration; state_of_charge_or_safe_state; damage; leakage; temperature_event; accepted_mass_kg; reject_mass_kg; destination"
-      collection_method: "Weigh at receipt, inspect before mixing, and retain chemistry and safety routing decisions by sub-lot"
+      collection_method: "Weigh at receipt, inspect before mixing, and retain chemistry and safety routing decisions by sub-lot. Reconcile received mass to accepted sub-lots, rejects, and measured storage change"
       unit: "kg; mass fraction; descriptive state"
       frequency: "every received lot"
       temporal_coverage: "entire declared reporting period"
       site_scope: "every receiving and storage area in scope"
-      aggregation_rule: "Reconcile received mass to accepted sub-lots, rejects, and measured storage change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration certificate; photographs or inspection record; chemistry evidence; waste manifest; storage ledger"
     - protocol_id: cp_preparation_batch
       process_id: "preparation_for_recycling"
       flow_role: "prepared battery fraction; removals; preparation energy"
       record_type: "batch traveler; scale records; meter and purchase records; safety log"
       raw_fields: "batch_id; input_mass_kg; chemistry; initial_safe_state; discharge_or_conditioning_method; dismantling_steps; output_mass_kg; removal_type; removal_mass_kg; electricity; fuel; incident; storage_change"
-      collection_method: "Record every preparation operation and weigh the input, prepared output, and separated removals"
+      collection_method: "Record every preparation operation and weigh the input, prepared output, and separated removals. Allocate campaign utilities after subdivision using the disclosed physical driver; preserve direct batch measurements"
       unit: "kg; kWh; fuel unit; descriptive state"
       frequency: "every batch, with meters read at batch or justified campaign level"
       temporal_coverage: "entire declared preparation campaign"
       site_scope: "all preparation equipment and controlled storage in scope"
-      aggregation_rule: "Allocate campaign utilities after subdivision using the disclosed physical driver; preserve direct batch measurements"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and meter calibration; batch traveler; safety authorization; removal destination record"
     - protocol_id: cp_mechanical_balance
       process_id: "mechanical_preprocessing"
       flow_role: "mechanical feed, operating inputs, product fractions, and waste fractions"
       record_type: "batch production record; scales; meters; laboratory analysis; dispatch record"
       raw_fields: "batch_id; chemistry; feed_mass_kg; feed_moisture; safe_state; electricity; auxiliary_input; output_fraction_id; output_mass_kg; moisture; composition; status; destination; storage_change"
-      collection_method: "Weigh all feeds and outputs and link representative composition and moisture samples to the same batch"
+      collection_method: "Weigh all feeds and outputs and link representative composition and moisture samples to the same batch. Report each output fraction separately; reconcile input, additions, outputs, captured residues, direct releases, and storage change"
       unit: "kg; kWh; auxiliary unit; mass fraction"
       frequency: "every batch; continuous meter totals reconciled at least per campaign"
       temporal_coverage: "entire declared mechanical-processing campaign"
       site_scope: "all shredding, crushing, separation, dust-control, and storage units in scope"
-      aggregation_rule: "Report each output fraction separately; reconcile input, additions, outputs, captured residues, direct releases, and storage change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and meter calibration; sampling plan; laboratory QA; dispatch or acceptance document"
     - protocol_id: cp_mechanical_emissions
       process_id: "mechanical_preprocessing"
       flow_role: "direct particulate and volatile releases"
       record_type: "stack or workplace exhaust monitoring; flow-meter records; analytical reports"
       raw_fields: "source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit"
-      collection_method: "Calculate emitted mass from paired concentration and carrier-flow records or use direct validated mass monitoring"
+      collection_method: "Calculate emitted mass from paired concentration and carrier-flow records or use direct validated mass monitoring. Integrate by operating time; report non-detect treatment and captured mass separately"
       unit: "kg substance; concentration; volume"
       frequency: "each compliance test and continuous period where available"
       temporal_coverage: "representative of the declared campaign and operating state"
       site_scope: "every direct environmental release point in scope"
-      aggregation_rule: "Integrate by operating time; report non-detect treatment and captured mass separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "accredited analysis; instrument calibration; sampling conditions; control-device log"
     - protocol_id: cp_recovery_balance
       process_id: "material_recovery"
       flow_role: "recovery feed, reagents, energy, recovered products, residues, and storage"
       record_type: "batch records; scales; tank measurements; meters; purchase and dispatch records; laboratory analysis"
       raw_fields: "batch_id; route; chemistry; feed_mass_wet; feed_mass_dry; moisture; reagent; reagent_amount; energy; water; output_id; output_mass; composition; purity; waste_or_product_status; destination; storage_change"
-      collection_method: "Link all input and output records to the declared recovery batch and preserve elemental or compound analyses used in recovery calculations"
+      collection_method: "Link all input and output records to the declared recovery batch and preserve elemental or compound analyses used in recovery calculations. Reconcile wet and dry bases separately; do not count added reagents as battery-derived recovered material"
       unit: "kg; kg dry matter; kWh; m3; mass fraction"
       frequency: "every batch; continuous meters reconciled at least per campaign"
       temporal_coverage: "entire declared recovery campaign"
       site_scope: "all controlled recovery, purification, refining, and storage units in scope"
-      aggregation_rule: "Reconcile wet and dry bases separately; do not count added reagents as battery-derived recovered material"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; laboratory QA; material acceptance; dispatch record; inventory reconciliation"
     - protocol_id: cp_recovery_emissions
       process_id: "material_recovery"
       flow_role: "direct air, water, and soil releases"
       record_type: "stack, effluent, and other environmental monitoring records"
       raw_fields: "source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit"
-      collection_method: "Calculate released mass from validated concentration and carrier-flow records or direct mass monitoring"
+      collection_method: "Calculate released mass from validated concentration and carrier-flow records or direct mass monitoring. Integrate by operating time and separate captured material from environmental releases"
       unit: "kg substance; concentration; volume"
       frequency: "each compliance test and continuous period where available"
       temporal_coverage: "representative of the declared route and operating state"
       site_scope: "every direct environmental release point in scope"
-      aggregation_rule: "Integrate by operating time and separate captured material from environmental releases"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "accredited analysis; instrument calibration; sampling conditions; treatment-system log"
   calculation_rules:
     - id: calc_collection_tkm
@@ -831,6 +831,26 @@ dataset_production:
         - "process input or output mass"
         - "time and storage reconciliation"
       output: "amount per declared process basis"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Divide the attributable total by the positive as-received mass in kg selected by calc_route_output for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "as-received mass from calc_route_output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use the measured as-received mass at the declared reference gate as the sole denominator. At first controlled collection use collected_waste_batteries. At receipt use received_waste_batteries before sorting. For in-scope transport reconcile delivered_waste_batteries with receipt and document changes from loading on the same mass basis. Never add successive weights or substitute recovered fractions."
+      inputs:
+        - "declared reference gate"
+        - loaded
+        - "delivered and received masses as applicable"
+        - "mass components"
+        - "recorded losses"
+      output: "single as-received mass denominator in kg"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -951,19 +971,19 @@ data_sources:
     used_for: "LCA inventory boundary, allocation, reporting, interpretation, and review framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:bc2b9adca6923c910415c042ef1fc9f059c4acaf6125fe4fe966a9c4beed0ebe"
+  source_sha256: "sha256:53425d83c09bac8e2efb539a7d47fb17fd0d6ca3b0ceb33161fba47e9f1ada3d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8115"
+    - unit_id: "normative_8183"
       family: "system_boundary"
       span:
         start:
-          offset: 8115
-          line: 64
+          offset: 8183
+          line: 68
           column: 1
         end:
-          offset: 11946
-          line: 87
+          offset: 12014
+          line: 91
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_waste_identity` | Incoming battery lots | Begin with a lot whose waste or spent status, holder, collection origin, and applicable legal or contractual basis are declared; a Tiangong Product-flow type must not be interpreted as proof that the lot has ceased to be waste. | `unsd-cpc-3-2025`; `eu-batteries-reg-2023-1542` |\n| `boundary_controlled_collection` | Collection and transport | Include collection, consolidation, route transport, and associated packaging when controlled by the reporting organization; otherwise link the delivered lot to a separate upstream collection dataset and declare the receiving gate. | `eu-batteries-reg-2023-1542`; `us-epa-used-lib-safety` |\n| `boundary_safe_receipt` | Receipt and storage | Include identification, weighing, inspection, chemistry segregation, state-of-charge or safe-state assessment, terminal protection, damaged-battery isolation, spill or leakage handling, and controlled storage that occur within the foreground. | `us-epa-used-lib-safety` |\n| `boundary_preparation` | Preparation for recycling | Keep sorting, storage, handling, pack dismantling, removal of non-battery fractions, and other preparation activities distinct from the subsequent recycling process. | `eu-batteries-reg-2023-1542`; `eu-waste-battery-recycling-2025-606` |\n| `boundary_route_specific_recycling` | Recycling operations | Include only the declared mechanical, thermal, hydrometallurgical, pyrometallurgical, direct-recycling, purification, or refining steps actually controlled by the foreground site; route-specific processes must not be generalized across chemistries. | `us-epa-lib-recycling`; `eu-waste-battery-recycling-2025-606` |\n| `boundary_output_gate` | Outgoing fractions | End each foreground branch at a measured outgoing fraction. Distinguish intermediate fractions sent for further treatment from final output fractions, and preserve waste, product, or end-of-waste status at that gate. | `eu-waste-battery-recycling-2025-606`; `us-epa-lib-recycling` |\n| `boundary_exclusions` | Default category boundary | Exclude new battery production, use-phase electricity or service, generic WEEE or vehicle treatment before battery identification, unrelated electronic scrap, downstream manufacture of new cathodes or batteries, and avoided-primary-material credits unless the study explicitly expands the boundary and documents the method. | `unsd-cpc-3-2025`; `iso-14044-2006` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A separately identified waste-battery lot handed over at the first controlled collection or receiving gate, with as-received mass and safety condition recorded |\n| starting_condition_role | Waste input requiring controlled management; the reference flow is not a new-battery product and not an automatically qualified secondary raw material |\n| product_classification_scope | CPC 3.0 39380; chemistry, configuration, preparation state, and output status are mandatory subcategory qualifiers |\n| recursive_input_rule | When a waste-battery flow in this same category enters a later foreground step, record it once as a visible input with its upstream dataset reference and preparation state; do not recursively reattach the full category chain inside that step |\n| upstream_dataset_requirement | Purchased or transferred battery fractions must link to a dataset that declares origin, chemistry, included mass, preparation operations, waste or product status, geography, period, and allocation method |\n| disclosure | Declare every foreground gate, controlled collection segment, chemistry split, preparation step, recovery route, off-site transfer, cut-off, storage change, and final or intermediate output status |\n\n"
       headings:
@@ -982,12 +1002,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8115
-              line: 64
+              offset: 8183
+              line: 68
               column: 1
             end:
-              offset: 8136
-              line: 64
+              offset: 8204
+              line: 68
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1002,16 +1022,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31889"
+    - unit_id: "normative_32869"
       family: "allocation"
       span:
         start:
-          offset: 31889
-          line: 497
+          offset: 32869
+          line: 539
           column: 1
         end:
-          offset: 33997
-          line: 508
+          offset: 34977
+          line: 550
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_chemistry_route` | Mixed chemistries, routes, and operating lines | First subdivide records by chemistry, configuration, safety route, preparation state, and recovery technology whenever metering or batch records permit. | `iso-14044-2006`; `eu-waste-battery-recycling-2025-606` |\n| `allocation_preserve_direct_measurement` | Separately measured inputs and outputs | Assign directly measured batch inputs, outputs, emissions, residues, and storage changes to that batch before allocating shared burdens. | `iso-14044-2006` |\n| `allocation_shared_operations` | Shared collection, storage, utilities, and pollution control | When subdivision is not feasible, use a documented physical relationship that reflects causality; mass may be used only when it is a reasonable proxy, and the chosen basis and sensitivity must be disclosed. | `iso-14044-2006` |\n| `allocation_output_status` | Black mass, metals, salts, plastics, and residues | Do not treat an intermediate fraction as a final co-product merely because it has market value. Apply product or co-product treatment only after its gate, specification, destination, and waste or end-of-waste status are documented. | `eu-batteries-reg-2023-1542`; `eu-waste-battery-recycling-2025-606` |\n| `allocation_no_automatic_credit` | Recycling benefits and recovered-material substitution | Do not embed avoided virgin-material production, recycled-content credit, or downstream battery-manufacturing credit in the foreground inventory by default. Any substitution, system expansion, or circular-footprint method belongs to the declared downstream study and must avoid double counting. | `iso-14044-2006` |\n| `allocation_negative_value_waste` | Fees, negative-value wastes, and paid treatment | Price sign does not determine physical flow type or burden allocation. Record waste-management service, material flow, and any recovered outputs separately, then disclose the study-specific allocation convention. | `iso-14044-2006` |\n\n"
       headings:
@@ -1030,12 +1050,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31889
-              line: 497
+              offset: 32869
+              line: 539
               column: 1
             end:
-              offset: 31929
-              line: 497
+              offset: 32909
+              line: 539
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1050,16 +1070,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45427"
+    - unit_id: "normative_47954"
       family: "validation"
       span:
         start:
-          offset: 45427
-          line: 545
+          offset: 47954
+          line: 591
           column: 1
         end:
-          offset: 48562
-          line: 560
+          offset: 51089
+          line: 606
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | Reference flow | Fail conformance if waste status, chemistry or mix, configuration, charge or safe state, condition, included mass components, collection origin, preparation state, or intended route is missing. | `unsd-cpc-3-2025`; `us-epa-used-lib-safety` |\n| `validation_flow_type_status` | Incoming and outgoing technosphere flows | Verify Tiangong flow type and UUID independently from waste, product, intermediate, or end-of-waste status; require documentary status evidence for every outgoing secondary material. | `eu-batteries-reg-2023-1542`; `eu-waste-battery-recycling-2025-606` |\n| `validation_chemistry_route` | Process inventory | Reject undisclosed averaging across materially different chemistries, configurations, charge states, or recovery routes; retain an unclassified share when evidence is incomplete. | `eu-waste-battery-recycling-2025-606` |\n| `validation_collection_safety` | Collection, transport, receipt, and storage | Require lot-level safety assessment and documented protection or isolation before handling; lithium-ion batteries must not be modelled as ordinary municipal recycling. | `us-epa-used-lib-safety` |\n| `validation_preparation_recycling_split` | Process boundary | Verify that collection, sorting, storage, handling, dismantling, and other preparation steps are not silently merged with recycling when the applicable calculation method distinguishes them. | `eu-batteries-reg-2023-1542`; `eu-waste-battery-recycling-2025-606` |\n| `validation_mass_balance` | Each foreground process | Require measured input, output, inventory-change, residue, and direct-release records and report the unresolved mass-balance difference; do not force closure by assigning the difference to a saleable product. | `eu-waste-battery-recycling-2025-606` |\n| `validation_black_mass_status` | Black mass and crushed battery powder | Reject a default product classification or default UUID when chemistry, moisture, composition, preparation state, destination, and waste or secondary-material status are not documented. | `us-epa-lib-recycling`; `eu-waste-battery-recycling-2025-606` |\n| `validation_battery_derived_recovery` | Recovered-material claim | Exclude added reagents, water, atmospheric inputs, non-battery impurities, and energy recovery from battery-derived material recovery unless the applicable official method explicitly provides otherwise and the calculation shows it. | `eu-waste-battery-recycling-2025-606` |\n| `validation_allocation` | Shared burdens and recycling benefits | Require subdivision decision, allocation basis, sensitivity where material, and a check that recycling or substitution benefits are not double counted. | `iso-14044-2006` |\n| `validation_excluded_systems` | Scope claim | Fail a generic CPC 39380 claim if the default boundary includes new battery manufacture, battery use, generic WEEE or vehicle treatment before battery identification, or downstream manufacture of new batteries without explicit system expansion. | `unsd-cpc-3-2025` |\n\n"
       headings:
@@ -1078,12 +1098,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45427
-              line: 545
+              offset: 47954
+              line: 591
               column: 1
             end:
-              offset: 45449
-              line: 545
+              offset: 47976
+              line: 591
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1102,350 +1122,350 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_waste_identity"
       identity_kind: "explicit"
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 8209
-          line: 68
+          offset: 8277
+          line: 72
           column: 1
         end:
-          offset: 8542
-          line: 68
+          offset: 8610
+          line: 72
           column: 334
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_controlled_collection"
       identity_kind: "explicit"
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 8543
-          line: 69
+          offset: 8611
+          line: 73
           column: 1
         end:
-          offset: 8896
-          line: 69
+          offset: 8964
+          line: 73
           column: 354
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_safe_receipt"
       identity_kind: "explicit"
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 8897
-          line: 70
+          offset: 8965
+          line: 74
           column: 1
         end:
-          offset: 9218
-          line: 70
+          offset: 9286
+          line: 74
           column: 322
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_preparation"
       identity_kind: "explicit"
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 9219
-          line: 71
+          offset: 9287
+          line: 75
           column: 1
         end:
-          offset: 9511
-          line: 71
+          offset: 9579
+          line: 75
           column: 293
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_route_specific_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 9512
-          line: 72
+          offset: 9580
+          line: 76
           column: 1
         end:
-          offset: 9889
-          line: 72
+          offset: 9957
+          line: 76
           column: 378
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_output_gate"
       identity_kind: "explicit"
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 9890
-          line: 73
+          offset: 9958
+          line: 77
           column: 1
         end:
-          offset: 10220
-          line: 73
+          offset: 10288
+          line: 77
           column: 331
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 10221
-          line: 74
+          offset: 10289
+          line: 78
           column: 1
         end:
-          offset: 10638
-          line: 74
+          offset: 10706
+          line: 78
           column: 418
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_chemistry_route"
       identity_kind: "explicit"
-      unit_id: "normative_31889"
+      unit_id: "normative_32869"
       source_span:
         start:
-          offset: 32002
-          line: 501
+          offset: 32982
+          line: 543
           column: 1
         end:
-          offset: 32306
-          line: 501
+          offset: 33286
+          line: 543
           column: 305
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_preserve_direct_measurement"
       identity_kind: "explicit"
-      unit_id: "normative_31889"
+      unit_id: "normative_32869"
       source_span:
         start:
-          offset: 32307
-          line: 502
+          offset: 33287
+          line: 544
           column: 1
         end:
-          offset: 32550
-          line: 502
+          offset: 33530
+          line: 544
           column: 244
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_31889"
+      unit_id: "normative_32869"
       source_span:
         start:
-          offset: 32551
-          line: 503
+          offset: 33531
+          line: 545
           column: 1
         end:
-          offset: 32876
-          line: 503
+          offset: 33856
+          line: 545
           column: 326
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_output_status"
       identity_kind: "explicit"
-      unit_id: "normative_31889"
+      unit_id: "normative_32869"
       source_span:
         start:
-          offset: 32877
-          line: 504
+          offset: 33857
+          line: 546
           column: 1
         end:
-          offset: 33263
-          line: 504
+          offset: 34243
+          line: 546
           column: 387
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_automatic_credit"
       identity_kind: "explicit"
-      unit_id: "normative_31889"
+      unit_id: "normative_32869"
       source_span:
         start:
-          offset: 33264
-          line: 505
+          offset: 34244
+          line: 547
           column: 1
         end:
-          offset: 33673
-          line: 505
+          offset: 34653
+          line: 547
           column: 410
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_negative_value_waste"
       identity_kind: "explicit"
-      unit_id: "normative_31889"
+      unit_id: "normative_32869"
       source_span:
         start:
-          offset: 33674
-          line: 506
+          offset: 34654
+          line: 548
           column: 1
         end:
-          offset: 33995
-          line: 506
+          offset: 34975
+          line: 548
           column: 322
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 45522
-          line: 549
+          offset: 48049
+          line: 595
           column: 1
         end:
-          offset: 45816
-          line: 549
+          offset: 48343
+          line: 595
           column: 295
     - pointer: "/validation_rules/1"
       rule_id: "validation_flow_type_status"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 45817
-          line: 550
+          offset: 48344
+          line: 596
           column: 1
         end:
-          offset: 46148
-          line: 550
+          offset: 48675
+          line: 596
           column: 332
     - pointer: "/validation_rules/2"
       rule_id: "validation_chemistry_route"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 46149
-          line: 551
+          offset: 48676
+          line: 597
           column: 1
         end:
-          offset: 46422
-          line: 551
+          offset: 48949
+          line: 597
           column: 274
     - pointer: "/validation_rules/3"
       rule_id: "validation_collection_safety"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 46423
-          line: 552
+          offset: 48950
+          line: 598
           column: 1
         end:
-          offset: 46700
-          line: 552
+          offset: 49227
+          line: 598
           column: 278
     - pointer: "/validation_rules/4"
       rule_id: "validation_preparation_recycling_split"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 46701
-          line: 553
+          offset: 49228
+          line: 599
           column: 1
         end:
-          offset: 47027
-          line: 553
+          offset: 49554
+          line: 599
           column: 327
     - pointer: "/validation_rules/5"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 47028
-          line: 554
+          offset: 49555
+          line: 600
           column: 1
         end:
-          offset: 47334
-          line: 554
+          offset: 49861
+          line: 600
           column: 307
     - pointer: "/validation_rules/6"
       rule_id: "validation_black_mass_status"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 47335
-          line: 555
+          offset: 49862
+          line: 601
           column: 1
         end:
-          offset: 47661
-          line: 555
+          offset: 50188
+          line: 601
           column: 327
     - pointer: "/validation_rules/7"
       rule_id: "validation_battery_derived_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 47662
-          line: 556
+          offset: 50189
+          line: 602
           column: 1
         end:
-          offset: 48004
-          line: 556
+          offset: 50531
+          line: 602
           column: 343
     - pointer: "/validation_rules/8"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 48005
-          line: 557
+          offset: 50532
+          line: 603
           column: 1
         end:
-          offset: 48245
-          line: 557
+          offset: 50772
+          line: 603
           column: 241
     - pointer: "/validation_rules/9"
       rule_id: "validation_excluded_systems"
       identity_kind: "explicit"
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 48246
-          line: 558
+          offset: 50773
+          line: 604
           column: 1
         end:
-          offset: 48560
-          line: 558
+          offset: 51087
+          line: 604
           column: 315
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 8115
-          line: 64
+          offset: 8183
+          line: 68
           column: 1
         end:
-          offset: 8136
-          line: 64
+          offset: 8204
+          line: 68
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8115"
+      unit_id: "normative_8183"
       source_span:
         start:
-          offset: 10666
-          line: 78
+          offset: 10734
+          line: 82
           column: 1
         end:
-          offset: 11944
-          line: 85
+          offset: 12012
+          line: 89
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31889"
+      unit_id: "normative_32869"
       source_span:
         start:
-          offset: 31889
-          line: 497
+          offset: 32869
+          line: 539
           column: 1
         end:
-          offset: 31929
-          line: 497
+          offset: 32909
+          line: 539
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45427"
+      unit_id: "normative_47954"
       source_span:
         start:
-          offset: 45427
-          line: 545
+          offset: 47954
+          line: 591
           column: 1
         end:
-          offset: 45449
-          line: 545
+          offset: 47976
+          line: 591
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1454,5 +1474,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:bc2b9adca6923c910415c042ef1fc9f059c4acaf6125fe4fe966a9c4beed0ebe"
-  generated_content_sha256: "sha256:552807e71786d4b0c6bcb5fd1a81609e5ec443c4484b410f6d40270efc99349a"
+    sha256: "sha256:53425d83c09bac8e2efb539a7d47fb17fd0d6ca3b0ceb33161fba47e9f1ada3d"
+  generated_content_sha256: "sha256:add2c4ca7a6ad439138096d6e2004ba0dff9003b53245aa08399bef00bca12ba"

@@ -33,11 +33,11 @@ Rice grain produced for food, feed, milling, brewing, or other non-sowing uses i
 | How much | 1,000 kg net seed product |
 | How well | Lot satisfies the declared jurisdiction, certification or quality-assurance scheme, sampling method, analytical purity, varietal identity or purity, germination, moisture, seed-health, and treatment requirements applicable to that lot |
 | How long or cycle | One declared seed multiplication, conditioning, release, and included storage campaign |
-| reference_flow_link | rf_rice_seed_at_dispatch |
+| reference_flow_link | `released_rice_seed` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Rice Seeds `14c42414-b19b-47c4-863f-1b86b50ff6bf` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Rice grain produced for food, feed, milling, brewing, or other non-sowing uses i
 | Required qualifiers | production geography; crop year and season; Oryza species and variety or hybrid; seed generation or class; certification or quality-assurance scheme; lot identifier; sampling and test method; analytical purity; varietal identity or purity; germination; moisture content and basis; seed-health status where required; treatment active ingredient and loading or untreated declaration; packaging state; dispatch gate and included storage duration |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing required qualifiers make the reference flow definition incomplete.
+
+Product and gate — rf_rice_seed_at_dispatch
 
 ## 4. Measurement and Unit Rules
 
@@ -97,12 +99,14 @@ When constructing a foreground data package, every item in `Required qualifiers`
 
 Parent seed crosses the foreground boundary as the controlled biological input for the declared generation or class.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Rice Seeds `14c42414-b19b-47c4-863f-1b86b50ff6bf`
 - Flow property / unit: Mass / kg
 - Amount rule: measured parent-seed mass assigned to the represented field and released lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -120,12 +124,14 @@ Parent seed crosses the foreground boundary as the controlled biological input f
 
 Record each formulated fertilizer and amendment separately and retain product composition so nutrient inputs and managed-soil emissions can be calculated without conflating product and nutrient mass.
 
+Calculation — measured purchases or application records reconciled to field and lot, with nutrient content calculated by `calc_nutrient_mass`. Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Geography- and formulation-specific fertilizer or soil-amendment product flows selected during data-package implementation
 - Flow property / unit: Mass / kg product; constituent mass / kg N, P, K, or other declared constituent
-- Amount rule: measured purchases or application records reconciled to field and lot, with nutrient content calculated by `calc_nutrient_mass`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -143,12 +149,14 @@ Record each formulated fertilizer and amendment separately and retain product co
 
 Record each herbicide, insecticide, fungicide, molluscicide, biological control, or other crop-protection product applied to the represented seed crop.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Product-specific crop-protection flows selected during data-package implementation
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: measured application records with active-ingredient mass calculated from formulation concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -166,12 +174,14 @@ Record each herbicide, insecticide, fungicide, molluscicide, biological control,
 
 Record delivered irrigation water once. Distinguish abstracted water, delivery losses, and purchased water to prevent double counting between elementary and product flows.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Geography- and source-specific irrigation-water supply flow selected during data-package implementation
 - Flow property / unit: Volume / m3
 - Amount rule: metered delivery, pumping records, or field water balance for the represented crop and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -189,12 +199,14 @@ Record delivered irrigation water once. Distinguish abstracted water, delivery l
 
 Record fuel by type for land preparation, transplanting or direct seeding, crop care, pumping, harvest, and field handling when fuel crosses the foreground boundary.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Fuel-specific product flows selected for the declared geography and supply route
 - Flow property / unit: Mass / kg or energy / MJ, with original purchased unit retained
 - Amount rule: measured fuel issue, invoice, or equipment log reconciled to the represented field and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -212,12 +224,14 @@ Record fuel by type for land preparation, transplanting or direct seeding, crop 
 
 Record electricity used for pumping and other field operations with a geography- and time-representative supply mix.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Electricity supply flow selected for the declared geography and voltage level
 - Flow property / unit: Energy / kWh
 - Amount rule: measured meter, invoice, or equipment power-and-runtime calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -243,12 +257,14 @@ Record electricity used for pumping and other field operations with a geography-
 
 Record harvested seed-bearing paddy assigned to the represented lot before final drying, cleaning, and grading, with moisture and impurities declared.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Harvested rice seed crop, lot-specific intermediate flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured reception or harvest mass linked to the released lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_outputs`
@@ -266,12 +282,14 @@ Record harvested seed-bearing paddy assigned to the represented lot before final
 
 Record each harvested or marketed field co-product separately; material left on or returned to the field is an internally managed residue, not a product output unless it crosses the process boundary.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Co-product-specific flow selected during data-package implementation
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated dry or as-received mass with moisture basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_outputs`
@@ -293,12 +311,14 @@ Record each harvested or marketed field co-product separately; material left on 
 
 Calculate CH4 for methane-relevant rice production from cultivated area, cultivation period, water regime during and before cultivation, organic amendments, and the selected emission factor method.
 
+Calculation — `calc_rice_field_ch4`; use measured site emissions when representative, otherwise a declared IPCC Tier 1 or higher method. Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Methane to the applicable air compartment selected during data-package implementation
 - Flow property / unit: Mass / kg CH4
-- Amount rule: `calc_rice_field_ch4`; use measured site emissions when representative, otherwise a declared IPCC Tier 1 or higher method
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_field_emission_activity`
@@ -308,12 +328,14 @@ Calculate CH4 for methane-relevant rice production from cultivated area, cultiva
 
 Calculate direct and applicable indirect N2O from synthetic and organic N, crop residues, mineralization, volatilization, and leaching or runoff without double counting background fertilizer production.
 
+Calculation — `calc_managed_soil_n2o`; use measured site emissions when representative, otherwise a declared IPCC Tier 1 or higher method and convert N2O-N to N2O where required. Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Dinitrogen monoxide to the applicable air compartment selected during data-package implementation
 - Flow property / unit: Mass / kg N2O
-- Amount rule: `calc_managed_soil_n2o`; use measured site emissions when representative, otherwise a declared IPCC Tier 1 or higher method and convert N2O-N to N2O where required
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_field_emission_activity`
@@ -329,12 +351,14 @@ Calculate direct and applicable indirect N2O from synthetic and organic N, crop 
 
 Receive and identify the harvested lot before drying and separation; preserve its link to field, crop year, variety, and generation.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Harvested rice seed crop, lot-specific intermediate flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured reception mass with moisture and impurity fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -344,12 +368,14 @@ Receive and identify the harvested lot before drying and separation; preserve it
 
 Record electricity for conveying, fans, drying, cleaning, grading, dust control, and supporting equipment.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Electricity supply flow selected for facility geography and voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or allocated facility electricity for the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -367,12 +393,14 @@ Record electricity for conveying, fans, drying, cleaning, grading, dust control,
 
 Record each fuel or purchased-heat input used to reduce seed moisture; preserve fuel type and combustion location.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Fuel- or heat-specific product flow selected during data-package implementation
 - Flow property / unit: Energy / MJ or fuel mass / kg
 - Amount rule: measured fuel or heat use assigned to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -398,12 +426,14 @@ Record each fuel or purchased-heat input used to reduce seed moisture; preserve 
 
 Record clean, graded seed awaiting or passing lot release, with moisture, purity, germination, and varietal status linked to the lot.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Rice Seeds `14c42414-b19b-47c4-863f-1b86b50ff6bf`
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned-seed mass linked to lot-release records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -413,12 +443,14 @@ Record clean, graded seed awaiting or passing lot release, with moisture, purity
 
 Record rejected material as a product only when it is sold or transferred for a documented beneficial use and meets that receiving market's specification.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Destination-specific downgraded grain or other co-product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by disposition category
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -438,12 +470,14 @@ Record rejected material as a product only when it is sold or transferred for a 
 
 Record inert matter, diseased or damaged seed, dust collected as waste, and other rejects as waste when no beneficial product destination is documented.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Destination- and treatment-specific waste flow selected during data-package implementation
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -469,12 +503,14 @@ Record inert matter, diseased or damaged seed, dust collected as waste, and othe
 
 Record the conditioned lot entering sampling, testing, treatment if applicable, packaging, and included storage.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Rice Seeds `14c42414-b19b-47c4-863f-1b86b50ff6bf`
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass from conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_storage`
@@ -484,12 +520,14 @@ Record the conditioned lot entering sampling, testing, treatment if applicable, 
 
 Include only when the released lot is treated; record formulated product, active ingredient, loading, application loss, and treated mass.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Product-specific seed-treatment flow selected during data-package implementation
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: measured batch issue and residual reconciliation; zero with untreated declaration when not applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_storage`
@@ -507,12 +545,14 @@ Include only when the released lot is treated; record formulated product, active
 
 Record each bag, liner, label, pallet, wrap, or bulk-container share included up to dispatch; use zero with an explicit bulk declaration when no packaging crosses the boundary.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Material- and geography-specific packaging product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured packaging issue per released lot, including losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_storage`
@@ -530,12 +570,14 @@ Record each bag, liner, label, pallet, wrap, or bulk-container share included up
 
 Record electricity for testing-area support, treatment, packaging, ventilation, humidity control, and storage included before dispatch.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Electricity supply flow selected for facility geography and voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or allocated electricity over the declared included storage duration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_storage`
@@ -561,12 +603,14 @@ Record electricity for testing-area support, treatment, packaging, ventilation, 
 
 This is the reference output. It is the net seed mass that passed the declared lot-release rules and is ready for sowing at the dispatch gate.
 
+Output measurement — measured released net seed mass normalized by `calc_reference_normalization`. Source basis — 1,000 kg released rice seed.
+
 - Selected flow: Rice Seeds `14c42414-b19b-47c4-863f-1b86b50ff6bf`
 - Flow property / unit: Mass / kg
-- Amount rule: measured released net seed mass normalized by `calc_reference_normalization`
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_packaging_storage`
@@ -578,12 +622,14 @@ This is the reference output. It is the net seed mass that passed the declared l
 
 Record unused treatment product, contaminated packaging, damaged bags, sweepings, and test residues by actual treatment route.
 
+Source basis — per 1,000 kg released rice seed.
+
 - Selected flow: Destination- and treatment-specific waste flow selected during data-package implementation
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass and disposition records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released rice seed
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_storage`
@@ -610,15 +656,17 @@ Record unused treatment product, contaminated packaging, damaged bags, sweepings
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_crop_inputs` | `seed_crop_production` | Parent seed, fertilizers, amendments, crop protection, irrigation, fuels, electricity | Field register, supplier document, invoice, meter, and equipment log | field_id; lot_id; area; dates; parent_seed_mass; parent_seed_class; product_name; formulation; nutrient_or_active_fraction; applied_mass; irrigation_volume; fuel_type_and_amount; electricity; allocation_key | Reconcile source documents and field logs to the represented field and released lot; preserve original units and missing-data flags | Native record units plus kg, m3, MJ, and kWh after controlled conversion | Each application or operation; aggregate per field and crop cycle | Entire represented multiplication crop cycle | All fields contributing to the released lot | Sum attributable records; allocate shared operations only by the approved Section 7 rule; normalize after released mass is known | Supplier labels or certificates, calibrated meter evidence, invoice or issue record, operator log, and reconciliation sign-off |
-| `cp_crop_outputs` | `seed_crop_production` | Harvested seed crop, straw, and field co-products | Harvest ticket, scale record, moisture test, field map, and disposition record | field_id; lot_id; harvested_mass; moisture; impurity_fraction; straw_mass; residue_management; co_product_mass; destination | Link calibrated scale and moisture results to each contributing field and lot | kg, percent moisture, ha | Each harvest load and final field reconciliation | Harvest period for the represented crop cycle | All contributing fields | Sum loads by lot; retain moisture basis; reconcile products, residues, and losses | Scale calibration, signed ticket, moisture method, field-lot genealogy, and disposition evidence |
-| `cp_field_emission_activity` | `seed_crop_production` | CH4 and N2O activity data | Field register, water-management log, amendment and nutrient record, soil or emission measurement | area; cultivation_days; ecosystem; water_regime_during; pre_season_water_regime; organic_amendment_type_rate_and_timing; soil_type; cultivar; synthetic_N; organic_N; residue_N; mineralized_N; volatilization_and_leaching_context; method_and_factor_ids | Collect activity data at the most disaggregated represented field or regime; use measured emissions only when sampling is representative | ha, day, kg amendment, kg N, and method-specific units | Each management event and crop cycle | Full cultivation period plus method-required pre-season period | Each field and water regime contributing to the lot | Calculate separately by field or regime, then sum and normalize to released mass | Complete activity-data sheet, method version, factor source and tier, units, conversion check, and reviewer sign-off |
-| `cp_conditioning_records` | `seed_conditioning` | Reception, drying, cleaning, grading, energy, conditioned product, co-products, and waste | Lot ledger, scale, moisture test, meter, fuel issue, machine log, and disposition record | lot_id; input_mass_and_moisture; drying_method; electricity; fuel_or_heat; output_mass_and_moisture; clean_seed_mass; downgrade_mass; waste_mass; destinations; runtime | Reconcile each lot through reception, drying, cleaning, and grading; use submetering where available | kg, percent moisture, kWh, MJ, hour | Each lot and operation | Entire conditioning campaign represented by the dataset | All conditioning sites handling the lot | Mass and energy balance by lot; allocate shared utilities only by the approved Section 7 rule | Scale and meter calibration, moisture test, machine log, lot genealogy, and signed disposition record |
-| `cp_release_packaging_storage` | `lot_release_packaging_storage` | Sampling, quality tests, treatment, packaging, storage, released mass, and waste | Sampling record, laboratory certificate, treatment batch, packaging issue, inventory ledger, meter, and dispatch note | lot_id; sampling_method; laboratory; test_dates; purity; varietal_identity_or_purity; germination; moisture; seed_health; treatment_product_and_active; treatment_loading; package_material_and_mass; storage_dates_conditions_and_energy; released_mass; waste | Use the declared national, certification, or ISTA-compatible lot sampling and testing procedure; reconcile batch and dispatch records | kg, percent, kWh, day, and test-specific units | Each lot; storage energy at meter or billing interval | From conditioned-lot receipt through dispatch | Every release, packaging, and storage site for the represented lot | Include only passing released mass in the reference output; normalize all attributed records to 1,000 kg | Authorized sampler or laboratory evidence, test certificate, treatment and packaging reconciliation, storage log, and dispatch record |
+| `cp_crop_inputs` | `seed_crop_production` | Parent seed, fertilizers, amendments, crop protection, irrigation, fuels, electricity | Field register, supplier document, invoice, meter, and equipment log | field_id; lot_id; area; dates; parent_seed_mass; parent_seed_class; product_name; formulation; nutrient_or_active_fraction; applied_mass; irrigation_volume; fuel_type_and_amount; electricity; allocation_key | Reconcile source documents and field logs to the represented field and released lot; preserve original units and missing-data flags. Sum attributable records; allocate shared operations only by the approved Section 7 rule; normalize after released mass is known | Native record units plus kg, m3, MJ, and kWh after controlled conversion | Each application or operation; aggregate per field and crop cycle | Entire represented multiplication crop cycle | All fields contributing to the released lot | per 1000 kg reference flow | Supplier labels or certificates, calibrated meter evidence, invoice or issue record, operator log, and reconciliation sign-off |
+| `cp_crop_outputs` | `seed_crop_production` | Harvested seed crop, straw, and field co-products | Harvest ticket, scale record, moisture test, field map, and disposition record | field_id; lot_id; harvested_mass; moisture; impurity_fraction; straw_mass; residue_management; co_product_mass; destination | Link calibrated scale and moisture results to each contributing field and lot. Sum loads by lot; retain moisture basis; reconcile products, residues, and losses | kg, percent moisture, ha | Each harvest load and final field reconciliation | Harvest period for the represented crop cycle | All contributing fields | per 1000 kg reference flow | Scale calibration, signed ticket, moisture method, field-lot genealogy, and disposition evidence |
+| `cp_field_emission_activity` | `seed_crop_production` | CH4 and N2O activity data | Field register, water-management log, amendment and nutrient record, soil or emission measurement | area; cultivation_days; ecosystem; water_regime_during; pre_season_water_regime; organic_amendment_type_rate_and_timing; soil_type; cultivar; synthetic_N; organic_N; residue_N; mineralized_N; volatilization_and_leaching_context; method_and_factor_ids | Collect activity data at the most disaggregated represented field or regime; use measured emissions only when sampling is representative. Calculate separately by field or regime, then sum and normalize to released mass | ha, day, kg amendment, kg N, and method-specific units | Each management event and crop cycle | Full cultivation period plus method-required pre-season period | Each field and water regime contributing to the lot | per 1000 kg reference flow | Complete activity-data sheet, method version, factor source and tier, units, conversion check, and reviewer sign-off |
+| `cp_conditioning_records` | `seed_conditioning` | Reception, drying, cleaning, grading, energy, conditioned product, co-products, and waste | Lot ledger, scale, moisture test, meter, fuel issue, machine log, and disposition record | lot_id; input_mass_and_moisture; drying_method; electricity; fuel_or_heat; output_mass_and_moisture; clean_seed_mass; downgrade_mass; waste_mass; destinations; runtime | Reconcile each lot through reception, drying, cleaning, and grading; use submetering where available. Mass and energy balance by lot; allocate shared utilities only by the approved Section 7 rule | kg, percent moisture, kWh, MJ, hour | Each lot and operation | Entire conditioning campaign represented by the dataset | All conditioning sites handling the lot | per 1000 kg reference flow | Scale and meter calibration, moisture test, machine log, lot genealogy, and signed disposition record |
+| `cp_release_packaging_storage` | `lot_release_packaging_storage` | Sampling, quality tests, treatment, packaging, storage, released mass, and waste | Sampling record, laboratory certificate, treatment batch, packaging issue, inventory ledger, meter, and dispatch note | lot_id; sampling_method; laboratory; test_dates; purity; varietal_identity_or_purity; germination; moisture; seed_health; treatment_product_and_active; treatment_loading; package_material_and_mass; storage_dates_conditions_and_energy; released_mass; waste | Use the declared national, certification, or ISTA-compatible lot sampling and testing procedure; reconcile batch and dispatch records. Include only passing released mass in the reference output; normalize all attributed records to 1,000 kg | kg, percent, kWh, day, and test-specific units | Each lot; storage energy at meter or billing interval | From conditioned-lot receipt through dispatch | Every release, packaging, and storage site for the represented lot | per 1000 kg reference flow | Authorized sampler or laboratory evidence, test certificate, treatment and packaging reconciliation, storage log, and dispatch record |
 
 ### Calculation Rules
 

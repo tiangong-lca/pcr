@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net mass of the declared complete turbine or turbine package at the manufacturer's dispatch gate"
   how_well: "Meeting the declared rated shaft or generator output, inlet and exhaust steam conditions, rotational speed and frequency where applicable, drive duty, acceptance criteria, and included package scope"
   how_long_or_cycle: "The declared design life and duty profile are reported as product metadata; this manufacturing reference flow does not divide factory burdens by lifetime operation"
-  reference_flow_link: "One output row steam_turbine_product from p_assembly_testing equals the 1,000 kg reference amount"
+  reference_flow_link: "steam_turbine_product"
 system_boundary:
   rules:
     - rule_id: boundary_cradle_to_gate
@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased material, component, fuel, electricity supply, gas, process chemical, and packaging item requires a geographically and technologically representative upstream dataset or an explicit documented data gap."
   disclosure: "Declare manufacturing site, reporting period, turbine model and duty, alloy and component supply states, in-house versus supplier operations, bare-versus-package scope, accepted net mass, allocation, exclusions, data gaps, and downstream stages omitted."
 reference_flow_definition:
-  reference_amount: "1,000 kg net shipment-ready turbine mass"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Steam turbines and other vapour turbines"
     uuid: "d073d1e4-584a-4467-878f-0845a4f0c868"
@@ -138,13 +138,13 @@ process_inventory:
           name: "Low-alloy steel forging"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the measured mass of delivered low-alloy steel forgings consumed for rotors, blades, shafts, or other turbine components. Grade, forging state, heat treatment, component role, supplier, and included upstream processing must be declared."
+          description: "Record the measured mass of delivered low-alloy steel forgings consumed for rotors, blades, shafts, or other turbine components. Grade, forging state, heat treatment, component role, supplier, and included upstream processing must be declared. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured net mass issued to the product order, adjusted for documented returns"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -157,13 +157,13 @@ process_inventory:
           name: "Titanium billet"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record titanium billet only when the declared turbine includes titanium blades or another billet-derived titanium component manufactured within the product system. Do not substitute plate, tube, or profile identity."
+          description: "Record titanium billet only when the declared turbine includes titanium blades or another billet-derived titanium component manufactured within the product system. Do not substitute plate, tube, or profile identity. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured titanium billet issued to the product order; zero only when no billet-derived titanium component is in scope"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -178,13 +178,13 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record purchased electricity for manufacturer-controlled machining, heat treatment, joining, cleaning, balancing preparation, and shop services assigned to component fabrication."
+          description: "Record purchased electricity for manufacturer-controlled machining, heat treatment, joining, cleaning, balancing preparation, and shop services assigned to component fabrication. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "separately metered use or allocated measured shop electricity for the product order"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -199,13 +199,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3 93a60a57-a3c8-12da-a746-0800200c9a66"
-          description: "Record gaseous natural gas only when it is burned within the foreground boundary for heat treatment or other component fabrication. Supplier, composition, metering reference conditions, combustion technology, and allocation must be declared."
+          description: "Record gaseous natural gas only when it is burned within the foreground boundary for heat treatment or other component fabrication. Supplier, composition, metering reference conditions, combustion technology, and allocation must be declared. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "metered or invoiced volume assigned to the product order; zero when no foreground natural-gas combustion occurs"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -219,13 +219,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record process water crossing the foreground boundary for machining, cooling, aqueous cleaning, or surface preparation. Water source, quality, density conversion, recirculation boundary, and discharge route must be declared."
+          description: "Record process water crossing the foreground boundary for machining, cooling, aqueous cleaning, or surface preparation. Water source, quality, density conversion, recirculation boundary, and discharge route must be declared. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured make-up water assigned to the product order, excluding internally recirculated volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -239,13 +239,13 @@ process_inventory:
           flow_ref:
             uuid: "576d250f-4f36-4385-939d-0f03b8f95a10"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record cutting fluid make-up consumed in machining turbine components. Formulation, water content, concentration, recycled-loop boundary, and supplier must be declared."
+          description: "Record cutting fluid make-up consumed in machining turbine components. Formulation, water content, concentration, recycled-loop boundary, and supplier must be declared. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured make-up mass issued to machining for the product order"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -259,13 +259,13 @@ process_inventory:
           flow_ref:
             uuid: "1b74a576-06e0-4764-97ce-11a73f8a4752"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record flux-cored welding wire only when flux-cored arc welding is used on the declared turbine or package. Wire grade, deposited-metal specification, return, and unused remainder must be documented."
+          description: "Record flux-cored welding wire only when flux-cored arc welding is used on the declared turbine or package. Wire grade, deposited-metal specification, return, and unused remainder must be documented. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured wire consumed by the product order; zero when flux-cored wire is not used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -278,13 +278,13 @@ process_inventory:
           name: "Industrial argon"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3 93a60a57-a3c8-12da-a746-0800200c9a66"
-          description: "Record industrial argon only when it is supplied for welding or another inert-gas fabrication operation. Purity, blend composition, supply state, metering reference conditions, and loss boundary must be declared."
+          description: "Record industrial argon only when it is supplied for welding or another inert-gas fabrication operation. Purity, blend composition, supply state, metering reference conditions, and loss boundary must be declared. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "metered or supplier-recorded argon volume assigned to the product order; zero when argon is not used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -298,13 +298,13 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3 93a60a57-a3c8-12da-a746-0800200c9a66"
-          description: "Record industrial oxygen only when it is supplied for oxy-fuel cutting or another foreground fabrication operation. Purity, pressure, reference conditions, supplier, and operation must be declared."
+          description: "Record industrial oxygen only when it is supplied for oxy-fuel cutting or another foreground fabrication operation. Purity, pressure, reference conditions, supplier, and operation must be declared. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "metered or supplier-recorded oxygen volume assigned to the product order; zero when oxygen is not used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -326,13 +326,13 @@ process_inventory:
           flow_ref:
             uuid: "c143745d-be4f-4d8f-b403-2dcbfe685349"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record segregated steel offcuts, chips, swarf, and rejected steel pieces leaving the foreground as post-industrial scrap. Report alloy family, contamination, wet or dry basis, recovery destination, and any cutting-fluid content separately."
+          description: "Record segregated steel offcuts, chips, swarf, and rejected steel pieces leaving the foreground as post-industrial scrap. Report alloy family, contamination, wet or dry basis, recovery destination, and any cutting-fluid content separately. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "weighed net mass transferred off site or into a separately modelled recovery process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -346,13 +346,13 @@ process_inventory:
           flow_ref:
             uuid: "80d926e3-0f76-4a19-9b1e-ffec9deb1216"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record oil-based waste cutting fluid only when it is separately removed from the machining system. Do not combine it with aqueous coolant, metal chips, or wastewater."
+          description: "Record oil-based waste cutting fluid only when it is separately removed from the machining system. Do not combine it with aqueous coolant, metal chips, or wastewater. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "weighed waste cutting oil transferred for treatment; zero when no oil-based cutting-fluid waste is generated"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -364,13 +364,13 @@ process_inventory:
           name: "Metal-finishing wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the aqueous wastewater stream generated by component cleaning or surface treatment only when it leaves the recirculation system for treatment or discharge. Declare composition, treatment state, solids separation, mass basis, and receiving boundary."
+          description: "Record the aqueous wastewater stream generated by component cleaning or surface treatment only when it leaves the recirculation system for treatment or discharge. Declare composition, treatment state, solids separation, mass basis, and receiving boundary. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured wastewater mass leaving the foreground water loop; zero when no such stream leaves the boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -385,13 +385,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record only direct fossil carbon dioxide released by natural-gas combustion inside the foreground fabrication boundary. Upstream fuel-supply emissions and purchased-electricity emissions remain in their upstream datasets."
+          description: "Record only direct fossil carbon dioxide released by natural-gas combustion inside the foreground fabrication boundary. Upstream fuel-supply emissions and purchased-electricity emissions remain in their upstream datasets. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured stack inventory or calculated fossil CO2 from assigned fuel volume, supplier composition or carbon content, and a documented oxidation basis; zero when no foreground fossil-fuel combustion occurs"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -409,13 +409,13 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200b9a66 / MJ 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record purchased electricity for assembly, rotor handling, balancing, pumps, test stands, controls, and acceptance activities within the declared factory boundary."
+          description: "Record purchased electricity for assembly, rotor handling, balancing, pumps, test stands, controls, and acceptance activities within the declared factory boundary. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "separately metered use or allocated measured assembly-and-test electricity for the product order"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -430,13 +430,13 @@ process_inventory:
           flow_ref:
             uuid: "aec6f1a5-7b09-4704-870d-434d3ada0edd"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record lubricating oil that is consumed in testing or retained in the transferred turbine or included oil system. Declare mineral or synthetic base, grade, viscosity, quantity recovered after testing, retained fill, and package scope."
+          description: "Record lubricating oil that is consumed in testing or retained in the transferred turbine or included oil system. Declare mineral or synthetic base, grade, viscosity, quantity recovered after testing, retained fill, and package scope. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured make-up plus retained final fill attributable to the product order, net of recovered reusable oil"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -452,13 +452,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record process water crossing the boundary for hydrostatic tests, flushing, or cleaning. Exclude recirculated water until make-up enters or a wastewater stream leaves the foreground."
+          description: "Record process water crossing the boundary for hydrostatic tests, flushing, or cleaning. Exclude recirculated water until make-up enters or a wastewater stream leaves the foreground. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured make-up water assigned to testing and acceptance for the product order"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -477,14 +477,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "d073d1e4-584a-4467-878f-0845a4f0c868"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the accepted shipment-ready turbine or declared package after assembly and factory acceptance. The output name and UUID identify the whole product, not separately supplied parts or downstream electricity generation."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record the accepted shipment-ready turbine or declared package after assembly and factory acceptance. The output name and UUID identify the whole product, not separately supplied parts or downstream electricity generation. Output measurement — exactly 1,000 kg accepted net reference product after normalization. Source basis — 1,000 kg accepted net turbine or declared package mass."
           amount:
-            expression: "exactly 1,000 kg accepted net reference product after normalization"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1,000 kg accepted net turbine or declared package mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -505,13 +505,13 @@ process_inventory:
           name: "Two-component epoxy zinc-rich primer"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record this primer only when the actual preservation system uses a two-component epoxy zinc-rich coating before dispatch. Keep other coating formulations as separately identified foreground flows rather than substituting a generic primer UUID."
+          description: "Record this primer only when the actual preservation system uses a two-component epoxy zinc-rich coating before dispatch. Keep other coating formulations as separately identified foreground flows rather than substituting a generic primer UUID. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured mixed coating mass consumed for the declared product, net of separately recorded waste; zero when this formulation is not used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -525,13 +525,13 @@ process_inventory:
           flow_ref:
             uuid: "4b49871e-95be-4e0c-9223-9902f9eaa763"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record wooden pallets, skids, or load boards consumed or transferred with the dispatch unit. Declare wood species or product description, treatment, moisture basis, reuse status, and whether the item crosses the dispatch gate."
+          description: "Record wooden pallets, skids, or load boards consumed or transferred with the dispatch unit. Declare wood species or product description, treatment, moisture basis, reuse status, and whether the item crosses the dispatch gate. Source basis — per 1,000 kg accepted net turbine mass."
           amount:
             expression: "measured mass consumed or transferred with the product order; zero when no wooden load board crosses the boundary"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net turbine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -577,48 +577,48 @@ dataset_production:
       flow_role: "Product-specific material, gas, fluid, coating, and dispatch inputs"
       record_type: "Approved bill of materials, purchase and issue records, return records, cylinder records, coating mix sheets, and final-fill sheets"
       raw_fields: "product order; item identity; grade or formulation; supplier; delivered state; gross issue; return; retained amount; unit; included package element; date"
-      collection_method: "Reconcile approved BOM with stores, supplier, production, coating, gas-cylinder, and fill records"
+      collection_method: "Reconcile approved BOM with stores, supplier, production, coating, gas-cylinder, and fill records. Net consumption equals issue plus direct receipt minus documented return and reusable recovery; normalize by accepted net product mass"
       unit: "kg or m3 at declared conditions"
       frequency: "Per product order, reconciled at acceptance"
       temporal_coverage: "Entire manufacture of each accepted product order; aggregate only orders within the declared reporting period"
       site_scope: "All reporting-site operations and declared supplier component gates"
-      aggregation_rule: "Net consumption equals issue plus direct receipt minus documented return and reusable recovery; normalize by accepted net product mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Signed BOM revision, traceable material certificates, calibrated scales, supplier invoices, issue/return records, cylinder tickets, and acceptance configuration"
     - protocol_id: cp_utility_meters
       process_id: "p_material_fabrication_p_assembly_testing"
       flow_role: "Electricity, natural gas, and process water"
       record_type: "Meter readings, invoices, equipment logs, production hours, and allocation-driver records"
       raw_fields: "meter id; opening and closing reading; unit; time; product order; machine or furnace; load; runtime; reference conditions; allocation driver"
-      collection_method: "Prefer submetering; otherwise reconcile site meter totals and assign only with the allocation hierarchy"
+      collection_method: "Prefer submetering; otherwise reconcile site meter totals and assign only with the allocation hierarchy. Convert units after retaining raw readings; assign by subdivision or documented causal driver; normalize by accepted net mass"
       unit: "kWh, MJ, m3, or kg"
       frequency: "Continuous or batch readings with at least monthly reconciliation"
       temporal_coverage: "Complete product-order manufacturing window and a representative reporting period"
       site_scope: "Reporting site and identified shop, furnace, test stand, or water loop"
-      aggregation_rule: "Convert units after retaining raw readings; assign by subdivision or documented causal driver; normalize by accepted net mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, invoices, total-versus-submeter reconciliation, downtime and occupancy logs, and stated grid and gas conditions"
     - protocol_id: cp_waste_records
       process_id: "p_material_fabrication"
       flow_role: "Post-industrial steel scrap, waste cutting oil, and metal-finishing wastewater"
       record_type: "Weighbridge tickets, container weights, manifests, wastewater meters, laboratory records, and treatment receipts"
       raw_fields: "product order or campaign; waste identity; gross and tare mass; water or oil content; contamination; treatment state; destination; date; allocation driver"
-      collection_method: "Weigh each transfer or measure wastewater leaving the recirculation loop and reconcile to site waste totals"
+      collection_method: "Weigh each transfer or measure wastewater leaving the recirculation loop and reconcile to site waste totals. Subtract tare; avoid double counting liquid retained on scrap; allocate shared transfers using documented generation drivers"
       unit: "kg"
       frequency: "Per transfer with monthly and product-order reconciliation"
       temporal_coverage: "Complete manufacturing window for included product orders"
       site_scope: "Reporting site through the waste handover or declared treatment boundary"
-      aggregation_rule: "Subtract tare; avoid double counting liquid retained on scrap; allocate shared transfers using documented generation drivers"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibrated scale or meter, transfer manifest, laboratory result where composition matters, and treatment acceptance receipt"
     - protocol_id: cp_direct_emissions
       process_id: "p_material_fabrication"
       flow_role: "Direct fossil carbon dioxide"
       record_type: "Stack measurement or fuel records with supplier composition, carbon content, oxidation basis, and furnace assignment"
       raw_fields: "measured CO2 or fuel volume; reference conditions; carbon factor; oxidation factor; operating time; furnace load; product order; biogenic fraction"
-      collection_method: "Prefer verified direct monitoring; otherwise calculate from collected fuel and documented supplier or site factor"
+      collection_method: "Prefer verified direct monitoring; otherwise calculate from collected fuel and documented supplier or site factor. Exclude upstream fuel and electricity emissions; assign direct fossil CO2 consistently with the same fuel allocation"
       unit: "kg CO2 or m3 fuel"
       frequency: "Per run or reporting period with product-order assignment"
       temporal_coverage: "Complete period of foreground combustion for included orders"
       site_scope: "Reporting-site combustion only"
-      aggregation_rule: "Exclude upstream fuel and electricity emissions; assign direct fossil CO2 consistently with the same fuel allocation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Instrument calibration or supplier fuel certificate, factor provenance, calculation sheet, and reconciliation to reported fuel use"
     - protocol_id: cp_product_acceptance
       process_id: "p_assembly_testing"
@@ -771,19 +771,19 @@ data_sources:
     used_for: "Product-specific BOM and manufacturing data; completeness and documented exclusions; site-specific data; boundary definition; subdivision-first allocation and data-quality rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f14449c8ea73115774373e1cb96f0ef2842998e794a4d04e62c38688e425de17"
+  source_sha256: "sha256:fab3badeee393c142a0e2cb07b9d67f61e4f3addb63c4a2b74fd58b2e5b3fa31"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6537"
+    - unit_id: "normative_6604"
       family: "system_boundary"
       span:
         start:
-          offset: 6537
-          line: 63
+          offset: 6604
+          line: 67
           column: 1
         end:
-          offset: 9674
-          line: 83
+          offset: 9741
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cradle_to_gate` | Product system | Include upstream production of all purchased materials and energy plus foreground activities under the reporting manufacturer's control through acceptance and dispatch preparation at the factory gate. Document and justify any exclusion. | `ec-pef-recommendation-2021-annexes` |\n| `boundary_declared_package` | Product scope | Model only the turbine, modules, base frame, fluids, controls, generator, gear, condenser, piping, instrumentation, and auxiliaries actually included in the commercial supply scope; disclose every included and excluded package element. | `siemens-energy-industrial-steam-turbines-2021`; `ge-steam-power-product-catalog-2020` |\n| `boundary_component_supply` | Purchased or internally produced components | For purchased forgings, casings, blades, valves, bearings, and modules, connect supplier cradle-to-gate datasets at the receiving gate. For in-house manufacture, collect the actual forming, heat-treatment, machining, joining, and finishing exchanges without double counting supplier processing. | `ge-steam-power-product-catalog-2020`; `ec-pef-recommendation-2021-annexes` |\n| `boundary_post_gate` | Downstream stages | Exclude outbound transport after the dispatch gate, site installation and commissioning, steam generation, turbine operation, maintenance, refurbishment, and end-of-life from this manufacturing dataset. Report them only in a separate downstream lifecycle model. | `ec-pef-recommendation-2021-annexes` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased materials and components are received at the reporting manufacturer's gate in their actual delivered product state; upstream extraction, material production, forming, and supplier processing remain connected through supplier or representative upstream datasets |\n| starting_condition_role | Separates product-specific foreground manufacture from upstream material and component production while retaining cradle-to-gate completeness |\n| product_classification_scope | Complete steam turbines and other vapour turbines matching the semantic product boundary and CPC 43141 context |\n| recursive_input_rule | A purchased complete turbine in the same category is not absorbed into the foreground output. Record it as a separate product input with its own upstream dataset, mass, configuration, and reason for use, then exclude its manufacture from the reporting site inventory to avoid recursion and double counting. |\n| upstream_dataset_requirement | Every purchased material, component, fuel, electricity supply, gas, process chemical, and packaging item requires a geographically and technologically representative upstream dataset or an explicit documented data gap. |\n| disclosure | Declare manufacturing site, reporting period, turbine model and duty, alloy and component supply states, in-house versus supplier operations, bare-versus-package scope, accepted net mass, allocation, exclusions, data gaps, and downstream stages omitted. |\n\n"
       headings:
@@ -802,12 +802,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6537
-              line: 63
+              offset: 6604
+              line: 67
               column: 1
             end:
-              offset: 6558
-              line: 63
+              offset: 6625
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -822,16 +822,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29285"
+    - unit_id: "normative_30219"
       family: "allocation"
       span:
         start:
-          offset: 29285
-          line: 431
+          offset: 30219
+          line: 473
           column: 1
         end:
-          offset: 30792
-          line: 440
+          offset: 31726
+          line: 482
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | Shared manufacturing operations | Avoid allocation by separately metering or otherwise subdividing product-order material issues, machine time, energy, tests, waste, and direct emissions whenever technically feasible. | `ec-pef-recommendation-2021-annexes` |\n| `allocation_physical_relationship` | Residual shared burdens | When subdivision is infeasible, use a documented causal physical relationship such as measured machine-hours, test-stand hours, processed mass, furnace loading, or occupied production time that represents the burden driver. Do not allocate all burdens only by final product mass when mass is not causal. | `ec-pef-recommendation-2021-annexes` |\n| `allocation_other_relationship` | No defensible physical relationship | Use another relationship, including economic allocation, only after documenting why subdivision and a causal physical relationship are infeasible. Report the factor, data period, affected flows, and sensitivity. | `ec-pef-recommendation-2021-annexes` |\n| `allocation_scrap_and_waste` | Steel scrap, waste cutting oil, and wastewater | Report waste treatment and any recovery modelling separately. Do not assign avoided virgin-material credits inside the foreground inventory unless the downstream lifecycle model declares and consistently applies a reviewed recycling method. | `ec-pef-recommendation-2021-annexes` |\n\n"
       headings:
@@ -850,12 +850,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29285
-              line: 431
+              offset: 30219
+              line: 473
               column: 1
             end:
-              offset: 29325
-              line: 431
+              offset: 30259
+              line: 473
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -870,16 +870,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39943"
+    - unit_id: "normative_41154"
       family: "validation"
       span:
         start:
-          offset: 39943
-          line: 474
+          offset: 41154
+          line: 518
           column: 1
         end:
-          offset: 42063
-          line: 486
+          offset: 43274
+          line: 530
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_scope` | Reference product | Fail validation when the product is not a complete steam or other vapour turbine, the accepted net mass is absent, or bare-versus-package inclusions and exclusions are not declared. | `un-cpc-3-0-2025`; `siemens-energy-industrial-steam-turbines-2021` |\n| `validate_reference_amount` | Reference flow | Require one `steam_turbine_product` output and exactly 1,000 kg after normalization; packaging mass must not enter the net-product denominator. |  |\n| `validate_atomic_inventory` | Inventory rows | Require every exchange to have one direction, one flow type, one concrete flow identity, one amount-production mode, one basis, and one protocol when collected or calculated from collection. Reject combined utilities, fuels, gases, coatings, materials, wastes, or emissions. | `ec-pef-recommendation-2021-annexes` |\n| `validate_conditional_routes` | Conditional inputs and outputs | A zero value is valid only when the dataset documents that the named route or exchange is absent. Otherwise require the measured value and route qualifier. |  |\n| `validate_uuid_semantics` | Tiangong references | Require each adopted UUID to retain its audited flow type, classification, property, unit group, and official Chinese baseName; unresolved rows must remain UUID-empty and declared in manifest review metadata. |  |\n| `validate_mass_and_energy` | Foreground calculations | Require unit conversions, shared-operation allocation, product normalization, gas reference conditions, and mass-balance reconciliation to be reproducible from retained raw records. | `ec-pef-recommendation-2021-annexes` |\n| `validate_boundary_completeness` | Cradle-to-gate result | Require upstream datasets or explicit data gaps for purchased materials, components, energy, process chemicals, and packaging, and require foreground waste and direct emissions to be identified without double counting supplier operations. | `ec-pef-recommendation-2021-annexes`; `ge-steam-power-product-catalog-2020` |\n\n"
       headings:
@@ -898,12 +898,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39943
-              line: 474
+              offset: 41154
+              line: 518
               column: 1
             end:
-              offset: 39965
-              line: 474
+              offset: 41176
+              line: 518
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -922,246 +922,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_cradle_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6537"
+      unit_id: "normative_6604"
       source_span:
         start:
-          offset: 6631
-          line: 67
+          offset: 6698
+          line: 71
           column: 1
         end:
-          offset: 6955
-          line: 67
+          offset: 7022
+          line: 71
           column: 325
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_declared_package"
       identity_kind: "explicit"
-      unit_id: "normative_6537"
+      unit_id: "normative_6604"
       source_span:
         start:
-          offset: 6956
-          line: 68
+          offset: 7023
+          line: 72
           column: 1
         end:
-          offset: 7330
-          line: 68
+          offset: 7397
+          line: 72
           column: 375
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_component_supply"
       identity_kind: "explicit"
-      unit_id: "normative_6537"
+      unit_id: "normative_6604"
       source_span:
         start:
-          offset: 7331
-          line: 69
+          offset: 7398
+          line: 73
           column: 1
         end:
-          offset: 7783
-          line: 69
+          offset: 7850
+          line: 73
           column: 453
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_post_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6537"
+      unit_id: "normative_6604"
       source_span:
         start:
-          offset: 7784
-          line: 70
+          offset: 7851
+          line: 74
           column: 1
         end:
-          offset: 8131
-          line: 70
+          offset: 8198
+          line: 74
           column: 348
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_29285"
+      unit_id: "normative_30219"
       source_span:
         start:
-          offset: 29398
-          line: 435
+          offset: 30332
+          line: 477
           column: 1
         end:
-          offset: 29689
-          line: 435
+          offset: 30623
+          line: 477
           column: 292
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_29285"
+      unit_id: "normative_30219"
       source_span:
         start:
-          offset: 29690
-          line: 436
+          offset: 30624
+          line: 478
           column: 1
         end:
-          offset: 30099
-          line: 436
+          offset: 31033
+          line: 478
           column: 410
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_29285"
+      unit_id: "normative_30219"
       source_span:
         start:
-          offset: 30100
-          line: 437
+          offset: 31034
+          line: 479
           column: 1
         end:
-          offset: 30426
-          line: 437
+          offset: 31360
+          line: 479
           column: 327
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_scrap_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_29285"
+      unit_id: "normative_30219"
       source_span:
         start:
-          offset: 30427
-          line: 438
+          offset: 31361
+          line: 480
           column: 1
         end:
-          offset: 30790
-          line: 438
+          offset: 31724
+          line: 480
           column: 364
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 40038
-          line: 478
+          offset: 41249
+          line: 522
           column: 1
         end:
-          offset: 40344
-          line: 478
+          offset: 41555
+          line: 522
           column: 307
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 40345
-          line: 479
+          offset: 41556
+          line: 523
           column: 1
         end:
-          offset: 40542
-          line: 479
+          offset: 41753
+          line: 523
           column: 198
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 40543
-          line: 480
+          offset: 41754
+          line: 524
           column: 1
         end:
-          offset: 40907
-          line: 480
+          offset: 42118
+          line: 524
           column: 365
     - pointer: "/validation_rules/3"
       rule_id: "validate_conditional_routes"
       identity_kind: "explicit"
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 40908
-          line: 481
+          offset: 42119
+          line: 525
           column: 1
         end:
-          offset: 41135
-          line: 481
+          offset: 42346
+          line: 525
           column: 228
     - pointer: "/validation_rules/4"
       rule_id: "validate_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 41136
-          line: 482
+          offset: 42347
+          line: 526
           column: 1
         end:
-          offset: 41401
-          line: 482
+          offset: 42612
+          line: 526
           column: 266
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_and_energy"
       identity_kind: "explicit"
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 41402
-          line: 483
+          offset: 42613
+          line: 527
           column: 1
         end:
-          offset: 41681
-          line: 483
+          offset: 42892
+          line: 527
           column: 280
     - pointer: "/validation_rules/6"
       rule_id: "validate_boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 41682
-          line: 484
+          offset: 42893
+          line: 528
           column: 1
         end:
-          offset: 42061
-          line: 484
+          offset: 43272
+          line: 528
           column: 380
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6537"
+      unit_id: "normative_6604"
       source_span:
         start:
-          offset: 6537
-          line: 63
+          offset: 6604
+          line: 67
           column: 1
         end:
-          offset: 6558
-          line: 63
+          offset: 6625
+          line: 67
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6537"
+      unit_id: "normative_6604"
       source_span:
         start:
-          offset: 8159
-          line: 74
+          offset: 8226
+          line: 78
           column: 1
         end:
-          offset: 9672
-          line: 81
+          offset: 9739
+          line: 85
           column: 271
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29285"
+      unit_id: "normative_30219"
       source_span:
         start:
-          offset: 29285
-          line: 431
+          offset: 30219
+          line: 473
           column: 1
         end:
-          offset: 29325
-          line: 431
+          offset: 30259
+          line: 473
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39943"
+      unit_id: "normative_41154"
       source_span:
         start:
-          offset: 39943
-          line: 474
+          offset: 41154
+          line: 518
           column: 1
         end:
-          offset: 39965
-          line: 474
+          offset: 41176
+          line: 518
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1170,5 +1170,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f14449c8ea73115774373e1cb96f0ef2842998e794a4d04e62c38688e425de17"
-  generated_content_sha256: "sha256:b3d2e93cdc2136e5c7aaffe6e341cbd95b86eb55c9206a899883a726b9f2907e"
+    sha256: "sha256:fab3badeee393c142a0e2cb07b9d67f61e4f3addb63c4a2b74fd58b2e5b3fa31"
+  generated_content_sha256: "sha256:88e2cb4f4dc143e299536c8135b206114046c2127f9242668a3c444b8fb7fc94"

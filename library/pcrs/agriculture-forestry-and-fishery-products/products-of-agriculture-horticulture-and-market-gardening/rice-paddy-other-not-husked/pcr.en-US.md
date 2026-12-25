@@ -35,11 +35,11 @@ The PCR is dataset-production first. It defines the foreground records needed to
 | How much | 1,000 kg as-received wet mass at farm-gate handover |
 | How well | Cultivar or species, production geography, crop season, establishment method, water regime, farm-gate condition, moisture content, impurity basis, drying or storage status, residue fate, and allocation method are declared |
 | How long or cycle | One complete crop cycle from the declared starting condition through farm-gate handover |
-| reference_flow_link | Exact TianGong product flow UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b` |
+| reference_flow_link | `reference_paddy_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg as-received wet mass |
+| Reference amount | 1000 |
 | Reference product flow | Rice paddy, other (not husked), UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b` |
 | Reference flow property | Mass, UUID `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass, UUID `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The PCR is dataset-production first. It defines the foreground records needed to
 | Required qualifiers | Cultivar or species; production geography; crop season or year; establishment method; water regime during cultivation and pre-season; organic-amendment type and rate; farm-gate condition; moisture content on a wet basis and measurement method; impurity or foreign-matter basis; whether drying or storage is included; residue fate; allocation method |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. A “storage-ready” claim additionally requires measured moisture at or below 14% on a wet basis and disclosure of drying timing and storage status; 14% is not a universal moisture default for all farm-gate paddy.
+
+Product and gate — Exact TianGong product flow UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b`
+
+Quantity basis — 1,000 kg as-received wet mass
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +105,15 @@ This unit process covers the full crop cycle and all on-farm operations performe
 
 Record seed placed into the crop, distinguishing purchased and internally retained seed and avoiding double counting.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Rice Seeds, UUID `14c42414-b19b-47c4-863f-1b86b50ff6bf`
 - Flow property / unit: Mass / kg, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Foreground mass applied during the crop cycle, normalized to the reference output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `fao-rice-production-guidelines`
@@ -116,13 +122,15 @@ Record seed placed into the crop, distinguishing purchased and internally retain
 
 Record water delivered to the field, not rainfall. Preserve measurement points and conversion assumptions.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Natural water used for irrigation, UUID `4ad684b1-8e85-4dee-8d9c-55d1fa2d4432`
 - Flow property / unit: Mass / kg, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or calculated delivered field water for the crop cycle; convert volume only with a disclosed density assumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_management`
 - Sources: `irri-alternate-wetting-drying`; `ipcc-2019-cropland-rice`
@@ -131,13 +139,15 @@ Record water delivered to the field, not rainfall. Preserve measurement points a
 
 Record each commercial mineral fertilizer, organic amendment, lime, and urea separately. Resolve the exact TianGong product flow matching the actual product; no generic UUID is prescribed.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Dataset-specific fertilizer or amendment product flow; resolve at construction time
 - Flow property / unit: Mass / kg product and kg nutrient where applicable
 - Amount rule: Foreground applied mass by product, nutrient content, application date, and method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `ipcc-2019-managed-soils`; `fao-rice-production-guidelines`
@@ -146,13 +156,15 @@ Record each commercial mineral fertilizer, organic amendment, lime, and urea sep
 
 Record each herbicide, insecticide, fungicide, or other crop-protection product separately and state whether the quantity is formulated product or active ingredient.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Dataset-specific product flow; resolve at construction time
 - Flow property / unit: Mass / kg formulated product or kg active ingredient, explicitly identified
 - Amount rule: Foreground applied mass by product, active substance, date, and application method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `fao-rice-production-guidelines`
@@ -161,13 +173,15 @@ Record each herbicide, insecticide, fungicide, or other crop-protection product 
 
 Record diesel consumed by tractors, pumps, harvesters, dryers, and other included on-farm operations.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Diesel oil, UUID `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Foreground fuel use allocated to the crop cycle; disclose density conversion from volume where used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_operations`
 - Sources: `fao-rice-production-guidelines`
@@ -176,13 +190,15 @@ Record diesel consumed by tractors, pumps, harvesters, dryers, and other include
 
 Record metered electricity used for pumping, drying, storage, and other included operations. Resolve a geography-, voltage-, and market-appropriate TianGong electricity flow; the investigated candidate is not a valid default because its property and applicability do not match this PCR's requirements.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Dataset-specific electricity flow; resolve at construction time
 - Flow property / unit: Energy / kWh or MJ, consistent with the selected flow
 - Amount rule: Metered consumption assigned to the crop cycle and included operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_operations`
 - Sources: `fao-rice-production-guidelines`; `fao-rice-postharvest-operations`
@@ -197,12 +213,14 @@ No waste input is prescribed. Record imported organic materials as product input
 
 Record cultivated area and applicable land occupation or transformation using the location-specific elementary flow available in TianGong. No universal land-use UUID is prescribed.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Location- and land-class-specific elementary flow; resolve at construction time
 - Flow property / unit: Area or area-time / ha, m2, or m2·a as required by the selected flow
 - Amount rule: Foreground area attributable to the crop cycle, with prior land-use state and transformation timing documented where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_identity_yield`
@@ -216,12 +234,14 @@ Record cultivated area and applicable land occupation or transformation using th
 
 This is the quantitative reference output. Record as-received wet mass and measured moisture at handover.
 
+Output measurement — Normalize the as-received output to 1,000 kg after recording the unnormalized crop-cycle output. Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Rice paddy, other (not husked), UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b`
-- Flow property / unit: Mass / kg, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Normalize the as-received output to 1,000 kg after recording the unnormalized crop-cycle output
+- Flow property / unit: Mass, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_crop_identity_yield`
@@ -231,13 +251,15 @@ This is the quantitative reference output. Record as-received wet mass and measu
 
 Include only straw that leaves the foreground system as a feed-grade product. If the destination or grade differs, resolve the actual product or waste flow instead.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Straw, UUID `b1dd1313-1bc0-4baf-8cfb-50e8ea2a307c`, conditional on feed-grade export
 - Flow property / unit: Mass / kg dry matter, with moisture recorded
 - Amount rule: Measured exported mass converted to dry matter using measured moisture
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residue_management`
 - Sources: `ipcc-2019-managed-soils`
@@ -248,13 +270,15 @@ Include only straw that leaves the foreground system as a feed-grade product. If
 
 Record rejected or damaged paddy and residues leaving the system as waste under their actual destination and waste status; no universal UUID is prescribed.
 
+Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Dataset-specific waste flow; resolve at construction time
 - Flow property / unit: Mass / kg, with moisture or dry-matter basis declared
 - Amount rule: Measured mass leaving the foreground boundary as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_management`
 - Sources: `fao-rice-postharvest-operations`; `ipcc-2019-managed-soils`
@@ -265,13 +289,15 @@ Record rejected or damaged paddy and residues leaving the system as waste under 
 
 Calculate methane from rice cultivation using the applicable IPCC tier and locally appropriate water-regime, pre-season, organic-amendment, soil, and cultivar factors.
 
+Calculation — `calc_rice_methane_ipcc`. Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Methane, biogenic, to air, unspecified, UUID `fe0acd60-3ddc-11dd-a8e8-0050c2490048`
 - Flow property / unit: Mass / kg, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: `calc_rice_methane_ipcc`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_water_management`
 - Sources: `ipcc-2019-cropland-rice`
@@ -280,13 +306,15 @@ Calculate methane from rice cultivation using the applicable IPCC tier and local
 
 Calculate direct and indirect N2O from managed soils using the applicable IPCC tier and the collected nitrogen and residue records.
 
+Calculation — `calc_soil_n2o_ipcc`. Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Nitrous oxide, to air, unspecified, UUID `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: `calc_soil_n2o_ipcc`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `ipcc-2019-managed-soils`
@@ -295,13 +323,15 @@ Calculate direct and indirect N2O from managed soils using the applicable IPCC t
 
 Calculate CO2 released from lime and urea applications where those materials are used. Fuel combustion emissions belong to the applicable fuel-use modelling path and must not be double counted.
 
+Calculation — `calc_lime_urea_co2_ipcc`. Source basis — 1,000 kg reference paddy.
+
 - Selected flow: Carbon dioxide, fossil, to air, unspecified, UUID `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg, UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: `calc_lime_urea_co2_ipcc`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `ipcc-2019-managed-soils`
@@ -322,11 +352,11 @@ Calculate CO2 released from lime and urea applications where those materials are
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_crop_identity_yield` | `paddy_cultivation_and_farm_gate_handoff` | Crop identity, area, dates, output, land | Field and harvest record | cultivar/species; field ID; geography; area; establishment method; sowing/transplanting and harvest dates; harvested wet mass; moisture; impurities; losses | Field log, calibrated scale, moisture meter, and geospatial or cadastral record | ha; day; kg; % wet basis | Each field and crop cycle | Complete crop cycle | Each included farm or field stratum | Sum mass and area only after preserving field strata; report weighted moisture method | Instrument IDs, calibration, field logs, weighbridge or scale tickets |
-| `cp_material_inputs` | `paddy_cultivation_and_farm_gate_handoff` | Seed, fertilizer, amendments, crop protection | Purchase and application record | product; supplier; amount; nutrient or active content; application date; method; field; retained-seed status | Invoice plus application log and stock reconciliation | kg product; kg nutrient or active ingredient | Each application | Complete crop cycle | Each included farm or field stratum | Sum by exact product and field; do not combine product mass with nutrient or active mass | Invoices, labels, application logs, stock records |
-| `cp_water_management` | `paddy_cultivation_and_farm_gate_handoff` | Irrigation and methane controls | Meter, pump, and field-water record | delivered water; source; pump energy; flooding/drainage dates; water depth; pre-season regime; organic amendments; cultivation period | Meter or calibrated pump record plus field observation; AWD tube where AWD is claimed | m3 or kg; day; cm | Each irrigation event and regime change | Pre-season and complete crop cycle | Each included field or water-management stratum | Sum delivered water; preserve regime-day strata for methane calculation | Meter calibration, pump curve, field log, AWD tube observations |
-| `cp_energy_operations` | `paddy_cultivation_and_farm_gate_handoff` | Fuel, electricity, machinery, drying | Meter, purchase, and operating-hour record | fuel type and amount; electricity; equipment; hours; operation; drying load; allocation key | Meter, invoice, fuel log, and equipment-hour record | kg, L, kWh, MJ, h | Each operation or billing period | Complete crop cycle and included storage | Each farm and shared facility | Allocate shared use using documented physical driver; disclose conversion factors | Invoices, meter readings, equipment logs, calibration or density source |
-| `cp_residue_management` | `paddy_cultivation_and_farm_gate_handoff` | Straw, residues, rejects | Mass and destination record | residue type; fresh mass; moisture; dry mass; retained/incorporated/burned/exported fate; buyer or waste destination | Scale or sampled yield ratio with measured moisture; destination document | kg fresh; % moisture; kg dry matter | Each harvest and removal | Complete crop cycle | Each included field or facility | Sum by fate and destination; estimated amounts remain separately flagged | Scale tickets, sampling record, sales or waste transfer record |
+| `cp_crop_identity_yield` | `paddy_cultivation_and_farm_gate_handoff` | Crop identity, area, dates, output, land | Field and harvest record | cultivar/species; field ID; geography; area; establishment method; sowing/transplanting and harvest dates; harvested wet mass; moisture; impurities; losses | Field log, calibrated scale, moisture meter, and geospatial or cadastral record. Sum mass and area only after preserving field strata; report weighted moisture method | ha; day; kg; % wet basis | Each field and crop cycle | Complete crop cycle | Each included farm or field stratum | per 1000 kg reference flow | Instrument IDs, calibration, field logs, weighbridge or scale tickets |
+| `cp_material_inputs` | `paddy_cultivation_and_farm_gate_handoff` | Seed, fertilizer, amendments, crop protection | Purchase and application record | product; supplier; amount; nutrient or active content; application date; method; field; retained-seed status | Invoice plus application log and stock reconciliation. Sum by exact product and field; do not combine product mass with nutrient or active mass | kg product; kg nutrient or active ingredient | Each application | Complete crop cycle | Each included farm or field stratum | per 1000 kg reference flow | Invoices, labels, application logs, stock records |
+| `cp_water_management` | `paddy_cultivation_and_farm_gate_handoff` | Irrigation and methane controls | Meter, pump, and field-water record | delivered water; source; pump energy; flooding/drainage dates; water depth; pre-season regime; organic amendments; cultivation period | Meter or calibrated pump record plus field observation; AWD tube where AWD is claimed. Sum delivered water; preserve regime-day strata for methane calculation | m3 or kg; day; cm | Each irrigation event and regime change | Pre-season and complete crop cycle | Each included field or water-management stratum | per 1000 kg reference flow | Meter calibration, pump curve, field log, AWD tube observations |
+| `cp_energy_operations` | `paddy_cultivation_and_farm_gate_handoff` | Fuel, electricity, machinery, drying | Meter, purchase, and operating-hour record | fuel type and amount; electricity; equipment; hours; operation; drying load; allocation key | Meter, invoice, fuel log, and equipment-hour record. Allocate shared use using documented physical driver; disclose conversion factors | kg, L, kWh, MJ, h | Each operation or billing period | Complete crop cycle and included storage | Each farm and shared facility | per 1000 kg reference flow | Invoices, meter readings, equipment logs, calibration or density source |
+| `cp_residue_management` | `paddy_cultivation_and_farm_gate_handoff` | Straw, residues, rejects | Mass and destination record | residue type; fresh mass; moisture; dry mass; retained/incorporated/burned/exported fate; buyer or waste destination | Scale or sampled yield ratio with measured moisture; destination document. Sum by fate and destination; estimated amounts remain separately flagged | kg fresh; % moisture; kg dry matter | Each harvest and removal | Complete crop cycle | Each included field or facility | per 1000 kg reference flow | Scale tickets, sampling record, sales or waste transfer record |
 | `cp_postharvest_condition` | `paddy_cultivation_and_farm_gate_handoff` | Cleaning, drying, storage, handover | Batch and facility record | intake and output mass; moisture before/after; rejects; energy; drying start; storage duration; handover condition | Batch scales, moisture meter, dryer and storage log | kg; % wet basis; kWh or MJ; day | Each batch | Harvest through farm-gate handover | Each included on-farm facility | Reconcile batch mass, moisture, rejects, and reference output | Batch logs, meter readings, calibration, handover record |
 
 ### Calculation Rules
@@ -341,6 +371,7 @@ Calculate CO2 released from lime and urea applications where those materials are
 | `calc_lime_urea_co2_ipcc` | Lime and urea CO2 | Apply the selected IPCC carbon-emission factors to recorded lime and urea applications, convert carbon to CO2 as specified by the method, and normalize once. | Lime and urea amounts and types; factors | kg fossil CO2 per crop and per 1,000 kg paddy | `ipcc-2019-managed-soils` |
 | `calc_moisture_dry_matter` | Paddy and biomass | Dry mass = wet mass × (1 − moisture fraction on wet basis). Do not replace the wet-mass reference flow with dry mass. | Wet mass; wet-basis moisture fraction | kg dry matter | `fao-rice-postharvest-operations` |
 | `calc_allocation` | Co-product systems | Apply the documented hierarchy and factor to unallocated totals; factors must sum to one for the allocated system and mass balance must reconcile. | Unallocated inventory; output quantities or other justified drivers; factors | Allocated inventory and reconciliation | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

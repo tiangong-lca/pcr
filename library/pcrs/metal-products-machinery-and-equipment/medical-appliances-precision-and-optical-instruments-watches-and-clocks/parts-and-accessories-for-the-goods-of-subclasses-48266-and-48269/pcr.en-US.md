@@ -35,11 +35,11 @@ Because the category is heterogeneous, this PCR does not define a default produc
 | How much | 1 kg of accepted saleable part or accessory output at the factory gate |
 | How well | Conforms to the producer's declared drawing revision, material specification, dimensional tolerances, interface requirements, and final acceptance test |
 | How long or cycle | One factory-gate production reference period; service life is outside this cradle-to-gate reference flow |
-| reference_flow_link | Accepted output mass of the declared product configuration, excluding rejected units and normalized to 1 kg |
+| reference_flow_link | `fi_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts and accessories for goods of subclasses 48266 and 48269 |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Because the category is heterogeneous, this PCR does not define a default produc
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
 The reference-product UUID remains unresolved. A producer shall not substitute a complete instrument, a CPC 48281 part, or a differently classified sensing element as a proxy.
+
+Product and gate — Accepted output mass of the declared product configuration, excluding rejected units and normalized to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Record aluminium alloy only when it appears in the product-specific bill of mate
 - Amount rule: Mass of aluminium-alloy feedstock issued to the qualifying production orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_bom_receipts`
@@ -122,7 +124,7 @@ Record stainless-steel sheet only when it appears in the product-specific bill o
 - Amount rule: Mass of stainless-steel sheet issued to the qualifying production orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_bom_receipts`
@@ -137,7 +139,7 @@ Include this row only when polycarbonate is moulded or otherwise consumed for th
 - Amount rule: Mass of polycarbonate granulate issued to qualifying production orders, net of documented unopened returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_bom_receipts`
@@ -152,7 +154,7 @@ Include purchased electricity consumed by forming, machining, moulding, and dire
 - Amount rule: Metered or physically allocated purchased electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fm_utilities`
@@ -167,7 +169,7 @@ Include only when industrial oxygen crosses the site boundary for cutting the de
 - Amount rule: Supplier or meter volume at declared reference conditions allocated to qualifying production orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_utilities`
@@ -182,7 +184,7 @@ Include only when process water is supplied for wet machining, rinsing, or inter
 - Amount rule: Metered or tank-balance water supplied to qualifying operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_utilities`
@@ -213,7 +215,7 @@ Include when aluminium offcuts, chips, or rejected aluminium parts leave the for
 - Amount rule: Weighed outgoing aluminium scrap attributable to qualifying orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_waste`
@@ -228,7 +230,7 @@ Include when stainless-steel offcuts, chips, or rejected stainless parts leave t
 - Amount rule: Weighed outgoing stainless-steel scrap attributable to qualifying orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_waste`
@@ -243,7 +245,7 @@ Include when polycarbonate sprues, runners, purge, or rejected mouldings leave t
 - Amount rule: Weighed outgoing polycarbonate scrap attributable to qualifying orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fm_waste`
@@ -268,7 +270,7 @@ Include only when sodium hydroxide is actually consumed in alkaline cleaning, et
 - Amount rule: Delivered sodium-hydroxide product mass added to baths for qualifying orders, with concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sf_inputs`
@@ -283,7 +285,7 @@ Include process water supplied to active baths, rinses, and associated surface-t
 - Amount rule: Metered or tank-balance process water used by qualifying surface-treatment orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sf_inputs`
@@ -298,7 +300,7 @@ Include purchased electricity for baths, pumps, extraction, coating, curing, and
 - Amount rule: Metered or physically allocated electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sf_inputs`
@@ -329,7 +331,7 @@ Include wastewater discharged to on-site or off-site treatment from the declared
 - Amount rule: Metered or tank-balance wastewater leaving the process for treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sf_waste`
@@ -354,7 +356,7 @@ Include only when a populated printed wiring board is purchased or transferred i
 - Amount rule: Product-specific populated-board mass issued to qualifying orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ea_bom`
@@ -369,7 +371,7 @@ Include only when flux-free lead-free solder is consumed; any separately consume
 - Amount rule: Feeder issue or inventory-depletion mass attributable to qualifying orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ea_bom`
@@ -384,7 +386,7 @@ Include purchased electricity for placement, soldering, extraction, inspection, 
 - Amount rule: Metered or physically allocated electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ea_energy_waste`
@@ -415,7 +417,7 @@ Include rejected populated boards that leave the process as waste; do not use th
 - Amount rule: Weighed rejected populated-board mass leaving qualifying orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ea_energy_waste`
@@ -440,7 +442,7 @@ Include only when a corrugated board box is part of the declared factory-gate sa
 - Amount rule: Packaging issue mass allocated by the actual number of accepted products per sale box
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fi_pack_energy`
@@ -455,7 +457,7 @@ Include only when polyethylene film is part of the declared factory-gate sale un
 - Amount rule: Film issue mass allocated by the actual number of accepted products per packaged sale unit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fi_pack_energy`
@@ -470,7 +472,7 @@ Include purchased electricity for final assembly, inspection, test benches, and 
 - Amount rule: Metered or physically allocated electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fi_pack_energy`
@@ -492,12 +494,14 @@ No routine elementary input is prescribed.
 
 Record only units that pass the declared final acceptance test and are in the declared factory-gate sale state.
 
+Output measurement — Accepted output mass normalized to exactly 1 kg reference product.
+
 - Selected flow: Parts and accessories for goods of subclasses 48266 and 48269
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Accepted output mass normalized to exactly 1 kg reference product
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fi_output`
@@ -522,18 +526,20 @@ No routine elementary output is prescribed.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fm_bom_receipts` | `material_forming_machining` | product-specific material inputs | approved bill of materials, purchase/receipt records, material issue and return records | product_revision; production_order; material_name; grade; supplied_form; quantity_issued; unopened_return; unit | Reconcile approved bill of materials to warehouse issues and returns for qualifying orders | kg | each production order, aggregated monthly | representative continuous 12 months or all batches if production is shorter | all reporting-site forming, machining, and moulding lines | Sum issued mass minus documented unopened returns; allocate only to qualifying orders and normalize by accepted output mass | controlled bill of materials, material certificates, calibrated scales, issue/return audit trail |
-| `cp_fm_utilities` | `material_forming_machining` | electricity, industrial oxygen, and process water | utility meters, supplier invoices, cylinder/tank balances, machine logs | meter_id; opening; closing; unit; reference_conditions; machine_hours; production_order; allocation_driver | Prefer submetering; otherwise reconcile site totals and apply a documented physical driver | kWh, m3, kg | meter period and each cylinder/tank change | representative continuous 12 months or all batches if shorter | included forming, machining, moulding, extraction, and cooling equipment | Convert electricity to MJ; standardize gas volume; allocate by causal driver; normalize by accepted output mass | meter calibration, invoice reconciliation, machine log, reference-condition record |
-| `cp_fm_waste` | `material_forming_machining` | material-specific manufacturing scrap | scrap-bin weights, waste transfer notes, reject records | material; alloy_or_polymer; source_order; gross_weight; tare; destination; date | Weigh each segregated material stream and reconcile with production mass balance | kg | each dispatch or batch | same period as material inputs | all included fabrication lines | Sum net outgoing mass by material and normalize by accepted output mass | calibrated scale, tare record, transfer note, material segregation check |
-| `cp_sf_inputs` | `surface_finishing` | bath chemicals, rinse water, and electricity | bath make-up and replenishment logs, chemical receipts, meters | bath_id; chemistry; product_concentration; addition_mass; water_meter; electricity_meter; treated_order; treated_mass | Record each chemical separately and reconcile bath additions and utility meters to treated orders | kg, kWh | each addition and meter period | representative continuous 12 months or all campaigns if shorter | all included surface-treatment lines | Sum qualifying additions and metered utilities; convert electricity to MJ; normalize by accepted output mass | bath log, concentration analysis, supplier certificate, meter calibration |
-| `cp_sf_waste` | `surface_finishing` | metal-finishing wastewater | discharge meter, tank transfer, wastewater manifest, analytical results | stream_id; volume_or_mass; density; bath_origin; constituents; destination; date | Meter or tank-balance each distinct wastewater stream and retain analytical characterization | kg | each discharge or transfer | same period as surface-treatment inputs | included baths, rinses, and local treatment | Convert to mass using measured density when needed; sum by distinct waste identity and normalize by accepted output mass | calibrated meter, tank reconciliation, laboratory report, waste manifest |
-| `cp_ea_bom` | `electronics_assembly` | populated board and solder inputs | bill of materials, board receipts/issues, solder feeder and inventory records | product_revision; board_identity; board_mass; solder_identity; alloy; flux_state; issue_mass; return_mass; order | Reconcile product-specific electronics bill of materials to physical issues and returns | kg | each production order | representative continuous 12 months or all batches if shorter | included electronics assembly lines | Sum net issue mass by atomic input and normalize by accepted output mass | approved bill of materials, supplier certificate, calibrated balance, feeder reconciliation |
-| `cp_ea_energy_waste` | `electronics_assembly` | electricity and populated-board rejects | line meter, equipment logs, reject log, reject weights | meter_id; kWh; line_hours; product_order; reject_board_identity; reject_mass; disposition | Submeter or physically allocate line electricity and weigh populated-board rejects separately | kWh, kg | shift or batch | same period as electronics inputs | included placement, soldering, extraction, and inspection equipment | Convert electricity to MJ; sum reject mass; normalize both by accepted output mass | meter calibration, equipment log, reject authorization, scale record |
-| `cp_fi_pack_energy` | `final_inspection_packaging` | packaging and final-stage electricity | packaging specifications, issue records, test-bench meters, accepted counts | packaging_identity; packaging_mass; units_per_pack; issue_quantity; kWh; accepted_count; product_revision | Weigh packaging samples for the same specification and reconcile issues; meter or physically allocate final-stage electricity | kg, kWh | each packaging lot and meter period | representative continuous 12 months or all batches if shorter | final assembly, test, inspection, and sale-unit packaging | Allocate packaging by actual packed units; convert electricity to MJ; normalize by accepted output mass | packaging specification, sample-weigh record, issue reconciliation, meter calibration |
+| `cp_fm_bom_receipts` | `material_forming_machining` | product-specific material inputs | approved bill of materials, purchase/receipt records, material issue and return records | product_revision; production_order; material_name; grade; supplied_form; quantity_issued; unopened_return; unit | Reconcile approved bill of materials to warehouse issues and returns for qualifying orders. Sum issued mass minus documented unopened returns; allocate only to qualifying orders and normalize by accepted output mass | kg | each production order, aggregated monthly | representative continuous 12 months or all batches if production is shorter | all reporting-site forming, machining, and moulding lines | per 1 kg reference flow | controlled bill of materials, material certificates, calibrated scales, issue/return audit trail |
+| `cp_fm_utilities` | `material_forming_machining` | electricity, industrial oxygen, and process water | utility meters, supplier invoices, cylinder/tank balances, machine logs | meter_id; opening; closing; unit; reference_conditions; machine_hours; production_order; allocation_driver | Prefer submetering; otherwise reconcile site totals and apply a documented physical driver. Convert electricity to MJ; standardize gas volume; allocate by causal driver; normalize by accepted output mass | kWh, m3, kg | meter period and each cylinder/tank change | representative continuous 12 months or all batches if shorter | included forming, machining, moulding, extraction, and cooling equipment | per 1 kg reference flow | meter calibration, invoice reconciliation, machine log, reference-condition record |
+| `cp_fm_waste` | `material_forming_machining` | material-specific manufacturing scrap | scrap-bin weights, waste transfer notes, reject records | material; alloy_or_polymer; source_order; gross_weight; tare; destination; date | Weigh each segregated material stream and reconcile with production mass balance. Sum net outgoing mass by material and normalize by accepted output mass | kg | each dispatch or batch | same period as material inputs | all included fabrication lines | per 1 kg reference flow | calibrated scale, tare record, transfer note, material segregation check |
+| `cp_sf_inputs` | `surface_finishing` | bath chemicals, rinse water, and electricity | bath make-up and replenishment logs, chemical receipts, meters | bath_id; chemistry; product_concentration; addition_mass; water_meter; electricity_meter; treated_order; treated_mass | Record each chemical separately and reconcile bath additions and utility meters to treated orders. Sum qualifying additions and metered utilities; convert electricity to MJ; normalize by accepted output mass | kg, kWh | each addition and meter period | representative continuous 12 months or all campaigns if shorter | all included surface-treatment lines | per 1 kg reference flow | bath log, concentration analysis, supplier certificate, meter calibration |
+| `cp_sf_waste` | `surface_finishing` | metal-finishing wastewater | discharge meter, tank transfer, wastewater manifest, analytical results | stream_id; volume_or_mass; density; bath_origin; constituents; destination; date | Meter or tank-balance each distinct wastewater stream and retain analytical characterization. Convert to mass using measured density when needed; sum by distinct waste identity and normalize by accepted output mass | kg | each discharge or transfer | same period as surface-treatment inputs | included baths, rinses, and local treatment | per 1 kg reference flow | calibrated meter, tank reconciliation, laboratory report, waste manifest |
+| `cp_ea_bom` | `electronics_assembly` | populated board and solder inputs | bill of materials, board receipts/issues, solder feeder and inventory records | product_revision; board_identity; board_mass; solder_identity; alloy; flux_state; issue_mass; return_mass; order | Reconcile product-specific electronics bill of materials to physical issues and returns. Sum net issue mass by atomic input and normalize by accepted output mass | kg | each production order | representative continuous 12 months or all batches if shorter | included electronics assembly lines | per 1 kg reference flow | approved bill of materials, supplier certificate, calibrated balance, feeder reconciliation |
+| `cp_ea_energy_waste` | `electronics_assembly` | electricity and populated-board rejects | line meter, equipment logs, reject log, reject weights | meter_id; kWh; line_hours; product_order; reject_board_identity; reject_mass; disposition | Submeter or physically allocate line electricity and weigh populated-board rejects separately. Convert electricity to MJ; sum reject mass; normalize both by accepted output mass | kWh, kg | shift or batch | same period as electronics inputs | included placement, soldering, extraction, and inspection equipment | per 1 kg reference flow | meter calibration, equipment log, reject authorization, scale record |
+| `cp_fi_pack_energy` | `final_inspection_packaging` | packaging and final-stage electricity | packaging specifications, issue records, test-bench meters, accepted counts | packaging_identity; packaging_mass; units_per_pack; issue_quantity; kWh; accepted_count; product_revision | Weigh packaging samples for the same specification and reconcile issues; meter or physically allocate final-stage electricity. Allocate packaging by actual packed units; convert electricity to MJ; normalize by accepted output mass | kg, kWh | each packaging lot and meter period | representative continuous 12 months or all batches if shorter | final assembly, test, inspection, and sale-unit packaging | per 1 kg reference flow | packaging specification, sample-weigh record, issue reconciliation, meter calibration |
 | `cp_fi_output` | `final_inspection_packaging` | accepted reference-product output | final inspection record, serial/lot register, accepted count, unit weights | product_revision; lot; accepted_count; rejected_count; unit_mass_sample; total_accepted_mass; test_result | Count only accepted units and determine output mass by total weighing or representative unit-mass sampling | kg | each lot | same period as all inventory records | all final acceptance points in the reporting site | Sum accepted output mass; use it as the denominator for all normalized exchanges | approved acceptance criteria, calibrated scale, sampling record, signed release record |
 
 ### Calculation Rules

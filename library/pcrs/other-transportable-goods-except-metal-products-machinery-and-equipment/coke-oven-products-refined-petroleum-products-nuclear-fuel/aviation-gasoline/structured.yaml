@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative upstream datasets for each purchased blend component, additive, energy carrier, water supply, and inbound transport included by the study goal"
   disclosure: "Declare facility and location, reporting period, specification and grade, lead and oxygenate status, formulation route, whether blend components are produced on site, storage and loading configuration, vapor-control status, and all boundary exclusions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Aviation gasoline"
     uuid: "60324705-7a75-4213-82e6-30e7b9a24bc9"
@@ -127,7 +127,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -155,7 +155,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -184,7 +184,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -211,7 +211,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -240,13 +240,13 @@ process_inventory:
           flow_ref:
             uuid: "60324705-7a75-4213-82e6-30e7b9a24bc9"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The reference product is released only after the declared batch specification and grade have been verified. The normalized amount is derived from released batch mass, not from nominal vessel capacity."
+          description: "The reference product is released only after the declared batch specification and grade have been verified. The normalized amount is derived from released batch mass, not from nominal vessel capacity. Output measurement — released aviation-gasoline mass divided by the released aviation-gasoline mass for the reporting period."
           amount:
-            expression: "released aviation-gasoline mass divided by the released aviation-gasoline mass for the reporting period"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -267,7 +267,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -294,7 +294,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -322,7 +322,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released aviation gasoline"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -350,14 +350,14 @@ process_inventory:
           flow_ref:
             uuid: "60324705-7a75-4213-82e6-30e7b9a24bc9"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the internal transfer of specification-released aviation gasoline into the storage and loading stage. This is an internal foreground link and is not recursively expanded as another product system."
+          description: "Record the internal transfer of specification-released aviation gasoline into the storage and loading stage. This is an internal foreground link and is not recursively expanded as another product system. Source basis — per 1 kg aviation gasoline loaded at the plant gate."
           amount:
             expression: "measured mass transferred into released-product storage"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg aviation gasoline loaded at the plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_storage_loading_throughput
@@ -377,14 +377,14 @@ process_inventory:
           name: "Site-selected electricity supply product flow"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for tank circulation, pumping, instrumentation, vapor control, and loading attributable to released aviation gasoline."
+          description: "Record metered electricity for tank circulation, pumping, instrumentation, vapor control, and loading attributable to released aviation gasoline. Source basis — per 1 kg aviation gasoline loaded at the plant gate."
           amount:
             expression: "metered or invoice-reconciled electricity attributable to storage and loading"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg aviation gasoline loaded at the plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_storage_loading_utilities
@@ -418,7 +418,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1 kg aviation gasoline loaded at the plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -433,14 +433,14 @@ process_inventory:
           name: "Site-selected waste flows matching actual material and treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record slop, contaminated drainage, and unrecovered loading spill sent to treatment. Separately record material recovered to rework."
+          description: "Record slop, contaminated drainage, and unrecovered loading spill sent to treatment. Separately record material recovered to rework. Source basis — per 1 kg aviation gasoline loaded at the plant gate."
           amount:
             expression: "measured mass sent to treatment from storage and loading"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg aviation gasoline loaded at the plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_storage_loading_losses
@@ -461,14 +461,14 @@ process_inventory:
           name: "Site-selected elementary flows for the substances released to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record breathing, working, standing, loading, and fugitive losses using monitoring or a site-specific engineering method. Preserve throughput, temperature, vapor pressure, loading method, vapor-control collection efficiency, control efficiency, and downtime inputs when they are used."
+          description: "Record breathing, working, standing, loading, and fugitive losses using monitoring or a site-specific engineering method. Preserve throughput, temperature, vapor pressure, loading method, vapor-control collection efficiency, control efficiency, and downtime inputs when they are used. Source basis — per 1 kg aviation gasoline loaded at the plant gate."
           amount:
             expression: "monitored release or site-specific engineering calculation for storage and loading"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg aviation gasoline loaded at the plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_storage_loading_losses
@@ -511,24 +511,24 @@ dataset_production:
       flow_role: "base_blend_components; grade_specific_additives"
       record_type: "batch tickets, tank gauges, mass meters, formulation sheets, supplier records"
       raw_fields: "batch_id; component_id; supplier_or_on_site_source; mass; unit; additive_function; specification; grade; lead_content; oxygenate_status; timestamp"
-      collection_method: "reconcile charged masses to formulation and batch records"
+      collection_method: "reconcile charged masses to formulation and batch records. sum accepted charges and normalize by released product mass"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "complete reporting period"
       site_scope: "all blending trains in scope"
-      aggregation_rule: "sum accepted charges and normalize by released product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated meter or gauge records; signed formulation; supplier lot traceability"
     - protocol_id: cp_blending_utilities
       process_id: "blending_release"
       flow_role: "blending_electricity; blending_water"
       record_type: "submeter, invoice, laboratory and cleaning logs"
       raw_fields: "meter_id; opening; closing; unit; timestamp; process_scope; allocation_driver"
-      collection_method: "direct submetering preferred; otherwise documented subdivision or causal allocation"
+      collection_method: "direct submetering preferred; otherwise documented subdivision or causal allocation. subtract unrelated loads, aggregate, then normalize by released product mass"
       unit: "kWh; kg"
       frequency: "continuous or each billing period"
       temporal_coverage: "complete reporting period"
       site_scope: "all blending, testing, and cleaning operations in scope"
-      aggregation_rule: "subtract unrelated loads, aggregate, then normalize by released product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_finished_product_release
       process_id: "blending_release"
@@ -547,60 +547,60 @@ dataset_production:
       flow_role: "off_spec_and_spill_waste; blending_wastewater"
       record_type: "waste manifests, spill logs, wastewater meters, rework tickets"
       raw_fields: "event_or_batch_id; material_identity; mass_or_volume; density; destination; treatment_route; rework_status; timestamp"
-      collection_method: "measure each exit and reconcile with batch mass balance"
+      collection_method: "measure each exit and reconcile with batch mass balance. aggregate by material and route; convert volume with measured density"
       unit: "kg"
       frequency: "each event and monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all blending-related waste and wastewater"
-      aggregation_rule: "aggregate by material and route; convert volume with measured density"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "manifest or meter; incident record; treatment receipt; mass-balance reconciliation"
     - protocol_id: cp_direct_air_emissions
       process_id: "blending_release"
       flow_role: "blending_air_emissions"
       record_type: "monitoring results, leak surveys, throughput and engineering-calculation inputs"
       raw_fields: "source_id; substance; measured_concentration_or_factor; throughput; vapor_pressure; temperature; control_status; collection_efficiency; control_efficiency; downtime; result_mass; method"
-      collection_method: "direct monitoring preferred; otherwise site-specific documented engineering calculation"
+      collection_method: "direct monitoring preferred; otherwise site-specific documented engineering calculation. aggregate by named substance and normalize by released product mass"
       unit: "kg"
       frequency: "monitoring schedule plus each material event"
       temporal_coverage: "complete reporting period"
       site_scope: "all vents, leaks, displaced vapors, and spills in scope"
-      aggregation_rule: "aggregate by named substance and normalize by released product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "method reference; instrument QA; input records; calculation workbook"
     - protocol_id: cp_storage_loading_throughput
       process_id: "storage_loading"
       flow_role: "released_product_to_storage; plant_gate_aviation_gasoline"
       record_type: "tank inventory, transfer meter, custody-transfer and batch records"
       raw_fields: "tank_id; batch_id; opening_mass; receipts; loaded_mass; closing_mass; density; temperature; timestamp"
-      collection_method: "reconcile storage inventory change and custody transfers"
+      collection_method: "reconcile storage inventory change and custody transfers. mass balance by tank and batch; normalize to loaded plant-gate mass"
       unit: "kg"
       frequency: "each transfer with monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all released-product tanks and loading racks in scope"
-      aggregation_rule: "mass balance by tank and batch; normalize to loaded plant-gate mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated transfer meter; gauge record; custody document; reconciliation sign-off"
     - protocol_id: cp_storage_loading_utilities
       process_id: "storage_loading"
       flow_role: "storage_loading_electricity"
       record_type: "submeter and invoice records"
       raw_fields: "meter_id; opening; closing; unit; timestamp; equipment_scope; allocation_driver"
-      collection_method: "direct submetering preferred; otherwise documented causal allocation"
+      collection_method: "direct submetering preferred; otherwise documented causal allocation. aggregate attributable use and normalize by loaded mass"
       unit: "kWh"
       frequency: "continuous or each billing period"
       temporal_coverage: "complete reporting period"
       site_scope: "tanks, pumps, vapor control, and loading equipment in scope"
-      aggregation_rule: "aggregate attributable use and normalize by loaded mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_storage_loading_losses
       process_id: "storage_loading"
       flow_role: "storage_loading_waste; storage_loading_air_emissions"
       record_type: "tank and loading logs, spill records, vapor-control logs, monitoring and calculation inputs"
       raw_fields: "tank_or_rack_id; substance_or_material; throughput; temperature; vapor_pressure; loading_method; control_status; collection_efficiency; control_efficiency; downtime; waste_mass; emission_mass; timestamp"
-      collection_method: "monitoring or site-specific storage and loading calculation plus material reconciliation"
+      collection_method: "monitoring or site-specific storage and loading calculation plus material reconciliation. aggregate by substance or waste route and normalize by loaded mass"
       unit: "kg"
       frequency: "each loading event where available and monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all tanks and loading racks in scope"
-      aggregation_rule: "aggregate by substance or waste route and normalize by loaded mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "control-device record; inspection log; incident record; method and calculation workbook"
   calculation_rules:
     - id: calc_reference_normalization
@@ -657,6 +657,15 @@ dataset_production:
       output: "amount assigned to aviation gasoline"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -751,18 +760,18 @@ data_sources:
     used_for: "Functional-unit structure, completeness, primary data, allocation hierarchy, representativeness, precision, and transparent data-gap disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c202231128b697fd45aa2c567783ae7fe9e4183c91cda27f736f25d48dbba051"
+  source_sha256: "sha256:adcb4f7a38cc773b1a695e3f4ef3d27e39d3e41526723c49dc61b58fa1b12226"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5577"
+    - unit_id: "normative_5576"
       family: "system_boundary"
       span:
         start:
-          offset: 5577
+          offset: 5576
           line: 60
           column: 1
         end:
-          offset: 8176
+          offset: 8175
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Aviation-gasoline blend components, grade-specific additives, utilities, and other materials are received at the foreground blending operation; any on-site production of a component is separately identified |\n| starting_condition_role | Foreground gate-to-gate production starting point for finished aviation-gasoline blending and release |\n| product_classification_scope | Finished aviation gasoline for spark-ignition reciprocating aircraft engines; classification references provide context but do not define canonical PCR identity |\n| recursive_input_rule | Finished aviation gasoline returned for reblending or rework is recorded once as a separate input with its prior dataset reference and mass; do not recursively expand the same PCR inside the same foreground system |\n| upstream_dataset_requirement | Link representative upstream datasets for each purchased blend component, additive, energy carrier, water supply, and inbound transport included by the study goal |\n| disclosure | Declare facility and location, reporting period, specification and grade, lead and oxygenate status, formulation route, whether blend components are produced on site, storage and loading configuration, vapor-control status, and all boundary exclusions |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_required_operations` | foreground production | Include component receipt, blending, additive injection, batch quality release, on-site storage, and loading through the declared plant gate, together with associated utilities, wastes, spills, and direct emissions. | `faa-ac-20-24d`; `epa-ap42-5-1`; `epa-ap42-5-2` |\n| `boundary_upstream_links` | purchased inputs | Represent blend components, additives, purchased utilities, water, and included inbound transport with linked upstream datasets; do not treat their upstream burdens as zero. | `eu-pef-2021-2279` |\n| `boundary_direct_emissions` | blending, storage, and loading | Collect or calculate site-specific direct releases, including equipment leaks, tank losses, loading losses, spills, and wastewater transfers. Use facility conditions and control performance when applying an engineering method. | `epa-ap42-5-1`; `epa-ap42-5-2` |\n| `boundary_excluded_use` | downstream system | Exclude downstream distribution beyond the declared gate, aircraft fuelling, fuel combustion, aircraft operation, and maintenance unless a broader study adds them as separately reported processes. | `eu-pef-2021-2279` |\n\n"
@@ -782,11 +791,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5577
+              offset: 5576
               line: 60
               column: 1
             end:
-              offset: 5598
+              offset: 5597
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -802,16 +811,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24538"
+    - unit_id: "normative_24613"
       family: "allocation"
       span:
         start:
-          offset: 24538
-          line: 408
+          offset: 24613
+          line: 418
           column: 1
         end:
-          offset: 25989
-          line: 417
+          offset: 26064
+          line: 427
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared refinery or terminal operations | Avoid allocation by separately metering or otherwise subdividing aviation-gasoline blending, testing, storage, loading, and emission-control activities whenever technically possible. | `eu-pef-2021-2279` |\n| `allocation_physical_driver` | non-subdividable shared utilities and operations | When subdivision is not possible, allocate using a documented causal physical driver such as metered energy, equipment operating time, batch mass throughput, tank occupancy, or loading throughput. Apply the same driver consistently to inputs and direct emissions. | `eu-pef-2021-2279` |\n| `allocation_other_relationship` | remaining multifunctional burdens | Use another relationship, including economic allocation, only when subdivision and a relevant physical relationship are not feasible. Disclose values, period, formula, affected flows, and a sensitivity result. | `eu-pef-2021-2279` |\n| `allocation_rework_and_waste` | rework, off-spec product, recovered vapor, and waste | Return-to-blend material remains within the mass balance without an avoided-product credit. Assign waste treatment according to the declared treatment route and do not credit recovered material unless a separately justified downstream substitution model is included. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -830,12 +839,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24538
-              line: 408
+              offset: 24613
+              line: 418
               column: 1
             end:
-              offset: 24578
-              line: 408
+              offset: 24653
+              line: 418
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -850,16 +859,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34882"
+    - unit_id: "normative_35671"
       family: "validation"
       span:
         start:
-          offset: 34882
-          line: 452
+          offset: 35671
+          line: 463
           column: 1
         end:
-          offset: 36852
-          line: 464
+          offset: 37641
+          line: 475
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | reference flow and dataset metadata | Fail if the Tiangong reference product flow UUID, Mass flow-property UUID, Units-of-mass UUID, specification, grade, lead status, oxygenate status, production location, or reporting period is missing or inconsistent. | `faa-ac-20-24d`; `astm-d910` |\n| `validation_reference_amount` | quantitative reference | Confirm that the plant-gate product output is exactly 1 kg after normalization and that all volume-to-mass conversions retain batch density and temperature evidence. | `astm-d910` |\n| `validation_process_coverage` | process inventory | Confirm that blending and release plus storage and loading are represented, or explicitly document why a separately linked process replaces one of them without creating a gap. | `epa-ap42-5-1`; `epa-ap42-5-2` |\n| `validation_mass_balance` | blending and storage | Reconcile component, product, inventory-change, rework, waste, wastewater, spill, and direct-loss masses over one consistent period; report the residual and investigation rather than forcing closure. | `eu-pef-2021-2279` |\n| `validation_direct_emissions` | air, water, and waste releases | Confirm that site-specific releases and control performance are collected or calculated and that a generic factor is not used without the required facility inputs and applicability statement. | `epa-ap42-5-1`; `epa-ap42-5-2` |\n| `validation_allocation` | shared operations | Confirm subdivision was attempted first and every remaining allocation has a stated driver, formula, period, affected flows, and sensitivity where another relationship is used. | `eu-pef-2021-2279` |\n| `validation_reasoned_estimates` | provisional ranges | Treat every `reasoned_estimate` range as a screening flag only. It must not replace foreground values, define a conformance limit, or support a public comparative assertion. |  |\n\n"
       headings:
@@ -878,12 +887,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34882
-              line: 452
+              offset: 35671
+              line: 463
               column: 1
             end:
-              offset: 34904
-              line: 452
+              offset: 35693
+              line: 463
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -902,246 +911,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5577"
+      unit_id: "normative_5576"
       source_span:
         start:
-          offset: 7007
+          offset: 7006
           line: 75
           column: 1
         end:
-          offset: 7333
+          offset: 7332
           line: 75
           column: 327
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5577"
+      unit_id: "normative_5576"
       source_span:
         start:
-          offset: 7334
+          offset: 7333
           line: 76
           column: 1
         end:
-          offset: 7579
+          offset: 7578
           line: 76
           column: 246
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_5577"
+      unit_id: "normative_5576"
       source_span:
         start:
-          offset: 7580
+          offset: 7579
           line: 77
           column: 1
         end:
-          offset: 7906
+          offset: 7905
           line: 77
           column: 327
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_excluded_use"
       identity_kind: "explicit"
-      unit_id: "normative_5577"
+      unit_id: "normative_5576"
       source_span:
         start:
-          offset: 7907
+          offset: 7906
           line: 78
           column: 1
         end:
-          offset: 8174
+          offset: 8173
           line: 78
           column: 268
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_24538"
+      unit_id: "normative_24613"
       source_span:
         start:
-          offset: 24651
-          line: 412
+          offset: 24726
+          line: 422
           column: 1
         end:
-          offset: 24932
-          line: 412
+          offset: 25007
+          line: 422
           column: 282
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_24538"
+      unit_id: "normative_24613"
       source_span:
         start:
-          offset: 24933
-          line: 413
+          offset: 25008
+          line: 423
           column: 1
         end:
-          offset: 25303
-          line: 413
+          offset: 25378
+          line: 423
           column: 371
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_24538"
+      unit_id: "normative_24613"
       source_span:
         start:
-          offset: 25304
-          line: 414
+          offset: 25379
+          line: 424
           column: 1
         end:
-          offset: 25608
-          line: 414
+          offset: 25683
+          line: 424
           column: 305
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_24538"
+      unit_id: "normative_24613"
       source_span:
         start:
-          offset: 25609
-          line: 415
+          offset: 25684
+          line: 425
           column: 1
         end:
-          offset: 25987
-          line: 415
+          offset: 26062
+          line: 425
           column: 379
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 34977
-          line: 456
+          offset: 35766
+          line: 467
           column: 1
         end:
-          offset: 35290
-          line: 456
+          offset: 36079
+          line: 467
           column: 314
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 35291
-          line: 457
+          offset: 36080
+          line: 468
           column: 1
         end:
-          offset: 35531
-          line: 457
+          offset: 36320
+          line: 468
           column: 241
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 35532
-          line: 458
+          offset: 36321
+          line: 469
           column: 1
         end:
-          offset: 35796
-          line: 458
+          offset: 36585
+          line: 469
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 35797
-          line: 459
+          offset: 36586
+          line: 470
           column: 1
         end:
-          offset: 36072
-          line: 459
+          offset: 36861
+          line: 470
           column: 276
     - pointer: "/validation_rules/4"
       rule_id: "validation_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 36073
-          line: 460
+          offset: 36862
+          line: 471
           column: 1
         end:
-          offset: 36366
-          line: 460
+          offset: 37155
+          line: 471
           column: 294
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 36367
-          line: 461
+          offset: 37156
+          line: 472
           column: 1
         end:
-          offset: 36614
-          line: 461
+          offset: 37403
+          line: 472
           column: 248
     - pointer: "/validation_rules/6"
       rule_id: "validation_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 36615
-          line: 462
+          offset: 37404
+          line: 473
           column: 1
         end:
-          offset: 36850
-          line: 462
+          offset: 37639
+          line: 473
           column: 236
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5577"
+      unit_id: "normative_5576"
       source_span:
         start:
-          offset: 5577
+          offset: 5576
           line: 60
           column: 1
         end:
-          offset: 5598
+          offset: 5597
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5577"
+      unit_id: "normative_5576"
       source_span:
         start:
-          offset: 5626
+          offset: 5625
           line: 64
           column: 1
         end:
-          offset: 6934
+          offset: 6933
           line: 71
           column: 269
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24538"
+      unit_id: "normative_24613"
       source_span:
         start:
-          offset: 24538
-          line: 408
+          offset: 24613
+          line: 418
           column: 1
         end:
-          offset: 24578
-          line: 408
+          offset: 24653
+          line: 418
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34882"
+      unit_id: "normative_35671"
       source_span:
         start:
-          offset: 34882
-          line: 452
+          offset: 35671
+          line: 463
           column: 1
         end:
-          offset: 34904
-          line: 452
+          offset: 35693
+          line: 463
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1150,5 +1159,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c202231128b697fd45aa2c567783ae7fe9e4183c91cda27f736f25d48dbba051"
-  generated_content_sha256: "sha256:89cfb8fe1a1b2cc03f2d832c08d5c36e4f7202f89571b0d3db2b846d86f671c0"
+    sha256: "sha256:adcb4f7a38cc773b1a695e3f4ef3d27e39d3e41526723c49dc61b58fa1b12226"
+  generated_content_sha256: "sha256:4b026a6738e3b5fdc7e496a1cb5a37691198d0cc4672a5c227ac643449c85189"

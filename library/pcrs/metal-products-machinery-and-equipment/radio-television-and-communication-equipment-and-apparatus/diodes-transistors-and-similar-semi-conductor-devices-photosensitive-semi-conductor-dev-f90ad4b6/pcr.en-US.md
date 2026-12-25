@@ -35,11 +35,11 @@ This is a manufacturing-gate PCR expressed on a mass reference. Count, active ar
 | How much | 1 kg net product mass, excluding transport packaging unless packaging is inseparable from the marketed device |
 | How well | Released after the declared electrical, optical, photovoltaic or frequency-control test and binning criteria; rejects are not included in reference output |
 | How long or cycle | Production from one representative reporting period or complete campaign, with dates, sites and exceptional periods disclosed |
-| reference_flow_link | The generic Tiangong product flow is used only with all required qualifiers; it does not authorize an unqualified category-average dataset |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Diodes, transistors and similar semi-conductor devices, photosensitive semi-conductor devices, light emitting diodes, mounted piezo-electric crystals `2db29aee-6424-47c2-9951-6d33d99c611d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This is a manufacturing-gate PCR expressed on a mass reference. Count, active ar
 | Required qualifiers | device_family; semiconductor_or_piezoelectric_material_system; delivery_state; processed_wafer_bare_die_cell_package_module_or_mount_definition; wafer_or_substrate_type_and_size_when_applicable; active_area_or_cell_area_when_applicable; die_count_or_device_count_per_reference_mass; package_mount_or_module_construction; electrical_optical_photovoltaic_or_frequency_grade; production_route; site_geography; reporting_period; conforming_output_mass; production_mix_rule |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Use the generic TianGong product flow only with all required qualifiers. An unqualified category average is outside scope.
 
 ## 4. Measurement and Unit Rules
 
@@ -105,8 +107,8 @@ Record each substrate, wafer, epitaxial wafer, semiconductor precursor and purch
 - Amount rule: Foreground purchase and issue records reconciled to tool or lot tracking
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources: `us-epa-semiconductor-neshap`; `us-doe-led-lca-2012`; `jrc-pv-footprint-2025`
@@ -120,8 +122,8 @@ Record each distinct dopant, deposition or epitaxy precursor, etchant, cleaning 
 - Amount rule: Purchases, point-of-use delivery, cylinder or bulk-tank balance, and recipe records reconciled for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_material_and_gas_records`
 - Sources: `us-epa-subpart-i`; `us-epa-semiconductor-neshap`
@@ -135,8 +137,8 @@ Record electricity, process cooling, chilled water, clean dry air, nitrogen, vac
 - Amount rule: Metered consumption or calculated share from monitored equipment and facility utility records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_utility_records`
 - Sources: `semi-s23-1021`
@@ -150,8 +152,8 @@ Record incoming water by supplied quality and separately account for purificatio
 - Amount rule: Metered fab, process-area or tool consumption allocated with the same route and period as output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_utility_records`
 - Sources: `semi-s23-1021`; `us-doe-led-lca-2012`
@@ -177,8 +179,8 @@ Record the conforming output at the actual state leaving fabrication and retain 
 - Amount rule: Measured conforming output mass and reconciled lot disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output before any downstream package or module assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_mass_and_disposition`
 - Sources: `iec-60747-1-2010`; `jrc-pv-footprint-2025`
@@ -194,8 +196,8 @@ Record rejected wafers, edge and kerf loss, spent slurries, resists, solvents, a
 - Amount rule: Weighed containers, manifests and inventory change reconciled to lot disposition
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_wastewater_records`
 - Sources: `us-epa-electronics-effluent-guidelines`
@@ -209,8 +211,8 @@ Record wastewater by materially different stream before treatment, the treatment
 - Amount rule: Flowmeter, sampling, treatment-log and discharge records for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_wastewater_records`
 - Sources: `us-epa-electronics-effluent-guidelines`
@@ -226,8 +228,8 @@ Record each relevant emitted fluorinated GHG, N2O, acid gas, volatile organic co
 - Amount rule: Stack measurement or a documented jurisdictional calculation using collected gas use, utilization, by-product formation, abatement efficiency and downtime
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `us-epa-subpart-i`; `us-epa-semiconductor-neshap`
@@ -247,8 +249,8 @@ Record the incoming device state and link an upstream dataset with the same fami
 - Amount rule: Foreground receipts and issue records, including returned or rejected input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming assembled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources: `us-doe-led-lca-2012`; `jrc-pv-footprint-2025`
@@ -262,8 +264,8 @@ Record each leadframe, substrate, electrode, bond material, solder, encapsulant,
 - Amount rule: Product-specific BOM multiplied by released production, reconciled to receipts, issues, returns and scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming assembled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources: `us-doe-led-lca-2012`; `jrc-pv-footprint-2025`
@@ -277,8 +279,8 @@ Record electricity, thermal energy, cleanroom and assembly utilities for separat
 - Amount rule: Metered process consumption or a documented causal allocation from monitored equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming assembled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_utility_records`
 - Sources: `semi-s23-1021`
@@ -304,8 +306,8 @@ Record conforming output before final release with family, construction, package
 - Amount rule: Measured output mass and production disposition records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output before final release
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_mass_and_disposition`
 - Sources: `iec-60747-1-2010`; `us-doe-led-lca-2012`; `iec-62941-2019`
@@ -321,8 +323,8 @@ Record rejected dies, cells, packages, modules, frames, glass, encapsulants, met
 - Amount rule: Lot disposition, rework, scrap and waste-manifest records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming assembled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_yield_mass_and_disposition`
 - Sources: `jrc-pv-footprint-2025`; `us-doe-led-lca-2012`
@@ -338,8 +340,8 @@ Record measured or permitted solvent, soldering, curing, cleaning and other dire
 - Amount rule: Monitoring, material balance or permitted calculation based on foreground records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming assembled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `us-epa-semiconductor-neshap`; `us-epa-electronics-effluent-guidelines`
@@ -359,8 +361,8 @@ Declare natural or synthetic origin, material composition, cut or orientation, b
 - Amount rule: Receipts, issue records and measured lot mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming mounted crystal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources: `epson-crystal-device-process`; `iec-60122-1-2017`
@@ -374,8 +376,8 @@ Record each electrode metal, adhesive, solder, lead, substrate, enclosure, seali
 - Amount rule: Product-specific BOM reconciled to purchases, issues and losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming mounted crystal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources: `epson-crystal-device-process`; `iec-60122-1-2017`
@@ -389,8 +391,8 @@ Record electricity and utilities for cutting, shaping, polishing, cleaning, elec
 - Amount rule: Metered equipment consumption or documented causal allocation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming mounted crystal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_utility_records`
 - Sources: `semi-s23-1021`; `epson-crystal-device-process`
@@ -416,8 +418,8 @@ Record conforming units with material, cut, package or mount, nominal frequency 
 - Amount rule: Measured conforming output mass and item count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output before final release
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_mass_and_disposition`
 - Sources: `iec-60122-1-2017`
@@ -433,8 +435,8 @@ Record cutting and polishing loss, off-spec resonators, electrode or package scr
 - Amount rule: Lot disposition, mass balance and waste-manifest records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming mounted crystal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_wastewater_records`
 - Sources: `epson-crystal-device-process`
@@ -450,8 +452,8 @@ Record substance-specific releases from etching, cleaning, electrode formation, 
 - Amount rule: Monitoring or foreground material balance after controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming mounted crystal output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `us-epa-electronics-effluent-guidelines`
@@ -471,7 +473,7 @@ Record the applicable fabricated, assembled or mounted product input with its ro
 - Amount rule: Measured mass and item count entering final test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_mass_and_disposition`
@@ -486,7 +488,7 @@ Record test-system electricity, thermal conditioning, burn-in where applied, car
 - Amount rule: Metered test-cell consumption and consumed-material records allocated by tested item-hours or another causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_and_grade_records`
@@ -510,10 +512,10 @@ The output is exactly the qualified Tiangong reference flow with the dataset-spe
 
 - Selected flow: Diodes, transistors and similar semi-conductor devices, photosensitive semi-conductor devices, light emitting diodes, mounted piezo-electric crystals `2db29aee-6424-47c2-9951-6d33d99c611d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net conforming released product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -529,7 +531,7 @@ Record rejected, downgraded, reworked and scrapped items separately. A downgrade
 - Amount rule: Test-bin and disposition records reconciled to pre-release input and released output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_and_grade_records`
@@ -557,19 +559,19 @@ No category-wide numerical default is authorized. The device families, material 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_identity_and_mass` | `final_test_binning_release` | Reference product identity and mass | Product master, lot release and scale record | family; material_system; delivery_state; construction; grade; lot_id; item_count; net_mass; area; site; dates | Controlled master-data export joined to calibrated scale and release records | kg; item; m2 as applicable | Each released lot | Representative reporting period or complete campaign | Every included release site | Sum net conforming mass by qualified product, then preserve family and route shares | Calibration record; product specification; test release; traceable lot reconciliation |
-| `cp_material_and_bom_records` | `wafer_or_device_fabrication`; `device_or_module_assembly`; `piezoelectric_crystal_manufacture_and_mounting` | Material inputs | BOM, purchase, warehouse issue and return records | material_id; composition; supplier; upstream_state; quantity; unit; lot; issue; return; inventory_change; recycled_content | Reconcile product-specific BOM to receipts, issues, returns and inventory change | kg; item; m2 | Each lot with monthly reconciliation | Same period as output | Every included process and outsourced supplier stage | Material used equals opening inventory plus receipts minus closing inventory and documented returns | Approved BOM revision; supplier certificate; inventory reconciliation |
-| `cp_process_material_and_gas_records` | `wafer_or_device_fabrication` | Process chemicals and gases | Bulk-tank, cylinder, point-of-use and recipe records | substance; purity; mass_or_volume; conditions; tool; recipe; lot; return; residual; abatement_link | Reconcile purchases and inventory change to point-of-use or recipe consumption | kg; m3 with temperature and pressure | Continuous or each container and recipe | Same period as output | Each fab and process type | Substance-specific use allocated by direct measure or documented recipe driver | Meter calibration; container balance; recipe audit; uncertainty statement |
-| `cp_energy_utility_records` | All applicable process ids | Electricity, water and utilities | Meter, equipment-state and facility utility log | meter_id; utility; quantity; unit; timestamp; tool_state; process; allocation_driver; calibration | Prefer submetering; otherwise allocate monitored facility totals using causal engineering drivers | kWh; MJ; m3; kg; utility-native unit | Continuous or batch-resolved | Same period as output, including idle and maintenance | Each included site and shared utility system | Sum measured use and allocate only the documented shared portion to conforming output | Meter calibration; coverage report; reconciliation to facility bill; allocation sensitivity |
-| `cp_yield_mass_and_disposition` | All applicable process ids | Product yield, rework and waste | Manufacturing execution, test-bin, scale and waste records | input_lot; output_lot; input_mass; output_mass; item_count; area; pass; rework; downgrade; scrap; destination | Reconcile lot genealogy and all dispositions | kg; item; m2 | Each lot | Same period as output | Each included process | Preserve stage yield and assign normal loss to conforming output; do not hide rework loops | Closed lot balance; disposition approval; scale calibration |
-| `cp_direct_emission_records` | All applicable process ids | Direct air and water releases | Stack test, continuous monitoring, gas-use, abatement and permit records | substance; input_use; by_product; utilization; abatement_efficiency; downtime; measured_release; method; uncertainty | Use direct monitoring where available or a documented applicable regulatory method based on collected activity data | kg per substance | Continuous, test campaign or regulatory reporting interval | Same period as output | Each emitting fab, stack and treatment system | Sum substance-specific controlled releases and normalize to conforming output | Method report; calibration; abatement uptime; permit or regulatory reconciliation |
-| `cp_waste_and_wastewater_records` | All applicable process ids | Waste and wastewater | Flowmeter, sample, waste manifest and treatment log | stream; volume; pollutant_concentration; waste_mass; composition; hazard_class; treatment; destination; recovery | Measure separate streams and reconcile transferred residues and discharge | m3; kg | Continuous, batch or shipment | Same period as output | Each included site and treatment route | Sum by composition and destination before normalization | Laboratory QA; manifest; flowmeter calibration; treatment acceptance record |
-| `cp_test_and_grade_records` | `final_test_binning_release` | Functional test, binning and release | Test-system and quality records | device_id_or_lot; test_method; grade; performance_value; unit; pass; fail; downgrade; test_time; burn_in; energy | Export traceable results from controlled test systems and join to product disposition | Native performance unit; item; kg; kWh | Each tested lot or item | Same period as output | Every included release site | Aggregate only within identical family, state, construction and grade; retain distributions when material | Test calibration; applicable product standard; release authorization; exception log |
+| `cp_material_and_bom_records` | `wafer_or_device_fabrication`; `device_or_module_assembly`; `piezoelectric_crystal_manufacture_and_mounting` | Material inputs | BOM, purchase, warehouse issue and return records | material_id; composition; supplier; upstream_state; quantity; unit; lot; issue; return; inventory_change; recycled_content | Reconcile product-specific BOM to receipts, issues, returns and inventory change. Material used equals opening inventory plus receipts minus closing inventory and documented returns | kg; item; m2 | Each lot with monthly reconciliation | Same period as output | Every included process and outsourced supplier stage | per 1 kg reference flow | Approved BOM revision; supplier certificate; inventory reconciliation |
+| `cp_process_material_and_gas_records` | `wafer_or_device_fabrication` | Process chemicals and gases | Bulk-tank, cylinder, point-of-use and recipe records | substance; purity; mass_or_volume; conditions; tool; recipe; lot; return; residual; abatement_link | Reconcile purchases and inventory change to point-of-use or recipe consumption. Substance-specific use allocated by direct measure or documented recipe driver | kg; m3 with temperature and pressure | Continuous or each container and recipe | Same period as output | Each fab and process type | per 1 kg reference flow | Meter calibration; container balance; recipe audit; uncertainty statement |
+| `cp_energy_utility_records` | All applicable process ids | Electricity, water and utilities | Meter, equipment-state and facility utility log | meter_id; utility; quantity; unit; timestamp; tool_state; process; allocation_driver; calibration | Prefer submetering; otherwise allocate monitored facility totals using causal engineering drivers. Sum measured use and allocate only the documented shared portion to conforming output | kWh; MJ; m3; kg; utility-native unit | Continuous or batch-resolved | Same period as output, including idle and maintenance | Each included site and shared utility system | per 1 kg reference flow | Meter calibration; coverage report; reconciliation to facility bill; allocation sensitivity |
+| `cp_yield_mass_and_disposition` | All applicable process ids | Product yield, rework and waste | Manufacturing execution, test-bin, scale and waste records | input_lot; output_lot; input_mass; output_mass; item_count; area; pass; rework; downgrade; scrap; destination | Reconcile lot genealogy and all dispositions. Preserve stage yield and assign normal loss to conforming output; do not hide rework loops | kg; item; m2 | Each lot | Same period as output | Each included process | per 1 kg reference flow | Closed lot balance; disposition approval; scale calibration |
+| `cp_direct_emission_records` | All applicable process ids | Direct air and water releases | Stack test, continuous monitoring, gas-use, abatement and permit records | substance; input_use; by_product; utilization; abatement_efficiency; downtime; measured_release; method; uncertainty | Use direct monitoring where available or a documented applicable regulatory method based on collected activity data. Sum substance-specific controlled releases and normalize to conforming output | kg per substance | Continuous, test campaign or regulatory reporting interval | Same period as output | Each emitting fab, stack and treatment system | per 1 kg reference flow | Method report; calibration; abatement uptime; permit or regulatory reconciliation |
+| `cp_waste_and_wastewater_records` | All applicable process ids | Waste and wastewater | Flowmeter, sample, waste manifest and treatment log | stream; volume; pollutant_concentration; waste_mass; composition; hazard_class; treatment; destination; recovery | Measure separate streams and reconcile transferred residues and discharge. Sum by composition and destination before normalization | m3; kg | Continuous, batch or shipment | Same period as output | Each included site and treatment route | per 1 kg reference flow | Laboratory QA; manifest; flowmeter calibration; treatment acceptance record |
+| `cp_test_and_grade_records` | `final_test_binning_release` | Functional test, binning and release | Test-system and quality records | device_id_or_lot; test_method; grade; performance_value; unit; pass; fail; downgrade; test_time; burn_in; energy | Export traceable results from controlled test systems and join to product disposition. Aggregate only within identical family, state, construction and grade; retain distributions when material | Native performance unit; item; kg; kWh | Each tested lot or item | Same period as output | Every included release site | per 1 kg reference flow | Test calibration; applicable product standard; release authorization; exception log |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_mass_normalization` | Every inventory amount | normalized amount = period amount divided by period net conforming reference-product mass in kg | Period amount; net conforming mass from `cp_product_identity_and_mass` | Amount per 1 kg reference product | `iso-14044-2006` |
+| `calc_mass_normalization` | Every inventory amount | normalized amount = period amount divided by period net conforming reference-product mass in kg. For an intensity per kg of intermediate output, multiply by the actual corresponding intermediate mass before dividing by final net output. Reconcile losses and stock changes over the same period. Do not divide an already normalized result again. | Period amount; net conforming mass from `cp_product_identity_and_mass` | Amount per 1 kg reference product | `iso-14044-2006` |
 | `calc_count_area_conversion` | Count- or area-based records | Use matching lot mass divided by count or processed area; keep the original count or area and prohibit cross-family conversion factors | Lot mass; item count; processed area; route and state | Product-specific count-to-mass or area-to-mass factor | `us-epa-subpart-i`; `us-doe-led-lca-2012`; `jrc-pv-footprint-2025` |
 | `calc_stage_yield` | Each manufacturing stage | stage yield = conforming output quantity divided by total input quantity on a consistent mass, item or area basis; separately report rework and downgrade | Input, conforming output, rework, downgrade and scrap records | Stage yield and reconciled disposition | `jrc-pv-footprint-2025`; `iec-62941-2019` |
 | `calc_shared_utility` | Shared energy and utilities | allocated amount = measured shared amount multiplied by the documented causal-driver share; report unallocated and excluded portions | Metered total; driver values; meter coverage | Allocated utility amount and allocation sensitivity | `semi-s23-1021`; `us-epa-subpart-i` |

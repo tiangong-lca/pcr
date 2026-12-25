@@ -35,11 +35,13 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg |
 | How well | 产品不是种用高粱或甜高粱；声明水分含量、杂质或等级，以及纳入的调理活动 |
 | How long or cycle | 一个已声明作物周期；当轮作对投入、产量、残余物或土壤排放有重大影响时，数据期必须覆盖完整轮作周期 |
-| reference_flow_link | 最后一个纳入的前景过程必须提供下表所示 Tiangong 产品流，且数量恰为 1,000 kg |
+| reference_flow_link | `farm_gate_sorghum` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 地理位置；田块或农场范围；作物年份或季节；品种或物种；雨养或灌溉路线；轮作和前期土地利用；收获面积；收获产量；收获水分；参考水分；纳入的清理、干燥或储存；残余物去向；共产品分配方法 |
 
 构建前景数据包时，所有必需限定信息必须出现在数据集元数据、过程说明、参考流备注、产品说明或等效字段中。缺少限定信息会使参考流不完整。
+
+产品及交付条件　最后一个纳入的前景过程必须提供下表所示 Tiangong 产品流，且数量恰为 1,000 kg
 
 ## 4. 计量与单位规则
 
@@ -100,12 +104,14 @@ sync_with: pcr.en-US.md
 
 记录进入田间过程的外购或自留播种用种子。所选 Tiangong 流明确表示种用产品，不是参考产品。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：高粱，种子 `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - 流属性/单位：Mass / kg
 - 数量规则：分配到数据包所代表收获面积的实测播种用合格种子质量，包括补种
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_inputs`
@@ -114,12 +120,14 @@ sync_with: pcr.en-US.md
 
 按产品分别记录配方、养分含量、施用量、施用位置和时间。为所报告配方选择精确 Tiangong 产品流；本 PCR 不规定通用肥料 UUID。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：与前景记录相匹配的产品特定肥料、粪肥、石灰、尿素或土壤改良剂流
 - 流属性/单位：Mass / kg 产品和 kg 养分
 - 数量规则：实测采购和施用产品质量、养分分析及田块分配；重大时分别计入退回未用量和损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_inputs`
@@ -129,12 +137,14 @@ sync_with: pcr.en-US.md
 
 施用时按配制产品分别记录除草剂、杀虫剂、杀菌剂、生物防治产品和种子处理剂，并记录活性成分。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：产品特定作物保护流；仅在不存在精确配方流时，才把通用 农药 `23a65bba-3eb5-406c-ad26-6841bd151f9c` 作为后备身份
 - 流属性/单位：Mass / kg 配制产品和 kg 活性成分
 - 数量规则：实测配制产品施用量和活性成分含量，包括重复施用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_inputs`
@@ -144,12 +154,14 @@ sync_with: pcr.en-US.md
 
 路线为灌溉种植时，记录取水量和输送量；区分水源、取水点、交付点和损失。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：灌溉用水 `7b6bcebb-c84d-46b1-9568-1c1c9c6c8701`
 - 流属性/单位：Mass / kg，并保留原始计量 m3
 - 数量规则：对所代表田块计量或以其他记录证明的灌溉水交付量，并声明换算方法和输水边界
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_inputs`
@@ -159,12 +171,14 @@ sync_with: pcr.en-US.md
 
 记录直接控制的种植和收获机械所消耗的柴油。当所链接燃烧数据集已经包含直接燃烧排放时，不得再次添加该排放。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位：Mass / kg，适用时保留采购 L
 - 数量规则：分配到所代表田间作业的实测领油、采购或机械使用记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_inputs`
@@ -173,12 +187,14 @@ sync_with: pcr.en-US.md
 
 灌溉、田间作业或收获使用电力、其他燃料和承包机械能源时，按能源载体分别记录。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：与前景记录相匹配的能源载体特定 Tiangong 产品流
 - 流属性/单位：能量或交付产品属性 / kWh、MJ、kg 或 L
 - 数量规则：按能源载体和作业记录计量、发票或设备日志用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_field_inputs`
@@ -195,12 +211,14 @@ sync_with: pcr.en-US.md
 
 记录总收获籽粒、可销售籽粒及其水分。只有当田间种植是最后一个纳入的前景过程时，本行才承载参考数量。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - 流属性/单位：Mass / kg
 - 数量规则：实测收获质量，仅通过所声明的干物质守恒水分计算进行换算；未纳入后续前景过程时，把最终输出设为 1,000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_harvest_outputs`
@@ -209,12 +227,14 @@ sync_with: pcr.en-US.md
 
 只有秸秆、茎叶、穗或其他收获生物质被移出田块或作为共产品管理时才记录。留在田间或还田的生物质仍进入残余物管理和排放计算。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：场址特定高粱残余物或生物质流；不选择通用 UUID
 - 流属性/单位：Mass / kg 湿质量和 kg 干物质
 - 数量规则：按用途和去向实测或计算移出生物质，并保留水分和养分含量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_harvest_outputs`
@@ -226,12 +246,14 @@ sync_with: pcr.en-US.md
 
 只有毁坏籽粒、收集的污染物料、包装和其他废物跨越田间过程边界时才记录，并保留去向和处理路线。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：与记录物料和处理去向相匹配的废物特定 Tiangong 流
 - 流属性/单位：Mass / kg
 - 数量规则：按类型和去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_outputs`
@@ -242,12 +264,14 @@ sync_with: pcr.en-US.md
 
 根据所声明 IPCC 层级或有依据的区域方法，计算适用合成和有机氮投入、作物残余物氮、矿化项、挥发以及淋溶或径流导致的直接和间接 N2O。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：一氧化二氮 `29061478-6556-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass / kg N2O
 - 数量规则：对采集的氮活动数据应用所声明 IPCC 或经审查区域方程，保留 N2O-N 中间结果，并以 44/28 将 N2O-N 换算为 N2O
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：氮投入（`n_input`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_emission_activity`
@@ -266,12 +290,14 @@ sync_with: pcr.en-US.md
 
 记录所选直接和间接排放方法所需的氨或其他挥发氮，同时避免重复计算肥料制造背景排放。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：氨 `08a91e70-3ddc-11dd-96ae-0050c2490048`
 - 流属性/单位：Mass / kg NH3 或 kg N，按所选方法要求声明
 - 数量规则：按肥料或改良剂类型，使用所声明方法和分配因子，从采集的氮施用量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：氮投入（`n_input`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_emission_activity`
@@ -281,12 +307,14 @@ sync_with: pcr.en-US.md
 
 只有所声明方法和场址条件表明该路径发生时，才记录氮淋溶和径流。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：为受纳水体环境介质选择的介质特定氮或硝酸盐基本流
 - 流属性/单位：Mass / kg N 或 kg 硝酸盐，并声明化学形态基准
 - 数量规则：根据采集的氮活动数据和所声明淋溶或径流方法计算；保留 N 质量和化学形态质量之间的换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：氮投入（`n_input`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_emission_activity`
@@ -296,12 +324,14 @@ sync_with: pcr.en-US.md
 
 使用石灰或尿素且所选清单方法要求该路径时，记录石灰和尿素施用产生的 CO2。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：为所声明方法选择的环境介质特定 carbon dioxide 基本流
 - 流属性/单位：Mass / kg CO2
 - 数量规则：按产品类型采集石灰和尿素施用量，并使用所声明 IPCC 或经审查区域方法计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_emission_activity`
@@ -317,13 +347,15 @@ sync_with: pcr.en-US.md
 
 记录来自田间种植的内部转移和任何单独采购的籽粒。单独采购的籽粒仍必须作为具有自身上游数据集的可见输入。
 
+原始记录基准　每 1,000 kg 最终参考产品。
+
 - 选定流：高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - 流属性/单位：Mass / kg
 - 数量规则：清理、干燥或储存前实测进入质量、水分和来源批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 最终参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_postharvest_balance`
 
@@ -331,13 +363,15 @@ sync_with: pcr.en-US.md
 
 按能源载体分别记录用于清理、输送、干燥、通风和储存的电力、燃料和热。
 
+原始记录基准　每 1,000 kg 调理后高粱输出。
+
 - 选定流：与前景记录相匹配的能源载体特定 Tiangong 产品流
 - 流属性/单位：能量或交付产品属性 / kWh、MJ、kg 或 L
 - 数量规则：按作业和能源载体记录计量、发票或设备日志用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 调理后高粱输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_postharvest_balance`
 - 来源：`fao-leap-feed-2016`; `icrisat-sorghum-handbook-2020`
@@ -354,12 +388,18 @@ sync_with: pcr.en-US.md
 
 纳入农场内收获后调理时，本行是参考产品。
 
+原始记录基准　1,000 kg 最终参考产品。
+
+计量依据　所声明参考水分以及清洁度或等级下恰好 1,000 kg 净输出。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：高粱，其他 `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - 流属性/单位：Mass / kg
-- 数量规则：所声明参考水分以及清洁度或等级下恰好 1,000 kg 净输出
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 最终参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 数量范围：参考流合规区间
@@ -377,13 +417,15 @@ sync_with: pcr.en-US.md
 
 按去向分别记录移除的杂质、筛下物、变质籽粒、作为废物收集的粉尘和包装废物；可销售共产品仍作为产品输出。
 
+原始记录基准　每 1,000 kg 调理后高粱输出。
+
 - 选定流：与物料和去向相匹配的废物特定 Tiangong 流
 - 流属性/单位：Mass / kg
 - 数量规则：按类型、水分和去向实测或通过质量平衡计算输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调理后高粱输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_postharvest_balance`
 
@@ -393,13 +435,15 @@ sync_with: pcr.en-US.md
 
 根据实测进出籽粒水分平衡计算移除的水；不得把它计为产品损失。
 
+原始记录基准　每 1,000 kg 调理后高粱输出。
+
 - 选定流：数据集约定要求时选择适当环境介质的水或水蒸气基本流
 - 流属性/单位：Mass / kg 水
 - 数量规则：保持干物质守恒的进出籽粒水质量差，加上单独测得的水释放量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调理后高粱输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_postharvest_balance`
 
@@ -419,10 +463,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_field_inputs` | `field_cultivation` | 种子、肥料、改良剂、作物保护、灌溉、燃料、电力和其他田间能源 | 发票、领用日志、施用日志、仪表读数、机械日志 | field_id; operation; date; product_id; formulation; nutrient_or_active_content; quantity; raw_unit; treated_area; irrigation_source; meter_start; meter_end; equipment | 将采购、库存、施用、仪表和机械记录核对到每个所代表田块和作物周期 | kg; kg nutrient; kg active ingredient; m3; L; kWh; MJ; ha | 每次施用或作业 | 完整作物周期，重大时包括完整轮作期 | 数据包代表的全部田块和直接控制作业 | 按田块、产品和作业求和；仅用有记录的因子换算；在解析产量和分配后归一化 | 发票；校准仪表记录；施用日志；设备日志；库存核对 |
-| `cp_harvest_outputs` | `field_cultivation` | 收获籽粒、残余物、共产品和田间废物 | 地磅票、产量监测器、水分检测、面积记录、去向日志 | field_id; harvest_date; harvested_area; gross_mass; marketable_mass; moisture; residue_mass; residue_moisture; destination; waste_mass | 核对全部所代表田块的收获质量和面积，并按批次保留水分 | kg; kg dry matter; fraction moisture; ha | 每个收获批次 | 所代表作物周期的完整收获期 | 全部所代表田块和储存转移节点 | 按批次和田块求和；水分换算保持干物质守恒；保留排除量和损失量 | 秤校准；水分方法记录；票据或产量监测导出；去向证据 |
-| `cp_emission_activity` | `field_cultivation` | 受管理土壤 N2O、挥发、淋溶或径流以及石灰或尿素 CO2 | 养分施用、残余物记录、土壤和气候数据、方法参数 | N_by_source; application_date; fertilizer_type; organic_N; residue_dry_mass; residue_N_content; lime_type_mass; urea_mass; soil_class; climate_class; leaching_condition; factor_id | 汇总 `cp_field_inputs` 和 `cp_harvest_outputs` 的活动数据；选择一个所声明 IPCC 层级或经审查区域方法，并保留每个因子 | kg N; kg product; kg dry matter; kg C; dimensionless factors | 每个活动事件，每个作物周期汇总一次 | 完整作物周期及方法要求的滞后期或轮作期 | 全部所代表受管理田块 | 每条路径只应用一次方程；在 44/28 换算前保留 N2O-N，防止直接和间接项重叠 | 来源记录；因子表和版本；公式工作簿或可复现计算；审查记录 |
-| `cp_postharvest_balance` | `on_farm_postharvest` | 进入籽粒、调理后籽粒、能源、筛下物、废物和水分移除 | 秤票、水分检测、仪表、燃料和热日志、储存记录 | lot_id; input_mass; input_moisture; output_mass; output_moisture; screenings_mass; reject_mass; energy_carrier; energy_amount; storage_days; destination | 对每项纳入作业维持批次级投入产出、水分和能源平衡 | kg; fraction moisture; kWh; MJ; L; day | 每个批次和仪表周期 | 农场门之前全部纳入的调理和储存 | 数据包代表的全部农场内设备和仓储 | 保持干物质守恒；按能源载体和作业汇总；归一化到最终输出 | 校准秤和水分仪；公用事业或燃料记录；批次核对；储存日志 |
+| `cp_field_inputs` | `field_cultivation` | 种子、肥料、改良剂、作物保护、灌溉、燃料、电力和其他田间能源 | 发票、领用日志、施用日志、仪表读数、机械日志 | field_id; operation; date; product_id; formulation; nutrient_or_active_content; quantity; raw_unit; treated_area; irrigation_source; meter_start; meter_end; equipment | 将采购、库存、施用、仪表和机械记录核对到每个所代表田块和作物周期。按田块、产品和作业求和；仅用有记录的因子换算；在解析产量和分配后归一化 | kg; kg nutrient; kg active ingredient; m3; L; kWh; MJ; ha | 每次施用或作业 | 完整作物周期，重大时包括完整轮作期 | 数据包代表的全部田块和直接控制作业 | 每 1000 kg 参考流 | 发票；校准仪表记录；施用日志；设备日志；库存核对 |
+| `cp_harvest_outputs` | `field_cultivation` | 收获籽粒、残余物、共产品和田间废物 | 地磅票、产量监测器、水分检测、面积记录、去向日志 | field_id; harvest_date; harvested_area; gross_mass; marketable_mass; moisture; residue_mass; residue_moisture; destination; waste_mass | 核对全部所代表田块的收获质量和面积，并按批次保留水分。按批次和田块求和；水分换算保持干物质守恒；保留排除量和损失量 | kg; kg dry matter; fraction moisture; ha | 每个收获批次 | 所代表作物周期的完整收获期 | 全部所代表田块和储存转移节点 | 每 1000 kg 参考流 | 秤校准；水分方法记录；票据或产量监测导出；去向证据 |
+| `cp_emission_activity` | `field_cultivation` | 受管理土壤 N2O、挥发、淋溶或径流以及石灰或尿素 CO2 | 养分施用、残余物记录、土壤和气候数据、方法参数 | N_by_source; application_date; fertilizer_type; organic_N; residue_dry_mass; residue_N_content; lime_type_mass; urea_mass; soil_class; climate_class; leaching_condition; factor_id | 汇总 `cp_field_inputs` 和 `cp_harvest_outputs` 的活动数据；选择一个所声明 IPCC 层级或经审查区域方法，并保留每个因子。每条路径只应用一次方程；在 44/28 换算前保留 N2O-N，防止直接和间接项重叠 | kg N; kg product; kg dry matter; kg C; dimensionless factors | 每个活动事件，每个作物周期汇总一次 | 完整作物周期及方法要求的滞后期或轮作期 | 全部所代表受管理田块 | 每 1000 kg 参考流 | 来源记录；因子表和版本；公式工作簿或可复现计算；审查记录 |
+| `cp_postharvest_balance` | `on_farm_postharvest` | 进入籽粒、调理后籽粒、能源、筛下物、废物和水分移除 | 秤票、水分检测、仪表、燃料和热日志、储存记录 | lot_id; input_mass; input_moisture; output_mass; output_moisture; screenings_mass; reject_mass; energy_carrier; energy_amount; storage_days; destination | 对每项纳入作业维持批次级投入产出、水分和能源平衡。保持干物质守恒；按能源载体和作业汇总；归一化到最终输出 | kg; fraction moisture; kWh; MJ; L; day | 每个批次和仪表周期 | 农场门之前全部纳入的调理和储存 | 数据包代表的全部农场内设备和仓储 | 每 1000 kg 参考流 | 校准秤和水分仪；公用事业或燃料记录；批次核对；储存日志 |
 
 ### 计算规则
 
@@ -434,6 +478,8 @@ sync_with: pcr.en-US.md
 | `calculate_lime_urea_co2` | 石灰和尿素施用 | 按石灰材料和尿素质量分别应用所声明 IPCC 或经审查区域方法；不得与上游制造合并 | lime mass and type; urea mass; method factors | 石灰和尿素施用产生的田间 CO2 | `ipcc-2019-managed-soils` |
 | `calculate_allocation_shares` | 不可分离共产品 | 从所声明因果或经济基准导出份额，并以每个产品基准除以完整共产品集合之和 | complete co-product quantities; causal parameter or representative prices | 总和为 1 的分配份额 | `fao-leap-feed-2016` |
 | `screen_yield_context` | 所报告田间产量 | 仅与官方数据集中相同地理位置、作物定义和时期比较；差异是审查标志，不是替代值或合规失败 | foreground yield; geography; year; official comparator | 有记录的合理性审查 | `faostat-crops-livestock` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 包含收后处理时取 `farm_gate_sorghum`。边界止于收获时按声明水分基准取 `harvested_sorghum`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

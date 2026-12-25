@@ -37,11 +37,11 @@ The foreground boundary begins with accepted in-shell groundnuts at the shelling
 | How much | 1 kg net mass of shelled groundnuts. |
 | How well | At the declared shelling route, raw/dried state, moisture content and basis, grade or kernel-size class, rejected-material rule, aflatoxin-control status and limit basis, and packaging state. |
 | How long or cycle | One declared production lot at facility-gate handover; storage duration included before handover is reported. |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the generic Tiangong product flow `66ce8a77-8fe1-4513-910c-741aebeec043`, normalized on net mass as received unless a separately reported dry-matter result is required. |
+| reference_flow_link | `groundnuts_shelled_reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Groundnuts, shelled `66ce8a77-8fe1-4513-910c-741aebeec043` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The foreground boundary begins with accepted in-shell groundnuts at the shelling
 | Required qualifiers | shelling route and starting condition; raw or dried state; moisture content, measurement basis and method; grade or kernel-size class; intended use and applicable product specification; rejected-material definition, mass and disposition; aflatoxin sampling, test method, result, limit basis and lot decision; net-mass weighing basis; packaging type, material, tare and bulk/packaged state; included gate storage duration |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete for that package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the generic Tiangong product flow `66ce8a77-8fe1-4513-910c-741aebeec043`, normalized on net mass as received unless a separately reported dry-matter result is required.
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ This is the lot-specific incoming groundnut mass crossing the receiving gate. Re
 - Amount rule: measured accepted net mass entering the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_incoming_lot_records`
@@ -129,7 +133,7 @@ Record metered electricity or calculate it from equipment power and operating ti
 - Amount rule: metered use or calculated equipment electricity allocated to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -157,7 +161,7 @@ Record the intermediate mass transferred to shelling on the same moisture basis 
 - Amount rule: measured transfer mass after pre-cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_residue_mass`
@@ -181,7 +185,7 @@ Measure removed stones, soil, loose shells, damaged kernels, blows, and other fo
 - Amount rule: measured mass by reject class and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_residue_mass`
@@ -205,7 +209,7 @@ Record measured dust or a documented engineering estimate net of captured dust r
 - Amount rule: measured or calculated uncaptured dust released to air
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dust_records`
@@ -233,7 +237,7 @@ Record the mass received from pre-cleaning without duplicating the upstream supp
 - Amount rule: measured transfer mass into shelling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_residue_mass`
@@ -255,7 +259,7 @@ Record metered electricity or calculate equipment use from recorded power and op
 - Amount rule: metered use or calculated equipment electricity allocated to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -285,7 +289,7 @@ Record kernels leaving shelling before final quality disposition, including thei
 - Amount rule: measured kernel mass transferred to control and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_residue_mass`
@@ -307,7 +311,7 @@ Record shells here only when they leave the process as a lawful, specified produ
 - Amount rule: measured dry or as-received shell mass sold or transferred for documented beneficial use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shell_and_reject_disposition`
@@ -331,7 +335,7 @@ Record only shell portions not recorded as `shells_as_coproduct`, with destinati
 - Amount rule: measured shell mass by waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shell_and_reject_disposition`
@@ -353,7 +357,7 @@ Record broken matter, fines and damaged material removed during shelling and gra
 - Amount rule: measured mass by material class and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shell_and_reject_disposition`
@@ -377,7 +381,7 @@ Record measured dust or a documented engineering estimate net of captured materi
 - Amount rule: measured or calculated uncaptured dust released to air
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dust_records`
@@ -405,7 +409,7 @@ Record the lot mass and identity entering inspection, sorting, sampling/testing 
 - Amount rule: measured mass entering the control step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aflatoxin_grade_and_lot_decision`
@@ -427,7 +431,7 @@ Record metered or equipment-time electricity for sorting, aspiration and control
 - Amount rule: metered use or calculated equipment electricity allocated to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -457,7 +461,7 @@ Record the mass, moisture, grade and linked aflatoxin-control decision of kernel
 - Amount rule: measured mass accepted for the declared intended use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aflatoxin_grade_and_lot_decision`
@@ -479,7 +483,7 @@ Record a rejected portion here only when evidence demonstrates that it satisfies
 - Amount rule: measured mass with specification, analytical release, recipient and intended use documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shell_and_reject_disposition`
@@ -503,7 +507,7 @@ Record visually rejected, analytically non-conforming, contaminated, off-grade, 
 - Amount rule: measured mass by rejection reason and documented treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shell_and_reject_disposition`
@@ -533,7 +537,7 @@ Record the mass transferred into final weighing and gate preparation, linked to 
 - Amount rule: measured transfer mass before final net weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_net_mass_and_packaging`
@@ -555,7 +559,7 @@ Record each packaging material by type, mass, recycled-content claim if relevant
 - Amount rule: measured packaging mass or bill-of-material quantity assigned to the output lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_net_mass_and_packaging`
@@ -577,7 +581,7 @@ Record metered or calculated electricity for included packaging, gate storage an
 - Amount rule: metered use or calculated equipment electricity allocated to the lot and declared storage duration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -602,12 +606,14 @@ Record metered or calculated electricity for included packaging, gate storage an
 
 This is the generic bulk or packaged shelled-groundnut output after final lot decision and net weighing. Its qualifiers preserve product state without changing the selected Tiangong flow identity.
 
+Output measurement — exactly 1 kg net mass after normalization by `calc_reference_normalization`. Source basis — 1 kg net shelled-groundnut output at the declared moisture and packaging state.
+
 - Selected flow: Groundnuts, shelled `66ce8a77-8fe1-4513-910c-741aebeec043`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net mass after normalization by `calc_reference_normalization`
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net shelled-groundnut output at the declared moisture and packaging state
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_net_mass_and_packaging`
@@ -623,7 +629,7 @@ Record packaging scrap and product spill separately by material and destination.
 - Amount rule: measured mass by material class and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final net shelled-groundnut output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_net_mass_and_packaging`
@@ -650,17 +656,19 @@ Record packaging scrap and product spill separately by material and destination.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_incoming_lot_records` | `receiving_and_precleaning` | incoming in-shell groundnuts | weighbridge, receiving, supplier, moisture and inspection records | lot_id; supplier_id; origin; delivery_basis; gross_mass; tare_mass; net_mass; moisture_value; moisture_basis; method; grade_observation; acceptance_decision; timestamp | Calibrated gross-minus-tare weighing linked to lot identity, with representative moisture sampling and receiving inspection. | kg; % | Each incoming lot | Entire declared production period | All supplying lots entering the represented facility or sampled population | Sum accepted net mass by lot; keep rejected lots separate; do not combine different moisture bases without correction. | Calibration record; sampling record; supplier document; signed receiving decision. |
-| `cp_intermediate_and_residue_mass` | `receiving_and_precleaning; shelling_and_size_grading` | intermediate transfers and pre-cleaning residues | batch scale, hopper, inventory and reject logs | lot_id; process_id; material_class; gross_mass; tare_mass; net_mass; moisture_value; destination; timestamp | Weigh transfers and separated material, or reconcile calibrated batch scales and inventory changes. | kg; % | Each lot or production run | Entire declared production period | All represented lines and shifts | Sum by lot, process and material class on a consistent moisture basis; retain inventory change. | Scale calibration; batch log; inventory reconciliation; disposition record. |
-| `cp_energy_records` | `receiving_and_precleaning; shelling_and_size_grading; aflatoxin_control_and_lot_disposition; net_mass_packaging_and_dispatch` | electricity by operation | meter, submeter, equipment power and operating-time records | meter_id; start_reading; end_reading; equipment_id; rated_or_measured_power; operating_time; lot_id; allocation_driver | Prefer calibrated submeters; otherwise calculate power multiplied by recorded operating time and reconcile to the facility meter. | kWh | Each lot/run or meter interval | Representative period covering declared operating variability | All included equipment and represented shifts | Subtract excluded loads; assign shared use by recorded operating time or another causal driver; normalize to accepted net output. | Meter calibration; utility reconciliation; equipment log; allocation worksheet. |
-| `cp_shell_and_reject_disposition` | `shelling_and_size_grading; aflatoxin_control_and_lot_disposition` | shells, rejects and controlled material | batch scale, sort log, test release, sales/transfer and waste records | lot_id; material_class; rejection_reason; gross_mass; tare_mass; net_mass; moisture_basis; analytical_release; recipient; intended_use; product_or_waste_route; treatment_destination; timestamp | Weigh each segregated stream and link it to its mutually exclusive product-diversion or waste-disposition evidence. | kg | Each lot and shipment | Entire declared production period | All shell, reject, sample and controlled-material destinations | Sum by lot, class and route; prohibit the same portion from appearing in both product and waste totals. | Scale calibration; laboratory result; legal/contract specification; transfer note; waste manifest. |
-| `cp_aflatoxin_grade_and_lot_decision` | `aflatoxin_control_and_lot_disposition` | kernel grade and aflatoxin-control decision | sampling, laboratory, sorter and release/rejection records | lot_id; intended_use; grade_or_size_class; sampling_plan; sample_mass; laboratory_id; analytical_method; result; unit; reporting_limit; applicable_limit; limit_source; sort_passes; accepted_mass; rejected_mass; decision; timestamp | Apply the declared representative sampling plan and validated analytical method; link results and visual/electronic sorting records to the exact lot and disposition. | declared concentration unit; kg | Each controlled lot and each retest | Entire declared production period | Every lot represented as accepted output | No averaging across independently accepted/rejected lots to conceal a non-conforming result; aggregate masses only after lot disposition. | Chain of custody; accredited or otherwise qualified laboratory record; method identifier; sorter log; signed lot release. |
-| `cp_dust_records` | `receiving_and_precleaning; shelling_and_size_grading` | captured and uncaptured particulate material | stack/area monitoring, collector mass, maintenance and operating records | process_id; lot_id; monitoring_method; concentration_or_mass; air_volume; captured_dust_mass; operating_time; control_efficiency_basis | Measure direct releases where feasible; otherwise calculate from monitored air volume and concentration or a documented equipment model, subtracting captured material recorded as waste. | kg; supporting concentration and air-volume units | Representative monitoring event and each production aggregation interval | Representative period for equipment and control condition | All included dust-generating and control equipment | Calculate released mass by process and period; prevent double counting captured dust and air emissions; normalize to accepted output. | Monitoring report; calibration; collector log; maintenance record; calculation worksheet. |
-| `cp_final_net_mass_and_packaging` | `net_mass_packaging_and_dispatch` | final output, packaging and gate storage | packing line, scale, bill of materials, warehouse and dispatch records | lot_id; output_gross_mass; tare_mass; net_mass; moisture_value; grade; package_type; packaging_material; packaging_mass; bulk_or_packaged; storage_start; storage_end; dispatch_time | Calibrated gross-minus-tare weighing; reconcile package counts and material specifications to packaging consumption and warehouse movement. | kg; hour or day | Each packed or bulk lot and dispatch | Entire declared production period | All final output and packaging configurations in the represented dataset | Sum final net mass by qualified lot; aggregate packaging by material and level; calculate included storage duration; normalize to 1 kg net output. | Scale calibration; packing specification; bill of materials; warehouse record; dispatch document. |
+| `cp_incoming_lot_records` | `receiving_and_precleaning` | incoming in-shell groundnuts | weighbridge, receiving, supplier, moisture and inspection records | lot_id; supplier_id; origin; delivery_basis; gross_mass; tare_mass; net_mass; moisture_value; moisture_basis; method; grade_observation; acceptance_decision; timestamp | Calibrated gross-minus-tare weighing linked to lot identity, with representative moisture sampling and receiving inspection. Sum accepted net mass by lot; keep rejected lots separate; do not combine different moisture bases without correction. | kg; % | Each incoming lot | Entire declared production period | All supplying lots entering the represented facility or sampled population | per 1 kg reference flow | Calibration record; sampling record; supplier document; signed receiving decision. |
+| `cp_intermediate_and_residue_mass` | `receiving_and_precleaning; shelling_and_size_grading` | intermediate transfers and pre-cleaning residues | batch scale, hopper, inventory and reject logs | lot_id; process_id; material_class; gross_mass; tare_mass; net_mass; moisture_value; destination; timestamp | Weigh transfers and separated material, or reconcile calibrated batch scales and inventory changes. Sum by lot, process and material class on a consistent moisture basis; retain inventory change. | kg; % | Each lot or production run | Entire declared production period | All represented lines and shifts | per 1 kg reference flow | Scale calibration; batch log; inventory reconciliation; disposition record. |
+| `cp_energy_records` | `receiving_and_precleaning; shelling_and_size_grading; aflatoxin_control_and_lot_disposition; net_mass_packaging_and_dispatch` | electricity by operation | meter, submeter, equipment power and operating-time records | meter_id; start_reading; end_reading; equipment_id; rated_or_measured_power; operating_time; lot_id; allocation_driver | Prefer calibrated submeters; otherwise calculate power multiplied by recorded operating time and reconcile to the facility meter. Subtract excluded loads; assign shared use by recorded operating time or another causal driver; normalize to accepted net output. | kWh | Each lot/run or meter interval | Representative period covering declared operating variability | All included equipment and represented shifts | per 1 kg reference flow | Meter calibration; utility reconciliation; equipment log; allocation worksheet. |
+| `cp_shell_and_reject_disposition` | `shelling_and_size_grading; aflatoxin_control_and_lot_disposition` | shells, rejects and controlled material | batch scale, sort log, test release, sales/transfer and waste records | lot_id; material_class; rejection_reason; gross_mass; tare_mass; net_mass; moisture_basis; analytical_release; recipient; intended_use; product_or_waste_route; treatment_destination; timestamp | Weigh each segregated stream and link it to its mutually exclusive product-diversion or waste-disposition evidence. Sum by lot, class and route; prohibit the same portion from appearing in both product and waste totals. | kg | Each lot and shipment | Entire declared production period | All shell, reject, sample and controlled-material destinations | per 1 kg reference flow | Scale calibration; laboratory result; legal/contract specification; transfer note; waste manifest. |
+| `cp_aflatoxin_grade_and_lot_decision` | `aflatoxin_control_and_lot_disposition` | kernel grade and aflatoxin-control decision | sampling, laboratory, sorter and release/rejection records | lot_id; intended_use; grade_or_size_class; sampling_plan; sample_mass; laboratory_id; analytical_method; result; unit; reporting_limit; applicable_limit; limit_source; sort_passes; accepted_mass; rejected_mass; decision; timestamp | Apply the declared representative sampling plan and validated analytical method; link results and visual/electronic sorting records to the exact lot and disposition. No averaging across independently accepted/rejected lots to conceal a non-conforming result; aggregate masses only after lot disposition. | declared concentration unit; kg | Each controlled lot and each retest | Entire declared production period | Every lot represented as accepted output | per 1 kg reference flow | Chain of custody; accredited or otherwise qualified laboratory record; method identifier; sorter log; signed lot release. |
+| `cp_dust_records` | `receiving_and_precleaning; shelling_and_size_grading` | captured and uncaptured particulate material | stack/area monitoring, collector mass, maintenance and operating records | process_id; lot_id; monitoring_method; concentration_or_mass; air_volume; captured_dust_mass; operating_time; control_efficiency_basis | Measure direct releases where feasible; otherwise calculate from monitored air volume and concentration or a documented equipment model, subtracting captured material recorded as waste. Calculate released mass by process and period; prevent double counting captured dust and air emissions; normalize to accepted output. | kg; supporting concentration and air-volume units | Representative monitoring event and each production aggregation interval | Representative period for equipment and control condition | All included dust-generating and control equipment | per 1 kg reference flow | Monitoring report; calibration; collector log; maintenance record; calculation worksheet. |
+| `cp_final_net_mass_and_packaging` | `net_mass_packaging_and_dispatch` | final output, packaging and gate storage | packing line, scale, bill of materials, warehouse and dispatch records | lot_id; output_gross_mass; tare_mass; net_mass; moisture_value; grade; package_type; packaging_material; packaging_mass; bulk_or_packaged; storage_start; storage_end; dispatch_time | Calibrated gross-minus-tare weighing; reconcile package counts and material specifications to packaging consumption and warehouse movement. Sum final net mass by qualified lot; aggregate packaging by material and level; calculate included storage duration; normalize to 1 kg net output. | kg; hour or day | Each packed or bulk lot and dispatch | Entire declared production period | All final output and packaging configurations in the represented dataset | per 1 kg reference flow | Scale calibration; packing specification; bill of materials; warehouse record; dispatch document. |
 
 ### Calculation Rules
 

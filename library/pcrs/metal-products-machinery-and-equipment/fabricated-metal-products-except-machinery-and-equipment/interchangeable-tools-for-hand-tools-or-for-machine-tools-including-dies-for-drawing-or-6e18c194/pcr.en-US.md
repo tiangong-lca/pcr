@@ -36,11 +36,11 @@ The foreground boundary starts with traceable steel bar, plate, near-net blank, 
 | How much | 1 kg net finished-product mass, excluding sales packaging. |
 | How well | Meets the declared drawing, grade, dimensions, tolerances, hardness or other specified performance properties, surface treatment, and acceptance criteria. |
 | How long or cycle | One factory-gate production output; service life is not asserted and must be modelled separately when use performance is compared. |
-| reference_flow_link | The measured net mass of conforming finished output represented by `out_finished_interchangeable_tool`, normalized to 1 kg. |
+| reference_flow_link | `out_finished_interchangeable_tool` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product |
+| Reference amount | 1 |
 | Reference product flow | Finished CPC 42922 interchangeable tool product |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,10 @@ The foreground boundary starts with traceable steel bar, plate, near-net blank, 
 | Required qualifiers | tool family and geometry; drawing or product standard; substrate material and grade; recycled-powder content where applicable; heat-treatment or sintering route; coating chemistry and technology or uncoated state; hardness and acceptance criteria; net product mass; packaging state; manufacturing site and geography; data period |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete. The unresolved broad product-flow UUID must not be replaced by a narrower cutting-insert or carbide-only UUID when the data package represents another covered family.
+
+Product and gate — The measured net mass of conforming finished output represented by `out_finished_interchangeable_tool`, normalized to 1 kg.
+
+Quantity basis — 1 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +112,7 @@ Record the received high-speed or other declared tool-steel bar used for the ste
 - Amount rule: measured received mass consumed, adjusted for opening and closing stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -123,7 +127,7 @@ Record separately specified tungsten carbide powder consumed in hardmetal or cer
 - Amount rule: measured issued mass net of verified return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -138,7 +142,7 @@ Record cobalt binder powder separately when it is added to the powder blend; use
 - Amount rule: measured cobalt-content mass issued to the declared powder recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -153,7 +157,7 @@ Record electricity delivered to mixing, pressing or blank-forming equipment and 
 - Amount rule: submetered energy or campaign operating hours multiplied by verified load, including attributable idle and auxiliary demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -172,7 +176,7 @@ Record the route-specific prepared blank transferred to thermal processing or ma
 - Amount rule: measured mass of accepted prepared blanks leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_outputs`
@@ -193,7 +197,7 @@ Record electricity for electric furnaces, powder pressing, vacuum systems, cooli
 - Amount rule: measured batch energy allocated to conforming treated output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -208,7 +212,7 @@ Record gaseous natural gas only when directly combusted for an in-scope furnace;
 - Amount rule: metered delivered gas at declared reference conditions, allocated to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_combustion`
@@ -223,7 +227,7 @@ Record make-up water crossing the foreground boundary for cooling or thermal equ
 - Amount rule: metered or tank-balance make-up water net of documented return outside the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meters`
@@ -242,7 +246,7 @@ Record conforming treated or sintered blanks transferred to machining as an inte
 - Amount rule: measured conforming blank mass after thermal processing and before machining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_outputs`
@@ -259,7 +263,7 @@ Record only direct on-site fossil carbon dioxide from fuel combustion; upstream 
 - Amount rule: measured direct emission or calculated from metered fuel, documented carbon fraction, documented oxidation fraction, and the 44/12 molecular-mass ratio
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_combustion`
@@ -280,7 +284,7 @@ Record electricity for machine tools, grinders, filtration, pumps, coolant condi
 - Amount rule: submetered campaign energy including production, run-time, idle, filtration, cooling, and pumping demand attributable to the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -295,7 +299,7 @@ Record the actual mineral cutting oil or formulated grinding coolant make-up cro
 - Amount rule: purchases plus opening stock minus closing stock minus documented transfer, allocated to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables`
@@ -310,7 +314,7 @@ Record consumed vitrified aluminium-oxide grinding-wheel mass from issue, dressi
 - Amount rule: opening wheel mass plus issued wheel mass minus closing reusable wheel mass, allocated to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables`
@@ -325,7 +329,7 @@ Record process-water make-up used in water-based coolant, honing, or wet finishi
 - Amount rule: metered make-up water or documented batch preparation mass net of recirculated internal water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meters`
@@ -344,7 +348,7 @@ Record conforming machined output before optional coating as an internal interme
 - Amount rule: measured conforming output mass after machining and honing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_outputs`
@@ -361,7 +365,7 @@ Record segregated steel chips, bar ends, and offcuts leaving the foreground boun
 - Amount rule: weighed dispatched mass, corrected for documented coolant carry-over
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_transfers`
@@ -376,7 +380,7 @@ Record the dewatered metal-, abrasive-, and coolant-bearing grinding sludge leav
 - Amount rule: weighed dispatched wet mass with measured or documented dry-matter fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_transfers`
@@ -397,7 +401,7 @@ Record electricity for charging, heating, vacuum, coating, post-cleaning, and di
 - Amount rule: measured coating-batch energy allocated to conforming coated output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -412,7 +416,7 @@ Record gaseous nitrogen delivered to the declared CVD recipe at stated reference
 - Amount rule: recipe controller or gas-meter volume allocated by conforming coated mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_recipe`
@@ -427,7 +431,7 @@ Record industrial hydrogen gas delivered to the declared CVD recipe; do not subs
 - Amount rule: recipe controller or gas-meter volume allocated by conforming coated mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_recipe`
@@ -442,7 +446,7 @@ Record methane consumed as a CVD precursor separately from natural gas used as f
 - Amount rule: metered or recipe-controller methane mass, with any volume-to-mass conversion conditions documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_recipe`
@@ -457,7 +461,7 @@ Record gaseous carbon dioxide consumed in the declared CVD recipe as a product i
 - Amount rule: recipe controller or gas-meter volume allocated by conforming coated mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_recipe`
@@ -476,7 +480,7 @@ Record conforming coated tools transferred to final inspection as an internal in
 - Amount rule: measured conforming coated mass leaving the coating batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_outputs`
@@ -497,7 +501,7 @@ Record electricity for inspection equipment, laser marking, packaging machines, 
 - Amount rule: measured or operating-time-derived energy allocated to conforming dispatched output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -512,7 +516,7 @@ Record the total mass of paper boxes crossing the factory gate with the referenc
 - Amount rule: packaging bill-of-material mass reconciled to dispatched sale units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_dispatch`
@@ -527,7 +531,7 @@ Record the mass of polypropylene trays dispatched with the product; do not subst
 - Amount rule: packaging bill-of-material mass reconciled to dispatched sale units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_dispatch`
@@ -541,12 +545,14 @@ Record the mass of polypropylene trays dispatched with the product; do not subst
 
 Record only conforming saleable product net mass. The reference-product UUID remains unresolved because no directly read candidate covers the complete product boundary without narrowing by material, function, or form.
 
+Output measurement — exactly 1 kg after normalization from measured conforming net batch mass.
+
 - Selected flow: Finished CPC 42922 interchangeable tool product
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg after normalization from measured conforming net batch mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_outputs`
@@ -563,19 +569,21 @@ Record only conforming saleable product net mass. The reference-product UUID rem
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `material_preparation` | steel and powder inputs | purchase, issue, return, and stock records | material identity; grade; supplier; lot; recycled content; opening stock; receipts; issues; returns; closing stock; mass | reconcile traceable warehouse and recipe records | kg | each lot and campaign | representative production period, normally at least 12 months or a complete disclosed campaign | all in-scope production and storage locations | opening + receipts - closing - documented transfers, allocated to conforming campaign output | supplier certificates, calibrated scales, stock reconciliation, recipe release |
-| `cp_energy_meters` | all process ids | electricity input | meter and equipment log | meter id; start/end reading; unit; process; operating state; batch; product output; allocation driver | calibrated submeter; otherwise verified load multiplied by logged time | kWh and MJ | each batch or monthly with batch linkage | same period as production output | all in-scope lines and attributable auxiliaries | subtract non-production baseload when separately measured, then allocate by causal driver | calibration record, meter photographs/export, operating log, conversion record |
-| `cp_fuel_combustion` | `thermal_consolidation` | furnace fuel and direct carbon dioxide | fuel meter, invoice, composition, and emissions record | gas volume; reference conditions; carbon fraction; oxidation fraction; batch; furnace; direct emission measurement | calibrated meter or reconciled invoice; approved site calculation for CO2 | m3 and kg | each batch or monthly with furnace linkage | same period as treated output | all in-scope direct combustion sources | allocate metered fuel to batch; calculate CO2 only from documented composition and oxidation | meter calibration, supplier gas specification, calculation workbook, monitoring record |
-| `cp_water_meters` | `thermal_consolidation`; `machining_grinding` | process-water make-up | meter, tank, and batch record | source; meter readings; make-up mass/volume; density; recirculation; discharge; batch | calibrated meter or tank mass balance | kg | batch or monthly with line linkage | same period as production output | all in-scope water systems | count only water crossing the foreground boundary and allocate by measured use or batch driver | meter calibration, tank log, density conversion, water-system diagram |
-| `cp_consumables` | `machining_grinding` | cutting fluid and grinding wheel | purchase, issue, replacement, dressing, and stock record | product identity; formulation; opening stock; receipts; additions; returns; closing stock; wheel initial/residual mass; batch | stock-change reconciliation with replacement and dressing logs | kg | each addition or replacement; aggregate by campaign | same period as machined output | all in-scope machine tools and coolant systems | opening + receipts - closing - transfers, allocated to conforming machined output | invoices, safety data sheet, issue log, scale record, wheel-change log |
-| `cp_waste_transfers` | `machining_grinding` | steel scrap and grinding sludge | container scale and waste transfer record | waste identity; container tare/gross mass; destination; recovery/disposal route; dry matter; coolant carry-over; batch link | calibrated scale and legally or operationally controlled transfer note | kg | each shipment | same period as production output | all in-scope waste collection points | sum net dispatched mass and allocate to linked campaigns; report dry-matter correction separately | scale calibration, transfer note, laboratory dry-matter result, destination receipt |
-| `cp_coating_recipe` | `cvd_coating` | coating gases | recipe controller, gas meter, and cylinder stock record | chemical identity; purity; recipe; flow/consumption; reference conditions; opening/closing cylinder mass; batch; conforming coated mass | controller export or gas-meter/cylinder mass balance | m3 or kg | every coating batch | all in-scope coating batches in the data period | all in-scope coating equipment, gas supply points, and batches | allocate each atomic gas separately to conforming coated mass using the disclosed batch driver | recipe approval, controller export, meter calibration, cylinder reconciliation |
-| `cp_packaging_dispatch` | `inspection_packaging` | sales packaging | bill of materials, packaging issue, and dispatch record | component identity; material; unit mass; issued count; returned count; dispatched product mass; packaging configuration | verified component weighing and dispatch reconciliation | kg | each packaging configuration and dispatch batch | same period as finished output | all in-scope sales packaging | net component count × verified unit mass, normalized by dispatched net product mass | packaging specification, calibrated scale, issue record, dispatch record |
-| `cp_batch_outputs` | all process ids | intermediate and final outputs | batch traveller, acceptance, reject, rework, and mass record | batch id; product id; route; input mass; intermediate mass; conforming mass; reject mass; rework return; item count; unit mass | calibrated weighing linked to quality release | kg | every batch | all batches represented by the dataset | all in-scope production lines, outsourced steps, and acceptance points | sum conforming net mass; keep rework internal; normalize final output to 1 kg | scale calibration, batch traveller, quality release, reject/rework log |
+| `cp_material_receipts` | `material_preparation` | steel and powder inputs | purchase, issue, return, and stock records | material identity; grade; supplier; lot; recycled content; opening stock; receipts; issues; returns; closing stock; mass | reconcile traceable warehouse and recipe records. opening + receipts - closing - documented transfers, allocated to conforming campaign output | kg | each lot and campaign | representative production period, normally at least 12 months or a complete disclosed campaign | all in-scope production and storage locations | per 1 kg reference flow | supplier certificates, calibrated scales, stock reconciliation, recipe release |
+| `cp_energy_meters` | all process ids | electricity input | meter and equipment log | meter id; start/end reading; unit; process; operating state; batch; product output; allocation driver | calibrated submeter; otherwise verified load multiplied by logged time. subtract non-production baseload when separately measured, then allocate by causal driver | kWh and MJ | each batch or monthly with batch linkage | same period as production output | all in-scope lines and attributable auxiliaries | per 1 kg reference flow | calibration record, meter photographs/export, operating log, conversion record |
+| `cp_fuel_combustion` | `thermal_consolidation` | furnace fuel and direct carbon dioxide | fuel meter, invoice, composition, and emissions record | gas volume; reference conditions; carbon fraction; oxidation fraction; batch; furnace; direct emission measurement | calibrated meter or reconciled invoice; approved site calculation for CO2. allocate metered fuel to batch; calculate CO2 only from documented composition and oxidation | m3 and kg | each batch or monthly with furnace linkage | same period as treated output | all in-scope direct combustion sources | per 1 kg reference flow | meter calibration, supplier gas specification, calculation workbook, monitoring record |
+| `cp_water_meters` | `thermal_consolidation`; `machining_grinding` | process-water make-up | meter, tank, and batch record | source; meter readings; make-up mass/volume; density; recirculation; discharge; batch | calibrated meter or tank mass balance. count only water crossing the foreground boundary and allocate by measured use or batch driver | kg | batch or monthly with line linkage | same period as production output | all in-scope water systems | per 1 kg reference flow | meter calibration, tank log, density conversion, water-system diagram |
+| `cp_consumables` | `machining_grinding` | cutting fluid and grinding wheel | purchase, issue, replacement, dressing, and stock record | product identity; formulation; opening stock; receipts; additions; returns; closing stock; wheel initial/residual mass; batch | stock-change reconciliation with replacement and dressing logs. opening + receipts - closing - transfers, allocated to conforming machined output | kg | each addition or replacement; aggregate by campaign | same period as machined output | all in-scope machine tools and coolant systems | per 1 kg reference flow | invoices, safety data sheet, issue log, scale record, wheel-change log |
+| `cp_waste_transfers` | `machining_grinding` | steel scrap and grinding sludge | container scale and waste transfer record | waste identity; container tare/gross mass; destination; recovery/disposal route; dry matter; coolant carry-over; batch link | calibrated scale and legally or operationally controlled transfer note. sum net dispatched mass and allocate to linked campaigns; report dry-matter correction separately | kg | each shipment | same period as production output | all in-scope waste collection points | per 1 kg reference flow | scale calibration, transfer note, laboratory dry-matter result, destination receipt |
+| `cp_coating_recipe` | `cvd_coating` | coating gases | recipe controller, gas meter, and cylinder stock record | chemical identity; purity; recipe; flow/consumption; reference conditions; opening/closing cylinder mass; batch; conforming coated mass | controller export or gas-meter/cylinder mass balance. allocate each atomic gas separately to conforming coated mass using the disclosed batch driver | m3 or kg | every coating batch | all in-scope coating batches in the data period | all in-scope coating equipment, gas supply points, and batches | per 1 kg reference flow | recipe approval, controller export, meter calibration, cylinder reconciliation |
+| `cp_packaging_dispatch` | `inspection_packaging` | sales packaging | bill of materials, packaging issue, and dispatch record | component identity; material; unit mass; issued count; returned count; dispatched product mass; packaging configuration | verified component weighing and dispatch reconciliation. net component count × verified unit mass, normalized by dispatched net product mass | kg | each packaging configuration and dispatch batch | same period as finished output | all in-scope sales packaging | per 1 kg reference flow | packaging specification, calibrated scale, issue record, dispatch record |
+| `cp_batch_outputs` | all process ids | intermediate and final outputs | batch traveller, acceptance, reject, rework, and mass record | batch id; product id; route; input mass; intermediate mass; conforming mass; reject mass; rework return; item count; unit mass | calibrated weighing linked to quality release. sum conforming net mass; keep rework internal; normalize final output to 1 kg | kg | every batch | all batches represented by the dataset | all in-scope production lines, outsourced steps, and acceptance points | per 1 kg reference flow | scale calibration, batch traveller, quality release, reject/rework log |
 
 ### Calculation Rules
 

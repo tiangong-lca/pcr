@@ -35,16 +35,18 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 净产品质量，不含包装 |
 | How well | 来自锁定路线的合格可售分割件；热稳定后产品热中心不高于 -18 °C；包装及分割件组成符合声明规格 |
 | How long or cycle | 一个报告期生产批次，直至冻库出库；冻藏停留时间另以吨·日报告 |
-| reference_flow_link | `air_blast_freeze_store` 的工厂门输出 |
+| reference_flow_link | `frozen_duck_cuts` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Meat of ducks, frozen `658e0f63-44f8-4e3e-aeef-ccf1ab20a13f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | species/strain: Pekin duck; form: cut-up parts; skin: on; bone: in; freezing technology: air-blast; refrigerant: R717 ammonia; net product mass; named-cut mass composition; package format; product thermal-centre temperature; frozen-storage duration; plant geography; reporting year |
+
+产品及交付条件　`air_blast_freeze_store` 的工厂门输出
 
 ## 4. 测量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在工厂接收处称量合格禽只，扣除运输笼具及到厂死亡禽只
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_mass`
@@ -124,14 +126,16 @@ sync_with: pcr.en-US.md
 
 接收、屠宰、脱羽、掏膛、泵送、清洗和冷却的电力须单独记录。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Purchased grid electricity ``
 - 流属性/单位：Energy / kWh
 - 数量规则：本过程分表计量值，共享负荷须有合理分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
 - 来源：
@@ -140,14 +144,16 @@ sync_with: pcr.en-US.md
 
 跨越厂界、用于浸烫及工艺卫生的外购蒸汽作为独立能源载体记录。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Purchased steam ``
 - 流属性/单位：Mass and energy / kg and MJ
 - 数量规则：计量交付蒸汽，并由实测状态和冷凝水回流计算净能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_steam`
 - 来源：
@@ -156,14 +162,16 @@ sync_with: pcr.en-US.md
 
 供浸烫、胴体清洗、设备清洁和浸水冷却使用的饮用工艺水作为产品投入计量。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Potable process water ``
 - 流属性/单位：Volume / m3
 - 数量规则：计量分配到本过程的净工艺取水，排除生活和办公用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam`
 - 来源：`fao-slaughterhouses-poultry`
@@ -184,14 +192,16 @@ sync_with: pcr.en-US.md
 
 转入分割的沥水冷却净膛胴体在分割前称量，且不是参考产品。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Chilled dressed Pekin duck carcasses ``
 - 流属性/单位：Mass / kg
 - 数量规则：浸水冷却并按标准时间沥水后、分割前称量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：`fao-slaughterhouses-poultry`
@@ -200,14 +210,16 @@ sync_with: pcr.en-US.md
 
 供销售的鸭心、鸭肝、鸭胗或其他声明食用器官作为独立副产品记录，绝不计入冷冻分割件质量。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Edible duck offal ``
 - 流属性/单位：Mass / kg
 - 数量规则：称量每项上市食用内脏流；仅有生产证据时可记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：`fao-slaughterhouses-poultry`
@@ -216,14 +228,16 @@ sync_with: pcr.en-US.md
 
 为炼制或其他有益用途而有意收集的血液是独立副产品；送去处理的血液不得改标为本流。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Recovered duck blood ``
 - 流属性/单位：Mass / kg
 - 数量规则：称量，或由罐液位和实测密度计算收集量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_output_mass`
 - 来源：`mozhiarasi-natarajan-2022`
@@ -232,14 +246,16 @@ sync_with: pcr.en-US.md
 
 为炼制或材料回收而分流的羽毛与其他屠宰固体分开记录。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Recovered duck feathers ``
 - 流属性/单位：Mass / kg wet feathers
 - 数量规则：出厂时称量湿羽毛，并在可得时记录水分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：`mozhiarasi-natarajan-2022`
@@ -250,14 +266,16 @@ sync_with: pcr.en-US.md
 
 鸭头、鸭掌、不可食内脏、判废物料及其他未回收屠宰固体作为一个明确废物流计量，并排除已分流血液和羽毛。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Inedible duck slaughter solids ``
 - 流属性/单位：Mass / kg wet waste
 - 数量规则：按去向称量外运废物并扣除容器皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 - 来源：`fao-slaughterhouses-poultry`; `mozhiarasi-natarajan-2022`
@@ -266,14 +284,16 @@ sync_with: pcr.en-US.md
 
 浸烫、胴体清洗、设备清洁和浸水冷却的合并排水须在与分割或冷冻区废水混合前计量。
 
+原始记录基准　每 kg 沥水冷却净膛胴体输出。
+
 - 要求：必需（`required`）
 - 选定流：Raw slaughter and chilling wastewater ``
 - 流属性/单位：Volume / m3
 - 数量规则：计量转入废水预处理的体积，并保留流量比例样品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 沥水冷却净膛胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：`fao-slaughterhouses-poultry`; `mozhiarasi-natarajan-2022`
@@ -288,14 +308,16 @@ sync_with: pcr.en-US.md
 
 屠宰过程实测胴体输出是分割过程唯一动物物料投入。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Chilled dressed Pekin duck carcasses ``
 - 流属性/单位：Mass / kg
 - 数量规则：等于转入的 `chilled_dressed_carcasses` 质量，并记录转运损失或增量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：
@@ -304,14 +326,16 @@ sync_with: pcr.en-US.md
 
 接触鸭分割件的初级聚合物袋或内衬与瓦楞纸箱分开计量。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Polymer packaging film ``
 - 流属性/单位：Mass / kg
 - 数量规则：包装领用量减经核实的未用退回量，并与包装件数核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
 - 来源：
@@ -320,14 +344,16 @@ sync_with: pcr.en-US.md
 
 用于冷冻产品出库的瓦楞纸箱作为独立包装投入记录。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Corrugated board cartons ``
 - 流属性/单位：Mass / kg
 - 数量规则：纸箱领用量减未用退回量，再乘实测或供应商声明单箱质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
 - 来源：
@@ -336,14 +362,16 @@ sync_with: pcr.en-US.md
 
 输送、锯切、分割、称量、封口及局部制冷的电力须对分割包装过程计量。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Purchased grid electricity ``
 - 流属性/单位：Energy / kWh
 - 数量规则：本过程分表计量值，共享负荷须有合理分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
 - 来源：
@@ -352,14 +380,16 @@ sync_with: pcr.en-US.md
 
 分割设备、食品接触面及相邻冷冻装载区的清洗用饮用水须与屠宰和冷却用水分开计量。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Potable process water ``
 - 流属性/单位：Volume / m3
 - 数量规则：计量分配到分割、包装和冷冻装载区的净清洗取水，排除生活和办公用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam`
 - 来源：
@@ -372,14 +402,16 @@ sync_with: pcr.en-US.md
 
 完整的声明可售分割组合在包装后、冷冻前称量，各具名分割件质量占比保留在批次记录中。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Packed unfrozen skin-on bone-in duck cuts ``
 - 流属性/单位：Mass / kg net product
 - 数量规则：汇总各包装单元产品净质量，并与具名分割件批次总量核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_output_mass`
 - 来源：
@@ -388,14 +420,16 @@ sync_with: pcr.en-US.md
 
 为食品、饲料或炼制而有意回收的边角料和骨是独立副产品，不计入可售分割件质量。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Recovered duck cut trimmings and bones ``
 - 流属性/单位：Mass / kg
 - 数量规则：在转移或出厂时称量各回收流并记录预定去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 - 来源：
@@ -406,14 +440,16 @@ sync_with: pcr.en-US.md
 
 包装期间产生的废膜、废袋、废内衬和废纸箱按材料及去向称量。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Duck-meat packaging scrap ``
 - 流属性/单位：Mass / kg
 - 数量规则：聚合物和瓦楞纸分别称量；仅在保留材料字段后才可汇总
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 - 来源：
@@ -422,14 +458,16 @@ sync_with: pcr.en-US.md
 
 分割设备、食品接触面、包装区清洗及冷冻装载区冲洗的排水须在并入屠宰废水前计量。
 
+原始记录基准　每 kg 包装未冻分割件输出。
+
 - 要求：必需（`required`）
 - 选定流：Raw cut-up and sanitation wastewater ``
 - 流属性/单位：Volume / m3
 - 数量规则：计量转入合并废水预处理的体积，并保留流量比例样品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装未冻分割件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -450,7 +488,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于转入的 `packed_unfrozen_cuts` 净质量，并记录转运差异
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
@@ -466,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从装载开始至产品热稳定，分表计量本次冷冻运行
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
@@ -476,14 +514,16 @@ sync_with: pcr.en-US.md
 
 冻库电力须单独记录，并关联实际质量—时间储存服务。
 
+原始记录基准　每吨·日参考产品储存。
+
 - 要求：必需（`required`）
 - 选定流：Purchased grid electricity ``
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量冻库；多产品共库时按每日吨·日分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨·日参考产品储存
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_meters`
 - 来源：`fao-who-cxc-8-1976`
@@ -496,13 +536,15 @@ sync_with: pcr.en-US.md
 
 本流是参考产品，即声明包装分割组合经过空气强制冷冻和冻藏后的产品。
 
+产出计量　固定参考量 1,000 kg 冷冻产品净质量，不含包装。
+
 - 要求：必需（`required`）
 - 选定流：冷冻鸭肉 `658e0f63-44f8-4e3e-aeef-ccf1ab20a13f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考量 1,000 kg 冷冻产品净质量，不含包装
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：标识引用（`identity_reference`）
 - 采集协议：`cp_output_mass`
@@ -520,7 +562,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原因和去向称量不合格产品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -538,7 +580,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初充注量加补充量减期末充注量和有记录回收量，并按设备充注量或泄漏证据在冷冻和冻藏间分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant`
@@ -554,14 +596,16 @@ sync_with: pcr.en-US.md
 
 进入厂内预处理的屠宰、冷却、分割、清洁及冷冻区实测废水是处理进料。
 
+原始记录基准　每 m3 预处理废水输出。
+
 - 要求：必需（`required`）
 - 选定流：Combined raw duck-processing wastewater ``
 - 流属性/单位：Volume / m3
 - 数量规则：计量总进水并与各源过程废水体积核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 预处理废水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：`mozhiarasi-natarajan-2022`
@@ -572,14 +616,16 @@ sync_with: pcr.en-US.md
 
 筛网、泵、空气饱和、气浮及污泥处理的电力与生产电力分别记录。
 
+原始记录基准　每 m3 预处理废水输出。
+
 - 要求：必需（`required`）
 - 选定流：Purchased grid electricity ``
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量预处理设备，或由配电盘数据、运行时数及核实负荷进行分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 预处理废水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_meters`
 - 来源：
@@ -588,14 +634,16 @@ sync_with: pcr.en-US.md
 
 声明溶气气浮系统投加的氯化铁作为具名化学品投入记录；改用其他混凝剂须修订路线。
 
+原始记录基准　每 m3 预处理废水输出。
+
 - 要求：必需（`required`）
 - 选定流：Ferric chloride ``
 - 流属性/单位：Mass / kg as supplied and kg active substance
 - 数量规则：由储罐或采购平衡核算，并报告溶液浓度和活性物质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 预处理废水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_chemical`
 - 来源：
@@ -608,14 +656,16 @@ sync_with: pcr.en-US.md
 
 溶气气浮出水在转交厂外处理或声明许可排放点计量。
 
+原始记录基准　每 m3 预处理废水输出。
+
 - 要求：必需（`required`）
 - 选定流：Pretreated duck-processing wastewater ``
 - 流属性/单位：Volume / m3
 - 数量规则：计量出水体积，并报告流量加权 COD、BOD5、总悬浮物、总氮和总磷浓度及负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 预处理废水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：`mozhiarasi-natarajan-2022`
@@ -624,14 +674,16 @@ sync_with: pcr.en-US.md
 
 筛分去除的粗羽毛、组织、脂肪及其他固体作为独立湿废物流称量。
 
+原始记录基准　每 m3 预处理废水输出。
+
 - 要求：必需（`required`）
 - 选定流：Screened duck-processing solids ``
 - 流属性/单位：Mass / kg wet waste
 - 数量规则：按去向称量容器化筛除固体并扣皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 预处理废水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 - 来源：`mozhiarasi-natarajan-2022`
@@ -640,14 +692,16 @@ sync_with: pcr.en-US.md
 
 溶气气浮去除的浮渣污泥须与筛除固体及液态出水分开记录。
 
+原始记录基准　每 m3 预处理废水输出。
+
 - 要求：必需（`required`）
 - 选定流：Duck-processing dissolved-air-flotation sludge ``
 - 流属性/单位：Mass / kg wet sludge and kg dry matter
 - 数量规则：称量湿污泥，测定代表性固含量，并按报告期计算干物质
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 预处理废水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_mass`
 - 来源：`mozhiarasi-natarajan-2022`
@@ -668,16 +722,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_mass` | `slaughter_dress_chill` | live ducks | weighbridge/slaughter log | gross mass, crate tare, accepted birds, dead-on-arrival mass, time | calibrated receiving scale | kg | each lot | representative 12 consecutive months | route plant | accepted net live mass summed | calibration and lot reconciliation |
-| `cp_utility_meters` | all processes | electricity | meter/energy log | meter id, opening/closing reading, interval, downtime, shared load | dedicated meter or verified engineering allocation | kWh | shift or batch | representative 12 consecutive months | route equipment | sum by process; storage by tonne-day | meter calibration and panel map |
-| `cp_water_steam` | `slaughter_dress_chill` | water and steam | meter log | water volume, steam mass, state, condensate return, interval | calibrated flow meter | m3; kg; MJ | shift or batch | representative 12 consecutive months | route process | net use by batch | calibration and mass/energy reconciliation |
-| `cp_output_mass` | production processes | products and co-products | scale/production log | flow identity, gross, tare, net, cut name, moisture basis, destination | calibrated scales and batch reconciliation | kg | each batch/dispatch | representative 12 consecutive months | route plant | sum net mass by atomic flow | scale calibration and signed batch record |
-| `cp_packaging` | `cut_pack` | packaging inputs | issue/return and specification record | material, units issued, returns, unit mass, supplier spec | inventory reconciliation plus sample weighing | kg | batch | representative 12 consecutive months | packed route | issued minus returned mass | purchase and sample-weight records |
-| `cp_waste_mass` | all processes | solid wastes and rejects | waste manifest/scale log | waste identity, gross, tare, wet mass, dry matter if relevant, destination | calibrated scale | kg | each dispatch | representative 12 consecutive months | route plant | sum by atomic waste and destination | manifests, tickets, sampling record |
-| `cp_wastewater` | `slaughter_dress_chill`; `wastewater_pretreatment` | wastewater | flow meter and laboratory record | volume, sample time, COD, BOD5, TSS, TN, TP, sampling basis | continuous flow meter and flow-proportional composite sample | m3; mg/L; kg | continuous flow; at least monthly composite | representative 12 consecutive months | route drains and pretreatment | volume sum; concentration × matched volume | meter calibration, laboratory method and chain of custody |
+| `cp_live_mass` | `slaughter_dress_chill` | live ducks | weighbridge/slaughter log | gross mass, crate tare, accepted birds, dead-on-arrival mass, time | calibrated receiving scale。accepted net live mass summed | kg | each lot | representative 12 consecutive months | route plant | 每 1000 kg 参考流 | calibration and lot reconciliation |
+| `cp_utility_meters` | all processes | electricity | meter/energy log | meter id, opening/closing reading, interval, downtime, shared load | dedicated meter or verified engineering allocation。sum by process; storage by tonne-day | kWh | shift or batch | representative 12 consecutive months | route equipment | 每 1000 kg 参考流 | meter calibration and panel map |
+| `cp_water_steam` | `slaughter_dress_chill` | water and steam | meter log | water volume, steam mass, state, condensate return, interval | calibrated flow meter。net use by batch | m3; kg; MJ | shift or batch | representative 12 consecutive months | route process | 每 1000 kg 参考流 | calibration and mass/energy reconciliation |
+| `cp_output_mass` | production processes | products and co-products | scale/production log | flow identity, gross, tare, net, cut name, moisture basis, destination | calibrated scales and batch reconciliation。sum net mass by atomic flow | kg | each batch/dispatch | representative 12 consecutive months | route plant | 每 1000 kg 参考流 | scale calibration and signed batch record |
+| `cp_packaging` | `cut_pack` | packaging inputs | issue/return and specification record | material, units issued, returns, unit mass, supplier spec | inventory reconciliation plus sample weighing。issued minus returned mass | kg | batch | representative 12 consecutive months | packed route | 每 1000 kg 参考流 | purchase and sample-weight records |
+| `cp_waste_mass` | all processes | solid wastes and rejects | waste manifest/scale log | waste identity, gross, tare, wet mass, dry matter if relevant, destination | calibrated scale。sum by atomic waste and destination | kg | each dispatch | representative 12 consecutive months | route plant | 每 1000 kg 参考流 | manifests, tickets, sampling record |
+| `cp_wastewater` | `slaughter_dress_chill`; `wastewater_pretreatment` | wastewater | flow meter and laboratory record | volume, sample time, COD, BOD5, TSS, TN, TP, sampling basis | continuous flow meter and flow-proportional composite sample。volume sum; concentration × matched volume | m3; mg/L; kg | continuous flow; at least monthly composite | representative 12 consecutive months | route drains and pretreatment | 每 1000 kg 参考流 | meter calibration, laboratory method and chain of custody |
 | `cp_temperature` | `slaughter_dress_chill`; `air_blast_freeze_store` | product and room temperature | logger record | sensor id, location, time, product-core temperature, room temperature, batch | calibrated continuous logger plus representative core probes | °C; h | continuous per batch/store | all reported batches | chill tank, freezer and store | retain extrema and time-temperature profile | calibration and alarm/deviation log |
-| `cp_refrigerant` | `air_blast_freeze_store` | refrigerant emission | service/charge log | refrigerant identity, opening charge, additions, closing charge, recovered mass, equipment | annual charge reconciliation | kg | each service and annual close | same 12-month period | freezer and frozen store | mass balance by named refrigerant | invoices, service sheets and recovery records |
-| `cp_treatment_chemical` | `wastewater_pretreatment` | ferric chloride | tank/purchase log | delivered solution mass, inventory change, concentration, active mass, treated volume | inventory reconciliation | kg solution; kg active | batch/month | representative 12 consecutive months | DAF unit | consumption divided by matched influent | invoices, tank readings and concentration certificate |
+| `cp_refrigerant` | `air_blast_freeze_store` | refrigerant emission | service/charge log | refrigerant identity, opening charge, additions, closing charge, recovered mass, equipment | annual charge reconciliation。mass balance by named refrigerant | kg | each service and annual close | same 12-month period | freezer and frozen store | 每 1000 kg 参考流 | invoices, service sheets and recovery records |
+| `cp_treatment_chemical` | `wastewater_pretreatment` | ferric chloride | tank/purchase log | delivered solution mass, inventory change, concentration, active mass, treated volume | inventory reconciliation。consumption divided by matched influent | kg solution; kg active | batch/month | representative 12 consecutive months | DAF unit | 每 1000 kg 参考流 | invoices, tank readings and concentration certificate |
 
 ### 计算规则
 
@@ -688,6 +742,7 @@ sync_with: pcr.en-US.md
 | `cr_storage_energy` | frozen storage | matched storage kWh × product tonne-days ÷ total room tonne-days | daily inventory, residence time, room electricity | kWh per reference-product tonne-day | `fao-who-cxc-8-1976` |
 | `cr_refrigerant` | refrigerant emission | opening charge + additions − closing charge − recovered mass | charge and service records | kg named refrigerant to air, floored at zero only after investigation |  |
 | `cr_allocation` | shared slaughter/cut burdens | shared burden × recipient plant-gate revenue ÷ total eligible revenue; repeat by split-point wet mass for sensitivity | eligible product masses, prices, revenues, shared burden | economic allocation result and wet-mass sensitivity | `ec-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

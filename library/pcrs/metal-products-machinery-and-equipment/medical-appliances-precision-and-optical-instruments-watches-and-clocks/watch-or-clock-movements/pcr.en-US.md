@@ -37,7 +37,7 @@ The product boundary excludes complete watches and clocks; cases, dials, hands, 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Watch or clock movement |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Record stainless steel only when it is physically consumed in in-house movement 
 - Amount rule: measured net receipts issued to movement component fabrication, adjusted for stock change and returned offcuts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_fabrication_records`
@@ -118,7 +118,7 @@ Record brass consumed for plates, wheels, bridges, or other in-house components;
 - Amount rule: measured net receipts issued to movement component fabrication, adjusted for stock change and returned offcuts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_fabrication_records`
@@ -132,7 +132,7 @@ Record electricity delivered to machining, stamping, forming, deburring, polishi
 - Amount rule: submetered electricity or allocated meter total for the component-fabrication work centre
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_fabrication_records`
@@ -154,7 +154,7 @@ Record accepted plates, bridges, gears, and shafts transferred to cleaning or as
 - Amount rule: measured accepted component mass transferred from fabrication
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_fabrication_records`
@@ -170,7 +170,7 @@ Record segregated shavings, turnings, and offcuts leaving component fabrication;
 - Amount rule: measured waste mass at handoff, reconciled with input, accepted output, stock change, and other documented losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_fabrication_records`
@@ -192,7 +192,7 @@ Record fabricated or purchased movement components entering the declared cleanin
 - Amount rule: measured component mass entering precision cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_precision_cleaning_records`
@@ -206,7 +206,7 @@ Record process water delivered to aqueous cleaning or rinsing; declare source, q
 - Amount rule: metered make-up water less separately metered water returned without entering the cleaning system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_precision_cleaning_records`
@@ -220,7 +220,7 @@ Record isopropanol make-up entering precision cleaning; declare purity and recov
 - Amount rule: purchases plus opening stock minus closing stock, off-site returns, and recovered solvent transferred out
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_precision_cleaning_records`
@@ -234,7 +234,7 @@ Record electricity for aqueous cleaning, ultrasonic equipment, solvent systems, 
 - Amount rule: submetered electricity or allocated cleaning work-centre meter total
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_precision_cleaning_records`
@@ -256,7 +256,7 @@ Record the foreground intermediate transferred from cleaning to assembly with it
 - Amount rule: measured dry mass of accepted components leaving cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_precision_cleaning_records`
@@ -272,7 +272,7 @@ Record the aqueous waste leaving cleaning before on-site or off-site treatment; 
 - Amount rule: metered discharge volume or verified cleaning-system water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_precision_cleaning_records`
@@ -286,7 +286,7 @@ Record spent isopropanol transferred to solvent recovery or waste treatment sepa
 - Amount rule: measured container mass at waste handoff, net of tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_precision_cleaning_records`
@@ -308,7 +308,7 @@ Record cleaned plates, bridges, gears, shafts, springs, escapement parts, and ot
 - Amount rule: measured dry component-set mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_movement_assembly_records`
@@ -322,7 +322,7 @@ Record the fabricated resonator only for electronic or quartz movement routes; r
 - Amount rule: measured received mass issued to conforming electronic or quartz movement lots, adjusted for stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming electronic or quartz reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_movement_assembly_records`
@@ -337,7 +337,7 @@ Record the integrated circuit only for electronic or quartz routes that use it; 
 - Amount rule: measured received mass issued to conforming electronic or quartz movement lots, adjusted for stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming electronic or quartz reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_movement_assembly_records`
@@ -352,7 +352,7 @@ Record the specific synthetic oil or grease applied to movement contact points; 
 - Amount rule: measured dispenser issue plus opening stock minus closing stock and recovered unused lubricant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_movement_assembly_records`
@@ -366,7 +366,7 @@ Record one specified button-cell chemistry only when the battery is included wit
 - Amount rule: item count multiplied by measured lot-average mass for the declared battery chemistry and size
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming battery-included reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_movement_assembly_records`
@@ -381,7 +381,7 @@ Record electricity for assembly workstations, controlled environments, joining, 
 - Amount rule: submetered electricity or allocated assembly work-centre meter total
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_movement_assembly_records`
@@ -403,7 +403,7 @@ Record the assembled or partly assembled movement transferred to adjustment and 
 - Amount rule: measured assembled movement mass transferred to testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_movement_assembly_records`
@@ -427,7 +427,7 @@ Record assembled movements entering adjustment, rate or functional testing, and 
 - Amount rule: measured mass entering the acceptance process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_adjustment_testing_records`
@@ -441,7 +441,7 @@ Record electricity for adjustment benches, timing equipment, electronic test sta
 - Amount rule: submetered electricity or allocated testing work-centre meter total
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_adjustment_testing_records`
@@ -463,7 +463,7 @@ Record only movements or complete sets that pass the declared acceptance specifi
 - Amount rule: measured net mass of accepted movements transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_adjustment_testing_records`
@@ -479,7 +479,7 @@ Record movements rejected from the product stream when they leave for recycling 
 - Amount rule: measured net rejected mass at final disposition after subtracting successfully reworked units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_adjustment_testing_records`
@@ -501,7 +501,7 @@ Record the accepted movement or complete set entering dispatch preparation.
 - Amount rule: measured net movement mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_packaging_records`
@@ -515,7 +515,7 @@ Record corrugated board boxes supplied with the reference product; declare recyc
 - Amount rule: package count multiplied by measured empty-box mass, less documented reusable transport boxes returned within the declared boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch_packaging_records`
@@ -532,12 +532,14 @@ Record corrugated board boxes supplied with the reference product; declare recyc
 
 Record the conforming factory-gate movement or complete movement set. Packaging mass is not included in the 1 kg net reference amount and is reported separately.
 
+Output measurement — fixed normalization identity of 1 kg net conforming movement output, derived from measured accepted lot mass.
+
 - Selected flow: Watch or clock movement
 - Flow property / unit: Mass / kg
-- Amount rule: fixed normalization identity of 1 kg net conforming movement output, derived from measured accepted lot mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg net conforming reference movement output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -557,15 +559,17 @@ Record the conforming factory-gate movement or complete movement set. Packaging 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_fabrication_records` | `component_fabrication` | Each listed material, electricity, accepted-component, and scrap exchange | purchase and issue records; stock counts; scales; electricity meters; waste transfer records | calibre; material grade; opening and closing stock; receipts; returns; accepted output mass; scrap mass; meter reading; meter allocation driver; timestamps | reconcile each atomic material and output by lot and reporting period; retain meter and scale identifiers | kg; MJ | each lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope component-fabrication work centres | sum net atomic inputs and outputs, allocate shared meters by documented causal driver, then normalize to accepted reference output | calibrated scale and meter records; stock reconciliation; waste transfer receipts; material balance |
-| `cp_precision_cleaning_records` | `precision_cleaning` | Each listed component, water, isopropanol, electricity, wastewater, and spent-solvent exchange | batch tickets; chemical issues; tank inventories; water and electricity meters; discharge meters; waste manifests | cleaning route; component mass; water; isopropanol purchases, recovery, stock and transfer; electricity; wastewater volume; spent-solvent gross and tare mass; chemistry indicators | reconcile each cleaning campaign, segregating aqueous and solvent routes and recovery loops | kg; m3; MJ | each cleaning campaign with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope cleaning equipment and local extraction | sum by atomic exchange and route, subtract documented recovery transfers, and normalize to accepted reference output | calibrated meter records; chemical inventory reconciliation; discharge analysis; waste manifests |
-| `cp_movement_assembly_records` | `movement_assembly` | Each listed component, electronic part, lubricant, battery, electricity, and assembled-intermediate exchange | bills of material; goods issues; stock counts; dispenser logs; assembly counters; scales; electricity meters | calibre; route; component identifier; quantity; measured unit mass; lubricant issue and stock; battery chemistry and size; electricity; assembled output mass; timestamps | reconcile component and consumable issues to each movement lot; convert counts only with measured lot-average masses | kg; MJ | each assembly lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope assembly lines and clean areas | sum by atomic exchange and route, subtract returned unused input, and normalize to accepted reference output | controlled bill of material; calibrated scales; inventory reconciliation; meter records; lot traceability |
-| `cp_adjustment_testing_records` | `adjustment_testing` | Assembled input, electricity, accepted output, and rejected movement | test-system logs; inspection records; rework logs; scales; electricity meters; waste disposition records | calibre; input count and mass; test specification; pass, fail, and rework status; accepted mass; final rejected mass; electricity; timestamps | link each serial or lot result to the declared acceptance specification and final disposition | kg; MJ | each test lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope adjustment and test stations | accepted output plus final rejects must reconcile with input, stock change, and documented rework losses; normalize to accepted output | test-equipment calibration; signed acceptance records; rework trace; scale and meter calibration |
-| `cp_dispatch_packaging_records` | `dispatch_packaging` | Accepted movement, corrugated box, and reference output | packing lists; package issue records; package tare measurements; accepted movement scale records | calibre; assembly state; accepted net mass; package type; count; empty mass; reuse or return status; final shipped net mass; timestamps | weigh representative empty packages and reconcile issued packages to shipped movements | kg | each dispatch lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope dispatch packing areas | report packaging separately; normalize atomic packaging mass to 1 kg net conforming movement output | packing list reconciliation; calibrated scales; package specification; return records |
+| `cp_component_fabrication_records` | `component_fabrication` | Each listed material, electricity, accepted-component, and scrap exchange | purchase and issue records; stock counts; scales; electricity meters; waste transfer records | calibre; material grade; opening and closing stock; receipts; returns; accepted output mass; scrap mass; meter reading; meter allocation driver; timestamps | reconcile each atomic material and output by lot and reporting period; retain meter and scale identifiers. sum net atomic inputs and outputs, allocate shared meters by documented causal driver, then normalize to accepted reference output | kg; MJ | each lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope component-fabrication work centres | per 1 kg reference flow | calibrated scale and meter records; stock reconciliation; waste transfer receipts; material balance |
+| `cp_precision_cleaning_records` | `precision_cleaning` | Each listed component, water, isopropanol, electricity, wastewater, and spent-solvent exchange | batch tickets; chemical issues; tank inventories; water and electricity meters; discharge meters; waste manifests | cleaning route; component mass; water; isopropanol purchases, recovery, stock and transfer; electricity; wastewater volume; spent-solvent gross and tare mass; chemistry indicators | reconcile each cleaning campaign, segregating aqueous and solvent routes and recovery loops. sum by atomic exchange and route, subtract documented recovery transfers, and normalize to accepted reference output | kg; m3; MJ | each cleaning campaign with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope cleaning equipment and local extraction | per 1 kg reference flow | calibrated meter records; chemical inventory reconciliation; discharge analysis; waste manifests |
+| `cp_movement_assembly_records` | `movement_assembly` | Each listed component, electronic part, lubricant, battery, electricity, and assembled-intermediate exchange | bills of material; goods issues; stock counts; dispenser logs; assembly counters; scales; electricity meters | calibre; route; component identifier; quantity; measured unit mass; lubricant issue and stock; battery chemistry and size; electricity; assembled output mass; timestamps | reconcile component and consumable issues to each movement lot; convert counts only with measured lot-average masses. sum by atomic exchange and route, subtract returned unused input, and normalize to accepted reference output | kg; MJ | each assembly lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope assembly lines and clean areas | per 1 kg reference flow | controlled bill of material; calibrated scales; inventory reconciliation; meter records; lot traceability |
+| `cp_adjustment_testing_records` | `adjustment_testing` | Assembled input, electricity, accepted output, and rejected movement | test-system logs; inspection records; rework logs; scales; electricity meters; waste disposition records | calibre; input count and mass; test specification; pass, fail, and rework status; accepted mass; final rejected mass; electricity; timestamps | link each serial or lot result to the declared acceptance specification and final disposition. accepted output plus final rejects must reconcile with input, stock change, and documented rework losses; normalize to accepted output | kg; MJ | each test lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope adjustment and test stations | per 1 kg reference flow | test-equipment calibration; signed acceptance records; rework trace; scale and meter calibration |
+| `cp_dispatch_packaging_records` | `dispatch_packaging` | Accepted movement, corrugated box, and reference output | packing lists; package issue records; package tare measurements; accepted movement scale records | calibre; assembly state; accepted net mass; package type; count; empty mass; reuse or return status; final shipped net mass; timestamps | weigh representative empty packages and reconcile issued packages to shipped movements. report packaging separately; normalize atomic packaging mass to 1 kg net conforming movement output | kg | each dispatch lot with monthly reconciliation | representative continuous 12-month period or declared campaign | all in-scope dispatch packing areas | per 1 kg reference flow | packing list reconciliation; calibrated scales; package specification; return records |
 
 ### Calculation Rules
 

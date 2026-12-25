@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net dry cement, excluding packaging tare"
   how_well: "Conforming to the declared cement standard or specification and supported by lot or reporting-period quality records for the declared strength class and other required performance properties"
   how_long_or_cycle: "One production lot or one representative reporting period; no service life is assigned at the cement factory gate"
-  reference_flow_link: "finished_hydraulic_cement output from storage_quality_and_dispatch"
+  reference_flow_link: "finished_hydraulic_cement"
 system_boundary:
   rules:
     - rule_id: boundary_cradle_to_gate
@@ -60,7 +60,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use source-, technology-, geography-, and period-representative datasets for clinker or other hydraulic intermediates, supplementary constituents, fuels, electricity, transport, and packaging. Purchased clinker shall carry its upstream quarrying, raw-meal, kiln, fuel, electricity, and direct-emission burdens rather than being treated as burden-free."
   disclosure: "Declare facilities and route, product formulation and production weights, constituent origins and status, clinker or hydraulic-intermediate factor, kiln and non-kiln energy separation, fuel categories and biogenic fractions, electricity supply, direct emissions, dust and waste treatment, delivery form, geography, period, allocation, exclusions, and data gaps."
 reference_flow_definition:
-  reference_amount: "1,000 kg net dry finished cement"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Various Cement Products"
     uuid: "eb61e60c-c9e9-4f78-b1c4-30f47476ec0c"
@@ -164,13 +164,13 @@ process_inventory:
           name: "Route-specific mineral feed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured dry masses of limestone and corrective materials for Portland clinker, or the route-specific alumina- and calcium-bearing feeds for aluminous cement. Do not impose a Portland raw-meal recipe on a non-Portland route."
+          description: "Record the measured dry masses of limestone and corrective materials for Portland clinker, or the route-specific alumina- and calcium-bearing feeds for aluminous cement. Do not impose a Portland raw-meal recipe on a non-Portland route. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured dry mineral feed entering intermediate production"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -183,13 +183,13 @@ process_inventory:
           name: "Declared conventional kiln fuels"
           flow_type: "product"
           property_unit: "Mass or volume plus lower-heating-value energy / kg, Nm3, and MJ"
-          description: "Record every conventional kiln and calciner fuel and any fuel used to dry or prepare clinker raw materials or kiln fuels."
+          description: "Record every conventional kiln and calciner fuel and any fuel used to dry or prepare clinker raw materials or kiln fuels. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured fuel quantity multiplied by source- and period-specific lower heating value"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -202,13 +202,13 @@ process_inventory:
           name: "Declared alternative, mixed, or biomass fuel"
           flow_type: "product"
           property_unit: "Mass or volume plus lower-heating-value energy / kg, Nm3, and MJ"
-          description: "Record alternative, waste-derived, mixed, and biomass fuels separately, including their origin, regulatory status, lower heating value, moisture, fossil carbon, and biogenic carbon fractions."
+          description: "Record alternative, waste-derived, mixed, and biomass fuels separately, including their origin, regulatory status, lower heating value, moisture, fossil carbon, and biogenic carbon fractions. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured fuel quantity and verified fuel properties by fuel category"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -221,13 +221,13 @@ process_inventory:
           name: "Electricity, declared plant supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for quarry operations under operational control, raw-material and fuel preparation, kiln systems, cooling, conveying, and pollution control."
+          description: "Record metered electricity for quarry operations under operational control, raw-material and fuel preparation, kiln systems, cooling, conveying, and pollution control. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "metered purchased plus on-site-generated electricity consumed, with exports reported separately"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -246,13 +246,13 @@ process_inventory:
           name: "Route-specific cement clinker or hydraulic intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the dry mass of the route-specific intermediate supplied to cement finishing. This is an internal output in an integrated system and is not the PCR reference product."
+          description: "Record the dry mass of the route-specific intermediate supplied to cement finishing. This is an internal output in an integrated system and is not the PCR reference product. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "reconciled intermediate production and stock-transfer mass consumed by the declared cement product"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -266,13 +266,13 @@ process_inventory:
           name: "Cement kiln or bypass dust, declared destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dust that leaves the kiln system for treatment, disposal, or external use; do not count dust returned to the kiln or raw mill as an external waste."
+          description: "Record dust that leaves the kiln system for treatment, disposal, or external use; do not count dust returned to the kiln or raw mill as an external waste. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured dry dust leaving the process boundary by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -289,13 +289,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide from calcination and fuel combustion separately from declared biogenic carbon dioxide."
+          description: "Record direct fossil carbon dioxide from calcination and fuel combustion separately from declared biogenic carbon dioxide. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured or calculated direct fossil CO2 using documented plant data and method inputs"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -310,13 +310,13 @@ process_inventory:
           flow_ref:
             uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
           property_unit: "Mass / kg"
-          description: "Record monitored or permit-accounted nitrogen oxides from the declared intermediate-production system."
+          description: "Record monitored or permit-accounted nitrogen oxides from the declared intermediate-production system. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured release or documented calculation from monitored concentration and gas flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -331,13 +331,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-ac48-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record monitored or permit-accounted sulfur dioxide from the declared intermediate-production system."
+          description: "Record monitored or permit-accounted sulfur dioxide from the declared intermediate-production system. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured release or documented calculation from monitored concentration and gas flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -352,13 +352,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a70a-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record particulate releases using the monitored particle fraction. The selected flow below is used only when the monitoring result is explicitly the greater-than-PM10 fraction; other fractions require their matching flow identity."
+          description: "Record particulate releases using the monitored particle fraction. The selected flow below is used only when the monitoring result is explicitly the greater-than-PM10 fraction; other fractions require their matching flow identity. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured release for the explicitly matched particle-size fraction"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -375,13 +375,13 @@ process_inventory:
           name: "Declared clinker or hydraulic intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each purchased or internally transferred clinker or hydraulic-intermediate type separately, including supplier, route, geography, and dry mass."
+          description: "Record each purchased or internally transferred clinker or hydraulic-intermediate type separately, including supplier, route, geography, and dry mass. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured dry mass received plus reconciled stock movement and internal transfers"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -394,13 +394,13 @@ process_inventory:
           name: "Declared main mineral constituent"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record slag, fly ash, natural or calcined pozzolana, limestone, aluminous constituents, and every other declared main constituent separately on a reconciled dry-mass basis."
+          description: "Record slag, fly ash, natural or calcined pozzolana, limestone, aluminous constituents, and every other declared main constituent separately on a reconciled dry-mass basis. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured dry mass consumed by constituent and supplier"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -413,13 +413,13 @@ process_inventory:
           name: "Declared calcium sulfate or gypsum"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record natural, synthetic, or recycled calcium sulfate materials separately with source and dry mass."
+          description: "Record natural, synthetic, or recycled calcium sulfate materials separately with source and dry mass. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured dry mass consumed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -432,13 +432,13 @@ process_inventory:
           name: "Declared minor addition or grinding aid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every addition or aid that remains in or is consumed for the product, using supplier identity and formulation records."
+          description: "Record every addition or aid that remains in or is consumed for the product, using supplier identity and formulation records. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured or batch-formula mass consumed"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -451,13 +451,13 @@ process_inventory:
           name: "Declared freight transport service"
           flow_type: "product"
           property_unit: "Transport service / tonne-kilometre"
-          description: "Record actual mode, route, distance, payload basis, and transported mass for clinker, constituents, fuels, and packaging."
+          description: "Record actual mode, route, distance, payload basis, and transported mass for clinker, constituents, fuels, and packaging. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "transported dry mass in tonnes multiplied by route distance in kilometres, by mode and supplier route"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -470,13 +470,13 @@ process_inventory:
           name: "Declared non-kiln drying fuel"
           flow_type: "product"
           property_unit: "Mass or volume plus lower-heating-value energy / kg, Nm3, and MJ"
-          description: "Include thermal fuel used to dry or thermally prepare mineral constituents before grinding when that operation occurs in the declared system."
+          description: "Include thermal fuel used to dry or thermally prepare mineral constituents before grinding when that operation occurs in the declared system. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured fuel quantity multiplied by source- and period-specific lower heating value"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -495,13 +495,13 @@ process_inventory:
           name: "Prepared route-specific cement constituent"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the reconciled dry mass of prepared constituents transferred to grinding or blending, by constituent."
+          description: "Record the reconciled dry mass of prepared constituents transferred to grinding or blending, by constituent. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured transfer mass after preparation and stock reconciliation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -522,13 +522,13 @@ process_inventory:
           name: "Prepared route-specific cement constituents"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer the product-specific clinker or hydraulic intermediate, gypsum or calcium sulfate, main constituents, and additions from preparation without collapsing their identities."
+          description: "Transfer the product-specific clinker or hydraulic intermediate, gypsum or calcium sulfate, main constituents, and additions from preparation without collapsing their identities. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "reconciled dry constituent mass charged to the grinding or blending system"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -541,13 +541,13 @@ process_inventory:
           name: "Electricity, declared plant supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for mills, separators, blending, conveying, internal recirculation, and dust collection."
+          description: "Record metered electricity for mills, separators, blending, conveying, internal recirculation, and dust collection. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "metered electricity consumed by cement finishing equipment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -560,13 +560,13 @@ process_inventory:
           name: "Water, declared source and use"
           flow_type: "product"
           property_unit: "Volume or Mass / m3 or kg"
-          description: "Record water crossing the foreground boundary and distinguish consumptive use, recirculation, and discharge when applicable."
+          description: "Record water crossing the foreground boundary and distinguish consumptive use, recirculation, and discharge when applicable. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "metered withdrawal minus documented internal recirculation, with discharge reported separately"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -587,13 +587,13 @@ process_inventory:
           flow_ref:
             uuid: "eb61e60c-c9e9-4f78-b1c4-30f47476ec0c"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record conforming dry cement transferred to the declared product silo by family, standard designation, strength class, and production lot."
+          description: "Record conforming dry cement transferred to the declared product silo by family, standard designation, strength class, and production lot. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured net dry mass transferred to storage after deducting externally discarded off-spec material"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -607,13 +607,13 @@ process_inventory:
           name: "Off-spec cement or collected cement dust, declared destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record material sent to external recycling, treatment, or disposal. Internal mill returns and dust recirculation remain internal loops."
+          description: "Record material sent to external recycling, treatment, or disposal. Internal mill returns and dust recirculation remain internal loops. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured dry mass leaving the process boundary by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -629,13 +629,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a70a-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct particulate releases from mills, separators, silos, conveyors, and dust-control systems with the monitored size fraction."
+          description: "Record direct particulate releases from mills, separators, silos, conveyors, and dust-control systems with the monitored size fraction. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured release for the explicitly matched particle-size fraction"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -654,13 +654,13 @@ process_inventory:
           flow_ref:
             uuid: "eb61e60c-c9e9-4f78-b1c4-30f47476ec0c"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Transfer only the declared conforming cement from grinding or blending and maintain lot, silo, and product identity."
+          description: "Transfer only the declared conforming cement from grinding or blending and maintain lot, silo, and product identity. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured net dry mass received into the declared product silo"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -673,13 +673,13 @@ process_inventory:
           name: "Declared cement packaging material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include bags, liners, pallets, stretch film, and other packaging only for the declared packaged delivery form."
+          description: "Include bags, liners, pallets, stretch film, and other packaging only for the declared packaged delivery form. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "packaging issue records minus documented reusable packaging returns, by material"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -692,13 +692,13 @@ process_inventory:
           name: "Declared electricity and equipment fuel"
           flow_type: "product"
           property_unit: "Energy / kWh and MJ"
-          description: "Record metered electricity and any mobile-equipment fuel used for silos, quality sampling, packing, and loading."
+          description: "Record metered electricity and any mobile-equipment fuel used for silos, quality sampling, packing, and loading. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured energy assigned to storage, packing, and loading by meter or documented physical driver"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -718,14 +718,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "eb61e60c-c9e9-4f78-b1c4-30f47476ec0c"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
-          description: "This is the reference output. It shall retain the declared cement family, standard designation, strength class, clinker or hydraulic-intermediate ratio, main constituent fractions, production route, site, period, and delivery form."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66) / kg"
+          description: "This is the reference output. It shall retain the declared cement family, standard designation, strength class, clinker or hydraulic-intermediate ratio, main constituent fractions, production route, site, period, and delivery form. Output measurement — exactly 1,000 kg net dry conforming finished cement, excluding packaging tare. Source basis — 1,000 kg net dry finished cement."
           amount:
-            expression: "exactly 1,000 kg net dry conforming finished cement, excluding packaging tare"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -738,13 +738,13 @@ process_inventory:
           name: "Declared packaging or loading waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record damaged packaging and loading losses sent outside the facility by material and destination."
+          description: "Record damaged packaging and loading losses sent outside the facility by material and destination. Source basis — per 1,000 kg net dry finished cement."
           amount:
             expression: "measured mass leaving the foreground system"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net dry finished cement"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -795,108 +795,108 @@ dataset_production:
       flow_role: "constituent inputs, formulation, net cement output, product qualifiers"
       record_type: "batch tickets, weighbridge records, dosing system, laboratory and silo records"
       raw_fields: "product code; standard; strength class and ages; constituent identity and supplier; wet and dry mass; moisture; batch or silo; output mass; lot; route; delivery form"
-      collection_method: "Reconcile batch formulation, calibrated scales, silo transfers, and laboratory release records to the declared product."
+      collection_method: "Reconcile batch formulation, calibrated scales, silo transfers, and laboratory release records to the declared product. Sum dry constituent and net output masses by product; calculate production-weighted values only from disclosed product outputs."
       unit: "kg dry mass and mass fraction"
       frequency: "Per batch or lot, aggregated monthly"
       temporal_coverage: "One representative continuous reporting period, normally 12 months unless seasonality and campaign production are otherwise justified"
       site_scope: "Every facility contributing to the declared product"
-      aggregation_rule: "Sum dry constituent and net output masses by product; calculate production-weighted values only from disclosed product outputs."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration; laboratory certificate; formulation approval; stock reconciliation; signed production report"
     - protocol_id: cp_intermediate_mass_balance
       process_id: "integrated_clinker_production_constituent_receipt_and_preparation"
       flow_role: "produced, purchased, sold, transferred, stocked, and consumed clinker or hydraulic intermediate"
       record_type: "weighbridge, production meter, stock survey, transfer and purchase records"
       raw_fields: "intermediate type; supplier; produced; purchased; sold; internal in and out; opening and closing stock; consumed dry mass"
-      collection_method: "Reconcile the complete site mass balance by intermediate type and product use."
+      collection_method: "Reconcile the complete site mass balance by intermediate type and product use. Opening stock plus production plus purchases plus transfers in equals consumption plus sales plus transfers out plus closing stock, subject to documented reconciliation variance."
       unit: "kg dry mass"
       frequency: "Monthly with annual reconciliation"
       temporal_coverage: "Same reporting period as cement output"
       site_scope: "All producing and receiving facilities in scope"
-      aggregation_rule: "Opening stock plus production plus purchases plus transfers in equals consumption plus sales plus transfers out plus closing stock, subject to documented reconciliation variance."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Stock survey; calibrated scales; invoices; transfer records; management-approved reconciliation"
     - protocol_id: cp_fuel_and_thermal_energy
       process_id: "integrated_clinker_production_constituent_receipt_and_preparation"
       flow_role: "kiln, calciner, drying, and other thermal fuels"
       record_type: "meter, weighbridge, invoices, fuel laboratory and supplier certificates"
       raw_fields: "fuel identity; use location; mass or volume; moisture; lower heating value; fossil carbon; biogenic carbon; alternative-fuel status"
-      collection_method: "Measure each fuel stream and pair it with source- and period-specific fuel properties."
+      collection_method: "Measure each fuel stream and pair it with source- and period-specific fuel properties. Sum energy by fuel and use location; retain fossil, alternative, mixed, and biomass categories separately."
       unit: "kg, Nm3, MJ lower heating value"
       frequency: "Per delivery and meter period, aggregated monthly"
       temporal_coverage: "Same reporting period as production"
       site_scope: "Each kiln, dryer, and thermal unit"
-      aggregation_rule: "Sum energy by fuel and use location; retain fossil, alternative, mixed, and biomass categories separately."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; weighbridge record; fuel analysis; supplier certificate; fuel ledger"
     - protocol_id: cp_process_electricity
       process_id: "all_processes"
       flow_role: "electricity by process and supply type"
       record_type: "submeter, utility invoice, on-site generation and export meter"
       raw_fields: "purchased electricity; on-site generation; process consumption; export; meter boundary; voltage; supplier and geography"
-      collection_method: "Use process submeters where available; otherwise allocate residual shared electricity with a documented physical driver."
+      collection_method: "Use process submeters where available; otherwise allocate residual shared electricity with a documented physical driver. Purchased plus on-site electricity consumed minus separately reported exports; do not net exports against unrelated process consumption."
       unit: "kWh"
       frequency: "Continuous or invoice period, aggregated monthly"
       temporal_coverage: "Same reporting period as production"
       site_scope: "Each facility and process in scope"
-      aggregation_rule: "Purchased plus on-site electricity consumed minus separately reported exports; do not net exports against unrelated process consumption."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; utility invoice; generation and export records; allocation workbook"
     - protocol_id: cp_direct_air_emissions
       process_id: "integrated_clinker_production_cement_grinding_and_blending"
       flow_role: "direct fossil and biogenic CO2, NOx, SO2, particulate fractions, and other regulated releases"
       record_type: "continuous monitoring, stack test, permit report, mass balance or approved calculation"
       raw_fields: "pollutant; flow identity; concentration; gas flow; operating hours; measured mass; calculation inputs; fossil and biogenic split; particle fraction"
-      collection_method: "Prefer measured releases; where calculated, retain formula, factors, measurement inputs, and approval basis."
+      collection_method: "Prefer measured releases; where calculated, retain formula, factors, measurement inputs, and approval basis. Sum by matched elementary flow and emitting process; do not map an unspecified dust result to a size-specific flow."
       unit: "kg and supporting monitoring units"
       frequency: "Continuous monitoring or each required test period"
       temporal_coverage: "Same reporting period as production and covering normal and relevant abnormal operation"
       site_scope: "Every emitting point in the declared system"
-      aggregation_rule: "Sum by matched elementary flow and emitting process; do not map an unspecified dust result to a size-specific flow."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration and QA report; stack-test report; permit submission; calculation workbook"
     - protocol_id: cp_dust_rework_and_waste
       process_id: "integrated_clinker_production_cement_grinding_and_blending"
       flow_role: "returned dust, internal rework, off-spec cement, external recycling, treatment and disposal"
       record_type: "dust collector, weighbridge, stock, waste transfer and rework records"
       raw_fields: "material; dry mass; origin; internal return; external destination; treatment; stock change"
-      collection_method: "Reconcile dust and off-spec material by origin and destination, separating internal loops from boundary-crossing waste."
+      collection_method: "Reconcile dust and off-spec material by origin and destination, separating internal loops from boundary-crossing waste. Internal returns are not external outputs; sum only measured external destinations as waste outputs."
       unit: "kg dry mass"
       frequency: "Monthly"
       temporal_coverage: "Same reporting period as production"
       site_scope: "All dust-control and rework points"
-      aggregation_rule: "Internal returns are not external outputs; sum only measured external destinations as waste outputs."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Waste manifest; weighbridge record; collector log; rework authorization; stock reconciliation"
     - protocol_id: cp_inbound_transport
       process_id: "constituent_receipt_and_preparation"
       flow_role: "inbound clinker, constituents, fuels, and packaging"
       record_type: "supplier dispatch, weighbridge, carrier and route records"
       raw_fields: "material; supplier origin; destination; mode; distance; payload; mass; backhaul assumption"
-      collection_method: "Match each delivered mass to its actual route and mode; document route estimates when carrier records are incomplete."
+      collection_method: "Match each delivered mass to its actual route and mode; document route estimates when carrier records are incomplete. Sum mass multiplied by route distance by material, supplier, mode, and route."
       unit: "tonne, km, tonne-kilometre"
       frequency: "Per shipment, aggregated monthly"
       temporal_coverage: "Same reporting period as production"
       site_scope: "All included suppliers and receiving facilities"
-      aggregation_rule: "Sum mass multiplied by route distance by material, supplier, mode, and route."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Bill of lading; weighbridge ticket; carrier record; route evidence"
     - protocol_id: cp_water_balance
       process_id: "cement_grinding_and_blending"
       flow_role: "withdrawals, consumed water, recirculation and discharge"
       record_type: "water meter, utility bill, tank and discharge records"
       raw_fields: "source; withdrawal; recirculation; evaporation or product retention; discharge; destination"
-      collection_method: "Reconcile water by source and destination without treating internal recirculation as a new withdrawal."
+      collection_method: "Reconcile water by source and destination without treating internal recirculation as a new withdrawal. Sum withdrawals by source and report recirculation and discharge separately."
       unit: "m3 or kg"
       frequency: "Continuous or monthly"
       temporal_coverage: "Same reporting period as production"
       site_scope: "Each facility in scope"
-      aggregation_rule: "Sum withdrawals by source and report recirculation and discharge separately."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; utility bill; discharge report; balance reconciliation"
     - protocol_id: cp_packaging_and_dispatch
       process_id: "storage_quality_and_dispatch"
       flow_role: "packaging inputs, reusable returns, packing waste, product loading, bulk or packaged form"
       record_type: "packaging issue, packing-line count, warehouse, weighbridge and dispatch records"
       raw_fields: "package material and mass; units issued; reusable returns; damage; loading loss; net cement mass; delivery form"
-      collection_method: "Reconcile packaging issues and waste to packed product; record no packaging input for bulk delivery."
+      collection_method: "Reconcile packaging issues and waste to packed product; record no packaging input for bulk delivery. Sum packaging by material per packaged output; keep bulk and packaged products separate unless production-weighted mix is declared."
       unit: "kg packaging and kg net cement"
       frequency: "Per batch or dispatch, aggregated monthly"
       temporal_coverage: "Same reporting period as production"
       site_scope: "Every packing and loading line in scope"
-      aggregation_rule: "Sum packaging by material per packaged output; keep bulk and packaged products separate unless production-weighted mix is declared."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Supplier specification; packing count; warehouse issue; weighbridge and dispatch record"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1119,19 +1119,19 @@ data_sources:
     used_for: "LCI scope, data consistency, allocation, reporting, interpretation and review framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d60090fc3126f923ee54f5ff7a8190c9f0aae6e28946d24d9da903515f6c3889"
+  source_sha256: "sha256:7e3f8db1a39315a16f56dfd5c53950fb4aed4bf320dd49bca5e4f191cc43d8d3"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7039"
+    - unit_id: "normative_7110"
       family: "system_boundary"
       span:
         start:
-          offset: 7039
-          line: 64
+          offset: 7110
+          line: 68
           column: 1
         end:
-          offset: 10899
-          line: 86
+          offset: 10970
+          line: 90
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Primary minerals, industrial by-products or secondary constituents, clinker or other hydraulic intermediates, fuels, electricity, water, packaging, and transport services at their documented upstream source or supplier boundary |\n| starting_condition_role | Cradle-to-gate upstream inputs feeding a product-specific cement foreground system |\n| product_classification_scope | Finished hydraulic cements corresponding to the semantic product boundary represented by CPC 3.0 code 37440; classification is context, not canonical PCR identity |\n| recursive_input_rule | Externally purchased cement used as an input shall use a separate upstream cement dataset with its own qualifiers; internal returned cement, recirculated dust, and rework remain internal loops and shall not be counted again as gross product inputs or outputs. |\n| upstream_dataset_requirement | Use source-, technology-, geography-, and period-representative datasets for clinker or other hydraulic intermediates, supplementary constituents, fuels, electricity, transport, and packaging. Purchased clinker shall carry its upstream quarrying, raw-meal, kiln, fuel, electricity, and direct-emission burdens rather than being treated as burden-free. |\n| disclosure | Declare facilities and route, product formulation and production weights, constituent origins and status, clinker or hydraulic-intermediate factor, kiln and non-kiln energy separation, fuel categories and biogenic fractions, electricity supply, direct emissions, dust and waste treatment, delivery form, geography, period, allocation, exclusions, and data gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cradle_to_gate` | Product system | Include upstream production and transport of constituents and energy, conditional on-site clinker or hydraulic-intermediate production, component preparation, grinding or blending, storage, quality control, pollution control, packing when applicable, and factory-gate dispatch. | `gcca-cement-co2-energy-protocol-v3-1`; `eu-jrc-clm-bref-2013`; `epd-international-cpcr-001` |\n| `boundary_product_exclusions` | Reference product | Exclude clinker as the reference output, concrete, mortar, refractory compositions, cement articles, and downstream construction or use; model those products under their own product systems. | `unsd-cpc-3-0-explanatory-notes-2024`; `gcca-cement-co2-energy-protocol-v3-1` |\n| `boundary_product_differentiation` | Product and market mixes | Keep Portland, blended, slag, aluminous, and other hydraulic cement formulations separate unless a disclosed production-volume-weighted mix is the declared reference product; never extrapolate one grade, plant, or region to the whole category. | `epd-international-cpcr-001`; `iso-14044-2006` |\n| `boundary_energy_and_fuels` | Energy inventory | Separate electricity from thermal energy and kiln fuels from non-kiln fuels; identify conventional fossil, alternative, mixed, and biomass fuels, their lower heating values, fossil and biogenic fractions, and use location. | `gcca-cement-co2-energy-protocol-v3-1` |\n| `boundary_emissions_and_internal_loops` | Direct releases, dust, and rework | Assign direct releases to the process where they occur; disclose monitoring or calculation method; keep returned dust and internal rework as internal loops; report externally treated dust, off-spec cement, and other wastes once at the boundary. | `gcca-cement-co2-energy-protocol-v3-1`; `eu-jrc-clm-bref-2013` |\n| `boundary_delivery_form` | Storage and dispatch | Include packaging manufacture and packing losses for packaged cement; omit packaging for bulk cement and declare the loading and factory-gate delivery condition in both cases. | `epd-international-cpcr-001` |\n\n"
       headings:
@@ -1150,12 +1150,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7039
-              line: 64
+              offset: 7110
+              line: 68
               column: 1
             end:
-              offset: 7060
-              line: 64
+              offset: 7131
+              line: 68
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1170,16 +1170,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35702"
+    - unit_id: "normative_37036"
       family: "allocation"
       span:
         start:
-          offset: 35702
-          line: 588
+          offset: 37036
+          line: 648
           column: 1
         end:
-          offset: 38034
-          line: 599
+          offset: 39368
+          line: 659
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | Shared facility processes | Prefer product-line metering, batch records, silo identity, and process subdivision so that clinker production, constituent preparation, grinding, blending, storage, and packing burdens are assigned directly before any allocation. | `iso-14044-2006`; `epd-international-cpcr-001` |\n| `allocation_clinker_transfers` | Produced, purchased, sold, and internally transferred clinker | Use a reconciled clinker mass balance; count upstream clinker production once, include purchased clinker as an upstream product input, and do not treat internal transfers or stock movements as new production. | `gcca-cement-co2-energy-protocol-v3-1` |\n| `allocation_multi_product_cement` | Shared grinding, blending, storage, and dispatch | Assign directly metered inputs and releases first. Allocate only the remaining shared burden using a documented physical driver that reflects the shared operation, such as dry throughput, mill time, metered energy, or packing count; disclose the driver and affected products. | `iso-14044-2006`; `epd-international-cpcr-001` |\n| `allocation_product_mix` | Declared production-volume-weighted cement mix | Weight product-specific inventories by reconciled net dry output over the same site and reporting period. Do not use an unweighted average or combine materially different sites, regions, routes, or product families without explicit scope justification. | `iso-14044-2006` |\n| `allocation_secondary_constituents_and_fuels` | Slag, fly ash, waste-derived constituents, alternative fuels, and other secondary inputs | Preserve the upstream dataset's documented waste, by-product, recycling, and allocation convention. Do not assume zero upstream burden or grant an avoided-burden credit without an explicitly selected programme rule and disclosed sensitivity. | `iso-14044-2006`; `epd-international-cpcr-001` |\n| `allocation_internal_recycling` | Returned dust, internal rework, and off-spec cement returned to production | Model internal recirculation as an internal loop without a co-product credit; record only additional energy, losses, and material that cross the foreground boundary. | `gcca-cement-co2-energy-protocol-v3-1` |\n\n"
       headings:
@@ -1198,12 +1198,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35702
-              line: 588
+              offset: 37036
+              line: 648
               column: 1
             end:
-              offset: 35742
-              line: 588
+              offset: 37076
+              line: 648
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1218,16 +1218,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51609"
+    - unit_id: "normative_53351"
       family: "validation"
       span:
         start:
-          offset: 51609
-          line: 642
+          offset: 53351
+          line: 704
           column: 1
         end:
-          offset: 55713
-          line: 659
+          offset: 57455
+          line: 721
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail unless the reference output is exactly 1,000 kg net dry finished cement using product flow `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | `unsd-cpc-3-0-explanatory-notes-2024` |\n| `validate_required_qualifiers` | Reference product metadata | Fail if cement family and standard designation, strength class and ages, clinker or hydraulic-intermediate type and source, factor, main constituent fractions, gypsum or calcium sulfate, additions, route, site, period, delivery form, and dry-mass convention are missing. | `epd-international-cpcr-001`; `gcca-cement-co2-energy-protocol-v3-1` |\n| `validate_category_boundary` | Product applicability | Fail if the reference product is clinker, concrete, mortar, refractory composition, cement article, lime, or another non-cement product, or if a single grade, site, or regional cement is presented as the whole category. | `unsd-cpc-3-0-explanatory-notes-2024`; `gcca-cement-co2-energy-protocol-v3-1` |\n| `validate_composition_and_factor` | Formulation | Fail if clinker or route-specific hydraulic-intermediate factor and all declared constituent fractions cannot be reproduced from reconciled dry-mass records or if materially different formulations are averaged without production weights. | `gcca-cement-co2-energy-protocol-v3-1` |\n| `validate_energy_and_fuels` | Energy inventory | Fail if electricity and thermal energy are not separate, kiln and non-kiln fuels are conflated, or conventional, alternative, mixed and biomass fuels lack their required identity, lower heating value, use location, and fossil/biogenic split. | `gcca-cement-co2-energy-protocol-v3-1` |\n| `validate_process_boundary` | Process map | Fail if applicable clinker or hydraulic-intermediate production, constituent preparation, grinding or blending, storage, pollution control, quality control, packing, or dispatch is omitted without a disclosed upstream dataset or exclusion rationale. | `eu-jrc-clm-bref-2013`; `epd-international-cpcr-001` |\n| `validate_direct_releases` | Direct emissions and wastes | Fail if direct releases are not assigned to their emitting process, monitoring or calculation methods are absent, particle fractions are mismatched, or internal dust and rework are double-counted as external waste. | `eu-jrc-clm-bref-2013`; `gcca-cement-co2-energy-protocol-v3-1` |\n| `validate_mass_balance` | Intermediate and finished cement mass | Fail if clinker or hydraulic-intermediate, constituent, stock, output, waste and loss records do not form a documented reconciliation or if internal transfers are counted as new production. | `gcca-cement-co2-energy-protocol-v3-1` |\n| `validate_allocation` | Shared processes and secondary inputs | Fail if direct assignment and subdivision were not attempted, the remaining allocation driver is undisclosed, or waste/by-product inputs are assigned zero burden or avoided-burden credit without an explicit programme rule. | `iso-14044-2006`; `epd-international-cpcr-001` |\n| `validate_packaging_and_delivery` | Factory-gate delivery | Fail if delivery form is absent, packaging is omitted for packaged cement, or packaging is included as product tare in the 1,000 kg net cement reference amount. | `epd-international-cpcr-001` |\n| `validate_geography_period_and_mix` | Representativeness | Fail if facilities, geography, reporting period, product production weights, and upstream dataset matches are insufficient to reproduce the declared product or mix. | `iso-14044-2006`; `epd-international-cpcr-001` |\n| `validate_no_cross_category_extrapolation` | Dataset use | Fail if Portland cement is used as a default for aluminous cement, if a single strength grade or formulation is generalized to all cement, or if a single plant or region is generalized beyond its declared representativeness. | `unsd-cpc-3-0-explanatory-notes-2024`; `iso-14044-2006` |\n\n"
       headings:
@@ -1246,12 +1246,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51609
-              line: 642
+              offset: 53351
+              line: 704
               column: 1
             end:
-              offset: 51631
-              line: 642
+              offset: 53373
+              line: 704
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1270,363 +1270,363 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_cradle_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7039"
+      unit_id: "normative_7110"
       source_span:
         start:
-          offset: 8818
-          line: 79
+          offset: 8889
+          line: 83
           column: 1
         end:
-          offset: 9239
-          line: 79
+          offset: 9310
+          line: 83
           column: 422
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_product_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_7039"
+      unit_id: "normative_7110"
       source_span:
         start:
-          offset: 9240
-          line: 80
+          offset: 9311
+          line: 84
           column: 1
         end:
-          offset: 9566
-          line: 80
+          offset: 9637
+          line: 84
           column: 327
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_product_differentiation"
       identity_kind: "explicit"
-      unit_id: "normative_7039"
+      unit_id: "normative_7110"
       source_span:
         start:
-          offset: 9567
-          line: 81
+          offset: 9638
+          line: 85
           column: 1
         end:
-          offset: 9927
-          line: 81
+          offset: 9998
+          line: 85
           column: 361
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_energy_and_fuels"
       identity_kind: "explicit"
-      unit_id: "normative_7039"
+      unit_id: "normative_7110"
       source_span:
         start:
-          offset: 9928
-          line: 82
+          offset: 9999
+          line: 86
           column: 1
         end:
-          offset: 10244
-          line: 82
+          offset: 10315
+          line: 86
           column: 317
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_emissions_and_internal_loops"
       identity_kind: "explicit"
-      unit_id: "normative_7039"
+      unit_id: "normative_7110"
       source_span:
         start:
-          offset: 10245
-          line: 83
+          offset: 10316
+          line: 87
           column: 1
         end:
-          offset: 10636
-          line: 83
+          offset: 10707
+          line: 87
           column: 392
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_delivery_form"
       identity_kind: "explicit"
-      unit_id: "normative_7039"
+      unit_id: "normative_7110"
       source_span:
         start:
-          offset: 10637
-          line: 84
+          offset: 10708
+          line: 88
           column: 1
         end:
-          offset: 10897
-          line: 84
+          offset: 10968
+          line: 88
           column: 261
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_35702"
+      unit_id: "normative_37036"
       source_span:
         start:
-          offset: 35815
-          line: 592
+          offset: 37149
+          line: 652
           column: 1
         end:
-          offset: 36157
-          line: 592
+          offset: 37491
+          line: 652
           column: 343
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_clinker_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_35702"
+      unit_id: "normative_37036"
       source_span:
         start:
-          offset: 36158
-          line: 593
+          offset: 37492
+          line: 653
           column: 1
         end:
-          offset: 36508
-          line: 593
+          offset: 37842
+          line: 653
           column: 351
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_multi_product_cement"
       identity_kind: "explicit"
-      unit_id: "normative_35702"
+      unit_id: "normative_37036"
       source_span:
         start:
-          offset: 36509
-          line: 594
+          offset: 37843
+          line: 654
           column: 1
         end:
-          offset: 36924
-          line: 594
+          offset: 38258
+          line: 654
           column: 416
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_product_mix"
       identity_kind: "explicit"
-      unit_id: "normative_35702"
+      unit_id: "normative_37036"
       source_span:
         start:
-          offset: 36925
-          line: 595
+          offset: 38259
+          line: 655
           column: 1
         end:
-          offset: 37276
-          line: 595
+          offset: 38610
+          line: 655
           column: 352
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_secondary_constituents_and_fuels"
       identity_kind: "explicit"
-      unit_id: "normative_35702"
+      unit_id: "normative_37036"
       source_span:
         start:
-          offset: 37277
-          line: 596
+          offset: 38611
+          line: 656
           column: 1
         end:
-          offset: 37710
-          line: 596
+          offset: 39044
+          line: 656
           column: 434
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_35702"
+      unit_id: "normative_37036"
       source_span:
         start:
-          offset: 37711
-          line: 597
+          offset: 39045
+          line: 657
           column: 1
         end:
-          offset: 38032
-          line: 597
+          offset: 39366
+          line: 657
           column: 322
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 51704
-          line: 646
+          offset: 53446
+          line: 708
           column: 1
         end:
-          offset: 52059
-          line: 646
+          offset: 53801
+          line: 708
           column: 356
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 52060
-          line: 647
+          offset: 53802
+          line: 709
           column: 1
         end:
-          offset: 52467
-          line: 647
+          offset: 54209
+          line: 709
           column: 408
     - pointer: "/validation_rules/2"
       rule_id: "validate_category_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 52468
-          line: 648
+          offset: 54210
+          line: 710
           column: 1
         end:
-          offset: 52826
-          line: 648
+          offset: 54568
+          line: 710
           column: 359
     - pointer: "/validation_rules/3"
       rule_id: "validate_composition_and_factor"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 52827
-          line: 649
+          offset: 54569
+          line: 711
           column: 1
         end:
-          offset: 53159
-          line: 649
+          offset: 54901
+          line: 711
           column: 333
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_and_fuels"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 53160
-          line: 650
+          offset: 54902
+          line: 712
           column: 1
         end:
-          offset: 53495
-          line: 650
+          offset: 55237
+          line: 712
           column: 336
     - pointer: "/validation_rules/5"
       rule_id: "validate_process_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 53496
-          line: 651
+          offset: 55238
+          line: 713
           column: 1
         end:
-          offset: 53848
-          line: 651
+          offset: 55590
+          line: 713
           column: 353
     - pointer: "/validation_rules/6"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 53849
-          line: 652
+          offset: 55591
+          line: 714
           column: 1
         end:
-          offset: 54191
-          line: 652
+          offset: 55933
+          line: 714
           column: 343
     - pointer: "/validation_rules/7"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 54192
-          line: 653
+          offset: 55934
+          line: 715
           column: 1
         end:
-          offset: 54492
-          line: 653
+          offset: 56234
+          line: 715
           column: 301
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 54493
-          line: 654
+          offset: 56235
+          line: 716
           column: 1
         end:
-          offset: 54832
-          line: 654
+          offset: 56574
+          line: 716
           column: 340
     - pointer: "/validation_rules/9"
       rule_id: "validate_packaging_and_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 54833
-          line: 655
+          offset: 56575
+          line: 717
           column: 1
         end:
-          offset: 55088
-          line: 655
+          offset: 56830
+          line: 717
           column: 256
     - pointer: "/validation_rules/10"
       rule_id: "validate_geography_period_and_mix"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 55089
-          line: 656
+          offset: 56831
+          line: 718
           column: 1
         end:
-          offset: 55365
-          line: 656
+          offset: 57107
+          line: 718
           column: 277
     - pointer: "/validation_rules/11"
       rule_id: "validate_no_cross_category_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 55366
-          line: 657
+          offset: 57108
+          line: 719
           column: 1
         end:
-          offset: 55711
-          line: 657
+          offset: 57453
+          line: 719
           column: 346
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7039"
+      unit_id: "normative_7110"
       source_span:
         start:
-          offset: 7039
-          line: 64
-          column: 1
-        end:
-          offset: 7060
-          line: 64
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7039"
-      source_span:
-        start:
-          offset: 7088
+          offset: 7110
           line: 68
           column: 1
         end:
-          offset: 8745
-          line: 75
+          offset: 7131
+          line: 68
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7110"
+      source_span:
+        start:
+          offset: 7159
+          line: 72
+          column: 1
+        end:
+          offset: 8816
+          line: 79
           column: 379
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35702"
+      unit_id: "normative_37036"
       source_span:
         start:
-          offset: 35702
-          line: 588
+          offset: 37036
+          line: 648
           column: 1
         end:
-          offset: 35742
-          line: 588
+          offset: 37076
+          line: 648
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51609"
+      unit_id: "normative_53351"
       source_span:
         start:
-          offset: 51609
-          line: 642
+          offset: 53351
+          line: 704
           column: 1
         end:
-          offset: 51631
-          line: 642
+          offset: 53373
+          line: 704
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1635,5 +1635,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d60090fc3126f923ee54f5ff7a8190c9f0aae6e28946d24d9da903515f6c3889"
-  generated_content_sha256: "sha256:0fe009d0a00a99bbd94fac489ec4a073fac0aed9bd4d1bc61a4c599f2acae656"
+    sha256: "sha256:7e3f8db1a39315a16f56dfd5c53950fb4aed4bf320dd49bca5e4f191cc43d8d3"
+  generated_content_sha256: "sha256:aaf0f9c6aaa747b72e9b10fd2b433d72ad84395e0715ff32c1f64d47459fade6"

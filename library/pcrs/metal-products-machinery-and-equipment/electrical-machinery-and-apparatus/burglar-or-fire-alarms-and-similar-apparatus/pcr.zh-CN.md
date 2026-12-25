@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 防盗或防火警报器及类似设备 `2f2aac87-87f8-49da-bb7f-87bb4a532eba` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,7 +98,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格生产消耗的装配印制电路板实测净质量，并按库存变化和分拣废品进行调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -113,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至产品特定注塑工序的 ABS 粒料实测质量，扣除有文件记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -128,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至产品的冷轧钢板实测质量，扣除有文件记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -143,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至产品的铝板材实测质量，扣除有文件记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -158,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至产品的铜线材实测质量，扣除有文件记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -173,7 +173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：针对声明参考使用寿命随附或规定的锂一次电池产品特定实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -188,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至参考产品并换算为 MJ 的计量或电费账单核对制造用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_electricity`
@@ -203,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格包装产品消耗的瓦楞纸箱实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -218,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格包装产品消耗的 PE-LD 薄膜实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_inputs`
@@ -236,12 +236,14 @@ sync_with: pcr.en-US.md
 
 这是最终检验和包装后的定量参考输出。还必须分别保留产品净质量和包装质量原始记录。
 
+产出计量　按定义为 1 kg 合格包装参考产品。
+
 - 选定流：防盗或防火警报器及类似设备 `2f2aac87-87f8-49da-bb7f-87bb4a532eba`
 - 流属性/单位：质量 / kg
-- 数量规则：按定义为 1 kg 合格包装参考产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-structure-2025`
@@ -257,7 +259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景场址的分拣废弃装配板实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_mass`
@@ -272,7 +274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转运出场址的分拣 ABS 废物实测质量，扣除有文件记录并返回生产的场内再生料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_mass`
@@ -287,7 +289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景场址的分拣工业后钢废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_mass`
@@ -302,7 +304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景场址的分拣铝废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_mass`
@@ -317,7 +319,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景场址的分拣铜废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_mass`
@@ -332,7 +334,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景场址的分拣纸板包装废物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_mass`
@@ -347,7 +349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景场址的分拣 PE-LD 薄膜废物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装报警装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_mass`
@@ -367,13 +369,15 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_material_inputs` | `alarm_apparatus_manufacturing` | 材料、外购子组件、电池、附件和包装投入 | 物料清单、采购/领用记录、供应商声明和经核验的质量测量 | 型号；版本；批次；流身份；供应商；材料或组件规格；领用总量；退库量；件数；实测净质量；再生含量；随附或规定状态 | 将当前产品物料清单与仓库领用和退库核对；按件记录时称量代表性物品；保留供应商证据 | 换算前的 kg 和件数 | 每生产批次，且至少每年核对一次 | 优先采用连续 12 个月代表性期间；说明较短或异常期间的理由 | 对参考流有贡献的每个制造和包装场址 | 按精确流汇总净消耗质量，仅按第 7 节分配共享记录，再除以合格包装输出质量 | 经批准物料清单版本；校准秤记录；库存核对；供应商规格；异常记录 |
-| `cp_manufacturing_electricity` | `alarm_apparatus_manufacturing` | 制造用电 | 分表、设备电表或经电费账单核对的能源记录 | 电表编号；起止读数；kWh；生产线；运行期间；产品组合；停机时间；分配驱动量；可再生电力合同属性 | 优先使用产品线或设备分表；否则将场址电费账单与可归属制造负荷和有文件记录的分配进行核对 | kWh 和 MJ | 每月或更高频率 | 可获得时采用代表性 12 个月期间 | 开展所纳入成形、装配、测试和包装的所有场址 | 汇总可归属 kWh，按第 7 节分配共享用电，乘以 3.6 MJ/kWh，再除以合格包装输出质量 | 电表校准；账单核对；生产日志；分配工作表 |
-| `cp_output_and_waste_mass` | `alarm_apparatus_manufacturing` | 合格输出和分拣制造废物 | 生产件数和质量记录、废品日志、废物转移联单和称重单 | 型号；批次；合格件数；产品净质量；包装质量；废物类型；危险属性；毛重/皮重/净重；场内返工或再生；目的地；处理路线 | 称量合格产品和每项分拣废物流；从外部废物输出中排除有文件记录的场内循环 | kg | 每批次记录输出，每次废物转移时记录废物 | 与材料和电力记录相同的报告期 | 每个纳入的制造场址及处理边界转移 | 分别汇总合格包装质量和每项外部废物流；归一化至 1 kg 合格包装输出 | 校准秤；废品处置；废物转移证明；质量平衡核对 |
+| `cp_bom_material_inputs` | `alarm_apparatus_manufacturing` | 材料、外购子组件、电池、附件和包装投入 | 物料清单、采购/领用记录、供应商声明和经核验的质量测量 | 型号；版本；批次；流身份；供应商；材料或组件规格；领用总量；退库量；件数；实测净质量；再生含量；随附或规定状态 | 将当前产品物料清单与仓库领用和退库核对；按件记录时称量代表性物品；保留供应商证据。按精确流汇总净消耗质量，仅按第 7 节分配共享记录，再除以合格包装输出质量 | 换算前的 kg 和件数 | 每生产批次，且至少每年核对一次 | 优先采用连续 12 个月代表性期间；说明较短或异常期间的理由 | 对参考流有贡献的每个制造和包装场址 | 每 1 kg 参考流 | 经批准物料清单版本；校准秤记录；库存核对；供应商规格；异常记录 |
+| `cp_manufacturing_electricity` | `alarm_apparatus_manufacturing` | 制造用电 | 分表、设备电表或经电费账单核对的能源记录 | 电表编号；起止读数；kWh；生产线；运行期间；产品组合；停机时间；分配驱动量；可再生电力合同属性 | 优先使用产品线或设备分表；否则将场址电费账单与可归属制造负荷和有文件记录的分配进行核对。汇总可归属 kWh，按第 7 节分配共享用电，乘以 3.6 MJ/kWh，再除以合格包装输出质量 | kWh 和 MJ | 每月或更高频率 | 可获得时采用代表性 12 个月期间 | 开展所纳入成形、装配、测试和包装的所有场址 | 每 1 kg 参考流 | 电表校准；账单核对；生产日志；分配工作表 |
+| `cp_output_and_waste_mass` | `alarm_apparatus_manufacturing` | 合格输出和分拣制造废物 | 生产件数和质量记录、废品日志、废物转移联单和称重单 | 型号；批次；合格件数；产品净质量；包装质量；废物类型；危险属性；毛重/皮重/净重；场内返工或再生；目的地；处理路线 | 称量合格产品和每项分拣废物流；从外部废物输出中排除有文件记录的场内循环。分别汇总合格包装质量和每项外部废物流；归一化至 1 kg 合格包装输出 | kg | 每批次记录输出，每次废物转移时记录废物 | 与材料和电力记录相同的报告期 | 每个纳入的制造场址及处理边界转移 | 每 1 kg 参考流 | 校准秤；废品处置；废物转移证明；质量平衡核对 |
 
 ### 计算规则
 

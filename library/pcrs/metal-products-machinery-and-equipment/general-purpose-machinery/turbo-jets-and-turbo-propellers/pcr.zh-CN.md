@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处成品发动机净质量 1 kg |
 | How well | 符合声明的发动机型号或型号设计、构型、质量验收状态、额定推力或轴功率以及交付状态 |
 | How long or cycle | 一次生产和放行事件；使用寿命和飞行运行不属于本从摇篮到工厂大门功能单位 |
-| reference_flow_link | 1 kg 参考产品流 |
+| reference_flow_link | `finished_engine` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 涡轮喷气发动机和涡轮螺旋桨发动机 `fb78e875-8bc6-484d-b2c4-ede9c1726721` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 发动机类型：涡轮喷气或涡轮螺旋桨；制造商和型号；额定推力或轴功率及额定基准；交付构型和已安装附件；干质量或湿质量状态及所含流体；生产场址和地理范围；报告期；新造或大修状态；验收和认证语境；包装和运输支架边界 |
 
 构建前景数据包时，所有必需限定信息均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，参考流定义不完整。
+
+产品及交付条件　1 kg 参考产品流
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商入库量加期初库存，减期末库存和有据可查的退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_materials`
@@ -118,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商入库量加期初库存，减期末库存和有据可查的退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_materials`
@@ -133,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商入库量加期初库存，减期末库存和有据可查的退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_materials`
@@ -148,7 +150,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商入库量加期初库存，减期末库存和有据可查的退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_materials`
@@ -163,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程分表电量，或按因果关系分配的工厂总表电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_utilities`
@@ -177,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量的气体体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_utilities`
@@ -191,7 +193,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件取得的供应商或过程流量计体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_utilities`
@@ -205,7 +207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外购补加量加期初库存，减期末库存和外部退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_materials`
@@ -224,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按合金族取得称重交运量或扣除皮重后的容器质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_wastes`
@@ -239,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按合金族取得称重交运量或扣除皮重后的容器质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_wastes`
@@ -254,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称重交运量或扣除皮重后的容器质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_wastes`
@@ -269,7 +271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按不锈钢牌号族取得称重交运量或扣除皮重后的容器质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_wastes`
@@ -284,7 +286,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外运处理时的称重质量或由体积换算的质量，并披露含水率
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_wastes`
@@ -301,7 +303,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟道实测，或根据实测燃料含碳量和氧化率计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_emissions`
@@ -315,7 +317,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟道实测，或采用披露的设备特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_emissions`
@@ -329,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟道实测，或采用披露的设备特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_component_emissions`
@@ -349,7 +351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量供水质量，或以实测/有据密度将计量体积换算为质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -364,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程分表电量，或按因果关系分配的工厂总表电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -378,7 +380,7 @@ sync_with: pcr.en-US.md
 - 数量规则：溶液质量乘经核实的氢氧化钠质量分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -397,7 +399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：处理分配前的计量排放质量，或以实测密度将体积换算为质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -418,7 +420,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程分表电量，或按因果关系分配的工厂总表电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
@@ -432,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量供水质量，或以实测/有据密度将计量体积换算为质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
@@ -447,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经校准试车台燃料计取得的质量，并扣除回流和留存燃料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_cell_records`
@@ -461,12 +463,14 @@ sync_with: pcr.en-US.md
 
 记录处于声明工厂大门交付状态的完整合格发动机净质量。
 
+产出计量　仅计合格发动机的受控放行质量。
+
 - 选定流：涡轮喷气发动机和涡轮螺旋桨发动机 `fb78e875-8bc6-484d-b2c4-ede9c1726721`
 - 流属性/单位：Mass / kg
-- 数量规则：仅计合格发动机的受控放行质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_engine_mass`
@@ -482,7 +486,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排气质量，或根据实测试验燃料和核实含碳量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_cell_records`
@@ -497,7 +501,7 @@ sync_with: pcr.en-US.md
 - 数量规则：对可归属试验时段的排放浓度和排气流量积分
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_cell_records`
@@ -512,7 +516,7 @@ sync_with: pcr.en-US.md
 - 数量规则：对可归属试验时段的排放浓度和排气流量积分
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品发动机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_cell_records`
@@ -529,17 +533,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_fabrication` | 材料投入 | ERP 收货与领料；BOM；库存台账 | 材料标识；牌号；形态；供应商；收货、领用、退回质量；期初期末库存；批次；发动机型号 | 对采购、仓储和工单记录进行核对 | kg | 每次收货和领料；每月核对 | 具有代表性的连续 12 个月或完整生产活动 | 全部前景部件过程 | 净消耗质量按工单或有据物理驱动因子分配 | 校准秤；供应商证书；库存核对；异常日志 |
-| `cp_component_utilities` | `component_fabrication` | 电力和工艺气体 | 分表与燃料/气体账单 | 表计标识；起止读数；能量或体积；参考条件；设备；运行时间；批次 | 优先校准分表；否则核对工厂总表并按因果关系分配 | MJ; m3 | 连续或逐批；每月核对 | 与产品产出相同报告期 | 全部可归属制造与热处理设备 | 汇总校正读数，扣除非生产用途，按实测设备时间或处理量分配 | 表计校准；账单核对；分配工作表 |
-| `cp_component_wastes` | `component_fabrication` | 分类废料和废切削液 | 地磅单与废物联单 | 废物标识；合金族；毛重皮重；适用时含水率；去向；日期；批次 | 每批交运称重或使用经验证的容器质量 | kg | 每次交运 | 与产品产出相同报告期 | 全部前景部件过程 | 按废物标识汇总净质量，并按追溯工单或因果驱动因子分配 | 衡器校准；联单；回收或处理收据 |
-| `cp_component_emissions` | `component_fabrication` | 直接燃烧排放 | 烟道测量与燃料记录 | 设备；燃料量；燃料碳；浓度；排气流量；运行时间；因子来源；污染物基准 | 优先直接测量；否则按实测活动量和有据因子计算 | kg | 每次监测活动及每月活动记录 | 与产品产出相同报告期 | 仅前景燃烧源 | 对实测质量速率积分，或实测活动量乘有据因子 | 校准记录；实验室报告；计算工作簿 |
-| `cp_surface_records` | `surface_treatment` | 水、电力、化学品和废水 | 槽液补加日志；表计；化学品证书；废水记录 | 槽体标识；化学品溶液质量；浓度；水电读数；处理质量；废水体积或质量；密度；去向 | 核对批次日志、表计、采购和排放记录 | kg; MJ | 逐批或连续；每月核对 | 与处理部件相同报告期 | 全部前景表面处理线 | 计算纯化学品投入；汇总公用工程和废物；按槽负荷或处理质量分配 | 表计校准；浓度化验；排放记录；质量平衡 |
-| `cp_assembly_records` | `final_assembly_testing` | 装配电力和工艺用水 | 分表；工单；清洗与检验日志 | 发动机序列号或批次；表计读数；操作；用水量；用时；合格或报废状态 | 按序列号/批次采集并与工厂表计核对 | MJ; kg | 每台或每批；每月核对 | 与放行发动机相同报告期 | 最终装配与检验区域 | 按有据因果处理分配给合格和报废生产 | 表计校准；工单关闭；检验记录 |
-| `cp_test_cell_records` | `final_assembly_testing` | 试验燃料和直接排气 | 试车台运行文件及校准仪器 | 发动机序列号；燃料标识和质量；推力或轴功率设置；运行时间；污染物浓度；排气流量；中止运行；试验目的 | 在可归属生产试验期间，对校准燃料与排放测量积分 | kg | 每次试验运行 | 完整报告期 | 服务声明发动机的全部生产试车台 | 汇总生产和验收运行；批次试验分配给代表发动机；另行披露研制试验 | 仪器校准；签署试验报告；运行到发动机追溯 |
+| `cp_component_materials` | `component_fabrication` | 材料投入 | ERP 收货与领料；BOM；库存台账 | 材料标识；牌号；形态；供应商；收货、领用、退回质量；期初期末库存；批次；发动机型号 | 对采购、仓储和工单记录进行核对。净消耗质量按工单或有据物理驱动因子分配 | kg | 每次收货和领料；每月核对 | 具有代表性的连续 12 个月或完整生产活动 | 全部前景部件过程 | 每 1 kg 参考流 | 校准秤；供应商证书；库存核对；异常日志 |
+| `cp_component_utilities` | `component_fabrication` | 电力和工艺气体 | 分表与燃料/气体账单 | 表计标识；起止读数；能量或体积；参考条件；设备；运行时间；批次 | 优先校准分表；否则核对工厂总表并按因果关系分配。汇总校正读数，扣除非生产用途，按实测设备时间或处理量分配 | MJ; m3 | 连续或逐批；每月核对 | 与产品产出相同报告期 | 全部可归属制造与热处理设备 | 每 1 kg 参考流 | 表计校准；账单核对；分配工作表 |
+| `cp_component_wastes` | `component_fabrication` | 分类废料和废切削液 | 地磅单与废物联单 | 废物标识；合金族；毛重皮重；适用时含水率；去向；日期；批次 | 每批交运称重或使用经验证的容器质量。按废物标识汇总净质量，并按追溯工单或因果驱动因子分配 | kg | 每次交运 | 与产品产出相同报告期 | 全部前景部件过程 | 每 1 kg 参考流 | 衡器校准；联单；回收或处理收据 |
+| `cp_component_emissions` | `component_fabrication` | 直接燃烧排放 | 烟道测量与燃料记录 | 设备；燃料量；燃料碳；浓度；排气流量；运行时间；因子来源；污染物基准 | 优先直接测量；否则按实测活动量和有据因子计算。对实测质量速率积分，或实测活动量乘有据因子 | kg | 每次监测活动及每月活动记录 | 与产品产出相同报告期 | 仅前景燃烧源 | 每 1 kg 参考流 | 校准记录；实验室报告；计算工作簿 |
+| `cp_surface_records` | `surface_treatment` | 水、电力、化学品和废水 | 槽液补加日志；表计；化学品证书；废水记录 | 槽体标识；化学品溶液质量；浓度；水电读数；处理质量；废水体积或质量；密度；去向 | 核对批次日志、表计、采购和排放记录。计算纯化学品投入；汇总公用工程和废物；按槽负荷或处理质量分配 | kg; MJ | 逐批或连续；每月核对 | 与处理部件相同报告期 | 全部前景表面处理线 | 每 1 kg 参考流 | 表计校准；浓度化验；排放记录；质量平衡 |
+| `cp_assembly_records` | `final_assembly_testing` | 装配电力和工艺用水 | 分表；工单；清洗与检验日志 | 发动机序列号或批次；表计读数；操作；用水量；用时；合格或报废状态 | 按序列号/批次采集并与工厂表计核对。按有据因果处理分配给合格和报废生产 | MJ; kg | 每台或每批；每月核对 | 与放行发动机相同报告期 | 最终装配与检验区域 | 每 1 kg 参考流 | 表计校准；工单关闭；检验记录 |
+| `cp_test_cell_records` | `final_assembly_testing` | 试验燃料和直接排气 | 试车台运行文件及校准仪器 | 发动机序列号；燃料标识和质量；推力或轴功率设置；运行时间；污染物浓度；排气流量；中止运行；试验目的 | 在可归属生产试验期间，对校准燃料与排放测量积分。汇总生产和验收运行；批次试验分配给代表发动机；另行披露研制试验 | kg | 每次试验运行 | 完整报告期 | 服务声明发动机的全部生产试车台 | 每 1 kg 参考流 | 仪器校准；签署试验报告；运行到发动机追溯 |
 | `cp_finished_engine_mass` | `final_assembly_testing` | 合格参考产品 | 放行证书和受控称重记录 | 发动机序列号；型号；构型；干/湿状态；附件和流体；毛重及排除支撑物质量；验收日期 | 最终校准称重或受控构型质量声明 | kg | 每台放行发动机 | 完整报告期 | 全部声明生产场址 | 汇总合格发动机净质量；报废或返工产品另记 | 衡器校准；构型记录；放行证书 |
 
 ### 计算规则

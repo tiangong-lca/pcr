@@ -37,11 +37,11 @@ The representative route is a closed-toed casual shoe with a PVC-coated, textile
 | How much | One pair of footwear defined by the product BOM and declared reference size |
 | How well | Conforming and in good condition for the declared casual, town, school, infant, indoor, or equivalent non-sports use, with declared construction and quality test results |
 | How long or cycle | One use; duration of service and number of uses are declared separately when the data package supports a full life-cycle study |
-| reference_flow_link | The reference flow is one conforming pair; record its measured mass `m_pair` in kg excluding detachable sales packaging, and report inventory per pair with a reversible per-kg normalization |
+| reference_flow_link | `finished_footwear_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s), representing one conforming matched pair |
+| Reference amount | 1 |
 | Reference product flow | Footwear with outer soles and uppers of rubber or plastics, excluding waterproof and sports footwear |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -49,6 +49,10 @@ The representative route is a closed-toed casual shoe with a PVC-coated, textile
 | Required qualifiers | CPC 29320 confirmation; rubber or plastic upper material and formulation; rubber or plastic outer-sole material and formulation; confirmation that the product is neither waterproof nor sports footwear; open- or closed-toed style; intended use; reference size; pair mass excluding sales packaging; BOM; assembly or moulding route; manufacturing site and geography; reporting period; product quality specification; rejected-pair treatment |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is one conforming pair; record its measured mass `m_pair` in kg excluding detachable sales packaging, and report inventory per pair with a reversible per-kg normalization
+
+Quantity basis — 1 Item(s), representing one conforming matched pair
 
 ## 4. Measurement and Unit Rules
 
@@ -104,13 +108,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the plasticized PVC sheet used for the exterior upper, including its declared backing and coating construction.
 
+Source basis — per kg conforming upper assembly.
+
 - Selected flow: PVC-coated synthetic upper sheet
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass issued to upper cutting and forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming upper assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-v3-1-2025`; `unido-ilo-footwear-1982`
@@ -119,13 +125,15 @@ Record the plasticized PVC sheet used for the exterior upper, including its decl
 
 Record the woven polyester backing only when it is supplied separately from the PVC coating.
 
+Source basis — per kg conforming upper assembly.
+
 - Selected flow: Woven polyester upper backing fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted backing-fabric mass issued to lamination or upper forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming upper assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `unido-ilo-footwear-1982`
@@ -134,13 +142,15 @@ Record the woven polyester backing only when it is supplied separately from the 
 
 Record electricity for cutting, high-frequency welding, forming, sewing when present, and local extraction.
 
+Source basis — per kg conforming upper assembly.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: process submeter reading or documented machine-time allocation from the site meter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming upper assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
 - Sources: `unido-ilo-footwear-1982`
@@ -157,13 +167,15 @@ Record electricity for cutting, high-frequency welding, forming, sewing when pre
 
 Record only inspected upper assemblies transferred to final assembly.
 
+Source basis — per upper-forming reporting period.
+
 - Selected flow: Formed PVC upper assembly
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming upper-assembly mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per upper-forming reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `unido-ilo-footwear-1982`
@@ -174,13 +186,15 @@ Record only inspected upper assemblies transferred to final assembly.
 
 Keep internally reused offcut, external recycling, energy recovery, and disposal quantities distinguishable by fate.
 
+Source basis — per kg conforming upper assembly.
+
 - Selected flow: PVC-coated upper-sheet cutting scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured cutting and rejected-upper mass by fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming upper assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -197,13 +211,15 @@ Keep internally reused offcut, external recycling, energy recovery, and disposal
 
 Record the formulated SBR compound only for an on-site synthetic-rubber outsole route.
 
+Source basis — per kg conforming SBR outsole.
+
 - Selected flow: Styrene-butadiene rubber outsole compound
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted compound charged to outsole forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming SBR outsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -212,13 +228,15 @@ Record the formulated SBR compound only for an on-site synthetic-rubber outsole 
 
 Record EVA compound only when a foam midsole is formed at the reporting site.
 
+Source basis — per kg conforming EVA midsole.
+
 - Selected flow: Ethylene-vinyl acetate midsole compound
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted EVA compound charged to midsole forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming EVA midsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -227,13 +245,15 @@ Record EVA compound only when a foam midsole is formed at the reporting site.
 
 Record PVC compound only for a separately moulded or directly moulded-on PVC outsole.
 
+Source basis — per kg conforming PVC outsole.
+
 - Selected flow: Plasticized PVC outsole compound
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted PVC compound charged to outsole moulding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming PVC outsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `unido-ilo-footwear-1982`
@@ -242,13 +262,15 @@ Record PVC compound only for a separately moulded or directly moulded-on PVC out
 
 Record electricity for mixing, preforming, injection or compression moulding, trimming, and extraction.
 
+Source basis — per kg conforming bottom component.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: process submeter reading or documented machine-time allocation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming bottom component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
 - Sources: `afw-pefcr-v3-1-2025`; `unido-ilo-footwear-1982`
@@ -257,13 +279,15 @@ Record electricity for mixing, preforming, injection or compression moulding, tr
 
 Record natural gas only when it is directly burned for rubber curing or mould heating; do not combine it with electricity.
 
+Source basis — per kg conforming cured outsole.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured fuel volume converted with the recorded net calorific value and allocated to the line
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming cured outsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
 - Sources: `unido-ilo-footwear-1982`
@@ -272,13 +296,15 @@ Record natural gas only when it is directly burned for rubber curing or mould he
 
 Record make-up cooling water crossing the boundary, excluding recirculated internal volume.
 
+Source basis — per kg conforming bottom component.
+
 - Selected flow: Process cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: inlet meter or tank-balance make-up volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming bottom component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -295,13 +321,15 @@ Record make-up cooling water crossing the boundary, excluding recirculated inter
 
 Record conforming SBR outsoles transferred from forming to final assembly.
 
+Source basis — per bottom-component reporting period.
+
 - Selected flow: Formed styrene-butadiene rubber outsole
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming SBR outsole mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per bottom-component reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `unido-ilo-footwear-1982`
@@ -310,13 +338,15 @@ Record conforming SBR outsoles transferred from forming to final assembly.
 
 Record conforming EVA midsoles transferred from forming to final assembly.
 
+Source basis — per bottom-component reporting period.
+
 - Selected flow: Formed ethylene-vinyl acetate midsole
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming EVA midsole mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per bottom-component reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -325,13 +355,15 @@ Record conforming EVA midsoles transferred from forming to final assembly.
 
 Record conforming PVC outsoles transferred from moulding to final assembly.
 
+Source basis — per bottom-component reporting period.
+
 - Selected flow: Formed plasticized PVC outsole
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming PVC outsole mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per bottom-component reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `unido-ilo-footwear-1982`
@@ -342,13 +374,15 @@ Record conforming PVC outsoles transferred from moulding to final assembly.
 
 Record SBR flash, trimming, and rejected outsoles as one material-specific waste flow.
 
+Source basis — per kg conforming SBR outsole.
+
 - Selected flow: Styrene-butadiene rubber outsole trimming scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured SBR flash, trimming, and rejected-outsole mass by fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming SBR outsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -357,13 +391,15 @@ Record SBR flash, trimming, and rejected outsoles as one material-specific waste
 
 Record EVA flash, trimming, and rejected midsoles separately from rubber and PVC wastes.
 
+Source basis — per kg conforming EVA midsole.
+
 - Selected flow: Ethylene-vinyl acetate midsole moulding scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured EVA flash, trimming, and rejected-midsole mass by fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming EVA midsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -372,13 +408,15 @@ Record EVA flash, trimming, and rejected midsoles separately from rubber and PVC
 
 Record PVC runners, flash, trimming, and rejected outsoles, including the portion sent to internal regrind.
 
+Source basis — per kg conforming PVC outsole.
+
 - Selected flow: Plasticized PVC outsole moulding scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured PVC runner, flash, trimming, and rejected-outsole mass by reuse and external fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming PVC outsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources: `unido-ilo-footwear-1982`
@@ -387,13 +425,15 @@ Record PVC runners, flash, trimming, and rejected outsoles, including the portio
 
 Record cooling-system blowdown or discharged cooling water separately from water that remains in internal recirculation.
 
+Source basis — per kg conforming bottom component.
+
 - Selected flow: Bottom-component cooling wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured blowdown and discharged cooling-water volume by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming bottom component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -410,13 +450,15 @@ Record cooling-system blowdown or discharged cooling water separately from water
 
 Record the specific plasticized PVC formulation used to mould the complete footwear body.
 
+Source basis — per kg conforming one-piece PVC footwear.
+
 - Selected flow: Plasticized PVC footwear moulding compound
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted PVC compound charged to the one-piece footwear mould
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming one-piece PVC footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `unido-ilo-footwear-1982`
@@ -425,13 +467,15 @@ Record the specific plasticized PVC formulation used to mould the complete footw
 
 Record electricity consumed by the injection-moulding cell and directly attributable auxiliaries.
 
+Source basis — per kg conforming one-piece PVC footwear.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: injection-moulding-cell submeter reading or documented machine-time allocation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming one-piece PVC footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
 - Sources: `unido-ilo-footwear-1982`
@@ -440,13 +484,15 @@ Record electricity consumed by the injection-moulding cell and directly attribut
 
 Record only cooling-water make-up that crosses the foreground boundary.
 
+Source basis — per kg conforming one-piece PVC footwear.
+
 - Selected flow: Injection-moulding cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: measured make-up water crossing the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming one-piece PVC footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `unido-ilo-footwear-1982`
@@ -463,13 +509,15 @@ Record only cooling-water make-up that crosses the foreground boundary.
 
 Record complete moulded pairs that pass the moulding-stage inspection.
 
+Source basis — per moulding reporting period.
+
 - Selected flow: One-piece injection-moulded PVC footwear
 - Flow property / unit: Number of pairs / pair
 - Amount rule: counted conforming pairs and measured pair mass transferred to final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per moulding reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `unido-ilo-footwear-1982`
@@ -480,13 +528,15 @@ Record complete moulded pairs that pass the moulding-stage inspection.
 
 Record the PVC runner, sprue, flash, and rejected moulding generated by this route.
 
+Source basis — per kg conforming one-piece PVC footwear.
+
 - Selected flow: One-piece PVC footwear moulding flash
 - Flow property / unit: Mass / kg
 - Amount rule: measured runner, sprue, flash, and rejected-moulding mass, separated into internal regrind and each external fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming one-piece PVC footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources: `unido-ilo-footwear-1982`
@@ -495,13 +545,15 @@ Record the PVC runner, sprue, flash, and rejected moulding generated by this rou
 
 Record moulding cooling-system blowdown or discharge by its actual treatment route.
 
+Source basis — per kg conforming one-piece PVC footwear.
+
 - Selected flow: One-piece moulding cooling wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured blowdown and discharged cooling-water volume by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming one-piece PVC footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -523,7 +575,7 @@ Record the conforming formed upper entering lasting or final assembly, whether p
 - Amount rule: measured accepted upper-assembly mass issued to lasting and assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -538,7 +590,7 @@ Record the conforming SBR outsole entering final assembly.
 - Amount rule: measured accepted SBR outsole mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -553,7 +605,7 @@ Record the conforming EVA midsole incorporated in the declared product style.
 - Amount rule: measured accepted EVA midsole mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -568,7 +620,7 @@ Record the conforming PVC outsole only for styles that use this bottom construct
 - Amount rule: measured accepted PVC outsole mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -583,7 +635,7 @@ Record formulated polyurethane adhesive separately from primer, cleaner, and fin
 - Amount rule: opening stock plus receipts minus closing stock and separately measured recovery, reconciled to the product order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_chemicals`
@@ -598,7 +650,7 @@ Record the specific polyurethane primer used to prepare the upper or sole bondin
 - Amount rule: stock-balance consumption of primer reconciled to the product order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_chemicals`
@@ -613,7 +665,7 @@ Record polyester laces only for laced styles; do not substitute another fastenin
 - Amount rule: measured mass of accepted shoelaces incorporated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -628,7 +680,7 @@ Record the sales shoe box separately from tissue paper and every other packaging
 - Amount rule: measured box mass multiplied by boxes consumed, including damaged boxes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming finished pair packed for sale
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -643,7 +695,7 @@ Record tissue paper separately from the shoe box and any plastic accessory.
 - Amount rule: measured sheet mass multiplied by sheets consumed, including damaged sheets
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming finished pair packed for sale
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -658,7 +710,7 @@ Record electricity for lasting, surface preparation, adhesive activation, pressi
 - Amount rule: process submeter reading or documented allocation from the site meter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -676,12 +728,14 @@ Record electricity for lasting, surface preparation, adhesive activation, pressi
 
 Count only pairs that meet the declared specification and inspection criteria.
 
+Output measurement — counted conforming pairs with measured `m_pair`.
+
 - Selected flow: Footwear with outer soles and uppers of rubber or plastics, excluding waterproof and sports footwear
-- Flow property / unit: Number of pairs / pair
-- Amount rule: counted conforming pairs with measured `m_pair`
+- Flow property / unit: Number of pairs / pair / Item(s)
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one reference pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product`
@@ -698,7 +752,7 @@ Record finished pairs that fail the declared specification and leave the process
 - Amount rule: measured rejected finished-pair mass by repair, rework, material recovery, energy recovery, and disposal fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -713,7 +767,7 @@ Record cured and uncured polyurethane adhesive residue as a chemical-specific wa
 - Amount rule: measured cured and uncured adhesive residue sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -730,7 +784,7 @@ Record NMVOC released from the actual adhesive, primer, cleaner, or finishing ro
 - Amount rule: measured stack or workplace-extraction result, or chemical mass balance using product-specific solvent content and captured-waste records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -745,7 +799,7 @@ Record particulate matter released by sole or upper buffing after subtracting du
 - Amount rule: measured emission or material balance after subtracting captured buffing dust
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming finished pair
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -767,13 +821,13 @@ Record particulate matter released by sole or upper buffing after subtracting du
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_reference_product` | `final_assembly_and_packaging` | conforming and rejected pair output | production, inspection, and scale records | style_id; size; conforming_pairs; rejected_pairs; pair_mass_kg; scale_id; disposition | reconcile line count with inspection disposition and weigh a documented sample of conditioned pairs | pair; kg | each lot, aggregated monthly | complete reporting period | all included assembly lines | sum counts; arithmetic mean pair mass by style and reference size; retain rejects separately | signed production reconciliation, calibration record, and inspection log |
-| `cp_bom_materials` | all foreground processes | compounds, sheets, components, and trims | approved BOM, issue, return, and stock records | material_id; formulation; supplier; lot; opening_stock; receipts; issue; return; closing_stock; component_mass | reconcile approved BOM to material issue and stock movement by atomic material | kg | each production order, aggregated monthly | complete reporting period | all included component and assembly sites | opening plus receipts minus closing minus documented returns; no cross-material aggregation | approved BOM revision, supplier specification, and stock reconciliation |
-| `cp_process_energy` | all foreground processes | electricity and natural gas | submeter, fuel invoice, and machine-hour records | meter_id; start; end; fuel_volume; net_calorific_value; machine_id; operating_hours; rated_load; output | use submetered consumption; otherwise document causal machine-time allocation | kWh; MJ | continuous or each shift, aggregated monthly | complete reporting period | all included processes and shared utilities | subtract verified non-production load; allocate only the remaining shared balance | meter calibration, invoice reconciliation, and allocation worksheet |
-| `cp_process_water` | `bottom_component_forming`; `one_piece_moulding` | cooling-water input and wastewater output | inlet meter, make-up tank, blowdown, and discharge records | inlet_m3; recirculated_m3; blowdown_m3; discharge_m3; treatment_route | meter make-up and discharge; identify recirculated water without double counting | m3 | daily or each batch, aggregated monthly | complete reporting period | all included moulding and curing lines | sum boundary make-up and discharge by route; reconcile water balance | meter calibration, water balance, and treatment receipt |
-| `cp_process_outputs` | all foreground processes | conforming component output | transfer and inspection records | component_id; material; good_mass; reject_mass; transfer_lot | weigh accepted component transfer and reconcile with rejects | kg; pair | each lot, aggregated monthly | complete reporting period | all included lines | sum conforming output by material and component identity | signed transfer and inspection records |
-| `cp_process_chemicals` | `final_assembly_and_packaging` | adhesive and primer consumption | formulation, safety data, stock, and container records | product_id; solvent_fraction; opening_stock; receipts; closing_stock; returned_product; residue | chemical-specific stock balance reconciled with used and waste containers | kg | each production order, aggregated monthly | complete reporting period | all adhesive and primer stations | calculate each chemical separately; never combine adhesive, primer, cleaner, or finish | current formulation/SDS, stock reconciliation, and waste manifest |
-| `cp_packaging_materials` | `final_assembly_and_packaging` | cardboard box and tissue paper | packaging BOM, count, mass, and damage records | packaging_id; unit_mass; issued_count; returned_count; damaged_count | weigh each packaging component and reconcile issued counts | kg; item | each packaging order, aggregated monthly | complete reporting period | all packing lines | unit mass times net consumed count, by packaging component | scale calibration and packaging issue record |
-| `cp_waste_and_emissions` | all foreground processes | solid waste, chemical residue, VOC, and particulate emission | segregated bin weights, waste manifests, chemical balance, stack or extraction tests | row_id; waste_mass; fate; treatment_provider; solvent_input; solvent_waste; captured_dust; measured_emission | measure each material-specific waste; derive emissions only with a documented calculation rule when direct measurement is unavailable | kg | each collection event or test, aggregated monthly | complete reporting period with representative emission tests | all included processes and control devices | sum by atomic flow and fate; reconcile calculated emissions with inputs and captured output | calibrated scale/test report, chemical composition, waste manifest, and mass-balance worksheet |
+| `cp_bom_materials` | all foreground processes | compounds, sheets, components, and trims | approved BOM, issue, return, and stock records | material_id; formulation; supplier; lot; opening_stock; receipts; issue; return; closing_stock; component_mass | reconcile approved BOM to material issue and stock movement by atomic material. opening plus receipts minus closing minus documented returns; no cross-material aggregation | kg | each production order, aggregated monthly | complete reporting period | all included component and assembly sites | per reference flow | approved BOM revision, supplier specification, and stock reconciliation |
+| `cp_process_energy` | all foreground processes | electricity and natural gas | submeter, fuel invoice, and machine-hour records | meter_id; start; end; fuel_volume; net_calorific_value; machine_id; operating_hours; rated_load; output | use submetered consumption; otherwise document causal machine-time allocation. subtract verified non-production load; allocate only the remaining shared balance | kWh; MJ | continuous or each shift, aggregated monthly | complete reporting period | all included processes and shared utilities | per reference flow | meter calibration, invoice reconciliation, and allocation worksheet |
+| `cp_process_water` | `bottom_component_forming`; `one_piece_moulding` | cooling-water input and wastewater output | inlet meter, make-up tank, blowdown, and discharge records | inlet_m3; recirculated_m3; blowdown_m3; discharge_m3; treatment_route | meter make-up and discharge; identify recirculated water without double counting. sum boundary make-up and discharge by route; reconcile water balance | m3 | daily or each batch, aggregated monthly | complete reporting period | all included moulding and curing lines | per reference flow | meter calibration, water balance, and treatment receipt |
+| `cp_process_outputs` | all foreground processes | conforming component output | transfer and inspection records | component_id; material; good_mass; reject_mass; transfer_lot | weigh accepted component transfer and reconcile with rejects. sum conforming output by material and component identity | kg; pair | each lot, aggregated monthly | complete reporting period | all included lines | per reference flow | signed transfer and inspection records |
+| `cp_process_chemicals` | `final_assembly_and_packaging` | adhesive and primer consumption | formulation, safety data, stock, and container records | product_id; solvent_fraction; opening_stock; receipts; closing_stock; returned_product; residue | chemical-specific stock balance reconciled with used and waste containers. calculate each chemical separately; never combine adhesive, primer, cleaner, or finish | kg | each production order, aggregated monthly | complete reporting period | all adhesive and primer stations | per reference flow | current formulation/SDS, stock reconciliation, and waste manifest |
+| `cp_packaging_materials` | `final_assembly_and_packaging` | cardboard box and tissue paper | packaging BOM, count, mass, and damage records | packaging_id; unit_mass; issued_count; returned_count; damaged_count | weigh each packaging component and reconcile issued counts. unit mass times net consumed count, by packaging component | kg; item | each packaging order, aggregated monthly | complete reporting period | all packing lines | per reference flow | scale calibration and packaging issue record |
+| `cp_waste_and_emissions` | all foreground processes | solid waste, chemical residue, VOC, and particulate emission | segregated bin weights, waste manifests, chemical balance, stack or extraction tests | row_id; waste_mass; fate; treatment_provider; solvent_input; solvent_waste; captured_dust; measured_emission | measure each material-specific waste; derive emissions only with a documented calculation rule when direct measurement is unavailable. sum by atomic flow and fate; reconcile calculated emissions with inputs and captured output | kg | each collection event or test, aggregated monthly | complete reporting period with representative emission tests | all included processes and control devices | per reference flow | calibrated scale/test report, chemical composition, waste manifest, and mass-balance worksheet |
 
 ### Calculation Rules
 
@@ -786,6 +840,7 @@ Record particulate matter released by sole or upper buffing after subtracting du
 | `calc_water_balance` | cooling-water systems | `balance difference = make-up water - discharge - evaporation - water retained in output`; recirculated water is memorandum information only. | make-up; discharge; evaporation estimate; retained water | water-balance closure | `eu-pef-method-2021` |
 | `calc_voc_mass_balance` | adhesive and primer use | `VOC to air = solvent-containing input - solvent in product - captured solvent waste - solvent sent to wastewater`; use direct measurement when available. | chemical consumption and solvent fraction; captured waste; wastewater | NMVOC emission by chemical route | `eu-ecolabel-footwear-2016` |
 | `calc_packaging_mass` | each sales-packaging component | `packaging mass = unit mass × net consumed count`; keep damaged items in consumption and waste records. | unit mass; issued, returned, and damaged counts | packaging input per conforming pair | `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 Item(s) reference flow |  |
 
 ### Data Quality Requirements
 

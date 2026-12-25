@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 成品可销售产品净质量 |
 | How well | 符合所声明的纤维组成、结构、尺寸、单件质量、后整理路线和适用的使用性能规范 |
 | How long or cycle | 工厂门产品；本质量型生产参考不主张使用寿命 |
-| reference_flow_link | 参考数量是质量放行产品在可选运输包装之前的干燥净质量 |
+| reference_flow_link | `reference_blanket_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 毛布 `b7478885-d1a2-4ced-9240-4737fc0b8020` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 按质量计的纤维组成；纺织结构；后整理路线和所施加的功能性整理；成品尺寸；单件质量；调湿基准；包装状态；生产地域和参考年 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考数量是质量放行产品在可选运输包装之前的干燥净质量
 
 ## 4. 计量与单位规则
 
@@ -96,13 +98,15 @@ status: candidate
 
 记录构成毯身的具体接收纺织材料，包括纤维组成、结构、整理、供应商批次和调湿质量。通用面料记录不保留这些限定信息，因此 UUID 未解决。
 
+原始记录基准　每 kg 放行至裁剪的调湿毯身纺织材料。
+
 - 选定流：Ready-to-make blanket body textile
 - 流属性/单位：Mass / kg
 - 数量规则：称量或核对为所声明产品批次接收的供应商认证调湿纺织材料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放行至裁剪的调湿毯身纺织材料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`eu-ecolabel-textiles-2014`
@@ -119,13 +123,15 @@ status: candidate
 
 本中间品是隔离、识别和调湿后放行的实测纺织材料；它不同于通用面料，因此 UUID 未解决。
 
+原始记录基准　每 kg 放行至裁剪的调湿毯身纺织材料。
+
 - 选定流：Conditioned blanket body textile
 - 流属性/单位：Mass / kg
 - 数量规则：放行至裁剪的实测调湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放行至裁剪的调湿毯身纺织材料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：
@@ -144,13 +150,15 @@ status: candidate
 
 按产品批次记录发往裁剪的调湿材料；未解决 UUID 必须与上一过程声明的输出身份一致。
 
+原始记录基准　每 kg 未整理毯输出。
+
 - 选定流：Conditioned blanket body textile
 - 流属性/单位：Mass / kg
 - 数量规则：发往裁剪的实测调湿纺织材料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：
@@ -159,13 +167,15 @@ status: candidate
 
 在前景数据包中分别记录实际缝纫线材料和线密度规格；本卡表示所声明产品使用的单项缝纫线交换。
 
+原始记录基准　每 kg 未整理毯输出。
+
 - 选定流：缝纫线
 - 流属性/单位：Mass / kg
 - 数量规则：称量领用线减去退回可用线，或按供应商核实的线密度将可靠长度换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：
@@ -174,13 +184,15 @@ status: candidate
 
 记录裁剪、缝制、修边和局部抽风的计量外购电力。在电压等级和供应地域匹配到一个兼容公开流之前，UUID 未解决。
 
+原始记录基准　每 kg 未整理毯输出。
+
 - 选定流：Purchased grid electricity, medium voltage
 - 流属性/单位：Energy / kWh
 - 数量规则：分表电量；否则用机器运行时间和额定负荷作为文件化因果驱动分配经核对的场址总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`eu-textiles-bat-2022`
@@ -197,13 +209,15 @@ status: candidate
 
 记录任何已声明湿法后整理和最终包装之前的装配毯质量；没有核验到精确公开中间品身份。
 
+原始记录基准　每 kg 未整理毯输出。
+
 - 选定流：Unfinished assembled blanket
 - 流属性/单位：Mass / kg
 - 数量规则：裁剪和缝制后的实测合格输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：
@@ -214,13 +228,15 @@ status: candidate
 
 单独称量并记录作为废物流离开裁剪的毯身边角料；返回生产的可复用部件是内部循环，不是废物输出。
 
+原始记录基准　每 kg 未整理毯输出。
+
 - 选定流：废弃纤维织物 `cd3a2b81-3287-457e-9501-2a39f59cec99`
 - 流属性/单位：Mass / kg
 - 数量规则：按批次和去向实测边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：
@@ -237,13 +253,15 @@ status: candidate
 
 记录进入具体湿法后整理路线的未整理毯；中间品 UUID 未解决。
 
+原始记录基准　每 kg 干燥湿法后整理毯输出。
+
 - 选定流：Unfinished assembled blanket
 - 流属性/单位：Mass / kg
 - 数量规则：投入湿法后整理路线的实测干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 干燥湿法后整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_process_batch`
 - 来源：`jrc-textiles-bref-2023`
@@ -252,13 +270,15 @@ status: candidate
 
 从仪表或批次配方记录进入洗涤、准备、后整理和漂洗的水，不得与废水输出合并。
 
+原始记录基准　每 kg 干燥湿法后整理毯输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：纳入湿法操作的计量或槽体积投水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 干燥湿法后整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_process_batch`
 - 来源：`eu-textiles-bat-2022`; `ifc-textile-ehs-2007`
@@ -267,13 +287,15 @@ status: candidate
 
 记录毯子洗涤操作投加的配方液体洗涤剂；其他化学品必须增加为单独原子交换。
 
+原始记录基准　每 kg 干燥湿法后整理毯输出。
+
 - 选定流：液体洗涤剂 `c1214ed0-28a4-4273-a8c9-a4f29351747a`
 - 流属性/单位：Mass / kg
 - 数量规则：所声明产品批次的领料质量或加药系统质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 干燥湿法后整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_dosing`
 - 来源：`eu-ecolabel-textiles-2014`; `eu-textiles-bat-2022`
@@ -282,13 +304,15 @@ status: candidate
 
 记录所声明毯子路线使用的单一配方后整理剂，以及产品名称、功能、组成披露和批次剂量；其他整理剂必须另建卡片。
 
+原始记录基准　每 kg 干燥湿法后整理毯输出。
+
 - 选定流：纺织整理剂 `2289d57c-b3aa-4288-a69c-c0f7aa016702`
 - 流属性/单位：Mass / kg
 - 数量规则：批次领料质量或经校准加药系统质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 干燥湿法后整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_dosing`
 - 来源：`eu-ecolabel-textiles-2014`; `eu-textiles-bat-2022`
@@ -297,13 +321,15 @@ status: candidate
 
 记录跨越场址边界用于湿加工或干燥的外购蒸汽；排除在单独场内供热过程中生成的蒸汽。
 
+原始记录基准　每 kg 干燥湿法后整理毯输出。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位：Mass / kg
 - 数量规则：供应给纳入湿法后整理和干燥操作的计量蒸汽质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 干燥湿法后整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`eu-textiles-bat-2022`
@@ -320,13 +346,15 @@ status: candidate
 
 记录离开所声明湿法后整理路线的干燥调湿毯；在存在精确中间品记录前 UUID 未解决。
 
+原始记录基准　每 kg 干燥湿法后整理毯输出。
+
 - 选定流：Wet-finished blanket
 - 流属性/单位：Mass / kg
 - 数量规则：放行至检验的实测干燥调湿输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 干燥湿法后整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_process_batch`
 - 来源：
@@ -337,13 +365,15 @@ status: candidate
 
 记录移交场内或场外处理的废水，保留排放/处理路线和批次或仪表链接。
 
+原始记录基准　每 kg 干燥湿法后整理毯输出。
+
 - 选定流：废水，纺织工艺（排放至水体） `48438fa9-4988-405c-ba44-646f134e2ecc`
 - 流属性/单位：Mass / kg
 - 数量规则：实测废水质量，或以文件化密度将实测体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 干燥湿法后整理毯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022`; `ifc-textile-ehs-2007`
@@ -360,12 +390,14 @@ status: candidate
 
 从经校准燃料表或核对发票记录用于直接或间接过程热的天然气；不得与外购蒸汽合并。
 
+原始记录基准　每 MJ 高位热值天然气消耗。
+
 - 选定流：天然气 `4bfd1abb-9106-495a-a291-ce410f205691`
 - 流属性/单位：Gross calorific value / MJ
 - 数量规则：用同一报告期供应商高位热值换算计量天然气数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 MJ 高位热值天然气消耗
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_combustion`
@@ -387,12 +419,14 @@ status: candidate
 
 使用实测烟气结果或明确记录的公认燃烧因子计算，记录来自同一天然气清单的直接化石二氧化碳。
 
+原始记录基准　每 MJ 高位热值天然气消耗。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放，或按计量燃料和文件化公认因子计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 MJ 高位热值天然气消耗
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_combustion`
@@ -413,7 +447,7 @@ status: candidate
 - 数量规则：进入最终检验的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品毯净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -428,7 +462,7 @@ status: candidate
 - 数量规则：分表电量；否则用文件化运行时间和负荷分配经核对的场址总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品毯净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -443,7 +477,7 @@ status: candidate
 - 数量规则：领用包装质量减未用退回量，并与包装件数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品毯净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -458,7 +492,7 @@ status: candidate
 - 数量规则：领用薄膜质量减未用退回量，并与包装件数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品毯净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -473,7 +507,7 @@ status: candidate
 - 数量规则：领用标签数量乘核实的单标签质量，再扣除未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品毯净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -491,12 +525,14 @@ status: candidate
 
 这是最终检验后的参考产品，采用干燥净质量，并单独披露包装状态。
 
+产出计量　质量放行毯输出的实测干燥净质量。
+
 - 选定流：毛布 `b7478885-d1a2-4ced-9240-4737fc0b8020`
 - 流属性/单位：Mass / kg
-- 数量规则：质量放行毯输出的实测干燥净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 成品毯净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -521,14 +557,14 @@ status: candidate
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `material_receipt_conditioning` | 接收和调湿纺织材料质量 | 地磅、秤、收货和批次放行记录 | 材料身份、纤维组成、结构、供应商批次、毛重、皮重、调湿质量、含水基准、放行状态 | 经校准称量和批次核对 | kg | 每个接收和放行批次 | 代表性报告年 | 服务该产品的全部仓储和调湿区域 | 汇总合格批次质量，并核对期初库存加收货减领用和期末库存 | 秤校准、供应商规范、批次追溯、库存核对 |
-| `cp_cutting_mass_balance` | `cutting_makeup` | 纺织材料、缝纫线、输出和边角料质量 | 领退料、称量和生产记录 | SKU、批次、领用纺织材料、退回纺织材料、缝纫线领用/退回、合格输出、边角料、不合格品 | 经校准称量；仅在无法称量时采用核实的线长质量换算 | kg | 每个生产批次 | 代表性报告年 | 全部裁剪和缝制线 | 核对材料输入与合格输出、边角料、不合格品和库存变化 | 秤校准、批次核对、异常日志 |
-| `cp_wet_process_batch` | `wet_finishing_drying` | 毯子和工艺水平衡 | 批次单、水表、槽液位和调湿质量记录 | 路线、批次、纺织材料投料、水表起止、槽体积、干输出、含水基准 | 批次关联仪表和经校准称量 | kg | 每个湿加工批次 | 代表性报告年 | 全部纳入湿法后整理和干燥设备 | 汇总批次记录并按合格干输出归一化 | 仪表校准、配方版本、质量/水平衡 |
-| `cp_chemical_dosing` | `wet_finishing_drying` | 洗涤剂和后整理剂剂量 | 配方、领退料和加药系统记录 | 产品名称、供应商、功能、组成/SDS 引用、批次、剂量、退回量 | 经校准加药系统或领用减退回称量 | kg | 每批 | 代表性报告年 | 全部化学品准备和加药点 | 按命名化学品和产品路线汇总净剂量 | 校准、批准配方、采购/库存核对、SDS |
-| `cp_wastewater_records` | `wet_finishing_drying` | 送处理废水 | 流量计、批次排放、处理移交和采样记录 | 路线、体积或质量、换算密度、去向、采样时间、监测参数 | 连续仪表或与排放路线关联的批次槽测量 | kg | 每批或连续仪表间隔 | 代表性报告年 | 全部纳入湿加工排放 | 按处理去向汇总；仅用文件化密度换算体积 | 仪表校准、样品监管链、进出水核对 |
-| `cp_energy_records` | `cutting_makeup` | 外购电力和蒸汽 | 公用工程仪表、发票、运行时间和负荷记录 | 仪表起止、载能体、电压或蒸汽条件、运行时间、负荷、分配驱动、产品输出 | 分表；否则用文件化因果分配经核对场址仪表 | kWh 或 kg | 仪表间隔及月度核对 | 代表性报告年 | 全部纳入设备和公用工程母管 | 汇总直接读数；分配有文件的共享余量并与发票/场址表核对 | 仪表校准、发票核对、分配工作表 |
-| `cp_fuel_combustion` | `onsite_heat_generation` | 天然气和直接化石 CO2 | 燃料表、供应商热值、烟气测量和计算记录 | 天然气数量、单位、高位热值、计量期、设备、运行小时、实测排放或因子身份 | 经校准燃料表加烟气结果或文件化公认因子计算 | MJ 和 kg | 仪表间隔及报告期 | 代表性报告年 | 服务纳入操作的全部场内燃烧 | 将各期转换为 MJ GCV，并把排放链接到相同燃料清单 | 仪表校准、供应商证书、烟气报告或因子出处、核对 |
-| `cp_packaging_release` | `inspection_packaging` | 包装投入和参考输出 | 包装领退料、标签数量、称量、检验和放行记录 | SKU、批次、毯子数量、产品净质量、纸箱质量、薄膜质量、标签数量/质量、不合格件、包装状态 | 经校准称量，加上核实组件质量的数量到质量换算 | kg | 每个包装批次 | 代表性报告年 | 全部检验和包装线 | 分别核对净放行产品和每种包装材料 | 秤校准、组件规范、放行记录、包装核对 |
+| `cp_material_mass_balance` | `material_receipt_conditioning` | 接收和调湿纺织材料质量 | 地磅、秤、收货和批次放行记录 | 材料身份、纤维组成、结构、供应商批次、毛重、皮重、调湿质量、含水基准、放行状态 | 经校准称量和批次核对。汇总合格批次质量，并核对期初库存加收货减领用和期末库存 | kg | 每个接收和放行批次 | 代表性报告年 | 服务该产品的全部仓储和调湿区域 | 每 1 kg 参考流 | 秤校准、供应商规范、批次追溯、库存核对 |
+| `cp_cutting_mass_balance` | `cutting_makeup` | 纺织材料、缝纫线、输出和边角料质量 | 领退料、称量和生产记录 | SKU、批次、领用纺织材料、退回纺织材料、缝纫线领用/退回、合格输出、边角料、不合格品 | 经校准称量；仅在无法称量时采用核实的线长质量换算。核对材料输入与合格输出、边角料、不合格品和库存变化 | kg | 每个生产批次 | 代表性报告年 | 全部裁剪和缝制线 | 每 1 kg 参考流 | 秤校准、批次核对、异常日志 |
+| `cp_wet_process_batch` | `wet_finishing_drying` | 毯子和工艺水平衡 | 批次单、水表、槽液位和调湿质量记录 | 路线、批次、纺织材料投料、水表起止、槽体积、干输出、含水基准 | 批次关联仪表和经校准称量。汇总批次记录并按合格干输出归一化 | kg | 每个湿加工批次 | 代表性报告年 | 全部纳入湿法后整理和干燥设备 | 每 1 kg 参考流 | 仪表校准、配方版本、质量/水平衡 |
+| `cp_chemical_dosing` | `wet_finishing_drying` | 洗涤剂和后整理剂剂量 | 配方、领退料和加药系统记录 | 产品名称、供应商、功能、组成/SDS 引用、批次、剂量、退回量 | 经校准加药系统或领用减退回称量。按命名化学品和产品路线汇总净剂量 | kg | 每批 | 代表性报告年 | 全部化学品准备和加药点 | 每 1 kg 参考流 | 校准、批准配方、采购/库存核对、SDS |
+| `cp_wastewater_records` | `wet_finishing_drying` | 送处理废水 | 流量计、批次排放、处理移交和采样记录 | 路线、体积或质量、换算密度、去向、采样时间、监测参数 | 连续仪表或与排放路线关联的批次槽测量。按处理去向汇总；仅用文件化密度换算体积 | kg | 每批或连续仪表间隔 | 代表性报告年 | 全部纳入湿加工排放 | 每 1 kg 参考流 | 仪表校准、样品监管链、进出水核对 |
+| `cp_energy_records` | `cutting_makeup` | 外购电力和蒸汽 | 公用工程仪表、发票、运行时间和负荷记录 | 仪表起止、载能体、电压或蒸汽条件、运行时间、负荷、分配驱动、产品输出 | 分表；否则用文件化因果分配经核对场址仪表。汇总直接读数；分配有文件的共享余量并与发票/场址表核对 | kWh 或 kg | 仪表间隔及月度核对 | 代表性报告年 | 全部纳入设备和公用工程母管 | 每 1 kg 参考流 | 仪表校准、发票核对、分配工作表 |
+| `cp_fuel_combustion` | `onsite_heat_generation` | 天然气和直接化石 CO2 | 燃料表、供应商热值、烟气测量和计算记录 | 天然气数量、单位、高位热值、计量期、设备、运行小时、实测排放或因子身份 | 经校准燃料表加烟气结果或文件化公认因子计算。将各期转换为 MJ GCV，并把排放链接到相同燃料清单 | MJ 和 kg | 仪表间隔及报告期 | 代表性报告年 | 服务纳入操作的全部场内燃烧 | 每 1 kg 参考流 | 仪表校准、供应商证书、烟气报告或因子出处、核对 |
+| `cp_packaging_release` | `inspection_packaging` | 包装投入和参考输出 | 包装领退料、标签数量、称量、检验和放行记录 | SKU、批次、毯子数量、产品净质量、纸箱质量、薄膜质量、标签数量/质量、不合格件、包装状态 | 经校准称量，加上核实组件质量的数量到质量换算。分别核对净放行产品和每种包装材料 | kg | 每个包装批次 | 代表性报告年 | 全部检验和包装线 | 每 1 kg 参考流 | 秤校准、组件规范、放行记录、包装核对 |
 
 ### 计算规则
 
@@ -539,6 +575,7 @@ status: candidate
 | `calc_water_volume_mass` | 水和废水记录 | 质量 = 实测体积乘以适用状态下文件化密度；保留原始体积 | 体积；密度；温度或声明状态 | kg | `iso-14048-2002` |
 | `calc_natural_gas_energy` | 天然气输入 | 能量 = 计量天然气数量乘以同报告期供应商高位热值 | 天然气数量；高位热值 | MJ GCV | `eu-textiles-bat-2022` |
 | `calc_mass_balance` | 材料和湿加工批次 | 核对输入 = 合格输出 + 废物 + 排放/移交 + 库存变化；调查并披露未解释差额 | 实测输入；输出；废物；移交；库存变化 | 批次平衡和未解释差额 | `eu-textiles-bat-2022`; `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

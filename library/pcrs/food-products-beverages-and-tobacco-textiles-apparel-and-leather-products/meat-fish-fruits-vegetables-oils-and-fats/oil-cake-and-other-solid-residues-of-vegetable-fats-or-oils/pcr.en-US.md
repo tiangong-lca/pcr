@@ -35,11 +35,11 @@ The concrete data package shall identify the oil-bearing species, extraction rou
 | How much | 1 kg of as-sold product at the producing mill gate |
 | How well | Conforms to the declared species, route, moisture, residual-oil, hull-content, treatment, contamination-control, and market-grade specifications |
 | How long or cycle | One production lot at mill-gate release; no service duration is assigned |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the declared as-sold reference product; dry-matter results are reported additionally and are not substituted silently for as-sold mass |
+| reference_flow_link | `reference_oil_cake` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Mustard oil press cake `1fb23bcc-f166-4b96-b451-56264a8af86a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The concrete data package shall identify the oil-bearing species, extraction rou
 | Required qualifiers | oil-bearing species and cultivar where material; extraction route; mechanical/solvent/combined route; solvent identity where used; dehulling and hull blending; moisture and dry-matter fraction; residual oil; treatment and toasting state; physical form; feed/food/technical grade; facility location; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The selected Tiangong flow is a representative exact-category identity for mustard mechanical press cake; another category-compatible Tiangong product flow shall be selected when the declared product is not mustard mechanical press cake.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the declared as-sold reference product; dry-matter results are reported additionally and are not substituted silently for as-sold mass
 
 ## 4. Measurement and Unit Rules
 
@@ -98,12 +100,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Oilseeds or oleaginous fruits cross the facility boundary with their upstream burdens. Lot mass and moisture are collected; oil content and foreign matter are collected when used for yield or quality calculations.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Category- and origin-specific oilseed or oleaginous-fruit product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured net received mass for lots attributable to the reporting production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -113,12 +117,14 @@ Oilseeds or oleaginous fruits cross the facility boundary with their upstream bu
 
 Electricity used for conveying, aspiration, cracking, dehulling, grinding, conditioning auxiliaries, and flaking is recorded from a dedicated meter or allocated shared meter.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Geography- and voltage-specific electricity product flow
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or allocated electricity for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -134,12 +140,14 @@ Electricity used for conveying, aspiration, cracking, dehulling, grinding, condi
 
 Prepared material is an internal intermediate quantified for yield and mass-balance control and passed to the declared extraction route.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Site-specific prepared oil-bearing material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated received mass less measured removed material and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_outputs`
@@ -151,12 +159,14 @@ Prepared material is an internal intermediate quantified for yield and mass-bala
 
 Foreign matter, damaged seeds, and non-saleable cleaning rejects leaving the foreground process are recorded by destination and treatment route.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Destination-specific biogenic or mixed preparation waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -168,12 +178,14 @@ Foreign matter, damaged seeds, and non-saleable cleaning rejects leaving the for
 
 Measured or permitted particulate releases from handling, drying, aspiration, and size reduction are recorded after control-device capture.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Size-fraction- and compartment-specific particulate matter elementary flow
 - Flow property / unit: Mass / kg
 - Amount rule: stack/fugitive measurement or documented engineering calculation for the reporting lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -189,12 +201,14 @@ Measured or permitted particulate releases from handling, drying, aspiration, an
 
 Prepared oil-bearing material entering the press is recorded as the route-specific mass-balance feed.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Site-specific prepared oil-bearing material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured press-feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -204,12 +218,14 @@ Prepared oil-bearing material entering the press is recorded as the route-specif
 
 Electricity and any conditioning heat attributable to pressing are recorded separately by utility in the source ledger and aggregated only for display.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Geography- and technology-specific electricity, steam, or fuel product flow
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: metered or allocated utility consumption for pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -225,12 +241,14 @@ Electricity and any conditioning heat attributable to pressing are recorded sepa
 
 Crude oil is a co-product of the shared extraction operation and is measured before downstream refining.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Oilseed-specific crude vegetable oil product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured crude-oil output corrected for documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -240,12 +258,14 @@ Crude oil is a co-product of the shared extraction operation and is measured bef
 
 Press cake leaving mechanical extraction is measured before drying, cooling, grinding, pelleting, or blending.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Oilseed-specific press-cake intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured press-cake output and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -265,12 +285,14 @@ Press cake leaving mechanical extraction is measured before drying, cooling, gri
 
 The mass and moisture of material entering solvent extraction are collected for the extraction and solvent balances.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Site-specific prepared flakes or pre-pressed cake intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured extractor feed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -280,12 +302,14 @@ The mass and moisture of material entering solvent extraction are collected for 
 
 Fresh organic solvent crossing the facility boundary is reported net of returned external solvent and separately from internal recovery and recirculation.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Declared extraction-solvent product flow, normally n-hexane where applicable
 - Flow property / unit: Mass / kg
 - Amount rule: purchased solvent minus inventory increase and externally returned solvent, reconciled with product, waste, and release records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
@@ -295,12 +319,14 @@ Fresh organic solvent crossing the facility boundary is reported net of returned
 
 Electricity, direct or indirect steam, fuel, cooling water, and other purchased utilities are recorded separately before normalization.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Geography- and technology-specific electricity, steam, fuel, and water product flows
 - Flow property / unit: Energy or mass / kWh, MJ, kg, or m3
 - Amount rule: metered or allocated utility consumption for extraction, distillation, condensation, recovery, and transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -316,12 +342,14 @@ Electricity, direct or indirect steam, fuel, cooling water, and other purchased 
 
 Desolventized crude oil is a co-product measured before storage or downstream refining.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Oilseed-specific crude vegetable oil product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured desolventized crude-oil output corrected for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -331,12 +359,14 @@ Desolventized crude oil is a co-product measured before storage or downstream re
 
 Solvent-laden or desolventized extracted solids are measured at the declared handoff to residue finishing; the exact state is disclosed.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Oilseed- and state-specific extracted-solids intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass, moisture, and solvent state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -348,12 +378,14 @@ Solvent-laden or desolventized extracted solids are measured at the declared han
 
 Condensate or treatment residues leaving the solvent loop are recorded by mass, solvent content, and treatment destination without netting them against recovered solvent.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Destination-specific solvent-bearing waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass and analytical or calculated solvent content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_balance`
@@ -365,12 +397,14 @@ Condensate or treatment residues leaving the solvent loop are recorded by mass, 
 
 Measured or mass-balance-derived releases are reported as the chemically specific elementary flow to air; n-hexane is not replaced by a generic VOC flow when it is the solvent used.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Chemically specific organic-solvent elementary flow to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack and fugitive release or solvent-balance residual, with method hierarchy disclosed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -386,12 +420,14 @@ Measured or mass-balance-derived releases are reported as the chemically specifi
 
 Press cake or extracted solids enter the finishing step in the state declared by the extraction process.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Oilseed- and route-specific extraction-residue intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass, moisture, residual oil, and solvent state where applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -401,12 +437,14 @@ Press cake or extracted solids enter the finishing step in the state declared by
 
 Steam, fuel, electricity, cooling water, and intentionally blended hulls or other additions are recorded separately in source records and by matched Tiangong flow in the concrete dataset.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Geography- and technology-specific utility or declared addition product flow
 - Flow property / unit: Energy or mass / kWh, MJ, kg, or m3
 - Amount rule: metered, weighed, or allocated input to desolventizing/toasting, drying, cooling, grinding, sizing, pelleting, storage, and loadout
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -422,12 +460,14 @@ Steam, fuel, electricity, cooling water, and intentionally blended hulls or othe
 
 The finished category product leaves the mill gate at the declared moisture, residual-oil, treatment, physical-form, and grade specification.
 
+Source basis — per 1,000 kg as-sold reference product. For batch reconciliation, verify the as-sold mass against weighbridge, bagging or loadout records. Divide the inventory for 1,000 kg by 1,000 to report 1 kg.
+
 - Selected flow: Mustard oil press cake `1fb23bcc-f166-4b96-b451-56264a8af86a` for the representative mustard mechanical route; otherwise the matched category-compatible Tiangong product flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1,000 kg as-sold reference product, supported by weighbridge, bagging, or loadout records
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -438,12 +478,14 @@ The finished category product leaves the mill gate at the declared moisture, res
 
 Off-specification solids and captured particulate matter leaving the process are reported by recovery, rework, sale, or disposal route; internally reworked material is tracked but not double-counted as an external output.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Destination-specific solid process-waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured external waste mass net of documented internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs`
@@ -455,12 +497,14 @@ Off-specification solids and captured particulate matter leaving the process are
 
 Particulate releases from drying, cooling, grinding, sizing, storage, and loadout are reported after abatement.
 
+Source basis — per 1,000 kg as-sold reference product.
+
 - Selected flow: Size-fraction- and compartment-specific particulate matter elementary flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or documented engineering calculation for the reporting lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg as-sold reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -481,11 +525,11 @@ Particulate releases from drying, cooling, grinding, sizing, storage, and loadou
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `oilseed_preparation` | received oil-bearing material | weighbridge, receipt, supplier, and laboratory records | lot_id; species; origin; supplier; gross_mass; tare_mass; moisture; oil_content_if_used; foreign_matter; receipt_time | calibrated weighbridge plus representative laboratory sample | kg; mass fraction | each incoming lot | same representative period as output | all oil-bearing material supplying the declared product | net lot mass assigned by production batch or documented inventory reconciliation | calibration record; sampling plan; laboratory method; supplier traceability |
-| `cp_utilities` | all included processes | electricity, steam, fuel, water, and additions | utility meter, invoice, and allocation records | meter_id; opening; closing; unit; fuel/addition mass; allocation_driver; process_id; timestamp | dedicated meter preferred; shared meter allocated by documented operating time, throughput, or engineering driver | source unit and converted kWh, MJ, kg, or m3 | at least monthly and for material batch campaigns | representative continuous 12-month period or documented campaign | all included equipment and utilities | sum dedicated use plus disclosed allocation of shared use; exclude unrelated production | meter calibration; invoices; allocation worksheet; conversion factors |
-| `cp_mass_outputs` | all included processes | intermediates, products, co-products, rejects, and stock | scale, stock, dispatch, and laboratory records | lot_id; flow_role; gross_mass; tare_mass; moisture; residual_oil_if_relevant; opening_stock; closing_stock; destination | calibrated scale, weighbridge, tank gauge, or validated mass balance | kg; mass fraction | each batch or transfer, reconciled monthly | same period as material and utility records | all included output and internal transfer points | sum external outputs and reconcile internal transfers and stock changes without double counting | calibration record; stock reconciliation; laboratory method; dispatch record |
-| `cp_solvent_balance` | `solvent_extraction` | solvent makeup, recovery, inventory, products, wastes, and releases | purchase, tank, recovery, emission, and analytical records | solvent_identity; purchased_mass; returned_mass; opening_stock; closing_stock; recovered_internal_mass; product_or_waste_solvent; measured_release | purchase and inventory records plus recovery meters and analytical tests | kg | each solvent receipt and at least monthly balance | full reporting period | complete solvent loop and emission points | calculate net external makeup and close the solvent balance; retain gross recovery separately | purchase invoice; tank calibration; analytical method; balance reconciliation |
-| `cp_air_emissions` | all included processes | particulate and organic-solvent releases | stack test, monitoring, leak-survey, and engineering-calculation records | source_id; pollutant; concentration; gas_flow; operating_time; fugitive_method; control_efficiency; detection_limit | compliant stack test, continuous/periodic monitoring, leak survey, or documented mass-balance/engineering method | kg and source measurement units | legal or permit frequency and each material route change | representative reporting period | all included point and fugitive sources | convert measured concentrations and activity to pollutant mass; do not substitute generic VOC for known solvent | test report; instrument calibration; permit report; method statement |
+| `cp_material_receipts` | `oilseed_preparation` | received oil-bearing material | weighbridge, receipt, supplier, and laboratory records | lot_id; species; origin; supplier; gross_mass; tare_mass; moisture; oil_content_if_used; foreign_matter; receipt_time | calibrated weighbridge plus representative laboratory sample. net lot mass assigned by production batch or documented inventory reconciliation | kg; mass fraction | each incoming lot | same representative period as output | all oil-bearing material supplying the declared product | per 1 kg reference flow | calibration record; sampling plan; laboratory method; supplier traceability |
+| `cp_utilities` | all included processes | electricity, steam, fuel, water, and additions | utility meter, invoice, and allocation records | meter_id; opening; closing; unit; fuel/addition mass; allocation_driver; process_id; timestamp | dedicated meter preferred; shared meter allocated by documented operating time, throughput, or engineering driver. sum dedicated use plus disclosed allocation of shared use; exclude unrelated production | source unit and converted kWh, MJ, kg, or m3 | at least monthly and for material batch campaigns | representative continuous 12-month period or documented campaign | all included equipment and utilities | per 1 kg reference flow | meter calibration; invoices; allocation worksheet; conversion factors |
+| `cp_mass_outputs` | all included processes | intermediates, products, co-products, rejects, and stock | scale, stock, dispatch, and laboratory records | lot_id; flow_role; gross_mass; tare_mass; moisture; residual_oil_if_relevant; opening_stock; closing_stock; destination | calibrated scale, weighbridge, tank gauge, or validated mass balance. sum external outputs and reconcile internal transfers and stock changes without double counting | kg; mass fraction | each batch or transfer, reconciled monthly | same period as material and utility records | all included output and internal transfer points | per 1 kg reference flow | calibration record; stock reconciliation; laboratory method; dispatch record |
+| `cp_solvent_balance` | `solvent_extraction` | solvent makeup, recovery, inventory, products, wastes, and releases | purchase, tank, recovery, emission, and analytical records | solvent_identity; purchased_mass; returned_mass; opening_stock; closing_stock; recovered_internal_mass; product_or_waste_solvent; measured_release | purchase and inventory records plus recovery meters and analytical tests. calculate net external makeup and close the solvent balance; retain gross recovery separately | kg | each solvent receipt and at least monthly balance | full reporting period | complete solvent loop and emission points | per 1 kg reference flow | purchase invoice; tank calibration; analytical method; balance reconciliation |
+| `cp_air_emissions` | all included processes | particulate and organic-solvent releases | stack test, monitoring, leak-survey, and engineering-calculation records | source_id; pollutant; concentration; gas_flow; operating_time; fugitive_method; control_efficiency; detection_limit | compliant stack test, continuous/periodic monitoring, leak survey, or documented mass-balance/engineering method. convert measured concentrations and activity to pollutant mass; do not substitute generic VOC for known solvent | kg and source measurement units | legal or permit frequency and each material route change | representative reporting period | all included point and fugitive sources | per 1 kg reference flow | test report; instrument calibration; permit report; method statement |
 | `cp_product_quality` | `residue_finishing` | reference-product quality and grade | release-lot laboratory, specification, and nonconformance records | lot_id; moisture; dry_matter; residual_oil; hull_content; protein_if_claimed; solvent_residue_if_relevant; physical_form; grade; intended_use; nonconformance | representative lot sampling and validated laboratory or specification method | mass fraction and declared units | each release lot or documented risk-based plan | same output lots as reference mass | all reference-product grades in scope | retain lot results; mass-weight averages may describe the reporting period but shall not erase grade differences | sampling plan; method identifier; laboratory competence; certificate of analysis |
 | `cp_prices_and_allocation` | `mechanical_extraction`; `solvent_extraction` | co-product allocation | invoice, contract, production, and representative market records | product_id; saleable_mass; price; currency; price_basis; contract_date; separation_point | audited sales records or representative market records at the common separation point | currency/kg as sold and dry matter | monthly or each contract period | same period as physical production | all saleable co-products receiving shared burdens | calculate mass and revenue shares on consistent moisture and price bases; document zero-price or non-saleable outputs | invoices; contracts; currency conversion; sensitivity worksheet |
 
@@ -498,6 +542,7 @@ Particulate releases from drying, cooling, grinding, sizing, storage, and loadou
 | `calc_mass_balance` | each process and total foreground | imbalance = inputs + opening stock - outputs - closing stock; investigate rather than forcing an unexplained residual to the reference product | measured product/waste masses; stock; measured emissions where material | signed imbalance and percentage of total measured input | `mass-balance-identity` |
 | `calc_net_solvent_makeup` | solvent-extraction route | net external solvent makeup = purchases + external receipts - external returns - inventory increase; reconcile with solvent in products, wastes, and releases while recording internal recovery separately | purchase/return records; opening/closing stock; product/waste tests; measured emissions | kg net makeup and solvent-balance closure | `epa-ap42-vegetable-oil-1995`; `mass-balance-identity` |
 | `calc_economic_allocation` | shared extraction burdens when physical allocation is not defensible | revenue share i = saleable mass i x representative price i / sum of saleable mass x price for all co-products at the separation point | co-product masses; contemporaneous comparable prices; moisture basis | allocation factor for each saleable co-product | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

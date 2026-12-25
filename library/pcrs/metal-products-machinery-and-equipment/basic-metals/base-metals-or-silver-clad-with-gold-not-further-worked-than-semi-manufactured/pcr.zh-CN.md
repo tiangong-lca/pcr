@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处 1 kg 合格产品净质量 |
 | How well | 符合声明的基体规范、金纯度或合金、金层位置和厚度、尺寸、结合完整性判据、表面质量及验收试验 |
 | How long or cycle | 工厂大门交付的一个生产批次；该产品为中间材料，不规定使用寿命 |
-| reference_flow_link | `cddd034b-762c-49e3-af56-109b23cfc982` |
+| reference_flow_link | `out_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 合格产品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 半制成而未进一步加工的镀金贱金属或银 `cddd034b-762c-49e3-af56-109b23cfc982` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 基体金属及合金；金纯度或合金；金质量及质量分数；包覆面和层厚；产品形态和尺寸；结合路线；热处理状态；表面质量；结合完整性和尺寸验收判据；各金属再生料含量；生产场址和地域；报告期；工厂大门交付形态 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失限定信息时，参考流定义不完整。
+
+产品及交付条件　`cddd034b-762c-49e3-af56-109b23cfc982`
+
+计量口径　1 kg 合格产品净质量
 
 ## 4. 计量与单位规则
 
@@ -103,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入批次的干基净质量，扣除包装和不可回收供应商皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_metal_balance`
@@ -118,7 +122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量发放到批次的干质量，并扣除退回的未用金带
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_metal_balance`
@@ -133,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于批次的计量电量；从 kWh 换算时保留精确单位换算记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meters`
@@ -148,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于已纳入热处理的气态天然气体积，并保留体积基准状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meters`
@@ -163,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于已纳入富氧加热操作的氧气体积，并保留纯度和体积基准状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meters`
@@ -178,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越前景边界的补充水和一次通过工艺水质量，不计内部循环量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -193,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入已纳入清洗操作的购入或配制氢氧化钠质量，按纯 NaOH 当量表示
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_records`
@@ -208,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：新补充润滑油加归属于批次的润滑油损失，扣除返回同一回路的回收油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lubricant_records`
@@ -226,12 +230,14 @@ sync_with: pcr.en-US.md
 
 验收合格产品为定量参考；不合格材料及包装不计入产品净质量。
 
+产出计量　计量通过声明的尺寸、结合完整性、组成和表面质量验收判据的产品净质量。
+
 - 选定流：半制成而未进一步加工的镀金贱金属或银 `cddd034b-762c-49e3-af56-109b23cfc982`
 - 流属性/单位：Mass / kg
-- 数量规则：计量通过声明的尺寸、结合完整性、组成和表面质量验收判据的产品净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_metal_balance`
@@ -248,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景边界的分类收集包金切边、下脚料和不合格件干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_metal_balance`
@@ -263,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景边界的废润滑油质量；若游离水单独计量，则扣除游离水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lubricant_records`
@@ -278,7 +284,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开前景过程的废水质量，并核对单独加入的水和移出的槽液存量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -295,7 +301,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用有记录的燃料碳含量和氧化数据，计量或计算归属于已纳入燃烧的场址直接化石源二氧化碳质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包金产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -312,15 +318,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_metal_balance` | `gold_cladding_and_finishing` | 铜基带、金带、合格产品和包金废料 | 地磅、校准秤、领料、退料和验收记录 | batch_id; material_id; alloy_or_purity; gross_mass; tare_mass; returned_mass; accepted_mass; scrap_mass; gold_layer_spec; calibration_id | 在统一干质量基准上核对供应商收货、批次领退料、产品验收和分类废料记录。 | kg | 每批 | 报告期内所有批次 | 声明场址内所有纳入的生产线 | 按批次汇总净投入和产出质量，再以报告期合格产品净质量归一化。 | 秤校准；材料证书；批次流转卡；验收及废料票据 |
-| `cp_energy_meters` | `gold_cladding_and_finishing` | 交流电、天然气和工业氧气 | 公用工程表计、分表、账单和生产日志 | meter_id; opening_reading; closing_reading; unit; reference_conditions; batch_or_period; downtime; shared_load_basis | 优先使用专用表计；否则核对场址总量，并仅按有记录的运行数据分配可直接归属份额。 | 电力 MJ；气体 m3 | 每个表计间隔和生产活动期 | 至少 12 个月的代表性报告期，或不足 12 个月的完整生产活动期 | 所有纳入的前景设备 | 扣除非生产及排除负荷，核对账单，并按合格产品质量归一化归属总量。 | 表计校准；账单核对；运行时间及生产日志 |
-| `cp_cleaning_records` | `gold_cladding_and_finishing` | 工艺用水、氢氧化钠和清洗废水 | 槽液批次表、化学品领用、水表、浓度测试和废水记录 | bath_id; water_makeup; NaOH_solution_mass; NaOH_concentration; rinse_water; wastewater_mass; pH; dissolved_metals; destination | 记录每次配槽、补加、排槽和漂洗；由溶液质量及实测浓度计算纯 NaOH 当量。 | kg | 每次槽液事件和表计间隔 | 报告期内所有清洗事件 | 所有纳入的清洗及漂洗工位 | 核对水和槽液存量，按期间汇总并以合格产品质量归一化。 | 表计校准；浓度分析；pH 和溶解金属结果；废物转移或排放记录 |
-| `cp_lubricant_records` | `gold_cladding_and_finishing` | 新增轧制油和废润滑油 | 仓储领用、油箱存量、回收返回和废物转移记录 | lubricant_id; formulation; opening_stock; additions; recovered_return; closing_stock; used_oil_mass; free_water; destination | 进行润滑油存量平衡，并单独称量离场废油。 | kg | 每次添加/移出及每月存量结算 | 报告期内所有润滑油事件 | 纳入的轧制和精整设备 | 新增消耗量等于期初存量加添加量减期末存量及单独返回的回收油；新增和废油输出分别归一化。 | 油箱校准；采购领用；回收及废物转移记录 |
-| `cp_direct_emissions` | `gold_cladding_and_finishing` | 直接化石源二氧化碳 | 燃料表计、燃料组成证书、烟气测量或经批准的场址质量平衡记录 | fuel_volume_or_mass; reference_conditions; carbon_content; fossil_fraction; oxidation_fraction; measured_CO2; method_id | 优先采用代表性烟气测量；否则根据采集的燃料量和供应商特定碳数据计算，并保留公式和全部系数。 | kg CO2 | 每次测试活动或每个报告期计算 | 报告期内具有代表性的运行模式 | 所有纳入的直接燃烧设备 | 仅汇总纳入设备的直接化石源 CO2，并以合格产品质量归一化。 | 实验室或分析仪 QA；燃料证书；表计校准；计算复核 |
+| `cp_batch_metal_balance` | `gold_cladding_and_finishing` | 铜基带、金带、合格产品和包金废料 | 地磅、校准秤、领料、退料和验收记录 | batch_id; material_id; alloy_or_purity; gross_mass; tare_mass; returned_mass; accepted_mass; scrap_mass; gold_layer_spec; calibration_id | 在统一干质量基准上核对供应商收货、批次领退料、产品验收和分类废料记录。按批次汇总净投入和产出质量，再以报告期合格产品净质量归一化。 | kg | 每批 | 报告期内所有批次 | 声明场址内所有纳入的生产线 | 每 1 kg 参考流 | 秤校准；材料证书；批次流转卡；验收及废料票据 |
+| `cp_energy_meters` | `gold_cladding_and_finishing` | 交流电、天然气和工业氧气 | 公用工程表计、分表、账单和生产日志 | meter_id; opening_reading; closing_reading; unit; reference_conditions; batch_or_period; downtime; shared_load_basis | 优先使用专用表计；否则核对场址总量，并仅按有记录的运行数据分配可直接归属份额。扣除非生产及排除负荷，核对账单，并按合格产品质量归一化归属总量。 | 电力 MJ；气体 m3 | 每个表计间隔和生产活动期 | 至少 12 个月的代表性报告期，或不足 12 个月的完整生产活动期 | 所有纳入的前景设备 | 每 1 kg 参考流 | 表计校准；账单核对；运行时间及生产日志 |
+| `cp_cleaning_records` | `gold_cladding_and_finishing` | 工艺用水、氢氧化钠和清洗废水 | 槽液批次表、化学品领用、水表、浓度测试和废水记录 | bath_id; water_makeup; NaOH_solution_mass; NaOH_concentration; rinse_water; wastewater_mass; pH; dissolved_metals; destination | 记录每次配槽、补加、排槽和漂洗；由溶液质量及实测浓度计算纯 NaOH 当量。核对水和槽液存量，按期间汇总并以合格产品质量归一化。 | kg | 每次槽液事件和表计间隔 | 报告期内所有清洗事件 | 所有纳入的清洗及漂洗工位 | 每 1 kg 参考流 | 表计校准；浓度分析；pH 和溶解金属结果；废物转移或排放记录 |
+| `cp_lubricant_records` | `gold_cladding_and_finishing` | 新增轧制油和废润滑油 | 仓储领用、油箱存量、回收返回和废物转移记录 | lubricant_id; formulation; opening_stock; additions; recovered_return; closing_stock; used_oil_mass; free_water; destination | 进行润滑油存量平衡，并单独称量离场废油。新增消耗量等于期初存量加添加量减期末存量及单独返回的回收油；新增和废油输出分别归一化。 | kg | 每次添加/移出及每月存量结算 | 报告期内所有润滑油事件 | 纳入的轧制和精整设备 | 每 1 kg 参考流 | 油箱校准；采购领用；回收及废物转移记录 |
+| `cp_direct_emissions` | `gold_cladding_and_finishing` | 直接化石源二氧化碳 | 燃料表计、燃料组成证书、烟气测量或经批准的场址质量平衡记录 | fuel_volume_or_mass; reference_conditions; carbon_content; fossil_fraction; oxidation_fraction; measured_CO2; method_id | 优先采用代表性烟气测量；否则根据采集的燃料量和供应商特定碳数据计算，并保留公式和全部系数。仅汇总纳入设备的直接化石源 CO2，并以合格产品质量归一化。 | kg CO2 | 每次测试活动或每个报告期计算 | 报告期内具有代表性的运行模式 | 所有纳入的直接燃烧设备 | 每 1 kg 参考流 | 实验室或分析仪 QA；燃料证书；表计校准；计算复核 |
 
 ### 计算规则
 

@@ -35,11 +35,11 @@ status: candidate
 | How much | 1 kg 可销售零件净质量，不含运输包装 |
 | How well | 符合已声明的图纸、材料/合金、尺寸和公差、表面处理/涂层、配套产品接口、电气内容声明及放行检验准则 |
 | How long or cycle | 一次工厂大门交付；零件层级不计入使用阶段服务期限，任何所需耐久性或循环额定值均须作为产品限定信息声明 |
-| reference_flow_link | 一千克成品照明设备零件输出 `finished_lighting_part` |
+| reference_flow_link | `finished_lighting_part` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 成品照明设备零件 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ status: candidate
 构建前景数据包时，`必需限定信息` 中的每一项均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少必需限定信息时，该数据包的参考流不完整。
 
 Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 state-100 候选项进行了直接读取，但未找到精确的参考产品流。排名最高的候选项以 `classification_mismatch` 被拒绝，理由为：该公开流是铝/铝合金条、杆和型材（CPC 41532），并非所分配类别中的照明设备成品零件。其余候选项同样属于上游铝材料或无关铝产品，因此 `finished_lighting_part` 继续明确标记为未解决。
+
+产品及交付条件　一千克成品照明设备零件输出 `finished_lighting_part`
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录投入生产批次的交付板材质量，扣除未使用而退回库存的坯料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_batch_records`
@@ -121,7 +123,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录分表电量；如无分表，则按已记录的机器时间从完成核对的生产区电表分配至所声明批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -136,7 +138,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录加入批次的新鲜浓缩液和补加液，不含内部循环液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_fluid_records`
@@ -159,7 +161,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录转出加工过程的合格和不合格零件实测质量，并单独标记合格转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_records`
@@ -176,7 +178,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录离开过程的称量铝废料，扣除直接返回同一批次的清洁材料；声明污染情况和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_waste_records`
@@ -191,7 +193,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录退出使用并转移出过程的质量，不含仍在系统内循环的切削液库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_waste_records`
@@ -214,7 +216,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录进入表面处理批次的合格零件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_records`
@@ -229,7 +231,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录进入表面处理过程的新鲜水和补加工艺用水，不含内部循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_material_records`
@@ -244,7 +246,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：根据采购和补加记录计算并记录 100% 氢氧化钠当量质量；同时保留供应溶液质量和浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_material_records`
@@ -259,7 +261,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录从库存投加的新鲜粉末，不含在同一前景过程内循环的回收粉末；声明树脂和颜料体系
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_material_records`
@@ -274,7 +276,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录分表电量；如无分表，则按有据可查的运行时间和产量从完成核对的生产线电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -297,7 +299,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录固化并冷却后从涂装线转出的干燥零件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_records`
@@ -314,7 +316,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录内部回用后离开过程的实测废水质量，并保留 pH、溶解金属信息和处理去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_output_records`
@@ -329,7 +331,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录转移去处理或处置的粉末涂装废弃物称量质量，扣除返回涂料进料的粉末
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_output_records`
@@ -352,7 +354,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录进入最终检验的干燥净质量，并与合格、返工和不合格结果核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_records`
@@ -367,7 +369,7 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 - 数量规则：记录检验分表电量；如无分表，则按有据可查的检验时间从完成核对的试验区电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -385,12 +387,14 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 
 验收合格零件在工厂大门处离开前景系统。尚未确认精确的公共 state-100 参考产品 UUID，因此最终数据集须在发布前创建或解析产品特定流。
 
+产出计量　作为参考流归一化输出，验收合格产品净质量正好为 1 kg。
+
 - 选定流：成品照明设备零件
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：作为参考流归一化输出，验收合格产品净质量正好为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 验收合格的成品照明设备零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-pef-recommendation-2021-2279`
@@ -410,18 +414,20 @@ Tiangong 审计回执 `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` 对五个公开 sta
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch_records` | `metal_part_fabrication` | 铝板材投入 | 采购收货单加批次领退料记录 | material UUID; alloy; temper; thickness; recycled-content basis; supplier; issued mass; returned mass; batch id; timestamp | 将经校准的收货或库存秤记录与生产领料和退料记录核对 | kg | 每批收货和生产批次 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每个制造场址和所声明零件族 | 汇总参考产品批次净领料质量，再按合格净输出质量归一化 | 秤校准；材料证书；供应商批号；库存核对；异常记录 |
-| `cp_energy_records` | `metal_part_fabrication`; `surface_preparation_and_coating`; `inspection_and_release` | 电力投入 | 生产电力计量与分配记录 | meter id; opening and closing reading; multiplier; operating time; line state; batch id; electricity supplier and grid geography | 优先分表计量；否则核对场址总表，并按有据可查的机器/生产线/试验时间和负荷分配 | kWh and MJ | 每批或每班；每月核表 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每个场址和过程区域 | 有计量时扣除空闲/非生产负荷，仅分配剩余共享负荷，将 kWh 换算为 MJ，并按合格质量归一化 | 电表校准；发票；电表核对；停机记录；分配工作表 |
-| `cp_cutting_fluid_records` | `metal_part_fabrication` | 切削液投入 | 采购、领用与库存记录 | product identity; concentrate mass; make-up mass; dilution water; opening and closing inventory; recirculation status; batch id | 核对采购、领用和库存记录；排除仍在内部循环的流体 | kg | 每次加液和废液转移 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每套机加工系统 | 新鲜流体净加入量除以合格参考产品质量 | 产品安全/技术说明；库存核对；批次记录 |
-| `cp_intermediate_transfer_records` | `metal_part_fabrication`; `surface_preparation_and_coating` | 内部零件输出与投入 | 转移单与工单记录 | part id; source process; destination process; accepted mass; rejected mass; rework mass; timestamp | 在每个过程转移点称量，或采用经验证的件数到质量换算 | kg | 每批转移 | 完整生产期 | 每个前景过程边界 | 核对源过程输出与目标过程投入，并解释时间或库存差异 | 秤校准；转移单；工单核对；返工记录 |
-| `cp_fabrication_waste_records` | `metal_part_fabrication` | 铝废料和废切削液 | 转移、联单与暂存记录 | waste UUID; container tare/gross/net mass; alloy/contamination; coolant type; destination; manifest/receipt; batch link | 称量每个转移容器并核对暂存量变化 | kg | 每次容器转移并每月盘存 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每个场址和废物去向 | 期初库存加产生量减期末库存和退回量，再按合格产品质量归一化 | 秤校准；废物转移单；回收/处理凭证；库存核对 |
-| `cp_surface_material_records` | `surface_preparation_and_coating` | 工艺用水、氢氧化钠、粉末涂料 | 计量、采购、领用与槽液记录 | meter readings; chemical product mass; active concentration; powder issue/return; recovered powder; bath id; batch id | 计量用水，并核对化学品/涂料采购、领用、退回和槽液记录 | kg and concentration fraction | 每批或每次槽液添加；每班记录水表 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每条处理和涂装线 | 仅计新鲜边界投入；供应溶液质量乘经验证质量分数计算活性 NaOH 质量；按合格输出质量归一化 | 表/秤校准；化学品证书；浓度检测；库存与槽液记录 |
-| `cp_surface_output_records` | `surface_preparation_and_coating` | 清洗废水和粉末涂装废弃物 | 排放、废物转移与回收记录 | wastewater mass/volume; density; pH; dissolved-metal indicator; treatment destination; powder waste net mass; recovered powder; batch/date | 计量废水或记录槽车/储槽转移；称量粉末废物；核对内部回用和回收 | kg | 每次排放或废物转移；每月核对 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每条生产线、处理路线和去向 | 内部回用/回收后的外部净废物输出，按合格输出质量归一化 | 表/秤校准；实验室结果；废物转移单；处理凭证；回收核对 |
-| `cp_release_records` | `inspection_and_release` | 检验投入和合格参考产品 | 生产与放行检验记录 | part id; input mass/count; inspected count; accepted count/mass; rework; reject; drawing revision; inspection criteria; timestamp | 使用经校准的秤或经验证的件数到质量换算及受控检验记录 | kg and item count | 每个生产批次 | 完整生产期 | 每个场址和零件号 | 核对投入与合格、返工和不合格结果；所有交换按合格净质量归一化 | 秤校准；检验计划；签署的放行记录；不合格与返工记录 |
+| `cp_material_batch_records` | `metal_part_fabrication` | 铝板材投入 | 采购收货单加批次领退料记录 | material UUID; alloy; temper; thickness; recycled-content basis; supplier; issued mass; returned mass; batch id; timestamp | 将经校准的收货或库存秤记录与生产领料和退料记录核对。汇总参考产品批次净领料质量，再按合格净输出质量归一化 | kg | 每批收货和生产批次 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每个制造场址和所声明零件族 | 每 1 kg 参考流 | 秤校准；材料证书；供应商批号；库存核对；异常记录 |
+| `cp_energy_records` | `metal_part_fabrication`; `surface_preparation_and_coating`; `inspection_and_release` | 电力投入 | 生产电力计量与分配记录 | meter id; opening and closing reading; multiplier; operating time; line state; batch id; electricity supplier and grid geography | 优先分表计量；否则核对场址总表，并按有据可查的机器/生产线/试验时间和负荷分配。有计量时扣除空闲/非生产负荷，仅分配剩余共享负荷，将 kWh 换算为 MJ，并按合格质量归一化 | kWh and MJ | 每批或每班；每月核表 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每个场址和过程区域 | 每 1 kg 参考流 | 电表校准；发票；电表核对；停机记录；分配工作表 |
+| `cp_cutting_fluid_records` | `metal_part_fabrication` | 切削液投入 | 采购、领用与库存记录 | product identity; concentrate mass; make-up mass; dilution water; opening and closing inventory; recirculation status; batch id | 核对采购、领用和库存记录；排除仍在内部循环的流体。新鲜流体净加入量除以合格参考产品质量 | kg | 每次加液和废液转移 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每套机加工系统 | 每 1 kg 参考流 | 产品安全/技术说明；库存核对；批次记录 |
+| `cp_intermediate_transfer_records` | `metal_part_fabrication`; `surface_preparation_and_coating` | 内部零件输出与投入 | 转移单与工单记录 | part id; source process; destination process; accepted mass; rejected mass; rework mass; timestamp | 在每个过程转移点称量，或采用经验证的件数到质量换算。核对源过程输出与目标过程投入，并解释时间或库存差异 | kg | 每批转移 | 完整生产期 | 每个前景过程边界 | 每 1 kg 参考流 | 秤校准；转移单；工单核对；返工记录 |
+| `cp_fabrication_waste_records` | `metal_part_fabrication` | 铝废料和废切削液 | 转移、联单与暂存记录 | waste UUID; container tare/gross/net mass; alloy/contamination; coolant type; destination; manifest/receipt; batch link | 称量每个转移容器并核对暂存量变化。期初库存加产生量减期末库存和退回量，再按合格产品质量归一化 | kg | 每次容器转移并每月盘存 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每个场址和废物去向 | 每 1 kg 参考流 | 秤校准；废物转移单；回收/处理凭证；库存核对 |
+| `cp_surface_material_records` | `surface_preparation_and_coating` | 工艺用水、氢氧化钠、粉末涂料 | 计量、采购、领用与槽液记录 | meter readings; chemical product mass; active concentration; powder issue/return; recovered powder; bath id; batch id | 计量用水，并核对化学品/涂料采购、领用、退回和槽液记录。仅计新鲜边界投入；供应溶液质量乘经验证质量分数计算活性 NaOH 质量；按合格输出质量归一化 | kg and concentration fraction | 每批或每次槽液添加；每班记录水表 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每条处理和涂装线 | 每 1 kg 参考流 | 表/秤校准；化学品证书；浓度检测；库存与槽液记录 |
+| `cp_surface_output_records` | `surface_preparation_and_coating` | 清洗废水和粉末涂装废弃物 | 排放、废物转移与回收记录 | wastewater mass/volume; density; pH; dissolved-metal indicator; treatment destination; powder waste net mass; recovered powder; batch/date | 计量废水或记录槽车/储槽转移；称量粉末废物；核对内部回用和回收。内部回用/回收后的外部净废物输出，按合格输出质量归一化 | kg | 每次排放或废物转移；每月核对 | 至少 12 个代表性月份；短期生产则覆盖整个生产期 | 每条生产线、处理路线和去向 | 每 1 kg 参考流 | 表/秤校准；实验室结果；废物转移单；处理凭证；回收核对 |
+| `cp_release_records` | `inspection_and_release` | 检验投入和合格参考产品 | 生产与放行检验记录 | part id; input mass/count; inspected count; accepted count/mass; rework; reject; drawing revision; inspection criteria; timestamp | 使用经校准的秤或经验证的件数到质量换算及受控检验记录。核对投入与合格、返工和不合格结果；所有交换按合格净质量归一化 | kg and item count | 每个生产批次 | 完整生产期 | 每个场址和零件号 | 每 1 kg 参考流 | 秤校准；检验计划；签署的放行记录；不合格与返工记录 |
 
 ### 计算规则
 

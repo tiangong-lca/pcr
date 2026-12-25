@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格产品质量 |
 | How well | 符合所声明分割形式、温度、卫生、组成和验收规格且未冻结的食品级山羊肉 |
 | How long or cycle | 一个完成至出厂的生产批次；不规定使用阶段持续时间 |
-| reference_flow_link | `packaging_dispatch` 的净合格鲜或冷藏山羊肉输出 |
+| reference_flow_link | `reference_goat_meat_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 山羊肉，新鲜或冷藏 `20b4b0eb-d827-48d9-b744-d54842ba57ef` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 山羊物种；胴体或分割描述；带骨或去骨状态；鲜或冷藏状态；出厂温度；净产品质量；批次和设施；屠宰与分割路线；包装配置；生产期 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。
+
+产品及交付条件　`packaging_dispatch` 的净合格鲜或冷藏山羊肉输出
 
 ## 4. 计量与单位规则
 
@@ -101,13 +103,15 @@ sync_with: pcr.en-US.md
 
 活山羊作为一个畜产品输入跨越屠宰场边界；称量合格群体并保留来源与头数记录。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：Live goat
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格活山羊质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 计量接收、待宰和屠宰用水，排除分配给后续消毒的水。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：实测接收与屠宰用水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -131,13 +137,15 @@ sync_with: pcr.en-US.md
 
 将活畜处理和屠宰设备电力与后续阶段分开计量或因果分配。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：Electricity, low voltage, at slaughterhouse
 - 流属性/单位：Energy / kWh
 - 数量规则：实测或因果分配的接收与屠宰电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -154,13 +162,15 @@ sync_with: pcr.en-US.md
 
 屠宰放血后的胴体进入整理；用校准轨道秤或批次称重取得质量。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：Bled goat carcass
 - 流属性/单位：Mass / kg
 - 数量规则：实测放血山羊胴体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -169,13 +179,15 @@ sync_with: pcr.en-US.md
 
 单独收集并送往已声明技术加工路线的山羊血作为一个具体共产品称重。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：Goat blood for technical processing
 - 流属性/单位：Mass / kg
 - 数量规则：实测单独收集的山羊血质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -186,13 +198,15 @@ sync_with: pcr.en-US.md
 
 接收和待宰区移除的山羊粪便须单独称量并关联实际接收处理。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：Goat manure
 - 流属性/单位：Mass / kg
 - 数量规则：实测移除粪便质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -201,13 +215,15 @@ sync_with: pcr.en-US.md
 
 整理前判废的整只山羊作为具体动物组织废物记录，不与合格活体输入相抵。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：Condemned whole goat carcass
 - 流属性/单位：Mass / kg
 - 数量规则：实测整只判废胴体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -216,13 +232,15 @@ sync_with: pcr.en-US.md
 
 山羊屠宰间实际收集的废水在混合或处理前作为一个具体废物流计量；产生的待宰区冲洗水须另行报告。
 
+原始记录基准　每 kg 放血山羊胴体输出。
+
 - 选定流：Wastewater from goat slaughter hall
 - 流属性/单位：Volume / m3
 - 数量规则：实测山羊屠宰间废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放血山羊胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception_slaughter`
 - 来源：`jrc-sa-bref-2024`
@@ -243,13 +261,15 @@ Output:
 
 本卡记录“放血山羊胴体输入”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Bled goat carcass
 - 流属性/单位： Mass / kg
 - 数量规则：实测进入整理过程的放血山羊胴体质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -258,13 +278,15 @@ Output:
 
 本卡记录“胴体整理工艺水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流：过程用水
 - 流属性/单位： Volume / m3
 - 数量规则：实测胴体整理用水体积
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -273,13 +295,15 @@ Output:
 
 本卡记录“胴体整理电力”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Electricity, low voltage, at slaughterhouse
 - 流属性/单位： Energy / kWh
 - 数量规则：实测或按因果关系分配的胴体整理电力
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -296,13 +320,15 @@ Output:
 
 本卡记录“整理后山羊胴体”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Dressed goat carcass
 - 流属性/单位： Mass / kg
 - 数量规则：实测合格整理后胴体质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -311,13 +337,15 @@ Output:
 
 本卡记录“食用山羊肝”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Goat liver, edible
 - 流属性/单位： Mass / kg
 - 数量规则：实测合格食用山羊肝质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -326,13 +354,15 @@ Output:
 
 本卡记录“食用山羊心”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Goat heart, edible
 - 流属性/单位： Mass / kg
 - 数量规则：实测合格食用山羊心质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -341,13 +371,15 @@ Output:
 
 本卡记录“山羊皮”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Goat hide
 - 流属性/单位： Mass / kg
 - 数量规则：实测山羊皮质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -358,13 +390,15 @@ Output:
 
 本卡单独记录山羊胃内容物；须与肠内容物分别称量并保留处理去向。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Goat stomach contents
 - 流属性/单位： Mass / kg
 - 数量规则： 实测山羊胃内容物废物质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -373,13 +407,15 @@ Output:
 
 本卡单独记录山羊肠内容物，并在处理前作为一个具体废物交换称量。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Goat intestinal contents
 - 流属性/单位： Mass / kg
 - 数量规则： 实测山羊肠内容物废物质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -388,13 +424,15 @@ Output:
 
 本卡记录“判废山羊内脏”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Condemned goat viscera
 - 流属性/单位： Mass / kg
 - 数量规则：实测判废山羊内脏质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -403,13 +441,15 @@ Output:
 
 本卡记录“胴体整理废水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 整理后山羊胴体输出。
+
 - 选定流： Wastewater from goat carcass dressing
 - 流属性/单位： Volume / m3
 - 数量规则：实测胴体整理废水体积
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 kg 整理后山羊胴体输出
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_carcass_dressing`
 - 来源： `jrc-sa-bref-2024`
@@ -429,13 +469,15 @@ Output:
 
 本卡记录“整理后山羊胴体输入”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流： Dressed goat carcass
 - 流属性/单位： Mass / kg
 - 数量规则：实测进入分割过程的整理后胴体质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -444,13 +486,15 @@ Output:
 
 本卡记录“分割间工艺水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流：过程用水
 - 流属性/单位： Volume / m3
 - 数量规则：实测分割间工艺水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -459,13 +503,15 @@ Output:
 
 本卡记录“分割与去骨电力”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流： Electricity, low voltage, at slaughterhouse
 - 流属性/单位： Energy / kWh
 - 数量规则：实测或按因果关系分配的分割与去骨电力
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -482,13 +528,15 @@ Output:
 
 本卡记录“未冷却合格山羊肉”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流： Goat meat cuts, unchilled
 - 流属性/单位： Mass / kg
 - 数量规则：实测合格未冷却山羊肉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -497,13 +545,15 @@ Output:
 
 本卡记录“进一步加工用山羊骨”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流： Goat bones for further processing
 - 流属性/单位： Mass / kg
 - 数量规则：实测分离山羊骨质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -512,13 +562,15 @@ Output:
 
 本卡记录“炼制用山羊脂肪”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流： Goat fat for rendering
 - 流属性/单位： Mass / kg
 - 数量规则：实测送往炼制的山羊脂肪修边料质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -529,13 +581,15 @@ Output:
 
 本卡记录“判废山羊肉修边料”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流： Condemned goat meat trimmings
 - 流属性/单位： Mass / kg
 - 数量规则：实测判废山羊肉修边料质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -544,13 +598,15 @@ Output:
 
 本卡记录“分割间废水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 未冷却合格山羊肉输出。
+
 - 选定流： Wastewater from goat-meat cutting
 - 流属性/单位： Volume / m3
 - 数量规则：实测分割间废水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 未冷却合格山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cutting_deboning`
 - 来源： `jrc-sa-bref-2024`
@@ -569,13 +625,15 @@ Output:
 
 本卡记录“未冷却山羊肉输入”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 合格鲜或冷藏山羊肉输出。
+
 - 选定流： Goat meat cuts, unchilled
 - 流属性/单位： Mass / kg
 - 数量规则：实测进入温控过程的未冷却山羊肉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 合格鲜或冷藏山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_storage`
 - 来源： `jrc-sa-bref-2024`
@@ -584,13 +642,15 @@ Output:
 
 本卡记录“冷却电力”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 合格鲜或冷藏山羊肉输出。
+
 - 选定流： Electricity, low voltage, at slaughterhouse
 - 流属性/单位： Energy / kWh
 - 数量规则：实测或按因果关系分配的冷却与冷藏电力
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 合格鲜或冷藏山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_storage`
 - 来源： `jrc-sa-bref-2024`
@@ -599,13 +659,15 @@ Output:
 
 本卡记录“制冷除霜水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 合格鲜或冷藏山羊肉输出。
+
 - 选定流：过程用水
 - 流属性/单位： Volume / m3
 - 数量规则：实际使用时实测制冷除霜水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 合格鲜或冷藏山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_storage`
 - 来源： `jrc-sa-bref-2024`
@@ -614,13 +676,15 @@ Output:
 
 本卡记录“氨制冷剂补充量”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 合格鲜或冷藏山羊肉输出。
+
 - 选定流： Ammonia, anhydrous, refrigerant grade
 - 流属性/单位： Mass / kg
 - 数量规则：实测氨制冷剂补充质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 合格鲜或冷藏山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_storage`
 - 来源： `jrc-sa-bref-2024`
@@ -637,13 +701,15 @@ Output:
 
 本卡记录“合格鲜或冷藏山羊肉”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 合格鲜或冷藏山羊肉输出。
+
 - 选定流： Goat meat before packaging
 - 流属性/单位： Mass / kg
 - 数量规则：实测合格鲜或冷藏山羊肉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 合格鲜或冷藏山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_storage`
 - 来源： `un-cpc-3-0-21116`; `jrc-sa-bref-2024`
@@ -654,13 +720,15 @@ Output:
 
 本卡记录“制冷除霜废水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 合格鲜或冷藏山羊肉输出。
+
 - 选定流： Wastewater from refrigeration defrosting
 - 流属性/单位： Volume / m3
 - 数量规则：实测制冷除霜废水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 合格鲜或冷藏山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_storage`
 - 来源： `jrc-sa-bref-2024`
@@ -671,13 +739,15 @@ Output:
 
 本卡记录“排放至空气的氨制冷剂”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 合格鲜或冷藏山羊肉输出。
+
 - 选定流：氨，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算排放至空气的氨制冷剂损失
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 合格鲜或冷藏山羊肉输出
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_chilling_storage`
 - 来源： `jrc-sa-bref-2024`
@@ -696,13 +766,15 @@ Output:
 
 本卡记录“消毒工艺水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：过程用水
 - 流属性/单位： Volume / m3
 - 数量规则：实测消毒用水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -711,13 +783,15 @@ Output:
 
 本卡记录“消毒电力”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流： Electricity, low voltage, at slaughterhouse
 - 流属性/单位： Energy / kWh
 - 数量规则：实测或按因果关系分配的消毒电力
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -726,13 +800,15 @@ Output:
 
 本卡记录“消毒用外购蒸汽”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：外购蒸汽
 - 流属性/单位： Energy / MJ
 - 数量规则：实测供应至消毒过程的外购蒸汽量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -741,13 +817,15 @@ Output:
 
 本卡记录“消毒用外购热水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：外购热水
 - 流属性/单位： Energy / MJ
 - 数量规则：实测供应至消毒过程的外购热水能量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -756,13 +834,15 @@ Output:
 
 本卡记录“消毒供热用天然气”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：天然气
 - 流属性/单位： Energy / MJ
 - 数量规则：实测消毒供热的天然气能量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -771,13 +851,15 @@ Output:
 
 本卡记录“消毒供热用柴油”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：柴油燃料
 - 流属性/单位： Energy / MJ
 - 数量规则：实测消毒供热的柴油能量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -786,13 +868,15 @@ Output:
 
 本卡记录“消毒供热用 LPG”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：液化石油气
 - 流属性/单位： Energy / MJ
 - 数量规则：实测消毒供热的 LPG 能量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -801,13 +885,15 @@ Output:
 
 本卡记录“氢氧化钠清洗制剂”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流： Sodium hydroxide cleaning formulation
 - 流属性/单位： Mass / kg
 - 数量规则：实测供应的氢氧化钠制剂质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -816,13 +902,15 @@ Output:
 
 本卡记录“过氧乙酸消毒制剂”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流： Peracetic acid disinfectant formulation
 - 流属性/单位： Mass / kg
 - 数量规则：实测供应的过氧乙酸制剂质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -841,13 +929,15 @@ Output:
 
 本卡记录“消毒废水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流： Wastewater from slaughterhouse sanitation
 - 流属性/单位： Volume / m3
 - 数量规则：实测消毒废水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
-- 基准类型： 过程输出 (`process_output`)
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cleaning_sanitation`
 - 来源： `jrc-sa-bref-2024`
@@ -858,12 +948,14 @@ Output:
 
 本卡记录“天然气燃烧化石二氧化碳”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算或实测天然气燃烧的化石二氧化碳
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 燃料清单 (`fuel_inventory`)
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cleaning_sanitation`
@@ -873,12 +965,14 @@ Output:
 
 本卡记录“天然气燃烧氮氧化物”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算或实测天然气燃烧的氮氧化物
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 燃料清单 (`fuel_inventory`)
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cleaning_sanitation`
@@ -888,12 +982,14 @@ Output:
 
 本卡记录“柴油燃烧化石二氧化碳”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算或实测柴油燃烧的化石二氧化碳
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 燃料清单 (`fuel_inventory`)
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cleaning_sanitation`
@@ -903,12 +999,14 @@ Output:
 
 本卡记录“柴油燃烧氮氧化物”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算或实测柴油燃烧的氮氧化物
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 燃料清单 (`fuel_inventory`)
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cleaning_sanitation`
@@ -918,12 +1016,14 @@ Output:
 
 本卡记录“柴油燃烧细颗粒物”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算或实测柴油燃烧的初级 PM2.5
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 燃料清单 (`fuel_inventory`)
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cleaning_sanitation`
@@ -933,12 +1033,14 @@ Output:
 
 本卡记录“LPG 燃烧化石二氧化碳”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算或实测 LPG 燃烧的化石二氧化碳
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 燃料清单 (`fuel_inventory`)
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cleaning_sanitation`
@@ -948,12 +1050,14 @@ Output:
 
 本卡记录“LPG 燃烧氮氧化物”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 kg 所服务参考产品当量生产。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：计算或实测 LPG 燃烧的氮氧化物
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 kg 所服务参考产品当量生产
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 燃料清单 (`fuel_inventory`)
 - 证据类型： 采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cleaning_sanitation`
@@ -972,13 +1076,15 @@ Output:
 
 本卡记录“均质屠宰场废水”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 m3 已处理均质废水。
+
 - 选定流： Equalized goat-slaughterhouse wastewater
 - 流属性/单位： Volume / m3
 - 数量规则：实测进入场内处理的废水体积
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 m3 已处理均质废水
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_onsite_wastewater`
 - 来源： `jrc-sa-bref-2024`
@@ -995,13 +1101,15 @@ Output:
 
 本卡记录“屠宰场废水处理污泥”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 m3 已处理均质废水。
+
 - 选定流： Sludge from slaughterhouse wastewater treatment
 - 流属性/单位： Mass / kg
 - 数量规则：实测脱水废水污泥质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 m3 已处理均质废水
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_onsite_wastewater`
 - 来源： `jrc-sa-bref-2024`
@@ -1012,13 +1120,15 @@ Output:
 
 本卡记录“排放至水体的化学需氧量”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 m3 已处理均质废水。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位： Mass / kg
 - 数量规则：计算处理后出水排放的 COD 质量
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 m3 已处理均质废水
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_onsite_wastewater`
 - 来源： `jrc-sa-bref-2024`
@@ -1027,13 +1137,15 @@ Output:
 
 本卡记录“排放至水体的总氮”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 m3 已处理均质废水。
+
 - 选定流： Nitrogen, total, to water
 - 流属性/单位： Mass / kg
 - 数量规则：计算处理后出水排放的总氮质量
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 m3 已处理均质废水
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_onsite_wastewater`
 - 来源： `jrc-sa-bref-2024`
@@ -1042,13 +1154,15 @@ Output:
 
 本卡记录“排放至水体的总磷”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 m3 已处理均质废水。
+
 - 选定流： Phosphorus, total, to water
 - 流属性/单位： Mass / kg
 - 数量规则：计算处理后出水排放的总磷质量
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 m3 已处理均质废水
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_onsite_wastewater`
 - 来源： `jrc-sa-bref-2024`
@@ -1057,13 +1171,15 @@ Output:
 
 本卡记录“废水处理生物源甲烷”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+原始记录基准　每 m3 已处理均质废水。
+
 - 选定流：生物源甲烷，排入空气
 - 流属性/单位： Mass / kg
 - 数量规则：实测或计算废水处理释放的生物源甲烷
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 技术特定 (`technology_specific`）
-- 归一化基准： 每 m3 已处理均质废水
-- 基准类型： 过程输出 (`process_output`）
+- 归一化基准： 每 1 kg 参考流
+- 基准类型： 参考流（`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_onsite_wastewater`
 - 来源： `jrc-sa-bref-2024`
@@ -1083,7 +1199,7 @@ Output:
 - 数量规则：实测进入包装过程的合格肉质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1098,7 +1214,7 @@ Output:
 - 数量规则：根据数量和实测空单件质量计算使用的聚乙烯膜质量
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1113,7 +1229,7 @@ Output:
 - 数量规则：计算分配给参考产品的瓦楞纸箱质量
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1128,7 +1244,7 @@ Output:
 - 数量规则：根据数量和实测单件质量计算使用的纸标签质量
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1143,7 +1259,7 @@ Output:
 - 数量规则： 实测或按因果关系分配的 包装 电力
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1161,12 +1277,14 @@ Output:
 
 本卡记录“参考鲜或冷藏山羊肉输出”这一具体交换；数量按所列规则及采集协议取得并保留可追溯记录。
 
+产出计量　将合格净鲜或冷藏山羊肉质量归一化为恰好 1 kg。
+
 - 选定流：山羊肉，新鲜或冷藏 `20b4b0eb-d827-48d9-b744-d54842ba57ef`
-- 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (`93a60a57-a4c8-11da-a746-0800200c9a66`)
-- 数量规则：将合格净鲜或冷藏山羊肉质量归一化为恰好 1 kg
+- 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (`93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- 数量规则：1 kg
 - 数值来源模式： 计算值 (`calculated_value`）
 - 适用范围： 产品特定 (`product_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集计算 (`calculated_from_collection`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1183,7 +1301,7 @@ Output:
 - 数量规则：实测废聚乙烯膜质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1198,7 +1316,7 @@ Output:
 - 数量规则：实测废瓦楞纸板质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1213,7 +1331,7 @@ Output:
 - 数量规则：实测废纸标签材料质量
 - 数值来源模式： 前景记录 (`foreground_record`）
 - 适用范围： 场址特定 (`site_specific`）
-- 归一化基准： 每 1 kg 参考产品
+- 归一化基准： 每 1 kg 参考流
 - 基准类型： 参考流 (`reference_flow`）
 - 证据类型： 采集记录 (`collected_record`）
 - 采集协议： `cp_packaging_dispatch`
@@ -1238,13 +1356,13 @@ Output:
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_reception_slaughter` | `animal_reception_slaughter` | 活山羊、水、电力、胴体、血、粪便、判废物和废水 | 畜牧接收；校准秤；仪表；屠宰与废物日志 | 批次；来源；头数；活重；合格质量；仪表读数；胴体、血、粪便、判废物质量；废水体积；去向 | 将所有读数和输出关联至同一合格屠宰批次 | kg; m3; kWh | 每批或每班，按月汇总 | 代表性生产期，通常 12 个月或完整生产活动 | 所有接收、待宰、屠宰作业和分包商 | 汇总同质批次，核对质量并按放血胴体输出归一化 | 秤和仪表校准；兽医验收；批次核对；转移凭证 |
-| `cp_carcass_dressing` | `carcass_dressing_byproduct_recovery` | 胴体、水、电力、整理后胴体、肝、心、皮、胃肠内容物、判废内脏和废水 | 轨道秤；器官和皮秤；仪表；检验及转移日志 | 批次；输入胴体质量；水；电力；整理后质量；各输出质量；废水；验收状态；去向 | 对同一整理批次的各分离输出和拒收流称重 | kg; m3; kWh | 每批或每班，按月汇总 | 代表性生产期 | 所有整理和检验线 | 按产品规格汇总并除以整理后胴体输出 | 校准；检验记录；输出去向；过程质量平衡 |
-| `cp_cutting_deboning` | `cutting_deboning` | 胴体、水、电力、肉、骨、脂肪、判废修边料和废水 | 批次秤；分割记录；仪表；废物和共产品日志 | 产品代码；带骨状态；输入质量；水；电力；肉、骨、脂肪和判废质量；废水 | 将每个分割批次从整理后胴体核对到合格肉和每个分离输出 | kg; m3; kWh | 每批，按月汇总 | 代表性生产期 | 所有分割和去骨线及分包商 | 仅汇总相同分割和带骨规格并按合格肉归一化 | 校准；分割规格；产率核对；去向凭证 |
-| `cp_chilling_storage` | `chilling_cold_storage` | 肉、电力、除霜水、氨补充、冷藏肉、废水和氨排放 | 秤；温度记录仪；制冷电表；水表；制冷剂库存和维护日志 | 批次；输入/输出质量；进出温度；时间；电力；水；氨期初、补充、回收和期末库存；废水 | 将质量、温度、停留时间和公用工程关联到各冷却活动 | kg; °C; h; kWh; m3 | 温度连续、质量逐批、公用工程逐月 | 覆盖季节性运行的代表性生产期 | 所有冷却器、冷库和制冷回路 | 按实测负荷或有文件的因果驱动分配制冷并按合格肉归一化 | 校准记录仪和仪表；制冷剂核对；维护报告 |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | 水、电力、蒸汽、热水、各燃料、各制剂、废水和燃烧排放 | 消毒计划；公用工程仪表；燃料发票；化学品领用；出水和烟气记录 | 区域/设备；时间；水；电力；蒸汽；热水；天然气；柴油；LPG；制剂质量及活性含量；废水；因子或测量 | 对每次消毒分别记录每种供应载能体、燃料和制剂 | m3; kWh; MJ; kg | 每次消毒或每班，按月汇总 | 代表性生产期 | 所有范围内清洗系统和供热设备 | 用有文件的因果驱动分配共用记录并由各自燃料计算每种排放 | 仪表校准；发票；SDS；浓度；因子引用；烟气结果；核对 |
-| `cp_onsite_wastewater` | `onsite_wastewater_treatment` | 均质废水、污泥、COD、氮、磷和甲烷 | 进出口流量计；实验室结果；污泥秤；气体监测 | 日期；进水与排放体积；采样时间；COD、总氮、总磷浓度；污泥质量和含水率；甲烷测量或模型字段 | 将代表性样品与实测流量匹配并逐项计算排放 | m3; mg/L; kg | 流量连续或每日；按许可和运行计划采样 | 代表性生产期 | 完整场内处理边界 | 按期汇总质量负荷并用实测废水体积分配到生产 | 实验室资质；采样计划；流量计校准；污泥凭证；计算文件 |
-| `cp_packaging_dispatch` | `packaging_dispatch` | 肉、各包装组件、电力、参考输出和各包装废物 | 产品秤；包装规格；组件数量和皮重；仪表；废物日志 | 批次；分割；带骨状态；温度；净肉质量；包装数量；空单件质量；纸箱内容物；电力；各废物质量 | 对每种包装配置核对肉及各包装组件 | kg; item; kWh; °C | 每包装批次，按月汇总 | 代表性生产期 | 所有包装和出厂线 | 将组件数量换算为质量，按所装净肉分配纸箱并归一化为 1 kg 净肉 | 秤校准；包装规格；装箱单；仪表标识；废物凭证 |
+| `cp_reception_slaughter` | `animal_reception_slaughter` | 活山羊、水、电力、胴体、血、粪便、判废物和废水 | 畜牧接收；校准秤；仪表；屠宰与废物日志 | 批次；来源；头数；活重；合格质量；仪表读数；胴体、血、粪便、判废物质量；废水体积；去向 | 将所有读数和输出关联至同一合格屠宰批次。汇总同质批次，核对质量并按放血胴体输出归一化 | kg; m3; kWh | 每批或每班，按月汇总 | 代表性生产期，通常 12 个月或完整生产活动 | 所有接收、待宰、屠宰作业和分包商 | 每 1 kg 参考流 | 秤和仪表校准；兽医验收；批次核对；转移凭证 |
+| `cp_carcass_dressing` | `carcass_dressing_byproduct_recovery` | 胴体、水、电力、整理后胴体、肝、心、皮、胃肠内容物、判废内脏和废水 | 轨道秤；器官和皮秤；仪表；检验及转移日志 | 批次；输入胴体质量；水；电力；整理后质量；各输出质量；废水；验收状态；去向 | 对同一整理批次的各分离输出和拒收流称重。按产品规格汇总并除以整理后胴体输出 | kg; m3; kWh | 每批或每班，按月汇总 | 代表性生产期 | 所有整理和检验线 | 每 1 kg 参考流 | 校准；检验记录；输出去向；过程质量平衡 |
+| `cp_cutting_deboning` | `cutting_deboning` | 胴体、水、电力、肉、骨、脂肪、判废修边料和废水 | 批次秤；分割记录；仪表；废物和共产品日志 | 产品代码；带骨状态；输入质量；水；电力；肉、骨、脂肪和判废质量；废水 | 将每个分割批次从整理后胴体核对到合格肉和每个分离输出。仅汇总相同分割和带骨规格并按合格肉归一化 | kg; m3; kWh | 每批，按月汇总 | 代表性生产期 | 所有分割和去骨线及分包商 | 每 1 kg 参考流 | 校准；分割规格；产率核对；去向凭证 |
+| `cp_chilling_storage` | `chilling_cold_storage` | 肉、电力、除霜水、氨补充、冷藏肉、废水和氨排放 | 秤；温度记录仪；制冷电表；水表；制冷剂库存和维护日志 | 批次；输入/输出质量；进出温度；时间；电力；水；氨期初、补充、回收和期末库存；废水 | 将质量、温度、停留时间和公用工程关联到各冷却活动。按实测负荷或有文件的因果驱动分配制冷并按合格肉归一化 | kg; °C; h; kWh; m3 | 温度连续、质量逐批、公用工程逐月 | 覆盖季节性运行的代表性生产期 | 所有冷却器、冷库和制冷回路 | 每 1 kg 参考流 | 校准记录仪和仪表；制冷剂核对；维护报告 |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | 水、电力、蒸汽、热水、各燃料、各制剂、废水和燃烧排放 | 消毒计划；公用工程仪表；燃料发票；化学品领用；出水和烟气记录 | 区域/设备；时间；水；电力；蒸汽；热水；天然气；柴油；LPG；制剂质量及活性含量；废水；因子或测量 | 对每次消毒分别记录每种供应载能体、燃料和制剂。用有文件的因果驱动分配共用记录并由各自燃料计算每种排放 | m3; kWh; MJ; kg | 每次消毒或每班，按月汇总 | 代表性生产期 | 所有范围内清洗系统和供热设备 | 每 1 kg 参考流 | 仪表校准；发票；SDS；浓度；因子引用；烟气结果；核对 |
+| `cp_onsite_wastewater` | `onsite_wastewater_treatment` | 均质废水、污泥、COD、氮、磷和甲烷 | 进出口流量计；实验室结果；污泥秤；气体监测 | 日期；进水与排放体积；采样时间；COD、总氮、总磷浓度；污泥质量和含水率；甲烷测量或模型字段 | 将代表性样品与实测流量匹配并逐项计算排放。按期汇总质量负荷并用实测废水体积分配到生产 | m3; mg/L; kg | 流量连续或每日；按许可和运行计划采样 | 代表性生产期 | 完整场内处理边界 | 每 1 kg 参考流 | 实验室资质；采样计划；流量计校准；污泥凭证；计算文件 |
+| `cp_packaging_dispatch` | `packaging_dispatch` | 肉、各包装组件、电力、参考输出和各包装废物 | 产品秤；包装规格；组件数量和皮重；仪表；废物日志 | 批次；分割；带骨状态；温度；净肉质量；包装数量；空单件质量；纸箱内容物；电力；各废物质量 | 对每种包装配置核对肉及各包装组件。将组件数量换算为质量，按所装净肉分配纸箱并归一化为 1 kg 净肉 | kg; item; kWh; °C | 每包装批次，按月汇总 | 代表性生产期 | 所有包装和出厂线 | 每 1 kg 参考流 | 秤校准；包装规格；装箱单；仪表标识；废物凭证 |
 
 ### 计算规则
 
@@ -1256,6 +1374,7 @@ Output:
 | `calc_effluent_load` | 每种废水排放 | 排放质量 = 匹配浓度 × 出水体积，并记录单位换算 | 浓度；体积；采样代表性 | 一种指定水排放的 kg | `jrc-sa-bref-2024` |
 | `calc_combustion_emission` | 每种直接燃料排放 | 排放质量 = 一种燃料记录量 × 一个披露的适用因子；直接测量时除外 | 燃料量和性质；因子或测量 | 一种指定空气排放的 kg | `ec-pef-method-2021` |
 | `calc_packaging_mass` | 每个包装组件 | 使用质量 = 领用数量 × 实测空单件质量 - 退回未用质量；成组纸箱按所装净产品质量分配 | 领退数量；皮重；所装净肉质量 | 每 kg 产品的一种包装组件 kg | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

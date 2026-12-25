@@ -35,11 +35,11 @@ The default boundary starts with purchased materials, components, packaging and 
 | How much | 1 kg net mass of accepted finished product, excluding packaging, with item count also reported |
 | How well | Conforms to the declared model, material, performance, surface-finish, cleanliness and sterility specifications |
 | How long or cycle | At the manufacturer gate; reusable life or single-use status is declared but no use cycle is included in the reference amount |
-| reference_flow_link | One kilogram of the accepted output row `finished_dental_instrument` |
+| reference_flow_link | `finished_dental_instrument` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product |
+| Reference amount | 1 |
 | Reference product flow | Dental instrument or appliance; Tiangong UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The default boundary starts with purchased materials, components, packaging and 
 | Required qualifiers | product type and model; intended dental function; powered or non-powered; single-use or reusable; bill of materials and stainless-steel grade when applicable; net mass and item count; manufacturing route; surface treatment; cleanliness and sterility state; packaging configuration; manufacturing geography; reference year |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One kilogram of the accepted output row `finished_dental_instrument`
+
+Quantity basis — 1 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +105,7 @@ Record stainless steel that crosses the site boundary into products manufactured
 - Amount rule: Purchased stainless-steel mass consumed in accepted and rejected production, net of documented unchanged returns to supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -116,7 +120,7 @@ Record electrical energy used by forming, machining, grinding, extraction and di
 - Amount rule: Metered fabrication electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -131,7 +135,7 @@ Record process water used directly for machining coolant make-up or in-process w
 - Amount rule: Metered fabrication process-water input, excluding sanitary water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -156,7 +160,7 @@ Record steel offcuts, swarf and rejected steel pieces leaving the fabrication pr
 - Amount rule: Weighed steel scrap leaving the foreground fabrication process, excluding material internally returned within the same measured balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_records`
@@ -179,7 +183,7 @@ Record sodium hydroxide consumed in alkaline cleaning or treatment baths only wh
 - Amount rule: Supplied sodium-hydroxide product mass added to the foreground baths
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -194,7 +198,7 @@ Record process water used for bath make-up and rinsing in the on-site cleaning o
 - Amount rule: Metered bath make-up and rinse-water input, excluding sanitary water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -209,7 +213,7 @@ Record electricity used by bath circulation, electrochemical treatment, pumps, e
 - Amount rule: Metered surface-treatment electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -224,7 +228,7 @@ Record gaseous natural gas consumed on site only when it directly heats treatmen
 - Amount rule: Metered natural-gas volume attributable to bath heating or drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -249,7 +253,7 @@ Record the single aqueous waste stream sent to on-site discharge control or off-
 - Amount rule: Measured wastewater mass leaving the surface-treatment process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -266,7 +270,7 @@ Record only fossil carbon dioxide released directly by on-site combustion of the
 - Amount rule: Directly measured emission or natural-gas use multiplied by a documented site-specific fossil-carbon emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_co2`
@@ -287,7 +291,7 @@ Record electricity used by final inspection, cleaning verification, assembly whe
 - Amount rule: Metered or defensibly submeter-allocated electricity for final inspection and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -302,7 +306,7 @@ Record corrugated board boxes supplied as the paper-based outer packaging compon
 - Amount rule: Purchased corrugated-box mass incorporated in saleable packaged output, including attributable damaged boxes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -320,12 +324,14 @@ Record corrugated board boxes supplied as the paper-based outer packaging compon
 
 Record the net mass and item count of accepted finished product released at the manufacturer gate. The Tiangong product-flow UUID remains unresolved; do not substitute a metal, scrap or generic medical-device proxy.
 
+Output measurement — Accepted net product mass, normalized to exactly 1 kg; report item count as a required companion quantity.
+
 - Selected flow: Dental instrument or appliance; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: Accepted net product mass, normalized to exactly 1 kg; report item count as a required companion quantity
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -345,14 +351,16 @@ Record the net mass and item count of accepted finished product released at the 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_records` | `material_fabrication` | `stainless_steel_input`; `fabrication_electricity`; `fabrication_process_water`; `post_industrial_steel_scrap` | Purchase, meter, production and waste records | material UUID or grade, received mass, returns, electricity kWh, water mass or volume, scrap mass, accepted product mass, batch and date | Reconcile invoices and stock movement to calibrated meters or scales for the same production period | kg; kWh; m3 | Per batch or monthly, with annual reconciliation | At least 12 consecutive months or the full campaign for shorter production | Reporting site and declared product family | Sum attributable quantities, subtract documented unchanged returns, then normalize by accepted net product mass | Purchase records, meter IDs, calibration status, batch records and mass-balance reconciliation |
-| `cp_surface_records` | `surface_treatment_cleaning` | `surface_sodium_hydroxide`; `surface_process_water`; `surface_electricity`; `surface_natural_gas`; `surface_wastewater` | Bath, meter, chemical and discharge records | chemical product mass and concentration, water input, electricity kWh, gas volume and reference conditions, wastewater mass or volume, contaminant results, treated mass or area | Read dedicated meters where available; reconcile bath make-up and discharge logs to the declared route | kg; kWh; m3; m2 | Per batch or shift, aggregated monthly | At least 12 consecutive months or the full campaign | On-site treatment line serving the declared product | Assign by direct batch record; otherwise use treated area or mass and disclose the driver | Meter calibration, bath log, laboratory result, waste transfer note and route record |
-| `cp_combustion_co2` | `surface_treatment_cleaning` | `surface_fossil_co2` | Fuel and emission-factor record | gas volume, reference conditions, fossil carbon content or approved factor, oxidation basis, measured CO2 when available | Prefer direct measurement; otherwise multiply normalized collected fuel by a documented site-specific or jurisdiction-approved factor | kg CO2; m3 gas | Same period as gas consumption | Same period as `cp_surface_records` | On-site combustion serving the declared route | Sum direct fossil CO2 and normalize by accepted net product mass | Fuel certificate, factor source, calculation sheet and meter calibration |
-| `cp_packaging_records` | `final_inspection_packaging` | `packaging_electricity`; `corrugated_board_boxes`; `finished_dental_instrument` | Packaging purchase, meter and release records | electricity kWh, box mass, damaged boxes, accepted net product mass, item count, rejected units, model, packaging and sterility state | Reconcile packaging specifications and issues to released production lots and final inspection records | kg; count; kWh | Per released lot, aggregated monthly | At least 12 consecutive months or full campaign | Final inspection and packaging area | Sum attributable inputs and normalize by accepted net product mass; keep item count as companion data | Release record, packaging specification, scale calibration, meter allocation and rejection log |
+| `cp_fabrication_records` | `material_fabrication` | `stainless_steel_input`; `fabrication_electricity`; `fabrication_process_water`; `post_industrial_steel_scrap` | Purchase, meter, production and waste records | material UUID or grade, received mass, returns, electricity kWh, water mass or volume, scrap mass, accepted product mass, batch and date | Reconcile invoices and stock movement to calibrated meters or scales for the same production period. Sum attributable quantities, subtract documented unchanged returns, then normalize by accepted net product mass | kg; kWh; m3 | Per batch or monthly, with annual reconciliation | At least 12 consecutive months or the full campaign for shorter production | Reporting site and declared product family | per 1 kg reference flow | Purchase records, meter IDs, calibration status, batch records and mass-balance reconciliation |
+| `cp_surface_records` | `surface_treatment_cleaning` | `surface_sodium_hydroxide`; `surface_process_water`; `surface_electricity`; `surface_natural_gas`; `surface_wastewater` | Bath, meter, chemical and discharge records | chemical product mass and concentration, water input, electricity kWh, gas volume and reference conditions, wastewater mass or volume, contaminant results, treated mass or area | Read dedicated meters where available; reconcile bath make-up and discharge logs to the declared route. Assign by direct batch record; otherwise use treated area or mass and disclose the driver | kg; kWh; m3; m2 | Per batch or shift, aggregated monthly | At least 12 consecutive months or the full campaign | On-site treatment line serving the declared product | per 1 kg reference flow | Meter calibration, bath log, laboratory result, waste transfer note and route record |
+| `cp_combustion_co2` | `surface_treatment_cleaning` | `surface_fossil_co2` | Fuel and emission-factor record | gas volume, reference conditions, fossil carbon content or approved factor, oxidation basis, measured CO2 when available | Prefer direct measurement; otherwise multiply normalized collected fuel by a documented site-specific or jurisdiction-approved factor. Sum direct fossil CO2 and normalize by accepted net product mass | kg CO2; m3 gas | Same period as gas consumption | Same period as `cp_surface_records` | On-site combustion serving the declared route | per 1 kg reference flow | Fuel certificate, factor source, calculation sheet and meter calibration |
+| `cp_packaging_records` | `final_inspection_packaging` | `packaging_electricity`; `corrugated_board_boxes`; `finished_dental_instrument` | Packaging purchase, meter and release records | electricity kWh, box mass, damaged boxes, accepted net product mass, item count, rejected units, model, packaging and sterility state | Reconcile packaging specifications and issues to released production lots and final inspection records. Sum attributable inputs and normalize by accepted net product mass; keep item count as companion data | kg; count; kWh | Per released lot, aggregated monthly | At least 12 consecutive months or full campaign | Final inspection and packaging area | per 1 kg reference flow | Release record, packaging specification, scale calibration, meter allocation and rejection log |
 
 ### Calculation Rules
 

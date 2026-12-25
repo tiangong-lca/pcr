@@ -33,7 +33,9 @@ It excludes primary and secondary lead production upstream of refined lead, dist
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Conforming to the producer's declared composition, dimensions or particle-size specification, surface condition, and acceptance criteria |
 | How long or cycle | At the factory gate after the applicable production batch |
-| reference_flow_link | Exactly one of `out_lead_plate`, `out_lead_sheet`, `out_lead_strip`, `out_lead_foil`, `out_lead_powder`, or `out_lead_flakes`, matching the declared form |
+| reference_flow_link | `out_lead_plate` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
@@ -45,6 +47,8 @@ It excludes primary and secondary lead production upstream of refined lead, dist
 | Required qualifiers | product form; lead composition; thickness and width for flat products; particle-size distribution for powder or flakes; surface treatment; recycled-content method; route; site; period; net-mass and packaging boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — Exactly one of `out_lead_plate`, `out_lead_sheet`, `out_lead_strip`, `out_lead_foil`, `out_lead_powder`, or `out_lead_flakes`, matching the declared form
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +106,7 @@ Record refined lead entering the site before melting.
 - Amount rule: measured net mass charged to the furnace or kettle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -112,13 +116,15 @@ Record refined lead entering the site before melting.
 
 Record electricity for melting, holding, casting, extraction, and assigned controls.
 
+Source basis — per 1 kg cast lead transferred from `melt_cast`.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated melting-and-casting electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cast lead transferred from `melt_cast`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -127,13 +133,15 @@ Record electricity for melting, holding, casting, extraction, and assigned contr
 
 Record gaseous natural gas only when combusted in melting or holding equipment.
 
+Source basis — per 1 kg cast lead transferred from `melt_cast`.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered gas volume assigned to direct-fired melting and holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cast lead transferred from `melt_cast`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -152,13 +160,15 @@ Record gaseous natural gas only when combusted in melting or holding equipment.
 
 Record dross skimmed from molten lead and transferred off site or to separate recovery.
 
+Source basis — per 1 kg cast lead transferred from `melt_cast`.
+
 - Selected flow: Lead-bearing melting dross
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry-basis dross mass leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cast lead transferred from `melt_cast`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_mass`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -169,13 +179,15 @@ Record dross skimmed from molten lead and transferred off site or to separate re
 
 Record direct fossil carbon dioxide from on-site natural-gas combustion assigned to melting.
 
+Source basis — per 1 kg cast lead transferred from `melt_cast`.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: facility-reported direct fossil carbon dioxide allocated to melting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cast lead transferred from `melt_cast`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -184,13 +196,15 @@ Record direct fossil carbon dioxide from on-site natural-gas combustion assigned
 
 Record direct residual lead after actual capture and abatement; use a more specific air compartment only with site evidence.
 
+Source basis — per 1 kg cast lead transferred from `melt_cast`.
+
 - Selected flow: lead `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or permit-consistent mass balance assigned to melting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cast lead transferred from `melt_cast`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-jrc-nfm-bref-2017`; `us-epa-ap42-12-17-background`
@@ -205,13 +219,15 @@ Record direct residual lead after actual capture and abatement; use a more speci
 
 Record electricity for rolling, annealing, slitting, trimming, finishing, and assigned extraction.
 
+Source basis — per 1 kg saleable declared flat product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated flat-forming electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable declared flat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `us-epa-ap42-12-17-background`
@@ -228,13 +244,19 @@ Record electricity for rolling, annealing, slitting, trimming, finishing, and as
 
 Use this output only when plate is the single declared reference product form.
 
+Source basis — per production batch.
+
+Measurement basis — measured net mass of saleable lead plate.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Lead plate
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of saleable lead plate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `un-cpc-3-0-structure-2025`
@@ -243,13 +265,15 @@ Use this output only when plate is the single declared reference product form.
 
 Use this output only when sheet is the single declared reference product form.
 
+Source basis — per production batch.
+
 - Selected flow: Lead sheet
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass of saleable lead sheet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `un-cpc-3-0-structure-2025`
@@ -258,13 +282,15 @@ Use this output only when sheet is the single declared reference product form.
 
 Use this output only when strip is the single declared reference product form.
 
+Source basis — per production batch.
+
 - Selected flow: Lead strip
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass of saleable lead strip
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `un-cpc-3-0-structure-2025`
@@ -273,13 +299,15 @@ Use this output only when strip is the single declared reference product form.
 
 Use this output only when foil is the single declared reference product form.
 
+Source basis — per production batch.
+
 - Selected flow: Lead foil
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass of saleable lead foil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `un-cpc-3-0-structure-2025`
@@ -290,13 +318,15 @@ Use this output only when foil is the single declared reference product form.
 
 Record clean lead offcuts and trim leaving for external recycling; internal returns remain internal.
 
+Source basis — per 1 kg saleable declared flat product.
+
 - Selected flow: Lead offcut and trim scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass transferred off site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable declared flat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_mass`
 - Sources: `us-epa-ap42-12-17-background`
@@ -307,13 +337,15 @@ Record clean lead offcuts and trim leaving for external recycling; internal retu
 
 Record residual lead released to air from rolling, cutting, or finishing after actual controls.
 
+Source basis — per 1 kg saleable declared flat product.
+
 - Selected flow: lead `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or permit-consistent mass balance assigned to flat forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable declared flat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `us-epa-ap42-12-17-background`
@@ -328,13 +360,15 @@ Record residual lead released to air from rolling, cutting, or finishing after a
 
 Record electricity for pressure-air supply, atomization auxiliaries, cooling, collection, screening, and extraction.
 
+Source basis — per 1 kg saleable lead powder.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated powder-route electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable lead powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `cn103128297a-lead-powder-atomization`
@@ -351,13 +385,15 @@ Record electricity for pressure-air supply, atomization auxiliaries, cooling, co
 
 Record only elemental metallic lead powder meeting the declared particle-size specification.
 
+Source basis — per production batch.
+
 - Selected flow: Lead powder
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass of saleable classified lead powder
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `un-cpc-3-0-structure-2025`; `cn103128297a-lead-powder-atomization`
@@ -370,13 +406,15 @@ Record only elemental metallic lead powder meeting the declared particle-size sp
 
 Record residual lead released to air after powder collection and abatement.
 
+Source basis — per 1 kg saleable lead powder.
+
 - Selected flow: lead `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or permit-consistent mass balance assigned to atomization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable lead powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `cn103128297a-lead-powder-atomization`; `us-epa-ap42-12-17-background`
@@ -391,13 +429,15 @@ Record residual lead released to air after powder collection and abatement.
 
 Record electricity for flake formation, classification, collection, and extraction.
 
+Source basis — per 1 kg saleable lead flakes.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated flake-route electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable lead flakes
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `us-epa-ap42-12-17-background`
@@ -414,13 +454,15 @@ Record electricity for flake formation, classification, collection, and extracti
 
 Record only elemental metallic lead flakes meeting the declared particle specification.
 
+Source basis — per production batch.
+
 - Selected flow: Lead flakes
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass of saleable classified lead flakes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `un-cpc-3-0-structure-2025`
@@ -433,13 +475,15 @@ Record only elemental metallic lead flakes meeting the declared particle specifi
 
 Record residual lead released to air after collection and abatement.
 
+Source basis — per 1 kg saleable lead flakes.
+
 - Selected flow: lead `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or permit-consistent mass balance assigned to flake making
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable lead flakes
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `us-epa-ap42-12-17-background`
@@ -459,11 +503,11 @@ Record residual lead released to air after collection and abatement.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `melt_cast` | refined lead feed | scale, receipt, and charge log | lot; gross; tare; charge mass; composition; recycled-content claim | reconcile receipts, charges, and inventory change | kg | each lot and batch | output period | reporting site | sum net charged mass | calibration, supplier certificate, reconciliation |
-| `cp_process_energy` | all applicable processes | electricity or natural gas | meter, invoice, and operating log | meter start; end; unit; runtime; allocation driver; gas conditions | prefer submeters; otherwise allocate a reconciled site meter causally | MJ or m3 | batch or monthly | output period | reporting site | subtract verified non-process use and normalize | calibration, invoice, allocation worksheet |
-| `cp_product_mass` | route process | saleable output | finished-goods scale and release record | batch; form; specification; gross; tare; reject mass | measure net accepted output separately by form | kg | each batch | input period | reporting site | sum accepted net product only | calibration, release certificate, reconciliation |
-| `cp_residue_mass` | `melt_cast` or `flat_forming` | dross or lead scrap | container scale and transfer record | residue type; gross; tare; destination; internal-return flag | weigh each outbound residue and exclude internal returns | kg | each transfer | output period | reporting site | sum net outbound mass by residue | scale and transfer record |
-| `cp_direct_emissions` | all applicable processes | fossil carbon dioxide or lead to air | monitor, stack test, permit report, fuel balance, and operating log | pollutant; concentration; gas flow; duration; fuel; control status; runtime | align pollutant measurement with source and process operation | kg | valid test or reporting interval | representative operation | site and emission point | calculate matched pollutant mass and normalize | laboratory, monitor QA, permit, worksheet |
+| `cp_material_mass` | `melt_cast` | refined lead feed | scale, receipt, and charge log | lot; gross; tare; charge mass; composition; recycled-content claim | reconcile receipts, charges, and inventory change. sum net charged mass | kg | each lot and batch | output period | reporting site | per 1 kg reference flow | calibration, supplier certificate, reconciliation |
+| `cp_process_energy` | all applicable processes | electricity or natural gas | meter, invoice, and operating log | meter start; end; unit; runtime; allocation driver; gas conditions | prefer submeters; otherwise allocate a reconciled site meter causally. subtract verified non-process use and normalize | MJ or m3 | batch or monthly | output period | reporting site | per 1 kg reference flow | calibration, invoice, allocation worksheet |
+| `cp_product_mass` | route process | saleable output | finished-goods scale and release record | batch; form; specification; gross; tare; reject mass | measure net accepted output separately by form. sum accepted net product only | kg | each batch | input period | reporting site | per 1 kg reference flow | calibration, release certificate, reconciliation |
+| `cp_residue_mass` | `melt_cast` or `flat_forming` | dross or lead scrap | container scale and transfer record | residue type; gross; tare; destination; internal-return flag | weigh each outbound residue and exclude internal returns. sum net outbound mass by residue | kg | each transfer | output period | reporting site | per 1 kg reference flow | scale and transfer record |
+| `cp_direct_emissions` | all applicable processes | fossil carbon dioxide or lead to air | monitor, stack test, permit report, fuel balance, and operating log | pollutant; concentration; gas flow; duration; fuel; control status; runtime | align pollutant measurement with source and process operation. calculate matched pollutant mass and normalize | kg | valid test or reporting interval | representative operation | site and emission point | per 1 kg reference flow | laboratory, monitor QA, permit, worksheet |
 
 ### Calculation Rules
 
@@ -472,6 +516,8 @@ Record residual lead released to air after collection and abatement.
 | `calc_normalize_mass` | all inventory rows | Divide the batch or period exchange by net saleable mass of the single declared form. | exchange; accepted product mass | exchange per kg reference product |  |
 | `calc_electricity_mj` | metered electricity | Multiply kWh by 3.6 and retain the original record. | electricity in kWh | electricity in MJ |  |
 | `calc_lead_balance` | lead-bearing flows | Compare lead in feed with lead in product, outbound residues, and releases; investigate rather than force-close the residual. | masses and lead fractions | disclosed lead-balance residual |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `out_lead_plate` only for plate. Match other declared forms to `out_lead_sheet`, `out_lead_strip`, `out_lead_foil`, `out_lead_powder` or `out_lead_flakes` respectively. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

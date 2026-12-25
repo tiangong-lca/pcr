@@ -37,7 +37,7 @@ Agricultural seed production, crude-oil extraction, inbound transport before cru
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Sunflower-seed and safflower-seed oil, refined `1b88e515-861e-4552-b494-67bb3d645aa7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,7 +98,7 @@ Measure each botanical crude-oil feed received into the refining route. Keep sun
 - Amount rule: measured net mass of crude oil charged to the refining route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_inputs`
@@ -120,7 +120,7 @@ Record water supplied for degumming, washing, cleaning, vacuum systems, and othe
 - Amount rule: metered or reconciled water use allocated to the refining campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_inputs`
@@ -143,7 +143,7 @@ Record fresh adsorbents and filter aids consumed in bleaching and polishing filt
 - Amount rule: stock issue or purchase mass minus verified returns, normalised to refined oil output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_inputs`
@@ -166,7 +166,7 @@ Record caustic, acid, and other refining chemicals by commercial product mass an
 - Amount rule: measured or invoiced chemical product mass, with active concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_inputs`
@@ -188,7 +188,7 @@ Record purchased steam mass and conditions, or the separately metered fuel and b
 - Amount rule: measured purchased steam or calculated useful thermal energy from reconciled foreground records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -211,7 +211,7 @@ Record metered or invoiced electricity attributable to refining, pumping, vacuum
 - Amount rule: metered electricity or a documented allocation of a complete facility meter balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -241,12 +241,14 @@ Record any directly abstracted water or other resource input as the correspondin
 
 The quantitative reference is the net mass of conforming bulk refined oil released from the foreground refinery.
 
+Output measurement — fixed quantitative reference of 1 kg net refined oil.
+
 - Selected flow: Sunflower-seed and safflower-seed oil, refined `1b88e515-861e-4552-b494-67bb3d645aa7`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed quantitative reference of 1 kg net refined oil
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -259,7 +261,7 @@ Record each output separately when it has a documented destination and economic 
 - Amount rule: measured dispatch mass or tank reconciliation by co-product type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_wastes`
@@ -283,7 +285,7 @@ Record wet as-dispatched mass, retained oil where measured, waste classification
 - Amount rule: measured dispatch mass with moisture and retained-oil basis disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_wastes`
@@ -306,7 +308,7 @@ Record wastewater leaving refining operations before onsite or offsite treatment
 - Amount rule: measured discharge or documented water balance, before treatment hand-off
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_wastes`
@@ -335,13 +337,15 @@ Direct emissions to air, water, and soil shall be reported as individual element
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass_inputs` | `oil_refining` | crude oil, process water, bleaching aids, and refining chemicals | weighbridge ticket, tank dip or calibrated meter, stock ledger, purchase record, laboratory concentration record | date; batch; material identity; botanical source; gross and tare mass or meter reading; moisture or active concentration; returns; meter id | reconcile batch records to inventory movement and production output | kg; concentration as mass fraction where applicable | per delivery or batch, aggregated monthly | representative continuous 12-month period or complete declared campaign | all refining lines and storage feeding the reported output | sum net inputs by material and divide by conforming net refined-oil output; avoid double counting transfers | calibration record; inventory reconciliation; supplier specification; laboratory result; exception log |
-| `cp_energy_inputs` | `oil_refining` | electricity, steam, and fuel | utility meter, invoice, boiler log, steam flow and condition record | timestamp; meter id; opening and closing reading; fuel quantity; steam pressure and temperature where used; allocation driver; downtime | direct submetering preferred; otherwise reconcile the complete facility balance and document allocation | kWh; MJ; kg steam; fuel-specific unit | continuous or per shift, aggregated monthly | same period as production output | all utilities serving the reported refining route | subtract verified non-production use, convert with documented factors, and normalise to net refined-oil output | meter calibration; invoice reconciliation; conversion-factor source; allocation worksheet |
-| `cp_outputs_and_wastes` | `oil_refining` | refined oil, co-products, spent residue, and wastewater | certified production mass, dispatch ticket, tank reconciliation, waste manifest, wastewater meter and test | date; batch; output identity; net mass; moisture; retained oil; destination; economic status; wastewater volume or mass; treatment route | reconcile certified output, tank change, dispatch, and waste records | kg; m3 only when density and conversion are documented | per batch or dispatch, aggregated monthly | same period as inputs | all reported refining lines, storage, and waste hand-offs | sum each distinct output; convert volumes only with measured or justified density; normalise to reference output | product release certificate; weighbridge record; waste manifest; treatment receipt; meter calibration; mass-balance review |
+| `cp_mass_inputs` | `oil_refining` | crude oil, process water, bleaching aids, and refining chemicals | weighbridge ticket, tank dip or calibrated meter, stock ledger, purchase record, laboratory concentration record | date; batch; material identity; botanical source; gross and tare mass or meter reading; moisture or active concentration; returns; meter id | reconcile batch records to inventory movement and production output. sum net inputs by material and divide by conforming net refined-oil output; avoid double counting transfers | kg; concentration as mass fraction where applicable | per delivery or batch, aggregated monthly | representative continuous 12-month period or complete declared campaign | all refining lines and storage feeding the reported output | per 1 kg reference flow | calibration record; inventory reconciliation; supplier specification; laboratory result; exception log |
+| `cp_energy_inputs` | `oil_refining` | electricity, steam, and fuel | utility meter, invoice, boiler log, steam flow and condition record | timestamp; meter id; opening and closing reading; fuel quantity; steam pressure and temperature where used; allocation driver; downtime | direct submetering preferred; otherwise reconcile the complete facility balance and document allocation. subtract verified non-production use, convert with documented factors, and normalise to net refined-oil output | kWh; MJ; kg steam; fuel-specific unit | continuous or per shift, aggregated monthly | same period as production output | all utilities serving the reported refining route | per 1 kg reference flow | meter calibration; invoice reconciliation; conversion-factor source; allocation worksheet |
+| `cp_outputs_and_wastes` | `oil_refining` | refined oil, co-products, spent residue, and wastewater | certified production mass, dispatch ticket, tank reconciliation, waste manifest, wastewater meter and test | date; batch; output identity; net mass; moisture; retained oil; destination; economic status; wastewater volume or mass; treatment route | reconcile certified output, tank change, dispatch, and waste records. sum each distinct output; convert volumes only with measured or justified density; normalise to reference output | kg; m3 only when density and conversion are documented | per batch or dispatch, aggregated monthly | same period as inputs | all reported refining lines, storage, and waste hand-offs | per 1 kg reference flow | product release certificate; weighbridge record; waste manifest; treatment receipt; meter calibration; mass-balance review |
 
 ### Calculation Rules
 

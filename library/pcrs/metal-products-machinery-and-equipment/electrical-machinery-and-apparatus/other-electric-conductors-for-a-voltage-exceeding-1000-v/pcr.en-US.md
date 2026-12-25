@@ -33,11 +33,11 @@ The foreground boundary ends with the tested, saleable product at the manufactur
 | How much | 1,000 kg net saleable finished product, excluding reels, drums, pallets, wrapping, and other packaging. |
 | How well | The product meets the declared applicable product specification. Rated voltage, conductor metal and class, nominal cross-section, core count, insulation system, screen, sheath, armour or water barrier where present, linear mass, and conductor resistance at 20 °C must be declared. |
 | How long or cycle | One representative manufacturing reporting period, normally a continuous 12-month period; shorter periods require a seasonality and representativeness justification. This is not a cable service-life duration. |
-| reference_flow_link | The functional unit is implemented by the exact Tiangong product flow, Mass property, mass unit group, and reference amount below. |
+| reference_flow_link | `finished_conductor_reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Other electric conductors, for a voltage exceeding 1000 V `0280d152-5bda-4dde-be8f-2bbb8df73a05` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
@@ -47,6 +47,8 @@ The foreground boundary ends with the tested, saleable product at the manufactur
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
 The mass reference flow supports production inventory and aggregation across genuinely comparable products. It does not by itself represent cable transmission service. Comparative service studies must convert the declared mass to length and electrical service using product-specific linear mass, current, resistance, operating time, service life, and use scenario; the PEP ecopassport wire-and-cable PSR defines a service functional unit based on amperes, kilometres, use duration, and use rate.
+
+Product and gate — The functional unit is implemented by the exact Tiangong product flow, Mass property, mass unit group, and reference amount below.
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +104,14 @@ The foreground boundary includes the on-site operations that transform accepted 
 
 Record copper, aluminium, aluminium alloy, or another specified conductor material, including purchased rod, wire, or conductor core, when it crosses the site boundary. Quantity is taken from accepted material records and reconciled to the declared product mix.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Product- and supplier-specific Tiangong product flow matching the declared conductor metal or intermediate; UUID selection is required in the foreground data package
 - Flow property / unit: Mass / kg
 - Amount rule: accepted net mass from receiving, warehouse issue, or bill-of-material records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -117,12 +121,14 @@ Record copper, aluminium, aluminium alloy, or another specified conductor materi
 
 Record all polymer compounds, semiconductive compounds, metallic screens, sheaths, armour, fillers, binders, water-blocking materials, lubricants, and process auxiliaries actually consumed. Do not assume one construction across the category.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Product- and material-specific Tiangong product flows selected for the declared construction; UUIDs are required in the foreground data package
 - Flow property / unit: Mass / kg
 - Amount rule: net issued or metered mass by material and product specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -132,12 +138,14 @@ Record all polymer compounds, semiconductive compounds, metallic screens, sheath
 
 Record metered electricity and fuels for drawing, annealing, stranding, extrusion, crosslinking or curing, cabling, screening, armouring, sheathing, compressed air, ventilation, and pollution-control equipment. Shared utilities require the allocation rule in section 7.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Geography-, voltage-level-, and energy-carrier-specific Tiangong product flows; UUIDs are required in the foreground data package
 - Flow property / unit: Energy / kWh for electricity; carrier-appropriate property and unit for fuels
 - Amount rule: site meter, submeter, invoice, or equipment log reconciled to the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -147,12 +155,14 @@ Record metered electricity and fuels for drawing, annealing, stranding, extrusio
 
 Record water and consumable auxiliaries that cross the process boundary for cooling, cleaning, testing, lubrication, or treatment. Internal recirculation is not counted again as an external input.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Site-appropriate water and auxiliary product flows; UUIDs are required in the foreground data package
 - Flow property / unit: Volume / m3 for water; material-appropriate property and unit for auxiliaries
 - Amount rule: meter, purchase, tank, or batch records net of documented internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_auxiliaries`
@@ -174,13 +184,15 @@ _Record direct resource uptake only when it crosses the site boundary as an elem
 
 Record the net mass of product transferred to final finishing and testing. Its specification and product-mix linkage must permit reconciliation with the finished reference product.
 
+Source basis — process output transferred to finishing.
+
 - Selected flow: Site-defined intermediate product flow matching the actual transfer point
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled to work-in-process inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process output transferred to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output`
 - Sources: `pep-pcr-ed4-2021`
@@ -191,12 +203,14 @@ Record the net mass of product transferred to final finishing and testing. Its s
 
 Record conductor-metal scrap, polymer scrap, mixed cable scrap, off-specification cores, and other manufacturing losses separately by material and destination. Do not net recycling proceeds or avoided burdens against the foreground input inventory.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Material- and treatment-destination-specific Tiangong waste flows; UUIDs are required in the foreground data package
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste shipment, internal scrap, rework, and stock-change records without double counting internally returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -208,12 +222,14 @@ Record conductor-metal scrap, polymer scrap, mixed cable scrap, off-specificatio
 
 Record measured or permitted releases to air, water, and soil from combustion, extrusion or curing, cleaning, and on-site treatment. Do not invent zero emissions when a regulated or technically plausible release lacks a measurement.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Compartment-specific Tiangong elementary flows selected from monitoring and permit terminology
 - Flow property / unit: Emission-appropriate property and unit, normally Mass / kg
 - Amount rule: measured release or documented calculation from monitored activity data and an applicable method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -229,12 +245,14 @@ Record measured or permitted releases to air, water, and soil from combustion, e
 
 Record the mass accepted from the preceding process or as a purchased intermediate. The input identity and mass must reconcile with the declared finished-product construction and losses.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Same site-defined intermediate as `unfinished_conductor_output`, or a supplier-specific purchased intermediate flow with an upstream dataset
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass plus work-in-process adjustment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output`
@@ -244,12 +262,14 @@ Record the mass accepted from the preceding process or as a purchased intermedia
 
 Record electricity, fuels, test media, marking materials, and consumables used for final dimensional work, routine electrical tests, inspection, and handling.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Geography- and carrier-specific energy flows and product-specific consumable flows; UUIDs are required in the foreground data package
 - Flow property / unit: Energy / kWh for electricity; material-appropriate property and unit for consumables
 - Amount rule: submeter, equipment log, invoice, issue, or batch record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -259,12 +279,14 @@ Record electricity, fuels, test media, marking materials, and consumables used f
 
 Record reusable and one-way packaging separately by material and disposition. Packaging mass is outside the net finished-product reference amount.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Packaging-material-specific Tiangong product flows; UUIDs are required in the foreground data package
 - Flow property / unit: Mass / kg; count may be retained as supporting activity data
 - Amount rule: purchased, issued, returned, and reused quantities reconciled to packed output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -286,12 +308,14 @@ _No elementary input is assumed unless direct natural-resource uptake occurs and
 
 This is the exact reference product. Normalize collected saleable output to 1,000 kg after excluding packaging and products outside the declared category or product mix.
 
+Output measurement — collected net saleable mass normalized to exactly 1,000 kg.
+
 - Selected flow: Other electric conductors, for a voltage exceeding 1000 V `0280d152-5bda-4dde-be8f-2bbb8df73a05`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: collected net saleable mass normalized to exactly 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_output`
@@ -303,12 +327,14 @@ This is the exact reference product. Normalize collected saleable output to 1,00
 
 Record final-test rejects, cut-offs, damaged product, discarded test materials, and packaging waste separately by material and destination. Distinguish rework returned to production from waste leaving the process.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Material- and destination-specific Tiangong waste flows; UUIDs are required in the foreground data package
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject, rework, waste shipment, and stock-change records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -320,12 +346,14 @@ Record final-test rejects, cut-offs, damaged product, discarded test materials, 
 
 Record direct releases from testing, marking, handling, or packaging only where monitoring, permits, or a documented calculation establish that they occur.
 
+Source basis — per 1,000 kg net saleable finished product.
+
 - Selected flow: Compartment-specific Tiangong elementary flows selected from monitoring and permit terminology
 - Flow property / unit: Emission-appropriate property and unit
 - Amount rule: measured release or documented calculation from collected activity data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -347,14 +375,14 @@ Record direct releases from testing, marking, handling, or packaging only where 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_specification` | conductor_cable_manufacturing; finishing_testing_packaging | category eligibility and required qualifiers | approved product specification and test record | product code; rated U0/U (Um); standard; conductor material and class; cross-section; cores; insulation; screen; sheath; armour; water barrier; application; kg/m; resistance at 20 °C; output share | controlled extraction from approved drawings, specifications, certificates, and routine-test records | declared engineering units | per product and revision | reporting period | all in-scope products at declared site | retain each product record and calculate mass-weighted mix shares from saleable output | approved revision, test certificate, and traceable product code |
-| `cp_material_inputs` | conductor_cable_manufacturing | conductor and cable material inputs | receiving, warehouse issue, batch, and bill-of-material records | material code; supplier; lot; quantity; unit; returned quantity; recycled content; product code; date | reconcile accepted receipts, issues, returns, and stock changes to production orders | kg | per receipt, issue, or batch | normally 12 continuous months | all included lines at declared site | aggregate by exact material and product, then normalize to net saleable output without netting scrap | calibrated scale or supplier mass record, inventory reconciliation, and approved bill of materials |
-| `cp_energy_inputs` | conductor_cable_manufacturing; finishing_testing_packaging | electricity and fuel inputs | meters, submeters, invoices, and equipment logs | meter id; carrier; start and end readings; unit; time; line or equipment; production order | use direct submetering where available; reconcile to site invoice and allocate residual shared use under section 7 | kWh and carrier-specific units | continuous or at least monthly | normally 12 continuous months | all included processes and shared utilities | sum by carrier and process; apply documented allocation only to shared residual | meter calibration, invoices, reconciliation, and allocation worksheet |
-| `cp_water_auxiliaries` | conductor_cable_manufacturing | process water and auxiliaries | meter, purchase, tank, batch, and recirculation records | material; quantity; unit; process; product; recirculated amount; date | measure external make-up separately from internal recirculation and reconcile purchases or meters | m3 for water and material-appropriate units | per batch or monthly | normally 12 continuous months | all included wet, cooling, cleaning, test, and treatment operations | aggregate external net input by process and product | meter calibration, purchase records, and recirculation balance |
-| `cp_intermediate_output` | conductor_cable_manufacturing; finishing_testing_packaging | unfinished conductor transfer | transfer and work-in-process records | product code; lot; gross and net mass; unit; sender; receiver; date; opening and closing work in process | weigh or derive from controlled production records and reconcile both process sides | kg | per lot or shift | reporting period | transfer boundary between included processes | sum accepted transfers and adjust for work-in-process change | calibrated scale, matched transfer records, and stock reconciliation |
+| `cp_material_inputs` | conductor_cable_manufacturing | conductor and cable material inputs | receiving, warehouse issue, batch, and bill-of-material records | material code; supplier; lot; quantity; unit; returned quantity; recycled content; product code; date | reconcile accepted receipts, issues, returns, and stock changes to production orders. aggregate by exact material and product, then normalize to net saleable output without netting scrap | kg | per receipt, issue, or batch | normally 12 continuous months | all included lines at declared site | per 1000 kg reference flow | calibrated scale or supplier mass record, inventory reconciliation, and approved bill of materials |
+| `cp_energy_inputs` | conductor_cable_manufacturing; finishing_testing_packaging | electricity and fuel inputs | meters, submeters, invoices, and equipment logs | meter id; carrier; start and end readings; unit; time; line or equipment; production order | use direct submetering where available; reconcile to site invoice and allocate residual shared use under section 7. sum by carrier and process; apply documented allocation only to shared residual | kWh and carrier-specific units | continuous or at least monthly | normally 12 continuous months | all included processes and shared utilities | per 1000 kg reference flow | meter calibration, invoices, reconciliation, and allocation worksheet |
+| `cp_water_auxiliaries` | conductor_cable_manufacturing | process water and auxiliaries | meter, purchase, tank, batch, and recirculation records | material; quantity; unit; process; product; recirculated amount; date | measure external make-up separately from internal recirculation and reconcile purchases or meters. aggregate external net input by process and product | m3 for water and material-appropriate units | per batch or monthly | normally 12 continuous months | all included wet, cooling, cleaning, test, and treatment operations | per 1000 kg reference flow | meter calibration, purchase records, and recirculation balance |
+| `cp_intermediate_output` | conductor_cable_manufacturing; finishing_testing_packaging | unfinished conductor transfer | transfer and work-in-process records | product code; lot; gross and net mass; unit; sender; receiver; date; opening and closing work in process | weigh or derive from controlled production records and reconcile both process sides. sum accepted transfers and adjust for work-in-process change | kg | per lot or shift | reporting period | transfer boundary between included processes | per 1000 kg reference flow | calibrated scale, matched transfer records, and stock reconciliation |
 | `cp_finished_output` | finishing_testing_packaging | finished reference output | accepted production, test release, and dispatch records | product code; lot; net product mass; packaging mass; length; kg/m; rejected mass; release status; date | use test-released saleable net mass; cross-check length multiplied by product-specific linear mass | kg | per production lot | normally 12 continuous months | all in-scope products at declared plant gate | exclude packaging and out-of-scope products; sum by specification; normalize all exchanges to 1,000 kg | calibrated scale, test release, dispatch reconciliation, and product-specific kg/m |
-| `cp_packaging_inputs` | finishing_testing_packaging | packaging inputs | packaging purchase, issue, return, and reuse records | material or item; mass; count; reuse status; returned count; product lot; date | reconcile issued packaging with packed output and returns | kg and count | per packing lot or monthly | reporting period | all in-scope packed outputs | report each material separately and amortize reusable items with documented trips or losses | issue records, tare measurements, and reuse log |
-| `cp_waste_outputs` | conductor_cable_manufacturing; finishing_testing_packaging | scrap, rejects, and packaging waste | waste tickets, internal scrap and rework logs, stock records, and treatment certificates | material; mass; process; product; rework status; destination; treatment; date | weigh by material and reconcile generated, internally returned, stored, and shipped quantities | kg | per batch or shipment | normally 12 continuous months | all included processes | do not double count rework; aggregate external waste by material and destination | calibrated weighbridge or ticket, stock reconciliation, and treatment certificate |
-| `cp_direct_emissions` | conductor_cable_manufacturing; finishing_testing_packaging | direct releases | continuous or periodic monitoring, permit reports, and calculation records | substance; compartment; concentration; flow rate; operating time; method; detection limit; date | calculate mass release from monitored concentration and flow or use an authorized method tied to collected activity | kg or substance-appropriate unit | as required by permit and process variability | representative of reporting period | all included emitting operations and treatment units | sum by substance and compartment; document non-detect treatment and extrapolation | accredited test, calibration, permit report, and calculation worksheet |
+| `cp_packaging_inputs` | finishing_testing_packaging | packaging inputs | packaging purchase, issue, return, and reuse records | material or item; mass; count; reuse status; returned count; product lot; date | reconcile issued packaging with packed output and returns. report each material separately and amortize reusable items with documented trips or losses | kg and count | per packing lot or monthly | reporting period | all in-scope packed outputs | per 1000 kg reference flow | issue records, tare measurements, and reuse log |
+| `cp_waste_outputs` | conductor_cable_manufacturing; finishing_testing_packaging | scrap, rejects, and packaging waste | waste tickets, internal scrap and rework logs, stock records, and treatment certificates | material; mass; process; product; rework status; destination; treatment; date | weigh by material and reconcile generated, internally returned, stored, and shipped quantities. do not double count rework; aggregate external waste by material and destination | kg | per batch or shipment | normally 12 continuous months | all included processes | per 1000 kg reference flow | calibrated weighbridge or ticket, stock reconciliation, and treatment certificate |
+| `cp_direct_emissions` | conductor_cable_manufacturing; finishing_testing_packaging | direct releases | continuous or periodic monitoring, permit reports, and calculation records | substance; compartment; concentration; flow rate; operating time; method; detection limit; date | calculate mass release from monitored concentration and flow or use an authorized method tied to collected activity. sum by substance and compartment; document non-detect treatment and extrapolation | kg or substance-appropriate unit | as required by permit and process variability | representative of reporting period | all included emitting operations and treatment units | per 1000 kg reference flow | accredited test, calibration, permit report, and calculation worksheet |
 
 ### Calculation Rules
 
@@ -365,6 +393,7 @@ Record direct releases from testing, marking, handling, or packaging only where 
 | `calculate_material_balance` | each process and reporting period | opening stock + external and transferred mass inputs = saleable and intermediate outputs + external waste + closing stock + documented measured releases; report imbalance before normalization | material, intermediate, output, waste, stock, and emission records | material-balance statement and unresolved imbalance | `pep-pcr-ed4-2021` |
 | `calculate_shared_allocation` | shared utilities and joint operations | allocated amount = shared measured total × documented causal-driver share; shares across all receiving products must sum to 1 | shared total; driver by receiving product; all-product driver total | allocated exchange and allocation worksheet | `pep-pcr-ed4-2021` |
 | `calculate_product_mix` | multi-product dataset | product share = net saleable mass of eligible specification / total net saleable mass of all included eligible specifications; exclude out-of-scope products before calculating shares | `cp_product_specification`; `cp_finished_output` | disclosed mass-weighted product mix |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

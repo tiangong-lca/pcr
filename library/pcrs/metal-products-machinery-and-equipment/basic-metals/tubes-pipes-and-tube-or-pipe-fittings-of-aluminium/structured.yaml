@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg of accepted saleable product"
   how_well: "Meets the declared alloy, temper, dimensions, wall thickness, tolerances, mechanical properties, joining features, and surface condition"
   how_long_or_cycle: "One production lot represented by the dataset; no use-life service is included"
-  reference_flow_link: "Net accepted product mass at the producing factory gate"
+  reference_flow_link: "out_reference_product"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier-specific upstream datasets where available; otherwise use geographically, technologically, alloy-, product-state-, and recycled-content-representative datasets and disclose substitutions"
   disclosure: "Declare starting feedstock form, supplier or data-source basis, alloy, primary/recycled content, route, all included finishing steps, internal scrap loop, direct emission compartments, and excluded off-site operations"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Tubes, pipes and tube or pipe fittings, of aluminium"
     uuid: "ecc836aa-a727-46bb-ad13-4dd96e1c6f56"
@@ -118,13 +118,13 @@ process_inventory:
           name: "Aluminium extrusion billet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass of aluminium extrusion billet when the declared product route begins with billet extrusion. Do not use this row for rolled-strip welded tube or for a purchased same-category tube subsequently fabricated into a fitting."
+          description: "Record the mass of aluminium extrusion billet when the declared product route begins with billet extrusion. Do not use this row for rolled-strip welded tube or for a purchased same-category tube subsequently fabricated into a fitting. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured net billet mass charged to production, less any billet returned unused, allocated to accepted output"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -140,13 +140,13 @@ process_inventory:
           flow_ref:
             uuid: "2eac52b0-66e2-4fe0-9329-655d6ee0a1c2"
           property_unit: "Mass / kg"
-          description: "Record this input only for a route that forms aluminium strip into a tube and longitudinally welds the strip edges."
+          description: "Record this input only for a route that forms aluminium strip into a tube and longitudinally welds the strip edges. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured net aluminium strip mass issued to the welded-tube line, less unused returns, allocated to accepted output"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -161,13 +161,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered purchased electricity used by included forming, welding, drawing, machining, heat-treatment, surface-treatment, abatement, water-treatment, and auxiliary operations."
+          description: "Record metered purchased electricity used by included forming, welding, drawing, machining, heat-treatment, surface-treatment, abatement, water-treatment, and auxiliary operations. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Metered electricity for included operations, allocated to accepted output and converted under electricity_energy_basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -182,13 +182,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record this input when natural gas is burned on site for billet heating, aging, heat treatment, drying, or another included thermal operation."
+          description: "Record this input when natural gas is burned on site for billet heating, aging, heat treatment, drying, or another included thermal operation. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Metered natural-gas volume for included operations at disclosed reference conditions, allocated to accepted output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -203,13 +203,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record process water crossing the site boundary for quenching, cooling makeup, cleaning, rinsing, surface treatment, or wastewater-treatment preparation. Do not combine recirculated internal water with boundary input."
+          description: "Record process water crossing the site boundary for quenching, cooling makeup, cleaning, rinsing, surface treatment, or wastewater-treatment preparation. Do not combine recirculated internal water with boundary input. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Metered or invoiced process-water mass entering the boundary, using measured density when converted from volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -224,13 +224,13 @@ process_inventory:
           flow_ref:
             uuid: "aec6f1a5-7b09-4704-870d-434d3ada0edd"
           property_unit: "Mass / kg"
-          description: "Record lubricating oil consumed by drawing, forming, cutting, machining, and other included equipment. Hydraulic oil retained in equipment is excluded unless make-up or replacement crosses the boundary during the reference period."
+          description: "Record lubricating oil consumed by drawing, forming, cutting, machining, and other included equipment. Hydraulic oil retained in equipment is excluded unless make-up or replacement crosses the boundary during the reference period. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Purchased plus opening stock minus closing stock and recoverable unused oil, allocated to accepted output"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -245,13 +245,13 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Record sodium hydroxide only when an included alkaline cleaning or etching bath consumes it; declare delivered solution concentration and active mass."
+          description: "Record sodium hydroxide only when an included alkaline cleaning or etching bath consumes it; declare delivered solution concentration and active mass. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "As-received solution mass and active sodium-hydroxide mass consumed by included baths, allocated to accepted output"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -266,13 +266,13 @@ process_inventory:
           flow_ref:
             uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
           property_unit: "Mass / kg"
-          description: "Record sulfuric acid only when an included sulfuric-acid anodizing bath consumes it; declare delivered solution concentration and active mass."
+          description: "Record sulfuric acid only when an included sulfuric-acid anodizing bath consumes it; declare delivered solution concentration and active mass. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "As-received solution mass and active sulfuric-acid mass consumed by included anodizing baths, allocated to accepted output"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -293,13 +293,13 @@ process_inventory:
           flow_ref:
             uuid: "ecc836aa-a727-46bb-ad13-4dd96e1c6f56"
           property_unit: "Mass / kg"
-          description: "This is the reference product after inspection and rejection handling. The declared product qualifiers determine which member of the category the dataset represents."
+          description: "This is the reference product after inspection and rejection handling. The declared product qualifiers determine which member of the category the dataset represents. Output measurement — Net accepted product mass scaled to 1,000 kg. Source basis — 1,000 kg accepted reference product."
           amount:
-            expression: "Net accepted product mass scaled to 1,000 kg"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -312,13 +312,13 @@ process_inventory:
           name: "Segregated aluminium process scrap for recycling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record clean billet ends, extrusion discard, saw chips, trim, weld-bead scarfing, machining chips, and rejected aluminium only after they are weighed as one chemically compatible segregated aluminium scrap stream sent to recycling. Separately record materially different or contaminated streams in the foreground package."
+          description: "Record clean billet ends, extrusion discard, saw chips, trim, weld-bead scarfing, machining chips, and rejected aluminium only after they are weighed as one chemically compatible segregated aluminium scrap stream sent to recycling. Separately record materially different or contaminated streams in the foreground package. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured net mass of segregated aluminium process scrap leaving the foreground boundary for recycling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -334,13 +334,13 @@ process_inventory:
           flow_ref:
             uuid: "55d93375-7f04-4166-b2a2-88ce929051a5"
           property_unit: "Mass / kg"
-          description: "Record used lubricating oil transferred to a waste manager when lubricant replacement or oil-bearing maintenance occurs within the reference period."
+          description: "Record used lubricating oil transferred to a waste manager when lubricant replacement or oil-bearing maintenance occurs within the reference period. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured mass on waste transfer records, net of separately recovered usable oil"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -353,13 +353,13 @@ process_inventory:
           name: "Aluminium-hydroxide surface-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this chemically specific sludge only when included caustic cleaning, etching, anodizing, rinsing, or wastewater neutralization produces an aluminium-hydroxide-rich sludge sent off site."
+          description: "Record this chemically specific sludge only when included caustic cleaning, etching, anodizing, rinsing, or wastewater neutralization produces an aluminium-hydroxide-rich sludge sent off site. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured wet sludge mass and separately measured or laboratory-determined dry-solids fraction on waste transfer records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -375,13 +375,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record only direct fossil carbon dioxide crossing the site-to-air boundary from on-site combustion; exclude upstream electricity emissions and biogenic carbon dioxide."
+          description: "Record only direct fossil carbon dioxide crossing the site-to-air boundary from on-site combustion; exclude upstream electricity emissions and biogenic carbon dioxide. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Site stack measurement allocated to included operations and accepted output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -396,13 +396,13 @@ process_inventory:
           flow_ref:
             uuid: "191b44d4-90c9-465a-8802-93a651b4fd52"
           property_unit: "Mass / kg"
-          description: "Record direct nitrogen oxides only when the monitored release is assigned to non-urban air or a high stack. Do not use this row for indoor or urban-ground-level compartments."
+          description: "Record direct nitrogen oxides only when the monitored release is assigned to non-urban air or a high stack. Do not use this row for indoor or urban-ground-level compartments. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Site stack measurement for included combustion sources, allocated to accepted output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -417,13 +417,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a72e-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record measured aluminium mass crossing the site-to-air boundary from cutting, machining, grinding, polishing, or other included operations after abatement. Use this row only when the receiving air compartment is unspecified."
+          description: "Record measured aluminium mass crossing the site-to-air boundary from cutting, machining, grinding, polishing, or other included operations after abatement. Use this row only when the receiving air compartment is unspecified. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured aluminium mass in direct air releases after on-site abatement, allocated to accepted output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -438,13 +438,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a732-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record measured aluminium mass crossing the site boundary in a direct freshwater discharge after on-site treatment. Exclude sewer transfers and sea-water or unspecified-water releases from this row."
+          description: "Record measured aluminium mass crossing the site boundary in a direct freshwater discharge after on-site treatment. Exclude sewer transfers and sea-water or unspecified-water releases from this row. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured aluminium mass in direct treated freshwater discharge, allocated to accepted output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -473,96 +473,96 @@ dataset_production:
       flow_role: "aluminium feedstock, accepted product, and segregated aluminium scrap"
       record_type: "calibrated scales, production orders, inventory movements, and scrap dispatch records"
       raw_fields: "opening stock; receipts; returns; charged mass; accepted mass; rejected mass; segregated scrap mass; closing stock; alloy; lot; route"
-      collection_method: "reconcile lot or campaign weights to inventory movements and scale tickets"
+      collection_method: "reconcile lot or campaign weights to inventory movements and scale tickets. sum by compatible alloy and route, apply documented allocation, then normalize to 1,000 kg accepted product"
       unit: "kg"
       frequency: "each lot or campaign; reconcile monthly"
       temporal_coverage: "at least 12 representative months or the full shorter production period"
       site_scope: "all included lines at the producing site"
-      aggregation_rule: "sum by compatible alloy and route, apply documented allocation, then normalize to 1,000 kg accepted product"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, lot reconciliation, inventory variance, and scrap transfer tickets"
     - protocol_id: cp_energy_records
       process_id: "aluminium_tube_pipe_fitting_manufacturing"
       flow_role: "purchased electricity and natural gas"
       record_type: "submeter, main meter, utility invoice, and operating log"
       raw_fields: "meter start/end; invoice quantity; reference conditions; equipment/line; operating hours; downtime; allocation driver"
-      collection_method: "prefer process submetering; reconcile submeters to site invoices"
+      collection_method: "prefer process submetering; reconcile submeters to site invoices. subtract excluded loads, allocate shared loads causally, convert units under section 4, normalize to reference output"
       unit: "MJ electricity; m3 natural gas"
       frequency: "continuous or each shift; reconcile monthly"
       temporal_coverage: "same period as product output"
       site_scope: "all included forming, thermal, finishing, abatement, and auxiliary operations"
-      aggregation_rule: "subtract excluded loads, allocate shared loads causally, convert units under section 4, normalize to reference output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, invoice reconciliation, and load-allocation record"
     - protocol_id: cp_water_records
       process_id: "aluminium_tube_pipe_fitting_manufacturing"
       flow_role: "process water input"
       record_type: "water meter, invoice, tank-level, and make-up log"
       raw_fields: "source; meter start/end; make-up; blowdown; density; reuse/recirculation; operation served"
-      collection_method: "meter boundary make-up by source and exclude internal recirculation"
+      collection_method: "meter boundary make-up by source and exclude internal recirculation. sum boundary inputs by source, allocate by metered use or causal driver, normalize to reference output"
       unit: "kg"
       frequency: "continuous or daily; reconcile monthly"
       temporal_coverage: "same period as product output"
       site_scope: "producing site and included water systems"
-      aggregation_rule: "sum boundary inputs by source, allocate by metered use or causal driver, normalize to reference output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, water balance, invoice, and reuse-loop reconciliation"
     - protocol_id: cp_consumable_stock_records
       process_id: "aluminium_tube_pipe_fitting_manufacturing"
       flow_role: "lubricating oil"
       record_type: "purchase, issue, return, and stock records"
       raw_fields: "opening stock; purchases; issued mass; recoverable return; closing stock; oil grade; operation"
-      collection_method: "stock-balance calculation cross-checked to issue tickets"
+      collection_method: "stock-balance calculation cross-checked to issue tickets. opening plus purchases minus recoverable returns and closing stock, then allocate and normalize"
       unit: "kg"
       frequency: "each issue; reconcile monthly"
       temporal_coverage: "same period as product output"
       site_scope: "included forming and machining equipment"
-      aggregation_rule: "opening plus purchases minus recoverable returns and closing stock, then allocate and normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stock count, purchase invoice, issue ticket, and variance investigation"
     - protocol_id: cp_surface_chemical_records
       process_id: "aluminium_tube_pipe_fitting_manufacturing"
       flow_role: "sodium hydroxide and sulfuric acid"
       record_type: "bath make-up log, dosing meter, purchase record, and concentration test"
       raw_fields: "chemical identity; solution mass; concentration; bath addition; bath discard; product lot; treated surface or mass"
-      collection_method: "reconcile dosing and inventory; calculate active mass from measured concentration"
+      collection_method: "reconcile dosing and inventory; calculate active mass from measured concentration. calculate active mass separately for each chemical, allocate by bath loading or treated mass, normalize to reference output"
       unit: "kg solution and kg active substance"
       frequency: "each addition; reconcile by batch and monthly"
       temporal_coverage: "same period as included surface treatment"
       site_scope: "all included cleaning, etching, and anodizing baths"
-      aggregation_rule: "calculate active mass separately for each chemical, allocate by bath loading or treated mass, normalize to reference output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "concentration test, dosing calibration, batch log, SDS, and stock reconciliation"
     - protocol_id: cp_waste_transfer_records
       process_id: "aluminium_tube_pipe_fitting_manufacturing"
       flow_role: "used lubricating oil and aluminium-hydroxide sludge"
       record_type: "container scale, waste manifest, laboratory report, and transfer record"
       raw_fields: "waste identity; gross/tare/net mass; destination; treatment route; dry-solids fraction; hazardous status; date"
-      collection_method: "use net transfer mass and keep each chemically distinct waste separate"
+      collection_method: "use net transfer mass and keep each chemically distinct waste separate. sum by exact waste identity, allocate shared batches by causal production measure, normalize to reference output"
       unit: "kg"
       frequency: "each shipment; reconcile monthly"
       temporal_coverage: "same period as product output"
       site_scope: "all included on-site waste collection points"
-      aggregation_rule: "sum by exact waste identity, allocate shared batches by causal production measure, normalize to reference output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "signed manifest, scale calibration, laboratory result, and contractor acceptance"
     - protocol_id: cp_direct_air_emissions
       process_id: "aluminium_tube_pipe_fitting_manufacturing"
       flow_role: "fossil carbon dioxide, nitrogen oxides, and aluminium to air"
       record_type: "continuous monitor, stack test, or validated site mass balance"
       raw_fields: "pollutant; concentration; gas flow; duration; stack; compartment; operating state; abatement; uncertainty"
-      collection_method: "use measured direct releases and exclude upstream electricity and supplier emissions"
+      collection_method: "use measured direct releases and exclude upstream electricity and supplier emissions. integrate pollutant mass, allocate by source operation, normalize to reference output"
       unit: "kg"
       frequency: "continuous monitoring or each compliant test campaign"
       temporal_coverage: "representative operating period aligned to production"
       site_scope: "all included direct site emission points"
-      aggregation_rule: "integrate pollutant mass, allocate by source operation, normalize to reference output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitor calibration, test report, operating log, and abatement record"
     - protocol_id: cp_direct_water_emissions
       process_id: "aluminium_tube_pipe_fitting_manufacturing"
       flow_role: "aluminium to fresh water"
       record_type: "discharge-flow meter and accredited effluent analysis"
       raw_fields: "aluminium concentration; flow; date/time; receiving compartment; treatment status; detection limit; uncertainty"
-      collection_method: "multiply measured concentration by matched discharge flow only for direct freshwater release"
+      collection_method: "multiply measured concentration by matched discharge flow only for direct freshwater release. sum measured aluminium mass, allocate to included production, normalize to reference output"
       unit: "kg"
       frequency: "each discharge composite or permit-monitoring interval"
       temporal_coverage: "representative period aligned to production"
       site_scope: "included direct freshwater outfalls"
-      aggregation_rule: "sum measured aluminium mass, allocate to included production, normalize to reference output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "laboratory accreditation, chain of custody, flow-meter calibration, and outfall identity"
   calculation_rules:
     - id: calc_reference_normalization
@@ -672,19 +672,19 @@ data_sources:
     used_for: "Rolled-strip input and HF-welded aluminium tube sequence: slitting, edge preparation, roll forming, resistance welding, bead removal, cooling, sizing, cutting, and transfer"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8c970374e511f53665b6b38c902391494476aa040d56888007444b3307e433db"
+  source_sha256: "sha256:bace4a5a6e59257754a9a30f05504276d064569dfcd47978389f22184e61dfde"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5423"
+    - unit_id: "normative_5463"
       family: "system_boundary"
       span:
         start:
-          offset: 5423
-          line: 58
+          offset: 5463
+          line: 60
           column: 1
         end:
-          offset: 8368
-          line: 79
+          offset: 8408
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins with receipt of the declared aluminium feedstock and all purchased energy, water, lubricants, and surface-treatment chemicals. It includes route-specific billet or strip preparation; extrusion or strip forming and welding; drawing, straightening, cutting, bending, machining, joining, heat treatment, cleaning, anodizing, other declared surface treatment, inspection, internal scrap handling, wastewater treatment, and direct releases when these occur at the producing site. It ends with accepted product at the producing factory gate.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased aluminium extrusion billet, aluminium strip, or another disclosed aluminium semi-finished feedstock arrives at the producing site with alloy, recycled-content basis, mass, supplier, and delivery state identified |\n| starting_condition_role | foreground_gate_input |\n| product_classification_scope | Aluminium tubes, pipes, and tube or pipe fittings represented by CPC 3.0 code 41536; classification is contextual and does not replace the semantic product qualifiers |\n| recursive_input_rule | If an aluminium tube, pipe, or fitting from the same category is purchased for further fabrication, record it once as a product input with its upstream dataset and do not recursively reproduce its manufacture inside the same process |\n| upstream_dataset_requirement | Use supplier-specific upstream datasets where available; otherwise use geographically, technologically, alloy-, product-state-, and recycled-content-representative datasets and disclose substitutions |\n| disclosure | Declare starting feedstock form, supplier or data-source basis, alloy, primary/recycled content, route, all included finishing steps, internal scrap loop, direct emission compartments, and excluded off-site operations |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | all foreground packages | Include all on-site operations from receipt of aluminium feedstock through accepted product at the producing factory gate; exclude downstream distribution, installation, use, and end of life. | `usitc-aluminium-extrusions-2022`; `european-aluminium-profile-report-2015` |\n| `boundary_route_disclosure` | forming route | Identify whether the product follows billet extrusion, post-extrusion drawing, rolled-strip forming and longitudinal welding, or fitting fabrication, and include only exchanges that actually cross that route boundary. | `usitc-aluminium-extrusions-2022`; `european-aluminium-automotive-manual-2002` |\n| `boundary_surface_treatment` | surface treatment | Include caustic cleaning and sulfuric-acid anodizing exchanges only when those operations occur within the producing site; otherwise identify the mill-finished state or the upstream/downstream finishing dataset used. | `usitc-aluminium-extrusions-2022` |\n\n"
       headings:
@@ -703,12 +703,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5423
-              line: 58
+              offset: 5463
+              line: 60
               column: 1
             end:
-              offset: 5444
-              line: 58
+              offset: 5484
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -723,16 +723,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22906"
+    - unit_id: "normative_23680"
       family: "allocation"
       span:
         start:
-          offset: 22906
-          line: 345
+          offset: 23680
+          line: 379
           column: 1
         end:
-          offset: 24064
-          line: 353
+          offset: 24838
+          line: 387
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | route, line, and finishing operations | Prefer process subdivision and direct metering. Allocate shared electricity, fuel, water, consumables, wastes, and releases to the declared product using documented causal measures such as machine time, metered energy, bath loading, treated surface area, or accepted mass. |  |\n| `allocation_scrap_output` | aluminium process scrap | Record segregated aluminium scrap as an explicit output and report its destination. Do not silently subtract scrap from billet or strip input, and do not add avoided-primary-aluminium credit inside the foreground gate-to-gate inventory. | `european-aluminium-profile-report-2015` |\n| `allocation_residual_choice` | unavoidable multi-product operation | If subdivision and causal allocation are not feasible, use accepted product mass for physically similar outputs; disclose the allocation factor, affected exchanges, co-products, and sensitivity. Use economic allocation only when physical relations are demonstrably unsuitable. |  |\n\n"
       headings:
@@ -751,12 +751,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22906
-              line: 345
+              offset: 23680
+              line: 379
               column: 1
             end:
-              offset: 22946
-              line: 345
+              offset: 23720
+              line: 379
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -771,16 +771,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32954"
+    - unit_id: "normative_34117"
       family: "validation"
       span:
         start:
-          offset: 32954
-          line: 387
+          offset: 34117
+          line: 423
           column: 1
         end:
-          offset: 34506
-          line: 397
+          offset: 35669
+          line: 433
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | reference product | Confirm that the output is an aluminium tube, pipe, or tube/pipe fitting and that every required qualifier in section 3 is present and consistent with production and inspection records. | `src_unsd_cpc_3_0_2025` |\n| `validation_inventory_accounting` | inventory rows | Require every applicable row to carry one atomic flow, property, unit, amount rule, evidence kind, collection protocol, and normalization basis; require documented not-applicable decisions for route-conditional rows. |  |\n| `validation_mass_balance` | aluminium inputs and outputs | Investigate the reconciled aluminium balance whenever input cannot be explained by accepted product, segregated scrap, measured aluminium wastes/releases, and work-in-process change; disclose the final variance and treatment. | `european-aluminium-profile-report-2015` |\n| `validation_energy_water` | electricity, natural gas, and process water | Reconcile process records to site invoices or main meters, check conversion and reference conditions, and prevent double counting of internal recirculation or upstream emissions. |  |\n| `validation_compartments` | direct releases | Confirm that fossil carbon dioxide excludes electricity-chain emissions, nitrogen oxides use the non-urban/high-stack compartment, aluminium-to-air uses unspecified air, and aluminium-to-water uses direct fresh water; use different flow identities when compartments differ. |  |\n\n"
       headings:
@@ -799,12 +799,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32954
-              line: 387
+              offset: 34117
+              line: 423
               column: 1
             end:
-              offset: 32976
-              line: 387
+              offset: 34139
+              line: 423
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -823,207 +823,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5423"
+      unit_id: "normative_5463"
       source_span:
         start:
-          offset: 5446
-          line: 60
+          offset: 5486
+          line: 62
           column: 1
         end:
-          offset: 6012
-          line: 60
+          offset: 6052
+          line: 62
           column: 567
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5423"
+      unit_id: "normative_5463"
       source_span:
         start:
-          offset: 7384
-          line: 75
+          offset: 7424
+          line: 77
           column: 1
         end:
-          offset: 7709
-          line: 75
+          offset: 7749
+          line: 77
           column: 326
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_5423"
+      unit_id: "normative_5463"
       source_span:
         start:
-          offset: 7710
-          line: 76
+          offset: 7750
+          line: 78
           column: 1
         end:
-          offset: 8058
-          line: 76
+          offset: 8098
+          line: 78
           column: 349
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_surface_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_5423"
+      unit_id: "normative_5463"
       source_span:
         start:
-          offset: 8059
-          line: 77
+          offset: 8099
+          line: 79
           column: 1
         end:
-          offset: 8366
-          line: 77
+          offset: 8406
+          line: 79
           column: 308
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_22906"
+      unit_id: "normative_23680"
       source_span:
         start:
-          offset: 23019
-          line: 349
+          offset: 23793
+          line: 383
           column: 1
         end:
-          offset: 23371
-          line: 349
+          offset: 24145
+          line: 383
           column: 353
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_scrap_output"
       identity_kind: "explicit"
-      unit_id: "normative_22906"
+      unit_id: "normative_23680"
       source_span:
         start:
-          offset: 23372
-          line: 350
+          offset: 24146
+          line: 384
           column: 1
         end:
-          offset: 23709
-          line: 350
+          offset: 24483
+          line: 384
           column: 338
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residual_choice"
       identity_kind: "explicit"
-      unit_id: "normative_22906"
+      unit_id: "normative_23680"
       source_span:
         start:
-          offset: 23710
-          line: 351
+          offset: 24484
+          line: 385
           column: 1
         end:
-          offset: 24062
-          line: 351
+          offset: 24836
+          line: 385
           column: 353
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32954"
+      unit_id: "normative_34117"
       source_span:
         start:
-          offset: 33049
-          line: 391
+          offset: 34212
+          line: 427
           column: 1
         end:
-          offset: 33308
-          line: 391
+          offset: 34471
+          line: 427
           column: 260
     - pointer: "/validation_rules/1"
       rule_id: "validation_inventory_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_32954"
+      unit_id: "normative_34117"
       source_span:
         start:
-          offset: 33309
-          line: 392
+          offset: 34472
+          line: 428
           column: 1
         end:
-          offset: 33585
-          line: 392
+          offset: 34748
+          line: 428
           column: 277
     - pointer: "/validation_rules/2"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32954"
+      unit_id: "normative_34117"
       source_span:
         start:
-          offset: 33586
-          line: 393
+          offset: 34749
+          line: 429
           column: 1
         end:
-          offset: 33917
-          line: 393
+          offset: 35080
+          line: 429
           column: 332
     - pointer: "/validation_rules/3"
       rule_id: "validation_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_32954"
+      unit_id: "normative_34117"
       source_span:
         start:
-          offset: 33918
-          line: 394
+          offset: 35081
+          line: 430
           column: 1
         end:
-          offset: 34177
-          line: 394
+          offset: 35340
+          line: 430
           column: 260
     - pointer: "/validation_rules/4"
       rule_id: "validation_compartments"
       identity_kind: "explicit"
-      unit_id: "normative_32954"
+      unit_id: "normative_34117"
       source_span:
         start:
-          offset: 34178
-          line: 395
+          offset: 35341
+          line: 431
           column: 1
         end:
-          offset: 34504
-          line: 395
+          offset: 35667
+          line: 431
           column: 327
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5423"
+      unit_id: "normative_5463"
       source_span:
         start:
-          offset: 5423
-          line: 58
+          offset: 5463
+          line: 60
           column: 1
         end:
-          offset: 5444
-          line: 58
+          offset: 5484
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5423"
+      unit_id: "normative_5463"
       source_span:
         start:
-          offset: 6040
-          line: 64
+          offset: 6080
+          line: 66
           column: 1
         end:
-          offset: 7311
-          line: 71
+          offset: 7351
+          line: 73
           column: 235
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22906"
+      unit_id: "normative_23680"
       source_span:
         start:
-          offset: 22906
-          line: 345
+          offset: 23680
+          line: 379
           column: 1
         end:
-          offset: 22946
-          line: 345
+          offset: 23720
+          line: 379
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32954"
+      unit_id: "normative_34117"
       source_span:
         start:
-          offset: 32954
-          line: 387
+          offset: 34117
+          line: 423
           column: 1
         end:
-          offset: 32976
-          line: 387
+          offset: 34139
+          line: 423
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1032,5 +1032,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8c970374e511f53665b6b38c902391494476aa040d56888007444b3307e433db"
-  generated_content_sha256: "sha256:b974e8e7f99d9572dd2392fe7f1bb2d1553281a6a18f04f45ebc7ce968f45684"
+    sha256: "sha256:bace4a5a6e59257754a9a30f05504276d064569dfcd47978389f22184e61dfde"
+  generated_content_sha256: "sha256:3aad70a8b8973bb124db59f2bb76f5e80fb38e739a4fafeb9b645cd0e91ddfa9"

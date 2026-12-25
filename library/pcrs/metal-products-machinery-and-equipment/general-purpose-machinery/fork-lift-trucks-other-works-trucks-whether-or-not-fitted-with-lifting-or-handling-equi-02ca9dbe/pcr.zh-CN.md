@@ -31,11 +31,11 @@ sync_with: pcr.en-US.md
 | How much | 一台完整车辆 |
 | How well | 符合所声明的型号规范、额定载荷或牵引能力、适用时的起升高度、动力系统、轮胎结构、附件及验收结果 |
 | How long or cycle | 工厂大门产品；设计寿命及保证工况须供下游使用披露，但不作为本从摇篮到大门 PCR 的归一化基础 |
-| reference_flow_link | 同一完整车辆作为参考产品输出报告的净质量 |
+| reference_flow_link | `ft_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一台完整交付车辆实测净质量（kg） |
+| 参考数量 | M |
 | 参考产品流 | 叉车，其他装有或未装有起重或装卸设备的工程卡车，火车站月台用牵引车 `16db3897-10b6-48ba-a91a-d4b4bc52f185` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 型号和配置；工业车辆功能；额定载荷或牵引能力；适用时的起升高度；驾驶或自动化方式；动力系统及能源载体；牵引电池化学体系、容量、质量和纳入情况；轮胎结构；附件；配重纳入；液压油纳入；初装燃料纳入；工厂大门地理位置；生产期；净质量测量方法；验收状态 |
 
 缺失必需限定信息的前景数据包不完整。
+
+产品及交付条件　同一完整车辆作为参考产品输出报告的净质量
+
+计量口径　一台完整交付车辆实测净质量（kg）
 
 ## 4. 计量与单位规则
 
@@ -52,6 +56,7 @@ sync_with: pcr.en-US.md
 | `mu_count_to_mass` | 按件采购记录 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 用批次实测净质量或供应商文件将件数换算为质量，并保留件数、质量系数、批次和不确定性。 |
 | `mu_electricity` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表 kWh，并按 1 kWh = 3.6 MJ 换算；不得把上游发电排放列为工厂直接排放。 |
 | `mu_gas_volume` | 气体投入 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 记录仪表基准温度和压力，并换算到统一且已披露的基准状态。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -99,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：净领用质量加可归属切割和成形损失。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mf_inputs`
@@ -114,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入车辆的铸铁质量加可归属不合格质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mf_inputs`
@@ -129,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在使用药芯焊接时，领用量减经核实的未用退回量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mf_inputs`
@@ -144,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按 `mu_electricity` 将分表 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_mf_inputs`
@@ -159,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在使用氧燃料切割时记录仪表或钢瓶盘存量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mf_inputs`
@@ -198,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清洗、漂洗和槽液补加的计量用水质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_sf_inputs`
@@ -213,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在声明槽液配方使用时记录投加的有效氢氧化钠质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_sf_inputs`
@@ -228,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：涂料领用量减经核实可复用退回量；声明配方、固体分和施工路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sf_inputs`
@@ -243,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量由 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_sf_inputs`
@@ -258,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在天然气固化或槽液加热时记录标准化计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sf_inputs`
@@ -287,7 +292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场内天然气燃烧的烟道实测质量或化石碳平衡计算值；排除上游电力排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_sf_emissions`
@@ -308,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：总装分表电量由 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fa_inputs`
@@ -323,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付车辆内保留的新液压油净质量加可归属加注损失。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fa_inputs`
@@ -338,7 +343,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅对交付配置装有铅酸牵引电池的车辆记录电池包质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fa_inputs`
@@ -353,7 +358,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅对交付配置装有锂离子牵引电池的车辆记录电池包质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fa_inputs`
@@ -368,7 +373,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅对装有实心或弹性橡胶轮胎的配置记录已安装轮胎质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fa_inputs`
@@ -401,7 +406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅对电动检验配置记录充电及试验台电量，并由 kWh 换算为 MJ。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ft_inputs`
@@ -416,7 +421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅对柴油配置记录出厂验收检验实际消耗的柴油净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ft_inputs`
@@ -434,12 +439,14 @@ sync_with: pcr.en-US.md
 
 本卡记录跨越相应前景过程边界的一个原子交换；其数量按所列采集协议取得。
 
+产出计量　验收合格交付配置的实测净质量。
+
 - 选定流：叉车，其他装有或未装有起重或装卸设备的工程卡车，火车站月台用牵引车 `16db3897-10b6-48ba-a91a-d4b4bc52f185`
 - 流属性/单位：Mass / kg
-- 数量规则：验收合格交付配置的实测净质量。
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一台验收合格的完整车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output`
@@ -458,7 +465,7 @@ sync_with: pcr.en-US.md
 - 数量规则：柴油出厂检验的实测尾气质量或化石碳平衡计算值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格车辆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_ft_emissions`
@@ -479,13 +486,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mf_inputs` | `metal_fabrication` | 材料与能源投入 | ERP 领退料、发票、衡器、气体和电表 | 物料及批次；领退量；净质量；kWh；气体体积及仪表条件；合格台数 | 将批次和分表记录与放行组件核对 | kg; kWh; m3 | 每批及每月 | 有代表性的连续 12 个月 | 所有受控制造线 | 净耗用量除以配置等效合格车辆 | 校准记录；ERP 核对；废料平衡 |
-| `cp_sf_inputs` | `surface_finishing` | 水、化学品、涂料和能源 | 仪表、槽液补加、涂料领退和发票 | 水量和密度；浓度；溶液质量；涂料领退；kWh；气量；合格台数 | 将仪表及配方记录与处理完成车体核对 | kg; kWh; m3 | 每批及每月 | 有代表性的连续 12 个月 | 所有前处理和涂装线 | 可归属投入总量除以合格车辆 | 仪表校准；配方和库存核对 |
-| `cp_sf_emissions` | `surface_finishing` | 直接燃烧排放 | 烟道测量或燃料碳平衡 | 燃料体积；碳含量；氧化率；实测 CO2；合格台数 | 使用经核实的烟道数据或碳平衡 | kg | 每次试验或每月 | 与投入同期 | 所有场内表面处理燃烧 | 化石源 CO2 总量除以合格车辆 | 分析仪校准或签署计算表 |
-| `cp_fa_inputs` | `final_assembly` | 总装投入 | BOM、供应商声明、领退料、加注和电表 | 部件；件数；净质量；化学体系；容量；工作液；kWh；合格台数 | 核对按序列号记录的实装 BOM 和仪表 | kg; kWh | 每台及每月 | 有代表性的连续 12 个月 | 所有总装线 | 配置特定投入总量除以合格车辆 | 实装 BOM；供应商规范；加注和电表校准 |
-| `cp_ft_inputs` | `factory_testing` | 检验能源 | 检验日志、充电器、燃料领退和仪表 | 序列号；循环；kWh；燃料质量；返工；结果 | 每次检验和复检关联到车辆序列号 | kg; kWh | 每次检验 | 与生产同期 | 所有检验站 | 每台合格车辆纳入全部可归属检验和复检 | 签署验收记录；仪表校准；燃料核对 |
-| `cp_ft_emissions` | `factory_testing` | 柴油检验直接排放 | 尾气测量或燃料碳平衡 | 燃料质量；碳含量；氧化率；实测 CO2；序列号 | 使用经核实的尾气数据或碳平衡 | kg | 代表性检验或每月 | 与检验同期 | 所有燃烧检验 | 可归属化石源 CO2 除以合格车辆 | 分析仪校准或签署计算表 |
+| `cp_mf_inputs` | `metal_fabrication` | 材料与能源投入 | ERP 领退料、发票、衡器、气体和电表 | 物料及批次；领退量；净质量；kWh；气体体积及仪表条件；合格台数 | 将批次和分表记录与放行组件核对。净耗用量除以配置等效合格车辆 | kg; kWh; m3 | 每批及每月 | 有代表性的连续 12 个月 | 所有受控制造线 | 每个参考流 | 校准记录；ERP 核对；废料平衡 |
+| `cp_sf_inputs` | `surface_finishing` | 水、化学品、涂料和能源 | 仪表、槽液补加、涂料领退和发票 | 水量和密度；浓度；溶液质量；涂料领退；kWh；气量；合格台数 | 将仪表及配方记录与处理完成车体核对。可归属投入总量除以合格车辆 | kg; kWh; m3 | 每批及每月 | 有代表性的连续 12 个月 | 所有前处理和涂装线 | 每个参考流 | 仪表校准；配方和库存核对 |
+| `cp_sf_emissions` | `surface_finishing` | 直接燃烧排放 | 烟道测量或燃料碳平衡 | 燃料体积；碳含量；氧化率；实测 CO2；合格台数 | 使用经核实的烟道数据或碳平衡。化石源 CO2 总量除以合格车辆 | kg | 每次试验或每月 | 与投入同期 | 所有场内表面处理燃烧 | 每个参考流 | 分析仪校准或签署计算表 |
+| `cp_fa_inputs` | `final_assembly` | 总装投入 | BOM、供应商声明、领退料、加注和电表 | 部件；件数；净质量；化学体系；容量；工作液；kWh；合格台数 | 核对按序列号记录的实装 BOM 和仪表。配置特定投入总量除以合格车辆 | kg; kWh | 每台及每月 | 有代表性的连续 12 个月 | 所有总装线 | 每个参考流 | 实装 BOM；供应商规范；加注和电表校准 |
+| `cp_ft_inputs` | `factory_testing` | 检验能源 | 检验日志、充电器、燃料领退和仪表 | 序列号；循环；kWh；燃料质量；返工；结果 | 每次检验和复检关联到车辆序列号。每台合格车辆纳入全部可归属检验和复检 | kg; kWh | 每次检验 | 与生产同期 | 所有检验站 | 每个参考流 | 签署验收记录；仪表校准；燃料核对 |
+| `cp_ft_emissions` | `factory_testing` | 柴油检验直接排放 | 尾气测量或燃料碳平衡 | 燃料质量；碳含量；氧化率；实测 CO2；序列号 | 使用经核实的尾气数据或碳平衡。可归属化石源 CO2 除以合格车辆 | kg | 代表性检验或每月 | 与检验同期 | 所有燃烧检验 | 每个参考流 | 分析仪校准或签署计算表 |
 | `cp_product_output` | `factory_testing` | 参考产品 | 最终衡器和放行记录 | 序列号；型号；配置；净质量；电池、工作液、附件和燃料纳入；验收状态 | 按 `mu_reference_mass` 在最终验收后称量 | kg | 每台 | 与投入同期 | 所有放行点 | 缺少单台记录时才报告型号均值并保留分布 | 衡器校准；签署放行和配置记录 |
+| `cp_accepted_unit_mass` | `factory_testing` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
 
 ### 计算规则
 
@@ -495,6 +503,7 @@ sync_with: pcr.en-US.md
 | `calc_water_mass` | `sf_process_water` | 用水质量 = 计量体积 × 记录条件下实测或有文件依据的密度 | 体积；密度；温度 | kg 工艺用水 |  |
 | `calc_active_naoh` | `sf_sodium_hydroxide` | 有效 NaOH 质量 = 溶液质量 × 实测浓度 | 溶液质量；浓度 | kg NaOH |  |
 | `calc_direct_co2` | `sf_co2_fossil`; `ft_co2_fossil` | 优先采用实测 CO2；否则应用有文件依据的燃料碳含量和氧化平衡，不加入上游排放 | 燃料量；碳含量；氧化率 | kg 化石源 CO2 |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

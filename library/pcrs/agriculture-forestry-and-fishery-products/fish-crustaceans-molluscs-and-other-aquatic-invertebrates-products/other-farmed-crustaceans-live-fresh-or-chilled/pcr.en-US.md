@@ -35,11 +35,11 @@ This is a fallback PCR. A conforming dataset must state the species or species g
 | How much | 1 kg |
 | How well | declared species or species group, farmed proof, fallback justification, culture system, live/fresh/chilled state, whole or declared product basis, size grade, harvest and holding condition, and gate |
 | How long or cycle | one aquaculture production batch, fattening batch, harvest lot, or reporting period normalized to marketable product output |
-| reference_flow_link | Reference amount and product flow below |
+| reference_flow_link | `marketable_live_fresh_or_chilled_other_farmed_crustacean` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,13 +107,15 @@ Capital goods and long-lived infrastructure are included only when the declared 
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg marketable reference product.
+
 - Selected flow: Broodstock (aquaculture organisms) `dca0167d-f48e-4260-bebe-0bb5687f08d6`; route-specific larvae, post-larvae, juveniles, seed, or fattening stock selected from foreground records
 - Flow property / unit: Mass or count with life stage / kg, item, or stage count
 - Amount rule: measured count, mass where measurable, life stage, and accepted quantity entering hatchery, nursery, grow-out, or fattening
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg marketable reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biological_stocking_records`
 - Sources: `asc-farm-standard-2025`
@@ -130,13 +132,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization.
+
 - Selected flow: Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; route-specific live feed, seawater, oxygen, chemicals, and nursery materials selected from site records
 - Flow property / unit: Mass, volume, energy, or count / kg, g, L, m3, kWh, dose, or item
 - Amount rule: measured hatchery feed, live feed, water, electricity, oxygen, chemicals, and nursery materials by batch, life stage, and basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hatchery_nursery_input_records`
 - Sources: `asc-feed-standard-2026`, `asc-farm-standard-2025`
@@ -155,13 +159,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization.
+
 - Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific mortalities, molts, shells, feed residue, biofilter solids, and rejected stock selected from site records
 - Flow property / unit: Mass or count / kg or item
 - Amount rule: measured mortality count, residue mass, sludge, rejected stock, and disposal or recovery route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per hatchery or nursery batch and per 1,000 kg marketable reference product after normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_residue_and_discharge_records`
 - Range: Provisional hatchery residue screening estimate
@@ -181,13 +187,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — accepted stock entering grow-out or fattening.
+
 - Selected flow: route-specific other farmed crustacean seed or juvenile selected from foreground records
 - Flow property / unit: Mass or count / kg or item
 - Amount rule: calculated accepted stock after receipt, hatchery, nursery, grading, acclimation, and transfer losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: accepted stock entering grow-out or fattening
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_biological_stocking_records`
 - Range: Stock acceptance mass-balance QA guardrail
@@ -209,13 +217,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
+
 - Selected flow: Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`; Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; route-specific feed, bait, stock, pond chemicals, water, oxygen, fuel, and culture materials selected from site records
 - Flow property / unit: Mass, volume, energy, fuel, or item count / kg, m3, kWh, L, MJ, dose, or item
 - Amount rule: measured stocked biomass, feed, bait, water, energy, fuel, oxygen, chemicals, culture material, and site-service inputs by batch and culture unit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_growout_husbandry_records`
 - Sources: `asc-feed-standard-2026`, `asc-farm-standard-2025`
@@ -234,13 +244,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization.
+
 - Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific mortality, molt, shell, sludge, wastewater, and escape flow selected from site records
 - Flow property / unit: Mass, volume, or count / kg, m3, or item
 - Amount rule: measured mortality count, molt or shell mass, sludge, wastewater, escapes where relevant, disposal route, recovery route, and receiving environment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_residue_and_discharge_records`
 - Sources: `asc-farm-standard-2025`
@@ -261,13 +273,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — harvest-size biomass entering final handling.
+
 - Selected flow: Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated harvest-size biomass after stocking, growth, mortalities, escapes, molts or shell losses, and grading
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: harvest-size biomass entering final handling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_harvest_product_packout_records`
 - Range: Harvest biomass mass-balance QA guardrail
@@ -289,12 +303,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg marketable reference product.
+
 - Selected flow: Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`; Packaging, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; route-specific ice, oxygen, live-pack material, refrigerant, box, liner, and pallet selected from site records
 - Flow property / unit: Mass, volume, energy, or item count / kg, m3, kWh, or item
 - Amount rule: measured harvested biomass, packaging, ice, washing, live-holding oxygen, electricity, refrigerant service, and dispatch preparation quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg marketable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_product_packout_records`
@@ -314,12 +330,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg marketable reference product.
+
 - Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific rejected crustaceans, mortalities, shell, wastewater, packaging waste, and residue selected from site records
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: measured rejected product, handling losses, mortalities, shell or molt residue, wastewater, packaging waste, disposal route, recovery route, and receiving environment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg marketable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_residue_and_discharge_records`
@@ -340,12 +358,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Output measurement — fixed reference output after declared grading, chilling, drainage, packaging tare exclusion, and product-form normalization.
+
 - Selected flow: Crustaceans and Shellfish `429a82ee-b7ad-437e-9cfb-4c4530d82510`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output after declared grading, chilling, drainage, packaging tare exclusion, and product-form normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Range: Fixed reference output QA guardrail
@@ -367,12 +387,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg delivered reference product or tonne-km.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; route-specific transport service, ice, oxygen, live-holding water, refrigerant service, or reusable packaging support selected from site records
 - Flow property / unit: Fuel, energy, mass, volume, or transport service / L, MJ, kWh, kg, m3, or tonne-km
 - Amount rule: include only when the declared reference flow is delivered beyond the farm, harvest, dispatch, or packhouse gate; record distance, mode, load factor, live or chilled condition, and return logistics where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg delivered reference product or tonne-km
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_records`
@@ -398,7 +420,7 @@ This row records the selected exchange within the declared process and system bo
 - Amount rule: delivered mass at the declared gate, excluding transport packaging tare and ice unless contractually part of the product basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: delivered reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_delivery_records`
@@ -425,12 +447,12 @@ This row records the selected exchange within the declared process and system bo
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_biological_stocking_records` | `hatchery_nursery_and_stocking` | biological stock, life stage, accepted stocking | hatchery log, supplier invoice, permit, transfer log, stocking log, mortality log | species, n.e.c. justification, supplier, life stage, count, mean mass, total mass, transfer route, stocking date, pond/cage/tank, accepted count, accepted mass, transfer mortality | batch records reconciled to culture-unit inventory | kg, item, date, permit id | each stocking event | full reporting period or production cycle | hatchery, supplier, transfer route, pond, cage, tank, or farm site | reconcile source stock plus transfers minus mortalities and rejects to accepted stocked biomass; normalize to marketable output | supplier documents, permits, transfer logs, culture-unit inventory, mortality records, and manager sign-off |
-| `cp_hatchery_nursery_input_records` | `hatchery_nursery_and_stocking` | feed, live feed, water, energy, chemicals, nursery materials | feed invoice, live-feed log, water meter, electricity meter, chemical log, nursery log | feed type, supplier, mass, basis, water, salinity, electricity, oxygen, chemical, life stage, batch, culture unit | invoices, meters, hatchery logs, and supplier declarations | kg, m3, kWh, L, dose, item, date | each batch and monthly reconciliation | hatchery and nursery period | hatchery, nursery, tank, pond, or supplier | sum by batch and basis; convert only with measured moisture, supplier, or formulation evidence | invoices, logs, meter readings, supplier specifications, and operator review |
-| `cp_growout_husbandry_records` | `growout_and_fattening_husbandry` | stock, feed, bait, water, energy, fuel, chemicals, husbandry inputs | farm log, feed log, water meter, fuel invoice, electricity meter, chemical log, treatment record | stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates | farm logs, meters, invoices, and treatment records | kg, m3, kWh, L, MJ, dose, item | each batch and monthly reconciliation | full grow-out or fattening cycle | pond, cage, tank, raceway, RAS, or farm site | allocate shared records by direct meter, batch log, biomass-time, culture-unit-time, or declared physical driver | farm logs, invoices, meter readings, allocation worksheet, and supervisor review |
-| `cp_harvest_product_packout_records` | `growout_and_fattening_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, product form, packaging, marketable output | harvest log, grading sheet, live-holding log, temperature log, packout record, sales note | harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination | calibrated scales, grading records, temperature logs, sales records, and packhouse reconciliation | kg, item, grade, date | each harvest and packing lot | full reporting period or cycle | harvest site, live-holding unit, packhouse, or dispatch gate | reconcile harvested biomass plus purchases minus rejects and residues to marketable output; normalize all flows to 1 kg reference product | scale calibration, harvest sheets, packout records, dispatch records, and sales reconciliation |
-| `cp_mortality_residue_and_discharge_records` | all foreground processes | mortalities, molts, shells, sludge, wastewater, escapes, packaging waste | mortality log, residue log, discharge record, waste ticket, escape report | date, species, count, mass, cause, culture unit, fate, disposal route, recovery route, receiving environment | husbandry records, incident reports, waste tickets, and discharge records | kg, m3, item, date | each event and monthly reconciliation | full reporting period or cycle | culture unit, hatchery, harvest area, packhouse, or waste route | sum and classify by fate; reconcile stock, residue, and product mass; normalize to reference output | mortality logs, waste transfer notes, discharge files, incident records, and supervisor review |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics | carrier documents, vehicle logs, meter records, and dispatch reconciliation | kg, km, tonne-km, L, kWh, h, deg C | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant | carrier invoice, route record, temperature log, and dispatch sign-off |
+| `cp_biological_stocking_records` | `hatchery_nursery_and_stocking` | biological stock, life stage, accepted stocking | hatchery log, supplier invoice, permit, transfer log, stocking log, mortality log | species, n.e.c. justification, supplier, life stage, count, mean mass, total mass, transfer route, stocking date, pond/cage/tank, accepted count, accepted mass, transfer mortality | batch records reconciled to culture-unit inventory. reconcile source stock plus transfers minus mortalities and rejects to accepted stocked biomass; normalize to marketable output | kg, item, date, permit id | each stocking event | full reporting period or production cycle | hatchery, supplier, transfer route, pond, cage, tank, or farm site | per 1 kg reference flow | supplier documents, permits, transfer logs, culture-unit inventory, mortality records, and manager sign-off |
+| `cp_hatchery_nursery_input_records` | `hatchery_nursery_and_stocking` | feed, live feed, water, energy, chemicals, nursery materials | feed invoice, live-feed log, water meter, electricity meter, chemical log, nursery log | feed type, supplier, mass, basis, water, salinity, electricity, oxygen, chemical, life stage, batch, culture unit | invoices, meters, hatchery logs, and supplier declarations. sum by batch and basis; convert only with measured moisture, supplier, or formulation evidence | kg, m3, kWh, L, dose, item, date | each batch and monthly reconciliation | hatchery and nursery period | hatchery, nursery, tank, pond, or supplier | per 1 kg reference flow | invoices, logs, meter readings, supplier specifications, and operator review |
+| `cp_growout_husbandry_records` | `growout_and_fattening_husbandry` | stock, feed, bait, water, energy, fuel, chemicals, husbandry inputs | farm log, feed log, water meter, fuel invoice, electricity meter, chemical log, treatment record | stocked biomass, feed, bait, water, salinity, electricity, fuel, oxygen, chemical, treatment, culture unit, dates | farm logs, meters, invoices, and treatment records. allocate shared records by direct meter, batch log, biomass-time, culture-unit-time, or declared physical driver | kg, m3, kWh, L, MJ, dose, item | each batch and monthly reconciliation | full grow-out or fattening cycle | pond, cage, tank, raceway, RAS, or farm site | per 1 kg reference flow | farm logs, invoices, meter readings, allocation worksheet, and supervisor review |
+| `cp_harvest_product_packout_records` | `growout_and_fattening_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, product form, packaging, marketable output | harvest log, grading sheet, live-holding log, temperature log, packout record, sales note | harvest date, species, culture unit, live mass, product form, count, size grade, chilled or live state, packaging, ice, rejected mass, marketable mass, destination | calibrated scales, grading records, temperature logs, sales records, and packhouse reconciliation. reconcile harvested biomass plus purchases minus rejects and residues to marketable output; normalize all flows to 1 kg reference product | kg, item, grade, date | each harvest and packing lot | full reporting period or cycle | harvest site, live-holding unit, packhouse, or dispatch gate | per 1 kg reference flow | scale calibration, harvest sheets, packout records, dispatch records, and sales reconciliation |
+| `cp_mortality_residue_and_discharge_records` | all foreground processes | mortalities, molts, shells, sludge, wastewater, escapes, packaging waste | mortality log, residue log, discharge record, waste ticket, escape report | date, species, count, mass, cause, culture unit, fate, disposal route, recovery route, receiving environment | husbandry records, incident reports, waste tickets, and discharge records. sum and classify by fate; reconcile stock, residue, and product mass; normalize to reference output | kg, m3, item, date | each event and monthly reconciliation | full reporting period or cycle | culture unit, hatchery, harvest area, packhouse, or waste route | per 1 kg reference flow | mortality logs, waste transfer notes, discharge files, incident records, and supervisor review |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics | carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant | kg, km, tonne-km, L, kWh, h, deg C | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | per 1 kg reference flow | carrier invoice, route record, temperature log, and dispatch sign-off |
 
 ### Calculation Rules
 
@@ -441,6 +463,8 @@ This row records the selected exchange within the declared process and system bo
 | `growth_and_survival_balance` | grow-out and fattening | harvest-size biomass = stocked biomass + biological growth - mortalities - escapes - rejects, checked against harvest records | stocked biomass, feed, mortalities, escapes, harvest records | harvest-size biomass and survival disclosure | `asc-farm-standard-2025` |
 | `product_form_yield` | harvested and packed product | marketable product mass = harvested mass - rejected mass - mortality mass - drainage, ice, tare, and handling losses according to declared product basis | harvest mass, rejected mass, product-form records, packout records | marketable live, fresh, or chilled mass | `codex-cxc-52-2003` |
 | `delivery_tonne_kilometres` | delivered reference product | tonne-km = delivered product mass in tonnes x one-way or contract-declared route distance; allocate live-holding or temperature-control inputs by load share | delivered mass, distance, route, load factor, temperature or live-holding condition | tonne-km and delivered product inventory | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

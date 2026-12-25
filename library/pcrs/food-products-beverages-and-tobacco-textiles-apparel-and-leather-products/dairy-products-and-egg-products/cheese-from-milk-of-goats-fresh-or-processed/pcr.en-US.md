@@ -37,11 +37,11 @@ Goat husbandry and milk production before receipt at the dairy are represented b
 | How much | 1 kg net cheese product at the dairy gate |
 | How well | Conforms to the declared product specification and applicable cheese description; animal-origin evidence confirms that every dairy constituent is goat-derived |
 | How long or cycle | One production lot through release from the dairy; ripening or cold-storage duration is recorded when applicable |
-| reference_flow_link | Net saleable output of `packaging_cold_storage_dispatch`, reconciled to the declared mass and brine convention |
+| reference_flow_link | `reference_goat_cheese` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cheese from milk of goats, fresh or processed `e321b953-83b8-4428-9cce-3ac3aee6aae3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Goat husbandry and milk production before receipt at the dairy are represented b
 | Required qualifiers | exclusive goat-dairy origin; product state (`fresh_unripened`, `ripened`, or `processed_cheese`); cheese or commercial type; physical form; heat-treatment and milk-preparation route; brine state and reference-mass convention; characterizing ingredients and processing additives; packaging state; net-mass basis; production geography; production-lot period; declared gate |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net saleable output of `packaging_cold_storage_dispatch`, reconciled to the declared mass and brine convention
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +113,7 @@ Record Raw milk of goats as one atomic exchange under the declared process and r
 - Amount rule: Measured accepted mass by lot, with composition or solids data used by the facility and inventory changes recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_lots`
@@ -134,7 +136,7 @@ Applicable only when Alternating current, low-voltage grid supply crosses the fo
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -157,7 +159,7 @@ Applicable only when Alternating current, medium-voltage grid supply crosses the
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -180,7 +182,7 @@ Applicable only when Alternating current, high-voltage grid supply crosses the f
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -203,7 +205,7 @@ Applicable only to metered on-site photovoltaic electricity consumed by this pro
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -226,7 +228,7 @@ Applicable only when Heat, steam supplies this process. Purchased heat and on-si
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -249,7 +251,7 @@ Applicable only when Hot water for industrial process heat supplies this process
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -272,7 +274,7 @@ Applicable only when natural gas in the gaseous state supplies this process. Pur
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -295,7 +297,7 @@ Applicable only when Diesel oil supplies this process. Purchased heat and on-sit
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -318,7 +320,7 @@ Applicable only when Liquefied petroleum gas supplies this process. Purchased he
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -341,7 +343,7 @@ Applicable only when Heavy fuel oil supplies this process. Purchased heat and on
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -364,7 +366,7 @@ Applicable only when Biogas supplies this process. Purchased heat and on-site fu
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -387,7 +389,7 @@ Applicable only when Biomass briquette fuel supplies this process. Purchased hea
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -410,7 +412,7 @@ Applicable only when Compressed air is present in the declared route, formulatio
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -433,7 +435,7 @@ Applicable only when Tap water is present in the declared route, formulation, pa
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -456,7 +458,7 @@ Applicable only when Water (desalinated; deionized) is present in the declared r
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -479,7 +481,7 @@ Applicable only when equipment serving this process uses Refrigerant, R134a; rec
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -502,7 +504,7 @@ Applicable only when equipment serving this process uses Refrigerant, R404A; rec
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -525,7 +527,7 @@ Applicable only when equipment serving this process uses Refrigerant R717 (ammon
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -548,7 +550,7 @@ Applicable only when equipment serving this process uses Refrigerant R744 (carbo
 - Amount rule: Metered or invoice-reconciled use assigned to intake, storage, cooling, separation, standardization, and heat treatment actually performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -574,13 +576,15 @@ Applicable only when equipment serving this process uses Refrigerant R744 (carbo
 
 Record Prepared goat milk as one atomic exchange under the declared process and route.
 
+Source basis — per batch transferred to `curd_formation_and_drainage`.
+
 - Selected flow: Prepared goat milk
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass by batch, reconciled with intake, recovered fractions, losses, and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per batch transferred to `curd_formation_and_drainage`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_lots`
 - Range: Batch-observed transfer envelope
@@ -603,7 +607,7 @@ Applicable only when Rejected raw goat milk is present in the declared route, fo
 - Amount rule: Measured rejected or lost mass by disposition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -625,7 +629,7 @@ Applicable only when Goat-milk preparation loss is present in the declared route
 - Amount rule: Measured rejected or lost mass by disposition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -650,13 +654,15 @@ Applicable only when Goat-milk preparation loss is present in the declared route
 
 Record Prepared goat milk as one atomic exchange under the declared process and route.
 
+Source basis — per curd-making batch.
+
 - Selected flow: Prepared goat milk
 - Flow property / unit: Mass / kg
 - Amount rule: Measured batch input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per curd-making batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_lots`
 
@@ -669,7 +675,7 @@ Applicable only when Starter culture is present in the declared route, formulati
 - Amount rule: Batch issue or dosing records for every addition, separating solution mass, dry solids, and active constituent where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredients_and_additives`
@@ -692,7 +698,7 @@ Applicable only when Rennet is present in the declared route, formulation, packa
 - Amount rule: Batch issue or dosing records for every addition, separating solution mass, dry solids, and active constituent where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredients_and_additives`
@@ -715,7 +721,7 @@ Applicable only when Salt is present in the declared route, formulation, package
 - Amount rule: Batch issue or dosing records for every addition, separating solution mass, dry solids, and active constituent where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredients_and_additives`
@@ -738,7 +744,7 @@ Applicable only when Alternating current, low-voltage grid supply crosses the fo
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -761,7 +767,7 @@ Applicable only when Alternating current, medium-voltage grid supply crosses the
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -784,7 +790,7 @@ Applicable only when Alternating current, high-voltage grid supply crosses the f
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -807,7 +813,7 @@ Applicable only to metered on-site photovoltaic electricity consumed by this pro
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -830,7 +836,7 @@ Applicable only when Heat, steam supplies this process. Purchased heat and on-si
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -853,7 +859,7 @@ Applicable only when Hot water for industrial process heat supplies this process
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -876,7 +882,7 @@ Applicable only when natural gas in the gaseous state supplies this process. Pur
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -899,7 +905,7 @@ Applicable only when Diesel oil supplies this process. Purchased heat and on-sit
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -922,7 +928,7 @@ Applicable only when Liquefied petroleum gas supplies this process. Purchased he
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -945,7 +951,7 @@ Applicable only when Heavy fuel oil supplies this process. Purchased heat and on
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -968,7 +974,7 @@ Applicable only when Biogas supplies this process. Purchased heat and on-site fu
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -991,7 +997,7 @@ Applicable only when Biomass briquette fuel supplies this process. Purchased hea
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1014,7 +1020,7 @@ Applicable only when Compressed air is present in the declared route, formulatio
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1037,7 +1043,7 @@ Applicable only when Tap water is present in the declared route, formulation, pa
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1060,7 +1066,7 @@ Applicable only when Water (desalinated; deionized) is present in the declared r
 - Amount rule: Metered use or documented allocation from facility meters for the modelled batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1086,13 +1092,15 @@ Applicable only when Water (desalinated; deionized) is present in the declared r
 
 Record Goat-cheese curd as one atomic exchange under the declared process and route.
 
+Source basis — per curd-making batch.
+
 - Selected flow: Goat-cheese curd
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per curd-making batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_lots`
 
@@ -1105,7 +1113,7 @@ Applicable only when Goat whey is present in the declared route, formulation, pa
 - Amount rule: Measured output mass and destination by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1127,7 +1135,7 @@ Applicable only when Goat cream is present in the declared route, formulation, p
 - Amount rule: Measured output mass and destination by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1149,7 +1157,7 @@ Applicable only when Goat-cheese curd fines is present in the declared route, fo
 - Amount rule: Measured output mass and destination by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1173,7 +1181,7 @@ Applicable only when Goat-cheese curd fines waste is present in the declared rou
 - Amount rule: Measured loss by batch and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1195,7 +1203,7 @@ Applicable only when Goat-cheese product loss is present in the declared route, 
 - Amount rule: Measured loss by batch and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1220,13 +1228,15 @@ Applicable only when Goat-cheese product loss is present in the declared route, 
 
 Applicable only when Goat-cheese curd is present in the declared route, formulation, package configuration, waste disposition, or measured discharge; keep its amount separate from every adjacent card.
 
+Source basis — per finishing batch.
+
 - Selected flow: Goat-cheese curd
 - Flow property / unit: Mass / kg
 - Amount rule: Measured batch input mass by product identity and source
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_lots`
 
@@ -1234,13 +1244,15 @@ Applicable only when Goat-cheese curd is present in the declared route, formulat
 
 Applicable only when Cheese from milk of goats, fresh or processed is present in the declared route, formulation, package configuration, waste disposition, or measured discharge; keep its amount separate from every adjacent card.
 
+Source basis — per finishing batch.
+
 - Selected flow: Cheese from milk of goats, fresh or processed `e321b953-83b8-4428-9cce-3ac3aee6aae3`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured batch input mass by product identity and source
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_lots`
 
@@ -1253,7 +1265,7 @@ Applicable only when Salt is present in the declared route, formulation, package
 - Amount rule: Batch issue, dosing, brine make-up, and concentration records using the declared mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredients_and_additives`
@@ -1276,7 +1288,7 @@ Applicable only when Food-grade sodium-chloride brine is present in the declared
 - Amount rule: Batch issue, dosing, brine make-up, and concentration records using the declared mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredients_and_additives`
@@ -1299,7 +1311,7 @@ Applicable only when Sodium citrate is present in the declared route, formulatio
 - Amount rule: Batch issue, dosing, brine make-up, and concentration records using the declared mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredients_and_additives`
@@ -1322,7 +1334,7 @@ Applicable only when Disodium phosphate is present in the declared route, formul
 - Amount rule: Batch issue, dosing, brine make-up, and concentration records using the declared mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredients_and_additives`
@@ -1345,7 +1357,7 @@ Applicable only when Alternating current, low-voltage grid supply crosses the fo
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1368,7 +1380,7 @@ Applicable only when Alternating current, medium-voltage grid supply crosses the
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1391,7 +1403,7 @@ Applicable only when Alternating current, high-voltage grid supply crosses the f
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1414,7 +1426,7 @@ Applicable only to metered on-site photovoltaic electricity consumed by this pro
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1437,7 +1449,7 @@ Applicable only when Heat, steam supplies this process. Purchased heat and on-si
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1460,7 +1472,7 @@ Applicable only when Hot water for industrial process heat supplies this process
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1483,7 +1495,7 @@ Applicable only when natural gas in the gaseous state supplies this process. Pur
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1506,7 +1518,7 @@ Applicable only when Diesel oil supplies this process. Purchased heat and on-sit
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1529,7 +1541,7 @@ Applicable only when Liquefied petroleum gas supplies this process. Purchased he
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1552,7 +1564,7 @@ Applicable only when Heavy fuel oil supplies this process. Purchased heat and on
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1575,7 +1587,7 @@ Applicable only when Biogas supplies this process. Purchased heat and on-site fu
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1598,7 +1610,7 @@ Applicable only when Biomass briquette fuel supplies this process. Purchased hea
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1621,7 +1633,7 @@ Applicable only when Compressed air is present in the declared route, formulatio
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1644,7 +1656,7 @@ Applicable only when Tap water is present in the declared route, formulation, pa
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1667,7 +1679,7 @@ Applicable only when Water (desalinated; deionized) is present in the declared r
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1690,7 +1702,7 @@ Applicable only when equipment serving this process uses Refrigerant, R134a; rec
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1713,7 +1725,7 @@ Applicable only when equipment serving this process uses Refrigerant, R404A; rec
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1736,7 +1748,7 @@ Applicable only when equipment serving this process uses Refrigerant R717 (ammon
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1759,7 +1771,7 @@ Applicable only when equipment serving this process uses Refrigerant R744 (carbo
 - Amount rule: Metered or invoice-reconciled use assigned to the declared fresh, ripened, or processed route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1785,13 +1797,15 @@ Applicable only when equipment serving this process uses Refrigerant R744 (carbo
 
 Record Cheese from milk of goats, fresh or processed as one atomic exchange under the declared process and route.
 
+Source basis — per finished-product lot.
+
 - Selected flow: Cheese from milk of goats, fresh or processed `e321b953-83b8-4428-9cce-3ac3aee6aae3`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net transfer mass by finished-product lot before packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finished-product lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_release`
 
@@ -1806,7 +1820,7 @@ Applicable only when High-concentration saline wastewater is present in the decl
 - Amount rule: Measured discharge, removal, or inventory loss by lot and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1828,7 +1842,7 @@ Applicable only when Cheese surface-treatment residue is present in the declared
 - Amount rule: Measured discharge, removal, or inventory loss by lot and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1850,7 +1864,7 @@ Applicable only when Off-specification goat-milk cheese is present in the declar
 - Amount rule: Measured discharge, removal, or inventory loss by lot and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1872,7 +1886,7 @@ Applicable only when Goat-cheese trimming loss is present in the declared route,
 - Amount rule: Measured discharge, removal, or inventory loss by lot and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1894,7 +1908,7 @@ Applicable only when Goat-cheese ripening loss is present in the declared route,
 - Amount rule: Measured discharge, removal, or inventory loss by lot and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -1919,13 +1933,15 @@ Applicable only when Goat-cheese ripening loss is present in the declared route,
 
 Record Cheese from milk of goats, fresh or processed as one atomic exchange under the declared process and route.
 
+Source basis — per packing lot.
+
 - Selected flow: Cheese from milk of goats, fresh or processed `e321b953-83b8-4428-9cce-3ac3aee6aae3`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured input mass by packing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_release`
 
@@ -1938,7 +1954,7 @@ Applicable only when Polyethylene film is present in the declared route, formula
 - Amount rule: Packaging bill of materials reconciled to issued and returned components and saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1960,7 +1976,7 @@ Applicable only when Polypropylene cheese container is present in the declared r
 - Amount rule: Packaging bill of materials reconciled to issued and returned components and saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1982,7 +1998,7 @@ Applicable only when Aluminum foil is present in the declared route, formulation
 - Amount rule: Packaging bill of materials reconciled to issued and returned components and saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2004,7 +2020,7 @@ Applicable only when corrugated board boxes is present in the declared route, fo
 - Amount rule: Packaging bill of materials reconciled to issued and returned components and saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2026,7 +2042,7 @@ Applicable only when Pallets, box pallets and other load boards, of wood, pallet
 - Amount rule: Packaging bill of materials reconciled to issued and returned components and saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2048,7 +2064,7 @@ Applicable only when Packaging label, paper is present in the declared route, fo
 - Amount rule: Packaging bill of materials reconciled to issued and returned components and saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -2070,7 +2086,7 @@ Applicable only when Alternating current, low-voltage grid supply crosses the fo
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2093,7 +2109,7 @@ Applicable only when Alternating current, medium-voltage grid supply crosses the
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2116,7 +2132,7 @@ Applicable only when Alternating current, high-voltage grid supply crosses the f
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2139,7 +2155,7 @@ Applicable only to metered on-site photovoltaic electricity consumed by this pro
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2162,7 +2178,7 @@ Applicable only when Compressed air is present in the declared route, formulatio
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2185,7 +2201,7 @@ Applicable only when equipment serving this process uses Refrigerant, R134a; rec
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2208,7 +2224,7 @@ Applicable only when equipment serving this process uses Refrigerant, R404A; rec
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2231,7 +2247,7 @@ Applicable only when equipment serving this process uses Refrigerant R717 (ammon
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2254,7 +2270,7 @@ Applicable only when equipment serving this process uses Refrigerant R744 (carbo
 - Amount rule: Metered or invoice-reconciled use assigned to included packing lines and cold-storage periods
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -2280,12 +2296,14 @@ Applicable only when equipment serving this process uses Refrigerant R744 (carbo
 
 Record Cheese from milk of goats, fresh or processed as one atomic exchange under the declared process and route.
 
+Output measurement — 1 kg net saleable cheese on the declared brine convention, excluding packaging.
+
 - Selected flow: Cheese from milk of goats, fresh or processed `e321b953-83b8-4428-9cce-3ac3aee6aae3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net saleable cheese on the declared brine convention, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -2300,7 +2318,7 @@ Applicable only when Polyethylene-film packaging scrap is present in the declare
 - Amount rule: Measured rejects by material and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -2322,7 +2340,7 @@ Applicable only when Polypropylene Wastes is present in the declared route, form
 - Amount rule: Measured rejects by material and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -2344,7 +2362,7 @@ Applicable only when Aluminium scrap, new, loose is present in the declared rout
 - Amount rule: Measured rejects by material and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -2366,7 +2384,7 @@ Applicable only when Packaging waste, cardboard is present in the declared route
 - Amount rule: Measured rejects by material and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -2388,7 +2406,7 @@ Applicable only when Packaging waste, paper is present in the declared route, fo
 - Amount rule: Measured rejects by material and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -2410,7 +2428,7 @@ Applicable only when Unsaleable goat-milk cheese is present in the declared rout
 - Amount rule: Measured rejects by material and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_byproduct_and_waste`
@@ -2434,7 +2452,7 @@ Applicable only when HFC-134a is present in the declared route, formulation, pac
 - Amount rule: Refrigerant mass balance for equipment serving included operations and periods
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -2457,7 +2475,7 @@ Applicable only when Refrigerant R404A to air is present in the declared route, 
 - Amount rule: Refrigerant mass balance for equipment serving included operations and periods
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -2480,7 +2498,7 @@ Applicable only when ammonia is present in the declared route, formulation, pack
 - Amount rule: Refrigerant mass balance for equipment serving included operations and periods
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -2503,7 +2521,7 @@ Applicable only when carbon dioxide is present in the declared route, formulatio
 - Amount rule: Refrigerant mass balance for equipment serving included operations and periods
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -2532,7 +2550,7 @@ Applicable only when Tap water is present in the declared route, formulation, pa
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2555,7 +2573,7 @@ Applicable only when Water (desalinated; deionized) is present in the declared r
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2578,7 +2596,7 @@ Applicable only when Sodium hydroxide（30%） is present in the declared route,
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2601,7 +2619,7 @@ Applicable only when Nitric acid, 50% aqueous solution is present in the declare
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2624,7 +2642,7 @@ Applicable only when Peracetic acid is present in the declared route, formulatio
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2647,7 +2665,7 @@ Applicable only when Sodium hypochlorite is present in the declared route, formu
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2670,7 +2688,7 @@ Applicable only when Alternating current, low-voltage grid supply crosses the fo
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2693,7 +2711,7 @@ Applicable only when Alternating current, medium-voltage grid supply crosses the
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2716,7 +2734,7 @@ Applicable only when Alternating current, high-voltage grid supply crosses the f
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2739,7 +2757,7 @@ Applicable only to metered on-site photovoltaic electricity consumed by this pro
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2762,7 +2780,7 @@ Applicable only when Heat, steam supplies this process. Purchased heat and on-si
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2785,7 +2803,7 @@ Applicable only when Hot water for industrial process heat supplies this process
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2808,7 +2826,7 @@ Applicable only when natural gas in the gaseous state supplies this process. Pur
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2831,7 +2849,7 @@ Applicable only when Diesel oil supplies this process. Purchased heat and on-sit
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2854,7 +2872,7 @@ Applicable only when Liquefied petroleum gas supplies this process. Purchased he
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2877,7 +2895,7 @@ Applicable only when Heavy fuel oil supplies this process. Purchased heat and on
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2900,7 +2918,7 @@ Applicable only when Biogas supplies this process. Purchased heat and on-site fu
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2923,7 +2941,7 @@ Applicable only when Biomass briquette fuel supplies this process. Purchased hea
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2946,7 +2964,7 @@ Applicable only when Compressed air is present in the declared route, formulatio
 - Amount rule: Metered, dosing, purchase, and stock-change records allocated from sanitation circuits to included production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2979,7 +2997,7 @@ Applicable only to Dairy-process wastewater sent to on-site treatment. The on-si
 - Amount rule: Metered effluent volume, measured residual mass, and route-specific transfer records for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3002,7 +3020,7 @@ Applicable only to Dairy-process wastewater sent to municipal treatment. The on-
 - Amount rule: Metered effluent volume, measured residual mass, and route-specific transfer records for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3025,7 +3043,7 @@ Applicable only when Dairy wastewater-treatment sludge is present in the declare
 - Amount rule: Metered effluent volume, measured residual mass, and route-specific transfer records for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3050,7 +3068,7 @@ Applicable only when Chemical Oxygen Demand is present in the declared route, fo
 - Amount rule: Discharged water volume multiplied by representative measured pollutant concentration, with sampling and non-detect handling documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3073,7 +3091,7 @@ Applicable only when biological oxygen demand is present in the declared route, 
 - Amount rule: Discharged water volume multiplied by representative measured pollutant concentration, with sampling and non-detect handling documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3096,7 +3114,7 @@ Applicable only when nitrogen, total (excluding N2) is present in the declared r
 - Amount rule: Discharged water volume multiplied by representative measured pollutant concentration, with sampling and non-detect handling documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3119,7 +3137,7 @@ Applicable only when phosphorus, total is present in the declared route, formula
 - Amount rule: Discharged water volume multiplied by representative measured pollutant concentration, with sampling and non-detect handling documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3142,7 +3160,7 @@ Applicable only when ammonium is present in the declared route, formulation, pac
 - Amount rule: Discharged water volume multiplied by representative measured pollutant concentration, with sampling and non-detect handling documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3165,7 +3183,7 @@ Applicable only when Chloride to fresh water is present in the declared route, f
 - Amount rule: Discharged water volume multiplied by representative measured pollutant concentration, with sampling and non-detect handling documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_and_residuals`
@@ -3196,15 +3214,15 @@ Applicable only when Chloride to fresh water is present in the declared route, f
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_dairy_material_lots` | goat_milk_intake_and_preparation; curd_formation_and_drainage; route_specific_finishing | dairy material receipt and transfer | supplier declaration, intake ticket, batch sheet, tank or scale record | lot id; supplier; animal species; material identity; mass; composition or solids basis used; acceptance; source and destination; timestamp | calibrated tank, weighbridge, or scale plus lot reconciliation | kg | each receipt and batch transfer | all included lots in the reporting period | reporting dairy and included lines | sum like-for-like material records, reconcile stock change, then normalize to released reference product | calibration records, supplier animal-origin declaration, batch genealogy, and reconciliation sign-off |
-| `cp_process_utilities` | all production processes | water, electricity, heat, refrigeration, and other utilities | meters, submeters, invoices, fuel and refrigerant stock records | meter id; carrier; opening and closing reading; purchase; stock change; process or line; operating time; allocation driver | calibrated meter where available; otherwise documented engineering allocation from facility totals | carrier-specific unit | continuous, batch, shift, or invoice period | representative period covering included production | reporting dairy and identified utility systems | calculate net carrier use by period, subtract excluded uses, allocate causally, and normalize to released product | meter calibration, invoice reconciliation, allocation worksheet, and coverage statement |
-| `cp_ingredients_and_additives` | curd_formation_and_drainage; route_specific_finishing | cultures, coagulants, salt, brine, additives, and characterizing ingredients | formulation, batch issue, dosing, stock, and brine-control records | material id; supplier; lot; animal origin for dairy-derived inputs; issued mass or volume; concentration; density; active or solution basis; return; batch id | calibrated dosing system, scale, volume meter, and stock reconciliation | kg or m3 | each batch and replenishment | all included lots | reporting dairy and included lines | sum net additions by material and declared basis; convert only with recorded concentration or density | formulation approval, calibration, lot traceability, and stock reconciliation |
-| `cp_byproduct_and_waste` | all production processes | co-products, rejects, cheese losses, spent brine, and solid waste | scale, tank, waste manifest, transfer, sales, and destination records | output identity; mass or volume; moisture or solids basis where used; destination; classification as product or waste; timestamp; batch or period | measured transfer or calibrated container and inventory reconciliation | kg or m3 | each transfer or batch; at least each reporting period | all included production and sanitation periods | reporting dairy and each destination route | aggregate separately by material identity and destination, reconcile stock change, and normalize to released product | scale or meter calibration, transfer documents, destination evidence, and mass-balance review |
-| `cp_finished_product_release` | route_specific_finishing; packaging_cold_storage_dispatch | finished and saleable goat cheese | batch, packing, warehouse, and release records | product id; product state; goat-origin confirmation; batch; net mass; brine convention; ingredients; physical form; package configuration; storage duration; release status | calibrated checkweigher, scale, or tank plus warehouse reconciliation | kg | each finishing and packing lot | all released lots in reporting period | reporting dairy | sum released net mass using one declared brine convention and exclude packaging mass | scale calibration, label or specification, release certificate, and batch genealogy |
-| `cp_packaging_bom` | packaging_cold_storage_dispatch | packaging materials | packaging bill of materials, issue, return, and scrap records | component id; material; unit mass; units issued; returns; scrap; packed product id; lot | verified component weights and material issue reconciliation | kg | each package configuration and reporting period | all included packing lots | reporting dairy and packing lines | net component mass equals issued minus returned and separately recorded scrap; normalize to net released cheese | supplier specification, sampled component weights, issue records, and reconciliation |
-| `cp_refrigerant_balance` | packaging_cold_storage_dispatch | refrigerant input and emission | equipment register, service log, purchase, recovery, and stock records | equipment id; refrigerant identity; charge; additions; recovered mass; opening and closing stock; service date; operating scope | installation-specific refrigerant mass balance | kg | each service event and annual or reporting-period reconciliation | period aligned with included cheese production | refrigeration equipment serving included operations | additions plus opening stock minus recovery, transfers, and closing stock; allocate only equipment serving the included scope | technician records, invoices, recovery documentation, and equipment register |
-| `cp_sanitation_records` | sanitation_and_effluent | cleaning water, chemicals, and energy | cleaning-in-place cycle log, dosing, meter, and stock records | circuit; cycle; water volume; chemical identity and concentration; dose; temperature; duration; energy carrier; linked production line | automated cycle log and calibrated meters or documented stock reconciliation | kg, m3, kWh, or MJ | each cleaning cycle | all cycles serving included production | reporting dairy and included sanitation circuits | aggregate by circuit and input, exclude unrelated production, then allocate by documented causal service | cycle completion log, dosing calibration, meter calibration, and sanitation schedule |
-| `cp_effluent_and_residuals` | sanitation_and_effluent | wastewater, direct water emissions, and treatment residuals | flow meter, sampling, laboratory, sludge, and transfer records | outfall or route; volume; sample time; pollutant; concentration; analytical method; non-detect rule; residual mass; destination | calibrated flow measurement and representative sampling under applicable facility controls | m3, concentration unit, or kg | continuous flow where available and scheduled sampling or each transfer | period aligned with included production and representative operating conditions | reporting dairy, each outfall, and each treatment route | calculate pollutant mass from matched flow and concentration; aggregate residuals by route; normalize to released product | meter calibration, chain of custody, laboratory quality control, sampling plan, and treatment records |
+| `cp_dairy_material_lots` | goat_milk_intake_and_preparation; curd_formation_and_drainage; route_specific_finishing | dairy material receipt and transfer | supplier declaration, intake ticket, batch sheet, tank or scale record | lot id; supplier; animal species; material identity; mass; composition or solids basis used; acceptance; source and destination; timestamp | calibrated tank, weighbridge, or scale plus lot reconciliation. sum like-for-like material records, reconcile stock change, then normalize to released reference product | kg | each receipt and batch transfer | all included lots in the reporting period | reporting dairy and included lines | per 1 kg reference flow | calibration records, supplier animal-origin declaration, batch genealogy, and reconciliation sign-off |
+| `cp_process_utilities` | all production processes | water, electricity, heat, refrigeration, and other utilities | meters, submeters, invoices, fuel and refrigerant stock records | meter id; carrier; opening and closing reading; purchase; stock change; process or line; operating time; allocation driver | calibrated meter where available; otherwise documented engineering allocation from facility totals. calculate net carrier use by period, subtract excluded uses, allocate causally, and normalize to released product | carrier-specific unit | continuous, batch, shift, or invoice period | representative period covering included production | reporting dairy and identified utility systems | per 1 kg reference flow | meter calibration, invoice reconciliation, allocation worksheet, and coverage statement |
+| `cp_ingredients_and_additives` | curd_formation_and_drainage; route_specific_finishing | cultures, coagulants, salt, brine, additives, and characterizing ingredients | formulation, batch issue, dosing, stock, and brine-control records | material id; supplier; lot; animal origin for dairy-derived inputs; issued mass or volume; concentration; density; active or solution basis; return; batch id | calibrated dosing system, scale, volume meter, and stock reconciliation. sum net additions by material and declared basis; convert only with recorded concentration or density | kg or m3 | each batch and replenishment | all included lots | reporting dairy and included lines | per 1 kg reference flow | formulation approval, calibration, lot traceability, and stock reconciliation |
+| `cp_byproduct_and_waste` | all production processes | co-products, rejects, cheese losses, spent brine, and solid waste | scale, tank, waste manifest, transfer, sales, and destination records | output identity; mass or volume; moisture or solids basis where used; destination; classification as product or waste; timestamp; batch or period | measured transfer or calibrated container and inventory reconciliation. aggregate separately by material identity and destination, reconcile stock change, and normalize to released product | kg or m3 | each transfer or batch; at least each reporting period | all included production and sanitation periods | reporting dairy and each destination route | per 1 kg reference flow | scale or meter calibration, transfer documents, destination evidence, and mass-balance review |
+| `cp_finished_product_release` | route_specific_finishing; packaging_cold_storage_dispatch | finished and saleable goat cheese | batch, packing, warehouse, and release records | product id; product state; goat-origin confirmation; batch; net mass; brine convention; ingredients; physical form; package configuration; storage duration; release status | calibrated checkweigher, scale, or tank plus warehouse reconciliation. sum released net mass using one declared brine convention and exclude packaging mass | kg | each finishing and packing lot | all released lots in reporting period | reporting dairy | per 1 kg reference flow | scale calibration, label or specification, release certificate, and batch genealogy |
+| `cp_packaging_bom` | packaging_cold_storage_dispatch | packaging materials | packaging bill of materials, issue, return, and scrap records | component id; material; unit mass; units issued; returns; scrap; packed product id; lot | verified component weights and material issue reconciliation. net component mass equals issued minus returned and separately recorded scrap; normalize to net released cheese | kg | each package configuration and reporting period | all included packing lots | reporting dairy and packing lines | per 1 kg reference flow | supplier specification, sampled component weights, issue records, and reconciliation |
+| `cp_refrigerant_balance` | packaging_cold_storage_dispatch | refrigerant input and emission | equipment register, service log, purchase, recovery, and stock records | equipment id; refrigerant identity; charge; additions; recovered mass; opening and closing stock; service date; operating scope | installation-specific refrigerant mass balance. additions plus opening stock minus recovery, transfers, and closing stock; allocate only equipment serving the included scope | kg | each service event and annual or reporting-period reconciliation | period aligned with included cheese production | refrigeration equipment serving included operations | per 1 kg reference flow | technician records, invoices, recovery documentation, and equipment register |
+| `cp_sanitation_records` | sanitation_and_effluent | cleaning water, chemicals, and energy | cleaning-in-place cycle log, dosing, meter, and stock records | circuit; cycle; water volume; chemical identity and concentration; dose; temperature; duration; energy carrier; linked production line | automated cycle log and calibrated meters or documented stock reconciliation. aggregate by circuit and input, exclude unrelated production, then allocate by documented causal service | kg, m3, kWh, or MJ | each cleaning cycle | all cycles serving included production | reporting dairy and included sanitation circuits | per 1 kg reference flow | cycle completion log, dosing calibration, meter calibration, and sanitation schedule |
+| `cp_effluent_and_residuals` | sanitation_and_effluent | wastewater, direct water emissions, and treatment residuals | flow meter, sampling, laboratory, sludge, and transfer records | outfall or route; volume; sample time; pollutant; concentration; analytical method; non-detect rule; residual mass; destination | calibrated flow measurement and representative sampling under applicable facility controls. calculate pollutant mass from matched flow and concentration; aggregate residuals by route; normalize to released product | m3, concentration unit, or kg | continuous flow where available and scheduled sampling or each transfer | period aligned with included production and representative operating conditions | reporting dairy, each outfall, and each treatment route | per 1 kg reference flow | meter calibration, chain of custody, laboratory quality control, sampling plan, and treatment records |
 
 ### Calculation Rules
 
@@ -3217,6 +3235,7 @@ Applicable only when Chloride to fresh water is present in the declared route, f
 | `calc_refrigerant_emission` | refrigeration equipment | direct emission = opening refrigerant stock + purchases + additions received - closing stock - recovered or transferred refrigerant, restricted to included equipment and reconciled periods | `cp_refrigerant_balance`; `cp_finished_product_release` | kg refrigerant emitted per 1 kg reference product | `eu-fdm-bat-2019` |
 | `calc_water_pollutant_mass` | direct discharge after on-site treatment | pollutant mass = matched discharged-water volume × representative measured concentration, applying the documented unit conversion and non-detect rule | `cp_effluent_and_residuals`; `cp_finished_product_release` | kg pollutant per 1 kg reference product | `eu-fdm-bat-2019` |
 | `calc_observed_envelope` | site-specific QA ranges | lower and upper bounds are the minimum and maximum normalized observations from comparable included batches or periods after data-quality screening; report sample count and coverage | applicable collection protocol; `cp_finished_product_release` | site-specific observed QA envelope, not a cross-site default |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

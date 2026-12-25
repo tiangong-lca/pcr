@@ -35,7 +35,7 @@ Discrete semiconductor devices, photovoltaic cells, LEDs, bare semiconductor waf
 | How much | 1 kg net mass of accepted finished integrated circuits |
 | How well | Accepted by the declared final electrical test and outgoing quality criteria; family and dominant function, technology node, substrate, die area and count, package or bare-die form, and geography are declared |
 | How long or cycle | One stated reporting period, normally 12 consecutive months or a justified production campaign covering representative wafer fabrication, assembly and test |
-| reference_flow_link | Tiangong Product flow `bc98e461-2434-4229-8788-7ffb5c4b9a2e` |
+| reference_flow_link | `accepted_integrated_circuit` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ Discrete semiconductor devices, photovoltaic cells, LEDs, bare semiconductor waf
 | Required qualifiers | IC family and dominant function (logic/micro, memory, analog, or mixed-signal); marketed device function and application class; technology node or process generation; semiconductor substrate material; wafer diameter; total active die area per delivered device; monolithic, multi-die or chiplet construction and die count; package type or tested bare-die delivery state; final-test acceptance criterion; fab, assembly and test geography; reporting period; electricity supply mix; fluorinated-gas and N2O abatement configuration |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Tiangong Product flow `bc98e461-2434-4229-8788-7ffb5c4b9a2e`
 
 ## 4. Measurement and Unit Rules
 
@@ -107,12 +109,14 @@ The dataset is cradle-to-manufacturing-gate for the declared IC production mix. 
 
 Record the substrate or wafer entering circuit fabrication, including material, diameter, thickness, supplier geography and upstream production dataset.
 
+Source basis — per 1 kg accepted reference product through traced sequential yield.
+
 - Selected flow: Semiconductor substrate or wafer, specified by material and delivery state
 - Flow property / unit: Mass / kg and area / m2
 - Amount rule: measured received and issued mass and processed area attributable to the declared production strata
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product through traced sequential yield
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fab_materials`
@@ -127,7 +131,7 @@ Record metered electricity for cleanroom systems and process tools serving depos
 - Amount rule: metered fab electricity allocated to the declared production strata using documented causal drivers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fab_utilities`
@@ -142,7 +146,7 @@ Record make-up water entering ultrapure-water generation and other wafer-fabrica
 - Amount rule: measured make-up water attributable to the declared wafer-fabrication strata
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fab_utilities`
@@ -157,7 +161,7 @@ Record acids, bases, solvents, photoresists, developers, dopant sources, deposit
 - Amount rule: inventory issue, purchase reconciliation or tool-delivery records attributable to the declared production strata
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fab_materials`
@@ -172,7 +176,7 @@ Record each gas separately, including bulk gases, deposition and doping gases, f
 - Amount rule: measured or reconciled gas consumption by gas and process type for the declared production strata
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fab_gases_emissions`
@@ -191,7 +195,7 @@ Record wafer output after completion of the declared front-end and interconnect 
 - Amount rule: calculated from completed-wafer records and traced to accepted output through sequential yield
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fab_output_yield`
@@ -208,7 +212,7 @@ Record spent process baths, solvent and resist wastes, slurry, contaminated soli
 - Amount rule: measured waste shipment, treatment-system and wastewater records attributable to the declared production strata
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fab_waste`
@@ -225,7 +229,7 @@ Record emitted fluorinated GHGs, N2O, fluorinated heat-transfer fluids and regul
 - Amount rule: stack measurement or a documented substance- and process-specific calculation using measured gas input, utilization, by-product formation, abatement efficiency and downtime
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fab_gases_emissions`
@@ -246,7 +250,7 @@ Record the internal fabricated-wafer transfer without duplicating its upstream b
 - Amount rule: equal to the traced fabricated-wafer output received by wafer sort
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sort_yield`
@@ -261,7 +265,7 @@ Record electricity, test equipment utilities, dicing water, blades or wire, tape
 - Amount rule: metered, issued or purchased quantity attributable to the declared sort and dicing strata
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sort_inputs`
@@ -280,7 +284,7 @@ Record accepted die count, area and mass by product family and route after wafer
 - Amount rule: calculated from accepted die count, measured or engineering-controlled die area and die mass, and traced sort yield
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sort_yield`
@@ -297,7 +301,7 @@ Record electrically rejected die, edge and kerf losses, damaged wafers, dicing s
 - Amount rule: calculated rejected mass reconciled with measured waste and yield records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sort_yield`
@@ -318,7 +322,7 @@ Record the internal known-good-die transfer by die count, total active die area 
 - Amount rule: equal to known-good die issued to the declared package routes, including assembly yield reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_materials_yield`
@@ -333,7 +337,7 @@ Record package substrates or leadframes, interposers, bonding wire, bumps or sol
 - Amount rule: bill-of-material, issue or purchase records reconciled to assembled and accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials_yield`
@@ -348,7 +352,7 @@ Record electricity, fuels, water, cleaning agents, plating chemicals, process ga
 - Amount rule: metered or issued quantity attributable to the declared package routes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_utilities`
@@ -367,7 +371,7 @@ Record assembled device output by package route before final electrical acceptan
 - Amount rule: calculated from assembled unit count and measured package-route net mass, reconciled with assembly yield
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_materials_yield`
@@ -384,7 +388,7 @@ Record rejected die and packages, excess mold compound, substrate or leadframe t
 - Amount rule: measured waste and reject records reconciled with material input and assembly yield
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_materials_yield`
@@ -405,7 +409,7 @@ Record the internal device transfer into burn-in and final electrical test; for 
 - Amount rule: measured input mass and unit count reconciled with final-test acceptance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_test_output`
@@ -420,7 +424,7 @@ Record electricity for test and burn-in and any fuels, cooling media or fluorina
 - Amount rule: metered or issued quantity attributable to the declared test routes and accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_utilities_emissions`
@@ -435,7 +439,7 @@ Record trays, reels, tubes, carriers, moisture-barrier bags, desiccants, labels 
 - Amount rule: bill-of-material or issue records attributable to accepted product deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_packaging`
@@ -449,12 +453,14 @@ Record trays, reels, tubes, carriers, moisture-barrier bags, desiccants, labels 
 
 Record only devices meeting the declared final electrical and outgoing quality criteria as reference-product output.
 
+Output measurement — exactly 1 kg net mass of accepted finished product after final-test reject reconciliation.
+
 - Selected flow: Electronic integrated circuit, unspecified `bc98e461-2434-4229-8788-7ffb5c4b9a2e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net mass of accepted finished product after final-test reject reconciliation
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -470,7 +476,7 @@ Record failed devices, burn-in rejects, damaged carriers, packaging scrap and ot
 - Amount rule: measured reject and waste mass reconciled with input and accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_test_output`
@@ -487,7 +493,7 @@ When fluorinated heat-transfer fluids are used, record substance-specific fugiti
 - Amount rule: calculated substance-specific fugitive loss from collected inventory and disposition records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_utilities_emissions`
@@ -506,22 +512,24 @@ When fluorinated heat-transfer fluids are used, record substance-specific fugiti
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fab_materials` | `wafer_fabrication` | substrate, chemicals and patterning materials | purchase, warehouse issue, recipe and tool-delivery records | material identity; supplier; lot; mass or volume; density and conditions; wafer material, diameter and count; process stratum | reconcile purchases, stock change, issues and returned material; preserve substance or mixture identity | kg, m3, m2, item | monthly and lot-level | full reporting period with opening and closing stock | every included fab | sum by material and production stratum, then normalize through sequential yield | purchase records, calibrated delivery systems, inventory reconciliation and recipe revision history |
-| `cp_fab_utilities` | `wafer_fabrication` | electricity, fuels and water | utility meter and facility balance records | meter id; interval; electricity; fuel; make-up water; recirculated water; discharge; allocation driver | use submetered tool or area data where available; otherwise reconcile facility totals to documented cleanroom and process drivers | kWh, MJ, kg, m3 | at least monthly | full reporting period | every included fab and utility system | sum by utility and production stratum; do not net recirculated water against withdrawal without disclosure | meter calibration, invoices, facility balance and coverage log |
-| `cp_fab_gases_emissions` | `wafer_fabrication` | process-gas input, by-products, direct emissions and abatement | gas delivery, point-of-use, recipe, stack test, abatement and downtime records | gas identity; input mass; process type; utilization; by-products; abatement connection; DRE; uptime; stack measurement; emission method | measure by substance where available; otherwise apply a documented regulatory or facility engineering model to measured inputs | kg per substance | batch or monthly; abatement downtime event-level | full reporting period | every included fab, process type and abatement system | calculate each gas and by-product separately and sum after abatement; retain controlled and uncontrolled periods | calibrated mass-flow or purchase reconciliation, stack-test report, abatement maintenance and downtime log |
-| `cp_fab_output_yield` | `wafer_fabrication` | fabricated-wafer output and front-end yield | manufacturing execution and wafer genealogy records | wafer id; diameter; processed area; route; node; gross die count; completed wafer count; scrap; transfer destination | preserve wafer genealogy and link completed wafers to downstream accepted die and product | wafer, m2, kg, item | per wafer lot | full reporting period | every included fab and production stratum | calculate processed area and traced output per stratum before reference-flow normalization | MES extract, lot traveler, route revision and yield reconciliation |
-| `cp_fab_waste` | `wafer_fabrication` | wastewater, spent chemicals, solids and off-spec wafers | waste manifests, treatment meters and laboratory records | waste identity; hazardous status; mass or volume; concentration where relevant; destination; treatment; recovery | reconcile on-site treatment inputs and outputs with external shipments and wastewater discharge | kg, m3 | monthly and shipment-level | full reporting period | every included fab and treatment system | sum separately by waste identity and destination; no netting against recovered output without allocation disclosure | manifests, scale tickets, discharge meters, laboratory analyses and treatment logs |
-| `cp_sort_inputs` | `wafer_sort_dicing` | sort and dicing utilities and consumables | meters, purchase and issue records | electricity; water; blade or wire; tape; carrier; cleaning material; lot and route | reconcile meter and issued quantities to processed wafer lots | kWh, kg, item | lot-level or monthly | full reporting period | every included sort and dicing site | sum by route and normalize through accepted-die yield | meter records, issue logs, lot travelers and stock reconciliation |
-| `cp_sort_yield` | `wafer_sort_dicing` | fabricated-wafer input, known-good die and rejects | wafer map, probe, dicing and die genealogy records | wafer id; gross dies; tested dies; known-good dies; die area; accepted die mass; reject class; kerf and residues | link wafer maps and singulation results to die transferred to assembly | item, mm2, kg | per wafer lot | full reporting period | every included sort and dicing site | calculate known-good die output and rejected mass by stratum; reconcile with fabricated-wafer input | wafer map, probe result, calibrated dimensional data and reject disposition |
-| `cp_assembly_materials_yield` | `assembly_packaging` | die input, package materials, output and rejects | bill-of-material, issue, genealogy, equipment and reject records | die count and area; package route; each material mass; assembled units; accepted units; reject mass and cause | reconcile material issues and die genealogy to packaged output by route | kg, item, mm2 | per assembly lot | full reporting period | every included assembly site and route | calculate package-route material input, output and reject balance before reference-flow normalization | approved BOM, lot genealogy, scale records, MES yield and reject disposition |
-| `cp_assembly_utilities` | `assembly_packaging` | assembly energy, water and consumables | meters, recipes, purchase and issue records | electricity; fuel; water; process gas; chemical; equipment time; package route | use submeters where available and document causal allocation where utilities are shared | kWh, MJ, kg, m3, h | lot-level or monthly | full reporting period | every included assembly site | sum by route and allocate with measured equipment time or other causal driver | meter calibration, invoices, recipe history and allocation workbook |
-| `cp_final_test_output` | `final_test_delivery` | test input, accepted reference product and rejects | test-handler, burn-in, outgoing quality and mass records | input units; test route and duration; accepted units; reject class; measured net unit mass; delivery state; family qualifiers | reconcile test input to accepted and rejected output; determine net accepted mass by representative measurement | item, h, kg | per final-test lot | full reporting period | every included final-test site | sum accepted net product mass by stratum; normalize all strata to exactly 1 kg accepted output | test logs, calibration, sampling plan, outgoing release and mass reconciliation |
-| `cp_test_utilities_emissions` | `final_test_delivery` | test electricity, cooling and heat-transfer-fluid emissions | meters, HTF inventory, purchase, recovery and disposition records | electricity; fuel; cooling; HTF identity; opening and closing stock; purchases; recovery; disposal; leaks | meter energy and calculate substance-specific HTF loss from complete inventory balance | kWh, MJ, kg | monthly and leak-event-level | full reporting period | every included final-test site | sum by test route; report each emitted HTF separately | meters, inventory ledger, maintenance, leak and disposal records |
-| `cp_delivery_packaging` | `final_test_delivery` | delivery packaging | packaging BOM, issue and shipment records | material; component; mass; units per tray, reel or carton; accepted product mass | reconcile packaging issue to accepted shipments; exclude packaging from reference-product net mass | kg, item | shipment or monthly | full reporting period | every included delivery site | sum by material and normalize to accepted product mass | approved packaging specification, issue and shipment records |
+| `cp_fab_materials` | `wafer_fabrication` | substrate, chemicals and patterning materials | purchase, warehouse issue, recipe and tool-delivery records | material identity; supplier; lot; mass or volume; density and conditions; wafer material, diameter and count; process stratum | reconcile purchases, stock change, issues and returned material; preserve substance or mixture identity. sum by material and production stratum, then normalize through sequential yield | kg, m3, m2, item | monthly and lot-level | full reporting period with opening and closing stock | every included fab | per 1 kg reference flow | purchase records, calibrated delivery systems, inventory reconciliation and recipe revision history |
+| `cp_fab_utilities` | `wafer_fabrication` | electricity, fuels and water | utility meter and facility balance records | meter id; interval; electricity; fuel; make-up water; recirculated water; discharge; allocation driver | use submetered tool or area data where available; otherwise reconcile facility totals to documented cleanroom and process drivers. sum by utility and production stratum; do not net recirculated water against withdrawal without disclosure | kWh, MJ, kg, m3 | at least monthly | full reporting period | every included fab and utility system | per 1 kg reference flow | meter calibration, invoices, facility balance and coverage log |
+| `cp_fab_gases_emissions` | `wafer_fabrication` | process-gas input, by-products, direct emissions and abatement | gas delivery, point-of-use, recipe, stack test, abatement and downtime records | gas identity; input mass; process type; utilization; by-products; abatement connection; DRE; uptime; stack measurement; emission method | measure by substance where available; otherwise apply a documented regulatory or facility engineering model to measured inputs. calculate each gas and by-product separately and sum after abatement; retain controlled and uncontrolled periods | kg per substance | batch or monthly; abatement downtime event-level | full reporting period | every included fab, process type and abatement system | per 1 kg reference flow | calibrated mass-flow or purchase reconciliation, stack-test report, abatement maintenance and downtime log |
+| `cp_fab_output_yield` | `wafer_fabrication` | fabricated-wafer output and front-end yield | manufacturing execution and wafer genealogy records | wafer id; diameter; processed area; route; node; gross die count; completed wafer count; scrap; transfer destination | preserve wafer genealogy and link completed wafers to downstream accepted die and product. calculate processed area and traced output per stratum before reference-flow normalization | wafer, m2, kg, item | per wafer lot | full reporting period | every included fab and production stratum | per 1 kg reference flow | MES extract, lot traveler, route revision and yield reconciliation |
+| `cp_fab_waste` | `wafer_fabrication` | wastewater, spent chemicals, solids and off-spec wafers | waste manifests, treatment meters and laboratory records | waste identity; hazardous status; mass or volume; concentration where relevant; destination; treatment; recovery | reconcile on-site treatment inputs and outputs with external shipments and wastewater discharge. sum separately by waste identity and destination; no netting against recovered output without allocation disclosure | kg, m3 | monthly and shipment-level | full reporting period | every included fab and treatment system | per 1 kg reference flow | manifests, scale tickets, discharge meters, laboratory analyses and treatment logs |
+| `cp_sort_inputs` | `wafer_sort_dicing` | sort and dicing utilities and consumables | meters, purchase and issue records | electricity; water; blade or wire; tape; carrier; cleaning material; lot and route | reconcile meter and issued quantities to processed wafer lots. sum by route and normalize through accepted-die yield | kWh, kg, item | lot-level or monthly | full reporting period | every included sort and dicing site | per 1 kg reference flow | meter records, issue logs, lot travelers and stock reconciliation |
+| `cp_sort_yield` | `wafer_sort_dicing` | fabricated-wafer input, known-good die and rejects | wafer map, probe, dicing and die genealogy records | wafer id; gross dies; tested dies; known-good dies; die area; accepted die mass; reject class; kerf and residues | link wafer maps and singulation results to die transferred to assembly. calculate known-good die output and rejected mass by stratum; reconcile with fabricated-wafer input | item, mm2, kg | per wafer lot | full reporting period | every included sort and dicing site | per 1 kg reference flow | wafer map, probe result, calibrated dimensional data and reject disposition |
+| `cp_assembly_materials_yield` | `assembly_packaging` | die input, package materials, output and rejects | bill-of-material, issue, genealogy, equipment and reject records | die count and area; package route; each material mass; assembled units; accepted units; reject mass and cause | reconcile material issues and die genealogy to packaged output by route. calculate package-route material input, output and reject balance before reference-flow normalization | kg, item, mm2 | per assembly lot | full reporting period | every included assembly site and route | per 1 kg reference flow | approved BOM, lot genealogy, scale records, MES yield and reject disposition |
+| `cp_assembly_utilities` | `assembly_packaging` | assembly energy, water and consumables | meters, recipes, purchase and issue records | electricity; fuel; water; process gas; chemical; equipment time; package route | use submeters where available and document causal allocation where utilities are shared. sum by route and allocate with measured equipment time or other causal driver | kWh, MJ, kg, m3, h | lot-level or monthly | full reporting period | every included assembly site | per 1 kg reference flow | meter calibration, invoices, recipe history and allocation workbook |
+| `cp_final_test_output` | `final_test_delivery` | test input, accepted reference product and rejects | test-handler, burn-in, outgoing quality and mass records | input units; test route and duration; accepted units; reject class; measured net unit mass; delivery state; family qualifiers | reconcile test input to accepted and rejected output; determine net accepted mass by representative measurement. sum accepted net product mass by stratum; normalize all strata to exactly 1 kg accepted output | item, h, kg | per final-test lot | full reporting period | every included final-test site | per 1 kg reference flow | test logs, calibration, sampling plan, outgoing release and mass reconciliation |
+| `cp_test_utilities_emissions` | `final_test_delivery` | test electricity, cooling and heat-transfer-fluid emissions | meters, HTF inventory, purchase, recovery and disposition records | electricity; fuel; cooling; HTF identity; opening and closing stock; purchases; recovery; disposal; leaks | meter energy and calculate substance-specific HTF loss from complete inventory balance. sum by test route; report each emitted HTF separately | kWh, MJ, kg | monthly and leak-event-level | full reporting period | every included final-test site | per 1 kg reference flow | meters, inventory ledger, maintenance, leak and disposal records |
+| `cp_delivery_packaging` | `final_test_delivery` | delivery packaging | packaging BOM, issue and shipment records | material; component; mass; units per tray, reel or carton; accepted product mass | reconcile packaging issue to accepted shipments; exclude packaging from reference-product net mass. sum by material and normalize to accepted product mass | kg, item | shipment or monthly | full reporting period | every included delivery site | per 1 kg reference flow | approved packaging specification, issue and shipment records |
 
 ### Calculation Rules
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净菠萝汁，不含一级、二级和三级包装 |
 | How well | 未发酵但可发酵；直接榨取汁除允许的同种果汁调配外保持榨取时的可溶性固形物水平；复原汁以 20 摄氏度下至少 12.8 °Brix 为目标，除非适用且有文件证明的真实性条款允许其他数值 |
 | How long or cycle | 完成所声明保藏和灌装步骤后、最终制造工厂门口的一个放行生产批次；不赋予使用期限 |
-| reference_flow_link | 最终产品输出行 `pineapple_juice_output` |
+| reference_flow_link | `pineapple_juice_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 菠萝汁 `3d2b95ad-8673-4718-a728-e1e7d17b4271` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 生产路线：直接或浓缩汁复原；已知时的菠萝物种或商业品种；果汁形态：清汁或浑浊汁；实测 °Brix 和测量温度；保藏技术；包装形式和净灌装量；储存温度要求；生产地域；生产期间；菠萝残余物和其他共产品的分配处理 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　最终产品输出行 `pineapple_juice_output`
+
+计量口径　1 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -109,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次称量接收的起始物料，并从毛接收量中扣除有记录的接收拒收物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -127,12 +131,14 @@ sync_with: pcr.en-US.md
 
 记录起始物料及其他主要供应品从供应商发运点到加工厂的运输。
 
+原始记录基准　每 1 kg 最终菠萝汁。
+
 - 选定流：Freight transport service；Tiangong UUID 尚未解析
 - 流属性/单位：Transport service / tkm
 - 数量规则：运输质量（吨）乘以路线距离（公里）
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport_records`
@@ -155,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量取水量减去单独计量的循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -177,13 +183,15 @@ sync_with: pcr.en-US.md
 
 记录接收损失和拒收后转往榨取或复原的质量。
 
+原始记录基准　每单位接收过程输出。
+
 - 选定流：Accepted pineapple material；Tiangong UUID 尚未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按批次计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位接收过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-fruit-processing-1995`
@@ -199,7 +207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向和处理路线称量拒收物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_records`
@@ -223,13 +231,15 @@ sync_with: pcr.en-US.md
 
 转移直接路线已接收水果质量，不重复加入上游负荷。
 
+原始记录基准　每单位榨取过程输出。
+
 - 选定流：Accepted pineapple material；Tiangong UUID 尚未解析
 - 流属性/单位：Mass / kg
 - 数量规则：计量来自 `accepted_material` 的转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位榨取过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-fruit-processing-1995`; `fao-fruit-juice-processing-2001`
@@ -243,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或分配给榨取过程的有文件依据的工厂总表数据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -265,13 +275,15 @@ sync_with: pcr.en-US.md
 
 记录机械榨取和精制后、最终调配或保藏前的果汁。
 
+原始记录基准　每单位榨取过程输出。
+
 - 选定流：Raw pineapple juice intermediate；Tiangong UUID 尚未解析
 - 流属性/单位：Mass / kg
 - 数量规则：计量罐转移，或按校准液位和密度进行质量平衡计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位榨取过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-fruit-processing-1995`; `codex-cxs-247-2005`
@@ -287,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按残余物类型和去向称量湿质量；用于分配或销售时记录干物质
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_records`
@@ -311,12 +323,14 @@ sync_with: pcr.en-US.md
 
 直接路线记录原始精制果汁，浓缩汁复原路线记录菠萝浓缩汁；没有路线份额元数据时不得合并。
 
+原始记录基准　每批次及每 1 kg 最终菠萝汁。
+
 - 选定流：Raw pineapple juice intermediate 或 pineapple juice concentrate；Tiangong UUID 尚未解析
 - 流属性/单位：Mass / kg
 - 数量规则：计量批次加料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次及每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_formulation`
@@ -331,7 +345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实际并入产品的计量或批次称量水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_formulation`
@@ -354,7 +368,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名物料称量批次加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_formulation`
@@ -368,13 +382,15 @@ sync_with: pcr.en-US.md
 
 记录配方和 Brix 核验后转往保藏步骤的放行批次。
 
+原始记录基准　每单位调配过程输出。
+
 - 选定流：Standardized pineapple juice intermediate；Tiangong UUID 尚未解析
 - 流属性/单位：Mass / kg
 - 数量规则：扣除样品、溢漏和滞留损失后的批次输出计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位调配过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_formulation`
 - 来源：`codex-cxs-247-2005`; `eu-directive-2012-12`
@@ -394,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或有文件依据地分配工厂总表数据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -417,7 +433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量热能或用已声明因子换算的燃料数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -440,7 +456,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购或领用包装减有记录的未使用退回量，再除以合格净果汁输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -462,12 +478,14 @@ sync_with: pcr.en-US.md
 
 本行为完成所声明保藏和灌装后的参考产品。包装另行建清单，不计入参考质量。
 
+产出计量　根据采集的生产记录归一化后为 1 kg 合格净果汁。
+
 - 选定流：菠萝汁 `3d2b95ad-8673-4718-a728-e1e7d17b4271`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据采集的生产记录归一化后为 1 kg 合格净果汁
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_final_product_release`
@@ -493,7 +511,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和处理去向称量或质量平衡计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_records`
@@ -522,7 +540,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按清洗回路计量，或依据工厂记录和有文件的清洗计划分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -545,7 +563,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用量按库存变化和未使用退回量修正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_records`
@@ -572,7 +590,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放或水量平衡；浓度或负荷实测数据另行保留
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -595,7 +613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量移除量，或根据实测体积和固体浓度计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终菠萝汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -625,16 +643,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `fruit_or_concentrate_receipt`; `juice_extraction` | 起始物料、接收物料、中间体和残余物 | 地磅、校准秤、罐和批次记录 | 批次；路线；物料；毛质量；拒收质量；转移质量；由体积换算时的密度和温度 | 直接称量或校准罐计量 | kg | 每批次 | 完整声明生产期间 | 所有纳入场址和路线 | 按物料和路线求和；核对期初期末库存 | 校准记录；批次票据；库存核对 |
-| `cp_transport_records` | `fruit_or_concentrate_receipt` | 进厂运输 | 供应商发运和货运记录 | 物料；发运质量；起终点；距离；方式；车辆；装载率；空返 | 文件审查和路线计算 | kg、km、tkm | 每次发运或声明覆盖率的代表路线 | 完整声明生产期间 | 所有物料进厂路线 | 按物料和方式进行质量加权 tkm | 发票；送货单；路线证据 |
-| `cp_water_records` | `fruit_or_concentrate_receipt`; `cleaning_and_residuals` | 清洗、清洁、冷却和并入产品的水 | 水表、罐记录和公用工程账单 | 表号；起止读数；回用；用途；停机；产量 | 优先校准水表；否则有文件的平衡 | kg 或 m3 | 连续或每班；每月核对 | 完整声明生产期间 | 每场址和主要水回路 | 取水减实测回用，按合格输出归一化 | 水表校准；账单核对；水量平衡 |
-| `cp_energy_records` | `juice_extraction`; `preservation_and_packaging` | 电力、燃料、蒸汽、热和制冷 | 分表、总表、燃料发票和设备日志 | 载体；数量；单位；表号；过程；运行时间；换算因子；损失 | 优先分表；共享时有文件分配 | kWh、MJ 和供应商单位 | 连续或每班；每月核对 | 完整声明生产期间 | 每场址和路线 | 按载体和过程求和；按合格输出归一化 | 仪表校准；发票；换算因子来源 |
-| `cp_batch_formulation` | `reconstitution_and_blending` | 果汁基料、水、允许投入、样品和输出 | 配方单和批次罐记录 | 批次；路线；配料身份；投入质量；Brix；温度；输出质量；样品；溢漏；滞留 | 批次称量和质控测量 | kg 和 °Brix | 每批次 | 完整声明生产期间 | 所有配方罐和路线 | 核对批次投入、输出、损失和库存 | 签字批次单；折光仪校准；放行结果 |
-| `cp_packaging_records` | `preservation_and_packaging` | 包装组件 | 领用、采购、退回和生产记录 | 组件；材料；单件质量；领用数；退回数；拒收数；净产品质量 | 组件称量加库存核对 | kg 和 count | 每包装运行；每月核对 | 完整声明生产期间 | 每包装形式和场址 | 净组件质量除以合格净果汁 | 供应商规范；秤校准；库存核对 |
+| `cp_material_mass_balance` | `fruit_or_concentrate_receipt`; `juice_extraction` | 起始物料、接收物料、中间体和残余物 | 地磅、校准秤、罐和批次记录 | 批次；路线；物料；毛质量；拒收质量；转移质量；由体积换算时的密度和温度 | 直接称量或校准罐计量。按物料和路线求和；核对期初期末库存 | kg | 每批次 | 完整声明生产期间 | 所有纳入场址和路线 | 每 1 kg 参考流 | 校准记录；批次票据；库存核对 |
+| `cp_transport_records` | `fruit_or_concentrate_receipt` | 进厂运输 | 供应商发运和货运记录 | 物料；发运质量；起终点；距离；方式；车辆；装载率；空返 | 文件审查和路线计算。按物料和方式进行质量加权 tkm | kg、km、tkm | 每次发运或声明覆盖率的代表路线 | 完整声明生产期间 | 所有物料进厂路线 | 每 1 kg 参考流 | 发票；送货单；路线证据 |
+| `cp_water_records` | `fruit_or_concentrate_receipt`; `cleaning_and_residuals` | 清洗、清洁、冷却和并入产品的水 | 水表、罐记录和公用工程账单 | 表号；起止读数；回用；用途；停机；产量 | 优先校准水表；否则有文件的平衡。取水减实测回用，按合格输出归一化 | kg 或 m3 | 连续或每班；每月核对 | 完整声明生产期间 | 每场址和主要水回路 | 每 1 kg 参考流 | 水表校准；账单核对；水量平衡 |
+| `cp_energy_records` | `juice_extraction`; `preservation_and_packaging` | 电力、燃料、蒸汽、热和制冷 | 分表、总表、燃料发票和设备日志 | 载体；数量；单位；表号；过程；运行时间；换算因子；损失 | 优先分表；共享时有文件分配。按载体和过程求和；按合格输出归一化 | kWh、MJ 和供应商单位 | 连续或每班；每月核对 | 完整声明生产期间 | 每场址和路线 | 每 1 kg 参考流 | 仪表校准；发票；换算因子来源 |
+| `cp_batch_formulation` | `reconstitution_and_blending` | 果汁基料、水、允许投入、样品和输出 | 配方单和批次罐记录 | 批次；路线；配料身份；投入质量；Brix；温度；输出质量；样品；溢漏；滞留 | 批次称量和质控测量。核对批次投入、输出、损失和库存 | kg 和 °Brix | 每批次 | 完整声明生产期间 | 所有配方罐和路线 | 每 1 kg 参考流 | 签字批次单；折光仪校准；放行结果 |
+| `cp_packaging_records` | `preservation_and_packaging` | 包装组件 | 领用、采购、退回和生产记录 | 组件；材料；单件质量；领用数；退回数；拒收数；净产品质量 | 组件称量加库存核对。净组件质量除以合格净果汁 | kg 和 count | 每包装运行；每月核对 | 完整声明生产期间 | 每包装形式和场址 | 每 1 kg 参考流 | 供应商规范；秤校准；库存核对 |
 | `cp_final_product_release` | `preservation_and_packaging` | 合格最终果汁 | 灌装机、检重秤、罐和放行记录 | 批次；包装数；净灌装；散装质量；不合格质量；路线；Brix；保藏；储存要求 | 校准质量计量和质量放行 | kg | 每批次 | 完整声明生产期间 | 所有纳入产线、路线和形式 | 仅合计合格净果汁；排除包装 | 检重秤和秤校准；签字放行记录 |
-| `cp_cleaning_records` | `cleaning_and_residuals` | 清洗化学品和循环 | 化学品领用、浓度和清洗计划 | 化学品；配方；浓度；领用量；退回；循环；设备；日期 | 库存差和加药记录 | kg | 每清洗循环；每月核对 | 完整声明生产期间 | 所有纳入清洗回路 | 按过程合计净化学品使用并归一化 | 库存核对；加药校准；卫生日志 |
-| `cp_wastewater_records` | `cleaning_and_residuals` | 废水和处理残余物 | 排水表、实验室分析、清运和处理记录 | 体积或质量；来源；去向；COD 或其他负荷；污泥质量；干物质；处理 | 优先直接计量和实验室测量；否则有文件水量平衡 | kg、m3 和浓度单位 | 连续或每次排放；定期分析 | 完整声明生产期间 | 每排口和处理路线 | 按去向求和；浓度和负荷分别保留 | 仪表校准；实验室报告；处理或清运凭证 |
-| `cp_residual_records` | 所有前景过程 | 拒收物、残余物、溢漏和包装废物 | 秤、容器、库存移动、销售和废物转移记录 | 物流；来源过程；湿质量；干物质；去向；法律状态；共产品收入 | 直接称量和去向文件 | kg | 每次移除或每班；每月核对 | 完整声明生产期间 | 所有纳入场址和残余物路线 | 按物流和去向求和；防止重复计数 | 秤校准；转移单；销售或处理凭证 |
+| `cp_cleaning_records` | `cleaning_and_residuals` | 清洗化学品和循环 | 化学品领用、浓度和清洗计划 | 化学品；配方；浓度；领用量；退回；循环；设备；日期 | 库存差和加药记录。按过程合计净化学品使用并归一化 | kg | 每清洗循环；每月核对 | 完整声明生产期间 | 所有纳入清洗回路 | 每 1 kg 参考流 | 库存核对；加药校准；卫生日志 |
+| `cp_wastewater_records` | `cleaning_and_residuals` | 废水和处理残余物 | 排水表、实验室分析、清运和处理记录 | 体积或质量；来源；去向；COD 或其他负荷；污泥质量；干物质；处理 | 优先直接计量和实验室测量；否则有文件水量平衡。按去向求和；浓度和负荷分别保留 | kg、m3 和浓度单位 | 连续或每次排放；定期分析 | 完整声明生产期间 | 每排口和处理路线 | 每 1 kg 参考流 | 仪表校准；实验室报告；处理或清运凭证 |
+| `cp_residual_records` | 所有前景过程 | 拒收物、残余物、溢漏和包装废物 | 秤、容器、库存移动、销售和废物转移记录 | 物流；来源过程；湿质量；干物质；去向；法律状态；共产品收入 | 直接称量和去向文件。按物流和去向求和；防止重复计数 | kg | 每次移除或每班；每月核对 | 完整声明生产期间 | 所有纳入场址和残余物路线 | 每 1 kg 参考流 | 秤校准；转移单；销售或处理凭证 |
 
 ### 计算规则
 
@@ -646,6 +664,7 @@ sync_with: pcr.en-US.md
 | `calc_batch_mass_balance` | 榨取和配方 | 投入质量 + 期初库存 = 输出质量 + 期末库存 + 实测残余物 + 拒收物 + 样品 + 溢漏 + 其他损失 | 批次和库存记录 | 闭合率和未解释损失 | `walker-et-al-2018` |
 | `calc_water_balance` | 工厂用水 | 取水 + 投入物含水 = 并入产品的水 + 废水 + 蒸发 + 产品和残余物含水 + 库存变化；报告未解析差额 | 水表；配方；废水；蒸发估计；输出质量 | 期间水量平衡和归一化水流 | `walker-et-al-2018` |
 | `calc_shared_utility_allocation` | 共享能源和水 | 仅在尝试细分和计量后分配；使用运行时间、吞吐量或热负荷等实测因果驱动因子并披露 | 工厂总量；分表数据；运行驱动因子；路线输出 | 过程和路线特定公用工程数量 | `iso-14044-2006`; `walker-et-al-2018` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

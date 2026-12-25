@@ -37,11 +37,11 @@ Fibre and polymer production before receipt, transport outside the facility gate
 | How much | 1,000 kg net nonwoven material, excluding roll cores, wrapping, cartons and pallets |
 | How well | Meets the declared basis weight, width, thickness, tensile properties and applicable end-use specification at the stated conditioning and moisture basis |
 | How long or cycle | One released production lot at the nonwoven-facility gate; no service-life duration applies to this intermediate material |
-| reference_flow_link | The functional unit is realized by exactly 1,000 kg net saleable nonwoven output at the declared product state |
+| reference_flow_link | `reference_nonwoven_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net nonwoven material |
+| Reference amount | 1000 |
 | Reference product flow | Nonwovens `dd37c0b0-8d07-452a-a62a-aaffa8c42b61` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ Fibre and polymer production before receipt, transport outside the facility gate
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
 The reference flow UUID was returned by flow-hybrid-search and independently confirmed by a Tiangong state-code-100 direct read as a public Product flow classified exactly as CPC 27922 with Mass as its reference property. The other hybrid candidates were rejected because their public classification leaves were CPC 27991, CPC 27999 or CPC 27120 rather than CPC 27922.
+
+Product and gate — The functional unit is realized by exactly 1,000 kg net saleable nonwoven output at the declared product state
+
+Quantity basis — 1,000 kg net nonwoven material
 
 ## 4. Measurement and Unit Rules
 
@@ -108,12 +112,14 @@ The reference flow UUID was returned by flow-hybrid-search and independently con
 
 Polypropylene granulate crosses the facility boundary as the fibre-forming polymer for an applicable spunbond or meltblown route. Record the actual grade and virgin or recycled status from receipts and stock reconciliation.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Polypropylene granulate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net polypropylene granulate consumed by the applicable production lot or matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -123,12 +129,14 @@ Polypropylene granulate crosses the facility boundary as the fibre-forming polym
 
 Polyethylene terephthalate granulate is an alternative fibre-forming polymer for an applicable spunlaid route. Keep it separate from polypropylene and record its actual grade and recycled-content basis.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Polyethylene terephthalate granulate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net PET granulate consumed by the applicable production lot or matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -138,12 +146,14 @@ Polyethylene terephthalate granulate is an alternative fibre-forming polymer for
 
 Bleached cellulosic wood pulp crosses the process boundary as the principal fibre furnish only for a declared wetlaid or airlaid route. Record pulp grade, dry content, origin and certification separately from synthetic fibre inputs.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Bleached cellulosic wood pulp
 - Flow property / unit: Mass / kg dry pulp
 - Amount rule: Measured dry pulp input derived from received mass and measured dry-solids fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -153,12 +163,14 @@ Bleached cellulosic wood pulp crosses the process boundary as the principal fibr
 
 Cotton staple fibre enters an applicable drylaid route as one identified fibre component. Record grade, origin, recycled status, moisture and net mass for each lot.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Cotton staple fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net cotton staple fibre consumed by the applicable production lot or matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -168,12 +180,14 @@ Cotton staple fibre enters an applicable drylaid route as one identified fibre c
 
 Viscose staple fibre enters an applicable drylaid route as one identified regenerated-cellulose component. Record fibre grade, supplier, moisture, finish and net mass separately.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Viscose staple fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net viscose staple fibre consumed by the applicable production lot or matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -183,12 +197,14 @@ Viscose staple fibre enters an applicable drylaid route as one identified regene
 
 Electricity powers opening, blending, carding, airlaying, wetlaying pumps or melt spinning and collection for the applicable route. Record a dedicated meter or documented equipment allocation without mixing thermal energy.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Electricity supplied to the nonwoven production line
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for feed preparation and web formation during the matched production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -198,12 +214,14 @@ Electricity powers opening, blending, carding, airlaying, wetlaying pumps or mel
 
 Compressed air crosses the web-formation process boundary when used for fibre transport, attenuation or cleaning. Record delivered volume at the declared pressure and avoid combining it with electricity.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Compressed air
 - Flow property / unit: Volume / Nm3
 - Amount rule: Metered or production-recorded compressed-air delivery at declared pressure for the matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -213,12 +231,14 @@ Compressed air crosses the web-formation process boundary when used for fibre tr
 
 Process water is a product input only when the declared wetlaid route forms a fibre suspension. Record fresh supplied water separately from recirculated internal water.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered fresh process-water intake to wetlaid stock preparation and formation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -236,12 +256,14 @@ Process water is a product input only when the declared wetlaid route forms a fi
 
 The unconsolidated web is the route-specific intermediate transferred from formation to bonding. Measure it on a matched conditioned-mass basis and keep drylaid, airlaid, wetlaid, spunbond and meltblown webs distinct.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Unconsolidated nonwoven web
 - Flow property / unit: Mass / kg
 - Amount rule: Measured web mass transferred to consolidation, adjusted for matched work-in-progress change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -253,12 +275,14 @@ The unconsolidated web is the route-specific intermediate transferred from forma
 
 This row represents one physically segregated mixed reject stream removed before or during web formation. Record its measured mass, composition, internal return and external treatment without netting returned material against fresh input.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Mixed off-spec fibre or polymer feed
 - Flow property / unit: Mass / kg
 - Amount rule: Measured externally discarded mass after separately recording internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -268,12 +292,14 @@ This row represents one physically segregated mixed reject stream removed before
 
 Captured fibre dust is one solid waste stream removed by the formation-line extraction or filtration system. Record dry or as-collected mass and fibre composition separately from residual air emissions.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Captured fibre dust
 - Flow property / unit: Mass / kg
 - Amount rule: Measured filter-bin or container mass discharged from the web-formation dust-control system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -285,12 +311,14 @@ Captured fibre dust is one solid waste stream removed by the formation-line extr
 
 PM10 is recorded as one elementary emission only when the residual mass leaving a declared air-emission point is measured or calculated from a source-specific test. Do not substitute captured dust mass for emitted PM10.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Particulate matter, PM10, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or source-test-derived PM10 mass emitted during the matched production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -306,12 +334,14 @@ PM10 is recorded as one elementary emission only when the residual mass leaving 
 
 The route-specific unconsolidated web enters the actual needle-punch, hydroentanglement, thermal or chemical bonding operation. Its identity and mass must match the formation-process output.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Unconsolidated nonwoven web
 - Flow property / unit: Mass / kg
 - Amount rule: Measured web mass received by consolidation on the matched conditioned-mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -321,12 +351,14 @@ The route-specific unconsolidated web enters the actual needle-punch, hydroentan
 
 Styrene-butadiene latex crosses the bonding boundary only for a declared latex-bonded route. Record the actual commercial product mass and dry-solids content from dosing and stock records.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Styrene-butadiene latex binder
 - Flow property / unit: Mass / kg commercial product
 - Amount rule: Measured latex product dosed to the applicable bonded web, with dry-solids fraction retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -336,12 +368,14 @@ Styrene-butadiene latex crosses the bonding boundary only for a declared latex-b
 
 Bicomponent sheath-core fibre enters as one thermally activatable bonding fibre where that technology is used. Record the polymer pair, sheath-core ratio, fibre form and mass separately from structural fibres.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Bicomponent sheath-core bonding fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net bicomponent bonding-fibre input for the applicable product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -351,12 +385,14 @@ Bicomponent sheath-core fibre enters as one thermally activatable bonding fibre 
 
 Electricity powers needles, pumps, suction, calendars, ovens, fans and controls for the selected bonding technology. Record bonding electricity separately from formation and finishing.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Electricity supplied to the nonwoven bonding line
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for web consolidation during the matched production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -366,12 +402,14 @@ Electricity powers needles, pumps, suction, calendars, ovens, fans and controls 
 
 Process water crosses the bonding boundary for hydroentanglement. Record fresh intake separately from filtered recirculation and subsequent discharge.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered fresh water supplied to the hydroentanglement circuit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -381,12 +419,14 @@ Process water crosses the bonding boundary for hydroentanglement. Record fresh i
 
 Purchased steam is one delivered thermal-energy carrier used only when the consolidation line receives steam from outside the foreground boundary. Keep it separate from fuel and electricity.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced steam energy on the declared pressure, condensate and enthalpy basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -404,12 +444,14 @@ Purchased steam is one delivered thermal-energy carrier used only when the conso
 
 The bonded nonwoven web is the consolidated intermediate leaving mechanical, thermal or chemical bonding. Measure its mass and preserve the bonding technology, composition and basis-weight stratum.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Bonded nonwoven web
 - Flow property / unit: Mass / kg
 - Amount rule: Measured bonded-web output transferred to finishing or converting, adjusted for work-in-progress change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -421,12 +463,14 @@ The bonded nonwoven web is the consolidated intermediate leaving mechanical, the
 
 This is one wastewater stream leaving hydroentanglement or aqueous chemical bonding after any internal recirculation. Record discharged volume, treatment state and measured pollutant concentrations separately.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Nonwoven bonding wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater discharged from bonding during the matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -436,12 +480,14 @@ This is one wastewater stream leaving hydroentanglement or aqueous chemical bond
 
 Treatment sludge is one exported solid waste stream from bonding-water treatment. Record wet mass, dry solids, hazardous status and treatment route.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Nonwoven bonding wastewater-treatment sludge
 - Flow property / unit: Mass / kg wet sludge
 - Amount rule: Measured exported sludge mass with dry-solids fraction retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -453,12 +499,14 @@ Treatment sludge is one exported solid waste stream from bonding-water treatment
 
 Styrene is one substance-specific air emission for applicable styrene-butadiene latex bonding. Include it only from a matched measurement or validated facility calculation.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Styrene, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or validated-calculation styrene mass emitted during the matched latex-bonding period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -468,12 +516,14 @@ Styrene is one substance-specific air emission for applicable styrene-butadiene 
 
 1,3-Butadiene is one substance-specific air emission for an applicable styrene-butadiene latex route. It must not be combined with styrene or generic volatile organic compounds.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: 1,3-Butadiene, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or validated-calculation 1,3-butadiene mass emitted during the matched latex-bonding period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -489,12 +539,14 @@ Styrene is one substance-specific air emission for applicable styrene-butadiene 
 
 Bonded nonwoven crosses into this conditional process when it is washed, finished, coated, impregnated, dried or heat-set before sale. Its mass and substrate specification must match the bonding output.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Bonded nonwoven web
 - Flow property / unit: Mass / kg
 - Amount rule: Measured bonded-web mass received by the finishing line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -504,12 +556,14 @@ Bonded nonwoven crosses into this conditional process when it is washed, finishe
 
 Electricity powers pumps, applicators, dryers, fans, calendars and controls for the declared finish. Record it on a line or documented equipment basis.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Electricity supplied to the nonwoven finishing line
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for finishing and drying during the matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -519,12 +573,14 @@ Electricity powers pumps, applicators, dryers, fans, calendars and controls for 
 
 Fresh process water crosses the boundary when the product is washed or receives an aqueous finish. Keep fresh intake separate from reused water and wastewater.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered fresh water supplied to the finishing line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -534,12 +590,14 @@ Fresh process water crosses the boundary when the product is washed or receives 
 
 Purchased steam supplies thermal energy to a finishing or drying line when received across the foreground boundary. Record its pressure and condensate basis separately from other energy carriers.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced steam energy attributable to finishing and drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -549,12 +607,14 @@ Purchased steam supplies thermal energy to a finishing or drying line when recei
 
 Sodium hydroxide is one chemical input only when the declared finishing recipe uses it. Record the commercial solution mass and active sodium-hydroxide fraction separately.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Sodium hydroxide solution
 - Flow property / unit: Mass / kg commercial solution
 - Amount rule: Measured solution mass dosed to the applicable finishing lot, with concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -564,12 +624,14 @@ Sodium hydroxide is one chemical input only when the declared finishing recipe u
 
 Hydrogen peroxide solution is one chemical input only when the declared finishing or bleaching recipe uses it. Record solution mass and active concentration separately.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Hydrogen peroxide solution
 - Flow property / unit: Mass / kg commercial solution
 - Amount rule: Measured solution mass dosed to the applicable finishing lot, with concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -587,12 +649,14 @@ Hydrogen peroxide solution is one chemical input only when the declared finishin
 
 Finished nonwoven leaves the conditional finishing line with its substrate, finish, coating or lamination, dry add-on, moisture and performance state declared. Measure it before slitting and packaging.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Finished nonwoven material
 - Flow property / unit: Mass / kg
 - Amount rule: Measured finished nonwoven mass transferred to converting, adjusted for work-in-progress change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -604,12 +668,14 @@ Finished nonwoven leaves the conditional finishing line with its substrate, fini
 
 This is one wastewater stream leaving the finishing operation after internal reuse. Record discharged volume, treatment state and each measured pollutant as separate substance-specific elementary flows where applicable.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Nonwoven finishing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater discharged from finishing during the matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -619,12 +685,14 @@ This is one wastewater stream leaving the finishing operation after internal reu
 
 Finishing-treatment sludge is one exported waste stream. Record wet mass, dry solids, hazardous status and destination without combining it with bonding sludge unless physically mixed and documented.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Nonwoven finishing wastewater-treatment sludge
 - Flow property / unit: Mass / kg wet sludge
 - Amount rule: Measured exported sludge mass with dry-solids fraction retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -642,12 +710,14 @@ Finishing-treatment sludge is one exported waste stream. Record wet mass, dry so
 
 The bonded or finished nonwoven entering slitting and winding is one identified intermediate whose composition, route and mass match the preceding process output. Do not combine unrelated product strata.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Nonwoven material before slitting and winding
 - Flow property / unit: Mass / kg
 - Amount rule: Measured nonwoven mass entering converting on the matched conditioned-mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -657,12 +727,14 @@ The bonded or finished nonwoven entering slitting and winding is one identified 
 
 Electricity powers slitting, winding, inspection and packaging equipment. Record it separately from formation, bonding and finishing electricity.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Electricity supplied to the nonwoven converting line
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for slitting, winding, inspection and packaging during the matched period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -672,12 +744,14 @@ Electricity powers slitting, winding, inspection and packaging equipment. Record
 
 The paperboard core is one packaging component incorporated into saleable rolls but excluded from net reference mass. Record grade, dimensions, unit mass and recycled content.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Paperboard roll core
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unit mass multiplied by the number of cores used, reconciled with stock records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -687,12 +761,14 @@ The paperboard core is one packaging component incorporated into saleable rolls 
 
 Polyethylene wrapping film is one packaging material used to protect saleable rolls or sheets. Record film grade, thickness and mass without combining it with straps or other plastics.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Polyethylene wrapping film
 - Flow property / unit: Mass / kg
 - Amount rule: Measured film issued to released product, reconciled with opening stock, receipts and closing stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -702,12 +778,14 @@ Polyethylene wrapping film is one packaging material used to protect saleable ro
 
 Corrugated board is one packaging component for applicable sheet packs or roll protection. Record grade, unit mass and recycled content separately from paperboard cores.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Corrugated-board packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured corrugated-board mass issued to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -717,12 +795,14 @@ Corrugated board is one packaging component for applicable sheet packs or roll p
 
 A wooden pallet is one transport-packaging component when shipped with the product. Record pallet mass, treatment and reuse accounting separately from other packaging.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or verified unit mass multiplied by pallets dispatched with product, net of documented same-system returns only
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -740,12 +820,14 @@ A wooden pallet is one transport-packaging component when shipped with the produ
 
 The released saleable nonwoven is the sole reference product. The accepted Tiangong UUID is exact for public Product flow, CPC 27922 and Mass; net mass excludes all packaging.
 
+Output measurement — Measured released gross mass minus measured roll-core and external-packaging tare. Source basis — exactly 1,000 kg net nonwoven output.
+
 - Selected flow: Nonwovens `dd37c0b0-8d07-452a-a62a-aaffa8c42b61`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured released gross mass minus measured roll-core and external-packaging tare
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_output`
@@ -757,12 +839,14 @@ The released saleable nonwoven is the sole reference product. The accepted Tiang
 
 Edge trim is one composition-specific nonwoven waste stream cut from the web during slitting. Record gross trim, clean internal return and externally treated residue separately.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Nonwoven edge-trim waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured externally discarded trim after separately recording clean internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -772,12 +856,14 @@ Edge trim is one composition-specific nonwoven waste stream cut from the web dur
 
 This row records one polyethylene-film waste stream generated by damaged or unused wrap at the facility. It does not represent film shipped with product.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Waste polyethylene wrapping film
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste film sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -787,12 +873,14 @@ This row records one polyethylene-film waste stream generated by damaged or unus
 
 This row records one corrugated-board waste stream generated by damaged or unused packaging. Keep it separate from paperboard cores and mixed waste.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Waste corrugated board
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste corrugated board sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -802,12 +890,14 @@ This row records one corrugated-board waste stream generated by damaged or unuse
 
 This row records one wooden-pallet waste stream when a pallet is discarded rather than reused or shipped. Record treatment and do not assign reuse credits without the allocation rule.
 
+Source basis — per 1,000 kg net nonwoven output.
+
 - Selected flow: Waste wooden pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Measured pallet mass sent to the declared waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net nonwoven output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -827,18 +917,20 @@ This row records one wooden-pallet waste stream when a pallet is discarded rathe
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_records` | `feedstock_web_formation`; `web_consolidation` | Polymer, fibre, pulp and bonding-fibre inputs | Supplier specification, receipt, weigh ticket and stock ledger | lot_id, supplier, material_identity, grade, polymer_or_fibre, mass_fraction, virgin_or_recycled_status, moisture, dry_solids, gross_mass, tare_mass, net_mass, receipt_time, process_id | Match every lot to supplier evidence and reconcile weighed use with stock change | kg and kg/kg | Each receipt and issue; reconcile monthly or by campaign | Same representative period as output | Every included facility, line and product stratum | Aggregate only identical material and route strata after stock reconciliation | Calibrated scale, supplier certificate, lot traceability and signed stock reconciliation |
-| `cp_energy_records` | all processes | Electricity, compressed air and purchased steam | Submeter, utility invoice, flow meter or equipment runtime record | carrier, meter_id, opening_reading, closing_reading, pressure, enthalpy_basis, equipment_id, runtime, measured_load, process_id, lot_or_period | Prefer process submetering; otherwise apply a documented causal allocation | kWh, MJ or Nm3 | Continuous or each batch; aggregate by matched period | Representative normal-operation period | Every included line and utility | Preserve each carrier and process; subtract non-production use where measured | Meter calibration, invoices, runtime log, load evidence and allocation worksheet |
-| `cp_water_records` | route-dependent wet processes | Fresh water, recirculation and wastewater | Intake and discharge meter, tank record and laboratory analysis | water_source, intake_volume, recirculated_volume, discharge_volume, carryover_or_evaporation, sample_time, substance, concentration, treatment_state, process_id | Build a process water balance and match samples with discharge volume | m3, kg and mg/L as applicable | Continuous meter; sample according to permit and risk | Same wet-route period as output | All wet circuits, treatment units and discharge points | Keep fresh, internal reuse and discharge separate; calculate each pollutant load separately | Meter calibration, sampling plan, chain of custody, accredited result and balance reconciliation |
-| `cp_chemical_records` | `web_consolidation`; `finishing_drying` | Latex and individual finishing chemicals | Recipe, batch dosing sheet, purchase issue, SDS and stock ledger | product_name, supplier, function, composition, active_fraction, dose, opening_stock, receipts, closing_stock, lot_id, process_id | Record each commercial product separately and reconcile dose with stock change | kg commercial product and kg active substance | Each batch or dosing event; reconcile monthly | Same route and period as output | Every line applying the chemical | Never aggregate different formulations; normalize commercial and active mass separately | Calibrated dosing record, signed recipe, SDS or composition certificate and stock reconciliation |
-| `cp_mass_balance` | all processes | Feed, intermediates, product, internal return and removed material | Hopper, bale, roll or platform scale and work-in-progress ledger | process_id, lot_id, input_mass, output_mass, internal_return_mass, exported_waste_mass, opening_wip, closing_wip, moisture_basis | Construct process and line mass balances on one conditioning basis | kg | Each lot where feasible; otherwise each shift or campaign | Matched input-output period | Every included route and line | Retain gross internal loops; use net external values only after reconciliation | Scale calibration, signed balance and reason for every unexplained difference |
-| `cp_air_emissions` | emission-relevant processes | One named air substance per record | Stack test, continuous monitor or substance-specific calculation | emission_point, substance, compartment, concentration, gas_flow, operating_time, abatement_state, production_mass, method, detection_limit | Match concentration and flow in time or use a validated facility-specific factor | kg substance, mg/Nm3 and Nm3 | According to permit and process risk; repeat after material change | Representative operating condition | Every relevant emission point | Calculate each substance separately; do not combine VOCs, particles or compartments | Laboratory report, instrument calibration, sampling plan and operating log |
-| `cp_waste_records` | all processes | One identified waste stream per record | Container scale, waste manifest and treatment receipt | waste_identity, composition, process_id, gross_mass, tare_mass, moisture_or_dry_solids, internal_return, destination, treatment, date | Weigh each stream and link it to the generating process and disposition | kg wet and kg dry where applicable | Each container or shipment | Same period as output | Every included process | Keep waste identity, moisture and destination strata separate | Scale record, manifest, treatment receipt and composition evidence |
-| `cp_packaging_records` | `slitting_packaging` | Individual packaging component and packaging waste | Bill of materials, unit-weight test and stock ledger | component, material, grade, recycled_content, unit_mass, units_used, stock_change, shipped_units, damaged_units, waste_mass | Reconcile packaging issued, shipped and discarded by material | kg | Each dispatch campaign; reconcile monthly | Same period as reference output | Every packaging format | Preserve each material and reuse status | Pack specification, unit-weight check, stock record and waste receipt |
+| `cp_feedstock_records` | `feedstock_web_formation`; `web_consolidation` | Polymer, fibre, pulp and bonding-fibre inputs | Supplier specification, receipt, weigh ticket and stock ledger | lot_id, supplier, material_identity, grade, polymer_or_fibre, mass_fraction, virgin_or_recycled_status, moisture, dry_solids, gross_mass, tare_mass, net_mass, receipt_time, process_id | Match every lot to supplier evidence and reconcile weighed use with stock change. Aggregate only identical material and route strata after stock reconciliation | kg and kg/kg | Each receipt and issue; reconcile monthly or by campaign | Same representative period as output | Every included facility, line and product stratum | per 1000 kg reference flow | Calibrated scale, supplier certificate, lot traceability and signed stock reconciliation |
+| `cp_energy_records` | all processes | Electricity, compressed air and purchased steam | Submeter, utility invoice, flow meter or equipment runtime record | carrier, meter_id, opening_reading, closing_reading, pressure, enthalpy_basis, equipment_id, runtime, measured_load, process_id, lot_or_period | Prefer process submetering; otherwise apply a documented causal allocation. Preserve each carrier and process; subtract non-production use where measured | kWh, MJ or Nm3 | Continuous or each batch; aggregate by matched period | Representative normal-operation period | Every included line and utility | per 1000 kg reference flow | Meter calibration, invoices, runtime log, load evidence and allocation worksheet |
+| `cp_water_records` | route-dependent wet processes | Fresh water, recirculation and wastewater | Intake and discharge meter, tank record and laboratory analysis | water_source, intake_volume, recirculated_volume, discharge_volume, carryover_or_evaporation, sample_time, substance, concentration, treatment_state, process_id | Build a process water balance and match samples with discharge volume. Keep fresh, internal reuse and discharge separate; calculate each pollutant load separately | m3, kg and mg/L as applicable | Continuous meter; sample according to permit and risk | Same wet-route period as output | All wet circuits, treatment units and discharge points | per 1000 kg reference flow | Meter calibration, sampling plan, chain of custody, accredited result and balance reconciliation |
+| `cp_chemical_records` | `web_consolidation`; `finishing_drying` | Latex and individual finishing chemicals | Recipe, batch dosing sheet, purchase issue, SDS and stock ledger | product_name, supplier, function, composition, active_fraction, dose, opening_stock, receipts, closing_stock, lot_id, process_id | Record each commercial product separately and reconcile dose with stock change. Never aggregate different formulations; normalize commercial and active mass separately | kg commercial product and kg active substance | Each batch or dosing event; reconcile monthly | Same route and period as output | Every line applying the chemical | per 1000 kg reference flow | Calibrated dosing record, signed recipe, SDS or composition certificate and stock reconciliation |
+| `cp_mass_balance` | all processes | Feed, intermediates, product, internal return and removed material | Hopper, bale, roll or platform scale and work-in-progress ledger | process_id, lot_id, input_mass, output_mass, internal_return_mass, exported_waste_mass, opening_wip, closing_wip, moisture_basis | Construct process and line mass balances on one conditioning basis. Retain gross internal loops; use net external values only after reconciliation | kg | Each lot where feasible; otherwise each shift or campaign | Matched input-output period | Every included route and line | per 1000 kg reference flow | Scale calibration, signed balance and reason for every unexplained difference |
+| `cp_air_emissions` | emission-relevant processes | One named air substance per record | Stack test, continuous monitor or substance-specific calculation | emission_point, substance, compartment, concentration, gas_flow, operating_time, abatement_state, production_mass, method, detection_limit | Match concentration and flow in time or use a validated facility-specific factor. Calculate each substance separately; do not combine VOCs, particles or compartments | kg substance, mg/Nm3 and Nm3 | According to permit and process risk; repeat after material change | Representative operating condition | Every relevant emission point | per 1000 kg reference flow | Laboratory report, instrument calibration, sampling plan and operating log |
+| `cp_waste_records` | all processes | One identified waste stream per record | Container scale, waste manifest and treatment receipt | waste_identity, composition, process_id, gross_mass, tare_mass, moisture_or_dry_solids, internal_return, destination, treatment, date | Weigh each stream and link it to the generating process and disposition. Keep waste identity, moisture and destination strata separate | kg wet and kg dry where applicable | Each container or shipment | Same period as output | Every included process | per 1000 kg reference flow | Scale record, manifest, treatment receipt and composition evidence |
+| `cp_packaging_records` | `slitting_packaging` | Individual packaging component and packaging waste | Bill of materials, unit-weight test and stock ledger | component, material, grade, recycled_content, unit_mass, units_used, stock_change, shipped_units, damaged_units, waste_mass | Reconcile packaging issued, shipped and discarded by material. Preserve each material and reuse status | kg | Each dispatch campaign; reconcile monthly | Same period as reference output | Every packaging format | per 1000 kg reference flow | Pack specification, unit-weight check, stock record and waste receipt |
 | `cp_reference_output` | `slitting_packaging` | Net reference product and qualifiers | Calibrated scale, roll map, release record and laboratory test | lot_id, gross_roll_mass, core_mass, external_packaging_tare, net_nonwoven_mass, composition, recycled_content, formation_route, bonding_route, finish, basis_weight, width, thickness, tensile_results, moisture_basis, geography, release_time | Calculate net product mass and verify all required qualifiers before release | kg and declared test units | Every released lot | Same period as normalized inputs and outputs | Every represented product and line | Keep product strata separate until representativeness review | Scale calibration, release certificate, ISO-method test records and lot traceability |
 
 ### Calculation Rules

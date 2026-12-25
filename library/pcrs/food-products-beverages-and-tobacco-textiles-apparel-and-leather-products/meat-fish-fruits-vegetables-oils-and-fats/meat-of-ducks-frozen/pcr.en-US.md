@@ -35,16 +35,18 @@ The foreground starts with live ducks at the slaughterhouse gate and ends when t
 | How much | 1,000 kg net product mass, excluding packaging |
 | How well | Wholesome saleable cuts from the locked route; product thermal centre at or below -18 °C after thermal stabilisation; package and cut composition conform to the declared specification |
 | How long or cycle | One reporting-period production batch through frozen-store dispatch; frozen-storage residence time is separately reported in tonne-days |
-| reference_flow_link | Factory-gate output of `air_blast_freeze_store` |
+| reference_flow_link | `frozen_duck_cuts` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Meat of ducks, frozen `658e0f63-44f8-4e3e-aeef-ccf1ab20a13f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | species/strain: Pekin duck; form: cut-up parts; skin: on; bone: in; freezing technology: air-blast; refrigerant: R717 ammonia; net product mass; named-cut mass composition; package format; product thermal-centre temperature; frozen-storage duration; plant geography; reporting year |
+
+Product and gate — Factory-gate output of `air_blast_freeze_store`
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Received live Pekin ducks are the sole animal input to the locked route.
 - Amount rule: Weigh accepted birds at plant receiving, net of transport crates and dead-on-arrival birds
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_mass`
@@ -124,14 +126,16 @@ Received live Pekin ducks are the sole animal input to the locked route.
 
 Electricity used by receiving, slaughter, defeathering, evisceration, pumps, washing, and chilling is recorded separately.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Purchased grid electricity ``
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered use for this process, with justified allocation of shared loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources:
@@ -140,14 +144,16 @@ Electricity used by receiving, slaughter, defeathering, evisceration, pumps, was
 
 Purchased steam crossing the plant boundary for scalding and process sanitation is recorded as its own energy carrier.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Purchased steam ``
 - Flow property / unit: Mass and energy / kg and MJ
 - Amount rule: Meter delivered steam and calculate net energy from measured state and condensate return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_steam`
 - Sources:
@@ -156,14 +162,16 @@ Purchased steam crossing the plant boundary for scalding and process sanitation 
 
 Potable process water supplied to scalding, carcass washing, equipment cleaning, and immersion chilling is measured as a product input.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Potable process water ``
 - Flow property / unit: Volume / m3
 - Amount rule: Meter net process-water withdrawal assigned to this process; exclude sanitary and office water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam`
 - Sources: `fao-slaughterhouses-poultry`
@@ -184,14 +192,16 @@ Potable process water supplied to scalding, carcass washing, equipment cleaning,
 
 Drained chilled dressed carcasses transferred to cut-up are weighed before cutting and are not the reference product.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Chilled dressed Pekin duck carcasses ``
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh after immersion chilling and standardized drain time, before cut-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `fao-slaughterhouses-poultry`
@@ -200,14 +210,16 @@ Drained chilled dressed carcasses transferred to cut-up are weighed before cutti
 
 Edible hearts, livers, gizzards, or other declared edible organs recovered for sale are recorded as a separate co-product and never included in frozen-cut mass.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Edible duck offal ``
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh each marketed edible-offal stream; record zero only with production evidence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `fao-slaughterhouses-poultry`
@@ -216,14 +228,16 @@ Edible hearts, livers, gizzards, or other declared edible organs recovered for s
 
 Blood deliberately collected for rendering or another beneficial use is an individual co-product; blood sent to treatment is not relabelled as this flow.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Recovered duck blood ``
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh or calculate from tank level and measured density at collection
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_mass`
 - Sources: `mozhiarasi-natarajan-2022`
@@ -232,14 +246,16 @@ Blood deliberately collected for rendering or another beneficial use is an indiv
 
 Feathers segregated for rendering or material recovery are recorded apart from other slaughter solids.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Recovered duck feathers ``
 - Flow property / unit: Mass / kg wet feathers
 - Amount rule: Weigh wet feathers at dispatch and record moisture basis if available
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `mozhiarasi-natarajan-2022`
@@ -250,14 +266,16 @@ Feathers segregated for rendering or material recovery are recorded apart from o
 
 Heads, feet, inedible viscera, condemned material, and other non-recovered slaughter solids are measured as one specifically defined waste stream, excluding blood and feathers already segregated.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Inedible duck slaughter solids ``
 - Flow property / unit: Mass / kg wet waste
 - Amount rule: Weigh waste dispatched by destination, net of container tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 - Sources: `fao-slaughterhouses-poultry`; `mozhiarasi-natarajan-2022`
@@ -266,14 +284,16 @@ Heads, feet, inedible viscera, condemned material, and other non-recovered slaug
 
 Combined effluent from scalding, carcass washing, equipment cleaning, and immersion chilling is measured before mixing with cut-up or freezing wastewater.
 
+Source basis — per kg drained chilled dressed carcass output.
+
 - Requirement: Required (`required`)
 - Selected flow: Raw slaughter and chilling wastewater ``
 - Flow property / unit: Volume / m3
 - Amount rule: Meter transfer volume to wastewater pretreatment and retain flow-proportional samples
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg drained chilled dressed carcass output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `fao-slaughterhouses-poultry`; `mozhiarasi-natarajan-2022`
@@ -288,14 +308,16 @@ Combined effluent from scalding, carcass washing, equipment cleaning, and immers
 
 The measured carcass output from slaughter is the only animal-material input to cut-up.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Chilled dressed Pekin duck carcasses ``
 - Flow property / unit: Mass / kg
 - Amount rule: Equal the transferred `chilled_dressed_carcasses` mass after documented transfer loss or gain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources:
@@ -304,14 +326,16 @@ The measured carcass output from slaughter is the only animal-material input to 
 
 Primary polymer bags or liners touching the duck cuts are measured separately from corrugated cartons.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Polymer packaging film ``
 - Flow property / unit: Mass / kg
 - Amount rule: Packaging issued less verified unused returns, reconciled to packed units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
 - Sources:
@@ -320,14 +344,16 @@ Primary polymer bags or liners touching the duck cuts are measured separately fr
 
 Corrugated cartons used to dispatch the frozen product are recorded as a distinct packaging input.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Corrugated board cartons ``
 - Flow property / unit: Mass / kg
 - Amount rule: Cartons issued less verified unused returns multiplied by measured or supplier-declared unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
 - Sources:
@@ -336,14 +362,16 @@ Corrugated cartons used to dispatch the frozen product are recorded as a distinc
 
 Electricity for conveyors, saws, cutters, scales, sealers, and local refrigeration is measured for cut-up and packaging.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Purchased grid electricity ``
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered use for this process, with justified allocation of shared loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources:
@@ -352,14 +380,16 @@ Electricity for conveyors, saws, cutters, scales, sealers, and local refrigerati
 
 Potable water used to wash cut-up equipment, food-contact surfaces, and the adjacent freezer loading area is measured separately from slaughter and chilling water.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Potable process water ``
 - Flow property / unit: Volume / m3
 - Amount rule: Meter net sanitation-water withdrawal assigned to cut-up, packaging, and freezer loading; exclude sanitary and office water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam`
 - Sources:
@@ -372,14 +402,16 @@ Potable water used to wash cut-up equipment, food-contact surfaces, and the adja
 
 The full declared saleable cut mix is weighed after packaging and before freezing; each named cut's mass share remains in batch records.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Packed unfrozen skin-on bone-in duck cuts ``
 - Flow property / unit: Mass / kg net product
 - Amount rule: Sum net packed-unit product masses and reconcile to named-cut batch totals
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_mass`
 - Sources:
@@ -388,14 +420,16 @@ The full declared saleable cut mix is weighed after packaging and before freezin
 
 Trimmings and bones intentionally recovered for food, feed, or rendering are a separate co-product and are not counted in saleable cut mass.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Recovered duck cut trimmings and bones ``
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh each recovered stream at transfer or dispatch and record intended destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources:
@@ -406,14 +440,16 @@ Trimmings and bones intentionally recovered for food, feed, or rendering are a s
 
 Rejected film, bags, liners, and cartons generated during packaging are weighed by material and destination.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Duck-meat packaging scrap ``
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh separately as polymer and corrugated fractions; aggregate only after retaining material fields
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 - Sources:
@@ -422,14 +458,16 @@ Rejected film, bags, liners, and cartons generated during packaging are weighed 
 
 Effluent from cut-up equipment, food-contact surfaces, packaging-area cleaning, and freezer loading-area washdown is measured before joining slaughter wastewater.
 
+Source basis — per kg packed unfrozen cut-up parts output.
+
 - Requirement: Required (`required`)
 - Selected flow: Raw cut-up and sanitation wastewater ``
 - Flow property / unit: Volume / m3
 - Amount rule: Meter transfer volume to combined wastewater pretreatment and retain flow-proportional samples
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packed unfrozen cut-up parts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources:
@@ -450,7 +488,7 @@ Packed unfrozen cuts from the declared cut-up batch are the sole product feed to
 - Amount rule: Equal transferred `packed_unfrozen_cuts` net mass after documented transfer discrepancy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -466,7 +504,7 @@ Electricity for the air-blast freezer, evaporator fans, pumps, and attributable 
 - Amount rule: Submeter the freezing campaign from loaded start through product thermal stabilisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -476,14 +514,16 @@ Electricity for the air-blast freezer, evaporator fans, pumps, and attributable 
 
 Frozen-store electricity is recorded separately and related to the actual mass-time storage service.
 
+Source basis — per tonne-day of reference product storage.
+
 - Requirement: Required (`required`)
 - Selected flow: Purchased grid electricity ``
 - Flow property / unit: Energy / kWh
 - Amount rule: Submeter frozen storage and allocate by daily tonne-days when multiple products share the room
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per tonne-day of reference product storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `fao-who-cxc-8-1976`
@@ -496,13 +536,15 @@ Frozen-store electricity is recorded separately and related to the actual mass-t
 
 This is the reference product: the declared packaged cut mix after air-blast freezing and frozen storage.
 
+Output measurement — Fixed reference amount of 1,000 kg net frozen product, excluding packaging.
+
 - Requirement: Required (`required`)
 - Selected flow: Meat of ducks, frozen `658e0f63-44f8-4e3e-aeef-ccf1ab20a13f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed reference amount of 1,000 kg net frozen product, excluding packaging
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_output_mass`
@@ -520,7 +562,7 @@ Frozen packages rejected after freezing or storage are measured separately from 
 - Amount rule: Weigh rejected net product by reason and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -538,7 +580,7 @@ Fugitive loss of R717 anhydrous ammonia from the freezer and cold store is repor
 - Amount rule: Opening charge plus additions minus closing charge and documented recovery, allocated between freezing and storage by equipment charge or leak evidence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
@@ -554,14 +596,16 @@ Fugitive loss of R717 anhydrous ammonia from the freezer and cold store is repor
 
 Metered slaughter, chilling, cut-up, cleaning, and freezing-area wastewater entering on-site pretreatment is the treatment feed.
 
+Source basis — per m3 pretreated wastewater output.
+
 - Requirement: Required (`required`)
 - Selected flow: Combined raw duck-processing wastewater ``
 - Flow property / unit: Volume / m3
 - Amount rule: Meter total influent and reconcile it to source-process wastewater volumes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 pretreated wastewater output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `mozhiarasi-natarajan-2022`
@@ -572,14 +616,16 @@ Metered slaughter, chilling, cut-up, cleaning, and freezing-area wastewater ente
 
 Electricity for screens, pumps, air saturation, flotation, and sludge handling is recorded independently from production electricity.
 
+Source basis — per m3 pretreated wastewater output.
+
 - Requirement: Required (`required`)
 - Selected flow: Purchased grid electricity ``
 - Flow property / unit: Energy / kWh
 - Amount rule: Submeter pretreatment equipment or allocate from panel data using operating hours and verified loads
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 pretreated wastewater output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
 - Sources:
@@ -588,14 +634,16 @@ Electricity for screens, pumps, air saturation, flotation, and sludge handling i
 
 Ferric chloride dosed to the declared dissolved-air-flotation system is recorded as a named chemical input; substitute coagulants require a route revision.
 
+Source basis — per m3 pretreated wastewater output.
+
 - Requirement: Required (`required`)
 - Selected flow: Ferric chloride ``
 - Flow property / unit: Mass / kg as supplied and kg active substance
 - Amount rule: Tank or purchase reconciliation, with solution concentration and active mass reported
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 pretreated wastewater output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_chemical`
 - Sources:
@@ -608,14 +656,16 @@ Ferric chloride dosed to the declared dissolved-air-flotation system is recorded
 
 The liquid effluent leaving dissolved-air flotation is measured at the transfer to off-site treatment or the declared permitted discharge point.
 
+Source basis — per m3 pretreated wastewater output.
+
 - Requirement: Required (`required`)
 - Selected flow: Pretreated duck-processing wastewater ``
 - Flow property / unit: Volume / m3
 - Amount rule: Meter effluent volume and report flow-weighted COD, BOD5, total suspended solids, total nitrogen, and total phosphorus concentrations and loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 pretreated wastewater output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `mozhiarasi-natarajan-2022`
@@ -624,14 +674,16 @@ The liquid effluent leaving dissolved-air flotation is measured at the transfer 
 
 Coarse feathers, tissue, fat, and other solids removed by screening are weighed as a distinct wet waste stream.
 
+Source basis — per m3 pretreated wastewater output.
+
 - Requirement: Required (`required`)
 - Selected flow: Screened duck-processing solids ``
 - Flow property / unit: Mass / kg wet waste
 - Amount rule: Weigh containerized screened solids net of tare by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 pretreated wastewater output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 - Sources: `mozhiarasi-natarajan-2022`
@@ -640,14 +692,16 @@ Coarse feathers, tissue, fat, and other solids removed by screening are weighed 
 
 Float sludge removed from dissolved-air flotation is recorded separately from screened solids and liquid effluent.
 
+Source basis — per m3 pretreated wastewater output.
+
 - Requirement: Required (`required`)
 - Selected flow: Duck-processing dissolved-air-flotation sludge ``
 - Flow property / unit: Mass / kg wet sludge and kg dry matter
 - Amount rule: Weigh wet sludge, measure representative solids content, and calculate dry matter by reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 pretreated wastewater output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_mass`
 - Sources: `mozhiarasi-natarajan-2022`
@@ -668,16 +722,16 @@ Float sludge removed from dissolved-air flotation is recorded separately from sc
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_mass` | `slaughter_dress_chill` | live ducks | weighbridge/slaughter log | gross mass, crate tare, accepted birds, dead-on-arrival mass, time | calibrated receiving scale | kg | each lot | representative 12 consecutive months | route plant | accepted net live mass summed | calibration and lot reconciliation |
-| `cp_utility_meters` | all processes | electricity | meter/energy log | meter id, opening/closing reading, interval, downtime, shared load | dedicated meter or verified engineering allocation | kWh | shift or batch | representative 12 consecutive months | route equipment | sum by process; storage by tonne-day | meter calibration and panel map |
-| `cp_water_steam` | `slaughter_dress_chill` | water and steam | meter log | water volume, steam mass, state, condensate return, interval | calibrated flow meter | m3; kg; MJ | shift or batch | representative 12 consecutive months | route process | net use by batch | calibration and mass/energy reconciliation |
-| `cp_output_mass` | production processes | products and co-products | scale/production log | flow identity, gross, tare, net, cut name, moisture basis, destination | calibrated scales and batch reconciliation | kg | each batch/dispatch | representative 12 consecutive months | route plant | sum net mass by atomic flow | scale calibration and signed batch record |
-| `cp_packaging` | `cut_pack` | packaging inputs | issue/return and specification record | material, units issued, returns, unit mass, supplier spec | inventory reconciliation plus sample weighing | kg | batch | representative 12 consecutive months | packed route | issued minus returned mass | purchase and sample-weight records |
-| `cp_waste_mass` | all processes | solid wastes and rejects | waste manifest/scale log | waste identity, gross, tare, wet mass, dry matter if relevant, destination | calibrated scale | kg | each dispatch | representative 12 consecutive months | route plant | sum by atomic waste and destination | manifests, tickets, sampling record |
-| `cp_wastewater` | `slaughter_dress_chill`; `wastewater_pretreatment` | wastewater | flow meter and laboratory record | volume, sample time, COD, BOD5, TSS, TN, TP, sampling basis | continuous flow meter and flow-proportional composite sample | m3; mg/L; kg | continuous flow; at least monthly composite | representative 12 consecutive months | route drains and pretreatment | volume sum; concentration × matched volume | meter calibration, laboratory method and chain of custody |
+| `cp_live_mass` | `slaughter_dress_chill` | live ducks | weighbridge/slaughter log | gross mass, crate tare, accepted birds, dead-on-arrival mass, time | calibrated receiving scale. accepted net live mass summed | kg | each lot | representative 12 consecutive months | route plant | per 1000 kg reference flow | calibration and lot reconciliation |
+| `cp_utility_meters` | all processes | electricity | meter/energy log | meter id, opening/closing reading, interval, downtime, shared load | dedicated meter or verified engineering allocation. sum by process; storage by tonne-day | kWh | shift or batch | representative 12 consecutive months | route equipment | per 1000 kg reference flow | meter calibration and panel map |
+| `cp_water_steam` | `slaughter_dress_chill` | water and steam | meter log | water volume, steam mass, state, condensate return, interval | calibrated flow meter. net use by batch | m3; kg; MJ | shift or batch | representative 12 consecutive months | route process | per 1000 kg reference flow | calibration and mass/energy reconciliation |
+| `cp_output_mass` | production processes | products and co-products | scale/production log | flow identity, gross, tare, net, cut name, moisture basis, destination | calibrated scales and batch reconciliation. sum net mass by atomic flow | kg | each batch/dispatch | representative 12 consecutive months | route plant | per 1000 kg reference flow | scale calibration and signed batch record |
+| `cp_packaging` | `cut_pack` | packaging inputs | issue/return and specification record | material, units issued, returns, unit mass, supplier spec | inventory reconciliation plus sample weighing. issued minus returned mass | kg | batch | representative 12 consecutive months | packed route | per 1000 kg reference flow | purchase and sample-weight records |
+| `cp_waste_mass` | all processes | solid wastes and rejects | waste manifest/scale log | waste identity, gross, tare, wet mass, dry matter if relevant, destination | calibrated scale. sum by atomic waste and destination | kg | each dispatch | representative 12 consecutive months | route plant | per 1000 kg reference flow | manifests, tickets, sampling record |
+| `cp_wastewater` | `slaughter_dress_chill`; `wastewater_pretreatment` | wastewater | flow meter and laboratory record | volume, sample time, COD, BOD5, TSS, TN, TP, sampling basis | continuous flow meter and flow-proportional composite sample. volume sum; concentration × matched volume | m3; mg/L; kg | continuous flow; at least monthly composite | representative 12 consecutive months | route drains and pretreatment | per 1000 kg reference flow | meter calibration, laboratory method and chain of custody |
 | `cp_temperature` | `slaughter_dress_chill`; `air_blast_freeze_store` | product and room temperature | logger record | sensor id, location, time, product-core temperature, room temperature, batch | calibrated continuous logger plus representative core probes | °C; h | continuous per batch/store | all reported batches | chill tank, freezer and store | retain extrema and time-temperature profile | calibration and alarm/deviation log |
-| `cp_refrigerant` | `air_blast_freeze_store` | refrigerant emission | service/charge log | refrigerant identity, opening charge, additions, closing charge, recovered mass, equipment | annual charge reconciliation | kg | each service and annual close | same 12-month period | freezer and frozen store | mass balance by named refrigerant | invoices, service sheets and recovery records |
-| `cp_treatment_chemical` | `wastewater_pretreatment` | ferric chloride | tank/purchase log | delivered solution mass, inventory change, concentration, active mass, treated volume | inventory reconciliation | kg solution; kg active | batch/month | representative 12 consecutive months | DAF unit | consumption divided by matched influent | invoices, tank readings and concentration certificate |
+| `cp_refrigerant` | `air_blast_freeze_store` | refrigerant emission | service/charge log | refrigerant identity, opening charge, additions, closing charge, recovered mass, equipment | annual charge reconciliation. mass balance by named refrigerant | kg | each service and annual close | same 12-month period | freezer and frozen store | per 1000 kg reference flow | invoices, service sheets and recovery records |
+| `cp_treatment_chemical` | `wastewater_pretreatment` | ferric chloride | tank/purchase log | delivered solution mass, inventory change, concentration, active mass, treated volume | inventory reconciliation. consumption divided by matched influent | kg solution; kg active | batch/month | representative 12 consecutive months | DAF unit | per 1000 kg reference flow | invoices, tank readings and concentration certificate |
 
 ### Calculation Rules
 
@@ -688,6 +742,7 @@ Float sludge removed from dissolved-air flotation is recorded separately from sc
 | `cr_storage_energy` | frozen storage | matched storage kWh × product tonne-days ÷ total room tonne-days | daily inventory, residence time, room electricity | kWh per reference-product tonne-day | `fao-who-cxc-8-1976` |
 | `cr_refrigerant` | refrigerant emission | opening charge + additions − closing charge − recovered mass | charge and service records | kg named refrigerant to air, floored at zero only after investigation |  |
 | `cr_allocation` | shared slaughter/cut burdens | shared burden × recipient plant-gate revenue ÷ total eligible revenue; repeat by split-point wet mass for sensitivity | eligible product masses, prices, revenues, shared burden | economic allocation result and wet-mass sensitivity | `ec-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

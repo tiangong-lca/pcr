@@ -37,11 +37,11 @@ The foreground profile covers purchased components and materials, camera assembl
 | How much | `1 kg` net mass of unpackaged finished camera at the factory gate |
 | How well | Conforms to the declared resolution, frame rate, image-acquisition functions, interfaces, power arrangement, included-accessory configuration, functional-test acceptance, and applicable market requirements |
 | How long or cycle | One factory-gate production output; service life is not embedded in the mass reference and shall be declared separately for downstream use-stage modelling |
-| reference_flow_link | TianGong Product flow `ce2c0eb5-09e4-487a-a0f9-0c8e9844f999` — Television cameras |
+| reference_flow_link | `finished_television_camera_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | `1` |
+| Reference amount | 1 |
 | Reference product flow | Television cameras `ce2c0eb5-09e4-487a-a0f9-0c8e9844f999` |
 | Reference flow property | Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) |
 | Reference unit group | Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`) |
@@ -104,11 +104,11 @@ Image sensors, sensor boards, optical blocks, lenses, mounts, filters and stabil
 
 - Selected flow: Representative sensor and optical subassembly product flows; no category-wide UUID is prescribed
 - Flow property / unit: Mass / kg
-- Amount rule: Collect supplier/BOM quantity and mass by subassembly; do not substitute a complete camera or a single-model estimate.
+- Amount rule: Collect supplier/BOM quantity and mass by subassembly; do not substitute a complete camera or a single-model estimate. Reconcile against qualified inputs for the represented camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Qualified inputs for the represented camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_component_bom`
 - Sources: `ebu-tech-3335-2014`, `iec-62474-2018`
@@ -119,11 +119,11 @@ Main boards, image-processing boards, network/recording/storage electronics, con
 
 - Selected flow: Representative PCB and electronic subassembly product flows; no category-wide UUID is prescribed
 - Flow property / unit: Mass / kg
-- Amount rule: Collect BOM quantity and mass by board or electronic subassembly and identify local recording, network, audio, metadata, PTZ, analytics or control functions as applicable.
+- Amount rule: Collect BOM quantity and mass by board or electronic subassembly and identify local recording, network, audio, metadata, PTZ, analytics or control functions as applicable. Reconcile against qualified inputs for the represented camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Qualified inputs for the represented camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_component_bom`
 - Sources: `iec-62474-2018`, `onvif-profile-g`
@@ -134,11 +134,11 @@ Housing, chassis, fasteners, seals, motors, mounts, heat sinks, fans, thermal in
 
 - Selected flow: Representative material and part product flows; no category-wide UUID is prescribed
 - Flow property / unit: Mass / kg
-- Amount rule: Collect BOM quantity and mass by material or part family; identify active versus passive cooling and PTZ mechanics where applicable.
+- Amount rule: Collect BOM quantity and mass by material or part family; identify active versus passive cooling and PTZ mechanics where applicable. Reconcile against qualified inputs for the represented camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Qualified inputs for the represented camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_component_bom`
 - Sources: `pep-ecopassport-pcr-ed4-2021`, `axis-network-camera-types`
@@ -149,11 +149,11 @@ Power boards, AC/DC supplies, PoE hardware, batteries, cables, mounts, controlle
 
 - Selected flow: Representative power-part and accessory product flows; no category-wide UUID is prescribed
 - Flow property / unit: Mass / kg
-- Amount rule: Collect BOM and packing-list quantity and mass; identify whether each item is integrated, included, optional or excluded from the sale unit.
+- Amount rule: Collect BOM and packing-list quantity and mass; identify whether each item is integrated, included, optional or excluded from the sale unit. Reconcile against qualified inputs for the represented camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Qualified inputs for the represented camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_component_bom`
 - Sources: `pep-ecopassport-pcr-ed4-2021`, `sony-brc-ptz-ip-camera-family`
@@ -172,11 +172,11 @@ The reconciled set of parts transferred to camera assembly shall preserve the re
 
 - Selected flow: Qualified television-camera component set; authoring-time role only
 - Flow property / unit: Mass / kg
-- Amount rule: Sum accepted component inputs transferred to assembly after separately recording supplier rejects or losses.
+- Amount rule: Sum accepted component inputs transferred to assembly after separately recording supplier rejects or losses. Reconcile against the component set for the represented camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Component set for the represented camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_component_bom`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -197,11 +197,11 @@ The complete qualified component set enters assembly without losing its BOM and 
 
 - Selected flow: Qualified television-camera component set; linked from `qualified_component_set_output`
 - Flow property / unit: Mass / kg
-- Amount rule: Transfer the measured qualified component-set mass from the preceding process.
+- Amount rule: Transfer the measured qualified component-set mass from the preceding process. Reconcile against unpackaged accepted camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Unpackaged accepted camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_assembly_inputs_outputs`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -212,11 +212,11 @@ Electricity and other energy used for assembly, firmware/configuration, calibrat
 
 - Selected flow: Site electricity or other energy-carrier product flow matching the actual supply
 - Flow property / unit: Energy / kWh
-- Amount rule: Meter directly or reconcile from auditable site/submeter records; shared use follows Section 7.
+- Amount rule: Meter directly or reconcile from auditable site/submeter records; shared use follows Section 7. Reconcile against unpackaged accepted camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Unpackaged accepted camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_assembly_energy`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -227,11 +227,11 @@ Solder, adhesives, cleaning agents, protective materials and other process consu
 
 - Selected flow: Representative consumable product flows matching purchasing records
 - Flow property / unit: Mass / kg
-- Amount rule: Collect issue, purchase-minus-stock-change, or process records and reconcile recovery and disposal.
+- Amount rule: Collect issue, purchase-minus-stock-change, or process records and reconcile recovery and disposal. Reconcile against unpackaged accepted camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Unpackaged accepted camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_assembly_inputs_outputs`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -248,11 +248,11 @@ This intermediate is a complete camera that has passed the declared functional c
 
 - Selected flow: Unpackaged tested television camera; authoring-time intermediate role
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh or reconcile accepted unpackaged output and record configuration-specific acceptance counts.
+- Amount rule: Weigh or reconcile accepted unpackaged output and record configuration-specific acceptance counts. Reconcile against unpackaged accepted camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Unpackaged accepted camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_assembly_inputs_outputs`
 - Sources: `ebu-tech-3335-2014`, `basler-camera-selection-guide-2023`, `onvif-profile-g`
@@ -265,11 +265,11 @@ Scrap, rejected boards/parts, failed cameras and removed components shall be sep
 
 - Selected flow: Representative waste flows by material and treatment destination
 - Flow property / unit: Mass / kg
-- Amount rule: Collect waste transfer, reject and rework records; do not count internally reworked material as final waste.
+- Amount rule: Collect waste transfer, reject and rework records; do not count internally reworked material as final waste. Reconcile against unpackaged accepted camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Unpackaged accepted camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_waste_rework`
 - Sources: `pep-ecopassport-pcr-ed4-2021`, `eu-weee-2012-19-eu`
@@ -288,11 +288,11 @@ The accepted camera enters packaging while the reference-product mass remains ne
 
 - Selected flow: Unpackaged tested television camera; linked from `unpackaged_tested_camera_output`
 - Flow property / unit: Mass / kg
-- Amount rule: Transfer measured accepted camera mass from assembly and test.
+- Amount rule: Transfer measured accepted camera mass from assembly and test. Reconcile against finished television camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Finished television camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_packaging_release`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -303,11 +303,11 @@ Primary and secondary packaging, manuals, labels and protective inserts shall be
 
 - Selected flow: Representative packaging-material product flows matching actual purchasing records
 - Flow property / unit: Mass / kg
-- Amount rule: Collect packing specification, BOM or issue records and separately identify reusable or returnable packaging.
+- Amount rule: Collect packing specification, BOM or issue records and separately identify reusable or returnable packaging. Reconcile against finished television camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Finished television camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_packaging_release`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -325,12 +325,12 @@ Primary and secondary packaging, manuals, labels and protective inserts shall be
 The reference output is the exact TianGong Product flow for CPC 47213 and represents the net mass of functionally accepted, unpackaged cameras.
 
 - Selected flow: Television cameras `ce2c0eb5-09e4-487a-a0f9-0c8e9844f999`
-- Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) / kg in Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: Set the quantitative reference to exactly `1 kg` net unpackaged camera mass; scale all other records to the same accepted output basis.
+- Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`), Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: `1 kg` net unpackaged finished television camera at factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_packaging_release`
 - Sources: `unstats-cpc-3-0`, `pep-ecopassport-pcr-ed4-2021`
@@ -343,11 +343,11 @@ Packaging cuttings, damaged packaging and other release-stage waste shall be rep
 
 - Selected flow: Representative waste flows by material and treatment destination
 - Flow property / unit: Mass / kg
-- Amount rule: Collect packaging-issue and waste transfer records and reconcile them with packaging inputs and shipped packs.
+- Amount rule: Collect packaging-issue and waste transfer records and reconcile them with packaging inputs and shipped packs. Reconcile against finished television camera output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Finished television camera output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `collect_packaging_release`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -369,17 +369,17 @@ Packaging cuttings, damaged packaging and other release-stage waste shall be rep
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `collect_component_bom` | `component_and_subassembly_supply` | Purchased components, materials, power parts and accessories | Supplier declaration, approved BOM, purchase/receiving record, part mass | Part number; function; supplier; quantity; mass; material/substance declaration; sensor/optical/electronic/mechanical/thermal/power role; included-accessory status | Reconcile approved configuration BOM to received and accepted parts; retain supplier and material declarations | kg, item | Per configuration and reporting period | Same period as represented production, or documented supplier vintage | All represented suppliers and production sites | Quantity times verified part mass, with rejects and stock changes separated | Signed-off BOM; weighing record; supplier declaration; CPC/product identity record |
-| `collect_assembly_inputs_outputs` | `camera_assembly_configuration_test` | Components, consumables, accepted cameras and rejected output | Work order, material issue, weighing, test and acceptance records | Configuration; input quantity/mass; consumables; output count/mass; sensor/optical setup; resolution; frame rate; interfaces; recording/network functions; power mode; test result | Reconcile work orders, material issues, accepted output and rejects by configuration | kg, item | Each batch or auditable reporting period | Representative production period | Every represented assembly/test site | Sum accepted records; preserve configuration strata before any family aggregation | Work-order reconciliation; test specification and result; calibrated scale record |
-| `collect_assembly_energy` | `camera_assembly_configuration_test` | Assembly, configuration, calibration and test energy | Meter, submeter, equipment log or reconciled utility record | Meter IDs; start/end readings; energy carrier; process time; allocation driver; site; period | Direct metering preferred; otherwise reconcile auditable shared records under Section 7 | kWh | Meter interval or reporting period | Representative production period | Every represented assembly/test site | Sum metered use; allocate shared use only with disclosed causal driver | Meter calibration/status; utility invoice reconciliation; allocation worksheet |
-| `collect_waste_rework` | `camera_assembly_configuration_test` | Scrap, rejects, rework, recovered parts and treatment | Reject log, rework order, waste transfer note, recycler record | Material/part; mass; cause; rework return; recovery; destination; treatment | Reconcile rejects to rework returns, recovered parts and exported wastes | kg | Each batch or reporting period | Representative production period | Every represented site | Count internal rework once and report only final exported waste | Mass-balance worksheet; signed waste transfer/treatment evidence |
-| `collect_packaging_release` | `packaging_and_release` | Net camera output, packaging, manuals, labels and packaging waste | Packing specification, BOM, weighing, shipment and waste records | Net camera mass; packaging material/mass; manuals/labels; included accessories; packed count; reusable status; waste | Reconcile net product, packing specification, shipped units and packaging scrap | kg, item | Each configuration or reporting period | Representative production period | Every represented packaging/release site | Keep net camera, included accessories and packaging as separate quantities | Approved packing specification; shipment record; scale record; waste reconciliation |
+| `collect_component_bom` | `component_and_subassembly_supply` | Purchased components, materials, power parts and accessories | Supplier declaration, approved BOM, purchase/receiving record, part mass | Part number; function; supplier; quantity; mass; material/substance declaration; sensor/optical/electronic/mechanical/thermal/power role; included-accessory status | Reconcile approved configuration BOM to received and accepted parts; retain supplier and material declarations. Quantity times verified part mass, with rejects and stock changes separated. | kg, item | Per configuration and reporting period | Same period as represented production, or documented supplier vintage | All represented suppliers and production sites | per 1 kg reference flow | Signed-off BOM; weighing record; supplier declaration; CPC/product identity record |
+| `collect_assembly_inputs_outputs` | `camera_assembly_configuration_test` | Components, consumables, accepted cameras and rejected output | Work order, material issue, weighing, test and acceptance records | Configuration; input quantity/mass; consumables; output count/mass; sensor/optical setup; resolution; frame rate; interfaces; recording/network functions; power mode; test result | Reconcile work orders, material issues, accepted output and rejects by configuration. Sum accepted records; preserve configuration strata before any family aggregation. | kg, item | Each batch or auditable reporting period | Representative production period | Every represented assembly/test site | per 1 kg reference flow | Work-order reconciliation; test specification and result; calibrated scale record |
+| `collect_assembly_energy` | `camera_assembly_configuration_test` | Assembly, configuration, calibration and test energy | Meter, submeter, equipment log or reconciled utility record | Meter IDs; start/end readings; energy carrier; process time; allocation driver; site; period | Direct metering preferred; otherwise reconcile auditable shared records under Section 7. Sum metered use; allocate shared use only with disclosed causal driver. | kWh | Meter interval or reporting period | Representative production period | Every represented assembly/test site | per 1 kg reference flow | Meter calibration/status; utility invoice reconciliation; allocation worksheet |
+| `collect_waste_rework` | `camera_assembly_configuration_test` | Scrap, rejects, rework, recovered parts and treatment | Reject log, rework order, waste transfer note, recycler record | Material/part; mass; cause; rework return; recovery; destination; treatment | Reconcile rejects to rework returns, recovered parts and exported wastes. Count internal rework once and report only final exported waste. | kg | Each batch or reporting period | Representative production period | Every represented site | per 1 kg reference flow | Mass-balance worksheet; signed waste transfer/treatment evidence |
+| `collect_packaging_release` | `packaging_and_release` | Net camera output, packaging, manuals, labels and packaging waste | Packing specification, BOM, weighing, shipment and waste records | Net camera mass; packaging material/mass; manuals/labels; included accessories; packed count; reusable status; waste | Reconcile net product, packing specification, shipped units and packaging scrap. Keep net camera, included accessories and packaging as separate quantities. | kg, item | Each configuration or reporting period | Representative production period | Every represented packaging/release site | per 1 kg reference flow | Approved packing specification; shipment record; scale record; waste reconciliation |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_reference_normalization` | All inventory records | normalized amount = period amount / accepted net camera mass in kg | Period input/output amount; accepted net unpackaged camera mass | Amount per `1 kg` reference product | `pep-ecopassport-pcr-ed4-2021` |
+| `calc_reference_normalization` | All inventory records | normalized amount = period amount / accepted net camera mass in kg. Match qualified inputs and transferred component sets to the accepted unpackaged cameras of the same configuration and period. Reconcile intermediate transfers and use the net camera output at the factory gate once as the denominator. Keep packaging separate. | Period input/output amount; accepted net unpackaged camera mass | Amount per `1 kg` reference product | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_component_mass` | BOM components and accessories | component mass = accepted quantity times verified unit mass; reconcile against measured camera mass, process losses and separately supplied accessories | Accepted quantity; verified part mass; net product mass; losses | Configuration-specific component mass | `iec-62474-2018`, `pep-ecopassport-pcr-ed4-2021` |
 | `calc_packaging_mass` | Packaging delivered with product | packaging mass per reference = shipped packaging mass / shipped net camera mass; keep reusable packaging separate | Packaging issue/shipment mass; shipped net camera mass | Packaging kg per `1 kg` net camera | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_family_weighting` | Declared product-family datasets | family result = sum of configuration-specific normalized records times disclosed production or sales weights; use only configurations covered by the homogeneous-family rule | Configuration results; represented volumes; qualification matrix | Weighted family dataset and coverage disclosure | `pep-ecopassport-pcr-ed4-2021`, `ebu-tech-3335-2014` |

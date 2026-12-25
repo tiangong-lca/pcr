@@ -35,7 +35,7 @@ Because the product category contains materially different parts and routes, the
 | How much | 1 kg of finished part |
 | How well | Meets the declared drawing revision, material specification, dimensions, surface condition, inspection criteria, and intended host-equipment function |
 | How long or cycle | Mass-based declared unit for an intermediate product; design life or replacement interval shall be disclosed when performance comparisons rely on service duration |
-| reference_flow_link | 1 kg of conforming finished part at the manufacturer factory gate |
+| reference_flow_link | `reference_part_output` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ Because the product category contains materially different parts and routes, the
 | Required qualifiers | part identifier and drawing revision; host-equipment type and part function; material composition and grade; production route and included operations; dimensions and finished mass; surface treatment or coating; refractory grade when applicable; factory-gate geography; production period; inspection and acceptance basis; packaging inclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of conforming finished part at the manufacturer factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record this input when the declared bill of materials uses hot-rolled carbon-ste
 - Amount rule: Net purchased plate mass charged to the declared part production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -118,7 +120,7 @@ Record this input when the declared bill of materials uses stainless-steel sheet
 - Amount rule: Net purchased stainless-steel sheet mass charged to the declared part production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -133,7 +135,7 @@ Record this input when a purchased grey-cast-iron casting is machined or assembl
 - Amount rule: Net casting mass issued to the declared part production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -148,7 +150,7 @@ Record this input when a shaped refractory ceramic component is incorporated int
 - Amount rule: Net refractory ceramic component mass issued to the declared part production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -163,7 +165,7 @@ Record electricity consumed by cutting, forming, machining, welding, ventilation
 - Amount rule: Metered or documented allocated electricity for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -178,7 +180,7 @@ Record gaseous natural gas when directly consumed for heat treatment, coating cu
 - Amount rule: Metered natural-gas volume allocated to the declared production period at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -193,7 +195,7 @@ Record industrial oxygen when consumed in oxy-fuel cutting or another declared m
 - Amount rule: Metered or cylinder-inventory oxygen volume allocated to the declared production period at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -208,7 +210,7 @@ Record solid carbon-steel welding wire only for welding routes that use this spe
 - Amount rule: Net wire mass issued less returned unused wire for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -223,7 +225,7 @@ Record gaseous industrial argon when used as the welding shielding gas; mixtures
 - Amount rule: Metered or cylinder-inventory gaseous argon volume allocated to the declared production period at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -238,7 +240,7 @@ Record process water when used for wet cleaning, rinsing, cooling, or another de
 - Amount rule: Metered water mass, or metered volume converted with documented density, allocated to the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -253,7 +255,7 @@ Record this coating only when the declared part receives a solvent-borne epoxy p
 - Amount rule: Coating mass issued less returned unused coating for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -275,12 +277,14 @@ No elementary input is prescribed. Add any directly measured resource extraction
 
 Record only conforming output that has passed the declared inspection and acceptance criteria.
 
+Output measurement — 1 kg reference flow of accepted finished part.
+
 - Selected flow: Parts for the goods of subclasses 43410 and 43420, parts of non-electric bakery ovens `4f1bd154-312e-48d6-8284-9ae52680a079`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg reference flow of accepted finished part
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -297,7 +301,7 @@ Record segregated carbon-steel offcuts, chips, and rejected carbon-steel pieces 
 - Amount rule: Measured segregated carbon-steel scrap mass generated in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -312,7 +316,7 @@ Record segregated stainless-steel offcuts, chips, and rejected stainless-steel p
 - Amount rule: Measured segregated stainless-steel scrap mass generated in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -327,7 +331,7 @@ Record segregated shaped refractory ceramic offcuts and rejected pieces leaving 
 - Amount rule: Measured refractory ceramic scrap mass generated in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -342,7 +346,7 @@ Record spent oil-based cutting fluid removed from machining equipment and sent t
 - Amount rule: Measured waste cutting-oil mass removed in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -357,7 +361,7 @@ Record blasting media removed from the blasting system and leaving for recovery 
 - Amount rule: Measured spent blasting-media mass generated in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -372,7 +376,7 @@ Record uncured solvent-borne epoxy coating, booth residue, and cleaning residue 
 - Amount rule: Measured waste solvent-borne epoxy coating mass generated in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -387,7 +391,7 @@ Record the aqueous wastewater stream discharged from parts cleaning and rinsing 
 - Amount rule: Metered wastewater mass, or volume converted with documented density, discharged in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -404,7 +408,7 @@ Record direct fossil carbon dioxide from on-site combustion of natural gas or an
 - Amount rule: Measured direct emission or value calculated from verified fuel use, composition, and oxidation method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -419,7 +423,7 @@ Record direct particulate matter released to unspecified air from applicable cut
 - Amount rule: Stack or workplace-exhaust measurement, material balance, or documented site-specific calculation for the declared production period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -434,7 +438,7 @@ Record direct non-methane volatile organic compounds released to unspecified air
 - Amount rule: Site measurement or coating-and-solvent mass balance using documented VOC content, transfer efficiency, capture, and destruction efficiency
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -451,15 +455,17 @@ Record direct non-methane volatile organic compounds released to unspecified air
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_consumable_records` | `integrated_part_manufacturing` | Metals, refractory components, welding wire, and coating inputs | Purchase, stores-issue, return, and bill-of-materials records | material identity; grade; supplier; received mass; issued mass; returned mass; production order; date | Reconcile bill of materials with weighed or invoiced issues and returns | kg | Per production order, aggregated monthly | At least one representative production year or the full shorter campaign | All lines producing the declared part at the reporting site | Sum net issued mass by atomic material and divide by accepted finished-part mass | Calibrated scale records, invoices, material certificates, stores reconciliation, and production-order traceability |
-| `cp_energy_and_gas_records` | `integrated_part_manufacturing` | Electricity, natural gas, oxygen, and argon inputs | Meters, sub-meters, cylinder inventories, and invoices | opening and closing readings; purchases; returns; gas identity; temperature; pressure; wet/dry basis; allocation driver; production order | Use sub-metering where available; otherwise allocate documented net use with a causal physical driver | MJ or m3 | Per batch or monthly | Same period as output and at least one representative production year or full shorter campaign | All applicable equipment and auxiliary systems at the reporting site | Net use by atomic carrier or gas divided by accepted finished-part mass | Meter calibration, invoices, cylinder logs, conversion factors, and allocation worksheet |
-| `cp_water_and_wastewater_records` | `integrated_part_manufacturing` | Process water input and aqueous parts-cleaning wastewater output | Water meters, batch sheets, tank-level records, and discharge records | source; meter readings; batch volume; density; discharge volume or mass; treatment destination; production order | Measure each water and wastewater stream separately; document density conversion when mass is derived from volume | kg | Per batch or monthly | Same period as output and at least one representative production year or full shorter campaign | All wet cleaning, rinsing, and cooling operations attributable to the declared part | Net stream mass divided by accepted finished-part mass | Meter calibration, tank calibration, batch sheets, discharge manifests, and mass-balance reconciliation |
-| `cp_waste_records` | `integrated_part_manufacturing` | Segregated scrap, waste cutting oil, blasting media, and coating waste outputs | Scale tickets, waste manifests, container counts, and recovery records | waste identity; material grade; gross and tare mass; destination; treatment; date; production order | Weigh each atomic waste stream and reconcile storage changes over the reporting period | kg | Per shipment, aggregated monthly | Same period as output and at least one representative production year or full shorter campaign | All applicable waste collection points at the reporting site | Generation equals shipments plus closing stock minus opening stock, divided by accepted finished-part mass | Scale calibration, manifests, recycler receipts, stock records, and waste classification documentation |
-| `cp_direct_air_emissions` | `integrated_part_manufacturing` | Fossil CO2, particulate matter, and NMVOC outputs | Stack tests, continuous or periodic measurements, fuel records, coating records, and abatement logs | pollutant; concentration; flow rate; test duration; fuel use and composition; VOC content; capture efficiency; destruction efficiency; operating hours; production order | Use representative measurement or a documented calculation tied to collected activity data; subtract only verified captured or destroyed quantities | kg | Per test and monthly activity record | Tests representative of the reporting period; activity data cover the same period as output | All applicable emission points and fugitive releases at the reporting site | Calculate pollutant mass for the period and divide by accepted finished-part mass | Test report, laboratory QA/QC, calibration, fuel analysis, coating technical data, abatement log, and calculation worksheet |
+| `cp_material_and_consumable_records` | `integrated_part_manufacturing` | Metals, refractory components, welding wire, and coating inputs | Purchase, stores-issue, return, and bill-of-materials records | material identity; grade; supplier; received mass; issued mass; returned mass; production order; date | Reconcile bill of materials with weighed or invoiced issues and returns. Sum net issued mass by atomic material and divide by accepted finished-part mass | kg | Per production order, aggregated monthly | At least one representative production year or the full shorter campaign | All lines producing the declared part at the reporting site | per 1 kg reference flow | Calibrated scale records, invoices, material certificates, stores reconciliation, and production-order traceability |
+| `cp_energy_and_gas_records` | `integrated_part_manufacturing` | Electricity, natural gas, oxygen, and argon inputs | Meters, sub-meters, cylinder inventories, and invoices | opening and closing readings; purchases; returns; gas identity; temperature; pressure; wet/dry basis; allocation driver; production order | Use sub-metering where available; otherwise allocate documented net use with a causal physical driver. Net use by atomic carrier or gas divided by accepted finished-part mass | MJ or m3 | Per batch or monthly | Same period as output and at least one representative production year or full shorter campaign | All applicable equipment and auxiliary systems at the reporting site | per 1 kg reference flow | Meter calibration, invoices, cylinder logs, conversion factors, and allocation worksheet |
+| `cp_water_and_wastewater_records` | `integrated_part_manufacturing` | Process water input and aqueous parts-cleaning wastewater output | Water meters, batch sheets, tank-level records, and discharge records | source; meter readings; batch volume; density; discharge volume or mass; treatment destination; production order | Measure each water and wastewater stream separately; document density conversion when mass is derived from volume. Net stream mass divided by accepted finished-part mass | kg | Per batch or monthly | Same period as output and at least one representative production year or full shorter campaign | All wet cleaning, rinsing, and cooling operations attributable to the declared part | per 1 kg reference flow | Meter calibration, tank calibration, batch sheets, discharge manifests, and mass-balance reconciliation |
+| `cp_waste_records` | `integrated_part_manufacturing` | Segregated scrap, waste cutting oil, blasting media, and coating waste outputs | Scale tickets, waste manifests, container counts, and recovery records | waste identity; material grade; gross and tare mass; destination; treatment; date; production order | Weigh each atomic waste stream and reconcile storage changes over the reporting period. Generation equals shipments plus closing stock minus opening stock, divided by accepted finished-part mass | kg | Per shipment, aggregated monthly | Same period as output and at least one representative production year or full shorter campaign | All applicable waste collection points at the reporting site | per 1 kg reference flow | Scale calibration, manifests, recycler receipts, stock records, and waste classification documentation |
+| `cp_direct_air_emissions` | `integrated_part_manufacturing` | Fossil CO2, particulate matter, and NMVOC outputs | Stack tests, continuous or periodic measurements, fuel records, coating records, and abatement logs | pollutant; concentration; flow rate; test duration; fuel use and composition; VOC content; capture efficiency; destruction efficiency; operating hours; production order | Use representative measurement or a documented calculation tied to collected activity data; subtract only verified captured or destroyed quantities. Calculate pollutant mass for the period and divide by accepted finished-part mass | kg | Per test and monthly activity record | Tests representative of the reporting period; activity data cover the same period as output | All applicable emission points and fugitive releases at the reporting site | per 1 kg reference flow | Test report, laboratory QA/QC, calibration, fuel analysis, coating technical data, abatement log, and calculation worksheet |
 | `cp_finished_part_output` | `integrated_part_manufacturing` | Accepted reference-product output | Inspection, weighment, and production records | part identifier; drawing revision; accepted count; unit mass; total accepted mass; rejects; date | Weigh accepted output or multiply accepted count by verified unit mass; keep rejects separate | kg | Per production order | Same period as all allocated inputs and outputs | All lines producing the declared part at the reporting site | Sum accepted finished-part mass; normalize the inventory to 1 kg | Calibrated scale, inspection release, nonconformance log, and production reconciliation |
 
 ### Calculation Rules

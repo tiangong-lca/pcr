@@ -39,7 +39,7 @@ The official CPC structure fixes the classification identity, while the European
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net accepted product |
+| Reference amount | 1000 |
 | Reference product flow | Bars and rods, cold-formed, cold-finished or further worked, of iron or non-alloy steel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The official CPC structure fixes the classification identity, while the European
 | Required qualifiers | iron or non-alloy-steel grade and specification; carbon and declared alloying-element composition or grade certificate; bar versus rod designation; cross-section shape; nominal dimensions and tolerances; delivered length; cold-forming/cold-finishing/further-working route; area or diameter reduction where applicable; surface-finish class; heat-treatment state; coating status; residual oil or dry delivery state; production site and geography; reference period; rejected-product and internal-recycle treatment |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1,000 kg net accepted product
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +101,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the hot-rolled iron or non-alloy-steel bar or rod crossing the surface-preparation boundary. Preserve grade, geometry, mass, surface condition, and upstream dataset identity.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Hot-rolled iron or non-alloy-steel bar or rod
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass entering in-scope surface preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_materials`
@@ -114,12 +118,14 @@ Record the hot-rolled iron or non-alloy-steel bar or rod crossing the surface-pr
 
 Record only the hydrochloric acid solution crossing the boundary when the declared route uses HCl pickling. State delivered concentration, fresh/recovered status, and acid-regeneration boundary.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Hydrochloric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: measured net fresh and make-up solution mass, with recovered internal acid excluded from external input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_materials`
@@ -129,12 +135,14 @@ Record only the hydrochloric acid solution crossing the boundary when the declar
 
 Record process water supplied to the post-pickling rinse. The UUID fixes the process-water identity only; retain the rinse application, source, quality, geography, density-conversion, and delivery-boundary qualifiers, and meter make-up water separately from recirculated internal water.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net make-up rinse-water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_materials`
@@ -144,12 +152,14 @@ Record process water supplied to the post-pickling rinse. The UUID fixes the pro
 
 Record alternating-current electricity consumed by in-scope pumps, drives, ventilation, extraction, rinsing, and surface-preparation equipment.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: allocation-free submetered electricity, or documented equipment-meter calculation when a dedicated meter is unavailable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_energy`
@@ -167,12 +177,14 @@ Record alternating-current electricity consumed by in-scope pumps, drives, venti
 
 Record the descaled bar or rod transferred internally to cold finishing. This internal intermediate is not a marketable reference product unless separately reported outside this PCR result.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Pretreated iron or non-alloy-steel bar or rod intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass after surface preparation and draining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_outputs`
@@ -184,12 +196,14 @@ Record the descaled bar or rod transferred internally to cold finishing. This in
 
 Record spent HCl pickling liquor containing dissolved iron when it leaves the foreground process for recovery or treatment. State acid and dissolved-metal concentration and destination.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Spent hydrochloric-acid pickling liquor containing dissolved iron
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass leaving the foreground process, net of internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_outputs`
@@ -199,12 +213,14 @@ Record spent HCl pickling liquor containing dissolved iron when it leaves the fo
 
 Record the specific acidic rinse-water waste stream leaving the surface-preparation system. Keep it separate from spent pickling liquor and unrelated site water.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Acidic rinse water containing iron chlorides
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass discharged or transferred to treatment, net of recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_outputs`
@@ -214,12 +230,14 @@ Record the specific acidic rinse-water waste stream leaving the surface-preparat
 
 Record captured iron-oxide scale removed mechanically or recovered from surface-preparation equipment. State wet or dry mass basis and recovery destination.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Captured iron-oxide scale
 - Flow property / unit: Mass / kg
 - Amount rule: measured captured scale mass leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_outputs`
@@ -231,12 +249,14 @@ Record captured iron-oxide scale removed mechanically or recovered from surface-
 
 Record hydrogen chloride crossing the stack or fugitive-emission boundary after any in-scope capture and abatement. The UUID fixes the substance and unspecified-air compartment; retain stack and fugitive subrecords separately when their monitoring bases differ, and do not combine HCl with other acid gases.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: hydrogen chloride `fe0acd60-3ddc-11dd-aab0-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack and quantified fugitive HCl mass after in-scope abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_emissions`
@@ -252,12 +272,14 @@ Record hydrogen chloride crossing the stack or fugitive-emission boundary after 
 
 Record the single hot-rolled or pretreated iron or non-alloy-steel bar-or-rod feed entering cold finishing. An internal transfer from surface preparation must not also be counted as a purchased input.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Iron or non-alloy-steel bar or rod feed to cold finishing
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering the actual cold-drawing, grinding, peeling, straightening, polishing, or sizing equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_inputs`
@@ -267,12 +289,14 @@ Record the single hot-rolled or pretreated iron or non-alloy-steel bar-or-rod fe
 
 Record alternating-current electricity consumed by the declared cold-forming and cold-finishing equipment. Include only equipment inside this process boundary.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented equipment-meter calculation for cold drawing, grinding, peeling, straightening, polishing, and sizing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_inputs`
@@ -282,12 +306,14 @@ Record alternating-current electricity consumed by the declared cold-forming and
 
 Record the actual single lubricant oil supplied to cold-finishing equipment when used. State product name, viscosity grade, and fresh/recovered status.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Metalworking lubricant oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured net fresh and make-up lubricant-oil mass crossing the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_inputs`
@@ -305,12 +331,14 @@ Record the actual single lubricant oil supplied to cold-finishing equipment when
 
 Record the cold-finished intermediate transferred either to conditional annealing or directly to final sizing and inspection. Preserve grade, geometry, route, and work-hardened state.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Cold-finished iron or non-alloy-steel bar or rod intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted transfer mass leaving cold finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_outputs`
@@ -322,12 +350,14 @@ Record the cold-finished intermediate transferred either to conditional annealin
 
 Record clean iron or non-alloy-steel offcuts generated within cold finishing and leaving the process for internal recycling or external recovery.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Clean iron or non-alloy-steel offcuts from cold finishing
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by destination, excluding material returned internally before the process output is measured
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_outputs`
@@ -337,12 +367,14 @@ Record clean iron or non-alloy-steel offcuts generated within cold finishing and
 
 Record spent lubricant oil removed from the declared equipment and leaving for treatment or recovery. State water and metal-fines content where measured.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Spent metalworking lubricant oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass leaving the process, net of filtered oil returned internally
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_outputs`
@@ -352,12 +384,14 @@ Record spent lubricant oil removed from the declared equipment and leaving for t
 
 Record captured iron or non-alloy-steel grinding dust when grinding is performed. Keep captured solid waste separate from any measured particulate release to air.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Captured iron or non-alloy-steel grinding dust
 - Flow property / unit: Mass / kg
 - Amount rule: measured captured dry or wet mass leaving dust-control equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_outputs`
@@ -375,12 +409,14 @@ Record captured iron or non-alloy-steel grinding dust when grinding is performed
 
 Record the work-hardened cold-finished bar or rod transferred into annealing when heat treatment is required by the declared product condition.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Cold-finished iron or non-alloy-steel bar or rod intermediate entering annealing
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass entering the annealing furnace
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_inputs`
@@ -390,12 +426,14 @@ Record the work-hardened cold-finished bar or rod transferred into annealing whe
 
 Record gaseous natural gas crossing the site boundary for the annealing furnace. Declare supply geography, burner technology, net/gross calorific convention, and reference volume conditions.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: corrected furnace-meter volume allocated only by direct submeter or documented operating-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_inputs`
@@ -405,12 +443,14 @@ Record gaseous natural gas crossing the site boundary for the annealing furnace.
 
 Record alternating-current electricity consumed by furnace drives, fans, controls, cooling, and other in-scope annealing equipment.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented equipment-meter calculation for annealing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_inputs`
@@ -420,12 +460,14 @@ Record alternating-current electricity consumed by furnace drives, fans, control
 
 Record nitrogen gas supplied to the annealing atmosphere when used. Do not substitute oxygen or combine nitrogen with hydrogen or another atmosphere gas.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Nitrogen gas for protective annealing atmosphere
 - Flow property / unit: Volume / m3
 - Amount rule: corrected make-up and purge-gas meter volume, excluding internally recirculated atmosphere gas
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_inputs`
@@ -443,12 +485,14 @@ Record nitrogen gas supplied to the annealing atmosphere when used. Do not subst
 
 Record the annealed iron or non-alloy-steel bar or rod transferred to final sizing and inspection. Preserve furnace cycle, atmosphere, and resulting metallurgical condition.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Annealed iron or non-alloy-steel bar or rod intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted transfer mass after annealing and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_outputs`
@@ -462,12 +506,14 @@ Record the annealed iron or non-alloy-steel bar or rod transferred to final sizi
 
 Record direct fossil carbon dioxide from in-scope natural-gas combustion after applying the site monitoring or documented fuel-carbon calculation boundary.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or documented site calculation from metered fuel and verified fuel composition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_outputs`
@@ -477,12 +523,14 @@ Record direct fossil carbon dioxide from in-scope natural-gas combustion after a
 
 Record nitrogen oxides from the annealing combustion source using the declared reporting species, normally NOx as NO2, and the air compartment after in-scope abatement.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Nitrogen oxides to air, reported as nitrogen dioxide mass equivalent
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass from concentration and corrected dry-gas flow, with oxygen reference and reporting species retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_outputs`
@@ -498,12 +546,14 @@ Record nitrogen oxides from the annealing combustion source using the declared r
 
 Record this internal transfer only when annealing is not performed and the cold-finished intermediate goes directly to final sizing and inspection.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Unannealed cold-finished iron or non-alloy-steel bar or rod intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass entering final operations when annealing is not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_operations`
@@ -513,12 +563,14 @@ Record this internal transfer only when annealing is not performed and the cold-
 
 Record this internal transfer only when the product follows the annealing route. Do not record both alternative transfer rows for the same product lot.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Annealed iron or non-alloy-steel bar or rod intermediate entering final operations
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass entering final operations after annealing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_operations`
@@ -536,12 +588,14 @@ Record this internal transfer only when the product follows the annealing route.
 
 This is the reference product. Record only net mass that passes the declared dimensional, surface, mechanical-property, and product-state acceptance requirements.
 
+Output measurement — 1,000 kg net accepted reference product by definition, supported by calibrated final mass records. Source basis — 1,000 kg net accepted reference product.
+
 - Selected flow: Bars and rods, cold-formed, cold-finished or further worked, of iron or non-alloy steel
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net accepted reference product by definition, supported by calibrated final mass records
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_operations`
@@ -553,12 +607,14 @@ This is the reference product. Record only net mass that passes the declared dim
 
 Record clean iron or non-alloy-steel offcuts generated by final cutting or sizing. Keep rejected finished bars separate in site records and disclose whether they are reworked internally.
 
+Source basis — per 1,000 kg net accepted reference product.
+
 - Selected flow: Clean iron or non-alloy-steel offcuts from final sizing
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass leaving final sizing by destination, net of internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_operations`
@@ -579,19 +635,21 @@ No co-product is assumed by default. A saleable secondary output must be represe
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_surface_materials` | `surface_preparation` | feed, HCl solution, and rinse water | weigh tickets, tank issues, purchase/transfer records, and water meter | lot_id; steel_grade; feed_mass_kg; acid_solution_mass_kg; acid_concentration; recovered_acid_mass_kg; rinse_makeup_water_kg | calibrated scales, tank mass balance, and dedicated water meter | kg | each batch with monthly reconciliation | representative continuous 12-month period or complete declared campaign | all in-scope surface-preparation lines | sum net external inputs and normalize by accepted reference-product mass | calibration records, acid inventory reconciliation, concentration analyses, and meter completeness |
-| `cp_surface_energy` | `surface_preparation` | alternating-current input | electricity meter and equipment runtime records | meter_start; meter_end; kWh; equipment_id; production_lot | dedicated submeter preferred; otherwise documented power-by-runtime calculation reconciled to site meter | kWh and MJ | each batch or shift with monthly reconciliation | same period as product output | all in-scope pickling, extraction, pumping, and rinsing equipment | subtract documented non-process loads, convert kWh to MJ, and normalize by accepted product | meter calibration, load boundary diagram, runtime logs, and reconciliation |
-| `cp_surface_outputs` | `surface_preparation` | pretreated transfer and specific waste streams | transfer scale, waste manifests, tank drawdown, and solids records | transfer_mass_kg; spent_liquor_mass_kg; acid_content; dissolved_iron; rinse_waste_mass_kg; scale_mass_kg; wet_dry_basis; destination | calibrated scales, tank mass balance, and shipment records | kg | each batch or removal event | same period as product output | complete surface-preparation system through waste handoff | sum by atomic flow and destination; subtract internal recirculation | mass-balance closure, laboratory analyses, moisture records, and manifests |
-| `cp_surface_emissions` | `surface_preparation` | hydrogen chloride to air | stack tests, continuous or periodic monitoring, and fugitive assessment | HCl_concentration; gas_flow; run_time; capture_status; abatement_status; method | approved stack method plus documented fugitive quantification | kg HCl | monitoring frequency required by permit, with batch operating hours | same period as product output | all HCl emission points inside the process boundary | concentration × corrected gas flow × operating time plus quantified fugitive mass | test report, detection limits, gas corrections, and control-device operating records |
-| `cp_cold_inputs` | `cold_finishing` | steel feed, electricity, and lubricant oil | transfer scale, electricity meter, lubricant issues, and equipment runtime | lot_id; feed_mass_kg; kWh; equipment_id; lubricant_product; lubricant_mass_kg; recovered_lubricant_mass_kg | calibrated scales, dedicated submeters, and material issue records | kg; kWh; MJ | each batch or shift | representative continuous 12-month period or complete declared campaign | all in-scope cold-finishing equipment | sum net boundary inputs by product lot and normalize by accepted product | calibration, route logs, inventory reconciliation, and meter completeness |
-| `cp_cold_outputs` | `cold_finishing` | cold-finished transfer and specific solid or liquid wastes | transfer scale, scrap bins, lubricant-removal records, and dust collector records | transfer_mass_kg; offcut_mass_kg; spent_oil_mass_kg; dust_mass_kg; wet_dry_basis; internal_return_mass_kg; destination | calibrated scales and container-specific removal records | kg | each batch or removal event | same period as product output | all cold-finishing lines and collectors | sum each atomic output; subtract documented internal returns; normalize by accepted product | mass-balance closure, manifests, moisture records, and collector maintenance logs |
-| `cp_annealing_inputs` | `intermediate_annealing` | bar transfer, natural gas, electricity, and nitrogen | transfer scale, corrected gas meters, electricity meter, and furnace batch log | lot_id; transfer_mass_kg; gas_m3; gas_reference_conditions; kWh; nitrogen_m3; atmosphere_recirculation; furnace_cycle | calibrated scales and dedicated corrected meters | kg; m3; kWh; MJ | each furnace batch with monthly reconciliation | representative continuous 12-month period or complete declared campaign | all in-scope annealing furnaces | sum net make-up inputs and normalize by accepted product | calibration, reference-condition record, fuel invoice reconciliation, and batch traceability |
-| `cp_annealing_outputs` | `intermediate_annealing` | annealed transfer and direct combustion emissions | transfer scale, fuel-carbon calculation records, and stack monitoring | annealed_mass_kg; fossil_CO2_kg; NOx_concentration; NOx_reporting_species; gas_flow; oxygen_reference; run_time; abatement_status | calibrated scale, verified fuel-carbon calculation or stack measurement, and approved NOx stack method | kg | each batch for transfer and required monitoring interval for emissions | same period as product output | furnace and all associated in-scope stacks | sum accepted transfer and direct emissions; normalize by accepted reference-product mass | mass balance, calculation workbook, fuel analysis, stack report, detection limits, and control records |
-| `cp_final_operations` | `final_sizing_inspection` | alternative internal feed, accepted product, and final offcuts | transfer and final scales, inspection record, scrap bins, and rework log | lot_id; feed_route; input_mass_kg; accepted_mass_kg; offcut_mass_kg; rejected_mass_kg; rework_mass_kg; grade; dimensions; tolerance; surface_class; heat_treatment_state | calibrated scales linked to lot-level inspection and disposition records | kg | each lot | representative continuous 12-month period or complete declared campaign | all final sizing and inspection stations | count one alternative feed route; sum net accepted output and net external offcuts; normalize to 1,000 kg accepted product | calibration, certificate of analysis, dimensional and mechanical test results, rejection/rework traceability, and mass-balance closure |
+| `cp_surface_materials` | `surface_preparation` | feed, HCl solution, and rinse water | weigh tickets, tank issues, purchase/transfer records, and water meter | lot_id; steel_grade; feed_mass_kg; acid_solution_mass_kg; acid_concentration; recovered_acid_mass_kg; rinse_makeup_water_kg | calibrated scales, tank mass balance, and dedicated water meter. sum net external inputs and normalize by accepted reference-product mass | kg | each batch with monthly reconciliation | representative continuous 12-month period or complete declared campaign | all in-scope surface-preparation lines | per 1000 kg reference flow | calibration records, acid inventory reconciliation, concentration analyses, and meter completeness |
+| `cp_surface_energy` | `surface_preparation` | alternating-current input | electricity meter and equipment runtime records | meter_start; meter_end; kWh; equipment_id; production_lot | dedicated submeter preferred; otherwise documented power-by-runtime calculation reconciled to site meter. subtract documented non-process loads, convert kWh to MJ, and normalize by accepted product | kWh and MJ | each batch or shift with monthly reconciliation | same period as product output | all in-scope pickling, extraction, pumping, and rinsing equipment | per 1000 kg reference flow | meter calibration, load boundary diagram, runtime logs, and reconciliation |
+| `cp_surface_outputs` | `surface_preparation` | pretreated transfer and specific waste streams | transfer scale, waste manifests, tank drawdown, and solids records | transfer_mass_kg; spent_liquor_mass_kg; acid_content; dissolved_iron; rinse_waste_mass_kg; scale_mass_kg; wet_dry_basis; destination | calibrated scales, tank mass balance, and shipment records. sum by atomic flow and destination; subtract internal recirculation | kg | each batch or removal event | same period as product output | complete surface-preparation system through waste handoff | per 1000 kg reference flow | mass-balance closure, laboratory analyses, moisture records, and manifests |
+| `cp_surface_emissions` | `surface_preparation` | hydrogen chloride to air | stack tests, continuous or periodic monitoring, and fugitive assessment | HCl_concentration; gas_flow; run_time; capture_status; abatement_status; method | approved stack method plus documented fugitive quantification. concentration × corrected gas flow × operating time plus quantified fugitive mass | kg HCl | monitoring frequency required by permit, with batch operating hours | same period as product output | all HCl emission points inside the process boundary | per 1000 kg reference flow | test report, detection limits, gas corrections, and control-device operating records |
+| `cp_cold_inputs` | `cold_finishing` | steel feed, electricity, and lubricant oil | transfer scale, electricity meter, lubricant issues, and equipment runtime | lot_id; feed_mass_kg; kWh; equipment_id; lubricant_product; lubricant_mass_kg; recovered_lubricant_mass_kg | calibrated scales, dedicated submeters, and material issue records. sum net boundary inputs by product lot and normalize by accepted product | kg; kWh; MJ | each batch or shift | representative continuous 12-month period or complete declared campaign | all in-scope cold-finishing equipment | per 1000 kg reference flow | calibration, route logs, inventory reconciliation, and meter completeness |
+| `cp_cold_outputs` | `cold_finishing` | cold-finished transfer and specific solid or liquid wastes | transfer scale, scrap bins, lubricant-removal records, and dust collector records | transfer_mass_kg; offcut_mass_kg; spent_oil_mass_kg; dust_mass_kg; wet_dry_basis; internal_return_mass_kg; destination | calibrated scales and container-specific removal records. sum each atomic output; subtract documented internal returns; normalize by accepted product | kg | each batch or removal event | same period as product output | all cold-finishing lines and collectors | per 1000 kg reference flow | mass-balance closure, manifests, moisture records, and collector maintenance logs |
+| `cp_annealing_inputs` | `intermediate_annealing` | bar transfer, natural gas, electricity, and nitrogen | transfer scale, corrected gas meters, electricity meter, and furnace batch log | lot_id; transfer_mass_kg; gas_m3; gas_reference_conditions; kWh; nitrogen_m3; atmosphere_recirculation; furnace_cycle | calibrated scales and dedicated corrected meters. sum net make-up inputs and normalize by accepted product | kg; m3; kWh; MJ | each furnace batch with monthly reconciliation | representative continuous 12-month period or complete declared campaign | all in-scope annealing furnaces | per 1000 kg reference flow | calibration, reference-condition record, fuel invoice reconciliation, and batch traceability |
+| `cp_annealing_outputs` | `intermediate_annealing` | annealed transfer and direct combustion emissions | transfer scale, fuel-carbon calculation records, and stack monitoring | annealed_mass_kg; fossil_CO2_kg; NOx_concentration; NOx_reporting_species; gas_flow; oxygen_reference; run_time; abatement_status | calibrated scale, verified fuel-carbon calculation or stack measurement, and approved NOx stack method. sum accepted transfer and direct emissions; normalize by accepted reference-product mass | kg | each batch for transfer and required monitoring interval for emissions | same period as product output | furnace and all associated in-scope stacks | per 1000 kg reference flow | mass balance, calculation workbook, fuel analysis, stack report, detection limits, and control records |
+| `cp_final_operations` | `final_sizing_inspection` | alternative internal feed, accepted product, and final offcuts | transfer and final scales, inspection record, scrap bins, and rework log | lot_id; feed_route; input_mass_kg; accepted_mass_kg; offcut_mass_kg; rejected_mass_kg; rework_mass_kg; grade; dimensions; tolerance; surface_class; heat_treatment_state | calibrated scales linked to lot-level inspection and disposition records. count one alternative feed route; sum net accepted output and net external offcuts; normalize to 1,000 kg accepted product | kg | each lot | representative continuous 12-month period or complete declared campaign | all final sizing and inspection stations | per 1000 kg reference flow | calibration, certificate of analysis, dimensional and mechanical test results, rejection/rework traceability, and mass-balance closure |
 
 ### Calculation Rules
 

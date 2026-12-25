@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格成品线束净质量 |
 | How well | 按声明的物料清单和图纸完整制造，并通过适用的检验和电气验收测试 |
 | How long or cycle | 一个生产批次或报告期的产出，归一化为工厂门口 1 kg 合格产品 |
-| reference_flow_link | 参考数量是下述 Tiangong 产品流的合格产出质量 |
+| reference_flow_link | `finished_wiring_set` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 应用族（道路车辆、航空器或船舶）；线束功能和电路类型；声明电压等级；导体材料和线规或截面积范围；绝缘和护套系统；连接器和端接技术；屏蔽和防护覆盖配置；生产地域和场址；生产时期；适用图纸或物料清单版本；适用验收和测试规范；随附包装的处理方式 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考数量是下述 Tiangong 产品流的合格产出质量
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去未使用退料质量，并按库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：物项数量乘以经核验的单件质量，或在可获得时采用直接领用质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_materials`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期内实测的收货并消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
@@ -146,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：准备工序的分表计量用量，或共享计量表分配用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_energy`
@@ -163,13 +165,15 @@ sync_with: pcr.en-US.md
 
 将转移到线束装配的已准备导体、端接引线和子总成实测质量记录为内部中间产出。
 
+原始记录基准　每单位转移到线束装配的过程产出。
+
 - 选定流：内部已准备引线和子总成流
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或用准备投入减去已记录准备废料后核算的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位转移到线束装配的过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_output_waste`
 
@@ -184,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按废物流实测废料质量；不得将废料收入冲减材料投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_output_waste`
@@ -206,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经核对后与对应内部产出相等的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials`
@@ -220,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量，或物项数量乘以经核验的单件质量，再减去未使用退料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_materials`
@@ -235,7 +239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：线束装配的分表计量用量，或共享计量表分配用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_energy`
@@ -252,13 +256,15 @@ sync_with: pcr.en-US.md
 
 记录转移到最终检验、测试和包装过程，但尚未验收的已装配线束质量。
 
+原始记录基准　每单位转移到最终测试的过程产出。
+
 - 选定流：内部已装配线束流
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或用装配投入减去已记录装配废物后核算的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位转移到最终测试的过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_output_waste`
 
@@ -273,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按废物流实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_output_waste`
@@ -295,7 +301,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经核对后与对应内部产出相等的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_finish_inputs`
@@ -309,7 +315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量，或物项数量乘以经核验的单件质量，再减去未使用退料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_test_finish_inputs`
@@ -323,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测试、返工和包装的分表计量用量，或共享计量表分配用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_finish_energy`
@@ -341,12 +347,14 @@ sync_with: pcr.en-US.md
 
 只有通过适用检验和电气验收要求的完整线束方可记录为参考产品产出。
 
+产出计量　合格成品线束实测净质量；参考数量等于 1 kg。
+
 - 选定流：点火接线装置和其他用于车辆、航空器或船只的点火接线装置 `4b3f48dd-97a6-427e-9baf-742d7eb6e9c2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：合格成品线束实测净质量；参考数量等于 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_output_tests`
@@ -363,7 +371,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从返工循环转出的最终不合格品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品线束
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_output_tests`
@@ -385,15 +393,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_preparation` | 电线、电缆、端子、连接器、密封件和外购子总成 | 收货、领用、退料、BOM、单件质量和库存记录 | item_id; material_or_component_description; supplier; quantity_received; quantity_issued; quantity_returned; unit_mass; opening_stock; closing_stock; lot_id; product_family | 将 ERP 或仓库流转记录与经核验的 BOM 和单件质量记录核对 | kg and item | 每次收货和领用；按月汇总 | 代表性报告期或完整生产活动期 | 声明场址内全部准备生产线 | 按物项和产品族汇总消耗质量；除非子总成数据集排除内含部件，否则将外购子总成保留为单一行 | 采购记录；BOM 版本；经校准秤或供应商质量证据；库存核对 |
-| `cp_component_energy` | `component_preparation` | 准备工序电力和公用工程 | 计量表、分表、设备运行时间和公用工程发票记录 | meter_id; reading_start; reading_end; utility_type; machine_runtime; allocation_driver; production_lot | 读取分表；仅使用有记录的物理驱动因素分配共享消耗 | metered utility unit | 每班次或计量间隔；按月汇总 | 与材料和合格产出记录相同期间 | 声明场址内全部准备设备 | 计量读数相减，并按机器时间或其他合理物理驱动因素分配共享用量 | 计量表身份；校准或发票；分配工作表 |
-| `cp_component_output_waste` | `component_preparation` | 已准备引线转移和准备废料 | 转移称量、废料箱、不合格品和废物外运记录 | lot_id; output_mass; scrap_material; scrap_mass; destination; date | 称量内部转移和分类废料；与材料投入核对 | kg | 每次转移和废物外运；按月汇总 | 与部件投入相同期间 | 声明场址内全部准备生产线 | 按产品族、材料和去向汇总转移和废料 | 秤校准；转移单；废物联单；核对记录 |
-| `cp_assembly_materials` | `harness_assembly` | 已准备引线及防护、固定、标识和整理材料 | 转移、领用、退料、BOM、计数和单件质量记录 | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | 将内部转移和仓库领用与经核验 BOM 和单件质量核对 | kg and item | 每次转移和领用；按月汇总 | 与合格产出记录相同期间 | 声明场址内全部线束装配线 | 按物项和产品族汇总消耗质量 | BOM 和图纸版本；秤或单件质量证据；库存核对 |
-| `cp_assembly_energy` | `harness_assembly` | 装配电力和公用工程 | 计量表、设备运行时间和公用工程记录 | meter_id; reading_start; reading_end; utility_type; runtime; allocation_driver; production_lot | 读取分表；用有记录的物理驱动因素分配共享消耗 | metered utility unit | 每班次或计量间隔；按月汇总 | 与装配材料记录相同期间 | 声明场址内全部装配设备 | 计量读数相减，并按机器时间或其他合理物理驱动因素分配共享用量 | 计量表身份；校准或发票；分配工作表 |
-| `cp_assembly_output_waste` | `harness_assembly` | 已装配线束转移和装配废物 | 转移称量、废料箱、不合格品和废物外运记录 | lot_id; output_mass; waste_material; waste_mass; destination; date | 称量内部转移和分类废物 | kg | 每次转移和废物外运；按月汇总 | 与装配投入相同期间 | 声明场址内全部装配线 | 按产品族、材料和去向汇总转移和废物 | 秤校准；转移单；废物联单；核对记录 |
-| `cp_test_finish_inputs` | `testing_finishing_packaging` | 已装配线束、包装、标签、盖帽和整理投入 | 转移、领用、退料、BOM、计数和单件质量记录 | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | 将内部转移和领用材料与经核验 BOM 和单件质量核对 | kg and item | 每次转移和领用；按月汇总 | 与合格产出记录相同期间 | 声明场址内全部测试、返工和包装区域 | 按物项和产品族汇总消耗质量；包装与参考产品净质量分开 | BOM 和包装规范；秤或单件质量证据；库存核对 |
-| `cp_test_finish_energy` | `testing_finishing_packaging` | 测试、返工和包装电力 | 计量表、测试循环、设备运行时间和公用工程记录 | meter_id; reading_start; reading_end; test_cycles; runtime; allocation_driver; lot_id | 读取分表；用测试循环、机器时间或其他物理驱动因素分配共享消耗 | kWh | 每班次或计量间隔；按月汇总 | 与合格产出记录相同期间 | 声明场址内全部测试、返工和包装设备 | 计量读数相减，并按有记录的物理驱动因素分配共享用量 | 计量表身份；校准或发票；测试设备日志；分配工作表 |
-| `cp_finished_output_tests` | `testing_finishing_packaging` | 合格产出、检验和测试状态、返工及最终不合格品 | 秤、生产、测试、不符合、返工和废物记录 | serial_or_lot_id; product_family; drawing_revision; net_mass; test_specification; test_result; rework_status; reject_mass; waste_destination; date | 称量合格和不合格产出，并将测试和检验记录关联到批次或序列身份 | kg and test status | 按验收规范对每批或每件采集；按月汇总 | 与全部前景投入相同期间 | 声明场址的全部合格产出和最终不合格品 | 汇总合格净质量和最终不合格质量；在处理结论明确前，不把未决在制品计入任一方 | 秤校准；现行图纸和 BOM；测试设备校准；可追溯检验和测试报告；不符合处理结论 |
+| `cp_component_materials` | `component_preparation` | 电线、电缆、端子、连接器、密封件和外购子总成 | 收货、领用、退料、BOM、单件质量和库存记录 | item_id; material_or_component_description; supplier; quantity_received; quantity_issued; quantity_returned; unit_mass; opening_stock; closing_stock; lot_id; product_family | 将 ERP 或仓库流转记录与经核验的 BOM 和单件质量记录核对。按物项和产品族汇总消耗质量；除非子总成数据集排除内含部件，否则将外购子总成保留为单一行 | kg and item | 每次收货和领用；按月汇总 | 代表性报告期或完整生产活动期 | 声明场址内全部准备生产线 | 每 1 kg 参考流 | 采购记录；BOM 版本；经校准秤或供应商质量证据；库存核对 |
+| `cp_component_energy` | `component_preparation` | 准备工序电力和公用工程 | 计量表、分表、设备运行时间和公用工程发票记录 | meter_id; reading_start; reading_end; utility_type; machine_runtime; allocation_driver; production_lot | 读取分表；仅使用有记录的物理驱动因素分配共享消耗。计量读数相减，并按机器时间或其他合理物理驱动因素分配共享用量 | metered utility unit | 每班次或计量间隔；按月汇总 | 与材料和合格产出记录相同期间 | 声明场址内全部准备设备 | 每 1 kg 参考流 | 计量表身份；校准或发票；分配工作表 |
+| `cp_component_output_waste` | `component_preparation` | 已准备引线转移和准备废料 | 转移称量、废料箱、不合格品和废物外运记录 | lot_id; output_mass; scrap_material; scrap_mass; destination; date | 称量内部转移和分类废料；与材料投入核对。按产品族、材料和去向汇总转移和废料 | kg | 每次转移和废物外运；按月汇总 | 与部件投入相同期间 | 声明场址内全部准备生产线 | 每 1 kg 参考流 | 秤校准；转移单；废物联单；核对记录 |
+| `cp_assembly_materials` | `harness_assembly` | 已准备引线及防护、固定、标识和整理材料 | 转移、领用、退料、BOM、计数和单件质量记录 | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | 将内部转移和仓库领用与经核验 BOM 和单件质量核对。按物项和产品族汇总消耗质量 | kg and item | 每次转移和领用；按月汇总 | 与合格产出记录相同期间 | 声明场址内全部线束装配线 | 每 1 kg 参考流 | BOM 和图纸版本；秤或单件质量证据；库存核对 |
+| `cp_assembly_energy` | `harness_assembly` | 装配电力和公用工程 | 计量表、设备运行时间和公用工程记录 | meter_id; reading_start; reading_end; utility_type; runtime; allocation_driver; production_lot | 读取分表；用有记录的物理驱动因素分配共享消耗。计量读数相减，并按机器时间或其他合理物理驱动因素分配共享用量 | metered utility unit | 每班次或计量间隔；按月汇总 | 与装配材料记录相同期间 | 声明场址内全部装配设备 | 每 1 kg 参考流 | 计量表身份；校准或发票；分配工作表 |
+| `cp_assembly_output_waste` | `harness_assembly` | 已装配线束转移和装配废物 | 转移称量、废料箱、不合格品和废物外运记录 | lot_id; output_mass; waste_material; waste_mass; destination; date | 称量内部转移和分类废物。按产品族、材料和去向汇总转移和废物 | kg | 每次转移和废物外运；按月汇总 | 与装配投入相同期间 | 声明场址内全部装配线 | 每 1 kg 参考流 | 秤校准；转移单；废物联单；核对记录 |
+| `cp_test_finish_inputs` | `testing_finishing_packaging` | 已装配线束、包装、标签、盖帽和整理投入 | 转移、领用、退料、BOM、计数和单件质量记录 | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | 将内部转移和领用材料与经核验 BOM 和单件质量核对。按物项和产品族汇总消耗质量；包装与参考产品净质量分开 | kg and item | 每次转移和领用；按月汇总 | 与合格产出记录相同期间 | 声明场址内全部测试、返工和包装区域 | 每 1 kg 参考流 | BOM 和包装规范；秤或单件质量证据；库存核对 |
+| `cp_test_finish_energy` | `testing_finishing_packaging` | 测试、返工和包装电力 | 计量表、测试循环、设备运行时间和公用工程记录 | meter_id; reading_start; reading_end; test_cycles; runtime; allocation_driver; lot_id | 读取分表；用测试循环、机器时间或其他物理驱动因素分配共享消耗。计量读数相减，并按有记录的物理驱动因素分配共享用量 | kWh | 每班次或计量间隔；按月汇总 | 与合格产出记录相同期间 | 声明场址内全部测试、返工和包装设备 | 每 1 kg 参考流 | 计量表身份；校准或发票；测试设备日志；分配工作表 |
+| `cp_finished_output_tests` | `testing_finishing_packaging` | 合格产出、检验和测试状态、返工及最终不合格品 | 秤、生产、测试、不符合、返工和废物记录 | serial_or_lot_id; product_family; drawing_revision; net_mass; test_specification; test_result; rework_status; reject_mass; waste_destination; date | 称量合格和不合格产出，并将测试和检验记录关联到批次或序列身份。汇总合格净质量和最终不合格质量；在处理结论明确前，不把未决在制品计入任一方 | kg and test status | 按验收规范对每批或每件采集；按月汇总 | 与全部前景投入相同期间 | 声明场址的全部合格产出和最终不合格品 | 每 1 kg 参考流 | 秤校准；现行图纸和 BOM；测试设备校准；可追溯检验和测试报告；不符合处理结论 |
 
 ### 计算规则
 
@@ -403,6 +411,7 @@ sync_with: pcr.en-US.md
 | `calc_net_material_consumption` | 按质量领用的材料 | 消耗质量 = 期初库存 + 收货 - 期末库存 - 有记录的退回或转出 | 期初库存；收货；期末库存；退回；转出 | 消耗投入质量，kg | eu-pef-method-2021 |
 | `calc_normalize_reference_mass` | 每个前景清单行 | 归一化数量 = 报告期行数量 / 报告期合格成品质量 | 汇总行数量；合格成品质量 | 每 1 kg 合格线束的数量 | iso-14044-2006; eu-pef-method-2021 |
 | `calc_mass_reconciliation` | 整个前景系统 | 残差 = 材料投入总量 - 合格产品净质量 - 外运废物和废料 - 最终不合格品 - 期末在制品增加 + 期初在制品减少；调查并披露残差，不得强制调整 | 材料投入；合格产品；废物；废料；不合格品；在制品变化；库存变化 | 质量核对及披露的残差，kg | eu-pef-method-2021 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

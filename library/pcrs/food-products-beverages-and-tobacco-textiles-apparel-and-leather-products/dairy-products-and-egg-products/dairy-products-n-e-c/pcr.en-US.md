@@ -37,11 +37,11 @@ This PCR produces a gate-to-gate foreground data package from receipt of qualify
 | How much | 1 kg net product mass at the manufacturing facility gate |
 | How well | Meets the declared product specification and market state; the data package documents why the exact product is not more specifically covered elsewhere |
 | How long or cycle | One declared production batch or campaign; no service duration is assigned |
-| reference_flow_link | The mass of conforming final product released at the facility gate; the `Buttermilk` flow below is used only for a qualifying CPC 22290 buttermilk, and all other covered products require a product-specific flow or `manual_review` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Buttermilk `a0a5374c-955b-4db5-9520-001165f8ddc0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ This PCR produces a gate-to-gate foreground data package from receipt of qualify
 | Required qualifiers | exact product name and CPC 22290 inclusion rationale; milk animal source; liquid or paste state; composition and principal milk constituents; sweetened or unsweetened state; preservation and heat-treatment state; buttermilk production route when applicable; bulk or packaging format; product temperature at dispatch; facility geography; production batch and reference period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete. The verified UUIDs above are stored without dataset versions and shall not be replaced by a classification label, an unverified near match or an invented UUID.
+
+Product and gate — The mass of conforming final product released at the facility gate; the `Buttermilk` flow below is used only for a qualifying CPC 22290 buttermilk, and all other covered products require a product-specific flow or `manual_review`
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +110,7 @@ This product input records only Raw whole cow milk at the feedstock receipt and 
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -121,7 +125,7 @@ This product input records only Raw whole buffalo milk at the feedstock receipt 
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -136,7 +140,7 @@ This product input records only Raw whole goat milk at the feedstock receipt and
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -151,7 +155,7 @@ This product input records only Raw whole sheep milk at the feedstock receipt an
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -166,7 +170,7 @@ This product input records only Skimmed milk at the feedstock receipt and classi
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -181,7 +185,7 @@ This product input records only Cream at the feedstock receipt and classificatio
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -196,7 +200,7 @@ This product input records only Sweet-cream buttermilk, non-fermented at the fee
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -211,7 +215,7 @@ This product input records only Liquid sweet whey at the feedstock receipt and c
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -226,7 +230,7 @@ This product input records only Milk protein concentrate at the feedstock receip
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -241,7 +245,7 @@ This product input records only Whey protein concentrate at the feedstock receip
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -256,7 +260,7 @@ This product input records only Milk permeate at the feedstock receipt and class
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -271,7 +275,7 @@ This product input records only Whey permeate at the feedstock receipt and class
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -286,7 +290,7 @@ This product input records only Lactose at the feedstock receipt and classificat
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -301,7 +305,7 @@ This product input records only Milk mineral concentrate at the feedstock receip
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -316,7 +320,7 @@ This product input records only Sucrose at the feedstock receipt and classificat
 - Amount rule: measured received mass from delivery, tank, vessel, bag, or formulation records; document not applicable when absent from the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -339,7 +343,7 @@ This product output records only Accepted Raw whole cow milk for dairy manufactu
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -354,7 +358,7 @@ This product output records only Accepted Raw whole buffalo milk for dairy manuf
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -369,7 +373,7 @@ This product output records only Accepted Raw whole goat milk for dairy manufact
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -384,7 +388,7 @@ This product output records only Accepted Raw whole sheep milk for dairy manufac
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -399,7 +403,7 @@ This product output records only Accepted Skimmed milk for dairy manufacture at 
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -414,7 +418,7 @@ This product output records only Accepted Cream for dairy manufacture at the fee
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -429,7 +433,7 @@ This product output records only Accepted Sweet-cream buttermilk, non-fermented 
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -444,7 +448,7 @@ This product output records only Accepted Liquid sweet whey for dairy manufactur
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -459,7 +463,7 @@ This product output records only Accepted Milk protein concentrate for dairy man
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -474,7 +478,7 @@ This product output records only Accepted Whey protein concentrate for dairy man
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -489,7 +493,7 @@ This product output records only Accepted Milk permeate for dairy manufacture at
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -504,7 +508,7 @@ This product output records only Accepted Whey permeate for dairy manufacture at
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -519,7 +523,7 @@ This product output records only Accepted Lactose for dairy manufacture at the f
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -534,7 +538,7 @@ This product output records only Accepted Milk mineral concentrate for dairy man
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -549,7 +553,7 @@ This product output records only Accepted Sucrose for dairy manufacture at the f
 - Amount rule: measured mass accepted and transferred after receipt checks, reconciled to the corresponding received and rejected quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -566,7 +570,7 @@ This waste output records only Rejected Raw whole cow milk from dairy feedstock 
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -581,7 +585,7 @@ This waste output records only Rejected Raw whole buffalo milk from dairy feedst
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -596,7 +600,7 @@ This waste output records only Rejected Raw whole goat milk from dairy feedstock
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -611,7 +615,7 @@ This waste output records only Rejected Raw whole sheep milk from dairy feedstoc
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -626,7 +630,7 @@ This waste output records only Rejected Skimmed milk from dairy feedstock receip
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -641,7 +645,7 @@ This waste output records only Rejected Cream from dairy feedstock receipt at th
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -656,7 +660,7 @@ This waste output records only Rejected Sweet-cream buttermilk, non-fermented fr
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -671,7 +675,7 @@ This waste output records only Rejected Liquid sweet whey from dairy feedstock r
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -686,7 +690,7 @@ This waste output records only Rejected Milk protein concentrate from dairy feed
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -701,7 +705,7 @@ This waste output records only Rejected Whey protein concentrate from dairy feed
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -716,7 +720,7 @@ This waste output records only Rejected Milk permeate from dairy feedstock recei
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -731,7 +735,7 @@ This waste output records only Rejected Whey permeate from dairy feedstock recei
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -746,7 +750,7 @@ This waste output records only Rejected Lactose from dairy feedstock receipt at 
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -761,7 +765,7 @@ This waste output records only Rejected Milk mineral concentrate from dairy feed
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -776,7 +780,7 @@ This waste output records only Rejected Sucrose from dairy feedstock receipt at 
 - Amount rule: measured rejected, spilled, sampled, or returned mass by batch and destination, reconciled to receipt records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
@@ -799,7 +803,7 @@ This product input records only Accepted Raw whole cow milk for dairy manufactur
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -814,7 +818,7 @@ This product input records only Accepted Raw whole buffalo milk for dairy manufa
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -829,7 +833,7 @@ This product input records only Accepted Raw whole goat milk for dairy manufactu
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -844,7 +848,7 @@ This product input records only Accepted Raw whole sheep milk for dairy manufact
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -859,7 +863,7 @@ This product input records only Accepted Skimmed milk for dairy manufacture at t
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -874,7 +878,7 @@ This product input records only Accepted Cream for dairy manufacture at the liqu
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -889,7 +893,7 @@ This product input records only Accepted Sweet-cream buttermilk, non-fermented f
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -904,7 +908,7 @@ This product input records only Accepted Liquid sweet whey for dairy manufacture
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -919,7 +923,7 @@ This product input records only Accepted Milk protein concentrate for dairy manu
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -934,7 +938,7 @@ This product input records only Accepted Whey protein concentrate for dairy manu
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -949,7 +953,7 @@ This product input records only Accepted Milk permeate for dairy manufacture at 
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -964,7 +968,7 @@ This product input records only Accepted Whey permeate for dairy manufacture at 
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -979,7 +983,7 @@ This product input records only Accepted Lactose for dairy manufacture at the li
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -994,7 +998,7 @@ This product input records only Accepted Milk mineral concentrate for dairy manu
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1009,7 +1013,7 @@ This product input records only Accepted Sucrose for dairy manufacture at the li
 - Amount rule: measured transfer mass from feedstock receipt to the represented manufacturing batch; document not applicable when absent from the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1024,7 +1028,7 @@ This product input records only Process water for liquid or paste dairy product 
 - Amount rule: measured batch water incorporated into product or used directly by manufacturing operations, excluding sanitation water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1039,7 +1043,7 @@ This product input records only Electricity supplied to liquid or paste dairy pr
 - Amount rule: submetered electricity or calculation from collected equipment demand, run time, and a documented causal allocation driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1054,7 +1058,7 @@ This product input records only Purchased steam supplied to liquid or paste dair
 - Amount rule: metered steam energy from the same batch or campaign, with pressure, enthalpy, condensate return, and heat recovery documented; document not applicable when this carrier is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1069,7 +1073,7 @@ This product input records only Purchased hot water supplied to liquid or paste 
 - Amount rule: metered hot-water energy supplied to manufacturing, with inlet and return temperatures and internal heat recovery documented; document not applicable when this carrier is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1084,7 +1088,7 @@ This product input records only Natural gas combusted for liquid or paste dairy 
 - Amount rule: metered natural-gas quantity converted with its documented heating value and allocated only to the represented manufacturing operations; document not applicable when this carrier is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1099,7 +1103,7 @@ This product input records only Diesel combusted for liquid or paste dairy produ
 - Amount rule: fuel issue or meter records converted with the documented diesel heating value and allocated only to the represented manufacturing operations; document not applicable when this carrier is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1114,7 +1118,7 @@ This product input records only Liquefied petroleum gas combusted for liquid or 
 - Amount rule: fuel issue or meter records converted with the documented LPG heating value and allocated only to the represented manufacturing operations; document not applicable when this carrier is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1129,7 +1133,7 @@ This product input records only Ammonia (R-717) refrigerant make-up for dairy pr
 - Amount rule: measured make-up mass from refrigerant service records for equipment serving the represented production; document not applicable when this refrigerant is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1144,7 +1148,7 @@ This product input records only 1,1,1,2-Tetrafluoroethane (R-134a) refrigerant m
 - Amount rule: measured make-up mass from refrigerant service records for equipment serving the represented production; document not applicable when this refrigerant is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1167,7 +1171,7 @@ This product output records only Bulk liquid or paste dairy product n.e.c. befor
 - Amount rule: measured mass of conforming bulk product transferred to finishing with product identity, composition, and physical state linked to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1182,7 +1186,7 @@ This product output records only Cream co-product from dairy separation at the l
 - Amount rule: measured mass transferred as a saleable or internally used co-product, with composition, status, and destination retained; document not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1197,7 +1201,7 @@ This product output records only Skimmed milk co-product from dairy separation a
 - Amount rule: measured mass transferred as a saleable or internally used co-product, with composition, status, and destination retained; document not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1212,7 +1216,7 @@ This product output records only Milk permeate co-product from membrane separati
 - Amount rule: measured mass transferred as a saleable or internally used co-product, with composition, status, and destination retained; document not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1227,7 +1231,7 @@ This product output records only Whey permeate co-product from membrane separati
 - Amount rule: measured mass transferred as a saleable or internally used co-product, with composition, status, and destination retained; document not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1242,7 +1246,7 @@ This product output records only Milk fat co-product from dairy separation at th
 - Amount rule: measured mass transferred as a saleable or internally used co-product, with composition, status, and destination retained; document not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1259,7 +1263,7 @@ This waste output records only Off-spec bulk dairy product sent to waste treatme
 - Amount rule: measured or mass-balance-calculated quantity by batch and documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1274,7 +1278,7 @@ This waste output records only Dairy product purge sent to waste treatment at th
 - Amount rule: measured or mass-balance-calculated quantity by batch and documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1289,7 +1293,7 @@ This waste output records only Dairy filtration residue sent to waste treatment 
 - Amount rule: measured or mass-balance-calculated quantity by batch and documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1304,7 +1308,7 @@ This waste output records only Milk-containing process wastewater from dairy man
 - Amount rule: measured or mass-balance-calculated quantity by batch and documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_material_balance`
@@ -1321,7 +1325,7 @@ This elementary output records only Carbon dioxide, fossil, to air from natural 
 - Amount rule: recorded natural gas energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1336,7 +1340,7 @@ This elementary output records only Carbon dioxide, fossil, to air from diesel c
 - Amount rule: recorded diesel energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1351,7 +1355,7 @@ This elementary output records only Carbon dioxide, fossil, to air from liquefie
 - Amount rule: recorded liquefied petroleum gas energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1366,7 +1370,7 @@ This elementary output records only Ammonia (R-717), to air from dairy process c
 - Amount rule: refrigerant charge balance using opening charge, make-up, recovery, closing charge, and documented transfers for this refrigerant only
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1381,7 +1385,7 @@ This elementary output records only 1,1,1,2-Tetrafluoroethane (R-134a), to air f
 - Amount rule: refrigerant charge balance using opening charge, make-up, recovery, closing charge, and documented transfers for this refrigerant only
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_utility_records`
@@ -1402,7 +1406,7 @@ This product input records only Bulk liquid or paste dairy product n.e.c. before
 - Amount rule: measured transfer mass from manufacture, reconciled to released product, product waste, retained product, and line hold-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1417,7 +1421,7 @@ This product input records only Electricity supplied to dairy product finishing 
 - Amount rule: submetered electricity or calculation from collected filler, packaging, cold-holding, and dispatch equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1432,7 +1436,7 @@ This product input records only High-density polyethylene bottle for dairy produ
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1447,7 +1451,7 @@ This product input records only Polyethylene terephthalate bottle for dairy prod
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1462,7 +1466,7 @@ This product input records only Glass bottle for dairy product packaging at the 
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1477,7 +1481,7 @@ This product input records only Polypropylene cup for dairy product packaging at
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1492,7 +1496,7 @@ This product input records only Aluminium foil lid for dairy product packaging a
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1507,7 +1511,7 @@ This product input records only High-density polyethylene closure for dairy prod
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1522,7 +1526,7 @@ This product input records only Polyethylene-coated paperboard carton for dairy 
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1537,7 +1541,7 @@ This product input records only Aseptic multilayer carton for dairy product pack
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1552,7 +1556,7 @@ This product input records only Low-density polyethylene film for dairy product 
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1567,7 +1571,7 @@ This product input records only Paper label for dairy product packaging at the f
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1582,7 +1586,7 @@ This product input records only Corrugated paperboard transport case for dairy p
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1597,7 +1601,7 @@ This product input records only Wooden pallet for dairy product transport at the
 - Amount rule: packaging bill of materials reconciled to issued, returned, and unused quantities for this packaging component; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1615,12 +1619,14 @@ This product input records only Wooden pallet for dairy product transport at the
 
 This product output records only Buttermilk at the finishing and facility-gate dispatch boundary. Its quantity comes from the stated foreground rule; retain evidence when the exchange is not applicable.
 
+Output measurement — 1 kg net mass of conforming final product.
+
 - Selected flow: Buttermilk `a0a5374c-955b-4db5-9520-001165f8ddc0`
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
-- Amount rule: 1 kg net mass of conforming final product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `unsd-cpc-3-22290`; `codex-cxs-206-1999`; `eu-pef-2021-2279`
@@ -1637,7 +1643,7 @@ This waste output records only Off-spec packaged dairy product sent to waste tre
 - Amount rule: measured or line-balance-calculated mass by batch and documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1652,7 +1658,7 @@ This waste output records only Dairy product filler purge sent to waste treatmen
 - Amount rule: measured or line-balance-calculated mass by batch and documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1667,7 +1673,7 @@ This waste output records only Waste high-density polyethylene bottle for dairy 
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1682,7 +1688,7 @@ This waste output records only Waste polyethylene terephthalate bottle for dairy
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1697,7 +1703,7 @@ This waste output records only Waste glass bottle for dairy product packaging at
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1712,7 +1718,7 @@ This waste output records only Waste polypropylene cup for dairy product packagi
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1727,7 +1733,7 @@ This waste output records only Waste aluminium foil lid for dairy product packag
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1742,7 +1748,7 @@ This waste output records only Waste high-density polyethylene closure for dairy
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1757,7 +1763,7 @@ This waste output records only Waste polyethylene-coated paperboard carton for d
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1772,7 +1778,7 @@ This waste output records only Waste aseptic multilayer carton for dairy product
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1787,7 +1793,7 @@ This waste output records only Waste low-density polyethylene film for dairy pro
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1802,7 +1808,7 @@ This waste output records only Waste paper label for dairy product packaging at 
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1817,7 +1823,7 @@ This waste output records only Waste corrugated paperboard transport case for da
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1832,7 +1838,7 @@ This waste output records only Waste wooden pallet for dairy product transport a
 - Amount rule: measured or packaging-balance-calculated discarded mass for this packaging component and its documented treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_dispatch`
@@ -1855,7 +1861,7 @@ This product input records only Process water supplied to dairy cleaning and san
 - Amount rule: metered water or calculation from validated CIP cycle volume and cycle count attributable to the represented production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1870,7 +1876,7 @@ This product input records only Electricity supplied to dairy cleaning and waste
 - Amount rule: submetered electricity or calculation from collected CIP pump, treatment equipment, run-time, and allocation records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1885,7 +1891,7 @@ This product input records only Purchased steam supplied to dairy cleaning and s
 - Amount rule: metered steam energy allocated to attributable cleaning and sanitation cycles; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1900,7 +1906,7 @@ This product input records only Purchased hot water supplied to dairy cleaning a
 - Amount rule: metered hot-water energy allocated to attributable cleaning and sanitation cycles; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1915,7 +1921,7 @@ This product input records only Sodium hydroxide cleaning solution for dairy equ
 - Amount rule: measured issued or dosed solution mass with active concentration and reuse records retained; document not applicable when this chemical is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1930,7 +1936,7 @@ This product input records only Nitric acid cleaning solution for dairy equipmen
 - Amount rule: measured issued or dosed solution mass with active concentration and reuse records retained; document not applicable when this chemical is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1945,7 +1951,7 @@ This product input records only Phosphoric acid cleaning solution for dairy equi
 - Amount rule: measured issued or dosed solution mass with active concentration and reuse records retained; document not applicable when this chemical is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1960,7 +1966,7 @@ This product input records only Peracetic acid disinfectant solution for dairy e
 - Amount rule: measured issued or dosed solution mass with active concentration and reuse records retained; document not applicable when this chemical is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1975,7 +1981,7 @@ This product input records only Sodium hypochlorite disinfectant solution for da
 - Amount rule: measured issued or dosed solution mass with active concentration and reuse records retained; document not applicable when this chemical is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1992,7 +1998,7 @@ This waste input records only Milk-containing process wastewater from dairy manu
 - Amount rule: measured transfer or validated water-balance quantity entering the sanitation and wastewater route from manufacture
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2015,7 +2021,7 @@ This waste output records only Alkaline cleaning-in-place wastewater from dairy 
 - Amount rule: metered discharge or validated cycle water balance for this wastewater stream and its documented on-site or off-site treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2030,7 +2036,7 @@ This waste output records only Acid cleaning-in-place wastewater from dairy equi
 - Amount rule: metered discharge or validated cycle water balance for this wastewater stream and its documented on-site or off-site treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2045,7 +2051,7 @@ This waste output records only Peracetic-acid sanitation wastewater from dairy e
 - Amount rule: metered discharge or validated cycle water balance for this wastewater stream and its documented on-site or off-site treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2060,7 +2066,7 @@ This waste output records only Sodium-hypochlorite sanitation wastewater from da
 - Amount rule: metered discharge or validated cycle water balance for this wastewater stream and its documented on-site or off-site treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2075,7 +2081,7 @@ This waste output records only Final-rinse wastewater from dairy equipment at th
 - Amount rule: metered discharge or validated cycle water balance for this wastewater stream and its documented on-site or off-site treatment destination; document not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2090,7 +2096,7 @@ This waste output records only Screenings from dairy wastewater treatment at the
 - Amount rule: measured dewatered mass from treatment records and its documented destination; document not applicable when the treatment step is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2105,7 +2111,7 @@ This waste output records only Dissolved-air-flotation sludge from dairy wastewa
 - Amount rule: measured dewatered mass from treatment records and its documented destination; document not applicable when the treatment step is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2120,7 +2126,7 @@ This waste output records only Biological sludge from dairy wastewater treatment
 - Amount rule: measured dewatered mass from treatment records and its documented destination; document not applicable when the treatment step is absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2137,7 +2143,7 @@ This elementary output records only Water, to surface water from dairy wastewate
 - Amount rule: metered treated-effluent discharge converted to mass with documented density; document not applicable for off-site treatment or another receiving compartment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2152,7 +2158,7 @@ This elementary output records only Biochemical oxygen demand (BOD5), to surface
 - Amount rule: matched treated-effluent volume multiplied by the laboratory concentration for this pollutant and converted explicitly to mass; document not applicable when not discharged on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2167,7 +2173,7 @@ This elementary output records only Chemical oxygen demand (COD), to surface wat
 - Amount rule: matched treated-effluent volume multiplied by the laboratory concentration for this pollutant and converted explicitly to mass; document not applicable when not discharged on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2182,7 +2188,7 @@ This elementary output records only Total suspended solids, to surface water at 
 - Amount rule: matched treated-effluent volume multiplied by the laboratory concentration for this pollutant and converted explicitly to mass; document not applicable when not discharged on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2197,7 +2203,7 @@ This elementary output records only Nitrogen, total, to surface water at the san
 - Amount rule: matched treated-effluent volume multiplied by the laboratory concentration for this pollutant and converted explicitly to mass; document not applicable when not discharged on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2212,7 +2218,7 @@ This elementary output records only Phosphorus, total, to surface water at the s
 - Amount rule: matched treated-effluent volume multiplied by the laboratory concentration for this pollutant and converted explicitly to mass; document not applicable when not discharged on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -2229,16 +2235,18 @@ This elementary output records only Phosphorus, total, to surface water at the s
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_batch_identity` | `feedstock_receipt_and_routing` | Product classification and batch identity | Product specification and batch record | exact product name; supplier; animal source; physical state; composition basis; CPC rationale; route; batch id; receipt and dispatch timestamps | Link approved specifications, labels, certificates and production records to each represented batch | descriptive record | Each batch and each specification change | Same batch genealogy and reference period as the represented production | Each producing facility and product | No averaging across products with different CPC classification or production routes | Approved specification, classification rationale, batch genealogy and reviewer sign-off |
-| `cp_feedstock_receipt` | `feedstock_receipt_and_routing` | Each received, accepted, and rejected dairy feedstock or ingredient | Delivery, tank, vessel, bag, scale, sampling, spill, return, and transfer records | atomic material identity; supplier; animal source where relevant; received mass; accepted mass; rejected mass; sampled mass; spill; return; transfer; batch id; destination | Measure or reconcile each named feedstock separately on the same receipt boundary | kg | Each delivery and receipt batch | Complete represented production period | Every receiving point and storage vessel serving the product | Sum only the same material identity and compatible batches; keep each atomic material separate and normalize after reconciliation | Calibration, delivery ticket, certificate, receipt inspection, transfer record, rejection record, destination, and signed reconciliation |
-| `cp_batch_material_balance` | `liquid_or_paste_product_manufacture` | Each accepted feedstock, process water, bulk product, named co-product, and named waste | Calibrated meter, scale, tank, formulation, transfer, waste, and hold-up records | opening stock; each accepted material; water charged; bulk product; cream; skimmed milk; milk permeate; whey permeate; milk fat; off-spec product; purge; filtration residue; process wastewater; closing stock; calibration id | Collect each named exchange on a common batch or campaign boundary and reconcile mass after hold-up correction | kg | Each batch or campaign | Complete represented production period, including normal start-up and shutdown | Each producing facility and manufacturing route | Sum only matching atomic flow identities across compatible batches; normalize reconciled totals to conforming facility-gate product mass | Calibration records, signed batch sheets, transfer records, waste destinations, reconciliation result, and explanation of material imbalance |
-| `cp_batch_utility_records` | `liquid_or_paste_product_manufacture` | Manufacturing electricity, purchased steam, purchased hot water, natural gas, diesel, LPG, and each refrigerant | Meter, fuel, invoice, refrigerant service, and equipment operating records | carrier identity; meter start and end; quantity; heating value; pressure; temperature; enthalpy; run time; heat recovery; allocation driver; refrigerant identity; opening charge; make-up; recovery; closing charge; transfer; emission factor identity | Prefer submetering; otherwise calculate each carrier separately from collected activity records with documented conversion and allocation | kWh; MJ; kg | Each batch or campaign, with monthly reconciliation | Same period as represented production | Each facility and relevant utility or refrigeration system | Reconcile and allocate each carrier and refrigerant separately; avoid double counting recovered heat; normalize to conforming product | Meter calibration, invoices, fuel and service logs, equipment records, conversion or factor source, and allocation worksheet |
-| `cp_finishing_and_dispatch` | `finishing_and_dispatch` | Bulk input, finishing electricity, reference product, each packaging component, each packaging waste, and product waste | Filler, bulk-loading, packaging BOM, issue, return, scale, meter, waste, and dispatch records | bulk input; electricity; net released product; each packaging component identity; package count; component mass; issued; returned; unused; off-spec product; filler purge; each packaging waste; destination; batch id | Reconcile line input, electricity, net product, retained product, each packaging item, and each waste for the same batch | kg; kWh; item count with batch conversion | Each batch or campaign | Complete represented production period | Each facility and packaging or bulk-dispatch line | Convert counts using measured component masses, keep every material-specific total separate, and normalize to net conforming product | Scale and meter calibration, approved packaging BOM, issue and return records, waste tickets, dispatch record, and line reconciliation |
-| `cp_sanitation_records` | `sanitation_and_wastewater_routing` | Process water, electricity, steam, hot water, each cleaning chemical, each wastewater stream, each residue, and each effluent emission | CIP controller, water and energy meter, dosing, laboratory, discharge, sludge, and treatment records | cycle id; equipment circuit; water; electricity; steam; hot water; chemical identity; concentration; dose; reuse; wastewater identity; discharge; pH; temperature; screenings; DAF sludge; biological sludge; effluent volume; BOD5; COD; TSS; total nitrogen; total phosphorus; destination | Capture cycle and treatment-batch records and match each atomic input or output to the represented equipment and period | kg; kWh; MJ; m3 retained before conversion; mg/L | Each sanitation cycle, discharge event, sampling event, or treatment batch | Same period as represented production, including changeovers and shutdown cleaning | Each facility, CIP circuit, discharge point, and treatment route | Keep each chemical, wastewater, residue, and pollutant separate; convert units explicitly; aggregate attributable cycles and normalize to conforming product | Meter and sensor calibration, controller export, dosing record, laboratory result, discharge log, treatment ticket, and allocation worksheet |
+| `cp_feedstock_receipt` | `feedstock_receipt_and_routing` | Each received, accepted, and rejected dairy feedstock or ingredient | Delivery, tank, vessel, bag, scale, sampling, spill, return, and transfer records | atomic material identity; supplier; animal source where relevant; received mass; accepted mass; rejected mass; sampled mass; spill; return; transfer; batch id; destination | Measure or reconcile each named feedstock separately on the same receipt boundary. Sum only the same material identity and compatible batches; keep each atomic material separate and normalize after reconciliation | kg | Each delivery and receipt batch | Complete represented production period | Every receiving point and storage vessel serving the product | per 1 kg reference flow | Calibration, delivery ticket, certificate, receipt inspection, transfer record, rejection record, destination, and signed reconciliation |
+| `cp_batch_material_balance` | `liquid_or_paste_product_manufacture` | Each accepted feedstock, process water, bulk product, named co-product, and named waste | Calibrated meter, scale, tank, formulation, transfer, waste, and hold-up records | opening stock; each accepted material; water charged; bulk product; cream; skimmed milk; milk permeate; whey permeate; milk fat; off-spec product; purge; filtration residue; process wastewater; closing stock; calibration id | Collect each named exchange on a common batch or campaign boundary and reconcile mass after hold-up correction. Sum only matching atomic flow identities across compatible batches; normalize reconciled totals to conforming facility-gate product mass | kg | Each batch or campaign | Complete represented production period, including normal start-up and shutdown | Each producing facility and manufacturing route | per 1 kg reference flow | Calibration records, signed batch sheets, transfer records, waste destinations, reconciliation result, and explanation of material imbalance |
+| `cp_batch_utility_records` | `liquid_or_paste_product_manufacture` | Manufacturing electricity, purchased steam, purchased hot water, natural gas, diesel, LPG, and each refrigerant | Meter, fuel, invoice, refrigerant service, and equipment operating records | carrier identity; meter start and end; quantity; heating value; pressure; temperature; enthalpy; run time; heat recovery; allocation driver; refrigerant identity; opening charge; make-up; recovery; closing charge; transfer; emission factor identity | Prefer submetering; otherwise calculate each carrier separately from collected activity records with documented conversion and allocation. Reconcile and allocate each carrier and refrigerant separately; avoid double counting recovered heat; normalize to conforming product | kWh; MJ; kg | Each batch or campaign, with monthly reconciliation | Same period as represented production | Each facility and relevant utility or refrigeration system | per 1 kg reference flow | Meter calibration, invoices, fuel and service logs, equipment records, conversion or factor source, and allocation worksheet |
+| `cp_finishing_and_dispatch` | `finishing_and_dispatch` | Bulk input, finishing electricity, reference product, each packaging component, each packaging waste, and product waste | Filler, bulk-loading, packaging BOM, issue, return, scale, meter, waste, and dispatch records | bulk input; electricity; net released product; each packaging component identity; package count; component mass; issued; returned; unused; off-spec product; filler purge; each packaging waste; destination; batch id | Reconcile line input, electricity, net product, retained product, each packaging item, and each waste for the same batch. Convert counts using measured component masses, keep every material-specific total separate, and normalize to net conforming product | kg; kWh; item count with batch conversion | Each batch or campaign | Complete represented production period | Each facility and packaging or bulk-dispatch line | per 1 kg reference flow | Scale and meter calibration, approved packaging BOM, issue and return records, waste tickets, dispatch record, and line reconciliation |
+| `cp_sanitation_records` | `sanitation_and_wastewater_routing` | Process water, electricity, steam, hot water, each cleaning chemical, each wastewater stream, each residue, and each effluent emission | CIP controller, water and energy meter, dosing, laboratory, discharge, sludge, and treatment records | cycle id; equipment circuit; water; electricity; steam; hot water; chemical identity; concentration; dose; reuse; wastewater identity; discharge; pH; temperature; screenings; DAF sludge; biological sludge; effluent volume; BOD5; COD; TSS; total nitrogen; total phosphorus; destination | Capture cycle and treatment-batch records and match each atomic input or output to the represented equipment and period. Keep each chemical, wastewater, residue, and pollutant separate; convert units explicitly; aggregate attributable cycles and normalize to conforming product | kg; kWh; MJ; m3 retained before conversion; mg/L | Each sanitation cycle, discharge event, sampling event, or treatment batch | Same period as represented production, including changeovers and shutdown cleaning | Each facility, CIP circuit, discharge point, and treatment route | per 1 kg reference flow | Meter and sensor calibration, controller export, dosing record, laboratory result, discharge log, treatment ticket, and allocation worksheet |
 
 ### Calculation Rules
 

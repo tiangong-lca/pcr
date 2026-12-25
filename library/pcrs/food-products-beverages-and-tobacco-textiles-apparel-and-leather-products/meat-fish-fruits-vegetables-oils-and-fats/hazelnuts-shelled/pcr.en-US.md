@@ -35,11 +35,11 @@ Cultivation, harvest, operations completed before receipt, and inbound transport
 | How much | 1 kg net mass of shelled hazelnut kernels, excluding packaging |
 | How well | Conforming to the declared kernel form, commercial type or variety where declared, quality designation, size or calibre, moisture basis, defect-screening criteria, and packaging state |
 | How long or cycle | One identified production lot or campaign through facility-gate release; no service life is assigned |
-| reference_flow_link | Output row `shelled_hazelnuts_reference` of process `final_conditioning_and_packing` |
+| reference_flow_link | `shelled_hazelnuts_reference` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Hazelnuts, shelled `310457e0-388d-4c3a-9090-b4bbc5288d05` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Cultivation, harvest, operations completed before receipt, and inbound transport
 | Required qualifiers | raw kernel state; whole, broken, or declared mixture; commercial type or variety where declared; origin; crop year or lot period; quality designation; size or calibre; moisture content and measurement basis; shell-fragment, foreign-matter, and defect-screening criteria; `dry_route` or `wet_route`; bulk or packaging specification |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Output row `shelled_hazelnuts_reference` of process `final_conditioning_and_packing`
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +108,7 @@ The accepted lot crossing the facility gate is recorded separately by origin, lo
 - Amount rule: Measured net mass accepted into the represented lot or reconciled campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_mass_and_identity`
@@ -122,13 +126,15 @@ The accepted lot crossing the facility gate is recorded separately by origin, lo
 
 Metered or allocated electricity covers receiving, conveying, pre-cleaning, ventilation, and conditioning equipment actually operated in this process.
 
+Source basis — per 1 kg prepared in-shell hazelnuts transferred to shelling.
+
 - Selected flow: Electricity supply appropriate to the facility; resolve the product flow in the produced dataset
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered use, or documented allocation from a facility meter to the represented equipment and period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared in-shell hazelnuts transferred to shelling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
 - Sources:
@@ -145,13 +151,15 @@ Metered or allocated electricity covers receiving, conveying, pre-cleaning, vent
 
 This input is recorded only when heating or drying occurs after facility-gate acceptance and before shelling; pre-receipt drying remains upstream.
 
+Source basis — per 1 kg prepared in-shell hazelnuts transferred to shelling.
+
 - Selected flow: Site-specific heat or fuel supply; resolve each energy carrier separately in the produced dataset
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or purchase-record energy attributed to the on-site conditioning operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg prepared in-shell hazelnuts transferred to shelling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
 - Sources:
@@ -178,13 +186,15 @@ No default elementary-flow amount is prescribed. Record reportable releases sepa
 
 The measured transfer to shelling preserves lot identity and reports any moisture correction separately.
 
+Source basis — per 1 kg prepared in-shell hazelnuts transferred to shelling.
+
 - Selected flow: Prepared in-shell hazelnuts; internal product flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass to `shelling_and_sorting`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared in-shell hazelnuts transferred to shelling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_mass_and_identity`
 - Sources:
@@ -195,13 +205,15 @@ The measured transfer to shelling preserves lot identity and reports any moistur
 
 Extraneous material and rejected incoming nuts leaving foreground control are recorded by actual destination and are not netted from utility records.
 
+Source basis — per 1 kg accepted in-shell hazelnuts.
+
 - Selected flow: Site-specific waste flow resolved by material and treatment route in the produced dataset
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass sent to each waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted in-shell hazelnuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_mass_and_identity`
 - Sources:
@@ -228,13 +240,15 @@ No default elementary-flow amount is prescribed. Record reportable releases sepa
 
 This internal product input equals the measured output of `receipt_and_preparation` after any disclosed inventory change.
 
+Source basis — per 1 kg sorted kernel intermediate.
+
 - Selected flow: Prepared in-shell hazelnuts; internal product flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Matched transfer mass from `prepared_in_shell_hazelnuts`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg sorted kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_shelling_mass_balance`
 - Sources:
@@ -243,13 +257,15 @@ This internal product input equals the measured output of `receipt_and_preparati
 
 Electricity covers shell cracking, separation, aspiration, conveying, inspection, and sorting equipment actually used.
 
+Source basis — per 1 kg sorted kernel intermediate.
+
 - Selected flow: Electricity supply appropriate to the facility; resolve the product flow in the produced dataset
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered use, or documented allocation from a facility meter to the represented equipment and period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg sorted kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shelling_utilities`
 - Sources:
@@ -276,13 +292,15 @@ No default elementary-flow amount is prescribed. Record reportable releases sepa
 
 The kernel stream transferred to final conditioning is measured after shell and defect separation and before any final route-specific operation.
 
+Source basis — per 1 kg sorted kernel intermediate.
+
 - Selected flow: Hazelnut kernel intermediate; internal product flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass to `final_conditioning_and_packing`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg sorted kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shelling_mass_balance`
 - Sources:
@@ -291,13 +309,15 @@ The kernel stream transferred to final conditioning is measured after shell and 
 
 Record shells here only when they meet the documented destination's product acceptance criteria and leave as a co-product. The same shell mass must not also be reported as waste.
 
+Source basis — per 1 kg sorted kernel intermediate.
+
 - Selected flow: Hazelnut shells as a site-specific co-product; resolve the product flow in the produced dataset
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass delivered for a documented beneficial use or sale
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg sorted kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shelling_mass_balance`
 - Sources:
@@ -306,13 +326,15 @@ Record shells here only when they meet the documented destination's product acce
 
 Record off-grade or broken kernels here only when transferred as a product with a documented use or customer; otherwise use the waste row below, never both.
 
+Source basis — per 1 kg sorted kernel intermediate.
+
 - Selected flow: Site-specific usable hazelnut kernel fraction; resolve the product flow in the produced dataset
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass transferred as a product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg sorted kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shelling_mass_balance`
 - Sources:
@@ -323,13 +345,15 @@ Record off-grade or broken kernels here only when transferred as a product with 
 
 Shells sent to waste treatment are recorded here by destination. Shells reported as `marketed_hazelnut_shells` are excluded from this row.
 
+Source basis — per 1 kg prepared in-shell hazelnuts entering shelling.
+
 - Selected flow: Hazelnut shell waste resolved by treatment route in the produced dataset
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass sent to each waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared in-shell hazelnuts entering shelling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shelling_mass_balance`
 - Sources:
@@ -346,13 +370,15 @@ Shells sent to waste treatment are recorded here by destination. Shells reported
 
 Kernel fractions and foreign matter without a documented product destination are reported by treatment route and are not counted as co-products.
 
+Source basis — per 1 kg prepared in-shell hazelnuts entering shelling.
+
 - Selected flow: Site-specific food-processing waste resolved by material and treatment route in the produced dataset
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass sent to each waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared in-shell hazelnuts entering shelling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shelling_mass_balance`
 - Sources:
@@ -384,7 +410,7 @@ This internal product input equals the measured output `sorted_kernel_intermedia
 - Amount rule: Matched transfer mass from `sorted_kernel_intermediate`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_mass_and_release`
@@ -399,7 +425,7 @@ Electricity covers route-specific handling, final inspection, conveying, and pac
 - Amount rule: Metered use, or documented allocation from a facility meter to the represented equipment and period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_utilities_and_route`
@@ -422,7 +448,7 @@ Record water only for a declared `wet_route`; it is not present in the `dry_rout
 - Amount rule: Metered or batch-record water entering intentional kernel washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product from `wet_route`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_utilities_and_route`
@@ -445,7 +471,7 @@ Record thermal energy only when washing is followed by drying in the declared `w
 - Amount rule: Metered or purchase-record energy attributed to post-washing drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product from `wet_route`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_utilities_and_route`
@@ -468,7 +494,7 @@ Packaging entering with the released product is recorded by material and compone
 - Amount rule: Purchase or bill-of-material mass reconciled to packed output, with reusable packaging identified separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -496,12 +522,14 @@ No default elementary-flow amount is prescribed. Record reportable releases sepa
 
 The reference output is released only after its required qualifiers and selected route are recorded.
 
+Output measurement — 1 kg net product after normalization under `calc_reference_normalization`.
+
 - Selected flow: Hazelnuts, shelled `310457e0-388d-4c3a-9090-b4bbc5288d05`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net product after normalization under `calc_reference_normalization`
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -527,7 +555,7 @@ Record wastewater only for `wet_route`, net of separately measured water retaine
 - Amount rule: Metered discharge or calculated batch balance using collected water and retention records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product from `wet_route`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_utilities_and_route`
@@ -550,7 +578,7 @@ Record damaged, trimmed, or rejected packaging by material and treatment route; 
 - Amount rule: Measured waste or reconciled packaging input minus packed and returned components
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net shelled hazelnut reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -583,13 +611,13 @@ No default elementary-flow amount is prescribed. Record reportable releases sepa
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_mass_and_identity` | `receipt_and_preparation` | Incoming, prepared, and removed material mass and identity | Scale ticket, intake record, moisture test, and disposition record | lot_id; origin; crop_or_lot_period; gross_mass; tare_mass; accepted_mass; prepared_mass; removed_mass; moisture_value; moisture_basis; prior_treatment; destination | Calibrated scales plus representative moisture sampling and lot reconciliation | kg; moisture unit as reported | Each lot; aggregate over the declared reporting period | All represented receipt lots | Each included facility | Sum compatible masses; keep moisture corrections and inventory changes separate; normalize only after reconciliation | Scale calibration; sampling method; lot trace; signed disposition record |
-| `cp_receipt_utilities` | `receipt_and_preparation` | Electricity and conditional on-site heat | Meter, sub-meter, invoice, fuel receipt, and equipment log | period; meter_start; meter_end; purchased_quantity; carrier; equipment_hours; allocation_driver; conditioned_mass | Direct metering preferred; otherwise documented allocation to operated equipment and period | kWh by electricity; MJ by heat or fuel energy | Meter interval and each conditioning campaign | Same period as represented prepared output | Each included facility and energy carrier | Subtract documented non-process use; allocate residual by a disclosed causal driver; normalize to prepared mass | Meter identity; invoice; equipment log; allocation worksheet |
-| `cp_shelling_mass_balance` | `shelling_and_sorting` | Prepared input, sorted kernels, shells, usable fractions, and discarded fractions | Batch scale and destination record | batch_id; prepared_input_mass; sorted_kernel_mass; marketed_shell_mass; discarded_shell_mass; usable_fraction_mass; discarded_kernel_mass; inventory_change; moisture_value; destination | Calibrated batch scales with fraction-specific destination reconciliation | kg | Each batch or lot | All represented shelling batches | Each included shelling line | Reconcile all outputs and inventory change to input on a consistent moisture basis; do not duplicate product and waste fractions | Scale calibration; batch sheet; destination acceptance; waste receipt; moisture record |
-| `cp_shelling_utilities` | `shelling_and_sorting` | Electricity | Meter, sub-meter, invoice, and equipment log | period; meter_start; meter_end; electricity_quantity; equipment_hours; allocation_driver; sorted_kernel_mass | Direct metering preferred; otherwise documented allocation to shelling and sorting equipment | kWh | Meter interval and each production campaign | Same period as represented sorted-kernel output | Each included shelling line | Subtract documented non-process use and normalize to sorted kernel mass | Meter identity; invoice; equipment log; allocation worksheet |
-| `cp_final_mass_and_release` | `final_conditioning_and_packing` | Kernel input, reference output, route, and release attributes | Batch scale, release test, and lot record | lot_id; sorted_kernel_input_mass; gross_output_mass; tare_mass; net_output_mass; route; kernel_form; commercial_type_or_variety; origin; crop_or_lot_period; quality_designation; size_or_calibre; moisture_value; moisture_basis; defect_criteria; packaging_state | Calibrated scales and documented release inspection or test | kg; attribute-specific units | Each released lot | All represented released lots | Each included final line | Calculate net output after tare; preserve lot attributes and route; aggregate only compatible product states | Scale calibration; release authorization; sampling and test method; lot trace |
-| `cp_final_utilities_and_route` | `final_conditioning_and_packing` | Electricity, wet-route water and heat, and wastewater | Meter, sub-meter, invoice, batch record, and discharge record | period; lot_id; route; electricity_quantity; wash_water_quantity; heat_quantity; energy_carrier; wastewater_quantity; retained_water; allocation_driver; net_output_mass | Direct batch metering preferred; otherwise documented meter allocation and water balance | kWh; kg water; MJ; kg wastewater | Meter interval and each final-treatment batch | Same period as represented released output | Each included final line and utility | Assign washing water, drying heat, and wastewater only to `wet_route`; normalize to compatible route output | Meter identity; invoice; batch route record; water balance; discharge record; allocation worksheet |
-| `cp_packaging_records` | `final_conditioning_and_packing` | Packaging input and preparation waste | Bill of materials, purchase record, pack count, and waste record | packaging_material; component_mass; units_used; reusable_status; packed_output_mass; waste_mass; returned_mass; bulk_transfer_flag | Reconcile packaging purchases or bill of materials to packed output, returns, and waste | kg | Each packaging specification and reporting period | Same period as represented packed output | Each included packing line | Sum by material; allocate shared components by pack count or measured mass; report documented bulk transfer separately | Supplier specification; bill of materials; purchase record; waste receipt; reconciliation worksheet |
+| `cp_receipt_mass_and_identity` | `receipt_and_preparation` | Incoming, prepared, and removed material mass and identity | Scale ticket, intake record, moisture test, and disposition record | lot_id; origin; crop_or_lot_period; gross_mass; tare_mass; accepted_mass; prepared_mass; removed_mass; moisture_value; moisture_basis; prior_treatment; destination | Calibrated scales plus representative moisture sampling and lot reconciliation. Sum compatible masses; keep moisture corrections and inventory changes separate; normalize only after reconciliation | kg; moisture unit as reported | Each lot; aggregate over the declared reporting period | All represented receipt lots | Each included facility | per 1 kg reference flow | Scale calibration; sampling method; lot trace; signed disposition record |
+| `cp_receipt_utilities` | `receipt_and_preparation` | Electricity and conditional on-site heat | Meter, sub-meter, invoice, fuel receipt, and equipment log | period; meter_start; meter_end; purchased_quantity; carrier; equipment_hours; allocation_driver; conditioned_mass | Direct metering preferred; otherwise documented allocation to operated equipment and period. Subtract documented non-process use; allocate residual by a disclosed causal driver; normalize to prepared mass | kWh by electricity; MJ by heat or fuel energy | Meter interval and each conditioning campaign | Same period as represented prepared output | Each included facility and energy carrier | per 1 kg reference flow | Meter identity; invoice; equipment log; allocation worksheet |
+| `cp_shelling_mass_balance` | `shelling_and_sorting` | Prepared input, sorted kernels, shells, usable fractions, and discarded fractions | Batch scale and destination record | batch_id; prepared_input_mass; sorted_kernel_mass; marketed_shell_mass; discarded_shell_mass; usable_fraction_mass; discarded_kernel_mass; inventory_change; moisture_value; destination | Calibrated batch scales with fraction-specific destination reconciliation. Reconcile all outputs and inventory change to input on a consistent moisture basis; do not duplicate product and waste fractions | kg | Each batch or lot | All represented shelling batches | Each included shelling line | per 1 kg reference flow | Scale calibration; batch sheet; destination acceptance; waste receipt; moisture record |
+| `cp_shelling_utilities` | `shelling_and_sorting` | Electricity | Meter, sub-meter, invoice, and equipment log | period; meter_start; meter_end; electricity_quantity; equipment_hours; allocation_driver; sorted_kernel_mass | Direct metering preferred; otherwise documented allocation to shelling and sorting equipment. Subtract documented non-process use and normalize to sorted kernel mass | kWh | Meter interval and each production campaign | Same period as represented sorted-kernel output | Each included shelling line | per 1 kg reference flow | Meter identity; invoice; equipment log; allocation worksheet |
+| `cp_final_mass_and_release` | `final_conditioning_and_packing` | Kernel input, reference output, route, and release attributes | Batch scale, release test, and lot record | lot_id; sorted_kernel_input_mass; gross_output_mass; tare_mass; net_output_mass; route; kernel_form; commercial_type_or_variety; origin; crop_or_lot_period; quality_designation; size_or_calibre; moisture_value; moisture_basis; defect_criteria; packaging_state | Calibrated scales and documented release inspection or test. Calculate net output after tare; preserve lot attributes and route; aggregate only compatible product states | kg; attribute-specific units | Each released lot | All represented released lots | Each included final line | per 1 kg reference flow | Scale calibration; release authorization; sampling and test method; lot trace |
+| `cp_final_utilities_and_route` | `final_conditioning_and_packing` | Electricity, wet-route water and heat, and wastewater | Meter, sub-meter, invoice, batch record, and discharge record | period; lot_id; route; electricity_quantity; wash_water_quantity; heat_quantity; energy_carrier; wastewater_quantity; retained_water; allocation_driver; net_output_mass | Direct batch metering preferred; otherwise documented meter allocation and water balance. Assign washing water, drying heat, and wastewater only to `wet_route`; normalize to compatible route output | kWh; kg water; MJ; kg wastewater | Meter interval and each final-treatment batch | Same period as represented released output | Each included final line and utility | per 1 kg reference flow | Meter identity; invoice; batch route record; water balance; discharge record; allocation worksheet |
+| `cp_packaging_records` | `final_conditioning_and_packing` | Packaging input and preparation waste | Bill of materials, purchase record, pack count, and waste record | packaging_material; component_mass; units_used; reusable_status; packed_output_mass; waste_mass; returned_mass; bulk_transfer_flag | Reconcile packaging purchases or bill of materials to packed output, returns, and waste. Sum by material; allocate shared components by pack count or measured mass; report documented bulk transfer separately | kg | Each packaging specification and reporting period | Same period as represented packed output | Each included packing line | per 1 kg reference flow | Supplier specification; bill of materials; purchase record; waste receipt; reconciliation worksheet |
 
 ### Calculation Rules
 
@@ -600,6 +628,7 @@ No default elementary-flow amount is prescribed. Record reportable releases sepa
 | `calc_process_mass_balance` | Each foreground process | reconciled input = products + co-products + wastes + net inventory change + separately quantified moisture loss or gain; investigate and disclose unresolved residuals rather than forcing closure | input masses; output masses; waste masses; inventory change; moisture measurements | process balance and unresolved residual | eu-pef-2021-2279 |
 | `calc_utility_intensity` | Each utility row | normalized utility = reconciled process utility divided by the compatible process output mass; keep carrier and route separate | metered_or_allocated_utility; compatible_output_mass; carrier; route | utility per process output or reference flow | eu-pef-2021-2279 |
 | `calc_wet_route_water_balance` | `wet_route` | wastewater = measured discharge when available; otherwise wash-water input - separately measured retained water - separately measured evaporation or other documented output | wash_water_quantity; measured_discharge; retained_water; evaporation_or_other_output | wet-route wastewater quantity with method flag |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

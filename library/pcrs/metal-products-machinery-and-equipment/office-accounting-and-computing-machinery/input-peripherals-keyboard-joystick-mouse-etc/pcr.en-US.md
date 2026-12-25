@@ -94,7 +94,7 @@ inclusion_condition: When this ABS housing is fitted; identify one part number a
 - Amount rule: Net issued housing mass, including rejected housings.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -109,7 +109,7 @@ inclusion_condition: When a purchased populated board is fitted; specify control
 - Amount rule: Net issued populated-board mass; do not add its mounted components again.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -124,7 +124,7 @@ inclusion_condition: Mechanical keyboard route, when separately purchased.
 - Amount rule: Net issued switch subassembly mass from count and measured part mass.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -139,7 +139,7 @@ inclusion_condition: Membrane keyboard route, when separately purchased.
 - Amount rule: Net issued membrane mass.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -154,7 +154,7 @@ inclusion_condition: Joystick route; supplied as one identified electromechanica
 - Amount rule: Net issued axis mechanism mass; declare included potentiometer or magnetic sensor.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -169,7 +169,7 @@ inclusion_condition: Optical mouse route only when sensor module is not included
 - Amount rule: Net issued module mass.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -184,7 +184,7 @@ inclusion_condition: Wired peripheral or included charging cable.
 - Amount rule: Net issued cable mass; include connectors in the cable assembly boundary.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -199,7 +199,7 @@ inclusion_condition: Rechargeable model with a supplied lithium-ion battery.
 - Amount rule: Net issued battery mass with chemistry, capacity and pack boundary.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -214,7 +214,7 @@ inclusion_condition: Model supplied with AA alkaline batteries.
 - Amount rule: Net issued cell count per accepted output kg; retain measured cell mass for BOM reconciliation. Replacements during use are outside this production package.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -229,7 +229,7 @@ inclusion_condition: When screw fastening is used.
 - Amount rule: Net issued screw mass; record steel grade and coating.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -244,7 +244,7 @@ inclusion_condition: All assembly, test and packing operations supplied with ele
 - Amount rule: Metered line electricity plus justified share of supporting electricity, divided by accepted output mass.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -259,7 +259,7 @@ inclusion_condition: When a corrugated carton is used for shipment.
 - Amount rule: Net issued carton mass including packing losses; exclude it from product net mass.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -273,12 +273,14 @@ inclusion_condition: When a corrugated carton is used for shipment.
 
 inclusion_condition: One declared peripheral model per dataset; one physical finished product exchange, never a mix of device functions.
 
+Output measurement — 1 kg accepted net finished-device output; supplied battery and integral cable included, retail carton excluded.
+
 - Selected flow: Input peripherals (keyboard, joystick, mouse etc.) `fc64e9b7-ebef-47f8-a44c-25b47d5a3a32`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg accepted net finished-device output; supplied battery and integral cable included, retail carton excluded.
+- Amount rule: 1 kg
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -295,7 +297,7 @@ inclusion_condition: When failed boards are removed and sent off site.
 - Amount rule: Weighed board waste sent to the identified treatment operator.
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1 kg net accepted finished devices of the declared model
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -310,11 +312,13 @@ inclusion_condition: When failed boards are removed and sent off site.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_assembly | assembly | Components, electricity, accepted output and board waste | BOM; stock ledger; meter; test log; waste transfer | model; part_id; issued/returned counts; kg/item; opening/closing stocks; meter readings; test time; accepted count/net mass; rejected count; waste kg; supplier boundary | Weigh representative parts with calibrated balance; reconcile material ledger, accepted-device tests and waste tickets; submeter electricity | kg; item; kWh; station-hour | Each production lot; meter at shift boundaries | Declare consecutive production period covering normal load, changeovers and rejects; justify representativeness | Named assembly site and declared model revision | Sum net consumption and attributable energy over same period; divide by accepted net output kg | Calibration; invoices; BOM revision; acceptance tests; meter logs; supplier declarations; waste tickets |
+| cp_assembly | assembly | Components, electricity, accepted output and board waste | BOM; stock ledger; meter; test log; waste transfer | model; part_id; issued/returned counts; kg/item; opening/closing stocks; meter readings; test time; accepted count/net mass; rejected count; waste kg; supplier boundary | Weigh representative parts with calibrated balance; reconcile material ledger, accepted-device tests and waste tickets; submeter electricity. Sum net consumption and attributable energy over same period; divide by accepted net output kg | kg; item; kWh; station-hour | Each production lot; meter at shift boundaries | Declare consecutive production period covering normal load, changeovers and rejects; justify representativeness | Named assembly site and declared model revision | per 1 kg reference flow | Calibration; invoices; BOM revision; acceptance tests; meter logs; supplier declarations; waste tickets |
 
 ### Calculation Rules
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of accepted meat, excluding separately inventoried packaging and non-meat co-products."
   how_well: "Meets the declared food-safety, inspection, temperature, species, cut, bone-status, and packaging specification and has not been frozen."
   how_long_or_cycle: "One slaughter and processing output at factory gate; no retail shelf-life, cooking yield, or consumption claim."
-  reference_flow_link: "reference_meat_output in process p5_packaging_storage."
+  reference_flow_link: "reference_meat_output"
 system_boundary:
   rules:
     - rule_id: boundary_rule_1
@@ -55,7 +55,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use traceable upstream datasets for animal rearing, inbound transport, utilities, fuels, chemicals, refrigeration, packaging, and externally treated wastes."
   disclosure: "Declare species, starting condition, slaughter and product route, temperature state, cut and bone status, co-product destinations, waste treatment, sanitation, wastewater boundary, allocation, exclusions, upstream datasets, and data gaps."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Meat of camels and camelids, fresh or chilled"
     uuid: "43edde93-b716-4329-93a4-2eb708e1e7e3"
@@ -179,14 +179,14 @@ process_inventory:
           name: "Live camelid for slaughter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured net mass from animal, lot, scale, issue, or transfer records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p1_reception_records
@@ -198,14 +198,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Metered process-water volume or complete site water total allocated by the documented physical rule."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p1_reception_records
@@ -217,14 +217,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Sub-metered use or complete meter total allocated with the documented physical driver."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p1_reception_records
@@ -236,14 +236,14 @@ process_inventory:
           name: "Low-sulphur diesel fuel"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured fuel quantity converted with a documented net calorific value and assigned to the process."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p1_reception_records
@@ -261,14 +261,14 @@ process_inventory:
           name: "Stunned camelid for slaughter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured accepted mass transferred to the next foreground process."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p1_reception_records
@@ -281,14 +281,14 @@ process_inventory:
           name: "Camelid manure"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured segregated waste-transfer mass by named material and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p1_reception_records
@@ -300,14 +300,14 @@ process_inventory:
           name: "Waste straw bedding"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured segregated waste-transfer mass by named material and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p1_reception_records
@@ -319,14 +319,14 @@ process_inventory:
           name: "Dead-on-arrival camelid carcass"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured segregated waste-transfer mass by named material and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p1_reception_records
@@ -339,14 +339,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p1_reception_records
@@ -358,14 +358,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg stunned live animal."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg stunned live animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p1_reception_records
@@ -381,14 +381,14 @@ process_inventory:
           name: "Stunned camelid for slaughter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured net mass from animal, lot, scale, issue, or transfer records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -400,14 +400,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Metered process-water volume or complete site water total allocated by the documented physical rule."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -419,14 +419,14 @@ process_inventory:
           name: "Hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Metered delivered hot-water energy or calculated energy from measured volume and temperature difference."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -438,14 +438,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Sub-metered use or complete meter total allocated with the documented physical driver."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -457,14 +457,14 @@ process_inventory:
           name: "Steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Metered delivered steam energy or calculated energy from measured mass and documented steam conditions."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -476,14 +476,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured fuel quantity converted with a documented net calorific value and assigned to the process."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -495,14 +495,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured fuel quantity converted with a documented net calorific value and assigned to the process."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -520,14 +520,14 @@ process_inventory:
           name: "Hot dressed camelid carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured accepted mass transferred to the next foreground process."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -539,14 +539,14 @@ process_inventory:
           name: "Camelid blood"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -558,14 +558,14 @@ process_inventory:
           name: "Camelid hide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -577,14 +577,14 @@ process_inventory:
           name: "Camelid slaughter fat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -596,14 +596,14 @@ process_inventory:
           name: "Edible camelid liver"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -615,14 +615,14 @@ process_inventory:
           name: "Edible camelid heart"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -634,14 +634,14 @@ process_inventory:
           name: "Edible camelid kidney"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -653,14 +653,14 @@ process_inventory:
           name: "Inedible camelid viscera"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -673,14 +673,14 @@ process_inventory:
           name: "Camelid digestive tract contents"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated waste-transfer mass by named material and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -692,14 +692,14 @@ process_inventory:
           name: "Condemned camelid tissue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured segregated waste-transfer mass by named material and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -711,14 +711,14 @@ process_inventory:
           name: "Untreated wastewater from camelid slaughter"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured volume of this named wastewater stream at the stated process or treatment boundary."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p2_slaughter_records
@@ -731,14 +731,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -750,14 +750,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -769,14 +769,14 @@ process_inventory:
           name: "Non-methane volatile organic compounds to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg hot dressed carcass."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg hot dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p2_slaughter_records
@@ -792,14 +792,14 @@ process_inventory:
           name: "Hot dressed camelid carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Measured net mass from animal, lot, scale, issue, or transfer records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p3_chilling_records
@@ -811,14 +811,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Sub-metered use or complete meter total allocated with the documented physical driver."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p3_chilling_records
@@ -830,14 +830,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Metered process-water volume or complete site water total allocated by the documented physical rule."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p3_chilling_records
@@ -849,14 +849,14 @@ process_inventory:
           name: "Refrigerant R-717 ammonia"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Opening inventory plus purchases minus closing inventory, recovered amount, and documented transfers."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p3_chilling_records
@@ -868,14 +868,14 @@ process_inventory:
           name: "Refrigerant R-404A"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Opening inventory plus purchases minus closing inventory, recovered amount, and documented transfers."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p3_chilling_records
@@ -893,14 +893,14 @@ process_inventory:
           name: "Chilled dressed camelid carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Measured accepted mass transferred to the next foreground process."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p3_chilling_records
@@ -913,14 +913,14 @@ process_inventory:
           name: "Wastewater from camelid carcass chilling"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Measured volume of this named wastewater stream at the stated process or treatment boundary."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p3_chilling_records
@@ -932,14 +932,14 @@ process_inventory:
           name: "Condemned chilled camelid carcass"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Measured segregated waste-transfer mass by named material and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p3_chilling_records
@@ -952,14 +952,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p3_chilling_records
@@ -971,14 +971,14 @@ process_inventory:
           name: "Refrigerant R-404A to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg chilled dressed carcass."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg chilled dressed carcass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p3_chilling_records
@@ -994,14 +994,14 @@ process_inventory:
           name: "Chilled dressed camelid carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured net mass from animal, lot, scale, issue, or transfer records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p4_cutting_records
@@ -1013,14 +1013,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Sub-metered use or complete meter total allocated with the documented physical driver."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p4_cutting_records
@@ -1032,14 +1032,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Metered process-water volume or complete site water total allocated by the documented physical rule."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p4_cutting_records
@@ -1057,14 +1057,14 @@ process_inventory:
           name: "Unpacked chilled camelid meat cuts"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured accepted mass transferred to the next foreground process."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p4_cutting_records
@@ -1076,14 +1076,14 @@ process_inventory:
           name: "Camelid bones"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p4_cutting_records
@@ -1095,14 +1095,14 @@ process_inventory:
           name: "Camelid fat trimmings"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p4_cutting_records
@@ -1115,14 +1115,14 @@ process_inventory:
           name: "Condemned camelid meat"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured segregated waste-transfer mass by named material and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p4_cutting_records
@@ -1134,14 +1134,14 @@ process_inventory:
           name: "Wastewater from camelid meat cutting"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured volume of this named wastewater stream at the stated process or treatment boundary."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_p4_cutting_records
@@ -1154,14 +1154,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p4_cutting_records
@@ -1173,14 +1173,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination."
+          description: "Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination. Source basis — per kg unpacked fresh or chilled meat."
           amount:
             expression: "Measured release or calculated load from monitored activity data and a documented factor or concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked fresh or chilled meat"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_p4_cutting_records
@@ -1202,7 +1202,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1221,7 +1221,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1240,7 +1240,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1259,7 +1259,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1278,7 +1278,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1297,7 +1297,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1316,7 +1316,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1335,7 +1335,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1354,7 +1354,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1373,7 +1373,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1393,14 +1393,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "43edde93-b716-4329-93a4-2eb708e1e7e3"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg in Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This is the accepted factory-gate reference product. It excludes frozen meat, edible or inedible offal, and separately inventoried packaging mass."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  in Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This is the accepted factory-gate reference product. It excludes frozen meat, edible or inedible offal, and separately inventoried packaging mass. Output measurement — exactly 1 kg net mass of accepted fresh or chilled meat."
           amount:
-            expression: "exactly 1 kg net mass of accepted fresh or chilled meat."
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -1418,7 +1418,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1437,7 +1437,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1456,7 +1456,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1475,7 +1475,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1494,7 +1494,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1514,7 +1514,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1533,7 +1533,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1556,7 +1556,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1575,7 +1575,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1594,7 +1594,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1613,7 +1613,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1632,7 +1632,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1651,7 +1651,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1670,7 +1670,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1689,7 +1689,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1716,7 +1716,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1735,7 +1735,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1755,7 +1755,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1778,7 +1778,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1797,7 +1797,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1816,7 +1816,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1836,7 +1836,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1855,7 +1855,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1874,7 +1874,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1893,7 +1893,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1918,7 +1918,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1937,7 +1937,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1956,7 +1956,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1976,7 +1976,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1995,7 +1995,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2014,7 +2014,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2033,7 +2033,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2075,84 +2075,84 @@ dataset_production:
       flow_role: "live animals, utilities, manure, bedding, mortalities, emissions"
       record_type: "receipt; scale; lairage; fuel and meter logs"
       raw_fields: "species; lot; count; live_mass; receipt_time; water; electricity; diesel; manure; bedding; mortality"
-      collection_method: "Match accepted animals and reception records to stunned-animal output."
+      collection_method: "Match accepted animals and reception records to stunned-animal output. Aggregate by species/class and reconcile count/mass."
       unit: "kg; count; m3; kWh; MJ"
       frequency: "receipt and shift"
       temporal_coverage: "representative declared period"
       site_scope: "all reception/stunning areas"
-      aggregation_rule: "Aggregate by species/class and reconcile count/mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scale; traceability; meters"
     - protocol_id: cp_p2_slaughter_records
       process_id: "p2_slaughter_dressing"
       flow_role: "animal, utilities, carcass, co-products, waste, wastewater, emissions"
       record_type: "slaughter lot; scales; inspection; transfers"
       raw_fields: "lot; count; live_mass; hot_mass; each_output_mass; destination; utilities; wastewater; emission activity"
-      collection_method: "Link each lot to carcass, every co-product, condemnation, and utility record."
+      collection_method: "Link each lot to carcass, every co-product, condemnation, and utility record. Reconcile lot mass before normalization."
       unit: "kg; count; m3; kWh; MJ"
       frequency: "lot and shift"
       temporal_coverage: "representative declared period"
       site_scope: "all slaughter/dressing lines"
-      aggregation_rule: "Reconcile lot mass before normalization."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales/meters; inspection; receipts; balance"
     - protocol_id: cp_p3_chilling_records
       process_id: "p3_carcass_chilling"
       flow_role: "carcass, refrigeration, water, rejects, wastewater, emissions"
       record_type: "scales; temperature; meter; service"
       raw_fields: "lot; hot_mass; chilled_mass; time; temperature; electricity; water; refrigerant; reject; wastewater"
-      collection_method: "Match mass and temperature history to refrigeration records."
+      collection_method: "Match mass and temperature history to refrigeration records. Normalize to accepted chilled mass."
       unit: "kg; Celsius; kWh; m3"
       frequency: "lot and continuous temperature"
       temporal_coverage: "representative declared period"
       site_scope: "all chill rooms"
-      aggregation_rule: "Normalize to accepted chilled mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale; logger; meter; service record"
     - protocol_id: cp_p4_cutting_records
       process_id: "p4_cutting_deboning"
       flow_role: "carcass, utilities, meat, bones, fat, rejects, wastewater"
       record_type: "cutting lot; cut sheet; scales; meters"
       raw_fields: "lot; input; cuts; bones; fat; condemned; water; electricity; wastewater"
-      collection_method: "Reconcile each cutting lot by form and bone status."
+      collection_method: "Reconcile each cutting lot by form and bone status. Aggregate compatible cuts after lot balance."
       unit: "kg; kWh; m3"
       frequency: "lot and shift"
       temporal_coverage: "representative declared period"
       site_scope: "all cutting rooms"
-      aggregation_rule: "Aggregate compatible cuts after lot balance."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scales/meters; cut sheet; inspection"
     - protocol_id: cp_p5_packaging_records
       process_id: "p5_packaging_storage"
       flow_role: "meat, refrigeration, packaging, reject, waste, reference output"
       record_type: "packing lot; scale; specs; cold-store meters"
       raw_fields: "lot; product_form; net_mass; each_packaging_mass; accepted; reject; electricity; refrigerant; temperature"
-      collection_method: "Match packed lot and cold-store records to accepted net output."
+      collection_method: "Match packed lot and cold-store records to accepted net output. Normalize to exactly 1 kg net meat."
       unit: "kg; kWh; Celsius"
       frequency: "lot and continuous temperature"
       temporal_coverage: "representative declared period"
       site_scope: "all packing/cold storage"
-      aggregation_rule: "Normalize to exactly 1 kg net meat."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale; specs; logger; service record"
     - protocol_id: cp_p6_sanitation_records
       process_id: "p6_cleaning_sanitation"
       flow_role: "water, heat, utilities, chemicals, wastewater"
       record_type: "schedule; chemical issue; meters; concentration"
       raw_fields: "area; cycle; water; hot_water; steam; electricity; gas; each solution; concentration; wastewater"
-      collection_method: "Match sanitation cycles to serviced areas and lots."
+      collection_method: "Match sanitation cycles to serviced areas and lots. Calculate active chemical mass and allocate by verified cleaning driver."
       unit: "kg; m3; kWh; MJ"
       frequency: "sanitation cycle"
       temporal_coverage: "representative declared period"
       site_scope: "all serviced areas"
-      aggregation_rule: "Calculate active chemical mass and allocate by verified cleaning driver."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sign-off; SDS; concentration; meters"
     - protocol_id: cp_p7_wastewater_records
       process_id: "p7_wastewater_treatment"
       flow_role: "wastewater, chemicals, electricity, effluent, screenings, sludge, water emissions"
       record_type: "flow meter; treatment log; issue; samples"
       raw_fields: "source; volume; electricity; chemical; effluent; screenings; sludge; COD; N; P; TSS"
-      collection_method: "Keep source streams separate and reconcile treatment output and loads."
+      collection_method: "Keep source streams separate and reconcile treatment output and loads. Calculate loads from matched flow/concentration."
       unit: "m3; kg; kWh"
       frequency: "continuous flow and sampling"
       temporal_coverage: "representative declared period"
       site_scope: "on-site treatment"
-      aggregation_rule: "Calculate loads from matched flow/concentration."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; lab QA; custody; balance"
   calculation_rules:
     - id: calc_reference_normalization
@@ -2243,6 +2243,15 @@ dataset_production:
       output: "burden share"
       source_ids:
         - ec-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "animals and product"
@@ -2354,19 +2363,19 @@ data_sources:
     used_for: "Product inventory, company data, complete LCI, allocation, transparency, quality, and validation."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:60b10903714da14eda33c9e8bd0d2b6c28b2e8bf60231674f804b8a0505d8e9d"
+  source_sha256: "sha256:4142849aae1023b9b2994bf5929413ea5f4613c182aea151a2d5e7b5a619de86"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5091"
+    - unit_id: "normative_5132"
       family: "system_boundary"
       span:
         start:
-          offset: 5091
-          line: 58
+          offset: 5132
+          line: 60
           column: 1
         end:
-          offset: 7781
-          line: 80
+          offset: 7822
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Live camel or camelid accepted at the slaughterhouse gate with declared species, count, live mass, condition, supplier, and receipt time. |\n| starting_condition_role | The live animal is the first foreground product input; animal rearing and inbound transport remain represented by traceable upstream datasets. |\n| product_classification_scope | Fresh or chilled camel and camelid meat in the reviewed semantic scope corresponding exactly to CPC 3.0 code 21117. |\n| recursive_input_rule | If fresh or chilled camelid meat in the same category enters for further cutting or packing, record one supplier product input with its supplier dataset and do not recursively recreate upstream slaughter processes. |\n| upstream_dataset_requirement | Use traceable upstream datasets for animal rearing, inbound transport, utilities, fuels, chemicals, refrigeration, packaging, and externally treated wastes. |\n| disclosure | Declare species, starting condition, slaughter and product route, temperature state, cut and bone status, co-product destinations, waste treatment, sanitation, wastewater boundary, allocation, exclusions, upstream datasets, and data gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_rule_1` | foreground slaughterhouse | Include applicable reception, stunning, slaughter, bleeding, dressing, evisceration, inspection, chilling, cutting, packaging, sanitation, refrigeration, wastewater, direct waste, and emission operations. | jrc-sa-bref-2024 |\n| `boundary_rule_2` | category scope | Require camel or camelid meat in fresh or chilled state; frozen meat and offal are outside the reference-product scope. | un-cpc-3-0 |\n| `boundary_rule_3` | upstream boundary | Keep animal rearing and inbound transport outside the slaughterhouse foreground and connect them through traceable upstream datasets. | ec-pef-method-2021 |\n| `boundary_rule_4` | downstream boundary | Exclude distribution, retail, cooking, consumption, and end-of-life unless a downstream lifecyclemodel adds them transparently without double counting. | ec-pef-method-2021 |\n| `boundary_rule_5` | co-products and wastes | Keep blood, hide, fat, each edible organ, inedible viscera, bones, digestive contents, condemned material, wastewater, sludge, and packaging waste individually visible with destination and status. | jrc-sa-bref-2024 |\n| `boundary_rule_6` | completeness | Record all applicable raw materials, energy, products, co-products, wastes, and direct emissions to air and water; unresolved UUIDs do not justify omission. | ec-pef-method-2021 |\n\n"
       headings:
@@ -2385,12 +2394,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5091
-              line: 58
+              offset: 5132
+              line: 60
               column: 1
             end:
-              offset: 5112
-              line: 58
+              offset: 5153
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2405,16 +2414,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_80479"
+    - unit_id: "normative_82514"
       family: "allocation"
       span:
         start:
-          offset: 80479
-          line: 1616
+          offset: 82514
+          line: 1722
           column: 1
         end:
-          offset: 81867
-          line: 1626
+          offset: 83902
+          line: 1732
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | foreground processes | Avoid allocation by separate metering, batch tracing, process subdivision, and direct mass assignment whenever records permit. | ec-pef-method-2021 |\n| `allocation_rule_2` | edible and non-edible outputs | Record mass, legal or food status, destination, and revenue for reference meat, each edible organ, blood, hide, fat, bones, viscera, and condemned material before allocation. | jrc-sa-bref-2024; ec-pef-method-2021 |\n| `allocation_rule_3` | physically attributable burdens | Assign operations and resources directly when a physical causal relationship is documented, such as cutting energy to the actual cut route or packaging to packed meat. | ec-pef-method-2021 |\n| `allocation_rule_4` | residual multifunctionality | When subdivision and physical causality cannot resolve multifunctionality, use a documented PEF-consistent allocation basis supported by contemporaneous market values; disclose prices, averaging period, shares, and sensitivity. | ec-pef-method-2021 |\n| `allocation_rule_5` | waste and recovery | Keep gross inputs, internal recovery, exported co-products, wastes, and final outputs visible; do not apply avoided-burden credits unless a downstream model explicitly requires them. | ec-pef-method-2021 |\n\n"
       headings:
@@ -2433,12 +2442,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 80479
-              line: 1616
+              offset: 82514
+              line: 1722
               column: 1
             end:
-              offset: 80519
-              line: 1616
+              offset: 82554
+              line: 1722
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2453,16 +2462,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_89323"
+    - unit_id: "normative_92065"
       family: "validation"
       span:
         start:
-          offset: 89323
-          line: 1668
+          offset: 92065
+          line: 1775
           column: 1
         end:
-          offset: 91181
-          line: 1684
+          offset: 93923
+          line: 1791
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | reference identity | Require exactly the verified product-flow, Mass-property, Units-of-mass UUIDs, and kg. |  |\n| `validation_rule_2` | scope | Require camel or camelid meat in fresh or chilled state; reject frozen meat and offal as reference product. | un-cpc-3-0 |\n| `validation_rule_3` | reference amount | Require exactly 1 kg accepted net meat and separate packaging and co-products. | ec-pef-method-2021 |\n| `validation_rule_4` | process coverage | Include actual reception, slaughter, dressing, chilling, cutting, packaging, sanitation, refrigeration, wastewater, waste, and emissions. | jrc-sa-bref-2024 |\n| `validation_rule_5` | atomic inventory | Reject collection labels and combined utilities, fuels, refrigerants, chemicals, packaging, co-products, wastes, or emissions. |  |\n| `validation_rule_6` | balances | Require compatible slaughter, chilling, and cutting balances with disclosed residuals. | jrc-sa-bref-2024 |\n| `validation_rule_7` | allocation | Verify subdivision, assignments, basis, totals, shares, prices, period, and sensitivity. | ec-pef-method-2021 |\n| `validation_rule_8` | temperature | Require point, criterion, monitoring, release status, and confirmation product was not frozen. | un-cpc-3-0; jrc-sa-bref-2024 |\n| `validation_rule_9` | wastewater | Require each source stream, boundary, volume, sampling basis, and separate pollutant loads. | jrc-sa-bref-2024 |\n| `validation_rule_10` | evidence gaps | Reject invented quantities and unconfirmed UUIDs; keep absent values as collection requirements. | ec-pef-method-2021 |\n| `validation_rule_11` | double counting | Do not duplicate rearing, inbound transport, upstream materials, external waste treatment, or downstream stages. | ec-pef-method-2021 |\n\n"
       headings:
@@ -2481,12 +2490,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 89323
-              line: 1668
+              offset: 92065
+              line: 1775
               column: 1
             end:
-              offset: 89345
-              line: 1668
+              offset: 92087
+              line: 1775
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2505,337 +2514,337 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 6430
-          line: 73
+          offset: 6471
+          line: 75
           column: 1
         end:
-          offset: 6705
-          line: 73
+          offset: 6746
+          line: 75
           column: 276
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 6706
-          line: 74
+          offset: 6747
+          line: 76
           column: 1
         end:
-          offset: 6879
-          line: 74
+          offset: 6920
+          line: 76
           column: 174
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 6880
-          line: 75
+          offset: 6921
+          line: 77
           column: 1
         end:
-          offset: 7078
-          line: 75
+          offset: 7119
+          line: 77
           column: 199
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 7079
-          line: 76
+          offset: 7120
+          line: 78
           column: 1
         end:
-          offset: 7297
-          line: 76
+          offset: 7338
+          line: 78
           column: 219
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 7298
-          line: 77
+          offset: 7339
+          line: 79
           column: 1
         end:
-          offset: 7562
-          line: 77
+          offset: 7603
+          line: 79
           column: 265
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 7563
-          line: 78
+          offset: 7604
+          line: 80
           column: 1
         end:
-          offset: 7779
-          line: 78
+          offset: 7820
+          line: 80
           column: 217
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_80479"
+      unit_id: "normative_82514"
       source_span:
         start:
-          offset: 80592
-          line: 1620
+          offset: 82627
+          line: 1726
           column: 1
         end:
-          offset: 80788
-          line: 1620
+          offset: 82823
+          line: 1726
           column: 197
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_80479"
+      unit_id: "normative_82514"
       source_span:
         start:
-          offset: 80789
-          line: 1621
+          offset: 82824
+          line: 1727
           column: 1
         end:
-          offset: 81060
-          line: 1621
+          offset: 83095
+          line: 1727
           column: 272
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_80479"
+      unit_id: "normative_82514"
       source_span:
         start:
-          offset: 81061
-          line: 1622
+          offset: 83096
+          line: 1728
           column: 1
         end:
-          offset: 81309
-          line: 1622
+          offset: 83344
+          line: 1728
           column: 249
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_80479"
+      unit_id: "normative_82514"
       source_span:
         start:
-          offset: 81310
-          line: 1623
+          offset: 83345
+          line: 1729
           column: 1
         end:
-          offset: 81614
-          line: 1623
+          offset: 83649
+          line: 1729
           column: 305
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_80479"
+      unit_id: "normative_82514"
       source_span:
         start:
-          offset: 81615
-          line: 1624
+          offset: 83650
+          line: 1730
           column: 1
         end:
-          offset: 81865
-          line: 1624
+          offset: 83900
+          line: 1730
           column: 251
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 89418
-          line: 1672
+          offset: 92160
+          line: 1779
           column: 1
         end:
-          offset: 89554
-          line: 1672
+          offset: 92296
+          line: 1779
           column: 137
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 89555
-          line: 1673
+          offset: 92297
+          line: 1780
           column: 1
         end:
-          offset: 89709
-          line: 1673
+          offset: 92451
+          line: 1780
           column: 155
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 89710
-          line: 1674
+          offset: 92452
+          line: 1781
           column: 1
         end:
-          offset: 89854
-          line: 1674
+          offset: 92596
+          line: 1781
           column: 145
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 89855
-          line: 1675
+          offset: 92597
+          line: 1782
           column: 1
         end:
-          offset: 90056
-          line: 1675
+          offset: 92798
+          line: 1782
           column: 202
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 90057
-          line: 1676
+          offset: 92799
+          line: 1783
           column: 1
         end:
-          offset: 90231
-          line: 1676
+          offset: 92973
+          line: 1783
           column: 175
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 90232
-          line: 1677
+          offset: 92974
+          line: 1784
           column: 1
         end:
-          offset: 90374
-          line: 1677
+          offset: 93116
+          line: 1784
           column: 143
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 90375
-          line: 1678
+          offset: 93117
+          line: 1785
           column: 1
         end:
-          offset: 90523
-          line: 1678
+          offset: 93265
+          line: 1785
           column: 149
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 90524
-          line: 1679
+          offset: 93266
+          line: 1786
           column: 1
         end:
-          offset: 90689
-          line: 1679
+          offset: 93431
+          line: 1786
           column: 166
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 90690
-          line: 1680
+          offset: 93432
+          line: 1787
           column: 1
         end:
-          offset: 90839
-          line: 1680
+          offset: 93581
+          line: 1787
           column: 150
     - pointer: "/validation_rules/9"
       rule_id: "validation_rule_10"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 90840
-          line: 1681
+          offset: 93582
+          line: 1788
           column: 1
         end:
-          offset: 91000
-          line: 1681
+          offset: 93742
+          line: 1788
           column: 161
     - pointer: "/validation_rules/10"
       rule_id: "validation_rule_11"
       identity_kind: "explicit"
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 91001
-          line: 1682
+          offset: 93743
+          line: 1789
           column: 1
         end:
-          offset: 91179
-          line: 1682
+          offset: 93921
+          line: 1789
           column: 179
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 5091
-          line: 58
+          offset: 5132
+          line: 60
           column: 1
         end:
-          offset: 5112
-          line: 58
+          offset: 5153
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5091"
+      unit_id: "normative_5132"
       source_span:
         start:
-          offset: 5140
-          line: 62
+          offset: 5181
+          line: 64
           column: 1
         end:
-          offset: 6357
-          line: 69
+          offset: 6398
+          line: 71
           column: 256
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_80479"
+      unit_id: "normative_82514"
       source_span:
         start:
-          offset: 80479
-          line: 1616
+          offset: 82514
+          line: 1722
           column: 1
         end:
-          offset: 80519
-          line: 1616
+          offset: 82554
+          line: 1722
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_89323"
+      unit_id: "normative_92065"
       source_span:
         start:
-          offset: 89323
-          line: 1668
+          offset: 92065
+          line: 1775
           column: 1
         end:
-          offset: 89345
-          line: 1668
+          offset: 92087
+          line: 1775
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2844,5 +2853,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:60b10903714da14eda33c9e8bd0d2b6c28b2e8bf60231674f804b8a0505d8e9d"
-  generated_content_sha256: "sha256:93995e4d0816d0bdffd588994875bb5ab27e79940821415de36e88bcdb1f1a07"
+    sha256: "sha256:4142849aae1023b9b2994bf5929413ea5f4613c182aea151a2d5e7b5a619de86"
+  generated_content_sha256: "sha256:e05df5c5f4a8c5de8f46256e2dc9be2d89d6d3af933b7b5192a83c627336c69f"

@@ -33,11 +33,11 @@ The rule does not cover carded-wool fabrics, fabrics below the 85% threshold, kn
 | How much | 1,000 kg net fabric mass at the reporting mill gate, excluding packaging mass |
 | How well | Wool plus fine animal hair is at least 85% of total fibre mass after removal of non-fibrous matter; declared construction, mass per area, finish, and quality grade |
 | How long or cycle | One continuous 12-month reporting period representative of normal operation |
-| reference_flow_link | Mill-gate mass of conforming saleable fabric after inspection |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Woven fabrics of combed wool or of combed fine animal hair, containing 85% or more by weight of wool or fine animal hair `0b5c66df-5a09-41f4-8e09-39c43dd16a76` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The rule does not cover carded-wool fabrics, fabrics below the 85% threshold, kn
 | Required qualifiers | dry or declared conditioned mass basis; wool and fine-animal-hair species and fibre shares; identity and share of every other fibre; woven construction; mass per unit area; greige, dyed, washed or otherwise finished state; moisture/conditioning method; quality grade; site and geography; reporting period; packaging inclusion status |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — Mill-gate mass of conforming saleable fabric after inspection
 
 ## 4. Measurement and Unit Rules
 
@@ -98,13 +100,15 @@ When constructing a foreground data package, every required qualifier must be de
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Combed wool yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed received or issued mass attributable to conforming production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -113,13 +117,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Combed fine animal hair yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed received or issued mass; zero only when the declared recipe contains no fine-animal-hair yarn
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `unsd-cpc-3-0-2025`
@@ -128,13 +134,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity attributable to warping, loom operation, local extraction, and internal handling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -143,13 +151,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered water used to prepare warp size; mark not applicable only when no aqueous sizing is performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -158,13 +168,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Liquid paraffin
 - Flow property / unit: Mass / kg
 - Amount rule: Issued mass used for wool warp dressing; mark not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -173,13 +185,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Starch sizing agent
 - Flow property / unit: Mass / kg
 - Amount rule: Issued dry-equivalent mass; mark not applicable when this agent is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -188,13 +202,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Polyvinyl alcohol sizing agent
 - Flow property / unit: Mass / kg
 - Amount rule: Issued dry-equivalent mass; mark not applicable when this agent is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -203,13 +219,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Synthetic ester loom lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory withdrawal minus documented recovery for loom lubrication
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -226,13 +244,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Greige combed wool or fine-animal-hair woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed accepted greige fabric transferred to finishing or final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -243,13 +263,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Waste combed wool yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed wool-yarn ends, loom waste, and rejected wool yarn leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -258,13 +280,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Waste combed fine animal hair yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed fine-hair-yarn ends and rejects leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -273,13 +297,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Waste greige woven wool or fine-animal-hair fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed selvedge, cuttings, and rejected greige fabric leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -296,13 +322,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Greige combed wool or fine-animal-hair woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed greige fabric entering included wet-finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -311,13 +339,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered intake to washing, dyeing, rinsing, fulling, and chemical finishing performed onsite
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -326,13 +356,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered heat in hot water when supplied across the process boundary; mark not applicable otherwise
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -341,13 +373,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for included wet-finishing, pumping, extraction, and drying equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -356,13 +390,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered steam energy when purchased across the boundary; mark not applicable otherwise
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -371,13 +407,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered lower-heating-value energy burned onsite for included finishing; mark not applicable when no natural gas is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -386,13 +424,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Acid dye
 - Flow property / unit: Mass / kg
 - Amount rule: Issued dry-equivalent mass when acid dyeing is performed; mark not applicable otherwise
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `roos-textile-chemical-inventory-2019`
@@ -401,13 +441,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Issued pure-substance-equivalent mass when used; mark not applicable otherwise
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `roos-textile-chemical-inventory-2019`
@@ -416,13 +458,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Sodium sulfate
 - Flow property / unit: Mass / kg
 - Amount rule: Issued pure-substance-equivalent mass when used; mark not applicable otherwise
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `roos-textile-chemical-inventory-2019`
@@ -431,13 +475,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Nonionic surfactant
 - Flow property / unit: Mass / kg
 - Amount rule: Issued active-substance-equivalent mass when used; mark not applicable otherwise
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `roos-textile-chemical-inventory-2019`
@@ -454,13 +500,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Finished combed wool or fine-animal-hair woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed accepted fabric transferred to final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -471,13 +519,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Spent sizing liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or volume-and-density-derived liquor sent offsite as waste; exclude liquor discharged as wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -486,13 +536,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Wool-fabric wet-processing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater discharged from included wet-finishing operations before or after treatment as explicitly declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -503,13 +555,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured COD concentration multiplied by measured discharge volume for the declared discharge point
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -518,13 +572,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Total nitrogen, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured total-nitrogen concentration multiplied by measured discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -533,13 +589,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Total phosphorus, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured total-phosphorus concentration multiplied by measured discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -548,13 +606,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Suspended solids, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured suspended-solids concentration multiplied by measured discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -563,13 +623,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Chloride, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured chloride concentration multiplied by measured discharge volume when chloride is relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -578,13 +640,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Sulfate, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured sulfate concentration multiplied by measured discharge volume when sulfate is relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -593,13 +657,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or natural-gas use multiplied by a documented fuel-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -608,13 +674,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or fuel use multiplied by a documented applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -623,13 +691,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Nitrogen monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or a documented split of measured nitrogen oxides
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -638,13 +708,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Nitrogen dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or a documented split of measured nitrogen oxides
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -653,13 +725,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load or natural-gas use multiplied by a documented sulfur-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -668,13 +742,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Particulate matter, less than 10 micrometres, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured PM10 stack load from included combustion or drying sources
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -683,13 +759,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg finished fabric output.
+
 - Selected flow: Formaldehyde, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack load when formaldehyde-containing finishes or thermal treatment make it relevant; mark not applicable only with chemical evidence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -704,13 +782,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Greige combed wool or fine-animal-hair woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed greige fabric entering final inspection; mark not applicable when wet finishing is included
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -719,13 +799,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Finished combed wool or fine-animal-hair woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed finished fabric entering final inspection; mark not applicable when the product is sold greige
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -734,13 +816,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or submeter-allocated electricity for inspection, rolling, cutting, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -749,13 +833,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Paper winding core
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or purchase-mass-derived paper cores used for the reference product; mark not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -764,13 +850,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or purchase-mass-derived film used for the reference product; mark not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -779,13 +867,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Corrugated cardboard box
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or purchase-mass-derived boxes used for the reference product; mark not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -802,13 +892,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Output measurement — 1,000 kg net conforming fabric after final inspection, excluding packaging mass. Source basis — 1,000 kg reference product output.
+
 - Selected flow: Woven fabrics of combed wool or of combed fine animal hair, containing 85% or more by weight of wool or fine animal hair `0b5c66df-5a09-41f4-8e09-39c43dd16a76`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1,000 kg net conforming fabric after final inspection, excluding packaging mass
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality`
 - Sources: `unsd-cpc-3-0-2025`, `iso-1833-4-2023`, `iso-3801-1977`
@@ -819,13 +911,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Waste combed wool or fine-animal-hair woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed inspection rejects and cutting losses leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -834,13 +928,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Waste paper winding core
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed paper winding-core waste leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -849,13 +945,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Waste corrugated cardboard box
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed corrugated cardboard-box waste leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -864,13 +962,15 @@ This card records only the named flow as one atomic exchange. It crosses the sta
 
 This card records only the named flow as one atomic exchange. It crosses the stated process boundary in the direction and flow type of its enclosing headings, and its quantity is obtained using the stated rule and collection protocol.
 
+Source basis — per kg reference product output.
+
 - Selected flow: Waste low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed polyethylene film waste leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reference product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -894,14 +994,14 @@ Any actual other fibre within the permitted remainder, fuel, refrigerant, chemic
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `weaving`; `wet_finishing` | yarn and internal fabric inputs | weighbridge, scale, ERP issue, recipe | material identity; supplier; lot; gross and tare mass; fibre composition; process destination | Reconcile received and issued mass by named material and lot | kg | per lot, monthly reconciliation | 12 consecutive months | reporting mill and included outsourced transfer | Sum by atomic material identity; no family-level aggregation | calibrated scale record; invoice; batch ticket; fibre certificate |
-| `cp_utility_meters` | all processes | electricity, process water, hot water, steam, natural gas | utility meter and invoice | opening and closing meter; meter multiplier; fuel heating value; submeter assignment | Read dedicated meters; allocate shared meters using documented causal drivers | kWh; m3; MJ | at least monthly | 12 consecutive months | included foreground operations | Sum readings by utility identity and process; preserve separate carriers | meter calibration; bills; meter map; allocation worksheet |
-| `cp_chemical_records` | `weaving`; `wet_finishing` | individual sizing, lubricant, dye, acid, salt, surfactant, and other chemicals | batch recipe and inventory record | product identity; CAS where available; concentration; batch issue; return; recovery | Reconcile stock movement and batch recipes; convert commercial products to active or pure equivalent as declared | kg | per batch, monthly reconciliation | 12 consecutive months | included foreground operations | Sum only identical products at the same declared concentration basis | SDS; technical data sheet; recipe; inventory ledger |
-| `cp_product_quality` | all processes | greige, finished, and reference fabric | roll inspection and laboratory record | roll mass; length; width; mass per area; fibre shares; moisture basis; grade; rejects | Weigh accepted transfers and test category-defining composition and fabric mass | kg; %; g/m2 | per lot with monthly reconciliation | 12 consecutive months | reporting mill | Sum accepted product by declared construction and finish; retain grade splits | calibrated scale; ISO-method test report; quality release |
-| `cp_waste_records` | all processes | each named solid or liquid waste | waste transfer and scale record | waste identity; container tare; mass; destination; treatment; recovery status | Weigh each waste stream or derive mass from volume and measured density | kg | per shipment, monthly reconciliation | 12 consecutive months | included foreground operations | Sum only identical waste identities and destinations | transfer note; scale ticket; contractor receipt |
-| `cp_wastewater_monitoring` | `wet_finishing` | wastewater volume and each named water pollutant | discharge meter and laboratory analysis | discharge point; treatment state; volume; sample time; concentration; method; detection limit | Meter discharge volume and analyse representative samples under the applicable permit or BAT monitoring plan | m3; mg/L; kg | continuous or per permit, at least annual for applicable substances | same 12-month production period | every included discharge point | Calculate each substance load separately; do not aggregate pollutants | laboratory accreditation; chain of custody; meter record; permit return |
-| `cp_air_emissions` | `wet_finishing` | each named combustion or finishing emission | stack test and fuel record | source; operating hours; stack flow; concentration; fuel amount; factor; oxidation basis | Use stack measurements where required; otherwise calculate from measured fuel with source- and fuel-specific documented factors | kg; Nm3; MJ | per permit and annual reconciliation | same 12-month production period | every included combustion, drying, or curing source | Calculate each substance separately by source, then sum identical substances | stack report; fuel certificate; meter; factor citation |
-| `cp_packaging_records` | `final_inspection_packaging` | each packaging component | packaging bill of materials and stock record | component identity; unit mass; units used; purchase and stock records | Weigh representative components and reconcile counts to packed rolls or lots | kg | per packaging specification, monthly reconciliation | 12 consecutive months | reporting mill | Sum each component separately; exclude packaging from reference-product mass | packaging specification; scale record; purchase ledger |
+| `cp_material_receipts` | `weaving`; `wet_finishing` | yarn and internal fabric inputs | weighbridge, scale, ERP issue, recipe | material identity; supplier; lot; gross and tare mass; fibre composition; process destination | Reconcile received and issued mass by named material and lot. Sum by atomic material identity; no family-level aggregation | kg | per lot, monthly reconciliation | 12 consecutive months | reporting mill and included outsourced transfer | per 1000 kg reference flow | calibrated scale record; invoice; batch ticket; fibre certificate |
+| `cp_utility_meters` | all processes | electricity, process water, hot water, steam, natural gas | utility meter and invoice | opening and closing meter; meter multiplier; fuel heating value; submeter assignment | Read dedicated meters; allocate shared meters using documented causal drivers. Sum readings by utility identity and process; preserve separate carriers | kWh; m3; MJ | at least monthly | 12 consecutive months | included foreground operations | per 1000 kg reference flow | meter calibration; bills; meter map; allocation worksheet |
+| `cp_chemical_records` | `weaving`; `wet_finishing` | individual sizing, lubricant, dye, acid, salt, surfactant, and other chemicals | batch recipe and inventory record | product identity; CAS where available; concentration; batch issue; return; recovery | Reconcile stock movement and batch recipes; convert commercial products to active or pure equivalent as declared. Sum only identical products at the same declared concentration basis | kg | per batch, monthly reconciliation | 12 consecutive months | included foreground operations | per 1000 kg reference flow | SDS; technical data sheet; recipe; inventory ledger |
+| `cp_product_quality` | all processes | greige, finished, and reference fabric | roll inspection and laboratory record | roll mass; length; width; mass per area; fibre shares; moisture basis; grade; rejects | Weigh accepted transfers and test category-defining composition and fabric mass. Sum accepted product by declared construction and finish; retain grade splits | kg; %; g/m2 | per lot with monthly reconciliation | 12 consecutive months | reporting mill | per 1000 kg reference flow | calibrated scale; ISO-method test report; quality release |
+| `cp_waste_records` | all processes | each named solid or liquid waste | waste transfer and scale record | waste identity; container tare; mass; destination; treatment; recovery status | Weigh each waste stream or derive mass from volume and measured density. Sum only identical waste identities and destinations | kg | per shipment, monthly reconciliation | 12 consecutive months | included foreground operations | per 1000 kg reference flow | transfer note; scale ticket; contractor receipt |
+| `cp_wastewater_monitoring` | `wet_finishing` | wastewater volume and each named water pollutant | discharge meter and laboratory analysis | discharge point; treatment state; volume; sample time; concentration; method; detection limit | Meter discharge volume and analyse representative samples under the applicable permit or BAT monitoring plan. Calculate each substance load separately; do not aggregate pollutants | m3; mg/L; kg | continuous or per permit, at least annual for applicable substances | same 12-month production period | every included discharge point | per 1000 kg reference flow | laboratory accreditation; chain of custody; meter record; permit return |
+| `cp_air_emissions` | `wet_finishing` | each named combustion or finishing emission | stack test and fuel record | source; operating hours; stack flow; concentration; fuel amount; factor; oxidation basis | Use stack measurements where required; otherwise calculate from measured fuel with source- and fuel-specific documented factors. Calculate each substance separately by source, then sum identical substances | kg; Nm3; MJ | per permit and annual reconciliation | same 12-month production period | every included combustion, drying, or curing source | per 1000 kg reference flow | stack report; fuel certificate; meter; factor citation |
+| `cp_packaging_records` | `final_inspection_packaging` | each packaging component | packaging bill of materials and stock record | component identity; unit mass; units used; purchase and stock records | Weigh representative components and reconcile counts to packed rolls or lots. Sum each component separately; exclude packaging from reference-product mass | kg | per packaging specification, monthly reconciliation | 12 consecutive months | reporting mill | per 1000 kg reference flow | packaging specification; scale record; purchase ledger |
 
 ### Calculation Rules
 
@@ -912,6 +1012,7 @@ Any actual other fibre within the permitted remainder, fuel, refrigerant, chemic
 | `calc_mass_balance` | each process and full foreground | input textile mass = accepted textile output + named textile wastes + measured stock change + documented moisture or sampling adjustment | yarn/fabric input; output; waste; stock; moisture basis | mass-balance residual and reconciliation | `iwto-wool-lca-guidelines-2016` |
 | `calc_wastewater_load` | each wastewater substance | load (kg) = concentration (mg/L) × discharge volume (m3) × 10^-3, with flow-weighted averaging when multiple samples represent the period | concentration; volume; sampling coverage | kg of one named substance | `ec-jrc-textiles-bref-2023` |
 | `calc_combustion_emissions` | onsite natural-gas combustion | emission (kg) = measured fuel energy × documented applicable emission factor; keep NO and NO2 separate or document the measured NOx split | fuel energy; substance-specific factor or stack result | kg of one named air substance | `ec-jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

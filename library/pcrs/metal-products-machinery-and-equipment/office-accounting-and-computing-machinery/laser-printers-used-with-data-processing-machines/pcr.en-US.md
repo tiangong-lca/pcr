@@ -33,7 +33,7 @@ The executable foreground route begins with purchased subassemblies and ends wit
 | How much | Declared manufacturing unit: 1 kg net printer product; disclose model-specific kg per device |
 | How well | Declared resolution, monochrome/colour capability, media size, duplex function and print speed; pass model acceptance test |
 | How long or cycle | One manufacturing cycle through factory release; service lifetime and page volume are not assumed |
-| reference_flow_link | Row printer; multiply per-kg inventory by measured kg/device for one device; mass equivalence is not functional equivalence |
+| reference_flow_link | `printer` |
 
 | Field | Value |
 | --- | --- |
@@ -45,6 +45,8 @@ The executable foreground route begins with purchased subassemblies and ends wit
 | Required qualifiers | Model; laser exposure technology; single-function status; colour capability; resolution; media size; print speed and test mode; duplex configuration; net kg/device; starter cartridge and toner fill; included accessories; packaging mass separately; factory and country; reporting period; purchased-component boundary |
 
 Declare every required qualifier in the foreground package. Net product mass includes the declared supplied cartridge and accessories but excludes shipping packaging and test paper.
+
+For one printer, multiply the inventory per kg by the measured net kg per device of the same configuration. Equal mass does not imply functional equivalence.
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Purchased engine crosses the assembly boundary; weigh net withdrawals with its d
 - Amount rule: Purchased engine crosses the assembly boundary; weigh net withdrawals with its documented included components.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom`
@@ -115,7 +117,7 @@ Weigh the separately purchased finished housing, including rejects; no resin sub
 - Amount rule: Weigh the separately purchased finished housing, including rejects; no resin substitution.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom`
@@ -131,7 +133,7 @@ Record net controller-board withdrawal mass; exclude boards already included in 
 - Amount rule: Record net controller-board withdrawal mass; exclude boards already included in the engine.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom`
@@ -147,7 +149,7 @@ Record the separately supplied complete power-supply mass and rating; exclude ov
 - Amount rule: Record the separately supplied complete power-supply mass and rating; exclude overlapping engine inventory.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom`
@@ -163,7 +165,7 @@ Record each physical cartridge with its declared toner fill and colour. Sum the 
 - Amount rule: Record each physical cartridge with its declared toner fill and colour. Sum the same exchange over the actual configuration; distinguish shipped starter units from test-only consumption and retain stocks.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom`
@@ -179,7 +181,7 @@ Record actual corrugated-box mass issued for shipping; packaging is outside net 
 - Amount rule: Record actual corrugated-box mass issued for shipping; packaging is outside net product mass.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom`
@@ -195,7 +197,7 @@ Measure test-paper consumption including retests; retain sheet size and grammage
 - Amount rule: Measure test-paper consumption including retests; retain sheet size and grammage.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_factory`
@@ -208,10 +210,10 @@ Meter assembly, test and packing electricity including attributable idle and ret
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Unit group: Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Meter assembly, test and packing electricity including attributable idle and retest energy; convert kWh to MJ.
+- Amount rule: 3.6 MJ/kWh × metered assembly, testing and packing electricity (kWh), including attributable idle time and retests, divided by accepted net printer mass (kg).
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_factory`
@@ -228,10 +230,10 @@ Accepted net product mass divided by the same accepted net mass is 1 kg referenc
 - Selected flow: Laser printers used with data processing machines `19a06db9-33d8-4f4d-b11a-3f43e6a4b2e1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Accepted net product mass divided by the same accepted net mass is 1 kg reference output; retain measured kg/device.
+- Amount rule: 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom`
@@ -249,7 +251,7 @@ Weigh segregated discarded test sheets with retained toner; reconcile retained s
 - Amount rule: Weigh segregated discarded test sheets with retained toner; reconcile retained samples and paper stocks.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -265,7 +267,7 @@ Weigh complete irreparable rejected printers leaving the factory; record cartrid
 - Amount rule: Weigh complete irreparable rejected printers leaving the factory; record cartridge removal and composition, excluding internal rework.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: Per 1 kg accepted net printer product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -285,9 +287,9 @@ Weigh complete irreparable rejected printers leaving the factory; record cartrid
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_bom | assembly_test_pack | component inputs and product output | BOM and scales | part number; configuration; received/issued/returned stock; component mass; accepted counts; net product mass; starter fill | Trace serial/BOM revisions to calibrated weighing and stock movements | kg; item | Each lot and BOM revision | One disclosed representative production year, or justified shorter full campaign | Declared factory and supplier modules | Net withdrawals divided by accepted net product kg; avoid nested BOM overlap | BOM; calibration; stock reconciliation |
-| cp_factory | assembly_test_pack | electricity and test paper | meter and test log | kWh start/end; machine time and power; idle periods; test sheets; area; grammage; configuration; retests | Submeter line and test station; record warm-up and retest cycles; weigh paper | kWh; h; W; kg | Each shift and test campaign | Same period as cp_bom | Assembly and test stations | Sum actual attributable consumption then divide by accepted net kg | Meter calibration; power-time reconciliation; test settings |
-| cp_waste | assembly_test_pack | paper and rejected printer waste | weighbridge and waste manifests | stream identity; mass; toner content; stock change; recovered/reworked status; receiver and treatment route | Weigh segregated streams and reconcile disposal documents | kg | Each dispatch and monthly reconciliation | Same period as cp_bom | Factory waste exit | Mass leaving factory divided by accepted net product kg; exclude internal rework transfer | Waste tickets; receiver records; inventory balance |
+| cp_bom | assembly_test_pack | component inputs and product output | BOM and scales | part number; configuration; received/issued/returned stock; component mass; accepted counts; net product mass; starter fill | Trace serial/BOM revisions to calibrated weighing and stock movements. Net withdrawals divided by accepted net product kg; avoid nested BOM overlap | kg; item | Each lot and BOM revision | One disclosed representative production year, or justified shorter full campaign | Declared factory and supplier modules | per 1 kg reference flow | BOM; calibration; stock reconciliation |
+| cp_factory | assembly_test_pack | electricity and test paper | meter and test log | kWh start/end; machine time and power; idle periods; test sheets; area; grammage; configuration; retests | Submeter line and test station; record warm-up and retest cycles; weigh paper. Sum actual attributable consumption then divide by accepted net kg | kWh; h; W; kg | Each shift and test campaign | Same period as cp_bom | Assembly and test stations | per 1 kg reference flow | Meter calibration; power-time reconciliation; test settings |
+| cp_waste | assembly_test_pack | paper and rejected printer waste | weighbridge and waste manifests | stream identity; mass; toner content; stock change; recovered/reworked status; receiver and treatment route | Weigh segregated streams and reconcile disposal documents. Mass leaving factory divided by accepted net product kg; exclude internal rework transfer | kg | Each dispatch and monthly reconciliation | Same period as cp_bom | Factory waste exit | per 1 kg reference flow | Waste tickets; receiver records; inventory balance |
 
 ### Calculation Rules
 

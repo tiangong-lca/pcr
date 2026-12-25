@@ -35,7 +35,7 @@ This PCR covers factory-gate production of complete electrical test-and-measurem
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cathode-ray oscilloscopes and cathode-ray oscillographs `0b3b194a-85eb-4034-8599-9f44eb63f98b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -94,7 +94,7 @@ Record the finished tube issued to assembly and retain its specification and sup
 - Amount rule: measured net mass issued minus unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -109,7 +109,7 @@ Record the board issued to assembly and retain its population state and function
 - Amount rule: measured net board mass incorporated; declare bare or populated state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -124,7 +124,7 @@ Record this exchange when steel sheet is incorporated in shields, chassis, or en
 - Amount rule: measured net incorporated steel-sheet mass; record only when present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -139,7 +139,7 @@ Record the complete housing issued to assembly and retain its polymer compositio
 - Amount rule: measured net housing mass incorporated; disclose polymer and recycled content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -154,7 +154,7 @@ Record wire incorporated outside purchased boards and CRT subassemblies to preve
 - Amount rule: measured net incorporated wire outside purchased boards and CRT subassemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -169,7 +169,7 @@ Record metered electricity attributable to mechanical and electrical assembly.
 - Amount rule: allocated metered assembly electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -193,7 +193,7 @@ Record broken CRT glass separately because its composition and treatment differ 
 - Amount rule: measured mass transferred off the assembly line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_waste`
@@ -208,7 +208,7 @@ Record populated boards rejected before off-site recovery or treatment.
 - Amount rule: measured rejected populated-board mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_waste`
@@ -223,7 +223,7 @@ Record housing scrap separately from packaging waste.
 - Amount rule: measured housing scrap mass; keep separate from packaging waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_waste`
@@ -246,7 +246,7 @@ Record electricity used by powered instruments and test equipment.
 - Amount rule: allocated metered electricity for powered units and test equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -279,7 +279,7 @@ Record the converted corrugated box included with the sale-ready instrument.
 - Amount rule: measured mass consumed net of unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -293,7 +293,7 @@ Record moulded inserts when present in the declared packaging configuration.
 - Amount rule: measured insert mass consumed net of unused returns; record only when present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -310,12 +310,14 @@ Record moulded inserts when present in the declared packaging configuration.
 
 Record only conforming instruments released with the declared sale packaging.
 
+Output measurement — fixed normalization output of 1 kg packaged reference product.
+
 - Selected flow: Cathode-ray oscilloscopes and cathode-ray oscillographs `0b3b194a-85eb-4034-8599-9f44eb63f98b`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed normalization output of 1 kg packaged reference product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -334,14 +336,16 @@ Record only conforming instruments released with the declared sale packaging.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_mass` | `instrument_assembly` | component inputs | ERP issue and return plus BOM | model; lot; component; issued; returned; board state; supplier | Reconcile stores movements and weigh representative components | kg | each lot; monthly aggregation | 12 representative months or full campaign | all in-scope assembly lines | net issued mass / packaged output mass | scale calibration; stock reconciliation; BOM revision |
-| `cp_process_electricity` | `instrument_assembly`; `calibration_and_safety_test` | process electricity | submeter or allocated site meter | start; end; process hours; output mass; driver | Read calibrated meters and separate assembly from test where feasible | kWh | each shift or batch | same period as production | all lines and test stations | kWh × 3.6 / packaged output mass | meter calibration; allocation worksheet; downtime log |
-| `cp_assembly_waste` | `instrument_assembly` | assembly waste | labelled container and transfer records | identity; composition; gross; tare; net; destination | Weigh each segregated stream before transfer | kg | each transfer | same period as production | all assembly lines | net mass by flow / packaged output mass | scale calibration; manifests; recovery certificates |
-| `cp_packaging_mass` | `protective_packaging` | sale packaging | issue and return records | component; material; issued; returned; output mass | Reconcile stores and sample-weigh components | kg | each lot; monthly aggregation | same period as production | all packaging lines in scope | net consumed / packaged output mass | scale calibration; specification; reconciliation |
+| `cp_component_mass` | `instrument_assembly` | component inputs | ERP issue and return plus BOM | model; lot; component; issued; returned; board state; supplier | Reconcile stores movements and weigh representative components. net issued mass / packaged output mass | kg | each lot; monthly aggregation | 12 representative months or full campaign | all in-scope assembly lines | per 1 kg reference flow | scale calibration; stock reconciliation; BOM revision |
+| `cp_process_electricity` | `instrument_assembly`; `calibration_and_safety_test` | process electricity | submeter or allocated site meter | start; end; process hours; output mass; driver | Read calibrated meters and separate assembly from test where feasible. kWh × 3.6 / packaged output mass | kWh | each shift or batch | same period as production | all lines and test stations | per 1 kg reference flow | meter calibration; allocation worksheet; downtime log |
+| `cp_assembly_waste` | `instrument_assembly` | assembly waste | labelled container and transfer records | identity; composition; gross; tare; net; destination | Weigh each segregated stream before transfer. net mass by flow / packaged output mass | kg | each transfer | same period as production | all assembly lines | per 1 kg reference flow | scale calibration; manifests; recovery certificates |
+| `cp_packaging_mass` | `protective_packaging` | sale packaging | issue and return records | component; material; issued; returned; output mass | Reconcile stores and sample-weigh components. net consumed / packaged output mass | kg | each lot; monthly aggregation | same period as production | all packaging lines in scope | per 1 kg reference flow | scale calibration; specification; reconciliation |
 
 ### Calculation Rules
 

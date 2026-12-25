@@ -37,11 +37,11 @@ Tiangong product flow `343df125-d682-4ffa-8829-5fbc785bdbc9` was verified by dir
 | How much | 1 kg of conditioned net raw silk, excluding packaging |
 | How well | Meets the declared contract or standard for species/fibre type, nominal linear density, package form, quality grade and test method, defect/evenness class where applicable, and sericin or boil-off condition |
 | How long or cycle | One production lot at the filature gate; no use duration is assigned to this intermediate product |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the Tiangong Raw Silk product flow on the declared commercial moisture basis |
+| reference_flow_link | `reference_raw_silk` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg conditioned net raw silk (not thrown) |
+| Reference amount | 1 |
 | Reference product flow | Raw Silk `343df125-d682-4ffa-8829-5fbc785bdbc9` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Tiangong product flow `343df125-d682-4ffa-8829-5fbc785bdbc9` was verified by dir
 | Required qualifiers | silkworm species or commercial fibre type; mulberry or non-mulberry route; fresh or dried/stifled cocoon starting condition; hand, sitting, multi-end, semi-automatic, or automatic reeling technology; direct or indirect reeling; re-reeling included or excluded; package form; nominal linear density and unit; quality grade and test method; sericin/boil-off condition; agreed commercial moisture regain or dry-mass conversion; geography; reference year; allocation method |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete. The Tiangong identity must not be interpreted as supplying any missing qualifier.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the Tiangong Raw Silk product flow on the declared commercial moisture basis
+
+Quantity basis — 1 kg conditioned net raw silk (not thrown)
 
 ## 4. Measurement and Unit Rules
 
@@ -116,7 +120,7 @@ Applicability: Fresh mulberry route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -147,7 +151,7 @@ Applicability: Dried mulberry route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -178,7 +182,7 @@ Applicability: Tasar continuous-filament route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -200,7 +204,7 @@ Applicability: Muga continuous-filament route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -222,7 +226,7 @@ Applicability: Metered sorting equipment is used.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -263,7 +267,7 @@ Applicability: Sold or transferred for doupion production.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -287,7 +291,7 @@ Applicability: No product destination exists.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -317,7 +321,7 @@ Applicability: No product destination exists.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_receipt`
@@ -357,7 +361,7 @@ Applicability: Named fresh-cocoon route is dried on site.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -379,7 +383,7 @@ Applicability: Named fresh-cocoon route is dried on site.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -401,7 +405,7 @@ Applicability: Named fresh-cocoon route is dried on site.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -423,7 +427,7 @@ Applicability: Named carrier is actually consumed.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -452,7 +456,7 @@ Applicability: Named carrier is actually consumed.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -481,7 +485,7 @@ Applicability: Named carrier is actually consumed.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -510,7 +514,7 @@ Applicability: Named carrier is actually consumed.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -551,7 +555,7 @@ Applicability: Named species is dried on site.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -573,7 +577,7 @@ Applicability: Named species is dried on site.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -595,7 +599,7 @@ Applicability: Named species is dried on site.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -619,7 +623,7 @@ Applicability: Overheating creates non-recoverable cocoons.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -649,7 +653,7 @@ Applicability: Storage damage occurs.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoon_drying`
@@ -681,7 +685,7 @@ Applicability: On-site dryer combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -710,7 +714,7 @@ Applicability: On-site dryer combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -739,7 +743,7 @@ Applicability: On-site dryer combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -768,7 +772,7 @@ Applicability: On-site dryer combustion emits this pollutant.
 - Amount rule: measured nitrogen dioxide mass, or measured NOx expressed as nitrogen dioxide equivalent, or atomic activity amount multiplied by a separately identified current nitrogen-dioxide-equivalent factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -797,7 +801,7 @@ Applicability: On-site dryer combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -826,7 +830,7 @@ Applicability: On-site dryer combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cocoon_drying`
@@ -861,7 +865,7 @@ Applicability: Only the named mutually exclusive route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -892,7 +896,7 @@ Applicability: Only the named mutually exclusive route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -923,7 +927,7 @@ Applicability: Only the named mutually exclusive route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -945,7 +949,7 @@ Applicability: Only the named mutually exclusive route.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -967,7 +971,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -997,7 +1001,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1026,7 +1030,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1055,7 +1059,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1085,7 +1089,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1114,7 +1118,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1143,7 +1147,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1172,7 +1176,7 @@ Applicability: Named carrier is actually consumed and separately metered.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1201,7 +1205,7 @@ Applicability: Declared Tasar route actually doses this named chemical.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1231,7 +1235,7 @@ Applicability: Declared Tasar route actually doses this named chemical.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1261,7 +1265,7 @@ Applicability: Declared Tasar route actually doses this named chemical.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1303,7 +1307,7 @@ Applicability: Every route; keep route results separate.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1324,7 +1328,7 @@ Applicability: Documented sale or beneficial product destination.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1346,7 +1350,7 @@ Applicability: Documented sale or beneficial product destination.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1376,7 +1380,7 @@ Applicability: Documented sale or beneficial product destination.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1398,7 +1402,7 @@ Applicability: Documented sale or beneficial product destination.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1420,7 +1424,7 @@ Applicability: Documented sale or beneficial product destination.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1444,7 +1448,7 @@ Applicability: Wastewater crosses to treatment.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1474,7 +1478,7 @@ Applicability: No product destination exists.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1504,7 +1508,7 @@ Applicability: No product destination exists.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1536,7 +1540,7 @@ Applicability: On-site reeling heat combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1565,7 +1569,7 @@ Applicability: On-site reeling heat combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1594,7 +1598,7 @@ Applicability: On-site reeling heat combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1623,7 +1627,7 @@ Applicability: On-site reeling heat combustion emits this pollutant.
 - Amount rule: measured nitrogen dioxide mass, or measured NOx expressed as nitrogen dioxide equivalent, or atomic activity amount multiplied by a separately identified current nitrogen-dioxide-equivalent factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1652,7 +1656,7 @@ Applicability: On-site reeling heat combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1681,7 +1685,7 @@ Applicability: On-site reeling heat combustion emits this pollutant.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_reeling`
@@ -1716,7 +1720,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rereeling`
@@ -1737,7 +1741,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rereeling`
@@ -1759,7 +1763,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rereeling`
@@ -1789,7 +1793,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rereeling`
@@ -1818,7 +1822,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rereeling`
@@ -1859,7 +1863,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rereeling`
@@ -1882,7 +1886,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rereeling`
@@ -1912,7 +1916,7 @@ Applicability: Only when the named flow applies to the declared re-reeling route
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rereeling`
@@ -1952,7 +1956,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -1973,7 +1977,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -2002,7 +2006,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -2031,7 +2035,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -2060,7 +2064,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -2092,16 +2096,18 @@ No atomic flow of this type is prescribed; record any actual flow as a named ato
 
 Applicability: Only when this named material or operation applies.
 
+Output measurement — exactly 1 kg conditioned net raw silk on the declared moisture basis.
+
 - Flow name: Conditioned raw silk (not thrown)
 - Direction: outputs (`outputs`)
 - Flow type: Product (`product`)
 - Selected flow: Raw Silk `343df125-d682-4ffa-8829-5fbc785bdbc9`
 - UUID status: confirmed — flow-hybrid-search match verified by Tiangong flow get on 2026-08-12: state_code=100, Product flow, Mass / kg, version 01.01.001
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg conditioned net raw silk on the declared moisture basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_release_testing`
@@ -2124,7 +2130,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -2154,7 +2160,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -2183,7 +2189,7 @@ Applicability: Only when this named material or operation applies.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_testing`
@@ -2222,7 +2228,7 @@ Applicability: The named input is actually used.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_management`
@@ -2252,7 +2258,7 @@ Applicability: The named input is actually used.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_management`
@@ -2282,7 +2288,7 @@ Applicability: The named input is actually used.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_management`
@@ -2312,7 +2318,7 @@ Applicability: The named input is actually used.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_management`
@@ -2344,7 +2350,7 @@ Applicability: Reconcile to the producing process.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2374,7 +2380,7 @@ Applicability: Reconcile to the producing process.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2412,7 +2418,7 @@ Applicability: Treated water meets a documented reuse function.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_management`
@@ -2436,7 +2442,7 @@ Applicability: Sludge leaves for treatment or disposal.
 - Amount rule: measured by homogeneous route and lot; never merged with another row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2468,7 +2474,7 @@ Applicability: Measured discharge and pollutant-specific result exist.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2498,7 +2504,7 @@ Applicability: Measured discharge and pollutant-specific result exist.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2528,7 +2534,7 @@ Applicability: Measured discharge and pollutant-specific result exist.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2558,7 +2564,7 @@ Applicability: Measured discharge and pollutant-specific result exist.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2588,7 +2594,7 @@ Applicability: Measured discharge and pollutant-specific result exist.
 - Amount rule: measured value, or atomic activity amount multiplied by a separately identified current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned net raw silk from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residual_management`
@@ -2617,16 +2623,18 @@ Applicability: Measured discharge and pollutant-specific result exist.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cocoon_receipt` | `cocoon_receipt_preparation` | Cocoon input, acceptance, rejects, receipt electricity | Weighbridge/scale, supplier lot, inspection, meter | gross_mass; tare; net_mass; fresh_or_dried; moisture_or_condition; species_or_fibre_type; supplier; origin; lot; accepted_mass; reject_mass_by_disposition; electricity | Calibrated weighing by lot, inspection record, and meter/submeter | kg; percent; kWh | Every received lot; electricity at least monthly | At least 12 representative months or all campaigns in a shorter seasonal year | Each filature and supplier-origin group separately | Sum by homogeneous route; normalize only to conditioned output from the same route | Scale calibration; supplier record; moisture method; lot reconciliation; meter evidence |
-| `cp_cocoon_drying` | `cocoon_stifling_drying` | Fresh input, dried output, fuel/heat/electricity, losses, direct emissions | Batch sheet, meters, fuel issue, moisture test | fresh_mass; dried_mass; input_moisture; output_moisture; dryer_type; temperature_profile; runtime; fuel_by_type; heat; electricity; loss_mass; emission_method | Batch weighing and moisture test; calibrated meters or fuel stock balance | kg; percent; MJ; kWh; h | Every batch; utilities at least daily | Full drying campaign and all material technologies | Each dryer and site separately | Allocate only documented shared utility to batches, then normalize to dried output and route reference flow | Scale/moisture calibration; meter/fuel invoices; batch log; emission factor provenance |
-| `cp_cooking_reeling` | `cocoon_cooking_reeling` | Cocoons, water, energy, aids, raw silk, pupae, by-products, wastewater, residuals, emissions | Batch/reel production sheet, meters, dosing, scales, lab and discharge records | cocoon_mass_and_condition; route; machine_type; cooking_method; water_withdrawal; recirculation; discharge; steam; heat; fuel; electricity; aid_name_and_mass; raw_silk_mass_and_moisture; pupae_mass; byproduct_mass_by_type; waste_mass; pollutant_data | Meter and weigh each batch or production shift; retain route identity | kg; m3; MJ; kWh; percent; concentration units | Each lot/shift; discharge monitoring at permit or process-control frequency | At least 12 representative months or complete seasonal production | Each filature, water system, and reeling technology separately | Close water and mass balances by route before normalization; no cross-route averaging without documented shares | Meter/scale calibration; production logs; laboratory QA; invoices; discharge chain of custody |
-| `cp_rereeling` | `raw_silk_rereeling_finishing` | Raw-silk transfer, water/aids, energy, accepted output, residuals | Lot sheet, scale, meter, dosing and reject record | input_mass_and_moisture; package_form_in; reeling_speed; water; aid_name_and_mass; electricity; heat; output_mass_and_moisture; package_form_out; reject_mass; wastewater | Lot-level weighing and metering or defensible engineering allocation | kg; kWh; MJ; percent | Each lot; utilities at least shift/month with allocation basis | All re-reeled lots in the reporting period | Each line and re-reeling route separately | Normalize accepted output and reject flows to the same moisture basis | Scale/meter calibration; lot traceability; aid purchase and dosing records |
-| `cp_release_testing` | `conditioning_testing_packing` | Conditioned mass, linear density, defects/evenness, grade, testing energy, packaging, rejects | Test certificate, conditioning log, scale, oven, packaging BOM, meter | lot_id; gross_mass; tare; oven_dry_mass_or_moisture; agreed_regain; conditioning_temperature_humidity_time; linear_density_result_and_method; defect_evenness_method_and_result; grade; package_material_mass; reuse_cycles; energy; reject_mass | Apply declared contract or standard; calibrated weighing and test equipment | kg; percent; dtex or denier; kWh; MJ | Every release lot with sampling per declared method | All released lots in reporting period | Each product specification and route separately | Calculate conditioned net mass; aggregate only conforming homogeneous lots | Test-method revision; certificates; calibration; raw observations; sampling record |
-| `cp_residual_management` | `onsite_wastewater_treatment` | Two named wastewaters; each treatment chemical; electricity; reclaimed water; sludge; each water pollutant | Treatment log, meters, scales, laboratory data | reeling_wastewater; rereeling_wastewater; sodium_hydroxide; ferric_chloride; polyacrylamide; electricity; reclaimed_water; sludge; discharge; COD; total_nitrogen; total_phosphorus; suspended_solids | Reconcile each producing-process transfer to treatment records; monitor according to permit and process needs | kg; m3; kWh; concentration and load units | Continuous/daily flow where available; chemistry at permit or control frequency | Representative full reporting year including peak campaigns | Each on-site treatment train separately | Allocate by measured quantity and causal treatment driver, then normalize to generating route | Laboratory accreditation/QA; meter calibration; manifests; treatment and discharge records |
+| `cp_cocoon_receipt` | `cocoon_receipt_preparation` | Cocoon input, acceptance, rejects, receipt electricity | Weighbridge/scale, supplier lot, inspection, meter | gross_mass; tare; net_mass; fresh_or_dried; moisture_or_condition; species_or_fibre_type; supplier; origin; lot; accepted_mass; reject_mass_by_disposition; electricity | Calibrated weighing by lot, inspection record, and meter/submeter. Sum by homogeneous route; normalize only to conditioned output from the same route | kg; percent; kWh | Every received lot; electricity at least monthly | At least 12 representative months or all campaigns in a shorter seasonal year | Each filature and supplier-origin group separately | per 1 kg reference flow | Scale calibration; supplier record; moisture method; lot reconciliation; meter evidence |
+| `cp_cocoon_drying` | `cocoon_stifling_drying` | Fresh input, dried output, fuel/heat/electricity, losses, direct emissions | Batch sheet, meters, fuel issue, moisture test | fresh_mass; dried_mass; input_moisture; output_moisture; dryer_type; temperature_profile; runtime; fuel_by_type; heat; electricity; loss_mass; emission_method | Batch weighing and moisture test; calibrated meters or fuel stock balance. Allocate only documented shared utility to batches, then normalize to dried output and route reference flow | kg; percent; MJ; kWh; h | Every batch; utilities at least daily | Full drying campaign and all material technologies | Each dryer and site separately | per 1 kg reference flow | Scale/moisture calibration; meter/fuel invoices; batch log; emission factor provenance |
+| `cp_cooking_reeling` | `cocoon_cooking_reeling` | Cocoons, water, energy, aids, raw silk, pupae, by-products, wastewater, residuals, emissions | Batch/reel production sheet, meters, dosing, scales, lab and discharge records | cocoon_mass_and_condition; route; machine_type; cooking_method; water_withdrawal; recirculation; discharge; steam; heat; fuel; electricity; aid_name_and_mass; raw_silk_mass_and_moisture; pupae_mass; byproduct_mass_by_type; waste_mass; pollutant_data | Meter and weigh each batch or production shift; retain route identity. Close water and mass balances by route before normalization; no cross-route averaging without documented shares | kg; m3; MJ; kWh; percent; concentration units | Each lot/shift; discharge monitoring at permit or process-control frequency | At least 12 representative months or complete seasonal production | Each filature, water system, and reeling technology separately | per 1 kg reference flow | Meter/scale calibration; production logs; laboratory QA; invoices; discharge chain of custody |
+| `cp_rereeling` | `raw_silk_rereeling_finishing` | Raw-silk transfer, water/aids, energy, accepted output, residuals | Lot sheet, scale, meter, dosing and reject record | input_mass_and_moisture; package_form_in; reeling_speed; water; aid_name_and_mass; electricity; heat; output_mass_and_moisture; package_form_out; reject_mass; wastewater | Lot-level weighing and metering or defensible engineering allocation. Normalize accepted output and reject flows to the same moisture basis | kg; kWh; MJ; percent | Each lot; utilities at least shift/month with allocation basis | All re-reeled lots in the reporting period | Each line and re-reeling route separately | per 1 kg reference flow | Scale/meter calibration; lot traceability; aid purchase and dosing records |
+| `cp_release_testing` | `conditioning_testing_packing` | Conditioned mass, linear density, defects/evenness, grade, testing energy, packaging, rejects | Test certificate, conditioning log, scale, oven, packaging BOM, meter | lot_id; gross_mass; tare; oven_dry_mass_or_moisture; agreed_regain; conditioning_temperature_humidity_time; linear_density_result_and_method; defect_evenness_method_and_result; grade; package_material_mass; reuse_cycles; energy; reject_mass | Apply declared contract or standard; calibrated weighing and test equipment. Calculate conditioned net mass; aggregate only conforming homogeneous lots | kg; percent; dtex or denier; kWh; MJ | Every release lot with sampling per declared method | All released lots in reporting period | Each product specification and route separately | per 1 kg reference flow | Test-method revision; certificates; calibration; raw observations; sampling record |
+| `cp_residual_management` | `onsite_wastewater_treatment` | Two named wastewaters; each treatment chemical; electricity; reclaimed water; sludge; each water pollutant | Treatment log, meters, scales, laboratory data | reeling_wastewater; rereeling_wastewater; sodium_hydroxide; ferric_chloride; polyacrylamide; electricity; reclaimed_water; sludge; discharge; COD; total_nitrogen; total_phosphorus; suspended_solids | Reconcile each producing-process transfer to treatment records; monitor according to permit and process needs. Allocate by measured quantity and causal treatment driver, then normalize to generating route | kg; m3; kWh; concentration and load units | Continuous/daily flow where available; chemistry at permit or control frequency | Representative full reporting year including peak campaigns | Each on-site treatment train separately | per 1 kg reference flow | Laboratory accreditation/QA; meter calibration; manifests; treatment and discharge records |
 
 ### Calculation Rules
 

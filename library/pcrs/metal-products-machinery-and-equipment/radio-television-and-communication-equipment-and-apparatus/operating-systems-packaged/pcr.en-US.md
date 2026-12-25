@@ -35,11 +35,11 @@ The representative route is an operating-system release replicated onto an optic
 | How much | 1 kg of market-ready packaged operating-system product at the publisher gate |
 | How well | Release-qualified for the declared hardware architecture and client or network role, with package integrity and installation readiness documented |
 | How long or cycle | One declared release/edition and its declared licence and support term; the cradle-to-gate result does not model use over that term |
-| reference_flow_link | Fulfilled by 1 kg of the selected packaged operating-system product flow |
+| reference_flow_link | `packaged_operating_system` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Operating systems, packaged `6539b574-fb79-4d47-9618-06c83a56cdbf` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The representative route is an operating-system release replicated onto an optic
 | Required qualifiers | publisher and production geography; release, edition and version; client or network role; supported processor architecture; licence type and term; support term; language or locale; carrier type and capacity; package component materials and masses; replication and packaging technology; production period; publisher-gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Fulfilled by 1 kg of the selected packaged operating-system product flow
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Purchased electrical energy used for release qualification, mastering, carrier r
 - Amount rule: metered or invoice-reconciled purchased electricity attributable to saleable packaged output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg market-ready packaged operating-system output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -114,7 +116,7 @@ Record accepted recorded optical discs incorporated into the package when the de
 - Amount rule: measured dry mass of accepted recorded optical discs incorporated into saleable packages
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg market-ready packaged operating-system output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -129,7 +131,7 @@ Record accepted USB flash drives incorporated into the package when the declared
 - Amount rule: measured dry mass of accepted operating-system USB flash drives incorporated into saleable packages
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg market-ready packaged operating-system output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -144,7 +146,7 @@ Record each paper or paperboard retail box incorporated into the packaged produc
 - Amount rule: measured dry mass of accepted paper boxes incorporated into saleable packages
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg market-ready packaged operating-system output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -166,12 +168,14 @@ No generic direct-emission row is permitted. Record only measured direct element
 
 The saleable reference output includes the declared physical carrier and retail-package components at the publisher gate.
 
+Output measurement — fixed reference output of 1 kg.
+
 - Selected flow: Operating systems, packaged `6539b574-fb79-4d47-9618-06c83a56cdbf`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output of 1 kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg market-ready packaged operating-system output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`; `un-cpc-3-0-47811-detail`
@@ -195,12 +199,14 @@ No elementary output is part of the reference product.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_electricity` | `publication_packaging` | electricity | Meter intervals and reconciled invoices | site; meter; timestamp; opening and closing readings or interval kWh; production line; equipment run time and load if allocated; saleable output mass; allocation fraction | Read dedicated meters where available; otherwise reconcile invoices to the declared causal allocation | kWh and kg output | Each production lot or monthly, whichever is more detailed | Same representative production period as output, normally at least 12 months or all lots for a shorter release campaign | Every publisher, replicator and packaging site inside the foreground boundary | Sum attributable kWh, convert to MJ and divide by saleable kg; keep each site's grid geography distinct | Meter calibration or invoice; reconciliation; allocation worksheet; production log; anomaly review |
-| `cp_component_mass` | `publication_packaging` | accepted physical carrier or paper box | Purchase receipt, bill of materials, lot count and scale record | supplier; site; lot; component identity; material; carrier capacity; accepted count; sampled or total dry mass; rejected mass; saleable output mass | Weigh the accepted component lot or verify supplier mass with representative calibrated samples and lot counts | kg | Each incoming and production lot | Same lots as the packaged output | Every carrier-replication and packaging site in scope | Sum accepted mass separately by exact component and divide by saleable kg; keep optical-disc and USB routes separate | Supplier specification; calibrated scale record; bill of materials; acceptance and reject log |
+| `cp_electricity` | `publication_packaging` | electricity | Meter intervals and reconciled invoices | site; meter; timestamp; opening and closing readings or interval kWh; production line; equipment run time and load if allocated; saleable output mass; allocation fraction | Read dedicated meters where available; otherwise reconcile invoices to the declared causal allocation. Sum attributable kWh, convert to MJ and divide by saleable kg; keep each site's grid geography distinct | kWh and kg output | Each production lot or monthly, whichever is more detailed | Same representative production period as output, normally at least 12 months or all lots for a shorter release campaign | Every publisher, replicator and packaging site inside the foreground boundary | per 1 kg reference flow | Meter calibration or invoice; reconciliation; allocation worksheet; production log; anomaly review |
+| `cp_component_mass` | `publication_packaging` | accepted physical carrier or paper box | Purchase receipt, bill of materials, lot count and scale record | supplier; site; lot; component identity; material; carrier capacity; accepted count; sampled or total dry mass; rejected mass; saleable output mass | Weigh the accepted component lot or verify supplier mass with representative calibrated samples and lot counts. Sum accepted mass separately by exact component and divide by saleable kg; keep optical-disc and USB routes separate | kg | Each incoming and production lot | Same lots as the packaged output | Every carrier-replication and packaging site in scope | per 1 kg reference flow | Supplier specification; calibrated scale record; bill of materials; acceptance and reject log |
 | `cp_output_mass` | `publication_packaging` | packaged operating-system output | Finished-goods and scale records | release; edition; architecture; licence; carrier type; package bill of materials; accepted units; dry net mass; production date; site | Weigh finished accepted packages without secondary shipping packaging and reconcile to inventory | kg | Each lot | Entire representative release campaign or reporting year | All foreground sites releasing saleable packages | Sum accepted dry net mass; normalize all exchanges to 1 kg | Calibrated scale; release acceptance record; package bill of materials; mass-balance reconciliation |
 
 ### Calculation Rules

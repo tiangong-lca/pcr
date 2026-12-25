@@ -35,11 +35,11 @@ The default data-production boundary is gate-to-gate manufacture from purchased 
 | How much | One finished part |
 | How well | Conforming to declared drawing, material grade, dimensions, tolerances, surface condition, hardness or heat-treatment condition, and inspection criteria |
 | How long or cycle | One factory-gate delivery; service life is declared only when a downstream functional study includes the final application |
-| reference_flow_link | Output row `reference_product` from `packaging_and_release` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) of finished rolling-bearing part |
+| Reference amount | 1 |
 | Reference product flow | Finished rolling-bearing part |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -47,6 +47,10 @@ The default data-production boundary is gate-to-gate manufacture from purchased 
 | Required qualifiers | part type; bearing application or interface; material and grade; net part mass; dimensions and tolerances; hardness or heat-treatment state; surface finish or coating; preservation state; packaging; manufacturing site and geography; reporting period; included route steps |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent field.
+
+Product and gate — Output row `reference_product` from `packaging_and_release`
+
+Quantity basis — 1 Item(s) of finished rolling-bearing part
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +110,7 @@ Record this stock only for a declared ring or roller route.
 - Amount rule: delivery mass issued to the batch, net of unchanged stock returned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
@@ -121,7 +125,7 @@ Record this stock only when balls, needles, or rollers are cut or cold headed fr
 - Amount rule: delivery mass issued to the batch, net of unchanged wire returned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
@@ -136,7 +140,7 @@ Record steel plate only when the declared cage or shield is stamped or cut from 
 - Amount rule: delivery mass issued to the batch, net of unchanged plate returned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
@@ -151,7 +155,7 @@ Record metered or defensibly sub-metered electricity for forming, machining, con
 - Amount rule: measured electricity for the traced batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
@@ -166,7 +170,7 @@ Record water only when added to cutting, forming, washing, or cooling circuits i
 - Amount rule: measured make-up water allocated to the traced batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
@@ -191,7 +195,7 @@ Record steel offcuts, chips, and rejected stock leaving for recovery or treatmen
 - Amount rule: weighed scrap leaving the traced batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_records`
@@ -206,7 +210,7 @@ Record the spent emulsion separately from scrap and cleaning wastewater.
 - Amount rule: weighed or volume-and-density-calculated waste fluid leaving the batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_records`
@@ -229,7 +233,7 @@ Record gas only for a directly fired furnace or on-site heat generator serving t
 - Amount rule: corrected meter volume consumed for the traced batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per accepted treated part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -244,7 +248,7 @@ Record electricity for electric furnaces, controls, atmosphere equipment, quench
 - Amount rule: measured electricity for the traced batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per accepted treated part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -259,7 +263,7 @@ Record fresh mineral quenching oil only when added during the reporting period.
 - Amount rule: purchased issue minus unchanged returns, allocated to the traced batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per accepted treated part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -284,7 +288,7 @@ Record contaminated quenching oil leaving site control for recovery or treatment
 - Amount rule: weighed waste oil leaving the traced system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted treated part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -301,7 +305,7 @@ Record only direct fossil carbon dioxide from metered on-site gas combustion; ex
 - Amount rule: measured stack mass or mass calculated from metered gas and a documented site fuel carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted treated part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -322,7 +326,7 @@ Record electricity for applicable grinding, honing, lapping, polishing, deburrin
 - Amount rule: measured electricity for the traced finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -337,7 +341,7 @@ Record water only when used as make-up for an aqueous finishing circuit.
 - Amount rule: measured make-up water allocated to the traced finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -352,7 +356,7 @@ Record purchased concentrate separately from its water diluent.
 - Amount rule: concentrate issued minus unchanged returns, allocated to the traced batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
@@ -377,7 +381,7 @@ Record captured steel fines and grinding fluid as one characterized waste stream
 - Amount rule: wet mass weighed at removal, with dry-solids fraction retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted finished part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -400,7 +404,7 @@ Record bath make-up and final-rinse water crossing the process boundary.
 - Amount rule: measured make-up and rinse water for the traced batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted cleaned part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -415,7 +419,7 @@ Record sodium hydroxide only for the declared alkaline-cleaning route; preserve 
 - Amount rule: dry sodium-hydroxide mass calculated from issued solution mass and declared concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per accepted cleaned part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_records`
@@ -430,7 +434,7 @@ Record fresh rust-preventive oil only when applied to the market-ready part.
 - Amount rule: purchased issue minus recovered unchanged oil, allocated to accepted parts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted protected part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_records`
@@ -455,7 +459,7 @@ Record wastewater leaving for on-site or off-site treatment and retain bath iden
 - Amount rule: metered discharge mass or volume converted with measured density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted cleaned part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_records`
@@ -478,7 +482,7 @@ Record fibreboard boxes, partitions, or pads separately from polymer film.
 - Amount rule: packaging bill-of-material mass allocated to accepted packed parts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted packaged part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -493,7 +497,7 @@ Record low-density polyethylene bag or wrapping film separately from fibreboard.
 - Amount rule: packaging bill-of-material mass allocated to accepted packed parts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted packaged part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -508,7 +512,7 @@ Record electricity for packing, labelling, and final release handling.
 - Amount rule: measured or defensibly sub-metered electricity for accepted packed parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted packaged part
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -526,12 +530,14 @@ Record electricity for packing, labelling, and final release handling.
 
 Record the part only after inspection acceptance and completion of declared preservation and packaging.
 
+Output measurement — exactly one accepted finished part.
+
 - Selected flow: Finished rolling-bearing part
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: exactly one accepted finished part
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one declared reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -552,15 +558,17 @@ Record the part only after inspection acceptance and completion of declared pres
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_forming_records` | `primary_forming_and_machining` | materials, electricity, water, scrap, spent fluid | issues, meters, weigh tickets, batch traveller | stock identity and grade; issued and returned mass; electricity; water; accepted count; scrap; spent fluid | reconcile stores, meters, batch and waste records to one batch | kg; MJ; Item(s) | each batch, monthly aggregation | representative year or declared campaign | all controlled forming lines | sum allocated exchanges and divide by accepted parts | calibrated records; certificates; batch traveller; waste record |
-| `cp_heat_treatment_records` | `heat_treatment` | gas, electricity, oil, waste oil, direct CO2 | meters, furnace log, issues, waste and emissions records | treated count; recipe; gas conditions; electricity; oil; CO2 or factor | link furnace loads and meters to batches | m3; MJ; kg; Item(s) | each load, monthly aggregation | representative year or campaign | all controlled heat-treatment equipment | allocate by treated mass or furnace occupancy and divide by accepted parts | meters; furnace log; fuel specification; emissions evidence |
-| `cp_finishing_records` | `precision_finishing_and_inspection` | electricity, water, fluid, sludge, accepted count | meters, issues, sludge ticket, inspection | line; batch; electricity; water; concentrate; sludge and dry fraction; counts | reconcile line records to inspection batch | MJ; kg; Item(s) | each batch, monthly aggregation | representative year or campaign | all controlled finishing lines | divide allocated exchanges by accepted parts | meters; issues; sludge analysis; inspection release |
-| `cp_surface_records` | `cleaning_and_surface_protection` | water, sodium hydroxide, oil, wastewater | meters, bath log, issues, discharge, traveller | bath; water; solution mass and concentration; oil; wastewater and analysis; count | reconcile bath additions and discharge to parts processed | kg; Item(s) | each addition/discharge, monthly aggregation | representative year or campaign | all controlled cleaning lines | calculate dry chemical, allocate by treated mass or area, divide by accepted parts | meters; supplier certificate; bath and wastewater analysis |
-| `cp_packaging_records` | `packaging_and_release` | packaging, electricity, reference product | bill of materials, meter, release record | packaging identity and mass; recycled content; electricity; packed count; net mass; release | link packaging specification and energy to released lot | kg; MJ; Item(s) | each released lot, monthly aggregation | representative year or campaign | all controlled packaging operations | divide packaging and energy by accepted released parts | specification; declaration; scale; release record |
+| `cp_forming_records` | `primary_forming_and_machining` | materials, electricity, water, scrap, spent fluid | issues, meters, weigh tickets, batch traveller | stock identity and grade; issued and returned mass; electricity; water; accepted count; scrap; spent fluid | reconcile stores, meters, batch and waste records to one batch. sum allocated exchanges and divide by accepted parts | kg; MJ; Item(s) | each batch, monthly aggregation | representative year or declared campaign | all controlled forming lines | per reference flow | calibrated records; certificates; batch traveller; waste record |
+| `cp_heat_treatment_records` | `heat_treatment` | gas, electricity, oil, waste oil, direct CO2 | meters, furnace log, issues, waste and emissions records | treated count; recipe; gas conditions; electricity; oil; CO2 or factor | link furnace loads and meters to batches. allocate by treated mass or furnace occupancy and divide by accepted parts | m3; MJ; kg; Item(s) | each load, monthly aggregation | representative year or campaign | all controlled heat-treatment equipment | per reference flow | meters; furnace log; fuel specification; emissions evidence |
+| `cp_finishing_records` | `precision_finishing_and_inspection` | electricity, water, fluid, sludge, accepted count | meters, issues, sludge ticket, inspection | line; batch; electricity; water; concentrate; sludge and dry fraction; counts | reconcile line records to inspection batch. divide allocated exchanges by accepted parts | MJ; kg; Item(s) | each batch, monthly aggregation | representative year or campaign | all controlled finishing lines | per reference flow | meters; issues; sludge analysis; inspection release |
+| `cp_surface_records` | `cleaning_and_surface_protection` | water, sodium hydroxide, oil, wastewater | meters, bath log, issues, discharge, traveller | bath; water; solution mass and concentration; oil; wastewater and analysis; count | reconcile bath additions and discharge to parts processed. calculate dry chemical, allocate by treated mass or area, divide by accepted parts | kg; Item(s) | each addition/discharge, monthly aggregation | representative year or campaign | all controlled cleaning lines | per reference flow | meters; supplier certificate; bath and wastewater analysis |
+| `cp_packaging_records` | `packaging_and_release` | packaging, electricity, reference product | bill of materials, meter, release record | packaging identity and mass; recycled content; electricity; packed count; net mass; release | link packaging specification and energy to released lot. divide packaging and energy by accepted released parts | kg; MJ; Item(s) | each released lot, monthly aggregation | representative year or campaign | all controlled packaging operations | per reference flow | specification; declaration; scale; release record |
 
 ### Calculation Rules
 

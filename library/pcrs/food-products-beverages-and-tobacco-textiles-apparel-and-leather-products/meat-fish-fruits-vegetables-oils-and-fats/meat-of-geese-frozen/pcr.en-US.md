@@ -43,7 +43,7 @@ The dataset shall report the actual frozen release specification, whole-carcass 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming frozen goose meat, excluding packaging |
+| Reference amount | 1 |
 | Reference product flow | Meat of geese, frozen `db06aea8-9943-4aac-b938-0c63d670a883` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ The dataset shall report the actual frozen release specification, whole-carcass 
 | Required qualifiers | whole-carcass or cut form; bone and skin state; frozen release specification; net mass; packaging configuration or unpackaged bulk dispatch; frozen-storage duration; facility geography; reporting period; slaughter and defeathering technology; freezing technology; refrigerant identity; on-site wastewater-treatment status; foie gras and offal separation; co-product destinations; allocation basis |
 
 When constructing a foreground data package, every required qualifier shall appear in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent package field. A missing qualifier makes the reference-flow definition incomplete.
+
+Quantity basis — 1 kg net conforming frozen goose meat, excluding packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -121,7 +123,7 @@ Live goose received at the slaughter facility is one animal input with supplier,
 - Amount rule: measured accepted live mass after dead-on-arrival and rejection adjustments and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_goose_receipt`
@@ -136,7 +138,7 @@ Potable mains water supplied across the facility boundary for live-goose receipt
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -151,7 +153,7 @@ Electricity, medium voltage, grid mix consumed by live-goose receipt is recorded
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -166,7 +168,7 @@ Purchased steam consumed by live-goose receipt is recorded as one energy exchang
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -181,7 +183,7 @@ Purchased hot water consumed by live-goose receipt is recorded as one energy exc
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -196,7 +198,7 @@ Natural gas consumed by live-goose receipt is recorded as one energy exchange an
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -211,7 +213,7 @@ Diesel fuel consumed by live-goose receipt is recorded as one energy exchange an
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -226,7 +228,7 @@ Liquefied petroleum gas consumed by live-goose receipt is recorded as one energy
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -245,7 +247,7 @@ Water, ground withdrawn directly for live-goose receipt is one elementary input 
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -260,7 +262,7 @@ Water, surface withdrawn directly for live-goose receipt is one elementary input
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -279,7 +281,7 @@ Accepted live goose transferred to slaughter preserves the reconciled bird count
 - Amount rule: measured transfer mass reconciled with received birds, holding inventory, mortality, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_goose_receipt`
@@ -296,7 +298,7 @@ Dead-on-arrival goose leaving receipt or holding is recorded as one waste exchan
 - Amount rule: measured waste mass assigned once to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -311,7 +313,7 @@ Goose manure leaving receipt or holding is recorded as one waste exchange with i
 - Amount rule: measured manure mass assigned once to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -326,7 +328,7 @@ Soiled straw bedding leaving receipt or holding is recorded as one waste exchang
 - Amount rule: measured waste mass assigned once to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -341,7 +343,7 @@ Condemned rejected goose leaving receipt or holding is recorded as one waste exc
 - Amount rule: measured rejected live mass assigned once to its documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -358,7 +360,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving live-goose receip
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -373,7 +375,7 @@ Methane to air from on-site combustion serving live-goose receipt is reported as
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -388,7 +390,7 @@ Dinitrogen monoxide to air from on-site combustion serving live-goose receipt is
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -403,7 +405,7 @@ Nitrogen monoxide to air from on-site combustion serving live-goose receipt is r
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -418,7 +420,7 @@ Nitrogen dioxide to air from on-site combustion serving live-goose receipt is re
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -433,7 +435,7 @@ Carbon monoxide to air from on-site combustion serving live-goose receipt is rep
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -448,7 +450,7 @@ Sulfur dioxide to air from on-site combustion serving live-goose receipt is repo
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -463,7 +465,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving live-goose 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -478,7 +480,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving live-goos
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -499,7 +501,7 @@ Accepted live goose entering slaughter is the same internal animal product trans
 - Amount rule: measured transfer mass for the represented lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -514,7 +516,7 @@ Potable mains water supplied across the facility boundary for slaughter, bleedin
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -529,7 +531,7 @@ Electricity, medium voltage, grid mix consumed by slaughter, bleeding, defeather
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -544,7 +546,7 @@ Purchased steam consumed by slaughter, bleeding, defeathering, and evisceration 
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -559,7 +561,7 @@ Purchased hot water consumed by slaughter, bleeding, defeathering, and eviscerat
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -574,7 +576,7 @@ Natural gas consumed by slaughter, bleeding, defeathering, and evisceration is r
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -589,7 +591,7 @@ Diesel fuel consumed by slaughter, bleeding, defeathering, and evisceration is r
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -604,7 +606,7 @@ Liquefied petroleum gas consumed by slaughter, bleeding, defeathering, and evisc
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -623,7 +625,7 @@ Water, ground withdrawn directly for slaughter, bleeding, defeathering, and evis
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -638,7 +640,7 @@ Water, surface withdrawn directly for slaughter, bleeding, defeathering, and evi
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -657,7 +659,7 @@ Dressed goose carcass leaving slaughter or dressing is recorded as one segregate
 - Amount rule: measured carcass mass after bleeding, defeathering, evisceration, inspection, and dressing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -672,7 +674,7 @@ Goose blood leaving slaughter or dressing is recorded as one segregated product 
 - Amount rule: measured segregated mass assigned to its documented product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -687,7 +689,7 @@ Goose feathers leaving slaughter or dressing is recorded as one segregated produ
 - Amount rule: measured segregated mass assigned to its documented product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -702,7 +704,7 @@ Goose down leaving slaughter or dressing is recorded as one segregated product o
 - Amount rule: measured segregated mass assigned to its documented product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -717,7 +719,7 @@ Goose head leaving slaughter or dressing is recorded as one segregated product o
 - Amount rule: measured segregated mass assigned to its documented product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -732,7 +734,7 @@ Goose feet leaving slaughter or dressing is recorded as one segregated product o
 - Amount rule: measured segregated mass assigned to its documented product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -747,7 +749,7 @@ Goose liver leaving evisceration is recorded as one non-reference output; foie g
 - Amount rule: measured segregated mass assigned to its documented non-reference product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -762,7 +764,7 @@ Goose heart leaving slaughter or dressing is recorded as one segregated product 
 - Amount rule: measured segregated mass assigned to its documented non-reference product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -777,7 +779,7 @@ Goose gizzard leaving slaughter or dressing is recorded as one segregated produc
 - Amount rule: measured segregated mass assigned to its documented non-reference product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -792,7 +794,7 @@ Goose kidney leaving slaughter or dressing is recorded as one segregated product
 - Amount rule: measured segregated mass assigned to its documented non-reference product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -807,7 +809,7 @@ Goose lung leaving slaughter or dressing is recorded as one segregated product o
 - Amount rule: measured segregated mass assigned to its documented non-reference product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -822,7 +824,7 @@ Goose abdominal fat leaving slaughter or dressing is recorded as one segregated 
 - Amount rule: measured segregated mass assigned to its documented product destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -839,7 +841,7 @@ Goose stomach contents leaving slaughter or dressing is recorded as one waste ex
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -854,7 +856,7 @@ Goose intestinal contents leaving slaughter or dressing is recorded as one waste
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -869,7 +871,7 @@ Condemned goose carcass leaving slaughter or dressing is recorded as one waste e
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -884,7 +886,7 @@ Rejected goose blood leaving slaughter or dressing is recorded as one waste exch
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -899,7 +901,7 @@ Rejected goose feathers leaving slaughter or dressing is recorded as one waste e
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -914,7 +916,7 @@ Rejected goose liver leaving slaughter or dressing is recorded as one waste exch
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -929,7 +931,7 @@ Rejected goose heart leaving slaughter or dressing is recorded as one waste exch
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -944,7 +946,7 @@ Rejected goose gizzard leaving slaughter or dressing is recorded as one waste ex
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -959,7 +961,7 @@ Rejected goose kidney leaving slaughter or dressing is recorded as one waste exc
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -974,7 +976,7 @@ Rejected goose lung leaving slaughter or dressing is recorded as one waste excha
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -991,7 +993,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving slaughter, bleedi
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1006,7 +1008,7 @@ Methane to air from on-site combustion serving slaughter, bleeding, defeathering
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1021,7 +1023,7 @@ Dinitrogen monoxide to air from on-site combustion serving slaughter, bleeding, 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1036,7 +1038,7 @@ Nitrogen monoxide to air from on-site combustion serving slaughter, bleeding, de
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1051,7 +1053,7 @@ Nitrogen dioxide to air from on-site combustion serving slaughter, bleeding, def
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1066,7 +1068,7 @@ Carbon monoxide to air from on-site combustion serving slaughter, bleeding, defe
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1081,7 +1083,7 @@ Sulfur dioxide to air from on-site combustion serving slaughter, bleeding, defea
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1096,7 +1098,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving slaughter, 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1111,7 +1113,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving slaughter
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1132,7 +1134,7 @@ Dressed goose carcass entering dressing or cutting is the same internal product 
 - Amount rule: measured carcass mass entering trimming, deboning, or cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1147,7 +1149,7 @@ Potable mains water supplied across the facility boundary for carcass dressing a
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1162,7 +1164,7 @@ Electricity, medium voltage, grid mix consumed by carcass dressing and cutting i
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -1177,7 +1179,7 @@ Purchased steam consumed by carcass dressing and cutting is recorded as one ener
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1192,7 +1194,7 @@ Purchased hot water consumed by carcass dressing and cutting is recorded as one 
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1207,7 +1209,7 @@ Natural gas consumed by carcass dressing and cutting is recorded as one energy e
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1222,7 +1224,7 @@ Diesel fuel consumed by carcass dressing and cutting is recorded as one energy e
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1237,7 +1239,7 @@ Liquefied petroleum gas consumed by carcass dressing and cutting is recorded as 
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1256,7 +1258,7 @@ Water, ground withdrawn directly for carcass dressing and cutting is one element
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1271,7 +1273,7 @@ Water, surface withdrawn directly for carcass dressing and cutting is one elemen
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1290,7 +1292,7 @@ Prepared whole goose carcass leaving final dressing is recorded as one product o
 - Amount rule: measured whole-carcass mass transferred to the cold process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1305,7 +1307,7 @@ Goose meat cut leaving carcass dressing or cutting is recorded as one product ou
 - Amount rule: measured meat mass transferred to the cold process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1320,7 +1322,7 @@ Goose bone leaving carcass dressing or cutting is recorded as one product output
 - Amount rule: measured segregated bone mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1335,7 +1337,7 @@ Goose cutting fat leaving carcass dressing or cutting is recorded as one product
 - Amount rule: measured segregated fat mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1350,7 +1352,7 @@ Goose meat trimming leaving carcass dressing or cutting is recorded as one produ
 - Amount rule: measured segregated trimming mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1367,7 +1369,7 @@ Rejected goose meat diverted during dressing or cutting is recorded as one waste
 - Amount rule: measured rejected mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1384,7 +1386,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving carcass dressing 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1399,7 +1401,7 @@ Methane to air from on-site combustion serving carcass dressing and cutting is r
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1414,7 +1416,7 @@ Dinitrogen monoxide to air from on-site combustion serving carcass dressing and 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1429,7 +1431,7 @@ Nitrogen monoxide to air from on-site combustion serving carcass dressing and cu
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1444,7 +1446,7 @@ Nitrogen dioxide to air from on-site combustion serving carcass dressing and cut
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1459,7 +1461,7 @@ Carbon monoxide to air from on-site combustion serving carcass dressing and cutt
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1474,7 +1476,7 @@ Sulfur dioxide to air from on-site combustion serving carcass dressing and cutti
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1489,7 +1491,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving carcass dre
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1504,7 +1506,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving carcass d
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1525,7 +1527,7 @@ Prepared whole goose carcass entering pre-chilling and freezing is the same inte
 - Amount rule: measured whole-carcass transfer mass entering the cold process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_transfer`
@@ -1540,7 +1542,7 @@ Goose meat cut entering pre-chilling and freezing is the same internal product f
 - Amount rule: measured transfer mass entering the cold process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_transfer`
@@ -1555,7 +1557,7 @@ Potable mains water supplied across the facility boundary for pre-chilling and f
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1570,7 +1572,7 @@ Electricity, medium voltage, grid mix consumed by pre-chilling and freezing is r
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -1585,7 +1587,7 @@ Purchased steam consumed by pre-chilling and freezing is recorded as one energy 
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1600,7 +1602,7 @@ Purchased hot water consumed by pre-chilling and freezing is recorded as one ene
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1615,7 +1617,7 @@ Natural gas consumed by pre-chilling and freezing is recorded as one energy exch
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1630,7 +1632,7 @@ Diesel fuel consumed by pre-chilling and freezing is recorded as one energy exch
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1645,7 +1647,7 @@ Liquefied petroleum gas consumed by pre-chilling and freezing is recorded as one
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1660,7 +1662,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1675,7 +1677,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1690,7 +1692,7 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving pre-chi
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1709,7 +1711,7 @@ Water, ground withdrawn directly for pre-chilling and freezing is one elementary
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1724,7 +1726,7 @@ Water, surface withdrawn directly for pre-chilling and freezing is one elementar
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1743,7 +1745,7 @@ Frozen goose meat leaving the cold process is one internal product with lot, pro
 - Amount rule: measured frozen meat mass transferred to final packing or bulk dispatch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_transfer`
@@ -1760,7 +1762,7 @@ Off-specification frozen goose meat diverted from the cold process is one waste 
 - Amount rule: measured diverted mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1777,7 +1779,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving pre-chilling and 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1792,7 +1794,7 @@ Methane to air from on-site combustion serving pre-chilling and freezing is repo
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1807,7 +1809,7 @@ Dinitrogen monoxide to air from on-site combustion serving pre-chilling and free
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1822,7 +1824,7 @@ Nitrogen monoxide to air from on-site combustion serving pre-chilling and freezi
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1837,7 +1839,7 @@ Nitrogen dioxide to air from on-site combustion serving pre-chilling and freezin
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1852,7 +1854,7 @@ Carbon monoxide to air from on-site combustion serving pre-chilling and freezing
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1867,7 +1869,7 @@ Sulfur dioxide to air from on-site combustion serving pre-chilling and freezing 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1882,7 +1884,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving pre-chillin
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1897,7 +1899,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving pre-chill
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1912,7 +1914,7 @@ Ammonia to air released from refrigeration equipment serving pre-chilling and fr
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1927,7 +1929,7 @@ Ammonia to air released from refrigeration equipment serving pre-chilling and fr
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1942,7 +1944,7 @@ Pentafluoroethane to air released from refrigeration equipment serving pre-chill
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1957,7 +1959,7 @@ Pentafluoroethane to air released from refrigeration equipment serving pre-chill
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1978,7 +1980,7 @@ Frozen goose meat entering final packing or bulk dispatch is the same internal p
 - Amount rule: measured transfer mass entering packaging and frozen storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1993,7 +1995,7 @@ Low-density polyethylene film used in the documented packaging configuration is 
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2008,7 +2010,7 @@ Polyamide barrier film used in the documented packaging configuration is recorde
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2023,7 +2025,7 @@ Polyethylene terephthalate tray used in the documented packaging configuration i
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2038,7 +2040,7 @@ Polypropylene tray used in the documented packaging configuration is recorded as
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2053,7 +2055,7 @@ Expanded polystyrene tray used in the documented packaging configuration is reco
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2068,7 +2070,7 @@ Paperboard carton used in the documented packaging configuration is recorded as 
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2083,7 +2085,7 @@ Corrugated board box used in the documented packaging configuration is recorded 
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2098,7 +2100,7 @@ Aluminium foil used in the documented packaging configuration is recorded as one
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2113,7 +2115,7 @@ Wooden pallet used in the documented packaging configuration is recorded as one 
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2128,7 +2130,7 @@ Low-density polyethylene stretch film used in the documented packaging configura
 - Amount rule: measured issued mass reconciled with packed units, remaining stock, and separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2143,7 +2145,7 @@ Potable mains water supplied across the facility boundary for packaging, frozen 
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2158,7 +2160,7 @@ Electricity, medium voltage, grid mix consumed by packaging, frozen storage, and
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -2173,7 +2175,7 @@ Purchased steam consumed by packaging, frozen storage, and release is recorded a
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2188,7 +2190,7 @@ Purchased hot water consumed by packaging, frozen storage, and release is record
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2203,7 +2205,7 @@ Natural gas consumed by packaging, frozen storage, and release is recorded as on
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2218,7 +2220,7 @@ Diesel fuel consumed by packaging, frozen storage, and release is recorded as on
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2233,7 +2235,7 @@ Liquefied petroleum gas consumed by packaging, frozen storage, and release is re
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2248,7 +2250,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2263,7 +2265,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2278,7 +2280,7 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving packagi
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2297,7 +2299,7 @@ Water, ground withdrawn directly for packaging, frozen storage, and release is o
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2312,7 +2314,7 @@ Water, surface withdrawn directly for packaging, frozen storage, and release is 
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2326,12 +2328,14 @@ Water, surface withdrawn directly for packaging, frozen storage, and release is 
 
 Meat of geese, frozen is the CPC 21143 reference product released at the factory gate after the attributable packaging or bulk-dispatch operation and frozen storage.
 
+Output measurement — exactly 1 kg net conforming frozen goose meat, excluding packaging mass.
+
 - Selected flow: Meat of geese, frozen `db06aea8-9943-4aac-b938-0c63d670a883`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: exactly 1 kg net conforming frozen goose meat, excluding packaging mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_release`
@@ -2348,7 +2352,7 @@ Rejected packaged frozen goose meat diverted before factory-gate release is one 
 - Amount rule: measured rejected net meat mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2363,7 +2367,7 @@ Waste low-density polyethylene film generated during packing is recorded as one 
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2378,7 +2382,7 @@ Waste polyamide barrier film generated during packing is recorded as one single-
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2393,7 +2397,7 @@ Waste polyethylene terephthalate tray generated during packing is recorded as on
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2408,7 +2412,7 @@ Waste polypropylene tray generated during packing is recorded as one single-mate
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2423,7 +2427,7 @@ Waste expanded polystyrene tray generated during packing is recorded as one sing
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2438,7 +2442,7 @@ Waste paperboard carton generated during packing is recorded as one single-mater
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2453,7 +2457,7 @@ Waste corrugated board box generated during packing is recorded as one single-ma
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2468,7 +2472,7 @@ Waste aluminium foil generated during packing is recorded as one single-material
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2483,7 +2487,7 @@ Waste wooden pallet generated during packing is recorded as one single-material 
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2498,7 +2502,7 @@ Waste low-density polyethylene stretch film generated during packing is recorded
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2515,7 +2519,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving packaging, frozen
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2530,7 +2534,7 @@ Methane to air from on-site combustion serving packaging, frozen storage, and re
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2545,7 +2549,7 @@ Dinitrogen monoxide to air from on-site combustion serving packaging, frozen sto
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2560,7 +2564,7 @@ Nitrogen monoxide to air from on-site combustion serving packaging, frozen stora
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2575,7 +2579,7 @@ Nitrogen dioxide to air from on-site combustion serving packaging, frozen storag
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2590,7 +2594,7 @@ Carbon monoxide to air from on-site combustion serving packaging, frozen storage
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2605,7 +2609,7 @@ Sulfur dioxide to air from on-site combustion serving packaging, frozen storage,
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2620,7 +2624,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving packaging, 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2635,7 +2639,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving packaging
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2650,7 +2654,7 @@ Ammonia to air released from refrigeration equipment serving packaging, frozen s
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2665,7 +2669,7 @@ Ammonia to air released from refrigeration equipment serving packaging, frozen s
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2680,7 +2684,7 @@ Pentafluoroethane to air released from refrigeration equipment serving packaging
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2695,7 +2699,7 @@ Pentafluoroethane to air released from refrigeration equipment serving packaging
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2716,7 +2720,7 @@ Sodium hydroxide used for cleaning, disinfection, or conditional on-site wastewa
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2731,7 +2735,7 @@ Nitric acid used for cleaning, disinfection, or conditional on-site wastewater t
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2746,7 +2750,7 @@ Peracetic acid used for cleaning, disinfection, or conditional on-site wastewate
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2761,7 +2765,7 @@ Sodium hypochlorite used for cleaning, disinfection, or conditional on-site wast
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2776,7 +2780,7 @@ Hydrogen peroxide used for cleaning, disinfection, or conditional on-site wastew
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2791,7 +2795,7 @@ Ferric chloride used for cleaning, disinfection, or conditional on-site wastewat
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2806,7 +2810,7 @@ Calcium hydroxide used for cleaning, disinfection, or conditional on-site wastew
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2821,7 +2825,7 @@ Polyacrylamide flocculant used for cleaning, disinfection, or conditional on-sit
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2836,7 +2840,7 @@ Potable mains water supplied across the facility boundary for cleaning, disinfec
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2851,7 +2855,7 @@ Electricity, medium voltage, grid mix consumed by cleaning, disinfection, and wa
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -2866,7 +2870,7 @@ Purchased steam consumed by cleaning, disinfection, and wastewater management is
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2881,7 +2885,7 @@ Purchased hot water consumed by cleaning, disinfection, and wastewater managemen
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2896,7 +2900,7 @@ Natural gas consumed by cleaning, disinfection, and wastewater management is rec
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2911,7 +2915,7 @@ Diesel fuel consumed by cleaning, disinfection, and wastewater management is rec
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2926,7 +2930,7 @@ Liquefied petroleum gas consumed by cleaning, disinfection, and wastewater manag
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2945,7 +2949,7 @@ Water, ground withdrawn directly for cleaning, disinfection, and wastewater mana
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2960,7 +2964,7 @@ Water, surface withdrawn directly for cleaning, disinfection, and wastewater man
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2981,7 +2985,7 @@ Ordinary-strength goose-slaughter wastewater leaving wastewater collection or co
 - Amount rule: metered stream volume assigned once to its documented sewer or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2996,7 +3000,7 @@ High-strength goose-slaughter wastewater leaving wastewater collection or condit
 - Amount rule: metered stream volume assigned once to its documented sewer or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3011,7 +3015,7 @@ Wastewater-treatment sludge leaving wastewater collection or conditional on-site
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3026,7 +3030,7 @@ Goose-slaughter screen residue leaving wastewater collection or conditional on-s
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -3041,7 +3045,7 @@ Waste goose fat from grease separation leaving wastewater collection or conditio
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -3058,7 +3062,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving cleaning, disinfe
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3073,7 +3077,7 @@ Methane to air from on-site combustion serving cleaning, disinfection, and waste
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3088,7 +3092,7 @@ Dinitrogen monoxide to air from on-site combustion serving cleaning, disinfectio
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3103,7 +3107,7 @@ Nitrogen monoxide to air from on-site combustion serving cleaning, disinfection,
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3118,7 +3122,7 @@ Nitrogen dioxide to air from on-site combustion serving cleaning, disinfection, 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3133,7 +3137,7 @@ Carbon monoxide to air from on-site combustion serving cleaning, disinfection, a
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3148,7 +3152,7 @@ Sulfur dioxide to air from on-site combustion serving cleaning, disinfection, an
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3163,7 +3167,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving cleaning, d
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3178,7 +3182,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving cleaning,
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3193,7 +3197,7 @@ Chemical oxygen demand to water is reported as one elementary output only for di
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3208,7 +3212,7 @@ Biochemical oxygen demand to water is reported as one elementary output only for
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3223,7 +3227,7 @@ Total suspended solids to water is reported as one elementary output only for di
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3238,7 +3242,7 @@ Total nitrogen to water is reported as one elementary output only for direct tre
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3253,7 +3257,7 @@ Total phosphorus to water is reported as one elementary output only for direct t
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3268,7 +3272,7 @@ Ammonium to water is reported as one elementary output only for direct treated-w
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3283,7 +3287,7 @@ Nitrate to water is reported as one elementary output only for direct treated-wa
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3298,7 +3302,7 @@ Chloride to water is reported as one elementary output only for direct treated-w
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goose meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3319,22 +3323,24 @@ Chloride to water is reported as one elementary output only for direct treated-w
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_goose_receipt` | `live_goose_receipt` | live geese, accepted birds, arrival losses, rejected birds, and holding balance | supplier, receipt, weighbridge, holding, and mortality records | supplier; origin; lot; arrival time; bird count; gross mass; tare; accepted mass; rejected mass; mortality; opening and closing holding inventory | weigh each lot with calibrated equipment and reconcile acceptance and holding records | kg; bird | each received lot | complete reporting period including opening and closing holding inventory | all receipt and holding areas serving the represented facility | sum by lot, then normalize once to net released reference mass | calibration records, signed receipts, rejection records, mortality logs, and inventory reconciliation |
-| `cp_slaughter_byproduct_balance` | `slaughter_defeathering_evisceration` | accepted geese, dressed carcasses, blood, feathers, down, head, feet, organs, fat, stomach contents, intestinal contents, and condemned outputs | batch production, inspection, weighing, and destination records | lot; accepted live mass; bird count; carcass mass; output identity; output mass; quality status; destination; opening and closing inventory; purge or moisture change | weigh segregated outputs and close one lot or period mass balance without a fabricated balancing item | kg; bird | each slaughter lot or production shift | complete reporting period | all slaughter, bleeding, scalding, defeathering, evisceration, inspection, and initial dressing lines in scope | sum measured masses by output identity and retain every documented destination before normalization | scale calibration, batch sheets, veterinary or quality disposition, destination tickets, and signed mass balance |
-| `cp_cutting_mass_balance` | `carcass_dressing_cutting` | dressed carcass, prepared whole carcass, meat cuts, bones, cutting fat, trimmings, and rejected meat | dressing or cutting batch, weighing, yield, rejection, and inventory records | lot; carcass input; prepared whole-carcass output; cut output; bone; fat; trimming; reject; opening and closing inventory; purge | weigh each segregated stream and reconcile measured inputs, outputs, inventory, and documented purge | kg | each dressing or cutting lot or shift | complete reporting period | all final dressing, trimming, deboning, portioning, and cutting operations in scope | sum by output identity before normalization | calibrated scale records, cutting sheets, yield reconciliation, and disposition records |
-| `cp_freezing_transfer` | `prechilling_freezing` | whole carcass or meat cuts entering cooling, frozen goose meat output, and off-specification frozen meat | cold-process batch, transfer, temperature, time, mass, and rejection records | lot; product form; input mass; output mass; reject mass; cooling start and end; freezing start and end; measured product temperature; opening and closing inventory | link calibrated mass records to retained time and temperature records for each represented cold-process lot | kg; degree Celsius; hour | each freezing lot | complete reporting period including cold-store inventory change | all pre-chilling and freezing equipment in scope | sum mass by product form; retain actual time and temperature descriptors without imposing a category default | calibrated scales and sensors, batch logs, alarm logs, and inventory reconciliation |
-| `cp_packaging_release` | `packaging_frozen_storage` | frozen goose meat transfer, each packaging component, reference output, and packaged rejects | packing order, material issue, tare, release, dispatch, and frozen-store records | lot; product form; bone and skin state; input mass; package component identity; component mass; package count; tare; net released mass; reject mass; storage time; release status | measure net product after tare deduction, record every component separately, and reconcile packing and frozen-store inventory | kg; package; hour | each packing and release lot | complete reporting period including opening and closing frozen inventory | all final packing, bulk dispatch, frozen storage, and release points in scope | sum component and product masses separately; normalize reference output to exactly 1 kg net goose meat | material issue records, packaging specifications, scale calibration, release certificates, dispatch records, and stock reconciliation |
-| `cp_water_records` | `all_foreground_processes` | mains water, groundwater withdrawal, and surface-water withdrawal by process | meter, invoice, withdrawal, and submeter records | source identity; meter identity; opening and closing reading; volume; process coverage; reading time; allocation driver; calibration status | read each source meter and submeter, prevent supply-withdrawal duplication, and assign shared volume with a documented causal driver | m3 | at least each reporting interval and whenever process assignment changes | complete reporting period with opening and closing readings | all meters and withdrawals serving the foreground boundary | difference readings by source and process, subtract documented non-production use, then normalize once | meter calibration, invoices, permits, logs, and allocation workbook |
-| `cp_utility_records` | `all_foreground_processes` | grid electricity, purchased steam, purchased hot water, natural gas, diesel, and LPG by process | meter, invoice, delivery, tank, boiler, and operational records | carrier identity; supplier; meter or tank identity; measured quantity; unit; supply conditions; heating value; opening and closing inventory; process coverage; allocation driver | collect each carrier separately, reconcile purchases and inventory, and calculate energy only with retained supplier data or measured conditions | kWh for electricity; MJ for steam, hot water, and fuels | each meter interval, delivery, or production shift as available | complete reporting period with opening and closing inventory | all utility points serving each foreground process | sum each carrier separately by process and use a documented causal allocation for shared meters | calibration, invoices, delivery notes, supplier heating values, meter logs, and allocation workbook |
-| `cp_refrigerant_records` | `cold_chain_processes` | R-717, HFC-134a, and R-404A make-up plus ammonia, HFC-134a, HFC-125, and HFC-143a emissions | refrigerant purchase, service, charge, recovery, leak, and inventory records | equipment; process served; refrigerant product; chemical composition; opening charge; additions; removals; recovered mass; closing charge; leak event; service date; technician | close an equipment-level mass balance, retain actual blend composition, and assign make-up and emitted species separately to the cold process served | kg | each service or leak event and at reporting-period boundaries | complete reporting period with opening and closing charge | all refrigeration equipment serving pre-chilling, freezing, and frozen storage | sum by refrigerant product, emitted chemical species, equipment, and process without double counting recovered material | purchase invoices, service logs, leak tests, recovery tickets, composition specification, and signed balance |
-| `cp_cleaning_chemical_records` | `sanitation_wastewater` | each cleaning, disinfection, and wastewater-treatment chemical | chemical issue, purchase, formulation, concentration, and use records | chemical identity; supplier; commercial-product mass; active concentration; batch; use point; date; opening and closing inventory; returned mass | record each commercial chemical separately and reconcile issued mass with inventory and returns | kg | each issue or preparation batch | complete reporting period with opening and closing stock | all cleaning, disinfection, and conditional on-site treatment points | sum by single chemical identity and use point before process assignment and normalization | safety data sheet, purchase invoice, issue log, concentration record, and stock reconciliation |
-| `cp_waste_records` | `all_foreground_processes` | each animal-specific or material-specific waste stream and destination | weighing, rejection, container, transfer, recovery, and treatment records | row identity; animal output or material; lot; mass; container tare; quality status; destination; carrier; treatment route; transfer date; document number | weigh each stream separately, deduct tare, and assign its documented destination exactly once | kg | each waste transfer or production lot | complete reporting period | all waste generation and dispatch points within the foreground boundary | sum by row identity, animal output or material, and destination; prevent transfer and treatment duplication | calibrated scale, rejection record, transfer note, treatment receipt, and destination reconciliation |
-| `cp_wastewater_records` | `sanitation_wastewater` | ordinary-strength wastewater, high-strength wastewater, sludge, screen residue, separated goose fat, and direct water pollutants | flowmeter, sampling, laboratory, sludge, screening, grease-separation, sewer-transfer, and discharge records | stream identity; destination; discharge status; volume; sampling point; sampling time; sampling method; concentration; analyte; unit; sludge mass; residue mass; separated-fat mass | meter segregated wastewater, use representative measured concentrations, weigh solids, and distinguish sewer transfer from direct environmental discharge | m3; kg; concentration unit retained | continuous or each discharge interval for flow and according to the documented representative sampling plan for concentration | complete reporting period including bypasses and abnormal events | all wastewater collection, treatment, sewer-transfer, and direct-discharge points in scope | calculate each pollutant separately from compatible volume and concentration records; report direct emissions only for direct discharge | meter calibration, sampling plan, chain of custody, accredited or documented laboratory results, discharge permit, and mass reconciliation |
-| `cp_direct_air_emissions` | `all_foreground_processes` | each direct combustion substance emitted to air by process | fuel, equipment, stack-test, continuous-monitoring, operating-hour, and verified-factor records | process served; equipment; fuel identity; fuel quantity; operating time; substance; measured concentration or verified factor; exhaust flow; test period; unit | use direct measurement where representative; otherwise calculate each substance separately from collected fuel or activity data and a retained verified factor | kg | each representative test or monitoring interval and each fuel-reporting interval | complete reporting period including abnormal operation | all on-site combustion equipment serving the foreground processes | sum each chemical species by process and equipment; do not merge NO with NO2 or fine with coarse particulate matter | calibration, test report, monitoring log, fuel record, verified factor source, and calculation workbook |
+| `cp_live_goose_receipt` | `live_goose_receipt` | live geese, accepted birds, arrival losses, rejected birds, and holding balance | supplier, receipt, weighbridge, holding, and mortality records | supplier; origin; lot; arrival time; bird count; gross mass; tare; accepted mass; rejected mass; mortality; opening and closing holding inventory | weigh each lot with calibrated equipment and reconcile acceptance and holding records. sum by lot, then normalize once to net released reference mass | kg; bird | each received lot | complete reporting period including opening and closing holding inventory | all receipt and holding areas serving the represented facility | per 1 kg reference flow | calibration records, signed receipts, rejection records, mortality logs, and inventory reconciliation |
+| `cp_slaughter_byproduct_balance` | `slaughter_defeathering_evisceration` | accepted geese, dressed carcasses, blood, feathers, down, head, feet, organs, fat, stomach contents, intestinal contents, and condemned outputs | batch production, inspection, weighing, and destination records | lot; accepted live mass; bird count; carcass mass; output identity; output mass; quality status; destination; opening and closing inventory; purge or moisture change | weigh segregated outputs and close one lot or period mass balance without a fabricated balancing item. sum measured masses by output identity and retain every documented destination before normalization | kg; bird | each slaughter lot or production shift | complete reporting period | all slaughter, bleeding, scalding, defeathering, evisceration, inspection, and initial dressing lines in scope | per 1 kg reference flow | scale calibration, batch sheets, veterinary or quality disposition, destination tickets, and signed mass balance |
+| `cp_cutting_mass_balance` | `carcass_dressing_cutting` | dressed carcass, prepared whole carcass, meat cuts, bones, cutting fat, trimmings, and rejected meat | dressing or cutting batch, weighing, yield, rejection, and inventory records | lot; carcass input; prepared whole-carcass output; cut output; bone; fat; trimming; reject; opening and closing inventory; purge | weigh each segregated stream and reconcile measured inputs, outputs, inventory, and documented purge. sum by output identity before normalization | kg | each dressing or cutting lot or shift | complete reporting period | all final dressing, trimming, deboning, portioning, and cutting operations in scope | per 1 kg reference flow | calibrated scale records, cutting sheets, yield reconciliation, and disposition records |
+| `cp_freezing_transfer` | `prechilling_freezing` | whole carcass or meat cuts entering cooling, frozen goose meat output, and off-specification frozen meat | cold-process batch, transfer, temperature, time, mass, and rejection records | lot; product form; input mass; output mass; reject mass; cooling start and end; freezing start and end; measured product temperature; opening and closing inventory | link calibrated mass records to retained time and temperature records for each represented cold-process lot. sum mass by product form; retain actual time and temperature descriptors without imposing a category default | kg; degree Celsius; hour | each freezing lot | complete reporting period including cold-store inventory change | all pre-chilling and freezing equipment in scope | per 1 kg reference flow | calibrated scales and sensors, batch logs, alarm logs, and inventory reconciliation |
+| `cp_packaging_release` | `packaging_frozen_storage` | frozen goose meat transfer, each packaging component, reference output, and packaged rejects | packing order, material issue, tare, release, dispatch, and frozen-store records | lot; product form; bone and skin state; input mass; package component identity; component mass; package count; tare; net released mass; reject mass; storage time; release status | measure net product after tare deduction, record every component separately, and reconcile packing and frozen-store inventory. sum component and product masses separately; normalize reference output to exactly 1 kg net goose meat | kg; package; hour | each packing and release lot | complete reporting period including opening and closing frozen inventory | all final packing, bulk dispatch, frozen storage, and release points in scope | per 1 kg reference flow | material issue records, packaging specifications, scale calibration, release certificates, dispatch records, and stock reconciliation |
+| `cp_water_records` | `all_foreground_processes` | mains water, groundwater withdrawal, and surface-water withdrawal by process | meter, invoice, withdrawal, and submeter records | source identity; meter identity; opening and closing reading; volume; process coverage; reading time; allocation driver; calibration status | read each source meter and submeter, prevent supply-withdrawal duplication, and assign shared volume with a documented causal driver. difference readings by source and process, subtract documented non-production use, then normalize once | m3 | at least each reporting interval and whenever process assignment changes | complete reporting period with opening and closing readings | all meters and withdrawals serving the foreground boundary | per 1 kg reference flow | meter calibration, invoices, permits, logs, and allocation workbook |
+| `cp_utility_records` | `all_foreground_processes` | grid electricity, purchased steam, purchased hot water, natural gas, diesel, and LPG by process | meter, invoice, delivery, tank, boiler, and operational records | carrier identity; supplier; meter or tank identity; measured quantity; unit; supply conditions; heating value; opening and closing inventory; process coverage; allocation driver | collect each carrier separately, reconcile purchases and inventory, and calculate energy only with retained supplier data or measured conditions. sum each carrier separately by process and use a documented causal allocation for shared meters | kWh for electricity; MJ for steam, hot water, and fuels | each meter interval, delivery, or production shift as available | complete reporting period with opening and closing inventory | all utility points serving each foreground process | per 1 kg reference flow | calibration, invoices, delivery notes, supplier heating values, meter logs, and allocation workbook |
+| `cp_refrigerant_records` | `cold_chain_processes` | R-717, HFC-134a, and R-404A make-up plus ammonia, HFC-134a, HFC-125, and HFC-143a emissions | refrigerant purchase, service, charge, recovery, leak, and inventory records | equipment; process served; refrigerant product; chemical composition; opening charge; additions; removals; recovered mass; closing charge; leak event; service date; technician | close an equipment-level mass balance, retain actual blend composition, and assign make-up and emitted species separately to the cold process served. sum by refrigerant product, emitted chemical species, equipment, and process without double counting recovered material | kg | each service or leak event and at reporting-period boundaries | complete reporting period with opening and closing charge | all refrigeration equipment serving pre-chilling, freezing, and frozen storage | per 1 kg reference flow | purchase invoices, service logs, leak tests, recovery tickets, composition specification, and signed balance |
+| `cp_cleaning_chemical_records` | `sanitation_wastewater` | each cleaning, disinfection, and wastewater-treatment chemical | chemical issue, purchase, formulation, concentration, and use records | chemical identity; supplier; commercial-product mass; active concentration; batch; use point; date; opening and closing inventory; returned mass | record each commercial chemical separately and reconcile issued mass with inventory and returns. sum by single chemical identity and use point before process assignment and normalization | kg | each issue or preparation batch | complete reporting period with opening and closing stock | all cleaning, disinfection, and conditional on-site treatment points | per 1 kg reference flow | safety data sheet, purchase invoice, issue log, concentration record, and stock reconciliation |
+| `cp_waste_records` | `all_foreground_processes` | each animal-specific or material-specific waste stream and destination | weighing, rejection, container, transfer, recovery, and treatment records | row identity; animal output or material; lot; mass; container tare; quality status; destination; carrier; treatment route; transfer date; document number | weigh each stream separately, deduct tare, and assign its documented destination exactly once. sum by row identity, animal output or material, and destination; prevent transfer and treatment duplication | kg | each waste transfer or production lot | complete reporting period | all waste generation and dispatch points within the foreground boundary | per 1 kg reference flow | calibrated scale, rejection record, transfer note, treatment receipt, and destination reconciliation |
+| `cp_wastewater_records` | `sanitation_wastewater` | ordinary-strength wastewater, high-strength wastewater, sludge, screen residue, separated goose fat, and direct water pollutants | flowmeter, sampling, laboratory, sludge, screening, grease-separation, sewer-transfer, and discharge records | stream identity; destination; discharge status; volume; sampling point; sampling time; sampling method; concentration; analyte; unit; sludge mass; residue mass; separated-fat mass | meter segregated wastewater, use representative measured concentrations, weigh solids, and distinguish sewer transfer from direct environmental discharge. calculate each pollutant separately from compatible volume and concentration records; report direct emissions only for direct discharge | m3; kg; concentration unit retained | continuous or each discharge interval for flow and according to the documented representative sampling plan for concentration | complete reporting period including bypasses and abnormal events | all wastewater collection, treatment, sewer-transfer, and direct-discharge points in scope | per 1 kg reference flow | meter calibration, sampling plan, chain of custody, accredited or documented laboratory results, discharge permit, and mass reconciliation |
+| `cp_direct_air_emissions` | `all_foreground_processes` | each direct combustion substance emitted to air by process | fuel, equipment, stack-test, continuous-monitoring, operating-hour, and verified-factor records | process served; equipment; fuel identity; fuel quantity; operating time; substance; measured concentration or verified factor; exhaust flow; test period; unit | use direct measurement where representative; otherwise calculate each substance separately from collected fuel or activity data and a retained verified factor. sum each chemical species by process and equipment; do not merge NO with NO2 or fine with coarse particulate matter | kg | each representative test or monitoring interval and each fuel-reporting interval | complete reporting period including abnormal operation | all on-site combustion equipment serving the foreground processes | per 1 kg reference flow | calibration, test report, monitoring log, fuel record, verified factor source, and calculation workbook |
 
 ### Calculation Rules
 

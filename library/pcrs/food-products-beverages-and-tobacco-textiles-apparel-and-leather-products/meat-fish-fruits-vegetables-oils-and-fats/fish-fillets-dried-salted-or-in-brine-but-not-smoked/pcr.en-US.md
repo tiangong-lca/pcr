@@ -41,7 +41,7 @@ The foreground boundary begins when raw fish or pre-cut fish fillets are receive
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product mass |
+| Reference amount | 1 |
 | Reference product flow | Fish fillets, dried, salted or in brine, but not smoked `b41d734d-e255-404c-b6bb-b2c408f653c6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The foreground boundary begins when raw fish or pre-cut fish fillets are receive
 | Required qualifiers | fish species or species group; capture or aquaculture origin; incoming product form and fresh/chilled/frozen state; filleting performed on-site or upstream; salting technology; salt and brine specification; dried or non-dried state; final product sold drained or with brine; moisture or water-activity control where applicable; packaging format; storage temperature and shelf-life basis; geographic and temporal representativeness |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net finished product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured mass attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -133,7 +135,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured mass attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -157,7 +159,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured mass attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -181,7 +183,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured mass attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -205,7 +207,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered electricity supplied below 1 kV and attributable to receipt, thawing control, and cold holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_energy`
@@ -229,7 +231,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered electricity supplied at 1–35 kV and attributable to receipt, thawing control, and cold holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_energy`
@@ -252,7 +254,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured purchased or on-site produced food-grade ice used for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_energy`
@@ -270,13 +272,15 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per receiving lot.
+
 - Selected flow: Accepted whole fish
 - Flow property / unit: Mass / kg
 - Amount rule: received whole-fish mass minus corresponding rejects and measured free liquid not entering processing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_batch`
 - Sources: `codex-cxc-52-2003`
@@ -285,13 +289,15 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per receiving lot.
+
 - Selected flow: Accepted fish fillets
 - Flow property / unit: Mass / kg
 - Amount rule: received fillet mass minus corresponding rejects and measured free liquid not entering processing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_batch`
 - Sources: `codex-cxc-52-2003`
@@ -307,7 +313,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured rejected or quarantined whole-fish mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -330,7 +336,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured rejected or quarantined fish-fillet mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -353,7 +359,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured damaged polyethylene packaging mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -368,7 +374,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured damaged corrugated-cardboard packaging mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -383,7 +389,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured separated ice-glaze mass not entering processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -398,7 +404,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured thaw purge mass not entering processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -416,14 +422,16 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per preparation batch.
+
 - Selected flow: Accepted whole fish
 - Applicability: Use only when whole fish is prepared on site.
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -432,14 +440,16 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per preparation batch.
+
 - Selected flow: Accepted fish fillets
 - Applicability: Use only when received fillets require on-site preparation.
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -453,7 +463,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered or calculated process-water use attributable to washing, rinsing, and sanitation in preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water_waste`
@@ -479,13 +489,15 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per preparation batch.
+
 - Selected flow: Prepared fish fillets
 - Flow property / unit: Mass / kg
 - Amount rule: measured drained prepared-fillet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -501,7 +513,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured fish-trimming mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water_waste`
@@ -516,7 +528,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured fish-skin mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water_waste`
@@ -531,7 +543,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured fish-bone mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water_waste`
@@ -546,7 +558,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured fish-offal mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water_waste`
@@ -561,7 +573,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered wastewater discharge or water-balance volume attributable to preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water_waste`
@@ -587,13 +599,15 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per curing batch.
+
 - Selected flow: Prepared fish fillets
 - Flow property / unit: Mass / kg
 - Amount rule: measured prepared-fillet mass entering curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per curing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
 - Sources: `codex-cxc-52-2003`
@@ -607,7 +621,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured fresh salt issued to the batch minus recoverable unused salt returned to inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
@@ -631,7 +645,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured process water used to prepare or replenish brine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
@@ -655,7 +669,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered low-voltage electricity attributable to pumps, brine preparation, injection, handling, and controlled-temperature curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_energy_waste`
@@ -679,7 +693,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered medium-voltage electricity attributable to pumps, brine preparation, injection, handling, and controlled-temperature curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_energy_waste`
@@ -705,13 +719,15 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per curing batch.
+
 - Selected flow: Cured fish fillets
 - Flow property / unit: Mass / kg
 - Amount rule: measured drained cured-fillet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per curing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
 - Sources: `codex-cxc-52-2003`
@@ -727,7 +743,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured spent-brine mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_energy_waste`
@@ -742,7 +758,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured curing purge-liquid mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_energy_waste`
@@ -757,7 +773,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured contaminated salt removed from the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_energy_waste`
@@ -772,7 +788,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered cleaning-wastewater volume attributable to curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_energy_waste`
@@ -790,13 +806,15 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per drying batch.
+
 - Selected flow: Cured fish fillets
 - Flow property / unit: Mass / kg
 - Amount rule: measured cured-fillet mass loaded to the dryer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per drying batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
 - Sources: `codex-cxc-52-2003`
@@ -811,7 +829,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered low-voltage electricity attributable to dryer fans, electric heaters, dehumidification, and controls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -827,7 +845,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered medium-voltage electricity attributable to dryer fans, electric heaters, dehumidification, and controls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -843,7 +861,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered purchased steam supplied to the dryer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -859,7 +877,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered delivered hot-water heat attributable to drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -875,7 +893,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered natural-gas gross calorific energy attributable to drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -891,7 +909,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured liquefied-petroleum-gas mass attributable to drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -907,7 +925,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured diesel-oil mass attributable to drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -923,7 +941,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured heavy-fuel-oil mass attributable to drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -939,7 +957,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured wood-pellet mass attributable to drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_energy`
@@ -957,13 +975,15 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per drying batch.
+
 - Selected flow: Dried fish fillets
 - Flow property / unit: Mass / kg
 - Amount rule: measured cooled and equilibrated dried-fillet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per drying batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
 - Sources: `codex-cxc-52-2003`
@@ -976,12 +996,14 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Calculation — calculated by `calc_drying_water_removed`.
+
 - Selected flow: Water vapour, to air, unspecified `fe0acd60-3ddc-11dd-ac04-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: calculated by `calc_drying_water_removed`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_batch`
@@ -1005,14 +1027,16 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per packing lot.
+
 - Selected flow: Cured fish fillets
 - Applicability: Use for salted or brined product not passing through drying.
 - Flow property / unit: Mass / kg
 - Amount rule: measured cured-fillet mass transferred to packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
 - Sources: `codex-cxc-52-2003`
@@ -1021,14 +1045,16 @@ Record this atomic exchange separately when the stated applicability condition h
 
 Record this atomic exchange separately when the stated applicability condition holds.
 
+Source basis — per packing lot.
+
 - Selected flow: Dried fish fillets
 - Applicability: Use for product passing through hygienic drying.
 - Flow property / unit: Mass / kg
 - Amount rule: measured dried-fillet mass transferred to packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
 - Sources: `codex-cxc-52-2003`
@@ -1043,7 +1069,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured retained brine packed with the marketed product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1059,7 +1085,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured polyethylene film issued minus unused film returned to inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1074,7 +1100,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured corrugated-cardboard packaging issued minus unused packaging returned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1090,7 +1116,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured glass-jar mass issued minus unused jars returned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1106,7 +1132,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured steel food-can mass issued minus unused cans returned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1122,7 +1148,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured non-returnable wood-pallet mass attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1138,7 +1164,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered below-1-kV electricity allocated to packing and controlled storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_energy`
@@ -1162,7 +1188,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: metered 1–35-kV electricity allocated to packing and controlled storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_energy`
@@ -1188,12 +1214,14 @@ Record this atomic exchange separately when the stated applicability condition h
 
 This is the sole reference product output and excludes packaging mass and non-product transport ice.
 
+Output measurement — exactly 1 kg net finished product after normalization.
+
 - Selected flow: Fish fillets, dried, salted or in brine, but not smoked `b41d734d-e255-404c-b6bb-b2c408f653c6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net finished product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-2021-2279`
@@ -1218,7 +1246,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured off-spec finished-fillet mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1233,7 +1261,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured product brine drained and not returned to the marketed product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1248,7 +1276,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured polyethylene packaging scrap and rejected-film mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1263,7 +1291,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured corrugated-cardboard off-cut and rejected-packaging mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1278,7 +1306,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured broken or rejected glass-jar mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1293,7 +1321,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured rejected steel food-can mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1308,7 +1336,7 @@ Record this atomic exchange separately when the stated applicability condition h
 - Amount rule: measured rejected non-returnable wood-pallet mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -1332,16 +1360,16 @@ Record this atomic exchange separately when the stated applicability condition h
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_batch` | `receiving_cold_handling` | incoming, accepted, and rejected fish mass | weighbridge or calibrated scale records; receiving inspection; supplier and lot records | lot_id; species; origin; supplier; incoming form; temperature; gross_mass; glaze_or_free_liquid; accepted_mass; rejected_mass; disposition | reconcile receiving tickets, calibrated weights, and inspection records by lot | kg; deg C | every lot | representative continuous 12-month period or all lots in a shorter declared campaign | all facilities in the declared dataset | sum mass by lot and normalize accepted, rejected, and final output through batch genealogy | calibration records; receiving logs; supplier specification; rejection disposition; temperature record |
-| `cp_receiving_energy` | `receiving_cold_handling` | receipt, thawing-control, ice, and cold-holding utilities | electricity meter; ice invoice or production log; equipment log | meter_start; meter_end; ice_mass; equipment_hours; rated_load; lots_served | use submeter data first, otherwise documented equipment-hour allocation | kWh; kg | each lot or daily meter interval | same period as production inventory | all receiving and cold-holding equipment in scope | allocate shared utilities by measured equipment time, mass-time, or another documented physical driver | meter identity; invoice; equipment log; allocation worksheet |
-| `cp_preparation_batch` | `preparation_filleting` | accepted input and prepared fillet output | calibrated batch weights and production records | batch_id; input_mass; prepared_fillet_mass; species; operations_performed; start_time; end_time | weigh drained input and output at consistent defined states | kg | every batch | same period as production inventory | all preparation lines in scope | sum paired batch input and output; retain route-specific yields | calibration; batch sheet; operator sign-off; state-definition record |
-| `cp_preparation_water_waste` | `preparation_filleting` | processing water, solid residues, and wastewater | water meter; waste scales; discharge meter; destination records | water_in; recirculated_water; wastewater_out; residue_type; residue_mass; destination; pollutant_measurements | meter water and wastewater and weigh residue containers; use a documented balance only for missing discharge meter | kg; m3 | daily or each batch | same period as production inventory | all preparation and sanitation operations attributable to the line | aggregate by stream and destination; avoid double counting recirculated water | meter records; scale calibration; waste transfer note; laboratory report |
-| `cp_salting_batch` | `salting_curing` | fillets, salt, brine water, cured output, and product condition | batch recipe; calibrated scales; tank records; salinometer or laboratory records | batch_id; fillet_input; salt_added; water_added; brine_reused; brine_concentration; curing_time; temperature; cured_mass; retained_brine; moisture_or_salt_result | reconcile issued materials, measured tank additions, drained output, and product tests | kg; hours; deg C; concentration as declared | every batch | same period as production inventory | every salting or brining route in scope | calculate route-specific totals; report fresh and reused brine separately | recipe authorization; calibration; salinometer or laboratory record; time-temperature log |
-| `cp_salting_energy_waste` | `salting_curing` | curing utilities, spent brine, purge, and discarded salt | electricity meter; equipment log; tank discharge and waste records | electricity; pump_hours; cooling_hours; spent_brine_mass_or_volume; purge; discarded_salt; destination | meter utilities and weigh or meter each discharged stream | kWh; kg; m3 | each batch or daily interval | same period as production inventory | all curing tanks, pumps, and cooling equipment in scope | allocate shared utilities physically and aggregate wastes by destination | meter identity; tank record; waste transfer note; discharge record |
-| `cp_drying_batch` | `hygienic_drying` | dryer input, output, moisture, water activity, and calculated water removed | calibrated scales; moisture or water-activity test; dryer batch record | batch_id; input_mass; output_mass; inlet_moisture_basis; inlet_moisture; outlet_moisture_basis; outlet_moisture; water_activity; time; temperature; humidity; airflow | pair cooled, equilibrated mass measurements with identified laboratory or instrument methods | kg; percent or kg/kg; dimensionless; hours; deg C | every drying batch | same period as production inventory | every drying technology in scope | calculate water removed with `calc_drying_water_removed`; aggregate only compatible moisture bases | scale calibration; instrument calibration; laboratory method; dryer log |
-| `cp_drying_energy` | `hygienic_drying` | electricity and fuel | electricity meter; fuel meter or invoice; dryer control log | electricity; fuel_quantity; fuel_unit; energy_factor; batch_id; shared_batches | use direct batch metering first; otherwise allocate from documented operating time and load | kWh; MJ; native fuel unit | every batch or meter interval | same period as production inventory | all dryers and ancillary equipment in scope | convert units explicitly and allocate shared energy by batch operating time and load | meter; invoice; fuel factor source; allocation worksheet |
-| `cp_packaging_batch` | `finishing_packaging_storage` | processed input, retained brine, packaging, final product, and finishing waste | line batch record; calibrated scales; packaging issue record | lot_id; processed_input; retained_brine; packaging_by_material; net_product; reject_product; packaging_waste; units_packed | reconcile product and packaging issued, returned, packed, and rejected | kg; item count | every lot | same period as production inventory | all packaging formats and lines in scope | aggregate separately by packaging material and product format; normalize net edible product to 1 kg | calibration; packaging bill of materials; issue-return record; packed-unit weight check |
-| `cp_packaging_energy` | `finishing_packaging_storage` | packaging-line and storage electricity | meter; equipment log; storage inventory | meter_start; meter_end; equipment_hours; storage_mass; storage_days; temperature_setpoint; lots_served | submeter directly or allocate shared energy by documented line time and storage mass-time | kWh; kg-day | daily or meter interval | same period as production inventory | all packaging and processor-gate storage equipment in scope | allocate packaging by operating time and storage by mass-time within temperature zone | meter identity; equipment log; storage record; allocation worksheet |
+| `cp_receiving_batch` | `receiving_cold_handling` | incoming, accepted, and rejected fish mass | weighbridge or calibrated scale records; receiving inspection; supplier and lot records | lot_id; species; origin; supplier; incoming form; temperature; gross_mass; glaze_or_free_liquid; accepted_mass; rejected_mass; disposition | reconcile receiving tickets, calibrated weights, and inspection records by lot. sum mass by lot and normalize accepted, rejected, and final output through batch genealogy | kg; deg C | every lot | representative continuous 12-month period or all lots in a shorter declared campaign | all facilities in the declared dataset | per 1 kg reference flow | calibration records; receiving logs; supplier specification; rejection disposition; temperature record |
+| `cp_receiving_energy` | `receiving_cold_handling` | receipt, thawing-control, ice, and cold-holding utilities | electricity meter; ice invoice or production log; equipment log | meter_start; meter_end; ice_mass; equipment_hours; rated_load; lots_served | use submeter data first, otherwise documented equipment-hour allocation. allocate shared utilities by measured equipment time, mass-time, or another documented physical driver | kWh; kg | each lot or daily meter interval | same period as production inventory | all receiving and cold-holding equipment in scope | per 1 kg reference flow | meter identity; invoice; equipment log; allocation worksheet |
+| `cp_preparation_batch` | `preparation_filleting` | accepted input and prepared fillet output | calibrated batch weights and production records | batch_id; input_mass; prepared_fillet_mass; species; operations_performed; start_time; end_time | weigh drained input and output at consistent defined states. sum paired batch input and output; retain route-specific yields | kg | every batch | same period as production inventory | all preparation lines in scope | per 1 kg reference flow | calibration; batch sheet; operator sign-off; state-definition record |
+| `cp_preparation_water_waste` | `preparation_filleting` | processing water, solid residues, and wastewater | water meter; waste scales; discharge meter; destination records | water_in; recirculated_water; wastewater_out; residue_type; residue_mass; destination; pollutant_measurements | meter water and wastewater and weigh residue containers; use a documented balance only for missing discharge meter. aggregate by stream and destination; avoid double counting recirculated water | kg; m3 | daily or each batch | same period as production inventory | all preparation and sanitation operations attributable to the line | per 1 kg reference flow | meter records; scale calibration; waste transfer note; laboratory report |
+| `cp_salting_batch` | `salting_curing` | fillets, salt, brine water, cured output, and product condition | batch recipe; calibrated scales; tank records; salinometer or laboratory records | batch_id; fillet_input; salt_added; water_added; brine_reused; brine_concentration; curing_time; temperature; cured_mass; retained_brine; moisture_or_salt_result | reconcile issued materials, measured tank additions, drained output, and product tests. calculate route-specific totals; report fresh and reused brine separately | kg; hours; deg C; concentration as declared | every batch | same period as production inventory | every salting or brining route in scope | per 1 kg reference flow | recipe authorization; calibration; salinometer or laboratory record; time-temperature log |
+| `cp_salting_energy_waste` | `salting_curing` | curing utilities, spent brine, purge, and discarded salt | electricity meter; equipment log; tank discharge and waste records | electricity; pump_hours; cooling_hours; spent_brine_mass_or_volume; purge; discarded_salt; destination | meter utilities and weigh or meter each discharged stream. allocate shared utilities physically and aggregate wastes by destination | kWh; kg; m3 | each batch or daily interval | same period as production inventory | all curing tanks, pumps, and cooling equipment in scope | per 1 kg reference flow | meter identity; tank record; waste transfer note; discharge record |
+| `cp_drying_batch` | `hygienic_drying` | dryer input, output, moisture, water activity, and calculated water removed | calibrated scales; moisture or water-activity test; dryer batch record | batch_id; input_mass; output_mass; inlet_moisture_basis; inlet_moisture; outlet_moisture_basis; outlet_moisture; water_activity; time; temperature; humidity; airflow | pair cooled, equilibrated mass measurements with identified laboratory or instrument methods. calculate water removed with `calc_drying_water_removed`; aggregate only compatible moisture bases | kg; percent or kg/kg; dimensionless; hours; deg C | every drying batch | same period as production inventory | every drying technology in scope | per 1 kg reference flow | scale calibration; instrument calibration; laboratory method; dryer log |
+| `cp_drying_energy` | `hygienic_drying` | electricity and fuel | electricity meter; fuel meter or invoice; dryer control log | electricity; fuel_quantity; fuel_unit; energy_factor; batch_id; shared_batches | use direct batch metering first; otherwise allocate from documented operating time and load. convert units explicitly and allocate shared energy by batch operating time and load | kWh; MJ; native fuel unit | every batch or meter interval | same period as production inventory | all dryers and ancillary equipment in scope | per 1 kg reference flow | meter; invoice; fuel factor source; allocation worksheet |
+| `cp_packaging_batch` | `finishing_packaging_storage` | processed input, retained brine, packaging, final product, and finishing waste | line batch record; calibrated scales; packaging issue record | lot_id; processed_input; retained_brine; packaging_by_material; net_product; reject_product; packaging_waste; units_packed | reconcile product and packaging issued, returned, packed, and rejected. aggregate separately by packaging material and product format; normalize net edible product to 1 kg | kg; item count | every lot | same period as production inventory | all packaging formats and lines in scope | per 1 kg reference flow | calibration; packaging bill of materials; issue-return record; packed-unit weight check |
+| `cp_packaging_energy` | `finishing_packaging_storage` | packaging-line and storage electricity | meter; equipment log; storage inventory | meter_start; meter_end; equipment_hours; storage_mass; storage_days; temperature_setpoint; lots_served | submeter directly or allocate shared energy by documented line time and storage mass-time. allocate packaging by operating time and storage by mass-time within temperature zone | kWh; kg-day | daily or meter interval | same period as production inventory | all packaging and processor-gate storage equipment in scope | per 1 kg reference flow | meter identity; equipment log; storage record; allocation worksheet |
 
 ### Calculation Rules
 
@@ -1352,6 +1380,7 @@ Record this atomic exchange separately when the stated applicability condition h
 | `calc_brine_balance` | salting and curing | fresh brine inputs + reused brine inputs = retained brine in product + reused brine returned + spent brine and purge + measured or disclosed balance difference | salt; water; incoming reused brine; retained brine; returned brine; discharge | brine mass-balance reconciliation | `codex-cxc-52-2003` |
 | `calc_drying_water_removed` | hygienic drying | water removed = inlet wet mass multiplied by inlet moisture fraction minus outlet wet mass multiplied by outlet moisture fraction, using the same declared moisture basis | inlet mass; inlet moisture; outlet mass; outlet moisture; moisture basis | kg water removed | `codex-cxc-52-2003` |
 | `calc_shared_utility_allocation` | shared utilities | allocated utility = measured shared total multiplied by the lot physical driver divided by the sum of physical drivers for all lots served | shared total; lot driver; total drivers | utility amount attributable to the lot | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

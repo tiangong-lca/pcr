@@ -33,11 +33,11 @@ Partially dealcoholised wine at or above 0.5% vol, grape juice or must that has 
 | How much | 1 kg net beverage mass |
 | How well | Produced from wine or special wine by a declared permitted dealcoholisation technique, with actual alcoholic strength below 0.5% vol and no organoleptic defect attributable to dealcoholisation |
 | How long or cycle | One released production lot at the factory gate; no service duration |
-| reference_flow_link | The functional unit is realised by the single reference product flow below |
+| reference_flow_link | `released_non_alcoholic_wine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net beverage mass |
+| Reference amount | 1 |
 | Reference product flow | Non-alcoholic wine `014d2659-f8e8-4a23-adfa-97cbda224bab` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ Partially dealcoholised wine at or above 0.5% vol, grape juice or must that has 
 | Required qualifiers | base-wine category and origin; still or sparkling state; dealcoholisation technique or combination; incoming and final actual alcoholic strength by volume; residual-sugar or sweetness class where relevant; packaging inclusion and format; production geography; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realised by the single reference product flow below
+
+Quantity basis — 1 kg net beverage mass
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +105,7 @@ Record each base-wine lot entering the foreground facility after it has attained
 - Amount rule: measured accepted mass attributable to the released lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_base_wine_lots`
@@ -134,7 +138,7 @@ Record incoming wine rejected after receipt when it crosses the foreground bound
 - Amount rule: measured rejected mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_coproducts`
@@ -164,7 +168,7 @@ Record the accepted base-wine mass fed to the declared separation equipment. Int
 - Amount rule: measured feed mass for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dealcoholisation_feed`
@@ -187,7 +191,7 @@ Record metered electricity for pumps, vacuum systems, membranes, distillation eq
 - Amount rule: metered or transparently allocated electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -210,7 +214,7 @@ Record purchased heat or steam and direct fuel separately by resolved flow. Pres
 - Amount rule: metered energy or fuel-derived energy attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -233,7 +237,7 @@ Record process water and cleaning-in-place water separately where metering permi
 - Amount rule: measured supplied water attributable to production and cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -263,7 +267,7 @@ Record the net intermediate transferred to finishing together with actual alcoho
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_streams`
@@ -278,7 +282,7 @@ Record a recovered ethanol-rich fraction as a product output only when ownership
 - Amount rule: measured exported mass and measured ethanol concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_coproducts`
@@ -302,7 +306,7 @@ Use this row instead of the product row when the ethanol-containing fraction is 
 - Amount rule: measured transferred mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_coproducts`
@@ -324,7 +328,7 @@ Record wastewater leaving the foreground process by destination, with direct dis
 - Amount rule: measured wastewater mass or volume converted with measured density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -354,7 +358,7 @@ Record the mass received from dealcoholisation and reconcile it to the correspon
 - Amount rule: measured internal transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_streams`
@@ -368,7 +372,7 @@ Create one resolved exchange for each water addition, recovered aroma, carbon di
 - Amount rule: measured or batch-formula quantity for each material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -390,7 +394,7 @@ Record electricity for chilling, filtration, pumping, carbonation, tank mixing, 
 - Amount rule: metered or transparently allocated electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -413,7 +417,7 @@ Record product-contact and cleaning water separately when possible, excluding wa
 - Amount rule: measured supplied water attributable to finishing and cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -435,7 +439,7 @@ When packaging is in scope, create separate exchanges for the primary container,
 - Amount rule: component count multiplied by measured unit mass, including recorded losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -460,12 +464,14 @@ When packaging is in scope, create separate exchanges for the primary container,
 
 Record only saleable net beverage that passed product-identity, alcoholic-strength, sensory, and release checks. Packaging mass is excluded from this product-flow amount.
 
+Output measurement — fixed at 1 kg as the reference product after normalization from measured released mass.
+
 - Selected flow: Non-alcoholic wine `014d2659-f8e8-4a23-adfa-97cbda224bab`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed at 1 kg as the reference product after normalization from measured released mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_release`
@@ -490,7 +496,7 @@ Record product failing release or packaging checks by actual reuse, rework, trea
 - Amount rule: measured rejected mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_coproducts`
@@ -512,7 +518,7 @@ Record wastewater leaving finishing and cleaning by destination; retain relevant
 - Amount rule: measured wastewater mass or volume converted with measured density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -534,7 +540,7 @@ When packaging is in scope, record packaging scrap and damaged components by mat
 - Amount rule: measured packaging scrap by material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released non-alcoholic wine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -560,18 +566,20 @@ When packaging is in scope, record packaging scrap and damaged components by mat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_base_wine_lots` | `base_wine_acceptance` | incoming base wine and rejection | lot receipt and laboratory record | lot_id; supplier_or_internal_source; upstream_dataset_ref; wine_category; origin; mass; volume; density; temperature; actual_alcohol_pct_vol; organoleptic_acceptance; accepted_or_rejected; destination | calibrated weighbridge, tank gauge, density record, laboratory or controlled in-line test, and signed acceptance record | kg; L; kg/L; % vol | each lot | all lots in the representative period | each foreground facility | sum accepted and rejected mass by lot and preserve source-specific linkage | calibration status; test method; sample id; acceptance record; supplier or internal trace |
-| `cp_dealcoholisation_feed` | `dealcoholisation` | accepted wine feed | batch and tank transfer record | batch_id; source_tank; destination_equipment; technique; start_time; end_time; mass; volume; density; actual_alcohol_pct_vol | calibrated tank mass or volume measurement with density and batch linkage | kg; L; kg/L; % vol | each batch | all batches in the representative period | each dealcoholisation line | sum measured feed by released-lot linkage; exclude recirculation double counting | meter calibration; tank reconciliation; batch genealogy |
-| `cp_utilities` | `dealcoholisation`; `finishing_and_release` | electricity, heat, steam, and fuels | meter, invoice, and equipment allocation record | meter_id; carrier; opening_reading; closing_reading; unit; batch_or_time_period; equipment_runtime; allocation_driver | dedicated meter preferred; otherwise documented allocation from shared meter or invoice | kWh; MJ; carrier-specific physical unit | each batch or shortest available billing interval | representative operating period covering production and cleaning | each facility and line | subtract non-production use; allocate shared use with documented driver; normalize to released mass | meter class; invoice reconciliation; allocation calculation; missing-data flag |
-| `cp_water` | `dealcoholisation`; `finishing_and_release` | process water, cleaning water, and wastewater | meter and cleaning log | meter_id; operation; supplied_volume_or_mass; wastewater_volume_or_mass; density_if_used; treatment_route; cleaning_cycle | dedicated water meter and wastewater meter or reconciled tank/truck records | kg; m3 | each batch or cleaning cycle | representative operating period including cleaning | each facility and discharge route | separate product-contact, cleaning, and wastewater where possible; reconcile supply, product addition, evaporation, and discharge | meter calibration; cleaning log; discharge record; water-balance reconciliation |
-| `cp_output_streams` | `dealcoholisation`; `finishing_and_release` | intermediates and internal transfers | tank transfer and laboratory record | batch_id; stream_id; mass; volume; density; actual_alcohol_pct_vol; ethanol_concentration; aroma_recovery_status; source_tank; destination_tank | calibrated tank or scale measurement and laboratory analysis | kg; L; kg/L; % vol | each transfer | all production lots in the representative period | each line and tank | reconcile linked output and input records; do not count internal transfer as boundary exchange | tank reconciliation; sample id; laboratory method; batch genealogy |
-| `cp_finishing_materials` | `finishing_and_release` | finishing and stabilisation materials | batch formula and issue record | batch_id; material_id; resolved_flow_ref; lot_id; issued_mass_or_volume; returned_mass; density; purpose | controlled recipe plus warehouse issue and return record | kg; L | each batch | all production lots in the representative period | each facility | net issued amount by material; normalize to released mass | approved recipe; lot trace; scale calibration; material specification |
-| `cp_packaging` | `finishing_and_release` | packaging materials and scrap | bill of materials, component mass, and line record | format_id; component_id; resolved_flow_ref; count_used; count_rejected; unit_mass; returned_count; reusable_cycles; scrap_mass; destination | verified bill of materials, counted components, sampled component mass, and scrap weighing | count; kg | each packaging run | representative packaging period | each packaging line and declared format | count times verified unit mass plus measured losses; separate materials and destinations | bill-of-material revision; scale calibration; count reconciliation; reuse record |
-| `cp_waste_and_coproducts` | `base_wine_acceptance`; `dealcoholisation`; `finishing_and_release` | rejected wine, recovered fractions, waste, and off-spec product | transfer, weigh ticket, analysis, and destination record | stream_id; batch_id; mass; volume; density; composition; ethanol_concentration; product_or_waste_status; destination; ownership_transfer; revenue_if_allocation_used | calibrated scale, tank record, laboratory analysis, and signed transfer document | kg; L; % mass or % vol; currency | each transfer | all production and waste transfers in the representative period | each facility and destination | sum by stream status and destination; prevent product/waste double classification for the same mass | weigh ticket; laboratory method; destination evidence; contract or invoice |
+| `cp_base_wine_lots` | `base_wine_acceptance` | incoming base wine and rejection | lot receipt and laboratory record | lot_id; supplier_or_internal_source; upstream_dataset_ref; wine_category; origin; mass; volume; density; temperature; actual_alcohol_pct_vol; organoleptic_acceptance; accepted_or_rejected; destination | calibrated weighbridge, tank gauge, density record, laboratory or controlled in-line test, and signed acceptance record. sum accepted and rejected mass by lot and preserve source-specific linkage | kg; L; kg/L; % vol | each lot | all lots in the representative period | each foreground facility | per 1 kg reference flow | calibration status; test method; sample id; acceptance record; supplier or internal trace |
+| `cp_dealcoholisation_feed` | `dealcoholisation` | accepted wine feed | batch and tank transfer record | batch_id; source_tank; destination_equipment; technique; start_time; end_time; mass; volume; density; actual_alcohol_pct_vol | calibrated tank mass or volume measurement with density and batch linkage. sum measured feed by released-lot linkage; exclude recirculation double counting | kg; L; kg/L; % vol | each batch | all batches in the representative period | each dealcoholisation line | per 1 kg reference flow | meter calibration; tank reconciliation; batch genealogy |
+| `cp_utilities` | `dealcoholisation`; `finishing_and_release` | electricity, heat, steam, and fuels | meter, invoice, and equipment allocation record | meter_id; carrier; opening_reading; closing_reading; unit; batch_or_time_period; equipment_runtime; allocation_driver | dedicated meter preferred; otherwise documented allocation from shared meter or invoice. subtract non-production use; allocate shared use with documented driver; normalize to released mass | kWh; MJ; carrier-specific physical unit | each batch or shortest available billing interval | representative operating period covering production and cleaning | each facility and line | per 1 kg reference flow | meter class; invoice reconciliation; allocation calculation; missing-data flag |
+| `cp_water` | `dealcoholisation`; `finishing_and_release` | process water, cleaning water, and wastewater | meter and cleaning log | meter_id; operation; supplied_volume_or_mass; wastewater_volume_or_mass; density_if_used; treatment_route; cleaning_cycle | dedicated water meter and wastewater meter or reconciled tank/truck records. separate product-contact, cleaning, and wastewater where possible; reconcile supply, product addition, evaporation, and discharge | kg; m3 | each batch or cleaning cycle | representative operating period including cleaning | each facility and discharge route | per 1 kg reference flow | meter calibration; cleaning log; discharge record; water-balance reconciliation |
+| `cp_output_streams` | `dealcoholisation`; `finishing_and_release` | intermediates and internal transfers | tank transfer and laboratory record | batch_id; stream_id; mass; volume; density; actual_alcohol_pct_vol; ethanol_concentration; aroma_recovery_status; source_tank; destination_tank | calibrated tank or scale measurement and laboratory analysis. reconcile linked output and input records; do not count internal transfer as boundary exchange | kg; L; kg/L; % vol | each transfer | all production lots in the representative period | each line and tank | per 1 kg reference flow | tank reconciliation; sample id; laboratory method; batch genealogy |
+| `cp_finishing_materials` | `finishing_and_release` | finishing and stabilisation materials | batch formula and issue record | batch_id; material_id; resolved_flow_ref; lot_id; issued_mass_or_volume; returned_mass; density; purpose | controlled recipe plus warehouse issue and return record. net issued amount by material; normalize to released mass | kg; L | each batch | all production lots in the representative period | each facility | per 1 kg reference flow | approved recipe; lot trace; scale calibration; material specification |
+| `cp_packaging` | `finishing_and_release` | packaging materials and scrap | bill of materials, component mass, and line record | format_id; component_id; resolved_flow_ref; count_used; count_rejected; unit_mass; returned_count; reusable_cycles; scrap_mass; destination | verified bill of materials, counted components, sampled component mass, and scrap weighing. count times verified unit mass plus measured losses; separate materials and destinations | count; kg | each packaging run | representative packaging period | each packaging line and declared format | per 1 kg reference flow | bill-of-material revision; scale calibration; count reconciliation; reuse record |
+| `cp_waste_and_coproducts` | `base_wine_acceptance`; `dealcoholisation`; `finishing_and_release` | rejected wine, recovered fractions, waste, and off-spec product | transfer, weigh ticket, analysis, and destination record | stream_id; batch_id; mass; volume; density; composition; ethanol_concentration; product_or_waste_status; destination; ownership_transfer; revenue_if_allocation_used | calibrated scale, tank record, laboratory analysis, and signed transfer document. sum by stream status and destination; prevent product/waste double classification for the same mass | kg; L; % mass or % vol; currency | each transfer | all production and waste transfers in the representative period | each facility and destination | per 1 kg reference flow | weigh ticket; laboratory method; destination evidence; contract or invoice |
 | `cp_final_release` | `finishing_and_release` | released reference product | batch release and net-mass record | batch_id; product_id; net_released_mass; actual_alcohol_pct_vol; residual_sugar_or_sweetness; still_or_sparkling; sensory_result; package_scope; release_time; disposition | calibrated tank or filling-line mass balance, laboratory test, sensory release, and quality authorisation | kg; % vol | each released lot | all released lots in the representative period | each facility and product format | sum only conforming released net beverage mass; exclude packaging mass, rejects, and unreleased stock | signed release; laboratory method; calibration; product specification; lot trace |
 
 ### Calculation Rules

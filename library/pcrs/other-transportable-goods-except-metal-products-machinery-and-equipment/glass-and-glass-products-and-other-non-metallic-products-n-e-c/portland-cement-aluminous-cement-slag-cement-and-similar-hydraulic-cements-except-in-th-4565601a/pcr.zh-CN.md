@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 净干水泥，不含包装皮重 |
 | How well | 符合声明的水泥标准或技术规范，并有批次或报告期质量记录支持声明的强度等级及其他必需性能 |
 | How long or cycle | 一个生产批次或一个有代表性的报告期；水泥工厂门口不赋予使用寿命 |
-| reference_flow_link | `storage_quality_and_dispatch` 的 `finished_hydraulic_cement` 输出 |
+| reference_flow_link | `finished_hydraulic_cement` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 净干成品水泥 |
+| 参考数量 | 1000 |
 | 参考产品流 | 各种水泥制品 `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 水泥类别和标准名称；强度等级及声明试验龄期；熟料或水硬性中间体类型和来源；熟料系数；主要组分质量分数；硫酸钙或石膏含量；补充胶凝材料；少量添加物和助磨剂；一体化或独立粉磨路线；工厂和地理范围；报告期；散装或包装交付；包装纳入情况；干质量约定 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`storage_quality_and_dispatch` 的 `finished_hydraulic_cement` 输出
+
+计量口径　1,000 kg 净干成品水泥
 
 ## 4. 计量与单位规则
 
@@ -104,12 +108,14 @@ sync_with: pcr.en-US.md
 
 记录波特兰熟料的石灰石和校正材料干质量，或高铝水泥路线特定的含铝及含钙原料干质量。不得把波特兰生料配方强加给非波特兰路线。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：路线特定矿物进料
 - 流属性/单位：Mass / kg
 - 数量规则：进入中间体生产的实测干矿物进料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_mass_balance`
@@ -119,12 +125,14 @@ sync_with: pcr.en-US.md
 
 记录所有常规窑和分解炉燃料，以及用于干燥或制备熟料原料或窑燃料的燃料。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的常规窑燃料
 - 流属性/单位：质量或体积及按低位热值计的能量 / kg、Nm3 和 MJ
 - 数量规则：实测燃料数量乘以来源和期间特定的低位热值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_thermal_energy`
@@ -134,12 +142,14 @@ sync_with: pcr.en-US.md
 
 分别记录替代、废物衍生、混合及生物质燃料，包括来源、法规状态、低位热值、水分、化石碳和生物质碳分数。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的替代、混合或生物质燃料
 - 流属性/单位：质量或体积及按低位热值计的能量 / kg、Nm3 和 MJ
 - 数量规则：按燃料类别记录实测燃料数量和已验证燃料属性
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_and_thermal_energy`
@@ -149,12 +159,14 @@ sync_with: pcr.en-US.md
 
 记录运营控制下的采石、生料和燃料制备、窑系统、冷却、输送及污染控制的计量电力。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：Electricity, declared plant supply
 - 流属性/单位：Energy / kWh
 - 数量规则：外购加场内发电的计量消耗量，外送电单独报告
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -172,12 +184,14 @@ sync_with: pcr.en-US.md
 
 记录供给水泥成品工序的路线特定中间体干质量。在一体化系统中这是内部输出，不是 PCR 参考产品。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：路线特定水泥熟料或水硬性中间体
 - 流属性/单位：Mass / kg
 - 数量规则：由声明水泥产品消耗的已核对中间体生产、库存和转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_balance`
@@ -189,12 +203,14 @@ sync_with: pcr.en-US.md
 
 记录离开窑系统进入处理、处置或外部利用的粉尘；返回窑或生料磨的粉尘不得计作外部废物。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明去向的水泥窑灰或旁路粉尘
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测离开过程边界的干粉尘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_rework_and_waste`
@@ -206,12 +222,14 @@ sync_with: pcr.en-US.md
 
 分别记录煅烧和燃料燃烧的直接化石源二氧化碳，并与声明的生物源二氧化碳区分。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：使用有记录的工厂数据和方法输入实测或计算直接化石 CO2
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -221,12 +239,14 @@ sync_with: pcr.en-US.md
 
 记录声明中间体生产系统经监测或许可核算的氮氧化物。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：氮氧化物 `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放，或根据监测浓度和烟气流量进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -236,12 +256,14 @@ sync_with: pcr.en-US.md
 
 记录声明中间体生产系统经监测或许可核算的二氧化硫。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：二氧化硫 `fe0acd60-3ddc-11dd-ac48-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放，或根据监测浓度和烟气流量进行有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -251,12 +273,14 @@ sync_with: pcr.en-US.md
 
 按监测粒径范围记录颗粒物排放。仅当监测结果明确为大于 PM10 粒径时使用以下选定流；其他粒径应使用匹配的流身份。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：颗粒物（> PM10） `fe0acd60-3ddc-11dd-a70a-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：明确匹配粒径范围的实测排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -272,12 +296,14 @@ sync_with: pcr.en-US.md
 
 分别记录各类外购或内部转移的熟料或水硬性中间体，包括供应商、路线、地理和干质量。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的熟料或水硬性中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测接收干质量，加已核对库存变动和内部转移
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_balance`
@@ -287,12 +313,14 @@ sync_with: pcr.en-US.md
 
 在已核对干质量基准上，分别记录矿渣、粉煤灰、天然或煅烧火山灰、石灰石、高铝组分及所有其他声明主要组分。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的主要矿物组分
 - 流属性/单位：Mass / kg
 - 数量规则：按组分和供应商实测消耗干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cement_composition_and_output`
@@ -302,12 +330,14 @@ sync_with: pcr.en-US.md
 
 分别记录天然、合成或再生硫酸钙材料的来源和干质量。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的硫酸钙或石膏
 - 流属性/单位：Mass / kg
 - 数量规则：实测消耗干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cement_composition_and_output`
@@ -317,12 +347,14 @@ sync_with: pcr.en-US.md
 
 利用供应商身份和配方记录，记录保留在产品中或为产品生产所消耗的每项添加物或助剂。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的少量添加物或助磨剂
 - 流属性/单位：Mass / kg
 - 数量规则：实测或按批次配方计算的消耗质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cement_composition_and_output`
@@ -332,12 +364,14 @@ sync_with: pcr.en-US.md
 
 记录熟料、组分、燃料和包装的实际运输方式、路线、距离、载荷基准和运输质量。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的货物运输服务
 - 流属性/单位：Transport service / tonne-kilometre
 - 数量规则：按运输方式和供应商路线，以运输干质量吨数乘路线公里数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_inbound_transport`
@@ -347,12 +381,14 @@ sync_with: pcr.en-US.md
 
 当声明系统内进行矿物组分粉磨前干燥或热制备时，纳入相关热工燃料。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的非窑干燥燃料
 - 流属性/单位：质量或体积及按低位热值计的能量 / kg、Nm3 和 MJ
 - 数量规则：实测燃料数量乘以来源和期间特定的低位热值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_thermal_energy`
@@ -370,12 +406,14 @@ sync_with: pcr.en-US.md
 
 按组分记录转入粉磨或掺配的已核对干质量。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：已制备的路线特定水泥组分
 - 流属性/单位：Mass / kg
 - 数量规则：制备及库存核对后的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cement_composition_and_output`
@@ -395,12 +433,14 @@ sync_with: pcr.en-US.md
 
 转入产品特定的熟料或水硬性中间体、石膏或硫酸钙、主要组分及添加物，不得合并其身份。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：已制备的路线特定水泥组分
 - 流属性/单位：Mass / kg
 - 数量规则：加入粉磨或掺配系统的已核对干组分质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cement_composition_and_output`
@@ -410,12 +450,14 @@ sync_with: pcr.en-US.md
 
 记录磨机、选粉机、掺配、输送、内部循环和除尘的计量电力。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：Electricity, declared plant supply
 - 流属性/单位：Energy / kWh
 - 数量规则：水泥成品设备的计量耗电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -425,12 +467,14 @@ sync_with: pcr.en-US.md
 
 记录跨越前景边界的水，并在适用时区分消耗、循环和排放。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明来源和用途的水
 - 流属性/单位：Volume or Mass / m3 or kg
 - 数量规则：计量取水减去有记录的内部循环，排水另行报告
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_balance`
@@ -448,12 +492,14 @@ sync_with: pcr.en-US.md
 
 按类别、标准名称、强度等级和生产批次记录转入声明产品料仓的合格干水泥。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：各种水泥制品 `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：扣除外送不合格料后转入储存的实测净干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cement_composition_and_output`
@@ -465,12 +511,14 @@ sync_with: pcr.en-US.md
 
 记录送往外部回收、处理或处置的材料。磨机回料和内部粉尘循环保留为内部循环。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明去向的不合格水泥或收集水泥粉尘
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测离开过程边界的干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_rework_and_waste`
@@ -482,12 +530,14 @@ sync_with: pcr.en-US.md
 
 按监测粒径范围记录磨机、选粉机、料仓、输送机及除尘系统的直接颗粒物排放。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：颗粒物（> PM10） `fe0acd60-3ddc-11dd-a70a-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：明确匹配粒径范围的实测排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -503,12 +553,14 @@ sync_with: pcr.en-US.md
 
 仅转入粉磨或掺配后的声明合格水泥，并保持批次、料仓和产品身份。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：各种水泥制品 `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入声明产品料仓的实测净干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cement_composition_and_output`
@@ -518,12 +570,14 @@ sync_with: pcr.en-US.md
 
 仅在声明包装交付时纳入包装袋、内衬、托盘、缠绕膜及其他包装。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的水泥包装材料
 - 流属性/单位：Mass / kg
 - 数量规则：包装领用记录减去有记录的可重复使用包装返回量，并按材料记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -533,12 +587,14 @@ sync_with: pcr.en-US.md
 
 记录料仓、质量取样、包装和装载的计量电力及移动设备燃料。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的电力和设备燃料
 - 流属性/单位：Energy / kWh and MJ
 - 数量规则：按电表或有记录的物理驱动因素分配给储存、包装和装载的实测能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_process_electricity`
@@ -556,12 +612,14 @@ sync_with: pcr.en-US.md
 
 这是参考输出。应保留声明的水泥类别、标准名称、强度等级、熟料或水硬性中间体比率、主要组分分数、生产路线、场址、期间和交付形态。
 
+产出计量　准确的 1,000 kg 净干合格成品水泥，不含包装皮重。原始记录基准　1,000 kg 净干成品水泥。
+
 - 选定流：各种水泥制品 `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg（Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`）
-- 数量规则：准确的 1,000 kg 净干合格成品水泥，不含包装皮重
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` （Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`unsd-cpc-3-0-explanatory-notes-2024`
@@ -572,12 +630,14 @@ sync_with: pcr.en-US.md
 
 按材料和去向记录离开设施的破损包装及装载损失。
 
+原始记录基准　每 1,000 kg 净干成品水泥。
+
 - 选定流：声明的包装或装载废物
 - 流属性/单位：Mass / kg
 - 数量规则：实测离开前景系统的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净干成品水泥
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -598,19 +658,21 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cement_composition_and_output` | `constituent_receipt_and_preparation`; `cement_grinding_and_blending`; `storage_quality_and_dispatch` | 组分投入、配方、净水泥输出、产品限定信息 | 批次票、地磅记录、配料系统、实验室及料仓记录 | 产品代码；标准；强度等级和龄期；组分身份和供应商；湿质量和干质量；水分；批次或料仓；输出质量；批号；路线；交付形态 | 将批次配方、校准秤、料仓转移和实验室放行记录核对到声明产品。 | kg 干质量和质量分数 | 每批次或批号，按月汇总 | 一个有代表性的连续报告期，通常为 12 个月，除非对季节性和阶段生产另有论证 | 对声明产品有贡献的每个设施 | 按产品汇总干组分和净输出质量；仅用已披露产品输出计算按产量加权值。 | 秤校准；实验室证书；配方批准；库存核对；签署的生产报告 |
-| `cp_intermediate_mass_balance` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | 生产、采购、销售、转移、库存和消耗的熟料或水硬性中间体 | 地磅、生产计量、库存盘点、转移和采购记录 | 中间体类型；供应商；生产；采购；销售；内部转入和转出；期初和期末库存；消耗干质量 | 按中间体类型和产品用途核对完整场址质量平衡。 | kg 干质量 | 每月并年度核对 | 与水泥输出相同报告期 | 范围内全部生产和接收设施 | 期初库存加生产加采购加转入，应等于消耗加销售加转出加期末库存，并记录核对差异。 | 库存盘点；校准秤；发票；转移记录；管理层批准的核对表 |
-| `cp_fuel_and_thermal_energy` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | 窑、分解炉、干燥及其他热工燃料 | 仪表、地磅、发票、燃料实验室和供应商证书 | 燃料身份；使用位置；质量或体积；水分；低位热值；化石碳；生物质碳；替代燃料状态 | 计量各燃料流，并匹配来源和期间特定的燃料属性。 | kg、Nm3、MJ 低位热值 | 每次交付和计量期，按月汇总 | 与生产相同报告期 | 每座窑、干燥机和热工单元 | 按燃料和使用位置汇总能源；分别保留化石、替代、混合和生物质类别。 | 仪表校准；地磅记录；燃料分析；供应商证书；燃料台账 |
-| `cp_process_electricity` | all processes | 按过程和供应类型记录电力 | 分表、公用事业发票、场内发电和外送电表 | 外购电；场内发电；过程耗电；外送电；计量边界；电压；供应商和地理 | 优先采用过程分表；否则用有记录的物理驱动因素分配剩余共享电力。 | kWh | 连续或账单期，按月汇总 | 与生产相同报告期 | 范围内每个设施和过程 | 外购加场内消耗电力，外送电另行报告；不得用外送电抵销无关过程耗电。 | 仪表校准；公用事业发票；发电和外送记录；分配工作表 |
-| `cp_direct_air_emissions` | `integrated_clinker_production`; `cement_grinding_and_blending` | 直接化石源和生物源 CO2、NOx、SO2、颗粒物粒径及其他受监管排放 | 连续监测、烟囱测试、许可报告、质量平衡或批准的计算 | 污染物；流身份；浓度；烟气流量；运行小时；实测质量；计算输入；化石和生物质拆分；粒径范围 | 优先采用实测排放；采用计算时保留公式、因子、测量输入和批准依据。 | kg 及支持性监测单位 | 连续监测或各要求测试期 | 与生产相同报告期并覆盖正常及相关异常运行 | 声明系统内每个排放点 | 按匹配基本流和排放过程汇总；不得把未指定粉尘结果映射到特定粒径流。 | 校准和 QA 报告；烟囱测试报告；许可报送；计算工作表 |
-| `cp_dust_rework_and_waste` | `integrated_clinker_production`; `cement_grinding_and_blending` | 返回粉尘、内部返工料、不合格水泥、外部回收、处理和处置 | 除尘器、地磅、库存、废物转移和返工记录 | 材料；干质量；来源；内部返回；外部去向；处理；库存变动 | 按来源和去向核对粉尘及不合格料，区分内部循环和跨边界废物。 | kg 干质量 | 每月 | 与生产相同报告期 | 所有除尘和返工点 | 内部返回不作为外部输出；仅把实测外部去向汇总为废物输出。 | 废物联单；地磅记录；收集器日志；返工批准；库存核对 |
-| `cp_inbound_transport` | `constituent_receipt_and_preparation` | 熟料、组分、燃料和包装入厂运输 | 供应商发货、地磅、承运人和路线记录 | 材料；供应商起点；目的地；方式；距离；载荷；质量；返程假设 | 将各交付质量匹配实际路线和方式；承运记录不完整时记录路线估算方法。 | tonne、km、tonne-kilometre | 每票，按月汇总 | 与生产相同报告期 | 所有纳入的供应商和接收设施 | 按材料、供应商、方式和路线汇总质量乘路线距离。 | 提单；地磅票；承运记录；路线证据 |
-| `cp_water_balance` | `cement_grinding_and_blending` | 取水、耗水、循环和排水 | 水表、公用事业账单、水箱及排放记录 | 来源；取水；循环；蒸发或产品保留；排放；去向 | 按来源和去向核对水，不把内部循环视为新取水。 | m3 或 kg | 连续或每月 | 与生产相同报告期 | 范围内每个设施 | 按来源汇总取水，并分别报告循环和排放。 | 仪表校准；公用事业账单；排放报告；平衡核对 |
-| `cp_packaging_and_dispatch` | `storage_quality_and_dispatch` | 包装投入、可重复使用返回、包装废物、产品装载、散装或包装形态 | 包装领用、包装线计数、仓库、地磅和发运记录 | 包装材料和质量；领用件数；可重复使用返回；破损；装载损失；净水泥质量；交付形态 | 将包装领用和废物与包装产品核对；散装交付不记录包装投入。 | kg 包装和 kg 净水泥 | 每批次或发运，按月汇总 | 与生产相同报告期 | 范围内每条包装和装载线 | 按材料汇总每包装输出的包装；除非声明按产量加权混合，否则分开散装和包装产品。 | 供应商规范；包装计数；仓库领用；地磅和发运记录 |
+| `cp_cement_composition_and_output` | `constituent_receipt_and_preparation`; `cement_grinding_and_blending`; `storage_quality_and_dispatch` | 组分投入、配方、净水泥输出、产品限定信息 | 批次票、地磅记录、配料系统、实验室及料仓记录 | 产品代码；标准；强度等级和龄期；组分身份和供应商；湿质量和干质量；水分；批次或料仓；输出质量；批号；路线；交付形态 | 将批次配方、校准秤、料仓转移和实验室放行记录核对到声明产品。按产品汇总干组分和净输出质量；仅用已披露产品输出计算按产量加权值。 | kg 干质量和质量分数 | 每批次或批号，按月汇总 | 一个有代表性的连续报告期，通常为 12 个月，除非对季节性和阶段生产另有论证 | 对声明产品有贡献的每个设施 | 每 1000 kg 参考流 | 秤校准；实验室证书；配方批准；库存核对；签署的生产报告 |
+| `cp_intermediate_mass_balance` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | 生产、采购、销售、转移、库存和消耗的熟料或水硬性中间体 | 地磅、生产计量、库存盘点、转移和采购记录 | 中间体类型；供应商；生产；采购；销售；内部转入和转出；期初和期末库存；消耗干质量 | 按中间体类型和产品用途核对完整场址质量平衡。期初库存加生产加采购加转入，应等于消耗加销售加转出加期末库存，并记录核对差异。 | kg 干质量 | 每月并年度核对 | 与水泥输出相同报告期 | 范围内全部生产和接收设施 | 每 1000 kg 参考流 | 库存盘点；校准秤；发票；转移记录；管理层批准的核对表 |
+| `cp_fuel_and_thermal_energy` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | 窑、分解炉、干燥及其他热工燃料 | 仪表、地磅、发票、燃料实验室和供应商证书 | 燃料身份；使用位置；质量或体积；水分；低位热值；化石碳；生物质碳；替代燃料状态 | 计量各燃料流，并匹配来源和期间特定的燃料属性。按燃料和使用位置汇总能源；分别保留化石、替代、混合和生物质类别。 | kg、Nm3、MJ 低位热值 | 每次交付和计量期，按月汇总 | 与生产相同报告期 | 每座窑、干燥机和热工单元 | 每 1000 kg 参考流 | 仪表校准；地磅记录；燃料分析；供应商证书；燃料台账 |
+| `cp_process_electricity` | all processes | 按过程和供应类型记录电力 | 分表、公用事业发票、场内发电和外送电表 | 外购电；场内发电；过程耗电；外送电；计量边界；电压；供应商和地理 | 优先采用过程分表；否则用有记录的物理驱动因素分配剩余共享电力。外购加场内消耗电力，外送电另行报告；不得用外送电抵销无关过程耗电。 | kWh | 连续或账单期，按月汇总 | 与生产相同报告期 | 范围内每个设施和过程 | 每 1000 kg 参考流 | 仪表校准；公用事业发票；发电和外送记录；分配工作表 |
+| `cp_direct_air_emissions` | `integrated_clinker_production`; `cement_grinding_and_blending` | 直接化石源和生物源 CO2、NOx、SO2、颗粒物粒径及其他受监管排放 | 连续监测、烟囱测试、许可报告、质量平衡或批准的计算 | 污染物；流身份；浓度；烟气流量；运行小时；实测质量；计算输入；化石和生物质拆分；粒径范围 | 优先采用实测排放；采用计算时保留公式、因子、测量输入和批准依据。按匹配基本流和排放过程汇总；不得把未指定粉尘结果映射到特定粒径流。 | kg 及支持性监测单位 | 连续监测或各要求测试期 | 与生产相同报告期并覆盖正常及相关异常运行 | 声明系统内每个排放点 | 每 1000 kg 参考流 | 校准和 QA 报告；烟囱测试报告；许可报送；计算工作表 |
+| `cp_dust_rework_and_waste` | `integrated_clinker_production`; `cement_grinding_and_blending` | 返回粉尘、内部返工料、不合格水泥、外部回收、处理和处置 | 除尘器、地磅、库存、废物转移和返工记录 | 材料；干质量；来源；内部返回；外部去向；处理；库存变动 | 按来源和去向核对粉尘及不合格料，区分内部循环和跨边界废物。内部返回不作为外部输出；仅把实测外部去向汇总为废物输出。 | kg 干质量 | 每月 | 与生产相同报告期 | 所有除尘和返工点 | 每 1000 kg 参考流 | 废物联单；地磅记录；收集器日志；返工批准；库存核对 |
+| `cp_inbound_transport` | `constituent_receipt_and_preparation` | 熟料、组分、燃料和包装入厂运输 | 供应商发货、地磅、承运人和路线记录 | 材料；供应商起点；目的地；方式；距离；载荷；质量；返程假设 | 将各交付质量匹配实际路线和方式；承运记录不完整时记录路线估算方法。按材料、供应商、方式和路线汇总质量乘路线距离。 | tonne、km、tonne-kilometre | 每票，按月汇总 | 与生产相同报告期 | 所有纳入的供应商和接收设施 | 每 1000 kg 参考流 | 提单；地磅票；承运记录；路线证据 |
+| `cp_water_balance` | `cement_grinding_and_blending` | 取水、耗水、循环和排水 | 水表、公用事业账单、水箱及排放记录 | 来源；取水；循环；蒸发或产品保留；排放；去向 | 按来源和去向核对水，不把内部循环视为新取水。按来源汇总取水，并分别报告循环和排放。 | m3 或 kg | 连续或每月 | 与生产相同报告期 | 范围内每个设施 | 每 1000 kg 参考流 | 仪表校准；公用事业账单；排放报告；平衡核对 |
+| `cp_packaging_and_dispatch` | `storage_quality_and_dispatch` | 包装投入、可重复使用返回、包装废物、产品装载、散装或包装形态 | 包装领用、包装线计数、仓库、地磅和发运记录 | 包装材料和质量；领用件数；可重复使用返回；破损；装载损失；净水泥质量；交付形态 | 将包装领用和废物与包装产品核对；散装交付不记录包装投入。按材料汇总每包装输出的包装；除非声明按产量加权混合，否则分开散装和包装产品。 | kg 包装和 kg 净水泥 | 每批次或发运，按月汇总 | 与生产相同报告期 | 范围内每条包装和装载线 | 每 1000 kg 参考流 | 供应商规范；包装计数；仓库领用；地磅和发运记录 |
 
 ### 计算规则
 

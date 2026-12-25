@@ -33,11 +33,11 @@ The common semantic boundary is a completed, tested item of process equipment tr
 | How much | The rated duty delivered by one declared completed equipment item; inventory exchange is normalized to 1 kg of that item at the factory gate |
 | How well | At the declared equipment subgroup, model, rated capacity or thermal duty, design pressure, operating-temperature envelope, materials of construction, efficiency or performance criterion, and test/acceptance standard |
 | How long or cycle | One completed manufacturing cycle through factory acceptance and gate transfer; service life is not part of this factory-gate reference flow |
-| reference_flow_link | One kilogram of the declared completed equipment realizes the mass-normalized reference flow; functional comparison additionally requires equivalent declared duty and performance qualifiers |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Producer gas or water gas generators, acetylene gas generators and similar water process gas generators, distilling or rectifying plant, heat exchange units, machinery for liquefying air or gas `0981e6ca-1eb5-49dd-b1af-cf251bdaef10` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The common semantic boundary is a completed, tested item of process equipment tr
 | Required qualifiers | covered equipment subgroup; manufacturer and model; rated capacity, heat duty, or gas throughput; design pressure; operating-temperature range; working fluid or design medium; materials of construction and bill-of-material completeness; included auxiliaries and controls; production site and reference year; factory-test method and acceptance status; gate condition; packaging inclusion; allocation basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One kilogram of the declared completed equipment realizes the mass-normalized reference flow; functional comparison additionally requires equivalent declared duty and performance qualifiers
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Steel plate is recorded when the declared bill of materials contains purchased a
 - Amount rule: Net purchased steel-plate mass incorporated plus attributable plate losses, reconciled to receiving and bill-of-material records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bill_of_materials`
@@ -119,7 +121,7 @@ Stainless-steel plate is recorded separately when a declared grade is incorporat
 - Amount rule: Net purchased stainless-steel-plate mass by declared grade incorporated plus attributable plate losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bill_of_materials`
@@ -134,7 +136,7 @@ Purchased gaskets and other sealing elements are recorded when installed in the 
 - Amount rule: Mass of installed purchased sealing elements, separated by declared elastomer or material specification in the foreground records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bill_of_materials`
@@ -167,7 +169,7 @@ Electricity used by onsite cutting, forming, machining, welding, brazing and ass
 - Amount rule: Metered fabrication electricity or an allocation from a documented shared meter using machine time and rated or measured load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -182,7 +184,7 @@ Gaseous natural gas is included only when an onsite fabrication, preheating, str
 - Amount rule: Metered or invoice-reconciled natural-gas volume attributable to included fabrication operations at declared reference conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_fuel`
@@ -197,7 +199,7 @@ Process water is included when it is supplied to water-based machining fluid, cu
 - Amount rule: Gross supplied process-water mass less separately documented internal reuse, allocated to included fabrication operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_water`
@@ -222,7 +224,7 @@ Ferrous plate offcuts, chips and rejected steel parts leaving the foreground pro
 - Amount rule: Weighed steel scrap attributable to the declared equipment, reconciled against material input and incorporated mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_waste`
@@ -239,7 +241,7 @@ Direct fossil carbon dioxide is included only for natural gas combusted inside t
 - Amount rule: Direct measured emission or fuel-specific calculation from the included natural-gas record using a documented carbon-content or emission-factor method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -260,7 +262,7 @@ Sodium hydroxide is recorded only when it is consumed in an onsite alkaline clea
 - Amount rule: Mass of sodium hydroxide active substance charged or replenished, calculated from purchased solution mass and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_chemicals`
@@ -275,7 +277,7 @@ Process water crossing the site boundary for cleaning-bath make-up or rinsing is
 - Amount rule: Metered or tank-balance gross water supplied to included cleaning and rinse steps, with recovered and recirculated water disclosed separately
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_water`
@@ -290,7 +292,7 @@ Electricity for pumps, agitation, ventilation, heating controls and wastewater-t
 - Amount rule: Metered electricity or documented shared-meter allocation to the included surface-preparation process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -315,7 +317,7 @@ The concrete aqueous waste stream leaving the cleaning, rinsing, pickling or pas
 - Amount rule: Measured discharged or offsite-transferred wastewater mass attributable to the declared equipment, with dissolved and suspended contaminant evidence retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_wastewater`
@@ -338,7 +340,7 @@ Electricity used for assembly tools, handling equipment, control-system configur
 - Amount rule: Metered electricity or documented allocation from equipment test duration and measured or rated load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -353,7 +355,7 @@ Process water is included only when the declared equipment undergoes hydrostatic
 - Amount rule: Gross make-up water supplied to the test circuit attributable to the declared equipment, excluding internally recirculated volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_testing`
@@ -371,12 +373,14 @@ Process water is included only when the declared equipment undergoes hydrostatic
 
 The completed, accepted equipment item is the reference-product output. Its concrete subgroup and functional-performance qualifiers are mandatory even though the Tiangong identity represents the whole CPC 43911 product category.
 
+Output measurement — 1 kg of completed reference equipment after reconciliation to the declared shipped configuration.
+
 - Selected flow: Producer gas or water gas generators, acetylene gas generators and similar water process gas generators, distilling or rectifying plant, heat exchange units, machinery for liquefying air or gas `0981e6ca-1eb5-49dd-b1af-cf251bdaef10`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg of completed reference equipment after reconciliation to the declared shipped configuration
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -400,7 +404,7 @@ A EURO wooden pallet is recorded only when that specified pallet is supplied wit
 - Amount rule: Mass of the supplied EURO pallet allocated to the declared equipment, adjusted for documented reuse only when ownership and reuse cycles are evidenced
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_outbound_packaging`
@@ -415,7 +419,7 @@ Plastic film is recorded when it is supplied as protective or transport packagin
 - Amount rule: Net mass of plastic film supplied with the declared equipment from packaging issue or weighed packing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg completed reference equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outbound_packaging`
@@ -444,20 +448,22 @@ Plastic film is recorded when it is supplied as protective or transport packagin
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bill_of_materials` | `materials_and_components` | incorporated purchased material or component | ERP bill of materials, receiving record and as-built release record | item id; material specification; product form; supplier; received mass; installed mass; production order; reject quantity | Reconcile as-built bill of materials to purchasing and receiving records for the declared configuration | kg | Each production order | All units represented by the dataset reference period | Manufacturing site and declared equipment model | Sum installed and attributable loss mass by atomic material or component flow; normalize by accepted equipment mass | Approved bill of materials; material certificates; receiving records; mass reconciliation |
-| `cp_process_energy` | `fabrication_and_joining`; `surface_preparation`; `assembly_and_testing` | electricity by process | submeter, machine log and production order | meter start; meter end; machine id; run time; load; process id; production order | Prefer process submetering; otherwise allocate shared metered electricity with documented operating time and measured or rated load | MJ | Per batch or monthly meter period | Representative continuous 12-month period where available | All included production areas at the reporting site | Subtract non-production and excluded-product loads, allocate to production orders, then divide by accepted equipment mass | Calibrated meter record; allocation worksheet; energy invoice reconciliation |
-| `cp_process_fuel` | `fabrication_and_joining` | natural gas for included thermal operation | fuel meter, invoice and furnace log | volume; reference temperature; reference pressure; meter period; equipment id; run time; production order | Reconcile meter totals to invoices and allocate only fuel consumed by included operations | m3 | Each meter period | Representative continuous 12-month period where available | Included onsite thermal equipment | Sum attributable reference-condition volume and divide by accepted equipment mass | Meter calibration; invoice reconciliation; stated reference conditions |
-| `cp_process_water` | `fabrication_and_joining`; `surface_preparation` | supplied process water | water meter, tank balance and batch log | intake; make-up; return; blowdown; process id; batch id; production order | Meter gross intake and document internal recirculation without counting it as a new boundary input | kg | Per batch or monthly meter period | Representative continuous 12-month period where available | Included water-using processes | Allocate net supplied boundary input to production orders and normalize by accepted equipment mass | Meter calibration; tank-balance reconciliation; reuse log |
-| `cp_process_waste` | `fabrication_and_joining` | steel scrap | scrap scale ticket and production order | tare; gross mass; material grade; contamination; destination; production order | Weigh segregated ferrous scrap; allocate mixed collection by documented production records | kg | Each removal or production batch | Same period as material input records | Included fabrication areas | Sum attributable scrap and reconcile material input to incorporated product and other identified outputs | Scale calibration; hauler ticket; mass-balance worksheet |
-| `cp_direct_emissions` | `fabrication_and_joining` | direct fossil carbon dioxide | continuous measurement or fuel calculation record | measured emission; fuel volume; reference conditions; fuel carbon content or factor; oxidation basis; calculation version | Use direct measurement when representative; otherwise calculate from the same fuel record with a documented factor method | kg | Each fuel meter period | Same period as fuel consumption | Foreground combustion sources only | Sum direct fossil CO2 and divide by accepted equipment mass | Instrument QA or traceable factor source; calculation worksheet; fuel reconciliation |
-| `cp_surface_chemicals` | `surface_preparation` | sodium hydroxide active substance | purchase, bath make-up and concentration record | solution mass; concentration; bath id; replenishment; carryover; production order | Determine active-substance mass from weighed solution and verified concentration | kg | Each bath make-up and replenishment | Same period as surface-preparation production | Included wet preparation lines | Sum active-substance charge attributable to production orders and normalize by accepted equipment mass | Supplier certificate; concentration test; bath log; calculation record |
-| `cp_surface_wastewater` | `surface_preparation` | metal surface-finishing wastewater | discharge meter, tank transfer and laboratory record | wastewater mass or volume; density; pH; dissolved metals; suspended solids; treatment state; destination; production order | Measure each concrete waste stream at discharge or offsite transfer and retain representative chemistry | kg | Each discharge or transfer | Same period as surface-preparation inputs | Included cleaning, rinsing, pickling and passivation operations | Sum stream-specific mass after internal reuse; allocate by bath campaign or production records | Meter or scale calibration; laboratory report; transfer document; water balance |
-| `cp_factory_testing` | `assembly_and_testing` | hydrostatic-test water | test sheet and water make-up record | equipment serial; internal volume; make-up water; recovered water; discharge; test date; result | Record only boundary-crossing make-up water, not recirculated test-loop inventory | kg | Each tested unit | All represented tested units | Factory test area | Sum make-up water for accepted and attributable failed tests, then divide by accepted equipment mass | Signed test sheet; water balance; instrument calibration |
-| `cp_outbound_packaging` | `outbound_packaging` | supplied pallet or film | packing list, issue record and scale record | packaging item; material; specification; issued quantity; mass; reuse status; production order | Weigh or calculate mass from verified item mass and count for each atomic packaging item | kg | Each shipment | All shipments represented by the dataset | Factory-gate packaging operation | Sum packaging supplied with the declared configuration and normalize by accepted equipment mass | Packing list; scale record; supplier specification; reuse evidence |
+| `cp_bill_of_materials` | `materials_and_components` | incorporated purchased material or component | ERP bill of materials, receiving record and as-built release record | item id; material specification; product form; supplier; received mass; installed mass; production order; reject quantity | Reconcile as-built bill of materials to purchasing and receiving records for the declared configuration. Sum installed and attributable loss mass by atomic material or component flow; normalize by accepted equipment mass | kg | Each production order | All units represented by the dataset reference period | Manufacturing site and declared equipment model | per 1 kg reference flow | Approved bill of materials; material certificates; receiving records; mass reconciliation |
+| `cp_process_energy` | `fabrication_and_joining`; `surface_preparation`; `assembly_and_testing` | electricity by process | submeter, machine log and production order | meter start; meter end; machine id; run time; load; process id; production order | Prefer process submetering; otherwise allocate shared metered electricity with documented operating time and measured or rated load. Subtract non-production and excluded-product loads, allocate to production orders, then divide by accepted equipment mass | MJ | Per batch or monthly meter period | Representative continuous 12-month period where available | All included production areas at the reporting site | per 1 kg reference flow | Calibrated meter record; allocation worksheet; energy invoice reconciliation |
+| `cp_process_fuel` | `fabrication_and_joining` | natural gas for included thermal operation | fuel meter, invoice and furnace log | volume; reference temperature; reference pressure; meter period; equipment id; run time; production order | Reconcile meter totals to invoices and allocate only fuel consumed by included operations. Sum attributable reference-condition volume and divide by accepted equipment mass | m3 | Each meter period | Representative continuous 12-month period where available | Included onsite thermal equipment | per 1 kg reference flow | Meter calibration; invoice reconciliation; stated reference conditions |
+| `cp_process_water` | `fabrication_and_joining`; `surface_preparation` | supplied process water | water meter, tank balance and batch log | intake; make-up; return; blowdown; process id; batch id; production order | Meter gross intake and document internal recirculation without counting it as a new boundary input. Allocate net supplied boundary input to production orders and normalize by accepted equipment mass | kg | Per batch or monthly meter period | Representative continuous 12-month period where available | Included water-using processes | per 1 kg reference flow | Meter calibration; tank-balance reconciliation; reuse log |
+| `cp_process_waste` | `fabrication_and_joining` | steel scrap | scrap scale ticket and production order | tare; gross mass; material grade; contamination; destination; production order | Weigh segregated ferrous scrap; allocate mixed collection by documented production records. Sum attributable scrap and reconcile material input to incorporated product and other identified outputs | kg | Each removal or production batch | Same period as material input records | Included fabrication areas | per 1 kg reference flow | Scale calibration; hauler ticket; mass-balance worksheet |
+| `cp_direct_emissions` | `fabrication_and_joining` | direct fossil carbon dioxide | continuous measurement or fuel calculation record | measured emission; fuel volume; reference conditions; fuel carbon content or factor; oxidation basis; calculation version | Use direct measurement when representative; otherwise calculate from the same fuel record with a documented factor method. Sum direct fossil CO2 and divide by accepted equipment mass | kg | Each fuel meter period | Same period as fuel consumption | Foreground combustion sources only | per 1 kg reference flow | Instrument QA or traceable factor source; calculation worksheet; fuel reconciliation |
+| `cp_surface_chemicals` | `surface_preparation` | sodium hydroxide active substance | purchase, bath make-up and concentration record | solution mass; concentration; bath id; replenishment; carryover; production order | Determine active-substance mass from weighed solution and verified concentration. Sum active-substance charge attributable to production orders and normalize by accepted equipment mass | kg | Each bath make-up and replenishment | Same period as surface-preparation production | Included wet preparation lines | per 1 kg reference flow | Supplier certificate; concentration test; bath log; calculation record |
+| `cp_surface_wastewater` | `surface_preparation` | metal surface-finishing wastewater | discharge meter, tank transfer and laboratory record | wastewater mass or volume; density; pH; dissolved metals; suspended solids; treatment state; destination; production order | Measure each concrete waste stream at discharge or offsite transfer and retain representative chemistry. Sum stream-specific mass after internal reuse; allocate by bath campaign or production records | kg | Each discharge or transfer | Same period as surface-preparation inputs | Included cleaning, rinsing, pickling and passivation operations | per 1 kg reference flow | Meter or scale calibration; laboratory report; transfer document; water balance |
+| `cp_factory_testing` | `assembly_and_testing` | hydrostatic-test water | test sheet and water make-up record | equipment serial; internal volume; make-up water; recovered water; discharge; test date; result | Record only boundary-crossing make-up water, not recirculated test-loop inventory. Sum make-up water for accepted and attributable failed tests, then divide by accepted equipment mass | kg | Each tested unit | All represented tested units | Factory test area | per 1 kg reference flow | Signed test sheet; water balance; instrument calibration |
+| `cp_outbound_packaging` | `outbound_packaging` | supplied pallet or film | packing list, issue record and scale record | packaging item; material; specification; issued quantity; mass; reuse status; production order | Weigh or calculate mass from verified item mass and count for each atomic packaging item. Sum packaging supplied with the declared configuration and normalize by accepted equipment mass | kg | Each shipment | All shipments represented by the dataset | Factory-gate packaging operation | per 1 kg reference flow | Packing list; scale record; supplier specification; reuse evidence |
 
 ### Calculation Rules
 

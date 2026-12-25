@@ -35,11 +35,11 @@ The data package shall declare the marketed plant part and scientific species, i
 | How much | 1 kg net product, excluding primary, secondary, and tertiary packaging |
 | How well | Meets the declared species identity, final style, particle-size or sieve specification, moisture or water-activity criterion, food-safety specification, and release grade |
 | How long or cycle | One completed manufacturing batch or reporting-period production lot released at the factory gate; storage duration is declared |
-| reference_flow_link | The mass of net conforming CPC 23924 product released by the packaging and storage process |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Anise, badian, coriander, cumin, caraway, fennel and juniper berries, processed `1ae74dcb-8fbf-4b6d-a2d4-d2effa668cce` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The data package shall declare the marketed plant part and scientific species, i
 | Required qualifiers | exact common and scientific species; marketed plant part; incoming state and moisture basis; processing route; drying technology and heat source; microbial-reduction route or explicit absence; final style; particle-size or sieve specification; net product mass; packaging configuration; release grade; site geography; reporting period; storage duration |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or equivalent fields. Missing qualifiers make the reference flow incomplete. Packaging mass is recorded as inventory input and is not included in the 1 kg reference amount.
+
+Product and gate — The mass of net conforming CPC 23924 product released by the packaging and storage process
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +113,7 @@ Anise fruit from *Pimpinella anisum* crosses the facility gate for the declared 
 - Amount rule: Record accepted and rejected as-received mass by supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming product of the same species and style
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
@@ -126,7 +128,7 @@ Star anise fruit from *Illicium verum* crosses the facility gate for the declare
 - Amount rule: Record accepted and rejected as-received mass by supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming product of the same species and style
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
@@ -141,7 +143,7 @@ Coriander fruit from *Coriandrum sativum* crosses the facility gate for the decl
 - Amount rule: Record accepted and rejected as-received mass by supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming product of the same species and style
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
@@ -156,7 +158,7 @@ Cumin fruit from *Cuminum cyminum* crosses the facility gate for the declared si
 - Amount rule: Record accepted and rejected as-received mass by supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming product of the same species and style
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
@@ -171,7 +173,7 @@ Caraway fruit from *Carum carvi* crosses the facility gate for the declared sing
 - Amount rule: Record accepted and rejected as-received mass by supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming product of the same species and style
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
@@ -186,7 +188,7 @@ Sweet fennel fruit from *Foeniculum vulgare* crosses the facility gate for the d
 - Amount rule: Record accepted and rejected as-received mass by supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming product of the same species and style
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
@@ -201,7 +203,7 @@ Juniper berries from *Juniperus communis* cross the facility gate for the declar
 - Amount rule: Record accepted and rejected as-received mass by supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming product of the same species and style
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
@@ -211,13 +213,15 @@ Juniper berries from *Juniperus communis* cross the facility gate for the declar
 
 Metered grid electricity powers unloading, lot identification, weighing, initial inspection, and sorting equipment.
 
+Source basis — Per 1 kg accepted botanical material.
+
 - Selected flow: Grid electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the stage submeter reading or calculate from measured equipment power and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg accepted botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -243,8 +247,8 @@ Jute sacks removed from incoming botanical lots leave receipt as a separately we
 - Amount rule: Record the measured mass and documented reuse, recycling, or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg accepted botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -258,8 +262,8 @@ Polypropylene woven sacks removed from incoming botanical lots leave receipt as 
 - Amount rule: Record the measured mass and documented reuse, recycling, or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg accepted botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -273,8 +277,8 @@ Polyethylene liners removed from incoming botanical lots leave receipt as a sepa
 - Amount rule: Record the measured mass and documented recycling or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg accepted botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `eu-pef-2021-2279`
@@ -283,13 +287,15 @@ Polyethylene liners removed from incoming botanical lots leave receipt as a sepa
 
 Anise fruit rejected during receipt inspection is weighed separately and assigned its actual recovery or disposal route.
 
+Source basis — Per 1 kg accepted anise fruit.
+
 - Selected flow: Rejected anise fruit
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured rejected mass by supplier lot and rejection reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg accepted anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -298,13 +304,15 @@ Anise fruit rejected during receipt inspection is weighed separately and assigne
 
 Star anise fruit rejected during receipt inspection is weighed separately and assigned its actual recovery or disposal route.
 
+Source basis — Per 1 kg accepted star anise fruit.
+
 - Selected flow: Rejected star anise fruit
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured rejected mass by supplier lot and rejection reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg accepted star anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -313,13 +321,15 @@ Star anise fruit rejected during receipt inspection is weighed separately and as
 
 Coriander fruit rejected during receipt inspection is weighed separately and assigned its actual recovery or disposal route.
 
+Source basis — Per 1 kg accepted coriander fruit.
+
 - Selected flow: Rejected coriander fruit
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured rejected mass by supplier lot and rejection reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg accepted coriander fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -328,13 +338,15 @@ Coriander fruit rejected during receipt inspection is weighed separately and ass
 
 Cumin fruit rejected during receipt inspection is weighed separately and assigned its actual recovery or disposal route.
 
+Source basis — Per 1 kg accepted cumin fruit.
+
 - Selected flow: Rejected cumin fruit
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured rejected mass by supplier lot and rejection reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg accepted cumin fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -343,13 +355,15 @@ Cumin fruit rejected during receipt inspection is weighed separately and assigne
 
 Caraway fruit rejected during receipt inspection is weighed separately and assigned its actual recovery or disposal route.
 
+Source basis — Per 1 kg accepted caraway fruit.
+
 - Selected flow: Rejected caraway fruit
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured rejected mass by supplier lot and rejection reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg accepted caraway fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -358,13 +372,15 @@ Caraway fruit rejected during receipt inspection is weighed separately and assig
 
 Sweet fennel fruit rejected during receipt inspection is weighed separately and assigned its actual recovery or disposal route.
 
+Source basis — Per 1 kg accepted sweet fennel fruit.
+
 - Selected flow: Rejected sweet fennel fruit
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured rejected mass by supplier lot and rejection reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg accepted sweet fennel fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -373,13 +389,15 @@ Sweet fennel fruit rejected during receipt inspection is weighed separately and 
 
 Juniper berries rejected during receipt inspection are weighed separately and assigned their actual recovery or disposal route.
 
+Source basis — Per 1 kg accepted juniper berries.
+
 - Selected flow: Rejected juniper berries
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured rejected mass by supplier lot and rejection reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg accepted juniper berries
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -393,8 +411,8 @@ Stones removed during incoming inspection and sorting are collected and weighed 
 - Amount rule: Record measured mass removed from the declared supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg accepted botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -408,8 +426,8 @@ Ferrous metal removed by magnets or inspection is collected and weighed independ
 - Amount rule: Record measured mass removed from the declared supplier lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg accepted botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity`
 - Sources: `codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -426,13 +444,15 @@ Ferrous metal removed by magnets or inspection is collected and weighed independ
 
 Metered grid electricity powers screens, aspirators, graders, magnets, conveyors, and dust-control equipment in dry cleaning.
 
+Source basis — Per 1 kg cleaned botanical material.
+
 - Selected flow: Grid electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the stage submeter reading or calculate from measured equipment power and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `fao-herb-spice-processing`, `eu-bat-fdm-2019-2031`
@@ -446,8 +466,8 @@ Compressed air supplied to the dry-cleaning line is recorded when it crosses the
 - Amount rule: Record metered delivered volume and pressure, excluding electricity already recorded for a site compressor when that would double count.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg cleaned botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -466,13 +486,15 @@ Compressed air supplied to the dry-cleaning line is recorded when it crosses the
 
 Plant fragments and undersize material separated specifically from anise fruit during dry cleaning are weighed as one waste stream.
 
+Source basis — Per 1 kg cleaned anise fruit.
+
 - Selected flow: Anise cleaning screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass and documented disposition for the anise lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -481,13 +503,15 @@ Plant fragments and undersize material separated specifically from anise fruit d
 
 Plant fragments and undersize material separated specifically from star anise fruit during dry cleaning are weighed as one waste stream.
 
+Source basis — Per 1 kg cleaned star anise fruit.
+
 - Selected flow: Star anise cleaning screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass and documented disposition for the star anise lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned star anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `codex-cxs-358-2024`
@@ -496,13 +520,15 @@ Plant fragments and undersize material separated specifically from star anise fr
 
 Plant fragments and undersize material separated specifically from coriander fruit during dry cleaning are weighed as one waste stream.
 
+Source basis — Per 1 kg cleaned coriander fruit.
+
 - Selected flow: Coriander cleaning screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass and documented disposition for the coriander lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned coriander fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -511,13 +537,15 @@ Plant fragments and undersize material separated specifically from coriander fru
 
 Plant fragments and undersize material separated specifically from cumin fruit during dry cleaning are weighed as one waste stream.
 
+Source basis — Per 1 kg cleaned cumin fruit.
+
 - Selected flow: Cumin cleaning screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass and documented disposition for the cumin lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned cumin fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `codex-cxs-327-2017`
@@ -526,13 +554,15 @@ Plant fragments and undersize material separated specifically from cumin fruit d
 
 Plant fragments and undersize material separated specifically from caraway fruit during dry cleaning are weighed as one waste stream.
 
+Source basis — Per 1 kg cleaned caraway fruit.
+
 - Selected flow: Caraway cleaning screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass and documented disposition for the caraway lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned caraway fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -541,13 +571,15 @@ Plant fragments and undersize material separated specifically from caraway fruit
 
 Plant fragments and undersize material separated specifically from sweet fennel fruit during dry cleaning are weighed as one waste stream.
 
+Source basis — Per 1 kg cleaned sweet fennel fruit.
+
 - Selected flow: Sweet fennel cleaning screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass and documented disposition for the sweet fennel lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned sweet fennel fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -556,13 +588,15 @@ Plant fragments and undersize material separated specifically from sweet fennel 
 
 Plant fragments and undersize material separated specifically from juniper berries during dry cleaning are weighed as one waste stream.
 
+Source basis — Per 1 kg cleaned juniper berries.
+
 - Selected flow: Juniper berry cleaning screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass and documented disposition for the juniper lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned juniper berries
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `codex-cxc-42-1995`, `codex-cxs-358-2024`
@@ -576,8 +610,8 @@ Dust collected from anise cleaning by a cyclone or filter is weighed separately 
 - Amount rule: Record measured collector discharge mass and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -591,8 +625,8 @@ Dust collected from star anise cleaning by a cyclone or filter is weighed separa
 - Amount rule: Record measured collector discharge mass and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned star anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -606,8 +640,8 @@ Dust collected from coriander cleaning by a cyclone or filter is weighed separat
 - Amount rule: Record measured collector discharge mass and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned coriander fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -621,8 +655,8 @@ Dust collected from cumin cleaning by a cyclone or filter is weighed separately 
 - Amount rule: Record measured collector discharge mass and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned cumin fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -636,8 +670,8 @@ Dust collected from caraway cleaning by a cyclone or filter is weighed separatel
 - Amount rule: Record measured collector discharge mass and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned caraway fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -651,8 +685,8 @@ Dust collected from sweet fennel cleaning by a cyclone or filter is weighed sepa
 - Amount rule: Record measured collector discharge mass and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned sweet fennel fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -666,8 +700,8 @@ Dust collected from juniper cleaning by a cyclone or filter is weighed separatel
 - Amount rule: Record measured collector discharge mass and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg cleaned juniper berries
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -683,8 +717,8 @@ Anise fruit dust released beyond the dry-cleaning control device is quantified a
 - Amount rule: Use stack or workplace-exhaust measurement; otherwise calculate from measured throughput and a documented facility emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -698,8 +732,8 @@ Star anise fruit dust released beyond the dry-cleaning control device is quantif
 - Amount rule: Use stack or workplace-exhaust measurement; otherwise calculate from measured throughput and a documented facility emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned star anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -713,8 +747,8 @@ Coriander fruit dust released beyond the dry-cleaning control device is quantifi
 - Amount rule: Use stack or workplace-exhaust measurement; otherwise calculate from measured throughput and a documented facility emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned coriander fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -728,8 +762,8 @@ Cumin fruit dust released beyond the dry-cleaning control device is quantified a
 - Amount rule: Use stack or workplace-exhaust measurement; otherwise calculate from measured throughput and a documented facility emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned cumin fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -743,8 +777,8 @@ Caraway fruit dust released beyond the dry-cleaning control device is quantified
 - Amount rule: Use stack or workplace-exhaust measurement; otherwise calculate from measured throughput and a documented facility emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned caraway fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -758,8 +792,8 @@ Sweet fennel fruit dust released beyond the dry-cleaning control device is quant
 - Amount rule: Use stack or workplace-exhaust measurement; otherwise calculate from measured throughput and a documented facility emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned sweet fennel fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -773,8 +807,8 @@ Juniper berry dust released beyond the dry-cleaning control device is quantified
 - Amount rule: Use stack or workplace-exhaust measurement; otherwise calculate from measured throughput and a documented facility emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg cleaned juniper berries
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -789,13 +823,15 @@ Juniper berry dust released beyond the dry-cleaning control device is quantified
 
 Potable water enters the wet-washing process only for the declared lot for which washing is actually performed.
 
+Source basis — Per 1 kg washed botanical material.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: Record the washing-water meter reading and exclude sanitation water recorded in another process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg washed botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `fao-herb-spice-processing`, `eu-bat-fdm-2019-2031`
@@ -809,8 +845,8 @@ Metered grid electricity powers washers, conveyors, drainage equipment, and pump
 - Amount rule: Record the stage submeter reading or calculate from measured equipment power and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg washed botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -829,13 +865,15 @@ Metered grid electricity powers washers, conveyors, drainage equipment, and pump
 
 Wastewater generated by washing anise fruit is metered separately from sanitation wastewater and other species.
 
+Source basis — Per 1 kg washed anise fruit.
+
 - Selected flow: Anise fruit washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Record discharged volume, destination, and sampling period for the anise lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg washed anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -844,13 +882,15 @@ Wastewater generated by washing anise fruit is metered separately from sanitatio
 
 Wastewater generated by washing star anise fruit is metered separately from sanitation wastewater and other species.
 
+Source basis — Per 1 kg washed star anise fruit.
+
 - Selected flow: Star anise fruit washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Record discharged volume, destination, and sampling period for the star anise lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg washed star anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -859,13 +899,15 @@ Wastewater generated by washing star anise fruit is metered separately from sani
 
 Wastewater generated by washing coriander fruit is metered separately from sanitation wastewater and other species.
 
+Source basis — Per 1 kg washed coriander fruit.
+
 - Selected flow: Coriander fruit washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Record discharged volume, destination, and sampling period for the coriander lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg washed coriander fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -874,13 +916,15 @@ Wastewater generated by washing coriander fruit is metered separately from sanit
 
 Wastewater generated by washing cumin fruit is metered separately from sanitation wastewater and other species.
 
+Source basis — Per 1 kg washed cumin fruit.
+
 - Selected flow: Cumin fruit washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Record discharged volume, destination, and sampling period for the cumin lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg washed cumin fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `codex-cxs-327-2017`, `eu-bat-fdm-2019-2031`
@@ -889,13 +933,15 @@ Wastewater generated by washing cumin fruit is metered separately from sanitatio
 
 Wastewater generated by washing caraway fruit is metered separately from sanitation wastewater and other species.
 
+Source basis — Per 1 kg washed caraway fruit.
+
 - Selected flow: Caraway fruit washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Record discharged volume, destination, and sampling period for the caraway lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg washed caraway fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -904,13 +950,15 @@ Wastewater generated by washing caraway fruit is metered separately from sanitat
 
 Wastewater generated by washing sweet fennel fruit is metered separately from sanitation wastewater and other species.
 
+Source basis — Per 1 kg washed sweet fennel fruit.
+
 - Selected flow: Sweet fennel fruit washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Record discharged volume, destination, and sampling period for the sweet fennel lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg washed sweet fennel fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -919,13 +967,15 @@ Wastewater generated by washing sweet fennel fruit is metered separately from sa
 
 Wastewater generated by washing juniper berries is metered separately from sanitation wastewater and other species.
 
+Source basis — Per 1 kg washed juniper berries.
+
 - Selected flow: Juniper berry washing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Record discharged volume, destination, and sampling period for the juniper lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg washed juniper berries
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_washing`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -942,13 +992,15 @@ Wastewater generated by washing juniper berries is metered separately from sanit
 
 Metered grid electricity powers fans, conveyors, controls, heat pumps, and cooling equipment for the declared drying route.
 
+Source basis — Per 1 kg dried botanical material.
+
 - Selected flow: Grid electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the drying-stage submeter reading or calculate from measured equipment power and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`, `eu-pef-2021-2279`
@@ -962,8 +1014,8 @@ Purchased steam crosses the drying boundary only when the declared dryer or heat
 - Amount rule: Record metered delivered steam energy or mass with pressure, temperature, condensate return, and enthalpy calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -977,8 +1029,8 @@ Purchased hot water crosses the drying boundary only when it supplies a heat exc
 - Amount rule: Calculate delivered heat from measured flow and inlet and outlet temperatures; retain the heat-capacity basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -992,8 +1044,8 @@ Natural gas burned for the declared dryer is recorded separately from every othe
 - Amount rule: Record metered fuel volume and convert with the supplier lower heating value.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1007,8 +1059,8 @@ Diesel burned for the declared dryer is recorded separately from natural gas, LP
 - Amount rule: Record tank withdrawal or invoice-balanced mass attributable to the drying campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1022,8 +1074,8 @@ Liquefied petroleum gas burned for the declared dryer is recorded separately fro
 - Amount rule: Record cylinder or tank mass withdrawal attributable to the drying campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1037,8 +1089,8 @@ Kerosene burned for the declared dryer is recorded separately from natural gas, 
 - Amount rule: Record tank withdrawal or invoice-balanced mass attributable to the drying campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `fao-herb-spice-processing`
@@ -1047,13 +1099,15 @@ Kerosene burned for the declared dryer is recorded separately from natural gas, 
 
 Dry firewood burned in a declared smoke-drying house is recorded separately from natural gas, diesel, LPG, and kerosene.
 
+Source basis — Per 1 kg smoke-dried botanical material.
+
 - Selected flow: Dry firewood for spice smoke drying
 - Flow property / unit: Mass / kg
 - Amount rule: Record weighed dry firewood supplied to the applicable smoke-drying campaign and its measured moisture basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg smoke-dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1062,13 +1116,15 @@ Dry firewood burned in a declared smoke-drying house is recorded separately from
 
 R717 ammonia added to the active cooling system is recorded from maintenance and charging records when that refrigerant is used.
 
+Source basis — Per 1 kg actively cooled botanical material.
+
 - Selected flow: Ammonia refrigerant R717
 - Flow property / unit: Mass / kg
 - Amount rule: Record charged makeup mass attributable to the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg actively cooled botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-pef-2021-2279`
@@ -1082,8 +1138,8 @@ R744 carbon dioxide added to the active cooling system is recorded from maintena
 - Amount rule: Record charged makeup mass attributable to the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg actively cooled botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-pef-2021-2279`
@@ -1097,8 +1153,8 @@ R290 propane added to the active cooling system is recorded from maintenance and
 - Amount rule: Record charged makeup mass attributable to the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg actively cooled botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-pef-2021-2279`
@@ -1124,8 +1180,8 @@ Fossil carbon dioxide from on-site combustion of the recorded drying fuel is rep
 - Amount rule: Calculate from each measured fuel quantity and its documented carbon or emission factor without combining fuel activity records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -1139,8 +1195,8 @@ Biogenic carbon dioxide from on-site combustion of the recorded dry firewood is 
 - Amount rule: Calculate from measured dry-firewood quantity, measured moisture, and a documented biogenic carbon or emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg smoke-dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1154,8 +1210,8 @@ Carbon monoxide from on-site dryer combustion is quantified separately from carb
 - Amount rule: Use direct stack measurement or calculate by fuel from measured consumption and a documented factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1169,8 +1225,8 @@ Nitrogen oxides from on-site dryer combustion are quantified separately from car
 - Amount rule: Use direct stack measurement or calculate by fuel from measured consumption and a documented factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1184,8 +1240,8 @@ Sulfur oxides from on-site dryer combustion are quantified separately from nitro
 - Amount rule: Use direct stack measurement or calculate by fuel from measured consumption and documented sulfur content.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1199,8 +1255,8 @@ Direct particulate matter with aerodynamic diameter no greater than 10 µm from 
 - Amount rule: Use direct stack measurement or calculate by fuel from measured consumption and a documented size-specific factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1214,8 +1270,8 @@ Direct particulate matter with aerodynamic diameter no greater than 2.5 µm from
 - Amount rule: Use direct stack measurement or calculate by fuel from measured consumption and a documented size-specific factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg dried botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1229,8 +1285,8 @@ R717 ammonia lost from the active cooling system is reported as a direct air emi
 - Amount rule: Calculate opening charge plus additions minus closing charge and recovered mass for the reporting period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg actively cooled botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-pef-2021-2279`
@@ -1244,8 +1300,8 @@ R744 carbon dioxide lost from the active cooling system is reported as a direct 
 - Amount rule: Calculate opening charge plus additions minus closing charge and recovered mass for the reporting period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg actively cooled botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-pef-2021-2279`
@@ -1259,8 +1315,8 @@ R290 propane lost from the active cooling system is reported as a direct air emi
 - Amount rule: Calculate opening charge plus additions minus closing charge and recovered mass for the reporting period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg actively cooled botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `eu-pef-2021-2279`
@@ -1269,13 +1325,15 @@ R290 propane lost from the active cooling system is reported as a direct air emi
 
 Anise fruit dust released from the declared dryer or cooler is quantified independently from combustion particulate matter.
 
+Source basis — Per 1 kg dried anise fruit.
+
 - Selected flow: Anise fruit dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use control-device or exhaust measurement attributable to the anise drying campaign.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg dried anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1284,13 +1342,15 @@ Anise fruit dust released from the declared dryer or cooler is quantified indepe
 
 Star anise fruit dust released from the declared dryer or cooler is quantified independently from combustion particulate matter.
 
+Source basis — Per 1 kg dried star anise fruit.
+
 - Selected flow: Star anise fruit dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use control-device or exhaust measurement attributable to the star anise drying campaign.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg dried star anise fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1299,13 +1359,15 @@ Star anise fruit dust released from the declared dryer or cooler is quantified i
 
 Coriander fruit dust released from the declared dryer or cooler is quantified independently from combustion particulate matter.
 
+Source basis — Per 1 kg dried coriander fruit.
+
 - Selected flow: Coriander fruit dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use control-device or exhaust measurement attributable to the coriander drying campaign.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg dried coriander fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1314,13 +1376,15 @@ Coriander fruit dust released from the declared dryer or cooler is quantified in
 
 Cumin fruit dust released from the declared dryer or cooler is quantified independently from combustion particulate matter.
 
+Source basis — Per 1 kg dried cumin fruit.
+
 - Selected flow: Cumin fruit dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use control-device or exhaust measurement attributable to the cumin drying campaign.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg dried cumin fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `codex-cxs-327-2017`, `eu-bat-fdm-2019-2031`
@@ -1329,13 +1393,15 @@ Cumin fruit dust released from the declared dryer or cooler is quantified indepe
 
 Caraway fruit dust released from the declared dryer or cooler is quantified independently from combustion particulate matter.
 
+Source basis — Per 1 kg dried caraway fruit.
+
 - Selected flow: Caraway fruit dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use control-device or exhaust measurement attributable to the caraway drying campaign.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg dried caraway fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1344,13 +1410,15 @@ Caraway fruit dust released from the declared dryer or cooler is quantified inde
 
 Sweet fennel fruit dust released from the declared dryer or cooler is quantified independently from combustion particulate matter.
 
+Source basis — Per 1 kg dried sweet fennel fruit.
+
 - Selected flow: Sweet fennel fruit dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use control-device or exhaust measurement attributable to the sweet fennel drying campaign.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg dried sweet fennel fruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1359,13 +1427,15 @@ Sweet fennel fruit dust released from the declared dryer or cooler is quantified
 
 Juniper berry dust released from the declared dryer or cooler is quantified independently from combustion particulate matter.
 
+Source basis — Per 1 kg dried juniper berries.
+
 - Selected flow: Juniper berry dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use control-device or exhaust measurement attributable to the juniper drying campaign.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg dried juniper berries
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_cooling`
 - Sources: `codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1380,13 +1450,15 @@ Juniper berry dust released from the declared dryer or cooler is quantified inde
 
 Metered grid electricity powers the declared steam-treatment, irradiation, UV, conveying, ventilation, or control equipment.
 
+Source basis — Per 1 kg treated botanical material.
+
 - Selected flow: Grid electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the treatment-stage submeter reading or calculate from measured equipment power and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg treated botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_reduction`
 - Sources: `codex-cxc-42-1995`, `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1395,13 +1467,15 @@ Metered grid electricity powers the declared steam-treatment, irradiation, UV, c
 
 Product-contact steam is recorded only when steam microbial reduction is actually applied to the declared lot.
 
+Source basis — Per 1 kg steam-treated botanical material.
+
 - Selected flow: Food-grade product-contact steam
 - Flow property / unit: Mass / kg
 - Amount rule: Record metered steam mass and pressure supplied to the treatment chamber.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg steam-treated botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_reduction`
 - Sources: `codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -1415,8 +1489,8 @@ Potable water used to generate direct product-contact steam is recorded when it 
 - Amount rule: Record metered make-up water and avoid double counting water embedded in purchased steam.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg steam-treated botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_reduction`
 - Sources: `codex-cxc-42-1995`, `eu-bat-fdm-2019-2031`
@@ -1425,13 +1499,15 @@ Potable water used to generate direct product-contact steam is recorded when it 
 
 A contracted gamma-irradiation service crosses the process boundary only when the declared lot receives that legally permitted treatment.
 
+Source basis — Per 1 kg gamma-irradiated botanical material.
+
 - Selected flow: Gamma irradiation treatment service for food
 - Flow property / unit: Mass / kg treated
 - Amount rule: Record the treated lot mass, contracted service, absorbed-dose record, and treatment facility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg gamma-irradiated botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_reduction`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1440,13 +1516,15 @@ A contracted gamma-irradiation service crosses the process boundary only when th
 
 A contracted electron-beam irradiation service crosses the process boundary only when the declared lot receives that legally permitted treatment.
 
+Source basis — Per 1 kg electron-beam-treated botanical material.
+
 - Selected flow: Electron-beam irradiation treatment service for food
 - Flow property / unit: Mass / kg treated
 - Amount rule: Record the treated lot mass, contracted service, absorbed-dose record, and treatment facility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg electron-beam-treated botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_reduction`
 - Sources: `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1470,8 +1548,8 @@ Condensate drained from product-contact steam treatment is metered separately fr
 - Amount rule: Record measured condensate volume and its reuse or wastewater destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg steam-treated botanical material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_reduction`
 - Sources: `codex-cxc-42-1995`, `eu-bat-fdm-2019-2031`
@@ -1488,13 +1566,15 @@ Condensate drained from product-contact steam treatment is metered separately fr
 
 Metered grid electricity powers cutting, crushing, grinding, conveying, sieving, and dust-control equipment for the declared final style.
 
+Source basis — Per 1 kg conforming processed product.
+
 - Selected flow: Grid electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the stage submeter reading or calculate from measured equipment power and operating time for the declared style.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg conforming processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxs-327-2017`, `codex-cxs-358-2024`, `eu-bat-fdm-2019-2031`
@@ -1508,8 +1588,8 @@ Compressed air supplied to pneumatic conveying or mill cleaning is recorded when
 - Amount rule: Record metered delivered volume and pressure, excluding compressor electricity already recorded when that would double count.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg conforming processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -1518,13 +1598,15 @@ Compressed air supplied to pneumatic conveying or mill cleaning is recorded when
 
 Food-grade silicon dioxide is recorded only when it is legally permitted and actually added to the declared powdered product formulation.
 
+Source basis — Per 1 kg conforming powdered product.
+
 - Selected flow: Silicon dioxide, food grade
 - Flow property / unit: Mass / kg
 - Amount rule: Record batch-weighed addition and formulation specification; otherwise mark this atomic row not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming powdered product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxs-327-2017`, `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1538,8 +1620,8 @@ Food-grade tricalcium phosphate is recorded only when it is legally permitted an
 - Amount rule: Record batch-weighed addition and formulation specification; otherwise mark this atomic row not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming powdered product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxs-327-2017`, `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1558,13 +1640,15 @@ Food-grade tricalcium phosphate is recorded only when it is legally permitted an
 
 Anise material retained outside the declared sieve specification is weighed separately when it leaves the milling process as waste rather than rework.
 
+Source basis — Per 1 kg conforming anise product.
+
 - Selected flow: Anise milling oversize
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass, sieve aperture, and final disposition; exclude material returned internally for rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming anise product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1573,13 +1657,15 @@ Anise material retained outside the declared sieve specification is weighed sepa
 
 Star anise material retained outside the declared sieve specification is weighed separately when it leaves the milling process as waste rather than rework.
 
+Source basis — Per 1 kg conforming star anise product.
+
 - Selected flow: Star anise milling oversize
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass, sieve aperture, and final disposition; exclude material returned internally for rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming star anise product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1588,13 +1674,15 @@ Star anise material retained outside the declared sieve specification is weighed
 
 Coriander material retained outside the declared sieve specification is weighed separately when it leaves the milling process as waste rather than rework.
 
+Source basis — Per 1 kg conforming coriander product.
+
 - Selected flow: Coriander milling oversize
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass, sieve aperture, and final disposition; exclude material returned internally for rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming coriander product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1603,13 +1691,15 @@ Coriander material retained outside the declared sieve specification is weighed 
 
 Cumin material retained outside the declared sieve specification is weighed separately when it leaves the milling process as waste rather than rework.
 
+Source basis — Per 1 kg conforming cumin product.
+
 - Selected flow: Cumin milling oversize
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass, sieve aperture, and final disposition; exclude material returned internally for rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming cumin product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -1618,13 +1708,15 @@ Cumin material retained outside the declared sieve specification is weighed sepa
 
 Caraway material retained outside the declared sieve specification is weighed separately when it leaves the milling process as waste rather than rework.
 
+Source basis — Per 1 kg conforming caraway product.
+
 - Selected flow: Caraway milling oversize
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass, sieve aperture, and final disposition; exclude material returned internally for rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming caraway product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1633,13 +1725,15 @@ Caraway material retained outside the declared sieve specification is weighed se
 
 Sweet fennel material retained outside the declared sieve specification is weighed separately when it leaves the milling process as waste rather than rework.
 
+Source basis — Per 1 kg conforming sweet fennel product.
+
 - Selected flow: Sweet fennel milling oversize
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass, sieve aperture, and final disposition; exclude material returned internally for rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming sweet fennel product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1648,13 +1742,15 @@ Sweet fennel material retained outside the declared sieve specification is weigh
 
 Juniper material retained outside the declared sieve specification is weighed separately when it leaves the milling process as waste rather than rework.
 
+Source basis — Per 1 kg conforming juniper product.
+
 - Selected flow: Juniper berry milling oversize
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured mass, sieve aperture, and final disposition; exclude material returned internally for rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming juniper product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1668,8 +1764,8 @@ Anise dust discharged from the milling cyclone or filter is weighed separately f
 - Amount rule: Record measured collector discharge mass and final disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming anise product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1683,8 +1779,8 @@ Star anise dust discharged from the milling cyclone or filter is weighed separat
 - Amount rule: Record measured collector discharge mass and final disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming star anise product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1698,8 +1794,8 @@ Coriander dust discharged from the milling cyclone or filter is weighed separate
 - Amount rule: Record measured collector discharge mass and final disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming coriander product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1713,8 +1809,8 @@ Cumin dust discharged from the milling cyclone or filter is weighed separately f
 - Amount rule: Record measured collector discharge mass and final disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming cumin product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1728,8 +1824,8 @@ Caraway dust discharged from the milling cyclone or filter is weighed separately
 - Amount rule: Record measured collector discharge mass and final disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming caraway product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1743,8 +1839,8 @@ Sweet fennel dust discharged from the milling cyclone or filter is weighed separ
 - Amount rule: Record measured collector discharge mass and final disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming sweet fennel product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1758,8 +1854,8 @@ Juniper dust discharged from the milling cyclone or filter is weighed separately
 - Amount rule: Record measured collector discharge mass and final disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming juniper product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1775,8 +1871,8 @@ Anise dust passing beyond the milling control device is quantified as a direct a
 - Amount rule: Use exhaust measurement or calculate from measured throughput and a documented facility factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming anise product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1790,8 +1886,8 @@ Star anise dust passing beyond the milling control device is quantified as a dir
 - Amount rule: Use exhaust measurement or calculate from measured throughput and a documented facility factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming star anise product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1805,8 +1901,8 @@ Coriander dust passing beyond the milling control device is quantified as a dire
 - Amount rule: Use exhaust measurement or calculate from measured throughput and a documented facility factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming coriander product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1820,8 +1916,8 @@ Cumin dust passing beyond the milling control device is quantified as a direct a
 - Amount rule: Use exhaust measurement or calculate from measured throughput and a documented facility factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming cumin product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1835,8 +1931,8 @@ Caraway dust passing beyond the milling control device is quantified as a direct
 - Amount rule: Use exhaust measurement or calculate from measured throughput and a documented facility factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming caraway product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1850,8 +1946,8 @@ Sweet fennel dust passing beyond the milling control device is quantified as a d
 - Amount rule: Use exhaust measurement or calculate from measured throughput and a documented facility factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming sweet fennel product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1865,8 +1961,8 @@ Juniper dust passing beyond the milling control device is quantified as a direct
 - Amount rule: Use exhaust measurement or calculate from measured throughput and a documented facility factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming juniper product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -1886,7 +1982,7 @@ Metered grid electricity powers filling, sealing, labelling, palletizing, ventil
 - Amount rule: Record the process submeter reading or calculate from measured equipment power and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1901,7 +1997,7 @@ Kraft paper sacks entering the packaging line are weighed as one material compon
 - Amount rule: Record issued mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1916,7 +2012,7 @@ Polypropylene woven sacks entering the packaging line are weighed as one materia
 - Amount rule: Record issued mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1931,7 +2027,7 @@ Low-density polyethylene liners entering the packaging line are weighed independ
 - Amount rule: Record issued mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1946,7 +2042,7 @@ High-density polyethylene jars entering the packaging line are weighed independe
 - Amount rule: Record issued mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1961,7 +2057,7 @@ Glass jars entering the packaging line are weighed independently from labels, cl
 - Amount rule: Record issued mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1976,7 +2072,7 @@ Tinplate cans entering the packaging line are weighed independently from labels,
 - Amount rule: Record issued mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1991,7 +2087,7 @@ Corrugated fibreboard boxes entering the packaging line are weighed separately f
 - Amount rule: Record issued mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2006,7 +2102,7 @@ Paper labels entering the packaging line are weighed independently from containe
 - Amount rule: Record issued label mass less documented unused returns for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2021,7 +2117,7 @@ Wood pallets newly consumed or lost during the reporting period are recorded sep
 - Amount rule: Record new pallet mass attributable to released lots after documented reuse cycles.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2036,7 +2132,7 @@ Low-density polyethylene stretch film used to secure pallets is weighed independ
 - Amount rule: Record roll mass consumed for the released production lots.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2046,12 +2142,14 @@ Low-density polyethylene stretch film used to secure pallets is weighed independ
 
 R717 ammonia added to refrigerated product storage is recorded from charging and maintenance records when that refrigerant is used.
 
+Source basis — Per 1 kg refrigerated released product and declared storage duration.
+
 - Selected flow: Ammonia refrigerant R717
 - Flow property / unit: Mass / kg
 - Amount rule: Record charged makeup mass attributable to the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg refrigerated released product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2066,7 +2164,7 @@ R744 carbon dioxide added to refrigerated product storage is recorded from charg
 - Amount rule: Record charged makeup mass attributable to the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg refrigerated released product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2081,7 +2179,7 @@ R290 propane added to refrigerated product storage is recorded from charging and
 - Amount rule: Record charged makeup mass attributable to the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg refrigerated released product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2099,12 +2197,14 @@ R290 propane added to refrigerated product storage is recorded from charging and
 
 The sole reference output is the net conforming processed product of the one declared species and final style released at the factory gate.
 
+Output measurement — Set to exactly 1 kg net conforming product after excluding every packaging component and rejected product.
+
 - Selected flow: Anise, badian, coriander, cumin, caraway, fennel and juniper berries, processed `1ae74dcb-8fbf-4b6d-a2d4-d2effa668cce`
 - Flow property / unit: Mass / kg
-- Amount rule: Set to exactly 1 kg net conforming product after excluding every packaging component and rejected product.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming product with all required qualifiers declared
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_release`
@@ -2121,7 +2221,7 @@ Damaged or trimmed kraft paper sack material from packaging is weighed independe
 - Amount rule: Record measured scrap mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2136,7 +2236,7 @@ Damaged or trimmed polypropylene woven sack material from packaging is weighed i
 - Amount rule: Record measured scrap mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2151,7 +2251,7 @@ Damaged or trimmed low-density polyethylene liner material from packaging is wei
 - Amount rule: Record measured scrap mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2166,7 +2266,7 @@ Rejected high-density polyethylene jars from packaging are weighed independently
 - Amount rule: Record measured rejected-container mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2181,7 +2281,7 @@ Broken or rejected glass jars from packaging are weighed independently from tinp
 - Amount rule: Record measured rejected-container mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2196,7 +2296,7 @@ Rejected tinplate cans from packaging are weighed independently from glass and p
 - Amount rule: Record measured rejected-container mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2211,7 +2311,7 @@ Damaged or trimmed corrugated fibreboard boxes from packaging are weighed indepe
 - Amount rule: Record measured scrap mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2226,7 +2326,7 @@ Rejected paper labels from packaging are weighed independently from corrugated b
 - Amount rule: Record measured scrap mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2241,7 +2341,7 @@ Wood pallets that leave reuse circulation as damaged waste are weighed separatel
 - Amount rule: Record measured pallet mass leaving circulation and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2256,7 +2356,7 @@ Discarded low-density polyethylene stretch film from palletizing is weighed inde
 - Amount rule: Record measured scrap mass and documented recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2271,7 +2371,7 @@ Processed anise that fails the declared release specification and leaves the sys
 - Amount rule: Record measured rejected mass, failed specification, and final recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released anise product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2286,7 +2386,7 @@ Processed star anise that fails the declared release specification and leaves th
 - Amount rule: Record measured rejected mass, failed specification, and final recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released star anise product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2301,7 +2401,7 @@ Processed coriander that fails the declared release specification and leaves the
 - Amount rule: Record measured rejected mass, failed specification, and final recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released coriander product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2316,7 +2416,7 @@ Processed cumin that fails the declared release specification and leaves the sys
 - Amount rule: Record measured rejected mass, failed specification, and final recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released cumin product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2331,7 +2431,7 @@ Processed caraway that fails the declared release specification and leaves the s
 - Amount rule: Record measured rejected mass, failed specification, and final recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released caraway product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2346,7 +2446,7 @@ Processed sweet fennel that fails the declared release specification and leaves 
 - Amount rule: Record measured rejected mass, failed specification, and final recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released sweet fennel product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2361,7 +2461,7 @@ Processed juniper berry that fails the declared release specification and leaves
 - Amount rule: Record measured rejected mass, failed specification, and final recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net released juniper product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2378,7 +2478,7 @@ R717 ammonia lost from refrigerated product storage is reported as a direct air 
 - Amount rule: Calculate opening charge plus additions minus closing charge and recovered mass for the reporting period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg refrigerated released product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2393,7 +2493,7 @@ R744 carbon dioxide lost from refrigerated product storage is reported as a dire
 - Amount rule: Calculate opening charge plus additions minus closing charge and recovered mass for the reporting period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg refrigerated released product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2408,7 +2508,7 @@ R290 propane lost from refrigerated product storage is reported as a direct air 
 - Amount rule: Calculate opening charge plus additions minus closing charge and recovered mass for the reporting period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg refrigerated released product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2429,7 +2529,7 @@ Potable water used for liquid cleaning of equipment or areas is metered separate
 - Amount rule: Record the sanitation-water meter reading for the declared campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2444,7 +2544,7 @@ Metered grid electricity powers vacuums, cleaning machines, dosing systems, and 
 - Amount rule: Record the sanitation submeter reading or calculate from measured equipment power and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2459,7 +2559,7 @@ Purchased hot water used for equipment or area cleaning is recorded separately f
 - Amount rule: Calculate delivered heat from measured flow and inlet and outlet temperatures.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2474,7 +2574,7 @@ Sodium hydroxide used for alkaline equipment cleaning is weighed separately from
 - Amount rule: Record active-ingredient mass from dosing logs and supplier concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2489,7 +2589,7 @@ Nitric acid used for acid cleaning is weighed separately from sodium hydroxide, 
 - Amount rule: Record active-ingredient mass from dosing logs and supplier concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2504,7 +2604,7 @@ Peracetic acid used for disinfection is weighed separately from cleaners and oth
 - Amount rule: Record active-ingredient mass from dosing logs and supplier concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2519,7 +2619,7 @@ Sodium hypochlorite used for disinfection is weighed separately from cleaners an
 - Amount rule: Record active-ingredient mass from dosing logs and supplier concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2544,7 +2644,7 @@ Wastewater generated by the sodium-hydroxide cleaning step is metered or calcula
 - Amount rule: Record discharged volume, measured pH, destination, and campaign association.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2559,7 +2659,7 @@ Wastewater generated by the nitric-acid cleaning step is metered or calculated s
 - Amount rule: Record discharged volume, measured pH, destination, and campaign association.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2574,7 +2674,7 @@ Wastewater generated by peracetic-acid disinfection is metered or calculated sep
 - Amount rule: Record discharged volume, destination, and campaign association.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2589,7 +2689,7 @@ Wastewater generated by sodium-hypochlorite disinfection is metered or calculate
 - Amount rule: Record discharged volume, residual chlorine where measured, destination, and campaign association.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2607,13 +2707,15 @@ Wastewater generated by sodium-hypochlorite disinfection is metered or calculate
 
 Metered grid electricity powers screening, pumping, aeration, clarification, dewatering, and controls at the on-site treatment plant.
 
+Source basis — Per m3 treated process wastewater.
+
 - Selected flow: Grid electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the treatment-plant submeter reading and allocate only the share serving the listed process wastewater streams.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`, `eu-pef-2021-2279`
@@ -2627,8 +2729,8 @@ Ferric chloride dosed in on-site wastewater treatment is recorded separately fro
 - Amount rule: Record active-ingredient mass from dosing logs and supplier concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2642,8 +2744,8 @@ Sodium hydroxide dosed for wastewater pH control is recorded separately from san
 - Amount rule: Record active-ingredient mass from treatment dosing logs and supplier concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2657,8 +2759,8 @@ Polyacrylamide flocculant dosed in on-site wastewater treatment is recorded sepa
 - Amount rule: Record active-polymer mass from dosing logs and supplier concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2674,8 +2776,8 @@ Anise washing wastewater enters on-site treatment as a distinct internal waste f
 - Amount rule: Record influent volume transferred from the anise washing process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2689,8 +2791,8 @@ Star anise washing wastewater enters on-site treatment as a distinct internal wa
 - Amount rule: Record influent volume transferred from the star anise washing process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2704,8 +2806,8 @@ Coriander washing wastewater enters on-site treatment as a distinct internal was
 - Amount rule: Record influent volume transferred from the coriander washing process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2719,8 +2821,8 @@ Cumin washing wastewater enters on-site treatment as a distinct internal waste f
 - Amount rule: Record influent volume transferred from the cumin washing process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2734,8 +2836,8 @@ Caraway washing wastewater enters on-site treatment as a distinct internal waste
 - Amount rule: Record influent volume transferred from the caraway washing process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2749,8 +2851,8 @@ Sweet fennel washing wastewater enters on-site treatment as a distinct internal 
 - Amount rule: Record influent volume transferred from the sweet fennel washing process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2764,8 +2866,8 @@ Juniper washing wastewater enters on-site treatment as a distinct internal waste
 - Amount rule: Record influent volume transferred from the juniper washing process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2779,8 +2881,8 @@ Sodium-hydroxide cleaning wastewater enters on-site treatment as a distinct inte
 - Amount rule: Record influent volume transferred from the sanitation process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2794,8 +2896,8 @@ Nitric-acid cleaning wastewater enters on-site treatment as a distinct internal 
 - Amount rule: Record influent volume transferred from the sanitation process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2809,8 +2911,8 @@ Peracetic-acid disinfection wastewater enters on-site treatment as a distinct in
 - Amount rule: Record influent volume transferred from the sanitation process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2824,8 +2926,8 @@ Sodium-hypochlorite disinfection wastewater enters on-site treatment as a distin
 - Amount rule: Record influent volume transferred from the sanitation process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2847,8 +2949,8 @@ Treated wastewater from the listed CPC 23924 washing and sanitation streams leav
 - Amount rule: Record final-effluent flow and destination; do not substitute pollutant loads for effluent volume.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2862,8 +2964,8 @@ Dewatered biological sludge generated by the on-site wastewater plant is weighed
 - Amount rule: Record wet mass, measured dry-solids fraction, and final treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2877,8 +2979,8 @@ Coarse solids removed by wastewater-treatment screens are weighed separately fro
 - Amount rule: Record measured wet mass, sampling period, and final treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 treated process wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wwt`
 - Sources: `eu-bat-fdm-2019-2031`
@@ -2894,7 +2996,7 @@ Chemical oxygen demand in final effluent is reported as a separate water-emissio
 - Amount rule: Multiply measured flow by contemporaneous COD concentration using a documented composite-sampling period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
@@ -2909,7 +3011,7 @@ Five-day biochemical oxygen demand in final effluent is reported as a separate w
 - Amount rule: Multiply measured flow by contemporaneous BOD5 concentration using the documented test method.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
@@ -2924,7 +3026,7 @@ Total organic carbon in final effluent is reported as a separate water-emission 
 - Amount rule: Multiply measured flow by contemporaneous TOC concentration using the documented test method.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
@@ -2939,7 +3041,7 @@ Total nitrogen in final effluent is reported as a separate water-emission load.
 - Amount rule: Multiply measured flow by contemporaneous total-nitrogen concentration using the documented test method.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
@@ -2954,7 +3056,7 @@ Total phosphorus in final effluent is reported as a separate water-emission load
 - Amount rule: Multiply measured flow by contemporaneous total-phosphorus concentration using the documented test method.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
@@ -2969,7 +3071,7 @@ Total suspended solids in final effluent are reported as a separate water-emissi
 - Amount rule: Multiply measured flow by contemporaneous TSS concentration using the documented test method.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
@@ -2984,7 +3086,7 @@ Chloride in final effluent is reported as a separate water-emission load when re
 - Amount rule: Multiply measured flow by contemporaneous chloride concentration using the documented test method.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wwt`
@@ -3006,15 +3108,15 @@ Chloride in final effluent is reported as a separate water-emission load when re
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_identity` | `receipt_and_identity_control` | Botanical inputs, receipt electricity, incoming-package waste, rejected botanical material, stones, and metal | Weighbridge, scale, inspection, supplier, and meter records | species; scientific name; plant part; lot; incoming state; origin; gross and tare mass; moisture or water activity; accepted mass; reject reason; electricity; waste mass; destination | Reconcile supplier delivery, calibrated mass readings, identity checks, and inspection disposition by lot | kg; kWh | Each lot and monthly reconciliation | Study-period lots | Declared processing facility | Sum only the one declared species and incoming state; normalize after mass reconciliation | Calibration record; supplier specification; identity result; lot ledger; waste receipt |
-| `cp_dry_cleaning` | `dry_cleaning_grading` | Electricity, compressed air, species-specific screenings, captured dust, and dust to air | Submeter, operating log, collector weighing, and emission measurement | equipment; runtime; power; air volume and pressure; inlet mass; screenings mass; collector mass; exhaust flow; dust concentration; species | Read stage meters and weigh every separated fraction by lot; match emission sample to the campaign | kWh; m3; kg | Each campaign with reporting-period reconciliation | Representative campaigns covering study period | Declared processing facility | No cross-species pooling; calculate emitted load from matched flow and concentration | Meter record; scale check; collector log; emission test |
-| `cp_wet_washing` | `wet_washing_draining` | Washing water, electricity, and species-specific washing wastewater | Water meter, electricity meter, batch, and wastewater records | species; lot; inlet mass; water volume; electricity; wastewater volume; destination; sampling time | Difference-check supplied water, retained moisture, and wastewater; keep sanitation water separate | m3; kWh; kg | Each washing campaign | All applicable study-period campaigns | Declared processing facility | Sum only campaigns using the same species and washing route | Meter calibration; batch sheet; discharge record |
-| `cp_drying_cooling` | `controlled_drying_cooling` | Electricity, steam, hot water, each fuel, refrigerant, combustion emission, and species-specific dust | Submeter, fuel, steam, temperature, refrigerant, batch, and emission records | dryer; species; inlet and outlet mass and moisture; runtime; electricity; steam mass and state; hot-water flow and temperatures; fuel quantity and heating value; refrigerant balance; stack flow and concentrations | Match utility and emission records to the declared dryer campaign; document indirect versus direct heating | kWh; MJ; kg; m3; L | Each campaign, with annual refrigerant reconciliation | Representative campaigns and full reporting period | Declared processing facility | Allocate shared dryer records by measured runtime and load; never average species without disaggregation | Meter calibration; fuel invoice; heating-value certificate; maintenance log; stack test; moisture test |
-| `cp_microbial_reduction` | `microbial_reduction` | Electricity, product-contact steam, water, irradiation service, and condensate | Treatment batch, utility meter, service certificate, dose, and discharge record | technology; species; lot mass; electricity; steam mass and state; water; absorbed dose; provider; condensate volume; validation result | Reconcile treated lot mass with validated route and utility or service records | kg; kWh; m3; kGy where applicable | Each treated lot | All applicable study-period lots | Declared and contracted treatment facilities | Keep steam, gamma, electron-beam, and UV routes separate | Batch release; meter record; treatment certificate; validation record |
-| `cp_milling_sieving` | `crushing_grinding_sieving` | Electricity, compressed air, each anticaking agent, species-specific oversize, captured dust, and emitted dust | Batch, formulation, submeter, sieve, collector, and emission records | species; style; mill; sieve apertures; particle distribution; runtime; electricity; compressed air; additive mass; feed and product mass; oversize; collector mass; exhaust data | Match material balance and energy to one species, one style, and one sieve specification | kg; kWh; m3; mm; µm | Each campaign | Representative campaigns covering study period | Declared processing facility | No pooling across species or styles; exclude internal rework from waste | Batch record; formulation; sieve test; calibration; collector log; emission test |
-| `cp_packaging_release` | `packaging_storage_release` | Electricity, each packaging component, refrigerant, packaging scrap, off-specification product, and reference output | Packaging issue, production, warehouse, maintenance, and release records | species; style; particle specification; net product mass; package component and mass; rejected package mass; released units; electricity; refrigerant opening, additions, recovery, closing; storage time; release status | Reconcile issued components, returned stock, scrap, packaged gross mass, packaging tare, and net released mass | kg; kWh; day | Each packaging lot with monthly and annual reconciliation | All packaging lots in the full reporting period | Declared processing facility | Normalize only to net released product; exclude packaging and off-specification mass | Scale calibration; packaging BOM; stock ledger; release certificate; refrigerant log |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | Water, electricity, hot water, each cleaning or disinfection chemical, and each wastewater stream | Sanitation schedule, meter, dosing, supplier, and discharge records | area or equipment; dry-cleaning action; water; electricity; hot-water flow and temperatures; chemical identity, concentration and dose; wastewater volume, pH and destination | Record each chemical active ingredient separately and associate liquid discharge with the cleaning step | m3; kWh; MJ; kg | Each sanitation event with campaign allocation | All applicable sanitation events in the full reporting period | Entire foreground facility areas serving declared product | Allocate shared sanitation by cleaned equipment time or area and campaign use; disclose driver | Meter record; dosing log; safety data sheet; sanitation verification; discharge record |
-| `cp_onsite_wwt` | `onsite_wastewater_treatment` | Each influent wastewater, electricity, each treatment chemical, effluent, sludge, screen rejects, and each pollutant | Flow meter, dosing, laboratory, sludge, and waste records | source stream; influent and effluent flow; electricity; chemical identity and dose; pH; COD; BOD5; TOC; total nitrogen; total phosphorus; TSS; chloride; sludge wet mass and dry solids; destination | Use time-matched flow-proportional composite sampling where available and retain laboratory method | m3; kWh; kg; mg/L | Flow continuously or per batch; pollutants at permitted or representative frequency | Full reporting period | On-site treatment serving declared facility | Calculate each pollutant load from matched flow and concentration; allocate shared treatment by measured source load or volume | Flow calibration; laboratory report; dosing log; sludge ticket; discharge permit record |
+| `cp_receipt_identity` | `receipt_and_identity_control` | Botanical inputs, receipt electricity, incoming-package waste, rejected botanical material, stones, and metal | Weighbridge, scale, inspection, supplier, and meter records | species; scientific name; plant part; lot; incoming state; origin; gross and tare mass; moisture or water activity; accepted mass; reject reason; electricity; waste mass; destination | Reconcile supplier delivery, calibrated mass readings, identity checks, and inspection disposition by lot. Sum only the one declared species and incoming state; normalize after mass reconciliation | kg; kWh | Each lot and monthly reconciliation | Study-period lots | Declared processing facility | per 1 kg reference flow | Calibration record; supplier specification; identity result; lot ledger; waste receipt |
+| `cp_dry_cleaning` | `dry_cleaning_grading` | Electricity, compressed air, species-specific screenings, captured dust, and dust to air | Submeter, operating log, collector weighing, and emission measurement | equipment; runtime; power; air volume and pressure; inlet mass; screenings mass; collector mass; exhaust flow; dust concentration; species | Read stage meters and weigh every separated fraction by lot; match emission sample to the campaign. No cross-species pooling; calculate emitted load from matched flow and concentration | kWh; m3; kg | Each campaign with reporting-period reconciliation | Representative campaigns covering study period | Declared processing facility | per 1 kg reference flow | Meter record; scale check; collector log; emission test |
+| `cp_wet_washing` | `wet_washing_draining` | Washing water, electricity, and species-specific washing wastewater | Water meter, electricity meter, batch, and wastewater records | species; lot; inlet mass; water volume; electricity; wastewater volume; destination; sampling time | Difference-check supplied water, retained moisture, and wastewater; keep sanitation water separate. Sum only campaigns using the same species and washing route | m3; kWh; kg | Each washing campaign | All applicable study-period campaigns | Declared processing facility | per 1 kg reference flow | Meter calibration; batch sheet; discharge record |
+| `cp_drying_cooling` | `controlled_drying_cooling` | Electricity, steam, hot water, each fuel, refrigerant, combustion emission, and species-specific dust | Submeter, fuel, steam, temperature, refrigerant, batch, and emission records | dryer; species; inlet and outlet mass and moisture; runtime; electricity; steam mass and state; hot-water flow and temperatures; fuel quantity and heating value; refrigerant balance; stack flow and concentrations | Match utility and emission records to the declared dryer campaign; document indirect versus direct heating. Allocate shared dryer records by measured runtime and load; never average species without disaggregation | kWh; MJ; kg; m3; L | Each campaign, with annual refrigerant reconciliation | Representative campaigns and full reporting period | Declared processing facility | per 1 kg reference flow | Meter calibration; fuel invoice; heating-value certificate; maintenance log; stack test; moisture test |
+| `cp_microbial_reduction` | `microbial_reduction` | Electricity, product-contact steam, water, irradiation service, and condensate | Treatment batch, utility meter, service certificate, dose, and discharge record | technology; species; lot mass; electricity; steam mass and state; water; absorbed dose; provider; condensate volume; validation result | Reconcile treated lot mass with validated route and utility or service records. Keep steam, gamma, electron-beam, and UV routes separate | kg; kWh; m3; kGy where applicable | Each treated lot | All applicable study-period lots | Declared and contracted treatment facilities | per 1 kg reference flow | Batch release; meter record; treatment certificate; validation record |
+| `cp_milling_sieving` | `crushing_grinding_sieving` | Electricity, compressed air, each anticaking agent, species-specific oversize, captured dust, and emitted dust | Batch, formulation, submeter, sieve, collector, and emission records | species; style; mill; sieve apertures; particle distribution; runtime; electricity; compressed air; additive mass; feed and product mass; oversize; collector mass; exhaust data | Match material balance and energy to one species, one style, and one sieve specification. No pooling across species or styles; exclude internal rework from waste | kg; kWh; m3; mm; µm | Each campaign | Representative campaigns covering study period | Declared processing facility | per 1 kg reference flow | Batch record; formulation; sieve test; calibration; collector log; emission test |
+| `cp_packaging_release` | `packaging_storage_release` | Electricity, each packaging component, refrigerant, packaging scrap, off-specification product, and reference output | Packaging issue, production, warehouse, maintenance, and release records | species; style; particle specification; net product mass; package component and mass; rejected package mass; released units; electricity; refrigerant opening, additions, recovery, closing; storage time; release status | Reconcile issued components, returned stock, scrap, packaged gross mass, packaging tare, and net released mass. Normalize only to net released product; exclude packaging and off-specification mass | kg; kWh; day | Each packaging lot with monthly and annual reconciliation | All packaging lots in the full reporting period | Declared processing facility | per 1 kg reference flow | Scale calibration; packaging BOM; stock ledger; release certificate; refrigerant log |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | Water, electricity, hot water, each cleaning or disinfection chemical, and each wastewater stream | Sanitation schedule, meter, dosing, supplier, and discharge records | area or equipment; dry-cleaning action; water; electricity; hot-water flow and temperatures; chemical identity, concentration and dose; wastewater volume, pH and destination | Record each chemical active ingredient separately and associate liquid discharge with the cleaning step. Allocate shared sanitation by cleaned equipment time or area and campaign use; disclose driver | m3; kWh; MJ; kg | Each sanitation event with campaign allocation | All applicable sanitation events in the full reporting period | Entire foreground facility areas serving declared product | per 1 kg reference flow | Meter record; dosing log; safety data sheet; sanitation verification; discharge record |
+| `cp_onsite_wwt` | `onsite_wastewater_treatment` | Each influent wastewater, electricity, each treatment chemical, effluent, sludge, screen rejects, and each pollutant | Flow meter, dosing, laboratory, sludge, and waste records | source stream; influent and effluent flow; electricity; chemical identity and dose; pH; COD; BOD5; TOC; total nitrogen; total phosphorus; TSS; chloride; sludge wet mass and dry solids; destination | Use time-matched flow-proportional composite sampling where available and retain laboratory method. Calculate each pollutant load from matched flow and concentration; allocate shared treatment by measured source load or volume | m3; kWh; kg; mg/L | Flow continuously or per batch; pollutants at permitted or representative frequency | Full reporting period | On-site treatment serving declared facility | per 1 kg reference flow | Flow calibration; laboratory report; dosing log; sludge ticket; discharge permit record |
 
 ### Calculation Rules
 
@@ -3028,6 +3130,7 @@ Chloride in final effluent is reported as a separate water-emission load when re
 | `calc_combustion_emission` | Each dryer-combustion air emission | emission = measured fuel quantity × fuel-specific documented factor, or directly measured stack load; retain separate fuel activity records | Fuel use; heating value where applicable; factor or stack measurement | kg of one named air substance | `eu-pef-2021-2279`, `eu-bat-fdm-2019-2031` |
 | `calc_water_pollutant_load` | Each final-effluent pollutant | load = time-matched effluent volume × measured concentration with unit conversion | Effluent flow; one pollutant concentration | kg of one named pollutant to water | `eu-bat-fdm-2019-2031` |
 | `calc_mass_balance` | Each species-specific campaign | incoming botanical mass + measured additives = net released product + each measured botanical loss + measured retained or removed water + closing work in progress; investigate residual | Lot masses; moisture; additives; screenings; dust; rejects; product; work in progress | Species- and style-specific balance and residual | `codex-cxc-78-2017`, `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

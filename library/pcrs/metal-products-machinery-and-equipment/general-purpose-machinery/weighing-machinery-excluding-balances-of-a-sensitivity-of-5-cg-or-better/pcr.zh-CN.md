@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 完整称重机械净质量 |
 | How well | 声明自动或非自动模式、额定最小和最大秤量、分度值或检定分度值、适用时的准确度等级、承载器配置、电源以及预期被称产品或用途 |
 | How long or cycle | 生产至包装后的工厂门状态；使用寿命和称量循环次数作为元数据声明，但不在清单边界内 |
-| reference_flow_link | 输出行 `weighing_machine_output`，按 1 kg 产品净质量归一化 |
+| reference_flow_link | `weighing_machine_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 称重机械（感量为5厘克或更精密的天平除外）；Tiangong UUID 未解决 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 衡器自动化模式；额定最小和最大秤量；分度值或检定分度值；适用时的准确度等级；承载器类型；机械式、机电式或电子式架构；电源；预期被称产品或用途；产品净质量；所含附件；工厂地域；生产年份 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　输出行 `weighing_machine_output`，按 1 kg 产品净质量归一化
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期内实测接收量加期初库存，减期末库存和有凭证的退货量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -113,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按合格部件输出分配的实测制造电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_gas_meters`
@@ -127,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于制造的实测天然气体积，并声明仪表参考条件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_gas_meters`
@@ -141,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至氧燃料切割的供应交付量或仪表体积，并声明纯度和参考条件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_gas_meters`
@@ -165,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运质量加废钢期末积存量减期初积存量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -181,7 +183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据实测天然气用量和适用的经审查燃料碳含量或排放因子计算，并保留因子来源、氧化假设和计算记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_combustion_emissions`
@@ -201,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或批次记录的清洗系统加水量和补充量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_alkaline_cleaning_batches`
@@ -215,7 +217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以供应状态计量加入的溶液或固体质量；按干活性质量计算时保留浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_alkaline_cleaning_batches`
@@ -229,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电能，或有记录的设备功率乘以运行时间
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_alkaline_cleaning_batches`
@@ -253,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期内实测发运质量加期末储存质量减期初储存质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_alkaline_cleaning_batches`
@@ -275,7 +277,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或供应商声明的合格组件消耗质量，并按库存变化和退货调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_and_packaging_records`
@@ -289,7 +291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电能，或有记录的设备功率乘以运行时间，并分配至合格输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_and_packaging_records`
@@ -303,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格发运机器消耗的实测或供应商声明纸箱质量，并按包装库存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_and_packaging_records`
@@ -320,12 +322,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过所声明出厂校准或功能测试并获准发运的合格完整称重机械。产品 UUID 尚未解决；质量流属性和单位组已经确认。
 
+产出计量　以 1 kg 完整机器净质量作为参考输出；保留实际合格输出总质量作为归一化分母。
+
 - 选定流：称重机械（感量为5厘克或更精密的天平除外）；Tiangong UUID 未解决
 - 流属性/单位：Mass / kg
-- 数量规则：以 1 kg 完整机器净质量作为参考输出；保留实际合格输出总质量作为归一化分母
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 完整称重机械输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_and_packaging_records`
@@ -345,15 +349,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `component_fabrication` | 钢投入和废钢输出 | 采购、库存、生产和废物发运记录 | 材料身份；牌号；期初库存；接收；退货；期末库存；合格转移质量；废钢期初库存；废钢发运；废钢期末库存 | 将签署的库存记录与经校准衡器和制造批次核对 | kg | 每次接收和发运；每月核对 | 至少连续12个有代表性的月份或完整生产活动期 | 生产适用金属部件的全部场址作业 | 同期计算净消耗和废钢产生量；核对后方可分配 | 衡器校准；采购和发运凭证；盘点；批次追溯 |
-| `cp_energy_and_gas_meters` | `component_fabrication` | 制造电力、天然气和工业氧气 | 公用工程仪表、分表、气瓶、散装交付和运行记录 | 期初期末读数；交付量；仪表系数；参考条件；纯度；设备；运行时间；停机时间；分配输出 | 优先使用校准分表，否则核对场址总量和有记录的设备驱动量 | 电力 MJ；气体 m3 | 连续或逐批；每月核对 | 至少连续12个有代表性的月份或完整生产活动期 | 制造设备及直接归属辅助设备 | 扣除无关和空载负荷，采用有记录的物理分配后归一化 | 仪表校准；发票；交付单；运行日志；分配工作表 |
-| `cp_direct_combustion_emissions` | `component_fabrication` | 化石源二氧化碳 | 燃料仪表和经审查因子计算记录 | 燃料体积；参考条件；气体组成或因子；因子单位；氧化假设；因子来源；计算排放量 | 使用适用的经审查因子，根据核对后的前景燃料用量计算 | kg | 每个报告期 | 与燃料清单相同期间 | 仅前景燃烧设备 | 汇总各源排放并除以合格输出质量 | 燃料核对；因子来源；计算审查 |
-| `cp_alkaline_cleaning_batches` | `alkaline_parts_cleaning` | 水、氢氧化钠、电力和废碱液 | 配槽、补充、仪表、维护和废物转移记录 | 批次；加水量；氢氧化钠质量和浓度；电力；部件处理量；槽液寿命；排出槽液质量；成分；去向 | 核对批次单、化学品领用、分表、储存废物和转移凭证 | 材料和废物 kg；电力 MJ | 每次配槽、补充和排放 | 代表期内全部批次 | 处理适用部件的清洗设备 | 汇总适用批次；无法直接归属时才按清洗部件质量分配 | 批次单；仪表检查；化学品证书；废物联单；质量平衡审查 |
-| `cp_assembly_and_packaging_records` | `assembly_calibration_packaging` | 电子控制组件、电力、瓦楞纸箱和合格输出 | 物料清单、库存、分表、测试、包装和放行记录 | 型号；序列或批次；控制器质量和数量；纸箱质量和数量；电力；测试时间；不合格品；返工；净输出质量 | 将已领用组件和包装与放行记录及分表或工程电力记录核对 | kg 和 MJ | 逐批或逐生产订单；每月核对 | 至少连续12个有代表性的月份或完整生产活动期 | 适用最终装配、出厂校准、测试和包装 | 纳入返工负荷；从分母排除不合格输出；按放行产品净质量归一化 | 批准物料清单；供应商声明；仪表记录；校准和测试结果；放行记录 |
+| `cp_material_mass_balance` | `component_fabrication` | 钢投入和废钢输出 | 采购、库存、生产和废物发运记录 | 材料身份；牌号；期初库存；接收；退货；期末库存；合格转移质量；废钢期初库存；废钢发运；废钢期末库存 | 将签署的库存记录与经校准衡器和制造批次核对。同期计算净消耗和废钢产生量；核对后方可分配 | kg | 每次接收和发运；每月核对 | 至少连续12个有代表性的月份或完整生产活动期 | 生产适用金属部件的全部场址作业 | 每 1 kg 参考流 | 衡器校准；采购和发运凭证；盘点；批次追溯 |
+| `cp_energy_and_gas_meters` | `component_fabrication` | 制造电力、天然气和工业氧气 | 公用工程仪表、分表、气瓶、散装交付和运行记录 | 期初期末读数；交付量；仪表系数；参考条件；纯度；设备；运行时间；停机时间；分配输出 | 优先使用校准分表，否则核对场址总量和有记录的设备驱动量。扣除无关和空载负荷，采用有记录的物理分配后归一化 | 电力 MJ；气体 m3 | 连续或逐批；每月核对 | 至少连续12个有代表性的月份或完整生产活动期 | 制造设备及直接归属辅助设备 | 每 1 kg 参考流 | 仪表校准；发票；交付单；运行日志；分配工作表 |
+| `cp_direct_combustion_emissions` | `component_fabrication` | 化石源二氧化碳 | 燃料仪表和经审查因子计算记录 | 燃料体积；参考条件；气体组成或因子；因子单位；氧化假设；因子来源；计算排放量 | 使用适用的经审查因子，根据核对后的前景燃料用量计算。汇总各源排放并除以合格输出质量 | kg | 每个报告期 | 与燃料清单相同期间 | 仅前景燃烧设备 | 每 1 kg 参考流 | 燃料核对；因子来源；计算审查 |
+| `cp_alkaline_cleaning_batches` | `alkaline_parts_cleaning` | 水、氢氧化钠、电力和废碱液 | 配槽、补充、仪表、维护和废物转移记录 | 批次；加水量；氢氧化钠质量和浓度；电力；部件处理量；槽液寿命；排出槽液质量；成分；去向 | 核对批次单、化学品领用、分表、储存废物和转移凭证。汇总适用批次；无法直接归属时才按清洗部件质量分配 | 材料和废物 kg；电力 MJ | 每次配槽、补充和排放 | 代表期内全部批次 | 处理适用部件的清洗设备 | 每 1 kg 参考流 | 批次单；仪表检查；化学品证书；废物联单；质量平衡审查 |
+| `cp_assembly_and_packaging_records` | `assembly_calibration_packaging` | 电子控制组件、电力、瓦楞纸箱和合格输出 | 物料清单、库存、分表、测试、包装和放行记录 | 型号；序列或批次；控制器质量和数量；纸箱质量和数量；电力；测试时间；不合格品；返工；净输出质量 | 将已领用组件和包装与放行记录及分表或工程电力记录核对。纳入返工负荷；从分母排除不合格输出；按放行产品净质量归一化 | kg 和 MJ | 逐批或逐生产订单；每月核对 | 至少连续12个有代表性的月份或完整生产活动期 | 适用最终装配、出厂校准、测试和包装 | 每 1 kg 参考流 | 批准物料清单；供应商声明；仪表记录；校准和测试结果；放行记录 |
 
 ### 计算规则
 

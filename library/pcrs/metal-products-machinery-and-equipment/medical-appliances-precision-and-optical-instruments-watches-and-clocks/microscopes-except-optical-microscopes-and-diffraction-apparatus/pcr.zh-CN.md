@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 一台完整仪器 |
 | How well | 满足制造商声明的分辨率、测量范围、探测器配置、安全功能和有文件记录的工厂验收准则 |
 | How long or cycle | 工厂大门处的一台新仪器；只有在增加下游阶段时才披露使用寿命和使用阶段占空比 |
-| reference_flow_link | 参考数量为一台已声明仪器的实测产品净质量，不包括发运包装和单独供应的备件 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一台完整已声明仪器的实测净质量（kg） |
+| 参考数量 | M |
 | 参考产品流 | 显微镜（光学显微镜除外）及衍射仪 `dd0f6b31-a7ef-48f9-b3aa-b4bfe44ec36d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 仪器系列；型号和配置；产品净质量；电子源或 X 射线源类型；适用时的加速电压或发生器功率；探测器类型和数量；真空和冷却配置；声明性能和工厂验收准则；制造场址和生产期间；发运包装配置 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考数量为一台已声明仪器的实测产品净质量，不包括发运包装和单独供应的备件
+
+计量口径　一台完整已声明仪器的实测净质量（kg）
 
 ## 4. 计量与单位规则
 
@@ -58,6 +62,7 @@ sync_with: pcr.en-US.md
 | `mu_component_mass` | 组件、分总成和包装输入 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 按稳定零件编号和配置记录安装或发运质量；没有质量换算记录时，不得用采购金额或件数代替。 |
 | `mu_electricity_energy` | `integration_electricity` 和 `acceptance_test_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留以 kWh 表示的电表读数，并按 1 kWh = 3.6 MJ 换算；识别电表、分配时段和排除的非生产负荷。 |
 | `mu_water_mass` | `precision_cleaning_water` 和 `precision_cleaning_wastewater` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 优先采用直接质量记录；按体积计量时，应记录温度或用于体积转质量的声明密度因子。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -103,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电子显微镜路线适用时的实测安装质量；否则记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -118,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：衍射仪路线适用时的实测安装质量；否则记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -133,7 +138,7 @@ sync_with: pcr.en-US.md
 - 数量规则：真空泵处于已声明自制与外购边界内时的实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -148,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：具有此身份的已安装探测器模块实测总质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -163,7 +168,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已配置控制工作站的实测发运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -178,7 +183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：钢制仪器外壳的实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -193,7 +198,7 @@ sync_with: pcr.en-US.md
 - 数量规则：工单电表读数由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_electricity`
@@ -226,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应给范围内精密清洗的实测工艺用水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_precision_cleaning`
@@ -251,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：范围内精密清洗操作的实测排放质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_precision_cleaning`
@@ -274,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：验收测试电表读数由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_electricity`
@@ -289,7 +294,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测托盘质量除以有文件记录的复用次数；否则采用托盘全质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台发运仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch_packaging`
@@ -304,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：聚乙烯防护泡沫的实测发运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台发运仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_packaging`
@@ -322,12 +327,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过声明工厂验收测试的仪器。数量为一台完整配置仪器的核实产品净质量。
 
+产出计量　一台验收仪器的核实净质量，不包括发运包装和单独供应的备件。
+
 - 选定流：显微镜（光学显微镜除外）及衍射仪 `dd0f6b31-a7ef-48f9-b3aa-b4bfe44ec36d`
 - 流属性/单位：Mass / kg
-- 数量规则：一台验收仪器的核实净质量，不包括发运包装和单独供应的备件
+- 数量规则：M kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一台完整验收仪器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_product_mass_acceptance`
@@ -352,11 +359,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `component_integration` | 已安装组件和分总成质量 | 竣工 BOM 和供应商质量记录 | serial/model; configuration; part_number; flow_role; quantity; unit_mass_kg; installed_mass_kg; supplier; upstream_dataset_id | 将已发布竣工 BOM 与供应商规格或核实称量进行核对 | kg | 每台验收仪器或同质配置批次 | 与数据集相同生产期间 | 范围内所有制造场址 | 按 `row_id` 汇总数量 × 核实单位质量；排除已包含于另一外购分总成的零件 | 已发布 BOM 版本、配置记录、供应商规格或校准称量记录、核对签字 |
-| `cp_factory_electricity` | `component_integration`; `final_acceptance_packaging` | 集成和验收测试电力 | 分表或工单能源日志 | meter_id; opening_kWh; closing_kWh; timestamps; process_state; apparatus_serial; shared_load_driver; excluded_loads | 读取专用电表，或用因果驱动因素分配经核实的分表总量 | kWh | 每个工单或测试批次 | 年度数据通常采用至少连续 12 个月的代表性期间 | 每个制造场址 | 按过程和验收仪器计算净 kWh 后换算为 MJ；两项电力分开记录 | 电表校准、区间数据、工单时间戳、分配工作表、完整性核对 |
-| `cp_precision_cleaning` | `precision_cleaning` | 工艺用水和废水 | 水表、批记录和排放记录 | operation_id; apparatus_serial; water_mass_kg_or_volume; temperature; density_factor; wastewater_mass_kg_or_volume; retained_water_kg; evaporation_kg; waste_classification | 分别计量输入和排放，或记录闭合质量平衡计算 | kg | 每个清洗批次 | 与数据集相同生产期间 | 每个实施水基精密清洗的场址 | 按记录的批次成员分配总量；用有文件记录的密度将体积换算为质量 | 水表校准、批次随行单、排放分类、质量平衡核对 |
-| `cp_dispatch_packaging` | `final_acceptance_packaging` | 发运托盘和防护泡沫 | 包装 BOM 和装箱记录 | apparatus_serial; packaging_part_number; material; quantity; unit_mass_kg; dispatched_mass_kg; reuse_count | 称量或采用核实供应商单位质量，并与装箱单核对 | kg | 每个发运配置或同质包装设计 | 数据集期间采用的当前包装设计 | 每个发运场址 | 按材料特定行汇总发运质量；托盘质量仅按有文件记录的复用次数分摊 | 已发布包装图纸/BOM、供应商质量规格、装箱记录、复用周转日志 |
+| `cp_component_bom` | `component_integration` | 已安装组件和分总成质量 | 竣工 BOM 和供应商质量记录 | serial/model; configuration; part_number; flow_role; quantity; unit_mass_kg; installed_mass_kg; supplier; upstream_dataset_id | 将已发布竣工 BOM 与供应商规格或核实称量进行核对。按 `row_id` 汇总数量 × 核实单位质量；排除已包含于另一外购分总成的零件 | kg | 每台验收仪器或同质配置批次 | 与数据集相同生产期间 | 范围内所有制造场址 | 每个参考流 | 已发布 BOM 版本、配置记录、供应商规格或校准称量记录、核对签字 |
+| `cp_factory_electricity` | `component_integration`; `final_acceptance_packaging` | 集成和验收测试电力 | 分表或工单能源日志 | meter_id; opening_kWh; closing_kWh; timestamps; process_state; apparatus_serial; shared_load_driver; excluded_loads | 读取专用电表，或用因果驱动因素分配经核实的分表总量。按过程和验收仪器计算净 kWh 后换算为 MJ；两项电力分开记录 | kWh | 每个工单或测试批次 | 年度数据通常采用至少连续 12 个月的代表性期间 | 每个制造场址 | 每个参考流 | 电表校准、区间数据、工单时间戳、分配工作表、完整性核对 |
+| `cp_precision_cleaning` | `precision_cleaning` | 工艺用水和废水 | 水表、批记录和排放记录 | operation_id; apparatus_serial; water_mass_kg_or_volume; temperature; density_factor; wastewater_mass_kg_or_volume; retained_water_kg; evaporation_kg; waste_classification | 分别计量输入和排放，或记录闭合质量平衡计算。按记录的批次成员分配总量；用有文件记录的密度将体积换算为质量 | kg | 每个清洗批次 | 与数据集相同生产期间 | 每个实施水基精密清洗的场址 | 每个参考流 | 水表校准、批次随行单、排放分类、质量平衡核对 |
+| `cp_dispatch_packaging` | `final_acceptance_packaging` | 发运托盘和防护泡沫 | 包装 BOM 和装箱记录 | apparatus_serial; packaging_part_number; material; quantity; unit_mass_kg; dispatched_mass_kg; reuse_count | 称量或采用核实供应商单位质量，并与装箱单核对。按材料特定行汇总发运质量；托盘质量仅按有文件记录的复用次数分摊 | kg | 每个发运配置或同质包装设计 | 数据集期间采用的当前包装设计 | 每个发运场址 | 每个参考流 | 已发布包装图纸/BOM、供应商质量规格、装箱记录、复用周转日志 |
 | `cp_product_mass_acceptance` | `final_acceptance_packaging` | 参考产品输出和验收状态 | 最终称量/BOM 记录及工厂验收报告 | apparatus_serial; model; configuration; gross_mass_kg; packaging_mass_kg; spare_mass_kg; net_product_mass_kg; acceptance_test_id; acceptance_result | 核实仪器净质量并关联通过的验收测试记录 | kg | 每台验收仪器或经核实的同质型号配置 | 与数据集相同生产期间 | 每个制造场址 | 净质量 = 毛质量 - 发运包装 - 单独供应备件；仅纳入验收产品 | 校准秤或已核对竣工 BOM、签署验收报告、序列号追溯 |
+| `cp_accepted_unit_mass` | `final_acceptance_packaging` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或经核实的实际装机物料清单核实验收质量。 |
 
 ### 计算规则
 
@@ -367,6 +375,7 @@ sync_with: pcr.en-US.md
 | `calc_cleaning_balance` | `precision_cleaning_water`; `precision_cleaning_wastewater` | water_input_kg = wastewater_output_kg + retained_water_kg + evaporation_kg + measured_other_outputs；调查并披露残差 | `cp_precision_cleaning` 记录 | 核对后的 kg/验收仪器 |  |
 | `calc_packaging_mass` | `wooden_pallet`; `polyethylene_foam` | packaging_mass_kg = quantity × unit_mass_kg；可复用托盘质量仅按有文件记录的完成使用次数分摊 | `cp_dispatch_packaging` 记录 | kg/发运仪器 |  |
 | `calc_reference_product_mass` | `reference_product_output` | net_product_mass_kg = gross_mass_kg - dispatch_packaging_mass_kg - separately_supplied_spares_mass_kg | `cp_product_mass_acceptance` 记录 | 验收仪器质量（kg） |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

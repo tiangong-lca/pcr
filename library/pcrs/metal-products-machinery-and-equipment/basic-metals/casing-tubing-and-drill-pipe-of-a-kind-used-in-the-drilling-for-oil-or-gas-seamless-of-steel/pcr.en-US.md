@@ -36,11 +36,11 @@ The foreground boundary starts with received round steel billet or bloom and end
 | How much | 1 kg of conforming product at the declared factory gate. |
 | How well | Meets the declared purchaser specification, dimensions, steel grade, heat treatment, mechanical properties, inspection and test requirements. |
 | How long or cycle | One production lot through the declared tube-mill route; service life is outside this factory-gate functional unit. |
-| reference_flow_link | Net conforming product output row `ft_reference_product`. |
+| reference_flow_link | `ft_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Casing, tubing and drill pipe, of a kind used in the drilling for oil or gas, seamless, of steel `955ae8bd-1b86-4080-a5e2-795460a0ebae` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,8 @@ The foreground boundary starts with received round steel billet or bloom and end
 | Required qualifiers | casing, tubing or drill pipe; applicable product specification and edition; steel grade; outside diameter; wall thickness; length; heat-treatment condition; end finish and connection type; plain-end, coupled or tool-jointed state; coating or surface treatment; inspection and test status; manufacturing site; geography; production period; billet or bloom input state; inclusion of upstream steelmaking; removable packaging exclusion |
 
 When constructing a foreground data package, every required qualifier must be declared in metadata, process notes, the reference-flow comment, product description or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — Net conforming product output row `ft_reference_product`.
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record the received round steel billet when it is the piercing feedstock; do not
 - Amount rule: measured net billet mass entering the furnace
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -119,7 +121,7 @@ Record the received steel bloom only when it is the piercing feedstock; do not c
 - Amount rule: measured net bloom mass entering the furnace
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -134,7 +136,7 @@ Record gaseous natural gas delivered to the billet-heating furnace when this fue
 - Amount rule: metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -149,7 +151,7 @@ Record fuel oil delivered to the billet-heating furnace when this fuel is consum
 - Amount rule: measured delivered fuel-oil mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -164,7 +166,7 @@ Record industrial oxygen only when oxy-fuel scarfing or oxygen-enriched combusti
 - Amount rule: metered industrial-oxygen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -179,7 +181,7 @@ Record purchased alternating-current electricity used by furnace auxiliaries, ch
 - Amount rule: metered electricity, preserving the original meter unit and conversion record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -201,7 +203,7 @@ Record the hot billet transferred to piercing when billet feedstock is used.
 - Amount rule: measured or mass-balanced hot billet output; zero when bloom feedstock is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -216,7 +218,7 @@ Record the hot bloom transferred to piercing when bloom feedstock is used.
 - Amount rule: measured or mass-balanced hot bloom output; zero when billet feedstock is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -232,7 +234,7 @@ Record scale physically removed from the reheated stock before or during entry t
 - Amount rule: measured recovered wet or dry mass with moisture basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -248,7 +250,7 @@ Record direct fossil carbon dioxide emitted from on-site billet-heating fuel com
 - Amount rule: measured emission or calculation from metered fuel and documented carbon content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -263,7 +265,7 @@ Record direct nitrogen oxides emitted from billet-heating combustion on the moni
 - Amount rule: measured or regulatorily reported stack emission
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_billet_heating_records`
@@ -283,7 +285,7 @@ Record the hot billet entering the piercing unit when billet feedstock is used.
 - Amount rule: measured or mass-balanced hot billet input; zero when bloom feedstock is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -298,7 +300,7 @@ Record the hot bloom entering the piercing unit when bloom feedstock is used.
 - Amount rule: measured or mass-balanced hot bloom input; zero when billet feedstock is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -313,7 +315,7 @@ Record purchased alternating-current electricity used by piercers, mandrel or pl
 - Amount rule: submetered electricity or documented allocation from a common meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -328,7 +330,7 @@ Record fresh or externally supplied process water used for high-pressure descali
 - Amount rule: metered process-water makeup with source and recirculation boundary declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -350,7 +352,7 @@ Record the internal hollow-shell output after piercing, elongation and final siz
 - Amount rule: measured or mass-balanced hollow-shell output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -366,7 +368,7 @@ Record mill scale separated during high-pressure-water descaling and hot rolling
 - Amount rule: measured recovered wet or dry mass with moisture basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -381,7 +383,7 @@ Record wastewater leaving the process for treatment when descaling or rolling-wa
 - Amount rule: metered or mass-balanced discharge to the declared treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -397,7 +399,7 @@ Record direct particulate matter emitted to air from piercing, rolling, descalin
 - Amount rule: measured or regulatorily reported air emission
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_piercing_rolling_records`
@@ -417,7 +419,7 @@ Record the internal as-rolled hollow shell entering heat treatment.
 - Amount rule: measured or mass-balanced hollow-shell input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -432,7 +434,7 @@ Record gaseous natural gas delivered to normalizing, quenching or tempering furn
 - Amount rule: metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -447,7 +449,7 @@ Record fuel oil delivered to heat-treatment furnaces when consumed.
 - Amount rule: measured delivered fuel-oil mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -462,7 +464,7 @@ Record purchased alternating-current electricity used by heat-treatment furnaces
 - Amount rule: submetered electricity or documented allocation from a common meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -477,7 +479,7 @@ Record only fresh cooling-water makeup entering quench or accelerated-cooling ci
 - Amount rule: metered makeup-water mass with source, blowdown and recirculation boundary declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -499,7 +501,7 @@ Record the internal tube blank after the specified normalizing, quenching, tempe
 - Amount rule: measured or mass-balanced treated-tube output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -517,7 +519,7 @@ Record direct fossil carbon dioxide emitted from on-site heat-treatment fuel com
 - Amount rule: measured emission or calculation from metered fuel and documented carbon content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -532,7 +534,7 @@ Record direct nitrogen oxides emitted from heat-treatment combustion on the moni
 - Amount rule: measured or regulatorily reported stack emission
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
@@ -552,7 +554,7 @@ Record the heat-treated internal tube blank entering straightening, end finishin
 - Amount rule: measured or mass-balanced heat-treated tube-blank input; zero for the as-rolled route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -567,7 +569,7 @@ Record the internal as-rolled tube blank entering straightening, end finishing, 
 - Amount rule: measured or mass-balanced as-rolled tube-blank input; zero when heat treatment is applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -582,7 +584,7 @@ Record purchased alternating-current electricity used by straightening, machinin
 - Amount rule: submetered electricity or documented allocation from a common meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -597,7 +599,7 @@ Record fresh or externally supplied process water used for hydrostatic testing a
 - Amount rule: metered process-water makeup with test-water reuse boundary declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -612,7 +614,7 @@ Record sodium hydroxide only when an alkaline-cleaning bath is used before inspe
 - Amount rule: supplier-recorded active sodium-hydroxide mass entering the bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -627,7 +629,7 @@ Record cutting fluid consumed when pipe ends, threads or connection surfaces are
 - Amount rule: makeup or net consumed cutting-fluid mass, excluding recirculated stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -642,7 +644,7 @@ Record separately manufactured steel tool joints only when they are joined to dr
 - Amount rule: measured mass of tool joints incorporated into shipped drill pipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -657,7 +659,7 @@ Record separately manufactured steel couplings only when supplied as part of the
 - Amount rule: measured mass of couplings incorporated in the shipped reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -672,7 +674,7 @@ Record the specific rust-preventive coating only when applied within the declare
 - Amount rule: supplier-recorded coating mass minus measured returned or recovered coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -687,7 +689,7 @@ Record thread compound only when it is applied to finished threaded connections 
 - Amount rule: measured or supplier-recorded net thread-compound mass applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -704,12 +706,14 @@ Record thread compound only when it is applied to finished threaded connections 
 
 Record the net mass of conforming casing, tubing or drill pipe leaving the declared factory gate with product form and end finish identified.
 
+Output measurement — measured net shipped product mass, excluding removable transport packaging.
+
 - Selected flow: Casing, tubing and drill pipe, of a kind used in the drilling for oil or gas, seamless, of steel `955ae8bd-1b86-4080-a5e2-795460a0ebae`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net shipped product mass, excluding removable transport packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -725,7 +729,7 @@ Record cut ends, machining swarf and rejected steel pieces leaving the process a
 - Amount rule: weighed scrap mass with destination and moisture or oil contamination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -740,7 +744,7 @@ Record wastewater leaving finishing, cleaning or hydrostatic-testing circuits fo
 - Amount rule: metered or mass-balanced discharge to the declared treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product at the declared factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_testing_records`
@@ -758,14 +762,16 @@ Record wastewater leaving finishing, cleaning or hydrostatic-testing circuits fo
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_billet_heating_records` | `billet_heating_conditioning` | every listed input and output | weighbridge, production log, utility meter, fuel invoice and stack-monitoring record | timestamp; lot; product form; grade; input/output mass; meter start/end; gas conditions; fuel properties; emission basis; downtime | reconcile lot records with calibrated meters and invoices | kg; m3; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | all equipment serving the declared product at the site | sum valid records, subtract documented returns, allocate shared meters only with disclosed physical driver, then normalize to conforming output | calibration certificates, invoices, batch genealogy, meter coverage and reconciliation residual |
-| `cp_piercing_rolling_records` | `piercing_hot_rolling` | every listed input and output | production log, electricity meter, water meter, waste ticket and emission-monitoring record | timestamp; lot; intermediate mass; electricity; water makeup; recirculation; scale mass and moisture; wastewater mass and destination; particulate result | link records by lot and operating period and reconcile water and steel balances | kg; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | piercing, elongation, rolling, descaling and associated treatment at the site | aggregate only records with the same boundary and normalize to hollow-shell and reference-product mass | meter calibration, scale tickets, laboratory reports, discharge records and balance closure |
-| `cp_heat_treatment_records` | `heat_treatment` | every listed input and output | route log, utility meter, fuel invoice, water meter and stack-monitoring record | timestamp; lot; grade; heat-treatment cycle; input/output mass; gas conditions; fuel mass; electricity; cooling-water makeup; emissions | link route and utility records to treated lots and separate bypassed as-rolled lots | kg; m3; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | heat-treatment and controlled-cooling equipment at the site | aggregate by declared route and normalize to treated output and final reference product | cycle records, calibration, invoices, meter coverage and emission-monitoring evidence |
-| `cp_finishing_testing_records` | `finishing_testing` | every listed input and output | production order, material issue, utility meter, test record, weighbridge and waste/discharge record | lot; product form; specification; dimensions; grade; end finish; component masses; consumable issues/returns; water; electricity; test status; product mass; scrap; wastewater | maintain lot genealogy from tube blank through conforming shipped product and rejected outputs | kg; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | all finishing, joining, inspection, testing and on-site treatment operations included at the gate | sum conforming product only; separate casing, tubing and drill pipe and connection state before any aggregation | material certificates, inspection/test reports, calibration, inventory issues, waste tickets and shipment mass |
+| `cp_billet_heating_records` | `billet_heating_conditioning` | every listed input and output | weighbridge, production log, utility meter, fuel invoice and stack-monitoring record | timestamp; lot; product form; grade; input/output mass; meter start/end; gas conditions; fuel properties; emission basis; downtime | reconcile lot records with calibrated meters and invoices. sum valid records, subtract documented returns, allocate shared meters only with disclosed physical driver, then normalize to conforming output | kg; m3; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | all equipment serving the declared product at the site | per 1 kg reference flow | calibration certificates, invoices, batch genealogy, meter coverage and reconciliation residual |
+| `cp_piercing_rolling_records` | `piercing_hot_rolling` | every listed input and output | production log, electricity meter, water meter, waste ticket and emission-monitoring record | timestamp; lot; intermediate mass; electricity; water makeup; recirculation; scale mass and moisture; wastewater mass and destination; particulate result | link records by lot and operating period and reconcile water and steel balances. aggregate only records with the same boundary and normalize to hollow-shell and reference-product mass | kg; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | piercing, elongation, rolling, descaling and associated treatment at the site | per 1 kg reference flow | meter calibration, scale tickets, laboratory reports, discharge records and balance closure |
+| `cp_heat_treatment_records` | `heat_treatment` | every listed input and output | route log, utility meter, fuel invoice, water meter and stack-monitoring record | timestamp; lot; grade; heat-treatment cycle; input/output mass; gas conditions; fuel mass; electricity; cooling-water makeup; emissions | link route and utility records to treated lots and separate bypassed as-rolled lots. aggregate by declared route and normalize to treated output and final reference product | kg; m3; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | heat-treatment and controlled-cooling equipment at the site | per 1 kg reference flow | cycle records, calibration, invoices, meter coverage and emission-monitoring evidence |
+| `cp_finishing_testing_records` | `finishing_testing` | every listed input and output | production order, material issue, utility meter, test record, weighbridge and waste/discharge record | lot; product form; specification; dimensions; grade; end finish; component masses; consumable issues/returns; water; electricity; test status; product mass; scrap; wastewater | maintain lot genealogy from tube blank through conforming shipped product and rejected outputs. sum conforming product only; separate casing, tubing and drill pipe and connection state before any aggregation | kg; MJ | each lot and monthly reconciliation | full representative reporting period covering normal operating variation, or a shorter campaign with justification | all finishing, joining, inspection, testing and on-site treatment operations included at the gate | per 1 kg reference flow | material certificates, inspection/test reports, calibration, inventory issues, waste tickets and shipment mass |
 
 ### Calculation Rules
 

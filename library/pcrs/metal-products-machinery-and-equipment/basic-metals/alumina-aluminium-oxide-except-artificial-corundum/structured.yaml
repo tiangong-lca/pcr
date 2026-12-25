@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg"
   how_well: "Declared aluminium-oxide content, impurities, particle specification, and moisture basis"
   how_long_or_cycle: "Production during the declared reporting period, normally 12 consecutive months"
-  reference_flow_link: "Net saleable alumina output at the refinery gate"
+  reference_flow_link: "calc_alumina"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -33,7 +33,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically, technologically, temporally, and product-state representative upstream datasets for each purchased input."
   disclosure: "Report cut-offs, missing meters, allocation, recycled liquor and seed loops, residue route, energy origin, and deviations from the declared boundary."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Alumina (aluminium oxide), except artificial corundum"
     uuid: "2b64b550-00d6-4210-aa50-7c061511518d"
@@ -136,13 +136,13 @@ process_inventory:
           name: "Bauxite"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the as-received bauxite transferred into refinery handling and grinding."
+          description: "Record the as-received bauxite transferred into refinery handling and grinding. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Net weighbridge or conveyor mass corrected to the declared moisture basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -158,13 +158,13 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered alternating-current electricity consumed by bauxite handling and grinding."
+          description: "Record metered alternating-current electricity consumed by bauxite handling and grinding. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Submetered electricity, or documented allocation of a shared meter by operating records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -187,13 +187,13 @@ process_inventory:
           name: "Total particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record total particulate matter released to air after controls from bauxite handling and grinding."
+          description: "Record total particulate matter released to air after controls from bauxite handling and grinding. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Stack or ambient-source measurement; otherwise a documented site-specific mass balance or approved emission factor"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -213,13 +213,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record process make-up water crossing this process boundary; exclude internal recirculation."
+          description: "Record process make-up water crossing this process boundary; exclude internal recirculation. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Metered net make-up water, excluding documented internal recycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -234,13 +234,13 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Record purchased sodium hydroxide make-up entering the liquor circuit."
+          description: "Record purchased sodium hydroxide make-up entering the liquor circuit. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Invoice or tank change corrected to 100 percent sodium-hydroxide equivalent using measured concentration"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -254,13 +254,13 @@ process_inventory:
           name: "Calcium oxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record calcium oxide supplied as refinery lime on a chemically specified mass basis."
+          description: "Record calcium oxide supplied as refinery lime on a chemically specified mass basis. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Delivered mass multiplied by measured calcium-oxide fraction; exclude water and inert fraction"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -276,13 +276,13 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value / MJ"
-          description: "Record alternating-current electricity consumed by this process group."
+          description: "Record alternating-current electricity consumed by this process group. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Submetered electricity, or documented allocation of a shared meter by operating records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -297,13 +297,13 @@ process_inventory:
           flow_ref:
             uuid: "ea4e839d-d854-4a7a-a362-b4ccb8dc61ff"
           property_unit: "Mass / kg"
-          description: "Record steam delivered to digestion and related refinery users, whether purchased or supplied from the conditional on-site process."
+          description: "Record steam delivered to digestion and related refinery users, whether purchased or supplied from the conditional on-site process. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Metered delivered steam mass net of separately measured condensate return"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -326,13 +326,13 @@ process_inventory:
           flow_ref:
             uuid: "2d27a130-27dc-48d9-bc6a-c2428bb6907b"
           property_unit: "Mass / kg"
-          description: "Record red mud separated from pregnant liquor and transferred to residue management."
+          description: "Record red mud separated from pregnant liquor and transferred to residue management. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Measured slurry or solids mass with dry-solids fraction and entrained-liquor basis retained"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -354,13 +354,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record gaseous natural gas combusted directly in calcination."
+          description: "Record gaseous natural gas combusted directly in calcination. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Metered gas volume at documented reference conditions assigned to calcination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -375,13 +375,13 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value / MJ"
-          description: "Record alternating-current electricity consumed in calcination, cooling, recovery, and product handling."
+          description: "Record alternating-current electricity consumed in calcination, cooling, recovery, and product handling. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Submetered electricity, or documented allocation of a shared meter by operating records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -402,13 +402,13 @@ process_inventory:
           flow_ref:
             uuid: "2b64b550-00d6-4210-aa50-7c061511518d"
           property_unit: "Mass / kg"
-          description: "Record net conforming alumina dispatched from the refinery, excluding internal recycle and off-specification material retained on site."
+          description: "Record net conforming alumina dispatched from the refinery, excluding internal recycle and off-specification material retained on site. Output measurement — Net saleable dry mass at the refinery gate. Source basis — 1,000 kg dry alumina output."
           amount:
-            expression: "Net saleable dry mass at the refinery gate"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -427,13 +427,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide from calcination fuel combustion; exclude upstream electricity emissions."
+          description: "Record direct fossil carbon dioxide from calcination fuel combustion; exclude upstream electricity emissions. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Direct measurement or fuel carbon balance using site fuel quantity, composition, and oxidation basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -446,13 +446,13 @@ process_inventory:
           name: "Total particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record total particulate matter released to air after controls from calcination and product handling."
+          description: "Record total particulate matter released to air after controls from calcination and product handling. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Stack measurement; otherwise a documented site-specific mass balance or approved emission factor"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -472,13 +472,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record make-up process water used within the residue-management boundary."
+          description: "Record make-up process water used within the residue-management boundary. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Metered net make-up water excluding internal recovered water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -493,13 +493,13 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value / MJ"
-          description: "Record alternating-current electricity used for pumping, thickening, filtration, or other declared residue operations."
+          description: "Record alternating-current electricity used for pumping, thickening, filtration, or other declared residue operations. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Submetered electricity, or documented allocation of a shared meter by equipment operating records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -515,13 +515,13 @@ process_inventory:
           flow_ref:
             uuid: "2d27a130-27dc-48d9-bc6a-c2428bb6907b"
           property_unit: "Mass / kg"
-          description: "Record red mud entering this process from clarification, preserving the same moisture and solids basis as the corresponding output."
+          description: "Record red mud entering this process from clarification, preserving the same moisture and solids basis as the corresponding output. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Transfer mass reconciled to the upstream red-mud output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -542,13 +542,13 @@ process_inventory:
           flow_ref:
             uuid: "2d27a130-27dc-48d9-bc6a-c2428bb6907b"
           property_unit: "Mass / kg"
-          description: "Record red mud leaving the managed foreground process for the declared storage, treatment, use, or disposal route."
+          description: "Record red mud leaving the managed foreground process for the declared storage, treatment, use, or disposal route. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Measured transfer mass with dry-solids fraction, moisture, destination, and stock change reconciled"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -569,13 +569,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record gaseous natural gas combusted in facility-operated boilers when this conditional process applies."
+          description: "Record gaseous natural gas combusted in facility-operated boilers when this conditional process applies. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Metered boiler gas volume at documented reference conditions"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -590,13 +590,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record net process water supplied as boiler feedwater when on-site steam generation applies."
+          description: "Record net process water supplied as boiler feedwater when on-site steam generation applies. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Metered feedwater less separately measured condensate return"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -617,13 +617,13 @@ process_inventory:
           flow_ref:
             uuid: "ea4e839d-d854-4a7a-a362-b4ccb8dc61ff"
           property_unit: "Mass / kg"
-          description: "Record industrial steam delivered from facility-operated boilers to refinery users."
+          description: "Record industrial steam delivered from facility-operated boilers to refinery users. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Metered delivered steam mass with pressure and temperature retained"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -641,13 +641,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide from boiler natural-gas combustion when this conditional process applies."
+          description: "Record direct fossil carbon dioxide from boiler natural-gas combustion when this conditional process applies. Source basis — per 1,000 kg dry alumina output."
           amount:
             expression: "Direct measurement or fuel carbon balance using site fuel quantity, composition, and oxidation basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry alumina output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -667,132 +667,132 @@ dataset_production:
       flow_role: "rmh_bauxite"
       record_type: "weighbridge and moisture records"
       raw_fields: "gross mass; returns; moisture; dry solids"
-      collection_method: "reconcile receipts and conveyor totals"
+      collection_method: "reconcile receipts and conveyor totals. net mass normalized to reference flow"
       unit: "kg"
       frequency: "each delivery and monthly"
       temporal_coverage: "reporting period"
       site_scope: "refinery"
-      aggregation_rule: "net mass normalized to reference flow"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scale; moisture laboratory results"
     - protocol_id: cp_rmh_electricity
       process_id: "raw_material_handling"
       flow_role: "rmh_electricity"
       record_type: "electricity meter"
       raw_fields: "kWh; meter id; timestamps"
-      collection_method: "submeter or allocate shared meter"
+      collection_method: "submeter or allocate shared meter. sum, convert at 3.6 MJ/kWh, normalize"
       unit: "MJ"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "sum, convert at 3.6 MJ/kWh, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and meter coverage"
     - protocol_id: cp_rmh_total_particulate
       process_id: "raw_material_handling"
       flow_role: "rmh_total_particulate"
       record_type: "emissions record"
       raw_fields: "concentration; gas flow; hours; control status"
-      collection_method: "measured release or documented calculation"
+      collection_method: "measured release or documented calculation. sum release after controls"
       unit: "kg"
       frequency: "test campaign and monthly operation"
       temporal_coverage: "representative operation in reporting period"
       site_scope: "release point"
-      aggregation_rule: "sum release after controls"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "test report and control uptime"
     - protocol_id: cp_dcp_process_water
       process_id: "digestion_clarification_precipitation"
       flow_role: "dcp_process_water"
       record_type: "water meter"
       raw_fields: "volume or mass; density; recycle"
-      collection_method: "net make-up meter"
+      collection_method: "net make-up meter. subtract documented recycle, normalize"
       unit: "kg"
       frequency: "daily or monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "subtract documented recycle, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and water balance"
     - protocol_id: cp_dcp_sodium_hydroxide
       process_id: "digestion_clarification_precipitation"
       flow_role: "dcp_sodium_hydroxide"
       record_type: "tank and assay record"
       raw_fields: "solution mass; concentration; stock change"
-      collection_method: "material balance"
+      collection_method: "material balance. 100 percent NaOH equivalent"
       unit: "kg"
       frequency: "delivery and monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "100 percent NaOH equivalent"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "tank calibration and assay"
     - protocol_id: cp_dcp_calcium_oxide
       process_id: "digestion_clarification_precipitation"
       flow_role: "dcp_calcium_oxide"
       record_type: "receipt and assay"
       raw_fields: "delivered mass; CaO fraction; stock change"
-      collection_method: "material balance"
+      collection_method: "material balance. pure CaO equivalent"
       unit: "kg"
       frequency: "delivery and monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "pure CaO equivalent"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale and certificate or assay"
     - protocol_id: cp_dcp_electricity
       process_id: "digestion_clarification_precipitation"
       flow_role: "dcp_electricity"
       record_type: "electricity meter"
       raw_fields: "kWh; meter id; timestamps"
-      collection_method: "submeter or causal allocation"
+      collection_method: "submeter or causal allocation. sum, convert, normalize"
       unit: "MJ"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "sum, convert, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and allocation record"
     - protocol_id: cp_dcp_industrial_steam
       process_id: "digestion_clarification_precipitation"
       flow_role: "dcp_industrial_steam"
       record_type: "steam meter"
       raw_fields: "mass; pressure; temperature; condensate return"
-      collection_method: "net delivered steam metering"
+      collection_method: "net delivered steam metering. sum net delivery, normalize"
       unit: "kg"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "sum net delivery, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and steam balance"
     - protocol_id: cp_dcp_red_mud
       process_id: "digestion_clarification_precipitation"
       flow_role: "dcp_red_mud"
       record_type: "residue meter and assay"
       raw_fields: "slurry mass; solids; moisture; liquor"
-      collection_method: "transfer measurement and solids balance"
+      collection_method: "transfer measurement and solids balance. report declared wet or dry basis consistently"
       unit: "kg"
       frequency: "daily or monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "report declared wet or dry basis consistently"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter and laboratory solids"
     - protocol_id: cp_calc_natural_gas
       process_id: "calcination_product_handling"
       flow_role: "calc_natural_gas"
       record_type: "gas meter"
       raw_fields: "volume; temperature; pressure; composition"
-      collection_method: "dedicated meter"
+      collection_method: "dedicated meter. sum at declared conditions, normalize"
       unit: "m3"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "calcination"
-      aggregation_rule: "sum at declared conditions, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and gas quality"
     - protocol_id: cp_calc_electricity
       process_id: "calcination_product_handling"
       flow_role: "calc_electricity"
       record_type: "electricity meter"
       raw_fields: "kWh; meter id; timestamps"
-      collection_method: "submeter or causal allocation"
+      collection_method: "submeter or causal allocation. sum, convert, normalize"
       unit: "MJ"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "process group"
-      aggregation_rule: "sum, convert, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and allocation record"
     - protocol_id: cp_calc_alumina
       process_id: "calcination_product_handling"
@@ -811,120 +811,120 @@ dataset_production:
       flow_role: "calc_fossil_carbon_dioxide"
       record_type: "emissions or fuel record"
       raw_fields: "CO2; fuel; carbon; oxidation"
-      collection_method: "direct measure or carbon balance"
+      collection_method: "direct measure or carbon balance. sum direct fossil CO2"
       unit: "kg"
       frequency: "continuous or monthly"
       temporal_coverage: "reporting period"
       site_scope: "calciner sources"
-      aggregation_rule: "sum direct fossil CO2"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitor QA or fuel certificates"
     - protocol_id: cp_calc_total_particulate
       process_id: "calcination_product_handling"
       flow_role: "calc_total_particulate"
       record_type: "emissions record"
       raw_fields: "concentration; gas flow; hours; control status"
-      collection_method: "measured release or documented calculation"
+      collection_method: "measured release or documented calculation. sum release after controls"
       unit: "kg"
       frequency: "test campaign and monthly operation"
       temporal_coverage: "representative operation in reporting period"
       site_scope: "release point"
-      aggregation_rule: "sum release after controls"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "test report and control uptime"
     - protocol_id: cp_residue_process_water
       process_id: "red_mud_management"
       flow_role: "residue_process_water"
       record_type: "water meter"
       raw_fields: "volume or mass; density; recovered water"
-      collection_method: "net make-up meter"
+      collection_method: "net make-up meter. subtract recovered water, normalize"
       unit: "kg"
       frequency: "daily or monthly"
       temporal_coverage: "reporting period"
       site_scope: "residue area"
-      aggregation_rule: "subtract recovered water, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and water balance"
     - protocol_id: cp_residue_electricity
       process_id: "red_mud_management"
       flow_role: "residue_electricity"
       record_type: "electricity meter"
       raw_fields: "kWh; equipment hours"
-      collection_method: "submeter or causal allocation"
+      collection_method: "submeter or causal allocation. sum, convert, normalize"
       unit: "MJ"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "residue area"
-      aggregation_rule: "sum, convert, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and operating log"
     - protocol_id: cp_residue_red_mud_input
       process_id: "red_mud_management"
       flow_role: "residue_red_mud_input"
       record_type: "transfer record"
       raw_fields: "mass; solids; moisture"
-      collection_method: "reconcile with upstream output"
+      collection_method: "reconcile with upstream output. same-basis transfer total"
       unit: "kg"
       frequency: "daily or monthly"
       temporal_coverage: "reporting period"
       site_scope: "process transfer"
-      aggregation_rule: "same-basis transfer total"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "mass and solids reconciliation"
     - protocol_id: cp_residue_red_mud_output
       process_id: "red_mud_management"
       flow_role: "residue_red_mud_output"
       record_type: "transfer and stock record"
       raw_fields: "mass; solids; moisture; destination; stock"
-      collection_method: "destination and inventory balance"
+      collection_method: "destination and inventory balance. output plus stock change reconciled to input"
       unit: "kg"
       frequency: "each transfer and monthly"
       temporal_coverage: "reporting period"
       site_scope: "residue area"
-      aggregation_rule: "output plus stock change reconciled to input"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "survey, scale, assay, destination record"
     - protocol_id: cp_utility_natural_gas
       process_id: "onsite_steam_generation"
       flow_role: "utility_natural_gas"
       record_type: "gas meter"
       raw_fields: "volume; conditions; composition"
-      collection_method: "boiler meter"
+      collection_method: "boiler meter. sum at declared conditions, normalize"
       unit: "m3"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "on-site boilers"
-      aggregation_rule: "sum at declared conditions, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and gas quality"
     - protocol_id: cp_utility_process_water
       process_id: "onsite_steam_generation"
       flow_role: "utility_process_water"
       record_type: "water meter"
       raw_fields: "feedwater; condensate return"
-      collection_method: "net feedwater metering"
+      collection_method: "net feedwater metering. feedwater less condensate return"
       unit: "kg"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "on-site boilers"
-      aggregation_rule: "feedwater less condensate return"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and steam-water balance"
     - protocol_id: cp_utility_industrial_steam
       process_id: "onsite_steam_generation"
       flow_role: "utility_industrial_steam"
       record_type: "steam meter"
       raw_fields: "mass; pressure; temperature"
-      collection_method: "delivered steam metering"
+      collection_method: "delivered steam metering. sum delivery, normalize"
       unit: "kg"
       frequency: "hourly or monthly"
       temporal_coverage: "reporting period"
       site_scope: "on-site boilers"
-      aggregation_rule: "sum delivery, normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration and steam balance"
     - protocol_id: cp_utility_fossil_carbon_dioxide
       process_id: "onsite_steam_generation"
       flow_role: "utility_fossil_carbon_dioxide"
       record_type: "emissions or fuel record"
       raw_fields: "CO2; fuel; carbon; oxidation"
-      collection_method: "direct measure or carbon balance"
+      collection_method: "direct measure or carbon balance. sum direct fossil CO2"
       unit: "kg"
       frequency: "continuous or monthly"
       temporal_coverage: "reporting period"
       site_scope: "boiler sources"
-      aggregation_rule: "sum direct fossil CO2"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitor QA or fuel certificates"
   calculation_rules:
     - id: calc_normalize
@@ -1074,19 +1074,19 @@ data_sources:
     used_for: "Bayer process sequence, separation from aluminium smelting, raw-material additions, red mud, calcination, and particulate release points"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:85d06def3d38c86a8cb894fa16148b9d19558933120338130a5d9c95913b0b9c"
+  source_sha256: "sha256:f0fec56a3ab0bcdb5e8f0659ece1cd6bc4e182aee3cd298fa654bb415cbe61d9"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4642"
+    - unit_id: "normative_4673"
       family: "system_boundary"
       span:
         start:
-          offset: 4642
-          line: 60
+          offset: 4673
+          line: 62
           column: 1
         end:
-          offset: 6495
-          line: 77
+          offset: 6526
+          line: 79
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground starts when bauxite and other purchased inputs cross the refinery gate and ends when conforming dry alumina crosses the refinery gate. Include refinery handling, grinding, digestion, clarification, precipitation, calcination, product recovery, directly operated residue management, and directly operated steam generation. Include direct fuel combustion and measured releases; link purchased inputs to separate upstream datasets without incorporating their upstream exchanges into foreground rows.\n\nExclude bauxite mining and beneficiation before the declared gate, manufacture of purchased chemicals and energy, capital goods unless the study explicitly requires them, employee travel, downstream transport and use, aluminium smelting, and artificial-corundum fusion. Disclose any material site operation omitted from this gate-to-gate boundary.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Bauxite, chemicals, water, fuels, and purchased energy at the refinery gate, with supplier state and metering basis declared |\n| starting_condition_role | Gate-to-gate foreground starting condition |\n| product_classification_scope | CPC 3.0 `41432`, excluding artificial corundum and downstream conversions |\n| recursive_input_rule | Any returned alumina or same-category material entering the refinery is recorded once as a separate input with origin and state; do not recursively apply this PCR to that input inside the same foreground package. |\n| upstream_dataset_requirement | Use geographically, technologically, temporally, and product-state representative upstream datasets for each purchased input. |\n| disclosure | Report cut-offs, missing meters, allocation, recycled liquor and seed loops, residue route, energy origin, and deviations from the declared boundary. |\n\n"
       headings:
@@ -1105,12 +1105,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4642
-              line: 60
+              offset: 4673
+              line: 62
               column: 1
             end:
-              offset: 4663
-              line: 60
+              offset: 4694
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1125,16 +1125,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25058"
+    - unit_id: "normative_26087"
       family: "allocation"
       span:
         start:
-          offset: 25058
-          line: 509
+          offset: 26087
+          line: 555
           column: 1
         end:
-          offset: 26603
-          line: 520
+          offset: 27632
+          line: 566
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nAvoid allocation by submetering the five process groups and reconciling internal red-mud, steam, liquor, water, and seed transfers. Internal recycle is not a new product input or output. Saleable by-products, recovered materials exported from the boundary, or shared services shall be reported explicitly rather than hidden in the alumina balance.\n\n| allocation_id | circumstance | required rule | disclosure |\n| --- | --- | --- | --- |\n| `alloc_direct` | Inputs and releases attributable to one process or product | Assign directly using meters, batches, or engineering records | Measurement source and reconciliation |\n| `alloc_shared_energy` | Shared electricity, steam, fuel, or water meter | Allocate using causal equipment operating data, metered energy, steam enthalpy, or mass; economic allocation is not the default | Driver, period, quantities, and sensitivity |\n| `alloc_exported_coproduct` | A material leaves as a saleable co-product | Prefer subdivision or system expansion when the study goal permits; otherwise apply a documented physical relation before economic allocation | Product state, quantity, method, prices if used, and sensitivity |\n| `alloc_residue` | Red mud sent to treatment, storage, disposal, or beneficial use | Keep residue generation in the alumina system and model the declared downstream route consistently with the study boundary; do not assign avoided burden without an explicit consequential rule | Destination, moisture, solids, stock change, and any credit |\n\n"
       headings:
@@ -1153,12 +1153,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25058
-              line: 509
+              offset: 26087
+              line: 555
               column: 1
             end:
-              offset: 25098
-              line: 509
+              offset: 26127
+              line: 555
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1173,16 +1173,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36427"
+    - unit_id: "normative_38209"
       family: "validation"
       span:
         start:
-          offset: 36427
-          line: 573
+          offset: 38209
+          line: 621
           column: 1
         end:
-          offset: 38034
-          line: 587
+          offset: 39816
+          line: 635
           column: 1
       markdown: "## 9. Validation Rules\n\n| validation_id | severity | rule |\n| --- | --- | --- |\n| `v_reference` | error | `calc_alumina` shall equal 1,000 kg dry conforming non-fused alumina after normalization and shall use the audited reference-product UUID. |\n| `v_inventory_identity` | error | Every row shall contain exactly one atomic exchange; UUID-empty rows shall remain explicitly unresolved and shall not use a proxy UUID. |\n| `v_row_completeness` | error | Every included process row shall have a value, unit, method, reporting-period coverage, and evidence reference; a conditional process may be marked not applicable only with evidence. |\n| `v_mass_basis` | error | Bauxite, chemicals, alumina, particulate matter, and red mud shall disclose consistent wet/dry or concentration bases and conversion records. |\n| `v_residue_balance` | error | Red-mud generation, transfers, stocks, and destinations shall reconcile on one declared solids and moisture basis. |\n| `v_energy_double_count` | error | When on-site steam generation is included, its natural gas and direct CO2 shall not also be embedded in a purchased-steam foreground record. |\n| `v_boundary` | error | Artificial-corundum fusion, aluminium smelting, and bauxite mining shall not be represented as covered foreground processes. |\n| `v_sources` | error | Final evidence shall cite verified original text; discovery metadata or snippets alone are insufficient. |\n| `v_ranges` | warning | No external numeric QA range is asserted until two compatible, mutually independent original-text sources support it; foreground collection remains mandatory. |\n\n"
       headings:
@@ -1201,12 +1201,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36427
-              line: 573
+              offset: 38209
+              line: 621
               column: 1
             end:
-              offset: 36449
-              line: 573
+              offset: 38231
+              line: 621
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1225,231 +1225,231 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4642"
+      unit_id: "normative_4673"
       source_span:
         start:
-          offset: 4665
-          line: 62
+          offset: 4696
+          line: 64
           column: 1
         end:
-          offset: 5176
-          line: 62
+          offset: 5207
+          line: 64
           column: 512
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4642"
+      unit_id: "normative_4673"
       source_span:
         start:
-          offset: 5178
-          line: 64
+          offset: 5209
+          line: 66
           column: 1
         end:
-          offset: 5525
-          line: 64
+          offset: 5556
+          line: 66
           column: 348
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_25058"
+      unit_id: "normative_26087"
       source_span:
         start:
-          offset: 25100
-          line: 511
+          offset: 26129
+          line: 557
           column: 1
         end:
-          offset: 25447
-          line: 511
+          offset: 26476
+          line: 557
           column: 348
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 36507
-          line: 577
+          offset: 38289
+          line: 625
           column: 1
         end:
-          offset: 36673
-          line: 577
+          offset: 38455
+          line: 625
           column: 167
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 36674
-          line: 578
+          offset: 38456
+          line: 626
           column: 1
         end:
-          offset: 36846
-          line: 578
+          offset: 38628
+          line: 626
           column: 173
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 36847
-          line: 579
+          offset: 38629
+          line: 627
           column: 1
         end:
-          offset: 37064
-          line: 579
+          offset: 38846
+          line: 627
           column: 218
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 37065
-          line: 580
+          offset: 38847
+          line: 628
           column: 1
         end:
-          offset: 37235
-          line: 580
+          offset: 39017
+          line: 628
           column: 171
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 37236
-          line: 581
+          offset: 39018
+          line: 629
           column: 1
         end:
-          offset: 37384
-          line: 581
+          offset: 39166
+          line: 629
           column: 149
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 37385
-          line: 582
+          offset: 39167
+          line: 630
           column: 1
         end:
-          offset: 37563
-          line: 582
+          offset: 39345
+          line: 630
           column: 179
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 37564
-          line: 583
+          offset: 39346
+          line: 631
           column: 1
         end:
-          offset: 37715
-          line: 583
+          offset: 39497
+          line: 631
           column: 152
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 37716
-          line: 584
+          offset: 39498
+          line: 632
           column: 1
         end:
-          offset: 37846
-          line: 584
+          offset: 39628
+          line: 632
           column: 131
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 37847
-          line: 585
+          offset: 39629
+          line: 633
           column: 1
         end:
-          offset: 38032
-          line: 585
+          offset: 39814
+          line: 633
           column: 186
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4642"
+      unit_id: "normative_4673"
       source_span:
         start:
-          offset: 4642
-          line: 60
+          offset: 4673
+          line: 62
           column: 1
         end:
-          offset: 4663
-          line: 60
+          offset: 4694
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4642"
+      unit_id: "normative_4673"
       source_span:
         start:
-          offset: 5553
-          line: 68
+          offset: 5584
+          line: 70
           column: 1
         end:
-          offset: 6493
-          line: 75
+          offset: 6524
+          line: 77
           column: 167
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25058"
+      unit_id: "normative_26087"
       source_span:
         start:
-          offset: 25058
-          line: 509
+          offset: 26087
+          line: 555
           column: 1
         end:
-          offset: 25098
-          line: 509
+          offset: 26127
+          line: 555
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_25058"
+      unit_id: "normative_26087"
       source_span:
         start:
-          offset: 25100
-          line: 511
+          offset: 26129
+          line: 557
           column: 1
         end:
-          offset: 25447
-          line: 511
+          offset: 26476
+          line: 557
           column: 348
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_25058"
+      unit_id: "normative_26087"
       source_span:
         start:
-          offset: 25449
-          line: 513
+          offset: 26478
+          line: 559
           column: 1
         end:
-          offset: 26601
-          line: 518
+          offset: 27630
+          line: 564
           column: 342
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36427"
+      unit_id: "normative_38209"
       source_span:
         start:
-          offset: 36427
-          line: 573
+          offset: 38209
+          line: 621
           column: 1
         end:
-          offset: 36449
-          line: 573
+          offset: 38231
+          line: 621
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1458,5 +1458,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:85d06def3d38c86a8cb894fa16148b9d19558933120338130a5d9c95913b0b9c"
-  generated_content_sha256: "sha256:25f971381145906434960cd86550ebfdd61ae457fc88686f1dc1f9713b2e3bb0"
+    sha256: "sha256:f0fec56a3ab0bcdb5e8f0659ece1cd6bc4e182aee3cd298fa654bb415cbe61d9"
+  generated_content_sha256: "sha256:e9576ba73590ce9003e3ea9207ba7cd63e16731b4168ae453fea96c4a060666b"

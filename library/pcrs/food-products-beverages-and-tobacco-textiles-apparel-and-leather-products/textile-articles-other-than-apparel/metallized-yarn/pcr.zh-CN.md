@@ -33,11 +33,13 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口 1 kg 可销售金属化纱线净干质量。 |
 | How well | 符合生产者声明的基材、金属种类、金属质量分数、纱线结构、线密度、覆层状态和验收规范。 |
 | How long or cycle | 一个已完成生产批次；本中间产品不规定服务寿命。 |
-| reference_flow_link | 将不合格品与返工核算完成后，由下列参考产品流实现功能单位。 |
+| reference_flow_link | `metallized_yarn_output_coating` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 金属化纱线净干质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 金属化纱线 `fae82400-7c2c-4779-a516-2c6dcdbee472` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 纺织基材和纤维组成；金属种类和形态；金属引入路线；纱线结构；线密度及测试条件；金属质量分数；保护涂层或整理；含湿状态；生产地域；生产期间；销售状态；排除筒管、线轴、载体和运输包装质量 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　将不合格品与返工核算完成后，由下列参考产品流实现功能单位。
+
+计量口径　1 kg 金属化纱线净干质量
 
 ## 4. 计量与单位规则
 
@@ -97,13 +103,15 @@ sync_with: pcr.en-US.md
 
 未染色聚酯长丝纱线作为代表性直接覆层路线的纺织基材跨越前景边界。其领用干质量由批次领料和退料记录取得。
 
+原始记录基准　每 1 kg 来自 `metal_coating` 的验收金属化纱线。
+
 - 选定流：Polyester filament yarn, undyed
 - 流属性/单位：Mass / kg
 - 数量规则：覆层批次前景领用干质量，扣除有记录的退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 来自 `metal_coating` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_coating_batch`
 - 来源：`repon-mikucioniene-2021`
@@ -112,13 +120,15 @@ sync_with: pcr.en-US.md
 
 铝作为沉积在聚酯纱线上的代表性金属跨越前景边界。记录实际批次净消耗量，并保留金属牌号和供应商证据。
 
+原始记录基准　每 1 kg 来自 `metal_coating` 的验收金属化纱线。
+
 - 选定流：Aluminium, primary, unwrought
 - 流属性/单位：Mass / kg
 - 数量规则：批次测得的前景铝领用量减去回收的洁净退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 来自 `metal_coating` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_coating_batch`
 - 来源：`repon-mikucioniene-2021`
@@ -127,13 +137,15 @@ sync_with: pcr.en-US.md
 
 电力跨越前景边界，用于该路线的沉积或镀覆设备、适用时的真空设备、检验和卷绕。
 
+原始记录基准　每 1 kg 来自 `metal_coating` 的验收金属化纱线。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：路线特定分表读数或对共享电表进行有记录的物理分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 来自 `metal_coating` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_coating_energy`
 - 来源：`jrc-textiles-bref-2023`
@@ -150,12 +162,16 @@ sync_with: pcr.en-US.md
 
 验收覆层纱线是在完成在线检验、返工核算和卷绕后的路线特定参考产品。其净干质量不包括筒管、线轴、载体和运输包装。
 
+计量依据　根据参考流定义，恰好 1 kg 验收纱线净干质量。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：金属化纱线 `fae82400-7c2c-4779-a516-2c6dcdbee472`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据参考流定义，恰好 1 kg 验收纱线净干质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：reference flow
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -166,13 +182,15 @@ sync_with: pcr.en-US.md
 
 除非可证明其作为返工返回同一批次，否则不合格覆层纱线以单独称量的废物流离开过程。
 
+原始记录基准　每 1 kg 来自 `metal_coating` 的验收金属化纱线。
+
 - 选定流：Off-spec aluminium-coated polyester yarn
 - 流属性/单位：Mass / kg
 - 数量规则：未作为有记录返工返回的前景不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 来自 `metal_coating` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_coating_batch`
 - 来源：
@@ -189,13 +207,15 @@ sync_with: pcr.en-US.md
 
 未染色聚酯长丝纱线作为代表性不锈钢单丝机械结合路线的基纱跨越前景边界。
 
+原始记录基准　每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线。
+
 - 选定流：Polyester filament yarn, undyed
 - 流属性/单位：Mass / kg
 - 数量规则：结合批次前景领用干质量，扣除有记录的退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_combination_batch`
 - 来源：`repon-mikucioniene-2021`
@@ -204,13 +224,15 @@ sync_with: pcr.en-US.md
 
 一根已声明的不锈钢单丝作为与聚酯基纱加捻或包缠的金属组分跨越前景边界。
 
+原始记录基准　每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线。
+
 - 选定流：Stainless steel monofilament
 - 流属性/单位：Mass / kg
 - 数量规则：结合批次前景领用干质量，扣除有记录的退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_combination_batch`
 - 来源：`repon-mikucioniene-2021`
@@ -219,13 +241,15 @@ sync_with: pcr.en-US.md
 
 电力跨越前景边界，用于该路线的加捻或包缠、在线检验和卷绕设备。
 
+原始记录基准　每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：路线特定分表读数或对共享电表进行有记录的物理分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_combination_energy`
 - 来源：`jrc-textiles-bref-2023`
@@ -247,7 +271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据参考流定义，恰好 1 kg 验收纱线净干质量
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：reference flow
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -258,13 +282,15 @@ sync_with: pcr.en-US.md
 
 除非可证明其作为返工返回同一批次，否则不合格复合纱线以单独称量的废物流离开过程。
 
+原始记录基准　每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线。
+
 - 选定流：Off-spec stainless-steel-filament polyester yarn
 - 流属性/单位：Mass / kg
 - 数量规则：未作为有记录返工返回的前景不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 来自 `metal_filament_combination` 的验收金属化纱线
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metal_combination_batch`
 - 来源：
@@ -286,10 +312,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_metal_coating_batch` | `metal_coating` | 基材投入、铝投入、验收输出、不合格输出和返工 | 批次材料记录 | batch_id; substrate_item; substrate_mass; aluminium_item; aluminium_issued_mass; aluminium_return_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | 将校准秤记录与领料、退料、生产、质量和废物票据核对。 | kg | 每批 | 有代表性的连续 12 个月，或较短已声明生产期内的全部批次 | 数据集覆盖的每个场址 | 汇总不重叠批次记录，将返工保留在内部，然后按验收净干质量归一化。 | 校准证书；签字批次记录；领料和退料票据；不合格品处置；含湿调节记录。 |
-| `cp_metal_coating_energy` | `metal_coating` | 覆层、检验和卷绕电力 | 电表记录 | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | 读取路线分表；共享时保留电表总量和物理分配计算。 | kWh | 每批或每个计量区间 | 与材料记录相同的期间和场址覆盖 | 数据集覆盖的每条覆层线 | 在单独计量时扣除经核实的非生产负荷，按已声明物理驱动因素分配共享用电，并按验收净干质量归一化。 | 电表标识；校准或公用事业核对；运行日志；分配工作簿。 |
-| `cp_metal_combination_batch` | `metal_filament_combination` | 基纱投入、单丝投入、验收输出、不合格输出和返工 | 批次材料记录 | batch_id; base_yarn_item; base_yarn_mass; metal_monofilament_item; metal_monofilament_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | 将校准秤记录与领料、退料、生产、质量和废物票据核对。 | kg | 每批 | 有代表性的连续 12 个月，或较短已声明生产期内的全部批次 | 数据集覆盖的每个场址 | 汇总不重叠批次记录，将返工保留在内部，然后按验收净干质量归一化。 | 校准证书；签字批次记录；领料和退料票据；不合格品处置；含湿调节记录。 |
-| `cp_metal_combination_energy` | `metal_filament_combination` | 加捻、检验和卷绕电力 | 电表记录 | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | 读取路线分表；共享时保留电表总量和物理分配计算。 | kWh | 每批或每个计量区间 | 与材料记录相同的期间和场址覆盖 | 数据集覆盖的每条结合生产线 | 在单独计量时扣除经核实的非生产负荷，按已声明物理驱动因素分配共享用电，并按验收净干质量归一化。 | 电表标识；校准或公用事业核对；运行日志；分配工作簿。 |
+| `cp_metal_coating_batch` | `metal_coating` | 基材投入、铝投入、验收输出、不合格输出和返工 | 批次材料记录 | batch_id; substrate_item; substrate_mass; aluminium_item; aluminium_issued_mass; aluminium_return_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | 将校准秤记录与领料、退料、生产、质量和废物票据核对。汇总不重叠批次记录，将返工保留在内部，然后按验收净干质量归一化。 | kg | 每批 | 有代表性的连续 12 个月，或较短已声明生产期内的全部批次 | 数据集覆盖的每个场址 | 每 1 kg 参考流 | 校准证书；签字批次记录；领料和退料票据；不合格品处置；含湿调节记录。 |
+| `cp_metal_coating_energy` | `metal_coating` | 覆层、检验和卷绕电力 | 电表记录 | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | 读取路线分表；共享时保留电表总量和物理分配计算。在单独计量时扣除经核实的非生产负荷，按已声明物理驱动因素分配共享用电，并按验收净干质量归一化。 | kWh | 每批或每个计量区间 | 与材料记录相同的期间和场址覆盖 | 数据集覆盖的每条覆层线 | 每 1 kg 参考流 | 电表标识；校准或公用事业核对；运行日志；分配工作簿。 |
+| `cp_metal_combination_batch` | `metal_filament_combination` | 基纱投入、单丝投入、验收输出、不合格输出和返工 | 批次材料记录 | batch_id; base_yarn_item; base_yarn_mass; metal_monofilament_item; metal_monofilament_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | 将校准秤记录与领料、退料、生产、质量和废物票据核对。汇总不重叠批次记录，将返工保留在内部，然后按验收净干质量归一化。 | kg | 每批 | 有代表性的连续 12 个月，或较短已声明生产期内的全部批次 | 数据集覆盖的每个场址 | 每 1 kg 参考流 | 校准证书；签字批次记录；领料和退料票据；不合格品处置；含湿调节记录。 |
+| `cp_metal_combination_energy` | `metal_filament_combination` | 加捻、检验和卷绕电力 | 电表记录 | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | 读取路线分表；共享时保留电表总量和物理分配计算。在单独计量时扣除经核实的非生产负荷，按已声明物理驱动因素分配共享用电，并按验收净干质量归一化。 | kWh | 每批或每个计量区间 | 与材料记录相同的期间和场址覆盖 | 数据集覆盖的每条结合生产线 | 每 1 kg 参考流 | 电表标识；校准或公用事业核对；运行日志；分配工作簿。 |
 
 ### 计算规则
 
@@ -299,6 +325,8 @@ sync_with: pcr.en-US.md
 | `calc_metal_consumption` | 直接覆层金属投入 | 净金属投入 = 金属领用量 - 经核实的洁净金属退料；不得扣除随离开前景边界废物带走的金属 | 金属领用质量；洁净退料质量 | kg 净金属投入 | `ec-pef-2021-2279` |
 | `calc_batch_mass_balance` | 每条路线和报告期间 | 质量平衡差 = 材料投入总量 - 验收纱线输出 - 实测材料废物输出 - 经核实的洁净退料；调查并披露残差，不得强制设为零 | 基材和金属投入；验收输出；废物输出；洁净退料 | kg 及材料投入总量百分比 | `ec-pef-2021-2279` |
 | `calc_metal_mass_fraction` | 参考产品限定信息 | 金属质量分数 = 验收纱线中的实测金属质量 / 验收纱线净干质量，采用批次质量核对或有记录的产品组成测试 | 验收产品金属质量；验收纱线净干质量 | kg metal/kg yarn | `repon-mikucioniene-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 直接沉积或镀覆金属取 `metallized_yarn_output_coating`，金属单丝与基纱加捻或包缠取 `metallized_yarn_output_combination`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

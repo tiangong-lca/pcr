@@ -37,11 +37,11 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 | How much | 1,000 kg 净重带梗/去梗的烤烟叶，不含包装。 |
 | How well | 声明烟草类别和类型、已知时的品种、产地、作物年度、调制方法和地点、等级、来料及成品水分基准、含梗率规格、采用时的烟片尺寸规格、包装配置和符合性依据。 |
 | How long or cycle | 打叶复烤设施门口一个已放行生产批次；不指定使用期限或醇化期。 |
-| reference_flow_link | `rf_cured_stemmed_stripped_tobacco_leaves` |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 净产品 |
+| 参考数量 | 1000 |
 | 参考产品流 | 带梗/去梗的烤烟叶 `57a438c1-b4d5-427a-8240-3aacf6c56025` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 | 必需限定信息 | 烟草类别和类型；已知时的品种或商品名称；原产国和原产地区；作物年度；调制方法和调制地点；来料烟叶等级和水分基准；最终水分规格和实测结果；最终含梗率规格和实测结果；采用时的烟片尺寸规格；包装配置；净产品质量；生产批次；设施地理位置；时间覆盖；上游调制数据集引用 |
 
 构建前景数据包时，`必需限定信息` 中的每一项都必须在数据集元数据、过程说明、参考流备注、产品描述或等效数据包字段中声明。缺失必需限定信息时参考流不完整。
+
+产品及交付条件　`rf_cured_stemmed_stripped_tobacco_leaves`
+
+计量口径　1,000 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -106,12 +110,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 来料批次是主梗或中肋尚未去除的已调制叶烟。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：已调制未去梗烟叶
 - 流属性/单位：Mass / kg
 - 数量规则：称量每个接收合格批次，并记录水分、等级、产地、作物年度、调制路线和上游数据集。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_leaf_receipts`
@@ -121,13 +127,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅记录打叶前为回潮调湿而喷洒或供给烟叶的水。
 
+原始记录基准　每 kg 回潮后已调制烟叶输出。
+
 - 选定流：过程水
 - 流属性/单位：Mass / kg
 - 数量规则：计量或称量供给每个代表批次的水；当水被烟叶吸收时不得生成默认废水输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 回潮后已调制烟叶输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
 - 来源：`usepa-2006-tobacco-processing`
@@ -136,13 +144,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在外购蒸汽跨越过程边界用于回潮调湿时记录。
 
+原始记录基准　每 kg 回潮后已调制烟叶输出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：使用蒸汽表，或根据实测冷凝水/蒸汽质量及有记录的热力状态计算能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 回潮后已调制烟叶输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_records`
 - 来源：`usepa-2006-tobacco-processing`
@@ -151,13 +161,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录卸料、开包、输送、回潮、检验和相关除尘的电力。
 
+原始记录基准　每 kg 回潮后已调制烟叶输出。
+
 - 选定流：设施供电
 - 流属性/单位：Energy / kWh
 - 数量规则：使用分表电量，或用已记录的分配驱动因素按设备运行时间核对设施电量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 回潮后已调制烟叶输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
 - 来源：`wise-reaves-1997`
@@ -174,13 +186,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 回潮后烟叶是转入机械打叶或去梗的实测输出。
 
+原始记录基准　每 kg 回潮后已调制烟叶输出。
+
 - 选定流：回潮后已调制烟叶
 - 流属性/单位：Mass / kg
 - 数量规则：称量转移量或以质量平衡计算，并记录打叶前的即时水分。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 回潮后已调制烟叶输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
 - 来源：`wise-reaves-1997`
@@ -191,13 +205,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 将等级不符、受损、霉变、过湿或其他不合格烟叶与可售材料分开记录。
 
+原始记录基准　每 kg 接收的已调制未去梗烟叶。
+
 - 选定流：废弃拒收已调制烟叶
 - 流属性/单位：Mass / kg
 - 数量规则：称量每个拒收批次或容器，并记录拒收原因和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接收的已调制未去梗烟叶
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_leaf_receipts`
 - 来源：`usda-7cfr-leaf-tobacco`
@@ -206,13 +222,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 单独记录从烟叶中去除的石块，不得与其他异物合并。
 
+原始记录基准　每 kg 接收的已调制未去梗烟叶。
+
 - 选定流：烟叶接收废石块
 - 流属性/单位：Mass / kg
 - 数量规则：按批次或报告期称量收集的石块并保留去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接收的已调制未去梗烟叶
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_leaf_receipts`
 - 来源：`wise-reaves-1997`; `usda-7cfr-leaf-tobacco`
@@ -221,13 +239,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在湿式清洗产生排放时记录；被烟叶吸收的回潮雾化水不是废水。
 
+原始记录基准　每 kg 回潮后已调制烟叶输出。
+
 - 选定流：烟叶回潮设备清洗废水
 - 流属性/单位：Mass / kg
 - 数量规则：计量排放，或根据实测清洗水投入及分别测定的滞留水或蒸发水计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 回潮后已调制烟叶输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_records`
 - 来源：`usepa-2006-tobacco-processing`
@@ -244,13 +264,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录进入打叶线的回潮烟叶实测转移量。
 
+原始记录基准　每 kg 分离烟叶片输出。
+
 - 选定流：回潮后已调制烟叶
 - 流属性/单位：Mass / kg
 - 数量规则：使用转移秤，并校正生产线期初和期末库存。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 分离烟叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_records`
 - 来源：`wise-reaves-1997`
@@ -259,13 +281,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录打叶机、输送机、风分器、筛机、风机和除尘器的电力。
 
+原始记录基准　每 kg 分离烟叶片输出。
+
 - 选定流：设施供电
 - 流属性/单位：Energy / kWh
 - 数量规则：使用生产线分表，或按代表批次核对设备负荷和运行小时。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 分离烟叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_records`
 - 来源：`wise-reaves-1997`
@@ -282,13 +306,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 分离叶片是转入复烤的主产品。
 
+原始记录基准　每 kg 分离烟叶片输出。
+
 - 选定流：已调制烟叶片
 - 流属性/单位：Mass / kg
 - 数量规则：称量叶片流，并在复烤机进料处测定水分。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 分离烟叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_records`
 - 来源：`usda-7cfr-leaf-tobacco`; `wise-reaves-1997`
@@ -297,13 +323,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 只有在主梗或中肋被送去有益利用时才作为共产品记录；否则将同一实物流按其去向重新归类为废物。
 
+原始记录基准　每 kg 分离烟叶片输出。
+
 - 选定流：分离已调制烟梗
 - 流属性/单位：Mass / kg
 - 数量规则：称量分离烟梗流，并在评估经济分配时记录水分、买方或处理去向及收入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 分离烟叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_records`
 - 来源：`usda-7cfr-leaf-tobacco`; `wise-reaves-1997`
@@ -312,13 +340,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 只有在筛下小叶片符合已声明可售规格时才作为共产品记录。
 
+原始记录基准　每 kg 分离烟叶片输出。
+
 - 选定流：已调制烟叶条片碎料
 - 流属性/单位：Mass / kg
 - 数量规则：将可售条片碎料与粉尘和废物分别称量，并记录水分、规格和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 分离烟叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_records`
 - 来源：`usda-7cfr-leaf-tobacco`; `wise-reaves-1997`
@@ -329,13 +359,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 将袋式除尘器或其他除尘器去除的粉尘与可售条片碎料分开记录。
 
+原始记录基准　每 kg 分离烟叶片输出。
+
 - 选定流：废弃收集烟尘
 - 流属性/单位：Mass / kg
 - 数量规则：称量去除的粉尘或核对除尘器容器质量，并记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 分离烟叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_records`
 - 来源：`usepa-2006-tobacco-processing`
@@ -346,13 +378,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在监测或适用因子支持该交换时记录未捕集细颗粒物排放。
 
+原始记录基准　每 kg 分离烟叶片输出。
+
 - 选定流：粒径小于 2.5 微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：使用实测浓度和排气流量，或将明确引用且适用于设备和控制装置的因子应用于采集活动数据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 分离烟叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
 - 来源：`usepa-2006-tobacco-processing`
@@ -367,13 +401,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录进入复烤机的叶片质量和水分。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：已调制烟叶片
 - 流属性/单位：Mass / kg
 - 数量规则：使用复烤机进料秤和代表性水分抽样。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_redrying_records`
 - 来源：`wise-reaves-1997`
@@ -382,13 +418,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录复烤机、风机、输送机、控制器、冷却和水分平衡的电力。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：设施供电
 - 流属性/单位：Energy / kWh
 - 数量规则：使用生产线分表，或核对设备负荷和运行小时。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_redrying_records`
 - 来源：`wise-reaves-1997`
@@ -397,13 +435,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在外购蒸汽提供复烤热量时启用本卡。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：根据计量蒸汽质量和有记录的入口及冷凝状态计算热量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_redrying_records`
 - 来源：`wise-reaves-1997`
@@ -412,13 +452,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在现场燃烧天然气提供复烤热量时启用本卡。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：计量气体体积或质量，并采用供应商热值和已声明基准计算能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_redrying_records`
 - 来源：`zhu-2025-curing-emissions`
@@ -427,13 +469,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在现场燃烧生物质颗粒提供复烤热量时启用本卡。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：生物质燃料颗粒
 - 流属性/单位：Energy / MJ
 - 数量规则：称量燃料，并采用批次特定水分和低位热值计算能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_redrying_records`
 - 来源：`zhu-2025-curing-emissions`
@@ -442,13 +486,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在现场燃烧煤提供复烤热量时启用本卡。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：煤
 - 流属性/单位：Energy / MJ
 - 数量规则：称量燃料，并采用批次特定低位热值及水分或灰分基准计算能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_redrying_records`
 - 来源：`fao-rwedp-32`; `zhu-2025-curing-emissions`
@@ -465,13 +511,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录冷却或平衡后、包装前的复烤叶片。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：复烤已调制烟叶片
 - 流属性/单位：Mass / kg
 - 数量规则：称量输出，并记录最终水分、残余含梗率、烟片尺寸结果和放行状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_redrying_records`
 - 来源：`wise-reaves-1997`; `usda-7cfr-leaf-tobacco`
@@ -484,13 +532,15 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 通过水分校正的物料平衡计算蒸发水；不得将其报告为废水。
 
+原始记录基准　每 kg 复烤合格叶片输出。
+
 - 选定流：水，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据实测进出口湿质量和水分计算，并校正库存变化及其他加水。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 复烤合格叶片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_redrying_records`
 - 来源：`fao-rwedp-32`
@@ -499,12 +549,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 按每项燃烧的化石燃料清单分别记录化石二氧化碳。
 
+原始记录基准　每 MJ 现场化石燃料投入。
+
 - 选定流：二氧化碳，化石源，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用烟道测量，或把燃料特定因子应用于采集燃料量和热值基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 现场化石燃料投入
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -514,12 +566,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 现场燃烧生物质燃料时单独记录生物源二氧化碳。
 
+原始记录基准　每 MJ 现场生物质燃料投入。
+
 - 选定流：二氧化碳，生物源，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用烟道测量，或把生物质燃料特定因子应用于采集燃料量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 现场生物质燃料投入
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -529,12 +583,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅对实际排放二氧化硫的燃料和运行期记录该交换。
 
+原始记录基准　每 MJ 现场燃料投入。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用烟道测量，或把燃料含硫量特定因子应用于采集燃料记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 现场燃料投入
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -544,12 +600,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 将一氧化氮作为独立基本交换记录。
 
+原始记录基准　每 MJ 现场燃料投入。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测浓度和排气流量，或把燃料和技术特定因子应用于采集活动数据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 现场燃料投入
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -559,12 +617,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 将二氧化氮与一氧化氮分别记录。
 
+原始记录基准　每 MJ 现场燃料投入。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测浓度和排气流量，或把燃料和技术特定因子应用于采集活动数据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 现场燃料投入
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -574,12 +634,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 将细颗粒物排放与收集的袋式除尘粉尘分别记录。
 
+原始记录基准　每 MJ 现场燃料投入。
+
 - 选定流：粒径小于 2.5 微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测浓度和排气流量，或把燃料和控制装置特定因子应用于采集活动数据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 现场燃料投入
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -595,12 +657,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录进入包装线的已放行复烤叶片。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：复烤已调制烟叶片
 - 流属性/单位：Mass / kg
 - 数量规则：称量包装线投入，并校正生产线期初和期末库存。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_records`
@@ -610,12 +674,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 记录输送、压包、称量、封装、贴标及可归属仓储搬运的电力。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：设施供电
 - 流属性/单位：Energy / kWh
 - 数量规则：使用包装线分表，或核对设备负荷和运行小时。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_records`
@@ -625,12 +691,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 仅在瓦楞纸箱属于已声明包装时记录。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：瓦楞纸板包装箱
 - 流属性/单位：Mass / kg
 - 数量规则：使用纸箱数量乘以核实的单件质量，并核对包装库存。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_records`
@@ -640,12 +708,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 使用聚乙烯内衬时须单独记录。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：聚乙烯包装内衬
 - 流属性/单位：Mass / kg
 - 数量规则：使用内衬数量乘以核实的单件质量，并核对包装库存。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_records`
@@ -655,12 +725,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 使用钢带固定包装时须单独记录。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：钢制包装带
 - 流属性/单位：Mass / kg
 - 数量规则：称量使用的钢带，或根据实测长度和供应商单位长度质量计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_records`
@@ -678,12 +750,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 这是唯一带 UUID 的清单行，必须使用已核验 Tiangong 参考身份。
 
+产出计量　固定归一化输出为 1,000 kg 净重合格产品；包装毛重和包装质量须分别测量。原始记录基准　1,000 kg 净重带梗/去梗的烤烟叶。
+
 - 选定流：带梗/去梗的烤烟叶 `57a438c1-b4d5-427a-8240-3aacf6c56025`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定归一化输出为 1,000 kg 净重合格产品；包装毛重和包装质量须分别测量。
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 净重带梗/去梗的烤烟叶
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`unsd-cpc3-25010`; `usda-7cfr-leaf-tobacco`
@@ -694,12 +768,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 分别记录拒用纸箱和纸板边角料。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：废瓦楞纸板包装
 - 流属性/单位：Mass / kg
 - 数量规则：称量纸板废物，并记录回收或处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_records`
@@ -709,12 +785,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 分别记录拒用内衬和聚乙烯边角料。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：废聚乙烯包装薄膜
 - 流属性/单位：Mass / kg
 - 数量规则：称量聚乙烯废物，并记录回收或处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_records`
@@ -724,12 +802,14 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 分别记录拒用或裁剪的钢带。
 
+原始记录基准　每 1,000 kg 净重参考产品。
+
 - 选定流：废钢制包装带
 - 流属性/单位：Mass / kg
 - 数量规则：称量废钢带，并记录回收或处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净重参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_records`
@@ -753,12 +833,12 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_leaf_receipts` | `leaf_receiving_conditioning` | 来料烟叶、拒收物和石块 | 地磅、批次、供应商、等级和检验记录 | lot_id; supplier; origin; crop_year; tobacco_type; cultivar; curing_method; curing_location; upstream_dataset; gross_mass; tare_mass; moisture; grade; reject_mass; reject_reason; stone_mass | 校准秤、书面代表性抽样和目视检验 | kg; 质量 % | 每个接收批次 | 完整代表生产期 | 代表设施接收的所有供应批次 | 汇总净质量和拒收质量；按质量加权水分；保留批次身份和库存变化 | 校准证书；称量票；供应商文件；等级证书；抽样计划；检验记录 |
-| `cp_conditioning_records` | `leaf_receiving_conditioning` | 回潮烟叶、水、蒸汽、电力和清洗废水 | 生产线秤、水/蒸汽/电表、设备日志和清洗记录 | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; water_input; steam_mass; steam_state; electricity; cleaning_water; wastewater; opening_stock; closing_stock | 校准转移秤和公用工程计量表；仅在无法直接测量时采用有记录的平衡 | kg; kWh; MJ; 质量 % | 每个批次、班次和公用工程计量期 | 完整代表生产期 | 服务于产品的全部接收和回潮设备 | 校正库存后的物料转移；按代表运行小时核对公用工程；将吸收的雾化水与清洗排放分开 | 校准记录；计量记录；批次日志；蒸汽计算；清洗日志；水平衡工作表 |
-| `cp_separation_records` | `threshing_separation` | 叶片、烟梗、条片碎料、粉尘和电力 | 转移秤、生产线日志、除尘器记录、销售和废物记录 | lot_id; input_mass; input_moisture; lamina_mass; lamina_moisture; stem_mass; stem_moisture; strip_scrap_mass; dust_mass; destination; revenue; electricity; opening_stock; closing_stock | 校准秤、生产线分表、除尘容器称量和发运核对 | kg; kWh; 质量 %; 货币 | 每批次或班次 | 完整代表生产期 | 所有打叶、分离、筛分和除尘生产线 | 分配前核对校正库存后的投入和全部实物输出；按去向汇总输出 | 校准记录；生产线日志；实验室结果；除尘器记录；销售票；废物转移联单；库存核对 |
-| `cp_redrying_records` | `redrying_cooling` | 叶片、公用工程、燃料、最终水分和蒸发水 | 进出口秤、水分试验、计量表、燃料发票、燃料分析和复烤机日志 | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; electricity; steam_mass; steam_state; fuel_type; fuel_quantity; heating_value; heating_value_basis; operating_hours; opening_stock; closing_stock | 校准秤和计量表；代表性水分抽样；燃料库存核对 | kg; kWh; MJ; 质量 % | 每批次和公用工程/燃料报告期 | 完整代表生产期 | 每台复烤和冷却/平衡设备 | 分别计算每种燃料能量；从水分校正平衡计算蒸发水；不得平均燃料路线 | 校准记录；水分方法；计量记录；发票；燃料分析；运行日志；库存和质量平衡工作表 |
-| `cp_air_emissions` | `threshing_separation`; `redrying_cooling` | 物质特定直接空气排放 | 烟道或作业场所监测、排气流量、燃料、许可和因子记录 | emission_point; substance_id; concentration; exhaust_flow; temperature; pressure; duration; fuel_type; fuel_quantity; factor; factor_source; control_device | 优先直接测量；否则把适用于燃料、设备和控制装置的因子应用于采集活动数据 | kg; mg/m3; m3/s; MJ | 每次监测和每个报告期 | 完整代表运行期 | 每个纳入的直接排放点 | 按物质和排放点计算质量；不得合并 NO 与 NO2，也不得合并排放颗粒物和收集粉尘 | 校准和实验室报告；监测计划；许可申报；因子来源；计算工作表；控制装置日志 |
-| `cp_packing_records` | `packing_storage_release` | 净产品、包装组件、包装废物和电力 | 包装批次、秤、物料清单、采购、库存和废物记录 | batch_id; product_input; net_product_output; gross_packed_mass; box_count; box_mass; liner_count; liner_mass; strap_length; strap_mass; packaging_waste_mass; electricity; opening_stock; closing_stock | 校准产品秤、单件质量核验和库存核对 | kg; 件数; m; kWh | 每个包装批次 | 完整代表生产期 | 参考产品使用的每条生产线和每种包装 | 分别核对净产品和包装；用已核实单件因子换算件数或长度 | 秤校准；包装规格；供应商记录；发票；批次日志；废物票；库存核对 |
+| `cp_leaf_receipts` | `leaf_receiving_conditioning` | 来料烟叶、拒收物和石块 | 地磅、批次、供应商、等级和检验记录 | lot_id; supplier; origin; crop_year; tobacco_type; cultivar; curing_method; curing_location; upstream_dataset; gross_mass; tare_mass; moisture; grade; reject_mass; reject_reason; stone_mass | 校准秤、书面代表性抽样和目视检验。汇总净质量和拒收质量；按质量加权水分；保留批次身份和库存变化 | kg; 质量 % | 每个接收批次 | 完整代表生产期 | 代表设施接收的所有供应批次 | 每 1000 kg 参考流 | 校准证书；称量票；供应商文件；等级证书；抽样计划；检验记录 |
+| `cp_conditioning_records` | `leaf_receiving_conditioning` | 回潮烟叶、水、蒸汽、电力和清洗废水 | 生产线秤、水/蒸汽/电表、设备日志和清洗记录 | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; water_input; steam_mass; steam_state; electricity; cleaning_water; wastewater; opening_stock; closing_stock | 校准转移秤和公用工程计量表；仅在无法直接测量时采用有记录的平衡。校正库存后的物料转移；按代表运行小时核对公用工程；将吸收的雾化水与清洗排放分开 | kg; kWh; MJ; 质量 % | 每个批次、班次和公用工程计量期 | 完整代表生产期 | 服务于产品的全部接收和回潮设备 | 每 1000 kg 参考流 | 校准记录；计量记录；批次日志；蒸汽计算；清洗日志；水平衡工作表 |
+| `cp_separation_records` | `threshing_separation` | 叶片、烟梗、条片碎料、粉尘和电力 | 转移秤、生产线日志、除尘器记录、销售和废物记录 | lot_id; input_mass; input_moisture; lamina_mass; lamina_moisture; stem_mass; stem_moisture; strip_scrap_mass; dust_mass; destination; revenue; electricity; opening_stock; closing_stock | 校准秤、生产线分表、除尘容器称量和发运核对。分配前核对校正库存后的投入和全部实物输出；按去向汇总输出 | kg; kWh; 质量 %; 货币 | 每批次或班次 | 完整代表生产期 | 所有打叶、分离、筛分和除尘生产线 | 每 1000 kg 参考流 | 校准记录；生产线日志；实验室结果；除尘器记录；销售票；废物转移联单；库存核对 |
+| `cp_redrying_records` | `redrying_cooling` | 叶片、公用工程、燃料、最终水分和蒸发水 | 进出口秤、水分试验、计量表、燃料发票、燃料分析和复烤机日志 | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; electricity; steam_mass; steam_state; fuel_type; fuel_quantity; heating_value; heating_value_basis; operating_hours; opening_stock; closing_stock | 校准秤和计量表；代表性水分抽样；燃料库存核对。分别计算每种燃料能量；从水分校正平衡计算蒸发水；不得平均燃料路线 | kg; kWh; MJ; 质量 % | 每批次和公用工程/燃料报告期 | 完整代表生产期 | 每台复烤和冷却/平衡设备 | 每 1000 kg 参考流 | 校准记录；水分方法；计量记录；发票；燃料分析；运行日志；库存和质量平衡工作表 |
+| `cp_air_emissions` | `threshing_separation`; `redrying_cooling` | 物质特定直接空气排放 | 烟道或作业场所监测、排气流量、燃料、许可和因子记录 | emission_point; substance_id; concentration; exhaust_flow; temperature; pressure; duration; fuel_type; fuel_quantity; factor; factor_source; control_device | 优先直接测量；否则把适用于燃料、设备和控制装置的因子应用于采集活动数据。按物质和排放点计算质量；不得合并 NO 与 NO2，也不得合并排放颗粒物和收集粉尘 | kg; mg/m3; m3/s; MJ | 每次监测和每个报告期 | 完整代表运行期 | 每个纳入的直接排放点 | 每 1000 kg 参考流 | 校准和实验室报告；监测计划；许可申报；因子来源；计算工作表；控制装置日志 |
+| `cp_packing_records` | `packing_storage_release` | 净产品、包装组件、包装废物和电力 | 包装批次、秤、物料清单、采购、库存和废物记录 | batch_id; product_input; net_product_output; gross_packed_mass; box_count; box_mass; liner_count; liner_mass; strap_length; strap_mass; packaging_waste_mass; electricity; opening_stock; closing_stock | 校准产品秤、单件质量核验和库存核对。分别核对净产品和包装；用已核实单件因子换算件数或长度 | kg; 件数; m; kWh | 每个包装批次 | 完整代表生产期 | 参考产品使用的每条生产线和每种包装 | 每 1000 kg 参考流 | 秤校准；包装规格；供应商记录；发票；批次日志；废物票；库存核对 |
 
 ### 计算规则
 
@@ -770,6 +850,7 @@ Tiangong 参考身份已通过中英文 `baseName`、Product flow 类型、CPC 2
 | `calc_fuel_energy` | 每种现场燃料 | 燃料能量 = 实测燃料数量 × 一致基准上的已声明热值 | 燃料数量；热值；水分或灰分基准；高/低位热值基准 | 每种燃料的 MJ | `zhu-2025-curing-emissions` |
 | `calc_direct_emission` | 每种排放物质 | 排放质量 = 实测浓度 × 标准化排气流量 × 运行时间，或采集活动量 × 适用且有记录的因子 | 浓度；排气流量；温度；压力；时间；或活动量和因子 | 一种物质的 kg | `zhu-2025-curing-emissions` |
 | `calc_allocation_fraction` | 剩余分配 | 输出 i 的分配比例 = 输出 i 的选定驱动量 / 同期全部共产品驱动量之和 | 按输出的干质量或净收入；共享负荷 | 按输出的分配负荷和分配比例 | `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

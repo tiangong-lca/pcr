@@ -33,11 +33,11 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 | How much | 1 kg 制备后可销售废料和碎料的净质量 |
 | How well | 满足已声明的金属或合金品级及买方、行业或设施规格，并具有实测或有文件依据的水分和外来物含量 |
 | How long or cycle | 在设施大门完成的一个制备批次或发运批次；不赋予使用寿命 |
-| reference_flow_link | `grading_dispatch` 的归一化输出 `reference_scrap_output` |
+| reference_flow_link | `reference_scrap_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 制备后所列金属废料和碎料 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 | 必需限定信息 | 主要所列金属或合金及成分基准；新废料或消费后来源；来源行业；物理形态和粒径类别；品级或规格；毛重、皮重、净重、水分及外来物基准；危险组分与去污染状态；制备路线和设备；设施地域；时间覆盖；交付形式及所含包装 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`grading_dispatch` 的归一化输出 `reference_scrap_output`
 
 ## 4. 计量与单位规则
 
@@ -100,7 +102,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：可归属于接收、表征和分选的实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_sorting`
@@ -117,7 +119,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：由毛重和皮重得到并与批次库存变化核对的接收净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_sorting`
@@ -138,7 +140,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：根据批次转移记录和实测库存变化计算分选输出质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_sorting`
@@ -163,7 +165,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：计算进入所纳入制备路线的阶段间转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_mechanical_preparation`
@@ -178,7 +180,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：所纳入制备作业的实测或分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_preparation`
@@ -193,7 +195,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：所纳入湿法分离或抑尘路线的实测补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_preparation`
@@ -216,7 +218,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：根据实测残余物和库存变化计算制备后输出质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_mechanical_preparation`
@@ -233,7 +235,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：作业期间外运或计入场内库存的残余物称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_preparation`
@@ -248,7 +250,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：作业期间外运或计入场内库存的细料称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_preparation`
@@ -271,7 +273,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：计算进入发运批次的阶段间转移量，适用时包括有文件记录的过程旁路
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_grading_dispatch`
@@ -286,7 +288,7 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 - 数量规则：可归属于发运批次的实测或分配电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grading_dispatch`
@@ -304,12 +306,14 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 
 这是唯一的定量参考输出。最终品级核验后，将完整前景清单归一化至 1 kg 净质量，并保留发运批次的实际质量作为未归一化源记录。
 
+产出计量　按 `cr_reference_normalization` 归一化后恰为 1 kg。
+
 - 选定流：制备后所列金属废料和碎料
 - 流属性/单位：质量 / kg
-- 数量规则：按 `cr_reference_normalization` 归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_grading_dispatch`
@@ -331,13 +335,15 @@ CPC 英文标题将 antimony 拼为“antinomy”；本 PCR 将其解释为化�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_sorting` | `receiving_sorting` | 接收投入、电力和分选转移 | 过磅单、接收记录、成分或品级试验、库存日志、电表 | 批次编号；供应商和来源；毛重；皮重；水分基准；主要金属或合金；成分结果；物理形态；外来物；危险组分状态；接收决定；期初和期末库存；电表起止读数 | 经校准称量，以及有文件记录的取样、分析、检查、批次追踪和分表或有充分依据的电表分配 | kg；质量分数；kWh 或 MJ | 每个接收批次和电表区间 | 至少一个有代表性的连续 12 个月；较短作业采用完整期间 | 为声明产品供料的全部接收和分选作业 | 按同质的声明品级和路线汇总接收与转移净质量，核对库存变化；汇总可归属电量，并在最终输出确定后归一化 | 衡器和电表校准；取样方案；分析方法；接收检查表；批次台账；库存核对 |
-| `cp_mechanical_preparation` | `mechanical_preparation` | 阶段间投入、电力、水、制备后输出、残余物和细料 | 批次转移单、设备电表、水表、残余物过磅单、库存日志 | 批次编号；路线和设备；投入质量；输出质量；残余物质量；细料质量；期初和期末库存；电表读数；水表读数；循环状态；去向 | 称量每次材料转移，并对所纳入作业的电力和跨边界补充水计量 | kg；kWh 或 MJ | 每个制备批次和电表区间 | 与所代表发运批次相同的期间 | 全部纳入的非热机械制备设备 | 按路线核对投入、输出、残余物和库存变化；汇总能源和补充水；确认代表性前不得合并不同技术 | 衡器和仪表校准；路线日志；维护和停机日志；残余物去向记录；签署的质量平衡复核 |
-| `cp_grading_dispatch` | `grading_dispatch` | 制备后投入、发运电力和参考输出 | 转移单、最终品级证书、发运过磅单、电表、装载日志 | 发运批次编号；关联投入批次；主要金属或合金；成分和品级；毛重；皮重；净重；水分和外来物基准；物理和交付形式；电表读数；客户规格；发运日期 | 经校准的最终称量、有文件记录的取样或检查、批次关联和分表或有充分依据的电表分配 | kg；质量分数；kWh 或 MJ | 每个发运批次和电表区间 | 至少一个有代表性的连续 12 个月；较短作业采用完整期间 | 声明产品的全部最终定级、集批和装载作业 | 仅汇总符合相同声明产品边界的同质批次；按可销售输出净质量归一化全部关联交换 | 衡器和电表校准；品级证书；监管链；客户或设施规格；批次至发运核对 |
+| `cp_receiving_sorting` | `receiving_sorting` | 接收投入、电力和分选转移 | 过磅单、接收记录、成分或品级试验、库存日志、电表 | 批次编号；供应商和来源；毛重；皮重；水分基准；主要金属或合金；成分结果；物理形态；外来物；危险组分状态；接收决定；期初和期末库存；电表起止读数 | 经校准称量，以及有文件记录的取样、分析、检查、批次追踪和分表或有充分依据的电表分配。按同质的声明品级和路线汇总接收与转移净质量，核对库存变化；汇总可归属电量，并在最终输出确定后归一化 | kg；质量分数；kWh 或 MJ | 每个接收批次和电表区间 | 至少一个有代表性的连续 12 个月；较短作业采用完整期间 | 为声明产品供料的全部接收和分选作业 | 每 1 kg 参考流 | 衡器和电表校准；取样方案；分析方法；接收检查表；批次台账；库存核对 |
+| `cp_mechanical_preparation` | `mechanical_preparation` | 阶段间投入、电力、水、制备后输出、残余物和细料 | 批次转移单、设备电表、水表、残余物过磅单、库存日志 | 批次编号；路线和设备；投入质量；输出质量；残余物质量；细料质量；期初和期末库存；电表读数；水表读数；循环状态；去向 | 称量每次材料转移，并对所纳入作业的电力和跨边界补充水计量。按路线核对投入、输出、残余物和库存变化；汇总能源和补充水；确认代表性前不得合并不同技术 | kg；kWh 或 MJ | 每个制备批次和电表区间 | 与所代表发运批次相同的期间 | 全部纳入的非热机械制备设备 | 每 1 kg 参考流 | 衡器和仪表校准；路线日志；维护和停机日志；残余物去向记录；签署的质量平衡复核 |
+| `cp_grading_dispatch` | `grading_dispatch` | 制备后投入、发运电力和参考输出 | 转移单、最终品级证书、发运过磅单、电表、装载日志 | 发运批次编号；关联投入批次；主要金属或合金；成分和品级；毛重；皮重；净重；水分和外来物基准；物理和交付形式；电表读数；客户规格；发运日期 | 经校准的最终称量、有文件记录的取样或检查、批次关联和分表或有充分依据的电表分配。仅汇总符合相同声明产品边界的同质批次；按可销售输出净质量归一化全部关联交换 | kg；质量分数；kWh 或 MJ | 每个发运批次和电表区间 | 至少一个有代表性的连续 12 个月；较短作业采用完整期间 | 声明产品的全部最终定级、集批和装载作业 | 每 1 kg 参考流 | 衡器和电表校准；品级证书；监管链；客户或设施规格；批次至发运核对 |
 
 ### 计算规则
 

@@ -33,11 +33,11 @@ The PCR covers stock and custom-made products. It does not cover non-textile Ven
 | How much | 1 kg net finished product, excluding transport packaging |
 | How well | Meets the declared product specification for textile composition, dimensions, construction, light-control function, finish, and accessory configuration |
 | How long or cycle | One completed factory-gate production lot; service life is outside this cradle-to-gate reference |
-| reference_flow_link | Net mass of accepted finished product released from final inspection |
+| reference_flow_link | `final_curtain_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Curtains (including drapes) and interior blinds, curtain or bed valances `e25f1284-93c9-4898-960e-3a91f026451b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR covers stock and custom-made products. It does not cover non-textile Ven
 | Required qualifiers | product subtype; fibre composition by mass; fabric construction; finished width and drop; areal density; lining or coating state; opacity or light-transmission class; flame-retardant treatment state; heading type; eyelet or hardware material; custom or stock manufacture; production geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — Net mass of accepted finished product released from final inspection
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Purchased finished woven polyester curtain fabric crosses the site boundary and 
 - Amount rule: Record the measured mass issued to cutting for the declared production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -119,7 +121,7 @@ Low-voltage alternating current powers fabric spreading, cutting, local extracti
 - Amount rule: Record metered electricity attributable to material cutting for the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity_records`
@@ -137,13 +139,15 @@ Low-voltage alternating current powers fabric spreading, cutting, local extracti
 
 Cut polyester curtain panels are the measured intermediate product transferred from cutting to sewing. Their mass is recorded before sewing and accessory attachment.
 
+Source basis — per kg cut-panel output.
+
 - Selected flow: Cut woven polyester curtain panels
 - Flow property / unit: Mass / kg
 - Amount rule: Record the measured mass of conforming cut panels transferred to sewing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut-panel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
 - Sources: `ilo-garment-supply-chain-2021`
@@ -159,7 +163,7 @@ Textile solid waste consists of offcuts and trimming scraps generated during pat
 - Amount rule: Record measured offcuts and trimming waste leaving cutting, by declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -177,13 +181,15 @@ Textile solid waste consists of offcuts and trimming scraps generated during pat
 
 Cut woven polyester panels enter sewing as the internal product output of `material_cutting`. The quantity must equal the accepted inter-process transfer record after any documented hold or return.
 
+Source basis — per kg assembled-curtain output.
+
 - Selected flow: Cut woven polyester curtain panels
 - Flow property / unit: Mass / kg
 - Amount rule: Record the measured mass accepted by sewing from material cutting.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
 - Sources: `ilo-garment-supply-chain-2021`
@@ -197,7 +203,7 @@ Polyester sewing thread crosses the assembly boundary as the specific yarn used 
 - Amount rule: Record the mass of polyester sewing thread issued to and consumed by the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -212,7 +218,7 @@ Polyester curtain heading tape is sewn to the curtain top when the declared head
 - Amount rule: Record measured heading-tape mass issued to the reporting lot when tape is part of the declared design.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -227,7 +233,7 @@ Galvanized-steel eyelets cross the assembly boundary when the declared curtain u
 - Amount rule: Record measured total mass or count multiplied by verified mean unit mass for eyelets installed in the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -242,7 +248,7 @@ Low-voltage alternating current powers sewing machines, pressing equipment, and 
 - Amount rule: Record metered electricity attributable to sewing and assembly for the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity_records`
@@ -260,13 +266,15 @@ Low-voltage alternating current powers sewing machines, pressing equipment, and 
 
 The assembled polyester curtain is the conforming intermediate output after sewing, hemming, and declared accessory attachment. Record its measured mass before conditional wet finishing or final packaging.
 
+Source basis — per kg assembled-curtain output.
+
 - Selected flow: Assembled woven polyester curtain
 - Flow property / unit: Mass / kg
 - Amount rule: Record the measured mass transferred from assembly to finishing or final inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 - Sources: `ilo-garment-supply-chain-2021`
@@ -285,13 +293,15 @@ The assembled polyester curtain is the conforming intermediate output after sewi
 
 Process water enters only when the reporting site washes, bleaches, rinses, or chemically finishes the assembled textile product. Meter it separately from domestic and cooling water.
 
+Source basis — per kg finished-curtain output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Record metered process-water input for the applicable finishing lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -300,13 +310,15 @@ Process water enters only when the reporting site washes, bleaches, rinses, or c
 
 Sodium hydroxide is recorded as an individual chemical exchange when used for scouring, pH adjustment, or another declared finishing recipe. Do not combine it with other alkalis or process chemicals.
 
+Source basis — per kg finished-curtain output.
+
 - Selected flow: Sodium hydroxide, 100% active-substance equivalent
 - Flow property / unit: Mass / kg
 - Amount rule: Record delivered formulation mass and active concentration, then report the calculated active-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_issue_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -315,13 +327,15 @@ Sodium hydroxide is recorded as an individual chemical exchange when used for sc
 
 Hydrogen peroxide is recorded as an individual chemical exchange only when used in the declared curtain bleaching or finishing recipe. Its amount is reported on an active-substance-equivalent basis.
 
+Source basis — per kg finished-curtain output.
+
 - Selected flow: Hydrogen peroxide, 100% active-substance equivalent
 - Flow property / unit: Mass / kg
 - Amount rule: Record delivered formulation mass and active concentration, then report the calculated active-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_issue_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -330,13 +344,15 @@ Hydrogen peroxide is recorded as an individual chemical exchange only when used 
 
 Purchased saturated steam crosses the finishing boundary when it supplies washing, drying, pressing, or heat-setting equipment. Declare supplier pressure and condensate treatment with the foreground record.
 
+Source basis — per kg finished-curtain output.
+
 - Selected flow: Saturated steam at declared supplier pressure
 - Flow property / unit: Mass / kg
 - Amount rule: Record metered purchased saturated steam supplied to the applicable finishing lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -345,13 +361,15 @@ Purchased saturated steam crosses the finishing boundary when it supplies washin
 
 Low-voltage alternating current powers pumps, washers, dryers, stenters, controls, and directly associated finishing equipment. Record it separately from steam and other heat inputs.
 
+Source basis — per kg finished-curtain output.
+
 - Selected flow: Alternating current, <1 kV, consumption mix, to user `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh
 - Amount rule: Record metered electricity attributable to the applicable wet or thermal finishing lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity_records`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -368,13 +386,15 @@ Low-voltage alternating current powers pumps, washers, dryers, stenters, control
 
 The finished polyester curtain is the conforming intermediate output after the declared wet or thermal finishing operation. Record its measured mass after process conditioning and before packaging.
 
+Source basis — per kg finished-curtain output.
+
 - Selected flow: Wet- or thermal-finished woven polyester curtain
 - Flow property / unit: Mass / kg
 - Amount rule: Record the measured mass transferred from finishing to final inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -385,13 +405,15 @@ The finished polyester curtain is the conforming intermediate output after the d
 
 Textile-finishing wastewater is the separately measured aqueous waste stream leaving washing, bleaching, rinsing, or chemical finishing. Keep separately managed high-load streams as additional atomic waste rows in the foreground package.
 
+Source basis — per kg finished-curtain output.
+
 - Selected flow: Wastewater from wet finishing of polyester curtains
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass discharged or transferred from the applicable finishing lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -408,13 +430,15 @@ Textile-finishing wastewater is the separately measured aqueous waste stream lea
 
 The curtain entering final inspection is the internal assembled output or, when applicable, the output of in-house finishing. Its accepted transfer mass establishes the final process input.
 
+Source basis — per kg accepted finished-curtain output.
+
 - Selected flow: Assembled woven polyester curtain
 - Flow property / unit: Mass / kg
 - Amount rule: Record the measured curtain mass entering final inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished-curtain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 - Sources: `ilo-garment-supply-chain-2021`
@@ -428,7 +452,7 @@ Low-voltage alternating current powers inspection tables, folding, sealing, labe
 - Amount rule: Record metered electricity attributable to final inspection and packaging for the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity_records`
@@ -443,7 +467,7 @@ Low-density polyethylene foil crosses the packaging boundary when it wraps or ba
 - Amount rule: Record measured PE-LD film mass consumed by the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -458,7 +482,7 @@ Corrugated board boxes cross the packaging boundary when used as shipping contai
 - Amount rule: Record measured corrugated-box mass consumed by the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -476,12 +500,14 @@ Corrugated board boxes cross the packaging boundary when used as shipping contai
 
 The accepted finished curtain is released after inspection and is the product flow to which the complete foreground inventory is normalized. Its net mass excludes PE-LD film and corrugated boxes.
 
+Output measurement — Record net measured mass of accepted finished product released at the factory gate.
+
 - Selected flow: Curtains (including drapes) and interior blinds, curtain or bed valances `e25f1284-93c9-4898-960e-3a91f026451b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Record net measured mass of accepted finished product released at the factory gate.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
@@ -498,7 +524,7 @@ A finished curtain that fails final inspection is recorded as a separate waste f
 - Amount rule: Record measured mass sent from final inspection to disposal or external recovery, by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -521,13 +547,13 @@ A finished curtain that fails final inspection is recorded as a separate waste f
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `material_cutting`; `sewing_assembly`; `inspection_packaging` | Fabric, panels, thread, heading tape, eyelets and packaging components | Receiving, issue, return, stock and verified unit-mass records | material identity; composition; lot; gross issue; return; count; verified unit mass; net consumed mass | Calibrated scale plus controlled inventory records; eyelet mass may use counted items and verified mean unit mass | kg | Each production lot | Complete reporting period | All included manufacturing lines | Sum net consumed mass by row and lot; reconcile issues less returns to physical stock movement | Calibration records; lot traceability; stock reconciliation; unit-mass test record |
-| `cp_process_electricity_records` | `material_cutting`; `sewing_assembly`; `wet_finishing`; `inspection_packaging` | Low-voltage electricity | Process-submeter record | meter id; opening reading; closing reading; kWh; process id; lot; operating interval; allocation driver if shared | Calibrated submeter; documented physical allocation only when a dedicated submeter is unavailable | kWh | Each lot or meter interval | Complete reporting period | All included processes | Difference of validated readings, assigned to process and lot; no double counting across processes | Meter calibration; reading log; allocation worksheet; electricity invoice reconciliation |
-| `cp_water_records` | `wet_finishing` | Process water and textile-finishing wastewater | Inlet and outlet meter records | meter id; opening reading; closing reading; volume or mass; density conversion if used; lot; discharge route | Calibrated water and effluent meters with documented conversion to mass where required | kg | Each finishing lot or meter interval | Complete reporting period | All included wet-finishing lines and discharge points | Aggregate inlet and outlet separately by lot; retain water-balance reconciliation | Meter calibration; water-balance check; discharge log; laboratory record where relevant |
-| `cp_chemical_issue_records` | `wet_finishing` | Sodium hydroxide and hydrogen peroxide | Batch recipe, issue and concentration records | chemical identity; CAS or specification; supplier; formulation mass; active concentration; returned mass; lot | Controlled recipe and stock issue records reconciled to supplier specification or safety data sheet | kg active substance | Each finishing batch | Complete reporting period | Every included finishing recipe and line | Formulation mass × verified active mass fraction, less documented return | Supplier specification; safety data sheet; batch sheet; stock reconciliation |
-| `cp_steam_records` | `wet_finishing` | Purchased saturated steam | Steam-meter record | meter id; opening reading; closing reading; steam mass; pressure; condensate return; lot | Calibrated steam meter and supplier record | kg | Each finishing lot or meter interval | Complete reporting period | All included steam users | Difference of validated readings assigned to the applicable finishing lot | Meter calibration; supplier invoice; pressure log; condensate record |
-| `cp_waste_mass_records` | `material_cutting`; `inspection_packaging` | Textile cutting scrap and rejected finished curtains | Waste scale and transfer record | waste identity; source process; lot; gross mass; tare; net mass; destination; rework status | Calibrated scale at generation or dispatch, reconciled to transfer documentation | kg | Each waste transfer | Complete reporting period | All included waste generation points | Sum net waste mass by row, lot and destination; exclude material retained as stock or internal rework | Scale calibration; transfer note; destination receipt; rework log |
-| `cp_production_output_records` | `sewing_assembly`; `wet_finishing`; `inspection_packaging` | Intermediate and accepted finished-product outputs | Production and inspection records | product id; lot; subtype; qualifiers; gross mass; packaging mass; net product mass; accepted quantity; rejected quantity | Calibrated scale linked to production and final-inspection release records | kg | Each production lot | Complete reporting period | All included product lines | Sum accepted net product mass; keep packaging and rejected product separate | Scale calibration; inspection release; product specification; lot genealogy |
+| `cp_material_mass_records` | `material_cutting`; `sewing_assembly`; `inspection_packaging` | Fabric, panels, thread, heading tape, eyelets and packaging components | Receiving, issue, return, stock and verified unit-mass records | material identity; composition; lot; gross issue; return; count; verified unit mass; net consumed mass | Calibrated scale plus controlled inventory records; eyelet mass may use counted items and verified mean unit mass. Sum net consumed mass by row and lot; reconcile issues less returns to physical stock movement | kg | Each production lot | Complete reporting period | All included manufacturing lines | per 1 kg reference flow | Calibration records; lot traceability; stock reconciliation; unit-mass test record |
+| `cp_process_electricity_records` | `material_cutting`; `sewing_assembly`; `wet_finishing`; `inspection_packaging` | Low-voltage electricity | Process-submeter record | meter id; opening reading; closing reading; kWh; process id; lot; operating interval; allocation driver if shared | Calibrated submeter; documented physical allocation only when a dedicated submeter is unavailable. Difference of validated readings, assigned to process and lot; no double counting across processes | kWh | Each lot or meter interval | Complete reporting period | All included processes | per 1 kg reference flow | Meter calibration; reading log; allocation worksheet; electricity invoice reconciliation |
+| `cp_water_records` | `wet_finishing` | Process water and textile-finishing wastewater | Inlet and outlet meter records | meter id; opening reading; closing reading; volume or mass; density conversion if used; lot; discharge route | Calibrated water and effluent meters with documented conversion to mass where required. Aggregate inlet and outlet separately by lot; retain water-balance reconciliation | kg | Each finishing lot or meter interval | Complete reporting period | All included wet-finishing lines and discharge points | per 1 kg reference flow | Meter calibration; water-balance check; discharge log; laboratory record where relevant |
+| `cp_chemical_issue_records` | `wet_finishing` | Sodium hydroxide and hydrogen peroxide | Batch recipe, issue and concentration records | chemical identity; CAS or specification; supplier; formulation mass; active concentration; returned mass; lot | Controlled recipe and stock issue records reconciled to supplier specification or safety data sheet. Formulation mass × verified active mass fraction, less documented return | kg active substance | Each finishing batch | Complete reporting period | Every included finishing recipe and line | per 1 kg reference flow | Supplier specification; safety data sheet; batch sheet; stock reconciliation |
+| `cp_steam_records` | `wet_finishing` | Purchased saturated steam | Steam-meter record | meter id; opening reading; closing reading; steam mass; pressure; condensate return; lot | Calibrated steam meter and supplier record. Difference of validated readings assigned to the applicable finishing lot | kg | Each finishing lot or meter interval | Complete reporting period | All included steam users | per 1 kg reference flow | Meter calibration; supplier invoice; pressure log; condensate record |
+| `cp_waste_mass_records` | `material_cutting`; `inspection_packaging` | Textile cutting scrap and rejected finished curtains | Waste scale and transfer record | waste identity; source process; lot; gross mass; tare; net mass; destination; rework status | Calibrated scale at generation or dispatch, reconciled to transfer documentation. Sum net waste mass by row, lot and destination; exclude material retained as stock or internal rework | kg | Each waste transfer | Complete reporting period | All included waste generation points | per 1 kg reference flow | Scale calibration; transfer note; destination receipt; rework log |
+| `cp_production_output_records` | `sewing_assembly`; `wet_finishing`; `inspection_packaging` | Intermediate and accepted finished-product outputs | Production and inspection records | product id; lot; subtype; qualifiers; gross mass; packaging mass; net product mass; accepted quantity; rejected quantity | Calibrated scale linked to production and final-inspection release records. Sum accepted net product mass; keep packaging and rejected product separate | kg | Each production lot | Complete reporting period | All included product lines | per 1 kg reference flow | Scale calibration; inspection release; product specification; lot genealogy |
 
 ### Calculation Rules
 
@@ -537,6 +563,7 @@ A finished curtain that fails final inspection is recorded as a separate waste f
 | `calc_active_chemical_mass` | Sodium hydroxide and hydrogen peroxide formulations | active-substance-equivalent mass = net formulation mass × verified active mass fraction | formulation issue; formulation return; active mass fraction | kg active substance | `eu-textiles-bat-2022-2508` |
 | `calc_reference_normalization` | All inventory exchanges | normalized exchange = reporting-period exchange ÷ accepted net finished-product mass | exchange amount; accepted net finished-product mass | exchange amount per 1 kg reference product | `iso-14044-2006`; `iso-tr-14049-2012` |
 | `calc_textile_mass_balance` | Cutting through final inspection | Reconcile purchased textile and trim inputs with accepted product, measured intermediate stock change, textile waste, rejected product, and retained rework; investigate and disclose residual differences. | material inputs; product outputs; waste outputs; stock change; retained rework | mass-balance reconciliation | `iso-14044-2006`; `eu-textiles-bat-2022-2508` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

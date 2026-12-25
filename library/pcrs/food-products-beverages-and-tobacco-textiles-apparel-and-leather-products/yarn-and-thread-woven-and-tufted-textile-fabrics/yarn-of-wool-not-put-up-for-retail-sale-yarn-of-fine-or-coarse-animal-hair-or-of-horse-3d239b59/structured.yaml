@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net dry-conditioned yarn at the declared mill gate"
   how_well: "conforms to the declared fibre composition, spinning system, yarn count, twist or gimp construction, moisture or conditioning basis, colour state, and winding form"
   how_long_or_cycle: "one completed production batch through the declared yarn-manufacturing gate"
-  reference_flow_link: "Reference amount and Tiangong product flow below"
+  reference_flow_link: "saleable_yarn_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "every purchased fibre, electricity supply, steam or heat supply, chemical, winding support, and other product input requires an upstream dataset or an explicit unresolved identity disclosure"
   disclosure: "declare fibre origin and species, recycled content when present, preparation state, included process route, shared-utility allocation, recovery destinations, waste treatment destinations, and excluded operations"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Yarn of wool, not put up for retail sale, yarn of fine or coarse animal hair or of horse hair (including gimped horsehair yarn), whether or not put up for retail sale"
     uuid: "e4318719-55db-447b-8b6d-08a745a3dfb5"
@@ -131,14 +131,14 @@ process_inventory:
           flow_ref:
             uuid: "bc0047e4-c6e8-4758-b86e-887af8a1f176"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Greasy shorn wool is recorded only when the reporting facility performs raw-wool scouring."
+          description: "Greasy shorn wool is recorded only when the reporting facility performs raw-wool scouring. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "measured net greasy-wool mass entering the scouring batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -152,14 +152,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Water supplied to the scouring bowls and rinsing steps is recorded as one product input."
+          description: "Water supplied to the scouring bowls and rinsing steps is recorded as one product input. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "metered or tank-balance water supplied to the scouring batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -171,14 +171,14 @@ process_inventory:
           name: "Non-ionic wool-scouring detergent formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The actual non-ionic wool-scouring detergent formulation is recorded separately from every other scouring chemical."
+          description: "The actual non-ionic wool-scouring detergent formulation is recorded separately from every other scouring chemical. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "issued mass from batch formulation and stock records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -190,14 +190,14 @@ process_inventory:
           name: "Electricity, medium voltage, grid supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Grid electricity crossing the scouring process boundary is recorded for the declared medium-voltage supply scenario."
+          description: "Grid electricity crossing the scouring process boundary is recorded for the declared medium-voltage supply scenario. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "metered electricity or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -209,14 +209,14 @@ process_inventory:
           name: "Steam, purchased from a natural-gas-fired industrial boiler"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Purchased steam is recorded only when this natural-gas-fired industrial supply scenario crosses the scouring boundary."
+          description: "Purchased steam is recorded only when this natural-gas-fired industrial supply scenario crosses the scouring boundary. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "metered steam mass or supplier invoice allocated to the scouring batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -236,14 +236,14 @@ process_inventory:
           flow_ref:
             uuid: "1f286780-8831-47b4-88dd-582d6b7f8947"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Scoured wool is the cleaned fibre output transferred to carding, combing, or an upstream/downstream dataset boundary."
+          description: "Scoured wool is the cleaned fibre output transferred to carding, combing, or an upstream/downstream dataset boundary. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "measured net scoured-wool mass on the declared moisture basis"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -255,14 +255,14 @@ process_inventory:
           name: "Wool grease (lanolin)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Recovered wool grease is recorded as one co-product only when it is physically recovered and leaves for beneficial use."
+          description: "Recovered wool grease is recorded as one co-product only when it is physically recovered and leaves for beneficial use. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "measured recovered mass accepted as saleable or usable wool grease"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -275,14 +275,14 @@ process_inventory:
           name: "Untreated wool-scouring wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Untreated wastewater leaving scouring for treatment is recorded separately from sludge, recovered grease, or recycled internal water."
+          description: "Untreated wastewater leaving scouring for treatment is recorded separately from sludge, recovered grease, or recycled internal water. Source basis — per 1 kg scoured wool output."
           amount:
             expression: "metered discharge mass or volume converted with a documented density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg scoured wool output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_scouring_batch_records
@@ -308,7 +308,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -329,7 +329,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -348,7 +348,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -368,7 +368,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -389,7 +389,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -408,7 +408,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -430,7 +430,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -451,13 +451,13 @@ process_inventory:
           flow_ref:
             uuid: "e4318719-55db-447b-8b6d-08a745a3dfb5"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The output is the net yarn mass that satisfies the reference-flow qualifiers at the declared mill gate."
+          description: "The output is the net yarn mass that satisfies the reference-flow qualifiers at the declared mill gate. Measurement basis — measured net yarn mass after excluding winding cores and outer packaging, normalized to 1 kg reference output. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "measured net yarn mass after excluding winding cores and outer packaging, normalized to 1 kg reference output"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -479,7 +479,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -506,7 +506,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -527,7 +527,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -546,7 +546,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -565,7 +565,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -586,7 +586,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -613,7 +613,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net finished yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -633,7 +633,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -673,36 +673,36 @@ dataset_production:
       flow_role: "all scouring inputs and outputs"
       record_type: "batch record, meter record, stock issue, invoice, weighbridge record, discharge record"
       raw_fields: "batch_id; start/end time; input and output flow identity; gross, tare, and net mass; moisture basis; water meter; electricity meter; steam meter or invoice; detergent issue; grease recovery; wastewater quantity; waste destination"
-      collection_method: "reconcile signed production, utility, stock, and discharge records to one batch identifier"
+      collection_method: "reconcile signed production, utility, stock, and discharge records to one batch identifier. sum verified records, allocate shared meters with the documented causal driver, then normalize to measured scoured-wool output"
       unit: "kg, kWh, or declared source unit"
       frequency: "each scouring batch and each relevant meter period"
       temporal_coverage: "dates spanning the declared reporting period"
       site_scope: "every included scouring line and shared utility boundary"
-      aggregation_rule: "sum verified records, allocate shared meters with the documented causal driver, then normalize to measured scoured-wool output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration status; invoice or stock reconciliation; batch sign-off; missing-record log"
     - protocol_id: cp_spinning_batch_records
       process_id: "fibre_preparation_spinning_winding"
       flow_role: "all fibre-preparation, spinning, winding, product, and waste exchanges"
       record_type: "batch record, stock issue, meter record, core issue, product weighment, waste weighment"
       raw_fields: "batch_id; fibre species and composition; spinning system; yarn count; twist; input mass and moisture; electricity; steam; process water; lubricant issue; core mass; net yarn mass; waste mass and destination"
-      collection_method: "link production orders, meters, stock records, product weighments, and waste records to the same yarn batch"
+      collection_method: "link production orders, meters, stock records, product weighments, and waste records to the same yarn batch. sum verified records, subtract tare and core mass from reference yarn, allocate shared utilities with the documented driver, then normalize to net yarn output"
       unit: "kg, kWh, or declared source unit"
       frequency: "each production batch and each relevant meter period"
       temporal_coverage: "dates spanning the declared reporting period"
       site_scope: "every included carding, combing, drawing, spinning, twisting, gimping, and winding line"
-      aggregation_rule: "sum verified records, subtract tare and core mass from reference yarn, allocate shared utilities with the documented driver, then normalize to net yarn output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and meter calibration; composition certificate; production-order closure; stock and waste reconciliation"
     - protocol_id: cp_wet_finishing_batch_records
       process_id: "yarn_wet_finishing"
       flow_role: "all yarn wet-finishing inputs and outputs"
       record_type: "recipe, batch record, stock issue, meter record, product weighment, discharge record"
       raw_fields: "batch_id; unfinished-yarn mass; recipe chemical identities and issued masses; water; electricity; steam; finished-yarn mass; colour state; wastewater quantity; treatment destination"
-      collection_method: "reconcile recipe, stock, meter, product, and discharge records to one wet-finishing batch"
+      collection_method: "reconcile recipe, stock, meter, product, and discharge records to one wet-finishing batch. sum verified records, allocate shared utilities with the documented driver, then normalize to net finished-yarn output"
       unit: "kg, kWh, or declared source unit"
       frequency: "each wet-finishing batch and each relevant meter period"
       temporal_coverage: "dates spanning the declared reporting period"
       site_scope: "every included yarn washing, dyeing, rinsing, and finishing line"
-      aggregation_rule: "sum verified records, allocate shared utilities with the documented driver, then normalize to net finished-yarn output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "recipe approval; scale and meter calibration; stock reconciliation; colour and product release record; discharge record"
   calculation_rules:
     - id: normalize_mass_exchange
@@ -751,6 +751,25 @@ dataset_production:
       output: "signed mass-reconciliation record"
       source_ids:
         - eu-pef-recommendation-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use saleable_yarn_output at spinning and winding release. If yarn is wet-finished before sale use finished_yarn_output at the declared moisture condition. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference yarn"
@@ -853,19 +872,19 @@ data_sources:
     used_for: "functional-unit, system-boundary, completeness, company-specific data, allocation, data-quality, and validation rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:37e49071ed48d75fad4d1420734c9b767875b83d5605bd581ca3fda216f1609c"
+  source_sha256: "sha256:5f60cdf65dfbf0f03404349c4d4ea2892234c6d4c7807c5ddc35a3a2fcfd2a61"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5479"
+    - unit_id: "normative_5686"
       family: "system_boundary"
       span:
         start:
-          offset: 5479
-          line: 57
+          offset: 5686
+          line: 61
           column: 1
         end:
-          offset: 8399
-          line: 81
+          offset: 8606
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary starts at receipt of the declared prepared fibre or wool top. It starts at receipt of greasy shorn wool only when raw-wool scouring is performed within the foreground system. It ends with net saleable yarn on its declared winding support at the mill gate. The boundary includes material losses, recovered fibre, process water, utilities, auxiliaries, winding supports, direct wastes, wastewaters, and measured direct elementary flows of every included foreground process.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | received prepared fibre or wool top; greasy shorn wool only for an included foreground scouring route |\n| starting_condition_role | disclosed product input to the first foreground process |\n| product_classification_scope | CPC 3.0 subclass 26340 at the output gate; upstream fibre inputs retain their own product identities |\n| recursive_input_rule | an unfinished yarn input that is already within CPC 26340 remains an explicit product input with its own upstream dataset and stage qualifier; it is not silently merged with the reference output |\n| upstream_dataset_requirement | every purchased fibre, electricity supply, steam or heat supply, chemical, winding support, and other product input requires an upstream dataset or an explicit unresolved identity disclosure |\n| disclosure | declare fibre origin and species, recycled content when present, preparation state, included process route, shared-utility allocation, recovery destinations, waste treatment destinations, and excluded operations |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_route` | foreground yarn production | Include carding or combing as applicable, drawing and blending, spinning, twisting or gimping when applicable, winding, conditioning, and all direct exchanges controlled by the reporting facility. | `eu-jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`; `wiedemann-recycled-wool-lca-2022` |\n| `boundary_conditional_scouring` | raw-wool scouring | Include scouring only when greasy wool is received and scoured within the declared foreground gate; otherwise require an upstream dataset for the received prepared fibre. | `eu-jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508` |\n| `boundary_conditional_wet_finishing` | yarn wet finishing | Include yarn washing, dyeing, or finishing only when it is required to produce the declared saleable yarn and is controlled within the foreground gate. | `eu-jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508` |\n| `boundary_no_hidden_extensions` | all included processes | Add each actual chemical, colourant, salt, fuel, packaging component, waste, wastewater, and direct emission as its own atomic exchange; do not represent an unlisted group or selector as one flow. | `eu-pef-recommendation-2021-2279` |\n\n"
       headings:
@@ -884,12 +903,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5479
-              line: 57
+              offset: 5686
+              line: 61
               column: 1
             end:
-              offset: 5500
-              line: 57
+              offset: 5707
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -904,16 +923,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29500"
+    - unit_id: "normative_30044"
       family: "allocation"
       span:
         start:
-          offset: 29500
-          line: 525
+          offset: 30044
+          line: 549
           column: 1
         end:
-          offset: 30917
-          line: 534
+          offset: 31461
+          line: 558
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | all multifunctional foreground operations | Subdivide by production line, batch, or process step and use directly measured relationships before applying allocation. | `eu-pef-recommendation-2021-2279` |\n| `allocation_shared_utilities` | shared electricity, steam, water, and auxiliaries | Allocate shared records using a documented causal driver such as metered consumption, machine operating time, or batch mass; disclose the driver and retain the unallocated source record. | `eu-pef-recommendation-2021-2279` |\n| `allocation_recovered_wool_grease` | scoured wool and recovered wool grease | Keep recovered wool grease as an explicit output. If subdivision and causal assignment cannot resolve shared burdens, apply and disclose a justified physical or economic allocation basis and report a sensitivity case; do not hide the output through a net credit. | `eu-pef-recommendation-2021-2279`; `eu-textiles-bat-2022-2508` |\n| `allocation_spinning_waste` | recovered or disposed wool spinning waste | Record the full waste mass and destination. Any recycling or avoided-product credit belongs to the declared downstream modelling method and must not be embedded in the foreground exchange amount. | `eu-pef-recommendation-2021-2279`; `wiedemann-recycled-wool-lca-2022` |\n\n"
       headings:
@@ -932,12 +951,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29500
-              line: 525
+              offset: 30044
+              line: 549
               column: 1
             end:
-              offset: 29540
-              line: 525
+              offset: 30084
+              line: 549
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -952,16 +971,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37715"
+    - unit_id: "normative_39355"
       family: "validation"
       span:
         start:
-          offset: 37715
-          line: 565
+          offset: 39355
+          line: 591
           column: 1
         end:
-          offset: 40436
-          line: 579
+          offset: 42076
+          line: 605
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The reference product UUID is `e4318719-55db-447b-8b6d-08a745a3dfb5`, its type is Product flow, its CPC leaf is 26340, its reference property is Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, and the normalized amount is 1 kg net yarn. | `unsd-cpc-3-0-26340` |\n| `validate_required_qualifiers` | reference yarn | Reject a data package that omits fibre species, composition, spinning route, yarn count, twist or gimp construction, moisture basis, colour state, winding form, geography, reporting period, or foreground gate. | `unsd-cpc-3-0-26340` |\n| `validate_atomic_inventory` | process inventory | Reject any inventory card that combines multiple fibres, chemicals, electricity scenarios, steam or heat supplies, fuels, packaging components, wastes, wastewaters, or elementary flows, or that uses a selector or placeholder as the selected flow. | `eu-pef-recommendation-2021-2279` |\n| `validate_non_wool_route` | fine animal-hair, coarse animal-hair, or horsehair yarn | Require one species-specific prepared-fibre input per actual fibre; reject use of Scoured Wool, Wool Top, or a collective animal-hair identity as a proxy. | `unsd-cpc-3-0-26340` |\n| `validate_unresolved_identity` | rows without a confirmed flow UUID | Treat validation as inconclusive until each used unresolved row is bound to one state_code 100 Tiangong flow with matching type, name semantics, property, and unit; do not copy a rejected candidate UUID. |  |\n| `validate_foreground_amounts` | all inventory amounts | Require collected records or calculations linked to a collection protocol. Reject an AI estimate, an uncited default, or a literature value presented as a measured foreground amount. | `eu-pef-recommendation-2021-2279` |\n| `validate_route_completeness` | included foreground processes | Confirm every required process and every applicable conditional process is present, actual recipe chemicals are separate rows, shared utilities are allocated transparently, and all waste and wastewater destinations are declared. | `eu-jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508` |\n| `validate_mass_reconciliation` | each included process | Require a signed mass reconciliation and disclosure of every unresolved imbalance, moisture adjustment, stock change, recovered output, and waste stream. | `eu-pef-recommendation-2021-2279` |\n| `validate_allocation` | multifunctional operations | Require subdivision or a documented causal driver first; where residual allocation remains, require the selected basis, justification, and sensitivity disclosure. | `eu-pef-recommendation-2021-2279` |\n\n"
       headings:
@@ -980,12 +999,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37715
-              line: 565
+              offset: 39355
+              line: 591
               column: 1
             end:
-              offset: 37737
-              line: 565
+              offset: 39377
+              line: 591
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1004,285 +1023,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5479"
+      unit_id: "normative_5686"
       source_span:
         start:
-          offset: 5502
-          line: 59
+          offset: 5709
+          line: 63
           column: 1
         end:
-          offset: 5997
-          line: 59
+          offset: 6204
+          line: 63
           column: 496
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_foreground_route"
       identity_kind: "explicit"
-      unit_id: "normative_5479"
+      unit_id: "normative_5686"
       source_span:
         start:
-          offset: 7184
-          line: 76
+          offset: 7391
+          line: 80
           column: 1
         end:
-          offset: 7538
-          line: 76
+          offset: 7745
+          line: 80
           column: 355
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_conditional_scouring"
       identity_kind: "explicit"
-      unit_id: "normative_5479"
+      unit_id: "normative_5686"
       source_span:
         start:
-          offset: 7539
-          line: 77
+          offset: 7746
+          line: 81
           column: 1
         end:
-          offset: 7826
-          line: 77
+          offset: 8033
+          line: 81
           column: 288
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_conditional_wet_finishing"
       identity_kind: "explicit"
-      unit_id: "normative_5479"
+      unit_id: "normative_5686"
       source_span:
         start:
-          offset: 7827
-          line: 78
+          offset: 8034
+          line: 82
           column: 1
         end:
-          offset: 8101
-          line: 78
+          offset: 8308
+          line: 82
           column: 275
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_no_hidden_extensions"
       identity_kind: "explicit"
-      unit_id: "normative_5479"
+      unit_id: "normative_5686"
       source_span:
         start:
-          offset: 8102
-          line: 79
+          offset: 8309
+          line: 83
           column: 1
         end:
-          offset: 8397
-          line: 79
+          offset: 8604
+          line: 83
           column: 296
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_29500"
+      unit_id: "normative_30044"
       source_span:
         start:
-          offset: 29613
-          line: 529
+          offset: 30157
+          line: 553
           column: 1
         end:
-          offset: 29848
-          line: 529
+          offset: 30392
+          line: 553
           column: 236
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_29500"
+      unit_id: "normative_30044"
       source_span:
         start:
-          offset: 29849
-          line: 530
+          offset: 30393
+          line: 554
           column: 1
         end:
-          offset: 30159
-          line: 530
+          offset: 30703
+          line: 554
           column: 311
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_wool_grease"
       identity_kind: "explicit"
-      unit_id: "normative_29500"
+      unit_id: "normative_30044"
       source_span:
         start:
-          offset: 30160
-          line: 531
+          offset: 30704
+          line: 555
           column: 1
         end:
-          offset: 30569
-          line: 531
+          offset: 31113
+          line: 555
           column: 410
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_spinning_waste"
       identity_kind: "explicit"
-      unit_id: "normative_29500"
+      unit_id: "normative_30044"
       source_span:
         start:
-          offset: 30570
-          line: 532
+          offset: 31114
+          line: 556
           column: 1
         end:
-          offset: 30915
-          line: 532
+          offset: 31459
+          line: 556
           column: 346
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 37810
-          line: 569
+          offset: 39450
+          line: 595
           column: 1
         end:
-          offset: 38119
-          line: 569
+          offset: 39759
+          line: 595
           column: 310
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 38120
-          line: 570
+          offset: 39760
+          line: 596
           column: 1
         end:
-          offset: 38406
-          line: 570
+          offset: 40046
+          line: 596
           column: 287
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 38407
-          line: 571
+          offset: 40047
+          line: 597
           column: 1
         end:
-          offset: 38743
-          line: 571
+          offset: 40383
+          line: 597
           column: 337
     - pointer: "/validation_rules/3"
       rule_id: "validate_non_wool_route"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 38744
-          line: 572
+          offset: 40384
+          line: 598
           column: 1
         end:
-          offset: 39011
-          line: 572
+          offset: 40651
+          line: 598
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "validate_unresolved_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 39012
-          line: 573
+          offset: 40652
+          line: 599
           column: 1
         end:
-          offset: 39292
-          line: 573
+          offset: 40932
+          line: 599
           column: 281
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_amounts"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 39293
-          line: 574
+          offset: 40933
+          line: 600
           column: 1
         end:
-          offset: 39571
-          line: 574
+          offset: 41211
+          line: 600
           column: 279
     - pointer: "/validation_rules/6"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 39572
-          line: 575
+          offset: 41212
+          line: 601
           column: 1
         end:
-          offset: 39927
-          line: 575
+          offset: 41567
+          line: 601
           column: 356
     - pointer: "/validation_rules/7"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 39928
-          line: 576
+          offset: 41568
+          line: 602
           column: 1
         end:
-          offset: 40178
-          line: 576
+          offset: 41818
+          line: 602
           column: 251
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 40179
-          line: 577
+          offset: 41819
+          line: 603
           column: 1
         end:
-          offset: 40434
-          line: 577
+          offset: 42074
+          line: 603
           column: 256
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5479"
+      unit_id: "normative_5686"
       source_span:
         start:
-          offset: 5479
-          line: 57
+          offset: 5686
+          line: 61
           column: 1
         end:
-          offset: 5500
-          line: 57
+          offset: 5707
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5479"
+      unit_id: "normative_5686"
       source_span:
         start:
-          offset: 6025
-          line: 63
+          offset: 6232
+          line: 67
           column: 1
         end:
-          offset: 7091
-          line: 70
+          offset: 7298
+          line: 74
           column: 229
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29500"
+      unit_id: "normative_30044"
       source_span:
         start:
-          offset: 29500
-          line: 525
+          offset: 30044
+          line: 549
           column: 1
         end:
-          offset: 29540
-          line: 525
+          offset: 30084
+          line: 549
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37715"
+      unit_id: "normative_39355"
       source_span:
         start:
-          offset: 37715
-          line: 565
+          offset: 39355
+          line: 591
           column: 1
         end:
-          offset: 37737
-          line: 565
+          offset: 39377
+          line: 591
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1291,5 +1310,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:37e49071ed48d75fad4d1420734c9b767875b83d5605bd581ca3fda216f1609c"
-  generated_content_sha256: "sha256:d9fea2dda9791d3828f2f385b663e36ece017ed446f2528d054141587e3e379c"
+    sha256: "sha256:5f60cdf65dfbf0f03404349c4d4ea2892234c6d4c7807c5ddc35a3a2fcfd2a61"
+  generated_content_sha256: "sha256:520509fe2c86567b3b7f508e4b35d2609e40eeeb289984f1667a1b8376e75a70"

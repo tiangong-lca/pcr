@@ -37,7 +37,7 @@ The PCR excludes coconut cultivation, harvest, dehusking, shelling, and copra dr
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Coconut oil, crude `8b18e824-f237-4a70-9127-ddabde706d15` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -103,7 +103,7 @@ Dried coconut kernel crosses the foreground boundary at receipt. Supplier ticket
 - Amount rule: measured net received mass accepted for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
@@ -126,7 +126,7 @@ Electricity used for receiving, conveying, cleaning, size reduction, and conditi
 - Amount rule: measured or allocated net purchased electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_by_process`
@@ -149,13 +149,15 @@ Electricity used for receiving, conveying, cleaning, size reduction, and conditi
 
 Prepared copra is an internal intermediate; record its measured mass and moisture without assigning an external product credit.
 
+Source basis — per preparation-process output.
+
 - Selected flow: Prepared copra, internal intermediate (candidate; Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred to pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per preparation-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
 
@@ -170,7 +172,7 @@ Stones, metal, dirt, spoiled copra, and other removed material are recorded by d
 - Amount rule: measured reject mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_emissions`
@@ -195,7 +197,7 @@ Direct dust after any capture system is reported as an elementary emission; capt
 - Amount rule: measured release or calculated value from measured exhaust flow, concentration, and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residuals_emissions`
@@ -219,13 +221,15 @@ Direct dust after any capture system is reported as an elementary emission; capt
 
 The internal prepared-copra transfer must match the output of `copra_receiving_preparation` over the same lot balance.
 
+Source basis — per mechanical-extraction output.
+
 - Selected flow: Prepared copra, internal intermediate (candidate; Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: transferred mass from preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per mechanical-extraction output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
 
@@ -238,7 +242,7 @@ Electricity for presses, conveyors, pumps, and associated controls is recorded f
 - Amount rule: measured or allocated net purchased electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_by_process`
@@ -260,7 +264,7 @@ Fuel or purchased steam used to heat or condition copra before or during pressin
 - Amount rule: measured fuel lower-heating-value input or metered purchased steam energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_by_process`
@@ -286,13 +290,15 @@ Fuel or purchased steam used to heat or condition copra before or during pressin
 
 Pressed oil is an internal intermediate transferred to clarification or combined with solvent-extracted oil.
 
+Source basis — per mechanical-extraction output.
+
 - Selected flow: Crude coconut oil, internal intermediate `8b18e824-f237-4a70-9127-ddabde706d15`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass transferred from pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per mechanical-extraction output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
 
@@ -305,7 +311,7 @@ Pressed cake is reported as a co-product when sold or transferred for beneficial
 - Amount rule: measured mass and destination status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
@@ -333,13 +339,15 @@ Pressed cake is reported as a co-product when sold or transferred for beneficial
 
 This internal flow is included only for mills that extract residual oil from pressed cake.
 
+Source basis — per solvent-recovery process output.
+
 - Selected flow: Coconut press cake, internal intermediate (candidate; Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass charged to the extractor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per solvent-recovery process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
 
@@ -352,7 +360,7 @@ Make-up solvent crossing the facility boundary is recorded separately from recov
 - Amount rule: purchased or tank-balanced make-up solvent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
@@ -375,7 +383,7 @@ Record electricity and thermal energy for extraction, miscella distillation, des
 - Amount rule: measured carrier-specific energy converted to MJ with conversion factors retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_by_process`
@@ -398,7 +406,7 @@ Net make-up and process water are recorded separately from recirculated cooling 
 - Amount rule: measured net make-up water crossing the facility boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -424,13 +432,15 @@ Net make-up and process water are recorded separately from recirculated cooling 
 
 Recovered crude oil is an internal intermediate transferred to final clarification or blending.
 
+Source basis — per solvent-recovery process output.
+
 - Selected flow: Crude coconut oil, internal intermediate `8b18e824-f237-4a70-9127-ddabde706d15`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net recovered oil transferred
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per solvent-recovery process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
 
@@ -443,7 +453,7 @@ Meal or cake leaving solvent recovery is reported as a co-product only when it m
 - Amount rule: measured mass by specification and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
@@ -468,7 +478,7 @@ Wastewater from solvent-water separation, equipment cleaning, and related route 
 - Amount rule: measured discharged mass or volume with density stated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -493,7 +503,7 @@ Fugitive and channelled releases are quantified by measurement or a reconciled s
 - Amount rule: measured release or reconciled solvent-balance result by release pathway
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
@@ -517,13 +527,15 @@ Fugitive and channelled releases are quantified by measurement or a reconciled s
 
 Pressed and, when applicable, solvent-extracted crude-oil streams are reconciled before clarification.
 
+Source basis — per clarification-process output.
+
 - Selected flow: Crude coconut oil, internal intermediate `8b18e824-f237-4a70-9127-ddabde706d15`
 - Flow property / unit: Mass / kg
 - Amount rule: measured combined mass entering clarification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per clarification-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
 
@@ -536,7 +548,7 @@ Electricity for pumps, settling or centrifugation, filtration, and storage is re
 - Amount rule: measured or allocated net purchased electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_by_process`
@@ -558,7 +570,7 @@ Filter aid or other consumables are recorded when they cross the foreground boun
 - Amount rule: measured issued mass by material type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_quality`
@@ -583,12 +595,14 @@ Filter aid or other consumables are recorded when they cross the foreground boun
 
 This is the quantitative reference flow. It is the net, unrefined crude coconut oil mass dispatched after clarification or filtration and storage.
 
+Output measurement — fixed reference output after measured lot normalization.
+
 - Selected flow: Coconut oil, crude `8b18e824-f237-4a70-9127-ddabde706d15`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output after measured lot normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-210-1999`
@@ -604,7 +618,7 @@ Retained solids, oil-bearing filter cake, and spent filter media are reported by
 - Amount rule: measured residue mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude coconut oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_emissions`
@@ -634,11 +648,11 @@ Retained solids, oil-bearing filter cake, and spent filter media are reported by
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_quality` | all mapped processes | copra, intermediates, oil, cake or meal, filter aid | weighbridge tickets, scale logs, tank gauges, transfer records, laboratory certificates | timestamp; lot_id; material_id; gross_mass; tare_mass; net_mass; moisture; impurities; FFA_or_acid_value; origin; destination; instrument_id | calibrated weighing or tank gauging with representative sampling and stated test method | kg; mass %; declared test unit | each receipt, transfer, and dispatch lot | at least one representative production year or complete declared campaign | each included mill and production line | reconcile opening stock + receipts - closing stock - transfers by lot and normalize to net dispatched oil | calibration records; sampling plan; laboratory method; stock reconciliation |
-| `cp_energy_by_process` | all mapped processes | electricity, fuel, and purchased steam | meters, fuel invoices, boiler logs, run-time records | timestamp; process_id; carrier; meter_start; meter_end; fuel_mass_or_volume; heating_value; steam_mass; allocation_driver | submetering preferred; otherwise documented engineering allocation from shared meters | kWh; MJ; kg carrier | monthly and each production campaign | same period as product output | each included line; shared utility boundary declared | subtract exports, retain conversion factors, and allocate shared utilities by causal driver | meter calibration; invoices; fuel specification; allocation worksheet |
-| `cp_water_balance` | solvent_oil_recovery and cleaning operations | make-up water, recirculated water, wastewater | water meters, tank records, discharge meters | timestamp; source; make_up_volume; recirculated_volume; discharge_volume; density; treatment_destination | meter boundary-crossing water and identify internal recycle separately | m3; kg | monthly and each production campaign | same period as product output | each included mill and discharge point | net make-up and discharge are separately normalized; internal recirculation is memo information | meter calibration; water-balance reconciliation; discharge record |
-| `cp_solvent_balance` | solvent_oil_recovery | make-up solvent, recovered solvent, transfers, destruction, releases | purchase records, tank levels, recovery meters, stack tests, leak records | solvent_identity; opening_stock; receipts; closing_stock; recovered_recycle; offsite_transfer; destroyed_mass; measured_air_release; unexplained_loss | closed campaign mass balance supplemented by measured release-pathway data | kg | each campaign and monthly reconciliation | complete solvent-route operating period | each extraction and recovery system | reconcile all solvent inputs, inventories, recycle, transfers, destruction, and releases; do not assign all make-up to air | calibrated tank or flow meters; purchase records; leak survey; stack-test report; signed balance |
-| `cp_residuals_emissions` | all mapped processes | rejects, wastes, residues, dust, direct releases | waste tickets, scales, stack tests, exhaust logs, treatment manifests | timestamp; row_id; mass; concentration; exhaust_flow; operating_time; destination; treatment; recovery_status | weigh residuals and calculate releases from measured concentration × flow × operating time where applicable | kg; mg/Nm3; Nm3/h; h | each shipment and monitoring event | same period as product output | each included source and destination | aggregate by row and destination, then normalize to dispatched oil | calibration; laboratory report; chain-of-custody or waste manifest |
+| `cp_material_mass_quality` | all mapped processes | copra, intermediates, oil, cake or meal, filter aid | weighbridge tickets, scale logs, tank gauges, transfer records, laboratory certificates | timestamp; lot_id; material_id; gross_mass; tare_mass; net_mass; moisture; impurities; FFA_or_acid_value; origin; destination; instrument_id | calibrated weighing or tank gauging with representative sampling and stated test method. reconcile opening stock + receipts - closing stock - transfers by lot and normalize to net dispatched oil | kg; mass %; declared test unit | each receipt, transfer, and dispatch lot | at least one representative production year or complete declared campaign | each included mill and production line | per 1 kg reference flow | calibration records; sampling plan; laboratory method; stock reconciliation |
+| `cp_energy_by_process` | all mapped processes | electricity, fuel, and purchased steam | meters, fuel invoices, boiler logs, run-time records | timestamp; process_id; carrier; meter_start; meter_end; fuel_mass_or_volume; heating_value; steam_mass; allocation_driver | submetering preferred; otherwise documented engineering allocation from shared meters. subtract exports, retain conversion factors, and allocate shared utilities by causal driver | kWh; MJ; kg carrier | monthly and each production campaign | same period as product output | each included line; shared utility boundary declared | per 1 kg reference flow | meter calibration; invoices; fuel specification; allocation worksheet |
+| `cp_water_balance` | solvent_oil_recovery and cleaning operations | make-up water, recirculated water, wastewater | water meters, tank records, discharge meters | timestamp; source; make_up_volume; recirculated_volume; discharge_volume; density; treatment_destination | meter boundary-crossing water and identify internal recycle separately. net make-up and discharge are separately normalized; internal recirculation is memo information | m3; kg | monthly and each production campaign | same period as product output | each included mill and discharge point | per 1 kg reference flow | meter calibration; water-balance reconciliation; discharge record |
+| `cp_solvent_balance` | solvent_oil_recovery | make-up solvent, recovered solvent, transfers, destruction, releases | purchase records, tank levels, recovery meters, stack tests, leak records | solvent_identity; opening_stock; receipts; closing_stock; recovered_recycle; offsite_transfer; destroyed_mass; measured_air_release; unexplained_loss | closed campaign mass balance supplemented by measured release-pathway data. reconcile all solvent inputs, inventories, recycle, transfers, destruction, and releases; do not assign all make-up to air | kg | each campaign and monthly reconciliation | complete solvent-route operating period | each extraction and recovery system | per 1 kg reference flow | calibrated tank or flow meters; purchase records; leak survey; stack-test report; signed balance |
+| `cp_residuals_emissions` | all mapped processes | rejects, wastes, residues, dust, direct releases | waste tickets, scales, stack tests, exhaust logs, treatment manifests | timestamp; row_id; mass; concentration; exhaust_flow; operating_time; destination; treatment; recovery_status | weigh residuals and calculate releases from measured concentration × flow × operating time where applicable. aggregate by row and destination, then normalize to dispatched oil | kg; mg/Nm3; Nm3/h; h | each shipment and monitoring event | same period as product output | each included source and destination | per 1 kg reference flow | calibration; laboratory report; chain-of-custody or waste manifest |
 | `cp_coproduct_value` | mechanical_oil_extraction and solvent_oil_recovery | allocation drivers for oil, cake, and meal | sales invoices, transfer prices, quantity records | product_id; quantity; specification; net_price; currency; date; destination; internal_transfer_basis | collect comparable mill-gate values net of separable downstream handling | kg; currency/kg | each transaction; summarized monthly | representative 12-month period or justified campaign | each included mill | calculate quantity-weighted net value using one currency and price basis | invoice sample; currency conversion; price-basis review |
 
 ### Calculation Rules
@@ -650,6 +664,7 @@ Retained solids, oil-bearing filter cake, and spent filter media are reported by
 | `calc_direct_air_release` | Measured dust or solvent releases | released mass = concentration × dry or wet exhaust flow × operating time, with reference conditions and unit conversions documented | concentration; exhaust flow; operating time | kg released by pathway | `eu-jrc-fdm-bref-2019` |
 | `calc_solvent_reconciliation` | Solvent route | unexplained solvent loss = opening stock + receipts - closing stock - off-site transfers - documented destruction; report measured air/water/waste pathways separately and reconcile, without forcing the entire difference to air | solvent balance fields | kg solvent by fate and unexplained difference | `eu-jrc-fdm-bref-2019` |
 | `calc_economic_allocation` | Joint oil and saleable cake or meal | product value share = quantity × consistent net mill-gate price / sum of quantity × net price for all co-products; apply shares only after subdivision has been exhausted | product quantities; comparable prices; currency basis | allocation factors summing to 1 | `iso-14044-2006`; `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

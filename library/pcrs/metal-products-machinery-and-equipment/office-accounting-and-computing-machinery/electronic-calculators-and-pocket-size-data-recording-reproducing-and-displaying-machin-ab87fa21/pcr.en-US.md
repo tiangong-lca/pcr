@@ -37,7 +37,7 @@ The PCR excludes cash registers, accounting machines, point-of-sale terminals, a
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Electronic calculators and pocket-size data recording, reproducing and displaying machines with calculating functions `1ac055b2-f5e3-46e4-9d11-31402df2ed75` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ Record the mass of purchased populated board assemblies consumed in released and
 - Amount rule: measured net mass issued to the assembly line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
@@ -116,7 +116,7 @@ Record the mass of calculator LCD modules consumed in released and rejected prod
 - Amount rule: measured or bill-of-materials mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
@@ -131,7 +131,7 @@ Record only the finished keypad component crossing the assembly boundary; do not
 - Amount rule: measured or bill-of-materials mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
@@ -146,7 +146,7 @@ Record the finished ABS enclosure component received for assembly, not ABS resin
 - Amount rule: measured or bill-of-materials mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
@@ -161,7 +161,7 @@ Record purchased electricity metered or allocated to component installation, fin
 - Amount rule: metered electricity or documented allocation from an assembly-area meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_electricity`
@@ -179,12 +179,14 @@ Record purchased electricity metered or allocated to component installation, fin
 
 Record net conforming product mass released after functional testing, excluding packaging.
 
+Output measurement — 1 kg reference product.
+
 - Selected flow: Electronic calculators and pocket-size data recording, reproducing and displaying machines with calculating functions `1ac055b2-f5e3-46e4-9d11-31402df2ed75`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -200,7 +202,7 @@ Record rejected assembled calculators when they leave the foreground process as 
 - Amount rule: measured mass of rejected assembled units sent to waste treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_waste_mass`
@@ -223,7 +225,7 @@ Record this row only for calculator models receiving a new primary button-cell b
 - Amount rule: measured installed battery mass including the cell casing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product for applicable models
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
@@ -256,7 +258,7 @@ Record this row only for calculator models receiving a monocrystalline-silicon p
 - Amount rule: counted cells installed in released and rejected production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming unpackaged finished product for applicable models
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_power_component_count`
@@ -286,15 +288,17 @@ No co-product is expected from calculator assembly. If a site reports a saleable
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom_mass` | `calculator_final_assembly`; `button_cell_installation` | mass of each purchased component consumed | approved bill of materials, receiving record, issue record and component mass measurement | model_id; supplier_part_id; component_flow; unit_mass; issued_quantity; returned_quantity; rejected_quantity; scale_id | Reconcile approved BOM with material issues and returns; verify unit mass by calibrated weighing | kg | each production lot, aggregated monthly | complete reporting period | all lines producing covered models at the declared site | sum net issued mass by atomic component and divide by net conforming output mass | BOM revision, purchase/issue records, scale calibration and reconciliation sign-off |
-| `cp_assembly_electricity` | `calculator_final_assembly` | electricity for assembly and functional testing | meter readings and equipment operating records | meter_id; opening_reading; closing_reading; meter_unit; covered_equipment; operating_time; allocation_driver; excluded_loads | Read dedicated meter or allocate an assembly-area meter using documented operating time | meter unit and MJ after validated conversion | at least monthly | complete reporting period | declared assembly and testing equipment | subtract excluded loads, apply documented causal allocation and divide by net conforming output mass | meter identification, reading log, conversion record and allocation worksheet |
+| `cp_component_bom_mass` | `calculator_final_assembly`; `button_cell_installation` | mass of each purchased component consumed | approved bill of materials, receiving record, issue record and component mass measurement | model_id; supplier_part_id; component_flow; unit_mass; issued_quantity; returned_quantity; rejected_quantity; scale_id | Reconcile approved BOM with material issues and returns; verify unit mass by calibrated weighing. sum net issued mass by atomic component and divide by net conforming output mass | kg | each production lot, aggregated monthly | complete reporting period | all lines producing covered models at the declared site | per 1 kg reference flow | BOM revision, purchase/issue records, scale calibration and reconciliation sign-off |
+| `cp_assembly_electricity` | `calculator_final_assembly` | electricity for assembly and functional testing | meter readings and equipment operating records | meter_id; opening_reading; closing_reading; meter_unit; covered_equipment; operating_time; allocation_driver; excluded_loads | Read dedicated meter or allocate an assembly-area meter using documented operating time. subtract excluded loads, apply documented causal allocation and divide by net conforming output mass | meter unit and MJ after validated conversion | at least monthly | complete reporting period | declared assembly and testing equipment | per 1 kg reference flow | meter identification, reading log, conversion record and allocation worksheet |
 | `cp_finished_product_mass` | `calculator_final_assembly` | conforming unpackaged finished product | release quantity and verified net unit mass | model_id; released_quantity; sampled_unit_mass; packaging_tare; scale_id; release_status | Weigh unpackaged product samples by model and reconcile with released quantities | kg | each model and reporting period | complete reporting period | declared production site | sum released quantity multiplied by verified net unit mass | release records, sampling plan, scale calibration and tare record |
-| `cp_reject_waste_mass` | `calculator_final_assembly` | rejected finished calculator waste | reject and waste-disposition records | model_id; reject_quantity; measured_mass; rework_return; disposition; waste_ticket | Weigh assembled rejects leaving the process and exclude units returned to in-period rework | kg | each waste shipment or production lot | complete reporting period | declared production site | sum disposed reject mass and divide by net conforming output mass | reject log, weighing record and waste-transfer evidence |
-| `cp_power_component_count` | `photovoltaic_cell_installation` | installed photovoltaic-cell count | approved BOM and released/rejected unit counts | model_id; power_configuration; cells_per_unit; released_quantity; rejected_quantity; BOM_revision | Multiply verified cells per unit by units assembled for applicable models | Item(s) | each production lot, aggregated monthly | complete reporting period | all applicable covered models | sum installed cell count and divide by net conforming output mass | BOM approval, route declaration and production-count reconciliation |
+| `cp_reject_waste_mass` | `calculator_final_assembly` | rejected finished calculator waste | reject and waste-disposition records | model_id; reject_quantity; measured_mass; rework_return; disposition; waste_ticket | Weigh assembled rejects leaving the process and exclude units returned to in-period rework. sum disposed reject mass and divide by net conforming output mass | kg | each waste shipment or production lot | complete reporting period | declared production site | per 1 kg reference flow | reject log, weighing record and waste-transfer evidence |
+| `cp_power_component_count` | `photovoltaic_cell_installation` | installed photovoltaic-cell count | approved BOM and released/rejected unit counts | model_id; power_configuration; cells_per_unit; released_quantity; rejected_quantity; BOM_revision | Multiply verified cells per unit by units assembled for applicable models. sum installed cell count and divide by net conforming output mass | Item(s) | each production lot, aggregated monthly | complete reporting period | all applicable covered models | per 1 kg reference flow | BOM approval, route declaration and production-count reconciliation |
 
 ### Calculation Rules
 

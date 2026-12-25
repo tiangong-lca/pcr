@@ -33,11 +33,11 @@ Route-specific operations are conditional. A dataset shall not add freezing, dry
 | How much | 1 kg net mass of the declared crab product |
 | How well | Conforms to the declared preservation route, shell state, product specification, and applicable food-safety controls |
 | How long or cycle | One production lot through factory-gate release; storage duration declared |
-| reference_flow_link | The reference product flow below realizes the functional unit |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Crabs, frozen, dried, salted or in brine `43cd42a0-2692-4f75-b26d-223ae1ddc8f3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ Route-specific operations are conditional. A dataset shall not add freezing, dry
 | Required qualifiers | preservation route; crab species or commercial grouping; shell state; raw/uncooked state; origin and upstream dataset reference; incoming state; glaze applied and glaze mass if any; brine present and brine formulation/mass if any; legal net-mass convention; product moisture or salt specification where relevant; storage temperature and duration; packaging format; facility, geography, and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference product flow below realizes the functional unit
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -98,13 +102,15 @@ The foreground begins when raw or previously chilled/frozen crab and auxiliary m
 
 Record supplier or landing mass and the declared incoming state as the upstream product input.
 
+Source basis — per kg prepared crab output.
+
 - Selected flow: Crabs, raw or previously chilled/frozen
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted lot mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
 - Sources: `unsd-cpc-3-0`
@@ -113,13 +119,15 @@ Record supplier or landing mass and the declared incoming state as the upstream 
 
 Record potable water crossing the process boundary for washing or preparation.
 
+Source basis — per kg prepared crab output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured or allocated meter volume converted using documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Range: Provisional water-use QA screen
@@ -135,13 +143,15 @@ Record potable water crossing the process boundary for washing or preparation.
 
 Record purchased or on-site produced ice used to hold product condition.
 
+Source basis — per kg prepared crab output.
+
 - Selected flow: Ice
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue or production mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Range: Provisional ice-use QA screen
@@ -165,13 +175,15 @@ Record purchased or on-site produced ice used to hold product condition.
 
 Calculate prepared crab mass from measured batch outputs before preservation.
 
+Source basis — process output.
+
 - Selected flow: Prepared uncooked crab
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
 
@@ -181,13 +193,15 @@ Calculate prepared crab mass from measured batch outputs before preservation.
 
 Record shells, damaged product, rejected material, and other residuals separately by destination and waste/co-product status.
 
+Source basis — per kg prepared crab output.
+
 - Selected flow: Crab preparation residuals
 - Flow property / unit: Mass / kg
 - Amount rule: measured residual mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_wastewater`
 
@@ -195,13 +209,15 @@ Record shells, damaged product, rejected material, and other residuals separatel
 
 Record discharged water and its treatment destination; characterize relevant load where monitored.
 
+Source basis — per kg prepared crab output.
+
 - Selected flow: Wastewater from seafood preparation
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge or documented water-balance calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residuals_wastewater`
 
@@ -217,13 +233,15 @@ Record discharged water and its treatment destination; characterize relevant loa
 
 Carry the measured prepared crab into the declared route without duplicating upstream preparation.
 
+Source basis — per kg preserved crab output.
+
 - Selected flow: Prepared uncooked crab
 - Flow property / unit: Mass / kg
 - Amount rule: transferred batch mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg preserved crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
 
@@ -231,13 +249,15 @@ Carry the measured prepared crab into the declared route without duplicating ups
 
 Record food-grade salt only for dry-salted or brined routes, including salt used to prepare brine.
 
+Source basis — per kg preserved crab output.
+
 - Selected flow: Sodium chloride, food grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured salt issued minus documented recovered unused salt; zero for routes without salt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg preserved crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_materials_controls`
 - Sources: `codex-cxc-52-2003`
@@ -254,13 +274,15 @@ Record food-grade salt only for dry-salted or brined routes, including salt used
 
 Record water used for brine, glazing, or route cleaning separately by purpose; zero where absent.
 
+Source basis — per kg preserved crab output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated from batch recipe and meters
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg preserved crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_materials_controls`
 - Sources: `codex-cxc-52-2003`
@@ -269,13 +291,15 @@ Record water used for brine, glazing, or route cleaning separately by purpose; z
 
 Record route equipment electricity, including freezing or drying auxiliaries actually used.
 
+Source basis — per kg preserved crab output.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or documented equipment allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg preserved crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Range: Provisional electricity-use QA screen
@@ -291,13 +315,15 @@ Record route equipment electricity, including freezing or drying auxiliaries act
 
 Record fuel or supplied heat for drying or other actual route heating; zero when absent.
 
+Source basis — per kg preserved crab output.
+
 - Selected flow: Thermal energy
 - Flow property / unit: Energy / MJ
 - Amount rule: metered heat or fuel quantity converted with documented heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg preserved crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
 - Range: Provisional thermal-energy QA screen
@@ -321,13 +347,15 @@ Record fuel or supplied heat for drying or other actual route heating; zero when
 
 Record output after the declared route and keep glaze, free brine, moisture, and salt accounting explicit.
 
+Source basis — process output.
+
 - Selected flow: Crabs, frozen, dried, salted or in brine
 - Flow property / unit: Mass / kg
 - Amount rule: measured preserved-product mass before storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
 - Sources: `codex-cxc-52-2003`
@@ -338,13 +366,15 @@ Record output after the declared route and keep glaze, free brine, moisture, and
 
 Record rejected crab, spent brine or salt, cleaning wastewater, and route residues separately by material and destination in the foreground records.
 
+Source basis — per kg preserved crab output.
+
 - Selected flow: Preservation residuals and wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge and residual mass, disaggregated in source records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg preserved crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_wastewater`
 - Range: Provisional combined discharge QA screen
@@ -368,13 +398,15 @@ Record rejected crab, spent brine or salt, cleaning wastewater, and route residu
 
 Record preserved crab transferred to route-appropriate storage.
 
+Source basis — per kg stored preserved crab output.
+
 - Selected flow: Crabs, frozen, dried, salted or in brine
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg stored preserved crab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
 
@@ -382,12 +414,14 @@ Record preserved crab transferred to route-appropriate storage.
 
 Record electricity allocated from metered storage energy using occupancy, mass-time, or another disclosed causal driver.
 
+Source basis — per kg stored product and declared storage duration.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: metered storage electricity allocated by documented mass-time or causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stored product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigeration`
@@ -404,13 +438,15 @@ Record electricity allocated from metered storage energy using occupancy, mass-t
 
 Record release mass after route-appropriate storage and separately record storage losses.
 
+Source basis — process output.
+
 - Selected flow: Crabs, frozen, dried, salted or in brine
 - Flow property / unit: Mass / kg
 - Amount rule: measured storage-release mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
 
@@ -422,12 +458,14 @@ Record release mass after route-appropriate storage and separately record storag
 
 Record refrigerant species and calculated loss only for equipment serving the included route or storage.
 
+Source basis — per kg stored product and declared storage duration.
+
 - Selected flow: Refrigerant emission, species-specific
 - Flow property / unit: Mass / kg
 - Amount rule: documented refrigerant balance allocated by disclosed causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stored product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigeration`
@@ -447,7 +485,7 @@ Record the preserved product transferred into final packaging.
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
@@ -461,7 +499,7 @@ Record each primary, secondary, and tertiary packaging material separately in so
 - Amount rule: measured issue minus returned unused material, disaggregated by material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -486,12 +524,14 @@ Record each primary, secondary, and tertiary packaging material separately in so
 
 This is the sole quantitative reference output; packaging is excluded from its net mass.
 
+Output measurement — fixed reference amount of 1 kg measured net product mass.
+
 - Selected flow: Crabs, frozen, dried, salted or in brine `43cd42a0-2692-4f75-b26d-223ae1ddc8f3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg measured net product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -506,7 +546,7 @@ Record trim, rejects, and damaged packaging separately by material and destinati
 - Amount rule: measured packaging waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -528,12 +568,12 @@ Record trim, rejects, and damaged packaging separately by material and destinati
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass` | `receipt_preparation`; `route_preservation`; `route_storage`; `packaging_dispatch` | Crab inputs, transfers, outputs, glaze/free-brine mass, and losses | Scale tickets and batch records | batch_id; route; species/grouping; shell_state; incoming_state; gross_mass; tare; net_crab_mass; glaze_mass; free_brine_mass; output_mass; timestamp; scale_id | Calibrated scales and reconciled batch records | kg | Each lot and transfer | Representative continuous 12-month period or complete seasonal campaign | All facilities and lines in scope | Sum by homogeneous route and normalize to released net reference-product mass | Calibration certificates, signed batch records, and reconciliation |
-| `cp_utilities` | `receipt_preparation`; `route_preservation` | Water, ice, electricity, fuel, and supplied heat | Meter, invoice, and equipment log | meter_id; opening; closing; unit; period; batch_id; equipment; runtime; allocation_driver; heating_value_basis | Submeter first; otherwise documented causal allocation from facility meters | kg; m3; kWh; MJ; fuel unit | Per batch where metered, otherwise at least monthly | Same representative period as production | All included equipment | Convert units explicitly, allocate by causal driver, and normalize to process output | Meter calibration, invoices, runtime logs, and allocation workbook |
-| `cp_route_materials_controls` | `route_preservation` | Salt, brine, glaze, route time/temperature, drying, and concentration controls | Recipe, issue, sensor, and HACCP records | route; salt_mass; water_mass; brine_mass; concentration; glaze_mass; start_time; end_time; temperature_series; drying_condition; corrective_action | Weigh ingredients and retain validated control records for the actual route | kg; concentration unit; °C; h | Each batch | Complete study period | Each route and line | Keep routes separate; calculate recipe inputs and summarize validated controls by batch | Calibrated instruments, approved recipe, HACCP verification, and corrective-action log |
-| `cp_residuals_wastewater` | `receipt_preparation`; `route_preservation` | Residuals, rejects, spent brine/salt, wastewater, and treatment | Weights, discharge meter, manifests, and analyses | stream_id; material; mass_or_volume; destination; waste_or_coproduct_status; treatment; water_quality_parameter; result; period | Direct weighing/metering; documented water balance only where direct measurement is unavailable | kg; m3; parameter-specific | Each batch or shipment; wastewater at least monthly | Same representative period as production | All included discharge points | Sum by stream and destination; normalize to process output | Waste manifests, meter checks, laboratory reports, and balance reconciliation |
-| `cp_storage_refrigeration` | `route_storage` | Storage energy, duration, conditions, refrigerant charge/top-up/recovery/loss | Meter, warehouse, temperature, and maintenance records | storage_zone; product_mass; entry_time; exit_time; temperature_series; electricity; refrigerant_species; opening_charge; top_up; recovered; closing_charge; service_event | Meter storage energy; calculate mass-time; reconcile refrigerant balance | kWh; kg; kg·day; °C | Continuous temperature; monthly energy; every service event | Same representative period as production | Every included storage zone and refrigeration system | Allocate energy and refrigerant balance by disclosed causal driver, preferably mass-time and equipment service | Meter checks, temperature logs, inventory records, and service certificates |
-| `cp_packaging` | `packaging_dispatch` | Packaging inputs and packaging waste | Bill of materials, issue, return, and waste records | material_id; material_type; issued_mass; returned_mass; packed_units; net_product_mass; waste_mass; recycled_content | Reconcile material issues and returns by packaging format | kg | Each format and production period | Same representative period as production | All packaging lines in scope | Net used packaging and waste by material per kg net reference product | Supplier specification, inventory reconciliation, and scale checks |
+| `cp_batch_mass` | `receipt_preparation`; `route_preservation`; `route_storage`; `packaging_dispatch` | Crab inputs, transfers, outputs, glaze/free-brine mass, and losses | Scale tickets and batch records | batch_id; route; species/grouping; shell_state; incoming_state; gross_mass; tare; net_crab_mass; glaze_mass; free_brine_mass; output_mass; timestamp; scale_id | Calibrated scales and reconciled batch records. Sum by homogeneous route and normalize to released net reference-product mass | kg | Each lot and transfer | Representative continuous 12-month period or complete seasonal campaign | All facilities and lines in scope | per 1 kg reference flow | Calibration certificates, signed batch records, and reconciliation |
+| `cp_utilities` | `receipt_preparation`; `route_preservation` | Water, ice, electricity, fuel, and supplied heat | Meter, invoice, and equipment log | meter_id; opening; closing; unit; period; batch_id; equipment; runtime; allocation_driver; heating_value_basis | Submeter first; otherwise documented causal allocation from facility meters. Convert units explicitly, allocate by causal driver, and normalize to process output | kg; m3; kWh; MJ; fuel unit | Per batch where metered, otherwise at least monthly | Same representative period as production | All included equipment | per 1 kg reference flow | Meter calibration, invoices, runtime logs, and allocation workbook |
+| `cp_route_materials_controls` | `route_preservation` | Salt, brine, glaze, route time/temperature, drying, and concentration controls | Recipe, issue, sensor, and HACCP records | route; salt_mass; water_mass; brine_mass; concentration; glaze_mass; start_time; end_time; temperature_series; drying_condition; corrective_action | Weigh ingredients and retain validated control records for the actual route. Keep routes separate; calculate recipe inputs and summarize validated controls by batch | kg; concentration unit; °C; h | Each batch | Complete study period | Each route and line | per 1 kg reference flow | Calibrated instruments, approved recipe, HACCP verification, and corrective-action log |
+| `cp_residuals_wastewater` | `receipt_preparation`; `route_preservation` | Residuals, rejects, spent brine/salt, wastewater, and treatment | Weights, discharge meter, manifests, and analyses | stream_id; material; mass_or_volume; destination; waste_or_coproduct_status; treatment; water_quality_parameter; result; period | Direct weighing/metering; documented water balance only where direct measurement is unavailable. Sum by stream and destination; normalize to process output | kg; m3; parameter-specific | Each batch or shipment; wastewater at least monthly | Same representative period as production | All included discharge points | per 1 kg reference flow | Waste manifests, meter checks, laboratory reports, and balance reconciliation |
+| `cp_storage_refrigeration` | `route_storage` | Storage energy, duration, conditions, refrigerant charge/top-up/recovery/loss | Meter, warehouse, temperature, and maintenance records | storage_zone; product_mass; entry_time; exit_time; temperature_series; electricity; refrigerant_species; opening_charge; top_up; recovered; closing_charge; service_event | Meter storage energy; calculate mass-time; reconcile refrigerant balance. Allocate energy and refrigerant balance by disclosed causal driver, preferably mass-time and equipment service | kWh; kg; kg·day; °C | Continuous temperature; monthly energy; every service event | Same representative period as production | Every included storage zone and refrigeration system | per 1 kg reference flow | Meter checks, temperature logs, inventory records, and service certificates |
+| `cp_packaging` | `packaging_dispatch` | Packaging inputs and packaging waste | Bill of materials, issue, return, and waste records | material_id; material_type; issued_mass; returned_mass; packed_units; net_product_mass; waste_mass; recycled_content | Reconcile material issues and returns by packaging format. Net used packaging and waste by material per kg net reference product | kg | Each format and production period | Same representative period as production | All packaging lines in scope | per 1 kg reference flow | Supplier specification, inventory reconciliation, and scale checks |
 
 ### Calculation Rules
 
@@ -544,6 +584,7 @@ Record trim, rejects, and damaged packaging separately by material and destinati
 | `calc_water_balance` | Preparation and preservation | wastewater estimate = metered water and ice inputs + water in materials - water retained in product - measured evaporation - other documented outputs; use only when discharge is not directly metered | Water, ice, brine, product moisture, evaporation, outputs | Calculated wastewater mass |  |
 | `calc_refrigerant_balance` | Included refrigeration | loss = opening charge + top-ups - recovered refrigerant - closing charge, bounded at zero and reconciled to service records before allocation | Species-specific charge, top-up, recovery, closing inventory | Species-specific refrigerant loss |  |
 | `calc_allocation` | Unavoidable shared or multi-output inventory | Apply `alloc_subdivision_first`, then the documented physical causal factor, or economic factor only when physical causality is not justified; factors shall sum to one | Shared inventory; output quantities; causal parameter or prices | Allocated inventory and factors | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

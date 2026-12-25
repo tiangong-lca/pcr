@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net dry product mass, excluding any carrier, cone, wrap, pallet, or other packaging"
   how_well: "Meets the declared route, material origin, sericin condition where applicable, yarn construction, linear density or gut diameter, twist where applicable, and tensile-quality specification"
   how_long_or_cycle: "One production batch delivered at the factory gate; no use-stage duration is assigned to this intermediate product"
-  reference_flow_link: "reference_product"
+  reference_flow_link: "spun_silk_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_gate
@@ -61,7 +61,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "A geographically and technologically representative upstream dataset is required for every purchased input and utility; proxy use shall be disclosed and justified."
   disclosure: "Declare route, starting material, sericin condition, included mechanical and wet processes, gassing status, production geography and period, allocation method, and all unresolved or proxy identities."
 reference_flow_definition:
-  reference_amount: "1 kg net dry product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Spun Silk"
     uuid: "6c639604-29e8-44b6-be18-4e0ad97fdef8"
@@ -174,14 +174,14 @@ process_inventory:
           flow_ref:
             uuid: "343df125-d682-4ffa-8829-5fbc785bdbc9"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Raw silk crosses the foreground boundary for doubling, twisting, throwing and winding into filament yarn."
+          description: "Raw silk crosses the foreground boundary for doubling, twisting, throwing and winding into filament yarn. Source basis — per 1 kg net dry filament silk yarn output."
           amount:
             expression: "Weighed net dry or conditioned mass issued to the route, less returned unused material"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry filament silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filament_batch_records
@@ -193,14 +193,14 @@ process_inventory:
           name: "Electricity, medium voltage, grid supply at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity used by twisting, throwing, winding, ventilation and directly assigned auxiliary equipment is recorded separately from heat and fuel."
+          description: "Electricity used by twisting, throwing, winding, ventilation and directly assigned auxiliary equipment is recorded separately from heat and fuel. Source basis — per 1 kg net dry filament silk yarn output."
           amount:
             expression: "Route-assigned interval meter reading or documented submeter allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry filament silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filament_electricity_meter
@@ -217,14 +217,14 @@ process_inventory:
           name: "Silk filament yarn, thrown and wound"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The output is thrown or twisted filament silk yarn meeting the declared construction and linear-density specification."
+          description: "The output is thrown or twisted filament silk yarn meeting the declared construction and linear-density specification. Source basis — route output before packaging."
           amount:
             expression: "Weighed net dry or conditioned conforming output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "route output before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filament_batch_records
@@ -240,14 +240,14 @@ process_inventory:
           flow_ref:
             uuid: "e8fb97e6-a2ec-40d6-8dee-2cafe1a25106"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Silk offcuts and broken filament transferred as a usable input to another production system are recorded as this product output."
+          description: "Silk offcuts and broken filament transferred as a usable input to another production system are recorded as this product output. Source basis — per 1 kg net dry filament silk yarn output."
           amount:
             expression: "Weighed mass accepted for recovery and transferred out of the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry filament silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filament_batch_records
@@ -262,14 +262,14 @@ process_inventory:
           flow_ref:
             uuid: "690d2d6b-d573-4ab5-9e50-742a2ee12275"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Silk residues not accepted for recovery and sent to waste management are recorded separately from recovered silk waste."
+          description: "Silk residues not accepted for recovery and sent to waste management are recorded separately from recovered silk waste. Source basis — per 1 kg net dry filament silk yarn output."
           amount:
             expression: "Weighed mass crossing the waste-management boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry filament silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filament_batch_records
@@ -288,14 +288,14 @@ process_inventory:
           flow_ref:
             uuid: "e8fb97e6-a2ec-40d6-8dee-2cafe1a25106"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Silk waste is the route-specific raw material and is recorded as a product input when purchased or transferred for recovery."
+          description: "Silk waste is the route-specific raw material and is recorded as a product input when purchased or transferred for recovery. Source basis — per kg degummed silk fibre output."
           amount:
             expression: "Weighed received mass issued to the batch, corrected to the declared moisture basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg degummed silk fibre output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_batch_records
@@ -309,14 +309,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Water entering degumming, washing and rinsing is recorded as one water product input."
+          description: "Water entering degumming, washing and rinsing is recorded as one water product input. Source basis — per kg degummed silk fibre output."
           amount:
             expression: "Metered process-water mass, or metered volume converted with recorded water density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg degummed silk fibre output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_water_meter
@@ -330,14 +330,14 @@ process_inventory:
           flow_ref:
             uuid: "5462c2da-d3dd-41f0-a78f-51024d2d1a69"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Sodium carbonate is recorded only for a batch whose documented degumming recipe uses this specific alkali."
+          description: "Sodium carbonate is recorded only for a batch whose documented degumming recipe uses this specific alkali. Source basis — per kg degummed silk fibre output."
           amount:
             expression: "Net chemical mass issued to the batch from weighed issue records or supplier invoice reconciliation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg degummed silk fibre output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_batch_records
@@ -349,14 +349,14 @@ process_inventory:
           name: "Steam, 10 bar, supplied to plant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Steam crossing the process boundary for bath heating is recorded separately from electricity and fuel."
+          description: "Steam crossing the process boundary for bath heating is recorded separately from electricity and fuel. Source basis — per kg degummed silk fibre output."
           amount:
             expression: "Metered delivered steam mass assigned to the batch; declare pressure and condensate-return boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg degummed silk fibre output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_steam_meter
@@ -368,14 +368,14 @@ process_inventory:
           name: "Electricity, medium voltage, grid supply at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity used by bath circulation, washing, dressing, combing and directly assigned auxiliaries is recorded independently."
+          description: "Electricity used by bath circulation, washing, dressing, combing and directly assigned auxiliaries is recorded independently. Source basis — per kg degummed silk fibre output."
           amount:
             expression: "Route-assigned interval meter reading or documented submeter allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg degummed silk fibre output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_electricity_meter
@@ -392,14 +392,14 @@ process_inventory:
           name: "Degummed silk fibre"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The dressed fibre output has the route-declared portion of sericin and contaminants removed and is ready for drafting and spinning."
+          description: "The dressed fibre output has the route-declared portion of sericin and contaminants removed and is ready for drafting and spinning. Source basis — degumming and dressing batch output."
           amount:
             expression: "Weighed net dry or conditioned fibre mass transferred to spinning"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "degumming and dressing batch output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_batch_records
@@ -412,14 +412,14 @@ process_inventory:
           name: "Recovered sericin"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sericin isolated as a saleable product is recorded only when recovery, product quality and transfer are documented; dissolved sericin remaining in wastewater is not this product."
+          description: "Sericin isolated as a saleable product is recorded only when recovery, product quality and transfer are documented; dissolved sericin remaining in wastewater is not this product. Source basis — per kg degummed silk fibre output."
           amount:
             expression: "Weighed dry recovered sericin meeting the declared product specification"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg degummed silk fibre output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_batch_records
@@ -432,14 +432,14 @@ process_inventory:
           name: "Silk degumming wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "The sericin-bearing aqueous stream sent to on-site or off-site treatment is recorded as one route-specific waste flow."
+          description: "The sericin-bearing aqueous stream sent to on-site or off-site treatment is recorded as one route-specific waste flow. Source basis — per kg degummed silk fibre output."
           amount:
             expression: "Metered discharge mass, or measured volume converted with recorded density, assigned to the batch before treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg degummed silk fibre output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_batch_records
@@ -458,14 +458,14 @@ process_inventory:
           name: "Degummed silk fibre"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Degummed, dressed silk fibre crosses into drafting and spinning as one specific intermediate product."
+          description: "Degummed, dressed silk fibre crosses into drafting and spinning as one specific intermediate product. Source basis — per 1 kg net dry spun silk yarn output."
           amount:
             expression: "Weighed net dry or conditioned fibre mass issued to spinning"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_spinning_batch_records
@@ -477,14 +477,14 @@ process_inventory:
           name: "Electricity, medium voltage, grid supply at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity used by drafting, roving, spinning, plying, winding, ventilation and directly assigned auxiliary equipment is recorded independently."
+          description: "Electricity used by drafting, roving, spinning, plying, winding, ventilation and directly assigned auxiliary equipment is recorded independently. Source basis — per 1 kg net dry spun silk yarn output."
           amount:
             expression: "Route-assigned interval meter reading or documented submeter allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_spinning_electricity_meter
@@ -503,13 +503,13 @@ process_inventory:
           flow_ref:
             uuid: "6c639604-29e8-44b6-be18-4e0ad97fdef8"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The conforming output is the representative reference product for the silk-waste spinning route."
+          description: "The conforming output is the representative reference product for the silk-waste spinning route. Measurement basis — Weighed net dry or conditioned conforming output. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "Weighed net dry or conditioned conforming output"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "route output before packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -528,14 +528,14 @@ process_inventory:
           flow_ref:
             uuid: "690d2d6b-d573-4ab5-9e50-742a2ee12275"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Short fibres, neps and off-specification silk sent to waste management are recorded as one silk-waste flow."
+          description: "Short fibres, neps and off-specification silk sent to waste management are recorded as one silk-waste flow. Source basis — per 1 kg net dry spun silk yarn output."
           amount:
             expression: "Weighed mass crossing the waste-management boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_spinning_batch_records
@@ -555,14 +555,14 @@ process_inventory:
           flow_ref:
             uuid: "6c639604-29e8-44b6-be18-4e0ad97fdef8"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Spun silk yarn enters this optional process only when a fuel-gas flame is used to remove protruding fibres and neps."
+          description: "Spun silk yarn enters this optional process only when a fuel-gas flame is used to remove protruding fibres and neps. Source basis — per 1 kg net dry gassed spun silk yarn output."
           amount:
             expression: "Weighed net dry or conditioned input to the gassing line"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry gassed spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gassing_batch_records
@@ -576,14 +576,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Natural gas consumed by the gassing flame is recorded as one fuel input."
+          description: "Natural gas consumed by the gassing flame is recorded as one fuel input. Source basis — per 1 kg net dry gassed spun silk yarn output."
           amount:
             expression: "Metered or invoiced fuel mass assigned to the gassing line and production batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry gassed spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gassing_gas_meter
@@ -595,14 +595,14 @@ process_inventory:
           name: "Electricity, medium voltage, grid supply at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity used by the gassing machine, drive, controls and directly assigned extraction equipment is recorded separately from natural gas."
+          description: "Electricity used by the gassing machine, drive, controls and directly assigned extraction equipment is recorded separately from natural gas. Source basis — per 1 kg net dry gassed spun silk yarn output."
           amount:
             expression: "Line submeter reading or documented allocation from interval-meter records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry gassed spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gassing_electricity_meter
@@ -627,7 +627,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "route output before packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -643,14 +643,14 @@ process_inventory:
           flow_ref:
             uuid: "690d2d6b-d573-4ab5-9e50-742a2ee12275"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Captured burnt fibre, neps and off-specification silk sent to waste management are recorded as silk waste."
+          description: "Captured burnt fibre, neps and off-specification silk sent to waste management are recorded as silk waste. Source basis — per 1 kg net dry gassed spun silk yarn output."
           amount:
             expression: "Weighed captured material crossing the waste-management boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry gassed spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gassing_batch_records
@@ -665,14 +665,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Direct fossil carbon monoxide leaving the gassing process to unspecified air is recorded from route-specific monitoring or a validated site emission inventory."
+          description: "Direct fossil carbon monoxide leaving the gassing process to unspecified air is recorded from route-specific monitoring or a validated site emission inventory. Source basis — per 1 kg net dry gassed spun silk yarn output."
           amount:
             expression: "Measured or site-inventory mass emitted after abatement; no default factor is supplied by this PCR"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry gassed spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gassing_air_monitoring
@@ -685,14 +685,14 @@ process_inventory:
           name: "Particulate matter, <2.5 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct fine particulate matter not captured by the extraction or abatement system is recorded separately from captured silk waste."
+          description: "Direct fine particulate matter not captured by the extraction or abatement system is recorded separately from captured silk waste. Source basis — per 1 kg net dry gassed spun silk yarn output."
           amount:
             expression: "Measured emitted mass after abatement; no default factor is supplied by this PCR"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry gassed spun silk yarn output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gassing_air_monitoring
@@ -709,14 +709,14 @@ process_inventory:
           name: "Silkworm silk gland"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "A dissected Bombyx mori silk gland is the specific biological material entering the gut-forming route."
+          description: "A dissected Bombyx mori silk gland is the specific biological material entering the gut-forming route. Source basis — per 1 kg net dry silkworm gut output."
           amount:
             expression: "Weighed fresh gland mass issued to the forming batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry silkworm gut output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gut_batch_records
@@ -730,14 +730,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Water used to prepare the acid bath and rinse the formed gut is recorded separately from acetic acid."
+          description: "Water used to prepare the acid bath and rinse the formed gut is recorded separately from acetic acid. Source basis — per 1 kg net dry silkworm gut output."
           amount:
             expression: "Metered water mass, or metered volume converted with recorded water density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry silkworm gut output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gut_water_meter
@@ -751,14 +751,14 @@ process_inventory:
           flow_ref:
             uuid: "c7564d76-47c4-440c-9eb8-3242c38eeb1b"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Acetic acid in the conditioning bath is recorded as pure-acid-equivalent mass, distinct from bath water."
+          description: "Acetic acid in the conditioning bath is recorded as pure-acid-equivalent mass, distinct from bath water. Calculation — Solution mass multiplied by the supplier-certified acetic-acid mass fraction using calc_acetic_acid_active_mass. Source basis — per 1 kg net dry silkworm gut output."
           amount:
-            expression: "Solution mass multiplied by the supplier-certified acetic-acid mass fraction using calc_acetic_acid_active_mass"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry silkworm gut output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_gut_acid_records
@@ -782,7 +782,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "route output before packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -797,14 +797,14 @@ process_inventory:
           name: "Silkworm tissue waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Biological tissue remaining after silk-gland removal and sent to waste management is recorded as one specific waste stream."
+          description: "Biological tissue remaining after silk-gland removal and sent to waste management is recorded as one specific waste stream. Source basis — per 1 kg net dry silkworm gut output."
           amount:
             expression: "Weighed wet mass crossing the waste-management boundary, with dry-matter content retained when measured"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry silkworm gut output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gut_batch_records
@@ -816,14 +816,14 @@ process_inventory:
           name: "Spent silkworm-gut acetic-acid bath"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "The spent aqueous acetic-acid bath sent to treatment is recorded separately from biological tissue waste."
+          description: "The spent aqueous acetic-acid bath sent to treatment is recorded separately from biological tissue waste. Source basis — per 1 kg net dry silkworm gut output."
           amount:
             expression: "Measured bath mass discharged to treatment, or measured volume converted with recorded density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry silkworm gut output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gut_batch_records
@@ -863,180 +863,180 @@ dataset_production:
       flow_role: "material, product and silk-waste mass"
       record_type: "scale tickets and batch records"
       raw_fields: "batch_id; row_id; gross_mass; tare_mass; moisture_or_conditioning_basis; accepted_output_mass; recovered_mass; discarded_mass"
-      collection_method: "Calibrated scale linked to production and disposition records"
+      collection_method: "Calibrated scale linked to production and disposition records. Sum by row_id and batch; subtract tare and returned material; normalize with calc_normalize_reference"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Representative continuous 12-month period or all batches in the declared shorter period"
       site_scope: "All included filament-yarn lines"
-      aggregation_rule: "Sum by row_id and batch; subtract tare and returned material; normalize with calc_normalize_reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records, batch genealogy, recovery acceptance and waste transfer notes"
     - protocol_id: cp_filament_electricity_meter
       process_id: "silk_filament_yarn_forming"
       flow_role: "medium-voltage grid electricity"
       record_type: "interval meter or submeter"
       raw_fields: "meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh"
-      collection_method: "Calibrated meter; subtract documented non-route loads"
+      collection_method: "Calibrated meter; subtract documented non-route loads. Sum route kWh and allocate shared measured loads with disclosed driver"
       unit: "kWh"
       frequency: "Each interval and monthly reconciliation"
       temporal_coverage: "Same period as product batches"
       site_scope: "All included filament-yarn equipment"
-      aggregation_rule: "Sum route kWh and allocate shared measured loads with disclosed driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, bills and load-allocation worksheet"
     - protocol_id: cp_degumming_batch_records
       process_id: "silk_waste_degumming_dressing"
       flow_role: "silk waste, sodium carbonate, fibre output, recovered sericin and wastewater"
       record_type: "scale, recipe and batch records"
       raw_fields: "batch_id; row_id; gross_mass; tare_mass; moisture_basis; recipe_issue_mass; output_mass; wastewater_mass_or_volume; density; destination"
-      collection_method: "Calibrated scales and batch recipe/disposition records"
+      collection_method: "Calibrated scales and batch recipe/disposition records. Sum each row separately; convert wastewater volume only with recorded density"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Representative continuous 12-month period or all batches in the declared shorter period"
       site_scope: "All included degumming and dressing lines"
-      aggregation_rule: "Sum each row separately; convert wastewater volume only with recorded density"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, recipe approval, batch genealogy, discharge and transfer records"
     - protocol_id: cp_degumming_water_meter
       process_id: "silk_waste_degumming_dressing"
       flow_role: "process water"
       record_type: "water meter"
       raw_fields: "meter_id; opening_volume; closing_volume; density; batch_id; reused_water_mass"
-      collection_method: "Calibrated meter with batch assignment"
+      collection_method: "Calibrated meter with batch assignment. Fresh input only; report reused internal water separately without double counting"
       unit: "kg"
       frequency: "Each batch or metering interval"
       temporal_coverage: "Same period as degumming batches"
       site_scope: "All included wet-process lines"
-      aggregation_rule: "Fresh input only; report reused internal water separately without double counting"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration and water balance"
     - protocol_id: cp_degumming_steam_meter
       process_id: "silk_waste_degumming_dressing"
       flow_role: "supplied steam"
       record_type: "steam meter or supplier record"
       raw_fields: "meter_id; steam_mass; pressure; condensate_return_mass; batch_id"
-      collection_method: "Calibrated steam meter or reconciled supplier record"
+      collection_method: "Calibrated steam meter or reconciled supplier record. Sum delivered steam crossing the boundary; disclose condensate-return convention"
       unit: "kg"
       frequency: "Each batch or metering interval"
       temporal_coverage: "Same period as degumming batches"
       site_scope: "All included wet-process lines"
-      aggregation_rule: "Sum delivered steam crossing the boundary; disclose condensate-return convention"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, steam balance and invoice reconciliation"
     - protocol_id: cp_degumming_electricity_meter
       process_id: "silk_waste_degumming_dressing"
       flow_role: "medium-voltage grid electricity"
       record_type: "interval meter or submeter"
       raw_fields: "meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh"
-      collection_method: "Calibrated meter; subtract documented non-route loads"
+      collection_method: "Calibrated meter; subtract documented non-route loads. Sum route kWh and allocate shared measured loads with disclosed driver"
       unit: "kWh"
       frequency: "Each interval and monthly reconciliation"
       temporal_coverage: "Same period as degumming batches"
       site_scope: "All included wet-process and dressing equipment"
-      aggregation_rule: "Sum route kWh and allocate shared measured loads with disclosed driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, bills and allocation worksheet"
     - protocol_id: cp_spinning_batch_records
       process_id: "spun_silk_spinning"
       flow_role: "degummed fibre, spun silk and silk-waste mass"
       record_type: "scale tickets and batch records"
       raw_fields: "batch_id; row_id; gross_mass; tare_mass; moisture_or_conditioning_basis; accepted_output_mass; discarded_mass"
-      collection_method: "Calibrated scale linked to spinning and disposition records"
+      collection_method: "Calibrated scale linked to spinning and disposition records. Sum by row_id and batch; subtract tare; normalize with calc_normalize_reference"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Representative continuous 12-month period or all batches in the declared shorter period"
       site_scope: "All included spinning lines"
-      aggregation_rule: "Sum by row_id and batch; subtract tare; normalize with calc_normalize_reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, batch genealogy, quality release and waste transfer notes"
     - protocol_id: cp_spinning_electricity_meter
       process_id: "spun_silk_spinning"
       flow_role: "medium-voltage grid electricity"
       record_type: "interval meter or submeter"
       raw_fields: "meter_id; voltage; supplier; interval_start; interval_end; opening_kwh; closing_kwh; excluded_load_kwh"
-      collection_method: "Calibrated meter; subtract documented non-route loads"
+      collection_method: "Calibrated meter; subtract documented non-route loads. Sum route kWh and allocate shared measured loads with disclosed driver"
       unit: "kWh"
       frequency: "Each interval and monthly reconciliation"
       temporal_coverage: "Same period as spinning batches"
       site_scope: "All included spinning equipment"
-      aggregation_rule: "Sum route kWh and allocate shared measured loads with disclosed driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, bills and allocation worksheet"
     - protocol_id: cp_gassing_batch_records
       process_id: "spun_silk_gassing"
       flow_role: "yarn input, yarn output and captured silk waste"
       record_type: "scale tickets and batch records"
       raw_fields: "batch_id; row_id; gross_mass; tare_mass; conditioning_basis; accepted_output_mass; captured_waste_mass"
-      collection_method: "Calibrated scale linked to gassing and disposition records"
+      collection_method: "Calibrated scale linked to gassing and disposition records. Sum each row separately and normalize with calc_normalize_reference"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "All gassed batches in the declared period"
       site_scope: "All included gassing lines"
-      aggregation_rule: "Sum each row separately and normalize with calc_normalize_reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, batch genealogy, quality release and waste transfer notes"
     - protocol_id: cp_gassing_gas_meter
       process_id: "spun_silk_gassing"
       flow_role: "gaseous natural gas"
       record_type: "fuel meter or invoice"
       raw_fields: "meter_id; raw_volume_or_mass; temperature; pressure; conversion_factor; assigned_batch; supplier"
-      collection_method: "Calibrated meter or supplier record with site-specific conversion"
+      collection_method: "Calibrated meter or supplier record with site-specific conversion. Convert raw record to kg using retained measured conditions; allocate shared use with disclosed driver"
       unit: "kg"
       frequency: "Each interval and monthly reconciliation"
       temporal_coverage: "Same period as gassed batches"
       site_scope: "All included gassing burners"
-      aggregation_rule: "Convert raw record to kg using retained measured conditions; allocate shared use with disclosed driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, gas bills and conversion worksheet"
     - protocol_id: cp_gassing_electricity_meter
       process_id: "spun_silk_gassing"
       flow_role: "medium-voltage grid electricity"
       record_type: "interval meter or submeter"
       raw_fields: "meter_id; voltage; supplier; opening_kwh; closing_kwh; excluded_load_kwh"
-      collection_method: "Calibrated meter; subtract documented non-route loads"
+      collection_method: "Calibrated meter; subtract documented non-route loads. Sum route kWh and allocate shared measured loads with disclosed driver"
       unit: "kWh"
       frequency: "Each interval and monthly reconciliation"
       temporal_coverage: "Same period as gassed batches"
       site_scope: "Gassing drive, control and assigned extraction equipment"
-      aggregation_rule: "Sum route kWh and allocate shared measured loads with disclosed driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, bills and allocation worksheet"
     - protocol_id: cp_gassing_air_monitoring
       process_id: "spun_silk_gassing"
       flow_role: "carbon monoxide and fine particulate emissions"
       record_type: "stack or workplace-exhaust monitoring and operating log"
       raw_fields: "sampling_point; pollutant; concentration; gas_flow; duration; abatement_state; batch_id; detection_limit"
-      collection_method: "Accredited or documented site method applied downstream of included abatement"
+      collection_method: "Accredited or documented site method applied downstream of included abatement. Calculate emitted mass from measured concentration, flow and duration; report below-detection treatment"
       unit: "kg"
       frequency: "Representative operating campaigns and after material change"
       temporal_coverage: "Covers normal, start-up and shut-down conditions in the declared period"
       site_scope: "Every included gassing exhaust"
-      aggregation_rule: "Calculate emitted mass from measured concentration, flow and duration; report below-detection treatment"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Method, calibration, detection limits, lab report and operating log"
     - protocol_id: cp_gut_batch_records
       process_id: "silkworm_gut_forming"
       flow_role: "silk gland, gut product, tissue waste and spent acidic bath"
       record_type: "scale, bath and batch records"
       raw_fields: "batch_id; row_id; gross_mass; tare_mass; acid_bath_mass_or_volume; density; product_dry_mass; tissue_wet_mass; destination"
-      collection_method: "Calibrated scales and batch/disposition records"
+      collection_method: "Calibrated scales and batch/disposition records. Sum each row separately; retain wet/dry basis; normalize with calc_normalize_reference"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "All batches in the declared production period"
       site_scope: "All included gut-forming stations"
-      aggregation_rule: "Sum each row separately; retain wet/dry basis; normalize with calc_normalize_reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, batch genealogy, product quality and waste-transfer records"
     - protocol_id: cp_gut_water_meter
       process_id: "silkworm_gut_forming"
       flow_role: "process water"
       record_type: "water meter or weighed addition"
       raw_fields: "batch_id; water_volume_or_mass; density; reused_water_mass"
-      collection_method: "Calibrated meter or scale"
+      collection_method: "Calibrated meter or scale. Fresh input only; convert volume only with recorded density"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Same period as gut batches"
       site_scope: "All included bath and rinse stations"
-      aggregation_rule: "Fresh input only; convert volume only with recorded density"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter or scale calibration and bath sheet"
     - protocol_id: cp_gut_acid_records
       process_id: "silkworm_gut_forming"
       flow_role: "acetic acid"
       record_type: "supplier certificate and weighed solution issue"
       raw_fields: "batch_id; solution_mass; certified_acetic_acid_mass_fraction; returned_solution_mass"
-      collection_method: "Weighed issue reconciled to supplier concentration"
+      collection_method: "Weighed issue reconciled to supplier concentration. Apply calc_acetic_acid_active_mass; do not combine with process water"
       unit: "kg active acetic acid"
       frequency: "Each batch and supplier lot"
       temporal_coverage: "Same period as gut batches"
       site_scope: "All included acid baths"
-      aggregation_rule: "Apply calc_acetic_acid_active_mass; do not combine with process water"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration, certificate of analysis and batch recipe"
   calculation_rules:
     - id: calc_normalize_reference
@@ -1090,6 +1090,25 @@ dataset_production:
       output: "disclosed kg and percent mass-balance gap"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For spun silk use spun_silk_output before gassing or gassing_spun_silk_output if gassing precedes release. Use filament_yarn_output for filament yarn and silkworm_gut_output for silkworm gut. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "every flow card"
@@ -1216,19 +1235,19 @@ data_sources:
     used_for: "Silk-gland, acidic-bath and stretching route for silkworm gut"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:89b1fe8b811733b95eb4cf339835b8837be01c6ad7b1d233b1a1d130f8517e7c"
+  source_sha256: "sha256:7a470a73d1d2e2e182fb5e74f2e28c044ac6f5781a2118d124fd927fce737287"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5654"
+    - unit_id: "normative_6060"
       family: "system_boundary"
       span:
         start:
-          offset: 5654
-          line: 60
+          offset: 6060
+          line: 66
           column: 1
         end:
-          offset: 8809
-          line: 82
+          offset: 9215
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_gate` | all routes | Include only the declared route processes under direct foreground control, from receipt of raw silk, silk waste, or dissected silk glands through saleable unpackaged product at the factory gate. | `unsd-cpc-3-0-2025`; `iso-14044-2006` |\n| `boundary_upstream_links` | purchased inputs | Link raw silk, silk waste, silk glands, water, chemicals, electricity, steam, and natural gas to upstream datasets with disclosed geography, technology, and supply scenario; do not assign zero burdens to purchased inputs. | `iso-14044-2006` |\n| `boundary_route_selection` | product identity | Select one route and declare every included optional step. Silk-waste yarn requires degumming/dressing and spinning; filament yarn requires forming/twisting/winding; silkworm gut requires acid-assisted gland stretching. | `eu-textiles-bref-2023`; `yin-et-al-2021-spun-silk`; `cenis-et-al-2015-silkworm-gut` |\n| `boundary_wet_operations` | degumming and washing | Include process water, each chemical, delivered steam, electricity, saleable recovered sericin when produced, and the sericin-bearing wastewater leaving the process. | `eu-textiles-bref-2023`; `ifc-textiles-ehs-2007` |\n| `boundary_actual_atomic_exchanges` | all foreground processes | Record every actual material, chemical, electricity supply, steam supply, fuel, waste stream, recovered product, and direct elementary emission as a separate exchange; a flow not pre-listed in this PCR shall still be added as one specific atomic exchange. | `eu-textiles-bref-2023`; `ifc-textiles-ehs-2007` |\n| `boundary_exclusions` | downstream and upstream processes | Keep sericulture, cocoon production, raw-silk production, dyeing, weighting, fabric formation, product use, retail packaging, and outbound distribution outside the foreground boundary unless the declared study explicitly adds them as separate processes. | `unsd-cpc-3-0-2025`; `eu-textiles-bref-2023` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | One route-specific material received at the foreground facility: raw silk, silk waste, or a dissected silkworm silk gland |\n| starting_condition_role | Upstream product input to a directly controlled yarn- or gut-forming route |\n| product_classification_scope | CPC 3.0 code 26310 output; incoming raw silk and recovered silk waste retain their own product identities |\n| recursive_input_rule | A CPC 26310 silk-yarn input used for gassing or another directly controlled finishing step remains an explicit product input and links to its upstream process; it is not recursively expanded inside the same process. |\n| upstream_dataset_requirement | A geographically and technologically representative upstream dataset is required for every purchased input and utility; proxy use shall be disclosed and justified. |\n| disclosure | Declare route, starting material, sericin condition, included mechanical and wet processes, gassing status, production geography and period, allocation method, and all unresolved or proxy identities. |\n\n"
       headings:
@@ -1247,12 +1266,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5654
-              line: 60
+              offset: 6060
+              line: 66
               column: 1
             end:
-              offset: 5675
-              line: 60
+              offset: 6081
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1267,16 +1286,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33565"
+    - unit_id: "normative_35372"
       family: "allocation"
       span:
         start:
-          offset: 33565
-          line: 629
+          offset: 35372
+          line: 693
           column: 1
         end:
-          offset: 34843
-          line: 638
+          offset: 36650
+          line: 702
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | all routes | Subdivide route-specific processes and separately meter batches, utilities and outputs before applying allocation. | `iso-14044-2006` |\n| `allocation_recovered_silk` | recovered silk waste | When recovered silk waste is transferred as a useful product, keep it as a product output and document the allocation relationship; material sent to waste management remains a Waste flow and receives no product credit. | `iso-14044-2006`; `yin-et-al-2021-spun-silk` |\n| `allocation_recovered_sericin` | recovered sericin | When saleable sericin is recovered, first subdivide the recovery operation; if shared burdens cannot be subdivided, use a documented physical relationship that reflects the process, and use economic allocation only when no defensible physical relationship exists. | `iso-14044-2006`; `eu-textiles-bref-2023` |\n| `allocation_no_unreported_credit` | all wastes and co-products | Do not apply avoided-burden, substitution or recycling credits unless the study explicitly models the additional function and reports the method, substituted product, geography and sensitivity result. | `iso-14044-2006` |\n\n"
       headings:
@@ -1295,12 +1314,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33565
-              line: 629
+              offset: 35372
+              line: 693
               column: 1
             end:
-              offset: 33605
-              line: 629
+              offset: 35412
+              line: 693
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1315,16 +1334,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46624"
+    - unit_id: "normative_49868"
       family: "validation"
       span:
         start:
-          offset: 46624
-          line: 681
+          offset: 49868
+          line: 747
           column: 1
         end:
-          offset: 49562
-          line: 695
+          offset: 52806
+          line: 761
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_flow` | reference product | The data package shall normalize to 1 kg net dry product and use confirmed Spun Silk UUID `6c639604-29e8-44b6-be18-4e0ad97fdef8` for the representative spun-silk product; another covered route shall use an exact reviewed product UUID before release. | `unsd-cpc-3-0-2025`; `iso-14044-2006` |\n| `validation_route_declaration` | process map | Exactly one covered product route shall be declared, and every route-required process plus every actually used optional process shall be present. | `eu-textiles-bref-2023`; `yin-et-al-2021-spun-silk`; `cenis-et-al-2015-silkworm-gut` |\n| `validation_atomic_inventory` | all inventory rows | Every exchange shall have one row_id, one direction, one flow type and one specific selected flow; combined utilities, chemicals, packaging, wastes or emissions fail validation. | `eu-textiles-bref-2023`; `ifc-textiles-ehs-2007` |\n| `validation_foreground_amounts` | all foreground rows | Every amount shall come from a retained foreground record or an explicit calculation from collected records; this PCR supplies no guessed default amount or reasoned-estimate range. | `iso-14044-2006` |\n| `validation_wet_route` | silk-waste degumming | A wet-route package shall contain silk waste, process water, each actual chemical, steam when transferred, electricity, degummed fibre, recovered sericin when produced, and route-specific wastewater, with all amounts separately reconciled. | `eu-textiles-bref-2023`; `ifc-textiles-ehs-2007`; `yin-et-al-2021-spun-silk` |\n| `validation_gassing` | gassing route | When gassing is included, natural gas, electricity, yarn input/output, captured silk waste, fossil carbon monoxide and fine particulate emissions shall be measured or explicitly documented below detection after abatement. | `yin-et-al-2021-spun-silk`; `ifc-textiles-ehs-2007` |\n| `validation_gut_route` | silkworm-gut forming | A gut-route package shall separately record silk gland, process water, active acetic acid, gut output, tissue waste and spent acidic bath and shall declare diameter, length and tensile-quality evidence. | `cenis-et-al-2015-silkworm-gut`; `iso-2062-2009` |\n| `validation_mass_balance` | each route | The route mass balance shall report input, product, recovered material, waste, wastewater, measured emissions, moisture change, stock change and residual gap on consistent bases. | `iso-14044-2006` |\n| `validation_uuid_resolution` | release readiness | Every route-required unresolved flow identity shall be resolved or accepted through formal review before active or published release; the confirmed reference product, Mass property and Units of mass group identities shall remain unchanged unless superseded by documented public-record review; semantically rejected candidates shall not be substituted. | `unsd-cpc-3-0-2025` |\n\n"
       headings:
@@ -1343,12 +1362,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46624
-              line: 681
+              offset: 49868
+              line: 747
               column: 1
             end:
-              offset: 46646
-              line: 681
+              offset: 49890
+              line: 747
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1367,298 +1386,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 5748
-          line: 64
+          offset: 6154
+          line: 70
           column: 1
         end:
-          offset: 6023
-          line: 64
+          offset: 6429
+          line: 70
           column: 276
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 6024
-          line: 65
+          offset: 6430
+          line: 71
           column: 1
         end:
-          offset: 6315
-          line: 65
+          offset: 6721
+          line: 71
           column: 292
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_selection"
       identity_kind: "explicit"
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 6316
-          line: 66
+          offset: 6722
+          line: 72
           column: 1
         end:
-          offset: 6674
-          line: 66
+          offset: 7080
+          line: 72
           column: 359
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_wet_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 6675
-          line: 67
+          offset: 7081
+          line: 73
           column: 1
         end:
-          offset: 6947
-          line: 67
+          offset: 7353
+          line: 73
           column: 273
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_actual_atomic_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 6948
-          line: 68
+          offset: 7354
+          line: 74
           column: 1
         end:
-          offset: 7322
-          line: 68
+          offset: 7728
+          line: 74
           column: 375
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 7323
-          line: 69
+          offset: 7729
+          line: 75
           column: 1
         end:
-          offset: 7687
-          line: 69
+          offset: 8093
+          line: 75
           column: 365
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_33565"
+      unit_id: "normative_35372"
       source_span:
         start:
-          offset: 33678
-          line: 633
+          offset: 35485
+          line: 697
           column: 1
         end:
-          offset: 33864
-          line: 633
+          offset: 35671
+          line: 697
           column: 187
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recovered_silk"
       identity_kind: "explicit"
-      unit_id: "normative_33565"
+      unit_id: "normative_35372"
       source_span:
         start:
-          offset: 33865
-          line: 634
+          offset: 35672
+          line: 698
           column: 1
         end:
-          offset: 34187
-          line: 634
+          offset: 35994
+          line: 698
           column: 323
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_sericin"
       identity_kind: "explicit"
-      unit_id: "normative_33565"
+      unit_id: "normative_35372"
       source_span:
         start:
-          offset: 34188
-          line: 635
+          offset: 35995
+          line: 699
           column: 1
         end:
-          offset: 34552
-          line: 635
+          offset: 36359
+          line: 699
           column: 365
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_no_unreported_credit"
       identity_kind: "explicit"
-      unit_id: "normative_33565"
+      unit_id: "normative_35372"
       source_span:
         start:
-          offset: 34553
-          line: 636
+          offset: 36360
+          line: 700
           column: 1
         end:
-          offset: 34841
-          line: 636
+          offset: 36648
+          line: 700
           column: 289
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 46719
-          line: 685
+          offset: 49963
+          line: 751
           column: 1
         end:
-          offset: 47062
-          line: 685
+          offset: 50306
+          line: 751
           column: 344
     - pointer: "/validation_rules/1"
       rule_id: "validation_route_declaration"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 47063
-          line: 686
+          offset: 50307
+          line: 752
           column: 1
         end:
-          offset: 47346
-          line: 686
+          offset: 50590
+          line: 752
           column: 284
     - pointer: "/validation_rules/2"
       rule_id: "validation_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 47347
-          line: 687
+          offset: 50591
+          line: 753
           column: 1
         end:
-          offset: 47632
-          line: 687
+          offset: 50876
+          line: 753
           column: 286
     - pointer: "/validation_rules/3"
       rule_id: "validation_foreground_amounts"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 47633
-          line: 688
+          offset: 50877
+          line: 754
           column: 1
         end:
-          offset: 47892
-          line: 688
+          offset: 51136
+          line: 754
           column: 260
     - pointer: "/validation_rules/4"
       rule_id: "validation_wet_route"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 47893
-          line: 689
+          offset: 51137
+          line: 755
           column: 1
         end:
-          offset: 48263
-          line: 689
+          offset: 51507
+          line: 755
           column: 371
     - pointer: "/validation_rules/5"
       rule_id: "validation_gassing"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 48264
-          line: 690
+          offset: 51508
+          line: 756
           column: 1
         end:
-          offset: 48582
-          line: 690
+          offset: 51826
+          line: 756
           column: 319
     - pointer: "/validation_rules/6"
       rule_id: "validation_gut_route"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 48583
-          line: 691
+          offset: 51827
+          line: 757
           column: 1
         end:
-          offset: 48888
-          line: 691
+          offset: 52132
+          line: 757
           column: 306
     - pointer: "/validation_rules/7"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 48889
-          line: 692
+          offset: 52133
+          line: 758
           column: 1
         end:
-          offset: 49131
-          line: 692
+          offset: 52375
+          line: 758
           column: 243
     - pointer: "/validation_rules/8"
       rule_id: "validation_uuid_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 49132
-          line: 693
+          offset: 52376
+          line: 759
           column: 1
         end:
-          offset: 49560
-          line: 693
+          offset: 52804
+          line: 759
           column: 429
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 5654
-          line: 60
+          offset: 6060
+          line: 66
           column: 1
         end:
-          offset: 5675
-          line: 60
+          offset: 6081
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5654"
+      unit_id: "normative_6060"
       source_span:
         start:
-          offset: 7715
-          line: 73
+          offset: 8121
+          line: 79
           column: 1
         end:
-          offset: 8807
-          line: 80
+          offset: 9213
+          line: 86
           column: 217
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33565"
+      unit_id: "normative_35372"
       source_span:
         start:
-          offset: 33565
-          line: 629
+          offset: 35372
+          line: 693
           column: 1
         end:
-          offset: 33605
-          line: 629
+          offset: 35412
+          line: 693
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46624"
+      unit_id: "normative_49868"
       source_span:
         start:
-          offset: 46624
-          line: 681
+          offset: 49868
+          line: 747
           column: 1
         end:
-          offset: 46646
-          line: 681
+          offset: 49890
+          line: 747
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1667,5 +1686,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:89b1fe8b811733b95eb4cf339835b8837be01c6ad7b1d233b1a1d130f8517e7c"
-  generated_content_sha256: "sha256:2c5460b2e351e0d6a1debefeabbdbf38cd7a75516018b73bfc2f6f5ba12c5d5b"
+    sha256: "sha256:7a470a73d1d2e2e182fb5e74f2e28c044ac6f5781a2118d124fd927fce737287"
+  generated_content_sha256: "sha256:96a03f48c2e2afe55c35da492b70c4749f4ee9879b7dd74152245b61caa36085"

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 输出人造光通量1,000流明 |
 | How well | 按声明的光度分布、电气输入、光源/控制装置配置、照明管理状态和应用条件 |
 | How long or cycle | 35,000运行小时 |
-| reference_flow_link | 灯具数量N =（1,000流明 × 35,000 h）/（声明输出光通量V × 指定寿命H）；所有摇篮到厂门交换均乘以N |
+| reference_flow_link | `finished_luminaire` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | N × 成品实测质量，单位kg |
+| 参考数量 | M |
 | 参考产品流 | 其他电灯及照明装置（包括用于照明公共露天场所或通道的灯具和照明装置），非专用于LED光源 `f3d53035-bae3-4ebd-8a74-f133bc33211a` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -46,15 +46,20 @@ sync_with: pcr.en-US.md
 
 构建前景数据包时，`必需限定信息`中的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
+产品及交付条件　灯具数量N =（1,000流明 × 35,000 h）/（声明输出光通量V × 指定寿命H）；所有摇篮到厂门交换均乘以N
+
+计量口径　N × 成品实测质量，单位kg
+
 ## 4. 计量与单位规则
 
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
-| `mu_product_mass` | 成品灯具及组成材料行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 测量不含产品包装的产品净质量及组成材料质量；包装须单列。 |
+| `mu_product_mass` | 成品灯具及组成材料行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 测量不含产品包装的产品净质量及组成材料质量；包装须单列。质量规则中的完整单元指声明的照明服务，其质量为单套灯具实测净质量乘以 calc_reference_quantity 算得的未取整灯具当量 N。 |
 | `mu_luminous_flux` | 参考流缩放 | 输出人造光通量 | lumen | 使用完整声明灯具配置的光度报告；不得以裸灯额定光通量替代灯具输出。 |
 | `mu_lifetime` | 参考流缩放 | 指定运行寿命 | h | 使用制造商在规定条件下声明的灯具寿命；不可更换光源按光源限制寿命，可更换光源按结构寿命。 |
 | `mu_energy` | 电力行 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留计量kWh，并按1 kWh = 3.6 MJ仅转换一次；记录电压、电网地理和损耗边界。 |
 | `mu_gas` | 天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | 声明温度和压力参考条件，并区分外购气体与现场制气。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -100,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_bom_and_materials`
@@ -115,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_bom_and_materials`
@@ -130,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_bom_and_materials`
@@ -145,7 +150,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_bom_and_materials`
@@ -160,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_bom_and_materials`
@@ -175,7 +180,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_metered_energy`
@@ -190,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_process_gases`
@@ -221,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_waste_mass`
@@ -236,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_waste_mass`
@@ -251,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_waste_mass`
@@ -266,7 +271,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_waste_mass`
@@ -291,7 +296,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_finishing_materials`
@@ -306,7 +311,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_finishing_materials`
@@ -321,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_finishing_materials`
@@ -336,7 +341,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_metered_energy`
@@ -351,7 +356,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_process_gases`
@@ -382,7 +387,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_waste_mass`
@@ -397,7 +402,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_waste_mass`
@@ -414,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_stack_and_fuel_balance`
@@ -435,7 +440,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_bom_and_materials`
@@ -450,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_bom_and_materials`
@@ -465,7 +470,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_packaging_mass`
@@ -480,7 +485,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_packaging_mass`
@@ -495,7 +500,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_metered_energy`
@@ -517,12 +522,14 @@ sync_with: pcr.en-US.md
 
 当经最终检验放行的合格成品灯具，记录该原子交换；数量由批次物料、计量或废物记录取得。
 
+产出计量　记录实际跨越过程边界的数量，并按参考流折算。
+
 - 选定流: 其他电灯及照明装置（包括用于照明公共露天场所或通道的灯具和照明装置），非专用于LED光源 `f3d53035-bae3-4ebd-8a74-f133bc33211a`
 - 流属性/单位: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则: 记录实际跨越过程边界的数量，并按参考流折算。
+- 数量规则: M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准: 每个参考流所需的功能等效灯具数量
+- 归一化基准: 每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议: `cp_finished_product`
@@ -550,14 +557,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_materials` | component_fabrication; assembly_packaging | 组成材料或部件 | ERP领料、供应商规格、称量样品 | 物料id；材料牌号；质量；数量；供应商；再生含量；自制/外购状态 | 核对批准BOM、采购及批次领料记录；称量代表性单元 | kg | 每次产品修订和生产批次 | 代表性12个月或完整生产周期 | 所有报告设施和已声明外包步骤 | 材料总投入除以合格产出后乘以N | 签署BOM；校准记录；供应商声明；质量平衡 |
-| `cp_metered_energy` | all processes | 电力 | 分表或机器日志 | 起止读数；机器id；批次；运行模式；电网连接 | 产品专用分表或基于机器工时的有据分配 | kWh，转换为MJ | 每批或每月 | 代表性12个月 | 所有可归属现场作业 | 扣除非生产基线；除以合格产出；乘以N | 仪表校准；账单核对；分配表 |
-| `cp_process_gases` | component_fabrication; surface_finishing | 工业氧气或天然气 | 流量计、钢瓶或账单记录 | 气体身份；体积；温度；压力；批次；期初/期末库存 | 按参考条件换算的计量或库存平衡 | m3 | 每批或每月 | 代表性12个月 | 可归属切割、固化或干燥设备 | 净消耗除以合格产出；乘以N | 仪表校准；账单平衡；参考条件记录 |
-| `cp_waste_mass` | component_fabrication; surface_finishing | 分类废物 | 过磅单和废物联单 | 废物身份；质量；批次；去向；处理；危险属性 | 内部回用或外运前分别称量每项废物流 | kg | 每次外运并按批次核对 | 代表性12个月 | 所有报告设施 | 废物总量除以合格产出；乘以N | 秤校准；联单；质量平衡 |
-| `cp_finishing_materials` | surface_finishing | 涂料、化学品或工艺水 | 批次配方、槽液补加日志、仪表 | 物质；浓度；期初/期末库存；补加；回收量；批次 | 库存平衡和校准水表 | kg | 每批 | 代表性12个月 | 每条声明表面处理线 | 新鲜净投入除以合格产出；乘以N | 配方批准；SDS；仪表校准；库存核对 |
-| `cp_stack_and_fuel_balance` | surface_finishing | 直接化石源二氧化碳 | 燃料分析和燃烧计算 | 天然气体积；参考条件；碳含量；氧化因子 | 仅根据采集的燃料记录计算现场直接化石CO2 | kg | 每月或每周期 | 与燃气清单相同 | 报告设施燃烧源 | 记录碳平衡，按合格产出和N归一化 | 燃料规格；计算表；可得时的烟气测试 |
-| `cp_packaging_mass` | assembly_packaging | 包装部件 | 包装BOM和称量样品 | 包装物；材料；质量；重复使用次数；出货单元 | 分别称量包装部件并与出货核对 | kg | 每种包装设计及季度复核 | 代表性12个月 | 工厂门随产品交付的包装 | 每台灯具包装质量乘以N | 包装图纸；秤校准；出货核对 |
+| `cp_bom_and_materials` | component_fabrication; assembly_packaging | 组成材料或部件 | ERP领料、供应商规格、称量样品 | 物料id；材料牌号；质量；数量；供应商；再生含量；自制/外购状态 | 核对批准BOM、采购及批次领料记录；称量代表性单元。材料总投入除以合格产出后乘以N | kg | 每次产品修订和生产批次 | 代表性12个月或完整生产周期 | 所有报告设施和已声明外包步骤 | 每个参考流 | 签署BOM；校准记录；供应商声明；质量平衡 |
+| `cp_metered_energy` | all processes | 电力 | 分表或机器日志 | 起止读数；机器id；批次；运行模式；电网连接 | 产品专用分表或基于机器工时的有据分配。扣除非生产基线；除以合格产出；乘以N | kWh，转换为MJ | 每批或每月 | 代表性12个月 | 所有可归属现场作业 | 每个参考流 | 仪表校准；账单核对；分配表 |
+| `cp_process_gases` | component_fabrication; surface_finishing | 工业氧气或天然气 | 流量计、钢瓶或账单记录 | 气体身份；体积；温度；压力；批次；期初/期末库存 | 按参考条件换算的计量或库存平衡。净消耗除以合格产出；乘以N | m3 | 每批或每月 | 代表性12个月 | 可归属切割、固化或干燥设备 | 每个参考流 | 仪表校准；账单平衡；参考条件记录 |
+| `cp_waste_mass` | component_fabrication; surface_finishing | 分类废物 | 过磅单和废物联单 | 废物身份；质量；批次；去向；处理；危险属性 | 内部回用或外运前分别称量每项废物流。废物总量除以合格产出；乘以N | kg | 每次外运并按批次核对 | 代表性12个月 | 所有报告设施 | 每个参考流 | 秤校准；联单；质量平衡 |
+| `cp_finishing_materials` | surface_finishing | 涂料、化学品或工艺水 | 批次配方、槽液补加日志、仪表 | 物质；浓度；期初/期末库存；补加；回收量；批次 | 库存平衡和校准水表。新鲜净投入除以合格产出；乘以N | kg | 每批 | 代表性12个月 | 每条声明表面处理线 | 每个参考流 | 配方批准；SDS；仪表校准；库存核对 |
+| `cp_stack_and_fuel_balance` | surface_finishing | 直接化石源二氧化碳 | 燃料分析和燃烧计算 | 天然气体积；参考条件；碳含量；氧化因子 | 仅根据采集的燃料记录计算现场直接化石CO2。记录碳平衡，按合格产出和N归一化 | kg | 每月或每周期 | 与燃气清单相同 | 报告设施燃烧源 | 每个参考流 | 燃料规格；计算表；可得时的烟气测试 |
+| `cp_packaging_mass` | assembly_packaging | 包装部件 | 包装BOM和称量样品 | 包装物；材料；质量；重复使用次数；出货单元 | 分别称量包装部件并与出货核对。每台灯具包装质量乘以N | kg | 每种包装设计及季度复核 | 代表性12个月 | 工厂门随产品交付的包装 | 每个参考流 | 包装图纸；秤校准；出货核对 |
 | `cp_finished_product` | assembly_packaging | 成品灯具 | 最终检验和光度报告 | 净质量；输出光通量V；寿命H；功率；配置；不合格品 | 校准称量及对声明配置进行电气和光度测试 | kg；lumen；h；W | 每次产品修订和代表性批次 | 当前销售配置 | 所有声明参考产品变体 | 计算N并将全部交换缩放到功能单位 | 校准证书；测试报告；放行记录 |
+| `cp_accepted_unit_mass` | `assembly_packaging` | 照明功能单位对应的灯具验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据; 单套实测净质量; 光通量 V; 指定寿命 H; 灯具当量 N | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 核对称量凭证、光度报告以及按 calc_reference_quantity 计算的 N。每个完整单元指满足声明照明服务的 N 套灯具当量，按单套实测净质量乘 N 核对 M。 |
 
 ### 计算规则
 
@@ -567,6 +575,7 @@ sync_with: pcr.en-US.md
 | `calc_electricity` | 电力行 | MJ = 实测kWh × 3.6。 | 可归属实测kWh | 每参考流MJ |  |
 | `calc_mass_balance` | 部件制造和表面处理 | 在记录的不确定度内核对：总投入=合格产品计入质量+各项废物产出+库存变化。 | 投入、产出、废物和库存记录 | 质量平衡残差和完整性标志 |  |
 | `calc_direct_co2` | fossil_co2 | 由采集的天然气量及有据的碳/氧化数据计算现场直接化石CO2；不得包括上游电力或燃料供应排放。 | 燃料及组成采集记录 | 每参考流kg化石CO2 |  |
+| `calc_accepted_unit` | 声明功能单位 | 申报单元为所声明的照明服务。验收净质量 M 为一套合格灯具的实测净质量乘光通量和寿命公式得到的 N。N 不取整，单套灯具的交换量只乘一次 N。 | 实测质量；calc_reference_quantity 得到的 N | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

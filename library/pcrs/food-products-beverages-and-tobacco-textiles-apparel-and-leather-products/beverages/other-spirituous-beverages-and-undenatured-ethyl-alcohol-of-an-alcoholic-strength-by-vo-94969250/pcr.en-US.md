@@ -37,11 +37,11 @@ The whey-spirit and white-whiskey study is a single clear, unaged case. It suppo
 | How much | 1,000 kg net product, excluding primary, secondary, and tertiary packaging mass |
 | How well | Meets the declared legal identity and product specification, including actual alcoholic strength by volume at 20 °C, raw-material origin, formulation, maturation state, and release quality |
 | How long or cycle | One completed production and, when applicable, packaging batch delivered at the factory gate; maturation duration is a required qualifier rather than a service life |
-| reference_flow_link | Net mass of conforming finished product released from the batch after all declared losses, rework, filtration, and quality rejection |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net finished product |
+| Reference amount | 1000 |
 | Reference product flow | Finished undenatured alcoholic liquid below 80% vol |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The whey-spirit and white-whiskey study is a single clear, unaged case. It suppo
 | Required qualifiers | product class and legal sales name; target market and applicable specification; raw-material identity and origin; purchased alcohol or distillate identity; fermentation organism and enzyme route; distillation or rectification technology; actual alcoholic strength by volume at 20 °C; measured density and temperature used for volume-to-mass conversion; maturation vessel and duration; blending, sweetening, colouring, and flavouring recipe; filtration route; bulk or packaged state; package component masses; site, geography, batch, and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net mass of conforming finished product released from the batch after all declared losses, rework, filtration, and quality rejection
+
+Quantity basis — 1,000 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -111,13 +115,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Malted barley
 - Flow property / unit: Mass / kg
 - Amount rule: Record net malted barley issued to the declared grain route; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -126,13 +132,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Wheat grain
 - Flow property / unit: Mass / kg
 - Amount rule: Record net wheat issued to the declared grain route; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -141,13 +149,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Maize grain
 - Flow property / unit: Mass / kg
 - Amount rule: Record net maize issued to the declared grain route; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -156,13 +166,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Rye grain
 - Flow property / unit: Mass / kg
 - Amount rule: Record net rye issued to the declared grain route; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -171,13 +183,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Alpha-amylase enzyme preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Record formulated enzyme mass dosed for starch liquefaction; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_auxiliaries`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -186,13 +200,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Glucoamylase enzyme preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Record formulated enzyme mass dosed for saccharification; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_auxiliaries`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -201,13 +217,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Potable process water
 - Flow property / unit: Volume / m3
 - Amount rule: Record water entering milling, mashing, dilution, hydrolysis, or feedstock transfer separately from cleaning and cooling water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -216,13 +234,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record sub-metered use or a documented equipment-time allocation for preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -231,13 +251,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg prepared fermentable liquid.
+
 - Selected flow: Process steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record metered net steam delivered for cooking, pasting, or hydrolysis; mark not applicable for unheated routes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared fermentable liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -264,13 +286,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Sugar beet molasses
 - Flow property / unit: Mass / kg
 - Amount rule: Record net molasses entering fermentation when this route is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -279,13 +303,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Sugar cane molasses
 - Flow property / unit: Mass / kg
 - Amount rule: Record net cane molasses entering fermentation when this route is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -294,13 +320,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid or distillation feed.
+
 - Selected flow: Grape wine for distillation
 - Flow property / unit: Mass / kg
 - Amount rule: Record net wine entering the declared fermentation-distillation route; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg fermented liquid or distillation feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_materials`
 - Sources: `eu-reg-2019-787`
@@ -309,13 +337,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented whey liquid.
+
 - Selected flow: Cheese whey
 - Flow property / unit: Mass / kg
 - Amount rule: Record net whey entering the lactose-fermentation route; mark not applicable for every other route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg fermented whey liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_materials`
 - Sources: `risner-et-al-2018-whey-spirits`
@@ -324,13 +354,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Potable process water
 - Flow property / unit: Volume / m3
 - Amount rule: Record water added to fermentation separately from preparation, cleaning, cooling, and formulation water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -339,13 +371,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Saccharomyces cerevisiae yeast preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Record yeast preparation dosed to carbohydrate fermentation; mark not applicable for another organism.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_auxiliaries`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -354,13 +388,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented whey liquid.
+
 - Selected flow: Kluyveromyces marxianus yeast preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Record lactose-fermenting yeast dosed to the whey route; mark not applicable for every other route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg fermented whey liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_auxiliaries`
 - Sources: `risner-et-al-2018-whey-spirits`
@@ -369,13 +405,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Sulfuric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record net acid dosed for pH control or yeast washing; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_auxiliaries`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -384,13 +422,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Diammonium phosphate
 - Flow property / unit: Mass / kg
 - Amount rule: Record nutrient mass dosed to fermentation; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_auxiliaries`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -399,13 +439,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record electricity for agitation, pumping, aeration, control, and transfer assigned to fermentation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -422,13 +464,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per fermentation batch.
+
 - Selected flow: Fermented liquid for distillation
 - Flow property / unit: Mass / kg
 - Amount rule: Record transferred mass and measured ABV at 20 °C for each fermentation batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per fermentation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alcoholic_liquid_balance`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -441,13 +485,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg fermented liquid.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measure recovered and released fermentation CO2 separately or calculate released CO2 from a documented carbon balance; do not merge with combustion CO2.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg fermented liquid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
 - Sources: `eu-jrc-fdm-bref-2019`; `risner-et-al-2018-whey-spirits`
@@ -462,12 +508,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record metered natural gas supplied to the boiler or heater; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_steam`
@@ -477,12 +525,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Bituminous coal
 - Flow property / unit: Mass / kg
 - Amount rule: Record weighed coal supplied to on-site energy generation; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_steam`
@@ -492,12 +542,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Wood chips for boiler fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Record net as-received wood-chip mass and measured moisture; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_steam`
@@ -507,12 +559,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Residual fuel oil
 - Flow property / unit: Mass / kg
 - Amount rule: Record net fuel-oil use from calibrated tank or delivery reconciliation; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_steam`
@@ -522,13 +576,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record electricity for boiler feedwater, pumps, fans, controls, and treatment assigned to on-site energy generation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ steam or heat delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -537,13 +593,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Potable process water
 - Flow property / unit: Volume / m3
 - Amount rule: Record boiler make-up water separately from product, cleaning, and cooling water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ steam or heat delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -560,13 +618,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per energy-generation reporting period.
+
 - Selected flow: Process steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record metered net steam or heat delivered after distribution losses; internal transfer shall not duplicate purchased-steam burdens.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per energy-generation reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_steam`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -579,12 +639,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from each fossil-fuel record using documented carbon content or direct stack measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -594,12 +656,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate biomass-combustion CO2 separately from the biomass fuel record; do not merge with fermentation CO2.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -609,12 +673,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Methane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured stack methane or calculate it separately for each combusted fuel with the declared factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -624,12 +690,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Dinitrogen monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured stack N2O or calculate it separately for each combusted fuel with the declared factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -639,12 +707,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Nitrogen monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured NO mass or calculate it separately for each fuel and combustion technology; do not merge it with NO2.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -654,12 +724,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Nitrogen dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured NO2 mass or calculate it separately for each fuel and combustion technology; do not merge it with NO.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -669,12 +741,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured SO2 or calculate it from the sulfur content of each fuel; mark not applicable only with supporting fuel data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -684,12 +758,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per MJ steam or heat delivered.
+
 - Selected flow: Particulate matter, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record stack particulate mass using the declared measurement fraction and control-device boundary; do not combine it with gaseous pollutants.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ steam or heat delivered
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -710,7 +786,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record sub-metered compressor, pump, fan, and cooling-tower electricity assigned to the reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -725,7 +801,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record cooling-system make-up water separately from fermentation, product, cleaning, and boiler water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -740,7 +816,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Calculate net R717 make-up from circuit records; mark not applicable when the circuit uses another refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -755,7 +831,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Calculate net R744 make-up from circuit records; mark not applicable when absent.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -770,7 +846,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Calculate net R404A make-up from circuit records; mark not applicable when absent.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -797,7 +873,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Report calculated or measured R717 leakage separately from every other refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -812,7 +888,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Report calculated or measured R744 leakage separately from combustion and fermentation CO2.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -827,7 +903,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Report calculated or measured R404A leakage separately from every other refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -843,13 +919,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Fermented liquid for distillation
 - Flow property / unit: Mass / kg
 - Amount rule: Record net transferred mass and measured ABV at 20 °C for each still charge or continuous feed period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alcoholic_liquid_balance`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -858,13 +936,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record electricity for still auxiliaries, pumps, condensers, controls, and transfer.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -873,13 +953,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Process steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record metered net steam delivered to the pot or column still; disclose purchased or internal origin.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -896,13 +978,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per distillation or rectification batch.
+
 - Selected flow: Undenatured ethyl alcohol below 80% vol
 - Flow property / unit: Mass / kg
 - Amount rule: Record released mass and measured ABV at 20 °C when this is the declared reference product or intermediate; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per distillation or rectification batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alcoholic_liquid_balance`
 - Sources: `unsd-cpc-3-24139`; `eu-reg-2019-787`
@@ -911,13 +995,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per distillation batch.
+
 - Selected flow: Other spirituous beverage
 - Flow property / unit: Mass / kg
 - Amount rule: Record released distillate mass and measured ABV at 20 °C when the route produces the declared spirituous beverage; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per distillation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alcoholic_liquid_balance`
 - Sources: `unsd-cpc-3-24139`; `eu-reg-2019-787`
@@ -928,13 +1014,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Distillation stillage
 - Flow property / unit: Mass / kg
 - Amount rule: Record net stillage leaving the still and its destination separately from spent wash and spent lees.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_residues`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -943,13 +1031,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Distillery spent wash
 - Flow property / unit: Mass / kg
 - Amount rule: Record net spent wash leaving the process and its treatment destination separately from stillage and spent lees.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_residues`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -958,13 +1048,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Distillery spent lees
 - Flow property / unit: Mass / kg
 - Amount rule: Record net spent lees and destination separately from stillage and spent wash.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_residues`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -973,13 +1065,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Distillation solids sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh separated yeast and suspended-solids sludge leaving distillation-residue handling.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_residues`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -990,13 +1084,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg distillate or alcohol output.
+
 - Selected flow: Ethanol, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured vent loss or calculate a closed alcohol balance; report separately from fermentation and maturation losses.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg distillate or alcohol output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1011,13 +1107,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg matured liquid output.
+
 - Selected flow: Oak barrel for spirit maturation
 - Flow property / unit: Mass / kg
 - Amount rule: Record barrel tare mass allocated by documented first use, reuse count, and occupancy; mark not applicable for non-oak or unaged routes.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg matured liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maturation_records`
 - Sources: `eu-reg-2019-787`
@@ -1026,12 +1124,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg matured liquid output.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record storage ventilation, pumping, monitoring, and conditioning electricity assigned by tank or barrel occupancy time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg matured liquid output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maturation_records`
@@ -1049,13 +1149,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per maturation lot.
+
 - Selected flow: Matured spirituous liquid
 - Flow property / unit: Mass / kg
 - Amount rule: Record released mass, ABV at 20 °C, vessel identity, and maturation duration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per maturation lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maturation_records`
 - Sources: `eu-reg-2019-787`
@@ -1066,12 +1168,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg matured liquid output over allocated barrel uses.
+
 - Selected flow: Waste oak barrel
 - Flow property / unit: Mass / kg
 - Amount rule: Record retired barrel mass and destination when a barrel leaves service.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg matured liquid output over allocated barrel uses
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maturation_records`
@@ -1083,12 +1187,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per kg matured liquid output.
+
 - Selected flow: Ethanol, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate ethanol loss from opening and closing liquid mass, measured ABV, transfers, and sampled quantities; do not merge with water loss or distillation vents.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg matured liquid output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maturation_records`
@@ -1104,13 +1210,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Ethyl alcohol of agricultural origin
 - Flow property / unit: Mass / kg
 - Amount rule: Record purchased or internally transferred alcohol added to the batch; retain source, purity, and ABV at 20 °C.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_materials`
 - Sources: `eu-reg-2019-787`
@@ -1119,13 +1227,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Potable process water
 - Flow property / unit: Volume / m3
 - Amount rule: Record water entering the product separately from cleaning, cooling, and bottle-rinsing water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_materials`
 - Sources: `eu-reg-2019-787`
@@ -1134,13 +1244,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Refined sucrose
 - Flow property / unit: Mass / kg
 - Amount rule: Record net sucrose added for sweetening or rounding; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_materials`
 - Sources: `eu-reg-2019-787`
@@ -1149,13 +1261,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Caramel colour E150a
 - Flow property / unit: Mass / kg
 - Amount rule: Record formulated caramel colour added to the batch; use a separate card for a different colour identity and mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_materials`
 - Sources: `eu-reg-2019-787`
@@ -1164,13 +1278,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Natural flavouring preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Record each declared flavouring preparation as its own batch issue; this card applies only to the specifically identified preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_materials`
 - Sources: `eu-reg-2019-787`
@@ -1179,13 +1295,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Diatomaceous earth filter aid
 - Flow property / unit: Mass / kg
 - Amount rule: Record dry filter-aid mass charged to filtration; mark not applicable for routes without this aid.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1194,13 +1312,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record electricity for blending, pumping, chilling, filtration, and quality-release transfers.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1217,12 +1337,14 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Output measurement — Record net released mass after quality approval, with legal identity, measured ABV at 20 °C, density, route, and formulation qualifiers. Source basis — 1,000 kg conforming reference product.
+
 - Selected flow: Finished undenatured alcoholic liquid below 80% vol
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Record net released mass after quality approval, with legal identity, measured ABV at 20 °C, density, route, and formulation qualifiers.
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release`
@@ -1234,13 +1356,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Spent diatomaceous-earth filtration residue
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh wet spent filter aid leaving the filtration route and record its destination; mark not applicable without filtration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1249,13 +1373,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Off-specification spirituous liquid
 - Flow property / unit: Mass / kg
 - Amount rule: Record rejected liquid mass separately from returned rework and released product, with destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release`
 - Sources:
@@ -1266,13 +1392,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg conforming bulk product.
+
 - Selected flow: Ethanol, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured vent loss or calculate it from a closed batch alcohol balance; keep separate from distillation and maturation emissions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1292,7 +1420,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record water for pre-rinse, wash, disinfection, and final rinse separately from product and cooling water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1307,7 +1435,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record active NaOH mass charged, replenished, and discharged from CIP; mark not applicable when absent.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1322,7 +1450,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record active nitric-acid mass charged and discharged for acid cleaning; mark not applicable when absent.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1337,7 +1465,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record active peracetic-acid mass dosed for disinfection; mark not applicable when absent.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1352,7 +1480,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record electricity for CIP pumps, heating auxiliaries, and wastewater handling assigned to foreground cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -1377,7 +1505,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record wastewater volume at the declared untreated, treatment-inlet, or discharge point; do not combine it with stillage, spent wash, or spent lees.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1392,7 +1520,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Record dewatered or wet sludge mass with dry-matter content and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1409,7 +1537,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Calculate discharged COD load from separately measured wastewater volume and representative COD concentration at the declared point.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1424,7 +1552,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Calculate discharged BOD5 load independently from volume and representative BOD5 concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1439,7 +1567,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Calculate discharged total-nitrogen load independently from volume and representative concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1454,7 +1582,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 - Amount rule: Calculate discharged total-phosphorus load independently from volume and representative concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1470,13 +1598,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Glass beverage bottle
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate bottle mass from net issued count and verified unit mass; mark not applicable for non-glass packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_components`
 - Sources: `eu-reg-2019-787`
@@ -1485,13 +1615,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Aluminium bottle closure
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate closure mass from net issued count and verified unit mass; mark not applicable when absent.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_components`
 - Sources: `eu-reg-2019-787`
@@ -1500,13 +1632,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Natural cork bottle closure
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate cork mass from net issued count and verified unit mass; mark not applicable when absent.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_components`
 - Sources: `eu-reg-2019-787`
@@ -1515,13 +1649,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Coated paper beverage label
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate label mass from net issued count and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_components`
 - Sources: `eu-reg-2019-787`
@@ -1530,13 +1666,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Corrugated fibreboard shipping box
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate box mass from net issued count and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_components`
 - Sources:
@@ -1545,13 +1683,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Low-density polyethylene shrink film
 - Flow property / unit: Mass / kg
 - Amount rule: Record film mass issued to the packaged batch; mark not applicable when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
 - Sources:
@@ -1560,13 +1700,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Potable process water
 - Flow property / unit: Volume / m3
 - Amount rule: Record bottle-rinsing water separately from product, cleaning, and cooling water; mark not applicable for dry or unrinsed formats.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_water`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1575,13 +1717,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record filler, capper, labeller, case-packer, conveyor, and wrapper electricity assigned to the packaged batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1600,13 +1744,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Waste glass bottle
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected bottles or calculate rejected count multiplied by verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_wastes`
 - Sources:
@@ -1615,13 +1761,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Waste aluminium bottle closure
 - Flow property / unit: Mass / kg
 - Amount rule: Reconcile rejected closure counts with verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_wastes`
 - Sources:
@@ -1630,13 +1778,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Waste natural cork bottle closure
 - Flow property / unit: Mass / kg
 - Amount rule: Reconcile rejected cork counts with verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_wastes`
 - Sources:
@@ -1645,13 +1795,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Waste coated paper beverage label
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh outgoing label waste or reconcile issued and applied label masses.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_wastes`
 - Sources:
@@ -1660,13 +1812,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Waste corrugated fibreboard
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected corrugated boxes or reconcile issued and used box masses.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_wastes`
 - Sources:
@@ -1675,13 +1829,15 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 This atomic card records the named exchange for the applicable route; its quantity is obtained by the rule below.
 
+Source basis — per 1,000 kg net packaged product.
+
 - Selected flow: Waste low-density polyethylene shrink film
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh discarded shrink film or reconcile film issued and used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_wastes`
 - Sources:
@@ -1704,27 +1860,27 @@ This atomic card records the named exchange for the applicable route; its quanti
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_materials` | `feedstock_preparation` | each individual fermentable feedstock | scale, silo, tank, and batch issue record | material identity; supplier lot; gross; tare; return; batch id | calibrated weighing or tank reconciliation | kg | each batch | all campaigns in representative 12 months | all preparation lines | sum net issue separately by material and route | calibration; supplier specification; batch genealogy |
-| `cp_feedstock_auxiliaries` | `feedstock_preparation` | each enzyme or preparation auxiliary | batch issue and formulation record | chemical identity; active concentration; gross; tare; return; batch id | calibrated scale or dosing meter | kg | each batch | representative 12 months | all preparation lines | calculate active or formulated mass separately for each material | calibration; safety or technical sheet; recipe |
-| `cp_fermentation_materials` | `alcoholic_fermentation` | each molasses, wine, whey, or other fermentation input | tank, scale, and batch record | material identity; source; mass or volume; density; temperature; batch id | calibrated tank, meter, or scale | kg; L; m3 | each batch | all campaigns in representative 12 months | all fermenters | convert and sum each material separately | tank chart; density record; batch genealogy |
-| `cp_fermentation_auxiliaries` | `alcoholic_fermentation` | each yeast, nutrient, acid, or auxiliary | dosing and batch record | identity; strain or grade; active concentration; quantity; batch id | calibrated scale or dosing meter | kg | each batch | representative 12 months | all fermenters | sum net dose separately by identity | calibration; culture or supplier specification; recipe |
-| `cp_process_water` | each applicable process | each water-use role | water meter and batch record | opening and closing meter; process id; batch or period | dedicated sub-meter preferred; documented water balance otherwise | m3 | batch, daily, or monthly | representative 12 months | all foreground water points | retain preparation, fermentation, boiler, cooling, product, cleaning, and rinsing water separately | meter calibration; water balance |
-| `cp_process_energy` | each applicable process | electricity or delivered steam | energy meter and operating record | carrier; meter readings; process id; operating time; allocation driver | sub-meter preferred; documented engineering allocation otherwise | kWh; MJ | batch or monthly | representative 12 months | all foreground equipment | aggregate separately by process and carrier | meter calibration; equipment log; allocation worksheet |
-| `cp_alcoholic_liquid_balance` | `alcoholic_fermentation`; `distillation_rectification` | each alcoholic liquid input and output | calibrated tank, flowmeter, and laboratory record | mass or volume; temperature; density; ABV; opening and closing inventory; batch id | tank or flowmeter reconciliation with laboratory ABV | kg; L; % vol | each transfer or batch | all batches in reporting period | all relevant tanks and flowmeters | convert volume to mass at recorded density and keep each liquid identity separate | calibration; OIV-compatible method record; batch reconciliation |
-| `cp_fuel_and_steam` | `onsite_energy_generation` | each fuel and delivered steam or heat | delivery, stock, meter, and boiler record | fuel identity; quantity; moisture; calorific value; steam meter; condensate return | calibrated fuel and steam measurement | kg; m3; MJ | each delivery and monthly | representative 12 months | all boilers and heaters | reconcile each fuel separately to net delivered energy | meter calibration; delivery ticket; fuel analysis; boiler log |
-| `cp_combustion_emissions` | `onsite_energy_generation` | each direct combustion emission | stack test, continuous monitor, and fuel calculation record | pollutant identity; concentration; flow; time; fuel quantity; factor | direct monitoring preferred; declared fuel-specific factor otherwise | kg | permit frequency or representative campaign | representative operating conditions | every emission point | calculate fossil CO2, biogenic CO2, CH4, N2O, NO, NO2, SO2, and particulate matter independently | laboratory or monitor QA; factor source; calculation sheet |
-| `cp_refrigerant_balance` | `cooling_refrigeration` | each refrigerant make-up and leak | circuit service and charge record | refrigerant identity; opening charge; additions; recovery; closing charge; equipment id | annual mass balance by circuit, supported by leak service records | kg | each service and annually | representative 12 months | all relevant cooling circuits | calculate each refrigerant independently and allocate by documented cooling service | technician record; cylinder weights; circuit register |
-| `cp_distillation_residues` | `distillation_rectification` | each stillage, spent-wash, spent-lees, or sludge output | tank, scale, and dispatch record | waste identity; mass or volume; density; dry matter; destination; batch | calibrated tank, scale, or verified container method | kg; m3 | each batch or dispatch | representative 12 months | all stills and residue systems | sum separately by waste identity and destination | calibration; dispatch ticket; dry-matter test |
-| `cp_direct_air_emissions` | applicable process | fermentation CO2 or ethanol release | monitor or closed balance record | flow identity; vent concentration and flow; alcohol inputs and outputs; recovered quantity | direct measurement preferred; carbon or alcohol balance otherwise | kg | each campaign or representative test | representative 12 months | every applicable vent or process | report each source and substance separately | calibration; balance closure; engineering review |
-| `cp_maturation_records` | `maturation` | barrel, storage energy, matured output, barrel waste, and ethanol loss | vessel register, tank record, meter, and laboratory record | vessel id; material; tare; fills; reuse count; dates; mass; ABV; temperature; electricity | vessel-by-vessel or tank-lot reconciliation | kg; kWh; days | each fill, transfer, and release | complete maturation lots released in period | all maturation stores | allocate vessel and energy by occupancy; calculate ethanol loss separately | vessel register; calibration; laboratory result; inventory reconciliation |
-| `cp_blending_materials` | `blending_conditioning` | each alcohol, water, sweetener, colour, or flavour input | recipe, scale, tank, and issue record | identity; grade; concentration; gross; tare; return; batch id | calibrated dosing, scale, or tank reconciliation | kg; m3 | each batch | representative 12 months | all blending tanks | sum each material separately and normalize to conforming output | calibration; recipe approval; supplier specification |
-| `cp_filtration_records` | `blending_conditioning` | filter aid and filtration residue | issue, filter, and waste record | aid identity; dry input; wet residue; moisture; product recovery; batch | scale and filter campaign reconciliation | kg | each filter campaign | representative 12 months | all filters | keep aid input and residue output separate | calibration; filter log; waste ticket |
-| `cp_product_release` | `blending_conditioning` | reference product and off-spec liquid | tank release and quality record | product identity; legal name; mass; volume; density; temperature; ABV; disposition; batch | calibrated tank plus laboratory release test | kg; L; % vol | each batch | all released batches in period | all release tanks | use conforming net mass as denominator; retain rework and rejection separately | tank calibration; release certificate; batch reconciliation |
-| `cp_cleaning_records` | `cleaning_wastewater` | each cleaning water, cleaner, disinfectant, and electricity input | CIP recipe, meter, tank, and cycle record | chemical identity; active concentration; charge; return; discharge; water; energy; equipment | calibrated chemical, water, and energy measurement | kg; m3; kWh | each cleaning cycle | representative 12 months including product changes | all foreground CIP circuits and manual cleaning | calculate each chemical and water role separately by assigned cycle | calibration; CIP log; concentration test |
-| `cp_wastewater_monitoring` | `cleaning_wastewater` | wastewater, sludge, COD, BOD5, nitrogen, or phosphorus | discharge meter, sampling, laboratory, and sludge record | volume; concentration; time; treatment stage; sludge mass; dry matter; destination | flow-weighted representative sampling and calibrated volume measurement | m3; mg/L; kg | each campaign or permit frequency | representative 12 months including peak production | all foreground discharge points | calculate each load independently at the declared point | meter calibration; accredited laboratory report; sampling plan |
-| `cp_packaging_components` | `filling_packaging` | each bottle, closure, label, box, or film | bill of materials, issue, count, and unit-mass record | component identity; issued count; return; unit mass; supplier lot | net count multiplied by verified unit mass or direct issued mass | kg | each packaging batch | representative 12 months | all package formats and filling lines | calculate each component separately | supplier specification; unit-mass sample; inventory reconciliation |
-| `cp_packaging_water` | `filling_packaging` | bottle-rinsing water | line water meter and cycle record | meter readings; line; format; batch; dry-rinse status | line sub-meter or verified cycle-volume calculation | m3 | each batch or monthly | representative 12 months | all filling lines | keep rinsing water separate from cleaning wastewater | meter calibration; line log; water balance |
-| `cp_packaging_wastes` | `filling_packaging` | each individual packaging waste | rejection and waste dispatch record | material identity; rejected count or mass; destination; batch | direct weighing or rejected count times verified unit mass | kg | each batch and dispatch | representative 12 months | all filling lines | sum separately for glass, aluminium, cork, paper, corrugated board, and polyethylene film | rejection log; waste ticket; unit-mass verification |
+| `cp_feedstock_materials` | `feedstock_preparation` | each individual fermentable feedstock | scale, silo, tank, and batch issue record | material identity; supplier lot; gross; tare; return; batch id | calibrated weighing or tank reconciliation. sum net issue separately by material and route | kg | each batch | all campaigns in representative 12 months | all preparation lines | per 1000 kg reference flow | calibration; supplier specification; batch genealogy |
+| `cp_feedstock_auxiliaries` | `feedstock_preparation` | each enzyme or preparation auxiliary | batch issue and formulation record | chemical identity; active concentration; gross; tare; return; batch id | calibrated scale or dosing meter. calculate active or formulated mass separately for each material | kg | each batch | representative 12 months | all preparation lines | per 1000 kg reference flow | calibration; safety or technical sheet; recipe |
+| `cp_fermentation_materials` | `alcoholic_fermentation` | each molasses, wine, whey, or other fermentation input | tank, scale, and batch record | material identity; source; mass or volume; density; temperature; batch id | calibrated tank, meter, or scale. convert and sum each material separately | kg; L; m3 | each batch | all campaigns in representative 12 months | all fermenters | per 1000 kg reference flow | tank chart; density record; batch genealogy |
+| `cp_fermentation_auxiliaries` | `alcoholic_fermentation` | each yeast, nutrient, acid, or auxiliary | dosing and batch record | identity; strain or grade; active concentration; quantity; batch id | calibrated scale or dosing meter. sum net dose separately by identity | kg | each batch | representative 12 months | all fermenters | per 1000 kg reference flow | calibration; culture or supplier specification; recipe |
+| `cp_process_water` | each applicable process | each water-use role | water meter and batch record | opening and closing meter; process id; batch or period | dedicated sub-meter preferred; documented water balance otherwise. retain preparation, fermentation, boiler, cooling, product, cleaning, and rinsing water separately | m3 | batch, daily, or monthly | representative 12 months | all foreground water points | per 1000 kg reference flow | meter calibration; water balance |
+| `cp_process_energy` | each applicable process | electricity or delivered steam | energy meter and operating record | carrier; meter readings; process id; operating time; allocation driver | sub-meter preferred; documented engineering allocation otherwise. aggregate separately by process and carrier | kWh; MJ | batch or monthly | representative 12 months | all foreground equipment | per 1000 kg reference flow | meter calibration; equipment log; allocation worksheet |
+| `cp_alcoholic_liquid_balance` | `alcoholic_fermentation`; `distillation_rectification` | each alcoholic liquid input and output | calibrated tank, flowmeter, and laboratory record | mass or volume; temperature; density; ABV; opening and closing inventory; batch id | tank or flowmeter reconciliation with laboratory ABV. convert volume to mass at recorded density and keep each liquid identity separate | kg; L; % vol | each transfer or batch | all batches in reporting period | all relevant tanks and flowmeters | per 1000 kg reference flow | calibration; OIV-compatible method record; batch reconciliation |
+| `cp_fuel_and_steam` | `onsite_energy_generation` | each fuel and delivered steam or heat | delivery, stock, meter, and boiler record | fuel identity; quantity; moisture; calorific value; steam meter; condensate return | calibrated fuel and steam measurement. reconcile each fuel separately to net delivered energy | kg; m3; MJ | each delivery and monthly | representative 12 months | all boilers and heaters | per 1000 kg reference flow | meter calibration; delivery ticket; fuel analysis; boiler log |
+| `cp_combustion_emissions` | `onsite_energy_generation` | each direct combustion emission | stack test, continuous monitor, and fuel calculation record | pollutant identity; concentration; flow; time; fuel quantity; factor | direct monitoring preferred; declared fuel-specific factor otherwise. calculate fossil CO2, biogenic CO2, CH4, N2O, NO, NO2, SO2, and particulate matter independently | kg | permit frequency or representative campaign | representative operating conditions | every emission point | per 1000 kg reference flow | laboratory or monitor QA; factor source; calculation sheet |
+| `cp_refrigerant_balance` | `cooling_refrigeration` | each refrigerant make-up and leak | circuit service and charge record | refrigerant identity; opening charge; additions; recovery; closing charge; equipment id | annual mass balance by circuit, supported by leak service records. calculate each refrigerant independently and allocate by documented cooling service | kg | each service and annually | representative 12 months | all relevant cooling circuits | per 1000 kg reference flow | technician record; cylinder weights; circuit register |
+| `cp_distillation_residues` | `distillation_rectification` | each stillage, spent-wash, spent-lees, or sludge output | tank, scale, and dispatch record | waste identity; mass or volume; density; dry matter; destination; batch | calibrated tank, scale, or verified container method. sum separately by waste identity and destination | kg; m3 | each batch or dispatch | representative 12 months | all stills and residue systems | per 1000 kg reference flow | calibration; dispatch ticket; dry-matter test |
+| `cp_direct_air_emissions` | applicable process | fermentation CO2 or ethanol release | monitor or closed balance record | flow identity; vent concentration and flow; alcohol inputs and outputs; recovered quantity | direct measurement preferred; carbon or alcohol balance otherwise. report each source and substance separately | kg | each campaign or representative test | representative 12 months | every applicable vent or process | per 1000 kg reference flow | calibration; balance closure; engineering review |
+| `cp_maturation_records` | `maturation` | barrel, storage energy, matured output, barrel waste, and ethanol loss | vessel register, tank record, meter, and laboratory record | vessel id; material; tare; fills; reuse count; dates; mass; ABV; temperature; electricity | vessel-by-vessel or tank-lot reconciliation. allocate vessel and energy by occupancy; calculate ethanol loss separately | kg; kWh; days | each fill, transfer, and release | complete maturation lots released in period | all maturation stores | per 1000 kg reference flow | vessel register; calibration; laboratory result; inventory reconciliation |
+| `cp_blending_materials` | `blending_conditioning` | each alcohol, water, sweetener, colour, or flavour input | recipe, scale, tank, and issue record | identity; grade; concentration; gross; tare; return; batch id | calibrated dosing, scale, or tank reconciliation. sum each material separately and normalize to conforming output | kg; m3 | each batch | representative 12 months | all blending tanks | per 1000 kg reference flow | calibration; recipe approval; supplier specification |
+| `cp_filtration_records` | `blending_conditioning` | filter aid and filtration residue | issue, filter, and waste record | aid identity; dry input; wet residue; moisture; product recovery; batch | scale and filter campaign reconciliation. keep aid input and residue output separate | kg | each filter campaign | representative 12 months | all filters | per 1000 kg reference flow | calibration; filter log; waste ticket |
+| `cp_product_release` | `blending_conditioning` | reference product and off-spec liquid | tank release and quality record | product identity; legal name; mass; volume; density; temperature; ABV; disposition; batch | calibrated tank plus laboratory release test. use conforming net mass as denominator; retain rework and rejection separately | kg; L; % vol | each batch | all released batches in period | all release tanks | per 1000 kg reference flow | tank calibration; release certificate; batch reconciliation |
+| `cp_cleaning_records` | `cleaning_wastewater` | each cleaning water, cleaner, disinfectant, and electricity input | CIP recipe, meter, tank, and cycle record | chemical identity; active concentration; charge; return; discharge; water; energy; equipment | calibrated chemical, water, and energy measurement. calculate each chemical and water role separately by assigned cycle | kg; m3; kWh | each cleaning cycle | representative 12 months including product changes | all foreground CIP circuits and manual cleaning | per 1000 kg reference flow | calibration; CIP log; concentration test |
+| `cp_wastewater_monitoring` | `cleaning_wastewater` | wastewater, sludge, COD, BOD5, nitrogen, or phosphorus | discharge meter, sampling, laboratory, and sludge record | volume; concentration; time; treatment stage; sludge mass; dry matter; destination | flow-weighted representative sampling and calibrated volume measurement. calculate each load independently at the declared point | m3; mg/L; kg | each campaign or permit frequency | representative 12 months including peak production | all foreground discharge points | per 1000 kg reference flow | meter calibration; accredited laboratory report; sampling plan |
+| `cp_packaging_components` | `filling_packaging` | each bottle, closure, label, box, or film | bill of materials, issue, count, and unit-mass record | component identity; issued count; return; unit mass; supplier lot | net count multiplied by verified unit mass or direct issued mass. calculate each component separately | kg | each packaging batch | representative 12 months | all package formats and filling lines | per 1000 kg reference flow | supplier specification; unit-mass sample; inventory reconciliation |
+| `cp_packaging_water` | `filling_packaging` | bottle-rinsing water | line water meter and cycle record | meter readings; line; format; batch; dry-rinse status | line sub-meter or verified cycle-volume calculation. keep rinsing water separate from cleaning wastewater | m3 | each batch or monthly | representative 12 months | all filling lines | per 1000 kg reference flow | meter calibration; line log; water balance |
+| `cp_packaging_wastes` | `filling_packaging` | each individual packaging waste | rejection and waste dispatch record | material identity; rejected count or mass; destination; batch | direct weighing or rejected count times verified unit mass. sum separately for glass, aluminium, cork, paper, corrugated board, and polyethylene film | kg | each batch and dispatch | representative 12 months | all filling lines | per 1000 kg reference flow | rejection log; waste ticket; unit-mass verification |
 
 ### Calculation Rules
 
@@ -1738,6 +1894,7 @@ This atomic card records the named exchange for the applicable route; its quanti
 | `packaging_component_mass` | each packaging component | component mass = (issued count − returned unused count) × verified unit mass | counts; unit mass | kg component per 1,000 kg product |  |
 | `maturation_alcohol_loss` | matured alcoholic liquid | ethanol loss = opening pure-alcohol mass + additions − closing pure-alcohol mass − transferred or sampled pure-alcohol mass | mass, density, ABV, transfers, samples | kg ethanol to air with residual uncertainty | `eu-reg-2019-787` |
 | `batch_mass_balance` | each process and total foreground | closure = accounted products + wastes + elementary releases + closing inventory − opening inventory, compared with measured inputs; investigate residuals | all input, output, and inventory records | closure ratio and unexplained residual |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

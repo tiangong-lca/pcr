@@ -39,7 +39,7 @@ status: candidate
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 半制成包银铜带 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ status: candidate
 - 数量规则：实测投至该批次的合格铜板带质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_inputs`
@@ -116,7 +116,7 @@ status: candidate
 - 数量规则：实测投至该批次的合格银带材质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_inputs`
@@ -131,7 +131,7 @@ status: candidate
 - 数量规则：分配至生产批次的生产线实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_inputs`
@@ -146,7 +146,7 @@ status: candidate
 - 数量规则：前景生产线内消耗的气态天然气实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_inputs`
@@ -161,7 +161,7 @@ status: candidate
 - 数量规则：所声明保护气氛路线消耗的外购气态氮气实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_inputs`
@@ -176,7 +176,7 @@ status: candidate
 - 数量规则：所声明还原气氛路线消耗的外购气态氢气实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_inputs`
@@ -191,7 +191,7 @@ status: candidate
 - 数量规则：发放至该批次的外购冷轧油补充量，或依据生产线库存变化分配的补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_inputs`
@@ -206,7 +206,7 @@ status: candidate
 - 数量规则：该批次期间加入生产线的新鲜硫酸实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：采用酸洗时，每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_inputs`
@@ -216,12 +216,14 @@ status: candidate
 
 湿法清洗、酸洗、水洗或生产线冷却水跨越场址或前景边界时记录工艺用水。闭路内部循环水不得重复计入。
 
+原始记录基准　采用湿法工序时，每 1 kg 合格贵金属复合带净产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：归属于该批次的工艺用水净取用实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：采用湿法工序时，每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_inputs`
@@ -236,7 +238,7 @@ status: candidate
 - 数量规则：发运批次消耗的薄膜实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：采用薄膜包覆时，每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_inputs`
@@ -251,7 +253,7 @@ status: candidate
 - 数量规则：托盘质量乘以发运批次的可归属使用份额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：采用托盘时，每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_and_packaging_inputs`
@@ -273,12 +275,14 @@ status: candidate
 
 这是完成精整、检验及所声明出厂包装后的参考产品产出。尚未确认精确的 Tiangong 公开产品流 UUID。
 
+产出计量　固定参考产出，等于实测干燥合格产品净质量。
+
 - 选定流：半制成包银铜带
 - 流属性/单位：Mass / kg
-- 数量规则：固定参考产出，等于实测干燥合格产品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产设施大门处 1 kg 合格包银铜带净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_waste_and_water_outputs`
@@ -295,7 +299,7 @@ status: candidate
 - 数量规则：移出生产线的 Ag/Cu 复合边角料实测干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_waste_and_water_outputs`
@@ -310,7 +314,7 @@ status: candidate
 - 数量规则：从酸洗循环排出并转移至回收或处理的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：采用酸洗时，每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_waste_and_water_outputs`
@@ -325,7 +329,7 @@ status: candidate
 - 数量规则：处理前离开生产线的废水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：采用湿法清洗时，每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_waste_and_water_outputs`
@@ -337,12 +341,14 @@ status: candidate
 
 报告前景边界内天然气燃烧产生的化石二氧化碳；本行不包括上游发电产生的排放。
 
+原始记录基准　场内燃烧天然气时，每 1 kg 合格贵金属复合带净产出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：烟气实测总量，或依据实测天然气量和有据燃料碳含量计算的化石 CO2
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：场内燃烧天然气时，每 1 kg 合格贵金属复合带净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_direct_emissions`
@@ -359,14 +365,16 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_packaging_inputs` | `integrated_ag_cu_clad_strip_line` | 金属原料、轧制油、酸、水、薄膜及托盘投入 | 称量单、采购领用单、储罐或水表、包装领用记录及托盘复用日志 | lot_id; flow identity; supplier; metal grade or chemical concentration; gross and tare mass; meter opening and closing; recycled content; pallet trips; timestamp | 将合格收料和库存变化与声明批次核对；排除未跨越边界的内部循环量 | kg | 每批次，并每月进行库存核对 | 完整生产周期及分配至该批次的开机或换产活动 | 为前景生产线供料的全部设备和储存设施 | 按原子流汇总跨边界净量，并以合格产品产出归一化 | 校准称量或计量记录、采购领用单、签字物料核对表和异常日志 |
-| `cp_energy_and_gas_inputs` | `integrated_ag_cu_clad_strip_line` | 电力、天然气、氮气和氢气 | 公用工程计量表、分表历史记录、燃料发票和气体流量计 | lot_id; meter_id; opening and closing reading; unit; voltage; temperature; pressure; dry or wet basis; gas composition or purity; allocation driver; timestamp | 采用生产线分表总量；共用计量表按声明的物理分配因素分配，并保留总量和分配值 | MJ or m3 | 连续或逐批采集，并每月核对 | 完整生产周期，包括分配至该批次的加热、保温、轧制、通风和停机能耗 | 前景生产线及其直接服务的公用工程 | 扣除经核实的非生产用途，分配共用计量表，再按合格产品产出归一化 | 计量表校准、历史数据导出、发票核对、基准条件换算和分配工作表 |
-| `cp_product_waste_and_water_outputs` | `integrated_ag_cu_clad_strip_line` | 产品、复合边角料、废酸和清洗废水 | 产品秤、废料秤、酸罐转移记录、废水表、实验室分析和转移联单 | lot_id; stream identity; gross and tare mass or volume; density; Cu and Ag content; pH; acid concentration; destination; timestamp | 在生产线边界分别计量产品、复合边角料、废酸和废水 | kg | 每批次或每次转移，并每月核对 | 完整生产周期及归属于该周期的全部废物流转 | 下游处理或回收之前的前景生产线 | 分别汇总每项原子产出；以有据密度换算体积；按合格产品净质量归一化 | 校准记录、质量平衡核对、实验室报告及废物或回收联单 |
-| `cp_fuel_and_direct_emissions` | `integrated_ag_cu_clad_strip_line` | 直接化石二氧化碳 | 烟气实测记录，或燃料计量表加供应商碳含量记录 | lot_id; natural_gas_volume; reference_conditions; fuel_composition; carbon_content; oxidation_basis; measured_stack_co2; timestamp | 优先采用合规直接测量；否则根据采集的燃料量和有据碳含量计算化石 CO2，不纳入上游排放 | kg CO2 | 每批次，或与燃料使用一致的报告期间 | 包括分配至该批次的开机和停机燃烧在内的完整生产周期 | 前景边界内的场内燃烧设备 | 计算或汇总直接化石 CO2，与燃料记录核对，并按产品产出归一化 | 计量表校准、燃料证书、计算工作表，以及适用时的烟气监测 QA 记录 |
+| `cp_material_and_packaging_inputs` | `integrated_ag_cu_clad_strip_line` | 金属原料、轧制油、酸、水、薄膜及托盘投入 | 称量单、采购领用单、储罐或水表、包装领用记录及托盘复用日志 | lot_id; flow identity; supplier; metal grade or chemical concentration; gross and tare mass; meter opening and closing; recycled content; pallet trips; timestamp | 将合格收料和库存变化与声明批次核对；排除未跨越边界的内部循环量。按原子流汇总跨边界净量，并以合格产品产出归一化 | kg | 每批次，并每月进行库存核对 | 完整生产周期及分配至该批次的开机或换产活动 | 为前景生产线供料的全部设备和储存设施 | 每 1 kg 参考流 | 校准称量或计量记录、采购领用单、签字物料核对表和异常日志 |
+| `cp_energy_and_gas_inputs` | `integrated_ag_cu_clad_strip_line` | 电力、天然气、氮气和氢气 | 公用工程计量表、分表历史记录、燃料发票和气体流量计 | lot_id; meter_id; opening and closing reading; unit; voltage; temperature; pressure; dry or wet basis; gas composition or purity; allocation driver; timestamp | 采用生产线分表总量；共用计量表按声明的物理分配因素分配，并保留总量和分配值。扣除经核实的非生产用途，分配共用计量表，再按合格产品产出归一化 | MJ or m3 | 连续或逐批采集，并每月核对 | 完整生产周期，包括分配至该批次的加热、保温、轧制、通风和停机能耗 | 前景生产线及其直接服务的公用工程 | 每 1 kg 参考流 | 计量表校准、历史数据导出、发票核对、基准条件换算和分配工作表 |
+| `cp_product_waste_and_water_outputs` | `integrated_ag_cu_clad_strip_line` | 产品、复合边角料、废酸和清洗废水 | 产品秤、废料秤、酸罐转移记录、废水表、实验室分析和转移联单 | lot_id; stream identity; gross and tare mass or volume; density; Cu and Ag content; pH; acid concentration; destination; timestamp | 在生产线边界分别计量产品、复合边角料、废酸和废水。分别汇总每项原子产出；以有据密度换算体积；按合格产品净质量归一化 | kg | 每批次或每次转移，并每月核对 | 完整生产周期及归属于该周期的全部废物流转 | 下游处理或回收之前的前景生产线 | 每 1 kg 参考流 | 校准记录、质量平衡核对、实验室报告及废物或回收联单 |
+| `cp_fuel_and_direct_emissions` | `integrated_ag_cu_clad_strip_line` | 直接化石二氧化碳 | 烟气实测记录，或燃料计量表加供应商碳含量记录 | lot_id; natural_gas_volume; reference_conditions; fuel_composition; carbon_content; oxidation_basis; measured_stack_co2; timestamp | 优先采用合规直接测量；否则根据采集的燃料量和有据碳含量计算化石 CO2，不纳入上游排放。计算或汇总直接化石 CO2，与燃料记录核对，并按产品产出归一化 | kg CO2 | 每批次，或与燃料使用一致的报告期间 | 包括分配至该批次的开机和停机燃烧在内的完整生产周期 | 前景边界内的场内燃烧设备 | 每 1 kg 参考流 | 计量表校准、燃料证书、计算工作表，以及适用时的烟气监测 QA 记录 |
 
 ### 计算规则
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 番茄汁净重，不含包装 |
 | How well | 符合申报的直接提取或浓缩汁复原身份、配方、可溶性固形物基准、保藏路线、包装状态和适用市场要求 |
 | How long or cycle | 以工厂门口放行为终点的一个代表性生产批次或生产期；保质期是必需产品限定信息而不是功能持续期 |
-| reference_flow_link | 将实测合格产品净产出归一化到 1,000 kg 参考量 |
+| reference_flow_link | `tomato_juice_reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 番茄汁净重 |
+| 参考数量 | 1000 |
 | 参考产品流 | 番茄汁 `0e1f9da3-8a58-4fab-a793-1edde8bead88` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 生产路线：直接提取或浓缩汁复原；来源物料规格；可溶性固形物或配方基准；添加的盐、酸或其他配料；保藏路线；包装或散装配置；产品净重；放行时产品温度；保质期或储存条件；地理范围；参考期；技术和工厂 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　将实测合格产品净产出归一化到 1,000 kg 参考量
+
+计量口径　1,000 kg 番茄汁净重
 
 ## 4. 计量与单位规则
 
@@ -101,12 +105,14 @@ sync_with: pcr.en-US.md
 
 记录直接提取路线接收的成熟番茄。仅以浓缩汁复原的工厂应在调配过程记录浓缩汁，并在此记录零值且披露路线。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Fresh tomatoes（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：进入准备工序的实测合格质量，不含退货和另行记录的包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -124,12 +130,14 @@ sync_with: pcr.en-US.md
 
 记录用于来源物料清洗和准备的供水，不重复计算闭路循环的内部转移水。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Process water（Tiangong UUID 未解决）
 - 流属性/单位：Volume / m3
 - 数量规则：进入准备工序的计量或以其他方式实测的水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_use`
@@ -155,12 +163,14 @@ sync_with: pcr.en-US.md
 
 根据实测合格来源物料、分选拒收物、其他移除物料和库存变化计算准备后物料。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Prepared tomatoes, internal product flow（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：合格来源物料质量减实测准备拒收物和其他移除物料，并按实测库存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass`
@@ -180,12 +190,14 @@ sync_with: pcr.en-US.md
 
 按实际去向记录拒收番茄、异物和其他移除固体；不得把回收产品与处置废物合并。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Preparation rejects（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测拒收和移除质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -203,12 +215,14 @@ sync_with: pcr.en-US.md
 
 记录离开准备工序的废水及其去向，并说明进入厂内处理还是外部系统。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Preparation wastewater（Tiangong UUID 未解决）
 - 流属性/单位：Volume / m3
 - 数量规则：计量排放，或由用水记录和保留计算输入支持的平衡计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -234,12 +248,14 @@ sync_with: pcr.en-US.md
 
 记录实测内部准备后番茄转移或接收的汁液中间体，不重复计算来源物料投入。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Prepared tomatoes or tomato juice intermediate（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：进入提取与精制的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_mass`
@@ -257,12 +273,14 @@ sync_with: pcr.en-US.md
 
 记录破碎、泵送、提取、精制、脱气、均质和相关产线运行的计量电力。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Electricity supply（Tiangong UUID 未解决）
 - 流属性/单位：Energy / kWh
 - 数量规则：分表电力，或用有文件支持的运行基准分配工厂总表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metered_energy`
@@ -280,12 +298,14 @@ sync_with: pcr.en-US.md
 
 记录实际提取和精制路线使用的蒸汽、热水或燃料热，不嵌入无文件支持的锅炉效率。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Delivered thermal energy carrier（Tiangong UUID 未解决）
 - 流属性/单位：Energy / MJ
 - 数量规则：计量交付热量，或使用有文件支持的供应商或实验室热值换算的实测燃料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metered_energy`
@@ -311,12 +331,14 @@ sync_with: pcr.en-US.md
 
 记录从提取与精制转移至调配或保藏的质量。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Extracted tomato juice intermediate（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：实测中间产出，并与进料、果渣、其他残余物和库存变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_extraction_mass`
@@ -336,12 +358,14 @@ sync_with: pcr.en-US.md
 
 在记录允许时，按实际回收、饲料、处理或处置去向分别记录物质不同的残余物。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Tomato extraction residuals（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测残余物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -367,12 +391,14 @@ sync_with: pcr.en-US.md
 
 同时使用提取汁和采购浓缩汁时，应在前景数据集中作为两个投入行记录；本 PCR 行只定义共同角色。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Extracted tomato juice or tomato juice concentrate（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：按来源物料形态和供应商批次实测批次投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_inputs`
@@ -390,12 +416,14 @@ sync_with: pcr.en-US.md
 
 将用于复原浓缩汁或实施申报配方的加水与清洁用水分开记录。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Potable process water（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：计量或称量的批次添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_inputs`
@@ -413,12 +441,14 @@ sync_with: pcr.en-US.md
 
 按身份、批次和实测质量记录每种添加配料；未添加时零值有效。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Declared recipe ingredients（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：按配料称量或供应商记录的添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_inputs`
@@ -444,12 +474,14 @@ sync_with: pcr.en-US.md
 
 由实测配方投入、合格返回料、实测损失和库存变化计算调理汁，并核验申报产品规格。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Conditioned tomato juice intermediate（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：实测配方投入和合格返回料之和减实测损失，并按库存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_recipe_inputs`
@@ -477,12 +509,14 @@ sync_with: pcr.en-US.md
 
 记录进入实际热加工、冷藏或冷冻保藏和灌装路线的实测产品。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Conditioned tomato juice intermediate（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：进入保藏和灌装的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output`
@@ -500,12 +534,14 @@ sync_with: pcr.en-US.md
 
 在前景数据集中分别记录初级、次级和三级包装，并区分可重复使用包装和托盘。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Packaging materials by material and component（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：包装件数乘以经核验单件质量，或直接实测领用质量减退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
@@ -523,12 +559,14 @@ sync_with: pcr.en-US.md
 
 记录泵送、加热系统、冷却或冷冻、灌装、封口、输送和包装的计量电力。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Electricity supply（Tiangong UUID 未解决）
 - 流属性/单位：Energy / kWh
 - 数量规则：分表电力，或使用有文件支持的运行证据分配工厂总表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metered_energy`
@@ -546,12 +584,14 @@ sync_with: pcr.en-US.md
 
 记录实际验证保藏路线使用的交付热或燃料，并保留实测换算基准。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Delivered thermal energy carrier（Tiangong UUID 未解决）
 - 流属性/单位：Energy / MJ
 - 数量规则：计量交付热，或使用有文件支持热值换算的实测燃料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metered_energy`
@@ -577,12 +617,14 @@ sync_with: pcr.en-US.md
 
 这是唯一 UUID 已解决的参考产品行。计量合格净产出，排除包装质量，并归一化到 PCR 参考量。
 
+产出计量　将实测合格净产出归一化为恰好 1,000 kg。原始记录基准　1,000 kg 合格番茄汁净重。
+
 - 选定流：番茄汁 `0e1f9da3-8a58-4fab-a793-1edde8bead88`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：将实测合格净产出归一化为恰好 1,000 kg
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`；单位组 Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_output`
@@ -603,12 +645,14 @@ sync_with: pcr.en-US.md
 
 按实际去向分别记录不合格产品、开停机损失、溢洒和保留返工料。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Off-specification tomato juice（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测质量；合格内部返工只有在核对后才从最终废物中排除
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -626,12 +670,14 @@ sync_with: pcr.en-US.md
 
 按材料和去向记录包装废料和拒收容器。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Packaging scrap by material（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：实测废料质量，或拒收件数乘经核验单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
@@ -649,12 +695,14 @@ sync_with: pcr.en-US.md
 
 按去向记录清洁、杀菌、冷却、灌装和包装操作产生的废水。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Process wastewater（Tiangong UUID 未解决）
 - 流属性/单位：Volume / m3
 - 数量规则：计量排放或保留的水平衡计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -674,12 +722,14 @@ sync_with: pcr.en-US.md
 
 只有所选路线使用厂内制冷且充注平衡、维修或泄漏记录支持直接释放时才纳入。
 
+原始记录基准　按有文件支持的生产分配期，每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Refrigerant substance by actual identity（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：使用有文件支持的设备维修和充注平衡记录分配年度或生产期制冷剂损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按有文件支持的生产分配期，每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -703,12 +753,14 @@ sync_with: pcr.en-US.md
 
 在前景数据集中拆分电力和每种处理助剂；本共享行定义条件处理过程的采集角色。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Electricity and treatment aids by actual input（Tiangong UUID 未解决）
 - 流属性/单位：电力为 Energy / kWh；处理助剂为 Mass / kg
 - 数量规则：计量电力和实测处理助剂添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -728,12 +780,14 @@ sync_with: pcr.en-US.md
 
 记录内部废水、果渣、拒收物和其他残余物，不重复计算其来源过程输出。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Residual received by actual waste identity（Tiangong UUID 未解决）
 - 流属性/单位：Volume / m3 或 Mass / kg
 - 数量规则：与来源过程记录核对的实测内部转移
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -757,12 +811,14 @@ sync_with: pcr.en-US.md
 
 只有回收产出有明确接收方并替代指定产品或服务时才记录为产品，否则保留为废物流。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Recovered material or energy by actual product identity（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg 或 Energy / MJ
 - 数量规则：由接收方或销售记录支持的实测发运量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -782,12 +838,14 @@ sync_with: pcr.en-US.md
 
 按实测质量、需要时的组成和去向记录处理污泥及其他残余废物。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Treatment residual waste by actual identity（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：实测发运或储存质量，并按库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -807,12 +865,14 @@ sync_with: pcr.en-US.md
 
 按实际接收环境介质，把处理后出水体积和每种实测直接污染物或气体拆分为基本流记录。
 
+原始记录基准　每 1,000 kg 合格番茄汁净重。
+
 - 选定流：Treated effluent and measured direct release by actual identity（Tiangong UUID 未解决）
 - 流属性/单位：出水为 Volume / m3；污染物释放为物质特定的 Mass / kg
 - 数量规则：计量出水和基于实测或许可监测的直接排放，按物质和环境介质拆分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格番茄汁净重
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -837,21 +897,23 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `raw_receipt_preparation` | 合格来源物料、准备后番茄和准备拒收物 | 地磅、校准秤、接收和库存记录 | timestamp; batch; supplier lot; gross; tare; net mass; acceptance status; stock change; destination | 核对合格来料、准备产出、拒收物、退货和库存 | kg | 每车或每批 | 至少一个代表性连续生产期，有条件时通常为 12 个月 | 报告工厂所有纳入产线和储存点 | 按产品和路线求和；扣除退货；核对期初期末库存；用 `calc_reference_normalization` 归一化 | 秤校准、交货单、批次记录、库存核对和异常日志 |
-| `cp_water_use` | `raw_receipt_preparation`; `formulation_reconstitution`; `preservation_packaging` | 清洗、配方、清洁、冷却和其他用水 | 水表、批次表或有依据的水平衡 | meter id; opening and closing reading; batch; use area; recycled volume; discharge volume | 可行时计量每项实质用水，将配方水与清洁和公用工程水分开 | m3 或 kg | 每批或每日表计区间 | 与产品产出相同的代表期 | 所有纳入用水点 | 扣除有文件支持的内部循环水；按用途汇总并用 `calc_reference_normalization` 归一化 | 水表校准、表计图、批次表和水平衡核对 |
-| `cp_extraction_mass` | `juice_extraction_finishing` | 提取进料、汁液中间体和提取残余物 | 流量计、罐位、校准秤和批次记录 | batch; input mass; intermediate output mass; residual mass; stock change; rework | 计量转移并核对提取质量平衡 | kg | 每批 | 与产品产出相同的代表期 | 所有纳入提取和精制产线 | 汇总合格转移；返工只核算一次；核对库存变化并归一化 | 仪器校准、批次表和签字的质量平衡复核 |
-| `cp_recipe_inputs` | `formulation_reconstitution` | 浓缩汁、提取汁、水、盐、酸、其他配料和调理汁 | 配方系统、批次秤、实验室和供应商批次记录 | batch; ingredient identity; lot; quantity; soluble-solids result; recipe revision; output mass; loss; stock change | 记录每项添加，并按申报配方和产品规格核验成品 | kg 和申报实验室单位 | 每批 | 与产品产出相同的代表期 | 每个纳入的调配罐和产品变体 | 按产品变体汇总；用 `calc_reconstitution_balance` 计算；归一化 | 秤校准、配方授权、证书、实验室结果和偏差记录 |
-| `cp_metered_energy` | `juice_extraction_finishing`; `preservation_packaging`; `onsite_residuals_treatment` | 电力、蒸汽、热水、燃料、制冷和压缩空气 | 分表、公用工程账单、燃料领用和运行小时记录 | meter id; opening and closing reading; fuel mass or volume; heating value; operating time; allocation driver | 优先使用分表；否则用有文件支持的运行或工程证据分配工厂总量 | kWh 或 MJ | 连续、每批、每班或账单区间 | 与产品产出相同的代表期 | 所有纳入设备和共享公用工程 | 用有文件支持系数换算；扣除输出；透明分配共享使用；归一化 | 表计校准、账单、燃料规格、设备日志和分配计算 |
-| `cp_packaging_mass` | `preservation_packaging` | 领用、退回、拒收和进入产品的包装 | 物料清单、计数、供应商单件质量和称量记录 | component; material; count; unit mass; issued; returned; rejected; reuse cycles | 用经核验件数和单件质量或直接测量计算每个部件质量 | kg | 每个包装批次或产品批次 | 与产品产出相同的代表期 | 范围内初级、次级、三级和可重复使用包装 | 领用减退回库存；区分产品包装和废料；归一化 | 供应商规格、抽样单件质量检查、物料清单和库存记录 |
-| `cp_product_output` | `preservation_packaging` | 保藏进料、合格番茄汁净重、不合格产品和返工 | 批次表、灌装计数、检重秤、罐记录和放行记录 | batch; product code; route; gross; tare; net mass; package count; released mass; off-spec mass; rework; stock change | 将合格产品净重与包装分开计量，并核对保藏和灌装产出 | kg | 每批 | 与所有清单投入相同的代表期 | 每个纳入产品和灌装线 | 汇总放行净重；排除包装；返工只核算一次；归一化到 1,000 kg | 仪器校准、质量放行、检重结果、批次记录和核对 |
-| `cp_waste_records` | 所有前景过程 | 拒收物、果渣、不合格产品、包装废料、废水和其他废物 | 秤、废物联单、表计、发票和内部转移记录 | waste identity; origin; mass or volume; destination; date; carrier; recovery status; stock change | 计量或核对每种实质废物流及去向 | kg 或 m3 | 每次发运、每批或表计区间 | 与产品产出相同的代表期 | 所有纳入前景过程 | 按身份和去向汇总；防止内部转移重复；归一化 | 秤或表计校准、联单、发票、处理回执和库存记录 |
+| `cp_material_mass` | `raw_receipt_preparation` | 合格来源物料、准备后番茄和准备拒收物 | 地磅、校准秤、接收和库存记录 | timestamp; batch; supplier lot; gross; tare; net mass; acceptance status; stock change; destination | 核对合格来料、准备产出、拒收物、退货和库存。按产品和路线求和；扣除退货；核对期初期末库存；用 `calc_reference_normalization` 归一化 | kg | 每车或每批 | 至少一个代表性连续生产期，有条件时通常为 12 个月 | 报告工厂所有纳入产线和储存点 | 每 1000 kg 参考流 | 秤校准、交货单、批次记录、库存核对和异常日志 |
+| `cp_water_use` | `raw_receipt_preparation`; `formulation_reconstitution`; `preservation_packaging` | 清洗、配方、清洁、冷却和其他用水 | 水表、批次表或有依据的水平衡 | meter id; opening and closing reading; batch; use area; recycled volume; discharge volume | 可行时计量每项实质用水，将配方水与清洁和公用工程水分开。扣除有文件支持的内部循环水；按用途汇总并用 `calc_reference_normalization` 归一化 | m3 或 kg | 每批或每日表计区间 | 与产品产出相同的代表期 | 所有纳入用水点 | 每 1000 kg 参考流 | 水表校准、表计图、批次表和水平衡核对 |
+| `cp_extraction_mass` | `juice_extraction_finishing` | 提取进料、汁液中间体和提取残余物 | 流量计、罐位、校准秤和批次记录 | batch; input mass; intermediate output mass; residual mass; stock change; rework | 计量转移并核对提取质量平衡。汇总合格转移；返工只核算一次；核对库存变化并归一化 | kg | 每批 | 与产品产出相同的代表期 | 所有纳入提取和精制产线 | 每 1000 kg 参考流 | 仪器校准、批次表和签字的质量平衡复核 |
+| `cp_recipe_inputs` | `formulation_reconstitution` | 浓缩汁、提取汁、水、盐、酸、其他配料和调理汁 | 配方系统、批次秤、实验室和供应商批次记录 | batch; ingredient identity; lot; quantity; soluble-solids result; recipe revision; output mass; loss; stock change | 记录每项添加，并按申报配方和产品规格核验成品。按产品变体汇总；用 `calc_reconstitution_balance` 计算；归一化 | kg 和申报实验室单位 | 每批 | 与产品产出相同的代表期 | 每个纳入的调配罐和产品变体 | 每 1000 kg 参考流 | 秤校准、配方授权、证书、实验室结果和偏差记录 |
+| `cp_metered_energy` | `juice_extraction_finishing`; `preservation_packaging`; `onsite_residuals_treatment` | 电力、蒸汽、热水、燃料、制冷和压缩空气 | 分表、公用工程账单、燃料领用和运行小时记录 | meter id; opening and closing reading; fuel mass or volume; heating value; operating time; allocation driver | 优先使用分表；否则用有文件支持的运行或工程证据分配工厂总量。用有文件支持系数换算；扣除输出；透明分配共享使用；归一化 | kWh 或 MJ | 连续、每批、每班或账单区间 | 与产品产出相同的代表期 | 所有纳入设备和共享公用工程 | 每 1000 kg 参考流 | 表计校准、账单、燃料规格、设备日志和分配计算 |
+| `cp_packaging_mass` | `preservation_packaging` | 领用、退回、拒收和进入产品的包装 | 物料清单、计数、供应商单件质量和称量记录 | component; material; count; unit mass; issued; returned; rejected; reuse cycles | 用经核验件数和单件质量或直接测量计算每个部件质量。领用减退回库存；区分产品包装和废料；归一化 | kg | 每个包装批次或产品批次 | 与产品产出相同的代表期 | 范围内初级、次级、三级和可重复使用包装 | 每 1000 kg 参考流 | 供应商规格、抽样单件质量检查、物料清单和库存记录 |
+| `cp_product_output` | `preservation_packaging` | 保藏进料、合格番茄汁净重、不合格产品和返工 | 批次表、灌装计数、检重秤、罐记录和放行记录 | batch; product code; route; gross; tare; net mass; package count; released mass; off-spec mass; rework; stock change | 将合格产品净重与包装分开计量，并核对保藏和灌装产出。汇总放行净重；排除包装；返工只核算一次；归一化到 1,000 kg | kg | 每批 | 与所有清单投入相同的代表期 | 每个纳入产品和灌装线 | 每 1000 kg 参考流 | 仪器校准、质量放行、检重结果、批次记录和核对 |
+| `cp_waste_records` | 所有前景过程 | 拒收物、果渣、不合格产品、包装废料、废水和其他废物 | 秤、废物联单、表计、发票和内部转移记录 | waste identity; origin; mass or volume; destination; date; carrier; recovery status; stock change | 计量或核对每种实质废物流及去向。按身份和去向汇总；防止内部转移重复；归一化 | kg 或 m3 | 每次发运、每批或表计区间 | 与产品产出相同的代表期 | 所有纳入前景过程 | 每 1000 kg 参考流 | 秤或表计校准、联单、发票、处理回执和库存记录 |
 | `cp_thermal_process` | `preservation_packaging` | 实际保藏工艺和放行证据 | 验证工艺表、温度、时间、流量、压力和偏差记录 | process authority or validation reference; product; pH or relevant property; temperature; residence time; flow rate; hold; deviation; disposition | 保留所选工艺要求的场址和产品特定验证工艺表及连续或批次监测 | 申报工艺单位 | 每批，适用时连续记录 | 与产品产出和当前验证工艺相同的代表期 | 每个纳入保藏线和产品路线 | 不得跨越失效关键限值平均；每个放行批次链接有效监测和偏差处置 | 验证研究或工艺权威记录、校准传感器、监测图、偏差和放行记录 |
-| `cp_treatment_records` | `onsite_residuals_treatment` | 接收残余物、处理投入、回收产出、污泥和储存物料 | 表计、秤、处理日志、实验室、发运和库存记录 | stream identity; input; chemical; electricity; output; quality; destination; stock change | 核对每个处理操作并保留回收产品状态证据 | kg、m3、kWh 或 MJ | 每批、每日或每次发运 | 与产品产出相同的代表期 | 所有厂内残余物处理和回收 | 汇总投入产出；核对库存和水分基准；归一化 | 表计和秤校准、实验室报告、处理日志、接收方证据和联单 |
-| `cp_direct_emissions` | `preservation_packaging`; `onsite_residuals_treatment` | 制冷剂、处理后出水和实测直接排放 | 维修记录、充注平衡、烟气或出水监测和许可记录 | substance; compartment; measured value; method; detection limit; equipment; charge added or recovered; effluent volume; sampling period | 使用实测或许可监测证据分别记录每种物质和环境介质 | kg 或 m3 | 每事件和报告区间 | 与产品产出相同的代表期 | 所有纳入直接排放点 | 应用有文件支持的采样和分配方法；报告低于检出限的处理；归一化 | 适用时的实验室认可、校准、维修记录、许可和计算文件 |
+| `cp_treatment_records` | `onsite_residuals_treatment` | 接收残余物、处理投入、回收产出、污泥和储存物料 | 表计、秤、处理日志、实验室、发运和库存记录 | stream identity; input; chemical; electricity; output; quality; destination; stock change | 核对每个处理操作并保留回收产品状态证据。汇总投入产出；核对库存和水分基准；归一化 | kg、m3、kWh 或 MJ | 每批、每日或每次发运 | 与产品产出相同的代表期 | 所有厂内残余物处理和回收 | 每 1000 kg 参考流 | 表计和秤校准、实验室报告、处理日志、接收方证据和联单 |
+| `cp_direct_emissions` | `preservation_packaging`; `onsite_residuals_treatment` | 制冷剂、处理后出水和实测直接排放 | 维修记录、充注平衡、烟气或出水监测和许可记录 | substance; compartment; measured value; method; detection limit; equipment; charge added or recovered; effluent volume; sampling period | 使用实测或许可监测证据分别记录每种物质和环境介质。应用有文件支持的采样和分配方法；报告低于检出限的处理；归一化 | kg 或 m3 | 每事件和报告区间 | 与产品产出相同的代表期 | 所有纳入直接排放点 | 每 1000 kg 参考流 | 适用时的实验室认可、校准、维修记录、许可和计算文件 |
 
 ### 计算规则
 

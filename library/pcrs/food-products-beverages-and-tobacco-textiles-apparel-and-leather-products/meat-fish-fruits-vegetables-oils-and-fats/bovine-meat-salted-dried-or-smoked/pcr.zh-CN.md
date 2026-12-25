@@ -35,11 +35,11 @@ FAO 手册仅支持过程分解与路线控制。其示例配方、尺寸、时�
 | How much | 1 kg 净合格可食产品；不含包装质量。 |
 | How well | 符合已声明路线特定成品规格、配料声明、保存终点、微生物与感官放行准则、贮存条件及合法市场要求。 |
 | How long or cycle | 一个已放行生产批次；已声明保质期与贮存条件是产品限定信息，不增加服务数量。 |
-| reference_flow_link | 一一对应：1 kg 净合格放行产品等于 1 kg 参考产品流。 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 `reference_amount` | 1 kg |
+| 参考数量 `reference_amount` | 1 |
 | 参考产品流 `reference_product_flow` | Bovine meat, salted, dried or smoked `b022bdb0-0f92-4323-b5eb-2c5fb085bd19` |
 | 参考流属性 `reference_flow_property` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 `reference_unit_group` | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ FAO 手册仅支持过程分解与路线控制。其示例配方、尺寸、时�
 | 必需限定信息 `required_qualifiers` | 锁定路线标识；有序过程顺序；牛肉切块与带骨状态；投入牛肉状态；具有确切身份的配料清单；盐渍方法；干制技术；适用的直接木材树种或确切液体烟熏液；适用的热处理终点；适用的最终水分或水分活度规格；产品净质量；包装组分；放行温度；贮存条件；地理；生产期间；设施与产线 |
 
 每项`必需限定信息`须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺少限定信息会使参考流不完整。
+
+产品及交付条件　一一对应：1 kg 净合格放行产品等于 1 kg 参考产品流。
 
 ## 4. 计量与单位规则
 
@@ -119,7 +121,7 @@ Fresh boneless bovine meat 作为一个原子交换记录在牛肉接收与整�
 - 数量规则：记录可归属于锁定批次的 Fresh boneless bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -134,7 +136,7 @@ Chilled boneless bovine meat 作为一个原子交换记录在牛肉接收与整
 - 数量规则：记录可归属于锁定批次的 Chilled boneless bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -149,7 +151,7 @@ Frozen boneless bovine meat 作为一个原子交换记录在牛肉接收与整�
 - 数量规则：记录可归属于锁定批次的 Frozen boneless bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -164,7 +166,7 @@ Purchased salted bovine meat 作为一个原子交换记录在牛肉接收与整
 - 数量规则：记录可归属于锁定批次的 Purchased salted bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -179,7 +181,7 @@ Purchased dried bovine meat 作为一个原子交换记录在牛肉接收与整�
 - 数量规则：记录可归属于锁定批次的 Purchased dried bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -194,7 +196,7 @@ Purchased smoked bovine meat 作为一个原子交换记录在牛肉接收与整
 - 数量规则：记录可归属于锁定批次的 Purchased smoked bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -209,7 +211,7 @@ Process water 作为一个原子交换记录在牛肉接收与整理边界。仅
 - 数量规则：记录可归属于锁定批次的 Process water 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -224,7 +226,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在牛肉接收�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -239,7 +241,7 @@ Ammonia refrigerant (R717) 作为一个原子交换记录在牛肉接收与整�
 - 数量规则：记录可归属于锁定批次的 Ammonia refrigerant (R717) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -254,7 +256,7 @@ Carbon dioxide refrigerant (R744) 作为一个原子交换记录在牛肉接收�
 - 数量规则：记录可归属于锁定批次的 Carbon dioxide refrigerant (R744) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -269,7 +271,7 @@ R404A refrigerant 作为一个原子交换记录在牛肉接收与整理边界�
 - 数量规则：记录可归属于锁定批次的 R404A refrigerant 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -292,7 +294,7 @@ Prepared bovine meat cuts 作为一个原子交换记录在牛肉接收与整理
 - 数量规则：记录可归属于锁定批次的 Prepared bovine meat cuts 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -307,7 +309,7 @@ Food-grade bovine meat trimmings 作为一个原子交换记录在牛肉接收�
 - 数量规则：记录可归属于锁定批次的 Food-grade bovine meat trimmings 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -322,7 +324,7 @@ Recovered bovine fat 作为一个原子交换记录在牛肉接收与整理边�
 - 数量规则：记录可归属于锁定批次的 Recovered bovine fat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -339,7 +341,7 @@ Rejected incoming bovine meat 作为一个原子交换记录在牛肉接收与�
 - 数量规则：记录可归属于锁定批次的 Rejected incoming bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -354,7 +356,7 @@ Non-food bovine trimming waste 作为一个原子交换记录在牛肉接收与�
 - 数量规则：记录可归属于锁定批次的 Non-food bovine trimming waste 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -369,7 +371,7 @@ Meat-preparation wastewater 作为一个原子交换记录在牛肉接收与整�
 - 数量规则：记录可归属于锁定批次的 Meat-preparation wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -384,7 +386,7 @@ Waste low-density polyethylene transport liner 作为一个原子交换记录在
 - 数量规则：记录可归属于锁定批次的 Waste low-density polyethylene transport liner 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -399,7 +401,7 @@ Waste corrugated fibreboard shipping box 作为一个原子交换记录在牛肉
 - 数量规则：记录可归属于锁定批次的 Waste corrugated fibreboard shipping box 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -411,12 +413,14 @@ Waste corrugated fibreboard shipping box 作为一个原子交换记录在牛肉
 
 Ammonia (R717) to air 作为一个原子交换记录在牛肉接收与整理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：氨（R717），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -426,12 +430,14 @@ Ammonia (R717) to air 作为一个原子交换记录在牛肉接收与整理边�
 
 Carbon dioxide (R744) to air 作为一个原子交换记录在牛肉接收与整理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：二氧化碳（R744），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -441,12 +447,14 @@ Carbon dioxide (R744) to air 作为一个原子交换记录在牛肉接收与整
 
 R404A refrigerant to air 作为一个原子交换记录在牛肉接收与整理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：R404A refrigerant to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_meat_receiving_preparation`
@@ -468,7 +476,7 @@ Prepared bovine meat cuts 作为一个原子交换记录在盐渍与腌制边界
 - 数量规则：记录可归属于锁定批次的 Prepared bovine meat cuts 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -483,7 +491,7 @@ Sodium chloride 作为一个原子交换记录在盐渍与腌制边界。仅在�
 - 数量规则：记录可归属于锁定批次的 Sodium chloride 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -498,7 +506,7 @@ Sodium nitrite 作为一个原子交换记录在盐渍与腌制边界。仅在�
 - 数量规则：记录可归属于锁定批次的 Sodium nitrite 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -513,7 +521,7 @@ Sodium nitrate 作为一个原子交换记录在盐渍与腌制边界。仅在�
 - 数量规则：记录可归属于锁定批次的 Sodium nitrate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -528,7 +536,7 @@ Sucrose 作为一个原子交换记录在盐渍与腌制边界。仅在锁定路
 - 数量规则：记录可归属于锁定批次的 Sucrose 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -543,7 +551,7 @@ Dextrose 作为一个原子交换记录在盐渍与腌制边界。仅在锁定�
 - 数量规则：记录可归属于锁定批次的 Dextrose 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -558,7 +566,7 @@ Sodium ascorbate 作为一个原子交换记录在盐渍与腌制边界。仅在
 - 数量规则：记录可归属于锁定批次的 Sodium ascorbate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -573,7 +581,7 @@ Lactic acid 作为一个原子交换记录在盐渍与腌制边界。仅在锁�
 - 数量规则：记录可归属于锁定批次的 Lactic acid 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -588,7 +596,7 @@ Acetic acid 作为一个原子交换记录在盐渍与腌制边界。仅在锁�
 - 数量规则：记录可归属于锁定批次的 Acetic acid 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -603,7 +611,7 @@ Black pepper 作为一个原子交换记录在盐渍与腌制边界。仅在锁�
 - 数量规则：记录可归属于锁定批次的 Black pepper 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -618,7 +626,7 @@ Garlic powder 作为一个原子交换记录在盐渍与腌制边界。仅在锁
 - 数量规则：记录可归属于锁定批次的 Garlic powder 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -633,7 +641,7 @@ Paprika powder 作为一个原子交换记录在盐渍与腌制边界。仅在�
 - 数量规则：记录可归属于锁定批次的 Paprika powder 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -648,7 +656,7 @@ Process water 作为一个原子交换记录在盐渍与腌制边界。仅在锁
 - 数量规则：记录可归属于锁定批次的 Process water 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -663,7 +671,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在盐渍与腌�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -678,7 +686,7 @@ Ammonia refrigerant (R717) 作为一个原子交换记录在盐渍与腌制边�
 - 数量规则：记录可归属于锁定批次的 Ammonia refrigerant (R717) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -693,7 +701,7 @@ Carbon dioxide refrigerant (R744) 作为一个原子交换记录在盐渍与腌�
 - 数量规则：记录可归属于锁定批次的 Carbon dioxide refrigerant (R744) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -708,7 +716,7 @@ R404A refrigerant 作为一个原子交换记录在盐渍与腌制边界。仅�
 - 数量规则：记录可归属于锁定批次的 R404A refrigerant 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -731,7 +739,7 @@ Salted bovine meat intermediate 作为一个原子交换记录在盐渍与腌制
 - 数量规则：记录可归属于锁定批次的 Salted bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -748,7 +756,7 @@ Spent curing brine 作为一个原子交换记录在盐渍与腌制边界。仅�
 - 数量规则：记录可归属于锁定批次的 Spent curing brine 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -763,7 +771,7 @@ Used sodium chloride 作为一个原子交换记录在盐渍与腌制边界。�
 - 数量规则：记录可归属于锁定批次的 Used sodium chloride 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -778,7 +786,7 @@ Salt-bearing meat-juice wastewater 作为一个原子交换记录在盐渍与腌
 - 数量规则：记录可归属于锁定批次的 Salt-bearing meat-juice wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -793,7 +801,7 @@ Rejected salted bovine meat 作为一个原子交换记录在盐渍与腌制边�
 - 数量规则：记录可归属于锁定批次的 Rejected salted bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_curing`
@@ -805,12 +813,14 @@ Rejected salted bovine meat 作为一个原子交换记录在盐渍与腌制边�
 
 Ammonia (R717) to air 作为一个原子交换记录在盐渍与腌制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：氨（R717），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_salt_curing`
@@ -820,12 +830,14 @@ Ammonia (R717) to air 作为一个原子交换记录在盐渍与腌制边界。�
 
 Carbon dioxide (R744) to air 作为一个原子交换记录在盐渍与腌制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：二氧化碳（R744），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_salt_curing`
@@ -835,12 +847,14 @@ Carbon dioxide (R744) to air 作为一个原子交换记录在盐渍与腌制边
 
 R404A refrigerant to air 作为一个原子交换记录在盐渍与腌制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：R404A refrigerant to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_salt_curing`
@@ -862,7 +876,7 @@ Prepared bovine meat cuts 作为一个原子交换记录在受控干制边界。
 - 数量规则：记录可归属于锁定批次的 Prepared bovine meat cuts 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -877,7 +891,7 @@ Salted bovine meat intermediate 作为一个原子交换记录在受控干制边
 - 数量规则：记录可归属于锁定批次的 Salted bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -892,7 +906,7 @@ Soybean oil 作为一个原子交换记录在受控干制边界。仅在锁定�
 - 数量规则：记录可归属于锁定批次的 Soybean oil 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -907,7 +921,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在受控干制�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -922,7 +936,7 @@ Purchased saturated steam 作为一个原子交换记录在受控干制边界。
 - 数量规则：记录可归属于锁定批次本过程的 Purchased saturated steam 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -937,7 +951,7 @@ Purchased hot water 作为一个原子交换记录在受控干制边界。仅在
 - 数量规则：记录可归属于锁定批次本过程的 Purchased hot water 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -952,7 +966,7 @@ Natural gas 作为一个原子交换记录在受控干制边界。仅在锁定�
 - 数量规则：记录可归属于锁定批次本过程的 Natural gas 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -967,7 +981,7 @@ Low-sulfur diesel fuel 作为一个原子交换记录在受控干制边界。仅
 - 数量规则：记录可归属于锁定批次的 Low-sulfur diesel fuel 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -982,7 +996,7 @@ Liquefied petroleum gas 作为一个原子交换记录在受控干制边界。�
 - 数量规则：记录可归属于锁定批次的 Liquefied petroleum gas 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -997,7 +1011,7 @@ Ammonia refrigerant (R717) 作为一个原子交换记录在受控干制边界�
 - 数量规则：记录可归属于锁定批次的 Ammonia refrigerant (R717) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -1012,7 +1026,7 @@ Carbon dioxide refrigerant (R744) 作为一个原子交换记录在受控干制�
 - 数量规则：记录可归属于锁定批次的 Carbon dioxide refrigerant (R744) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -1027,7 +1041,7 @@ R404A refrigerant 作为一个原子交换记录在受控干制边界。仅在�
 - 数量规则：记录可归属于锁定批次的 R404A refrigerant 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -1050,7 +1064,7 @@ Dried bovine meat intermediate 作为一个原子交换记录在受控干制边�
 - 数量规则：记录可归属于锁定批次的 Dried bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -1067,7 +1081,7 @@ Drying condensate wastewater 作为一个原子交换记录在受控干制边界
 - 数量规则：记录可归属于锁定批次的 Drying condensate wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -1082,7 +1096,7 @@ Rejected dried bovine meat 作为一个原子交换记录在受控干制边界�
 - 数量规则：记录可归属于锁定批次的 Rejected dried bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -1097,7 +1111,7 @@ Dried bovine meat particles 作为一个原子交换记录在受控干制边界�
 - 数量规则：记录可归属于锁定批次的 Dried bovine meat particles 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_controlled_drying`
@@ -1109,12 +1123,14 @@ Dried bovine meat particles 作为一个原子交换记录在受控干制边界�
 
 Water to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_evaporated_water` 由实测批次质量和水分数据计算；不得采用默认干制损失。
+
 - 选定流：Water to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_evaporated_water` 由实测批次质量和水分数据计算；不得采用默认干制损失。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1124,12 +1140,14 @@ Water to air 作为一个原子交换记录在受控干制边界。仅在锁定�
 
 Ammonia (R717) to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：氨（R717），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1139,12 +1157,14 @@ Ammonia (R717) to air 作为一个原子交换记录在受控干制边界。仅�
 
 Carbon dioxide (R744) to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：二氧化碳（R744），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1154,12 +1174,14 @@ Carbon dioxide (R744) to air 作为一个原子交换记录在受控干制边界
 
 R404A refrigerant to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：R404A refrigerant to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1169,12 +1191,14 @@ R404A refrigerant to air 作为一个原子交换记录在受控干制边界。�
 
 Carbon dioxide, fossil to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1184,12 +1208,14 @@ Carbon dioxide, fossil to air 作为一个原子交换记录在受控干制边�
 
 Nitrogen oxides to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1199,12 +1225,14 @@ Nitrogen oxides to air 作为一个原子交换记录在受控干制边界。仅
 
 Sulfur dioxide to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1214,12 +1242,14 @@ Sulfur dioxide to air 作为一个原子交换记录在受控干制边界。仅�
 
 Particulate matter, <2.5 µm to air 作为一个原子交换记录在受控干制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：Particulate matter, <2.5 µm to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_controlled_drying`
@@ -1241,7 +1271,7 @@ Prepared bovine meat cuts 作为一个原子交换记录在直接木烟熏制边
 - 数量规则：记录可归属于锁定批次的 Prepared bovine meat cuts 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1256,7 +1286,7 @@ Salted bovine meat intermediate 作为一个原子交换记录在直接木烟熏
 - 数量规则：记录可归属于锁定批次的 Salted bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1271,7 +1301,7 @@ Dried bovine meat intermediate 作为一个原子交换记录在直接木烟熏�
 - 数量规则：记录可归属于锁定批次的 Dried bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1286,7 +1316,7 @@ Beech wood chips 作为一个原子交换记录在直接木烟熏制边界。仅
 - 数量规则：记录可归属于锁定批次的 Beech wood chips 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1301,7 +1331,7 @@ Oak wood chips 作为一个原子交换记录在直接木烟熏制边界。仅�
 - 数量规则：记录可归属于锁定批次的 Oak wood chips 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1316,7 +1346,7 @@ Hickory wood chips 作为一个原子交换记录在直接木烟熏制边界。�
 - 数量规则：记录可归属于锁定批次的 Hickory wood chips 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1331,7 +1361,7 @@ Process water 作为一个原子交换记录在直接木烟熏制边界。仅在
 - 数量规则：记录可归属于锁定批次的 Process water 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1346,7 +1376,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在直接木烟�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1361,7 +1391,7 @@ Purchased saturated steam 作为一个原子交换记录在直接木烟熏制边
 - 数量规则：记录可归属于锁定批次本过程的 Purchased saturated steam 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1376,7 +1406,7 @@ Purchased hot water 作为一个原子交换记录在直接木烟熏制边界。
 - 数量规则：记录可归属于锁定批次本过程的 Purchased hot water 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1391,7 +1421,7 @@ Natural gas 作为一个原子交换记录在直接木烟熏制边界。仅在�
 - 数量规则：记录可归属于锁定批次本过程的 Natural gas 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1406,7 +1436,7 @@ Low-sulfur diesel fuel 作为一个原子交换记录在直接木烟熏制边界
 - 数量规则：记录可归属于锁定批次的 Low-sulfur diesel fuel 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1421,7 +1451,7 @@ Liquefied petroleum gas 作为一个原子交换记录在直接木烟熏制边�
 - 数量规则：记录可归属于锁定批次的 Liquefied petroleum gas 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1436,7 +1466,7 @@ Ammonia refrigerant (R717) 作为一个原子交换记录在直接木烟熏制�
 - 数量规则：记录可归属于锁定批次的 Ammonia refrigerant (R717) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1451,7 +1481,7 @@ Carbon dioxide refrigerant (R744) 作为一个原子交换记录在直接木烟�
 - 数量规则：记录可归属于锁定批次的 Carbon dioxide refrigerant (R744) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1466,7 +1496,7 @@ R404A refrigerant 作为一个原子交换记录在直接木烟熏制边界。�
 - 数量规则：记录可归属于锁定批次的 R404A refrigerant 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1489,7 +1519,7 @@ Direct wood-smoked bovine meat intermediate 作为一个原子交换记录在直
 - 数量规则：记录可归属于锁定批次的 Direct wood-smoked bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1506,7 +1536,7 @@ Beech wood ash 作为一个原子交换记录在直接木烟熏制边界。仅�
 - 数量规则：记录可归属于锁定批次的 Beech wood ash 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1521,7 +1551,7 @@ Oak wood ash 作为一个原子交换记录在直接木烟熏制边界。仅在�
 - 数量规则：记录可归属于锁定批次的 Oak wood ash 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1536,7 +1566,7 @@ Hickory wood ash 作为一个原子交换记录在直接木烟熏制边界。仅
 - 数量规则：记录可归属于锁定批次的 Hickory wood ash 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1551,7 +1581,7 @@ Smokehouse soot 作为一个原子交换记录在直接木烟熏制边界。仅�
 - 数量规则：记录可归属于锁定批次的 Smokehouse soot 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1566,7 +1596,7 @@ Smokehouse wastewater 作为一个原子交换记录在直接木烟熏制边界�
 - 数量规则：记录可归属于锁定批次的 Smokehouse wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1581,7 +1611,7 @@ Rejected direct wood-smoked bovine meat 作为一个原子交换记录在直接�
 - 数量规则：记录可归属于锁定批次的 Rejected direct wood-smoked bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1593,12 +1623,14 @@ Rejected direct wood-smoked bovine meat 作为一个原子交换记录在直接�
 
 Ammonia (R717) to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：氨（R717），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1608,12 +1640,14 @@ Ammonia (R717) to air 作为一个原子交换记录在直接木烟熏制边界�
 
 Carbon dioxide (R744) to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：二氧化碳（R744），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1623,12 +1657,14 @@ Carbon dioxide (R744) to air 作为一个原子交换记录在直接木烟熏制
 
 R404A refrigerant to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：R404A refrigerant to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1638,12 +1674,14 @@ R404A refrigerant to air 作为一个原子交换记录在直接木烟熏制边�
 
 Carbon dioxide, biogenic to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种具名木材实测投入量与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：Carbon dioxide, biogenic to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种具名木材实测投入量与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1653,12 +1691,14 @@ Carbon dioxide, biogenic to air 作为一个原子交换记录在直接木烟熏
 
 Carbon monoxide to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种具名木材实测投入量与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种具名木材实测投入量与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1668,12 +1708,14 @@ Carbon monoxide to air 作为一个原子交换记录在直接木烟熏制边界
 
 Non-methane volatile organic compounds to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种具名木材实测投入量与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：非甲烷挥发性有机物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种具名木材实测投入量与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1683,12 +1725,14 @@ Non-methane volatile organic compounds to air 作为一个原子交换记录在�
 
 Carbon dioxide, fossil to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1698,12 +1742,14 @@ Carbon dioxide, fossil to air 作为一个原子交换记录在直接木烟熏�
 
 Nitrogen oxides to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1713,12 +1759,14 @@ Nitrogen oxides to air 作为一个原子交换记录在直接木烟熏制边界
 
 Sulfur dioxide to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1728,12 +1776,14 @@ Sulfur dioxide to air 作为一个原子交换记录在直接木烟熏制边界�
 
 Particulate matter, <2.5 µm to air 作为一个原子交换记录在直接木烟熏制边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：Particulate matter, <2.5 µm to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_wood_smoking`
@@ -1755,7 +1805,7 @@ Prepared bovine meat cuts 作为一个原子交换记录在液体烟熏液施用
 - 数量规则：记录可归属于锁定批次的 Prepared bovine meat cuts 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1770,7 +1820,7 @@ Salted bovine meat intermediate 作为一个原子交换记录在液体烟熏液
 - 数量规则：记录可归属于锁定批次的 Salted bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1785,7 +1835,7 @@ Dried bovine meat intermediate 作为一个原子交换记录在液体烟熏液�
 - 数量规则：记录可归属于锁定批次的 Dried bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1800,7 +1850,7 @@ Food-grade liquid smoke condensate 作为一个原子交换记录在液体烟熏
 - 数量规则：记录可归属于锁定批次的 Food-grade liquid smoke condensate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1815,7 +1865,7 @@ Process water 作为一个原子交换记录在液体烟熏液施用边界。仅
 - 数量规则：记录可归属于锁定批次的 Process water 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1830,7 +1880,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在液体烟熏�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1853,7 +1903,7 @@ Liquid-smoke-treated bovine meat intermediate 作为一个原子交换记录在�
 - 数量规则：记录可归属于锁定批次的 Liquid-smoke-treated bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1870,7 +1920,7 @@ Spent liquid smoke solution wastewater 作为一个原子交换记录在液体�
 - 数量规则：记录可归属于锁定批次的 Spent liquid smoke solution wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1885,7 +1935,7 @@ Rejected liquid-smoke-treated bovine meat 作为一个原子交换记录在液�
 - 数量规则：记录可归属于锁定批次的 Rejected liquid-smoke-treated bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_smoke_application`
@@ -1909,7 +1959,7 @@ Salted bovine meat intermediate 作为一个原子交换记录在热处理与冷
 - 数量规则：记录可归属于锁定批次的 Salted bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -1924,7 +1974,7 @@ Dried bovine meat intermediate 作为一个原子交换记录在热处理与冷�
 - 数量规则：记录可归属于锁定批次的 Dried bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -1939,7 +1989,7 @@ Direct wood-smoked bovine meat intermediate 作为一个原子交换记录在热
 - 数量规则：记录可归属于锁定批次的 Direct wood-smoked bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -1954,7 +2004,7 @@ Liquid-smoke-treated bovine meat intermediate 作为一个原子交换记录在�
 - 数量规则：记录可归属于锁定批次的 Liquid-smoke-treated bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -1969,7 +2019,7 @@ Process water 作为一个原子交换记录在热处理与冷却边界。仅在
 - 数量规则：记录可归属于锁定批次的 Process water 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -1984,7 +2034,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在热处理与�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -1999,7 +2049,7 @@ Purchased saturated steam 作为一个原子交换记录在热处理与冷却边
 - 数量规则：记录可归属于锁定批次本过程的 Purchased saturated steam 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2014,7 +2064,7 @@ Purchased hot water 作为一个原子交换记录在热处理与冷却边界。
 - 数量规则：记录可归属于锁定批次本过程的 Purchased hot water 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2029,7 +2079,7 @@ Natural gas 作为一个原子交换记录在热处理与冷却边界。仅在�
 - 数量规则：记录可归属于锁定批次本过程的 Natural gas 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2044,7 +2094,7 @@ Low-sulfur diesel fuel 作为一个原子交换记录在热处理与冷却边界
 - 数量规则：记录可归属于锁定批次的 Low-sulfur diesel fuel 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2059,7 +2109,7 @@ Liquefied petroleum gas 作为一个原子交换记录在热处理与冷却边�
 - 数量规则：记录可归属于锁定批次的 Liquefied petroleum gas 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2074,7 +2124,7 @@ Ammonia refrigerant (R717) 作为一个原子交换记录在热处理与冷却�
 - 数量规则：记录可归属于锁定批次的 Ammonia refrigerant (R717) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2089,7 +2139,7 @@ Carbon dioxide refrigerant (R744) 作为一个原子交换记录在热处理与�
 - 数量规则：记录可归属于锁定批次的 Carbon dioxide refrigerant (R744) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2104,7 +2154,7 @@ R404A refrigerant 作为一个原子交换记录在热处理与冷却边界。�
 - 数量规则：记录可归属于锁定批次的 R404A refrigerant 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2127,7 +2177,7 @@ Thermally finished preserved bovine meat 作为一个原子交换记录在热处
 - 数量规则：记录可归属于锁定批次的 Thermally finished preserved bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2144,7 +2194,7 @@ Thermal-processing liquor wastewater 作为一个原子交换记录在热处理�
 - 数量规则：记录可归属于锁定批次的 Thermal-processing liquor wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2159,7 +2209,7 @@ Rejected thermally finished bovine meat 作为一个原子交换记录在热处�
 - 数量规则：记录可归属于锁定批次的 Rejected thermally finished bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2171,12 +2221,14 @@ Rejected thermally finished bovine meat 作为一个原子交换记录在热处�
 
 Ammonia (R717) to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：氨（R717），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2186,12 +2238,14 @@ Ammonia (R717) to air 作为一个原子交换记录在热处理与冷却边界�
 
 Carbon dioxide (R744) to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：二氧化碳（R744），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2201,12 +2255,14 @@ Carbon dioxide (R744) to air 作为一个原子交换记录在热处理与冷却
 
 R404A refrigerant to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：R404A refrigerant to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2216,12 +2272,14 @@ R404A refrigerant to air 作为一个原子交换记录在热处理与冷却边�
 
 Water to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_evaporated_water` 由实测批次质量和水分数据计算。
+
 - 选定流：Water to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_evaporated_water` 由实测批次质量和水分数据计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2231,12 +2289,14 @@ Water to air 作为一个原子交换记录在热处理与冷却边界。仅在�
 
 Carbon dioxide, fossil to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2246,12 +2306,14 @@ Carbon dioxide, fossil to air 作为一个原子交换记录在热处理与冷�
 
 Nitrogen oxides to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2261,12 +2323,14 @@ Nitrogen oxides to air 作为一个原子交换记录在热处理与冷却边界
 
 Sulfur dioxide to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2276,12 +2340,14 @@ Sulfur dioxide to air 作为一个原子交换记录在热处理与冷却边界�
 
 Particulate matter, <2.5 µm to air 作为一个原子交换记录在热处理与冷却边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：Particulate matter, <2.5 µm to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料或具名熏烟木材与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_finishing_cooling`
@@ -2303,7 +2369,7 @@ Salted bovine meat intermediate 作为一个原子交换记录在包装与条件
 - 数量规则：记录可归属于锁定批次的 Salted bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2318,7 +2384,7 @@ Dried bovine meat intermediate 作为一个原子交换记录在包装与条件�
 - 数量规则：记录可归属于锁定批次的 Dried bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2333,7 +2399,7 @@ Direct wood-smoked bovine meat intermediate 作为一个原子交换记录在包
 - 数量规则：记录可归属于锁定批次的 Direct wood-smoked bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2348,7 +2414,7 @@ Liquid-smoke-treated bovine meat intermediate 作为一个原子交换记录在�
 - 数量规则：记录可归属于锁定批次的 Liquid-smoke-treated bovine meat intermediate 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2363,7 +2429,7 @@ Thermally finished preserved bovine meat 作为一个原子交换记录在包装
 - 数量规则：记录可归属于锁定批次的 Thermally finished preserved bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2378,7 +2444,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在包装与条�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2393,7 +2459,7 @@ Ammonia refrigerant (R717) 作为一个原子交换记录在包装与条件化�
 - 数量规则：记录可归属于锁定批次的 Ammonia refrigerant (R717) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2408,7 +2474,7 @@ Carbon dioxide refrigerant (R744) 作为一个原子交换记录在包装与条�
 - 数量规则：记录可归属于锁定批次的 Carbon dioxide refrigerant (R744) 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2423,7 +2489,7 @@ R404A refrigerant 作为一个原子交换记录在包装与条件化贮存边�
 - 数量规则：记录可归属于锁定批次的 R404A refrigerant 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2438,7 +2504,7 @@ Polyamide/polyethylene multilayer vacuum pouch 作为一个原子交换记录在
 - 数量规则：记录可归属于锁定批次的 Polyamide/polyethylene multilayer vacuum pouch 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2453,7 +2519,7 @@ Low-density polyethylene film 作为一个原子交换记录在包装与条件�
 - 数量规则：记录可归属于锁定批次的 Low-density polyethylene film 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2468,7 +2534,7 @@ Aluminium foil 作为一个原子交换记录在包装与条件化贮存边界�
 - 数量规则：记录可归属于锁定批次的 Aluminium foil 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2483,7 +2549,7 @@ Regenerated cellulose film 作为一个原子交换记录在包装与条件化�
 - 数量规则：记录可归属于锁定批次的 Regenerated cellulose film 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2498,7 +2564,7 @@ Jute sack 作为一个原子交换记录在包装与条件化贮存边界。仅�
 - 数量规则：记录可归属于锁定批次的 Jute sack 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2513,7 +2579,7 @@ Corrugated fibreboard box 作为一个原子交换记录在包装与条件化贮
 - 数量规则：记录可归属于锁定批次的 Corrugated fibreboard box 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2528,7 +2594,7 @@ Polypropylene strapping 作为一个原子交换记录在包装与条件化贮�
 - 数量规则：记录可归属于锁定批次的 Polypropylene strapping 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2543,7 +2609,7 @@ Paper label 作为一个原子交换记录在包装与条件化贮存边界。�
 - 数量规则：记录可归属于锁定批次的 Paper label 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2558,7 +2624,7 @@ Wooden pallet 作为一个原子交换记录在包装与条件化贮存边界。
 - 数量规则：记录可归属于锁定批次的 Wooden pallet 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2576,12 +2642,14 @@ Wooden pallet 作为一个原子交换记录在包装与条件化贮存边界。
 
 Bovine meat, salted, dried or smoked 作为一个原子交换记录在包装与条件化贮存边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+产出计量　恰为 1 kg 净合格产品；包装质量不计入。
+
 - 选定流：腌制、风干或熏制的牛肉 `b022bdb0-0f92-4323-b5eb-2c5fb085bd19`
 - 流属性/单位：Mass / kg
-- 数量规则：恰为 1 kg 净合格产品；包装质量不计入。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2598,7 +2666,7 @@ Waste polyamide/polyethylene multilayer vacuum pouch 作为一个原子交换记
 - 数量规则：记录可归属于锁定批次的 Waste polyamide/polyethylene multilayer vacuum pouch 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2613,7 +2681,7 @@ Waste low-density polyethylene film 作为一个原子交换记录在包装与�
 - 数量规则：记录可归属于锁定批次的 Waste low-density polyethylene film 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2628,7 +2696,7 @@ Waste aluminium foil 作为一个原子交换记录在包装与条件化贮存�
 - 数量规则：记录可归属于锁定批次的 Waste aluminium foil 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2643,7 +2711,7 @@ Waste regenerated cellulose film 作为一个原子交换记录在包装与条�
 - 数量规则：记录可归属于锁定批次的 Waste regenerated cellulose film 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2658,7 +2726,7 @@ Waste jute sack 作为一个原子交换记录在包装与条件化贮存边界�
 - 数量规则：记录可归属于锁定批次的 Waste jute sack 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2673,7 +2741,7 @@ Waste corrugated fibreboard box 作为一个原子交换记录在包装与条件
 - 数量规则：记录可归属于锁定批次的 Waste corrugated fibreboard box 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2688,7 +2756,7 @@ Waste polypropylene strapping 作为一个原子交换记录在包装与条件�
 - 数量规则：记录可归属于锁定批次的 Waste polypropylene strapping 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2703,7 +2771,7 @@ Waste paper label 作为一个原子交换记录在包装与条件化贮存边�
 - 数量规则：记录可归属于锁定批次的 Waste paper label 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2718,7 +2786,7 @@ Waste wooden pallet 作为一个原子交换记录在包装与条件化贮存边
 - 数量规则：记录可归属于锁定批次的 Waste wooden pallet 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2733,7 +2801,7 @@ Rejected packaged preserved bovine meat 作为一个原子交换记录在包装�
 - 数量规则：记录可归属于锁定批次的 Rejected packaged preserved bovine meat 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2745,12 +2813,14 @@ Rejected packaged preserved bovine meat 作为一个原子交换记录在包装�
 
 Ammonia (R717) to air 作为一个原子交换记录在包装与条件化贮存边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：氨（R717），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2760,12 +2830,14 @@ Ammonia (R717) to air 作为一个原子交换记录在包装与条件化贮存�
 
 Carbon dioxide (R744) to air 作为一个原子交换记录在包装与条件化贮存边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：二氧化碳（R744），排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2775,12 +2847,14 @@ Carbon dioxide (R744) to air 作为一个原子交换记录在包装与条件化
 
 R404A refrigerant to air 作为一个原子交换记录在包装与条件化贮存边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+
 - 选定流：R404A refrigerant to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_refrigerant_stock_balance` 由期初充注、补充、期末充注与回收质量计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_conditioned_storage`
@@ -2802,7 +2876,7 @@ Process water 作为一个原子交换记录在清洗与消毒边界。仅在锁
 - 数量规则：记录可归属于锁定批次的 Process water 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2817,7 +2891,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在清洗与消�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2832,7 +2906,7 @@ Purchased saturated steam 作为一个原子交换记录在清洗与消毒边界
 - 数量规则：记录可归属于锁定批次本过程的 Purchased saturated steam 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2847,7 +2921,7 @@ Purchased hot water 作为一个原子交换记录在清洗与消毒边界。仅
 - 数量规则：记录可归属于锁定批次本过程的 Purchased hot water 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2862,7 +2936,7 @@ Natural gas 作为一个原子交换记录在清洗与消毒边界。仅在锁�
 - 数量规则：记录可归属于锁定批次本过程的 Natural gas 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2877,7 +2951,7 @@ Low-sulfur diesel fuel 作为一个原子交换记录在清洗与消毒边界。
 - 数量规则：记录可归属于锁定批次的 Low-sulfur diesel fuel 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2892,7 +2966,7 @@ Liquefied petroleum gas 作为一个原子交换记录在清洗与消毒边界�
 - 数量规则：记录可归属于锁定批次的 Liquefied petroleum gas 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2907,7 +2981,7 @@ Sodium hydroxide 作为一个原子交换记录在清洗与消毒边界。仅在
 - 数量规则：记录可归属于锁定批次的 Sodium hydroxide 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2922,7 +2996,7 @@ Nitric acid 作为一个原子交换记录在清洗与消毒边界。仅在锁�
 - 数量规则：记录可归属于锁定批次的 Nitric acid 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2937,7 +3011,7 @@ Phosphoric acid 作为一个原子交换记录在清洗与消毒边界。仅在�
 - 数量规则：记录可归属于锁定批次的 Phosphoric acid 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2952,7 +3026,7 @@ Sodium hypochlorite 作为一个原子交换记录在清洗与消毒边界。仅
 - 数量规则：记录可归属于锁定批次的 Sodium hypochlorite 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2967,7 +3041,7 @@ Peracetic acid 作为一个原子交换记录在清洗与消毒边界。仅在�
 - 数量规则：记录可归属于锁定批次的 Peracetic acid 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2982,7 +3056,7 @@ Hydrogen peroxide 作为一个原子交换记录在清洗与消毒边界。仅�
 - 数量规则：记录可归属于锁定批次的 Hydrogen peroxide 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2997,7 +3071,7 @@ Benzalkonium chloride 作为一个原子交换记录在清洗与消毒边界。�
 - 数量规则：记录可归属于锁定批次的 Benzalkonium chloride 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3022,7 +3096,7 @@ Cleaning and sanitation wastewater 作为一个原子交换记录在清洗与消
 - 数量规则：记录可归属于锁定批次的 Cleaning and sanitation wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3037,7 +3111,7 @@ Waste high-density polyethylene chemical drum 作为一个原子交换记录在�
 - 数量规则：记录可归属于锁定批次的 Waste high-density polyethylene chemical drum 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3052,7 +3126,7 @@ Waste polypropylene chemical pail 作为一个原子交换记录在清洗与消�
 - 数量规则：记录可归属于锁定批次的 Waste polypropylene chemical pail 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3067,7 +3141,7 @@ Used polyester cleaning cloth 作为一个原子交换记录在清洗与消毒�
 - 数量规则：记录可归属于锁定批次的 Used polyester cleaning cloth 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3079,12 +3153,14 @@ Used polyester cleaning cloth 作为一个原子交换记录在清洗与消毒�
 
 Carbon dioxide, fossil to air 作为一个原子交换记录在清洗与消毒边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3094,12 +3170,14 @@ Carbon dioxide, fossil to air 作为一个原子交换记录在清洗与消毒�
 
 Nitrogen oxides to air 作为一个原子交换记录在清洗与消毒边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3109,12 +3187,14 @@ Nitrogen oxides to air 作为一个原子交换记录在清洗与消毒边界。
 
 Sulfur dioxide to air 作为一个原子交换记录在清洗与消毒边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3124,12 +3204,14 @@ Sulfur dioxide to air 作为一个原子交换记录在清洗与消毒边界。�
 
 Particulate matter, <2.5 µm to air 作为一个原子交换记录在清洗与消毒边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+
 - 选定流：Particulate matter, <2.5 µm to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_stationary_combustion_emission` 由每种实测燃料与有据可查的适用因子计算，或采用直接监测。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3151,7 +3233,7 @@ Grid electricity, medium voltage 作为一个原子交换记录在场内废水�
 - 数量规则：记录可归属于锁定批次本过程的 Grid electricity, medium voltage 分表能量或供应商账单能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3166,7 +3248,7 @@ Ferric chloride 作为一个原子交换记录在场内废水处理边界。仅�
 - 数量规则：记录可归属于锁定批次的 Ferric chloride 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3181,7 +3263,7 @@ Sodium hydroxide 作为一个原子交换记录在场内废水处理边界。仅
 - 数量规则：记录可归属于锁定批次的 Sodium hydroxide 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3196,7 +3278,7 @@ Calcium hydroxide 作为一个原子交换记录在场内废水处理边界。�
 - 数量规则：记录可归属于锁定批次的 Calcium hydroxide 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3211,7 +3293,7 @@ Anionic polyacrylamide 作为一个原子交换记录在场内废水处理边界
 - 数量规则：记录可归属于锁定批次的 Anionic polyacrylamide 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3228,7 +3310,7 @@ Meat-preparation wastewater 作为一个原子交换记录在场内废水处理�
 - 数量规则：记录可归属于锁定批次的 Meat-preparation wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3243,7 +3325,7 @@ Spent curing brine 作为一个原子交换记录在场内废水处理边界。�
 - 数量规则：记录可归属于锁定批次的 Spent curing brine 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3258,7 +3340,7 @@ Salt-bearing meat-juice wastewater 作为一个原子交换记录在场内废水
 - 数量规则：记录可归属于锁定批次的 Salt-bearing meat-juice wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3273,7 +3355,7 @@ Drying condensate wastewater 作为一个原子交换记录在场内废水处理
 - 数量规则：记录可归属于锁定批次的 Drying condensate wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3288,7 +3370,7 @@ Smokehouse wastewater 作为一个原子交换记录在场内废水处理边界�
 - 数量规则：记录可归属于锁定批次的 Smokehouse wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3303,7 +3385,7 @@ Spent liquid smoke solution wastewater 作为一个原子交换记录在场内�
 - 数量规则：记录可归属于锁定批次的 Spent liquid smoke solution wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3318,7 +3400,7 @@ Thermal-processing liquor wastewater 作为一个原子交换记录在场内废�
 - 数量规则：记录可归属于锁定批次的 Thermal-processing liquor wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3333,7 +3415,7 @@ Cleaning and sanitation wastewater 作为一个原子交换记录在场内废水
 - 数量规则：记录可归属于锁定批次的 Cleaning and sanitation wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3356,7 +3438,7 @@ Treated meat-processing wastewater 作为一个原子交换记录在场内废水
 - 数量规则：记录可归属于锁定批次的 Treated meat-processing wastewater 计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3371,7 +3453,7 @@ Dewatered biological wastewater sludge 作为一个原子交换记录在场内�
 - 数量规则：记录可归属于锁定批次的 Dewatered biological wastewater sludge 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3386,7 +3468,7 @@ Meat-processing wastewater screenings 作为一个原子交换记录在场内废
 - 数量规则：记录可归属于锁定批次的 Meat-processing wastewater screenings 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3401,7 +3483,7 @@ Waste bovine fat from wastewater treatment 作为一个原子交换记录在场�
 - 数量规则：记录可归属于锁定批次的 Waste bovine fat from wastewater treatment 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3416,7 +3498,7 @@ Wastewater-treatment grit 作为一个原子交换记录在场内废水处理边
 - 数量规则：记录可归属于锁定批次的 Wastewater-treatment grit 实测质量或库存核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3433,7 +3515,7 @@ Water to surface water 作为一个原子交换记录在场内废水处理边界
 - 数量规则：采用实测排水质量，或使用有据可查的密度换算实测体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3443,12 +3525,14 @@ Water to surface water 作为一个原子交换记录在场内废水处理边界
 
 Chemical oxygen demand to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3458,12 +3542,14 @@ Chemical oxygen demand to water 作为一个原子交换记录在场内废水处
 
 Biochemical oxygen demand, 5 days to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：Biochemical oxygen demand, 5 days to water
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3473,12 +3559,14 @@ Biochemical oxygen demand, 5 days to water 作为一个原子交换记录在场�
 
 Suspended solids to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：悬浮固体，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3488,12 +3576,14 @@ Suspended solids to water 作为一个原子交换记录在场内废水处理边
 
 Chloride to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：氯化物，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3503,12 +3593,14 @@ Chloride to water 作为一个原子交换记录在场内废水处理边界。�
 
 Total nitrogen to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：总氮，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3518,12 +3610,14 @@ Total nitrogen to water 作为一个原子交换记录在场内废水处理边�
 
 Total phosphorus to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：总磷，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3533,12 +3627,14 @@ Total phosphorus to water 作为一个原子交换记录在场内废水处理边
 
 Nitrate to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：Nitrate to water
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3548,12 +3644,14 @@ Nitrate to water 作为一个原子交换记录在场内废水处理边界。仅
 
 Nitrite to water 作为一个原子交换记录在场内废水处理边界。仅在锁定路线与成品规格实际发生该具体流时记录。
 
+计算依据　按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+
 - 选定流：Nitrite to water
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_wastewater_pollutant_load` 由匹配的排水体积与实测浓度计算。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3568,7 +3666,7 @@ Methane, biogenic to air 作为一个原子交换记录在场内废水处理边�
 - 数量规则：采用直接监测，或用实测处理活动量与有据可查的适用因子计算；PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3583,7 +3681,7 @@ Dinitrogen monoxide to air 作为一个原子交换记录在场内废水处理�
 - 数量规则：采用直接监测，或用实测处理活动量与有据可查的适用因子计算；PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3602,19 +3700,21 @@ Dinitrogen monoxide to air 作为一个原子交换记录在场内废水处理�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_meat_receiving_preparation` | `meat_receiving_preparation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_salt_curing` | `salt_curing` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_controlled_drying` | `controlled_drying` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_direct_wood_smoking` | `direct_wood_smoking` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_liquid_smoke_application` | `liquid_smoke_application` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_thermal_finishing_cooling` | `thermal_finishing_cooling` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_packaging_conditioned_storage` | `packaging_conditioned_storage` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
-| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。 | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_meat_receiving_preparation` | `meat_receiving_preparation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_salt_curing` | `salt_curing` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_controlled_drying` | `controlled_drying` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_direct_wood_smoking` | `direct_wood_smoking` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_liquid_smoke_application` | `liquid_smoke_application` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_thermal_finishing_cooling` | `thermal_finishing_cooling` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_packaging_conditioned_storage` | `packaging_conditioned_storage` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
+| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | 采集签字批次单、配方与领料记录、校准秤与仪表、维护台账、实验室报告、废物转移单及经核验因子记录。每个原子流分别保存。仅汇总相同路线与规格；用有据可查因果键分配共享记录，再应用 `calc_reference_normalization` | 原始记录单位；按每参考流归一化到 kg、m3、kWh 或 MJ | 每个批次；连续或账单周期仪表按同一生产活动分配 | 代表性生产活动，声明报告期与停机 | 服务于锁定路线与规格的全部产线、房间、公用工程与处理设施 | 每 1 kg 参考流 | 路线批准；原始凭证；校准；完整性核对；签字；因子溯源 |
 
 ### 计算规则
 

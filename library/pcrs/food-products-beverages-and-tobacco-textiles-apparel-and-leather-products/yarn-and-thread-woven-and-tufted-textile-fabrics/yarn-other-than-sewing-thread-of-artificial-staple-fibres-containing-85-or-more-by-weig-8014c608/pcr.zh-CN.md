@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 净纱线 |
 | How well | 非缝纫线；按质量计人造短纤维不低于 85%；非供零售；声明组成、纱支或线密度、捻度、纺纱系统、水分基准和染色状态 |
 | How long or cycle | 一个已声明生产批次；无服务期限 |
-| reference_flow_link | 下表定义的 1 kg 净参考产品流 |
+| reference_flow_link | `artificial_staple_fibre_yarn_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净纱线 |
+| 参考数量 | 1 |
 | 参考产品流 | 含人造短纤维重量达85%或85%以上的纱（缝纫线除外），不供零售 `b2fccf4f-e4c4-4723-9e9b-ef0956abd0fc` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 成分纤维名称及质量份额；人造纤维质量份额；纱支或线密度；捻向和捻度；纺纱系统；水分基准；染色状态；工业包装类型；生产地域；生产时期 |
 
 构建前景数据包时，每项必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺少限定信息会使参考流不完整。
+
+计量口径　1 kg 净纱线
 
 ## 4. 计量与单位规则
 
@@ -98,7 +100,7 @@ status: candidate
 - 数量规则：测量发往纳入纺纱过程的批次级净纤维质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_input_mass`
@@ -112,7 +114,7 @@ status: candidate
 - 数量规则：从专用电表或有文件记录的设备级分配中记录交付电量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
@@ -126,7 +128,7 @@ status: candidate
 - 数量规则：测量发往纳入生产批次的外购产品质量，并扣除有文件记录的期末库存。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lubricant_mass`
@@ -141,7 +143,7 @@ status: candidate
 - 数量规则：测量随参考生产批次出货的纸板锥筒质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -155,7 +157,7 @@ status: candidate
 - 数量规则：测量发往参考生产批次的薄膜质量，并扣除退回的未用薄膜。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -172,12 +174,14 @@ status: candidate
 
 卷绕工业纱线是纳入过程的实测参考输出。
 
+产出计量　测量不含可移除包装的净合格纱线质量，再将数据集归一化至 1 kg。
+
 - 选定流：含人造短纤维重量达85%或85%以上的纱（缝纫线除外），不供零售 `b2fccf4f-e4c4-4723-9e9b-ef0956abd0fc`
 - 流属性/单位：Mass / kg
-- 数量规则：测量不含可移除包装的净合格纱线质量，再将数据集归一化至 1 kg。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净参考纱线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_output_mass`
@@ -194,7 +198,7 @@ status: candidate
 - 数量规则：称量归属于参考生产批次的已收集纤维飞花。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -208,7 +212,7 @@ status: candidate
 - 数量规则：称量归属于参考生产批次的纱线形态废物。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -226,16 +230,18 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fibre_input_mass` | `secondary_staple_spinning` | `viscose_staple_fibre_input` | 地磅、仓库发料和库存记录 | supplier; fibre generic name; lot id; gross mass; tare mass; moisture basis; opening stock; closing stock | 校准秤及库存核对 | kg | 每批次；每月核对 | 与纱线输出相同期间 | 所有纳入的纤维仓库和生产线 | 发料质量 = 期初库存 + 收货 - 期末库存 - 有记录的调拨 | 校准记录；供应商规格；库存核对 |
-| `cp_electricity_meter` | `secondary_staple_spinning` | `cn_grid_medium_voltage_electricity` | 电表和设备运行日志 | meter id; opening reading; closing reading; voltage level; grid geography; production hours; equipment load where allocated | 优先使用专用电表；否则使用有文件记录的设备计算 | kWh | 连续或每班读数 | 与纱线输出相同期间 | 所有纳入过程和可直接归属的辅助设备 | 期末读数减期初读数；移除有记录的排除负荷；按 `shared_equipment_allocation` 分配共享负荷 | 电表校准；账单；运行日志；分配工作表 |
-| `cp_lubricant_mass` | `secondary_staple_spinning` | `mineral_oil_spinning_lubricant` | 采购、领用、退回和库存记录 | product trade name; supplier; safety-data-sheet id; opening stock; issued mass; returned mass; closing stock; lot linkage | 校准秤及库存核对 | kg | 每次领用；每月核对 | 与纱线输出相同期间 | 仅纳入的生产线 | 消耗质量 = 期初库存 + 收货 - 退回 - 期末库存 - 有记录的调拨 | 秤校准；采购发票；安全数据表；库存核对 |
-| `cp_packaging_mass` | `secondary_staple_spinning` | `paperboard_yarn_cone`; `ldpe_stretch_film` | 物料清单、包装件计数和部件称量 | package configuration; component identity; component count; representative component mass; total yarn mass shipped | 计数部件并用校准秤核验质量 | kg | 每种包装配置；每月汇总 | 与纱线输出相同期间 | 离开纳入工厂边界的包装 | 部件质量 = 数量乘以核验单件质量，并与领用和退回核对 | 物料清单；秤校准；领用记录；发运记录 |
+| `cp_fibre_input_mass` | `secondary_staple_spinning` | `viscose_staple_fibre_input` | 地磅、仓库发料和库存记录 | supplier; fibre generic name; lot id; gross mass; tare mass; moisture basis; opening stock; closing stock | 校准秤及库存核对。发料质量 = 期初库存 + 收货 - 期末库存 - 有记录的调拨 | kg | 每批次；每月核对 | 与纱线输出相同期间 | 所有纳入的纤维仓库和生产线 | 每 1 kg 参考流 | 校准记录；供应商规格；库存核对 |
+| `cp_electricity_meter` | `secondary_staple_spinning` | `cn_grid_medium_voltage_electricity` | 电表和设备运行日志 | meter id; opening reading; closing reading; voltage level; grid geography; production hours; equipment load where allocated | 优先使用专用电表；否则使用有文件记录的设备计算。期末读数减期初读数；移除有记录的排除负荷；按 `shared_equipment_allocation` 分配共享负荷 | kWh | 连续或每班读数 | 与纱线输出相同期间 | 所有纳入过程和可直接归属的辅助设备 | 每 1 kg 参考流 | 电表校准；账单；运行日志；分配工作表 |
+| `cp_lubricant_mass` | `secondary_staple_spinning` | `mineral_oil_spinning_lubricant` | 采购、领用、退回和库存记录 | product trade name; supplier; safety-data-sheet id; opening stock; issued mass; returned mass; closing stock; lot linkage | 校准秤及库存核对。消耗质量 = 期初库存 + 收货 - 退回 - 期末库存 - 有记录的调拨 | kg | 每次领用；每月核对 | 与纱线输出相同期间 | 仅纳入的生产线 | 每 1 kg 参考流 | 秤校准；采购发票；安全数据表；库存核对 |
+| `cp_packaging_mass` | `secondary_staple_spinning` | `paperboard_yarn_cone`; `ldpe_stretch_film` | 物料清单、包装件计数和部件称量 | package configuration; component identity; component count; representative component mass; total yarn mass shipped | 计数部件并用校准秤核验质量。部件质量 = 数量乘以核验单件质量，并与领用和退回核对 | kg | 每种包装配置；每月汇总 | 与纱线输出相同期间 | 离开纳入工厂边界的包装 | 每 1 kg 参考流 | 物料清单；秤校准；领用记录；发运记录 |
 | `cp_yarn_output_mass` | `secondary_staple_spinning` | `artificial_staple_fibre_yarn_output` | 最终称量和质量放行记录 | product id; lot id; gross package mass; cone mass; wrap mass; net yarn mass; moisture basis; composition; yarn count; twist; release status | 校准最终称量及质量放行 | kg | 每个成品批次 | 与所有输入和废物记录相同期间 | 纳入生产线的全部合格输出 | 汇总已放行净纱线质量；排除可移除包装和不合格输出 | 秤校准；放行证书；组成证据；批记录 |
-| `cp_waste_mass` | `secondary_staple_spinning` | `viscose_fibre_fly_waste`; `viscose_yarn_waste` | 分类废物容器和转移记录 | waste row id; container id; gross mass; tare mass; lot or line; destination; stock change | 分类收集及校准称量 | kg | 每个容器或每次转移；每月核对 | 与纱线输出相同期间 | 所有纳入生产线及可直接归属的收集点 | 净废物质量 = 毛重 - 皮重，并按期初和期末废物库存调整 | 秤校准；照片或容器标签；转移凭证；去向记录 |
+| `cp_waste_mass` | `secondary_staple_spinning` | `viscose_fibre_fly_waste`; `viscose_yarn_waste` | 分类废物容器和转移记录 | waste row id; container id; gross mass; tare mass; lot or line; destination; stock change | 分类收集及校准称量。净废物质量 = 毛重 - 皮重，并按期初和期末废物库存调整 | kg | 每个容器或每次转移；每月核对 | 与纱线输出相同期间 | 所有纳入生产线及可直接归属的收集点 | 每 1 kg 参考流 | 秤校准；照片或容器标签；转移凭证；去向记录 |
 
 ### 计算规则
 

@@ -36,11 +36,11 @@ The PCR does not by itself define a cradle-to-grave Product Environmental Footpr
 | How much | 1 kg net pet-food content, excluding packaging mass |
 | How well | Conforming to the declared complete or complementary feeding purpose, target species and life stage, recipe, moisture class, metabolizable-energy declaration, and packaging configuration |
 | How long or cycle | One production batch or reporting-period aggregate normalized to 1 kg conforming net output |
-| reference_flow_link | rf_retail_ready_pet_food |
+| reference_flow_link | `retail_ready_pet_food` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net pet-food content |
+| Reference amount | 1 |
 | Reference product flow | Dog or cat food, put up for retail sale `a044700b-9c04-49d8-8842-c967c80099d4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,10 @@ The PCR does not by itself define a cradle-to-grave Product Environmental Footpr
 | Required qualifiers | target species; complete or complementary feeding purpose; target life stage or physiological state; moisture class (dry/wet/semi-moist); as-sold moisture content; metabolizable-energy density and method; net content; recipe or product family; manufacturing route; packaging masses and materials by level (primary/secondary/tertiary); manufacturing site and geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — rf_retail_ready_pet_food
+
+Quantity basis — 1 kg net pet-food content
 
 ## 4. Measurement and Unit Rules
 
@@ -116,7 +120,7 @@ Record Fresh chicken meat as one ingredient exchange when it is consumed in the 
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -138,7 +142,7 @@ Record Poultry by-product meal as one ingredient exchange when it is consumed in
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -160,7 +164,7 @@ Record Wheat grain as one ingredient exchange when it is consumed in the declare
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -182,7 +186,7 @@ Record Maize grain as one ingredient exchange when it is consumed in the declare
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -204,7 +208,7 @@ Record Rice grain as one ingredient exchange when it is consumed in the declared
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -226,7 +230,7 @@ Record Soybean meal as one ingredient exchange when it is consumed in the declar
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -248,7 +252,7 @@ Record Poultry fat as one ingredient exchange when it is consumed in the declare
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -270,7 +274,7 @@ Record Fish oil as one ingredient exchange when it is consumed in the declared r
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -292,7 +296,7 @@ Record Calcium carbonate as one ingredient exchange when it is consumed in the d
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -314,7 +318,7 @@ Record Sodium chloride as one ingredient exchange when it is consumed in the dec
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -336,7 +340,7 @@ Record Taurine as one ingredient exchange when it is consumed in the declared re
 - Amount rule: Measured as-received mass issued to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formula_materials`
@@ -358,7 +362,7 @@ Record process water added during formulation and preparation as one water excha
 - Amount rule: Metered or batch-recorded water supplied to grinding, mixing, slurry preparation, or preconditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -387,6 +391,8 @@ Record process water added during formulation and preparation as one water excha
 
 Record Prepared pet-food formulation as one conforming product output exchange.
 
+Source basis — per 1 kg conforming net pet-food output.
+
 - Direction: Output (`outputs`)
 - Flow type: Product (`product`)
 - Selected flow: Prepared pet-food formulation
@@ -394,8 +400,8 @@ Record Prepared pet-food formulation as one conforming product output exchange.
 - Amount rule: Measured transfer mass or batch mass calculated and reconciled from formulation records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_yield_losses`
 - Data source: Batch yield, transfer, and conforming-product records
@@ -420,7 +426,7 @@ Record Captured cereal ingredient dust as one waste output and identify its trea
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -442,7 +448,7 @@ Record Rejected prepared pet-food formulation as one waste output and identify i
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -468,7 +474,7 @@ Record Particulate matter below 10 micrometres to air as one elementary exchange
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -490,6 +496,8 @@ Record Particulate matter below 10 micrometres to air as one elementary exchange
 
 Record the prepared formulation transferred into dry or semi-moist processing without duplicating ingredient burdens.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Prepared pet-food formulation
@@ -497,8 +505,8 @@ Record the prepared formulation transferred into dry or semi-moist processing wi
 - Amount rule: Measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
 - Data source: Inter-process transfer and batch yield records
@@ -512,6 +520,8 @@ Record the prepared formulation transferred into dry or semi-moist processing wi
 
 Record Grid electricity consumed by conveying, extrusion, forming, drying, cooling, coating, and controls as one energy or utility exchange.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Grid electricity
@@ -519,8 +529,8 @@ Record Grid electricity consumed by conveying, extrusion, forming, drying, cooli
 - Amount rule: Line-metered quantity or allocated site-meter quantity for this electricity exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -534,6 +544,8 @@ Record Grid electricity consumed by conveying, extrusion, forming, drying, cooli
 
 Record Purchased steam consumed by preconditioning, cooking, baking, or drying as one energy or utility exchange.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Purchased steam
@@ -541,8 +553,8 @@ Record Purchased steam consumed by preconditioning, cooking, baking, or drying a
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -556,6 +568,8 @@ Record Purchased steam consumed by preconditioning, cooking, baking, or drying a
 
 Record Purchased hot water consumed by preconditioning, cooking, or thermal cleaning assigned to the route as one energy or utility exchange.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Purchased hot water
@@ -563,8 +577,8 @@ Record Purchased hot water consumed by preconditioning, cooking, or thermal clea
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -578,6 +592,8 @@ Record Purchased hot water consumed by preconditioning, cooking, or thermal clea
 
 Record Natural gas consumed by on-site dry-route combustion as one energy or utility exchange.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Natural gas
@@ -585,8 +601,8 @@ Record Natural gas consumed by on-site dry-route combustion as one energy or uti
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -600,6 +616,8 @@ Record Natural gas consumed by on-site dry-route combustion as one energy or uti
 
 Record Diesel fuel consumed by dry-route burners or dedicated mobile equipment as one energy or utility exchange.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Diesel fuel
@@ -607,8 +625,8 @@ Record Diesel fuel consumed by dry-route burners or dedicated mobile equipment a
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -622,6 +640,8 @@ Record Diesel fuel consumed by dry-route burners or dedicated mobile equipment a
 
 Record Liquefied petroleum gas consumed by dry-route burners as one energy or utility exchange.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Liquefied petroleum gas
@@ -629,8 +649,8 @@ Record Liquefied petroleum gas consumed by dry-route burners as one energy or ut
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -658,6 +678,8 @@ Record Liquefied petroleum gas consumed by dry-route burners as one energy or ut
 
 Record Bulk dry or semi-moist dog or cat food as one conforming product output exchange.
 
+Source basis — per kg bulk dry or semi-moist product output.
+
 - Direction: Output (`outputs`)
 - Flow type: Product (`product`)
 - Selected flow: Bulk dry or semi-moist dog or cat food
@@ -665,8 +687,8 @@ Record Bulk dry or semi-moist dog or cat food as one conforming product output e
 - Amount rule: Measured conforming bulk product mass with measured moisture content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_yield`
 - Data source: Batch yield, transfer, and conforming-product records
@@ -691,7 +713,7 @@ Record Dry pet-food fines as one waste output and identify its treatment destina
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -713,7 +735,7 @@ Record Dry pet-food start-up waste as one waste output and identify its treatmen
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -735,7 +757,7 @@ Record Rejected dry or semi-moist dog or cat food as one waste output and identi
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -761,7 +783,7 @@ Record Carbon dioxide, fossil, to air as one elementary exchange when it crosses
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -783,7 +805,7 @@ Record Nitrogen oxides to air as one elementary exchange when it crosses the env
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -805,7 +827,7 @@ Record Sulfur dioxide to air as one elementary exchange when it crosses the envi
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -827,7 +849,7 @@ Record Particulate matter below 2.5 micrometres to air as one elementary exchang
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg bulk dry or semi-moist product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -849,6 +871,8 @@ Record Particulate matter below 2.5 micrometres to air as one elementary exchang
 
 Record the prepared wet formulation transferred into filling and sterilisation without duplicating ingredient burdens.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Prepared wet pet-food formulation
@@ -856,8 +880,8 @@ Record the prepared wet formulation transferred into filling and sterilisation w
 - Amount rule: Measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
 - Data source: Inter-process transfer and batch yield records
@@ -871,6 +895,8 @@ Record the prepared wet formulation transferred into filling and sterilisation w
 
 Record wet-route process water as one water input exchange.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Process water
@@ -878,8 +904,8 @@ Record wet-route process water as one water input exchange.
 - Amount rule: Metered or batch-recorded water supplied to wet preparation, filling, sterilisation, or cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Data source: Route water meters and batch-addition records
@@ -897,10 +923,10 @@ Record Tin-plated steel food can as one packaging-component input without combin
 - Flow type: Product (`product`)
 - Selected flow: Tin-plated steel food can
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -919,10 +945,10 @@ Record Aluminium food-can lid as one packaging-component input without combining
 - Flow type: Product (`product`)
 - Selected flow: Aluminium food-can lid
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -941,10 +967,10 @@ Record Polypropylene food tray as one packaging-component input without combinin
 - Flow type: Product (`product`)
 - Selected flow: Polypropylene food tray
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -963,10 +989,10 @@ Record Polyamide-polyethylene retort pouch as one packaging-component input with
 - Flow type: Product (`product`)
 - Selected flow: Polyamide-polyethylene retort pouch
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -985,10 +1011,10 @@ Record Printed paper label as one packaging-component input without combining it
 - Flow type: Product (`product`)
 - Selected flow: Printed paper label
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -1003,6 +1029,8 @@ Record Printed paper label as one packaging-component input without combining it
 
 Record Grid electricity consumed by preparation, filling, sealing, sterilisation, cooling, and controls as one energy or utility exchange.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Grid electricity
@@ -1010,8 +1038,8 @@ Record Grid electricity consumed by preparation, filling, sealing, sterilisation
 - Amount rule: Line-metered quantity or allocated site-meter quantity for this electricity exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -1025,6 +1053,8 @@ Record Grid electricity consumed by preparation, filling, sealing, sterilisation
 
 Record Purchased steam consumed by cooking or thermal sterilisation as one energy or utility exchange.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Purchased steam
@@ -1032,8 +1062,8 @@ Record Purchased steam consumed by cooking or thermal sterilisation as one energ
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -1047,6 +1077,8 @@ Record Purchased steam consumed by cooking or thermal sterilisation as one energ
 
 Record Natural gas consumed by on-site wet-route combustion as one energy or utility exchange.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Natural gas
@@ -1054,8 +1086,8 @@ Record Natural gas consumed by on-site wet-route combustion as one energy or uti
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -1069,6 +1101,8 @@ Record Natural gas consumed by on-site wet-route combustion as one energy or uti
 
 Record Diesel fuel consumed by wet-route burners or dedicated mobile equipment as one energy or utility exchange.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Diesel fuel
@@ -1076,8 +1110,8 @@ Record Diesel fuel consumed by wet-route burners or dedicated mobile equipment a
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -1091,6 +1125,8 @@ Record Diesel fuel consumed by wet-route burners or dedicated mobile equipment a
 
 Record Liquefied petroleum gas consumed by wet-route burners as one energy or utility exchange.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Input (`inputs`)
 - Flow type: Product (`product`)
 - Selected flow: Liquefied petroleum gas
@@ -1098,8 +1134,8 @@ Record Liquefied petroleum gas consumed by wet-route burners as one energy or ut
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
 - Data source: Line meter, site meter, purchase invoice, and allocation records for this carrier
@@ -1127,6 +1163,8 @@ Record Liquefied petroleum gas consumed by wet-route burners as one energy or ut
 
 Record Wet dog or cat food in primary packaging as one conforming product output exchange.
 
+Source basis — per kg sterilised wet product net content.
+
 - Direction: Output (`outputs`)
 - Flow type: Product (`product`)
 - Selected flow: Wet dog or cat food in primary packaging
@@ -1134,8 +1172,8 @@ Record Wet dog or cat food in primary packaging as one conforming product output
 - Amount rule: Measured conforming net content and unit count reconciled to batch yield
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sterilised wet product net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_yield`
 - Data source: Batch yield, transfer, and conforming-product records
@@ -1160,7 +1198,7 @@ Record Rejected wet dog or cat food as one waste output and identify its treatme
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1182,7 +1220,7 @@ Record Waste tin-plated steel food can as one waste output and identify its trea
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1204,7 +1242,7 @@ Record Waste aluminium food-can lid as one waste output and identify its treatme
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1226,7 +1264,7 @@ Record Waste polypropylene food tray as one waste output and identify its treatm
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1248,7 +1286,7 @@ Record Waste polyamide-polyethylene retort pouch as one waste output and identif
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1270,7 +1308,7 @@ Record Waste printed paper label as one waste output and identify its treatment 
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1296,7 +1334,7 @@ Record Carbon dioxide, fossil, to air as one elementary exchange when it crosses
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -1318,7 +1356,7 @@ Record Nitrogen oxides to air as one elementary exchange when it crosses the env
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -1340,7 +1378,7 @@ Record Sulfur dioxide to air as one elementary exchange when it crosses the envi
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -1362,7 +1400,7 @@ Record Particulate matter below 2.5 micrometres to air as one elementary exchang
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg sterilised wet product net content
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -1391,7 +1429,7 @@ Record bulk dry or semi-moist product entering final packaging as one route inpu
 - Amount rule: Measured transferred net product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_yield`
@@ -1413,7 +1451,7 @@ Record wet product already in primary packaging entering final packaging as one 
 - Amount rule: Measured transferred net product mass and unit count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_yield`
@@ -1432,10 +1470,10 @@ Record Low-density polyethylene pet-food bag as one packaging-component input wi
 - Flow type: Product (`product`)
 - Selected flow: Low-density polyethylene pet-food bag
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -1454,10 +1492,10 @@ Record Printed paper label as one packaging-component input without combining it
 - Flow type: Product (`product`)
 - Selected flow: Printed paper label
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -1476,10 +1514,10 @@ Record Paperboard folding carton as one packaging-component input without combin
 - Flow type: Product (`product`)
 - Selected flow: Paperboard folding carton
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -1498,10 +1536,10 @@ Record Corrugated paperboard shipping carton as one packaging-component input wi
 - Flow type: Product (`product`)
 - Selected flow: Corrugated paperboard shipping carton
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -1520,10 +1558,10 @@ Record Low-density polyethylene shrink film as one packaging-component input wit
 - Flow type: Product (`product`)
 - Selected flow: Low-density polyethylene shrink film
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -1542,10 +1580,10 @@ Record Wooden pallet as one packaging-component input without combining it with 
 - Flow type: Product (`product`)
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass / kg
-- Amount rule: Issued mass, or item count multiplied by verified mass per item, for this single component
+- Amount rule: Issued mass, or item count multiplied by the verified mass of each component, for this single component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -1567,7 +1605,7 @@ Record Grid electricity consumed by filling, sealing, coding, cartoning, palleti
 - Amount rule: Line-metered quantity or allocated site-meter quantity for this electricity exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1596,14 +1634,16 @@ Record Grid electricity consumed by filling, sealing, coding, cartoning, palleti
 
 Record Dog or cat food, put up for retail sale as one conforming product output exchange.
 
+Output measurement — Fixed reference output of 1 kg after measured conforming yield is normalised.
+
 - Direction: Output (`outputs`)
 - Flow type: Product (`product`)
 - Selected flow: Dog or cat food, put up for retail sale `a044700b-9c04-49d8-8842-c967c80099d4`
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference output of 1 kg after measured conforming yield is normalised
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Data source: Conforming net-output record and the verified reference-flow identity in Section 3
@@ -1628,7 +1668,7 @@ Record Waste low-density polyethylene film as one waste output and identify its 
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1650,7 +1690,7 @@ Record Waste printed paper label as one waste output and identify its treatment 
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1672,7 +1712,7 @@ Record Waste paperboard folding carton as one waste output and identify its trea
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1694,7 +1734,7 @@ Record Waste corrugated paperboard as one waste output and identify its treatmen
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1716,7 +1756,7 @@ Record Waste wooden packaging as one waste output and identify its treatment des
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1738,7 +1778,7 @@ Record Rejected packaged dog or cat food as one waste output and identify its tr
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_losses`
@@ -1771,7 +1811,7 @@ Record Grid electricity consumed by refrigeration, compressed-air generation, ve
 - Amount rule: Line-metered quantity or allocated site-meter quantity for this electricity exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1793,7 +1833,7 @@ Record Purchased steam consumed by shared boilers, cleaning, or thermal support 
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1815,7 +1855,7 @@ Record Purchased hot water consumed by shared cleaning or thermal support as one
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1837,7 +1877,7 @@ Record Purchased chilled water consumed by shared process or cold-room cooling a
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1859,7 +1899,7 @@ Record Natural gas consumed by shared on-site combustion as one energy or utilit
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1881,7 +1921,7 @@ Record Diesel fuel consumed by shared generators, burners, or site-controlled mo
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1903,7 +1943,7 @@ Record Liquefied petroleum gas consumed by shared burners as one energy or utili
 - Amount rule: Metered, purchased, or inventory-issued quantity for this single carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1925,7 +1965,7 @@ Record refrigerant ammonia R-717 charged to site-controlled refrigeration as one
 - Amount rule: Measured charge, recharge, or inventory-balance quantity attributable to the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1947,7 +1987,7 @@ Record refrigerant R-134a charged to site-controlled refrigeration as one produc
 - Amount rule: Measured charge, recharge, or inventory-balance quantity attributable to the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1969,7 +2009,7 @@ Record refrigerant R-404A charged to site-controlled refrigeration as one produc
 - Amount rule: Measured charge, recharge, or inventory-balance quantity attributable to the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_carriers`
@@ -1991,7 +2031,7 @@ Record process water used for product-contact and site sanitation as one water i
 - Amount rule: Metered or cleaning-log water quantity allocated to the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2013,7 +2053,7 @@ Record sodium hydroxide used for sanitation as one chemical input.
 - Amount rule: Inventory-issued active-substance mass allocated from sanitation records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2035,7 +2075,7 @@ Record nitric acid used for sanitation as one chemical input.
 - Amount rule: Inventory-issued active-substance mass allocated from sanitation records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2057,7 +2097,7 @@ Record peracetic acid used for sanitation as one chemical input.
 - Amount rule: Inventory-issued active-substance mass allocated from sanitation records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -2097,7 +2137,7 @@ Record Manufacturing wastewater as one waste output and identify its treatment d
 - Amount rule: Metered discharge volume or water-balance quantity assigned to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_waste`
@@ -2119,7 +2159,7 @@ Record Pet-food floor sweepings as one waste output and identify its treatment d
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_waste`
@@ -2141,7 +2181,7 @@ Record Pet-food manufacturing wastewater-treatment sludge as one waste output an
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_waste`
@@ -2163,7 +2203,7 @@ Record Used polypropylene cleaning wipes as one waste output and identify its tr
 - Amount rule: Measured quantity by disposition; exclude internal rework from external waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_waste`
@@ -2189,7 +2229,7 @@ Record Carbon dioxide, fossil, to air as one elementary exchange when it crosses
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2211,7 +2251,7 @@ Record Nitrogen oxides to air as one elementary exchange when it crosses the env
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2233,7 +2273,7 @@ Record Sulfur dioxide to air as one elementary exchange when it crosses the envi
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2255,7 +2295,7 @@ Record Particulate matter below 2.5 micrometres to air as one elementary exchang
 - Amount rule: Pollutant-specific monitored mass or calculation from the recorded source quantity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2277,7 +2317,7 @@ Record Ammonia (R-717) to air as one elementary exchange when it crosses the env
 - Amount rule: Refrigerant-specific unrecovered loss calculated from charge, recovery, and inventory balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2299,7 +2339,7 @@ Record Refrigerant R-134a to air as one elementary exchange when it crosses the 
 - Amount rule: Refrigerant-specific unrecovered loss calculated from charge, recovery, and inventory balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2321,7 +2361,7 @@ Record Refrigerant R-404A to air as one elementary exchange when it crosses the 
 - Amount rule: Refrigerant-specific unrecovered loss calculated from charge, recovery, and inventory balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2343,7 +2383,7 @@ Record Chemical oxygen demand to water as one elementary exchange when it crosse
 - Amount rule: Discharge volume multiplied by representative measured chemical-oxygen-demand concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2365,7 +2405,7 @@ Record Total nitrogen to water as one elementary exchange when it crosses the en
 - Amount rule: Discharge volume multiplied by representative measured total-nitrogen concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2387,7 +2427,7 @@ Record Total phosphorus to water as one elementary exchange when it crosses the 
 - Amount rule: Discharge volume multiplied by representative measured total-phosphorus concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net pet-food output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -2415,15 +2455,15 @@ Record Total phosphorus to water as one elementary exchange when it crosses the 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_formula_materials` | `formulation_preparation` | Ingredient and feed-material inputs | Batch formulation and material issue records | material id; supplier; origin; lot; as-received mass; moisture or dry matter when available; returned quantity | Reconcile approved recipe, warehouse issues, returns, and batch records | kg | Each batch | Representative production period, normally at least 12 consecutive months or a justified seasonal campaign | Every site and line in dataset scope | Sum net issued mass by material and divide by conforming net output | Signed batch records; inventory reconciliation; supplier specifications |
-| `cp_process_water` | `formulation_preparation`; `dry_route_processing`; `wet_route_processing` | Added and process water | Meter and batch records | meter id; opening and closing reading; batch id; process; quantity; recirculated quantity | Read calibrated meters or documented batch dosing systems | m3 or kg | Continuous or each batch | Same period as product output | Each included site and process line | Subtract separately metered recirculation when appropriate and normalize net supplied water to output | Meter calibration; dosing records; water balance |
-| `cp_energy_carriers` | `dry_route_processing`; `wet_route_processing`; `retail_packaging`; `site_support_losses` | Electricity, fuels, steam, and on-site generation | Meter, invoice, and fuel-stock records | carrier; meter; quantity; unit; supplier; generation; export; line or site; period | Collect line meters where available and reconcile to site invoices and stock change | kWh, MJ, kg, or m3 | Continuous, monthly, or each delivery | Same period as product output and representative of normal operation | Every included site with line and shared-site separation | Directly assign line meters; allocate reconciled shared remainder under Section 7 | Calibration; invoices; meter hierarchy; energy balance |
-| `cp_packaging_materials` | `wet_route_processing`; `retail_packaging` | Packaging inputs and losses | Packaging bill of materials and issue records | component id; material; packaging level; item count; mass per item; issued mass; returned mass; scrap | Combine product packaging specification with issued quantities and verified sample or supplier mass | item and kg | Each packaging run or batch | Same period as product output | Every packaging configuration in scope | Convert item counts to mass, subtract verified returns, and normalize to net product output | Approved packaging specification; sample-weighing record; inventory reconciliation |
-| `cp_product_quality_yield` | `dry_route_processing`; `wet_route_processing`; `retail_packaging` | Conforming output and product qualifiers | Batch yield, laboratory, and label records | species; feeding purpose; life stage; route; product mass; unit count; net content; moisture; metabolizable energy; release status | Collect released-batch weights and quality results using documented methods | kg; percent moisture; kcal ME/kg | Each released batch | Same period as inventory inputs | Every product family, route, and site in scope | Sum conforming released net content; keep rejected product out of denominator | Calibrated scales; laboratory report; approved label; batch-release record |
-| `cp_batch_yield_losses` | `formulation_preparation`; `dry_route_processing`; `wet_route_processing`; `retail_packaging` | Transfers, rework, and manufacturing losses | Batch mass-balance and waste records | input mass; transfer mass; conforming output; rework in and out; loss mass; waste type; destination | Reconcile adjacent process transfers and weigh losses by disposition | kg | Each batch with period reconciliation | Same period as product output | Every included line and site | Aggregate without double counting internal transfers or rework and normalize external losses to output | Batch reconciliation; scale records; waste tickets; rework ledger |
-| `cp_sanitation_records` | `site_support_losses` | Sanitation water and materials | Cleaning schedules, dosing logs, and material issues | area or equipment; cleaning event; water; chemical id; concentration; issued quantity; recovery | Collect automated cleaning-system records or signed sanitation logs and material issues | m3 and kg | Each cleaning event | Same period as product output | All shared and line-specific sanitation in scope | Directly assign line events; allocate shared events under Section 7 | Dosing calibration; cleaning log; chemical inventory reconciliation |
-| `cp_wastewater_waste` | `site_support_losses` | Wastewater and solid or hazardous waste | Discharge meters, analytical reports, and waste shipment records | waste id; quantity; water volume; pollutant load; treatment route; carrier; destination | Collect metered discharge and weighed shipment records; reconcile on-site treatment transfers | m3 and kg | Continuous, each shipment, or permit interval | Same period as product output | Every included site | Sum by waste identity and treatment route; prevent duplication between generation and treatment output | Meter calibration; laboratory analysis; manifests; contractor receipts |
-| `cp_direct_emissions` | `formulation_preparation`; `dry_route_processing`; `wet_route_processing`; `site_support_losses` | Direct elementary emissions | Monitoring, permit, fuel, refrigerant, and engineering records | pollutant; compartment; measured concentration or factor; activity; calculation method; period | Prefer direct monitoring; otherwise use documented mass balance or engineering calculation tied to collected activity | kg pollutant | Monitoring or reporting interval | Same period as product output | Every emitting source in dataset scope | Calculate pollutant mass, reconcile with permits, and allocate only shared sources under Section 7 | Calibration; laboratory report; permit filing; calculation workbook |
+| `cp_formula_materials` | `formulation_preparation` | Ingredient and feed-material inputs | Batch formulation and material issue records | material id; supplier; origin; lot; as-received mass; moisture or dry matter when available; returned quantity | Reconcile approved recipe, warehouse issues, returns, and batch records. Sum net issued mass by material and divide by conforming net output | kg | Each batch | Representative production period, normally at least 12 consecutive months or a justified seasonal campaign | Every site and line in dataset scope | per 1 kg reference flow | Signed batch records; inventory reconciliation; supplier specifications |
+| `cp_process_water` | `formulation_preparation`; `dry_route_processing`; `wet_route_processing` | Added and process water | Meter and batch records | meter id; opening and closing reading; batch id; process; quantity; recirculated quantity | Read calibrated meters or documented batch dosing systems. Subtract separately metered recirculation when appropriate and normalize net supplied water to output | m3 or kg | Continuous or each batch | Same period as product output | Each included site and process line | per 1 kg reference flow | Meter calibration; dosing records; water balance |
+| `cp_energy_carriers` | `dry_route_processing`; `wet_route_processing`; `retail_packaging`; `site_support_losses` | Electricity, fuels, steam, and on-site generation | Meter, invoice, and fuel-stock records | carrier; meter; quantity; unit; supplier; generation; export; line or site; period | Collect line meters where available and reconcile to site invoices and stock change. Directly assign line meters; allocate reconciled shared remainder under Section 7 | kWh, MJ, kg, or m3 | Continuous, monthly, or each delivery | Same period as product output and representative of normal operation | Every included site with line and shared-site separation | per 1 kg reference flow | Calibration; invoices; meter hierarchy; energy balance |
+| `cp_packaging_materials` | `wet_route_processing`; `retail_packaging` | Packaging inputs and losses | Packaging bill of materials and issue records | component id; material; packaging level; item count; mass per item; issued mass; returned mass; scrap | Combine product packaging specification with issued quantities and verified sample or supplier mass. Convert item counts to mass, subtract verified returns, and normalize to net product output | item and kg | Each packaging run or batch | Same period as product output | Every packaging configuration in scope | per 1 kg reference flow | Approved packaging specification; sample-weighing record; inventory reconciliation |
+| `cp_product_quality_yield` | `dry_route_processing`; `wet_route_processing`; `retail_packaging` | Conforming output and product qualifiers | Batch yield, laboratory, and label records | species; feeding purpose; life stage; route; product mass; unit count; net content; moisture; metabolizable energy; release status | Collect released-batch weights and quality results using documented methods. Sum conforming released net content; keep rejected product out of denominator | kg; percent moisture; kcal ME/kg | Each released batch | Same period as inventory inputs | Every product family, route, and site in scope | per 1 kg reference flow | Calibrated scales; laboratory report; approved label; batch-release record |
+| `cp_batch_yield_losses` | `formulation_preparation`; `dry_route_processing`; `wet_route_processing`; `retail_packaging` | Transfers, rework, and manufacturing losses | Batch mass-balance and waste records | input mass; transfer mass; conforming output; rework in and out; loss mass; waste type; destination | Reconcile adjacent process transfers and weigh losses by disposition. Aggregate without double counting internal transfers or rework and normalize external losses to output | kg | Each batch with period reconciliation | Same period as product output | Every included line and site | per 1 kg reference flow | Batch reconciliation; scale records; waste tickets; rework ledger |
+| `cp_sanitation_records` | `site_support_losses` | Sanitation water and materials | Cleaning schedules, dosing logs, and material issues | area or equipment; cleaning event; water; chemical id; concentration; issued quantity; recovery | Collect automated cleaning-system records or signed sanitation logs and material issues. Directly assign line events; allocate shared events under Section 7 | m3 and kg | Each cleaning event | Same period as product output | All shared and line-specific sanitation in scope | per 1 kg reference flow | Dosing calibration; cleaning log; chemical inventory reconciliation |
+| `cp_wastewater_waste` | `site_support_losses` | Wastewater and solid or hazardous waste | Discharge meters, analytical reports, and waste shipment records | waste id; quantity; water volume; pollutant load; treatment route; carrier; destination | Collect metered discharge and weighed shipment records; reconcile on-site treatment transfers. Sum by waste identity and treatment route; prevent duplication between generation and treatment output | m3 and kg | Continuous, each shipment, or permit interval | Same period as product output | Every included site | per 1 kg reference flow | Meter calibration; laboratory analysis; manifests; contractor receipts |
+| `cp_direct_emissions` | `formulation_preparation`; `dry_route_processing`; `wet_route_processing`; `site_support_losses` | Direct elementary emissions | Monitoring, permit, fuel, refrigerant, and engineering records | pollutant; compartment; measured concentration or factor; activity; calculation method; period | Prefer direct monitoring; otherwise use documented mass balance or engineering calculation tied to collected activity. Calculate pollutant mass, reconcile with permits, and allocate only shared sources under Section 7 | kg pollutant | Monitoring or reporting interval | Same period as product output | Every emitting source in dataset scope | per 1 kg reference flow | Calibration; laboratory report; permit filing; calculation workbook |
 
 ### Calculation Rules
 
@@ -2435,6 +2475,7 @@ Record Total phosphorus to water as one elementary exchange when it crosses the 
 | `calc_shared_allocation` | shared-site inputs and emissions | allocated amount = reconciled shared total × selected physical allocation share; conforming production mass is the default share unless another causal parameter is justified | shared total; product outputs; allocation parameter | allocated amount per product family | `fediaf-pet-food-pefcr-2025`; `fao-leap-feed-2016` |
 | `calc_mass_balance` | each process and overall manufacturing system | mass-balance residual = total material inputs + internal transfers in − conforming outputs − internal transfers out − measured rework stock change − measured wastes − measured direct mass emissions | ingredient, water, packaging, transfer, output, rework, waste, and emission records | disclosed residual and reconciliation status | `eu-recommendation-2021-2279` |
 | `calc_daily_ration_equivalence` | downstream complete pet-food PEF use | daily-ration mass = declared daily metabolizable-energy requirement / measured or substantiated product metabolizable-energy density | daily energy requirement; kcal ME/kg; target species and body-weight basis | kg product per declared daily ration | `fediaf-pet-food-pefcr-2025`; `fediaf-nutritional-guidelines-2024` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

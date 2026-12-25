@@ -35,11 +35,11 @@ Excluded products are unembroidered narrow woven fabrics and trimmings, lace and
 | How much | 1 kg net saleable embroidery, excluding transport packaging |
 | How well | Conforms to the declared piece, strip, or motif form and declared substrate, thread, backing, stitch construction, dimensions, appearance requirements, and finishing state |
 | How long or cycle | One foreground production batch at the manufacturing gate; no use-phase service life is assigned to this intermediate textile product |
-| reference_flow_link | ref_embroidery_output |
+| reference_flow_link | `reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Embroidery in the piece, in strips or in motifs `0fed9734-6186-489c-a6a0-cca6894e944d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Excluded products are unembroidered narrow woven fabrics and trimmings, lace and
 | Required qualifiers | product form: piece/strip/motif; substrate fibre composition and construction; embroidery-thread composition and count or linear density; backing or stabilizer material and whether retained; stitch type and stitch count or density; embroidered area and overall dimensions; colour count; net product mass and conditioning state; machine or hand-guided route; finishing state; site and production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — ref_embroidery_output
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record the single supplier product used as the textile substrate for the declare
 - Amount rule: Weighed substrate issued to the batch, less documented unopened returns and adjusted for work-in-progress change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -117,7 +119,7 @@ Record the one backing or stabilizer product used in the declared route. Separat
 - Amount rule: Weighed backing or stabilizer issued to the batch, net of unopened returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -127,13 +129,15 @@ Record the one backing or stabilizer product used in the declared route. Separat
 
 Record the electricity consumed by cutting, framing, hooping, stabilization, and directly attributable preparation equipment. Manual-only preparation records zero metered electricity with route evidence.
 
+Source basis — per kg prepared substrate transferred to embroidery.
+
 - Selected flow: Site electricity supply for substrate preparation
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or equipment meter reading for the preparation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared substrate transferred to embroidery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
 - Sources: `cay-embroidery-energy-2018`
@@ -155,7 +159,7 @@ Record substrate after framing, hooping, and route-specific stabilization and re
 - Amount rule: Weighed or controlled transfer mass to embroidery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -167,13 +171,15 @@ Record substrate after framing, hooping, and route-specific stabilization and re
 
 Record backing or stabilizer offcuts leaving preparation, separated by exact material and treatment destination.
 
+Source basis — per kg prepared substrate transferred to embroidery.
+
 - Selected flow: Embroidery-backing offcuts, exact composition and destination declared
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed offcuts removed from the batch, net of verified internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared substrate transferred to embroidery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources:
@@ -195,7 +201,7 @@ Record the prepared substrate entering stitch formation as the exact batch inter
 - Amount rule: Weighed or controlled transfer mass entering embroidery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -210,7 +216,7 @@ Record polyester embroidery thread only when it is used, by exact supplier produ
 - Amount rule: Weighed thread issued minus returned usable thread, reconciled with thread remaining on cones and thread trimmings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thread_mass_balance`
@@ -225,7 +231,7 @@ Record viscose, rayon, or other regenerated-cellulose embroidery thread only whe
 - Amount rule: Weighed thread issued minus returned usable thread, reconciled with thread remaining on cones and thread trimmings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thread_mass_balance`
@@ -240,7 +246,7 @@ Record cotton embroidery thread only when used, by exact supplier product, colou
 - Amount rule: Weighed thread issued minus returned usable thread, reconciled with thread remaining on cones and thread trimmings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thread_mass_balance`
@@ -255,7 +261,7 @@ Record metallic embroidery thread only when used, with carrier yarn, metallic la
 - Amount rule: Weighed thread issued minus returned usable thread, reconciled with thread remaining on cones and thread trimmings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thread_mass_balance`
@@ -270,7 +276,7 @@ Record electricity for embroidery machines and the attributable share of direct 
 - Amount rule: Submetered batch electricity; where one meter serves multiple lines, retain the meter total and documented allocation driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -293,7 +299,7 @@ Record the embroidered intermediate before final trimming and inspection, with s
 - Amount rule: Weighed or controlled transfer mass after embroidery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_quality_records`
@@ -310,7 +316,7 @@ Record thread trimmings as separate waste records by fibre or material compositi
 - Amount rule: Weighed thread trimmings removed from the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -325,7 +331,7 @@ Record substrate, thread, and retained backing in embroidered pieces rejected du
 - Amount rule: Weighed defective embroidered material removed before final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -348,7 +354,7 @@ Record the embroidered batch intermediate entering final thread trimming and ins
 - Amount rule: Weighed or controlled transfer mass entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_quality_records`
@@ -363,7 +369,7 @@ Record polyethylene film only when it leaves the foreground gate with the produc
 - Amount rule: Weighed film issued to packed saleable output, net of unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -378,7 +384,7 @@ Record corrugated board only when it leaves the foreground gate with the product
 - Amount rule: Weighed corrugated board issued to packed saleable output, net of unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -393,7 +399,7 @@ Record electricity used by powered trimming, inspection lighting or equipment, c
 - Amount rule: Submetered electricity or dedicated equipment meter reading for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -411,12 +417,14 @@ Record electricity used by powered trimming, inspection lighting or equipment, c
 
 Record the inspected net product mass before transport packaging is added and link it to the declared piece, strip, or motif form and all required qualifiers.
 
+Output measurement — 1 kg net saleable embroidery at the declared conditioning state.
+
 - Selected flow: Embroidery in the piece, in strips or in motifs `0fed9734-6186-489c-a6a0-cca6894e944d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net saleable embroidery at the declared conditioning state
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_quality_records`
@@ -433,7 +441,7 @@ Record embroidered material rejected at final inspection, separated by exact sub
 - Amount rule: Weighed final rejects removed from saleable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable embroidery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -456,12 +464,12 @@ Record embroidered material rejected at final inspection, separated by exact sub
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `substrate_preparation`; `embroidery_operation` | substrate, backing, and intermediates | warehouse issue, return, scale, and work-in-progress records | batch_id; supplier_product_id; material_composition; opening_mass; issued_mass; returned_mass; closing_mass; transfer_mass; moisture_or_conditioning_state | Calibrated weighing and batch reconciliation | kg | Each batch | Representative continuous 12-month period or all batches in a shorter declared campaign | All in-scope lines and storage points | Sum net issues and transfers by exact material; reconcile opening + receipts - returns - closing inventory to outputs and waste; normalize to net saleable output | Scale calibration; supplier specification; stock reconciliation; exception log |
-| `cp_thread_mass_balance` | `embroidery_operation` | each embroidery-thread material | cone issue/return records, cone weights, and trimming collection | batch_id; thread_product_id; fibre_composition; colour_lot; linear_density; full_cone_mass; issued_cones; returned_cone_mass; empty_cone_mass; trimming_mass | Weigh thread issued, returned, remaining, and trimmed by exact product | kg | Each batch and thread product | Same production period as reference output | Every in-scope machine and thread store | Net thread consumed = issued thread mass - usable returned thread mass - unchanged stock; reconcile with incorporated thread and trimmings | Calibrated balance; cone tare control; lot traceability; reconciliation variance |
-| `cp_electricity_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | electricity | utility meter, submeter, machine meter, and operating log | meter_id; opening_reading; closing_reading; batch_id; machine_id; operating_time; stitch_count; compressor_operating_time; allocation_driver | Prefer submeters; otherwise retain total meter data and a causal physical allocation driver | kWh | Meter interval and each batch | Representative continuous 12-month period or declared campaign | All in-scope machines and direct support systems | Difference meter readings; deduct only separately metered out-of-scope loads; allocate shared loads with the declared driver; normalize to net saleable mass | Meter calibration or utility bill reconciliation; machine log; allocation worksheet |
-| `cp_waste_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | backing offcuts, thread trimmings, defective embroidery, and final rejects | segregated container weights and waste transfer records | batch_id; waste_id; material_composition; gross_mass; tare_mass; net_mass; internal_reuse_mass; destination; transporter_or_treatment_reference | Weigh each specific waste stream and record destination | kg | Each batch or container | Same production period as reference output | All in-scope waste collection points | Sum net waste by exact composition and destination; subtract only verified internal reuse returned to the same inventory | Scale checks; photographs or labels; transfer note; recycler or treatment receipt |
-| `cp_product_and_quality_records` | `embroidery_operation`; `inspection_and_packing` | intermediate and saleable embroidered product | production order, stitch program, quality inspection, dimension, count, and scale records | batch_id; product_form; substrate_id; thread_ids; backing_id; stitch_type; stitch_count; stitch_density; colour_count; embroidered_area; piece_or_strip_dimensions; gross_output_mass; reject_mass; net_saleable_mass; conditioning_state | Link production and inspection records to calibrated output weighing | kg; m2; count; m | Each batch | Same production period as inventory | All in-scope embroidery and inspection lines | Sum net accepted mass after final inspection; retain rejects separately; normalize all exchanges to accepted mass | Scale calibration; approved specification; stitch-program revision; inspection report; batch genealogy |
-| `cp_packaging_records` | `inspection_and_packing` | each packaging component | packaging issue, return, specification, and packed-unit records | batch_id; packaging_product_id; material_grade; recycled_content; issued_mass; returned_mass; packed_units | Weigh or use verified piece mass multiplied by packed quantity for each component | kg | Each batch and packaging component | Same production period as reference output | All in-scope packing lines | Net packaging issued = issued - returned; report separately from reference product mass | Supplier specification; piece-mass verification; stock reconciliation |
+| `cp_material_mass_balance` | `substrate_preparation`; `embroidery_operation` | substrate, backing, and intermediates | warehouse issue, return, scale, and work-in-progress records | batch_id; supplier_product_id; material_composition; opening_mass; issued_mass; returned_mass; closing_mass; transfer_mass; moisture_or_conditioning_state | Calibrated weighing and batch reconciliation. Sum net issues and transfers by exact material; reconcile opening + receipts - returns - closing inventory to outputs and waste; normalize to net saleable output | kg | Each batch | Representative continuous 12-month period or all batches in a shorter declared campaign | All in-scope lines and storage points | per 1 kg reference flow | Scale calibration; supplier specification; stock reconciliation; exception log |
+| `cp_thread_mass_balance` | `embroidery_operation` | each embroidery-thread material | cone issue/return records, cone weights, and trimming collection | batch_id; thread_product_id; fibre_composition; colour_lot; linear_density; full_cone_mass; issued_cones; returned_cone_mass; empty_cone_mass; trimming_mass | Weigh thread issued, returned, remaining, and trimmed by exact product. Net thread consumed = issued thread mass - usable returned thread mass - unchanged stock; reconcile with incorporated thread and trimmings | kg | Each batch and thread product | Same production period as reference output | Every in-scope machine and thread store | per 1 kg reference flow | Calibrated balance; cone tare control; lot traceability; reconciliation variance |
+| `cp_electricity_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | electricity | utility meter, submeter, machine meter, and operating log | meter_id; opening_reading; closing_reading; batch_id; machine_id; operating_time; stitch_count; compressor_operating_time; allocation_driver | Prefer submeters; otherwise retain total meter data and a causal physical allocation driver. Difference meter readings; deduct only separately metered out-of-scope loads; allocate shared loads with the declared driver; normalize to net saleable mass | kWh | Meter interval and each batch | Representative continuous 12-month period or declared campaign | All in-scope machines and direct support systems | per 1 kg reference flow | Meter calibration or utility bill reconciliation; machine log; allocation worksheet |
+| `cp_waste_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | backing offcuts, thread trimmings, defective embroidery, and final rejects | segregated container weights and waste transfer records | batch_id; waste_id; material_composition; gross_mass; tare_mass; net_mass; internal_reuse_mass; destination; transporter_or_treatment_reference | Weigh each specific waste stream and record destination. Sum net waste by exact composition and destination; subtract only verified internal reuse returned to the same inventory | kg | Each batch or container | Same production period as reference output | All in-scope waste collection points | per 1 kg reference flow | Scale checks; photographs or labels; transfer note; recycler or treatment receipt |
+| `cp_product_and_quality_records` | `embroidery_operation`; `inspection_and_packing` | intermediate and saleable embroidered product | production order, stitch program, quality inspection, dimension, count, and scale records | batch_id; product_form; substrate_id; thread_ids; backing_id; stitch_type; stitch_count; stitch_density; colour_count; embroidered_area; piece_or_strip_dimensions; gross_output_mass; reject_mass; net_saleable_mass; conditioning_state | Link production and inspection records to calibrated output weighing. Sum net accepted mass after final inspection; retain rejects separately; normalize all exchanges to accepted mass | kg; m2; count; m | Each batch | Same production period as inventory | All in-scope embroidery and inspection lines | per 1 kg reference flow | Scale calibration; approved specification; stitch-program revision; inspection report; batch genealogy |
+| `cp_packaging_records` | `inspection_and_packing` | each packaging component | packaging issue, return, specification, and packed-unit records | batch_id; packaging_product_id; material_grade; recycled_content; issued_mass; returned_mass; packed_units | Weigh or use verified piece mass multiplied by packed quantity for each component. Net packaging issued = issued - returned; report separately from reference product mass | kg | Each batch and packaging component | Same production period as reference output | All in-scope packing lines | per 1 kg reference flow | Supplier specification; piece-mass verification; stock reconciliation |
 
 ### Calculation Rules
 
@@ -472,6 +480,7 @@ Record embroidered material rejected at final inspection, separated by exact sub
 | `calc_batch_mass_balance` | Substrate, backing, thread, product, and textile waste | mass-balance residual = total material inputs + opening work-in-progress - net saleable output - separately measured waste - closing work-in-progress - documented returns; investigate and disclose non-zero residuals | material, output, waste, return, and work-in-progress records | kg and % of material input |  |
 | `calc_shared_electricity` | Shared electricity meters | allocated electricity = shared meter consumption x declared causal-driver share; report meter total, all allocation shares, and residual | meter consumption; machine time, stitch count, compressor time, processed mass, or another documented causal driver | kWh assigned to the batch | `eu-pef-method-2021`; `cay-embroidery-energy-2018` |
 | `calc_supplementary_area` | Piece, strip, or motif reporting | Determine product and embroidered area from controlled dimensions or design data; state treatment of repeats, open areas, and partial motifs | width; length; motif count; motif dimensions; digitized embroidered area | m2 per kg and declared form-specific supplementary result |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

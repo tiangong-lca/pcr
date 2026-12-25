@@ -35,11 +35,11 @@ The foreground boundary starts with live turkeys at the slaughterhouse receiving
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Meets the declared product specification, remains fresh or chilled without entering the frozen state, and excludes edible turkey offal |
 | How long or cycle | One declared slaughter and production batch or campaign; no service duration is assigned |
-| reference_flow_link | Net mass of conforming fresh or chilled turkey meat released at the facility gate after chilling, conditional cutting, and packaging or bulk release |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming product, excluding packaging mass |
+| Reference amount | 1 |
 | Reference product flow | Meat of turkeys, fresh or chilled `653bdb6e-5456-4a7d-88d3-8493b1f27bc7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The foreground boundary starts with live turkeys at the slaughterhouse receiving
 | Required qualifiers | whole carcass or named cut; bone-in or boneless state; skin-on or skinless state; fresh or chilled state; dispatch temperature; preservation method; packaging or bulk format; net product mass; slaughter, chilling, cutting, and packaging route; facility geography; production batch or campaign; evidence that the product was not frozen; evidence that edible offal is excluded |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete. The verified UUIDs above are stored without dataset versions.
+
+Product and gate — Net mass of conforming fresh or chilled turkey meat released at the facility gate after chilling, conditional cutting, and packaging or bulk release
+
+Quantity basis — 1 kg net conforming product, excluding packaging mass
 
 ## 4. Measurement and Unit Rules
 
@@ -112,7 +116,7 @@ This product input records only Live turkeys for slaughter at the turkey receipt
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_turkey_receipt`
@@ -127,7 +131,7 @@ This product input records only Potable water for turkey lairage drinking at the
 - Amount rule: metered mass or volume converted to mass with same-stream density and temperature records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_turkey_receipt`
@@ -142,7 +146,7 @@ This product input records only Grid electricity for turkey lairage at the turke
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_turkey_receipt`
@@ -165,7 +169,7 @@ This product output records only Accepted live turkeys transferred to slaughter 
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_turkey_receipt`
@@ -182,7 +186,7 @@ This waste output records only Dead-on-arrival turkey carcasses at the turkey re
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_turkey_receipt`
@@ -197,7 +201,7 @@ This waste output records only Turkey manure from lairage at the turkey receipt 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_turkey_receipt`
@@ -212,7 +216,7 @@ This waste output records only Lairage wash wastewater from turkey receipt at th
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_turkey_receipt`
@@ -235,7 +239,7 @@ This product input records only Accepted live turkeys transferred to slaughter a
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -250,7 +254,7 @@ This product input records only Potable process water for turkey slaughter at th
 - Amount rule: metered mass or volume converted to mass with same-stream density and temperature records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -265,7 +269,7 @@ This product input records only Grid electricity for turkey slaughter at the sla
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -280,7 +284,7 @@ This product input records only Purchased steam for turkey scalding at the slaug
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -295,7 +299,7 @@ This product input records only Purchased hot water for turkey slaughter at the 
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -310,7 +314,7 @@ This product input records only Natural gas combusted for turkey slaughter at th
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -325,7 +329,7 @@ This product input records only Diesel combusted for turkey slaughter at the sla
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -340,7 +344,7 @@ This product input records only Liquefied petroleum gas combusted for turkey sla
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -355,7 +359,7 @@ This product input records only Carbon dioxide gas for turkey stunning at the sl
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -378,7 +382,7 @@ This product output records only Eviscerated turkey carcasses transferred to dre
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -393,7 +397,7 @@ This product output records only Turkey blood for animal-by-product processing a
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -408,7 +412,7 @@ This product output records only Turkey feathers for animal-by-product processin
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -423,7 +427,7 @@ This product output records only Turkey heads for animal-by-product processing a
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -438,7 +442,7 @@ This product output records only Turkey feet for animal-by-product processing at
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -453,7 +457,7 @@ This product output records only Turkey livers for food co-product handling at t
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -468,7 +472,7 @@ This product output records only Turkey hearts for food co-product handling at t
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -483,7 +487,7 @@ This product output records only Turkey gizzards for food co-product handling at
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -500,7 +504,7 @@ This waste output records only Turkey lungs sent to animal-by-product treatment 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -515,7 +519,7 @@ This waste output records only Turkey spleens sent to animal-by-product treatmen
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -530,7 +534,7 @@ This waste output records only Turkey intestines sent to animal-by-product treat
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -545,7 +549,7 @@ This waste output records only Turkey stomach contents from evisceration at the 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -560,7 +564,7 @@ This waste output records only Turkey intestinal contents from evisceration at t
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -575,7 +579,7 @@ This waste output records only Condemned turkey carcasses from slaughter inspect
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -590,7 +594,7 @@ This waste output records only High-organic-load wastewater from turkey slaughte
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_operations`
@@ -607,7 +611,7 @@ This elementary output records only Carbon dioxide, fossil, to air from turkey s
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_operations`
@@ -622,7 +626,7 @@ This elementary output records only Nitrogen oxides, to air from turkey slaughte
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_operations`
@@ -637,7 +641,7 @@ This elementary output records only Sulfur dioxide, to air from turkey slaughter
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_operations`
@@ -652,7 +656,7 @@ This elementary output records only Particulate matter, PM2.5, to air from turke
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_operations`
@@ -667,7 +671,7 @@ This elementary output records only Particulate matter, PM10, to air from turkey
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_operations`
@@ -682,7 +686,7 @@ This elementary output records only Carbon dioxide, fossil, to air from turkey s
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_operations`
@@ -697,7 +701,7 @@ This elementary output records only Carbon dioxide, biogenic, to air from turkey
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_operations`
@@ -718,7 +722,7 @@ This product input records only Eviscerated turkey carcasses transferred to dres
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -733,7 +737,7 @@ This product input records only Potable process water for turkey carcass dressin
 - Amount rule: metered mass or volume converted to mass with same-stream density and temperature records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -748,7 +752,7 @@ This product input records only Grid electricity for turkey carcass dressing at 
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -771,7 +775,7 @@ This product output records only Dressed turkey carcasses before chilling at the
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -786,7 +790,7 @@ This product output records only Turkey necks for food co-product handling at th
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -801,7 +805,7 @@ This product output records only Separated turkey fat from carcass dressing at t
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -816,7 +820,7 @@ This product output records only Removed turkey skin from carcass dressing at th
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -833,7 +837,7 @@ This waste output records only Condemned turkey meat from carcass dressing at th
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -848,7 +852,7 @@ This waste output records only Carcass dressing wash wastewater at the turkey ca
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_dressing`
@@ -871,7 +875,7 @@ This product input records only Dressed turkey carcasses before chilling at the 
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -886,7 +890,7 @@ This product input records only Potable water for turkey carcass chilling at the
 - Amount rule: metered mass or volume converted to mass with same-stream density and temperature records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -901,7 +905,7 @@ This product input records only Ice for turkey carcass chilling at the turkey ca
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -916,7 +920,7 @@ This product input records only Grid electricity for turkey chilling cold storag
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -931,7 +935,7 @@ This product input records only Ammonia refrigerant R-717 make-up at the turkey 
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -946,7 +950,7 @@ This product input records only Tetrafluoroethane refrigerant R-134a make-up at 
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -961,7 +965,7 @@ This product input records only Carbon dioxide refrigerant R-744 make-up at the 
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -984,7 +988,7 @@ This product output records only Chilled whole turkey carcasses at the turkey ca
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -1001,7 +1005,7 @@ This waste output records only Turkey carcass chilling overflow wastewater at th
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -1016,7 +1020,7 @@ This waste output records only Waste refrigeration compressor oil from turkey ch
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -1033,7 +1037,7 @@ This elementary output records only Ammonia R-717, to air from turkey chilling a
 - Amount rule: calculated for this refrigerant identity as opening charge plus make-up minus recovery, closing charge, and documented transfers for each circuit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -1048,7 +1052,7 @@ This elementary output records only Tetrafluoroethane R-134a, to air from turkey
 - Amount rule: calculated for this refrigerant identity as opening charge plus make-up minus recovery, closing charge, and documented transfers for each circuit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -1063,7 +1067,7 @@ This elementary output records only Carbon dioxide, fossil, to air from R-744 tu
 - Amount rule: calculated for this refrigerant identity as opening charge plus make-up minus recovery, closing charge, and documented transfers for each circuit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -1078,7 +1082,7 @@ This elementary output records only Carbon dioxide, biogenic, to air from R-744 
 - Amount rule: calculated for this refrigerant identity as opening charge plus make-up minus recovery, closing charge, and documented transfers for each circuit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_refrigeration`
@@ -1099,7 +1103,7 @@ This product input records only Chilled whole turkey carcasses at the turkey cut
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1114,7 +1118,7 @@ This product input records only Potable process water for turkey cutting at the 
 - Amount rule: metered mass or volume converted to mass with same-stream density and temperature records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1129,7 +1133,7 @@ This product input records only Grid electricity for turkey cutting at the turke
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1152,7 +1156,7 @@ This product output records only Chilled turkey breast meat at the turkey cuttin
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1167,7 +1171,7 @@ This product output records only Chilled turkey thigh meat at the turkey cutting
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1182,7 +1186,7 @@ This product output records only Chilled turkey drumstick meat at the turkey cut
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1197,7 +1201,7 @@ This product output records only Chilled turkey wing meat at the turkey cutting 
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1212,7 +1216,7 @@ This product output records only Chilled turkey meat trimmings for food use at t
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1227,7 +1231,7 @@ This product output records only Separated turkey fat from cutting at the turkey
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1242,7 +1246,7 @@ This product output records only Turkey bones for animal-by-product processing a
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1257,7 +1261,7 @@ This product output records only Turkey skin for animal-by-product processing at
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1274,7 +1278,7 @@ This waste output records only Condemned turkey meat from cutting at the turkey 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1289,7 +1293,7 @@ This waste output records only Turkey cutting wash wastewater at the turkey cutt
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_portioning`
@@ -1312,7 +1316,7 @@ This product input records only Chilled whole turkey carcasses at the packaging 
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1327,7 +1331,7 @@ This product input records only Chilled turkey breast meat at the packaging and 
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1342,7 +1346,7 @@ This product input records only Chilled turkey thigh meat at the packaging and f
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1357,7 +1361,7 @@ This product input records only Chilled turkey drumstick meat at the packaging a
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1372,7 +1376,7 @@ This product input records only Chilled turkey wing meat at the packaging and fa
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1387,7 +1391,7 @@ This product input records only Chilled turkey meat trimmings for food use at th
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1402,7 +1406,7 @@ This product input records only Grid electricity for turkey meat packaging at th
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1417,7 +1421,7 @@ This product input records only Linear low-density polyethylene shrink film at t
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1432,7 +1436,7 @@ This product input records only Polyamide film for turkey meat packaging at the 
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1447,7 +1451,7 @@ This product input records only Polyethylene terephthalate tray for turkey meat 
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1462,7 +1466,7 @@ This product input records only Expanded polystyrene tray for turkey meat packag
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1477,7 +1481,7 @@ This product input records only Cellulose absorbent pad for turkey meat packagin
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1492,7 +1496,7 @@ This product input records only Paper label for turkey meat packaging at the pac
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1507,7 +1511,7 @@ This product input records only Corrugated paperboard case for turkey meat trans
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1522,7 +1526,7 @@ This product input records only Polypropylene strapping for turkey meat transpor
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1537,7 +1541,7 @@ This product input records only High-density polyethylene crate for turkey meat 
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1552,7 +1556,7 @@ This product input records only Wooden pallet for turkey meat transport at the p
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1567,7 +1571,7 @@ This product input records only Carbon dioxide gas for turkey meat atmosphere pa
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1582,7 +1586,7 @@ This product input records only Nitrogen gas for turkey meat atmosphere packagin
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1600,12 +1604,14 @@ This product input records only Nitrogen gas for turkey meat atmosphere packagin
 
 This verified product output is the quantitative reference: 1 kg net conforming turkey meat in the fresh or chilled state at the facility gate. Frozen turkey meat, edible turkey offal, and packaging mass are excluded.
 
+Output measurement — exactly 1 kg net conforming product at the facility gate; packaging mass is excluded.
+
 - Selected flow: Meat of turkeys, fresh or chilled `653bdb6e-5456-4a7d-88d3-8493b1f27bc7`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net conforming product at the facility gate; packaging mass is excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `unsd-cpc-3-21124`; `eu-pef-2021-2279`
@@ -1621,7 +1627,7 @@ This waste output records only Off-spec packaged turkey meat sent to waste treat
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1636,7 +1642,7 @@ This waste output records only Waste linear low-density polyethylene shrink film
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1651,7 +1657,7 @@ This waste output records only Waste polyamide film for turkey meat packaging at
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1666,7 +1672,7 @@ This waste output records only Waste polyethylene terephthalate tray for turkey 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1681,7 +1687,7 @@ This waste output records only Waste expanded polystyrene tray for turkey meat p
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1696,7 +1702,7 @@ This waste output records only Waste cellulose absorbent pad for turkey meat pac
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1711,7 +1717,7 @@ This waste output records only Waste paper label for turkey meat packaging at th
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1726,7 +1732,7 @@ This waste output records only Waste corrugated paperboard case for turkey meat 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1741,7 +1747,7 @@ This waste output records only Waste polypropylene strapping for turkey meat tra
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1756,7 +1762,7 @@ This waste output records only Waste high-density polyethylene crate for turkey 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1771,7 +1777,7 @@ This waste output records only Waste wooden pallet for turkey meat transport at 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1788,7 +1794,7 @@ This elementary output records only Carbon dioxide, fossil, to air from turkey p
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -1803,7 +1809,7 @@ This elementary output records only Nitrogen, to air from turkey packaging gas p
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -1824,7 +1830,7 @@ This product input records only Potable process water for turkey plant sanitatio
 - Amount rule: metered mass or volume converted to mass with same-stream density and temperature records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1839,7 +1845,7 @@ This product input records only Grid electricity for turkey plant sanitation at 
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1854,7 +1860,7 @@ This product input records only Purchased steam for turkey plant sanitation at t
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1869,7 +1875,7 @@ This product input records only Purchased hot water for turkey plant sanitation 
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1884,7 +1890,7 @@ This product input records only Natural gas combusted for turkey plant sanitatio
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1899,7 +1905,7 @@ This product input records only Diesel combusted for turkey plant sanitation at 
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1914,7 +1920,7 @@ This product input records only Liquefied petroleum gas combusted for turkey pla
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1929,7 +1935,7 @@ This product input records only Sodium hydroxide solution for turkey plant clean
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1944,7 +1950,7 @@ This product input records only Nitric acid solution for turkey plant cleaning a
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1959,7 +1965,7 @@ This product input records only Phosphoric acid solution for turkey plant cleani
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1974,7 +1980,7 @@ This product input records only Peracetic acid solution for turkey plant disinfe
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -1989,7 +1995,7 @@ This product input records only Sodium hypochlorite solution for turkey plant di
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2004,7 +2010,7 @@ This product input records only Benzalkonium chloride solution for turkey plant 
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2029,7 +2035,7 @@ This waste output records only Alkaline cleaning wastewater from turkey equipmen
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2044,7 +2050,7 @@ This waste output records only Nitric acid cleaning wastewater from turkey equip
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2059,7 +2065,7 @@ This waste output records only Phosphoric acid cleaning wastewater from turkey e
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2074,7 +2080,7 @@ This waste output records only Peracetic acid sanitation wastewater from turkey 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2089,7 +2095,7 @@ This waste output records only Sodium hypochlorite sanitation wastewater from tu
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2104,7 +2110,7 @@ This waste output records only Benzalkonium chloride sanitation wastewater from 
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2119,7 +2125,7 @@ This waste output records only Final rinse wastewater from turkey equipment at t
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2134,7 +2140,7 @@ This waste output records only Sanitation floor sweepings from turkey processing
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2151,7 +2157,7 @@ This elementary output records only Carbon dioxide, fossil, to air from turkey s
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2166,7 +2172,7 @@ This elementary output records only Nitrogen oxides, to air from turkey sanitati
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2181,7 +2187,7 @@ This elementary output records only Sulfur dioxide, to air from turkey sanitatio
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2196,7 +2202,7 @@ This elementary output records only Particulate matter, PM2.5, to air from turke
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2211,7 +2217,7 @@ This elementary output records only Particulate matter, PM10, to air from turkey
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection`
@@ -2232,7 +2238,7 @@ This product input records only Grid electricity for turkey wastewater treatment
 - Amount rule: metered quantity for this named energy carrier over the represented period, allocated with a documented causal driver and without combining carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2247,7 +2253,7 @@ This product input records only Ferric chloride for turkey wastewater treatment 
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2262,7 +2268,7 @@ This product input records only Polyacrylamide for turkey wastewater treatment a
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2277,7 +2283,7 @@ This product input records only Sodium hydroxide for turkey wastewater pH contro
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2292,7 +2298,7 @@ This product input records only Sulfuric acid for turkey wastewater pH control a
 - Amount rule: measured issued or dosed mass for this named substance, corrected for returns and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2307,7 +2313,7 @@ This product input records only Potable water for turkey wastewater polymer prep
 - Amount rule: metered mass or volume converted to mass with same-stream density and temperature records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2324,7 +2330,7 @@ This waste input records only Lairage wash wastewater from turkey receipt at the
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2339,7 +2345,7 @@ This waste input records only High-organic-load wastewater from turkey slaughter
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2354,7 +2360,7 @@ This waste input records only Carcass dressing wash wastewater at the on-site wa
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2369,7 +2375,7 @@ This waste input records only Turkey carcass chilling overflow wastewater at the
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2384,7 +2390,7 @@ This waste input records only Turkey cutting wash wastewater at the on-site wast
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2399,7 +2405,7 @@ This waste input records only Alkaline cleaning wastewater from turkey equipment
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2414,7 +2420,7 @@ This waste input records only Nitric acid cleaning wastewater from turkey equipm
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2429,7 +2435,7 @@ This waste input records only Phosphoric acid cleaning wastewater from turkey eq
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2444,7 +2450,7 @@ This waste input records only Peracetic acid sanitation wastewater from turkey e
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2459,7 +2465,7 @@ This waste input records only Sodium hypochlorite sanitation wastewater from tur
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2474,7 +2480,7 @@ This waste input records only Benzalkonium chloride sanitation wastewater from t
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2489,7 +2495,7 @@ This waste input records only Final rinse wastewater from turkey equipment at th
 - Amount rule: measured mass for this named exchange from calibrated scale, tank, issue, transfer, dispatch, laboratory, or waste records for the represented batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2512,7 +2518,7 @@ This waste output records only Screenings from turkey wastewater treatment at th
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2527,7 +2533,7 @@ This waste output records only Dissolved-air-flotation sludge from turkey wastew
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2542,7 +2548,7 @@ This waste output records only Biological sludge from turkey wastewater treatmen
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2557,7 +2563,7 @@ This waste output records only Recovered grease from turkey wastewater treatment
 - Amount rule: measured or mass-balance-reconciled quantity for this named waste, retaining its treatment destination and batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2574,7 +2580,7 @@ This elementary output records only Water, to surface water from turkey wastewat
 - Amount rule: measured or reconciled mass for this named output from calibrated scales, containers, transfer records, or the batch material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2589,7 +2595,7 @@ This elementary output records only Biochemical oxygen demand BOD5, to surface w
 - Amount rule: calculated from matched treated-effluent flow and laboratory concentration for this named pollutant over the same sampling period, with explicit unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2604,7 +2610,7 @@ This elementary output records only Chemical oxygen demand COD, to surface water
 - Amount rule: calculated from matched treated-effluent flow and laboratory concentration for this named pollutant over the same sampling period, with explicit unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2619,7 +2625,7 @@ This elementary output records only Total suspended solids, to surface water at 
 - Amount rule: calculated from matched treated-effluent flow and laboratory concentration for this named pollutant over the same sampling period, with explicit unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2634,7 +2640,7 @@ This elementary output records only Nitrogen, total, to surface water at the on-
 - Amount rule: calculated from matched treated-effluent flow and laboratory concentration for this named pollutant over the same sampling period, with explicit unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2649,7 +2655,7 @@ This elementary output records only Phosphorus, total, to surface water at the o
 - Amount rule: calculated from matched treated-effluent flow and laboratory concentration for this named pollutant over the same sampling period, with explicit unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2664,7 +2670,7 @@ This elementary output records only Chloride, to surface water at the on-site wa
 - Amount rule: calculated from matched treated-effluent flow and laboratory concentration for this named pollutant over the same sampling period, with explicit unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2679,7 +2685,7 @@ This elementary output records only Ammonium, to surface water at the on-site wa
 - Amount rule: calculated from matched treated-effluent flow and laboratory concentration for this named pollutant over the same sampling period, with explicit unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2694,7 +2700,7 @@ This elementary output records only Methane, biogenic, to air from turkey wastew
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2709,7 +2715,7 @@ This elementary output records only Carbon dioxide, biogenic, to air from turkey
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2724,7 +2730,7 @@ This elementary output records only Dinitrogen monoxide, to air from turkey wast
 - Amount rule: calculated separately for this named elementary substance from collected fuel, gas, or process records and a documented applicable factor or mass balance; no BREF performance value is used as an inventory factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled turkey meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2743,18 +2749,20 @@ This elementary output records only Dinitrogen monoxide, to air from turkey wast
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_turkey_receipt` | `turkey_receipt_and_lairage` | Live turkeys, water, electricity, accepted birds, mortalities, manure, and lairage wastewater | Weighbridge, flock, meter, mortality, manure, cleaning, and transfer records | supplier; flock id; delivery id; receipt time; live weight; bird count retained as context; accepted weight; dead-on-arrival mass; water; electricity; manure; wastewater; destination; calibration id | Link each delivery and flock record to calibrated incoming weight and the represented slaughter batch | kg; kWh | Each delivery and slaughter batch | Complete represented slaughter period | Each receipt point and lairage area serving the product | Aggregate only compatible flocks and keep every named exchange separate; normalize after batch reconciliation | Weighbridge calibration, delivery ticket, flock record, mortality record, meter record, waste ticket, and signed reconciliation |
-| `cp_slaughter_operations` | `slaughter_bleeding_defeathering_evisceration` | Accepted birds, process inputs, carcasses, each co-product, each waste, wastewater, and air emission | Slaughter line, scale, meter, fuel, gas, inspection, container, wastewater, and stack records | accepted live weight; water; electricity; steam; hot water; each fuel; stunning gas; eviscerated carcass; each named co-product; each named waste; wastewater; fuel factor; stack result; operating time; destination | Collect atomic line records on one batch or campaign boundary and reconcile the live-bird material balance | kg; kWh; MJ | Each slaughter batch or campaign, with utility-period reconciliation | Complete represented slaughter period | Each slaughter line, utility system, and discharge point | Sum only identical exchanges; allocate shared utilities with documented causal drivers and retain per-fuel calculations | Calibration, batch sheet, inspection record, meter, invoice, gas record, stack record, factor source, waste ticket, and mass-balance approval |
-| `cp_carcass_dressing` | `carcass_dressing` | Eviscerated carcass, water, electricity, dressed carcass, neck, fat, skin, condemned meat, and wastewater | Line scale, water meter, electricity meter, inspection, transfer, waste, and discharge records | eviscerated mass; water; electricity; dressed mass; neck; fat; skin; condemned meat; wastewater; opening hold-up; closing hold-up; calibration id | Measure and reconcile each named exchange for the same dressing batch | kg; kWh | Each batch or campaign | Complete represented production period | Each dressing line | Sum identical product forms only and normalize reconciled totals to reference product | Scale and meter calibration, inspection log, transfer record, waste ticket, discharge record, and reconciliation |
-| `cp_chilling_refrigeration` | `chilling_and_cold_storage` | Carcass, water, ice, electricity, each refrigerant, wastewater, compressor oil, and chilled output | Chiller, cold-store, water, ice, electricity, temperature, refrigerant service, oil, and discharge records | carcass mass; water; ice; electricity; product temperature; storage time; refrigerant identity; opening charge; make-up; recovery; closing charge; transfer; wastewater; compressor oil; calibration id | Match product, water, energy, temperature, and circuit-level refrigerant records for the represented batch and period | kg; kWh | Each batch plus each refrigerant service event; monthly utility reconciliation | Complete represented chilling and storage period | Each chiller, cold room, and refrigeration circuit | Keep each refrigerant identity separate; aggregate only compatible product states and normalize to reference product | Meter and sensor calibration, temperature log, service record, purchase record, recovery record, oil ticket, and refrigerant balance |
-| `cp_cutting_portioning` | `cutting_and_portioning` | Chilled carcass, water, electricity, each meat cut, each co-product, condemned meat, and wastewater | Cutting line, scale, meter, specification, inspection, transfer, waste, and discharge records | chilled carcass input; water; electricity; breast; thigh; drumstick; wing; trimming; fat; bone; skin; condemned meat; wastewater; opening hold-up; closing hold-up | Reconcile each named cut and residual stream to the same cutting batch | kg; kWh | Each cutting batch or campaign | Complete represented cutting period | Each cutting line and product specification | Do not aggregate different cuts or bone and skin states; normalize compatible reconciled batches only | Scale and meter calibration, cutting specification, batch sheet, inspection record, transfer record, waste ticket, and reconciliation |
-| `cp_packaging_release` | `packaging_and_release` | Each product form, electricity, each packaging component, each packaging gas, reference product, packaging waste, and gas purge | Packaging BOM, issue, return, filler, gas, meter, scale, waste, and dispatch records | product form; bulk input; electricity; component identity; component count; component mass; issued; returned; unused; gas identity; gas use; purge; net released product; off-spec product; packaging waste; batch id | Reconcile product, every packaging component, packaging gases, and net dispatch mass for the same batch | kg; kWh; item count retained before conversion | Each packaging batch or bulk dispatch | Complete represented release period | Each packaging line and bulk release point | Convert counts with measured component masses; keep every material and gas separate; exclude packaging from reference mass | Approved BOM, scale and meter calibration, issue and return records, gas record, waste ticket, and dispatch record |
-| `cp_cleaning_disinfection` | `cleaning_and_disinfection` | Water, electricity, steam, hot water, each fuel, each chemical, each sanitation wastewater, floor sweepings, and combustion emission | Cleaning controller, water, energy, fuel, dosing, chemical issue, wastewater, sweepings, and stack records | cycle id; equipment circuit; water; electricity; steam; hot water; each fuel; chemical identity; concentration; dose; reuse; wastewater identity; wastewater mass; sweepings; fuel factor; stack result; destination | Capture cycle-level atomic inputs and outputs and allocate only cycles attributable to represented equipment and period | kg; kWh; MJ | Each sanitation cycle or discharge event, with utility-period reconciliation | Same period as represented slaughter production | Each sanitation circuit, utility system, and discharge point | Keep carriers, fuels, chemicals, wastewaters, and emissions separate; normalize attributable cycles only | Controller export, meter calibration, fuel invoice, dosing record, chemical register, discharge log, stack record, waste ticket, and allocation worksheet |
-| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | Each wastewater input, treatment input, residue, treated water, water pollutant, and treatment air emission | Influent, dosing, energy, flow, laboratory, sludge, grease, stack or gas, and discharge records | wastewater identity; influent volume; electricity; water; each chemical; dose; treated flow; BOD5; COD; TSS; total nitrogen; total phosphorus; chloride; ammonium; screenings; DAF sludge; biological sludge; grease; methane; biogenic carbon dioxide; nitrous oxide; sampling time | Match each flow and laboratory result to the same treatment and sampling period, with explicit unit conversion | kg; kWh; concentration units retained before conversion | Each treatment batch, discharge, sampling, or monitoring event | Complete represented treatment period | Each on-site treatment train and discharge point | Keep each influent, chemical, residue, pollutant, and air emission separate; allocate by measured volume and load | Flow-meter calibration, dosing record, laboratory report, chain of custody, sludge ticket, gas record, discharge permit record, and allocation worksheet |
+| `cp_live_turkey_receipt` | `turkey_receipt_and_lairage` | Live turkeys, water, electricity, accepted birds, mortalities, manure, and lairage wastewater | Weighbridge, flock, meter, mortality, manure, cleaning, and transfer records | supplier; flock id; delivery id; receipt time; live weight; bird count retained as context; accepted weight; dead-on-arrival mass; water; electricity; manure; wastewater; destination; calibration id | Link each delivery and flock record to calibrated incoming weight and the represented slaughter batch. Aggregate only compatible flocks and keep every named exchange separate; normalize after batch reconciliation | kg; kWh | Each delivery and slaughter batch | Complete represented slaughter period | Each receipt point and lairage area serving the product | per 1 kg reference flow | Weighbridge calibration, delivery ticket, flock record, mortality record, meter record, waste ticket, and signed reconciliation |
+| `cp_slaughter_operations` | `slaughter_bleeding_defeathering_evisceration` | Accepted birds, process inputs, carcasses, each co-product, each waste, wastewater, and air emission | Slaughter line, scale, meter, fuel, gas, inspection, container, wastewater, and stack records | accepted live weight; water; electricity; steam; hot water; each fuel; stunning gas; eviscerated carcass; each named co-product; each named waste; wastewater; fuel factor; stack result; operating time; destination | Collect atomic line records on one batch or campaign boundary and reconcile the live-bird material balance. Sum only identical exchanges; allocate shared utilities with documented causal drivers and retain per-fuel calculations | kg; kWh; MJ | Each slaughter batch or campaign, with utility-period reconciliation | Complete represented slaughter period | Each slaughter line, utility system, and discharge point | per 1 kg reference flow | Calibration, batch sheet, inspection record, meter, invoice, gas record, stack record, factor source, waste ticket, and mass-balance approval |
+| `cp_carcass_dressing` | `carcass_dressing` | Eviscerated carcass, water, electricity, dressed carcass, neck, fat, skin, condemned meat, and wastewater | Line scale, water meter, electricity meter, inspection, transfer, waste, and discharge records | eviscerated mass; water; electricity; dressed mass; neck; fat; skin; condemned meat; wastewater; opening hold-up; closing hold-up; calibration id | Measure and reconcile each named exchange for the same dressing batch. Sum identical product forms only and normalize reconciled totals to reference product | kg; kWh | Each batch or campaign | Complete represented production period | Each dressing line | per 1 kg reference flow | Scale and meter calibration, inspection log, transfer record, waste ticket, discharge record, and reconciliation |
+| `cp_chilling_refrigeration` | `chilling_and_cold_storage` | Carcass, water, ice, electricity, each refrigerant, wastewater, compressor oil, and chilled output | Chiller, cold-store, water, ice, electricity, temperature, refrigerant service, oil, and discharge records | carcass mass; water; ice; electricity; product temperature; storage time; refrigerant identity; opening charge; make-up; recovery; closing charge; transfer; wastewater; compressor oil; calibration id | Match product, water, energy, temperature, and circuit-level refrigerant records for the represented batch and period. Keep each refrigerant identity separate; aggregate only compatible product states and normalize to reference product | kg; kWh | Each batch plus each refrigerant service event; monthly utility reconciliation | Complete represented chilling and storage period | Each chiller, cold room, and refrigeration circuit | per 1 kg reference flow | Meter and sensor calibration, temperature log, service record, purchase record, recovery record, oil ticket, and refrigerant balance |
+| `cp_cutting_portioning` | `cutting_and_portioning` | Chilled carcass, water, electricity, each meat cut, each co-product, condemned meat, and wastewater | Cutting line, scale, meter, specification, inspection, transfer, waste, and discharge records | chilled carcass input; water; electricity; breast; thigh; drumstick; wing; trimming; fat; bone; skin; condemned meat; wastewater; opening hold-up; closing hold-up | Reconcile each named cut and residual stream to the same cutting batch. Do not aggregate different cuts or bone and skin states; normalize compatible reconciled batches only | kg; kWh | Each cutting batch or campaign | Complete represented cutting period | Each cutting line and product specification | per 1 kg reference flow | Scale and meter calibration, cutting specification, batch sheet, inspection record, transfer record, waste ticket, and reconciliation |
+| `cp_packaging_release` | `packaging_and_release` | Each product form, electricity, each packaging component, each packaging gas, reference product, packaging waste, and gas purge | Packaging BOM, issue, return, filler, gas, meter, scale, waste, and dispatch records | product form; bulk input; electricity; component identity; component count; component mass; issued; returned; unused; gas identity; gas use; purge; net released product; off-spec product; packaging waste; batch id | Reconcile product, every packaging component, packaging gases, and net dispatch mass for the same batch. Convert counts with measured component masses; keep every material and gas separate; exclude packaging from reference mass | kg; kWh; item count retained before conversion | Each packaging batch or bulk dispatch | Complete represented release period | Each packaging line and bulk release point | per 1 kg reference flow | Approved BOM, scale and meter calibration, issue and return records, gas record, waste ticket, and dispatch record |
+| `cp_cleaning_disinfection` | `cleaning_and_disinfection` | Water, electricity, steam, hot water, each fuel, each chemical, each sanitation wastewater, floor sweepings, and combustion emission | Cleaning controller, water, energy, fuel, dosing, chemical issue, wastewater, sweepings, and stack records | cycle id; equipment circuit; water; electricity; steam; hot water; each fuel; chemical identity; concentration; dose; reuse; wastewater identity; wastewater mass; sweepings; fuel factor; stack result; destination | Capture cycle-level atomic inputs and outputs and allocate only cycles attributable to represented equipment and period. Keep carriers, fuels, chemicals, wastewaters, and emissions separate; normalize attributable cycles only | kg; kWh; MJ | Each sanitation cycle or discharge event, with utility-period reconciliation | Same period as represented slaughter production | Each sanitation circuit, utility system, and discharge point | per 1 kg reference flow | Controller export, meter calibration, fuel invoice, dosing record, chemical register, discharge log, stack record, waste ticket, and allocation worksheet |
+| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | Each wastewater input, treatment input, residue, treated water, water pollutant, and treatment air emission | Influent, dosing, energy, flow, laboratory, sludge, grease, stack or gas, and discharge records | wastewater identity; influent volume; electricity; water; each chemical; dose; treated flow; BOD5; COD; TSS; total nitrogen; total phosphorus; chloride; ammonium; screenings; DAF sludge; biological sludge; grease; methane; biogenic carbon dioxide; nitrous oxide; sampling time | Match each flow and laboratory result to the same treatment and sampling period, with explicit unit conversion. Keep each influent, chemical, residue, pollutant, and air emission separate; allocate by measured volume and load | kg; kWh; concentration units retained before conversion | Each treatment batch, discharge, sampling, or monitoring event | Complete represented treatment period | Each on-site treatment train and discharge point | per 1 kg reference flow | Flow-meter calibration, dosing record, laboratory report, chain of custody, sludge ticket, gas record, discharge permit record, and allocation worksheet |
 
 ### Calculation Rules
 

@@ -37,11 +37,11 @@ Waste identity is not interchangeable with product-flow type. Incoming batteries
 | How much | 1 kg of waste batteries at the declared reference gate |
 | How well | The lot is characterized by chemistry, configuration, waste status, charge and safety condition, preparation state, included mass components, collection origin, and destination route; all outgoing fractions retain a documented fate and status |
 | How long or cycle | From the declared first controlled collection or receiving gate through the last foreground operation claimed by the data package |
-| reference_flow_link | The quantitative reference is the as-received waste-battery mass; stage-specific outputs are reported separately and must not replace it without redefining the data package |
+| reference_flow_link | `delivered_waste_batteries` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg as received at the declared gate |
+| Reference amount | 1 |
 | Reference product flow | Battery `921de03b-28b1-4c75-8642-204afbc79d2d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Waste identity is not interchangeable with product-flow type. Incoming batteries
 | Required qualifiers | waste-status basis and applicable jurisdiction; battery family and chemistry or measured chemistry mix; primary or rechargeable status; cell, module, pack, or scrap configuration; embedded-battery removal status; state of charge or verified safe state; damaged, defective, recalled, critical, or normal end-of-life condition; gross mass and net battery mass basis; included casing, electrolyte, fluids, and non-battery attachments; collection source, geography, and period; preparation state; intended recycling or transfer route |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The selected Tiangong row is a generic CPC 39380 `Product flow`; it does not by itself change the declared waste status. Chemistry-specific rows for spent lithium-ion, zinc-manganese, or LMO batteries may be selected only when the foreground lot matches that chemistry and state.
+
+Product and gate — The quantitative reference is the as-received waste-battery mass; stage-specific outputs are reported separately and must not replace it without redefining the data package
+
+Quantity basis — 1 kg as received at the declared gate
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +115,7 @@ The separately identified lot enters the controlled collection route with waste 
 - Amount rule: measured mass loaded into the controlled route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg waste batteries delivered to the receiving gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_collection_route`
@@ -120,12 +124,14 @@ The separately identified lot enters the controlled collection route with waste 
 
 Record each materially different vehicle or mode leg from measured lot mass and route distance; do not substitute a generic route when actual route records exist.
 
+Source basis — per 1 kg waste batteries delivered to the receiving gate.
+
 - Selected flow: Transport service, candidate to be selected for the declared mode and geography
 - Flow property / unit: Transport service / tkm
 - Amount rule: delivered battery mass in tonnes multiplied by measured route distance in kilometres for each leg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg waste batteries delivered to the receiving gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_collection_route`
@@ -140,14 +146,18 @@ Record each materially different vehicle or mode leg from measured lot mass and 
 
 ###### Delivered waste-battery lot (`delivered_waste_batteries`)
 
+
+The 1 kg reference applies at the gate selected by `calc_route_output` in Section 8. If collection is the reference gate, retain the actual delivered mass per kg collected. Omit this transfer when collection is outside the boundary.
 The delivered lot remains a waste-battery flow at receipt; delivery does not establish secondary-material status.
+
+Output measurement — measured mass unloaded at the receiving gate.
 
 - Selected flow: Battery `921de03b-28b1-4c75-8642-204afbc79d2d`
 - Flow property / unit: Mass / kg
-- Amount rule: measured mass unloaded at the receiving gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg waste batteries delivered to the receiving gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_collection_route`
@@ -164,14 +174,14 @@ The delivered lot remains a waste-battery flow at receipt; delivery does not est
 
 ###### As-received waste-battery lot (`received_waste_batteries`)
 
-The quantitative reference enters with all required qualifiers and a traceable weighing record.
+Record the weighed lot before sorting with all required qualifiers. This mass is the denominator only when receipt is the declared reference gate.
 
 - Selected flow: Battery `921de03b-28b1-4c75-8642-204afbc79d2d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured gross mass at receipt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg as-received reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_batch`
@@ -193,7 +203,7 @@ Record separate output masses for each chemistry, configuration, preparation sta
 - Amount rule: measured accepted mass by segregated sub-lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg as-received reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_batch`
@@ -209,7 +219,7 @@ Record packaging, attached equipment, contamination, and lots refused or diverte
 - Amount rule: measured rejected mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg as-received reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_batch`
@@ -226,13 +236,15 @@ Record packaging, attached equipment, contamination, and lots refused or diverte
 
 The input is the measured chemistry- and safety-segregated sub-lot entering the declared preparation sequence.
 
+Source basis — per kg accepted waste batteries entering preparation.
+
 - Selected flow: Battery `921de03b-28b1-4c75-8642-204afbc79d2d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted waste batteries entering preparation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 
@@ -240,13 +252,15 @@ The input is the measured chemistry- and safety-segregated sub-lot entering the 
 
 Record metered electricity and fuels used for safe-state conditioning, ventilation, dismantling, and material handling; select geography- and technology-matched flows during dataset construction.
 
+Source basis — per kg prepared battery output.
+
 - Selected flow: Energy carriers selected for the foreground site; no universal UUID prescribed
 - Flow property / unit: Energy or mass / metered unit
 - Amount rule: metered use allocated to the prepared batch after subdivision where feasible
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared battery output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 
@@ -262,13 +276,15 @@ Record metered electricity and fuels used for safe-state conditioning, ventilati
 
 Record intact cells, modules, or battery fractions after the declared preparation step, retaining chemistry, state, and waste status.
 
+Source basis — per kg waste batteries entering preparation.
+
 - Selected flow: Battery `921de03b-28b1-4c75-8642-204afbc79d2d` when the output remains within CPC 39380; otherwise select a state-matched candidate after review
 - Flow property / unit: Mass / kg
 - Amount rule: measured prepared output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg waste batteries entering preparation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 
@@ -278,13 +294,15 @@ Record intact cells, modules, or battery fractions after the declared preparatio
 
 Measure each removal separately and preserve its composition, hazard classification, destination, and waste or product status.
 
+Source basis — per kg waste batteries entering preparation.
+
 - Selected flow: Material-specific waste flow; no generic UUID prescribed
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by separated fraction and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg waste batteries entering preparation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 
@@ -300,13 +318,15 @@ Measure each removal separately and preserve its composition, hazard classificat
 
 Record the exact chemistry, configuration, charge or safe state, and preparation history of the battery-derived feed entering size reduction.
 
+Source basis — per kg prepared battery feed.
+
 - Selected flow: Battery `921de03b-28b1-4c75-8642-204afbc79d2d` only when the prepared feed retains that identity; otherwise use a reviewed state-matched flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared battery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_balance`
 
@@ -314,13 +334,15 @@ Record the exact chemistry, configuration, charge or safe state, and preparation
 
 Record electricity, inert gas, cooling, dust-control media, and other auxiliaries actually consumed by the declared equipment.
 
+Source basis — per kg prepared battery feed.
+
 - Selected flow: Site- and technology-matched inputs selected during dataset construction
 - Flow property / unit: Energy, mass, or volume / metered unit
 - Amount rule: metered or purchased quantity allocated to the processed batch after subdivision where feasible
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared battery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_balance`
 
@@ -336,13 +358,15 @@ Record electricity, inert gas, cooling, dust-control media, and other auxiliarie
 
 Use this product output only when composition, moisture, battery origin, acceptance specification, and non-waste or tradable-secondary-material status are documented. Black mass has no universal composition or default UUID.
 
+Source basis — per kg prepared battery feed.
+
 - Selected flow: Reviewed chemistry- and state-matched product flow; no default UUID prescribed
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass by lot, with moisture and composition results linked
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared battery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_balance`
 
@@ -350,13 +374,15 @@ Use this product output only when composition, moisture, battery origin, accepta
 
 Record steel, copper, aluminium, plastics, or other fractions as products only when their specification, destination, and status at the gate are documented.
 
+Source basis — per kg prepared battery feed.
+
 - Selected flow: Material-specific product flow selected after composition and status review
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass by material and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared battery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_balance`
 
@@ -366,13 +392,15 @@ Record steel, copper, aluminium, plastics, or other fractions as products only w
 
 Use this waste output when the fraction requires further treatment or lacks documented product or end-of-waste status; record receiving facility and next operation.
 
+Source basis — per kg prepared battery feed.
+
 - Selected flow: Chemistry- and state-matched waste flow when available; no default UUID prescribed
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing waste-intermediate mass by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared battery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_balance`
 
@@ -380,13 +408,15 @@ Use this waste output when the fraction requires further treatment or lacks docu
 
 Record dust, filter media, fines, contaminated liquids, and other residues separately by hazard and destination.
 
+Source basis — per kg prepared battery feed.
+
 - Selected flow: Residue-specific waste flow selected during dataset construction
 - Flow property / unit: Mass or volume / measured unit
 - Amount rule: measured mass or volume by residue and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared battery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_balance`
 
@@ -396,13 +426,15 @@ Record dust, filter media, fines, contaminated liquids, and other residues separ
 
 Record only releases that cross the environmental boundary after control; captured material remains a waste or product output.
 
+Source basis — per kg prepared battery feed.
+
 - Selected flow: Elementary flow matched to the monitored substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: monitored release or calculation from measured concentration and exhaust volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared battery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mechanical_emissions`
 
@@ -416,13 +448,15 @@ Record only releases that cross the environmental boundary after control; captur
 
 Record black mass, electrode material, cells, alloy, slag, solution, or other battery-derived feed with chemistry, moisture, status, and upstream preparation history.
 
+Source basis — per kg battery-derived recovery feed.
+
 - Selected flow: Chemistry- and state-matched feed flow selected after review; no generic UUID prescribed
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass on both the as-received and declared dry basis when relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg battery-derived recovery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery_balance`
 
@@ -430,13 +464,15 @@ Record black mass, electrode material, cells, alloy, slag, solution, or other ba
 
 Record actual electricity, fuels, water, acids, bases, reductants, extractants, precipitants, and other route-specific inputs; do not transfer an inventory across chemistries without evidence.
 
+Source basis — per kg battery-derived recovery feed.
+
 - Selected flow: Site-, geography-, and technology-matched input flows selected during dataset construction
 - Flow property / unit: Mass, energy, or volume / measured unit
 - Amount rule: metered, weighed, or purchased amount attributed to the processed batch after subdivision where feasible
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg battery-derived recovery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery_balance`
 
@@ -452,13 +488,15 @@ Record actual electricity, fuels, water, acids, bases, reductants, extractants, 
 
 Record each metal, salt, alloy, precursor, active material, or other final output separately with composition, purity or specification, mass, destination, and documented status.
 
+Source basis — per kg battery-derived recovery feed.
+
 - Selected flow: Product-specific flow selected only after composition and specification review
 - Flow property / unit: Mass / kg
 - Amount rule: measured saleable or accepted output mass by product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg battery-derived recovery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery_balance`
 
@@ -468,13 +506,15 @@ Record each metal, salt, alloy, precursor, active material, or other final outpu
 
 Record slags, leach residues, neutralization solids, spent solutions, wastewater, and pollution-control wastes separately with composition, hazard status, and destination.
 
+Source basis — per kg battery-derived recovery feed.
+
 - Selected flow: Residue-specific waste flow selected during dataset construction
 - Flow property / unit: Mass or volume / measured unit
 - Amount rule: measured outgoing mass or volume by residue and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg battery-derived recovery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recovery_balance`
 
@@ -484,13 +524,15 @@ Record slags, leach residues, neutralization solids, spent solutions, wastewater
 
 Record monitored air, water, and soil releases after control by substance and compartment; captured material is not an elementary flow.
 
+Source basis — per kg battery-derived recovery feed.
+
 - Selected flow: Elementary flow matched to the monitored substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: monitored release or calculation from measured concentration and carrier-flow volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg battery-derived recovery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_recovery_emissions`
 
@@ -507,17 +549,19 @@ Record monitored air, water, and soil releases after control by substance and co
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide stage totals by the corresponding as-received battery mass in kg at the declared gate. Retain the actual yields of all downstream fractions.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_collection_route` | `collection_and_transport` | collected and delivered battery mass; route service | weighbridge or calibrated scale records; route logs; load manifests | load_id; origin; destination; battery chemistry; safety status; loaded_mass_kg; delivered_mass_kg; vehicle_or_mode; distance_km; packaging; incident_or_loss | Link each load manifest to weighing and route evidence; calculate each leg separately | kg; km; tkm | every load and route leg | entire declared collection period | all controlled collection points and vehicles | Sum mass by lot and tkm by mode; report losses and rejected loads separately | scale calibration; route record; chain-of-custody manifest; incident log |
-| `cp_receipt_batch` | `receipt_characterization` | received, accepted, segregated, and rejected fractions | receipt log; scale record; inspection and sorting record | lot_id; receipt_time; supplier; origin; gross_mass_kg; net_battery_mass_kg; chemistry; configuration; state_of_charge_or_safe_state; damage; leakage; temperature_event; accepted_mass_kg; reject_mass_kg; destination | Weigh at receipt, inspect before mixing, and retain chemistry and safety routing decisions by sub-lot | kg; mass fraction; descriptive state | every received lot | entire declared reporting period | every receiving and storage area in scope | Reconcile received mass to accepted sub-lots, rejects, and measured storage change | calibration certificate; photographs or inspection record; chemistry evidence; waste manifest; storage ledger |
-| `cp_preparation_batch` | `preparation_for_recycling` | prepared battery fraction; removals; preparation energy | batch traveler; scale records; meter and purchase records; safety log | batch_id; input_mass_kg; chemistry; initial_safe_state; discharge_or_conditioning_method; dismantling_steps; output_mass_kg; removal_type; removal_mass_kg; electricity; fuel; incident; storage_change | Record every preparation operation and weigh the input, prepared output, and separated removals | kg; kWh; fuel unit; descriptive state | every batch, with meters read at batch or justified campaign level | entire declared preparation campaign | all preparation equipment and controlled storage in scope | Allocate campaign utilities after subdivision using the disclosed physical driver; preserve direct batch measurements | scale and meter calibration; batch traveler; safety authorization; removal destination record |
-| `cp_mechanical_balance` | `mechanical_preprocessing` | mechanical feed, operating inputs, product fractions, and waste fractions | batch production record; scales; meters; laboratory analysis; dispatch record | batch_id; chemistry; feed_mass_kg; feed_moisture; safe_state; electricity; auxiliary_input; output_fraction_id; output_mass_kg; moisture; composition; status; destination; storage_change | Weigh all feeds and outputs and link representative composition and moisture samples to the same batch | kg; kWh; auxiliary unit; mass fraction | every batch; continuous meter totals reconciled at least per campaign | entire declared mechanical-processing campaign | all shredding, crushing, separation, dust-control, and storage units in scope | Report each output fraction separately; reconcile input, additions, outputs, captured residues, direct releases, and storage change | scale and meter calibration; sampling plan; laboratory QA; dispatch or acceptance document |
-| `cp_mechanical_emissions` | `mechanical_preprocessing` | direct particulate and volatile releases | stack or workplace exhaust monitoring; flow-meter records; analytical reports | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | Calculate emitted mass from paired concentration and carrier-flow records or use direct validated mass monitoring | kg substance; concentration; volume | each compliance test and continuous period where available | representative of the declared campaign and operating state | every direct environmental release point in scope | Integrate by operating time; report non-detect treatment and captured mass separately | accredited analysis; instrument calibration; sampling conditions; control-device log |
-| `cp_recovery_balance` | `material_recovery` | recovery feed, reagents, energy, recovered products, residues, and storage | batch records; scales; tank measurements; meters; purchase and dispatch records; laboratory analysis | batch_id; route; chemistry; feed_mass_wet; feed_mass_dry; moisture; reagent; reagent_amount; energy; water; output_id; output_mass; composition; purity; waste_or_product_status; destination; storage_change | Link all input and output records to the declared recovery batch and preserve elemental or compound analyses used in recovery calculations | kg; kg dry matter; kWh; m3; mass fraction | every batch; continuous meters reconciled at least per campaign | entire declared recovery campaign | all controlled recovery, purification, refining, and storage units in scope | Reconcile wet and dry bases separately; do not count added reagents as battery-derived recovered material | calibration; laboratory QA; material acceptance; dispatch record; inventory reconciliation |
-| `cp_recovery_emissions` | `material_recovery` | direct air, water, and soil releases | stack, effluent, and other environmental monitoring records | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | Calculate released mass from validated concentration and carrier-flow records or direct mass monitoring | kg substance; concentration; volume | each compliance test and continuous period where available | representative of the declared route and operating state | every direct environmental release point in scope | Integrate by operating time and separate captured material from environmental releases | accredited analysis; instrument calibration; sampling conditions; treatment-system log |
+| `cp_collection_route` | `collection_and_transport` | collected and delivered battery mass; route service | weighbridge or calibrated scale records; route logs; load manifests | load_id; origin; destination; battery chemistry; safety status; loaded_mass_kg; delivered_mass_kg; vehicle_or_mode; distance_km; packaging; incident_or_loss | Link each load manifest to weighing and route evidence; calculate each leg separately. Sum mass by lot and tkm by mode; report losses and rejected loads separately | kg; km; tkm | every load and route leg | entire declared collection period | all controlled collection points and vehicles | per 1 kg reference flow | scale calibration; route record; chain-of-custody manifest; incident log |
+| `cp_receipt_batch` | `receipt_characterization` | received, accepted, segregated, and rejected fractions | receipt log; scale record; inspection and sorting record | lot_id; receipt_time; supplier; origin; gross_mass_kg; net_battery_mass_kg; chemistry; configuration; state_of_charge_or_safe_state; damage; leakage; temperature_event; accepted_mass_kg; reject_mass_kg; destination | Weigh at receipt, inspect before mixing, and retain chemistry and safety routing decisions by sub-lot. Reconcile received mass to accepted sub-lots, rejects, and measured storage change | kg; mass fraction; descriptive state | every received lot | entire declared reporting period | every receiving and storage area in scope | per 1 kg reference flow | calibration certificate; photographs or inspection record; chemistry evidence; waste manifest; storage ledger |
+| `cp_preparation_batch` | `preparation_for_recycling` | prepared battery fraction; removals; preparation energy | batch traveler; scale records; meter and purchase records; safety log | batch_id; input_mass_kg; chemistry; initial_safe_state; discharge_or_conditioning_method; dismantling_steps; output_mass_kg; removal_type; removal_mass_kg; electricity; fuel; incident; storage_change | Record every preparation operation and weigh the input, prepared output, and separated removals. Allocate campaign utilities after subdivision using the disclosed physical driver; preserve direct batch measurements | kg; kWh; fuel unit; descriptive state | every batch, with meters read at batch or justified campaign level | entire declared preparation campaign | all preparation equipment and controlled storage in scope | per 1 kg reference flow | scale and meter calibration; batch traveler; safety authorization; removal destination record |
+| `cp_mechanical_balance` | `mechanical_preprocessing` | mechanical feed, operating inputs, product fractions, and waste fractions | batch production record; scales; meters; laboratory analysis; dispatch record | batch_id; chemistry; feed_mass_kg; feed_moisture; safe_state; electricity; auxiliary_input; output_fraction_id; output_mass_kg; moisture; composition; status; destination; storage_change | Weigh all feeds and outputs and link representative composition and moisture samples to the same batch. Report each output fraction separately; reconcile input, additions, outputs, captured residues, direct releases, and storage change | kg; kWh; auxiliary unit; mass fraction | every batch; continuous meter totals reconciled at least per campaign | entire declared mechanical-processing campaign | all shredding, crushing, separation, dust-control, and storage units in scope | per 1 kg reference flow | scale and meter calibration; sampling plan; laboratory QA; dispatch or acceptance document |
+| `cp_mechanical_emissions` | `mechanical_preprocessing` | direct particulate and volatile releases | stack or workplace exhaust monitoring; flow-meter records; analytical reports | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | Calculate emitted mass from paired concentration and carrier-flow records or use direct validated mass monitoring. Integrate by operating time; report non-detect treatment and captured mass separately | kg substance; concentration; volume | each compliance test and continuous period where available | representative of the declared campaign and operating state | every direct environmental release point in scope | per 1 kg reference flow | accredited analysis; instrument calibration; sampling conditions; control-device log |
+| `cp_recovery_balance` | `material_recovery` | recovery feed, reagents, energy, recovered products, residues, and storage | batch records; scales; tank measurements; meters; purchase and dispatch records; laboratory analysis | batch_id; route; chemistry; feed_mass_wet; feed_mass_dry; moisture; reagent; reagent_amount; energy; water; output_id; output_mass; composition; purity; waste_or_product_status; destination; storage_change | Link all input and output records to the declared recovery batch and preserve elemental or compound analyses used in recovery calculations. Reconcile wet and dry bases separately; do not count added reagents as battery-derived recovered material | kg; kg dry matter; kWh; m3; mass fraction | every batch; continuous meters reconciled at least per campaign | entire declared recovery campaign | all controlled recovery, purification, refining, and storage units in scope | per 1 kg reference flow | calibration; laboratory QA; material acceptance; dispatch record; inventory reconciliation |
+| `cp_recovery_emissions` | `material_recovery` | direct air, water, and soil releases | stack, effluent, and other environmental monitoring records | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | Calculate released mass from validated concentration and carrier-flow records or direct mass monitoring. Integrate by operating time and separate captured material from environmental releases | kg substance; concentration; volume | each compliance test and continuous period where available | representative of the declared route and operating state | every direct environmental release point in scope | per 1 kg reference flow | accredited analysis; instrument calibration; sampling conditions; treatment-system log |
 
 ### Calculation Rules
 
@@ -529,6 +573,8 @@ Record monitored air, water, and soil releases after control by substance and co
 | `calc_process_mass_balance` | Each foreground process and campaign | reconcile measured inputs plus opening inventory with measured outputs plus closing inventory and recorded direct releases; report the signed unresolved difference without forcing it to zero | input masses; output masses; captured wastes; direct releases; opening and closing inventory | mass-balance statement and unresolved difference | `eu-waste-battery-recycling-2025-606` |
 | `calc_battery_derived_output` | Recovery claims | quantify only the element or compound mass demonstrably derived from battery input; added reagents, atmospheric oxygen, water, and non-battery impurities remain separately identified according to the applicable method | dry input composition; output mass and composition; reagent additions; impurity and moisture records | battery-derived recovered mass by element or compound | `eu-waste-battery-recycling-2025-606` |
 | `calc_route_intensity` | Process energy, water, reagent, emission, and residue rows | normalized amount = measured or calculated campaign amount divided by the mass basis declared for that process; preserve the original measurement and basis conversion | campaign amount; process input or output mass; time and storage reconciliation | amount per declared process basis |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Divide the attributable total by the positive as-received mass in kg selected by calc_route_output for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; as-received mass from calc_route_output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use the measured as-received mass at the declared reference gate as the sole denominator. At first controlled collection use collected_waste_batteries. At receipt use received_waste_batteries before sorting. For in-scope transport reconcile delivered_waste_batteries with receipt and document changes from loading on the same mass basis. Never add successive weights or substitute recovered fractions. | declared reference gate; loaded, delivered and received masses as applicable; mass components; recorded losses | single as-received mass denominator in kg |  |
 
 ### Data Quality Requirements
 

@@ -37,11 +37,11 @@ The term “almond milk” in this PCR identifies the CPC product category and a
 | How much | 1 kg net almond-based beverage |
 | How well | Meets the declared recipe, food-safety treatment, packaging configuration, and market-state specification |
 | How long or cycle | One production-batch output at the beverage plant gate; shelf life is declared but not modelled unless storage is included |
-| reference_flow_link | One kilogram of packaged Almond milk output from `beverage_finishing` |
+| reference_flow_link | `packaged_almond_milk` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Almond milk `c2d5b4f7-ef33-477e-8b8c-4114e05d3346` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The term “almond milk” in this PCR identifies the CPC product category and a
 | Required qualifiers | almond input form and almond content or dry-matter basis; complete formulation and fortification status; extraction or reconstitution route; separation method and residue fate; homogenisation or stabilisation route; thermal-treatment route and validated time-temperature condition; refrigerated or shelf-stable market state; packaging material and net fill; production geography and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One kilogram of packaged Almond milk output from `beverage_finishing`
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Record each received almond form separately, including whole or shelled almonds,
 - Amount rule: measured received mass consumed by conforming batches, corrected for inventory change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_almond_and_ingredient_records`
@@ -130,7 +132,7 @@ Record water incorporated into the beverage separately from soaking, rinsing, an
 - Amount rule: metered or batch-record water charged, separated by incorporated and non-incorporated use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -152,7 +154,7 @@ Record oils, sweeteners, salt, stabilisers, emulsifiers, flavours, vitamin and m
 - Amount rule: measured batch issue less documented returns, grouped only when upstream datasets and functions are equivalent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_almond_and_ingredient_records`
@@ -162,13 +164,15 @@ Record oils, sweeteners, salt, stabilisers, emulsifiers, flavours, vitamin and m
 
 Record electricity for preparation, wet milling, pumping, separation, mixing, and transfer using submetered data or a documented allocation from a shared meter.
 
+Source basis — per 1 kg formulated beverage transferred to finishing, then normalized to reference output.
+
 - Selected flow: Electricity, supplied to the site
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity or calculated equipment load multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg formulated beverage transferred to finishing, then normalized to reference output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Range: Provisional preparation-electricity screening range
@@ -190,13 +194,15 @@ Record electricity for preparation, wet milling, pumping, separation, mixing, an
 
 Calculate the transferred beverage from calibrated vessel or flow measurements and reconcile it with batch inputs, retained material, samples, spills, and separated residue.
 
+Source basis — per production batch.
+
 - Selected flow: Formulated almond beverage, intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or volume converted with measured batch density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_output_records`
 
@@ -211,7 +217,7 @@ Record wet residue, skins, screening rejects, and other almond-derived material 
 - Amount rule: measured dispatch or container mass, adjusted for inventory change and moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_loss_records`
@@ -243,7 +249,7 @@ Link this intermediate directly to `formulated_beverage_output` without duplicat
 - Amount rule: equal to the measured transfer into finishing after documented holding loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_output_records`
@@ -257,7 +263,7 @@ Record electricity for homogenisation, pumping, heat-treatment auxiliaries, cool
 - Amount rule: metered electricity or documented shared-meter allocation to the conforming product campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -279,7 +285,7 @@ Record the actual energy carrier used to heat the beverage and any attributable 
 - Amount rule: metered carrier use or calculated useful heat and documented efficiency
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -302,7 +308,7 @@ Record primary container, closure, label, secondary grouping, and attributable t
 - Amount rule: purchased or issued packaging less returns and inventory change, cross-checked against filled unit count and bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -325,12 +331,14 @@ Record primary container, closure, label, secondary grouping, and attributable t
 
 This row is the quantitative reference. Net beverage mass excludes packaging and is reconciled to accepted filled units.
 
+Output measurement — 1 kg net packaged almond milk.
+
 - Selected flow: Almond milk `c2d5b4f7-ef33-477e-8b8c-4114e05d3346`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net packaged almond milk
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -345,7 +353,7 @@ Record beverage not accepted as product by destination, including rework returne
 - Amount rule: measured rejected, spilled, sampled, or drained mass net of documented in-process rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_loss_records`
@@ -367,7 +375,7 @@ Record damaged and unused packaging by material and destination; exclude packagi
 - Amount rule: measured scrap mass or rejected unit count multiplied by verified component mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -391,7 +399,7 @@ Record cleaning-in-place, manual wash, and rinse water separately from formulati
 - Amount rule: metered cleaning water or validated cleaning-cycle volume multiplied by completed cycle count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -413,7 +421,7 @@ Record alkali, acid, disinfectant, and other cleaning agents as supplied and ret
 - Amount rule: issued or dosed mass from chemical records and concentration settings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -443,7 +451,7 @@ Record wastewater mass or volume and the receiving treatment route. Retain monit
 - Amount rule: effluent meter reading or reconciled water balance, excluding separately measured uncontaminated cooling water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged almond milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -473,13 +481,13 @@ Record wastewater mass or volume and the receiving treatment route. Retain monit
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_almond_and_ingredient_records` | `almond_base_preparation` | Almond and recipe inputs | Purchase, receiving, inventory, and batch-issue records | material id; supplier; origin; lot; input form; moisture or solids basis; opening and closing inventory; issued mass; returned mass | Reconcile lot and batch records to calibrated scales | kg as supplied and kg dry matter when converted | Each batch; monthly reconciliation | At least 12 consecutive representative months when available; otherwise the declared production period | All included lines and products | Sum consumed mass equal to opening plus receipts minus closing, returns, and documented diversions; normalize to accepted output | Scale calibration; supplier specification; signed batch record; inventory reconciliation |
-| `cp_water_and_wastewater_records` | `almond_base_preparation`; `cleaning_and_wastewater` | Formulation, preparation, cleaning water, and wastewater | Meter, batch, cleaning-cycle, and effluent records | meter start and end; batch charge; cycle volume; incorporated water; cooling water; effluent volume or mass; density; pollutant tests; destination | Read calibrated meters and reconcile with batch recipes and water balance | kg or m3 with documented density | Each batch or shift; monthly reconciliation | Same reporting period as accepted product output, including seasonal and cleaning-cycle variation | All included water users and discharge points | Separate incorporated, evaporated, recirculated, and discharged water; normalize net use and effluent to accepted output | Meter calibration; recipe record; cleaning log; laboratory result; utility invoice reconciliation |
-| `cp_energy_records` | `almond_base_preparation`; `beverage_finishing`; `cleaning_and_wastewater` | Electricity and thermal energy | Submeter, fuel, steam, purchased-heat, and equipment records | meter readings; carrier; energy unit; equipment load; run time; throughput; shared-meter allocation driver | Prefer submetering; otherwise calculate from verified load and time or allocate a reconciled shared meter | kWh or MJ by carrier | Each campaign or shift; monthly reconciliation | Same reporting period as accepted product output, including start-up, shutdown, and seasonal loads | All foreground equipment and utilities | Sum by carrier; subtract unrelated loads; allocate shared use with a causal driver; normalize to accepted output | Meter calibration; utility invoice; equipment specification; run log; allocation worksheet |
-| `cp_batch_output_records` | `almond_base_preparation`; `beverage_finishing` | Intermediate transfer and accepted product | Vessel, flowmeter, density, filler, and quality-release records | batch id; transfer volume or mass; density; filled units; net fill; accepted units; samples; rework; hold and reject quantities | Measure transfer and accepted fill; convert volume with measured batch density | kg | Each batch | Every represented batch in the declared reporting period | All included production lines | Reconcile formulated transfer to accepted output, losses, samples, rework, and inventory change | Calibrated vessel or meter; density test; filler checks; release record; mass-balance sign-off |
-| `cp_packaging_records` | `beverage_finishing` | Packaging inputs and scrap | Bill of materials, issue, unit-count, inventory, and scrap records | component id; material; mass per unit; recycled content; issued count or mass; accepted units; returned units; scrap; destination | Reconcile component issue and measured scrap against accepted filled units | kg | Each campaign; monthly reconciliation | Same reporting period and product-packaging configurations as accepted output | Primary, secondary, and attributable tertiary packaging | Calculate consumed mass by material and normalize to net beverage mass; keep reusable assets separate | Verified component mass; supplier specification; inventory record; scrap ticket |
-| `cp_residue_and_loss_records` | `almond_base_preparation`; `beverage_finishing` | Almond residue, rejects, off-specification beverage, and packaging loss | Scale, dispatch, rework, waste-manifest, and destination records | material type; wet mass; dry-matter result when used; rework; destination; waste or co-product status; revenue if economic allocation is used | Weigh each material stream or verify container mass and collection frequency | kg wet and kg dry matter where relevant | Each batch or dispatch | Same reporting period as production, with dispatch timing and inventory change reconciled | All included loss and residue streams | Subtract internal rework; aggregate by destination and status; normalize to accepted output | Scale calibration; dispatch ticket; waste manifest; buyer record; dry-matter test |
-| `cp_cleaning_records` | `cleaning_and_wastewater` | Cleaning agents and cleaning cycles | Chemical dosing, concentration, cycle, and inventory records | chemical id; supplied concentration; dose; cycle count; line; opening and closing inventory; returned chemical | Read dosing system or reconcile issued chemical to completed cycles | kg as supplied and kg active substance when converted | Each cleaning cycle; monthly reconciliation | Every cleaning cycle attributable to the declared production period | All included wet-processing and filling equipment | Sum by chemical; separate active-substance conversions; normalize to accepted output | Doser calibration; safety data sheet; concentration test; cleaning log; inventory reconciliation |
+| `cp_almond_and_ingredient_records` | `almond_base_preparation` | Almond and recipe inputs | Purchase, receiving, inventory, and batch-issue records | material id; supplier; origin; lot; input form; moisture or solids basis; opening and closing inventory; issued mass; returned mass | Reconcile lot and batch records to calibrated scales. Sum consumed mass equal to opening plus receipts minus closing, returns, and documented diversions; normalize to accepted output | kg as supplied and kg dry matter when converted | Each batch; monthly reconciliation | At least 12 consecutive representative months when available; otherwise the declared production period | All included lines and products | per 1 kg reference flow | Scale calibration; supplier specification; signed batch record; inventory reconciliation |
+| `cp_water_and_wastewater_records` | `almond_base_preparation`; `cleaning_and_wastewater` | Formulation, preparation, cleaning water, and wastewater | Meter, batch, cleaning-cycle, and effluent records | meter start and end; batch charge; cycle volume; incorporated water; cooling water; effluent volume or mass; density; pollutant tests; destination | Read calibrated meters and reconcile with batch recipes and water balance. Separate incorporated, evaporated, recirculated, and discharged water; normalize net use and effluent to accepted output | kg or m3 with documented density | Each batch or shift; monthly reconciliation | Same reporting period as accepted product output, including seasonal and cleaning-cycle variation | All included water users and discharge points | per 1 kg reference flow | Meter calibration; recipe record; cleaning log; laboratory result; utility invoice reconciliation |
+| `cp_energy_records` | `almond_base_preparation`; `beverage_finishing`; `cleaning_and_wastewater` | Electricity and thermal energy | Submeter, fuel, steam, purchased-heat, and equipment records | meter readings; carrier; energy unit; equipment load; run time; throughput; shared-meter allocation driver | Prefer submetering; otherwise calculate from verified load and time or allocate a reconciled shared meter. Sum by carrier; subtract unrelated loads; allocate shared use with a causal driver; normalize to accepted output | kWh or MJ by carrier | Each campaign or shift; monthly reconciliation | Same reporting period as accepted product output, including start-up, shutdown, and seasonal loads | All foreground equipment and utilities | per 1 kg reference flow | Meter calibration; utility invoice; equipment specification; run log; allocation worksheet |
+| `cp_batch_output_records` | `almond_base_preparation`; `beverage_finishing` | Intermediate transfer and accepted product | Vessel, flowmeter, density, filler, and quality-release records | batch id; transfer volume or mass; density; filled units; net fill; accepted units; samples; rework; hold and reject quantities | Measure transfer and accepted fill; convert volume with measured batch density. Reconcile formulated transfer to accepted output, losses, samples, rework, and inventory change | kg | Each batch | Every represented batch in the declared reporting period | All included production lines | per 1 kg reference flow | Calibrated vessel or meter; density test; filler checks; release record; mass-balance sign-off |
+| `cp_packaging_records` | `beverage_finishing` | Packaging inputs and scrap | Bill of materials, issue, unit-count, inventory, and scrap records | component id; material; mass per unit; recycled content; issued count or mass; accepted units; returned units; scrap; destination | Reconcile component issue and measured scrap against accepted filled units. Calculate consumed mass by material and normalize to net beverage mass; keep reusable assets separate | kg | Each campaign; monthly reconciliation | Same reporting period and product-packaging configurations as accepted output | Primary, secondary, and attributable tertiary packaging | per 1 kg reference flow | Verified component mass; supplier specification; inventory record; scrap ticket |
+| `cp_residue_and_loss_records` | `almond_base_preparation`; `beverage_finishing` | Almond residue, rejects, off-specification beverage, and packaging loss | Scale, dispatch, rework, waste-manifest, and destination records | material type; wet mass; dry-matter result when used; rework; destination; waste or co-product status; revenue if economic allocation is used | Weigh each material stream or verify container mass and collection frequency. Subtract internal rework; aggregate by destination and status; normalize to accepted output | kg wet and kg dry matter where relevant | Each batch or dispatch | Same reporting period as production, with dispatch timing and inventory change reconciled | All included loss and residue streams | per 1 kg reference flow | Scale calibration; dispatch ticket; waste manifest; buyer record; dry-matter test |
+| `cp_cleaning_records` | `cleaning_and_wastewater` | Cleaning agents and cleaning cycles | Chemical dosing, concentration, cycle, and inventory records | chemical id; supplied concentration; dose; cycle count; line; opening and closing inventory; returned chemical | Read dosing system or reconcile issued chemical to completed cycles. Sum by chemical; separate active-substance conversions; normalize to accepted output | kg as supplied and kg active substance when converted | Each cleaning cycle; monthly reconciliation | Every cleaning cycle attributable to the declared production period | All included wet-processing and filling equipment | per 1 kg reference flow | Doser calibration; safety data sheet; concentration test; cleaning log; inventory reconciliation |
 | `cp_thermal_process_records` | `beverage_finishing` | Food-safety and stabilisation route | Process-control and release records | treatment technology; inlet and outlet temperature; hold time; pressure; homogenisation settings; flow rate; cooling condition; deviations; disposition | Capture validated control-system records and retain deviation review | °C; s; bar; kg/h as applicable | Continuous or each batch | Every represented batch and deviation in the declared reporting period | Every included thermal-treatment and stabilisation line | Report route and approved operating window; do not average away excursions | Calibration; validation study; electronic process record; deviation and release approval |
 
 ### Calculation Rules
@@ -491,6 +499,7 @@ Record wastewater mass or volume and the receiving treatment route. Retain monit
 | `calc_almond_dry_matter` | Unlike almond input forms | dry-matter input = as-supplied mass multiplied by measured solids fraction | As-supplied mass; moisture or solids result | kg dry matter for comparability while retaining as-supplied mass |  |
 | `calc_mass_balance` | Each batch and reporting period | input mass = accepted product + exported co-products + wastes and emissions + inventory change + documented mass-balance residual | Ingredient and water inputs; intermediate inventory; accepted output; residue; off-specification product; wastewater and measured losses | Reconciled mass-balance residual and completeness flag | `eu-pef-2021` |
 | `calc_shared_utility_allocation` | Shared utilities | attributable utility = reconciled shared total multiplied by documented causal driver share | Shared total; equipment time, throughput, or cycle driver | Product-attributable utility by carrier | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

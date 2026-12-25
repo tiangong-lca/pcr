@@ -35,16 +35,22 @@ sync_with: pcr.en-US.md
 | How much | 生产钢厂发运门处 1,000 kg 合格产品净质量 |
 | How well | 符合已声明的合金类别、牌号/成分规范、截面规格、尺寸公差、力学性能状态、热处理和表面状态 |
 | How long or cycle | 一个生产批次直至发运；不表示使用寿命 |
-| reference_flow_link | 无后续冷精整阶段时使用 `hot_formed_alloy_steel_section_output`；否则使用 `reference_product_cold_route` |
+| reference_flow_link | `hot_formed_alloy_steel_section_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 合格合金钢型材净质量 |
+| 参考数量 | 1000 |
 | 参考产品流 | 合金钢制角材、型材及异型材 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
 | 必需限定信息 | 合金类别和牌号；成分或产品标准；截面规格和尺寸；成形路线；热处理状态；表面状态；生产场址和地理范围；生产期间；再生含量核算方法；发运门 |
+
+产品及交付条件　无后续冷精整阶段时使用 `hot_formed_alloy_steel_section_output`；否则使用 `reference_product_cold_route`
+
+计量口径　1,000 kg 合格合金钢型材净质量
 
 ## 4. 计量与单位规则
 
@@ -98,12 +104,14 @@ sync_with: pcr.en-US.md
 
 仅当钢坯跨越前景边界时记录。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：合金钢钢坯
 - 流属性/单位：Mass / kg
 - 数量规则：投入生产批次的钢坯净质量计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steel_mass_records`
@@ -113,12 +121,14 @@ sync_with: pcr.en-US.md
 
 仅当大方坯跨越前景边界时记录。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：合金钢大方坯
 - 流属性/单位：Mass / kg
 - 数量规则：投入生产批次的大方坯净质量计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steel_mass_records`
@@ -128,12 +138,14 @@ sync_with: pcr.en-US.md
 
 仅当边界内燃烧气态天然气时记录。
 
+原始记录基准　已声明参考体积条件下每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：分配给生产批次的供应商计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：已声明参考体积条件下每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_gas_records`
@@ -143,12 +155,14 @@ sync_with: pcr.en-US.md
 
 记录成形、再加热辅助、除鳞、冷却和精整设备用电。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配给热成形与精整的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
@@ -158,12 +172,14 @@ sync_with: pcr.en-US.md
 
 记录除鳞、冷却或精整的外部补充水；不计内部循环水。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：分配给生产批次的边界计量补充水质量；仅计量体积时，应采用计量温度与压力下有记录的密度换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -173,12 +189,14 @@ sync_with: pcr.en-US.md
 
 仅在使用时记录已声明润滑剂；不得与液压油或清洗剂合并。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：热轧油 `b6d54639-2da8-49b3-89d2-e14324bb14c8`
 - 流属性/单位：Mass / kg
 - 数量规则：领用质量减去有记录的可复用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lubricant_records`
@@ -196,12 +214,16 @@ sync_with: pcr.en-US.md
 
 无冷工序时为参考产品；否则为连接的中间产品。
 
+计量依据　合格输出计量值；作为最终产品时归一化为 1,000 kg。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：合金钢制角材、型材及异型材
 - 流属性/单位：Mass / kg
-- 数量规则：合格输出计量值；作为最终产品时归一化为 1,000 kg
+- 数量规则：1000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_and_scrap_mass`
@@ -213,12 +235,14 @@ sync_with: pcr.en-US.md
 
 按已声明含水含油状态记录分质氧化铁皮。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：合金钢氧化铁皮
 - 流属性/单位：Mass / kg
 - 数量规则：转移质量计量值及有记录的状态修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_transfer_records`
@@ -228,12 +252,14 @@ sync_with: pcr.en-US.md
 
 记录离开本过程回收或处理的分质切割料及不合格废钢。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：合金钢切头切尾废钢
 - 流属性/单位：Mass / kg
 - 数量规则：离开热成形过程的废钢计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_and_scrap_mass`
@@ -243,12 +269,14 @@ sync_with: pcr.en-US.md
 
 仅记录内部回用后跨越边界的废水。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：含油及氧化铁皮热轧废水
 - 流属性/单位：Volume / m3
 - 数量规则：边界计量废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -260,12 +288,14 @@ sync_with: pcr.en-US.md
 
 记录天然气燃烧产生的监测值或场址计算值。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量，或依据燃料量、碳含量及氧化数据进行有记录的场址计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emission_records`
@@ -275,12 +305,14 @@ sync_with: pcr.en-US.md
 
 按设施已声明物种基准记录氮氧化物监测值。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：排入未指定空气的氮氧化物
 - 流属性/单位：Mass / kg
 - 数量规则：分配给生产批次的监测或源测试质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emission_records`
@@ -290,12 +322,14 @@ sync_with: pcr.en-US.md
 
 按设施已声明粒径基准记录颗粒物监测值。
 
+原始记录基准　每 1,000 kg 适用最终参考产品输出。
+
 - 选定流：排入未指定空气的颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：分配给生产批次的监测或源测试质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 适用最终参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emission_records`
@@ -311,12 +345,14 @@ sync_with: pcr.en-US.md
 
 记录进入冷成形或冷精整的热成形型材。
 
+原始记录基准　每 1,000 kg 冷精整参考产品输出。
+
 - 选定流：合金钢制角材、型材及异型材
 - 流属性/单位：Mass / kg
 - 数量规则：输入净质量计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 冷精整参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steel_mass_records`
@@ -326,12 +362,14 @@ sync_with: pcr.en-US.md
 
 记录冷成形、矫直、切割和精整设备用电。
 
+原始记录基准　每 1,000 kg 冷精整参考产品输出。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配给冷精整的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 冷精整参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
@@ -341,12 +379,14 @@ sync_with: pcr.en-US.md
 
 仅在使用时记录已声明润滑剂；不得与清洗剂合并。
 
+原始记录基准　每 1,000 kg 冷精整参考产品输出。
+
 - 选定流：冷成形润滑剂
 - 流属性/单位：Mass / kg
 - 数量规则：领用质量减去有记录的可复用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 冷精整参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lubricant_records`
@@ -364,12 +404,14 @@ sync_with: pcr.en-US.md
 
 纳入冷精整路线时，本流为参考产品。
 
+原始记录基准　1,000 kg 冷精整参考产品输出。
+
 - 选定流：合金钢制角材、型材及异型材
 - 流属性/单位：Mass / kg
 - 数量规则：合格输出计量值并归一化为 1,000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 冷精整参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_and_scrap_mass`
@@ -381,12 +423,14 @@ sync_with: pcr.en-US.md
 
 记录离开冷精整过程的分质切割料和不合格废钢。
 
+原始记录基准　每 1,000 kg 冷精整参考产品输出。
+
 - 选定流：合金钢切头切尾废钢
 - 流属性/单位：Mass / kg
 - 数量规则：离开冷精整过程的废钢计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 冷精整参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_and_scrap_mass`
@@ -396,12 +440,14 @@ sync_with: pcr.en-US.md
 
 将转移出前景系统的废润滑剂作为独立废物流记录。
 
+原始记录基准　每 1,000 kg 冷精整参考产品输出。
+
 - 选定流：废润滑油 `55d93375-7f04-4166-b2a2-88ce929051a5`
 - 流属性/单位：Mass / kg
 - 数量规则：废物转移质量计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 冷精整参考产品输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_transfer_records`
@@ -419,19 +465,21 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steel_mass_records` | `hot_section_forming`; `cold_section_finishing` | 钢材输入 | 地磅、投料和库存记录 | 形态；牌号；炉/批号；毛重；皮重；净重；库存变化；时间 | 按批次核对接收、投料和库存。 | kg | 每次事件 | 至少 12 个月或完整生产周期 | 纳入生产线 | 汇总可归属净质量并按最终产品归一化。 | 校准、追溯和核对 |
-| `cp_natural_gas_records` | `hot_section_forming` | 天然气 | 供应商及分表记录 | 体积；温度；压力；干湿；热值；分配 | 将校准仪表与账单核对。 | m3 | 连续或计费周期 | 产品期间 | 纳入炉窑 | 汇总可归属修正体积。 | 校准和账单核对 |
-| `cp_electricity_records` | 两个路线过程 id | 交流电 | 结算表和分表记录 | kWh；电压；供应商；地理；分配 | 将校准仪表与账单核对。 | kWh 和 MJ | 连续或计费周期 | 产品期间 | 生产和控制设备 | 汇总可归属 kWh，换算 MJ 并归一化。 | 校准、账单和仪表图 |
-| `cp_water_records` | `hot_section_forming` | 工艺水 | 边界仪表 | 水源；体积；循环；水质；分配 | 计量外部补充水。 | m3 | 连续或每日 | 产品期间 | 纳入水路 | 汇总可归属输入并核对排放。 | 校准和水平衡 |
-| `cp_lubricant_records` | 两个路线过程 id | 润滑剂 | 领用、退回和库存记录 | 身份；规格；领用；退回；库存 | 核对每种具名产品。 | kg | 每次事件 | 产品期间 | 纳入生产线 | 领用加库存减少减可复用退回。 | 批次和库存核对 |
-| `cp_product_and_scrap_mass` | 两个路线过程 id | 产品和废钢 | 认证重量和转移记录 | 牌号；截面；批次；产品；废钢；库存 | 核对合格、转移和废钢质量。 | kg | 每批 | 输入期间 | 纳入生产线 | 汇总输出并将最终产品归一化为 1,000 kg。 | 校准、合格和质量平衡 |
-| `cp_waste_transfer_records` | 两个路线过程 id | 氧化铁皮和废润滑剂 | 废物转移记录 | 身份；质量；状态；去向；日期 | 使用转移质量计量值。 | kg | 每次转移 | 产品期间 | 废物点 | 分别汇总，不冲减回收收益。 | 称量和接收确认 |
-| `cp_wastewater_records` | `hot_section_forming` | 热轧废水 | 排放记录 | 体积；去向；回用；采样期 | 计量回用后的边界流。 | m3 | 连续或事件 | 产品期间 | 排放点 | 汇总可归属边界体积。 | 校准、水平衡和许可记录 |
-| `cp_stack_emission_records` | `hot_section_forming` | 二氧化碳、氮氧化物和颗粒物 | 监测、源测试或场址计算 | 污染物；基准；浓度；烟气量；时间；燃料/碳数据 | 使用验证监测；仅凭有记录输入计算二氧化碳。 | kg | 连续或测试期 | 产品期间 | 纳入排放点 | 积分质量、分配并归一化。 | QA、测试和运行记录 |
+| `cp_steel_mass_records` | `hot_section_forming`; `cold_section_finishing` | 钢材输入 | 地磅、投料和库存记录 | 形态；牌号；炉/批号；毛重；皮重；净重；库存变化；时间 | 按批次核对接收、投料和库存。汇总可归属净质量并按最终产品归一化。 | kg | 每次事件 | 至少 12 个月或完整生产周期 | 纳入生产线 | 每 1000 kg 参考流 | 校准、追溯和核对 |
+| `cp_natural_gas_records` | `hot_section_forming` | 天然气 | 供应商及分表记录 | 体积；温度；压力；干湿；热值；分配 | 将校准仪表与账单核对。汇总可归属修正体积。 | m3 | 连续或计费周期 | 产品期间 | 纳入炉窑 | 每 1000 kg 参考流 | 校准和账单核对 |
+| `cp_electricity_records` | 两个路线过程 id | 交流电 | 结算表和分表记录 | kWh；电压；供应商；地理；分配 | 将校准仪表与账单核对。汇总可归属 kWh，换算 MJ 并归一化。 | kWh 和 MJ | 连续或计费周期 | 产品期间 | 生产和控制设备 | 每 1000 kg 参考流 | 校准、账单和仪表图 |
+| `cp_water_records` | `hot_section_forming` | 工艺水 | 边界仪表 | 水源；体积；循环；水质；分配 | 计量外部补充水。汇总可归属输入并核对排放。 | m3 | 连续或每日 | 产品期间 | 纳入水路 | 每 1000 kg 参考流 | 校准和水平衡 |
+| `cp_lubricant_records` | 两个路线过程 id | 润滑剂 | 领用、退回和库存记录 | 身份；规格；领用；退回；库存 | 核对每种具名产品。领用加库存减少减可复用退回。 | kg | 每次事件 | 产品期间 | 纳入生产线 | 每 1000 kg 参考流 | 批次和库存核对 |
+| `cp_product_and_scrap_mass` | 两个路线过程 id | 产品和废钢 | 认证重量和转移记录 | 牌号；截面；批次；产品；废钢；库存 | 核对合格、转移和废钢质量。汇总输出并将最终产品归一化为 1,000 kg。 | kg | 每批 | 输入期间 | 纳入生产线 | 每 1000 kg 参考流 | 校准、合格和质量平衡 |
+| `cp_waste_transfer_records` | 两个路线过程 id | 氧化铁皮和废润滑剂 | 废物转移记录 | 身份；质量；状态；去向；日期 | 使用转移质量计量值。分别汇总，不冲减回收收益。 | kg | 每次转移 | 产品期间 | 废物点 | 每 1000 kg 参考流 | 称量和接收确认 |
+| `cp_wastewater_records` | `hot_section_forming` | 热轧废水 | 排放记录 | 体积；去向；回用；采样期 | 计量回用后的边界流。汇总可归属边界体积。 | m3 | 连续或事件 | 产品期间 | 排放点 | 每 1000 kg 参考流 | 校准、水平衡和许可记录 |
+| `cp_stack_emission_records` | `hot_section_forming` | 二氧化碳、氮氧化物和颗粒物 | 监测、源测试或场址计算 | 污染物；基准；浓度；烟气量；时间；燃料/碳数据 | 使用验证监测；仅凭有记录输入计算二氧化碳。积分质量、分配并归一化。 | kg | 连续或测试期 | 产品期间 | 纳入排放点 | 每 1000 kg 参考流 | QA、测试和运行记录 |
 
 ### 计算规则
 
@@ -441,6 +489,7 @@ sync_with: pcr.en-US.md
 | `steel_mass_reconciliation` | 每条路线 | 原料 + 期初在制品 = 产品 + 废钢 + 氧化铁皮 + 其他已声明含钢输出 + 期末在制品；调查残差 | 钢材质量和库存变化 | 残差和完整性证据 | |
 | `electricity_unit_conversion` | 电力 | MJ = kWh × 3.6 | kWh | MJ | |
 | `route_linking` | 连接路线 | 核对热工序输出和冷工序输入及库存变化，上游负荷只计一次。 | 热输出；冷输入；库存变化 | 连接量和残差 | |
+| `calc_route_output` | 参考数量与路线选择 | 热成形后交付的型钢取 `hot_formed_alloy_steel_section_output`。冷精整后交付取 `reference_product_cold_route`，并按冷加工损耗核对热成形投料。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

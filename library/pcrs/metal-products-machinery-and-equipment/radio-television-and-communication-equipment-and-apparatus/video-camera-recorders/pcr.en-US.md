@@ -32,7 +32,7 @@ This PCR produces a manufacturing foreground data package for camcorders, digita
 | How much | Manufacturing declaration for 1 kg of one specified finished model; report its equivalent equipment count |
 | How well | Declare resolution, frame rate, codec/interface, optical configuration and acceptance test; model specifications are not category-wide limits (`sony-ax43a-specifications`) |
 | How long or cycle | One manufacturing cycle. No service life is assumed; downstream functional studies must declare recording hours, lifetime and replacement requirements |
-| reference_flow_link | finished_camera |
+| reference_flow_link | `finished_camera` |
 
 | Field | Value |
 | --- | --- |
@@ -97,7 +97,7 @@ Required; record the finished lens and mount supplied as one assembly
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_lens`
@@ -111,7 +111,7 @@ Required; declare sensor and processing electronics included on this board; sepa
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_board`
@@ -125,7 +125,7 @@ inclusion_condition: ABS enclosure fitted; declare resin and finished state; ext
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_housing`
@@ -139,7 +139,7 @@ inclusion_condition: integrated LCD fitted; do not include a separately owned ho
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_display`
@@ -153,7 +153,7 @@ inclusion_condition: supplied battery pack; specify chemistry, capacity and incl
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_battery`
@@ -167,7 +167,7 @@ inclusion_condition: supplied USB cable; specify connector and length
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cable`
@@ -181,7 +181,7 @@ inclusion_condition: microphone fitted; exclude it here if already inside the pu
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_microphone`
@@ -195,7 +195,7 @@ inclusion_condition: supplied SD card; record capacity; host-owned media are out
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_memory`
@@ -209,7 +209,7 @@ Meter assembly, calibration, recording or host-interface test and rework energy;
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electricity`
@@ -227,7 +227,7 @@ inclusion_condition: irreparable rejected equipment leaves for treatment; retain
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_reject`
@@ -247,7 +247,7 @@ inclusion_condition: corrugated box used; record box mass separately from equipm
 - Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_box`
@@ -260,12 +260,14 @@ inclusion_condition: corrugated box used; record box mass separately from equipm
 
 Record accepted equipment net mass and count after functional testing; keep packaging outside reference mass
 
+Output measurement — Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes.
+
 - Selected flow: Video camera recorders `dcf8321d-003e-48d9-b233-1524a7547be9`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured batch exchange divided by accepted equipment net mass; reconcile receipts, returns and stock changes
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted model equipment, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finished_camera`
@@ -279,21 +281,23 @@ Record accepted equipment net mass and count after functional testing; keep pack
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_lens | assembly | Objective lens | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_board | assembly | Imaging circuit board | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_housing | assembly | ABS enclosure | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_display | assembly | LCD module | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_battery | assembly | Battery pack | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_cable | assembly | USB cable | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_microphone | assembly | Microphone | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_memory | assembly | SD card | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_electricity | assembly | Assembly and test electricity | Meter log | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Submeter | MJ | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_reject | assembly | Rejected equipment | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
-| cp_box | packing | Corrugated box | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_lens | assembly | Objective lens | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_board | assembly | Imaging circuit board | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_housing | assembly | ABS enclosure | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_display | assembly | LCD module | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_battery | assembly | Battery pack | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_cable | assembly | USB cable | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_microphone | assembly | Microphone | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_memory | assembly | SD card | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_electricity | assembly | Assembly and test electricity | Meter log | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Submeter. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | MJ | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_reject | assembly | Rejected equipment | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
+| cp_box | packing | Corrugated box | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records. Sum physical exchanges and divide by accepted model mass; do not average lot ratios | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | per 1 kg reference flow | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
 | cp_finished_camera | packing | Accepted equipment | Batch record | lot; model; date; exchange quantity; unit; accepted mass; meter or scale ID; stock change; applicability | Weigh and reconcile BOM and warehouse/treatment records | kg | Each lot | One declared representative continuous production period; retain dates and downtime | Named factory and line | Sum physical exchanges and divide by accepted model mass; do not average lot ratios | Calibration; invoices; BOM; acceptance test; waste manifests as applicable |
 
 ### Calculation Rules

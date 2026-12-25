@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product mass at the processor gate"
   how_well: "Conforming to the declared product specification; butter shall meet the applicable CXS 279-1971 identity and composition, while anhydrous milkfat, milkfat, butter oil or ghee shall meet the applicable CXS 280-1973 identity and composition"
   how_long_or_cycle: "One completed production batch or continuous production campaign represented over the declared reference period; no service life is assigned"
-  reference_flow_link: "The quantitative reference is the net saleable product output from product_packaging_and_storage; the exact product form is a required qualifier because the selected Tiangong flow represents anhydrous milkfat"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_selection
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Provide geographically and temporally representative datasets for cattle milk, cream, butter, electricity, thermal-energy carriers, water treatment, ingredients, packaging and transport that cross the selected boundary"
   disclosure: "Declare the starting material, included on-site operations, route, co-product treatment, allocation factors, recycled loops, cut-offs, packaging state, storage conditions, geography, reference period and any excluded capital goods or downstream stages"
 reference_flow_definition:
-  reference_amount: "1 kg net saleable product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Anhydrous milk fat"
     uuid: "7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc"
@@ -140,14 +140,14 @@ process_inventory:
           name: "Cattle milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cattle milk accepted at the processor gate is recorded independently from cream and butter."
+          description: "Cattle milk accepted at the processor gate is recorded independently from cream and butter. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured accepted cattle-milk mass for the receipt batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dairy_material_receipt
@@ -160,14 +160,14 @@ process_inventory:
           name: "Cattle-milk cream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cattle-milk cream accepted at the processor gate is recorded as its own dairy input."
+          description: "Cattle-milk cream accepted at the processor gate is recorded as its own dairy input. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured accepted cattle-milk cream mass for the receipt batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dairy_material_receipt
@@ -180,14 +180,14 @@ process_inventory:
           name: "Cattle-milk butter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Received cattle-milk butter is conditional on a rework or concentrated-milkfat route and is not merged with milk or cream."
+          description: "Received cattle-milk butter is conditional on a rework or concentrated-milkfat route and is not merged with milk or cream. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured accepted cattle-milk butter mass when this input is used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dairy_material_receipt
@@ -200,14 +200,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for reception, pumping, separation, pasteurization support and cooling is recorded for this stage."
+          description: "Electricity for reception, pumping, separation, pasteurization support and cooling is recorded for this stage. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured or sub-meter allocated electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -220,14 +220,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased steam used in preparation is metered separately from hot water and fuels."
+          description: "Purchased steam used in preparation is metered separately from hot water and fuels. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured purchased steam assigned to reception and cream preparation when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -240,14 +240,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased hot water is recorded with supply conditions and kept distinct from steam."
+          description: "Purchased hot water is recorded with supply conditions and kept distinct from steam. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured purchased hot water assigned to this stage when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -260,14 +260,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas combusted for preparation heat is recorded separately from diesel and LPG."
+          description: "Natural gas combusted for preparation heat is recorded separately from diesel and LPG. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Metered natural-gas use with the documented calorific value when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -280,14 +280,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Diesel used by directly operated preparation equipment or heat generation is recorded independently."
+          description: "Diesel used by directly operated preparation equipment or heat generation is recorded independently. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Metered or stock-reconciled diesel use when applicable"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -299,14 +299,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "LPG used for preparation heat is recorded independently from natural gas and diesel."
+          description: "LPG used for preparation heat is recorded independently from natural gas and diesel. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Stock-reconciled LPG use when applicable"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -318,14 +318,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Fresh process water for preparation and cooling make-up is measured separately from internally recycled water."
+          description: "Fresh process water for preparation and cooling make-up is measured separately from internally recycled water. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured fresh process-water intake assigned to this stage"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -337,14 +337,14 @@ process_inventory:
           name: "Ammonia refrigerant (R-717)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ammonia refrigerant make-up is conditional on an R-717 system and is balanced separately from R-134a."
+          description: "Ammonia refrigerant make-up is conditional on an R-717 system and is balanced separately from R-134a. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Calculated net R-717 make-up assigned to this stage from stock and service records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -356,14 +356,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane refrigerant (R-134a)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "R-134a refrigerant make-up is conditional on equipment using that substance and is balanced separately from R-717."
+          description: "R-134a refrigerant make-up is conditional on equipment using that substance and is balanced separately from R-717. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Calculated net R-134a make-up assigned to this stage from stock and service records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -375,14 +375,14 @@ process_inventory:
           name: "Sodium hydroxide cleaning solution"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Sodium hydroxide cleaning solution used by the reception and preparation line is recorded separately from acid and disinfectant."
+          description: "Sodium hydroxide cleaning solution used by the reception and preparation line is recorded separately from acid and disinfectant. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured issued solution minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -395,14 +395,14 @@ process_inventory:
           name: "Nitric acid cleaning solution"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Nitric acid cleaning solution is recorded as a distinct CIP chemical."
+          description: "Nitric acid cleaning solution is recorded as a distinct CIP chemical. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured issued solution minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -415,14 +415,14 @@ process_inventory:
           name: "Peracetic acid disinfectant"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Peracetic acid disinfectant is recorded separately from both alkaline and acid cleaners."
+          description: "Peracetic acid disinfectant is recorded separately from both alkaline and acid cleaners. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured issued disinfectant minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -441,14 +441,14 @@ process_inventory:
           name: "Prepared cattle-milk cream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared cattle-milk cream transferred to product formation is measured as a single intermediate product."
+          description: "Prepared cattle-milk cream transferred to product formation is measured as a single intermediate product. Source basis — per preparation campaign."
           amount:
             expression: "Measured transfer mass reconciled with stock, receipts, rejects and losses"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per preparation campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_mass_balance
@@ -460,14 +460,14 @@ process_inventory:
           name: "Prepared cattle-milk butter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared cattle-milk butter transferred to the concentrated-milkfat route is recorded independently from cream."
+          description: "Prepared cattle-milk butter transferred to the concentrated-milkfat route is recorded independently from cream. Source basis — per preparation campaign."
           amount:
             expression: "Measured transfer mass when the butter-feed route is used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per preparation campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_mass_balance
@@ -480,14 +480,14 @@ process_inventory:
           name: "Cattle skim milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Skim milk separated when whole cattle milk is received is measured as a distinct co-product."
+          description: "Skim milk separated when whole cattle milk is received is measured as a distinct co-product. Source basis — per preparation campaign."
           amount:
             expression: "Measured skim-milk mass transferred to its documented product destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per preparation campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_mass_balance
@@ -501,14 +501,14 @@ process_inventory:
           name: "Rejected cattle milk"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected cattle milk is weighed separately from rejected cream, butter and wastewater."
+          description: "Rejected cattle milk is weighed separately from rejected cream, butter and wastewater. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured rejected cattle-milk mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_mass_balance
@@ -520,14 +520,14 @@ process_inventory:
           name: "Rejected cattle-milk cream"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected cattle-milk cream is recorded as its own waste flow."
+          description: "Rejected cattle-milk cream is recorded as its own waste flow. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured rejected cream mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_mass_balance
@@ -539,14 +539,14 @@ process_inventory:
           name: "Rejected cattle-milk butter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected cattle-milk butter is recorded separately when the butter-feed route is used."
+          description: "Rejected cattle-milk butter is recorded separately when the butter-feed route is used. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured rejected butter mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_mass_balance
@@ -558,14 +558,14 @@ process_inventory:
           name: "Dairy reception and cream-preparation wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater leaving reception and cream preparation is measured independently from product rejects and solid residue."
+          description: "Wastewater leaving reception and cream preparation is measured independently from product rejects and solid residue. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured discharge adjusted for documented internal recycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -577,14 +577,14 @@ process_inventory:
           name: "Dairy reception filter residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Solids removed by reception or cream-preparation filtration are weighed as one specific solid waste."
+          description: "Solids removed by reception or cream-preparation filtration are weighed as one specific solid waste. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured filter-residue mass sent to the documented treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_mass_balance
@@ -597,14 +597,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct fossil carbon dioxide from on-site fuel combustion assigned to this stage is reported separately."
+          description: "Direct fossil carbon dioxide from on-site fuel combustion assigned to this stage is reported separately. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Calculated from each measured fuel quantity and a documented substance-specific factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -616,14 +616,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg NO2-equivalent"
-          description: "Direct nitrogen oxides from included combustion equipment are recorded as their own air emission."
+          description: "Direct nitrogen oxides from included combustion equipment are recorded as their own air emission. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured or calculated from fuel and equipment-specific records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -634,14 +634,14 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct sulfur dioxide from included fuel combustion is recorded separately from nitrogen oxides."
+          description: "Direct sulfur dioxide from included fuel combustion is recorded separately from nitrogen oxides. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured or calculated from fuel sulfur content and equipment records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -652,14 +652,14 @@ process_inventory:
           name: "Particulate matter, <2.5 um, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fine particulate matter from included combustion is reported as a size-specific air exchange."
+          description: "Fine particulate matter from included combustion is reported as a size-specific air exchange. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Measured or calculated from equipment-specific operating records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -670,14 +670,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Unrecovered R-717 assigned to reception and cream preparation is reported independently."
+          description: "Unrecovered R-717 assigned to reception and cream preparation is reported independently. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Calculated unrecovered R-717 from the substance-specific stock balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -689,14 +689,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Unrecovered R-134a assigned to this stage is reported independently from R-717."
+          description: "Unrecovered R-134a assigned to this stage is reported independently from R-717. Source basis — per kg prepared dairy-fat feed."
           amount:
             expression: "Calculated unrecovered R-134a from the substance-specific stock balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared dairy-fat feed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -712,14 +712,14 @@ process_inventory:
           name: "Prepared cattle-milk cream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared cattle-milk cream entering the churn or continuous buttermaker is recorded by batch."
+          description: "Prepared cattle-milk cream entering the churn or continuous buttermaker is recorded by batch. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured cream mass charged to butter manufacture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -732,14 +732,14 @@ process_inventory:
           name: "Lactic acid starter culture"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Starter culture is conditional on cultured butter and is recorded separately from salt, water and color."
+          description: "Starter culture is conditional on cultured butter and is recorded separately from salt, water and color. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured culture mass issued to the batch minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -751,14 +751,14 @@ process_inventory:
           name: "Sodium chloride, food grade"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Food-grade sodium chloride is conditional on salted butter and is measured independently from other ingredients."
+          description: "Food-grade sodium chloride is conditional on salted butter and is measured independently from other ingredients. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured salt mass issued to the batch minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -770,14 +770,14 @@ process_inventory:
           name: "Potable formulation water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Potable water intentionally incorporated into the formulation is measured separately from process and CIP water."
+          description: "Potable water intentionally incorporated into the formulation is measured separately from process and CIP water. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured formulation-water mass added to the batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -790,14 +790,14 @@ process_inventory:
           name: "Beta-carotene color preparation"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "A beta-carotene color preparation is recorded only when used and is not combined with culture or salt."
+          description: "A beta-carotene color preparation is recorded only when used and is not combined with culture or salt. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured color-preparation mass issued to the batch minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -809,14 +809,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for ripening, churning, working, pumping and controls is recorded for the butter route."
+          description: "Electricity for ripening, churning, working, pumping and controls is recorded for the butter route. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured or sub-meter allocated butter-route electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -828,14 +828,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased steam is recorded separately from hot water and directly combusted fuels."
+          description: "Purchased steam is recorded separately from hot water and directly combusted fuels. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured purchased steam assigned to the butter route when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -847,14 +847,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased hot water is recorded with supply conditions as a separate carrier."
+          description: "Purchased hot water is recorded with supply conditions as a separate carrier. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured purchased hot water assigned to the butter route when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -866,14 +866,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas combusted for butter-route heat is recorded separately from diesel and LPG."
+          description: "Natural gas combusted for butter-route heat is recorded separately from diesel and LPG. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Metered natural-gas use with documented calorific value when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -885,14 +885,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Diesel used by included butter-route equipment or heat generation is recorded independently."
+          description: "Diesel used by included butter-route equipment or heat generation is recorded independently. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Metered or stock-reconciled butter-route diesel use when applicable"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -904,14 +904,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "LPG used for butter-route heat is recorded independently from natural gas and diesel."
+          description: "LPG used for butter-route heat is recorded independently from natural gas and diesel. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Stock-reconciled butter-route LPG use when applicable"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -923,14 +923,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Process water used for butter washing or line operation is measured separately from formulation water and CIP chemicals."
+          description: "Process water used for butter washing or line operation is measured separately from formulation water and CIP chemicals. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured butter-route process-water intake when used"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -943,14 +943,14 @@ process_inventory:
           name: "Ammonia refrigerant (R-717)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "R-717 make-up is conditional on ammonia refrigeration serving the butter route."
+          description: "R-717 make-up is conditional on ammonia refrigeration serving the butter route. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Calculated net R-717 make-up assigned to the butter route"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -962,14 +962,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane refrigerant (R-134a)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "R-134a make-up is conditional on equipment using that substance and is balanced separately from R-717."
+          description: "R-134a make-up is conditional on equipment using that substance and is balanced separately from R-717. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Calculated net R-134a make-up assigned to the butter route"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -981,14 +981,14 @@ process_inventory:
           name: "Sodium hydroxide cleaning solution"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Sodium hydroxide cleaning solution used on the butter line is recorded separately."
+          description: "Sodium hydroxide cleaning solution used on the butter line is recorded separately. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured issued solution minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1001,14 +1001,14 @@ process_inventory:
           name: "Nitric acid cleaning solution"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Nitric acid cleaning solution used on the butter line is recorded independently from alkaline cleaner."
+          description: "Nitric acid cleaning solution used on the butter line is recorded independently from alkaline cleaner. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured issued solution minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1021,14 +1021,14 @@ process_inventory:
           name: "Peracetic acid disinfectant"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Peracetic acid disinfectant is recorded separately from both CIP cleaners."
+          description: "Peracetic acid disinfectant is recorded separately from both CIP cleaners. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured issued disinfectant minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1047,14 +1047,14 @@ process_inventory:
           name: "Cattle-milk butter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conforming unpacked cattle-milk butter is measured after churning, drainage and working."
+          description: "Conforming unpacked cattle-milk butter is measured after churning, drainage and working. Source basis — per butter production campaign."
           amount:
             expression: "Measured unpacked butter mass passing the declared specification"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per butter production campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1067,14 +1067,14 @@ process_inventory:
           name: "Cattle-milk butterfat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Butterfat produced by the declared churning route is recorded separately from ordinary butter."
+          description: "Butterfat produced by the declared churning route is recorded separately from ordinary butter. Source basis — per butter production campaign."
           amount:
             expression: "Measured unpacked butterfat mass passing the declared specification"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per butter production campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1087,14 +1087,14 @@ process_inventory:
           name: "Buttermilk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Buttermilk with documented product status is weighed as a specific co-product."
+          description: "Buttermilk with documented product status is weighed as a specific co-product. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured buttermilk mass transferred to its documented product destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1108,14 +1108,14 @@ process_inventory:
           name: "Butter-manufacturing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater from butter washing, cleaning and product-contact loss is measured separately from solid waste."
+          description: "Wastewater from butter washing, cleaning and product-contact loss is measured separately from solid waste. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured discharge adjusted for documented internal recycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -1127,14 +1127,14 @@ process_inventory:
           name: "Off-spec cattle-milk butter waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Off-spec butter leaving the process under a waste-management obligation is weighed independently from buttermilk."
+          description: "Off-spec butter leaving the process under a waste-management obligation is weighed independently from buttermilk. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured off-spec butter mass sent to the documented treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1146,14 +1146,14 @@ process_inventory:
           name: "Butter product-contact filter residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Product-contact solids removed from the butter line are recorded as a distinct solid waste."
+          description: "Product-contact solids removed from the butter line are recorded as a distinct solid waste. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured filter-residue mass sent to the documented route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_butter_batch
@@ -1166,14 +1166,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct fossil carbon dioxide from fuel combustion assigned to the butter route is reported separately."
+          description: "Direct fossil carbon dioxide from fuel combustion assigned to the butter route is reported separately. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Calculated from each measured fuel quantity and a documented substance-specific factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1185,14 +1185,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg NO2-equivalent"
-          description: "Nitrogen oxides from included butter-route combustion are recorded as their own air exchange."
+          description: "Nitrogen oxides from included butter-route combustion are recorded as their own air exchange. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured or calculated from fuel and equipment-specific records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1203,14 +1203,14 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Sulfur dioxide from included fuel combustion is reported separately from nitrogen oxides."
+          description: "Sulfur dioxide from included fuel combustion is reported separately from nitrogen oxides. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured or calculated from fuel sulfur content and equipment records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1221,14 +1221,14 @@ process_inventory:
           name: "Particulate matter, <2.5 um, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fine particulate matter from included butter-route combustion is reported by size."
+          description: "Fine particulate matter from included butter-route combustion is reported by size. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Measured or calculated from equipment-specific operating records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1239,14 +1239,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Unrecovered R-717 assigned to the butter route is reported independently."
+          description: "Unrecovered R-717 assigned to the butter route is reported independently. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Calculated unrecovered R-717 from the substance-specific stock balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -1258,14 +1258,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Unrecovered R-134a assigned to the butter route is reported independently from R-717."
+          description: "Unrecovered R-134a assigned to the butter route is reported independently from R-717. Source basis — per kg unpacked butter-route product."
           amount:
             expression: "Calculated unrecovered R-134a from the substance-specific stock balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked butter-route product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -1281,14 +1281,14 @@ process_inventory:
           name: "Cattle-milk cream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cattle-milk cream charged to concentration is measured independently from butter feed."
+          description: "Cattle-milk cream charged to concentration is measured independently from butter feed. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured cream mass charged to the concentration campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1301,14 +1301,14 @@ process_inventory:
           name: "Cattle-milk butter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cattle-milk butter charged to concentration is recorded as its own feed flow."
+          description: "Cattle-milk butter charged to concentration is recorded as its own feed flow. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured butter mass charged to the concentration campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1321,14 +1321,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for separation, concentration, vacuum, pumping and controls is recorded for this route."
+          description: "Electricity for separation, concentration, vacuum, pumping and controls is recorded for this route. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured or sub-meter allocated concentration-route electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -1340,14 +1340,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased steam is recorded separately from hot water and directly combusted fuels."
+          description: "Purchased steam is recorded separately from hot water and directly combusted fuels. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured purchased steam assigned to concentration when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -1359,14 +1359,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased hot water is recorded with supply conditions as a separate carrier."
+          description: "Purchased hot water is recorded with supply conditions as a separate carrier. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured purchased hot water assigned to concentration when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -1378,14 +1378,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas combusted for concentration heat is recorded separately from diesel and LPG."
+          description: "Natural gas combusted for concentration heat is recorded separately from diesel and LPG. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Metered natural-gas use with documented calorific value when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -1397,14 +1397,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Diesel used by included concentration equipment or heat generation is recorded independently."
+          description: "Diesel used by included concentration equipment or heat generation is recorded independently. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Metered or stock-reconciled diesel use when applicable"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -1416,14 +1416,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "LPG used for concentration heat is recorded independently from natural gas and diesel."
+          description: "LPG used for concentration heat is recorded independently from natural gas and diesel. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Stock-reconciled LPG use when applicable"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_utilities
@@ -1435,14 +1435,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Process water used in concentration is measured separately from cleaning chemicals and condensate."
+          description: "Process water used in concentration is measured separately from cleaning chemicals and condensate. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured process-water intake assigned to concentration"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -1455,14 +1455,14 @@ process_inventory:
           name: "Diatomaceous earth filter aid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Diatomaceous earth used for polishing filtration is conditional and is recorded separately from CIP chemicals."
+          description: "Diatomaceous earth used for polishing filtration is conditional and is recorded separately from CIP chemicals. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured filter-aid mass issued to the concentration campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1474,14 +1474,14 @@ process_inventory:
           name: "Ammonia refrigerant (R-717)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "R-717 make-up is conditional on ammonia refrigeration serving concentration."
+          description: "R-717 make-up is conditional on ammonia refrigeration serving concentration. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Calculated net R-717 make-up assigned to concentration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -1493,14 +1493,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane refrigerant (R-134a)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "R-134a make-up is conditional on equipment using that substance and is balanced separately from R-717."
+          description: "R-134a make-up is conditional on equipment using that substance and is balanced separately from R-717. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Calculated net R-134a make-up assigned to concentration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -1512,14 +1512,14 @@ process_inventory:
           name: "Sodium hydroxide cleaning solution"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Sodium hydroxide cleaning solution used on the concentration line is recorded separately."
+          description: "Sodium hydroxide cleaning solution used on the concentration line is recorded separately. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured issued solution minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1532,14 +1532,14 @@ process_inventory:
           name: "Nitric acid cleaning solution"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Nitric acid cleaning solution is recorded independently from alkaline cleaner."
+          description: "Nitric acid cleaning solution is recorded independently from alkaline cleaner. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured issued solution minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1552,14 +1552,14 @@ process_inventory:
           name: "Peracetic acid disinfectant"
           flow_type: "product"
           property_unit: "Mass / kg formulated product"
-          description: "Peracetic acid disinfectant is recorded separately from both CIP cleaners."
+          description: "Peracetic acid disinfectant is recorded separately from both CIP cleaners. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured issued disinfectant minus documented unused return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1578,14 +1578,14 @@ process_inventory:
           name: "Anhydrous milk fat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Anhydrous milkfat passing the declared CXS 280 specification is measured before filling."
+          description: "Anhydrous milkfat passing the declared CXS 280 specification is measured before filling. Source basis — per concentration campaign."
           amount:
             expression: "Measured unpacked anhydrous-milkfat mass passing the declared specification"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per concentration campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1597,14 +1597,14 @@ process_inventory:
           name: "Cattle-milk butter oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Butter oil produced by the concentration route is recorded independently from anhydrous milkfat and ghee."
+          description: "Butter oil produced by the concentration route is recorded independently from anhydrous milkfat and ghee. Source basis — per concentration campaign."
           amount:
             expression: "Measured unpacked butter-oil mass passing the declared specification"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per concentration campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1617,14 +1617,14 @@ process_inventory:
           name: "Ghee from cattle milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ghee produced from cattle milk is recorded as a separate product form."
+          description: "Ghee produced from cattle milk is recorded as a separate product form. Source basis — per concentration campaign."
           amount:
             expression: "Measured unpacked ghee mass passing the declared specification"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per concentration campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1637,14 +1637,14 @@ process_inventory:
           name: "Separated non-fat cattle-milk phase"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "A separated non-fat milk phase with documented product status is measured independently from condensate and wastewater."
+          description: "A separated non-fat milk phase with documented product status is measured independently from condensate and wastewater. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured separated non-fat phase sent to its documented product destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1658,14 +1658,14 @@ process_inventory:
           name: "Milkfat-concentration condensate"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Condensate recovered from moisture removal is measured separately from cleaning wastewater."
+          description: "Condensate recovered from moisture removal is measured separately from cleaning wastewater. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured condensate sent to the documented reuse or treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1677,14 +1677,14 @@ process_inventory:
           name: "Concentrated-milkfat processing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater from concentration and line cleaning is measured as a distinct liquid waste."
+          description: "Wastewater from concentration and line cleaning is measured as a distinct liquid waste. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured discharge adjusted for documented internal recycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater
@@ -1697,14 +1697,14 @@ process_inventory:
           name: "Spent diatomaceous-earth filter residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Spent filter aid and retained solids are weighed as one specific filter-residue waste."
+          description: "Spent filter aid and retained solids are weighed as one specific filter-residue waste. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured filter-residue mass sent to the documented treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1717,14 +1717,14 @@ process_inventory:
           name: "Off-spec concentrated milkfat waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Off-spec concentrated milkfat leaving under a waste-management obligation is weighed independently."
+          description: "Off-spec concentrated milkfat leaving under a waste-management obligation is weighed independently. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured off-spec milkfat mass sent to the documented route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentrated_milkfat_batch
@@ -1737,14 +1737,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct fossil carbon dioxide from fuel combustion assigned to concentration is reported separately."
+          description: "Direct fossil carbon dioxide from fuel combustion assigned to concentration is reported separately. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Calculated from each measured fuel quantity and a documented substance-specific factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1756,14 +1756,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg NO2-equivalent"
-          description: "Nitrogen oxides from included combustion are recorded as their own air exchange."
+          description: "Nitrogen oxides from included combustion are recorded as their own air exchange. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured or calculated from fuel and equipment-specific records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1774,14 +1774,14 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Sulfur dioxide from included combustion is reported separately from nitrogen oxides."
+          description: "Sulfur dioxide from included combustion is reported separately from nitrogen oxides. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured or calculated from fuel sulfur content and equipment records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1792,14 +1792,14 @@ process_inventory:
           name: "Particulate matter, <2.5 um, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fine particulate matter from included combustion is reported by size."
+          description: "Fine particulate matter from included combustion is reported by size. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Measured or calculated from equipment-specific operating records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_utilities
@@ -1810,14 +1810,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Unrecovered R-717 assigned to concentration is reported independently."
+          description: "Unrecovered R-717 assigned to concentration is reported independently. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Calculated unrecovered R-717 from the substance-specific stock balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -1829,14 +1829,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Unrecovered R-134a assigned to concentration is reported independently from R-717."
+          description: "Unrecovered R-134a assigned to concentration is reported independently from R-717. Source basis — per kg unpacked concentrated milkfat product."
           amount:
             expression: "Calculated unrecovered R-134a from the substance-specific stock balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg unpacked concentrated milkfat product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -1858,7 +1858,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1878,7 +1878,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1897,7 +1897,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1916,7 +1916,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1935,7 +1935,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1955,7 +1955,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1975,7 +1975,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1995,7 +1995,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2015,7 +2015,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2035,7 +2035,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2054,7 +2054,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2073,7 +2073,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2092,7 +2092,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2111,7 +2111,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2130,7 +2130,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2149,7 +2149,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2168,7 +2168,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2187,7 +2187,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2206,7 +2206,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2226,7 +2226,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2246,7 +2246,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2268,13 +2268,13 @@ process_inventory:
           flow_ref:
             uuid: "7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the verified reference product flow at the processor gate, measured net of packaging."
+          description: "This is the verified reference product flow at the processor gate, measured net of packaging. Output measurement — Exactly 1 kg net conforming saleable product, excluding packaging."
           amount:
-            expression: "Exactly 1 kg net conforming saleable product, excluding packaging"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -2294,7 +2294,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2313,7 +2313,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2332,7 +2332,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2351,7 +2351,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2370,7 +2370,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2389,7 +2389,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2408,7 +2408,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2427,7 +2427,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2446,7 +2446,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2465,7 +2465,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2485,7 +2485,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2504,7 +2504,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2522,7 +2522,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2540,7 +2540,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2558,7 +2558,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2577,7 +2577,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable declared product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2620,96 +2620,96 @@ dataset_production:
       flow_role: "Cattle milk; cattle-milk cream; cattle-milk butter"
       record_type: "Weighbridge, calibrated tank or mass-flow record plus certificate of analysis"
       raw_fields: "timestamp; supplier and origin; exact material identity; gross and tare or meter mass; milkfat; water or total solids; temperature; acceptance status; upstream dataset id"
-      collection_method: "Record cattle milk, cattle-milk cream and cattle-milk butter as three separate receipt series and reconcile each accepted quantity to storage movement"
+      collection_method: "Record cattle milk, cattle-milk cream and cattle-milk butter as three separate receipt series and reconcile each accepted quantity to storage movement. Sum each exact material separately; mass-weight composition within, but never across, material identities; retain each rejected material separately"
       unit: "kg and % m/m"
       frequency: "Each receipt"
       temporal_coverage: "At least one representative 12-month period or all campaigns in a shorter disclosed seasonal production period"
       site_scope: "Every included site and material source"
-      aggregation_rule: "Sum each exact material separately; mass-weight composition within, but never across, material identities; retain each rejected material separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; supplier certificate; laboratory result; intake and tank reconciliation"
     - protocol_id: cp_process_utilities
       process_id: "reception_and_cream_preparation"
       flow_role: "Electricity; purchased steam; purchased hot water; natural gas; diesel; LPG; carbon dioxide; nitrogen oxides; sulfur dioxide; PM2.5"
       record_type: "Sub-meter, invoice, fuel stock, operating log and emission measurement or calculation record"
       raw_fields: "process_id; exact energy or emission identity; meter start and end or stock movement; quantity; unit; fuel net calorific value when used; steam condition when used; operating time; line throughput; allocation driver; emission factor or measurement basis when used"
-      collection_method: "Record electricity, purchased steam, purchased hot water, natural gas, diesel and LPG separately by process; record carbon dioxide, nitrogen oxides, sulfur dioxide and PM2.5 as four separate air-emission series"
+      collection_method: "Record electricity, purchased steam, purchased hot water, natural gas, diesel and LPG separately by process; record carbon dioxide, nitrogen oxides, sulfur dioxide and PM2.5 as four separate air-emission series. Convert each energy identity separately; subtract exports; allocate only residual shared use; calculate each named emission separately; normalize to conforming output"
       unit: "kWh, MJ, kg fuel, kg steam or kg emission"
       frequency: "Each batch or at least monthly"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included process line and shared utility centre"
-      aggregation_rule: "Convert each energy identity separately; subtract exports; allocate only residual shared use; calculate each named emission separately; normalize to conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice; stock reconciliation; conversion source; allocation worksheet; emission measurement or factor record"
     - protocol_id: cp_water_and_wastewater
       process_id: "reception_and_cream_preparation"
       flow_role: "Process water; sodium hydroxide; nitric acid; peracetic acid; wastewater"
       record_type: "Water and effluent meter, chemical issue record and treatment log"
       raw_fields: "process_id; exact exchange identity; intake or issue; internal recycle; discharge; quantity; unit; concentration for each CIP chemical; sampling point; destination"
-      collection_method: "Record process water, sodium hydroxide, nitric acid, peracetic acid and wastewater as five separate series for every included process"
+      collection_method: "Record process water, sodium hydroxide, nitric acid, peracetic acid and wastewater as five separate series for every included process. Keep each water or chemical identity and each process wastewater separate; do not double count recycle; allocate a shared discharge only by measured volume or documented load driver"
       unit: "kg or m3"
       frequency: "Daily or per campaign"
       temporal_coverage: "Same period as product output"
       site_scope: "Entire included dairy site with process allocation"
-      aggregation_rule: "Keep each water or chemical identity and each process wastewater separate; do not double count recycle; allocate a shared discharge only by measured volume or documented load driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; chemical issue reconciliation; water balance; laboratory report; treatment operator record"
     - protocol_id: cp_process_mass_balance
       process_id: "reception_and_cream_preparation"
       flow_role: "Prepared cattle-milk cream; prepared cattle-milk butter; cattle skim milk; rejected cattle milk; rejected cattle-milk cream; rejected cattle-milk butter; filter residue"
       record_type: "Tank, batch and transfer records"
       raw_fields: "exact exchange identity; opening stock; receipt; transfer mass; closing stock; reject mass; residue mass; milkfat; moisture"
-      collection_method: "Reconcile each named material independently for every campaign and for monthly totals"
+      collection_method: "Reconcile each named material independently for every campaign and for monthly totals. Preserve separate balances for prepared cream, prepared butter, skim milk, each rejected dairy material and filter residue; investigate rather than merge unexplained loss"
       unit: "kg and % m/m"
       frequency: "Each transfer and campaign"
       temporal_coverage: "Same period as product output"
       site_scope: "Each included site and line"
-      aggregation_rule: "Preserve separate balances for prepared cream, prepared butter, skim milk, each rejected dairy material and filter residue; investigate rather than merge unexplained loss"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated meters; signed batch record; reconciliation residual and investigation"
     - protocol_id: cp_butter_batch
       process_id: "butter_manufacture"
       flow_role: "Cattle-milk cream; starter culture; sodium chloride; formulation water; beta-carotene; cattle-milk butter; cattle-milk butterfat; buttermilk; off-spec butter; filter residue"
       record_type: "Churn or continuous-line batch record, ingredient issue record and laboratory result"
       raw_fields: "exact exchange identity; input mass; batch start and end; product or co-product mass; milkfat; moisture; reject or residue mass"
-      collection_method: "Record each named butter input and output separately for every batch or continuous campaign and retain composition tests"
+      collection_method: "Record each named butter input and output separately for every batch or continuous campaign and retain composition tests. Reconcile total mass and milkfat while preserving one series per named input, product, co-product, waste and residue"
       unit: "kg and % m/m"
       frequency: "Each batch or campaign"
       temporal_coverage: "Same period as product output"
       site_scope: "Every butter line"
-      aggregation_rule: "Reconcile total mass and milkfat while preserving one series per named input, product, co-product, waste and residue"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated meters and scales; ingredient certificate; composition method; release record; mass and fat closure"
     - protocol_id: cp_concentrated_milkfat_batch
       process_id: "concentrated_milkfat_manufacture"
       flow_role: "Cattle-milk cream; cattle-milk butter; diatomaceous earth; anhydrous milkfat; butter oil; ghee; non-fat cattle-milk phase; condensate; wastewater; filter residue; off-spec concentrated milkfat"
       record_type: "Campaign flowmeter, tank, evaporator or separator record, filter-aid issue record and product laboratory result"
       raw_fields: "exact exchange identity; input mass and composition; product mass, milkfat and water; separated phase mass; condensate; reject; residue; operating time"
-      collection_method: "Record every named input and output separately for each campaign and laboratory release lot"
+      collection_method: "Record every named input and output separately for each campaign and laboratory release lot. Reconcile total mass and milkfat while keeping anhydrous milkfat, butter oil, ghee, non-fat phase, condensate, wastewater, filter residue and reject as separate series"
       unit: "kg and % m/m"
       frequency: "Each campaign or lot"
       temporal_coverage: "Same period as product output"
       site_scope: "Every concentration line"
-      aggregation_rule: "Reconcile total mass and milkfat while keeping anhydrous milkfat, butter oil, ghee, non-fat phase, condensate, wastewater, filter residue and reject as separate series"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Flowmeter and scale calibration; laboratory result; campaign log; issue record; mass and fat closure"
     - protocol_id: cp_packaging_and_storage
       process_id: "product_packaging_and_storage"
       flow_role: "Unpacked butter; unpacked anhydrous milkfat; unpacked butter oil; unpacked ghee; aluminium foil; paperboard; LDPE film; HDPE pail; steel drum; released reference product; each off-spec product; each packaging waste"
       record_type: "Filler counter or scale, packaging issue log, warehouse and reject record"
       raw_fields: "exact product or packaging identity; unpacked input; packed net output; issued packaging mass; unused return; waste mass; reject mass; rework; storage time and temperature"
-      collection_method: "Record each named product, packaging input, off-spec product and packaging waste as a separate series and reconcile each production lot to released warehouse quantity"
+      collection_method: "Record each named product, packaging input, off-spec product and packaging waste as a separate series and reconcile each production lot to released warehouse quantity. Net product excludes packaging; calculate consumption and waste separately for aluminium foil, paperboard, LDPE film, HDPE pail and steel drum; keep each product form separate"
       unit: "kg product, kg packaging, hours and degrees Celsius"
       frequency: "Each lot"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included filling line and on-site store"
-      aggregation_rule: "Net product excludes packaging; calculate consumption and waste separately for aluminium foil, paperboard, LDPE film, HDPE pail and steel drum; keep each product form separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; packaging specification; batch release; warehouse movement and waste disposition"
     - protocol_id: cp_refrigerant_records
       process_id: "product_packaging_and_storage"
       flow_role: "R717 make-up; R717 emission; R134a make-up; R134a emission"
       record_type: "Maintenance and refrigerant stock record"
       raw_fields: "exact refrigerant; equipment; opening stock; purchase; recharge; recovery; closing stock; unrecovered loss; service area; process_id; period"
-      collection_method: "Calculate R717 and R134a make-up separately and calculate unrecovered R717 and R134a emissions separately from reconciled stocks and service events"
+      collection_method: "Calculate R717 and R134a make-up separately and calculate unrecovered R717 and R134a emissions separately from reconciled stocks and service events. Keep one series per refrigerant and per make-up or emission direction; allocate shared equipment only by documented cooling load or operating-time driver"
       unit: "kg of the named refrigerant"
       frequency: "Each service event and annual reconciliation"
       temporal_coverage: "Same period as product output"
       site_scope: "All refrigeration serving included processes"
-      aggregation_rule: "Keep one series per refrigerant and per make-up or emission direction; allocate shared equipment only by documented cooling load or operating-time driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Technician record; purchase and recovery certificate; stock reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -2764,6 +2764,15 @@ dataset_production:
       output: "allocated residual burden and sensitivity result"
       source_ids:
         - fao-idf-dairy-lca-2010
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference flow and incoming dairy material"
@@ -2882,19 +2891,19 @@ data_sources:
     used_for: "Product-loss prevention, segregation of butter and cream residues, wastewater and waste destination records"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:18cc5650c011f6bf3cc9d9dcee898fe7ed2802614f0d7b3f27394624f847a994"
+  source_sha256: "sha256:accb93ed138e0183ffde7dbe8efcaca641f4341ca9921504fb85c77a264eaca8"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6178"
+    - unit_id: "normative_6245"
       family: "system_boundary"
       span:
         start:
-          offset: 6178
-          line: 58
+          offset: 6245
+          line: 62
           column: 1
         end:
-          offset: 9496
-          line: 79
+          offset: 9563
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Cattle milk, cattle-milk cream, or cattle-milk butter received at the processor gate with mass, milkfat content, origin, prior treatment, temperature and upstream dataset reference declared |\n| starting_condition_role | Foreground processing input; upstream dairy farming, milk collection, cream production or butter production remains represented by linked upstream datasets unless physically operated within the reporting site |\n| product_classification_scope | Cattle-milk butter and milkfat products only; route selection must distinguish ordinary butter from concentrated milkfat products |\n| recursive_input_rule | A received butter or milkfat input in this same category is recorded as a technosphere product input with its own upstream dataset and declared product form; its upstream production is not recreated inside the current foreground process unless the site actually performs it |\n| upstream_dataset_requirement | Provide geographically and temporally representative datasets for cattle milk, cream, butter, electricity, thermal-energy carriers, water treatment, ingredients, packaging and transport that cross the selected boundary |\n| disclosure | Declare the starting material, included on-site operations, route, co-product treatment, allocation factors, recycled loops, cut-offs, packaging state, storage conditions, geography, reference period and any excluded capital goods or downstream stages |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_selection` | Foreground process selection | Include reception and preparation, exactly one applicable product-formation route, and filling or packaging and storage. Exclude a listed operation only with evidence that it is upstream, not used, or outside the declared product specification. | `tetrapak-butter-handbook`; `tetrapak-amf-handbook` |\n| `boundary_upstream_linkage` | Received milk, cream or butter | Link received dairy material and other purchased inputs to upstream datasets; do not treat them as burden-free. If cattle farming, milk collection or cream separation is within the reporting organization but outside the foreground unit process, retain it as a linked upstream process. | `fao-idf-dairy-lca-2010` |\n| `boundary_on_site_completeness` | Dairy processing plant | Include on-site electricity, fuels or purchased thermal energy, refrigeration, water, cleaning and sanitation, ingredients, product and co-product outputs, product losses, wastewater and solid waste associated with included operations. | `fao-idf-dairy-lca-2010`; `codex-cxc-57-2004`; `tetrapak-dairy-effluent` |\n| `boundary_downstream_exclusion` | Processor-gate dataset | Exclude distribution beyond the processor gate, retail, consumer storage and use, and end-of-life unless the study explicitly expands the boundary and reports those modules separately. | `fao-idf-dairy-lca-2010` |\n| `boundary_cutoff_disclosure` | Inventory completeness | Do not omit a known mass or energy flow solely because it lacks a UUID or secondary dataset. Record the amount, state the identity gap, and disclose any justified cut-off and its effect on mass, energy and environmental completeness. | `fao-idf-dairy-lca-2010` |\n\n"
       headings:
@@ -2913,12 +2922,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6178
-              line: 58
+              offset: 6245
+              line: 62
               column: 1
             end:
-              offset: 6199
-              line: 58
+              offset: 6266
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2933,16 +2942,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_97688"
+    - unit_id: "normative_100800"
       family: "allocation"
       span:
         start:
-          offset: 97688
-          line: 2040
+          offset: 100800
+          line: 2220
           column: 1
         end:
-          offset: 99608
-          line: 2050
+          offset: 102720
+          line: 2230
           column: 1
       markdown: "## 7. Allocation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | Multi-product dairy processing | First subdivide reception, cream preparation, butter manufacture, concentrated milkfat manufacture and packaging using process meters, batch records and transfer measurements so directly attributable inputs and outputs are assigned without allocation. | `fao-idf-dairy-lca-2010`; `fao-dairy-accounting` |\n| `allocation_internal_recycle` | Rework and recycled water or product | Keep internally recycled material inside the system and record only net external inputs and outputs; do not assign an avoided-product credit to internal recycle. | `fao-dairy-accounting`; `tetrapak-dairy-effluent` |\n| `allocation_buttermilk_and_nonfat_coproducts` | Buttermilk and separated non-fat phases with product status | After subdivision, allocate only residual shared burdens among saleable co-products. Use the governing programme method when one exists; otherwise apply a documented physical relation that reflects the production relationship, and test an economic alternative when the choice is material. Report quantities, factor basis, prices or composition data, reference period and sensitivity. | `fao-idf-dairy-lca-2010` |\n| `allocation_waste_boundary` | Wastewater, off-spec material and residues | A material is a co-product only when it has a documented beneficial use and product status. Otherwise model its treatment as waste and do not use revenue alone to erase treatment burdens. | `tetrapak-dairy-effluent` |\n| `allocation_upstream_consistency` | Upstream cattle-milk or cream datasets | Preserve the allocation method and co-product boundary disclosed by upstream dairy datasets; do not reallocate upstream burdens inside this foreground dataset without complete underlying inventory and an explicit sensitivity case. | `fao-idf-dairy-lca-2010` |\n\n"
       headings:
@@ -2961,12 +2970,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 97688
-              line: 2040
+              offset: 100800
+              line: 2220
               column: 1
             end:
-              offset: 97710
-              line: 2040
+              offset: 100822
+              line: 2220
               column: 23
           text: "## 7. Allocation Rules"
           depth: 2
@@ -2981,16 +2990,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_112051"
+    - unit_id: "normative_115902"
       family: "validation"
       span:
         start:
-          offset: 112051
-          line: 2086
+          offset: 115902
+          line: 2267
           column: 1
         end:
-          offset: 115558
-          line: 2100
+          offset: 119409
+          line: 2281
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | Reference flow | The dataset shall declare one covered product form, cattle-milk origin and all required qualifiers. The UUID `7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc` is accepted only for anhydrous-milkfat or explicitly equivalent concentrated forms; ordinary butter requires a form-specific resolved UUID. | `codex-cxs-279-1971`; `codex-cxs-280-1973` |\n| `validation_reference_amount` | Quantitative reference | The net reference output shall equal exactly 1 kg on Mass property `93a60a56-a3c8-11da-a746-0800200b9a66` in kg from unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, excluding packaging. |  |\n| `validation_product_composition` | Finished product | Butter shall have at least 80% m/m milkfat, no more than 16% m/m water and no more than 2% m/m milk solids-not-fat. Anhydrous milkfat or anhydrous butter oil shall have at least 99.8% m/m milkfat and no more than 0.1% m/m water; other CXS 280 forms shall satisfy their applicable declared limits. | `codex-cxs-279-1971`; `codex-cxs-280-1973` |\n| `validation_process_selection` | Process map | `reception_and_cream_preparation` and `product_packaging_and_storage` shall be included, and at least one of `butter_manufacture` or `concentrated_milkfat_manufacture` shall be included consistently with the declared product form. | `tetrapak-butter-handbook`; `tetrapak-amf-handbook` |\n| `validation_mass_and_fat_closure` | Foreground process records | Each included process shall report mass-balance and milkfat-balance residuals with measurement uncertainty and an explanation for material residuals; balance closure shall not be fabricated by inserting an unmeasured loss. | `fao-dairy-accounting` |\n| `validation_inventory_coverage` | Foreground inventory | Require one atomic exchange card for each used or generated identity: cattle milk, cattle-milk cream, cattle-milk butter, process water, each named ingredient or processing aid, each CIP chemical, electricity, purchased steam, purchased hot water, natural gas, diesel, LPG, R717 make-up, R134a make-up, each named product and co-product, wastewater, each solid or packaging waste, carbon dioxide, nitrogen oxides, sulfur dioxide, PM2.5, R717 emission and R134a emission. A selector or combined flow name shall fail validation; a genuinely absent exchange shall be documented as non-applicable rather than represented by an aggregate card. | `fao-idf-dairy-lca-2010`; `codex-cxc-57-2004`; `tetrapak-dairy-effluent` |\n| `validation_collection_links` | Collected and calculated inventory rows | Every row with `collected_record` or `calculated_from_collection` evidence shall reference an implemented collection protocol, and every calculated row shall identify its calculation rule or reproducible worksheet. |  |\n| `validation_allocation` | Co-products and shared operations | Direct burdens shall be subdivided before allocation; residual allocation factors shall sum to 1, use one disclosed basis across the reporting period and include a sensitivity result when the method materially affects the product result. | `fao-idf-dairy-lca-2010` |\n| `validation_no_double_counting` | Utilities, recycle and upstream processes | Verify that purchased steam and boiler fuel, recycled water and fresh water, rework and new input, refrigerant loss assignments, and upstream dairy production are each counted once. | `fao-idf-dairy-lca-2010`; `fao-dairy-accounting` |\n\n"
       headings:
@@ -3009,12 +3018,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 112051
-              line: 2086
+              offset: 115902
+              line: 2267
               column: 1
             end:
-              offset: 112073
-              line: 2086
+              offset: 115924
+              line: 2267
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3033,298 +3042,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_selection"
       identity_kind: "explicit"
-      unit_id: "normative_6178"
+      unit_id: "normative_6245"
       source_span:
         start:
-          offset: 7783
-          line: 73
+          offset: 7850
+          line: 77
           column: 1
         end:
-          offset: 8145
-          line: 73
+          offset: 8212
+          line: 77
           column: 363
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_6178"
+      unit_id: "normative_6245"
       source_span:
         start:
-          offset: 8146
-          line: 74
+          offset: 8213
+          line: 78
           column: 1
         end:
-          offset: 8524
-          line: 74
+          offset: 8591
+          line: 78
           column: 379
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_on_site_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_6178"
+      unit_id: "normative_6245"
       source_span:
         start:
-          offset: 8525
-          line: 75
+          offset: 8592
+          line: 79
           column: 1
         end:
-          offset: 8898
-          line: 75
+          offset: 8965
+          line: 79
           column: 374
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6178"
+      unit_id: "normative_6245"
       source_span:
         start:
-          offset: 8899
-          line: 76
+          offset: 8966
+          line: 80
           column: 1
         end:
-          offset: 9173
-          line: 76
+          offset: 9240
+          line: 80
           column: 275
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_6178"
+      unit_id: "normative_6245"
       source_span:
         start:
-          offset: 9174
-          line: 77
+          offset: 9241
+          line: 81
           column: 1
         end:
-          offset: 9494
-          line: 77
+          offset: 9561
+          line: 81
           column: 321
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_97688"
+      unit_id: "normative_100800"
       source_span:
         start:
-          offset: 97783
-          line: 2044
+          offset: 100895
+          line: 2224
           column: 1
         end:
-          offset: 98158
-          line: 2044
+          offset: 101270
+          line: 2224
           column: 376
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_97688"
+      unit_id: "normative_100800"
       source_span:
         start:
-          offset: 98159
-          line: 2045
+          offset: 101271
+          line: 2225
           column: 1
         end:
-          offset: 98447
-          line: 2045
+          offset: 101559
+          line: 2225
           column: 289
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_buttermilk_and_nonfat_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_97688"
+      unit_id: "normative_100800"
       source_span:
         start:
-          offset: 98448
-          line: 2046
+          offset: 101560
+          line: 2226
           column: 1
         end:
-          offset: 98972
-          line: 2046
+          offset: 102084
+          line: 2226
           column: 525
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_97688"
+      unit_id: "normative_100800"
       source_span:
         start:
-          offset: 98973
-          line: 2047
+          offset: 102085
+          line: 2227
           column: 1
         end:
-          offset: 99267
-          line: 2047
+          offset: 102379
+          line: 2227
           column: 295
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_upstream_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_97688"
+      unit_id: "normative_100800"
       source_span:
         start:
-          offset: 99268
-          line: 2048
+          offset: 102380
+          line: 2228
           column: 1
         end:
-          offset: 99606
-          line: 2048
+          offset: 102718
+          line: 2228
           column: 339
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 112146
-          line: 2090
+          offset: 115997
+          line: 2271
           column: 1
         end:
-          offset: 112533
-          line: 2090
+          offset: 116384
+          line: 2271
           column: 388
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 112534
-          line: 2091
+          offset: 116385
+          line: 2272
           column: 1
         end:
-          offset: 112786
-          line: 2091
+          offset: 116637
+          line: 2272
           column: 253
     - pointer: "/validation_rules/2"
       rule_id: "validation_product_composition"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 112787
-          line: 2092
+          offset: 116638
+          line: 2273
           column: 1
         end:
-          offset: 113186
-          line: 2092
+          offset: 117037
+          line: 2273
           column: 400
     - pointer: "/validation_rules/3"
       rule_id: "validation_process_selection"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 113187
-          line: 2093
+          offset: 117038
+          line: 2274
           column: 1
         end:
-          offset: 113522
-          line: 2093
+          offset: 117373
+          line: 2274
           column: 336
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_and_fat_closure"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 113523
-          line: 2094
+          offset: 117374
+          line: 2275
           column: 1
         end:
-          offset: 113839
-          line: 2094
+          offset: 117690
+          line: 2275
           column: 317
     - pointer: "/validation_rules/5"
       rule_id: "validation_inventory_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 113840
-          line: 2095
+          offset: 117691
+          line: 2276
           column: 1
         end:
-          offset: 114614
-          line: 2095
+          offset: 118465
+          line: 2276
           column: 775
     - pointer: "/validation_rules/6"
       rule_id: "validation_collection_links"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 114615
-          line: 2096
+          offset: 118466
+          line: 2277
           column: 1
         end:
-          offset: 114910
-          line: 2096
+          offset: 118761
+          line: 2277
           column: 296
     - pointer: "/validation_rules/7"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 114911
-          line: 2097
+          offset: 118762
+          line: 2278
           column: 1
         end:
-          offset: 115241
-          line: 2097
+          offset: 119092
+          line: 2278
           column: 331
     - pointer: "/validation_rules/8"
       rule_id: "validation_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 115242
-          line: 2098
+          offset: 119093
+          line: 2279
           column: 1
         end:
-          offset: 115556
-          line: 2098
+          offset: 119407
+          line: 2279
           column: 315
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6178"
+      unit_id: "normative_6245"
       source_span:
         start:
-          offset: 6178
-          line: 58
-          column: 1
-        end:
-          offset: 6199
-          line: 58
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6178"
-      source_span:
-        start:
-          offset: 6227
+          offset: 6245
           line: 62
           column: 1
         end:
-          offset: 7710
-          line: 69
+          offset: 6266
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6245"
+      source_span:
+        start:
+          offset: 6294
+          line: 66
+          column: 1
+        end:
+          offset: 7777
+          line: 73
           column: 269
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_97688"
+      unit_id: "normative_100800"
       source_span:
         start:
-          offset: 97688
-          line: 2040
+          offset: 100800
+          line: 2220
           column: 1
         end:
-          offset: 97710
-          line: 2040
+          offset: 100822
+          line: 2220
           column: 23
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_112051"
+      unit_id: "normative_115902"
       source_span:
         start:
-          offset: 112051
-          line: 2086
+          offset: 115902
+          line: 2267
           column: 1
         end:
-          offset: 112073
-          line: 2086
+          offset: 115924
+          line: 2267
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3333,5 +3342,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:18cc5650c011f6bf3cc9d9dcee898fe7ed2802614f0d7b3f27394624f847a994"
-  generated_content_sha256: "sha256:b0c9fe8d33000d3e79a8073c0612e9f0fdf5c8cb879da7202105a392fe70fae0"
+    sha256: "sha256:accb93ed138e0183ffde7dbe8efcaca641f4341ca9921504fb85c77a264eaca8"
+  generated_content_sha256: "sha256:365770d02031193a3d847463d1276f5489fb35511cef999b87082fa4a80b35c9"

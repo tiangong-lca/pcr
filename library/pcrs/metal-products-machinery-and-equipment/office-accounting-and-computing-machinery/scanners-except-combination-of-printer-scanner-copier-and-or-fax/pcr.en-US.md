@@ -31,7 +31,7 @@ This PCR covers standalone computing-input scanners that digitize documents or i
 | How much | Manufacturing declared unit: 1 kg net accepted scanner equipment; convert to one complete scanner using measured kit mass m |
 | How well | Declare optical resolution, color depth, document size, simplex/duplex throughput and acceptance test criteria; do not equate kg with scanning performance |
 | How long or cycle | One manufacturing and acceptance cycle. Service comparison requires separately declared lifetime pages and years; no default lifetime |
-| reference_flow_link | scanner_output = 1 kg; manufacturing burden per scanner equals burden per kg multiplied by m. This is a partial manufacturing module, not a complete service comparison. |
+| reference_flow_link | `scanner_output` |
 
 | Field | Value |
 | --- | --- |
@@ -41,6 +41,8 @@ This PCR covers standalone computing-input scanners that digitize documents or i
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | model; flatbed or sheet-fed; CIS or CCD; illumination; optical resolution; color depth; original size; duplex mode; rated throughput and test settings; net kit mass; supplied adapter and cable; manufacturing site and period; gate condition; upstream boundary |
+
+Product and gate — scanner_output = 1 kg; manufacturing burden per scanner equals burden per kg multiplied by m. This is a partial manufacturing module, not a complete service comparison.
 
 ## 4. Measurement and Unit Rules
 
@@ -90,7 +92,7 @@ Only when the installed housing is ABS; use the supplier part mass, not resin fe
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -104,7 +106,7 @@ Record the populated board as received. Exclude the image-sensor module if separ
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -118,7 +120,7 @@ inclusion_condition: CIS design. Record complete purchased CIS module including 
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -132,7 +134,7 @@ inclusion_condition: stepper drive installed. Record purchased motor mass and ra
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -146,7 +148,7 @@ inclusion_condition: flatbed design. Record finished optical platen, not unworke
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -160,7 +162,7 @@ inclusion_condition: adapter supplied with the product. Do not add an adapter to
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -174,7 +176,7 @@ inclusion_condition: USB cable supplied. Record cable with connectors; do not re
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -188,7 +190,7 @@ inclusion_condition: corrugated shipping box used. Record actual empty box mass.
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_components`
@@ -202,7 +204,7 @@ Meter assembly, calibration, functional testing, rework and packing electricity 
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy`
@@ -215,12 +217,14 @@ Meter assembly, calibration, functional testing, rework and packing electricity 
 
 Record accepted scanner mass including declared supplied operational accessories, excluding all transport packaging.
 
+Output measurement — Measured period total divided by accepted net scanner mass; retain applicability and raw records.
+
 - Selected flow: Scanners (except combination of printer, scanner, copier and/or fax) `9111cdf0-20a6-465c-a7cb-4b8a0fbc4968`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_output`
@@ -234,7 +238,7 @@ Record box mass leaving with scanners separately from net scanner mass; this is 
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_output`
@@ -250,7 +254,7 @@ inclusion_condition: irreparable complete scanner rejected at the factory. Recor
 - Amount rule: Measured period total divided by accepted net scanner mass; retain applicability and raw records
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted scanner equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_output`
@@ -264,13 +268,15 @@ inclusion_condition: irreparable complete scanner rejected at the factory. Recor
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_components` | scanner_assembly | Purchased component and box | BOM and stock ledger | part id; composition; quantity; mass; receipts; opening/closing stock; returns; model | Weigh representative parts and reconcile issued quantities to stock | kg | Each batch | Declared complete production period | Assembly site and named suppliers | Net consumption / accepted scanner kg; count × measured part mass when needed | Scale calibration; supplier part drawing; stock reconciliation |
-| `cp_energy` | scanner_assembly | Electricity | Meter and operating log | start/end readings; units; line; rework; operating time; allocation driver | Submeter assembly/test/packing and reconcile facility total | kWh | Each shift | Same period as accepted output | Assembly site | Allocated kWh × 3.6 / accepted scanner kg | Meter calibration; invoices; allocation worksheet |
-| `cp_output` | scanner_assembly | Accepted scanners, shipped boxes and discarded scanners; separate records | Acceptance and dispatch ledger | accepted count; kit mass; box mass; reject mass; stock changes; destination; test settings | Weigh separately; reconcile acceptance, rework and dispatch records | kg | Each batch | Same complete production period | Assembly site and waste consignee | Each output mass / accepted net scanner kg | Test reports; scale checks; waste transfer records |
+| `cp_components` | scanner_assembly | Purchased component and box | BOM and stock ledger | part id; composition; quantity; mass; receipts; opening/closing stock; returns; model | Weigh representative parts and reconcile issued quantities to stock. Net consumption / accepted scanner kg; count × measured part mass when needed | kg | Each batch | Declared complete production period | Assembly site and named suppliers | per 1 kg reference flow | Scale calibration; supplier part drawing; stock reconciliation |
+| `cp_energy` | scanner_assembly | Electricity | Meter and operating log | start/end readings; units; line; rework; operating time; allocation driver | Submeter assembly/test/packing and reconcile facility total. Allocated kWh × 3.6 / accepted scanner kg | kWh | Each shift | Same period as accepted output | Assembly site | per 1 kg reference flow | Meter calibration; invoices; allocation worksheet |
+| `cp_output` | scanner_assembly | Accepted scanners, shipped boxes and discarded scanners; separate records | Acceptance and dispatch ledger | accepted count; kit mass; box mass; reject mass; stock changes; destination; test settings | Weigh separately; reconcile acceptance, rework and dispatch records. Each output mass / accepted net scanner kg | kg | Each batch | Same complete production period | Assembly site and waste consignee | per 1 kg reference flow | Test reports; scale checks; waste transfer records |
 
 ### Calculation Rules
 

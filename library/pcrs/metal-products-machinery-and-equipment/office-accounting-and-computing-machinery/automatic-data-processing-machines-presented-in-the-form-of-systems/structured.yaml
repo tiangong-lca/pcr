@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of the finished system hardware; separately supplied transport packaging is excluded from net product mass and inventoried separately."
   how_well: "The delivered hardware set is complete against the configuration-controlled BOM and factory acceptance record, and every included compute, storage, network/control, I/O, chassis/rack, power, thermal-management, cabling, and bundled peripheral class is disclosed."
   how_long_or_cycle: "One accepted production lot or configuration release at the factory gate; this mass reference is not a use-year or computing-service functional unit."
-  reference_flow_link: "One-to-one with the accepted reference product output exchange, normalized from the measured net mass of the delivered configuration to 1 kg."
+  reference_flow_link: "finished_adp_system_output"
 system_boundary:
   rules:
     - rule_id: boundary_complete_system_delivery
@@ -63,7 +63,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every materially distinct BOM line or disclosed aggregation shall use a product-, technology-, geography-, and time-representative upstream dataset. A generic single-server, desktop, or peripheral dataset cannot stand in for the complete system or for unrelated BOM classes."
   disclosure: "Declare configuration ID, BOM revision, included and excluded delivered hardware, net product and packaging masses, production site and period, upstream-data coverage, in-house versus purchased component treatment, test profile, allocation basis, cut-offs, and any downstream stages excluded."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Automatic data processing machines presented in the form of systems"
     uuid: "5476c8d0-2b87-4bb4-8024-ec5c7e3213b4"
@@ -154,7 +154,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -174,7 +174,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -195,7 +195,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -215,7 +215,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -236,7 +236,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -255,7 +255,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -275,7 +275,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -295,7 +295,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -315,7 +315,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -336,13 +336,13 @@ process_inventory:
           flow_ref:
             uuid: "5476c8d0-2b87-4bb4-8024-ec5c7e3213b4"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The output is the complete configured and acceptance-tested system represented by the exact generic CPC 45240 product flow. Packaging is inventoried separately from net product mass."
+          description: "The output is the complete configured and acceptance-tested system represented by the exact generic CPC 45240 product flow. Packaging is inventoried separately from net product mass. Output measurement — Fixed reference output after normalization from measured accepted net system mass."
           amount:
-            expression: "Fixed reference output after normalization from measured accepted net system mass"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -361,7 +361,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -380,7 +380,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -401,7 +401,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net finished-system hardware"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -442,48 +442,48 @@ dataset_production:
       flow_role: "Delivered hardware and subassembly inputs"
       record_type: "Configuration-controlled BOM, supplier specification, receiving record, and measured mass"
       raw_fields: "configuration_id; bom_revision; bom_line_id; component_class; supplier_model; quantity; unit_mass_kg; mass_source; upstream_dataset_uuid; integrated_or_bundled; production_lot"
-      collection_method: "Export the released as-built BOM; verify quantities against receiving and build records; use calibrated weighing or supplier mass; map each material class to an upstream dataset."
+      collection_method: "Export the released as-built BOM; verify quantities against receiving and build records; use calibrated weighing or supplier mass; map each material class to an upstream dataset. Sum line mass as quantity × unit mass within configuration and lot; aggregate only homogeneous lines with the same technology and upstream dataset."
       unit: "item and kg"
       frequency: "Every configuration revision and production lot"
       temporal_coverage: "Full declared reporting period; retain the BOM effective dates"
       site_scope: "Every integration site in scope"
-      aggregation_rule: "Sum line mass as quantity × unit mass within configuration and lot; aggregate only homogeneous lines with the same technology and upstream dataset."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM; engineering change record; supplier specification; scale calibration; receiving/build record; upstream-dataset mapping"
     - protocol_id: cp_materials_packaging_and_utilities
       process_id: "system_integration_test_and_factory_release"
       flow_role: "Consumables, packaging, water, coolant, and refrigerant"
       record_type: "Material issue/return record, packaging BOM, meter, purchase record, and service log"
       raw_fields: "configuration_id; lot_id; material_id; material_state; issued_quantity; returned_quantity; incorporated_quantity; packaging_level; reusable_cycles; meter_start; meter_end; refill_or_recovery_mass"
-      collection_method: "Reconcile stores issues and returns; weigh packaging; read dedicated meters where present; reconcile coolant and refrigerant issues, recovery, and retained fill."
+      collection_method: "Reconcile stores issues and returns; weigh packaging; read dedicated meters where present; reconcile coolant and refrigerant issues, recovery, and retained fill. Net issues = issued − returned; convert volume to mass only with measured or documented density and conditions; normalize to accepted net system mass."
       unit: "kg and m3 where the source record uses volume"
       frequency: "Each lot, delivery, meter interval, or service event"
       temporal_coverage: "Full declared reporting period"
       site_scope: "Every integration and test site in scope"
-      aggregation_rule: "Net issues = issued − returned; convert volume to mass only with measured or documented density and conditions; normalize to accepted net system mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Stores ledger; packaging specification; calibrated meter/scale; purchase invoice; refrigerant or coolant service log"
     - protocol_id: cp_stage_energy
       process_id: "system_integration_test_and_factory_release"
       flow_role: "Integration and acceptance-test electricity"
       record_type: "Meter interval, equipment log, test-bench log, and production schedule"
       raw_fields: "site_id; meter_id; stage_code; start_time; end_time; meter_start_kwh; meter_end_kwh; baseline_kwh; configuration_id; lot_id; test_profile; accepted_output_kg"
-      collection_method: "Use dedicated stage or equipment meters where available; otherwise reconcile facility submeter data to production and test logs with a documented causal allocation driver."
+      collection_method: "Use dedicated stage or equipment meters where available; otherwise reconcile facility submeter data to production and test logs with a documented causal allocation driver. Net stage energy = end reading − start reading − documented non-production baseline; assign by measured equipment power and time or another causal physical driver."
       unit: "kWh"
       frequency: "Every production or test interval"
       temporal_coverage: "Full declared reporting period, including representative operating conditions"
       site_scope: "Every integration and test site in scope"
-      aggregation_rule: "Net stage energy = end reading − start reading − documented non-production baseline; assign by measured equipment power and time or another causal physical driver."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; timestamped readings; test report; production schedule; baseline study"
     - protocol_id: cp_output_and_acceptance
       process_id: "system_integration_test_and_factory_release"
       flow_role: "Accepted system output, rejects, wastes, and direct releases"
       record_type: "Factory acceptance record, calibrated net-mass record, reject/rework log, waste manifest, and emission or service record"
       raw_fields: "configuration_id; bom_revision; lot_id; accepted_units; net_system_mass_kg; packaging_mass_kg; acceptance_test_id; reject_id; rework_action; waste_type; waste_mass_kg; treatment_route; substance; compartment; released_mass_kg"
-      collection_method: "Weigh accepted net hardware separately from packaging; link each unit or lot to acceptance tests; reconcile rejects and rework; collect waste and direct-release records by route and substance."
+      collection_method: "Weigh accepted net hardware separately from packaging; link each unit or lot to acceptance tests; reconcile rejects and rework; collect waste and direct-release records by route and substance. Sum accepted net mass by configuration; keep packaging separate; assign rejects, rework, waste, and releases to the causing lot before normalization."
       unit: "item and kg"
       frequency: "Every accepted lot, reject, waste shipment, and release event"
       temporal_coverage: "Full declared reporting period"
       site_scope: "Every integration and test site in scope"
-      aggregation_rule: "Sum accepted net mass by configuration; keep packaging separate; assign rejects, rework, waste, and releases to the causing lot before normalization."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; signed acceptance report; serial/lot trace; reject disposition; waste transfer note; permit or service calculation"
   calculation_rules:
     - id: calc_configuration_bom_mass
@@ -646,19 +646,19 @@ data_sources:
     used_for: "Peer-reviewed evidence that data-centre equipment inventories are multi-asset and that server types are not interchangeable without performance-, service-, and storage-capacity-normalized comparison."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e816b80cbf356377f6573976644c6ff6eeeefde2b26fad0771b4a230e3e7a89e"
+  source_sha256: "sha256:40f7cbfbed5cb6de361a7ebda1347c2f9d47f8758d1b039c077d6bd0852dad17"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7713"
+    - unit_id: "normative_7759"
       family: "system_boundary"
       span:
         start:
-          offset: 7713
-          line: 61
+          offset: 7759
+          line: 63
           column: 1
         end:
-          offset: 11604
-          line: 83
+          offset: 11650
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt at the integration boundary of the actual configuration-controlled hardware, subassemblies, consumables, and packaging, each with quantity and upstream dataset identity; technology-specific in-house component processes are linked upstream when applicable. |\n| starting_condition_role | Cradle-to-factory-gate foreground production start for system integration, testing, and release; purchased hardware carries upstream production burdens. |\n| product_classification_scope | Complete ADP systems delivered as configured combinations of units. CPC 45240 is mapping context, not authority to include a single machine, standalone unit, part, or peripheral. |\n| recursive_input_rule | If an input is already a complete ADP system in this same semantic category, record it once with its upstream system dataset and model only the additional foreground integration or modification. Do not recursively explode or reapply this PCR to the same system input. |\n| upstream_dataset_requirement | Every materially distinct BOM line or disclosed aggregation shall use a product-, technology-, geography-, and time-representative upstream dataset. A generic single-server, desktop, or peripheral dataset cannot stand in for the complete system or for unrelated BOM classes. |\n| disclosure | Declare configuration ID, BOM revision, included and excluded delivered hardware, net product and packaging masses, production site and period, upstream-data coverage, in-house versus purchased component treatment, test profile, allocation basis, cut-offs, and any downstream stages excluded. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_complete_system_delivery` | reference product and foreground boundary | Include the actual delivered configuration through integration, configuration, acceptance testing, attributable rework, packaging where supplied, and factory-gate release. The output is the complete system, not one constituent unit. | `unsd-cpc-45240`; `itu-t-l1410-2024`; `energy-star-computer-servers-v4-2023` |\n| `boundary_no_single_device_proxy` | category coverage | Reject a dataset that uses one server, desktop, storage unit, display, printer, network unit, or other peripheral as the reference or inventory proxy for the complete ADP system. | `unsd-cpc-45240`; `energy-star-computer-servers-v4-2023`; `smith-mann-lal-2026` |\n| `boundary_component_and_assembly_coverage` | purchased and in-house hardware | Consider raw-material acquisition, component or parts production, and assembly for every applicable hardware class. Represent purchased items with upstream datasets and separately model technology-specific in-house production. | `itu-t-l1410-2024`; `eu-2019-424-consolidated` |\n| `boundary_included_hardware_test` | rack, power, cooling, I/O, and peripherals | Include hardware only when the configuration-controlled BOM and delivery contract place it inside the finished system. Exclude general customer-site or data-centre infrastructure and separately sold peripherals. | `energy-star-computer-servers-v4-2023`; `eu-2019-424-consolidated` |\n| `boundary_downstream_stages` | distribution, installation, use, maintenance, refurbishment, and end-of-life | Exclude post-factory-gate stages from this production dataset and add them as separate downstream processes with system-specific service, lifetime, utilisation, energy, maintenance, and end-of-life scenarios. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n| `boundary_cutoff_disclosure` | all foreground and upstream flows | Avoid cut-offs where practicable. Any excluded process or flow shall be identified, justified for mass, energy, and environmental significance, and tested for cumulative and configuration-dependent effects. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n\n"
       headings:
@@ -677,12 +677,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7713
-              line: 61
+              offset: 7759
+              line: 63
               column: 1
             end:
-              offset: 7734
-              line: 61
+              offset: 7780
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -697,16 +697,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25606"
+    - unit_id: "normative_25385"
       family: "allocation"
       span:
         start:
-          offset: 25606
-          line: 304
+          offset: 25385
+          line: 308
           column: 1
         end:
-          offset: 27197
-          line: 313
+          offset: 26976
+          line: 317
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | shared integration, testing, rework, and packaging operations | Prefer separate meters, production orders, test-bench logs, and material issues for each configuration or homogeneous production lot so allocation is avoided. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n| `allocation_causal_shared_resources` | unavoidable shared factory inputs and emissions | When subdivision is not possible, use a documented physical driver that causes the burden, such as test-bench time and measured power, machine time, handled mass, or packaging count. Economic allocation is allowed only when no defensible physical relationship exists and its effect is disclosed. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n| `allocation_rework_and_rejects` | rework, retest, rejects, and scrap | Assign rework and retest to the configuration and lot that caused them. Allocate common scrap handling by measured waste mass and treatment route; do not credit recycling revenue inside the foreground production quantity. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n| `allocation_family_configuration_mix` | product-family or production-mix result | Build the result from separate configuration inventories weighted by actual accepted production or shipments for the declared period. A single server or one representative configuration cannot absorb the burdens of the family. | `energy-star-computer-servers-v4-2023`; `eu-2019-424-consolidated`; `smith-mann-lal-2026` |\n\n"
       headings:
@@ -725,12 +725,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25606
-              line: 304
+              offset: 25385
+              line: 308
               column: 1
             end:
-              offset: 25646
-              line: 304
+              offset: 25425
+              line: 308
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -745,16 +745,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36182"
+    - unit_id: "normative_36199"
       family: "validation"
       span:
         start:
-          offset: 36182
-          line: 344
+          offset: 36199
+          line: 350
           column: 1
         end:
-          offset: 38799
-          line: 357
+          offset: 38816
+          line: 363
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow_identity` | reference output | The product flow UUID shall be `5476c8d0-2b87-4bb4-8024-ec5c7e3213b4`, a state-code-100 Product flow classified to CPC 45240, with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. | `unsd-cpc-45240` |\n| `validate_complete_configuration` | reference product metadata | Fail if configuration ID, BOM revision, required hardware-class disclosure, net hardware mass, packaging boundary, factory-gate geography, production period, or acceptance-test basis is missing. | `energy-star-computer-servers-v4-2023`; `eu-2019-424-consolidated` |\n| `validate_no_single_device_proxy` | product scope and inventory | Fail if one server, desktop, storage unit, monitor, printer, network unit, or peripheral is used to represent the entire delivered ADP system or if a system-family result lacks configuration weighting. | `unsd-cpc-45240`; `energy-star-computer-servers-v4-2023`; `smith-mann-lal-2026` |\n| `validate_bom_and_mass_balance` | hardware inputs and accepted output | Fail if the delivered BOM is not reconciled by hardware class to accepted net output, rejects, waste, returns, and direct material releases, or if an unexplained residual is silently scaled away. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n| `validate_upstream_coverage` | purchased inputs | Fail if a materially distinct BOM class lacks an upstream dataset or explicit gap, or if an unrelated generic device dataset substitutes for configuration-specific hardware. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n| `validate_stage_energy_and_test_profile` | integration and acceptance testing | Fail if energy records cannot be linked to site, time interval, configuration, accepted output, and test profile, or if shared energy lacks a documented causal allocation. | `itu-t-l1410-2024`; `energy-star-computer-servers-v4-2023` |\n| `validate_boundary_and_cutoffs` | foreground and downstream scope | Fail if included delivery hardware, in-house component processes, packaging, downstream exclusions, or cut-offs are undisclosed; flag cumulative or environmentally significant exclusions for review. | `itu-t-l1410-2024`; `ec-pef-2021-2279` |\n| `validate_mass_not_functional_comparison` | interpretation | Fail any claim of cross-system environmental superiority based only on kg-normalized results unless equivalent service, capacity, performance, utilisation, and lifetime are separately established. | `itu-t-l1410-2024`; `smith-mann-lal-2026` |\n\n"
       headings:
@@ -773,12 +773,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36182
-              line: 344
+              offset: 36199
+              line: 350
               column: 1
             end:
-              offset: 36204
-              line: 344
+              offset: 36221
+              line: 350
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -797,285 +797,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_complete_system_delivery"
       identity_kind: "explicit"
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 9476
-          line: 76
+          offset: 9522
+          line: 78
           column: 1
         end:
-          offset: 9873
-          line: 76
+          offset: 9919
+          line: 78
           column: 398
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_no_single_device_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 9874
-          line: 77
+          offset: 9920
+          line: 79
           column: 1
         end:
-          offset: 10194
-          line: 77
+          offset: 10240
+          line: 79
           column: 321
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_component_and_assembly_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 10195
-          line: 78
+          offset: 10241
+          line: 80
           column: 1
         end:
-          offset: 10553
-          line: 78
+          offset: 10599
+          line: 80
           column: 359
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_included_hardware_test"
       identity_kind: "explicit"
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 10554
-          line: 79
+          offset: 10600
+          line: 81
           column: 1
         end:
-          offset: 10919
-          line: 79
+          offset: 10965
+          line: 81
           column: 366
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_downstream_stages"
       identity_kind: "explicit"
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 10920
-          line: 80
+          offset: 10966
+          line: 82
           column: 1
         end:
-          offset: 11283
-          line: 80
+          offset: 11329
+          line: 82
           column: 364
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 11284
-          line: 81
+          offset: 11330
+          line: 83
           column: 1
         end:
-          offset: 11602
-          line: 81
+          offset: 11648
+          line: 83
           column: 319
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_25606"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 25719
-          line: 308
+          offset: 25498
+          line: 312
           column: 1
         end:
-          offset: 26022
-          line: 308
+          offset: 25801
+          line: 312
           column: 304
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal_shared_resources"
       identity_kind: "explicit"
-      unit_id: "normative_25606"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 26023
-          line: 309
+          offset: 25802
+          line: 313
           column: 1
         end:
-          offset: 26452
-          line: 309
+          offset: 26231
+          line: 313
           column: 430
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_25606"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 26453
-          line: 310
+          offset: 26232
+          line: 314
           column: 1
         end:
-          offset: 26790
-          line: 310
+          offset: 26569
+          line: 314
           column: 338
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_family_configuration_mix"
       identity_kind: "explicit"
-      unit_id: "normative_25606"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 26791
-          line: 311
+          offset: 26570
+          line: 315
           column: 1
         end:
-          offset: 27195
-          line: 311
+          offset: 26974
+          line: 315
           column: 405
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 36277
-          line: 348
+          offset: 36294
+          line: 354
           column: 1
         end:
-          offset: 36593
-          line: 348
+          offset: 36610
+          line: 354
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "validate_complete_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 36594
-          line: 349
+          offset: 36611
+          line: 355
           column: 1
         end:
-          offset: 36926
-          line: 349
+          offset: 36943
+          line: 355
           column: 333
     - pointer: "/validation_rules/2"
       rule_id: "validate_no_single_device_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 36927
-          line: 350
+          offset: 36944
+          line: 356
           column: 1
         end:
-          offset: 37280
-          line: 350
+          offset: 37297
+          line: 356
           column: 354
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 37281
-          line: 351
+          offset: 37298
+          line: 357
           column: 1
         end:
-          offset: 37593
-          line: 351
+          offset: 37610
+          line: 357
           column: 313
     - pointer: "/validation_rules/4"
       rule_id: "validate_upstream_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 37594
-          line: 352
+          offset: 37611
+          line: 358
           column: 1
         end:
-          offset: 37862
-          line: 352
+          offset: 37879
+          line: 358
           column: 269
     - pointer: "/validation_rules/5"
       rule_id: "validate_stage_energy_and_test_profile"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 37863
-          line: 353
+          offset: 37880
+          line: 359
           column: 1
         end:
-          offset: 38179
-          line: 353
+          offset: 38196
+          line: 359
           column: 317
     - pointer: "/validation_rules/6"
       rule_id: "validate_boundary_and_cutoffs"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 38180
-          line: 354
+          offset: 38197
+          line: 360
           column: 1
         end:
-          offset: 38491
-          line: 354
+          offset: 38508
+          line: 360
           column: 312
     - pointer: "/validation_rules/7"
       rule_id: "validate_mass_not_functional_comparison"
       identity_kind: "explicit"
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 38492
-          line: 355
+          offset: 38509
+          line: 361
           column: 1
         end:
-          offset: 38797
-          line: 355
+          offset: 38814
+          line: 361
           column: 306
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 7713
-          line: 61
+          offset: 7759
+          line: 63
           column: 1
         end:
-          offset: 7734
-          line: 61
+          offset: 7780
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7713"
+      unit_id: "normative_7759"
       source_span:
         start:
-          offset: 7762
-          line: 65
+          offset: 7808
+          line: 67
           column: 1
         end:
-          offset: 9403
-          line: 72
+          offset: 9449
+          line: 74
           column: 310
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25606"
+      unit_id: "normative_25385"
       source_span:
         start:
-          offset: 25606
-          line: 304
+          offset: 25385
+          line: 308
           column: 1
         end:
-          offset: 25646
-          line: 304
+          offset: 25425
+          line: 308
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36182"
+      unit_id: "normative_36199"
       source_span:
         start:
-          offset: 36182
-          line: 344
+          offset: 36199
+          line: 350
           column: 1
         end:
-          offset: 36204
-          line: 344
+          offset: 36221
+          line: 350
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1084,5 +1084,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e816b80cbf356377f6573976644c6ff6eeeefde2b26fad0771b4a230e3e7a89e"
-  generated_content_sha256: "sha256:793616aa1fbe25995b8e84105a4deed742312e283f57d9dbe99474032af7bb29"
+    sha256: "sha256:40f7cbfbed5cb6de361a7ebda1347c2f9d47f8758d1b039c077d6bd0852dad17"
+  generated_content_sha256: "sha256:b20db889bc63cd52fee8329961a534061f69e96665cbc5cc5f9574385bfa59ca"

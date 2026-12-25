@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格产品 |
 | How well | 满足所声明的几何、组成、光学性能、涂层或层压结构、装配和验收规范 |
 | How long or cycle | 一次出厂生产输出；使用阶段寿命不在范围内 |
-| reference_flow_link | 实例化适用路线的输出行；代表性链接为 `fibre_saleable_product` |
+| reference_flow_link | `fibre_saleable_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 带涂层石英玻璃光纤 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品族和准确产品名称；玻璃、聚合物、晶体或金属的组成与牌号；尺寸和净质量换算；适用的光学衰减、透射、反射、偏振、折射率、波前或表面质量规范；涂层、层压、缓冲层、护套和装配状态；生产技术；地理范围；参考期；出厂验收收率 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。非光纤产品必须用其准确路线输出标识替换代表性显示名称，同时保留质量属性和所有适用限定信息；这不会形成另一个 PCR 参考流对象。
+
+产品及交付条件　实例化适用路线的输出行；代表性链接为 `fibre_saleable_product`
+
+计量口径　1 kg 净合格产品
 
 ## 4. 计量与单位规则
 
@@ -100,13 +104,15 @@ sync_with: pcr.en-US.md
 
 记录投入拉丝的预制棒质量，包括实测余棒变化。
 
+原始记录基准　每 1 kg 合格带涂层光纤。
+
 - 选定流：高纯熔融石英光纤预制棒
 - 流属性/单位：Mass / kg
 - 数量规则：实测预制棒消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格带涂层光纤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_drawing_records`
 - 来源：`foa-optical-fiber-manufacturing`
@@ -115,13 +121,15 @@ sync_with: pcr.en-US.md
 
 配方不同的树脂在实例化数据中必须分成不同交换；本行表示所声明的涂覆树脂。
 
+原始记录基准　每 1 kg 合格带涂层光纤。
+
 - 选定流：光纤用紫外固化丙烯酸酯涂覆树脂
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用量减可回收退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格带涂层光纤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_drawing_records`
 - 来源：`foa-optical-fiber-manufacturing`
@@ -130,13 +138,15 @@ sync_with: pcr.en-US.md
 
 记录本过程炉体、冷却、涂层固化、收线和在线检验的计量电力。
 
+原始记录基准　每 1 kg 合格带涂层光纤。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格带涂层光纤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_drawing_records`
 - 来源：`foa-optical-fiber-manufacturing`
@@ -147,11 +157,15 @@ sync_with: pcr.en-US.md
 
 ###### 合格带涂层石英玻璃光纤（`fibre_saleable_product`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 只记录通过所声明光学、几何和筛选强度验收要求的光纤。
+
+产出计量　实测合格产品输出质量。
 
 - 选定流：带涂层石英玻璃光纤
 - 流属性/单位：Mass / kg
-- 数量规则：实测合格产品输出质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
 - 归一化基准：每 1 kg 参考流
@@ -166,13 +180,15 @@ sync_with: pcr.en-US.md
 
 记录作为所声明复合废料离开过程的拒收或开机光纤。
 
+原始记录基准　每 1 kg 合格带涂层光纤。
+
 - 选定流：光纤拉丝及固化涂层废料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转出过程的废料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格带涂层光纤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_drawing_records`
 - 来源：`foa-optical-fiber-manufacturing`
@@ -187,13 +203,15 @@ sync_with: pcr.en-US.md
 
 依据递归投入规则，将接收的带涂层光纤作为技术圈产品投入记录一次。
 
+原始记录基准　每 1 kg 合格光纤束或光缆输出。
+
 - 选定流：带涂层石英玻璃光纤
 - 流属性/单位：Mass / kg
 - 数量规则：实测带涂层光纤消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格光纤束或光缆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_cabling_records`
 - 来源：`foa-fiber-optic-cables`
@@ -202,13 +220,15 @@ sync_with: pcr.en-US.md
 
 仅在实施护套加工时记录所声明聚乙烯护套料；无护套光纤束不适用本行。
 
+原始记录基准　每 1 kg 合格带护套光缆输出。
+
 - 选定流：光缆用聚乙烯护套料
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用量减可回收退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格带护套光缆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_cabling_records`
 - 来源：`foa-fiber-optic-cables`
@@ -217,13 +237,15 @@ sync_with: pcr.en-US.md
 
 记录所选路线中缓冲、集合、挤出、收卷和检验的计量电力。
 
+原始记录基准　每 1 kg 合格光纤束或光缆输出。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格光纤束或光缆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_cabling_records`
 - 来源：`foa-fiber-optic-cables`
@@ -241,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测合格光纤束输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 光纤束参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_cabling_records`
@@ -256,7 +278,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测合格光缆输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 光缆参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_cabling_records`
@@ -268,13 +290,15 @@ sync_with: pcr.en-US.md
 
 记录离开成缆过程的实测聚乙烯富集护套边角料。
 
+原始记录基准　每 1 kg 合格带护套光缆输出。
+
 - 选定流：光缆护套边角料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转出过程的护套边角料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格带护套光缆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_cabling_records`
 - 来源：`foa-fiber-optic-cables`
@@ -289,13 +313,15 @@ sync_with: pcr.en-US.md
 
 记录投入溶胀、染色、交联和拉伸的 PVA 膜。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：聚乙烯醇偏振膜
 - 流属性/单位：Mass / kg
 - 数量规则：实测 PVA 膜消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -304,13 +330,15 @@ sync_with: pcr.en-US.md
 
 记录投入所声明染色浴的单质碘；其他二向色染料必须实例化为单独交换。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：单质碘
 - 流属性/单位：Mass / kg
 - 数量规则：实测碘补加消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -319,13 +347,15 @@ sync_with: pcr.en-US.md
 
 记录配液前硼酸产品质量，并披露浴液浓度。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：硼酸，无水，粉末 `c3db6e91-34b8-4748-993b-3dec963167fe`
 - 流属性/单位：Mass / kg
 - 数量规则：实测硼酸补加消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -334,13 +364,15 @@ sync_with: pcr.en-US.md
 
 记录层压至 PVA 偏振层的 TAC 保护膜。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：三醋酸纤维素保护膜
 - 流属性/单位：Mass / kg
 - 数量规则：实测 TAC 膜消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -349,13 +381,15 @@ sync_with: pcr.en-US.md
 
 记录进入溶胀、配浴、清洗和设备清洁的新鲜工艺用水。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：实测工艺用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -364,13 +398,15 @@ sync_with: pcr.en-US.md
 
 记录薄膜输送、拉伸、干燥、层压和检验的计量电力。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -400,13 +436,15 @@ sync_with: pcr.en-US.md
 
 记录现场处理前含有染浴和漂洗碘损失的水相废物流。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：含碘偏振工艺废水
 - 流属性/单位：Mass / kg
 - 数量规则：实测转出过程的废水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -415,13 +453,15 @@ sync_with: pcr.en-US.md
 
 将复合膜边角料和拒收层压膜与包装废物分开记录。
 
+原始记录基准　每 1 kg 合格偏振产品。
+
 - 选定流：PVA/TAC 偏振膜边角料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转出过程的薄膜边角料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格偏振产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polarizer_records`
 - 来源：`yan-et-al-2026-pva-dye-films`
@@ -436,13 +476,15 @@ sync_with: pcr.en-US.md
 
 记录进入成形或铣磨的光学玻璃压制毛坯质量。
 
+原始记录基准　每 1 kg 合格经加工光学元件。
+
 - 选定流：光学玻璃毛坯 `a68c2948-174f-4e17-a3ee-f2b289d50d18`
 - 流属性/单位：Mass / kg
 - 数量规则：实测毛坯消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格经加工光学元件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_records`
 - 来源：`anderson-burge-optical-fabrication`
@@ -451,13 +493,15 @@ sync_with: pcr.en-US.md
 
 记录用于配制或补加抛光浆料的氧化铈产品质量。
 
+原始记录基准　每 1 kg 合格经加工光学元件。
+
 - 选定流：氧化铈 `b23ee368-01e2-4fcd-8e8f-e8115ee04555`
 - 流属性/单位：Mass / kg
 - 数量规则：实测氧化铈消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格经加工光学元件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_records`
 - 来源：`anderson-burge-optical-fabrication`
@@ -466,13 +510,15 @@ sync_with: pcr.en-US.md
 
 仅当所声明镀膜配方使用氟化镁时记录。
 
+原始记录基准　每 1 kg 合格带涂层光学元件。
+
 - 选定流：氟化镁 `93bc64cc-df82-4a13-aa0f-9f05cb4b40c9`
 - 流属性/单位：Mass / kg
 - 数量规则：实测镀膜材料消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格带涂层光学元件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_records`
 - 来源：`anderson-burge-optical-fabrication`
@@ -481,13 +527,15 @@ sync_with: pcr.en-US.md
 
 仅在声明反射镀膜路线时记录高纯铝。
 
+原始记录基准　每 1 kg 合格镀膜反射镜输出。
+
 - 选定流：高纯铝反射镜蒸镀材料
 - 流属性/单位：Mass / kg
 - 数量规则：实测蒸镀材料消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镀膜反射镜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_records`
 - 来源：`anderson-burge-optical-fabrication`
@@ -496,13 +544,15 @@ sync_with: pcr.en-US.md
 
 记录进入研磨、浆料配制、漂洗和清洁的新鲜工艺用水。
 
+原始记录基准　每 1 kg 合格经加工光学元件。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：实测工艺用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格经加工光学元件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_records`
 - 来源：`anderson-burge-optical-fabrication`
@@ -511,13 +561,15 @@ sync_with: pcr.en-US.md
 
 记录所选路线中成形、研磨、抛光、清洗、镀膜、胶合和检验的计量电力。
 
+原始记录基准　每 1 kg 合格经加工光学元件。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分配后的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格经加工光学元件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_records`
 - 来源：`anderson-burge-optical-fabrication`
@@ -547,13 +599,15 @@ sync_with: pcr.en-US.md
 
 记录现场处理前含玻璃颗粒和废抛光材料的水相浆料废物。
 
+原始记录基准　每 1 kg 合格经加工光学元件。
+
 - 选定流：光学玻璃研磨抛光污泥
 - 流属性/单位：Mass / kg
 - 数量规则：实测转出过程的污泥量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格经加工光学元件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_records`
 - 来源：`anderson-burge-optical-fabrication`
@@ -573,10 +627,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fibre_drawing_records` | `fibre_drawing` | 所列全部光纤拉丝交换 | 采购领用、电表、生产拒收和废物转移记录 | 预制棒质量；树脂领退；kWh；合格长度和质量；废料质量；批次与规范 | 核对经校准电表、秤、库存领用和批次记录 | kg; m; kWh; MJ | 每批或连续计量并按月核对 | 有代表性的连续 12 个月或完整较短活动 | 报告场址全部范围内拉丝线 | 按产品规范求和，换算为质量，分配共用数量后除以合格输出 kg | 校准、发票、库存核对、验收和废物联单 |
-| `cp_fibre_cabling_records` | `fibre_cabling` | 所列全部成束成缆交换 | 材料领用、电表、生产和废物转移记录 | 光纤质量；护套料领退；kWh；合格光纤束质量；合格光缆质量；边角料质量；构造 | 按构造和生产线核对材料与能源记录 | kg; m; kWh; MJ | 每批或连续计量并按月核对 | 有代表性的连续 12 个月或完整较短活动 | 全部范围内成束和成缆线 | 光纤束和光缆产出分开，分配共用数量后除以适用合格输出 kg | 校准、库存核对、构造、验收和废物记录 |
-| `cp_polarizer_records` | `polarizer_fabrication` | 所列全部偏振产品交换 | 薄膜领用、配浴、水电表、生产、废水和边角料记录 | PVA、碘、硼酸、TAC、水、kWh、合格面积和质量、废水质量、边角料质量、结构 | 核对卷材、浴液、电表、秤和废物记录 | kg; m2; kWh; MJ | 每卷或每槽；电表按月 | 有代表性的连续 12 个月或完整较短活动 | 全部范围内偏振产品线 | 按同结构批次证据把合格面积换算为质量，分配共用数量后除以合格 kg | 卷材谱系、配浴记录、电表校准、验收和废物记录 |
-| `cp_optical_element_records` | `optical_element_fabrication` | 所列全部光学元件交换 | 毛坯和材料领用、水电表、生产、检验和污泥记录 | 毛坯质量；抛光和镀膜材料；水；kWh；合格件数和质量；污泥质量；光学规范 | 核对批次流转卡、领用、电表、秤和检验放行 | kg; item; kWh; MJ | 每批；连续电表按月 | 有代表性的连续 12 个月或完整较短活动 | 全部范围内加工单元 | 按整批或有记录样本称量把件数换算为质量，分配共用数量后除以合格 kg | 批次谱系、校准、材料核对、光学检验和废物记录 |
+| `cp_fibre_drawing_records` | `fibre_drawing` | 所列全部光纤拉丝交换 | 采购领用、电表、生产拒收和废物转移记录 | 预制棒质量；树脂领退；kWh；合格长度和质量；废料质量；批次与规范 | 核对经校准电表、秤、库存领用和批次记录。按产品规范求和，换算为质量，分配共用数量后除以合格输出 kg | kg; m; kWh; MJ | 每批或连续计量并按月核对 | 有代表性的连续 12 个月或完整较短活动 | 报告场址全部范围内拉丝线 | 每 1 kg 参考流 | 校准、发票、库存核对、验收和废物联单 |
+| `cp_fibre_cabling_records` | `fibre_cabling` | 所列全部成束成缆交换 | 材料领用、电表、生产和废物转移记录 | 光纤质量；护套料领退；kWh；合格光纤束质量；合格光缆质量；边角料质量；构造 | 按构造和生产线核对材料与能源记录。光纤束和光缆产出分开，分配共用数量后除以适用合格输出 kg | kg; m; kWh; MJ | 每批或连续计量并按月核对 | 有代表性的连续 12 个月或完整较短活动 | 全部范围内成束和成缆线 | 每 1 kg 参考流 | 校准、库存核对、构造、验收和废物记录 |
+| `cp_polarizer_records` | `polarizer_fabrication` | 所列全部偏振产品交换 | 薄膜领用、配浴、水电表、生产、废水和边角料记录 | PVA、碘、硼酸、TAC、水、kWh、合格面积和质量、废水质量、边角料质量、结构 | 核对卷材、浴液、电表、秤和废物记录。按同结构批次证据把合格面积换算为质量，分配共用数量后除以合格 kg | kg; m2; kWh; MJ | 每卷或每槽；电表按月 | 有代表性的连续 12 个月或完整较短活动 | 全部范围内偏振产品线 | 每 1 kg 参考流 | 卷材谱系、配浴记录、电表校准、验收和废物记录 |
+| `cp_optical_element_records` | `optical_element_fabrication` | 所列全部光学元件交换 | 毛坯和材料领用、水电表、生产、检验和污泥记录 | 毛坯质量；抛光和镀膜材料；水；kWh；合格件数和质量；污泥质量；光学规范 | 核对批次流转卡、领用、电表、秤和检验放行。按整批或有记录样本称量把件数换算为质量，分配共用数量后除以合格 kg | kg; item; kWh; MJ | 每批；连续电表按月 | 有代表性的连续 12 个月或完整较短活动 | 全部范围内加工单元 | 每 1 kg 参考流 | 批次谱系、校准、材料核对、光学检验和废物记录 |
 
 ### 计算规则
 
@@ -587,6 +641,8 @@ sync_with: pcr.en-US.md
 | `calc_length_mass` | 光纤、光纤束和光缆输出 | kg = 实测长度 × 同批实测单位长度质量，并与秤量总值核对 | 长度；kg/m；秤量总值 | 合格质量 |  |
 | `calc_area_mass` | 偏振产品 | kg = 合格面积 × 同结构实测面密度，并与卷材质量核对 | 合格 m2；kg/m2；卷材质量 | 合格质量 |  |
 | `calc_count_mass` | 经加工光学元件 | 有整批质量时直接采用，否则 kg = 合格件数 × 代表性合格件质量 | 件数；取样方案；单件或整批质量 | 合格质量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 按交付形态选择 fibre_saleable_product、fibre_bundle_saleable_product、cable_saleable_product、polarizer_saleable_product 或 optical_saleable_product。用于制束或成缆的纤维仍为中间品。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

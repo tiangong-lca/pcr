@@ -37,7 +37,7 @@ The PCR excludes alumina as a product, aluminium powders and flakes, rolled, ext
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Unwrought aluminium |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,12 +96,14 @@ The foreground system includes liquid-metal receipt, holding, optional alloy adj
 
 Liquid aluminium enters from a separately modelled primary, secondary, or mixed production route. Its composition, temperature, mass, source, and route shares are retained with the foreground records.
 
+Source basis — per 1,000 kg conforming unwrought aluminium output.
+
 - Selected flow: Liquid aluminium
 - Flow property / unit: Mass / kg
 - Amount rule: measured liquid aluminium charged to holding and casting, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming unwrought aluminium output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_material_balance`
@@ -111,12 +113,14 @@ Liquid aluminium enters from a separately modelled primary, secondary, or mixed 
 
 Electricity crossing the foreground boundary is recorded independently from fuels and oxygen. Metered electricity covers the included holding, casting, cooling, and internal handling equipment.
 
+Source basis — per 1,000 kg conforming unwrought aluminium output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: metered electricity consumed by included foreground operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unwrought aluminium output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_electricity`
@@ -126,12 +130,14 @@ Electricity crossing the foreground boundary is recorded independently from fuel
 
 Natural gas is recorded only when fuel-fired holding, treatment, or casting equipment consumes it. Reference conditions and the meter boundary shall be declared.
 
+Source basis — per 1,000 kg conforming unwrought aluminium output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered gaseous natural gas consumed by included foreground equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unwrought aluminium output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_fuel_gases`
@@ -141,12 +147,14 @@ Natural gas is recorded only when fuel-fired holding, treatment, or casting equi
 
 Industrial oxygen is recorded only when oxygen-enriched or oxy-fuel combustion is used. It is not combined with combustion air or natural gas.
 
+Source basis — per 1,000 kg conforming unwrought aluminium output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered industrial oxygen supplied to included fuel-fired equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unwrought aluminium output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_fuel_gases`
@@ -156,12 +164,14 @@ Industrial oxygen is recorded only when oxygen-enriched or oxy-fuel combustion i
 
 Process water is recorded when it is supplied for direct cooling, equipment cooling, or another included foreground use. Recirculated internal water is not double counted.
 
+Source basis — per 1,000 kg conforming unwrought aluminium output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: net metered process-water input crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming unwrought aluminium output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_water`
@@ -179,12 +189,14 @@ Process water is recorded when it is supplied for direct cooling, equipment cool
 
 The reference product is the net solid cast aluminium or aluminium-alloy primary form that meets the declared product specification at the facility gate.
 
+Output measurement — weighed net conforming product output.
+
 - Selected flow: Unwrought aluminium
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: weighed net conforming product output
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_material_balance`
@@ -196,12 +208,14 @@ The reference product is the net solid cast aluminium or aluminium-alloy primary
 
 Aluminium dross is recorded as a waste output only when it leaves the foreground system for treatment, disposal, or recovery. Internally returned metal is recorded in the material balance and is not counted as an external waste flow.
 
+Source basis — per 1,000 kg conforming unwrought aluminium output.
+
 - Selected flow: Aluminium dross
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: weighed aluminium dross exported from the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming unwrought aluminium output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casting_material_balance`
@@ -213,12 +227,14 @@ Aluminium dross is recorded as a waste output only when it leaves the foreground
 
 Only fossil carbon dioxide emitted directly by fuel combustion in the included foreground equipment is recorded here. Upstream electricity and fuel-supply emissions remain in linked upstream datasets.
 
+Source basis — per 1,000 kg conforming unwrought aluminium output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: calculated from foreground fuel consumption and a documented facility-approved carbon-content and oxidation factor, or measured directly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming unwrought aluminium output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_casting_combustion_emissions`
@@ -237,15 +253,17 @@ Additional actual atomic material, energy, waste, and elementary exchanges shall
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_casting_material_balance` | `unwrought_casting` | liquid metal, conforming output, dross, stock change, internal returns | weighbridge, batch, inventory, and quality-release records | input mass; output mass; dross mass; return mass; opening and closing stock; alloy or purity; cast form; accepted and rejected mass | calibrated weighing reconciled to batch and accounting-period stock | kg | each batch, aggregated monthly and annually | representative consecutive 12-month period or declared campaign | all included holding and casting lines | sum by grade and route, reconcile stock change, then normalize to conforming output | calibration certificates; batch tickets; inventory reconciliation; quality-release records |
-| `cp_casting_electricity` | `unwrought_casting` | electricity | utility and submeter records | meter id; opening and closing reading; import; export; allocation key; downtime | calibrated meter reading | kWh | continuous or monthly | same period as product output | all included equipment and common utilities | net imports minus documented exports, allocated after subdivision, then normalized | invoices; meter calibration; submeter coverage map |
-| `cp_casting_fuel_gases` | `unwrought_casting` | natural gas and industrial oxygen | supplier invoice and calibrated meter records | separate gas volumes; temperature; pressure; moisture basis; meter id; equipment; operating hours | separate calibrated meters or reconciled supplier records | m3 | batch or monthly | same period as product output | all included fuel-fired equipment | convert each gas separately to declared reference conditions and normalize | invoices; calibration; reference-condition calculation; equipment log |
-| `cp_casting_water` | `unwrought_casting` | process water | intake and discharge meter records | intake mass or volume; discharge; recirculation; source; use; density conversion | calibrated metering and water-balance reconciliation | kg | monthly | same period as product output | all included cooling and process-water users | calculate net boundary input, exclude internal recirculation, then normalize | meter calibration; water balance; density and conversion record |
-| `cp_casting_combustion_emissions` | `unwrought_casting` | direct fossil carbon dioxide | fuel records, supplier analysis, stack measurement, or approved factor record | fuel amount; carbon content; oxidation factor; measured CO2; method version | direct measurement or calculation from foreground fuel records | kg CO2 | batch or monthly | same period as product output | all included combustion sources | sum source-level direct emissions and normalize; exclude upstream supply emissions | measurement QA record or approved factor, supplier analysis, and calculation worksheet |
+| `cp_casting_material_balance` | `unwrought_casting` | liquid metal, conforming output, dross, stock change, internal returns | weighbridge, batch, inventory, and quality-release records | input mass; output mass; dross mass; return mass; opening and closing stock; alloy or purity; cast form; accepted and rejected mass | calibrated weighing reconciled to batch and accounting-period stock. sum by grade and route, reconcile stock change, then normalize to conforming output | kg | each batch, aggregated monthly and annually | representative consecutive 12-month period or declared campaign | all included holding and casting lines | per 1000 kg reference flow | calibration certificates; batch tickets; inventory reconciliation; quality-release records |
+| `cp_casting_electricity` | `unwrought_casting` | electricity | utility and submeter records | meter id; opening and closing reading; import; export; allocation key; downtime | calibrated meter reading. net imports minus documented exports, allocated after subdivision, then normalized | kWh | continuous or monthly | same period as product output | all included equipment and common utilities | per 1000 kg reference flow | invoices; meter calibration; submeter coverage map |
+| `cp_casting_fuel_gases` | `unwrought_casting` | natural gas and industrial oxygen | supplier invoice and calibrated meter records | separate gas volumes; temperature; pressure; moisture basis; meter id; equipment; operating hours | separate calibrated meters or reconciled supplier records. convert each gas separately to declared reference conditions and normalize | m3 | batch or monthly | same period as product output | all included fuel-fired equipment | per 1000 kg reference flow | invoices; calibration; reference-condition calculation; equipment log |
+| `cp_casting_water` | `unwrought_casting` | process water | intake and discharge meter records | intake mass or volume; discharge; recirculation; source; use; density conversion | calibrated metering and water-balance reconciliation. calculate net boundary input, exclude internal recirculation, then normalize | kg | monthly | same period as product output | all included cooling and process-water users | per 1000 kg reference flow | meter calibration; water balance; density and conversion record |
+| `cp_casting_combustion_emissions` | `unwrought_casting` | direct fossil carbon dioxide | fuel records, supplier analysis, stack measurement, or approved factor record | fuel amount; carbon content; oxidation factor; measured CO2; method version | direct measurement or calculation from foreground fuel records. sum source-level direct emissions and normalize; exclude upstream supply emissions | kg CO2 | batch or monthly | same period as product output | all included combustion sources | per 1000 kg reference flow | measurement QA record or approved factor, supplier analysis, and calculation worksheet |
 
 ### Calculation Rules
 

@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 制造声明单位：1 kg净打印机产品；披露该机型每台质量 |
 | How well | 声明分辨率、黑白/彩色能力、介质尺寸、双面功能和打印速度；通过该机型验收测试 |
 | How long or cycle | 一个制造周期至出厂放行；不假定使用寿命及打印页数 |
-| reference_flow_link | 清单行printer；每kg清单乘以实测kg/台得到每台结果；质量相等不代表功能等效 |
+| reference_flow_link | `printer` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 机型；激光曝光技术；单功能状态；彩色能力；分辨率；介质尺寸；打印速度及测试模式；双面配置；净kg/台；初始碳粉盒及装粉量；所含附件；独立包装质量；工厂及国家；报告期；外购组件边界 |
 
 前景数据包必须声明全部必需限定信息。净产品质量包含声明的随附碳粉盒及附件，但不含运输包装和测试用纸。
+
+按台报告时，将每 kg 清单乘以同配置打印机实测净质量（kg/台）。质量相等不代表功能等效。
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外购引擎跨越组装边界；依据已记录的组件覆盖称量净领用量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_bom`
@@ -115,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量单独外购的成品外壳，包括损耗；不得用树脂替代。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_bom`
@@ -131,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录控制板净领用质量；排除已计入引擎的电路板。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_bom`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录单独供应的完整电源质量及额定参数；排除与引擎清单重叠部分。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_bom`
@@ -163,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按每个实体碳粉盒记录声明装粉量及颜色。仅按实际配置汇总同类交换；区分随附初始碳粉盒与仅用于测试的消耗，并保留库存记录。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_bom`
@@ -179,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录发货领用的实际瓦楞纸箱质量；包装不计入产品净质量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_bom`
@@ -195,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量含复测在内的测试用纸消耗；保留纸张尺寸及定量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_factory`
@@ -208,10 +210,10 @@ sync_with: pcr.en-US.md
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 单位组：Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
-- 数量规则：计量组装、测试及包装电力，包含可归属的空闲和复测能耗；将kWh换算为MJ。
+- 数量规则：组装、测试和包装实测用电量（kWh，含可归属的待机和复测用电）乘 3.6 MJ/kWh，再除以合格打印机净质量（kg）。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_factory`
@@ -228,10 +230,10 @@ sync_with: pcr.en-US.md
 - 选定流：与数据处理机配套使用的激光打印机 `19a06db9-33d8-4f4d-b11a-3f43e6a4b2e1`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 单位组：Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：合格净产品质量除以同一合格净质量后为1 kg参考输出；保留实测kg/台。
+- 数量规则：1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_bom`
@@ -249,7 +251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量含残留碳粉的分类废弃测试纸；核对留样及纸张库存。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
@@ -265,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离厂的不可修复完整报废打印机；记录碳粉盒拆除情况及组成，排除内部返工。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格净打印机产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
@@ -285,9 +287,9 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_bom | assembly_test_pack | 组件输入及产品输出 | 物料清单及称量 | 零件号；配置；收货/领料/退库；组件质量；合格台数；产品净质量；初始装粉量 | 将序列号/物料版本关联校准称量与库存流转 | kg; item | 每批及每次物料版本变更 | 一个公开的代表性生产年度，或经论证的较短完整生产周期 | 声明工厂及供应商模块 | 净领料量除以合格净产品kg；避免嵌套物料重复 | 物料清单；校准；库存核对 |
-| cp_factory | assembly_test_pack | 电力及测试纸 | 电表及测试日志 | 电表起止kWh；机时与功率；空闲时段；测试纸张；面积；定量；配置；复测 | 产线及测试站分表；记录预热及复测周期；称量纸张 | kWh; h; W; kg | 每班及每次测试批次 | 与cp_bom同一时期 | 组装及测试站 | 汇总可归属的实际消耗后除以合格净kg | 电表校准；功率时间核对；测试设置 |
-| cp_waste | assembly_test_pack | 废纸及报废打印机 | 称量及废物转移记录 | 废物流身份；质量；碳粉含量；库存变化；回收/返工状态；接收方及处理路线 | 分类称量并核对处置文件 | kg | 每次转移及每月核对 | 与cp_bom同一时期 | 工厂废物出口 | 离厂质量除以合格净产品kg；排除内部返工转移 | 废物票据；接收记录；库存平衡 |
+| cp_bom | assembly_test_pack | 组件输入及产品输出 | 物料清单及称量 | 零件号；配置；收货/领料/退库；组件质量；合格台数；产品净质量；初始装粉量 | 将序列号/物料版本关联校准称量与库存流转。净领料量除以合格净产品kg；避免嵌套物料重复 | kg; item | 每批及每次物料版本变更 | 一个公开的代表性生产年度，或经论证的较短完整生产周期 | 声明工厂及供应商模块 | 每 1 kg 参考流 | 物料清单；校准；库存核对 |
+| cp_factory | assembly_test_pack | 电力及测试纸 | 电表及测试日志 | 电表起止kWh；机时与功率；空闲时段；测试纸张；面积；定量；配置；复测 | 产线及测试站分表；记录预热及复测周期；称量纸张。汇总可归属的实际消耗后除以合格净kg | kWh; h; W; kg | 每班及每次测试批次 | 与cp_bom同一时期 | 组装及测试站 | 每 1 kg 参考流 | 电表校准；功率时间核对；测试设置 |
+| cp_waste | assembly_test_pack | 废纸及报废打印机 | 称量及废物转移记录 | 废物流身份；质量；碳粉含量；库存变化；回收/返工状态；接收方及处理路线 | 分类称量并核对处置文件。离厂质量除以合格净产品kg；排除内部返工转移 | kg | 每次转移及每月核对 | 与cp_bom同一时期 | 工厂废物出口 | 每 1 kg 参考流 | 废物票据；接收记录；库存平衡 |
 
 ### 计算规则
 

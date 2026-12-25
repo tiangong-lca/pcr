@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of edible fish meal at the producing facility gate"
   how_well: "Conforming to the declared species/material composition, particle form, moisture condition, salt/smoke/additive status, packaging, storage condition, and applicable food-safety specification"
   how_long_or_cycle: "One production lot through release at the facility gate; shelf life is declared but no consumption duration is modelled"
-  reference_flow_link: "The reference flow is the packaged or declared bulk edible fish meal output from packaging_release"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_gate_rule
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative upstream datasets for fish raw material, transport to the facility, energy carriers, water/ice, ingredients, packaging, treatment services, and other purchased inputs."
   disclosure: "Declare excluded stages, outsourced operations, preservation route, cold-chain use, allocation events, co-products, waste destinations, and whether bulk or immediate packaging is represented."
 reference_flow_definition:
-  reference_amount: "1 kg net product mass"
+  reference_amount: "1"
   product_flow_ref:
     name: "Edible fish meal"
     uuid: "fa402946-6236-41bb-8a2d-f7890b2e75cf"
@@ -142,7 +142,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -170,7 +170,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -190,7 +190,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -210,7 +210,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -230,7 +230,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -256,14 +256,14 @@ process_inventory:
           name: "Prepared edible fish"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Calculate prepared edible material from measured accepted input, segregated rejects, and preparation losses."
+          description: "Calculate prepared edible material from measured accepted input, segregated rejects, and preparation losses. Source basis — per kg prepared material output."
           amount:
             expression: "accepted raw fish minus measured segregated preparation residuals, reconciled for retained ice/water"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared material output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_material_mass_balance
@@ -281,7 +281,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -299,14 +299,14 @@ process_inventory:
           name: "Prepared edible fish"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer the reconciled prepared material from receipt_preparation without adding upstream production a second time."
+          description: "Transfer the reconciled prepared material from receipt_preparation without adding upstream production a second time. Source basis — per kg dried stabilized material output."
           amount:
             expression: "transferred measured/calculated prepared mass"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dried stabilized material output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_material_mass_balance
@@ -325,7 +325,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -353,7 +353,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -381,7 +381,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -401,7 +401,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -427,7 +427,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -447,7 +447,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -467,7 +467,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -487,7 +487,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -505,7 +505,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -523,7 +523,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -543,7 +543,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -569,7 +569,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -587,7 +587,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -605,14 +605,14 @@ process_inventory:
           name: "Dried stabilized edible fish"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record output wet mass and moisture fraction after stabilization/drying; retain product-hold and release records."
+          description: "Record output wet mass and moisture fraction after stabilization/drying; retain product-hold and release records. Source basis — per kg dried stabilized material output."
           amount:
             expression: "Measured output mass with moisture test result"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dried stabilized material output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -630,7 +630,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -656,7 +656,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -682,7 +682,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -701,7 +701,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -719,7 +719,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -737,7 +737,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -755,7 +755,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -773,7 +773,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -791,7 +791,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -807,14 +807,14 @@ process_inventory:
           name: "Dried stabilized edible fish"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer measured dried material from stabilization_drying."
+          description: "Transfer measured dried material from stabilization_drying. Source basis — per kg bulk edible fish meal output."
           amount:
             expression: "transferred measured mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg bulk edible fish meal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -833,7 +833,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -853,7 +853,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -873,7 +873,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -893,14 +893,14 @@ process_inventory:
           flow_ref:
             uuid: "fa402946-6236-41bb-8a2d-f7890b2e75cf"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record bulk output mass, moisture, particle specification, and released or reworked status."
+          description: "Record bulk output mass, moisture, particle specification, and released or reworked status. Source basis — per kg bulk edible fish meal output."
           amount:
             expression: "Measured bulk output mass before immediate packaging"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg bulk edible fish meal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -918,7 +918,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -936,7 +936,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -954,7 +954,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -980,7 +980,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1000,7 +1000,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1028,7 +1028,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1048,7 +1048,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1066,7 +1066,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1084,7 +1084,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1104,7 +1104,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1132,7 +1132,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1152,7 +1152,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1172,7 +1172,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1190,7 +1190,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1208,7 +1208,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1228,13 +1228,13 @@ process_inventory:
           flow_ref:
             uuid: "fa402946-6236-41bb-8a2d-f7890b2e75cf"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference after product release, with net mass and required qualifiers recorded."
+          description: "This is the quantitative reference after product release, with net mass and required qualifiers recorded. Output measurement — exactly 1 kg net released product."
           amount:
-            expression: "exactly 1 kg net released product"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -1254,7 +1254,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1280,7 +1280,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1298,7 +1298,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1316,7 +1316,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released edible fish meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1334,14 +1334,14 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Record this supply only for Chinese low-voltage grid electricity used by on-site wastewater or residual treatment."
+          description: "Record this supply only for Chinese low-voltage grid electricity used by on-site wastewater or residual treatment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered electricity or documented allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1354,14 +1354,14 @@ process_inventory:
           flow_ref:
             uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Record this supply only for Chinese medium-voltage grid electricity used by on-site treatment."
+          description: "Record this supply only for Chinese medium-voltage grid electricity used by on-site treatment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered electricity or documented allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1374,14 +1374,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record new process water used to prepare treatment chemicals or wash on-site treatment equipment."
+          description: "Record new process water used to prepare treatment chemicals or wash on-site treatment equipment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered or purchased mass attributable to treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1394,14 +1394,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record steam used by on-site treatment only when the verified supply pressure is 11.0 MPaG."
+          description: "Record steam used by on-site treatment only when the verified supply pressure is 11.0 MPaG. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered or condensate-corrected steam mass attributable to treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1412,14 +1412,14 @@ process_inventory:
           name: "Industrial hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record hot water that crosses the treatment boundary as a supplied thermal product."
+          description: "Record hot water that crosses the treatment boundary as a supplied thermal product. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered supply mass and temperature difference converted to delivered energy"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1432,14 +1432,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record natural gas combusted by on-site treatment equipment."
+          description: "Record natural gas combusted by on-site treatment equipment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered mass or volume converted with measured density and declared net calorific value"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1452,14 +1452,14 @@ process_inventory:
           flow_ref:
             uuid: "3786072f-d3ce-4941-9249-ed5d346b21a6"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record LPG combusted by on-site treatment equipment."
+          description: "Record LPG combusted by on-site treatment equipment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered cylinder or bulk-tank issue reconciled to stock change"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1472,14 +1472,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record diesel oil consumed by on-site treatment equipment."
+          description: "Record diesel oil consumed by on-site treatment equipment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered tank issue reconciled to stock change"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1490,14 +1490,14 @@ process_inventory:
           name: "Heavy fuel oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record heavy fuel oil consumed by on-site treatment equipment."
+          description: "Record heavy fuel oil consumed by on-site treatment equipment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Metered tank issue reconciled to stock change"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1508,14 +1508,14 @@ process_inventory:
           name: "Untreated wood chips"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record untreated wood chips consumed by on-site thermal treatment equipment."
+          description: "Record untreated wood chips consumed by on-site thermal treatment equipment. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Measured as-received mass with moisture retained"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1526,14 +1526,14 @@ process_inventory:
           name: "Sodium hydroxide solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record sodium hydroxide solution used for pH control, with concentration retained."
+          description: "Record sodium hydroxide solution used for pH control, with concentration retained. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Purchased or stock-balanced solution mass with concentration recorded"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1544,14 +1544,14 @@ process_inventory:
           name: "Ferric chloride solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record ferric chloride solution used as coagulant, with concentration retained."
+          description: "Record ferric chloride solution used as coagulant, with concentration retained. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Purchased or stock-balanced solution mass with concentration recorded"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1562,14 +1562,14 @@ process_inventory:
           name: "Polyacrylamide flocculant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record polyacrylamide flocculant used in on-site treatment, with grade and concentration retained."
+          description: "Record polyacrylamide flocculant used in on-site treatment, with grade and concentration retained. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "Purchased or stock-balanced active-product mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1581,14 +1581,14 @@ process_inventory:
           name: "Fish-processing wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Transfer measured fish-processing wastewater from the producing processes without double counting."
+          description: "Transfer measured fish-processing wastewater from the producing processes without double counting. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured or reconciled transferred mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1599,14 +1599,14 @@ process_inventory:
           name: "Separated fish solids"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Transfer measured separated fish solids from the producing processes without double counting."
+          description: "Transfer measured separated fish solids from the producing processes without double counting. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured or reconciled transferred mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1621,14 +1621,14 @@ process_inventory:
           name: "Recovered fish oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record recovered fish oil only when it meets a documented product specification and leaves for beneficial use; apply the allocation rules."
+          description: "Record recovered fish oil only when it meets a documented product specification and leaves for beneficial use; apply the allocation rules. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured saleable output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1639,14 +1639,14 @@ process_inventory:
           name: "Concentrated fish solubles"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record concentrated fish solubles only when they meet a documented product specification and leave for beneficial use; apply the allocation rules."
+          description: "Record concentrated fish solubles only when they meet a documented product specification and leave for beneficial use; apply the allocation rules. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured saleable output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1658,14 +1658,14 @@ process_inventory:
           name: "Fish-processing wastewater-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dewatered or wet sludge mass and destination, and link the applicable external treatment dataset."
+          description: "Record dewatered or wet sludge mass and destination, and link the applicable external treatment dataset. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured dispatched mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1677,14 +1677,14 @@ process_inventory:
           name: "Methane, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report methane released from on-site biological treatment using monitoring or a retained calculation."
+          description: "Report methane released from on-site biological treatment using monitoring or a retained calculation. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured or calculated methane release"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emission_records
@@ -1695,14 +1695,14 @@ process_inventory:
           name: "Nitrous oxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report nitrous oxide released from on-site nitrogen treatment using monitoring or a retained calculation."
+          description: "Report nitrous oxide released from on-site nitrogen treatment using monitoring or a retained calculation. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured or calculated nitrous-oxide release"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emission_records
@@ -1713,14 +1713,14 @@ process_inventory:
           name: "Chemical oxygen demand, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report chemical oxygen demand in treated effluent from monitored concentration and discharge volume."
+          description: "Report chemical oxygen demand in treated effluent from monitored concentration and discharge volume. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured concentration multiplied by monitored discharge volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emission_records
@@ -1731,14 +1731,14 @@ process_inventory:
           name: "Total nitrogen, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report total nitrogen in treated effluent from monitored concentration and discharge volume."
+          description: "Report total nitrogen in treated effluent from monitored concentration and discharge volume. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured concentration multiplied by monitored discharge volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emission_records
@@ -1749,14 +1749,14 @@ process_inventory:
           name: "Total phosphorus, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report total phosphorus in treated effluent from monitored concentration and discharge volume."
+          description: "Report total phosphorus in treated effluent from monitored concentration and discharge volume. Source basis — per kg wastewater or residual handled."
           amount:
             expression: "measured concentration multiplied by monitored discharge volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg wastewater or residual handled"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emission_records
@@ -1790,96 +1790,96 @@ dataset_production:
       flow_role: "Raw material, intermediates, product, rejects, and residuals"
       record_type: "Weighbridge, scale, production, moisture, and disposition records"
       raw_fields: "lot_id; species/source; input_mass_kg; output_mass_kg; residual_mass_kg; moisture_fraction; destination; timestamp"
-      collection_method: "Calibrated weighing with lot reconciliation and retained moisture test"
+      collection_method: "Calibrated weighing with lot reconciliation and retained moisture test. Sum by lot and normalize released quantities to 1 kg net product; reconcile wet and dry matter separately"
       unit: "kg; mass fraction"
       frequency: "Each lot; daily reconciliation"
       temporal_coverage: "Representative continuous 12-month period or all lots for a shorter declared campaign"
       site_scope: "All foreground lines and outsourced steps attributed to the product"
-      aggregation_rule: "Sum by lot and normalize released quantities to 1 kg net product; reconcile wet and dry matter separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; laboratory result; lot release; reconciliation sign-off"
     - protocol_id: cp_utility_records
       process_id: "stabilization_drying_milling_finishing_wastewater_residuals"
       flow_role: "Water, electricity, fuel, steam, and heat"
       record_type: "Meter, invoice, fuel stock, and operating-hour records"
       raw_fields: "meter_id; opening; closing; unit; carrier; lot_or_period; allocation_driver; conversion_factor"
-      collection_method: "Prefer submetering; otherwise document a physical allocation driver"
+      collection_method: "Prefer submetering; otherwise document a physical allocation driver. Carrier-specific total divided by reconciled output; retain conversions"
       unit: "kg or m3; kWh; MJ; carrier unit"
       frequency: "Meter interval or monthly, matched to production"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "All foreground equipment and shared utilities"
-      aggregation_rule: "Carrier-specific total divided by reconciled output; retain conversions"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter verification; invoices; stock reconciliation; allocation worksheet"
     - protocol_id: cp_cold_chain_records
       process_id: "receipt_preparation_packaging_release"
       flow_role: "Ice, storage electricity, temperature, and duration"
       record_type: "Purchase, meter, temperature logger, and inventory records"
       raw_fields: "ice_mass_kg; electricity_kwh; storage_mass_kg; start_time; end_time; setpoint; measured_temperature"
-      collection_method: "Weigh ice; meter electricity; retain continuous or defined-interval temperature records"
+      collection_method: "Weigh ice; meter electricity; retain continuous or defined-interval temperature records. Allocate shared electricity by mass-time and temperature-zone where defensible"
       unit: "kg; kWh; h; degC"
       frequency: "Each lot plus meter interval"
       temporal_coverage: "All relevant storage within the reporting period"
       site_scope: "All foreground chilled/frozen receiving and storage serving the product"
-      aggregation_rule: "Allocate shared electricity by mass-time and temperature-zone where defensible"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale/meter checks; logger calibration; excursion log"
     - protocol_id: cp_ingredient_records
       process_id: "stabilization_drying"
       flow_role: "Salt, smoke treatment, and other ingredients/additives"
       record_type: "Batch sheet and stock issue"
       raw_fields: "material_id; supplier_lot; mass_kg; batch_id; purpose"
-      collection_method: "Weigh each charged material and reconcile stock"
+      collection_method: "Weigh each charged material and reconcile stock. Sum by material and normalize to released product"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "All batches in the reporting period"
       site_scope: "All declared formulations/routes"
-      aggregation_rule: "Sum by material and normalize to released product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; supplier specification; batch authorization"
     - protocol_id: cp_packaging_records
       process_id: "packaging_release"
       flow_role: "Immediate packaging"
       record_type: "Bill of materials, purchase, stock, and packing records"
       raw_fields: "material; unit_mass_kg; units_used; scrap_kg; returned_kg"
-      collection_method: "Weigh representative packaging units and reconcile issues"
+      collection_method: "Weigh representative packaging units and reconcile issues. Net issued packaging plus attributable scrap divided by released net product"
       unit: "kg"
       frequency: "Each packaging format; monthly reconciliation"
       temporal_coverage: "All formats in the reporting period"
       site_scope: "All immediate packaging at the reference gate"
-      aggregation_rule: "Net issued packaging plus attributable scrap divided by released net product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale record; bill of materials; stock reconciliation"
     - protocol_id: cp_waste_records
       process_id: "all_applicable_processes"
       flow_role: "Wastewater, residuals, treatment inputs, recovered outputs, and dispatched waste"
       record_type: "Meter, manifest, scale, laboratory, and destination records"
       raw_fields: "stream_id; mass_or_volume; moisture; destination; classification; treatment; recovered_product_status"
-      collection_method: "Measure by stream; document density conversion and product/waste decision"
+      collection_method: "Measure by stream; document density conversion and product/waste decision. Aggregate by stream and destination; normalize to reference flow or treatment output as specified"
       unit: "kg; m3; mass fraction"
       frequency: "Each transfer or meter interval"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "All foreground waste and recovery routes"
-      aggregation_rule: "Aggregate by stream and destination; normalize to reference flow or treatment output as specified"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter/scale checks; manifests; analyses; receiving documentation"
     - protocol_id: cp_emission_records
       process_id: "stabilization_drying_wastewater_residuals"
       flow_role: "Direct substance-specific releases"
       record_type: "Monitoring, permit, fuel analysis, and approved calculation records"
       raw_fields: "substance; compartment; measured_value; unit; flow_rate; operating_time; factor; source"
-      collection_method: "Use measured monitoring where available; otherwise document formula and factor provenance"
+      collection_method: "Use measured monitoring where available; otherwise document formula and factor provenance. Calculate each substance and normalize to the applicable output"
       unit: "substance-appropriate"
       frequency: "Monitoring/permit frequency and each calculation period"
       temporal_coverage: "Same period as production data"
       site_scope: "All foreground emission points and diffuse sources that can be quantified"
-      aggregation_rule: "Calculate each substance and normalize to the applicable output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Laboratory QA; instrument calibration; permit report; calculation file"
     - protocol_id: cp_refrigerant_records
       process_id: "packaging_release"
       flow_role: "Refrigerant losses"
       record_type: "Equipment register, charge, purchase, recovery, and service records"
       raw_fields: "equipment_id; refrigerant; opening_charge_kg; added_kg; recovered_kg; closing_charge_kg; service_date"
-      collection_method: "Annual or campaign mass balance by refrigerant"
+      collection_method: "Annual or campaign mass balance by refrigerant. Loss = opening charge + additions - recovery - closing charge; allocate by documented service driver"
       unit: "kg"
       frequency: "Each service event and annual balance"
       temporal_coverage: "Same period as production data"
       site_scope: "All refrigerant-bearing foreground equipment serving the product"
-      aggregation_rule: "Loss = opening charge + additions - recovery - closing charge; allocate by documented service driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Technician/service records; equipment register; purchase and recovery records"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1925,6 +1925,15 @@ dataset_production:
       output: "allocation fractions and allocated inventory"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and inputs"
@@ -2012,19 +2021,19 @@ data_sources:
     used_for: "Functional-unit completeness, lifecycle boundary, allocation hierarchy, inventory completeness, data-quality representativeness, and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7ff8fa98ef8e1f85cb91ac2a89be708c7385d87caf76a42213ee5a6cd5373952"
+  source_sha256: "sha256:66b67d1aad2881a28b7ae9aff663d47de5376d7e5abf4e7ae2f1202c6987ad30"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5420"
+    - unit_id: "normative_5487"
       family: "system_boundary"
       span:
         start:
-          offset: 5420
-          line: 60
+          offset: 5487
+          line: 64
           column: 1
         end:
-          offset: 7827
-          line: 79
+          offset: 7894
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Edible fish raw material at receipt, with species/source, physical form, preservation condition, moisture, temperature, and supplier/lot identity declared |\n| starting_condition_role | Purchased or transferred product input to the foreground edible-fish-meal facility |\n| product_classification_scope | Edible fish meal as a semantic product category; CPC 3.0 code 21233 is mapping context rather than canonical identity |\n| recursive_input_rule | If an input is already edible fish meal within this category, record it as a purchased product input with its upstream dataset and amount; do not recursively reproduce its manufacture in the same foreground package. |\n| upstream_dataset_requirement | Link representative upstream datasets for fish raw material, transport to the facility, energy carriers, water/ice, ingredients, packaging, treatment services, and other purchased inputs. |\n| disclosure | Declare excluded stages, outsourced operations, preservation route, cold-chain use, allocation events, co-products, waste destinations, and whether bulk or immediate packaging is represented. |\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `boundary_gate_rule` | Cradle-to-factory-gate model | Include all foreground operations from receipt through released edible fish meal, including preparation, stabilization, dewatering when used, drying, milling/sieving, cooling, packaging, applicable cold storage, cleaning, wastewater, residual management, and direct releases. Connect upstream and treatment datasets rather than truncating those burdens. | `eu-pef-2021-2279` |\n| `boundary_food_safety_rule` | Food-grade processing | Include process steps and monitoring needed to control biological, chemical, and physical hazards for the declared fish material and preservation route; rejected material and sanitation flows cross the foreground boundary. | `codex-cxc-52-2003` |\n| `boundary_cutoff_rule` | Inventory completeness | A flow may be omitted only when its absence is justified and disclosed as immaterial to mass, energy, environmental significance, and compliance; hazardous releases, refrigerants, food-safety rejects, and allocation-relevant co-products shall not be omitted solely because their mass is small. | `eu-pef-2021-2279`; `codex-cxc-52-2003` |\n\n"
       headings:
@@ -2043,12 +2052,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5420
-              line: 60
+              offset: 5487
+              line: 64
               column: 1
             end:
-              offset: 5441
-              line: 60
+              offset: 5508
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2063,16 +2072,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_69013"
+    - unit_id: "normative_69710"
       family: "allocation"
       span:
         start:
-          offset: 69013
-          line: 1398
+          offset: 69710
+          line: 1460
           column: 1
         end:
-          offset: 70357
-          line: 1407
+          offset: 71054
+          line: 1469
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | Shared foreground operations | First avoid allocation by process subdivision, separate metering, or expanding separately controllable unit operations. | `eu-pef-2021-2279` |\n| `allocation_direct_assignment` | Meal, recovered oil, soluble fractions, saleable residuals, and waste streams | Directly assign inputs, emissions, and treatment burdens when causal records identify the receiving output. Materials classified as waste receive no co-product share before the selected waste-treatment boundary. | `eu-pef-2021-2279` |\n| `allocation_physical_then_economic` | Unavoidable multifunctional processes | If direct assignment is not possible, use a documented physical relation that reflects the causal production relationship. If no defensible physical relation exists, allocate by economic value using representative annual quantities and prices; disclose the method and test a reasonable alternative. | `eu-pef-2021-2279` |\n| `allocation_mass_balance` | Internal transfers and rework | Do not allocate burdens to internal recirculation. Reconcile fish material, water incorporated or removed, meal, saleable co-products, wastewater, and residuals before allocating shared burdens. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2091,12 +2100,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 69013
-              line: 1398
+              offset: 69710
+              line: 1460
               column: 1
             end:
-              offset: 69053
-              line: 1398
+              offset: 69750
+              line: 1460
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2111,16 +2120,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_79323"
+    - unit_id: "normative_80759"
       family: "validation"
       span:
         start:
-          offset: 79323
-          line: 1443
+          offset: 80759
+          line: 1506
           column: 1
         end:
-          offset: 81254
-          line: 1456
+          offset: 82690
+          line: 1519
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `validate_identity` | Reference product and dataset metadata | Fail completeness when the product-flow UUID, 1 kg Mass reference, CPC mapping context, or any required qualifier is missing or inconsistent. | `unsd-cpc-3-2025` |\n| `validate_reference_output` | `reference_product_output` | Require exactly 1 kg net released edible fish meal and report packaging separately; the product output shall use the declared Mass property and kg unit. |  |\n| `validate_process_coverage` | Process map | Require every `required` process and each `conditional` process whose condition applies; disclose outsourced steps and link their datasets. | `codex-cxc-52-2003`; `eu-pef-2021-2279` |\n| `validate_mass_balance` | Material flows | Require wet-mass and dry-matter reconciliation within a declared tolerance; unresolved differences, unclassified saleable outputs, and missing destinations are findings. |  |\n| `validate_allocation` | Multifunctional operations | Require fractions to sum to 1, prohibit allocation to internal recirculation, and retain direct-assignment/physical/economic method rationale and sensitivity where economic allocation is used. | `eu-pef-2021-2279` |\n| `validate_food_safety_records` | Food-grade route | Require applicable hazard-control, sanitation, process monitoring, reject, and release records; this validates inventory evidence and does not certify regulatory compliance. | `codex-cxc-52-2003` |\n| `validate_provisional_ranges` | `reasoned_estimate` ranges | Flag values outside a provisional range for review, but do not replace measured values or treat the range as a conformance limit. |  |\n| `validate_data_quality` | Foreground package | Require temporal, geographical, technological, measurement, and completeness disclosures plus the evidence named by each data-collection protocol. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2139,12 +2148,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 79323
-              line: 1443
+              offset: 80759
+              line: 1506
               column: 1
             end:
-              offset: 79345
-              line: 1443
+              offset: 80781
+              line: 1506
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2163,246 +2172,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_rule"
       identity_kind: "explicit"
-      unit_id: "normative_5420"
+      unit_id: "normative_5487"
       source_span:
         start:
-          offset: 6700
-          line: 75
+          offset: 6767
+          line: 79
           column: 1
         end:
-          offset: 7132
-          line: 75
+          offset: 7199
+          line: 79
           column: 433
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_food_safety_rule"
       identity_kind: "explicit"
-      unit_id: "normative_5420"
+      unit_id: "normative_5487"
       source_span:
         start:
-          offset: 7133
-          line: 76
+          offset: 7200
+          line: 80
           column: 1
         end:
-          offset: 7435
-          line: 76
+          offset: 7502
+          line: 80
           column: 303
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cutoff_rule"
       identity_kind: "explicit"
-      unit_id: "normative_5420"
+      unit_id: "normative_5487"
       source_span:
         start:
-          offset: 7436
-          line: 77
+          offset: 7503
+          line: 81
           column: 1
         end:
-          offset: 7825
-          line: 77
+          offset: 7892
+          line: 81
           column: 390
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_69013"
+      unit_id: "normative_69710"
       source_span:
         start:
-          offset: 69123
-          line: 1402
+          offset: 69820
+          line: 1464
           column: 1
         end:
-          offset: 69323
-          line: 1402
+          offset: 70020
+          line: 1464
           column: 201
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_direct_assignment"
       identity_kind: "explicit"
-      unit_id: "normative_69013"
+      unit_id: "normative_69710"
       source_span:
         start:
-          offset: 69324
-          line: 1403
+          offset: 70021
+          line: 1465
           column: 1
         end:
-          offset: 69673
-          line: 1403
+          offset: 70370
+          line: 1465
           column: 350
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_69013"
+      unit_id: "normative_69710"
       source_span:
         start:
-          offset: 69674
-          line: 1404
+          offset: 70371
+          line: 1466
           column: 1
         end:
-          offset: 70075
-          line: 1404
+          offset: 70772
+          line: 1466
           column: 402
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_69013"
+      unit_id: "normative_69710"
       source_span:
         start:
-          offset: 70076
-          line: 1405
+          offset: 70773
+          line: 1467
           column: 1
         end:
-          offset: 70355
-          line: 1405
+          offset: 71052
+          line: 1467
           column: 280
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 79415
-          line: 1447
+          offset: 80851
+          line: 1510
           column: 1
         end:
-          offset: 79643
-          line: 1447
+          offset: 81079
+          line: 1510
           column: 229
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_output"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 79644
-          line: 1448
+          offset: 81080
+          line: 1511
           column: 1
         end:
-          offset: 79862
-          line: 1448
+          offset: 81298
+          line: 1511
           column: 219
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 79863
-          line: 1449
+          offset: 81299
+          line: 1512
           column: 1
         end:
-          offset: 80092
-          line: 1449
+          offset: 81528
+          line: 1512
           column: 230
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 80093
-          line: 1450
+          offset: 81529
+          line: 1513
           column: 1
         end:
-          offset: 80312
-          line: 1450
+          offset: 81748
+          line: 1513
           column: 220
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 80313
-          line: 1451
+          offset: 81749
+          line: 1514
           column: 1
         end:
-          offset: 80583
-          line: 1451
+          offset: 82019
+          line: 1514
           column: 271
     - pointer: "/validation_rules/5"
       rule_id: "validate_food_safety_records"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 80584
-          line: 1452
+          offset: 82020
+          line: 1515
           column: 1
         end:
-          offset: 80835
-          line: 1452
+          offset: 82271
+          line: 1515
           column: 252
     - pointer: "/validation_rules/6"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 80836
-          line: 1453
+          offset: 82272
+          line: 1516
           column: 1
         end:
-          offset: 81033
-          line: 1453
+          offset: 82469
+          line: 1516
           column: 198
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 81034
-          line: 1454
+          offset: 82470
+          line: 1517
           column: 1
         end:
-          offset: 81252
-          line: 1454
+          offset: 82688
+          line: 1517
           column: 219
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5420"
+      unit_id: "normative_5487"
       source_span:
         start:
-          offset: 5420
-          line: 60
-          column: 1
-        end:
-          offset: 5441
-          line: 60
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5420"
-      source_span:
-        start:
-          offset: 5469
+          offset: 5487
           line: 64
           column: 1
         end:
-          offset: 6630
-          line: 71
+          offset: 5508
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5487"
+      source_span:
+        start:
+          offset: 5536
+          line: 68
+          column: 1
+        end:
+          offset: 6697
+          line: 75
           column: 209
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_69013"
+      unit_id: "normative_69710"
       source_span:
         start:
-          offset: 69013
-          line: 1398
+          offset: 69710
+          line: 1460
           column: 1
         end:
-          offset: 69053
-          line: 1398
+          offset: 69750
+          line: 1460
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_79323"
+      unit_id: "normative_80759"
       source_span:
         start:
-          offset: 79323
-          line: 1443
+          offset: 80759
+          line: 1506
           column: 1
         end:
-          offset: 79345
-          line: 1443
+          offset: 80781
+          line: 1506
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2411,5 +2420,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7ff8fa98ef8e1f85cb91ac2a89be708c7385d87caf76a42213ee5a6cd5373952"
-  generated_content_sha256: "sha256:860eab2a5f049f360a2a11057975dbf8f14c5bc3e68fe7124143b8e9843c2054"
+    sha256: "sha256:66b67d1aad2881a28b7ae9aff663d47de5376d7e5abf4e7ae2f1202c6987ad30"
+  generated_content_sha256: "sha256:386051cd847026104529304cdbed9aad35ff40194d76f1e2f86338a3bab5559c"

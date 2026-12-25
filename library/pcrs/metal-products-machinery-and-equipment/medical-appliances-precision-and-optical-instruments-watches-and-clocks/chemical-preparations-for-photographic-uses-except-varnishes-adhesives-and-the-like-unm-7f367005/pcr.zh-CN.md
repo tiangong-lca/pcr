@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 可销售制剂净重 |
+| 参考数量 | 1 |
 | 参考产品流 | 摄影显影液 `1ad173c7-fe76-44fa-9f02-9942dbe1bcbc` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品族；配方或工艺单版本；液态或干态；浓缩、即用、定量包装或零售即用状态；活性成分标识及原料供应浓度；放行规格；一级和二级包装；生产地域；批次及报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。已确认的参考 UUID 代表摄影显影液；其他涵盖产品族的数据集必须明确声明产品族，且不得把已确认的显影液流改名为其他制剂。
+
+计量口径　1 kg 可销售制剂净重
 
 ## 4. 计量与单位规则
 
@@ -105,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次计量或按工艺单领用并加入配方的水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -120,7 +122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量并分配至配制批次的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -135,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的对苯二酚质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -150,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的碳酸钠质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -165,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的氢氧化钠质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -180,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的亚硫酸钠质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -195,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的硫代硫酸铵质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -210,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的乙酸质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -225,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的乙二胺四乙酸铁铵质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -240,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应状态投入批次的溴化钾质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -265,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开前景生产系统且未返工的不合格制剂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
@@ -282,7 +284,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排放至未指定空气区室的实测或按控制装置计算的 PM0.2-PM2.5
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -298,13 +300,15 @@ sync_with: pcr.en-US.md
 
 记录加入现场感光乳剂批次或用于该过程的水；清洗水仍记录在 `cl_process_water` 下。
 
+原始记录基准　每 1 kg 已放行感光乳剂。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于现场感光乳剂制备的批次计量工艺用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行感光乳剂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emulsion_records`
 - 来源：
@@ -313,13 +317,15 @@ sync_with: pcr.en-US.md
 
 现场发生沉淀、搅拌、温控、洗涤、熟化和增感作业时，记录相应用电。
 
+原始记录基准　每 1 kg 已放行感光乳剂。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量并分配至现场感光乳剂批次的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行感光乳剂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emulsion_records`
 - 来源：
@@ -328,13 +334,15 @@ sync_with: pcr.en-US.md
 
 仅在现场制备卤化银感光乳剂时纳入，并记录供应状态前体质量。
 
+原始记录基准　每 1 kg 已放行感光乳剂。
+
 - 选定流：硝酸银
 - 流属性/单位：Mass / kg
 - 数量规则：按供应状态投入乳剂批次的硝酸银质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行感光乳剂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emulsion_records`
 - 来源：`us-epa-photographic-processing-1981`
@@ -343,13 +351,15 @@ sync_with: pcr.en-US.md
 
 仅在现场制备明胶基感光乳剂时纳入；如已知，披露品级及动物或其他来源。
 
+原始记录基准　每 1 kg 已放行感光乳剂。
+
 - 选定流：摄影级明胶
 - 流属性/单位：Mass / kg
 - 数量规则：按供应状态投入乳剂批次的摄影级明胶质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行感光乳剂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emulsion_records`
 - 来源：`us-epa-photographic-processing-1981`
@@ -358,13 +368,15 @@ sync_with: pcr.en-US.md
 
 仅在以溴化钾形成所声明现场卤化银乳剂时纳入。
 
+原始记录基准　每 1 kg 已放行感光乳剂。
+
 - 选定流：溴化钾
 - 流属性/单位：Mass / kg
 - 数量规则：按供应状态投入乳剂批次的溴化钾质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行感光乳剂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emulsion_records`
 - 来源：`us-epa-photographic-processing-1981`
@@ -381,13 +393,15 @@ sync_with: pcr.en-US.md
 
 记录转入灌装或作为涵盖产品销售的已放行感光乳剂；UUID 保持未解决，不得以已确认的显影液 UUID 替代。
 
+原始记录基准　每 1 kg 已放行感光乳剂。
+
 - 选定流：摄影用感光乳剂
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次记录确定的已放行感光乳剂质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行感光乳剂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emulsion_records`
 - 来源：`un-cpc-3-0-structure-2025`
@@ -411,7 +425,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已放行产品消耗的采购成品 HDPE 瓶质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -426,7 +440,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已放行产品消耗的采购瓦楞纸箱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -441,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量并分配至已放行产品灌装和包装的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -459,12 +473,14 @@ sync_with: pcr.en-US.md
 
 本行为代表性参考输出。其他涵盖产品族应使用单独确认的产品标识，不得把该显影液 UUID 用于其他名称。
 
+产出计量　根据合格灌装件数和经核实的净灌装质量计算已放行产品净质量。
+
 - 选定流：摄影显影液 `1ad173c7-fe76-44fa-9f02-9942dbe1bcbc`
 - 流属性/单位：Mass / kg
-- 数量规则：根据合格灌装件数和经核实的净灌装质量计算已放行产品净质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -489,7 +505,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量并分配至已放行产品的新鲜清洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -514,7 +530,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移废水体积减去经核实的闭路回用量及返回同批次的滞留产品量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行参考产品净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_records`
@@ -537,11 +553,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_formulation_records` | `formulation` | 原料、公用工程及不合格物料 | 批次工艺单、称量单、领用记录、仪表及处置记录 | batch_id; formulation_version; ingredient_id; supplier_lot; as_supplied_mass; purity_or_concentration; water_mass; electricity; rework_mass; offspec_mass; disposition | 核对签批工艺单领用、经校准秤、批次仪表及放行或废物记录 | kg; MJ | 每批 | 报告期内全部批次 | 全部范围内配制线 | 按原子流汇总并除以已放行产品净质量；保持产品族分列 | 校准记录；配方批准；供应商证书；批次核对；处置记录 |
-| `cp_emulsion_records` | `sensitizing_emulsion_preparation` | 乳剂前体、公用工程及输出 | 批次工艺单、称量单、过程仪表和放行记录 | batch_id; emulsion_recipe; silver_nitrate_mass; gelatin_mass; potassium_bromide_mass; water_mass; electricity; released_emulsion_mass | 核对前体领用、计量公用工程及已放行乳剂 | kg; MJ | 每个适用批次 | 报告期内全部现场感光乳剂批次 | 全部范围内乳剂生产线 | 汇总每个原子流并除以已放行感光乳剂质量 | 校准记录；配方批准；供应商证书；批次放行记录 |
-| `cp_packaging_records` | `finishing_packaging` | 包装、生产线电力及已放行产品 | 包装物料清单、库存领用、灌装计数、净含量检查及仪表 | product_code; package_configuration; bottle_mass; box_mass; accepted_unit_count; rejected_unit_count; verified_net_fill_mass; electricity | 核对采购包装领用、合格灌装、不合格灌装、净含量检查及生产线仪表 | kg; MJ; item | 每个灌装批次 | 报告期内全部已放行批次 | 全部范围内灌装线 | 计算每单位已放行产品净质量的包装消耗和电力 | 物料清单；秤校准；灌装控制图；库存核对；仪表记录 |
-| `cp_cleaning_records` | `equipment_cleaning` | 清洗水及废水 | 清洗记录、进水仪表、转移仪表和废物联单 | campaign_id; product_family; fresh_water_mass; recycled_water_mass; retained_product_returned; wastewater_volume; destination; pH; relevant_constituents | 核对清洗事件、水表、储罐转移及废物运输 | kg; m3 | 每次清洗事件 | 可归属于报告期批次的全部清洗事件 | 全部范围内配制和灌装设备 | 按因果生产周期分配；仅扣除经核实的闭路回用水和返回同批次的滞留产品 | 仪表校准；签字清洗记录；废水分析；转移或联单记录 |
-| `cp_air_emissions` | `formulation` | PM0.2-PM2.5 直接排放 | 烟道测试、连续或定期测量、物料衡算及控制装置记录 | source_id; operating_hours; measured_pm25; exhaust_flow; control_efficiency; bypass_hours; dry_material_throughput | 使用适用的实测排放，或依据实测活动和控制性能形成有文件记录的计算 | kg | 每次测试及每个报告时段 | 报告期内全部干料处理、混合或研磨作业 | 全部范围内受控及无控制源 | 汇总排至声明区室的排放，并除以已放行产品净质量 | 测试报告；仪器校准；控制装置检查；旁路记录 |
+| `cp_formulation_records` | `formulation` | 原料、公用工程及不合格物料 | 批次工艺单、称量单、领用记录、仪表及处置记录 | batch_id; formulation_version; ingredient_id; supplier_lot; as_supplied_mass; purity_or_concentration; water_mass; electricity; rework_mass; offspec_mass; disposition | 核对签批工艺单领用、经校准秤、批次仪表及放行或废物记录。按原子流汇总并除以已放行产品净质量；保持产品族分列 | kg; MJ | 每批 | 报告期内全部批次 | 全部范围内配制线 | 每 1 kg 参考流 | 校准记录；配方批准；供应商证书；批次核对；处置记录 |
+| `cp_emulsion_records` | `sensitizing_emulsion_preparation` | 乳剂前体、公用工程及输出 | 批次工艺单、称量单、过程仪表和放行记录 | batch_id; emulsion_recipe; silver_nitrate_mass; gelatin_mass; potassium_bromide_mass; water_mass; electricity; released_emulsion_mass | 核对前体领用、计量公用工程及已放行乳剂。汇总每个原子流并除以已放行感光乳剂质量 | kg; MJ | 每个适用批次 | 报告期内全部现场感光乳剂批次 | 全部范围内乳剂生产线 | 每 1 kg 参考流 | 校准记录；配方批准；供应商证书；批次放行记录 |
+| `cp_packaging_records` | `finishing_packaging` | 包装、生产线电力及已放行产品 | 包装物料清单、库存领用、灌装计数、净含量检查及仪表 | product_code; package_configuration; bottle_mass; box_mass; accepted_unit_count; rejected_unit_count; verified_net_fill_mass; electricity | 核对采购包装领用、合格灌装、不合格灌装、净含量检查及生产线仪表。计算每单位已放行产品净质量的包装消耗和电力 | kg; MJ; item | 每个灌装批次 | 报告期内全部已放行批次 | 全部范围内灌装线 | 每 1 kg 参考流 | 物料清单；秤校准；灌装控制图；库存核对；仪表记录 |
+| `cp_cleaning_records` | `equipment_cleaning` | 清洗水及废水 | 清洗记录、进水仪表、转移仪表和废物联单 | campaign_id; product_family; fresh_water_mass; recycled_water_mass; retained_product_returned; wastewater_volume; destination; pH; relevant_constituents | 核对清洗事件、水表、储罐转移及废物运输。按因果生产周期分配；仅扣除经核实的闭路回用水和返回同批次的滞留产品 | kg; m3 | 每次清洗事件 | 可归属于报告期批次的全部清洗事件 | 全部范围内配制和灌装设备 | 每 1 kg 参考流 | 仪表校准；签字清洗记录；废水分析；转移或联单记录 |
+| `cp_air_emissions` | `formulation` | PM0.2-PM2.5 直接排放 | 烟道测试、连续或定期测量、物料衡算及控制装置记录 | source_id; operating_hours; measured_pm25; exhaust_flow; control_efficiency; bypass_hours; dry_material_throughput | 使用适用的实测排放，或依据实测活动和控制性能形成有文件记录的计算。汇总排至声明区室的排放，并除以已放行产品净质量 | kg | 每次测试及每个报告时段 | 报告期内全部干料处理、混合或研磨作业 | 全部范围内受控及无控制源 | 每 1 kg 参考流 | 测试报告；仪器校准；控制装置检查；旁路记录 |
 
 ### 计算规则
 
@@ -553,6 +569,7 @@ sync_with: pcr.en-US.md
 | `calc_packaging_normalization` | 包装行 | 包装质量 = 库存领用净量减去经核实的未用退回量和另行记录的包装废物量；再除以已放行产品净质量。 | 包装领用质量；未用退回量；包装废物；已放行净质量 | kg/kg 参考产品 |  |
 | `calc_wastewater_normalization` | `cl_photochemical_wastewater` | 净废水量 = 计量处理转移体积减去经核实的同一闭路回用体积；再除以已放行产品净质量。 | 转移体积；闭路回用体积；已放行产品净质量 | m3/kg 参考产品 |  |
 | `calc_pm_normalization` | `fm_pm25_air` | 汇总可归属运行时段内实测或按控制情况计算的 PM0.2-PM2.5 排放质量，再除以已放行产品净质量。 | 实测排放质量或活动因子；控制性能；运行时段；已放行产品净质量 | kg/kg 参考产品 | us-epa-chemical-preparations-neshap-2009 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

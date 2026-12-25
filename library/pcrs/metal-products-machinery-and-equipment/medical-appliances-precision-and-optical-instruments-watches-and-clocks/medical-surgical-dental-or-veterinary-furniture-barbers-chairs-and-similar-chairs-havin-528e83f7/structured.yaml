@@ -14,7 +14,7 @@ functional_unit:
   how_much: "One finished item"
   how_well: "Meets the manufacturer's declared intended use, adjustment functions, load/performance class, dimensional specification and quality-release criteria"
   how_long_or_cycle: "One manufacturing batch; service life and use-stage performance are outside this cradle-to-gate reference and must be declared separately if used downstream"
-  reference_flow_link: "The measured net product mass of the one finished item links the count-based declared unit to the mass-based TianGong reference product flow"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link geography-, technology- and supplied-state-representative upstream datasets for every purchased material, component, energy carrier, water and packaging input"
   disclosure: "Declare new or remanufactured route, product configuration, included mechanisms/electronics, net mass, surface-treatment route, packaging, site geography, reporting period, allocation and all excluded stages"
 reference_flow_definition:
-  reference_amount: "Measured net mass in kg of one quality-released finished item, excluding transport packaging"
+  reference_amount: "M"
   product_flow_ref:
     name: "Medical, surgical, dental or veterinary furniture, barbers' chairs and similar chairs, having rotating as well as both reclining and elevating movements"
     uuid: "e39dcb5d-76b1-4daa-b234-4016b382ad57"
@@ -109,6 +109,13 @@ measurement_rules:
       uuid: ""
     required_unit: "row-specific"
     rule: "Allocate or calculate each exchange for the same reporting period, then normalize to one conforming finished item and disclose its net mass."
+  - id: accepted_unit_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass."
 process_map:
   - id: material_fabrication
     name: "Material and component preparation and fabrication"
@@ -146,7 +153,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -164,7 +171,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -184,7 +191,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -202,7 +209,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released upholstered item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -220,7 +227,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released upholstered item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -238,7 +245,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released electrically adjusted item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -256,7 +263,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released hydraulically adjusted item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -276,7 +283,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -296,7 +303,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -324,7 +331,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -344,7 +351,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one quality-released item containing fabricated aluminium"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -368,7 +375,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per one conforming set of coated parts for one finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -389,7 +396,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per one conforming set of treated parts for one finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -409,7 +416,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one conforming set of treated parts for one finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -429,7 +436,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per one conforming set of treated parts for one finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -449,7 +456,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one conforming set of treated parts for one finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -475,7 +482,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one conforming set of treated parts for one finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -495,7 +502,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one conforming set of coated parts for one finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -510,13 +517,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record only direct fossil carbon dioxide emitted by onsite natural-gas combustion; exclude upstream and purchased-electricity emissions from this elementary-flow row."
+          description: "Record only direct fossil carbon dioxide emitted by onsite natural-gas combustion; exclude upstream and purchased-electricity emissions from this elementary-flow row. Source basis — per one conforming set of treated parts for one finished item."
           amount:
             expression: "measured stack mass or calculated site fuel-carbon balance allocated to conforming coated parts"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one conforming set of treated parts for one finished item"
+              text: "per reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -540,7 +547,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one packaged finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -560,7 +567,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one packaged finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -580,7 +587,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per one packaged finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -600,7 +607,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -620,13 +627,13 @@ process_inventory:
           flow_ref:
             uuid: "e39dcb5d-76b1-4daa-b234-4016b382ad57"
           property_unit: "Mass / kg"
-          description: "Record the complete product only after it passes declared factory quality and adjustment-function tests."
+          description: "Record the complete product only after it passes declared factory quality and adjustment-function tests. Output measurement — measured net mass of one quality-released finished item, excluding transport packaging."
           amount:
-            expression: "measured net mass of one quality-released finished item, excluding transport packaging"
+            expression: "M kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "one quality-released finished item"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -666,96 +673,96 @@ dataset_production:
       flow_role: "each named purchased material or component"
       record_type: "approved bill of materials, issue/return record, supplier specification, check weight"
       raw_fields: "model; lot; item code; count; issued mass; returned mass; installed mass; supplier mass"
-      collection_method: "reconcile production orders to stock issue/return and verify count-to-mass conversions by weighing"
+      collection_method: "reconcile production orders to stock issue/return and verify count-to-mass conversions by weighing. sum net issued mass for conforming items and normalize by quality-released count"
       unit: "kg and count"
       frequency: "each production order; monthly reconciliation"
       temporal_coverage: "representative reporting year or declared campaign"
       site_scope: "all manufacturing sites in dataset"
-      aggregation_rule: "sum net issued mass for conforming items and normalize by quality-released count"
+      aggregation_rule: "per reference flow"
       quality_evidence: "approved BOM revision, calibrated-scale record, supplier certificate, stock reconciliation"
     - protocol_id: cp_process_electricity
       process_id: "material_fabrication_assembly_testing_packaging"
       flow_role: "purchased electricity"
       record_type: "submeter, utility meter and production log"
       raw_fields: "meter start/end; multiplier; process; operating time; conforming count"
-      collection_method: "read dedicated submeters or allocate facility meter with documented physical driver"
+      collection_method: "read dedicated submeters or allocate facility meter with documented physical driver. subtract documented non-production loads, allocate by process and normalize by conforming item"
       unit: "MJ"
       frequency: "monthly and at campaign boundaries"
       temporal_coverage: "same period as production output"
       site_scope: "reporting-site boundary"
-      aggregation_rule: "subtract documented non-production loads, allocate by process and normalize by conforming item"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration/status, invoice reconciliation, allocation worksheet"
     - protocol_id: cp_fabrication_scrap
       process_id: "material_fabrication"
       flow_role: "each named metal scrap"
       record_type: "scale ticket, scrap-bin log, transfer note"
       raw_fields: "material identity; gross; tare; net mass; internal reuse; destination"
-      collection_method: "weigh segregated scrap and reconcile to material mass balance"
+      collection_method: "weigh segregated scrap and reconcile to material mass balance. sum net external transfer by material and normalize by conforming item"
       unit: "kg"
       frequency: "each transfer; monthly reconciliation"
       temporal_coverage: "same period as material consumption"
       site_scope: "reporting-site fabrication area"
-      aggregation_rule: "sum net external transfer by material and normalize by conforming item"
+      aggregation_rule: "per reference flow"
       quality_evidence: "calibrated scale, transfer documentation, mass-balance check"
     - protocol_id: cp_surface_materials
       process_id: "surface_treatment"
       flow_role: "each named coating or bath chemical"
       record_type: "purchase, issue, concentration and recovery record"
       raw_fields: "product identity; solution mass; active concentration; issued mass; recovered mass; batch"
-      collection_method: "reconcile chemical/coating issue and recovery; calculate active mass where applicable"
+      collection_method: "reconcile chemical/coating issue and recovery; calculate active mass where applicable. sum net consumed mass and allocate to conforming treated parts"
       unit: "kg"
       frequency: "each bath make-up or coating batch"
       temporal_coverage: "same period as treated output"
       site_scope: "onsite surface-treatment boundary"
-      aggregation_rule: "sum net consumed mass and allocate to conforming treated parts"
+      aggregation_rule: "per reference flow"
       quality_evidence: "SDS/product specification, concentration test, stock reconciliation"
     - protocol_id: cp_surface_utilities
       process_id: "surface_treatment"
       flow_role: "process water, natural gas and electricity"
       record_type: "water/gas/electricity meter and treatment log"
       raw_fields: "meter start/end; correction factor; reference conditions; treated batch; conforming output"
-      collection_method: "use dedicated meters or documented causal allocation"
+      collection_method: "use dedicated meters or documented causal allocation. correct units/reference conditions, allocate to conforming treated parts and normalize per item"
       unit: "kg, m3 and MJ"
       frequency: "per batch where metered; monthly minimum"
       temporal_coverage: "same period as surface-treated output"
       site_scope: "onsite surface-treatment boundary"
-      aggregation_rule: "correct units/reference conditions, allocate to conforming treated parts and normalize per item"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration/status, invoices, batch records"
     - protocol_id: cp_surface_wastes
       process_id: "surface_treatment"
       flow_role: "each named wastewater or coating waste"
       record_type: "discharge meter, tank/scale ticket, manifest"
       raw_fields: "waste identity; quantity; density; treatment; destination; date"
-      collection_method: "meter or weigh each segregated waste and reconcile with inputs"
+      collection_method: "meter or weigh each segregated waste and reconcile with inputs. sum actual outgoing mass by waste identity and normalize per item"
       unit: "kg"
       frequency: "each discharge/transfer; monthly reconciliation"
       temporal_coverage: "same period as surface-treatment inputs"
       site_scope: "onsite generation to first waste receiver"
-      aggregation_rule: "sum actual outgoing mass by waste identity and normalize per item"
+      aggregation_rule: "per reference flow"
       quality_evidence: "discharge record, density measurement, waste manifest, mass-balance check"
     - protocol_id: cp_surface_direct_emissions
       process_id: "surface_treatment"
       flow_role: "direct fossil carbon dioxide"
       record_type: "stack measurement or site fuel-carbon balance"
       raw_fields: "stack flow; concentration; time; gas volume; fuel carbon content; oxidation basis; allocation driver"
-      collection_method: "measure stack mass or calculate from metered fuel and documented carbon balance"
+      collection_method: "measure stack mass or calculate from metered fuel and documented carbon balance. calculate direct fossil CO2 only and allocate to conforming treated parts"
       unit: "kg"
       frequency: "per test campaign or reporting period"
       temporal_coverage: "same period as curing fuel"
       site_scope: "direct onsite emission boundary"
-      aggregation_rule: "calculate direct fossil CO2 only and allocate to conforming treated parts"
+      aggregation_rule: "per reference flow"
       quality_evidence: "instrument calibration, laboratory fuel data, calculation worksheet"
     - protocol_id: cp_packaging_components
       process_id: "assembly_testing_packaging"
       flow_role: "each named packaging component"
       record_type: "packaging BOM, issue record, check weight, reuse log"
       raw_fields: "component identity; count; unit mass; consumed mass; reuse cycles; product count"
-      collection_method: "weigh packaging or multiply issued counts by verified unit mass"
+      collection_method: "weigh packaging or multiply issued counts by verified unit mass. calculate mass assigned to one dispatched item by component and documented reuse"
       unit: "kg and count"
       frequency: "each packaging configuration; monthly reconciliation"
       temporal_coverage: "same period as dispatched output"
       site_scope: "reporting-site packaging boundary"
-      aggregation_rule: "calculate mass assigned to one dispatched item by component and documented reuse"
+      aggregation_rule: "per reference flow"
       quality_evidence: "approved packaging BOM, scale record, pallet reuse log"
     - protocol_id: cp_reference_product_release
       process_id: "assembly_testing_packaging"
@@ -769,6 +776,18 @@ dataset_production:
       site_scope: "all sites and models in dataset"
       aggregation_rule: "sum released net mass and count; report mass per item and variability"
       quality_evidence: "calibrated scale, signed test record, nonconformance log"
+    - protocol_id: cp_accepted_unit_mass
+      process_id: "assembly_testing_packaging"
+      flow_role: "accepted net reference mass"
+      record_type: "acceptance and weighing records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis"
+      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      unit: "kg"
+      frequency: "each acceptance lot by configuration"
+      temporal_coverage: "same period as product release"
+      site_scope: "acceptance site of the declared unit"
+      aggregation_rule: "accepted net mass per unit"
+      quality_evidence: "weighing evidence matched to acceptance and configuration"
   calculation_rules:
     - id: calc_net_material_input
       applies_to: "named BOM materials"
@@ -824,6 +843,15 @@ dataset_production:
         - product
         - "waste and stock-change masses"
       output: "mass-balance closure and exception record"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -908,19 +936,19 @@ data_sources:
     used_for: "Furniture definition and atomic component/material terminology including frames, fasteners, textiles, coated fabrics and polyurethane foam"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5cd3510655b181aba29c4991930a634cbad235969cea307db0231db72997786e"
+  source_sha256: "sha256:1d36ab9684fea26460e729baf07942c0d626c2bfd334f005d01bdd31d91be46a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6857"
+    - unit_id: "normative_7089"
       family: "system_boundary"
       span:
         start:
-          offset: 6857
-          line: 61
+          offset: 7089
+          line: 66
           column: 1
         end:
-          offset: 9546
-          line: 83
+          offset: 9778
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground system begins when purchased materials, components, packaging, electricity, fuel and process water cross the manufacturing-site gate. It ends when the complete item has passed factory testing and is packaged for dispatch. Upstream production datasets for every purchased input are linked as background; they are not recreated inside the foreground process.\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_include_manufacturing` | cradle-to-gate foreground | Include onsite component preparation, cutting/forming/machining/welding, conditional surface treatment, assembly, factory testing, rework attributable to conforming output and packaging. | epd-norway-npcr-026-2024 |\n| `boundary_include_surface_treatments` | any applied finish | Declare each applied surface-treatment material and its onsite utilities, wastes and direct emissions even when the treatment is a small share of product mass. | epd-norway-npcr-026-2024 |\n| `boundary_exclude_downstream` | downstream stages | Exclude distribution after the factory gate, installation, use, maintenance, repair, replacement and end-of-life from this dataset; disclose any downstream scenario separately. | epd-norway-npcr-026-2024 |\n| `boundary_no_capital_goods` | manufacturing infrastructure | Exclude capital equipment and buildings unless the study goal explicitly requires them and the departure is disclosed. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased raw materials, finished components, packaging, electricity, fuel and process water received at the manufacturing-site gate, with supplier and supplied-state records |\n| starting_condition_role | Foreground manufacturing gate; upstream production remains in linked background datasets |\n| product_classification_scope | Complete products within the reviewed CPC 48180 semantic boundary, independent of the external code as canonical identity |\n| recursive_input_rule | If a complete item in the same product category enters refurbishment or remanufacture, record it once as a supplied product input at the declared starting condition and do not recursively expand its prior manufacturing in this foreground dataset |\n| upstream_dataset_requirement | Link geography-, technology- and supplied-state-representative upstream datasets for every purchased material, component, energy carrier, water and packaging input |\n| disclosure | Declare new or remanufactured route, product configuration, included mechanisms/electronics, net mass, surface-treatment route, packaging, site geography, reporting period, allocation and all excluded stages |\n\n"
       headings:
@@ -939,12 +967,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6857
-              line: 61
+              offset: 7089
+              line: 66
               column: 1
             end:
-              offset: 6878
-              line: 61
+              offset: 7110
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -959,16 +987,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28500"
+    - unit_id: "normative_28149"
       family: "allocation"
       span:
         start:
-          offset: 28500
-          line: 507
+          offset: 28149
+          line: 516
           column: 1
         end:
-          offset: 29740
-          line: 517
+          offset: 29389
+          line: 526
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | multi-product manufacturing | Subdivide and meter product lines, surface-treatment batches and test cells wherever technically feasible before applying allocation. |  |\n| `allocation_shared_utilities` | shared electricity, fuel and water | Use process submeters first; otherwise allocate with a documented physical driver such as machine time, treated area, bath throughput or product mass that causally represents resource use. |  |\n| `allocation_scrap` | steel, aluminium and coating wastes | Record the measured outgoing waste at the foreground boundary and its actual destination; do not claim avoided virgin-production credits inside this cradle-to-gate inventory. |  |\n| `allocation_rework` | rework and rejects | Assign rework and reject burdens to the reporting-period conforming output that caused them; disclose unusual campaigns and do not omit failed factory tests. |  |\n| `allocation_pallet_reuse` | reusable wooden pallets | Allocate pallet mass by the documented number of dispatch uses or another auditable physical reuse record; a single-use assumption must be explicit. |  |\n\n"
       headings:
@@ -987,12 +1015,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28500
-              line: 507
+              offset: 28149
+              line: 516
               column: 1
             end:
-              offset: 28540
-              line: 507
+              offset: 28189
+              line: 516
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1007,16 +1035,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38685"
+    - unit_id: "normative_39473"
       family: "validation"
       span:
         start:
-          offset: 38685
-          line: 555
+          offset: 39473
+          line: 566
           column: 1
         end:
-          offset: 40336
-          line: 567
+          offset: 41124
+          line: 578
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Confirm that the output is exactly one quality-released complete item, its measured net mass uses the reference UUID and packaging is excluded from that net mass. | un-cpc-3-0-structure-2025 |\n| `validate_scope_identity` | product category | Confirm the declared item has a special medical, surgical, dental or veterinary furniture function, or that a barber/similar chair has rotating, reclining and elevating movements. | un-cpc-3-0-structure-2025 |\n| `validate_atomic_inventory` | all inventory rows | Reject collection labels and combined exchanges; each row must retain one concrete flow, one direction, one flow type, one property and one unit. |  |\n| `validate_conditional_routes` | route-specific rows | A conditional material, component, surface-treatment, fuel, waste or packaging row must be present only when its named route occurs and must not be silently replaced with a different flow. |  |\n| `validate_mass_balance` | fabrication and finishing | Reconcile input, return, product incorporation, named waste and stock change; investigate and disclose unexplained differences before dataset release. |  |\n| `validate_direct_emissions` | fossil carbon dioxide | Confirm that the row contains only direct onsite fossil CO2 and excludes upstream natural-gas and purchased-electricity emissions. |  |\n| `validate_source_and_uuid_gaps` | unresolved inventory | Preserve UUID-empty rows and range-evidence needs as review metadata; do not substitute proxy UUIDs or unsupported numeric ranges. |  |\n\n"
       headings:
@@ -1035,12 +1063,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38685
-              line: 555
+              offset: 39473
+              line: 566
               column: 1
             end:
-              offset: 38707
-              line: 555
+              offset: 39495
+              line: 566
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1059,332 +1087,332 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 6880
-          line: 63
+          offset: 7112
+          line: 68
           column: 1
         end:
-          offset: 7251
-          line: 63
+          offset: 7483
+          line: 68
           column: 372
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_include_manufacturing"
       identity_kind: "explicit"
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 7324
-          line: 67
+          offset: 7556
+          line: 72
           column: 1
         end:
-          offset: 7604
-          line: 67
+          offset: 7836
+          line: 72
           column: 281
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_include_surface_treatments"
       identity_kind: "explicit"
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 7605
-          line: 68
+          offset: 7837
+          line: 73
           column: 1
         end:
-          offset: 7856
-          line: 68
+          offset: 8088
+          line: 73
           column: 252
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_exclude_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 7857
-          line: 69
+          offset: 8089
+          line: 74
           column: 1
         end:
-          offset: 8116
-          line: 69
+          offset: 8348
+          line: 74
           column: 260
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_no_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 8117
-          line: 70
+          offset: 8349
+          line: 75
           column: 1
         end:
-          offset: 8303
-          line: 70
+          offset: 8535
+          line: 75
           column: 187
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_28500"
+      unit_id: "normative_28149"
       source_span:
         start:
-          offset: 28613
-          line: 511
+          offset: 28262
+          line: 520
           column: 1
         end:
-          offset: 28814
-          line: 511
+          offset: 28463
+          line: 520
           column: 202
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_28500"
+      unit_id: "normative_28149"
       source_span:
         start:
-          offset: 28815
-          line: 512
+          offset: 28464
+          line: 521
           column: 1
         end:
-          offset: 29079
-          line: 512
+          offset: 28728
+          line: 521
           column: 265
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_28500"
+      unit_id: "normative_28149"
       source_span:
         start:
-          offset: 29080
-          line: 513
+          offset: 28729
+          line: 522
           column: 1
         end:
-          offset: 29320
-          line: 513
+          offset: 28969
+          line: 522
           column: 241
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_28500"
+      unit_id: "normative_28149"
       source_span:
         start:
-          offset: 29321
-          line: 514
+          offset: 28970
+          line: 523
           column: 1
         end:
-          offset: 29528
-          line: 514
+          offset: 29177
+          line: 523
           column: 208
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_pallet_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_28500"
+      unit_id: "normative_28149"
       source_span:
         start:
-          offset: 29529
-          line: 515
+          offset: 29178
+          line: 524
           column: 1
         end:
-          offset: 29738
-          line: 515
+          offset: 29387
+          line: 524
           column: 210
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 38780
-          line: 559
+          offset: 39568
+          line: 570
           column: 1
         end:
-          offset: 39022
-          line: 559
+          offset: 39810
+          line: 570
           column: 243
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 39023
-          line: 560
+          offset: 39811
+          line: 571
           column: 1
         end:
-          offset: 39281
-          line: 560
+          offset: 40069
+          line: 571
           column: 259
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 39282
-          line: 561
+          offset: 40070
+          line: 572
           column: 1
         end:
-          offset: 39485
-          line: 561
+          offset: 40273
+          line: 572
           column: 204
     - pointer: "/validation_rules/3"
       rule_id: "validate_conditional_routes"
       identity_kind: "explicit"
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 39486
-          line: 562
+          offset: 40274
+          line: 573
           column: 1
         end:
-          offset: 39735
-          line: 562
+          offset: 40523
+          line: 573
           column: 250
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 39736
-          line: 563
+          offset: 40524
+          line: 574
           column: 1
         end:
-          offset: 39947
-          line: 563
+          offset: 40735
+          line: 574
           column: 212
     - pointer: "/validation_rules/5"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 39948
-          line: 564
+          offset: 40736
+          line: 575
           column: 1
         end:
-          offset: 40139
-          line: 564
+          offset: 40927
+          line: 575
           column: 192
     - pointer: "/validation_rules/6"
       rule_id: "validate_source_and_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 40140
-          line: 565
+          offset: 40928
+          line: 576
           column: 1
         end:
-          offset: 40334
-          line: 565
+          offset: 41122
+          line: 576
           column: 195
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 6857
-          line: 61
+          offset: 7089
+          line: 66
           column: 1
         end:
-          offset: 6878
-          line: 61
+          offset: 7110
+          line: 66
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 6880
-          line: 63
+          offset: 7112
+          line: 68
           column: 1
         end:
-          offset: 7251
-          line: 63
+          offset: 7483
+          line: 68
           column: 372
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 7324
-          line: 67
+          offset: 7556
+          line: 72
           column: 1
         end:
-          offset: 7604
-          line: 67
+          offset: 7836
+          line: 72
           column: 281
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 7605
-          line: 68
+          offset: 7837
+          line: 73
           column: 1
         end:
-          offset: 7856
-          line: 68
+          offset: 8088
+          line: 73
           column: 252
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6857"
+      unit_id: "normative_7089"
       source_span:
         start:
-          offset: 7857
-          line: 69
-          column: 1
-        end:
-          offset: 8116
-          line: 69
-          column: 260
-    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
-      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6857"
-      source_span:
-        start:
-          offset: 8117
-          line: 70
-          column: 1
-        end:
-          offset: 8303
-          line: 70
-          column: 187
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6857"
-      source_span:
-        start:
-          offset: 8331
+          offset: 8089
           line: 74
           column: 1
         end:
-          offset: 9544
-          line: 81
+          offset: 8348
+          line: 74
+          column: 260
+    - code: "AMBIGUOUS_PROSE_ATTACHMENT"
+      message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
+      unit_id: "normative_7089"
+      source_span:
+        start:
+          offset: 8349
+          line: 75
+          column: 1
+        end:
+          offset: 8535
+          line: 75
+          column: 187
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7089"
+      source_span:
+        start:
+          offset: 8563
+          line: 79
+          column: 1
+        end:
+          offset: 9776
+          line: 86
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28500"
+      unit_id: "normative_28149"
       source_span:
         start:
-          offset: 28500
-          line: 507
+          offset: 28149
+          line: 516
           column: 1
         end:
-          offset: 28540
-          line: 507
+          offset: 28189
+          line: 516
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38685"
+      unit_id: "normative_39473"
       source_span:
         start:
-          offset: 38685
-          line: 555
+          offset: 39473
+          line: 566
           column: 1
         end:
-          offset: 38707
-          line: 555
+          offset: 39495
+          line: 566
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1393,5 +1421,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5cd3510655b181aba29c4991930a634cbad235969cea307db0231db72997786e"
-  generated_content_sha256: "sha256:8a86159fee31491cbc5138ee9207e925f498adc6c14371ad42281af87efbb76e"
+    sha256: "sha256:1d36ab9684fea26460e729baf07942c0d626c2bfd334f005d01bdd31d91be46a"
+  generated_content_sha256: "sha256:c501a874aaf50140a69d272bf6e4bbbf78a4d53667b3136858e2e23236dc7b88"

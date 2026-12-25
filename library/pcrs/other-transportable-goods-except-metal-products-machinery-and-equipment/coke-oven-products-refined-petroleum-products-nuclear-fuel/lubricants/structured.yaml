@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net lubricating oil, excluding the mass of packaging"
   how_well: "Meets the declared product-family and performance specification and contains at least 70% by mass petroleum oils or oils obtained from bituminous materials"
   how_long_or_cycle: "One finished production batch represented within a documented representative production period; no use-phase service is included"
-  reference_flow_link: "Net saleable lubricant mass after quality control, excluding packaging, rework returned to the same batch system, and off-spec or waste material"
+  reference_flow_link: "reference_lubricating_oil"
 system_boundary:
   rules:
     - rule_id: boundary_plant_gate
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each material, energy carrier, electricity, steam, water, transport, and packaging input to a geographically and technologically representative provider dataset or disclose a reviewed proxy and its limitations"
   disclosure: "Declare formulation family, petroleum and re-refined fractions, plant geography, production period, included operations, packaging format, allocation basis, upstream proxies, exclusions, and whether blending utilities are sub-metered or allocated"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Lubricating oil"
     uuid: "66628f20-9d33-4997-bd6c-6357453fa268"
@@ -125,8 +125,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_materials
@@ -153,8 +153,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_materials
@@ -181,8 +181,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_utilities
@@ -208,8 +208,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_utilities
@@ -235,8 +235,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_utilities
@@ -267,8 +267,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "process output before filling losses and packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_outputs_wastes
@@ -286,8 +286,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_outputs_wastes
@@ -312,8 +312,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_outputs_wastes
@@ -339,8 +339,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming blended lubricating oil transferred to dispatch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emissions
@@ -361,7 +361,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished lubricating oil dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -379,7 +379,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished lubricating oil dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -406,7 +406,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished lubricating oil dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -436,11 +436,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "This is the quantitative reference output after quality release and filling or bulk loading; packaging is modelled separately."
           amount:
-            expression: "exactly 1 kg net conforming lubricating oil"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg net finished lubricating oil at dispatch gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -459,7 +459,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished lubricating oil dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -486,7 +486,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished lubricating oil dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -526,89 +526,89 @@ dataset_production:
       flow_role: "base oils, additives, and formulation materials"
       record_type: "batch recipe, weigh ticket, transfer meter, tank inventory"
       raw_fields: "batch_id; product_code; supplier_flow; material_role; base_oil_group; virgin_or_rerefined; opening_mass; received_mass; charged_mass; closing_mass; unit; density; temperature"
-      collection_method: "reconcile recipe, weigh/flow records, and tank inventory for each batch"
+      collection_method: "reconcile recipe, weigh/flow records, and tank inventory for each batch. sum attributable material by product and divide by conforming blended output; reconcile inventory change"
       unit: "kg; L with density conversion"
       frequency: "each batch"
       temporal_coverage: "representative period covering at least 12 consecutive months"
       site_scope: "all production lines and tanks serving the declared product"
-      aggregation_rule: "sum attributable material by product and divide by conforming blended output; reconcile inventory change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scale or meter record, recipe authorization, supplier specification, tank reconciliation"
     - protocol_id: cp_blending_utilities
       process_id: "formulation_blending"
       flow_role: "electricity, heat, steam, fuel, and water"
       record_type: "utility meter, invoice, equipment log"
       raw_fields: "meter_id; carrier; opening_reading; closing_reading; unit; line_or_area; operating_hours; batch_ids; allocation_basis"
-      collection_method: "use sub-metering first; otherwise reconcile site totals and apply the approved allocation rule"
+      collection_method: "use sub-metering first; otherwise reconcile site totals and apply the approved allocation rule. subtract non-production demand, allocate only the reconciled remainder, and normalize to conforming output"
       unit: "kWh; MJ; kg; m3"
       frequency: "monthly and by batch where metered"
       temporal_coverage: "same representative 12-month period"
       site_scope: "blending, heating, cooling, filtration, laboratory, and attributable support equipment"
-      aggregation_rule: "subtract non-production demand, allocate only the reconciled remainder, and normalize to conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, invoices, fuel analysis, allocation worksheet, reconciliation sign-off"
     - protocol_id: cp_blending_outputs_wastes
       process_id: "formulation_blending"
       flow_role: "released product, rework, oily waste, filters, and wastewater"
       record_type: "tank transfer, production report, waste manifest, wastewater meter"
       raw_fields: "batch_id; released_mass; rework_returned; waste_stream; waste_mass; wastewater_volume_or_mass; treatment_route; opening_inventory; closing_inventory"
-      collection_method: "reconcile released product and all non-product outputs to material inputs"
+      collection_method: "reconcile released product and all non-product outputs to material inputs. aggregate by product family and treatment route; keep rework inside the balance and waste outside it"
       unit: "kg; m3 with density conversion"
       frequency: "each batch and each waste shipment"
       temporal_coverage: "same representative 12-month period"
       site_scope: "all included blending operations"
-      aggregation_rule: "aggregate by product family and treatment route; keep rework inside the balance and waste outside it"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "signed release record, manifest, wastewater log, inventory reconciliation"
     - protocol_id: cp_direct_emissions
       process_id: "formulation_blending_filling_dispatch"
       flow_role: "direct elementary releases"
       record_type: "stack or fugitive measurement, permit report, emission calculation"
       raw_fields: "substance; compartment; measurement_method; activity_data; factor; measured_amount; uncertainty; reporting_period; process_area"
-      collection_method: "use measured releases where available; otherwise use the regulated calculation method and retain inputs"
+      collection_method: "use measured releases where available; otherwise use the regulated calculation method and retain inputs. sum by substance and compartment without duplicating provider-dataset emissions"
       unit: "kg substance"
       frequency: "measurement or permit-report frequency"
       temporal_coverage: "same representative 12-month period"
       site_scope: "all included emission points and process areas"
-      aggregation_rule: "sum by substance and compartment without duplicating provider-dataset emissions"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory report, calibrated instrument, permit submission, calculation workbook"
     - protocol_id: cp_filling_materials
       process_id: "filling_dispatch"
       flow_role: "bulk lubricant transfer and packaging"
       record_type: "filling meter, tank inventory, bill of materials, purchase and issue record"
       raw_fields: "product_code; package_type; material; unit_count; tare_mass; recycled_content; reuse_cycles; lubricant_in; lubricant_out; rejected_units"
-      collection_method: "reconcile lubricant transfer and issued packaging to saleable dispatched mass"
+      collection_method: "reconcile lubricant transfer and issued packaging to saleable dispatched mass. aggregate packaging by material and divide by net dispatched lubricant; report bulk packaging as zero"
       unit: "kg; item count converted to kg"
       frequency: "each batch or dispatch lot"
       temporal_coverage: "same representative 12-month period"
       site_scope: "all filling lines and bulk-loading points for the product"
-      aggregation_rule: "aggregate packaging by material and divide by net dispatched lubricant; report bulk packaging as zero"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated filler, tare test, packaging specification, issue record, dispatch record"
     - protocol_id: cp_filling_utilities
       process_id: "filling_dispatch"
       flow_role: "dispatch electricity and fuel"
       record_type: "utility meter, equipment log, fuel record"
       raw_fields: "meter_id; carrier; readings; operating_hours; line; product_lots; allocation_basis"
-      collection_method: "sub-meter or allocate reconciled dispatch-area utility use"
+      collection_method: "sub-meter or allocate reconciled dispatch-area utility use. allocate by a documented causal basis or net output mass when intensities are similar"
       unit: "kWh; MJ"
       frequency: "monthly and by lot where metered"
       temporal_coverage: "same representative 12-month period"
       site_scope: "filling, labelling, conveying, and bulk loading"
-      aggregation_rule: "allocate by a documented causal basis or net output mass when intensities are similar"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter record, invoice, allocation worksheet, supervisor approval"
     - protocol_id: cp_filling_outputs_wastes
       process_id: "filling_dispatch"
       flow_role: "saleable product, filling loss, and packaging reject"
       record_type: "dispatch record, line reconciliation, waste manifest"
       raw_fields: "lot_id; lubricant_in; net_product_out; package_issue; package_reject; lubricant_loss; rework_return; waste_mass; treatment_route"
-      collection_method: "reconcile each lot and retain traceability to waste fate"
+      collection_method: "reconcile each lot and retain traceability to waste fate. sum saleable output and non-product outputs; do not count returned rework as waste"
       unit: "kg; item count converted to kg"
       frequency: "each dispatch lot and waste shipment"
       temporal_coverage: "same representative 12-month period"
       site_scope: "all included filling and loading operations"
-      aggregation_rule: "sum saleable output and non-product outputs; do not count returned rework as waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "signed dispatch record, line balance, weigh ticket, manifest"
   calculation_rules:
     - id: calc_normalized_amount
       applies_to: "every foreground inventory row"
-      rule: "normalized amount = attributable amount in the representative period / net kg conforming reference product dispatched in that period"
+      rule: "normalized amount = attributable amount in the representative period / net kg conforming reference product dispatched in that period. For an intensity per kg of intermediate output, multiply by the actual corresponding intermediate mass before dividing by final net output. Reconcile losses and stock changes over the same period. Do not divide an already normalized result again."
       inputs:
         - "attributable row amount"
         - "net dispatched lubricant mass"
@@ -759,19 +759,19 @@ data_sources:
     used_for: "normalization, formulation composition, rework treatment, and process mass-balance validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:70296e1c6cb8263ade65be144cdc3dc94c2074149ad078e9f38ab2b9ede1c749"
+  source_sha256: "sha256:fb5dedb9f5abf49eb556017ce98d9910dc757dea225ca2c562524cf817bb3b43"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5878"
+    - unit_id: "normative_5888"
       family: "system_boundary"
       span:
         start:
-          offset: 5878
-          line: 60
+          offset: 5888
+          line: 62
           column: 1
         end:
-          offset: 8457
-          line: 80
+          offset: 8467
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Saleable petroleum base oils, additive packages, cleaning materials, utilities, and packaging materials received at the lubricant plant gate, with supplier identity and incoming mass recorded |\n| starting_condition_role | Foreground manufacturing gate; upstream production burdens are supplied by linked provider datasets |\n| product_classification_scope | Liquid petroleum-derived finished lubricating oils within CPC 3.0 33380; excludes grease and non-petroleum-majority formulations |\n| recursive_input_rule | Re-refined base oil or other same-category oil entering the formulation is recorded as an input with its own upstream provider dataset and declared recycled share; do not recursively apply this finished-lubricant PCR to that input |\n| upstream_dataset_requirement | Link each material, energy carrier, electricity, steam, water, transport, and packaging input to a geographically and technologically representative provider dataset or disclose a reviewed proxy and its limitations |\n| disclosure | Declare formulation family, petroleum and re-refined fractions, plant geography, production period, included operations, packaging format, allocation basis, upstream proxies, exclusions, and whether blending utilities are sub-metered or allocated |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_plant_gate` | foreground lubricant manufacturing | Include unloading and storage under plant control, metering, blending, conditional heating or cooling, filtration, quality control, rework, filling or bulk loading, direct emissions, wastewater, and production waste through dispatch gate. | api-tr-1533-2023; us-epa-petroleum-refining-2005 |\n| `boundary_upstream_links` | received base oils, additives, utilities, and packaging | Represent upstream manufacture and inbound supply with linked provider datasets; do not treat received materials as burden-free. | api-tr-1533-2023 |\n| `boundary_exclusions` | distribution, use, and end-of-life | Exclude customer logistics, lubricant use, avoided emissions, used-oil collection, re-refining, and end-of-life from this foreground package unless separately modelled and disclosed. | api-tr-1533-2023 |\n| `boundary_cutoff_disclosure` | excluded material or energy flows | Do not exclude a flow solely because its mass is small; screen environmental significance, retain regulated or hazardous releases, and disclose every exclusion and its justification. | api-tr-1533-2023 |\n\n"
       headings:
@@ -790,12 +790,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5878
-              line: 60
+              offset: 5888
+              line: 62
               column: 1
             end:
-              offset: 5899
-              line: 60
+              offset: 5909
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -810,16 +810,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25470"
+    - unit_id: "normative_24910"
       family: "allocation"
       span:
         start:
-          offset: 25470
-          line: 422
+          offset: 24910
+          line: 424
           column: 1
         end:
-          offset: 27034
-          line: 432
+          offset: 26474
+          line: 434
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | batch materials, utilities, wastes, and emissions | Avoid allocation by separate batch records, sub-metering, tank reconciliation, or subdivision of independently measured operations wherever practical. | api-tr-1533-2023 |\n| `allocation_shared_utilities` | shared electricity, heat, steam, water, and site services | When product routes have similar utility intensity, allocate reconciled shared utilities by net mass of conforming output; when intensity differs materially, use sub-metering or a documented causal engineering basis and disclose the result. | api-tr-1533-2023 |\n| `allocation_rework` | in-system rework | Return controlled same-product rework to the batch mass balance without assigning a second upstream burden; material leaving the product system is recorded as product, waste, or emission according to its actual fate. | mass-balance-identity |\n| `allocation_upstream_coproducts` | base oils and additive provider datasets | Use the provider dataset's reviewed co-product allocation; do not reallocate upstream refinery or chemical burdens inside the lubricant blending foreground. If a provider method is unknown, disclose the limitation. | api-tr-1533-2023 |\n| `allocation_no_unverified_credit` | waste and recovered material | Do not assign avoided-burden or recycling credits in this foreground process without an explicit downstream system model and consistent allocation method. | api-tr-1533-2023 |\n\n"
       headings:
@@ -838,12 +838,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25470
-              line: 422
+              offset: 24910
+              line: 424
               column: 1
             end:
-              offset: 25510
-              line: 422
+              offset: 24950
+              line: 424
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -858,16 +858,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35874"
+    - unit_id: "normative_35737"
       family: "validation"
       span:
         start:
-          offset: 35874
-          line: 467
+          offset: 35737
+          line: 469
           column: 1
         end:
-          offset: 38307
-          line: 481
+          offset: 38170
+          line: 483
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | product identity | Fail if the product is not a liquid finished lubricating oil, if petroleum-oil fraction is below 0.70 or unsupported, or if required qualifiers are missing. | unsd-cpc-3-0 |\n| `validate_reference_flow` | quantitative reference | Require exactly 1 kg net conforming Lubricating oil `66628f20-9d33-4997-bd6c-6357453fa268` with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; packaging must be separate. | mass-balance-identity |\n| `validate_process_coverage` | process inventory | Require both `formulation_blending` and `filling_dispatch`, including bulk loading when no primary packaging is used; fail if a plant-controlled material, utility, waste, or direct release is silently omitted. | api-tr-1533-2023 |\n| `validate_mass_balance` | formulation and dispatch | Require documented process mass-balance closure, investigation of residuals against the site's approved tolerance, and disclosure of remaining residual; rework must not be double counted as product and waste. | mass-balance-identity |\n| `validate_allocation` | shared operations | Require sub-metering, mass allocation for similar-intensity routes, or a documented causal basis for materially different routes; disclose the selected basis and affected flows. | api-tr-1533-2023 |\n| `validate_temporal_completeness` | foreground data period | Require at least 12 consecutive months of representative foreground records or a justified shorter campaign that covers the complete production campaign and its inventory changes. | api-tr-1533-2023 |\n| `validate_upstream_links` | material and energy inputs | Require a provider dataset or reviewed proxy for every non-trivial input and disclose technology, geography, time, and allocation limitations. | api-tr-1533-2023 |\n| `validate_no_double_count` | utilities, packaging, emissions, and rework | Fail when a quantity is counted in more than one process, embedded provider emissions are repeated as direct emissions, reusable packaging is counted on every cycle without adjustment, or rework receives a second production burden. | mass-balance-identity |\n| `validate_reasoned_ranges` | provisional ranges | Treat every `reasoned_estimate` range as a screening aid only; it cannot replace foreground records and must be disclosed and replaced before publication-critical use. |  |\n\n"
       headings:
@@ -886,12 +886,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35874
-              line: 467
+              offset: 35737
+              line: 469
               column: 1
             end:
-              offset: 35896
-              line: 467
+              offset: 35759
+              line: 469
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -910,285 +910,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_plant_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5878"
+      unit_id: "normative_5888"
       source_span:
         start:
-          offset: 7323
-          line: 75
+          offset: 7333
+          line: 77
           column: 1
         end:
-          offset: 7677
-          line: 75
+          offset: 7687
+          line: 77
           column: 355
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5878"
+      unit_id: "normative_5888"
       source_span:
         start:
-          offset: 7678
-          line: 76
+          offset: 7688
+          line: 78
           column: 1
         end:
-          offset: 7915
-          line: 76
+          offset: 7925
+          line: 78
           column: 238
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5878"
+      unit_id: "normative_5888"
       source_span:
         start:
-          offset: 7916
-          line: 77
+          offset: 7926
+          line: 79
           column: 1
         end:
-          offset: 8182
-          line: 77
+          offset: 8192
+          line: 79
           column: 267
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_5878"
+      unit_id: "normative_5888"
       source_span:
         start:
-          offset: 8183
-          line: 78
+          offset: 8193
+          line: 80
           column: 1
         end:
-          offset: 8455
-          line: 78
+          offset: 8465
+          line: 80
           column: 273
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_25470"
+      unit_id: "normative_24910"
       source_span:
         start:
-          offset: 25583
-          line: 426
+          offset: 25023
+          line: 428
           column: 1
         end:
-          offset: 25829
-          line: 426
+          offset: 25269
+          line: 428
           column: 247
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_25470"
+      unit_id: "normative_24910"
       source_span:
         start:
-          offset: 25830
-          line: 427
+          offset: 25270
+          line: 429
           column: 1
         end:
-          offset: 26185
-          line: 427
+          offset: 25625
+          line: 429
           column: 356
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_25470"
+      unit_id: "normative_24910"
       source_span:
         start:
-          offset: 26186
-          line: 428
+          offset: 25626
+          line: 430
           column: 1
         end:
-          offset: 26471
-          line: 428
+          offset: 25911
+          line: 430
           column: 286
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_upstream_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_25470"
+      unit_id: "normative_24910"
       source_span:
         start:
-          offset: 26472
-          line: 429
+          offset: 25912
+          line: 431
           column: 1
         end:
-          offset: 26787
-          line: 429
+          offset: 26227
+          line: 431
           column: 316
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_unverified_credit"
       identity_kind: "explicit"
-      unit_id: "normative_25470"
+      unit_id: "normative_24910"
       source_span:
         start:
-          offset: 26788
-          line: 430
+          offset: 26228
+          line: 432
           column: 1
         end:
-          offset: 27032
-          line: 430
+          offset: 26472
+          line: 432
           column: 245
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 35969
-          line: 471
+          offset: 35832
+          line: 473
           column: 1
         end:
-          offset: 36191
-          line: 471
+          offset: 36054
+          line: 473
           column: 223
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 36192
-          line: 472
+          offset: 36055
+          line: 474
           column: 1
         end:
-          offset: 36441
-          line: 472
+          offset: 36304
+          line: 474
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 36442
-          line: 473
+          offset: 36305
+          line: 475
           column: 1
         end:
-          offset: 36724
-          line: 473
+          offset: 36587
+          line: 475
           column: 283
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 36725
-          line: 474
+          offset: 36588
+          line: 476
           column: 1
         end:
-          offset: 37014
-          line: 474
+          offset: 36877
+          line: 476
           column: 290
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 37015
-          line: 475
+          offset: 36878
+          line: 477
           column: 1
         end:
-          offset: 37259
-          line: 475
+          offset: 37122
+          line: 477
           column: 245
     - pointer: "/validation_rules/5"
       rule_id: "validate_temporal_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 37260
-          line: 476
+          offset: 37123
+          line: 478
           column: 1
         end:
-          offset: 37522
-          line: 476
+          offset: 37385
+          line: 478
           column: 263
     - pointer: "/validation_rules/6"
       rule_id: "validate_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 37523
-          line: 477
+          offset: 37386
+          line: 479
           column: 1
         end:
-          offset: 37745
-          line: 477
+          offset: 37608
+          line: 479
           column: 223
     - pointer: "/validation_rules/7"
       rule_id: "validate_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 37746
-          line: 478
+          offset: 37609
+          line: 480
           column: 1
         end:
-          offset: 38080
-          line: 478
+          offset: 37943
+          line: 480
           column: 335
     - pointer: "/validation_rules/8"
       rule_id: "validate_reasoned_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 38081
-          line: 479
+          offset: 37944
+          line: 481
           column: 1
         end:
-          offset: 38305
-          line: 479
+          offset: 38168
+          line: 481
           column: 225
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5878"
+      unit_id: "normative_5888"
       source_span:
         start:
-          offset: 5878
-          line: 60
+          offset: 5888
+          line: 62
           column: 1
         end:
-          offset: 5899
-          line: 60
+          offset: 5909
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5878"
+      unit_id: "normative_5888"
       source_span:
         start:
-          offset: 5927
-          line: 64
+          offset: 5937
+          line: 66
           column: 1
         end:
-          offset: 7250
-          line: 71
+          offset: 7260
+          line: 73
           column: 264
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25470"
+      unit_id: "normative_24910"
       source_span:
         start:
-          offset: 25470
-          line: 422
+          offset: 24910
+          line: 424
           column: 1
         end:
-          offset: 25510
-          line: 422
+          offset: 24950
+          line: 424
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35874"
+      unit_id: "normative_35737"
       source_span:
         start:
-          offset: 35874
-          line: 467
+          offset: 35737
+          line: 469
           column: 1
         end:
-          offset: 35896
-          line: 467
+          offset: 35759
+          line: 469
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1197,5 +1197,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:70296e1c6cb8263ade65be144cdc3dc94c2074149ad078e9f38ab2b9ede1c749"
-  generated_content_sha256: "sha256:e31638dd101841a16e461748f72cea7dc06ae2993faccbf4541e9a28950691e5"
+    sha256: "sha256:fb5dedb9f5abf49eb556017ce98d9910dc757dea225ca2c562524cf817bb3b43"
+  generated_content_sha256: "sha256:8213afbcdc82c418e1845709902fb4b3b7c3f1807c86b250126938cd716a79dd"

@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 制造厂门口 1 kg 包装合格产品净质量，不含包装质量。 |
 | How well | 声明植物身份或混合组成、路线、水分、粒径规范、等级和包装配置；供直接食用的木薯粉应符合适用安全规范，水分不超过 13% m/m，除非目的地要求更严格。 |
 | How long or cycle | 制造厂门口放行的一个生产批次；不包含贮存期或使用周期。 |
-| reference_flow_link | 参考产品交换 `packaged_vegetable_flour` 等于 1 kg 净合格产品。 |
+| reference_flow_link | `packaged_vegetable_flour` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净其他植物粉或粗粉 |
+| 参考数量 | 1 |
 | 参考产品流 | 蔬菜粉 `ec00d815-ccbe-4e9d-845a-efc929f58f56` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 植物种和植物部位；单一材料或按干物质计的混合组成；鲜料、干片、糊状或其他起始状态；制备和脱毒路线；干燥技术和燃料；目标与实测水分；粒径规范；食品或饲料等级；包装配置；地理；生产期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考产品交换 `packaged_vegetable_flour` 等于 1 kg 净合格产品。
+
+计量口径　1 kg 净其他植物粉或粗粉
 
 ## 4. 计量与单位规则
 
@@ -107,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：接收秤分配给该批次的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
@@ -130,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入制备过程的计量水量或罐体平衡水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
@@ -153,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量或有文件依据的设备负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
@@ -176,7 +180,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由溶液浓度和投加溶液质量计算有效化学品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receipt_preparation`
@@ -194,13 +198,15 @@ sync_with: pcr.en-US.md
 
 清洗、去皮、切分、磨碎、压榨、浸泡或脱毒后的材料在干燥前称量并测定水分。
 
+原始记录基准　每 kg 转入干燥的制备料。
+
 - 选定流：经制备的已声明植物学来源植物原料批次
 - 流属性/单位：Mass / kg
 - 数量规则：转移批次质量及实测水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入干燥的制备料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
 - 来源：`fao-save-and-grow-cassava-2013`
@@ -216,7 +222,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测拒收批次质量和有文件依据的去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
@@ -231,7 +237,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量、水分和处置路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
@@ -246,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量、水分和处置路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
@@ -261,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或水平衡，并记录处理去向和相关负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_preparation`
@@ -287,13 +293,15 @@ sync_with: pcr.en-US.md
 
 从制备过程转入的一项已声明植物中间料进入干燥。
 
+原始记录基准　每 kg 干料输出。
+
 - 选定流：经制备的已声明植物学来源植物原料批次
 - 流属性/单位：Mass / kg
 - 数量规则：转移批次质量和水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 干料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
 - 来源：`fao-save-and-grow-cassava-2013`
@@ -307,7 +315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：干燥系统分表或设备负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -330,7 +338,7 @@ sync_with: pcr.en-US.md
 - 数量规则：冷凝水表、蒸汽表或有文件依据的焓平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -353,7 +361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或发票数量按已声明热值基准换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -368,7 +376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：储罐或发票质量，并声明热值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -383,7 +391,7 @@ sync_with: pcr.en-US.md
 - 数量规则：油罐领用或发票质量，按运行时间或分表发电量分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -398,7 +406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测燃料领用量，并在可得时记录水分、灰分和热值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -413,7 +421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测燃料领用量、水分和热值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -428,7 +436,7 @@ sync_with: pcr.en-US.md
 - 数量规则：年度充注核对后按运行时间和归一化产量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -443,7 +451,7 @@ sync_with: pcr.en-US.md
 - 数量规则：年度充注核对后按运行时间和归一化产量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -461,13 +469,15 @@ sync_with: pcr.en-US.md
 
 转入研磨的干片、颗粒、饼或粉在平衡后称量并取样测定水分。
 
+原始记录基准　每 kg 转入研磨的干料。
+
 - 选定流：干燥后的已声明植物学来源植物原料批次
 - 流属性/单位：Mass / kg
 - 数量规则：转移质量及实测水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入研磨的干料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
 - 来源：`fao-utilising-root-crops`; `fao-who-cxs-176-1989`
@@ -483,7 +493,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测压榨水质量或闭合水平衡，并记录去向和负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_conditioning`
@@ -495,12 +505,14 @@ sync_with: pcr.en-US.md
 
 现场燃烧直接产生的化石二氧化碳按每种化石燃料分别计算后再汇总。
 
+原始记录基准　每 1 kg 包装植物粉或粗粉。
+
 - 选定流：排放至空气的化石二氧化碳
 - 流属性/单位：Mass / kg
 - 数量规则：燃料特定活动数据乘以经批准的化石 CO2 因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -510,12 +522,14 @@ sync_with: pcr.en-US.md
 
 木颗粒燃烧的生物源二氧化碳与化石二氧化碳分开记录。
 
+原始记录基准　每 1 kg 包装植物粉或粗粉。
+
 - 选定流：排放至空气的生物源二氧化碳
 - 流属性/单位：Mass / kg
 - 数量规则：采用已声明水分和碳含量进行生物质燃料碳平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -525,12 +539,14 @@ sync_with: pcr.en-US.md
 
 现场燃料燃烧甲烷作为独立基本流计算。
 
+原始记录基准　每 1 kg 包装植物粉或粗粉。
+
 - 选定流：排放至空气的甲烷
 - 流属性/单位：Mass / kg
 - 数量规则：燃料和设备特定活动数据乘以经批准排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -540,12 +556,14 @@ sync_with: pcr.en-US.md
 
 现场燃料燃烧氧化亚氮与甲烷、二氧化碳分开计算。
 
+原始记录基准　每 1 kg 包装植物粉或粗粉。
+
 - 选定流：排放至空气的一氧化二氮
 - 流属性/单位：Mass / kg
 - 数量规则：燃料和设备特定活动数据乘以经批准排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -555,12 +573,14 @@ sync_with: pcr.en-US.md
 
 燃烧产生的氮氧化物作为独立空气排放记录。
 
+原始记录基准　每 1 kg 包装植物粉或粗粉。
+
 - 选定流：排放至空气的氮氧化物
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气负荷或燃料和设备特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -570,12 +590,14 @@ sync_with: pcr.en-US.md
 
 含硫燃料产生的二氧化硫单独记录；只有燃料硫和控制数据支持时才可为零。
 
+原始记录基准　每 1 kg 包装植物粉或粗粉。
+
 - 选定流：排放至空气的二氧化硫
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气负荷或经灰分留存和控制修正的硫平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -585,12 +607,14 @@ sync_with: pcr.en-US.md
 
 空气动力学直径不大于 2.5 微米的燃烧颗粒物与面粉粉尘分开记录。
 
+原始记录基准　每 1 kg 包装植物粉或粗粉。
+
 - 选定流：排放至空气的细颗粒物（粒径不大于 2.5 微米）
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气负荷或燃料和控制特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_conditioning`
@@ -606,13 +630,15 @@ sync_with: pcr.en-US.md
 
 进入磨机的干燥植物中间料称量，且水分与干燥输出匹配。
 
+原始记录基准　每 kg 合格散装粉输出。
+
 - 选定流：干燥后的已声明植物学来源植物原料批次
 - 流属性/单位：Mass / kg
 - 数量规则：转移批次质量和实测水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格散装粉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`fao-utilising-root-crops`
@@ -626,7 +652,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量或设备负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
@@ -652,13 +678,15 @@ sync_with: pcr.en-US.md
 
 满足已声明水分和粒径规范的散装粉在包装前称量。
 
+原始记录基准　每 kg 合格散装粉输出。
+
 - 选定流：已声明植物学来源的散装植物粉
 - 流属性/单位：Mass / kg
 - 数量规则：按实测水分记录验收散装产品批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格散装粉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`fao-who-cxs-176-1989`
@@ -674,7 +702,7 @@ sync_with: pcr.en-US.md
 - 数量规则：拒收批次质量、原因和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
@@ -689,7 +717,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测筛余质量、水分和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
@@ -706,7 +734,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测浓度和排气量，或经捕集物修正的粉尘质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
@@ -727,7 +755,7 @@ sync_with: pcr.en-US.md
 - 数量规则：卫生清洁水表或按事件罐体平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_facility_sanitation`
@@ -742,7 +770,7 @@ sync_with: pcr.en-US.md
 - 数量规则：热水表或事件水量，并记录供水温度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_facility_sanitation`
@@ -765,7 +793,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表或按卫生清洁事件分配的设备负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_facility_sanitation`
@@ -780,7 +808,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投加溶液质量乘以有效质量浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_facility_sanitation`
@@ -795,7 +823,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投加溶液质量乘以有效质量浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_facility_sanitation`
@@ -820,7 +848,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或事件水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_facility_sanitation`
@@ -838,13 +866,15 @@ sync_with: pcr.en-US.md
 
 进入包装机的合格散装粉称量，并与包装产品、留样、返工、粉尘和不合格产品核对。
 
+原始记录基准　每 kg 包装产品输出。
+
 - 选定流：已声明植物学来源的散装植物粉
 - 流属性/单位：Mass / kg
 - 数量规则：转移散装产品质量及实测水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`fao-utilising-root-crops`
@@ -858,7 +888,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装线分表或设备负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -873,7 +903,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购质量减库存变化和实测废料后分配给合格包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -896,7 +926,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料清单质量加实测线损后分配给合格包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -922,12 +952,14 @@ sync_with: pcr.en-US.md
 
 放行输出是唯一参考产品，必须匹配 CPC 23170、已声明植物和路线限定信息、实测放行水分、粒径规范、等级和包装配置。
 
+产出计量　放行检验后的 1 kg 净合格产品固定值。
+
 - 选定流：蔬菜粉 `ec00d815-ccbe-4e9d-845a-efc929f58f56`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：放行检验后的 1 kg 净合格产品固定值
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -943,7 +975,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废料质量和处理去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -958,7 +990,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废料质量和处理去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净包装植物粉或粗粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -981,11 +1013,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_preparation` | `receipt_preparation` | 接收料、水、电力、原料接触化学品、制备输出、拒收物、皮、修整物和废水 | 地磅和批次记录；仪表；化学品领用；实验室水分；废物联单 | lot_id; botanical_species; plant_part; state; supplier; origin; wet_mass_kg; moisture_percent; water_kg; electricity_kWh; chemical_name; solution_mass_kg; concentration; output_mass_kg; reject_mass_kg; peel_mass_kg; trimming_mass_kg; wastewater_kg; destination | 与生产批次关联的校准秤和仪表；实验室水分取样；化学品浓度来自证书或配制记录。 | kg; % m/m; kWh | 每批、每班或每次清洁事件；仪表至少每月与产量核对。 | 至少 12 个代表性月份，或季节性生产的完整生产期。 | 已声明产品系统中的每个设施。 | 汇总合格记录，扣除有文件依据的无关用量，按净放行产品归一化；保留批次水分平衡。 | 校准、仪表核对、批次表、实验室结果、发票、化学品证书和处理凭证。 |
-| `cp_drying_conditioning` | `drying_conditioning` | 进料、干燥输出、电力、蒸汽、每种燃料、每种制冷剂、废水和直接排放 | 批次质量和水分；公用工程表；燃料和制冷剂库存；烟气或因子记录 | lot_id; feed_mass_kg; feed_moisture_percent; dried_mass_kg; dried_moisture_percent; electricity_kWh; steam_kg; fuel_name; fuel_mass_or_energy; heating_value_basis; refrigerant_name; opening_charge_kg; additions_kg; recovery_kg; closing_charge_kg; wastewater_kg; emission_factor_id; measured_emission_kg | 校准秤、水分检验、分表、发票和库存核对；烟气测量或经批准因子计算。 | kg; % m/m; kWh; MJ | 每批和每个公用工程周期；制冷剂在维修事件及年度核对时。 | 至少 12 个代表性月份或完整生产期。 | 每台干燥器、锅炉、发电机、热泵和制冷系统。 | 共用公用工程按计量用量或有文件依据的运行时间/负荷规则分配；燃料和制冷剂排放分别计算后再汇总。 | 校准、水分闭合、发票、燃料分析、维护日志、制冷剂服务记录、因子溯源和烟气报告。 |
-| `cp_milling_sieving` | `milling_sieving` | 干燥进料、电力、散装粉、不合格粉、粗筛余物和粉尘 | 批次转移；分表；验收检验；废物和粉尘控制记录 | lot_id; feed_mass_kg; feed_moisture_percent; electricity_kWh; loose_flour_kg; flour_moisture_percent; particle_size_result; off_spec_kg; coarse_residue_kg; rework_kg; captured_dust_kg; emitted_dust_kg | 校准秤和分表；实验室放行检验；粉尘质量平衡或实测排气。 | kg; % m/m; kWh | 每批或每班；粉尘按许可频率测量。 | 至少 12 个代表性月份或完整生产期。 | 每台磨机、筛机、混合机和吸风系统。 | 核对投入与产品、返工、残余物、粉尘及水分变化；按合格输出归一化至参考产品。 | 校准、筛具检查、实验室结果、返工日志、滤器更换记录和排放测试。 |
-| `cp_facility_sanitation` | `facility_sanitation` | 水、热水、电力、氢氧化钠、次氯酸钠和卫生清洁废水 | 卫生清洁事件日志；仪表；化学品配制和排放记录 | event_id; area_or_equipment; method; start_time; water_kg; hot_water_kg; temperature_C; electricity_kWh; chemical_name; solution_mass_kg; active_concentration; wastewater_kg; treatment_destination; verification_result | 仪表或事件水量测量；化学品稀释计算；书面卫生清洁计划和验证。 | kg; °C; kWh | 每次卫生清洁事件。 | 至少 12 个代表性月份或完整生产期。 | 前景范围内所有食品接触区和生产辅助区。 | 将事件总量分配给自上次同等清洁事件后该生产线的产量；披露多产品分配。 | 书面程序、操作日志、浓度测试、温度记录、验证拭子或审计以及排放记录。 |
-| `cp_packaging_release` | `packaging_release` | 散装进料、电力、纸袋、聚乙烯内衬、包装产品和包装废料 | 批次转移；生产线分表；材料清单；库存和废料记录；放行实验室记录 | lot_id; loose_feed_kg; electricity_kWh; paper_sack_kg; ldpe_liner_kg; packed_net_kg; retained_sample_kg; paper_scrap_kg; ldpe_scrap_kg; moisture_percent; particle_size_result; grade; package_configuration | 校准检重秤和台秤；分表；采购和库存核对；放行取样。 | kg; % m/m; kWh | 每批或每次包装运行；至少每月核对库存。 | 至少 12 个代表性月份或完整生产期。 | 已声明系统中的每条包装线。 | 核对散装进料与放行产品、留样、返工、废物和粉尘；包装按净产品归一化。 | 秤校准、材料清单、发票、库存核对、废料票据和签署放行结果。 |
+| `cp_receipt_preparation` | `receipt_preparation` | 接收料、水、电力、原料接触化学品、制备输出、拒收物、皮、修整物和废水 | 地磅和批次记录；仪表；化学品领用；实验室水分；废物联单 | lot_id; botanical_species; plant_part; state; supplier; origin; wet_mass_kg; moisture_percent; water_kg; electricity_kWh; chemical_name; solution_mass_kg; concentration; output_mass_kg; reject_mass_kg; peel_mass_kg; trimming_mass_kg; wastewater_kg; destination | 与生产批次关联的校准秤和仪表；实验室水分取样；化学品浓度来自证书或配制记录。汇总合格记录，扣除有文件依据的无关用量，按净放行产品归一化；保留批次水分平衡。 | kg; % m/m; kWh | 每批、每班或每次清洁事件；仪表至少每月与产量核对。 | 至少 12 个代表性月份，或季节性生产的完整生产期。 | 已声明产品系统中的每个设施。 | 每 1 kg 参考流 | 校准、仪表核对、批次表、实验室结果、发票、化学品证书和处理凭证。 |
+| `cp_drying_conditioning` | `drying_conditioning` | 进料、干燥输出、电力、蒸汽、每种燃料、每种制冷剂、废水和直接排放 | 批次质量和水分；公用工程表；燃料和制冷剂库存；烟气或因子记录 | lot_id; feed_mass_kg; feed_moisture_percent; dried_mass_kg; dried_moisture_percent; electricity_kWh; steam_kg; fuel_name; fuel_mass_or_energy; heating_value_basis; refrigerant_name; opening_charge_kg; additions_kg; recovery_kg; closing_charge_kg; wastewater_kg; emission_factor_id; measured_emission_kg | 校准秤、水分检验、分表、发票和库存核对；烟气测量或经批准因子计算。共用公用工程按计量用量或有文件依据的运行时间/负荷规则分配；燃料和制冷剂排放分别计算后再汇总。 | kg; % m/m; kWh; MJ | 每批和每个公用工程周期；制冷剂在维修事件及年度核对时。 | 至少 12 个代表性月份或完整生产期。 | 每台干燥器、锅炉、发电机、热泵和制冷系统。 | 每 1 kg 参考流 | 校准、水分闭合、发票、燃料分析、维护日志、制冷剂服务记录、因子溯源和烟气报告。 |
+| `cp_milling_sieving` | `milling_sieving` | 干燥进料、电力、散装粉、不合格粉、粗筛余物和粉尘 | 批次转移；分表；验收检验；废物和粉尘控制记录 | lot_id; feed_mass_kg; feed_moisture_percent; electricity_kWh; loose_flour_kg; flour_moisture_percent; particle_size_result; off_spec_kg; coarse_residue_kg; rework_kg; captured_dust_kg; emitted_dust_kg | 校准秤和分表；实验室放行检验；粉尘质量平衡或实测排气。核对投入与产品、返工、残余物、粉尘及水分变化；按合格输出归一化至参考产品。 | kg; % m/m; kWh | 每批或每班；粉尘按许可频率测量。 | 至少 12 个代表性月份或完整生产期。 | 每台磨机、筛机、混合机和吸风系统。 | 每 1 kg 参考流 | 校准、筛具检查、实验室结果、返工日志、滤器更换记录和排放测试。 |
+| `cp_facility_sanitation` | `facility_sanitation` | 水、热水、电力、氢氧化钠、次氯酸钠和卫生清洁废水 | 卫生清洁事件日志；仪表；化学品配制和排放记录 | event_id; area_or_equipment; method; start_time; water_kg; hot_water_kg; temperature_C; electricity_kWh; chemical_name; solution_mass_kg; active_concentration; wastewater_kg; treatment_destination; verification_result | 仪表或事件水量测量；化学品稀释计算；书面卫生清洁计划和验证。将事件总量分配给自上次同等清洁事件后该生产线的产量；披露多产品分配。 | kg; °C; kWh | 每次卫生清洁事件。 | 至少 12 个代表性月份或完整生产期。 | 前景范围内所有食品接触区和生产辅助区。 | 每 1 kg 参考流 | 书面程序、操作日志、浓度测试、温度记录、验证拭子或审计以及排放记录。 |
+| `cp_packaging_release` | `packaging_release` | 散装进料、电力、纸袋、聚乙烯内衬、包装产品和包装废料 | 批次转移；生产线分表；材料清单；库存和废料记录；放行实验室记录 | lot_id; loose_feed_kg; electricity_kWh; paper_sack_kg; ldpe_liner_kg; packed_net_kg; retained_sample_kg; paper_scrap_kg; ldpe_scrap_kg; moisture_percent; particle_size_result; grade; package_configuration | 校准检重秤和台秤；分表；采购和库存核对；放行取样。核对散装进料与放行产品、留样、返工、废物和粉尘；包装按净产品归一化。 | kg; % m/m; kWh | 每批或每次包装运行；至少每月核对库存。 | 至少 12 个代表性月份或完整生产期。 | 已声明系统中的每条包装线。 | 每 1 kg 参考流 | 秤校准、材料清单、发票、库存核对、废料票据和签署放行结果。 |
 
 ### 计算规则
 
@@ -998,6 +1030,7 @@ sync_with: pcr.en-US.md
 | `calc_combustion_emissions` | 每种现场燃料和污染物 | 污染物质量 = 已声明基准上的燃料活动量 × 经批准的燃料/设备特定排放因子；记录因子身份和控制效率。 | 燃料量；热值；因子；控制效率 | 每 kg 产品污染物 kg | `olaniran-et-al-2017`; `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | 每种制冷剂化学品 | 损失 = 期初充注 + 补加 - 回收 - 期末充注；只分配纳入系统和时期对应份额。 | 期初、补加、回收、期末充注；产量 | 每 kg 产品制冷剂损失 kg | `ipcc-2019-refrigeration` |
 | `calc_allocation` | 多产品操作 | 对所有共用输入输出一致采用已声明细分或分配规则；保留未分配总量和分配因子。 | 总交换；产品数量；物理或经济因子 | 已分配交换 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -35,11 +35,11 @@ The detailed inventory pattern below is verified for mass-replicated optical dis
 | How much | 1 kg of conforming product at the manufacturing site gate |
 | How well | Readable in the declared carrier format, content master and label verified, and accepted under the producer's documented inspection criteria |
 | How long or cycle | One manufacturing lot released at the factory gate; no use-life claim is implied |
-| reference_flow_link | The functional unit is realized by the single reference product flow below |
+| reference_flow_link | `text_media_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Text-based discs, tapes or other physical media `744fd6c5-67cd-43f5-b5f4-6bc44a73dd93` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The detailed inventory pattern below is verified for mass-replicated optical dis
 | Required qualifiers | carrier technology and format; recording or replication technology; text-content type; nominal capacity or image count as applicable; product mass; label and coating system; recycled-content claim; manufacturing geography; manufacturing period; sale packaging excluded or separately modelled; inspection acceptance basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the single reference product flow below
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Polycarbonate granulate enters injection moulding to form the recorded optical-d
 - Amount rule: Measured net polycarbonate granulate issued to the lot, less documented unopened returns to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming recorded text-based optical disc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issues`
@@ -114,7 +116,7 @@ Metallic aluminium consumed from the sputtering target creates the reflective la
 - Amount rule: Measured target mass consumption assigned to the lot, including documented target change and reclaim accounting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg conforming recorded text-based optical disc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_issues`
@@ -129,7 +131,7 @@ Protective acrylic varnish crosses the process boundary for coating the reflecti
 - Amount rule: Measured varnish issued to the lot, corrected for documented returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming recorded text-based optical disc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issues`
@@ -144,7 +146,7 @@ Printing ink crosses the process boundary when the product label is printed on t
 - Amount rule: Measured total printing ink issued to the lot, net of documented returned ink
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg conforming recorded text-based optical disc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issues`
@@ -159,7 +161,7 @@ Purchased electricity supplies content mastering performed on site, moulding, sp
 - Amount rule: Metered purchased electricity assigned to the lot after subtracting separately metered excluded operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg conforming recorded text-based optical disc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_meter`
@@ -174,7 +176,7 @@ Process water is recorded only when it crosses the foreground boundary for manuf
 - Amount rule: Metered or invoiced process-water input assigned to included operations and converted to mass under `water_mass_conversion`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg conforming recorded text-based optical disc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_water_meter`
@@ -192,12 +194,14 @@ Process water is recorded only when it crosses the foreground boundary for manuf
 
 The accepted product output realizes the reference flow after content, readability, label, and mass checks.
 
+Output measurement — Exactly 1 kg after normalizing measured conforming lot output.
+
 - Selected flow: Text-based discs, tapes or other physical media `744fd6c5-67cd-43f5-b5f4-6bc44a73dd93`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg after normalizing measured conforming lot output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conforming_output`
@@ -214,7 +218,7 @@ Rejected substrates, edge or start-up scrap, and other polycarbonate disc-mouldi
 - Amount rule: Measured polycarbonate scrap leaving the process, excluding documented internal regrind returned within the same process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg conforming recorded text-based optical disc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_mass`
@@ -232,15 +236,17 @@ Rejected substrates, edge or start-up scrap, and other polycarbonate disc-mouldi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_issues` | `optical_disc_replication` | Polycarbonate, aluminium target, varnish, and ink inputs | Inventory issue and return records | material identity; lot id; opening stock; issued amount; returned amount; closing stock; target change or reclaim record | Reconcile warehouse issues, line-side stock, returns, and supplier specifications | kg | Each production lot; monthly reconciliation | Same period as reported output | All included lines at the reporting site | Net consumption = opening stock + receipts - closing stock - documented returns; assign shared target consumption by measured lot throughput or operating time | Calibrated scales, stock reconciliation, supplier specification, and exception log |
-| `cp_electricity_meter` | `optical_disc_replication` | Purchased electricity input | Meter and operating log | meter id; opening and closing readings; source unit; included equipment; operating hours; excluded load | Read dedicated meters; otherwise reconcile submeter and equipment logs to the site invoice | kWh or MJ | Per lot or shift; monthly invoice reconciliation | At least one representative production period | All included production and auxiliary equipment | Subtract excluded metered loads, allocate residual shared load by documented operating time, convert kWh to MJ, and divide by conforming output mass | Meter calibration, invoice reconciliation, coverage map, and allocation worksheet |
-| `cp_process_water_meter` | `optical_disc_replication` | Process-water input | Meter, invoice, and conversion record | meter id; volume or mass; temperature; density source; included operation; discharge linkage | Read dedicated water meter or reconcile included share to invoice; retain conversion inputs | kg or m3 | Per lot or monthly, matching output period | Same period as reported output | Included manufacturing and equipment-support operations | Convert measured volume to mass with documented density and divide included water mass by conforming output mass | Meter calibration, invoice reconciliation, density record, and boundary map |
+| `cp_material_issues` | `optical_disc_replication` | Polycarbonate, aluminium target, varnish, and ink inputs | Inventory issue and return records | material identity; lot id; opening stock; issued amount; returned amount; closing stock; target change or reclaim record | Reconcile warehouse issues, line-side stock, returns, and supplier specifications. Net consumption = opening stock + receipts - closing stock - documented returns; assign shared target consumption by measured lot throughput or operating time | kg | Each production lot; monthly reconciliation | Same period as reported output | All included lines at the reporting site | per 1 kg reference flow | Calibrated scales, stock reconciliation, supplier specification, and exception log |
+| `cp_electricity_meter` | `optical_disc_replication` | Purchased electricity input | Meter and operating log | meter id; opening and closing readings; source unit; included equipment; operating hours; excluded load | Read dedicated meters; otherwise reconcile submeter and equipment logs to the site invoice. Subtract excluded metered loads, allocate residual shared load by documented operating time, convert kWh to MJ, and divide by conforming output mass | kWh or MJ | Per lot or shift; monthly invoice reconciliation | At least one representative production period | All included production and auxiliary equipment | per 1 kg reference flow | Meter calibration, invoice reconciliation, coverage map, and allocation worksheet |
+| `cp_process_water_meter` | `optical_disc_replication` | Process-water input | Meter, invoice, and conversion record | meter id; volume or mass; temperature; density source; included operation; discharge linkage | Read dedicated water meter or reconcile included share to invoice; retain conversion inputs. Convert measured volume to mass with documented density and divide included water mass by conforming output mass | kg or m3 | Per lot or monthly, matching output period | Same period as reported output | Included manufacturing and equipment-support operations | per 1 kg reference flow | Meter calibration, invoice reconciliation, density record, and boundary map |
 | `cp_conforming_output` | `optical_disc_replication` | Conforming reference product output | Production and inspection record | lot id; carrier format; gross produced mass; rejected mass; conforming mass; content-master check; readability result; label result | Weigh accepted output and reconcile to inspection and reject logs | kg | Each production lot | Same period as all input and waste records | All included lines at the reporting site | Sum conforming output only and normalize the inventory to exactly 1 kg | Scale calibration, inspection record, reject log, and lot reconciliation |
-| `cp_scrap_mass` | `optical_disc_replication` | Polycarbonate scrap output | Waste and internal-loop record | lot id; scrap polymer identity; gross scrap mass; internal regrind mass; exported scrap mass; destination | Segregate and weigh polycarbonate scrap; reconcile internal regrind and off-site dispatch | kg | Each lot or waste dispatch; monthly reconciliation | Same period as reported output | All included moulding and inspection points | Report only scrap crossing the process boundary; reconcile exported scrap plus internal regrind to total measured scrap | Scale calibration, polymer segregation record, regrind log, and waste transfer record |
+| `cp_scrap_mass` | `optical_disc_replication` | Polycarbonate scrap output | Waste and internal-loop record | lot id; scrap polymer identity; gross scrap mass; internal regrind mass; exported scrap mass; destination | Segregate and weigh polycarbonate scrap; reconcile internal regrind and off-site dispatch. Report only scrap crossing the process boundary; reconcile exported scrap plus internal regrind to total measured scrap | kg | Each lot or waste dispatch; monthly reconciliation | Same period as reported output | All included moulding and inspection points | per 1 kg reference flow | Scale calibration, polymer segregation record, regrind log, and waste transfer record |
 
 ### Calculation Rules
 

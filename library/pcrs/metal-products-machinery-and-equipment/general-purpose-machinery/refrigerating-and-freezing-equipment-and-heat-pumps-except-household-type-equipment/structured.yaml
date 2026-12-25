@@ -14,7 +14,7 @@ functional_unit:
   how_much: "One accepted item, represented by its measured net product mass in kg"
   how_well: "Conforms to the declared equipment subtype, rated cooling and/or heating capacity, temperature class, electrical supply, refrigerant species and factory charge, and final acceptance-test criteria"
   how_long_or_cycle: "One factory-gate production and acceptance cycle; operation over service life is excluded"
-  reference_flow_link: "The output finished_equipment is the sole quantitative reference for all foreground exchanges"
+  reference_flow_link: "finished_equipment"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -44,7 +44,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased input included in the modeled life-cycle system must link to a geographically and technologically appropriate upstream dataset or carry an explicit data gap; foreground quantities remain site and product specific"
   disclosure: "Declare equipment subtype, production route, included in-house operations, purchased-component boundary, refrigerant charging and test status, packaging status, factory geography, reporting period, and all exclusions"
 reference_flow_definition:
-  reference_amount: "Actual net mass in kg of one accepted equipment item"
+  reference_amount: "M"
   product_flow_ref:
     name: "Refrigerating and freezing equipment and heat pumps, except household type equipment"
     uuid: "0c1bef08-e0fc-465a-aff0-c3a43837edbc"
@@ -103,6 +103,13 @@ measurement_rules:
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
     rule: "If the source record is volumetric, retain temperature and pressure and convert to mass only with a supplier certificate or documented density at matching reference conditions."
+  - id: accepted_unit_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass."
 process_map:
   - id: component_preparation_and_assembly
     name: "Component preparation and equipment assembly"
@@ -132,14 +139,14 @@ process_inventory:
           name: "Carbon-steel sheet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Carbon-steel sheet crosses the factory boundary when cut or formed into panels, frames, bases, tanks, or brackets for the modeled item."
+          description: "Carbon-steel sheet crosses the factory boundary when cut or formed into panels, frames, bases, tanks, or brackets for the modeled item. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the net issued mass attributable to one accepted item from stock issues, cut plans, or the model-specific BOM; include this row only when carbon-steel sheet is used."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -153,14 +160,14 @@ process_inventory:
           flow_ref:
             uuid: "4f197be4-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
-          description: "Aluminium sheet crosses the factory boundary when incorporated into casings, panels, fins, or other model-specific parts."
+          description: "Aluminium sheet crosses the factory boundary when incorporated into casings, panels, fins, or other model-specific parts. Source basis — per one accepted equipment item."
           amount:
             expression: "Record BOM or stock-issue mass per accepted item; include only when aluminium sheet is incorporated."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -173,14 +180,14 @@ process_inventory:
           flow_ref:
             uuid: "0d80f4b8-8f26-4eee-8b81-df499c4c9dff"
           property_unit: "Mass / kg"
-          description: "Copper tubing crosses the factory boundary as refrigerant or hydraulic circuit tubing incorporated into the item."
+          description: "Copper tubing crosses the factory boundary as refrigerant or hydraulic circuit tubing incorporated into the item. Source basis — per one accepted equipment item."
           amount:
             expression: "Record model-specific BOM, measured issue, or length converted with documented tube dimensions and density."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -194,14 +201,14 @@ process_inventory:
           flow_ref:
             uuid: "a2a3427c-5d93-494b-a1fd-bcab42fea432"
           property_unit: "Mass / kg"
-          description: "The complete hermetic compressor is recorded as a purchased component only for models that incorporate this compressor type."
+          description: "The complete hermetic compressor is recorded as a purchased component only for models that incorporate this compressor type. Source basis — per one accepted equipment item."
           amount:
             expression: "Sum verified supplier masses for the quantity installed in one accepted item; do not use this row for semi-hermetic, open, or other compressor types."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -213,14 +220,14 @@ process_inventory:
           name: "Finned heat exchanger"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "A purchased finned heat exchanger crosses the boundary when installed as a complete coil or exchanger assembly."
+          description: "A purchased finned heat exchanger crosses the boundary when installed as a complete coil or exchanger assembly. Source basis — per one accepted equipment item."
           amount:
             expression: "Sum supplier-certified or receiving masses for finned heat exchangers installed in one accepted item; include only for purchased complete exchangers."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -232,14 +239,14 @@ process_inventory:
           name: "Electric axial fan"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "A purchased electric axial fan crosses the boundary when installed for air movement in the modeled item."
+          description: "A purchased electric axial fan crosses the boundary when installed for air movement in the modeled item. Source basis — per one accepted equipment item."
           amount:
             expression: "Sum supplier-certified or receiving masses for electric axial fans installed in one accepted item; include only for this fan type."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -253,14 +260,14 @@ process_inventory:
           flow_ref:
             uuid: "ff5a65c8-7726-48b4-b794-6bacd21ab77e"
           property_unit: "Mass / kg"
-          description: "The electronic control unit is recorded as a purchased component when incorporated into the declared model."
+          description: "The electronic control unit is recorded as a purchased component when incorporated into the declared model. Source basis — per one accepted equipment item."
           amount:
             expression: "Sum supplier-certified or BOM masses for the control units installed in one accepted item."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -272,14 +279,14 @@ process_inventory:
           name: "Rigid polyurethane insulation foam"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Rigid polyurethane insulation foam crosses the factory boundary when incorporated into insulated panels, tanks, cabinets, or piping."
+          description: "Rigid polyurethane insulation foam crosses the factory boundary when incorporated into insulated panels, tanks, cabinets, or piping. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the cured foam mass incorporated per accepted item from BOM, dispensing records, or panel supplier declarations; include only when this insulation is present."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_bom
@@ -292,14 +299,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Purchased electricity crosses the factory boundary for attributable cutting, forming, brazing, assembly, evacuation, testing, and supporting operations."
+          description: "Purchased electricity crosses the factory boundary for attributable cutting, forming, brazing, assembly, evacuation, testing, and supporting operations. Source basis — per one accepted equipment item."
           amount:
             expression: "Allocate metered electricity to accepted model output using submetering or a documented causal driver; convert retained kWh records using electricity_energy."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_factory_electricity
@@ -320,14 +327,14 @@ process_inventory:
           flow_ref:
             uuid: "b973529f-a945-4cb9-9600-ecbcc745a4c6"
           property_unit: "Mass / kg"
-          description: "Segregated steel offcuts and rejected steel parts leave the assembly process as waste when generated on site."
+          description: "Segregated steel offcuts and rejected steel parts leave the assembly process as waste when generated on site. Source basis — per one accepted equipment item."
           amount:
             expression: "Record measured steel scrap generated and removed from the modeled production boundary per accepted item; include only for in-house steel preparation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_scrap_records
@@ -340,14 +347,14 @@ process_inventory:
           flow_ref:
             uuid: "96c5f842-ea53-419b-b1cd-c02c479efb45"
           property_unit: "Mass / kg"
-          description: "Segregated aluminium offcuts and rejected aluminium parts leave the assembly process as waste when generated on site."
+          description: "Segregated aluminium offcuts and rejected aluminium parts leave the assembly process as waste when generated on site. Source basis — per one accepted equipment item."
           amount:
             expression: "Record measured aluminium scrap generated and removed from the modeled production boundary per accepted item; include only for in-house aluminium preparation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_scrap_records
@@ -360,14 +367,14 @@ process_inventory:
           flow_ref:
             uuid: "4fbbb5f1-560a-4052-ba0c-652c5dfc282e"
           property_unit: "Mass / kg"
-          description: "Segregated copper-tube offcuts and rejected copper parts leave the assembly process as waste when generated on site."
+          description: "Segregated copper-tube offcuts and rejected copper parts leave the assembly process as waste when generated on site. Source basis — per one accepted equipment item."
           amount:
             expression: "Record measured copper scrap generated and removed from the modeled production boundary per accepted item; include only for in-house copper preparation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_scrap_records
@@ -384,14 +391,14 @@ process_inventory:
           name: "Gaseous nitrogen test gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Gaseous nitrogen crosses the boundary when consumed for circuit pressurization, purging, or leak testing."
+          description: "Gaseous nitrogen crosses the boundary when consumed for circuit pressurization, purging, or leak testing. Source basis — per one accepted equipment item."
           amount:
             expression: "Record cylinder or bulk-stock withdrawal less measured recovery per accepted item; include only when gaseous nitrogen is used."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_test_materials
@@ -403,14 +410,14 @@ process_inventory:
           name: "Helium test gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Helium crosses the boundary when consumed as a tracer gas for leak detection."
+          description: "Helium crosses the boundary when consumed as a tracer gas for leak detection. Source basis — per one accepted equipment item."
           amount:
             expression: "Record cylinder or bulk-stock withdrawal less measured recovery per accepted item; include only when helium leak testing is used."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_test_materials
@@ -424,14 +431,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Process water crosses the boundary only when consumed in factory hydraulic testing, cleaning, or wet commissioning included in the declared route."
+          description: "Process water crosses the boundary only when consumed in factory hydraulic testing, cleaning, or wet commissioning included in the declared route. Source basis — per one accepted equipment item."
           amount:
             expression: "Record metered or batch-accounted water entering included operations, net of separately measured recirculation; do not use this row for cooling water or discharged wastewater."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_test_materials
@@ -444,14 +451,14 @@ process_inventory:
           flow_ref:
             uuid: "7d38fb13-97b6-4c65-a866-0d89444afbe4"
           property_unit: "Mass / kg"
-          description: "R410A crosses the boundary as a product input only for equipment factory-charged with this blend."
+          description: "R410A crosses the boundary as a product input only for equipment factory-charged with this blend. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the R410A mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -466,14 +473,14 @@ process_inventory:
           flow_ref:
             uuid: "33db0143-ba65-4036-a57b-e32dcdecb779"
           property_unit: "Mass / kg"
-          description: "R404A crosses the boundary as a product input only for equipment factory-charged with this blend."
+          description: "R404A crosses the boundary as a product input only for equipment factory-charged with this blend. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the R404A mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -488,14 +495,14 @@ process_inventory:
           flow_ref:
             uuid: "1ed335ef-341f-46cc-be90-6bf805244f28"
           property_unit: "Mass / kg"
-          description: "R134a crosses the boundary as a product input only for equipment factory-charged with this refrigerant."
+          description: "R134a crosses the boundary as a product input only for equipment factory-charged with this refrigerant. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the R134a mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -510,14 +517,14 @@ process_inventory:
           flow_ref:
             uuid: "9c0d706a-c414-4afb-ad0c-4777c4072311"
           property_unit: "Mass / kg"
-          description: "Refrigerant-grade propane crosses the boundary only for equipment factory-charged with R290."
+          description: "Refrigerant-grade propane crosses the boundary only for equipment factory-charged with R290. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the refrigerant-grade R290 mass retained in the accepted item, including declared purity, reconciled to the species-specific factory mass balance; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -530,14 +537,14 @@ process_inventory:
           name: "Refrigerant-grade carbon dioxide (R744)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Refrigerant-grade carbon dioxide crosses the boundary only for equipment factory-charged with R744."
+          description: "Refrigerant-grade carbon dioxide crosses the boundary only for equipment factory-charged with R744. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the R744 mass retained in the accepted item, including declared purity and supply state, reconciled to the species-specific factory mass balance; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -552,14 +559,14 @@ process_inventory:
           flow_ref:
             uuid: "9874382d-672c-4601-a3ce-9a4ae21e663b"
           property_unit: "Mass / kg"
-          description: "Anhydrous refrigerant-grade ammonia crosses the boundary only for equipment factory-charged with R717."
+          description: "Anhydrous refrigerant-grade ammonia crosses the boundary only for equipment factory-charged with R717. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the anhydrous refrigerant-grade R717 mass retained in the accepted item, including declared purity, reconciled to the species-specific factory mass balance; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -581,14 +588,14 @@ process_inventory:
           name: "Refrigerant R410A to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "R410A is recorded as an elementary output only when a species-specific factory mass balance demonstrates an unrecovered atmospheric loss."
+          description: "R410A is recorded as an elementary output only when a species-specific factory mass balance demonstrates an unrecovered atmospheric loss. Source basis — per one accepted equipment item."
           amount:
             expression: "Calculate non-negative R410A loss from the closed factory mass balance after charge, recovery, returns, and closing stock; do not include upstream refrigerant-production emissions or substitute constituent emissions."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -606,14 +613,14 @@ process_inventory:
           flow_ref:
             uuid: "4f197bec-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
-          description: "Corrugated-board boxes cross the boundary as release packaging when supplied with the declared factory-gate item."
+          description: "Corrugated-board boxes cross the boundary as release packaging when supplied with the declared factory-gate item. Source basis — per one accepted equipment item."
           amount:
             expression: "Record the actual packaging BOM or scale mass attributable to one released item; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_bom
@@ -627,14 +634,14 @@ process_inventory:
           flow_ref:
             uuid: "96b2b9ac-cfb6-46bf-8ad1-c056e338950a"
           property_unit: "Mass / kg"
-          description: "A EURO-format wooden pallet crosses the boundary when shipped with the item and is not a reusable factory fixture."
+          description: "A EURO-format wooden pallet crosses the boundary when shipped with the item and is not a reusable factory fixture. Source basis — per one accepted equipment item."
           amount:
             expression: "Record pallet mass divided by the actual number of released items carried; otherwise mark not applicable and disclose reusable pooling separately."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_bom
@@ -648,14 +655,14 @@ process_inventory:
           flow_ref:
             uuid: "2cecd3a7-d90e-44b4-aec5-1d9dfb907477"
           property_unit: "Mass / kg"
-          description: "Low-density polyethylene film crosses the boundary when used to wrap or protect the released item."
+          description: "Low-density polyethylene film crosses the boundary when used to wrap or protect the released item. Source basis — per one accepted equipment item."
           amount:
             expression: "Record packaging BOM, roll-consumption, or scale mass attributable to one released item; otherwise mark not applicable."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_bom
@@ -675,14 +682,14 @@ process_inventory:
           flow_ref:
             uuid: "0c1bef08-e0fc-465a-aff0-c3a43837edbc"
           property_unit: "Mass / kg"
-          description: "The complete accepted item leaves the foreground manufacturing boundary as the reference product after required final tests and release disposition."
+          description: "The complete accepted item leaves the foreground manufacturing boundary as the reference product after required final tests and release disposition. Output measurement — Record the measured or auditable BOM-derived net mass of one accepted item and reconcile it to the declared item count and packaging exclusion. Source basis — one accepted equipment item."
           amount:
-            expression: "Record the measured or auditable BOM-derived net mass of one accepted item and reconcile it to the declared item count and packaging exclusion."
+            expression: "M kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "one accepted equipment item"
-              kind: "process_output"
+              text: "per reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_acceptance_record
@@ -718,72 +725,72 @@ dataset_production:
       flow_role: "Structural materials and incorporated components"
       record_type: "Model BOM, purchase specification, goods receipt, stock issue, cut plan"
       raw_fields: "model, part number, material specification, quantity, unit mass, issued mass, incorporated mass, supplier"
-      collection_method: "Reconcile approved BOM to production-order issues and supplier mass evidence"
+      collection_method: "Reconcile approved BOM to production-order issues and supplier mass evidence. Sum conforming incorporated quantities and attributable issues; normalize to accepted items"
       unit: "kg"
       frequency: "Each model revision and production order"
       temporal_coverage: "Representative production period, normally at least 12 consecutive months or the complete shorter campaign"
       site_scope: "Reporting factory"
-      aggregation_rule: "Sum conforming incorporated quantities and attributable issues; normalize to accepted items"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Approved BOM revision, supplier datasheet or invoice, stock ledger, production-order reconciliation"
     - protocol_id: cp_factory_electricity
       process_id: "component_preparation_and_assembly"
       flow_role: "Manufacturing electricity"
       record_type: "Main/submeter readings, interval data, production hours"
       raw_fields: "meter id, opening and closing reading, kWh, area or machine, model output, downtime"
-      collection_method: "Submeter preferred; otherwise reconcile site bill and allocate with a causal operating driver"
+      collection_method: "Submeter preferred; otherwise reconcile site bill and allocate with a causal operating driver. Subtract excluded loads, allocate included load, divide by accepted items, convert at 3.6 MJ/kWh"
       unit: "kWh retained; MJ projected"
       frequency: "Monthly or finer"
       temporal_coverage: "Same representative period as production output"
       site_scope: "Reporting factory and included production areas"
-      aggregation_rule: "Subtract excluded loads, allocate included load, divide by accepted items, convert at 3.6 MJ/kWh"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Calibrated meter record, utility invoice, reconciliation and allocation worksheet"
     - protocol_id: cp_scrap_records
       process_id: "component_preparation_and_assembly"
       flow_role: "Segregated steel, aluminium, and copper scrap"
       record_type: "Weigh ticket, bin log, recycler receipt"
       raw_fields: "material, gross and tare mass, date, production area, disposition"
-      collection_method: "Weigh each segregated stream and reconcile opening/closing bin inventory"
+      collection_method: "Weigh each segregated stream and reconcile opening/closing bin inventory. Sum net generated mass by material and normalize to accepted items"
       unit: "kg"
       frequency: "Each removal, aggregated monthly"
       temporal_coverage: "Same representative period as production output"
       site_scope: "Reporting factory"
-      aggregation_rule: "Sum net generated mass by material and normalize to accepted items"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Calibrated scale or external weighbridge ticket and recycler receipt"
     - protocol_id: cp_test_materials
       process_id: "refrigerant_circuit_charging_and_test"
       flow_role: "Nitrogen, helium, and process water"
       record_type: "Cylinder/bulk inventory, meter, batch test log"
       raw_fields: "medium, purity, opening stock, receipts, closing stock, recovered amount, reference conditions, water meter"
-      collection_method: "Close medium-specific stock balance and link use to tested serial numbers"
+      collection_method: "Close medium-specific stock balance and link use to tested serial numbers. Net consumed mass divided by accepted tested items; retain gas conversion evidence"
       unit: "kg"
       frequency: "Each batch, cylinder change, or meter period"
       temporal_coverage: "Same representative period as tested accepted output"
       site_scope: "Charging and test stations"
-      aggregation_rule: "Net consumed mass divided by accepted tested items; retain gas conversion evidence"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Cylinder certificate, calibrated meter, recovery log, test record"
     - protocol_id: cp_refrigerant_balance
       process_id: "refrigerant_circuit_charging_and_test"
       flow_role: "Refrigerant charge and factory loss by species"
       record_type: "Refrigerant stock, receipt, charging-machine, recovery, return, and serial charge logs"
       raw_fields: "species, blend designation, purity, opening stock, receipts, closing stock, charged mass, recovered mass, returned mass, serial number"
-      collection_method: "Close a separate mass balance for each refrigerant species or blend"
+      collection_method: "Close a separate mass balance for each refrigerant species or blend. Charged product mass is the accepted serial charge; loss is balance residual after recovery and returns, never below zero without investigation"
       unit: "kg"
       frequency: "Each charging event with monthly closure"
       temporal_coverage: "Same representative period as charged accepted output"
       site_scope: "All factory storage and charging points"
-      aggregation_rule: "Charged product mass is the accepted serial charge; loss is balance residual after recovery and returns, never below zero without investigation"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Calibrated charging equipment, purchase/return records, recovery logs, signed balance worksheet"
     - protocol_id: cp_packaging_bom
       process_id: "final_packaging_and_release"
       flow_role: "Corrugated boxes, EURO pallets, and LDPE film"
       record_type: "Packaging BOM, issue record, scale record"
       raw_fields: "packaging type, material, unit mass, issued quantity, reusable status, items per pallet"
-      collection_method: "Reconcile issued packaging to released serial numbers and weigh representative packs"
+      collection_method: "Reconcile issued packaging to released serial numbers and weigh representative packs. Sum packaging supplied with one item; allocate shared pallet by actual item count"
       unit: "kg"
       frequency: "Each packaging design revision and production order"
       temporal_coverage: "Same representative period as released output"
       site_scope: "Reporting factory dispatch boundary"
-      aggregation_rule: "Sum packaging supplied with one item; allocate shared pallet by actual item count"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Approved packaging specification, scale record, issue and dispatch reconciliation"
     - protocol_id: cp_acceptance_record
       process_id: "final_packaging_and_release"
@@ -797,6 +804,18 @@ dataset_production:
       site_scope: "Final test and dispatch gate"
       aggregation_rule: "Count accepted items and report measured or BOM-reconciled net mass per item"
       quality_evidence: "Signed acceptance record, calibrated test result, scale or controlled BOM, nonconformance disposition"
+    - protocol_id: cp_accepted_unit_mass
+      process_id: "final_packaging_and_release"
+      flow_role: "accepted net reference mass"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
+      unit: "kg"
+      frequency: "each acceptance lot by configuration"
+      temporal_coverage: "same period as product release"
+      site_scope: "acceptance site of the declared unit"
+      aggregation_rule: "accepted net mass per unit"
+      quality_evidence: "Verify the accepted mass against weighing records or the auditable model-specific bill of materials. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_normalize_per_accepted_item
       applies_to: "All foreground exchanges"
@@ -842,6 +861,24 @@ dataset_production:
       inputs:
         - "material-specific bin inventory and outbound weights"
       output: "waste mass by metal per accepted item"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per M kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_temporal_alignment
@@ -924,19 +961,19 @@ data_sources:
     used_for: "Original-text verification of equipment-category/refrigerant applicability distinctions and mixture mass-fraction treatment; used as a reporting and conformance rule, not as empirical amount evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4497843726a4304d4f1c1869bb78796a63554bec33f3ff4a04f080f2db377b8c"
+  source_sha256: "sha256:a7e68dfd630131ed60679021a36ffe30a3f34d447ad7b385e688d2b57b30d562"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6589"
+    - unit_id: "normative_6822"
       family: "system_boundary"
       span:
         start:
-          offset: 6589
-          line: 61
+          offset: 6822
+          line: 66
           column: 1
         end:
-          offset: 9511
-          line: 81
+          offset: 9744
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased materials, components, refrigerants, test gases, water, electricity, and packaging as received at the reporting factory gate |\n| starting_condition_role | The foreground record begins at receipt into the manufacturing site; supplier production and inbound transport are represented only through linked upstream datasets when included by the study |\n| product_classification_scope | Complete products within the semantic boundary of CPC 3.0 code 43913, independent of whether a classification mapping has yet been centrally accepted |\n| recursive_input_rule | If a complete CPC 43913 product is consumed as an input, record it once as a purchased upstream product and link its supplier dataset; do not recursively reopen its manufacturing inventory inside this foreground package |\n| upstream_dataset_requirement | Every purchased input included in the modeled life-cycle system must link to a geographically and technologically appropriate upstream dataset or carry an explicit data gap; foreground quantities remain site and product specific |\n| disclosure | Declare equipment subtype, production route, included in-house operations, purchased-component boundary, refrigerant charging and test status, packaging status, factory geography, reporting period, and all exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground_system_boundary | Include material/component receipt, reported in-house preparation, assembly, joining, refrigerant-circuit charging and testing when applicable, electrical and performance testing, packaging, accepted equipment output, factory scrap, and measured factory emissions through release at the manufacturing gate. | `epd-international-25543` |\n| `boundary_use_stage_excluded` | foreground_system_boundary | Exclude distribution, installation, operation, maintenance, refrigerant servicing, and end-of-life from the foreground result; retain rated performance, refrigerant identity, charge, and test-condition metadata so downstream use-stage modeling can be attached without changing the product identity. | `eu-2015-1095-professional-refrigeration`; `jrc91168-commercial-refrigeration` |\n| `boundary_conditional_operations` | foreground_system_boundary | Apply a conditional row only when the declared model and factory route actually use that material, component, refrigerant, test medium, water, packaging item, waste route, or emission; otherwise record it as not applicable and do not replace it with another choice in the same row. |  |\n| `boundary_upstream_linking` | foreground_system_boundary | Do not add upstream supplier production or inbound transport to the foreground factory operation; link separate upstream datasets where the study includes them and disclose missing links. |  |\n\n"
       headings:
@@ -955,12 +992,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6589
-              line: 61
+              offset: 6822
+              line: 66
               column: 1
             end:
-              offset: 6610
-              line: 61
+              offset: 6843
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -975,16 +1012,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32379"
+    - unit_id: "normative_33574"
       family: "allocation"
       span:
         start:
-          offset: 32379
-          line: 533
+          offset: 33574
+          line: 590
           column: 1
         end:
-          offset: 33642
-          line: 542
+          offset: 34837
+          line: 599
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_submetering` | foreground_burden_allocation | Avoid allocation by separate BOMs, production orders, meters, batch logs, charge logs, test records, and scrap records for the declared model or production family. |  |\n| `allocation_shared_factory_resources` | foreground_burden_allocation | When shared electricity, water, test gas, or overhead cannot be subdivided, apply a documented causal driver such as machine time, test time, metered load, or production hours; use mass or item count only when shown to represent resource causation. |  |\n| `allocation_scrap_no_credit` | foreground_burden_allocation | Report steel, aluminium, and copper scrap as waste at the point of generation; assign no avoided-burden or recycling credit inside this foreground inventory, and disclose any downstream recycling model separately. |  |\n| `allocation_rework_and_rejects` | foreground_burden_allocation | Include attributable rework inputs and allocate unrecovered rejected-item burdens across accepted output using the documented production-order accounting period; exclude inputs demonstrably recovered intact into the same period. |  |\n\n"
       headings:
@@ -1003,12 +1040,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32379
-              line: 533
+              offset: 33574
+              line: 590
               column: 1
             end:
-              offset: 32419
-              line: 533
+              offset: 33614
+              line: 590
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1023,16 +1060,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42161"
+    - unit_id: "normative_45178"
       family: "validation"
       span:
         start:
-          offset: 42161
-          line: 576
+          offset: 45178
+          line: 636
           column: 1
         end:
-          offset: 44193
-          line: 587
+          offset: 47210
+          line: 647
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_reference` | foreground_dataset_conformance | Confirm that the modeled output is a complete non-household CPC 43913 product, the reference UUID is exact and public state 100, the output property is Mass, and one accepted item is reconciled to its net kg mass. | `un-cpc-3-0-structure-2025` |\n| `validate_qualifiers` | foreground_dataset_conformance | Reject a data package that omits equipment subtype/model, capacity and test conditions, temperature class, refrigerant species and charge, heat-source/sink configuration, electrical supply, net mass, factory geography, period, or packaging status. | `eu-2015-1095-professional-refrigeration` |\n| `validate_atomic_inventory` | foreground_dataset_conformance | Confirm every inventory card represents one atomic exchange, uses the exact audited UUID when adopted, and is either quantified or explicitly not applicable under its condition; no umbrella utility, fuel, packaging, waste, emission, component, or refrigerant selector is allowed. |  |\n| `validate_refrigerant_exclusivity` | foreground_dataset_conformance | Confirm that only refrigerants actually charged into the declared model are active, each is recorded separately, charge and factory loss close by species, and product refrigerant flows are not used as elementary emissions. | `jrc91168-commercial-refrigeration`; `eu-2024-573-fgas` |\n| `validate_boundary_and_allocation` | foreground_dataset_conformance | Confirm factory-gate exclusions, upstream links, shared-resource drivers, rework/reject treatment, and no foreground recycling credit; report any study-level extension separately. |  |\n| `validate_bilingual_alignment` | foreground_dataset_conformance | Confirm the English and Chinese projections preserve identical process ids, row ids, rule ids, source ids, UUIDs, controlled codes, and inventory-row order, and use official TianGong Chinese base names for every UUID-bearing flow. |  |\n\n"
       headings:
@@ -1051,12 +1088,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42161
-              line: 576
+              offset: 45178
+              line: 636
               column: 1
             end:
-              offset: 42183
-              line: 576
+              offset: 45200
+              line: 636
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1075,233 +1112,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6589"
+      unit_id: "normative_6822"
       source_span:
         start:
-          offset: 8063
-          line: 76
+          offset: 8296
+          line: 81
           column: 1
         end:
-          offset: 8456
-          line: 76
+          offset: 8689
+          line: 81
           column: 394
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_use_stage_excluded"
       identity_kind: "explicit"
-      unit_id: "normative_6589"
+      unit_id: "normative_6822"
       source_span:
         start:
-          offset: 8457
-          line: 77
+          offset: 8690
+          line: 82
           column: 1
         end:
-          offset: 8901
-          line: 77
+          offset: 9134
+          line: 82
           column: 445
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_conditional_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6589"
+      unit_id: "normative_6822"
       source_span:
         start:
-          offset: 8902
-          line: 78
+          offset: 9135
+          line: 83
           column: 1
         end:
-          offset: 9255
-          line: 78
+          offset: 9488
+          line: 83
           column: 354
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_linking"
       identity_kind: "explicit"
-      unit_id: "normative_6589"
+      unit_id: "normative_6822"
       source_span:
         start:
-          offset: 9256
-          line: 79
+          offset: 9489
+          line: 84
           column: 1
         end:
-          offset: 9509
-          line: 79
+          offset: 9742
+          line: 84
           column: 254
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_submetering"
       identity_kind: "explicit"
-      unit_id: "normative_32379"
+      unit_id: "normative_33574"
       source_span:
         start:
-          offset: 32492
-          line: 537
+          offset: 33687
+          line: 594
           column: 1
         end:
-          offset: 32729
-          line: 537
+          offset: 33924
+          line: 594
           column: 238
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_factory_resources"
       identity_kind: "explicit"
-      unit_id: "normative_32379"
+      unit_id: "normative_33574"
       source_span:
         start:
-          offset: 32730
-          line: 538
+          offset: 33925
+          line: 595
           column: 1
         end:
-          offset: 33056
-          line: 538
+          offset: 34251
+          line: 595
           column: 327
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_32379"
+      unit_id: "normative_33574"
       source_span:
         start:
-          offset: 33057
-          line: 539
+          offset: 34252
+          line: 596
           column: 1
         end:
-          offset: 33339
-          line: 539
+          offset: 34534
+          line: 596
           column: 283
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_32379"
+      unit_id: "normative_33574"
       source_span:
         start:
-          offset: 33340
-          line: 540
+          offset: 34535
+          line: 597
           column: 1
         end:
-          offset: 33640
-          line: 540
+          offset: 34835
+          line: 597
           column: 301
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_reference"
       identity_kind: "explicit"
-      unit_id: "normative_42161"
+      unit_id: "normative_45178"
       source_span:
         start:
-          offset: 42256
-          line: 580
+          offset: 45273
+          line: 640
           column: 1
         end:
-          offset: 42572
-          line: 580
+          offset: 45589
+          line: 640
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_42161"
+      unit_id: "normative_45178"
       source_span:
         start:
-          offset: 42573
-          line: 581
+          offset: 45590
+          line: 641
           column: 1
         end:
-          offset: 42925
-          line: 581
+          offset: 45942
+          line: 641
           column: 353
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_42161"
+      unit_id: "normative_45178"
       source_span:
         start:
-          offset: 42926
-          line: 582
+          offset: 45943
+          line: 642
           column: 1
         end:
-          offset: 43275
-          line: 582
+          offset: 46292
+          line: 642
           column: 350
     - pointer: "/validation_rules/3"
       rule_id: "validate_refrigerant_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_42161"
+      unit_id: "normative_45178"
       source_span:
         start:
-          offset: 43276
-          line: 583
+          offset: 46293
+          line: 643
           column: 1
         end:
-          offset: 43630
-          line: 583
+          offset: 46647
+          line: 643
           column: 355
     - pointer: "/validation_rules/4"
       rule_id: "validate_boundary_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42161"
+      unit_id: "normative_45178"
       source_span:
         start:
-          offset: 43631
-          line: 584
+          offset: 46648
+          line: 644
           column: 1
         end:
-          offset: 43887
-          line: 584
+          offset: 46904
+          line: 644
           column: 257
     - pointer: "/validation_rules/5"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_42161"
+      unit_id: "normative_45178"
       source_span:
         start:
-          offset: 43888
-          line: 585
+          offset: 46905
+          line: 645
           column: 1
         end:
-          offset: 44191
-          line: 585
+          offset: 47208
+          line: 645
           column: 304
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6589"
+      unit_id: "normative_6822"
       source_span:
         start:
-          offset: 6589
-          line: 61
+          offset: 6822
+          line: 66
           column: 1
         end:
-          offset: 6610
-          line: 61
+          offset: 6843
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6589"
+      unit_id: "normative_6822"
       source_span:
         start:
-          offset: 6638
-          line: 65
+          offset: 6871
+          line: 70
           column: 1
         end:
-          offset: 7990
-          line: 72
+          offset: 8223
+          line: 77
           column: 234
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32379"
+      unit_id: "normative_33574"
       source_span:
         start:
-          offset: 32379
-          line: 533
+          offset: 33574
+          line: 590
           column: 1
         end:
-          offset: 32419
-          line: 533
+          offset: 33614
+          line: 590
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42161"
+      unit_id: "normative_45178"
       source_span:
         start:
-          offset: 42161
-          line: 576
+          offset: 45178
+          line: 636
           column: 1
         end:
-          offset: 42183
-          line: 576
+          offset: 45200
+          line: 636
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1310,5 +1347,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4497843726a4304d4f1c1869bb78796a63554bec33f3ff4a04f080f2db377b8c"
-  generated_content_sha256: "sha256:ad17bfdd2d4858de927b2ad1a44260fc766f75451b20e9f079b910e263f7584a"
+    sha256: "sha256:a7e68dfd630131ed60679021a36ffe30a3f34d447ad7b385e688d2b57b30d562"
+  generated_content_sha256: "sha256:c1881962945339c83ae3dd90a51d4a15fda561bd5a0d4e920c5a6dd031a8acf9"

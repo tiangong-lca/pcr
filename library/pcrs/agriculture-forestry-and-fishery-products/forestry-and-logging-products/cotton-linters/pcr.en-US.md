@@ -35,11 +35,11 @@ This PCR excludes raw cotton lint for textile spinning, cottonseed itself, cotto
 | How much | 1 kg net linter mass |
 | How well | Meets the declared cut type, grade, moisture basis, impurity specification, bale or loose state, and buyer specification |
 | How long or cycle | One production batch, delinting campaign, or representative annual production period normalized to the reference amount |
-| reference_flow_link | Reference product output of the linter baling or dispatch process |
+| reference_flow_link | `cotton_linters_at_producer_gate` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cotton linters `6587eccc-106f-4941-be4a-afdbe46df8b5` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Mass unit group 93a60a57-a4c8-11da-a746-0800200c9a66 |
@@ -97,13 +97,14 @@ When constructing a foreground data package, the items listed in `Required quali
 ###### Fuzzy cottonseed received (`fuzzy_cottonseed_input`)
 
 Ginned cottonseed with remaining short fibres received for linter removal.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cottonseed, other `5ec72013-512e-4bb6-a5e6-648551f35d9d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured incoming cottonseed mass with moisture and lot identity, allocated to saleable linters and co-products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cottonseed_receipt_records`
@@ -121,13 +122,14 @@ Ginned cottonseed with remaining short fibres received for linter removal.
 ###### Receipt and pre-cleaning electricity (`receipt_precleaning_electricity`)
 
 Electricity used for conveyors, seed cleaners, fans, magnets, metering equipment, and storage movement.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured electricity or motor-hour calculation for receipt, storage movement, and pre-cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -148,13 +150,14 @@ Electricity used for conveyors, seed cleaners, fans, magnets, metering equipment
 ###### Cleaned cottonseed to delinting (`cleaned_cottonseed_to_delinting`)
 
 Cottonseed after receiving, storage transfer, and pre-cleaning, transferred to mechanical delinting.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cleaned cottonseed for delinting
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from incoming cottonseed minus measured receiving rejects, adjusted for moisture where applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cottonseed_receipt_records`
@@ -173,13 +176,14 @@ Cottonseed after receiving, storage transfer, and pre-cleaning, transferred to m
 ###### Seed cleaning rejects (`seed_cleaning_rejects`)
 
 Trash, stones, dust, hull fragments, and non-seed material removed before delinting.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cottonseed cleaning residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass or calculated from seed receiving mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -204,13 +208,14 @@ Trash, stones, dust, hull fragments, and non-seed material removed before delint
 ###### Cleaned cottonseed charged to delinter (`cleaned_cottonseed_charged`)
 
 Cleaned seed charged to first-cut, second-cut, third-cut, or mill-run delinting equipment.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cleaned cottonseed for delinting
 - Flow property / unit: Mass / kg
 - Amount rule: measured seed mass charged by pass, cut type, and batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delinting_pass_records`
@@ -227,13 +232,14 @@ Cleaned seed charged to first-cut, second-cut, third-cut, or mill-run delinting 
 ###### Delinting electricity and mechanical service (`delinting_energy`)
 
 Electricity, compressed air, or mechanical service energy used by linter saws, abrasive delinters, conveyors, fans, and dust collection equipment.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured equipment electricity or calculated motor-hour energy for each delinting pass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -250,13 +256,14 @@ Electricity, compressed air, or mechanical service energy used by linter saws, a
 ###### Delinter maintenance materials (`delinter_maintenance_materials`)
 
 Saw blades, brushes, screens, lubricants, and other consumables directly used in linter removal.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Delinter maintenance materials
 - Flow property / unit: Mass / kg
 - Amount rule: measured replacement material, lubricant, or maintenance consumable issue records allocated to linter production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maintenance_material_records`
@@ -277,13 +284,14 @@ Saw blades, brushes, screens, lubricants, and other consumables directly used in
 ###### Raw cotton linters from delinting (`raw_cotton_linters`)
 
 Linter fibre removed from seed before final cleaning, conditioning, and baling.
+Source basis — per mechanical delinting process output
 
 - Selected flow: Cotton linters `6587eccc-106f-4941-be4a-afdbe46df8b5`
 - Flow property / unit: Mass / kg
 - Amount rule: measured raw linter mass by cut type and delinting pass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per mechanical delinting process output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delinting_pass_records`
@@ -300,13 +308,14 @@ Linter fibre removed from seed before final cleaning, conditioning, and baling.
 ###### Delinted cottonseed co-product (`delinted_cottonseed_coproduct`)
 
 Cottonseed after linter removal, transferred to crushing, feed, seed, or other downstream handling.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cottonseed, other `5ec72013-512e-4bb6-a5e6-648551f35d9d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured delinted seed mass after each pass or calculated by mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
@@ -325,13 +334,14 @@ Cottonseed after linter removal, transferred to crushing, feed, seed, or other d
 ###### Delinting dust and fines (`delinting_dust_and_fines`)
 
 Dust, fines, lint fragments, and seed coat fragments captured by aspiration or floor sweepings during delinting.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cotton linter dust and fines
 - Flow property / unit: Mass / kg
 - Amount rule: measured collected dust and fines, or calculated from dust collector and mass balance records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -350,13 +360,14 @@ Dust, fines, lint fragments, and seed coat fragments captured by aspiration or f
 ###### Fugitive fibre dust to air (`fugitive_fibre_dust_to_air`)
 
 Particulate fibre dust emitted to workplace or ambient air after controls.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Particulates, cotton fibre dust
 - Flow property / unit: Mass / kg
 - Amount rule: measured emissions, filter balance, permit estimate, or calculated uncontrolled dust minus captured dust
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emission_records`
@@ -379,13 +390,14 @@ Particulate fibre dust emitted to workplace or ambient air after controls.
 ###### Raw linter input (`raw_linter_input`)
 
 Raw linter fibre received from one or more delinting passes for final cleaning and sale preparation.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cotton linters `6587eccc-106f-4941-be4a-afdbe46df8b5`
 - Flow property / unit: Mass / kg
 - Amount rule: measured raw linter mass by cut type, lot, and moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_linter_quality_and_baling_records`
@@ -402,13 +414,14 @@ Raw linter fibre received from one or more delinting passes for final cleaning a
 ###### Cleaning and baling energy (`cleaning_baling_energy`)
 
 Electricity or fuel used for linter cleaning, aspiration, conditioning, baling, bagging, and internal movement.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Alternating current `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured energy or calculated equipment-hour energy for linter finishing and baling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -425,13 +438,14 @@ Electricity or fuel used for linter cleaning, aspiration, conditioning, baling, 
 ###### Bale ties and non-returnable packaging (`bale_ties_and_packaging`)
 
 Bale ties, straps, bags, wraps, labels, and other non-returnable packaging used for saleable linters.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Bale ties and linter packaging
 - Flow property / unit: Mass / kg
 - Amount rule: measured packaging issue records or standard bill of materials per linter bale or bag
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -452,13 +466,14 @@ Bale ties, straps, bags, wraps, labels, and other non-returnable packaging used 
 ###### Saleable cotton linters before dispatch (`saleable_cotton_linters`)
 
 Cleaned, conditioned, and baled or packaged cotton linters ready for storage or dispatch.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cotton linters `6587eccc-106f-4941-be4a-afdbe46df8b5`
 - Flow property / unit: Mass / kg
 - Amount rule: fixed reference output after cleaning and baling
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_linter_quality_and_baling_records`
@@ -478,13 +493,14 @@ Cleaned, conditioned, and baled or packaged cotton linters ready for storage or 
 ###### Linter cleaning rejects (`linter_cleaning_rejects`)
 
 Trash, hull fragments, dust, off-grade fibre, and rejected linter fractions removed during finishing.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cotton linter cleaning residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by cleaning stage, lot, and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -509,13 +525,14 @@ Trash, hull fragments, dust, off-grade fibre, and rejected linter fractions remo
 ###### Saleable linter lot to dispatch (`saleable_linter_lot_to_dispatch`)
 
 Saleable linter bales, bags, or loose lots transferred to dispatch storage and loading.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cotton linters `6587eccc-106f-4941-be4a-afdbe46df8b5`
 - Flow property / unit: Mass / kg
 - Amount rule: measured saleable linter mass entering dispatch storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_records`
@@ -532,13 +549,14 @@ Saleable linter bales, bags, or loose lots transferred to dispatch storage and l
 ###### Dispatch and loading energy (`dispatch_loading_energy`)
 
 Forklift, conveyor, compressed-air, electricity, or fuel use for storage, loading, and producer-gate dispatch.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Dispatch and loading energy
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured fuel, electricity, equipment-hour, or contractor records for dispatch handling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -559,13 +577,15 @@ Forklift, conveyor, compressed-air, electricity, or fuel use for storage, loadin
 ###### Cotton linters at producer gate (`cotton_linters_at_producer_gate`)
 
 Reference product leaving the foreground system at producer gate or dispatch point.
+Use the fixed reference output at the declared producer gate or dispatch point.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cotton linters `6587eccc-106f-4941-be4a-afdbe46df8b5`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output at the declared producer-gate or dispatch point
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_dispatch_records`
@@ -583,13 +603,14 @@ Reference product leaving the foreground system at producer gate or dispatch poi
 ###### Delinted seed transferred to downstream use (`delinted_seed_to_downstream_use`)
 
 Co-product cottonseed after linter removal, transferred to oilseed crushing, feed, seed, or other downstream use.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Cottonseed, other `5ec72013-512e-4bb6-a5e6-648551f35d9d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured delinted seed mass leaving the foreground boundary or internal transfer point
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
@@ -608,13 +629,14 @@ Co-product cottonseed after linter removal, transferred to oilseed crushing, fee
 ###### Dispatch losses and waste packaging (`dispatch_losses_and_waste_packaging`)
 
 Lost linter material, damaged packaging, sweepings, and non-product waste generated before dispatch.
+Source basis — per 1 kg saleable cotton linters
 
 - Selected flow: Dispatch losses and waste packaging
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste, inventory loss, or disposal record before product leaves the facility
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable cotton linters
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -645,16 +667,16 @@ Lost linter material, damaged packaging, sweepings, and non-product waste genera
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cottonseed_receipt_records` | `cottonseed_receipt_and_precleaning` | incoming seed and cleaned seed transfer | receiving, scale, storage, and pre-cleaning record | supplier; lot_id; cotton_species_or_variety; seed_mass; moisture; trash; storage_bin; receipt_date; cleaned_seed_mass | weighbridge, scale ticket, receiving note, storage ledger, or seed cleaner log | kg seed, percent moisture, percent trash | each lot or campaign | representative production year or declared campaign | receiving site, storage bin, or seed lot | sum incoming lots and calculate cleaned seed transfer after rejects and moisture adjustment | scale calibration, receiving ticket, storage ledger, and moisture test |
-| `cp_delinting_pass_records` | `mechanical_delinting` | seed charged, pass type, raw linter output, and pass yield | delinter run sheet, production log, or control-system record | pass_number; cut_type; seed_mass_charged; raw_linter_mass; delinted_seed_mass; runtime; equipment_id; moisture | batch sheet, linter run sheet, plant historian, or operator log | kg, hour, percent moisture | each pass or batch | declared campaign or production year | delinter line, pass, and seed lot | reconcile seed charged with raw linters, delinted seed, dust, and moisture change | production logs, scale records, moisture tests, and mass-balance worksheet |
-| `cp_linter_quality_and_baling_records` | `linter_cleaning_conditioning_and_baling` | raw linters, cleaned linters, grade, bale, and packaging | quality, cleaning, conditioning, bale press, or finished-goods record | cut_type; grade; raw_linter_mass; cleaned_linter_mass; moisture; impurity; bale_id; bale_mass; packaging_mass | bale scale, lab test, visual grading record, product specification, or finished-goods ledger | kg, percent moisture, percent impurity | each bale, lot, or campaign | declared campaign or production year | finishing line, bale press, or warehouse | sum conforming bale mass and normalize all foreground rows to net saleable linters | bale tickets, lab records, grading notes, finished-goods ledger, and certificate of analysis where available |
-| `cp_energy_records` | all processes | electricity, fuel, compressed air, and mechanical service | meter, invoice, fuel issue, compressed-air allocation, or equipment-hour record | carrier; quantity; unit; equipment_id; process_id; runtime; date; allocation_basis | meter reading, invoice reconciliation, equipment-hour calculation, or submeter | kWh, MJ, L fuel, kg fuel, equipment-hour | monthly, per batch, or per campaign | representative production year or campaign | line, equipment, facility, or process area | allocate directly metered energy first, then by runtime, throughput, or saleable linter mass | meter calibration, invoice, fuel log, and allocation worksheet |
-| `cp_maintenance_material_records` | `mechanical_delinting` | saws, brushes, screens, lubricants, and maintenance consumables | inventory issue, maintenance work order, or equipment log | material_type; quantity; unit; equipment_id; replacement_date; process_id; allocation_basis | work order, stock issue, maintenance record, or supplier note | kg, item count, L lubricant | per replacement or monthly | representative production year or campaign | delinter line or equipment | allocate consumables by delinter runtime, seed throughput, or linter mass | maintenance log, stock issue record, and supplier specification |
-| `cp_packaging_records` | `linter_cleaning_conditioning_and_baling` | bale ties, straps, wraps, bags, labels, and non-returnable packaging | bill of materials, purchase, warehouse issue, or bale record | material_type; unit_mass; units_used; bales_covered; reusable_flag; supplier; waste_amount | BOM, packaging issue, bale press record, or supplier specification | kg material, item count | each lot or monthly | production year or campaign | bale press, warehouse, or dispatch area | sum non-returnable packaging per net saleable linter mass | purchase records, BOM, supplier specifications, and stock issue records |
-| `cp_coproduct_records` | `mechanical_delinting`; `co_product_residue_and_dispatch` | delinted seed and saleable off-grade linter co-products | co-product transfer, sales, or internal use record | co_product_type; mass; moisture; destination; sale_price_if_used; internal_transfer; date | scale ticket, transfer note, sales invoice, internal transfer ledger, or downstream production record | kg, percent moisture, currency per kg where used | each lot or monthly | production year or campaign | seed transfer point, warehouse, or customer lot | sum co-product quantities and calculate allocation factors when needed | scale records, invoices, transfer notes, and allocation worksheet |
-| `cp_residue_records` | all processes | seed cleaning rejects, dust, fines, off-grade waste, and waste packaging | waste, residue, disposal, composting, fuel-use, or rework record | residue_type; quantity; moisture; fate; disposal_route; internal_reuse_flag; date; process_id | waste ticket, dust collector log, residue measurement, disposal manifest, or rework ledger | kg, percent moisture | each lot, monthly, or campaign | production year or campaign | receiving, delinting, finishing, warehouse, or waste handling area | sum residues by fate and link saleable residues to co-product rule | disposal tickets, waste manifest, dust collector logs, and rework records |
-| `cp_air_emission_records` | `mechanical_delinting`; `linter_cleaning_conditioning_and_baling` | fugitive and controlled fibre dust emissions | filter balance, permit estimate, stack test, or dust collector record | captured_dust_mass; filter_efficiency; emission_factor_if_used; airflow; operating_hours; control_device | stack test, filter weighing, permit calculation, or dust collector log | kg particulate, m3 air, hour | test event, monthly, or campaign | representative production year or permit period | dust collector, delinter line, finishing line, or facility | calculate emitted dust as uncontrolled or generated dust minus captured dust and retained residues | stack test, filter log, permit file, and calculation worksheet |
-| `cp_dispatch_records` | `co_product_residue_and_dispatch` | final linter dispatch and loading | dispatch ticket, inventory release, loading record, or bill of lading | lot_id; bale_id; net_mass; packaging_state; dispatch_date; customer_or_destination; loading_energy_link | finished-goods ledger, bill of lading, loading ticket, or dispatch record | kg, bale count | each dispatch lot | production year or campaign | warehouse, loading dock, or producer gate | reconcile finished goods with shipped saleable linter mass and dispatch losses | bill of lading, finished-goods ledger, loading ticket, and inventory reconciliation |
+| `cp_cottonseed_receipt_records` | `cottonseed_receipt_and_precleaning` | incoming seed and cleaned seed transfer | receiving, scale, storage, and pre-cleaning record | supplier; lot_id; cotton_species_or_variety; seed_mass; moisture; trash; storage_bin; receipt_date; cleaned_seed_mass | weighbridge, scale ticket, receiving note, storage ledger, or seed cleaner log. Sum incoming lots and calculate cleaned seed transfer after rejects and moisture adjustment. | kg seed, percent moisture, percent trash | each lot or campaign | representative production year or declared campaign | receiving site, storage bin, or seed lot | per 1 kg reference flow | scale calibration, receiving ticket, storage ledger, and moisture test |
+| `cp_delinting_pass_records` | `mechanical_delinting` | seed charged, pass type, raw linter output, and pass yield | delinter run sheet, production log, or control-system record | pass_number; cut_type; seed_mass_charged; raw_linter_mass; delinted_seed_mass; runtime; equipment_id; moisture | batch sheet, linter run sheet, plant historian, or operator log. Reconcile seed charged with raw linters, delinted seed, dust, and moisture change. | kg, hour, percent moisture | each pass or batch | declared campaign or production year | delinter line, pass, and seed lot | per 1 kg reference flow | production logs, scale records, moisture tests, and mass-balance worksheet |
+| `cp_linter_quality_and_baling_records` | `linter_cleaning_conditioning_and_baling` | raw linters, cleaned linters, grade, bale, and packaging | quality, cleaning, conditioning, bale press, or finished-goods record | cut_type; grade; raw_linter_mass; cleaned_linter_mass; moisture; impurity; bale_id; bale_mass; packaging_mass | bale scale, lab test, visual grading record, product specification, or finished-goods ledger. Sum conforming bale mass and normalize all foreground rows to net saleable linters. | kg, percent moisture, percent impurity | each bale, lot, or campaign | declared campaign or production year | finishing line, bale press, or warehouse | per 1 kg reference flow | bale tickets, lab records, grading notes, finished-goods ledger, and certificate of analysis where available |
+| `cp_energy_records` | all processes | electricity, fuel, compressed air, and mechanical service | meter, invoice, fuel issue, compressed-air allocation, or equipment-hour record | carrier; quantity; unit; equipment_id; process_id; runtime; date; allocation_basis | meter reading, invoice reconciliation, equipment-hour calculation, or submeter. Allocate directly metered energy first, then by runtime, throughput, or saleable linter mass. | kWh, MJ, L fuel, kg fuel, equipment-hour | monthly, per batch, or per campaign | representative production year or campaign | line, equipment, facility, or process area | per 1 kg reference flow | meter calibration, invoice, fuel log, and allocation worksheet |
+| `cp_maintenance_material_records` | `mechanical_delinting` | saws, brushes, screens, lubricants, and maintenance consumables | inventory issue, maintenance work order, or equipment log | material_type; quantity; unit; equipment_id; replacement_date; process_id; allocation_basis | work order, stock issue, maintenance record, or supplier note. Allocate consumables by delinter runtime, seed throughput, or linter mass. | kg, item count, L lubricant | per replacement or monthly | representative production year or campaign | delinter line or equipment | per 1 kg reference flow | maintenance log, stock issue record, and supplier specification |
+| `cp_packaging_records` | `linter_cleaning_conditioning_and_baling` | bale ties, straps, wraps, bags, labels, and non-returnable packaging | bill of materials, purchase, warehouse issue, or bale record | material_type; unit_mass; units_used; bales_covered; reusable_flag; supplier; waste_amount | BOM, packaging issue, bale press record, or supplier specification. Sum non-returnable packaging per net saleable linter mass. | kg material, item count | each lot or monthly | production year or campaign | bale press, warehouse, or dispatch area | per 1 kg reference flow | purchase records, BOM, supplier specifications, and stock issue records |
+| `cp_coproduct_records` | `mechanical_delinting`; `co_product_residue_and_dispatch` | delinted seed and saleable off-grade linter co-products | co-product transfer, sales, or internal use record | co_product_type; mass; moisture; destination; sale_price_if_used; internal_transfer; date | scale ticket, transfer note, sales invoice, internal transfer ledger, or downstream production record. Sum co-product quantities and calculate allocation factors when needed. | kg, percent moisture, currency per kg where used | each lot or monthly | production year or campaign | seed transfer point, warehouse, or customer lot | per 1 kg reference flow | scale records, invoices, transfer notes, and allocation worksheet |
+| `cp_residue_records` | all processes | seed cleaning rejects, dust, fines, off-grade waste, and waste packaging | waste, residue, disposal, composting, fuel-use, or rework record | residue_type; quantity; moisture; fate; disposal_route; internal_reuse_flag; date; process_id | waste ticket, dust collector log, residue measurement, disposal manifest, or rework ledger. Sum residues by fate and link saleable residues to co-product rule. | kg, percent moisture | each lot, monthly, or campaign | production year or campaign | receiving, delinting, finishing, warehouse, or waste handling area | per 1 kg reference flow | disposal tickets, waste manifest, dust collector logs, and rework records |
+| `cp_air_emission_records` | `mechanical_delinting`; `linter_cleaning_conditioning_and_baling` | fugitive and controlled fibre dust emissions | filter balance, permit estimate, stack test, or dust collector record | captured_dust_mass; filter_efficiency; emission_factor_if_used; airflow; operating_hours; control_device | stack test, filter weighing, permit calculation, or dust collector log. Calculate emitted dust as uncontrolled or generated dust minus captured dust and retained residues. | kg particulate, m3 air, hour | test event, monthly, or campaign | representative production year or permit period | dust collector, delinter line, finishing line, or facility | per 1 kg reference flow | stack test, filter log, permit file, and calculation worksheet |
+| `cp_dispatch_records` | `co_product_residue_and_dispatch` | final linter dispatch and loading | dispatch ticket, inventory release, loading record, or bill of lading | lot_id; bale_id; net_mass; packaging_state; dispatch_date; customer_or_destination; loading_energy_link | finished-goods ledger, bill of lading, loading ticket, or dispatch record. Reconcile finished goods with shipped saleable linter mass and dispatch losses. | kg, bale count | each dispatch lot | production year or campaign | warehouse, loading dock, or producer gate | per 1 kg reference flow | bill of lading, finished-goods ledger, loading ticket, and inventory reconciliation |
 
 ### Calculation Rules
 

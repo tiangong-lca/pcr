@@ -103,7 +103,7 @@ Finished bovine leather crosses the foreground boundary when the declared BOM is
 - Amount rule: measured net mass issued to the cutting order after verified returns to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue`
@@ -118,7 +118,7 @@ Finished sheepskin leather without wool is recorded separately when it provides 
 - Amount rule: measured net mass issued to the cutting order after verified returns to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue`
@@ -133,7 +133,7 @@ Composition leather sheet is recorded only when the declared product uses leathe
 - Amount rule: measured net sheet mass issued to the cutting order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue`
@@ -148,7 +148,7 @@ Finished woven polyester lining fabric crosses the process boundary when it is c
 - Amount rule: measured net lining mass issued to the cutting order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue`
@@ -163,7 +163,7 @@ Metered electricity supplied to cutting presses, skiving or splitting machines, 
 - Amount rule: sub-metered electricity or causally allocated meter consumption for cutting and skiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_energy`
@@ -178,7 +178,7 @@ Compressed air is recorded separately when pneumatic cutting, skiving, or handli
 - Amount rule: measured volume or equipment runtime multiplied by a verified operating flow rate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_energy`
@@ -197,7 +197,7 @@ Segregated bovine-leather offcuts and unusable cut components leave this process
 - Amount rule: measured net waste mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_waste`
@@ -212,7 +212,7 @@ Segregated sheepskin-leather offcuts and unusable cut components are recorded in
 - Amount rule: measured net waste mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_waste`
@@ -227,7 +227,7 @@ Composition-leather sheet offcuts are kept separate from natural-leather waste w
 - Amount rule: measured net waste mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_waste`
@@ -242,7 +242,7 @@ Polyester lining offcuts and unusable lining components are recorded as a distin
 - Amount rule: measured net waste mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_waste`
@@ -263,7 +263,7 @@ Polyester sewing thread enters the process when consumed in seams, folded edges,
 - Amount rule: net issued mass or length multiplied by verified linear mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_materials`
@@ -278,7 +278,7 @@ Aqueous polyurethane dispersion is recorded only when the declared construction 
 - Amount rule: measured as-supplied mass dispensed to the production order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials`
@@ -293,7 +293,7 @@ A steel buckle is recorded as a separate finished hardware component for belt or
 - Amount rule: item count multiplied by measured mean mass of the exact buckle
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_hardware`
@@ -308,7 +308,7 @@ A brass snap fastener is counted and converted to mass separately when used in t
 - Amount rule: item count multiplied by measured mean mass of the exact fastener assembly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_hardware`
@@ -323,7 +323,7 @@ A steel eyelet is recorded independently from buckles and snap fasteners when in
 - Amount rule: item count multiplied by measured mean mass of the exact eyelet
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_hardware`
@@ -338,7 +338,7 @@ A polyoxymethylene adjuster is recorded as a distinct polymer component when pre
 - Amount rule: item count multiplied by measured mean mass of the exact adjuster
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_hardware`
@@ -353,7 +353,7 @@ Electricity used by sewing, folding, pressing, riveting, eyelet, and buckle-sett
 - Amount rule: sub-metered electricity or causally allocated meter consumption for assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
@@ -372,7 +372,7 @@ Rejected steel buckles, eyelets, and clean steel setting scrap are recorded toge
 - Amount rule: measured net mass transferred to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_scrap`
@@ -387,7 +387,7 @@ Rejected brass snap fasteners and clean brass setting scrap are weighed independ
 - Amount rule: measured net mass transferred to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_scrap`
@@ -408,7 +408,7 @@ Electricity consumed by edge-coating, drying, polishing, local extraction, and d
 - Amount rule: sub-metered electricity or causally allocated meter consumption for finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -423,7 +423,7 @@ Aqueous acrylic polymer dispersion is recorded only when the declared edge-finis
 - Amount rule: measured as-supplied mass dispensed to the production order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -438,7 +438,7 @@ Beeswax crosses the process boundary when the declared route uses it as the name
 - Amount rule: measured mass issued and consumed for the production order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -453,7 +453,7 @@ Process water is recorded when onsite cleaning of waterborne edge-coating equipm
 - Amount rule: metered cleaning water entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_water`
@@ -472,7 +472,7 @@ Wastewater from cleaning aqueous edge-coating equipment is recorded at the trans
 - Amount rule: metered mass or volume converted with measured density, with treatment destination retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_outputs`
@@ -487,7 +487,7 @@ Sludge is recorded only when onsite treatment or solids separation generates a s
 - Amount rule: measured wet sludge mass with solids content and treatment destination disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_outputs`
@@ -508,7 +508,7 @@ Electricity used by inspection lighting, labelling, sealing, and packing equipme
 - Amount rule: sub-metered electricity or causally allocated meter consumption for inspection and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_energy`
@@ -523,7 +523,7 @@ Corrugated cartons used for factory-gate shipment are recorded separately from p
 - Amount rule: measured carton mass consumed for the declared packed output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -538,7 +538,7 @@ An LDPE bag directly containing the accessory is recorded as one plastic packagi
 - Amount rule: item count multiplied by measured mean mass of the exact bag
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inputs`
@@ -553,7 +553,7 @@ Printed paper hangtags are recorded independently from cartons, bags, and perman
 - Amount rule: item count multiplied by measured mean mass of the exact hangtag
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inputs`
@@ -567,12 +567,14 @@ Printed paper hangtags are recorded independently from cartons, bags, and perman
 
 The accepted factory-gate output uses the exact CPC 28242 Product flow and excludes sales-packaging mass.
 
+Output measurement — 1 kg accepted finished product.
+
 - Selected flow: Clothing accessories of leather or of composition leather, except sports gloves `7b7924ae-e421-4da5-851e-51ab4012cfc8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg accepted finished product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -588,7 +590,7 @@ Damaged cartons and paperboard trim generated during onsite packaging are record
 - Amount rule: measured net mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -603,7 +605,7 @@ Damaged or unused LDPE bags and film trim are recorded separately from paperboar
 - Amount rule: measured net mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -618,7 +620,7 @@ Finished accessories failing final inspection and leaving the system as waste ar
 - Amount rule: measured rejected-product mass by treatment destination, excluding successful rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -639,7 +641,7 @@ Purchased steam is recorded as a distinct utility only when it crosses the facil
 - Amount rule: measured purchased-steam energy at the facility boundary and causally allocated to the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_thermal_utilities`
@@ -654,7 +656,7 @@ Purchased hot water is recorded separately when it crosses the facility boundary
 - Amount rule: measured purchased-hot-water energy at the facility boundary and causally allocated to the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_thermal_utilities`
@@ -669,7 +671,7 @@ Natural gas is recorded only when an onsite boiler supplies included processes a
 - Amount rule: measured fuel quantity converted using the recorded net calorific value and causally allocated
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_fuels`
@@ -684,7 +686,7 @@ Diesel consumed by a stationary backup generator is recorded separately when its
 - Amount rule: measured diesel quantity converted using the recorded net calorific value and causally allocated
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_fuels`
@@ -699,7 +701,7 @@ Liquefied petroleum gas used for declared spot heating or finishing equipment is
 - Amount rule: measured LPG quantity converted using the recorded net calorific value and causally allocated
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_fuels`
@@ -714,7 +716,7 @@ HFC-134a added to included cooling equipment is recorded from equipment-level se
 - Amount rule: measured purchased and charged refrigerant mass by equipment and reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -733,7 +735,7 @@ Fossil carbon dioxide from included onsite fuel combustion is reported as a sepa
 - Amount rule: measured emission or calculated independently from each measured fuel using a disclosed approved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -748,7 +750,7 @@ Fossil methane from included onsite combustion is reported independently from ca
 - Amount rule: measured emission or calculated independently from each measured fuel using a disclosed approved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -763,7 +765,7 @@ Dinitrogen monoxide from included onsite combustion is reported as its own eleme
 - Amount rule: measured emission or calculated independently from each measured fuel using a disclosed approved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -778,7 +780,7 @@ Nitrogen oxides from included onsite combustion are reported separately when sta
 - Amount rule: measured stack emission or calculated independently from each measured fuel using a disclosed approved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -793,7 +795,7 @@ Sulfur dioxide from included onsite combustion is reported independently when me
 - Amount rule: measured stack emission or calculation from measured fuel sulfur and fuel consumption using a disclosed factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -808,7 +810,7 @@ HFC-134a leakage is reported using an equipment-level refrigerant mass balance a
 - Amount rule: calculated loss from opening inventory, purchases, charges, recovery, and closing inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -826,28 +828,30 @@ HFC-134a leakage is reported using an equipment-level refrigerant mass balance a
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_issue` | `material_preparation_cutting` | named leather, composition leather, and lining | BOM, supplier specification, issue and return record | product_id; batch_id; material_id; species; composition; tanning_route; finish; thickness; issued_mass; returned_mass; moisture_basis | reconcile production-order issues and returns against the approved BOM | kg | each production order | representative annual period and declared batch | every included cutting site | sum net issued mass separately by atomic material row and divide by accepted product mass | signed BOM; supplier specification; calibrated scale; stock reconciliation |
-| `cp_cutting_energy` | `material_preparation_cutting` | electricity and compressed air | sub-meter, main meter, runtime, and equipment specification | meter_start; meter_end; equipment_id; runtime; verified_flow_rate; allocated_output | direct meter reading; for compressed air only, runtime multiplied by verified flow rate when no meter exists | kWh; m3 | each batch or meter period | representative annual period | each included cutting area | causally allocate each utility separately and normalize by accepted product mass | meter calibration; equipment specification; allocation worksheet |
-| `cp_cutting_waste` | `material_preparation_cutting` | composition-specific cutting waste | waste-bin and shipment record | material_id; composition; batch_id; gross_mass; tare_mass; destination; treatment_route | weigh segregated waste at process transfer or shipment | kg | each batch or waste shipment | representative annual period | each included cutting area | sum each waste composition and destination separately | scale calibration; waste transfer note; segregation audit |
-| `cp_assembly_materials` | `assembly_hardware_setting` | sewing thread and polyurethane dispersion | issue, return, length, dosing, and stock record | material_id; batch_id; issued_mass; returned_mass; length; linear_mass; dose_mass; solids_content | weigh net issued material or calculate thread mass from verified length and linear mass | kg; m | each production order | representative annual period | each included assembly line | aggregate each atomic material separately and normalize by accepted product mass | BOM; scale calibration; technical data sheet; stock reconciliation |
-| `cp_assembly_hardware` | `assembly_hardware_setting` | named buckle, fastener, eyelet, and adjuster | component issue, count, and mass sample | component_id; material; coating; item_count; sample_count; sample_mass; returned_count | count exact components and measure representative component mass | kg; item | each production order | representative annual period | each included assembly line | convert each component count separately and normalize by accepted product mass | component specification; calibrated scale; count reconciliation |
-| `cp_assembly_energy` | `assembly_hardware_setting` | assembly electricity | sub-meter or allocated main-meter record | meter_start; meter_end; line_id; accepted_units; accepted_mass | direct meter reading or documented causal allocation | kWh | each batch or meter period | representative annual period | each included assembly line | allocate by comparable accepted units or another causal driver, then normalize by accepted mass | meter calibration; production report; allocation worksheet |
-| `cp_hardware_scrap` | `assembly_hardware_setting` | segregated steel and brass scrap | scrap-bin and shipment record | material; grade; gross_mass; tare_mass; destination | weigh each segregated metal grade | kg | each shipment | representative annual period | each included assembly site | sum each metal grade and destination separately | scale calibration; waste transfer note; grade declaration |
-| `cp_finishing_materials` | `edge_surface_finishing` | acrylic dispersion and beeswax | recipe, dosing, issue, return, and stock record | material_id; recipe_id; solids_content; dose_mass; issued_mass; returned_mass; batch_mass | reconcile each named material against the approved finishing recipe and stock movement | kg | each finishing batch | representative annual period | each included finishing line | sum each atomic material separately and normalize by accepted mass | recipe approval; technical data sheet; scale calibration; stock reconciliation |
-| `cp_finishing_energy` | `edge_surface_finishing` | finishing electricity | sub-meter or allocated main-meter record | meter_start; meter_end; line_id; batch_id; accepted_mass | direct meter reading or documented causal allocation | kWh | each batch or meter period | representative annual period | each included finishing line | allocate and normalize by accepted product mass | meter calibration; production report; allocation worksheet |
-| `cp_finishing_water` | `edge_surface_finishing` | equipment-cleaning water | water meter and cleaning log | meter_start; meter_end; cleaning_event; equipment_id; batch_id | meter water at the finishing line or use a verified container-volume record | kg | each cleaning event | representative annual period | each included finishing line | aggregate cleaning water and normalize by accepted mass | meter calibration; cleaning log; container calibration |
-| `cp_finishing_outputs` | `edge_surface_finishing` | wastewater and acrylic sludge | discharge meter, treatment log, and waste shipment record | discharge_volume; density; treatment_boundary; sludge_wet_mass; solids_content; destination | meter discharge and weigh sludge at the declared treatment boundary | kg | each discharge or shipment | representative annual period | each included treatment boundary | aggregate wastewater and sludge separately and normalize by accepted mass | meter calibration; treatment log; laboratory record; transfer note |
-| `cp_packaging_inputs` | `inspection_packaging` | carton, LDPE bag, and paper hangtag | packaging BOM, issue, count, and mass sample | packaging_id; material; item_count; sample_count; sample_mass; issued_mass; returned_mass | weigh bulk packaging or convert exact item counts using measured mean mass | kg; item | each packing order | representative annual period | each included packing site | sum each packaging material separately and normalize by accepted product mass | packaging specification; scale calibration; stock reconciliation |
-| `cp_packaging_energy` | `inspection_packaging` | inspection and packaging electricity | sub-meter or allocated main-meter record | meter_start; meter_end; area_id; accepted_units; accepted_mass | direct meter reading or documented causal allocation | kWh | each batch or meter period | representative annual period | each included final-processing area | allocate and normalize by accepted product mass | meter calibration; production report; allocation worksheet |
-| `cp_packaging_waste` | `inspection_packaging` | paperboard waste, LDPE waste, and rejected accessory | inspection disposition and waste transfer record | waste_id; material; gross_mass; tare_mass; reject_reason; rework_status; destination | weigh each segregated waste and exclude successfully reworked product | kg | each batch or shipment | representative annual period | each included packing site | sum each atomic waste by destination and normalize by accepted mass | scale calibration; final-inspection report; transfer note |
-| `cp_facility_thermal_utilities` | `facility_utilities` | purchased steam and purchased hot water | supplier meter, invoice, and utility-condition record | utility_name; meter_start; meter_end; supplied_pressure; supplied_temperature; energy_quantity; allocation_driver | read each purchased thermal utility separately at the facility boundary | MJ | each billing or meter period | representative annual period | each included purchased-utility connection | allocate each thermal utility causally and normalize by accepted product mass; exclude thermal energy generated from already recorded onsite fuels | meter calibration; invoice; supplier condition statement; allocation worksheet |
-| `cp_facility_fuels` | `facility_utilities` | natural gas, diesel, and LPG | meter, invoice, stock, tank, and calorific-value record | fuel_name; quantity; unit; net_calorific_value; opening_stock; purchases; closing_stock; equipment_id; allocation_driver | meter or reconcile purchases and stocks; convert each fuel separately | MJ | each billing or inventory period | representative annual period | each included utility system | subtract stock change, allocate causally, and normalize by accepted mass | meter calibration; invoice; tank reconciliation; fuel certificate |
-| `cp_refrigerant_balance` | `facility_utilities` | HFC-134a recharge and leakage | equipment-level refrigerant inventory | equipment_id; refrigerant_name; opening_stock; purchases; charges; recovery; closing_stock | reconcile refrigerant mass by equipment and period | kg | each service event and annually | representative annual period | included cooling equipment | calculate HFC-134a loss by mass balance and allocate causally | service log; cylinder weights; purchase invoice; technician record |
-| `cp_direct_emissions` | `facility_utilities` | named combustion emissions | stack test, fuel record, property, and factor record | pollutant_name; measured_concentration; exhaust_volume; fuel_quantity; factor_value; factor_source; equipment_id | use representative stack measurements where available; otherwise apply a disclosed approved factor to each measured fuel | kg | each test and reporting period | representative annual period | each included combustion source | calculate each pollutant independently, allocate causally, and normalize by accepted mass | laboratory report; factor reference; fuel record; calculation worksheet |
+| `cp_material_issue` | `material_preparation_cutting` | named leather, composition leather, and lining | BOM, supplier specification, issue and return record | product_id; batch_id; material_id; species; composition; tanning_route; finish; thickness; issued_mass; returned_mass; moisture_basis | reconcile production-order issues and returns against the approved BOM. sum net issued mass separately by atomic material row and divide by accepted product mass | kg | each production order | representative annual period and declared batch | every included cutting site | per 1 kg reference flow | signed BOM; supplier specification; calibrated scale; stock reconciliation |
+| `cp_cutting_energy` | `material_preparation_cutting` | electricity and compressed air | sub-meter, main meter, runtime, and equipment specification | meter_start; meter_end; equipment_id; runtime; verified_flow_rate; allocated_output | direct meter reading; for compressed air only, runtime multiplied by verified flow rate when no meter exists. causally allocate each utility separately and normalize by accepted product mass | kWh; m3 | each batch or meter period | representative annual period | each included cutting area | per 1 kg reference flow | meter calibration; equipment specification; allocation worksheet |
+| `cp_cutting_waste` | `material_preparation_cutting` | composition-specific cutting waste | waste-bin and shipment record | material_id; composition; batch_id; gross_mass; tare_mass; destination; treatment_route | weigh segregated waste at process transfer or shipment. sum each waste composition and destination separately | kg | each batch or waste shipment | representative annual period | each included cutting area | per 1 kg reference flow | scale calibration; waste transfer note; segregation audit |
+| `cp_assembly_materials` | `assembly_hardware_setting` | sewing thread and polyurethane dispersion | issue, return, length, dosing, and stock record | material_id; batch_id; issued_mass; returned_mass; length; linear_mass; dose_mass; solids_content | weigh net issued material or calculate thread mass from verified length and linear mass. aggregate each atomic material separately and normalize by accepted product mass | kg; m | each production order | representative annual period | each included assembly line | per 1 kg reference flow | BOM; scale calibration; technical data sheet; stock reconciliation |
+| `cp_assembly_hardware` | `assembly_hardware_setting` | named buckle, fastener, eyelet, and adjuster | component issue, count, and mass sample | component_id; material; coating; item_count; sample_count; sample_mass; returned_count | count exact components and measure representative component mass. convert each component count separately and normalize by accepted product mass | kg; item | each production order | representative annual period | each included assembly line | per 1 kg reference flow | component specification; calibrated scale; count reconciliation |
+| `cp_assembly_energy` | `assembly_hardware_setting` | assembly electricity | sub-meter or allocated main-meter record | meter_start; meter_end; line_id; accepted_units; accepted_mass | direct meter reading or documented causal allocation. allocate by comparable accepted units or another causal driver, then normalize by accepted mass | kWh | each batch or meter period | representative annual period | each included assembly line | per 1 kg reference flow | meter calibration; production report; allocation worksheet |
+| `cp_hardware_scrap` | `assembly_hardware_setting` | segregated steel and brass scrap | scrap-bin and shipment record | material; grade; gross_mass; tare_mass; destination | weigh each segregated metal grade. sum each metal grade and destination separately | kg | each shipment | representative annual period | each included assembly site | per 1 kg reference flow | scale calibration; waste transfer note; grade declaration |
+| `cp_finishing_materials` | `edge_surface_finishing` | acrylic dispersion and beeswax | recipe, dosing, issue, return, and stock record | material_id; recipe_id; solids_content; dose_mass; issued_mass; returned_mass; batch_mass | reconcile each named material against the approved finishing recipe and stock movement. sum each atomic material separately and normalize by accepted mass | kg | each finishing batch | representative annual period | each included finishing line | per 1 kg reference flow | recipe approval; technical data sheet; scale calibration; stock reconciliation |
+| `cp_finishing_energy` | `edge_surface_finishing` | finishing electricity | sub-meter or allocated main-meter record | meter_start; meter_end; line_id; batch_id; accepted_mass | direct meter reading or documented causal allocation. allocate and normalize by accepted product mass | kWh | each batch or meter period | representative annual period | each included finishing line | per 1 kg reference flow | meter calibration; production report; allocation worksheet |
+| `cp_finishing_water` | `edge_surface_finishing` | equipment-cleaning water | water meter and cleaning log | meter_start; meter_end; cleaning_event; equipment_id; batch_id | meter water at the finishing line or use a verified container-volume record. aggregate cleaning water and normalize by accepted mass | kg | each cleaning event | representative annual period | each included finishing line | per 1 kg reference flow | meter calibration; cleaning log; container calibration |
+| `cp_finishing_outputs` | `edge_surface_finishing` | wastewater and acrylic sludge | discharge meter, treatment log, and waste shipment record | discharge_volume; density; treatment_boundary; sludge_wet_mass; solids_content; destination | meter discharge and weigh sludge at the declared treatment boundary. aggregate wastewater and sludge separately and normalize by accepted mass | kg | each discharge or shipment | representative annual period | each included treatment boundary | per 1 kg reference flow | meter calibration; treatment log; laboratory record; transfer note |
+| `cp_packaging_inputs` | `inspection_packaging` | carton, LDPE bag, and paper hangtag | packaging BOM, issue, count, and mass sample | packaging_id; material; item_count; sample_count; sample_mass; issued_mass; returned_mass | weigh bulk packaging or convert exact item counts using measured mean mass. sum each packaging material separately and normalize by accepted product mass | kg; item | each packing order | representative annual period | each included packing site | per 1 kg reference flow | packaging specification; scale calibration; stock reconciliation |
+| `cp_packaging_energy` | `inspection_packaging` | inspection and packaging electricity | sub-meter or allocated main-meter record | meter_start; meter_end; area_id; accepted_units; accepted_mass | direct meter reading or documented causal allocation. allocate and normalize by accepted product mass | kWh | each batch or meter period | representative annual period | each included final-processing area | per 1 kg reference flow | meter calibration; production report; allocation worksheet |
+| `cp_packaging_waste` | `inspection_packaging` | paperboard waste, LDPE waste, and rejected accessory | inspection disposition and waste transfer record | waste_id; material; gross_mass; tare_mass; reject_reason; rework_status; destination | weigh each segregated waste and exclude successfully reworked product. sum each atomic waste by destination and normalize by accepted mass | kg | each batch or shipment | representative annual period | each included packing site | per 1 kg reference flow | scale calibration; final-inspection report; transfer note |
+| `cp_facility_thermal_utilities` | `facility_utilities` | purchased steam and purchased hot water | supplier meter, invoice, and utility-condition record | utility_name; meter_start; meter_end; supplied_pressure; supplied_temperature; energy_quantity; allocation_driver | read each purchased thermal utility separately at the facility boundary. allocate each thermal utility causally and normalize by accepted product mass; exclude thermal energy generated from already recorded onsite fuels | MJ | each billing or meter period | representative annual period | each included purchased-utility connection | per 1 kg reference flow | meter calibration; invoice; supplier condition statement; allocation worksheet |
+| `cp_facility_fuels` | `facility_utilities` | natural gas, diesel, and LPG | meter, invoice, stock, tank, and calorific-value record | fuel_name; quantity; unit; net_calorific_value; opening_stock; purchases; closing_stock; equipment_id; allocation_driver | meter or reconcile purchases and stocks; convert each fuel separately. subtract stock change, allocate causally, and normalize by accepted mass | MJ | each billing or inventory period | representative annual period | each included utility system | per 1 kg reference flow | meter calibration; invoice; tank reconciliation; fuel certificate |
+| `cp_refrigerant_balance` | `facility_utilities` | HFC-134a recharge and leakage | equipment-level refrigerant inventory | equipment_id; refrigerant_name; opening_stock; purchases; charges; recovery; closing_stock | reconcile refrigerant mass by equipment and period. calculate HFC-134a loss by mass balance and allocate causally | kg | each service event and annually | representative annual period | included cooling equipment | per 1 kg reference flow | service log; cylinder weights; purchase invoice; technician record |
+| `cp_direct_emissions` | `facility_utilities` | named combustion emissions | stack test, fuel record, property, and factor record | pollutant_name; measured_concentration; exhaust_volume; fuel_quantity; factor_value; factor_source; equipment_id | use representative stack measurements where available; otherwise apply a disclosed approved factor to each measured fuel. calculate each pollutant independently, allocate causally, and normalize by accepted mass | kg | each test and reporting period | representative annual period | each included combustion source | per 1 kg reference flow | laboratory report; factor reference; fuel record; calculation worksheet |
 | `cp_final_product_mass` | `inspection_packaging` | accepted finished reference product | inspection, count, and net-mass record | product_id; specification_revision; reference_size; accepted_count; sample_count; net_sample_mass; accepted_net_mass | weigh accepted output net of packaging or convert counts using verified mean net mass | kg | each production batch | representative annual period | every final inspection point | sum accepted net product mass by specification | calibrated scale; inspection release; count reconciliation |
 
 ### Calculation Rules

@@ -37,11 +37,11 @@ Frozen meat, edible offal, minced meat, meat preparations, cooked, cured, smoked
 | How much | 1 kg net meat mass, excluding packaging |
 | How well | Inspected and accepted, species and anatomical cut declared, fresh or chilled and never frozen, meeting the applicable hygiene and dispatch-temperature specification |
 | How long or cycle | One production and dispatch lot through the post-slaughter cutting and packing facility |
-| reference_flow_link | Net packaged meat output in `delivered_deer_meat` |
+| reference_flow_link | `delivered_deer_meat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net meat mass |
+| Reference amount | 1 |
 | Reference product flow | Boneless deer meat, fresh or chilled |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Frozen meat, edible offal, minced meat, meat preparations, cooked, cured, smoked
 | Required qualifiers | mammal common and scientific name; farmed or wild origin; carcass/primal input route; anatomical cut; bone status; fresh or chilled state; confirmation never frozen; receiving and dispatch temperatures; jurisdictional temperature limit; packaging format and component materials; vacuum or modified-atmosphere status; modified-atmosphere gas composition when used; net meat mass; facility and reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net packaged meat output in `delivered_deer_meat`
+
+Quantity basis — 1 kg net meat mass
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +113,7 @@ Use this route-specific input only when an inspected red deer carcass crosses th
 - Amount rule: Weighed accepted and rejected incoming carcass mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_mass_identity`
@@ -124,7 +128,7 @@ Use this route-specific input only when an inspected red deer primal cut, rather
 - Amount rule: Weighed accepted and rejected incoming primal-cut mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_mass_identity`
@@ -139,7 +143,7 @@ Record metered electricity used for receiving conveyors, scales, inspection ligh
 - Amount rule: Submetered electricity, or documented allocation from a facility meter when no submeter exists
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -162,7 +166,7 @@ Record the accepted carcass mass transferred to cutting when the carcass-input r
 - Amount rule: Weighed accepted carcass mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_mass_identity`
@@ -177,7 +181,7 @@ Record the accepted primal-cut mass transferred to cutting when the primal-input
 - Amount rule: Weighed accepted primal-cut mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_mass_identity`
@@ -194,7 +198,7 @@ Record meat rejected for identity, condition, hygiene, temperature, or specifica
 - Amount rule: Weighed rejected mass by reason and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
@@ -217,7 +221,7 @@ This internal transfer applies to the carcass-input route.
 - Amount rule: Mass transferred from `accepted_deer_carcass`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_yield`
@@ -232,7 +236,7 @@ This internal transfer applies to the primal-input route.
 - Amount rule: Mass transferred from `accepted_deer_primal_cut`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_yield`
@@ -247,7 +251,7 @@ Record electricity for saws, knives, conveyors, portioning, and local extraction
 - Amount rule: Submetered electricity or documented allocation from equipment power and operating hours
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -270,7 +274,7 @@ Record fresh cut meat transferred to washing or directly to chilling.
 - Amount rule: Weighed cut meat mass by declared anatomical cut and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_yield`
@@ -285,7 +289,7 @@ Record clean bone as a co-product only when it leaves to a documented recovery u
 - Amount rule: Weighed bone mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_yield`
@@ -300,7 +304,7 @@ Record separated fat as a co-product only when it leaves to a documented recover
 - Amount rule: Weighed fat mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_yield`
@@ -315,7 +319,7 @@ Record edible or recoverable trimmings as a co-product only when a documented us
 - Amount rule: Weighed trimming mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_yield`
@@ -332,7 +336,7 @@ Record bone sent to waste treatment rather than recovery.
 - Amount rule: Weighed discarded bone mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
@@ -347,7 +351,7 @@ Record fat sent to waste treatment rather than recovery.
 - Amount rule: Weighed discarded fat mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
@@ -362,7 +366,7 @@ Record trimmings sent to waste treatment rather than recovery.
 - Amount rule: Weighed discarded trimming mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
@@ -377,7 +381,7 @@ Record separately collected blood-bearing drip and drainage; do not combine it w
 - Amount rule: Measured volume converted with recorded density, or direct mass measurement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_streams`
@@ -392,7 +396,7 @@ Record meat rejected during trimming, deboning, or cutting separately from recov
 - Amount rule: Weighed rejected mass by reason and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
@@ -415,7 +419,7 @@ Include this transfer only when product washing is actually performed.
 - Amount rule: Mass transferred from `cut_deer_meat` to the washing route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_washing`
@@ -430,7 +434,7 @@ Record water that contacts meat only when this washing step occurs.
 - Amount rule: Metered water delivered to product-washing equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_washing`
@@ -445,7 +449,7 @@ Record ice only when it directly contacts meat or washing water.
 - Amount rule: Weighed ice supplied to the washing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_washing`
@@ -460,7 +464,7 @@ Record electricity for wash pumps, conveyors, and ice handling.
 - Amount rule: Submetered electricity or equipment power multiplied by recorded operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -483,7 +487,7 @@ Record washed meat mass transferred to chilling.
 - Amount rule: Weighed washed meat mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_washing`
@@ -500,7 +504,7 @@ Record product-washing effluent separately from sanitation wastewater and blood-
 - Amount rule: Metered segregated wastewater volume at the washing process outlet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_streams`
@@ -523,7 +527,7 @@ Use this internal transfer when product washing does not occur.
 - Amount rule: Mass transferred from `cut_deer_meat` directly to chilling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigeration`
@@ -538,7 +542,7 @@ Use this internal transfer when product washing occurs.
 - Amount rule: Mass transferred from `washed_deer_meat`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigeration`
@@ -553,7 +557,7 @@ Record compressor, condenser, evaporator fan, defrost, cold-room lighting, and c
 - Amount rule: Refrigeration submeter reading allocated by measured product mass-time when equipment is shared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigeration`
@@ -568,7 +572,7 @@ Record only when the refrigeration system contains R717.
 - Amount rule: Purchased and charged make-up mass reconciled with stock, recovery, and service records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigeration`
@@ -583,7 +587,7 @@ Record only when the refrigeration system contains R744.
 - Amount rule: Purchased and charged make-up mass reconciled with stock, recovery, and service records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigeration`
@@ -598,7 +602,7 @@ Record only when the refrigeration system contains R134a.
 - Amount rule: Purchased and charged make-up mass reconciled with stock, recovery, and service records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigeration`
@@ -613,7 +617,7 @@ Record only when the refrigeration system contains R404A; preserve the mixture i
 - Amount rule: Purchased and charged make-up mass reconciled with stock, recovery, and service records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigeration`
@@ -636,7 +640,7 @@ Record chilled meat transferred to packaging together with product temperature a
 - Amount rule: Weighed chilled meat mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigeration`
@@ -655,7 +659,7 @@ Calculate leakage only when R717 is used.
 - Amount rule: R717 make-up plus documented inventory decrease minus recovered or transferred R717
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigeration`
@@ -670,7 +674,7 @@ Calculate leakage only when R744 is used.
 - Amount rule: R744 make-up plus documented inventory decrease minus recovered or transferred R744
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigeration`
@@ -685,7 +689,7 @@ Calculate leakage only when R134a is used.
 - Amount rule: R134a make-up plus documented inventory decrease minus recovered or transferred R134a
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigeration`
@@ -700,7 +704,7 @@ Calculate leakage only when R404A is used and preserve the mixture identity requ
 - Amount rule: R404A make-up plus documented inventory decrease minus recovered or transferred R404A
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigeration`
@@ -721,7 +725,7 @@ Record the chilled meat mass entering the declared packaging route.
 - Amount rule: Mass transferred from `chilled_deer_meat`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_components`
@@ -736,7 +740,7 @@ Record electricity for sealers, vacuum pumps, gas mixers, labelers, and packagin
 - Amount rule: Submetered electricity or equipment power multiplied by recorded operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -751,7 +755,7 @@ Record only for the vacuum-pack route.
 - Amount rule: Issued bag mass minus returned usable stock, reconciled with packaged units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -766,7 +770,7 @@ Record only when a PET tray is used.
 - Amount rule: Issued tray mass minus returned usable stock, reconciled with packaged units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -781,7 +785,7 @@ Record only when polyethylene lidding film is used.
 - Amount rule: Issued film mass minus returned usable stock, reconciled with packaged units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -796,7 +800,7 @@ Record only when an absorbent pad is placed in the package.
 - Amount rule: Issued pad mass minus returned usable stock, reconciled with packaged units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -811,7 +815,7 @@ Record each corrugated distribution case used for dispatch.
 - Amount rule: Issued case mass minus returned usable stock, reconciled with dispatched cases
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -826,7 +830,7 @@ Record the paper label separately from film and tray.
 - Amount rule: Issued label mass minus returned usable stock, reconciled with packaged units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -841,7 +845,7 @@ Record only when carbon dioxide is supplied to the package atmosphere.
 - Amount rule: Gas-cylinder or bulk-meter withdrawal allocated to conforming MAP units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_gases`
@@ -856,7 +860,7 @@ Record only when nitrogen is supplied to the package atmosphere.
 - Amount rule: Gas-cylinder or bulk-meter withdrawal allocated to conforming MAP units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_gases`
@@ -871,7 +875,7 @@ Record only when oxygen is supplied to the package atmosphere.
 - Amount rule: Gas-cylinder or bulk-meter withdrawal allocated to conforming MAP units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_gases`
@@ -894,7 +898,7 @@ Record the net meat mass transferred to finished-goods cold staging.
 - Amount rule: Net scale mass excluding all packaging components
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -911,7 +915,7 @@ Record nonconforming meat rejected at packaging separately from packaging scrap.
 - Amount rule: Net rejected meat mass by reason and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
@@ -926,7 +930,7 @@ Record unused, damaged, and process-scrap vacuum bags.
 - Amount rule: Weighed waste vacuum-bag material by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -941,7 +945,7 @@ Record damaged or unused PET trays.
 - Amount rule: Weighed waste PET tray material by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -956,7 +960,7 @@ Record lidding-film trim and rejected film.
 - Amount rule: Weighed waste polyethylene film by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -971,7 +975,7 @@ Record unused or rejected absorbent pads; meat-soiled pads remain this distinct 
 - Amount rule: Weighed waste absorbent-pad material by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -986,7 +990,7 @@ Record corrugated-case waste separately from paper labels.
 - Amount rule: Weighed waste corrugated cardboard by recycling or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -1001,7 +1005,7 @@ Record rejected or unused paper labels separately.
 - Amount rule: Weighed waste paper-label material by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -1024,7 +1028,7 @@ Record water for equipment, surface, room, crate, and hygiene cleaning within th
 - Amount rule: Metered sanitation water, segregated from product-washing water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs_outputs`
@@ -1039,7 +1043,7 @@ Record electricity for pumps, pressure washers, chemical dosing, and sanitation 
 - Amount rule: Submetered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -1054,7 +1058,7 @@ Record purchased steam only when it crosses the site boundary; onsite-boiler fue
 - Amount rule: Metered purchased steam energy using recorded pressure, temperature, and condensate return basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs_outputs`
@@ -1069,7 +1073,7 @@ Record natural gas only when burned onsite for hot water, steam, or sanitation h
 - Amount rule: Metered fuel volume converted with supplier composition and net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_combustion`
@@ -1084,7 +1088,7 @@ Record LPG only when it is burned onsite.
 - Amount rule: Metered or invoiced LPG mass adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_combustion`
@@ -1099,7 +1103,7 @@ Record diesel only when it is burned in a stationary onsite heater or boiler; ve
 - Amount rule: Metered or invoiced diesel mass adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_combustion`
@@ -1114,7 +1118,7 @@ Record formulated-product mass and active sodium hydroxide concentration when th
 - Amount rule: Chemical issue mass multiplied by verified active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_inputs_outputs`
@@ -1129,7 +1133,7 @@ Record formulated-product mass and active nitric acid concentration when this ac
 - Amount rule: Chemical issue mass multiplied by verified active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_inputs_outputs`
@@ -1144,7 +1148,7 @@ Record formulated-product mass and active sodium hypochlorite concentration when
 - Amount rule: Chemical issue mass multiplied by verified active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_inputs_outputs`
@@ -1159,7 +1163,7 @@ Record formulated-product mass and active peracetic acid concentration when this
 - Amount rule: Chemical issue mass multiplied by verified active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_inputs_outputs`
@@ -1184,7 +1188,7 @@ Record sanitation wastewater separately from product-washing effluent and blood-
 - Amount rule: Metered segregated sanitation wastewater volume by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_streams`
@@ -1199,7 +1203,7 @@ Record sludge only when generated by onsite treatment serving the foreground ope
 - Amount rule: Weighed wet sludge with dry-solids fraction and destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs_outputs`
@@ -1216,7 +1220,7 @@ Calculate direct fossil carbon dioxide for each recorded onsite fuel and sum onl
 - Amount rule: Sum of each fuel activity multiplied by its verified jurisdiction-, fuel-, and technology-specific CO2 factor; use IPCC default only when a better factor is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_combustion`
@@ -1231,7 +1235,7 @@ Calculate direct methane for each recorded onsite fuel and combustion technology
 - Amount rule: Sum of each fuel activity multiplied by its verified jurisdiction-, fuel-, and technology-specific CH4 factor; use IPCC default only when a better factor is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_combustion`
@@ -1246,7 +1250,7 @@ Calculate direct nitrous oxide for each recorded onsite fuel and combustion tech
 - Amount rule: Sum of each fuel activity multiplied by its verified jurisdiction-, fuel-, and technology-specific N2O factor; use IPCC default only when a better factor is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_combustion`
@@ -1267,7 +1271,7 @@ Record net meat mass entering finished-goods cold staging.
 - Amount rule: Mass transferred from `packaged_deer_meat`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
@@ -1282,7 +1286,7 @@ Record electricity for dispatch cold holding, dock equipment, and loading attrib
 - Amount rule: Submetered electricity allocated by net meat mass-time in finished-goods staging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -1300,12 +1304,14 @@ Record electricity for dispatch cold holding, dock equipment, and loading attrib
 
 This is the reference product output. It is one declared deer species and cut, packaged, fresh or chilled, and never frozen.
 
+Output measurement — Net delivered meat mass excluding packaging; normalize the dataset to exactly 1 kg.
+
 - Selected flow: Boneless deer meat, fresh or chilled
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Net delivered meat mass excluding packaging; normalize the dataset to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
@@ -1322,7 +1328,7 @@ Record packaged meat rejected during final temperature, label, seal, or conditio
 - Amount rule: Net rejected meat mass by reason and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
@@ -1342,23 +1348,25 @@ Record packaged meat rejected during final temperature, label, seal, or conditio
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_mass_identity` | `p01_receiving` | incoming and accepted deer meat | lot receipt, inspection, and scale record | species; scientific name; origin; carcass/primal route; cut; bone status; fresh/chilled state; incoming temperature; gross; tare; net; accepted; rejected | calibrated scale joined to traceability and inspection record | kg; degrees C | every lot | full reporting period | all receiving points | sum accepted and rejected net mass by declared route; retain lot links | scale calibration; supplier document; inspection disposition; temperature record |
-| `cp_process_electricity` | `p01_receiving`-`p07_dispatch` | process electricity | meter and operating-time record | meter start/end; equipment; rated power; operating hours; shared-load driver; product mass | direct submeter preferred; documented equipment-time or causal allocation otherwise | kWh | each batch or meter interval | full reporting period | all included processes | sum by process; allocate shared load with disclosed causal driver | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_cutting_yield` | `p02_cutting` | cut meat, bone, fat, and trimmings | lot mass-balance record | input route; input mass; cut identity; meat; recoverable bone; recoverable fat; recoverable trimmings; discarded fractions; rejects; drip | calibrated scales at input and each output destination | kg wet mass | every lot or representative campaign with coverage proof | representative operating period within reporting year | all cutting lines | sum each atomic output; calculate unexplained mass difference | scale calibration; destination tickets; lot reconciliation |
-| `cp_product_washing` | `p03_washing` | conditional meat washing | route flag, water meter, ice issue, product scale, and electricity record | washing performed; meat in/out; water in; ice in; electricity; start/end; wastewater | dedicated meters and lot records | kg; m3; kWh | every washing batch | all washing events in reporting period | all washing equipment | sum only applicable batches; zero is allowed only with route evidence | meter checks; sanitation SOP; batch record |
-| `cp_refrigeration` | `p04_chilling` | chilling, storage, refrigerant make-up, and leakage | temperature logger, electricity meter, refrigerant stock/service record | meat in/out; product temperatures and times; storage hours; electricity; refrigerant identity; opening/closing stock; purchases; charges; recovery; transfer | continuous temperature and electricity records plus refrigerant mass reconciliation | kg; kWh; degrees C; h | continuous for temperature; each service event for refrigerant | full reporting period | all systems serving included meat | allocate energy by product mass-time; calculate each refrigerant separately | calibrated logger; submeter; service invoice; cylinder weights; leak-alarm record |
-| `cp_packaging_components` | `p05_packaging` | meat and each packaging component | bill of materials, stock issue, count, and scale record | meat in/out; package route; component material; unit count; unit mass; opening/closing stock; purchases; returns | verified BOM reconciled to stock and packaged units | kg; item | each packaging lot | full reporting period | all packaging lines | calculate each component mass separately; no combined packaging total substitutes for components | supplier specification; scale check; stock reconciliation |
-| `cp_packaging_gases` | `p05_packaging` | each MAP gas | gas meter or cylinder reconciliation | gas identity; purity; opening/closing stock; purchases; pressure/temperature conversion; conforming MAP units | mass meter preferred; cylinder stock reconciliation otherwise | kg | each lot or cylinder change | all MAP production in reporting period | all MAP packaging lines | allocate each gas separately to conforming MAP product | meter calibration; cylinder invoice; gas-composition check |
-| `cp_packaging_waste` | `p05_packaging` | each packaging waste | waste scale and destination record | material identity; mass; contamination status; destination; date | segregated weighing by material | kg | each collection | full reporting period | all packaging lines | sum each material and destination separately | weigh ticket; recycler or treatment receipt |
-| `cp_sanitation_inputs_outputs` | `p06_sanitation` | water, steam, chemicals, wastewater, and sludge | meter, stock, formulation, and waste record | water; steam; chemical product; active concentration; issue mass; electricity; wastewater; sludge wet mass; dry solids; destination | dedicated meters and stock reconciliation; active mass calculation | m3; MJ; kWh; kg | each sanitation cycle or meter interval | full reporting period | all included rooms and equipment | sum each atomic chemical and output; allocate shared sanitation by cleaned area-time or production mass with disclosure | meter calibration; SDS/product specification; stock record; treatment ticket |
-| `cp_fuel_and_combustion` | `p06_sanitation` | each onsite fuel and CO2, CH4, N2O | fuel meter/invoice, stock, calorific value, and emission-factor record | fuel identity; quantity; opening/closing stock; net calorific value; combustion technology; factor source; CO2; CH4; N2O | reconcile each fuel, then apply verified fuel- and technology-specific factors | kg; MJ; kg emission | each meter interval; annual reconciliation | full reporting period | all stationary combustion serving foreground operations | calculate each gas per fuel before summing the same elementary flow | invoice; meter check; supplier calorific value; factor version; calculation sheet |
-| `cp_wastewater_streams` | `p02_cutting`; `p03_washing`; `p06_sanitation` | blood-contaminated drainage, washing wastewater, and sanitation wastewater | segregated flow meter and sampling record | stream identity; flow; density if mass conversion; COD; total N; total P; treatment destination | separate meters or validated water balance; representative sampling | m3; kg | continuous or each discharge batch | full reporting period | each segregated drain and treatment route | sum by stream; never merge streams before retaining origin data | meter calibration; sampling chain of custody; treatment invoice |
-| `cp_waste_and_rejects` | `p01_receiving`; `p02_cutting`; `p05_packaging`; `p07_dispatch` | rejects and animal material wastes | scale and disposition record | row identity; mass; reason; edible/co-product/waste status; destination; date | segregated weighing and disposition log | kg | each event | full reporting period | all included processes | sum each atomic row and destination | scale check; rejection record; destination receipt |
-| `cp_dispatch` | `p07_dispatch` | reference product delivery | final scale, temperature, label, seal, and shipment record | species; scientific name; cut; bone status; net meat mass; package; atmosphere; product temperature; time; lot; customer/jurisdiction limit | calibrated final scale and product-temperature measurement | kg; degrees C | every dispatch lot | full reporting period | all factory-gate dispatches | sum conforming net meat mass; normalize all exchanges to 1 kg | scale calibration; temperature calibration; release record; label review |
+| `cp_receiving_mass_identity` | `p01_receiving` | incoming and accepted deer meat | lot receipt, inspection, and scale record | species; scientific name; origin; carcass/primal route; cut; bone status; fresh/chilled state; incoming temperature; gross; tare; net; accepted; rejected | calibrated scale joined to traceability and inspection record. sum accepted and rejected net mass by declared route; retain lot links | kg; degrees C | every lot | full reporting period | all receiving points | per 1 kg reference flow | scale calibration; supplier document; inspection disposition; temperature record |
+| `cp_process_electricity` | `p01_receiving`-`p07_dispatch` | process electricity | meter and operating-time record | meter start/end; equipment; rated power; operating hours; shared-load driver; product mass | direct submeter preferred; documented equipment-time or causal allocation otherwise. sum by process; allocate shared load with disclosed causal driver | kWh | each batch or meter interval | full reporting period | all included processes | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_cutting_yield` | `p02_cutting` | cut meat, bone, fat, and trimmings | lot mass-balance record | input route; input mass; cut identity; meat; recoverable bone; recoverable fat; recoverable trimmings; discarded fractions; rejects; drip | calibrated scales at input and each output destination. sum each atomic output; calculate unexplained mass difference | kg wet mass | every lot or representative campaign with coverage proof | representative operating period within reporting year | all cutting lines | per 1 kg reference flow | scale calibration; destination tickets; lot reconciliation |
+| `cp_product_washing` | `p03_washing` | conditional meat washing | route flag, water meter, ice issue, product scale, and electricity record | washing performed; meat in/out; water in; ice in; electricity; start/end; wastewater | dedicated meters and lot records. sum only applicable batches; zero is allowed only with route evidence | kg; m3; kWh | every washing batch | all washing events in reporting period | all washing equipment | per 1 kg reference flow | meter checks; sanitation SOP; batch record |
+| `cp_refrigeration` | `p04_chilling` | chilling, storage, refrigerant make-up, and leakage | temperature logger, electricity meter, refrigerant stock/service record | meat in/out; product temperatures and times; storage hours; electricity; refrigerant identity; opening/closing stock; purchases; charges; recovery; transfer | continuous temperature and electricity records plus refrigerant mass reconciliation. allocate energy by product mass-time; calculate each refrigerant separately | kg; kWh; degrees C; h | continuous for temperature; each service event for refrigerant | full reporting period | all systems serving included meat | per 1 kg reference flow | calibrated logger; submeter; service invoice; cylinder weights; leak-alarm record |
+| `cp_packaging_components` | `p05_packaging` | meat and each packaging component | bill of materials, stock issue, count, and scale record | meat in/out; package route; component material; unit count; unit mass; opening/closing stock; purchases; returns | verified BOM reconciled to stock and packaged units. calculate each component mass separately; no combined packaging total substitutes for components | kg; item | each packaging lot | full reporting period | all packaging lines | per 1 kg reference flow | supplier specification; scale check; stock reconciliation |
+| `cp_packaging_gases` | `p05_packaging` | each MAP gas | gas meter or cylinder reconciliation | gas identity; purity; opening/closing stock; purchases; pressure/temperature conversion; conforming MAP units | mass meter preferred; cylinder stock reconciliation otherwise. allocate each gas separately to conforming MAP product | kg | each lot or cylinder change | all MAP production in reporting period | all MAP packaging lines | per 1 kg reference flow | meter calibration; cylinder invoice; gas-composition check |
+| `cp_packaging_waste` | `p05_packaging` | each packaging waste | waste scale and destination record | material identity; mass; contamination status; destination; date | segregated weighing by material. sum each material and destination separately | kg | each collection | full reporting period | all packaging lines | per 1 kg reference flow | weigh ticket; recycler or treatment receipt |
+| `cp_sanitation_inputs_outputs` | `p06_sanitation` | water, steam, chemicals, wastewater, and sludge | meter, stock, formulation, and waste record | water; steam; chemical product; active concentration; issue mass; electricity; wastewater; sludge wet mass; dry solids; destination | dedicated meters and stock reconciliation; active mass calculation. sum each atomic chemical and output; allocate shared sanitation by cleaned area-time or production mass with disclosure | m3; MJ; kWh; kg | each sanitation cycle or meter interval | full reporting period | all included rooms and equipment | per 1 kg reference flow | meter calibration; SDS/product specification; stock record; treatment ticket |
+| `cp_fuel_and_combustion` | `p06_sanitation` | each onsite fuel and CO2, CH4, N2O | fuel meter/invoice, stock, calorific value, and emission-factor record | fuel identity; quantity; opening/closing stock; net calorific value; combustion technology; factor source; CO2; CH4; N2O | reconcile each fuel, then apply verified fuel- and technology-specific factors. calculate each gas per fuel before summing the same elementary flow | kg; MJ; kg emission | each meter interval; annual reconciliation | full reporting period | all stationary combustion serving foreground operations | per 1 kg reference flow | invoice; meter check; supplier calorific value; factor version; calculation sheet |
+| `cp_wastewater_streams` | `p02_cutting`; `p03_washing`; `p06_sanitation` | blood-contaminated drainage, washing wastewater, and sanitation wastewater | segregated flow meter and sampling record | stream identity; flow; density if mass conversion; COD; total N; total P; treatment destination | separate meters or validated water balance; representative sampling. sum by stream; never merge streams before retaining origin data | m3; kg | continuous or each discharge batch | full reporting period | each segregated drain and treatment route | per 1 kg reference flow | meter calibration; sampling chain of custody; treatment invoice |
+| `cp_waste_and_rejects` | `p01_receiving`; `p02_cutting`; `p05_packaging`; `p07_dispatch` | rejects and animal material wastes | scale and disposition record | row identity; mass; reason; edible/co-product/waste status; destination; date | segregated weighing and disposition log. sum each atomic row and destination | kg | each event | full reporting period | all included processes | per 1 kg reference flow | scale check; rejection record; destination receipt |
+| `cp_dispatch` | `p07_dispatch` | reference product delivery | final scale, temperature, label, seal, and shipment record | species; scientific name; cut; bone status; net meat mass; package; atmosphere; product temperature; time; lot; customer/jurisdiction limit | calibrated final scale and product-temperature measurement. sum conforming net meat mass; normalize all exchanges to 1 kg | kg; degrees C | every dispatch lot | full reporting period | all factory-gate dispatches | per 1 kg reference flow | scale calibration; temperature calibration; release record; label review |
 
 ### Calculation Rules
 

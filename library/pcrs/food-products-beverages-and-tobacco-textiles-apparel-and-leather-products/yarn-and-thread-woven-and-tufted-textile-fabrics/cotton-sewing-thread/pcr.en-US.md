@@ -35,11 +35,11 @@ Conditional routes are never averaged. Each lot shall declare which operations o
 | How much | 1 kg net thread mass, excluding spool and transport packaging |
 | How well | Meets the declared cotton composition, linear density, ply, twist, tensile/elongation grade, colour-fastness class where dyed, finish, and package specification |
 | How long or cycle | One released production lot at factory gate; no use-duration equivalence is claimed |
-| reference_flow_link | final_cotton_sewing_thread |
+| reference_flow_link | `final_cotton_sewing_thread` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cotton sewing thread |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,7 +107,7 @@ This card records one atomic exchange. Applicability gate: Record each compositi
 - Amount rule: measured net mass issued to the lot minus documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -122,7 +122,7 @@ This card records one atomic exchange.
 - Amount rule: submetered or physically allocated electricity consumed by plying and twisting equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -147,7 +147,7 @@ This card records one atomic exchange.
 - Amount rule: measured mass leaving the lot for external reuse, recycling, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -170,7 +170,7 @@ This card records one atomic exchange. Applicability gate: Only when direct gas-
 - Amount rule: metered natural gas combusted in direct singeing burners
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology_specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_fuel_energy`
@@ -185,7 +185,7 @@ This card records one atomic exchange.
 - Amount rule: submetered or physically allocated electricity for singeing drives and extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -207,12 +207,14 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg net saleable cotton sewing thread.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: fuel quantity multiplied by the reviewed site or supplier carbon factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology_specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: fuel_inventory (`fuel_inventory`)
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_energy`
@@ -222,12 +224,14 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg net saleable cotton sewing thread.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured stack load or fuel quantity multiplied by a documented applicable factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology_specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: fuel_inventory (`fuel_inventory`)
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -242,7 +246,7 @@ This card records one atomic exchange.
 - Amount rule: measured channelled mass after abatement; do not estimate diffuse dust as a combined emission
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -258,13 +262,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg scoured thread.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered fresh water consumed by scouring including assigned cleaning water minus verified reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg scoured thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wet_process_water`
 - Sources: `eu-textiles-bat-2022`
@@ -282,13 +288,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg scoured thread.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pure-substance-equivalent mass from recipe issue and assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg scoured thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -297,13 +305,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg scoured thread.
+
 - Selected flow: Alcohol ethoxylate surfactant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured active-substance-equivalent mass issued to the scouring bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg scoured thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -312,13 +322,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg scoured thread.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered steam energy assigned to scouring
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg scoured thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -337,13 +349,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg scoured thread.
+
 - Selected flow: Scouring wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered wastewater transferred to on-site or off-site treatment, net of documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg scoured thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `eu-textiles-bat-2022`
@@ -360,13 +374,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg bleached thread.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered fresh water consumed by bleaching including assigned cleaning water minus verified reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg bleached thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wet_process_water`
 - Sources: `eu-textiles-bat-2022`
@@ -384,13 +400,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg bleached thread.
+
 - Selected flow: Hydrogen peroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pure-substance-equivalent mass from recipe issue and assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg bleached thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -399,13 +417,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg bleached thread.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pure-substance-equivalent mass from recipe issue and assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg bleached thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -414,13 +434,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg bleached thread.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered steam energy assigned to bleaching
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg bleached thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -439,13 +461,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg bleached thread.
+
 - Selected flow: Bleaching wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered wastewater transferred to on-site or off-site treatment, net of documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg bleached thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `eu-textiles-bat-2022`
@@ -462,13 +486,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg mercerised thread.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered fresh water consumed by mercerising and neutralisation minus verified reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg mercerised thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wet_process_water`
 - Sources: `eu-textiles-bat-2022`
@@ -486,13 +512,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg mercerised thread.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pure-substance-equivalent mass issued to the mercerising bath minus recovered caustic returned to inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg mercerised thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `csir-sewing-threads-1979`; `eu-textiles-bat-2022`
@@ -501,13 +529,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg mercerised thread.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pure-substance-equivalent mass issued for neutralisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg mercerised thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -526,13 +556,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg mercerised thread.
+
 - Selected flow: Mercerising wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered wastewater transferred to on-site or off-site treatment, net of documented caustic and water recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg mercerised thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `eu-textiles-bat-2022`
@@ -549,13 +581,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg dyed thread.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered fresh water consumed by the dyeing operation including assigned cleaning water minus verified reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg dyed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wet_process_water`
 - Sources: `eu-textiles-bat-2022`
@@ -573,13 +607,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange. Applicability gate: Only for the declared reactive-dye route; other dye classes require separate atomic cards and route review.
 
+Source basis — per 1 kg dyed thread.
+
 - Selected flow: Reactive dye
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured active-dyestuff-equivalent mass issued for the declared shade recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg dyed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -588,13 +624,15 @@ This card records one atomic exchange. Applicability gate: Only for the declared
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg dyed thread.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pure-substance-equivalent mass issued to the dye bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg dyed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -603,13 +641,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg dyed thread.
+
 - Selected flow: Sodium carbonate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pure-substance-equivalent mass issued to the dye bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg dyed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_recipe_chemical`
 - Sources: `eu-textiles-bat-2022`
@@ -618,13 +658,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange. Applicability gate: Record only when steam crosses the process boundary; do not average with purchased hot water.
 
+Source basis — per 1 kg dyed thread.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered steam energy assigned to package dyeing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg dyed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -633,13 +675,15 @@ This card records one atomic exchange. Applicability gate: Record only when stea
 
 This card records one atomic exchange. Applicability gate: Record only when purchased hot water crosses the boundary; do not average with steam.
 
+Source basis — per 1 kg dyed thread.
+
 - Selected flow: Hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered thermal energy in purchased hot water assigned to package dyeing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg dyed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -658,13 +702,15 @@ This card records one atomic exchange. Applicability gate: Record only when purc
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg dyed thread.
+
 - Selected flow: Spent reactive dye liquor
 - Flow property / unit: Volume / m3
 - Amount rule: metered separately collected spent dye liquor transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg dyed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `eu-textiles-bat-2022`
@@ -681,13 +727,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg washed thread.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered fresh water used for post-dye washing and rinsing minus verified reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg washed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wet_process_water`
 - Sources: `eu-textiles-bat-2022`
@@ -696,13 +744,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg washed thread.
+
 - Selected flow: Electricity, alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or physically allocated electricity consumed by pumps and drives
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg washed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -721,13 +771,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg washed thread.
+
 - Selected flow: Post-dye washing and rinsing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered wastewater transferred to on-site or off-site treatment, net of documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg washed thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `eu-textiles-bat-2022`
@@ -744,13 +796,15 @@ This card records one atomic exchange.
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg dried conditioned thread.
+
 - Selected flow: Electricity, alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or physically allocated electricity consumed by the dryer and air-handling equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg dried conditioned thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -759,12 +813,14 @@ This card records one atomic exchange.
 
 This card records one atomic exchange. Applicability gate: Only for direct-fired drying; do not average with steam-heated or all-electric routes.
 
+Source basis — per 1 kg dried conditioned thread.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered natural gas combusted by direct-fired drying equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology_specific (`technology_specific`)
-- Normalization basis: per 1 kg dried conditioned thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: fuel_inventory (`fuel_inventory`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_fuel_energy`
@@ -774,13 +830,15 @@ This card records one atomic exchange. Applicability gate: Only for direct-fired
 
 This card records one atomic exchange. Applicability gate: Only for the steam-heated route; do not average with direct natural-gas or all-electric routes.
 
+Source basis — per 1 kg dried conditioned thread.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered steam energy assigned to indirect drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology_specific (`technology_specific`)
-- Normalization basis: per 1 kg dried conditioned thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -789,13 +847,15 @@ This card records one atomic exchange. Applicability gate: Only for the steam-he
 
 This card records one atomic exchange. Applicability gate: Only when in-scope cooling equipment uses R-134a; other refrigerants require separate atomic cards.
 
+Source basis — per 1 kg dried conditioned thread.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane (R-134a)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured make-up refrigerant attributable to in-scope process cooling equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology_specific (`technology_specific`)
-- Normalization basis: per 1 kg dried conditioned thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `eu-textiles-bat-2022`
@@ -816,13 +876,15 @@ This card records one atomic exchange. Applicability gate: Only when in-scope co
 
 This card records one atomic exchange.
 
+Source basis — per 1 kg dried conditioned thread.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane (R-134a), to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: R134a_emitted_kg = opening_inventory_kg + purchases_kg - closing_inventory_kg - recovered_kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: technology_specific (`technology_specific`)
-- Normalization basis: per 1 kg dried conditioned thread
-- Basis kind: process_output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `eu-textiles-bat-2022`
@@ -842,7 +904,7 @@ This card records one atomic exchange. Applicability gate: Use only for the decl
 - Amount rule: measured paraffin-wax mass applied minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_finish_mass`
@@ -857,7 +919,7 @@ This card records one atomic exchange. Applicability gate: Use only for the decl
 - Amount rule: measured polydimethylsiloxane active mass applied minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_finish_mass`
@@ -872,7 +934,7 @@ This card records one atomic exchange.
 - Amount rule: submetered or physically allocated electricity consumed by lubrication, winding, inspection, and packing equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -887,7 +949,7 @@ This card records one atomic exchange.
 - Amount rule: verified unit mass multiplied by net spool count incorporated in released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -902,7 +964,7 @@ This card records one atomic exchange.
 - Amount rule: verified unit mass multiplied by net box count used for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: calculated_from_collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -917,7 +979,7 @@ This card records one atomic exchange.
 - Amount rule: measured film roll consumption assigned to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -935,12 +997,14 @@ This card records one atomic exchange.
 
 This card records one atomic exchange. No semantically exact public Tiangong Product flow has been verified; the same-CPC “Dyed Cotton Yarns” candidate is broader than cotton sewing thread and is rejected.
 
+Output measurement — measured net mass of conforming cotton sewing thread excluding spool and transport packaging.
+
 - Selected flow: Cotton sewing thread
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net mass of conforming cotton sewing thread excluding spool and transport packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: product_specific (`product_specific`)
-- Normalization basis: 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -957,7 +1021,7 @@ This card records one atomic exchange.
 - Amount rule: measured net mass transferred to external reuse, recycling, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: site_specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable cotton sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: reference_flow (`reference_flow`)
 - Evidence kind: collected_record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -979,19 +1043,19 @@ This card records one atomic exchange.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `plying_twisting` | cotton yarn | warehouse issue and return records | material_id; supplier_lot; gross_kg; return_kg; moisture_basis | weigh and reconcile issued less returned mass | kg | each lot; monthly reconciliation | declared reporting period | all in-scope lines | sum net consumed mass by material_id and lot; divide by conforming output | calibrated scale; supplier specification; stock reconciliation |
-| `cp_process_energy` | `multiple` | electricity | submeter and production records | meter_start; meter_end; process_id; lot_id; operating_time | direct submetering preferred; otherwise documented physical allocation | kWh | each shift or lot; monthly reconciliation | declared reporting period | all in-scope equipment | assigned_kWh / conforming_output_kg | meter calibration; utility-bill reconciliation; allocation worksheet |
-| `cp_fuel_energy` | `singeing; drying_conditioning` | natural gas | fuel meter and fuel specification | meter_start; meter_end; net_calorific_value; process_id; lot_id | direct fuel metering by operation | m3 and MJ | each shift or lot; monthly reconciliation | declared reporting period | all in-scope burners | fuel_MJ = volume_m3 * NCV_MJ_per_m3; normalize by conforming output | meter calibration; supplier NCV; combustion record |
-| `cp_thermal_energy` | `scouring; bleaching; package_dyeing; drying_conditioning` | steam or purchased hot water | thermal meter and utility record | mass_or_volume; inlet_temperature; outlet_temperature; pressure; process_id; lot_id | meter delivered thermal carrier separately by carrier | MJ | each batch; monthly reconciliation | declared reporting period | all in-scope wet and drying equipment | carrier-specific delivered_MJ / process_output_kg; never average carriers | meter calibration; steam/hot-water balance; invoice reconciliation |
-| `cp_wet_process_water` | `scouring; bleaching; mercerising; package_dyeing; washing_rinsing` | process water | water meter and batch record | meter_start; meter_end; reused_m3; process_id; lot_id | meter fresh and reused water separately by unit operation | m3 | each batch; monthly reconciliation | declared reporting period | all in-scope wet operations | fresh_m3 = gross_input_m3 - verified_reused_m3; divide by process output | meter calibration; water balance; batch sheet |
-| `cp_recipe_chemical` | `scouring; bleaching; mercerising; package_dyeing` | individual recipe chemical | batch recipe, issue, return, and assay records | chemical_id; CAS_or_spec; formulation_kg; active_fraction; return_kg; process_id; lot_id | record every formulation separately and convert only with verified assay | kg | each batch | declared reporting period | all in-scope wet operations | active_kg = (issued_kg - returned_kg) * active_fraction | approved recipe; supplier SDS/specification; calibrated dosing record |
-| `cp_wastewater` | `scouring; bleaching; mercerising; package_dyeing; washing_rinsing` | individual wastewater stream | flow meter, batch discharge, and transfer record | stream_id; process_id; volume_m3; destination; COD; pH; temperature; sampling_time | meter each segregated stream before mixing or treatment | m3 | each discharge; monthly reconciliation | declared reporting period | all in-scope wet operations | sum by stream_id and destination; subtract only verified reuse | flow-meter calibration; chain of custody; laboratory report; water balance |
-| `cp_air_emissions` | `singeing` | individual air emission | stack test or continuous monitor | pollutant_id; concentration; gas_flow; duration; moisture; oxygen_reference | use applicable EN/ISO method and calculate pollutant mass by emission point | kg | permit or BAT frequency and after material change | declared reporting period | all in-scope singeing emission points | pollutant_kg = concentration * standardised_gas_volume | accredited laboratory report; instrument QA/QC; operating log |
-| `cp_refrigerant` | `drying_conditioning` | R-134a | refrigerant inventory and service log | opening_kg; purchases_kg; closing_kg; recovered_kg; equipment_id; lot_allocation | reconcile sealed-system inventory and service additions by refrigerant identity | kg | each service event; annual reconciliation | declared reporting period | in-scope process cooling equipment | R134a_emitted_kg = opening_inventory_kg + purchases_kg - closing_inventory_kg - recovered_kg | technician service record; cylinder weights; leak test |
-| `cp_finish_mass` | `lubrication_winding_packaging` | paraffin wax or PDMS | finish issue, return, and formulation records | finish_id; active_fraction; issued_kg; returned_kg; lot_id | record each finish route separately and calculate active mass | kg | each lot | declared reporting period | all in-scope lubrication lines | active_finish_kg = (issued_kg - returned_kg) * active_fraction | supplier specification; batch sheet; calibrated dosing record |
-| `cp_packaging` | `lubrication_winding_packaging` | each packaging component | component count, unit mass, and roll-consumption records | component_id; count; sampled_unit_mass; roll_start_kg; roll_end_kg; lot_id | weigh representative units and reconcile issued quantities | kg | each packaging lot | declared reporting period | all packaging for released product | component_kg = net_count * verified_unit_mass or measured_roll_consumption | calibrated scale; supplier specification; count reconciliation |
+| `cp_material_mass` | `plying_twisting` | cotton yarn | warehouse issue and return records | material_id; supplier_lot; gross_kg; return_kg; moisture_basis | weigh and reconcile issued less returned mass. sum net consumed mass by material_id and lot; divide by conforming output | kg | each lot; monthly reconciliation | declared reporting period | all in-scope lines | per 1 kg reference flow | calibrated scale; supplier specification; stock reconciliation |
+| `cp_process_energy` | `multiple` | electricity | submeter and production records | meter_start; meter_end; process_id; lot_id; operating_time | direct submetering preferred; otherwise documented physical allocation. assigned_kWh / conforming_output_kg | kWh | each shift or lot; monthly reconciliation | declared reporting period | all in-scope equipment | per 1 kg reference flow | meter calibration; utility-bill reconciliation; allocation worksheet |
+| `cp_fuel_energy` | `singeing; drying_conditioning` | natural gas | fuel meter and fuel specification | meter_start; meter_end; net_calorific_value; process_id; lot_id | direct fuel metering by operation. fuel_MJ = volume_m3 * NCV_MJ_per_m3; normalize by conforming output | m3 and MJ | each shift or lot; monthly reconciliation | declared reporting period | all in-scope burners | per 1 kg reference flow | meter calibration; supplier NCV; combustion record |
+| `cp_thermal_energy` | `scouring; bleaching; package_dyeing; drying_conditioning` | steam or purchased hot water | thermal meter and utility record | mass_or_volume; inlet_temperature; outlet_temperature; pressure; process_id; lot_id | meter delivered thermal carrier separately by carrier. carrier-specific delivered_MJ / process_output_kg; never average carriers | MJ | each batch; monthly reconciliation | declared reporting period | all in-scope wet and drying equipment | per 1 kg reference flow | meter calibration; steam/hot-water balance; invoice reconciliation |
+| `cp_wet_process_water` | `scouring; bleaching; mercerising; package_dyeing; washing_rinsing` | process water | water meter and batch record | meter_start; meter_end; reused_m3; process_id; lot_id | meter fresh and reused water separately by unit operation. fresh_m3 = gross_input_m3 - verified_reused_m3; divide by process output | m3 | each batch; monthly reconciliation | declared reporting period | all in-scope wet operations | per 1 kg reference flow | meter calibration; water balance; batch sheet |
+| `cp_recipe_chemical` | `scouring; bleaching; mercerising; package_dyeing` | individual recipe chemical | batch recipe, issue, return, and assay records | chemical_id; CAS_or_spec; formulation_kg; active_fraction; return_kg; process_id; lot_id | record every formulation separately and convert only with verified assay. active_kg = (issued_kg - returned_kg) * active_fraction | kg | each batch | declared reporting period | all in-scope wet operations | per 1 kg reference flow | approved recipe; supplier SDS/specification; calibrated dosing record |
+| `cp_wastewater` | `scouring; bleaching; mercerising; package_dyeing; washing_rinsing` | individual wastewater stream | flow meter, batch discharge, and transfer record | stream_id; process_id; volume_m3; destination; COD; pH; temperature; sampling_time | meter each segregated stream before mixing or treatment. sum by stream_id and destination; subtract only verified reuse | m3 | each discharge; monthly reconciliation | declared reporting period | all in-scope wet operations | per 1 kg reference flow | flow-meter calibration; chain of custody; laboratory report; water balance |
+| `cp_air_emissions` | `singeing` | individual air emission | stack test or continuous monitor | pollutant_id; concentration; gas_flow; duration; moisture; oxygen_reference | use applicable EN/ISO method and calculate pollutant mass by emission point. pollutant_kg = concentration * standardised_gas_volume | kg | permit or BAT frequency and after material change | declared reporting period | all in-scope singeing emission points | per 1 kg reference flow | accredited laboratory report; instrument QA/QC; operating log |
+| `cp_refrigerant` | `drying_conditioning` | R-134a | refrigerant inventory and service log | opening_kg; purchases_kg; closing_kg; recovered_kg; equipment_id; lot_allocation | reconcile sealed-system inventory and service additions by refrigerant identity. R134a_emitted_kg = opening_inventory_kg + purchases_kg - closing_inventory_kg - recovered_kg | kg | each service event; annual reconciliation | declared reporting period | in-scope process cooling equipment | per 1 kg reference flow | technician service record; cylinder weights; leak test |
+| `cp_finish_mass` | `lubrication_winding_packaging` | paraffin wax or PDMS | finish issue, return, and formulation records | finish_id; active_fraction; issued_kg; returned_kg; lot_id | record each finish route separately and calculate active mass. active_finish_kg = (issued_kg - returned_kg) * active_fraction | kg | each lot | declared reporting period | all in-scope lubrication lines | per 1 kg reference flow | supplier specification; batch sheet; calibrated dosing record |
+| `cp_packaging` | `lubrication_winding_packaging` | each packaging component | component count, unit mass, and roll-consumption records | component_id; count; sampled_unit_mass; roll_start_kg; roll_end_kg; lot_id | weigh representative units and reconcile issued quantities. component_kg = net_count * verified_unit_mass or measured_roll_consumption | kg | each packaging lot | declared reporting period | all packaging for released product | per 1 kg reference flow | calibrated scale; supplier specification; count reconciliation |
 | `cp_product_output` | `lubrication_winding_packaging` | final cotton sewing thread | finished-goods scale and quality release | lot_id; gross_kg; spool_tare_kg; packaging_tare_kg; net_thread_kg; moisture_basis; release_status | weigh released product and subtract separately measured non-thread tare | kg | each lot | declared reporting period | all released reference product | net_thread_kg = gross_kg - spool_tare_kg - packaging_tare_kg | calibrated scale; tare study; quality release |
-| `cp_waste_mass` | `plying_twisting; lubrication_winding_packaging` | each cotton-thread waste stream | waste-bin scale and transfer record | waste_id; source_process; gross_kg; tare_kg; destination; date | weigh each transfer separately by waste identity | kg | each transfer; monthly reconciliation | declared reporting period | all in-scope lines | net_waste_kg = gross_kg - tare_kg | calibrated scale; transfer receipt; mass balance |
+| `cp_waste_mass` | `plying_twisting; lubrication_winding_packaging` | each cotton-thread waste stream | waste-bin scale and transfer record | waste_id; source_process; gross_kg; tare_kg; destination; date | weigh each transfer separately by waste identity. net_waste_kg = gross_kg - tare_kg | kg | each transfer; monthly reconciliation | declared reporting period | all in-scope lines | per 1 kg reference flow | calibrated scale; transfer receipt; mass balance |
 
 ### Calculation Rules
 
@@ -1001,6 +1065,7 @@ This card records one atomic exchange.
 | `calc_normalized_flow` | every inventory row | normalized_amount = lot_flow_amount / net_thread_kg | lot_flow_amount; net_thread_kg | amount per 1 kg net thread | `eu-pef-2021` |
 | `calc_recipe_active_mass` | each recipe chemical | active_kg = (issued_kg - returned_kg) * active_fraction | issued_kg; returned_kg; active_fraction | active_kg | `eu-textiles-bat-2022` |
 | `calc_r134a_emission` | output_refrigerant_r134a_air | R134a_emitted_kg = opening_inventory_kg + purchases_kg - closing_inventory_kg - recovered_kg | opening_inventory_kg; purchases_kg; closing_inventory_kg; recovered_kg | R134a_emitted_kg | `eu-textiles-bat-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

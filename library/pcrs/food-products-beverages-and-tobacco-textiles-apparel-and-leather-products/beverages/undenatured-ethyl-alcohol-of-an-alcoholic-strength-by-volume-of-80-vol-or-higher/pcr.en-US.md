@@ -33,11 +33,11 @@ Upstream cultivation or collection of biomass, manufacture of purchased feedstoc
 | How much | 1,000 kg |
 | How well | Saleable product with measured alcoholic strength of at least 80% vol and declared product grade, water content or equivalent composition, and dispatch form |
 | How long or cycle | One completed production campaign normalized from a continuous reporting period of at least 12 months, or a shorter representative period justified for a new or materially changed plant |
-| reference_flow_link | Rectified ethanol `276f1cf5-0aa1-4d57-ad95-9dada6e043a0` |
+| reference_flow_link | `reference_ethanol_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Rectified ethanol `276f1cf5-0aa1-4d57-ad95-9dada6e043a0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Upstream cultivation or collection of biomass, manufacture of purchased feedstoc
 | Required qualifiers | actual alcoholic strength by volume; undenatured status; measurement temperature and test method; water content or equivalent composition; fermentation feedstock and route; dehydration technology if used; product grade; bulk or package format; production site; reporting period |
 
 The direct-read Tiangong flow identifies rectified ethanol as undenatured before denaturing and classifies it to CPC 24110. Because its display name does not state the alcohol-strength threshold, a concrete foreground data package is conforming only when the required qualifiers demonstrate an actual alcoholic strength of at least 80% vol.
+
+Product and gate — Rectified ethanol `276f1cf5-0aa1-4d57-ad95-9dada6e043a0`
 
 ## 4. Measurement and Unit Rules
 
@@ -98,12 +100,14 @@ The direct-read Tiangong flow identifies rectified ethanol as undenatured before
 
 Use this route-specific substrate only when sugarcane juice enters the foreground preparation process.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Sugarcane juice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record receipt mass, soluble-solids or sugar content, moisture basis, supplier, and stock change.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -113,12 +117,14 @@ Use this route-specific substrate only when sugarcane juice enters the foregroun
 
 Use this atomic substrate only for a molasses-containing route.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Cane molasses
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record receipt mass, sugar concentration, moisture, grade, supplier, and stock change.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -128,12 +134,14 @@ Use this atomic substrate only for a molasses-containing route.
 
 Use maize as one atomic feedstock for the declared starch route.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Maize grain
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record receipt mass, moisture, starch content, grade, supplier, and stock change.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -143,12 +151,14 @@ Use maize as one atomic feedstock for the declared starch route.
 
 Use corn stover only for the declared lignocellulosic route and retain dry-matter and composition records.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Corn stover
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record as-received and dry mass, moisture, carbohydrate and lignin composition, supplier, and stock change.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -158,12 +168,14 @@ Use corn stover only for the declared lignocellulosic route and retain dry-matte
 
 Record water added to milling, mashing, dilution, pretreatment, hydrolysis, or washing without including cooling water.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Meter or reconcile water supplied to feed preparation by process area.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -173,12 +185,14 @@ Record water added to milling, mashing, dilution, pretreatment, hydrolysis, or w
 
 Record sulfuric acid only when used for acid pretreatment, hydrolysis, or pH control.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Sulfuric acid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record delivered product mass, concentration, purpose, and batch or meter allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -188,12 +202,14 @@ Record sulfuric acid only when used for acid pretreatment, hydrolysis, or pH con
 
 Record sodium hydroxide only when used for conditioning, pH adjustment, or cleaning assigned to this process.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record delivered product mass, concentration, purpose, and batch allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -203,12 +219,14 @@ Record sodium hydroxide only when used for conditioning, pH adjustment, or clean
 
 Record alpha-amylase as a separate enzyme input for starch liquefaction.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Alpha-amylase enzyme preparation
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record formulated-product mass, activity, concentration, and batch dose.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -218,12 +236,14 @@ Record alpha-amylase as a separate enzyme input for starch liquefaction.
 
 Record glucoamylase separately when used for starch saccharification.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Glucoamylase enzyme preparation
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record formulated-product mass, activity, concentration, and batch dose.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -233,12 +253,14 @@ Record glucoamylase separately when used for starch saccharification.
 
 Record electricity used by conveying, milling, pumping, agitation, and preparation equipment.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Use submetered electricity or documented equipment load and operating time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -248,12 +270,14 @@ Record electricity used by conveying, milling, pumping, agitation, and preparati
 
 Record purchased or on-site steam delivered to pretreatment, cooking, hydrolysis, or evaporation without aggregating it with fuel.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Saturated process steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Meter steam or calculate from mass, pressure, condensate return, and verified enthalpy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -271,13 +295,15 @@ Record purchased or on-site steam delivered to pretreatment, cooking, hydrolysis
 
 The prepared sugar-containing mash or hydrolysate is the single intermediate transferred to fermentation.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Prepared fermentable mash
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record transfer mass, dry matter, fermentable-sugar concentration, temperature, and batch identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_batches`
 - Sources: `nrel-ethanol-design-2011`; `us-epa-ap42-distilled-spirits-1997`
@@ -288,13 +314,15 @@ The prepared sugar-containing mash or hydrolysate is the single intermediate tra
 
 Record non-marketable solids removed from feed preparation as one wet or dry waste stream with destination and composition.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Lignin-rich pretreatment solid residue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record wet mass, dry matter, composition, recovery, storage change, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `nrel-ethanol-design-2011`
@@ -303,13 +331,15 @@ Record non-marketable solids removed from feed preparation as one wet or dry was
 
 Record wastewater transferred from feed preparation to on-site or off-site treatment separately from solid residue.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Feed-preparation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Meter or reconcile discharge volume and retain sampled pollutant concentrations.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `nrel-ethanol-design-2011`
@@ -320,12 +350,14 @@ Record wastewater transferred from feed preparation to on-site or off-site treat
 
 Record direct particulate emissions from dry grain receipt, handling, cleaning, and milling when those operations are foreground.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use site measurements or a documented source-specific calculation; do not use the AP-42 distilled-spirits section as an amount factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -341,13 +373,15 @@ Record direct particulate emissions from dry grain receipt, handling, cleaning, 
 
 Match this intermediate to the prepared fermentable mash transfer.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Prepared fermentable mash
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Reconcile paired transfer records, line hold-up, and losses by batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_batches`
 - Sources: `nrel-ethanol-design-2011`
@@ -356,12 +390,14 @@ Match this intermediate to the prepared fermentable mash transfer.
 
 Record purchased or newly propagated fermentation yeast without double counting internal recycle.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Saccharomyces cerevisiae fermentation yeast
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record fresh or dry basis, culture source, propagated quantity, reuse, and batch dose.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -371,12 +407,14 @@ Record purchased or newly propagated fermentation yeast without double counting 
 
 Record urea separately when used as fermentation nutrient.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Urea
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record product mass, nitrogen content, purpose, and batch dose.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -386,12 +424,14 @@ Record urea separately when used as fermentation nutrient.
 
 Record diammonium phosphate separately when used as nutrient.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Diammonium phosphate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record product mass, nutrient concentration, purpose, and batch dose.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -401,12 +441,14 @@ Record diammonium phosphate separately when used as nutrient.
 
 Record this formulated antifoam only when used; do not group it with other process chemicals.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Polydimethylsiloxane antifoam
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record formulated-product mass, concentration, and batch dose.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -416,12 +458,14 @@ Record this formulated antifoam only when used; do not group it with other proce
 
 Record net make-up cooling water assigned to fermentation, excluding recirculated internal flow.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: Meter make-up and blowdown and document the allocation of shared cooling systems.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -431,12 +475,14 @@ Record net make-up cooling water assigned to fermentation, excluding recirculate
 
 Record electricity for agitation, pumping, cooling, cleaning, and controls assigned to fermentation.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Use submetering or documented equipment load and operating time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -454,13 +500,15 @@ Record electricity for agitation, pumping, cooling, cleaning, and controls assig
 
 Record the single broth transfer to distillation with its ethanol concentration and batch identity.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Fermented ethanol broth
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record transfer mass or volume and density, ethanol concentration, residual sugar, and temperature.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
 - Sources: `nrel-ethanol-design-2011`; `us-epa-ap42-distilled-spirits-1997`
@@ -471,13 +519,15 @@ Record the single broth transfer to distillation with its ethanol concentration 
 
 Record surplus yeast leaving fermentation after subtracting internal reuse.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Spent fermentation yeast slurry
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record wet mass, dry matter, internal recycle, storage change, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `arcentales-bastidas-ethanol-lca-2022`
@@ -488,12 +538,14 @@ Record surplus yeast leaving fermentation after subtracting internal reuse.
 
 Record biogenic carbon dioxide vented from fermentation after any recovery.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measure recovered and vented carbon dioxide or calculate from reconciled fermentable-carbon and product records with recovery explicitly subtracted.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -503,12 +555,14 @@ Record biogenic carbon dioxide vented from fermentation after any recovery.
 
 Record ethanol carried in fermentation vent gas as a separate elementary emission.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Ethanol to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use site measurement or a documented vent mass balance; do not apply beverage-aging factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -524,13 +578,15 @@ Record ethanol carried in fermentation vent gas as a separate elementary emissio
 
 Match this input to the fermented ethanol broth transfer.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Fermented ethanol broth
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Reconcile paired transfer records, line hold-up, and measured ethanol concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
 - Sources: `nrel-ethanol-design-2011`; `us-epa-ap42-distilled-spirits-1997`
@@ -539,12 +595,14 @@ Match this input to the fermented ethanol broth transfer.
 
 Record steam supplied to beer, stripping, rectification, or dehydration units separately from fuel.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Saturated process steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Meter steam or calculate from mass, pressure, condensate return, and verified enthalpy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -554,12 +612,14 @@ Record steam supplied to beer, stripping, rectification, or dehydration units se
 
 Record electricity for pumps, vacuum, controls, cooling, and product-recovery equipment.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Use submetering or documented equipment load and operating time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -569,12 +629,14 @@ Record electricity for pumps, vacuum, controls, cooling, and product-recovery eq
 
 Record net make-up cooling water assigned to condensers and product recovery.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: Meter make-up and blowdown and document allocation of shared cooling systems.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -592,13 +654,15 @@ Record net make-up cooling water assigned to condensers and product recovery.
 
 Record conforming undenatured ethanol transferred from rectification to storage.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Rectified ethanol `276f1cf5-0aa1-4d57-ad95-9dada6e043a0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record net transfer mass, alcohol strength by volume, measurement temperature, water or composition result, and losses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
 - Sources: `unsd-cpc-3-0-24110`; `nrel-ethanol-design-2011`
@@ -607,13 +671,15 @@ Record conforming undenatured ethanol transferred from rectification to storage.
 
 Record recovered fusel oil as a separate co-product only when it has a documented destination outside the process.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Fusel oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record recovered mass, composition, stock change, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `us-epa-ap42-distilled-spirits-1997`
@@ -624,13 +690,15 @@ Record recovered fusel oil as a separate co-product only when it has a documente
 
 Record distillation bottoms as whole stillage before any internal recycle or separation.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Whole stillage from ethanol distillation
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record wet mass, dry matter, composition, internal recycle, stock change, treatment, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `us-epa-ap42-distilled-spirits-1997`; `arcentales-bastidas-ethanol-lca-2022`
@@ -641,12 +709,14 @@ Record distillation bottoms as whole stillage before any internal recycle or sep
 
 Record ethanol in condenser and column vent losses separately from fermentation and storage losses.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Ethanol to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measure vent emissions or calculate a documented recovery-system mass balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -656,12 +726,14 @@ Record ethanol in condenser and column vent losses separately from fermentation 
 
 Record direct acetaldehyde emissions when detected or required by the site emission inventory.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Acetaldehyde to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use source testing, continuous monitoring, or a documented site-specific calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -677,13 +749,15 @@ Record direct acetaldehyde emissions when detected or required by the site emiss
 
 Match this input to rectified ethanol transferred from the recovery process.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Rectified ethanol
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Reconcile tank receipts, stock changes, quality holds, rework, and dispatch losses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
 - Sources: `nrel-ethanol-design-2011`
@@ -692,12 +766,14 @@ Match this input to rectified ethanol transferred from the recovery process.
 
 Record electricity for storage pumps, ventilation, loading, filling, and dispatch equipment.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Electricity, medium voltage, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Use submetering or documented equipment load and operating time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -707,12 +783,14 @@ Record electricity for storage pumps, ventilation, loading, filling, and dispatc
 
 Record nitrogen separately when tank blanketing is used.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Nitrogen gas
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record metered or purchased quantity assigned to ethanol storage and loading.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -722,12 +800,14 @@ Record nitrogen separately when tank blanketing is used.
 
 Record one-way steel drums only when used for the declared dispatch form.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Steel drum
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record drum count, verified unit mass, reuse status, and product allocation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -737,12 +817,14 @@ Record one-way steel drums only when used for the declared dispatch form.
 
 Record one-way high-density polyethylene drums separately when used.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: High-density polyethylene drum
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record drum count, verified unit mass, reuse status, and product allocation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -760,12 +842,14 @@ Record one-way high-density polyethylene drums separately when used.
 
 This is the declared reference product leaving the production-site gate.
 
+Output measurement — Set to 1,000 kg of net conforming output after quality holds, stock changes, and dispatch losses. Source basis — 1,000 kg conforming undenatured ethanol at least 80% vol.
+
 - Selected flow: Rectified ethanol `276f1cf5-0aa1-4d57-ad95-9dada6e043a0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Set to 1,000 kg of net conforming output after quality holds, stock changes, and dispatch losses.
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg conforming undenatured ethanol at least 80% vol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-24110`
@@ -776,13 +860,15 @@ This is the declared reference product leaving the production-site gate.
 
 Record ethanol that leaves the product system for treatment or disposal; internal rework remains an internal transfer.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Off-spec ethanol waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record mass, alcohol strength, reason for rejection, rework, recovery, and final destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `nrel-ethanol-design-2011`
@@ -793,12 +879,14 @@ Record ethanol that leaves the product system for treatment or disposal; interna
 
 Record working, breathing, loading, and fugitive ethanol losses from storage and dispatch.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Ethanol to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use site measurement or a documented tank and loading mass balance; do not use beverage-aging factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -814,12 +902,14 @@ Record working, breathing, loading, and fugitive ethanol losses from storage and
 
 Record natural gas only for on-site combustion assigned to the ethanol system.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record metered volume, standard conditions, lower or higher heating value, and allocation to utility output.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -829,12 +919,14 @@ Record natural gas only for on-site combustion assigned to the ethanol system.
 
 Record bagasse separately when combusted on site for steam or cogeneration.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Sugarcane bagasse fuel
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record wet and dry mass, moisture, heating value, internal origin or purchase, and allocation to utility output.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -844,12 +936,14 @@ Record bagasse separately when combusted on site for steam or cogeneration.
 
 Record heavy fuel oil separately when used as boiler or cogeneration fuel.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Heavy fuel oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record delivered mass, heating value, sulfur content, stock change, and allocation to utility output.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -859,12 +953,14 @@ Record heavy fuel oil separately when used as boiler or cogeneration fuel.
 
 Record ammonia make-up separately when an R717 refrigeration system is used.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Ammonia refrigerant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculate make-up from purchases and beginning/end inventory and reconcile service recovery.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -874,12 +970,14 @@ Record ammonia make-up separately when an R717 refrigeration system is used.
 
 Record sodium hydroxide separately when consumed in on-site wastewater treatment.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record delivered product mass, concentration, stock change, and treatment use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_receipts`
@@ -889,13 +987,15 @@ Record sodium hydroxide separately when consumed in on-site wastewater treatment
 
 Record the combined wastewater entering on-site treatment after preserving source-process records.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Ethanol-plant wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Meter influent volume and retain flow-weighted chemical oxygen demand, nitrogen, phosphorus, pH, and temperature.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `nrel-ethanol-design-2011`
@@ -912,13 +1012,15 @@ Record the combined wastewater entering on-site treatment after preserving sourc
 
 Record steam generated on site as the single utility output paired to boiler or cogeneration inputs.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Saturated process steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Calculate from measured steam mass, pressure, temperature, feedwater, and condensate return; prevent double counting with purchased steam.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `nrel-ethanol-design-2011`; `arcentales-bastidas-ethanol-lca-2022`
@@ -927,13 +1029,15 @@ Record steam generated on site as the single utility output paired to boiler or 
 
 Record treated effluent leaving the site or transferred for further treatment.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Treated ethanol-plant wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Meter effluent volume and preserve discharge destination, permit point, and paired pollutant samples.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `nrel-ethanol-design-2011`
@@ -944,13 +1048,15 @@ Record treated effluent leaving the site or transferred for further treatment.
 
 Record dewatered or wet sludge leaving treatment separately from effluent.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Ethanol-plant wastewater-treatment sludge
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record wet mass, dry matter, composition, storage change, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct_records`
 - Sources: `nrel-ethanol-design-2011`
@@ -961,12 +1067,14 @@ Record dewatered or wet sludge leaving treatment separately from effluent.
 
 Record fossil carbon dioxide from on-site combustion separately from biogenic carbon dioxide.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculate from each fossil fuel record and documented carbon factor, subtracting captured carbon where applicable.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -976,12 +1084,14 @@ Record fossil carbon dioxide from on-site combustion separately from biogenic ca
 
 Record biogenic carbon dioxide from bagasse or other biomass combustion separately from fermentation carbon dioxide.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculate from biomass fuel carbon records and documented factors, subtracting captured carbon where applicable.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -991,12 +1101,14 @@ Record biogenic carbon dioxide from bagasse or other biomass combustion separate
 
 Record direct nitrogen oxides from on-site combustion as one pollutant exchange on the declared reporting basis.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use source testing, continuous monitoring, or fuel- and equipment-specific calculation with the reporting basis declared.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -1006,12 +1118,14 @@ Record direct nitrogen oxides from on-site combustion as one pollutant exchange 
 
 Record sulfur dioxide from sulfur-bearing fuels as a separate elementary emission.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use source testing or a fuel sulfur mass balance with retention explicitly documented.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -1021,12 +1135,14 @@ Record sulfur dioxide from sulfur-bearing fuels as a separate elementary emissio
 
 Record stack particulate matter separately from grain-handling particulate emissions.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Use source testing, continuous monitoring, or equipment-specific calculation and state the particle-size basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -1036,12 +1152,14 @@ Record stack particulate matter separately from grain-handling particulate emiss
 
 Record unrecovered R717 refrigerant loss as ammonia emitted to air.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculate from refrigerant inventory, purchases, recovery, and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1051,12 +1169,14 @@ Record unrecovered R717 refrigerant loss as ammonia emitted to air.
 
 Record chemical oxygen demand discharged in treated effluent as one elementary exchange.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculate flow-weighted load from paired effluent volume and representative concentration measurements.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1066,12 +1186,14 @@ Record chemical oxygen demand discharged in treated effluent as one elementary e
 
 Record total nitrogen discharged in treated effluent separately from chemical oxygen demand and phosphorus.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Total nitrogen to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculate flow-weighted load from paired effluent volume and representative concentration measurements.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1081,12 +1203,14 @@ Record total nitrogen discharged in treated effluent separately from chemical ox
 
 Record total phosphorus discharged in treated effluent as a separate elementary exchange.
 
+Source basis — per 1,000 kg conforming ethanol.
+
 - Selected flow: Total phosphorus to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calculate flow-weighted load from paired effluent volume and representative concentration measurements.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming ethanol
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1107,19 +1231,19 @@ Record total phosphorus discharged in treated effluent as a separate elementary 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `feedstock_preparation`; `storage_dispatch` | Feedstocks, nitrogen, and other received materials | invoices, weighbridge tickets, tank gauges, inventory logs, certificates | material identity; supplier; mass or volume; density; moisture or concentration; beginning and ending inventory; batch; date | reconcile receipts plus beginning stock minus ending stock and transfers | native unit and kg | each receipt and monthly close | common reporting period | all included site operations | aggregate by atomic material and route before reference normalization | calibrated scales or gauges; supplier certificate; inventory reconciliation |
-| `cp_chemical_receipts` | `feedstock_preparation`; `fermentation`; `onsite_utilities_wastewater` | Each enzyme, nutrient, antifoam, acid, alkali, or treatment chemical | invoices, batch sheets, warehouse issues, formulation certificates | chemical identity; formulated-product mass; active concentration or activity; purpose; batch; inventory | reconcile receipts, issues, return, and stock; allocate only to the consuming process | kg formulated product and declared active basis | each batch and monthly close | common reporting period | all included process areas | sum each chemical separately and normalize after stock reconciliation | product specification; batch record; inventory record |
-| `cp_process_batches` | `feedstock_preparation` | Prepared mash and internal transfers | batch sheets, transfer meters, laboratory results | transfer mass or volume; density; dry matter; fermentable sugar; temperature; batch id; losses | pair source and destination records and reconcile line hold-up | kg or m3 plus composition | each batch | common reporting period | all included preparation lines | aggregate matched transfers without counting internal circulation | calibrated transfer meter; laboratory certificate; reconciliation |
-| `cp_fermentation_records` | `fermentation` | Fermentation inputs, broth, and yeast | batch logs, tank gauges, laboratory analyses | mash input; yeast dose; fermentation time; broth mass or volume; density; ethanol; residual sugar; recovered carbon dioxide | reconcile each fermenter batch and product transfer | kg or m3 plus concentration | each batch | common reporting period | all fermenters in scope | aggregate conforming batches and separately report aborted batches | calibrated tanks; laboratory method; batch approval |
-| `cp_distillation_records` | `distillation_rectification` | Broth, rectified ethanol, and recovery performance | flowmeters, tank gauges, laboratory analyses, production logs | broth input; ethanol concentration; product mass; alcohol strength; water or composition; temperature; reflux or recovery records; stillage | reconcile ethanol and total mass through recovery and transfer | kg and % vol | each campaign or daily | common reporting period | all recovery trains in scope | aggregate only output meeting the category threshold | calibrated meter; alcohol-strength method; mass-balance closure |
-| `cp_utility_meters` | all processes | Electricity, steam, water, and utility outputs | meters, invoices, equipment runtime, steam logs | meter id; start and end readings; process area; pressure; temperature; condensate; operating time; conversion factor | use submeters first; otherwise calculate from verified load and operating time | native utility unit | continuous or each shift, monthly close | common reporting period | all included meters and shared systems | subtract internal circulation and allocate shared services with disclosed drivers | calibration; invoice reconciliation; engineering calculation |
-| `cp_fuel_records` | `onsite_utilities_wastewater` | Each on-site fuel | flowmeters, weighbridge records, invoices, fuel certificates | fuel identity; quantity; moisture; heating value; carbon and sulfur; stock change; boiler or turbine | reconcile fuel receipt and consumption by equipment | native unit, kg, and MJ | each receipt and daily or monthly meter close | common reporting period | all included combustion units | aggregate each fuel separately and allocate to measured utility output | calibrated meter; supplier certificate; stock reconciliation |
-| `cp_refrigerant_records` | `onsite_utilities_wastewater` | Ammonia refrigerant | purchase, inventory, recovery, and maintenance logs | refrigerant identity; initial and final charge; purchase; recovery; service addition; incident loss | annual or campaign mass balance | kg | each service event and annual close | common reporting period | all included R717 systems | purchases plus initial inventory minus recovery and final inventory | technician log; cylinder weights; incident record |
-| `cp_storage_dispatch_records` | `storage_dispatch` | Product storage, quality release, and dispatch | tank gauges, weighbridge tickets, quality certificates, shipping records | receipt; stock; rework; off-spec quantity; dispatched net mass; alcohol strength; temperature; package form | reconcile tank movements and net dispatch | kg and % vol | each tank movement and shipment | common reporting period | all product tanks and loading points | normalize only released product meeting at least 80% vol | calibrated scale or tank; signed quality release; dispatch record |
-| `cp_packaging_records` | `storage_dispatch` | Each one-way packaging component | purchase, issue, count, and unit-mass records | package material; count; unit mass; reusable or one-way status; product allocation; waste count | multiply verified count by unit mass and reconcile stock | item and kg | each filling run and monthly close | common reporting period | all packaging lines in scope | report each component separately and exclude reusable assets unless consumed | supplier specification; count reconciliation; sample weighing |
-| `cp_waste_coproduct_records` | all processes | Each waste or co-product | scales, tank gauges, manifests, invoices, destination records | identity; wet mass; dry matter; composition; stock; destination; revenue; treatment | reconcile generation, internal reuse, sale, treatment, and stock | kg or m3 | each movement and monthly close | common reporting period | all included waste and co-product stores | separate marketable output, internal recycle, and waste by destination | calibrated measure; signed manifest; buyer or treatment record |
-| `cp_wastewater_records` | all processes | Wastewater, treated effluent, and water pollutants | flowmeters, composite samples, laboratory reports, discharge records | source; influent and effluent volume; COD; total nitrogen; total phosphorus; pH; temperature; sampling time | pair representative concentration with flow over the same interval | m3 and kg pollutant | continuous flow; representative composite sampling | common reporting period | all included drains and discharge points | calculate flow-weighted loads; do not sum concentration values | calibrated flowmeter; accredited or documented laboratory method; permit record |
-| `cp_direct_emissions` | all processes | Each direct air emission | stack tests, continuous monitoring, vent flow and concentration, mass-balance inputs | source id; pollutant; flow; concentration; operating time; fuel; recovery; method | calculate each pollutant by source and reconcile recovered material | kg | monitoring or test frequency required by permit, plus annual close | common reporting period | all included vents, stacks, tanks, and loading points | sum each elementary flow separately after source-level calculation | calibration; test report; permit method; mass-balance evidence |
+| `cp_material_receipts` | `feedstock_preparation`; `storage_dispatch` | Feedstocks, nitrogen, and other received materials | invoices, weighbridge tickets, tank gauges, inventory logs, certificates | material identity; supplier; mass or volume; density; moisture or concentration; beginning and ending inventory; batch; date | reconcile receipts plus beginning stock minus ending stock and transfers. aggregate by atomic material and route before reference normalization | native unit and kg | each receipt and monthly close | common reporting period | all included site operations | per 1000 kg reference flow | calibrated scales or gauges; supplier certificate; inventory reconciliation |
+| `cp_chemical_receipts` | `feedstock_preparation`; `fermentation`; `onsite_utilities_wastewater` | Each enzyme, nutrient, antifoam, acid, alkali, or treatment chemical | invoices, batch sheets, warehouse issues, formulation certificates | chemical identity; formulated-product mass; active concentration or activity; purpose; batch; inventory | reconcile receipts, issues, return, and stock; allocate only to the consuming process. sum each chemical separately and normalize after stock reconciliation | kg formulated product and declared active basis | each batch and monthly close | common reporting period | all included process areas | per 1000 kg reference flow | product specification; batch record; inventory record |
+| `cp_process_batches` | `feedstock_preparation` | Prepared mash and internal transfers | batch sheets, transfer meters, laboratory results | transfer mass or volume; density; dry matter; fermentable sugar; temperature; batch id; losses | pair source and destination records and reconcile line hold-up. aggregate matched transfers without counting internal circulation | kg or m3 plus composition | each batch | common reporting period | all included preparation lines | per 1000 kg reference flow | calibrated transfer meter; laboratory certificate; reconciliation |
+| `cp_fermentation_records` | `fermentation` | Fermentation inputs, broth, and yeast | batch logs, tank gauges, laboratory analyses | mash input; yeast dose; fermentation time; broth mass or volume; density; ethanol; residual sugar; recovered carbon dioxide | reconcile each fermenter batch and product transfer. aggregate conforming batches and separately report aborted batches | kg or m3 plus concentration | each batch | common reporting period | all fermenters in scope | per 1000 kg reference flow | calibrated tanks; laboratory method; batch approval |
+| `cp_distillation_records` | `distillation_rectification` | Broth, rectified ethanol, and recovery performance | flowmeters, tank gauges, laboratory analyses, production logs | broth input; ethanol concentration; product mass; alcohol strength; water or composition; temperature; reflux or recovery records; stillage | reconcile ethanol and total mass through recovery and transfer. aggregate only output meeting the category threshold | kg and % vol | each campaign or daily | common reporting period | all recovery trains in scope | per 1000 kg reference flow | calibrated meter; alcohol-strength method; mass-balance closure |
+| `cp_utility_meters` | all processes | Electricity, steam, water, and utility outputs | meters, invoices, equipment runtime, steam logs | meter id; start and end readings; process area; pressure; temperature; condensate; operating time; conversion factor | use submeters first; otherwise calculate from verified load and operating time. subtract internal circulation and allocate shared services with disclosed drivers | native utility unit | continuous or each shift, monthly close | common reporting period | all included meters and shared systems | per 1000 kg reference flow | calibration; invoice reconciliation; engineering calculation |
+| `cp_fuel_records` | `onsite_utilities_wastewater` | Each on-site fuel | flowmeters, weighbridge records, invoices, fuel certificates | fuel identity; quantity; moisture; heating value; carbon and sulfur; stock change; boiler or turbine | reconcile fuel receipt and consumption by equipment. aggregate each fuel separately and allocate to measured utility output | native unit, kg, and MJ | each receipt and daily or monthly meter close | common reporting period | all included combustion units | per 1000 kg reference flow | calibrated meter; supplier certificate; stock reconciliation |
+| `cp_refrigerant_records` | `onsite_utilities_wastewater` | Ammonia refrigerant | purchase, inventory, recovery, and maintenance logs | refrigerant identity; initial and final charge; purchase; recovery; service addition; incident loss | annual or campaign mass balance. purchases plus initial inventory minus recovery and final inventory | kg | each service event and annual close | common reporting period | all included R717 systems | per 1000 kg reference flow | technician log; cylinder weights; incident record |
+| `cp_storage_dispatch_records` | `storage_dispatch` | Product storage, quality release, and dispatch | tank gauges, weighbridge tickets, quality certificates, shipping records | receipt; stock; rework; off-spec quantity; dispatched net mass; alcohol strength; temperature; package form | reconcile tank movements and net dispatch. normalize only released product meeting at least 80% vol | kg and % vol | each tank movement and shipment | common reporting period | all product tanks and loading points | per 1000 kg reference flow | calibrated scale or tank; signed quality release; dispatch record |
+| `cp_packaging_records` | `storage_dispatch` | Each one-way packaging component | purchase, issue, count, and unit-mass records | package material; count; unit mass; reusable or one-way status; product allocation; waste count | multiply verified count by unit mass and reconcile stock. report each component separately and exclude reusable assets unless consumed | item and kg | each filling run and monthly close | common reporting period | all packaging lines in scope | per 1000 kg reference flow | supplier specification; count reconciliation; sample weighing |
+| `cp_waste_coproduct_records` | all processes | Each waste or co-product | scales, tank gauges, manifests, invoices, destination records | identity; wet mass; dry matter; composition; stock; destination; revenue; treatment | reconcile generation, internal reuse, sale, treatment, and stock. separate marketable output, internal recycle, and waste by destination | kg or m3 | each movement and monthly close | common reporting period | all included waste and co-product stores | per 1000 kg reference flow | calibrated measure; signed manifest; buyer or treatment record |
+| `cp_wastewater_records` | all processes | Wastewater, treated effluent, and water pollutants | flowmeters, composite samples, laboratory reports, discharge records | source; influent and effluent volume; COD; total nitrogen; total phosphorus; pH; temperature; sampling time | pair representative concentration with flow over the same interval. calculate flow-weighted loads; do not sum concentration values | m3 and kg pollutant | continuous flow; representative composite sampling | common reporting period | all included drains and discharge points | per 1000 kg reference flow | calibrated flowmeter; accredited or documented laboratory method; permit record |
+| `cp_direct_emissions` | all processes | Each direct air emission | stack tests, continuous monitoring, vent flow and concentration, mass-balance inputs | source id; pollutant; flow; concentration; operating time; fuel; recovery; method | calculate each pollutant by source and reconcile recovered material. sum each elementary flow separately after source-level calculation | kg | monitoring or test frequency required by permit, plus annual close | common reporting period | all included vents, stacks, tanks, and loading points | per 1000 kg reference flow | calibration; test report; permit method; mass-balance evidence |
 
 ### Calculation Rules
 
@@ -1132,6 +1256,7 @@ Record total phosphorus discharged in treated effluent as a separate elementary 
 | `calc_wastewater_load` | COD, total nitrogen, and total phosphorus | pollutant load = sum of representative interval volume × paired concentration, with unit conversion documented | effluent volume; paired concentration | kg pollutant to water | `nrel-ethanol-design-2011` |
 | `calc_refrigerant_loss` | Ammonia refrigeration | loss = purchases + initial charge - recovered quantity - final charge, adjusted for documented transfers | purchase; initial and final inventory; recovery; transfer | kg ammonia to air | `nrel-ethanol-design-2011` |
 | `calc_mass_balance` | Each process and full site | reconcile input, product, internal transfer, recovered co-product, waste, emission, and inventory change on compatible wet, dry, carbon, or ethanol bases; investigate material closure gaps | collected flow records; composition; stock change | balance and unresolved difference | `eu-environmental-footprint-2021`; `nrel-ethanol-design-2011` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

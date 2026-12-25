@@ -33,7 +33,7 @@ An operational banknote recycling cassette illustrates the inventory. Its engage
 | How much | 1 kg net accepted parts of one part number; also report item count and unit mass |
 | How well | Drawing revision, interface fit and functional acceptance demonstrated by test records |
 | How long or cycle | One factory-gate production delivery; no service-life equivalence assumed. Declare rated cycles and warranty basis when claimed. |
-| reference_flow_link | reference_product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -93,12 +93,14 @@ Declare every qualifier in the data package. Use the mass basis only for product
 
 Inclusion condition: ABS housing is moulded on site.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Acrylonitrile-butadiene-styrene (ABS) copolymer, granulate `8f1317c1-aa51-4524-8692-74079c923e2c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_moulding`
@@ -108,12 +110,14 @@ Inclusion condition: ABS housing is moulded on site.
 
 Inclusion condition: The moulding route operates; include drying and closed-loop cooling power.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_moulding`
@@ -127,12 +131,14 @@ Inclusion condition: The moulding route operates; include drying and closed-loop
 
 Inclusion condition: Transfer accepted housings to assembly, with paired transfer records.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Moulded ABS ATM cash cassette housing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_moulding`
@@ -144,12 +150,14 @@ Inclusion condition: Transfer accepted housings to assembly, with paired transfe
 
 Inclusion condition: ABS scrap leaves the site; exclude internally reground runners.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: ABS moulding scrap for off-site treatment
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_moulding`
@@ -165,12 +173,14 @@ Inclusion condition: ABS scrap leaves the site; exclude internally reground runn
 
 Inclusion condition: Steel chassis is formed on site from sheet.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Cold-rolled low-carbon steel sheet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_forming`
@@ -180,12 +190,14 @@ Inclusion condition: Steel chassis is formed on site from sheet.
 
 Inclusion condition: Sheet cutting and bending operate; include attributable auxiliary power.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_forming`
@@ -199,12 +211,14 @@ Inclusion condition: Sheet cutting and bending operate; include attributable aux
 
 Inclusion condition: Transfer accepted chassis to assembly, with paired transfer records.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Formed steel ATM cash cassette chassis
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_forming`
@@ -216,12 +230,14 @@ Inclusion condition: Transfer accepted chassis to assembly, with paired transfer
 
 Inclusion condition: Offcuts leave the site as waste; document recipient and recovery route.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Steel scrap, offcuts `ae44c4ac-bcd5-4a16-b0a5-d674ffeaab6b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_forming`
@@ -237,12 +253,14 @@ Inclusion condition: Offcuts leave the site as waste; document recipient and rec
 
 Inclusion condition: The declared cassette uses an ABS housing; identify internal or purchased origin.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Moulded ABS ATM cash cassette housing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -252,12 +270,14 @@ Inclusion condition: The declared cassette uses an ABS housing; identify interna
 
 Inclusion condition: The declared cassette uses a steel chassis; identify internal or purchased origin.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Formed steel ATM cash cassette chassis
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -267,12 +287,14 @@ Inclusion condition: The declared cassette uses a steel chassis; identify intern
 
 Inclusion condition: The actual bill of materials specifies steel screws.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Steel screw `895204f6-6425-4814-afc5-cb97e530e892`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -282,12 +304,14 @@ Inclusion condition: The actual bill of materials specifies steel screws.
 
 Inclusion condition: The actual bill of materials specifies a steel compression spring.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Steel compression spring
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -297,12 +321,14 @@ Inclusion condition: The actual bill of materials specifies a steel compression 
 
 Inclusion condition: Meter assembly, functional testing, rework and attributable facility electricity.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -312,12 +338,14 @@ Inclusion condition: Meter assembly, functional testing, rework and attributable
 
 Inclusion condition: The finished part is shipped in a corrugated cardboard box.
 
+Calculation — Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net batch quantity Q divided by accepted final part mass M; record stock changes, rework and any allocation before normalization.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -331,12 +359,14 @@ Inclusion condition: The finished part is shipped in a corrugated cardboard box.
 
 Inclusion condition: Accepted, empty operational cassette at factory gate, excluding packaging mass.
 
+Output measurement — M/M = 1 kg; M is accepted net mass from cp_assembly.
+
 - Selected flow: ATM banknote recycling cassette
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: M/M = 1 kg; M is accepted net mass from cp_assembly.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net final part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly`
@@ -351,13 +381,15 @@ Inclusion condition: Accepted, empty operational cassette at factory gate, exclu
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_moulding | moulding | Each atomic exchange and output | Batch ledger and metering | part revision; batch; Q; M; stock change; item count; unit mass; rejects; rework; supplier; route; meter start/end; driver share | Weigh issues, returns, transfers and wastes; read submeters; reconcile invoice and acceptance records | kg; kWh; MJ; count | Each batch and meter period | One declared consecutive production year; disclose shorter startup coverage | Named site and outsourced route | Sum net Q and accepted M for identical part revision, then Q/M; no averaging of batch ratios | Calibration; invoices; BOM; transfer pairs; acceptance tests; waste tickets |
-| cp_forming | forming | Each atomic exchange and output | Batch ledger and metering | part revision; batch; Q; M; stock change; item count; unit mass; rejects; rework; supplier; route; meter start/end; driver share | Weigh issues, returns, transfers and wastes; read submeters; reconcile invoice and acceptance records | kg; kWh; MJ; count | Each batch and meter period | One declared consecutive production year; disclose shorter startup coverage | Named site and outsourced route | Sum net Q and accepted M for identical part revision, then Q/M; no averaging of batch ratios | Calibration; invoices; BOM; transfer pairs; acceptance tests; waste tickets |
-| cp_assembly | assembly | Each atomic exchange and output | Batch ledger and metering | part revision; batch; Q; M; stock change; item count; unit mass; rejects; rework; supplier; route; meter start/end; driver share | Weigh issues, returns, transfers and wastes; read submeters; reconcile invoice and acceptance records | kg; kWh; MJ; count | Each batch and meter period | One declared consecutive production year; disclose shorter startup coverage | Named site and outsourced route | Sum net Q and accepted M for identical part revision, then Q/M; no averaging of batch ratios | Calibration; invoices; BOM; transfer pairs; acceptance tests; waste tickets |
+| cp_moulding | moulding | Each atomic exchange and output | Batch ledger and metering | part revision; batch; Q; M; stock change; item count; unit mass; rejects; rework; supplier; route; meter start/end; driver share | Weigh issues, returns, transfers and wastes; read submeters; reconcile invoice and acceptance records. Sum net Q and accepted M for identical part revision, then Q/M; no averaging of batch ratios | kg; kWh; MJ; count | Each batch and meter period | One declared consecutive production year; disclose shorter startup coverage | Named site and outsourced route | per 1 kg reference flow | Calibration; invoices; BOM; transfer pairs; acceptance tests; waste tickets |
+| cp_forming | forming | Each atomic exchange and output | Batch ledger and metering | part revision; batch; Q; M; stock change; item count; unit mass; rejects; rework; supplier; route; meter start/end; driver share | Weigh issues, returns, transfers and wastes; read submeters; reconcile invoice and acceptance records. Sum net Q and accepted M for identical part revision, then Q/M; no averaging of batch ratios | kg; kWh; MJ; count | Each batch and meter period | One declared consecutive production year; disclose shorter startup coverage | Named site and outsourced route | per 1 kg reference flow | Calibration; invoices; BOM; transfer pairs; acceptance tests; waste tickets |
+| cp_assembly | assembly | Each atomic exchange and output | Batch ledger and metering | part revision; batch; Q; M; stock change; item count; unit mass; rejects; rework; supplier; route; meter start/end; driver share | Weigh issues, returns, transfers and wastes; read submeters; reconcile invoice and acceptance records. Sum net Q and accepted M for identical part revision, then Q/M; no averaging of batch ratios | kg; kWh; MJ; count | Each batch and meter period | One declared consecutive production year; disclose shorter startup coverage | Named site and outsourced route | per 1 kg reference flow | Calibration; invoices; BOM; transfer pairs; acceptance tests; waste tickets |
 
 ### Calculation Rules
 

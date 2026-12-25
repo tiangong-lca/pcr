@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 包装产品 |
 | How well | 声明产品身份、配方、法定名称、包装形式及 20 °C 下的酒精度；酒精度约为 40% vol |
 | How long or cycle | 在包装工厂门交付的一个生产批次；不指定使用期限 |
-| reference_flow_link | 下列参考数量是离开前景包装过程的包装产品质量 |
+| reference_flow_link | `packaged_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 酒精度约 40% vol 的包装烈酒、利口酒或其他蒸馏酒 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 选定路线；法定或商业产品名称；20 °C 下的酒精度；配料配方；农业原料或中性酒精原料身份；熟成状态和时长；过滤技术；一级与二级包装组成；生产地域和时期；共产品处理 |
 
 构建前景数据包时，每项必需限定信息均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，参考流定义不完整。
+
+产品及交付条件　下列参考数量是离开前景包装过程的包装产品质量
 
 ## 4. 计量与单位规则
 
@@ -109,7 +111,7 @@ status: candidate
 - 数量规则：按生产批次实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -124,7 +126,7 @@ status: candidate
 - 数量规则：按生产批次实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -139,7 +141,7 @@ status: candidate
 - 数量规则：按生产批次实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -154,7 +156,7 @@ status: candidate
 - 数量规则：按生产批次实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -169,7 +171,7 @@ status: candidate
 - 数量规则：按生产批次实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -184,7 +186,7 @@ status: candidate
 - 数量规则：计量值或批次配方用水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -199,7 +201,7 @@ status: candidate
 - 数量规则：批次领用或投加质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -214,7 +216,7 @@ status: candidate
 - 数量规则：批次领用或投加质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -228,13 +230,15 @@ status: candidate
 
 记录转入发酵过程的湿质量。
 
+原始记录基准　每生产批次。
+
 - 选定流：已制备可发酵醪
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或以批次密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
 - 来源：`eu-fdm-bref-2019`
@@ -250,7 +254,7 @@ status: candidate
 - 数量规则：实测湿质量并记录水分或干物质含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_records`
@@ -266,13 +270,15 @@ status: candidate
 
 记录进入发酵罐的已制备醪液。
 
+原始记录基准　每生产批次。
+
 - 选定流：已制备可发酵醪
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或以批次密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
 - 来源：`eu-fdm-bref-2019`
@@ -286,7 +292,7 @@ status: candidate
 - 数量规则：按发酵批次领用或投加质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -301,7 +307,7 @@ status: candidate
 - 数量规则：按发酵批次投加质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -316,7 +322,7 @@ status: candidate
 - 数量规则：计量值或配方用水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -331,7 +337,7 @@ status: candidate
 - 数量规则：分表计量，或按文件化方法从场址总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -346,7 +352,7 @@ status: candidate
 - 数量规则：计量的补充水或直流水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -360,13 +366,15 @@ status: candidate
 
 记录转入蒸馏的发酵醪。
 
+原始记录基准　每生产批次。
+
 - 选定流：蒸馏酒发酵醪
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或以批次密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
 - 来源：`eu-fdm-bref-2019`
@@ -382,7 +390,7 @@ status: candidate
 - 数量规则：实测湿质量并记录固形物含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_records`
@@ -399,7 +407,7 @@ status: candidate
 - 数量规则：实测排放量，或由采集的糖、产品酒精和捕集二氧化碳进行碳平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fermentation_records`
@@ -415,13 +423,15 @@ status: candidate
 
 记录加入蒸馏器的发酵醪。
 
+原始记录基准　每蒸馏批次。
+
 - 选定流：蒸馏酒发酵醪
 - 流属性/单位：Mass / kg
 - 数量规则：实测投料质量，或以批次密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每蒸馏批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
 - 来源：`eu-fdm-bref-2019`
@@ -435,7 +445,7 @@ status: candidate
 - 数量规则：计量的蒸汽能量，或以实测压力和焓值将蒸汽质量换算为能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -450,7 +460,7 @@ status: candidate
 - 数量规则：分表计量，或按文件化方法从场址总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -465,7 +475,7 @@ status: candidate
 - 数量规则：计量的补充水或直流水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -480,7 +490,7 @@ status: candidate
 - 数量规则：计量燃气体积并以供应商低位热值换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -495,7 +505,7 @@ status: candidate
 - 数量规则：计量或采购质量并与罐存核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -510,7 +520,7 @@ status: candidate
 - 数量规则：由交付与库存记录实测消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -524,13 +534,15 @@ status: candidate
 
 记录熟成或调配前保留馏分的质量和 LPA。
 
+原始记录基准　每蒸馏批次。
+
 - 选定流：新蒸馏烈酒
 - 流属性/单位：Mass / kg
 - 数量规则：实测保留馏分质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每蒸馏批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
 - 来源：`eu-spirit-drinks-regulation-2019`; `eu-fdm-bref-2019`
@@ -544,7 +556,7 @@ status: candidate
 - 数量规则：按批次实测回收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -561,7 +573,7 @@ status: candidate
 - 数量规则：实测湿质量，或以密度和固形物含量将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -576,7 +588,7 @@ status: candidate
 - 数量规则：实测湿质量，或以密度和固形物含量将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_distillation_records`
@@ -588,12 +600,14 @@ status: candidate
 
 依据每种已采集化石燃料记录和文件化燃料因子计算化石二氧化碳。
 
+原始记录基准　每 1 kg 包装参考产品。
+
 - 选定流：排放到空气的化石二氧化碳
 - 流属性/单位：Mass / kg
 - 数量规则：由实测天然气和燃料油用量进行燃料特定计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distillation_records`
@@ -603,12 +617,14 @@ status: candidate
 
 依据木颗粒用量计算生物源二氧化碳，并与化石二氧化碳分开记录。
 
+原始记录基准　每 1 kg 包装参考产品。
+
 - 选定流：排放到空气的生物源二氧化碳
 - 流属性/单位：Mass / kg
 - 数量规则：由实测生物质用量进行燃料特定计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distillation_records`
@@ -618,12 +634,14 @@ status: candidate
 
 对每种燃料和燃烧装置分别记录烟气实测值或计算氮氧化物。
 
+原始记录基准　每 1 kg 包装参考产品。
+
 - 选定流：排放到空气的氮氧化物
 - 流属性/单位：Mass / kg
 - 数量规则：烟气测量，或将燃料特定因子应用于实测燃料用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distillation_records`
@@ -633,12 +651,14 @@ status: candidate
 
 对含硫燃料记录二氧化硫；只有经燃料组成或监测核实时才可记为零。
 
+原始记录基准　每 1 kg 包装参考产品。
+
 - 选定流：排放到空气的二氧化硫
 - 流属性/单位：Mass / kg
 - 数量规则：烟气测量，或由实测燃料用量进行硫平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distillation_records`
@@ -648,12 +668,14 @@ status: candidate
 
 记录适用燃烧装置的颗粒物，尤其是生物质或燃料油燃烧。
 
+原始记录基准　每 1 kg 包装参考产品。
+
 - 选定流：排放到空气的颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：烟气测量，或将技术特定因子应用于实测燃料用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distillation_records`
@@ -668,7 +690,7 @@ status: candidate
 - 数量规则：实测排放或纯酒精质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distillation_records`
@@ -683,13 +705,15 @@ status: candidate
 
 记录装桶酒液的质量及装桶时 LPA。
 
+原始记录基准　每熟成批次。
+
 - 选定流：新蒸馏烈酒
 - 流属性/单位：Mass / kg
 - 数量规则：实测装桶质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每熟成批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maturation_records`
 - 来源：`eu-spirit-drinks-regulation-2019`; `whiskey-lca-ireland-2025`
@@ -703,7 +727,7 @@ status: candidate
 - 数量规则：按有记录的使用次数分配木桶质量；不重复使用时采用一次使用质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_maturation_records`
@@ -713,12 +737,14 @@ status: candidate
 
 记录按声明熟成期分配的仓库用电。
 
+原始记录基准　每 1 kg 包装参考产品。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：以木桶占用体积与时间的乘积对仓库计量电力进行分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_maturation_records`
@@ -732,13 +758,15 @@ status: candidate
 
 记录出桶熟成烈酒的质量、LPA 与熟成时长。
 
+原始记录基准　每熟成批次。
+
 - 选定流：熟成蒸馏烈酒
 - 流属性/单位：Mass / kg
 - 数量规则：实测出桶质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每熟成批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maturation_records`
 - 来源：`eu-spirit-drinks-regulation-2019`; `whiskey-lca-ireland-2025`
@@ -749,12 +777,14 @@ status: candidate
 
 依据装桶与出桶酒精之差计算排放到空气的乙醇，并校正转移量和取样量。
 
+原始记录基准　每 1 kg 包装参考产品。
+
 - 选定流：排放到空气的乙醇
 - 流属性/单位：Mass / kg
 - 数量规则：木桶或批次纯酒精质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_maturation_records`
@@ -775,7 +805,7 @@ status: candidate
 - 数量规则：接收质量及经认证的 20 °C 酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -790,7 +820,7 @@ status: candidate
 - 数量规则：领用质量并与批次配方核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -805,7 +835,7 @@ status: candidate
 - 数量规则：领用质量并与批次配方核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -820,7 +850,7 @@ status: candidate
 - 数量规则：领用质量并与批次配方核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -835,7 +865,7 @@ status: candidate
 - 数量规则：投加质量并与批次配方核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -850,7 +880,7 @@ status: candidate
 - 数量规则：计量值或配方用水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -865,7 +895,7 @@ status: candidate
 - 数量规则：分表计量，或按文件化方法从场址总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -880,7 +910,7 @@ status: candidate
 - 数量规则：计量能量，或以实测压力和焓值将蒸汽质量换算为能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
@@ -894,13 +924,15 @@ status: candidate
 
 记录转入浸渍或调配的混合溶解基液。
 
+原始记录基准　每配制批次。
+
 - 选定流：已制备利口酒基液
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每配制批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liqueur_preparation_records`
 - 来源：`eu-spirit-drinks-regulation-2019`
@@ -915,13 +947,15 @@ status: candidate
 
 记录进入浸渍或提取过程的已制备基液。
 
+原始记录基准　每提取批次。
+
 - 选定流：已制备利口酒基液
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每提取批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
 - 来源：`eu-spirit-drinks-regulation-2019`
@@ -935,7 +969,7 @@ status: candidate
 - 数量规则：投入提取批次的验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
@@ -950,7 +984,7 @@ status: candidate
 - 数量规则：投入提取批次的验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
@@ -965,7 +999,7 @@ status: candidate
 - 数量规则：投入提取批次的验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
@@ -979,13 +1013,15 @@ status: candidate
 
 记录转入调配的澄清提取液或浸渍基液。
 
+原始记录基准　每提取批次。
+
 - 选定流：已增香利口酒基液
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每提取批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
 - 来源：`eu-spirit-drinks-regulation-2019`
@@ -1001,7 +1037,7 @@ status: candidate
 - 数量规则：实测沥干湿质量并记录水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
@@ -1016,7 +1052,7 @@ status: candidate
 - 数量规则：实测沥干湿质量并记录水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
@@ -1031,7 +1067,7 @@ status: candidate
 - 数量规则：实测沥干湿质量并记录水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_maceration_records`
@@ -1047,13 +1083,15 @@ status: candidate
 
 记录进入调配的路线 A 熟成或未熟成烈酒；路线 B 不适用。
 
+原始记录基准　每调配批次。
+
 - 选定流：调配用蒸馏烈酒
 - 流属性/单位：Mass / kg
 - 数量规则：实测质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调配批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_records`
 - 来源：`eu-spirit-drinks-regulation-2019`
@@ -1062,13 +1100,15 @@ status: candidate
 
 记录进入调配的路线 B 已制备或已增香基液；路线 A 不适用。
 
+原始记录基准　每调配批次。
+
 - 选定流：调配用利口酒基液
 - 流属性/单位：Mass / kg
 - 数量规则：实测质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调配批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_records`
 - 来源：`eu-spirit-drinks-regulation-2019`
@@ -1082,7 +1122,7 @@ status: candidate
 - 数量规则：计量值或配方质量，并与酒精度和产品质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_records`
@@ -1097,7 +1137,7 @@ status: candidate
 - 数量规则：投加质量并与配方核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_records`
@@ -1112,7 +1152,7 @@ status: candidate
 - 数量规则：投加质量并与配方核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_records`
@@ -1127,7 +1167,7 @@ status: candidate
 - 数量规则：分表计量，或按文件化方法从场址总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_records`
@@ -1141,13 +1181,15 @@ status: candidate
 
 记录转入过滤的调配饮料质量和认证酒精度。
 
+原始记录基准　每调配批次。
+
 - 选定流：酒精度约 40% vol 的调配蒸馏酒饮料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调配批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_records`
 - 来源：`eu-spirit-drinks-regulation-2019`
@@ -1162,13 +1204,15 @@ status: candidate
 
 记录进入所声明过滤技术的调配饮料。
 
+原始记录基准　每过滤批次。
+
 - 选定流：酒精度约 40% vol 的调配蒸馏酒饮料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每过滤批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
 - 来源：
@@ -1182,7 +1226,7 @@ status: candidate
 - 数量规则：按过滤批次领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1197,7 +1241,7 @@ status: candidate
 - 数量规则：按过滤批次领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1212,7 +1256,7 @@ status: candidate
 - 数量规则：按过滤批次消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1227,7 +1271,7 @@ status: candidate
 - 数量规则：分表计量，或按文件化方法从场址总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1242,7 +1286,7 @@ status: candidate
 - 数量规则：分配至所声明过滤和冷却负荷的购入或充注补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1257,7 +1301,7 @@ status: candidate
 - 数量规则：分配至所声明过滤和冷却负荷的购入或充注补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1271,13 +1315,15 @@ status: candidate
 
 记录转入包装的已过滤饮料。
 
+原始记录基准　每过滤批次。
+
 - 选定流：酒精度约 40% vol 的已过滤蒸馏酒饮料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量及 20 °C 下的酒精度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每过滤批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
 - 来源：
@@ -1293,7 +1339,7 @@ status: candidate
 - 数量规则：实测湿质量并记录夹带液体含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1308,7 +1354,7 @@ status: candidate
 - 数量规则：实测湿质量并记录夹带液体含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1323,7 +1369,7 @@ status: candidate
 - 数量规则：实测湿质量并记录夹带液体含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filtration_records`
@@ -1340,7 +1386,7 @@ status: candidate
 - 数量规则：实测泄漏量，或采用文件化的制冷剂质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_filtration_records`
@@ -1355,7 +1401,7 @@ status: candidate
 - 数量规则：实测泄漏量，或采用文件化的制冷剂质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_filtration_records`
@@ -1371,13 +1417,15 @@ status: candidate
 
 记录进入灌装机的已过滤饮料。
 
+原始记录基准　每包装批次。
+
 - 选定流：酒精度约 40% vol 的已过滤蒸馏酒饮料
 - 流属性/单位：Mass / kg
 - 数量规则：实测灌装机进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每包装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：
@@ -1391,7 +1439,7 @@ status: candidate
 - 数量规则：领用瓶数乘以核实的单瓶质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1406,7 +1454,7 @@ status: candidate
 - 数量规则：领用数量乘以核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1421,7 +1469,7 @@ status: candidate
 - 数量规则：领用数量乘以核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1436,7 +1484,7 @@ status: candidate
 - 数量规则：领用数量乘以核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1451,7 +1499,7 @@ status: candidate
 - 数量规则：领用数量乘以核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1466,7 +1514,7 @@ status: candidate
 - 数量规则：领用卷质量减去退回卷和卷芯质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1481,7 +1529,7 @@ status: candidate
 - 数量规则：按有记录的使用次数分配托盘质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1496,7 +1544,7 @@ status: candidate
 - 数量规则：生产线电表计量，或按运行时间进行文件化分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1510,12 +1558,14 @@ status: candidate
 
 记录包装工厂门的合格包装产品。
 
+产出计量　合格包装产出的固定参考数量。
+
 - 选定流：酒精度约 40% vol 的包装烈酒、利口酒或其他蒸馏酒
 - 流属性/单位：Mass / kg
-- 数量规则：合格包装产出的固定参考数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`mass-balance-identity`
@@ -1531,7 +1581,7 @@ status: candidate
 - 数量规则：实测质量并记录去向和回收状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1546,7 +1596,7 @@ status: candidate
 - 数量规则：实测废物质量，或用瓶数和单瓶质量核算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1561,7 +1611,7 @@ status: candidate
 - 数量规则：实测废物质量，或以数量和单件质量核算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1576,7 +1626,7 @@ status: candidate
 - 数量规则：实测聚乙烯废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1591,7 +1641,7 @@ status: candidate
 - 数量规则：实测废物质量，或用瓶盖数量和单件质量核算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1606,7 +1656,7 @@ status: candidate
 - 数量规则：实测废物质量，或用标签数量和单件质量核算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1621,7 +1671,7 @@ status: candidate
 - 数量规则：实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1636,7 +1686,7 @@ status: candidate
 - 数量规则：实测报废托盘质量并按产品产量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1657,7 +1707,7 @@ status: candidate
 - 数量规则：计量的清洗水质量并分配到产品批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1672,7 +1722,7 @@ status: candidate
 - 数量规则：分表计量，或按文件化方法从场址总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1687,7 +1737,7 @@ status: candidate
 - 数量规则：计量能量，或以压力和焓值将蒸汽质量换算为能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1702,7 +1752,7 @@ status: candidate
 - 数量规则：溶液质量乘以供应商活性浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1717,7 +1767,7 @@ status: candidate
 - 数量规则：溶液质量乘以供应商活性浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1732,7 +1782,7 @@ status: candidate
 - 数量规则：溶液质量乘以供应商活性浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1751,7 +1801,7 @@ status: candidate
 - 数量规则：实测排放质量，或以密度将体积换算为质量，并保留 COD、BOD、悬浮固体、pH 和酒精浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1766,7 +1816,7 @@ status: candidate
 - 数量规则：实测湿质量和干固体比例，并按处理的产品污染负荷分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site_utility_waste_records`
@@ -1788,16 +1838,16 @@ status: candidate
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material_records` | `raw_material_preparation` | 具名原料、水、酶、已制备醪和酒糟 | 地磅单、批次单、仪表和实验室记录 | 批次号；材料身份；验收质量；用水；酶剂量；醪液转移量；酒糟湿质量；水分 | 按批次核对接收、领用、转移和残余物 | kg | 每批 | 代表性连续 12 个月并覆盖全部季节性生产 | 所有纳入的原料处理线 | 按产品批次汇总投入产出后归一化到包装产出 | 经校准秤/表；供应商身份；水分方法；核对记录 |
-| `cp_fermentation_records` | `fermentation` | 醪、酵母、营养盐、水、电、冷却、发酵醪、废酵母和二氧化碳 | 批次、仪表和实验室记录 | 发酵罐；投料质量；各剂量；公用工程；酒精度；转移质量；捕集 CO2；酵母残余物 | 采集每个发酵批次并核对碳和酒精 | kg; kWh; % vol | 每批 | 代表性连续 12 个月 | 所有纳入的发酵罐 | 只汇总分配给声明产品的批次 | 校准；酒精度方法；批次完整性；碳平衡 |
-| `cp_distillation_records` | `distillation` | 醪、蒸汽、电、冷却水、每种燃料、烈酒、残余物、共产品和空气排放 | 蒸馏日志、仪表、罐存和监测记录 | 投料；保留馏分；酒精度；蒸汽；电；冷却水；分燃料用量；残余物；烟气数据 | 采集每次蒸馏并核对质量和纯酒精 | kg; MJ; kWh; LPA | 每次；连续仪表按月 | 代表性连续 12 个月 | 服务于产品的所有蒸馏器和热力设备 | 优先分表；否则用文件化因果驱动量分配 | 仪表校准；燃料证书；酒精度检测；监测方法；平衡闭合 |
-| `cp_maturation_records` | `maturation` | 木桶、酒液库存、电和乙醇损失 | 木桶台账、仓库电表和盘点 | 木桶号；质量；此前用途；装/出桶日期；装/出桶质量和酒精度；用电 | 从装桶到出桶跟踪每只木桶或均质熟成批次 | kg; LPA; kWh; day | 每次木桶移动；月度电表 | 完整声明熟成期 | 所有存放该产品的仓库 | 按木桶占用体积与时间的乘积分配仓库服务 | 木桶可追溯；盘点；电表校准；损失核对 |
-| `cp_liqueur_preparation_records` | `liqueur_preparation` | 中性酒精、每项配料、水、电、蒸汽和已制备基液 | 接收证书、配方、投料和仪表记录 | 批次号；酒精质量及酒精度；各配料质量；水；公用工程；转移质量 | 将认证接收量和实际投料量核对至已制备基液 | kg; LPA; kWh; MJ | 每批 | 代表性连续 12 个月 | 所有配制容器 | 只汇总声明配方的批次 | 供应商证书；校准投料；批准配方；酒精度检测 |
-| `cp_maceration_records` | `maceration_extraction` | 基液、每项植物配料、已增香基液和各废植物料 | 批次和称量记录 | 批次号；基液质量；植物身份和质量；时长；产出质量；废植物湿质量和水分 | 跟踪每个提取批次并分开保留各植物记录 | kg; day | 每批 | 代表性连续 12 个月 | 所有提取容器 | 将声明产品批次归一化到包装产出 | 材料身份；经校准秤；批次核对 |
-| `cp_blending_records` | `blending_reduction` | 路线特定基液、降度水、后处理配料、电和调配饮料 | 批次、配方、仪表和实验室记录 | 路线；各投入质量和酒精度；水；添加物；电；产出质量和酒精度 | 按调配批次核对质量和纯酒精 | kg; LPA; kWh | 每批 | 代表性连续 12 个月 | 所有调配罐 | 只汇总声明产品的合格批次 | 批准配方；20 °C 酒精度检测；经校准仪表；平衡闭合 |
-| `cp_filtration_records` | `filtration` | 饮料、每种过滤介质、电、已过滤饮料和各废介质 | 领用、仪表、转移和废物记录 | 技术；投入/产出质量；各介质质量；电；废介质湿质量 | 采集每次过滤并分开保留各介质 | kg; kWh | 每次 | 代表性连续 12 个月 | 服务于产品的所有过滤器 | 核对投入、产出、夹带产品和废物 | 秤表校准；废物联单；批次完整性 |
-| `cp_packaging_records` | `packaging` | 饮料、每项包装组件、电、包装产出、不合格品和各包装废物 | 物料清单、线计数、单件质量、电表和废物记录 | SKU；灌装质量；组件数量和单件质量；电；合格件数；不合格质量；分材料废物 | 核对领用组件和饮料与合格产出及不合格品 | kg; kWh; item | 每包装批次 | 代表性连续 12 个月 | 该 SKU 的所有包装线 | 用核实单件质量和数量计算材料质量；按周转次数分配托盘 | 批准物料清单；检重秤；单件质量抽样；废物联单 |
-| `cp_site_utility_waste_records` | `site_cleaning_treatment` | 清洗水、电、蒸汽、每种化学品、废水和污泥 | CIP 日志、仪表、化学品领用、排放和处理记录 | 回路；水；蒸汽；电；溶液质量及浓度；排放量；COD/BOD/TSS/pH/酒精；污泥湿质量和干质量 | 计量每个清洗回路及处理产出并保留来源过程标签 | kg; kWh; MJ | 每次清洗；连续排水用混合样 | 代表性连续 12 个月 | 所有纳入的前景过程和处理设施 | 优先分表；否则按清洗循环或实测污染负荷分配 | 校准；化学品证书；实验室 QA；排放和污泥记录 |
+| `cp_raw_material_records` | `raw_material_preparation` | 具名原料、水、酶、已制备醪和酒糟 | 地磅单、批次单、仪表和实验室记录 | 批次号；材料身份；验收质量；用水；酶剂量；醪液转移量；酒糟湿质量；水分 | 按批次核对接收、领用、转移和残余物。按产品批次汇总投入产出后归一化到包装产出 | kg | 每批 | 代表性连续 12 个月并覆盖全部季节性生产 | 所有纳入的原料处理线 | 每 1 kg 参考流 | 经校准秤/表；供应商身份；水分方法；核对记录 |
+| `cp_fermentation_records` | `fermentation` | 醪、酵母、营养盐、水、电、冷却、发酵醪、废酵母和二氧化碳 | 批次、仪表和实验室记录 | 发酵罐；投料质量；各剂量；公用工程；酒精度；转移质量；捕集 CO2；酵母残余物 | 采集每个发酵批次并核对碳和酒精。只汇总分配给声明产品的批次 | kg; kWh; % vol | 每批 | 代表性连续 12 个月 | 所有纳入的发酵罐 | 每 1 kg 参考流 | 校准；酒精度方法；批次完整性；碳平衡 |
+| `cp_distillation_records` | `distillation` | 醪、蒸汽、电、冷却水、每种燃料、烈酒、残余物、共产品和空气排放 | 蒸馏日志、仪表、罐存和监测记录 | 投料；保留馏分；酒精度；蒸汽；电；冷却水；分燃料用量；残余物；烟气数据 | 采集每次蒸馏并核对质量和纯酒精。优先分表；否则用文件化因果驱动量分配 | kg; MJ; kWh; LPA | 每次；连续仪表按月 | 代表性连续 12 个月 | 服务于产品的所有蒸馏器和热力设备 | 每 1 kg 参考流 | 仪表校准；燃料证书；酒精度检测；监测方法；平衡闭合 |
+| `cp_maturation_records` | `maturation` | 木桶、酒液库存、电和乙醇损失 | 木桶台账、仓库电表和盘点 | 木桶号；质量；此前用途；装/出桶日期；装/出桶质量和酒精度；用电 | 从装桶到出桶跟踪每只木桶或均质熟成批次。按木桶占用体积与时间的乘积分配仓库服务 | kg; LPA; kWh; day | 每次木桶移动；月度电表 | 完整声明熟成期 | 所有存放该产品的仓库 | 每 1 kg 参考流 | 木桶可追溯；盘点；电表校准；损失核对 |
+| `cp_liqueur_preparation_records` | `liqueur_preparation` | 中性酒精、每项配料、水、电、蒸汽和已制备基液 | 接收证书、配方、投料和仪表记录 | 批次号；酒精质量及酒精度；各配料质量；水；公用工程；转移质量 | 将认证接收量和实际投料量核对至已制备基液。只汇总声明配方的批次 | kg; LPA; kWh; MJ | 每批 | 代表性连续 12 个月 | 所有配制容器 | 每 1 kg 参考流 | 供应商证书；校准投料；批准配方；酒精度检测 |
+| `cp_maceration_records` | `maceration_extraction` | 基液、每项植物配料、已增香基液和各废植物料 | 批次和称量记录 | 批次号；基液质量；植物身份和质量；时长；产出质量；废植物湿质量和水分 | 跟踪每个提取批次并分开保留各植物记录。将声明产品批次归一化到包装产出 | kg; day | 每批 | 代表性连续 12 个月 | 所有提取容器 | 每 1 kg 参考流 | 材料身份；经校准秤；批次核对 |
+| `cp_blending_records` | `blending_reduction` | 路线特定基液、降度水、后处理配料、电和调配饮料 | 批次、配方、仪表和实验室记录 | 路线；各投入质量和酒精度；水；添加物；电；产出质量和酒精度 | 按调配批次核对质量和纯酒精。只汇总声明产品的合格批次 | kg; LPA; kWh | 每批 | 代表性连续 12 个月 | 所有调配罐 | 每 1 kg 参考流 | 批准配方；20 °C 酒精度检测；经校准仪表；平衡闭合 |
+| `cp_filtration_records` | `filtration` | 饮料、每种过滤介质、电、已过滤饮料和各废介质 | 领用、仪表、转移和废物记录 | 技术；投入/产出质量；各介质质量；电；废介质湿质量 | 采集每次过滤并分开保留各介质。核对投入、产出、夹带产品和废物 | kg; kWh | 每次 | 代表性连续 12 个月 | 服务于产品的所有过滤器 | 每 1 kg 参考流 | 秤表校准；废物联单；批次完整性 |
+| `cp_packaging_records` | `packaging` | 饮料、每项包装组件、电、包装产出、不合格品和各包装废物 | 物料清单、线计数、单件质量、电表和废物记录 | SKU；灌装质量；组件数量和单件质量；电；合格件数；不合格质量；分材料废物 | 核对领用组件和饮料与合格产出及不合格品。用核实单件质量和数量计算材料质量；按周转次数分配托盘 | kg; kWh; item | 每包装批次 | 代表性连续 12 个月 | 该 SKU 的所有包装线 | 每 1 kg 参考流 | 批准物料清单；检重秤；单件质量抽样；废物联单 |
+| `cp_site_utility_waste_records` | `site_cleaning_treatment` | 清洗水、电、蒸汽、每种化学品、废水和污泥 | CIP 日志、仪表、化学品领用、排放和处理记录 | 回路；水；蒸汽；电；溶液质量及浓度；排放量；COD/BOD/TSS/pH/酒精；污泥湿质量和干质量 | 计量每个清洗回路及处理产出并保留来源过程标签。优先分表；否则按清洗循环或实测污染负荷分配 | kg; kWh; MJ | 每次清洗；连续排水用混合样 | 代表性连续 12 个月 | 所有纳入的前景过程和处理设施 | 每 1 kg 参考流 | 校准；化学品证书；实验室 QA；排放和污泥记录 |
 
 ### 计算规则
 
@@ -1810,6 +1860,7 @@ status: candidate
 | `calc_combustion_emissions` | 每种热力燃料 | 将燃料特定实测组成或文件化排放因子应用于实测燃料用量；化石和生物源二氧化碳分开 | 分燃料用量；热值；排放因子或烟气结果 | 各项燃烧排放 | `eu-fdm-bref-2019` |
 | `calc_maturation_loss` | 熟成 | 乙醇损失 = 装桶酒精 + 添加酒精 − 出桶酒精 − 取样 − 文件化转移，并换算为乙醇质量 | 木桶/批次 LPA 记录 | 排放到空气的乙醇 | `eu-fdm-bref-2019` |
 | `calc_cask_pallet_reuse` | 可重复使用橡木桶和木托盘 | 分配质量 = 物品质量 × 损耗或一次服务份额 / 核实的寿命周转次数；披露分配约定 | 物品质量；周转次数；损耗；产品产量 | 分配的物品质量 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

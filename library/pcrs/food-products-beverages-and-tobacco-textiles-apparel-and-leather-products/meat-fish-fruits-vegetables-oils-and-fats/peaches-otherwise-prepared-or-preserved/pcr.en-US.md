@@ -35,11 +35,11 @@ Each foreground data package shall describe one homogeneous preservation route a
 | How much | 1 kg net peach product on the declared mass basis, excluding primary and secondary packaging mass |
 | How well | Conforming to the producer's declared product specification; canned-route products additionally declare the applicable CXS 242-2003 form and packing medium |
 | How long or cycle | One completed production batch or campaign through release at the producing facility gate; no storage duration or shelf-life service is implied |
-| reference_flow_link | The functional unit is realized by the single Tiangong product flow and mass reference object below |
+| reference_flow_link | `released_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Peaches, otherwise prepared or preserved `91d82100-aaec-459c-b815-abd64025b71e` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Each foreground data package shall describe one homogeneous preservation route a
 | Required qualifiers | preservation route; peach form or particle form; packing medium or formulation; total-net-content or drained-solids mass basis for products in liquid medium; primary packaging type; feedstock condition at receipt; production geography; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the single Tiangong product flow and mass reference object below
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ The measured peach-based feedstock crossing the facility gate anchors traceabili
 - Amount rule: measured accepted delivery mass plus separately measured receipt rejects, on the declared condition basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -120,13 +122,15 @@ The measured peach-based feedstock crossing the facility gate anchors traceabili
 
 Record supplied water only when washing occurs in this process; a documented dry-receipt route records zero use.
 
+Source basis — per 1 kg accepted peach output.
+
 - Selected flow: Facility-specific water-supply product flow
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered water supplied to the receiving and washing operation, less separately metered recirculated internal water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted peach output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only when route-specific meter history is incomplete
@@ -153,7 +157,7 @@ This intermediate output is calculated from measured transfer or batch mass and 
 - Amount rule: measured transfer mass; use a documented batch mass balance only when direct transfer measurement is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -175,7 +179,7 @@ Record peach material and foreign matter removed before preparation according to
 - Amount rule: measured reject mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -190,13 +194,15 @@ Record peach material and foreign matter removed before preparation according to
 
 Record wastewater leaving the foreground process, separated from internally recirculated water.
 
+Source basis — per 1 kg accepted peach output.
+
 - Selected flow: Destination-specific wastewater flow
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered discharge or facility water balance attributed to this process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted peach output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while process-level discharge records are incomplete
@@ -218,13 +224,15 @@ Record wastewater leaving the foreground process, separated from internally reci
 
 Record the accepted-peach intermediate transferred from receiving without duplicating its upstream burdens.
 
+Source basis — per 1 kg prepared peach intermediate.
+
 - Selected flow: Facility-specific accepted-peach intermediate flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled to the receiving output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared peach intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while representative transfer records are incomplete
@@ -238,13 +246,15 @@ Record the accepted-peach intermediate transferred from receiving without duplic
 
 Record route-specific water and each processing aid actually consumed for peeling, pitting, cutting, rinsing, or stabilization; do not add unused generic inputs.
 
+Source basis — per 1 kg prepared peach intermediate.
+
 - Selected flow: Supplier-specific water and processing-aid product flows recorded as separate exchanges in the dataset
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered, weighed, or invoice-reconciled consumption by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg prepared peach intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while ingredient- and utility-specific records are incomplete
@@ -271,7 +281,7 @@ Record the measured prepared peach output with its form and moisture or liquid-m
 - Amount rule: measured prepared output mass reconciled with preparation removals and discharges
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_records`
@@ -288,13 +298,15 @@ Record the measured prepared peach output with its form and moisture or liquid-m
 
 Record each separated residue by measured mass and actual destination; a marketed output is a co-product and follows section 7 rather than being labelled waste.
 
+Source basis — per 1 kg prepared peach intermediate.
+
 - Selected flow: Destination-specific organic residue, waste, or co-product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by material class and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared peach intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while representative residue records are incomplete
@@ -308,13 +320,15 @@ Record each separated residue by measured mass and actual destination; a markete
 
 Record preparation discharge by measured volume or a documented water balance and identify on-site or external treatment.
 
+Source basis — per 1 kg prepared peach intermediate.
+
 - Selected flow: Destination-specific wastewater flow
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered discharge or calculated supply less recirculation and retained water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared peach intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_records`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while preparation discharge records are incomplete
@@ -336,13 +350,15 @@ Record preparation discharge by measured volume or a documented water balance an
 
 Record the prepared peach transfer on the same state and mass basis as the preparation output.
 
+Source basis — per 1 kg packed product output.
+
 - Selected flow: Facility-specific prepared-peach intermediate flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled between processes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_materials`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while representative transfer records are incomplete
@@ -356,13 +372,15 @@ Record the prepared peach transfer on the same state and mass basis as the prepa
 
 Record each ingredient actually added under the selected route. For canned products, declare the packing medium and product form used under the applicable product specification.
 
+Source basis — per 1 kg packed product output on the declared net-mass basis.
+
 - Selected flow: Supplier-specific ingredient product flows, separated by ingredient
 - Flow property / unit: Mass / kg
 - Amount rule: weighed addition or reconciled batch formulation amount
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg packed product output on the declared net-mass basis
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_materials`
 - Sources: `codex-cxs-242-2003`
@@ -377,13 +395,15 @@ Record each ingredient actually added under the selected route. For canned produ
 
 Record electricity, thermal energy, fuel, compressed air, refrigeration, and other utilities separately when consumed by the selected preservation route.
 
+Source basis — per 1 kg packed product output.
+
 - Selected flow: Supplier- and carrier-specific utility product flows, separated by carrier
 - Flow property / unit: Energy or carrier-specific property / recorded unit plus MJ or kWh when converted
 - Amount rule: submetered use or documented allocation of facility meter and invoice records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_energy`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while representative route-specific utility records are incomplete
@@ -397,13 +417,15 @@ Record electricity, thermal energy, fuel, compressed air, refrigeration, and oth
 
 Record each container, closure, liner, label, and other primary packaging component used by the selected route without including its mass in the reference product mass.
 
+Source basis — per 1 kg packed product output.
+
 - Selected flow: Supplier-specific packaging product flows, separated by component and material
 - Flow property / unit: Mass or count with measured mass conversion / kg or item
 - Amount rule: issued quantity less returned unused quantity, reconciled to saleable packed units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_materials`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while component-specific issue records are incomplete
@@ -425,13 +447,15 @@ Record each container, closure, liner, label, and other primary packaging compon
 
 This is the route-specific product output before final inspection and release.
 
+Source basis — per 1 kg packed product output.
+
 - Selected flow: Peaches, otherwise prepared or preserved `91d82100-aaec-459c-b815-abd64025b71e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net product mass excluding packaging and stated on the declared total-net-content or drained-solids basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_outputs`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while representative finished-batch records are incomplete
@@ -447,13 +471,15 @@ This is the route-specific product output before final inspection and release.
 
 Record product loss, formulation residue, off-specification packs, and packaging scrap separately by material and destination.
 
+Source basis — per 1 kg packed product output.
+
 - Selected flow: Destination-specific product-residue and packaging-waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or inventory-reconciled mass by waste class and destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_outputs`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while waste-class records are incomplete
@@ -467,13 +493,15 @@ Record product loss, formulation residue, off-specification packs, and packaging
 
 Record route-specific discharge from formulation, container preparation, processing, and cleaning, net of internal recirculation.
 
+Source basis — per 1 kg packed product output.
+
 - Selected flow: Destination-specific wastewater flow
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered discharge or documented process water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_outputs`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while route-specific discharge records are incomplete
@@ -489,13 +517,15 @@ Record route-specific discharge from formulation, container preparation, process
 
 Record measured or calculated elementary emissions only when fuel combustion, refrigerant loss, or another direct release occurs inside the foreground boundary; otherwise retain evidence for zero occurrence.
 
+Source basis — per 1 kg packed product output.
+
 - Selected flow: Substance-specific Tiangong elementary flows selected during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculation from collected fuel, equipment, and emission-factor records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_energy`
 - Range: Conditional temporary QA envelope with no preset numeric bounds; use only while substance-specific direct-release records are incomplete
@@ -520,7 +550,7 @@ Record the packed product transferred from preservation and packing without dupl
 - Amount rule: measured net product mass transferred to controlled holding and release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_goods`
@@ -540,7 +570,7 @@ Record energy for controlled cooling, holding, internal movement, and inspection
 - Amount rule: submetered use or documented allocation from facility records for the actual holding duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_goods`
@@ -563,12 +593,14 @@ Record energy for controlled cooling, holding, internal movement, and inspection
 
 This flow realizes the functional unit after final inspection and release at the producing facility gate.
 
+Output measurement — set the quantitative reference to 1 kg and scale the reconciled batch inventory by released net product mass on the declared basis.
+
 - Selected flow: Peaches, otherwise prepared or preserved `91d82100-aaec-459c-b815-abd64025b71e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: set the quantitative reference to 1 kg and scale the reconciled batch inventory by released net product mass on the declared basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_goods`
@@ -590,7 +622,7 @@ Record product and packaging removed before release, separated by material, reco
 - Amount rule: measured mass or inventory-reconciled package count converted with measured component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_goods`
@@ -612,7 +644,7 @@ Include substance-specific direct releases only when controlled storage or on-si
 - Amount rule: measured release or calculation from collected equipment, fuel, and reviewed factor records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_goods`
@@ -638,12 +670,12 @@ Include substance-specific direct releases only when controlled storage or on-si
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `receiving_sorting` | received peaches, water, accepted transfer, rejects, and discharge | weigh tickets, batch sheets, water meters, and discharge records | delivery_id; supplier; origin; feedstock_state; received_mass; reject_mass; accepted_mass; water_supply; recirculated_water; discharge; timestamp | record each delivery and reconcile to production batch | kg and m3 | each delivery and batch | complete declared reference period including representative incoming quality | all receiving and washing lines in dataset scope | sum by route and product specification, then normalize to accepted output and reference product as stated | calibrated-scale and meter records; batch reconciliation; exception log |
-| `cp_preparation_records` | `peach_preparation` | preparation inputs, output, residues, and wastewater | batch sheets, scales, issue records, meters, and destination tickets | batch_id; input_mass; water; aid_identity; aid_mass; prepared_output_mass; residue_mass_by_destination; discharge; product_state | record each preparation batch and reconcile input, output, retained liquid, residues, and discharge | kg and m3 | each batch | complete declared reference period with normal and changeover operation | all preparation lines in dataset scope | aggregate separately by product form and preparation technology before normalization | calibration records; formulation or aid issue records; mass- and water-balance review |
-| `cp_preservation_materials` | `preservation_packing` | peach transfer, formulation ingredients, and packaging components | batch formulations, scales, ingredient issues, packaging issues and returns | route; batch_id; peach_input_mass; ingredient_identity; ingredient_mass; package_component; component_mass_or_count; unused_return; packed_units | collect each exclusive-route batch and reconcile issued and returned materials | kg and item | each batch | complete declared reference period for the selected route and package format | all preservation and packing lines in dataset scope | aggregate only within one route, formulation, and package format before normalization | approved batch sheet; scale checks; inventory reconciliation; package specification |
-| `cp_preservation_energy` | `preservation_packing` | energy, utilities, and direct releases | submeters, invoices, fuel logs, equipment logs, and reviewed factor calculations | route; batch_id; carrier; meter_start; meter_end; allocation_driver; fuel_quantity; equipment_charge; refill; recovered_charge; emission_factor_id | meter by route where feasible; otherwise allocate documented facility records using a causal operating driver | recorded carrier unit, MJ, kWh, and kg substance | each batch or meter interval | complete declared reference period including start-up, shutdown, and cleaning attributable to production | all preservation utilities and direct-release equipment in dataset scope | aggregate by carrier and substance for the selected route; disclose all conversions and allocations | meter calibration; invoices; equipment service records; factor identity and version |
-| `cp_preservation_outputs` | `preservation_packing` | packed output, process loss, packaging scrap, and wastewater | net-content checks, batch release, waste weights, inventory reconciliation, and discharge records | route; batch_id; mass_basis; packed_net_mass; drained_mass_if_used; product_loss; waste_class; waste_destination; discharge | record each batch and keep product, package, and discharge records separate | kg and m3 | each batch | complete declared reference period for the selected route | all filling, preservation, packing, and cleaning operations in dataset scope | reconcile outputs to material and water inputs, then normalize to packed output | net-content or drained-mass checks; waste tickets; discharge meters; balance review |
-| `cp_finished_goods` | `finished_product_release` | transferred product, holding utilities, release mass, rejects, and direct releases | warehouse movements, release records, submeters, service logs, and reject records | batch_id; transfer_mass; hold_start; hold_end; storage_condition; energy_by_carrier; release_mass; reject_mass; package_count; component_mass; direct_release | track each batch from packed transfer through release at the facility gate | kg, item, h, carrier unit, MJ, kWh, and kg substance | each movement, release, and meter interval | complete declared reference period including representative holding conditions | all controlled finished-goods areas before the facility gate | aggregate by product specification and holding condition; normalize to released net mass | release authorization; inventory reconciliation; meter and service records; exception log |
+| `cp_receiving_records` | `receiving_sorting` | received peaches, water, accepted transfer, rejects, and discharge | weigh tickets, batch sheets, water meters, and discharge records | delivery_id; supplier; origin; feedstock_state; received_mass; reject_mass; accepted_mass; water_supply; recirculated_water; discharge; timestamp | record each delivery and reconcile to production batch. sum by route and product specification, then normalize to accepted output and reference product as stated | kg and m3 | each delivery and batch | complete declared reference period including representative incoming quality | all receiving and washing lines in dataset scope | per 1 kg reference flow | calibrated-scale and meter records; batch reconciliation; exception log |
+| `cp_preparation_records` | `peach_preparation` | preparation inputs, output, residues, and wastewater | batch sheets, scales, issue records, meters, and destination tickets | batch_id; input_mass; water; aid_identity; aid_mass; prepared_output_mass; residue_mass_by_destination; discharge; product_state | record each preparation batch and reconcile input, output, retained liquid, residues, and discharge. aggregate separately by product form and preparation technology before normalization | kg and m3 | each batch | complete declared reference period with normal and changeover operation | all preparation lines in dataset scope | per 1 kg reference flow | calibration records; formulation or aid issue records; mass- and water-balance review |
+| `cp_preservation_materials` | `preservation_packing` | peach transfer, formulation ingredients, and packaging components | batch formulations, scales, ingredient issues, packaging issues and returns | route; batch_id; peach_input_mass; ingredient_identity; ingredient_mass; package_component; component_mass_or_count; unused_return; packed_units | collect each exclusive-route batch and reconcile issued and returned materials. aggregate only within one route, formulation, and package format before normalization | kg and item | each batch | complete declared reference period for the selected route and package format | all preservation and packing lines in dataset scope | per 1 kg reference flow | approved batch sheet; scale checks; inventory reconciliation; package specification |
+| `cp_preservation_energy` | `preservation_packing` | energy, utilities, and direct releases | submeters, invoices, fuel logs, equipment logs, and reviewed factor calculations | route; batch_id; carrier; meter_start; meter_end; allocation_driver; fuel_quantity; equipment_charge; refill; recovered_charge; emission_factor_id | meter by route where feasible; otherwise allocate documented facility records using a causal operating driver. aggregate by carrier and substance for the selected route; disclose all conversions and allocations | recorded carrier unit, MJ, kWh, and kg substance | each batch or meter interval | complete declared reference period including start-up, shutdown, and cleaning attributable to production | all preservation utilities and direct-release equipment in dataset scope | per 1 kg reference flow | meter calibration; invoices; equipment service records; factor identity and version |
+| `cp_preservation_outputs` | `preservation_packing` | packed output, process loss, packaging scrap, and wastewater | net-content checks, batch release, waste weights, inventory reconciliation, and discharge records | route; batch_id; mass_basis; packed_net_mass; drained_mass_if_used; product_loss; waste_class; waste_destination; discharge | record each batch and keep product, package, and discharge records separate. reconcile outputs to material and water inputs, then normalize to packed output | kg and m3 | each batch | complete declared reference period for the selected route | all filling, preservation, packing, and cleaning operations in dataset scope | per 1 kg reference flow | net-content or drained-mass checks; waste tickets; discharge meters; balance review |
+| `cp_finished_goods` | `finished_product_release` | transferred product, holding utilities, release mass, rejects, and direct releases | warehouse movements, release records, submeters, service logs, and reject records | batch_id; transfer_mass; hold_start; hold_end; storage_condition; energy_by_carrier; release_mass; reject_mass; package_count; component_mass; direct_release | track each batch from packed transfer through release at the facility gate. aggregate by product specification and holding condition; normalize to released net mass | kg, item, h, carrier unit, MJ, kWh, and kg substance | each movement, release, and meter interval | complete declared reference period including representative holding conditions | all controlled finished-goods areas before the facility gate | per 1 kg reference flow | release authorization; inventory reconciliation; meter and service records; exception log |
 
 ### Calculation Rules
 
@@ -654,6 +686,7 @@ Include substance-specific direct releases only when controlled storage or on-si
 | `calc_process_mass_balance` | each foreground process | Reconcile measured inputs with product, co-product, waste, discharge, retained water, and documented stock change on consistent state and time boundaries; investigate rather than force-close material discrepancies. | measured inputs; outputs; stock change; state-basis records | documented mass-balance check |  |
 | `calc_package_mass` | count-based package records | Multiply issued net component count by measured or supplier-declared component mass and retain the component-specific conversion evidence. | issued count; returned count; component mass | kg packaging component per reference product |  |
 | `calc_direct_release` | direct emissions | Calculate substance-specific release only from collected activity records and an identified reviewed factor or material balance; preserve factor identity and units. | fuel or equipment activity; factor or charge balance; released product mass | kg substance per reference product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

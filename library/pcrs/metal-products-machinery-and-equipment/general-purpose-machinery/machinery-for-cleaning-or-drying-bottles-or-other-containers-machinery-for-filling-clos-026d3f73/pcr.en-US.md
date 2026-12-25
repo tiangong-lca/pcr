@@ -33,11 +33,11 @@ It excludes loose replacement parts sold separately, dishwashing machines, weigh
 | How much | 1,000 kg net mass of the factory-accepted machine |
 | How well | Meets the declared factory-acceptance criteria, throughput, container and product compatibility, hygiene/safety class and control specification |
 | How long or cycle | Delivered condition at the manufacturer gate; design service life is declared but is not used to scale the cradle-to-gate reference flow |
-| reference_flow_link | 1,000 kg of the configured, accepted machine described by the required qualifiers |
+| reference_flow_link | `reference_machine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Machinery for cleaning or drying bottles or other containers, machinery for filling, closing, sealing, capsuling or labelling bottles, cans, boxes, bags or other containers, machinery for aerating beverages, other packing or wrapping machinery `ac3c39d8-9b77-4499-8188-02678f654b93` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ It excludes loose replacement parts sold separately, dishwashing machines, weigh
 | Required qualifiers | machine function; manufacturer and model/configuration; net machine mass; nominal throughput and acceptance criterion; container format and material; handled product class; product-contact material grade where applicable; installed drives and control architecture; rated electricity and auxiliary requirements; hygiene or aseptic class where applicable; design service life; manufacture site and reference year; included accessories, spare parts and dispatch packaging; factory-acceptance protocol and result |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, product description or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — 1,000 kg of the configured, accepted machine described by the required qualifiers
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +101,14 @@ Include upstream production of purchased materials and components, their inbound
 
 Record purchased stainless-steel sheet incorporated into the declared machine or processed into its parts.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Stainless-steel sheet
 - Flow property / unit: Mass / kg
 - Amount rule: purchasing mass minus documented unused returns, normalized to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -114,12 +118,14 @@ Record purchased stainless-steel sheet incorporated into the declared machine or
 
 Record aluminium sheet incorporated into the machine; grade and recycled content remain foreground qualifiers.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: aluminium sheet `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: net incorporated and attributable purchased mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -129,12 +135,14 @@ Record aluminium sheet incorporated into the machine; grade and recycled content
 
 Record bare copper-wire mass; insulation is recorded separately when materiality requires it.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: copper wire `da2d966d-fe62-44dc-ba0f-b1cd7c7cf33e`
 - Flow property / unit: Mass / kg
 - Amount rule: installed copper-wire mass from bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -144,12 +152,14 @@ Record bare copper-wire mass; insulation is recorded separately when materiality
 
 Record plate glass installed as guards or viewing panels when present; declare treatment and thickness.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: plate glass `491a7940-d102-4981-a2b8-81bf183987df`
 - Flow property / unit: Mass / kg
 - Amount rule: installed guard-panel glass mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -159,12 +169,14 @@ Record plate glass installed as guards or viewing panels when present; declare t
 
 Record polypropylene resin only where parts are made in-house; purchased finished plastic parts remain component inputs.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Polypropylene resin
 - Flow property / unit: Mass / kg
 - Amount rule: resin issued to attributable parts minus separately recorded scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -174,12 +186,14 @@ Record polypropylene resin only where parts are made in-house; purchased finishe
 
 Record completed purchased motors once and do not also record their embedded materials.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
 - Flow property / unit: Mass / kg
 - Amount rule: total installed motor mass from the configuration bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -189,12 +203,14 @@ Record completed purchased motors once and do not also record their embedded mat
 
 Record metered or allocated electricity for cutting, forming, machining and welding performed by the reporting factory.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: attributable metered electricity converted from kWh
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
@@ -204,12 +220,14 @@ Record metered or allocated electricity for cutting, forming, machining and weld
 
 Record oxygen only when thermal cutting is performed within the foreground boundary.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: metered or purchase-reconciled oxygen at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -219,12 +237,14 @@ Record oxygen only when thermal cutting is performed within the foreground bound
 
 Record carbon dioxide product consumed as welding shielding gas when that welding route is used.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Carbon dioxide `27f41c1c-535e-4d2a-bce9-2c7f4de11549`
 - Flow property / unit: Mass / kg
 - Amount rule: cylinder or bulk-supply consumption allocated to the machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -234,12 +254,14 @@ Record carbon dioxide product consumed as welding shielding gas when that weldin
 
 Record water only when parts cross an aqueous-cleaning step before assembly.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered make-up and single-pass water attributable to cleaned parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -249,12 +271,14 @@ Record water only when parts cross an aqueous-cleaning step before assembly.
 
 Record active sodium-hydroxide mass when alkaline cleaning is used; declare solution concentration.
 
+Source basis — kg active NaOH per 1,000 kg net accepted machine.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: purchased solution mass multiplied by measured or supplier-declared NaOH fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg active NaOH per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemicals`
@@ -264,12 +288,14 @@ Record active sodium-hydroxide mass when alkaline cleaning is used; declare solu
 
 Record gaseous natural gas only when directly consumed for attributable drying, curing or other process heat.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: attributable metered gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_meter`
@@ -283,12 +309,14 @@ Record gaseous natural gas only when directly consumed for attributable drying, 
 
 Record segregated ferrous offcuts and rejects leaving fabrication as waste, before any recycling credit.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed dispatched scrap allocated to the machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -298,12 +326,14 @@ Record segregated ferrous offcuts and rejects leaving fabrication as waste, befo
 
 Record the aqueous waste stream sent to on-site or off-site treatment; disclose composition and destination.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Wastewater `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - Flow property / unit: Mass / kg
 - Amount rule: metered or mass-balanced wastewater leaving the cleaning process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -315,12 +345,14 @@ Record the aqueous waste stream sent to on-site or off-site treatment; disclose 
 
 Record direct stack carbon dioxide only for natural gas combusted inside the foreground boundary; upstream emissions stay in the fuel dataset.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured direct stack emission or facility-verified fuel-carbon calculation allocated to the machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -336,12 +368,14 @@ Record direct stack carbon dioxide only for natural gas combusted inside the for
 
 Record electricity for assembly tools, lifting, controls integration and assembly-area services attributable to the machine.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or documented physical allocation from the assembly area
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
@@ -357,12 +391,14 @@ Record electricity for assembly tools, lifting, controls integration and assembl
 
 Record electricity consumed by complete factory-acceptance and safety test cycles, including attributable test auxiliaries.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered energy for the declared test protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_records`
@@ -372,12 +408,14 @@ Record electricity consumed by complete factory-acceptance and safety test cycle
 
 Record water when the acceptance protocol runs a wet container-cleaning, filling or leak-test cycle.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered test-water input, net of documented closed-loop carryover
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_records`
@@ -387,16 +425,38 @@ Record water when the acceptance protocol runs a wet container-cleaning, filling
 
 Record carbon dioxide product only when the declared machine includes beverage aeration and the acceptance test consumes it.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Carbon dioxide `27f41c1c-535e-4d2a-bce9-2c7f4de11549`
 - Flow property / unit: Mass / kg
 - Amount rule: cylinder or bulk-supply mass consumed by the test protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_records`
 - Sources:
+
+#### Outputs
+
+##### Product flows
+
+###### Factory-accepted configured machinery (`reference_machine`)
+
+The reference product crosses the manufacturer gate after the declared acceptance protocol.
+
+Output measurement — 1,000 kg net accepted-machine mass.
+
+- Selected flow: Machinery for cleaning or drying bottles or other containers, machinery for filling, closing, sealing, capsuling or labelling bottles, cans, boxes, bags or other containers, machinery for aerating beverages, other packing or wrapping machinery `ac3c39d8-9b77-4499-8188-02678f654b93`
+- Flow property / unit: Mass / kg
+- Amount rule: 1000 kg
+- Value mode: Fixed value (`fixed_value`)
+- Specificity: Generic (`generic`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
+- Evidence kind: Identity reference (`identity_reference`)
+- Sources: `un-cpc-3-0-structure-2025`
 
 ### Process: Dispatch preparation and packaging (`dispatch_packaging`)
 
@@ -408,12 +468,14 @@ Record carbon dioxide product only when the declared machine includes beverage a
 
 Record the attributable wooden-pallet mass when a pallet or load board is supplied with the machine.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: Pallets, box pallets and other load boards, of wood, pallet collars of wood `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - Flow property / unit: Mass / kg
 - Amount rule: supplied pallet mass divided by documented reuse count where reused
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -423,34 +485,18 @@ Record the attributable wooden-pallet mass when a pallet or load board is suppli
 
 Record corrugated boxes used for controls, change parts, tools or accessories shipped with the machine.
 
+Source basis — per 1,000 kg net accepted machine.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or supplier-specified corrugated-box mass per dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted machine
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources:
-
-#### Outputs
-
-##### Product flows
-
-###### Factory-accepted configured machinery (`reference_machine`)
-
-The reference product crosses the manufacturer gate after the declared acceptance protocol.
-
-- Selected flow: Machinery for cleaning or drying bottles or other containers, machinery for filling, closing, sealing, capsuling or labelling bottles, cans, boxes, bags or other containers, machinery for aerating beverages, other packing or wrapping machinery `ac3c39d8-9b77-4499-8188-02678f654b93`
-- Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net accepted-machine mass
-- Value mode: Fixed value (`fixed_value`)
-- Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg reference product
-- Basis kind: Reference flow (`reference_flow`)
-- Evidence kind: Identity reference (`identity_reference`)
-- Sources: `un-cpc-3-0-structure-2025`
 
 ## 7. Allocation and Co-product Handling
 
@@ -463,19 +509,21 @@ The reference product crosses the manufacturer gate after the declared acceptanc
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass` | `component_fabrication` | materials and installed components | approved bill of materials, purchase and issue records | item id; material/component description; grade; supplier; purchased mass; installed mass; scrap/return mass; assembly boundary | reconcile released configuration BOM with purchasing and stores records | kg | each configuration | production lot and reference year | reporting factory and named suppliers | sum attributable net inputs; prevent double counting between purchased assemblies and embedded materials | approved BOM revision; certificates; weigh tickets; purchase records |
-| `cp_energy_meter` | `component_fabrication`; `final_assembly` | fabrication and assembly electricity | meter and work-order logs | meter start/end; kWh; area/process; work order; operating time; allocation driver | submeter preferred; otherwise physically allocate verified area meter | kWh | each work order or monthly | representative annual period including the lot | reporting factory | sum attributable kWh then convert to MJ and normalize | calibrated-meter record; reconciliation to utility invoice |
-| `cp_process_gases` | `component_fabrication` | oxygen and shielding gas | flowmeter, cylinder or bulk-tank records | gas identity; purity; opening/closing mass or volume; reference conditions; work order | reconcile metering and inventory change to fabrication work orders | kg or m3 | each cylinder/batch | production lot | reporting factory | allocate by measured use or documented cutting/welding time | supplier certificate; scale/flowmeter calibration; stock reconciliation |
-| `cp_water_chemicals` | `component_fabrication` | cleaning water and sodium hydroxide | batch sheets, meters and chemical issue records | water input; solution mass; NaOH fraction; bath carryover; lot; work order | meter water and reconcile chemical issues; calculate active NaOH | kg | each bath or batch | production lot | reporting factory | sum attributable water; solution mass × NaOH fraction | meter calibration; SDS/specification; bath record |
-| `cp_fuel_meter` | `component_fabrication` | process natural gas | gas meter and burner work-order log | volume; temperature/pressure basis; burner/process; operating time; allocation driver | submeter or physically allocate verified process meter | m3 | each batch or monthly | representative annual period | reporting factory | sum attributable reference-condition volume | meter calibration; invoice reconciliation |
-| `cp_waste_records` | `component_fabrication` | steel scrap and wastewater | weigh tickets, wastewater meters and transfer records | waste identity; mass/volume; source process; date; treatment destination; recovery status | reconcile internal collection and external transfer documents | kg | each transfer | production lot and reference year | reporting factory | sum attributable outputs without avoided-burden credit | weigh ticket; manifest; treatment receipt |
-| `cp_direct_emissions` | `component_fabrication` | direct fossil carbon dioxide | stack test, continuous meter or verified facility inventory | emission mass; measurement/calculation method; fuel record link; time; allocation driver | direct measurement preferred; verified calculation retained when used | kg | each test or reporting period | representative annual period | foreground combustion sources | allocate only direct foreground emissions | calibration/test report or verified calculation file |
-| `cp_test_records` | `factory_testing` | electricity, water and carbon dioxide test media | factory-acceptance test log and meters | protocol id; serial/configuration; test duration; kWh; water mass; CO2 mass; pass/rework result | meter complete test cycles and link them to accepted serial numbers | MJ, kg | each accepted machine | production lot | reporting test bay | include initial and repeated tests attributable to accepted output | signed acceptance report; meter records |
-| `cp_packaging_records` | `dispatch_packaging` | dispatch packaging | packing list, packaging specification and weights | packaging item; material; unit mass; quantity; reuse count; destination | reconcile packing list with weighed or supplier-specified mass | kg | each dispatch | production lot | manufacturer gate | sum supplied packaging; divide reusable item mass by verified uses | packing list; weight evidence; reuse log |
+| `cp_bom_mass` | `component_fabrication` | materials and installed components | approved bill of materials, purchase and issue records | item id; material/component description; grade; supplier; purchased mass; installed mass; scrap/return mass; assembly boundary | reconcile released configuration BOM with purchasing and stores records. sum attributable net inputs; prevent double counting between purchased assemblies and embedded materials | kg | each configuration | production lot and reference year | reporting factory and named suppliers | per 1000 kg reference flow | approved BOM revision; certificates; weigh tickets; purchase records |
+| `cp_energy_meter` | `component_fabrication`; `final_assembly` | fabrication and assembly electricity | meter and work-order logs | meter start/end; kWh; area/process; work order; operating time; allocation driver | submeter preferred; otherwise physically allocate verified area meter. sum attributable kWh then convert to MJ and normalize | kWh | each work order or monthly | representative annual period including the lot | reporting factory | per 1000 kg reference flow | calibrated-meter record; reconciliation to utility invoice |
+| `cp_process_gases` | `component_fabrication` | oxygen and shielding gas | flowmeter, cylinder or bulk-tank records | gas identity; purity; opening/closing mass or volume; reference conditions; work order | reconcile metering and inventory change to fabrication work orders. allocate by measured use or documented cutting/welding time | kg or m3 | each cylinder/batch | production lot | reporting factory | per 1000 kg reference flow | supplier certificate; scale/flowmeter calibration; stock reconciliation |
+| `cp_water_chemicals` | `component_fabrication` | cleaning water and sodium hydroxide | batch sheets, meters and chemical issue records | water input; solution mass; NaOH fraction; bath carryover; lot; work order | meter water and reconcile chemical issues; calculate active NaOH. sum attributable water; solution mass × NaOH fraction | kg | each bath or batch | production lot | reporting factory | per 1000 kg reference flow | meter calibration; SDS/specification; bath record |
+| `cp_fuel_meter` | `component_fabrication` | process natural gas | gas meter and burner work-order log | volume; temperature/pressure basis; burner/process; operating time; allocation driver | submeter or physically allocate verified process meter. sum attributable reference-condition volume | m3 | each batch or monthly | representative annual period | reporting factory | per 1000 kg reference flow | meter calibration; invoice reconciliation |
+| `cp_waste_records` | `component_fabrication` | steel scrap and wastewater | weigh tickets, wastewater meters and transfer records | waste identity; mass/volume; source process; date; treatment destination; recovery status | reconcile internal collection and external transfer documents. sum attributable outputs without avoided-burden credit | kg | each transfer | production lot and reference year | reporting factory | per 1000 kg reference flow | weigh ticket; manifest; treatment receipt |
+| `cp_direct_emissions` | `component_fabrication` | direct fossil carbon dioxide | stack test, continuous meter or verified facility inventory | emission mass; measurement/calculation method; fuel record link; time; allocation driver | direct measurement preferred; verified calculation retained when used. allocate only direct foreground emissions | kg | each test or reporting period | representative annual period | foreground combustion sources | per 1000 kg reference flow | calibration/test report or verified calculation file |
+| `cp_test_records` | `factory_testing` | electricity, water and carbon dioxide test media | factory-acceptance test log and meters | protocol id; serial/configuration; test duration; kWh; water mass; CO2 mass; pass/rework result | meter complete test cycles and link them to accepted serial numbers. include initial and repeated tests attributable to accepted output | MJ, kg | each accepted machine | production lot | reporting test bay | per 1000 kg reference flow | signed acceptance report; meter records |
+| `cp_packaging_records` | `dispatch_packaging` | dispatch packaging | packing list, packaging specification and weights | packaging item; material; unit mass; quantity; reuse count; destination | reconcile packing list with weighed or supplier-specified mass. sum supplied packaging; divide reusable item mass by verified uses | kg | each dispatch | production lot | manufacturer gate | per 1000 kg reference flow | packing list; weight evidence; reuse log |
 
 ### Calculation Rules
 

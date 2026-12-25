@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 工厂大门处 1 kg 净合格产品，不含包装。 |
+| 参考数量 | 1 |
 | 参考产品流 | 通心粉，煮熟、填塞或以其他方式烹制（但不作为整盘菜肴），粗麦粉，整盘菜肴除外 `1312d181-2dd0-4af3-b938-c38ed2342c7d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态；谷物种类或主要淀粉来源；填馅状态与主要馅料类别；加工路线；蒸煮状态；干燥状态；水分或固形物基准；冷藏、冷冻、干燥、常温稳定或其他市场状态；包装纳入情况与形式；非完整菜肴；地理；报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+计量口径　工厂大门处 1 kg 净合格产品，不含包装。
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和批次实测使用时配料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按用途和批次计量或按批次投加的水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_by_use`
@@ -152,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和批次实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -183,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，或按期初量加投入减期末量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_balance`
@@ -200,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测废弃质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
@@ -231,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与 `prepared_mixture` 核对的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_balance`
@@ -246,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和批次实测馅料配料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -269,7 +271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用量或有记录的设备时间分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_by_operation`
@@ -300,7 +302,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与成形投入、返工和废料核对的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_balance`
@@ -317,7 +319,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测废弃质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
@@ -348,7 +350,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与 `shaped_intermediate` 核对的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_balance`
@@ -363,7 +365,7 @@ sync_with: pcr.en-US.md
 - 数量规则：适用时采用计量取水量减去有记录的回收水量，或按批次计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_by_use`
@@ -386,7 +388,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用有记录能量基准换算的计量载能体用量，并按作业分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_by_operation`
@@ -409,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用量或有记录的设备时间分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_by_operation`
@@ -433,14 +435,14 @@ sync_with: pcr.en-US.md
 
 ###### 加工产品中间品（`prepared_product_intermediate`）
 
-在最后一个热加工及所声明冷却或干燥步骤之后、可选冷冻和包装之前测量合格产品。
+在最后一道热加工工序和实际发生的冷却或干燥后计量合格产品。直接放行时，本记录仅提供计量依据，成品身份沿用第 3 节定义。
 
 - 选定流：加工意面或蒸粗麦粉中间品
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格转移质量并声明水分或固形物基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_output_and_quality`
@@ -457,7 +459,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向计量排水或采用有记录的水量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume_load`
@@ -477,12 +479,14 @@ sync_with: pcr.en-US.md
 
 仅在场内燃料燃烧时纳入本行，并使用适用的已评审因子从实测燃料用量计算二氧化碳；其他直接污染物应作为独立基本流行记录。
 
+原始记录基准　每 1 kg 净放行产品。
+
 - 选定流：化石二氧化碳
 - 流属性/单位：Mass / kg
 - 数量规则：根据采集的燃料用量及经评审燃料特定排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -511,7 +515,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与 `prepared_product_intermediate` 核对的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_balance`
@@ -521,12 +525,14 @@ sync_with: pcr.en-US.md
 
 当冷冻、冷藏或冷冻储存、输送、封口和包装作业在范围内时，记录其用电。
 
+原始记录基准　每 1 kg 净放行产品。
+
 - 选定流：供应后处理作业的电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量用量，或按设备时间和储存时长进行有记录的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_by_operation`
@@ -549,7 +555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料实测包装质量，包括有记录的产线损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -573,14 +579,18 @@ sync_with: pcr.en-US.md
 
 ###### 加工意面或蒸粗麦粉输出（`prepared_pasta_or_couscous_output`）
 
-本行是定量参考输出。在最终调理之后、添加包装质量之前记录已放行净可食用质量。
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
+经后处理放行时，记录最终调理后的净可食用质量，不含包装。
+
+产出计量　归一化后恰为 1 kg 净合格产品。
 
 - 选定流：通心粉，煮熟、填塞或以其他方式烹制（但不作为整盘菜肴），粗麦粉，整盘菜肴除外 `1312d181-2dd0-4af3-b938-c38ed2342c7d`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰为 1 kg 净合格产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-23721`
@@ -596,7 +606,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和去向实测废弃质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_destination`
@@ -621,7 +631,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算补充制冷剂或经核实泄漏质量并分配至所代表产量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_loss`
@@ -650,7 +660,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按清洗回路计量，或采用有记录的清洗周期分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_by_use`
@@ -673,7 +683,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用产品质量，或根据经核实浓度与溶液体积计算投加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_agent_use`
@@ -706,7 +716,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向计量排水或采用水量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume_load`
@@ -734,21 +744,23 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `ingredient_preparation`; `forming_and_filling` | 谷物、馅料及其他配方投入 | 称量、接收和批次领料记录 | material_id; supplier_lot; product_lot; gross_mass; tare_mass; net_mass; moisture_or_solids_basis; rework_flag | 经校准秤或经核实的接收/领料系统，并与批次配方和库存移动核对 | kg | 每次接收或批次领料 | 至少覆盖所声明代表性报告期及所有纳入产品批次 | 所有代表性生产线和场址 | 按材料和产品批次汇总净质量；仅分配有记录的共用领料 | 秤校准、批次可追溯性、库存核对和异常日志 |
-| `cp_water_by_use` | `ingredient_preparation`; `thermal_processing`; `cleaning_and_wastewater` | 配料、工艺、冷却和清洗用水 | 水表、批次投加和水量平衡记录 | meter_id; timestamp; opening_reading; closing_reading; batch_volume; water_use; recycled_volume; density_basis | 优先使用分表；否则使用经核实的批次投加或经核对的场址水量平衡 | kg | 连续或每批次/周期 | 代表性报告期，包括季节或生产活动差异 | 每条代表性生产线、回路和场址 | 按用途汇总；仅扣除有记录且未重新取用的循环量；按放行产品归一化 | 水表校准、适用时的饮用水证据及平衡残差复核 |
-| `cp_energy_by_operation` | `forming_and_filling`; `thermal_processing`; `finishing_and_packaging` | 电力、热、蒸汽、燃料和制冷能 | 电表、账单及设备运行记录 | carrier; meter_id; opening_reading; closing_reading; equipment_id; operating_time; load; calorific_value_basis; storage_duration | 按作业分表；否则使用因果设备记录从经核实总表分配 | kWh; MJ | 连续、批次或账单周期 | 完整报告期，包含生产停机和储存时间 | 每条代表性生产线和共用公用工程系统 | 按载能体和作业汇总；记录换算与分配驱动；按放行产品归一化 | 电表/账单核对、换算工作表和分配敏感性 |
-| `cp_intermediate_balance` | `ingredient_preparation`; `forming_and_filling`; `thermal_processing`; `finishing_and_packaging` | 中间转移与质量平衡 | 批次转移和库存记录 | product_lot; opening_stock; inputs; transfer_mass; closing_stock; rework; rejects; moisture_basis | 经校准转移秤，或按期初量加投入减期末量计算 | kg | 每批次或批号 | 报告期内所有纳入产品批次 | 每个代表性过程交接点 | 核对匹配的上游输出与下游输入；调查未匹配转移 | 批次谱系、秤校准及签字核对记录 |
-| `cp_waste_mass_destination` | `ingredient_preparation`; `forming_and_filling`; `finishing_and_packaging` | 食品废料、洒落、不合格产品和包装边角料 | 废物秤、容器及运输记录 | waste_type; source_process; gross_mass; tare_mass; moisture_basis; rework_status; destination; ticket_id | 在产生点或去向称量；区分内部返工与跨边界废物 | kg | 每批次或运输批 | 完整报告期 | 所有代表性生产线和废物去向 | 按类型、状态和去向汇总净废物；不得与投入净扣 | 秤记录、转运凭证、去向证据和返工核对 |
-| `cp_reference_output_and_quality` | `thermal_processing`; `finishing_and_packaging` | 合格产品输出与放行状态 | 生产与质量放行记录 | product_id; lot_id; net_mass; moisture_or_solids; filling_status; route; temperature_state; packaging_state; release_result | 经校准产品秤，关联批次放行和所声明试验方法 | kg; %; °C where applicable | 每个放行批次 | 报告期内所有纳入批次 | 所有代表性产品、生产线和场址 | 仅汇总已放行合格净可食用质量；排除包装并单独记录被拒批次 | 秤校准、产品规范、实验室或过程控制结果及放行授权 |
-| `cp_wastewater_volume_load` | `thermal_processing`; `cleaning_and_wastewater` | 按处理去向的废水 | 流量计、水量平衡和采样记录 | discharge_point; flow; sampling_time; parameter; concentration; treatment_route; sludge_or_residue | 根据场址监测计划进行流量计量和代表性采样 | kg; m3; mg/L or site reporting unit | 可行时连续流量计量并按计划代表性采样 | 完整报告期，包括清洗峰值 | 每个纳入排放点与处理路线 | 按去向汇总流量；仅从时间匹配的流量和浓度计算负荷；避免重复基本流报告 | 流量计校准、样品监管链、实验室方法和采样代表性复核 |
-| `cp_direct_emissions` | `thermal_processing` | 场内燃烧排放 | 燃料表和排放因子记录 | fuel_type; fuel_amount; energy_basis; factor_id; factor_value; pollutant; control_state | 使用实测燃料量和经评审适用因子计算各污染物，或采用直接监测 | kg; MJ | 报告间隔或监测事件 | 完整报告期 | 所有可归属场内燃烧装置 | 按污染物和装置汇总；使用有记录的因果驱动分配 | 燃料核对、因子版本与单位检查，以及使用监测时的 QA |
-| `cp_packaging_mass` | `finishing_and_packaging` | 按材料的包装 | 包装领用与边角料记录 | packaging_id; material; issued_mass; returned_mass; scrap_mass; packed_units; product_lot | 经校准秤，或通过定期称量核实的供应商单件质量 | kg | 每批次或包装活动 | 完整报告期 | 所有纳入包装形式 | 领用减退回质量，与包装单元及边角料核对；与产品质量分别归一化 | 供应商规范、复称结果和包装平衡 |
-| `cp_refrigerant_loss` | `finishing_and_packaging` | 排放至空气的制冷剂 | 充注、补充、回收和维修记录 | refrigerant_id; opening_charge; added_mass; recovered_mass; closing_charge; equipment_id; operating_period | 每套制冷系统的经核实质量平衡 | kg | 每次维修事件及年度/报告期结束 | 完整报告期，包括泄漏与维护 | 所有可归属制冷设备 | 按制冷剂计算损失；共用系统按有记录的冷量或储存驱动分配 | 维修证明、钢瓶称量和充注核对 |
-| `cp_cleaning_agent_use` | `cleaning_and_wastewater` | 清洗与卫生化学品 | 领用、投加与浓度记录 | chemical_id; product_mass; solution_volume; concentration; circuit; cleaning_cycle | 计量投加，或与清洗计划核对的经核实领用质量 | kg | 每个清洗周期或领用 | 完整报告期 | 所有代表性清洗回路 | 按化学品汇总使用时产品质量；不得混淆配制产品质量与活性成分 | 投加器校准、安全/规范表和库存核对 |
+| `cp_material_mass` | `ingredient_preparation`; `forming_and_filling` | 谷物、馅料及其他配方投入 | 称量、接收和批次领料记录 | material_id; supplier_lot; product_lot; gross_mass; tare_mass; net_mass; moisture_or_solids_basis; rework_flag | 经校准秤或经核实的接收/领料系统，并与批次配方和库存移动核对。按材料和产品批次汇总净质量；仅分配有记录的共用领料 | kg | 每次接收或批次领料 | 至少覆盖所声明代表性报告期及所有纳入产品批次 | 所有代表性生产线和场址 | 每 1 kg 参考流 | 秤校准、批次可追溯性、库存核对和异常日志 |
+| `cp_water_by_use` | `ingredient_preparation`; `thermal_processing`; `cleaning_and_wastewater` | 配料、工艺、冷却和清洗用水 | 水表、批次投加和水量平衡记录 | meter_id; timestamp; opening_reading; closing_reading; batch_volume; water_use; recycled_volume; density_basis | 优先使用分表；否则使用经核实的批次投加或经核对的场址水量平衡。按用途汇总；仅扣除有记录且未重新取用的循环量；按放行产品归一化 | kg | 连续或每批次/周期 | 代表性报告期，包括季节或生产活动差异 | 每条代表性生产线、回路和场址 | 每 1 kg 参考流 | 水表校准、适用时的饮用水证据及平衡残差复核 |
+| `cp_energy_by_operation` | `forming_and_filling`; `thermal_processing`; `finishing_and_packaging` | 电力、热、蒸汽、燃料和制冷能 | 电表、账单及设备运行记录 | carrier; meter_id; opening_reading; closing_reading; equipment_id; operating_time; load; calorific_value_basis; storage_duration | 按作业分表；否则使用因果设备记录从经核实总表分配。按载能体和作业汇总；记录换算与分配驱动；按放行产品归一化 | kWh; MJ | 连续、批次或账单周期 | 完整报告期，包含生产停机和储存时间 | 每条代表性生产线和共用公用工程系统 | 每 1 kg 参考流 | 电表/账单核对、换算工作表和分配敏感性 |
+| `cp_intermediate_balance` | `ingredient_preparation`; `forming_and_filling`; `thermal_processing`; `finishing_and_packaging` | 中间转移与质量平衡 | 批次转移和库存记录 | product_lot; opening_stock; inputs; transfer_mass; closing_stock; rework; rejects; moisture_basis | 经校准转移秤，或按期初量加投入减期末量计算。核对匹配的上游输出与下游输入；调查未匹配转移 | kg | 每批次或批号 | 报告期内所有纳入产品批次 | 每个代表性过程交接点 | 每 1 kg 参考流 | 批次谱系、秤校准及签字核对记录 |
+| `cp_waste_mass_destination` | `ingredient_preparation`; `forming_and_filling`; `finishing_and_packaging` | 食品废料、洒落、不合格产品和包装边角料 | 废物秤、容器及运输记录 | waste_type; source_process; gross_mass; tare_mass; moisture_basis; rework_status; destination; ticket_id | 在产生点或去向称量；区分内部返工与跨边界废物。按类型、状态和去向汇总净废物；不得与投入净扣 | kg | 每批次或运输批 | 完整报告期 | 所有代表性生产线和废物去向 | 每 1 kg 参考流 | 秤记录、转运凭证、去向证据和返工核对 |
+| `cp_reference_output_and_quality` | `thermal_processing`; `finishing_and_packaging` | 合格产品输出与放行状态 | 生产与质量放行记录 | product_id; lot_id; net_mass; moisture_or_solids; filling_status; route; temperature_state; packaging_state; release_result | 经校准产品秤，关联批次放行和所声明试验方法。仅汇总已放行合格净可食用质量；排除包装并单独记录被拒批次 | kg; %; °C where applicable | 每个放行批次 | 报告期内所有纳入批次 | 所有代表性产品、生产线和场址 | 每 1 kg 参考流 | 秤校准、产品规范、实验室或过程控制结果及放行授权 |
+| `cp_wastewater_volume_load` | `thermal_processing`; `cleaning_and_wastewater` | 按处理去向的废水 | 流量计、水量平衡和采样记录 | discharge_point; flow; sampling_time; parameter; concentration; treatment_route; sludge_or_residue | 根据场址监测计划进行流量计量和代表性采样。按去向汇总流量；仅从时间匹配的流量和浓度计算负荷；避免重复基本流报告 | kg; m3; mg/L or site reporting unit | 可行时连续流量计量并按计划代表性采样 | 完整报告期，包括清洗峰值 | 每个纳入排放点与处理路线 | 每 1 kg 参考流 | 流量计校准、样品监管链、实验室方法和采样代表性复核 |
+| `cp_direct_emissions` | `thermal_processing` | 场内燃烧排放 | 燃料表和排放因子记录 | fuel_type; fuel_amount; energy_basis; factor_id; factor_value; pollutant; control_state | 使用实测燃料量和经评审适用因子计算各污染物，或采用直接监测。按污染物和装置汇总；使用有记录的因果驱动分配 | kg; MJ | 报告间隔或监测事件 | 完整报告期 | 所有可归属场内燃烧装置 | 每 1 kg 参考流 | 燃料核对、因子版本与单位检查，以及使用监测时的 QA |
+| `cp_packaging_mass` | `finishing_and_packaging` | 按材料的包装 | 包装领用与边角料记录 | packaging_id; material; issued_mass; returned_mass; scrap_mass; packed_units; product_lot | 经校准秤，或通过定期称量核实的供应商单件质量。领用减退回质量，与包装单元及边角料核对；与产品质量分别归一化 | kg | 每批次或包装活动 | 完整报告期 | 所有纳入包装形式 | 每 1 kg 参考流 | 供应商规范、复称结果和包装平衡 |
+| `cp_refrigerant_loss` | `finishing_and_packaging` | 排放至空气的制冷剂 | 充注、补充、回收和维修记录 | refrigerant_id; opening_charge; added_mass; recovered_mass; closing_charge; equipment_id; operating_period | 每套制冷系统的经核实质量平衡。按制冷剂计算损失；共用系统按有记录的冷量或储存驱动分配 | kg | 每次维修事件及年度/报告期结束 | 完整报告期，包括泄漏与维护 | 所有可归属制冷设备 | 每 1 kg 参考流 | 维修证明、钢瓶称量和充注核对 |
+| `cp_cleaning_agent_use` | `cleaning_and_wastewater` | 清洗与卫生化学品 | 领用、投加与浓度记录 | chemical_id; product_mass; solution_volume; concentration; circuit; cleaning_cycle | 计量投加，或与清洗计划核对的经核实领用质量。按化学品汇总使用时产品质量；不得混淆配制产品质量与活性成分 | kg | 每个清洗周期或领用 | 完整报告期 | 所有代表性清洗回路 | 每 1 kg 参考流 | 投加器校准、安全/规范表和库存核对 |
 
 ### 计算规则
 
@@ -760,6 +772,7 @@ sync_with: pcr.en-US.md
 | `calc_direct_emission` | 每种场内燃料和污染物 | 直接排放 = 所声明基准上的实测燃料量 × 经评审适用排放因子；无来源与单位评审不得插入因子 | 燃料记录；因子 ID、数值与单位 | 按基本流的污染物质量 |  |
 | `calc_refrigerant_loss` | 每套制冷系统 | 制冷剂损失 = 期初充注量 + 补充量 - 回收量 - 期末充注量，仅按有记录转移调整 | 充注、补充、回收与期末记录 | 按物质的制冷剂损失 |  |
 | `calc_shared_operation_allocation` | 共用公用工程与支持作业 | 分配量 = 实测共用总量 × 有记录的产品特定因果驱动 / 所有产品相同驱动之和 | 共用总量与所选物理驱动 | 产品归属共用量及分配因子 | `iso-14044-2006` |
+| `calc_route_output` | 参考数量与路线选择 | 纳入 finishing_and_packaging 时取 prepared_pasta_or_couscous_output。热加工后直接放行时，用 prepared_product_intermediate 核对实际冷却或干燥后的放行净可食用质量。以该质量计量第 3 节定义的成品，仅计一次。中间品不另作成品计入，包装质量不计入分母。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

@@ -37,7 +37,7 @@ It excludes crane lorries as complete road vehicles, forklifts without a crane, 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Derricks, cranes, mobile lifting frames, straddle carriers and works trucks fitted with a crane `dc26f89f-da63-4bc3-bf19-8585b187a85d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,12 +98,14 @@ This process covers conversion of received steel plate into shaped and machined 
 
 Steel plate crosses the foreground boundary as the principal load-bearing material input.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Steel Plate `421db3a5-394d-410b-8ebf-af23a37fc878`
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass consumed, by steel grade and plate specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -113,12 +115,14 @@ Steel plate crosses the foreground boundary as the principal load-bearing materi
 
 Electrical energy operates the cutting, forming and machining equipment assigned to this process.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered cutting, forming and machining electricity, with allocation from shared meters when necessary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -128,12 +132,14 @@ Electrical energy operates the cutting, forming and machining equipment assigned
 
 Process water crosses the boundary only for a declared wet-machining or aqueous-cooling route.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured process-water input only when wet machining or aqueous cooling crosses the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -147,12 +153,14 @@ Process water crosses the boundary only for a declared wet-machining or aqueous-
 
 Accepted fabricated components leave metal preparation as an internal product transferred to joining.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Fabricated steel components
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass by component batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer_mass`
@@ -164,12 +172,14 @@ Accepted fabricated components leave metal preparation as an internal product tr
 
 Segregated offcuts, chips and rejected components leave metal preparation as post-industrial steel scrap.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: measured segregated plate offcuts, machining chips and rejected steel components leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -185,12 +195,14 @@ Segregated offcuts, chips and rejected components leave metal preparation as pos
 
 Fabricated steel components enter joining as the internal product received from metal preparation.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Fabricated steel components
 - Flow property / unit: Mass / kg
 - Amount rule: measured input mass linked to `p01_fabricated_steel_components`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer_mass`
@@ -200,12 +212,14 @@ Fabricated steel components enter joining as the internal product received from 
 
 Flux-cored wire crosses the process boundary as a welding consumable when that welding procedure applies.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Flux Cored Wire `1b74a576-06e0-4764-97ce-11a73f8a4752`
 - Flow property / unit: Mass / kg
 - Amount rule: measured wire issued minus returned wire when the declared welding procedure uses flux-cored wire
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -215,12 +229,14 @@ Flux-cored wire crosses the process boundary as a welding consumable when that w
 
 Industrial oxygen enters only when it is consumed in a declared cutting or joining operation.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: metered oxygen at declared reference conditions when oxygen is used for cutting or joining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gas`
@@ -230,12 +246,14 @@ Industrial oxygen enters only when it is consumed in a declared cutting or joini
 
 Electrical energy operates welding equipment and the process-specific extraction assigned to joining.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered welding and joining electricity, including extraction assigned to this process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -249,12 +267,14 @@ Electrical energy operates welding equipment and the process-specific extraction
 
 The accepted welded load-bearing structure leaves joining as an internal product.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Welded steel structure
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass of accepted welded structure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer_mass`
@@ -266,12 +286,14 @@ The accepted welded load-bearing structure leaves joining as an internal product
 
 Particulate matter generated by welding crosses the process boundary as a direct air emission after accounting for capture.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Particulate matter from welding, emission to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack plus estimated uncaptured welding particulate, with capture efficiency and estimation method disclosed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission`
@@ -289,12 +311,14 @@ This conditional process records each performed finishing operation. The JRC sou
 
 The welded structure enters the conditional surface-treatment process from structural joining.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Welded steel structure
 - Flow property / unit: Mass / kg
 - Amount rule: measured input mass linked to `p02_welded_steel_structure`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer_mass`
@@ -304,12 +328,14 @@ The welded structure enters the conditional surface-treatment process from struc
 
 Primer crosses the boundary as one specific coating product applied to the declared structure.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Primer `e7084225-82a6-42d7-90e1-580a59a708cd`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mixed primer consumed, net of returned unused material; declare chemistry and solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_material`
@@ -319,12 +345,14 @@ Primer crosses the boundary as one specific coating product applied to the decla
 
 Process water enters aqueous cleaning, rinsing or coating preparation when those operations apply.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured water entering aqueous cleaning, rinsing or coating preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -334,12 +362,14 @@ Process water enters aqueous cleaning, rinsing or coating preparation when those
 
 Sodium hydroxide enters as the active substance in an applicable alkaline-cleaning route.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: active sodium-hydroxide mass in alkaline cleaning solution added to the process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_material`
@@ -349,12 +379,14 @@ Sodium hydroxide enters as the active substance in an applicable alkaline-cleani
 
 Electrical energy operates the applicable preparation, ventilation, coating and curing equipment.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered blasting, ventilation, coating and curing electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -364,12 +396,14 @@ Electrical energy operates the applicable preparation, ventilation, coating and 
 
 Gaseous natural gas enters when directly burned for booth make-up air or coating cure.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered natural gas at declared reference conditions used for booth make-up air or coating cure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gas`
@@ -383,12 +417,14 @@ Gaseous natural gas enters when directly burned for booth make-up air or coating
 
 The accepted coated structure leaves surface treatment as an internal product transferred to assembly.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Coated steel structure
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass of accepted coated structure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer_mass`
@@ -400,12 +436,14 @@ The accepted coated structure leaves surface treatment as an internal product tr
 
 Uncured paint residue and coating-contaminated material leave the process as one waste-paint exchange.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Waste paint `877e5a04-76c8-4c5b-ac4c-062f5beeb2bd`
 - Flow property / unit: Mass / kg
 - Amount rule: measured uncured paint residue and contaminated coating material leaving the process as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -417,12 +455,14 @@ Uncured paint residue and coating-contaminated material leave the process as one
 
 Fossil carbon dioxide from direct on-site natural-gas combustion crosses the boundary as an air emission.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate direct fossil carbon dioxide from on-site natural-gas combustion using recorded fuel composition and carbon balance; exclude upstream fuel emissions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission`
@@ -438,12 +478,14 @@ Fossil carbon dioxide from direct on-site natural-gas combustion crosses the bou
 
 The coated structure enters final assembly only when the declared surface-treatment route applies.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Coated steel structure
 - Flow property / unit: Mass / kg
 - Amount rule: measured input linked to `p03_coated_steel_structure` when foreground surface treatment is included
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer_mass`
@@ -453,12 +495,14 @@ The coated structure enters final assembly only when the declared surface-treatm
 
 The welded structure enters final assembly directly only when foreground surface treatment is absent.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Welded steel structure
 - Flow property / unit: Mass / kg
 - Amount rule: measured input linked directly to `p02_welded_steel_structure` only when foreground surface treatment is not performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer_mass`
@@ -468,12 +512,14 @@ The welded structure enters final assembly directly only when foreground surface
 
 One installed electric-motor product crosses the assembly boundary for an applicable electric drive.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of purchased AC lifting or travel motors installed; declare rated power and motor class
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_component`
@@ -483,12 +529,14 @@ One installed electric-motor product crosses the assembly boundary for an applic
 
 One hydraulic power-unit product crosses the assembly boundary when hydraulic actuation applies.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Hydraulic power unit
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of purchased hydraulic power units installed when the declared product uses hydraulic actuation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_component`
@@ -498,12 +546,14 @@ One hydraulic power-unit product crosses the assembly boundary when hydraulic ac
 
 One non-road diesel-engine product crosses the assembly boundary for an applicable internal-combustion drive.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Diesel engine `d3ac8612-80b9-4283-9439-62aa4986fce2`
 - Flow property / unit: Number of items / Item(s)
 - Amount rule: counted non-road diesel engines installed when the declared product uses an internal-combustion drive
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_component`
@@ -513,12 +563,14 @@ One non-road diesel-engine product crosses the assembly boundary for an applicab
 
 Diesel fuel crosses the process boundary only when it is consumed during factory acceptance testing.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: measured diesel issued and consumed only during factory acceptance testing; exclude post-gate operating fuel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_test`
@@ -528,12 +580,14 @@ Diesel fuel crosses the process boundary only when it is consumed during factory
 
 Electrical energy operates final assembly, commissioning and electrical acceptance testing.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered final assembly, control commissioning and electrical acceptance-test energy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -547,12 +601,14 @@ Electrical energy operates final assembly, commissioning and electrical acceptan
 
 The accepted complete equipment leaves final assembly as the PCR reference product.
 
+Output measurement — fixed normalization output after acceptance testing, including declared attachments and factory-supplied fluids. Source basis — 1,000 kg completed accepted product.
+
 - Selected flow: Derricks, cranes, mobile lifting frames, straddle carriers and works trucks fitted with a crane `dc26f89f-da63-4bc3-bf19-8585b187a85d`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed normalization output after acceptance testing, including declared attachments and factory-supplied fluids
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-2025`
@@ -563,12 +619,14 @@ The accepted complete equipment leaves final assembly as the PCR reference produ
 
 Fossil carbon dioxide from diesel burned during factory testing crosses the boundary as a direct air emission.
 
+Source basis — per 1,000 kg completed accepted product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate direct fossil carbon dioxide from diesel burned during factory testing using recorded fuel carbon content; exclude upstream fuel emissions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg completed accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission`
@@ -585,20 +643,22 @@ Fossil carbon dioxide from diesel burned during factory testing crosses the boun
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | p01_metal_preparation; p02_structural_joining | plate and welding-consumable input | purchase, issue and return records | order; material id; grade; gross mass; returned mass; batch; product order | calibrated scale plus traceable material ledger | kg | per receipt and issue | representative continuous 12-month period or complete production campaign | all foreground work centres | consumed mass = issued mass - returned usable mass; normalize by accepted product mass | calibration record; material certificate; batch-to-order reconciliation |
-| `cp_process_energy` | p01_metal_preparation; p02_structural_joining; p03_surface_treatment; p04_assembly_testing | process electricity | submeter and machine log | meter id; start/end reading; machine power; run time; idle time; product order | submetering; where unavailable, rated power multiplied by logged operating time with load factor documented | MJ | per batch or monthly meter period | representative continuous 12-month period or complete production campaign | all included foreground work centres | subtract documented non-production load, assign shared use by causal driver, convert to MJ and normalize | meter calibration; machine log; reconciliation to site bill |
-| `cp_process_water` | p01_metal_preparation; p03_surface_treatment | process-water input | meter and bath record | meter id; volume or mass; source; bath id; make-up; discharge | submeter or calibrated tank change | kg | per batch or monthly | representative continuous 12-month period or complete production campaign | included wet processes | sum net water crossing each process boundary; document density conversion | meter calibration; bath ledger; water balance |
-| `cp_internal_transfer_mass` | p01_metal_preparation; p02_structural_joining; p03_surface_treatment; p04_assembly_testing | internal intermediate | transfer and production-order record | order; component or structure id; sending process; receiving process; mass; time | calibrated scale or engineering mass verified by periodic weighing | kg | each transfer batch | complete production campaign | all linked foreground processes | reconcile sending and receiving quantities before normalization | scale calibration; order traveller; reconciliation report |
-| `cp_waste_mass` | p01_metal_preparation; p03_surface_treatment | steel scrap and waste paint | waste container and dispatch record | waste id; container tare; gross mass; composition; hazard class; destination; date | calibrated scale at container closure or dispatch | kg | each dispatch | representative continuous 12-month period or complete production campaign | all included work centres and waste stores | net mass = gross - tare; assign by labelled source or documented mass balance | calibration; consignment note; waste classification |
-| `cp_process_gas` | p02_structural_joining; p03_surface_treatment | oxygen and natural gas | meter or cylinder record | gas id; volume; pressure; temperature; opening/closing meter; returned cylinder | calibrated meter or cylinder mass/volume reconciliation | m3 | per batch or monthly | representative continuous 12-month period or complete production campaign | included gas-consuming processes | convert to declared reference conditions and normalize | meter calibration; supplier record; reference-condition calculation |
-| `cp_coating_material` | p03_surface_treatment | primer and alkaline cleaner | mixing and issue record | product id; batch; supplied mass; concentration; solids; mixed mass; returned mass; treated order | calibrated scale and formulation ledger | kg | each mix and coating batch | representative continuous 12-month period or complete production campaign | all included coating lines | calculate consumed product or active substance from issued-minus-returned mass and concentration | scale calibration; SDS; formulation; batch reconciliation |
-| `cp_purchased_component` | p04_assembly_testing | installed motor, hydraulic unit and engine | bill of materials and installation record | component id; supplier; model; count; mass; rated capacity; product order | purchase/BOM reconciliation with periodic weighing | kg or Item(s) | each product order | complete production campaign | final assembly and included suppliers | sum installed quantities by exact component identity and normalize | supplier declaration; BOM; installation sign-off |
-| `cp_factory_test` | p04_assembly_testing | acceptance-test diesel | issue and test log | product order; fuel batch; issued mass; returned mass; test start/end; test result | calibrated fuel issue meter or scale | kg | each test | complete production campaign | factory acceptance-test area | consumed mass = issued - recovered/returned fuel; exclude fuel remaining in declared product state | calibration; test record; fuel ledger |
-| `cp_direct_emission` | p02_structural_joining; p03_surface_treatment; p04_assembly_testing | direct air emissions | monitoring and calculation record | source id; operating period; measured concentration and flow or fuel quantity/composition; capture efficiency; method | stack measurement or transparent mass-balance calculation from collected activity data | kg | each test campaign and reporting period | representative continuous 12-month period or complete production campaign | all direct foreground emission points | sum measured and calculated direct releases; exclude upstream emissions; normalize | accredited report or calculation sheet; instrument calibration; activity-data reconciliation |
+| `cp_material_mass` | p01_metal_preparation; p02_structural_joining | plate and welding-consumable input | purchase, issue and return records | order; material id; grade; gross mass; returned mass; batch; product order | calibrated scale plus traceable material ledger. consumed mass = issued mass - returned usable mass; normalize by accepted product mass | kg | per receipt and issue | representative continuous 12-month period or complete production campaign | all foreground work centres | per 1000 kg reference flow | calibration record; material certificate; batch-to-order reconciliation |
+| `cp_process_energy` | p01_metal_preparation; p02_structural_joining; p03_surface_treatment; p04_assembly_testing | process electricity | submeter and machine log | meter id; start/end reading; machine power; run time; idle time; product order | submetering; where unavailable, rated power multiplied by logged operating time with load factor documented. subtract documented non-production load, assign shared use by causal driver, convert to MJ and normalize | MJ | per batch or monthly meter period | representative continuous 12-month period or complete production campaign | all included foreground work centres | per 1000 kg reference flow | meter calibration; machine log; reconciliation to site bill |
+| `cp_process_water` | p01_metal_preparation; p03_surface_treatment | process-water input | meter and bath record | meter id; volume or mass; source; bath id; make-up; discharge | submeter or calibrated tank change. sum net water crossing each process boundary; document density conversion | kg | per batch or monthly | representative continuous 12-month period or complete production campaign | included wet processes | per 1000 kg reference flow | meter calibration; bath ledger; water balance |
+| `cp_internal_transfer_mass` | p01_metal_preparation; p02_structural_joining; p03_surface_treatment; p04_assembly_testing | internal intermediate | transfer and production-order record | order; component or structure id; sending process; receiving process; mass; time | calibrated scale or engineering mass verified by periodic weighing. reconcile sending and receiving quantities before normalization | kg | each transfer batch | complete production campaign | all linked foreground processes | per 1000 kg reference flow | scale calibration; order traveller; reconciliation report |
+| `cp_waste_mass` | p01_metal_preparation; p03_surface_treatment | steel scrap and waste paint | waste container and dispatch record | waste id; container tare; gross mass; composition; hazard class; destination; date | calibrated scale at container closure or dispatch. net mass = gross - tare; assign by labelled source or documented mass balance | kg | each dispatch | representative continuous 12-month period or complete production campaign | all included work centres and waste stores | per 1000 kg reference flow | calibration; consignment note; waste classification |
+| `cp_process_gas` | p02_structural_joining; p03_surface_treatment | oxygen and natural gas | meter or cylinder record | gas id; volume; pressure; temperature; opening/closing meter; returned cylinder | calibrated meter or cylinder mass/volume reconciliation. convert to declared reference conditions and normalize | m3 | per batch or monthly | representative continuous 12-month period or complete production campaign | included gas-consuming processes | per 1000 kg reference flow | meter calibration; supplier record; reference-condition calculation |
+| `cp_coating_material` | p03_surface_treatment | primer and alkaline cleaner | mixing and issue record | product id; batch; supplied mass; concentration; solids; mixed mass; returned mass; treated order | calibrated scale and formulation ledger. calculate consumed product or active substance from issued-minus-returned mass and concentration | kg | each mix and coating batch | representative continuous 12-month period or complete production campaign | all included coating lines | per 1000 kg reference flow | scale calibration; SDS; formulation; batch reconciliation |
+| `cp_purchased_component` | p04_assembly_testing | installed motor, hydraulic unit and engine | bill of materials and installation record | component id; supplier; model; count; mass; rated capacity; product order | purchase/BOM reconciliation with periodic weighing. sum installed quantities by exact component identity and normalize | kg or Item(s) | each product order | complete production campaign | final assembly and included suppliers | per 1000 kg reference flow | supplier declaration; BOM; installation sign-off |
+| `cp_factory_test` | p04_assembly_testing | acceptance-test diesel | issue and test log | product order; fuel batch; issued mass; returned mass; test start/end; test result | calibrated fuel issue meter or scale. consumed mass = issued - recovered/returned fuel; exclude fuel remaining in declared product state | kg | each test | complete production campaign | factory acceptance-test area | per 1000 kg reference flow | calibration; test record; fuel ledger |
+| `cp_direct_emission` | p02_structural_joining; p03_surface_treatment; p04_assembly_testing | direct air emissions | monitoring and calculation record | source id; operating period; measured concentration and flow or fuel quantity/composition; capture efficiency; method | stack measurement or transparent mass-balance calculation from collected activity data. sum measured and calculated direct releases; exclude upstream emissions; normalize | kg | each test campaign and reporting period | representative continuous 12-month period or complete production campaign | all direct foreground emission points | per 1000 kg reference flow | accredited report or calculation sheet; instrument calibration; activity-data reconciliation |
 
 ### Calculation Rules
 

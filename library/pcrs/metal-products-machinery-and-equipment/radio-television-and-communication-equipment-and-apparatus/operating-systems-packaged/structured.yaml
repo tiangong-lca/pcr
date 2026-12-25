@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of market-ready packaged operating-system product at the publisher gate"
   how_well: "Release-qualified for the declared hardware architecture and client or network role, with package integrity and installation readiness documented"
   how_long_or_cycle: "One declared release/edition and its declared licence and support term; the cradle-to-gate result does not model use over that term"
-  reference_flow_link: "Fulfilled by 1 kg of the selected packaged operating-system product flow"
+  reference_flow_link: "packaged_operating_system"
 system_boundary:
   rules:
     - rule_id: boundary_publisher_gate
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link geographically and technologically representative upstream datasets for electricity, each accepted carrier, and each paper box; document proxy use and exclude downloadable-file candidates from the packaged-product identity"
   disclosure: "Declare release identity, carrier and package bill of materials, production sites and period, electricity allocation, contract-manufacturing boundary, rejected production treatment, and all exclusions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Operating systems, packaged"
     uuid: "6539b574-fb79-4d47-9618-06c83a56cdbf"
@@ -117,7 +117,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg market-ready packaged operating-system output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -135,7 +135,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg market-ready packaged operating-system output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -154,7 +154,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg market-ready packaged operating-system output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -174,7 +174,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg market-ready packaged operating-system output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -195,13 +195,13 @@ process_inventory:
           flow_ref:
             uuid: "6539b574-fb79-4d47-9618-06c83a56cdbf"
           property_unit: "Mass / kg"
-          description: "The saleable reference output includes the declared physical carrier and retail-package components at the publisher gate."
+          description: "The saleable reference output includes the declared physical carrier and retail-package components at the publisher gate. Output measurement — fixed reference output of 1 kg."
           amount:
-            expression: "fixed reference output of 1 kg"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg market-ready packaged operating-system output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -239,24 +239,24 @@ dataset_production:
       flow_role: "electricity"
       record_type: "Meter intervals and reconciled invoices"
       raw_fields: "site; meter; timestamp; opening and closing readings or interval kWh; production line; equipment run time and load if allocated; saleable output mass; allocation fraction"
-      collection_method: "Read dedicated meters where available; otherwise reconcile invoices to the declared causal allocation"
+      collection_method: "Read dedicated meters where available; otherwise reconcile invoices to the declared causal allocation. Sum attributable kWh, convert to MJ and divide by saleable kg; keep each site's grid geography distinct"
       unit: "kWh and kg output"
       frequency: "Each production lot or monthly, whichever is more detailed"
       temporal_coverage: "Same representative production period as output, normally at least 12 months or all lots for a shorter release campaign"
       site_scope: "Every publisher, replicator and packaging site inside the foreground boundary"
-      aggregation_rule: "Sum attributable kWh, convert to MJ and divide by saleable kg; keep each site's grid geography distinct"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration or invoice; reconciliation; allocation worksheet; production log; anomaly review"
     - protocol_id: cp_component_mass
       process_id: "publication_packaging"
       flow_role: "accepted physical carrier or paper box"
       record_type: "Purchase receipt, bill of materials, lot count and scale record"
       raw_fields: "supplier; site; lot; component identity; material; carrier capacity; accepted count; sampled or total dry mass; rejected mass; saleable output mass"
-      collection_method: "Weigh the accepted component lot or verify supplier mass with representative calibrated samples and lot counts"
+      collection_method: "Weigh the accepted component lot or verify supplier mass with representative calibrated samples and lot counts. Sum accepted mass separately by exact component and divide by saleable kg; keep optical-disc and USB routes separate"
       unit: "kg"
       frequency: "Each incoming and production lot"
       temporal_coverage: "Same lots as the packaged output"
       site_scope: "Every carrier-replication and packaging site in scope"
-      aggregation_rule: "Sum accepted mass separately by exact component and divide by saleable kg; keep optical-disc and USB routes separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification; calibrated scale record; bill of materials; acceptance and reject log"
     - protocol_id: cp_output_mass
       process_id: "publication_packaging"
@@ -385,19 +385,19 @@ data_sources:
     used_for: "Process-decomposition evidence that physical optical-media production and packaging are distinct; no amount range adopted"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0c3a570e3f87dbf3d41d9111e9f85fb83e91dff7edb652176ed2cabbef0a0bba"
+  source_sha256: "sha256:f7bbb37d8df3b7fc4e1eb73885f614b582031899fdffa178971adc39fe0ce565"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5561"
+    - unit_id: "normative_5606"
       family: "system_boundary"
       span:
         start:
-          offset: 5561
-          line: 59
+          offset: 5606
+          line: 61
           column: 1
         end:
-          offset: 8331
-          line: 79
+          offset: 8376
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Release-qualified operating-system master, attributable publisher/replicator electricity records, and purchased physical carrier and package components entering the foreground publication-and-packaging process |\n| starting_condition_role | Foreground publisher-gate starting condition with upstream carrier, packaging and electricity burdens supplied by linked secondary datasets |\n| product_classification_scope | Published ready-made operating systems in the semantic boundary of CPC 3.0 subclass 47811; classification is supporting context, not canonical identity |\n| recursive_input_rule | A packaged operating-system input reused or bundled into another package is recorded once as a product input with its own upstream dataset; do not reopen its carrier and packaging inventory inside the receiving foreground process |\n| upstream_dataset_requirement | Link geographically and technologically representative upstream datasets for electricity, each accepted carrier, and each paper box; document proxy use and exclude downloadable-file candidates from the packaged-product identity |\n| disclosure | Declare release identity, carrier and package bill of materials, production sites and period, electricity allocation, contract-manufacturing boundary, rejected production treatment, and all exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_publisher_gate` | publication_packaging | Include release qualification and mastering activities attributable to the released package, carrier replication, package assembly, accepted physical carrier and paper-box inputs, process electricity, saleable packaged output, and any additional actual material or waste exchanges. Stop at transfer of the market-ready package at the publisher gate. | `un-cpc-3-0-47811-detail`; `weber-2010-music-delivery` |\n| `boundary_download_exclusion` | product_scope | Exclude electronic files supplied by download; they belong to the separately defined system-software-download boundary rather than this physical packaged-product PCR. | `un-cpc-3-0-84341-detail` |\n| `boundary_upstream_links` | upstream_inputs | Represent production of electricity, carriers and paper boxes through linked upstream datasets. Do not duplicate their upstream emissions as direct foreground emissions. | `iso-14044-2006` |\n| `boundary_component_completeness` | package_configuration | Add every actual carrier, case, box, insert, label, activation card, ink, coating, adhesive and rejected material as its own atomic exchange when it crosses the foreground boundary; the named rows below are a minimum common inventory, not a cut-off permission. |  |\n\n"
       headings:
@@ -416,12 +416,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5561
-              line: 59
+              offset: 5606
+              line: 61
               column: 1
             end:
-              offset: 5582
-              line: 59
+              offset: 5627
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -436,16 +436,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_13845"
+    - unit_id: "normative_13767"
       family: "allocation"
       span:
         start:
-          offset: 13845
-          line: 187
+          offset: 13767
+          line: 191
           column: 1
         end:
-          offset: 14950
-          line: 196
+          offset: 14872
+          line: 200
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared_release_replication_packaging | Subdivide processes and use product-, batch- or line-specific meters and bills of materials before allocation. | `iso-14044-2006` |\n| `allocation_causal_shared_energy` | electricity | When direct metering is unavailable, allocate shared electricity by documented causal drivers such as measured equipment run time multiplied by rated or metered load; do not allocate unrelated office, hosted-service or development electricity to the packaged release. |  |\n| `allocation_shared_materials` | carrier_and_packaging_inputs | Allocate shared carrier and packaging receipts by accepted mass incorporated into each saleable product. Record rejects separately and do not hide them in a net material factor. |  |\n| `allocation_disclosure` | all_allocated_exchanges | Report the allocated fraction, driver, period, products sharing the process and a sensitivity check for every material allocated exchange. | `iso-14044-2006` |\n\n"
       headings:
@@ -464,12 +464,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 13845
-              line: 187
+              offset: 13767
+              line: 191
               column: 1
             end:
-              offset: 13885
-              line: 187
+              offset: 13807
+              line: 191
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -484,16 +484,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20371"
+    - unit_id: "normative_20485"
       family: "validation"
       span:
         start:
-          offset: 20371
-          line: 225
+          offset: 20485
+          line: 231
           column: 1
         end:
-          offset: 22163
-          line: 237
+          offset: 22277
+          line: 243
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Require exactly 1 kg of Operating systems, packaged `6539b574-fb79-4d47-9618-06c83a56cdbf` and all required qualifiers. | `un-cpc-3-0-47811-detail` |\n| `validate_boundary` | product scope and process map | Fail if the reference product is a downloadable electronic file, online software, custom development result, application software, or if the model claims publisher-gate scope while omitting an in-scope release, replication or packaging activity. | `un-cpc-3-0-47811-detail`; `un-cpc-3-0-84341-detail` |\n| `validate_units` | inventory amounts | Require reference and component masses in kg and electricity in MJ; verify every kWh-to-MJ conversion uses 3.6 and is normalized to saleable kg. |  |\n| `validate_atomic_inventory` | all exchanges | Fail any combined carrier, packaging-material, utility, waste or emission selector. Require each actual physical component, waste and direct elementary release to have its own row, direction, type, property, unit and route condition. |  |\n| `validate_conditional_carriers` | `recorded_optical_disc`; `operating_system_usb_drive` | Require at least one declared physical carrier for each packaged configuration. A conditional carrier marked not applicable shall be supported by the package bill of materials. |  |\n| `validate_allocation` | allocated exchanges | Require the allocation driver, fraction, shared products, period and sensitivity disclosure; fail unexplained allocation or netting of rejects. | `iso-14044-2006` |\n| `validate_reconciliation` | physical package | Require output/component/reject mass reconciliation and electricity-to-output reconciliation for the declared period. |  |\n\n"
       headings:
@@ -512,12 +512,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20371
-              line: 225
+              offset: 20485
+              line: 231
               column: 1
             end:
-              offset: 20393
-              line: 225
+              offset: 20507
+              line: 231
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -536,246 +536,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_publisher_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5561"
+      unit_id: "normative_5606"
       source_span:
         start:
-          offset: 7053
-          line: 74
+          offset: 7098
+          line: 76
           column: 1
         end:
-          offset: 7515
-          line: 74
+          offset: 7560
+          line: 76
           column: 463
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_download_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5561"
+      unit_id: "normative_5606"
       source_span:
         start:
-          offset: 7516
-          line: 75
+          offset: 7561
+          line: 77
           column: 1
         end:
-          offset: 7762
-          line: 75
+          offset: 7807
+          line: 77
           column: 247
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5561"
+      unit_id: "normative_5606"
       source_span:
         start:
-          offset: 7763
-          line: 76
+          offset: 7808
+          line: 78
           column: 1
         end:
-          offset: 8001
-          line: 76
+          offset: 8046
+          line: 78
           column: 239
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_component_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5561"
+      unit_id: "normative_5606"
       source_span:
         start:
-          offset: 8002
-          line: 77
+          offset: 8047
+          line: 79
           column: 1
         end:
-          offset: 8329
-          line: 77
+          offset: 8374
+          line: 79
           column: 328
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_13845"
+      unit_id: "normative_13767"
       source_span:
         start:
-          offset: 13958
-          line: 191
+          offset: 13880
+          line: 195
           column: 1
         end:
-          offset: 14161
-          line: 191
+          offset: 14083
+          line: 195
           column: 204
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal_shared_energy"
       identity_kind: "explicit"
-      unit_id: "normative_13845"
+      unit_id: "normative_13767"
       source_span:
         start:
-          offset: 14162
-          line: 192
+          offset: 14084
+          line: 196
           column: 1
         end:
-          offset: 14486
-          line: 192
+          offset: 14408
+          line: 196
           column: 325
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_materials"
       identity_kind: "explicit"
-      unit_id: "normative_13845"
+      unit_id: "normative_13767"
       source_span:
         start:
-          offset: 14487
-          line: 193
+          offset: 14409
+          line: 197
           column: 1
         end:
-          offset: 14734
-          line: 193
+          offset: 14656
+          line: 197
           column: 248
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_13845"
+      unit_id: "normative_13767"
       source_span:
         start:
-          offset: 14735
-          line: 194
+          offset: 14657
+          line: 198
           column: 1
         end:
-          offset: 14948
-          line: 194
+          offset: 14870
+          line: 198
           column: 214
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 20466
-          line: 229
+          offset: 20580
+          line: 235
           column: 1
         end:
-          offset: 20665
-          line: 229
+          offset: 20779
+          line: 235
           column: 200
     - pointer: "/validation_rules/1"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 20666
-          line: 230
+          offset: 20780
+          line: 236
           column: 1
         end:
-          offset: 21024
-          line: 230
+          offset: 21138
+          line: 236
           column: 359
     - pointer: "/validation_rules/2"
       rule_id: "validate_units"
       identity_kind: "explicit"
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 21025
-          line: 231
+          offset: 21139
+          line: 237
           column: 1
         end:
-          offset: 21215
-          line: 231
+          offset: 21329
+          line: 237
           column: 191
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 21216
-          line: 232
+          offset: 21330
+          line: 238
           column: 1
         end:
-          offset: 21502
-          line: 232
+          offset: 21616
+          line: 238
           column: 287
     - pointer: "/validation_rules/4"
       rule_id: "validate_conditional_carriers"
       identity_kind: "explicit"
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 21503
-          line: 233
+          offset: 21617
+          line: 239
           column: 1
         end:
-          offset: 21776
-          line: 233
+          offset: 21890
+          line: 239
           column: 274
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 21777
-          line: 234
+          offset: 21891
+          line: 240
           column: 1
         end:
-          offset: 21989
-          line: 234
+          offset: 22103
+          line: 240
           column: 213
     - pointer: "/validation_rules/6"
       rule_id: "validate_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 21990
-          line: 235
+          offset: 22104
+          line: 241
           column: 1
         end:
-          offset: 22161
-          line: 235
+          offset: 22275
+          line: 241
           column: 172
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5561"
+      unit_id: "normative_5606"
       source_span:
         start:
-          offset: 5561
-          line: 59
+          offset: 5606
+          line: 61
           column: 1
         end:
-          offset: 5582
-          line: 59
+          offset: 5627
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5561"
+      unit_id: "normative_5606"
       source_span:
         start:
-          offset: 5610
-          line: 63
+          offset: 5655
+          line: 65
           column: 1
         end:
-          offset: 6980
-          line: 70
+          offset: 7025
+          line: 72
           column: 218
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_13845"
+      unit_id: "normative_13767"
       source_span:
         start:
-          offset: 13845
-          line: 187
+          offset: 13767
+          line: 191
           column: 1
         end:
-          offset: 13885
-          line: 187
+          offset: 13807
+          line: 191
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20371"
+      unit_id: "normative_20485"
       source_span:
         start:
-          offset: 20371
-          line: 225
+          offset: 20485
+          line: 231
           column: 1
         end:
-          offset: 20393
-          line: 225
+          offset: 20507
+          line: 231
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -784,5 +784,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0c3a570e3f87dbf3d41d9111e9f85fb83e91dff7edb652176ed2cabbef0a0bba"
-  generated_content_sha256: "sha256:8856802addeb7e75b54bf02c9b3a848a3b45458904129702e7eb56c28f870cde"
+    sha256: "sha256:f7bbb37d8df3b7fc4e1eb73885f614b582031899fdffa178971adc39fe0ce565"
+  generated_content_sha256: "sha256:4b47cd76c76bc0edb30ad1b6c89126b3e981c954677f8c38d07377bb3dc6d277"

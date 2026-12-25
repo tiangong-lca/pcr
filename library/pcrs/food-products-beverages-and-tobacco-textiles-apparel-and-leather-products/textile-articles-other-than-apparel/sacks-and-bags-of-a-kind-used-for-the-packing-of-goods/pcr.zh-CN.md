@@ -107,13 +107,15 @@ sync_with: pcr.en-US.md
 
 仅在一体化 PP 扁丝挤出路线中记录聚丙烯树脂。
 
+原始记录基准　每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：拉丝级聚丙烯树脂
 - 流属性/单位：质量 / kg
 - 数量规则：实测投入扁丝挤出线的树脂，并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
 - 来源：`sharma-alagh-pp-packaging-2021`
@@ -122,13 +124,15 @@ sync_with: pcr.en-US.md
 
 一体化 HDPE 包装袋路线须将 HDPE 扁丝级树脂与 PP 分开记录。
 
+原始记录基准　每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：扁丝级高密度聚乙烯树脂
 - 流属性/单位：质量 / kg
 - 数量规则：实测投入扁丝挤出线的树脂，并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
 - 来源：`bis-is-14887-2014`
@@ -137,13 +141,15 @@ sync_with: pcr.en-US.md
 
 仅当碳酸钙有意配混进扁丝配方时记录。
 
+原始记录基准　每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：碳酸钙填料
 - 流属性/单位：质量 / kg
 - 数量规则：称量投入声明树脂批次的填料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`sharma-alagh-pp-packaging-2021`
@@ -152,13 +158,15 @@ sync_with: pcr.en-US.md
 
 实际使用的色母料须与基础树脂和填料分开记录。
 
+原始记录基准　每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：聚烯烃色母料
 - 流属性/单位：质量 / kg
 - 数量规则：称量投入声明树脂批次的色母料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`sharma-alagh-pp-packaging-2021`
@@ -167,13 +175,15 @@ sync_with: pcr.en-US.md
 
 只有一体化黄麻准备、纺纱和织造路线记录原黄麻纤维。
 
+原始记录基准　每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对。
+
 - 选定流：麻袋用原黄麻纤维
 - 流属性/单位：质量 / kg
 - 数量规则：称量为声明生产批次开包的纤维，并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
 - 来源：`unido-jute-bag-factory-1990`
@@ -182,13 +192,15 @@ sync_with: pcr.en-US.md
 
 用于软化黄麻纤维的实际油剂作为一种配方产品投入单独记录。
 
+原始记录基准　每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对。
+
 - 选定流：黄麻纤维批油
 - 流属性/单位：质量 / kg
 - 数量规则：实测加入批处理乳液的油剂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`unido-jute-bag-factory-1990`
@@ -197,13 +209,15 @@ sync_with: pcr.en-US.md
 
 扁丝冷却、黄麻乳化配批、加湿或其他现场基材工序使用的水须分别计量。
 
+原始记录基准　每 kg 转入的机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：工艺水
 - 流属性/单位：体积 / m3
 - 数量规则：计量或按批次记录供应水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam_records`
 - 来源：`unido-jute-bag-factory-1990`; `sharma-alagh-pp-packaging-2021`
@@ -212,13 +226,15 @@ sync_with: pcr.en-US.md
 
 挤出、拉伸、卷绕、梳理、纺纱、织造、通风和控制使用的电力按适用电表记录。
 
+原始记录基准　每 kg 转入的机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：设施供应的交流电力
 - 流属性/单位：能量 / kWh
 - 数量规则：计量归属于一体化基材制造的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`unido-jute-bag-factory-1990`; `sharma-alagh-pp-packaging-2021`
@@ -227,13 +243,15 @@ sync_with: pcr.en-US.md
 
 仅在声明路线消耗天然气进行扁丝直接或间接加热、退火、干燥或轧光时记录。
 
+原始记录基准　每 kg 转入的机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：天然气
 - 流属性/单位：低位热值能量 / MJ
 - 数量规则：计量或开票气量按供应商低位热值换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`eu-textiles-bref-2023`
@@ -242,13 +260,15 @@ sync_with: pcr.en-US.md
 
 黄麻调湿或纺织整理使用的外购蒸汽须与燃料和电力分开记录。
 
+原始记录基准　每 kg 转入的机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：外购工艺蒸汽
 - 流属性/单位：质量 / kg
 - 数量规则：计量所交付蒸汽，并声明压力和凝结水回收条件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam_records`
 - 来源：`eu-textiles-bref-2023`
@@ -269,13 +289,15 @@ sync_with: pcr.en-US.md
 
 在转入制袋时计量声明的 PP 或 HDPE 机织织物。
 
+原始记录基准　每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：包装袋用聚烯烃扁丝机织织物
 - 流属性/单位：质量 / kg
 - 数量规则：实测转入制袋的调湿织物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_records`
 - 来源：`sharma-alagh-pp-packaging-2021`; `iso-23560-2015`
@@ -284,13 +306,15 @@ sync_with: pcr.en-US.md
 
 在所声明的调湿和轧光工序后计量机织黄麻袋布。
 
+原始记录基准　每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对。
+
 - 选定流：机织黄麻袋布
 - 流属性/单位：质量 / kg
 - 数量规则：实测转入制袋的调湿织物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_records`
 - 来源：`unido-jute-bag-factory-1990`
@@ -301,13 +325,15 @@ sync_with: pcr.en-US.md
 
 离开扁丝制造的洁净或受污染 PP/HDPE 扁丝边角废料须称重，且不得从树脂投入中净扣除。存在机织织物废品时须另建具体废物卡。
 
+原始记录基准　每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：聚烯烃扁丝边角废料
 - 流属性/单位：质量 / kg
 - 数量规则：计量转往声明回用、回收或处理路线的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的聚烯烃机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`sharma-alagh-pp-packaging-2021`; `patti-cicala-acierno-2020`
@@ -316,13 +342,15 @@ sync_with: pcr.en-US.md
 
 离开过程的黄麻纤维、纱线和织造废物作为独立废物流称重。
 
+原始记录基准　每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对。
+
 - 选定流：黄麻纤维及纱线生产废料
 - 流属性/单位：质量 / kg
 - 数量规则：计量转往声明回用、回收或处理路线的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的黄麻袋布，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`unido-jute-bag-factory-1990`; `patti-cicala-acierno-2020`
@@ -331,13 +359,15 @@ sync_with: pcr.en-US.md
 
 扁丝冷却、黄麻配批、加湿、清洗或整理产生的废水在处理移交点计量。
 
+原始记录基准　每 kg 转入的机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：纺织基材工艺废水
 - 流属性/单位：体积 / m3
 - 数量规则：在声明的内部或外部处理边界计量排放体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的机织基材，并与 1 kg 合格产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
 - 来源：`eu-textiles-bref-2023`
@@ -348,12 +378,14 @@ sync_with: pcr.en-US.md
 
 现场燃料燃烧产生的直接化石二氧化碳按实测燃料清单和有文件依据的因子计算。
 
+原始记录基准　每 kg 转入的机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：二氧化碳，化石，排放到空气
 - 流属性/单位：质量 / kg
 - 数量规则：按每种现场燃料记录计算直接化石 CO2；不计入燃料上游排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的机织基材，并与 1 kg 合格产品核对
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -363,12 +395,14 @@ sync_with: pcr.en-US.md
 
 现场燃烧的实测或按许可证计算的二氧化氮作为物质特定交换记录。其他氮氧化物须分别建卡。
 
+原始记录基准　每 kg 转入的机织基材，并与 1 kg 合格产品核对。
+
 - 选定流：二氧化氮，排放到空气
 - 流属性/单位：质量 / kg
 - 数量规则：实测排放，或按记录燃料和批准的场址因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入的机织基材，并与 1 kg 合格产品核对
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -389,7 +423,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测投入裁切和制袋的织物，并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
@@ -404,7 +438,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测投入裁切和制袋的织物，并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
@@ -419,7 +453,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测投入裁切和制袋的织物，并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
@@ -434,7 +468,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发放缝线量减去期末库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
@@ -449,7 +483,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发放捻线量减去期末库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
@@ -464,7 +498,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量发放油墨量减去回收的可复用油墨
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
@@ -479,7 +513,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入合格产品的薄膜质量加实测过程损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_records`
@@ -494,7 +528,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量发放的原始配方胶黏剂减去回收的可复用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
@@ -509,7 +543,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或按批次记录供应水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam_records`
@@ -524,7 +558,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于制袋转换与整理的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -539,7 +573,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或开票气量按供应商低位热值换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -554,7 +588,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量所交付蒸汽，并声明压力和凝结水回收条件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam_records`
@@ -569,7 +603,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测用于工厂大门出厂的纸箱消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -584,7 +618,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测用于工厂大门出厂的薄膜消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -599,7 +633,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测用于工厂大门出厂的打包带消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -621,12 +655,14 @@ sync_with: pcr.en-US.md
 
 在增加可拆卸出厂包装前，按声明调湿状态称量验收合格的空置成品包装袋。
 
+产出计量　恰好 1 kg 合格成品净质量。
+
 - 选定流：货物包装用纺织袋
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 合格成品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`un-cpc-v3-structure-2023`; `iso-23560-2015`; `iso-21898-2024`
@@ -642,7 +678,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：计量转往声明回用、回收或处理路线的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -657,7 +693,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：计量转往声明回用、回收或处理路线的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -672,7 +708,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：计量转往声明回用、回收或处理路线的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -687,7 +723,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：计量转往声明处理路线的废油墨质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -702,7 +738,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：计量转往声明处理路线的废胶黏剂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -717,7 +753,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：在声明处理边界计量或按批次估算排放体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -729,12 +765,14 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 
 现场燃料燃烧产生的直接化石二氧化碳按实测燃料记录计算。
 
+原始记录基准　每 1 kg 合格货物包装用纺织袋。
+
 - 选定流：二氧化碳，化石，排放到空气
 - 流属性/单位：质量 / kg
 - 数量规则：按每种现场燃料记录计算直接化石 CO2；不计入燃料上游排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -749,7 +787,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：实测适用路线的乙酸乙酯排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
@@ -764,7 +802,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 - 数量规则：根据制冷剂采购、充注、回收和期末库存记录计算库存损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格货物包装用纺织袋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -786,16 +824,16 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 树脂、纤维、织物、缝线、薄膜和组件投入 | 地磅、收货、发料和库存记录 | 材料身份；供应商；批次；期初库存；收货；发料；期末库存；退回量；含水/调湿状态 | 通过库存移动和经校验秤核对发料质量 | kg | 每批次，按月核对 | 至少连续 12 个有代表性的月份，或完整生产活动期 | 声明数据集内所有受控生产线 | 按精确材料身份汇总净消耗；合格产品核对后归一化 | 校准记录；供应商规范；批次追溯；库存核对 |
-| `cp_chemical_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 填料、色母料、批油、油墨和胶黏剂投入 | 批单、配方和发料记录 | 产品身份；配方；固含量；发料质量；回收可复用质量；期初和期末库存 | 称量或计量每种具体化学品产品 | kg | 每批次，按月核对 | 与产品输出相同期间 | 使用该化学品的每条受控生产线 | 净消耗等于发料减回收可复用材料和库存变化 | 秤校准；安全/技术数据表；批次签核 |
-| `cp_energy_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 电力和每种燃料 | 电表、账单和设备小时记录 | 电表编号；期初/期末读数；燃料量；单位；热值；生产线小时；分配驱动因素 | 优先专用计量；否则核对账单总量和物理分配驱动因素 | kWh；MJ；Nm3 | 连续或按账单，按月核对 | 与产品输出相同期间 | 全部纳入设备和共享服务 | 采用有文件依据的因子换算；各载能体分别保留；分配总量须等于设施记录 | 电表校准；账单；燃料证书；分配核对 |
-| `cp_water_steam_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 工艺水和外购蒸汽 | 计量、批次和供应商记录 | 水量；蒸汽质量；压力；温度；凝结水回收；回用；蒸发估算 | 专用计量，或以有文件依据的批配方与场址总量核对 | m3；kg | 每批次或连续，按月核对 | 与产品输出相同期间 | 全部纳入湿法、冷却和用汽工序 | 水与蒸汽分别保留；核对进水与排水 | 仪表校准；供应商声明；水量平衡 |
-| `cp_output_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 中间产品和合格产品输出 | 生产及质量放行记录 | 产品 id；批次；毛质量；可拆卸包装质量；净质量；件数；废品质量；调湿状态 | 使用校准秤称量转移和合格输出 | kg；件 | 每批次 | 与投入记录相同期间 | 全部纳入生产线和检验点 | 按精确产品规范汇总合格净质量；排除可拆卸包装 | 秤校准；放行证书；件数转质量样本 |
-| `cp_waste_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 除废水外的每项固体或液体废物 | 废物日志、容器称重和移交联单 | 废物身份；来源过程；毛重/皮重/净重；污染状态；去向；回收或处理路线 | 移交时称量每项废物流 | kg | 每次移交，按月核对 | 与产品输出相同期间 | 全部纳入过程和储存点 | 按一种材料、污染状态和去向汇总；不得从投入净扣除 | 秤校准；移交联单；承包商收据 |
-| `cp_wastewater_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 每项废水流 | 流量计、批次排放和处理记录 | 来源过程；体积；适用密度；处理移交；监测组成 | 在处理边界计量排放或记录批次体积 | m3；kg | 连续或按批次，按月核对 | 与产品输出相同期间 | 全部纳入湿法和清洗工序 | 按组成和接收处理方式汇总；与水量平衡核对 | 仪表校准；采样记录；处理收据 |
-| `cp_direct_emission_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 每项直接空气排放 | 烟道测试、连续监测、许可证计算和燃料记录 | 物质；区室；浓度；气体流量；时长；燃料量；因子来源 | 优先实测排放；否则采用与采集活动数据关联的批准计算 | kg | 按监测计划和月度计算 | 与产品输出相同期间 | 每个现场燃烧、印刷、涂层及治理源 | 分物质计算并核对运行小时 | 实验室报告；监测仪校准；许可因子；计算表 |
-| `cp_refrigerant_records` | `bag_conversion_finishing` | 每种制冷剂损失 | 制冷剂维护和库存记录 | 制冷剂身份；期初充注；采购；添加；回收；期末充注 | 对每种制冷剂作年度或活动期库存平衡 | kg | 每次维护事件，年度核对 | 与产品输出相同期间 | 全部纳入冷却系统 | 损失等于期初库存加采购减回收和期末库存，并与维护记录核对 | 技师记录；钢瓶称重；设备台账 |
-| `cp_packaging_records` | `bag_conversion_finishing` | 每种可拆卸出厂包装投入 | 装箱单和材料发料记录 | 包装身份；发料质量；退回质量；所包装产品质量；装运 id | 称量，或由经核验的单件质量和数量计算 | kg | 每批装运，按月核对 | 与产品输出相同期间 | 全部工厂大门出厂包装 | 分包装材料汇总并按产品净质量归一化 | 供应商规范；单件质量样本；装运核对 |
+| `cp_material_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 树脂、纤维、织物、缝线、薄膜和组件投入 | 地磅、收货、发料和库存记录 | 材料身份；供应商；批次；期初库存；收货；发料；期末库存；退回量；含水/调湿状态 | 通过库存移动和经校验秤核对发料质量。按精确材料身份汇总净消耗；合格产品核对后归一化 | kg | 每批次，按月核对 | 至少连续 12 个有代表性的月份，或完整生产活动期 | 声明数据集内所有受控生产线 | 每 1 kg 参考流 | 校准记录；供应商规范；批次追溯；库存核对 |
+| `cp_chemical_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 填料、色母料、批油、油墨和胶黏剂投入 | 批单、配方和发料记录 | 产品身份；配方；固含量；发料质量；回收可复用质量；期初和期末库存 | 称量或计量每种具体化学品产品。净消耗等于发料减回收可复用材料和库存变化 | kg | 每批次，按月核对 | 与产品输出相同期间 | 使用该化学品的每条受控生产线 | 每 1 kg 参考流 | 秤校准；安全/技术数据表；批次签核 |
+| `cp_energy_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 电力和每种燃料 | 电表、账单和设备小时记录 | 电表编号；期初/期末读数；燃料量；单位；热值；生产线小时；分配驱动因素 | 优先专用计量；否则核对账单总量和物理分配驱动因素。采用有文件依据的因子换算；各载能体分别保留；分配总量须等于设施记录 | kWh；MJ；Nm3 | 连续或按账单，按月核对 | 与产品输出相同期间 | 全部纳入设备和共享服务 | 每 1 kg 参考流 | 电表校准；账单；燃料证书；分配核对 |
+| `cp_water_steam_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 工艺水和外购蒸汽 | 计量、批次和供应商记录 | 水量；蒸汽质量；压力；温度；凝结水回收；回用；蒸发估算 | 专用计量，或以有文件依据的批配方与场址总量核对。水与蒸汽分别保留；核对进水与排水 | m3；kg | 每批次或连续，按月核对 | 与产品输出相同期间 | 全部纳入湿法、冷却和用汽工序 | 每 1 kg 参考流 | 仪表校准；供应商声明；水量平衡 |
+| `cp_output_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 中间产品和合格产品输出 | 生产及质量放行记录 | 产品 id；批次；毛质量；可拆卸包装质量；净质量；件数；废品质量；调湿状态 | 使用校准秤称量转移和合格输出。按精确产品规范汇总合格净质量；排除可拆卸包装 | kg；件 | 每批次 | 与投入记录相同期间 | 全部纳入生产线和检验点 | 每 1 kg 参考流 | 秤校准；放行证书；件数转质量样本 |
+| `cp_waste_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 除废水外的每项固体或液体废物 | 废物日志、容器称重和移交联单 | 废物身份；来源过程；毛重/皮重/净重；污染状态；去向；回收或处理路线 | 移交时称量每项废物流。按一种材料、污染状态和去向汇总；不得从投入净扣除 | kg | 每次移交，按月核对 | 与产品输出相同期间 | 全部纳入过程和储存点 | 每 1 kg 参考流 | 秤校准；移交联单；承包商收据 |
+| `cp_wastewater_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 每项废水流 | 流量计、批次排放和处理记录 | 来源过程；体积；适用密度；处理移交；监测组成 | 在处理边界计量排放或记录批次体积。按组成和接收处理方式汇总；与水量平衡核对 | m3；kg | 连续或按批次，按月核对 | 与产品输出相同期间 | 全部纳入湿法和清洗工序 | 每 1 kg 参考流 | 仪表校准；采样记录；处理收据 |
+| `cp_direct_emission_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | 每项直接空气排放 | 烟道测试、连续监测、许可证计算和燃料记录 | 物质；区室；浓度；气体流量；时长；燃料量；因子来源 | 优先实测排放；否则采用与采集活动数据关联的批准计算。分物质计算并核对运行小时 | kg | 按监测计划和月度计算 | 与产品输出相同期间 | 每个现场燃烧、印刷、涂层及治理源 | 每 1 kg 参考流 | 实验室报告；监测仪校准；许可因子；计算表 |
+| `cp_refrigerant_records` | `bag_conversion_finishing` | 每种制冷剂损失 | 制冷剂维护和库存记录 | 制冷剂身份；期初充注；采购；添加；回收；期末充注 | 对每种制冷剂作年度或活动期库存平衡。损失等于期初库存加采购减回收和期末库存，并与维护记录核对 | kg | 每次维护事件，年度核对 | 与产品输出相同期间 | 全部纳入冷却系统 | 每 1 kg 参考流 | 技师记录；钢瓶称重；设备台账 |
+| `cp_packaging_records` | `bag_conversion_finishing` | 每种可拆卸出厂包装投入 | 装箱单和材料发料记录 | 包装身份；发料质量；退回质量；所包装产品质量；装运 id | 称量，或由经核验的单件质量和数量计算。分包装材料汇总并按产品净质量归一化 | kg | 每批装运，按月核对 | 与产品输出相同期间 | 全部工厂大门出厂包装 | 每 1 kg 参考流 | 供应商规范；单件质量样本；装运核对 |
 | `cp_quality_test_records` | `bag_conversion_finishing` | 产品合格性和限定信息 | 规范、测试及检验记录 | 子类；容量；尺寸；质量；织法；缝口；强度；涂层；内衬；起吊组件；标识；结果 | 采用声明的产品特定标准和抽样方案 | 声明的试验单位 | 每个生产批次 | 与产品输出相同期间 | 全部放行产品 | 将每项合格质量链接至通过或已处置的批次 | 试验报告；设备校准；放行授权 |
 
 ### 计算规则
@@ -810,6 +848,7 @@ PP 或 HDPE 织物边角料及不合格聚烯烃袋须与天然纤维废物分�
 | `calc_fuel_emissions` | 现场燃烧 | 直接排放 = 采集的燃料活动量 × 有文件依据的场址、供应商或权威排放因子；每种物质和燃料分别计算。 | 燃料量；热值换算；排放因子 | 直接物质排放 | `eu-textiles-bref-2023` |
 | `calc_refrigerant_loss` | 冷却系统 | 制冷剂损失 = 期初充注 + 采购/添加 - 回收量 - 期末充注，并与维护事件核对。 | 制冷剂库存和维护记录 | 一种制冷剂排放到空气的损失 | `eu-pef-2021` |
 | `calc_net_product_mass` | 参考产品 | 产品净质量 = 放行毛质量 - 可拆卸出厂包装质量；永久连接的内衬和配件保留在产品质量中。 | 毛质量；包装质量；构造记录 | 合格参考产品净质量 | `iso-23560-2015`; `iso-21898-2024` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

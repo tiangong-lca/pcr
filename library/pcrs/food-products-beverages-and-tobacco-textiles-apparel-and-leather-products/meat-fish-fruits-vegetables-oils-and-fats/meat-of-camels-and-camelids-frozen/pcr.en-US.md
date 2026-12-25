@@ -35,11 +35,11 @@ Fresh or chilled camel or camelid meat, edible offal, non-edible offal sold as a
 | How much | 1 kg net qualified frozen product |
 | How well | Product conforms to the facility release specification and applicable food-safety requirements, with species, product form, bone status, frozen state, and dispatch temperature declared |
 | How long or cycle | One production batch through facility-gate release; pre-cooling, freezing, and frozen-storage duration are declared |
-| reference_flow_link | 75e4eb25-986c-4684-ad73-33ba3528f571 |
+| reference_flow_link | `reference_frozen_camelid_meat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net qualified frozen product, excluding packaging mass |
+| Reference amount | 1 |
 | Reference product flow | Meat of camels and camelids, frozen `75e4eb25-986c-4684-ad73-33ba3528f571` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Fresh or chilled camel or camelid meat, edible offal, non-edible offal sold as a
 | Required qualifiers | camelid species; whole carcass, quarter, cut, or trimming; bone-in or boneless state; fat and trim specification; frozen state; freezing method and profile; dispatch and storage temperature; packaging or bulk configuration; net product mass excluding packaging; facility and batch; evidence excluding fresh or chilled product; evidence excluding edible offal |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent package field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — 75e4eb25-986c-4684-ad73-33ba3528f571
+
+Quantity basis — 1 kg net qualified frozen product, excluding packaging mass
 
 ## 4. Measurement and Unit Rules
 
@@ -114,7 +118,7 @@ Live dromedary camel is the single dromedary camel received alive crossing into 
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -129,7 +133,7 @@ Live Bactrian camel is the single bactrian camel received alive crossing into th
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -144,7 +148,7 @@ Live llama is the single llama received alive crossing into the Camelid receipt 
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -159,7 +163,7 @@ Live alpaca is the single alpaca received alive crossing into the Camelid receip
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -174,7 +178,7 @@ Process water is the single holding drinking water crossing into the Camelid rec
 - Amount rule: Record process water volume from a dedicated meter, tank record, or documented allocation of a shared calibrated meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
@@ -189,7 +193,7 @@ Electricity, medium voltage is the single holding-area grid electricity crossing
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
@@ -212,7 +216,7 @@ Accepted dromedary camel is the single accepted dromedary camel leaving the Came
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -227,7 +231,7 @@ Accepted Bactrian camel is the single accepted bactrian camel leaving the Cameli
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -242,7 +246,7 @@ Accepted llama is the single accepted llama leaving the Camelid receipt and hold
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -257,7 +261,7 @@ Accepted alpaca is the single accepted alpaca leaving the Camelid receipt and ho
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_animal_mass`
@@ -274,7 +278,7 @@ Dead-on-arrival dromedary camel carcass is the single dead-on-arrival dromedary 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_waste_records`
@@ -289,7 +293,7 @@ Dead-on-arrival Bactrian camel carcass is the single dead-on-arrival bactrian ca
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_waste_records`
@@ -304,7 +308,7 @@ Dead-on-arrival llama carcass is the single dead-on-arrival llama carcass waste 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_waste_records`
@@ -319,7 +323,7 @@ Dead-on-arrival alpaca carcass is the single dead-on-arrival alpaca carcass wast
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_waste_records`
@@ -334,7 +338,7 @@ Camelid manure is the single camelid manure waste leaving the Camelid receipt an
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_waste_records`
@@ -349,7 +353,7 @@ Holding-area wash wastewater is the single holding-area wash wastewater leaving 
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_waste_records`
@@ -372,7 +376,7 @@ Accepted dromedary camel is the single accepted dromedary camel input crossing i
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_animal_mass`
@@ -387,7 +391,7 @@ Accepted Bactrian camel is the single accepted bactrian camel input crossing int
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_animal_mass`
@@ -402,7 +406,7 @@ Accepted llama is the single accepted llama input crossing into the Slaughter, b
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_animal_mass`
@@ -417,7 +421,7 @@ Accepted alpaca is the single accepted alpaca input crossing into the Slaughter,
 - Amount rule: Record net live mass from calibrated weighbridge or platform-scale records after excluding transport equipment tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_animal_mass`
@@ -432,7 +436,7 @@ Process water is the single slaughter process water crossing into the Slaughter,
 - Amount rule: Record process water volume from a dedicated meter, tank record, or documented allocation of a shared calibrated meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -447,7 +451,7 @@ Electricity, medium voltage is the single slaughter-stage grid electricity cross
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -462,7 +466,7 @@ Steam, purchased is the single slaughter-stage purchased steam crossing into the
 - Amount rule: Record purchased steam delivered to this stage from a steam meter or supplier record, net of documented condensate-return treatment where relevant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -477,7 +481,7 @@ Hot water, purchased is the single slaughter-stage purchased hot water crossing 
 - Amount rule: Record purchased hot-water heat delivered to this stage from calibrated flow and temperature records or a supplier heat meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -492,7 +496,7 @@ Natural gas is the single slaughter-stage natural gas crossing into the Slaughte
 - Amount rule: Record natural-gas volume assigned to this stage from a calibrated fuel meter or reconciled supplier invoice.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -507,7 +511,7 @@ Diesel fuel is the single slaughter-stage diesel crossing into the Slaughter, bl
 - Amount rule: Record diesel consumed by this stage from tank issue, purchase, and closing-stock records using the measured mass or documented density conversion.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -522,7 +526,7 @@ Liquefied petroleum gas is the single slaughter-stage liquefied petroleum gas cr
 - Amount rule: Record liquefied-petroleum-gas consumption assigned to this stage from cylinder, tank, purchase, and stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -545,7 +549,7 @@ Skinned eviscerated dromedary camel carcass is the single skinned eviscerated dr
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_output_mass`
@@ -560,7 +564,7 @@ Skinned eviscerated Bactrian camel carcass is the single skinned eviscerated bac
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_output_mass`
@@ -575,7 +579,7 @@ Skinned eviscerated llama carcass is the single skinned eviscerated llama carcas
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_output_mass`
@@ -590,7 +594,7 @@ Skinned eviscerated alpaca carcass is the single skinned eviscerated alpaca carc
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_output_mass`
@@ -605,7 +609,7 @@ Camelid blood is the single recovered camelid blood co-product leaving the Slaug
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproduct_mass`
@@ -620,7 +624,7 @@ Raw camelid hide is the single recovered raw camelid hide co-product leaving the
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproduct_mass`
@@ -635,7 +639,7 @@ Camelid liver is the single recovered camelid liver co-product leaving the Slaug
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproduct_mass`
@@ -650,7 +654,7 @@ Camelid heart is the single recovered camelid heart co-product leaving the Slaug
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproduct_mass`
@@ -665,7 +669,7 @@ Camelid kidney is the single recovered camelid kidney co-product leaving the Sla
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproduct_mass`
@@ -680,7 +684,7 @@ Camelid fat is the single recovered camelid fat co-product leaving the Slaughter
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproduct_mass`
@@ -695,7 +699,7 @@ Camelid head is the single recovered camelid head co-product leaving the Slaught
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_coproduct_mass`
@@ -712,7 +716,7 @@ Discarded camelid blood is the single discarded camelid blood waste leaving the 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -727,7 +731,7 @@ Discarded raw camelid hide is the single discarded raw camelid hide waste leavin
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -742,7 +746,7 @@ Discarded camelid liver is the single discarded camelid liver waste leaving the 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -757,7 +761,7 @@ Discarded camelid heart is the single discarded camelid heart waste leaving the 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -772,7 +776,7 @@ Discarded camelid kidney is the single discarded camelid kidney waste leaving th
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -787,7 +791,7 @@ Discarded camelid fat is the single discarded camelid fat waste leaving the Slau
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -802,7 +806,7 @@ Discarded camelid head is the single discarded camelid head waste leaving the Sl
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -817,7 +821,7 @@ Camelid lung tissue is the single camelid lung tissue waste leaving the Slaughte
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -832,7 +836,7 @@ Camelid spleen tissue is the single camelid spleen tissue waste leaving the Slau
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -847,7 +851,7 @@ Camelid stomach tissue is the single camelid stomach tissue waste leaving the Sl
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -862,7 +866,7 @@ Camelid intestinal tissue is the single camelid intestinal tissue waste leaving 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -877,7 +881,7 @@ Camelid stomach contents is the single camelid stomach contents waste leaving th
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -892,7 +896,7 @@ Camelid intestinal contents is the single camelid intestinal contents waste leav
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -907,7 +911,7 @@ Condemned camelid carcass is the single condemned camelid carcass waste leaving 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_mass`
@@ -922,7 +926,7 @@ High-organic-load slaughter wastewater is the single high-organic-load slaughter
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -939,7 +943,7 @@ Carbon dioxide, fossil, to air is the single slaughter fossil carbon-dioxide emi
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_combustion_emissions`
@@ -954,7 +958,7 @@ Nitrogen oxides, to air is the single slaughter nitrogen-oxide emission leaving 
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_combustion_emissions`
@@ -969,7 +973,7 @@ Sulfur dioxide, to air is the single slaughter sulfur-dioxide emission leaving t
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_combustion_emissions`
@@ -984,7 +988,7 @@ Particulate matter, < 2.5 µm, to air is the single slaughter fine-particulate e
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_combustion_emissions`
@@ -999,7 +1003,7 @@ Particulate matter, 2.5-10 µm, to air is the single slaughter coarse-particulat
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_combustion_emissions`
@@ -1020,7 +1024,7 @@ Skinned eviscerated dromedary camel carcass is the single dromedary carcass inpu
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_input_mass`
@@ -1035,7 +1039,7 @@ Skinned eviscerated Bactrian camel carcass is the single bactrian carcass input 
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_input_mass`
@@ -1050,7 +1054,7 @@ Skinned eviscerated llama carcass is the single llama carcass input crossing int
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_input_mass`
@@ -1065,7 +1069,7 @@ Skinned eviscerated alpaca carcass is the single alpaca carcass input crossing i
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_input_mass`
@@ -1080,7 +1084,7 @@ Process water is the single dressing process water crossing into the Carcass dre
 - Amount rule: Record process water volume from a dedicated meter, tank record, or documented allocation of a shared calibrated meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_utilities`
@@ -1095,7 +1099,7 @@ Electricity, medium voltage is the single dressing-stage grid electricity crossi
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_utilities`
@@ -1118,7 +1122,7 @@ Dressed dromedary camel carcass is the single dressed dromedary carcass leaving 
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1133,7 +1137,7 @@ Dressed Bactrian camel carcass is the single dressed bactrian carcass leaving th
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1148,7 +1152,7 @@ Dressed llama carcass is the single dressed llama carcass leaving the Carcass dr
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1163,7 +1167,7 @@ Dressed alpaca carcass is the single dressed alpaca carcass leaving the Carcass 
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1178,7 +1182,7 @@ Camelid loin meat is the single camelid loin meat leaving the Carcass dressing a
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1193,7 +1197,7 @@ Camelid shoulder meat is the single camelid shoulder meat leaving the Carcass dr
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1208,7 +1212,7 @@ Camelid leg meat is the single camelid leg meat leaving the Carcass dressing and
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1223,7 +1227,7 @@ Camelid rib meat is the single camelid rib meat leaving the Carcass dressing and
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1238,7 +1242,7 @@ Camelid meat trimmings is the single camelid meat trimmings leaving the Carcass 
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_output_mass`
@@ -1253,7 +1257,7 @@ Recovered camelid bone is the single recovered camelid bone co-product leaving t
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_coproduct_mass`
@@ -1268,7 +1272,7 @@ Recovered separated camelid fat is the single recovered separated camelid fat co
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_coproduct_mass`
@@ -1285,7 +1289,7 @@ Discarded camelid bone is the single discarded camelid bone waste leaving the Ca
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_waste_records`
@@ -1300,7 +1304,7 @@ Discarded separated camelid fat is the single discarded separated camelid fat wa
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_waste_records`
@@ -1315,7 +1319,7 @@ Condemned camelid meat is the single condemned camelid meat waste leaving the Ca
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_waste_records`
@@ -1330,7 +1334,7 @@ Carcass dressing wastewater is the single carcass dressing wastewater leaving th
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_waste_records`
@@ -1353,7 +1357,7 @@ Dressed dromedary camel carcass is the single dressed dromedary carcass input cr
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1368,7 +1372,7 @@ Dressed Bactrian camel carcass is the single dressed bactrian carcass input cros
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1383,7 +1387,7 @@ Dressed llama carcass is the single dressed llama carcass input crossing into th
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1398,7 +1402,7 @@ Dressed alpaca carcass is the single dressed alpaca carcass input crossing into 
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1413,7 +1417,7 @@ Camelid loin meat is the single camelid loin input crossing into the Pre-cooling
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1428,7 +1432,7 @@ Camelid shoulder meat is the single camelid shoulder input crossing into the Pre
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1443,7 +1447,7 @@ Camelid leg meat is the single camelid leg input crossing into the Pre-cooling a
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1458,7 +1462,7 @@ Camelid rib meat is the single camelid rib input crossing into the Pre-cooling a
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1473,7 +1477,7 @@ Camelid meat trimmings is the single camelid meat-trimming input crossing into t
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_input_mass`
@@ -1488,7 +1492,7 @@ Process water is the single pre-cooling process water crossing into the Pre-cool
 - Amount rule: Record process water volume from a dedicated meter, tank record, or documented allocation of a shared calibrated meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_utilities`
@@ -1503,7 +1507,7 @@ Ice is the single pre-cooling ice crossing into the Pre-cooling and freezing for
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_utilities`
@@ -1518,7 +1522,7 @@ Electricity, medium voltage is the single pre-cooling grid electricity crossing 
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_utilities`
@@ -1533,7 +1537,7 @@ Electricity, medium voltage is the single freezing-stage grid electricity crossi
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_utilities`
@@ -1548,7 +1552,7 @@ Ammonia refrigerant R-717 is the single ammonia refrigerant make-up crossing int
 - Amount rule: Record refrigerant make-up mass from cylinder weighing, purchase, recovery, transfer, and equipment service records for this specific substance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_refrigerant_records`
@@ -1563,7 +1567,7 @@ Ammonia refrigerant R-717 is the single ammonia refrigerant make-up crossing int
 - Amount rule: Record refrigerant make-up mass from cylinder weighing, purchase, recovery, transfer, and equipment service records for this specific substance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_refrigerant_records`
@@ -1578,7 +1582,7 @@ Carbon dioxide refrigerant R-744 is the single r-744 refrigerant make-up crossin
 - Amount rule: Record refrigerant make-up mass from cylinder weighing, purchase, recovery, transfer, and equipment service records for this specific substance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_refrigerant_records`
@@ -1601,7 +1605,7 @@ Frozen dromedary camel carcass is the single frozen dromedary carcass leaving th
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1616,7 +1620,7 @@ Frozen Bactrian camel carcass is the single frozen bactrian carcass leaving the 
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1631,7 +1635,7 @@ Frozen llama carcass is the single frozen llama carcass leaving the Pre-cooling 
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1646,7 +1650,7 @@ Frozen alpaca carcass is the single frozen alpaca carcass leaving the Pre-coolin
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1661,7 +1665,7 @@ Frozen camelid loin meat is the single frozen camelid loin leaving the Pre-cooli
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1676,7 +1680,7 @@ Frozen camelid shoulder meat is the single frozen camelid shoulder leaving the P
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1691,7 +1695,7 @@ Frozen camelid leg meat is the single frozen camelid leg leaving the Pre-cooling
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1706,7 +1710,7 @@ Frozen camelid rib meat is the single frozen camelid rib leaving the Pre-cooling
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1721,7 +1725,7 @@ Frozen camelid meat trimmings is the single frozen camelid meat trimmings leavin
 - Amount rule: Record net output mass from calibrated scales and batch production records; classify each mass lot once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_output_mass`
@@ -1738,7 +1742,7 @@ Pre-cooling wastewater is the single pre-cooling wastewater leaving the Pre-cool
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_waste_records`
@@ -1753,7 +1757,7 @@ Defrost wastewater is the single defrost wastewater leaving the Pre-cooling and 
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_waste_records`
@@ -1768,7 +1772,7 @@ Waste refrigeration compressor oil is the single waste refrigeration compressor 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_waste_records`
@@ -1785,7 +1789,7 @@ Ammonia, to air is the single ammonia refrigerant emission leaving the Pre-cooli
 - Amount rule: Calculate this single refrigerant emission by substance-specific inventory mass balance or direct service-loss records; do not combine another refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_refrigerant_records`
@@ -1800,7 +1804,7 @@ Ammonia, to air is the single ammonia refrigerant emission leaving the Pre-cooli
 - Amount rule: Calculate this single refrigerant emission by substance-specific inventory mass balance or direct service-loss records; do not combine another refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_refrigerant_records`
@@ -1815,7 +1819,7 @@ Carbon dioxide, fossil, to air is the single fossil r-744 carbon-dioxide emissio
 - Amount rule: Calculate this single refrigerant emission by substance-specific inventory mass balance or direct service-loss records; do not combine another refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_refrigerant_records`
@@ -1830,7 +1834,7 @@ Carbon dioxide, biogenic, to air is the single biogenic r-744 carbon-dioxide emi
 - Amount rule: Calculate this single refrigerant emission by substance-specific inventory mass balance or direct service-loss records; do not combine another refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_refrigerant_records`
@@ -1851,7 +1855,7 @@ Frozen dromedary camel carcass is the single frozen dromedary carcass input cros
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1866,7 +1870,7 @@ Frozen Bactrian camel carcass is the single frozen bactrian carcass input crossi
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1881,7 +1885,7 @@ Frozen llama carcass is the single frozen llama carcass input crossing into the 
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1896,7 +1900,7 @@ Frozen alpaca carcass is the single frozen alpaca carcass input crossing into th
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1911,7 +1915,7 @@ Frozen camelid loin meat is the single frozen camelid loin input crossing into t
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1926,7 +1930,7 @@ Frozen camelid shoulder meat is the single frozen camelid shoulder input crossin
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1941,7 +1945,7 @@ Frozen camelid leg meat is the single frozen camelid leg input crossing into the
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1956,7 +1960,7 @@ Frozen camelid rib meat is the single frozen camelid rib input crossing into the
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1971,7 +1975,7 @@ Frozen camelid meat trimmings is the single frozen camelid meat-trimming input c
 - Amount rule: Record the net transferred mass from calibrated scales and batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_mass`
@@ -1986,7 +1990,7 @@ Electricity, medium voltage is the single packaging-stage grid electricity cross
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_energy`
@@ -2001,7 +2005,7 @@ Electricity, medium voltage is the single frozen-storage grid electricity crossi
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_energy`
@@ -2016,7 +2020,7 @@ Linear low-density polyethylene film is the single linear-low-density-polyethyle
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2031,7 +2035,7 @@ High-density polyethylene liner is the single high-density-polyethylene liner cr
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2046,7 +2050,7 @@ Polyamide film is the single polyamide film crossing into the Packaging and froz
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2061,7 +2065,7 @@ Paper label is the single paper label crossing into the Packaging and frozen sto
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2076,7 +2080,7 @@ Corrugated fibreboard box is the single corrugated fibreboard box crossing into 
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2091,7 +2095,7 @@ Polypropylene strap is the single polypropylene strap crossing into the Packagin
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2106,7 +2110,7 @@ High-density polyethylene reusable crate is the single reusable high-density-pol
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2121,7 +2125,7 @@ Wooden pallet is the single reusable wooden pallet crossing into the Packaging a
 - Amount rule: Record the net mass of this single packaging component issued to qualified product, including documented replacement consumption for reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2136,7 +2140,7 @@ Carbon dioxide, solid is the single dry-ice cooling input crossing into the Pack
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2151,7 +2155,7 @@ Nitrogen gas is the single nitrogen protective-gas input crossing into the Packa
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -2169,12 +2173,14 @@ Nitrogen gas is the single nitrogen protective-gas input crossing into the Packa
 
 Meat of camels and camelids, frozen is the sole reference product leaving the foreground system. The amount is fixed at 1 kg net qualified frozen meat, with packaging mass excluded.
 
+Output measurement — Set the reference output to exactly 1 kg net qualified frozen product; packaging mass is excluded.
+
 - Selected flow: Meat of camels and camelids, frozen `75e4eb25-986c-4684-ad73-33ba3528f571`
 - Flow property / unit: Mass / kg
-- Amount rule: Set the reference output to exactly 1 kg net qualified frozen product; packaging mass is excluded.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-21137`; `eu-pef-2021-2279`
@@ -2190,7 +2196,7 @@ Off-spec frozen camelid meat is the single off-spec frozen camelid meat waste le
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2205,7 +2211,7 @@ Waste linear low-density polyethylene film is the single waste linear-low-densit
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2220,7 +2226,7 @@ Waste high-density polyethylene liner is the single waste high-density-polyethyl
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2235,7 +2241,7 @@ Waste polyamide film is the single waste polyamide film leaving the Packaging an
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2250,7 +2256,7 @@ Waste paper label is the single waste paper label leaving the Packaging and froz
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2265,7 +2271,7 @@ Waste corrugated fibreboard box is the single waste corrugated fibreboard box le
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2280,7 +2286,7 @@ Waste polypropylene strap is the single waste polypropylene strap leaving the Pa
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2295,7 +2301,7 @@ Waste high-density polyethylene crate is the single waste high-density-polyethyl
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2310,7 +2316,7 @@ Waste wooden pallet is the single waste wooden pallet leaving the Packaging and 
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2325,7 +2331,7 @@ Packaging-area wash wastewater is the single packaging-area wash wastewater leav
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -2342,7 +2348,7 @@ Carbon dioxide, fossil, to air is the single fossil dry-ice carbon-dioxide emiss
 - Amount rule: Calculate this single gas emission from the corresponding material balance or a direct calibrated measurement, retaining its declared origin and compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_records`
@@ -2357,7 +2363,7 @@ Carbon dioxide, biogenic, to air is the single biogenic dry-ice carbon-dioxide e
 - Amount rule: Calculate this single gas emission from the corresponding material balance or a direct calibrated measurement, retaining its declared origin and compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_records`
@@ -2372,7 +2378,7 @@ Nitrogen, to air is the single protective nitrogen emission leaving the Packagin
 - Amount rule: Calculate this single gas emission from the corresponding material balance or a direct calibrated measurement, retaining its declared origin and compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_gas_records`
@@ -2393,7 +2399,7 @@ Process water is the single sanitation process water crossing into the Cleaning 
 - Amount rule: Record process water volume from a dedicated meter, tank record, or documented allocation of a shared calibrated meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -2408,7 +2414,7 @@ Electricity, medium voltage is the single sanitation grid electricity crossing i
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -2423,7 +2429,7 @@ Steam, purchased is the single sanitation purchased steam crossing into the Clea
 - Amount rule: Record purchased steam delivered to this stage from a steam meter or supplier record, net of documented condensate-return treatment where relevant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -2438,7 +2444,7 @@ Hot water, purchased is the single sanitation purchased hot water crossing into 
 - Amount rule: Record purchased hot-water heat delivered to this stage from calibrated flow and temperature records or a supplier heat meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -2453,7 +2459,7 @@ Natural gas is the single sanitation natural gas crossing into the Cleaning and 
 - Amount rule: Record natural-gas volume assigned to this stage from a calibrated fuel meter or reconciled supplier invoice.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -2468,7 +2474,7 @@ Diesel fuel is the single sanitation diesel crossing into the Cleaning and disin
 - Amount rule: Record diesel consumed by this stage from tank issue, purchase, and closing-stock records using the measured mass or documented density conversion.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -2483,7 +2489,7 @@ Liquefied petroleum gas is the single sanitation liquefied petroleum gas crossin
 - Amount rule: Record liquefied-petroleum-gas consumption assigned to this stage from cylinder, tank, purchase, and stock records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -2498,7 +2504,7 @@ Sodium hydroxide is the single sodium-hydroxide cleaner crossing into the Cleani
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemical_records`
@@ -2513,7 +2519,7 @@ Nitric acid is the single nitric-acid cleaner crossing into the Cleaning and dis
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemical_records`
@@ -2528,7 +2534,7 @@ Phosphoric acid is the single phosphoric-acid cleaner crossing into the Cleaning
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemical_records`
@@ -2543,7 +2549,7 @@ Peracetic acid is the single peracetic-acid disinfectant crossing into the Clean
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemical_records`
@@ -2558,7 +2564,7 @@ Sodium hypochlorite is the single sodium-hypochlorite disinfectant crossing into
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemical_records`
@@ -2573,7 +2579,7 @@ Benzalkonium chloride is the single benzalkonium-chloride disinfectant crossing 
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_chemical_records`
@@ -2598,7 +2604,7 @@ Sodium-hydroxide sanitation wastewater is the single sodium-hydroxide sanitation
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2613,7 +2619,7 @@ Nitric-acid sanitation wastewater is the single nitric-acid sanitation wastewate
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2628,7 +2634,7 @@ Phosphoric-acid sanitation wastewater is the single phosphoric-acid sanitation w
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2643,7 +2649,7 @@ Peracetic-acid sanitation wastewater is the single peracetic-acid sanitation was
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2658,7 +2664,7 @@ Sodium-hypochlorite sanitation wastewater is the single sodium-hypochlorite sani
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2673,7 +2679,7 @@ Benzalkonium-chloride sanitation wastewater is the single benzalkonium-chloride 
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2688,7 +2694,7 @@ Final-rinse sanitation wastewater is the single final-rinse sanitation wastewate
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2703,7 +2709,7 @@ Facility floor sweepings is the single facility floor sweepings waste leaving th
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_records`
@@ -2720,7 +2726,7 @@ Carbon dioxide, fossil, to air is the single sanitation fossil carbon-dioxide em
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_combustion_emissions`
@@ -2735,7 +2741,7 @@ Nitrogen oxides, to air is the single sanitation nitrogen-oxide emission leaving
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_combustion_emissions`
@@ -2750,7 +2756,7 @@ Sulfur dioxide, to air is the single sanitation sulfur-dioxide emission leaving 
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_combustion_emissions`
@@ -2765,7 +2771,7 @@ Particulate matter, < 2.5 µm, to air is the single sanitation fine-particulate 
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_combustion_emissions`
@@ -2780,7 +2786,7 @@ Particulate matter, 2.5-10 µm, to air is the single sanitation coarse-particula
 - Amount rule: Calculate this single air emission from the separately collected fuel quantity and a documented facility-specific factor, stack measurement, or legally reported result; no default factor is prescribed here.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_combustion_emissions`
@@ -2801,7 +2807,7 @@ Electricity, medium voltage is the single wastewater-treatment grid electricity 
 - Amount rule: Record stage electricity from a dedicated submeter; if a shared meter is used, apply a documented time, load, or throughput allocation without combining another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumable_records`
@@ -2816,7 +2822,7 @@ Ferric chloride is the single ferric-chloride coagulant crossing into the On-sit
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumable_records`
@@ -2831,7 +2837,7 @@ Anionic polyacrylamide is the single anionic-polyacrylamide flocculant crossing 
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumable_records`
@@ -2846,7 +2852,7 @@ Sodium hydroxide is the single wastewater-treatment sodium hydroxide crossing in
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumable_records`
@@ -2861,7 +2867,7 @@ Sulfuric acid is the single wastewater-treatment sulfuric acid crossing into the
 - Amount rule: Record the net mass issued to this stage from chemical inventory, dosing, purchase, and return records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumable_records`
@@ -2876,7 +2882,7 @@ Process water is the single polymer make-up water crossing into the On-site wast
 - Amount rule: Record process water volume from a dedicated meter, tank record, or documented allocation of a shared calibrated meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_consumable_records`
@@ -2893,7 +2899,7 @@ Holding-area wash wastewater is the single holding-area wash wastewater influent
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -2908,7 +2914,7 @@ High-organic-load slaughter wastewater is the single high-organic-load slaughter
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -2923,7 +2929,7 @@ Carcass dressing wastewater is the single carcass dressing wastewater influent c
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -2938,7 +2944,7 @@ Pre-cooling wastewater is the single pre-cooling wastewater influent crossing in
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -2953,7 +2959,7 @@ Defrost wastewater is the single defrost wastewater influent crossing into the O
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -2968,7 +2974,7 @@ Packaging-area wash wastewater is the single packaging-area wash wastewater infl
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -2983,7 +2989,7 @@ Sodium-hydroxide sanitation wastewater is the single sodium-hydroxide sanitation
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -2998,7 +3004,7 @@ Nitric-acid sanitation wastewater is the single nitric-acid sanitation wastewate
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -3013,7 +3019,7 @@ Phosphoric-acid sanitation wastewater is the single phosphoric-acid sanitation w
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -3028,7 +3034,7 @@ Peracetic-acid sanitation wastewater is the single peracetic-acid sanitation was
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -3043,7 +3049,7 @@ Sodium-hypochlorite sanitation wastewater is the single sodium-hypochlorite sani
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -3058,7 +3064,7 @@ Benzalkonium-chloride sanitation wastewater is the single benzalkonium-chloride 
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -3073,7 +3079,7 @@ Final-rinse sanitation wastewater is the single final-rinse sanitation wastewate
 - Amount rule: Record this wastewater stream separately from a dedicated flow meter, tank record, or documented hydraulic allocation before mixing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_influent_records`
@@ -3094,7 +3100,7 @@ Recovered wastewater grease is the single recovered wastewater grease co-product
 - Amount rule: Record the net recovered mass from calibrated scales and destination records; use this product output only when the material has a documented beneficial use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_output_records`
@@ -3111,7 +3117,7 @@ Wastewater screenings is the single wastewater screenings waste leaving the On-s
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_output_records`
@@ -3126,7 +3132,7 @@ Dissolved-air-flotation sludge is the single dissolved-air-flotation sludge wast
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_output_records`
@@ -3141,7 +3147,7 @@ Biological wastewater sludge is the single biological wastewater sludge waste le
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_output_records`
@@ -3156,7 +3162,7 @@ Discarded wastewater grease is the single discarded wastewater grease leaving th
 - Amount rule: Record the net waste mass from calibrated container weighing, waste logs, and destination records; do not also report the same mass as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_output_records`
@@ -3173,7 +3179,7 @@ Treated wastewater effluent, to surface water is the single treated effluent dis
 - Amount rule: Record treated effluent volume from the final discharge meter for the same reporting period as pollutant measurements.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3188,7 +3194,7 @@ Biochemical oxygen demand, 5-day, to water is the single five-day biochemical-ox
 - Amount rule: Calculate this single water emission from measured effluent volume and a representative measured concentration for the same discharge period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3203,7 +3209,7 @@ Chemical oxygen demand, to water is the single chemical-oxygen-demand discharge 
 - Amount rule: Calculate this single water emission from measured effluent volume and a representative measured concentration for the same discharge period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3218,7 +3224,7 @@ Total suspended solids, to water is the single total-suspended-solids discharge 
 - Amount rule: Calculate this single water emission from measured effluent volume and a representative measured concentration for the same discharge period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3233,7 +3239,7 @@ Nitrogen, total, to water is the single total-nitrogen discharge leaving the On-
 - Amount rule: Calculate this single water emission from measured effluent volume and a representative measured concentration for the same discharge period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3248,7 +3254,7 @@ Phosphorus, total, to water is the single total-phosphorus discharge leaving the
 - Amount rule: Calculate this single water emission from measured effluent volume and a representative measured concentration for the same discharge period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3263,7 +3269,7 @@ Chloride, to water is the single chloride discharge leaving the On-site wastewat
 - Amount rule: Calculate this single water emission from measured effluent volume and a representative measured concentration for the same discharge period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3278,7 +3284,7 @@ Ammonium, to water is the single ammonium discharge leaving the On-site wastewat
 - Amount rule: Calculate this single water emission from measured effluent volume and a representative measured concentration for the same discharge period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_discharge_records`
@@ -3293,7 +3299,7 @@ Methane, biogenic, to air is the single biogenic methane emission leaving the On
 - Amount rule: Calculate this single gas emission from the corresponding material balance or a direct calibrated measurement, retaining its declared origin and compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_emission_records`
@@ -3308,7 +3314,7 @@ Carbon dioxide, biogenic, to air is the single biogenic carbon-dioxide emission 
 - Amount rule: Calculate this single gas emission from the corresponding material balance or a direct calibrated measurement, retaining its declared origin and compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_emission_records`
@@ -3323,7 +3329,7 @@ Nitrous oxide, to air is the single nitrous-oxide emission leaving the On-site w
 - Amount rule: Calculate this single gas emission from the corresponding material balance or a direct calibrated measurement, retaining its declared origin and compartment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualified frozen camel or camelid meat at the facility gate, excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_emission_records`
@@ -3341,44 +3347,46 @@ Nitrous oxide, to air is the single nitrous-oxide emission leaving the On-site w
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_animal_mass` | `camelid_receipt_and_holding` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_receipt_utilities` | `camelid_receipt_and_holding` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
-| `cp_receipt_waste_records` | `camelid_receipt_and_holding` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
-| `cp_slaughter_animal_mass` | `slaughter_bleeding_skinning_evisceration` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_slaughter_utilities` | `slaughter_bleeding_skinning_evisceration` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
-| `cp_slaughter_output_mass` | `slaughter_bleeding_skinning_evisceration` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_slaughter_coproduct_mass` | `slaughter_bleeding_skinning_evisceration` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_slaughter_waste_mass` | `slaughter_bleeding_skinning_evisceration` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
-| `cp_slaughter_wastewater` | `slaughter_bleeding_skinning_evisceration` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
-| `cp_slaughter_combustion_emissions` | `slaughter_bleeding_skinning_evisceration` | Single combustion emission to air | Fuel record, stack result, facility factor, and calculation record | row_id; fuel_row_id; fuel_quantity; fuel_unit; factor_or_measurement; factor_unit; source_reference; calculated_mass; reporting_period | Use the separately collected fuel quantity with a documented facility-specific factor or direct stack result for this pollutant only. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Fuel reconciliation; stack report or factor evidence; calculation worksheet; reviewer sign-off |
-| `cp_dressing_input_mass` | `carcass_dressing_and_cutting` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_dressing_utilities` | `carcass_dressing_and_cutting` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
-| `cp_dressing_output_mass` | `carcass_dressing_and_cutting` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_dressing_coproduct_mass` | `carcass_dressing_and_cutting` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_dressing_waste_records` | `carcass_dressing_and_cutting` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
-| `cp_freezing_input_mass` | `precooling_and_freezing` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_freezing_utilities` | `precooling_and_freezing` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
-| `cp_freezing_refrigerant_records` | `precooling_and_freezing` | Substance-specific refrigerant make-up or emission | Cylinder weighing, purchase, recovery, transfer, and service record | row_id; refrigerant_substance; opening_inventory; purchases; recovered_mass; transferred_mass; closing_inventory; direct_loss; unit; equipment_id | Maintain a separate mass balance for each refrigerant substance and reconcile it to service and recovery records. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Cylinder-scale calibration; service logs; purchase invoices; recovery certificates; mass-balance worksheet |
-| `cp_freezing_output_mass` | `precooling_and_freezing` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_freezing_waste_records` | `precooling_and_freezing` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
-| `cp_packaging_product_mass` | `packaging_and_frozen_storage` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
-| `cp_packaging_energy` | `packaging_and_frozen_storage` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
-| `cp_packaging_material_records` | `packaging_and_frozen_storage` | Single chemical, treatment consumable, packaging component, or protective material | Inventory issue, dosing, purchase, return, and batch record | row_id; material_identity; concentration_or_grade; opening_stock; purchases; issued_mass; returned_mass; closing_stock; unit; batch_id | Reconcile each named material independently from purchase and stock records and link the net issued quantity to the applicable production batch. | kg, m3, kWh, or MJ as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Invoice; stock ledger; dosing record; material specification; batch issue record |
-| `cp_packaging_waste_records` | `packaging_and_frozen_storage` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
-| `cp_packaging_gas_records` | `packaging_and_frozen_storage` | Single named gas emission to air | Material-balance, direct measurement, and calculation record | row_id; source_material_row_id; input_mass; recovered_mass; retained_mass; emitted_mass; origin; compartment; reporting_period | Calculate or measure each gas separately, retaining origin and compartment and reconciling it to the corresponding material input or treatment activity. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Material-balance worksheet; calibrated measurement; supplier origin evidence; calculation review |
-| `cp_sanitation_utilities` | `cleaning_and_disinfection` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
-| `cp_sanitation_chemical_records` | `cleaning_and_disinfection` | Single chemical, treatment consumable, packaging component, or protective material | Inventory issue, dosing, purchase, return, and batch record | row_id; material_identity; concentration_or_grade; opening_stock; purchases; issued_mass; returned_mass; closing_stock; unit; batch_id | Reconcile each named material independently from purchase and stock records and link the net issued quantity to the applicable production batch. | kg, m3, kWh, or MJ as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Invoice; stock ledger; dosing record; material specification; batch issue record |
-| `cp_sanitation_wastewater_records` | `cleaning_and_disinfection` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
-| `cp_sanitation_combustion_emissions` | `cleaning_and_disinfection` | Single combustion emission to air | Fuel record, stack result, facility factor, and calculation record | row_id; fuel_row_id; fuel_quantity; fuel_unit; factor_or_measurement; factor_unit; source_reference; calculated_mass; reporting_period | Use the separately collected fuel quantity with a documented facility-specific factor or direct stack result for this pollutant only. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Fuel reconciliation; stack report or factor evidence; calculation worksheet; reviewer sign-off |
-| `cp_wwt_consumable_records` | `onsite_wastewater_treatment` | Single chemical, treatment consumable, packaging component, or protective material | Inventory issue, dosing, purchase, return, and batch record | row_id; material_identity; concentration_or_grade; opening_stock; purchases; issued_mass; returned_mass; closing_stock; unit; batch_id | Reconcile each named material independently from purchase and stock records and link the net issued quantity to the applicable production batch. | kg, m3, kWh, or MJ as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Invoice; stock ledger; dosing record; material specification; batch issue record |
-| `cp_wwt_influent_records` | `onsite_wastewater_treatment` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
-| `cp_wwt_output_records` | `onsite_wastewater_treatment` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
-| `cp_wwt_discharge_records` | `onsite_wastewater_treatment` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
-| `cp_wwt_air_emission_records` | `onsite_wastewater_treatment` | Single named gas emission to air | Material-balance, direct measurement, and calculation record | row_id; source_material_row_id; input_mass; recovered_mass; retained_mass; emitted_mass; origin; compartment; reporting_period | Calculate or measure each gas separately, retaining origin and compartment and reconciling it to the corresponding material input or treatment activity. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | Material-balance worksheet; calibrated measurement; supplier origin evidence; calculation review |
+| `cp_receipt_animal_mass` | `camelid_receipt_and_holding` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_receipt_utilities` | `camelid_receipt_and_holding` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
+| `cp_receipt_waste_records` | `camelid_receipt_and_holding` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
+| `cp_slaughter_animal_mass` | `slaughter_bleeding_skinning_evisceration` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_slaughter_utilities` | `slaughter_bleeding_skinning_evisceration` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
+| `cp_slaughter_output_mass` | `slaughter_bleeding_skinning_evisceration` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_slaughter_coproduct_mass` | `slaughter_bleeding_skinning_evisceration` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_slaughter_waste_mass` | `slaughter_bleeding_skinning_evisceration` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
+| `cp_slaughter_wastewater` | `slaughter_bleeding_skinning_evisceration` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
+| `cp_slaughter_combustion_emissions` | `slaughter_bleeding_skinning_evisceration` | Single combustion emission to air | Fuel record, stack result, facility factor, and calculation record | row_id; fuel_row_id; fuel_quantity; fuel_unit; factor_or_measurement; factor_unit; source_reference; calculated_mass; reporting_period | Use the separately collected fuel quantity with a documented facility-specific factor or direct stack result for this pollutant only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Fuel reconciliation; stack report or factor evidence; calculation worksheet; reviewer sign-off |
+| `cp_dressing_input_mass` | `carcass_dressing_and_cutting` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_dressing_utilities` | `carcass_dressing_and_cutting` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
+| `cp_dressing_output_mass` | `carcass_dressing_and_cutting` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_dressing_coproduct_mass` | `carcass_dressing_and_cutting` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_dressing_waste_records` | `carcass_dressing_and_cutting` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
+| `cp_freezing_input_mass` | `precooling_and_freezing` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_freezing_utilities` | `precooling_and_freezing` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
+| `cp_freezing_refrigerant_records` | `precooling_and_freezing` | Substance-specific refrigerant make-up or emission | Cylinder weighing, purchase, recovery, transfer, and service record | row_id; refrigerant_substance; opening_inventory; purchases; recovered_mass; transferred_mass; closing_inventory; direct_loss; unit; equipment_id | Maintain a separate mass balance for each refrigerant substance and reconcile it to service and recovery records. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Cylinder-scale calibration; service logs; purchase invoices; recovery certificates; mass-balance worksheet |
+| `cp_freezing_output_mass` | `precooling_and_freezing` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_freezing_waste_records` | `precooling_and_freezing` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
+| `cp_packaging_product_mass` | `packaging_and_frozen_storage` | Species-specific or material-specific mass exchange | Weighbridge, calibrated scale, and batch mass record | row_id; species_or_material; batch_id; gross_mass; tare_mass; net_mass; unit; scale_id; timestamp | Capture gross and tare mass on calibrated equipment, calculate net mass, and reconcile input, output, co-product, and reject lots by batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale calibration; weigh tickets; batch ledger; mass-balance reconciliation |
+| `cp_packaging_energy` | `packaging_and_frozen_storage` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
+| `cp_packaging_material_records` | `packaging_and_frozen_storage` | Single chemical, treatment consumable, packaging component, or protective material | Inventory issue, dosing, purchase, return, and batch record | row_id; material_identity; concentration_or_grade; opening_stock; purchases; issued_mass; returned_mass; closing_stock; unit; batch_id | Reconcile each named material independently from purchase and stock records and link the net issued quantity to the applicable production batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg, m3, kWh, or MJ as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Invoice; stock ledger; dosing record; material specification; batch issue record |
+| `cp_packaging_waste_records` | `packaging_and_frozen_storage` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
+| `cp_packaging_gas_records` | `packaging_and_frozen_storage` | Single named gas emission to air | Material-balance, direct measurement, and calculation record | row_id; source_material_row_id; input_mass; recovered_mass; retained_mass; emitted_mass; origin; compartment; reporting_period | Calculate or measure each gas separately, retaining origin and compartment and reconciling it to the corresponding material input or treatment activity. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Material-balance worksheet; calibrated measurement; supplier origin evidence; calculation review |
+| `cp_sanitation_utilities` | `cleaning_and_disinfection` | Single water, electricity, heat, or fuel exchange | Meter, invoice, tank, cylinder, and allocation record | row_id; meter_or_stock_id; opening_reading; closing_reading; delivered_quantity; return_quantity; unit; allocation_driver; batch_id | Read each carrier separately; reconcile purchases and stocks; document any shared-meter allocation before normalization. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3, kWh, MJ, or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; supplier invoice; stock reconciliation; allocation worksheet |
+| `cp_sanitation_chemical_records` | `cleaning_and_disinfection` | Single chemical, treatment consumable, packaging component, or protective material | Inventory issue, dosing, purchase, return, and batch record | row_id; material_identity; concentration_or_grade; opening_stock; purchases; issued_mass; returned_mass; closing_stock; unit; batch_id | Reconcile each named material independently from purchase and stock records and link the net issued quantity to the applicable production batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg, m3, kWh, or MJ as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Invoice; stock ledger; dosing record; material specification; batch issue record |
+| `cp_sanitation_wastewater_records` | `cleaning_and_disinfection` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
+| `cp_sanitation_combustion_emissions` | `cleaning_and_disinfection` | Single combustion emission to air | Fuel record, stack result, facility factor, and calculation record | row_id; fuel_row_id; fuel_quantity; fuel_unit; factor_or_measurement; factor_unit; source_reference; calculated_mass; reporting_period | Use the separately collected fuel quantity with a documented facility-specific factor or direct stack result for this pollutant only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Fuel reconciliation; stack report or factor evidence; calculation worksheet; reviewer sign-off |
+| `cp_wwt_consumable_records` | `onsite_wastewater_treatment` | Single chemical, treatment consumable, packaging component, or protective material | Inventory issue, dosing, purchase, return, and batch record | row_id; material_identity; concentration_or_grade; opening_stock; purchases; issued_mass; returned_mass; closing_stock; unit; batch_id | Reconcile each named material independently from purchase and stock records and link the net issued quantity to the applicable production batch. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg, m3, kWh, or MJ as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Invoice; stock ledger; dosing record; material specification; batch issue record |
+| `cp_wwt_influent_records` | `onsite_wastewater_treatment` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
+| `cp_wwt_output_records` | `onsite_wastewater_treatment` | Single named waste, wastewater, sludge, grease, or reject exchange | Waste scale, flow-meter, container, manifest, and destination record | row_id; batch_id; container_id; gross_quantity; tare_quantity; net_quantity; unit; destination; classification; timestamp | Measure each named stream before mixing where feasible and retain its classification and destination; report recovered product and waste once only. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg or m3 as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Scale or meter calibration; waste manifest; destination receipt; mass or water balance |
+| `cp_wwt_discharge_records` | `onsite_wastewater_treatment` | Single named wastewater stream or discharge parameter | Flow-meter, composite-sample, laboratory, and discharge record | row_id; sampling_point; start_time; end_time; effluent_volume; concentration; analyte; unit; laboratory_method; detection_limit | Measure stream volume separately and pair representative concentration results with the same reporting period and discharge point. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | m3 or kg as declared by the card | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Meter calibration; sampling plan; laboratory report; chain of custody; discharge log |
+| `cp_wwt_air_emission_records` | `onsite_wastewater_treatment` | Single named gas emission to air | Material-balance, direct measurement, and calculation record | row_id; source_material_row_id; input_mass; recovered_mass; retained_mass; emitted_mass; origin; compartment; reporting_period | Calculate or measure each gas separately, retaining origin and compartment and reconciling it to the corresponding material input or treatment activity. Sum only records assigned to this process and row_id, prevent double counting, then normalize to net qualified reference-product mass. | kg | Per batch with reporting-period reconciliation | Continuous over the declared foreground reporting period | Foreground facility | per 1 kg reference flow | Material-balance worksheet; calibrated measurement; supplier origin evidence; calculation review |
 
 ### Calculation Rules
 

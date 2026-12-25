@@ -35,11 +35,11 @@ Detector modules, sensor modules, bare detectors, replacement parts, accessories
 | How much | 1 kg net finished instrument, excluding transport and sales packaging |
 | How well | Complete and operational in the declared configuration; accepted against the manufacturer's test plan and the declared application-specific calibration and performance requirements |
 | How long or cycle | Output produced during the declared reporting period or production campaign |
-| reference_flow_link | `finished_instrument_output` in process `calibration_and_performance_verification` |
+| reference_flow_link | `finished_instrument_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Instruments and apparatus for measuring or detecting ionizing radiations `0144e43c-eb28-46f2-be33-804023379cf1` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Detector modules, sensor modules, bare detectors, replacement parts, accessories
 | Required qualifiers | product model or family; detector principle; radiation type; measured quantity; rated measurement or detection range; portable, installed, or integrated configuration; application or performance class; included probes, accessories, batteries, and software; production geography and site; calibration and performance standards used; calibration configuration and reference radiation or source; net instrument mass; firmware or software version where integral |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `finished_instrument_output` in process `calibration_and_performance_verification`
 
 ## 4. Measurement and Unit Rules
 
@@ -102,13 +104,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record every material, part, gas, scintillator, semiconductor element, optical component, electrode, housing, seal, and purchased sensor element that becomes part of an in-house detector or sensor subassembly. Select exact Tiangong product flows during foreground package construction.
 
+Source basis — per kg conforming detector or sensor subassembly transferred to final assembly.
+
 - Selected flow: Site- and technology-specific detector materials and parts
 - Flow property / unit: Mass / kg, with item-to-mass conversion where necessary
 - Amount rule: measured issued quantity minus documented unused return, by material or part
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming detector or sensor subassembly transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
 
@@ -116,13 +120,15 @@ Record every material, part, gas, scintillator, semiconductor element, optical c
 
 Record metered or technically allocated electricity and other utilities used for detector fabrication, filling, encapsulation, cleaning, and in-process testing.
 
+Source basis — per kg conforming detector or sensor subassembly transferred to final assembly.
+
 - Selected flow: Site-specific electricity and utility product flows
 - Flow property / unit: Carrier-specific energy property / metered unit
 - Amount rule: metered process consumption or allocated shared-meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming detector or sensor subassembly transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
 
@@ -138,13 +144,15 @@ Record metered or technically allocated electricity and other utilities used for
 
 Record the measured mass of detector or sensor subassemblies released to final assembly. This intermediate output is not the complete-instrument reference product.
 
+Source basis — per kg conforming detector or sensor subassembly transferred to final assembly.
+
 - Selected flow: Technology-specific detector or sensor subassembly product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming subassembly mass released to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming detector or sensor subassembly transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 
@@ -154,13 +162,15 @@ Record the measured mass of detector or sensor subassemblies released to final a
 
 Record rejected sensor elements, off-specification detector materials, contaminated wipes, spent process chemicals, and other wastes separately by treatment route and regulatory classification.
 
+Source basis — per kg conforming detector or sensor subassembly transferred to final assembly.
+
 - Selected flow: Site-specific waste flows by material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste shipment, container, or production-log quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming detector or sensor subassembly transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
 
@@ -170,13 +180,15 @@ Record rejected sensor elements, off-specification detector materials, contamina
 
 Record measured or permit-calculated releases to air, water, or soil from in-house detector production, including any controlled releases associated with technology-specific gases or chemicals; do not infer emissions from purchased material mass alone.
 
+Source basis — per kg conforming detector or sensor subassembly transferred to final assembly.
+
 - Selected flow: Site-specific elementary flows
 - Flow property / unit: Flow-specific property / reporting unit
 - Amount rule: measured release or calculation from monitored activity using a documented method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming detector or sensor subassembly transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
 
@@ -190,13 +202,15 @@ Record measured or permit-calculated releases to air, water, or soil from in-hou
 
 Record purchased printed boards, semiconductors, passive components, connectors, displays, solder, flux, coatings, cleaning agents, and other electronics materials. If bare printed-circuit boards are manufactured in-house, separately record cleaning, surface preparation, plating, masking, and etching inputs and wastes.
 
+Source basis — per kg conforming electronics transferred to final assembly.
+
 - Selected flow: Site-specific electronic-component and process-material product flows
 - Flow property / unit: Mass / kg or item count converted with measured component mass
 - Amount rule: measured issued quantity minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming electronics transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
 - Sources: `us-epa-pcb-pollution-prevention-1990`
@@ -205,13 +219,15 @@ Record purchased printed boards, semiconductors, passive components, connectors,
 
 Record metered or technically allocated energy used for board manufacture or population, soldering, cleaning, coating, and electronics testing.
 
+Source basis — per kg conforming electronics transferred to final assembly.
+
 - Selected flow: Site-specific electricity and utility product flows
 - Flow property / unit: Carrier-specific energy property / metered unit
 - Amount rule: metered process consumption or allocated shared-meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming electronics transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
 
@@ -227,13 +243,15 @@ Record metered or technically allocated energy used for board manufacture or pop
 
 Record the measured mass of electronics released to final instrument assembly.
 
+Source basis — per kg conforming electronics transferred to final assembly.
+
 - Selected flow: Product-specific electronics assembly flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming electronics mass released to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming electronics transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 
@@ -243,13 +261,15 @@ Record the measured mass of electronics released to final instrument assembly.
 
 Record rejected boards and components, solder and flux residues, spent plating or etching solutions, rinsewater, and other wastes generated by operations inside the foreground boundary.
 
+Source basis — per kg conforming electronics transferred to final assembly.
+
 - Selected flow: Site-specific waste and wastewater flows by treatment route
 - Flow property / unit: Mass / kg or wastewater volume with measured density when converted to mass
 - Amount rule: measured waste shipment, bath replacement, wastewater meter, or production-log quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming electronics transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
 - Sources: `us-epa-pcb-pollution-prevention-1990`
@@ -260,13 +280,15 @@ Record rejected boards and components, solder and flux residues, spent plating o
 
 Record measured or permit-calculated air, water, and soil releases from in-house board manufacture, soldering, cleaning, coating, and related treatment systems.
 
+Source basis — per kg conforming electronics transferred to final assembly.
+
 - Selected flow: Site-specific elementary flows
 - Flow property / unit: Flow-specific property / reporting unit
 - Amount rule: measured release or documented calculation from monitored activity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming electronics transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
 - Sources: `us-epa-pcb-pollution-prevention-1990`
@@ -281,13 +303,15 @@ Record measured or permit-calculated air, water, and soil releases from in-house
 
 Record metals, polymers, glass, shielding materials, fasteners, coatings, plating chemicals, cleaning agents, and purchased mechanical parts used in in-house forming, machining, moulding, and finishing.
 
+Source basis — per kg conforming enclosure and mechanical parts transferred to final assembly.
+
 - Selected flow: Site-specific material and process-chemical product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued quantity minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming enclosure and mechanical parts transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
 
@@ -295,13 +319,15 @@ Record metals, polymers, glass, shielding materials, fasteners, coatings, platin
 
 Record metered or technically allocated electricity, fuel, compressed air, water, and other utilities used in in-house mechanical production and finishing.
 
+Source basis — per kg conforming enclosure and mechanical parts transferred to final assembly.
+
 - Selected flow: Site-specific energy and utility product flows
 - Flow property / unit: Carrier-specific property / metered unit
 - Amount rule: metered process consumption or allocated shared-meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming enclosure and mechanical parts transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
 
@@ -317,13 +343,15 @@ Record metered or technically allocated electricity, fuel, compressed air, water
 
 Record the measured mass of enclosure and mechanical parts released to final assembly.
 
+Source basis — per kg conforming enclosure and mechanical parts transferred to final assembly.
+
 - Selected flow: Product-specific enclosure and mechanical-parts flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming part mass released to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming enclosure and mechanical parts transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 
@@ -333,13 +361,15 @@ Record the measured mass of enclosure and mechanical parts released to final ass
 
 Record metal and polymer scrap, spent abrasive and finishing media, spent baths, sludge, rinsewater, and other wastes separately by material and treatment route.
 
+Source basis — per kg conforming enclosure and mechanical parts transferred to final assembly.
+
 - Selected flow: Site-specific waste and wastewater flows by treatment route
 - Flow property / unit: Mass / kg or wastewater volume with measured density when converted to mass
 - Amount rule: measured waste shipment, bath replacement, wastewater meter, or production-log quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming enclosure and mechanical parts transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
 
@@ -349,13 +379,15 @@ Record metal and polymer scrap, spent abrasive and finishing media, spent baths,
 
 Record measured or permit-calculated releases from machining, moulding, coating, plating, cleaning, and onsite treatment.
 
+Source basis — per kg conforming enclosure and mechanical parts transferred to final assembly.
+
 - Selected flow: Site-specific elementary flows
 - Flow property / unit: Flow-specific property / reporting unit
 - Amount rule: measured release or documented calculation from monitored activity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming enclosure and mechanical parts transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
 
@@ -369,13 +401,15 @@ Record measured or permit-calculated releases from machining, moulding, coating,
 
 Record all purchased and in-house subassemblies and components incorporated into the delivered configuration, including detector assemblies, electronics, enclosure, display, battery or power supply, probes, cables, fasteners, and included accessories. A purchased radiation detector module is an input, not the complete-instrument reference flow.
 
+Source basis — per kg assembled instrument transferred to calibration and performance verification.
+
 - Selected flow: Product-specific component and subassembly product flows
 - Flow property / unit: Mass / kg or item count converted with measured component mass
 - Amount rule: measured issued quantity minus unused return, reconciled to the as-built bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled instrument transferred to calibration and performance verification
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
 - Sources: `eu-rohs-2011-65-consolidated-2021`; `iec-61010-1-2010-amd1-2016`
@@ -384,13 +418,15 @@ Record all purchased and in-house subassemblies and components incorporated into
 
 Record metered or technically allocated energy used for assembly, cleaning, software or firmware loading, configuration, and in-process checks.
 
+Source basis — per kg assembled instrument transferred to calibration and performance verification.
+
 - Selected flow: Site-specific electricity and utility product flows
 - Flow property / unit: Carrier-specific energy property / metered unit
 - Amount rule: metered process consumption or allocated shared-meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled instrument transferred to calibration and performance verification
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
 
@@ -406,13 +442,15 @@ Record metered or technically allocated energy used for assembly, cleaning, soft
 
 Record the measured net mass of assembled instruments transferred to calibration and performance verification.
 
+Source basis — per kg assembled instrument transferred to calibration and performance verification.
+
 - Selected flow: Product-specific assembled instrument intermediate flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net assembled instrument mass transferred to calibration and performance verification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled instrument transferred to calibration and performance verification
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 
@@ -422,13 +460,15 @@ Record the measured net mass of assembled instruments transferred to calibration
 
 Record rejected components, damaged assemblies, consumables, and incoming component packaging separately by material and treatment route. Rework retained inside the site is tracked without double counting it as both waste and a new input.
 
+Source basis — per kg assembled instrument transferred to calibration and performance verification.
+
 - Selected flow: Site-specific waste flows by material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste shipment or production-log quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled instrument transferred to calibration and performance verification
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
 
@@ -449,7 +489,7 @@ Record assembled instruments entering calibration and performance verification, 
 - Amount rule: measured net mass entering calibration and verification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_calibration_records`
@@ -463,7 +503,7 @@ Record electricity and other utilities attributable to source warm-up or field g
 - Amount rule: metered test consumption or technically allocated facility consumption based on test time and equipment load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_calibration_records`
@@ -478,7 +518,7 @@ Record replaceable fixtures, phantoms or source holders, gases, cleaning materia
 - Amount rule: measured consumption or documented service quantity attributable to the tested production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_calibration_records`
@@ -496,12 +536,14 @@ Record replaceable fixtures, phantoms or source holders, gases, cleaning materia
 
 This is the quantitative reference. Record accepted instruments only after completion of the declared calibration, function, safety, and application-specific performance checks.
 
+Output measurement — measured net accepted instrument mass, normalized to exactly 1 kg.
+
 - Selected flow: Instruments and apparatus for measuring or detecting ionizing radiations `0144e43c-eb28-46f2-be33-804023379cf1`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: measured net accepted instrument mass, normalized to exactly 1 kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg net accepted finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_production_output_records`
@@ -516,7 +558,7 @@ Track failed instruments returned to rework without treating the internal transf
 - Amount rule: measured mass or count converted with measured model-specific mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_calibration_records`
@@ -532,7 +574,7 @@ Record scrapped instruments, rejected parts, spent batteries, damaged sources or
 - Amount rule: measured waste shipment or test-log quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
@@ -548,7 +590,7 @@ Record only monitored or permit-calculated material releases to air, water, or s
 - Amount rule: measured release or documented regulatory calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emission_records`
@@ -568,7 +610,7 @@ Record the accepted net instrument without adding packaging mass to the referenc
 - Amount rule: measured net accepted instrument mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -582,7 +624,7 @@ Record cartons, cases, cushioning, films, pallets, labels, manuals, desiccants, 
 - Amount rule: measured packaging material issued to accepted products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -597,7 +639,7 @@ Record metered or allocated electricity and fuel used for packaging.
 - Amount rule: metered packaging consumption or allocated shared-meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utility_records`
@@ -619,7 +661,7 @@ Record the accepted instrument and its packaging as separate quantities. The ref
 - Amount rule: exactly 1 kg net accepted instrument plus separately reported packaging mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg net accepted finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -635,7 +677,7 @@ Record offcuts, damaged packaging, release liners, and other packaging-process w
 - Amount rule: measured packaging waste quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted net finished instrument
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -657,12 +699,12 @@ Record offcuts, damaged packaging, release liners, and other packaging-process w
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_records` | `detector_subassembly_production`; `electronics_and_pcb_production`; `enclosure_and_mechanical_parts`; `final_instrument_assembly` | Materials, components, detector assemblies, electronics, enclosure parts, power systems, probes, cables, and accessories | ERP issue/return record, bill of materials, purchase record, batch sheet, weighing record | product_model; part_id; material_or_component; supplier; quantity_issued; quantity_returned; unit; measured_mass; included_configuration; lot; process_id | Reconcile issued-minus-returned quantities to the as-built bill of materials and convert item counts with measured part mass | native procurement unit and kg | Per lot or production order | Same reporting period as accepted output | Every included manufacturing site and outsourced step represented as foreground | Sum net consumed quantity by flow and process, then normalize with `calc_reference_normalization` | Approved bill of materials, scale calibration, lot trace, supplier declaration, and reconciliation record |
-| `cp_energy_utility_records` | all foreground processes | Electricity, fuel, compressed air, water, and purchased thermal energy | Meter, submeter, invoice, equipment power and operating-time log | meter_id; carrier; opening_reading; closing_reading; unit; process_id; equipment_id; operating_time; rated_or_measured_load; allocation_driver | Prefer process meters; otherwise allocate a shared meter with documented causal driver | carrier-specific metered unit | At least monthly and per campaign for intermittent high-load tests | Complete declared reporting period | Every included site | Sum by carrier and process, subtract documented non-production use, apply allocation, and normalize with `calc_reference_normalization` | Meter calibration or invoice, coverage reconciliation, allocation worksheet, and equipment-load evidence |
-| `cp_production_output_records` | all foreground processes | Conforming intermediate output and accepted finished output | Production release, quality release, count record, and calibrated weighing record | product_model; process_id; lot; quantity_count; gross_mass; tare; net_mass; acceptance_status; release_time | Weigh released output; convert counts only with same-model or documented production-weighted measured mass | kg and count | Per lot | Complete declared reporting period | Every included site | Sum accepted net output only; keep rejected and reworked quantities separate | Calibrated scale record, quality release, lot genealogy, and count-to-mass worksheet |
-| `cp_test_calibration_records` | `calibration_and_performance_verification` | Calibration, functional, safety, environmental, electromagnetic, mechanical, radiological, firmware, failed-test, and retest activity | Calibration certificate, test log, equipment log, source or field certificate, service record | product_model; serial_or_lot; detector; firmware; test_standard; test_method; measured_quantity; radiation_type; reference_source_or_field; source_certificate; test_equipment; result; acceptance_limit; pass_fail; test_time; energy; consumables; rework; retest | Capture every required test and calibration event and its attributable resources; preserve application-specific criteria | test-specific unit, hour, kWh, kg, and count | Per instrument or statistically justified production lot as required by the declared standard and test plan | Complete declared reporting period | Every calibration and test facility included | Aggregate attributable resources and failures by product model; normalize to accepted net output | Traceable calibration or source certificate, controlled procedure, test-equipment calibration, raw result, acceptance record, and retest history |
-| `cp_waste_emission_records` | all foreground processes | Solid and liquid waste, wastewater, and direct releases | Waste manifest, scale ticket, wastewater meter, laboratory analysis, stack or discharge monitor, permit calculation | process_id; waste_or_emission; quantity; unit; date; treatment_route; destination; measurement_method; calculation_factor; regulated_classification | Measure at source where possible; otherwise reconcile facility totals and allocate with a causal driver | flow-specific unit | Per shipment or monitoring interval | Complete declared reporting period | Every included site | Sum by flow, compartment, and treatment route; subtract only documented quantities outside scope; normalize to process output or reference flow | Manifest, meter calibration, laboratory report, permit method, factor source, and mass-balance reconciliation |
-| `cp_packaging_records` | `packaging` | Packaging materials, packaging waste, and gross-versus-net shipped mass | Packaging specification, issue record, weighing record, and waste record | product_model; packaging_material; reusable_status; quantity; unit; packaging_mass; net_instrument_mass; gross_shipped_mass; waste_mass | Weigh or obtain controlled packaging specification and reconcile net instrument plus packaging to gross shipped mass | kg and item count | Per packaging specification and production lot | Same reporting period as accepted output | Every included packaging site | Sum material-specific packaging per accepted product and normalize to 1 kg net instrument | Approved packaging specification, calibrated weighing record, reuse evidence, and gross-net reconciliation |
+| `cp_material_component_records` | `detector_subassembly_production`; `electronics_and_pcb_production`; `enclosure_and_mechanical_parts`; `final_instrument_assembly` | Materials, components, detector assemblies, electronics, enclosure parts, power systems, probes, cables, and accessories | ERP issue/return record, bill of materials, purchase record, batch sheet, weighing record | product_model; part_id; material_or_component; supplier; quantity_issued; quantity_returned; unit; measured_mass; included_configuration; lot; process_id | Reconcile issued-minus-returned quantities to the as-built bill of materials and convert item counts with measured part mass. Sum net consumed quantity by flow and process, then normalize with `calc_reference_normalization` | native procurement unit and kg | Per lot or production order | Same reporting period as accepted output | Every included manufacturing site and outsourced step represented as foreground | per 1 kg reference flow | Approved bill of materials, scale calibration, lot trace, supplier declaration, and reconciliation record |
+| `cp_energy_utility_records` | all foreground processes | Electricity, fuel, compressed air, water, and purchased thermal energy | Meter, submeter, invoice, equipment power and operating-time log | meter_id; carrier; opening_reading; closing_reading; unit; process_id; equipment_id; operating_time; rated_or_measured_load; allocation_driver | Prefer process meters; otherwise allocate a shared meter with documented causal driver. Sum by carrier and process, subtract documented non-production use, apply allocation, and normalize with `calc_reference_normalization` | carrier-specific metered unit | At least monthly and per campaign for intermittent high-load tests | Complete declared reporting period | Every included site | per 1 kg reference flow | Meter calibration or invoice, coverage reconciliation, allocation worksheet, and equipment-load evidence |
+| `cp_production_output_records` | all foreground processes | Conforming intermediate output and accepted finished output | Production release, quality release, count record, and calibrated weighing record | product_model; process_id; lot; quantity_count; gross_mass; tare; net_mass; acceptance_status; release_time | Weigh released output; convert counts only with same-model or documented production-weighted measured mass. Sum accepted net output only; keep rejected and reworked quantities separate | kg and count | Per lot | Complete declared reporting period | Every included site | per 1 kg reference flow | Calibrated scale record, quality release, lot genealogy, and count-to-mass worksheet |
+| `cp_test_calibration_records` | `calibration_and_performance_verification` | Calibration, functional, safety, environmental, electromagnetic, mechanical, radiological, firmware, failed-test, and retest activity | Calibration certificate, test log, equipment log, source or field certificate, service record | product_model; serial_or_lot; detector; firmware; test_standard; test_method; measured_quantity; radiation_type; reference_source_or_field; source_certificate; test_equipment; result; acceptance_limit; pass_fail; test_time; energy; consumables; rework; retest | Capture every required test and calibration event and its attributable resources; preserve application-specific criteria. Aggregate attributable resources and failures by product model; normalize to accepted net output | test-specific unit, hour, kWh, kg, and count | Per instrument or statistically justified production lot as required by the declared standard and test plan | Complete declared reporting period | Every calibration and test facility included | per 1 kg reference flow | Traceable calibration or source certificate, controlled procedure, test-equipment calibration, raw result, acceptance record, and retest history |
+| `cp_waste_emission_records` | all foreground processes | Solid and liquid waste, wastewater, and direct releases | Waste manifest, scale ticket, wastewater meter, laboratory analysis, stack or discharge monitor, permit calculation | process_id; waste_or_emission; quantity; unit; date; treatment_route; destination; measurement_method; calculation_factor; regulated_classification | Measure at source where possible; otherwise reconcile facility totals and allocate with a causal driver. Sum by flow, compartment, and treatment route; subtract only documented quantities outside scope; normalize to process output or reference flow | flow-specific unit | Per shipment or monitoring interval | Complete declared reporting period | Every included site | per 1 kg reference flow | Manifest, meter calibration, laboratory report, permit method, factor source, and mass-balance reconciliation |
+| `cp_packaging_records` | `packaging` | Packaging materials, packaging waste, and gross-versus-net shipped mass | Packaging specification, issue record, weighing record, and waste record | product_model; packaging_material; reusable_status; quantity; unit; packaging_mass; net_instrument_mass; gross_shipped_mass; waste_mass | Weigh or obtain controlled packaging specification and reconcile net instrument plus packaging to gross shipped mass. Sum material-specific packaging per accepted product and normalize to 1 kg net instrument | kg and item count | Per packaging specification and production lot | Same reporting period as accepted output | Every included packaging site | per 1 kg reference flow | Approved packaging specification, calibrated weighing record, reuse evidence, and gross-net reconciliation |
 
 ### Calculation Rules
 
@@ -673,6 +715,7 @@ Record offcuts, damaged packaging, release liners, and other packaging-process w
 | `calc_shared_energy` | Shared electricity and utility meters | attributable energy = total shared consumption × documented causal driver share; use equipment test or operating time multiplied by attributable load where direct submetering is unavailable | Metered shared consumption; equipment load; operating or test time; production records | Carrier-specific energy allocated to the product | `eu-pef-2021-2279` |
 | `calc_mass_reconciliation` | Bill of materials, intermediates, accepted product, rejects, waste, and returned unused material | Reconcile input mass with incorporated product mass, returned unused material, transferred intermediates, waste, and measured stock change; report the residual and its investigation without applying an invented acceptance tolerance | Material issue and return records; intermediate and finished output mass; waste mass; stock change | Material-specific mass-balance statement and unexplained residual |  |
 | `calc_packaging_separation` | Packaged output | gross shipped mass = net accepted instrument mass + included accessory mass already in product configuration + packaging mass; report net instrument and packaging separately | Net instrument mass; configuration record; material-specific packaging mass; gross shipment mass | 1 kg net reference product plus separate kg packaging flows | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

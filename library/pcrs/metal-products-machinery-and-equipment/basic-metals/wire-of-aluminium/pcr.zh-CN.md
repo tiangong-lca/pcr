@@ -41,7 +41,7 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 铝线 `89db8507-09bd-45f8-ba96-4e459058412c` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,12 +104,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 按合金、状态、供应商或内部来源及上游数据集，记录每批接收或一体化生产的铝线杆/拉丝坯。不得默认使用金属种类未指定或建筑型材候选作为铝输入。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：场址特定的铝或铝合金线杆/拉丝坯；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入前景路线的实测坯料净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -127,12 +129,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 在前景数据包中将水、清洗剂、酸洗剂、漂洗液、载体涂层及其他准备品记录为独立设施流；本流卡仅定义共同采集规则，不允许在最终清单中聚合。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：各项场址特定水和处理产品流；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量用水，以及每项供应产品的发票、批次单或储罐补加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_consumables`
@@ -158,12 +162,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 记录预处理后的实测中间品质量。该厂内转移用于闭合预处理质量平衡，不是外部共产品。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：已准备铝拉丝坯，厂内中间品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量，或输入质量减去实测预处理移除物后计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass`
@@ -183,12 +189,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 根据实际去向和组成，将废水、废槽液、氧化皮、污泥及捕集残渣分别表示为废物流或基本流。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：场址特定预处理废水、废槽液和残渣流；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测排放/处理记录加已收集残渣质量，并按废物去向拆分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -214,12 +222,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 纳入预处理时使用备料转移；否则使用实测接收拉丝坯。同一质量的两条路径互斥。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：已准备铝拉丝坯（厂内中间品），或有旁路记录的接收坯料
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入第一道拉制的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -237,12 +247,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 使用仪表或从设施总表向拉丝线分配的记录。构建数据包时选择地域和电压适当的 Tiangong 供应流。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：场址特定电力供应；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Energy / kWh
 - 数量规则：拉丝线实测电力，或有记录的设施电力分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
@@ -259,12 +271,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 分别记录每种润滑剂、皂剂、乳液和模具处理产品，包括补加和有记录的循环使用。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：场址特定拉丝润滑剂或模具处理产品；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：采购量加期初库存减期末库存，并扣除回收产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_consumables`
@@ -290,12 +304,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 记录末道拉制后、任何单独计量热处理或精整之前的质量。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：拉制铝线，厂内中间品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量，或进料质量减去实测拉丝废料和留样后计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass`
@@ -315,12 +331,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 按去向、厂内回用、外部回收、出售、处置和实测质量，分别记录清洁及受污染铝废料。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：场址特定铝拉丝废料；构建前景数据包时必须选择 Tiangong 废物流 UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开过程或返回一体化重熔工序的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -338,12 +356,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 按处理路线分别记录废润滑剂、滤饼和污染残渣，防止回收润滑剂同时被计作避免输入和废物输出。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：场址特定废润滑剂和污染残渣废物流；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测收集和处理转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -368,12 +388,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 只记录进入退火或其他热处理的质量；旁路线材直接转移至精整。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：拉制铝线，厂内中间品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按合金、目标状态、炉号和批次实测的热处理路线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -391,12 +413,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 为每种实测电力或燃料供应建立独立清单流。本采集卡不得作为聚合的混合能源流发布。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：各项场址特定电力和燃料供应；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Energy / MJ，并在适用时保留 kWh 仪表记录
 - 数量规则：炉或批次实测能量，或有记录的设施能量向处理质量分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
@@ -422,12 +446,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 记录热处理后实测合格线材，并单独记录热处理不合格品。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：热处理铝线，厂内中间品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -455,12 +481,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 每批只记录一条中间路线：采用热处理时记录热处理线材，否则记录有旁路说明的拉制线材。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：拉制或热处理铝线，厂内中间品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：带互斥路线标记的精整线实测输入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -478,12 +506,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 分别记录每种涂层、清洗剂、标识材料、卷盘、线轴、包材及其他一次性包装流。可回收载具不计入产品质量，并按研究约定建模。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：各项场址特定精整和包装产品流；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：批次记录和包装领用记录，扣除有记录的退回
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_consumables`
@@ -508,12 +538,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 这是唯一参考产品输出。它代表完整类别，不固定直径、合金、状态或最终用途；这些特征均为必需限定信息。
 
+产出计量　恰好 1,000 kg 可销售成品线材净质量。
+
 - 选定流：铝线 `89db8507-09bd-45f8-ba96-4e459058412c`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1,000 kg 可销售成品线材净质量
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`mass-balance-identity`; `astm-b211-b211m-19`; `astm-b230-b230m-22`
@@ -533,12 +565,14 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 将铝次品与包装及处理废物分开记录，包含质量、去向和任何返回厂内重熔的信息。
 
+原始记录基准　每 1,000 kg 可销售成品线材净质量。
+
 - 选定流：各项场址特定铝废料和非金属废物流；构建前景数据包时必须选择 Tiangong UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按去向实测的次品、留样和废物转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售成品线材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -565,14 +599,16 @@ ASTM B211/B211M-19 为轧制或冷加工铝及铝合金线提供产品属性背�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `stock_pretreatment`; `wire_drawing`; `heat_treatment`; `finishing_and_release` | 外部坯料、内部转移、可销售产品 | 地磅/秤单、生产订单、卷/批质量、库存移动 | timestamp; lot_id; alloy; temper/state; source/destination process; gross_mass; tare_mass; net_mass; route_flag; meter/scale_id | 经过校准的秤，并与生产和库存记录核对 | kg | 每批或每次转移 | 完整声明报告期 | 每条纳入的生产线和受运营控制的外包工序 | 按批次和过程汇总净质量；核对期初/期末在制品 | 校准记录；批次追溯；库存核对；不合格批次日志 |
-| `cp_consumables` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | 水、化学品、润滑剂、涂层、包装 | 仪表、发票、储罐液位、批次单、领退料记录 | product_id; supplier; quantity; unit; concentration; opening_stock; purchases; closing_stock; recovered_quantity; process_id | 优先直接计量；否则由可审计库存记录进行质量平衡计算 | kg，并保留以 m3 计量的原始记录 | 每批或每月 | 完整声明报告期 | 每条纳入的生产线和共享公用系统分配 | 产品数量 = 期初 + 采购 - 期末 - 有记录的回收；按实测因果驱动量分配共享用量 | 仪表校准；发票；批次单；库存核对；浓度证书 |
-| `cp_energy` | `wire_drawing`; `heat_treatment`; `finishing_and_release` | 电力和燃料 | 分表、公用事业账单、燃料领用、炉批日志 | meter_id; timestamp; energy_carrier; reading_start; reading_end; unit; line/furnace; treated_mass; allocation_driver | 优先直接分表；否则记录设施向生产线分配方法 | kWh 或 MJ，并保留源单位 | 连续、每批或每月 | 完整声明报告期 | 每条纳入生产线、炉及共享服务 | 扣除已核实的非生产用能，并按因果仪表、运行时间或处理质量分配共享能量 | 仪表校准；账单；运行小时日志；分配工作表 |
-| `cp_waste_outputs` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | 废料、废槽液、润滑剂、废水、污泥、包装废物 | 秤、联单、回收商收据、排放仪表、实验室记录 | waste_id; composition; alloy; contamination; mass/volume; destination; internal_return; recycler/treatment; date | 在产生或转移时计量并与联单核对 | kg，并保留废水原始 m3 | 每次转移或每批 | 完整声明报告期 | 所有纳入生产线和场内处理 | 按废物身份和去向汇总；单独核对内部铝返回 | 校准秤/仪表；签字联单；回收商收据；分析结果 |
+| `cp_material_mass` | `stock_pretreatment`; `wire_drawing`; `heat_treatment`; `finishing_and_release` | 外部坯料、内部转移、可销售产品 | 地磅/秤单、生产订单、卷/批质量、库存移动 | timestamp; lot_id; alloy; temper/state; source/destination process; gross_mass; tare_mass; net_mass; route_flag; meter/scale_id | 经过校准的秤，并与生产和库存记录核对。按批次和过程汇总净质量；核对期初/期末在制品 | kg | 每批或每次转移 | 完整声明报告期 | 每条纳入的生产线和受运营控制的外包工序 | 每 1000 kg 参考流 | 校准记录；批次追溯；库存核对；不合格批次日志 |
+| `cp_consumables` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | 水、化学品、润滑剂、涂层、包装 | 仪表、发票、储罐液位、批次单、领退料记录 | product_id; supplier; quantity; unit; concentration; opening_stock; purchases; closing_stock; recovered_quantity; process_id | 优先直接计量；否则由可审计库存记录进行质量平衡计算。产品数量 = 期初 + 采购 - 期末 - 有记录的回收；按实测因果驱动量分配共享用量 | kg，并保留以 m3 计量的原始记录 | 每批或每月 | 完整声明报告期 | 每条纳入的生产线和共享公用系统分配 | 每 1000 kg 参考流 | 仪表校准；发票；批次单；库存核对；浓度证书 |
+| `cp_energy` | `wire_drawing`; `heat_treatment`; `finishing_and_release` | 电力和燃料 | 分表、公用事业账单、燃料领用、炉批日志 | meter_id; timestamp; energy_carrier; reading_start; reading_end; unit; line/furnace; treated_mass; allocation_driver | 优先直接分表；否则记录设施向生产线分配方法。扣除已核实的非生产用能，并按因果仪表、运行时间或处理质量分配共享能量 | kWh 或 MJ，并保留源单位 | 连续、每批或每月 | 完整声明报告期 | 每条纳入生产线、炉及共享服务 | 每 1000 kg 参考流 | 仪表校准；账单；运行小时日志；分配工作表 |
+| `cp_waste_outputs` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | 废料、废槽液、润滑剂、废水、污泥、包装废物 | 秤、联单、回收商收据、排放仪表、实验室记录 | waste_id; composition; alloy; contamination; mass/volume; destination; internal_return; recycler/treatment; date | 在产生或转移时计量并与联单核对。按废物身份和去向汇总；单独核对内部铝返回 | kg，并保留废水原始 m3 | 每次转移或每批 | 完整声明报告期 | 所有纳入生产线和场内处理 | 每 1000 kg 参考流 | 校准秤/仪表；签字联单；回收商收据；分析结果 |
 | `cp_product_qualification` | `finishing_and_release` | 参考产品身份和符合性 | 材质证明、尺寸检验、拉伸/电气试验、放行记录 | lot_id; alloy; temper; shape; dimensions; tolerance; coating; application_grade; test_method; result; disposition | 按声明产品规范进行有记录的检验和放行 | 声明的试验单位 | 每个放行批次 | 完整声明报告期 | 每个参考产品批次 | 仅接受放行质量；将次品和留样保留在废物或在制品记录中 | 签字证书；仪器校准；放行授权；不合格日志 |
 
 ### 计算规则

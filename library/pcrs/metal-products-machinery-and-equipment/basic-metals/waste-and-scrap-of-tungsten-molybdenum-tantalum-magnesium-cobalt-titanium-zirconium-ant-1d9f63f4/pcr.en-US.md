@@ -33,11 +33,11 @@ The English CPC title spells antimony as “antinomy”; this PCR interprets tha
 | How much | 1 kg net mass of prepared saleable waste and scrap |
 | How well | Meets the declared metal or alloy grade and buyer, industry, or facility specification, with measured or documented moisture and foreign-material content |
 | How long or cycle | One completed preparation batch or dispatch lot at the facility gate; no service lifetime is assigned |
-| reference_flow_link | The normalized output `reference_scrap_output` from `grading_dispatch` |
+| reference_flow_link | `reference_scrap_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Prepared listed-metal waste and scrap |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The English CPC title spells antimony as “antinomy”; this PCR interprets tha
 | Required qualifiers | predominant listed metal or alloy and composition basis; new-scrap or post-consumer origin; source sector; physical form and particle-size class; grade or specification; gross, tare, net, moisture, and foreign-material basis; hazardous-component and depollution status; preparation route and equipment; facility geography; temporal coverage; delivery form and included packaging |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The normalized output `reference_scrap_output` from `grading_dispatch`
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ Electricity crosses the process boundary for weighing, analysis, conveyors, ligh
 - Amount rule: Metered electricity attributable to receiving, characterization, and sorting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_sorting`
@@ -117,7 +119,7 @@ This is the accepted incoming physical waste stream before foreground sorting or
 - Amount rule: Net accepted mass from gross and tare measurements, reconciled to lot inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_sorting`
@@ -138,7 +140,7 @@ This internal intermediate is the accepted listed-metal scrap after characteriza
 - Amount rule: Calculated sorted output mass from batch transfer records and measured inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_sorting`
@@ -163,7 +165,7 @@ This row transfers the measured sorting-stage intermediate only when mechanical 
 - Amount rule: Calculated interstage transfer into the included preparation route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mechanical_preparation`
@@ -178,7 +180,7 @@ Electricity crosses the boundary for the actually used cutting, shearing, shredd
 - Amount rule: Metered or submetered electricity for the included preparation campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_preparation`
@@ -193,7 +195,7 @@ Process water crosses the boundary only when the declared preparation route uses
 - Amount rule: Metered make-up water for the included wet-separation or dust-suppression route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_preparation`
@@ -216,7 +218,7 @@ This internal intermediate is the route-conditioned scrap after the included non
 - Amount rule: Calculated prepared output mass after measured residues and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mechanical_preparation`
@@ -233,7 +235,7 @@ Record the one physical non-metallic residue stream separated from the declared 
 - Amount rule: Weighed residue dispatched from or added to on-site inventory during the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_preparation`
@@ -248,7 +250,7 @@ Record separately the physically collected fines that still contain one or more 
 - Amount rule: Weighed fines dispatched from or added to on-site inventory during the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_preparation`
@@ -271,7 +273,7 @@ This interstage transfer is the prepared scrap supplied to final grading. When m
 - Amount rule: Calculated interstage transfer into the dispatch lot, including a documented process bypass when applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grading_dispatch`
@@ -286,7 +288,7 @@ Electricity crosses the boundary for final analysis, weighing, consolidation, co
 - Amount rule: Metered or allocated electricity attributable to the dispatch lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grading_dispatch`
@@ -304,12 +306,14 @@ Electricity crosses the boundary for final analysis, weighing, consolidation, co
 
 This is the only quantitative reference output. Normalize the complete foreground inventory to 1 kg net mass after final grade verification and retain the actual dispatch-lot mass as the unnormalized source record.
 
+Output measurement — Exactly 1 kg after normalization by `cr_reference_normalization`.
+
 - Selected flow: Prepared listed-metal waste and scrap
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg after normalization by `cr_reference_normalization`
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grading_dispatch`
@@ -331,13 +335,15 @@ This is the only quantitative reference output. Normalize the complete foregroun
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_sorting` | `receiving_sorting` | accepted input, electricity, and sorted transfer | scale tickets, acceptance record, composition or grade test, inventory log, electricity meter | lot id; supplier and origin; gross mass; tare mass; moisture basis; predominant metal or alloy; composition result; physical form; foreign material; hazardous-component status; acceptance decision; opening and closing inventory; meter start and end | Calibrated weighing plus documented sampling, analysis, inspection, lot tracking, and submeter or defensible meter allocation | kg; mass fraction; kWh or MJ | Every accepted lot and meter interval | At least one representative continuous 12-month period or the full campaign when shorter | All receiving and sorting operations supplying the declared product | Sum accepted and transferred net masses by homogeneous declared grade and route; reconcile inventory change; sum attributable electricity and normalize after final output is known | Scale and meter calibration; sampling plan; analytical method; acceptance checklist; lot ledger; inventory reconciliation |
-| `cp_mechanical_preparation` | `mechanical_preparation` | interstage input, electricity, water, prepared output, residue, and fines | batch transfer ticket, equipment meter, water meter, residue scale ticket, inventory log | batch id; route and equipment; input mass; output mass; residue mass; fines mass; opening and closing inventory; meter readings; water readings; recirculation state; destination | Weigh every material transfer; meter electricity and boundary-crossing make-up water for the included campaign | kg; kWh or MJ | Every preparation batch and meter interval | Same period as the represented dispatch lots | All included non-thermal mechanical preparation equipment | Reconcile input, outputs, residues, and inventory change by route; sum energy and make-up water; do not combine technologies before checking representativeness | Scale and meter calibration; route log; maintenance and downtime log; residue destination record; signed mass-balance review |
-| `cp_grading_dispatch` | `grading_dispatch` | prepared input, dispatch electricity, and reference output | transfer ticket, final grade certificate, dispatch scale ticket, electricity meter, loading log | dispatch lot id; linked input batches; predominant metal or alloy; composition and grade; gross mass; tare mass; net mass; moisture and foreign-material basis; physical and delivery form; meter readings; customer specification; dispatch date | Calibrated final weighing, documented sampling or inspection, lot linkage, and submeter or defensible meter allocation | kg; mass fraction; kWh or MJ | Every dispatch lot and meter interval | At least one representative continuous 12-month period or the full campaign when shorter | All final grading, consolidation, and loading operations for the declared product | Aggregate only homogeneous lots meeting the same declared product boundary; normalize all linked exchanges by net saleable output mass | Scale and meter calibration; grade certificate; chain of custody; customer or facility specification; batch-to-dispatch reconciliation |
+| `cp_receiving_sorting` | `receiving_sorting` | accepted input, electricity, and sorted transfer | scale tickets, acceptance record, composition or grade test, inventory log, electricity meter | lot id; supplier and origin; gross mass; tare mass; moisture basis; predominant metal or alloy; composition result; physical form; foreign material; hazardous-component status; acceptance decision; opening and closing inventory; meter start and end | Calibrated weighing plus documented sampling, analysis, inspection, lot tracking, and submeter or defensible meter allocation. Sum accepted and transferred net masses by homogeneous declared grade and route; reconcile inventory change; sum attributable electricity and normalize after final output is known | kg; mass fraction; kWh or MJ | Every accepted lot and meter interval | At least one representative continuous 12-month period or the full campaign when shorter | All receiving and sorting operations supplying the declared product | per 1 kg reference flow | Scale and meter calibration; sampling plan; analytical method; acceptance checklist; lot ledger; inventory reconciliation |
+| `cp_mechanical_preparation` | `mechanical_preparation` | interstage input, electricity, water, prepared output, residue, and fines | batch transfer ticket, equipment meter, water meter, residue scale ticket, inventory log | batch id; route and equipment; input mass; output mass; residue mass; fines mass; opening and closing inventory; meter readings; water readings; recirculation state; destination | Weigh every material transfer; meter electricity and boundary-crossing make-up water for the included campaign. Reconcile input, outputs, residues, and inventory change by route; sum energy and make-up water; do not combine technologies before checking representativeness | kg; kWh or MJ | Every preparation batch and meter interval | Same period as the represented dispatch lots | All included non-thermal mechanical preparation equipment | per 1 kg reference flow | Scale and meter calibration; route log; maintenance and downtime log; residue destination record; signed mass-balance review |
+| `cp_grading_dispatch` | `grading_dispatch` | prepared input, dispatch electricity, and reference output | transfer ticket, final grade certificate, dispatch scale ticket, electricity meter, loading log | dispatch lot id; linked input batches; predominant metal or alloy; composition and grade; gross mass; tare mass; net mass; moisture and foreign-material basis; physical and delivery form; meter readings; customer specification; dispatch date | Calibrated final weighing, documented sampling or inspection, lot linkage, and submeter or defensible meter allocation. Aggregate only homogeneous lots meeting the same declared product boundary; normalize all linked exchanges by net saleable output mass | kg; mass fraction; kWh or MJ | Every dispatch lot and meter interval | At least one representative continuous 12-month period or the full campaign when shorter | All final grading, consolidation, and loading operations for the declared product | per 1 kg reference flow | Scale and meter calibration; grade certificate; chain of custody; customer or facility specification; batch-to-dispatch reconciliation |
 
 ### Calculation Rules
 

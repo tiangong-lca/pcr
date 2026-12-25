@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net saleable product, excluding packaging"
   how_well: "Conforms to the declared customer or product specification for chemical composition, thickness, width, length or coil state, temper or heat treatment, surface finish, and inspection status"
   how_long_or_cycle: "One completed production lot at the manufacturing gate; no use-phase duration is represented"
-  reference_flow_link: "The functional unit is realized by 1,000 kg of the declared reference product flow"
+  reference_flow_link: "reference_nickel_flat_product"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -43,7 +43,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link composition-, product-state-, geography-, technology-, and time-compatible upstream datasets for purchased nickel feedstock, electricity, natural gas, water, cold rolling oil, sulfuric acid, and sodium hydroxide"
   disclosure: "Declare feedstock form and recycled content, included rolling passes, furnace and pickling routes, internal recycle loops, on-site treatment, exclusions, cut-offs, allocation, data gaps, and whether the result is gate-to-gate or completed to cradle-to-gate"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Plates, sheet, strip and foil, of nickel"
     uuid: "ffa8544a-b9fb-44e1-abb5-14032f03ecf7"
@@ -138,13 +138,13 @@ process_inventory:
           name: "Nickel or nickel-alloy rolling feedstock"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass of the identified solid nickel-bearing feedstock entering the first included rolling pass."
+          description: "Record the measured mass of the identified solid nickel-bearing feedstock entering the first included rolling pass. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured received or internally transferred feedstock mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -159,13 +159,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity metered or allocated to drives, pumps, controls, and route-specific auxiliary equipment."
+          description: "Record electricity metered or allocated to drives, pumps, controls, and route-specific auxiliary equipment. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered electricity for the included rolling lot"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -179,13 +179,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record gaseous natural gas only when reheating or another included rolling operation uses it."
+          description: "Record gaseous natural gas only when reheating or another included rolling operation uses it. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered natural gas consumed by rolling furnaces for the included lot; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -199,13 +199,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record make-up process water crossing the boundary for descaling or rinsing; exclude internally recirculated water from gross input and disclose the recycle loop."
+          description: "Record make-up process water crossing the boundary for descaling or rinsing; exclude internally recirculated water from gross input and disclose the recycle loop. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured net make-up process water for the included rolling lot; not applicable when dry rolling has no water input"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -219,13 +219,13 @@ process_inventory:
           flow_ref:
             uuid: "a9417245-6f45-4df3-8f04-227ed8a1be58"
           property_unit: "Mass / kg"
-          description: "Record net make-up cold rolling oil only for routes using this lubricant; disclose formulation and recovered-oil return."
+          description: "Record net make-up cold rolling oil only for routes using this lubricant; disclose formulation and recovered-oil return. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured fresh oil added minus measured recoverable oil returned outside the reporting boundary"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -243,14 +243,14 @@ process_inventory:
           name: "Rolled nickel flat product, intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured hot- or cold-rolled nickel flat intermediate transferred to conditioning or finishing."
+          description: "Record the measured hot- or cold-rolled nickel flat intermediate transferred to conditioning or finishing. Source basis — per rolling process output."
           amount:
             expression: "measured intermediate output mass reconciled to the rolling material balance"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per rolling process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_rolling_material_balance
@@ -263,13 +263,13 @@ process_inventory:
           name: "Segregated nickel rolling and trimming scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record clean metallic nickel-bearing offcuts, edge trim, and cobbles leaving the foreground process for recycling or treatment; exclude internally remelted material that never crosses the boundary."
+          description: "Record clean metallic nickel-bearing offcuts, edge trim, and cobbles leaving the foreground process for recycling or treatment; exclude internally remelted material that never crosses the boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured scrap mass by destination for the included lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -284,13 +284,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct stack carbon dioxide from fossil natural-gas combustion in included rolling furnaces; exclude upstream electricity emissions."
+          description: "Record direct stack carbon dioxide from fossil natural-gas combustion in included rolling furnaces; exclude upstream electricity emissions. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "site-measured direct stack emission for the included lot; not applicable when no fossil fuel is combusted"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -306,14 +306,14 @@ process_inventory:
           name: "Rolled nickel flat product entering conditioning"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured rolled intermediate entering the included heat-treatment or surface-conditioning route."
+          description: "Record the measured rolled intermediate entering the included heat-treatment or surface-conditioning route. Source basis — per conditioning process output."
           amount:
             expression: "measured transferred intermediate mass"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per conditioning process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conditioning_material_balance
@@ -327,13 +327,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for furnaces, pumps, bath circulation, rinsing, ventilation, and other included conditioning equipment."
+          description: "Record electricity for furnaces, pumps, bath circulation, rinsing, ventilation, and other included conditioning equipment. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered electricity for the included conditioning lot"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -347,13 +347,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record gaseous natural gas only when an included annealing or solution-treatment furnace uses it."
+          description: "Record gaseous natural gas only when an included annealing or solution-treatment furnace uses it. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered natural gas consumed by included conditioning furnaces; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -367,13 +367,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record net make-up process water for bath preparation and rinsing when wet surface conditioning is included."
+          description: "Record net make-up process water for bath preparation and rinsing when wet surface conditioning is included. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured net make-up water for the included conditioning lot; not applicable for dry-only conditioning"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -387,13 +387,13 @@ process_inventory:
           flow_ref:
             uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
           property_unit: "Mass / kg"
-          description: "Record supplied sulfuric acid only when the site-specific pickling recipe uses it; disclose product concentration."
+          description: "Record supplied sulfuric acid only when the site-specific pickling recipe uses it; disclose product concentration. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured mass of supplied sulfuric-acid product charged to and replenishing the bath; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -407,13 +407,13 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Record supplied sodium hydroxide only when on-site neutralization of the included pickling stream is inside the boundary; disclose product concentration."
+          description: "Record supplied sodium hydroxide only when on-site neutralization of the included pickling stream is inside the boundary; disclose product concentration. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured mass of supplied sodium-hydroxide product used for the included wastewater stream; not applicable when neutralization is off-site"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -431,14 +431,14 @@ process_inventory:
           name: "Heat-treated or surface-conditioned nickel flat product, intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured heat-treated or surface-conditioned nickel flat intermediate transferred to final finishing."
+          description: "Record the measured heat-treated or surface-conditioned nickel flat intermediate transferred to final finishing. Source basis — per conditioning process output."
           amount:
             expression: "measured conditioned output mass reconciled to the conditioning material balance"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per conditioning process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conditioning_material_balance
@@ -451,13 +451,13 @@ process_inventory:
           name: "Nickel-containing acidic wastewater from pickling"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record the aqueous nickel-bearing acidic stream leaving pickling and rinsing for on-site or off-site treatment; disclose pH, dissolved nickel, suspended solids, and destination."
+          description: "Record the aqueous nickel-bearing acidic stream leaving pickling and rinsing for on-site or off-site treatment; disclose pH, dissolved nickel, suspended solids, and destination. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured mass of the defined wastewater stream at its transfer point"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -473,13 +473,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct stack carbon dioxide from fossil natural-gas combustion in included heat-treatment furnaces; exclude upstream electricity emissions."
+          description: "Record direct stack carbon dioxide from fossil natural-gas combustion in included heat-treatment furnaces; exclude upstream electricity emissions. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "site-measured direct stack emission for the included lot; not applicable when no fossil fuel is combusted"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -495,14 +495,14 @@ process_inventory:
           name: "Nickel flat product, intermediate for final finishing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured as-rolled or conditioned nickel flat intermediate entering final trimming and inspection."
+          description: "Record the measured as-rolled or conditioned nickel flat intermediate entering final trimming and inspection. Source basis — per finishing process output."
           amount:
             expression: "measured intermediate mass entering final finishing"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per finishing process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_finishing_material_balance
@@ -515,13 +515,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for slitting, cutting, levelling, polishing when included, inspection equipment, and material handling within final finishing."
+          description: "Record electricity for slitting, cutting, levelling, polishing when included, inspection equipment, and material handling within final finishing. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered electricity for the included finishing lot"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -541,13 +541,13 @@ process_inventory:
           flow_ref:
             uuid: "ffa8544a-b9fb-44e1-abb5-14032f03ecf7"
           property_unit: "Mass / kg"
-          description: "Record net conforming product mass after final inspection and before packaging."
+          description: "Record net conforming product mass after final inspection and before packaging. Output measurement — 1,000 kg net conforming output after normalization."
           amount:
-            expression: "1,000 kg net conforming output after normalization"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per PCR reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -562,13 +562,13 @@ process_inventory:
           name: "Segregated nickel scrap from final trimming"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record clean metallic nickel-bearing edge trim and rejected cut pieces leaving final finishing for recycling or treatment."
+          description: "Record clean metallic nickel-bearing edge trim and rejected cut pieces leaving final finishing for recycling or treatment. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured final-trimming scrap mass by destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -597,120 +597,120 @@ dataset_production:
       flow_role: "feedstock, cold rolling oil, rolled intermediate, and nickel scrap"
       record_type: "Scale tickets, production orders, inventory movements, oil issue and recovery logs"
       raw_fields: "lot id; grade; feedstock form; input mass; oil added; oil recovered; intermediate output mass; scrap mass; destination; work-in-process change"
-      collection_method: "Calibrated scales and reconciled material ledger"
+      collection_method: "Calibrated scales and reconciled material ledger. Sum matched records, adjust for opening and closing work in process, then normalize to accepted output"
       unit: "kg"
       frequency: "Each lot with monthly reconciliation"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "All rolling lines producing the declared product"
-      aggregation_rule: "Sum matched records, adjust for opening and closing work in process, then normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration, lot genealogy, stock reconciliation, and scrap dispatch records"
     - protocol_id: cp_rolling_energy
       process_id: "rolling"
       flow_role: "electricity and natural gas"
       record_type: "Submeters, utility invoices, and furnace logs"
       raw_fields: "meter id; start and end readings; unit; allocation driver; furnace id; reference temperature and pressure"
-      collection_method: "Direct submetering preferred; residual shared use allocated by documented physical driver"
+      collection_method: "Direct submetering preferred; residual shared use allocated by documented physical driver. Subtract exports and documented non-product loads, convert units, and normalize to accepted output"
       unit: "kWh, MJ, or m3"
       frequency: "Each lot or shift; monthly reconciliation"
       temporal_coverage: "Same period and lines as product records"
       site_scope: "Included rolling equipment only"
-      aggregation_rule: "Subtract exports and documented non-product loads, convert units, and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, invoice reconciliation, and allocation worksheet"
     - protocol_id: cp_rolling_water
       process_id: "rolling"
       flow_role: "net make-up process water"
       record_type: "Water meter and recirculation records"
       raw_fields: "source; meter readings; make-up; purge; return; unit; lot or period allocation"
-      collection_method: "Direct metering at rolling-water system boundary"
+      collection_method: "Direct metering at rolling-water system boundary. Count only boundary-crossing make-up water and disclose recirculation"
       unit: "kg or m3"
       frequency: "Daily or per campaign; monthly reconciliation"
       temporal_coverage: "Same period as rolling production"
       site_scope: "Included rolling water loop"
-      aggregation_rule: "Count only boundary-crossing make-up water and disclose recirculation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter checks and water-balance reconciliation"
     - protocol_id: cp_rolling_air_emissions
       process_id: "rolling"
       flow_role: "direct fossil carbon dioxide"
       record_type: "Continuous emission measurement or validated stack test records"
       raw_fields: "stack id; timestamp; gas concentration; flow; operating time; covered furnace and lot"
-      collection_method: "Site measurement at included stacks"
+      collection_method: "Site measurement at included stacks. Integrate measured emissions and allocate only by documented furnace operation"
       unit: "kg"
       frequency: "Continuous or each representative stack test campaign"
       temporal_coverage: "Same reporting year with documented production coverage"
       site_scope: "Included rolling furnaces"
-      aggregation_rule: "Integrate measured emissions and allocate only by documented furnace operation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Instrument calibration, test method, detection limits, and coverage statement"
     - protocol_id: cp_conditioning_material_balance
       process_id: "thermal_surface_conditioning"
       flow_role: "nickel intermediate, sulfuric acid, sodium hydroxide, and conditioned output"
       record_type: "Transfer weights, bath make-up logs, chemical delivery records, and inventory records"
       raw_fields: "lot id; grade; input and output mass; chemical product mass; concentration; bath id; treatment route"
-      collection_method: "Calibrated scales and reconciled chemical inventory"
+      collection_method: "Calibrated scales and reconciled chemical inventory. Sum matched additions and transfers, adjust inventory changes, and normalize to accepted output"
       unit: "kg"
       frequency: "Each lot and each bath addition; monthly reconciliation"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "Included heat-treatment and conditioning lines"
-      aggregation_rule: "Sum matched additions and transfers, adjust inventory changes, and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration, supplier certificates, concentration tests, and bath logs"
     - protocol_id: cp_conditioning_energy_water
       process_id: "thermal_surface_conditioning"
       flow_role: "electricity, natural gas, and process water"
       record_type: "Submeters, furnace logs, and water-system records"
       raw_fields: "meter id; readings; unit; furnace or bath id; reference conditions; make-up; return; purge"
-      collection_method: "Direct metering preferred; residual shared amounts use documented physical drivers"
+      collection_method: "Direct metering preferred; residual shared amounts use documented physical drivers. Convert units, count net boundary inputs, and normalize to accepted output"
       unit: "kWh, MJ, m3, or kg"
       frequency: "Each lot or shift; monthly reconciliation"
       temporal_coverage: "Same period as conditioning production"
       site_scope: "Included conditioning equipment and water loops"
-      aggregation_rule: "Convert units, count net boundary inputs, and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration and utility reconciliation"
     - protocol_id: cp_conditioning_wastewater
       process_id: "thermal_surface_conditioning"
       flow_role: "nickel-containing acidic wastewater"
       record_type: "Transfer meter, tank weight, and laboratory analysis"
       raw_fields: "stream id; mass or volume; density; pH; dissolved nickel; suspended solids; treatment destination; timestamp"
-      collection_method: "Measure at the declared treatment-transfer point and sample the same stream"
+      collection_method: "Measure at the declared treatment-transfer point and sample the same stream. Convert volume only with measured density, sum batches, and normalize to accepted output"
       unit: "kg"
       frequency: "Each discharge batch or continuous totalizer with representative sampling"
       temporal_coverage: "Same period as included pickling production"
       site_scope: "Included pickling and rinse-water system"
-      aggregation_rule: "Convert volume only with measured density, sum batches, and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, chain of custody, laboratory method, and treatment receipts"
     - protocol_id: cp_conditioning_air_emissions
       process_id: "thermal_surface_conditioning"
       flow_role: "direct fossil carbon dioxide"
       record_type: "Continuous emission measurement or validated stack test records"
       raw_fields: "stack id; timestamp; concentration; flow; operating time; covered furnace and lot"
-      collection_method: "Site measurement at included stacks"
+      collection_method: "Site measurement at included stacks. Integrate measured emissions and allocate only by documented furnace operation"
       unit: "kg"
       frequency: "Continuous or each representative stack test campaign"
       temporal_coverage: "Same reporting year with documented production coverage"
       site_scope: "Included conditioning furnaces"
-      aggregation_rule: "Integrate measured emissions and allocate only by documented furnace operation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Instrument calibration, test method, detection limits, and coverage statement"
     - protocol_id: cp_finishing_material_balance
       process_id: "finishing_inspection"
       flow_role: "finishing input, reference product, and final trimming scrap"
       record_type: "Transfer weights, finished-goods ledger, inspection records, and scrap tickets"
       raw_fields: "lot id; grade; dimensions; temper; finish; input mass; accepted mass; rejected mass; scrap mass; destination"
-      collection_method: "Calibrated scales linked to inspection disposition"
+      collection_method: "Calibrated scales linked to inspection disposition. Reconcile input to accepted output, scrap, rejects, and work-in-process change; normalize accepted output to 1,000 kg"
       unit: "kg"
       frequency: "Each lot; monthly reconciliation"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "All finishing lines for the declared product"
-      aggregation_rule: "Reconcile input to accepted output, scrap, rejects, and work-in-process change; normalize accepted output to 1,000 kg"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration, inspection certificates, lot genealogy, and stock reconciliation"
     - protocol_id: cp_finishing_energy
       process_id: "finishing_inspection"
       flow_role: "electricity"
       record_type: "Submeters and equipment operating logs"
       raw_fields: "meter id; readings; unit; equipment id; operating time; processed mass"
-      collection_method: "Direct submetering preferred; residual shared use uses documented physical driver"
+      collection_method: "Direct submetering preferred; residual shared use uses documented physical driver. Subtract non-product loads, convert to MJ, and normalize to accepted output"
       unit: "kWh or MJ"
       frequency: "Each lot or shift; monthly reconciliation"
       temporal_coverage: "Same period as finished-product records"
       site_scope: "Included finishing equipment"
-      aggregation_rule: "Subtract non-product loads, convert to MJ, and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration and allocation worksheet"
   calculation_rules:
     - id: normalize_to_reference_mass
@@ -747,6 +747,15 @@ dataset_production:
         - density
         - temperature
       output: "Water or wastewater mass in kg"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -817,19 +826,19 @@ data_sources:
     used_for: "Non-ferrous-metal process boundary completeness for raw materials, water, energy, waste, and direct releases; integrated upstream disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b949dd3f935de8380551c9a41ea2934b5d05d9fc2b6ca1da319813d136df2646"
+  source_sha256: "sha256:fea9eb297c42913f96878a67c308ceb96693eeae0c95e0cd0754508843460eff"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6104"
+    - unit_id: "normative_6152"
       family: "system_boundary"
       span:
         start:
-          offset: 6104
-          line: 63
+          offset: 6152
+          line: 65
           column: 1
         end:
-          offset: 8728
-          line: 83
+          offset: 8776
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Composition-identified solid nickel or nickel-alloy rolling feedstock, or a declared internal nickel flat intermediate, measured at entry to the first included operation |\n| starting_condition_role | Foreground gate-to-gate starting product; its upstream production is represented by a linked dataset rather than reconstructed inside this PCR |\n| product_classification_scope | Nickel or nickel-alloy plate, sheet, strip, and foil within the reviewed semantic boundary represented by CPC 3.0 code 41523 |\n| recursive_input_rule | When an input is already a nickel flat product within this category and undergoes further reduction or finishing, record it once as a product input with its upstream dataset; do not recursively recreate its earlier rolling history |\n| upstream_dataset_requirement | Link composition-, product-state-, geography-, technology-, and time-compatible upstream datasets for purchased nickel feedstock, electricity, natural gas, water, cold rolling oil, sulfuric acid, and sodium hydroxide |\n| disclosure | Declare feedstock form and recycled content, included rolling passes, furnace and pickling routes, internal recycle loops, on-site treatment, exclusions, cut-offs, allocation, data gaps, and whether the result is gate-to-gate or completed to cradle-to-gate |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | Foreground manufacturing | Include all on-site operations from first receipt or internal transfer of rolling feedstock through net saleable flat product, including route-specific rolling, heat treatment, surface conditioning, trimming, inspection, utilities, direct emissions, and wastes. | `baosteel-nuclear-power-steel-2018` |\n| `boundary_upstream_links` | Purchased products and energy | Represent production before the declared starting condition through linked upstream datasets; disclose supplier-specific or regional proxy use and do not treat supplier or association-member averages as global industry averages. |  |\n| `boundary_environmental_exchanges` | Direct exchanges | Account for measured water and energy use, generated waste, and direct air or water releases for included operations; do not hide on-site treatment or internal recycle loops. | `eu-jrc-nfm-bref-2017` |\n| `boundary_exclusions` | Downstream stages | Exclude packaging, outbound transport, fabrication into components, use, maintenance, and end-of-life from the core result unless they are modelled and disclosed as separate processes. |  |\n\n"
       headings:
@@ -848,12 +857,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6104
-              line: 63
+              offset: 6152
+              line: 65
               column: 1
             end:
-              offset: 6125
-              line: 63
+              offset: 6173
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -868,16 +877,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26638"
+    - unit_id: "normative_27601"
       family: "allocation"
       span:
         start:
-          offset: 26638
-          line: 462
+          offset: 27601
+          line: 506
           column: 1
         end:
-          offset: 27602
-          line: 470
+          offset: 28565
+          line: 514
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_subdivide` | Shared rolling, conditioning, and finishing operations | Prefer lot-, line-, or route-specific metering and subdivision so the declared product bears its measured operations and allocation is avoided. |  |\n| `allocation_recycled_scrap` | Nickel-bearing scrap sent outside the foreground boundary | Report scrap mass, composition, destination, and any revenue separately. Do not subtract an avoided-primary-nickel credit inside the foreground inventory; apply the declared study-wide recycling method downstream. |  |\n| `allocation_shared_utilities` | Utilities that cannot be subdivided | Allocate only the residual shared amount using a documented physical driver such as metered operating time, equipment load, or processed mass; disclose the driver and test sensitivity when it materially affects the result. |  |\n\n"
       headings:
@@ -896,12 +905,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26638
-              line: 462
+              offset: 27601
+              line: 506
               column: 1
             end:
-              offset: 26678
-              line: 462
+              offset: 27641
+              line: 506
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -916,16 +925,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37066"
+    - unit_id: "normative_38858"
       family: "validation"
       span:
         start:
-          offset: 37066
-          line: 506
+          offset: 38858
+          line: 551
           column: 1
         end:
-          offset: 38538
-          line: 516
+          offset: 40330
+          line: 561
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Confirm that net accepted output is exactly 1,000 kg after normalization, excludes packaging, and carries every required qualifier. | `un-cpc-3-0-2025`; `baosteel-nuclear-power-steel-2018` |\n| `validate_route_consistency` | Process map and inventory | Confirm that every included hot-rolling, cold-rolling, heat-treatment, pickling, finishing, and on-site treatment operation has its corresponding inputs, outputs, utilities, wastes, and direct emissions; mark non-applicable conditional rows explicitly. | `baosteel-nuclear-power-steel-2018`; `eu-jrc-nfm-bref-2017` |\n| `validate_uuid_semantics` | UUID-bearing flows | Confirm flow type, English and Chinese base name, classification, property, unit group, product state, geography, technology, and general comment against a public state-100 direct read. |  |\n| `validate_material_balance` | Rolling, conditioning, and finishing | Investigate and disclose each nickel-bearing mass-balance difference before release; do not conceal the difference through allocation or an unspecified waste row. |  |\n| `validate_no_double_counting` | Energy, water, recycle, and upstream links | Confirm that internal recirculation, internally transferred intermediates, and upstream burdens are recorded once and that upstream electricity emissions are not repeated as direct emissions. |  |\n\n"
       headings:
@@ -944,12 +953,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37066
-              line: 506
+              offset: 38858
+              line: 551
               column: 1
             end:
-              offset: 37088
-              line: 506
+              offset: 38880
+              line: 551
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -968,207 +977,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6104"
+      unit_id: "normative_6152"
       source_span:
         start:
-          offset: 7578
-          line: 78
+          offset: 7626
+          line: 80
           column: 1
         end:
-          offset: 7934
-          line: 78
+          offset: 7982
+          line: 80
           column: 357
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6104"
+      unit_id: "normative_6152"
       source_span:
         start:
-          offset: 7935
-          line: 79
+          offset: 7983
+          line: 81
           column: 1
         end:
-          offset: 8230
-          line: 79
+          offset: 8278
+          line: 81
           column: 296
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_environmental_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_6104"
+      unit_id: "normative_6152"
       source_span:
         start:
-          offset: 8231
-          line: 80
+          offset: 8279
+          line: 82
           column: 1
         end:
-          offset: 8490
-          line: 80
+          offset: 8538
+          line: 82
           column: 260
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6104"
+      unit_id: "normative_6152"
       source_span:
         start:
-          offset: 8491
-          line: 81
+          offset: 8539
+          line: 83
           column: 1
         end:
-          offset: 8726
-          line: 81
+          offset: 8774
+          line: 83
           column: 236
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_26638"
+      unit_id: "normative_27601"
       source_span:
         start:
-          offset: 26751
-          line: 466
+          offset: 27714
+          line: 510
           column: 1
         end:
-          offset: 26989
-          line: 466
+          offset: 27952
+          line: 510
           column: 239
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recycled_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_26638"
+      unit_id: "normative_27601"
       source_span:
         start:
-          offset: 26990
-          line: 467
+          offset: 27953
+          line: 511
           column: 1
         end:
-          offset: 27300
-          line: 467
+          offset: 28263
+          line: 511
           column: 311
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_26638"
+      unit_id: "normative_27601"
       source_span:
         start:
-          offset: 27301
-          line: 468
+          offset: 28264
+          line: 512
           column: 1
         end:
-          offset: 27600
-          line: 468
+          offset: 28563
+          line: 512
           column: 300
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_37066"
+      unit_id: "normative_38858"
       source_span:
         start:
-          offset: 37161
-          line: 510
+          offset: 38953
+          line: 555
           column: 1
         end:
-          offset: 37401
-          line: 510
+          offset: 39193
+          line: 555
           column: 241
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_37066"
+      unit_id: "normative_38858"
       source_span:
         start:
-          offset: 37402
-          line: 511
+          offset: 39194
+          line: 556
           column: 1
         end:
-          offset: 37779
-          line: 511
+          offset: 39571
+          line: 556
           column: 378
     - pointer: "/validation_rules/2"
       rule_id: "validate_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_37066"
+      unit_id: "normative_38858"
       source_span:
         start:
-          offset: 37780
-          line: 512
+          offset: 39572
+          line: 557
           column: 1
         end:
-          offset: 38021
-          line: 512
+          offset: 39813
+          line: 557
           column: 242
     - pointer: "/validation_rules/3"
       rule_id: "validate_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37066"
+      unit_id: "normative_38858"
       source_span:
         start:
-          offset: 38022
-          line: 513
+          offset: 39814
+          line: 558
           column: 1
         end:
-          offset: 38260
-          line: 513
+          offset: 40052
+          line: 558
           column: 239
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_37066"
+      unit_id: "normative_38858"
       source_span:
         start:
-          offset: 38261
-          line: 514
+          offset: 40053
+          line: 559
           column: 1
         end:
-          offset: 38536
-          line: 514
+          offset: 40328
+          line: 559
           column: 276
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6104"
+      unit_id: "normative_6152"
       source_span:
         start:
-          offset: 6104
-          line: 63
+          offset: 6152
+          line: 65
           column: 1
         end:
-          offset: 6125
-          line: 63
+          offset: 6173
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6104"
+      unit_id: "normative_6152"
       source_span:
         start:
-          offset: 6153
-          line: 67
+          offset: 6201
+          line: 69
           column: 1
         end:
-          offset: 7505
-          line: 74
+          offset: 7553
+          line: 76
           column: 274
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26638"
+      unit_id: "normative_27601"
       source_span:
         start:
-          offset: 26638
-          line: 462
+          offset: 27601
+          line: 506
           column: 1
         end:
-          offset: 26678
-          line: 462
+          offset: 27641
+          line: 506
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37066"
+      unit_id: "normative_38858"
       source_span:
         start:
-          offset: 37066
-          line: 506
+          offset: 38858
+          line: 551
           column: 1
         end:
-          offset: 37088
-          line: 506
+          offset: 38880
+          line: 551
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1177,5 +1186,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b949dd3f935de8380551c9a41ea2934b5d05d9fc2b6ca1da319813d136df2646"
-  generated_content_sha256: "sha256:d1dd8a15df58c49ff26d1121810cdeb8316cdcc5d9ab92ad35c91a924b999a73"
+    sha256: "sha256:fea9eb297c42913f96878a67c308ceb96693eeae0c95e0cd0754508843460eff"
+  generated_content_sha256: "sha256:d89233001aa257dd24e3140c9c5b067f360d659dabec3f37127d1aabfb41f95e"

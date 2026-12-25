@@ -40,11 +40,11 @@ Excluded products include woven or otherwise non-knitted/non-crocheted garments;
 | How much | 1 kg net accepted garment mass, excluding packaging |
 | How well | Meets the declared product specification and final acceptance criteria, with garment subtype, fibre composition, construction, size or production-weighted size mix, components, colour, finish, and moisture condition stated |
 | How long or cycle | One declared production batch or representative reporting period; service life and number of wears are separate downstream-use qualifiers |
-| reference_flow_link | Mass-normalized manufacturing reference flow; conversion to an item or use-based functional unit requires measured garment mass and an explicit lifetime/use scenario |
+| reference_flow_link | `finished_cpc28221_garment` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net accepted finished garment |
+| Reference amount | 1 |
 | Reference product flow | Men's or boys' suits, coats, jackets, trousers, shorts and the like, knitted or crocheted `e5e9f30a-061b-4cbc-bdb3-3d86985acff6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,10 @@ Excluded products include woven or otherwise non-knitted/non-crocheted garments;
 | Required qualifiers | garment subtype; intended wearer group; fibre composition and mass percentages; knit or crochet construction; shell, lining and interlining specification; trim and closure configuration; size or production-weighted size mix; individual garment mass or distribution; colour and coloration route; finishing treatments; finished-product moisture condition; manufacturing site and geography; included operations; reporting period; packaging exclusion; expected uses and care scenario when projected to a use-based functional unit |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference flow incomplete.
+
+Product and gate — Mass-normalized manufacturing reference flow; conversion to an item or use-based functional unit requires measured garment mass and an explicit lifetime/use scenario
+
+Quantity basis — 1 kg net accepted finished garment
 
 ## 4. Measurement and Unit Rules
 
@@ -114,7 +118,7 @@ Finished 65% polyester/35% cotton weft-knitted shell fabric crosses the foregrou
 - Amount rule: net fabric consumed from verified issue, return, and stock-movement records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_records`
@@ -124,13 +128,15 @@ Finished 65% polyester/35% cotton weft-knitted shell fabric crosses the foregrou
 
 Electricity used by spreading, cutting, extraction, and directly associated controls is recorded separately from electricity used in sewing, finishing, and packaging.
 
+Source basis — per kg accepted cut shell panels.
+
 - Selected flow: User-side low-voltage alternating-current electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or documented physical allocation for cutting equipment and its direct auxiliaries
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cut shell panels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -147,13 +153,15 @@ Electricity used by spreading, cutting, extraction, and directly associated cont
 
 Cut panels accepted for the declared garment subtype are the measured internal output of spreading and cutting.
 
+Source basis — per kg accepted cut shell panels.
+
 - Selected flow: Cut 65% polyester/35% cotton knitted garment shell panels
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass of accepted cut panels transferred to garment assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cut shell panels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -164,13 +172,15 @@ Cut panels accepted for the declared garment subtype are the measured internal o
 
 Offcuts and unusable pieces of the representative shell fabric leave cutting as one composition-specific waste exchange; retain the actual destination.
 
+Source basis — per kg accepted cut shell panels.
+
 - Selected flow: 65% polyester/35% cotton knitted cutting scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net scrap mass by cutting lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cut shell panels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -187,13 +197,15 @@ Offcuts and unusable pieces of the representative shell fabric leave cutting as 
 
 Accepted shell panels transferred from cutting are recorded as the internal material input to sewing and assembly.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: Cut 65% polyester/35% cotton knitted garment shell panels
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass from material_cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -202,13 +214,15 @@ Accepted shell panels transferred from cutting are recorded as the internal mate
 
 Finished polyester sewing thread crossing the site boundary is recorded independently from shell fabric and other components.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: Finished polyester sewing thread
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: net thread consumed from issue mass less documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -217,13 +231,15 @@ Finished polyester sewing thread crossing the site boundary is recorded independ
 
 Woven polyester lining is an individual conditional component for lined jackets, coats, suits, or trousers and is omitted only when the approved bill of materials confirms no lining.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: Finished 100% polyester woven garment lining fabric, 90 g/m2
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: net lining consumed from issue, return, and stock-movement records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -232,13 +248,15 @@ Woven polyester lining is an individual conditional component for lined jackets,
 
 Polyester fusible interlining is recorded as a separate conditional exchange when used to stabilize fronts, collars, waistbands, or comparable garment parts.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: 100% polyester nonwoven fusible garment interlining, 45 g/m2
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: net interlining consumed from issue, return, and stock-movement records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -247,13 +265,15 @@ Polyester fusible interlining is recorded as a separate conditional exchange whe
 
 A nylon-coil zipper is recorded independently when specified for the garment; mass comes from verified component mass and lot-level counts.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: No. 5 nylon-coil zipper with polyester tape
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: installed zipper count multiplied by verified mean unit mass, reconciled to issue and return records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_count_mass_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -262,13 +282,15 @@ A nylon-coil zipper is recorded independently when specified for the garment; ma
 
 Polyester four-hole buttons are recorded as one component-specific exchange when present on the approved garment specification.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: 15 mm polyester four-hole garment button
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: installed button count multiplied by verified mean unit mass, reconciled to issue and return records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_count_mass_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -277,13 +299,15 @@ Polyester four-hole buttons are recorded as one component-specific exchange when
 
 Electricity used by sewing machines, pressing equipment powered by electricity, extraction, and directly associated assembly controls is recorded for this process only.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: User-side low-voltage alternating-current electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or documented physical allocation to sewing and assembly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -300,13 +324,15 @@ Electricity used by sewing machines, pressing equipment powered by electricity, 
 
 Garments accepted after sewing and assembly are measured before conditional wet finishing or final inspection.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: Assembled 65% polyester/35% cotton knitted men's garment
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted assembly output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -317,13 +343,15 @@ Garments accepted after sewing and assembly are measured before conditional wet 
 
 Thread ends and unusable polyester sewing-thread pieces leave assembly as a specific waste exchange; they are not combined with shell-fabric scrap.
 
+Source basis — per kg accepted assembled garment.
+
 - Selected flow: Polyester sewing-thread offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net mass by production lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
 - Sources: `af-pefcr-2025-v3-1`
@@ -340,13 +368,15 @@ Thread ends and unusable polyester sewing-thread pieces leave assembly as a spec
 
 Assembled garments transferred into a declared washing or wet-finishing recipe are measured before treatment.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: Assembled 65% polyester/35% cotton knitted men's garment
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass into included wet-finishing batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -355,13 +385,15 @@ Assembled garments transferred into a declared washing or wet-finishing recipe a
 
 Fresh process water supplied to garment washing or wet finishing is recorded separately from recirculated water and wastewater.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: Fresh process water for garment wet finishing
 - Flow property / unit: Volume / m3
 - Amount rule: metered fresh-water input allocated to the declared finishing batches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -370,13 +402,15 @@ Fresh process water supplied to garment washing or wet finishing is recorded sep
 
 The declared nonionic detergent formulation is recorded independently from sodium hydroxide and every other process chemical.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: C12-15 alcohol ethoxylate (7 EO), 70% aqueous detergent formulation
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: net formulation mass issued to the declared recipe, reconciled to return and stock records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -385,13 +419,15 @@ The declared nonionic detergent formulation is recorded independently from sodiu
 
 Sodium hydroxide is a separate conditional chemical exchange when the approved garment-finishing recipe uses an alkaline treatment.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: Sodium hydroxide, 50% aqueous solution
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: net 50% solution mass issued to the declared recipe, reconciled to return and stock records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -400,13 +436,15 @@ Sodium hydroxide is a separate conditional chemical exchange when the approved g
 
 Purchased saturated steam used for bath heating, pressing, drying, or curing is recorded independently from electricity and on-site fuels.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: Purchased saturated steam at 0.5 MPa(g)
 - Flow property / unit: Mass / kg
 - Amount rule: metered steam supplied to the declared finishing batches, net of separately measured condensate return only when the supplier accounting uses that basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -415,13 +453,15 @@ Purchased saturated steam used for bath heating, pressing, drying, or curing is 
 
 Electricity used by washing equipment, pumps, extraction, drying, curing, and directly associated controls is recorded for finishing only.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: User-side low-voltage alternating-current electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or documented physical allocation to included finishing batches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -438,13 +478,15 @@ Electricity used by washing equipment, pumps, extraction, drying, curing, and di
 
 Garments accepted after the declared wet or thermal treatment and conditioning are the measured process output.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: Wet-finished 65% polyester/35% cotton knitted men's garment
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured conditioned output mass accepted for final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -455,13 +497,15 @@ Garments accepted after the declared wet or thermal treatment and conditioning a
 
 Wastewater discharged from the declared garment-finishing recipe is recorded independently from fresh water, chemicals, and solid residues and retains its actual treatment route.
 
+Source basis — per kg accepted wet-finished garment.
+
 - Selected flow: Wastewater from wet finishing of 65% polyester/35% cotton knitted garments
 - Flow property / unit: Volume / m3
 - Amount rule: metered discharge assigned to the declared finishing batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted wet-finished garment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -483,7 +527,7 @@ When garment_wet_finishing is not applicable, the assembled knitted garment ente
 - Amount rule: measured transfer mass from garment_assembly into final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
@@ -498,7 +542,7 @@ When garment_wet_finishing is applicable, the wet-finished knitted garment enter
 - Amount rule: measured transfer mass from garment_wet_finishing into final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
@@ -513,7 +557,7 @@ Electricity used by inspection lighting, test equipment, folding, bag sealing, b
 - Amount rule: submetered consumption or documented physical allocation to final inspection and packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
@@ -528,7 +572,7 @@ The individual PE-LD garment bag is recorded separately from corrugated-board sh
 - Amount rule: issued bag count multiplied by verified mean unit mass, less documented unused returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -543,7 +587,7 @@ The corrugated-board box used to ship the finished garments is recorded as its o
 - Amount rule: box count allocated to packed garments and multiplied by verified mean box mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -561,12 +605,14 @@ The corrugated-board box used to ship the finished garments is recorded as its o
 
 This is the quantitative reference output. Packaging is excluded from its mass and recorded in separate input cards.
 
+Output measurement — exactly 1 kg after normalization from measured net accepted output.
+
 - Selected flow: Men's or boys' suits, coats, jackets, trousers, shorts and the like, knitted or crocheted `e5e9f30a-061b-4cbc-bdb3-3d86985acff6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization from measured net accepted output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-2025`
@@ -582,7 +628,7 @@ Finished garments rejected after final inspection are recorded separately from a
 - Amount rule: measured net rejected garment mass by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted finished garment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -606,15 +652,15 @@ Finished garments rejected after final inspection are recorded separately from a
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `material_cutting`; `garment_assembly` | Shell fabric, sewing thread, lining, and interlining | Receiving, issue, return, stock, and scale records | material identity; composition; specification; supplier lot; opening stock; receipts; issues; returns; closing stock; net mass | Calibrated scales and controlled inventory records | kg | Each material lot and production order | Complete reporting period | All included stores, cutting lines, and assembly lines | Calculate net consumption by material and order; reconcile to stock movement | Scale calibration; supplier specification; lot traceability; stock reconciliation |
-| `cp_component_count_mass_records` | `garment_assembly` | Nylon-coil zippers and polyester four-hole buttons | Component issue/return and unit-mass test records | component identity; specification; lot; issued count; returned count; installed count; sample count; sample mass; mean unit mass | Controlled counts plus calibrated-scale unit-mass test | count and kg | Each component lot and production order | Complete reporting period | All included assembly lines | Net installed count × verified mean unit mass; reconcile to issues less returns | Count reconciliation; scale calibration; unit-mass test; bill of materials |
-| `cp_electricity_records` | `material_cutting`; `garment_assembly`; `garment_wet_finishing`; `inspection_packaging` | User-side low-voltage electricity | Process-submeter or documented allocation record | meter id; opening reading; closing reading; kWh; process id; lot; time interval; shared-meter driver | Calibrated submeter; documented physical allocation only when dedicated metering is unavailable | kWh | Each lot or meter interval | Complete reporting period | Every included electricity user | Difference of validated readings assigned once to process and lot | Calibration; reading log; allocation worksheet; invoice reconciliation |
-| `cp_production_output_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | Cut panels, assembled garments, inspection input, and accepted output | Production transfer, scale, and inspection records | product id; garment subtype; order; lot; qualifiers; gross mass; packaging mass; net mass; accepted quantity; rejected quantity | Calibrated scales linked to production and release records | kg | Each production lot | Complete reporting period | All included lines | Sum accepted net output separately from rejects and packaging | Scale calibration; transfer record; inspection release; lot genealogy |
-| `cp_waste_mass_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | Knitted cutting scrap, polyester thread offcuts, and rejected garments | Waste scale and transfer records | waste identity; composition; source row_id; lot; gross mass; tare; net mass; rework status; destination | Calibrated scale at generation or dispatch, reconciled to destination evidence | kg | Each waste transfer | Complete reporting period | Every included waste generation point | Sum net mass by atomic waste row, lot, and destination | Scale calibration; transfer note; destination receipt; rework log |
-| `cp_wet_finishing_records` | `garment_wet_finishing` | Garment input/output, fresh process water, and wastewater | Batch sheet, transfer scale, and inlet/outlet meter records | recipe id; garment lot; input mass; output mass; inlet meter; outlet meter; recirculated water; discharge route; treatment | Calibrated scales and flow meters linked to finishing batches | kg and m3 | Each finishing batch or meter interval | Complete reporting period | All included finishing lines and discharge points | Aggregate each exchange separately; reconcile garment and water balances | Calibration; batch sheet; water balance; discharge record |
-| `cp_chemical_recipe_records` | `garment_wet_finishing` | Nonionic detergent and sodium hydroxide | Recipe, issue, return, concentration, and stock records | chemical identity; formulation; supplier; lot; issued mass; returned mass; active fraction; recipe id | Controlled recipe and stock records reconciled to supplier specification or safety data sheet | kg formulation and kg active substance | Each finishing batch | Complete reporting period | Every included recipe and line | Net formulation mass by chemical; calculate active-equivalent mass only where specified | Batch sheet; supplier specification; safety data sheet; stock reconciliation |
-| `cp_steam_records` | `garment_wet_finishing` | Purchased saturated steam | Steam-meter and supplier records | meter id; opening reading; closing reading; steam mass; pressure; condensate return; batch | Calibrated steam meter reconciled to supplier invoice | kg | Each batch or meter interval | Complete reporting period | All included steam users | Validated meter difference assigned to the applicable batch | Calibration; supplier invoice; pressure log; condensate record |
-| `cp_packaging_records` | `inspection_packaging` | PE-LD garment bags and corrugated-board boxes | Packaging issue/return, count, specification, and unit-mass records | packaging identity; material; specification; issued count; returned count; packed garment count; sample mass; mean unit mass | Controlled count records plus calibrated-scale unit-mass test | count and kg | Each packaging lot and production order | Complete reporting period | Every included packing line | Net packaging count × verified mean unit mass; allocate shared boxes by packed garment mass | Specification; count reconciliation; scale calibration; packing record |
+| `cp_material_mass_records` | `material_cutting`; `garment_assembly` | Shell fabric, sewing thread, lining, and interlining | Receiving, issue, return, stock, and scale records | material identity; composition; specification; supplier lot; opening stock; receipts; issues; returns; closing stock; net mass | Calibrated scales and controlled inventory records. Calculate net consumption by material and order; reconcile to stock movement | kg | Each material lot and production order | Complete reporting period | All included stores, cutting lines, and assembly lines | per 1 kg reference flow | Scale calibration; supplier specification; lot traceability; stock reconciliation |
+| `cp_component_count_mass_records` | `garment_assembly` | Nylon-coil zippers and polyester four-hole buttons | Component issue/return and unit-mass test records | component identity; specification; lot; issued count; returned count; installed count; sample count; sample mass; mean unit mass | Controlled counts plus calibrated-scale unit-mass test. Net installed count × verified mean unit mass; reconcile to issues less returns | count and kg | Each component lot and production order | Complete reporting period | All included assembly lines | per 1 kg reference flow | Count reconciliation; scale calibration; unit-mass test; bill of materials |
+| `cp_electricity_records` | `material_cutting`; `garment_assembly`; `garment_wet_finishing`; `inspection_packaging` | User-side low-voltage electricity | Process-submeter or documented allocation record | meter id; opening reading; closing reading; kWh; process id; lot; time interval; shared-meter driver | Calibrated submeter; documented physical allocation only when dedicated metering is unavailable. Difference of validated readings assigned once to process and lot | kWh | Each lot or meter interval | Complete reporting period | Every included electricity user | per 1 kg reference flow | Calibration; reading log; allocation worksheet; invoice reconciliation |
+| `cp_production_output_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | Cut panels, assembled garments, inspection input, and accepted output | Production transfer, scale, and inspection records | product id; garment subtype; order; lot; qualifiers; gross mass; packaging mass; net mass; accepted quantity; rejected quantity | Calibrated scales linked to production and release records. Sum accepted net output separately from rejects and packaging | kg | Each production lot | Complete reporting period | All included lines | per 1 kg reference flow | Scale calibration; transfer record; inspection release; lot genealogy |
+| `cp_waste_mass_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | Knitted cutting scrap, polyester thread offcuts, and rejected garments | Waste scale and transfer records | waste identity; composition; source row_id; lot; gross mass; tare; net mass; rework status; destination | Calibrated scale at generation or dispatch, reconciled to destination evidence. Sum net mass by atomic waste row, lot, and destination | kg | Each waste transfer | Complete reporting period | Every included waste generation point | per 1 kg reference flow | Scale calibration; transfer note; destination receipt; rework log |
+| `cp_wet_finishing_records` | `garment_wet_finishing` | Garment input/output, fresh process water, and wastewater | Batch sheet, transfer scale, and inlet/outlet meter records | recipe id; garment lot; input mass; output mass; inlet meter; outlet meter; recirculated water; discharge route; treatment | Calibrated scales and flow meters linked to finishing batches. Aggregate each exchange separately; reconcile garment and water balances | kg and m3 | Each finishing batch or meter interval | Complete reporting period | All included finishing lines and discharge points | per 1 kg reference flow | Calibration; batch sheet; water balance; discharge record |
+| `cp_chemical_recipe_records` | `garment_wet_finishing` | Nonionic detergent and sodium hydroxide | Recipe, issue, return, concentration, and stock records | chemical identity; formulation; supplier; lot; issued mass; returned mass; active fraction; recipe id | Controlled recipe and stock records reconciled to supplier specification or safety data sheet. Net formulation mass by chemical; calculate active-equivalent mass only where specified | kg formulation and kg active substance | Each finishing batch | Complete reporting period | Every included recipe and line | per 1 kg reference flow | Batch sheet; supplier specification; safety data sheet; stock reconciliation |
+| `cp_steam_records` | `garment_wet_finishing` | Purchased saturated steam | Steam-meter and supplier records | meter id; opening reading; closing reading; steam mass; pressure; condensate return; batch | Calibrated steam meter reconciled to supplier invoice. Validated meter difference assigned to the applicable batch | kg | Each batch or meter interval | Complete reporting period | All included steam users | per 1 kg reference flow | Calibration; supplier invoice; pressure log; condensate record |
+| `cp_packaging_records` | `inspection_packaging` | PE-LD garment bags and corrugated-board boxes | Packaging issue/return, count, specification, and unit-mass records | packaging identity; material; specification; issued count; returned count; packed garment count; sample mass; mean unit mass | Controlled count records plus calibrated-scale unit-mass test. Net packaging count × verified mean unit mass; allocate shared boxes by packed garment mass | count and kg | Each packaging lot and production order | Complete reporting period | Every included packing line | per 1 kg reference flow | Specification; count reconciliation; scale calibration; packing record |
 
 ### Calculation Rules
 
@@ -626,6 +672,7 @@ Finished garments rejected after final inspection are recorded separately from a
 | `calc_reference_normalization` | Every inventory exchange | normalized exchange = reporting-period exchange ÷ reporting-period net accepted finished-garment mass | exchange amount; accepted product mass | exchange amount per 1 kg reference product | `ec-pef-2021-2279` |
 | `calc_garment_mass_balance` | Cutting through final inspection | Reconcile shell fabric, thread, lining, interlining, closures, accepted garments, measured stock change, cutting scrap, thread offcuts, rejected garments, and retained rework; investigate every residual. | material inputs; intermediate and final outputs; waste; stock change; retained rework | reporting-period mass-balance reconciliation | `af-pefcr-2025-v3-1` |
 | `calc_water_balance` | Conditional wet finishing | water-balance residual = fresh inlet + other declared water inputs - wastewater discharge - measured product moisture change - separately measured evaporation or retained water | inlet and outlet meters; garment moisture; evaporation estimate | disclosed water-balance residual | `eu-textiles-bat-2022-2508` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ This PCR excludes blended table syrups; high-test or invert cane syrups not obta
 | How much | 1 kg of molasses on an as-received net-mass basis |
 | How well | Meets the producer's declared grade and specification, with production route, intended use/grade, dry matter or soluble solids, water content, total sugars or sucrose basis, and any applicable quality or contaminant requirements declared |
 | How long or cycle | One conforming production lot delivered at the production gate; no service-life duration is assigned |
-| reference_flow_link | reference_molasses |
+| reference_flow_link | `reference_molasses` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Molasses `dcc60867-03df-4ea1-be73-6d88987911bd` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -102,7 +102,7 @@ Record the route-specific mass of sugar cane, sugar beet, or raw sugar received 
 - Amount rule: measured net receipt mass reconciled to inventory change and production records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conforming molasses dispatched after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipts`
@@ -117,7 +117,7 @@ Record fresh make-up water and route-specific lime, carbon dioxide, acids, flocc
 - Amount rule: measured purchase, issue, or meter records net of inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming molasses dispatched after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_water_inputs`
@@ -132,7 +132,7 @@ Record electricity, steam, heat, fuels, and other utilities consumed in receipt,
 - Amount rule: metered or calculated net utility use linked to the included operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming molasses dispatched after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -154,13 +154,15 @@ No elementary input is prescribed. Record directly abstracted water and other el
 
 Record clarified juice, thick juice, standard liquor, or refinery liquor transferred to crystallization as an internal intermediate.
 
+Source basis — per process output transferred to `crystallization_separation`.
+
 - Selected flow: Route-specific prepared sugar liquor; internal intermediate flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass or calculated mass from volume, measured density, and temperature
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per process output transferred to `crystallization_separation`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_outputs`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -169,13 +171,15 @@ Record clarified juice, thick juice, standard liquor, or refinery liquor transfe
 
 Record bagasse, beet pulp, filter cake, recovered soil or stone, and other outputs as product flows when they have a documented beneficial use or market value; otherwise record them as wastes.
 
+Source basis — per reporting campaign before allocation.
+
 - Selected flow: Route-specific co-product flows; select Tiangong product flows before publication
 - Flow property / unit: Mass / kg
 - Amount rule: measured net output mass by co-product and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per reporting campaign before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -186,13 +190,15 @@ Record bagasse, beet pulp, filter cake, recovered soil or stone, and other outpu
 
 Record non-valuable soil, trash, clarification mud, spent purification media, waste water, and other residues by treatment destination without netting them against product output.
 
+Source basis — per reporting campaign before allocation.
+
 - Selected flow: Route-specific waste and waste-water flows; select Tiangong waste flows before publication
 - Flow property / unit: Mass / kg or Volume / m3 as measured
 - Amount rule: measured generation or transfer quantity by waste type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reporting campaign before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastes_and_emissions`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -203,13 +209,15 @@ Record non-valuable soil, trash, clarification mud, spent purification media, wa
 
 Record measured or factor-calculated direct releases from fuel combustion, lime preparation or kilns, carbonation, material handling, and waste-water treatment when operated inside the foreground boundary.
 
+Source basis — per reporting campaign before allocation.
+
 - Selected flow: Pollutant-specific elementary flows; select Tiangong elementary flows before publication
 - Flow property / unit: Mass / kg
 - Amount rule: measured releases or calculation from collected activity data and a cited factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reporting campaign before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_emissions`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -224,13 +232,15 @@ Record measured or factor-calculated direct releases from fuel combustion, lime 
 
 Record the internal prepared liquor entering evaporation or vacuum-pan crystallization without adding a second upstream burden.
 
+Source basis — per process output campaign.
+
 - Selected flow: Route-specific prepared sugar liquor; internal intermediate flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: equal to the reconciled transfer from `liquor_preparation`, adjusted only for documented storage change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per process output campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_outputs`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -244,7 +254,7 @@ Record net steam, heat, electricity, wash water, seed sugar or slurry, and route
 - Amount rule: metered, issued, or calculated net use after internal recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming molasses dispatched after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -266,13 +276,15 @@ Record direct water abstraction only when water is taken from the environment ra
 
 Record the mother liquor remaining after the declared final crystallization or refinery recovery step and transferred to molasses finishing.
 
+Source basis — per process output transferred to `molasses_finishing_storage`.
+
 - Selected flow: Molasses `dcc60867-03df-4ea1-be73-6d88987911bd` used as an internal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass reconciled to tank inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output transferred to `molasses_finishing_storage`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -281,13 +293,15 @@ Record the mother liquor remaining after the declared final crystallization or r
 
 Record crystalline sugar and every other valuable output of the common process separately because their quantities and values are required for allocation.
 
+Source basis — per reporting campaign before allocation.
+
 - Selected flow: Grade-specific sugar and recovered product flows; select Tiangong product flows before publication
 - Flow property / unit: Mass / kg
 - Amount rule: measured net output mass by grade, excluding internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reporting campaign before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; ghg-protocol-product-standard-2011
@@ -298,13 +312,15 @@ Record crystalline sugar and every other valuable output of the common process s
 
 Record non-recycled wash water, cleaning effluent, spent aids, spills, and other non-valuable residues by destination.
 
+Source basis — per reporting campaign before allocation.
+
 - Selected flow: Route-specific waste and waste-water flows; select Tiangong waste flows before publication
 - Flow property / unit: Mass / kg or Volume / m3 as measured
 - Amount rule: measured generation or transfer quantity net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reporting campaign before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastes_and_emissions`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -315,13 +331,15 @@ Record non-recycled wash water, cleaning effluent, spent aids, spills, and other
 
 Record direct releases from evaporators, boilers or other directly operated energy equipment, cooling systems, and waste-water treatment that are not already assigned to another included process.
 
+Source basis — per reporting campaign before allocation.
+
 - Selected flow: Pollutant-specific elementary flows; select Tiangong elementary flows before publication
 - Flow property / unit: Mass / kg
 - Amount rule: measured releases or calculation from collected activity data and a cited factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reporting campaign before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_emissions`
 - Sources: us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -336,13 +354,15 @@ Record direct releases from evaporators, boilers or other directly operated ener
 
 Record the internal molasses transfer from centrifugal separation and reconcile it to finishing tank inventory.
 
+Source basis — per finishing campaign.
+
 - Selected flow: Molasses `dcc60867-03df-4ea1-be73-6d88987911bd` used as an internal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: equal to the reconciled output of `crystallization_separation`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_quality_dispatch`
 - Sources: eu-jrc-fdm-bref-2019
@@ -356,7 +376,7 @@ Record heating, pumping, cooling, quality-control consumables, and packaging onl
 - Amount rule: metered or issued quantity attributable to molasses finishing and dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming molasses dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_quality_dispatch`
@@ -378,12 +398,14 @@ No elementary input is prescribed unless the facility directly abstracts water o
 
 This is the conforming, quality-released reference product after storage and dispatch-state preparation.
 
+Output measurement — fixed reference amount of 1 kg net as-received molasses.
+
 - Selected flow: Molasses `dcc60867-03df-4ea1-be73-6d88987911bd`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net as-received molasses
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference molasses
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -398,7 +420,7 @@ Record off-spec molasses by actual destination, tank residues, losses, spills, a
 - Amount rule: measured quantity by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming molasses dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_quality_dispatch`
@@ -415,7 +437,7 @@ Record actual direct air, water, or soil releases from storage, heating, handlin
 - Amount rule: measured release or calculation from collected activity data and a cited factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming molasses dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_emissions`
@@ -437,12 +459,12 @@ Record actual direct air, water, or soil releases from storage, heating, handlin
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_receipts` | `liquor_preparation` | received feedstock | weighbridge, receiving, inventory, and quality records | date; supplier/origin; route; gross, tare, and net mass; moisture or solids; lot; opening and closing inventory | calibrated weighbridge or reconciled mass meter with laboratory quality sampling | kg and declared quality unit | each receipt and inventory period | complete reporting campaign, normally at least 12 representative months or one complete seasonal campaign | all facilities in the dataset | receipts plus opening inventory minus closing inventory, by route and lot | calibration, ticket, inventory reconciliation, sampling method, and missing-record log |
-| `cp_material_and_water_inputs` | `liquor_preparation` | water and processing inputs | purchase, issue, tank, and meter records | material identity; quantity; concentration; make-up water; recycled water; inventory change; process destination | calibrated meter, invoice, stock issue, or tank reconciliation | kg, m3, and concentration unit | each transaction or continuous meter total | same period as product output | all included operations | net external input by material; internal recycle reported separately | meter calibration, invoice/issue record, concentration certificate, and reconciliation |
-| `cp_energy_and_utilities` | `liquor_preparation`; `crystallization_separation` | electricity, fuel, steam, heat, cooling, and compressed air | meter, fuel, boiler, CHP, and utility-balance records | carrier; quantity; unit; meter boundary; generation; import; export; return condensate; allocation meter | calibrated meter or engineering balance from collected fuel and utility records | kWh, MJ, kg steam, kg or m3 fuel as applicable | continuous or each billing/production period | same period as product output | all included utility systems and consuming operations | gross generation and imports minus exports and documented returns; allocate only residual shared use | meter map, calibration, invoices, fuel properties, boiler/CHP balance, and gap treatment |
-| `cp_process_outputs` | `liquor_preparation`; `crystallization_separation` | internal transfers, molasses, sugar, and co-products | mass meter, tank, weighbridge, production, and inventory records | product identity; grade; mass or volume; density; temperature; opening/closing inventory; destination; internal return | calibrated mass measurement or volume-density conversion with inventory reconciliation | kg; m3; kg/m3; °C | each batch, transfer, or dispatch | complete reporting campaign | all included production lines and tanks | net output by product and grade; internal recycle excluded from saleable output | calibration, batch/dispatch record, density method, tank reconciliation, and yield review |
-| `cp_wastes_and_emissions` | `liquor_preparation`; `crystallization_separation`; `molasses_finishing_storage` | wastes, waste water, and direct releases | waste transfer, effluent meter, stack test, continuous monitor, laboratory, and activity records | flow identity; quantity; concentration; destination; treatment; activity; factor; sampling time | direct measurement where available; otherwise calculation from collected activity and a cited factor | kg, m3, and pollutant-specific unit | each transfer or monitoring period | same period as product output and representative operating conditions | every included direct source and treatment system | measured load or activity multiplied by cited factor; keep treatment transfers and direct releases separate | chain of custody, laboratory method, monitor calibration, factor citation, and completeness check |
-| `cp_storage_quality_dispatch` | `molasses_finishing_storage` | molasses quality, inventory, losses, finishing inputs, and dispatch | tank, laboratory, dispatch, packaging, and loss records | lot; route; grade; mass/volume; density and temperature; dry matter/soluble solids; water; sugar basis; packaging; off-spec quantity; destination | representative sampling and validated laboratory method plus calibrated dispatch measurement | kg and declared analytical units | each lot or dispatch; inventory by reporting period | same period as production inventory | all molasses tanks, finishing lines, and dispatch points | conforming net dispatch plus inventory change; off-spec and losses reported separately | sampling plan, analytical method, certificates, calibration, release authorization, and inventory reconciliation |
+| `cp_feedstock_receipts` | `liquor_preparation` | received feedstock | weighbridge, receiving, inventory, and quality records | date; supplier/origin; route; gross, tare, and net mass; moisture or solids; lot; opening and closing inventory | calibrated weighbridge or reconciled mass meter with laboratory quality sampling. receipts plus opening inventory minus closing inventory, by route and lot | kg and declared quality unit | each receipt and inventory period | complete reporting campaign, normally at least 12 representative months or one complete seasonal campaign | all facilities in the dataset | per 1 kg reference flow | calibration, ticket, inventory reconciliation, sampling method, and missing-record log |
+| `cp_material_and_water_inputs` | `liquor_preparation` | water and processing inputs | purchase, issue, tank, and meter records | material identity; quantity; concentration; make-up water; recycled water; inventory change; process destination | calibrated meter, invoice, stock issue, or tank reconciliation. net external input by material; internal recycle reported separately | kg, m3, and concentration unit | each transaction or continuous meter total | same period as product output | all included operations | per 1 kg reference flow | meter calibration, invoice/issue record, concentration certificate, and reconciliation |
+| `cp_energy_and_utilities` | `liquor_preparation`; `crystallization_separation` | electricity, fuel, steam, heat, cooling, and compressed air | meter, fuel, boiler, CHP, and utility-balance records | carrier; quantity; unit; meter boundary; generation; import; export; return condensate; allocation meter | calibrated meter or engineering balance from collected fuel and utility records. gross generation and imports minus exports and documented returns; allocate only residual shared use | kWh, MJ, kg steam, kg or m3 fuel as applicable | continuous or each billing/production period | same period as product output | all included utility systems and consuming operations | per 1 kg reference flow | meter map, calibration, invoices, fuel properties, boiler/CHP balance, and gap treatment |
+| `cp_process_outputs` | `liquor_preparation`; `crystallization_separation` | internal transfers, molasses, sugar, and co-products | mass meter, tank, weighbridge, production, and inventory records | product identity; grade; mass or volume; density; temperature; opening/closing inventory; destination; internal return | calibrated mass measurement or volume-density conversion with inventory reconciliation. net output by product and grade; internal recycle excluded from saleable output | kg; m3; kg/m3; °C | each batch, transfer, or dispatch | complete reporting campaign | all included production lines and tanks | per 1 kg reference flow | calibration, batch/dispatch record, density method, tank reconciliation, and yield review |
+| `cp_wastes_and_emissions` | `liquor_preparation`; `crystallization_separation`; `molasses_finishing_storage` | wastes, waste water, and direct releases | waste transfer, effluent meter, stack test, continuous monitor, laboratory, and activity records | flow identity; quantity; concentration; destination; treatment; activity; factor; sampling time | direct measurement where available; otherwise calculation from collected activity and a cited factor. measured load or activity multiplied by cited factor; keep treatment transfers and direct releases separate | kg, m3, and pollutant-specific unit | each transfer or monitoring period | same period as product output and representative operating conditions | every included direct source and treatment system | per 1 kg reference flow | chain of custody, laboratory method, monitor calibration, factor citation, and completeness check |
+| `cp_storage_quality_dispatch` | `molasses_finishing_storage` | molasses quality, inventory, losses, finishing inputs, and dispatch | tank, laboratory, dispatch, packaging, and loss records | lot; route; grade; mass/volume; density and temperature; dry matter/soluble solids; water; sugar basis; packaging; off-spec quantity; destination | representative sampling and validated laboratory method plus calibrated dispatch measurement. conforming net dispatch plus inventory change; off-spec and losses reported separately | kg and declared analytical units | each lot or dispatch; inventory by reporting period | same period as production inventory | all molasses tanks, finishing lines, and dispatch points | per 1 kg reference flow | sampling plan, analytical method, certificates, calibration, release authorization, and inventory reconciliation |
 | `cp_coproduct_values` | `crystallization_separation` | economic allocation inputs | sales and transfer-price records | product/grade; net quantity; common-process exit price; currency; date; discounts; downstream cost adjustment | audited sales ledger or documented arm's-length transfer-price method | currency/kg and kg | each sale or monthly average | same campaign or reporting period as inventory | all valuable outputs of each common process | quantity-weighted average net exit value by product; document missing or exceptional transactions | ledger extract, price basis, currency conversion, averaging method, and sensitivity record |
 
 ### Calculation Rules
@@ -454,6 +476,7 @@ Record actual direct air, water, or soil releases from storage, heating, handlin
 | `calc_dry_matter` | Molasses quality disclosure | dry-matter mass fraction = measured dry-matter mass / as-received sample mass; retain °Brix separately unless the method establishes equivalence | sample masses; analytical result; method; basis | declared dry-matter fraction and basis | eu-jrc-fdm-bref-2019 |
 | `calc_mass_balance` | Each included process and total facility | reconcile input mass, output products, wastes, direct mass releases, internal recycle, and inventory change on compatible wet and solids bases; define and disclose the facility's review threshold before validation | collected masses; quality/solids results; inventory changes; recycle records | process and facility balance closure with explained residual |  |
 | `calc_allocated_inventory` | Shared multi-output process | allocated burden for molasses = subdivided molasses burden + allocation factor × remaining common burden; factor follows the documented physical or economic rule and all factors sum to 1 | subdivided burdens; common burdens; co-product quantities and causal property or exit values | allocated molasses inventory by flow | ghg-protocol-product-standard-2011 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

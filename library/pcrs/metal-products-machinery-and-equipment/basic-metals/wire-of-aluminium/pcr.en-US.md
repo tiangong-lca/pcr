@@ -41,7 +41,7 @@ ASTM B211/B211M-19 provides product-property context for rolled or cold-finished
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Aluminum wire `89db8507-09bd-45f8-ba96-4e459058412c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,12 +104,14 @@ The process sequence follows the generic wire-drawing topology documented by the
 
 Record each received or integrated lot of aluminium wire rod/drawing stock by alloy, state, supplier or internal source and upstream dataset. Do not use an unspecified-metal or construction-profile candidate as a default aluminium input.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Site-specific aluminium or aluminium-alloy wire rod/drawing stock; Tiangong UUID required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net stock mass entering the foreground route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -127,12 +129,14 @@ Record each received or integrated lot of aluminium wire rod/drawing stock by al
 
 Record water, cleaners, pickling agents, rinses, carrier coatings and other preparations as separate facility flows in the foreground package; this card defines their shared collection rule without authorizing aggregation in the final inventory.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Individual site-specific water and treatment-product flows; Tiangong UUIDs required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered water plus invoice, batch-sheet or tank-makeup records for each supplied product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables`
@@ -158,12 +162,14 @@ Record water, cleaners, pickling agents, rinses, carrier coatings and other prep
 
 Record the measured intermediate mass after pretreatment. This internal transfer closes the pretreatment balance and is not an external coproduct.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Prepared aluminium drawing stock, internal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass or calculated input mass less measured pretreatment removals
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -183,12 +189,14 @@ Record the measured intermediate mass after pretreatment. This internal transfer
 
 Represent wastewater, spent bath, scale, sludge and captured residues as separate waste or elementary flows according to their actual destination and composition.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Site-specific pretreatment wastewater, spent bath and residue flows; Tiangong UUIDs required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured discharge/treatment records plus collected residue mass, disaggregated by waste route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -214,12 +222,14 @@ Represent wastewater, spent bath, scale, sludge and captured residues as separat
 
 Use the prepared-stock transfer when pretreatment is included; otherwise use the measured received drawing stock. The two paths are mutually exclusive for the same mass.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Prepared aluminium drawing stock, internal intermediate, or received stock on documented bypass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass entering the first drawing pass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -237,12 +247,14 @@ Use the prepared-stock transfer when pretreatment is included; otherwise use the
 
 Record electricity from meters or an allocation of facility meters to drawing lines. Select the geographically and voltage-appropriate Tiangong supply flow during package construction.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Site-specific electricity supply; Tiangong UUID required during foreground package construction
 - Flow property / unit: Energy / kWh
 - Amount rule: metered drawing-line electricity or documented allocation from facility electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -259,12 +271,14 @@ Record electricity from meters or an allocation of facility meters to drawing li
 
 Record each lubricant, soap, emulsion and die-treatment product separately, including make-up and documented recirculation.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Site-specific drawing lubricant or die-treatment product; Tiangong UUID required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: purchased plus opening inventory minus closing inventory, adjusted for recovered product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumables`
@@ -290,12 +304,14 @@ Record each lubricant, soap, emulsion and die-treatment product separately, incl
 
 Record the mass after the final drawing pass and before any separately metered heat treatment or finishing step.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Drawn aluminium wire, internal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass or calculation from feed mass less measured drawing scrap and retained samples
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -315,12 +331,14 @@ Record the mass after the final drawing pass and before any separately metered h
 
 Record clean and contaminated aluminium scrap separately by destination, internal return, external recycler, sale, disposal and measured mass.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Site-specific aluminium drawing scrap; Tiangong waste-flow UUID required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured scrap mass leaving the process or returned to an integrated remelting step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -338,12 +356,14 @@ Record clean and contaminated aluminium scrap separately by destination, interna
 
 Record spent lubricant, filter cake and contaminated residues separately by treatment route and prevent recovered lubricant from being counted as both avoided input and waste output.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Site-specific spent lubricant and contaminated-residue waste flows; Tiangong UUIDs required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured collection and treatment-transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -368,12 +388,14 @@ Record spent lubricant, filter cake and contaminated residues separately by trea
 
 Record only the mass routed through annealing or another heat treatment; bypassed product is transferred directly to finishing.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Drawn aluminium wire, internal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured routed mass by alloy, temper target, furnace and campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -391,12 +413,14 @@ Record only the mass routed through annealing or another heat treatment; bypasse
 
 Create separate inventory flows for each metered electricity or fuel supply. This collection card must not be published as an aggregated mixed-energy flow.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Individual site-specific electricity and fuel supplies; Tiangong UUIDs required during foreground package construction
 - Flow property / unit: Energy / MJ, preserving kWh meter records where applicable
 - Amount rule: furnace- or campaign-metered energy, or a documented allocation of facility energy to treated mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -422,12 +446,14 @@ Create separate inventory flows for each metered electricity or fuel supply. Thi
 
 Record measured accepted wire after heat treatment plus separately measured heat-treatment rejects.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Heat-treated aluminium wire, internal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -455,12 +481,14 @@ Record measured accepted wire after heat treatment plus separately measured heat
 
 Record exactly one routed intermediate for each lot: heat-treated wire when heat treatment applies, otherwise drawn wire on the documented bypass.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Drawn or heat-treated aluminium wire, internal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured finishing-line input mass with mutually exclusive route flag
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -478,12 +506,14 @@ Record exactly one routed intermediate for each lot: heat-treated wire when heat
 
 Record each coating, cleaner, marking material, reel, spool, wrapping and other non-returnable packaging flow separately. Returnable carriers remain outside product mass and are modelled according to the study convention.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Individual site-specific finishing and packaging product flows; Tiangong UUIDs required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: batch records and packaging issue records, net of documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables`
@@ -508,12 +538,14 @@ Record each coating, cleaner, marking material, reel, spool, wrapping and other 
 
 This is the only reference product output. It represents the full category without fixing a diameter, alloy, temper or end use; all such characteristics are required qualifiers.
 
+Output measurement — exactly 1,000 kg net saleable finished wire.
+
 - Selected flow: Aluminum wire `89db8507-09bd-45f8-ba96-4e459058412c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1,000 kg net saleable finished wire
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`; `astm-b211-b211m-19`; `astm-b230-b230m-22`
@@ -533,12 +565,14 @@ This is the only reference product output. It represents the full category witho
 
 Record aluminium rejects separately from packaging and treatment wastes, with mass, destination and any internal return to remelting.
 
+Source basis — per 1,000 kg net saleable finished wire.
+
 - Selected flow: Individual site-specific aluminium scrap and non-metal waste flows; Tiangong UUIDs required during foreground package construction
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured reject, retained-sample and waste-transfer mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -565,14 +599,16 @@ Record aluminium rejects separately from packaging and treatment wastes, with ma
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `stock_pretreatment`; `wire_drawing`; `heat_treatment`; `finishing_and_release` | external stock, internal transfers, saleable product | scale tickets, production-order records, coil/lot weights, inventory movements | timestamp; lot_id; alloy; temper/state; source/destination process; gross_mass; tare_mass; net_mass; route_flag; meter/scale_id | calibrated scales reconciled to production and inventory records | kg | per lot or transfer | complete declared reporting period | every included line and outsourced step under operational control | sum net mass by lot and process; reconcile opening/closing work in progress | calibration records; lot traceability; inventory reconciliation; rejected-lot log |
-| `cp_consumables` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | water, chemicals, lubricants, coatings, packaging | meters, invoices, tank levels, batch sheets, issue/return records | product_id; supplier; quantity; unit; concentration; opening_stock; purchases; closing_stock; recovered_quantity; process_id | direct meter or mass-balance calculation from auditable stock records | kg, with original m3 retained where metered | per batch or monthly | complete declared reporting period | every included line and shared utility allocation | product-specific quantity = opening + purchases - closing - documented recovery; allocate shared use by measured causal driver | meter calibration; invoices; batch sheets; stock reconciliation; concentration certificate |
-| `cp_energy` | `wire_drawing`; `heat_treatment`; `finishing_and_release` | electricity and fuel | submeter, utility invoice, fuel issue, furnace campaign log | meter_id; timestamp; energy_carrier; reading_start; reading_end; unit; line/furnace; treated_mass; allocation_driver | direct submeter preferred; otherwise documented facility-to-line allocation | kWh or MJ, preserving source unit | continuous, batch or monthly | complete declared reporting period | every included line, furnace and shared service | subtract verified non-production use and allocate shared energy by causal meter, operating time or treated mass | meter calibration; invoices; operating-hour log; allocation worksheet |
-| `cp_waste_outputs` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | scrap, spent bath, lubricant, wastewater, sludge, packaging waste | scales, manifests, recycler receipts, discharge meters, laboratory records | waste_id; composition; alloy; contamination; mass/volume; destination; internal_return; recycler/treatment; date | measured at generation or transfer and reconciled to manifests | kg, with original m3 retained for wastewater | per transfer or batch | complete declared reporting period | all included lines and on-site treatment | sum by waste identity and destination; separately reconcile internal aluminium return | calibrated scales/meters; signed manifests; recycler receipts; analytical results |
+| `cp_material_mass` | `stock_pretreatment`; `wire_drawing`; `heat_treatment`; `finishing_and_release` | external stock, internal transfers, saleable product | scale tickets, production-order records, coil/lot weights, inventory movements | timestamp; lot_id; alloy; temper/state; source/destination process; gross_mass; tare_mass; net_mass; route_flag; meter/scale_id | calibrated scales reconciled to production and inventory records. sum net mass by lot and process; reconcile opening/closing work in progress | kg | per lot or transfer | complete declared reporting period | every included line and outsourced step under operational control | per 1000 kg reference flow | calibration records; lot traceability; inventory reconciliation; rejected-lot log |
+| `cp_consumables` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | water, chemicals, lubricants, coatings, packaging | meters, invoices, tank levels, batch sheets, issue/return records | product_id; supplier; quantity; unit; concentration; opening_stock; purchases; closing_stock; recovered_quantity; process_id | direct meter or mass-balance calculation from auditable stock records. product-specific quantity = opening + purchases - closing - documented recovery; allocate shared use by measured causal driver | kg, with original m3 retained where metered | per batch or monthly | complete declared reporting period | every included line and shared utility allocation | per 1000 kg reference flow | meter calibration; invoices; batch sheets; stock reconciliation; concentration certificate |
+| `cp_energy` | `wire_drawing`; `heat_treatment`; `finishing_and_release` | electricity and fuel | submeter, utility invoice, fuel issue, furnace campaign log | meter_id; timestamp; energy_carrier; reading_start; reading_end; unit; line/furnace; treated_mass; allocation_driver | direct submeter preferred; otherwise documented facility-to-line allocation. subtract verified non-production use and allocate shared energy by causal meter, operating time or treated mass | kWh or MJ, preserving source unit | continuous, batch or monthly | complete declared reporting period | every included line, furnace and shared service | per 1000 kg reference flow | meter calibration; invoices; operating-hour log; allocation worksheet |
+| `cp_waste_outputs` | `stock_pretreatment`; `wire_drawing`; `finishing_and_release` | scrap, spent bath, lubricant, wastewater, sludge, packaging waste | scales, manifests, recycler receipts, discharge meters, laboratory records | waste_id; composition; alloy; contamination; mass/volume; destination; internal_return; recycler/treatment; date | measured at generation or transfer and reconciled to manifests. sum by waste identity and destination; separately reconcile internal aluminium return | kg, with original m3 retained for wastewater | per transfer or batch | complete declared reporting period | all included lines and on-site treatment | per 1000 kg reference flow | calibrated scales/meters; signed manifests; recycler receipts; analytical results |
 | `cp_product_qualification` | `finishing_and_release` | reference-product identity and conformance | certificate of analysis, dimensional inspection, tensile/electrical test, release record | lot_id; alloy; temper; shape; dimensions; tolerance; coating; application_grade; test_method; result; disposition | documented inspection and release against declared product specification | declared test units | per released lot | complete declared reporting period | every reference-product lot | accept only released mass; retain rejected and sampled mass in waste or work-in-progress records | signed certificate; instrument calibration; release authorization; nonconformance log |
 
 ### Calculation Rules

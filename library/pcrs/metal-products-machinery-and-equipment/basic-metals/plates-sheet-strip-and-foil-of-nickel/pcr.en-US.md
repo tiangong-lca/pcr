@@ -37,11 +37,11 @@ The result is a gate-to-gate foreground production dataset with linked upstream 
 | How much | 1,000 kg net saleable product, excluding packaging |
 | How well | Conforms to the declared customer or product specification for chemical composition, thickness, width, length or coil state, temper or heat treatment, surface finish, and inspection status |
 | How long or cycle | One completed production lot at the manufacturing gate; no use-phase duration is represented |
-| reference_flow_link | The functional unit is realized by 1,000 kg of the declared reference product flow |
+| reference_flow_link | `reference_nickel_flat_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Plates, sheet, strip and foil, of nickel `ffa8544a-b9fb-44e1-abb5-14032f03ecf7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The result is a gate-to-gate foreground production dataset with linked upstream 
 | Required qualifiers | nickel or nickel-alloy grade and composition; plate, sheet, strip, or foil form; thickness; width; cut length or coil mass and coil dimensions; hot-rolled, cold-rolled, or combined route; temper or heat-treatment state; surface finish and pickled state; edge condition; applicable product specification; manufacturing site and geography; reporting period; packaging exclusion or separate inclusion |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, reference-flow comments, product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The functional unit is realized by 1,000 kg of the declared reference product flow
 
 ## 4. Measurement and Unit Rules
 
@@ -100,12 +102,14 @@ When constructing a foreground data package, every required qualifier must be de
 
 Record the measured mass of the identified solid nickel-bearing feedstock entering the first included rolling pass.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Nickel or nickel-alloy rolling feedstock
 - Flow property / unit: Mass / kg
 - Amount rule: measured received or internally transferred feedstock mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_material_balance`
@@ -115,12 +119,14 @@ Record the measured mass of the identified solid nickel-bearing feedstock enteri
 
 Record electricity metered or allocated to drives, pumps, controls, and route-specific auxiliary equipment.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity for the included rolling lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_energy`
@@ -130,12 +136,14 @@ Record electricity metered or allocated to drives, pumps, controls, and route-sp
 
 Record gaseous natural gas only when reheating or another included rolling operation uses it.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered natural gas consumed by rolling furnaces for the included lot; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_energy`
@@ -145,12 +153,14 @@ Record gaseous natural gas only when reheating or another included rolling opera
 
 Record make-up process water crossing the boundary for descaling or rinsing; exclude internally recirculated water from gross input and disclose the recycle loop.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net make-up process water for the included rolling lot; not applicable when dry rolling has no water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_water`
@@ -160,12 +170,14 @@ Record make-up process water crossing the boundary for descaling or rinsing; exc
 
 Record net make-up cold rolling oil only for routes using this lubricant; disclose formulation and recovered-oil return.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: cold rolling oil `a9417245-6f45-4df3-8f04-227ed8a1be58`
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh oil added minus measured recoverable oil returned outside the reporting boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_material_balance`
@@ -183,13 +195,15 @@ Record net make-up cold rolling oil only for routes using this lubricant; disclo
 
 Record the measured hot- or cold-rolled nickel flat intermediate transferred to conditioning or finishing.
 
+Source basis — per rolling process output.
+
 - Selected flow: Rolled nickel flat product, intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured intermediate output mass reconciled to the rolling material balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per rolling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rolling_material_balance`
 - Sources: `baosteel-nuclear-power-steel-2018`
@@ -200,12 +214,14 @@ Record the measured hot- or cold-rolled nickel flat intermediate transferred to 
 
 Record clean metallic nickel-bearing offcuts, edge trim, and cobbles leaving the foreground process for recycling or treatment; exclude internally remelted material that never crosses the boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Segregated nickel rolling and trimming scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass by destination for the included lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_material_balance`
@@ -217,12 +233,14 @@ Record clean metallic nickel-bearing offcuts, edge trim, and cobbles leaving the
 
 Record direct stack carbon dioxide from fossil natural-gas combustion in included rolling furnaces; exclude upstream electricity emissions.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-measured direct stack emission for the included lot; not applicable when no fossil fuel is combusted
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_air_emissions`
@@ -238,13 +256,15 @@ Record direct stack carbon dioxide from fossil natural-gas combustion in include
 
 Record the measured rolled intermediate entering the included heat-treatment or surface-conditioning route.
 
+Source basis — per conditioning process output.
+
 - Selected flow: Rolled nickel flat product entering conditioning
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred intermediate mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conditioning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_material_balance`
 - Sources: `baosteel-nuclear-power-steel-2018`
@@ -253,12 +273,14 @@ Record the measured rolled intermediate entering the included heat-treatment or 
 
 Record electricity for furnaces, pumps, bath circulation, rinsing, ventilation, and other included conditioning equipment.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity for the included conditioning lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy_water`
@@ -268,12 +290,14 @@ Record electricity for furnaces, pumps, bath circulation, rinsing, ventilation, 
 
 Record gaseous natural gas only when an included annealing or solution-treatment furnace uses it.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered natural gas consumed by included conditioning furnaces; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy_water`
@@ -283,12 +307,14 @@ Record gaseous natural gas only when an included annealing or solution-treatment
 
 Record net make-up process water for bath preparation and rinsing when wet surface conditioning is included.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net make-up water for the included conditioning lot; not applicable for dry-only conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy_water`
@@ -298,12 +324,14 @@ Record net make-up process water for bath preparation and rinsing when wet surfa
 
 Record supplied sulfuric acid only when the site-specific pickling recipe uses it; disclose product concentration.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Sulfuric acid `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of supplied sulfuric-acid product charged to and replenishing the bath; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_material_balance`
@@ -313,12 +341,14 @@ Record supplied sulfuric acid only when the site-specific pickling recipe uses i
 
 Record supplied sodium hydroxide only when on-site neutralization of the included pickling stream is inside the boundary; disclose product concentration.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of supplied sodium-hydroxide product used for the included wastewater stream; not applicable when neutralization is off-site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_material_balance`
@@ -336,13 +366,15 @@ Record supplied sodium hydroxide only when on-site neutralization of the include
 
 Record the measured heat-treated or surface-conditioned nickel flat intermediate transferred to final finishing.
 
+Source basis — per conditioning process output.
+
 - Selected flow: Heat-treated or surface-conditioned nickel flat product, intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned output mass reconciled to the conditioning material balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conditioning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_material_balance`
 - Sources: `baosteel-nuclear-power-steel-2018`
@@ -353,12 +385,14 @@ Record the measured heat-treated or surface-conditioned nickel flat intermediate
 
 Record the aqueous nickel-bearing acidic stream leaving pickling and rinsing for on-site or off-site treatment; disclose pH, dissolved nickel, suspended solids, and destination.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Nickel-containing acidic wastewater from pickling
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of the defined wastewater stream at its transfer point
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_wastewater`
@@ -370,12 +404,14 @@ Record the aqueous nickel-bearing acidic stream leaving pickling and rinsing for
 
 Record direct stack carbon dioxide from fossil natural-gas combustion in included heat-treatment furnaces; exclude upstream electricity emissions.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-measured direct stack emission for the included lot; not applicable when no fossil fuel is combusted
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_air_emissions`
@@ -391,13 +427,15 @@ Record direct stack carbon dioxide from fossil natural-gas combustion in include
 
 Record the measured as-rolled or conditioned nickel flat intermediate entering final trimming and inspection.
 
+Source basis — per finishing process output.
+
 - Selected flow: Nickel flat product, intermediate for final finishing
 - Flow property / unit: Mass / kg
 - Amount rule: measured intermediate mass entering final finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_material_balance`
 - Sources:
@@ -406,12 +444,14 @@ Record the measured as-rolled or conditioned nickel flat intermediate entering f
 
 Record electricity for slitting, cutting, levelling, polishing when included, inspection equipment, and material handling within final finishing.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity for the included finishing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -429,12 +469,14 @@ Record electricity for slitting, cutting, levelling, polishing when included, in
 
 Record net conforming product mass after final inspection and before packaging.
 
+Output measurement — 1,000 kg net conforming output after normalization.
+
 - Selected flow: Plates, sheet, strip and foil, of nickel `ffa8544a-b9fb-44e1-abb5-14032f03ecf7`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net conforming output after normalization
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -446,12 +488,14 @@ Record net conforming product mass after final inspection and before packaging.
 
 Record clean metallic nickel-bearing edge trim and rejected cut pieces leaving final finishing for recycling or treatment.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Segregated nickel scrap from final trimming
 - Flow property / unit: Mass / kg
 - Amount rule: measured final-trimming scrap mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -473,16 +517,16 @@ Record clean metallic nickel-bearing edge trim and rejected cut pieces leaving f
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rolling_material_balance` | `rolling` | feedstock, cold rolling oil, rolled intermediate, and nickel scrap | Scale tickets, production orders, inventory movements, oil issue and recovery logs | lot id; grade; feedstock form; input mass; oil added; oil recovered; intermediate output mass; scrap mass; destination; work-in-process change | Calibrated scales and reconciled material ledger | kg | Each lot with monthly reconciliation | Representative continuous 12-month period or declared campaign | All rolling lines producing the declared product | Sum matched records, adjust for opening and closing work in process, then normalize to accepted output | Scale calibration, lot genealogy, stock reconciliation, and scrap dispatch records |
-| `cp_rolling_energy` | `rolling` | electricity and natural gas | Submeters, utility invoices, and furnace logs | meter id; start and end readings; unit; allocation driver; furnace id; reference temperature and pressure | Direct submetering preferred; residual shared use allocated by documented physical driver | kWh, MJ, or m3 | Each lot or shift; monthly reconciliation | Same period and lines as product records | Included rolling equipment only | Subtract exports and documented non-product loads, convert units, and normalize to accepted output | Meter calibration, invoice reconciliation, and allocation worksheet |
-| `cp_rolling_water` | `rolling` | net make-up process water | Water meter and recirculation records | source; meter readings; make-up; purge; return; unit; lot or period allocation | Direct metering at rolling-water system boundary | kg or m3 | Daily or per campaign; monthly reconciliation | Same period as rolling production | Included rolling water loop | Count only boundary-crossing make-up water and disclose recirculation | Meter checks and water-balance reconciliation |
-| `cp_rolling_air_emissions` | `rolling` | direct fossil carbon dioxide | Continuous emission measurement or validated stack test records | stack id; timestamp; gas concentration; flow; operating time; covered furnace and lot | Site measurement at included stacks | kg | Continuous or each representative stack test campaign | Same reporting year with documented production coverage | Included rolling furnaces | Integrate measured emissions and allocate only by documented furnace operation | Instrument calibration, test method, detection limits, and coverage statement |
-| `cp_conditioning_material_balance` | `thermal_surface_conditioning` | nickel intermediate, sulfuric acid, sodium hydroxide, and conditioned output | Transfer weights, bath make-up logs, chemical delivery records, and inventory records | lot id; grade; input and output mass; chemical product mass; concentration; bath id; treatment route | Calibrated scales and reconciled chemical inventory | kg | Each lot and each bath addition; monthly reconciliation | Representative continuous 12-month period or declared campaign | Included heat-treatment and conditioning lines | Sum matched additions and transfers, adjust inventory changes, and normalize to accepted output | Calibration, supplier certificates, concentration tests, and bath logs |
-| `cp_conditioning_energy_water` | `thermal_surface_conditioning` | electricity, natural gas, and process water | Submeters, furnace logs, and water-system records | meter id; readings; unit; furnace or bath id; reference conditions; make-up; return; purge | Direct metering preferred; residual shared amounts use documented physical drivers | kWh, MJ, m3, or kg | Each lot or shift; monthly reconciliation | Same period as conditioning production | Included conditioning equipment and water loops | Convert units, count net boundary inputs, and normalize to accepted output | Meter calibration and utility reconciliation |
-| `cp_conditioning_wastewater` | `thermal_surface_conditioning` | nickel-containing acidic wastewater | Transfer meter, tank weight, and laboratory analysis | stream id; mass or volume; density; pH; dissolved nickel; suspended solids; treatment destination; timestamp | Measure at the declared treatment-transfer point and sample the same stream | kg | Each discharge batch or continuous totalizer with representative sampling | Same period as included pickling production | Included pickling and rinse-water system | Convert volume only with measured density, sum batches, and normalize to accepted output | Meter calibration, chain of custody, laboratory method, and treatment receipts |
-| `cp_conditioning_air_emissions` | `thermal_surface_conditioning` | direct fossil carbon dioxide | Continuous emission measurement or validated stack test records | stack id; timestamp; concentration; flow; operating time; covered furnace and lot | Site measurement at included stacks | kg | Continuous or each representative stack test campaign | Same reporting year with documented production coverage | Included conditioning furnaces | Integrate measured emissions and allocate only by documented furnace operation | Instrument calibration, test method, detection limits, and coverage statement |
-| `cp_finishing_material_balance` | `finishing_inspection` | finishing input, reference product, and final trimming scrap | Transfer weights, finished-goods ledger, inspection records, and scrap tickets | lot id; grade; dimensions; temper; finish; input mass; accepted mass; rejected mass; scrap mass; destination | Calibrated scales linked to inspection disposition | kg | Each lot; monthly reconciliation | Representative continuous 12-month period or declared campaign | All finishing lines for the declared product | Reconcile input to accepted output, scrap, rejects, and work-in-process change; normalize accepted output to 1,000 kg | Scale calibration, inspection certificates, lot genealogy, and stock reconciliation |
-| `cp_finishing_energy` | `finishing_inspection` | electricity | Submeters and equipment operating logs | meter id; readings; unit; equipment id; operating time; processed mass | Direct submetering preferred; residual shared use uses documented physical driver | kWh or MJ | Each lot or shift; monthly reconciliation | Same period as finished-product records | Included finishing equipment | Subtract non-product loads, convert to MJ, and normalize to accepted output | Meter calibration and allocation worksheet |
+| `cp_rolling_material_balance` | `rolling` | feedstock, cold rolling oil, rolled intermediate, and nickel scrap | Scale tickets, production orders, inventory movements, oil issue and recovery logs | lot id; grade; feedstock form; input mass; oil added; oil recovered; intermediate output mass; scrap mass; destination; work-in-process change | Calibrated scales and reconciled material ledger. Sum matched records, adjust for opening and closing work in process, then normalize to accepted output | kg | Each lot with monthly reconciliation | Representative continuous 12-month period or declared campaign | All rolling lines producing the declared product | per 1000 kg reference flow | Scale calibration, lot genealogy, stock reconciliation, and scrap dispatch records |
+| `cp_rolling_energy` | `rolling` | electricity and natural gas | Submeters, utility invoices, and furnace logs | meter id; start and end readings; unit; allocation driver; furnace id; reference temperature and pressure | Direct submetering preferred; residual shared use allocated by documented physical driver. Subtract exports and documented non-product loads, convert units, and normalize to accepted output | kWh, MJ, or m3 | Each lot or shift; monthly reconciliation | Same period and lines as product records | Included rolling equipment only | per 1000 kg reference flow | Meter calibration, invoice reconciliation, and allocation worksheet |
+| `cp_rolling_water` | `rolling` | net make-up process water | Water meter and recirculation records | source; meter readings; make-up; purge; return; unit; lot or period allocation | Direct metering at rolling-water system boundary. Count only boundary-crossing make-up water and disclose recirculation | kg or m3 | Daily or per campaign; monthly reconciliation | Same period as rolling production | Included rolling water loop | per 1000 kg reference flow | Meter checks and water-balance reconciliation |
+| `cp_rolling_air_emissions` | `rolling` | direct fossil carbon dioxide | Continuous emission measurement or validated stack test records | stack id; timestamp; gas concentration; flow; operating time; covered furnace and lot | Site measurement at included stacks. Integrate measured emissions and allocate only by documented furnace operation | kg | Continuous or each representative stack test campaign | Same reporting year with documented production coverage | Included rolling furnaces | per 1000 kg reference flow | Instrument calibration, test method, detection limits, and coverage statement |
+| `cp_conditioning_material_balance` | `thermal_surface_conditioning` | nickel intermediate, sulfuric acid, sodium hydroxide, and conditioned output | Transfer weights, bath make-up logs, chemical delivery records, and inventory records | lot id; grade; input and output mass; chemical product mass; concentration; bath id; treatment route | Calibrated scales and reconciled chemical inventory. Sum matched additions and transfers, adjust inventory changes, and normalize to accepted output | kg | Each lot and each bath addition; monthly reconciliation | Representative continuous 12-month period or declared campaign | Included heat-treatment and conditioning lines | per 1000 kg reference flow | Calibration, supplier certificates, concentration tests, and bath logs |
+| `cp_conditioning_energy_water` | `thermal_surface_conditioning` | electricity, natural gas, and process water | Submeters, furnace logs, and water-system records | meter id; readings; unit; furnace or bath id; reference conditions; make-up; return; purge | Direct metering preferred; residual shared amounts use documented physical drivers. Convert units, count net boundary inputs, and normalize to accepted output | kWh, MJ, m3, or kg | Each lot or shift; monthly reconciliation | Same period as conditioning production | Included conditioning equipment and water loops | per 1000 kg reference flow | Meter calibration and utility reconciliation |
+| `cp_conditioning_wastewater` | `thermal_surface_conditioning` | nickel-containing acidic wastewater | Transfer meter, tank weight, and laboratory analysis | stream id; mass or volume; density; pH; dissolved nickel; suspended solids; treatment destination; timestamp | Measure at the declared treatment-transfer point and sample the same stream. Convert volume only with measured density, sum batches, and normalize to accepted output | kg | Each discharge batch or continuous totalizer with representative sampling | Same period as included pickling production | Included pickling and rinse-water system | per 1000 kg reference flow | Meter calibration, chain of custody, laboratory method, and treatment receipts |
+| `cp_conditioning_air_emissions` | `thermal_surface_conditioning` | direct fossil carbon dioxide | Continuous emission measurement or validated stack test records | stack id; timestamp; concentration; flow; operating time; covered furnace and lot | Site measurement at included stacks. Integrate measured emissions and allocate only by documented furnace operation | kg | Continuous or each representative stack test campaign | Same reporting year with documented production coverage | Included conditioning furnaces | per 1000 kg reference flow | Instrument calibration, test method, detection limits, and coverage statement |
+| `cp_finishing_material_balance` | `finishing_inspection` | finishing input, reference product, and final trimming scrap | Transfer weights, finished-goods ledger, inspection records, and scrap tickets | lot id; grade; dimensions; temper; finish; input mass; accepted mass; rejected mass; scrap mass; destination | Calibrated scales linked to inspection disposition. Reconcile input to accepted output, scrap, rejects, and work-in-process change; normalize accepted output to 1,000 kg | kg | Each lot; monthly reconciliation | Representative continuous 12-month period or declared campaign | All finishing lines for the declared product | per 1000 kg reference flow | Scale calibration, inspection certificates, lot genealogy, and stock reconciliation |
+| `cp_finishing_energy` | `finishing_inspection` | electricity | Submeters and equipment operating logs | meter id; readings; unit; equipment id; operating time; processed mass | Direct submetering preferred; residual shared use uses documented physical driver. Subtract non-product loads, convert to MJ, and normalize to accepted output | kWh or MJ | Each lot or shift; monthly reconciliation | Same period as finished-product records | Included finishing equipment | per 1000 kg reference flow | Meter calibration and allocation worksheet |
 
 ### Calculation Rules
 
@@ -492,6 +536,7 @@ Record clean metallic nickel-bearing edge trim and rejected cut pieces leaving f
 | `convert_electricity_to_mj` | Electricity rows | electricity MJ = metered kWh × 3.6 MJ/kWh; retain the original kWh reading | metered kWh | Electricity in MJ |  |
 | `reconcile_nickel_mass` | Each process material balance | nickel-bearing input = intermediate or product output + segregated scrap + other measured nickel-bearing outputs + closing work in process − opening work in process + investigated balance difference | input, output, scrap, other nickel outputs, work-in-process change | Reconciled mass balance and disclosed difference |  |
 | `convert_water_volume_to_mass` | Process-water and wastewater rows | mass = measured volume × measured density at the recorded temperature; do not assume density when concentration materially changes it | volume, density, temperature | Water or wastewater mass in kg |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

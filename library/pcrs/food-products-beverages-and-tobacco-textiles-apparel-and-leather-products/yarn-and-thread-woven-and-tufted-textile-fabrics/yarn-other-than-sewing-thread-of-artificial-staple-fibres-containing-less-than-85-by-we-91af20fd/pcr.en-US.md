@@ -39,7 +39,7 @@ This PCR excludes sewing thread, yarn containing 85% or more artificial staple f
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Yarn (other than sewing thread) of artificial staple fibres, containing less than 85% by weight of such fibres, not put up for retail sale `2fde586f-9999-4f3e-8022-fe0d8a19e270` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ One declared mixed-sliver product enters the process. Its constituent-fibre mass
 - Amount rule: Measure the mass issued to the represented production lot on the same conditioning or moisture basis used for the yarn mass balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mixed_sliver_receipts`
@@ -116,7 +116,7 @@ One facility-metered electricity scenario supplies the spinning and winding equi
 - Amount rule: Record the metered electricity attributable to the represented production lot or allocate a shared meter using the documented causal production driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net conforming yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -131,7 +131,7 @@ Record one declared lubricant product when lubricant is directly applied within 
 - Amount rule: Measure lubricant withdrawn less documented returns for the represented production lot; record zero only when operating records demonstrate that no lubricant is applied within this process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net conforming yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_lubricant`
@@ -146,7 +146,7 @@ Record the specific paperboard yarn cone only when it is delivered with the non-
 - Amount rule: Measure total delivered cone mass or calculate it from delivered cone count and a verified supplier mass per cone.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: Per 1 kg net conforming yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paperboard_yarn_cones`
@@ -164,12 +164,14 @@ Record the specific paperboard yarn cone only when it is delivered with the non-
 
 This is the conforming net yarn output at the spinning-mill gate. Carrier and packaging mass are excluded from the 1 kg reference amount and are recorded separately when delivered.
 
+Output measurement — Set to exactly 1 kg after normalizing measured net conforming yarn mass at the declared conditioning or moisture state.
+
 - Selected flow: Yarn (other than sewing thread) of artificial staple fibres, containing less than 85% by weight of such fibres, not put up for retail sale `2fde586f-9999-4f3e-8022-fe0d8a19e270`
 - Flow property / unit: Mass / kg
-- Amount rule: Set to exactly 1 kg after normalizing measured net conforming yarn mass at the declared conditioning or moisture state.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_yarn_output`
@@ -186,7 +188,7 @@ Loose fly collected from spinning and winding is recorded as one physically dist
 - Amount rule: Weigh the separately collected fly generated during the represented production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net conforming yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loose_fibre_fly`
@@ -201,7 +203,7 @@ Yarn rejected during spinning, twisting, or winding is recorded separately from 
 - Amount rule: Weigh off-spec yarn removed from the represented production lot and record its reuse, recycling, or treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net conforming yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_offspec_yarn`
@@ -219,17 +221,19 @@ Yarn rejected during spinning, twisting, or winding is recorded separately from 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mixed_sliver_receipts` | `staple_spinning_winding` | `mixed_staple_fibre_sliver_input` | Lot receipt and issue record | sliver product identity; supplier; lot id; each constituent fibre; each constituent mass; artificial-fibre type; conditioning or moisture state; issued mass | Reconcile supplier delivery records with calibrated scale issue records | kg and mass fraction | Each received and issued lot | Full represented production period | All sliver used for the represented site and product lot | Sum issued mass by lot on one declared conditioning or moisture basis | Supplier specification; receiving record; scale identifier and calibration status; composition test or certificate |
-| `cp_electricity_meter` | `staple_spinning_winding` | `purchased_ac_electricity_input` | Electricity meter record | meter id; opening and closing readings; reading time; voltage level; grid geography; on-site generation export and import; production-line assignment | Read calibrated revenue or submeter and reconcile the reading interval with production time | kWh | At least each production lot or shortest reconciled meter interval | Full represented production period | All equipment included in the foreground process | Meter difference less separately metered exports, assigned by direct submeter or documented causal driver | Meter identifier; calibration or utility bill; reading log; allocation record |
-| `cp_spinning_lubricant` | `staple_spinning_winding` | `staple_spinning_lubricant_input` | Material issue record | product or trade name; formulation or safety-data-sheet reference; lot id; opening stock; receipts; closing stock; documented returns | Inventory reconciliation for the represented production period | kg | Each production lot or inventory period | Full represented production period | All lubricant applied within the foreground process | Opening stock plus receipts minus closing stock and documented returns, assigned to represented lots | Purchase record; stock ledger; safety data sheet; scale or dispensing record |
-| `cp_paperboard_yarn_cones` | `staple_spinning_winding` | `paperboard_yarn_cone_input` | Carrier issue and delivery record | cone product identity; delivered count; returned count; verified mass per cone or total mass; reuse status | Reconcile packing and dispatch records with supplier mass specification or weighing | kg | Each dispatched lot | Full represented production period | Cones crossing the declared product gate | Include delivered non-returned cone mass only | Dispatch record; supplier specification or scale record; return log |
+| `cp_mixed_sliver_receipts` | `staple_spinning_winding` | `mixed_staple_fibre_sliver_input` | Lot receipt and issue record | sliver product identity; supplier; lot id; each constituent fibre; each constituent mass; artificial-fibre type; conditioning or moisture state; issued mass | Reconcile supplier delivery records with calibrated scale issue records. Sum issued mass by lot on one declared conditioning or moisture basis | kg and mass fraction | Each received and issued lot | Full represented production period | All sliver used for the represented site and product lot | per 1 kg reference flow | Supplier specification; receiving record; scale identifier and calibration status; composition test or certificate |
+| `cp_electricity_meter` | `staple_spinning_winding` | `purchased_ac_electricity_input` | Electricity meter record | meter id; opening and closing readings; reading time; voltage level; grid geography; on-site generation export and import; production-line assignment | Read calibrated revenue or submeter and reconcile the reading interval with production time. Meter difference less separately metered exports, assigned by direct submeter or documented causal driver | kWh | At least each production lot or shortest reconciled meter interval | Full represented production period | All equipment included in the foreground process | per 1 kg reference flow | Meter identifier; calibration or utility bill; reading log; allocation record |
+| `cp_spinning_lubricant` | `staple_spinning_winding` | `staple_spinning_lubricant_input` | Material issue record | product or trade name; formulation or safety-data-sheet reference; lot id; opening stock; receipts; closing stock; documented returns | Inventory reconciliation for the represented production period. Opening stock plus receipts minus closing stock and documented returns, assigned to represented lots | kg | Each production lot or inventory period | Full represented production period | All lubricant applied within the foreground process | per 1 kg reference flow | Purchase record; stock ledger; safety data sheet; scale or dispensing record |
+| `cp_paperboard_yarn_cones` | `staple_spinning_winding` | `paperboard_yarn_cone_input` | Carrier issue and delivery record | cone product identity; delivered count; returned count; verified mass per cone or total mass; reuse status | Reconcile packing and dispatch records with supplier mass specification or weighing. Include delivered non-returned cone mass only | kg | Each dispatched lot | Full represented production period | Cones crossing the declared product gate | per 1 kg reference flow | Dispatch record; supplier specification or scale record; return log |
 | `cp_yarn_output` | `staple_spinning_winding` | `reference_yarn_output` | Finished-lot mass and quality record | product id; lot id; gross mass; cone and packaging mass; net yarn mass; yarn count; twist; spinning system; each fibre fraction; dyed state; conditioning or moisture state | Weigh finished lots and subtract separately verified carrier and packaging mass | kg | Each finished lot | Full represented production period | All conforming yarn represented by the dataset | Sum conforming net yarn mass on the declared conditioning or moisture basis | Calibrated scale record; quality certificate; composition result; packing list |
-| `cp_loose_fibre_fly` | `staple_spinning_winding` | `loose_staple_fibre_fly_output` | Waste weighing and destination record | waste identity; collection point; mass; lot or period; reuse, recycling, or treatment destination | Separate collection and weighing | kg | Each collection or production lot | Full represented production period | All included spinning and winding collection points | Sum separately weighed fly mass; do not combine with off-spec yarn | Scale record; waste log; destination receipt |
-| `cp_offspec_yarn` | `staple_spinning_winding` | `offspec_blended_yarn_output` | Reject weighing and destination record | reject identity; reason; mass; lot; internal reuse, recycling, or treatment destination | Separate rejection record and weighing | kg | Each rejection or production lot | Full represented production period | All included spinning, twisting, and winding operations | Sum separately weighed off-spec yarn mass; do not combine with loose fibre fly | Quality rejection record; scale record; destination receipt |
+| `cp_loose_fibre_fly` | `staple_spinning_winding` | `loose_staple_fibre_fly_output` | Waste weighing and destination record | waste identity; collection point; mass; lot or period; reuse, recycling, or treatment destination | Separate collection and weighing. Sum separately weighed fly mass; do not combine with off-spec yarn | kg | Each collection or production lot | Full represented production period | All included spinning and winding collection points | per 1 kg reference flow | Scale record; waste log; destination receipt |
+| `cp_offspec_yarn` | `staple_spinning_winding` | `offspec_blended_yarn_output` | Reject weighing and destination record | reject identity; reason; mass; lot; internal reuse, recycling, or treatment destination | Separate rejection record and weighing. Sum separately weighed off-spec yarn mass; do not combine with loose fibre fly | kg | Each rejection or production lot | Full represented production period | All included spinning, twisting, and winding operations | per 1 kg reference flow | Quality rejection record; scale record; destination receipt |
 
 ### Calculation Rules
 

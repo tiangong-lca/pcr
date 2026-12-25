@@ -33,11 +33,11 @@ Each data package shall model exactly one actual preservation route. Route mixtu
 | How much | 1 kg net mass of shrimp product |
 | How well | Fit for the declared market specification and preservation route, with product form and food-safety controls documented |
 | How long or cycle | One production lot through factory-gate release; shelf life is disclosed but no use duration is credited |
-| reference_flow_link | Net packaged-product output from `pack_store` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product mass, excluding packaging, frozen glaze, and free brine or draining liquid |
+| Reference amount | 1 |
 | Reference product flow | Cold-water shrimps and prawns, frozen, dried, salted or in brine `49df5af0-c626-4914-acf6-3ed9640172e9` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ Each data package shall model exactly one actual preservation route. Route mixtu
 | Required qualifiers | preservation route (exactly one of frozen, dried, salted, brined); species or commercial designation; raw/partially cooked/cooked state; peeled/unpeeled and head-on/head-off form; glaze presence and deglazing basis for frozen product; salt or brine formulation for salted/brined product; drying endpoint or moisture specification for dried product; net-mass method; storage temperature and duration; geographic and temporal production scope |
 
 When constructing a foreground data package, every required qualifier shall be declared in metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — Net packaged-product output from `pack_store`
+
+Quantity basis — 1 kg net product mass, excluding packaging, frozen glaze, and free brine or draining liquid
 
 ## 4. Measurement and Unit Rules
 
@@ -94,13 +98,15 @@ When constructing a foreground data package, every required qualifier shall be d
 
 This product input crosses the foreground boundary at processor receipt and establishes lot identity and mass.
 
+Source basis — per kg prepared shrimp output.
+
 - Selected flow: Raw cold-water shrimp or prawn (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed received mass by lot and product form
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_preparation`
 - Sources: `codex-cxc-52-2003`
@@ -109,13 +115,15 @@ This product input crosses the foreground boundary at processor receipt and esta
 
 Record water and ice that cross the boundary to contact, wash, cool, or otherwise support the lot.
 
+Source basis — per kg prepared shrimp output.
+
 - Selected flow: Potable process water and/or clean ice (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or purchase-balanced water and ice contacting or supporting the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_preparation`
 - Sources: `codex-cxc-52-2003`; `codex-cxs-92-1981`
@@ -132,13 +140,15 @@ Record water and ice that cross the boundary to contact, wash, cool, or otherwis
 
 Record electricity and thermal energy attributable to the actual preparation operations.
 
+Source basis — per kg prepared shrimp output.
+
 - Selected flow: Electricity and/or thermal energy, recorded separately (UUIDs pending review)
 - Flow property / unit: Energy / kWh electricity and MJ thermal energy
 - Amount rule: Metered, invoiced, or equipment-runtime-derived energy for preparation and any declared cooking/cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_preparation`
 
@@ -154,13 +164,15 @@ Record electricity and thermal energy attributable to the actual preparation ope
 
 This intermediate transfers the measured prepared mass to the declared preservation route.
 
+Source basis — quantitative reference of this process.
+
 - Selected flow: Prepared cold-water shrimp intermediate (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed mass transferred to preservation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: quantitative reference of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_preparation`
 
@@ -170,13 +182,15 @@ This intermediate transfers the measured prepared mass to the declared preservat
 
 Record separated solids by composition and actual economic or waste disposition.
 
+Source basis — per kg prepared shrimp output.
+
 - Selected flow: Heads, shells, rejected shrimp, and other separated solids by actual disposition (UUIDs pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh or mass-balance each materially different residue and record sale, recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_preparation`
 
@@ -184,13 +198,15 @@ Record separated solids by composition and actual economic or waste disposition.
 
 Record liquid discharge crossing to on-site or external treatment with its measured quantity and destination.
 
+Source basis — per kg prepared shrimp output.
+
 - Selected flow: Process wastewater by treatment route (UUID pending review)
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered discharge or water balance, with treatment destination and relevant load data retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_preparation`
 
@@ -206,13 +222,15 @@ Record liquid discharge crossing to on-site or external treatment with its measu
 
 This input is the measured link from preparation into the selected preservation route.
 
+Source basis — per kg preserved shrimp output.
+
 - Selected flow: Prepared cold-water shrimp intermediate (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass from `receive_prepare`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg preserved shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 
@@ -220,13 +238,15 @@ This input is the measured link from preparation into the selected preservation 
 
 Record only electricity and heat used by the declared route and keep energy carriers separate.
 
+Source basis — per kg preserved shrimp output.
+
 - Selected flow: Electricity, fuel, steam, or heat used by the declared route, kept as separate flows (UUIDs pending review)
 - Flow property / unit: Energy / kWh electricity and MJ thermal energy
 - Amount rule: Metered or equipment-runtime-derived energy for freezing, drying, brine preparation, pumping, heating, cooling, and route-specific storage within this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg preserved shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 - Range: Provisional route-energy QA screen
@@ -242,13 +262,15 @@ Record only electricity and heat used by the declared route and keep energy carr
 
 Record each material actually entering the declared preservation operation, including recirculation and purge accounting.
 
+Source basis — per kg preserved shrimp output.
+
 - Selected flow: Water, ice, food-grade salt, and other declared brine ingredients, each recorded separately (UUIDs pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Record only materials actually used by the declared route; distinguish retained material, recirculation, purge, and discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg preserved shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 - Sources: `codex-cxc-52-2003`; `codex-cxs-92-1981`
@@ -273,13 +295,15 @@ Record each material actually entering the declared preservation operation, incl
 
 This output carries the route-specific preserved mass from its verified endpoint to final packing.
 
+Source basis — quantitative reference of this process.
+
 - Selected flow: Frozen, dried, salted, or brined cold-water shrimp intermediate matching the declared route (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed output after route endpoint and before final packaging; separately record glaze or free brine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: quantitative reference of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 - Sources: `codex-cxc-52-2003`; `codex-cxs-92-1981`
@@ -290,13 +314,15 @@ This output carries the route-specific preserved mass from its verified endpoint
 
 Record route-specific liquid wastes and their treatment destinations without mixing incompatible discharge types.
 
+Source basis — per kg preserved shrimp output.
+
 - Selected flow: Wastewater, thaw/cooling water, spent brine, or cleaning discharge by actual route (UUIDs pending review)
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered or balanced quantity with treatment route; characterize salt or relevant load when material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg preserved shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 
@@ -304,13 +330,15 @@ Record route-specific liquid wastes and their treatment destinations without mix
 
 Record solids and product losses that leave preservation by their actual recovery or treatment destination.
 
+Source basis — per kg preserved shrimp output.
+
 - Selected flow: Route-specific rejects, fines, breakage, or other product loss by disposition (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balanced residue, with destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg preserved shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 
@@ -320,13 +348,15 @@ Record solids and product losses that leave preservation by their actual recover
 
 Record species-specific refrigerant loss to air attributable to preservation equipment when refrigeration is used.
 
+Source basis — per kg preserved shrimp output.
+
 - Selected flow: Refrigerant species released to air (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Species-specific annual recharge or leak record allocated to the equipment load and lot; zero only with documented no-refrigeration route or verified no loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg preserved shrimp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_route`
 
@@ -345,7 +375,7 @@ This input is the measured route-specific intermediate entering final packing an
 - Amount rule: Measured transfer mass from `preserve_route`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -359,7 +389,7 @@ Record each packaging component crossing into the packaged-product system by mat
 - Amount rule: Bill-of-materials or purchase-and-production balance, excluding reusable assets unless their use share is modelled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -376,12 +406,14 @@ Record each packaging component crossing into the packaged-product system by mat
 
 Record electricity for packing and on-site storage and allocate shared storage by load and duration.
 
+Source basis — per kg net reference product.
+
 - Selected flow: Electricity for packing and route-appropriate cold, dry, or ambient storage (UUID pending review)
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity allocated by equipment load, storage volume or mass, and recorded storage duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -398,12 +430,14 @@ Record electricity for packing and on-site storage and allocate shared storage b
 
 This factory-gate output realizes the 1 kg net-mass reference flow after packaging and free liquid are excluded.
 
+Output measurement — Fixed at 1 kg net product, excluding packaging, glaze, and free brine/draining liquid.
+
 - Selected flow: Cold-water shrimps and prawns, frozen, dried, salted or in brine `49df5af0-c626-4914-acf6-3ed9640172e9`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed at 1 kg net product, excluding packaging, glaze, and free brine/draining liquid
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -420,7 +454,7 @@ Record packaging scrap and rejected food separately by material and actual desti
 - Amount rule: Weighed or production-balanced quantity; keep food and packaging waste separate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -431,12 +465,14 @@ Record packaging scrap and rejected food separately by material and actual desti
 
 Record species-specific refrigerant loss to air attributable to on-site storage equipment when refrigeration is used.
 
+Source basis — per kg net reference product.
+
 - Selected flow: Refrigerant species released to air (UUID pending review)
 - Flow property / unit: Mass / kg
 - Amount rule: Species-specific recharge or leak record allocated by load and storage duration; record zero only when refrigeration is not used or no loss is verified
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -455,9 +491,9 @@ Record species-specific refrigerant loss to air attributable to on-site storage 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_and_preparation` | `receive_prepare` | Lot identity, received/prepared mass, water, ice, energy, residues, wastewater | Weigh tickets, meters, invoices, batch and sanitation records | lot_id; species; origin; raw_or_cooked_state; product_form; receipt_temperature; received_mass; prepared_mass; water_mass; ice_mass; electricity; thermal_energy; residue_mass_by_destination; wastewater_quantity | Calibrated scales and meters; reconcile purchases and batch logs | kg; m3; kWh; MJ; degC | Every lot for mass and identity; meter/invoice interval allocated to lots | Representative operating period, normally 12 months, with seasonality disclosed | All foreground lines and utilities serving the product | Sum by process and route, allocate shared utilities by measured driver, normalize to prepared output | Calibration, invoices, lot traceability, meter coverage, mass-balance closure |
-| `cp_preservation_route` | `preserve_route` | Route materials, energy, controls, output, losses, wastewater, refrigerant | Batch recipes, control logs, meters, scales, maintenance and discharge records | route; input_mass; output_mass; water; ice; salt; brine_ingredients; electricity; fuel_or_heat; time_temperature_or_drying_endpoint; glaze_mass; spent_brine; wastewater; solids; refrigerant_species; refrigerant_recharge | Record actual route per lot; meter or calculate from documented equipment runtime; reconcile material and refrigerant balances | kg; m3; kWh; MJ; degC; h | Every lot for route and mass; continuous or batch controls; annual refrigerant reconciliation | Representative operating period, normally 12 months, stratified by route | Each route and technology line; no cross-route averaging | Aggregate within one declared route only; normalize to preserved output | Route logs, calibrated controls, recipes, invoices, maintenance logs, release records |
-| `cp_packaging_and_storage` | `pack_store` | Net mass, glaze/free liquid, packaging, energy, duration, rejects, refrigerant | Pack weights, BOM, meters, warehouse and maintenance logs | lot_id; gross_mass; packaging_mass; glaze_or_free_liquid_mass; net_product_mass; packaging_by_material; electricity; storage_temperature; storage_duration; rejects; refrigerant_species; refrigerant_recharge | Determine net mass by documented deglazing or draining method; reconcile packaging and warehouse energy | kg; kWh; degC; day | Every lot for net mass and BOM; continuous temperature; invoice/meter interval for energy | Representative operating period, normally 12 months | All packaging lines and on-site storage used before release | Normalize packaging and rejects to net product; allocate storage energy and leakage by load and duration | Scale calibration, BOM, deglazing/draining method, temperature logs, meter coverage, maintenance records |
+| `cp_receiving_and_preparation` | `receive_prepare` | Lot identity, received/prepared mass, water, ice, energy, residues, wastewater | Weigh tickets, meters, invoices, batch and sanitation records | lot_id; species; origin; raw_or_cooked_state; product_form; receipt_temperature; received_mass; prepared_mass; water_mass; ice_mass; electricity; thermal_energy; residue_mass_by_destination; wastewater_quantity | Calibrated scales and meters; reconcile purchases and batch logs. Sum by process and route, allocate shared utilities by measured driver, normalize to prepared output | kg; m3; kWh; MJ; degC | Every lot for mass and identity; meter/invoice interval allocated to lots | Representative operating period, normally 12 months, with seasonality disclosed | All foreground lines and utilities serving the product | per 1 kg reference flow | Calibration, invoices, lot traceability, meter coverage, mass-balance closure |
+| `cp_preservation_route` | `preserve_route` | Route materials, energy, controls, output, losses, wastewater, refrigerant | Batch recipes, control logs, meters, scales, maintenance and discharge records | route; input_mass; output_mass; water; ice; salt; brine_ingredients; electricity; fuel_or_heat; time_temperature_or_drying_endpoint; glaze_mass; spent_brine; wastewater; solids; refrigerant_species; refrigerant_recharge | Record actual route per lot; meter or calculate from documented equipment runtime; reconcile material and refrigerant balances. Aggregate within one declared route only; normalize to preserved output | kg; m3; kWh; MJ; degC; h | Every lot for route and mass; continuous or batch controls; annual refrigerant reconciliation | Representative operating period, normally 12 months, stratified by route | Each route and technology line; no cross-route averaging | per 1 kg reference flow | Route logs, calibrated controls, recipes, invoices, maintenance logs, release records |
+| `cp_packaging_and_storage` | `pack_store` | Net mass, glaze/free liquid, packaging, energy, duration, rejects, refrigerant | Pack weights, BOM, meters, warehouse and maintenance logs | lot_id; gross_mass; packaging_mass; glaze_or_free_liquid_mass; net_product_mass; packaging_by_material; electricity; storage_temperature; storage_duration; rejects; refrigerant_species; refrigerant_recharge | Determine net mass by documented deglazing or draining method; reconcile packaging and warehouse energy. Normalize packaging and rejects to net product; allocate storage energy and leakage by load and duration | kg; kWh; degC; day | Every lot for net mass and BOM; continuous temperature; invoice/meter interval for energy | Representative operating period, normally 12 months | All packaging lines and on-site storage used before release | per 1 kg reference flow | Scale calibration, BOM, deglazing/draining method, temperature logs, meter coverage, maintenance records |
 
 ### Calculation Rules
 
@@ -467,6 +503,7 @@ Record species-specific refrigerant loss to air attributable to on-site storage 
 | `calc_process_yield` | `receive_prepare`; `preserve_route` | yield = measured product output / measured product input; report separately by route and product form | input_mass; output_mass | process_yield |  |
 | `calc_inventory_normalization` | All flows | normalized amount = attributable flow quantity / net reference-product mass | attributable flow quantity; net_product_mass | amount per 1 kg reference flow | `eu-pef-2021-2279` |
 | `calc_refrigerant_release` | Refrigerated preservation and storage | species-specific release = attributable recharge or reconciled loss / net reference-product mass | refrigerant_species; recharge_or_loss; allocation_driver; net_product_mass | kg refrigerant per kg reference flow |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

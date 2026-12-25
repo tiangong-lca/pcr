@@ -37,7 +37,7 @@ Hearing aids and separately classified compensating devices, biological tissues 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Orthopaedic appliances, splints and other fracture appliances, artificial parts of the body `5ce1d551-f011-4400-8717-bdde251252f7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -103,7 +103,7 @@ Record only when titanium plate is transformed for the device; retain alloy and 
 - Amount rule: measured accepted plate mass issued to production, net of returned unopened stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -118,7 +118,7 @@ Record only when stainless steel enters the device bill of materials; retain gra
 - Amount rule: measured accepted stainless-steel mass issued to production, net of returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -133,7 +133,7 @@ Record medical-grade ultra-high-molecular-weight polyethylene stock only when re
 - Amount rule: measured accepted UHMWPE stock mass issued to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -148,7 +148,7 @@ Record only when silicone becomes a retained liner, interface or prosthetic comp
 - Amount rule: measured accepted silicone-rubber mass issued to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -163,7 +163,7 @@ Record energy for cutting, machining, molding, additive fabrication and local ex
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -178,7 +178,7 @@ Record only for oxygen-assisted cutting when supplied oxygen crosses the site bo
 - Amount rule: supplier or process-meter volume allocated to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -203,7 +203,7 @@ Record segregated titanium chips and offcuts; UUID unresolved.
 - Amount rule: weighed as-dispatched scrap corrected for documented coolant carryover
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -218,7 +218,7 @@ Record segregated stainless-steel chips and offcuts; UUID unresolved.
 - Amount rule: weighed as-dispatched scrap corrected for documented coolant carryover
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -233,7 +233,7 @@ Record segregated UHMWPE sprues, chips and offcuts; UUID unresolved.
 - Amount rule: weighed as-dispatched UHMWPE scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -248,7 +248,7 @@ Record segregated cured or uncured silicone trimmings; UUID unresolved.
 - Amount rule: weighed as-dispatched silicone-rubber scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -271,7 +271,7 @@ Record process water for rinsing or cleaning accepted parts and assemblies.
 - Amount rule: measured water mass; volume conversion requires documented measured density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -286,7 +286,7 @@ Record pure sodium-hydroxide mass only when used by the declared cleaning route.
 - Amount rule: net solution mass multiplied by recorded NaOH mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -301,7 +301,7 @@ Record energy for finishing, cleaning, drying and assembly equipment.
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -326,7 +326,7 @@ Record aqueous cleaning waste crossing to treatment; retain composition, hazard 
 - Amount rule: measured wet mass or documented water-and-chemical mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -349,7 +349,7 @@ Record only when directly combusted in foreground furnaces, ovens or thermal oxi
 - Amount rule: metered or invoiced volume allocated to accepted production at declared conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -364,7 +364,7 @@ Record electricity for thermal equipment and dedicated controls.
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -391,7 +391,7 @@ Record only direct fossil CO2 from foreground natural-gas combustion, not upstre
 - Amount rule: measured stack emission or gas use multiplied by a documented applicable fossil-carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -407,13 +407,15 @@ Record only direct fossil CO2 from foreground natural-gas combustion, not upstre
 
 Record only for validated ethylene-oxide sterilization; retain concentration and load.
 
+Source basis — per 1 kg released sterilization-load product.
+
 - Selected flow: Ethylene Oxide `a460460e-055f-4b74-9c6f-c1a0b315f31a`
 - Flow property / unit: Mass / kg
 - Amount rule: batch dosing mass allocated to released sterilization-load product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released sterilization-load product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sterilization_records`
 - Sources: `eu-mdr-2017-745`
@@ -422,13 +424,15 @@ Record only for validated ethylene-oxide sterilization; retain concentration and
 
 Record energy for chamber, aeration and dedicated abatement equipment.
 
+Source basis — per 1 kg released sterilization-load product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity allocated by released load mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released sterilization-load product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
 - Sources: `eu-mdr-2017-745`
@@ -449,13 +453,15 @@ Record energy for chamber, aeration and dedicated abatement equipment.
 
 Record residual ethylene oxide released to unspecified air after controls.
 
+Source basis — per 1 kg released sterilization-load product.
+
 - Selected flow: ethylene oxide `fe0acd60-3ddc-11dd-a488-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: monitored emission or validated batch mass balance after abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released sterilization-load product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sterilization_records`
 - Sources: `eu-mdr-2017-745`
@@ -475,7 +481,7 @@ Record PE-LD film remaining in declared unit or sterile-barrier packaging.
 - Amount rule: packaging BOM mass verified by counts or receipt reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -490,7 +496,7 @@ Record the corrugated box in the declared sales or distribution packaging.
 - Amount rule: packaging BOM mass verified by box counts and measured unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -505,7 +511,7 @@ Record energy for inspection, packaging, labeling and dedicated controlled envir
 - Amount rule: submetered electricity or verified equipment demand integrated over allocated time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -523,12 +529,14 @@ Record energy for inspection, packaging, labeling and dedicated controlled envir
 
 This is the quantitative reference; packaging mass is reported separately.
 
+Output measurement — exactly 1 kg net quality-released finished product after normalization.
+
 - Selected flow: Orthopaedic appliances, splints and other fracture appliances, artificial parts of the body `5ce1d551-f011-4400-8717-bdde251252f7`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net quality-released finished product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: reference flow of 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -553,13 +561,13 @@ This is the quantitative reference; packaging mass is reported separately.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `material_transformation` | material and gas inputs | receipt, issue and inventory record | identity; grade; form; supplier; lot; stock; receipt; issue; return; mass or volume; reference conditions | Reconcile qualified warehouse and production issues to declared lots. | kg or m3 | each receipt and issue | continuous 12 months or complete shorter campaign | all production sites in scope | sum net issued amount and allocate by lot or causal driver | certificate; lot traceability; calibrated scale or meter; reconciliation |
-| `cp_energy_meters` | all included processes | electricity and natural gas | meter, invoice and run log | meter id; readings; unit; conditions; equipment; run time; lot; accepted output | Prefer submeters; otherwise integrate verified demand over logged time and reconcile to invoices. | MJ, kWh or m3 | batch or month | continuous 12 months or complete shorter campaign | all in-scope locations | difference readings, convert, causally allocate and normalize | calibration; invoice; run log; allocation worksheet |
-| `cp_cleaning_records` | `cleaning_assembly` | water and NaOH | meter, recipe and issue record | water; density; solution mass; NaOH fraction; return; batch; output | Meter water and reconcile chemicals to controlled recipes. | kg, m3 and mass fraction | cleaning batch | same production period | all cleaning lines | calculate pure NaOH, aggregate accepted batches and normalize | calibration; concentration certificate; recipe; batch record |
-| `cp_waste_records` | `material_transformation`; `cleaning_assembly` | scrap and wastewater | scale ticket, manifest and effluent meter | identity; composition; wet mass; carryover; destination; treatment; batch; wastewater | Weigh segregated dispatches and meter wastewater; reconcile stocks. | kg or m3 | dispatch or discharge period | same production period | all generation points | opening stock plus generation minus closing stock and returns | calibration; manifest; treatment receipt; composition record |
-| `cp_combustion_emissions` | `thermal_processing` | fossil CO2 | stack monitor or fuel-carbon record | fuel; conditions; carbon factor; oxidation; measured CO2; period | Prefer calibrated monitoring; otherwise calculate from metered fuel and documented applicable factor. | kg CO2 | monitored period or fuel batch | same thermal period | all combustion units | aggregate and causally allocate by furnace load | calibration; fuel certificate; factor record; balance check |
-| `cp_sterilization_records` | `sterilization` | ethylene oxide and emission | chamber, dose, aeration and abatement record | dose; concentration; released load; chamber; cycle; destroyed mass; emission; status | Reconcile dosing to released loads and measured or validated emissions. | kg | cycle | all cycles in period | each in-scope chamber and control | released loads only; allocate by validated load driver | validated cycle; calibration; release; monitor or mass balance |
-| `cp_packaging_records` | `packaging_release` | packaging and finished product | BOM, count, unit-mass and release record | material; unit mass; count; model; net product mass; reject; sterile state; status | Verify BOM by counts and unit masses; weigh product separately. | kg and count | lot | continuous 12 months or complete shorter campaign | all packaging sites | sum released product and associated packaging, normalize to 1 kg | BOM; calibration; count reconciliation; release record |
+| `cp_material_receipts` | `material_transformation` | material and gas inputs | receipt, issue and inventory record | identity; grade; form; supplier; lot; stock; receipt; issue; return; mass or volume; reference conditions | Reconcile qualified warehouse and production issues to declared lots. sum net issued amount and allocate by lot or causal driver | kg or m3 | each receipt and issue | continuous 12 months or complete shorter campaign | all production sites in scope | per 1 kg reference flow | certificate; lot traceability; calibrated scale or meter; reconciliation |
+| `cp_energy_meters` | all included processes | electricity and natural gas | meter, invoice and run log | meter id; readings; unit; conditions; equipment; run time; lot; accepted output | Prefer submeters; otherwise integrate verified demand over logged time and reconcile to invoices. difference readings, convert, causally allocate and normalize | MJ, kWh or m3 | batch or month | continuous 12 months or complete shorter campaign | all in-scope locations | per 1 kg reference flow | calibration; invoice; run log; allocation worksheet |
+| `cp_cleaning_records` | `cleaning_assembly` | water and NaOH | meter, recipe and issue record | water; density; solution mass; NaOH fraction; return; batch; output | Meter water and reconcile chemicals to controlled recipes. calculate pure NaOH, aggregate accepted batches and normalize | kg, m3 and mass fraction | cleaning batch | same production period | all cleaning lines | per 1 kg reference flow | calibration; concentration certificate; recipe; batch record |
+| `cp_waste_records` | `material_transformation`; `cleaning_assembly` | scrap and wastewater | scale ticket, manifest and effluent meter | identity; composition; wet mass; carryover; destination; treatment; batch; wastewater | Weigh segregated dispatches and meter wastewater; reconcile stocks. opening stock plus generation minus closing stock and returns | kg or m3 | dispatch or discharge period | same production period | all generation points | per 1 kg reference flow | calibration; manifest; treatment receipt; composition record |
+| `cp_combustion_emissions` | `thermal_processing` | fossil CO2 | stack monitor or fuel-carbon record | fuel; conditions; carbon factor; oxidation; measured CO2; period | Prefer calibrated monitoring; otherwise calculate from metered fuel and documented applicable factor. aggregate and causally allocate by furnace load | kg CO2 | monitored period or fuel batch | same thermal period | all combustion units | per 1 kg reference flow | calibration; fuel certificate; factor record; balance check |
+| `cp_sterilization_records` | `sterilization` | ethylene oxide and emission | chamber, dose, aeration and abatement record | dose; concentration; released load; chamber; cycle; destroyed mass; emission; status | Reconcile dosing to released loads and measured or validated emissions. released loads only; allocate by validated load driver | kg | cycle | all cycles in period | each in-scope chamber and control | per 1 kg reference flow | validated cycle; calibration; release; monitor or mass balance |
+| `cp_packaging_records` | `packaging_release` | packaging and finished product | BOM, count, unit-mass and release record | material; unit mass; count; model; net product mass; reject; sterile state; status | Verify BOM by counts and unit masses; weigh product separately. sum released product and associated packaging, normalize to 1 kg | kg and count | lot | continuous 12 months or complete shorter campaign | all packaging sites | per 1 kg reference flow | BOM; calibration; count reconciliation; release record |
 
 ### Calculation Rules
 
@@ -571,6 +579,7 @@ This is the quantitative reference; packaging mass is reported separately.
 | `calc_waste_stock_balance` | solid scrap | generated waste = dispatches + closing stock − opening stock − externally received waste, adjusted for returns | dispatch, stock and return | kg generated scrap |  |
 | `calc_combustion_co2` | `fossil_carbon_dioxide` | use calibrated measurement; otherwise multiply metered gas by documented applicable fossil-carbon factor and oxidation treatment | gas; factor; oxidation | kg direct fossil CO2 |  |
 | `calc_allocation_check` | shared processes | sum of allocation factors sharing a burden = 1 | factors and total | reconciliation |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 通过适用的法律、食品安全、物种身份、产品状态和设施放行要求；排除包装质量 |
 | How long or cycle | 一个生产批次直至工厂门放行 |
-| reference_flow_link | 经 state 100 核验的精确公开 Tiangong Product flow |
+| reference_flow_link | `cpc21170_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 新鲜、冷藏或冷冻的其他肉类和食用内脏 `e67d4710-2094-4972-85a2-9e593546ae82` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | CPC 21170；一个通用物种名；一个科学物种名；爬行动物或非家禽鸟类范围证据；合法来源；一个骨骼肌肉或具名可食器官身份；肉或器官声明；恰好一个鲜、冷藏或冷冻状态；净产品质量；生产场址；报告期；温度调节技术；储存时长；另行报告包装组成 |
 
 构建前景数据包时，`必需限定信息` 中的项目必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中明确声明。缺失必需限定信息会使参考流定义不完整。官方宽类别流名只提供类别身份，不授权混合物种、组织或状态输出。
+
+产品及交付条件　经 state 100 核验的精确公开 Tiangong Product flow
+
+计量口径　1 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -121,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Nile crocodile (Crocodylus niloticus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -139,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Rock dove (Columba livia)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -157,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Red grouse (Lagopus lagopus scotica)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -175,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Common ostrich (Struthio camelus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -193,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Grey partridge (Perdix perdix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -211,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Common pheasant (Phasianus colchicus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -229,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Common quail (Coturnix coturnix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -247,7 +251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Wild mallard (Anas platyrhynchos)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -265,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live Wild greylag goose (Anser anser)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -283,7 +287,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_inputs`
@@ -301,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_inputs`
@@ -327,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Nile crocodile (Crocodylus niloticus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -345,7 +349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Rock dove (Columba livia)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -363,7 +367,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Red grouse (Lagopus lagopus scotica)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -381,7 +385,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Common ostrich (Struthio camelus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -399,7 +403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Grey partridge (Perdix perdix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -417,7 +421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Common pheasant (Phasianus colchicus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -435,7 +439,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Common quail (Coturnix coturnix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -453,7 +457,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Wild mallard (Anas platyrhynchos)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -471,7 +475,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Wild greylag goose (Anser anser)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -491,7 +495,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Nile crocodile (Crocodylus niloticus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -509,7 +513,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Nile crocodile (Crocodylus niloticus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -527,7 +531,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Rock dove (Columba livia)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -545,7 +549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Rock dove (Columba livia)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -563,7 +567,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Red grouse (Lagopus lagopus scotica)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -581,7 +585,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Red grouse (Lagopus lagopus scotica)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -599,7 +603,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Common ostrich (Struthio camelus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -617,7 +621,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Common ostrich (Struthio camelus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -635,7 +639,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Grey partridge (Perdix perdix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -653,7 +657,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Grey partridge (Perdix perdix)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -671,7 +675,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Common pheasant (Phasianus colchicus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -689,7 +693,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Common pheasant (Phasianus colchicus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -707,7 +711,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Common quail (Coturnix coturnix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -725,7 +729,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Common quail (Coturnix coturnix)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -743,7 +747,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Wild mallard (Anas platyrhynchos)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -761,7 +765,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Wild mallard (Anas platyrhynchos)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -779,7 +783,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Excreta from live Wild greylag goose (Anser anser)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_outputs`
@@ -797,7 +801,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Receiving wash wastewater from Wild greylag goose (Anser anser)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_outputs`
@@ -823,7 +827,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Nile crocodile (Crocodylus niloticus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -841,7 +845,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Rock dove (Columba livia)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -859,7 +863,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Red grouse (Lagopus lagopus scotica)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -877,7 +881,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Common ostrich (Struthio camelus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -895,7 +899,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Grey partridge (Perdix perdix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -913,7 +917,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Common pheasant (Phasianus colchicus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -931,7 +935,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Common quail (Coturnix coturnix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -949,7 +953,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Wild mallard (Anas platyrhynchos)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -967,7 +971,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live Wild greylag goose (Anser anser)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -985,7 +989,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_inputs`
@@ -1003,7 +1007,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -1029,7 +1033,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1047,7 +1051,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1065,7 +1069,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1083,7 +1087,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) kidney”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1101,7 +1105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) stomach”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1119,7 +1123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1137,7 +1141,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1155,7 +1159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1173,7 +1177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1191,7 +1195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1209,7 +1213,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1227,7 +1231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1245,7 +1249,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1263,7 +1267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1281,7 +1285,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1299,7 +1303,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1317,7 +1321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1335,7 +1339,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1353,7 +1357,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1371,7 +1375,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1389,7 +1393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1407,7 +1411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1425,7 +1429,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1443,7 +1447,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1461,7 +1465,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1479,7 +1483,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1497,7 +1501,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1515,7 +1519,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1533,7 +1537,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1551,7 +1555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1569,7 +1573,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1587,7 +1591,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1605,7 +1609,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1623,7 +1627,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1641,7 +1645,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1659,7 +1663,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1677,7 +1681,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1695,7 +1699,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skin for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1713,7 +1717,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Nile crocodile (Crocodylus niloticus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1731,7 +1735,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Nile crocodile (Crocodylus niloticus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1749,7 +1753,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1767,7 +1771,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Rock dove (Columba livia)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1785,7 +1789,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Rock dove (Columba livia)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1803,7 +1807,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1821,7 +1825,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Red grouse (Lagopus lagopus scotica)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1839,7 +1843,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Red grouse (Lagopus lagopus scotica)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1857,7 +1861,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1875,7 +1879,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Common ostrich (Struthio camelus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1893,7 +1897,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Common ostrich (Struthio camelus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1911,7 +1915,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1929,7 +1933,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Grey partridge (Perdix perdix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1947,7 +1951,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Grey partridge (Perdix perdix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1965,7 +1969,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -1983,7 +1987,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Common pheasant (Phasianus colchicus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2001,7 +2005,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Common pheasant (Phasianus colchicus)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2019,7 +2023,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2037,7 +2041,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Common quail (Coturnix coturnix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2055,7 +2059,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Common quail (Coturnix coturnix)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2073,7 +2077,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2091,7 +2095,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Wild mallard (Anas platyrhynchos)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2109,7 +2113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Wild mallard (Anas platyrhynchos)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2127,7 +2131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) feathers for recovery”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2145,7 +2149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered blood from Wild greylag goose (Anser anser)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2163,7 +2167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered slaughter fat from Wild greylag goose (Anser anser)”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2183,7 +2187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Nile crocodile (Crocodylus niloticus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2201,7 +2205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Nile crocodile (Crocodylus niloticus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2219,7 +2223,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Nile crocodile (Crocodylus niloticus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2237,7 +2241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Nile crocodile (Crocodylus niloticus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2255,7 +2259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Nile crocodile (Crocodylus niloticus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2273,7 +2277,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Rock dove (Columba livia)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2291,7 +2295,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Rock dove (Columba livia)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2309,7 +2313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Rock dove (Columba livia)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2327,7 +2331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Rock dove (Columba livia)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2345,7 +2349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Rock dove (Columba livia)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2363,7 +2367,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Red grouse (Lagopus lagopus scotica)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2381,7 +2385,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Red grouse (Lagopus lagopus scotica)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2399,7 +2403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Red grouse (Lagopus lagopus scotica)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2417,7 +2421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Red grouse (Lagopus lagopus scotica)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2435,7 +2439,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Red grouse (Lagopus lagopus scotica)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2453,7 +2457,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Common ostrich (Struthio camelus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2471,7 +2475,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Common ostrich (Struthio camelus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2489,7 +2493,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Common ostrich (Struthio camelus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2507,7 +2511,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Common ostrich (Struthio camelus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2525,7 +2529,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Common ostrich (Struthio camelus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2543,7 +2547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Grey partridge (Perdix perdix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2561,7 +2565,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Grey partridge (Perdix perdix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2579,7 +2583,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Grey partridge (Perdix perdix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2597,7 +2601,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Grey partridge (Perdix perdix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2615,7 +2619,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Grey partridge (Perdix perdix)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2633,7 +2637,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Common pheasant (Phasianus colchicus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2651,7 +2655,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Common pheasant (Phasianus colchicus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2669,7 +2673,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Common pheasant (Phasianus colchicus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2687,7 +2691,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Common pheasant (Phasianus colchicus)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2705,7 +2709,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Common pheasant (Phasianus colchicus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2723,7 +2727,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Common quail (Coturnix coturnix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2741,7 +2745,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Common quail (Coturnix coturnix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2759,7 +2763,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Common quail (Coturnix coturnix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2777,7 +2781,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Common quail (Coturnix coturnix)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2795,7 +2799,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Common quail (Coturnix coturnix)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2813,7 +2817,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Wild mallard (Anas platyrhynchos)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2831,7 +2835,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Wild mallard (Anas platyrhynchos)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2849,7 +2853,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Wild mallard (Anas platyrhynchos)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2867,7 +2871,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Wild mallard (Anas platyrhynchos)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2885,7 +2889,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Wild mallard (Anas platyrhynchos)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2903,7 +2907,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste blood from Wild greylag goose (Anser anser)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2921,7 +2925,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Bone residual from Wild greylag goose (Anser anser)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2939,7 +2943,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Digestive contents from Wild greylag goose (Anser anser)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2957,7 +2961,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Inedible tissue residual from Wild greylag goose (Anser anser)”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2975,7 +2979,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load slaughter wastewater from Wild greylag goose (Anser anser)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -2995,7 +2999,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Ammonia to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_air`
@@ -3013,7 +3017,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Hydrogen sulfide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_air`
@@ -3037,7 +3041,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3055,7 +3059,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3073,7 +3077,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3091,7 +3095,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) kidney”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3109,7 +3113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Nile crocodile (Crocodylus niloticus) stomach”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3127,7 +3131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3145,7 +3149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3163,7 +3167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3181,7 +3185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Rock dove (Columba livia) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3199,7 +3203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3217,7 +3221,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3235,7 +3239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3253,7 +3257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Red grouse (Lagopus lagopus scotica) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3271,7 +3275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3289,7 +3293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3307,7 +3311,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3325,7 +3329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common ostrich (Struthio camelus) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3343,7 +3347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3361,7 +3365,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3379,7 +3383,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3397,7 +3401,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Grey partridge (Perdix perdix) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3415,7 +3419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3433,7 +3437,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3451,7 +3455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3469,7 +3473,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common pheasant (Phasianus colchicus) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3487,7 +3491,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3505,7 +3509,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3523,7 +3527,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3541,7 +3545,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Common quail (Coturnix coturnix) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3559,7 +3563,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3577,7 +3581,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3595,7 +3599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3613,7 +3617,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild mallard (Anas platyrhynchos) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3631,7 +3635,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) skeletal meat”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3649,7 +3653,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) liver”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3667,7 +3671,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) heart”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3685,7 +3689,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Untrimmed Wild greylag goose (Anser anser) gizzard”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3703,7 +3707,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_inputs`
@@ -3721,7 +3725,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -3747,7 +3751,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3765,7 +3769,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3783,7 +3787,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3801,7 +3805,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) kidney, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3819,7 +3823,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) stomach, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3837,7 +3841,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3855,7 +3859,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3873,7 +3877,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3891,7 +3895,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3909,7 +3913,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3927,7 +3931,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3945,7 +3949,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3963,7 +3967,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3981,7 +3985,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -3999,7 +4003,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4017,7 +4021,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4035,7 +4039,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4053,7 +4057,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4071,7 +4075,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4089,7 +4093,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4107,7 +4111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4125,7 +4129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4143,7 +4147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4161,7 +4165,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4179,7 +4183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4197,7 +4201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4215,7 +4219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4233,7 +4237,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4251,7 +4255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4269,7 +4273,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4287,7 +4291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4305,7 +4309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4323,7 +4327,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4341,7 +4345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4359,7 +4363,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4377,7 +4381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4395,7 +4399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4415,7 +4419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Nile crocodile (Crocodylus niloticus) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4433,7 +4437,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Nile crocodile (Crocodylus niloticus) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4451,7 +4455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Nile crocodile (Crocodylus niloticus) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4469,7 +4473,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Nile crocodile (Crocodylus niloticus) kidney”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4487,7 +4491,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Nile crocodile (Crocodylus niloticus) stomach”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4505,7 +4509,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Rock dove (Columba livia) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4523,7 +4527,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Rock dove (Columba livia) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4541,7 +4545,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Rock dove (Columba livia) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4559,7 +4563,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Rock dove (Columba livia) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4577,7 +4581,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Red grouse (Lagopus lagopus scotica) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4595,7 +4599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Red grouse (Lagopus lagopus scotica) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4613,7 +4617,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Red grouse (Lagopus lagopus scotica) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4631,7 +4635,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Red grouse (Lagopus lagopus scotica) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4649,7 +4653,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common ostrich (Struthio camelus) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4667,7 +4671,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common ostrich (Struthio camelus) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4685,7 +4689,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common ostrich (Struthio camelus) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4703,7 +4707,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common ostrich (Struthio camelus) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4721,7 +4725,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Grey partridge (Perdix perdix) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4739,7 +4743,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Grey partridge (Perdix perdix) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4757,7 +4761,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Grey partridge (Perdix perdix) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4775,7 +4779,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Grey partridge (Perdix perdix) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4793,7 +4797,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common pheasant (Phasianus colchicus) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4811,7 +4815,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common pheasant (Phasianus colchicus) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4829,7 +4833,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common pheasant (Phasianus colchicus) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4847,7 +4851,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common pheasant (Phasianus colchicus) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4865,7 +4869,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common quail (Coturnix coturnix) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4883,7 +4887,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common quail (Coturnix coturnix) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4901,7 +4905,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common quail (Coturnix coturnix) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4919,7 +4923,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Common quail (Coturnix coturnix) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4937,7 +4941,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild mallard (Anas platyrhynchos) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4955,7 +4959,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild mallard (Anas platyrhynchos) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4973,7 +4977,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild mallard (Anas platyrhynchos) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -4991,7 +4995,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild mallard (Anas platyrhynchos) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -5009,7 +5013,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild greylag goose (Anser anser) skeletal meat”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -5027,7 +5031,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild greylag goose (Anser anser) liver”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -5045,7 +5049,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild greylag goose (Anser anser) heart”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -5063,7 +5067,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Trimming waste from Wild greylag goose (Anser anser) gizzard”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -5081,7 +5085,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Nile crocodile (Crocodylus niloticus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5099,7 +5103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Rock dove (Columba livia)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5117,7 +5121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Red grouse (Lagopus lagopus scotica)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5135,7 +5139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Common ostrich (Struthio camelus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5153,7 +5157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Grey partridge (Perdix perdix)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5171,7 +5175,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Common pheasant (Phasianus colchicus)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5189,7 +5193,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Common quail (Coturnix coturnix)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5207,7 +5211,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Wild mallard (Anas platyrhynchos)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5225,7 +5229,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load preparation wastewater from Wild greylag goose (Anser anser)”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
@@ -5251,7 +5255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5269,7 +5273,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5287,7 +5291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5305,7 +5309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) kidney, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5323,7 +5327,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) stomach, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5341,7 +5345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5359,7 +5363,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5377,7 +5381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5395,7 +5399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5413,7 +5417,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5431,7 +5435,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5449,7 +5453,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5467,7 +5471,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5485,7 +5489,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5503,7 +5507,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5521,7 +5525,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5539,7 +5543,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5557,7 +5561,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5575,7 +5579,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5593,7 +5597,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5611,7 +5615,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5629,7 +5633,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5647,7 +5651,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5665,7 +5669,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5683,7 +5687,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5701,7 +5705,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5719,7 +5723,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5737,7 +5741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5755,7 +5759,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5773,7 +5777,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5791,7 +5795,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5809,7 +5813,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5827,7 +5831,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5845,7 +5849,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5863,7 +5867,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5881,7 +5885,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5899,7 +5903,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -5917,7 +5921,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_utilities`
@@ -5935,7 +5939,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_utilities`
@@ -5953,7 +5957,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_utilities`
@@ -5971,7 +5975,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用采购、钢瓶称量、维修及回路库存记录，分别对“Ammonia, refrigerant grade R717”质量进行对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -5989,7 +5993,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用采购、钢瓶称量、维修及回路库存记录，分别对“Carbon dioxide, refrigerant grade R744”质量进行对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -6007,7 +6011,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用采购、钢瓶称量、维修及回路库存记录，分别对“Propane, refrigerant grade R290”质量进行对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -6033,7 +6037,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6051,7 +6055,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6069,7 +6073,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6087,7 +6091,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6105,7 +6109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6123,7 +6127,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6141,7 +6145,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) kidney, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6159,7 +6163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) kidney, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6177,7 +6181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) stomach, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6195,7 +6199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) stomach, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6213,7 +6217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6231,7 +6235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6249,7 +6253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6267,7 +6271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6285,7 +6289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6303,7 +6307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6321,7 +6325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6339,7 +6343,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6357,7 +6361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6375,7 +6379,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6393,7 +6397,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6411,7 +6415,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6429,7 +6433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6447,7 +6451,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6465,7 +6469,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6483,7 +6487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6501,7 +6505,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6519,7 +6523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6537,7 +6541,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6555,7 +6559,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6573,7 +6577,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6591,7 +6595,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6609,7 +6613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6627,7 +6631,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6645,7 +6649,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6663,7 +6667,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6681,7 +6685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6699,7 +6703,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6717,7 +6721,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6735,7 +6739,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6753,7 +6757,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6771,7 +6775,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6789,7 +6793,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6807,7 +6811,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6825,7 +6829,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6843,7 +6847,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6861,7 +6865,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6879,7 +6883,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6897,7 +6901,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6915,7 +6919,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6933,7 +6937,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6951,7 +6955,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6969,7 +6973,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -6987,7 +6991,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7005,7 +7009,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7023,7 +7027,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7041,7 +7045,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7059,7 +7063,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7077,7 +7081,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7095,7 +7099,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7113,7 +7117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7131,7 +7135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7149,7 +7153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7167,7 +7171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7185,7 +7189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7203,7 +7207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7221,7 +7225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7239,7 +7243,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7257,7 +7261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7275,7 +7279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7293,7 +7297,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7311,7 +7315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7329,7 +7333,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7347,7 +7351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_products`
@@ -7367,7 +7371,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Cold-system defrost wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_utilities`
@@ -7385,7 +7389,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Cold-system condensate wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_utilities`
@@ -7405,7 +7409,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按该制冷剂物种和回路，以期初库存、补充、期末库存、回收及有记录转移量对账计算“Ammonia, R717 refrigerant, to air”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -7423,7 +7427,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按该制冷剂物种和回路，以期初库存、补充、期末库存、回收及有记录转移量对账计算“Carbon dioxide, R744 refrigerant, to air”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -7441,7 +7445,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按该制冷剂物种和回路，以期初库存、补充、期末库存、回收及有记录转移量对账计算“Propane, R290 refrigerant, to air”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -7465,7 +7469,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7483,7 +7487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7501,7 +7505,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7519,7 +7523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7537,7 +7541,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7555,7 +7559,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7573,7 +7577,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7591,7 +7595,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7609,7 +7613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7627,7 +7631,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) kidney, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7645,7 +7649,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) kidney, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7663,7 +7667,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) kidney, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7681,7 +7685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) stomach, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7699,7 +7703,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) stomach, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7717,7 +7721,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Nile crocodile (Crocodylus niloticus) stomach, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7735,7 +7739,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7753,7 +7757,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7771,7 +7775,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7789,7 +7793,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7807,7 +7811,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7825,7 +7829,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7843,7 +7847,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7861,7 +7865,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7879,7 +7883,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7897,7 +7901,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7915,7 +7919,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7933,7 +7937,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Rock dove (Columba livia) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7951,7 +7955,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7969,7 +7973,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -7987,7 +7991,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8005,7 +8009,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8023,7 +8027,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8041,7 +8045,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8059,7 +8063,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8077,7 +8081,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8095,7 +8099,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8113,7 +8117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8131,7 +8135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8149,7 +8153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Red grouse (Lagopus lagopus scotica) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8167,7 +8171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8185,7 +8189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8203,7 +8207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8221,7 +8225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8239,7 +8243,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8257,7 +8261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8275,7 +8279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8293,7 +8297,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8311,7 +8315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8329,7 +8333,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8347,7 +8351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8365,7 +8369,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common ostrich (Struthio camelus) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8383,7 +8387,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8401,7 +8405,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8419,7 +8423,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8437,7 +8441,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8455,7 +8459,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8473,7 +8477,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8491,7 +8495,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8509,7 +8513,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8527,7 +8531,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8545,7 +8549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8563,7 +8567,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8581,7 +8585,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Grey partridge (Perdix perdix) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8599,7 +8603,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8617,7 +8621,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8635,7 +8639,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8653,7 +8657,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8671,7 +8675,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8689,7 +8693,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8707,7 +8711,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8725,7 +8729,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8743,7 +8747,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8761,7 +8765,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8779,7 +8783,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8797,7 +8801,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common pheasant (Phasianus colchicus) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8815,7 +8819,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8833,7 +8837,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8851,7 +8855,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8869,7 +8873,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8887,7 +8891,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8905,7 +8909,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8923,7 +8927,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8941,7 +8945,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8959,7 +8963,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8977,7 +8981,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -8995,7 +8999,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9013,7 +9017,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Common quail (Coturnix coturnix) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9031,7 +9035,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9049,7 +9053,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9067,7 +9071,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9085,7 +9089,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9103,7 +9107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9121,7 +9125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9139,7 +9143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9157,7 +9161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9175,7 +9179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9193,7 +9197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9211,7 +9215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9229,7 +9233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild mallard (Anas platyrhynchos) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9247,7 +9251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) skeletal meat, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9265,7 +9269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) skeletal meat, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9283,7 +9287,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) skeletal meat, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9301,7 +9305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) liver, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9319,7 +9323,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) liver, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9337,7 +9341,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) liver, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9355,7 +9359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) heart, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9373,7 +9377,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) heart, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9391,7 +9395,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) heart, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9409,7 +9413,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) gizzard, fresh”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9427,7 +9431,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) gizzard, chilled”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9445,7 +9449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Wild greylag goose (Anser anser) gizzard, frozen”的批次质量，并保持物种、组织与状态身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_variant_selection`
@@ -9463,7 +9467,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_records`
@@ -9481,7 +9485,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_records`
@@ -9499,7 +9503,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_records`
@@ -9517,7 +9521,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Low-density polyethylene film”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -9535,7 +9539,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Corrugated fibreboard box”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -9553,7 +9557,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Paper label”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -9571,7 +9575,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Wood pallet”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -9592,12 +9596,14 @@ sync_with: pcr.en-US.md
 
 本卡使用官方宽类别 Tiangong 流作为类别身份；实际数据集输出必须锁定为一个物种、一个骨骼肌肉或器官身份及一个市场状态。
 
+产出计量　记录恰好 1 kg 净合格产品：一个申报物种、一个骨骼肌肉或器官身份及一个鲜、冷藏或冷冻状态；排除包装质量。
+
 - 选定流：新鲜、冷藏或冷冻的其他肉类和食用内脏 `e67d4710-2094-4972-85a2-9e593546ae82`
 - 流属性/单位：Mass / kg
-- 数量规则：记录恰好 1 kg 净合格产品：一个申报物种、一个骨骼肌肉或器官身份及一个鲜、冷藏或冷冻状态；排除包装质量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_records`
@@ -9617,7 +9623,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9635,7 +9641,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9653,7 +9659,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9671,7 +9677,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9689,7 +9695,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9707,7 +9713,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9725,7 +9731,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9743,7 +9749,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9761,7 +9767,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9779,7 +9785,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) kidney, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9797,7 +9803,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) kidney, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9815,7 +9821,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) kidney, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9833,7 +9839,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) stomach, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9851,7 +9857,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) stomach, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9869,7 +9875,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Nile crocodile (Crocodylus niloticus) stomach, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9887,7 +9893,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9905,7 +9911,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9923,7 +9929,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9941,7 +9947,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9959,7 +9965,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9977,7 +9983,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -9995,7 +10001,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10013,7 +10019,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10031,7 +10037,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10049,7 +10055,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10067,7 +10073,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10085,7 +10091,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Rock dove (Columba livia) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10103,7 +10109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10121,7 +10127,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10139,7 +10145,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10157,7 +10163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10175,7 +10181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10193,7 +10199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10211,7 +10217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10229,7 +10235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10247,7 +10253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10265,7 +10271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10283,7 +10289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10301,7 +10307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Red grouse (Lagopus lagopus scotica) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10319,7 +10325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10337,7 +10343,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10355,7 +10361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10373,7 +10379,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10391,7 +10397,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10409,7 +10415,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10427,7 +10433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10445,7 +10451,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10463,7 +10469,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10481,7 +10487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10499,7 +10505,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10517,7 +10523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common ostrich (Struthio camelus) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10535,7 +10541,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10553,7 +10559,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10571,7 +10577,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10589,7 +10595,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10607,7 +10613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10625,7 +10631,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10643,7 +10649,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10661,7 +10667,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10679,7 +10685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10697,7 +10703,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10715,7 +10721,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10733,7 +10739,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Grey partridge (Perdix perdix) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10751,7 +10757,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10769,7 +10775,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10787,7 +10793,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10805,7 +10811,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10823,7 +10829,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10841,7 +10847,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10859,7 +10865,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10877,7 +10883,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10895,7 +10901,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10913,7 +10919,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10931,7 +10937,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10949,7 +10955,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common pheasant (Phasianus colchicus) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10967,7 +10973,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -10985,7 +10991,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11003,7 +11009,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11021,7 +11027,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11039,7 +11045,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11057,7 +11063,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11075,7 +11081,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11093,7 +11099,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11111,7 +11117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11129,7 +11135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11147,7 +11153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11165,7 +11171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Common quail (Coturnix coturnix) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11183,7 +11189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11201,7 +11207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11219,7 +11225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11237,7 +11243,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11255,7 +11261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11273,7 +11279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11291,7 +11297,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11309,7 +11315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11327,7 +11333,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11345,7 +11351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11363,7 +11369,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11381,7 +11387,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild mallard (Anas platyrhynchos) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11399,7 +11405,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) skeletal meat, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11417,7 +11423,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) skeletal meat, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11435,7 +11441,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) skeletal meat, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11453,7 +11459,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) liver, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11471,7 +11477,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) liver, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11489,7 +11495,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) liver, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11507,7 +11513,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) heart, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11525,7 +11531,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) heart, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11543,7 +11549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) heart, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11561,7 +11567,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) gizzard, fresh”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11579,7 +11585,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) gizzard, chilled”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11597,7 +11603,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Rejected Wild greylag goose (Anser anser) gizzard, frozen”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11615,7 +11621,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Low-density polyethylene film offcut waste”。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11633,7 +11639,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Corrugated fibreboard packaging waste”。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -11651,7 +11657,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Paper label waste”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste`
@@ -11669,7 +11675,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品 BoM，以领用质量减退回质量或组件数量乘经核实单件质量，分别计算“Damaged wood pallet waste”。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste`
@@ -11695,7 +11701,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hygiene_inputs`
@@ -11713,7 +11719,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -11731,7 +11737,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用经校准的载体计量记录及同期温度、压力、密度或热值，将“Purchased steam”换算为交付能量，并防止供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_carriers`
@@ -11749,7 +11755,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用经校准的载体计量记录及同期温度、压力、密度或热值，将“Purchased hot water”换算为交付能量，并防止供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_carriers`
@@ -11767,7 +11773,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用经校准的载体计量记录及同期温度、压力、密度或热值，将“Natural gas”换算为交付能量，并防止供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_carriers`
@@ -11785,7 +11791,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用经校准的载体计量记录及同期温度、压力、密度或热值，将“Diesel fuel”换算为交付能量，并防止供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_carriers`
@@ -11803,7 +11809,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用经校准的载体计量记录及同期温度、压力、密度或热值，将“Liquefied petroleum gas”换算为交付能量，并防止供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_carriers`
@@ -11821,7 +11827,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Sodium hydroxide”的实际质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -11839,7 +11845,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Nitric acid”的实际质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -11857,7 +11863,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Peracetic acid”的实际质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_inputs`
@@ -11885,7 +11891,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Routine meat-processing sanitation wastewater”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hygiene_wastewater`
@@ -11903,7 +11909,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load meat-processing sanitation wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hygiene_wastewater`
@@ -11923,7 +11929,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Carbon dioxide, fossil, to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -11941,7 +11947,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Nitrogen monoxide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -11959,7 +11965,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Nitrogen dioxide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -11977,7 +11983,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Sulfur dioxide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -11995,7 +12001,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Particulate matter below 2.5 micrometres to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -12013,7 +12019,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Particulate matter from 2.5 to 10 micrometres to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -12037,7 +12043,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表；共享电量只按有记录的设备活动、停留或占用驱动因素分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -12055,7 +12061,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -12073,7 +12079,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Calcium hydroxide”的实际质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -12091,7 +12097,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Aluminium sulfate”的实际质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -12109,7 +12115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Ferric chloride”的实际质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -12129,7 +12135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“Routine CPC 21170 processing wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -12147,7 +12153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计或匹配的供水、滞留、回收与转移记录计算“High-organic-load CPC 21170 processing wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -12171,7 +12177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Reclaimed process water”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -12191,7 +12197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Treated CPC 21170 processing wastewater to sewer”体积，并保留批次、时间及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -12209,7 +12215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“CPC 21170 wastewater screening solids”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -12227,7 +12233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“CPC 21170 wastewater grease skim”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -12245,7 +12251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“CPC 21170 biological wastewater sludge”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -12263,7 +12269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“CPC 21170 chemical precipitation sludge”的质量、身份及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -12283,7 +12289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期匹配的最终出水体积乘“Chemical oxygen demand to surface water”的实测浓度计算排放质量，并保留单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -12301,7 +12307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期匹配的最终出水体积乘“Five-day biochemical oxygen demand to surface water”的实测浓度计算排放质量，并保留单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -12319,7 +12325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期匹配的最终出水体积乘“Total nitrogen to surface water”的实测浓度计算排放质量，并保留单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -12337,7 +12343,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期匹配的最终出水体积乘“Total phosphorus to surface water”的实测浓度计算排放质量，并保留单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -12355,7 +12361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期匹配的最终出水体积乘“Total suspended solids to surface water”的实测浓度计算排放质量，并保留单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -12373,7 +12379,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Ammonia to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_air`
@@ -12391,7 +12397,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，计算“Hydrogen sulfide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格的单一 CPC 21170 物种—肉/器官—状态变体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_air`
@@ -12416,32 +12422,34 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_inputs` | `species_receiving` | 按物种的活体动物、电力与水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; origin_status; scale_id; gross_mass; tare_mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; kWh; m3 | 每批 | 完整研究期 | 按物种接收与验收范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_receiving_outputs` | `species_receiving` | 验收合格物种转移、排泄物与按物种接收清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; accepted_mass; waste_mass; drain_volume; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; m3 | 每批 | 完整研究期 | 按物种接收与验收范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_slaughter_inputs` | `slaughter_primary_separation` | 验收动物、屠宰电力与水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; source_process; mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; kWh; m3 | 每批 | 完整研究期 | 屠宰与按物种初级分离范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_slaughter_outputs` | `slaughter_primary_separation` | 物种—组织中间流、具名共产品、残余物与废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; legal_status; mass; volume; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; m3 | 每批 | 完整研究期 | 屠宰与按物种初级分离范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_slaughter_air` | `slaughter_primary_separation` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 监测活动及重大变化时 | 完整研究期 | 屠宰与按物种初级分离范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_preparation_inputs` | `meat_offal_preparation` | 未修整物种—组织输入、电力与水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; kWh; m3 | 每批 | 完整研究期 | 按物种和组织制备肉及内脏范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_preparation_outputs` | `meat_offal_preparation` | 鲜物种—组织输出、修整废物与清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; accepted_mass; rejected_mass; volume; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; m3 | 每批 | 完整研究期 | 按物种和组织制备肉及内脏范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_conditioning_products` | `state_conditioning` | 鲜输入及冷藏或冷冻输出 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; mass; temperature; residence_time | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 每批 | 完整研究期 | 按状态冷却与冻结范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_conditioning_utilities` | `state_conditioning` | 冷却电力、冻结电力、水、除霜废水与冷凝水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; equipment_id; meter_id; opening_reading; closing_reading; residence_time; occupancy; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kWh; m3 | 每批 | 完整研究期 | 按状态冷却与冻结范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_refrigerant_inventory` | `state_conditioning` | R717、R744 与 R290 补充和排放 | 经校准的现场记录、台账与检测记录 | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 每次维修及年度结算 | 完整研究期 | 按状态冷却与冻结范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_variant_selection` | `variant_packaging_release` | 完整指定的物种—组织—状态输入 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; tissue_kind; market_state; net_mass | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_packaging_bom` | `variant_packaging_release` | 每个具名包装组件 | 经校准的现场记录、台账与检测记录 | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_release_records` | `variant_packaging_release` | 包装电力、状态特定储存电力与参考输出 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; market_state; output_net_mass; meter_reading; storage_duration; release_status | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; kWh | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_packaging_waste` | `variant_packaging_release` | 状态特定不合格品及每项包装废物 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; gross_mass; tare_mass; count; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_hygiene_inputs` | `hygiene_heat_generation` | 电力、水、氢氧化钠、硝酸与过氧乙酸 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; m3; kWh | 每个卫生周期 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_heat_carriers` | `hygiene_heat_generation` | 外购蒸汽、外购热水、天然气、柴油与液化石油气 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | MJ | 每个卫生周期及月度结算 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_hygiene_wastewater` | `hygiene_heat_generation` | 常规及高有机负荷卫生废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | m3 | 每个卫生周期 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_combustion_releases` | `hygiene_heat_generation` | 每种具名直接燃烧排放 | 经校准的现场记录、台账与检测记录 | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 监测活动及报告期 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | 废水输入、电力、水及每种处理药剂 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; m3; kWh | 每日及每次批次分配 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | 回用水、下水道废水、筛渣、浮油及每种污泥 | 经校准的现场记录、台账与检测记录 | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg; m3 | 每日及每次发运 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_water_discharge` | `onsite_wastewater_treatment` | COD、BOD5、总氮、总磷与总悬浮固体排放 | 经校准的现场记录、台账与检测记录 | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 许可监测频率及重大变化时 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
-| `cp_wwtp_air` | `onsite_wastewater_treatment` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。 | kg | 监测活动及重大变化时 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_receiving_inputs` | `species_receiving` | 按物种的活体动物、电力与水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; origin_status; scale_id; gross_mass; tare_mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; kWh; m3 | 每批 | 完整研究期 | 按物种接收与验收范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_receiving_outputs` | `species_receiving` | 验收合格物种转移、排泄物与按物种接收清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; accepted_mass; waste_mass; drain_volume; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; m3 | 每批 | 完整研究期 | 按物种接收与验收范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_slaughter_inputs` | `slaughter_primary_separation` | 验收动物、屠宰电力与水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; source_process; mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; kWh; m3 | 每批 | 完整研究期 | 屠宰与按物种初级分离范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_slaughter_outputs` | `slaughter_primary_separation` | 物种—组织中间流、具名共产品、残余物与废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; legal_status; mass; volume; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; m3 | 每批 | 完整研究期 | 屠宰与按物种初级分离范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_slaughter_air` | `slaughter_primary_separation` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 监测活动及重大变化时 | 完整研究期 | 屠宰与按物种初级分离范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_preparation_inputs` | `meat_offal_preparation` | 未修整物种—组织输入、电力与水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; kWh; m3 | 每批 | 完整研究期 | 按物种和组织制备肉及内脏范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_preparation_outputs` | `meat_offal_preparation` | 鲜物种—组织输出、修整废物与清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; accepted_mass; rejected_mass; volume; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; m3 | 每批 | 完整研究期 | 按物种和组织制备肉及内脏范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_conditioning_products` | `state_conditioning` | 鲜输入及冷藏或冷冻输出 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; mass; temperature; residence_time | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 每批 | 完整研究期 | 按状态冷却与冻结范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_conditioning_utilities` | `state_conditioning` | 冷却电力、冻结电力、水、除霜废水与冷凝水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; equipment_id; meter_id; opening_reading; closing_reading; residence_time; occupancy; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kWh; m3 | 每批 | 完整研究期 | 按状态冷却与冻结范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_refrigerant_inventory` | `state_conditioning` | R717、R744 与 R290 补充和排放 | 经校准的现场记录、台账与检测记录 | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 每次维修及年度结算 | 完整研究期 | 按状态冷却与冻结范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_variant_selection` | `variant_packaging_release` | 完整指定的物种—组织—状态输入 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; tissue_kind; market_state; net_mass | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_packaging_bom` | `variant_packaging_release` | 每个具名包装组件 | 经校准的现场记录、台账与检测记录 | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_release_records` | `variant_packaging_release` | 包装电力、状态特定储存电力与参考输出 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; market_state; output_net_mass; meter_reading; storage_duration; release_status | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; kWh | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_packaging_waste` | `variant_packaging_release` | 状态特定不合格品及每项包装废物 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; gross_mass; tare_mass; count; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 每批 | 完整研究期 | 变体包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_hygiene_inputs` | `hygiene_heat_generation` | 电力、水、氢氧化钠、硝酸与过氧乙酸 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; m3; kWh | 每个卫生周期 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_heat_carriers` | `hygiene_heat_generation` | 外购蒸汽、外购热水、天然气、柴油与液化石油气 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | MJ | 每个卫生周期及月度结算 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_hygiene_wastewater` | `hygiene_heat_generation` | 常规及高有机负荷卫生废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | m3 | 每个卫生周期 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_combustion_releases` | `hygiene_heat_generation` | 每种具名直接燃烧排放 | 经校准的现场记录、台账与检测记录 | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 监测活动及报告期 | 完整研究期 | 卫生清洗与场内产热范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | 废水输入、电力、水及每种处理药剂 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; m3; kWh | 每日及每次批次分配 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | 回用水、下水道废水、筛渣、浮油及每种污泥 | 经校准的现场记录、台账与检测记录 | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg; m3 | 每日及每次发运 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_water_discharge` | `onsite_wastewater_treatment` | COD、BOD5、总氮、总磷与总悬浮固体排放 | 经校准的现场记录、台账与检测记录 | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 许可监测频率及重大变化时 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
+| `cp_wwtp_air` | `onsite_wastewater_treatment` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、身份、仪表、库存、检测或去向记录关联并独立对账。每个 row_id 仅汇总一次；共享量只按有文件记录的驱动因素分配，不得跨物种、组织、状态或交换合并 | kg | 监测活动及重大变化时 | 完整研究期 | 条件性场内废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；身份与原始记录；去向或质量证据；对账与计算复核 |
 
 ### 计算规则
 

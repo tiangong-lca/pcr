@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 成品净质量 |
 | How well | 满足已声明功能、被测量或受控量、工作原理、测量范围、适用时的准确度等级或不确定度规范、配置、验证或校准状态以及放行准则 |
 | How long or cycle | 一个已声明生产批次或报告期，按合格工厂门产出归一化；不含使用阶段服务时长 |
-| reference_flow_link | 定量参考为下表识别的 Tiangong CPC 48269 成品流 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 未另列明的测量、检验、调节或控制仪器、器械和机器 `a4e0f811-b832-4e6b-8360-3c32184b14a0` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品型号或系列；被测量或受控量；工作原理；测量范围；适用时的准确度等级或不确定度规范；电气/机械/气动/液压/光学实现方式；适用时的配置和固件；所含附件；产品净质量；包装排除方式；校准或验证状态；放行准则；生产路线；制造场址和地理范围；报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　定量参考为下表识别的 Tiangong CPC 48269 成品流
+
+计量口径　1 kg 成品净质量
 
 ## 4. 计量与单位规则
 
@@ -107,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已声明生产产出的净领用量，加可归属损耗和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_component_records`
@@ -122,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于已声明装配产出的仪表、发票或库房领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_and_consumable_records`
@@ -149,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，并按有文件记录的在制品库存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_and_output_mass`
@@ -166,7 +170,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开装配过程的称重或核算量，扣除有文件记录的内部返工返回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rework_records`
@@ -183,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场址监测或有文件记录的计算结果，分配给已声明装配产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_release_records`
@@ -204,7 +208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于已声明调理后产出的实测转移量、库房领用量、发票量或仪表量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -231,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，并按有文件记录的在制品库存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_and_output_mass`
@@ -248,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于已声明调理后产出的称重、计量或处理联单数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -265,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场址监测或有文件记录的计算结果，可归属于已声明调理后产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_release_records`
@@ -286,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于合格放行产出的实测转移、仪表、库房、服务和校准记录量，包括测试失败和返工循环
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_configuration_calibration_test_records`
@@ -313,7 +317,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测合格产出质量，并与测试失败、返工和库存变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_configuration_calibration_test_records`
@@ -330,7 +334,7 @@ sync_with: pcr.en-US.md
 - 数量规则：核对后的不合格和处置记录，排除返回内部返工的单元
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rework_records`
@@ -355,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于已放行产出的实测包装 BOM 和领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release_records`
@@ -377,12 +381,14 @@ sync_with: pcr.en-US.md
 
 使用精确 Tiangong 产品流和质量参考链记录合格成品产出。产出为产品净质量；包装单独报告，并声明所含附件。
 
+产出计量　按参考流定义，1 kg 合格成品净产出。
+
 - 选定流：未另列明的测量、检验、调节或控制仪器、器械和机器 `a4e0f811-b832-4e6b-8360-3c32184b14a0`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按参考流定义，1 kg 合格成品净产出
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`；Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 工厂门合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-48269`
@@ -398,7 +404,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于已放行产出的包装废物称重或核算量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release_records`
@@ -420,18 +426,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_component_records` | `instrument_assembly` | 材料、部件、子组件、所含附件 | 已批准 BOM、采购、库房领用、供应商和库存记录 | 物项 id；版本；描述；供应商；Tiangong flow id；数量；单位；实测单位质量；领用量；退料；期初期末库存；批次；产品型号 | 按产品和批次将已批准 BOM 与实际库房领用及供应商收货核对 | 原始采购单位及有文件记录换算后的 kg | 每个生产批次或工单，汇总到已声明期间 | 覆盖完整已声明报告期并记录起止日期 | 范围内每个场址和外包装配步骤 | 净领用量加可归属库存变化求和，再通过 `calc_reference_normalization` 归一化 | 已批准 BOM 版本、领退料记录、供应商身份、质量测量记录、核对签字 |
-| `cp_utility_and_consumable_records` | `instrument_assembly` | 公用工程和装配耗材 | 仪表、发票、库房领用、设备日志 | 载能品种或材料；仪表 id；起止读数；发票数量；单位；换算因子；分配驱动；停机；产品产出 | 优先读取专用仪表；否则将发票或库房领用与有文件记录的因果驱动核对 | 原始仪表或发票单位及归一化单位 | 仪表或发票周期，汇总到已声明期间 | 与合格生产相同期间，并识别缺口 | 范围内每个受控生产区域 | 扣除非生产和范围外使用；按有文件记录因果驱动分配；通过 `calc_reference_normalization` 归一化 | 仪表校准或验证记录、发票、库房记录、驱动计算、覆盖说明 |
-| `cp_intermediate_and_output_mass` | `instrument_assembly`; `finishing_cleaning`; `configuration_verification`; `packaging_release` | 中间和合格产出转移 | 秤、生产计数器、转移记录、放行记录 | 产品型号；批次；毛重；皮重；净重；件数；实测单位质量；转移状态；期初期末在制品；合格/不合格状态 | 按批次或有效抽样方案测量净质量，并与在制品核对转移 | kg | 每批或每次转移，汇总到已声明期间 | 完整已声明报告期 | 全部前景步骤和受控外包转移 | 计算净合格转移和库存调整后产出；通过 `calc_reference_normalization` 归一化 | 秤状态、抽样方案、转移记录、放行授权、库存核对 |
-| `cp_waste_and_rework_records` | `instrument_assembly`; `configuration_verification` | 废料、不合格、返工和处置 | 废物秤、联单、不合格和返工日志 | 废物类型；材料；质量；去向；危险属性；批次；不合格原因；返工进入；返工退出；最终去向 | 将称重废物和处置单据与不合格及返工记录核对 | kg 或所选废物流原始单位 | 每次清运、不合格或返工事件，汇总到已声明期间 | 与合格生产相同期间 | 全部前景场址和受控承包商 | 仅计离开路线的废物；返工负荷保留给合格产出；通过 `calc_reference_normalization` 归一化 | 秤记录、废物联单、处理回执、不合格日志、返工关闭记录 |
-| `cp_direct_release_records` | `instrument_assembly`; `finishing_cleaning` | 向空气、水或土壤的直接排放 | 连续或定期监测、许可报告、质量平衡计算 | 物质；介质；采样点；浓度；体积；时长；检出限；计算因子；运行状态；产品分配驱动 | 对运行控制下排放使用场址监测或有文件记录的工程计算 | 所选基本流的属性和单位 | 监测或许可周期，汇总到已声明期间 | 与合格生产相同期间，并披露未检出和缺口 | 服务于范围内运行的每个排放点 | 根据实测浓度和体积或批准公式计算排放量；按有文件记录因果驱动分配 | 实验室结果、仪器状态、许可报告、公式和因子来源、QA 复核 |
-| `cp_finishing_records` | `finishing_cleaning` | 表面处理投入、产出、废物和废水 | 批记录、仪表、库房领用、处理联单 | 路线；槽液或涂层 id；材料；领用量；回收量；水；能源；进出产品质量；废物；废水；排放 | 将路线特定批记录与材料领用、公用工程、产出和处理记录核对 | 原始单位及有文件记录换算后的 kg | 每个表面处理批次，汇总到已声明期间 | 已声明期间内全部适用表面处理批次 | 范围内每条表面处理线和受控承包商 | 按路线汇总净消耗和排放；通过 `calc_reference_normalization` 归一化 | 批记录、仪表或发票、化学品领用、废物回执、质量平衡复核 |
-| `cp_configuration_calibration_test_records` | `configuration_verification` | 配置、校准、验证、测试、失败和合格产出 | 配置日志、校准证书、测试记录、设备日志、服务发票 | 产品序列号或批次；固件或配置；被测量；范围；验收限值；结果；适用时测量不确定度；参考标准；溯源链；证书；测试时长；能源；耗材；合格/不合格；返工；最终放行 | 将每个合格单元或统计受控批次链接到配置和放行证据，并将公用工程和耗材与测试活动核对 | 适用时的已声明被测量单位、时间、能源、质量和服务单位 | 每个单元、批次或测试活动，汇总到已声明期间 | 已声明期间全部合格产出以及全部失败或返工测试 | 每个受控测试工位和外包校准或测试服务 | 仅放行后计入合格产出；纳入测试失败和返工负荷；通过 `calc_reference_normalization` 归一化 | 签字测试结果、校准证书、溯源证据、设备状态、服务发票、放行授权 |
-| `cp_packaging_and_release_records` | `packaging_release` | 包装材料、所含附件、最终产品和包装废物 | 包装 BOM、库房领用、秤、放行和发运准备记录 | 产品型号；包装物项；材料；领用量；退料量；单位质量；所含附件；产品净质量；包装质量；废物；批次；放行状态 | 将包装 BOM 和领用与已放行产品净质量及单独称重的包装核对 | 件和 kg | 每个放行批次，汇总到已声明期间 | 已声明期间全部合格放行 | 每个范围内包装场址 | 汇总包装净领用和废物；包装不计入产品净质量；通过 `calc_reference_normalization` 归一化 | 已批准包装 BOM、领退料记录、秤记录、放行记录、核对签字 |
+| `cp_bom_and_component_records` | `instrument_assembly` | 材料、部件、子组件、所含附件 | 已批准 BOM、采购、库房领用、供应商和库存记录 | 物项 id；版本；描述；供应商；Tiangong flow id；数量；单位；实测单位质量；领用量；退料；期初期末库存；批次；产品型号 | 按产品和批次将已批准 BOM 与实际库房领用及供应商收货核对。净领用量加可归属库存变化求和，再通过 `calc_reference_normalization` 归一化 | 原始采购单位及有文件记录换算后的 kg | 每个生产批次或工单，汇总到已声明期间 | 覆盖完整已声明报告期并记录起止日期 | 范围内每个场址和外包装配步骤 | 每 1 kg 参考流 | 已批准 BOM 版本、领退料记录、供应商身份、质量测量记录、核对签字 |
+| `cp_utility_and_consumable_records` | `instrument_assembly` | 公用工程和装配耗材 | 仪表、发票、库房领用、设备日志 | 载能品种或材料；仪表 id；起止读数；发票数量；单位；换算因子；分配驱动；停机；产品产出 | 优先读取专用仪表；否则将发票或库房领用与有文件记录的因果驱动核对。扣除非生产和范围外使用；按有文件记录因果驱动分配；通过 `calc_reference_normalization` 归一化 | 原始仪表或发票单位及归一化单位 | 仪表或发票周期，汇总到已声明期间 | 与合格生产相同期间，并识别缺口 | 范围内每个受控生产区域 | 每 1 kg 参考流 | 仪表校准或验证记录、发票、库房记录、驱动计算、覆盖说明 |
+| `cp_intermediate_and_output_mass` | `instrument_assembly`; `finishing_cleaning`; `configuration_verification`; `packaging_release` | 中间和合格产出转移 | 秤、生产计数器、转移记录、放行记录 | 产品型号；批次；毛重；皮重；净重；件数；实测单位质量；转移状态；期初期末在制品；合格/不合格状态 | 按批次或有效抽样方案测量净质量，并与在制品核对转移。计算净合格转移和库存调整后产出；通过 `calc_reference_normalization` 归一化 | kg | 每批或每次转移，汇总到已声明期间 | 完整已声明报告期 | 全部前景步骤和受控外包转移 | 每 1 kg 参考流 | 秤状态、抽样方案、转移记录、放行授权、库存核对 |
+| `cp_waste_and_rework_records` | `instrument_assembly`; `configuration_verification` | 废料、不合格、返工和处置 | 废物秤、联单、不合格和返工日志 | 废物类型；材料；质量；去向；危险属性；批次；不合格原因；返工进入；返工退出；最终去向 | 将称重废物和处置单据与不合格及返工记录核对。仅计离开路线的废物；返工负荷保留给合格产出；通过 `calc_reference_normalization` 归一化 | kg 或所选废物流原始单位 | 每次清运、不合格或返工事件，汇总到已声明期间 | 与合格生产相同期间 | 全部前景场址和受控承包商 | 每 1 kg 参考流 | 秤记录、废物联单、处理回执、不合格日志、返工关闭记录 |
+| `cp_direct_release_records` | `instrument_assembly`; `finishing_cleaning` | 向空气、水或土壤的直接排放 | 连续或定期监测、许可报告、质量平衡计算 | 物质；介质；采样点；浓度；体积；时长；检出限；计算因子；运行状态；产品分配驱动 | 对运行控制下排放使用场址监测或有文件记录的工程计算。根据实测浓度和体积或批准公式计算排放量；按有文件记录因果驱动分配 | 所选基本流的属性和单位 | 监测或许可周期，汇总到已声明期间 | 与合格生产相同期间，并披露未检出和缺口 | 服务于范围内运行的每个排放点 | 每 1 kg 参考流 | 实验室结果、仪器状态、许可报告、公式和因子来源、QA 复核 |
+| `cp_finishing_records` | `finishing_cleaning` | 表面处理投入、产出、废物和废水 | 批记录、仪表、库房领用、处理联单 | 路线；槽液或涂层 id；材料；领用量；回收量；水；能源；进出产品质量；废物；废水；排放 | 将路线特定批记录与材料领用、公用工程、产出和处理记录核对。按路线汇总净消耗和排放；通过 `calc_reference_normalization` 归一化 | 原始单位及有文件记录换算后的 kg | 每个表面处理批次，汇总到已声明期间 | 已声明期间内全部适用表面处理批次 | 范围内每条表面处理线和受控承包商 | 每 1 kg 参考流 | 批记录、仪表或发票、化学品领用、废物回执、质量平衡复核 |
+| `cp_configuration_calibration_test_records` | `configuration_verification` | 配置、校准、验证、测试、失败和合格产出 | 配置日志、校准证书、测试记录、设备日志、服务发票 | 产品序列号或批次；固件或配置；被测量；范围；验收限值；结果；适用时测量不确定度；参考标准；溯源链；证书；测试时长；能源；耗材；合格/不合格；返工；最终放行 | 将每个合格单元或统计受控批次链接到配置和放行证据，并将公用工程和耗材与测试活动核对。仅放行后计入合格产出；纳入测试失败和返工负荷；通过 `calc_reference_normalization` 归一化 | 适用时的已声明被测量单位、时间、能源、质量和服务单位 | 每个单元、批次或测试活动，汇总到已声明期间 | 已声明期间全部合格产出以及全部失败或返工测试 | 每个受控测试工位和外包校准或测试服务 | 每 1 kg 参考流 | 签字测试结果、校准证书、溯源证据、设备状态、服务发票、放行授权 |
+| `cp_packaging_and_release_records` | `packaging_release` | 包装材料、所含附件、最终产品和包装废物 | 包装 BOM、库房领用、秤、放行和发运准备记录 | 产品型号；包装物项；材料；领用量；退料量；单位质量；所含附件；产品净质量；包装质量；废物；批次；放行状态 | 将包装 BOM 和领用与已放行产品净质量及单独称重的包装核对。汇总包装净领用和废物；包装不计入产品净质量；通过 `calc_reference_normalization` 归一化 | 件和 kg | 每个放行批次，汇总到已声明期间 | 已声明期间全部合格放行 | 每个范围内包装场址 | 每 1 kg 参考流 | 已批准包装 BOM、领退料记录、秤记录、放行记录、核对签字 |
 
 ### 计算规则
 

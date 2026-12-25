@@ -39,11 +39,11 @@ The default foreground boundary begins with receipt of landed or supplied eligib
 | How much | 1 kg net fish mass, excluding glaze water and packaging |
 | How well | Food-grade, lot-traceable product meeting the declared presentation, species, freezing, storage, and applicable food-safety specifications |
 | How long or cycle | One completed production lot through the declared frozen-storage period to dispatch |
-| reference_flow_link | `rf_other_pelagic_fish_frozen_net_mass` |
+| reference_flow_link | `reference_frozen_fish_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net frozen fish mass |
+| Reference amount | 1 |
 | Reference product flow | Other pelagic fish (excluding tunas, skipjack, or stripe-bellied bonito), frozen `c8aa403f-97b6-44b2-afa8-862d825fec2f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ The default foreground boundary begins with receipt of landed or supplied eligib
 | Required qualifiers | species common name; scientific name where available; harvest area; wild-caught or aquaculture origin; supplier or vessel and lot identifier; product presentation; whole/round/headed/gutted/dressed state; individually or block frozen; freezing method; glaze status and glaze fraction; packaging configuration; net fish mass; receipt temperature; thermal-centre freezing endpoint; frozen-storage temperature and duration; facility geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `rf_other_pelagic_fish_frozen_net_mass`
+
+Quantity basis — 1 kg net frozen fish mass
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +112,7 @@ Record the wet mass of wild-caught pelagic fish in this PCR scope crossing the f
 - Amount rule: measured wild-caught lot input mass normalized to 1 kg net frozen fish at dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_traceability`
@@ -123,7 +127,7 @@ Record the wet mass of farmed pelagic fish in this PCR scope crossing the facili
 - Amount rule: measured farmed-fish lot input mass normalized to 1 kg net frozen fish at dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_traceability`
@@ -138,7 +142,7 @@ Record tap water used for washing, product cleaning, or preparation; product-con
 - Amount rule: measured water use assigned to the lot, net of separately measured recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_ice_records`
@@ -161,7 +165,7 @@ Record ice consumed for lot handling and temperature control; exclude recovered 
 - Amount rule: measured issued ice less measured recovered ice returned to the same system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_ice_records`
@@ -184,7 +188,7 @@ Record only alternating-current low-voltage grid supply delivered to the equipme
 - Amount rule: process meter or documented allocation of facility meter readings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -198,7 +202,7 @@ Record only alternating-current medium-voltage grid supply delivered to the equi
 - Amount rule: process meter or documented allocation of facility meter readings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -212,7 +216,7 @@ Record only alternating-current high-voltage grid supply delivered to the equipm
 - Amount rule: process meter or documented allocation of facility meter readings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -238,7 +242,7 @@ Record the mass of the non-tuna pelagic-fish intermediate transferred to freezin
 - Amount rule: measured transfer mass or calculated lot mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_traceability`
@@ -254,7 +258,7 @@ Record whole fish rejected from the eligible lot as its own waste exchange.
 - Amount rule: measured rejected-fish mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_traceability`
@@ -268,7 +272,7 @@ Record fish heads removed during preparation as their own waste exchange.
 - Amount rule: measured removed-head mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_traceability`
@@ -282,7 +286,7 @@ Record fish viscera removed during preparation as their own waste exchange.
 - Amount rule: measured removed-viscera mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_traceability`
@@ -296,7 +300,7 @@ Record fish trimmings and offcuts generated during preparation as their own wast
 - Amount rule: measured trimming and offcut mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_traceability`
@@ -310,7 +314,7 @@ Record wastewater leaving preparation, including product-contact water and melte
 - Amount rule: measured discharge or calculated water balance assigned to the lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_ice_records`
@@ -342,7 +346,7 @@ Record the measured mass, presentation, and entry temperature of the prepared no
 - Amount rule: measured freezer-load mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
@@ -357,7 +361,7 @@ Record only alternating-current low-voltage grid supply delivered to the equipme
 - Amount rule: freezing-system meter or documented physical allocation of shared refrigeration electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -371,7 +375,7 @@ Record only alternating-current medium-voltage grid supply delivered to the equi
 - Amount rule: freezing-system meter or documented physical allocation of shared refrigeration electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -385,7 +389,7 @@ Record only alternating-current high-voltage grid supply delivered to the equipm
 - Amount rule: freezing-system meter or documented physical allocation of shared refrigeration electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -399,7 +403,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: allocated measured refrigerant additions reconciled with beginning charge, ending charge, recovery, and transfer records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -413,7 +417,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: allocated measured refrigerant additions reconciled with beginning charge, ending charge, recovery, and transfer records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -427,7 +431,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: allocated measured refrigerant additions reconciled with beginning charge, ending charge, recovery, and transfer records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -441,7 +445,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: allocated measured refrigerant additions reconciled with beginning charge, ending charge, recovery, and transfer records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -467,7 +471,7 @@ Record frozen non-tuna pelagic fish leaving the freezer, including mass, freezin
 - Amount rule: measured freezer-unload mass linked to time-temperature records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
@@ -488,7 +492,7 @@ Apply this elementary-flow row only when R134a is used and its calculated loss i
 - Amount rule: refrigerant mass-balance loss assigned to freezing, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -502,7 +506,7 @@ Apply this elementary-flow row only when R404A is used and its calculated loss i
 - Amount rule: refrigerant mass-balance loss assigned to freezing, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -516,7 +520,7 @@ Apply this elementary-flow row only when R717 (ammonia) is used and its calculat
 - Amount rule: refrigerant mass-balance loss assigned to freezing, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -530,7 +534,7 @@ Apply this elementary-flow row only when R744 (carbon dioxide) is used and its c
 - Amount rule: refrigerant mass-balance loss assigned to freezing, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -550,7 +554,7 @@ Record the frozen non-tuna pelagic-fish intermediate transferred to finishing an
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -564,7 +568,7 @@ When glazing is performed, record tap water applied and separately determine gla
 - Amount rule: measured glazing-water input assigned to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -587,7 +591,7 @@ Record this packaging component separately when it is present in the declared pa
 - Amount rule: bill-of-materials or measured component consumption less documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -602,7 +606,7 @@ Record this packaging component separately when it is present in the declared pa
 - Amount rule: bill-of-materials or measured component consumption less documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -617,7 +621,7 @@ Record this packaging component separately when it is present in the declared pa
 - Amount rule: bill-of-materials or measured component consumption less documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -632,7 +636,7 @@ Record this packaging component separately when it is present in the declared pa
 - Amount rule: bill-of-materials or measured component consumption less documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -647,7 +651,7 @@ Record this packaging component separately when it is present in the declared pa
 - Amount rule: bill-of-materials or measured component consumption less documented reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -662,7 +666,7 @@ Record only alternating-current low-voltage grid supply delivered to the equipme
 - Amount rule: process meter or documented allocation of facility meter readings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -676,7 +680,7 @@ Record only alternating-current medium-voltage grid supply delivered to the equi
 - Amount rule: process meter or documented allocation of facility meter readings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -690,7 +694,7 @@ Record only alternating-current high-voltage grid supply delivered to the equipm
 - Amount rule: process meter or documented allocation of facility meter readings
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -716,7 +720,7 @@ Record the packaged frozen non-tuna pelagic-fish intermediate and separately ret
 - Amount rule: net fish mass calculated from verified product, glaze, and packaging measurements
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -733,7 +737,7 @@ Record this rejected packaging component as its own waste exchange and retain it
 - Amount rule: measured component scrap assigned to the lot by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -747,7 +751,7 @@ Record this rejected packaging component as its own waste exchange and retain it
 - Amount rule: measured component scrap assigned to the lot by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -761,7 +765,7 @@ Record this rejected packaging component as its own waste exchange and retain it
 - Amount rule: measured component scrap assigned to the lot by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -775,7 +779,7 @@ Record this rejected packaging component as its own waste exchange and retain it
 - Amount rule: measured component scrap assigned to the lot by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -789,7 +793,7 @@ Record this rejected packaging component as its own waste exchange and retain it
 - Amount rule: measured component scrap assigned to the lot by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -803,7 +807,7 @@ Record wastewater from glazing and finishing, including glaze drainage and clean
 - Amount rule: measured discharge or calculated water balance assigned to the lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_glaze_records`
@@ -835,7 +839,7 @@ Record the lot mass and entry temperature of the packaged frozen non-tuna pelagi
 - Amount rule: measured lot mass entering frozen storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -844,12 +848,14 @@ Record the lot mass and entry temperature of the packaged frozen non-tuna pelagi
 
 Record only alternating-current low-voltage grid supply delivered to the equipment serving this process; keep every other voltage and supply scenario in its own row.
 
+Source basis — per 1 kg net frozen fish and declared storage day.
+
 - Selected flow: Alternating current, low-voltage grid supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered storage electricity allocated by measured product-mass-days or a more causal documented driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish and declared storage day
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -858,12 +864,14 @@ Record only alternating-current low-voltage grid supply delivered to the equipme
 
 Record only alternating-current medium-voltage grid supply delivered to the equipment serving this process; keep every other voltage and supply scenario in its own row.
 
+Source basis — per 1 kg net frozen fish and declared storage day.
+
 - Selected flow: Alternating current, medium-voltage grid supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered storage electricity allocated by measured product-mass-days or a more causal documented driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish and declared storage day
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -872,12 +880,14 @@ Record only alternating-current medium-voltage grid supply delivered to the equi
 
 Record only alternating-current high-voltage grid supply delivered to the equipment serving this process; keep every other voltage and supply scenario in its own row.
 
+Source basis — per 1 kg net frozen fish and declared storage day.
+
 - Selected flow: Alternating current, high-voltage grid supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered storage electricity allocated by measured product-mass-days or a more causal documented driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen fish and declared storage day
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -891,7 +901,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: calculated refrigerant make-up assigned to storage by equipment charge and operating record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -905,7 +915,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: calculated refrigerant make-up assigned to storage by equipment charge and operating record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -919,7 +929,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: calculated refrigerant make-up assigned to storage by equipment charge and operating record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -933,7 +943,7 @@ Apply this row only when the refrigeration equipment serving this process uses R
 - Amount rule: calculated refrigerant make-up assigned to storage by equipment charge and operating record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -954,12 +964,14 @@ Apply this row only when the refrigeration equipment serving this process uses R
 
 This is the reference product output after the declared storage period. Report net fish mass separately from glaze and packaging.
 
+Output measurement — fixed reference output of 1 kg net fish mass.
+
 - Selected flow: Other pelagic fish (excluding tunas, skipjack, or stripe-bellied bonito), frozen `c8aa403f-97b6-44b2-afa8-862d825fec2f`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output of 1 kg net fish mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-2025`
@@ -979,7 +991,7 @@ Apply this elementary-flow row only when R134a is used and its calculated loss i
 - Amount rule: refrigerant mass-balance loss assigned to storage, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -993,7 +1005,7 @@ Apply this elementary-flow row only when R404A is used and its calculated loss i
 - Amount rule: refrigerant mass-balance loss assigned to storage, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1007,7 +1019,7 @@ Apply this elementary-flow row only when R717 (ammonia) is used and its calculat
 - Amount rule: refrigerant mass-balance loss assigned to storage, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1021,7 +1033,7 @@ Apply this elementary-flow row only when R744 (carbon dioxide) is used and its c
 - Amount rule: refrigerant mass-balance loss assigned to storage, excluding documented recovery and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1037,17 +1049,19 @@ Apply this elementary-flow row only when R744 (carbon dioxide) is used and its c
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_traceability` | `receipt_preparation` | received fish, prepared fish, residues, lot identity | scale tickets and lot records | species; scientific name if available; origin; supplier/vessel; lot id; presentation; inbound mass; prepared mass; residue mass by destination; timestamps | calibrated scales linked to lot traceability records | kg | every lot and material transfer | representative production period, at least all included lots | all reporting-facility lines in scope | sum masses by lot and normalize to verified net dispatch mass | calibration certificates; reconciliation record; supplier/landing records; disposition evidence |
-| `cp_water_ice_records` | `receipt_preparation` | preparation water, ice, wastewater | meter, purchase, production, and discharge records | water meter readings; ice issues; recovered ice/water; wastewater meter or balance fields | process meters where available; otherwise documented facility balance and allocation | kg or m3 with density conversion | each production day or lot | same period as production inventory | all relevant preparation operations | net use and discharge allocated by causal process driver | meter checks; potable-water evidence; balance reconciliation |
-| `cp_energy_records` | `receipt_preparation`; `freezing`; `finishing_packaging` | process electricity | meter and equipment records | meter start/end; equipment; operating hours; allocation driver; conversion factor | dedicated meter preferred; otherwise documented physical allocation | kWh | each lot, shift, or day | same period as production inventory | all in-scope equipment | sum by process and allocate to lots using documented causal driver | meter calibration or invoice reconciliation; allocation worksheet |
-| `cp_freezing_records` | `freezing` | freezer load, temperature, time, and output | freezer batch and continuous logger records | lot id; load mass; entry temperature; start/end time; freezing method; thermal-centre measurements; unload mass; alarms; corrective actions | calibrated probes and continuous or batch time-temperature logs | kg; °C; h | every freezer batch or continuous lot | all included production lots | all in-scope freezers | link each lot to its actual freezing record; mass-weight aggregates only after lot checks | probe calibration; logger file; HACCP/CCP or equivalent control record |
-| `cp_packaging_glaze_records` | `finishing_packaging` | glaze, net mass, packaging, scrap, wastewater | recipe/BOM, scales, water meter, and waste records | gross product mass; net fish mass; glaze mass; packaging mass by material; packaging scrap; water input; discharge; label claims | calibrated scales, packaging issue records, and water balance | kg | every lot and packaging configuration | all included production lots | all in-scope finishing and packaging lines | calculate lot net mass and material intensities, then mass-weight | scale calibration; label/net-content check; packaging specifications; water-quality evidence |
-| `cp_storage_dispatch_records` | `frozen_storage` | storage duration, temperature, energy, and dispatch mass | warehouse management, temperature logger, and energy meter records | lot entry/exit; mass; entry/exit temperature; chamber temperature; alarms; kWh; storage zone; dispatch net mass | continuous chamber logging with lot timestamps and metered energy | kg; day; °C; kWh | continuous temperature; each lot movement; daily or billing-period energy | full storage period for all included lots | all in-scope cold rooms and dispatch zones | allocate energy by product-mass-days or more causal driver and normalize to dispatch net mass | logger calibration; alarm/corrective-action records; meter/invoice reconciliation |
-| `cp_refrigerant_records` | `freezing`; `frozen_storage` | refrigerant make-up and emissions | equipment inventory and service records | substance; equipment id; opening/closing charge; additions; recovery; transfers; service loss; allocation driver | annual or campaign mass balance reconciled to service records | kg by refrigerant substance | every service event and inventory period | inventory period overlapping reported production | all in-scope freezing and storage refrigeration equipment | calculate loss by substance and allocate by equipment-specific causal driver | invoices; technician reports; recovery records; charge reconciliation |
+| `cp_lot_mass_traceability` | `receipt_preparation` | received fish, prepared fish, residues, lot identity | scale tickets and lot records | species; scientific name if available; origin; supplier/vessel; lot id; presentation; inbound mass; prepared mass; residue mass by destination; timestamps | calibrated scales linked to lot traceability records. sum masses by lot and normalize to verified net dispatch mass | kg | every lot and material transfer | representative production period, at least all included lots | all reporting-facility lines in scope | per 1 kg reference flow | calibration certificates; reconciliation record; supplier/landing records; disposition evidence |
+| `cp_water_ice_records` | `receipt_preparation` | preparation water, ice, wastewater | meter, purchase, production, and discharge records | water meter readings; ice issues; recovered ice/water; wastewater meter or balance fields | process meters where available; otherwise documented facility balance and allocation. net use and discharge allocated by causal process driver | kg or m3 with density conversion | each production day or lot | same period as production inventory | all relevant preparation operations | per 1 kg reference flow | meter checks; potable-water evidence; balance reconciliation |
+| `cp_energy_records` | `receipt_preparation`; `freezing`; `finishing_packaging` | process electricity | meter and equipment records | meter start/end; equipment; operating hours; allocation driver; conversion factor | dedicated meter preferred; otherwise documented physical allocation. sum by process and allocate to lots using documented causal driver | kWh | each lot, shift, or day | same period as production inventory | all in-scope equipment | per 1 kg reference flow | meter calibration or invoice reconciliation; allocation worksheet |
+| `cp_freezing_records` | `freezing` | freezer load, temperature, time, and output | freezer batch and continuous logger records | lot id; load mass; entry temperature; start/end time; freezing method; thermal-centre measurements; unload mass; alarms; corrective actions | calibrated probes and continuous or batch time-temperature logs. link each lot to its actual freezing record; mass-weight aggregates only after lot checks | kg; °C; h | every freezer batch or continuous lot | all included production lots | all in-scope freezers | per 1 kg reference flow | probe calibration; logger file; HACCP/CCP or equivalent control record |
+| `cp_packaging_glaze_records` | `finishing_packaging` | glaze, net mass, packaging, scrap, wastewater | recipe/BOM, scales, water meter, and waste records | gross product mass; net fish mass; glaze mass; packaging mass by material; packaging scrap; water input; discharge; label claims | calibrated scales, packaging issue records, and water balance. calculate lot net mass and material intensities, then mass-weight | kg | every lot and packaging configuration | all included production lots | all in-scope finishing and packaging lines | per 1 kg reference flow | scale calibration; label/net-content check; packaging specifications; water-quality evidence |
+| `cp_storage_dispatch_records` | `frozen_storage` | storage duration, temperature, energy, and dispatch mass | warehouse management, temperature logger, and energy meter records | lot entry/exit; mass; entry/exit temperature; chamber temperature; alarms; kWh; storage zone; dispatch net mass | continuous chamber logging with lot timestamps and metered energy. allocate energy by product-mass-days or more causal driver and normalize to dispatch net mass | kg; day; °C; kWh | continuous temperature; each lot movement; daily or billing-period energy | full storage period for all included lots | all in-scope cold rooms and dispatch zones | per 1 kg reference flow | logger calibration; alarm/corrective-action records; meter/invoice reconciliation |
+| `cp_refrigerant_records` | `freezing`; `frozen_storage` | refrigerant make-up and emissions | equipment inventory and service records | substance; equipment id; opening/closing charge; additions; recovery; transfers; service loss; allocation driver | annual or campaign mass balance reconciled to service records. calculate loss by substance and allocate by equipment-specific causal driver | kg by refrigerant substance | every service event and inventory period | inventory period overlapping reported production | all in-scope freezing and storage refrigeration equipment | per 1 kg reference flow | invoices; technician reports; recovery records; charge reconciliation |
 
 ### Calculation Rules
 

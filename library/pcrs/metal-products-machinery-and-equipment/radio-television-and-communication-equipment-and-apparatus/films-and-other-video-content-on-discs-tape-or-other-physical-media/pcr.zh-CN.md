@@ -105,12 +105,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 始终纳入，仅计归属于实物版本准备的部分
 
+计算依据　将计量的版本准备用电分配至有记录的放行复制品，换算为 MJ 后除以最终载体净质量 M。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 单位组 `93a60a57-a3c8-11da-a746-0800200c9a66`
-- 数量规则：将计量的版本准备用电分配至有记录的放行复制品，换算为 MJ 后除以最终载体净质量 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_edition`
@@ -125,12 +127,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 使用外购成品压模的复制路线
 
+计算依据　由库存平衡确定外购颗粒消耗并除以 M；声明光学级别及再生比例，不重复计入内部回用料。
+
 - 选定流：聚碳酸酯颗粒 `f4ad7c9a-3141-4c38-b932-45b7e67e05c6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：由库存平衡确定外购颗粒消耗并除以 M；声明光学级别及再生比例，不重复计入内部回用料。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_disc`
@@ -140,12 +144,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 使用外购成品压模的复制路线
 
+计算依据　按工具及库存记录确定归属于批次的成品靶材质量并除以 M；保留未用库存，另记退役铝料。
+
 - 选定流：铝溅射靶材
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按工具及库存记录确定归属于批次的成品靶材质量并除以 M；保留未用库存，另记退役铝料。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_tools`
@@ -155,12 +161,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 使用外购成品压模的复制路线
 
+计算依据　按实际服务模压次数分配成品压模质量并除以 M；供应商边界包含母版制作及电铸。
+
 - 选定流：成品镍制 DVD 压模
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按实际服务模压次数分配成品压模质量并除以 M；供应商边界包含母版制作及电铸。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_tools`
@@ -170,12 +178,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 复制路线实际使用该粘合配方
 
+计算依据　外购湿配方消耗量除以 M；分别记录固含量、固化工艺、固化后保留量及未固化废胶。
+
 - 选定流：紫外光固化丙烯酸酯 DVD 粘合胶
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：外购湿配方消耗量除以 M；分别记录固含量、固化工艺、固化后保留量及未固化废胶。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_disc`
@@ -185,12 +195,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 场内以所声明油墨配方进行盘面印刷
 
+计算依据　外购油墨配方消耗量除以 M；保留配方、固化状态及印刷方法，在实例数据集中分开记录不同配方。
+
 - 选定流：油墨 `7627af63-d2c2-4245-906f-023847c7739f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：外购油墨配方消耗量除以 M；保留配方、固化状态及印刷方法，在实例数据集中分开记录不同配方。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_disc`
@@ -200,12 +212,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 运行氩气溅射且交接状态为气态氩
 
+计算依据　计量气体质量除以 M；体积换算须有记录温压下的供应商密度。
+
 - 选定流：氩气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：计量气体质量除以 M；体积换算须有记录温压下的供应商密度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
@@ -214,12 +228,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 外购工艺用水作为补水供应
 
+计算依据　实测新补水量除以 M；不计循环体积，披露水质。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：实测新补水量除以 M；不计循环体积，披露水质。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
@@ -229,12 +245,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 始终纳入，按声明的复制或录制路线
 
+计算依据　产线、检验、待机及可归属冷却和压缩空气用电换算为 MJ 后除以 M；避免电表边界重叠。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 单位组 `93a60a57-a3c8-11da-a746-0800200c9a66`
-- 数量规则：产线、检验、待机及可归属冷却和压缩空气用电换算为 MJ 后除以 M；避免电表边界重叠。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
@@ -243,12 +261,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: DVD-R 录制路线替代同一载体的复制材料投入
 
+计算依据　外购空白盘消耗数量乘以实测裸盘质量后除以 M；链接完整空白介质供应链。
+
 - 选定流：空白 DVD-R 光盘
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：外购空白盘消耗数量乘以实测裸盘质量后除以 M；链接完整空白介质供应链。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_disc`
@@ -262,12 +282,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 始终纳入，合格载体转入包装
 
+计算依据　实测合格转移质量除以 M；按批次与 unpackaged_dvd_in 及在制品库存核对。
+
 - 选定流：未包装预录视频 DVD 光盘
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：实测合格转移质量除以 M；按批次与 unpackaged_dvd_in 及在制品库存核对。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_disc`
@@ -278,12 +300,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 分类收集的洁净浇口料离开复制边界
 
+计算依据　外运聚碳酸酯浇口废料称量值除以 M；内部粉碎回用仍属内部流。
+
 - 选定流：废聚碳酸酯注塑浇口料
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：外运聚碳酸酯浇口废料称量值除以 M；内部粉碎回用仍属内部流。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
@@ -292,12 +316,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 废弃不可修复的已录制或半成品盘，包括返回本台账的包装不合格盘
 
+计算依据　复合盘不合格品称量值除以 M；记录组分清单、固化状态及接收方，不含已回收返工品。
+
 - 选定流：不合格复合 DVD 光盘
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：复合盘不合格品称量值除以 M；记录组分清单、固化状态及接收方，不含已回收返工品。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
@@ -306,12 +332,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 成品镍压模退役并离场
 
+计算依据　退役压模称量质量按实际服务一致分配后除以 M。
+
 - 选定流：退役镍制 DVD 压模
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：退役压模称量质量按实际服务一致分配后除以 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_tools`
@@ -320,12 +348,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 退役靶材分离出的铝料离场，不含背板或混合废物
 
+计算依据　分类铝废料称量值除以 M；核对靶材蚀耗、剩余库存及废料。
+
 - 选定流：铝废料 `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：分类铝废料称量值除以 M；核对靶材蚀耗、剩余库存及废料。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_tools`
@@ -334,12 +364,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 未固化粘合胶单独废弃
 
+计算依据　送处理的未固化胶称量值除以 M；不含已保留在废盘上的固化胶。
+
 - 选定流：废未固化丙烯酸酯粘合胶
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：送处理的未固化胶称量值除以 M；不含已保留在废盘上的固化胶。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
@@ -348,12 +380,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 非接触冷却排污水跨界送场外处理
 
+计算依据　实测排污水质量除以 M，记录水质及接收处理；直接排放须另列基本流物种。
+
 - 选定流：非接触冷却系统排污水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：实测排污水质量除以 M，记录水质及接收处理；直接排放须另列基本流物种。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste`
@@ -364,12 +398,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 核实溅射系统向环境空气释放氩
 
+计算依据　经核实的供应氩减去库存增加及回收气体后除以 M；声明受纳环境及平衡证据。
+
 - 选定流：排入空气的氩
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：经核实的供应氩减去库存增加及回收气体后除以 M；声明受纳环境及平衡证据。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
@@ -378,12 +414,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 存在水蒸发释放且未明确空气子环境
 
+计算依据　实测或有依据的蒸发损失除以 M；不得自动将无法解释的水平衡差额归为水蒸气。
+
 - 选定流：水蒸气 `fe0acd60-3ddc-11dd-ac04-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：实测或有依据的蒸发损失除以 M；不得自动将无法解释的水平衡差额归为水蒸气。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
@@ -398,12 +436,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 始终纳入，由 disc_production 内部转入
 
+计算依据　实测内部转移质量除以 M；与 unpackaged_dvd_out 和库存变动核对。
+
 - 选定流：未包装预录视频 DVD 光盘
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：实测内部转移质量除以 M；与 unpackaged_dvd_out 和库存变动核对。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing`
@@ -412,12 +452,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 实际版本使用外购聚丙烯盒
 
+计算依据　成品盒实测消耗质量除以 M；供应商链接包含制盒注塑，不只包含树脂生产。
+
 - 选定流：聚丙烯 DVD 盒
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：成品盒实测消耗质量除以 M；供应商链接包含制盒注塑，不只包含树脂生产。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing`
@@ -427,12 +469,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 包含外购印刷纸质说明书内页
 
+计算依据　成品印刷内页实测质量除以 M；包含上游印刷及纸张生产。
+
 - 选定流：包装, 纸质说明书内页 `b4681b7b-ff95-4df8-804a-fff06aa3c3aa`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：成品印刷内页实测质量除以 M；包含上游印刷及纸张生产。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing`
@@ -442,12 +486,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 版本采用 LDPE 包装膜
 
+计算依据　实测薄膜库存消耗除以 M；区分保留包膜和分类边角料。
+
 - 选定流：低密度聚乙烯薄膜（PE-LD） `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：实测薄膜库存消耗除以 M；区分保留包膜和分类边角料。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing`
@@ -457,12 +503,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 使用瓦楞运输纸箱
 
+计算依据　按实际装载分配成品纸箱实测质量后除以 M；记录纸板结构及适用的周转使用。
+
 - 选定流：瓦楞纸箱 `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按实际装载分配成品纸箱实测质量后除以 M；记录纸板结构及适用的周转使用。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing`
@@ -472,12 +520,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 包装和裹膜使用电力时纳入
 
+计算依据　含可归属待机的包装计量电力换算为 MJ 后除以 M。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 单位组 `93a60a57-a3c8-11da-a746-0800200c9a66`
-- 数量规则：含可归属待机的包装计量电力换算为 MJ 后除以 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_energy`
@@ -490,12 +540,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 始终纳入，发运时的最终可销售录制 DVD
 
+产出计量　M / M = 1 kg 合格录制载体净质量；另保留放行数量及逐项包装质量。
+
 - 选定流：预录视频 DVD 光盘
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：M / M = 1 kg 合格录制载体净质量；另保留放行数量及逐项包装质量。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing`
@@ -506,12 +558,14 @@ sync_with: pcr.en-US.md
 
 纳入条件: 分类聚乙烯薄膜边角料离场
 
+计算依据　聚乙烯薄膜边角料称量值除以 M；记录接收方，不含混合聚合物废物。
+
 - 选定流：废聚乙烯 `7e78f0a8-c042-47ca-a742-3bac92be1477`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：聚乙烯薄膜边角料称量值除以 M；记录接收方，不含混合聚合物废物。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终可销售录制载体净质量，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing`
@@ -531,17 +585,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_edition | edition_preparation | 版本电力 | 电表及作业记录 | edition_id; job_id; meter_start; meter_end; preparation_hours; released_copies; campaign_id | 计量版本准备工作站或服务器及可归属辅助用能，将作业与实物版本关联。 | kWh; h; copy | 每次作业及周期结束 | 完整准备周期，含修订 | 准备场址及外包准备供应商 | 汇总可归属用能，按有记录的放行数量分摊，再除以 M。 | 电表校准、作业报告及分母核对 |
-| cp_disc | disc_production | 材料、空白盘及中间品记录 | 批次清单、称量及检验记录 | lot_id; route; recipe; grade; opening_stock; receipts; returns; closing_stock; accepted_count; rejected_count; sample_mass; rework_mass; transferred_mass | 称量库存及消耗，计数并抽样称量载体，明确配方和供应状态。 | kg; copy | 每批次及库存核对 | 声明期内全部生产，含启动、不合格品及返工 | 产线及供应商交接 | 按批次核对材料消耗及合格转移，除以最终放行净质量 M。 | 秤检查、供应商规格及安全数据表、检验结果及库存账 |
-| cp_tools | disc_production | 压模及靶材服务 | 序列化工具台账 | tool_id; material; received_mass; retired_mass; remaining_mass; shots_by_lot; recovered_mass; supplier | 称量工具，识别批次服务次数及靶材蚀耗。 | kg; shot | 安装、使用及退役 | 实际工具使用周期，并披露剩余服务 | 复制线及工具供应商 | 按服务一致分配压模投入及退役，核对靶材供应、保留及废料。 | 工具身份、上游边界、称量及模压次数记录 |
-| cp_utilities | disc_production | 电力、氩气及水平衡 | 计量、供应商及平衡记录 | meter_id; start; end; line_hours; gas_mass; temperature; pressure; density; water_makeup; blowdown; evaporative_loss; stock_change | 计量产线电力及新补水，称量气体或按明确条件转换体积，分别闭合平衡。 | kWh; kg; m3; h | 每个计量批次及期末核对 | 期内生产、待机及辅助操作 | 产线含可归属冷却及压缩空气用电 | 按实测驱动量分配共用需求，不计循环量，分别归一化各交换。 | 校准、账单、平衡差额说明及参考条件 |
-| cp_waste | disc_production | 具体固体及液体废物 | 分类废物台账 | stream_id; chemistry; contamination; mass; stock_change; receiver; treatment_route; transport_boundary | 逐股称量独立废物流并核对转移和存储，按需要采样液体组成。 | kg | 每次转移及期末 | 同一生产期并修正废物库存 | 场址边界及明确接收方 | 各物流分别除以 M，区分废物处理和直接排放。 | 转移记录、秤校准、废物分析及接收方确认 |
-| cp_packing | packing | 光盘、包装、发运及薄膜边角料 | 包装清单及放行检验 | lot_id; incoming_disc_mass; released_count; net_mass_per_disc; component_mass; damaged_disc_mass; film_trim; stock_change; package_design | 逐项称量组件，计数放行载体，核对转移、返工及发运。 | kg; copy | 每包装批次及发运放行 | 期内全部可归属包装及不合格品 | 包装线及发运门口 | 组件按裸载体 M 归一化，损坏光盘仅一次转入光盘不合格品或返工台账。 | 包装规格、经校准抽样及发运库存核对 |
-| cp_pack_energy | packing | 包装电力 | 分表及产线日志 | meter_start; meter_end; runtime; standby; lot_id | 计量裹膜、封装及包装电力，含可归属待机。 | kWh; h | 每批次或分配计量时段 | 同一包装期 | 包装线 | 按实测用能驱动量汇总或分配，再除以 M。 | 校准、产线日志及外购电力核对 |
+| cp_edition | edition_preparation | 版本电力 | 电表及作业记录 | edition_id; job_id; meter_start; meter_end; preparation_hours; released_copies; campaign_id | 计量版本准备工作站或服务器及可归属辅助用能，将作业与实物版本关联。汇总可归属用能，按有记录的放行数量分摊，再除以 M。 | kWh; h; copy | 每次作业及周期结束 | 完整准备周期，含修订 | 准备场址及外包准备供应商 | 每 1 kg 参考流 | 电表校准、作业报告及分母核对 |
+| cp_disc | disc_production | 材料、空白盘及中间品记录 | 批次清单、称量及检验记录 | lot_id; route; recipe; grade; opening_stock; receipts; returns; closing_stock; accepted_count; rejected_count; sample_mass; rework_mass; transferred_mass | 称量库存及消耗，计数并抽样称量载体，明确配方和供应状态。按批次核对材料消耗及合格转移，除以最终放行净质量 M。 | kg; copy | 每批次及库存核对 | 声明期内全部生产，含启动、不合格品及返工 | 产线及供应商交接 | 每 1 kg 参考流 | 秤检查、供应商规格及安全数据表、检验结果及库存账 |
+| cp_tools | disc_production | 压模及靶材服务 | 序列化工具台账 | tool_id; material; received_mass; retired_mass; remaining_mass; shots_by_lot; recovered_mass; supplier | 称量工具，识别批次服务次数及靶材蚀耗。按服务一致分配压模投入及退役，核对靶材供应、保留及废料。 | kg; shot | 安装、使用及退役 | 实际工具使用周期，并披露剩余服务 | 复制线及工具供应商 | 每 1 kg 参考流 | 工具身份、上游边界、称量及模压次数记录 |
+| cp_utilities | disc_production | 电力、氩气及水平衡 | 计量、供应商及平衡记录 | meter_id; start; end; line_hours; gas_mass; temperature; pressure; density; water_makeup; blowdown; evaporative_loss; stock_change | 计量产线电力及新补水，称量气体或按明确条件转换体积，分别闭合平衡。按实测驱动量分配共用需求，不计循环量，分别归一化各交换。 | kWh; kg; m3; h | 每个计量批次及期末核对 | 期内生产、待机及辅助操作 | 产线含可归属冷却及压缩空气用电 | 每 1 kg 参考流 | 校准、账单、平衡差额说明及参考条件 |
+| cp_waste | disc_production | 具体固体及液体废物 | 分类废物台账 | stream_id; chemistry; contamination; mass; stock_change; receiver; treatment_route; transport_boundary | 逐股称量独立废物流并核对转移和存储，按需要采样液体组成。各物流分别除以 M，区分废物处理和直接排放。 | kg | 每次转移及期末 | 同一生产期并修正废物库存 | 场址边界及明确接收方 | 每 1 kg 参考流 | 转移记录、秤校准、废物分析及接收方确认 |
+| cp_packing | packing | 光盘、包装、发运及薄膜边角料 | 包装清单及放行检验 | lot_id; incoming_disc_mass; released_count; net_mass_per_disc; component_mass; damaged_disc_mass; film_trim; stock_change; package_design | 逐项称量组件，计数放行载体，核对转移、返工及发运。组件按裸载体 M 归一化，损坏光盘仅一次转入光盘不合格品或返工台账。 | kg; copy | 每包装批次及发运放行 | 期内全部可归属包装及不合格品 | 包装线及发运门口 | 每 1 kg 参考流 | 包装规格、经校准抽样及发运库存核对 |
+| cp_pack_energy | packing | 包装电力 | 分表及产线日志 | meter_start; meter_end; runtime; standby; lot_id | 计量裹膜、封装及包装电力，含可归属待机。按实测用能驱动量汇总或分配，再除以 M。 | kWh; h | 每批次或分配计量时段 | 同一包装期 | 包装线 | 每 1 kg 参考流 | 校准、产线日志及外购电力核对 |
 
 ### 计算规则
 

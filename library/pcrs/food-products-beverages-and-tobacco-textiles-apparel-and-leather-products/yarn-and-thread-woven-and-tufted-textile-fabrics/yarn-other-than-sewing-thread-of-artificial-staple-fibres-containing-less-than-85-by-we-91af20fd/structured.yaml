@@ -40,7 +40,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each incoming mixed-sliver lot to a supplier-specific or representative upstream dataset that discloses constituent fibres, composition, conditioning or moisture basis, geography, and preparation boundary"
   disclosure: "Declare all integrated operations added before sliver drawing or after yarn winding, including dyeing, wet finishing, carrier production, or packaging"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Yarn (other than sewing thread) of artificial staple fibres, containing less than 85% by weight of such fibres, not put up for retail sale"
     uuid: "2fde586f-9999-4f3e-8022-fe0d8a19e270"
@@ -115,7 +115,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net conforming yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -134,7 +134,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net conforming yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -153,7 +153,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net conforming yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -172,7 +172,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "Per 1 kg net conforming yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -192,13 +192,13 @@ process_inventory:
           flow_ref:
             uuid: "2fde586f-9999-4f3e-8022-fe0d8a19e270"
           property_unit: "Mass / kg"
-          description: "This is the conforming net yarn output at the spinning-mill gate. Carrier and packaging mass are excluded from the 1 kg reference amount and are recorded separately when delivered."
+          description: "This is the conforming net yarn output at the spinning-mill gate. Carrier and packaging mass are excluded from the 1 kg reference amount and are recorded separately when delivered. Output measurement — Set to exactly 1 kg after normalizing measured net conforming yarn mass at the declared conditioning or moisture state."
           amount:
-            expression: "Set to exactly 1 kg after normalizing measured net conforming yarn mass at the declared conditioning or moisture state."
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -218,7 +218,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net conforming yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -237,7 +237,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net conforming yarn output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -267,48 +267,48 @@ dataset_production:
       flow_role: "mixed_staple_fibre_sliver_input"
       record_type: "Lot receipt and issue record"
       raw_fields: "sliver product identity; supplier; lot id; each constituent fibre; each constituent mass; artificial-fibre type; conditioning or moisture state; issued mass"
-      collection_method: "Reconcile supplier delivery records with calibrated scale issue records"
+      collection_method: "Reconcile supplier delivery records with calibrated scale issue records. Sum issued mass by lot on one declared conditioning or moisture basis"
       unit: "kg and mass fraction"
       frequency: "Each received and issued lot"
       temporal_coverage: "Full represented production period"
       site_scope: "All sliver used for the represented site and product lot"
-      aggregation_rule: "Sum issued mass by lot on one declared conditioning or moisture basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification; receiving record; scale identifier and calibration status; composition test or certificate"
     - protocol_id: cp_electricity_meter
       process_id: "staple_spinning_winding"
       flow_role: "purchased_ac_electricity_input"
       record_type: "Electricity meter record"
       raw_fields: "meter id; opening and closing readings; reading time; voltage level; grid geography; on-site generation export and import; production-line assignment"
-      collection_method: "Read calibrated revenue or submeter and reconcile the reading interval with production time"
+      collection_method: "Read calibrated revenue or submeter and reconcile the reading interval with production time. Meter difference less separately metered exports, assigned by direct submeter or documented causal driver"
       unit: "kWh"
       frequency: "At least each production lot or shortest reconciled meter interval"
       temporal_coverage: "Full represented production period"
       site_scope: "All equipment included in the foreground process"
-      aggregation_rule: "Meter difference less separately metered exports, assigned by direct submeter or documented causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter identifier; calibration or utility bill; reading log; allocation record"
     - protocol_id: cp_spinning_lubricant
       process_id: "staple_spinning_winding"
       flow_role: "staple_spinning_lubricant_input"
       record_type: "Material issue record"
       raw_fields: "product or trade name; formulation or safety-data-sheet reference; lot id; opening stock; receipts; closing stock; documented returns"
-      collection_method: "Inventory reconciliation for the represented production period"
+      collection_method: "Inventory reconciliation for the represented production period. Opening stock plus receipts minus closing stock and documented returns, assigned to represented lots"
       unit: "kg"
       frequency: "Each production lot or inventory period"
       temporal_coverage: "Full represented production period"
       site_scope: "All lubricant applied within the foreground process"
-      aggregation_rule: "Opening stock plus receipts minus closing stock and documented returns, assigned to represented lots"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Purchase record; stock ledger; safety data sheet; scale or dispensing record"
     - protocol_id: cp_paperboard_yarn_cones
       process_id: "staple_spinning_winding"
       flow_role: "paperboard_yarn_cone_input"
       record_type: "Carrier issue and delivery record"
       raw_fields: "cone product identity; delivered count; returned count; verified mass per cone or total mass; reuse status"
-      collection_method: "Reconcile packing and dispatch records with supplier mass specification or weighing"
+      collection_method: "Reconcile packing and dispatch records with supplier mass specification or weighing. Include delivered non-returned cone mass only"
       unit: "kg"
       frequency: "Each dispatched lot"
       temporal_coverage: "Full represented production period"
       site_scope: "Cones crossing the declared product gate"
-      aggregation_rule: "Include delivered non-returned cone mass only"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Dispatch record; supplier specification or scale record; return log"
     - protocol_id: cp_yarn_output
       process_id: "staple_spinning_winding"
@@ -327,24 +327,24 @@ dataset_production:
       flow_role: "loose_staple_fibre_fly_output"
       record_type: "Waste weighing and destination record"
       raw_fields: "waste identity; collection point; mass; lot or period; reuse, recycling, or treatment destination"
-      collection_method: "Separate collection and weighing"
+      collection_method: "Separate collection and weighing. Sum separately weighed fly mass; do not combine with off-spec yarn"
       unit: "kg"
       frequency: "Each collection or production lot"
       temporal_coverage: "Full represented production period"
       site_scope: "All included spinning and winding collection points"
-      aggregation_rule: "Sum separately weighed fly mass; do not combine with off-spec yarn"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale record; waste log; destination receipt"
     - protocol_id: cp_offspec_yarn
       process_id: "staple_spinning_winding"
       flow_role: "offspec_blended_yarn_output"
       record_type: "Reject weighing and destination record"
       raw_fields: "reject identity; reason; mass; lot; internal reuse, recycling, or treatment destination"
-      collection_method: "Separate rejection record and weighing"
+      collection_method: "Separate rejection record and weighing. Sum separately weighed off-spec yarn mass; do not combine with loose fibre fly"
       unit: "kg"
       frequency: "Each rejection or production lot"
       temporal_coverage: "Full represented production period"
       site_scope: "All included spinning, twisting, and winding operations"
-      aggregation_rule: "Sum separately weighed off-spec yarn mass; do not combine with loose fibre fly"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Quality rejection record; scale record; destination receipt"
   calculation_rules:
     - id: calc_artificial_fibre_fraction
@@ -463,18 +463,18 @@ data_sources:
     used_for: "Staple-fibre spinning process decomposition; spinning-lubricant relevance; electricity as the main spinning energy input; separate collection of loose fibres and yarn rejects"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:05a43282add94220800d2e4f000bdb919fe72d04eb4a4612872195d805afa69b"
+  source_sha256: "sha256:95145d4c49320fb84f6393a4f493685a4dd013f3ccc13a3cb6266d0956a6a80c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5368"
+    - unit_id: "normative_5365"
       family: "system_boundary"
       span:
         start:
-          offset: 5368
+          offset: 5365
           line: 60
           column: 1
         end:
-          offset: 7362
+          offset: 7359
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Mixed staple-fibre sliver with documented constituent masses and an artificial-staple-fibre fraction below 85% by mass, received ready for drawing |\n| starting_condition_role | Upstream product input to the foreground spinning process |\n| product_classification_scope | CPC 3.0 code 26461 finished yarn only; the incoming sliver remains an upstream intermediate product |\n| recursive_input_rule | A same-category yarn input must remain a visible product input linked to its own upstream dataset and must not be folded into the reference output |\n| upstream_dataset_requirement | Link each incoming mixed-sliver lot to a supplier-specific or representative upstream dataset that discloses constituent fibres, composition, conditioning or moisture basis, geography, and preparation boundary |\n| disclosure | Declare all integrated operations added before sliver drawing or after yarn winding, including dyeing, wet finishing, carrier production, or packaging |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_core_route` | foreground spinning system | Include drawing, roving, spinning, product-required twisting, winding, directly consumed electricity, directly applied spinning lubricant, and separately measured process wastes from receipt of mixed sliver through conforming yarn at the mill gate. | `jrc-textiles-bref-2023` |\n| `boundary_upstream_sliver` | incoming mixed staple-fibre sliver | Keep manufacture of constituent fibres and preparation of the received mixed sliver outside the core foreground process, but require linked upstream datasets and composition disclosure. | `jrc-textiles-bref-2023` |\n| `boundary_product_scope` | reference product | Apply the category only when the yarn is not sewing thread, is not put up for retail sale, and contains artificial staple fibres below 85% of total fibre mass. | `unsd-cpc-3-0-2025` |\n\n"
@@ -494,11 +494,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5368
+              offset: 5365
               line: 60
               column: 1
             end:
-              offset: 5389
+              offset: 5386
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -514,16 +514,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_14423"
+    - unit_id: "normative_14376"
       family: "allocation"
       span:
         start:
-          offset: 14423
-          line: 212
+          offset: 14376
+          line: 214
           column: 1
         end:
-          offset: 15345
-          line: 220
+          offset: 15298
+          line: 222
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | separately measurable production lots and operations | Prefer physical subdivision and dedicated meters or issue records so that the represented yarn lot receives its directly measured inputs and outputs. |  |\n| `allocation_shared_records` | shared electricity, lubricant, or carrier records | When direct subdivision is unavailable, use a documented causal production driver from foreground records; disclose the driver, formula, period, and affected products. |  |\n| `allocation_recovered_material` | fibre fly or off-spec yarn with beneficial use | Treat the stream as waste unless the foreground records demonstrate a separately intended co-product; if it is a co-product, model it separately and disclose the allocation method without assigning an undocumented credit. |  |\n\n"
       headings:
@@ -542,12 +542,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 14423
-              line: 212
+              offset: 14376
+              line: 214
               column: 1
             end:
-              offset: 14463
-              line: 212
+              offset: 14416
+              line: 214
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -562,16 +562,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23133"
+    - unit_id: "normative_23378"
       family: "validation"
       span:
         start:
-          offset: 23133
-          line: 254
+          offset: 23378
+          line: 258
           column: 1
         end:
-          offset: 25079
-          line: 267
+          offset: 25324
+          line: 271
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm the exact product UUID `2fde586f-9999-4f3e-8022-fe0d8a19e270`, Product flow type, CPC 26461 semantics, Mass property UUID, Units of mass UUID, and kg reference unit. | `unsd-cpc-3-0-2025` |\n| `validate_category_scope` | reference yarn | Confirm that the product is not sewing thread, is not put up for retail sale, contains artificial staple fibres, and has an artificial-staple-fibre share below 85% of total fibre mass. | `unsd-cpc-3-0-2025` |\n| `validate_composition_reconciliation` | reference yarn and incoming sliver | Require every constituent fibre to be named and the constituent fractions to reconcile to the declared total under the documented measurement and rounding convention. |  |\n| `validate_reference_mass` | reference amount | Confirm exactly 1 kg net conforming yarn at the declared conditioning or moisture state and exclude cone and packaging mass. |  |\n| `validate_atomic_inventory` | every inventory card | Confirm that each card describes one physical product, waste, or elementary flow and contains no collection label, selector instruction, or combined alternative. |  |\n| `validate_electricity_context` | purchased alternating-current electricity | Require metered quantity, voltage level, grid geography, reading period, and treatment of on-site generation; reject an unspecified electricity candidate. | `jrc-textiles-bref-2023` |\n| `validate_mass_balance` | represented production lot | Reconcile incoming sliver mass with conforming yarn and all separately recorded mass outputs within documented site measurement uncertainty. |  |\n| `validate_unresolved_identities` | inventory UUID references | Require every UUID to have exact hybrid-search and direct-read evidence; keep unresolved rows UUID-free and disclosed rather than using rejected candidates. |  |\n\n"
       headings:
@@ -590,12 +590,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23133
-              line: 254
+              offset: 23378
+              line: 258
               column: 1
             end:
-              offset: 23155
-              line: 254
+              offset: 23400
+              line: 258
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -614,233 +614,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_core_route"
       identity_kind: "explicit"
-      unit_id: "normative_5368"
+      unit_id: "normative_5365"
       source_span:
         start:
-          offset: 6512
+          offset: 6509
           line: 75
           column: 1
         end:
-          offset: 6844
+          offset: 6841
           line: 75
           column: 333
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_sliver"
       identity_kind: "explicit"
-      unit_id: "normative_5368"
+      unit_id: "normative_5365"
       source_span:
         start:
-          offset: 6845
+          offset: 6842
           line: 76
           column: 1
         end:
-          offset: 7127
+          offset: 7124
           line: 76
           column: 283
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_5368"
+      unit_id: "normative_5365"
       source_span:
         start:
-          offset: 7128
+          offset: 7125
           line: 77
           column: 1
         end:
-          offset: 7360
+          offset: 7357
           line: 77
           column: 233
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_14423"
+      unit_id: "normative_14376"
       source_span:
         start:
-          offset: 14536
-          line: 216
+          offset: 14489
+          line: 218
           column: 1
         end:
-          offset: 14774
-          line: 216
+          offset: 14727
+          line: 218
           column: 239
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_records"
       identity_kind: "explicit"
-      unit_id: "normative_14423"
+      unit_id: "normative_14376"
       source_span:
         start:
-          offset: 14775
-          line: 217
+          offset: 14728
+          line: 219
           column: 1
         end:
-          offset: 15031
-          line: 217
+          offset: 14984
+          line: 219
           column: 257
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_14423"
+      unit_id: "normative_14376"
       source_span:
         start:
-          offset: 15032
-          line: 218
+          offset: 14985
+          line: 220
           column: 1
         end:
-          offset: 15343
-          line: 218
+          offset: 15296
+          line: 220
           column: 312
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 23228
-          line: 258
+          offset: 23473
+          line: 262
           column: 1
         end:
-          offset: 23476
-          line: 258
+          offset: 23721
+          line: 262
           column: 249
     - pointer: "/validation_rules/1"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 23477
-          line: 259
+          offset: 23722
+          line: 263
           column: 1
         end:
-          offset: 23732
-          line: 259
+          offset: 23977
+          line: 263
           column: 256
     - pointer: "/validation_rules/2"
       rule_id: "validate_composition_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 23733
-          line: 260
+          offset: 23978
+          line: 264
           column: 1
         end:
-          offset: 23983
-          line: 260
+          offset: 24228
+          line: 264
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 23984
-          line: 261
+          offset: 24229
+          line: 265
           column: 1
         end:
-          offset: 24162
-          line: 261
+          offset: 24407
+          line: 265
           column: 179
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 24163
-          line: 262
+          offset: 24408
+          line: 266
           column: 1
         end:
-          offset: 24384
-          line: 262
+          offset: 24629
+          line: 266
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "validate_electricity_context"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 24385
-          line: 263
+          offset: 24630
+          line: 267
           column: 1
         end:
-          offset: 24647
-          line: 263
+          offset: 24892
+          line: 267
           column: 263
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 24648
-          line: 264
+          offset: 24893
+          line: 268
           column: 1
         end:
-          offset: 24850
-          line: 264
+          offset: 25095
+          line: 268
           column: 203
     - pointer: "/validation_rules/7"
       rule_id: "validate_unresolved_identities"
       identity_kind: "explicit"
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 24851
-          line: 265
+          offset: 25096
+          line: 269
           column: 1
         end:
-          offset: 25077
-          line: 265
+          offset: 25322
+          line: 269
           column: 227
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5368"
+      unit_id: "normative_5365"
       source_span:
         start:
-          offset: 5368
+          offset: 5365
           line: 60
           column: 1
         end:
-          offset: 5389
+          offset: 5386
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5368"
+      unit_id: "normative_5365"
       source_span:
         start:
-          offset: 5417
+          offset: 5414
           line: 64
           column: 1
         end:
-          offset: 6439
+          offset: 6436
           line: 71
           column: 168
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_14423"
+      unit_id: "normative_14376"
       source_span:
         start:
-          offset: 14423
-          line: 212
+          offset: 14376
+          line: 214
           column: 1
         end:
-          offset: 14463
-          line: 212
+          offset: 14416
+          line: 214
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23133"
+      unit_id: "normative_23378"
       source_span:
         start:
-          offset: 23133
-          line: 254
+          offset: 23378
+          line: 258
           column: 1
         end:
-          offset: 23155
-          line: 254
+          offset: 23400
+          line: 258
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -849,5 +849,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:05a43282add94220800d2e4f000bdb919fe72d04eb4a4612872195d805afa69b"
-  generated_content_sha256: "sha256:56a365282350bbebcb93b28cc782cebce14799782cf8e8cff7bb42ba435092ef"
+    sha256: "sha256:95145d4c49320fb84f6393a4f493685a4dd013f3ccc13a3cb6266d0956a6a80c"
+  generated_content_sha256: "sha256:7a6fdeaf2cceb5e8b62480f005754eda9d96fba2c71ac13dd45078df98bf6d58"

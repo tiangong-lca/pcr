@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net saleable product"
   how_well: "Composition, form, dimensions, temper, surface and specification declared"
   how_long_or_cycle: "Reporting-period production campaign"
-  reference_flow_link: "Net factory-gate mass after internal returns and rejects"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -81,7 +81,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -101,7 +101,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -121,13 +121,13 @@ process_inventory:
           flow_ref:
             uuid: "e9c72b13-0d60-4d67-a1c9-b0c963ec62cf"
           property_unit: "Mass / kg"
-          description: "Record net conforming product mass after internal returns and rejects."
+          description: "Record net conforming product mass after internal returns and rejects. Output measurement — fixed reference amount."
           amount:
-            expression: "fixed reference amount"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -147,7 +147,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -168,24 +168,24 @@ dataset_production:
       flow_role: "material mass"
       record_type: "scale records"
       raw_fields: "time; grade; gross; tare; disposition"
-      collection_method: "calibrated scales"
+      collection_method: "calibrated scales. sum and normalize"
       unit: "kg"
       frequency: "each lot"
       temporal_coverage: "representative 12 months or disclosed campaign"
       site_scope: "included lines"
-      aggregation_rule: "sum and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration and reconciliation"
     - protocol_id: cp_energy
       process_id: "tin_semifabrication"
       flow_role: "electricity"
       record_type: "meter records"
       raw_fields: "meter; period; energy"
-      collection_method: "submeter or documented allocation"
+      collection_method: "submeter or documented allocation. subtract exclusions and normalize"
       unit: "kWh or MJ"
       frequency: "monthly"
       temporal_coverage: "production period"
       site_scope: "included equipment"
-      aggregation_rule: "subtract exclusions and normalize"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices and meter checks"
   calculation_rules:
     - id: normalize
@@ -225,19 +225,19 @@ data_sources:
     used_for: "Verified original product identity text"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:563aee1c9e5b6622751547957fefb5bb0f6f3e8542726dcc70c71812fbfce19e"
+  source_sha256: "sha256:bf103066223e413d616520f0b99c28078991369d6e94211a5d0dcbdb2571a07d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_2176"
+    - unit_id: "normative_2216"
       family: "system_boundary"
       span:
         start:
-          offset: 2176
-          line: 41
+          offset: 2216
+          line: 43
           column: 1
         end:
-          offset: 2995
-          line: 55
+          offset: 3035
+          line: 57
           column: 1
       markdown: "## 5. System Boundary\n### Boundary Abstraction\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received refined tin or declared tin-alloy feedstock |\n| starting_condition_role | Upstream production represented by linked input datasets |\n| product_classification_scope | Covered solid semi-finished forms |\n| recursive_input_rule | Record same-category off-site feedstock once; internal scrap does not cross the boundary |\n| upstream_dataset_requirement | Representative datasets for purchased inputs |\n| disclosure | Declare route, alloy, internal scrap loop and surface treatment |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground system | Include on-site forming and finishing; exclude use and end-of-life. | `un-cpc-3-0-structure-2025` |\n"
       headings:
@@ -256,12 +256,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 2176
-              line: 41
+              offset: 2216
+              line: 43
               column: 1
             end:
-              offset: 2197
-              line: 41
+              offset: 2237
+              line: 43
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -276,16 +276,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_5746"
+    - unit_id: "normative_5830"
       family: "allocation"
       span:
         start:
-          offset: 5746
-          line: 117
+          offset: 5830
+          line: 121
           column: 1
         end:
-          offset: 6000
-          line: 121
+          offset: 6084
+          line: 125
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | shared production | Subdivide first; allocate residual shared burdens by net mass and disclose sensitivity. |  |\n"
       headings:
@@ -304,12 +304,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5746
-              line: 117
+              offset: 5830
+              line: 121
               column: 1
             end:
-              offset: 5786
-              line: 117
+              offset: 5870
+              line: 121
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -324,16 +324,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_7374"
+    - unit_id: "normative_7650"
       family: "validation"
       span:
         start:
-          offset: 7374
-          line: 135
+          offset: 7650
+          line: 141
           column: 1
         end:
-          offset: 7659
-          line: 140
+          offset: 7935
+          line: 146
           column: 1
       markdown: "## 9. Validation Rules\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference` | reference flow | Require 1 kg and all qualifiers. |  |\n| `validate_inventory` | inventory | Require atomic flows, UUID status, aligned periods and mass balance. |  |\n"
       headings:
@@ -352,12 +352,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7374
-              line: 135
+              offset: 7650
+              line: 141
               column: 1
             end:
-              offset: 7396
-              line: 135
+              offset: 7672
+              line: 141
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -376,103 +376,103 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_2176"
+      unit_id: "normative_2216"
       source_span:
         start:
-          offset: 2847
-          line: 54
+          offset: 2887
+          line: 56
           column: 1
         end:
-          offset: 2994
-          line: 54
+          offset: 3034
+          line: 56
           column: 148
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_5746"
+      unit_id: "normative_5830"
       source_span:
         start:
-          offset: 5858
-          line: 120
+          offset: 5942
+          line: 124
           column: 1
         end:
-          offset: 5999
-          line: 120
+          offset: 6083
+          line: 124
           column: 142
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_7374"
+      unit_id: "normative_7650"
       source_span:
         start:
-          offset: 7468
-          line: 138
+          offset: 7744
+          line: 144
           column: 1
         end:
-          offset: 7547
-          line: 138
+          offset: 7823
+          line: 144
           column: 80
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_7374"
+      unit_id: "normative_7650"
       source_span:
         start:
-          offset: 7548
-          line: 139
+          offset: 7824
+          line: 145
           column: 1
         end:
-          offset: 7658
-          line: 139
+          offset: 7934
+          line: 145
           column: 111
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_2176"
+      unit_id: "normative_2216"
       source_span:
         start:
-          offset: 2176
-          line: 41
-          column: 1
-        end:
-          offset: 2197
-          line: 41
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_2176"
-      source_span:
-        start:
-          offset: 2223
+          offset: 2216
           line: 43
           column: 1
         end:
-          offset: 2774
-          line: 50
+          offset: 2237
+          line: 43
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_2216"
+      source_span:
+        start:
+          offset: 2263
+          line: 45
+          column: 1
+        end:
+          offset: 2814
+          line: 52
           column: 81
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5746"
+      unit_id: "normative_5830"
       source_span:
         start:
-          offset: 5746
-          line: 117
+          offset: 5830
+          line: 121
           column: 1
         end:
-          offset: 5786
-          line: 117
+          offset: 5870
+          line: 121
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7374"
+      unit_id: "normative_7650"
       source_span:
         start:
-          offset: 7374
-          line: 135
+          offset: 7650
+          line: 141
           column: 1
         end:
-          offset: 7396
-          line: 135
+          offset: 7672
+          line: 141
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -481,5 +481,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:563aee1c9e5b6622751547957fefb5bb0f6f3e8542726dcc70c71812fbfce19e"
-  generated_content_sha256: "sha256:314811f575f52343c847fc9b893255225726be28f9607ffbfa2b5e1add556dbb"
+    sha256: "sha256:bf103066223e413d616520f0b99c28078991369d6e94211a5d0dcbdb2571a07d"
+  generated_content_sha256: "sha256:19f693a7ee0983ff5fb0850129fd5ed757292b1169ca0fb1ea7ee62c7ab6bbe5"

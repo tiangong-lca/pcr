@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 粗棉籽油 |
 | How well | 在油厂门口计量的已澄清未精炼油；数据集应披露水分、不溶性杂质和残留溶剂状态，不得假定其符合精炼油规格 |
 | How long or cycle | 前景数据所代表的一个生产核算期，通常为一个连续生产期或年度 |
-| reference_flow_link | 按已声明路线萃油并澄清后可出厂的 1 kg 粗棉籽油 |
+| reference_flow_link | `crude_cottonseed_oil_reference` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 粗棉籽油 — Tiangong UUID 未解析 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 萃取路线；直接萃取、膨化或预榨配置；棉籽接收状态和水分基准；产品水分和不溶性杂质基准；残留溶剂状态；地理范围；技术和设备年代；报告期；联产品处理和分配选择；溶剂回收配置；外购或场内蒸汽/热；废水处理边界 |
 
 构建前景数据包时，`必需限定信息` 中的每一项都应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。限定信息缺失时，参考流定义不完整。
+
+产品及交付条件　按已声明路线萃油并澄清后可出厂的 1 kg 粗棉籽油
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按校准地磅或秤记录的净接收质量，仅对有单独记录的退货作调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_seed_preparation_records`
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：棉籽预处理过程的计量或分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_seed_preparation_records`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测棉短绒干质量或生产态质量，并声明基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_seed_preparation_records`
@@ -159,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向和水分基准计量的棉籽壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_seed_preparation_records`
@@ -176,7 +178,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往已声明处理或处置去向的实测杂质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_seed_preparation_records`
@@ -193,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟道监测量加有记录的预处理无组织排放估算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
@@ -214,7 +216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从脱壳到调质的内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -229,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：调质、压片、蒸炒及已声明膨化过程的计量或分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -244,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仪表或批次记录的加水量，不包括单独记录的回用冷凝水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -259,7 +261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送入调质器或蒸炒设备的计量蒸汽；不用蒸汽时标为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -282,7 +284,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往压榨或萃取的内部转移质量，包括已声明的膨化处理
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -307,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入压榨机的内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
@@ -322,7 +324,7 @@ sync_with: pcr.en-US.md
 - 数量规则：压榨过程的计量或设备分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
@@ -345,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开压榨和相关筛分设备的实测油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
@@ -360,7 +362,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向分开的实测压榨饼质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
@@ -385,7 +387,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从调质进入萃取器的内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
@@ -400,7 +402,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从压榨转入萃取器的内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
@@ -415,7 +417,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购量加期初库存减期末库存，并与回收量和损失核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance_records`
@@ -430,7 +432,7 @@ sync_with: pcr.en-US.md
 - 数量规则：萃取过程的计量或设备分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
@@ -453,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或按质量平衡计算的混合油转移质量和组成
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_extraction_records`
@@ -468,7 +470,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测萃取器固体输出及取样溶剂含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
@@ -487,7 +489,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测有组织排放加设备泄漏估算，并与场址溶剂平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance_records`
@@ -508,7 +510,7 @@ sync_with: pcr.en-US.md
 - 数量规则：核对后的内部转移质量和油/己烷组成
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_desolventizing_records`
@@ -523,7 +525,7 @@ sync_with: pcr.en-US.md
 - 数量规则：核对后的内部转移质量和残留溶剂含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_desolventizing_records`
@@ -538,7 +540,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往脱溶和汽提过程的计量蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_desolventizing_records`
@@ -553,7 +555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：脱溶、汽提、干燥、冷却和溶剂回收的计量或设备分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_desolventizing_records`
@@ -576,7 +578,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移点实测的汽提后粗油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_desolventizing_records`
@@ -591,7 +593,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按销售或使用去向计量的棉籽粕质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_desolventizing_records`
@@ -608,7 +610,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量废水质量及实测己烷含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -625,7 +627,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测和计算排放并与场址溶剂平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance_records`
@@ -646,7 +648,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从压榨过程核对后的内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_records`
@@ -661,7 +663,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从脱溶汽提过程核对后的内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_records`
@@ -676,7 +678,7 @@ sync_with: pcr.en-US.md
 - 数量规则：粗油澄清和转移过程的计量或设备分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_records`
@@ -691,7 +693,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入澄清设备或油接触清洗的计量用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_records`
@@ -706,7 +708,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按粗棉籽油生产线分摊的领用或采购记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_records`
@@ -724,12 +726,14 @@ sync_with: pcr.en-US.md
 
 记录澄清后、任何精炼步骤之前的参考产品。
 
+产出计量　固定为 1 kg 参考输出；报告期可出厂产量归一化到该数量。
+
 - 选定流：粗棉籽油 — Tiangong UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定为 1 kg 参考输出；报告期可出厂产量归一化到该数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 采集协议：`cp_clarification_records`
@@ -744,7 +748,7 @@ sync_with: pcr.en-US.md
 - 数量规则：回配棉籽粕、回收、出售、处理或处置的实测油脚质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_records`
@@ -761,7 +765,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放质量，并记录去向及油和固体含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -784,7 +788,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测燃料量按有记录的低位热值换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_generation_records`
@@ -799,7 +803,7 @@ sync_with: pcr.en-US.md
 - 数量规则：储罐或采购记录按期初、期末库存修正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_generation_records`
@@ -814,7 +818,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量锅炉补水量扣除返回冷凝水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_generation_records`
@@ -829,7 +833,7 @@ sync_with: pcr.en-US.md
 - 数量规则：锅炉房计量或设备分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_generation_records`
@@ -852,7 +856,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量总产汽量扣除排污和输配损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_generation_records`
@@ -866,12 +870,14 @@ sync_with: pcr.en-US.md
 
 记录场内燃料燃烧释放的化石二氧化碳。
 
+原始记录基准　每 1 kg 粗棉籽油。
+
 - 选定流：二氧化碳，化石，排入空气 — Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：直接监测或根据采集燃料量和有记录的碳因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
@@ -881,12 +887,14 @@ sync_with: pcr.en-US.md
 
 记录实际锅炉或直接加热器释放的一氧化碳。
 
+原始记录基准　每 1 kg 粗棉籽油。
+
 - 选定流：一氧化碳，排入空气 — Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或根据采集燃料量和有记录的设备特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
@@ -896,12 +904,14 @@ sync_with: pcr.en-US.md
 
 记录实际锅炉或直接加热器释放的氮氧化物。
 
+原始记录基准　每 1 kg 粗棉籽油。
+
 - 选定流：氮氧化物，排入空气 — Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或根据采集燃料量和有记录的设备特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
@@ -911,12 +921,14 @@ sync_with: pcr.en-US.md
 
 按实际燃料硫含量记录二氧化硫；只有证明未燃烧含硫燃料时才可标为不适用。
 
+原始记录基准　每 1 kg 粗棉籽油。
+
 - 选定流：二氧化硫，排入空气 — Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或根据采集燃料量和硫含量进行硫平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
@@ -926,12 +938,14 @@ sync_with: pcr.en-US.md
 
 记录场内锅炉或直接加热器经控制后的颗粒物排放。
 
+原始记录基准　每 1 kg 粗棉籽油。
+
 - 选定流：颗粒物，排入空气 — Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟道排放或根据采集燃料量和有记录的设备特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
@@ -952,7 +966,7 @@ sync_with: pcr.en-US.md
 - 数量规则：废水处理计量或设备分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -969,7 +983,7 @@ sync_with: pcr.en-US.md
 - 数量规则：核对后的内部转移质量和污染物负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -984,7 +998,7 @@ sync_with: pcr.en-US.md
 - 数量规则：核对后的内部转移质量和污染物负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -1007,7 +1021,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排水质量或体积，并记录密度基准和污染物浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -1022,7 +1036,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测污泥质量、干固体比例和处理去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棉籽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -1041,22 +1055,24 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_seed_preparation_records` | `seed_preparation` | 棉籽、电力、棉短绒、棉籽壳、杂质 | 地磅、秤、仪表、生产日志 | 接收质量；水分；杂质；电量；短绒质量；壳质量；杂质质量 | 校准仪器和核对后的生产记录 | kg；kWh | 每车或每班，按月汇总 | 代表性连续生产期或至少 12 个月 | 服务于产品的全部预处理设备 | 汇总外部流并按质量核对籽仁内部转移 | 校准证书；磅单；仪表映射；核对表 |
-| `cp_conditioning_records` | `conditioning_flaking` | 籽仁、水、蒸汽、电力 | 转移秤、流量计、蒸汽表、电表、批次日志 | 进出料质量；水分；水；蒸汽；电力；膨化状态 | 直接计量或有记录的设备分摊 | kg；kWh | 每班或每批 | 与参考产品相同报告期 | 全部调质、压片、蒸炒和膨化设备 | 按声明路线汇总并核对内部转移 | 仪表校准；运行日志；水分检测 |
-| `cp_pressing_records` | `mechanical_pressing` | 压榨进料、电力、油、饼 | 秤、电表、压榨日志 | 进料质量；电力；压榨油；饼质量；饼去向 | 直接测量或有记录的设备分摊 | kg；kWh | 每班或每批 | 路线运行期 | 服务于声明路线的全部压榨设备 | 仅汇总压榨运行期间 | 秤校准；压榨日志；质量平衡 |
-| `cp_extraction_records` | `hexane_extraction` | 萃取进料、电力、混合油、含溶剂粕 | 转移计量、电表、组成取样 | 各路线进料；电力；混合油质量和组成；粕质量和溶剂含量 | 直接测量和实验室取样 | kg；kWh；质量分数 | 每班或每批 | 溶剂路线运行期 | 萃取器及分配的辅助设备 | 核对油、固体、水和溶剂转移 | 仪表校准；实验方法；溶剂平衡 |
-| `cp_desolventizing_records` | `desolventizing_stripping` | 混合油、粕、蒸汽、电力、粗油、粕产品 | 转移秤、蒸汽表、电表、实验室样品 | 内部输入；蒸汽；电力；粗油；粕；水分；残留溶剂 | 直接测量和实验室取样 | kg；kWh；质量分数 | 每班或每批 | 溶剂路线运行期 | 蒸发器、汽提塔、脱溶蒸脱机、干燥冷却和冷凝设备 | 汇总路线运行并核对内部转移 | 校准；实验室 QA；生产平衡 |
-| `cp_solvent_balance_records` | `hexane_extraction`; `desolventizing_stripping` | 补充己烷和空气排放 | 储罐液位、采购、流量计、烟道测试、泄漏巡检 | 期初库存；采购；期末库存；回收己烷；夹带溶剂；废水溶剂；有组织排放；无组织估算 | 测量支持的场址溶剂质量平衡 | kg | 日或月平衡，年度核对 | 完整溶剂路线报告期 | 全部溶剂储存、使用和回收设备 | 采购加期初减期末及各项转移得到损失，并披露不确定性 | 储罐校准；采购记录；烟道测试；泄漏巡检；闭合误差 |
-| `cp_clarification_records` | `crude_oil_clarification` | 油转移、参考产品、电力、水、清洗剂、油脚 | 储罐或秤记录、仪表、领用日志、实验室检测 | 进油；可出厂粗油；电力；水；清洗剂；油脚；水分；不溶性杂质；残留溶剂 | 直接测量和代表性取样 | kg；kWh；质量分数 | 每批或每班 | 完整产品报告期 | 澄清、过滤、储罐和分配的清洗 | 将进油与粗油、油脚、废水和库存变化核对 | 储罐校准；实验室 QA；清洗领用记录；质量平衡 |
-| `cp_heat_generation_records` | `onsite_heat_generation` | 燃料、给水、电力、蒸汽 | 燃料表或储罐、发票、水表、电表、蒸汽表 | 天然气；燃料油；低位热值；水；电力；蒸汽；冷凝水返回；排污 | 直接测量和库存核对 | MJ；kg；kWh | 日或月 | 完整报告期 | 服务前景生产的场内锅炉和直接加热器 | 可行时先按计量细分再分配 | 仪表校准；燃料证书；锅炉日志；蒸汽平衡 |
-| `cp_combustion_emission_records` | `onsite_heat_generation` | 燃烧排放 | 烟道监测或燃料特定计算 | 燃料量；碳硫含量；烟气浓度和流量；运行小时；排放因子 | 直接监测或基于采集活动数据的有记录计算 | kg | 许可证或监测频率并年度汇总 | 完整报告期 | 范围内每台锅炉或直接加热器 | 汇总实测/计算排放且不重复 | 烟道测试；燃料分析；计算工作簿 |
-| `cp_wastewater_records` | `desolventizing_stripping`; `crude_oil_clarification` | 废水 | 流量计、储罐记录、实验室分析 | 流量；油脂；悬浮固体；适用时己烷；去向 | 连续或批次流量测量和代表性取样 | kg 或 m3；浓度 | 每日或每批 | 完整运行期 | 范围内全部废水源 | 按来源和去向汇总质量及污染负荷 | 流量计校准；样品流转；实验室 QA |
-| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | 处理排水、电力、污泥 | 进出水表、电表、污泥秤、实验室检测 | 进水；出水；电力；污泥质量；干固体；污染物浓度；去向 | 直接测量和实验室分析 | kg；m3；kWh；浓度 | 日、批次或许可证频率 | 完整处理运行期 | 场内废水处理站 | 核对进水、出水、污泥、蒸发和库存变化 | 校准；许可证报告；实验室 QA；处理平衡 |
-| `cp_air_emission_records` | `seed_preparation` | 工艺粉尘 | 烟道测试、袋滤器/旋风监控、无组织巡检 | 浓度；气量；运行时间；控制状态；无组织估算 | 直接监测和有记录计算 | kg | 按监测频率并年度汇总 | 完整运行期 | 分配给本 PCR 的接收、清理、脱绒、脱壳和粕处理 | 按源汇总受控和无组织排放 | 烟道测试；控制设备检查；计算工作簿 |
+| `cp_seed_preparation_records` | `seed_preparation` | 棉籽、电力、棉短绒、棉籽壳、杂质 | 地磅、秤、仪表、生产日志 | 接收质量；水分；杂质；电量；短绒质量；壳质量；杂质质量 | 校准仪器和核对后的生产记录。汇总外部流并按质量核对籽仁内部转移 | kg；kWh | 每车或每班，按月汇总 | 代表性连续生产期或至少 12 个月 | 服务于产品的全部预处理设备 | 每 1 kg 参考流 | 校准证书；磅单；仪表映射；核对表 |
+| `cp_conditioning_records` | `conditioning_flaking` | 籽仁、水、蒸汽、电力 | 转移秤、流量计、蒸汽表、电表、批次日志 | 进出料质量；水分；水；蒸汽；电力；膨化状态 | 直接计量或有记录的设备分摊。按声明路线汇总并核对内部转移 | kg；kWh | 每班或每批 | 与参考产品相同报告期 | 全部调质、压片、蒸炒和膨化设备 | 每 1 kg 参考流 | 仪表校准；运行日志；水分检测 |
+| `cp_pressing_records` | `mechanical_pressing` | 压榨进料、电力、油、饼 | 秤、电表、压榨日志 | 进料质量；电力；压榨油；饼质量；饼去向 | 直接测量或有记录的设备分摊。仅汇总压榨运行期间 | kg；kWh | 每班或每批 | 路线运行期 | 服务于声明路线的全部压榨设备 | 每 1 kg 参考流 | 秤校准；压榨日志；质量平衡 |
+| `cp_extraction_records` | `hexane_extraction` | 萃取进料、电力、混合油、含溶剂粕 | 转移计量、电表、组成取样 | 各路线进料；电力；混合油质量和组成；粕质量和溶剂含量 | 直接测量和实验室取样。核对油、固体、水和溶剂转移 | kg；kWh；质量分数 | 每班或每批 | 溶剂路线运行期 | 萃取器及分配的辅助设备 | 每 1 kg 参考流 | 仪表校准；实验方法；溶剂平衡 |
+| `cp_desolventizing_records` | `desolventizing_stripping` | 混合油、粕、蒸汽、电力、粗油、粕产品 | 转移秤、蒸汽表、电表、实验室样品 | 内部输入；蒸汽；电力；粗油；粕；水分；残留溶剂 | 直接测量和实验室取样。汇总路线运行并核对内部转移 | kg；kWh；质量分数 | 每班或每批 | 溶剂路线运行期 | 蒸发器、汽提塔、脱溶蒸脱机、干燥冷却和冷凝设备 | 每 1 kg 参考流 | 校准；实验室 QA；生产平衡 |
+| `cp_solvent_balance_records` | `hexane_extraction`; `desolventizing_stripping` | 补充己烷和空气排放 | 储罐液位、采购、流量计、烟道测试、泄漏巡检 | 期初库存；采购；期末库存；回收己烷；夹带溶剂；废水溶剂；有组织排放；无组织估算 | 测量支持的场址溶剂质量平衡。采购加期初减期末及各项转移得到损失，并披露不确定性 | kg | 日或月平衡，年度核对 | 完整溶剂路线报告期 | 全部溶剂储存、使用和回收设备 | 每 1 kg 参考流 | 储罐校准；采购记录；烟道测试；泄漏巡检；闭合误差 |
+| `cp_clarification_records` | `crude_oil_clarification` | 油转移、参考产品、电力、水、清洗剂、油脚 | 储罐或秤记录、仪表、领用日志、实验室检测 | 进油；可出厂粗油；电力；水；清洗剂；油脚；水分；不溶性杂质；残留溶剂 | 直接测量和代表性取样。将进油与粗油、油脚、废水和库存变化核对 | kg；kWh；质量分数 | 每批或每班 | 完整产品报告期 | 澄清、过滤、储罐和分配的清洗 | 每 1 kg 参考流 | 储罐校准；实验室 QA；清洗领用记录；质量平衡 |
+| `cp_heat_generation_records` | `onsite_heat_generation` | 燃料、给水、电力、蒸汽 | 燃料表或储罐、发票、水表、电表、蒸汽表 | 天然气；燃料油；低位热值；水；电力；蒸汽；冷凝水返回；排污 | 直接测量和库存核对。可行时先按计量细分再分配 | MJ；kg；kWh | 日或月 | 完整报告期 | 服务前景生产的场内锅炉和直接加热器 | 每 1 kg 参考流 | 仪表校准；燃料证书；锅炉日志；蒸汽平衡 |
+| `cp_combustion_emission_records` | `onsite_heat_generation` | 燃烧排放 | 烟道监测或燃料特定计算 | 燃料量；碳硫含量；烟气浓度和流量；运行小时；排放因子 | 直接监测或基于采集活动数据的有记录计算。汇总实测/计算排放且不重复 | kg | 许可证或监测频率并年度汇总 | 完整报告期 | 范围内每台锅炉或直接加热器 | 每 1 kg 参考流 | 烟道测试；燃料分析；计算工作簿 |
+| `cp_wastewater_records` | `desolventizing_stripping`; `crude_oil_clarification` | 废水 | 流量计、储罐记录、实验室分析 | 流量；油脂；悬浮固体；适用时己烷；去向 | 连续或批次流量测量和代表性取样。按来源和去向汇总质量及污染负荷 | kg 或 m3；浓度 | 每日或每批 | 完整运行期 | 范围内全部废水源 | 每 1 kg 参考流 | 流量计校准；样品流转；实验室 QA |
+| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | 处理排水、电力、污泥 | 进出水表、电表、污泥秤、实验室检测 | 进水；出水；电力；污泥质量；干固体；污染物浓度；去向 | 直接测量和实验室分析。核对进水、出水、污泥、蒸发和库存变化 | kg；m3；kWh；浓度 | 日、批次或许可证频率 | 完整处理运行期 | 场内废水处理站 | 每 1 kg 参考流 | 校准；许可证报告；实验室 QA；处理平衡 |
+| `cp_air_emission_records` | `seed_preparation` | 工艺粉尘 | 烟道测试、袋滤器/旋风监控、无组织巡检 | 浓度；气量；运行时间；控制状态；无组织估算 | 直接监测和有记录计算。按源汇总受控和无组织排放 | kg | 按监测频率并年度汇总 | 完整运行期 | 分配给本 PCR 的接收、清理、脱绒、脱壳和粕处理 | 每 1 kg 参考流 | 烟道测试；控制设备检查；计算工作簿 |
 
 ### 计算规则
 

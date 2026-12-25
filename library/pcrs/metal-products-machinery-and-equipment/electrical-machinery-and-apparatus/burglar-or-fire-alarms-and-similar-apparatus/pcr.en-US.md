@@ -39,7 +39,7 @@ Excluded are parts sold only as parts; generic bells, sirens, indicator panels, 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Burglar or fire alarms and similar apparatus `2f2aac87-87f8-49da-bb7f-87bb4a532eba` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,7 +98,7 @@ Record the mass of each purchased populated printed circuit board that enters th
 - Amount rule: Measured net mass of populated printed circuit board assemblies consumed in conforming production, adjusted for inventory change and segregated rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -113,7 +113,7 @@ Record ABS granulate when the enclosure or another ABS part is moulded at the re
 - Amount rule: Measured ABS granulate issued to product-specific moulding, less documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -128,7 +128,7 @@ Record cold-rolled steel sheet used for an enclosure, bracket, shield, or mounti
 - Amount rule: Measured cold-rolled steel sheet issued to the product, less documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -143,7 +143,7 @@ Record aluminium sheet used for an enclosure, bracket, heat spreader, or mountin
 - Amount rule: Measured aluminium sheet issued to the product, less documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -158,7 +158,7 @@ Record uninsulated copper wire used in internal conductors, coils, or terminals 
 - Amount rule: Measured copper-wire mass issued to the product, less documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -173,7 +173,7 @@ Record each lithium primary battery shipped with the product or prescribed as an
 - Amount rule: Product-specific measured mass of lithium primary batteries supplied or prescribed for the declared reference service life
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -188,7 +188,7 @@ Record purchased electricity consumed by on-site forming, assembly, firmware loa
 - Amount rule: Metered or invoice-reconciled manufacturing electricity allocated to the reference product and converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_electricity`
@@ -203,7 +203,7 @@ Record the corrugated-board box delivered with the product as primary or seconda
 - Amount rule: Measured mass of corrugated-board boxes consumed for conforming packaged product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -218,7 +218,7 @@ Record low-density polyethylene film used to wrap, bag, or group the finished pr
 - Amount rule: Measured mass of PE-LD film consumed for conforming packaged product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_inputs`
@@ -236,12 +236,14 @@ Record low-density polyethylene film used to wrap, bag, or group the finished pr
 
 This is the quantitative reference output after final inspection and packaging. Product-only mass and packaging mass must also be retained as separate raw records.
 
+Output measurement — 1 kg of conforming packaged reference product by definition.
+
 - Selected flow: Burglar or fire alarms and similar apparatus `2f2aac87-87f8-49da-bb7f-87bb4a532eba`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg of conforming packaged reference product by definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -257,7 +259,7 @@ Record populated printed circuit boards rejected or damaged at the manufacturing
 - Amount rule: Measured mass of segregated rejected populated boards leaving the foreground site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -272,7 +274,7 @@ Record segregated ABS sprues, runners, offcuts, and rejected ABS parts leaving t
 - Amount rule: Measured mass of segregated ABS waste transferred off site, net of documented internal regrind returned to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -287,7 +289,7 @@ Record segregated steel offcuts and rejected steel parts generated by the declar
 - Amount rule: Measured mass of segregated post-industrial steel scrap leaving the foreground site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -302,7 +304,7 @@ Record segregated aluminium sheet offcuts and rejected aluminium parts generated
 - Amount rule: Measured mass of segregated aluminium scrap leaving the foreground site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -317,7 +319,7 @@ Record segregated uninsulated copper-wire offcuts and rejected copper parts gene
 - Amount rule: Measured mass of segregated copper scrap leaving the foreground site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -332,7 +334,7 @@ Record corrugated-cardboard packaging waste generated before the finished produc
 - Amount rule: Measured mass of segregated cardboard packaging waste leaving the foreground site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -347,7 +349,7 @@ Record segregated low-density polyethylene film waste generated from incoming co
 - Amount rule: Measured mass of segregated PE-LD film waste leaving the foreground site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged alarm apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -367,13 +369,15 @@ No direct elementary flow is prescribed for the common assembly route. Record an
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_material_inputs` | `alarm_apparatus_manufacturing` | Material, purchased-subassembly, battery, accessory, and packaging inputs | BOM, purchase/issue records, supplier declarations, and verified mass measurements | model; revision; lot; flow identity; supplier; material or component specification; gross issue; return to stock; item count; measured net mass; recycled content; supplied or prescribed status | Reconcile current product BOM with warehouse issues and returns; weigh representative items when records are count-based; retain supplier evidence | kg and item count before conversion | Per production lot with at least annual reconciliation | Prefer a continuous 12-month representative period; justify shorter or abnormal periods | Every manufacturing and packaging site contributing to the reference flow | Sum net consumed mass by exact flow and allocate only shared records according to section 7, then divide by conforming packaged output mass | Approved BOM revision; calibrated scale records; stock reconciliation; supplier specification; exception log |
-| `cp_manufacturing_electricity` | `alarm_apparatus_manufacturing` | Manufacturing electricity | Submeter, machine meter, or invoice-reconciled energy record | meter id; reading start/end; kWh; production line; operating period; product mix; downtime; allocation driver; renewable contract attributes | Prefer product-line or equipment submetering; otherwise reconcile facility invoices to attributable manufacturing loads and documented allocation | kWh and MJ | Monthly or finer | Representative 12-month period where available | All sites performing included forming, assembly, testing, and packaging | Sum attributable kWh, allocate shared use under section 7, multiply by 3.6 MJ/kWh, and divide by conforming packaged output mass | Meter calibration; invoice reconciliation; production log; allocation worksheet |
-| `cp_output_and_waste_mass` | `alarm_apparatus_manufacturing` | Conforming output and segregated manufacturing waste | Production count and mass records, reject logs, waste transfer notes, and weigh tickets | model; lot; conforming count; product-only mass; packaging mass; waste type; hazardous status; gross/tare/net mass; internal rework or regrind; destination; treatment route | Weigh conforming products and each segregated waste stream; exclude documented internal loops from external waste outputs | kg | Per lot for output and at each waste transfer | Same reporting period as material and electricity records | Every included manufacturing site and contracted treatment-bound transfer | Sum conforming packaged mass and each external waste flow separately; normalize to 1 kg conforming packaged output | Calibrated scale; reject disposition; waste-transfer certificate; mass-balance reconciliation |
+| `cp_bom_material_inputs` | `alarm_apparatus_manufacturing` | Material, purchased-subassembly, battery, accessory, and packaging inputs | BOM, purchase/issue records, supplier declarations, and verified mass measurements | model; revision; lot; flow identity; supplier; material or component specification; gross issue; return to stock; item count; measured net mass; recycled content; supplied or prescribed status | Reconcile current product BOM with warehouse issues and returns; weigh representative items when records are count-based; retain supplier evidence. Sum net consumed mass by exact flow and allocate only shared records according to section 7, then divide by conforming packaged output mass | kg and item count before conversion | Per production lot with at least annual reconciliation | Prefer a continuous 12-month representative period; justify shorter or abnormal periods | Every manufacturing and packaging site contributing to the reference flow | per 1 kg reference flow | Approved BOM revision; calibrated scale records; stock reconciliation; supplier specification; exception log |
+| `cp_manufacturing_electricity` | `alarm_apparatus_manufacturing` | Manufacturing electricity | Submeter, machine meter, or invoice-reconciled energy record | meter id; reading start/end; kWh; production line; operating period; product mix; downtime; allocation driver; renewable contract attributes | Prefer product-line or equipment submetering; otherwise reconcile facility invoices to attributable manufacturing loads and documented allocation. Sum attributable kWh, allocate shared use under section 7, multiply by 3.6 MJ/kWh, and divide by conforming packaged output mass | kWh and MJ | Monthly or finer | Representative 12-month period where available | All sites performing included forming, assembly, testing, and packaging | per 1 kg reference flow | Meter calibration; invoice reconciliation; production log; allocation worksheet |
+| `cp_output_and_waste_mass` | `alarm_apparatus_manufacturing` | Conforming output and segregated manufacturing waste | Production count and mass records, reject logs, waste transfer notes, and weigh tickets | model; lot; conforming count; product-only mass; packaging mass; waste type; hazardous status; gross/tare/net mass; internal rework or regrind; destination; treatment route | Weigh conforming products and each segregated waste stream; exclude documented internal loops from external waste outputs. Sum conforming packaged mass and each external waste flow separately; normalize to 1 kg conforming packaged output | kg | Per lot for output and at each waste transfer | Same reporting period as material and electricity records | Every included manufacturing site and contracted treatment-bound transfer | per 1 kg reference flow | Calibrated scale; reject disposition; waste-transfer certificate; mass-balance reconciliation |
 
 ### Calculation Rules
 

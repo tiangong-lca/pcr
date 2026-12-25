@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of conforming finished apparatus at the producer gate."
   how_well: "Passes the manufacturer's declared recording and/or playback function and applicable electrical, acoustic, storage/media, control, and safety acceptance tests; the tested functions and acceptance criteria are disclosed."
   how_long_or_cycle: "One producer-gate delivery of finished apparatus; design life, warranty, expected service life, duty cycle, and replacement assumptions are declared separately when use or life-cycle results are reported."
-  reference_flow_link: "Output row finished_apparatus of process final_test_packaging."
+  reference_flow_link: "finished_apparatus"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -67,7 +67,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Prefer supplier-specific component data. Otherwise select secondary data matching component technology, material, geography, time, and production route, and disclose every mismatch and cut-off."
   disclosure: "Declare sites, assembly depth, purchased-versus-made component groups, product subtype, included accessories, BOM coverage, test boundary, packaging, yield, allocation, use profile if any, end-of-life scenario if any, and data gaps."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Sound recording or reproducing apparatus"
     uuid: "cf3287f1-47c4-472c-86ab-a9e5ac93a858"
@@ -194,7 +194,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -213,7 +213,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -232,7 +232,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -251,7 +251,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -270,7 +270,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -290,7 +290,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -309,7 +309,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -328,7 +328,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -348,7 +348,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -371,7 +371,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -392,14 +392,14 @@ process_inventory:
           name: "Product-specific released component-set intermediate flow"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the released component set consumed in electronics, mechanical, drive, storage, display/control, battery/power, and enclosure integration."
+          description: "Record the released component set consumed in electronics, mechanical, drive, storage, display/control, battery/power, and enclosure integration. Source basis — per kg assembled apparatus output."
           amount:
             expression: "Measured transfer mass from released_component_set, adjusted only for documented inventory changes."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg assembled apparatus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_materials
@@ -411,14 +411,14 @@ process_inventory:
           name: "Electricity supply matching the declared site, voltage level, geography, and reference period"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for board assembly when in scope, mechanical integration, cleaning, firmware loading, compressed-air generation allocated to the line, and supporting equipment."
+          description: "Record metered electricity for board assembly when in scope, mechanical integration, cleaning, firmware loading, compressed-air generation allocated to the line, and supporting equipment. Source basis — per kg assembled apparatus output."
           amount:
             expression: "Metered line electricity minus documented non-product loads, allocated under section 7 and divided by accepted assembled output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg assembled apparatus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_site_energy_output
@@ -430,14 +430,14 @@ process_inventory:
           name: "Substance- or product-specific assembly consumable flow"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record solders, adhesives, coatings, cleaning agents, lubricants, fasteners, process gases, and other consumables from purchase and issue records; do not hide material process losses in the finished BOM."
+          description: "Record solders, adhesives, coatings, cleaning agents, lubricants, fasteners, process gases, and other consumables from purchase and issue records; do not hide material process losses in the finished BOM. Source basis — per kg assembled apparatus output."
           amount:
             expression: "Issued quantity minus documented return to stock, normalized to accepted assembled output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg assembled apparatus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_materials
@@ -455,14 +455,14 @@ process_inventory:
           name: "Product-specific assembled-apparatus intermediate flow"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the mass of assembled apparatus transferred to configuration and final test, before final rejects and packaging."
+          description: "Record the mass of assembled apparatus transferred to configuration and final test, before final rejects and packaging. Source basis — per kg assembled apparatus output."
           amount:
             expression: "Measured accepted transfer mass at the assembly-to-test handoff."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg assembled apparatus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_output_yield
@@ -475,14 +475,14 @@ process_inventory:
           name: "Site-specific assembly waste flow by material, hazard class, and treatment route"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record board, component, metal, plastic, cable, battery, mixed electronic, and hazardous waste separately by measured mass and destination."
+          description: "Record board, component, metal, plastic, cable, battery, mixed electronic, and hazardous waste separately by measured mass and destination. Source basis — per kg assembled apparatus output."
           amount:
             expression: "Measured scrap and reject mass generated during the reporting period, net of documented reuse in the same process."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg assembled apparatus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -495,14 +495,14 @@ process_inventory:
           name: "Substance-specific elementary flow to air, water, or soil"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or permitted releases from soldering, cleaning, coating, or other in-scope assembly operations by substance and compartment. Do not report upstream emissions from purchased electricity or materials as direct foreground releases."
+          description: "Record measured or permitted releases from soldering, cleaning, coating, or other in-scope assembly operations by substance and compartment. Do not report upstream emissions from purchased electricity or materials as direct foreground releases. Source basis — per kg assembled apparatus output."
           amount:
             expression: "Measured release or documented engineering calculation for the reporting period, normalized to accepted assembled output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg assembled apparatus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emissions
@@ -524,7 +524,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -543,7 +543,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -562,7 +562,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -583,13 +583,13 @@ process_inventory:
           flow_ref:
             uuid: "cf3287f1-47c4-472c-86ab-a9e5ac93a858"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the conforming reference product after declared recording and/or playback, control, storage/media, power, and safety acceptance tests."
+          description: "This is the conforming reference product after declared recording and/or playback, control, storage/media, power, and safety acceptance tests. Output measurement — Measure conforming net output and normalize the published reference output to exactly 1 kg; retain unit count, average unit mass, subtype, and test pass records."
           amount:
-            expression: "Measure conforming net output and normalize the published reference output to exactly 1 kg; retain unit count, average unit mass, subtype, and test pass records."
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -608,7 +608,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -633,7 +633,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per declared service profile of the apparatus represented by 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -659,7 +659,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per declared reference period and apparatus lifetime"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -689,7 +689,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg conforming net finished apparatus placed on the market"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -714,7 +714,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg discarded apparatus entering treatment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -734,7 +734,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg discarded apparatus entering treatment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -774,108 +774,108 @@ dataset_production:
       flow_role: "All required component groups and released component set"
       record_type: "BOM, part master, supplier declaration, receipt, and weighing record"
       raw_fields: "product model/family; subtype qualifiers; part number; component group; material class; quantity; part mass; included accessory flag; battery chemistry/capacity/removability; supplier; origin; evidence revision"
-      collection_method: "Reconcile engineering BOM to production BOM and procurement receipts; weigh missing high-mass parts; record explicit zero or not applicable by group"
+      collection_method: "Reconcile engineering BOM to production BOM and procurement receipts; weigh missing high-mass parts; record explicit zero or not applicable by group. Sum quantity times verified part mass by component group; production-weight model variants only with disclosed production shares"
       unit: "kg and unit count"
       frequency: "Each material BOM revision and at least each reporting period"
       temporal_coverage: "Same models and production period as output"
       site_scope: "All sites supplying or assembling included components"
-      aggregation_rule: "Sum quantity times verified part mass by component group; production-weight model variants only with disclosed production shares"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM revision, scale calibration, supplier declaration, receipt reconciliation, and unresolved-mass log"
     - protocol_id: cp_assembly_materials
       process_id: "apparatus_assembly"
       flow_role: "Released components and assembly consumables"
       record_type: "Material issue, return, inventory, recipe, and transfer records"
       raw_fields: "material/part id; opening stock; issued amount; returned amount; closing stock; batch; line; output mass; date"
-      collection_method: "Use mass balance over the shortest complete production period; distinguish installed material, process loss, and returned stock"
+      collection_method: "Use mass balance over the shortest complete production period; distinguish installed material, process loss, and returned stock. Net issue = opening stock + receipts - closing stock - documented return; normalize to accepted output"
       unit: "kg"
       frequency: "Per batch or monthly, whichever gives reliable reconciliation"
       temporal_coverage: "Representative continuous production period, normally at least one month"
       site_scope: "Each included assembly site and line"
-      aggregation_rule: "Net issue = opening stock + receipts - closing stock - documented return; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Inventory ledger, issue tickets, transfer records, scales, and reconciliation residual"
     - protocol_id: cp_site_energy_output
       process_id: "apparatus_assembly_final_test_packaging"
       flow_role: "Assembly, test, finishing, and packaging electricity"
       record_type: "Submeter, equipment meter, runtime, and accepted-output records"
       raw_fields: "meter id; start/end reading; interval; voltage; electricity source; line; machine hours; test hours; non-product load; accepted/rejected output mass"
-      collection_method: "Prefer dedicated submeters; otherwise combine rated or measured equipment power with logged runtime and validate against site meter"
+      collection_method: "Prefer dedicated submeters; otherwise combine rated or measured equipment power with logged runtime and validate against site meter. Subtract documented out-of-scope loads; subdivide or allocate using section 7; divide by accepted output"
       unit: "kWh; h; kg"
       frequency: "Meter interval or batch; aggregate monthly"
       temporal_coverage: "Same period as material and output records"
       site_scope: "Each included site and shared utility system"
-      aggregation_rule: "Subtract documented out-of-scope loads; subdivide or allocate using section 7; divide by accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, photos/export, runtime logs, site-bill reconciliation, and allocation worksheet"
     - protocol_id: cp_product_output_yield
       process_id: "apparatus_assembly_final_test_packaging"
       flow_role: "Assembled transfer, conforming output, rejects, and rework"
       record_type: "Production, weighing, serial, test, rework, and shipment records"
       raw_fields: "product id; subtype; unit count; gross and net mass; accepted/rejected status; test result; rework loop; date; line"
-      collection_method: "Reconcile unit counts and measured masses across assembly, test, rework, reject, and shipment records"
+      collection_method: "Reconcile unit counts and measured masses across assembly, test, rework, reject, and shipment records. Sum only conforming net product in denominator; keep rework returns and outbound rejects separate"
       unit: "kg and unit count"
       frequency: "Per batch; aggregate monthly"
       temporal_coverage: "Same period as inputs and energy"
       site_scope: "Each included site and final-test route"
-      aggregation_rule: "Sum only conforming net product in denominator; keep rework returns and outbound rejects separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales, test logs, serial traceability, shipment record, and yield reconciliation"
     - protocol_id: cp_waste_records
       process_id: "component_supply_bom_apparatus_assembly_final_test_packaging"
       flow_role: "Packaging waste, assembly scrap, rejects, and treatment route"
       record_type: "Waste scale ticket, internal collection log, manifest, and contractor statement"
       raw_fields: "waste type; component group; hazard class; gross/tare/net mass; destination; recovery/disposal route; date; site"
-      collection_method: "Weigh segregated waste; for mixed waste use documented sorting study and disclose sampling uncertainty"
+      collection_method: "Weigh segregated waste; for mixed waste use documented sorting study and disclose sampling uncertainty. Sum net mass by waste type and destination; subtract documented same-process returns only"
       unit: "kg"
       frequency: "Each shipment, aggregated over reporting period"
       temporal_coverage: "Same period as production"
       site_scope: "Each included site and contracted first destination"
-      aggregation_rule: "Sum net mass by waste type and destination; subtract documented same-process returns only"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale tickets, legal manifests where applicable, contractor certificates, and mass reconciliation"
     - protocol_id: cp_direct_emissions
       process_id: "apparatus_assembly"
       flow_role: "Direct releases"
       record_type: "Continuous/periodic measurement, permit report, or engineering calculation"
       raw_fields: "substance; compartment; concentration; flow; duration; method; detection limit; control efficiency; date"
-      collection_method: "Use measured site releases where available; document equations and source parameters for engineering calculations"
+      collection_method: "Use measured site releases where available; document equations and source parameters for engineering calculations. Sum by substance and compartment; subdivide or allocate under section 7"
       unit: "kg by substance"
       frequency: "Per permit or measurement frequency, aligned to reporting period"
       temporal_coverage: "Same production period or justified representative period"
       site_scope: "Each included emitting operation and site"
-      aggregation_rule: "Sum by substance and compartment; subdivide or allocate under section 7"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Laboratory report, instrument calibration, permit filing, and calculation record"
     - protocol_id: cp_packaging_records
       process_id: "final_test_packaging"
       flow_role: "Outgoing packaging"
       record_type: "Packaging BOM, purchase, issue, and weighing records"
       raw_fields: "packaging id; material; quantity; item mass; recycled content; product model; shipment configuration"
-      collection_method: "Reconcile packaging BOM with issues and packed-unit counts; weigh representative items where supplier mass is absent"
+      collection_method: "Reconcile packaging BOM with issues and packed-unit counts; weigh representative items where supplier mass is absent. Sum quantity times item mass by material and packaging level"
       unit: "kg and unit count"
       frequency: "Each packaging revision and reporting period"
       temporal_coverage: "Same shipped-product period"
       site_scope: "All included final packing sites"
-      aggregation_rule: "Sum quantity times item mass by material and packaging level"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Packaging specification, scale record, issue ledger, and shipment reconciliation"
     - protocol_id: cp_mode_power_service
       process_id: "use_power_profile"
       flow_role: "Mode power, service hours, charging, and lifetime"
       record_type: "Laboratory measurement and declared scenario record"
       raw_fields: "exact model/variant; firmware; input voltage/frequency; power supply; battery state; mode; signal/source/media; load/output setting; connectivity; display state; measured W; stabilization; duration; auto-power-down time; hours/year; years"
-      collection_method: "Measure supported modes under documented stable conditions; use IEC 62087-6 procedures where applicable; construct transparent scenario from mode hours"
+      collection_method: "Measure supported modes under documented stable conditions; use IEC 62087-6 procedures where applicable; construct transparent scenario from mode hours. Use production-weighted variants only with disclosed weights; compute each mode separately and sum without overlap"
       unit: "W; h; kWh"
       frequency: "Each power-relevant hardware/firmware revision and each scenario revision"
       temporal_coverage: "Current product configuration and stated use reference period"
       site_scope: "Tested variants and declared use geography"
-      aggregation_rule: "Use production-weighted variants only with disclosed weights; compute each mode separately and sum without overlap"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Accredited or controlled test report, calibrated meter, raw time series, firmware id, scenario source, and sensitivity analysis"
     - protocol_id: cp_end_of_life_scenario
       process_id: "end_of_life"
       flow_role: "Collection, reuse, dismantling, recovery, and residuals"
       record_type: "Regional statistics, treatment records, composition/BOM, and scenario assumptions"
       raw_fields: "geography; year; lifetime; collection rate; reuse/repair share; battery removal; component removal; treatment route; material yield; recovered output; residual; substitution quality"
-      collection_method: "Link treatment routes to declared composition; use measured operator data where available and otherwise disclose secondary-data representativeness"
+      collection_method: "Link treatment routes to declared composition; use measured operator data where available and otherwise disclose secondary-data representativeness. Reconcile inputs to recovered outputs, residual waste, direct releases, and stock change; show allocation separately"
       unit: "kg and fraction"
       frequency: "Each scenario or major treatment/composition revision"
       temporal_coverage: "Scenario year and product cohort stated"
       site_scope: "Declared market and treatment geography"
-      aggregation_rule: "Reconcile inputs to recovered outputs, residual waste, direct releases, and stock change; show allocation separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Treatment operator record or official statistics, scenario citation, mass balance, and uncertainty/sensitivity record"
   calculation_rules:
     - id: calc_bom_group_mass
@@ -940,6 +940,15 @@ dataset_production:
       output: "Production-weighted family result plus variant spread"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_completeness
       applies_to: "BOM, energy, output, waste, direct releases, use and end-of-life modules"
@@ -1057,19 +1066,19 @@ data_sources:
     used_for: "BOM, process, yield, and treatment reconciliation. It supplies no category-average amount or QA threshold."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7b47b1c0d26acf560d45e6652ac4b223af54fc6b0e4bdf5f147316344b5d9d0f"
+  source_sha256: "sha256:b77f79075982366d50b2e32d3a5316039f054ca0603f0b8bd4c2118596ad9d26"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7549"
+    - unit_id: "normative_7587"
       family: "system_boundary"
       span:
         start:
-          offset: 7549
-          line: 63
+          offset: 7587
+          line: 65
           column: 1
         end:
-          offset: 11656
-          line: 91
+          offset: 11694
+          line: 93
           column: 1
       markdown: "## 5. System Boundary\n\nThe required foreground boundary is cradle-to-producer-gate for the finished apparatus. Purchased materials, electronic parts, drives, storage devices, displays, controls, batteries, power supplies, enclosures, cables, and other subassemblies cross the starting boundary as product inputs. The foreground includes assembly and integration, software or firmware loading when part of production, functional and electrical tests, rework and yield losses, on-site utilities, direct releases, and packaging. Upstream production of purchased inputs is linked through supplier-specific or fit-for-purpose secondary datasets rather than silently absorbed into a generic apparatus proxy.\n\nUse and end-of-life modules are conditional and shall be added for cradle-to-grave claims or comparisons affected by operational energy, lifetime, repair, battery replacement, storage/media replacement, or treatment route. Their assumptions and results remain separately visible from producer-gate manufacturing.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased materials, named components and subassemblies, energy, water, consumables, and packaging delivered to the declared manufacturing sites. |\n| starting_condition_role | Upstream product inputs to foreground assembly, integration, test, finishing, and packaging. |\n| product_classification_scope | CPC 3.0 code 47321 only, constrained by primary sound recording/reproduction function and the required subtype qualifiers. |\n| recursive_input_rule | If a same-category apparatus or intermediate audio-equipment unit is used as an input, keep its supplied identity, mass, function, and upstream dataset link explicit; do not relabel it as the study output or recursively apply this PCR without a separately justified boundary. |\n| upstream_dataset_requirement | Prefer supplier-specific component data. Otherwise select secondary data matching component technology, material, geography, time, and production route, and disclose every mismatch and cut-off. |\n| disclosure | Declare sites, assembly depth, purchased-versus-made component groups, product subtype, included accessories, BOM coverage, test boundary, packaging, yield, allocation, use profile if any, end-of-life scenario if any, and data gaps. |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_factory_gate` | Required manufacturing profile | Include raw-material and component supply links plus foreground assembly, integration, testing, rework, utilities, direct releases, waste, and packaging up to the producer gate. Keep purchased-input production distinguishable from foreground operations. | `eu-pef-2021`; `itu-l-1410-2024` |\n| `sb_component_groups` | Product composition | Report audio electronics, drive/media-handling, storage, display/control, battery, power supply, enclosure, and other included components as separate groups, including explicit zero or not-applicable values. | `iec-62474-2018` |\n| `sb_test_and_rework` | Manufacturing sites | Include functional test, electrical test, firmware/configuration operations, calibration where relevant, rework, reject handling, and associated energy and materials. | `eu-pef-2021` |\n| `sb_use_profile` | Cradle-to-grave or use-sensitive study | Model supported recording, playback/decoding, idle, standby, and auto-power-down modes separately with measured power, hours, lifetime, and electricity mix; do not impose unsupported modes. | `iec-62087-6`; `itu-l-1410-2024` |\n| `sb_end_of_life` | Cradle-to-grave study | Keep collection, preparation for reuse or repair, dismantling, battery removal, treatment, recycling, recovery, and final disposal assumptions explicit and region-specific. | `itu-l-1410-2024`; `eu-weee-2012`; `eu-batteries-2023` |\n| `sb_no_proxy_collapse` | Dataset selection and interpretation | Do not use a standalone speaker, amplifier, phone, general computer, video apparatus, intermediate audio-equipment unit, or one narrow player model as a proxy for the full CPC 47321 category. | `unsd-cpc-3` |\n\n"
       headings:
@@ -1088,12 +1097,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7549
-              line: 63
+              offset: 7587
+              line: 65
               column: 1
             end:
-              offset: 7570
-              line: 63
+              offset: 7608
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1108,16 +1117,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36892"
+    - unit_id: "normative_36749"
       family: "allocation"
       span:
         start:
-          offset: 36892
-          line: 583
+          offset: 36749
+          line: 599
           column: 1
         end:
-          offset: 38435
-          line: 592
+          offset: 38292
+          line: 608
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | All multi-output or shared operations | First subdivide meters, BOM issues, labor or machine time, lines, test stations, and waste records by product or process. Use system expansion only when the substituted function and dataset are explicitly justified. | `eu-pef-2021` |\n| `alloc_shared_line` | Shared assembly, test, building services, compressed air, and packaging operations | After subdivision is exhausted, allocate using a documented physical driver causally related to resource use, such as machine time, test time, metered energy, processed mass, or accepted units. Revenue allocation requires evidence that no physical relationship is defensible and shall be disclosed. | `eu-pef-2021` |\n| `alloc_rework_scrap` | Rework, rejects, scrap, and yield loss | Attribute resources and waste to the product batch that caused them. Credit neither internal same-process recycling nor rework return as an avoided product; reconcile gross input, accepted output, internal return, and outbound waste. | `mass-balance-identity` |\n| `alloc_recycling` | End-of-life recovery and recycled inputs | State the selected cut-off, recycled-content, end-of-life, substitution, or other allocation approach and apply it consistently. Report collection, sorting, treatment yields, substitution quality, and burdens or credits separately; do not claim credit from theoretical recyclability. | `eu-pef-2021`; `eu-weee-2012` |\n\n"
       headings:
@@ -1136,12 +1145,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36892
-              line: 583
+              offset: 36749
+              line: 599
               column: 1
             end:
-              offset: 36932
-              line: 583
+              offset: 36789
+              line: 599
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1156,16 +1165,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_50572"
+    - unit_id: "normative_51193"
       family: "validation"
       span:
         start:
-          offset: 50572
-          line: 630
+          offset: 51193
+          line: 647
           column: 1
         end:
-          offset: 53176
-          line: 644
+          offset: 53797
+          line: 661
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference product | Confirm UUID `cf3287f1-47c4-472c-86ab-a9e5ac93a858`, state code 100, Product flow type, CPC 3.0 code 47321 semantics, Mass property UUID, Units of mass UUID, and kg reference unit. | `unsd-cpc-3` |\n| `val_subtype_matrix` | Product metadata | Require recording/playback/both, portable/fixed, analog/digital/hybrid, internal/removable/both/external-or-streamed media configuration, consumer/professional use, and power architecture; reject undisclosed subtype values. | `unsd-cpc-3` |\n| `val_component_groups` | BOM and inventory | Require separate audio electronics, drive/media, storage, display/control, battery, power supply, enclosure, and other component masses with evidence, explicit zero/not applicable, and included-accessory treatment. | `iec-62474-2018`; `eu-batteries-2023` |\n| `val_mass_balance` | Each manufacturing and treatment stage | Reconcile mass inputs, product outputs, waste, measured direct releases, and stock change. Flag unexplained residuals; do not repair them with invented component amounts or category averages. | `mass-balance-identity` |\n| `val_power_profile` | Use-sensitive dataset | Require exact tested variant, firmware, input conditions, mode definitions, signal/media/load, external-power boundary, measured W, mode hours, lifetime, and non-overlapping energy calculation. Rated input alone is insufficient. | `iec-62087-6`; `itu-l-1410-2024` |\n| `val_functional_output` | Final product | Confirm the declared recording and/or playback functions and applicable storage/media, control, power, acoustic/electrical, and safety acceptance tests passed for the output denominator. | `iec-62087-6` |\n| `val_no_category_proxy` | Dataset selection and family averaging | Reject standalone speakers, amplifiers, phones, general computers, video equipment, intermediate audio units, parts, or a narrow player model as an unqualified proxy for CPC 47321. | `unsd-cpc-3` |\n| `val_allocation_and_recycling` | Shared operations, scrap, and end of life | Verify subdivision attempts, causal allocation drivers, yield attribution, and explicit recycling approach. Reject credits based solely on theoretical recyclability. | `eu-pef-2021`; `eu-weee-2012` |\n| `val_source_quality` | All external and secondary evidence | Verify authoritative full-text source, stable reference, applicability, time/geography/technology fit, and explicit transformations. Treat unsupported quantities and search snippets as unavailable. | `eu-pef-2021` |\n\n"
       headings:
@@ -1184,12 +1193,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 50572
-              line: 630
+              offset: 51193
+              line: 647
               column: 1
             end:
-              offset: 50594
-              line: 630
+              offset: 51215
+              line: 647
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1208,324 +1217,324 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 7572
-          line: 65
+          offset: 7610
+          line: 67
           column: 1
         end:
-          offset: 8250
-          line: 65
+          offset: 8288
+          line: 67
           column: 679
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 8252
-          line: 67
+          offset: 8290
+          line: 69
           column: 1
         end:
-          offset: 8564
-          line: 67
+          offset: 8602
+          line: 69
           column: 313
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 9959
-          line: 84
+          offset: 9997
+          line: 86
           column: 1
         end:
-          offset: 10304
-          line: 84
+          offset: 10342
+          line: 86
           column: 346
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_component_groups"
       identity_kind: "explicit"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 10305
-          line: 85
+          offset: 10343
+          line: 87
           column: 1
         end:
-          offset: 10581
-          line: 85
+          offset: 10619
+          line: 87
           column: 277
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_test_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 10582
-          line: 86
+          offset: 10620
+          line: 88
           column: 1
         end:
-          offset: 10813
-          line: 86
+          offset: 10851
+          line: 88
           column: 232
     - pointer: "/system_boundary/rules/5"
       rule_id: "sb_use_profile"
       identity_kind: "explicit"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 10814
-          line: 87
+          offset: 10852
+          line: 89
           column: 1
         end:
-          offset: 11102
-          line: 87
+          offset: 11140
+          line: 89
           column: 289
     - pointer: "/system_boundary/rules/6"
       rule_id: "sb_end_of_life"
       identity_kind: "explicit"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 11103
-          line: 88
+          offset: 11141
+          line: 90
           column: 1
         end:
-          offset: 11379
-          line: 88
+          offset: 11417
+          line: 90
           column: 277
     - pointer: "/system_boundary/rules/7"
       rule_id: "sb_no_proxy_collapse"
       identity_kind: "explicit"
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 11380
-          line: 89
+          offset: 11418
+          line: 91
           column: 1
         end:
-          offset: 11654
-          line: 89
+          offset: 11692
+          line: 91
           column: 275
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_36892"
+      unit_id: "normative_36749"
       source_span:
         start:
-          offset: 37005
-          line: 587
+          offset: 36862
+          line: 603
           column: 1
         end:
-          offset: 37296
-          line: 587
+          offset: 37153
+          line: 603
           column: 292
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_shared_line"
       identity_kind: "explicit"
-      unit_id: "normative_36892"
+      unit_id: "normative_36749"
       source_span:
         start:
-          offset: 37297
-          line: 588
+          offset: 37154
+          line: 604
           column: 1
         end:
-          offset: 37722
-          line: 588
+          offset: 37579
+          line: 604
           column: 426
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_rework_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_36892"
+      unit_id: "normative_36749"
       source_span:
         start:
-          offset: 37723
-          line: 589
+          offset: 37580
+          line: 605
           column: 1
         end:
-          offset: 38050
-          line: 589
+          offset: 37907
+          line: 605
           column: 328
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_36892"
+      unit_id: "normative_36749"
       source_span:
         start:
-          offset: 38051
-          line: 590
+          offset: 37908
+          line: 606
           column: 1
         end:
-          offset: 38433
-          line: 590
+          offset: 38290
+          line: 606
           column: 383
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 50667
-          line: 634
+          offset: 51288
+          line: 651
           column: 1
         end:
-          offset: 50913
-          line: 634
+          offset: 51534
+          line: 651
           column: 247
     - pointer: "/validation_rules/1"
       rule_id: "val_subtype_matrix"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 50914
-          line: 635
+          offset: 51535
+          line: 652
           column: 1
         end:
-          offset: 51198
-          line: 635
+          offset: 51819
+          line: 652
           column: 285
     - pointer: "/validation_rules/2"
       rule_id: "val_component_groups"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 51199
-          line: 636
+          offset: 51820
+          line: 653
           column: 1
         end:
-          offset: 51502
-          line: 636
+          offset: 52123
+          line: 653
           column: 304
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 51503
-          line: 637
+          offset: 52124
+          line: 654
           column: 1
         end:
-          offset: 51786
-          line: 637
+          offset: 52407
+          line: 654
           column: 284
     - pointer: "/validation_rules/4"
       rule_id: "val_power_profile"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 51787
-          line: 638
+          offset: 52408
+          line: 655
           column: 1
         end:
-          offset: 52100
-          line: 638
+          offset: 52721
+          line: 655
           column: 314
     - pointer: "/validation_rules/5"
       rule_id: "val_functional_output"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52101
-          line: 639
+          offset: 52722
+          line: 656
           column: 1
         end:
-          offset: 52349
-          line: 639
+          offset: 52970
+          line: 656
           column: 249
     - pointer: "/validation_rules/6"
       rule_id: "val_no_category_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52350
-          line: 640
+          offset: 52971
+          line: 657
           column: 1
         end:
-          offset: 52616
-          line: 640
+          offset: 53237
+          line: 657
           column: 267
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation_and_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52617
-          line: 641
+          offset: 53238
+          line: 658
           column: 1
         end:
-          offset: 52895
-          line: 641
+          offset: 53516
+          line: 658
           column: 279
     - pointer: "/validation_rules/8"
       rule_id: "val_source_quality"
       identity_kind: "explicit"
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 52896
-          line: 642
+          offset: 53517
+          line: 659
           column: 1
         end:
-          offset: 53174
-          line: 642
+          offset: 53795
+          line: 659
           column: 279
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 7549
-          line: 63
+          offset: 7587
+          line: 65
           column: 1
         end:
-          offset: 7570
-          line: 63
+          offset: 7608
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7549"
+      unit_id: "normative_7587"
       source_span:
         start:
-          offset: 8592
-          line: 71
+          offset: 8630
+          line: 73
           column: 1
         end:
-          offset: 9866
-          line: 78
+          offset: 9904
+          line: 80
           column: 250
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36892"
+      unit_id: "normative_36749"
       source_span:
         start:
-          offset: 36892
-          line: 583
+          offset: 36749
+          line: 599
           column: 1
         end:
-          offset: 36932
-          line: 583
+          offset: 36789
+          line: 599
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_50572"
+      unit_id: "normative_51193"
       source_span:
         start:
-          offset: 50572
-          line: 630
+          offset: 51193
+          line: 647
           column: 1
         end:
-          offset: 50594
-          line: 630
+          offset: 51215
+          line: 647
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1534,5 +1543,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7b47b1c0d26acf560d45e6652ac4b223af54fc6b0e4bdf5f147316344b5d9d0f"
-  generated_content_sha256: "sha256:86a14856e5e78ee876dc4debd38c3f521c34af4f77f3bb80ecee376c00ec240d"
+    sha256: "sha256:b77f79075982366d50b2e32d3a5316039f054ca0603f0b8bd4c2118596ad9d26"
+  generated_content_sha256: "sha256:cdf0eb3916d1979e96cf554e8c970218626f11a9ebbfe77ff208bcadc3818c6b"

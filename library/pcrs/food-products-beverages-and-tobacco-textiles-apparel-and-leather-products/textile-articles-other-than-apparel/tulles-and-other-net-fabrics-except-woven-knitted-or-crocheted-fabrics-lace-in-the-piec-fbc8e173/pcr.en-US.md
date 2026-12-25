@@ -35,11 +35,11 @@ Woven gauze or mesh scrim, knitted or crocheted net and lace, embroidery classif
 | How much | 1 kg net mass of saleable finished product, excluding transport packaging |
 | How well | Conforming to the declared fibre composition, route, construction, dimensions, finish, colour, quality grade and moisture-conditioning method |
 | How long or cycle | One completed production lot or campaign within the declared reporting period |
-| reference_flow_link | The reference amount equals the conditioned net mass of accepted saleable CPC 27912 output from `integrated_net_lace_manufacturing` |
+| reference_flow_link | `finished_net_lace_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tulles and other net fabrics, except woven, knitted or crocheted fabrics, lace in the piece, in strips or in motifs `50009892-d697-4047-8df6-0d07a25cf0bb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Woven gauze or mesh scrim, knitted or crocheted net and lace, embroidery classif
 | Required qualifiers | fibre names and mass fractions; yarn or thread specification; tulle, net or lace product form; formation technology; mesh or pattern designation; width and piece/strip/motif dimensions; mass per unit area or mass per unit length where contractually relevant; colour and dye route; applied finish and finish add-on; moisture-conditioning method; quality grade; production site; reporting period; packaging state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount equals the conditioned net mass of accepted saleable CPC 27912 output from `integrated_net_lace_manufacturing`
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Polyester filament yarn is recorded only when the declared product composition c
 - Amount rule: Record accepted production issues plus attributable preparation and formation losses from weigh tickets, warehouse issues and lot reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_and_issues`
@@ -120,7 +122,7 @@ Polyamide filament yarn is recorded only when used in the declared product; grad
 - Amount rule: Record accepted production issues plus attributable preparation and formation losses from weigh tickets, warehouse issues and lot reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_and_issues`
@@ -135,7 +137,7 @@ Cotton thread is recorded only when used in the declared tulle, net or lace rout
 - Amount rule: Record accepted production issues plus attributable preparation and formation losses from weigh tickets, warehouse issues and lot reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_and_issues`
@@ -150,7 +152,7 @@ Silk yarn is recorded only for a declared silk-containing route; supplier lot, y
 - Amount rule: Record accepted production issues plus attributable preparation and formation losses from weigh tickets, warehouse issues and lot reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_and_issues`
@@ -165,7 +167,7 @@ Viscose filament yarn is recorded only when present in the declared fibre compos
 - Amount rule: Record accepted production issues plus attributable preparation and formation losses from weigh tickets, warehouse issues and lot reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_and_issues`
@@ -180,7 +182,7 @@ Grid or supplier electricity consumed by winding, formation, wet-processing, dry
 - Amount rule: Record meter difference for the reporting lot or allocate a shared meter using validated machine-hours and rated-load evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -195,7 +197,7 @@ Natural gas crossing the site boundary is recorded when used in boilers, dryers,
 - Amount rule: Record custody-transfer or calibrated submeter quantity and lower/higher heating value basis for the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -210,7 +212,7 @@ Purchased steam is recorded only when it crosses the facility boundary; pressure
 - Amount rule: Record supplier meter or invoice quantity and convert only with documented steam conditions and enthalpy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -225,7 +227,7 @@ Water entering scouring, bleaching, dyeing, washing, rinsing, finishing, cleanin
 - Amount rule: Record calibrated meter differences or validated batch make-up volumes for the reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -240,7 +242,7 @@ Sodium hydroxide is recorded as a distinct chemical exchange when used in scouri
 - Amount rule: Record issue mass from batch sheets and chemical inventory reconciliation; retain supplied concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
@@ -255,7 +257,7 @@ Hydrogen peroxide is recorded when used for bleaching or cleaning; supplied conc
 - Amount rule: Record issue mass from batch sheets and chemical inventory reconciliation; retain supplied concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
@@ -270,7 +272,7 @@ Sodium chloride is recorded when used in a declared dyeing or finishing recipe a
 - Amount rule: Record issue mass from batch sheets and chemical inventory reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
@@ -285,7 +287,7 @@ Polydimethylsiloxane softener is recorded only when the declared finishing recip
 - Amount rule: Record recipe issue mass and reconcile against chemical stock movement for the lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
@@ -300,7 +302,7 @@ Styrene-acrylate binder dispersion is recorded when applied to stabilise the dec
 - Amount rule: Record recipe issue mass and reconcile against chemical stock movement for the lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
@@ -315,7 +317,7 @@ LDPE film used to wrap the saleable product is recorded separately from cartons,
 - Amount rule: Record packaging issue mass or calculate from counted rolls/packages using verified item mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -330,7 +332,7 @@ Corrugated cartons used for saleable units are recorded as a separate exchange w
 - Amount rule: Record packaging issue mass or calculate from carton counts using verified item mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -354,12 +356,14 @@ No elementary input is prescribed. Resource elementary flows are represented in 
 
 The accepted, conditioned and packed factory-gate output is the quantitative reference. Its UUID is used because the exact CPC 27912 Product flow with Mass reference property was confirmed by both hybrid discovery and a state-100 direct read.
 
+Output measurement — Set to the accepted conditioned net product mass; normalize the dataset to exactly 1 kg.
+
 - Selected flow: Tulles and other net fabrics, except woven, knitted or crocheted fabrics, lace in the piece, in strips or in motifs `50009892-d697-4047-8df6-0d07a25cf0bb`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Set to the accepted conditioned net product mass; normalize the dataset to exactly 1 kg.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_and_quality`
@@ -376,7 +380,7 @@ Polyester offcuts, thread ends and formation rejects leaving the foreground proc
 - Amount rule: Weigh segregated polyester offcuts by treatment route and reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -391,7 +395,7 @@ Polyamide offcuts, thread ends and formation rejects leaving the foreground proc
 - Amount rule: Weigh segregated polyamide offcuts by treatment route and reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -406,7 +410,7 @@ Cotton offcuts, thread ends and formation rejects leaving the foreground process
 - Amount rule: Weigh segregated cotton offcuts by treatment route and reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -421,7 +425,7 @@ Silk offcuts, thread ends and formation rejects leaving the foreground process a
 - Amount rule: Weigh segregated silk offcuts by treatment route and reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -436,7 +440,7 @@ Viscose offcuts, thread ends and formation rejects leaving the foreground proces
 - Amount rule: Weigh segregated viscose offcuts by treatment route and reporting lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -451,7 +455,7 @@ Finished product rejected after inspection is recorded separately from formation
 - Amount rule: Record conditioned rejected mass from quality-release and waste-transfer records; do not subtract reworked material twice.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_and_quality`
@@ -466,7 +470,7 @@ Wastewater transferred to on-site or off-site treatment is one waste exchange di
 - Amount rule: Record discharge meter difference or validated batch discharge volume for the reporting lot and link the sampled composition record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -481,7 +485,7 @@ Sludge leaving on-site wastewater treatment is recorded only when treatment is i
 - Amount rule: Record dispatch scale mass and solids fraction for each treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -498,7 +502,7 @@ Direct fossil carbon dioxide is recorded when fuel combustion occurs inside the 
 - Amount rule: Record continuously measured emissions or a facility-approved result calculated from the collected fuel record; do not use an uncited PCR default factor.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -512,7 +516,7 @@ COD is recorded as a direct elementary emission only for discharge leaving the f
 - Amount rule: Record laboratory load or calculate from sampled concentration and contemporaneous measured discharge volume.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -527,7 +531,7 @@ Total nitrogen is recorded only for direct discharge to the receiving environmen
 - Amount rule: Record laboratory load or calculate from sampled concentration and contemporaneous measured discharge volume.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -542,7 +546,7 @@ Total phosphorus is recorded only for direct discharge to the receiving environm
 - Amount rule: Record laboratory load or calculate from sampled concentration and contemporaneous measured discharge volume.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conditioned reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -560,18 +564,20 @@ Total phosphorus is recorded only for direct discharge to the receiving environm
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts_and_issues` | `integrated_net_lace_manufacturing` | fibre-specific yarn/thread inputs | supplier certificate, purchase receipt, warehouse issue, return and lot genealogy | material identity; fibre name; supplier; lot; yarn/thread specification; dry/conditioned basis; received mass; issued mass; returned mass; recycled content; upstream dataset | Reconcile supplier and warehouse records to production-lot genealogy; verify fibre composition by applicable ISO 1833 analysis when claims are material or disputed. | kg | each receipt and production issue | complete reporting period with opening and closing inventory | all reporting-site stores and production lines | Sum net issues by exact material identity; keep materially different upstream datasets separate; normalize after accepted output is known. | supplier certificate; calibrated scale record; inventory reconciliation; composition test report; lot trace |
-| `cp_energy_records` | `integrated_net_lace_manufacturing` | electricity, natural gas and purchased steam | utility meter, submeter, invoice, batch and machine log | carrier; meter id; opening/closing reading; unit; timestamp; machine-hours; load evidence; steam conditions; heating value; lot link | Prefer lot-level submeters; otherwise reconcile site meters to invoices and allocate using a validated causal driver. | kWh; MJ; kg steam | meter interval and each lot/campaign | complete reporting period including shutdown and start-up assigned consistently | all on-site operations inside boundary | Subtract opening from closing readings, correct documented meter resets, subtract excluded loads, then allocate and normalize by accepted mass. | calibration status; invoice reconciliation; meter coverage; allocation worksheet |
-| `cp_water_and_wastewater_records` | `integrated_net_lace_manufacturing` | process water and wastewater | supply/discharge meter, batch sheet, sampling and treatment-transfer record | source; meter id; volume; timestamp; bath id; operation; discharge destination; sample id; concentration; treatment route | Meter supply and discharge; retain batch make-up and dump records; pair representative samples with contemporaneous flow. | m3; mg/L; kg | each batch and meter interval; sampling per permit or control plan | complete reporting period and representative operating states | all wet-processing, cleaning and on-site treatment operations | Reconcile water balance; aggregate by source and destination; calculate loads only from measured volume and concentration. | meter calibration; chain of custody; laboratory accreditation; water-balance closure |
-| `cp_chemical_ledger` | `integrated_net_lace_manufacturing` | each atomic process chemical | recipe, batch issue, return, purchase and stock record | chemical identity; CAS or formulation id; supplier; concentration/solids; lot; issued mass; returned mass; bath id; operation; safety data sheet | Reconcile recipe issues and returns to stock movement; create one exchange per actual chemical or supplied formulation. | kg supplied product | each batch issue/return | complete reporting period | all chemical stores and process lines inside boundary | Sum net issue by exact identity and concentration; do not aggregate dyes, salts, auxiliaries or finishes into plural rows. | signed batch sheet; stock reconciliation; supplier SDS/technical sheet; scale calibration |
-| `cp_packaging_records` | `integrated_net_lace_manufacturing` | each packaging component | issue record, bill of materials and item mass check | component identity; material; grade; recycled content; count; unit mass; issued mass; returned mass; product lot | Weigh packaging or multiply verified item mass by count; keep film, carton, core and pallet components separate. | kg; count | each packing lot | complete reporting period | reporting-site packing operations | Sum net issues by component and normalize by accepted product mass. | approved bill of materials; item mass sample; issue/return reconciliation |
-| `cp_finished_product_and_quality` | `integrated_net_lace_manufacturing` | accepted and off-spec finished product | production completion, conditioned mass, inspection, release, rework and rejection record | lot; product form; formation route; composition; dimensions; mass; conditioning atmosphere; accepted mass; rejected mass; rework mass; defect reason; packaging tare | Condition and weigh product; reconcile accepted, rejected and reworked quantities to release records. | kg; m; m2; count | each production lot | complete reporting period | all lines and quality-release points inside boundary | Sum accepted conditioned net mass by declared product; exclude packaging tare; prevent double counting of rework. | calibrated scale; ISO 139 conditioning record; inspection report; release authorization; mass reconciliation |
-| `cp_solid_waste_records` | `integrated_net_lace_manufacturing` | each fibre-specific offcut and sludge waste | line collection, scale ticket, waste manifest and treatment receipt | waste identity; fibre/material; wet/dry basis; mass; source lot; destination; recovery/disposal route; transporter; treatment dataset | Segregate and weigh at collection or dispatch; link each route to the generating lots. | kg | each container or dispatch | complete reporting period | all production and on-site treatment areas | Sum by exact waste identity and destination; allocate shared containers by weighed composition, not assumed percentages. | calibrated scale; manifest; receiving receipt; solids test for sludge; route reconciliation |
-| `cp_direct_emissions_records` | `integrated_net_lace_manufacturing` | each direct air or water elementary flow | continuous monitor, stack test, permit sample, fuel calculation or accredited laboratory result | substance; compartment; location; timestamp; concentration; flow/volume; load; method; detection limit; linked fuel or discharge record | Use measured load where available; otherwise calculate only with a documented approved factor and collected activity record. | kg; mg/L; mg/Nm3 | monitoring interval required by permit/control plan | representative operating conditions across reporting period | all direct release points inside boundary | Integrate measured load or concentration times contemporaneous flow; treat non-detects by the declared laboratory/permit rule. | calibration; chain of custody; accredited method; permit report; calculation audit trail |
+| `cp_material_receipts_and_issues` | `integrated_net_lace_manufacturing` | fibre-specific yarn/thread inputs | supplier certificate, purchase receipt, warehouse issue, return and lot genealogy | material identity; fibre name; supplier; lot; yarn/thread specification; dry/conditioned basis; received mass; issued mass; returned mass; recycled content; upstream dataset | Reconcile supplier and warehouse records to production-lot genealogy; verify fibre composition by applicable ISO 1833 analysis when claims are material or disputed. Sum net issues by exact material identity; keep materially different upstream datasets separate; normalize after accepted output is known. | kg | each receipt and production issue | complete reporting period with opening and closing inventory | all reporting-site stores and production lines | per 1 kg reference flow | supplier certificate; calibrated scale record; inventory reconciliation; composition test report; lot trace |
+| `cp_energy_records` | `integrated_net_lace_manufacturing` | electricity, natural gas and purchased steam | utility meter, submeter, invoice, batch and machine log | carrier; meter id; opening/closing reading; unit; timestamp; machine-hours; load evidence; steam conditions; heating value; lot link | Prefer lot-level submeters; otherwise reconcile site meters to invoices and allocate using a validated causal driver. Subtract opening from closing readings, correct documented meter resets, subtract excluded loads, then allocate and normalize by accepted mass. | kWh; MJ; kg steam | meter interval and each lot/campaign | complete reporting period including shutdown and start-up assigned consistently | all on-site operations inside boundary | per 1 kg reference flow | calibration status; invoice reconciliation; meter coverage; allocation worksheet |
+| `cp_water_and_wastewater_records` | `integrated_net_lace_manufacturing` | process water and wastewater | supply/discharge meter, batch sheet, sampling and treatment-transfer record | source; meter id; volume; timestamp; bath id; operation; discharge destination; sample id; concentration; treatment route | Meter supply and discharge; retain batch make-up and dump records; pair representative samples with contemporaneous flow. Reconcile water balance; aggregate by source and destination; calculate loads only from measured volume and concentration. | m3; mg/L; kg | each batch and meter interval; sampling per permit or control plan | complete reporting period and representative operating states | all wet-processing, cleaning and on-site treatment operations | per 1 kg reference flow | meter calibration; chain of custody; laboratory accreditation; water-balance closure |
+| `cp_chemical_ledger` | `integrated_net_lace_manufacturing` | each atomic process chemical | recipe, batch issue, return, purchase and stock record | chemical identity; CAS or formulation id; supplier; concentration/solids; lot; issued mass; returned mass; bath id; operation; safety data sheet | Reconcile recipe issues and returns to stock movement; create one exchange per actual chemical or supplied formulation. Sum net issue by exact identity and concentration; do not aggregate dyes, salts, auxiliaries or finishes into plural rows. | kg supplied product | each batch issue/return | complete reporting period | all chemical stores and process lines inside boundary | per 1 kg reference flow | signed batch sheet; stock reconciliation; supplier SDS/technical sheet; scale calibration |
+| `cp_packaging_records` | `integrated_net_lace_manufacturing` | each packaging component | issue record, bill of materials and item mass check | component identity; material; grade; recycled content; count; unit mass; issued mass; returned mass; product lot | Weigh packaging or multiply verified item mass by count; keep film, carton, core and pallet components separate. Sum net issues by component and normalize by accepted product mass. | kg; count | each packing lot | complete reporting period | reporting-site packing operations | per 1 kg reference flow | approved bill of materials; item mass sample; issue/return reconciliation |
+| `cp_finished_product_and_quality` | `integrated_net_lace_manufacturing` | accepted and off-spec finished product | production completion, conditioned mass, inspection, release, rework and rejection record | lot; product form; formation route; composition; dimensions; mass; conditioning atmosphere; accepted mass; rejected mass; rework mass; defect reason; packaging tare | Condition and weigh product; reconcile accepted, rejected and reworked quantities to release records. Sum accepted conditioned net mass by declared product; exclude packaging tare; prevent double counting of rework. | kg; m; m2; count | each production lot | complete reporting period | all lines and quality-release points inside boundary | per 1 kg reference flow | calibrated scale; ISO 139 conditioning record; inspection report; release authorization; mass reconciliation |
+| `cp_solid_waste_records` | `integrated_net_lace_manufacturing` | each fibre-specific offcut and sludge waste | line collection, scale ticket, waste manifest and treatment receipt | waste identity; fibre/material; wet/dry basis; mass; source lot; destination; recovery/disposal route; transporter; treatment dataset | Segregate and weigh at collection or dispatch; link each route to the generating lots. Sum by exact waste identity and destination; allocate shared containers by weighed composition, not assumed percentages. | kg | each container or dispatch | complete reporting period | all production and on-site treatment areas | per 1 kg reference flow | calibrated scale; manifest; receiving receipt; solids test for sludge; route reconciliation |
+| `cp_direct_emissions_records` | `integrated_net_lace_manufacturing` | each direct air or water elementary flow | continuous monitor, stack test, permit sample, fuel calculation or accredited laboratory result | substance; compartment; location; timestamp; concentration; flow/volume; load; method; detection limit; linked fuel or discharge record | Use measured load where available; otherwise calculate only with a documented approved factor and collected activity record. Integrate measured load or concentration times contemporaneous flow; treat non-detects by the declared laboratory/permit rule. | kg; mg/L; mg/Nm3 | monitoring interval required by permit/control plan | representative operating conditions across reporting period | all direct release points inside boundary | per 1 kg reference flow | calibration; chain of custody; accredited method; permit report; calculation audit trail |
 
 ### Calculation Rules
 

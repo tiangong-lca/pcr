@@ -35,11 +35,13 @@ All ranges labelled `reasoned_estimate` are provisional screening guardrails, no
 | How much | 1 kg net product on the declared presentation and route measurement basis |
 | How well | Meets the applicable product specification and food-safety release criteria, with route, presentation, moisture/salt/glaze/drained-mass conditions declared as applicable |
 | How long or cycle | One production lot at the processing-facility gate; no storage-duration service is included |
-| reference_flow_link | One kilogram of the Tiangong generic CPC 21262 product flow defined below |
+| reference_flow_link | `frozen_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg qualified saleable product, excluding packaging and free packing medium |
+| Reference amount | 1 |
 | Reference product flow | Oysters, frozen, smoked, dried, salted or in brine `73760e72-9a22-4226-a17f-a591a61d5170` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,10 @@ All ranges labelled `reasoned_estimate` are provisional screening guardrails, no
 | Required qualifiers | preservation route; species or commercial designation; in-shell, half-shell, shucked, or dried particle presentation; whole-product or edible-meat mass basis; packaging excluded; frozen glaze included/excluded and deglazing method when applicable; drained-mass method and free-brine exclusion for brined product; moisture content for smoked or dried product; salt content for salted or brined product; edible-meat fraction for in-shell or half-shell product; lot and release specification |
 
 When constructing a foreground data package, every required qualifier shall be declared in metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A whole-shell mass shall not be converted to edible-meat mass without a measured lot-specific meat yield. Frozen, dried, and brined reference masses shall not be compared across routes unless their glaze, moisture, salt, and drained-mass bases are harmonized and documented.
+
+Product and gate — One kilogram of the Tiangong generic CPC 21262 product flow defined below
+
+Quantity basis — 1 kg qualified saleable product, excluding packaging and free packing medium
 
 ## 4. Measurement and Unit Rules
 
@@ -96,13 +102,15 @@ When constructing a foreground data package, every required qualifier shall be d
 
 Record accepted and rejected incoming oyster mass on the declared shell/presentation basis.
 
+Source basis — per 1 kg prepared oyster transferred to preservation.
+
 - Selected flow: Oysters received at preservation facility
 - Flow property / unit: Mass / kg
 - Amount rule: measured lot input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared oyster transferred to preservation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -119,13 +127,15 @@ Record accepted and rejected incoming oyster mass on the declared shell/presenta
 
 Record potable or otherwise suitable water crossing the process boundary for washing, cleaning, or shucking support.
 
+Source basis — per 1 kg prepared oyster.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: metered use or batch volume converted to mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared oyster
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -150,13 +160,15 @@ Record potable or otherwise suitable water crossing the process boundary for was
 
 Record the measured intermediate mass transferred to the one selected preservation route.
 
+Source basis — per preparation batch.
+
 - Selected flow: Prepared oysters for preservation
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -167,13 +179,15 @@ Record the measured intermediate mass transferred to the one selected preservati
 
 Record residues separately by destination when they have different treatment or co-product status.
 
+Source basis — per 1 kg prepared oyster.
+
 - Selected flow: Oyster preparation residues
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balance-calculated residue mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared oyster
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_batch`
 - Sources:
@@ -203,7 +217,7 @@ Record prepared oyster mass entering the freezing route.
 - Amount rule: measured input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg frozen saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_batch`
@@ -226,7 +240,7 @@ Record metered freezing plus on-site frozen storage electricity assigned to the 
 - Amount rule: meter difference or equipment power multiplied by operating time and allocation share
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_batch`
@@ -249,7 +263,7 @@ Record primary, secondary, and route-specific protective packaging by material; 
 - Amount rule: purchased or issued packaging mass assigned to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg frozen saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_batch`
@@ -275,12 +289,16 @@ Record primary, secondary, and route-specific protective packaging by material; 
 
 The output is the reference product only when the frozen route is selected.
 
+Measurement basis — 1 kg qualified product excluding packaging and on the declared glaze basis.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Oysters, frozen, smoked, dried, salted or in brine `73760e72-9a22-4226-a17f-a591a61d5170`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg qualified product excluding packaging and on the declared glaze basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-21262`
@@ -304,7 +322,7 @@ Record prepared oyster mass entering exactly one of the smoking or drying subrou
 - Amount rule: measured input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg smoked or dried saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoke_dry_batch`
@@ -327,7 +345,7 @@ Record fuel and electricity separately in the data package; this card defines th
 - Amount rule: metered fuel/electricity or equipment duty calculated from operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg smoked or dried saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoke_dry_batch`
@@ -350,7 +368,7 @@ Record packaging by material and exclude it from reference product mass.
 - Amount rule: purchased or issued packaging mass assigned to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg smoked or dried saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoke_dry_batch`
@@ -381,7 +399,7 @@ The output is the reference product only for the selected smoked or dried subrou
 - Amount rule: 1 kg qualified product excluding packaging at declared moisture content
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-21262`; `codex-cxs-311-2013`
@@ -405,7 +423,7 @@ Record prepared oyster mass entering exactly one of the salting or brining subro
 - Amount rule: measured input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg salted or drained brined saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_brine_batch`
@@ -428,7 +446,7 @@ Record salt and water as separate input flows in the data package and retain bri
 - Amount rule: measured salt issue plus measured brine-making water; do not treat free packing brine as reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg salted or drained brined saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_brine_batch`
@@ -451,7 +469,7 @@ Record containers and other packaging by material and exclude them from referenc
 - Amount rule: purchased or issued packaging mass assigned to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg salted or drained brined saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_brine_batch`
@@ -482,7 +500,7 @@ The output is the reference product only for the selected salted or brine subrou
 - Amount rule: 1 kg qualified product excluding packaging and free brine, with salt content and drained-mass method declared
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-21262`
@@ -498,7 +516,7 @@ Record discharged or treated spent brine and solids; do not subtract reused brin
 - Amount rule: measured discharge or input-output mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg salted or drained brined saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_salt_brine_batch`
@@ -527,10 +545,10 @@ Record discharged or treated spent brine and solids; do not subtract reused brin
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_preparation_batch` | `prepare_oysters` | receipt, water, prepared mass, residues | batch production and utility records | received mass; presentation; accepted mass; prepared transfer mass; water meter/volume; shell and reject mass; lot time-temperature | calibrated scales, water meter or documented batch volume, and residue weighing or closed mass balance | kg | each production lot | representative production period, with season disclosed | each facility and preparation line | sum lot inputs/outputs; normalize to measured prepared transfer mass; keep shell/presentation strata separate | calibration, lot traceability, water suitability, acceptance and sanitation records |
-| `cp_freezing_batch` | `freeze_and_pack` | material, energy, packaging, output | batch, meter, equipment, and packaging issue records | prepared mass; conforming frozen output; glaze mass/method; electricity; storage duration; packaging by material; rejects | calibrated scales, submeter or power-time records, inventory issue records, and documented deglazing test | kg; kWh; h | each lot, with continuous or batch time-temperature records | representative cold-season and warm-season operation where relevant | each freezer, cold store, and facility | allocate shared electricity by measured duty or justified operating driver; normalize to qualified net frozen mass | calibration, meter coverage, time-temperature log, glaze method, packaging specification |
-| `cp_smoke_dry_batch` | `smoke_or_dry_and_pack` | material, fuel/electricity, moisture, packaging, output | batch, fuel, meter, laboratory, and packaging records | selected subroute; prepared mass; output mass; fuel; electricity; process time/temperature; moisture basis/value; packaging; rejects | calibrated scales/meters, fuel purchase and issue reconciliation, process log, and representative moisture test | kg; MJ; kWh; % | each lot; moisture sampling per declared plan | representative operating period and technologies | each kiln, smoker, dryer, and facility | keep smoked and dried lots separate; convert fuel to energy transparently; normalize to qualified output at measured moisture | calibration, fuel conversion record, process log, moisture test, release record |
-| `cp_salt_brine_batch` | `salt_or_brine_and_pack` | material, salt/water, brine reuse/discharge, packaging, output | batch recipe, scale, laboratory, packaging, and waste records | selected subroute; prepared mass; salt; water; reused brine; output mass; salt content; drained mass/method; packaging; spent brine/residue | calibrated scales, recipe/issue records, brine volume-density conversion where used, salt test, and documented draining procedure | kg; % | each lot | representative operating period and recipes | each tank, line, and facility | keep salted and brined lots separate; subtract only measured internal reuse; normalize to salted net mass or brined drained mass | calibration, recipe, salt test, draining method, reuse/discharge log, release record |
+| `cp_preparation_batch` | `prepare_oysters` | receipt, water, prepared mass, residues | batch production and utility records | received mass; presentation; accepted mass; prepared transfer mass; water meter/volume; shell and reject mass; lot time-temperature | calibrated scales, water meter or documented batch volume, and residue weighing or closed mass balance. sum lot inputs/outputs; normalize to measured prepared transfer mass; keep shell/presentation strata separate | kg | each production lot | representative production period, with season disclosed | each facility and preparation line | per 1 kg reference flow | calibration, lot traceability, water suitability, acceptance and sanitation records |
+| `cp_freezing_batch` | `freeze_and_pack` | material, energy, packaging, output | batch, meter, equipment, and packaging issue records | prepared mass; conforming frozen output; glaze mass/method; electricity; storage duration; packaging by material; rejects | calibrated scales, submeter or power-time records, inventory issue records, and documented deglazing test. allocate shared electricity by measured duty or justified operating driver; normalize to qualified net frozen mass | kg; kWh; h | each lot, with continuous or batch time-temperature records | representative cold-season and warm-season operation where relevant | each freezer, cold store, and facility | per 1 kg reference flow | calibration, meter coverage, time-temperature log, glaze method, packaging specification |
+| `cp_smoke_dry_batch` | `smoke_or_dry_and_pack` | material, fuel/electricity, moisture, packaging, output | batch, fuel, meter, laboratory, and packaging records | selected subroute; prepared mass; output mass; fuel; electricity; process time/temperature; moisture basis/value; packaging; rejects | calibrated scales/meters, fuel purchase and issue reconciliation, process log, and representative moisture test. keep smoked and dried lots separate; convert fuel to energy transparently; normalize to qualified output at measured moisture | kg; MJ; kWh; % | each lot; moisture sampling per declared plan | representative operating period and technologies | each kiln, smoker, dryer, and facility | per 1 kg reference flow | calibration, fuel conversion record, process log, moisture test, release record |
+| `cp_salt_brine_batch` | `salt_or_brine_and_pack` | material, salt/water, brine reuse/discharge, packaging, output | batch recipe, scale, laboratory, packaging, and waste records | selected subroute; prepared mass; salt; water; reused brine; output mass; salt content; drained mass/method; packaging; spent brine/residue | calibrated scales, recipe/issue records, brine volume-density conversion where used, salt test, and documented draining procedure. keep salted and brined lots separate; subtract only measured internal reuse; normalize to salted net mass or brined drained mass | kg; % | each lot | representative operating period and recipes | each tank, line, and facility | per 1 kg reference flow | calibration, recipe, salt test, draining method, reuse/discharge log, release record |
 
 ### Calculation Rules
 
@@ -539,6 +557,8 @@ Record discharged or treated spent brine and solids; do not subtract reused brin
 | `calc_reference_mass` | route output | Net reference product mass = gross filled unit mass minus packaging mass minus free packing medium; brined product uses the declared drained-mass result and frozen product follows the declared glaze treatment | gross mass; packaging mass; free medium mass; drained mass or deglazed mass as applicable | kg qualified reference product | `codex-cxc-52-2003`; `eu-pef-2021-2279` |
 | `calc_route_yield` | each selected route | Route yield = qualified saleable output mass divided by prepared oyster input mass; do not pool different presentation, moisture, salt, glaze, or drained-mass bases | qualified output mass; prepared oyster input mass; qualifiers | kg/kg and reciprocal input requirement | |
 | `calc_normalized_inventory` | each inventory flow | Normalized amount = lot flow amount divided by qualified reference product mass; shared utilities require a disclosed measured-duty or operating-time allocation driver | lot flow amount; reference product mass; allocation driver if shared | flow unit per kg reference product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For oysters select `frozen_product` for freezing, `smoke_dry_product` for smoking or drying, or `salt_brine_product` for salting or brining. Apply the mass convention for that presentation. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

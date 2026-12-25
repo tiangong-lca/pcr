@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 一台达到声明额定扭矩、转速和功率的合格产品；有限转角执行器则达到声明转角和扭矩 |
 | How well | 符合声明的压力、排量或转角、扭矩、转速、功率、效率或泄漏、清洁度和验收准则 |
 | How long or cycle | 在声明工作制和维护假设下，以运行小时或循环次数表示的设计寿命 |
-| reference_flow_link | `motor_assembly_and_test` 输出的一台通过验收、可销售的马达 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 Item(s) |
+| 参考数量 | 1 |
 | 参考产品流 | 其他非线性动作液压或气动动力马达 |
 | 参考流属性 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 工作介质；马达或执行器原理；定排量或变量；额定压力或压差；排量或转角；额定扭矩；额定转速；额定机械输出；效率和泄漏基准；工作制；设计寿命或额定循环；成品质量和材料；表面处理；包含的制动器、传感器或阀功能；试验程序；地理；技术；未包装工厂大门状态 |
 
 成品参考产品 UUID 尚未解决。应保留准确产品说明和限定信息，不得以轴、转子、风力涡轮机部件、气体、传感器或通用零件候选项替代。
+
+产品及交付条件　`motor_assembly_and_test` 输出的一台通过验收、可销售的马达
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格产品的领用或 BOM 质量，扣除退回未用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -114,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格产品的领用或 BOM 质量，扣除退回未用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格产品的领用或 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格产品的领用或 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -159,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格产品的领用或 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -174,7 +176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格产品的领用或 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -184,12 +186,14 @@ sync_with: pcr.en-US.md
 
 记录装配设备、试验台和可归属辅助设备的外购电力。
 
+计算依据　分配场址计量电力并按 `calc_normalize_per_accepted_unit` 归一化。
+
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
 - 流属性/单位：Net calorific value / MJ
-- 数量规则：分配场址计量电力并按 `calc_normalize_per_accepted_unit` 归一化
+- 数量规则：将分配给装配和试验的实测用电量换算为 MJ，除以同一计量范围内的合格马达数量，只归一化一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_meter`
@@ -204,7 +208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减去退回可复用质量，按合格液压马达归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 台合格液压马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hydraulic_test_fluid`
@@ -219,7 +223,7 @@ sync_with: pcr.en-US.md
 - 数量规则：试验台计量体积按声明状态归一化至合格气动马达
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 台合格气动马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_compressed_air_meter`
@@ -237,12 +241,14 @@ sync_with: pcr.en-US.md
 
 记录恰好一台完整、通过验收、可销售且未包装的马达。
 
+产出计量　1 台合格产品。
+
 - 选定流：其他非线性动作液压或气动动力马达
 - 流属性/单位：Number of items / Item(s)
-- 数量规则：1 台合格产品
+- 数量规则：1 Item(s)
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：一台合格马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_accepted_units`
@@ -259,7 +265,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运质量，或按每台合格液压马达核算领用—退回—滞留平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 台合格液压马达
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_spent_hydraulic_fluid`
@@ -280,16 +286,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+将归属总量除以相同申报配置的合格单元数。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `motor_assembly_and_test` | 壳体、轴、转子、密封和轴承投入 | BOM 和领退料记录 | 配置；零件；材料；领用数；单位质量；退回数；合格数 | 核对 BOM、领料和退料并验证单位质量 | kg | 每配置和批次 | 生产代表期 | 装配场址 | 按原子行汇总净质量并除以合格数 | BOM；台账；称量或供应商记录 |
-| `cp_energy_meter` | `motor_assembly_and_test` | 电力 | 校准仪表记录 | 表号；起止数；倍率；覆盖；分配因素；合格数 | 计算用量、排除未覆盖负荷并记录分配 | kWh 或 MJ | 连续或活动期 | 代表年或披露的较短期间 | 装配和试验场址 | 换算 MJ 后按合格数归一化 | 校准；仪表导出；计划；工作表 |
-| `cp_hydraulic_test_fluid` | `motor_assembly_and_test` | 液压试验油 | 领用、退回和滞留记录 | 牌号；领用；退回；滞留；温度；密度 | 核算净跨界液压油 | kg | 液压活动期 | 液压生产代表期 | 试验台和仓库 | 净领用除以合格液压马达 | 台账；称量；密度证书；试验记录 |
-| `cp_compressed_air_meter` | `motor_assembly_and_test` | 压缩试验空气 | 试验台流量记录 | 体积；压力；温度；湿度或基准状态；合格数 | 积分体积并归一化至统一状态 | m3 | 气动活动期 | 气动生产代表期 | 气动试验台 | 归一化体积除以合格气动马达 | 校准；试验记录；计算 |
+| `cp_component_bom` | `motor_assembly_and_test` | 壳体、轴、转子、密封和轴承投入 | BOM 和领退料记录 | 配置；零件；材料；领用数；单位质量；退回数；合格数 | 核对 BOM、领料和退料并验证单位质量。按原子行汇总净质量并除以合格数 | kg | 每配置和批次 | 生产代表期 | 装配场址 | 每个参考流 | BOM；台账；称量或供应商记录 |
+| `cp_energy_meter` | `motor_assembly_and_test` | 电力 | 校准仪表记录 | 表号；起止数；倍率；覆盖；分配因素；合格数 | 计算用量、排除未覆盖负荷并记录分配。换算 MJ 后按合格数归一化 | kWh 或 MJ | 连续或活动期 | 代表年或披露的较短期间 | 装配和试验场址 | 每个参考流 | 校准；仪表导出；计划；工作表 |
+| `cp_hydraulic_test_fluid` | `motor_assembly_and_test` | 液压试验油 | 领用、退回和滞留记录 | 牌号；领用；退回；滞留；温度；密度 | 核算净跨界液压油。净领用除以合格液压马达 | kg | 液压活动期 | 液压生产代表期 | 试验台和仓库 | 每个参考流 | 台账；称量；密度证书；试验记录 |
+| `cp_compressed_air_meter` | `motor_assembly_and_test` | 压缩试验空气 | 试验台流量记录 | 体积；压力；温度；湿度或基准状态；合格数 | 积分体积并归一化至统一状态。归一化体积除以合格气动马达 | m3 | 气动活动期 | 气动生产代表期 | 气动试验台 | 每个参考流 | 校准；试验记录；计算 |
 | `cp_accepted_units` | `motor_assembly_and_test` | 参考产品 | 验收记录 | 序列或批次；配置；结果；返工；时间 | 仅计完整合格产品 | Item(s) | 每台或每批 | 与投入相同期间 | 装配场址 | 合格数作为分母 | 验收和返工记录 |
-| `cp_spent_hydraulic_fluid` | `motor_assembly_and_test` | 废液压油 | 废物联单和质量平衡 | 废物；牌号；领用；退回；滞留；泄漏；联单 | 称量外运或核算平衡并调查损失 | kg | 外运和活动期 | 液压生产代表期 | 试验台和废物库 | 废油除以合格液压马达 | 联单；称量；签署平衡 |
+| `cp_spent_hydraulic_fluid` | `motor_assembly_and_test` | 废液压油 | 废物联单和质量平衡 | 废物；牌号；领用；退回；滞留；泄漏；联单 | 称量外运或核算平衡并调查损失。废油除以合格液压马达 | kg | 外运和活动期 | 液压生产代表期 | 试验台和废物库 | 每个参考流 | 联单；称量；签署平衡 |
 
 ### 计算规则
 

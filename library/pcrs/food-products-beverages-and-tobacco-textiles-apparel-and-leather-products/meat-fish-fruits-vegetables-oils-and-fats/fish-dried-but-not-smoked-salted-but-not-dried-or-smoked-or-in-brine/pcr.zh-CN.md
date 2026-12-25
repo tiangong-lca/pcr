@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净质量，不含包装 |
 | How well | 符合声明的物种、产品形态、保存路线、食品安全计划、质量规范、包装和储存制度 |
 | How long or cycle | 在加工厂门口交付的一个生产批次；保质期另行声明并提供依据 |
-| reference_flow_link | 功能单位由净产品质量基准下恰好 1 kg 参考产品流实现 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 产品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 鱼，干制，但未熏制，腌制，但未干制或熏制，或盐水鱼 `39347f84-4a1d-414b-89f0-746f31b01aa6` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 鱼类物种及学名或商品身份；已知时的野生或养殖来源；整鱼/剖开/去脏/鱼片形态；干制/盐渍/盐水路线；盐渍或盐水浸渍方法；适用时的干燥方法和终点声明；盐水产品按沥干或未沥干销售的基准；储存温度制度；包装系统；地域和时间范围 |
 
 构建前景数据包时，`必需限定信息` 中每一项均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中明确声明。缺失限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由净产品质量基准下恰好 1 kg 参考产品流实现
+
+计量口径　1 kg 产品净质量
 
 ## 4. 计量与单位规则
 
@@ -102,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的接收鱼实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fish_receipt`
@@ -125,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次的计量能源或共享仪表分配能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fish_receipt`
@@ -148,13 +152,15 @@ sync_with: pcr.en-US.md
 
 计算扣除拒收和解冻滴液损失后转入整理的合格质量。
 
+原始记录基准　每 kg 合格调理鱼。
+
 - 选定流：合格鱼中间体；内部产品流
 - 流属性/单位：Mass / kg
 - 数量规则：接收鱼减去拒收鱼和实测调理损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格调理鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fish_receipt`
 
@@ -164,13 +170,15 @@ sync_with: pcr.en-US.md
 
 记录拒收物，并分别识别食用转用、共产品回收、废水或废物处理去向。
 
+原始记录基准　每 1 kg 接收鱼。
+
 - 选定流：按实际去向的拒收鱼或解冻损失；UUID 待精确身份审查
 - 流属性/单位：Mass / kg
 - 数量规则：拒收鱼实测质量加分别实测或计算的解冻滴液损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接收鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fish_receipt`
 - 数量范围：接收损失暂定 QA 筛选范围
@@ -192,13 +200,15 @@ sync_with: pcr.en-US.md
 
 转移合格中间体而不重复计算其上游负荷。
 
+原始记录基准　每 kg 整理后鱼输出。
+
 - 选定流：合格鱼中间体；内部产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测或质量平衡得到的合格调理鱼
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 整理后鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation`
 
@@ -206,13 +216,15 @@ sync_with: pcr.en-US.md
 
 记录清洗与整理所用的饮用水或其他依法适用水。
 
+原始记录基准　每 1 kg 整理后鱼输出。
+
 - 选定流：按实际供应的饮用水或工艺水；UUID 待精确身份审查
 - 流属性/单位：Volume / m3 or Mass / kg
 - 数量规则：归属于批次的计量用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 整理后鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation`
 - 来源：`codex-cxc-52-2003`
@@ -235,13 +247,15 @@ sync_with: pcr.en-US.md
 
 记录转入盐渍、盐水浸渍、干燥或最终处理的食用鱼。
 
+原始记录基准　每 kg 整理后鱼输出。
+
 - 选定流：整理后鱼中间体；内部产品流
 - 流属性/单位：Mass / kg
 - 数量规则：整理后食用鱼实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 整理后鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation`
 
@@ -251,13 +265,15 @@ sync_with: pcr.en-US.md
 
 将有市场的共产品与废物分开，并记录各自去向。
 
+原始记录基准　每 1 kg 合格鱼投入。
+
 - 选定流：按实际处置的鱼边角料或拒收物；UUID 待精确身份审查
 - 流属性/单位：Mass / kg
 - 数量规则：按处置去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格鱼投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation`
 - 数量范围：整理损失暂定 QA 筛选范围
@@ -273,13 +289,15 @@ sync_with: pcr.en-US.md
 
 记录送往处理的废水，并在分别测量时包括夹带固体。
 
+原始记录基准　每 1 kg 整理后鱼输出。
+
 - 选定流：按实际接收处理方式的废水；UUID 待精确身份审查
 - 流属性/单位：Volume / m3 or Mass / kg
 - 数量规则：计量排放，或用水投入减实测带出和蒸发
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 整理后鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation`
 - 数量范围：整理废水暂定 QA 筛选范围
@@ -301,13 +319,15 @@ sync_with: pcr.en-US.md
 
 记录进入声明盐渍或盐水路线的整理后鱼。
 
+原始记录基准　每 kg 盐渍或盐水鱼输出。
+
 - 选定流：整理后鱼中间体；内部产品流
 - 流属性/单位：Mass / kg
 - 数量规则：整理后鱼实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 盐渍或盐水鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salting_batch`
 
@@ -315,13 +335,15 @@ sync_with: pcr.en-US.md
 
 记录干盐渍、湿盐渍、盐水浸渍、注射、腌渍或补充使用的新食品级盐；不得假定重复使用盐。
 
+原始记录基准　每 1 kg 盐渍或盐水鱼输出。
+
 - 选定流：按实际供应的氯化钠或食品级盐；UUID 待精确身份审查
 - 流属性/单位：Mass / kg
 - 数量规则：生产批次称量加入的盐
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 盐渍或盐水鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salting_batch`
 - 来源：`codex-cxc-52-2003`
@@ -338,13 +360,15 @@ sync_with: pcr.en-US.md
 
 路线使用盐水时，记录配制或补充盐水所用饮用水。
 
+原始记录基准　每 1 kg 盐渍或盐水鱼输出。
+
 - 选定流：按实际供应的饮用水；UUID 待精确身份审查
 - 流属性/单位：Volume / m3 or Mass / kg
 - 数量规则：计量或按批次称量的补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 盐渍或盐水鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salting_batch`
 - 来源：`codex-cxc-52-2003`
@@ -367,13 +391,15 @@ sync_with: pcr.en-US.md
 
 记录保存鱼质量以及该路线实测的盐/盐水、时间、温度和放行准则。
 
+原始记录基准　每 kg 保存鱼中间体。
+
 - 选定流：盐渍或盐水鱼中间体；内部产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按明确声明基准实测的鱼加保留盐水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 保存鱼中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salting_batch`
 - 来源：`codex-cxc-52-2003`
@@ -384,13 +410,15 @@ sync_with: pcr.en-US.md
 
 当处理方式不同时，将废盐水、滴液和清洗排放与淡水废水分开记录。
 
+原始记录基准　每 1 kg 盐渍或盐水鱼输出。
+
 - 选定流：按实际处理的废盐水或含盐废水；UUID 待精确身份审查
 - 流属性/单位：Volume / m3 or Mass / kg
 - 数量规则：按去向计量排放或进行批次平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 盐渍或盐水鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salting_batch`
 - 数量范围：废盐水暂定 QA 筛选范围
@@ -412,13 +440,15 @@ sync_with: pcr.en-US.md
 
 记录进入非烟熏干燥的鱼质量及其先前盐渍状态。
 
+原始记录基准　每 kg 干鱼输出。
+
 - 选定流：整理后或盐渍鱼中间体；内部产品流
 - 流属性/单位：Mass / kg
 - 数量规则：干燥器入口实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 干鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch`
 
@@ -426,13 +456,15 @@ sync_with: pcr.en-US.md
 
 记录风机、加热器、除湿、控制装置和可归属辅助设备消耗的电力与燃料；排除烟熏燃料。
 
+原始记录基准　每 1 kg 干制产品输出。
+
 - 选定流：按实际干燥技术的电力和/或燃料载体；UUID 待精确身份审查
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：干燥批次的计量能源或工程分配能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干制产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch`
 - 数量范围：干燥能源暂定 QA 筛选范围
@@ -454,13 +486,15 @@ sync_with: pcr.en-US.md
 
 记录最终干鱼质量和产品特定的经验证干燥终点；本 PCR 不主张通用水分或水活度限值。
 
+原始记录基准　每 kg 干鱼输出。
+
 - 选定流：干鱼中间体；内部产品流
 - 流属性/单位：Mass / kg
 - 数量规则：合格干鱼实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 干鱼输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch`
 - 来源：`codex-cxc-52-2003`
@@ -471,13 +505,15 @@ sync_with: pcr.en-US.md
 
 记录干燥后移除的不合格鱼及其处置。
 
+原始记录基准　每 1 kg 进入干燥的鱼。
+
 - 选定流：按实际处置的不合格干鱼；UUID 待精确身份审查
 - 流属性/单位：Mass / kg
 - 数量规则：拒收质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 进入干燥的鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch`
 - 数量范围：干燥拒收暂定 QA 筛选范围
@@ -504,7 +540,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装入口实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_storage`
@@ -518,7 +554,7 @@ sync_with: pcr.en-US.md
 - 数量规则：物料清单或包装发出称量减退回未用包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_storage`
@@ -541,7 +577,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按占用容量-时间或其他披露的因果驱动因素分配的计量能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_storage`
@@ -564,12 +600,14 @@ sync_with: pcr.en-US.md
 
 合格包装产品是所有归一化前景数量的定量参考。
 
+产出计量　恰好 1 kg 产品净质量，不含包装。
+
 - 选定流：鱼，干制，但未熏制，腌制，但未干制或熏制，或盐水鱼 `39347f84-4a1d-414b-89f0-746f31b01aa6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 产品净质量，不含包装
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -584,7 +622,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按废物类型和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_storage`
@@ -613,11 +651,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fish_receipt` | `fish_receipt_and_conditioning` | 接收鱼、拒收物、解冻损失与调理能源 | 地磅/秤、接收检验、温度记录、仪表、供应商批次记录 | lot_id; species; product_form; origin; input_state; gross_mass; tare_mass; accepted_mass; reject_mass; thaw_loss; receipt_temperature; holding_time; electricity; fuel; disposition | 校准称量、验收检查、连续或批次温度记录以及可归属仪表/发票读数 | kg; °C; h; kWh; MJ | 每批；能源至少每个生产活动期 | 包括正常季节变化的代表性运行期 | 每个纳入设施及接收/储存区域 | 汇总批次数量；扣除皮重；按实测因果驱动分配共享调理能源；归一化至合格输出 | 校准、供应商规范、验收决定、温度轨迹、仪表核对和批次关联 |
-| `cp_preparation` | `fish_preparation` | 鱼投入/输出、用水、边角料和废水 | 批次单、校准秤、水表、废物票据 | lot_id; input_mass; prepared_mass; water_input; offcut_mass_by_disposition; reject_mass; wastewater_volume; solids_mass | 批次称量和计量，并按处置去向记录废物 | kg; m3 | 每批或与批次关联的连续仪表区间 | 代表性运行期 | 每条整理线 | 按批进行质量平衡；仅汇总相同产品形态和路线；归一化至整理后和最终输出 | 秤/仪表校准、批次核对和废物去向证据 |
-| `cp_salting_batch` | `salting_or_brining` | 鱼、盐、盐水用水、保存输出、废盐水、时间和温度 | 配方/批次单、秤、流量计、盐度计或经验证浓度测试、温度记录器 | lot_id; method; fish_input_mass; salt_mass; brine_water; brine_concentration; make_up; time; temperature; output_mass; spent_brine; discharge_destination | 称量各批次添加量和输出；按经验证计划监测浓度、时间和温度 | kg; m3; concentration unit; °C; h | 每批，监测频率由 HACCP/质量计划规定 | 代表性运行期 | 每条盐渍/盐水线和容器 | 批次质量平衡；不得跨实质不同方法平均；归一化至保存输出和参考产品 | 校准、配方批准、浓度检查、温度/时间记录、纠正措施和批次放行 |
-| `cp_drying_batch` | `non_smoking_drying` | 干燥器投入/输出、能源、终点和拒收物 | 批次单、校准秤、能源仪表、时间/温度/湿度记录、经验证终点测试 | lot_id; dryer_id; input_mass; output_mass; reject_mass; electricity; fuel; start_time; end_time; temperature_profile; humidity_profile; endpoint_method; endpoint_result | 称量投入/输出；计量能源；记录运行曲线；用经验证方法测试声明终点 | kg; kWh; MJ; °C; h; declared endpoint unit | 每批或连续运行区段 | 代表性季节和装载条件 | 每种干燥技术和场址 | 分开技术和配方；计算得率与单位能源；归一化至干制和最终产品 | 校准、仪表核对、终点测试记录、偏差/纠正措施和批次放行 |
-| `cp_packing_storage` | `packing_and_storage` | 产品、包装、拒收物、储存能源、时长和温度 | 包装物料清单、秤、仓库系统、温度记录器、仪表、废物记录 | lot_id; packed_net_mass; drained_mass_if_applicable; packaging_mass_by_material; rejects; storage_start; storage_end; temperature_profile; energy; occupied_capacity; waste_destination | 称量或核对包装材料和产品；计量储存能源；按经验证计划连续或定期记录储存条件 | kg; h; °C; kWh; MJ | 每个包装批次；储存能源和条件覆盖可归属区间 | 代表性运行期 | 每条包装线和储存系统 | 按产品净质量归一化包装；若无更优因果驱动，按占用容量-时间分配储存能源 | 净含量检查、物料核对、温度轨迹、仪表校准、批号和放行记录 |
+| `cp_fish_receipt` | `fish_receipt_and_conditioning` | 接收鱼、拒收物、解冻损失与调理能源 | 地磅/秤、接收检验、温度记录、仪表、供应商批次记录 | lot_id; species; product_form; origin; input_state; gross_mass; tare_mass; accepted_mass; reject_mass; thaw_loss; receipt_temperature; holding_time; electricity; fuel; disposition | 校准称量、验收检查、连续或批次温度记录以及可归属仪表/发票读数。汇总批次数量；扣除皮重；按实测因果驱动分配共享调理能源；归一化至合格输出 | kg; °C; h; kWh; MJ | 每批；能源至少每个生产活动期 | 包括正常季节变化的代表性运行期 | 每个纳入设施及接收/储存区域 | 每 1 kg 参考流 | 校准、供应商规范、验收决定、温度轨迹、仪表核对和批次关联 |
+| `cp_preparation` | `fish_preparation` | 鱼投入/输出、用水、边角料和废水 | 批次单、校准秤、水表、废物票据 | lot_id; input_mass; prepared_mass; water_input; offcut_mass_by_disposition; reject_mass; wastewater_volume; solids_mass | 批次称量和计量，并按处置去向记录废物。按批进行质量平衡；仅汇总相同产品形态和路线；归一化至整理后和最终输出 | kg; m3 | 每批或与批次关联的连续仪表区间 | 代表性运行期 | 每条整理线 | 每 1 kg 参考流 | 秤/仪表校准、批次核对和废物去向证据 |
+| `cp_salting_batch` | `salting_or_brining` | 鱼、盐、盐水用水、保存输出、废盐水、时间和温度 | 配方/批次单、秤、流量计、盐度计或经验证浓度测试、温度记录器 | lot_id; method; fish_input_mass; salt_mass; brine_water; brine_concentration; make_up; time; temperature; output_mass; spent_brine; discharge_destination | 称量各批次添加量和输出；按经验证计划监测浓度、时间和温度。批次质量平衡；不得跨实质不同方法平均；归一化至保存输出和参考产品 | kg; m3; concentration unit; °C; h | 每批，监测频率由 HACCP/质量计划规定 | 代表性运行期 | 每条盐渍/盐水线和容器 | 每 1 kg 参考流 | 校准、配方批准、浓度检查、温度/时间记录、纠正措施和批次放行 |
+| `cp_drying_batch` | `non_smoking_drying` | 干燥器投入/输出、能源、终点和拒收物 | 批次单、校准秤、能源仪表、时间/温度/湿度记录、经验证终点测试 | lot_id; dryer_id; input_mass; output_mass; reject_mass; electricity; fuel; start_time; end_time; temperature_profile; humidity_profile; endpoint_method; endpoint_result | 称量投入/输出；计量能源；记录运行曲线；用经验证方法测试声明终点。分开技术和配方；计算得率与单位能源；归一化至干制和最终产品 | kg; kWh; MJ; °C; h; declared endpoint unit | 每批或连续运行区段 | 代表性季节和装载条件 | 每种干燥技术和场址 | 每 1 kg 参考流 | 校准、仪表核对、终点测试记录、偏差/纠正措施和批次放行 |
+| `cp_packing_storage` | `packing_and_storage` | 产品、包装、拒收物、储存能源、时长和温度 | 包装物料清单、秤、仓库系统、温度记录器、仪表、废物记录 | lot_id; packed_net_mass; drained_mass_if_applicable; packaging_mass_by_material; rejects; storage_start; storage_end; temperature_profile; energy; occupied_capacity; waste_destination | 称量或核对包装材料和产品；计量储存能源；按经验证计划连续或定期记录储存条件。按产品净质量归一化包装；若无更优因果驱动，按占用容量-时间分配储存能源 | kg; h; °C; kWh; MJ | 每个包装批次；储存能源和条件覆盖可归属区间 | 代表性运行期 | 每条包装线和储存系统 | 每 1 kg 参考流 | 净含量检查、物料核对、温度轨迹、仪表校准、批号和放行记录 |
 
 ### 计算规则
 
@@ -628,6 +666,7 @@ sync_with: pcr.en-US.md
 | `calc_yield` | 整理、保存、干燥和包装 | 过程得率 = 合格过程输出质量 / 相同声明基准下的合格过程鱼投入质量 | 合格鱼投入；合格输出 | kg/kg 得率 |  |
 | `calc_shared_energy` | 共享仪表 | 可归属能源 = 实测共享能源 x 有记录的因果份额；经济分配前优先采用生产时间、计量负荷、占用容量-时间或其他合理物理驱动 | 仪表总量；因果驱动总量；产品份额 | 可归属 kWh 或 MJ | eu-pef-2021-2279 |
 | `calc_allocation_share` | 多输出过程 | 应用第 7 节所选层级，并从与被分配清单相同期间和边界的数据计算份额；数值容差内份额之和须为 1 | 细分清单或物理/经济驱动数据 | 分配后清单与分配份额 | eu-pef-2021-2279 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

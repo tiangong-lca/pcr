@@ -39,7 +39,7 @@ The PCR excludes solid single wire sold without stranding, insulated wire or mul
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Stranded wire, cable or plaited band of copper or aluminium, not electrically insulated |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,12 +99,14 @@ No exact public Tiangong mass flow represents the combined copper-or-aluminium r
 
 Record this exchange only for a copper route when purchased copper wire crosses the facility boundary into on-site drawing, annealing or cleaning.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: copper wire `da2d966d-fe62-44dc-ba0f-b1cd7c7cf33e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net copper-wire receipt consumed by the included preparation operations, adjusted for opening and closing stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_materials`
@@ -114,12 +116,14 @@ Record this exchange only for a copper route when purchased copper wire crosses 
 
 Record this exchange only for an aluminium route when purchased aluminium wire crosses the facility boundary into on-site drawing, annealing or cleaning.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminum wire `89db8507-09bd-45f8-ba96-4e459058412c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net aluminium-wire receipt consumed by the included preparation operations, adjusted for opening and closing stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_materials`
@@ -129,12 +133,14 @@ Record this exchange only for an aluminium route when purchased aluminium wire c
 
 Include separately metered or allocated electricity for drawing drives, annealing when electric, cleaning, pumps, filtration, exhaust and preparation-area auxiliaries.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
 - Amount rule: measured preparation-area electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -144,12 +150,14 @@ Include separately metered or allocated electricity for drawing drives, annealin
 
 Record water entering a water-based drawing-lubricant make-up, cleaning, rinsing or directly associated closed-loop system; exclude non-contact water that does not cross the process boundary.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net process-water input after separately quantified internal recirculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -159,12 +167,14 @@ Record water entering a water-based drawing-lubricant make-up, cleaning, rinsing
 
 Record the specific neat oil, oil-in-water emulsion, soap solution or other lubricant actually introduced to on-site drawing. Internal recirculation is not a new input.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Wire-drawing lubricant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured fresh lubricant and concentrate additions net of documented returns to supplier
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -174,12 +184,14 @@ Record the specific neat oil, oil-in-water emulsion, soap solution or other lubr
 
 Record only natural gas combusted on site for annealing or directly associated thermal cleaning; do not use this row for purchased heat or another fuel.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered natural-gas volume at declared reference conditions allocated to included preparation operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -189,12 +201,14 @@ Record only natural gas combusted on site for annealing or directly associated t
 
 Record only sodium hydroxide introduced when an alkaline degreasing or cleaning bath is used. Declare supplied concentration and report as-delivered mass.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-delivered sodium-hydroxide product added to the included bath
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -212,12 +226,14 @@ Record only sodium hydroxide introduced when an alkaline degreasing or cleaning 
 
 Record only for the copper route. This is the mass of copper wire released from included preparation to stranding, not accepted final stranded product.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: copper wire `da2d966d-fe62-44dc-ba0f-b1cd7c7cf33e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured copper wire transferred to stranding, adjusted for preparation work in progress
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_materials`
@@ -227,12 +243,14 @@ Record only for the copper route. This is the mass of copper wire released from 
 
 Record only for the aluminium route. This is the mass of aluminium wire released from included preparation to stranding, not accepted final stranded product.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminum wire `89db8507-09bd-45f8-ba96-4e459058412c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured aluminium wire transferred to stranding, adjusted for preparation work in progress
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_materials`
@@ -244,12 +262,14 @@ Record only for the aluminium route. This is the mass of aluminium wire released
 
 Record copper offcuts, breakage and rejected prepared wire leaving the process for internal or external recovery; record only for the copper route.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Copper Scrap `4fbbb5f1-560a-4052-ba0c-652c5dfc282e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net copper scrap leaving preparation, excluding material returned directly to the same work-in-progress balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_wastes`
@@ -259,12 +279,14 @@ Record copper offcuts, breakage and rejected prepared wire leaving the process f
 
 Record aluminium offcuts, breakage and rejected prepared wire leaving the process for internal or external recovery; record only for the aluminium route.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net aluminium scrap leaving preparation, excluding material returned directly to the same work-in-progress balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_wastes`
@@ -274,12 +296,14 @@ Record aluminium offcuts, breakage and rejected prepared wire leaving the proces
 
 Record spent lubricant removed as a separate waste after filtration, centrifuging or other internal recycle; do not include aqueous wastewater in this row.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Waste lubricating oil `9c1267ee-ba26-4c53-9643-89ae0c5764c4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass of separately removed spent lubricant sent to treatment, recovery or disposal
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_wastes`
@@ -289,12 +313,14 @@ Record spent lubricant removed as a separate waste after filtration, centrifugin
 
 Record aqueous effluent leaving the foreground after contact with drawing lubricant, metal or cleaning operations. Exclude water retained and reused internally.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Oily wire-drawing wastewater containing suspended copper or aluminium solids
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured discharged mass, or measured discharge volume converted with documented density, before off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_wastes`
@@ -306,12 +332,14 @@ Record aqueous effluent leaving the foreground after contact with drawing lubric
 
 Record direct fossil carbon dioxide emitted to air only when fuel is combusted on site and the amount is measured by an emissions-monitoring or accepted site carbon-accounting record. Upstream electricity emissions are excluded.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or accepted site-record fossil CO2 attributable to included preparation operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_emissions`
@@ -327,12 +355,14 @@ Record direct fossil carbon dioxide emitted to air only when fuel is combusted o
 
 Record only for a copper product. The wire may be received ready to strand or transferred from `wire_preparation`, but the same mass must not be counted twice at the facility boundary.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: copper wire `da2d966d-fe62-44dc-ba0f-b1cd7c7cf33e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured copper-wire mass issued to stranding, adjusted for stranding-area opening and closing stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stranding_materials`
@@ -342,12 +372,14 @@ Record only for a copper product. The wire may be received ready to strand or tr
 
 Record only for an aluminium product. The wire may be received ready to strand or transferred from `wire_preparation`, but the same mass must not be counted twice at the facility boundary.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminum wire `89db8507-09bd-45f8-ba96-4e459058412c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured aluminium-wire mass issued to stranding, adjusted for stranding-area opening and closing stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stranding_materials`
@@ -357,12 +389,14 @@ Record only for an aluminium product. The wire may be received ready to strand o
 
 Include electricity for stranding, bunching, braiding, compaction, take-up, inspection, rework and directly associated exhaust and controls.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
 - Amount rule: measured line electricity plus causally allocated directly associated auxiliaries, converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stranding_utilities`
@@ -380,12 +414,14 @@ Include electricity for stranding, bunching, braiding, compaction, take-up, insp
 
 This is the accepted factory-gate product after the declared dimensional, electrical and mechanical checks. Rework that remains inside the process is not a separate output.
 
+Output measurement — exactly 1,000 kg accepted net product by reference-flow definition. Source basis — 1,000 kg accepted reference product.
+
 - Selected flow: Stranded wire, cable or plaited band of copper or aluminium, not electrically insulated
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1,000 kg accepted net product by reference-flow definition
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-3-0-structure-2025`; `nist-wire-cable-terminology-circular-37`
@@ -396,12 +432,14 @@ This is the accepted factory-gate product after the declared dimensional, electr
 
 Record copper wire offcuts, strand breakage and final rejects leaving the process for recovery or disposal; record only for the copper route.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Copper Scrap `4fbbb5f1-560a-4052-ba0c-652c5dfc282e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net copper scrap leaving stranding and finishing after internal rework returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stranding_materials`
@@ -411,12 +449,14 @@ Record copper wire offcuts, strand breakage and final rejects leaving the proces
 
 Record aluminium wire offcuts, strand breakage and final rejects leaving the process for recovery or disposal; record only for the aluminium route.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net aluminium scrap leaving stranding and finishing after internal rework returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stranding_materials`
@@ -435,16 +475,18 @@ Record aluminium wire offcuts, strand breakage and final rejects leaving the pro
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_preparation_materials` | `wire_preparation` | copper/aluminium wire input and prepared-wire transfer | goods receipt, issue, transfer and stock record | metal; alloy; temper; coating; opening stock; receipts; issues; transfers; closing stock; lot; scale id | reconcile weighbridge, scale and enterprise records by metal and lot | kg | each receipt/transfer and monthly reconciliation | representative reporting year or declared campaign | all included preparation lines | net consumed or transferred mass divided by accepted reference-product mass and multiplied by 1,000 | calibration record; supplier certificate; stock reconciliation; lot traceability |
-| `cp_preparation_utilities` | `wire_preparation` | electricity, water, lubricant, natural gas and sodium hydroxide | meter, purchase, tank and bath-addition record | meter opening/closing; kWh; water volume/mass; gas volume and reference conditions; product mass; concentration; internal recycle; allocation driver | use dedicated meters where available; otherwise documented causal allocation from facility records | MJ, kg or m3 as applicable | continuous or each batch, reconciled monthly | representative reporting year or declared campaign | included preparation and pollution-control equipment | subtract documented internal returns, apply required unit conversion, divide by accepted reference-product mass and multiply by 1,000 | meter calibration; invoices; batch sheets; allocation worksheet; concentration certificate |
-| `cp_preparation_wastes` | `wire_preparation` | segregated metal scrap, spent lubricant and oily wastewater | scrap ticket, waste manifest, tank drawdown and discharge meter | waste identity; metal; mass/volume; density; origin; internal recycle; destination; treatment route; date | weigh each shipment or use calibrated tank/discharge records; keep internal recycle separate | kg | each shipment or discharge, reconciled monthly | representative reporting year or declared campaign | all included preparation lines and directly associated treatment | net mass leaving foreground divided by accepted reference-product mass and multiplied by 1,000 | scale/meter calibration; waste manifest; destination receipt; density record; discharge log |
-| `cp_preparation_emissions` | `wire_preparation` | direct fossil carbon dioxide | stack-monitoring or accepted site emissions record | source id; fuel; monitoring period; measured CO2 mass; operating hours; allocation driver; data gaps | use measured site record and allocate only the included source share | kg | continuous or reporting-period record | same period as activity data | on-site fuel combustion serving included preparation | attributable fossil CO2 divided by accepted reference-product mass and multiplied by 1,000 | monitor QA/QC; emissions report; source-to-line allocation record |
-| `cp_stranding_materials` | `stranding_and_finishing` | copper/aluminium wire input, accepted product and segregated scrap | material issue, production, inspection, rework, scrap and stock record | metal; alloy; construction; opening stock; issues; accepted mass; rework return; scrap mass; closing stock; lot; scale id | reconcile line and warehouse records by product lot and conductor metal | kg | each lot and monthly reconciliation | representative reporting year or declared campaign | all stranding, braiding, compaction and final-inspection lines | net input, accepted output and net outgoing scrap divided by accepted reference-product mass and multiplied by 1,000 | calibration record; acceptance record; scrap ticket; stock reconciliation; lot traceability |
-| `cp_stranding_utilities` | `stranding_and_finishing` | electricity | electricity meter and machine-time record | meter opening/closing; kWh; operating time; product lot; shared auxiliary load; allocation driver | dedicated line meter or documented causal allocation | kWh retained and MJ reported | continuous or per batch, reconciled monthly | representative reporting year or declared campaign | stranding and directly associated finishing equipment | convert kWh to MJ, divide by accepted reference-product mass and multiply by 1,000 | meter calibration; machine log; allocation worksheet |
+| `cp_preparation_materials` | `wire_preparation` | copper/aluminium wire input and prepared-wire transfer | goods receipt, issue, transfer and stock record | metal; alloy; temper; coating; opening stock; receipts; issues; transfers; closing stock; lot; scale id | reconcile weighbridge, scale and enterprise records by metal and lot. net consumed or transferred mass divided by accepted reference-product mass and multiplied by 1,000 | kg | each receipt/transfer and monthly reconciliation | representative reporting year or declared campaign | all included preparation lines | per 1000 kg reference flow | calibration record; supplier certificate; stock reconciliation; lot traceability |
+| `cp_preparation_utilities` | `wire_preparation` | electricity, water, lubricant, natural gas and sodium hydroxide | meter, purchase, tank and bath-addition record | meter opening/closing; kWh; water volume/mass; gas volume and reference conditions; product mass; concentration; internal recycle; allocation driver | use dedicated meters where available; otherwise documented causal allocation from facility records. subtract documented internal returns, apply required unit conversion, divide by accepted reference-product mass and multiply by 1,000 | MJ, kg or m3 as applicable | continuous or each batch, reconciled monthly | representative reporting year or declared campaign | included preparation and pollution-control equipment | per 1000 kg reference flow | meter calibration; invoices; batch sheets; allocation worksheet; concentration certificate |
+| `cp_preparation_wastes` | `wire_preparation` | segregated metal scrap, spent lubricant and oily wastewater | scrap ticket, waste manifest, tank drawdown and discharge meter | waste identity; metal; mass/volume; density; origin; internal recycle; destination; treatment route; date | weigh each shipment or use calibrated tank/discharge records; keep internal recycle separate. net mass leaving foreground divided by accepted reference-product mass and multiplied by 1,000 | kg | each shipment or discharge, reconciled monthly | representative reporting year or declared campaign | all included preparation lines and directly associated treatment | per 1000 kg reference flow | scale/meter calibration; waste manifest; destination receipt; density record; discharge log |
+| `cp_preparation_emissions` | `wire_preparation` | direct fossil carbon dioxide | stack-monitoring or accepted site emissions record | source id; fuel; monitoring period; measured CO2 mass; operating hours; allocation driver; data gaps | use measured site record and allocate only the included source share. attributable fossil CO2 divided by accepted reference-product mass and multiplied by 1,000 | kg | continuous or reporting-period record | same period as activity data | on-site fuel combustion serving included preparation | per 1000 kg reference flow | monitor QA/QC; emissions report; source-to-line allocation record |
+| `cp_stranding_materials` | `stranding_and_finishing` | copper/aluminium wire input, accepted product and segregated scrap | material issue, production, inspection, rework, scrap and stock record | metal; alloy; construction; opening stock; issues; accepted mass; rework return; scrap mass; closing stock; lot; scale id | reconcile line and warehouse records by product lot and conductor metal. net input, accepted output and net outgoing scrap divided by accepted reference-product mass and multiplied by 1,000 | kg | each lot and monthly reconciliation | representative reporting year or declared campaign | all stranding, braiding, compaction and final-inspection lines | per 1000 kg reference flow | calibration record; acceptance record; scrap ticket; stock reconciliation; lot traceability |
+| `cp_stranding_utilities` | `stranding_and_finishing` | electricity | electricity meter and machine-time record | meter opening/closing; kWh; operating time; product lot; shared auxiliary load; allocation driver | dedicated line meter or documented causal allocation. convert kWh to MJ, divide by accepted reference-product mass and multiply by 1,000 | kWh retained and MJ reported | continuous or per batch, reconciled monthly | representative reporting year or declared campaign | stranding and directly associated finishing equipment | per 1000 kg reference flow | meter calibration; machine log; allocation worksheet |
 
 ### Calculation Rules
 

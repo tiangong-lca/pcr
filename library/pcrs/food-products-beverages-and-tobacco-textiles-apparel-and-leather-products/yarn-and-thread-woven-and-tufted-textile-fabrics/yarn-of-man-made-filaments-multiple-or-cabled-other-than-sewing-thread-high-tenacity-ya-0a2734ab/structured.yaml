@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net yarn mass"
   how_well: "Conforming to CPC 26421 with declared filament material, number of component ends, ply or cable construction, twist direction and twist level, linear density, and package form"
   how_long_or_cycle: "One completed production lot at the factory gate; no use-stage service duration is assigned"
-  reference_flow_link: "Net mass of the qualifying output flow from doubling_twisting_winding"
+  reference_flow_link: "output_multiple_cabled_yarn"
 system_boundary:
   rules:
     - rule_id: boundary_required_operations
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased filament-yarn input requires a supplier-specific or representative upstream production dataset with matching polymer, yarn state, and geography."
   disclosure: "Declare input polymer, package state, component-end count, machinery route, process ownership, lot coverage, excluded wet or thermal operations, and whether reusable carriers cross the reporting boundary."
 reference_flow_definition:
-  reference_amount: "1,000 kg net yarn mass"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Yarn of man-made filaments, multiple or cabled (other than sewing thread, high tenacity yarn of polyamides, polyesters or viscose rayon), not put up for retail sale"
     uuid: "d3526e15-e0a8-4d96-8688-2738fd9d20ba"
@@ -104,13 +104,13 @@ process_inventory:
           flow_ref:
             uuid: "30173859-61d4-4518-ba9e-6846b8491c1b"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record purchased polyester filament yarn when it enters the reported lot as a component yarn."
+          description: "Record purchased polyester filament yarn when it enters the reported lot as a component yarn. Source basis — per 1,000 kg net qualifying yarn output."
           amount:
             expression: "Foreground net mass entering the lot, reconciled against output and polyester yarn waste."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -122,13 +122,13 @@ process_inventory:
           name: "Nylon 6 filament yarn, non-high-tenacity"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record ordinary-strength Nylon 6 filament yarn when it enters the reported lot; high-tenacity polyamide yarn is outside this PCR."
+          description: "Record ordinary-strength Nylon 6 filament yarn when it enters the reported lot; high-tenacity polyamide yarn is outside this PCR. Source basis — per 1,000 kg net qualifying yarn output."
           amount:
             expression: "Foreground net mass entering the lot, reconciled against output and Nylon 6 yarn waste."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -142,13 +142,13 @@ process_inventory:
           flow_ref:
             uuid: "af18d089-ed9e-4dd9-b3e3-5f5decb6c61b"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record purchased artificial filament yarn when it enters the reported lot as a component yarn."
+          description: "Record purchased artificial filament yarn when it enters the reported lot as a component yarn. Source basis — per 1,000 kg net qualifying yarn output."
           amount:
             expression: "Foreground net mass entering the lot, reconciled against output and artificial filament yarn waste."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -162,13 +162,13 @@ process_inventory:
           flow_ref:
             uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record metered electricity supplied to the twisting and winding machinery and directly supporting equipment within the process boundary."
+          description: "Record metered electricity supplied to the twisting and winding machinery and directly supporting equipment within the process boundary. Source basis — per 1,000 kg net qualifying yarn output."
           amount:
             expression: "Foreground submeter or reconciled facility-meter consumption for the reported lot."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -188,13 +188,13 @@ process_inventory:
           flow_ref:
             uuid: "d3526e15-e0a8-4d96-8688-2738fd9d20ba"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only output that satisfies the product identity and all exclusions in this PCR."
+          description: "Record only output that satisfies the product identity and all exclusions in this PCR. Output measurement — Foreground net mass of accepted qualifying yarn output; use this measurement as the normalization denominator. Source basis — 1,000 kg net qualifying yarn output."
           amount:
-            expression: "Foreground net mass of accepted qualifying yarn output; use this measurement as the normalization denominator."
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -207,13 +207,13 @@ process_inventory:
           name: "Waste polyester filament yarn"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record polyester filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste."
+          description: "Record polyester filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste. Source basis — per 1,000 kg net qualifying yarn output."
           amount:
             expression: "Foreground segregated waste mass leaving the process or transferred to on-site recovery."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -225,13 +225,13 @@ process_inventory:
           name: "Waste Nylon 6 filament yarn"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record ordinary-strength Nylon 6 filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste."
+          description: "Record ordinary-strength Nylon 6 filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste. Source basis — per 1,000 kg net qualifying yarn output."
           amount:
             expression: "Foreground segregated waste mass leaving the process or transferred to on-site recovery."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -243,13 +243,13 @@ process_inventory:
           name: "Waste artificial filament yarn"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record artificial filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste."
+          description: "Record artificial filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste. Source basis — per 1,000 kg net qualifying yarn output."
           amount:
             expression: "Foreground segregated waste mass leaving the process or transferred to on-site recovery."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net qualifying yarn output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -279,24 +279,24 @@ dataset_production:
       flow_role: "filament-yarn inputs, qualifying yarn output, and polymer-specific yarn wastes"
       record_type: "weighbridge, scale, lot ledger, and quality-release records"
       raw_fields: "timestamp; lot_id; material_identity; polymer; high_tenacity_flag; input_mass; accepted_output_mass; waste_mass; carrier_tare; disposition"
-      collection_method: "Weigh each input, accepted output, and segregated waste stream on calibrated equipment; subtract documented carrier tare and link every record to the lot."
+      collection_method: "Weigh each input, accepted output, and segregated waste stream on calibrated equipment; subtract documented carrier tare and link every record to the lot. sum net masses by row_id and lot, then normalize with calc_normalize_reference_mass"
       unit: "kg"
       frequency: "each lot and each waste handover"
       temporal_coverage: "entire reporting period"
       site_scope: "all included lines and shifts"
-      aggregation_rule: "sum net masses by row_id and lot, then normalize with calc_normalize_reference_mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration records; tare records; lot genealogy; quality-release status; waste transfer records"
     - protocol_id: cp_electricity_meter
       process_id: "doubling_twisting_winding"
       flow_role: "input_medium_voltage_electricity"
       record_type: "electricity submeter or reconciled facility meter"
       raw_fields: "meter_id; timestamp_start; timestamp_end; opening_reading; closing_reading; original_unit; machine_runtime; measured_load; lot_id"
-      collection_method: "Read the dedicated submeter for each lot; when shared, reconcile facility readings and allocate only with documented operating time and measured load."
+      collection_method: "Read the dedicated submeter for each lot; when shared, reconcile facility readings and allocate only with documented operating time and measured load. subtract opening from closing readings, remove documented out-of-boundary use, allocate shared use, convert to MJ, and normalize"
       unit: "original meter unit and MJ"
       frequency: "each lot or meter interval"
       temporal_coverage: "entire reporting period"
       site_scope: "all included twisting, winding, and directly supporting equipment"
-      aggregation_rule: "subtract opening from closing readings, remove documented out-of-boundary use, allocate shared use, convert to MJ, and normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter identity; meter calibration or verification; reconciliation; allocation record"
   calculation_rules:
     - id: calc_normalize_reference_mass
@@ -381,19 +381,19 @@ data_sources:
     used_for: "Transferable input-output inventory, material, energy, waste, and data-quality recording principles; no numerical BAT level is applied to yarn manufacture"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:16fab27c39e6386b9555ac6c781631339a173669f597f2bdaa39996e91ef2ac4"
+  source_sha256: "sha256:fc7f01a483f363a308f853b3cb6ab8815f654ef66c31507f4626d8328b5c1da5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5202"
+    - unit_id: "normative_5275"
       family: "system_boundary"
       span:
         start:
-          offset: 5202
-          line: 57
+          offset: 5275
+          line: 61
           column: 1
         end:
-          offset: 7322
-          line: 76
+          offset: 7395
+          line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Qualifying single or already-plied man-made filament yarn received on production packages, with material identity and upstream dataset reference declared |\n| starting_condition_role | Purchased product input to the foreground doubling, twisting, cabling, and winding operation |\n| product_classification_scope | CPC 26421 output; CPC 35520 synthetic filament yarn and CPC 35550 artificial filament yarn are common upstream input scopes |\n| recursive_input_rule | Any purchased yarn already classified within CPC 26421 remains a visible product input and links to a separate upstream dataset; it is not absorbed into the foreground output identity. |\n| upstream_dataset_requirement | Every purchased filament-yarn input requires a supplier-specific or representative upstream production dataset with matching polymer, yarn state, and geography. |\n| disclosure | Declare input polymer, package state, component-end count, machinery route, process ownership, lot coverage, excluded wet or thermal operations, and whether reusable carriers cross the reporting boundary. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_required_operations` | foreground_system_boundary | Include directly controlled assembly winding or creeling, twisting or cabling, take-up winding, in-process inspection, electricity use, qualifying output, and yarn waste handling for the reported lot. | `kim-et-al-2025-twisting-process`; `eu-textiles-bat-2022` |\n| `boundary_upstream_inputs` | purchased_filament_yarn | Keep each purchased filament yarn as an atomic product input linked to an upstream dataset; do not reconstruct polymer or filament production inside this foreground process. | `unsd-cpc-3-0-26421` |\n| `boundary_excluded_operations` | excluded_operations | Exclude dyeing, chemical finishing, external transport packaging, distribution, use, and end-of-life unless the study explicitly extends the boundary and inventories each added operation separately. | `eu-textiles-bat-2022` |\n\n"
       headings:
@@ -412,12 +412,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5202
-              line: 57
+              offset: 5275
+              line: 61
               column: 1
             end:
-              offset: 5223
-              line: 57
+              offset: 5296
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -432,16 +432,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_14232"
+    - unit_id: "normative_14686"
       family: "allocation"
       span:
         start:
-          offset: 14232
-          line: 214
+          offset: 14686
+          line: 234
           column: 1
         end:
-          offset: 14974
-          line: 222
+          offset: 15428
+          line: 242
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_lots` | mixed_product_production | Subdivide production by product lot, machine, and reporting period before applying allocation. |  |\n| `allocation_shared_electricity` | shared_electricity | When direct submetering is unavailable, allocate shared electricity using documented machine operating time and measured load; retain raw meter and production records. | `eu-textiles-bat-2022` |\n| `allocation_yarn_waste` | yarn_waste | Keep burdens of generated yarn waste with the foreground process up to the waste handover point; do not credit avoided virgin production inside this foreground inventory. |  |\n\n"
       headings:
@@ -460,12 +460,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 14232
-              line: 214
+              offset: 14686
+              line: 234
               column: 1
             end:
-              offset: 14272
-              line: 214
+              offset: 14726
+              line: 234
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -480,16 +480,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19010"
+    - unit_id: "normative_19683"
       family: "validation"
       span:
         start:
-          offset: 19010
-          line: 247
+          offset: 19683
+          line: 269
           column: 1
         end:
-          offset: 20182
-          line: 257
+          offset: 20855
+          line: 279
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_product | The output uses UUID `d3526e15-e0a8-4d96-8688-2738fd9d20ba`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, and the declared CPC 26421 scope. | `unsd-cpc-3-0-26421` |\n| `validate_exclusions` | product_lot | Records confirm that the product is not sewing thread, not high-tenacity polyamide, polyester, or viscose rayon yarn, and not put up for retail sale. | `unsd-cpc-3-0-26421` |\n| `validate_normalization` | inventory | Every exchange is normalized to exactly 1,000 kg measured net qualifying output using `calc_normalize_reference_mass`, while raw foreground values remain retained. |  |\n| `validate_atomic_inventory` | inventory | Every selected flow names one concrete product, electricity supply, waste, or elementary flow; combined categories and selector instructions are absent. | `eu-textiles-bat-2022` |\n| `validate_mass_reconciliation` | yarn_material_balance | Polymer-specific yarn inputs, accepted output, yarn wastes, and work-in-progress changes are reconciled and any residual is disclosed. |  |\n\n"
       headings:
@@ -508,12 +508,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19010
-              line: 247
+              offset: 19683
+              line: 269
               column: 1
             end:
-              offset: 19032
-              line: 247
+              offset: 19705
+              line: 269
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -532,194 +532,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5202"
+      unit_id: "normative_5275"
       source_span:
         start:
-          offset: 6455
-          line: 72
+          offset: 6528
+          line: 76
           column: 1
         end:
-          offset: 6781
-          line: 72
+          offset: 6854
+          line: 76
           column: 327
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_5202"
+      unit_id: "normative_5275"
       source_span:
         start:
-          offset: 6782
-          line: 73
+          offset: 6855
+          line: 77
           column: 1
         end:
-          offset: 7037
-          line: 73
+          offset: 7110
+          line: 77
           column: 256
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_excluded_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5202"
+      unit_id: "normative_5275"
       source_span:
         start:
-          offset: 7038
-          line: 74
+          offset: 7111
+          line: 78
           column: 1
         end:
-          offset: 7320
-          line: 74
+          offset: 7393
+          line: 78
           column: 283
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_lots"
       identity_kind: "explicit"
-      unit_id: "normative_14232"
+      unit_id: "normative_14686"
       source_span:
         start:
-          offset: 14345
-          line: 218
+          offset: 14799
+          line: 238
           column: 1
         end:
-          offset: 14503
-          line: 218
+          offset: 14957
+          line: 238
           column: 159
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_14232"
+      unit_id: "normative_14686"
       source_span:
         start:
-          offset: 14504
-          line: 219
+          offset: 14958
+          line: 239
           column: 1
         end:
-          offset: 14755
-          line: 219
+          offset: 15209
+          line: 239
           column: 252
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_yarn_waste"
       identity_kind: "explicit"
-      unit_id: "normative_14232"
+      unit_id: "normative_14686"
       source_span:
         start:
-          offset: 14756
-          line: 220
+          offset: 15210
+          line: 240
           column: 1
         end:
-          offset: 14972
-          line: 220
+          offset: 15426
+          line: 240
           column: 217
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19683"
       source_span:
         start:
-          offset: 19105
-          line: 251
+          offset: 19778
+          line: 273
           column: 1
         end:
-          offset: 19332
-          line: 251
+          offset: 20005
+          line: 273
           column: 228
     - pointer: "/validation_rules/1"
       rule_id: "validate_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19683"
       source_span:
         start:
-          offset: 19333
-          line: 252
+          offset: 20006
+          line: 274
           column: 1
         end:
-          offset: 19547
-          line: 252
+          offset: 20220
+          line: 274
           column: 215
     - pointer: "/validation_rules/2"
       rule_id: "validate_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19683"
       source_span:
         start:
-          offset: 19548
-          line: 253
+          offset: 20221
+          line: 275
           column: 1
         end:
-          offset: 19757
-          line: 253
+          offset: 20430
+          line: 275
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19683"
       source_span:
         start:
-          offset: 19758
-          line: 254
+          offset: 20431
+          line: 276
           column: 1
         end:
-          offset: 19981
-          line: 254
+          offset: 20654
+          line: 276
           column: 224
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_19010"
+      unit_id: "normative_19683"
       source_span:
         start:
-          offset: 19982
-          line: 255
+          offset: 20655
+          line: 277
           column: 1
         end:
-          offset: 20180
-          line: 255
+          offset: 20853
+          line: 277
           column: 199
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5202"
+      unit_id: "normative_5275"
       source_span:
         start:
-          offset: 5202
-          line: 57
-          column: 1
-        end:
-          offset: 5223
-          line: 57
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5202"
-      source_span:
-        start:
-          offset: 5251
+          offset: 5275
           line: 61
           column: 1
         end:
-          offset: 6382
-          line: 68
+          offset: 5296
+          line: 61
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5275"
+      source_span:
+        start:
+          offset: 5324
+          line: 65
+          column: 1
+        end:
+          offset: 6455
+          line: 72
           column: 222
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_14232"
+      unit_id: "normative_14686"
       source_span:
         start:
-          offset: 14232
-          line: 214
+          offset: 14686
+          line: 234
           column: 1
         end:
-          offset: 14272
-          line: 214
+          offset: 14726
+          line: 234
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19010"
+      unit_id: "normative_19683"
       source_span:
         start:
-          offset: 19010
-          line: 247
+          offset: 19683
+          line: 269
           column: 1
         end:
-          offset: 19032
-          line: 247
+          offset: 19705
+          line: 269
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -728,5 +728,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:16fab27c39e6386b9555ac6c781631339a173669f597f2bdaa39996e91ef2ac4"
-  generated_content_sha256: "sha256:c1a0f2fac2afde9c5e3f19a87f9b3ee745b04dc8537894b44b52f094f3f808e4"
+    sha256: "sha256:fc7f01a483f363a308f853b3cb6ab8815f654ef66c31507f4626d8328b5c1da5"
+  generated_content_sha256: "sha256:d951a4cd4853182570405a4b0c0ee61d398c49a602deffce25818eae67dee712"

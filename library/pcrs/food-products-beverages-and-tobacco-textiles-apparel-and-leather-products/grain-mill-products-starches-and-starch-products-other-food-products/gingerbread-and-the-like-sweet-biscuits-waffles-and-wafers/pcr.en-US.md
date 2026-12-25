@@ -35,11 +35,11 @@ This candidate does not yet provide product-specific routes for gingerbread, unf
 | How much | 1 kg net mass of saleable sandwich biscuits at the packaging-line gate, excluding packaging mass |
 | How well | Product conforms to the declared recipe family, biscuit-shell type, filling type and mass fraction, final moisture or water-activity specification, size or count-to-mass basis, and saleable quality criteria |
 | How long or cycle | One declared production campaign normalized to 1 kg output; shelf life is declared but downstream storage over that shelf life is outside the foreground boundary |
-| reference_flow_link | The reference product output row `packaged_sandwich_biscuit` in process `primary_packaging` |
+| reference_flow_link | `packaged_sandwich_biscuit` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Sandwich Cookie `80a32a82-0f7d-4112-a92e-5adcc89f1db3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ This candidate does not yet provide product-specific routes for gingerbread, unf
 | Required qualifiers | product subtype = cream-filled sandwich sweet biscuit; shell formulation and geometry; filling type and filling mass fraction; final moisture or water activity; net mass and count-to-mass basis; packaging configuration; rework policy; production technology; site geography; data period; market state = ambient-stable packaged product |
 
 When constructing a foreground data package, all `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The reference product output row `packaged_sandwich_biscuit` in process `primary_packaging`
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -110,7 +114,7 @@ Record the as-used flour mass from batch formulation and scale records. Declare 
 - Amount rule: measured batch flour mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -133,7 +137,7 @@ Record each sweetener separately where supplier datasets differ; aggregate only 
 - Amount rule: measured batch sweetener mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -156,7 +160,7 @@ Record each fat or oil by as-used mass and specification; do not combine shell f
 - Amount rule: measured batch fat and oil mass used in biscuit shells
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -179,7 +183,7 @@ Record water added to dough separately from cleaning and utility water. Water ev
 - Amount rule: measured water added to dough
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -202,7 +206,7 @@ Record salt, leavening agents, emulsifiers, flavours, cocoa, milk solids, and ot
 - Amount rule: measured or batch-sheet quantity by ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -212,13 +216,15 @@ Record salt, leavening agents, emulsifiers, flavours, cocoa, milk solids, and ot
 
 Use submetered electricity where available; otherwise allocate metered line electricity using operating time and verified equipment load.
 
+Source basis — per 1 kg mixed dough and then per reference flow.
+
 - Selected flow: Electricity, declared grid or supplier mix; Tiangong UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or causally allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg mixed dough and then per reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_meters`
 - Sources: `us-epa-energy-star-baking-2012`
@@ -237,13 +243,15 @@ Use submetered electricity where available; otherwise allocate metered line elec
 
 Record material that leaves the process without internal rework as waste and identify its treatment route.
 
+Source basis — per 1 kg mixed dough.
+
 - Selected flow: Organic food-production waste; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured disposed or externally recovered mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg mixed dough
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -266,13 +274,15 @@ Record material that leaves the process without internal rework as waste and ide
 
 Record gross dough output before forming and reconcile it with recipe inputs, retained vessel residue, spills, and sampling.
 
+Source basis — per dough batch.
+
 - Selected flow: Mixed biscuit dough; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch output or calculated recipe mass adjusted by measured losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per dough batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_recipe_and_batch_mass`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -299,13 +309,15 @@ Record gross dough output before forming and reconcile it with recipe inputs, re
 
 Transfer the gross mixed-dough mass from `mixed_dough_output` without duplicating upstream ingredients.
 
+Source basis — per 1 kg baked biscuit shells.
+
 - Selected flow: Mixed biscuit dough; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured dough transferred to the forming line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg baked biscuit shells
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -314,13 +326,15 @@ Transfer the gross mixed-dough mass from `mixed_dough_output` without duplicatin
 
 Record natural gas, other fuel, steam, or purchased heat separately. The source-backed range is a bakery-sector screening range and is not a substitute for site metering.
 
+Source basis — per 1 kg baked biscuit shells and then per reference flow.
+
 - Selected flow: Declared oven fuel, steam, or purchased heat; Tiangong UUID unresolved
 - Flow property / unit: Energy / MJ
 - Amount rule: metered oven thermal input by carrier, allocated to the declared campaign when shared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg baked biscuit shells and then per reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_meters`
 - Sources: `eu-jrc-fdm-bref-2019`; `us-epa-energy-star-baking-2012`
@@ -338,13 +352,15 @@ Record natural gas, other fuel, steam, or purchased heat separately. The source-
 
 Record forming drives, conveyors, oven fans, controls, and electrically heated ovens through submeters or a documented causal allocation.
 
+Source basis — per 1 kg baked biscuit shells and then per reference flow.
+
 - Selected flow: Electricity, declared grid or supplier mix; Tiangong UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or causally allocated forming and baking electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg baked biscuit shells and then per reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_meters`
 - Sources: `eu-jrc-fdm-bref-2019`; `us-epa-energy-star-baking-2012`
@@ -368,13 +384,15 @@ Record forming drives, conveyors, oven fans, controls, and electrically heated o
 
 Measure acceptable shells leaving the oven before cooling and record residual moisture or water-activity sampling basis.
 
+Source basis — per forming and baking campaign.
+
 - Selected flow: Baked sweet biscuit shells; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured acceptable shell mass leaving the oven
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per forming and baking campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -393,13 +411,15 @@ Measure acceptable shells leaving the oven before cooling and record residual mo
 
 Record burned, underbaked, broken, or contaminated shells that are not returned as internal rework.
 
+Source basis — per 1 kg baked biscuit shells.
+
 - Selected flow: Rejected biscuit waste; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg baked biscuit shells
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -418,12 +438,14 @@ Record burned, underbaked, broken, or contaminated shells that are not returned 
 
 When fuel is combusted on site, calculate and report direct stack releases separately from upstream fuel production; retain fuel quantity, composition, factor source, oxidation assumptions, and any stack measurements.
 
+Source basis — per 1 kg baked biscuit shells and then per reference flow.
+
 - Selected flow: Carrier-specific direct combustion emissions; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg by elementary flow
 - Amount rule: metered fuel quantity multiplied by approved carrier- and technology-specific factors, replaced by measured releases where required
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg baked biscuit shells and then per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel_meters`
@@ -439,13 +461,15 @@ When fuel is combusted on site, calculate and report direct stack releases separ
 
 Transfer the measured acceptable shell mass from the oven to the cooling stage.
 
+Source basis — per 1 kg cooled shells.
+
 - Selected flow: Baked sweet biscuit shells; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured shells entering cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cooled shells
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -454,13 +478,15 @@ Transfer the measured acceptable shell mass from the oven to the cooling stage.
 
 Include conveyors, fans, dehumidification, and conditioned-air loads attributable to shell cooling.
 
+Source basis — per 1 kg cooled shells and then per reference flow.
+
 - Selected flow: Electricity, declared grid or supplier mix; Tiangong UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or causally allocated cooling electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cooled shells and then per reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_meters`
 - Sources: `eu-jrc-fdm-bref-2019`; `us-epa-energy-star-baking-2012`
@@ -485,13 +511,15 @@ Include conveyors, fans, dehumidification, and conditioned-air loads attributabl
 
 Record shells released to filling after the declared time, temperature, and moisture or water-activity checks.
 
+Source basis — per cooling campaign.
+
 - Selected flow: Cooled sweet biscuit shells; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured acceptable cooled-shell mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cooling campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -502,13 +530,15 @@ Record shells released to filling after the declared time, temperature, and mois
 
 Record broken or contaminated shells leaving the route and distinguish external recovery from disposal.
 
+Source basis — per 1 kg cooled shells.
+
 - Selected flow: Rejected biscuit waste; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured breakage mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cooled shells
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -533,13 +563,15 @@ Record broken or contaminated shells leaving the route and distinguish external 
 
 Transfer cooled shell mass without duplicating shell ingredients or upstream burdens.
 
+Source basis — per 1 kg assembled sandwich biscuits.
+
 - Selected flow: Cooled sweet biscuit shells; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured shells issued to the assembly line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled sandwich biscuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_and_assembly`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -553,7 +585,7 @@ Record filling fats, sugar, cocoa, milk ingredients, flavours, emulsifiers, and 
 - Amount rule: measured batch mass by filling ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_and_assembly`
@@ -571,13 +603,15 @@ Record filling fats, sugar, cocoa, milk ingredients, flavours, emulsifiers, and 
 
 Include mixing or tempering of the ambient-stable filling, pumps, depositors, sandwiching equipment, conveyors, and directly attributable conditioning.
 
+Source basis — per 1 kg assembled sandwich biscuits.
+
 - Selected flow: Electricity, declared grid or supplier mix; Tiangong UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered or causally allocated filling and assembly electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled sandwich biscuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_meters`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -602,13 +636,15 @@ Include mixing or tempering of the ambient-stable filling, pumps, depositors, sa
 
 Measure gross acceptable assembled output before packaging and record filling fraction, count, and net mass checks.
 
+Source basis — per assembly campaign.
+
 - Selected flow: Unpackaged sandwich biscuits; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured acceptable assembled biscuit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_and_assembly`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -627,13 +663,15 @@ Measure gross acceptable assembled output before packaging and record filling fr
 
 Record unreworked filling residue, misassembled biscuits, and contaminated product by actual destination.
 
+Source basis — per 1 kg assembled sandwich biscuits.
+
 - Selected flow: Organic food-production waste; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured loss mass leaving the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled sandwich biscuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -658,13 +696,15 @@ Record unreworked filling residue, misassembled biscuits, and contaminated produ
 
 Transfer measured assembled output to packaging and retain the reconciliation between input, saleable output, samples, and rejects.
 
+Source basis — per packaging campaign.
+
 - Selected flow: Unpackaged sandwich biscuits; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured unpackaged biscuit mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_and_output`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -678,7 +718,7 @@ Record films, trays, cartons, labels, inks, and closures separately by material 
 - Amount rule: packaging bill of materials reconciled with issue and scrap records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_and_output`
@@ -701,7 +741,7 @@ Include wrapper, cartoner, labeller, checkweigher, inspection, and directly attr
 - Amount rule: submetered or causally allocated packaging electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_meters`
@@ -725,12 +765,14 @@ Include wrapper, cartoner, labeller, checkweigher, inspection, and directly attr
 
 This is the quantitative reference output. Record net biscuit mass after excluding all packaging mass.
 
+Output measurement — fixed reference amount of 1 kg net saleable biscuit mass.
+
 - Selected flow: Sandwich Cookie `80a32a82-0f7d-4112-a92e-5adcc89f1db3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net saleable biscuit mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -755,7 +797,7 @@ Record start-up film, trim, rejected packs, labels, cartons, and other packaging
 - Amount rule: measured packaging scrap by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_and_output`
@@ -778,7 +820,7 @@ Record crushed, contaminated, underweight, or otherwise rejected product that is
 - Amount rule: measured product loss by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable sandwich biscuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_rework_and_waste`
@@ -809,7 +851,7 @@ Record water used for cleaning, sanitation, and controlled wet cleaning separate
 - Amount rule: metered or causally allocated cleaning-water use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production campaign and then per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_chemicals_and_effluent`
@@ -832,7 +874,7 @@ Record each detergent, sanitizer, and other cleaning chemical on an as-supplied 
 - Amount rule: purchase or issue records reconciled with concentration and dosing logs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production campaign and then per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_water_chemicals_and_effluent`
@@ -855,7 +897,7 @@ Include compressed air, HVAC, lighting, cleaning heat, and other shared utilitie
 - Amount rule: metered shared utility use allocated with documented causal drivers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production campaign and then per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel_meters`
@@ -888,7 +930,7 @@ Record measured discharge mass or volume, destination, and relevant load indicat
 - Amount rule: metered discharge allocated to the campaign using a causal basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production campaign and then per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_chemicals_and_effluent`
@@ -911,7 +953,7 @@ Record swept crumbs, filter residues, contaminated absorbents, and other solid c
 - Amount rule: measured or documented container mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production campaign and then per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_chemicals_and_effluent`
@@ -945,12 +987,12 @@ Record swept crumbs, filter residues, contaminated absorbents, and other solid c
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_recipe_and_batch_mass` | `ingredient_and_dough_preparation` | recipe ingredients and mixed dough | batch formulation, scale record, material issue, moisture specification | batch_id; product_id; ingredient_id; supplier_lot; gross_mass; tare_mass; net_mass; moisture_basis; timestamp; dough_output_mass | Calibrated scales reconciled with approved recipe and material issue records | kg | Every batch | Complete declared data period, including start-up and changeover batches | All lines and campaigns producing the declared product | Sum ingredient and dough masses by batch; normalize only after batch reconciliation | Scale calibration; approved recipe version; lot traceability; exception log |
-| `cp_energy_and_fuel_meters` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging`; `shared_cleaning_and_utilities` | electricity, fuels, steam, heat, compressed air, and direct combustion releases | utility meter, fuel invoice, submeter, operating log, emission-factor record | meter_id; carrier; opening_reading; closing_reading; unit; start_time; end_time; product_output; equipment_runtime; factor_id; factor_value | Read calibrated meters at campaign boundaries or use interval data; reconcile with site totals and fuel purchases | kWh; MJ; carrier unit; kg emission | Per campaign or interval no longer than one month, with campaign allocation | At least 12 representative months where available; otherwise the complete shorter period with seasonality limitation disclosed | Manufacturing site and all directly supporting utilities | Subtract non-production and separately metered loads; allocate residual shared use by documented causal driver; normalize to net product | Meter calibration; invoice reconciliation; equipment runtime; factor source and version; site energy balance |
-| `cp_outputs_rework_and_waste` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging` | process outputs, internal rework, rejects, and waste destinations | production counter, scale ticket, reject log, rework log, waste manifest | batch_id; process_id; gross_output_mass; acceptable_output_mass; rework_mass; waste_mass; destination; moisture_or_aw; timestamp | Measure outputs and losses at each process transfer; identify internal rework separately from material leaving the foreground route | kg | Every batch or shift | Complete declared data period | All representative-route lines and waste destinations | Reconcile input, acceptable output, rework, waste, samples, and documented evaporation by process | Calibrated scales; signed waste records; quality-release record; mass-balance exception investigation |
-| `cp_filling_and_assembly` | `filling_and_assembly` | filling formulation, shell input, filling fraction, and assembled output | filling batch sheet, scale record, depositor setting, checkweigher record | filling_batch_id; ingredient_id; ingredient_mass; shell_mass; filling_mass; assembled_mass; unit_count; sample_net_mass; reject_mass | Reconcile filling batch ingredients with deposited mass and assembled-biscuit output; verify filling fraction by representative sampling | kg; count; fraction | Every filling batch and product changeover | Complete declared data period | All declared product variants in the representative route | Calculate filling mass fraction from measured filling and final product mass; weight by saleable output | Scale and checkweigher calibration; approved filling recipe; sampling plan; deviation record |
-| `cp_packaging_material_and_output` | `primary_packaging` | packaging materials, packaging scrap, and reference output | packaging bill of materials, issue record, scrap record, checkweigher, finished-goods record | material_id; material_mass; packs_produced; net_mass_per_pack; packaging_scrap_mass; product_reject_mass; saleable_net_product_mass | Reconcile packaging issues with saleable packs, packaging scrap, and remaining stock; determine net food mass separately | kg; count | Every packaging campaign | Complete declared data period | All primary packaging formats declared in scope | Sum material-specific packaging mass and divide by saleable net product mass; keep packaging outside reference mass | Approved packaging specification; checkweigher calibration; stock reconciliation; scrap destination record |
-| `cp_cleaning_water_chemicals_and_effluent` | `shared_cleaning_and_utilities` | cleaning water, chemicals, wastewater, and solid residues | water meter, chemical issue, cleaning log, effluent meter or sample, waste record | cleaning_event_id; equipment_or_area; water_volume; water_temperature; chemical_product_mass; dilution; effluent_volume; COD_or_other_load; solid_waste_mass; destination | Meter water and effluent where practicable; reconcile chemicals with dosing records; allocate shared events using cleaned area, duration, or campaign count | kg; m3; concentration; kg load | Every cleaning event with monthly reconciliation | Complete declared data period including major sanitation events | Equipment and areas serving the declared route | Convert volume with documented density; allocate only the shared portion by causal driver; normalize to net product | Meter calibration; cleaning schedule; dosing verification; laboratory report; treatment invoice or manifest |
+| `cp_recipe_and_batch_mass` | `ingredient_and_dough_preparation` | recipe ingredients and mixed dough | batch formulation, scale record, material issue, moisture specification | batch_id; product_id; ingredient_id; supplier_lot; gross_mass; tare_mass; net_mass; moisture_basis; timestamp; dough_output_mass | Calibrated scales reconciled with approved recipe and material issue records. Sum ingredient and dough masses by batch; normalize only after batch reconciliation | kg | Every batch | Complete declared data period, including start-up and changeover batches | All lines and campaigns producing the declared product | per 1 kg reference flow | Scale calibration; approved recipe version; lot traceability; exception log |
+| `cp_energy_and_fuel_meters` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging`; `shared_cleaning_and_utilities` | electricity, fuels, steam, heat, compressed air, and direct combustion releases | utility meter, fuel invoice, submeter, operating log, emission-factor record | meter_id; carrier; opening_reading; closing_reading; unit; start_time; end_time; product_output; equipment_runtime; factor_id; factor_value | Read calibrated meters at campaign boundaries or use interval data; reconcile with site totals and fuel purchases. Subtract non-production and separately metered loads; allocate residual shared use by documented causal driver; normalize to net product | kWh; MJ; carrier unit; kg emission | Per campaign or interval no longer than one month, with campaign allocation | At least 12 representative months where available; otherwise the complete shorter period with seasonality limitation disclosed | Manufacturing site and all directly supporting utilities | per 1 kg reference flow | Meter calibration; invoice reconciliation; equipment runtime; factor source and version; site energy balance |
+| `cp_outputs_rework_and_waste` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging` | process outputs, internal rework, rejects, and waste destinations | production counter, scale ticket, reject log, rework log, waste manifest | batch_id; process_id; gross_output_mass; acceptable_output_mass; rework_mass; waste_mass; destination; moisture_or_aw; timestamp | Measure outputs and losses at each process transfer; identify internal rework separately from material leaving the foreground route. Reconcile input, acceptable output, rework, waste, samples, and documented evaporation by process | kg | Every batch or shift | Complete declared data period | All representative-route lines and waste destinations | per 1 kg reference flow | Calibrated scales; signed waste records; quality-release record; mass-balance exception investigation |
+| `cp_filling_and_assembly` | `filling_and_assembly` | filling formulation, shell input, filling fraction, and assembled output | filling batch sheet, scale record, depositor setting, checkweigher record | filling_batch_id; ingredient_id; ingredient_mass; shell_mass; filling_mass; assembled_mass; unit_count; sample_net_mass; reject_mass | Reconcile filling batch ingredients with deposited mass and assembled-biscuit output; verify filling fraction by representative sampling. Calculate filling mass fraction from measured filling and final product mass; weight by saleable output | kg; count; fraction | Every filling batch and product changeover | Complete declared data period | All declared product variants in the representative route | per 1 kg reference flow | Scale and checkweigher calibration; approved filling recipe; sampling plan; deviation record |
+| `cp_packaging_material_and_output` | `primary_packaging` | packaging materials, packaging scrap, and reference output | packaging bill of materials, issue record, scrap record, checkweigher, finished-goods record | material_id; material_mass; packs_produced; net_mass_per_pack; packaging_scrap_mass; product_reject_mass; saleable_net_product_mass | Reconcile packaging issues with saleable packs, packaging scrap, and remaining stock; determine net food mass separately. Sum material-specific packaging mass and divide by saleable net product mass; keep packaging outside reference mass | kg; count | Every packaging campaign | Complete declared data period | All primary packaging formats declared in scope | per 1 kg reference flow | Approved packaging specification; checkweigher calibration; stock reconciliation; scrap destination record |
+| `cp_cleaning_water_chemicals_and_effluent` | `shared_cleaning_and_utilities` | cleaning water, chemicals, wastewater, and solid residues | water meter, chemical issue, cleaning log, effluent meter or sample, waste record | cleaning_event_id; equipment_or_area; water_volume; water_temperature; chemical_product_mass; dilution; effluent_volume; COD_or_other_load; solid_waste_mass; destination | Meter water and effluent where practicable; reconcile chemicals with dosing records; allocate shared events using cleaned area, duration, or campaign count. Convert volume with documented density; allocate only the shared portion by causal driver; normalize to net product | kg; m3; concentration; kg load | Every cleaning event with monthly reconciliation | Complete declared data period including major sanitation events | Equipment and areas serving the declared route | per 1 kg reference flow | Meter calibration; cleaning schedule; dosing verification; laboratory report; treatment invoice or manifest |
 
 ### Calculation Rules
 
@@ -964,6 +1006,7 @@ Record swept crumbs, filter residues, contaminated absorbents, and other solid c
 | `calc_combustion_releases` | on-site fuel combustion | direct release = metered fuel quantity multiplied by a declared carrier- and technology-specific factor, adjusted by measurement or oxidation assumptions; report each elementary flow separately | fuel quantity; composition; factor identity; factor value; stack measurement when available | direct elementary-flow mass per reference flow | `eu-jrc-fdm-bref-2019` |
 | `calc_packaging_mass` | primary packaging | packaging mass per reference flow = material issued - returned stock - material-specific scrap, divided by saleable net biscuit mass; reconcile with bill of materials | packaging issue; return; scrap; packs; net product mass | kg packaging material per kg net product | `environdec-pcr-2025-03` |
 | `calc_rework_netting` | internal rework | keep gross rework generation and return visible; exclude the internal transfer from external inputs and outputs while retaining additional resources and unreworked loss | rework generated; rework returned; rework resources; rework discarded | net external waste and transparent internal-loop record | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

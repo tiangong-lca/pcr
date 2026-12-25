@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 制造商大门处 1 kg 成品仪器净质量 |
 | How well | 已按所声明信号、信道、网络或传输测试进行配置，并通过制造商校准和功能验收准则 |
 | How long or cycle | 一个生产批次，归一化为 1 kg 成品净输出；使用阶段持续时间不属于本从摇篮到大门参考 |
-| reference_flow_link | `finished_telecommunications_instrument` 中合格成品输出的净质量 |
+| reference_flow_link | `finished_telecommunications_instrument` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 电信用仪器和器械（阴极射线示波器和录波器除外） `c867c593-71b0-499b-8f6f-3e606cfee4e9` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 所声明电信测试功能；被测参数及频率或数据率范围；准确度和校准状态；型号及硬件配置；随附显示器、电源、线缆和附件；产品净质量；包装配置；生产场址及期间；生产技术；制造商大门边界 |
 
 必需限定信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺少上述限定信息的数据包，其参考流定义不完整。
+
+产品及交付条件　`finished_telecommunications_instrument` 中合格成品输出的净质量
 
 ## 4. 计量与单位规则
 
@@ -95,13 +97,15 @@ sync_with: pcr.en-US.md
 
 外购装配印制线路板作为完整电子组件进入前景边界。根据接收或物料清单记录其质量。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：装配印制线路板
 - 流属性/单位：Mass / kg
 - 数量规则：合格与不合格装配中安装的前景质量，扣除退回的供应商包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_material_mass`
 - 来源：
@@ -110,13 +114,15 @@ sync_with: pcr.en-US.md
 
 记录安装在仪器上的已加工铝制外壳质量；不得用未锻轧铝替代。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：铝制仪器外壳
 - 流属性/单位：Mass / kg
 - 数量规则：合格与不合格装配中安装的前景质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_material_mass`
 - 来源：
@@ -125,13 +131,15 @@ sync_with: pcr.en-US.md
 
 仅在所声明配置安装 LCD 显示模组时纳入。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：液晶显示模组 `264605c6-41b8-4baa-82b0-e27e815063a0`
 - 流属性/单位：Mass / kg
 - 数量规则：前景安装模组质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_material_mass`
 - 来源：
@@ -140,13 +148,15 @@ sync_with: pcr.en-US.md
 
 仅在现场焊接或返工时纳入。记录领用量减去未开封退料量。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：不含铅焊料，含助焊剂 `4fbe5177-aa26-4ea6-b034-b59ad19f587e`
 - 流属性/单位：Mass / kg
 - 数量规则：焊接与返工净领用材料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solder_material_balance`
 - 来源：`oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -155,13 +165,15 @@ sync_with: pcr.en-US.md
 
 仅在异丙醇用于焊后清洗或精密清洗时纳入。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：异丙醇 `a4a75541-e156-4e30-947c-ba067a682afd`
 - 流属性/单位：Mass / kg
 - 数量规则：采购量加期初库存减期末库存和转出量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_mass_balance`
 - 来源：`oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -170,13 +182,15 @@ sync_with: pcr.en-US.md
 
 记录最终装配、焊接、清洗、局部排风和返工应归属的电力。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量，或按装配区电表进行有文件依据的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_by_process`
 - 来源：
@@ -193,13 +207,15 @@ sync_with: pcr.en-US.md
 
 该内部中间体将同一物理装配体转入校准，不代表市场产品。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：校准前装配电信测试仪器
 - 流属性/单位：Mass / kg
 - 数量规则：转入校准的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_mass`
 - 来源：
@@ -210,13 +226,15 @@ sync_with: pcr.en-US.md
 
 记录不合格且离开前景进入回收或处理的装配印制线路板；披露去向和危险废物分类。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：废弃装配印制线路板 `eb5ffe4a-49af-450c-9a31-3efdfd343f8a`
 - 流属性/单位：Mass / kg
 - 数量规则：离开装配过程的称量或联单废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_manifest`
 - 来源：`us-epa-electronics-sector-1995`
@@ -225,13 +243,15 @@ sync_with: pcr.en-US.md
 
 仅在熔融焊料操作或返工产生单独收集的焊渣时纳入。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：焊渣
 - 流属性/单位：Mass / kg
 - 数量规则：转入回收或处理的焊渣称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_manifest`
 - 来源：`oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -240,13 +260,15 @@ sync_with: pcr.en-US.md
 
 仅在废异丙醇作为单独管理的废物离开前景时纳入。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：废异丙醇清洗溶剂
 - 流属性/单位：Mass / kg
 - 数量规则：送往回收或处理的废溶剂称量或联单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solvent_mass_balance`
 - 来源：`oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -257,13 +279,15 @@ sync_with: pcr.en-US.md
 
 纳入清洗产生的未捕集异丙醇蒸发量。不得将已捕集溶剂同时计为空气排放和废溶剂。
 
+原始记录基准　每 kg 装配仪器输出。
+
 - 选定流：异丙醇 `fe0acd60-3ddc-11dd-a843-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：场址测量值，或扣除有文件依据的回收和废物转移后分配给空气的溶剂质量平衡余额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 装配仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_mass_balance`
 - 来源：`oecd-electronics-chemicals-2014`
@@ -278,13 +302,15 @@ sync_with: pcr.en-US.md
 
 使用与最终装配输出相同的数据集特定内部流。
 
+原始记录基准　每 kg 合格已校准仪器输出。
+
 - 选定流：校准前装配电信测试仪器
 - 流属性/单位：Mass / kg
 - 数量规则：在制品核对后等于所链接的 `assembled_instrument_output`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已校准仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_transfer_mass`
 - 来源：
@@ -293,13 +319,15 @@ sync_with: pcr.en-US.md
 
 记录应归属于该批次的测试台、固件加载、校准和环境调节电力。
 
+原始记录基准　每 kg 合格已校准仪器输出。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量，或按测试区电表进行有文件依据的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已校准仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_by_process`
 - 来源：
@@ -316,13 +344,15 @@ sync_with: pcr.en-US.md
 
 记录转入包装的合格仪器净质量；不合格品留在返工中或计入适用废物流。
 
+原始记录基准　每 kg 合格已校准仪器输出。
+
 - 选定流：包装前已校准电信测试仪器
 - 流属性/单位：Mass / kg
 - 数量规则：转入包装的合格实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已校准仪器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_mass`
 - 来源：
@@ -346,7 +376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在制品核对后等于所链接的 `calibrated_instrument_output`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品仪器净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_transfer_mass`
@@ -361,7 +391,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景包装规范或称量包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品仪器净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -376,7 +406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景包装规范或称量内页质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品仪器净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -394,12 +424,14 @@ sync_with: pcr.en-US.md
 
 参考输出为制造商大门处合格仪器；包装质量单独列入清单且不计入参考净质量。
 
+产出计量　1 kg 合格成品仪器净质量。
+
 - 选定流：电信用仪器和器械（阴极射线示波器和录波器除外） `c867c593-71b0-499b-8f6f-3e606cfee4e9`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 合格成品仪器净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -424,13 +456,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_material_mass` | `final_assembly` | 外购组件 | 接收与物料清单记录 | 零件号；安装数量；单件质量；不合格品；退料 | 核对受控物料清单、接收和生产记录，并核验代表性单件质量。 | kg | 每型号和批次 | 代表性连续生产期，可得时通常至少覆盖一个完整报告年度 | 范围内全部最终装配线 | 按零件汇总安装和不合格质量，再按装配输出归一化。 | 受控 BOM 版本；秤重或供应商质量；核对记录 |
-| `cp_solder_material_balance` | `final_assembly` | 焊料投入与焊渣 | 物料领退和废物记录 | 期初库存；收货；领用；退料；期末库存；焊渣质量 | 核对报告期物料库存并与焊渣联单交叉检查。 | kg | 每月及报告期合计 | 与输出同一期间 | 范围内全部焊接和返工工位 | 焊料净用量 = 期初 + 收货 - 期末 - 转出；焊渣单独报告。 | 库存台账；校准秤；废物联单 |
-| `cp_solvent_mass_balance` | `final_assembly` | 异丙醇投入、废物与空气排放 | 采购、库存、回收、废物和排放记录 | 期初库存；收货；期末库存；转移；回收溶剂；废溶剂；实测空气排放 | 在一致期间核对全部异丙醇路径，量化或说明余额不确定性。 | kg | 每月及报告期合计 | 与输出同一期间 | 范围内全部清洗工位、储存和治理设施 | 投入 = 回收 + 废溶剂 + 空气排放 + 库存变化 + 有文件依据的余额。 | 库存台账；废物联单；治理记录；测量或平衡计算 |
-| `cp_electricity_by_process` | `final_assembly`; `calibration_test` | 电力 | 电表和设备运行记录 | 电表起止值；kWh；设备；运行时间；待机；批次输出 | 优先分表计量；否则按实测设备功率和运行时间分配区域电表。 | kWh 和 MJ | 每批次并按月核对 | 与输出同一期间 | 范围内装配和测试区域 | 将 kWh 换算为 MJ，并分别按装配和校准/测试输出归一化。 | 电表标识；校准状态；运行日志；分配工作表 |
-| `cp_intermediate_transfer_mass` | `final_assembly`; `calibration_test`; `final_packaging` | 内部中间体 | 生产转移与在制品记录 | 数量；单件质量；转移状态；不合格品；期初/期末在制品 | 核对过程间转移，避免重复计算同一物理仪器。 | kg | 每批次 | 与输出同一期间 | 全部纳入过程 | 发送过程输出经在制品核对后等于接收过程输入。 | 转移记录；秤重或批准单件质量；在制品核对 |
-| `cp_waste_manifest` | `final_assembly` | 电子和焊接废物 | 废物称量和运输记录 | 废物类型；毛重/皮重/净重；日期；去向；处理；危险代码 | 分别收集各废物类型并保留运输或处理记录。 | kg | 每次运输并汇总报告期 | 与输出同一期间 | 全部纳入装配和返工工位 | 按原子废物流和去向汇总净质量，不合并废物类型。 | 校准秤；联单；回收商凭证 |
-| `cp_packaging_mass` | `final_packaging` | 包装投入 | 包装规范和领料记录 | 组件；材料；单件质量；领用量；退料；包装输出 | 核验各包装组件质量，并将领料与包装输出核对。 | kg | 每配置和批次 | 与输出同一期间 | 范围内全部包装线 | 分别汇总各包装组件并按成品仪器净质量归一化。 | 批准包装规范；秤重记录；领料核对 |
+| `cp_component_material_mass` | `final_assembly` | 外购组件 | 接收与物料清单记录 | 零件号；安装数量；单件质量；不合格品；退料 | 核对受控物料清单、接收和生产记录，并核验代表性单件质量。按零件汇总安装和不合格质量，再按装配输出归一化。 | kg | 每型号和批次 | 代表性连续生产期，可得时通常至少覆盖一个完整报告年度 | 范围内全部最终装配线 | 每 1 kg 参考流 | 受控 BOM 版本；秤重或供应商质量；核对记录 |
+| `cp_solder_material_balance` | `final_assembly` | 焊料投入与焊渣 | 物料领退和废物记录 | 期初库存；收货；领用；退料；期末库存；焊渣质量 | 核对报告期物料库存并与焊渣联单交叉检查。焊料净用量 = 期初 + 收货 - 期末 - 转出；焊渣单独报告。 | kg | 每月及报告期合计 | 与输出同一期间 | 范围内全部焊接和返工工位 | 每 1 kg 参考流 | 库存台账；校准秤；废物联单 |
+| `cp_solvent_mass_balance` | `final_assembly` | 异丙醇投入、废物与空气排放 | 采购、库存、回收、废物和排放记录 | 期初库存；收货；期末库存；转移；回收溶剂；废溶剂；实测空气排放 | 在一致期间核对全部异丙醇路径，量化或说明余额不确定性。投入 = 回收 + 废溶剂 + 空气排放 + 库存变化 + 有文件依据的余额。 | kg | 每月及报告期合计 | 与输出同一期间 | 范围内全部清洗工位、储存和治理设施 | 每 1 kg 参考流 | 库存台账；废物联单；治理记录；测量或平衡计算 |
+| `cp_electricity_by_process` | `final_assembly`; `calibration_test` | 电力 | 电表和设备运行记录 | 电表起止值；kWh；设备；运行时间；待机；批次输出 | 优先分表计量；否则按实测设备功率和运行时间分配区域电表。将 kWh 换算为 MJ，并分别按装配和校准/测试输出归一化。 | kWh 和 MJ | 每批次并按月核对 | 与输出同一期间 | 范围内装配和测试区域 | 每 1 kg 参考流 | 电表标识；校准状态；运行日志；分配工作表 |
+| `cp_intermediate_transfer_mass` | `final_assembly`; `calibration_test`; `final_packaging` | 内部中间体 | 生产转移与在制品记录 | 数量；单件质量；转移状态；不合格品；期初/期末在制品 | 核对过程间转移，避免重复计算同一物理仪器。发送过程输出经在制品核对后等于接收过程输入。 | kg | 每批次 | 与输出同一期间 | 全部纳入过程 | 每 1 kg 参考流 | 转移记录；秤重或批准单件质量；在制品核对 |
+| `cp_waste_manifest` | `final_assembly` | 电子和焊接废物 | 废物称量和运输记录 | 废物类型；毛重/皮重/净重；日期；去向；处理；危险代码 | 分别收集各废物类型并保留运输或处理记录。按原子废物流和去向汇总净质量，不合并废物类型。 | kg | 每次运输并汇总报告期 | 与输出同一期间 | 全部纳入装配和返工工位 | 每 1 kg 参考流 | 校准秤；联单；回收商凭证 |
+| `cp_packaging_mass` | `final_packaging` | 包装投入 | 包装规范和领料记录 | 组件；材料；单件质量；领用量；退料；包装输出 | 核验各包装组件质量，并将领料与包装输出核对。分别汇总各包装组件并按成品仪器净质量归一化。 | kg | 每配置和批次 | 与输出同一期间 | 范围内全部包装线 | 每 1 kg 参考流 | 批准包装规范；秤重记录；领料核对 |
 
 ### 计算规则
 
@@ -440,6 +472,7 @@ sync_with: pcr.en-US.md
 | `calc_electricity_mj` | 电力行 | 电力（MJ）= 电表电力（kWh）× 3.6。 | kWh | MJ |  |
 | `calc_solvent_balance` | 异丙醇路径 | 空气排放 = 核对后的异丙醇投入 - 回收溶剂 - 废溶剂 - 期末库存增加 - 其他有文件依据的转移；不得报告负值，并调查重大余额。 | 投入；回收；废物；库存变化；转移 | 排入空气的异丙醇及平衡余额 | `oecd-electronics-chemicals-2014` |
 | `calc_internal_transfer` | 内部中间体 | 接收过程投入 = 发送过程输出，仅按有文件依据的在制品变动调整；任何损失必须归入具体废物或排放。 | 转移质量；期初/期末在制品 | 链接的中间体投入 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净面粉 |
 | How well | 已声明谷物种类或混合物、等级、全谷物或精制状态、适用时的出粉率或灰分规格、水分、粒径、处理/添加剂状态和交付形式 |
 | How long or cycle | 磨坊门处一个生产和发运批次；不赋予使用期功能 |
-| reference_flow_link | 参考产品输出 `flour_product_output` 实现该功能单位 |
+| reference_flow_link | `flour_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 面粉 `67b80ae5-687f-418a-84ba-f06b01a6139b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ sync_with: pcr.en-US.md
 Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有当该流的身份和限定信息能代表被建模产品时才保留此流。对于其他等级产品，或通用身份在其他方面不适用时，应换用名称、分类、状态、流属性和单位支持均经过独立验证的更具体 Tiangong 产品流。不得无说明地沿用该通用 UUID。
 
 构建前景数据包时，`必需限定信息` 中列出的每一项均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考产品输出 `flour_product_output` 实现该功能单位
 
 ## 4. 计量与单位规则
 
@@ -110,7 +112,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：进入代表生产的合格谷物净质量实测值，经库存变化调整并保持已声明水分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -141,7 +143,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：实测转移质量，或接收质量扣除实测清理去除物和库存变化后的计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts`
@@ -153,13 +155,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 按实际处理路线记录石块、金属、糠秕、异种种子、变质谷物及其他剔除物。出售或作为共产品使用的物料应改列为产品输出。
 
+原始记录基准　每 1 kg 接收谷物籽粒。
+
 - 选定流：谷物清理废料；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按废料类别和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接收谷物籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
 - 来源：eu-jrc-fdm-bref-2019
@@ -183,7 +187,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：清理工序可归属的有组织排放和经量化无组织粉尘实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_air_emissions`
@@ -199,13 +203,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 仅对已声明谷物和产品规格实际采用的准备操作记录进入的清洁谷物。
 
+原始记录基准　每 1 kg 准备后谷物输出。
+
 - 选定流：清洁的已声明谷物；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：来自清理工序的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 准备后谷物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_batches`
 - 来源：eu-jrc-fdm-bref-2019
@@ -219,7 +225,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：代表谷物使用的计量用水或批次配方加水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 tonne 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -245,13 +251,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 记录转入研磨的调质、脱壳、碾皮或其他准备后谷物，包括准备后的水分。
 
+原始记录基准　每 1 kg 准备后谷物输出。
+
 - 选定流：准备后的已声明谷物；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量，并记录准备方法和水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 准备后谷物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_batches`
 - 来源：eu-jrc-fdm-bref-2019
@@ -262,13 +270,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 按实际去向记录谷壳和其他去除物。具有市场用途或内部用途的物流应重新归类为产品输出。
 
+原始记录基准　每 1 kg 准备后谷物输出。
+
 - 选定流：谷物谷壳或准备废料；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按物料和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 准备后谷物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
 - 来源：eu-jrc-fdm-bref-2019
@@ -290,7 +300,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：磨机进料质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_batches`
@@ -308,12 +318,14 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 这是定量参考产品输出。即使保留通用 Tiangong 流，数据集也应识别实际谷物及全部必需限定信息。
 
+产出计量　按已声明水分基准归一化后恰好 1 kg 净可销售面粉。
+
 - 选定流：面粉 `67b80ae5-687f-418a-84ba-f06b01a6139b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按已声明水分基准归一化后恰好 1 kg 净可销售面粉
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -327,7 +339,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：按物流实测共产品质量，并经库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
@@ -344,7 +356,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：收集质量实测值或有记录的过滤器质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
@@ -361,7 +373,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：排气浓度乘以实测干气体积和运行时间，再加上具有实质性的经量化无组织排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -386,13 +398,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 仅纳入送往干燥、蒸汽处理、微粉化、涡轮分离、强化或其他已声明处理的面粉组分。
 
+原始记录基准　每 1 kg 处理后面粉输出。
+
 - 选定流：面粉 `67b80ae5-687f-418a-84ba-f06b01a6139b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往已声明处理的质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 处理后面粉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_batches`
 - 来源：eu-jrc-fdm-bref-2019
@@ -401,13 +415,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 仅在实际使用时记录每种添加剂，并识别其浓度和上游数据集。
 
+原始记录基准　每 1 kg 处理后面粉输出。
+
 - 选定流：已声明强化剂或加工添加剂；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：批次配方记录或计量添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 处理后面粉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_batches`
 - 来源：
@@ -424,13 +440,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 记录处理后输出的水分、粒径或组分、强化和处理状态。
 
+原始记录基准　每 1 kg 处理后面粉输出。
+
 - 选定流：处理后面粉；按适用情况使用经验证的通用或更具体 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：可销售处理后面粉质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 处理后面粉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_dispatch`
 - 来源：eu-jrc-fdm-bref-2019
@@ -449,13 +467,15 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 记录转入最终储存、混配、散装装运或包装的面粉，并避免在汇总清单中重复计算内部转移。
 
+原始记录基准　每 1 kg 发运面粉。
+
 - 选定流：面粉 `67b80ae5-687f-418a-84ba-f06b01a6139b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：内部转移质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 发运面粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_dispatch`
 - 来源：
@@ -469,7 +489,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：包装材料清单与采购和生产记录核对后的计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净发运面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -500,7 +520,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：归一化后恰好 1 kg 净面粉；不含包装
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -516,7 +536,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：按处理路线实测离开代表前景系统的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 发运面粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
@@ -539,7 +559,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：经库存、能源输出及场址内发电核对后，归属于代表生产的计量或发票能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 tonne 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -563,7 +583,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：场址计量用水扣除单独记录的调质用水及排除用途后的计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 tonne 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_records`
@@ -588,7 +608,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 - 数量规则：归属于代表生产的排放体积实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 tonne 可销售面粉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -611,14 +631,14 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `grain_receipt_cleaning` | 谷物接收、清洁转移和库存 | 地磅、收货、筒仓和供应商记录 | cereal species; supplier lot; origin; mass; moisture; acceptance/rejection; silo; opening/closing stock | 经校准地磅或接收秤，与供应商文件和筒仓库存核对 | kg and % moisture | 每次交付和每月库存结算 | 与产品输出相同的代表期；通常至少连续 12 个月或有理由说明的完整生产期 | 每个纳入磨坊和储存边界 | 合格接收量加期初库存减期末库存；谷物种类和水分基准分开 | 秤校准；供应商记录；库存核对；异常日志 |
-| `cp_process_batches` | `grain_conditioning`; `milling_separation`; `special_flour_treatment` | 工艺路线、中间转移、水/添加剂配方和处理组分 | 批次、控制系统、配方和生产日志 | batch_id; cereal; route; input/output mass; moisture; process time; water; steam; additive; treatment setting | 计量转移以及签署的批次或控制系统记录 | kg; m3; carrier unit; process setting | 每批次或连续生产线每班 | 与产品输出相同的代表期 | 每条纳入生产线和处理路线 | 仅汇总匹配已声明参考产品和路线的批次 | 仪表校准；批次谱系；配方版本；操作异常日志 |
-| `cp_product_dispatch` | `milling_separation`; `special_flour_treatment`; `finishing_dispatch` | 可销售面粉生产和发运 | 生产、筒仓、质量放行、包装和发运记录 | product_id; cereal; grade; whole/refined; extraction/ash; moisture; particle size; treatment; net mass; packaging state; destination | 核对放行产量、筒仓库存变化、包装输出和散装发运 | kg and product specification units | 每批次和每月结算 | 与投入相同的代表期 | 每个纳入磨坊和产品线 | 仅汇总合格净面粉；排除包装并单独跟踪返工 | 秤校准；实验室证书；放行记录；库存核对 |
-| `cp_coproduct_waste` | `grain_receipt_cleaning`; `grain_conditioning`; `milling_separation`; `finishing_dispatch` | 共产品、废料、捕集粉尘和废物 | 称量票据、销售、废物转移和内部使用记录 | stream_id; material; mass; moisture; destination; revenue; legal status; internal reuse | 称量每项物料流，或使用有记录的容器数量和经验证换算因子 | kg and currency where economic allocation is used | 每次转移；每月核对 | 与面粉输出相同的代表期 | 所有纳入生产线和废物去向 | 按物流和去向汇总；内部转移在汇总前景系统中抵消 | 秤校准；转移单；客户或废物承包商记录；收入账簿 |
-| `cp_energy_records` | `site_utilities_control` | 电力、燃料、蒸汽、场址内发电和能源输出 | 仪表、发票、罐存和发电日志 | carrier; meter_id; amount; unit; energy content/conversion factor; opening/closing stock; generated/exported amount; allocation key | 经校准仪表和发票，与燃料库存和发电记录核对 | original carrier unit and MWh | 连续或按发票期间；每月结算 | 通常至少连续 12 个月或有理由说明的完整生产期 | 全场址，并对非面粉用途作有记录的排除或分配 | 每种载体仅转换一次；扣除输出；核对自发和外购能源；透明分配至代表生产 | 仪表校准；发票；燃料规格；核对记录 |
-| `cp_water_records` | `grain_conditioning`; `site_utilities_control` | 调质用水、其他工艺用水和废水 | 仪表、批次配方和排放日志 | meter_id; use_area; volume; batch_id; source; reused volume; discharge destination | 可用时使用分表，否则使用有记录批次配方或场址平衡 | m3 | 连续或每批次；每月结算 | 与面粉输出相同的代表期 | 每个纳入磨坊和用水区域 | 分开调质、其他工艺、再用和排放水；透明分配未分表共用水 | 仪表校准；配方记录；水平衡核对 |
-| `cp_packaging_records` | `finishing_dispatch` | 随附包装 | 材料清单、采购、库存和包装线记录 | material_id; material type; unit mass; units used; opening/closing stock; scrap; product_id | 经验证包装规格，与采购和生产线数量核对 | kg | 每次包装运行和每月结算 | 与包装面粉相同的代表期 | 每条纳入包装线 | 按材料汇总随产品提供的包装；排除未转移的可重复使用资产 | 供应商规格；数量核对；称量检查 |
-| `cp_air_emissions` | `grain_receipt_cleaning`; `milling_separation`; `site_utilities_control` | 有组织和具有实质性的无组织粉尘排放 | 烟道测试、连续/定期监测、排气流量、运行小时和治理记录 | source_id; concentration; gas volume; reference conditions; operating time; filter status; diffuse estimate method | 适用标准测量，或使用实测浓度和气体流量的有记录工程计算 | mg/Nm3; Nm3; h; kg | 法定频率，以及治理措施重大变化后 | 测试应代表纳入运行模式和生产期 | 每个实质性排放点和有记录无组织源 | 将浓度和干气流量转换为质量并按匹配产量归一化；不加计捕集粉尘 | 需要时的认可测试报告；仪器校准；采样计划；过滤器维护记录 |
+| `cp_material_receipts` | `grain_receipt_cleaning` | 谷物接收、清洁转移和库存 | 地磅、收货、筒仓和供应商记录 | cereal species; supplier lot; origin; mass; moisture; acceptance/rejection; silo; opening/closing stock | 经校准地磅或接收秤，与供应商文件和筒仓库存核对。合格接收量加期初库存减期末库存；谷物种类和水分基准分开 | kg and % moisture | 每次交付和每月库存结算 | 与产品输出相同的代表期；通常至少连续 12 个月或有理由说明的完整生产期 | 每个纳入磨坊和储存边界 | 每 1 kg 参考流 | 秤校准；供应商记录；库存核对；异常日志 |
+| `cp_process_batches` | `grain_conditioning`; `milling_separation`; `special_flour_treatment` | 工艺路线、中间转移、水/添加剂配方和处理组分 | 批次、控制系统、配方和生产日志 | batch_id; cereal; route; input/output mass; moisture; process time; water; steam; additive; treatment setting | 计量转移以及签署的批次或控制系统记录。仅汇总匹配已声明参考产品和路线的批次 | kg; m3; carrier unit; process setting | 每批次或连续生产线每班 | 与产品输出相同的代表期 | 每条纳入生产线和处理路线 | 每 1 kg 参考流 | 仪表校准；批次谱系；配方版本；操作异常日志 |
+| `cp_product_dispatch` | `milling_separation`; `special_flour_treatment`; `finishing_dispatch` | 可销售面粉生产和发运 | 生产、筒仓、质量放行、包装和发运记录 | product_id; cereal; grade; whole/refined; extraction/ash; moisture; particle size; treatment; net mass; packaging state; destination | 核对放行产量、筒仓库存变化、包装输出和散装发运。仅汇总合格净面粉；排除包装并单独跟踪返工 | kg and product specification units | 每批次和每月结算 | 与投入相同的代表期 | 每个纳入磨坊和产品线 | 每 1 kg 参考流 | 秤校准；实验室证书；放行记录；库存核对 |
+| `cp_coproduct_waste` | `grain_receipt_cleaning`; `grain_conditioning`; `milling_separation`; `finishing_dispatch` | 共产品、废料、捕集粉尘和废物 | 称量票据、销售、废物转移和内部使用记录 | stream_id; material; mass; moisture; destination; revenue; legal status; internal reuse | 称量每项物料流，或使用有记录的容器数量和经验证换算因子。按物流和去向汇总；内部转移在汇总前景系统中抵消 | kg and currency where economic allocation is used | 每次转移；每月核对 | 与面粉输出相同的代表期 | 所有纳入生产线和废物去向 | 每 1 kg 参考流 | 秤校准；转移单；客户或废物承包商记录；收入账簿 |
+| `cp_energy_records` | `site_utilities_control` | 电力、燃料、蒸汽、场址内发电和能源输出 | 仪表、发票、罐存和发电日志 | carrier; meter_id; amount; unit; energy content/conversion factor; opening/closing stock; generated/exported amount; allocation key | 经校准仪表和发票，与燃料库存和发电记录核对。每种载体仅转换一次；扣除输出；核对自发和外购能源；透明分配至代表生产 | original carrier unit and MWh | 连续或按发票期间；每月结算 | 通常至少连续 12 个月或有理由说明的完整生产期 | 全场址，并对非面粉用途作有记录的排除或分配 | 每 1 kg 参考流 | 仪表校准；发票；燃料规格；核对记录 |
+| `cp_water_records` | `grain_conditioning`; `site_utilities_control` | 调质用水、其他工艺用水和废水 | 仪表、批次配方和排放日志 | meter_id; use_area; volume; batch_id; source; reused volume; discharge destination | 可用时使用分表，否则使用有记录批次配方或场址平衡。分开调质、其他工艺、再用和排放水；透明分配未分表共用水 | m3 | 连续或每批次；每月结算 | 与面粉输出相同的代表期 | 每个纳入磨坊和用水区域 | 每 1 kg 参考流 | 仪表校准；配方记录；水平衡核对 |
+| `cp_packaging_records` | `finishing_dispatch` | 随附包装 | 材料清单、采购、库存和包装线记录 | material_id; material type; unit mass; units used; opening/closing stock; scrap; product_id | 经验证包装规格，与采购和生产线数量核对。按材料汇总随产品提供的包装；排除未转移的可重复使用资产 | kg | 每次包装运行和每月结算 | 与包装面粉相同的代表期 | 每条纳入包装线 | 每 1 kg 参考流 | 供应商规格；数量核对；称量检查 |
+| `cp_air_emissions` | `grain_receipt_cleaning`; `milling_separation`; `site_utilities_control` | 有组织和具有实质性的无组织粉尘排放 | 烟道测试、连续/定期监测、排气流量、运行小时和治理记录 | source_id; concentration; gas volume; reference conditions; operating time; filter status; diffuse estimate method | 适用标准测量，或使用实测浓度和气体流量的有记录工程计算。将浓度和干气流量转换为质量并按匹配产量归一化；不加计捕集粉尘 | mg/Nm3; Nm3; h; kg | 法定频率，以及治理措施重大变化后 | 测试应代表纳入运行模式和生产期 | 每个实质性排放点和有记录无组织源 | 每 1 kg 参考流 | 需要时的认可测试报告；仪器校准；采样计划；过滤器维护记录 |
 
 ### 计算规则
 
@@ -630,6 +650,7 @@ Tiangong 参考流名称为 `Flour`，其源记录带有饲料级描述。只有
 | `calc_dust_mass` | `cleaning_dust_air`; `milling_dust_air` | emitted mass = measured concentration × dry-gas volume over operating time，换算为 kg，再加上单独量化的无组织排放 | concentration; dry-gas flow or volume; operating time; diffuse release estimate | 每参考输出的颗粒物排放 kg | eu-jrc-fdm-bref-2019 |
 | `calc_mass_balance` | 前景磨坊系统 | 谷物和其他物料投入 + 期初库存 = 面粉 + 共产品 + 废物 + 直接物料排放 + 期末库存；报告绝对和百分比残差，不得强制归零 | 水分基准一致的投入、输出、排放和库存变化 | 质量平衡残差和完整性指标 |  |
 | `calc_allocation_factors` | 联合磨粉负荷 | 根据所选物理关系或同一代表期的经济价值计算因子；将因子归一化为总和一，并保留未舍入审计表 | co-product quantities or economic values; selected allocation basis | 分配因子和敏感性情景 | iso-14044-2006 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

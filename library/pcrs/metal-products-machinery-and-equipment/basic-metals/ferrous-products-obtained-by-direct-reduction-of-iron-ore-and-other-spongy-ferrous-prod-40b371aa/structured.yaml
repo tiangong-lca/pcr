@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "supplier-specific datasets are preferred for iron-bearing feed, reductants, electricity, oxygen, water, and refining materials; otherwise use geographically and technologically representative secondary datasets and disclose substitutions"
   disclosure: "declare route, included unit processes, feed form, reductant, on-site gas generation, CCUS, internal gas recycling, briquetting, purification route, product form and quality, delivery state, site, geography, reporting period, upstream dataset choices, and exclusions"
 reference_flow_definition:
-  reference_amount: "1,000 kg net dry mass"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Direct-reduced iron pellets"
     uuid: ""
@@ -132,14 +132,14 @@ process_inventory:
           name: "Direct-reduction-grade iron ore pellets"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record purchased or transferred oxide pellets entering a shaft, rotary-kiln, or other direct-reduction reactor; use only when pellet feed is used."
+          description: "Record purchased or transferred oxide pellets entering a shaft, rotary-kiln, or other direct-reduction reactor; use only when pellet feed is used. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured dry pellet feed crossing the process boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_materials
@@ -153,14 +153,14 @@ process_inventory:
           flow_ref:
             uuid: "7ed38ce9-37f3-4957-89d2-153b63e127dd"
           property_unit: "Mass / kg"
-          description: "Record sized lump ore entering the reduction reactor; use only when lump feed is used and keep it separate from pellets."
+          description: "Record sized lump ore entering the reduction reactor; use only when lump feed is used and keep it separate from pellets. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured dry lump-ore feed crossing the process boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_materials
@@ -174,14 +174,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record natural gas purchased for reducing-gas generation or direct process fuel; use only for a gas-consuming route."
+          description: "Record natural gas purchased for reducing-gas generation or direct process fuel; use only for a gas-consuming route. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "metered natural gas attributed to the direct-reduction process"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_energy
@@ -194,14 +194,14 @@ process_inventory:
           name: "Hydrogen"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record externally supplied or separately metered on-site hydrogen entering the reduction loop; use only for hydrogen-containing routes and do not count internally recycled hydrogen twice."
+          description: "Record externally supplied or separately metered on-site hydrogen entering the reduction loop; use only for hydrogen-containing routes and do not count internally recycled hydrogen twice. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured net hydrogen make-up crossing the direct-reduction boundary"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_energy
@@ -214,14 +214,14 @@ process_inventory:
           name: "Non-coking coal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record non-coking coal fed as reductant or process fuel; use only for a coal-based direct-reduction route."
+          description: "Record non-coking coal fed as reductant or process fuel; use only for a coal-based direct-reduction route. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured dry coal feed attributed to direct reduction"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_energy
@@ -235,14 +235,14 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume / m3"
-          description: "Record purchased oxygen entering reforming, partial oxidation, heating, or other direct-reduction operations; use only when it crosses the site boundary."
+          description: "Record purchased oxygen entering reforming, partial oxidation, heating, or other direct-reduction operations; use only when it crosses the site boundary. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured oxygen delivered to the direct-reduction process"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_materials
@@ -254,14 +254,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered electricity for ore handling, gas compression, reactor auxiliaries, cooling, screening, dedusting, and treatment within this process boundary."
+          description: "Record metered electricity for ore handling, gas compression, reactor auxiliaries, cooling, screening, dedusting, and treatment within this process boundary. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "metered or submeter-allocated electricity consumed by direct reduction and product cooling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_energy
@@ -275,14 +275,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record make-up water entering gas scrubbing, cooling, dust control, or other direct-reduction operations; do not include internally recycled water."
+          description: "Record make-up water entering gas scrubbing, cooling, dust control, or other direct-reduction operations; do not include internally recycled water. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured net make-up water crossing the direct-reduction boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_water
@@ -300,13 +300,13 @@ process_inventory:
           name: "Direct-reduced iron pellets"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record saleable DRI retaining pellet form; this is the representative reference-product row and applies only when pellets are the declared product."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Record saleable DRI retaining pellet form; this is the representative reference-product row and applies only when pellets are the declared product. Output measurement — measured net dry mass of conforming pellet product ready for dispatch. Source basis — 1,000 kg dry reference product."
           amount:
-            expression: "measured net dry mass of conforming pellet product ready for dispatch"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -320,13 +320,13 @@ process_inventory:
           name: "Direct-reduced iron lumps"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record saleable DRI or sponge iron in lump form; use only when lump is the declared product."
+          description: "Record saleable DRI or sponge iron in lump form; use only when lump is the declared product. Source basis — 1,000 kg dry reference product."
           amount:
             expression: "measured net dry mass of conforming lump product ready for dispatch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -341,14 +341,14 @@ process_inventory:
           name: "Direct-reduction wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record net wastewater transferred from reduction-gas scrubbing, cooling, or other direct-reduction operations to treatment or discharge."
+          description: "Record net wastewater transferred from reduction-gas scrubbing, cooling, or other direct-reduction operations to treatment or discharge. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured net wastewater leaving the process before downstream treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_wastes
@@ -360,14 +360,14 @@ process_inventory:
           name: "Direct-reduced iron fines for disposal"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record off-specification DRI fines sent to disposal; recovered fines returned to production remain internal and are disclosed separately."
+          description: "Record off-specification DRI fines sent to disposal; recovered fines returned to production remain internal and are disclosed separately. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "measured dry mass of DRI fines leaving as waste"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dr_wastes
@@ -382,14 +382,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record measured or balanced direct carbon dioxide released from reduction, reforming, combustion, venting, and flaring after subtracting captured carbon dioxide."
+          description: "Record measured or balanced direct carbon dioxide released from reduction, reforming, combustion, venting, and flaring after subtracting captured carbon dioxide. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "monitored direct release plus validated balance estimates, net of captured carbon dioxide"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dr_air
@@ -403,14 +403,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct carbon monoxide released after control from the direct-reduction process."
+          description: "Record direct carbon monoxide released after control from the direct-reduction process. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "monitored or mass-balance-derived carbon monoxide released to air"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dr_air
@@ -424,14 +424,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record total particulate matter released after control from ore handling, reduction, cooling, screening, and dust collection."
+          description: "Record total particulate matter released after control from ore handling, reduction, cooling, screening, and dust collection. Source basis — per 1,000 kg dry direct-reduced product output."
           amount:
             expression: "monitored stack release plus documented fugitive estimate"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry direct-reduced product output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dr_air
@@ -447,14 +447,14 @@ process_inventory:
           name: "Hot direct-reduced iron"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record hot DRI transferred into the briquetting press; apply only when HBI is produced and avoid duplicating the upstream DRI burden."
+          description: "Record hot DRI transferred into the briquetting press; apply only when HBI is produced and avoid duplicating the upstream DRI burden. Source basis — per 1,000 kg dry HBI output."
           amount:
             expression: "measured dry hot DRI feed to briquetting"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry HBI output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hb_materials
@@ -466,14 +466,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered electricity consumed by briquetting, conveying, cooling, screening, and dedusting equipment."
+          description: "Record metered electricity consumed by briquetting, conveying, cooling, screening, and dedusting equipment. Source basis — per 1,000 kg dry HBI output."
           amount:
             expression: "metered or submeter-allocated electricity consumed by hot briquetting and cooling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry HBI output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hb_energy_water
@@ -487,14 +487,14 @@ process_inventory:
           flow_ref:
             uuid: "df413bba-3c03-412b-a80a-c6082b6b9b33"
           property_unit: "Mass / kg"
-          description: "Record net make-up water used to cool HBI; do not count recirculated water as a new input."
+          description: "Record net make-up water used to cool HBI; do not count recirculated water as a new input. Source basis — per 1,000 kg dry HBI output."
           amount:
             expression: "measured net cooling-water make-up crossing the process boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry HBI output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hb_energy_water
@@ -512,13 +512,13 @@ process_inventory:
           name: "Hot-briquetted iron"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record conforming HBI ready for dispatch; use only when briquette is the declared product form."
+          description: "Record conforming HBI ready for dispatch; use only when briquette is the declared product form. Source basis — 1,000 kg dry reference product."
           amount:
             expression: "measured net dry mass of conforming HBI ready for dispatch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -533,14 +533,14 @@ process_inventory:
           name: "Briquetting DRI fines for disposal"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record DRI or HBI fines sent to disposal after briquetting and screening."
+          description: "Record DRI or HBI fines sent to disposal after briquetting and screening. Source basis — per 1,000 kg dry HBI output."
           amount:
             expression: "measured dry mass of fines leaving the briquetting process as waste"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry HBI output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hb_products_wastes
@@ -555,14 +555,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record particulate matter released after control from hot briquetting, conveying, cooling, and screening."
+          description: "Record particulate matter released after control from hot briquetting, conveying, cooling, and screening. Source basis — per 1,000 kg dry HBI output."
           amount:
             expression: "monitored stack release plus documented fugitive estimate"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg dry HBI output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_hb_air
@@ -578,14 +578,14 @@ process_inventory:
           name: "Direct-reduced iron precursor"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record DRI entering melting separation and slag refining; use only for the declared direct-reduction/refining route."
+          description: "Record DRI entering melting separation and slag refining; use only for the declared direct-reduction/refining route. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "measured dry DRI feed entering melting separation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_materials
@@ -597,14 +597,14 @@ process_inventory:
           name: "Iron(II) chloride solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record purified iron(II) chloride electrolyte entering electrolytic iron production; use only when this electrolyte is used."
+          description: "Record purified iron(II) chloride electrolyte entering electrolytic iron production; use only when this electrolyte is used. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "measured net fresh iron(II) chloride solution make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_materials
@@ -616,14 +616,14 @@ process_inventory:
           name: "Iron(II) sulfate solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record purified iron(II) sulfate electrolyte entering electrolytic iron production; use only when this electrolyte is used."
+          description: "Record purified iron(II) sulfate electrolyte entering electrolytic iron production; use only when this electrolyte is used. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "measured net fresh iron(II) sulfate solution make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_materials
@@ -635,14 +635,14 @@ process_inventory:
           name: "High-basicity calcium oxide-aluminium oxide refining slag"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared high-basicity refining slag entering deoxidation/refining; use only for the declared slag-refining route and disclose its composition."
+          description: "Record prepared high-basicity refining slag entering deoxidation/refining; use only for the declared slag-refining route and disclose its composition. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "measured dry refining-slag charge"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_materials
@@ -654,14 +654,14 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered electricity for electrolysis, melting, refining, vacuum treatment, forming, cooling, and pollution control within the declared route."
+          description: "Record metered electricity for electrolysis, melting, refining, vacuum treatment, forming, cooling, and pollution control within the declared route. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "metered or submeter-allocated electricity consumed by high-purity iron production and forming"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_energy_water
@@ -677,14 +677,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record net make-up water used in electrolyte preparation, washing, cooling, or pollution control for the declared high-purity route."
+          description: "Record net make-up water used in electrolyte preparation, washing, cooling, or pollution control for the declared high-purity route. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "measured net make-up water crossing the high-purity process boundary"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_energy_water
@@ -703,13 +703,13 @@ process_inventory:
           name: "High-purity iron lumps, minimum 99.94% iron by mass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record conforming iron of at least 99.94% purity by mass in lump form; use only when lump is the declared product."
+          description: "Record conforming iron of at least 99.94% purity by mass in lump form; use only when lump is the declared product. Source basis — 1,000 kg dry reference product."
           amount:
             expression: "measured net dry mass of conforming high-purity iron lumps ready for dispatch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -725,13 +725,13 @@ process_inventory:
           name: "High-purity iron pellets, minimum 99.94% iron by mass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record conforming iron of at least 99.94% purity by mass in pellet form; use only when pellet is the declared product."
+          description: "Record conforming iron of at least 99.94% purity by mass in pellet form; use only when pellet is the declared product. Source basis — 1,000 kg dry reference product."
           amount:
             expression: "measured net dry mass of conforming high-purity iron pellets ready for dispatch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -748,14 +748,14 @@ process_inventory:
           name: "Spent ferrous electrolyte"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent iron-bearing electrolyte transferred to recovery or treatment; use only for an electrolytic route."
+          description: "Record spent iron-bearing electrolyte transferred to recovery or treatment; use only for an electrolytic route. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "measured net spent electrolyte leaving high-purity iron production"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_wastes
@@ -767,14 +767,14 @@ process_inventory:
           name: "Spent high-basicity refining slag"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent refining slag transferred to recovery or disposal; use only for a melting-separation/slag-refining route."
+          description: "Record spent refining slag transferred to recovery or disposal; use only for a melting-separation/slag-refining route. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "measured dry spent refining slag leaving the process"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pr_wastes
@@ -789,14 +789,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record particulate matter released after control from material handling, melting, refining, and product forming."
+          description: "Record particulate matter released after control from material handling, melting, refining, and product forming. Source basis — per 1,000 kg dry high-purity iron output."
           amount:
             expression: "monitored stack release plus documented fugitive estimate"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg dry high-purity iron output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_pr_air
@@ -831,180 +831,180 @@ dataset_production:
       flow_role: "iron-bearing feed, oxygen, and reductant materials"
       record_type: "weighbridge, feeder, inventory, and supplier records"
       raw_fields: "timestamp; material_id; wet_mass; moisture; composition; standard_volume_if_gas; temperature; pressure"
-      collection_method: "reconcile calibrated meters and stock changes by campaign"
+      collection_method: "reconcile calibrated meters and stock changes by campaign. dry mass or gas mass allocated from direct meters; shared meters allocated by documented operating driver"
       unit: "kg; Nm3 where originally metered"
       frequency: "batch and monthly"
       temporal_coverage: "representative 12 months; shorter period justified"
       site_scope: "all direct-reduction units and shared supply systems"
-      aggregation_rule: "dry mass or gas mass allocated from direct meters; shared meters allocated by documented operating driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration, supplier certificate, stock reconciliation, composition and moisture test"
     - protocol_id: cp_dr_energy
       process_id: "direct_reduction"
       flow_role: "natural gas, hydrogen, coal, and electricity"
       record_type: "custody meter, submeter, fuel issue, and stock records"
       raw_fields: "timestamp; carrier; quantity; unit; calorific_basis; gas_composition; meter_id; process_id"
-      collection_method: "reconcile purchases, generation, exports, and stock changes"
+      collection_method: "reconcile purchases, generation, exports, and stock changes. net imported carrier per reporting period, with internal gas recycling excluded"
       unit: "kWh; MJ; kg; Nm3"
       frequency: "continuous or batch; monthly reconciliation"
       temporal_coverage: "representative 12 months"
       site_scope: "direct-reduction reactor, reformer, compressors, cooling, screening, and controls"
-      aggregation_rule: "net imported carrier per reporting period, with internal gas recycling excluded"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, invoices, gas analysis, stock reconciliation"
     - protocol_id: cp_dr_water
       process_id: "direct_reduction"
       flow_role: "process-water make-up"
       record_type: "water meter and balance records"
       raw_fields: "timestamp; source; make_up_volume; density; recycled_volume; discharge_volume"
-      collection_method: "meter net make-up and reconcile circuit balance"
+      collection_method: "meter net make-up and reconcile circuit balance. net make-up mass per reporting period"
       unit: "kg; m3"
       frequency: "continuous; monthly reconciliation"
       temporal_coverage: "representative 12 months"
       site_scope: "gas scrubbing, cooling, dedusting, and direct-reduction treatment"
-      aggregation_rule: "net make-up mass per reporting period"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and water-balance closure"
     - protocol_id: cp_dr_products
       process_id: "direct_reduction"
       flow_role: "DRI pellet and lump outputs"
       record_type: "certified scale, dispatch, and laboratory records"
       raw_fields: "batch_id; gross_mass; moisture; form; total_iron; metallic_iron; metallization; carbon; gangue; size; temperature"
-      collection_method: "sum conforming dispatch mass and convert to dry mass"
+      collection_method: "sum conforming dispatch mass and convert to dry mass. separate product forms and off-specification material before normalization"
       unit: "kg"
       frequency: "batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all product discharge and dispatch points"
-      aggregation_rule: "separate product forms and off-specification material before normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, certificate of analysis, moisture and size test"
     - protocol_id: cp_dr_wastes
       process_id: "direct_reduction"
       flow_role: "wastewater and disposed DRI fines"
       record_type: "transfer meter, scale, manifest, and treatment records"
       raw_fields: "timestamp; waste_id; mass_or_volume; solids; moisture; destination; recovery_status"
-      collection_method: "reconcile transfers with internal returns and treatment receipts"
+      collection_method: "reconcile transfers with internal returns and treatment receipts. net external waste transfer by atomic waste flow"
       unit: "kg; m3"
       frequency: "batch or continuous; monthly"
       temporal_coverage: "representative 12 months"
       site_scope: "all direct-reduction waste exits"
-      aggregation_rule: "net external waste transfer by atomic waste flow"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated meter or scale, waste manifest, treatment receipt"
     - protocol_id: cp_dr_air
       process_id: "direct_reduction"
       flow_role: "carbon dioxide, carbon monoxide, and particulate matter"
       record_type: "continuous emissions monitor, stack test, fuel/gas composition, flare, capture, and production records"
       raw_fields: "source_id; pollutant; concentration; flow_rate; duration; fuel_carbon; vented_gas; captured_co2"
-      collection_method: "integrate monitors; fill approved gaps with documented mass balance"
+      collection_method: "integrate monitors; fill approved gaps with documented mass balance. sum releases by pollutant; subtract verified capture; normalize by dry output"
       unit: "kg; mg/Nm3; Nm3"
       frequency: "continuous and required stack-test interval"
       temporal_coverage: "representative 12 months including normal maintenance"
       site_scope: "all stacks, vents, flares, and quantified fugitives"
-      aggregation_rule: "sum releases by pollutant; subtract verified capture; normalize by dry output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitor calibration, stack-test report, carbon and gas balance"
     - protocol_id: cp_hb_materials
       process_id: "hot_briquetting"
       flow_role: "hot DRI feed"
       record_type: "transfer scale and temperature records"
       raw_fields: "timestamp; wet_mass; moisture; temperature; transfer_origin"
-      collection_method: "reconcile hot DRI transfer with briquette output and fines"
+      collection_method: "reconcile hot DRI transfer with briquette output and fines. dry feed mass by line and campaign"
       unit: "kg"
       frequency: "batch or continuous"
       temporal_coverage: "representative 12 months"
       site_scope: "all HBI lines"
-      aggregation_rule: "dry feed mass by line and campaign"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, moisture and temperature records"
     - protocol_id: cp_hb_energy_water
       process_id: "hot_briquetting"
       flow_role: "electricity and cooling-water make-up"
       record_type: "submeter and water-meter records"
       raw_fields: "timestamp; electricity; make_up_water; recycled_water; meter_id"
-      collection_method: "meter line consumption and reconcile shared services"
+      collection_method: "meter line consumption and reconcile shared services. net electricity and water make-up by line"
       unit: "kWh; kg; m3"
       frequency: "continuous; monthly"
       temporal_coverage: "representative 12 months"
       site_scope: "pressing, conveying, cooling, screening, and controls"
-      aggregation_rule: "net electricity and water make-up by line"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and utility balance"
     - protocol_id: cp_hb_products_wastes
       process_id: "hot_briquetting"
       flow_role: "HBI output and disposed fines"
       record_type: "certified scale, dispatch, laboratory, and waste records"
       raw_fields: "batch_id; product_mass; moisture; density; size; fines_mass; destination"
-      collection_method: "separate conforming HBI, internally returned fines, and external waste"
+      collection_method: "separate conforming HBI, internally returned fines, and external waste. dry net output and external waste by campaign"
       unit: "kg"
       frequency: "batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all HBI lines and dispatch points"
-      aggregation_rule: "dry net output and external waste by campaign"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, product certificate, waste manifest"
     - protocol_id: cp_hb_air
       process_id: "hot_briquetting"
       flow_role: "particulate matter"
       record_type: "stack test, dust-collector, operating-hour, and production records"
       raw_fields: "source_id; concentration; flow_rate; duration; collector_status"
-      collection_method: "integrate measured releases and document fugitive estimate"
+      collection_method: "integrate measured releases and document fugitive estimate. sum controlled and quantified fugitive releases"
       unit: "kg; mg/Nm3"
       frequency: "stack-test interval; monthly estimate"
       temporal_coverage: "representative 12 months"
       site_scope: "briquetting, cooling, screening, and transfer points"
-      aggregation_rule: "sum controlled and quantified fugitive releases"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stack-test report and dust-collector maintenance record"
     - protocol_id: cp_pr_materials
       process_id: "purity_refining"
       flow_role: "DRI precursor, electrolytes, and refining slag"
       record_type: "batch scale, tank level, composition, and inventory records"
       raw_fields: "batch_id; material_id; mass; concentration; composition; stock_change; route"
-      collection_method: "reconcile fresh input, recovered internal material, and stock change"
+      collection_method: "reconcile fresh input, recovered internal material, and stock change. net fresh material input by atomic material and route"
       unit: "kg"
       frequency: "batch and monthly"
       temporal_coverage: "representative production campaign or 12 months"
       site_scope: "all purification, melting, and refining units"
-      aggregation_rule: "net fresh material input by atomic material and route"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale/tank calibration, assay, batch sheet, stock reconciliation"
     - protocol_id: cp_pr_energy_water
       process_id: "purity_refining"
       flow_role: "electricity and process-water make-up"
       record_type: "submeter and water-meter records"
       raw_fields: "timestamp; unit_operation; electricity; make_up_water; recycled_water"
-      collection_method: "meter route unit operations and reconcile shared services"
+      collection_method: "meter route unit operations and reconcile shared services. net electricity and water make-up by declared route"
       unit: "kWh; kg; m3"
       frequency: "continuous or batch; monthly"
       temporal_coverage: "representative production campaign or 12 months"
       site_scope: "electrolysis, melting, refining, forming, cooling, and controls"
-      aggregation_rule: "net electricity and water make-up by declared route"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and utility balance"
     - protocol_id: cp_pr_products
       process_id: "purity_refining"
       flow_role: "high-purity iron output"
       record_type: "certified scale, assay, dispatch, and form records"
       raw_fields: "batch_id; mass; moisture; iron_purity; impurity_panel; form; size; temperature"
-      collection_method: "sum conforming product separately by form and purity grade"
+      collection_method: "sum conforming product separately by form and purity grade. dry net conforming output by product form"
       unit: "kg"
       frequency: "batch"
       temporal_coverage: "all campaigns in reporting period"
       site_scope: "all final forming and dispatch points"
-      aggregation_rule: "dry net conforming output by product form"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, certificate of analysis, impurity detection limits"
     - protocol_id: cp_pr_wastes
       process_id: "purity_refining"
       flow_role: "spent electrolyte and spent refining slag"
       record_type: "tank transfer, scale, waste manifest, and recovery records"
       raw_fields: "batch_id; waste_id; mass; concentration; moisture; destination; recovery_status"
-      collection_method: "measure net external transfer after internal recovery"
+      collection_method: "measure net external transfer after internal recovery. aggregate each atomic waste separately by route"
       unit: "kg"
       frequency: "batch and monthly"
       temporal_coverage: "all campaigns in reporting period"
       site_scope: "all purification and refining waste exits"
-      aggregation_rule: "aggregate each atomic waste separately by route"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter/scale calibration, assay, waste manifest, treatment receipt"
     - protocol_id: cp_pr_air
       process_id: "purity_refining"
       flow_role: "particulate matter"
       record_type: "stack test, dust-collector, operating-hour, and production records"
       raw_fields: "source_id; concentration; flow_rate; duration; collector_status"
-      collection_method: "integrate measured releases and document fugitive estimate"
+      collection_method: "integrate measured releases and document fugitive estimate. sum controlled and quantified fugitive releases"
       unit: "kg; mg/Nm3"
       frequency: "stack-test interval; monthly estimate"
       temporal_coverage: "all campaigns in reporting period"
       site_scope: "melting, refining, forming, and material handling"
-      aggregation_rule: "sum controlled and quantified fugitive releases"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stack-test report and dust-collector maintenance record"
   calculation_rules:
     - id: calc_dry_mass_normalization
@@ -1081,6 +1081,25 @@ dataset_production:
       output: "mass-, iron-, and carbon-balance residuals"
       source_ids:
         - worldsteel-lci-methodology-2017
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Match the released form to dr_dri_pellets, dr_dri_lumps, hb_hbi, pr_high_purity_iron_lump or pr_high_purity_iron_pellet. DRI sent to briquetting is an internal transfer. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product"
@@ -1183,19 +1202,19 @@ data_sources:
     used_for: "ferrous-chloride and ferrous-sulfate electrolyte route evidence, electricity-driven electrodeposition, and high-purity-iron quality control"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:27dca4198df550d1b5d3a0c2fe4e76d88361a724232056b235cfe7705dcb5a33"
+  source_sha256: "sha256:d9c3982b86e9ae216e4027b76a4dda2c020bd6c0f82b13700d68b47fecc43761"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5798"
+    - unit_id: "normative_5823"
       family: "system_boundary"
       span:
         start:
-          offset: 5798
-          line: 60
+          offset: 5823
+          line: 62
           column: 1
         end:
-          offset: 8440
-          line: 80
+          offset: 8465
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | measured receipt at the producing works of iron-ore pellet, iron-ore lump, magnetite concentrate, DRI precursor, or purified ferrous electrolyte, together with each purchased reductant, energy carrier, water, oxygen, and refining material |\n| starting_condition_role | gate-to-gate foreground start; upstream burdens are linked through supplier-specific or representative datasets |\n| product_classification_scope | one declared DRI, sponge-iron, HBI, or at-least-99.94%-pure iron product in a declared primary form |\n| recursive_input_rule | an externally supplied DRI or other product covered by this PCR is an input product flow with its own upstream dataset and is not recursively recreated inside the receiving process |\n| upstream_dataset_requirement | supplier-specific datasets are preferred for iron-bearing feed, reductants, electricity, oxygen, water, and refining materials; otherwise use geographically and technologically representative secondary datasets and disclose substitutions |\n| disclosure | declare route, included unit processes, feed form, reductant, on-site gas generation, CCUS, internal gas recycling, briquetting, purification route, product form and quality, delivery state, site, geography, reporting period, upstream dataset choices, and exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground production chain | Include every on-site unit operation from receipt of the declared starting materials through reduction or purification, product forming, pollution control, internal transport, wastewater treatment, and release of the dispatch-ready product. | `worldsteel-lci-methodology-2017` |\n| `boundary_upstream_links` | purchased inputs | Link upstream production and inbound transport for iron-bearing feed, reductants, electricity, fuels, oxygen, water, and refining materials; do not duplicate their upstream burdens in foreground exchanges. | `worldsteel-lci-methodology-2017` |\n| `boundary_route_separation` | technology and product routes | Keep gas-based, coal-based, hydrogen-based, electrolytic, and melting-separation/refining routes separate unless a production-mass-weighted average and its calculation are disclosed. | `iea-iron-steel-roadmap-2020`; `worldsteel-lci-methodology-2017` |\n| `boundary_downstream_exclusion` | product gate | Exclude downstream steelmaking, alloying, casting, rolling, fabrication, use, and end-of-life from this product dataset. | `unsd-cpc-30-2025`; `doe-green-hydrogen-iron-2018` |\n\n"
       headings:
@@ -1214,12 +1233,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5798
-              line: 60
+              offset: 5823
+              line: 62
               column: 1
             end:
-              offset: 5819
-              line: 60
+              offset: 5844
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1234,16 +1253,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33334"
+    - unit_id: "normative_34889"
       family: "allocation"
       span:
         start:
-          offset: 33334
-          line: 624
+          offset: 34889
+          line: 692
           column: 1
         end:
-          offset: 34840
-          line: 633
+          offset: 36395
+          line: 701
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | route unit operations and separately metered products | Avoid allocation by subdividing reduction, briquetting, purification, gas generation, wastewater treatment, and recovery operations wherever their inputs and outputs are independently measured. | `worldsteel-lci-methodology-2017` |\n| `allocation_internal_recycling` | recycled top gas, water, DRI fines, slag, and electrolyte | Treat internal recycling as an internal loop: count only net make-up inputs and net releases across the foreground boundary and do not create a credit for internal circulation. | `worldsteel-lci-methodology-2017` |\n| `allocation_exported_coproduct` | exported process gas, captured carbon dioxide, recovered fines, slag, or other marketable co-product | Use system expansion only when the substituted product, equivalent function, market, and avoided production dataset are documented; report the substitution credit separately. Otherwise report an unallocated inventory and an explicit sensitivity case. | `worldsteel-lci-methodology-2017` |\n| `allocation_multiple_products` | simultaneous saleable DRI, HBI, or high-purity iron outputs | Prefer separate campaigns or measured process subdivision. If inseparable, allocate residual shared burdens by dry product mass and disclose product-specific sensitivity to an economic allocation. | `worldsteel-lci-methodology-2017` |\n\n"
       headings:
@@ -1262,12 +1281,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33334
-              line: 624
+              offset: 34889
+              line: 692
               column: 1
             end:
-              offset: 33374
-              line: 624
+              offset: 34929
+              line: 692
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1282,16 +1301,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46795"
+    - unit_id: "normative_49786"
       family: "validation"
       span:
         start:
-          offset: 46795
-          line: 677
+          offset: 49786
+          line: 747
           column: 1
         end:
-          offset: 48499
-          line: 688
+          offset: 51490
+          line: 758
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_flow` | reference product | Confirm that the normalized output equals 1,000 kg net dry mass and that all required qualifiers are present and mutually consistent. | `worldsteel-lci-methodology-2017` |\n| `validation_route_rows` | process inventory | Confirm that every included row belongs to the declared route, every applicable atomic exchange is present, and non-applicable alternative rows are absent rather than zero-filled. | `iea-iron-steel-roadmap-2020`; `li-high-purity-iron-2020` |\n| `validation_balances` | direct reduction, briquetting, and purity refining | Perform total mass and iron balances for every included process and a carbon balance for carbon-bearing routes; investigate and disclose residuals. | `worldsteel-lci-methodology-2017` |\n| `validation_no_double_counting` | internal loops and upstream data | Verify that recycled top gas, water, DRI fines, slag, and electrolyte are not counted as both internal circulation and purchased inputs, and that upstream burdens appear once. | `worldsteel-lci-methodology-2017` |\n| `validation_emissions` | releases and capture | Reconcile monitored emissions with fuel, gas, carbon, vent, flare, pollution-control, and capture records and report below-detection-limit treatment. | `worldsteel-lci-methodology-2017` |\n| `validation_purity` | high-purity iron product | Verify iron purity by mass is at least 99.94% using a documented analytical method and impurity panel; a DRI metallization result is not a substitute for iron-purity conformance. | `unsd-cpc-30-2025`; `china-mof-tariff-2019`; `li-high-purity-iron-2020` |\n\n"
       headings:
@@ -1310,12 +1329,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46795
-              line: 677
+              offset: 49786
+              line: 747
               column: 1
             end:
-              offset: 46817
-              line: 677
+              offset: 49808
+              line: 747
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1334,233 +1353,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5798"
+      unit_id: "normative_5823"
       source_span:
         start:
-          offset: 7266
-          line: 75
+          offset: 7291
+          line: 77
           column: 1
         end:
-          offset: 7602
-          line: 75
+          offset: 7627
+          line: 77
           column: 337
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5798"
+      unit_id: "normative_5823"
       source_span:
         start:
-          offset: 7603
-          line: 76
+          offset: 7628
+          line: 78
           column: 1
         end:
-          offset: 7895
-          line: 76
+          offset: 7920
+          line: 78
           column: 293
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_5798"
+      unit_id: "normative_5823"
       source_span:
         start:
-          offset: 7896
-          line: 77
+          offset: 7921
+          line: 79
           column: 1
         end:
-          offset: 8211
-          line: 77
+          offset: 8236
+          line: 79
           column: 316
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5798"
+      unit_id: "normative_5823"
       source_span:
         start:
-          offset: 8212
-          line: 78
+          offset: 8237
+          line: 80
           column: 1
         end:
-          offset: 8438
-          line: 78
+          offset: 8463
+          line: 80
           column: 227
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_33334"
+      unit_id: "normative_34889"
       source_span:
         start:
-          offset: 33447
-          line: 628
+          offset: 35002
+          line: 696
           column: 1
         end:
-          offset: 33767
-          line: 628
+          offset: 35322
+          line: 696
           column: 321
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_33334"
+      unit_id: "normative_34889"
       source_span:
         start:
-          offset: 33768
-          line: 629
+          offset: 35323
+          line: 697
           column: 1
         end:
-          offset: 34078
-          line: 629
+          offset: 35633
+          line: 697
           column: 311
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_exported_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_33334"
+      unit_id: "normative_34889"
       source_span:
         start:
-          offset: 34079
-          line: 630
+          offset: 35634
+          line: 698
           column: 1
         end:
-          offset: 34506
-          line: 630
+          offset: 36061
+          line: 698
           column: 428
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_multiple_products"
       identity_kind: "explicit"
-      unit_id: "normative_33334"
+      unit_id: "normative_34889"
       source_span:
         start:
-          offset: 34507
-          line: 631
+          offset: 36062
+          line: 699
           column: 1
         end:
-          offset: 34838
-          line: 631
+          offset: 36393
+          line: 699
           column: 332
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_46795"
+      unit_id: "normative_49786"
       source_span:
         start:
-          offset: 46890
-          line: 681
+          offset: 49881
+          line: 751
           column: 1
         end:
-          offset: 47113
-          line: 681
+          offset: 50104
+          line: 751
           column: 224
     - pointer: "/validation_rules/1"
       rule_id: "validation_route_rows"
       identity_kind: "explicit"
-      unit_id: "normative_46795"
+      unit_id: "normative_49786"
       source_span:
         start:
-          offset: 47114
-          line: 682
+          offset: 50105
+          line: 752
           column: 1
         end:
-          offset: 47403
-          line: 682
+          offset: 50394
+          line: 752
           column: 290
     - pointer: "/validation_rules/2"
       rule_id: "validation_balances"
       identity_kind: "explicit"
-      unit_id: "normative_46795"
+      unit_id: "normative_49786"
       source_span:
         start:
-          offset: 47404
-          line: 683
+          offset: 50395
+          line: 753
           column: 1
         end:
-          offset: 47668
-          line: 683
+          offset: 50659
+          line: 753
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "validation_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_46795"
+      unit_id: "normative_49786"
       source_span:
         start:
-          offset: 47669
-          line: 684
+          offset: 50660
+          line: 754
           column: 1
         end:
-          offset: 47953
-          line: 684
+          offset: 50944
+          line: 754
           column: 285
     - pointer: "/validation_rules/4"
       rule_id: "validation_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_46795"
+      unit_id: "normative_49786"
       source_span:
         start:
-          offset: 47954
-          line: 685
+          offset: 50945
+          line: 755
           column: 1
         end:
-          offset: 48191
-          line: 685
+          offset: 51182
+          line: 755
           column: 238
     - pointer: "/validation_rules/5"
       rule_id: "validation_purity"
       identity_kind: "explicit"
-      unit_id: "normative_46795"
+      unit_id: "normative_49786"
       source_span:
         start:
-          offset: 48192
-          line: 686
+          offset: 51183
+          line: 756
           column: 1
         end:
-          offset: 48497
-          line: 686
+          offset: 51488
+          line: 756
           column: 306
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5798"
+      unit_id: "normative_5823"
       source_span:
         start:
-          offset: 5798
-          line: 60
+          offset: 5823
+          line: 62
           column: 1
         end:
-          offset: 5819
-          line: 60
+          offset: 5844
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5798"
+      unit_id: "normative_5823"
       source_span:
         start:
-          offset: 5847
-          line: 64
+          offset: 5872
+          line: 66
           column: 1
         end:
-          offset: 7193
-          line: 71
+          offset: 7218
+          line: 73
           column: 284
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33334"
+      unit_id: "normative_34889"
       source_span:
         start:
-          offset: 33334
-          line: 624
+          offset: 34889
+          line: 692
           column: 1
         end:
-          offset: 33374
-          line: 624
+          offset: 34929
+          line: 692
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46795"
+      unit_id: "normative_49786"
       source_span:
         start:
-          offset: 46795
-          line: 677
+          offset: 49786
+          line: 747
           column: 1
         end:
-          offset: 46817
-          line: 677
+          offset: 49808
+          line: 747
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1569,5 +1588,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:27dca4198df550d1b5d3a0c2fe4e76d88361a724232056b235cfe7705dcb5a33"
-  generated_content_sha256: "sha256:52e99d4a289d59c91ee6a222a566ad42b165fe4d1352d12152b88aed4705d013"
+    sha256: "sha256:d9c3982b86e9ae216e4027b76a4dda2c020bd6c0f82b13700d68b47fecc43761"
+  generated_content_sha256: "sha256:82c4fb6f3c2e239e95477a367d789cc71392e70a2c9f06a3e571361a62bb62e3"

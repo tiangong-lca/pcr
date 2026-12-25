@@ -39,7 +39,7 @@ Aircraft and spacecraft engines, complete aircraft, ship or airfield civil works
 
 | Field | Value |
 | --- | --- |
-| Reference amount | measured net mass of 1 accepted delivered item |
+| Reference amount | M |
 | Reference product flow | Aircraft launching gear, deck-arrestor or similar gear, ground flying trainers `26408ad7-8d1b-4d01-946e-e40d87aa0f2f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Aircraft and spacecraft engines, complete aircraft, ship or airfield civil works
 | Required qualifiers | product family; model and configuration; launch/recovery/training function; performance or qualification class; principal power technology; net mass; packaged mass; included controls and auxiliaries; acceptance-test basis; manufacturing geography; reporting period; factory-gate delivery condition |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — measured net mass of 1 accepted delivered item
 
 ## 4. Measurement and Unit Rules
 
@@ -57,6 +59,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and convert kWh to MJ using the exact identity 1 kWh = 3.6 MJ; disclose voltage level, geography, losses, and meter boundary. |
 | `gas_volume` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | Report volume at the supplier or meter reference conditions and disclose temperature, pressure, and any conversion to the reference conditions. |
 | `allocation_consistency` | shared facility records | applicable row property | row reference unit | Use one reporting period and one documented driver for each shared-meter disaggregation; the driver must be physically related to the consuming operation and must not double count idle or rework burdens. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -105,7 +108,7 @@ Record the issued mass of carbon steel plate that crosses into in-house cutting,
 - Amount rule: net issued mass from material issue and return records, excluding unopened returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
@@ -120,7 +123,7 @@ Record metered or physically disaggregated purchased electricity for cutting, fo
 - Amount rule: meter reading or shared-meter allocation to accepted fabrication work orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -130,12 +133,14 @@ Record metered or physically disaggregated purchased electricity for cutting, fo
 
 Include only when oxygen is consumed in an in-boundary cutting, heating, or welding operation; record supplier or calibrated flow-meter volume.
 
+Source basis — per 1 reference item using oxy-fuel operations.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200b9a66` / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
 - Amount rule: delivered volume adjusted for cylinder or tank inventory change at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 reference item using oxy-fuel operations
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -150,7 +155,7 @@ Include only when gaseous natural gas is burned in in-boundary preheating, heat 
 - Amount rule: metered consumption or inventory-adjusted delivered volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 reference item using natural-gas heat
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -168,13 +173,15 @@ Include only when gaseous natural gas is burned in in-boundary preheating, heat 
 
 Record the reconciled mass transferred from fabrication to treatment or assembly; this is an internal foreground intermediate.
 
+Source basis — per accepted fabrication output.
+
 - Selected flow: Fabricated metal component for aircraft launch, recovery, or training equipment (UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: measured accepted mass transferred to the next foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted fabrication output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources:
@@ -190,7 +197,7 @@ Record offcuts, turnings, and rejected carbon steel removed from the foreground 
 - Amount rule: weighed segregated scrap leaving the fabrication process, net of verified internal remelt or reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -202,12 +209,14 @@ Record offcuts, turnings, and rejected carbon steel removed from the foreground 
 
 Include only direct combustion inside the fabrication boundary; upstream supply-chain emissions remain in the natural-gas dataset.
 
+Calculation — calculate from measured natural-gas consumption, supplier-specific carbon content, and documented oxidation fraction using `calc_direct_fossil_co2`. Source basis — per 1 reference item using natural-gas heat.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: calculate from measured natural-gas consumption, supplier-specific carbon content, and documented oxidation fraction using `calc_direct_fossil_co2`
+- Amount rule: Use the calculation above for the declared accepted unit, with one allocation of shared quantities.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 reference item using natural-gas heat
+- Normalization basis: per reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -223,12 +232,14 @@ Include only direct combustion inside the fabrication boundary; upstream supply-
 
 Record process water crossing the foreground boundary for aqueous bath make-up and rinsing; exclude closed-loop recirculation from repeated input counting.
 
+Source basis — per 1 reference item and disclosed treated surface area.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: metered make-up and rinse-water mass, or volume converted with measured density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 reference item and disclosed treated surface area
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -238,12 +249,14 @@ Record process water crossing the foreground boundary for aqueous bath make-up a
 
 Include only when sodium hydroxide is issued to cleaning, etching, bath maintenance, or wastewater treatment within the declared surface-treatment boundary; record active product mass and concentration.
 
+Source basis — per 1 reference item and disclosed treated surface area.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: inventory-adjusted mass of supplied sodium hydroxide product, with solution concentration disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 reference item and disclosed treated surface area
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -253,12 +266,14 @@ Include only when sodium hydroxide is issued to cleaning, etching, bath maintena
 
 Include the single declared primer, paint, or protective coating product represented by this row; create additional atomic rows for other formulations rather than combining them.
 
+Source basis — per 1 reference item and disclosed coated surface area.
+
 - Selected flow: Solvent-borne protective surface coating (UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: mass issued minus unopened return, with formulation, solids content, and transfer route disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 reference item and disclosed coated surface area
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -268,12 +283,14 @@ Include the single declared primer, paint, or protective coating product represe
 
 Record electricity for electrochemical reactions, pumps, ventilation, extraction, drying, and other in-boundary treatment equipment.
 
+Source basis — per 1 reference item and disclosed treated surface area.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: treatment-line meter reading or physical allocation by operating time and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 reference item and disclosed treated surface area
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -291,13 +308,15 @@ Record electricity for electrochemical reactions, pumps, ventilation, extraction
 
 Record the mass of accepted treated components transferred to assembly; this is an internal foreground intermediate.
 
+Source basis — per accepted surface-treatment output.
+
 - Selected flow: Surface-treated metal component for aircraft launch, recovery, or training equipment (UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: measured accepted mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted surface-treatment output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -308,12 +327,14 @@ Record the mass of accepted treated components transferred to assembly; this is 
 
 Record a single characterized spent bath or process solution leaving the foreground; different chemistries require separate atomic waste rows.
 
+Source basis — per 1 reference item and disclosed treated surface area.
+
 - Selected flow: Spent alkaline surface-treatment solution (UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: weighed or volume-and-density-calculated spent alkaline solution sent to treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 reference item and disclosed treated surface area
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -323,12 +344,14 @@ Record a single characterized spent bath or process solution leaving the foregro
 
 Record the characterized aqueous effluent crossing to on-site or off-site wastewater treatment after internal recirculation; do not combine it with spent bath solution.
 
+Source basis — per 1 reference item and disclosed treated surface area.
+
 - Selected flow: Surface-treatment wastewater containing dissolved metals (UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: measured discharge mass, or metered volume converted using measured density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 reference item and disclosed treated surface area
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -340,12 +363,14 @@ Record the characterized aqueous effluent crossing to on-site or off-site wastew
 
 Include direct release to air from the declared solvent-borne coating after captured solvent and abatement are accounted for.
 
+Calculation — measured release or coating-solvent mass balance calculated with `calc_surface_material_balance`. Source basis — per 1 reference item and disclosed coated surface area.
+
 - Selected flow: non-methane volatile organic compounds `08a91e70-3ddc-11dd-a302-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: measured release or coating-solvent mass balance calculated with `calc_surface_material_balance`
+- Amount rule: Use the calculation above for the declared accepted unit, with one allocation of shared quantities.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 reference item and disclosed coated surface area
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -361,13 +386,15 @@ Include direct release to air from the declared solvent-borne coating after capt
 
 Record the mass of the linked foreground-fabricated or treated component consumed in assembly; do not add upstream burdens again.
 
+Source basis — per 1 assembled equipment configuration.
+
 - Selected flow: Fabricated metal component for aircraft launch, recovery, or training equipment (UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: transferred mass reconciled to `mf_fabricated_metal_component` or `st_treated_component`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 assembled equipment configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources:
@@ -376,13 +403,15 @@ Record the mass of the linked foreground-fabricated or treated component consume
 
 Include only for a configuration with a separately purchased electrical control cabinet; record the actual model and quantity from the bill of materials.
 
+Source basis — per 1 assembled equipment configuration.
+
 - Selected flow: Electrical control cabinet (UUID unresolved)
 - Flow property / unit: Number of items / item
 - Amount rule: accepted units installed minus units removed before release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 assembled equipment configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources: `us-navy-ford-alre-test-2017`
@@ -391,13 +420,15 @@ Include only for a configuration with a separately purchased electrical control 
 
 Include only for a hydraulic launch, recovery, securing, or control configuration and identify rated pressure and power.
 
+Source basis — per 1 assembled equipment configuration.
+
 - Selected flow: Hydraulic power unit (UUID unresolved)
 - Flow property / unit: Number of items / item
 - Amount rule: accepted units installed minus units removed before release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 assembled equipment configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources:
@@ -406,13 +437,15 @@ Include only for a hydraulic launch, recovery, securing, or control configuratio
 
 Include only for a ground flight trainer configuration with a separately purchased display unit and declare display technology and configuration.
 
+Source basis — per 1 assembled ground flight trainer.
+
 - Selected flow: Electronic visual display unit (UUID unresolved)
 - Flow property / unit: Number of items / item
 - Amount rule: accepted units installed minus units removed before release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 assembled ground flight trainer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources: `faa-part-60-fstd`
@@ -421,13 +454,15 @@ Include only for a ground flight trainer configuration with a separately purchas
 
 Include only when hydraulic oil remains in the delivered configuration; declare grade and distinguish initial charge from test top-up.
 
+Source basis — per 1 assembled hydraulic equipment configuration.
+
 - Selected flow: Anti-wear hydraulic oil (UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: opening stock plus receipts minus closing stock and recovered oil, reconciled to retained product charge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 assembled hydraulic equipment configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_bom_records`
 - Sources:
@@ -436,13 +471,15 @@ Include only when hydraulic oil remains in the delivered configuration; declare 
 
 Record electricity for assembly tools, lifting, electronics integration, software loading, and assembly-area support equipment.
 
+Source basis — per 1 assembled equipment configuration.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: assembly-area meter reading or documented physical allocation to the work order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 assembled equipment configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -459,13 +496,15 @@ Record electricity for assembly tools, lifting, electronics integration, softwar
 
 Record one configured assembly transferred to acceptance testing; this is an internal foreground intermediate.
 
+Source basis — per assembly output.
+
 - Selected flow: Assembled aircraft launch, recovery, or ground training equipment (UUID unresolved)
 - Flow property / unit: Number of items / item
 - Amount rule: accepted assembly count transferred to testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_and_output_records`
 - Sources:
@@ -489,7 +528,7 @@ Record electricity consumed by the equipment under test, simulators, loads, inst
 - Amount rule: dedicated meter reading or power-time integration over the documented test sequence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_and_output_records`
@@ -499,12 +538,14 @@ Record electricity consumed by the equipment under test, simulators, loads, inst
 
 Include only when a diesel-driven power pack, load system, or auxiliary generator operates inside the acceptance-test boundary.
 
+Source basis — per 1 accepted reference item using diesel test power.
+
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Amount rule: opening stock plus receipts minus closing stock and verified returns for the acceptance-test work order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted reference item using diesel test power
+- Normalization basis: per reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -519,7 +560,7 @@ Include only fresh anti-wear hydraulic oil added during test that is not already
 - Amount rule: measured top-up issued to the acceptance-test work order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted hydraulic equipment configuration
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_and_output_records`
@@ -537,13 +578,15 @@ Include only fresh anti-wear hydraulic oil added during test that is not already
 
 Record only configurations that meet the declared release criteria; failed or reworked units remain within the reporting-period reconciliation.
 
+Source basis — per acceptance-test output.
+
 - Selected flow: Acceptance-tested aircraft launch, recovery, or ground training equipment (UUID unresolved)
 - Flow property / unit: Number of items / item
 - Amount rule: count of configurations released by signed acceptance records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per acceptance-test output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_and_output_records`
 - Sources: `us-navy-ford-alre-test-2017`; `faa-part-60-fstd`
@@ -559,7 +602,7 @@ Record characterized test oil drained and sent off-site as waste; oil retained i
 - Amount rule: measured drained mass transferred to the named waste route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted hydraulic equipment configuration
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -571,12 +614,14 @@ Record characterized test oil drained and sent off-site as waste; oil retained i
 
 Include only direct test fuel combustion inside the foreground; upstream diesel emissions remain in the diesel dataset.
 
+Calculation — calculate from measured diesel mass, supplier-specific carbon content, and documented oxidation fraction using `calc_direct_fossil_co2`. Source basis — per 1 accepted reference item using diesel test power.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: calculate from measured diesel mass, supplier-specific carbon content, and documented oxidation fraction using `calc_direct_fossil_co2`
+- Amount rule: Use the calculation above for the declared accepted unit, with one allocation of shared quantities.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted reference item using diesel test power
+- Normalization basis: per reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -597,7 +642,7 @@ Include only the mass of new sawn timber incorporated in the delivered crate; id
 - Amount rule: bill-of-material mass verified by purchase and packing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 packaged reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release_records`
@@ -612,7 +657,7 @@ Include only the mass of polyethylene film delivered with the product; other pol
 - Amount rule: bill-of-material mass verified by issue and packing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 packaged reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release_records`
@@ -630,12 +675,14 @@ Include only the mass of polyethylene film delivered with the product; other pol
 
 Record the measured net mass of one complete delivered configuration after acceptance and delivery preparation. The item count remains a required functional-unit and metadata declaration.
 
+Output measurement — measured net mass of exactly 1 accepted and released reference item; report item count, net mass, and packaged mass separately.
+
 - Selected flow: Aircraft launching gear, deck-arrestor or similar gear, ground flying trainers `26408ad7-8d1b-4d01-946e-e40d87aa0f2f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: measured net mass of exactly 1 accepted and released reference item; report item count, net mass, and packaged mass separately
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: measured net mass of 1 reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release_records`
@@ -662,12 +709,13 @@ Any additional material, component, utility, packaging component, waste, or dire
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_bom_records` | `metal_fabrication`; `subsystem_assembly` | material and component inputs; intermediates; retained oil | ERP issue/return, purchase, bill-of-material, weighbridge, and transfer records | work_order; material_or_component_id; grade_or_model; opening_stock; receipts; issued_quantity; returned_quantity; closing_stock; transferred_quantity; unit; net_mass | reconcile inventory movement to the as-built bill of materials and accepted transfer records | kg or item | each work order; reconcile monthly | at least 12 representative months or the complete production campaign when shorter | all reporting manufacturer sites | sum net issues and accepted transfers for reference-product work orders; allocate shared records only by the declared physical driver | signed material reconciliation; calibration record; as-built bill of materials; variance investigation |
-| `cp_energy_and_fuel_records` | `metal_fabrication`; `subsystem_assembly`; `acceptance_testing` | electricity, natural gas, oxygen, diesel, and direct combustion calculation inputs | meter, cylinder/tank, invoice, and equipment run log | meter_id; opening_reading; closing_reading; delivery; opening_stock; closing_stock; reference_conditions; work_order; run_time; rated_load; fuel_carbon_content; oxidation_fraction | dedicated metering preferred; otherwise inventory balance or documented power-time disaggregation | MJ, m3, or kg | each batch or test; reconcile monthly | same reporting period as output | all in-boundary production and test areas | subtract opening from closing meter readings or reconcile stock; assign only by recorded work order and physical driver | meter calibration; invoice reconciliation; reference-condition record; run log; supplier fuel assay |
-| `cp_surface_treatment_records` | `surface_treatment` | water, chemicals, coating, electricity, treated output, and NMVOC calculation inputs | bath log, meter, coating issue/return, area, production, and abatement records | bath_id; chemistry; concentration; make_up; drag_out; rinse_water; electricity; coating_issue; coating_return; solvent_fraction; captured_solvent; abatement_efficiency; treated_area; accepted_mass | reconcile each treatment line and formulation to accepted components | kg, MJ, or m2 | each bath addition and production batch; reconcile monthly | same reporting period as output | each in-boundary treatment line | sum net make-up and energy; avoid counting recirculation as new input; link treatment to accepted area and mass | bath analysis; meter calibration; formulation safety data; coating reconciliation; abatement monitoring; acceptance record |
-| `cp_acceptance_and_output_records` | `subsystem_assembly`; `acceptance_testing` | assembled and tested intermediates; test electricity and oil | configuration, test, release, meter, and fluid issue records | serial_or_delivery_id; configuration; test_basis; test_start; test_end; objective_result; subjective_result; functional_result; electricity; oil_issue; oil_retained; rework; release_status | link signed test and release records to dedicated meters or logged equipment power-time | item, h, MJ, or kg | each acceptance sequence | complete reporting period | every reporting test facility | include all required attempts and rework for released items; exclude development tests only when separately identified and disclosed | signed test report; calibrated instrumentation; configuration baseline; nonconformance closure |
-| `cp_waste_and_emission_records` | `metal_fabrication`; `surface_treatment`; `acceptance_testing` | steel scrap, spent solution, wastewater, waste oil, and direct emissions | scale ticket, manifest, discharge meter, laboratory analysis, and mass-balance record | waste_id; chemistry; hazardous_status; gross_mass; tare; discharge_volume; density; destination; recovered_mass; emission_measurement; work_order | weigh each shipment or meter each discharge; characterize chemistry before aggregation | kg | each shipment or discharge; reconcile monthly | same reporting period as output | all in-boundary generation points | sum by one characterized waste or emission identity and destination; subtract only verified internal reuse | calibrated scale or meter; laboratory report; waste manifest; mass-balance closure |
-| `cp_packaging_and_release_records` | `delivery_preparation` | packaging inputs and factory-gate reference product | packing list, packaging bill, scale, and release record | serial_or_delivery_id; package_component; material_grade; component_mass; reusable_status; net_mass; packaged_mass; item_count; release_signature | reconcile actual packing materials and final weights to each released delivery | kg or item | each delivery | complete reporting period | all dispatch sites in scope | sum new packaging delivered with the product; report reusable fixtures separately; count only signed releases | packing list; calibrated scale; shipment photograph or inspection; signed release |
+| `cp_material_and_bom_records` | `metal_fabrication`; `subsystem_assembly` | material and component inputs; intermediates; retained oil | ERP issue/return, purchase, bill-of-material, weighbridge, and transfer records | work_order; material_or_component_id; grade_or_model; opening_stock; receipts; issued_quantity; returned_quantity; closing_stock; transferred_quantity; unit; net_mass | reconcile inventory movement to the as-built bill of materials and accepted transfer records. sum net issues and accepted transfers for reference-product work orders; allocate shared records only by the declared physical driver | kg or item | each work order; reconcile monthly | at least 12 representative months or the complete production campaign when shorter | all reporting manufacturer sites | per reference flow | signed material reconciliation; calibration record; as-built bill of materials; variance investigation |
+| `cp_energy_and_fuel_records` | `metal_fabrication`; `subsystem_assembly`; `acceptance_testing` | electricity, natural gas, oxygen, diesel, and direct combustion calculation inputs | meter, cylinder/tank, invoice, and equipment run log | meter_id; opening_reading; closing_reading; delivery; opening_stock; closing_stock; reference_conditions; work_order; run_time; rated_load; fuel_carbon_content; oxidation_fraction | dedicated metering preferred; otherwise inventory balance or documented power-time disaggregation. subtract opening from closing meter readings or reconcile stock; assign only by recorded work order and physical driver | MJ, m3, or kg | each batch or test; reconcile monthly | same reporting period as output | all in-boundary production and test areas | per reference flow | meter calibration; invoice reconciliation; reference-condition record; run log; supplier fuel assay |
+| `cp_surface_treatment_records` | `surface_treatment` | water, chemicals, coating, electricity, treated output, and NMVOC calculation inputs | bath log, meter, coating issue/return, area, production, and abatement records | bath_id; chemistry; concentration; make_up; drag_out; rinse_water; electricity; coating_issue; coating_return; solvent_fraction; captured_solvent; abatement_efficiency; treated_area; accepted_mass | reconcile each treatment line and formulation to accepted components. sum net make-up and energy; avoid counting recirculation as new input; link treatment to accepted area and mass | kg, MJ, or m2 | each bath addition and production batch; reconcile monthly | same reporting period as output | each in-boundary treatment line | per reference flow | bath analysis; meter calibration; formulation safety data; coating reconciliation; abatement monitoring; acceptance record |
+| `cp_acceptance_and_output_records` | `subsystem_assembly`; `acceptance_testing` | assembled and tested intermediates; test electricity and oil | configuration, test, release, meter, and fluid issue records | serial_or_delivery_id; configuration; test_basis; test_start; test_end; objective_result; subjective_result; functional_result; electricity; oil_issue; oil_retained; rework; release_status | link signed test and release records to dedicated meters or logged equipment power-time. include all required attempts and rework for released items; exclude development tests only when separately identified and disclosed | item, h, MJ, or kg | each acceptance sequence | complete reporting period | every reporting test facility | per reference flow | signed test report; calibrated instrumentation; configuration baseline; nonconformance closure |
+| `cp_waste_and_emission_records` | `metal_fabrication`; `surface_treatment`; `acceptance_testing` | steel scrap, spent solution, wastewater, waste oil, and direct emissions | scale ticket, manifest, discharge meter, laboratory analysis, and mass-balance record | waste_id; chemistry; hazardous_status; gross_mass; tare; discharge_volume; density; destination; recovered_mass; emission_measurement; work_order | weigh each shipment or meter each discharge; characterize chemistry before aggregation. sum by one characterized waste or emission identity and destination; subtract only verified internal reuse | kg | each shipment or discharge; reconcile monthly | same reporting period as output | all in-boundary generation points | per reference flow | calibrated scale or meter; laboratory report; waste manifest; mass-balance closure |
+| `cp_packaging_and_release_records` | `delivery_preparation` | packaging inputs and factory-gate reference product | packing list, packaging bill, scale, and release record | serial_or_delivery_id; package_component; material_grade; component_mass; reusable_status; net_mass; packaged_mass; item_count; release_signature | reconcile actual packing materials and final weights to each released delivery. sum new packaging delivered with the product; report reusable fixtures separately; count only signed releases | kg or item | each delivery | complete reporting period | all dispatch sites in scope | per reference flow | packing list; calibrated scale; shipment photograph or inspection; signed release |
+| `cp_accepted_unit_mass` | `delivery_preparation` | accepted net reference mass | acceptance and weighing records | configuration; accepted net mass; lot; accepted count; weighing basis | Use traceable weighing records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | weighing evidence matched to acceptance and configuration |
 
 ### Calculation Rules
 
@@ -678,6 +726,8 @@ Any additional material, component, utility, packaging component, waste, or dire
 | `calc_inventory_balance` | issued materials, chemicals, oils, fuels, and packaging | net consumed = opening stock + receipts - closing stock - documented unopened returns - verified internal reuse; separately report retained product mass and characterized wastes | inventory movement and transfer records | reconciled net input, retained amount, and waste |  |
 | `calc_direct_fossil_co2` | `mf_fossil_co2`; `at_fossil_co2` | fossil CO2 mass = measured fuel amount x supplier-specific fossil carbon content x documented oxidation fraction x 44/12; do not calculate when fuel composition or oxidation basis is missing | fuel amount; fossil carbon content; oxidation fraction | kg carbon dioxide (fossil) |  |
 | `calc_surface_material_balance` | `st_nmvoc`; treatment losses | emitted coating solvent = solvent in net coating issue - solvent retained in coating - captured solvent - documented destruction; reconcile bath and rinse inputs to retained material, spent solution, wastewater, recovery, and measured releases | formulation, issue/return, capture, abatement, bath, rinse, waste, and discharge records | kg emitted NMVOC and treatment mass-balance residual | `ec-stm-bref-2006`; `ec-sts-bref-2020` |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per M kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of rice milk"
   how_well: "Saleable product meeting the producer's declared composition, food-safety, stability, and packaging release specifications"
   how_long_or_cycle: "One released production output at the plant gate; declared shelf life is reported as a qualifier and no consumer-use duration is modelled"
-  reference_flow_link: "The functional unit is realised by 1 kg net mass of conforming rice milk, excluding the mass of primary packaging"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_gate
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link upstream datasets for rice or rice-derived ingredients, other food ingredients, enzymes and processing aids, water supply, electricity, fuels or heat, packaging materials, transport to plant when in scope, and waste or wastewater treatment."
   disclosure: "Declare rice ingredient form and origin, formulation, solids content, processing route, thermal treatment, production geography and period, packaging, storage state, excluded stages, allocation choices, and any missing upstream dataset."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Rice milk"
     uuid: "9f4c117d-e8ff-488f-89f6-c2ab7ca763e1"
@@ -136,7 +136,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -163,14 +163,14 @@ process_inventory:
           name: "Prepared rice ingredient"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer the measured prepared rice, flour, syrup, or milled material to slurry preparation and retain any moisture or solids adjustment."
+          description: "Transfer the measured prepared rice, flour, syrup, or milled material to slurry preparation and retain any moisture or solids adjustment. Source basis — per kg prepared rice ingredient transferred."
           amount:
             expression: "measured transfer mass or calculated dry-matter-equivalent transfer"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared rice ingredient transferred"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_rice_preparation_batch
@@ -189,7 +189,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -215,14 +215,14 @@ process_inventory:
           name: "Prepared rice ingredient"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the prepared rice ingredient transferred from the preceding process."
+          description: "Record the prepared rice ingredient transferred from the preceding process. Source basis — per kg converted slurry output."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg converted slurry output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slurry_conversion_batch
@@ -240,7 +240,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -262,14 +262,14 @@ process_inventory:
           name: "Food-processing enzyme preparation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record alpha-amylase, glucoamylase, or other enzymes when used, including commercial preparation mass, activity, and carrier concentration."
+          description: "Record alpha-amylase, glucoamylase, or other enzymes when used, including commercial preparation mass, activity, and carrier concentration. Source basis — per kg converted slurry output."
           amount:
             expression: "measured commercial enzyme preparation consumed"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg converted slurry output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slurry_conversion_batch
@@ -288,7 +288,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -314,7 +314,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -341,14 +341,14 @@ process_inventory:
           name: "Converted rice slurry"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass and solids content of converted slurry transferred to separation and formulation."
+          description: "Record the mass and solids content of converted slurry transferred to separation and formulation. Source basis — per kg converted slurry output."
           amount:
             expression: "measured transfer mass with solids content"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg converted slurry output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slurry_conversion_batch
@@ -368,7 +368,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -394,14 +394,14 @@ process_inventory:
           name: "Converted rice slurry"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record converted slurry received from starch conversion."
+          description: "Record converted slurry received from starch conversion. Source basis — per kg formulated beverage base."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg formulated beverage base"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_batch
@@ -418,7 +418,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -438,14 +438,14 @@ process_inventory:
           name: "Formulated rice beverage base"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass, solids content, and formulation identifier of the beverage base sent to stabilisation and thermal treatment."
+          description: "Record the mass, solids content, and formulation identifier of the beverage base sent to stabilisation and thermal treatment. Source basis — per kg formulated beverage base."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg formulated beverage base"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_batch
@@ -463,7 +463,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -491,14 +491,14 @@ process_inventory:
           name: "Formulated rice beverage base"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the formulated base entering homogenisation and heat treatment."
+          description: "Record the formulated base entering homogenisation and heat treatment. Source basis — per kg treated rice milk."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg treated rice milk"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_batch
@@ -515,7 +515,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -542,7 +542,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -571,14 +571,14 @@ process_inventory:
           flow_ref:
             uuid: "9f4c117d-e8ff-488f-89f6-c2ab7ca763e1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record treated product mass and actual homogenisation and heat-treatment parameters released to filling."
+          description: "Record treated product mass and actual homogenisation and heat-treatment parameters released to filling. Source basis — per kg treated rice milk output."
           amount:
             expression: "measured conforming product transferred to filling"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg treated rice milk output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_batch
@@ -597,7 +597,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -625,14 +625,14 @@ process_inventory:
           flow_ref:
             uuid: "9f4c117d-e8ff-488f-89f6-c2ab7ca763e1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record treated rice milk entering the filling line."
+          description: "Record treated rice milk entering the filling line. Source basis — per kg saleable rice milk output."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg saleable rice milk output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filling_storage_batch
@@ -649,7 +649,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -676,7 +676,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -704,13 +704,13 @@ process_inventory:
           flow_ref:
             uuid: "9f4c117d-e8ff-488f-89f6-c2ab7ca763e1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference product output. Record net beverage mass separately from packaging mass and retain released fill-count and quality records."
+          description: "This is the reference product output. Record net beverage mass separately from packaging mass and retain released fill-count and quality records. Output measurement — 1 kg net mass of released rice milk."
           amount:
-            expression: "1 kg net mass of released rice milk"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -729,7 +729,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable rice milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -769,60 +769,60 @@ dataset_production:
       flow_role: "rice input, prepared transfer, and rejects"
       record_type: "receiving tickets; lot records; scales; moisture or solids tests"
       raw_fields: "lot_id; rice_form; supplier; origin; input_kg; moisture_or_solids_percent; prepared_output_kg; reject_kg; reject_destination"
-      collection_method: "Calibrated mass measurement reconciled by production lot"
+      collection_method: "Calibrated mass measurement reconciled by production lot. Sum mass by lot and normalize to conforming reference product; preserve dry-matter adjustments separately"
       unit: "kg; percent"
       frequency: "Each received and processed lot"
       temporal_coverage: "Declared representative production period"
       site_scope: "All rice preparation serving the reported product"
-      aggregation_rule: "Sum mass by lot and normalize to conforming reference product; preserve dry-matter adjustments separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; supplier specification; lot traceability; moisture or solids test"
     - protocol_id: cp_slurry_conversion_batch
       process_id: "slurry_conversion"
       flow_role: "water, enzymes, energy, converted slurry, and losses"
       record_type: "recipe; water meter; ingredient issue; electricity meter; fuel or steam meter; batch transfer and discharge records"
       raw_fields: "batch_id; water_kg; enzyme_product_kg; enzyme_activity; electricity_kWh; heat_MJ; slurry_output_kg; slurry_solids_percent; loss_kg"
-      collection_method: "Batch recipe and calibrated meters; equipment-load calculation only when submetering is unavailable"
+      collection_method: "Batch recipe and calibrated meters; equipment-load calculation only when submetering is unavailable. Sum product-specific records; allocate shared utilities by documented operating time or mass throughput; normalize to conforming reference product"
       unit: "kg; kWh; MJ; percent"
       frequency: "Each batch with utility totals reconciled at least monthly"
       temporal_coverage: "Declared representative production period"
       site_scope: "All conversion equipment and shared utilities serving the reported product"
-      aggregation_rule: "Sum product-specific records; allocate shared utilities by documented operating time or mass throughput; normalize to conforming reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; recipe approval; equipment runtime; conversion factor record"
     - protocol_id: cp_formulation_batch
       process_id: "separation_formulation"
       flow_role: "formulation ingredients, beverage base, and residues"
       record_type: "formulation sheet; ingredient issue; transfer scale; filter or residue records"
       raw_fields: "batch_id; ingredient_id; ingredient_kg; concentration; base_output_kg; solids_percent; residue_wet_kg; residue_dry_matter_percent; destination"
-      collection_method: "Batch-level mass records and laboratory solids measurements"
+      collection_method: "Batch-level mass records and laboratory solids measurements. Sum by formulation and normalize to conforming reference product; retain each ingredient separately"
       unit: "kg; percent"
       frequency: "Each batch"
       temporal_coverage: "Declared representative production period"
       site_scope: "All separation and blending lines serving the reported product"
-      aggregation_rule: "Sum by formulation and normalize to conforming reference product; retain each ingredient separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved formulation; scale calibration; laboratory method; residue destination ticket"
     - protocol_id: cp_treatment_batch
       process_id: "stabilisation_treatment"
       flow_role: "treatment energy, product transfer, and losses"
       record_type: "homogeniser log; time-temperature record; meters; batch release; cleaning and loss record"
       raw_fields: "batch_id; input_kg; output_kg; electricity_kWh; heat_MJ; homogenisation_parameter; treatment_temperature; holding_time; loss_kg"
-      collection_method: "Automated production logs and calibrated meters reconciled to batch mass"
+      collection_method: "Automated production logs and calibrated meters reconciled to batch mass. Sum released batches and normalize energy and losses to conforming reference product"
       unit: "kg; kWh; MJ; process parameter"
       frequency: "Each batch; utilities reconciled at least monthly"
       temporal_coverage: "Declared representative production period"
       site_scope: "All homogenisation and thermal-treatment equipment serving the reported product"
-      aggregation_rule: "Sum released batches and normalize energy and losses to conforming reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated sensors and meters; validated heat-treatment program; batch release record"
     - protocol_id: cp_filling_storage_batch
       process_id: "filling_storage"
       flow_role: "packaged output, packaging, electricity, and filling waste"
       record_type: "packaging bill of materials; issue and return records; fill counts; checkweigher; electricity meter; storage log; scrap record"
       raw_fields: "sku; packaging_material; issued_kg; returned_kg; good_units; net_fill_kg; product_output_kg; electricity_kWh; storage_duration; scrap_kg"
-      collection_method: "Inventory reconciliation, calibrated checkweigher, and metered energy"
+      collection_method: "Inventory reconciliation, calibrated checkweigher, and metered energy. Calculate net beverage separately from packaging; normalize material and energy totals to released beverage mass"
       unit: "kg; kWh; hour or day"
       frequency: "Each production run; energy and inventory reconciled at least monthly"
       temporal_coverage: "Declared representative production period"
       site_scope: "Filling, cooling, and on-site storage serving the reported product"
-      aggregation_rule: "Calculate net beverage separately from packaging; normalize material and energy totals to released beverage mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Packaging specification; mass-balance reconciliation; checkweigher calibration; release record"
   calculation_rules:
     - id: calc_mass_normalisation
@@ -883,6 +883,15 @@ dataset_production:
       output: "allocated inventory per kg rice milk"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product"
@@ -970,19 +979,19 @@ data_sources:
     used_for: "Rice-milk batch process stages, mass-transfer points, homogenisation, thermal-treatment records, and product-quality evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f44e9784faaed672524e034d42b98c177a91746c3a6f759b287442f673d1ced3"
+  source_sha256: "sha256:9fb801f4751cf424e03b7f19dfb45119e219498b4f964cf1eeeec591031eb48d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5571"
+    - unit_id: "normative_5615"
       family: "system_boundary"
       span:
         start:
-          offset: 5571
-          line: 60
+          offset: 5615
+          line: 62
           column: 1
         end:
-          offset: 7967
-          line: 79
+          offset: 8011
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Rice or a declared rice-derived ingredient, water, formulation materials, utilities, and packaging are received at the beverage manufacturing site with quantity, supplier, geography, and upstream-dataset references; the rice ingredient form and solids or moisture basis are declared. |\n| starting_condition_role | Entry condition for foreground gate-to-gate rice-milk manufacturing |\n| product_classification_scope | CPC 3.0 code 24424, limited to rice-characterised non-animal liquid milk substitutes |\n| recursive_input_rule | Rice milk used as an ingredient shall be represented as a separately referenced upstream product dataset and shall not recursively invoke this foreground manufacturing system. |\n| upstream_dataset_requirement | Link upstream datasets for rice or rice-derived ingredients, other food ingredients, enzymes and processing aids, water supply, electricity, fuels or heat, packaging materials, transport to plant when in scope, and waste or wastewater treatment. |\n| disclosure | Declare rice ingredient form and origin, formulation, solids content, processing route, thermal treatment, production geography and period, packaging, storage state, excluded stages, allocation choices, and any missing upstream dataset. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_gate` | Foreground rice-milk production | Include all on-site material and energy use from receipt of rice ingredients through preparation, conversion, separation, formulation, homogenisation, thermal treatment, filling, and release of packaged product; conditionally include only the steps actually used and document omissions. | `sahni-cereal-beverages-2023`; `tu-rice-milk-processing-2025` |\n| `boundary_upstream_links` | Purchased inputs and off-site services | Represent the production and delivery of purchased materials, energy, packaging, and treatment services with linked upstream datasets rather than recreating them inside the foreground process. | `eu-pef-2021` |\n| `boundary_downstream_disclosure` | Distribution, retail, use, and end-of-life | Keep downstream stages outside this foreground dataset, disclose the exclusion, and add them explicitly when the dataset is used in a cradle-to-grave life-cycle model. | `eu-pef-2021` |\n\n"
       headings:
@@ -1001,12 +1010,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5571
-              line: 60
+              offset: 5615
+              line: 62
               column: 1
             end:
-              offset: 5592
-              line: 60
+              offset: 5636
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1021,16 +1030,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31642"
+    - unit_id: "normative_32024"
       family: "allocation"
       span:
         start:
-          offset: 31642
-          line: 604
+          offset: 32024
+          line: 626
           column: 1
         end:
-          offset: 32796
-          line: 612
+          offset: 33178
+          line: 634
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Processes producing rice milk and another valuable output | Avoid allocation by separately metering or subdividing independently operated preparation, separation, utility, and packaging activities whenever technically feasible. | `eu-pef-2021` |\n| `allocation_physical_then_economic` | Marketable rice solids, syrup, or other co-products | Where subdivision is not feasible, use a documented physical causal relationship when it represents how inputs and energy generate the co-products; otherwise use economic allocation based on representative prices and disclose quantities, prices, period, and sensitivity. | `eu-pef-2021` |\n| `allocation_waste_and_recycling` | Residues, wastewater, packaging scrap, and recovered materials | Classify each output as co-product, recyclable material, or waste before assigning burdens. Include foreground collection and treatment burdens; apply avoided-burden or recycling credits only when the downstream model declares the method and prevents double counting. | `eu-pef-2021` |\n\n"
       headings:
@@ -1049,12 +1058,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31642
-              line: 604
+              offset: 32024
+              line: 626
               column: 1
             end:
-              offset: 31682
-              line: 604
+              offset: 32064
+              line: 626
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1069,16 +1078,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40916"
+    - unit_id: "normative_41962"
       family: "validation"
       span:
         start:
-          offset: 40916
-          line: 646
+          offset: 41962
+          line: 669
           column: 1
         end:
-          offset: 42905
-          line: 658
+          offset: 43951
+          line: 681
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product and functional unit | Verify that 1 kg net rice milk uses product flow `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg; reject packaging-inclusive reference mass. |  |\n| `validate_product_scope` | Product identity | Confirm rice is the characterising cereal ingredient, the beverage is non-animal and lactose-free, and every required qualifier is present; reject excluded product types. | `unsd-cpc-3-2025` |\n| `validate_process_coverage` | Foreground boundary | Confirm each required process has records or an explicit not-applicable statement for route-specific operations, and confirm upstream and downstream boundary treatment is disclosed. | `eu-pef-2021`; `sahni-cereal-beverages-2023`; `tu-rice-milk-processing-2025` |\n| `validate_inventory_provenance` | Inventory rows | Confirm every foreground or calculated amount links to its stated collection protocol and source record; flag unlabelled defaults and any reasoned estimate used as final foreground data. |  |\n| `validate_mass_balance` | Each process and production period | Require reported mass-balance difference in kg and percent, investigate unexplained differences judged material to the dataset, and retain corrective-action or acceptance evidence. |  |\n| `validate_allocation` | Co-products, residues, and recycled materials | Confirm classification of each output, documented allocation hierarchy and factor, sensitivity where economic allocation is used, and no double-counted recycling or avoided-burden credit. | `eu-pef-2021` |\n| `validate_data_quality` | Dataset release | Confirm calibration, temporal coverage, technology and geography match, completeness, product release, and proxy disclosures meet the declared data-quality requirements. | `eu-pef-2021` |\n\n"
       headings:
@@ -1097,12 +1106,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40916
-              line: 646
+              offset: 41962
+              line: 669
               column: 1
             end:
-              offset: 40938
-              line: 646
+              offset: 41984
+              line: 669
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1121,220 +1130,220 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5571"
+      unit_id: "normative_5615"
       source_span:
         start:
-          offset: 6998
-          line: 75
+          offset: 7042
+          line: 77
           column: 1
         end:
-          offset: 7415
-          line: 75
+          offset: 7459
+          line: 77
           column: 418
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5571"
+      unit_id: "normative_5615"
       source_span:
         start:
-          offset: 7416
-          line: 76
+          offset: 7460
+          line: 78
           column: 1
         end:
-          offset: 7697
-          line: 76
+          offset: 7741
+          line: 78
           column: 282
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_downstream_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_5571"
+      unit_id: "normative_5615"
       source_span:
         start:
-          offset: 7698
-          line: 77
+          offset: 7742
+          line: 79
           column: 1
         end:
-          offset: 7965
-          line: 77
+          offset: 8009
+          line: 79
           column: 268
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_31642"
+      unit_id: "normative_32024"
       source_span:
         start:
-          offset: 31755
-          line: 608
+          offset: 32137
+          line: 630
           column: 1
         end:
-          offset: 32023
-          line: 608
+          offset: 32405
+          line: 630
           column: 269
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_31642"
+      unit_id: "normative_32024"
       source_span:
         start:
-          offset: 32024
-          line: 609
+          offset: 32406
+          line: 631
           column: 1
         end:
-          offset: 32406
-          line: 609
+          offset: 32788
+          line: 631
           column: 383
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste_and_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_31642"
+      unit_id: "normative_32024"
       source_span:
         start:
-          offset: 32407
-          line: 610
+          offset: 32789
+          line: 632
           column: 1
         end:
-          offset: 32794
-          line: 610
+          offset: 33176
+          line: 632
           column: 388
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 41011
-          line: 650
+          offset: 42057
+          line: 673
           column: 1
         end:
-          offset: 41335
-          line: 650
+          offset: 42381
+          line: 673
           column: 325
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 41336
-          line: 651
+          offset: 42382
+          line: 674
           column: 1
         end:
-          offset: 41576
-          line: 651
+          offset: 42622
+          line: 674
           column: 241
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 41577
-          line: 652
+          offset: 42623
+          line: 675
           column: 1
         end:
-          offset: 41893
-          line: 652
+          offset: 42939
+          line: 675
           column: 317
     - pointer: "/validation_rules/3"
       rule_id: "validate_inventory_provenance"
       identity_kind: "explicit"
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 41894
-          line: 653
+          offset: 42940
+          line: 676
           column: 1
         end:
-          offset: 42138
-          line: 653
+          offset: 43184
+          line: 676
           column: 245
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 42139
-          line: 654
+          offset: 43185
+          line: 677
           column: 1
         end:
-          offset: 42389
-          line: 654
+          offset: 43435
+          line: 677
           column: 251
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 42390
-          line: 655
+          offset: 43436
+          line: 678
           column: 1
         end:
-          offset: 42669
-          line: 655
+          offset: 43715
+          line: 678
           column: 280
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 42670
-          line: 656
+          offset: 43716
+          line: 679
           column: 1
         end:
-          offset: 42903
-          line: 656
+          offset: 43949
+          line: 679
           column: 234
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5571"
+      unit_id: "normative_5615"
       source_span:
         start:
-          offset: 5571
-          line: 60
+          offset: 5615
+          line: 62
           column: 1
         end:
-          offset: 5592
-          line: 60
+          offset: 5636
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5571"
+      unit_id: "normative_5615"
       source_span:
         start:
-          offset: 5620
-          line: 64
+          offset: 5664
+          line: 66
           column: 1
         end:
-          offset: 6925
-          line: 71
+          offset: 6969
+          line: 73
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31642"
+      unit_id: "normative_32024"
       source_span:
         start:
-          offset: 31642
-          line: 604
+          offset: 32024
+          line: 626
           column: 1
         end:
-          offset: 31682
-          line: 604
+          offset: 32064
+          line: 626
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40916"
+      unit_id: "normative_41962"
       source_span:
         start:
-          offset: 40916
-          line: 646
+          offset: 41962
+          line: 669
           column: 1
         end:
-          offset: 40938
-          line: 646
+          offset: 41984
+          line: 669
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1343,5 +1352,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f44e9784faaed672524e034d42b98c177a91746c3a6f759b287442f673d1ced3"
-  generated_content_sha256: "sha256:a00297341764c12c38e9689b49761675af56f3f7ca44466b79c9938f215b7523"
+    sha256: "sha256:9fb801f4751cf424e03b7f19dfb45119e219498b4f964cf1eeeec591031eb48d"
+  generated_content_sha256: "sha256:b92fd5700f319c07514806b4484d945adddbf74c9f1f8873d8224598fdb15797"

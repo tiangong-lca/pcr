@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 未电绝缘的铜或铝制绞股线、缆或编带 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,12 +99,14 @@ sync_with: pcr.en-US.md
 
 仅在铜路线中，外购铜线材跨越工厂边界进入场内拉丝、退火或清洗时记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铜线材 `da2d966d-fe62-44dc-ba0f-b1cd7c7cf33e`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量纳入预处理作业所消耗的铜线材净接收量，并按期初和期末库存调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_materials`
@@ -114,12 +116,14 @@ sync_with: pcr.en-US.md
 
 仅在铝路线中，外购铝线跨越工厂边界进入场内拉丝、退火或清洗时记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铝线 `89db8507-09bd-45f8-ba96-4e459058412c`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量纳入预处理作业所消耗的铝线净接收量，并按期初和期末库存调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_materials`
@@ -129,12 +133,14 @@ sync_with: pcr.en-US.md
 
 分别纳入拉丝驱动、电退火（如适用）、清洗、泵、过滤、排风和预处理区辅助设施的计量或分配电力。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
 - 数量规则：预处理区实测电量由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_utilities`
@@ -144,12 +150,14 @@ sync_with: pcr.en-US.md
 
 记录进入水基拉丝润滑液补水、清洗、漂洗或直接相关闭路系统的水；不跨越过程边界的非接触水不纳入。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分别量化内部循环后计量工艺用水净投入
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_utilities`
@@ -159,12 +167,14 @@ sync_with: pcr.en-US.md
 
 记录场内拉丝实际引入的具体纯油、油水乳液、皂液或其他润滑剂。内部循环不构成新投入。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：拉丝润滑剂
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量新鲜润滑剂和浓缩液加入量，扣除有文件记录的供应商退货
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_utilities`
@@ -174,12 +184,14 @@ sync_with: pcr.en-US.md
 
 仅记录场内退火或直接相关热清洗所燃烧的天然气；本行不得用于外购热力或其他燃料。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：按声明参考条件计量并分配至纳入预处理作业的天然气体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_utilities`
@@ -189,12 +201,14 @@ sync_with: pcr.en-US.md
 
 仅在采用碱性脱脂或清洗浴时记录引入的氢氧化钠。声明供应浓度，并按交付状态质量报告。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：加入纳入浴槽的交付状态氢氧化钠产品实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_utilities`
@@ -212,12 +226,14 @@ sync_with: pcr.en-US.md
 
 仅在铜路线记录。这是从纳入预处理过程转移至绞合的铜线材质量，不是合格最终绞合产品。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铜线材 `da2d966d-fe62-44dc-ba0f-b1cd7c7cf33e`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转移至绞合的铜线材实测质量，并按预处理在制品调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_materials`
@@ -227,12 +243,14 @@ sync_with: pcr.en-US.md
 
 仅在铝路线记录。这是从纳入预处理过程转移至绞合的铝线质量，不是合格最终绞合产品。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铝线 `89db8507-09bd-45f8-ba96-4e459058412c`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转移至绞合的铝线实测质量，并按预处理在制品调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_materials`
@@ -244,12 +262,14 @@ sync_with: pcr.en-US.md
 
 记录离开过程并送往内部或外部回收的铜下脚料、断线和不合格预处理线材；仅在铜路线记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：废铜 `4fbbb5f1-560a-4052-ba0c-652c5dfc282e`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开预处理的废铜净实测量，不含直接返回同一在制品平衡的物料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_wastes`
@@ -259,12 +279,14 @@ sync_with: pcr.en-US.md
 
 记录离开过程并送往内部或外部回收的铝下脚料、断线和不合格预处理线材；仅在铝路线记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铝废料 `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开预处理的铝废料净实测量，不含直接返回同一在制品平衡的物料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_wastes`
@@ -274,12 +296,14 @@ sync_with: pcr.en-US.md
 
 记录经内部过滤、离心或其他循环后作为独立废物移出的废润滑剂；本行不包含含水废水。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：废润滑油 `9c1267ee-ba26-4c53-9643-89ae0c5764c4`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往处理、回收或处置的独立废润滑剂实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_wastes`
@@ -289,12 +313,14 @@ sync_with: pcr.en-US.md
 
 记录同拉丝润滑剂、金属或清洗作业接触后离开前景的含水排放物。内部保留和循环使用的水不纳入。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：含悬浮铜或铝固体的含油拉丝废水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：外部处理前的排放实测质量，或用有文件依据的密度将实测排放体积换算为质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_wastes`
@@ -306,12 +332,14 @@ sync_with: pcr.en-US.md
 
 仅在场内燃烧燃料且排放量有监测记录或获认可的场址碳核算记录时，记录直接排入空气的化石源二氧化碳。排除上游电力排放。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：可归因于纳入预处理作业的实测或认可场址记录化石源 CO2
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_emissions`
@@ -327,12 +355,14 @@ sync_with: pcr.en-US.md
 
 仅在铜制品中记录。线材可以外购后直接绞合，也可以从 `wire_preparation` 转入，但同一质量不得在工厂边界重复计算。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铜线材 `da2d966d-fe62-44dc-ba0f-b1cd7c7cf33e`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发往绞合的铜线材实测质量，并按绞合区期初和期末库存调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_stranding_materials`
@@ -342,12 +372,14 @@ sync_with: pcr.en-US.md
 
 仅在铝制品中记录。线材可以外购后直接绞合，也可以从 `wire_preparation` 转入，但同一质量不得在工厂边界重复计算。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铝线 `89db8507-09bd-45f8-ba96-4e459058412c`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发往绞合的铝线实测质量，并按绞合区期初和期末库存调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_stranding_materials`
@@ -357,12 +389,14 @@ sync_with: pcr.en-US.md
 
 纳入绞合、束绞、编织、紧压、收线、检验、返工以及直接相关排风和控制系统的电力。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ
 - 数量规则：生产线实测电量加上按因果关系分配的直接相关辅助用电，并由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_stranding_utilities`
@@ -380,12 +414,14 @@ sync_with: pcr.en-US.md
 
 这是完成所声明尺寸、电气和机械检验后的工厂门口合格产品。留在过程内的返工不作为独立输出。
 
+产出计量　按参考流定义恰好为 1,000 kg 合格净产品。原始记录基准　1,000 kg 合格参考产品。
+
 - 选定流：未电绝缘的铜或铝制绞股线、缆或编带
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按参考流定义恰好为 1,000 kg 合格净产品
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`un-cpc-3-0-structure-2025`; `nist-wire-cable-terminology-circular-37`
@@ -396,12 +432,14 @@ sync_with: pcr.en-US.md
 
 记录离开过程并送往回收或处置的铜线下脚料、断股和最终不合格品；仅在铜路线记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：废铜 `4fbbb5f1-560a-4052-ba0c-652c5dfc282e`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：扣除内部返工退回后，离开绞合和后处理的废铜净实测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_stranding_materials`
@@ -411,12 +449,14 @@ sync_with: pcr.en-US.md
 
 记录离开过程并送往回收或处置的铝线下脚料、断股和最终不合格品；仅在铝路线记录。
 
+原始记录基准　每 1,000 kg 合格参考产品。
+
 - 选定流：铝废料 `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：扣除内部返工退回后，离开绞合和后处理的铝废料净实测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_stranding_materials`
@@ -435,16 +475,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_preparation_materials` | `wire_preparation` | 铜/铝线投入和预处理线材转移 | 收货、领料、转移和库存记录 | metal; alloy; temper; coating; opening stock; receipts; issues; transfers; closing stock; lot; scale id | 按金属和批次核对衡器、秤和企业记录 | kg | 每次收货/转移并每月核对 | 具有代表性的报告年或所声明生产期 | 所有纳入预处理生产线 | 净消耗或转移质量除以合格参考产品质量再乘以 1,000 | 校准记录；供应商证书；库存核对；批次追溯 |
-| `cp_preparation_utilities` | `wire_preparation` | 电力、水、润滑剂、天然气和氢氧化钠 | 仪表、采购、储罐和浴液添加记录 | meter opening/closing; kWh; water volume/mass; gas volume and reference conditions; product mass; concentration; internal recycle; allocation driver | 尽可能用专用仪表；否则从工厂记录按有文件依据的因果关系分配 | 根据交换采用 MJ、kg 或 m3 | 连续或每批，按月核对 | 具有代表性的报告年或所声明生产期 | 纳入预处理和污染控制设备 | 扣除有文件依据的内部返回，执行必要单位换算，除以合格参考产品质量再乘以 1,000 | 仪表校准；发票；批记录；分配工作表；浓度证书 |
-| `cp_preparation_wastes` | `wire_preparation` | 分选金属废料、废润滑剂和含油废水 | 废料票、废物联单、储罐液位和排放仪表 | waste identity; metal; mass/volume; density; origin; internal recycle; destination; treatment route; date | 每批出货称重或采用经校准的储罐/排放记录；内部循环单列 | kg | 每次出货或排放，按月核对 | 具有代表性的报告年或所声明生产期 | 所有纳入预处理线及直接相关处理 | 离开前景的净质量除以合格参考产品质量再乘以 1,000 | 衡器/仪表校准；废物联单；接收凭证；密度记录；排放日志 |
-| `cp_preparation_emissions` | `wire_preparation` | 直接化石源二氧化碳 | 烟气监测或认可的场址排放记录 | source id; fuel; monitoring period; measured CO2 mass; operating hours; allocation driver; data gaps | 采用场址实测记录，仅分配纳入源的份额 | kg | 连续或报告期记录 | 与活动数据相同期间 | 服务于纳入预处理的场内燃料燃烧 | 可归因化石源 CO2 除以合格参考产品质量再乘以 1,000 | 监测 QA/QC；排放报告；源至生产线分配记录 |
-| `cp_stranding_materials` | `stranding_and_finishing` | 铜/铝线投入、合格产品和分选废料 | 领料、生产、检验、返工、废料和库存记录 | metal; alloy; construction; opening stock; issues; accepted mass; rework return; scrap mass; closing stock; lot; scale id | 按产品批次和导体金属核对生产线与仓库记录 | kg | 每批并每月核对 | 具有代表性的报告年或所声明生产期 | 所有绞合、编织、紧压和最终检验生产线 | 净投入、合格产出和净外送废料分别除以合格参考产品质量再乘以 1,000 | 校准记录；验收记录；废料票；库存核对；批次追溯 |
-| `cp_stranding_utilities` | `stranding_and_finishing` | 电力 | 电力仪表和机器时间记录 | meter opening/closing; kWh; operating time; product lot; shared auxiliary load; allocation driver | 专用生产线仪表或有文件依据的因果分配 | 保留 kWh 并报告 MJ | 连续或每批，按月核对 | 具有代表性的报告年或所声明生产期 | 绞合及直接相关后处理设备 | kWh 换算为 MJ，除以合格参考产品质量再乘以 1,000 | 仪表校准；机器日志；分配工作表 |
+| `cp_preparation_materials` | `wire_preparation` | 铜/铝线投入和预处理线材转移 | 收货、领料、转移和库存记录 | metal; alloy; temper; coating; opening stock; receipts; issues; transfers; closing stock; lot; scale id | 按金属和批次核对衡器、秤和企业记录。净消耗或转移质量除以合格参考产品质量再乘以 1,000 | kg | 每次收货/转移并每月核对 | 具有代表性的报告年或所声明生产期 | 所有纳入预处理生产线 | 每 1000 kg 参考流 | 校准记录；供应商证书；库存核对；批次追溯 |
+| `cp_preparation_utilities` | `wire_preparation` | 电力、水、润滑剂、天然气和氢氧化钠 | 仪表、采购、储罐和浴液添加记录 | meter opening/closing; kWh; water volume/mass; gas volume and reference conditions; product mass; concentration; internal recycle; allocation driver | 尽可能用专用仪表；否则从工厂记录按有文件依据的因果关系分配。扣除有文件依据的内部返回，执行必要单位换算，除以合格参考产品质量再乘以 1,000 | 根据交换采用 MJ、kg 或 m3 | 连续或每批，按月核对 | 具有代表性的报告年或所声明生产期 | 纳入预处理和污染控制设备 | 每 1000 kg 参考流 | 仪表校准；发票；批记录；分配工作表；浓度证书 |
+| `cp_preparation_wastes` | `wire_preparation` | 分选金属废料、废润滑剂和含油废水 | 废料票、废物联单、储罐液位和排放仪表 | waste identity; metal; mass/volume; density; origin; internal recycle; destination; treatment route; date | 每批出货称重或采用经校准的储罐/排放记录；内部循环单列。离开前景的净质量除以合格参考产品质量再乘以 1,000 | kg | 每次出货或排放，按月核对 | 具有代表性的报告年或所声明生产期 | 所有纳入预处理线及直接相关处理 | 每 1000 kg 参考流 | 衡器/仪表校准；废物联单；接收凭证；密度记录；排放日志 |
+| `cp_preparation_emissions` | `wire_preparation` | 直接化石源二氧化碳 | 烟气监测或认可的场址排放记录 | source id; fuel; monitoring period; measured CO2 mass; operating hours; allocation driver; data gaps | 采用场址实测记录，仅分配纳入源的份额。可归因化石源 CO2 除以合格参考产品质量再乘以 1,000 | kg | 连续或报告期记录 | 与活动数据相同期间 | 服务于纳入预处理的场内燃料燃烧 | 每 1000 kg 参考流 | 监测 QA/QC；排放报告；源至生产线分配记录 |
+| `cp_stranding_materials` | `stranding_and_finishing` | 铜/铝线投入、合格产品和分选废料 | 领料、生产、检验、返工、废料和库存记录 | metal; alloy; construction; opening stock; issues; accepted mass; rework return; scrap mass; closing stock; lot; scale id | 按产品批次和导体金属核对生产线与仓库记录。净投入、合格产出和净外送废料分别除以合格参考产品质量再乘以 1,000 | kg | 每批并每月核对 | 具有代表性的报告年或所声明生产期 | 所有绞合、编织、紧压和最终检验生产线 | 每 1000 kg 参考流 | 校准记录；验收记录；废料票；库存核对；批次追溯 |
+| `cp_stranding_utilities` | `stranding_and_finishing` | 电力 | 电力仪表和机器时间记录 | meter opening/closing; kWh; operating time; product lot; shared auxiliary load; allocation driver | 专用生产线仪表或有文件依据的因果分配。kWh 换算为 MJ，除以合格参考产品质量再乘以 1,000 | 保留 kWh 并报告 MJ | 连续或每批，按月核对 | 具有代表性的报告年或所声明生产期 | 绞合及直接相关后处理设备 | 每 1000 kg 参考流 | 仪表校准；机器日志；分配工作表 |
 
 ### 计算规则
 

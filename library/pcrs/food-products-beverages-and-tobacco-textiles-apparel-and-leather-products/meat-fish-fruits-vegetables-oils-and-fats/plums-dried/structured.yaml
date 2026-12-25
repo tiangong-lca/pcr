@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of dried plums"
   how_well: "Meets the declared grade or contract specification and declared moisture requirement; pit status, treatments, and packaging format are stated"
   how_long_or_cycle: "One facility-gate delivery; no use-duration function is assigned"
-  reference_flow_link: "The functional unit is realized by the single Tiangong product flow identified below"
+  reference_flow_link: "dried_plums_output"
 system_boundary:
   rules:
     - rule_id: boundary_receipt_to_gate
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically, technologically, and temporally representative datasets for fresh plums, utilities, fuels, packaging, processing aids, and waste treatment"
   disclosure: "Declare fresh-plum origin, route selection, pitting point, moisture basis and result, treatments, packaging format, outsourced operations, upstream dataset choices, and exclusions"
 reference_flow_definition:
-  reference_amount: "1 kg net mass"
+  reference_amount: "1"
   product_flow_ref:
     name: "Plums, dried"
     uuid: "f5f0869e-5528-4563-97be-b319c24516b2"
@@ -139,7 +139,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dried-plum output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -165,7 +165,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dried-plum output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -191,14 +191,14 @@ process_inventory:
           name: "Prepared fresh plums"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared accepted plums leave receipt and preparation and enter exactly one drying route."
+          description: "Prepared accepted plums leave receipt and preparation and enter exactly one drying route. Source basis — per kg prepared plums transferred."
           amount:
             expression: "Measured transfer quantity or calculated from accepted fresh plums minus recorded rejects and other documented preparation losses"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared plums transferred"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_lot_mass_and_quality
@@ -210,14 +210,14 @@ process_inventory:
           name: "Preparation rejects and residues"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected fruit, stems, leaves, stones removed before drying, and other separated preparation residues by destination."
+          description: "Record rejected fruit, stems, leaves, stones removed before drying, and other separated preparation residues by destination. Source basis — per kg accepted fresh-plum input."
           amount:
             expression: "Measured or mass-balance-derived quantity by destination"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted fresh-plum input"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_reject_and_residue_records
@@ -242,7 +242,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dried-plum output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -268,14 +268,14 @@ process_inventory:
           name: "Prepared fresh plums"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This transfer is included only for batches declared as sun-dried and shall match the preparation output assigned to this route."
+          description: "This transfer is included only for batches declared as sun-dried and shall match the preparation output assigned to this route. Source basis — per kg sun-dried intermediate output."
           amount:
             expression: "Measured or reconciled batch transfer to the sun-drying route"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per kg sun-dried intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_route_batch_balance
@@ -286,14 +286,14 @@ process_inventory:
           name: "Site electricity supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for fans, turning, conveying, controls, or other route equipment when used; do not assign electricity to passive operations without a record."
+          description: "Record electricity for fans, turning, conveying, controls, or other route equipment when used; do not assign electricity to passive operations without a record. Source basis — per kg sun-dried intermediate output."
           amount:
             expression: "Metered or equipment-time-allocated electricity for the sun-drying batch"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg sun-dried intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -318,14 +318,14 @@ process_inventory:
           name: "Sun-dried plums, intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the route output after the declared drying endpoint and before shared finishing."
+          description: "Record the route output after the declared drying endpoint and before shared finishing. Source basis — per kg sun-dried intermediate output."
           amount:
             expression: "Measured net route output at the declared moisture endpoint"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg sun-dried intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_route_batch_balance
@@ -339,14 +339,14 @@ process_inventory:
           name: "Water to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Represent moisture removed during drying as a mass-balance elementary transfer when required by the modelling system; do not infer a measured atmospheric emission beyond the water balance."
+          description: "Represent moisture removed during drying as a mass-balance elementary transfer when required by the modelling system; do not infer a measured atmospheric emission beyond the water balance. Source basis — per kg prepared plums entering sun drying."
           amount:
             expression: "Prepared-plum input minus dried intermediate, rejects, and other recorded transfers on a consistent moisture and mass basis"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per kg prepared plums entering sun drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_route_batch_balance
@@ -369,14 +369,14 @@ process_inventory:
           name: "Prepared fresh plums"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This transfer is included only for batches declared as mechanically dehydrated and shall match the preparation output assigned to this route."
+          description: "This transfer is included only for batches declared as mechanically dehydrated and shall match the preparation output assigned to this route. Source basis — per kg mechanically dried intermediate output."
           amount:
             expression: "Measured or reconciled batch transfer to mechanical dehydration"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per kg mechanically dried intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_route_batch_balance
@@ -387,14 +387,14 @@ process_inventory:
           name: "Site electricity supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered or equipment-time-allocated electricity for fans, conveyors, controls, heat pumps, and electric heating used by the represented batch."
+          description: "Record metered or equipment-time-allocated electricity for fans, conveyors, controls, heat pumps, and electric heating used by the represented batch. Source basis — per kg mechanically dried intermediate output."
           amount:
             expression: "Metered or defensibly allocated electricity for mechanical dehydration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg mechanically dried intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -413,14 +413,14 @@ process_inventory:
           name: "Declared fuel or purchased heat supply"
           flow_type: "product"
           property_unit: "Energy / MJ, with carrier quantity retained in its recorded unit"
-          description: "Record each fuel or purchased-heat carrier separately. Do not combine lower- and higher-heating-value quantities or different carrier datasets without documented conversion."
+          description: "Record each fuel or purchased-heat carrier separately. Do not combine lower- and higher-heating-value quantities or different carrier datasets without documented conversion. Source basis — per kg mechanically dried intermediate output."
           amount:
             expression: "Metered, invoiced, or defensibly allocated thermal energy for mechanical dehydration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg mechanically dried intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -445,14 +445,14 @@ process_inventory:
           name: "Mechanically dried plums, intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the route output after the declared drying endpoint and before shared finishing."
+          description: "Record the route output after the declared drying endpoint and before shared finishing. Source basis — per kg mechanically dried intermediate output."
           amount:
             expression: "Measured net route output at the declared moisture endpoint"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg mechanically dried intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_route_batch_balance
@@ -466,14 +466,14 @@ process_inventory:
           name: "Water to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Represent moisture removed during dehydration as a mass-balance elementary transfer when required by the modelling system; do not infer a measured atmospheric emission beyond the water balance."
+          description: "Represent moisture removed during dehydration as a mass-balance elementary transfer when required by the modelling system; do not infer a measured atmospheric emission beyond the water balance. Source basis — per kg prepared plums entering mechanical dehydration."
           amount:
             expression: "Prepared-plum input minus dried intermediate, rejects, and other recorded transfers on a consistent moisture and mass basis"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per kg prepared plums entering mechanical dehydration"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_route_batch_balance
@@ -492,14 +492,14 @@ process_inventory:
           name: "Substance-specific elementary flows from on-site combustion"
           flow_type: "elementary"
           property_unit: "Descriptive record; completed dataset uses Mass / kg per substance"
-          description: "This aggregate card requires individual elementary-flow rows in the completed dataset when fuel is combusted on site; no generic quantity applies across substances."
+          description: "This aggregate card requires individual elementary-flow rows in the completed dataset when fuel is combusted on site; no generic quantity applies across substances. Source basis — per kg mechanically dried intermediate output for the completed substance-specific rows."
           amount:
             expression: "Not applicable to this aggregate card; calculate each emitted substance from measured carrier use and a declared factor source"
             value_mode: "not_applicable"
             specificity: "not_applicable"
             basis:
-              text: "per kg mechanically dried intermediate output for the completed substance-specific rows"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "source_rule"
               source_ids:
@@ -520,7 +520,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net dried-plum output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -538,7 +538,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dried-plum output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -564,7 +564,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dried-plum output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -592,13 +592,13 @@ process_inventory:
           flow_ref:
             uuid: "f5f0869e-5528-4563-97be-b319c24516b2"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This output realizes the reference flow after the declared finishing and packaging operations."
+          description: "This output realizes the reference flow after the declared finishing and packaging operations. Output measurement — Exactly 1 kg net dried-plum output after allocation and normalization."
           amount:
-            expression: "Exactly 1 kg net dried-plum output after allocation and normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "per reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -610,14 +610,14 @@ process_inventory:
           name: "Pits and finishing residues"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separated pits, off-grade fruit, and other finishing residues by destination; record zero only when the corresponding operation does not occur and the condition is documented."
+          description: "Record separated pits, off-grade fruit, and other finishing residues by destination; record zero only when the corresponding operation does not occur and the condition is documented. Source basis — per kg dried-plum intermediate entering finishing."
           amount:
             expression: "Measured or mass-balance-derived quantity by destination"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dried-plum intermediate entering finishing"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_reject_and_residue_records
@@ -656,60 +656,60 @@ dataset_production:
       flow_role: "Fresh-plum receipt, accepted transfer, and finished lot quality"
       record_type: "Scale tickets and quality-control records"
       raw_fields: "lot_id; date; origin; cultivar_or_type; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture_result; moisture_basis; condition_or_grade"
-      collection_method: "Calibrated weighing plus documented sampling and test method"
+      collection_method: "Calibrated weighing plus documented sampling and test method. Sum traceable lot quantities; reconcile accepted input, transfers, and output before normalization"
       unit: "kg; % or kg/kg for moisture"
       frequency: "Each received and finished lot"
       temporal_coverage: "At least one representative production campaign and the stated reference period"
       site_scope: "All facilities and suppliers represented"
-      aggregation_rule: "Sum traceable lot quantities; reconcile accepted input, transfers, and output before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records, sample plan, test method, lot traceability, and exceptions"
     - protocol_id: cp_utility_records
       process_id: "all_applicable_processes"
       flow_role: "Water, electricity, fuels, and purchased heat"
       record_type: "Meter, invoice, tank, or equipment-runtime records"
       raw_fields: "period; process_or_equipment; carrier; opening_reading; closing_reading; purchase_quantity; allocation_driver; unit; heating_value_basis"
-      collection_method: "Prefer submetering; otherwise use documented engineering allocation to represented batches"
+      collection_method: "Prefer submetering; otherwise use documented engineering allocation to represented batches. Subtract non-production uses, allocate with a disclosed driver, preserve carrier identity, and normalize to process output"
       unit: "kg; m3; kWh; MJ; carrier unit"
       frequency: "Each batch or no longer than monthly"
       temporal_coverage: "Same representative campaign and reference period as production"
       site_scope: "Every in-scope facility and outsourced operation"
-      aggregation_rule: "Subtract non-production uses, allocate with a disclosed driver, preserve carrier identity, and normalize to process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoices, runtime logs, conversion factors, and allocation worksheet"
     - protocol_id: cp_reject_and_residue_records
       process_id: "receipt_and_preparation_and_finishing"
       flow_role: "Preparation rejects, pits, and finishing residues"
       record_type: "Weigh tickets, container counts, and destination records"
       raw_fields: "batch_id; residue_type; gross_mass; tare_mass; destination; sale_or_disposal_status; moisture_basis_if_material"
-      collection_method: "Weigh each stream or use validated container factors with periodic checks"
+      collection_method: "Weigh each stream or use validated container factors with periodic checks. Aggregate by stream and destination; reconcile against process input and output"
       unit: "kg"
       frequency: "Each batch or shipment"
       temporal_coverage: "Same representative campaign and reference period as production"
       site_scope: "All represented facilities"
-      aggregation_rule: "Aggregate by stream and destination; reconcile against process input and output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale checks, container-factor validation, destination receipts, and mass-balance reconciliation"
     - protocol_id: cp_water_balance
       process_id: "receipt_and_preparation"
       flow_role: "Preparation water and wastewater"
       record_type: "Supply and discharge meter records or documented water balance"
       raw_fields: "batch_or_period; supplied_water; retained_water; discharged_water; evaporation_or_other_loss; allocation_driver"
-      collection_method: "Meter supply and discharge where practicable; otherwise calculate with disclosed balance terms"
+      collection_method: "Meter supply and discharge where practicable; otherwise calculate with disclosed balance terms. Reconcile supply with discharge, retention, and other losses; normalize to final output"
       unit: "kg or m3 with density conversion"
       frequency: "Each batch or no longer than monthly"
       temporal_coverage: "Same representative campaign and reference period as production"
       site_scope: "All water-using preparation operations"
-      aggregation_rule: "Reconcile supply with discharge, retention, and other losses; normalize to final output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, density conversion, discharge record, and balance closure"
     - protocol_id: cp_route_batch_balance
       process_id: "selected_drying_route"
       flow_role: "Route input, dried intermediate, moisture change, and transfers"
       record_type: "Batch weights, moisture tests, route logs, and transfer records"
       raw_fields: "batch_id; drying_route; input_mass; input_moisture; output_mass; output_moisture; rejects; other_transfers; start_time; end_time"
-      collection_method: "Weigh route input and output and test moisture on the same declared basis"
+      collection_method: "Weigh route input and output and test moisture on the same declared basis. Calculate water removed and yield on a consistent mass and moisture basis; keep route batches separate"
       unit: "kg; % or kg/kg for moisture"
       frequency: "Each drying batch"
       temporal_coverage: "At least one representative campaign covering declared route conditions"
       site_scope: "Every represented drying site and route"
-      aggregation_rule: "Calculate water removed and yield on a consistent mass and moisture basis; keep route batches separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration, moisture method, route log, and closed batch balance"
     - protocol_id: cp_combustion_inventory
       process_id: "mechanical_dehydration"
@@ -728,12 +728,12 @@ dataset_production:
       flow_role: "Primary, secondary, and tertiary packaging"
       record_type: "Bill of materials, purchase records, and packed-output records"
       raw_fields: "package_format; material; component_mass; units_used; recycled_content_if_claimed; packed_net_output; losses"
-      collection_method: "Weigh representative components or use verified supplier specifications and reconcile purchases and stock"
+      collection_method: "Weigh representative components or use verified supplier specifications and reconcile purchases and stock. Sum component mass and packaging losses by material; normalize to net packed output"
       unit: "kg"
       frequency: "Each package design and production campaign"
       temporal_coverage: "Current package design during the stated reference period"
       site_scope: "Every package format represented"
-      aggregation_rule: "Sum component mass and packaging losses by material; normalize to net packed output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Component weigh records, supplier specification, bill-of-material revision, and stock reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -774,6 +774,15 @@ dataset_production:
         - mechanical_route_flag
         - "route-specific output"
       output: "Validated exclusive route assignment"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -852,19 +861,19 @@ data_sources:
     used_for: "System-boundary completeness, allocation hierarchy, data-quality disclosure, calculation traceability, and validation method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ffff551968bce7a339dc4bbb59c752470e251e4e59215ee2e34309f10fb046d5"
+  source_sha256: "sha256:775b743456d3ee76b55712da38a3ae9859ae60efc4843db80faed93707979145"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5113"
+    - unit_id: "normative_5174"
       family: "system_boundary"
       span:
         start:
-          offset: 5113
-          line: 60
+          offset: 5174
+          line: 64
           column: 1
         end:
-          offset: 7779
-          line: 81
+          offset: 7840
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_receipt_to_gate` | Foreground dried-plum production | Include fresh-plum receipt, preparation, exactly one declared drying route, finishing, and packaging through facility-gate dried-plum output. | `eu-pef-2021-2279` |\n| `boundary_upstream_supply` | Fresh plums and purchased inputs | Keep fresh plums, energy carriers, water, packaging, and processing aids visible as product inputs and link each material input to an appropriate upstream dataset; do not absorb upstream burdens into an undocumented aggregate. | `eu-pef-2021-2279` |\n| `boundary_route_exclusivity` | Drying operations | Select sun drying or mechanical dehydration for a represented batch; never include both route processes for the same dried-plum quantity unless separately metered batches are modelled and recombined transparently. |  |\n| `boundary_direct_releases` | On-site combustion and direct releases | Include substance-specific elementary flows from on-site fuel combustion and any other measured or calculated direct release; disclose the factor source and calculation basis. | `eu-pef-2021-2279` |\n| `boundary_losses_and_packaging` | Rejects, pits, wastewater, and packaging | Include all material rejects, separated pits, wastewater, other wastes, and packaging that cross the foreground boundary, with destination or treatment route declared. | `eu-pef-2021-2279` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Fresh plums received at the drying facility, with received net quantity, origin, moisture or condition record, and acceptance or rejection status declared |\n| starting_condition_role | Entry point for foreground dried-plum processing; orchard production and transport before receipt are represented by linked upstream datasets |\n| product_classification_scope | Dried plums within CPC 3.0 subclass 21412, independent of pit status or package format when the drying route remains in scope |\n| recursive_input_rule | If dried plums enter an in-scope operation, record them as a visible product input linked to an upstream dried-plum dataset and do not expand the same product category again inside the current foreground package |\n| upstream_dataset_requirement | Use geographically, technologically, and temporally representative datasets for fresh plums, utilities, fuels, packaging, processing aids, and waste treatment |\n| disclosure | Declare fresh-plum origin, route selection, pitting point, moisture basis and result, treatments, packaging format, outsourced operations, upstream dataset choices, and exclusions |\n\n"
       headings:
@@ -883,12 +892,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5113
-              line: 60
+              offset: 5174
+              line: 64
               column: 1
             end:
-              offset: 5134
-              line: 60
+              offset: 5195
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -903,16 +912,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30074"
+    - unit_id: "normative_30659"
       family: "allocation"
       span:
         start:
-          offset: 30074
-          line: 539
+          offset: 30659
+          line: 571
           column: 1
         end:
-          offset: 31009
-          line: 547
+          offset: 31594
+          line: 579
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | Route batches and separable operations | Keep sun-dried and mechanically dehydrated batches separate and subdivide metered operations before allocating shared burdens. | `eu-pef-2021-2279` |\n| `allocation_shared_operations` | Unavoidable shared utilities or finishing | When subdivision or direct metering is not possible, apply and justify an allocation basis consistent with the PEF method hierarchy; disclose quantities, relationship, formula, and sensitivity where material. | `eu-pef-2021-2279` |\n| `allocation_recovered_outputs` | Pits and other recovered outputs | Record recovered outputs and their destinations separately; do not assign zero burdens solely because an output is called a residue, and document any allocation or substitution treatment. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -931,12 +940,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30074
-              line: 539
+              offset: 30659
+              line: 571
               column: 1
             end:
-              offset: 30114
-              line: 539
+              offset: 30699
+              line: 571
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -951,16 +960,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39630"
+    - unit_id: "normative_40904"
       family: "validation"
       span:
         start:
-          offset: 39630
-          line: 580
+          offset: 40904
+          line: 613
           column: 1
         end:
-          offset: 41566
-          line: 592
+          offset: 42840
+          line: 625
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Confirm the Tiangong product-flow UUID, Mass UUID, Units-of-mass UUID, kg unit, and exactly 1 kg net output; packaging mass shall not be included in the reference amount. |  |\n| `validate_product_condition` | Product identity and quality | Confirm drying route, pit status, moisture result and basis, grade or contract specification, treatment status, package format, geography, and reference period; apply UNECE DDP-07 condition and measurement rules only when its product scope applies. | `unece-ddp-07-2025` |\n| `validate_route_exclusivity` | Process map and inventory | Confirm exactly one of sun drying and mechanical dehydration is active for each represented batch and that no quantity or burden is counted in both routes. |  |\n| `validate_upstream_links` | Product inputs | Confirm fresh plums, utilities, fuels, packaging, processing aids, and waste-treatment services use declared upstream datasets with representative metadata. | `eu-pef-2021-2279` |\n| `validate_mass_and_moisture_balance` | Each batch and process | Confirm a consistent mass and moisture basis reconciles inputs, outputs, rejects, pits, wastewater, water transferred to air, and other transfers; investigate and disclose material imbalance. |  |\n| `validate_direct_releases` | On-site combustion | When fuel is combusted on site, confirm substance-specific elementary flows are calculated from measured carrier use and cited applicable factors with unit and control-efficiency checks. | `eu-pef-2021-2279` |\n| `validate_allocation_and_estimates` | Shared operations and provisional values | Confirm the allocation hierarchy and basis are disclosed, every reasoned estimate is identified as temporary and conditional, and each is replaced when its stated foreground-record trigger is met. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -979,12 +988,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39630
-              line: 580
+              offset: 40904
+              line: 613
               column: 1
             end:
-              offset: 39652
-              line: 580
+              offset: 40926
+              line: 613
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1003,246 +1012,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_receipt_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5113"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5207
-          line: 64
+          offset: 5268
+          line: 68
           column: 1
         end:
-          offset: 5437
-          line: 64
+          offset: 5498
+          line: 68
           column: 231
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_supply"
       identity_kind: "explicit"
-      unit_id: "normative_5113"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5438
-          line: 65
+          offset: 5499
+          line: 69
           column: 1
         end:
-          offset: 5753
-          line: 65
+          offset: 5814
+          line: 69
           column: 316
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_5113"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5754
-          line: 66
+          offset: 5815
+          line: 70
           column: 1
         end:
-          offset: 6025
-          line: 66
+          offset: 6086
+          line: 70
           column: 272
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_5113"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 6026
-          line: 67
+          offset: 6087
+          line: 71
           column: 1
         end:
-          offset: 6296
-          line: 67
+          offset: 6357
+          line: 71
           column: 271
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_losses_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_5113"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 6297
-          line: 68
+          offset: 6358
+          line: 72
           column: 1
         end:
-          offset: 6566
-          line: 68
+          offset: 6627
+          line: 72
           column: 270
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_30074"
+      unit_id: "normative_30659"
       source_span:
         start:
-          offset: 30187
-          line: 543
+          offset: 30772
+          line: 575
           column: 1
         end:
-          offset: 30415
-          line: 543
+          offset: 31000
+          line: 575
           column: 229
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_30074"
+      unit_id: "normative_30659"
       source_span:
         start:
-          offset: 30416
-          line: 544
+          offset: 31001
+          line: 576
           column: 1
         end:
-          offset: 30726
-          line: 544
+          offset: 31311
+          line: 576
           column: 311
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_30074"
+      unit_id: "normative_30659"
       source_span:
         start:
-          offset: 30727
-          line: 545
+          offset: 31312
+          line: 577
           column: 1
         end:
-          offset: 31007
-          line: 545
+          offset: 31592
+          line: 577
           column: 281
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 39725
-          line: 584
+          offset: 40999
+          line: 617
           column: 1
         end:
-          offset: 39950
-          line: 584
+          offset: 41224
+          line: 617
           column: 226
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_condition"
       identity_kind: "explicit"
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 39951
-          line: 585
+          offset: 41225
+          line: 618
           column: 1
         end:
-          offset: 40287
-          line: 585
+          offset: 41561
+          line: 618
           column: 337
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 40288
-          line: 586
+          offset: 41562
+          line: 619
           column: 1
         end:
-          offset: 40509
-          line: 586
+          offset: 41783
+          line: 619
           column: 222
     - pointer: "/validation_rules/3"
       rule_id: "validate_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 40510
-          line: 587
+          offset: 41784
+          line: 620
           column: 1
         end:
-          offset: 40736
-          line: 587
+          offset: 42010
+          line: 620
           column: 227
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_and_moisture_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 40737
-          line: 588
+          offset: 42011
+          line: 621
           column: 1
         end:
-          offset: 40999
-          line: 588
+          offset: 42273
+          line: 621
           column: 263
     - pointer: "/validation_rules/5"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 41000
-          line: 589
+          offset: 42274
+          line: 622
           column: 1
         end:
-          offset: 41261
-          line: 589
+          offset: 42535
+          line: 622
           column: 262
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation_and_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 41262
-          line: 590
+          offset: 42536
+          line: 623
           column: 1
         end:
-          offset: 41564
-          line: 590
+          offset: 42838
+          line: 623
           column: 303
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5113"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5113
-          line: 60
+          offset: 5174
+          line: 64
           column: 1
         end:
-          offset: 5134
-          line: 60
+          offset: 5195
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5113"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 6594
-          line: 72
+          offset: 6655
+          line: 76
           column: 1
         end:
-          offset: 7777
-          line: 79
+          offset: 7838
+          line: 83
           column: 197
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30074"
+      unit_id: "normative_30659"
       source_span:
         start:
-          offset: 30074
-          line: 539
+          offset: 30659
+          line: 571
           column: 1
         end:
-          offset: 30114
-          line: 539
+          offset: 30699
+          line: 571
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39630"
+      unit_id: "normative_40904"
       source_span:
         start:
-          offset: 39630
-          line: 580
+          offset: 40904
+          line: 613
           column: 1
         end:
-          offset: 39652
-          line: 580
+          offset: 40926
+          line: 613
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1251,5 +1260,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ffff551968bce7a339dc4bbb59c752470e251e4e59215ee2e34309f10fb046d5"
-  generated_content_sha256: "sha256:fe802a72c85cd06279ce8320ab0fc9bfbda5b1b7c57a191ba7f7d2aa1b015f1c"
+    sha256: "sha256:775b743456d3ee76b55712da38a3ae9859ae60efc4843db80faed93707979145"
+  generated_content_sha256: "sha256:132efe17dac3c0863bc23410ef76e608c954404f0c2fc34ed0549e905d74d8df"

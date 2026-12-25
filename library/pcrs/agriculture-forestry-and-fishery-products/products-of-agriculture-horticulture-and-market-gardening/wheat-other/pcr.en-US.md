@@ -37,11 +37,11 @@ The foreground data package shall declare geography, crop season, species or cul
 | How much | 1,000 kg net saleable grain on the declared as-received moisture basis |
 | How well | Wheat suitable for its declared processing use; for common wheat and durum wheat intended for human-food processing within the scope of CXS 199-1995, moisture is not above 14.5% m/m and that standard's quality and safety qualifiers apply; other wheat types follow their separately declared destination specification |
 | How long or cycle | One declared crop cycle and its associated postharvest conditioning lot; storage beyond the declared gate is excluded unless explicitly modelled |
-| reference_flow_link | The quantity of the reference product output row `tempered_wheat_reference_product` equals 1,000 kg |
+| reference_flow_link | `tempered_wheat_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Tempered wheat grain `78bd12e1-801c-4f96-a880-dba39e22783c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The foreground data package shall declare geography, crop season, species or cul
 | Required qualifiers | species or cultivar; seed status; intended use; geography; crop season; irrigation regime; tillage and rotation context; moisture content and measurement method; market grade; drying and cleaning status; tempering status; final gate |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The quantity of the reference product output row `tempered_wheat_reference_product` equals 1,000 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -100,12 +102,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record purchased or retained sowing seed that enters the crop cycle. The exact seed flow UUID remains to be selected for the declared seed type and geography.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Wheat seed for sowing
 - Flow property / unit: Mass / kg
 - Amount rule: measured seed issued to the declared field area
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -122,12 +126,14 @@ Record purchased or retained sowing seed that enters the crop cycle. The exact s
 
 Record each mineral fertiliser, manure, compost, lime, urea, and other amendment separately with product mass, nutrient analysis, application date, and field area.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Fertiliser and soil amendment products
 - Flow property / unit: Mass / kg product and kg declared nutrient
 - Amount rule: measured purchased, issued, or applied mass reconciled to field application records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -144,12 +150,14 @@ Record each mineral fertiliser, manure, compost, lime, urea, and other amendment
 
 Record formulated herbicide, fungicide, insecticide, growth regulator, and seed-treatment products separately, including active ingredient concentration where available.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Crop-protection products
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: measured issued or applied formulated product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -166,12 +174,14 @@ Record formulated herbicide, fungicide, insecticide, growth regulator, and seed-
 
 Include irrigation water only where irrigation occurs. Record both delivered water and, where required by the study, the resource withdrawal and source type without double counting.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Irrigation water supply
 - Flow property / unit: Volume / m3
 - Amount rule: metered, pump-runtime-derived, or water-account volume delivered to the field
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_inputs`
@@ -188,12 +198,14 @@ Include irrigation water only where irrigation occurs. Record both delivered wat
 
 Record diesel, gasoline, electricity, and other energy carriers separately by operation; retain physical purchase or meter units and the conversion used to aggregate energy.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Field fuel and electricity supply
 - Flow property / unit: Energy / MJ
 - Amount rule: measured fuel issue and electricity meter records converted to MJ with disclosed factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_crop_inputs`
@@ -218,12 +230,14 @@ Record diesel, gasoline, electricity, and other energy carriers separately by op
 
 Record gross harvested grain and the net saleable quantity after field-level rejects. Moisture shall be measured for every represented lot.
 
+Source basis — per cultivated hectare and per crop cycle.
+
 - Selected flow: Harvested non-seed wheat grain
 - Flow property / unit: Mass / kg
 - Amount rule: measured scale-ticket or calibrated mass record for harvested and saleable grain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cultivated hectare and per crop cycle
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_outputs`
@@ -241,12 +255,14 @@ Record gross harvested grain and the net saleable quantity after field-level rej
 
 Record straw or another crop product only when it is intentionally collected and leaves the field as a product. Residue left or incorporated in soil is not an output product.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Collected wheat straw or declared crop co-product
 - Flow property / unit: Mass / kg dry matter
 - Amount rule: measured or calculated collected dry mass, excluding residue returned to soil
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_harvest_outputs`
@@ -267,12 +283,14 @@ Record straw or another crop product only when it is intentionally collected and
 
 Calculate direct and indirect N2O and associated nitrogen-loss pathways from collected nitrogen inputs, residue management, and regional conditions using the declared IPCC tier or an accepted regional method.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Nitrous oxide and associated managed-soil nitrogen emissions by compartment
 - Flow property / unit: Mass / kg emitted substance
 - Amount rule: calculated separately for direct N2O, volatilization and deposition, and leaching and runoff pathways
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_nitrogen_activity`
@@ -291,12 +309,14 @@ Calculate direct and indirect N2O and associated nitrogen-loss pathways from col
 
 Calculate CO2 from lime and urea application when those inputs occur, using collected application masses and the selected IPCC method.
 
+Source basis — per 1,000 kg net saleable grain output.
+
 - Selected flow: Carbon dioxide to air from lime and urea application
 - Flow property / unit: Mass / kg CO2
 - Amount rule: calculated from collected lime and urea application mass and declared carbon-content or default factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable grain output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_nitrogen_activity`
@@ -321,13 +341,15 @@ Calculate CO2 from lime and urea application when those inputs occur, using coll
 
 Record the measured mass and moisture of each received lot and reconcile it with the cultivation output or an upstream wheat dataset.
 
+Source basis — per 1,000 kg net saleable tempered grain output.
+
 - Selected flow: Harvested non-seed wheat grain
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass by lot before cleaning and conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable tempered grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_inputs`
 - Range: Provisional received-to-product mass screen
@@ -343,13 +365,15 @@ Record the measured mass and moisture of each received lot and reconcile it with
 
 Record water added during tempering and any separately metered cleaning water. Do not infer water uptake from grain mass difference without a moisture balance.
 
+Source basis — per 1,000 kg net saleable tempered grain output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured water addition by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable tempered grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_inputs`
 - Range: Provisional tempering-water screen
@@ -365,13 +389,15 @@ Record water added during tempering and any separately metered cleaning water. D
 
 Record electricity and fuels separately for drying, conveying, aeration, cleaning, handling, and tempering.
 
+Source basis — per 1,000 kg net saleable tempered grain output.
+
 - Selected flow: Electricity and fuel supply for postharvest operations
 - Flow property / unit: Energy / MJ
 - Amount rule: measured meters, invoices, or equipment logs converted to MJ with disclosed factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable tempered grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_postharvest_inputs`
 - Range: Provisional postharvest-energy screen
@@ -395,12 +421,14 @@ Record electricity and fuels separately for drying, conveying, aeration, cleanin
 
 This is the declared reference product after the included drying, cleaning, handling, and tempering operations.
 
+Output measurement — exactly 1,000 kg net saleable product on the declared moisture basis.
+
 - Selected flow: Tempered wheat grain `78bd12e1-801c-4f96-a880-dba39e22783c`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1,000 kg net saleable product on the declared moisture basis
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Range: Reference-flow identity
@@ -418,13 +446,15 @@ This is the declared reference product after the included drying, cleaning, hand
 
 Record screenings, stones, dust collected as waste, and grain rejected from the saleable product. Material sold or used as a co-product shall be recorded as a product flow instead.
 
+Source basis — per 1,000 kg net saleable tempered grain output.
+
 - Selected flow: Wheat cleaning screenings and rejects
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected or collected waste mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable tempered grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_outputs`
 - Range: Provisional cleaning-loss screen
@@ -442,13 +472,15 @@ Record screenings, stones, dust collected as waste, and grain rejected from the 
 
 Record measured or calculated uncaptured particulate emissions from drying, conveying, and cleaning; do not include dust already counted in collected screenings.
 
+Source basis — per 1,000 kg net saleable tempered grain output.
+
 - Selected flow: Particulate matter to air from grain handling
 - Flow property / unit: Mass / kg
 - Amount rule: measured emissions or calculated emissions from equipment-specific factors and throughput
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable tempered grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_postharvest_outputs`
 - Range: Provisional dust-emission screen
@@ -475,11 +507,11 @@ Record measured or calculated uncaptured particulate emissions from drying, conv
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_crop_inputs` | `crop_cultivation` | Seed, fertiliser, amendment, crop-protection, irrigation, fuel, and electricity inputs | invoices, issue logs, application logs, meters, field records | product identity; quantity; nutrient or active-ingredient analysis; field area; date; operation; meter or invoice id | reconcile purchases and issues to field application and meter records | native unit plus kg, m3, kWh, or MJ after documented conversion | each application or operation | full declared crop cycle | every represented field or homogeneous field group | sum by product and field, then normalize by net saleable grain yield | invoice or issue record, calibrated meter, application log, field map, and conversion factor source |
-| `cp_harvest_outputs` | `crop_cultivation` | Harvested grain and collected crop co-products | scale tickets, yield monitor, moisture tests, field and storage logs | gross mass; net mass; moisture; field area; lot id; reject mass; collected straw mass and dry-matter fraction | calibrated scale or validated yield monitor reconciled to storage receipts | kg, % m/m moisture, ha | each harvest lot | complete harvest period for the declared crop cycle | every represented field and storage receiving point | sum lot dry matter and as-received mass separately; retain yield-weighted moisture | scale calibration, moisture-meter calibration, lot reconciliation, and field-to-store mass balance |
-| `cp_nitrogen_activity` | `crop_cultivation` | Managed-soil nitrogen and carbon activity data | fertiliser records, amendment analysis, yield and residue records, soil and management records | synthetic N; organic N; residue yield and N content; removal fraction; urea; lime; soil type; climate; irrigation; method tier | compile activity data required by the declared IPCC or accepted regional method | kg N, kg product, kg dry matter, ha | each application and annual crop-cycle calculation | full crop cycle and applicable emission period | each represented field or homogeneous emission stratum | calculate by stratum, sum emissions, then normalize by saleable grain output | source records, laboratory analyses, method version, factors, equations, and independent calculation check |
-| `cp_postharvest_inputs` | `postharvest_conditioning` | Received grain, conditioning water, electricity, and fuel | receiving tickets, moisture tests, water and energy meters, invoices, batch logs | lot id; received mass and moisture; water added; electricity; fuel; operation; start and end time | calibrated scale, moisture test, meter, invoice, or equipment log | kg, % m/m moisture, m3, kWh, MJ | each lot and billing period | all lots and operations represented by the dataset | each represented receiving and conditioning site | allocate shared meter totals by measured throughput or operating time and disclose method | scale and meter calibration, invoices, batch sheets, and meter reconciliation |
-| `cp_postharvest_outputs` | `postharvest_conditioning` | Saleable grain, screenings, rejects, and dust | dispatch tickets, moisture and grade tests, waste tickets, emission measurements or equipment factors | saleable mass; moisture; grade; waste mass; disposition; particulate result or factor; throughput | calibrated scale and laboratory or inspection records; measured emissions preferred | kg and % m/m moisture | each finished lot and waste movement | all represented postharvest lots | each represented dispatch, storage, and waste-handling site | reconcile incoming grain, water addition, saleable output, waste, and moisture change on wet and dry bases | scale calibration, test report, waste receipt, mass-balance check, and factor source where used |
+| `cp_crop_inputs` | `crop_cultivation` | Seed, fertiliser, amendment, crop-protection, irrigation, fuel, and electricity inputs | invoices, issue logs, application logs, meters, field records | product identity; quantity; nutrient or active-ingredient analysis; field area; date; operation; meter or invoice id | reconcile purchases and issues to field application and meter records. sum by product and field, then normalize by net saleable grain yield | native unit plus kg, m3, kWh, or MJ after documented conversion | each application or operation | full declared crop cycle | every represented field or homogeneous field group | per 1000 kg reference flow | invoice or issue record, calibrated meter, application log, field map, and conversion factor source |
+| `cp_harvest_outputs` | `crop_cultivation` | Harvested grain and collected crop co-products | scale tickets, yield monitor, moisture tests, field and storage logs | gross mass; net mass; moisture; field area; lot id; reject mass; collected straw mass and dry-matter fraction | calibrated scale or validated yield monitor reconciled to storage receipts. sum lot dry matter and as-received mass separately; retain yield-weighted moisture | kg, % m/m moisture, ha | each harvest lot | complete harvest period for the declared crop cycle | every represented field and storage receiving point | per 1000 kg reference flow | scale calibration, moisture-meter calibration, lot reconciliation, and field-to-store mass balance |
+| `cp_nitrogen_activity` | `crop_cultivation` | Managed-soil nitrogen and carbon activity data | fertiliser records, amendment analysis, yield and residue records, soil and management records | synthetic N; organic N; residue yield and N content; removal fraction; urea; lime; soil type; climate; irrigation; method tier | compile activity data required by the declared IPCC or accepted regional method. calculate by stratum, sum emissions, then normalize by saleable grain output | kg N, kg product, kg dry matter, ha | each application and annual crop-cycle calculation | full crop cycle and applicable emission period | each represented field or homogeneous emission stratum | per 1000 kg reference flow | source records, laboratory analyses, method version, factors, equations, and independent calculation check |
+| `cp_postharvest_inputs` | `postharvest_conditioning` | Received grain, conditioning water, electricity, and fuel | receiving tickets, moisture tests, water and energy meters, invoices, batch logs | lot id; received mass and moisture; water added; electricity; fuel; operation; start and end time | calibrated scale, moisture test, meter, invoice, or equipment log. allocate shared meter totals by measured throughput or operating time and disclose method | kg, % m/m moisture, m3, kWh, MJ | each lot and billing period | all lots and operations represented by the dataset | each represented receiving and conditioning site | per 1000 kg reference flow | scale and meter calibration, invoices, batch sheets, and meter reconciliation |
+| `cp_postharvest_outputs` | `postharvest_conditioning` | Saleable grain, screenings, rejects, and dust | dispatch tickets, moisture and grade tests, waste tickets, emission measurements or equipment factors | saleable mass; moisture; grade; waste mass; disposition; particulate result or factor; throughput | calibrated scale and laboratory or inspection records; measured emissions preferred. reconcile incoming grain, water addition, saleable output, waste, and moisture change on wet and dry bases | kg and % m/m moisture | each finished lot and waste movement | all represented postharvest lots | each represented dispatch, storage, and waste-handling site | per 1000 kg reference flow | scale calibration, test report, waste receipt, mass-balance check, and factor source where used |
 
 ### Calculation Rules
 
@@ -490,6 +522,7 @@ Record measured or calculated uncaptured particulate emissions from drying, conv
 | `calc_managed_soil_emissions` | managed-soil nitrogen emissions | Apply the declared IPCC tier equations to synthetic and organic N, crop-residue N, volatilization, deposition, leaching, and runoff activity data; convert N2O-N to N2O where required and prevent double counting across pathways. | nitrogen activity fields; residue data; regional conditions; selected factors | direct and indirect N2O and associated nitrogen-loss flows | `ipcc-2019-managed-soils` |
 | `calc_lime_urea_co2` | lime and urea application | Calculate CO2 from collected lime and urea application amounts using the declared IPCC carbon-content or emission factors. | lime type and mass; urea mass; selected factors | kg CO2 per crop cycle | `ipcc-2019-managed-soils` |
 | `calc_postharvest_mass_balance` | postharvest conditioning | Reconcile received dry matter with saleable-product dry matter, collected co-products, wastes, and measured losses; water addition and removal shall be reported separately from dry-matter loss. | received and output masses; moisture; water addition; waste and co-product mass | wet-mass and dry-matter balance with unexplained difference |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

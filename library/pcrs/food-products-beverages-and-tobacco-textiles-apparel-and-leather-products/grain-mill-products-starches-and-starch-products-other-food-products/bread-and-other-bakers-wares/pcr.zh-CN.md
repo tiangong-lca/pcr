@@ -37,11 +37,13 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 | How much | 1 kg 合格成品；包装质量不计入这 1 kg，但存在包装时须将包装投入计入清单 |
 | How well | 符合已声明的产品子类、配方或组成、尺寸或份量形式、水分基准、保藏条件及适用商业质量规范 |
 | How long or cycle | 一个生产批次在声明的保质期或储存期条件下交付至烘焙厂工厂大门；不隐含使用阶段服务 |
-| reference_flow_link | `finishing_packaging_and_storage` 的参考产品输出；如不进行后处理、包装或受控储存，则为 `baking_and_cooling` 的参考产品输出 |
+| reference_flow_link | `reference_product_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品，不含包装 |
+| 参考数量 | 1 |
 | 参考产品流 | 面包 `82f5df4a-9ada-46d2-8686-b3b1265a8188` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +51,10 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 | 必需限定信息 | 准确 CPC 23490 产品子类；基础谷物或面粉；配方或配方族；发酵型或无酵型路线；发酵或醒发路线；鲜制、保藏、冷藏或冷冻状态；净水分基准；食用或非食品功能用途；后处理和切片状态；包装形式与包装质量；生产技术；地理范围；批次与参考期；声明的保质期或储存时间；分配选择 |
 
 构建前景数据包时，`必需限定信息` 中的每一项均须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`finishing_packaging_and_storage` 的参考产品输出；如不进行后处理、包装或受控储存，则为 `baking_and_cooling` 的参考产品输出
+
+计量口径　1 kg 成品，不含包装
 
 ## 4. 计量与单位规则
 
@@ -106,7 +112,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：各配料和批次的实测领用质量减去有记录的退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_and_packaging_records`
@@ -129,7 +135,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：计量或批次表中的配方水，扣除退回或弃置的批次水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water_records`
@@ -152,7 +158,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：电表读数，或设备运行时间乘实测功率，再扣除排除负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -187,7 +193,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：实测转移质量；仅在直接称量不可行时采用计算质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_yield_and_loss_records`
@@ -212,7 +218,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：离开制备过程的称量废物，扣除有记录的内部返工
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_and_loss_records`
@@ -237,7 +243,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：治理后的实测排放质量，或由气体流量和浓度记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -266,7 +272,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：与 `prepared_intermediate` 的记录输出一致，并计入有记录的转移差异
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_yield_and_loss_records`
@@ -289,7 +295,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：计量消耗量或储罐/发票平衡，并分配至产品线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -312,7 +318,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：电表读数，或设备运行时间乘实测功率，再扣除排除负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -347,7 +353,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：称量冷却后的合格输出，并保留水分状态和批次关联
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_and_quality`
@@ -372,7 +378,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：离开过程的称量拒收品，扣除有记录的内部返工
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_and_loss_records`
@@ -392,12 +398,14 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 
 现场燃烧燃料或发生受监测的过程排放时，分别记录每种排放物质。研究方法要求时可单独报告生物源发酵二氧化碳，但不得与化石燃烧二氧化碳混淆。
 
+原始记录基准　每 1 kg 成品参考产品。
+
 - 选定流：物质特定的空气基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测质量，或由计量载能体用量与有记录的设施/法规因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -426,7 +434,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：与转入的 `cooled_bakers_ware` 一致，并计入有记录的转移损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_output_and_quality`
@@ -449,7 +457,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：领用包装质量减去退回未用包装，并与包装单元核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品参考产品，包装质量不计入参考数量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_and_packaging_records`
@@ -467,12 +475,14 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 
 记录切片、涂层或填充设备、包装线、输送机、金属检测及发运前受控或冷冻储存的电力。
 
+原始记录基准　每 1 kg 成品参考产品。
+
 - 选定流：场址特定的外购或现场电力供应
 - 流属性/单位：Energy / kWh
 - 数量规则：电表读数或设备运行时间乘实测功率；储存用电采用实际储存时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时间（`storage_duration`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -502,12 +512,16 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 
 此项为定量参考输出。记录所有纳入后处理完成后、工厂大门发运前的合格净产品质量。
 
+计量依据　恰为 1 kg 净成品；不含包装质量。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：面包 `82f5df4a-9ada-46d2-8686-b3b1265a8188`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰为 1 kg 净成品；不含包装质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`iso-14044-2006`
@@ -532,7 +546,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：称量包装废物，扣除有记录的内部复用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_and_loss_records`
@@ -555,7 +569,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：按去向称量输出，不含返回内部返工循环的材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_and_loss_records`
@@ -575,12 +589,14 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 
 根据充注量核算或维修记录，记录受控储存或冷却期间排放的每种制冷剂。前景无制冷系统时，用证据支持零值。
 
+原始记录基准　每 1 kg 成品参考产品。
+
 - 选定流：制冷剂特定的空气基本流
 - 流属性/单位：Mass / kg
 - 数量规则：由期初和期末充注量、补充、回收及有记录转移计算泄漏
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时间（`storage_duration`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -609,7 +625,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：计量清洗水，或在排除非生产用途后分配实测场址用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water_records`
@@ -632,7 +648,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：领用量减去退回量，并使用清洗事件或产线记录分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -655,7 +671,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：按有记录的因果驱动因素分配实测共享消耗
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -694,7 +710,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：计量排放或水量平衡，并识别回用水和分流的未污染水流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -717,7 +733,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：称量输出，或按有记录的废物转移单数量分配给报告产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_destination_records`
@@ -742,7 +758,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 - 数量规则：排放体积乘实测浓度，或直接质量负荷测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -767,19 +783,21 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ingredient_and_packaging_records` | `ingredient_and_dough_preparation`; `finishing_packaging_and_storage` | 配料和包装 | 收货、发票、配方、领用及退回记录 | 物料 id；供应商；批次；领用量；退回量；水分或浓度；包装材料；包装单元 | 校准秤记录并与采购和库存移动核对 | kg | 每批物料或生产批次 | 有代表性的连续 12 个月，或有合理理由的季节性生产期 | 每个纳入的烘焙厂及仓库 | 按物料汇总净领用质量，再除以合格参考产品质量 | 秤校准；库存核对；供应商规范；异常日志 |
-| `cp_process_water_records` | `ingredient_and_dough_preparation`; `site_utilities_and_cleaning` | 配方水和清洗水 | 表计和批次记录 | 水表起止值；批次加水；退回；回用；水源；密度 | 读取产线/分表和批次控制器；仅按有记录因果驱动因素分配未分表共享用水 | kg 或 m3 | 每批次并每月核对水表 | 与产品输出相同期间 | 每个纳入场址及水源 | 归一化前区分配方、清洗、冷却和直接取水 | 水表校准；水量平衡；回用登记 |
-| `cp_energy_records` | 所有过程 | 电力、燃料、蒸汽和热量 | 表计、发票、燃料及运行记录 | 表计读数；发票；储罐平衡；运行时间；功率；载能体；换算因子；热回收 | 优先使用产线或设备表计，其次按有记录因果因素从场址表计分配 | 按载能体分别为 kWh、MJ、kg 或 m3 | 连续或每批次；每月核对 | 与产品输出相同期间，并覆盖季节性 | 每个纳入表计及现场发能单元 | 载能体分开保留；扣除外送能源和排除负荷；按合格产品归一化 | 表计校准；发票；运行日志；换算因子来源；平衡检查 |
-| `cp_yield_and_loss_records` | 所有生产过程 | 中间品产率、返工、拒收和废物 | 生产及废物记录 | 投入质量；中间品质量；合格输出；返工；拒收；废物；去向；水分 | 校准秤和生产/废物管理记录 | kg | 每批次或每日产线总量 | 与产品输出相同期间 | 每个纳入产品线 | 按批次或已定义生产期核对质量；内部返工为循环而非废物 | 秤校准；批次谱系；废物单据；残差调查 |
-| `cp_product_output_and_quality` | `baking_and_cooling`; `finishing_packaging_and_storage` | 参考产品和中间品 | 生产及质量放行记录 | 产品 id；子类；配方；批次；净质量；水分；温度；质量状态；包装；储存时间 | 校准检重秤或称重设备，加产品质量放行记录 | kg 及产品特定质量单位 | 每批次 | 与所有前景投入相同期间 | 每个纳入产线及产品族 | 仅汇总已放行净产品；拒收或待放行质量分开保留 | 校准；放行证明；水分方法；追溯记录 |
-| `cp_direct_emission_records` | `ingredient_and_dough_preparation`; `baking_and_cooling`; `finishing_packaging_and_storage` | 粉尘、燃烧、过程及制冷剂排放 | 监测、计算及维修记录 | 物质；环境分区；浓度；流量；运行时间；燃料；因子；充注量；补充；回收 | 按要求直接监测；否则由采集活动数据和有记录因子计算 | 按物质为 kg | 监测或维修事件；至少每年核对 | 与活动数据相同期间 | 每个相关烟道、烤炉、制冷回路及治理单元 | 计算物质特定质量；保留生物源与化石碳身份 | 实验室或监测 QA；因子来源；维修日志；治理状态 |
-| `cp_cleaning_records` | `site_utilities_and_cleaning` | 清洗化学品及事件 | 领用及卫生记录 | 化学品 id；浓度；领用；退回；清洗产线；持续时间；生产分配驱动因素 | 化学品领用记录和关联产线/区域的卫生日志 | kg 配制产品，适用时另记 kg 活性物 | 每次清洗事件 | 与产品输出相同期间 | 每个纳入生产及支持区域 | 汇总产品可归属消耗；保留浓度和活性物换算 | 供应商规范；领用核对；卫生完成日志 |
-| `cp_water_and_wastewater_records` | `site_utilities_and_cleaning` | 废水及受监测水排放 | 排放表计、采样及分析记录 | 排放流量；pH；温度；COD 或 TOC；BOD；氮；磷；悬浮物；物质浓度；回用 | 按许可证和过程波动进行计量排放和受控/认可采样 | 适用的 m3、kg 及 mg/L | 连续流量；分析频次依据许可证及波动确定 | 与产品输出相同期间 | 每个排口及现场处理单元 | 对浓度进行流量加权形成质量负荷；分开回用、未污染及已处理水流 | 表计和实验室 QA；采样方案；许可证记录；水量平衡 |
-| `cp_waste_destination_records` | 所有过程 | 外送废物及处理残渣 | 废物转移及去向记录 | 物料；质量；危险属性；承运方；目的地；处理；回收状态 | 地磅、容器质量及废物转移文件 | kg | 每次运输；每月核对 | 与产品输出相同期间 | 每个纳入场址和承包商 | 按物料及核实去向汇总；不得从去向标签推断避免负荷 | 废物联单；承包商回执；秤记录；目的地核实 |
+| `cp_ingredient_and_packaging_records` | `ingredient_and_dough_preparation`; `finishing_packaging_and_storage` | 配料和包装 | 收货、发票、配方、领用及退回记录 | 物料 id；供应商；批次；领用量；退回量；水分或浓度；包装材料；包装单元 | 校准秤记录并与采购和库存移动核对。按物料汇总净领用质量，再除以合格参考产品质量 | kg | 每批物料或生产批次 | 有代表性的连续 12 个月，或有合理理由的季节性生产期 | 每个纳入的烘焙厂及仓库 | 每 1 kg 参考流 | 秤校准；库存核对；供应商规范；异常日志 |
+| `cp_process_water_records` | `ingredient_and_dough_preparation`; `site_utilities_and_cleaning` | 配方水和清洗水 | 表计和批次记录 | 水表起止值；批次加水；退回；回用；水源；密度 | 读取产线/分表和批次控制器；仅按有记录因果驱动因素分配未分表共享用水。归一化前区分配方、清洗、冷却和直接取水 | kg 或 m3 | 每批次并每月核对水表 | 与产品输出相同期间 | 每个纳入场址及水源 | 每 1 kg 参考流 | 水表校准；水量平衡；回用登记 |
+| `cp_energy_records` | 所有过程 | 电力、燃料、蒸汽和热量 | 表计、发票、燃料及运行记录 | 表计读数；发票；储罐平衡；运行时间；功率；载能体；换算因子；热回收 | 优先使用产线或设备表计，其次按有记录因果因素从场址表计分配。载能体分开保留；扣除外送能源和排除负荷；按合格产品归一化 | 按载能体分别为 kWh、MJ、kg 或 m3 | 连续或每批次；每月核对 | 与产品输出相同期间，并覆盖季节性 | 每个纳入表计及现场发能单元 | 每 1 kg 参考流 | 表计校准；发票；运行日志；换算因子来源；平衡检查 |
+| `cp_yield_and_loss_records` | 所有生产过程 | 中间品产率、返工、拒收和废物 | 生产及废物记录 | 投入质量；中间品质量；合格输出；返工；拒收；废物；去向；水分 | 校准秤和生产/废物管理记录。按批次或已定义生产期核对质量；内部返工为循环而非废物 | kg | 每批次或每日产线总量 | 与产品输出相同期间 | 每个纳入产品线 | 每 1 kg 参考流 | 秤校准；批次谱系；废物单据；残差调查 |
+| `cp_product_output_and_quality` | `baking_and_cooling`; `finishing_packaging_and_storage` | 参考产品和中间品 | 生产及质量放行记录 | 产品 id；子类；配方；批次；净质量；水分；温度；质量状态；包装；储存时间 | 校准检重秤或称重设备，加产品质量放行记录。仅汇总已放行净产品；拒收或待放行质量分开保留 | kg 及产品特定质量单位 | 每批次 | 与所有前景投入相同期间 | 每个纳入产线及产品族 | 每 1 kg 参考流 | 校准；放行证明；水分方法；追溯记录 |
+| `cp_direct_emission_records` | `ingredient_and_dough_preparation`; `baking_and_cooling`; `finishing_packaging_and_storage` | 粉尘、燃烧、过程及制冷剂排放 | 监测、计算及维修记录 | 物质；环境分区；浓度；流量；运行时间；燃料；因子；充注量；补充；回收 | 按要求直接监测；否则由采集活动数据和有记录因子计算。计算物质特定质量；保留生物源与化石碳身份 | 按物质为 kg | 监测或维修事件；至少每年核对 | 与活动数据相同期间 | 每个相关烟道、烤炉、制冷回路及治理单元 | 每 1 kg 参考流 | 实验室或监测 QA；因子来源；维修日志；治理状态 |
+| `cp_cleaning_records` | `site_utilities_and_cleaning` | 清洗化学品及事件 | 领用及卫生记录 | 化学品 id；浓度；领用；退回；清洗产线；持续时间；生产分配驱动因素 | 化学品领用记录和关联产线/区域的卫生日志。汇总产品可归属消耗；保留浓度和活性物换算 | kg 配制产品，适用时另记 kg 活性物 | 每次清洗事件 | 与产品输出相同期间 | 每个纳入生产及支持区域 | 每 1 kg 参考流 | 供应商规范；领用核对；卫生完成日志 |
+| `cp_water_and_wastewater_records` | `site_utilities_and_cleaning` | 废水及受监测水排放 | 排放表计、采样及分析记录 | 排放流量；pH；温度；COD 或 TOC；BOD；氮；磷；悬浮物；物质浓度；回用 | 按许可证和过程波动进行计量排放和受控/认可采样。对浓度进行流量加权形成质量负荷；分开回用、未污染及已处理水流 | 适用的 m3、kg 及 mg/L | 连续流量；分析频次依据许可证及波动确定 | 与产品输出相同期间 | 每个排口及现场处理单元 | 每 1 kg 参考流 | 表计和实验室 QA；采样方案；许可证记录；水量平衡 |
+| `cp_waste_destination_records` | 所有过程 | 外送废物及处理残渣 | 废物转移及去向记录 | 物料；质量；危险属性；承运方；目的地；处理；回收状态 | 地磅、容器质量及废物转移文件。按物料及核实去向汇总；不得从去向标签推断避免负荷 | kg | 每次运输；每月核对 | 与产品输出相同期间 | 每个纳入场址和承包商 | 每 1 kg 参考流 | 废物联单；承包商回执；秤记录；目的地核实 |
 | `cp_shared_allocation_records` | 所有过程 | 共享设施负荷及共产品 | 分配及生产记录 | 共享投入；驱动因素；产品输出；共产品输出；价格；期间；细分证据 | 表计、生产、时间、面积或关联各产品族的其他因果驱动因素 | 依驱动因素而定 | 每月及报告期结束 | 与产品输出相同期间 | 每个共享过程及纳入产品族 | 应用经批准层级；分配前后总量须核对一致 | 驱动因素理由；源记录；敏感性计算；分配核对 |
 
 ### 计算规则
@@ -793,6 +811,7 @@ International EPD System 的历史 bakery PCR 可确认较宽泛的 CPC 234 烘�
 | `calc_direct_emissions` | 直接空气和水排放 | 物质质量 = 实测浓度 × 在期间内积分的实测流量；无直接测量时采用采集活动量 × 有记录因子 | 浓度；流量；运行时间；燃料或活动量；因子 | 每 1 kg 成品的 kg 排放物质 | `eu-bat-food-drink-milk-2019` |
 | `calc_shared_utility_allocation` | 共享公用工程与清洗 | 优先直接计量；否则将共享总量乘以设备时间、清洗面积、产线吞吐量或实测需求等因果驱动份额，并将已分配总量与共享总量核对 | 共享总量；产品特定驱动量；驱动量总计 | 产品可归属共享投入 | `iso-14044-2006`; `eu-bat-food-drink-milk-2019` |
 | `calc_co_product_allocation` | 不可避免的多功能性 | 应用有记录的物理分配；不存在合理物理关系时，经济份额 = 共产品收入 / 代表期间总收入，并报告敏感性 | 共产品质量；物理驱动因素；价格；报告期 | 已分配负荷及敏感性结果 | `iso-14044-2006`; `international-epd-gpi-5-0-1` |
+| `calc_route_output` | 参考数量与路线选择 | 后加工、包装或受控储存后放行取 `reference_product_output`。烘焙冷却后直接出售取 `cooled_bakers_ware`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

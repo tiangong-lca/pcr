@@ -40,11 +40,11 @@ sync_with: pcr.en-US.md
 | How much | 制造工厂门口放行的 1 kg 净合格产品。 |
 | How well | 满足声明的配方、解剖身份、产品形态、保藏工艺、包装完整性、食品安全、合法市场和放行规格；不含包装质量。 |
 | How long or cycle | 一个生产批次，从工厂门口接收至成品放行；贮存时间和温度采用批次特定记录。 |
-| reference_flow_link | 1 kg 净参考数量是 `packaging_storage_release` 的带 UUID 产出；所有前景交换通过实测阶段转移量归一化至该产出。 |
+| reference_flow_link | `packaging_storage_release_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg 净合格产品，不含包装。 |
+| Reference amount | 1 |
 | Reference product flow | Other prepared or preserved meat, meat offal or blood `61b39162-1ed6-4d66-b54b-9c0889bd9fc4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,10 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 准确动物物种；每项动物源性配方投入的准确解剖组织或血液来源；来料冷藏或冷冻状态；具体非香肠产品形态；恰好一条保藏路线；配方和添加剂规格；最终常温或冷藏状态；初级和次级包装规格；净质量方法；批次和场址；时间期；分配选择；废物和共产品去向；相关时的合法来源声明。 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　1 kg 净参考数量是 `packaging_storage_release` 的带 UUID 产出；所有前景交换通过实测阶段转移量归一化至该产出。
+
+计量口径　1 kg 净合格产品，不含包装。
 
 ## 4. 计量与单位规则
 
@@ -111,13 +115,15 @@ sync_with: pcr.en-US.md
 
 电网电力是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：记录本过程单独计量或开票的电网电力用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -126,13 +132,15 @@ sync_with: pcr.en-US.md
 
 外购蒸汽是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购蒸汽用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -141,13 +149,15 @@ sync_with: pcr.en-US.md
 
 外购热水是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购热水用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -156,13 +166,15 @@ sync_with: pcr.en-US.md
 
 天然气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的天然气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -171,13 +183,15 @@ sync_with: pcr.en-US.md
 
 柴油是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：柴油
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的柴油用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -186,13 +200,15 @@ sync_with: pcr.en-US.md
 
 液化石油气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的液化石油气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -201,13 +217,15 @@ sync_with: pcr.en-US.md
 
 外购压缩空气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Purchased compressed air
 - 流属性/单位：Volume / m3
 - 数量规则：记录本过程单独计量或开票的外购压缩空气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -216,13 +234,15 @@ sync_with: pcr.en-US.md
 
 市政饮用水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：市政饮用水
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的市政饮用水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -231,13 +251,15 @@ sync_with: pcr.en-US.md
 
 R717 氨制冷剂补充是一项单独产品交换，仅对具名的已安装制冷系统记录。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氨制冷剂R717
 - 流属性/单位：Mass / kg
 - 数量规则：根据所声明制冷系统的维护领用记录，记录实际制冷剂补充质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -246,13 +268,15 @@ R717 氨制冷剂补充是一项单独产品交换，仅对具名的已安装制
 
 HFC-134a 1,1,1,2-四氟乙烷制冷剂补充是一项单独产品交换，仅对具名的已安装制冷系统记录。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - 流属性/单位：Mass / kg
 - 数量规则：根据所声明制冷系统的维护领用记录，记录实际制冷剂补充质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -261,13 +285,15 @@ HFC-134a 1,1,1,2-四氟乙烷制冷剂补充是一项单独产品交换，仅对
 
 R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已安装制冷系统记录。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：R404A refrigerant blend
 - 流属性/单位：Mass / kg
 - 数量规则：根据所声明制冷系统的维护领用记录，记录实际制冷剂补充质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -276,13 +302,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 饮用冰在接收时直接接触产品或用于温控时单独记录。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Potable ice
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准的前景记录，记录跨越本过程边界的净投入量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -291,13 +319,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏牛骨骼肌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled beef skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -306,13 +336,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻牛骨骼肌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen beef skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -321,13 +353,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏猪骨骼肌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled pork skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -336,13 +370,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻猪骨骼肌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen pork skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -351,13 +387,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏绵羊骨骼肌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled mutton skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -366,13 +404,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻绵羊骨骼肌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen mutton skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -381,13 +421,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏兔肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled rabbit meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -396,13 +438,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻兔肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen rabbit meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -411,13 +455,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏鸡肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled chicken meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -426,13 +472,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻鸡肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen chicken meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -441,13 +489,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏鸭肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled duck meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -456,13 +506,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻鸭肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen duck meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -471,13 +523,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏蛙腿是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -486,13 +540,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻蛙腿是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -501,13 +557,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏海豹肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled seal meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -516,13 +574,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻海豹肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen seal meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -531,13 +591,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏鲸肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled whale meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -546,13 +608,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻鲸肉是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen whale meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -561,13 +625,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏牛肝是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled beef liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -576,13 +642,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻牛肝是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen beef liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -591,13 +659,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏猪肝是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled pork liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -606,13 +676,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻猪肝是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen pork liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -621,13 +693,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏牛心是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled beef heart
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -636,13 +710,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻牛心是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen beef heart
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -651,13 +727,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏牛舌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled beef tongue
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -666,13 +744,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻牛舌是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen beef tongue
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -681,13 +761,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏猪血是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled pig blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -696,13 +778,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻猪血是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen pig blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -711,13 +795,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷藏牛血是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chilled bovine blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷藏动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -726,13 +812,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 冷冻牛血是跨越工厂门口边界的一项准确动物源性原料，不代表其他物种、组织、血液来源或接收状态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frozen bovine blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确冷冻动物、组织或血液身份的净接收质量，扣除运输包装；保留供应商批次和接收温度记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -747,13 +835,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 地下水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Groundwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地下水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -762,13 +852,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 地表水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Surface water
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地表水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_resource`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -781,13 +873,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格牛骨骼肌是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -796,13 +890,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格猪骨骼肌是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted pork skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -811,13 +907,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格绵羊骨骼肌是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted mutton skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -826,13 +924,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格兔肉是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted rabbit meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -841,13 +941,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格鸡肉是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted chicken meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -856,13 +958,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格鸭肉是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted duck meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -871,13 +975,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格蛙腿是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -886,13 +992,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格海豹肉是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted seal meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -901,13 +1009,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格鲸肉是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted whale meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -916,13 +1026,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格牛肝是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -931,13 +1043,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格猪肝是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted pork liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -946,13 +1060,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格牛心是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef heart
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -961,13 +1077,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格牛舌是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef tongue
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -976,13 +1094,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格猪血是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted pig blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -991,13 +1111,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 合格牛血是接收检验后的单一内部产品转移流，并保留物种和解剖身份。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted bovine blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录检验后向预处理放行的合格质量；在批次元数据中保留来料冷藏或冷冻状态。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_material`
 - 来源：`unsd-cpc-3-21189`、`eu-reg-853-2004`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1008,13 +1130,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 回收的R717 氨制冷剂是所声明制冷系统的一项独立维护废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered Ammonia refrigerant R717
 - 流属性/单位：Mass / kg
 - 数量规则：根据维护记录，记录为再生或受控处置而回收的制冷剂质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1023,13 +1147,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 回收的HFC-134a 1,1,1,2-四氟乙烷制冷剂是所声明制冷系统的一项独立维护废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - 流属性/单位：Mass / kg
 - 数量规则：根据维护记录，记录为再生或受控处置而回收的制冷剂质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1038,13 +1164,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 回收的R404A 制冷剂混合物是所声明制冷系统的一项独立维护废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered R404A refrigerant blend
 - 流属性/单位：Mass / kg
 - 数量规则：根据维护记录，记录为再生或受控处置而回收的制冷剂质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1053,13 +1181,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收牛骨骼肌是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected beef skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1068,13 +1198,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收猪骨骼肌是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected pork skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1083,13 +1215,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收绵羊骨骼肌是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected mutton skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1098,13 +1232,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收兔肉是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected rabbit meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1113,13 +1249,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收鸡肉是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected chicken meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1128,13 +1266,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收鸭肉是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected duck meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1143,13 +1283,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收蛙腿是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1158,13 +1300,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收海豹肉是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected seal meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1173,13 +1317,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收鲸肉是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected whale meat
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1188,13 +1334,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收牛肝是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected beef liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1203,13 +1351,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收猪肝是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected pork liver
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1218,13 +1368,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收牛心是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected beef heart
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1233,13 +1385,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收牛舌是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected beef tongue
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1248,13 +1402,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收猪血是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected pig blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1263,13 +1419,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 拒收牛血是接收检验产生的一项物种和组织特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected bovine blood
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的拒收质量和有据的废物去向；不得与合格原料相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1278,13 +1436,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃低密度聚乙烯原料内衬是一项材料特定的来料包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded low-density polyethylene raw-material liner
 - 流属性/单位：Mass / kg
 - 数量规则：记录接收环节单独称量并成为废物的材料；排除退回再使用的物品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`eu-pef-2021-2279`
@@ -1293,13 +1453,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃瓦楞纤维板原料箱是一项材料特定的来料包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded corrugated fibreboard raw-material box
 - 流属性/单位：Mass / kg
 - 数量规则：记录接收环节单独称量并成为废物的材料；排除退回再使用的物品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`eu-pef-2021-2279`
@@ -1308,13 +1470,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃高密度聚乙烯原料周转箱是一项材料特定的来料包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded high-density polyethylene raw-material tote
 - 流属性/单位：Mass / kg
 - 数量规则：记录接收环节单独称量并成为废物的材料；排除退回再使用的物品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`eu-pef-2021-2279`
@@ -1323,13 +1487,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃木质原料托盘是一项材料特定的来料包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded wooden raw-material pallet
 - 流属性/单位：Mass / kg
 - 数量规则：记录接收环节单独称量并成为废物的材料；排除退回再使用的物品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`eu-pef-2021-2279`
@@ -1338,13 +1504,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 原料解冻废水是接收处理产生的一项独立水性废物流，不与其他过程废水卡合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Raw-material thawing wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1353,13 +1521,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 原料滴液废水是接收处理产生的一项独立水性废物流，不与其他过程废水卡合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Raw-material drip-loss wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_receipt_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1370,13 +1540,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 化石二氧化碳排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1385,13 +1557,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 一氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1400,13 +1574,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 二氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1415,13 +1591,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 二氧化硫排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1430,13 +1608,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 小于 2.5 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1445,13 +1625,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 2.5 至 10 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1460,13 +1642,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 氨排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1475,13 +1659,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 HFC-134a 1,1,1,2-四氟乙烷排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：1,1,1,2-Tetrafluoroethane HFC-134a to air
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1490,13 +1676,15 @@ HFC-134a 1,1,1,2-四氟乙烷排放至空气是一种排放至空气的制冷剂
 
 HFC-125 五氟乙烷排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pentafluoroethane HFC-125 to air
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1505,13 +1693,15 @@ HFC-125 五氟乙烷排放至空气是一种排放至空气的制冷剂物种，
 
 HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：1,1,1-Trifluoroethane HFC-143a to air
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_raw_material_receipt_emission`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -1528,13 +1718,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 电网电力是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：记录本过程单独计量或开票的电网电力用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1543,13 +1735,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购蒸汽是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购蒸汽用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1558,13 +1752,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购热水是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购热水用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1573,13 +1769,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 天然气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的天然气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1588,13 +1786,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 柴油是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：柴油
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的柴油用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1603,13 +1803,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 液化石油气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的液化石油气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1618,13 +1820,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购压缩空气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Purchased compressed air
 - 流属性/单位：Volume / m3
 - 数量规则：记录本过程单独计量或开票的外购压缩空气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1633,13 +1837,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 市政饮用水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：市政饮用水
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的市政饮用水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1648,13 +1854,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格牛骨骼肌是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1663,13 +1871,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格猪骨骼肌是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted pork skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1678,13 +1888,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格绵羊骨骼肌是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted mutton skeletal muscle
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1693,13 +1905,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格兔肉是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted rabbit meat
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1708,13 +1922,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格鸡肉是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted chicken meat
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1723,13 +1939,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格鸭肉是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted duck meat
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1738,13 +1956,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格蛙腿是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1753,13 +1973,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格海豹肉是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted seal meat
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1768,13 +1990,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格鲸肉是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted whale meat
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1783,13 +2007,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格牛肝是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef liver
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1798,13 +2024,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格猪肝是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted pork liver
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1813,13 +2041,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格牛心是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef heart
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1828,13 +2058,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格牛舌是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted beef tongue
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1843,13 +2075,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格猪血是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted pig blood
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1858,13 +2092,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 合格牛血是进入预处理与配方环节的一项准确内部原料转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Accepted bovine blood
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收批次记录，记录进入预处理的合格质量；保留准确物种和解剖身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1873,13 +2109,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛脂是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef tallow
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的牛脂质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1888,13 +2126,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪脂是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork lard
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的猪脂质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1903,13 +2143,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸡脂是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chicken fat
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的鸡脂质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1918,13 +2160,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氯化钠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氯化钠
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的氯化钠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1933,13 +2177,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蔗糖是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sucrose
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的蔗糖质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1948,13 +2194,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 黑胡椒粉是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Black pepper powder
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的黑胡椒粉质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1963,13 +2211,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 红椒粉是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Paprika powder
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的红椒粉质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1978,13 +2228,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 大蒜粉是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Garlic powder
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的大蒜粉质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -1993,13 +2245,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 洋葱粉是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Onion powder
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的洋葱粉质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2008,13 +2262,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 亚硝酸钠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sodium nitrite
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的亚硝酸钠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2023,13 +2279,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 硝酸钠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sodium nitrate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的硝酸钠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2038,13 +2296,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 异抗坏血酸钠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sodium erythorbate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的异抗坏血酸钠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2053,13 +2313,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 抗坏血酸钠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sodium ascorbate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的抗坏血酸钠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2068,13 +2330,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 三聚磷酸钠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sodium tripolyphosphate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的三聚磷酸钠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2083,13 +2347,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 卡拉胶是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Carrageenan
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的卡拉胶质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2098,13 +2364,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 马铃薯淀粉是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Potato starch
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的马铃薯淀粉质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2113,13 +2381,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 玉米淀粉是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Maize starch
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的玉米淀粉质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2128,13 +2398,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 大豆分离蛋白是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Soy protein isolate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的大豆分离蛋白质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2143,13 +2415,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 浓缩乳蛋白是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Milk protein concentrate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的浓缩乳蛋白质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2158,13 +2432,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 干蛋白是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Dried egg white
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的干蛋白质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2173,13 +2449,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 乙酸是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：乙酸
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的乙酸质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2188,13 +2466,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 乳酸是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Lactic acid
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的乳酸质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2203,13 +2483,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 柠檬酸是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Citric acid
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的柠檬酸质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2218,13 +2500,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 小麦面包糠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Wheat breadcrumbs
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的小麦面包糠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2233,13 +2517,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 菠菜叶是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spinach leaves
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的菠菜叶质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2248,13 +2534,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 胡萝卜块是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Carrot pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的胡萝卜块质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2263,13 +2551,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪肉高汤是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork stock
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的猪肉高汤质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2278,13 +2568,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛肉高汤是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef stock
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的牛肉高汤质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2293,13 +2585,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 食用牛明胶是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Edible bovine gelatine
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的食用牛明胶质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2308,13 +2602,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 乳酸钠是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sodium lactate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的乳酸钠质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2323,13 +2619,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 山梨酸钾是一项准确配方原料或添加剂，仅在锁定的产品配方适用时使用，不代表其他原料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Potassium sorbate
 - 流属性/单位：Mass / kg
 - 数量规则：记录配方批次领用的山梨酸钾质量；适用时保留供应商规格、食品法规符合性、批次和过敏原声明。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2344,13 +2642,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地下水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Groundwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地下水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2359,13 +2659,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地表水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Surface water
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地表水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2378,13 +2680,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用调味牛骨骼肌肉块是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned beef skeletal-muscle pieces for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2393,13 +2697,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 油炸用裹衣鸡肉块是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Coated chicken meat pieces for frying
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2408,13 +2714,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤用调味猪骨骼肌肉块是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned pork skeletal-muscle pieces for roasting
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2423,13 +2731,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制用调味蛙腿是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned frog legs for steaming
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2438,13 +2748,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤用填充鸭肉卷是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Stuffed duck meat roll for roasting
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2453,13 +2765,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用猪肝酱混合物是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork liver pâté mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2468,13 +2782,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用牛肉糜酱混合物是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef meat-paste mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2483,13 +2799,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用猪肉酱混合物是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork rillettes mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2498,13 +2816,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用鸡肉冻卷混合物是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chicken galantine mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2513,13 +2833,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制用猪血凝块混合物是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pig-blood curd mixture for steaming
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2528,13 +2850,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 罐藏用调味海豹肉块是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned seal meat pieces for canning
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2543,13 +2867,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 罐藏用调味鲸肉块是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned whale meat pieces for canning
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2558,13 +2884,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 醋腌用猪骨骼肌肉块是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork skeletal-muscle pieces for vinegar pickling
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2573,13 +2901,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 未保藏调味绞碎绵羊肉饼是一项具体产品形态转移流，数据包仅在声明的配方与路线匹配时选用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Unpreserved seasoned minced mutton patty
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次秤记录，记录向唯一声明保藏路线放行的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2588,13 +2918,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Bovine bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2603,13 +2935,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Porcine bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2618,13 +2952,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 绵羊骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Ovine bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2633,13 +2969,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 兔骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rabbit bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2648,13 +2986,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸡骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chicken bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2663,13 +3003,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸭骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Duck bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2678,13 +3020,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蛙骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frog bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2693,13 +3037,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 海豹骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seal bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2708,13 +3054,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鲸骨仅在具有有据功能和市场去向时作为一项动物特定共产品交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Whale bone
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据有益用途的回收骨质量；否则在数据包中按相应废物去向分类。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2723,13 +3071,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的牛脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2738,13 +3088,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的猪脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2753,13 +3105,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的绵羊脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Mutton adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2768,13 +3122,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的兔脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rabbit adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2783,13 +3139,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的鸡脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chicken adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2798,13 +3156,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的鸭脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Duck adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2813,13 +3173,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的海豹脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seal adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2828,13 +3190,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 供炼制的鲸脂肪组织在回收有据时是一项动物特定共产品转移流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Whale adipose tissue for rendering
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并进入有据炼制用途的脂肪组织；无证据时不得赋予共产品功能。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_material`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -2845,13 +3209,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制用调味牛骨骼肌肉块是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected seasoned beef skeletal-muscle pieces for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2860,13 +3226,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格油炸用裹衣鸡肉块是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected coated chicken meat pieces for frying
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2875,13 +3243,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格烘烤用调味猪骨骼肌肉块是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected seasoned pork skeletal-muscle pieces for roasting
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2890,13 +3260,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格蒸制用调味蛙腿是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected seasoned frog legs for steaming
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2905,13 +3277,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格烘烤用填充鸭肉卷是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected stuffed duck meat roll for roasting
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2920,13 +3294,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制用猪肝酱混合物是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected pork liver pâté mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2935,13 +3311,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制用牛肉糜酱混合物是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected beef meat-paste mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2950,13 +3328,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制用猪肉酱混合物是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected pork rillettes mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2965,13 +3345,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制用鸡肉冻卷混合物是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected chicken galantine mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2980,13 +3362,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格蒸制用猪血凝块混合物是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected pig-blood curd mixture for steaming
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -2995,13 +3379,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格罐藏用调味海豹肉块是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected seasoned seal meat pieces for canning
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3010,13 +3396,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格罐藏用调味鲸肉块是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected seasoned whale meat pieces for canning
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3025,13 +3413,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格醋腌用猪骨骼肌肉块是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected pork skeletal-muscle pieces for vinegar pickling
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3040,13 +3430,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格未保藏调味绞碎绵羊肉饼是一项产品形态特定的过程废物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected unpreserved seasoned minced mutton patty
 - 流属性/单位：Mass / kg
 - 数量规则：记录保藏处理前单独称量的不合格前体物及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3055,13 +3447,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛骨骼肌修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef skeletal muscle trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3070,13 +3464,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪骨骼肌修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork skeletal muscle trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3085,13 +3481,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 绵羊骨骼肌修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Mutton skeletal muscle trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3100,13 +3498,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 兔肉修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rabbit meat trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3115,13 +3515,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸡肉修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chicken meat trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3130,13 +3532,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸭肉修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Duck meat trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3145,13 +3549,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蛙腿修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Frog legs trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3160,13 +3566,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 海豹肉修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seal meat trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3175,13 +3583,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鲸肉修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Whale meat trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3190,13 +3600,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛肝修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef liver trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3205,13 +3617,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪肝修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork liver trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3220,13 +3634,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛心修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef heart trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3235,13 +3651,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛舌修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef tongue trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3250,13 +3668,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪血修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pig blood trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3265,13 +3685,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛血修整废料是一项物种和组织特定的固体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Bovine blood trimming waste
 - 流属性/单位：Mass / kg
 - 数量规则：记录这一准确动物或解剖身份的单独称量修整废料质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3280,13 +3702,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 切割设备清洗废水是一项按产生点区分的水性废物流，不与其他废水卡合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cutting-equipment wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留产生点和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3295,13 +3719,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 绞碎设备清洗废水是一项按产生点区分的水性废物流，不与其他废水卡合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Mincing-equipment wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留产生点和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3310,13 +3736,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 配方设备清洗废水是一项按产生点区分的水性废物流，不与其他废水卡合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Formulation-equipment wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留产生点和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3325,13 +3753,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废弃牛皮纸配料袋是一项材料特定的空配料包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded kraft-paper ingredient bag
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并成为废物的空配料包装；保留材料身份和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`eu-pef-2021-2279`
@@ -3340,13 +3770,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废弃低密度聚乙烯配料内衬是一项材料特定的空配料包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded low-density polyethylene ingredient liner
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并成为废物的空配料包装；保留材料身份和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`eu-pef-2021-2279`
@@ -3355,13 +3787,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废弃高密度聚乙烯配料桶是一项材料特定的空配料包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded high-density polyethylene ingredient drum
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量并成为废物的空配料包装；保留材料身份和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_formulation_residue`
 - 来源：`eu-pef-2021-2279`
@@ -3372,13 +3806,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 化石二氧化碳排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_formulation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3387,13 +3823,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 一氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_formulation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3402,13 +3840,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_formulation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3417,13 +3857,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化硫排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_formulation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3432,13 +3874,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 小于 2.5 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_formulation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3447,13 +3891,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 2.5 至 10 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_formulation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -3470,13 +3916,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 电网电力是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：记录本过程单独计量或开票的电网电力用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3485,13 +3933,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购蒸汽是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购蒸汽用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3500,13 +3950,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购热水是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购热水用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3515,13 +3967,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 天然气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的天然气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3530,13 +3984,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 柴油是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：柴油
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的柴油用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3545,13 +4001,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 液化石油气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的液化石油气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3560,13 +4018,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购压缩空气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Purchased compressed air
 - 流属性/单位：Volume / m3
 - 数量规则：记录本过程单独计量或开票的外购压缩空气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3575,13 +4035,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 市政饮用水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：市政饮用水
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的市政饮用水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3590,13 +4052,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用调味牛骨骼肌肉块是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned beef skeletal-muscle pieces for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3605,13 +4069,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 油炸用裹衣鸡肉块是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Coated chicken meat pieces for frying
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3620,13 +4086,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤用调味猪骨骼肌肉块是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned pork skeletal-muscle pieces for roasting
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3635,13 +4103,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制用调味蛙腿是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned frog legs for steaming
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3650,13 +4120,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤用填充鸭肉卷是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Stuffed duck meat roll for roasting
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3665,13 +4137,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用猪肝酱混合物是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork liver pâté mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3680,13 +4154,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用牛肉糜酱混合物是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef meat-paste mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3695,13 +4171,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用猪肉酱混合物是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork rillettes mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3710,13 +4188,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制用鸡肉冻卷混合物是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chicken galantine mixture for cooking
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3725,13 +4205,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制用猪血凝块混合物是进入其具名热处理的一项具体前体物，不可与其他产品形态互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pig-blood curd mixture for steaming
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次转移记录，记录进入唯一锁定热加工路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3740,13 +4222,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 菜籽油是一项准确油炸介质交换，仅在实际使用该油时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rapeseed oil
 - 流属性/单位：Mass / kg
 - 数量规则：根据领用记录和炸锅库存变化记录投入炸锅的菜籽油；不得与另一种油炸用油合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3755,13 +4239,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 葵花籽油是一项准确油炸介质交换，仅在实际使用该油时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sunflower oil
 - 流属性/单位：Mass / kg
 - 数量规则：根据领用记录和炸锅库存变化记录投入炸锅的葵花籽油；不得与另一种油炸用油合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3776,13 +4262,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地下水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Groundwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地下水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3791,13 +4279,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地表水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Surface water
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地表水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3810,13 +4300,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制牛骨骼肌肉块是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked beef skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3825,13 +4317,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 油炸鸡肉块是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Fried chicken meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3840,13 +4334,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤猪骨骼肌肉块是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Roasted pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3855,13 +4351,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制蛙腿是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Steamed frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3870,13 +4368,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤填充鸭肉卷是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Roasted stuffed duck meat roll
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3885,13 +4385,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制猪肝酱是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked pork liver pâté
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3900,13 +4402,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制牛肉糜酱是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked beef meat paste
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3915,13 +4419,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制猪肉酱是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked pork rillettes
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3930,13 +4436,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制鸡肉冻卷是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked chicken galantine
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3945,13 +4453,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制猪血凝块是一项具体加工产品转移流，仅由匹配的声明热加工路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Steamed pig-blood curd
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据时间—温度处理和冷却步骤后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -3960,13 +4470,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 回收牛肉煮制汤液是一项具名共产品交换，以具有有据有益用途为条件。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered beef cooking broth
 - 流属性/单位：Mass / kg
 - 数量规则：仅在材料具有有据功能和市场去向时记录单独称量的回收量；否则使用相应废物卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -3975,13 +4487,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 回收猪肝煮制汤液是一项具名共产品交换，以具有有据有益用途为条件。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered pork-liver cooking broth
 - 流属性/单位：Mass / kg
 - 数量规则：仅在材料具有有据功能和市场去向时记录单独称量的回收量；否则使用相应废物卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -3990,13 +4504,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 回收鸡肉煮制汤液是一项具名共产品交换，以具有有据有益用途为条件。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered chicken cooking broth
 - 流属性/单位：Mass / kg
 - 数量规则：仅在材料具有有据功能和市场去向时记录单独称量的回收量；否则使用相应废物卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4005,13 +4521,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪肉烘烤滴液是一项具名共产品交换，以具有有据有益用途为条件。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork roasting drippings
 - 流属性/单位：Mass / kg
 - 数量规则：仅在材料具有有据功能和市场去向时记录单独称量的回收量；否则使用相应废物卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4020,13 +4538,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸭肉烘烤滴液是一项具名共产品交换，以具有有据有益用途为条件。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Duck roasting drippings
 - 流属性/单位：Mass / kg
 - 数量规则：仅在材料具有有据功能和市场去向时记录单独称量的回收量；否则使用相应废物卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_material`
 - 来源：`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4037,13 +4557,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制牛骨骼肌肉块是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected cooked beef skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4052,13 +4574,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格油炸鸡肉块是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected fried chicken meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4067,13 +4591,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格烘烤猪骨骼肌肉块是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected roasted pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4082,13 +4608,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格蒸制蛙腿是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected steamed frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4097,13 +4625,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格烘烤填充鸭肉卷是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected roasted stuffed duck meat roll
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4112,13 +4642,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制猪肝酱是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected cooked pork liver pâté
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4127,13 +4659,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制牛肉糜酱是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected cooked beef meat paste
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4142,13 +4676,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制猪肉酱是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected cooked pork rillettes
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4157,13 +4693,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格煮制鸡肉冻卷是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected cooked chicken galantine
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4172,13 +4710,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格蒸制猪血凝块是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected steamed pig-blood curd
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格加工产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4187,13 +4727,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废菜籽油炸油是一项油种特定的废油炸介质交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent rapeseed frying oil
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独排出的废油质量及有据回收或处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4202,13 +4744,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废葵花籽油炸油是一项油种特定的废油炸介质交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent sunflower frying oil
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独排出的废油质量及有据回收或处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4217,13 +4761,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废牛肉煮制液是一项产品来源特定的液体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent beef cooking liquor
 - 流属性/单位：Mass / kg
 - 数量规则：记录送往有据废物去向的单独实测材料；不得同时作为回收共产品报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4232,13 +4778,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废猪肝煮制液是一项产品来源特定的液体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent pork-liver cooking liquor
 - 流属性/单位：Mass / kg
 - 数量规则：记录送往有据废物去向的单独实测材料；不得同时作为回收共产品报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4247,13 +4795,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废鸡肉煮制液是一项产品来源特定的液体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent chicken cooking liquor
 - 流属性/单位：Mass / kg
 - 数量规则：记录送往有据废物去向的单独实测材料；不得同时作为回收共产品报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4262,13 +4812,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废猪肉烘烤滴液是一项产品来源特定的液体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent pork roasting drippings
 - 流属性/单位：Mass / kg
 - 数量规则：记录送往有据废物去向的单独实测材料；不得同时作为回收共产品报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4277,13 +4829,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废鸭肉烘烤滴液是一项产品来源特定的液体废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent duck roasting drippings
 - 流属性/单位：Mass / kg
 - 数量规则：记录送往有据废物去向的单独实测材料；不得同时作为回收共产品报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`fao-meat-processing-2007`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4292,13 +4846,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制锅废水是一项按路线和产生点区分的废水交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooking-kettle wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留产生点和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4307,13 +4863,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 炸锅清洗废水是一项按路线和产生点区分的废水交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Fryer-cleaning wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留产生点和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4322,13 +4880,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤炉清洗废水是一项按路线和产生点区分的废水交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Roasting-oven wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留产生点和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4337,13 +4897,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制设备冷凝废水是一项按路线和产生点区分的废水交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Steam-cooker condensate wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留产生点和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_preservation_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -4354,13 +4916,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 化石二氧化碳排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4369,13 +4933,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 一氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4384,13 +4950,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4399,13 +4967,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化硫排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4414,13 +4984,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 小于 2.5 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4429,13 +5001,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 2.5 至 10 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -4444,13 +5018,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 菜籽油气溶胶排放至空气是油炸产生的一项油种特定直接空气交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rapeseed oil aerosol to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据实测捕集系统负荷、排气流采样或有据场址特定质量平衡计算油排放质量；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4459,13 +5035,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 葵花籽油气溶胶排放至空气是油炸产生的一项油种特定直接空气交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sunflower oil aerosol to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据实测捕集系统负荷、排气流采样或有据场址特定质量平衡计算油排放质量；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_preservation_emission`
 - 来源：`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4482,13 +5060,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 电网电力是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：记录本过程单独计量或开票的电网电力用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4497,13 +5077,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购蒸汽是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购蒸汽用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4512,13 +5094,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购热水是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购热水用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4527,13 +5111,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 天然气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的天然气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4542,13 +5128,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 柴油是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：柴油
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的柴油用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4557,13 +5145,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 液化石油气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的液化石油气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4572,13 +5162,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购压缩空气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Purchased compressed air
 - 流属性/单位：Volume / m3
 - 数量规则：记录本过程单独计量或开票的外购压缩空气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4587,13 +5179,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 市政饮用水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：市政饮用水
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的市政饮用水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4602,13 +5196,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 罐藏用调味海豹肉块是一项具体罐藏前体物，不可与其他动物来源互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned seal meat pieces for canning
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次记录，记录装入声明密封容器的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4617,13 +5213,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 罐藏用调味鲸肉块是一项具体罐藏前体物，不可与其他动物来源互换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned whale meat pieces for canning
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次记录，记录装入声明密封容器的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4632,13 +5230,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 镀锡钢罐身是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Tinplate steel can body
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4647,13 +5247,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 镀锡钢罐盖是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Tinplate steel can end
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4662,13 +5264,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 铝罐身是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Aluminium can body
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4677,13 +5281,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 铝罐盖是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Aluminium can end
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4692,13 +5298,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 玻璃罐是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Glass jar
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4707,13 +5315,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 钢制旋开盖是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Steel twist-off lid
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4722,13 +5332,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 聚对苯二甲酸乙二醇酯—铝—聚丙烯蒸煮袋是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Polyethylene terephthalate–aluminium–polypropylene retort pouch
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4737,13 +5349,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 丁基橡胶罐缝密封剂是一项准确密封容器部件或封合材料。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Butyl-rubber can-seam sealant
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他容器部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4758,13 +5372,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地下水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Groundwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地下水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4773,13 +5389,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地表水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Surface water
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地表水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_resource`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4792,13 +5410,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 罐藏海豹肉块是一项具体密封罐藏产品转移流，产品质量不含容器质量。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Canned seal meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据计划热处理、冷却和容器完整性放行后的沥干或净合格产品质量；不含容器质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4807,13 +5427,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 罐藏鲸肉块是一项具体密封罐藏产品转移流，产品质量不含容器质量。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Canned whale meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据计划热处理、冷却和容器完整性放行后的沥干或净合格产品质量；不含容器质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_material`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4824,13 +5446,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格罐藏海豹肉块是一项动物来源特定的罐藏不合格物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected canned seal meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因计划热处理或完整性审查不合格而剔除容器内产品的单独称量质量及其受控去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4839,13 +5463,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格罐藏鲸肉块是一项动物来源特定的罐藏不合格物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected canned whale meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因计划热处理或完整性审查不合格而剔除容器内产品的单独称量质量及其受控去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4854,13 +5480,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格镀锡钢罐身是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected tinplate steel can body
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4869,13 +5497,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格镀锡钢罐盖是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected tinplate steel can end
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4884,13 +5514,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格铝罐身是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected aluminium can body
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4899,13 +5531,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格铝罐盖是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected aluminium can end
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4914,13 +5548,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格玻璃罐是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected glass jar
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4929,13 +5565,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格钢制旋开盖是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected steel twist-off lid
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4944,13 +5582,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格聚对苯二甲酸乙二醇酯—铝—聚丙烯蒸煮袋是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected polyethylene terephthalate–aluminium–polypropylene retort pouch
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4959,13 +5599,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格丁基橡胶罐缝密封剂是一项材料特定罐藏包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected butyl-rubber can-seam sealant
 - 流属性/单位：Mass / kg
 - 数量规则：记录封口、完整性或生产线检验产生的不合格部件单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4974,13 +5616,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 容器冲洗废水是一项罐藏阶段水性废物流，与其他废水流分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Container-rinse wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留批次和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -4989,13 +5633,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 杀菌釜冷却废水是一项罐藏阶段水性废物流，与其他废水流分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Retort-cooling wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留批次和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hermetic_canning_residue`
 - 来源：`codex-cxc-23-1979`、`fao-meat-processing-2007`、`eu-pef-2021-2279`
@@ -5006,13 +5652,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 化石二氧化碳排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hermetic_canning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5021,13 +5669,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 一氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hermetic_canning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5036,13 +5686,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hermetic_canning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5051,13 +5703,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化硫排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hermetic_canning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5066,13 +5720,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 小于 2.5 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hermetic_canning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5081,13 +5737,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 2.5 至 10 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hermetic_canning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5104,13 +5762,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 电网电力是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：记录本过程单独计量或开票的电网电力用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5119,13 +5779,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购蒸汽是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购蒸汽用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5134,13 +5796,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购热水是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购热水用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5149,13 +5813,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 天然气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的天然气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5164,13 +5830,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 柴油是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：柴油
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的柴油用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5179,13 +5847,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 液化石油气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的液化石油气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5194,13 +5864,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购压缩空气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Purchased compressed air
 - 流属性/单位：Volume / m3
 - 数量规则：记录本过程单独计量或开票的外购压缩空气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5209,13 +5881,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 市政饮用水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：市政饮用水
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的市政饮用水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5224,13 +5898,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 醋腌用猪骨骼肌肉块是进入其具名保藏路线的一项具体前体物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork skeletal-muscle pieces for vinegar pickling
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次记录，记录进入声明腌制或调味路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5239,13 +5915,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 未保藏调味绞碎绵羊肉饼是进入其具名保藏路线的一项具体前体物。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Unpreserved seasoned minced mutton patty
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次记录，记录进入声明腌制或调味路线的净前体物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5254,13 +5932,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸馏白醋是一项准确腌制介质，不是泛化酸混合物选择器。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Distilled white vinegar
 - 流属性/单位：Mass / kg
 - 数量规则：记录声明腌制批次领用的白醋质量；与纯乙酸分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5275,13 +5955,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地下水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Groundwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地下水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5290,13 +5972,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地表水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Surface water
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地表水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_resource`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5309,13 +5993,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 醋腌猪骨骼肌肉块是一项具体保藏产品转移流，仅由匹配的声明路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Vinegar-pickled pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据停留时间和配方控制后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5324,13 +6010,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 调味绞碎绵羊肉饼是一项具体保藏产品转移流，仅由匹配的声明路线产生。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned minced mutton patty
 - 流属性/单位：Mass / kg
 - 数量规则：记录完成有据停留时间和配方控制后放行的净合格产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_material`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5341,13 +6029,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格醋腌猪骨骼肌肉块是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected vinegar-pickled pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5356,13 +6046,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 不合格调味绞碎绵羊肉饼是一项产品形态特定废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rejected seasoned minced mutton patty
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的不合格产品及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5371,13 +6063,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废醋腌液是一项腌制阶段水性废物流，不与其他废水流合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent vinegar liquor
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废物质量，或用有据密度把体积换算为质量，并保留去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5386,13 +6080,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 腌制容器清洗废水是一项腌制阶段水性废物流，不与其他废水流合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pickling-vessel wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废物质量，或用有据密度把体积换算为质量，并保留去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling_seasoning_residue`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5403,13 +6099,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 化石二氧化碳排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pickling_seasoning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5418,13 +6116,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 一氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pickling_seasoning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5433,13 +6133,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pickling_seasoning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5448,13 +6150,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化硫排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pickling_seasoning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5463,13 +6167,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 小于 2.5 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pickling_seasoning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5478,13 +6184,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 2.5 至 10 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pickling_seasoning_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -5493,13 +6201,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 乙酸排放至空气是声明腌制路线的一项化学物质特定直接排放。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Acetic acid to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据实测排气流量和浓度或有据场址特定质量平衡计算乙酸排放质量；不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_pickling_seasoning_emission`
 - 来源：`fao-meat-processing-2007`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5516,13 +6226,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 电网电力是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：记录本过程单独计量或开票的电网电力用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5531,13 +6243,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购蒸汽是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购蒸汽用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5546,13 +6260,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购热水是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购热水用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5561,13 +6277,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 天然气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的天然气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5576,13 +6294,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 柴油是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：柴油
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的柴油用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5591,13 +6311,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 液化石油气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的液化石油气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5606,13 +6328,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购压缩空气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Purchased compressed air
 - 流属性/单位：Volume / m3
 - 数量规则：记录本过程单独计量或开票的外购压缩空气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5621,13 +6345,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 市政饮用水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：市政饮用水
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的市政饮用水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5636,13 +6362,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 R717 氨制冷剂补充是一项单独产品交换，仅对具名的已安装制冷系统记录。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氨制冷剂R717
 - 流属性/单位：Mass / kg
 - 数量规则：根据所声明制冷系统的维护领用记录，记录实际制冷剂补充质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5651,13 +6379,15 @@ R717 氨制冷剂补充是一项单独产品交换，仅对具名的已安装制
 
 HFC-134a 1,1,1,2-四氟乙烷制冷剂补充是一项单独产品交换，仅对具名的已安装制冷系统记录。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - 流属性/单位：Mass / kg
 - 数量规则：根据所声明制冷系统的维护领用记录，记录实际制冷剂补充质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5666,13 +6396,15 @@ HFC-134a 1,1,1,2-四氟乙烷制冷剂补充是一项单独产品交换，仅对
 
 R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已安装制冷系统记录。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：R404A refrigerant blend
 - 流属性/单位：Mass / kg
 - 数量规则：根据所声明制冷系统的维护领用记录，记录实际制冷剂补充质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -5681,13 +6413,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制牛骨骼肌肉块是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked beef skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5696,13 +6430,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 油炸鸡肉块是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Fried chicken meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5711,13 +6447,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 烘烤猪骨骼肌肉块是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Roasted pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5726,13 +6464,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 蒸制蛙腿是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Steamed frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5741,13 +6481,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 烘烤填充鸭肉卷是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Roasted stuffed duck meat roll
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5756,13 +6498,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制猪肝酱是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked pork liver pâté
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5771,13 +6515,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制牛肉糜酱是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked beef meat paste
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5786,13 +6532,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制猪肉酱是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked pork rillettes
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5801,13 +6549,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制鸡肉冻卷是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooked chicken galantine
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5816,13 +6566,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 蒸制猪血凝块是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Steamed pig-blood curd
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5831,13 +6583,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 罐藏海豹肉块是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Canned seal meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5846,13 +6600,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 罐藏鲸肉块是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Canned whale meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5861,13 +6617,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 醋腌猪骨骼肌肉块是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Vinegar-pickled pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5876,13 +6634,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 调味绞碎绵羊肉饼是进入最终包装或放行的一项具体路线产出，不得代表其他产品形态。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seasoned minced mutton patty
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终包装或成品贮存的净合格产品质量；保留准确产品形态和路线身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5891,13 +6651,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 聚对苯二甲酸乙二醇酯托盘是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Polyethylene terephthalate tray
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5906,13 +6668,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 聚丙烯托盘是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Polypropylene tray
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5921,13 +6685,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 铝箔托盘是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Aluminium foil tray
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5936,13 +6702,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 聚酰胺—乙烯-乙烯醇—聚乙烯阻隔膜是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Polyamide–ethylene-vinyl alcohol–polyethylene barrier film
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5951,13 +6719,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 低密度聚乙烯薄膜是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：低密度聚乙烯薄膜
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5966,13 +6736,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 聚丙烯杯是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Polypropylene cup
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5981,13 +6753,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 纸板折叠盒是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Paperboard folding carton
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -5996,13 +6770,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 瓦楞纤维板运输箱是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Corrugated fibreboard shipping box
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6011,13 +6787,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 木质托盘是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：木托盘
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6026,13 +6804,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 低密度聚乙烯缠绕膜是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：低密度聚乙烯拉伸膜
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6041,13 +6821,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 纸质压敏标签是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Paper pressure-sensitive label
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6056,13 +6838,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 丙烯酸压敏胶是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Acrylic pressure-sensitive adhesive
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6071,13 +6855,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 聚酯捆扎带是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Polyester strapping
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6086,13 +6872,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 聚丙烯捆扎带是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：聚丙烯捆扎带
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6101,13 +6889,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 脱氧剂小袋是一项准确包装制品或材料，仅在所选产品形态声明使用时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Oxygen-absorber sachet
 - 流属性/单位：Mass / kg
 - 数量规则：记录领用质量，或用批次特定实测单件质量将件数换算为质量；与其他包装部件分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6116,13 +6906,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 氮气是一项气体物种特定的气调包装交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Nitrogen gas
 - 流属性/单位：Mass / kg
 - 数量规则：记录声明包装气氛中氮气的单独计量或钢瓶平衡质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6131,13 +6923,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 二氧化碳气体是一项气体物种特定的气调包装交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Carbon dioxide gas
 - 流属性/单位：Mass / kg
 - 数量规则：记录声明包装气氛中二氧化碳气体的单独计量或钢瓶平衡质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6146,13 +6940,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 氧气是一项气体物种特定的气调包装交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Oxygen gas
 - 流属性/单位：Mass / kg
 - 数量规则：记录声明包装气氛中氧气的单独计量或钢瓶平衡质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_material`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6167,13 +6963,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 地下水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Groundwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地下水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6182,13 +6980,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 地表水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Surface water
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地表水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_resource`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6201,12 +7001,14 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 这是唯一带 UUID 的参考产品交换。数据包必须锁定一个具体动物或组织配方、一个列示的非香肠产品形态、一条保藏路线，以及常温或冷藏市场状态。
 
+产出计量　将实测净合格产品质量归一化为恰好 1 kg；产品质量不含任何包装部件。
+
 - 选定流：其他配制或腌制的肉类、肉类内脏或血液 `61b39162-1ed6-4d66-b54b-9c0889bd9fc4`
 - 流属性/单位：Mass / kg
-- 数量规则：将实测净合格产品质量归一化为恰好 1 kg；产品质量不含任何包装部件。
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_material`
@@ -6218,13 +7020,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 回收的R717 氨制冷剂是所声明制冷系统的一项独立维护废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered Ammonia refrigerant R717
 - 流属性/单位：Mass / kg
 - 数量规则：根据维护记录，记录为再生或受控处置而回收的制冷剂质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6233,13 +7037,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 回收的HFC-134a 1,1,1,2-四氟乙烷制冷剂是所声明制冷系统的一项独立维护废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - 流属性/单位：Mass / kg
 - 数量规则：根据维护记录，记录为再生或受控处置而回收的制冷剂质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6248,13 +7054,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 回收的R404A 制冷剂混合物是所声明制冷系统的一项独立维护废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Recovered R404A refrigerant blend
 - 流属性/单位：Mass / kg
 - 数量规则：根据维护记录，记录为再生或受控处置而回收的制冷剂质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6263,13 +7071,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制牛骨骼肌肉块包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for cooked beef skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6278,13 +7088,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 油炸鸡肉块包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for fried chicken meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6293,13 +7105,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 烘烤猪骨骼肌肉块包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for roasted pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6308,13 +7122,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 蒸制蛙腿包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for steamed frog legs
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6323,13 +7139,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 烘烤填充鸭肉卷包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for roasted stuffed duck meat roll
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6338,13 +7156,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制猪肝酱包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for cooked pork liver pâté
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6353,13 +7173,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制牛肉糜酱包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for cooked beef meat paste
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6368,13 +7190,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制猪肉酱包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for cooked pork rillettes
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6383,13 +7207,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 煮制鸡肉冻卷包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for cooked chicken galantine
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6398,13 +7224,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 蒸制猪血凝块包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for steamed pig-blood curd
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6413,13 +7241,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 罐藏海豹肉块包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for canned seal meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6428,13 +7258,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 罐藏鲸肉块包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for canned whale meat pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6443,13 +7275,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 醋腌猪骨骼肌肉块包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for vinegar-pickled pork skeletal-muscle pieces
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6458,13 +7292,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 调味绞碎绵羊肉饼包装不合格品是一项产品形态特定废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging reject for seasoned minced mutton patty
 - 流属性/单位：Mass / kg
 - 数量规则：记录因封合、标签、包装完整性、温度或放行检验而剔除产品的单独称量质量及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6473,13 +7309,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃聚对苯二甲酸乙二醇酯托盘是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded polyethylene terephthalate tray
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6488,13 +7326,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃聚丙烯托盘是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded polypropylene tray
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6503,13 +7343,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃铝箔托盘是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded aluminium foil tray
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6518,13 +7360,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃聚酰胺—乙烯-乙烯醇—聚乙烯阻隔膜是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded polyamide–ethylene-vinyl alcohol–polyethylene barrier film
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6533,13 +7377,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃低密度聚乙烯薄膜是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded low-density polyethylene film
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6548,13 +7394,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃聚丙烯杯是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded polypropylene cup
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6563,13 +7411,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃纸板折叠盒是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded paperboard folding carton
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6578,13 +7428,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃瓦楞纤维板运输箱是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded corrugated fibreboard shipping box
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6593,13 +7445,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃木质托盘是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded wooden pallet
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6608,13 +7462,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃低密度聚乙烯缠绕膜是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded low-density polyethylene stretch film
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6623,13 +7479,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃纸质压敏标签是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded paper pressure-sensitive label
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6638,13 +7496,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃丙烯酸压敏胶是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded acrylic pressure-sensitive adhesive
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6653,13 +7513,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃聚酯捆扎带是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded polyester strapping
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6668,13 +7530,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃聚丙烯捆扎带是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded polypropylene strapping
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6683,13 +7547,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃脱氧剂小袋是一项材料特定包装废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded oxygen-absorber sachet
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独称量的未使用、裁切、破损或不合格材料及其有据去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6698,13 +7564,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 废弃纸质离型衬纸是一项纤维基标签施加废物交换。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded paper release liner
 - 流属性/单位：Mass / kg
 - 数量规则：记录标签施加产生的单独称量离型衬纸废物及其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`codex-cxc-23-1979`、`eu-pef-2021-2279`
@@ -6713,13 +7581,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 包装线清洗废水是一项按产生点区分的水性废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging-line wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：记录实测废水质量，或用有据密度把体积换算为质量，并保留去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_residue`
 - 来源：`codex-cxc-58-2005`、`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -6730,13 +7600,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 化石二氧化碳排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -6745,13 +7617,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 一氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -6760,13 +7634,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 二氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -6775,13 +7651,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 二氧化硫排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -6790,13 +7668,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 小于 2.5 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -6805,13 +7685,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 2.5 至 10 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -6820,13 +7702,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 氨排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6835,13 +7719,15 @@ R404A 制冷剂混合物补充是一项单独产品交换，仅对具名的已�
 
 HFC-134a 1,1,1,2-四氟乙烷排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：1,1,1,2-Tetrafluoroethane HFC-134a to air
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6850,13 +7736,15 @@ HFC-134a 1,1,1,2-四氟乙烷排放至空气是一种排放至空气的制冷剂
 
 HFC-125 五氟乙烷排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pentafluoroethane HFC-125 to air
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6865,13 +7753,15 @@ HFC-125 五氟乙烷排放至空气是一种排放至空气的制冷剂物种，
 
 HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂物种，不得与其他制冷剂物种合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：1,1,1-Trifluoroethane HFC-143a to air
 - 流属性/单位：Mass / kg
 - 数量规则：依据有据的制冷剂库存平衡计算排放质量；R404A 损失须按供应商组成记录拆分为各个 HFC 组分。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_emission`
 - 来源：`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6888,13 +7778,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 电网电力是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：记录本过程单独计量或开票的电网电力用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6903,13 +7795,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购蒸汽是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购蒸汽用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6918,13 +7812,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购热水是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的外购热水用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6933,13 +7829,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 天然气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的天然气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6948,13 +7846,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 柴油是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：柴油
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的柴油用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6963,13 +7863,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 液化石油气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录本过程单独计量或开票的液化石油气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6978,13 +7880,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 外购压缩空气是本过程的一项独立外购资源。即使共用仪表需要有据分摊，也必须保留为单独卡片。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Purchased compressed air
 - 流属性/单位：Volume / m3
 - 数量规则：记录本过程单独计量或开票的外购压缩空气用量；不得与其他能源载体合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -6993,13 +7897,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 市政饮用水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：市政饮用水
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的市政饮用水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7008,13 +7914,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氢氧化钠是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氢氧化钠
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际氢氧化钠领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7023,13 +7931,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 硝酸是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：硝酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际硝酸领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7038,13 +7948,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 磷酸是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：磷酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际磷酸领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7053,13 +7965,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 次氯酸钠是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：次氯酸钠
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际次氯酸钠领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7068,13 +7982,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 过氧乙酸是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：过氧乙酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际过氧乙酸领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7083,13 +7999,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 过氧化氢是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：过氧化氢
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际过氧化氢领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7098,13 +8016,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 苯扎氯铵是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：苯扎氯铵
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际苯扎氯铵领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7113,13 +8033,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 乙醇是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Ethanol
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际乙醇领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7128,13 +8050,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氯化铁是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氯化铁
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际氯化铁领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7143,13 +8067,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 硫酸铝是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Aluminium sulfate
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际硫酸铝领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7158,13 +8084,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氢氧化钙是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氢氧化钙
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际氢氧化钙领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7173,13 +8101,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 阴离子聚丙烯酰胺是一项准确清洗、消毒或废水处理药剂，仅在实际投加时适用。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：阴离子聚丙烯酰胺
 - 流属性/单位：Mass / kg
 - 数量规则：根据浓度特定采购和投加记录，记录实际阴离子聚丙烯酰胺领用质量；不得与其他清洗、消毒或处理药剂合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_material`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7190,13 +8120,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 原料解冻废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Raw-material thawing wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7205,13 +8137,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 原料滴液废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Raw-material drip-loss wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7220,13 +8154,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 切割设备清洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cutting-equipment wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7235,13 +8171,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 绞碎设备清洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Mincing-equipment wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7250,13 +8188,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 配方设备清洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Formulation-equipment wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7265,13 +8205,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废牛肉煮制液是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent beef cooking liquor
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7280,13 +8222,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废猪肝煮制液是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent pork-liver cooking liquor
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7295,13 +8239,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废鸡肉煮制液是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent chicken cooking liquor
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7310,13 +8256,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 煮制锅废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Cooking-kettle wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7325,13 +8273,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 炸锅清洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Fryer-cleaning wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7340,13 +8290,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 烘烤炉清洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Roasting-oven wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7355,13 +8307,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 蒸制设备冷凝废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Steam-cooker condensate wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7370,13 +8324,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 容器冲洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Container-rinse wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7385,13 +8341,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 杀菌釜冷却废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Retort-cooling wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7400,13 +8358,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废醋腌液是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent vinegar liquor
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7415,13 +8375,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 腌制容器清洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pickling-vessel wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7430,13 +8392,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 包装线清洗废水是进入条件性场内处理的一项可追溯产生点废物投入。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Packaging-line wash wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：仅根据匹配产生点记录，记录转入场内处理的质量；直接送往外部管理时不记录该处理投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7447,13 +8411,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地下水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Groundwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地下水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7462,13 +8428,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 地表水是本过程的一项独立水源交换，不与其他水源合并。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Surface water
 - 流属性/单位：Mass / kg
 - 数量规则：根据经校准仪表记录本过程取用或供应的地表水；与其他水源分开记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_resource`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7485,13 +8453,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废氢氧化钠清洗液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent sodium-hydroxide cleaning solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7500,13 +8470,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废硝酸清洗液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent nitric-acid cleaning solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7515,13 +8487,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废磷酸清洗液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent phosphoric-acid cleaning solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7530,13 +8504,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废次氯酸钠消毒液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent sodium-hypochlorite sanitising solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7545,13 +8521,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废过氧乙酸消毒液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent peracetic-acid sanitising solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7560,13 +8538,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废过氧化氢消毒液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent hydrogen-peroxide sanitising solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7575,13 +8555,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废苯扎氯铵消毒液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent benzalkonium-chloride sanitising solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7590,13 +8572,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废乙醇消毒液是一项有效化学物质特定的卫生清洗废物流。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Spent ethanol sanitising solution
 - 流属性/单位：Mass / kg
 - 数量规则：记录单独实测废液质量及其场内处理或外部管理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7605,13 +8589,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 送入下水道的已处理配制肉制品废水是一项具名处理产出废物流，与其他残余物分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Treated prepared-meat effluent sent to sewer
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开声明处理操作的单独实测质量及其有据去向；不得与去除的污染负荷相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7620,13 +8606,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废水进水筛渣是一项具名处理产出废物流，与其他残余物分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Wastewater inlet-screen residue
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开声明处理操作的单独实测质量及其有据去向；不得与去除的污染负荷相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7635,13 +8623,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 溶气气浮污泥是一项具名处理产出废物流，与其他残余物分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Dissolved-air-flotation sludge
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开声明处理操作的单独实测质量及其有据去向；不得与去除的污染负荷相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7650,13 +8640,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 生物废水处理污泥是一项具名处理产出废物流，与其他残余物分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Biological wastewater-treatment sludge
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开声明处理操作的单独实测质量及其有据去向；不得与去除的污染负荷相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7665,13 +8657,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废水处理废活性炭是一项具名处理产出废物流，与其他残余物分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Wastewater-treatment spent activated carbon
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开声明处理操作的单独实测质量及其有据去向；不得与去除的污染负荷相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7680,13 +8674,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废弃聚合物废水处理膜是一项具名处理产出废物流，与其他残余物分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Discarded polymeric wastewater-treatment membrane
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开声明处理操作的单独实测质量及其有据去向；不得与去除的污染负荷相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7695,13 +8691,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 废水处理砂砾是一项具名处理产出废物流，与其他残余物分开。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Wastewater-treatment grit
 - 流属性/单位：Mass / kg
 - 数量规则：记录离开声明处理操作的单独实测质量及其有据去向；不得与去除的污染负荷相抵。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_wastewater_residue`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7712,13 +8710,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 化石二氧化碳排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -7727,13 +8727,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 一氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -7742,13 +8744,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化氮排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -7757,13 +8761,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 二氧化硫排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -7772,13 +8778,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 小于 2.5 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -7787,13 +8795,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 2.5 至 10 微米颗粒物排放至空气作为分配至本过程的场内燃烧直接基本流单独报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据分别计量的燃料用量与有据的设施、设备或供应商特定因子，计算这一种排放物质的质量；不得使用无引证的 PCR 默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`eu-pef-2021-2279`
@@ -7802,13 +8812,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 化学需氧量排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chemical oxygen demand to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7817,13 +8829,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 生化需氧量排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Biochemical oxygen demand to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7832,13 +8846,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 悬浮固体排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Suspended solids to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7847,13 +8863,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 铵排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Ammonium to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7862,13 +8880,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 硝酸盐排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Nitrate to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7877,13 +8897,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 亚硝酸盐排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Nitrite to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7892,13 +8914,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 磷酸盐排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Phosphate to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7907,13 +8931,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氯化物排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chloride to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7922,13 +8948,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 乙酸排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Acetic acid to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7937,13 +8965,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 过氧乙酸排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Peracetic acid to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7952,13 +8982,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氯排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chlorine to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7967,13 +8999,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 牛脂排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Beef tallow to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7982,13 +9016,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 猪脂排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Pork lard to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -7997,13 +9033,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 绵羊脂排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Mutton fat to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8012,13 +9050,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 兔脂排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rabbit fat to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8027,13 +9067,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸡脂排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Chicken fat to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8042,13 +9084,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鸭脂排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Duck fat to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8057,13 +9101,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 海豹油排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Seal oil to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8072,13 +9118,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 鲸油排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Whale oil to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8087,13 +9135,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 菜籽油排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Rapeseed oil to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8102,13 +9152,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 葵花籽油排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Sunflower oil to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8117,13 +9169,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 水排放至淡水是有据直接排放的一项单独量化基本流。废水进入下水道且不直接排入淡水时不报告。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Water to freshwater
 - 流属性/单位：Mass / kg
 - 数量规则：根据报告期匹配的出水流量和采样记录，计算这一种排放物质或水量；采用实验室声明的未检出值处理和单位，不使用 PCR 默认浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8132,13 +9186,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 生物源二氧化碳排放至空气是声明场内处理操作的一项化学物种特定直接排放。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Carbon dioxide, biogenic to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据设施监测或有据场址特定处理质量平衡，计算这一项空气排放；不提供 PCR 默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8147,13 +9203,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 生物源甲烷排放至空气是声明场内处理操作的一项化学物种特定直接排放。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：Methane, biogenic to air
 - 流属性/单位：Mass / kg
 - 数量规则：根据设施监测或有据场址特定处理质量平衡，计算这一项空气排放；不提供 PCR 默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8162,13 +9220,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氧化亚氮排放至空气是声明场内处理操作的一项化学物种特定直接排放。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据设施监测或有据场址特定处理质量平衡，计算这一项空气排放；不提供 PCR 默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8177,13 +9237,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 氨排放至空气是声明场内处理操作的一项化学物种特定直接排放。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据设施监测或有据场址特定处理质量平衡，计算这一项空气排放；不提供 PCR 默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8192,13 +9254,15 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 硫化氢排放至空气是声明场内处理操作的一项化学物种特定直接排放。
 
+原始记录基准　每 1 kg 本过程产出。
+
 - 选定流：硫化氢，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据设施监测或有据场址特定处理质量平衡，计算这一项空气排放；不提供 PCR 默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_wastewater_emission`
 - 来源：`eu-jrc-sa-bref-2024`、`codex-cxc-58-2005`、`eu-pef-2021-2279`
@@ -8220,34 +9284,34 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material_receipt_material` | `raw_material_receipt` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
-| `cp_raw_material_receipt_resource` | `raw_material_receipt` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
-| `cp_raw_material_receipt_residue` | `raw_material_receipt` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
-| `cp_raw_material_receipt_emission` | `raw_material_receipt` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
-| `cp_preparation_formulation_material` | `preparation_formulation` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
-| `cp_preparation_formulation_resource` | `preparation_formulation` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
-| `cp_preparation_formulation_residue` | `preparation_formulation` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
-| `cp_preparation_formulation_emission` | `preparation_formulation` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
-| `cp_thermal_preservation_material` | `thermal_preservation` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
-| `cp_thermal_preservation_resource` | `thermal_preservation` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
-| `cp_thermal_preservation_residue` | `thermal_preservation` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
-| `cp_thermal_preservation_emission` | `thermal_preservation` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
-| `cp_hermetic_canning_material` | `hermetic_canning` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
-| `cp_hermetic_canning_resource` | `hermetic_canning` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
-| `cp_hermetic_canning_residue` | `hermetic_canning` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
-| `cp_hermetic_canning_emission` | `hermetic_canning` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
-| `cp_pickling_seasoning_material` | `pickling_seasoning` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
-| `cp_pickling_seasoning_resource` | `pickling_seasoning` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
-| `cp_pickling_seasoning_residue` | `pickling_seasoning` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
-| `cp_pickling_seasoning_emission` | `pickling_seasoning` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
-| `cp_packaging_storage_release_material` | `packaging_storage_release` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
-| `cp_packaging_storage_release_resource` | `packaging_storage_release` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
-| `cp_packaging_storage_release_residue` | `packaging_storage_release` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
-| `cp_packaging_storage_release_emission` | `packaging_storage_release` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
-| `cp_sanitation_wastewater_material` | `sanitation_wastewater` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
-| `cp_sanitation_wastewater_resource` | `sanitation_wastewater` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
-| `cp_sanitation_wastewater_residue` | `sanitation_wastewater` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
-| `cp_sanitation_wastewater_emission` | `sanitation_wastewater` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
+| `cp_raw_material_receipt_material` | `raw_material_receipt` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 每 1 kg 参考流 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
+| `cp_raw_material_receipt_resource` | `raw_material_receipt` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 每 1 kg 参考流 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
+| `cp_raw_material_receipt_residue` | `raw_material_receipt` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 每 1 kg 参考流 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
+| `cp_raw_material_receipt_emission` | `raw_material_receipt` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 每 1 kg 参考流 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
+| `cp_preparation_formulation_material` | `preparation_formulation` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 每 1 kg 参考流 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
+| `cp_preparation_formulation_resource` | `preparation_formulation` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 每 1 kg 参考流 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
+| `cp_preparation_formulation_residue` | `preparation_formulation` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 每 1 kg 参考流 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
+| `cp_preparation_formulation_emission` | `preparation_formulation` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 每 1 kg 参考流 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
+| `cp_thermal_preservation_material` | `thermal_preservation` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 每 1 kg 参考流 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
+| `cp_thermal_preservation_resource` | `thermal_preservation` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 每 1 kg 参考流 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
+| `cp_thermal_preservation_residue` | `thermal_preservation` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 每 1 kg 参考流 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
+| `cp_thermal_preservation_emission` | `thermal_preservation` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 每 1 kg 参考流 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
+| `cp_hermetic_canning_material` | `hermetic_canning` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 每 1 kg 参考流 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
+| `cp_hermetic_canning_resource` | `hermetic_canning` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 每 1 kg 参考流 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
+| `cp_hermetic_canning_residue` | `hermetic_canning` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 每 1 kg 参考流 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
+| `cp_hermetic_canning_emission` | `hermetic_canning` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 每 1 kg 参考流 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
+| `cp_pickling_seasoning_material` | `pickling_seasoning` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 每 1 kg 参考流 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
+| `cp_pickling_seasoning_resource` | `pickling_seasoning` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 每 1 kg 参考流 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
+| `cp_pickling_seasoning_residue` | `pickling_seasoning` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 每 1 kg 参考流 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
+| `cp_pickling_seasoning_emission` | `pickling_seasoning` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 每 1 kg 参考流 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
+| `cp_packaging_storage_release_material` | `packaging_storage_release` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 每 1 kg 参考流 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
+| `cp_packaging_storage_release_resource` | `packaging_storage_release` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 每 1 kg 参考流 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
+| `cp_packaging_storage_release_residue` | `packaging_storage_release` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 每 1 kg 参考流 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
+| `cp_packaging_storage_release_emission` | `packaging_storage_release` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 每 1 kg 参考流 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
+| `cp_sanitation_wastewater_material` | `sanitation_wastewater` | 单项原子产品投入、转移流、包装制品、共产品或合格产出 | 批次质量、件数、配方、转移、包装领用或放行记录 | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | 从经校准秤、配方系统、库存领用、转移票据、包装件数和放行记录采集；与同一批次核对。仅在批次核对后按相同 row_id 求和；通过实测过程产出归一化。 | kg or converted kg | 每个生产批次及每次材料领用或转移 | 完整声明报告期 | 声明产品使用的每条前景生产线和贮存位置 | 每 1 kg 参考流 | 校准、批次谱系、供应商规格、配方授权、放行记录和核对签字 |
+| `cp_sanitation_wastewater_resource` | `sanitation_wastewater` | 一种具名电力、热、燃料、压缩空气、水源、冰或制冷剂交换 | 仪表、发票、储罐、钢瓶、维护或取水记录 | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | 具备专用仪表时读取专用仪表；否则以有据运行时间或实测负荷分摊共用读数，同时保留每个载体身份。仅按 process_id 和准确 row_id 汇总；不得合并能源载体、水源或制冷剂。 | native unit plus kWh, MJ, m3, or kg | 每个计量间隔、交付、批次或维护事件 | 完整声明报告期 | 向声明过程供能或供水的所有场内设备 | 每 1 kg 参考流 | 仪表校准、发票、储罐液位、钢瓶领用、维护日志、分摊工作表和审查签字 |
+| `cp_sanitation_wastewater_residue` | `sanitation_wastewater` | 一种具名不合格品、产生点废水、废液、污泥、包装废物或处理残余物 | 秤、储罐、流量计、废物联单、去向或处理日志 | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | 在产生点或发运时测量；仅以有据密度换算体积；将内部处理投入与原始行匹配。按准确 row_id 和去向求和；不得与共产品产出或污染物去除量相抵。 | kg or converted kg | 每批次、排放批次、容器或废物发运 | 完整声明报告期 | 所有前景产生点和场内处理单元 | 每 1 kg 参考流 | 秤或仪表校准、联单、储罐记录、去向收据、内部转移匹配和质量平衡签字 |
+| `cp_sanitation_wastewater_emission` | `sanitation_wastewater` | 一种具名空气物种、制冷剂物种、排水物质或排水量 | 燃料记录、因子出处、制冷剂平衡、排气测量、出水流量或实验室结果 | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | 匹配活动和测量时间区间；逐物质和环境介质计算；保留原始观测、因子出处、未检出值处理和计算工作簿。在单位检查后仅汇总相同物种、方向和环境介质；不得跨物质聚合。 | kg | 每个监测或平衡区间，并汇总至报告期 | 完整声明报告期且活动覆盖匹配 | 分配至声明前景过程的每个直接排放点 | 每 1 kg 参考流 | 经认可或有据实验室结果、烟道记录、因子来源、制冷剂维护日志、计算工作簿和独立审查 |
 
 ### 计算规则
 
@@ -8262,6 +9326,7 @@ HFC-143a 1,1,1-三氟乙烷排放至空气是一种排放至空气的制冷剂�
 | cr_process_mass_balance | 每个前景过程和批次 | 质量平衡差 = 材料投入 − 合格产品产出 − 共产品产出 − 废物产出 − 期末库存 + 期初库存。调查并披露差异，不得强制调零。 | 原子材料行；库存变化；过程转移 | 有据过程质量平衡和未解决差异 | `eu-pef-2021-2279` |
 | cr_reference_net_mass | 参考产品 | 参考净质量 = 放行包装总质量 − 实测包装部件质量 − 放行中排除的不合格产品质量。仅在核对后归一化为恰好 1 kg。 | 放行总质量；每个包装质量；排除产品质量 | 1 kg 净合格参考产品 | `eu-pef-2021-2279` |
 | cr_allocation_share | 不可避免的共享多产出操作 | 分配交换 = 共享交换 × 有据物理或经济分配份额；同一交换的全部份额之和必须为一，并保留未取整输入。 | 共享交换；因果参数或同期价格；共产品数量 | 按产品分配的原子交换 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

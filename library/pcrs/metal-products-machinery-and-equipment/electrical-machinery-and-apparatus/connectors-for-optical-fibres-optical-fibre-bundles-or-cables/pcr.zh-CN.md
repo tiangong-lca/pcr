@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净成品，不含外部包装 |
 | How well | 满足已声明的连接器接口、光纤兼容性、端面、清洁度、插入损耗或衰减、回波损耗以及适用性能验收要求 |
 | How long or cycle | 前景记录所代表的已声明制造报告期或完整生产批次 |
-| reference_flow_link | 合格净产出质量与下列天工产品流和 Mass 参考属性关联 |
+| reference_flow_link | `packaged_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 用于光纤、光纤束或电缆的连接器 `5f90c9f6-a484-428c-8846-89bece3a62ec` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态：插头、适配器或耦合器、插座、连接器组或其他已声明形态；连接器接口系列与配接构型；单纤或多纤通道数；兼容光纤类型与类别，包括单模或多模；套管、对准元件或透镜的形态与材料，或明确不适用；适用时的外壳、壳体、套筒、弹簧、尾套与保护帽材料明细；端面几何或光学接口处理，包括 PC、UPC、APC、扩束、预抛光或其他已声明设计；端接与装配路线；已声明的光学测试波长与激励条件；插入损耗或衰减测试方法、验收准则与覆盖率；回波损耗测试方法、验收准则与覆盖率；端面检验与清洁方法；使用环境或性能等级；装配良率、返工与不合格品核算基础；包装物料清单；生产地域、期间与代表产品组合份额 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　合格净产出质量与下列天工产品流和 Mass 参考属性关联
 
 ## 4. 计量与单位规则
 
@@ -114,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去有据的退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程计量能源，或采用有据分配的共享电表能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_energy`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料或化学品身份计量的消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_water_and_aids`
@@ -167,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由合格部件数量和产品特定实测质量计算，并与生产记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_component_yield_and_waste`
@@ -184,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物质量加离开过程的不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_yield_and_waste`
@@ -199,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线计量的排放或清运量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_water_and_aids`
@@ -216,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或按许可方法计算的直接排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -237,7 +239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：接收或领用质量，与产品特定物料清单和库存移动核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_parts_bom`
@@ -252,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至代表产品的实测来料包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_kitting`
@@ -267,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测电力，或采用有据分配的共享电表数据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_kitting`
@@ -290,7 +292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由接收和检验记录计算的合格领用质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_and_kitting`
@@ -307,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线实测的不合格或废弃质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_kitting`
@@ -330,7 +332,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用于端接的实测质量或物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_termination_materials_and_energy`
@@ -345,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用量减有据退料，必要时采用数量到质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_termination_materials_and_energy`
@@ -360,7 +362,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测能源，或有据的设备时间分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_termination_materials_and_energy`
@@ -383,7 +385,7 @@ sync_with: pcr.en-US.md
 - 数量规则：端接检验后计算的合格质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_termination_yield_and_waste`
@@ -400,7 +402,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物与不合格品质量，适用时包括外包危险废物记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_termination_yield_and_waste`
@@ -417,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测值或按有据计算方法得到的排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -438,7 +440,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用于装配的实测质量或物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials_and_energy`
@@ -453,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用或计量消耗，并对共享资源采用有据分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials_and_energy`
@@ -476,7 +478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由生产与称重记录计算的装配合格质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_yield_and_waste`
@@ -493,7 +495,7 @@ sync_with: pcr.en-US.md
 - 数量规则：未进入内部返工而离开装配的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_yield_and_waste`
@@ -516,7 +518,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次和产品变体实测或计算的提交质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_input_and_energy`
@@ -531,7 +533,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测能源及耗材领用减退库
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_input_and_energy`
@@ -554,7 +556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加入外部包装前实测的合格净产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conforming_output_and_tests`
@@ -569,7 +571,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按失效模式与目标过程实测的返工质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_yield_rework_and_rejects`
@@ -586,7 +588,7 @@ sync_with: pcr.en-US.md
 - 数量规则：不含成功返工产品的实测最终不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_yield_rework_and_rejects`
@@ -609,7 +611,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入包装的实测合格净产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_mass`
@@ -624,7 +626,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测包装领用量及计量或分配的包装能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom_and_energy`
@@ -642,12 +644,14 @@ sync_with: pcr.en-US.md
 
 记录工厂门口 1 kg 合格连接器净产品，包装另行列入清单。
 
+产出计量　将实测合格净产出归一化至正好 1 kg；不加入包装质量。
+
 - 选定流：用于光纤、光纤束或电缆的连接器 `5f90c9f6-a484-428c-8846-89bece3a62ec`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：将实测合格净产出归一化至正好 1 kg；不加入包装质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_output_mass`
@@ -664,7 +668,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测包装废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格最终连接器硬件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom_and_energy`
@@ -685,26 +689,28 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_fabrication` | 场内连接器部件原材料 | 材料领用与退库记录 | 产品 id；部件功能；材料牌号；供应状态；批次；总领用；退库；单位；日期 | ERP 领退料记录与校准称重核对 | kg | 每材料批次或生产批次 | 已声明报告期 | 范围内全部场内部件产线 | 按材料和产品变体汇总净领用，再按合格产出归一化 | 供应商规格；材料证书；秤校准；ERP 核对 |
-| `cp_component_energy` | `component_fabrication` | 部件成形与精加工能源 | 电表与设备运行记录 | 能源载体；电表 id；起止读数；设备；运行时间；批次；分配驱动量 | 校准分表，或使用有据物理驱动量分配共享电表 | kWh 或 MJ | 每批次或计量区间 | 已声明报告期 | 范围内全部场内部件作业 | 按载体汇总，仅分配有据的共享用量 | 电表校准；公用工程核对；分配工作表 |
-| `cp_component_water_and_aids` | `component_fabrication` | 工艺用水、助剂、废水与废槽液 | 计量、领用、排放与废物联单 | 材料或化学品 id；数量；浓度；批次；排放；处理路线；日期 | 校准计量、库存领用、实验室记录与废物联单 | kg 或 m3 | 每批次或排放事件 | 已声明报告期 | 范围内湿式或化学部件作业 | 按材料与处理路线分别汇总 | 计量校准；SDS；实验室结果；废物联单 |
-| `cp_component_yield_and_waste` | `component_fabrication` | 合格部件、废料与不合格品 | 生产与废料记录 | 部件 id；材料；投产数量或质量；合格数量或质量；返工；废料；去向 | 制造执行记录与校准质量抽样及废物记录核对 | count 与 kg | 每批次 | 已声明报告期 | 范围内全部场内部件产线 | 计算合格质量与材料特定废料，不重复计算返工 | 批次流转单；秤校准；废物票据；核对记录 |
-| `cp_direct_emissions` | `component_fabrication` | 空气与水体直接排放 | 监测或许可计算记录 | 污染物；排放源；实测值；活动量；因子或方法；期间；控制装置 | 直接监测或有据法规计算方法 | 污染物特定 kg | 监测或报告区间 | 已声明报告期 | 归属于纳入过程的全部场内排放源 | 汇总污染物特定排放，并记录共享源分配 | 校准；实验室报告；许可方法；计算工作表 |
-| `cp_purchased_parts_bom` | `parts_receiving_and_kitting` | 外购连接器与适配器部件 | 产品特定物料清单与收货记录 | SKU；产品形态；接口；部件功能；材料；供应状态；数量；单位质量；供应商；批次 | 受控 BOM 与采购收货、库存移动及校准质量抽样核对 | kg | 每次 BOM 修订与收货批次 | 已声明报告期 | 全部代表 SKU 与供应商 | 按部件和材料计算质量；以合格产出质量加权产品组合份额 | 批准 BOM；供应商声明；抽样称重；来料检验 |
-| `cp_receiving_and_kitting` | `parts_receiving_and_kitting` | 来料包装、配套能源、合格部件与不合格品 | 接收、检验、包装与计量记录 | 批次；部件；合格；不合格；原因；包装材料与质量；能源；日期 | 来料检验系统、校准秤和电表或有据分配 | kg 与 kWh | 每收货批次或生产批次 | 已声明报告期 | 代表生产的接收与配套区域 | 按代表产品汇总合格与不合格质量、包装和能源 | 检验记录；秤与电表校准；废物票据 |
-| `cp_termination_materials_and_energy` | `termination_and_endface` | 光纤、端接耗材与能源 | 批次流转单、材料领用与设备记录 | 产品 id；光纤类型；端接路线；胶黏剂；抛光或清洁耗材；领用与退料量；能源；批次 | 受控领用记录、设备计数器、校准秤与电表 | kg、count、kWh 或 MJ | 每批次 | 已声明报告期 | 全部纳入的端接与端面产线 | 采用产品特定实测质量换算数量，并按路线和产品汇总 | BOM；批次流转单；秤与电表校准；耗材批次追溯 |
-| `cp_termination_yield_and_waste` | `termination_and_endface` | 合格接口、返工与端接废物 | 端接检验与废物记录 | 投产件数；合格件数；返工；光纤切余；抛光废物；胶黏剂废物；不合格质量；去向 | 批次检验记录与校准废物称重 | count 与 kg | 每批次 | 已声明报告期 | 全部纳入的端接路线 | 按路线计算合格质量、返工和废物，不重复计算 | 检验记录；秤校准；废物联单 |
-| `cp_assembly_materials_and_energy` | `connector_adapter_assembly` | 装配部件、助剂与能源 | 装配 BOM、领用、计量与设备记录 | 产品 id；部件；材料；领用量；退料；助剂；能源；机器时间；批次 | 受控 BOM 和领用记录，结合校准计量或物理驱动量分配 | kg、kWh 或 MJ | 每批次 | 已声明报告期 | 范围内全部连接器和适配器装配线 | 按产品与路线汇总净材料和能源 | 批准 BOM；领用核对；电表校准；分配工作表 |
-| `cp_assembly_yield_and_waste` | `connector_adapter_assembly` | 已装配产品、返工与不合格品 | 装配生产与不合格记录 | 投产数量或质量；合格；返工；不合格；失效模式；材料；去向 | 制造执行记录与校准称重 | count 与 kg | 每批次 | 已声明报告期 | 范围内全部装配线 | 按产品计算已装配质量、返工与未回收不合格品 | 批次记录；秤校准；不合格品处置 |
-| `cp_test_input_and_energy` | `inspection_and_optical_testing` | 提交产品、测试能源与清洁耗材 | 测试队列、计量与耗材记录 | 产品 id；批次；提交数量与质量；设备；能源；清洁材料；数量；日期 | 测试执行系统、校准电表与受控耗材领用 | count、kg、kWh 或 MJ | 每测试批次或计量区间 | 已声明报告期 | 范围内全部最终检验与光学测试工位 | 按产品与测试路线汇总提交产品、能源和耗材 | 测试队列；电表校准；耗材核对 |
-| `cp_conforming_output_and_tests` | `inspection_and_optical_testing` | 合格产出与光学性能证据 | 序列化或批次测试与检验记录 | 产品形态；接口；光纤类型；端面；波长；激励条件；方法；仪器；校准；插入损耗或衰减；回波损耗；验收准则；测试数量；通过数量；产出质量 | 采用 IEC 对齐或已声明等效测试程序及校准设备，并关联产品与批次 | dB、count 与 kg | 每被测件或已声明样本 | 已声明报告期 | 每种代表产品与测试路线 | 按 SKU 保留分布与覆盖率；仅汇总合格净产出质量 | 原始测试文件；校准证书；端面图像或报告；验收规格 |
-| `cp_final_yield_rework_and_rejects` | `inspection_and_optical_testing` | 最终良率、返工与不合格品 | 处置与返工循环记录 | 提交量；一次通过；返工路线；复测；最终通过；不合格；失效模式；不合格质量；去向 | 与生产和测试记录关联的质量管理系统 | count 与 kg | 每批次 | 已声明报告期 | 提交最终质量保证的全部产品 | 在一致数量或质量基础上计算一次与最终良率、返工率和不合格率 | 处置批准；返工流转单；复测结果；废物票据 |
-| `cp_packaging_bom_and_energy` | `packaging` | 出厂包装、包装能源与废料 | 包装规格、领用、计量与废物记录 | 产品 id；包装层级；材料；数量；单位质量；领用；退料；能源；废料；日期 | 受控包装 BOM、校准抽样称重、领用核对与计量 | kg 与 kWh 或 MJ | 每包装批次与规格修订 | 已声明报告期 | 工厂门口施加的全部包装 | 按材料与产品汇总包装及废料；能源按载体保留 | 批准包装规格；秤与电表校准；领用与废物核对 |
-| `cp_product_output_mass` | `packaging` | 合格净参考产品质量 | 最终生产与发运记录 | 产品 id；合格数量；净单位质量；净产品质量；包装质量；批次；发运日期 | 校准秤，或经验证的产品特定数量到质量换算，并与发运核对 | kg | 每生产或发运批次 | 已声明报告期 | 离开工厂门口的全部代表产品 | 汇总不含包装的净产品质量，并将清单归一化至 1 kg | 秤校准；产品质量研究；发运核对 |
+| `cp_component_materials` | `component_fabrication` | 场内连接器部件原材料 | 材料领用与退库记录 | 产品 id；部件功能；材料牌号；供应状态；批次；总领用；退库；单位；日期 | ERP 领退料记录与校准称重核对。按材料和产品变体汇总净领用，再按合格产出归一化 | kg | 每材料批次或生产批次 | 已声明报告期 | 范围内全部场内部件产线 | 每 1 kg 参考流 | 供应商规格；材料证书；秤校准；ERP 核对 |
+| `cp_component_energy` | `component_fabrication` | 部件成形与精加工能源 | 电表与设备运行记录 | 能源载体；电表 id；起止读数；设备；运行时间；批次；分配驱动量 | 校准分表，或使用有据物理驱动量分配共享电表。按载体汇总，仅分配有据的共享用量 | kWh 或 MJ | 每批次或计量区间 | 已声明报告期 | 范围内全部场内部件作业 | 每 1 kg 参考流 | 电表校准；公用工程核对；分配工作表 |
+| `cp_component_water_and_aids` | `component_fabrication` | 工艺用水、助剂、废水与废槽液 | 计量、领用、排放与废物联单 | 材料或化学品 id；数量；浓度；批次；排放；处理路线；日期 | 校准计量、库存领用、实验室记录与废物联单。按材料与处理路线分别汇总 | kg 或 m3 | 每批次或排放事件 | 已声明报告期 | 范围内湿式或化学部件作业 | 每 1 kg 参考流 | 计量校准；SDS；实验室结果；废物联单 |
+| `cp_component_yield_and_waste` | `component_fabrication` | 合格部件、废料与不合格品 | 生产与废料记录 | 部件 id；材料；投产数量或质量；合格数量或质量；返工；废料；去向 | 制造执行记录与校准质量抽样及废物记录核对。计算合格质量与材料特定废料，不重复计算返工 | count 与 kg | 每批次 | 已声明报告期 | 范围内全部场内部件产线 | 每 1 kg 参考流 | 批次流转单；秤校准；废物票据；核对记录 |
+| `cp_direct_emissions` | `component_fabrication` | 空气与水体直接排放 | 监测或许可计算记录 | 污染物；排放源；实测值；活动量；因子或方法；期间；控制装置 | 直接监测或有据法规计算方法。汇总污染物特定排放，并记录共享源分配 | 污染物特定 kg | 监测或报告区间 | 已声明报告期 | 归属于纳入过程的全部场内排放源 | 每 1 kg 参考流 | 校准；实验室报告；许可方法；计算工作表 |
+| `cp_purchased_parts_bom` | `parts_receiving_and_kitting` | 外购连接器与适配器部件 | 产品特定物料清单与收货记录 | SKU；产品形态；接口；部件功能；材料；供应状态；数量；单位质量；供应商；批次 | 受控 BOM 与采购收货、库存移动及校准质量抽样核对。按部件和材料计算质量；以合格产出质量加权产品组合份额 | kg | 每次 BOM 修订与收货批次 | 已声明报告期 | 全部代表 SKU 与供应商 | 每 1 kg 参考流 | 批准 BOM；供应商声明；抽样称重；来料检验 |
+| `cp_receiving_and_kitting` | `parts_receiving_and_kitting` | 来料包装、配套能源、合格部件与不合格品 | 接收、检验、包装与计量记录 | 批次；部件；合格；不合格；原因；包装材料与质量；能源；日期 | 来料检验系统、校准秤和电表或有据分配。按代表产品汇总合格与不合格质量、包装和能源 | kg 与 kWh | 每收货批次或生产批次 | 已声明报告期 | 代表生产的接收与配套区域 | 每 1 kg 参考流 | 检验记录；秤与电表校准；废物票据 |
+| `cp_termination_materials_and_energy` | `termination_and_endface` | 光纤、端接耗材与能源 | 批次流转单、材料领用与设备记录 | 产品 id；光纤类型；端接路线；胶黏剂；抛光或清洁耗材；领用与退料量；能源；批次 | 受控领用记录、设备计数器、校准秤与电表。采用产品特定实测质量换算数量，并按路线和产品汇总 | kg、count、kWh 或 MJ | 每批次 | 已声明报告期 | 全部纳入的端接与端面产线 | 每 1 kg 参考流 | BOM；批次流转单；秤与电表校准；耗材批次追溯 |
+| `cp_termination_yield_and_waste` | `termination_and_endface` | 合格接口、返工与端接废物 | 端接检验与废物记录 | 投产件数；合格件数；返工；光纤切余；抛光废物；胶黏剂废物；不合格质量；去向 | 批次检验记录与校准废物称重。按路线计算合格质量、返工和废物，不重复计算 | count 与 kg | 每批次 | 已声明报告期 | 全部纳入的端接路线 | 每 1 kg 参考流 | 检验记录；秤校准；废物联单 |
+| `cp_assembly_materials_and_energy` | `connector_adapter_assembly` | 装配部件、助剂与能源 | 装配 BOM、领用、计量与设备记录 | 产品 id；部件；材料；领用量；退料；助剂；能源；机器时间；批次 | 受控 BOM 和领用记录，结合校准计量或物理驱动量分配。按产品与路线汇总净材料和能源 | kg、kWh 或 MJ | 每批次 | 已声明报告期 | 范围内全部连接器和适配器装配线 | 每 1 kg 参考流 | 批准 BOM；领用核对；电表校准；分配工作表 |
+| `cp_assembly_yield_and_waste` | `connector_adapter_assembly` | 已装配产品、返工与不合格品 | 装配生产与不合格记录 | 投产数量或质量；合格；返工；不合格；失效模式；材料；去向 | 制造执行记录与校准称重。按产品计算已装配质量、返工与未回收不合格品 | count 与 kg | 每批次 | 已声明报告期 | 范围内全部装配线 | 每 1 kg 参考流 | 批次记录；秤校准；不合格品处置 |
+| `cp_test_input_and_energy` | `inspection_and_optical_testing` | 提交产品、测试能源与清洁耗材 | 测试队列、计量与耗材记录 | 产品 id；批次；提交数量与质量；设备；能源；清洁材料；数量；日期 | 测试执行系统、校准电表与受控耗材领用。按产品与测试路线汇总提交产品、能源和耗材 | count、kg、kWh 或 MJ | 每测试批次或计量区间 | 已声明报告期 | 范围内全部最终检验与光学测试工位 | 每 1 kg 参考流 | 测试队列；电表校准；耗材核对 |
+| `cp_conforming_output_and_tests` | `inspection_and_optical_testing` | 合格产出与光学性能证据 | 序列化或批次测试与检验记录 | 产品形态；接口；光纤类型；端面；波长；激励条件；方法；仪器；校准；插入损耗或衰减；回波损耗；验收准则；测试数量；通过数量；产出质量 | 采用 IEC 对齐或已声明等效测试程序及校准设备，并关联产品与批次。按 SKU 保留分布与覆盖率；仅汇总合格净产出质量 | dB、count 与 kg | 每被测件或已声明样本 | 已声明报告期 | 每种代表产品与测试路线 | 每 1 kg 参考流 | 原始测试文件；校准证书；端面图像或报告；验收规格 |
+| `cp_final_yield_rework_and_rejects` | `inspection_and_optical_testing` | 最终良率、返工与不合格品 | 处置与返工循环记录 | 提交量；一次通过；返工路线；复测；最终通过；不合格；失效模式；不合格质量；去向 | 与生产和测试记录关联的质量管理系统。在一致数量或质量基础上计算一次与最终良率、返工率和不合格率 | count 与 kg | 每批次 | 已声明报告期 | 提交最终质量保证的全部产品 | 每 1 kg 参考流 | 处置批准；返工流转单；复测结果；废物票据 |
+| `cp_packaging_bom_and_energy` | `packaging` | 出厂包装、包装能源与废料 | 包装规格、领用、计量与废物记录 | 产品 id；包装层级；材料；数量；单位质量；领用；退料；能源；废料；日期 | 受控包装 BOM、校准抽样称重、领用核对与计量。按材料与产品汇总包装及废料；能源按载体保留 | kg 与 kWh 或 MJ | 每包装批次与规格修订 | 已声明报告期 | 工厂门口施加的全部包装 | 每 1 kg 参考流 | 批准包装规格；秤与电表校准；领用与废物核对 |
+| `cp_product_output_mass` | `packaging` | 合格净参考产品质量 | 最终生产与发运记录 | 产品 id；合格数量；净单位质量；净产品质量；包装质量；批次；发运日期 | 校准秤，或经验证的产品特定数量到质量换算，并与发运核对。汇总不含包装的净产品质量，并将清单归一化至 1 kg | kg | 每生产或发运批次 | 已声明报告期 | 离开工厂门口的全部代表产品 | 每 1 kg 参考流 | 秤校准；产品质量研究；发运核对 |
 
 ### 计算规则
 

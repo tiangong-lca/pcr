@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "declared moisture basis, grain class or variety where relevant, grade or quality specification, intended use category, and declared gate"
   how_long_or_cycle: "one maize crop cycle; drying, storage, and delivery duration declared separately when included"
-  reference_flow_link: "Reference amount and product flow below"
+  reference_flow_link: "saleable_maize_grain"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "use upstream datasets for seed, fertilizers, soil amendments, crop protection products, fuels, electricity, irrigation supply, drying fuel, packaging, transport services, and purchased maize grain inputs"
   disclosure: "record crop year, geography, field or supplier scope, declared gate, moisture basis, grain grade or intended use, drying and storage inclusion, residue fate, and allocation method for co-products"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Corn"
     uuid: "f6cb6f61-5681-4f57-a44a-785ff0336a9b"
@@ -133,14 +133,14 @@ process_inventory:
           flow_ref:
             uuid: "23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6"
           property_unit: "Mass / kg"
-          description: "Maize seed input is recorded as a product input to establish the crop cycle."
+          description: "Maize seed input is recorded as a product input to establish the crop cycle. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "measured seed mass or seed count converted to mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_seed_input_records
@@ -161,14 +161,14 @@ process_inventory:
           flow_ref:
             uuid: "3f8850c0-f718-4c4b-8fcb-8fd42e03aa8e"
           property_unit: "Mass / kg"
-          description: "Nitrogen fertilizer carrier is recorded as measured product mass and nutrient content."
+          description: "Nitrogen fertilizer carrier is recorded as measured product mass and nutrient content. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "measured product mass and kg N"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fertilizer_input_records
@@ -190,14 +190,14 @@ process_inventory:
           flow_ref:
             uuid: "9c196b01-6aad-4252-a6e8-f853853a830c"
           property_unit: "Mass / kg"
-          description: "Phosphate fertilizer is recorded when applied to the maize field."
+          description: "Phosphate fertilizer is recorded when applied to the maize field. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "measured product mass and nutrient content where available"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fertilizer_input_records
@@ -218,14 +218,14 @@ process_inventory:
           flow_ref:
             uuid: "dd008d87-16e4-4e85-a048-b9949f6fbca6"
           property_unit: "Mass / kg"
-          description: "Potassium fertilizer is recorded when applied to the maize field."
+          description: "Potassium fertilizer is recorded when applied to the maize field. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "measured product mass and nutrient content where available"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fertilizer_input_records
@@ -246,14 +246,14 @@ process_inventory:
           flow_ref:
             uuid: "4ad684b1-8e85-4dee-8d9c-55d1fa2d4432"
           property_unit: "Mass / kg"
-          description: "Irrigation water supplied as a product input is recorded when water crosses a managed supply boundary."
+          description: "Irrigation water supplied as a product input is recorded when water crosses a managed supply boundary. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "measured irrigation water mass or volume converted to mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_irrigation_water_records
@@ -274,14 +274,14 @@ process_inventory:
           flow_ref:
             uuid: "57e0b1a3-2d05-46b2-b61b-cf7b5b167c6f"
           property_unit: "Mass / kg"
-          description: "Field machinery fuel covers diesel or equivalent fuel used in field operations."
+          description: "Field machinery fuel covers diesel or equivalent fuel used in field operations. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "measured field fuel use by operation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_field_fuel_records
@@ -302,14 +302,14 @@ process_inventory:
           flow_ref:
             uuid: "c1370404-9e2b-4ed6-ba96-c094f74e0f2d"
           property_unit: "Mass / kg"
-          description: "Crop protection products include herbicides, insecticides, fungicides, seed-applied products used in field establishment, and comparable products."
+          description: "Crop protection products include herbicides, insecticides, fungicides, seed-applied products used in field establishment, and comparable products. Source basis — per active ingredient or formulated product and per 1,000 kg harvested maize grain."
           amount:
             expression: "measured active ingredient or formulated product mass by application"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per active ingredient or formulated product and per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_crop_protection_records
@@ -331,13 +331,13 @@ process_inventory:
           name: "Select applicable elementary flow for land occupation"
           flow_type: "elementary"
           property_unit: "Area-time / ha a"
-          description: "Land occupation is recorded for the cultivated maize area and crop duration."
+          description: "Land occupation is recorded for the cultivated maize area and crop duration. Source basis — per crop cycle."
           amount:
             expression: "measured field area and crop duration"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per crop cycle"
+              text: "per 1 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -351,14 +351,14 @@ process_inventory:
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
           property_unit: "Mass / kg"
-          description: "Water withdrawal is calculated from irrigation water records when irrigation is included."
+          description: "Water withdrawal is calculated from irrigation water records when irrigation is included. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "calculated from irrigation water source, volume, and conversion basis"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_irrigation_water_records
@@ -381,14 +381,14 @@ process_inventory:
           flow_ref:
             uuid: "f6cb6f61-5681-4f57-a44a-785ff0336a9b"
           property_unit: "Mass / kg"
-          description: "Harvested maize grain is the field process output before post-harvest drying and cleaning adjustments."
+          description: "Harvested maize grain is the field process output before post-harvest drying and cleaning adjustments. Source basis — field subprocess quantitative reference."
           amount:
             expression: "measured harvested mass at recorded moisture basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "field subprocess quantitative reference"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_harvested_grain_records
@@ -408,14 +408,14 @@ process_inventory:
           name: "Maize stover, cobs, husks, or field residue"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Maize residues are product outputs only when removed from the field and credited or sold."
+          description: "Maize residues are product outputs only when removed from the field and credited or sold. Source basis — per 1,000 kg harvested maize grain."
           amount:
             expression: "measured residue mass when it crosses the boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg harvested maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residue_management_records
@@ -439,13 +439,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Direct soil N2O emission is calculated from nitrogen inputs and soil emission method."
+          description: "Direct soil N2O emission is calculated from nitrogen inputs and soil emission method. Source basis — per N input."
           amount:
             expression: "calculate from N inputs using declared IPCC tier or reviewed regional method"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "per N input"
+              text: "per 1 kg reference flow"
               kind: "n_input"
             evidence:
               kind: "method_formula"
@@ -467,13 +467,13 @@ process_inventory:
           flow_ref:
             uuid: "4d9a8790-3ddd-11dd-8d68-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Nitrate leaching is calculated when the declared nitrogen method or study scope includes leaching and runoff."
+          description: "Nitrate leaching is calculated when the declared nitrogen method or study scope includes leaching and runoff. Source basis — per N input."
           amount:
             expression: "site-specific or regional emission method"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per N input"
+              text: "per 1 kg reference flow"
               kind: "n_input"
             evidence:
               kind: "method_formula"
@@ -495,13 +495,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from field energy is calculated from field fuel records and the declared emission factor."
+          description: "Fossil carbon dioxide from field energy is calculated from field fuel records and the declared emission factor. Source basis — per fuel inventory."
           amount:
             expression: "calculated from field fuel records and emission factor"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "per fuel inventory"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -527,14 +527,14 @@ process_inventory:
           flow_ref:
             uuid: "f6cb6f61-5681-4f57-a44a-785ff0336a9b"
           property_unit: "Mass / kg"
-          description: "Harvested maize grain input is transferred from field production into drying, shelling, cleaning, grading, or storage."
+          description: "Harvested maize grain input is transferred from field production into drying, shelling, cleaning, grading, or storage. Source basis — per 1,000 kg saleable maize grain output."
           amount:
             expression: "measured harvested mass adjusted to the declared moisture basis"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize grain output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_harvested_grain_records
@@ -557,14 +557,14 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value / MJ or kWh"
-          description: "Drying and handling energy includes electricity, thermal fuel, fans, conveyors, shelling or threshing, cleaning, grading, and elevator equipment."
+          description: "Drying and handling energy includes electricity, thermal fuel, fans, conveyors, shelling or threshing, cleaning, grading, and elevator equipment. Source basis — per 1,000 kg saleable maize grain output."
           amount:
             expression: "measured electricity, fuel, or equipment-hour calculation by process line"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize grain output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_postharvest_energy_records
@@ -586,13 +586,13 @@ process_inventory:
           flow_ref:
             uuid: "ba2ec0c8-d5da-4ca8-bf9f-317478a1ce1b"
           property_unit: "Mass / kg"
-          description: "Storage pest-control or fumigation product is recorded only when applied inside the declared boundary."
+          description: "Storage pest-control or fumigation product is recorded only when applied inside the declared boundary. Source basis — per treated grain mass or storage period."
           amount:
             expression: "measured active ingredient or formulated product mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treated grain mass or storage period"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -620,13 +620,13 @@ process_inventory:
           flow_ref:
             uuid: "f6cb6f61-5681-4f57-a44a-785ff0336a9b"
           property_unit: "Mass / kg"
-          description: "Saleable maize grain is the cleaned, dried, graded, and accepted output at the declared moisture basis."
+          description: "Saleable maize grain is the cleaned, dried, graded, and accepted output at the declared moisture basis. Measurement basis — measured saleable grain mass at declared moisture basis. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "measured saleable grain mass at declared moisture basis"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "PCR reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -651,14 +651,14 @@ process_inventory:
           flow_ref:
             uuid: "e6d6aa78-105e-4acc-a84b-46f68765a1cc"
           property_unit: "Mass / kg"
-          description: "Screenings, broken grain, dust, and spoiled grain are recorded by fate."
+          description: "Screenings, broken grain, dust, and spoiled grain are recorded by fate. Source basis — per 1,000 kg saleable maize grain output."
           amount:
             expression: "measured reject mass and declared fate"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize grain output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_and_loss_records
@@ -681,13 +681,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from post-harvest energy is calculated from drying, handling, and storage energy records."
+          description: "Fossil carbon dioxide from post-harvest energy is calculated from drying, handling, and storage energy records. Source basis — per fuel inventory."
           amount:
             expression: "calculated from post-harvest energy records and declared emission factor"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "per fuel inventory"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -713,13 +713,13 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value / MJ or kWh"
-          description: "Storage electricity is recorded when the declared gate includes storage after drying and cleaning."
+          description: "Storage electricity is recorded when the declared gate includes storage after drying and cleaning. Source basis — per storage duration."
           amount:
             expression: "measured storage electricity use"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -741,13 +741,13 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass / kg"
-          description: "Delivery transport fuel is recorded when the declared gate is a delivered grain point."
+          description: "Delivery transport fuel is recorded when the declared gate is a delivered grain point. Source basis — per tonne-km or delivered grain mass."
           amount:
             expression: "measured delivery fuel or route fuel estimate"
             value_mode: "modelled_estimate"
             specificity: "route_specific"
             basis:
-              text: "per tonne-km or delivered grain mass"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "collected_record"
@@ -781,7 +781,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "if reference flow is delivered grain"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -796,14 +796,14 @@ process_inventory:
           flow_ref:
             uuid: "e6d6aa78-105e-4acc-a84b-46f68765a1cc"
           property_unit: "Mass / kg"
-          description: "Storage loss or damaged grain is recorded when grain is lost, spoiled, rejected, or disposed during storage."
+          description: "Storage loss or damaged grain is recorded when grain is lost, spoiled, rejected, or disposed during storage. Source basis — per 1,000 kg stored maize grain."
           amount:
             expression: "measured storage loss or damaged grain mass and declared fate"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg stored maize grain"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_storage_loss_records
@@ -825,13 +825,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from storage or transport energy is calculated from storage energy and delivery transport records."
+          description: "Fossil carbon dioxide from storage or transport energy is calculated from storage energy and delivery transport records. Source basis — per process inventory."
           amount:
             expression: "calculated from storage energy and delivery transport records"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "per process inventory"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -878,192 +878,192 @@ dataset_production:
       flow_role: "maize seed input"
       record_type: "planting record"
       raw_fields: "seed product; variety or hybrid; seed count or mass; field id; planting date"
-      collection_method: "invoice, seed tag, planter monitor, or farm log"
+      collection_method: "invoice, seed tag, planter monitor, or farm log. sum seed input and normalize to harvested grain output"
       unit: "kg or seed count converted to kg"
       frequency: "per planting event"
       temporal_coverage: "crop cycle"
       site_scope: "maize field"
-      aggregation_rule: "sum seed input and normalize to harvested grain output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, seed tag, farm log, or planter monitor"
     - protocol_id: cp_fertilizer_input_records
       process_id: "field_maize_production"
       flow_role: "fertilizer inputs"
       record_type: "fertilizer application record"
       raw_fields: "product; nutrient content; product mass; application date; field id"
-      collection_method: "invoice, applicator record, or farm operation log"
+      collection_method: "invoice, applicator record, or farm operation log. sum product and nutrient mass and normalize to harvested grain output"
       unit: "kg product and kg nutrient"
       frequency: "per application"
       temporal_coverage: "crop cycle"
       site_scope: "maize field"
-      aggregation_rule: "sum product and nutrient mass and normalize to harvested grain output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, applicator record, or farm log"
     - protocol_id: cp_irrigation_water_records
       process_id: "field_maize_production"
       flow_role: "irrigation water"
       record_type: "irrigation record"
       raw_fields: "water source; volume or mass; pumping period; field id"
-      collection_method: "meter reading, pumping log, or water invoice"
+      collection_method: "meter reading, pumping log, or water invoice. sum irrigation water and convert to mass where needed"
       unit: "kg or m3 converted to kg"
       frequency: "per irrigation event"
       temporal_coverage: "crop cycle"
       site_scope: "irrigated maize field"
-      aggregation_rule: "sum irrigation water and convert to mass where needed"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter record, pumping log, or water invoice"
     - protocol_id: cp_field_fuel_records
       process_id: "field_maize_production"
       flow_role: "field machinery fuel"
       record_type: "field operation fuel record"
       raw_fields: "operation; machine; fuel type; fuel quantity; field id"
-      collection_method: "fuel log, invoice, or machine telematics"
+      collection_method: "fuel log, invoice, or machine telematics. sum fuel by operation and normalize to harvested grain output"
       unit: "kg or L converted to kg"
       frequency: "per field operation"
       temporal_coverage: "crop cycle"
       site_scope: "maize field"
-      aggregation_rule: "sum fuel by operation and normalize to harvested grain output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "fuel log, invoice, or telematics record"
     - protocol_id: cp_crop_protection_records
       process_id: "field_maize_production"
       flow_role: "crop protection product"
       record_type: "crop protection application record"
       raw_fields: "product; active ingredient; formulated product mass; application date; field id"
-      collection_method: "spray log, applicator record, or product invoice"
+      collection_method: "spray log, applicator record, or product invoice. sum active ingredient or product mass and normalize to harvested grain output"
       unit: "kg active ingredient or kg product"
       frequency: "per application"
       temporal_coverage: "crop cycle"
       site_scope: "maize field"
-      aggregation_rule: "sum active ingredient or product mass and normalize to harvested grain output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "spray log, product label, applicator record"
     - protocol_id: cp_land_use_records
       process_id: "field_maize_production"
       flow_role: "land occupation"
       record_type: "field area record"
       raw_fields: "field id; planted area; crop duration"
-      collection_method: "farm field record or GIS area record"
+      collection_method: "farm field record or GIS area record. multiply area by crop duration where area-time is required"
       unit: "ha and crop duration"
       frequency: "per crop cycle"
       temporal_coverage: "crop cycle"
       site_scope: "maize field"
-      aggregation_rule: "multiply area by crop duration where area-time is required"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "field map, GIS record, or farm record"
     - protocol_id: cp_harvested_grain_records
       process_id: "field_maize_production"
       flow_role: "harvested maize grain"
       record_type: "harvest and receiving record"
       raw_fields: "field id; harvest date; harvested mass; moisture content; grain destination"
-      collection_method: "combine monitor, weighbridge, calibrated scale, or elevator ticket"
+      collection_method: "combine monitor, weighbridge, calibrated scale, or elevator ticket. sum harvested mass and convert to declared moisture basis"
       unit: "kg at recorded moisture basis"
       frequency: "per harvest event"
       temporal_coverage: "crop cycle"
       site_scope: "maize field and receiving point"
-      aggregation_rule: "sum harvested mass and convert to declared moisture basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale ticket, elevator ticket, or harvest log"
     - protocol_id: cp_residue_management_records
       process_id: "field_maize_production"
       flow_role: "maize stover, cobs, husks, or field residue"
       record_type: "residue handling record"
       raw_fields: "field id; residue stream; mass or area; fate"
-      collection_method: "baling ticket, scale record, field log, or residue management plan"
+      collection_method: "baling ticket, scale record, field log, or residue management plan. sum residue mass crossing the boundary and declare fate"
       unit: "kg, bale count converted to kg, or ha"
       frequency: "per residue handling event"
       temporal_coverage: "crop cycle"
       site_scope: "maize field"
-      aggregation_rule: "sum residue mass crossing the boundary and declare fate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale record, baling ticket, or field log"
     - protocol_id: cp_postharvest_energy_records
       process_id: "harvest_and_postharvest_handling"
       flow_role: "drying and handling energy"
       record_type: "facility energy record"
       raw_fields: "meter id; fuel type; energy quantity; process line; grain mass and moisture change"
-      collection_method: "meter reading, utility bill, fuel invoice, dryer log, or equipment log"
+      collection_method: "meter reading, utility bill, fuel invoice, dryer log, or equipment log. allocate energy to maize grain and normalize to saleable grain output"
       unit: "kWh, MJ, kg fuel, or L fuel"
       frequency: "per drying batch, storage campaign, or reporting period"
       temporal_coverage: "post-harvest campaign"
       site_scope: "dryer, cleaner, storage, or elevator facility"
-      aggregation_rule: "allocate energy to maize grain and normalize to saleable grain output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter record, fuel invoice, dryer log, or utility bill"
     - protocol_id: cp_storage_treatment_records
       process_id: "harvest_and_postharvest_handling"
       flow_role: "storage pest-control or fumigation product"
       record_type: "treatment record"
       raw_fields: "product; active ingredient; dose; treated mass; storage bin; date"
-      collection_method: "treatment log or contractor certificate"
+      collection_method: "treatment log or contractor certificate. sum treatment mass and normalize by treated grain mass or storage duration"
       unit: "kg active ingredient or kg product"
       frequency: "per treatment"
       temporal_coverage: "storage period"
       site_scope: "storage bin or facility"
-      aggregation_rule: "sum treatment mass and normalize by treated grain mass or storage duration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "treatment log, product label, or contractor certificate"
     - protocol_id: cp_saleable_grain_records
       process_id: "harvest_and_postharvest_handling"
       flow_role: "saleable maize grain"
       record_type: "saleable output record"
       raw_fields: "lot id; accepted mass; moisture basis; grade; destination"
-      collection_method: "calibrated scale, elevator ticket, or dispatch record"
+      collection_method: "calibrated scale, elevator ticket, or dispatch record. sum accepted saleable grain at declared moisture basis"
       unit: "kg"
       frequency: "per lot or shipment"
       temporal_coverage: "post-harvest campaign"
       site_scope: "declared gate"
-      aggregation_rule: "sum accepted saleable grain at declared moisture basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, grade record, and dispatch ticket"
     - protocol_id: cp_reject_and_loss_records
       process_id: "harvest_and_postharvest_handling"
       flow_role: "screenings, broken grain, dust, and spoiled grain"
       record_type: "reject or loss record"
       raw_fields: "batch id; reject stream; mass; fate"
-      collection_method: "scale record, bin reconciliation, or waste contractor record"
+      collection_method: "scale record, bin reconciliation, or waste contractor record. sum reject and loss streams by fate"
       unit: "kg"
       frequency: "per batch or reporting period"
       temporal_coverage: "post-harvest campaign"
       site_scope: "dryer, cleaner, or storage facility"
-      aggregation_rule: "sum reject and loss streams by fate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale ticket, inventory reconciliation, or waste record"
     - protocol_id: cp_storage_energy_records
       process_id: "storage_and_delivery"
       flow_role: "storage electricity"
       record_type: "storage energy record"
       raw_fields: "meter id; energy quantity; storage period; stored mass"
-      collection_method: "meter reading or utility bill"
+      collection_method: "meter reading or utility bill. allocate storage energy by stored mass and duration"
       unit: "kWh or MJ"
       frequency: "per storage period"
       temporal_coverage: "declared storage duration"
       site_scope: "storage site"
-      aggregation_rule: "allocate storage energy by stored mass and duration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter record or utility bill"
     - protocol_id: cp_delivery_transport_records
       process_id: "storage_and_delivery"
       flow_role: "delivery transport fuel"
       record_type: "transport service record"
       raw_fields: "route; distance; vehicle; fuel quantity or tonne-km; delivered mass"
-      collection_method: "fuel log, carrier invoice, dispatch record, or route model"
+      collection_method: "fuel log, carrier invoice, dispatch record, or route model. sum route-specific transport service and normalize to delivered grain"
       unit: "kg fuel or tonne-km"
       frequency: "per shipment"
       temporal_coverage: "delivery period"
       site_scope: "declared delivery route"
-      aggregation_rule: "sum route-specific transport service and normalize to delivered grain"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "carrier invoice, dispatch record, or fuel log"
     - protocol_id: cp_delivered_grain_records
       process_id: "storage_and_delivery"
       flow_role: "declared delivered maize grain"
       record_type: "delivery or dispatch record"
       raw_fields: "lot id; delivered mass; delivery date; receiver or gate; moisture basis"
-      collection_method: "weighbridge, calibrated scale, or dispatch record"
+      collection_method: "weighbridge, calibrated scale, or dispatch record. sum delivered grain mass at declared moisture basis"
       unit: "kg"
       frequency: "per shipment"
       temporal_coverage: "delivery period"
       site_scope: "declared delivery route"
-      aggregation_rule: "sum delivered grain mass at declared moisture basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "dispatch record, scale ticket, or delivery note"
     - protocol_id: cp_storage_loss_records
       process_id: "storage_and_delivery"
       flow_role: "storage loss or damaged grain"
       record_type: "storage loss record"
       raw_fields: "lot id; loss mass; damage category; fate"
-      collection_method: "inventory reconciliation, scale record, or disposal record"
+      collection_method: "inventory reconciliation, scale record, or disposal record. sum storage loss and declare fate"
       unit: "kg"
       frequency: "per storage period or lot"
       temporal_coverage: "declared storage duration"
       site_scope: "storage site"
-      aggregation_rule: "sum storage loss and declare fate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "inventory reconciliation, scale record, or disposal record"
   calculation_rules:
     - id: normalize_harvested_grain
@@ -1119,6 +1119,33 @@ dataset_production:
       output: "mass-balance reconciliation and loss rate"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "At farm release use saleable_maize_grain. For delivered grain use declared_delivered_maize_grain, reconciling storage losses and the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_grain_identity
       applies_to: "reference product and saleable output"
@@ -1212,19 +1239,19 @@ data_sources:
     used_for: "QA guardrails for reference outputs and mass-balance checks"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2a43555231679be08550028ff8be34a7aa45a2721331bc018afbd7c7d7b917de"
+  source_sha256: "sha256:3a305e39a61f918c75fafe1bf31d5434f24fb187df849c4d632d139eedbf3525"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4774"
+    - unit_id: "normative_4921"
       family: "system_boundary"
       span:
         start:
-          offset: 4774
-          line: 59
+          offset: 4921
+          line: 61
           column: 1
         end:
-          offset: 6874
-          line: 81
+          offset: 7021
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary is foreground data collection to the declared gate for non-seed maize grain production:\n\n1. Seed, fertilizer, soil amendments, irrigation water, crop protection products, fuel, electricity, drying fuel, packaging, and inbound transport records when they are part of the foreground data package.\n2. Field production: land preparation, sowing, fertilization, irrigation where applicable, crop protection, cultivation, harvest, and field-side collection.\n3. Post-harvest handling: shelling or threshing when needed, drying, cleaning, grading, storage, pest control for stored grain, loading, and delivery to the declared gate.\n4. Co-products and residues: stover, cobs, husks, screenings, broken grain, dust, and spoiled grain when they cross the foreground boundary or receive product credit.\n\nThe foreground data package covers maize grain production to the declared gate. Downstream milling, feed use, ethanol production, starch production, food manufacturing, retail, cooking, and animal production are outside this PCR unless separately modelled as downstream use.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | planted_maize_crop |\n| starting_condition_role | crop-cycle boundary anchor for the first foreground field operation record |\n| product_classification_scope | current CPC 3.0 product category `01122`, `Maize (corn), other` |\n| recursive_input_rule | input flow in the same product category that causes recursive tracing is recorded as purchased maize grain input with an upstream dataset; it is not reopened inside the same foreground process |\n| upstream_dataset_requirement | use upstream datasets for seed, fertilizers, soil amendments, crop protection products, fuels, electricity, irrigation supply, drying fuel, packaging, transport services, and purchased maize grain inputs |\n| disclosure | record crop year, geography, field or supplier scope, declared gate, moisture basis, grain grade or intended use, drying and storage inclusion, residue fate, and allocation method for co-products |\n\n"
       headings:
@@ -1243,12 +1270,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4774
-              line: 59
+              offset: 4921
+              line: 61
               column: 1
             end:
-              offset: 4795
-              line: 59
+              offset: 4942
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1263,16 +1290,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_34694"
+    - unit_id: "normative_35935"
       family: "allocation"
       span:
         start:
-          offset: 34694
-          line: 698
+          offset: 35935
+          line: 750
           column: 1
         end:
-          offset: 35660
-          line: 710
+          offset: 36901
+          line: 762
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nApply allocation decisions in this order:\n\n1. Avoid allocation by subdividing field production, post-harvest handling, residue management, and storage or delivery processes where records allow.\n2. Treat maize stover, cobs, husks, screenings, broken grain, spoiled grain, and dust as wastes when they are discarded or treated without product credit.\n3. Use physical mass allocation for maize grain and removed residues only when both are co-products and no more causal subdivision is available.\n4. Use economic allocation only when maize grain, stover, cobs, screenings, or other outputs are marketable co-products and price evidence is available.\n5. Disclose any substitution or avoided-burden treatment separately with evidence for the displaced product and market.\n\nResidue fate must be declared as field return, removal for feed, bedding, fuel, soil amendment, open burning, waste treatment, or another evidenced route.\n\n"
       headings:
@@ -1291,12 +1318,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 34694
-              line: 698
+              offset: 35935
+              line: 750
               column: 1
             end:
-              offset: 34734
-              line: 698
+              offset: 35975
+              line: 750
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1311,16 +1338,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46566"
+    - unit_id: "normative_49563"
       family: "validation"
       span:
         start:
-          offset: 46566
-          line: 755
+          offset: 49563
+          line: 810
           column: 1
         end:
-          offset: 47637
-          line: 769
+          offset: 50634
+          line: 824
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow uses kg non-seed maize grain at a declared moisture basis\n- dataset metadata distinguishes CPC 01122 maize grain from maize seed, forage maize, sweet corn, and processed maize products\n- crop year, geography, declared gate, grade or intended use, storage inclusion, and delivery inclusion are declared\n- field production and post-harvest handling are separated when records allow\n- fertilizer, fuel, irrigation, crop protection, drying energy, storage energy, transport, and packaging inputs are addressed when in scope\n- N2O, nitrate, fossil CO2, water withdrawal, land occupation, and residue fate are considered when in scope\n- harvested grain, saleable grain, moisture change, rejected material, and storage loss are reconciled by mass balance\n- allocation method is declared when stover, cobs, screenings, or other co-products receive product credit\n- values outside source-backed or internally reviewed ranges include a method note and evidence rationale\n\n"
       headings:
@@ -1339,12 +1366,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46566
-              line: 755
+              offset: 49563
+              line: 810
               column: 1
             end:
-              offset: 46588
-              line: 755
+              offset: 49585
+              line: 810
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1363,311 +1390,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4774"
+      unit_id: "normative_4921"
       source_span:
         start:
-          offset: 4907
-          line: 63
+          offset: 5054
+          line: 65
           column: 1
         end:
-          offset: 5112
-          line: 63
+          offset: 5259
+          line: 65
           column: 206
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4774"
+      unit_id: "normative_4921"
       source_span:
         start:
-          offset: 5113
-          line: 64
+          offset: 5260
+          line: 66
           column: 1
         end:
-          offset: 5269
-          line: 64
+          offset: 5416
+          line: 66
           column: 157
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4774"
+      unit_id: "normative_4921"
       source_span:
         start:
-          offset: 5270
-          line: 65
+          offset: 5417
+          line: 67
           column: 1
         end:
-          offset: 5441
-          line: 65
+          offset: 5588
+          line: 67
           column: 172
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4774"
+      unit_id: "normative_4921"
       source_span:
         start:
-          offset: 5442
-          line: 66
+          offset: 5589
+          line: 68
           column: 1
         end:
-          offset: 5608
-          line: 66
+          offset: 5755
+          line: 68
           column: 167
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4774"
+      unit_id: "normative_4921"
       source_span:
         start:
-          offset: 5610
-          line: 68
+          offset: 5757
+          line: 70
           column: 1
         end:
-          offset: 5884
-          line: 68
+          offset: 6031
+          line: 70
           column: 275
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34694"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 34779
-          line: 702
+          offset: 36020
+          line: 754
           column: 1
         end:
-          offset: 34929
-          line: 702
+          offset: 36170
+          line: 754
           column: 151
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34694"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 34930
-          line: 703
+          offset: 36171
+          line: 755
           column: 1
         end:
-          offset: 35084
-          line: 703
+          offset: 36325
+          line: 755
           column: 155
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34694"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 35085
-          line: 704
+          offset: 36326
+          line: 756
           column: 1
         end:
-          offset: 35229
-          line: 704
+          offset: 36470
+          line: 756
           column: 145
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34694"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 35230
-          line: 705
+          offset: 36471
+          line: 757
           column: 1
         end:
-          offset: 35382
-          line: 705
+          offset: 36623
+          line: 757
           column: 153
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34694"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 35383
-          line: 706
+          offset: 36624
+          line: 758
           column: 1
         end:
-          offset: 35502
-          line: 706
+          offset: 36743
+          line: 758
           column: 120
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_34694"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 35504
-          line: 708
+          offset: 36745
+          line: 760
           column: 1
         end:
-          offset: 35658
-          line: 708
+          offset: 36899
+          line: 760
           column: 155
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 46658
-          line: 759
+          offset: 49655
+          line: 814
           column: 1
         end:
-          offset: 46732
-          line: 759
+          offset: 49729
+          line: 814
           column: 75
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 46733
-          line: 760
+          offset: 49730
+          line: 815
           column: 1
         end:
-          offset: 46859
-          line: 760
+          offset: 49856
+          line: 815
           column: 127
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 46860
-          line: 761
+          offset: 49857
+          line: 816
           column: 1
         end:
-          offset: 46976
-          line: 761
+          offset: 49973
+          line: 816
           column: 117
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 46977
-          line: 762
+          offset: 49974
+          line: 817
           column: 1
         end:
-          offset: 47054
-          line: 762
+          offset: 50051
+          line: 817
           column: 78
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 47055
-          line: 763
+          offset: 50052
+          line: 818
           column: 1
         end:
-          offset: 47194
-          line: 763
+          offset: 50191
+          line: 818
           column: 140
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 47195
-          line: 764
+          offset: 50192
+          line: 819
           column: 1
         end:
-          offset: 47303
-          line: 764
+          offset: 50300
+          line: 819
           column: 109
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 47304
-          line: 765
+          offset: 50301
+          line: 820
           column: 1
         end:
-          offset: 47422
-          line: 765
+          offset: 50419
+          line: 820
           column: 119
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 47423
-          line: 766
+          offset: 50420
+          line: 821
           column: 1
         end:
-          offset: 47529
-          line: 766
+          offset: 50526
+          line: 821
           column: 107
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 47530
-          line: 767
+          offset: 50527
+          line: 822
           column: 1
         end:
-          offset: 47635
-          line: 767
+          offset: 50632
+          line: 822
           column: 106
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4774"
+      unit_id: "normative_4921"
       source_span:
         start:
-          offset: 4774
-          line: 59
+          offset: 4921
+          line: 61
           column: 1
         end:
-          offset: 4795
-          line: 59
+          offset: 4942
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4774"
+      unit_id: "normative_4921"
       source_span:
         start:
-          offset: 5912
-          line: 72
+          offset: 6059
+          line: 74
           column: 1
         end:
-          offset: 6872
-          line: 79
+          offset: 7019
+          line: 81
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_34694"
+      unit_id: "normative_35935"
       source_span:
         start:
-          offset: 34694
-          line: 698
+          offset: 35935
+          line: 750
           column: 1
         end:
-          offset: 34734
-          line: 698
+          offset: 35975
+          line: 750
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46566"
+      unit_id: "normative_49563"
       source_span:
         start:
-          offset: 46566
-          line: 755
+          offset: 49563
+          line: 810
           column: 1
         end:
-          offset: 46588
-          line: 755
+          offset: 49585
+          line: 810
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1676,5 +1703,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2a43555231679be08550028ff8be34a7aa45a2721331bc018afbd7c7d7b917de"
-  generated_content_sha256: "sha256:bac015ddd5b2a82dddbfe915300c0d05a3c80bbcd3147f3896294b66d3a773dd"
+    sha256: "sha256:3a305e39a61f918c75fafe1bf31d5434f24fb187df849c4d632d139eedbf3525"
+  generated_content_sha256: "sha256:366a8529f61a08357c41d0a5d7273182f958f41ebd6da223cf17f888e195ce27"

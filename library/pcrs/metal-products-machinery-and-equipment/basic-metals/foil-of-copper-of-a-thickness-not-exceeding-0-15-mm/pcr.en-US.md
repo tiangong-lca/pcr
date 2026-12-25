@@ -37,11 +37,11 @@ Composite copper foil with a non-copper structural core, copper-clad laminate, f
 | How much | 1,000 kg net delivered foil product, excluding packaging and any detachable carrier |
 | How well | Declared route, thickness, areal mass, copper grade or purity, surface state, annealing or temper, coating state, and delivery-roll condition |
 | How long or cycle | One completed production reporting period; no service-life function is assigned |
-| reference_flow_link | Producer-gate output of `slitting_inspection_packaging` |
+| reference_flow_link | `reference_copper_foil` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Copper foil `e41f89ae-d52b-49e7-a9ad-5977e2b1314f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Composite copper foil with a non-copper structural core, copper-clad laminate, f
 | Required qualifiers | production route; nominal and measured thickness; thickness range or tolerance; measured areal mass; copper grade or purity; alloy designation when applicable; matte/drum or equivalent side identity for ED foil; surface-treatment and roughness/profile state; annealing or temper state; coating chemistry and coating mass when present, otherwise `uncoated`; roll/coil/sheet form, width, length or net area, splice state, core or detachable-carrier state, and packaging exclusion; geography; reporting period; energy mix; net yield; internal and external scrap destinations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Producer-gate output of `slitting_inspection_packaging`
 
 ## 4. Measurement and Unit Rules
 
@@ -104,13 +106,15 @@ The dataset is cradle-to-producer-gate when upstream datasets are linked for pur
 
 Record every copper-bearing feed crossing the process boundary, such as refined copper, prepared copper scrap, anode, copper salt, or purchased electrolyte, without treating unlike feed states as interchangeable.
 
+Source basis — per measured unfinished ED foil output.
+
 - Selected flow: Select one Tiangong product flow for each actual copper-bearing feed state
 - Flow property / unit: Mass / kg
 - Amount rule: Metered, weighed, or inventory-reconciled dry mass entering ED foil formation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished ED foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ed_materials`
 - Sources:
@@ -119,13 +123,15 @@ Record every copper-bearing feed crossing the process boundary, such as refined 
 
 Record metered electricity for rectification, circulation, filtration, foil stripping, ventilation, and directly supporting equipment; allocate only shared-meter consumption under section 7.
 
+Source basis — per measured unfinished ED foil output.
+
 - Selected flow: Select the geography- and period-matched electricity supply flow
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity attributable to ED foil formation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished ED foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ed_energy`
 - Sources:
@@ -134,13 +140,15 @@ Record metered electricity for rectification, circulation, filtration, foil stri
 
 Create a separate product-flow row in the data package for each consumed acid, copper salt, additive, process-water supply, filter medium, or other material; this card defines their common collection rule and is not permission to aggregate unlike substances.
 
+Source basis — per measured unfinished ED foil output.
+
 - Selected flow: Select a substance- and supply-specific Tiangong product flow for each consumed material
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased quantity plus opening inventory minus closing inventory, corrected for transfers and returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished ED foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ed_materials`
 - Sources:
@@ -153,13 +161,15 @@ Create a separate product-flow row in the data package for each consumed acid, c
 
 Record measured ED foil transferred to finishing or final conversion, before counting it as accepted reference product.
 
+Source basis — ED formation process output.
+
 - Selected flow: Copper foil `e41f89ae-d52b-49e7-a9ad-5977e2b1314f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balance-reconciled transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: ED formation process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ed_output`
 - Sources:
@@ -170,13 +180,15 @@ Record measured ED foil transferred to finishing or final conversion, before cou
 
 Record each copper-bearing residue by measured mass and destination, distinguishing internal electrolyte return, internal remelting, external recycling, and disposal.
 
+Source basis — per measured unfinished ED foil output.
+
 - Selected flow: Select a waste or product flow matching the documented residue state and destination
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by residue class and destination; do not net internal or external recovery against energy use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished ED foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ed_output`
 - Sources:
@@ -187,13 +199,15 @@ Record each copper-bearing residue by measured mass and destination, distinguish
 
 Create substance-specific elementary-flow rows for measured or permitted direct air and water releases after on-site treatment; do not represent wastewater sent to an external treatment plant as an elementary flow.
 
+Source basis — per measured unfinished ED foil output.
+
 - Selected flow: Select one Tiangong elementary flow for each identified released substance and receiving compartment
 - Flow property / unit: Mass / kg
 - Amount rule: Validated monitoring result, discharge record, or engineering calculation for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished ED foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_releases`
 - Sources:
@@ -208,13 +222,15 @@ Create substance-specific elementary-flow rows for measured or permitted direct 
 
 Record the actual refined copper, copper alloy, ingot, billet, slab, or strip state entering the foreground route and link all production before that state upstream unless performed on site.
 
+Source basis — per measured unfinished rolled foil output.
+
 - Selected flow: Select one Tiangong product flow matching the actual copper feed state and grade
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or inventory-reconciled dry mass entering rolling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolled_materials`
 - Sources:
@@ -223,13 +239,15 @@ Record the actual refined copper, copper alloy, ingot, billet, slab, or strip st
 
 Create separate data-package rows for electricity and each fuel or purchased-heat carrier used for rolling, intermediate annealing, cleaning, and directly supporting equipment.
 
+Source basis — per measured unfinished rolled foil output.
+
 - Selected flow: Select a geography-, technology-, and period-matched energy supply flow for each carrier
 - Flow property / unit: Energy / kWh, MJ, or carrier-specific physical unit
 - Amount rule: Metered use or reconciled fuel and purchased-heat records attributable to rolled foil formation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolled_energy`
 - Sources:
@@ -238,13 +256,15 @@ Create separate data-package rows for electricity and each fuel or purchased-hea
 
 Create a separate product-flow row for each consumed lubricant, cleaning agent, process-water supply, roll-treatment material, or other material.
 
+Source basis — per measured unfinished rolled foil output.
+
 - Selected flow: Select a substance- and supply-specific Tiangong product flow for each consumed material
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased quantity plus opening inventory minus closing inventory, corrected for recovered and returned material
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rolled_materials`
 - Sources:
@@ -257,13 +277,15 @@ Create a separate product-flow row for each consumed lubricant, cleaning agent, 
 
 Record foil transferred from the rolling route to finishing or final conversion, with annealing or temper state at transfer.
 
+Source basis — rolled formation process output.
+
 - Selected flow: Copper foil `e41f89ae-d52b-49e7-a9ad-5977e2b1314f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balance-reconciled transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: rolled formation process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolled_output`
 - Sources:
@@ -274,13 +296,15 @@ Record foil transferred from the rolling route to finishing or final conversion,
 
 Create separate rows for copper edge trim and off-spec foil, spent lubricant, treatment sludge, and other wastes; identify measured mass, physical state, and destination.
 
+Source basis — per measured unfinished rolled foil output.
+
 - Selected flow: Select a waste or product flow matching each documented waste state and destination
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by waste class and destination; do not net recycling receipts against process consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolled_output`
 - Sources:
@@ -291,13 +315,15 @@ Create separate rows for copper edge trim and off-spec foil, spent lubricant, tr
 
 Create substance-specific rows for direct combustion and process releases to air or water after on-site control, using the correct receiving compartment.
 
+Source basis — per measured unfinished rolled foil output.
+
 - Selected flow: Select one Tiangong elementary flow for each identified released substance and receiving compartment
 - Flow property / unit: Mass / kg
 - Amount rule: Validated monitoring result, fuel-based calculation, discharge record, or engineering calculation for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_releases`
 - Sources:
@@ -312,13 +338,15 @@ Create substance-specific rows for direct combustion and process releases to air
 
 Record the route-specific unfinished foil entering annealing, tempering, roughening, passivation, adhesion treatment, coating, washing, or drying.
 
+Source basis — per measured finished foil output.
+
 - Selected flow: Copper foil `e41f89ae-d52b-49e7-a9ad-5977e2b1314f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balance-reconciled transfer mass, separated by ED and rolled route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured finished foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources:
@@ -327,13 +355,15 @@ Record the route-specific unfinished foil entering annealing, tempering, roughen
 
 Create separate data-package rows for electricity, fuels or heat, water, every surface-treatment chemical, and every coating constituent. Record zero coating input only for a verified uncoated product.
 
+Source basis — per measured finished foil output.
+
 - Selected flow: Select a supply-specific Tiangong product flow for each actual energy or material input
 - Flow property / unit: Energy or Mass / carrier-appropriate unit
 - Amount rule: Metered energy and material issue or inventory-reconciled consumption for each finishing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured finished foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources:
@@ -346,13 +376,15 @@ Create separate data-package rows for electricity, fuels or heat, water, every s
 
 Record the foil mass and product specification after finishing, including side-specific surface state, annealing or temper, and coating state.
 
+Source basis — finishing process output.
+
 - Selected flow: Copper foil `e41f89ae-d52b-49e7-a9ad-5977e2b1314f`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass reconciled with treatment and coating additions and finishing losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: finishing process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
 - Sources:
@@ -363,13 +395,15 @@ Record the foil mass and product specification after finishing, including side-s
 
 Create separate rows for spent baths, wastewater sent to external treatment, sludge, filters, and copper-bearing finishing residues, recording destination and any internal recovery.
 
+Source basis — per measured finished foil output.
+
 - Selected flow: Select a waste flow matching each documented waste state and destination
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or inventory-reconciled mass by waste class and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured finished foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources:
@@ -384,13 +418,15 @@ Create separate rows for spent baths, wastewater sent to external treatment, slu
 
 Record route- and product-specific foil transferred to slitting and final inspection.
 
+Source basis — per accepted foil output.
+
 - Selected flow: Copper foil `e41f89ae-d52b-49e7-a9ad-5977e2b1314f`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass before slitting and final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conversion`
 - Sources:
@@ -399,12 +435,14 @@ Record route- and product-specific foil transferred to slitting and final inspec
 
 Create separate rows for electricity and each packaging material. Packaging is inventoried but excluded from the reference-product mass.
 
+Source basis — per 1,000 kg accepted foil output.
+
 - Selected flow: Select a supply-specific Tiangong product flow for each actual energy or packaging input
 - Flow property / unit: Energy or Mass / carrier-appropriate unit
 - Amount rule: Metered electricity and measured or purchased packaging consumption attributable to accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted foil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conversion`
@@ -418,12 +456,14 @@ Create separate rows for electricity and each packaging material. Packaging is i
 
 This is the reference product after inspection, with packaging and detachable carrier excluded from its mass.
 
+Output measurement — Fixed normalization to 1,000 kg of accepted product; scale collected inventory from measured accepted mass.
+
 - Selected flow: Copper foil `e41f89ae-d52b-49e7-a9ad-5977e2b1314f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed normalization to 1,000 kg of accepted product; scale collected inventory from measured accepted mass
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -434,12 +474,14 @@ This is the reference product after inspection, with packaging and detachable ca
 
 Record copper-bearing edge trim, rejected rolls or sheets, and destructive samples by measured mass and actual internal return, external recycling, or disposal destination.
 
+Source basis — per 1,000 kg accepted foil output.
+
 - Selected flow: Select a waste or product flow matching each documented copper scrap state and destination
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by scrap class and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted foil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conversion`
@@ -461,15 +503,15 @@ Record copper-bearing edge trim, rejected rolls or sheets, and destructive sampl
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ed_materials` | `ed_foil_formation` | Copper feed, electrolyte, water, and auxiliaries | purchase, issue, stock, return, and transfer records | material identity; grade; opening stock; purchases; closing stock; returns; transfer mass; moisture basis | reconcile enterprise records to ED production and retain substance-level rows | kg or material-specific unit | batch or monthly, reconciled for the reporting period | same representative period as ED output | each ED production site | sum net consumption by material and normalize to unfinished ED output | invoices, stock reconciliation, batch tickets, and material certificates |
-| `cp_ed_energy` | `ed_foil_formation` | ED electricity | meter and production-log records | meter start/end; submeter use; operating hours; production mass; electricity supplier and mix period | use dedicated meters; otherwise apply the disclosed shared-utility rule | kWh | continuous or shift record, monthly reconciliation | same representative period as ED output | each ED production site | sum attributable electricity and normalize to unfinished ED output | calibrated meter records and reconciliation |
-| `cp_ed_output` | `ed_foil_formation` | Unfinished foil and copper residues | scale, batch, transfer, and disposition records | gross mass; tare; net mass; lot; route; accepted transfer; residue class; destination | reconcile input, transfer, inventory change, and residues | kg | each lot, monthly reconciliation | same representative period as ED inputs | each ED production site | sum dry net mass by output and destination | scale calibration, batch record, and mass-balance sign-off |
-| `cp_rolled_materials` | `rolled_foil_formation` | Copper feed, lubricants, water, and consumables | purchase, issue, stock, return, and transfer records | material identity; grade; opening stock; purchases; closing stock; recovered amount; return; transfer mass | reconcile material records to rolling production | kg or material-specific unit | batch or monthly, reconciled for the reporting period | same representative period as rolled output | each rolling site | sum net consumption by material and normalize to unfinished rolled output | invoices, stock reconciliation, batch tickets, and material certificates |
-| `cp_rolled_energy` | `rolled_foil_formation` | Rolling electricity, fuel, and purchased heat | meter, fuel invoice, tank, and production-log records | energy carrier; meter start/end; purchased amount; stock change; lower heating value when used; operating hours; output mass | meter each carrier; reconcile fuel stock and invoices; separate on-site combustion from purchased energy | kWh, MJ, or carrier-specific unit | continuous or shift record, monthly reconciliation | same representative period as rolled output | each rolling site | sum attributable carrier use and normalize to unfinished rolled output | meter calibration, invoices, tank reconciliation, and calculation sheet |
-| `cp_rolled_output` | `rolled_foil_formation` | Unfinished foil, copper scrap, and other waste | scale, batch, transfer, and disposition records | gross mass; tare; net mass; lot; temper; accepted transfer; waste class; destination | reconcile input, output, work-in-progress change, and wastes | kg | each lot, monthly reconciliation | same representative period as rolled inputs | each rolling site | sum dry net mass by output and destination | scale calibration, batch record, and mass-balance sign-off |
-| `cp_finishing_records` | `surface_thermal_finishing` | Foil, energy, treatment and coating inputs, finished transfer, and wastes | meter, batch recipe, issue, stock, scale, and disposition records | route; lot; input/output mass; energy carrier; material identity; coating issue and recovery; bath make-up; waste class; destination | reconcile each finishing line and product family without averaging coated and uncoated products | kg, kWh, MJ, or carrier-specific unit | each batch or lot, monthly reconciliation | same representative period as finished output | each finishing site and line | aggregate only products with the same declared treatment/coating system; normalize to finished transfer | batch recipes, meter and scale calibration, chemical analysis, and stock reconciliation |
-| `cp_final_conversion` | `slitting_inspection_packaging` | Input foil, energy, packaging, accepted foil, trim, rejects, and samples | meter, slitting plan, scale, inspection, packaging, and disposition records | route; lot; input mass; accepted mass; width; length/area; thickness; areal mass; trim; reject; sample; packaging mass; destination | reconcile each product lot through final inspection and packaging | kg, m2, µm, kWh, and material-specific unit | each lot, monthly reconciliation | same representative period as product output | each final-conversion site | sum accepted mass by declared product and route; separately sum scrap and packaging | scale and gauge calibration, inspection certificate, and disposition record |
-| `cp_site_releases` | all applicable processes | Direct air and water releases | continuous monitoring, periodic sampling, permit report, fuel analysis, and discharge records | substance; compartment; concentration; flow or volume; duration; fuel quantity; emission factor source; treatment stage | calculate substance mass from validated measurements or documented engineering method | kg or measurement-specific unit | as monitored or sampled, reconciled for the reporting period | same representative period as production | each reporting site and discharge point | sum by substance and receiving compartment, then allocate by causal driver | laboratory accreditation, instrument calibration, permit return, and signed calculation |
+| `cp_ed_materials` | `ed_foil_formation` | Copper feed, electrolyte, water, and auxiliaries | purchase, issue, stock, return, and transfer records | material identity; grade; opening stock; purchases; closing stock; returns; transfer mass; moisture basis | reconcile enterprise records to ED production and retain substance-level rows. sum net consumption by material and normalize to unfinished ED output | kg or material-specific unit | batch or monthly, reconciled for the reporting period | same representative period as ED output | each ED production site | per 1000 kg reference flow | invoices, stock reconciliation, batch tickets, and material certificates |
+| `cp_ed_energy` | `ed_foil_formation` | ED electricity | meter and production-log records | meter start/end; submeter use; operating hours; production mass; electricity supplier and mix period | use dedicated meters; otherwise apply the disclosed shared-utility rule. sum attributable electricity and normalize to unfinished ED output | kWh | continuous or shift record, monthly reconciliation | same representative period as ED output | each ED production site | per 1000 kg reference flow | calibrated meter records and reconciliation |
+| `cp_ed_output` | `ed_foil_formation` | Unfinished foil and copper residues | scale, batch, transfer, and disposition records | gross mass; tare; net mass; lot; route; accepted transfer; residue class; destination | reconcile input, transfer, inventory change, and residues. sum dry net mass by output and destination | kg | each lot, monthly reconciliation | same representative period as ED inputs | each ED production site | per 1000 kg reference flow | scale calibration, batch record, and mass-balance sign-off |
+| `cp_rolled_materials` | `rolled_foil_formation` | Copper feed, lubricants, water, and consumables | purchase, issue, stock, return, and transfer records | material identity; grade; opening stock; purchases; closing stock; recovered amount; return; transfer mass | reconcile material records to rolling production. sum net consumption by material and normalize to unfinished rolled output | kg or material-specific unit | batch or monthly, reconciled for the reporting period | same representative period as rolled output | each rolling site | per 1000 kg reference flow | invoices, stock reconciliation, batch tickets, and material certificates |
+| `cp_rolled_energy` | `rolled_foil_formation` | Rolling electricity, fuel, and purchased heat | meter, fuel invoice, tank, and production-log records | energy carrier; meter start/end; purchased amount; stock change; lower heating value when used; operating hours; output mass | meter each carrier; reconcile fuel stock and invoices; separate on-site combustion from purchased energy. sum attributable carrier use and normalize to unfinished rolled output | kWh, MJ, or carrier-specific unit | continuous or shift record, monthly reconciliation | same representative period as rolled output | each rolling site | per 1000 kg reference flow | meter calibration, invoices, tank reconciliation, and calculation sheet |
+| `cp_rolled_output` | `rolled_foil_formation` | Unfinished foil, copper scrap, and other waste | scale, batch, transfer, and disposition records | gross mass; tare; net mass; lot; temper; accepted transfer; waste class; destination | reconcile input, output, work-in-progress change, and wastes. sum dry net mass by output and destination | kg | each lot, monthly reconciliation | same representative period as rolled inputs | each rolling site | per 1000 kg reference flow | scale calibration, batch record, and mass-balance sign-off |
+| `cp_finishing_records` | `surface_thermal_finishing` | Foil, energy, treatment and coating inputs, finished transfer, and wastes | meter, batch recipe, issue, stock, scale, and disposition records | route; lot; input/output mass; energy carrier; material identity; coating issue and recovery; bath make-up; waste class; destination | reconcile each finishing line and product family without averaging coated and uncoated products. aggregate only products with the same declared treatment/coating system; normalize to finished transfer | kg, kWh, MJ, or carrier-specific unit | each batch or lot, monthly reconciliation | same representative period as finished output | each finishing site and line | per 1000 kg reference flow | batch recipes, meter and scale calibration, chemical analysis, and stock reconciliation |
+| `cp_final_conversion` | `slitting_inspection_packaging` | Input foil, energy, packaging, accepted foil, trim, rejects, and samples | meter, slitting plan, scale, inspection, packaging, and disposition records | route; lot; input mass; accepted mass; width; length/area; thickness; areal mass; trim; reject; sample; packaging mass; destination | reconcile each product lot through final inspection and packaging. sum accepted mass by declared product and route; separately sum scrap and packaging | kg, m2, µm, kWh, and material-specific unit | each lot, monthly reconciliation | same representative period as product output | each final-conversion site | per 1000 kg reference flow | scale and gauge calibration, inspection certificate, and disposition record |
+| `cp_site_releases` | all applicable processes | Direct air and water releases | continuous monitoring, periodic sampling, permit report, fuel analysis, and discharge records | substance; compartment; concentration; flow or volume; duration; fuel quantity; emission factor source; treatment stage | calculate substance mass from validated measurements or documented engineering method. sum by substance and receiving compartment, then allocate by causal driver | kg or measurement-specific unit | as monitored or sampled, reconciled for the reporting period | same representative period as production | each reporting site and discharge point | per 1000 kg reference flow | laboratory accreditation, instrument calibration, permit return, and signed calculation |
 
 ### Calculation Rules
 
@@ -479,6 +521,7 @@ Record copper-bearing edge trim, rejected rolls or sheets, and destructive sampl
 | `calc_areal_mass` | reference product | areal mass = net foil mass / measured delivered foil area; report the area and mass measurement basis and do not substitute nominal thickness | net foil mass; delivered foil area | kg/m2 | `ipc-4562b-toc` |
 | `calc_net_yield` | each formation route and final conversion | net yield = accepted output mass / accountable copper-bearing input mass; also report each copper-bearing loss and inventory change so the ratio is auditable | accepted output; copper-bearing inputs; work-in-progress change; scrap; residues | kg/kg and mass-balance table | `eu-jrc-nfm-bref` |
 | `calc_coating_mass` | coated foil | coating mass per area = net coating material retained on product / coated delivered area; distinguish input, recovered material, and waste | coating input; recovered material; waste; coated area | kg/m2 by coating constituent | `ipc-4562b-toc` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

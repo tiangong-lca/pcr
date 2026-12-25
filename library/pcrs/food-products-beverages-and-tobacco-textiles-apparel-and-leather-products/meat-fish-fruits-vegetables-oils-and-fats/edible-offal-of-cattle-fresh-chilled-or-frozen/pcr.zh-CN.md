@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 通过适用的食品安全与产品放行要求；不计包装质量 |
 | How long or cycle | 一个生产批次直至工厂门放行 |
-| reference_flow_link | state 100、version 01.01.000 的精确公开 Tiangong Product flow |
+| reference_flow_link | `cattle_edible_offal_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 新鲜、冷藏或冷冻的牛食用内脏 `a6673976-2ef4-4502-b9f5-bbc57099bb40` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | CPC 21151；牛物种；完整器官组成及每个组分质量；恰好一个市场状态；净产品质量；生产场址；生产期；温度调节技术；储存时长；另行报告的包装组成 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　state 100、version 01.01.000 的精确公开 Tiangong Product flow
+
+计量口径　1 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -116,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Live cattle”的批次质量，并与对应过程记录对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -134,7 +138,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -152,7 +156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -178,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live cattle”的批次质量，并与对应过程记录对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -198,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle manure from lairage”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -216,7 +220,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计，或依据同期匹配的供水、滞留、回收及转移记录计算“Cattle lairage wash wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -242,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Accepted live cattle”的批次质量，并与对应过程记录对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_inputs`
@@ -260,7 +264,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_separation_inputs`
@@ -278,7 +282,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_inputs`
@@ -304,7 +308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Dressed cattle carcass”的批次质量，并与对应过程记录对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -322,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Cattle hide for recovery”的批次质量，并与对应过程记录对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -340,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered cattle blood”的批次质量，并与对应过程记录对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -358,7 +362,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、库存、转移或放行记录，分别记录“Recovered cattle slaughter fat”的批次质量，并与对应过程记录对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -376,7 +380,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle liver”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -394,7 +398,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle heart”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -412,7 +416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle kidney”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -430,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle tongue”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -448,7 +452,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle stomach”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -466,7 +470,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle small intestine”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -484,7 +488,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle large intestine”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -504,7 +508,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Waste cattle blood”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -522,7 +526,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach contents”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -540,7 +544,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle small-intestinal contents”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -558,7 +562,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle large-intestinal contents”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -576,7 +580,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle bile waste”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -594,7 +598,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle gallbladder waste”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -612,7 +616,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle urinary bladder waste”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_outputs`
@@ -630,7 +634,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计，或依据同期匹配的供水、滞留、回收及转移记录计算“High-organic-load cattle slaughter wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_separation_outputs`
@@ -650,7 +654,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Ammonia to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_air`
@@ -668,7 +672,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Hydrogen sulfide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_air`
@@ -692,7 +696,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle liver”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -710,7 +714,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle heart”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -728,7 +732,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle kidney”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -746,7 +750,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle tongue”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -764,7 +768,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle stomach”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -782,7 +786,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle small intestine”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -800,7 +804,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Untrimmed cattle large intestine”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -818,7 +822,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_inputs`
@@ -836,7 +840,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
@@ -862,7 +866,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -880,7 +884,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -898,7 +902,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -916,7 +920,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -934,7 +938,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -952,7 +956,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -970,7 +974,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -990,7 +994,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver trimming waste”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -1008,7 +1012,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart trimming waste”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -1026,7 +1030,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney trimming waste”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -1044,7 +1048,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue trimming waste”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -1062,7 +1066,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach trimming waste”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -1080,7 +1084,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine trimming waste”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -1098,7 +1102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine trimming waste”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_organ_components`
@@ -1116,7 +1120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计，或依据同期匹配的供水、滞留、回收及转移记录计算“High-organic-load cattle offal washing wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_organ_components`
@@ -1142,7 +1146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1160,7 +1164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1178,7 +1182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1196,7 +1200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1214,7 +1218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1232,7 +1236,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1250,7 +1254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1268,7 +1272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_records`
@@ -1286,7 +1290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_records`
@@ -1304,7 +1308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1322,7 +1326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用采购、钢瓶称量、维修和回路库存记录，分别对该制冷剂物种的“Ammonia, refrigerant grade R717”质量进行对账。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1340,7 +1344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用采购、钢瓶称量、维修和回路库存记录，分别对该制冷剂物种的“Carbon dioxide, refrigerant grade R744”质量进行对账。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1358,7 +1362,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用采购、钢瓶称量、维修和回路库存记录，分别对该制冷剂物种的“Propane, refrigerant grade R290”质量进行对账。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1384,7 +1388,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1402,7 +1406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1420,7 +1424,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1438,7 +1442,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1456,7 +1460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1474,7 +1478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1492,7 +1496,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1510,7 +1514,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1528,7 +1532,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1546,7 +1550,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1564,7 +1568,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1582,7 +1586,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1600,7 +1604,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1618,7 +1622,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1638,7 +1642,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计，或依据同期匹配的供水、滞留、回收及转移记录计算“Cold-system defrost wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_records`
@@ -1656,7 +1660,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Cold-system condensate wastewater”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -1676,7 +1680,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按该制冷剂物种及回路，以期初库存、补充、期末库存、回收与有据转移量对账，计算“Ammonia, R717 refrigerant, to air”直接排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1694,7 +1698,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按该制冷剂物种及回路，以期初库存、补充、期末库存、回收与有据转移量对账，计算“Carbon dioxide, R744 refrigerant, to air”直接排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1712,7 +1716,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按该制冷剂物种及回路，以期初库存、补充、期末库存、回收与有据转移量对账，计算“Propane, R290 refrigerant, to air”直接排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1736,7 +1740,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1754,7 +1758,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1772,7 +1776,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1790,7 +1794,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1808,7 +1812,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1826,7 +1830,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1844,7 +1848,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine, fresh”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1862,7 +1866,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1880,7 +1884,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1898,7 +1902,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1916,7 +1920,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1934,7 +1938,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1952,7 +1956,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1970,7 +1974,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine, chilled”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -1988,7 +1992,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle liver, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -2006,7 +2010,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle heart, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -2024,7 +2028,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle kidney, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -2042,7 +2046,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle tongue, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -2060,7 +2064,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle stomach, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -2078,7 +2082,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle small intestine, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -2096,7 +2100,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Cattle large intestine, frozen”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_composition`
@@ -2114,7 +2118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -2132,7 +2136,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -2150,7 +2154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -2168,7 +2172,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品特定 BoM，以领用质量减退回质量，或以组件数量乘经核实单件质量，分别计算“Low-density polyethylene film”；托盘仅按有据循环次数处理。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -2186,7 +2190,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅使用经计量的前景输入与可审计计算关系计算“Corrugated fibreboard box”数量，保存输入值、公式、因子来源及批次归属。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -2204,7 +2208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅使用经计量的前景输入与可审计计算关系计算“Paper label”数量，保存输入值、公式、因子来源及批次归属。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -2222,7 +2226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品特定 BoM，以领用质量减退回质量，或以组件数量乘经核实单件质量，分别计算“Wood pallet”；托盘仅按有据循环次数处理。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -2243,12 +2247,14 @@ sync_with: pcr.en-US.md
 
 本卡是组成装配、包装、储存、质量放行与净质量确定后的 CPC 21151 定量参考输出。
 
+产出计量　记录工厂门放行的 1 kg 净合格牛可食内脏；排除包装质量，并要求申报器官组成及一个市场状态。
+
 - 选定流：新鲜、冷藏或冷冻的牛食用内脏 `a6673976-2ef4-4502-b9f5-bbc57099bb40`
 - 流属性/单位：Mass / kg
-- 数量规则：记录工厂门放行的 1 kg 净合格牛可食内脏；排除包装质量，并要求申报器官组成及一个市场状态。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2268,7 +2274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Rejected cattle liver from packaging”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2286,7 +2292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Rejected cattle heart from packaging”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2304,7 +2310,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Rejected cattle kidney from packaging”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2322,7 +2328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Rejected cattle tongue from packaging”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2340,7 +2346,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Rejected cattle stomach from packaging”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2358,7 +2364,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Rejected cattle small intestine from packaging”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2376,7 +2382,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤分别记录“Rejected cattle large intestine from packaging”的批次净质量，并与相邻过程转移记录、器官身份及申报市场状态对账。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2394,7 +2400,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品特定 BoM，以领用质量减退回质量，或以组件数量乘经核实单件质量，分别计算“Low-density polyethylene film offcut waste”；托盘仅按有据循环次数处理。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2412,7 +2418,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Corrugated fibreboard packaging waste”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -2430,7 +2436,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据匹配的经计量输入、输出和去向记录计算“Paper label waste”质量，并保留计算关系。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste`
@@ -2448,7 +2454,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品特定 BoM，以领用质量减退回质量，或以组件数量乘经核实单件质量，分别计算“Damaged wood pallet waste”；托盘仅按有据循环次数处理。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste`
@@ -2474,7 +2480,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_inputs`
@@ -2492,7 +2498,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -2510,7 +2516,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按经校准的载体计量记录及同期温度、压力、密度或热值，将“Purchased steam”换算为交付能量，并防止替代供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -2528,7 +2534,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按经校准的载体计量记录及同期温度、压力、密度或热值，将“Purchased hot water”换算为交付能量，并防止替代供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -2546,7 +2552,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按经校准的载体计量记录及同期温度、压力、密度或热值，将“Natural gas”换算为交付能量，并防止替代供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -2564,7 +2570,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按经校准的载体计量记录及同期温度、压力、密度或热值，将“Diesel fuel”换算为交付能量，并防止替代供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -2582,7 +2588,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按经校准的载体计量记录及同期温度、压力、密度或热值，将“Liquefied petroleum gas”换算为交付能量，并防止替代供热路线重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -2600,7 +2606,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Sodium hydroxide”的实际质量，并保持物质身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -2618,7 +2624,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Sodium hypochlorite”的实际质量，并保持物质身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -2646,7 +2652,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Routine cattle-offal cleaning wastewater”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -2664,7 +2670,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计，或依据同期匹配的供水、滞留、回收及转移记录计算“High-organic-load cattle-offal cleaning wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -2684,7 +2690,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Carbon dioxide, fossil, to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -2702,7 +2708,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Nitrogen monoxide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -2720,7 +2726,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Nitrogen dioxide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -2738,7 +2744,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Sulfur dioxide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -2756,7 +2762,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Particulate matter below 2.5 micrometres to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -2774,7 +2780,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Particulate matter from 2.5 to 10 micrometres to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -2798,7 +2804,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录“Electricity, grid supply”对应阶段的分表读数；共享电量仅以有文件记录的设备活动、停留或占用驱动因素计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -2816,7 +2822,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Process water”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -2834,7 +2840,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Calcium hydroxide”的实际质量，并保持物质身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -2852,7 +2858,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Aluminium sulfate”的实际质量，并保持物质身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -2870,7 +2876,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据化学品库存、领用和投加记录，分别记录“Ferric chloride”的实际质量，并保持物质身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -2890,7 +2896,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计，或依据同期匹配的供水、滞留、回收及转移记录计算“Routine cattle-offal wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -2908,7 +2914,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计，或依据同期匹配的供水、滞留、回收及转移记录计算“High-organic-load cattle-offal wastewater”体积，并保留水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -2932,7 +2938,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Reclaimed process water”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -2952,7 +2958,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用流量计分别记录“Treated cattle-offal wastewater to sewer”的批次体积，并保留仪表边界、时间和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -2970,7 +2976,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle-offal wastewater screening solids”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -2988,7 +2994,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle-offal wastewater grease skim”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -3006,7 +3012,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle-offal biological wastewater sludge”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -3024,7 +3030,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准的秤、容器皮重或专用台账，分别记录“Cattle-offal chemical precipitation sludge”的实际质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -3044,7 +3050,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用同期匹配的最终出水体积与“Chemical oxygen demand to surface water”实测浓度计算排放质量，并保存单位换算和检测记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -3062,7 +3068,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用同期匹配的最终出水体积与“Five-day biochemical oxygen demand to surface water”实测浓度计算排放质量，并保存单位换算和检测记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -3080,7 +3086,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用同期匹配的最终出水体积与“Total nitrogen to surface water”实测浓度计算排放质量，并保存单位换算和检测记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -3098,7 +3104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用同期匹配的最终出水体积与“Total phosphorus to surface water”实测浓度计算排放质量，并保存单位换算和检测记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -3116,7 +3122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用同期匹配的最终出水体积与“Total suspended solids to surface water”实测浓度计算排放质量，并保存单位换算和检测记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -3134,7 +3140,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Ammonia to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_air`
@@ -3152,7 +3158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用同期实测排气流量与物质浓度，或对实测活动量应用经核实的设备特定因子，逐物质计算“Hydrogen sulfide to air”质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格牛可食内脏
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_air`
@@ -3176,30 +3182,32 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `cattle_receiving` | 活牛、接收公用工程、合格转移、粪便与待宰圈废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; m3; kWh | 每批 | 完整研究期 | 活牛接收与验收范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_separation_inputs` | `slaughter_offal_separation` | 验收合格牛、分离线电力与工艺水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; kWh; m3 | 每批 | 完整研究期 | 屠宰、去内脏与可食内脏分离范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_separation_outputs` | `slaughter_offal_separation` | 胴体、共产品、器官中间流、残余物与屠宰废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; m3 | 每批 | 完整研究期 | 屠宰、去内脏与可食内脏分离范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_slaughter_air` | `slaughter_offal_separation` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 监测活动及重大变化时 | 完整研究期 | 屠宰、去内脏与可食内脏分离范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_preparation_inputs` | `offal_preparation` | 未修整器官输入、制备用电与清洗水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; kWh; m3 | 每批 | 完整研究期 | 按器官分别修整、清洗与检验范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_organ_components` | `offal_preparation` | 鲜器官组分、器官特定修整废物与清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; accepted_mass; rejected_mass; market_state; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; m3 | 每批 | 完整研究期 | 按器官分别修整、清洗与检验范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_conditioning_records` | `temperature_conditioning` | 鲜输入、冷藏输出、冷冻输出、冷系统公用工程与含水废物 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; market_state; mass; meter_reading; temperature; residence_time; drain_volume | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; kWh; m3 | 每批 | 完整研究期 | 条件性冷却与冻结范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_refrigerant_inventory` | `temperature_conditioning` | R717、R744 与 R290 补充和排放 | 经校准的现场记录、台账与检测记录 | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 每次维修事件及年度结算 | 完整研究期 | 条件性冷却与冻结范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_packaging_composition` | `packaging_storage_release` | 鲜、冷藏或冷冻器官组分输入 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; market_state; net_mass; composition_share | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_packaging_bom` | `packaging_storage_release` | 每个包装组件 | 经校准的现场记录、台账与检测记录 | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_packaging_release` | `packaging_storage_release` | 包装和储存用电及参考产品输出 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; market_state; output_net_mass; meter_reading; storage_duration; release_status | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; kWh | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_packaging_waste` | `packaging_storage_release` | 器官特定不合格品与每项包装废物 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; organ_identity; gross_mass; tare_mass; count; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_cleaning_inputs` | `cleaning_thermal_utilities` | 清洗用电、水、氢氧化钠与次氯酸钠 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; m3; kWh | 每个卫生周期 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_thermal_utility` | `cleaning_thermal_utilities` | 外购蒸汽、外购热水、天然气、柴油与液化石油气 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | MJ | 每个卫生周期及月度结算 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_cleaning_wastewater` | `cleaning_thermal_utilities` | 常规与高有机负荷清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | m3 | 每个卫生周期 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_combustion_releases` | `cleaning_thermal_utilities` | 每种具名场内燃烧排放 | 经校准的现场记录、台账与检测记录 | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 监测活动及报告期 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | 废水输入、电力、水与每种处理药剂 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; m3; kWh | 每日及每次批次分配 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | 回用水、下水道废水、筛渣、浮油与每种污泥 | 经校准的现场记录、台账与检测记录 | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg; m3 | 每日及每次发运 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_water_discharge` | `onsite_wastewater_treatment` | COD、BOD5、总氮、总磷与总悬浮固体排放 | 经校准的现场记录、台账与检测记录 | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 许可监测频率及重大变化时 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
-| `cp_wwtp_air` | `onsite_wastewater_treatment` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。 | kg | 监测活动及重大变化时 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_receiving_records` | `cattle_receiving` | 活牛、接收公用工程、合格转移、粪便与待宰圈废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; m3; kWh | 每批 | 完整研究期 | 活牛接收与验收范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_separation_inputs` | `slaughter_offal_separation` | 验收合格牛、分离线电力与工艺水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; kWh; m3 | 每批 | 完整研究期 | 屠宰、去内脏与可食内脏分离范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_separation_outputs` | `slaughter_offal_separation` | 胴体、共产品、器官中间流、残余物与屠宰废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; m3 | 每批 | 完整研究期 | 屠宰、去内脏与可食内脏分离范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_slaughter_air` | `slaughter_offal_separation` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 监测活动及重大变化时 | 完整研究期 | 屠宰、去内脏与可食内脏分离范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_preparation_inputs` | `offal_preparation` | 未修整器官输入、制备用电与清洗水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; mass; meter_id; opening_reading; closing_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; kWh; m3 | 每批 | 完整研究期 | 按器官分别修整、清洗与检验范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_organ_components` | `offal_preparation` | 鲜器官组分、器官特定修整废物与清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; accepted_mass; rejected_mass; market_state; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; m3 | 每批 | 完整研究期 | 按器官分别修整、清洗与检验范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_conditioning_records` | `temperature_conditioning` | 鲜输入、冷藏输出、冷冻输出、冷系统公用工程与含水废物 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; market_state; mass; meter_reading; temperature; residence_time; drain_volume | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; kWh; m3 | 每批 | 完整研究期 | 条件性冷却与冻结范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_refrigerant_inventory` | `temperature_conditioning` | R717、R744 与 R290 补充和排放 | 经校准的现场记录、台账与检测记录 | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 每次维修事件及年度结算 | 完整研究期 | 条件性冷却与冻结范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_packaging_composition` | `packaging_storage_release` | 鲜、冷藏或冷冻器官组分输入 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; organ_identity; market_state; net_mass; composition_share | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_packaging_bom` | `packaging_storage_release` | 每个包装组件 | 经校准的现场记录、台账与检测记录 | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_packaging_release` | `packaging_storage_release` | 包装和储存用电及参考产品输出 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; market_state; output_net_mass; meter_reading; storage_duration; release_status | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; kWh | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_packaging_waste` | `packaging_storage_release` | 器官特定不合格品与每项包装废物 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; row_id; organ_identity; gross_mass; tare_mass; count; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 每批 | 完整研究期 | 组成装配、包装、储存与放行范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_cleaning_inputs` | `cleaning_thermal_utilities` | 清洗用电、水、氢氧化钠与次氯酸钠 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; m3; kWh | 每个卫生周期 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_thermal_utility` | `cleaning_thermal_utilities` | 外购蒸汽、外购热水、天然气、柴油与液化石油气 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | MJ | 每个卫生周期及月度结算 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_cleaning_wastewater` | `cleaning_thermal_utilities` | 常规与高有机负荷清洗废水 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | m3 | 每个卫生周期 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_combustion_releases` | `cleaning_thermal_utilities` | 每种具名场内燃烧排放 | 经校准的现场记录、台账与检测记录 | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 监测活动及报告期 | 完整研究期 | 清洗、消毒与场内热力公用工程范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | 废水输入、电力、水与每种处理药剂 | 经校准的现场记录、台账与检测记录 | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; m3; kWh | 每日及每次批次分配 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | 回用水、下水道废水、筛渣、浮油与每种污泥 | 经校准的现场记录、台账与检测记录 | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg; m3 | 每日及每次发运 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_water_discharge` | `onsite_wastewater_treatment` | COD、BOD5、总氮、总磷与总悬浮固体排放 | 经校准的现场记录、台账与检测记录 | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 许可监测频率及重大变化时 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
+| `cp_wwtp_air` | `onsite_wastewater_treatment` | 氨与硫化氢直接空气排放 | 经校准的现场记录、台账与检测记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 将每项原子交换与批次、仪表、库存、检测或去向记录关联，并完成独立对账。每个 row_id 独立汇总一次；共享量只按有文件记录的驱动因素分配，不得合并不同交换 | kg | 监测活动及重大变化时 | 完整研究期 | 场内牛内脏废水处理范围内的实际设备、作业区或排放点 | 每 1 kg 参考流 | 校准证明；原始记录；去向或质量证据；对账与计算复核 |
 
 ### 计算规则
 

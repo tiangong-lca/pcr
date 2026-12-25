@@ -33,11 +33,11 @@ Floor-covering carpets, hand-tufted finished articles, woven pile and chenille f
 | How much | 1 kg net mass of conforming factory-gate fabric, excluding transport packaging. |
 | How well | Meets the declared fibre composition, backing construction, pile form, mass per area, usable width, finish specification, and quality grade. |
 | How long or cycle | One production campaign or reporting period represented by the foreground records. |
-| reference_flow_link | The functional unit is realized by the single verified reference product flow below. |
+| reference_flow_link | `final_tufted_fabric_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tufted textile fabrics, other than carpets `e9861e6a-cfb3-4e5f-8f40-e3990c2eb7fa` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Floor-covering carpets, hand-tufted finished articles, woven pile and chenille f
 | Required qualifiers | fibre composition by mass; pile yarn construction; primary-backing material; loop/cut/mixed pile; pile height and density; mass per area; usable width; greige/dyed/printed/finished state; chemical finish; backing or lamination system; quality grade; production geography; reporting period; net-product moisture or conditioning basis; packaging exclusion from reference mass |
 
 When constructing a foreground data package, every `Required qualifiers` item shall be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The functional unit is realized by the single verified reference product flow below.
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Pile yarn crosses the site boundary and is inserted through the primary backing.
 - Amount rule: measured lot mass issued to tufting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -117,7 +119,7 @@ Primary backing supports the inserted tufts and remains in the product. Record i
 - Amount rule: measured roll mass consumed by tufting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -132,7 +134,7 @@ Electricity powers the tufting machine and directly assigned auxiliaries. Use th
 - Amount rule: metered electricity consumed during applicable production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -147,7 +149,7 @@ Compressed air is recorded only where used by the tufting line. State delivery p
 - Amount rule: metered or engineering-metered compressed-air delivery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -170,7 +172,7 @@ Greige tufted fabric is the intermediate output before any declared downstream f
 - Amount rule: measured intermediate roll mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -187,7 +189,7 @@ Pile yarn offcuts and unrecoverable yarn ends leave the product system as a dist
 - Amount rule: measured waste-container mass attributable to the product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -202,7 +204,7 @@ Primary-backing trim is recorded separately because its material identity differ
 - Amount rule: measured backing-trim waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -219,7 +221,7 @@ Record direct fibre dust released to air after any capture system when the site 
 - Amount rule: measured or compliance-monitoring mass emitted after abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_records`
@@ -240,7 +242,7 @@ This intermediate enters only the declared mechanical-finishing route. Its lot i
 - Amount rule: measured mass entering mechanical finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_finishing_records`
@@ -255,7 +257,7 @@ Electricity powers shearing, brushing, raising, and other declared mechanical-fi
 - Amount rule: metered electricity for applicable mechanical-finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_finishing_records`
@@ -278,7 +280,7 @@ This intermediate records the mass after the declared mechanical finish and befo
 - Amount rule: measured output roll mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_finishing_records`
@@ -295,7 +297,7 @@ Textile trim removed during shearing or edge finishing is recorded by the actual
 - Amount rule: measured trim waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_finishing_records`
@@ -312,7 +314,7 @@ Record direct fibre dust emitted after capture when relevant to the active finis
 - Amount rule: measured or compliance-monitoring mass emitted after abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mechanical_finishing_records`
@@ -333,7 +335,7 @@ This intermediate enters only when the declared product is treated in an on-site
 - Amount rule: measured mass charged to wet processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -348,7 +350,7 @@ Process water entering pretreatment, dyeing, printing, washing, or finishing is 
 - Amount rule: metered fresh-water input to applicable wet-process batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -363,7 +365,7 @@ Electricity powers the declared wet-processing line and directly assigned pumps,
 - Amount rule: metered electricity for applicable wet-process operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -378,7 +380,7 @@ Purchased or centrally generated steam used for heating and drying is recorded s
 - Amount rule: metered steam energy delivered to applicable wet-process operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -393,7 +395,7 @@ Sodium hydroxide is recorded only when the approved recipe uses it for pretreatm
 - Amount rule: weighed or invoiced formulation mass issued to the applicable recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -408,7 +410,7 @@ Hydrogen peroxide is recorded only when the approved route uses peroxide bleachi
 - Amount rule: weighed or invoiced formulation mass issued to the applicable recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -423,7 +425,7 @@ Acetic acid is recorded only when used for pH adjustment or neutralisation. Reco
 - Amount rule: weighed or invoiced formulation mass issued to the applicable recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -446,7 +448,7 @@ This intermediate records the product mass after all declared wet processing and
 - Amount rule: measured dry or conditioned output roll mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -463,7 +465,7 @@ Wastewater leaving wet processing is recorded at the handoff to on-site or off-s
 - Amount rule: metered wastewater discharged from applicable wet-process operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -478,7 +480,7 @@ Treatment sludge attributable to the wet-processing route is a separate waste ex
 - Amount rule: measured sludge mass with recorded dry-solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_records`
@@ -501,7 +503,7 @@ This intermediate enters when the product receives a binder, coating, or seconda
 - Amount rule: measured mass entering coating or lamination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -516,7 +518,7 @@ Styrene-butadiene latex is recorded only when the approved backing formulation u
 - Amount rule: weighed or metered wet formulation mass applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -531,7 +533,7 @@ Acrylic latex is recorded only when the approved backing formulation uses it. Ke
 - Amount rule: weighed or metered wet formulation mass applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -546,7 +548,7 @@ Secondary backing is recorded only where laminated to the tufted fabric. Declare
 - Amount rule: measured secondary-backing roll mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -561,7 +563,7 @@ Electricity powers coating, lamination, ventilation, and directly assigned auxil
 - Amount rule: metered electricity for applicable backing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -576,7 +578,7 @@ Natural gas is recorded only where directly combusted for drying or curing. Do n
 - Amount rule: metered lower-heating-value fuel energy consumed by applicable backing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -599,7 +601,7 @@ This intermediate records the fabric after coating, curing, or lamination. Recon
 - Amount rule: measured conditioned output roll mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -616,7 +618,7 @@ Unapplied, off-specification, or captured coating formulation is recorded as a d
 - Amount rule: measured coating waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -631,7 +633,7 @@ Secondary-backing edge trim is recorded separately from coating waste because it
 - Amount rule: measured secondary-backing trim mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_records`
@@ -654,7 +656,7 @@ The final intermediate enters inspection and shipment preparation. Its lot shall
 - Amount rule: measured mass entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -669,7 +671,7 @@ The cardboard core is recorded when the fabric is shipped on a roll. Keep its ma
 - Amount rule: measured or supplier-specified core mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -684,7 +686,7 @@ LDPE film is recorded only where used to protect the shipment. Declare thickness
 - Amount rule: measured film mass issued to the product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -699,7 +701,7 @@ Electricity powers inspection tables, rolling, cutting, and directly assigned pa
 - Amount rule: metered or documented equipment electricity during applicable production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -717,12 +719,14 @@ Electricity powers inspection tables, rolling, cutting, and directly assigned pa
 
 This is the single declared factory-gate reference product. Its net fabric mass excludes roll cores, film, pallets, and other transport packaging.
 
+Output measurement — measured net conforming product mass equal to the declared 1 kg reference amount.
+
 - Selected flow: Tufted textile fabrics, other than carpets `e9861e6a-cfb3-4e5f-8f40-e3990c2eb7fa`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net conforming product mass equal to the declared 1 kg reference amount
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -739,7 +743,7 @@ Final edge trim and rejected cut sections are recorded by actual fabric composit
 - Amount rule: measured final textile waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -754,7 +758,7 @@ Cardboard discarded during shipment preparation is recorded separately from text
 - Amount rule: measured discarded cardboard mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -769,7 +773,7 @@ LDPE film discarded during shipment preparation is recorded separately from card
 - Amount rule: measured discarded LDPE film mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final conforming fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -788,15 +792,17 @@ LDPE film discarded during shipment preparation is recorded separately from card
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_tufting_records` | tuft_insertion | Each atomic material, utility, intermediate, waste, and relevant air-emission exchange | lot issue/return records; meters; production log; waste ticket; emission record | lot id; flow identity; quantity; unit; timestamp; machine; product output; destination; measurement basis | calibrated scales and meters, ERP issue/return records, and compliance monitoring | native recorded unit | per lot or continuous meter with lot allocation | representative reporting period covering normal operation | all tufting equipment producing the declared product | sum each atomic exchange and divide by net conforming final product mass; exclude internal transfers from site-boundary totals | calibration certificates; meter extracts; ERP records; waste tickets; route log |
-| `cp_mechanical_finishing_records` | mechanical_finishing | Each atomic intermediate, electricity, waste, and relevant air-emission exchange | roll record; submeter; production log; waste ticket; emission record | lot id; active operation; flow identity; quantity; unit; runtime; output mass; destination | calibrated scales, line submeters, and production records | native recorded unit | per lot or production campaign | representative reporting period covering the active route | all mechanical-finishing equipment used by the declared product | aggregate only active operations and normalize each exchange to net conforming final product mass | calibration certificates; meter extracts; route log; waste tickets |
-| `cp_wet_processing_records` | wet_processing | Each atomic material, chemical, water, energy, wastewater, sludge, and relevant emission exchange | batch recipe; dosing record; meter; laboratory result; waste ticket | lot id; recipe chemical identity; supplied concentration; mass; water; electricity; steam; wastewater; pH; temperature; pollutant result; output mass | calibrated dosing, utility and effluent meters supported by recipe and laboratory records | native recorded unit | per batch and continuous monitoring where applicable | representative reporting period covering normal and abnormal batches | all on-site wet-process and directly associated treatment units | keep each chemical and utility separate; aggregate by route and normalize to net conforming final product mass | calibration; recipe approval; SDS/TDS; meter extracts; laboratory QA/QC; treatment records |
-| `cp_backing_records` | back_coating_lamination | Each atomic fabric, binder, backing, energy, waste, and relevant emission exchange | formulation batch; roll issue; meter; production log; waste ticket | lot id; binder grade; wet mass; solids; backing identity; energy; oven settings; output mass; waste destination | calibrated scales, formulation tanks, line meters, and production records | native recorded unit | per formulation batch or production lot | representative reporting period covering the active backing route | all coating, curing, and lamination equipment used by the declared product | reconcile wet formulation, solids, backing mass, output, waste, and measured emissions per net final product mass | calibration; formulation approval; SDS/TDS; meter extracts; production and waste records |
-| `cp_packaging_records` | inspection_packaging | Each atomic product, packaging, electricity, and waste exchange | finished-goods ticket; packaging issue; meter; waste ticket | product lot; net fabric mass; gross shipment mass; core mass; film mass; electricity; waste mass; quality disposition | calibrated final scale, ERP packaging issue, line meter, and inspection record | native recorded unit | per finished lot | representative reporting period | all final inspection and shipment-preparation equipment | separate net product from packaging; aggregate each component and normalize to 1 kg net conforming fabric | scale calibration; finished-goods ticket; packaging specification; inspection and waste records |
+| `cp_tufting_records` | tuft_insertion | Each atomic material, utility, intermediate, waste, and relevant air-emission exchange | lot issue/return records; meters; production log; waste ticket; emission record | lot id; flow identity; quantity; unit; timestamp; machine; product output; destination; measurement basis | calibrated scales and meters, ERP issue/return records, and compliance monitoring. sum each atomic exchange and divide by net conforming final product mass; exclude internal transfers from site-boundary totals | native recorded unit | per lot or continuous meter with lot allocation | representative reporting period covering normal operation | all tufting equipment producing the declared product | per 1 kg reference flow | calibration certificates; meter extracts; ERP records; waste tickets; route log |
+| `cp_mechanical_finishing_records` | mechanical_finishing | Each atomic intermediate, electricity, waste, and relevant air-emission exchange | roll record; submeter; production log; waste ticket; emission record | lot id; active operation; flow identity; quantity; unit; runtime; output mass; destination | calibrated scales, line submeters, and production records. aggregate only active operations and normalize each exchange to net conforming final product mass | native recorded unit | per lot or production campaign | representative reporting period covering the active route | all mechanical-finishing equipment used by the declared product | per 1 kg reference flow | calibration certificates; meter extracts; route log; waste tickets |
+| `cp_wet_processing_records` | wet_processing | Each atomic material, chemical, water, energy, wastewater, sludge, and relevant emission exchange | batch recipe; dosing record; meter; laboratory result; waste ticket | lot id; recipe chemical identity; supplied concentration; mass; water; electricity; steam; wastewater; pH; temperature; pollutant result; output mass | calibrated dosing, utility and effluent meters supported by recipe and laboratory records. keep each chemical and utility separate; aggregate by route and normalize to net conforming final product mass | native recorded unit | per batch and continuous monitoring where applicable | representative reporting period covering normal and abnormal batches | all on-site wet-process and directly associated treatment units | per 1 kg reference flow | calibration; recipe approval; SDS/TDS; meter extracts; laboratory QA/QC; treatment records |
+| `cp_backing_records` | back_coating_lamination | Each atomic fabric, binder, backing, energy, waste, and relevant emission exchange | formulation batch; roll issue; meter; production log; waste ticket | lot id; binder grade; wet mass; solids; backing identity; energy; oven settings; output mass; waste destination | calibrated scales, formulation tanks, line meters, and production records. reconcile wet formulation, solids, backing mass, output, waste, and measured emissions per net final product mass | native recorded unit | per formulation batch or production lot | representative reporting period covering the active backing route | all coating, curing, and lamination equipment used by the declared product | per 1 kg reference flow | calibration; formulation approval; SDS/TDS; meter extracts; production and waste records |
+| `cp_packaging_records` | inspection_packaging | Each atomic product, packaging, electricity, and waste exchange | finished-goods ticket; packaging issue; meter; waste ticket | product lot; net fabric mass; gross shipment mass; core mass; film mass; electricity; waste mass; quality disposition | calibrated final scale, ERP packaging issue, line meter, and inspection record. separate net product from packaging; aggregate each component and normalize to 1 kg net conforming fabric | native recorded unit | per finished lot | representative reporting period | all final inspection and shipment-preparation equipment | per 1 kg reference flow | scale calibration; finished-goods ticket; packaging specification; inspection and waste records |
 
 ### Calculation Rules
 

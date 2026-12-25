@@ -108,7 +108,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -126,7 +126,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -146,7 +146,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -164,7 +164,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -182,7 +182,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -200,7 +200,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -218,7 +218,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -238,7 +238,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -258,7 +258,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -278,7 +278,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -298,7 +298,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -318,7 +318,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -338,13 +338,13 @@ process_inventory:
           flow_ref:
             uuid: "fc64e9b7-ebef-47f8-a44c-25b47d5a3a32"
           property_unit: "Mass / kg"
-          description: "inclusion_condition: One declared peripheral model per dataset; one physical finished product exchange, never a mix of device functions."
+          description: "inclusion_condition: One declared peripheral model per dataset; one physical finished product exchange, never a mix of device functions. Output measurement — 1 kg accepted net finished-device output; supplied battery and integral cable included, retail carton excluded."
           amount:
-            expression: "1 kg accepted net finished-device output; supplied battery and integral cable included, retail carton excluded."
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -365,7 +365,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net accepted finished devices of the declared model"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -392,12 +392,12 @@ dataset_production:
       flow_role: "Components, electricity, accepted output and board waste"
       record_type: "BOM; stock ledger; meter; test log; waste transfer"
       raw_fields: "model; part_id; issued/returned counts; kg/item; opening/closing stocks; meter readings; test time; accepted count/net mass; rejected count; waste kg; supplier boundary"
-      collection_method: "Weigh representative parts with calibrated balance; reconcile material ledger, accepted-device tests and waste tickets; submeter electricity"
+      collection_method: "Weigh representative parts with calibrated balance; reconcile material ledger, accepted-device tests and waste tickets; submeter electricity. Sum net consumption and attributable energy over same period; divide by accepted net output kg"
       unit: "kg; item; kWh; station-hour"
       frequency: "Each production lot; meter at shift boundaries"
       temporal_coverage: "Declare consecutive production period covering normal load, changeovers and rejects; justify representativeness"
       site_scope: "Named assembly site and declared model revision"
-      aggregation_rule: "Sum net consumption and attributable energy over same period; divide by accepted net output kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; invoices; BOM revision; acceptance tests; meter logs; supplier declarations; waste tickets"
   calculation_rules:
     - id: normalize
@@ -471,7 +471,7 @@ data_sources:
     used_for: "Boundary disclosure, activity data quality, allocation hierarchy and reporting. Carbon-accounting source, not a claim of full LCA conformance."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0934537581bdfed33443cacece7bc1e9deaa094e1878b9cbdc53210841496f09"
+  source_sha256: "sha256:f21fca37d1491473702c2815f14a5751f5ceb333fa0032c43e7da171f09dca56"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_3943"
@@ -522,16 +522,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_14929"
+    - unit_id: "normative_14438"
       family: "allocation"
       span:
         start:
-          offset: 14929
-          line: 304
+          offset: 14438
+          line: 306
           column: 1
         end:
-          offset: 15749
-          line: 311
+          offset: 15258
+          line: 313
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_shared | assembly | Separate model-specific operations by submetering or engineering records. For remaining common loads, use a demonstrated physical driver such as measured test-station time; use economic allocation only when physical relationships cannot be justified, with sensitivity and rationale disclosed. | `ghg-protocol-product-standard-2011` |\n| allocation_recycling | assembly | Use a disclosed recycled-content convention for linked material datasets and manufacturing scrap. Keep treatment and recovery burdens explicit; do not automatically subtract hypothetical virgin-material credits from assembly electricity or component quantities. | `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -550,12 +550,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 14929
-              line: 304
+              offset: 14438
+              line: 306
               column: 1
             end:
-              offset: 14969
-              line: 304
+              offset: 14478
+              line: 306
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -570,16 +570,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18409"
+    - unit_id: "normative_18085"
       family: "validation"
       span:
         start:
-          offset: 18409
-          line: 334
+          offset: 18085
+          line: 338
           column: 1
         end:
-          offset: 19347
-          line: 342
+          offset: 19023
+          line: 346
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_identity | reference_product | Require one model, all reference qualifiers, accepted mass greater than zero and declared kg/item conversion. Reject cross-device comparisons based only on mass. |  |\n| validate_inventory | assembly | Every applicable exchange must be one physical flow with a resolved or explicitly unresolved identity. Demonstrate absence for conditional rows not used. Require complete BOM and stock/output/waste reconciliation; investigate discrepancies against documented instrument uncertainty rather than an invented tolerance. |  |\n| validate_boundary | dataset | Require upstream links, no component double counting and separate disclosure of gate-to-gate scope. A complete product footprint additionally requires downstream transport, use and end-of-life scenarios. | `logitech-carbon-impact-methodology` |\n\n"
       headings:
@@ -598,12 +598,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18409
-              line: 334
+              offset: 18085
+              line: 338
               column: 1
             end:
-              offset: 18431
-              line: 334
+              offset: 18107
+              line: 338
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -661,67 +661,67 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_shared"
       identity_kind: "explicit"
-      unit_id: "normative_14929"
+      unit_id: "normative_14438"
       source_span:
         start:
-          offset: 15042
-          line: 308
+          offset: 14551
+          line: 310
           column: 1
         end:
-          offset: 15408
-          line: 308
+          offset: 14917
+          line: 310
           column: 367
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_14929"
+      unit_id: "normative_14438"
       source_span:
         start:
-          offset: 15409
-          line: 309
+          offset: 14918
+          line: 311
           column: 1
         end:
-          offset: 15747
-          line: 309
+          offset: 15256
+          line: 311
           column: 339
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_18409"
+      unit_id: "normative_18085"
       source_span:
         start:
-          offset: 18504
-          line: 338
+          offset: 18180
+          line: 342
           column: 1
         end:
-          offset: 18712
-          line: 338
+          offset: 18388
+          line: 342
           column: 209
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_18409"
+      unit_id: "normative_18085"
       source_span:
         start:
-          offset: 18713
-          line: 339
+          offset: 18389
+          line: 343
           column: 1
         end:
-          offset: 19068
-          line: 339
+          offset: 18744
+          line: 343
           column: 356
     - pointer: "/validation_rules/2"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_18409"
+      unit_id: "normative_18085"
       source_span:
         start:
-          offset: 19069
-          line: 340
+          offset: 18745
+          line: 344
           column: 1
         end:
-          offset: 19345
-          line: 340
+          offset: 19021
+          line: 344
           column: 277
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -750,27 +750,27 @@ normative_context:
           column: 162
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_14929"
+      unit_id: "normative_14438"
       source_span:
         start:
-          offset: 14929
-          line: 304
+          offset: 14438
+          line: 306
           column: 1
         end:
-          offset: 14969
-          line: 304
+          offset: 14478
+          line: 306
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18409"
+      unit_id: "normative_18085"
       source_span:
         start:
-          offset: 18409
-          line: 334
+          offset: 18085
+          line: 338
           column: 1
         end:
-          offset: 18431
-          line: 334
+          offset: 18107
+          line: 338
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -779,5 +779,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0934537581bdfed33443cacece7bc1e9deaa094e1878b9cbdc53210841496f09"
-  generated_content_sha256: "sha256:bfbd12fd658f841cd5c0a84f7d29fe5b4a4e7d78522c2f06f01391a80468d1ba"
+    sha256: "sha256:f21fca37d1491473702c2815f14a5751f5ceb333fa0032c43e7da171f09dca56"
+  generated_content_sha256: "sha256:8aabb11a9c4ed1af6d9ac3b21cae1949316dc80a67371a5a2d8eacfd4f4618a4"

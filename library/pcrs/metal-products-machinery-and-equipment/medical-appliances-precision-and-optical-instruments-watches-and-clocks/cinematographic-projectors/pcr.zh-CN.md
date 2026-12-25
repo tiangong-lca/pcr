@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 完整放映机净质量 1 kg，不含销售包装 |
 | How well | 满足制造商声明的胶片规格、图像、胶片通道、灯源、声音系统、电气安全及功能验收准则 |
 | How long or cycle | 工厂大门处的一件成品；使用寿命和使用循环不属于本门到门参考 |
-| reference_flow_link | `projector_assembly_test_packaging` 的定量参考输出 |
+| reference_flow_link | `cinematographic_projector` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 电影放映机 `48b51d36-b781-4d3a-9c2d-305985200940` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 胶片规格和画幅格式；放映机技术；光源类型；额定电气输入；集成声音系统状态；产品净质量；销售包装纳入情况；制造地域；参考年份 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失必需限定信息即视为参考流定义不完整。
+
+产品及交付条件　`projector_assembly_test_packaging` 的定量参考输出
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以合格和报废批次数量乘以批次特定实测或供应商声明的单件质量，计算消耗质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完整且经测试的放映机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_component_mass`
@@ -114,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以合格和报废批次数量乘以批次特定实测或供应商声明的单件质量，计算消耗质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整且经测试的放映机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_component_mass`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据采购、领用、退回和报废记录计算安装及装配报废质量；只有在记录了替代光源架构时才允许为零。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 完整且经测试的放映机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_component_mass`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用分表数据，或使用有文件依据的因果驱动因素分配完整且已核对的区域电表；换算为 MJ 并归一化到合格输出。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完整且经测试的放映机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_electricity`
@@ -166,12 +168,14 @@ sync_with: pcr.en-US.md
 
 参考输出是通过所声明工厂验收和电影放映测试的完整放映机。销售包装前测量净质量。
 
+产出计量　依据合格净输出实测质量归一化后固定为 1 kg。
+
 - 选定流：电影放映机 `48b51d36-b781-4d3a-9c2d-305985200940`
 - 流属性/单位：质量 / kg
-- 数量规则：依据合格净输出实测质量归一化后固定为 1 kg。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：完整且经测试的放映机净质量 1 kg
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_reference_output`
@@ -195,12 +199,14 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_mass` | `projector_assembly_test_packaging` | objective_lens; electric_motor; xenon_arc_lamp | 采购、领用、退回、报废及质量记录 | part_id; supplier; lot; quantities; measured_or_supplier_unit_mass; specification | 按批次核对物料控制记录，并通过称量或供应商文件验证代表性单件质量。 | kg | 每批；按月汇总 | 至少 12 个代表月份或完整的较短生产期 | 生产所声明放映机的全部生产线 | 按组件汇总净消耗质量，再除以合格净输出质量。 | 台账、核对表、称量记录或供应商规格 |
-| `cp_assembly_electricity` | `projector_assembly_test_packaging` | assembly_electricity | 分表或已核对区域电表记录 | meter_id; readings; unit; production_time; test_time; allocation_driver; output_mass | 优先采用过程分表；否则核对区域电表并按所声明因果驱动因素分配。 | kWh and MJ | 每月和每个生产期 | 与组件和输出记录相同期间 | 所有纳入操作 | 扣除排除负荷，分配共用电量，换算 MJ，再除以输出质量。 | 电表台账、校准、核对和分配工作表 |
+| `cp_component_mass` | `projector_assembly_test_packaging` | objective_lens; electric_motor; xenon_arc_lamp | 采购、领用、退回、报废及质量记录 | part_id; supplier; lot; quantities; measured_or_supplier_unit_mass; specification | 按批次核对物料控制记录，并通过称量或供应商文件验证代表性单件质量。按组件汇总净消耗质量，再除以合格净输出质量。 | kg | 每批；按月汇总 | 至少 12 个代表月份或完整的较短生产期 | 生产所声明放映机的全部生产线 | 每 1 kg 参考流 | 台账、核对表、称量记录或供应商规格 |
+| `cp_assembly_electricity` | `projector_assembly_test_packaging` | assembly_electricity | 分表或已核对区域电表记录 | meter_id; readings; unit; production_time; test_time; allocation_driver; output_mass | 优先采用过程分表；否则核对区域电表并按所声明因果驱动因素分配。扣除排除负荷，分配共用电量，换算 MJ，再除以输出质量。 | kWh and MJ | 每月和每个生产期 | 与组件和输出记录相同期间 | 所有纳入操作 | 每 1 kg 参考流 | 电表台账、校准、核对和分配工作表 |
 | `cp_reference_output` | `projector_assembly_test_packaging` | cinematographic_projector | 成品、秤量和验收测试记录 | model; lot; film_gauge; light_source; sound_system; net_mass; test_result; reject_status | 包装前称量合格放映机，并将质量关联到通过的验收测试。 | kg | 每型号和批次 | 与投入相同期间 | 所有纳入生产线 | 汇总合格净质量；验收前排除有关产品。 | 经校准秤量记录和签署的验收测试记录 |
 
 ### 计算规则

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处 1 kg 合格完整机器质量 |
 | How well | 声明机器类型、消毒方式、额定处理能力、装载或搁架基准、热回收配置、电源和适用符合性声明 |
 | How long or cycle | 仅表征制造结果；为下游使用阶段建模报告设计寿命及额定全寿命循环次数或运行小时，但其不改变工厂大门参考数量 |
-| reference_flow_link | 一台完整机器等于其实测工厂大门产品净质量（kg）；本数据集乘以该质量即可代表一台机器 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 洗碟机，家用型除外 `d0b59cdb-1ced-4142-ad04-b9d6cbee1411` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 型号和产品族标识；主要预期用途；机器类型；固定搁架式或输送式配置；消毒方式；额定处理能力及其基准；适用时的搁架或输送带尺寸；电源；内置或外置增压加热器边界；热回收和热泵配置；适用时的制冷剂身份及工厂充注量；机器净质量；所含附件；制造场址和地理；生产期间；工厂大门包装状态；声明的使用寿命或额定全寿命负荷 |
 
 构建前景数据包时，`必需限定信息` 中的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　一台完整机器等于其实测工厂大门产品净质量（kg）；本数据集乘以该质量即可代表一台机器
 
 ## 4. 计量与单位规则
 
@@ -107,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格产品消耗量加可归属制造损失的实测或 BOM 核对质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -122,7 +124,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格产品消耗量加可归属制造损失的实测或 BOM 核对质量；Tiangong UUID 未解决
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -137,7 +139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：制造过程分表计量电力或按因果关系分配的共用电表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_records`
@@ -152,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于焊接和切割的修正计量体积或发票体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_gas_records`
@@ -167,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于二氧化碳保护的钢瓶库存变化或发票质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_gas_records`
@@ -186,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开制造过程的称量钢废料质量，扣除有记录的内部回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -207,7 +209,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应给归属表面清洗操作的计量用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -222,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测加入的氢氧化钠产品质量，并声明溶液浓度和产品状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -237,7 +239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清洗线分表计量电力或按因果关系分配的共用电表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_records`
@@ -256,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：表面清洗后送入下水道或处理的实测废水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -277,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与库存变化和废料核对的外购及安装管材质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -292,7 +294,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属产品的模塑组件所消耗树脂质量，包括实测成型损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -307,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在合格产品中的外购电动机 BOM 验证质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -322,7 +324,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在合格产品中的外购液体泵 BOM 验证质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -337,7 +339,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在合格产品中的外购电子控制单元 BOM 验证质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
@@ -352,7 +354,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配过程分表计量电力或按因果关系分配的共用电表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_records`
@@ -373,7 +375,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入合格产品的制冷剂净质量，并与钢瓶库存变化和回收制冷剂核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_charge_records`
@@ -388,7 +390,7 @@ sync_with: pcr.en-US.md
 - 数量规则：充注站分表计量电力或按因果关系分配的共用电表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_records`
@@ -409,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：产品归属的出厂测试供水计量质量，包括有记录的补水和冲洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_test_records`
@@ -424,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：受测机器和可归属测试设备消耗的分表计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_test_records`
@@ -443,7 +445,7 @@ sync_with: pcr.en-US.md
 - 数量规则：泄漏和功能测试后排入下水道或处理的实测测试水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_test_records`
@@ -464,7 +466,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在发运合格产品上的瓦楞纸箱称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -479,7 +481,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在发运合格产品上的 PE-LD 薄膜称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -494,7 +496,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的重复使用分配后，安装在发运产品上的可归属托盘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -509,7 +511,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装线分表计量电力或按因果关系分配的共用电表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_records`
@@ -523,12 +525,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越前景过程边界；按照下列采集协议取得其可归属数量，并按参考产品质量归一化。
 
+产出计量　合格放行产品净质量实测值；归一化后等于 1 kg。
+
 - 选定流：洗碟机，家用型除外 `d0b59cdb-1ced-4142-ad04-b9d6cbee1411`
 - 流属性/单位：Mass / kg
-- 数量规则：合格放行产品净质量实测值；归一化后等于 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格工厂大门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_product_records`
@@ -545,18 +549,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_records` | `metal_fabrication`, `surface_cleaning`, `component_assembly` | 外购材料、化学品和组件投入 | BOM、采购收据、库存台账、称量记录 | 身份；牌号/浓度；供应商；交付质量；库存；产品族归属；损失 | 核对 BOM、采购和库存；必要时称量组件 | kg | 每批，并每月核对 | 至少 12 个代表性月份或全部较短生产期 | 报告制造场址及归属供应商 | 汇总可归属消耗并除以合格产品质量 | 校准称量记录、供应商证书、库存核对、BOM 修订版 |
-| `cp_process_energy_records` | 所有前景过程 | 外购电力 | 分表、公用电表、设备日志 | 电表编号；起止读数；kWh；过程；运行小时；分配驱动因素 | 优先过程分表，否则以因果驱动因素分配最小共用电表 | kWh 和 MJ | 每批或每班，每月核对 | 至少 12 个代表性月份或全部较短生产期 | 报告制造场址 | 换算 MJ，汇总可归属能源并除以合格产品质量 | 电表校准、发票、分配表、异常日志 |
-| `cp_process_gas_records` | `metal_fabrication` | 焊接和切割气体 | 修正计量表、钢瓶台账、发票 | 身份；纯度；质量/体积；库存；温压基准；过程归属 | 将气体库存变化与制造操作核对 | kg 或 m3 | 每次换瓶或每批 | 与生产清单相同期间 | 报告制造场址 | 按身份汇总并按合格产品质量归一化 | 发票、钢瓶证书、称量或修正计量记录 |
-| `cp_waste_records` | `metal_fabrication` | 工业后钢废料 | 称量单、废物转移记录 | 身份；合金分选；净质量；日期；去向；处理；内部回用 | 称量每批出厂废料，仅扣除有记录的内部回用 | kg | 每次发运 | 与生产清单相同期间 | 报告制造场址 | 汇总跨界净废料并归一化 | 校准称量单、转移联单、回收商收据 |
-| `cp_water_wastewater_records` | `surface_cleaning` | 工艺用水和清洗废水 | 分表、储罐记录、处理转移记录 | 来源；读数；质量/体积；密度；排放路线；处理；组成 | 分别计量输入输出，并核对储量变化和留存水 | kg 或 m3 | 每批或每日 | 与表面清洗相同期间 | 报告制造场址 | 必要时按记录密度换算并归一化 | 仪表校准、化验或处理记录、转移联单 |
-| `cp_refrigerant_charge_records` | `refrigerant_charging` | R404A 工厂充注 | 充注秤、钢瓶台账 | 身份；钢瓶质量；充注设定；回收；报废；序列号/批次 | 充注前后称量并核对回收和不合格产品 | kg | 每次充注或每批 | 与适用型号生产相同期间 | 报告制造场址 | 合格产品净充注量除以合格产品质量 | 校准充注秤、制冷剂证书、检漏和回收日志 |
-| `cp_factory_test_records` | `factory_testing` | 测试用水、电力和废水 | 测试日志、专用计量表 | 序列号/批次；协议；水；电力；废水；重复；失败；留存水 | 记录每次验收和重复测试，纳入测试设备电力 | kg、kWh、MJ | 每台受测机器 | 与生产清单相同期间 | 报告制造场址 | 汇总合格批次全部测试并归一化 | 测试系统校准、放行记录、计量记录 |
-| `cp_packaging_records` | `final_packaging` | 瓦楞纸箱、PE-LD 薄膜和木托盘 | 包装 BOM、称量、采购/库存台账 | 身份；质量；用量；重复次数；破损；产品族归属 | 称量组件或验证供应商单位质量并核对库存 | kg | 每种配置并批次核对 | 与发运生产相同期间 | 报告制造场址 | 按声明托盘复用分配汇总包装并归一化 | 称量、供应商规范、包装 BOM、库存核对 |
+| `cp_material_component_records` | `metal_fabrication`, `surface_cleaning`, `component_assembly` | 外购材料、化学品和组件投入 | BOM、采购收据、库存台账、称量记录 | 身份；牌号/浓度；供应商；交付质量；库存；产品族归属；损失 | 核对 BOM、采购和库存；必要时称量组件。汇总可归属消耗并除以合格产品质量 | kg | 每批，并每月核对 | 至少 12 个代表性月份或全部较短生产期 | 报告制造场址及归属供应商 | 每 1 kg 参考流 | 校准称量记录、供应商证书、库存核对、BOM 修订版 |
+| `cp_process_energy_records` | 所有前景过程 | 外购电力 | 分表、公用电表、设备日志 | 电表编号；起止读数；kWh；过程；运行小时；分配驱动因素 | 优先过程分表，否则以因果驱动因素分配最小共用电表。换算 MJ，汇总可归属能源并除以合格产品质量 | kWh 和 MJ | 每批或每班，每月核对 | 至少 12 个代表性月份或全部较短生产期 | 报告制造场址 | 每 1 kg 参考流 | 电表校准、发票、分配表、异常日志 |
+| `cp_process_gas_records` | `metal_fabrication` | 焊接和切割气体 | 修正计量表、钢瓶台账、发票 | 身份；纯度；质量/体积；库存；温压基准；过程归属 | 将气体库存变化与制造操作核对。按身份汇总并按合格产品质量归一化 | kg 或 m3 | 每次换瓶或每批 | 与生产清单相同期间 | 报告制造场址 | 每 1 kg 参考流 | 发票、钢瓶证书、称量或修正计量记录 |
+| `cp_waste_records` | `metal_fabrication` | 工业后钢废料 | 称量单、废物转移记录 | 身份；合金分选；净质量；日期；去向；处理；内部回用 | 称量每批出厂废料，仅扣除有记录的内部回用。汇总跨界净废料并归一化 | kg | 每次发运 | 与生产清单相同期间 | 报告制造场址 | 每 1 kg 参考流 | 校准称量单、转移联单、回收商收据 |
+| `cp_water_wastewater_records` | `surface_cleaning` | 工艺用水和清洗废水 | 分表、储罐记录、处理转移记录 | 来源；读数；质量/体积；密度；排放路线；处理；组成 | 分别计量输入输出，并核对储量变化和留存水。必要时按记录密度换算并归一化 | kg 或 m3 | 每批或每日 | 与表面清洗相同期间 | 报告制造场址 | 每 1 kg 参考流 | 仪表校准、化验或处理记录、转移联单 |
+| `cp_refrigerant_charge_records` | `refrigerant_charging` | R404A 工厂充注 | 充注秤、钢瓶台账 | 身份；钢瓶质量；充注设定；回收；报废；序列号/批次 | 充注前后称量并核对回收和不合格产品。合格产品净充注量除以合格产品质量 | kg | 每次充注或每批 | 与适用型号生产相同期间 | 报告制造场址 | 每 1 kg 参考流 | 校准充注秤、制冷剂证书、检漏和回收日志 |
+| `cp_factory_test_records` | `factory_testing` | 测试用水、电力和废水 | 测试日志、专用计量表 | 序列号/批次；协议；水；电力；废水；重复；失败；留存水 | 记录每次验收和重复测试，纳入测试设备电力。汇总合格批次全部测试并归一化 | kg、kWh、MJ | 每台受测机器 | 与生产清单相同期间 | 报告制造场址 | 每 1 kg 参考流 | 测试系统校准、放行记录、计量记录 |
+| `cp_packaging_records` | `final_packaging` | 瓦楞纸箱、PE-LD 薄膜和木托盘 | 包装 BOM、称量、采购/库存台账 | 身份；质量；用量；重复次数；破损；产品族归属 | 称量组件或验证供应商单位质量并核对库存。按声明托盘复用分配汇总包装并归一化 | kg | 每种配置并批次核对 | 与发运生产相同期间 | 报告制造场址 | 每 1 kg 参考流 | 称量、供应商规范、包装 BOM、库存核对 |
 | `cp_finished_product_records` | `final_packaging` | 参考产品输出 | 校准成品秤、放行记录 | 型号；序列号/批次；净质量；附件；残留水；包装；符合性 | 在声明参考状态称量放行合格机器 | kg | 每型号/批次 | 与全部前景投入相同期间 | 报告制造场址 | 汇总合格净质量作为归一化分母 | 秤校准、放行证书、变异记录 |
 
 ### 计算规则

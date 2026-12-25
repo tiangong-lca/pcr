@@ -35,11 +35,11 @@ The category contains materially different formulations and heat-treatment route
 | How much | 1 kg net mass of quality-released finished article, excluding separate packaging |
 | How well | Meets the declared product-family specification for grade, dimensions, apparent density, electrical resistivity or conductivity, mechanical integrity, metal content, and attachment or surface state |
 | How long or cycle | One factory-gate production batch; no equal service life or duty cycle is implied, and comparative use claims require a separately defined performance- and lifetime-equivalent functional unit |
-| reference_flow_link | `reference_product` output from `machining_and_assembly` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product |
+| Reference amount | 1 |
 | Reference product flow | Finished electrical-carbon article (UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The category contains materially different formulations and heat-treatment route
 | Required qualifiers | product family; carbon or graphite grade; natural/artificial graphite and coke feedstock classes; binder system; metal type and mass fraction; graphitized or non-graphitized route; impregnation count; nominal dimensions; net finished mass; apparent density; declared electrical property and test method; attachment and surface state; recycled carbon content; manufacturing site and geography; reference year; packaging exclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `reference_product` output from `machining_and_assembly`
+
+Quantity basis — 1 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ Record purchased needle coke only for a formulation that actually uses it; retai
 - Amount rule: measured dry or as-received mass charged to accepted production lots, net of documented returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_material_mass`
@@ -122,7 +126,7 @@ Record purchased natural graphite powder only for grades that use it; do not sub
 - Amount rule: measured mass charged to accepted production lots on the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_material_mass`
@@ -137,7 +141,7 @@ Record purchased artificial graphite for brush, lamp-carbon, battery-carbon, or 
 - Amount rule: measured mass charged to accepted production lots on the declared grade and purity basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_material_mass`
@@ -152,7 +156,7 @@ Record carbon black only when it is a discrete purchased formulation input; decl
 - Amount rule: measured mass charged to accepted production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_material_mass`
@@ -167,7 +171,7 @@ Record coal-tar pitch used as a formulation binder separately from impregnation 
 - Amount rule: measured mass incorporated into accepted green-mix batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_material_mass`
@@ -182,7 +186,7 @@ Record thermosetting phenolic resin only for resin-bonded grades; retain formula
 - Amount rule: measured as-received resin mass charged to accepted production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_material_mass`
@@ -197,7 +201,7 @@ Record metallic copper powder only for metal-graphite formulations that use it; 
 - Amount rule: measured mass charged to accepted metal-graphite production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_material_mass`
@@ -212,7 +216,7 @@ Record purchased electricity used by milling, screening, mixing, conveying, pres
 - Amount rule: stage-submetered electricity or an auditable equipment-time allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -227,7 +231,7 @@ Record process water only when it crosses the boundary for mixing, forming, cool
 - Amount rule: measured net make-up water attributable to accepted production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -250,7 +254,7 @@ Record the net mass of accepted formed green article transferred to thermal cons
 - Amount rule: measured net accepted mass transferred after forming and before thermal consolidation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -267,7 +271,7 @@ Record collected solid carbonaceous dust leaving the forming process; material r
 - Amount rule: measured dust mass sent to external treatment or disposal, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbon_waste_mass`
@@ -282,7 +286,7 @@ Record discrete carbonaceous screening rejects and forming offcuts that leave th
 - Amount rule: measured offcut mass sent to external treatment or disposal, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbon_waste_mass`
@@ -305,7 +309,7 @@ Record the site-internal formed article entering the declared baking, carbonizat
 - Amount rule: measured mass loaded to the thermal cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -320,7 +324,7 @@ Record gaseous natural gas only when combusted for the declared thermal cycle; d
 - Amount rule: measured stage gas volume at declared temperature and pressure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_natural_gas`
@@ -335,7 +339,7 @@ Record purchased electricity used by furnaces, controls, ventilation, material h
 - Amount rule: stage-submetered electricity or an auditable equipment-time allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -358,7 +362,7 @@ Record the accepted baked, carbonized, sintered, or resin-cured article transfer
 - Amount rule: measured net accepted mass after the declared thermal cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -372,12 +376,14 @@ Record the accepted baked, carbonized, sintered, or resin-cured article transfer
 
 Record direct fossil carbon dioxide from on-site fuel combustion and process-carbon release attributable to this stage. Do not include upstream electricity emissions.
 
+Calculation — measured direct stack release or calculated from collected fuel and process-carbon records under `calc_direct_fossil_co2`.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: measured direct stack release or calculated from collected fuel and process-carbon records under `calc_direct_fossil_co2`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_fossil_co2`
@@ -398,7 +404,7 @@ Record the site-internal heat-treated article entering pressure or vacuum pitch 
 - Amount rule: measured mass loaded to all impregnation cycles attributable to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -413,7 +419,7 @@ Record coal-tar pitch consumed during impregnation separately from the original 
 - Amount rule: measured as-received mass consumed across all declared impregnation cycles, net of recovered pitch returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_impregnation_material_mass`
@@ -428,7 +434,7 @@ Record gaseous natural gas only when combusted for rebaking after impregnation.
 - Amount rule: measured rebaking-stage gas volume at declared temperature and pressure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_natural_gas`
@@ -443,7 +449,7 @@ Record electricity used by pitch handling, vacuum or pressure systems, rebaking 
 - Amount rule: stage-submetered electricity or an auditable equipment-time allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -466,7 +472,7 @@ Record accepted impregnated and rebaked article after all declared cycles.
 - Amount rule: measured net accepted mass after the last rebaking cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -480,12 +486,14 @@ Record accepted impregnated and rebaked article after all declared cycles.
 
 Record direct fossil carbon dioxide from rebaking fuel combustion and impregnating-pitch carbonization; exclude upstream electricity emissions.
 
+Calculation — measured direct stack release or calculated from collected fuel and process-carbon records under `calc_direct_fossil_co2`.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: measured direct stack release or calculated from collected fuel and process-carbon records under `calc_direct_fossil_co2`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_fossil_co2`
@@ -506,7 +514,7 @@ Record this internal transfer only when graphitization follows heat treatment wi
 - Amount rule: measured mass loaded to graphitization from the non-impregnated route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -521,7 +529,7 @@ Record this internal transfer only when graphitization follows pitch impregnatio
 - Amount rule: measured rebaked-article mass loaded to graphitization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -536,7 +544,7 @@ Record electrical energy used for resistance or direct Joule heating, furnace au
 - Amount rule: graphitization-stage submetered electricity or an auditable furnace-batch allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -559,7 +567,7 @@ Record the accepted graphitized blank transferred to machining and assembly.
 - Amount rule: measured net accepted mass after graphitization and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -584,7 +592,7 @@ Record this internal input only for routes that proceed from thermal consolidati
 - Amount rule: measured mass transferred to finishing from the non-impregnated, non-graphitized route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -599,7 +607,7 @@ Record this internal input only when the product is impregnated and rebaked but 
 - Amount rule: measured rebaked-article mass transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -614,7 +622,7 @@ Record this internal input only for graphitized products.
 - Amount rule: measured graphitized-article mass transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediate_mass`
@@ -629,7 +637,7 @@ Record copper lead or shunt wire only when it is supplied as part of the finishe
 - Amount rule: measured net wire mass incorporated into accepted finished articles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_mass`
@@ -644,7 +652,7 @@ Record purchased electricity used by sawing, turning, milling, drilling, grindin
 - Amount rule: stage-submetered electricity or an auditable equipment-time allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -659,7 +667,7 @@ Record process water only for wet machining, washing, or wet dust control; close
 - Amount rule: measured net make-up water attributable to accepted finished articles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -677,12 +685,14 @@ Record process water only for wet machining, washing, or wet dust control; close
 
 This is the reference product. Record net quality-released mass without removable packaging and preserve the declared product-family and performance qualifiers.
 
+Output measurement — exactly 1 kg net quality-released finished article as the normalization output.
+
 - Selected flow: Finished electrical-carbon article (UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net quality-released finished article as the normalization output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_reference_product_mass`
@@ -699,7 +709,7 @@ Record collected carbonaceous machining dust leaving the site for treatment or d
 - Amount rule: measured dust mass sent to external treatment or disposal, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbon_waste_mass`
@@ -714,7 +724,7 @@ Record discrete carbonaceous swarf and rejected machined offcuts leaving the sit
 - Amount rule: measured offcut mass sent to external treatment or disposal, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbon_waste_mass`
@@ -729,7 +739,7 @@ Record wastewater only when wet machining, washing, or wet dust control generate
 - Amount rule: measured wastewater volume transferred to on-site treatment, off-site treatment, or discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished electrical-carbon article
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -748,21 +758,23 @@ Record wastewater only when wet machining, washing, or wet dust control generate
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_purchased_material_mass` | `material_preparation_and_forming` | Purchased needle coke, natural graphite, artificial graphite, carbon black, coal-tar-pitch binder, phenolic resin, and copper powder | Scale tickets, batch recipes, inventory issues, supplier certificates | material identity; supplier; lot; gross mass; tare; net mass; moisture or solids; returned mass; accepted output lot | Reconcile calibrated scales and recipe issues to accepted production lots | kg | Each batch, aggregated monthly | At least 12 representative consecutive months or the complete campaign for campaign products | All production lines and shifts making the declared product | Sum net charged mass less documented same-process return; divide by net accepted reference-product mass | Scale calibration; signed batch record; supplier certificate; inventory reconciliation; mass-balance variance |
-| `cp_stage_electricity` | all foreground manufacturing processes | Purchased electricity by process stage | Utility meter and stage submeter records; furnace or equipment runtime where allocation is necessary | meter id; start/end readings; unit; process stage; batch; runtime; allocation driver; on-site generation; exported energy | Prefer stage submeters; otherwise allocate site electricity using auditable causal equipment or furnace records | kWh and MJ | Continuous or each batch, aggregated monthly | At least 12 representative consecutive months or the complete campaign | All included lines, utilities, and directly attributable controls | Subtract exported and unrelated electricity; convert kWh to MJ by 3.6; allocate and divide by net accepted reference-product mass | Meter calibration; utility invoices; submeter coverage map; allocation reconciliation |
-| `cp_process_water` | `material_preparation_and_forming`; `machining_and_assembly` | Process-water input and net closed-loop make-up | Calibrated water meters, tank records, or supplier invoices | meter id; volume or mass; temperature; density if converted; purpose; process; recirculation; blowdown; batch | Meter net water crossing the process boundary and reconcile recirculation | kg | Continuous or daily, aggregated monthly | At least 12 representative consecutive months or the complete campaign | All included wet forming, cooling, washing, machining, and dust-control operations | Convert only with documented density; exclude recirculated volume; divide net make-up by net accepted reference-product mass | Meter calibration; water balance; density record; invoice reconciliation |
-| `cp_internal_intermediate_mass` | all foreground manufacturing processes | Green, heat-treated, rebaked, and graphitized internal article transfers | Batch traveller, calibrated scale, production execution record | product family; lot; stage; gross mass; tare; accepted mass; reject mass; destination; cycle count | Weigh accepted internal transfers at each declared stage | kg | Each batch | Complete production campaign or representative 12-month period | Every included process stage | Sum accepted transfer mass by route and reconcile stage inputs, outputs, rejects, and work in progress | Scale calibration; batch genealogy; route reconciliation; signed release record |
-| `cp_carbon_waste_mass` | `material_preparation_and_forming`; `machining_and_assembly` | Carbon/graphite dust and offcuts leaving the site | Waste container scale ticket, manifest, internal return record | waste identity; composition; source stage; gross/tare/net mass; destination; treatment; internal return | Weigh each external waste movement and reconcile same-site return separately | kg | Each shipment, aggregated monthly | Same period as production data | All included dust collectors, screening rejects, offcuts, and machining rejects | Sum external net waste; exclude documented internal return; divide by net accepted reference-product mass | Scale ticket; waste manifest; composition evidence; internal return ledger; mass balance |
-| `cp_stage_natural_gas` | `thermal_consolidation`; `pitch_impregnation_and_rebaking` | Gaseous natural gas combusted by included furnaces | Stage gas meters, supplier invoices, furnace batch logs | meter id; volume; temperature; pressure; heating value; composition; furnace; batch; start/end readings | Prefer stage metering and reconcile to supplier totals | m3 | Each batch or continuous, aggregated monthly | At least 12 representative consecutive months or the complete campaign | All included thermal and rebaking furnaces | Sum volume at one declared reference condition; allocate by causal furnace record; divide by net accepted reference-product mass | Meter calibration; supplier statement; reference-condition conversion; invoice reconciliation |
-| `cp_impregnation_material_mass` | `pitch_impregnation_and_rebaking` | Coal-tar-pitch impregnant | Tank receipts, issue records, batch logs, recovery records | pitch grade; lot; gross input; recovered return; disposal; impregnation cycle; treated article mass | Reconcile pitch tank and batch records for all cycles | kg | Each impregnation batch | Complete included impregnation campaign | All impregnation and pitch-recovery systems serving the declared product | Sum purchased mass consumed net of documented same-process return; divide by net accepted reference-product mass | Tank calibration; supplier certificate; cycle log; pitch balance |
-| `cp_direct_fossil_co2` | `thermal_consolidation`; `pitch_impregnation_and_rebaking` | Direct fossil carbon dioxide | Validated stack measurement or fuel and process-carbon balance | stack flow and concentration or fuel volume; fuel carbon content; oxidation factor; pitch/resin carbon input; retained carbon; measured carbonaceous waste; period | Use validated direct measurement where representative; otherwise apply the documented site carbon-balance calculation | kg | Each test and monthly calculation | Same representative production period as activity data | All included stacks and fugitive capture points; exclude upstream supply emissions | Apply `calc_direct_fossil_co2`, allocate only by documented causal records, and divide by net accepted reference-product mass | Test report; instrument calibration; fuel certificate; carbon balance; independent reconciliation |
-| `cp_finishing_material_mass` | `machining_and_assembly` | Copper wire incorporated into finished articles | Bill of materials, issue records, finished-part weights | wire grade; alloy; insulation; gross issue; return; scrap; accepted articles; attachment method | Reconcile bill of materials and net issues to accepted finished lots | kg | Each batch, aggregated monthly | Complete campaign or representative 12-month period | All assembly lines for the declared product | Sum incorporated mass net of return and scrap; divide by net accepted reference-product mass | Supplier certificate; scale calibration; bill-of-material revision; issue-return reconciliation |
+| `cp_purchased_material_mass` | `material_preparation_and_forming` | Purchased needle coke, natural graphite, artificial graphite, carbon black, coal-tar-pitch binder, phenolic resin, and copper powder | Scale tickets, batch recipes, inventory issues, supplier certificates | material identity; supplier; lot; gross mass; tare; net mass; moisture or solids; returned mass; accepted output lot | Reconcile calibrated scales and recipe issues to accepted production lots. Sum net charged mass less documented same-process return; divide by net accepted reference-product mass | kg | Each batch, aggregated monthly | At least 12 representative consecutive months or the complete campaign for campaign products | All production lines and shifts making the declared product | per 1 kg reference flow | Scale calibration; signed batch record; supplier certificate; inventory reconciliation; mass-balance variance |
+| `cp_stage_electricity` | all foreground manufacturing processes | Purchased electricity by process stage | Utility meter and stage submeter records; furnace or equipment runtime where allocation is necessary | meter id; start/end readings; unit; process stage; batch; runtime; allocation driver; on-site generation; exported energy | Prefer stage submeters; otherwise allocate site electricity using auditable causal equipment or furnace records. Subtract exported and unrelated electricity; convert kWh to MJ by 3.6; allocate and divide by net accepted reference-product mass | kWh and MJ | Continuous or each batch, aggregated monthly | At least 12 representative consecutive months or the complete campaign | All included lines, utilities, and directly attributable controls | per 1 kg reference flow | Meter calibration; utility invoices; submeter coverage map; allocation reconciliation |
+| `cp_process_water` | `material_preparation_and_forming`; `machining_and_assembly` | Process-water input and net closed-loop make-up | Calibrated water meters, tank records, or supplier invoices | meter id; volume or mass; temperature; density if converted; purpose; process; recirculation; blowdown; batch | Meter net water crossing the process boundary and reconcile recirculation. Convert only with documented density; exclude recirculated volume; divide net make-up by net accepted reference-product mass | kg | Continuous or daily, aggregated monthly | At least 12 representative consecutive months or the complete campaign | All included wet forming, cooling, washing, machining, and dust-control operations | per 1 kg reference flow | Meter calibration; water balance; density record; invoice reconciliation |
+| `cp_internal_intermediate_mass` | all foreground manufacturing processes | Green, heat-treated, rebaked, and graphitized internal article transfers | Batch traveller, calibrated scale, production execution record | product family; lot; stage; gross mass; tare; accepted mass; reject mass; destination; cycle count | Weigh accepted internal transfers at each declared stage. Sum accepted transfer mass by route and reconcile stage inputs, outputs, rejects, and work in progress | kg | Each batch | Complete production campaign or representative 12-month period | Every included process stage | per 1 kg reference flow | Scale calibration; batch genealogy; route reconciliation; signed release record |
+| `cp_carbon_waste_mass` | `material_preparation_and_forming`; `machining_and_assembly` | Carbon/graphite dust and offcuts leaving the site | Waste container scale ticket, manifest, internal return record | waste identity; composition; source stage; gross/tare/net mass; destination; treatment; internal return | Weigh each external waste movement and reconcile same-site return separately. Sum external net waste; exclude documented internal return; divide by net accepted reference-product mass | kg | Each shipment, aggregated monthly | Same period as production data | All included dust collectors, screening rejects, offcuts, and machining rejects | per 1 kg reference flow | Scale ticket; waste manifest; composition evidence; internal return ledger; mass balance |
+| `cp_stage_natural_gas` | `thermal_consolidation`; `pitch_impregnation_and_rebaking` | Gaseous natural gas combusted by included furnaces | Stage gas meters, supplier invoices, furnace batch logs | meter id; volume; temperature; pressure; heating value; composition; furnace; batch; start/end readings | Prefer stage metering and reconcile to supplier totals. Sum volume at one declared reference condition; allocate by causal furnace record; divide by net accepted reference-product mass | m3 | Each batch or continuous, aggregated monthly | At least 12 representative consecutive months or the complete campaign | All included thermal and rebaking furnaces | per 1 kg reference flow | Meter calibration; supplier statement; reference-condition conversion; invoice reconciliation |
+| `cp_impregnation_material_mass` | `pitch_impregnation_and_rebaking` | Coal-tar-pitch impregnant | Tank receipts, issue records, batch logs, recovery records | pitch grade; lot; gross input; recovered return; disposal; impregnation cycle; treated article mass | Reconcile pitch tank and batch records for all cycles. Sum purchased mass consumed net of documented same-process return; divide by net accepted reference-product mass | kg | Each impregnation batch | Complete included impregnation campaign | All impregnation and pitch-recovery systems serving the declared product | per 1 kg reference flow | Tank calibration; supplier certificate; cycle log; pitch balance |
+| `cp_direct_fossil_co2` | `thermal_consolidation`; `pitch_impregnation_and_rebaking` | Direct fossil carbon dioxide | Validated stack measurement or fuel and process-carbon balance | stack flow and concentration or fuel volume; fuel carbon content; oxidation factor; pitch/resin carbon input; retained carbon; measured carbonaceous waste; period | Use validated direct measurement where representative; otherwise apply the documented site carbon-balance calculation. Apply `calc_direct_fossil_co2`, allocate only by documented causal records, and divide by net accepted reference-product mass | kg | Each test and monthly calculation | Same representative production period as activity data | All included stacks and fugitive capture points; exclude upstream supply emissions | per 1 kg reference flow | Test report; instrument calibration; fuel certificate; carbon balance; independent reconciliation |
+| `cp_finishing_material_mass` | `machining_and_assembly` | Copper wire incorporated into finished articles | Bill of materials, issue records, finished-part weights | wire grade; alloy; insulation; gross issue; return; scrap; accepted articles; attachment method | Reconcile bill of materials and net issues to accepted finished lots. Sum incorporated mass net of return and scrap; divide by net accepted reference-product mass | kg | Each batch, aggregated monthly | Complete campaign or representative 12-month period | All assembly lines for the declared product | per 1 kg reference flow | Supplier certificate; scale calibration; bill-of-material revision; issue-return reconciliation |
 | `cp_reference_product_mass` | `machining_and_assembly` | Quality-released finished product | Calibrated final scale and quality-release records | lot; product family; grade; gross mass; tare; net mass; rejects; packaging mass; release status | Weigh unpackaged accepted product and reconcile rejects and packaging separately | kg | Each released lot | Complete campaign or representative 12-month period | All included finishing and release lines | Sum net quality-released mass excluding removable packaging; set normalized output to exactly 1 kg | Scale calibration; quality certificate; packaging tare; batch reconciliation |
-| `cp_wastewater_volume` | `machining_and_assembly` | Wastewater from wet machining, washing, or wet dust control | Calibrated effluent meter, tank transfer, treatment record | volume; temperature; process origin; suspended carbon; treatment state; destination; sampling result | Meter at transfer to treatment or discharge and sample according to the site control plan | m3 | Continuous or each transfer, aggregated monthly | Same period as production data | All included wet-finishing discharge points | Sum process-attributable wastewater volume and divide by net accepted reference-product mass | Meter calibration; water balance; transfer record; analytical report; treatment receipt |
+| `cp_wastewater_volume` | `machining_and_assembly` | Wastewater from wet machining, washing, or wet dust control | Calibrated effluent meter, tank transfer, treatment record | volume; temperature; process origin; suspended carbon; treatment state; destination; sampling result | Meter at transfer to treatment or discharge and sample according to the site control plan. Sum process-attributable wastewater volume and divide by net accepted reference-product mass | m3 | Continuous or each transfer, aggregated monthly | Same period as production data | All included wet-finishing discharge points | per 1 kg reference flow | Meter calibration; water balance; transfer record; analytical report; treatment receipt |
 
 ### Calculation Rules
 

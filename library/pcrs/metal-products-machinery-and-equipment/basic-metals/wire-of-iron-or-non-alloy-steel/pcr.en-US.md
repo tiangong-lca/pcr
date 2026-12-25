@@ -33,11 +33,11 @@ The foreground boundary begins when wire rod is received at the wire-manufacturi
 | How much | 1,000 kg net mass of conforming unpackaged wire |
 | How well | The foreground data package declares nominal diameter and tolerance, steel grade or chemistry, mechanical condition, heat-treatment route, surface finish and coating material and coating mass where applicable |
 | How long or cycle | One released production lot at the manufacturing-site gate; no use-life function is claimed |
-| reference_flow_link | The reference flow is the net mass of `reference_product_wire` released from `wire_drawing_and_finishing` |
+| reference_flow_link | `reference_product_wire` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Steel Wire `62bb3717-f62c-43e0-baca-46a1e6f847c4`; exact CPC 41263 identity, with the declared grade, coating state, geography, technology and manufacturing-site gate supplied by foreground qualifiers |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground boundary begins when wire rod is received at the wire-manufacturi
 | Required qualifiers | manufacturing-site geography; reporting period; iron or non-alloy steel grade or chemistry; wire-rod origin and state; nominal diameter and tolerance; mechanical or tensile condition; dry or wet drawing; heat-treatment route or none; coating material and coating mass or uncoated; surface finish; technology; unpackaged gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the net mass of `reference_product_wire` released from `wire_drawing_and_finishing`
 
 ## 4. Measurement and Unit Rules
 
@@ -96,12 +98,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the qualified wire rod that enters the site foreground boundary. Keep grade, diameter, surface state, supplier and upstream dataset aligned with the finished-wire lot.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire.
+
 - Selected flow: Hot-rolled wire rod of iron or non-alloy steel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured received mass issued to production, adjusted only for documented opening and closing stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -111,12 +115,14 @@ Record the qualified wire rod that enters the site foreground boundary. Keep gra
 
 Record hydrochloric acid only when it crosses the boundary for the declared pickling route. Preserve supplied concentration and distinguish make-up from internally recirculated liquor.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots.
+
 - Selected flow: Hydrochloric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or transferred solution mass multiplied by its documented hydrochloric-acid mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -126,12 +132,14 @@ Record hydrochloric acid only when it crosses the boundary for the declared pick
 
 Record sulfuric acid only when it crosses the boundary for the declared pickling route. Preserve supplied concentration and distinguish make-up from internally recirculated liquor.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots.
+
 - Selected flow: Sulfuric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or transferred solution mass multiplied by its documented sulfuric-acid mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -141,12 +149,14 @@ Record sulfuric acid only when it crosses the boundary for the declared pickling
 
 Record fresh process water supplied to acid-bath make-up and post-pickling rinsing. Exclude water recirculated wholly inside the foreground boundary from external input totals.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for acid-pickled lots.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered fresh process-water mass attributable to pretreatment, or metered volume converted with a documented contemporaneous density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for acid-pickled lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy_meters`
@@ -156,12 +166,14 @@ Record fresh process water supplied to acid-bath make-up and post-pickling rinsi
 
 Record alternating-current electricity delivered to pretreatment equipment. The data package must declare supplier, geography, voltage, generation or supply technology and delivery boundary.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity for pretreatment, or documented allocation from a shared meter using operating time and rated load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_energy_meters`
@@ -181,12 +193,14 @@ Record alternating-current electricity delivered to pretreatment equipment. The 
 
 Record dry or dewatered iron-oxide scale removed from wire rod when it leaves the site for recovery or treatment. State moisture and contamination basis.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for lots generating separately recovered scale.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dispatched mass corrected to the declared dry or as-dispatched basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for lots generating separately recovered scale
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -196,12 +210,14 @@ Record dry or dewatered iron-oxide scale removed from wire rod when it leaves th
 
 Record spent hydrochloric pickling liquor when transferred outside the foreground boundary. Preserve acid and dissolved-metal concentration, water content and destination.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots.
+
 - Selected flow: Spent hydrochloric pickling liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or volume-and-density-calculated dispatched liquor mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -211,12 +227,14 @@ Record spent hydrochloric pickling liquor when transferred outside the foregroun
 
 Record spent sulfuric pickling liquor when transferred outside the foreground boundary. Preserve acid and dissolved-metal concentration, water content and destination.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots.
+
 - Selected flow: Spent sulfuric pickling liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or volume-and-density-calculated dispatched liquor mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -234,12 +252,14 @@ Record spent sulfuric pickling liquor when transferred outside the foreground bo
 
 Record alternating-current electricity delivered to drawing, cooling circulation, handling and finishing equipment. The data package must declare supplier, geography, voltage, technology and delivery boundary.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity for drawing and finishing, or documented allocation from a shared meter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_energy_meters`
@@ -249,12 +269,14 @@ Record alternating-current electricity delivered to drawing, cooling circulation
 
 Record calcium stearate only for lots using that dry-drawing lubricant. Do not substitute a generic lubricant category for the purchased substance.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots.
+
 - Selected flow: Calcium stearate
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased mass plus opening stock minus closing stock and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -264,12 +286,14 @@ Record calcium stearate only for lots using that dry-drawing lubricant. Do not s
 
 Record mineral-oil drawing lubricant only for lots using that wet-drawing medium. Preserve commercial formulation, oil content and water dilution separately.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots.
+
 - Selected flow: Mineral-oil wire-drawing lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: Neat lubricant purchased plus opening stock minus closing stock and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -279,12 +303,14 @@ Record mineral-oil drawing lubricant only for lots using that wet-drawing medium
 
 Record gaseous natural gas only when a fuel-fired annealing, patenting or other declared heat-treatment step is used. Preserve supply geography, furnace technology and reference-volume conditions.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered natural-gas volume attributable to the declared heat-treatment lots at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_fuel_and_emissions`
@@ -294,12 +320,14 @@ Record gaseous natural gas only when a fuel-fired annealing, patenting or other 
 
 Record alternating-current electricity only when electric heat treatment is used, separate from drawing electricity. Declare supplier, geography, voltage, technology and delivery boundary.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for electrically heat-treated lots.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electric-furnace electricity or documented allocation from a shared meter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for electrically heat-treated lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_energy_meters`
@@ -309,12 +337,14 @@ Record alternating-current electricity only when electric heat treatment is used
 
 Record zinc only for zinc-coated reference products. Reconcile zinc charged, returned, recovered, lost in ash and retained on saleable wire.
 
+Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire.
+
 - Selected flow: Zinc metal
 - Flow property / unit: Mass / kg
 - Amount rule: Zinc charged plus opening stock minus closing stock, documented returns and internally recovered zinc
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged zinc-coated finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -324,12 +354,14 @@ Record zinc only for zinc-coated reference products. Reconcile zinc charged, ret
 
 Record ammonium chloride only when it is a separately supplied constituent of the declared continuous-wire galvanising flux.
 
+Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent.
+
 - Selected flow: Ammonium Chloride `0d0e3c27-1f93-4dc1-80d0-392a3226cd4f`
 - Flow property / unit: Mass / kg
 - Amount rule: Supplied flux-salt mass multiplied by documented ammonium-chloride mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -339,12 +371,14 @@ Record ammonium chloride only when it is a separately supplied constituent of th
 
 Record zinc chloride only when it is a separately supplied constituent of the declared continuous-wire galvanising flux.
 
+Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent.
+
 - Selected flow: Zinc chloride `e5d10a05-c796-4974-9871-fad1bfb5ddb8`
 - Flow property / unit: Mass / kg
 - Amount rule: Supplied flux-salt mass multiplied by documented zinc-chloride mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -362,12 +396,14 @@ Record zinc chloride only when it is a separately supplied constituent of the de
 
 Record the net mass of saleable iron or non-alloy steel wire released after every declared drawing, heat-treatment, finishing and coating operation and before packaging.
 
+Output measurement — Verified net released mass of conforming unpackaged finished wire.
+
 - Selected flow: Steel Wire `62bb3717-f62c-43e0-baca-46a1e6f847c4`
 - Flow property / unit: Mass / kg
-- Amount rule: Verified net released mass of conforming unpackaged finished wire
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_material_records`
@@ -379,12 +415,14 @@ Record the net mass of saleable iron or non-alloy steel wire released after ever
 
 Record offcuts, wire breaks and rejected iron or non-alloy steel that leave the foreground boundary as scrap. Do not net external recycling credits into this mass.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire.
+
 - Selected flow: Waste steel wire `89e89b90-d82e-4631-b2ab-cd3c5986ca0e`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed scrap dispatched off site, adjusted for documented opening and closing scrap stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -394,12 +432,14 @@ Record offcuts, wire breaks and rejected iron or non-alloy steel that leave the 
 
 Record spent calcium-stearate lubricant that leaves the boundary for treatment or recovery, separately from metal scrap and other lubricants.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots.
+
 - Selected flow: Spent calcium-stearate wire-drawing lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dispatched waste mass on the declared contamination and moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -409,12 +449,14 @@ Record spent calcium-stearate lubricant that leaves the boundary for treatment o
 
 Record spent mineral-oil drawing lubricant that leaves the boundary for treatment or recovery, with water and metal contamination disclosed.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots.
+
 - Selected flow: Spent mineral-oil wire-drawing lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dispatched waste mass on the declared contamination and water-content basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -424,12 +466,14 @@ Record spent mineral-oil drawing lubricant that leaves the boundary for treatmen
 
 Record zinc ash removed from the galvanising bath when it leaves the boundary, with zinc content, moisture and recovery destination disclosed.
 
+Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire.
+
 - Selected flow: Zinc ash from continuous wire galvanising
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dispatched zinc-ash mass on the declared composition basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged zinc-coated finished wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -441,12 +485,14 @@ Record zinc ash removed from the galvanising bath when it leaves the boundary, w
 
 Record fossil carbon dioxide released from foreground natural-gas combustion for heat treatment. Prefer source-specific measurement; otherwise calculate transparently from collected fuel activity and documented carbon and oxidation factors.
 
+Source basis — per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured foreground stack mass or calculated fossil carbon-dioxide mass from collected natural-gas activity and documented factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment_fuel_and_emissions`
@@ -463,14 +509,16 @@ Record fossil carbon dioxide released from foreground natural-gas combustion for
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass_and_material_records` | `wire_rod_pretreatment`; `wire_drawing_and_finishing` | wire rod, product, acids, lubricants, zinc and flux salts | calibrated scales, purchase and issue records, stock records, certificates and production releases | lot id; material identity; grade or concentration; opening stock; receipts; returns; closing stock; released product mass; coating state | Reconcile each atomic material over the reporting period and link it to applicable production lots | kg and documented mass fraction | each receipt, issue, stock close and product release | Complete declared reporting period including all included lots | foreground wire-manufacturing site | Calculate consumed mass by substance, normalize each route to conforming released mass, then production-weight declared compatible lots | scale calibration; supplier certificate; stock reconciliation; lot traceability |
-| `cp_water_and_energy_meters` | `wire_rod_pretreatment`; `wire_drawing_and_finishing` | fresh process water and electricity | utility meters, submeters and invoices | meter id; start and end reading; unit; process scope; water density when volume is converted to mass; voltage; supplier; geography; technology; downtime; allocation driver | Read dedicated meters where available; otherwise reconcile the facility meter and document the causal allocation | kg and m3 for water; kWh and MJ for electricity | each billing or meter-reading interval | Complete declared reporting period | foreground site and identified shared services | Subtract documented non-process uses, convert water volume to mass only with a documented density, convert electricity units, allocate only unresolved shared use, and normalize by conforming route output | meter calibration or invoice reconciliation; density record; allocation worksheet; delivery qualifiers |
-| `cp_waste_records` | `wire_rod_pretreatment`; `wire_drawing_and_finishing` | scale, spent liquor, steel scrap, spent lubricants and zinc ash | scales, tank volume and density, waste manifests and stock records | waste identity; mass or volume; density; composition; moisture; opening and closing stock; destination; recovery or treatment code | Measure each waste stream separately at dispatch and retain composition basis | kg, m3 and kg/m3 where applicable | each dispatch and stock close | Complete declared reporting period | foreground site | Convert volume to mass only with contemporaneous density; reconcile stock and normalize by applicable route output | scale calibration; laboratory analysis where needed; signed manifest; destination evidence |
-| `cp_heat_treatment_fuel_and_emissions` | `wire_drawing_and_finishing` | natural gas and fossil carbon dioxide | gas meter, supplier statement, furnace log, stack measurement and approved factor record | meter readings; reference temperature and pressure; net calorific value; furnace and lot ids; measured carbon dioxide or factor identity; carbon content; oxidation factor | Link fuel to heat-treated lots and use direct emissions measurement where available; otherwise retain every input to the calculation | m3, MJ and kg | each meter interval and heat-treatment campaign | Complete declared reporting period for fuel-fired heat-treated lots | foreground furnaces within the site | Convert gas to declared reference conditions, calculate or aggregate fossil carbon dioxide, and normalize by conforming heat-treated output | meter calibration; supplier fuel statement; stack record or approved factor provenance; calculation worksheet |
+| `cp_mass_and_material_records` | `wire_rod_pretreatment`; `wire_drawing_and_finishing` | wire rod, product, acids, lubricants, zinc and flux salts | calibrated scales, purchase and issue records, stock records, certificates and production releases | lot id; material identity; grade or concentration; opening stock; receipts; returns; closing stock; released product mass; coating state | Reconcile each atomic material over the reporting period and link it to applicable production lots. Calculate consumed mass by substance, normalize each route to conforming released mass, then production-weight declared compatible lots | kg and documented mass fraction | each receipt, issue, stock close and product release | Complete declared reporting period including all included lots | foreground wire-manufacturing site | per 1000 kg reference flow | scale calibration; supplier certificate; stock reconciliation; lot traceability |
+| `cp_water_and_energy_meters` | `wire_rod_pretreatment`; `wire_drawing_and_finishing` | fresh process water and electricity | utility meters, submeters and invoices | meter id; start and end reading; unit; process scope; water density when volume is converted to mass; voltage; supplier; geography; technology; downtime; allocation driver | Read dedicated meters where available; otherwise reconcile the facility meter and document the causal allocation. Subtract documented non-process uses, convert water volume to mass only with a documented density, convert electricity units, allocate only unresolved shared use, and normalize by conforming route output | kg and m3 for water; kWh and MJ for electricity | each billing or meter-reading interval | Complete declared reporting period | foreground site and identified shared services | per 1000 kg reference flow | meter calibration or invoice reconciliation; density record; allocation worksheet; delivery qualifiers |
+| `cp_waste_records` | `wire_rod_pretreatment`; `wire_drawing_and_finishing` | scale, spent liquor, steel scrap, spent lubricants and zinc ash | scales, tank volume and density, waste manifests and stock records | waste identity; mass or volume; density; composition; moisture; opening and closing stock; destination; recovery or treatment code | Measure each waste stream separately at dispatch and retain composition basis. Convert volume to mass only with contemporaneous density; reconcile stock and normalize by applicable route output | kg, m3 and kg/m3 where applicable | each dispatch and stock close | Complete declared reporting period | foreground site | per 1000 kg reference flow | scale calibration; laboratory analysis where needed; signed manifest; destination evidence |
+| `cp_heat_treatment_fuel_and_emissions` | `wire_drawing_and_finishing` | natural gas and fossil carbon dioxide | gas meter, supplier statement, furnace log, stack measurement and approved factor record | meter readings; reference temperature and pressure; net calorific value; furnace and lot ids; measured carbon dioxide or factor identity; carbon content; oxidation factor | Link fuel to heat-treated lots and use direct emissions measurement where available; otherwise retain every input to the calculation. Convert gas to declared reference conditions, calculate or aggregate fossil carbon dioxide, and normalize by conforming heat-treated output | m3, MJ and kg | each meter interval and heat-treatment campaign | Complete declared reporting period for fuel-fired heat-treated lots | foreground furnaces within the site | per 1000 kg reference flow | meter calibration; supplier fuel statement; stack record or approved factor provenance; calculation worksheet |
 
 ### Calculation Rules
 

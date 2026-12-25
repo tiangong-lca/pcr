@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net water content of the representative 1.5 L single-use PET bottled-water product, excluding all packaging tare"
   how_well: "Meets the applicable chemical, microbiological, radiological and sensory requirements; source type, treatment train, carbonation state and package configuration are declared; package remains sealed and fit for sale"
   how_long_or_cycle: "One plant-gate release of the declared production lot; no storage life or use-stage service is claimed"
-  reference_flow_link: "The reference amount below realizes the functional unit on a net bottled-water mass basis; packaging quantities are separate inventory inputs normalized to that output"
+  reference_flow_link: "bottled_water_output"
 system_boundary:
   rules:
     - rule_id: sb_raw_water_to_gate
@@ -57,7 +57,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative datasets for raw-water supply, purchased electricity, steam and fuels, every chemical, PET preform or other bottle body, cap, label, carton, film, external waste treatment and any included inbound transport"
   disclosure: "Declare source type and location, legal product identity, treatment and carbonation route, source-to-filler transfer, line and site, reporting period, package configuration and tare, included conditional processes, allocation, omissions, upstream datasets, waste and wastewater routes, and all unresolved identities or data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg net bottled-water content"
+  reference_amount: "1"
   product_flow_ref:
     name: "Still prepared drinking water, not sweetened or flavoured, in one 1.5 L single-use PET bottle at bottling-plant gate"
     uuid: ""
@@ -190,7 +190,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -211,14 +211,14 @@ process_inventory:
           name: "Accepted raw water transferred to bottled-water production"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Accepted raw water is transferred as one measured intermediate to treatment or, when legally and technically justified, directly to filling."
+          description: "Accepted raw water is transferred as one measured intermediate to treatment or, when legally and technically justified, directly to filling. Source basis — per kg accepted raw-water transfer."
           amount:
             expression: "Matched intake and transfer meter or tank mass-balance quantity."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted raw-water transfer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_raw_water
@@ -238,14 +238,14 @@ process_inventory:
           name: "Accepted raw water transferred to bottled-water production"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the measured raw-water intermediate entering the declared treatment train."
+          description: "This is the measured raw-water intermediate entering the declared treatment train. Source basis — per kg treated-water output."
           amount:
             expression: "Treatment-feed meter quantity matched to the raw-water transfer record."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_treatment
@@ -257,14 +257,14 @@ process_inventory:
           name: "Grid electricity supplied to bottled-water treatment equipment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity powers pumping, filtration, ultraviolet, ozone generation, reverse osmosis and controls actually operated."
+          description: "Electricity powers pumping, filtration, ultraviolet, ozone generation, reverse osmosis and controls actually operated. Source basis — per kg treated-water output."
           amount:
             expression: "Submetered electricity or documented engineering allocation from a matched site meter."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_treatment
@@ -277,14 +277,14 @@ process_inventory:
           name: "Sodium hypochlorite solution for water treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium hypochlorite is recorded only when dosed in the declared prepared-water treatment route."
+          description: "Sodium hypochlorite is recorded only when dosed in the declared prepared-water treatment route. Source basis — per kg treated-water output."
           amount:
             expression: "As-used solution mass from batch dosing and concentration records."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -296,14 +296,14 @@ process_inventory:
           name: "Ozone supplied to bottled-water treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ozone supplied to water is a distinct conditional exchange and is not combined with chlorine or ultraviolet treatment."
+          description: "Ozone supplied to water is a distinct conditional exchange and is not combined with chlorine or ultraviolet treatment. Source basis — per kg treated-water output."
           amount:
             expression: "Generator output or dose calculated from validated concentration and treated-water flow."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -316,14 +316,14 @@ process_inventory:
           name: "Granular activated carbon for drinking-water treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Granular activated carbon is recorded separately when replaced or replenished in the actual treatment train."
+          description: "Granular activated carbon is recorded separately when replaced or replenished in the actual treatment train. Source basis — per kg treated-water output."
           amount:
             expression: "Issued mass amortized over the matched treated-water throughput between replacements."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -335,14 +335,14 @@ process_inventory:
           name: "Sodium hexametaphosphate for reverse-osmosis antiscaling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium hexametaphosphate is recorded only when it is the actual reverse-osmosis antiscalant; another formulation requires its own atomic card."
+          description: "Sodium hexametaphosphate is recorded only when it is the actual reverse-osmosis antiscalant; another formulation requires its own atomic card. Source basis — per kg reverse-osmosis permeate."
           amount:
             expression: "As-used mass calculated from solution issue, active concentration and dosing records."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reverse-osmosis permeate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -354,14 +354,14 @@ process_inventory:
           name: "Sodium hydroxide solution for bottled-water treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Treatment-grade sodium hydroxide is recorded only when dosed for pH adjustment or membrane cleaning assigned to this process."
+          description: "Treatment-grade sodium hydroxide is recorded only when dosed for pH adjustment or membrane cleaning assigned to this process. Source basis — per kg treated-water output."
           amount:
             expression: "As-used solution mass from issue and dosing records, with active concentration retained."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -373,14 +373,14 @@ process_inventory:
           name: "Hydrochloric acid solution for bottled-water treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Hydrochloric acid is a separate conditional exchange when used for treatment pH control or membrane maintenance assigned here."
+          description: "Hydrochloric acid is a separate conditional exchange when used for treatment pH control or membrane maintenance assigned here. Source basis — per kg treated-water output."
           amount:
             expression: "As-used solution mass from issue and dosing records, with active concentration retained."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -392,14 +392,14 @@ process_inventory:
           name: "Process water used for bottled-water treatment"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Backwash, rinse or make-up water not retained in the bottled product is measured separately from raw product water and cleaning water."
+          description: "Backwash, rinse or make-up water not retained in the bottled product is measured separately from raw product water and cleaning water. Source basis — per kg treated-water output."
           amount:
             expression: "Dedicated meter or validated cycle-volume calculation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_treatment
@@ -417,14 +417,14 @@ process_inventory:
           name: "Treated still drinking water for bottling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Release-ready still water is the measured intermediate supplied to carbonation or filling."
+          description: "Release-ready still water is the measured intermediate supplied to carbonation or filling. Source basis — per kg treated still-water output."
           amount:
             expression: "Calibrated transfer-meter quantity meeting the declared release specification."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg treated still-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_treatment
@@ -438,14 +438,14 @@ process_inventory:
           name: "Combined bottled-water treatment wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Filter backwash, reverse-osmosis concentrate and other treatment wastewater are aggregated only when they enter one measured combined treatment stream."
+          description: "Filter backwash, reverse-osmosis concentrate and other treatment wastewater are aggregated only when they enter one measured combined treatment stream. Source basis — per kg treated-water output."
           amount:
             expression: "Metered discharge or validated water balance for the combined treatment-wastewater header."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -457,14 +457,14 @@ process_inventory:
           name: "Dewatered sludge from bottled-water treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Settled or dewatered solids generated by the treatment train leave as one separately weighed waste."
+          description: "Settled or dewatered solids generated by the treatment train leave as one separately weighed waste. Source basis — per kg treated-water output."
           amount:
             expression: "Weighed wet mass with dry-solids fraction retained."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_treatment
@@ -476,14 +476,14 @@ process_inventory:
           name: "Spent drinking-water filter cartridge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Each discarded filter cartridge is recorded by mass and not combined with sludge or spent activated carbon."
+          description: "Each discarded filter cartridge is recorded by mass and not combined with sludge or spent activated carbon. Source basis — per kg treated-water output."
           amount:
             expression: "Weighed discarded cartridge mass allocated over matched treated-water throughput."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg treated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_treatment
@@ -501,14 +501,14 @@ process_inventory:
           name: "Treated still drinking water for bottling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Treated water enters this process only for a declared carbonated route."
+          description: "Treated water enters this process only for a declared carbonated route. Source basis — per kg carbonated-water output."
           amount:
             expression: "Calibrated carbonation-feed meter quantity."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg carbonated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carbonation
@@ -520,14 +520,14 @@ process_inventory:
           name: "Food-grade carbon dioxide for bottled-water carbonation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased or recovered food-grade carbon dioxide dosed into water is one separate product exchange."
+          description: "Purchased or recovered food-grade carbon dioxide dosed into water is one separate product exchange. Source basis — per kg carbonated-water output."
           amount:
             expression: "Supplier mass balance or calibrated mass-flow quantity dosed."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg carbonated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carbonation
@@ -540,14 +540,14 @@ process_inventory:
           name: "Grid electricity supplied to bottled-water carbonation equipment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for chilling, pumping and dosing is recorded separately from filling-line electricity."
+          description: "Electricity for chilling, pumping and dosing is recorded separately from filling-line electricity. Source basis — per kg carbonated-water output."
           amount:
             expression: "Submetered use or documented allocation from a matched utility meter."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg carbonated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carbonation
@@ -565,14 +565,14 @@ process_inventory:
           name: "Carbonated drinking water for bottling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Carbonated water is transferred as a measured intermediate to filling and is not merged with still water."
+          description: "Carbonated water is transferred as a measured intermediate to filling and is not merged with still water. Source basis — per kg carbonated-water output."
           amount:
             expression: "Calibrated transfer-meter quantity meeting declared carbon-dioxide specification."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg carbonated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carbonation
@@ -587,14 +587,14 @@ process_inventory:
           name: "Carbon dioxide from bottled-water carbonation to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Measured or balanced carbon dioxide not retained in product is reported as one direct air emission with origin disclosed."
+          description: "Measured or balanced carbon dioxide not retained in product is reported as one direct air emission with origin disclosed. Source basis — per kg carbonated-water output."
           amount:
             expression: "Carbon-dioxide input minus product retention and separately recovered quantity over the same period."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg carbonated-water output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_carbonation
@@ -616,7 +616,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -635,7 +635,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -654,7 +654,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -674,7 +674,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -693,7 +693,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -712,7 +712,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -730,7 +730,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -749,7 +749,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -769,7 +769,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -788,13 +788,13 @@ process_inventory:
           name: "Still prepared drinking water, not sweetened or flavoured, in one 1.5 L single-use PET bottle at bottling-plant gate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the singular reference product released in sealed 1.5 L PET bottles, measured on net water mass."
+          description: "This is the singular reference product released in sealed 1.5 L PET bottles, measured on net water mass. Output measurement — Net conforming water mass released after quality and packaging checks."
           amount:
-            expression: "Net conforming water mass released after quality and packaging checks."
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -815,7 +815,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -834,7 +834,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -854,7 +854,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -873,7 +873,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -892,7 +892,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -910,7 +910,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -929,7 +929,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -954,7 +954,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -974,7 +974,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per cleaning campaign attributable to declared output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -993,7 +993,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per cleaning campaign attributable to declared output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1012,7 +1012,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning campaign attributable to declared output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1031,7 +1031,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning campaign attributable to declared output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1044,13 +1044,13 @@ process_inventory:
           name: "Natural gas combusted for bottled-water cleaning heat"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas is included only when combusted on site to supply cleaning heat and is not combined with LPG or diesel."
+          description: "Natural gas is included only when combusted on site to supply cleaning heat and is not combined with LPG or diesel. Source basis — per cleaning campaign attributable to declared output."
           amount:
             expression: "Fuel-meter quantity assigned to delivered cleaning heat using documented boiler efficiency."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cleaning campaign attributable to declared output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1062,13 +1062,13 @@ process_inventory:
           name: "Liquefied petroleum gas combusted for bottled-water cleaning heat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "LPG is an alternative fuel card used only for the actual LPG-fired heat route."
+          description: "LPG is an alternative fuel card used only for the actual LPG-fired heat route. Source basis — per cleaning campaign attributable to declared output."
           amount:
             expression: "Tank or invoice mass assigned to cleaning heat using documented boiler efficiency."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cleaning campaign attributable to declared output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1080,13 +1080,13 @@ process_inventory:
           name: "Diesel fuel combusted for bottled-water cleaning heat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Diesel is recorded only when actually combusted for cleaning heat and is not merged with other fuels."
+          description: "Diesel is recorded only when actually combusted for cleaning heat and is not merged with other fuels. Source basis — per cleaning campaign attributable to declared output."
           amount:
             expression: "Tank or invoice mass assigned to cleaning heat using documented boiler efficiency."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cleaning campaign attributable to declared output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1112,7 +1112,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1131,7 +1131,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming bottled-water output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1145,13 +1145,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, from bottled-water cleaning heat to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct fossil carbon dioxide from on-site fuel combustion is reported separately from nitrogen oxides."
+          description: "Direct fossil carbon dioxide from on-site fuel combustion is reported separately from nitrogen oxides. Source basis — per fuel inventory attributable to cleaning heat."
           amount:
             expression: "Fuel-specific carbon balance from matched natural-gas, LPG or diesel records with biogenic carbon excluded."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per fuel inventory attributable to cleaning heat"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1163,13 +1163,13 @@ process_inventory:
           name: "Nitrogen oxides from bottled-water cleaning heat to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct nitrogen oxides from on-site fuel combustion are reported as one substance-specific air emission."
+          description: "Direct nitrogen oxides from on-site fuel combustion are reported as one substance-specific air emission. Source basis — per fuel inventory attributable to cleaning heat."
           amount:
             expression: "Stack measurement or disclosed fuel- and equipment-specific factor applied to matched fuel use."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per fuel inventory attributable to cleaning heat"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1185,14 +1185,14 @@ process_inventory:
           name: "Combined bottled-water plant process wastewater"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Measured treatment, filling and cleaning wastewater enters on-site treatment without hiding its source-stream records."
+          description: "Measured treatment, filling and cleaning wastewater enters on-site treatment without hiding its source-stream records. Source basis — per m3 wastewater treated."
           amount:
             expression: "Influent flow meter reconciled to the three generating streams."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -1204,14 +1204,14 @@ process_inventory:
           name: "Grid electricity supplied to bottled-water wastewater treatment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for pumping, aeration, dosing and dewatering is kept separate from production electricity."
+          description: "Electricity for pumping, aeration, dosing and dewatering is kept separate from production electricity. Source basis — per m3 wastewater treated."
           amount:
             expression: "Submetered use or documented equipment allocation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -1222,14 +1222,14 @@ process_inventory:
           name: "Ferric chloride solution for bottled-water wastewater treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ferric chloride is recorded only when dosed in the actual wastewater-treatment route."
+          description: "Ferric chloride is recorded only when dosed in the actual wastewater-treatment route. Source basis — per m3 wastewater treated."
           amount:
             expression: "As-used solution mass from issue, concentration and dosing records."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater
@@ -1246,14 +1246,14 @@ process_inventory:
           name: "Treated bottled-water plant effluent"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Treated effluent is measured at the treatment outlet before reuse, sewer transfer or discharge."
+          description: "Treated effluent is measured at the treatment outlet before reuse, sewer transfer or discharge. Source basis — per m3 wastewater treated."
           amount:
             expression: "Calibrated effluent-flow meter quantity by destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -1265,14 +1265,14 @@ process_inventory:
           name: "Dewatered sludge from bottled-water plant wastewater treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Sludge from on-site wastewater treatment is weighed separately from raw-water-treatment sludge."
+          description: "Sludge from on-site wastewater treatment is weighed separately from raw-water-treatment sludge. Source basis — per m3 wastewater treated."
           amount:
             expression: "Weighed wet mass with dry-solids fraction and destination retained."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -1283,14 +1283,14 @@ process_inventory:
           name: "Screenings from bottled-water plant wastewater treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Coarse solids removed from wastewater are recorded as a distinct waste stream."
+          description: "Coarse solids removed from wastewater are recorded as a distinct waste stream. Source basis — per m3 wastewater treated."
           amount:
             expression: "Weighed screenings with moisture basis and destination retained."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -1302,14 +1302,14 @@ process_inventory:
           name: "Chemical oxygen demand in treated effluent to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "COD discharged after treatment is reported separately from BOD and suspended solids."
+          description: "COD discharged after treatment is reported separately from BOD and suspended solids. Source basis — per m3 wastewater treated."
           amount:
             expression: "Flow-weighted COD concentration multiplied by matched effluent volume."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater
@@ -1320,14 +1320,14 @@ process_inventory:
           name: "Biochemical oxygen demand in treated effluent to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "BOD discharged after treatment is a separate measured water emission."
+          description: "BOD discharged after treatment is a separate measured water emission. Source basis — per m3 wastewater treated."
           amount:
             expression: "Flow-weighted BOD concentration multiplied by matched effluent volume."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater
@@ -1338,14 +1338,14 @@ process_inventory:
           name: "Total suspended solids in treated effluent to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total suspended solids discharged after treatment are reported separately from oxygen-demand indicators."
+          description: "Total suspended solids discharged after treatment are reported separately from oxygen-demand indicators. Source basis — per m3 wastewater treated."
           amount:
             expression: "Flow-weighted TSS concentration multiplied by matched effluent volume."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater
@@ -1356,14 +1356,14 @@ process_inventory:
           name: "Total nitrogen in treated effluent to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total nitrogen in treated effluent is one substance-specific direct emission."
+          description: "Total nitrogen in treated effluent is one substance-specific direct emission. Source basis — per m3 wastewater treated."
           amount:
             expression: "Flow-weighted total-nitrogen concentration multiplied by matched effluent volume."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater
@@ -1374,14 +1374,14 @@ process_inventory:
           name: "Total phosphorus in treated effluent to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total phosphorus in treated effluent is not combined with nitrogen or suspended solids."
+          description: "Total phosphorus in treated effluent is not combined with nitrogen or suspended solids. Source basis — per m3 wastewater treated."
           amount:
             expression: "Flow-weighted total-phosphorus concentration multiplied by matched effluent volume."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater
@@ -1423,72 +1423,72 @@ dataset_production:
       flow_role: "raw-water receipt and transfer"
       record_type: "meter, tank, source approval and quality-release records"
       raw_fields: "source identity; legal water type; opening/closing meter; tank level; accepted and rejected volume; test result; transfer quantity"
-      collection_method: "Calibrated intake and transfer meters reconciled to tank changes and release status"
+      collection_method: "Calibrated intake and transfer meters reconciled to tank changes and release status. Sum accepted source-specific quantity; keep rejected water and unexplained balance separate"
       unit: "kg; m3"
       frequency: "Each lot or daily, with monthly reconciliation"
       temporal_coverage: "At least 12 consecutive representative months or the complete campaign"
       site_scope: "Every source and bottling site in scope"
-      aggregation_rule: "Sum accepted source-specific quantity; keep rejected water and unexplained balance separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; source authorization; laboratory release record; balance reconciliation"
     - protocol_id: cp_water_treatment
       process_id: "water_treatment"
       flow_role: "treatment inputs, output and residuals"
       record_type: "submeter, dosing, batch, replacement and discharge records"
       raw_fields: "feed/output water; electricity; each chemical name, concentration and dose; process water; wastewater; sludge; filter count and mass"
-      collection_method: "Direct meters and issue records; calculate active or amortized mass only from collected fields"
+      collection_method: "Direct meters and issue records; calculate active or amortized mass only from collected fields. Preserve route totals, normalize by released treated water, and reconcile water balance"
       unit: "kg; m3; kWh"
       frequency: "Each batch or daily; replacements at event"
       temporal_coverage: "Same period as reference production"
       site_scope: "Each treatment train"
-      aggregation_rule: "Preserve route totals, normalize by released treated water, and reconcile water balance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; chemical certificate; batch sheet; maintenance and replacement log; laboratory release result"
     - protocol_id: cp_carbonation
       process_id: "carbonation"
       flow_role: "carbonation input, product and loss"
       record_type: "water and CO2 mass-flow, electricity and product test records"
       raw_fields: "water feed; CO2 input; electricity; product CO2; recovered CO2; vented CO2"
-      collection_method: "Calibrated mass flow and matched product testing"
+      collection_method: "Calibrated mass flow and matched product testing. Carbon balance by lot; do not mix still and carbonated production"
       unit: "kg; kWh"
       frequency: "Each lot, summarized monthly"
       temporal_coverage: "Same period as carbonated production"
       site_scope: "Each carbonation line"
-      aggregation_rule: "Carbon balance by lot; do not mix still and carbonated production"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; gas certificate; product release test; balance reconciliation"
     - protocol_id: cp_filling_packaging
       process_id: "filling_packaging"
       flow_role: "filling, packaging and line losses"
       record_type: "filler meter, production count, packaging issue, sampled weight, electricity, compressed air and reject records"
       raw_fields: "water feed; good and rejected units; net fill; preform, cap, label, carton and film issues; component weights; PET/cap/label/carton/film scrap; electricity; compressed air; wastewater"
-      collection_method: "Calibrated filler and utility meters, ERP issues, counted units and representative component weighing"
+      collection_method: "Calibrated filler and utility meters, ERP issues, counted units and representative component weighing. Net good water is denominator; preserve each component and waste stream separately"
       unit: "kg; item; kWh; Nm3; m3"
       frequency: "Each lot or shift, summarized monthly"
       temporal_coverage: "At least 12 representative months or complete campaign"
       site_scope: "Each package format and filling line"
-      aggregation_rule: "Net good water is denominator; preserve each component and waste stream separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Check-weigher verification; scale and meter calibration; material reconciliation; reject log; package specification"
     - protocol_id: cp_cleaning_sanitation
       process_id: "cleaning_sanitation"
       flow_role: "cleaning water, chemicals, energy, fuels and discharges"
       record_type: "CIP/container-washer cycle, utility, chemical issue, fuel and drain records"
       raw_fields: "cleaning water; NaOH; peracetic acid; electricity; steam; natural gas; LPG; diesel; wastewater; spent concentrate; cycle and line"
-      collection_method: "Automated cycle log and meters; issue records; calculate active mass and fuel emissions from collected quantities"
+      collection_method: "Automated cycle log and meters; issue records; calculate active mass and fuel emissions from collected quantities. Assign dedicated cycles directly and shared cycles by documented causal driver"
       unit: "m3; kg; kWh; MJ"
       frequency: "Every cleaning cycle, summarized monthly"
       temporal_coverage: "Same period as production"
       site_scope: "Each line, tank, filler and reusable-container washer in scope"
-      aggregation_rule: "Assign dedicated cycles directly and shared cycles by documented causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved sanitation programme; concentration verification; meter calibration; fuel invoice; discharge record"
     - protocol_id: cp_wastewater
       process_id: "wastewater_handling"
       flow_role: "influent, treatment inputs, effluent, sludge and emissions"
       record_type: "flow, laboratory, chemical issue, electricity, sludge and destination records"
       raw_fields: "source-stream and influent volume; electricity; ferric chloride; effluent volume; sludge; screenings; COD; BOD; TSS; total N; total P"
-      collection_method: "Calibrated flow meters, representative composite sampling, laboratory analysis, scales and issue records"
+      collection_method: "Calibrated flow meters, representative composite sampling, laboratory analysis, scales and issue records. Match concentration and flow periods, calculate each load separately and reconcile influent/effluent/residuals"
       unit: "m3; kg; kWh; mg/L"
       frequency: "Continuous flow; sampling at permit or risk-based frequency; monthly balance"
       temporal_coverage: "Same period as production"
       site_scope: "Each treatment plant and discharge destination"
-      aggregation_rule: "Match concentration and flow periods, calculate each load separately and reconcile influent/effluent/residuals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Sampling plan; laboratory QA/QC; meter and scale calibration; chain of custody; discharge compliance record"
   calculation_rules:
     - id: calc_net_product
@@ -1557,6 +1557,15 @@ dataset_production:
         - "carbon content"
         - "stack result or factor"
       output: "kg fossil CO2 and kg NOx to air"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -1678,19 +1687,19 @@ data_sources:
     used_for: "Full-text confirmation of bottled-water uptake, factory energy, PET bottle, cap, label, packaging and waste as important inventory elements; single-case quantities are not used as ranges"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:231605f3ac609efa975a80d9f267f9933802bb9ae8c7611666ec6a3081c5cb6d"
+  source_sha256: "sha256:c265edcc13c27dc5dc6f8d398379391ec9fc8ebcaed6c623fa31dddb2a041fb3"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8085"
+    - unit_id: "normative_8148"
       family: "system_boundary"
       span:
         start:
-          offset: 8085
-          line: 67
+          offset: 8148
+          line: 71
           column: 1
         end:
-          offset: 11504
-          line: 88
+          offset: 11567
+          line: 92
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Raw water received at the bottling-facility intake or transferred from the declared protected source, with source identity, legal water category, quantity, quality-release evidence and upstream dataset reference recorded |\n| starting_condition_role | Starting product input for foreground bottled-water production; source development, catchment management and off-site municipal treatment remain in linked upstream datasets unless operated and intentionally included by the reporting organization |\n| product_classification_scope | Bottled waters without sweeteners or flavourings in CPC 3.0 subclass 24410; prepared, origin-defined, spring and natural-mineral routes remain distinct |\n| recursive_input_rule | Purchased bottled water of the same category used for repacking is recorded once as a specific upstream product input with its dataset; do not recursively recreate its production or count internal treated-water transfers as new external inputs |\n| upstream_dataset_requirement | Link representative datasets for raw-water supply, purchased electricity, steam and fuels, every chemical, PET preform or other bottle body, cap, label, carton, film, external waste treatment and any included inbound transport |\n| disclosure | Declare source type and location, legal product identity, treatment and carbonation route, source-to-filler transfer, line and site, reporting period, package configuration and tare, included conditional processes, allocation, omissions, upstream datasets, waste and wastewater routes, and all unresolved identities or data gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_raw_water_to_gate` | default foreground system | Include raw-water receipt, every applied treatment, conditional carbonation, bottle preparation, filling, closing, labelling, packing, cleaning, attributable wastewater and waste handling, and direct site emissions through conforming plant-gate release. | `fao-who-cxc-48-2001`; `us-epa-awg-lca-2019`; `garfi-et-al-2016` |\n| `sb_route_specific_treatment` | water treatment | Apply only the actual hazard-analysis-based treatment train. Keep prepared-water, origin-defined, spring-water and natural-mineral-water routes separate; a zero-treatment claim requires source and release evidence. | `fao-who-cxs-227-2001`; `fao-who-cxc-48-2001`; `who-gdwq-2026`; `eu-2009-54-ec` |\n| `sb_natural_mineral_restrictions` | natural mineral and spring water | Preserve source identity and exclude disinfection or composition-changing treatment when prohibited by the applicable legal route; declare every permitted separation, ozone-enriched-air treatment and carbon-dioxide addition or removal. | `eu-2009-54-ec` |\n| `sb_packaging_components` | packaging system | Include the actual bottle body or preform conversion, cap, label, carton, film and their line losses as separate material exchanges; exclude packaging tare from net reference-water mass. | `us-epa-awg-lca-2019`; `garfi-et-al-2016` |\n| `sb_downstream_exclusion` | downstream lifecycle stages | Distribution, retail storage or refrigeration, consumer use and packaging end of life are outside this foreground package and may be added only in a declared lifecycle model without changing plant-gate foreground amounts. | `us-epa-awg-lca-2019`; `garfi-et-al-2016` |\n\n"
       headings:
@@ -1709,12 +1718,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8085
-              line: 67
+              offset: 8148
+              line: 71
               column: 1
             end:
-              offset: 8106
-              line: 67
+              offset: 8169
+              line: 71
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1729,16 +1738,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_57568"
+    - unit_id: "normative_58536"
       family: "allocation"
       span:
         start:
-          offset: 57568
-          line: 1109
+          offset: 58536
+          line: 1185
           column: 1
         end:
-          offset: 59440
-          line: 1120
+          offset: 60408
+          line: 1196
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared site operations | Subdivide by source, treatment train, carbonation state, package line and cleaning campaign wherever meters or production records permit; allocation is used only after practical subdivision. | `who-gdwq-2026` |\n| `allocation_mass_balance` | water treatment and filling losses | Assign raw water, treatment water, product, rejects and wastewater through a reconciled mass or volume balance. Do not allocate unexplained loss away from the declared product. | `fao-who-cxc-48-2001` |\n| `allocation_shared_utilities` | common electricity, compressed air, steam and fuels | Allocate a shared utility by submetered use; otherwise use documented equipment power and operating time, delivered thermal energy, or another causal engineering driver. Production mass alone is allowed only when causal equivalence is demonstrated. |  |\n| `allocation_cleaning` | line and container cleaning | Assign product-dedicated cleaning directly. Allocate shared campaign cleaning by cleaned equipment time, internal surface area, cycle volume or another documented causal driver; disclose changeovers and reusable-container washing. | `fao-who-cxc-48-2001` |\n| `allocation_internal_recovery` | recovered water, CO2 or packaging material | Record internal recovery once as a transfer that reduces virgin input or waste output. Do not create an avoided-product credit inside the foreground inventory. |  |\n| `allocation_waste_outputs` | PET, cap, label, carton, film, sludge and other residuals | Report physical waste quantities and treatment destinations. Any recycling or avoided-burden credit belongs to a separately declared lifecycle-model scenario and shall not reduce plant-gate waste mass. | `us-epa-awg-lca-2019` |\n\n"
       headings:
@@ -1757,12 +1766,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 57568
-              line: 1109
+              offset: 58536
+              line: 1185
               column: 1
             end:
-              offset: 57608
-              line: 1109
+              offset: 58576
+              line: 1185
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1777,16 +1786,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_68689"
+    - unit_id: "normative_70346"
       family: "validation"
       span:
         start:
-          offset: 68689
-          line: 1157
+          offset: 70346
+          line: 1234
           column: 1
         end:
-          offset: 71432
-          line: 1172
+          offset: 73089
+          line: 1249
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_scope` | product identity | Reject a data package containing sugar, sweetener, flavouring or another food ingredient, or one that cannot establish a covered bottled-water identity and sealed package. | `un-cpc-3-0-2023`; `fao-who-cxs-227-2001` |\n| `val_reference_flow` | reference flow | Require 1 kg net conforming bottled-water content, package tare excluded, and every required qualifier; flag the unresolved Tiangong reference identity until verified. |  |\n| `val_treatment_route` | treatment inventory | Require the actual source-specific treatment train, applied chemicals and release controls. For natural mineral or spring water, reject disinfection or composition-changing treatment prohibited by the declared legal route. | `fao-who-cxs-227-2001`; `fao-who-cxc-48-2001`; `eu-2009-54-ec` |\n| `val_atomic_inventory` | process inventory | Reject combined selected flows for chemicals, electricity, steam, fuels, packaging, wastes or emissions. Require each PET preform, cap, label, carton, film, wastewater, sludge, waste and emitted substance as its own row. |  |\n| `val_water_balance` | water processes | Require a disclosed, time-matched balance from raw water through net product, wastewater, wastes, inventory changes and identified losses; report unresolved difference. | `fao-who-cxc-48-2001` |\n| `val_hygienic_filling` | container preparation and filling | Require evidence that container preparation, filling and sealing protect against contamination and that cleaning water with possible product contact is potable. | `fao-who-cxc-48-2001`; `who-gdwq-2026` |\n| `val_packaging_balance` | packaging | Require component-specific input, conforming-unit consumption and scrap reconciliation for PET preform, cap, label, carton and film; package tare shall not enter reference-water mass. | `us-epa-awg-lca-2019`; `garfi-et-al-2016` |\n| `val_emission_loads` | direct emissions | Require each direct air or water emission to use matched activity and measurement periods, correct unit conversion and a disclosed calculation method; do not accept one combined wastewater-pollutant row. |  |\n| `val_no_unsupported_range` | all amount ranges | Reject any empirical range derived from a single case, abstract, isolated point, or incompatible boundaries; require two independent compatible originals or omit the range and retain the foreground amount rule. |  |\n| `val_dataset_profile` | publication candidate | Require complete metadata, quality disclosure, unresolved UUID disclosure, allocation, upstream dataset references, conditional-route decisions and update triggers before downstream publication. | `who-gdwq-2026` |\n\n"
       headings:
@@ -1805,12 +1814,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 68689
-              line: 1157
+              offset: 70346
+              line: 1234
               column: 1
             end:
-              offset: 68711
-              line: 1157
+              offset: 70368
+              line: 1234
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1829,324 +1838,324 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_raw_water_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_8085"
+      unit_id: "normative_8148"
       source_span:
         start:
-          offset: 9835
-          line: 82
+          offset: 9898
+          line: 86
           column: 1
         end:
-          offset: 10212
-          line: 82
+          offset: 10275
+          line: 86
           column: 378
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_route_specific_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_8085"
+      unit_id: "normative_8148"
       source_span:
         start:
-          offset: 10213
-          line: 83
+          offset: 10276
+          line: 87
           column: 1
         end:
-          offset: 10563
-          line: 83
+          offset: 10626
+          line: 87
           column: 351
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_natural_mineral_restrictions"
       identity_kind: "explicit"
-      unit_id: "normative_8085"
+      unit_id: "normative_8148"
       source_span:
         start:
-          offset: 10564
-          line: 84
+          offset: 10627
+          line: 88
           column: 1
         end:
-          offset: 10892
-          line: 84
+          offset: 10955
+          line: 88
           column: 329
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_packaging_components"
       identity_kind: "explicit"
-      unit_id: "normative_8085"
+      unit_id: "normative_8148"
       source_span:
         start:
-          offset: 10893
-          line: 85
+          offset: 10956
+          line: 89
           column: 1
         end:
-          offset: 11174
-          line: 85
+          offset: 11237
+          line: 89
           column: 282
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_8085"
+      unit_id: "normative_8148"
       source_span:
         start:
-          offset: 11175
-          line: 86
+          offset: 11238
+          line: 90
           column: 1
         end:
-          offset: 11502
-          line: 86
+          offset: 11565
+          line: 90
           column: 328
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_57568"
+      unit_id: "normative_58536"
       source_span:
         start:
-          offset: 57681
-          line: 1113
+          offset: 58649
+          line: 1189
           column: 1
         end:
-          offset: 57949
-          line: 1113
+          offset: 58917
+          line: 1189
           column: 269
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_57568"
+      unit_id: "normative_58536"
       source_span:
         start:
-          offset: 57950
-          line: 1114
+          offset: 58918
+          line: 1190
           column: 1
         end:
-          offset: 58219
-          line: 1114
+          offset: 59187
+          line: 1190
           column: 270
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_57568"
+      unit_id: "normative_58536"
       source_span:
         start:
-          offset: 58220
-          line: 1115
+          offset: 59188
+          line: 1191
           column: 1
         end:
-          offset: 58561
-          line: 1115
+          offset: 59529
+          line: 1191
           column: 342
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_cleaning"
       identity_kind: "explicit"
-      unit_id: "normative_57568"
+      unit_id: "normative_58536"
       source_span:
         start:
-          offset: 58562
-          line: 1116
+          offset: 59530
+          line: 1192
           column: 1
         end:
-          offset: 58874
-          line: 1116
+          offset: 59842
+          line: 1192
           column: 313
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_internal_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_57568"
+      unit_id: "normative_58536"
       source_span:
         start:
-          offset: 58875
-          line: 1117
+          offset: 59843
+          line: 1193
           column: 1
         end:
-          offset: 59119
-          line: 1117
+          offset: 60087
+          line: 1193
           column: 245
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_waste_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_57568"
+      unit_id: "normative_58536"
       source_span:
         start:
-          offset: 59120
-          line: 1118
+          offset: 60088
+          line: 1194
           column: 1
         end:
-          offset: 59438
-          line: 1118
+          offset: 60406
+          line: 1194
           column: 319
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 68784
-          line: 1161
+          offset: 70441
+          line: 1238
           column: 1
         end:
-          offset: 69045
-          line: 1161
+          offset: 70702
+          line: 1238
           column: 262
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 69046
-          line: 1162
+          offset: 70703
+          line: 1239
           column: 1
         end:
-          offset: 69260
-          line: 1162
+          offset: 70917
+          line: 1239
           column: 215
     - pointer: "/validation_rules/2"
       rule_id: "val_treatment_route"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 69261
-          line: 1163
+          offset: 70918
+          line: 1240
           column: 1
         end:
-          offset: 69598
-          line: 1163
+          offset: 71255
+          line: 1240
           column: 338
     - pointer: "/validation_rules/3"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 69599
-          line: 1164
+          offset: 71256
+          line: 1241
           column: 1
         end:
-          offset: 69871
-          line: 1164
+          offset: 71528
+          line: 1241
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "val_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 69872
-          line: 1165
+          offset: 71529
+          line: 1242
           column: 1
         end:
-          offset: 70108
-          line: 1165
+          offset: 71765
+          line: 1242
           column: 237
     - pointer: "/validation_rules/5"
       rule_id: "val_hygienic_filling"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70109
-          line: 1166
+          offset: 71766
+          line: 1243
           column: 1
         end:
-          offset: 70375
-          line: 1166
+          offset: 72032
+          line: 1243
           column: 267
     - pointer: "/validation_rules/6"
       rule_id: "val_packaging_balance"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70376
-          line: 1167
+          offset: 72033
+          line: 1244
           column: 1
         end:
-          offset: 70645
-          line: 1167
+          offset: 72302
+          line: 1244
           column: 270
     - pointer: "/validation_rules/7"
       rule_id: "val_emission_loads"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70646
-          line: 1168
+          offset: 72303
+          line: 1245
           column: 1
         end:
-          offset: 70898
-          line: 1168
+          offset: 72555
+          line: 1245
           column: 253
     - pointer: "/validation_rules/8"
       rule_id: "val_no_unsupported_range"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 70899
-          line: 1169
+          offset: 72556
+          line: 1246
           column: 1
         end:
-          offset: 71165
-          line: 1169
+          offset: 72822
+          line: 1246
           column: 267
     - pointer: "/validation_rules/9"
       rule_id: "val_dataset_profile"
       identity_kind: "explicit"
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 71166
-          line: 1170
+          offset: 72823
+          line: 1247
           column: 1
         end:
-          offset: 71430
-          line: 1170
+          offset: 73087
+          line: 1247
           column: 265
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8085"
+      unit_id: "normative_8148"
       source_span:
         start:
-          offset: 8085
-          line: 67
-          column: 1
-        end:
-          offset: 8106
-          line: 67
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8085"
-      source_span:
-        start:
-          offset: 8134
+          offset: 8148
           line: 71
           column: 1
         end:
-          offset: 9762
-          line: 78
+          offset: 8169
+          line: 71
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8148"
+      source_span:
+        start:
+          offset: 8197
+          line: 75
+          column: 1
+        end:
+          offset: 9825
+          line: 82
           column: 346
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_57568"
+      unit_id: "normative_58536"
       source_span:
         start:
-          offset: 57568
-          line: 1109
+          offset: 58536
+          line: 1185
           column: 1
         end:
-          offset: 57608
-          line: 1109
+          offset: 58576
+          line: 1185
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_68689"
+      unit_id: "normative_70346"
       source_span:
         start:
-          offset: 68689
-          line: 1157
+          offset: 70346
+          line: 1234
           column: 1
         end:
-          offset: 68711
-          line: 1157
+          offset: 70368
+          line: 1234
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2155,5 +2164,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:231605f3ac609efa975a80d9f267f9933802bb9ae8c7611666ec6a3081c5cb6d"
-  generated_content_sha256: "sha256:83bd442e0a7b6f90c2e5289335d969641d2ec40f9e01f0eed833504ad9931f2e"
+    sha256: "sha256:c265edcc13c27dc5dc6f8d398379391ec9fc8ebcaed6c623fa31dddb2a041fb3"
+  generated_content_sha256: "sha256:7007a64c2b56b166afd185bafc4a6dcaa65cad88a1481a3a1ccae6de8cb19537"

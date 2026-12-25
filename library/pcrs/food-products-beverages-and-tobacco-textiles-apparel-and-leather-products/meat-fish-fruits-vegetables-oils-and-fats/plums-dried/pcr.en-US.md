@@ -35,11 +35,11 @@ Fresh plums, plum puree, jams, juice, canned plums, freeze-dried plums represent
 | How much | 1 kg net mass of dried plums |
 | How well | Meets the declared grade or contract specification and declared moisture requirement; pit status, treatments, and packaging format are stated |
 | How long or cycle | One facility-gate delivery; no use-duration function is assigned |
-| reference_flow_link | The functional unit is realized by the single Tiangong product flow identified below |
+| reference_flow_link | `dried_plums_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Plums, dried `f5f0869e-5528-4563-97be-b319c24516b2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Fresh plums, plum puree, jams, juice, canned plums, freeze-dried plums represent
 | Required qualifiers | drying route: sun or mechanical; cultivar or commercial type if known; pitted or unpitted; moisture result and wet- or dry-basis convention; grade or contract specification; treatment and processing-aid status; bulk or retail packaging format; geography and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the single Tiangong product flow identified below
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +108,7 @@ Fresh plums cross the foreground boundary at facility receipt. Obtain the quanti
 - Amount rule: Measured net accepted quantity assigned to the represented production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dried-plum output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_and_quality`
@@ -126,7 +130,7 @@ Record metered or allocated water used for washing or other preparation steps on
 - Amount rule: Measured preparation water attributable to the represented batch; zero only when no water-using preparation occurs and that condition is documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dried-plum output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -151,13 +155,15 @@ Record metered or allocated water used for washing or other preparation steps on
 
 Prepared accepted plums leave receipt and preparation and enter exactly one drying route.
 
+Source basis — per kg prepared plums transferred.
+
 - Selected flow: Prepared fresh plums
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer quantity or calculated from accepted fresh plums minus recorded rejects and other documented preparation losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared plums transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_and_quality`
 
@@ -167,13 +173,15 @@ Prepared accepted plums leave receipt and preparation and enter exactly one dryi
 
 Record rejected fruit, stems, leaves, stones removed before drying, and other separated preparation residues by destination.
 
+Source basis — per kg accepted fresh-plum input.
+
 - Selected flow: Preparation rejects and residues
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or mass-balance-derived quantity by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fresh-plum input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reject_and_residue_records`
 - Range: Temporary physical screening range; replace when a representative campaign provides weighed reject records
@@ -194,7 +202,7 @@ Record wastewater leaving preparation when water-using steps occur, including it
 - Amount rule: Measured discharge or water balance attributable to the represented batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dried-plum output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -219,13 +227,15 @@ Record wastewater leaving preparation when water-using steps occur, including it
 
 This transfer is included only for batches declared as sun-dried and shall match the preparation output assigned to this route.
 
+Source basis — per kg sun-dried intermediate output.
+
 - Selected flow: Prepared fresh plums
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or reconciled batch transfer to the sun-drying route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg sun-dried intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_batch_balance`
 
@@ -233,13 +243,15 @@ This transfer is included only for batches declared as sun-dried and shall match
 
 Record electricity for fans, turning, conveying, controls, or other route equipment when used; do not assign electricity to passive operations without a record.
 
+Source basis — per kg sun-dried intermediate output.
+
 - Selected flow: Site electricity supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or equipment-time-allocated electricity for the sun-drying batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg sun-dried intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Range: Temporary conditional screening range; replace after a representative sun-drying campaign has metered or defensibly allocated electricity records
@@ -263,13 +275,15 @@ Record electricity for fans, turning, conveying, controls, or other route equipm
 
 Record the route output after the declared drying endpoint and before shared finishing.
 
+Source basis — per kg sun-dried intermediate output.
+
 - Selected flow: Sun-dried plums, intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net route output at the declared moisture endpoint
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg sun-dried intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_batch_balance`
 
@@ -281,13 +295,15 @@ Record the route output after the declared drying endpoint and before shared fin
 
 Represent moisture removed during drying as a mass-balance elementary transfer when required by the modelling system; do not infer a measured atmospheric emission beyond the water balance.
 
+Source basis — per kg prepared plums entering sun drying.
+
 - Selected flow: Water to air
 - Flow property / unit: Mass / kg
 - Amount rule: Prepared-plum input minus dried intermediate, rejects, and other recorded transfers on a consistent moisture and mass basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg prepared plums entering sun drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_batch_balance`
 - Range: Temporary mass-balance screening range; replace with batch moisture and weight records for the represented route
@@ -309,13 +325,15 @@ Represent moisture removed during drying as a mass-balance elementary transfer w
 
 This transfer is included only for batches declared as mechanically dehydrated and shall match the preparation output assigned to this route.
 
+Source basis — per kg mechanically dried intermediate output.
+
 - Selected flow: Prepared fresh plums
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or reconciled batch transfer to mechanical dehydration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg mechanically dried intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_batch_balance`
 
@@ -323,13 +341,15 @@ This transfer is included only for batches declared as mechanically dehydrated a
 
 Record metered or equipment-time-allocated electricity for fans, conveyors, controls, heat pumps, and electric heating used by the represented batch.
 
+Source basis — per kg mechanically dried intermediate output.
+
 - Selected flow: Site electricity supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or defensibly allocated electricity for mechanical dehydration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg mechanically dried intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Range: Temporary candidate screening range; replace after a representative mechanical-drying campaign has metered or defensibly allocated electricity records
@@ -345,13 +365,15 @@ Record metered or equipment-time-allocated electricity for fans, conveyors, cont
 
 Record each fuel or purchased-heat carrier separately. Do not combine lower- and higher-heating-value quantities or different carrier datasets without documented conversion.
 
+Source basis — per kg mechanically dried intermediate output.
+
 - Selected flow: Declared fuel or purchased heat supply
 - Flow property / unit: Energy / MJ, with carrier quantity retained in its recorded unit
 - Amount rule: Metered, invoiced, or defensibly allocated thermal energy for mechanical dehydration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg mechanically dried intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Range: Temporary candidate screening range; replace after a representative mechanical-drying campaign has carrier-specific fuel or purchased-heat records
@@ -375,13 +397,15 @@ Record each fuel or purchased-heat carrier separately. Do not combine lower- and
 
 Record the route output after the declared drying endpoint and before shared finishing.
 
+Source basis — per kg mechanically dried intermediate output.
+
 - Selected flow: Mechanically dried plums, intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net route output at the declared moisture endpoint
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg mechanically dried intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_batch_balance`
 
@@ -393,13 +417,15 @@ Record the route output after the declared drying endpoint and before shared fin
 
 Represent moisture removed during dehydration as a mass-balance elementary transfer when required by the modelling system; do not infer a measured atmospheric emission beyond the water balance.
 
+Source basis — per kg prepared plums entering mechanical dehydration.
+
 - Selected flow: Water to air
 - Flow property / unit: Mass / kg
 - Amount rule: Prepared-plum input minus dried intermediate, rejects, and other recorded transfers on a consistent moisture and mass basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg prepared plums entering mechanical dehydration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_batch_balance`
 - Range: Temporary mass-balance screening range; replace with batch moisture and weight records for the represented route
@@ -415,13 +441,15 @@ Represent moisture removed during dehydration as a mass-balance elementary trans
 
 This aggregate card requires individual elementary-flow rows in the completed dataset when fuel is combusted on site; no generic quantity applies across substances.
 
+Source basis — per kg mechanically dried intermediate output for the completed substance-specific rows.
+
 - Selected flow: Substance-specific elementary flows from on-site combustion
 - Flow property / unit: Descriptive record; completed dataset uses Mass / kg per substance
 - Amount rule: Not applicable to this aggregate card; calculate each emitted substance from measured carrier use and a declared factor source
 - Value mode: Not applicable (`not_applicable`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per kg mechanically dried intermediate output for the completed substance-specific rows
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `eu-pef-2021-2279`
 
@@ -440,7 +468,7 @@ Receive output from exactly one drying route for each represented batch; separat
 - Amount rule: Measured transfer from the selected drying route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net dried-plum output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_batch_balance`
@@ -454,7 +482,7 @@ Record each primary, secondary, and tertiary packaging material separately by ma
 - Amount rule: Measured bill-of-material or purchase-and-stock-balanced quantity allocated to the represented output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dried-plum output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -476,7 +504,7 @@ Record electricity for conditioning, sorting, optional pitting, conveying, treat
 - Amount rule: Metered or equipment-time-allocated electricity for finishing and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dried-plum output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -501,12 +529,14 @@ Record electricity for conditioning, sorting, optional pitting, conveying, treat
 
 This output realizes the reference flow after the declared finishing and packaging operations.
 
+Output measurement — Exactly 1 kg net dried-plum output after allocation and normalization.
+
 - Selected flow: Plums, dried `f5f0869e-5528-4563-97be-b319c24516b2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net dried-plum output after allocation and normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -516,13 +546,15 @@ This output realizes the reference flow after the declared finishing and packagi
 
 Record separated pits, off-grade fruit, and other finishing residues by destination; record zero only when the corresponding operation does not occur and the condition is documented.
 
+Source basis — per kg dried-plum intermediate entering finishing.
+
 - Selected flow: Pits and finishing residues
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or mass-balance-derived quantity by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried-plum intermediate entering finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reject_and_residue_records`
 - Range: Temporary physical screening range; replace when a representative finishing campaign provides weighed pit and reject records
@@ -550,13 +582,13 @@ Record separated pits, off-grade fruit, and other finishing residues by destinat
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_and_quality` | `receipt_and_preparation` | Fresh-plum receipt, accepted transfer, and finished lot quality | Scale tickets and quality-control records | lot_id; date; origin; cultivar_or_type; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture_result; moisture_basis; condition_or_grade | Calibrated weighing plus documented sampling and test method | kg; % or kg/kg for moisture | Each received and finished lot | At least one representative production campaign and the stated reference period | All facilities and suppliers represented | Sum traceable lot quantities; reconcile accepted input, transfers, and output before normalization | Calibration records, sample plan, test method, lot traceability, and exceptions |
-| `cp_utility_records` | `all_applicable_processes` | Water, electricity, fuels, and purchased heat | Meter, invoice, tank, or equipment-runtime records | period; process_or_equipment; carrier; opening_reading; closing_reading; purchase_quantity; allocation_driver; unit; heating_value_basis | Prefer submetering; otherwise use documented engineering allocation to represented batches | kg; m3; kWh; MJ; carrier unit | Each batch or no longer than monthly | Same representative campaign and reference period as production | Every in-scope facility and outsourced operation | Subtract non-production uses, allocate with a disclosed driver, preserve carrier identity, and normalize to process output | Meter calibration, invoices, runtime logs, conversion factors, and allocation worksheet |
-| `cp_reject_and_residue_records` | `receipt_and_preparation_and_finishing` | Preparation rejects, pits, and finishing residues | Weigh tickets, container counts, and destination records | batch_id; residue_type; gross_mass; tare_mass; destination; sale_or_disposal_status; moisture_basis_if_material | Weigh each stream or use validated container factors with periodic checks | kg | Each batch or shipment | Same representative campaign and reference period as production | All represented facilities | Aggregate by stream and destination; reconcile against process input and output | Scale checks, container-factor validation, destination receipts, and mass-balance reconciliation |
-| `cp_water_balance` | `receipt_and_preparation` | Preparation water and wastewater | Supply and discharge meter records or documented water balance | batch_or_period; supplied_water; retained_water; discharged_water; evaporation_or_other_loss; allocation_driver | Meter supply and discharge where practicable; otherwise calculate with disclosed balance terms | kg or m3 with density conversion | Each batch or no longer than monthly | Same representative campaign and reference period as production | All water-using preparation operations | Reconcile supply with discharge, retention, and other losses; normalize to final output | Meter calibration, density conversion, discharge record, and balance closure |
-| `cp_route_batch_balance` | `selected_drying_route` | Route input, dried intermediate, moisture change, and transfers | Batch weights, moisture tests, route logs, and transfer records | batch_id; drying_route; input_mass; input_moisture; output_mass; output_moisture; rejects; other_transfers; start_time; end_time | Weigh route input and output and test moisture on the same declared basis | kg; % or kg/kg for moisture | Each drying batch | At least one representative campaign covering declared route conditions | Every represented drying site and route | Calculate water removed and yield on a consistent mass and moisture basis; keep route batches separate | Scale calibration, moisture method, route log, and closed batch balance |
+| `cp_lot_mass_and_quality` | `receipt_and_preparation` | Fresh-plum receipt, accepted transfer, and finished lot quality | Scale tickets and quality-control records | lot_id; date; origin; cultivar_or_type; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture_result; moisture_basis; condition_or_grade | Calibrated weighing plus documented sampling and test method. Sum traceable lot quantities; reconcile accepted input, transfers, and output before normalization | kg; % or kg/kg for moisture | Each received and finished lot | At least one representative production campaign and the stated reference period | All facilities and suppliers represented | per 1 kg reference flow | Calibration records, sample plan, test method, lot traceability, and exceptions |
+| `cp_utility_records` | `all_applicable_processes` | Water, electricity, fuels, and purchased heat | Meter, invoice, tank, or equipment-runtime records | period; process_or_equipment; carrier; opening_reading; closing_reading; purchase_quantity; allocation_driver; unit; heating_value_basis | Prefer submetering; otherwise use documented engineering allocation to represented batches. Subtract non-production uses, allocate with a disclosed driver, preserve carrier identity, and normalize to process output | kg; m3; kWh; MJ; carrier unit | Each batch or no longer than monthly | Same representative campaign and reference period as production | Every in-scope facility and outsourced operation | per 1 kg reference flow | Meter calibration, invoices, runtime logs, conversion factors, and allocation worksheet |
+| `cp_reject_and_residue_records` | `receipt_and_preparation_and_finishing` | Preparation rejects, pits, and finishing residues | Weigh tickets, container counts, and destination records | batch_id; residue_type; gross_mass; tare_mass; destination; sale_or_disposal_status; moisture_basis_if_material | Weigh each stream or use validated container factors with periodic checks. Aggregate by stream and destination; reconcile against process input and output | kg | Each batch or shipment | Same representative campaign and reference period as production | All represented facilities | per 1 kg reference flow | Scale checks, container-factor validation, destination receipts, and mass-balance reconciliation |
+| `cp_water_balance` | `receipt_and_preparation` | Preparation water and wastewater | Supply and discharge meter records or documented water balance | batch_or_period; supplied_water; retained_water; discharged_water; evaporation_or_other_loss; allocation_driver | Meter supply and discharge where practicable; otherwise calculate with disclosed balance terms. Reconcile supply with discharge, retention, and other losses; normalize to final output | kg or m3 with density conversion | Each batch or no longer than monthly | Same representative campaign and reference period as production | All water-using preparation operations | per 1 kg reference flow | Meter calibration, density conversion, discharge record, and balance closure |
+| `cp_route_batch_balance` | `selected_drying_route` | Route input, dried intermediate, moisture change, and transfers | Batch weights, moisture tests, route logs, and transfer records | batch_id; drying_route; input_mass; input_moisture; output_mass; output_moisture; rejects; other_transfers; start_time; end_time | Weigh route input and output and test moisture on the same declared basis. Calculate water removed and yield on a consistent mass and moisture basis; keep route batches separate | kg; % or kg/kg for moisture | Each drying batch | At least one representative campaign covering declared route conditions | Every represented drying site and route | per 1 kg reference flow | Scale calibration, moisture method, route log, and closed batch balance |
 | `cp_combustion_inventory` | `mechanical_dehydration` | On-site combustion elementary flows | Fuel records, equipment logs, and documented emission factors | carrier; quantity; unit; heating_value_basis; substance; factor; factor_unit; factor_source; control_efficiency | Calculate each substance from measured carrier quantity and an explicitly cited applicable factor | kg per substance | Each batch or reporting period matching fuel records | Same representative campaign and reference period as mechanical dehydration | Every represented on-site combustion source | Sum substance-specific results and normalize to mechanical route output without merging carriers or factor bases | Fuel reconciliation, factor citation, applicability check, and calculation worksheet |
-| `cp_packaging_records` | `finishing_and_packaging` | Primary, secondary, and tertiary packaging | Bill of materials, purchase records, and packed-output records | package_format; material; component_mass; units_used; recycled_content_if_claimed; packed_net_output; losses | Weigh representative components or use verified supplier specifications and reconcile purchases and stock | kg | Each package design and production campaign | Current package design during the stated reference period | Every package format represented | Sum component mass and packaging losses by material; normalize to net packed output | Component weigh records, supplier specification, bill-of-material revision, and stock reconciliation |
+| `cp_packaging_records` | `finishing_and_packaging` | Primary, secondary, and tertiary packaging | Bill of materials, purchase records, and packed-output records | package_format; material; component_mass; units_used; recycled_content_if_claimed; packed_net_output; losses | Weigh representative components or use verified supplier specifications and reconcile purchases and stock. Sum component mass and packaging losses by material; normalize to net packed output | kg | Each package design and production campaign | Current package design during the stated reference period | Every package format represented | per 1 kg reference flow | Component weigh records, supplier specification, bill-of-material revision, and stock reconciliation |
 
 ### Calculation Rules
 
@@ -566,6 +598,7 @@ Record separated pits, off-grade fruit, and other finishing residues by destinat
 | `calc_drying_water_balance` | Selected drying route | water transferred to air = route input mass - dried intermediate mass - rejects - other documented mass transfers, with every term on a consistent measurement basis | input and output weights; moisture basis; rejects; other transfers | kg water transferred per route basis |  |
 | `calc_direct_combustion_releases` | On-site fuel combustion | substance amount = measured carrier quantity × applicable documented factor × (1 - documented control efficiency), with carrier and factor units reconciled | carrier quantity; heating-value basis where relevant; substance factor; control efficiency | kg of each elementary flow |  |
 | `calc_route_selection` | Drying process map | Exactly one route flag is true for each represented batch; separately metered route batches may be aggregated only after independent normalization | batch_id; sun_route_flag; mechanical_route_flag; route-specific output | Validated exclusive route assignment |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

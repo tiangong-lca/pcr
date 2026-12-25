@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of accepted apparatus, excluding tertiary transport packaging and excluding any accessory or consumable not explicitly listed in the configuration"
   how_well: "Complete, calibrated, quality-released, and capable of its declared diagnostic or monitoring function; supplied host, probes, accessories, display/computing, power hardware, battery, and packaged consumables are identified separately"
   how_long_or_cycle: "One delivered product mass reference; no service duration or examination count is implied unless a use scenario is declared"
-  reference_flow_link: "Reference product output of final_assembly_calibration_and_packaging; use-service results shall additionally report examinations or monitoring hours over the declared service life"
+  reference_flow_link: "finished_electrodiagnostic_apparatus"
 system_boundary:
   rules:
     - rule_id: boundary_configuration_separation
@@ -55,7 +55,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically and temporally representative datasets for materials, printed circuit assemblies, displays, semiconductors, batteries, power supplies, cables, probes, packaging, energy, transport, and waste treatment; disclose proxies and data gaps"
   disclosure: "Declare modality, installation, configuration boundary, component masses, supplier coverage, manufacturing sites, accepted and rejected output, packaging, use scope, service life, use intensity, cleaning/disinfection, consumables, battery replacements, and end-of-life assumptions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Electro-diagnostic apparatus, used in medical, surgical, dental or veterinary sciences"
     uuid: "81ec0b79-a1f0-4fb0-bc88-e6ac81427ebe"
@@ -179,14 +179,14 @@ process_inventory:
           name: "Foreground-resolved electronic components and printed circuit assemblies"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record populated and bare printed circuit boards, semiconductors, connectors, memories, communication modules, and other electronic components entering the declared host or acquisition architecture."
+          description: "Record populated and bare printed circuit boards, semiconductors, connectors, memories, communication modules, and other electronic components entering the declared host or acquisition architecture. Source basis — per kg accepted electronics, display, computing, storage, and power subassembly."
           amount:
             expression: "Supplier mass records or verified bill-of-material mass by component family"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted electronics, display, computing, storage, and power subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bom_and_supplier_mass
@@ -198,14 +198,14 @@ process_inventory:
           name: "Foreground-resolved display, computing, storage, and communication hardware"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record integrated displays, processors, local storage, printers, network modules, and dedicated remote computing hardware only when included in the product configuration."
+          description: "Record integrated displays, processors, local storage, printers, network modules, and dedicated remote computing hardware only when included in the product configuration. Source basis — per kg accepted electronics, display, computing, storage, and power subassembly."
           amount:
             expression: "Measured or supplier-declared mass for each included block"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted electronics, display, computing, storage, and power subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bom_and_supplier_mass
@@ -218,14 +218,14 @@ process_inventory:
           name: "Foreground-resolved power supply, charger, cable, and battery inputs"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record internal and external power supplies, chargers, power cables, and installed batteries separately by mass and battery chemistry."
+          description: "Record internal and external power supplies, chargers, power cables, and installed batteries separately by mass and battery chemistry. Source basis — per kg accepted electronics, display, computing, storage, and power subassembly."
           amount:
             expression: "Measured installed mass by power block and battery chemistry"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted electronics, display, computing, storage, and power subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bom_and_supplier_mass
@@ -238,14 +238,14 @@ process_inventory:
           name: "Foreground-resolved manufacturing utilities"
           flow_type: "product"
           property_unit: "Energy, volume, or mass / native metered unit"
-          description: "Record metered electricity, compressed air, process heat, water, and directly used production chemicals for board assembly, soldering, cleaning, inspection, and subassembly testing."
+          description: "Record metered electricity, compressed air, process heat, water, and directly used production chemicals for board assembly, soldering, cleaning, inspection, and subassembly testing. Source basis — per kg accepted electronics, display, computing, storage, and power subassembly."
           amount:
             expression: "Metered activity allocated to accepted subassembly output using the allocation rules in section 7"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted electronics, display, computing, storage, and power subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_manufacturing_activity
@@ -263,14 +263,14 @@ process_inventory:
           name: "Foreground-specific accepted electronics and power subassembly"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass of accepted electronics, display, computing, storage, and power subassembly transferred to final assembly."
+          description: "Record the mass of accepted electronics, display, computing, storage, and power subassembly transferred to final assembly. Source basis — per electronics subassembly production batch."
           amount:
             expression: "Measured accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per electronics subassembly production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_scrap_and_rework
@@ -283,14 +283,14 @@ process_inventory:
           name: "Foreground-resolved electronics manufacturing waste by treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record printed-board scrap, component rejects, soldering residues, spent cleaning materials, and rework losses by treatment route; do not net them against accepted output."
+          description: "Record printed-board scrap, component rejects, soldering residues, spent cleaning materials, and rework losses by treatment route; do not net them against accepted output. Source basis — per kg accepted electronics, display, computing, storage, and power subassembly."
           amount:
             expression: "Weighed or inventory-reconciled waste and reject mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted electronics, display, computing, storage, and power subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_scrap_and_rework
@@ -308,14 +308,14 @@ process_inventory:
           name: "Foreground-resolved enclosure and mechanical materials"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record polymers, metals, glass, elastomers, fasteners, cables, wheels, carts, docks, wall mounts, and protective parts included in the declared apparatus configuration."
+          description: "Record polymers, metals, glass, elastomers, fasteners, cables, wheels, carts, docks, wall mounts, and protective parts included in the declared apparatus configuration. Source basis — per kg accepted enclosure and mechanical subassembly."
           amount:
             expression: "Verified bill-of-material or supplier mass by material family"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted enclosure and mechanical subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bom_and_supplier_mass
@@ -327,14 +327,14 @@ process_inventory:
           name: "Foreground-resolved mechanical fabrication utilities"
           flow_type: "product"
           property_unit: "Energy, volume, or mass / native metered unit"
-          description: "Record electricity, fuels, water, coatings, adhesives, machining fluids, and other direct activities used for moulding, forming, machining, coating, and mechanical assembly."
+          description: "Record electricity, fuels, water, coatings, adhesives, machining fluids, and other direct activities used for moulding, forming, machining, coating, and mechanical assembly. Source basis — per kg accepted enclosure and mechanical subassembly."
           amount:
             expression: "Metered activity allocated to accepted mechanical output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted enclosure and mechanical subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_manufacturing_activity
@@ -352,14 +352,14 @@ process_inventory:
           name: "Foreground-specific accepted enclosure and mechanical subassembly"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the accepted housing, chassis, cart, dock, mount, and other mechanical configuration transferred to final assembly."
+          description: "Record the accepted housing, chassis, cart, dock, mount, and other mechanical configuration transferred to final assembly. Source basis — per mechanical subassembly production batch."
           amount:
             expression: "Measured accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mechanical subassembly production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_scrap_and_rework
@@ -372,14 +372,14 @@ process_inventory:
           name: "Foreground-resolved mechanical manufacturing waste by treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record polymer, metal, glass, cable, coating, and mixed rejects by material and treatment route."
+          description: "Record polymer, metal, glass, cable, coating, and mixed rejects by material and treatment route. Source basis — per kg accepted enclosure and mechanical subassembly."
           amount:
             expression: "Weighed or inventory-reconciled waste and reject mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted enclosure and mechanical subassembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_scrap_and_rework
@@ -397,14 +397,14 @@ process_inventory:
           name: "Foreground-resolved modality modules, probes, transducers, patient cables, cuffs, and reusable accessories"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the acquisition and signal-conditioning module and all reusable patient interfaces included in the supplied configuration. Distinguish monitoring sensor modules, ECG lead systems, ultrasound transducers, and other electro-diagnostic electrodes or interfaces."
+          description: "Record the acquisition and signal-conditioning module and all reusable patient interfaces included in the supplied configuration. Distinguish monitoring sensor modules, ECG lead systems, ultrasound transducers, and other electro-diagnostic electrodes or interfaces. Source basis — per kg accepted modality subassembly and included reusable accessories."
           amount:
             expression: "Measured or supplier-declared mass by separately replaceable module or accessory"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted modality subassembly and included reusable accessories"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_accessory_configuration
@@ -418,14 +418,14 @@ process_inventory:
           name: "Foreground-resolved modality-subassembly manufacturing utilities"
           flow_type: "product"
           property_unit: "Energy, volume, or mass / native metered unit"
-          description: "Record electricity, water, compressed air, adhesives, encapsulants, coupling materials, and test consumables used for acquisition-module and probe/accessory production."
+          description: "Record electricity, water, compressed air, adhesives, encapsulants, coupling materials, and test consumables used for acquisition-module and probe/accessory production. Source basis — per kg accepted modality subassembly and included reusable accessories."
           amount:
             expression: "Metered activity allocated to accepted modality subassembly and accessories"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted modality subassembly and included reusable accessories"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_manufacturing_activity
@@ -443,14 +443,14 @@ process_inventory:
           name: "Foreground-specific accepted modality subassembly and reusable accessories"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record accepted acquisition modules and included reusable probes/accessories by modality and replaceable-item identity."
+          description: "Record accepted acquisition modules and included reusable probes/accessories by modality and replaceable-item identity. Source basis — per modality-subassembly production batch."
           amount:
             expression: "Measured accepted output mass by module and accessory"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per modality-subassembly production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_scrap_and_rework
@@ -464,14 +464,14 @@ process_inventory:
           name: "Foreground-resolved modality-subassembly waste by treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected electronics, cables, probes, transducers, cuffs, sensors, encapsulants, and test items by treatment route."
+          description: "Record rejected electronics, cables, probes, transducers, cuffs, sensors, encapsulants, and test items by treatment route. Source basis — per kg accepted modality subassembly and included reusable accessories."
           amount:
             expression: "Weighed or inventory-reconciled reject mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted modality subassembly and included reusable accessories"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_scrap_and_rework
@@ -495,7 +495,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net accepted finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -515,7 +515,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net accepted finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -534,7 +534,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net accepted finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -555,13 +555,13 @@ process_inventory:
           flow_ref:
             uuid: "81ec0b79-a1f0-4fb0-bc88-e6ac81427ebe"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only quality-released product matching the declared modality and configuration. Host, reusable accessories, installed battery, included delivered consumables, and packaging masses remain traceable below the aggregate."
+          description: "Record only quality-released product matching the declared modality and configuration. Host, reusable accessories, installed battery, included delivered consumables, and packaging masses remain traceable below the aggregate. Output measurement — 1 kg net accepted apparatus."
           amount:
-            expression: "1 kg net accepted apparatus"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -579,7 +579,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net accepted finished apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -598,13 +598,13 @@ process_inventory:
           name: "Geography-specific electricity supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record measured active, idle, standby, charging, and off-mode electricity over the declared annual use and service life. State examinations, monitoring hours, occupancy, power-management settings, and electricity geography."
+          description: "Record measured active, idle, standby, charging, and off-mode electricity over the declared annual use and service life. State examinations, monitoring hours, occupancy, power-management settings, and electricity geography. Source basis — per declared service life and per examination or monitoring-hour; additionally per kg apparatus."
           amount:
             expression: "Sum of measured mode power multiplied by mode hours, plus separately measured charging losses when applicable"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per declared service life and per examination or monitoring-hour; additionally per kg apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -618,13 +618,13 @@ process_inventory:
           name: "Foreground-resolved replacement parts and batteries"
           flow_type: "product"
           property_unit: "Mass and count / kg and item"
-          description: "Record replaced probes, cables, cuffs, modules, power supplies, displays, batteries, and other parts over the service life without counting the original installed item twice."
+          description: "Record replaced probes, cables, cuffs, modules, power supplies, displays, batteries, and other parts over the service life without counting the original installed item twice. Source basis — per declared service life and per examination or monitoring-hour; additionally per kg apparatus."
           amount:
             expression: "Service records multiplied by measured replacement-item mass; batteries remain separated by chemistry"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per declared service life and per examination or monitoring-hour; additionally per kg apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -638,13 +638,13 @@ process_inventory:
           name: "Foreground-resolved diagnostic consumables by material or product type"
           flow_type: "product"
           property_unit: "Mass, volume, or count / kg, L, or item"
-          description: "Record modality-specific single-use electrodes, gel, recording media, probe covers, sample lines, wipes, and similar items actually consumed. Keep reusable accessories outside this row."
+          description: "Record modality-specific single-use electrodes, gel, recording media, probe covers, sample lines, wipes, and similar items actually consumed. Keep reusable accessories outside this row. Source basis — per examination or monitoring-hour over the declared service life; additionally per kg apparatus."
           amount:
             expression: "Purchasing, issue, or procedure records reconciled to declared examinations or monitoring hours"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per examination or monitoring-hour over the declared service life; additionally per kg apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -659,13 +659,13 @@ process_inventory:
           name: "Foreground-resolved cleaning, disinfection, and sterilization inputs"
           flow_type: "product"
           property_unit: "Mass, volume, energy, or count / kg, L, kWh, or item"
-          description: "Record cleaning agents, disinfectants, water, wipes, probe covers, energy, and any sterilization service according to patient-contact class and manufacturer instructions. Distinguish console surfaces, external probes, endocavitary probes, and surgical probes."
+          description: "Record cleaning agents, disinfectants, water, wipes, probe covers, energy, and any sterilization service according to patient-contact class and manufacturer instructions. Distinguish console surfaces, external probes, endocavitary probes, and surgical probes. Source basis — per examination or monitoring-hour over the declared service life; additionally per kg apparatus."
           amount:
             expression: "Per-cycle measured or purchasing-reconciled quantity multiplied by documented cycle count"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per examination or monitoring-hour over the declared service life; additionally per kg apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -691,7 +691,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per declared service life and additionally per kg apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -705,13 +705,13 @@ process_inventory:
           name: "Foreground-resolved use-stage waste by infection status, material, and treatment route"
           flow_type: "waste"
           property_unit: "Mass and count / kg and item"
-          description: "Record infectious and non-infectious fractions, used gel and wipes, probe covers, electrodes, sample lines, recording media, replaced parts, and spent batteries by treatment route."
+          description: "Record infectious and non-infectious fractions, used gel and wipes, probe covers, electrodes, sample lines, recording media, replaced parts, and spent batteries by treatment route. Source basis — per examination or monitoring-hour over the declared service life; additionally per kg apparatus."
           amount:
             expression: "Weighed waste, purchase-to-waste reconciliation, and service records"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per examination or monitoring-hour over the declared service life; additionally per kg apparatus"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -740,7 +740,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg apparatus entering end-of-life management"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -765,7 +765,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg apparatus entering end-of-life management"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -786,7 +786,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg apparatus entering end-of-life management"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -831,120 +831,120 @@ dataset_production:
       flow_role: "component and material inputs"
       record_type: "bill of materials, supplier specification, receiving record, measured mass"
       raw_fields: "part id; supplier; material or component family; quantity; unit mass; included configuration block; battery chemistry and capacity when applicable"
-      collection_method: "Reconcile engineering BOM, procurement records, and measured sample mass for the exact configuration"
+      collection_method: "Reconcile engineering BOM, procurement records, and measured sample mass for the exact configuration. Sum quantity multiplied by verified unit mass; retain supplier-specific datasets before normalization"
       unit: "kg, item, Wh"
       frequency: "each design revision and production period"
       temporal_coverage: "current design and reporting year"
       site_scope: "all manufacturing sites and material suppliers in scope"
-      aggregation_rule: "Sum quantity multiplied by verified unit mass; retain supplier-specific datasets before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "revision-controlled BOM, scale calibration, supplier declaration, sampling record"
     - protocol_id: cp_manufacturing_activity
       process_id: "all_manufacturing_processes"
       flow_role: "electricity, fuels, water, compressed air, chemicals, test and calibration activity"
       record_type: "meters, invoices, equipment logs, batch travellers"
       raw_fields: "activity type; meter start/end; native unit; batch; accepted output; machine time; test time; allocation driver"
-      collection_method: "Prefer submetering; otherwise reconcile invoices to line logs and documented allocation drivers"
+      collection_method: "Prefer submetering; otherwise reconcile invoices to line logs and documented allocation drivers. Allocate by direct measurement, machine time, line time, test duration, or disclosed fallback driver"
       unit: "native meter unit, h"
       frequency: "each batch or at least monthly"
       temporal_coverage: "representative continuous 12-month period where available"
       site_scope: "each foreground and material supplier manufacturing site"
-      aggregation_rule: "Allocate by direct measurement, machine time, line time, test duration, or disclosed fallback driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter identification, calibration, invoice reconciliation, production log"
     - protocol_id: cp_output_scrap_and_rework
       process_id: "all_subassembly_processes"
       flow_role: "accepted output, rejects, scrap, and rework"
       record_type: "production and waste records"
       raw_fields: "accepted mass; rejected mass; reworked mass; material; waste code; destination"
-      collection_method: "Weigh outputs and reconcile to batch input and stock change"
+      collection_method: "Weigh outputs and reconcile to batch input and stock change. Sum by product, material, and destination; keep rework separate"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "same period as manufacturing activity"
       site_scope: "each manufacturing site"
-      aggregation_rule: "Sum by product, material, and destination; keep rework separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales, waste transfer record, mass-balance sign-off"
     - protocol_id: cp_accessory_configuration
       process_id: "modality_probe_and_accessory_subassembly"
       flow_role: "host, probe, transducer, cable, cuff, sensor module, dock, and accessory boundary"
       record_type: "configuration BOM and product documentation"
       raw_fields: "modality; installation; host id; accessory id; included/excluded status; unit mass; reusable/single-use status; patient-contact class"
-      collection_method: "Verify supplied configuration against BOM, packing list, and instructions for use"
+      collection_method: "Verify supplied configuration against BOM, packing list, and instructions for use. Sum included reusable items separately from host; never average across undeclared configurations"
       unit: "kg, item"
       frequency: "each configuration revision"
       temporal_coverage: "current configuration"
       site_scope: "all configurations represented by the dataset"
-      aggregation_rule: "Sum included reusable items separately from host; never average across undeclared configurations"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "signed configuration record, packing list, instructions for use"
     - protocol_id: cp_final_assembly_mass_balance
       process_id: "final_assembly_calibration_and_packaging"
       flow_role: "transferred subassemblies, finished product, rejects, and calibration materials"
       record_type: "batch traveller, quality-release record, scale record"
       raw_fields: "input masses; net accepted mass; rejected mass; rework; serial or lot; calibration status"
-      collection_method: "Reconcile every released batch to configuration BOM and weighed output"
+      collection_method: "Reconcile every released batch to configuration BOM and weighed output. Divide net accepted batch inventory by net accepted output mass"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "reporting period"
       site_scope: "each final assembly site"
-      aggregation_rule: "Divide net accepted batch inventory by net accepted output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scale, quality-release signature, reconciliation report"
     - protocol_id: cp_packaging_records
       process_id: "final_assembly_calibration_and_packaging"
       flow_role: "primary, secondary, and tertiary packaging"
       record_type: "packaging BOM, supplier record, sample weighing"
       raw_fields: "material; packaging level; unit mass; quantity; recycled content if documented"
-      collection_method: "Measure representative packaging sets and reconcile to purchased quantity"
+      collection_method: "Measure representative packaging sets and reconcile to purchased quantity. Sum by material and packaging level per net kg apparatus"
       unit: "kg"
       frequency: "each packaging revision"
       temporal_coverage: "current packaging design"
       site_scope: "each packaging configuration"
-      aggregation_rule: "Sum by material and packaging level per net kg apparatus"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, packaging specification, sample record"
     - protocol_id: cp_use_intensity_and_power
       process_id: "use_maintenance_and_reprocessing"
       flow_role: "examination or monitoring service and electricity by mode"
       record_type: "plug meter, onboard log, facility meter, scheduling record"
       raw_fields: "active/idle/standby/charging/off power; mode hours; examinations; monitoring hours; annual utilization; service life; geography"
-      collection_method: "Measure representative operation and reconcile mode hours to scheduling or monitoring logs"
+      collection_method: "Measure representative operation and reconcile mode hours to scheduling or monitoring logs. Sum mode power multiplied by mode time and separately report service denominator"
       unit: "W, h, kWh, examination"
       frequency: "representative measurement campaign plus annual reconciliation"
       temporal_coverage: "declared use year and service life"
       site_scope: "each use setting represented"
-      aggregation_rule: "Sum mode power multiplied by mode time and separately report service denominator"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, log completeness, sampling plan, scenario approval"
     - protocol_id: cp_maintenance_and_battery_records
       process_id: "use_maintenance_and_reprocessing"
       flow_role: "replacement parts, batteries, and maintenance"
       record_type: "service work orders, parts issue, battery test and purchasing records"
       raw_fields: "part id; mass; quantity; date; reason; battery chemistry; capacity; charging data; disposal route"
-      collection_method: "Reconcile service records to installed population and service life"
+      collection_method: "Reconcile service records to installed population and service life. Sum original and replacement parts separately; normalize to service and mass denominators"
       unit: "kg, item, Wh"
       frequency: "each maintenance event"
       temporal_coverage: "full declared service life or justified projection"
       site_scope: "each use setting represented"
-      aggregation_rule: "Sum original and replacement parts separately; normalize to service and mass denominators"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "work order, part receipt, battery test, traceable projection method"
     - protocol_id: cp_consumables_and_reprocessing
       process_id: "use_maintenance_and_reprocessing"
       flow_role: "consumables, cleaning, disinfection, sterilization, and resulting waste"
       record_type: "purchase/issue records, procedure logs, reprocessing logs, waste records"
       raw_fields: "item or chemical; concentration; quantity; cycle; patient-contact class; probe/accessory id; water; energy; waste route"
-      collection_method: "Reconcile issued quantities and documented cycles to examinations or monitoring hours; follow manufacturer instructions"
+      collection_method: "Reconcile issued quantities and documented cycles to examinations or monitoring hours; follow manufacturer instructions. Sum by modality, contact class, and cycle; multiply per-cycle records only by verified cycle count"
       unit: "kg, L, kWh, item, cycle"
       frequency: "each procedure or representative campaign with annual reconciliation"
       temporal_coverage: "declared use year and service life"
       site_scope: "each clinical or veterinary setting represented"
-      aggregation_rule: "Sum by modality, contact class, and cycle; multiply per-cycle records only by verified cycle count"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "instructions for use, infection-control protocol, lot record, waste manifest"
     - protocol_id: cp_end_of_life_records
       process_id: "end_of_life_management"
       flow_role: "retired equipment, decontamination, batteries, recovery, and residuals"
       record_type: "asset retirement, decontamination certificate, treatment and weighing records"
       raw_fields: "host/accessory/battery mass; infection status; decontamination; treatment route; recovered output; residual"
-      collection_method: "Trace representative retired units through authorized treatment"
+      collection_method: "Trace representative retired units through authorized treatment. Mass-balance input to recovered and residual outputs; retain route-specific results"
       unit: "kg, item"
       frequency: "each retirement batch"
       temporal_coverage: "declared retirement period"
       site_scope: "all end-of-life routes represented"
-      aggregation_rule: "Mass-balance input to recovered and residual outputs; retain route-specific results"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "asset register, decontamination certificate, scale ticket, treatment certificate"
   calculation_rules:
     - id: calc_manufacturing_per_kg
@@ -1012,6 +1012,15 @@ dataset_production:
       source_ids:
         - eu-weee-directive-2012-19
         - eu-batteries-regulation-2023-1542
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_configuration
       applies_to: "all datasets"
@@ -1133,19 +1142,19 @@ data_sources:
     used_for: "Use-stage boundary for ultrasound equipment, electricity, production/disposal, examination supplies, data storage, and interpretation equipment"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:da164ba2b033a7b61e0b16436ec534c1f80f7f8c1836b1c59eaa92f6056943b8"
+  source_sha256: "sha256:a2110527668ddd1b173f24101dc54ae101e587ace52c00c39e14cc20ccccb1df"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_9690"
+    - unit_id: "normative_9746"
       family: "system_boundary"
       span:
         start:
-          offset: 9690
-          line: 77
+          offset: 9746
+          line: 79
           column: 1
         end:
-          offset: 13358
-          line: 98
+          offset: 13414
+          line: 100
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A verified bill of materials and supplier list for the declared apparatus configuration, with component or material supply datasets identified at the point they enter foreground assembly |\n| starting_condition_role | Foreground assembly starts from disclosed electronic, electromechanical, display, computing, storage, power, enclosure, probe/accessory, battery, and packaging inputs; upstream production is represented by traceable background datasets |\n| product_classification_scope | Complete electro-diagnostic apparatus corresponding to CPC 3.0 48121 and the scope restrictions in this PCR; accessories are included only when declared as part of the supplied configuration |\n| recursive_input_rule | A purchased complete electro-diagnostic apparatus of the same category shall be recorded as a technosphere input with supplier PCR-compliant upstream data and shall not be recursively decomposed again in the same foreground package |\n| upstream_dataset_requirement | Use geographically and temporally representative datasets for materials, printed circuit assemblies, displays, semiconductors, batteries, power supplies, cables, probes, packaging, energy, transport, and waste treatment; disclose proxies and data gaps |\n| disclosure | Declare modality, installation, configuration boundary, component masses, supplier coverage, manufacturing sites, accepted and rejected output, packaging, use scope, service life, use intensity, cleaning/disinfection, consumables, battery replacements, and end-of-life assumptions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_configuration_separation` | all datasets | Keep host apparatus, reusable probes/accessories, display/computing/storage, power hardware, installed battery, delivered consumables, use consumables, and packaging as separately identifiable inventory blocks before aggregation. | `who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`; `eu-mdr-2017-745` |\n| `boundary_lifecycle_stages` | cradle-to-gate and life-cycle datasets | Include product specification-relevant component production, manufacturing, assembly, testing, and packaging in cradle-to-gate results. Add distribution, installation, use, maintenance, cleaning/disinfection, consumables, battery replacement, data infrastructure, and end of life only when those stages are explicitly claimed and parameterized. | `iec-60601-1-9-2007`; `jacr-ultrasound-lca-2026` |\n| `boundary_diagnostic_only` | category eligibility | Include diagnostic ultrasound and electro-diagnostic monitoring or recording systems; exclude therapeutic ultrasound and other equipment whose primary function is treatment. Route ionizing-radiation apparatus and materially distinct high-infrastructure imaging systems to a dedicated PCR or manual review. | `iec-60601-2-37-2024` |\n| `boundary_reprocessing` | reusable patient-contact parts | Model cleaning, disinfection, or sterilization according to manufacturer instructions and patient-contact class. Keep console surfaces, reusable cables/cuffs, external probes, endocavitary probes, surgical probes, and single-use covers as distinct scenarios. | `cdc-disinfection-healthcare-equipment-2008`; `eu-mdr-2017-745` |\n| `boundary_end_of_life` | end-of-life scenarios | Separate non-infective electrical/electronic equipment, batteries, infectious items, and ordinary packaging. Do not apply a generic WEEE route to equipment expected to be infective before end of life. | `eu-weee-directive-2012-19`; `eu-batteries-regulation-2023-1542` |\n\n"
       headings:
@@ -1164,12 +1173,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 9690
-              line: 77
+              offset: 9746
+              line: 79
               column: 1
             end:
-              offset: 9711
-              line: 77
+              offset: 9767
+              line: 79
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1184,16 +1193,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41715"
+    - unit_id: "normative_42412"
       family: "allocation"
       span:
         start:
-          offset: 41715
-          line: 638
+          offset: 42412
+          line: 680
           column: 1
         end:
-          offset: 43391
-          line: 648
+          offset: 44088
+          line: 690
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared manufacturing lines and facilities | Subdivide and meter modality, subassembly, assembly, calibration, test, and packaging activities directly whenever technically feasible. | `iec-60601-1-9-2007` |\n| `allocation_shared_manufacturing` | residual shared utilities and overhead | When direct metering is not feasible, allocate electricity and utilities using a documented causal driver such as machine time, line time, test duration, or batch occupancy. Use mass only when no more causal driver is available, and disclose sensitivity. | `iec-60601-1-9-2007` |\n| `allocation_rework_and_rejects` | rework, scrap, and rejected apparatus | Assign rework and reject burdens to the production batch that caused them; do not dilute them across unrelated product families. | `kokare-cardiac-monitoring-lca-2021` |\n| `allocation_shared_use_infrastructure` | central stations, remote displays, servers, storage, printers, and shared chargers | Allocate shared use-stage equipment by measured device-hours, monitoring-hours, examinations, stored data, or another documented causal service driver; report excluded shared infrastructure. | `jacr-ultrasound-lca-2026` |\n| `allocation_recycling` | recovered materials and reusable parts | Report gross treatment burdens and recovered outputs. Apply cut-off, substitution, or another recycling approach only as required by the governing study method; state the approach and do not combine approaches within one result. | `eu-weee-directive-2012-19`; `eu-batteries-regulation-2023-1542` |\n\n"
       headings:
@@ -1212,12 +1221,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41715
-              line: 638
+              offset: 42412
+              line: 680
               column: 1
             end:
-              offset: 41755
-              line: 638
+              offset: 42452
+              line: 680
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1232,16 +1241,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54965"
+    - unit_id: "normative_56451"
       family: "validation"
       span:
         start:
-          offset: 54965
-          line: 687
+          offset: 56451
+          line: 730
           column: 1
         end:
-          offset: 57564
-          line: 700
+          offset: 59050
+          line: 743
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm the product flow UUID, Mass property UUID, Units of mass UUID, kg reference unit, and 1 kg amount; reject a stand-alone probe, sensor, accessory, therapeutic unit, ionizing-radiation apparatus, or single model as the category reference. | |\n| `validate_configuration_declaration` | product identity | Require every configuration dimension in section 1 and every qualifier in section 3; fail validation when host/accessory, display/computing/power, battery, consumables, or installation boundaries are ambiguous. | `who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`; `eu-mdr-2017-745` |\n| `validate_modality_separation` | aggregation and comparison | Do not aggregate monitoring, ECG, ultrasound, or other electro-diagnostic apparatus without retaining modality-specific configuration, manufacturing, use, consumable, and disinfection records. | `iec-60601-2-37-2024`; `who-oxygen-therapy-monitoring-2020` |\n| `validate_mass_balance` | manufacturing and end of life | Check net apparatus mass against host, accessories, display/computing, power, battery, consumables, packaging, rejects, and treatment outputs; report any unreconciled mass. | `kokare-cardiac-monitoring-lca-2021` |\n| `validate_use_intensity` | use-stage claims | Require annual examinations or monitoring hours, mode power and time, service life, utilization, maintenance, charging, data infrastructure, and electricity geography; a generic “in use” scenario is inconclusive. | `iec-60601-1-9-2007`; `jacr-ultrasound-lca-2026` |\n| `validate_disinfection` | reprocessing claims | Require patient-contact class, manufacturer method, agent and concentration, quantity, cycle count, reusable-item lifetime, and waste route; probe covers shall not silently eliminate required disinfection. | `cdc-disinfection-healthcare-equipment-2008`; `eu-mdr-2017-745` |\n| `validate_battery_and_consumables` | product and use boundary | Separate original installed batteries, replacements, charging losses, diagnostic consumables, cleaning materials, and delivered starter supplies; reject double counting between product mass and use inventory. | `who-oxygen-therapy-monitoring-2020`; `eu-batteries-regulation-2023-1542` |\n| `validate_source_and_protocol_links` | all constraining rows and rules | Every external-source or source-rule claim shall cite a listed source; every collected or calculated foreground row shall link to a defined collection protocol. | |\n\n"
       headings:
@@ -1260,12 +1269,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54965
-              line: 687
+              offset: 56451
+              line: 730
               column: 1
             end:
-              offset: 54987
-              line: 687
+              offset: 56473
+              line: 730
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1284,285 +1293,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_configuration_separation"
       identity_kind: "explicit"
-      unit_id: "normative_9690"
+      unit_id: "normative_9746"
       source_span:
         start:
-          offset: 11400
-          line: 92
+          offset: 11456
+          line: 94
           column: 1
         end:
-          offset: 11790
-          line: 92
+          offset: 11846
+          line: 94
           column: 391
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_lifecycle_stages"
       identity_kind: "explicit"
-      unit_id: "normative_9690"
+      unit_id: "normative_9746"
       source_span:
         start:
-          offset: 11791
-          line: 93
+          offset: 11847
+          line: 95
           column: 1
         end:
-          offset: 12261
-          line: 93
+          offset: 12317
+          line: 95
           column: 471
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_diagnostic_only"
       identity_kind: "explicit"
-      unit_id: "normative_9690"
+      unit_id: "normative_9746"
       source_span:
         start:
-          offset: 12262
-          line: 94
+          offset: 12318
+          line: 96
           column: 1
         end:
-          offset: 12647
-          line: 94
+          offset: 12703
+          line: 96
           column: 386
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_reprocessing"
       identity_kind: "explicit"
-      unit_id: "normative_9690"
+      unit_id: "normative_9746"
       source_span:
         start:
-          offset: 12648
-          line: 95
+          offset: 12704
+          line: 97
           column: 1
         end:
-          offset: 13035
-          line: 95
+          offset: 13091
+          line: 97
           column: 388
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_end_of_life"
       identity_kind: "explicit"
-      unit_id: "normative_9690"
+      unit_id: "normative_9746"
       source_span:
         start:
-          offset: 13036
-          line: 96
+          offset: 13092
+          line: 98
           column: 1
         end:
-          offset: 13356
-          line: 96
+          offset: 13412
+          line: 98
           column: 321
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_41715"
+      unit_id: "normative_42412"
       source_span:
         start:
-          offset: 41828
-          line: 642
+          offset: 42525
+          line: 684
           column: 1
         end:
-          offset: 42068
-          line: 642
+          offset: 42765
+          line: 684
           column: 241
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_manufacturing"
       identity_kind: "explicit"
-      unit_id: "normative_41715"
+      unit_id: "normative_42412"
       source_span:
         start:
-          offset: 42069
-          line: 643
+          offset: 42766
+          line: 685
           column: 1
         end:
-          offset: 42427
-          line: 643
+          offset: 43124
+          line: 685
           column: 359
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_41715"
+      unit_id: "normative_42412"
       source_span:
         start:
-          offset: 42428
-          line: 644
+          offset: 43125
+          line: 686
           column: 1
         end:
-          offset: 42673
-          line: 644
+          offset: 43370
+          line: 686
           column: 246
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_use_infrastructure"
       identity_kind: "explicit"
-      unit_id: "normative_41715"
+      unit_id: "normative_42412"
       source_span:
         start:
-          offset: 42674
-          line: 645
+          offset: 43371
+          line: 687
           column: 1
         end:
-          offset: 43023
-          line: 645
+          offset: 43720
+          line: 687
           column: 350
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_41715"
+      unit_id: "normative_42412"
       source_span:
         start:
-          offset: 43024
-          line: 646
+          offset: 43721
+          line: 688
           column: 1
         end:
-          offset: 43389
-          line: 646
+          offset: 44086
+          line: 688
           column: 366
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 55060
-          line: 691
+          offset: 56546
+          line: 734
           column: 1
         end:
-          offset: 55359
-          line: 691
+          offset: 56845
+          line: 734
           column: 300
     - pointer: "/validation_rules/1"
       rule_id: "validate_configuration_declaration"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 55360
-          line: 692
+          offset: 56846
+          line: 735
           column: 1
         end:
-          offset: 55736
-          line: 692
+          offset: 57222
+          line: 735
           column: 377
     - pointer: "/validation_rules/2"
       rule_id: "validate_modality_separation"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 55737
-          line: 693
+          offset: 57223
+          line: 736
           column: 1
         end:
-          offset: 56057
-          line: 693
+          offset: 57543
+          line: 736
           column: 321
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56058
-          line: 694
+          offset: 57544
+          line: 737
           column: 1
         end:
-          offset: 56331
-          line: 694
+          offset: 57817
+          line: 737
           column: 274
     - pointer: "/validation_rules/4"
       rule_id: "validate_use_intensity"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56332
-          line: 695
+          offset: 57818
+          line: 738
           column: 1
         end:
-          offset: 56645
-          line: 695
+          offset: 58131
+          line: 738
           column: 314
     - pointer: "/validation_rules/5"
       rule_id: "validate_disinfection"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56646
-          line: 696
+          offset: 58132
+          line: 739
           column: 1
         end:
-          offset: 56969
-          line: 696
+          offset: 58455
+          line: 739
           column: 324
     - pointer: "/validation_rules/6"
       rule_id: "validate_battery_and_consumables"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 56970
-          line: 697
+          offset: 58456
+          line: 740
           column: 1
         end:
-          offset: 57322
-          line: 697
+          offset: 58808
+          line: 740
           column: 353
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_and_protocol_links"
       identity_kind: "explicit"
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 57323
-          line: 698
+          offset: 58809
+          line: 741
           column: 1
         end:
-          offset: 57562
-          line: 698
+          offset: 59048
+          line: 741
           column: 240
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_9690"
+      unit_id: "normative_9746"
       source_span:
         start:
-          offset: 9690
-          line: 77
+          offset: 9746
+          line: 79
           column: 1
         end:
-          offset: 9711
-          line: 77
+          offset: 9767
+          line: 79
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_9690"
+      unit_id: "normative_9746"
       source_span:
         start:
-          offset: 9739
-          line: 81
+          offset: 9795
+          line: 83
           column: 1
         end:
-          offset: 11327
-          line: 88
+          offset: 11383
+          line: 90
           column: 298
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41715"
+      unit_id: "normative_42412"
       source_span:
         start:
-          offset: 41715
-          line: 638
+          offset: 42412
+          line: 680
           column: 1
         end:
-          offset: 41755
-          line: 638
+          offset: 42452
+          line: 680
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54965"
+      unit_id: "normative_56451"
       source_span:
         start:
-          offset: 54965
-          line: 687
+          offset: 56451
+          line: 730
           column: 1
         end:
-          offset: 54987
-          line: 687
+          offset: 56473
+          line: 730
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1571,5 +1580,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:da164ba2b033a7b61e0b16436ec534c1f80f7f8c1836b1c59eaa92f6056943b8"
-  generated_content_sha256: "sha256:48f76405655c231b4c20a25e0e3e77fc154cae64aa68b4f51a0138fc0a168812"
+    sha256: "sha256:a2110527668ddd1b173f24101dc54ae101e587ace52c00c39e14cc20ccccb1df"
+  generated_content_sha256: "sha256:876f9202620c1a866eedc603e8a0b6801f0ad00d6035ed9e9eeb6aee790be47e"

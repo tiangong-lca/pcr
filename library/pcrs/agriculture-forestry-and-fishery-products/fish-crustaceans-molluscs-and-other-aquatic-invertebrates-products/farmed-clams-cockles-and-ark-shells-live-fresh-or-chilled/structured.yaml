@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg drained live weight in shell"
   how_well: "Marketable size grade; live, fresh or chilled state as declared; mortality and reject share within declared limits"
   how_long_or_cycle: "One grow-out production cycle from stocking to dispatch, including landing-site handling"
-  reference_flow_link: "Process landing_site_handling, Outputs, Product flows, row reference_product_output"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: sb_starting_condition
@@ -125,14 +125,14 @@ process_inventory:
           name: "Clam seed (spat), live, at farm gate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Clam seed from a hatchery, nursery or natural collection crosses the foreground boundary at stocking and starts the grow-out cycle. The quantity is obtained from stocking logs and supplier delivery notes."
+          description: "Clam seed from a hatchery, nursery or natural collection crosses the foreground boundary at stocking and starts the grow-out cycle. The quantity is obtained from stocking logs and supplier delivery notes. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "stocked seed mass per production cycle, with seed count and size grade recorded alongside"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_seed_stocking_records
@@ -151,14 +151,14 @@ process_inventory:
           name: "Nitrogen fertilizer (urea or equivalent)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nitrogen fertilizer such as urea is recorded when pond fertilization is practised to sustain phytoplankton. The quantity is obtained from purchase invoices and field application logs."
+          description: "Nitrogen fertilizer such as urea is recorded when pond fertilization is practised to sustain phytoplankton. The quantity is obtained from purchase invoices and field application logs. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "applied fertilizer mass per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fertilizer_records
@@ -179,14 +179,14 @@ process_inventory:
           flow_ref:
             uuid: "8c9749b5-e19f-4480-a575-3058aff804b3"
           property_unit: "Mass / kg"
-          description: "Phosphate fertilizer is recorded when pond fertilization is practised. The quantity is obtained from purchase invoices and field application logs."
+          description: "Phosphate fertilizer is recorded when pond fertilization is practised. The quantity is obtained from purchase invoices and field application logs. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "applied fertilizer mass per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fertilizer_records
@@ -207,14 +207,14 @@ process_inventory:
           flow_ref:
             uuid: "88c10493-a480-431e-9ea2-372d3a99318d"
           property_unit: "Mass / kg"
-          description: "Lime is recorded when ponds or culture bottoms are disinfected or conditioned before stocking. The quantity is obtained from pond preparation logs and purchase invoices."
+          description: "Lime is recorded when ponds or culture bottoms are disinfected or conditioned before stocking. The quantity is obtained from pond preparation logs and purchase invoices. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "applied lime mass per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pond_preparation_records
@@ -235,14 +235,14 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Electricity powers aerators and water exchange pumps during grow-out. The quantity is obtained from meter readings or utility bills allocated to the grow-out process."
+          description: "Electricity powers aerators and water exchange pumps during grow-out. The quantity is obtained from meter readings or utility bills allocated to the grow-out process. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "metered electricity allocated to grow-out per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_records
@@ -263,14 +263,14 @@ process_inventory:
           flow_ref:
             uuid: "9fc9d30c-0229-459c-a7f5-8f55d6533225"
           property_unit: "Mass / kg"
-          description: "Diesel fuels culture boats and machinery used for inspection, maintenance and in-situ work during grow-out. The quantity is obtained from fuel purchase records and equipment logs."
+          description: "Diesel fuels culture boats and machinery used for inspection, maintenance and in-situ work during grow-out. The quantity is obtained from fuel purchase records and equipment logs. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "diesel consumed by grow-out operations per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fuel_records
@@ -291,14 +291,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19f116-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
-          description: "Nets, mesh bags, ropes and other plastic culture gear are consumed over their service life. The quantity is obtained from stock records and replacement logs annualized per cycle."
+          description: "Nets, mesh bags, ropes and other plastic culture gear are consumed over their service life. The quantity is obtained from stock records and replacement logs annualized per cycle. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "annualized consumption of plastic gear per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_consumption_records
@@ -319,14 +319,14 @@ process_inventory:
           flow_ref:
             uuid: "b5a65214-5930-42b6-994f-02fbcf42798b"
           property_unit: "Volume / m3"
-          description: "Bamboo stakes and supports are recorded when intertidal or pond culture uses bamboo structures. The quantity is obtained from stock records annualized per cycle."
+          description: "Bamboo stakes and supports are recorded when intertidal or pond culture uses bamboo structures. The quantity is obtained from stock records annualized per cycle. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "annualized bamboo consumption per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_consumption_records
@@ -353,14 +353,14 @@ process_inventory:
           flow_ref:
             uuid: "4a6625c6-2c26-4618-aaab-4ea8949e5635"
           property_unit: "Mass / kg"
-          description: "Market-size live clams standing in the culture system at the end of grow-out transfer to harvesting. The quantity equals the harvested yield reconciled with harvest records."
+          description: "Market-size live clams standing in the culture system at the end of grow-out transfer to harvesting. The quantity equals the harvested yield reconciled with harvest records. Source basis — per production cycle output."
           amount:
             expression: "marketable live weight per production cycle reconciled with harvest yield records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production cycle output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_harvest_yield_records
@@ -382,14 +382,14 @@ process_inventory:
           flow_ref:
             uuid: "3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3"
           property_unit: "Mass / kg"
-          description: "Worn-out nets, ropes and other plastic gear leave the process as waste at replacement. The quantity is obtained from waste transfer notes or weighed disposal records."
+          description: "Worn-out nets, ropes and other plastic gear leave the process as waste at replacement. The quantity is obtained from waste transfer notes or weighed disposal records. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "disposed plastic gear mass per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -408,14 +408,14 @@ process_inventory:
           name: "Dead stock and shell residues from bivalve culture"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Clams that die during grow-out and their shell residues are collected or returned to the culture bottom. The quantity is estimated from periodic mortality inspections."
+          description: "Clams that die during grow-out and their shell residues are collected or returned to the culture bottom. The quantity is estimated from periodic mortality inspections. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "estimated dead stock mass per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mortality_records
@@ -437,14 +437,14 @@ process_inventory:
           flow_ref:
             uuid: "e1716164-e906-48e4-ad77-8f2ec4a9a4c5"
           property_unit: "Mass / kg"
-          description: "Net nitrogen exchange between the culture system and coastal water combines fertilizer input, influent water nitrogen, harvested biomass removal and sediment retention; negative values denote net removal by the clams. The quantity is calculated by rule cr_nutrient_balance."
+          description: "Net nitrogen exchange between the culture system and coastal water combines fertilizer input, influent water nitrogen, harvested biomass removal and sediment retention; negative values denote net removal by the clams. The quantity is calculated by rule cr_nutrient_balance. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "net nitrogen exchange per production cycle from the nutrient balance calculation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_nutrient_balance_records
@@ -465,14 +465,14 @@ process_inventory:
           flow_ref:
             uuid: "f9df3107-6b59-4067-b920-3c61cf3630c7"
           property_unit: "Mass / kg"
-          description: "Net phosphorus exchange between the culture system and coastal water follows the same balance as nitrogen; negative values denote net removal. The quantity is calculated by rule cr_nutrient_balance."
+          description: "Net phosphorus exchange between the culture system and coastal water follows the same balance as nitrogen; negative values denote net removal. The quantity is calculated by rule cr_nutrient_balance. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "net phosphorus exchange per production cycle from the nutrient balance calculation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_nutrient_balance_records
@@ -493,14 +493,14 @@ process_inventory:
           flow_ref:
             uuid: "618d3d9a-9f85-417d-b0c4-e87942a9e345"
           property_unit: "Mass / kg"
-          description: "Biodeposits and maintenance activities change suspended solids exchange with the surrounding water. The quantity is modelled when direct measurement is unavailable."
+          description: "Biodeposits and maintenance activities change suspended solids exchange with the surrounding water. The quantity is modelled when direct measurement is unavailable. Source basis — per kg marketable live clams transferred to harvest."
           amount:
             expression: "modelled net suspended solids per production cycle"
             value_mode: "modelled_estimate"
             specificity: "site_specific"
             basis:
-              text: "per kg marketable live clams transferred to harvest"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "reasoned_estimate"
               source_ids: []
@@ -524,14 +524,14 @@ process_inventory:
           flow_ref:
             uuid: "9fc9d30c-0229-459c-a7f5-8f55d6533225"
           property_unit: "Mass / kg"
-          description: "Diesel fuels harvest boats, dredges and pump systems during harvesting. The quantity is obtained from fuel purchase records and equipment logs allocated to harvesting."
+          description: "Diesel fuels harvest boats, dredges and pump systems during harvesting. The quantity is obtained from fuel purchase records and equipment logs allocated to harvesting. Source basis — per kg harvested live clams landed."
           amount:
             expression: "diesel consumed by harvesting per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg harvested live clams landed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fuel_records_harvest
@@ -552,14 +552,14 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Electricity powers hydraulic harvesting pumps and winches where used. The quantity is obtained from meter readings allocated to harvesting."
+          description: "Electricity powers hydraulic harvesting pumps and winches where used. The quantity is obtained from meter readings allocated to harvesting. Source basis — per kg harvested live clams landed."
           amount:
             expression: "metered electricity allocated to harvesting per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg harvested live clams landed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_records_harvest
@@ -586,14 +586,14 @@ process_inventory:
           flow_ref:
             uuid: "4a6625c6-2c26-4618-aaab-4ea8949e5635"
           property_unit: "Mass / kg"
-          description: "Harvested live clams are landed and transferred to landing-site handling. The quantity is obtained from landing weighing records."
+          description: "Weigh landed live clams before transfer to handling or direct release. For direct release reconcile the landing weight with the saleable dispatch weight. Source basis — per production cycle output."
           amount:
             expression: "landed live weight per production cycle from calibrated weighing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production cycle output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_harvest_yield_records_harvest
@@ -613,14 +613,14 @@ process_inventory:
           name: "Undersized clams and incidental by-catch returned alive"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Undersized clams and incidental by-catch sorted at harvest are returned to the culture water. The quantity is estimated from sorting records at landing."
+          description: "Undersized clams and incidental by-catch sorted at harvest are returned to the culture water. The quantity is estimated from sorting records at landing. Source basis — per kg harvested live clams landed."
           amount:
             expression: "estimated returned mass per production cycle"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg harvested live clams landed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_harvest_yield_records_harvest
@@ -642,14 +642,14 @@ process_inventory:
           flow_ref:
             uuid: "618d3d9a-9f85-417d-b0c4-e87942a9e345"
           property_unit: "Mass / kg"
-          description: "Dredging, raking or hydraulic harvesting disturbs sediment and releases suspended solids. The quantity is modelled when direct measurement is unavailable."
+          description: "Dredging, raking or hydraulic harvesting disturbs sediment and releases suspended solids. The quantity is modelled when direct measurement is unavailable. Source basis — per kg harvested live clams landed."
           amount:
             expression: "modelled suspended solids release per production cycle"
             value_mode: "modelled_estimate"
             specificity: "technology_specific"
             basis:
-              text: "per kg harvested live clams landed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "reasoned_estimate"
               source_ids: []
@@ -673,14 +673,14 @@ process_inventory:
           flow_ref:
             uuid: "3a8411b6-e476-4f98-9d77-0d492661a07f"
           property_unit: "Volume / m3"
-          description: "Clean water for washing and depuration crosses the boundary at the landing facility; seawater may substitute tap water and is recorded as water volume with the source declared. The quantity is obtained from water meters or pumping records."
+          description: "Clean water for washing and depuration crosses the boundary at the landing facility; seawater may substitute tap water and is recorded as water volume with the source declared. The quantity is obtained from water meters or pumping records. Source basis — per kg dispatched live, fresh or chilled clams."
           amount:
             expression: "metered water volume per handling season"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dispatched live, fresh or chilled clams"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -701,14 +701,14 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Electricity powers depuration pumps, aeration, ice making and cold storage at the landing facility. The quantity is obtained from meter readings allocated to handling."
+          description: "Electricity powers depuration pumps, aeration, ice making and cold storage at the landing facility. The quantity is obtained from meter readings allocated to handling. Source basis — per kg dispatched live, fresh or chilled clams."
           amount:
             expression: "metered electricity allocated to handling per season"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dispatched live, fresh or chilled clams"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_records
@@ -729,14 +729,14 @@ process_inventory:
           flow_ref:
             uuid: "1ff2c05e-4b5d-4971-9883-65f2a6b0007f"
           property_unit: "Mass / kg"
-          description: "Ice is recorded when the product is chilled for dispatch. The quantity is obtained from purchase invoices or ice-maker records."
+          description: "Ice is recorded when the product is chilled for dispatch. The quantity is obtained from purchase invoices or ice-maker records. Source basis — per kg dispatched live, fresh or chilled clams."
           amount:
             expression: "ice consumed per handling season"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dispatched live, fresh or chilled clams"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_ice_records
@@ -763,13 +763,13 @@ process_inventory:
           flow_ref:
             uuid: "4a6625c6-2c26-4618-aaab-4ea8949e5635"
           property_unit: "Mass / kg"
-          description: "The reference product leaves the landing-site gate live, fresh or chilled for first sale. The quantity is obtained from dispatch weighing records and equals the reference flow amount of 1 kg in the normalized data package."
+          description: "The reference product leaves the landing-site gate live, fresh or chilled for first sale. The quantity is obtained from dispatch weighing records and equals the reference flow amount of 1 kg in the normalized data package. Measurement basis — dispatched live weight per handling season; normalized to 1 kg reference flow. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "dispatched live weight per handling season; normalized to 1 kg reference flow"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "reference flow of 1 kg dispatched product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -790,14 +790,14 @@ process_inventory:
           name: "Rejected dead or broken clams from grading"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Dead or broken clams rejected during grading leave the process as organic waste. The quantity is obtained from grading line records."
+          description: "Dead or broken clams rejected during grading leave the process as organic waste. The quantity is obtained from grading line records. Source basis — per kg dispatched live, fresh or chilled clams."
           amount:
             expression: "rejected mass per handling season"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dispatched live, fresh or chilled clams"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_records
@@ -819,14 +819,14 @@ process_inventory:
           flow_ref:
             uuid: "e57fc631-2c77-457a-aa30-be79e357792b"
           property_unit: "Mass / kg"
-          description: "Depuration and washing effluent carries organic matter measured as chemical oxygen demand. The quantity is modelled from effluent volume and declared effluent quality or measured directly."
+          description: "Depuration and washing effluent carries organic matter measured as chemical oxygen demand. The quantity is modelled from effluent volume and declared effluent quality or measured directly. Source basis — per kg dispatched live, fresh or chilled clams."
           amount:
             expression: "modelled or measured COD load per handling season"
             value_mode: "modelled_estimate"
             specificity: "site_specific"
             basis:
-              text: "per kg dispatched live, fresh or chilled clams"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "reasoned_estimate"
               source_ids: []
@@ -846,14 +846,14 @@ process_inventory:
           flow_ref:
             uuid: "618d3d9a-9f85-417d-b0c4-e87942a9e345"
           property_unit: "Mass / kg"
-          description: "Washing effluent carries sand, silt and shell debris as suspended solids. The quantity is modelled from effluent volume and declared effluent quality or measured directly."
+          description: "Washing effluent carries sand, silt and shell debris as suspended solids. The quantity is modelled from effluent volume and declared effluent quality or measured directly. Source basis — per kg dispatched live, fresh or chilled clams."
           amount:
             expression: "modelled or measured suspended solids load per handling season"
             value_mode: "modelled_estimate"
             specificity: "site_specific"
             basis:
-              text: "per kg dispatched live, fresh or chilled clams"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "reasoned_estimate"
               source_ids: []
@@ -887,204 +887,204 @@ dataset_production:
       flow_role: "clam seed input"
       record_type: "stocking log"
       raw_fields: "seed batch id; stocked mass; seed count; size grade; stocking date"
-      collection_method: "farm stocking records with supplier delivery notes"
+      collection_method: "farm stocking records with supplier delivery notes. sum of stocked seed mass per cycle"
       unit: "kg"
       frequency: "per stocking event"
       temporal_coverage: "full grow-out cycle"
       site_scope: "each pond or culture parcel"
-      aggregation_rule: "sum of stocked seed mass per cycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier invoices; signed stocking log"
     - protocol_id: cp_fertilizer_records
       process_id: "grow_out_culture"
       flow_role: "fertilizer inputs"
       record_type: "purchase and application log"
       raw_fields: "product name; nutrient content; applied mass; application date"
-      collection_method: "purchase invoices and field application log"
+      collection_method: "purchase invoices and field application log. sum per cycle by fertilizer product"
       unit: "kg"
       frequency: "per application"
       temporal_coverage: "full grow-out cycle"
       site_scope: "each pond"
-      aggregation_rule: "sum per cycle by fertilizer product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices; fertilizer label or specification"
     - protocol_id: cp_pond_preparation_records
       process_id: "grow_out_culture"
       flow_role: "lime input"
       record_type: "preparation record"
       raw_fields: "lime product; applied mass; date; pond area"
-      collection_method: "pond preparation log with purchase invoices"
+      collection_method: "pond preparation log with purchase invoices. sum per cycle"
       unit: "kg"
       frequency: "per pond preparation"
       temporal_coverage: "one preparation per production cycle"
       site_scope: "each pond"
-      aggregation_rule: "sum per cycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "preparation log; purchase invoices"
     - protocol_id: cp_electricity_records
       process_id: "grow_out_culture"
       flow_role: "electricity input"
       record_type: "metered consumption record"
       raw_fields: "meter reading; period; allocated equipment"
-      collection_method: "meter readings or utility bills, allocated by equipment hours where shared"
+      collection_method: "meter readings or utility bills, allocated by equipment hours where shared. sum per period allocated to each process"
       unit: "kWh"
       frequency: "monthly"
       temporal_coverage: "at least one full production cycle"
       site_scope: "whole farm allocated to processes"
-      aggregation_rule: "sum per period allocated to each process"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "utility bills; meter reading records"
     - protocol_id: cp_fuel_records
       process_id: "grow_out_culture"
       flow_role: "diesel input"
       record_type: "fuel log"
       raw_fields: "fuel type; mass or volume; date; equipment"
-      collection_method: "fuel purchase records and equipment logs"
+      collection_method: "fuel purchase records and equipment logs. sum per cycle allocated to each process"
       unit: "kg"
       frequency: "per purchase or monthly"
       temporal_coverage: "full production cycle"
       site_scope: "farm fleet allocated to processes"
-      aggregation_rule: "sum per cycle allocated to each process"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "fuel invoices; equipment hour logs"
     - protocol_id: cp_material_consumption_records
       process_id: "grow_out_culture"
       flow_role: "gear material inputs"
       record_type: "consumption record"
       raw_fields: "material type; mass or volume; service life; replaced share"
-      collection_method: "stock records and replacement logs annualized over service life"
+      collection_method: "stock records and replacement logs annualized over service life. annualized consumption summed per cycle"
       unit: "kg or m3"
       frequency: "per replacement event"
       temporal_coverage: "full production cycle"
       site_scope: "each culture parcel"
-      aggregation_rule: "annualized consumption summed per cycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "purchase invoices; inventory counts"
     - protocol_id: cp_harvest_yield_records
       process_id: "grow_out_culture"
       flow_role: "harvested output"
       record_type: "harvest log"
       raw_fields: "harvest date; parcel; landed live weight"
-      collection_method: "landing weighing with calibrated scales"
+      collection_method: "landing weighing with calibrated scales. sum per cycle"
       unit: "kg"
       frequency: "per harvest event"
       temporal_coverage: "harvest season of the cycle"
       site_scope: "each harvested parcel"
-      aggregation_rule: "sum per cycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "weighing records; sales slips"
     - protocol_id: cp_mortality_records
       process_id: "grow_out_culture"
       flow_role: "dead stock output"
       record_type: "mortality log"
       raw_fields: "event date; estimated mass; cause; disposal route"
-      collection_method: "periodic mortality estimates during culture inspection"
+      collection_method: "periodic mortality estimates during culture inspection. sum per cycle"
       unit: "kg"
       frequency: "monthly or per event"
       temporal_coverage: "full production cycle"
       site_scope: "each culture parcel"
-      aggregation_rule: "sum per cycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "inspection notes; disposal records"
     - protocol_id: cp_waste_records
       process_id: "grow_out_culture"
       flow_role: "waste gear output"
       record_type: "waste transfer log"
       raw_fields: "waste type; mass; disposal route"
-      collection_method: "waste transfer notes or weighed disposal records"
+      collection_method: "waste transfer notes or weighed disposal records. sum per cycle"
       unit: "kg"
       frequency: "per disposal event"
       temporal_coverage: "full production cycle"
       site_scope: "whole farm"
-      aggregation_rule: "sum per cycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "waste contractor receipts"
     - protocol_id: cp_nutrient_balance_records
       process_id: "grow_out_culture"
       flow_role: "nutrient balance inputs"
       record_type: "water and biomass test record"
       raw_fields: "fertilizer nutrient input; influent water nutrient concentration; harvested biomass nutrient content"
-      collection_method: "laboratory analysis of water and biomass samples with fertilizer specifications"
+      collection_method: "laboratory analysis of water and biomass samples with fertilizer specifications. cycle nutrient balance normalized per kg output"
       unit: "kg"
       frequency: "water sampled at stocking, mid-cycle and harvest; biomass at harvest"
       temporal_coverage: "full production cycle"
       site_scope: "each pond or water exchange zone"
-      aggregation_rule: "cycle nutrient balance normalized per kg output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory reports; sampling records"
     - protocol_id: cp_water_records
       process_id: "landing_site_handling"
       flow_role: "process water input"
       record_type: "water meter log"
       raw_fields: "source type; volume; period"
-      collection_method: "water meter readings or pumping records"
+      collection_method: "water meter readings or pumping records. sum per season"
       unit: "m3"
       frequency: "monthly"
       temporal_coverage: "handling season of the cycle"
       site_scope: "landing facility"
-      aggregation_rule: "sum per season"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter readings; utility bills"
     - protocol_id: cp_ice_records
       process_id: "landing_site_handling"
       flow_role: "ice input"
       record_type: "ice consumption log"
       raw_fields: "ice mass; date; source"
-      collection_method: "purchase invoices or ice-maker records"
+      collection_method: "purchase invoices or ice-maker records. sum per season"
       unit: "kg"
       frequency: "per dispatch day"
       temporal_coverage: "handling season of the cycle"
       site_scope: "landing facility"
-      aggregation_rule: "sum per season"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices; ice-maker logs"
     - protocol_id: cp_product_dispatch_records
       process_id: "landing_site_handling"
       flow_role: "reference product output"
       record_type: "dispatch log"
       raw_fields: "dispatch date; product state; mass; grade"
-      collection_method: "calibrated scale weighing at dispatch"
+      collection_method: "calibrated scale weighing at dispatch. sum per season"
       unit: "kg"
       frequency: "per dispatch"
       temporal_coverage: "handling season of the cycle"
       site_scope: "landing facility"
-      aggregation_rule: "sum per season"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "dispatch notes; sales records"
     - protocol_id: cp_reject_records
       process_id: "landing_site_handling"
       flow_role: "grading rejects output"
       record_type: "grading log"
       raw_fields: "reject mass; cause; disposal route"
-      collection_method: "grading line records"
+      collection_method: "grading line records. sum per season"
       unit: "kg"
       frequency: "per grading batch"
       temporal_coverage: "handling season of the cycle"
       site_scope: "landing facility"
-      aggregation_rule: "sum per season"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "grading logs; disposal records"
     - protocol_id: cp_electricity_records_harvest
       process_id: "harvesting"
       flow_role: "electricity input"
       record_type: "metered consumption record"
       raw_fields: "meter reading; period; allocated equipment"
-      collection_method: "meter readings or utility bills allocated to harvesting equipment"
+      collection_method: "meter readings or utility bills allocated to harvesting equipment. sum per harvest season allocated to the process"
       unit: "kWh"
       frequency: "monthly"
       temporal_coverage: "harvest season of the cycle"
       site_scope: "farm allocated to harvesting"
-      aggregation_rule: "sum per harvest season allocated to the process"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "utility bills; meter reading records"
     - protocol_id: cp_fuel_records_harvest
       process_id: "harvesting"
       flow_role: "diesel input"
       record_type: "fuel log"
       raw_fields: "fuel type; mass or volume; date; equipment"
-      collection_method: "fuel purchase records and equipment logs allocated to harvesting"
+      collection_method: "fuel purchase records and equipment logs allocated to harvesting. sum per harvest season allocated to the process"
       unit: "kg"
       frequency: "per purchase or monthly"
       temporal_coverage: "harvest season of the cycle"
       site_scope: "farm fleet allocated to harvesting"
-      aggregation_rule: "sum per harvest season allocated to the process"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "fuel invoices; equipment hour logs"
     - protocol_id: cp_harvest_yield_records_harvest
       process_id: "harvesting"
       flow_role: "harvested output and returned undersized"
       record_type: "harvest and sorting log"
       raw_fields: "harvest date; parcel; landed live weight; returned undersized and by-catch estimate"
-      collection_method: "landing weighing with calibrated scales and sorting estimates"
+      collection_method: "landing weighing with calibrated scales and sorting estimates. sum per cycle"
       unit: "kg"
       frequency: "per harvest event"
       temporal_coverage: "harvest season of the cycle"
       site_scope: "each harvested parcel"
-      aggregation_rule: "sum per cycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "weighing records; sorting notes"
   calculation_rules:
     - id: cr_output_normalization
@@ -1119,6 +1119,25 @@ dataset_production:
         - "dispatch records"
         - "reject records"
       output: "reconciled harvest-to-dispatch mass closure"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "When landing_site_handling applies, use the dispatched mass of reference_product_output. Chilled or depurated lots require this step. For direct release at landing, use the saleable drained in-shell live weight from harvested_clams after reconciling rejects and losses. Count each released lot once."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -1189,19 +1208,19 @@ data_sources:
     used_for: "allocation hierarchy for shared inputs"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7ea4cb0183f64e43f62941b5de0e0988bcf9836656dcd176a5ab3112d08329bc"
+  source_sha256: "sha256:c8520e5f169aa73042da4af7a31270fde9fccdfa16dddfbaf9c0d44e76bb279d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5441"
+    - unit_id: "normative_5721"
       family: "system_boundary"
       span:
         start:
-          offset: 5441
-          line: 61
+          offset: 5721
+          line: 65
           column: 1
         end:
-          offset: 7515
-          line: 82
+          offset: 7795
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Clam seed (spat) at the grow-out farm gate, ready for stocking; hatchery, nursery or natural seed collection that produced the seed is upstream of the foreground boundary |\n| starting_condition_role | boundary_start |\n| product_classification_scope | CPC 3.0 code 04452, farmed clams, cockles and ark shells, live, fresh or chilled |\n| recursive_input_rule | Clam seed or live clams of the same product category received from another farm are recorded as product inputs carrying an upstream dataset produced under this PCR; the receiving data package does not recurse into the earlier production cycle |\n| upstream_dataset_requirement | Seed supply, fertilizers, lime, electricity, diesel, gear materials, process water and ice are supplied by supplier-specific foreground datasets or by secondary background datasets |\n| disclosure | The data package declares culture system, site and water body, stocking density and cycle length, fertilization and pond preparation practice, harvesting method, depuration practice, survival rate, allocation keys and cut-off choices |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_starting_condition` | foreground system boundary | The foreground boundary starts at clam seed delivered to the grow-out farm; seed production burdens enter only through the upstream dataset of the seed input flow. | `fao-cultured-aquatic-species-ruditapes-philippinarum` |\n| `sb_recursive_input` | same-category inputs | Live clams or seed of this category moved between farms are modelled as product inputs with an upstream dataset under this PCR, never as a recursive expansion of the receiving dataset. |  |\n| `sb_cut_off` | foreground inputs | An input may be cut off only when its mass share is below 1% of total product inputs and the cumulative cut-off stays below 5%; capital gear with multi-cycle service life is annualized instead of cut off, and every cut-off is disclosed. |  |\n\n"
       headings:
@@ -1220,12 +1239,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5441
-              line: 61
+              offset: 5721
+              line: 65
               column: 1
             end:
-              offset: 5462
-              line: 61
+              offset: 5742
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1240,16 +1259,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37027"
+    - unit_id: "normative_38499"
       family: "allocation"
       span:
         start:
-          offset: 37027
-          line: 740
+          offset: 38499
+          line: 798
           column: 1
         end:
-          offset: 37963
-          line: 748
+          offset: 39435
+          line: 806
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_shell_part_of_product` | reference product | Shells are part of the live in-shell reference product; no allocation between meat and shell is performed. |  |\n| `al_polyculture_shared_inputs` | shared pond or flat inputs in multi-species culture | Where clams share ponds, flats or equipment with other species, shared inputs are allocated to the clam output by economic value of the harvested outputs over the cycle; physical mass allocation is used only when value data are unavailable, and the applied key is disclosed. | `iso-14044-2006` |\n| `al_mortality_no_coproduct` | dead stock, rejects and returned undersized clams | Mortalities, grading rejects and returned undersized clams carry no economic value and receive no allocated burden; all foreground burdens remain with the dispatched reference product. |  |\n\n"
       headings:
@@ -1268,12 +1287,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37027
-              line: 740
+              offset: 38499
+              line: 798
               column: 1
             end:
-              offset: 37067
-              line: 740
+              offset: 38539
+              line: 798
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1288,16 +1307,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46739"
+    - unit_id: "normative_49642"
       family: "validation"
       span:
         start:
-          offset: 46739
-          line: 791
+          offset: 49642
+          line: 851
           column: 1
         end:
-          offset: 47847
-          line: 801
+          offset: 50750
+          line: 861
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference_flow_identity` | reference flow definition | The data package reference flow carries the product flow, flow property and unit group UUIDs declared in section 3, with reference amount 1 and unit kg. |  |\n| `vr_required_qualifiers` | dataset metadata and reference flow comment | Every required qualifier in section 3 is declared; a data package with a missing qualifier fails validation. |  |\n| `vr_mass_closure` | harvest and handling mass balance | Harvested mass reconciles with dispatched mass plus rejects and handling mortality within 10 percent, and the closure calculation is documented. |  |\n| `vr_unit_consistency` | inventory rows | Amounts use the units declared in the flow rows and section 4; electricity is stored consistently in kWh or MJ with the conversion documented. |  |\n| `vr_range_conformance` | collected foreground amounts | Collected amounts outside a QA guardrail range are flagged with an explanation or corrected before the data package is treated as conforming. |  |\n\n"
       headings:
@@ -1316,12 +1335,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46739
-              line: 791
+              offset: 49642
+              line: 851
               column: 1
             end:
-              offset: 46761
-              line: 791
+              offset: 49664
+              line: 851
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1340,194 +1359,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_starting_condition"
       identity_kind: "explicit"
-      unit_id: "normative_5441"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 6717
-          line: 78
+          offset: 6997
+          line: 82
           column: 1
         end:
-          offset: 6996
-          line: 78
+          offset: 7276
+          line: 82
           column: 280
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_5441"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 6997
-          line: 79
+          offset: 7277
+          line: 83
           column: 1
         end:
-          offset: 7234
-          line: 79
+          offset: 7514
+          line: 83
           column: 238
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_cut_off"
       identity_kind: "explicit"
-      unit_id: "normative_5441"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 7235
-          line: 80
+          offset: 7515
+          line: 84
           column: 1
         end:
-          offset: 7513
-          line: 80
+          offset: 7793
+          line: 84
           column: 279
     - pointer: "/allocation_rules/0"
       rule_id: "al_shell_part_of_product"
       identity_kind: "explicit"
-      unit_id: "normative_37027"
+      unit_id: "normative_38499"
       source_span:
         start:
-          offset: 37140
-          line: 744
+          offset: 38612
+          line: 802
           column: 1
         end:
-          offset: 37302
-          line: 744
+          offset: 38774
+          line: 802
           column: 163
     - pointer: "/allocation_rules/1"
       rule_id: "al_polyculture_shared_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_37027"
+      unit_id: "normative_38499"
       source_span:
         start:
-          offset: 37303
-          line: 745
+          offset: 38775
+          line: 803
           column: 1
         end:
-          offset: 37687
-          line: 745
+          offset: 39159
+          line: 803
           column: 385
     - pointer: "/allocation_rules/2"
       rule_id: "al_mortality_no_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_37027"
+      unit_id: "normative_38499"
       source_span:
         start:
-          offset: 37688
-          line: 746
+          offset: 39160
+          line: 804
           column: 1
         end:
-          offset: 37961
-          line: 746
+          offset: 39433
+          line: 804
           column: 274
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference_flow_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46739"
+      unit_id: "normative_49642"
       source_span:
         start:
-          offset: 46834
-          line: 795
+          offset: 49737
+          line: 855
           column: 1
         end:
-          offset: 47052
-          line: 795
+          offset: 49955
+          line: 855
           column: 219
     - pointer: "/validation_rules/1"
       rule_id: "vr_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_46739"
+      unit_id: "normative_49642"
       source_span:
         start:
-          offset: 47053
-          line: 796
+          offset: 49956
+          line: 856
           column: 1
         end:
-          offset: 47241
-          line: 796
+          offset: 50144
+          line: 856
           column: 189
     - pointer: "/validation_rules/2"
       rule_id: "vr_mass_closure"
       identity_kind: "explicit"
-      unit_id: "normative_46739"
+      unit_id: "normative_49642"
       source_span:
         start:
-          offset: 47242
-          line: 797
+          offset: 50145
+          line: 857
           column: 1
         end:
-          offset: 47449
-          line: 797
+          offset: 50352
+          line: 857
           column: 208
     - pointer: "/validation_rules/3"
       rule_id: "vr_unit_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_46739"
+      unit_id: "normative_49642"
       source_span:
         start:
-          offset: 47450
-          line: 798
+          offset: 50353
+          line: 858
           column: 1
         end:
-          offset: 47640
-          line: 798
+          offset: 50543
+          line: 858
           column: 191
     - pointer: "/validation_rules/4"
       rule_id: "vr_range_conformance"
       identity_kind: "explicit"
-      unit_id: "normative_46739"
+      unit_id: "normative_49642"
       source_span:
         start:
-          offset: 47641
-          line: 799
+          offset: 50544
+          line: 859
           column: 1
         end:
-          offset: 47845
-          line: 799
+          offset: 50748
+          line: 859
           column: 205
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5441"
+      unit_id: "normative_5721"
       source_span:
         start:
-          offset: 5441
-          line: 61
-          column: 1
-        end:
-          offset: 5462
-          line: 61
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5441"
-      source_span:
-        start:
-          offset: 5490
+          offset: 5721
           line: 65
           column: 1
         end:
-          offset: 6624
-          line: 72
+          offset: 5742
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5721"
+      source_span:
+        start:
+          offset: 5770
+          line: 69
+          column: 1
+        end:
+          offset: 6904
+          line: 76
           column: 251
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37027"
+      unit_id: "normative_38499"
       source_span:
         start:
-          offset: 37027
-          line: 740
+          offset: 38499
+          line: 798
           column: 1
         end:
-          offset: 37067
-          line: 740
+          offset: 38539
+          line: 798
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46739"
+      unit_id: "normative_49642"
       source_span:
         start:
-          offset: 46739
-          line: 791
+          offset: 49642
+          line: 851
           column: 1
         end:
-          offset: 46761
-          line: 791
+          offset: 49664
+          line: 851
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1536,5 +1555,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7ea4cb0183f64e43f62941b5de0e0988bcf9836656dcd176a5ab3112d08329bc"
-  generated_content_sha256: "sha256:09b0fe418d2160de8b346cf096dfcc1f42ee714447fb68d9a49291b9c076252e"
+    sha256: "sha256:c8520e5f169aa73042da4af7a31270fde9fccdfa16dddfbaf9c0d44e76bb279d"
+  generated_content_sha256: "sha256:4693eefe6d5686b82ac92202aba6bad1b86860cf3178d922f80b7f15ab0bf5a2"

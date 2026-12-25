@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处 1 kg 产品净质量，不含包装、托盘、冰衣和游离液体 |
 | How well | 满足生产者对产品形态、水分、粒度或片形、配方、预期用途以及适用时食品级状态的放行规范 |
 | How long or cycle | 一个生产批次或生产活动直至质量放行；不规定使用阶段持续时间 |
-| reference_flow_link | 功能单位由下列单一 Tiangong 参考产品流的 1 kg 合格产品净质量实现 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 合格产品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 马铃薯面粉、粉末、片状、粒状和颗粒状食品 `ab16817e-97bc-46df-99e6-362d7a934676` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态；生产路线；预期用途及食品级状态；净质量基准；销售状态湿基水分；适用时添加盐含量或盐度；适用时冰衣状态及扣除冰衣的质量；存在游离液体时的沥干质量基准；配方及留在产品中的加工助剂；包装状态；放行规范 |
 
 Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数据、过程说明、参考流备注或等效字段中声明全部必需限定信息。冰衣和沥干质量对这类干制品通常不适用；仍应明确标为不适用，或在实际存在时按规定的扣除质量基准测量。
+
+产品及交付条件　功能单位由下列单一 Tiangong 参考产品流的 1 kg 合格产品净质量实现
+
+计量口径　1 kg 合格产品净质量
 
 ## 4. 计量与单位规则
 
@@ -109,7 +113,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：分配给生产批次的实测验收合格原料马铃薯质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_quality`
@@ -131,7 +135,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：归属于该批次的实测制备用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_resources`
@@ -153,7 +157,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：计量电量，或设备负荷乘运行时间并与批次核算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_resources`
@@ -183,7 +187,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：转入恰好一条所选转化路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -207,7 +211,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：按去向实测残余物和不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -229,7 +233,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：归属于批次的计量排放量或用水平衡核算量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
@@ -259,7 +263,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：从制备过程转入本路线的实测投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 熟薯泥路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
@@ -281,7 +285,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：计量热量、蒸汽焓计算或实测燃料用量折算的能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 熟薯泥路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
@@ -303,7 +307,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：分表电量或设备负荷和运行时间核算量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 熟薯泥路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
@@ -333,7 +337,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：转入整理过程的实测中间品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 熟薯泥路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
@@ -357,7 +361,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：按去向实测废水和不合格品数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 熟薯泥路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_route_records`
@@ -381,7 +385,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：利用实测质量和水分分数计算用水平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 熟薯泥路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_route_records`
@@ -409,7 +413,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：从制备过程转入本路线的实测投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 生薯片路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_route_records`
@@ -431,7 +435,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：计量热量或实测燃料用量折算的能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 生薯片路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_route_records`
@@ -453,7 +457,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：分表电量或设备负荷和运行时间核算量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 生薯片路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_route_records`
@@ -483,7 +487,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：转入整理过程的实测中间品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 生薯片路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_route_records`
@@ -507,7 +511,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：按再利用、回收或处理去向实测不合格品和细料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 生薯片路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_route_records`
@@ -531,7 +535,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：利用实测质量和水分分数计算用水平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 生薯片路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_route_records`
@@ -553,7 +557,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：实测出口浓度乘实测气体流量和运行时间，或经评审的场址特定估算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 生薯片路线合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_route_records`
@@ -581,7 +585,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：进入整理过程的实测中间品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -603,7 +607,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：按配料计量的领用量减有记录的退回或损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -625,7 +629,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：合格包装单元的包装领用量减有记录的未用退回量，再按产品净质量归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -647,7 +651,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：分表电量或设备负荷和运行时间核算量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -672,12 +676,14 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 
 这是精确的通用 Tiangong CPC 21392 产品流。记录带全部必需限定信息的 1 kg 产品净质量，不含包装、冰衣和游离液体。
 
+产出计量　固定参考产出 1 kg 合格产品净质量。
+
 - 选定流：马铃薯面粉、粉末、片状、粒状和颗粒状食品 `ab16817e-97bc-46df-99e6-362d7a934676`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考产出 1 kg 合格产品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 数量范围：精确参考流合规区间
@@ -700,7 +706,7 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 - 数量规则：按材料和去向实测废物及不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -726,16 +732,18 @@ Tiangong 流是精确的通用 CPC 21392 产品流。具体数据包应在元数
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_quality` | `potato_receiving_preparation` | 验收原料马铃薯和起始状态 | 地磅、接收、供应商和质量记录 | supplier; origin; lot_id; gross_mass; tare_mass; accepted_mass; rejection_mass; moisture_or_solids; acceptance_result | 校准地磅或秤，并进行代表性质量取样 | kg; percent | 每个接收批次 | 代表性生产期，通常至少 12 个月；季节性生产覆盖全部生产活动 | 可归属于声明设施和产品的全部供应批次 | 按批次汇总验收质量，保留加权质量结果后再归一化 | 校准记录；取样方法；供应商和批次追溯；验收记录 |
-| `cp_preparation_resources` | `potato_receiving_preparation` | 水和电力投入 | 仪表、账单和设备日志 | meter_start; meter_end; allocation_period; production_time; equipment_load; lot_output | 优先直接计量，否则核算账单或经核验的负荷-时间计算 | kg water; kWh | 每批次或最短代表性计量间隔 | 与产品产出相同期间 | 直接控制的制备操作 | 扣除无关使用，仅对不可避免的共享总量按披露基准分配，并归一化到放行产品净质量 | 仪表标识；校准或账单核算；运行日志 |
-| `cp_preparation_outputs` | `potato_receiving_preparation` | 制备后材料、残余物和废水 | 转移秤、废物票据和排放计量 | prepared_mass; prepared_moisture; residue_mass_by_destination; wastewater_volume_or_mass; lot_id | 校准秤及排放计量，或闭合用水平衡 | kg; percent | 每批次或生产活动 | 与关联投入记录相同期间 | 声明产品的全部制备产出 | 核算马铃薯和水投入与转移料、残余物、废水及保留或蒸发水 | 秤校准；去向票据；用水平衡闭合 |
-| `cp_wet_route_records` | `cooked_mash_conversion` | 熟制路线投入、公用工程、产出和用水平衡 | 批次单、秤、仪表、燃料记录、水分检测和废物记录 | route_id; feed_mass; feed_moisture; steam_or_fuel; electricity; intermediate_mass; product_moisture; wastewater; rejects; operating_time | 批次计量、直接计量和代表性水分检测 | kg; percent; MJ; kWh | 每批次或最短代表性计量间隔 | 声明期间的全部熟制路线生产活动 | 仅熟薯泥路线 | 核算质量、水分、能源、废物和产出，仅归一化到本路线产品 | 路线锁定；仪表和秤记录；检测方法；质量和用水平衡闭合 |
-| `cp_dry_route_records` | `raw_piece_conversion` | 生薯片路线投入、公用工程、产出、水、不合格品和颗粒物 | 批次单、秤、仪表、水分检测、废物记录和排放监测 | route_id; feed_mass; feed_moisture; heat_or_fuel; electricity; intermediate_mass; product_moisture; rejects; captured_dust; outlet_concentration; gas_flow; operating_time | 批次计量、直接计量、水分检测，以及发生排放时的场址排放测量 | kg; percent; MJ; kWh; concentration; gas volume | 每批次；排放按适用监测频率 | 声明期间的全部生薯片路线生产活动 | 仅生薯片路线 | 核算质量、水分、能源、废物、产出和实测排放，仅归一化到本路线产品 | 路线锁定；校准；检测方法；废物票据；监测记录；质量和用水平衡闭合 |
-| `cp_finishing_records` | `finishing_packaging` | 中间品、配料、包装、电力、放行产品和废物 | 批次配方、领用、秤、仪表、包装物料清单、放行和废物记录 | route_id; intermediate_mass; ingredient_issue_and_return; packaging_issue_and_return; electricity; gross_product_mass; net_product_mass; moisture; salt_or_salinity; glaze_mass; drained_mass; rejects; release_status | 校准秤、配方核算、直接计量或经核验的负荷-时间记录及质量检测 | kg; percent; kWh | 每个整理批次或生产活动 | 声明期间的全部放行批次 | 声明产品的全部整理和包装操作 | 纳入放行批次和可归属不合格品，从产品净质量中扣除包装及适用的冰衣或游离液体，并归一化到放行净质量 | 配方批准；包装规范；校准；检测方法；放行和废物记录 |
+| `cp_receiving_quality` | `potato_receiving_preparation` | 验收原料马铃薯和起始状态 | 地磅、接收、供应商和质量记录 | supplier; origin; lot_id; gross_mass; tare_mass; accepted_mass; rejection_mass; moisture_or_solids; acceptance_result | 校准地磅或秤，并进行代表性质量取样。按批次汇总验收质量，保留加权质量结果后再归一化 | kg; percent | 每个接收批次 | 代表性生产期，通常至少 12 个月；季节性生产覆盖全部生产活动 | 可归属于声明设施和产品的全部供应批次 | 每 1 kg 参考流 | 校准记录；取样方法；供应商和批次追溯；验收记录 |
+| `cp_preparation_resources` | `potato_receiving_preparation` | 水和电力投入 | 仪表、账单和设备日志 | meter_start; meter_end; allocation_period; production_time; equipment_load; lot_output | 优先直接计量，否则核算账单或经核验的负荷-时间计算。扣除无关使用，仅对不可避免的共享总量按披露基准分配，并归一化到放行产品净质量 | kg water; kWh | 每批次或最短代表性计量间隔 | 与产品产出相同期间 | 直接控制的制备操作 | 每 1 kg 参考流 | 仪表标识；校准或账单核算；运行日志 |
+| `cp_preparation_outputs` | `potato_receiving_preparation` | 制备后材料、残余物和废水 | 转移秤、废物票据和排放计量 | prepared_mass; prepared_moisture; residue_mass_by_destination; wastewater_volume_or_mass; lot_id | 校准秤及排放计量，或闭合用水平衡。核算马铃薯和水投入与转移料、残余物、废水及保留或蒸发水 | kg; percent | 每批次或生产活动 | 与关联投入记录相同期间 | 声明产品的全部制备产出 | 每 1 kg 参考流 | 秤校准；去向票据；用水平衡闭合 |
+| `cp_wet_route_records` | `cooked_mash_conversion` | 熟制路线投入、公用工程、产出和用水平衡 | 批次单、秤、仪表、燃料记录、水分检测和废物记录 | route_id; feed_mass; feed_moisture; steam_or_fuel; electricity; intermediate_mass; product_moisture; wastewater; rejects; operating_time | 批次计量、直接计量和代表性水分检测。核算质量、水分、能源、废物和产出，仅归一化到本路线产品 | kg; percent; MJ; kWh | 每批次或最短代表性计量间隔 | 声明期间的全部熟制路线生产活动 | 仅熟薯泥路线 | 每 1 kg 参考流 | 路线锁定；仪表和秤记录；检测方法；质量和用水平衡闭合 |
+| `cp_dry_route_records` | `raw_piece_conversion` | 生薯片路线投入、公用工程、产出、水、不合格品和颗粒物 | 批次单、秤、仪表、水分检测、废物记录和排放监测 | route_id; feed_mass; feed_moisture; heat_or_fuel; electricity; intermediate_mass; product_moisture; rejects; captured_dust; outlet_concentration; gas_flow; operating_time | 批次计量、直接计量、水分检测，以及发生排放时的场址排放测量。核算质量、水分、能源、废物、产出和实测排放，仅归一化到本路线产品 | kg; percent; MJ; kWh; concentration; gas volume | 每批次；排放按适用监测频率 | 声明期间的全部生薯片路线生产活动 | 仅生薯片路线 | 每 1 kg 参考流 | 路线锁定；校准；检测方法；废物票据；监测记录；质量和用水平衡闭合 |
+| `cp_finishing_records` | `finishing_packaging` | 中间品、配料、包装、电力、放行产品和废物 | 批次配方、领用、秤、仪表、包装物料清单、放行和废物记录 | route_id; intermediate_mass; ingredient_issue_and_return; packaging_issue_and_return; electricity; gross_product_mass; net_product_mass; moisture; salt_or_salinity; glaze_mass; drained_mass; rejects; release_status | 校准秤、配方核算、直接计量或经核验的负荷-时间记录及质量检测。纳入放行批次和可归属不合格品，从产品净质量中扣除包装及适用的冰衣或游离液体，并归一化到放行净质量 | kg; percent; kWh | 每个整理批次或生产活动 | 声明期间的全部放行批次 | 声明产品的全部整理和包装操作 | 每 1 kg 参考流 | 配方批准；包装规范；校准；检测方法；放行和废物记录 |
 
 ### 计算规则
 

@@ -35,11 +35,11 @@ Route selection is mandatory. Carding, combing, drawing, gilling, converter or s
 | How much | 1 kg of prepared artificial staple fibres at the factory gate |
 | How well | Conforming to the declared fibre family, blend composition, preparation route, delivery form, moisture basis, finish condition, and product specification |
 | How long or cycle | Not applicable as a use-duration function; the reference covers one factory production lot normalized to 1 kg output |
-| reference_flow_link | The Tiangong product flow below is the exact generic identity for CPC 26220; it does not encode a particular fibre family, preparation route, moisture basis, or delivery form, so all required qualifiers must accompany each dataset |
+| reference_flow_link | `prepared_artificial_staple_fibres` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Artificial staple fibres, carded, combed or otherwise processed for spinning `4f65996d-819a-4b51-8c1a-e3c3ecaa96b2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Route selection is mandatory. Carding, combing, drawing, gilling, converter or s
 | Required qualifiers | artificial fibre family and regulated/generally accepted fibre name; mono-fibre or blend composition by mass; incoming fibre form and supplier; preparation route and included operations; carded, combed, drawn, gilled, converter-prepared, stretch-broken, or other delivery state; staple length and linear density specification where available; moisture measurement and reporting basis; finish, lubricant, or antistatic-agent condition; recycled or recovered fibre share if any; site and technology; geography; production period; allocation treatment; packaging state |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, reference-flow comments, product description, or an equivalent field. The verified Tiangong flow is an exact generic identity with version 01.01.000 and state code 100 at authoring time; the PCR stores only its UUID, and the verification does not supply route-specific inventory values.
+
+Product and gate — The Tiangong product flow below is the exact generic identity for CPC 26220; it does not encode a particular fibre family, preparation route, moisture basis, or delivery form, so all required qualifiers must accompany each dataset
 
 ## 4. Measurement and Unit Rules
 
@@ -112,7 +114,7 @@ Atomic flow name: Viscose staple fibre, at spinning mill gate. Direction and flo
 - Amount rule: Weighed net viscose staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -145,7 +147,7 @@ Atomic flow name: Modal staple fibre. Direction and flow type are inherited from
 - Amount rule: Weighed net modal staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -178,7 +180,7 @@ Atomic flow name: Lyocell staple fibre. Direction and flow type are inherited fr
 - Amount rule: Weighed net lyocell staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -211,7 +213,7 @@ Atomic flow name: Cupro staple fibre. Direction and flow type are inherited from
 - Amount rule: Weighed net cupro staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -244,7 +246,7 @@ Atomic flow name: Cellulose acetate staple fibre. Direction and flow type are in
 - Amount rule: Weighed net cellulose acetate staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -277,7 +279,7 @@ Atomic flow name: Cellulose triacetate staple fibre. Direction and flow type are
 - Amount rule: Weighed net cellulose triacetate staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -310,7 +312,7 @@ Atomic flow name: Alginate staple fibre. Direction and flow type are inherited f
 - Amount rule: Weighed net alginate staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -343,7 +345,7 @@ Atomic flow name: Regenerated protein staple fibre. Direction and flow type are 
 - Amount rule: Weighed net regenerated protein staple fibre assigned to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -376,7 +378,7 @@ Atomic flow name: Alternating current; <1 kV; consumption mix; electricity mix. 
 - Amount rule: Metered electricity in kWh multiplied by 3.6 MJ/kWh and assigned to active preparation equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -409,7 +411,7 @@ Atomic flow name: Compressed air. Direction and flow type are inherited from the
 - Amount rule: Metered normal cubic metres of compressed air delivered to active route equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -442,7 +444,7 @@ Atomic flow name: Steam; 0.45 MPaG; production mix at plant. Direction and flow 
 - Amount rule: Metered purchased or internally supplied steam mass assigned to active conditioning or thermal operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -475,7 +477,7 @@ Atomic flow name: Hot water. Direction and flow type are inherited from the surr
 - Amount rule: Metered hot-water mass assigned to active conditioning or cleaning operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -508,7 +510,7 @@ Atomic flow name: Natural gas in the gaseous state; consumption mix; pipeline su
 - Amount rule: Metered natural-gas consumption assigned to route equipment or on-site utility generation included in the foreground
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -541,7 +543,7 @@ Atomic flow name: Diesel oil; generic refinery production mix. Direction and flo
 - Amount rule: Metered or invoiced diesel consumed by included stationary equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -574,7 +576,7 @@ Atomic flow name: Liquefied petroleum gas; industrial fuel and feedstock input a
 - Amount rule: Metered or invoiced LPG consumed by included foreground equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -607,7 +609,7 @@ Atomic flow name: Refrigerant R134a; industrial processing plant; make-up for le
 - Amount rule: Service-record mass of R-134a added to included cooling or air-conditioning equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -640,7 +642,7 @@ Atomic flow name: Difluoromethane (R-32). Direction and flow type are inherited 
 - Amount rule: Service-record mass of R-32 added to included cooling or air-conditioning equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -673,7 +675,7 @@ Atomic flow name: Process Water. Direction and flow type are inherited from the 
 - Amount rule: Metered water used for humidification, formulation dilution, or included equipment cleaning, net of directly recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -706,7 +708,7 @@ Atomic flow name: Synthetic-ester textile lubricant formulation. Direction and f
 - Amount rule: Batch-dosed formulated mass from one identified supplier product; do not combine multiple formulations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -739,7 +741,7 @@ Atomic flow name: Antistatic textile-finish formulation. Direction and flow type
 - Amount rule: Batch-dosed formulated mass from one identified supplier product; do not combine multiple formulations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -772,7 +774,7 @@ Atomic flow name: Corrugated board boxes; 16.6% primary fibre; 83.4% recycled fi
 - Amount rule: Purchased or bill-of-material mass assigned to packed output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -805,7 +807,7 @@ Atomic flow name: Low-density polyethylene bag or film. Direction and flow type 
 - Amount rule: Purchased or bill-of-material LDPE mass assigned to packed output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -838,7 +840,7 @@ Atomic flow name: Polypropylene strapping. Direction and flow type are inherited
 - Amount rule: Purchased or bill-of-material polypropylene strap mass assigned to packed output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -871,7 +873,7 @@ Atomic flow name: Wooden pallets; production mix at lumber mill; wooden boards a
 - Amount rule: Pallet mass assigned using the documented number of reuse cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -892,6 +894,8 @@ Atomic flow name: Wooden pallets; production mix at lumber mill; wooden boards a
 
 Atomic flow name: Artificial staple fibres, carded, combed or otherwise processed for spinning. Direction and flow type are inherited from the surrounding headings. Applicability: Always; exact generic identity requires every fibre-family and route qualifier. Quantity basis: per 1 kg factory-gate output unless the amount rule states an intermediate measurement. Data source ID: collection protocol `cp_atomic_inventory_records`. UUID status: verified by flow-hybrid-search and Tiangong flow get; state_code 100; Product flow; Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; version 01.01.000. Source ID or status: `cp_atomic_inventory_records`; Tiangong direct-read identity verified 2026-08-12.
 
+Output measurement — 1 kg by reference-flow definition after normalization of collected packed-output mass.
+
 - flow_name: Artificial staple fibres, carded, combed or otherwise processed for spinning
 - direction: output
 - flow_type: product
@@ -905,10 +909,10 @@ Atomic flow name: Artificial staple fibres, carded, combed or otherwise processe
 - uuid_status: verified by flow-hybrid-search and Tiangong flow get; state_code 100; Product flow; Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; version 01.01.000
 - Selected flow: Artificial staple fibres, carded, combed or otherwise processed for spinning `4f65996d-819a-4b51-8c1a-e3c3ecaa96b2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg by reference-flow definition after normalization of collected packed-output mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -942,7 +946,7 @@ Atomic flow name: Saleable viscose staple fibre combing noil. Direction and flow
 - Amount rule: Weighed viscose staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -977,7 +981,7 @@ Atomic flow name: Saleable modal staple fibre combing noil. Direction and flow t
 - Amount rule: Weighed modal staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1012,7 +1016,7 @@ Atomic flow name: Saleable lyocell staple fibre combing noil. Direction and flow
 - Amount rule: Weighed lyocell staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1047,7 +1051,7 @@ Atomic flow name: Saleable cupro staple fibre combing noil. Direction and flow t
 - Amount rule: Weighed cupro staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1082,7 +1086,7 @@ Atomic flow name: Saleable cellulose acetate staple fibre combing noil. Directio
 - Amount rule: Weighed cellulose acetate staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1117,7 +1121,7 @@ Atomic flow name: Saleable cellulose triacetate staple fibre combing noil. Direc
 - Amount rule: Weighed cellulose triacetate staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1152,7 +1156,7 @@ Atomic flow name: Saleable alginate staple fibre combing noil. Direction and flo
 - Amount rule: Weighed alginate staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1187,7 +1191,7 @@ Atomic flow name: Saleable regenerated protein staple fibre combing noil. Direct
 - Amount rule: Weighed regenerated protein staple fibre noil sold or transferred for beneficial use with documented quality and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1222,7 +1226,7 @@ Atomic flow name: Foreign matter from bale opening. Direction and flow type are 
 - Amount rule: Weighed foreign matter sent to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1255,7 +1259,7 @@ Atomic flow name: Viscose staple fibre carding reject. Direction and flow type a
 - Amount rule: Weighed viscose staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1288,7 +1292,7 @@ Atomic flow name: Modal staple fibre carding reject. Direction and flow type are
 - Amount rule: Weighed modal staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1321,7 +1325,7 @@ Atomic flow name: Lyocell staple fibre carding reject. Direction and flow type a
 - Amount rule: Weighed lyocell staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1354,7 +1358,7 @@ Atomic flow name: Cupro staple fibre carding reject. Direction and flow type are
 - Amount rule: Weighed cupro staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1387,7 +1391,7 @@ Atomic flow name: Cellulose acetate staple fibre carding reject. Direction and f
 - Amount rule: Weighed cellulose acetate staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1420,7 +1424,7 @@ Atomic flow name: Cellulose triacetate staple fibre carding reject. Direction an
 - Amount rule: Weighed cellulose triacetate staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1453,7 +1457,7 @@ Atomic flow name: Alginate staple fibre carding reject. Direction and flow type 
 - Amount rule: Weighed alginate staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1486,7 +1490,7 @@ Atomic flow name: Regenerated protein staple fibre carding reject. Direction and
 - Amount rule: Weighed regenerated protein staple fibre carding reject sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1519,7 +1523,7 @@ Atomic flow name: Viscose staple fibre combing noil waste. Direction and flow ty
 - Amount rule: Weighed viscose staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1552,7 +1556,7 @@ Atomic flow name: Modal staple fibre combing noil waste. Direction and flow type
 - Amount rule: Weighed modal staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1585,7 +1589,7 @@ Atomic flow name: Lyocell staple fibre combing noil waste. Direction and flow ty
 - Amount rule: Weighed lyocell staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1618,7 +1622,7 @@ Atomic flow name: Cupro staple fibre combing noil waste. Direction and flow type
 - Amount rule: Weighed cupro staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1651,7 +1655,7 @@ Atomic flow name: Cellulose acetate staple fibre combing noil waste. Direction a
 - Amount rule: Weighed cellulose acetate staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1684,7 +1688,7 @@ Atomic flow name: Cellulose triacetate staple fibre combing noil waste. Directio
 - Amount rule: Weighed cellulose triacetate staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1717,7 +1721,7 @@ Atomic flow name: Alginate staple fibre combing noil waste. Direction and flow t
 - Amount rule: Weighed alginate staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1750,7 +1754,7 @@ Atomic flow name: Regenerated protein staple fibre combing noil waste. Direction
 - Amount rule: Weighed regenerated protein staple fibre combing noil classified as waste and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1783,7 +1787,7 @@ Atomic flow name: Collected viscose staple fibre dust. Direction and flow type a
 - Amount rule: Weighed viscose staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1816,7 +1820,7 @@ Atomic flow name: Collected modal staple fibre dust. Direction and flow type are
 - Amount rule: Weighed modal staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1849,7 +1853,7 @@ Atomic flow name: Collected lyocell staple fibre dust. Direction and flow type a
 - Amount rule: Weighed lyocell staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1882,7 +1886,7 @@ Atomic flow name: Collected cupro staple fibre dust. Direction and flow type are
 - Amount rule: Weighed cupro staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1915,7 +1919,7 @@ Atomic flow name: Collected cellulose acetate staple fibre dust. Direction and f
 - Amount rule: Weighed cellulose acetate staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1948,7 +1952,7 @@ Atomic flow name: Collected cellulose triacetate staple fibre dust. Direction an
 - Amount rule: Weighed cellulose triacetate staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -1981,7 +1985,7 @@ Atomic flow name: Collected alginate staple fibre dust. Direction and flow type 
 - Amount rule: Weighed alginate staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2014,7 +2018,7 @@ Atomic flow name: Collected regenerated protein staple fibre dust. Direction and
 - Amount rule: Weighed regenerated protein staple fibre dust removed from filters, collectors, or vacuum cleaning and sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2047,7 +2051,7 @@ Atomic flow name: Packaging waste, cardboard; generated during packing; treatmen
 - Amount rule: Weighed corrugated cardboard sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2080,7 +2084,7 @@ Atomic flow name: Waste low-density polyethylene bag or film. Direction and flow
 - Amount rule: Weighed LDPE waste sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2113,7 +2117,7 @@ Atomic flow name: Waste polypropylene strapping. Direction and flow type are inh
 - Amount rule: Weighed polypropylene strap waste sent to recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2146,7 +2150,7 @@ Atomic flow name: Waste wood pallet. Direction and flow type are inherited from 
 - Amount rule: Weighed pallet mass sent to recycling, recovery, or disposal after its actual reuse history
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2179,7 +2183,7 @@ Atomic flow name: Unused synthetic-ester textile lubricant formulation. Directio
 - Amount rule: Weighed unused or off-specification lubricant formulation sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2212,7 +2216,7 @@ Atomic flow name: Unused antistatic textile-finish formulation. Direction and fl
 - Amount rule: Weighed unused or off-specification antistatic formulation sent to documented treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2245,7 +2249,7 @@ Atomic flow name: Cellulose absorbent contaminated with synthetic-ester textile 
 - Amount rule: Weighed contaminated absorbent sent to hazardous or non-hazardous treatment according to its actual classification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2278,7 +2282,7 @@ Atomic flow name: Waste high-density polyethylene chemical container. Direction 
 - Amount rule: Weighed HDPE chemical-container mass sent to return, recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2311,7 +2315,7 @@ Atomic flow name: Waste steel chemical drum. Direction and flow type are inherit
 - Amount rule: Weighed steel-drum mass sent to return, recycling, recovery, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2344,7 +2348,7 @@ Atomic flow name: Wastewater from cleaning; at plant; discharged to water. Direc
 - Amount rule: Metered or batch-reconciled aqueous discharge mass, net of documented direct reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2379,7 +2383,7 @@ Atomic flow name: Total particulate matter to air. Direction and flow type are i
 - Amount rule: Released particulate mass calculated from measured concentration and exhaust volume or from a transparent site-specific estimate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg factory-gate prepared artificial staple fibres
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_atomic_inventory_records`
@@ -2403,11 +2407,13 @@ Atomic flow name: Total particulate matter to air. Direction and flow type are i
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | Every atomic fibre-family input, energy carrier, water input, supplier formulation, packaging material, product, secondary product, waste stream, wastewater stream, and elementary release | Lot, batch, bill-of-material, meter, invoice, service, waste-transfer, sales, and emission records | lot_id; fibre_name; supplier; composition; incoming_form; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; meter_or_scale_id; formulation_SKU; package_material; product_mass; secondary_product_mass; waste_stream; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver | Create one record line per atomic flow and active route; use calibrated mass and utility measurement where practicable, supplier SKU and SDS/TDS for each formulation, service records for each refrigerant, and monitoring or a transparent calculation for releases | kg; kWh; Nm3; operating hour; concentration and exhaust volume as applicable | Each lot or campaign; utilities at meter interval; service and emissions at applicable event or monitoring interval | At least 12 consecutive representative months or every lot when production is shorter | Every included line and shared service, with fibre family and route tags | Never pool distinct fibre families, carriers, chemicals, packaging materials, wastes, wastewater streams, or emissions; reconcile stock changes and internal rework once, then normalize each atomic row to 1 kg output | Calibration and meter records, invoices, fibre certificates, recipes, SDS/TDS, packaging specifications, service logs, waste receipts, sales records, emission reports, route sheet, and signed mass/energy reconciliation |
+| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | Every atomic fibre-family input, energy carrier, water input, supplier formulation, packaging material, product, secondary product, waste stream, wastewater stream, and elementary release | Lot, batch, bill-of-material, meter, invoice, service, waste-transfer, sales, and emission records | lot_id; fibre_name; supplier; composition; incoming_form; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; meter_or_scale_id; formulation_SKU; package_material; product_mass; secondary_product_mass; waste_stream; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver | Create one record line per atomic flow and active route; use calibrated mass and utility measurement where practicable, supplier SKU and SDS/TDS for each formulation, service records for each refrigerant, and monitoring or a transparent calculation for releases. Never pool distinct fibre families, carriers, chemicals, packaging materials, wastes, wastewater streams, or emissions; reconcile stock changes and internal rework once, then normalize each atomic row to 1 kg output | kg; kWh; Nm3; operating hour; concentration and exhaust volume as applicable | Each lot or campaign; utilities at meter interval; service and emissions at applicable event or monitoring interval | At least 12 consecutive representative months or every lot when production is shorter | Every included line and shared service, with fibre family and route tags | per 1 kg reference flow | Calibration and meter records, invoices, fibre certificates, recipes, SDS/TDS, packaging specifications, service logs, waste receipts, sales records, emission reports, route sheet, and signed mass/energy reconciliation |
 
 ### Calculation Rules
 

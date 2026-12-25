@@ -39,7 +39,7 @@ The PCR excludes weighing machinery less sensitive than this threshold, loose we
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Balance with a sensitivity of 5 cg or better (Tiangong UUID unresolved) |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -102,7 +102,7 @@ Record stainless-steel sheet mass embodied in the pan and applicable shield part
 - Amount rule: supplier bill-of-materials mass plus measured attributable fabrication input, normalized per accepted balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -117,7 +117,7 @@ Record unwrought aluminium alloy entering the housing route, whether converted b
 - Amount rule: verified aluminium-alloy mass attributable to one accepted balance, including route loss only once
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -132,7 +132,7 @@ Record ABS granulate attributable to moulded housing or draft-shield parts. When
 - Amount rule: verified ABS mass embodied in product plus foreground moulding loss, without supplier-loss double counting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -147,7 +147,7 @@ Record flat glass used in a supplied draft shield. Mark this atomic row not appl
 - Amount rule: supplier bill-of-materials mass plus foreground cutting loss, when applicable, per accepted balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted complete balance fitted with a glass draft shield
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -162,7 +162,7 @@ Record the PET protective cover mass when it is included in the standard product
 - Amount rule: verified mass of the supplied PET cover per accepted balance; mark not applicable when no cover is supplied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -177,7 +177,7 @@ Record one physically complete load-measuring cell or sensor assembly incorporat
 - Amount rule: supplier component mass attributable to one accepted balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -192,7 +192,7 @@ Record the populated PCB assembly controlling measurement, display and interface
 - Amount rule: supplier component mass attributable to one accepted balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -207,7 +207,7 @@ Record metered purchased electricity for fabrication, assembly, adjustment, warm
 - Amount rule: metered electricity attributable to the reporting product during the representative manufacturing period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
@@ -222,7 +222,7 @@ Record the formed corrugated box included in the standard sales packaging; exclu
 - Amount rule: measured or supplier-declared box mass per accepted balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -237,7 +237,7 @@ Record expanded-polypropylene protective inserts as one aggregated material exch
 - Amount rule: measured or supplier-declared EPP insert mass per accepted balance; mark not applicable when another specifically inventoried protection system is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -255,12 +255,14 @@ Record expanded-polypropylene protective inserts as one aggregated material exch
 
 Record only complete balances that pass the declared acceptance tests and meet the category sensitivity threshold.
 
+Output measurement — counted accepted balances; normalize to exactly one accepted unit.
+
 - Selected flow: Balance with a sensitivity of 5 cg or better (Tiangong UUID unresolved)
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: counted accepted balances; normalize to exactly one accepted unit
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_accepted_output`
@@ -277,7 +279,7 @@ Record segregated steel offcuts and rejected steel parts leaving the foreground 
 - Amount rule: weighed steel scrap leaving the foreground process per accepted balance; mark not applicable when no steel fabrication occurs on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -292,7 +294,7 @@ Record segregated aluminium runners, offcuts and rejected aluminium parts leavin
 - Amount rule: weighed aluminium scrap leaving the foreground process per accepted balance; mark not applicable when no aluminium fabrication occurs on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -307,7 +309,7 @@ Record segregated ABS sprues, runners and rejected ABS parts leaving the foregro
 - Amount rule: weighed ABS scrap leaving the foreground process per accepted balance; mark not applicable when no ABS moulding occurs on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -322,7 +324,7 @@ Record populated PCB assemblies rejected and sent outside the foreground process
 - Amount rule: weighed rejected populated boards leaving the foreground process per accepted balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted complete balance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -343,14 +345,16 @@ No generic elementary-emission row is prescribed. Record a direct elementary emi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_packaging` | `balance_manufacture` | material, component and packaging inputs | approved bill of materials; supplier declarations; receiving and weighing records | model_id; supplier_part_id; material_or_component_identity; composition; quantity_per_unit; measured_mass; included_accessories; packaging_configuration; supplier_geography; product_state | Reconcile the released bill of materials to measured product and packaging mass; verify supplier composition and prevent component/material double counting | kg and Item(s) | each engineering release and supplier change | production-weighted configuration for the reporting period | all foreground product models and supplying sites in scope | Sum verified input mass by atomic flow and divide by accepted balances; retain route-specific not-applicable evidence | signed bill-of-materials release; calibration record for scales; supplier specification; mass-reconciliation record |
-| `cp_electricity_records` | `balance_manufacture` | purchased manufacturing electricity | calibrated meter, submeter and electricity-invoice records | meter_id; opening_reading; closing_reading; unit; voltage_level; grid_supplier; production_period; machine_or_test_time; accepted_units; rejected_units | Read calibrated meters or invoices and map submetered and allocated loads to fabrication, assembly, adjustment, warm-up and testing | kWh or MJ | monthly or production batch | at least twelve representative months or the complete shorter campaign | every foreground manufacturing site | Convert kWh to MJ and allocate with the declared causal driver; divide by accepted units while retaining rejected-unit burdens | meter calibration or invoice reconciliation; allocation-driver record; completeness check against site total |
+| `cp_bom_and_packaging` | `balance_manufacture` | material, component and packaging inputs | approved bill of materials; supplier declarations; receiving and weighing records | model_id; supplier_part_id; material_or_component_identity; composition; quantity_per_unit; measured_mass; included_accessories; packaging_configuration; supplier_geography; product_state | Reconcile the released bill of materials to measured product and packaging mass; verify supplier composition and prevent component/material double counting. Sum verified input mass by atomic flow and divide by accepted balances; retain route-specific not-applicable evidence | kg and Item(s) | each engineering release and supplier change | production-weighted configuration for the reporting period | all foreground product models and supplying sites in scope | per reference flow | signed bill-of-materials release; calibration record for scales; supplier specification; mass-reconciliation record |
+| `cp_electricity_records` | `balance_manufacture` | purchased manufacturing electricity | calibrated meter, submeter and electricity-invoice records | meter_id; opening_reading; closing_reading; unit; voltage_level; grid_supplier; production_period; machine_or_test_time; accepted_units; rejected_units | Read calibrated meters or invoices and map submetered and allocated loads to fabrication, assembly, adjustment, warm-up and testing. Convert kWh to MJ and allocate with the declared causal driver; divide by accepted units while retaining rejected-unit burdens | kWh or MJ | monthly or production batch | at least twelve representative months or the complete shorter campaign | every foreground manufacturing site | per reference flow | meter calibration or invoice reconciliation; allocation-driver record; completeness check against site total |
 | `cp_accepted_output` | `balance_manufacture` | accepted balance output | product specification, adjustment, acceptance-test and release records | model_id; serial_or_lot_id; sensitivity_declaration; sensitivity_test_basis; capacity; readability_or_scale_interval; repeatability; accuracy_class_if_applicable; sensing_principle; acceptance_status; product_mass; included_accessories | Count only units released after documented adjustment and acceptance testing | Item(s) and kg | each unit or statistically controlled lot | full reporting period | every foreground assembly and release site | Sum accepted units by model; production-weight model-specific inputs when reporting a family | traceable acceptance record; calibrated test weights; instrument test record; release authorization |
-| `cp_waste_records` | `balance_manufacture` | segregated manufacturing wastes | scale tickets, waste transfer notes, recycler receipts and mass-balance records | waste_id; material_identity; gross_mass; tare_mass; destination; treatment_route; hazardous_status; production_period; accepted_units | Use calibrated floor-scale tickets, recycler receipts or mass-balance records; keep steel, aluminium, ABS and populated PCB waste separate | kg | each shipment with monthly reconciliation | same period as production and electricity records | every foreground manufacturing site | Net waste mass equals gross minus tare; allocate by direct process record or declared causal driver and divide by accepted units | scale calibration; waste transfer note; recycler receipt; material segregation audit |
+| `cp_waste_records` | `balance_manufacture` | segregated manufacturing wastes | scale tickets, waste transfer notes, recycler receipts and mass-balance records | waste_id; material_identity; gross_mass; tare_mass; destination; treatment_route; hazardous_status; production_period; accepted_units | Use calibrated floor-scale tickets, recycler receipts or mass-balance records; keep steel, aluminium, ABS and populated PCB waste separate. Net waste mass equals gross minus tare; allocate by direct process record or declared causal driver and divide by accepted units | kg | each shipment with monthly reconciliation | same period as production and electricity records | every foreground manufacturing site | per reference flow | scale calibration; waste transfer note; recycler receipt; material segregation audit |
 
 ### Calculation Rules
 

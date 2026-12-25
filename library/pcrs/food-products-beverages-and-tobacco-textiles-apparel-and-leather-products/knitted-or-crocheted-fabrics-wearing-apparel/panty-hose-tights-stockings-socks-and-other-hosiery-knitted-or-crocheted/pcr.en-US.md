@@ -38,11 +38,11 @@ The PCR does not cover woven hosiery, compression products whose principal ident
 | How much | 1 kg net finished hosiery mass, excluding packaging |
 | How well | Conforming to the declared product specification and acceptance criteria for composition, dimensions, construction, elasticity or support level where claimed, colour, finish, and moisture condition |
 | How long or cycle | One declared production period or batch; expected service life, number of wear days, pairing loss, and care scenario are separate downstream-use qualifiers |
-| reference_flow_link | Mass-normalized manufacturing reference flow; conversion to one article, one pair, or one day of wear requires measured article or pair mass and a separately documented service-life and use scenario |
+| reference_flow_link | `reference_hosiery_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net accepted finished hosiery |
+| Reference amount | 1 |
 | Reference product flow | Panty hose, tights, stockings, socks and other hosiery, knitted or crocheted `c00d32b4-7e02-479b-8cae-d94b50ed1a7a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,10 @@ The PCR does not cover woven hosiery, compression products whose principal ident
 | Required qualifiers | hosiery type; single-article or pair convention; fibre composition and mass percentages; yarn count and construction where material; knit or crochet structure; size or production-weighted size mix; net mass per article or pair; colour and dyeing route; finishing and boarding route; elasticity, compression, thermal, protective, or medical-support claim where applicable; finished-product moisture condition; manufacturing site and geography; included production steps; reporting period; packaging exclusion; expected uses and care scenario when projected to a use-based functional unit |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference flow incomplete.
+
+Product and gate — Mass-normalized manufacturing reference flow; conversion to one article, one pair, or one day of wear requires measured article or pair mass and a separately documented service-life and use scenario
+
+Quantity basis — 1 kg net accepted finished hosiery
 
 ## 4. Measurement and Unit Rules
 
@@ -106,13 +110,15 @@ When constructing a foreground data package, every item in `Required qualifiers`
 
 Record cotton yarn only for products whose bill of materials contains cotton yarn, separating materially different counts, twist, colour, recycled content, and suppliers into separate dataset exchanges.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Cotton yarn, ring-spun, with declared yarn count and fibre origin
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass adjusted for returned cones and opening and closing work-in-process stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_balance`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -121,13 +127,15 @@ Record cotton yarn only for products whose bill of materials contains cotton yar
 
 Record polyamide-6 continuous filament yarn when present, with linear density, filament structure, texturing, colour, and recycled content declared.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Polyamide 6 continuous filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass adjusted for returned cones and opening and closing work-in-process stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_balance`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -136,13 +144,15 @@ Record polyamide-6 continuous filament yarn when present, with linear density, f
 
 Record polyester continuous filament yarn when present, with linear density, filament structure, texturing, colour, and recycled content declared.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Polyethylene terephthalate continuous filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass adjusted for returned cones and opening and closing work-in-process stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_balance`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -151,13 +161,15 @@ Record polyester continuous filament yarn when present, with linear density, fil
 
 Record elastane filament yarn when used for stretch, fit, support, or compression, with linear density, covering construction, and supplier specification retained.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Elastane filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass adjusted for returned cones and opening and closing work-in-process stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_balance`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -166,13 +178,15 @@ Record elastane filament yarn when used for stretch, fit, support, or compressio
 
 Record electricity consumed by knitting or crocheting machines and directly associated extraction or compressed-air equipment using the site supply identity and voltage level.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Electricity, grid supply at the hosiery-manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or a documented equipment-meter allocation reconciled to the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -189,13 +203,15 @@ Record electricity consumed by knitting or crocheting machines and directly asso
 
 Record accepted knitted or crocheted bodies transferred to toe closing, seaming, or assembly, using the declared product construction and composition.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Knitted hosiery body of the declared product composition and construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_knitting_output_waste`
 - Sources: `mass-balance-identity`
@@ -206,13 +222,15 @@ Record accepted knitted or crocheted bodies transferred to toe closing, seaming,
 
 Record cotton yarn ends, unusable cone remnants, and cotton-dominant knitting rejects separately from synthetic yarn wastes, with actual destination documented.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Cotton yarn waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured cotton-yarn waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_knitting_output_waste`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -221,13 +239,15 @@ Record cotton yarn ends, unusable cone remnants, and cotton-dominant knitting re
 
 Record polyamide-6 yarn ends and unusable cone remnants separately from cotton and polyester wastes, with contamination and actual destination documented.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Polyamide 6 filament yarn waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured polyamide-6 yarn waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_knitting_output_waste`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -236,13 +256,15 @@ Record polyamide-6 yarn ends and unusable cone remnants separately from cotton a
 
 Record polyester yarn ends and unusable cone remnants separately from cotton and polyamide wastes, with contamination and actual destination documented.
 
+Source basis — per kg accepted knitted hosiery bodies.
+
 - Selected flow: Polyethylene terephthalate filament yarn waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured polyester-yarn waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted knitted hosiery bodies
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_knitting_output_waste`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -259,13 +281,15 @@ Record polyester yarn ends and unusable cone remnants separately from cotton and
 
 Record the product-specific knitted body transferred from knitting and reconcile its mass with the upstream internal output and stock change.
 
+Source basis — per kg accepted assembled hosiery.
+
 - Selected flow: Knitted hosiery body of the declared product composition and construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `mass-balance-identity`
@@ -274,13 +298,15 @@ Record the product-specific knitted body transferred from knitting and reconcile
 
 Record polyester sewing thread used for toe closing or seaming, with thread count, construction, colour, and supplier specification declared.
 
+Source basis — per kg accepted assembled hosiery.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue less returns, reconciled to work orders and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -289,13 +315,15 @@ Record polyester sewing thread used for toe closing or seaming, with thread coun
 
 Record electricity consumed by linking, seaming, sewing, and directly associated equipment under the site supply identity.
 
+Source basis — per kg accepted assembled hosiery.
+
 - Selected flow: Electricity, grid supply at the hosiery-manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or documented equipment-meter allocation reconciled to the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -312,13 +340,15 @@ Record electricity consumed by linking, seaming, sewing, and directly associated
 
 Record assembled hosiery accepted for finishing or inspection after toe closing, seaming, and component attachment.
 
+Source basis — per kg accepted assembled hosiery.
+
 - Selected flow: Assembled hosiery of the declared product composition and construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `mass-balance-identity`
@@ -329,13 +359,15 @@ Record assembled hosiery accepted for finishing or inspection after toe closing,
 
 Record clipped seam allowances, toe remnants, and rejected assembled articles as one product-composition-specific waste stream only when they share the same physical composition and treatment route.
 
+Source basis — per kg accepted assembled hosiery.
+
 - Selected flow: Hosiery production waste of the declared finished-product composition
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -352,13 +384,15 @@ Record clipped seam allowances, toe remnants, and rejected assembled articles as
 
 Record assembled hosiery entering the declared wet-finishing or boarding route and reconcile it with the assembly output and stock change.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Assembled hosiery of the declared product composition and construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `mass-balance-identity`
@@ -367,13 +401,15 @@ Record assembled hosiery entering the declared wet-finishing or boarding route a
 
 Record metered water entering washing, dyeing, rinsing, softening, or steam generation, using the actual source and treatment state.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Process water supplied to the hosiery wet-finishing line
 - Flow property / unit: Volume / m3
 - Amount rule: metered batch or line consumption reconciled to the site water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -382,13 +418,15 @@ Record metered water entering washing, dyeing, rinsing, softening, or steam gene
 
 Record electricity consumed by wet-processing machines, pumps, dryers, boarding machines, and directly associated controls.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Electricity, grid supply at the hosiery-manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or documented equipment-meter allocation reconciled to the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -397,13 +435,15 @@ Record electricity consumed by wet-processing machines, pumps, dryers, boarding 
 
 Record purchased steam only when it crosses the foreground boundary, with pressure, temperature, condensate return, and supplier route declared.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Purchased saturated steam at declared pressure
 - Flow property / unit: Energy / MJ
 - Amount rule: metered steam delivery or supplier invoice reconciled to the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -412,13 +452,15 @@ Record purchased steam only when it crosses the foreground boundary, with pressu
 
 Record Reactive Black 5 only for a declared recipe that actually uses this dyestuff; other dyestuffs shall be represented by separate chemical-specific cards and shall not be substituted into this row.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Reactive Black 5 dyestuff, CAS 17095-24-8
 - Flow property / unit: Mass / kg
 - Amount rule: batch recipe issue reconciled to stock and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -427,13 +469,15 @@ Record Reactive Black 5 only for a declared recipe that actually uses this dyest
 
 Record sodium chloride only when the declared wet-processing recipe uses it and retain grade and concentration evidence.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Sodium chloride, CAS 7647-14-5
 - Flow property / unit: Mass / kg
 - Amount rule: batch recipe issue reconciled to stock and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -442,13 +486,15 @@ Record sodium chloride only when the declared wet-processing recipe uses it and 
 
 Record sodium carbonate only when the declared wet-processing recipe uses it and retain grade and concentration evidence.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Sodium carbonate, CAS 497-19-8
 - Flow property / unit: Mass / kg
 - Amount rule: batch recipe issue reconciled to stock and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -457,13 +503,15 @@ Record sodium carbonate only when the declared wet-processing recipe uses it and
 
 Record acetic acid only when the declared neutralization or finishing recipe uses it, retaining solution concentration and delivered mass.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Acetic acid, CAS 64-19-7
 - Flow property / unit: Mass / kg
 - Amount rule: delivered solution mass multiplied by verified active concentration, reconciled to batch issue and stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -480,13 +528,15 @@ Record acetic acid only when the declared neutralization or finishing recipe use
 
 Record accepted hosiery after declared washing, dyeing, finishing, drying, and boarding, at the stated moisture condition.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Wet-finished hosiery of the declared product composition, colour, finish, and moisture condition
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted conditioned output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `mass-balance-identity`
@@ -497,13 +547,15 @@ Record accepted hosiery after declared washing, dyeing, finishing, drying, and b
 
 Record the measured wastewater stream leaving the wet-finishing process for on-site or off-site treatment, with route, pH, temperature, and sampled composition declared.
 
+Source basis — per kg accepted wet-finished hosiery.
+
 - Selected flow: Hosiery wet-finishing wastewater with declared treatment route
 - Flow property / unit: Volume / m3
 - Amount rule: metered discharge volume matched to represented production batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted wet-finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -520,13 +572,15 @@ Record the measured wastewater stream leaving the wet-finishing process for on-s
 
 Record accepted hosiery entering inspection and packaging, using the actual route output and retaining the moisture condition.
 
+Source basis — per kg net accepted finished hosiery.
+
 - Selected flow: Finished hosiery intermediate of the declared product composition and route
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net accepted finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_records`
 - Sources: `mass-balance-identity`
@@ -535,13 +589,15 @@ Record accepted hosiery entering inspection and packaging, using the actual rout
 
 Record electricity consumed by inspection, testing, pairing, labelling, and packaging equipment.
 
+Source basis — per kg net accepted finished hosiery.
+
 - Selected flow: Electricity, grid supply at the hosiery-manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or documented equipment-meter allocation reconciled to the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net accepted finished hosiery
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -555,7 +611,7 @@ Record corrugated board used for distribution boxes separately from film, labels
 - Amount rule: measured issue less unused returns, reconciled to packed output and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net accepted finished hosiery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -570,7 +626,7 @@ Record each low-density polyethylene consumer or grouping bag separately from ot
 - Amount rule: measured issue less unused returns, reconciled to packed output and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net accepted finished hosiery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -585,7 +641,7 @@ Record paper labels or bands separately from polymer labels, adhesives, and boxe
 - Amount rule: component count multiplied by verified unit mass and reconciled to issued stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net accepted finished hosiery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -603,12 +659,14 @@ Record paper labels or bands separately from polymer labels, adhesives, and boxe
 
 Record saleable finished hosiery after inspection and pairing, before packaging, using the verified public TianGong product-flow identity.
 
+Output measurement — net accepted conditioned product mass normalized to exactly 1 kg.
+
 - Selected flow: Panty hose, tights, stockings, socks and other hosiery, knitted or crocheted `c00d32b4-7e02-479b-8cae-d94b50ed1a7a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: net accepted conditioned product mass normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg net accepted finished hosiery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output_records`
@@ -625,7 +683,7 @@ Record inspected hosiery rejected from sale as a product-composition-specific wa
 - Amount rule: measured rejected net mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net accepted finished hosiery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_records`
@@ -640,7 +698,7 @@ Record damaged and discarded corrugated board separately from paper labels and p
 - Amount rule: measured discarded corrugated-board mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net accepted finished hosiery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -655,7 +713,7 @@ Record damaged and discarded low-density polyethylene film separately from other
 - Amount rule: measured discarded low-density polyethylene film mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net accepted finished hosiery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -673,13 +731,15 @@ Record damaged and discarded low-density polyethylene film separately from other
 
 Record the internal wastewater stream entering on-site treatment and reconcile its volume and sampled pollutant load with wet-finishing discharge records.
 
+Source basis — per m3 wastewater treated.
+
 - Selected flow: Hosiery wet-finishing wastewater with declared composition
 - Flow property / unit: Volume / m3
 - Amount rule: metered influent volume matched to wet-finishing production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -688,13 +748,15 @@ Record the internal wastewater stream entering on-site treatment and reconcile i
 
 Record electricity consumed by pumping, aeration, dosing, dewatering, and treatment controls under the site supply identity.
 
+Source basis — per m3 wastewater treated.
+
 - Selected flow: Electricity, grid supply at the hosiery-manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered treatment-plant consumption reconciled to the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -703,13 +765,15 @@ Record electricity consumed by pumping, aeration, dosing, dewatering, and treatm
 
 Record sodium hydroxide only when used for pH control or treatment, retaining delivered concentration and active mass.
 
+Source basis — per m3 wastewater treated.
+
 - Selected flow: Sodium hydroxide, CAS 1310-73-2
 - Flow property / unit: Mass / kg
 - Amount rule: delivered solution mass multiplied by verified active concentration and reconciled to dosing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -728,13 +792,15 @@ Record sodium hydroxide only when used for pH control or treatment, retaining de
 
 Record dewatered sludge with wet mass, dry-matter fraction, hazardous status, and actual treatment destination.
 
+Source basis — per m3 wastewater treated.
+
 - Selected flow: Dewatered textile wastewater-treatment sludge with declared dry-matter fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet sludge mass with measured dry-matter fraction reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -745,13 +811,15 @@ Record dewatered sludge with wet mass, dry-matter fraction, hazardous status, an
 
 Record chemical oxygen demand discharged to the declared freshwater compartment from matched effluent concentration and volume records.
 
+Source basis — per m3 wastewater treated.
+
 - Selected flow: Chemical oxygen demand to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: matched-period effluent COD concentration multiplied by treated discharge volume with unit conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -760,13 +828,15 @@ Record chemical oxygen demand discharged to the declared freshwater compartment 
 
 Record total nitrogen discharged to the declared freshwater compartment from matched effluent concentration and volume records.
 
+Source basis — per m3 wastewater treated.
+
 - Selected flow: Total nitrogen to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: matched-period effluent total-nitrogen concentration multiplied by treated discharge volume with unit conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -775,13 +845,15 @@ Record total nitrogen discharged to the declared freshwater compartment from mat
 
 Record total phosphorus discharged to the declared freshwater compartment from matched effluent concentration and volume records.
 
+Source basis — per m3 wastewater treated.
+
 - Selected flow: Total phosphorus to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: matched-period effluent total-phosphorus concentration multiplied by treated discharge volume with unit conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `epd-international-pcr-2024-03-apparel`
@@ -802,16 +874,16 @@ Record total phosphorus discharged to the declared freshwater compartment from m
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_material_balance` | `hosiery_knitting` | each yarn input | bills of materials, receipts, cone issues and returns, stock counts, supplier specifications | product id; yarn id; polymer or fibre; count; construction; colour; recycled content; opening stock; receipts; issues; returns; closing stock; mass | calibrated scales and inventory reconciliation by yarn identity | kg | per lot and work order; monthly stock close | same representative period as knitting output | every knitting site and outsourced operation under control | opening + receipts - returns - closing, assigned through traceable work orders | scale calibration; supplier specification; stock reconciliation; variance log |
-| `cp_knitting_output_waste` | `hosiery_knitting` | accepted bodies and each yarn-specific waste | machine, work-order, acceptance, reject, and waste records | machine; product; yarn lot; input mass; accepted body mass; waste mass by material; stock change | calibrated scales and machine-order reconciliation | kg | per work order or shift | representative production period | every knitting line in scope | reconcile yarn inputs to accepted bodies, material-specific wastes, and stock change | scale calibration; signed order close; material-balance residual |
-| `cp_assembly_records` | `toe_closing_assembly` | knitted body, sewing thread, accepted assembly, and off-cuts | transfer, issue, work-order, output, and reject records | product; size; input mass; thread issue and return; accepted mass; waste mass; rework | calibrated scales and work-order records | kg; count | per work order | same period as knitting and product output | every assembly line in scope | reconcile input, thread, accepted output, waste, rework, and stock change | scale calibration; work-order trace; acceptance record |
-| `cp_wet_finishing_records` | `wet_finishing_boarding` | hosiery input/output, water, and route condition | batch sheets, meters, recipes, dryer and boarding logs | batch; product; input and output mass; moisture; water; temperature; time; machine; finish route | batch records plus calibrated meters and scales | kg; m3; °C; h | per batch; monthly reconciliation | same period as accepted output | every wet-processing, drying, and boarding line in scope | aggregate declared batches and normalize to accepted conditioned output | meter and scale calibration; approved recipe; batch acceptance; water and mass balance |
-| `cp_chemical_recipe_records` | `wet_finishing_boarding` | each chemical-specific input | approved recipe, issue, return, stock, and supplier records | chemical identity; CAS; concentration; active content; batch issue; return; opening and closing stock; supplier lot | weighed issue and stock reconciliation; active mass calculated only from verified concentration | kg | per batch; monthly stock close | same period as represented wet processing | every foreground wet-processing site | sum active or delivered mass consistently by chemical; never combine chemicals | approved recipe; SDS; certificate of analysis; scale calibration; stock reconciliation |
-| `cp_energy_records` | all foreground processes | electricity and purchased steam | meters, invoices, equipment logs, production hours | meter; start and end reading; carrier; quantity; unit; equipment; product order; operating time | submetering preferred; residual shared use allocated by documented causal driver | kWh; MJ | continuous or per shift; monthly reconciliation | same period for all core processes | each site and relevant line | sum metered use; allocate only residual shared use; reconcile to site totals | meter calibration; invoice reconciliation; allocation worksheet; electricity supply evidence |
-| `cp_packaging_records` | `inspection_packaging` | each packaging component and packaging waste | bills of material, issue and return logs, component counts, supplier specifications, waste logs | component id; material; grade; unit mass; recycled content; issue; return; packed count; waste mass | verified unit mass and inventory reconciliation by component | kg; count | per packaging order; monthly close | same period as packed output | every packing site | net issue by component normalized to net accepted product; reconcile packaging waste | scale calibration; supplier specification; stock and count reconciliation |
-| `cp_product_output_records` | `inspection_packaging` | inspected, paired, accepted, rejected, and reworked hosiery | production, inspection, pairing, scale, and release records | product; hosiery type; size; single or pair convention; count; net mass; moisture; accepted; rejected; reworked; release date | calibrated scale and quality-system records | count; pair; kg | per batch or order | representative production period | all release sites | production-volume-weighted aggregation by product and size stratum; packaging excluded | scale calibration; acceptance criteria; pairing record; release authorization |
-| `cp_wastewater_records` | `wet_finishing_boarding` | wastewater leaving wet finishing | discharge meters, sampling and route records | batch; volume; pH; temperature; COD; nitrogen; phosphorus; treatment destination; sampling time | calibrated flow meter and documented sampling | m3; concentration units | continuous volume; sampling at permit or process frequency | matched to represented wet-processing batches | every discharge point in scope | match discharge volume and samples to production periods; disclose unmatched coverage | meter calibration; laboratory report; chain of custody; route evidence |
-| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | influent, electricity, sodium hydroxide, effluent emissions, and sludge | influent and effluent meters, laboratory results, chemical records, sludge tickets | volume; concentration; chemical solution mass and concentration; electricity; sludge wet mass and dry matter; discharge compartment | calibrated meters, laboratory testing, dosing records, and weighbridge tickets | m3; kg; kWh | continuous volume; permit sampling; per sludge movement | same period as wet-processing production | every on-site treatment unit | water and pollutant balance over matched periods; normalize to treated volume and reference product | meter calibration; laboratory QA; permit record; dosing reconciliation; sludge disposition |
+| `cp_yarn_material_balance` | `hosiery_knitting` | each yarn input | bills of materials, receipts, cone issues and returns, stock counts, supplier specifications | product id; yarn id; polymer or fibre; count; construction; colour; recycled content; opening stock; receipts; issues; returns; closing stock; mass | calibrated scales and inventory reconciliation by yarn identity. opening + receipts - returns - closing, assigned through traceable work orders | kg | per lot and work order; monthly stock close | same representative period as knitting output | every knitting site and outsourced operation under control | per 1 kg reference flow | scale calibration; supplier specification; stock reconciliation; variance log |
+| `cp_knitting_output_waste` | `hosiery_knitting` | accepted bodies and each yarn-specific waste | machine, work-order, acceptance, reject, and waste records | machine; product; yarn lot; input mass; accepted body mass; waste mass by material; stock change | calibrated scales and machine-order reconciliation. reconcile yarn inputs to accepted bodies, material-specific wastes, and stock change | kg | per work order or shift | representative production period | every knitting line in scope | per 1 kg reference flow | scale calibration; signed order close; material-balance residual |
+| `cp_assembly_records` | `toe_closing_assembly` | knitted body, sewing thread, accepted assembly, and off-cuts | transfer, issue, work-order, output, and reject records | product; size; input mass; thread issue and return; accepted mass; waste mass; rework | calibrated scales and work-order records. reconcile input, thread, accepted output, waste, rework, and stock change | kg; count | per work order | same period as knitting and product output | every assembly line in scope | per 1 kg reference flow | scale calibration; work-order trace; acceptance record |
+| `cp_wet_finishing_records` | `wet_finishing_boarding` | hosiery input/output, water, and route condition | batch sheets, meters, recipes, dryer and boarding logs | batch; product; input and output mass; moisture; water; temperature; time; machine; finish route | batch records plus calibrated meters and scales. aggregate declared batches and normalize to accepted conditioned output | kg; m3; °C; h | per batch; monthly reconciliation | same period as accepted output | every wet-processing, drying, and boarding line in scope | per 1 kg reference flow | meter and scale calibration; approved recipe; batch acceptance; water and mass balance |
+| `cp_chemical_recipe_records` | `wet_finishing_boarding` | each chemical-specific input | approved recipe, issue, return, stock, and supplier records | chemical identity; CAS; concentration; active content; batch issue; return; opening and closing stock; supplier lot | weighed issue and stock reconciliation; active mass calculated only from verified concentration. sum active or delivered mass consistently by chemical; never combine chemicals | kg | per batch; monthly stock close | same period as represented wet processing | every foreground wet-processing site | per 1 kg reference flow | approved recipe; SDS; certificate of analysis; scale calibration; stock reconciliation |
+| `cp_energy_records` | all foreground processes | electricity and purchased steam | meters, invoices, equipment logs, production hours | meter; start and end reading; carrier; quantity; unit; equipment; product order; operating time | submetering preferred; residual shared use allocated by documented causal driver. sum metered use; allocate only residual shared use; reconcile to site totals | kWh; MJ | continuous or per shift; monthly reconciliation | same period for all core processes | each site and relevant line | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet; electricity supply evidence |
+| `cp_packaging_records` | `inspection_packaging` | each packaging component and packaging waste | bills of material, issue and return logs, component counts, supplier specifications, waste logs | component id; material; grade; unit mass; recycled content; issue; return; packed count; waste mass | verified unit mass and inventory reconciliation by component. net issue by component normalized to net accepted product; reconcile packaging waste | kg; count | per packaging order; monthly close | same period as packed output | every packing site | per 1 kg reference flow | scale calibration; supplier specification; stock and count reconciliation |
+| `cp_product_output_records` | `inspection_packaging` | inspected, paired, accepted, rejected, and reworked hosiery | production, inspection, pairing, scale, and release records | product; hosiery type; size; single or pair convention; count; net mass; moisture; accepted; rejected; reworked; release date | calibrated scale and quality-system records. production-volume-weighted aggregation by product and size stratum; packaging excluded | count; pair; kg | per batch or order | representative production period | all release sites | per 1 kg reference flow | scale calibration; acceptance criteria; pairing record; release authorization |
+| `cp_wastewater_records` | `wet_finishing_boarding` | wastewater leaving wet finishing | discharge meters, sampling and route records | batch; volume; pH; temperature; COD; nitrogen; phosphorus; treatment destination; sampling time | calibrated flow meter and documented sampling. match discharge volume and samples to production periods; disclose unmatched coverage | m3; concentration units | continuous volume; sampling at permit or process frequency | matched to represented wet-processing batches | every discharge point in scope | per 1 kg reference flow | meter calibration; laboratory report; chain of custody; route evidence |
+| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | influent, electricity, sodium hydroxide, effluent emissions, and sludge | influent and effluent meters, laboratory results, chemical records, sludge tickets | volume; concentration; chemical solution mass and concentration; electricity; sludge wet mass and dry matter; discharge compartment | calibrated meters, laboratory testing, dosing records, and weighbridge tickets. water and pollutant balance over matched periods; normalize to treated volume and reference product | m3; kg; kWh | continuous volume; permit sampling; per sludge movement | same period as wet-processing production | every on-site treatment unit | per 1 kg reference flow | meter calibration; laboratory QA; permit record; dosing reconciliation; sludge disposition |
 
 ### Calculation Rules
 
@@ -824,6 +896,7 @@ Record total phosphorus discharged to the declared freshwater compartment from m
 | `calc_active_chemical_mass` | Delivered chemical solutions | active chemical mass = delivered solution mass multiplied by verified mass fraction; retain delivered solution amount separately | delivered mass; certificate concentration | kg active chemical | `mass-balance-identity` |
 | `calc_shared_utility` | Residual shared meters | allocated utility = residual meter amount multiplied by product causal-driver share; allocated totals shall equal the residual meter amount | source meter; directly assigned amounts; causal driver by product | allocated utility by product | `epd-international-pcr-2024-03-apparel`; `ec-pef-method-2021-2279` |
 | `calc_effluent_load` | COD, total nitrogen, and total phosphorus | discharged load = matched-period concentration multiplied by treated discharge volume with explicit unit conversion | concentration; volume; sample coverage | kg pollutant to declared freshwater compartment | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

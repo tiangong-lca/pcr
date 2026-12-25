@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Supplier dataset or disclosure for cultivation, harvesting, peeling, origin, species, incoming moisture, and delivered fresh-bark mass."
   disclosure: "Declare species, origin, incoming and final moisture, dryer set point, rejected bark, dust controls, sanitation method, packaging masses, storage conditions, and every deviation from the locked route."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Cinnamon (canella), processed"
     uuid: "3955425f-128e-48d4-b46e-04bf9ee70c22"
@@ -160,7 +160,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -186,14 +186,14 @@ process_inventory:
           name: "accepted_dry_cleaned_cassia_bark"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per received batch, then per 1 kg reference product."
           amount:
             expression: "accepted_cleaned_bark_kg = fresh_peeled_cassia_bark_input_kg - foreign_matter_kg - mould_damaged_bark_kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per received batch, then per 1 kg reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_bark_mass_moisture
@@ -205,14 +205,14 @@ process_inventory:
           name: "foreign_matter_from_bark_dry_cleaning"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg accepted cleaned bark."
           amount:
             expression: "Measured stones, soil, plant debris, string, plastic, and other foreign matter; keep disposal fates separate in raw records."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted cleaned bark"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_solid_waste_dust
@@ -223,14 +223,14 @@ process_inventory:
           name: "mould_damaged_or_nonconforming_cassia_bark"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg accepted cleaned bark."
           amount:
             expression: "Measured rejected bark; record treatment or disposal and prohibit return to product."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted cleaned bark"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_solid_waste_dust
@@ -243,14 +243,14 @@ process_inventory:
           name: "cinnamon_bark_dust_to_air_at_receipt"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg accepted cleaned bark."
           amount:
             expression: "Measured release or generated_dust_kg - collected_dust_kg; do not use a negative result."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted cleaned bark"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_reject_solid_waste_dust
@@ -273,14 +273,14 @@ process_inventory:
           name: "accepted_dry_cleaned_cassia_bark"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per dryer batch."
           amount:
             expression: "Measured bark charged to the dryer."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per dryer batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bark_mass_moisture
@@ -291,14 +291,14 @@ process_inventory:
           name: "grid_electricity_for_resistive_dryer_heating"
           flow_type: "product"
           property_unit: "Electrical energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried bark."
           amount:
             expression: "Metered electricity used by heating elements during the batch."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dried bark"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_operation_electricity
@@ -317,14 +317,14 @@ process_inventory:
           name: "grid_electricity_for_dryer_fans_and_controls"
           flow_type: "product"
           property_unit: "Electrical energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried bark."
           amount:
             expression: "Metered fan, conveyor, sensor, and control electricity excluding heater electricity."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dried bark"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_operation_electricity
@@ -349,14 +349,14 @@ process_inventory:
           name: "dried_whole_cassia_bark_before_grading"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per dryer batch."
           amount:
             expression: "Measured discharge mass after reaching moisture content ≤14% wet basis."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per dryer batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bark_mass_moisture
@@ -372,14 +372,14 @@ process_inventory:
           name: "water_to_air_from_cinnamon_bark_drying"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried bark."
           amount:
             expression: "bark_water_to_air_kg = dryer_charge_kg * incoming_moisture_fraction - dried_bark_kg * final_moisture_fraction"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dried bark"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_bark_mass_moisture
@@ -395,14 +395,14 @@ process_inventory:
           name: "dried_whole_cassia_bark_before_grading"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per grading batch."
           amount:
             expression: "Measured dried bark entering grading and cutting."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grade_cut_yield
@@ -413,14 +413,14 @@ process_inventory:
           name: "grid_electricity_for_grading_and_stick_cutting"
           flow_type: "product"
           property_unit: "Electrical energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg graded whole bark sticks."
           amount:
             expression: "Metered or power-times-runtime electricity for graders, conveyors, and cutters."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg graded whole bark sticks"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_operation_electricity
@@ -445,14 +445,14 @@ process_inventory:
           name: "graded_whole_cassia_bark_sticks"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per grading batch."
           amount:
             expression: "Measured accepted whole-stick mass meeting declared grade and length; no powder fraction is included."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grade_cut_yield
@@ -465,14 +465,14 @@ process_inventory:
           name: "cinnamon_bark_trimming_residue_not_sold"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg graded whole bark sticks."
           amount:
             expression: "Measured non-saleable trims. If sold, model a separate co-product and apply the allocation rules."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg graded whole bark sticks"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_solid_waste_dust
@@ -492,14 +492,14 @@ process_inventory:
           name: "collected_cinnamon_bark_dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg graded whole bark sticks."
           amount:
             expression: "Measured captured dust from grading and cutting; never include it in whole-stick product mass."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg graded whole bark sticks"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_solid_waste_dust
@@ -511,14 +511,14 @@ process_inventory:
           name: "cinnamon_bark_dust_to_air_from_grading"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg graded whole bark sticks."
           amount:
             expression: "Measured release or documented dust mass balance."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg graded whole bark sticks"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_reject_solid_waste_dust
@@ -541,14 +541,14 @@ process_inventory:
           name: "graded_whole_cassia_bark_sticks"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per packaging batch."
           amount:
             expression: "Measured graded-stick mass charged to packaging."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per packaging batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_material_mass
@@ -565,7 +565,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -592,7 +592,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -619,7 +619,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -638,7 +638,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -656,7 +656,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -674,14 +674,14 @@ process_inventory:
           name: "bulk_packed_whole_cassia_bark_sticks"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per packaging batch."
           amount:
             expression: "Gross packed mass minus separately verified packaging tare."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per packaging batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_material_mass
@@ -699,7 +699,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -717,7 +717,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -735,7 +735,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -753,7 +753,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -771,13 +771,13 @@ process_inventory:
           name: "bulk_packed_whole_cassia_bark_sticks"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per storage lot."
           amount:
             expression: "Net packed product mass placed in ambient dry storage."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per storage lot"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -795,7 +795,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -823,13 +823,13 @@ process_inventory:
           flow_ref:
             uuid: "3955425f-128e-48d4-b46e-04bf9ee70c22"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Output measurement — 1 kg net released product meeting every required qualifier."
           amount:
-            expression: "1 kg net released product meeting every required qualifier."
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -849,13 +849,13 @@ process_inventory:
           name: "potable_water_for_floor_and_equipment_sanitation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg reference product using documented batch allocation."
           amount:
             expression: "Measured cold water used for facility and equipment sanitation; never report as bark-washing water."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product using documented batch allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -876,13 +876,13 @@ process_inventory:
           name: "hot_potable_water_for_equipment_sanitation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg reference product using documented batch allocation."
           amount:
             expression: "Measured hot water supplied to sanitation; record supply temperature and upstream utility dataset separately."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product using documented batch allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -895,13 +895,13 @@ process_inventory:
           name: "sodium_hydroxide_cleaning_agent_as_supplied"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg reference product using documented batch allocation."
           amount:
             expression: "Measured formulated cleaner mass and declared NaOH concentration; record only when used."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product using documented batch allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -913,13 +913,13 @@ process_inventory:
           name: "sodium_hypochlorite_sanitizer_as_supplied"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg reference product using documented batch allocation."
           amount:
             expression: "Measured formulated sanitizer mass and declared available-chlorine concentration; record only when used."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product using documented batch allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -931,13 +931,13 @@ process_inventory:
           name: "grid_electricity_for_sanitation_equipment"
           flow_type: "product"
           property_unit: "Electrical energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg reference product using documented batch allocation."
           amount:
             expression: "Metered or power-times-runtime electricity for pumps, vacuum cleaners, and cleaning equipment."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product using documented batch allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -957,13 +957,13 @@ process_inventory:
           name: "facility_sanitation_wastewater_to_treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg reference product using documented batch allocation."
           amount:
             expression: "Measured wastewater transferred to treatment; exclude separately measured direct emissions to water."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product using documented batch allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -983,13 +983,13 @@ process_inventory:
           name: "dry_sanitation_sweepings_from_cinnamon_processing"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg reference product using documented batch allocation."
           amount:
             expression: "Measured dry sweepings from floors and equipment, kept separate from bark trim and captured dust."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product using documented batch allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1008,7 +1008,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1026,7 +1026,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1044,7 +1044,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1079,108 +1079,108 @@ dataset_production:
       flow_role: "bark masses, moisture, dryer charge and discharge"
       record_type: "scale and laboratory records"
       raw_fields: "batch_id; timestamp; species; origin; wet_mass_kg; reject_mass_kg; sample_id; wet_sample_mass_g; dry_sample_mass_g; moisture_percent; dryer_setpoint_C; drying_time_h"
-      collection_method: "Calibrated scales and representative moisture sampling with declared method."
+      collection_method: "Calibrated scales and representative moisture sampling with declared method. Sum masses by batch; calculate moisture only on one wet-basis convention; normalize after batch closure."
       unit: "kg; g; % wet basis; °C; h"
       frequency: "Every batch"
       temporal_coverage: "Complete batch from receipt through dryer discharge"
       site_scope: "All lines producing the declared product"
-      aggregation_rule: "Sum masses by batch; calculate moisture only on one wet-basis convention; normalize after batch closure."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration certificates, sample chain, test report, signed batch mass balance."
     - protocol_id: cp_reject_solid_waste_dust
       process_id: "bark_receipt_and_dry_cleaning_grading_and_stick_cutting_facility_sanitation"
       flow_role: "rejects, trims, captured dust, sweepings, fugitive dust"
       record_type: "waste and control-device records"
       raw_fields: "batch_id; material_id; gross_kg; tare_kg; net_kg; stage; fate; generated_dust_kg; collected_dust_kg"
-      collection_method: "Tared material-specific containers and disposition records."
+      collection_method: "Tared material-specific containers and disposition records. Keep every material and fate separate; calculate fugitive dust as generated minus collected only when both are measured."
       unit: "kg"
       frequency: "Every batch or container change"
       temporal_coverage: "Same reporting period as production"
       site_scope: "Entire facility with production-line attribution"
-      aggregation_rule: "Keep every material and fate separate; calculate fugitive dust as generated minus collected only when both are measured."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale checks, labelled containers, photographs or manifests, nonnegative balance."
     - protocol_id: cp_operation_electricity
       process_id: "electric_hot_air_drying_grading_and_stick_cutting_bulk_carton_packaging_facility_sanitation"
       flow_role: "atomic electricity rows"
       record_type: "meter or runtime records"
       raw_fields: "meter_id; start_kWh; end_kWh; equipment_id; rated_kW; runtime_h; batch_id; operation"
-      collection_method: "Dedicated submeter preferred; otherwise verified power-times-runtime."
+      collection_method: "Dedicated submeter preferred; otherwise verified power-times-runtime. Keep heater, fans/controls, grading/cutting, packaging, and sanitation electricity separate."
       unit: "kWh"
       frequency: "Every batch"
       temporal_coverage: "Representative continuous 12-month period where available"
       site_scope: "Each named unit operation"
-      aggregation_rule: "Keep heater, fans/controls, grading/cutting, packaging, and sanitation electricity separate."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, photographs, runtime log, site-bill reconciliation."
     - protocol_id: cp_grade_cut_yield
       process_id: "grading_and_stick_cutting"
       flow_role: "feed, accepted sticks, trims, dust"
       record_type: "scale and grade records"
       raw_fields: "batch_id; feed_kg; accepted_sticks_kg; trim_kg; dust_kg; grade; stick_length_mm; grinding_used"
-      collection_method: "Weigh each fraction and inspect declared whole-bark form."
+      collection_method: "Weigh each fraction and inspect declared whole-bark form. Require feed_kg = accepted_sticks_kg + trim_kg + dust_kg + unexplained_loss_kg; investigate unexplained loss."
       unit: "kg; mm"
       frequency: "Every batch"
       temporal_coverage: "Complete grading batch"
       site_scope: "All graders and cutters"
-      aggregation_rule: "Require feed_kg = accepted_sticks_kg + trim_kg + dust_kg + unexplained_loss_kg; investigate unexplained loss."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale, grade sheet, length sample, grinding_used=false."
     - protocol_id: cp_packaging_material_mass
       process_id: "bulk_carton_packaging"
       flow_role: "product and each packaging material"
       record_type: "issue, count, mass, and invoice records"
       raw_fields: "batch_id; net_product_kg; carton_count; carton_unit_kg; liner_count; liner_unit_kg; label_count; label_unit_kg; strap_length_m; strap_kg_per_m; gross_kg; tare_kg"
-      collection_method: "Count-times-unit-mass or direct weighing, by material."
+      collection_method: "Count-times-unit-mass or direct weighing, by material. Calculate each material independently; reconcile gross, tare, and net mass."
       unit: "kg; count; m"
       frequency: "Every packaging batch"
       temporal_coverage: "Same period as packed product"
       site_scope: "All packaging lines"
-      aggregation_rule: "Calculate each material independently; reconcile gross, tare, and net mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification, unit-mass sample, scale record, batch label."
     - protocol_id: cp_packaging_waste_mass
       process_id: "bulk_carton_packaging"
       flow_role: "material-specific offcuts"
       record_type: "waste records"
       raw_fields: "batch_id; waste_material_id; gross_kg; tare_kg; net_kg; fate"
-      collection_method: "Tared, material-specific waste containers."
+      collection_method: "Tared, material-specific waste containers. No combined packaging-waste row; aggregate only within the identical material id and fate."
       unit: "kg"
       frequency: "Every container change"
       temporal_coverage: "Same period as packaging"
       site_scope: "All packaging lines"
-      aggregation_rule: "No combined packaging-waste row; aggregate only within the identical material id and fate."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale ticket, labelled bin, recycling or disposal receipt."
     - protocol_id: cp_ambient_storage_release
       process_id: "ambient_dry_storage"
       flow_role: "inventory days, electricity, and release"
       record_type: "warehouse and meter records"
       raw_fields: "batch_id; entry_date; release_date; net_kg; storage_location; temperature_C; relative_humidity_percent; meter_start_kWh; meter_end_kWh; refrigeration_used; release_moisture_percent"
-      collection_method: "Warehouse management records, ambient logger, submeter, release test."
+      collection_method: "Warehouse management records, ambient logger, submeter, release test. Allocate shared electricity by kg-day; require refrigeration_used=false."
       unit: "kg; day; °C; %; kWh"
       frequency: "Each lot and monthly meter period"
       temporal_coverage: "Entire declared storage duration"
       site_scope: "Ambient store areas holding the product"
-      aggregation_rule: "Allocate shared electricity by kg-day; require refrigeration_used=false."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Inventory reconciliation, logger data, meter record, release authorization."
     - protocol_id: cp_sanitation_inputs
       process_id: "facility_sanitation"
       flow_role: "cold water, hot water, NaOH cleaner, NaOCl sanitizer"
       record_type: "meter and chemical issue records"
       raw_fields: "sanitation_event_id; batch_ids; cold_water_kg; hot_water_kg; hot_water_temperature_C; naoh_product_kg; naoh_concentration_percent; naocl_product_kg; available_chlorine_percent; area_m2; duration_h"
-      collection_method: "Utility meters and controlled chemical issue/dosing logs."
+      collection_method: "Utility meters and controlled chemical issue/dosing logs. Allocate by documented causal driver, preferably equipment time or cleaned area; never describe this water as bark washing."
       unit: "kg; °C; %; m2; h"
       frequency: "Every sanitation event"
       temporal_coverage: "Same period as attributable production"
       site_scope: "Named equipment and floor zones"
-      aggregation_rule: "Allocate by documented causal driver, preferably equipment time or cleaned area; never describe this water as bark washing."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter readings, sanitation sign-off, SDS, concentration checks."
     - protocol_id: cp_wastewater_water_emissions
       process_id: "facility_sanitation"
       flow_role: "wastewater and COD, BOD5, TSS direct emissions"
       record_type: "effluent and laboratory records"
       raw_fields: "event_id; wastewater_kg; transferred_to_treatment_kg; direct_discharge_m3; cod_mg_per_L; bod5_mg_per_L; tss_mg_per_L; sample_id; destination"
-      collection_method: "Effluent meter or balance plus representative accredited sampling."
+      collection_method: "Effluent meter or balance plus representative accredited sampling. Keep wastewater-to-treatment separate from direct emissions; apply each concentration only to its matched direct-discharge volume."
       unit: "kg; m3; mg/L"
       frequency: "Every discharge or representative campaign"
       temporal_coverage: "Same period as sanitation"
       site_scope: "Each discharge destination"
-      aggregation_rule: "Keep wastewater-to-treatment separate from direct emissions; apply each concentration only to its matched direct-discharge volume."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Chain of custody, laboratory accreditation, meter calibration, treatment manifest."
   calculation_rules:
     - id: calc_moisture_wet_basis
@@ -1237,6 +1237,15 @@ dataset_production:
       output: "pollutant-specific kg"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_route_identity
       applies_to: "Entire package"
@@ -1347,18 +1356,18 @@ data_sources:
     used_for: "Moisture, yield, dust, packaging, storage, wastewater, and stage-closure formulas."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a0f3443c28254a52203f58c6c7c08a0c5f2869b5695229468fadaebae4cd156a"
+  source_sha256: "sha256:02334b105973cf9c03abc990377a8e2b66a65a3251d0b23d6ffebd652b30eae0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5012"
+    - unit_id: "normative_5009"
       family: "system_boundary"
       span:
         start:
-          offset: 5012
+          offset: 5009
           line: 64
           column: 1
         end:
-          offset: 7245
+          offset: 7242
           line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | `fresh_peeled_inner_bark_received` |\n| starting_condition_role | First foreground-controlled state: freshly peeled `Cinnamomum cassia` inner bark delivered to the processing facility before dry cleaning. |\n| product_classification_scope | CPC 3.0 23925 represented only by the locked whole-bark-stick route. |\n| recursive_input_rule | Any purchased processed cinnamon input already in CPC 23925 shall be recorded as a separate same-category product input with supplier dataset and form qualifier; it cannot be relabelled as fresh peeled bark or blended into foreground yield. |\n| upstream_dataset_requirement | Supplier dataset or disclosure for cultivation, harvesting, peeling, origin, species, incoming moisture, and delivered fresh-bark mass. |\n| disclosure | Declare species, origin, incoming and final moisture, dryer set point, rejected bark, dust controls, sanitation method, packaging masses, storage conditions, and every deviation from the locked route. |\n\n### Normative Boundary Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_locked_product_form` | Entire dataset | Include only whole bark sticks. Powder, grinding, chips for extraction, and oil production are outside the dataset and shall not be averaged with it. | `unido-postharvest-spices-2006`; `arifin-et-al-2021-koerintji` |\n| `boundary_same_day_drying` | Receipt and drying | Minimize elapsed time between receipt and drying; record any hold and disposition of mould-affected bark. | `codex-cxc-78-2017` |\n| `boundary_no_route_substitution` | Drying and post-treatment | The representative route is electrically heated forced-air drying at 45 °C with no steam, fuel combustion, irradiation, fumigation, refrigeration, or wet bark washing. Presence of any excluded operation requires a separate route-specific dataset. | `li-et-al-2024-cassia-drying`; `codex-cxc-78-2017` |\n| `boundary_supporting_operations` | Facility operations | Include batch-attributable sanitation, packaging, ambient dry storage, wastewater, solid waste, and direct releases. | `codex-cxc-1-1969`; `unido-postharvest-spices-2006` |\n\n"
@@ -1378,11 +1387,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5012
+              offset: 5009
               line: 64
               column: 1
             end:
-              offset: 5033
+              offset: 5030
               line: 64
               column: 22
           text: "## 5. System Boundary"
@@ -1398,16 +1407,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56029"
+    - unit_id: "normative_57028"
       family: "allocation"
       span:
         start:
-          offset: 56029
-          line: 1187
+          offset: 57028
+          line: 1239
           column: 1
         end:
-          offset: 57125
-          line: 1196
+          offset: 58124
+          line: 1248
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | All unit operations | Subdivide receiving, drying, grading, packaging, storage, and sanitation by batch or metered operation before allocation. | `iso-14044-2006` |\n| `allocation_whole_vs_powder_prohibited` | Whole sticks and powder-capable residues | Never average burdens between whole bark sticks and powder, ground spice, milling feed, or extraction feed. | `boundary_locked_product_form` |\n| `allocation_saleable_trim` | Saleable bark trims | Treat separately sold trim as a co-product with its own mass and destination. Prefer physical subdivision; if impossible, allocate shared grading burdens by dry mass and disclose price sensitivity. | `iso-14044-2006` |\n| `allocation_waste_no_credit` | Rejects, dust, wastewater, and packaging offcuts | Treat as waste unless a documented purchaser and separate product specification establish a co-product. Do not apply avoided-burden credits inside this foreground dataset. | `iso-14044-2006` |\n\n"
       headings:
@@ -1426,12 +1435,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56029
-              line: 1187
+              offset: 57028
+              line: 1239
               column: 1
             end:
-              offset: 56069
-              line: 1187
+              offset: 57068
+              line: 1239
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1446,16 +1455,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_66334"
+    - unit_id: "normative_68088"
       family: "validation"
       span:
         start:
-          offset: 66334
-          line: 1234
+          offset: 68088
+          line: 1287
           column: 1
         end:
-          offset: 68412
-          line: 1247
+          offset: 70166
+          line: 1300
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require UUID `3955425f-128e-48d4-b46e-04bf9ee70c22`, name `Cinnamon (canella), processed`, CPC 3.0 `23925`, `Product flow`, and `Mass`. |  |\n| `validate_locked_route` | Process map | Fail if grinding, powder output, fuel-fired drying, steam, fumigation, irradiation, refrigeration, wet bark washing, or another species/product form is averaged into the dataset. | `boundary_locked_product_form`; `boundary_no_route_substitution` |\n| `validate_moisture_and_temperature` | Drying and release | Require dryer set point 45 °C and final moisture content ≤14% wet basis with batch-linked measurements. | `sri-lanka-cinnamon-postharvest`; `li-et-al-2024-cassia-drying`; `arifin-et-al-2021-koerintji` |\n| `validate_process_completeness` | Inventory | Require all five production processes and attributable sanitation; every process, row, direction, flow type, basis, unit, protocol, and quality-evidence field must be populated. |  |\n| `validate_atomic_flows_v1` | Inventory | Reject aggregate cards named energy, materials, chemicals, fuels, refrigerants, packaging, wastes, or emissions; preserve electricity uses, packaging materials, cleaning agents, wastewater, solid wastes, dust, and water emissions as atomic rows. |  |\n| `validate_no_other_flow_uuid` | Inventory | Fail if any row other than `reference_whole_cinnamon_bark` contains a flow UUID. Flow-property and unit-group UUIDs in the reference object are not flow UUIDs. |  |\n| `validate_mass_balance` | Receipt, drying, grading, packaging | Require nonnegative component masses and stage closure; investigate unexplained mass above 2% of stage input. | `mass-balance-identity` |\n| `validate_food_safety_records` | Receipt, drying, storage, sanitation | Require mould rejection, same-day or justified drying, moisture control, pest-protected storage, sanitation records, and traceable batch labels. | `codex-cxc-78-2017`; `codex-cxc-1-1969`; `unido-postharvest-spices-2006` |\n\n"
       headings:
@@ -1474,12 +1483,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 66334
-              line: 1234
+              offset: 68088
+              line: 1287
               column: 1
             end:
-              offset: 66356
-              line: 1234
+              offset: 68110
+              line: 1287
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1498,259 +1507,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_locked_product_form"
       identity_kind: "explicit"
-      unit_id: "normative_5012"
+      unit_id: "normative_5009"
       source_span:
         start:
-          offset: 6194
+          offset: 6191
           line: 81
           column: 1
         end:
-          offset: 6462
+          offset: 6459
           line: 81
           column: 269
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_same_day_drying"
       identity_kind: "explicit"
-      unit_id: "normative_5012"
+      unit_id: "normative_5009"
       source_span:
         start:
-          offset: 6463
+          offset: 6460
           line: 82
           column: 1
         end:
-          offset: 6644
+          offset: 6641
           line: 82
           column: 182
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_no_route_substitution"
       identity_kind: "explicit"
-      unit_id: "normative_5012"
+      unit_id: "normative_5009"
       source_span:
         start:
-          offset: 6645
+          offset: 6642
           line: 83
           column: 1
         end:
-          offset: 7011
+          offset: 7008
           line: 83
           column: 367
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_supporting_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5012"
+      unit_id: "normative_5009"
       source_span:
         start:
-          offset: 7012
+          offset: 7009
           line: 84
           column: 1
         end:
-          offset: 7243
+          offset: 7240
           line: 84
           column: 232
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_56029"
+      unit_id: "normative_57028"
       source_span:
         start:
-          offset: 56142
-          line: 1191
+          offset: 57141
+          line: 1243
           column: 1
         end:
-          offset: 56344
-          line: 1191
+          offset: 57343
+          line: 1243
           column: 203
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_whole_vs_powder_prohibited"
       identity_kind: "explicit"
-      unit_id: "normative_56029"
+      unit_id: "normative_57028"
       source_span:
         start:
-          offset: 56345
-          line: 1192
+          offset: 57344
+          line: 1244
           column: 1
         end:
-          offset: 56574
-          line: 1192
+          offset: 57573
+          line: 1244
           column: 230
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_saleable_trim"
       identity_kind: "explicit"
-      unit_id: "normative_56029"
+      unit_id: "normative_57028"
       source_span:
         start:
-          offset: 56575
-          line: 1193
+          offset: 57574
+          line: 1245
           column: 1
         end:
-          offset: 56846
-          line: 1193
+          offset: 57845
+          line: 1245
           column: 272
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_56029"
+      unit_id: "normative_57028"
       source_span:
         start:
-          offset: 56847
-          line: 1194
+          offset: 57846
+          line: 1246
           column: 1
         end:
-          offset: 57123
-          line: 1194
+          offset: 58122
+          line: 1246
           column: 277
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 66429
-          line: 1238
+          offset: 68183
+          line: 1291
           column: 1
         end:
-          offset: 66620
-          line: 1238
+          offset: 68374
+          line: 1291
           column: 192
     - pointer: "/validation_rules/1"
       rule_id: "validate_locked_route"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 66621
-          line: 1239
+          offset: 68375
+          line: 1292
           column: 1
         end:
-          offset: 66910
-          line: 1239
+          offset: 68664
+          line: 1292
           column: 290
     - pointer: "/validation_rules/2"
       rule_id: "validate_moisture_and_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 66911
-          line: 1240
+          offset: 68665
+          line: 1293
           column: 1
         end:
-          offset: 67174
-          line: 1240
+          offset: 68928
+          line: 1293
           column: 264
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 67175
-          line: 1241
+          offset: 68929
+          line: 1294
           column: 1
         end:
-          offset: 67405
-          line: 1241
+          offset: 69159
+          line: 1294
           column: 231
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_flows_v1"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 67406
-          line: 1242
+          offset: 69160
+          line: 1295
           column: 1
         end:
-          offset: 67699
-          line: 1242
+          offset: 69453
+          line: 1295
           column: 294
     - pointer: "/validation_rules/5"
       rule_id: "validate_no_other_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 67700
-          line: 1243
+          offset: 69454
+          line: 1296
           column: 1
         end:
-          offset: 67910
-          line: 1243
+          offset: 69664
+          line: 1296
           column: 211
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 67911
-          line: 1244
+          offset: 69665
+          line: 1297
           column: 1
         end:
-          offset: 68114
-          line: 1244
+          offset: 69868
+          line: 1297
           column: 204
     - pointer: "/validation_rules/7"
       rule_id: "validate_food_safety_records"
       identity_kind: "explicit"
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 68115
-          line: 1245
+          offset: 69869
+          line: 1298
           column: 1
         end:
-          offset: 68410
-          line: 1245
+          offset: 70164
+          line: 1298
           column: 296
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5012"
+      unit_id: "normative_5009"
       source_span:
         start:
-          offset: 5012
+          offset: 5009
           line: 64
           column: 1
         end:
-          offset: 5033
+          offset: 5030
           line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5012"
+      unit_id: "normative_5009"
       source_span:
         start:
-          offset: 5061
+          offset: 5058
           line: 68
           column: 1
         end:
-          offset: 6091
+          offset: 6088
           line: 75
           column: 218
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56029"
+      unit_id: "normative_57028"
       source_span:
         start:
-          offset: 56029
-          line: 1187
+          offset: 57028
+          line: 1239
           column: 1
         end:
-          offset: 56069
-          line: 1187
+          offset: 57068
+          line: 1239
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_66334"
+      unit_id: "normative_68088"
       source_span:
         start:
-          offset: 66334
-          line: 1234
+          offset: 68088
+          line: 1287
           column: 1
         end:
-          offset: 66356
-          line: 1234
+          offset: 68110
+          line: 1287
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1759,5 +1768,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a0f3443c28254a52203f58c6c7c08a0c5f2869b5695229468fadaebae4cd156a"
-  generated_content_sha256: "sha256:c9acb3ccb2050b9d93ef3479463088c62d5730129471ab3d3600bdea645fc4a9"
+    sha256: "sha256:02334b105973cf9c03abc990377a8e2b66a65a3251d0b23d6ffebd652b30eae0"
+  generated_content_sha256: "sha256:507cac3e91222ae48722a0aa46884728dd35c26677f5cc90345eea8b609c50d0"

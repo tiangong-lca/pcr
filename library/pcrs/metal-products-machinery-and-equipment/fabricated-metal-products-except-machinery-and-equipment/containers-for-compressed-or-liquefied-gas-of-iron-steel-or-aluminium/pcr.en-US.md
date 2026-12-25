@@ -35,11 +35,11 @@ Composite pressure vessels whose load-bearing structure is not principally iron,
 | How much | 1 kg of accepted empty container product at the manufacturing gate |
 | How well | Conforming to the declared material, water capacity, service pressure, test pressure, manufacturing route, inspection plan, and applicable design/manufacturing standard |
 | How long or cycle | One factory-gate production output; service life and refill cycles must be declared for downstream use but are not modelled in this cradle-to-gate reference flow |
-| reference_flow_link | 1 kg net mass of conforming empty container output, excluding separately supplied gas and accessories unless explicitly included |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Empty iron, steel, or aluminium container for compressed or liquefied gas |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Composite pressure vessels whose load-bearing structure is not principally iron,
 | Required qualifiers | vessel family; refillability; pressure-shell material and alloy; input stock form; seamless or welded route; water capacity; service pressure; test pressure; gas-service compatibility; design/manufacturing standard; inspection and test plan; included accessories; surface finish; net empty mass; production geography; reporting period |
 
 When constructing a foreground data package, every item in `Required qualifiers` must be declared in dataset metadata, process notes, the reference flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — 1 kg net mass of conforming empty container output, excluding separately supplied gas and accessories unless explicitly included
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Record purchased billet only for a qualified seamless-steel route using this sto
 - Amount rule: Measured accepted billet mass issued to the declared production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming empty container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -120,7 +122,7 @@ Record circular seamless steel tube only where the cylinder route starts from qu
 - Amount rule: Measured accepted seamless tube mass issued to the declared production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming empty container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -135,7 +137,7 @@ Record pressure-shell plate only for the declared welded-steel route. Preserve g
 - Amount rule: Measured accepted steel plate mass issued to the declared welded-container batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming empty container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -150,7 +152,7 @@ Record traceable aluminium-alloy billet only for a qualified seamless-aluminium 
 - Amount rule: Measured accepted aluminium-alloy billet mass issued to the declared production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming empty container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -160,13 +162,15 @@ Record traceable aluminium-alloy billet only for a qualified seamless-aluminium 
 
 Record metered electricity assigned to cutting, heating, extrusion, drawing, spinning, pressing, and other shell-forming equipment without including heat-treatment or downstream finishing electricity.
 
+Source basis — per 1 kg accepted formed shell output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to material preparation and shell forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted formed shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources:
@@ -175,13 +179,15 @@ Record metered electricity assigned to cutting, heating, extrusion, drawing, spi
 
 Record oxygen only when oxy-fuel cutting, heating, or edge preparation is actually used in this process. Keep it separate from air and shielding gas.
 
+Source basis — per 1 kg accepted formed shell output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or cylinder-balance oxygen attributable to the declared preparation route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted formed shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources:
@@ -200,13 +206,15 @@ Record oxygen only when oxy-fuel cutting, heating, or edge preparation is actual
 
 Record segregated steel offcuts, chips, and rejected formed steel shell material leaving the process. Do not include accepted product mass or scrap internally remelted without crossing the process boundary.
 
+Source basis — per 1 kg accepted formed steel shell output.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed steel scrap leaving shell forming, reconciled to the steel material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted formed steel shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources:
@@ -215,13 +223,15 @@ Record segregated steel offcuts, chips, and rejected formed steel shell material
 
 Record segregated aluminium offcuts, chips, and rejected formed aluminium shell material leaving the process. Preserve alloy and contamination status.
 
+Source basis — per 1 kg accepted formed aluminium shell output.
+
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed aluminium scrap leaving shell forming, reconciled to the aluminium material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted formed aluminium shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources:
@@ -238,13 +248,15 @@ Record segregated aluminium offcuts, chips, and rejected formed aluminium shell 
 
 Record flux-cored wire only for a qualified welding procedure that uses it. Preserve consumable grade, batch, deposited-metal compatibility, and joint assignment.
 
+Source basis — per 1 kg accepted joined shell output.
+
 - Selected flow: Flux Cored Wire `1b74a576-06e0-4764-97ce-11a73f8a4752`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued mass minus verified return of unused wire for qualifying pressure-shell and attachment joints
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted joined shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_welding_consumables`
 - Sources:
@@ -253,13 +265,15 @@ Record flux-cored wire only for a qualified welding procedure that uses it. Pres
 
 Record electricity metered or allocated to qualified welding and brazing equipment for the declared container route.
 
+Source basis — per 1 kg accepted joined shell output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to pressure-shell and attachment joining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted joined shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources:
@@ -286,13 +300,15 @@ Record electricity metered or allocated to qualified welding and brazing equipme
 
 Record gaseous natural gas only for heat-treatment equipment that actually consumes it. Declare gas composition, reference conditions, net calorific value, and furnace assignment.
 
+Source basis — per 1 kg accepted heat-treated shell output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or supplier-reconciled natural gas consumed by qualifying heat-treatment cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted heat-treated shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources:
@@ -301,13 +317,15 @@ Record gaseous natural gas only for heat-treatment equipment that actually consu
 
 Record diesel only where it is the actual heat-treatment fuel. Keep it separate from mobile-equipment diesel and declare grade, biogenic fraction, and net calorific value.
 
+Source basis — per 1 kg accepted heat-treated shell output.
+
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: Tank-balance or invoice-reconciled diesel consumed by qualifying heat-treatment cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted heat-treated shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources:
@@ -316,13 +334,15 @@ Record diesel only where it is the actual heat-treatment fuel. Keep it separate 
 
 Record electricity used by resistance, induction, controls, pumps, and fans assigned to the declared heat-treatment cycle. Do not double count electricity already represented through purchased heat.
 
+Source basis — per 1 kg accepted heat-treated shell output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to qualifying heat-treatment cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted heat-treated shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources:
@@ -331,13 +351,15 @@ Record electricity used by resistance, induction, controls, pumps, and fans assi
 
 Record only fresh process-water make-up crossing the heat-treatment boundary. Recirculated water is not counted again.
 
+Source basis — per 1 kg accepted heat-treated shell output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered make-up water assigned to qualifying quench operations, net of returned or recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted heat-treated shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
 - Sources:
@@ -358,13 +380,15 @@ Record only fresh process-water make-up crossing the heat-treatment boundary. Re
 
 Record direct fossil carbon dioxide released from on-site combustion of natural gas or diesel assigned to heat treatment. Exclude upstream electricity emissions and avoid duplicating stack measurements with fuel-balance calculations.
 
+Source basis — per 1 kg accepted heat-treated shell output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from collected fuel consumption and verified fossil carbon content, or use validated stack measurement, with one method selected for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted heat-treated shell output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources:
@@ -379,13 +403,15 @@ Record direct fossil carbon dioxide released from on-site combustion of natural 
 
 Record sodium hydroxide only when it crosses the foreground boundary as the declared cleaning or pretreatment chemical. Preserve solution concentration and supplier state.
 
+Source basis — per 1 kg accepted finished container before pressure testing.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: Active sodium hydroxide mass calculated from issued solution mass and measured concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted finished container before pressure testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_chemicals`
 - Sources:
@@ -394,13 +420,15 @@ Record sodium hydroxide only when it crosses the foreground boundary as the decl
 
 Record process water used for washing, rinsing, and aqueous surface preparation. Count net make-up and keep it separate from pressure-test water.
 
+Source basis — per 1 kg accepted finished container before pressure testing.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered net cleaning and rinse-water make-up assigned to the declared finishing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished container before pressure testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
 - Sources:
@@ -409,13 +437,15 @@ Record process water used for washing, rinsing, and aqueous surface preparation.
 
 Record powder coating only when this finish is applied. Preserve resin chemistry, colour, batch, cured-film specification, and recovered-powder practice.
 
+Source basis — per 1 kg accepted powder-coated container before pressure testing.
+
 - Selected flow: Powder Coating `0c581697-0eed-4b86-a070-b94966eb7344`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued coating mass minus verified reusable powder returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted powder-coated container before pressure testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_chemicals`
 - Sources:
@@ -424,13 +454,15 @@ Record powder coating only when this finish is applied. Preserve resin chemistry
 
 Record electricity assigned to machining, washing, drying, coating application, coating recovery, and curing within this process.
 
+Source basis — per 1 kg accepted finished container before pressure testing.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or reconciled electricity attributable to machining, cleaning, and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished container before pressure testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources:
@@ -449,13 +481,15 @@ Record electricity assigned to machining, washing, drying, coating application, 
 
 Record wastewater leaving aqueous cleaning and rinsing before off-site or on-site treatment. Preserve pH, principal contaminants, treatment state, and destination.
 
+Source basis — per 1 kg accepted finished container before pressure testing.
+
 - Selected flow: Wastewater from cleaning `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or mass-balanced cleaning wastewater crossing the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished container before pressure testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
 - Sources:
@@ -464,13 +498,15 @@ Record wastewater leaving aqueous cleaning and rinsing before off-site or on-sit
 
 Record only spent powder and unrecovered overspray leaving the process as waste. Do not count powder internally recovered and returned to the application system.
 
+Source basis — per 1 kg accepted powder-coated container before pressure testing.
+
 - Selected flow: Powder coating waste `9aa53a82-5462-400e-9096-efab7718201f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed powder-coating waste dispatched from the finishing process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted powder-coated container before pressure testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_chemicals`
 - Sources:
@@ -492,7 +528,7 @@ Record fresh process-water make-up for hydrostatic testing. Reused test water re
 - Amount rule: Metered fresh test-water make-up net of recovered water during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming empty container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -507,7 +543,7 @@ Record electricity for pressure pumps, test controls, drying, marking, handling,
 - Amount rule: Metered or reconciled electricity attributable to inspection, pressure testing, drying, marking, and release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming empty container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -525,12 +561,14 @@ Record electricity for pressure pumps, test controls, drying, marking, handling,
 
 This is the accepted empty pressure container released at the manufacturing gate. The Tiangong product-flow UUID is unresolved; the row remains mass-based and fully qualified by the declared product specification.
 
+Output measurement — Calibrated net empty mass of containers that passed all required inspections and tests.
+
 - Selected flow: Empty iron, steel, or aluminium container for compressed or liquefied gas
 - Flow property / unit: Mass / kg
-- Amount rule: Calibrated net empty mass of containers that passed all required inspections and tests
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming empty container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_product_and_tests`
@@ -547,7 +585,7 @@ Record the net mass of rejected steel containers or destructive steel test speci
 - Amount rule: Weighed rejected steel container and destructive-test scrap dispatched from final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming empty steel container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_and_tests`
@@ -562,7 +600,7 @@ Record the net mass of rejected aluminium containers or destructive aluminium te
 - Amount rule: Weighed rejected aluminium container and destructive-test scrap dispatched from final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming empty aluminium container output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_and_tests`
@@ -585,13 +623,13 @@ Record the net mass of rejected aluminium containers or destructive aluminium te
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_balance` | material_preparation_and_shell_forming | Each metal stock input and each segregated metal scrap output | Batch issue, weighment, return, scrap, and inventory record | row_id; material/alloy; heat/cast; supplier; opening stock; receipts; issued mass; returned mass; accepted work-in-process; scrap mass; batch; unit | Reconcile calibrated scales, stock ledger, production issue, and scrap dispatch records for each material and row_id | kg | Each batch with monthly closure | Complete reporting period | All in-scope forming operations | Sum only records assigned to the row and batch; prevent duplicate scrap assignment; normalize by accepted output | Scale calibration; material certificate; heat/cast traceability; stock reconciliation; scrap ticket |
-| `cp_welding_consumables` | pressure_shell_joining | Flux-cored welding wire | Consumable issue and return record | row_id; consumable grade; batch; opening stock; receipts; issued mass; returned mass; joint/work order; accepted output | Reconcile stores and work-order records for each qualified welding procedure | kg | Each batch with monthly closure | Complete reporting period | In-scope joined pressure shells and attachments | Net consumption equals issue minus verified unused return; normalize by accepted joined-shell mass | Consumable certificate; qualified procedure; stores reconciliation; work order |
-| `cp_energy_and_fuel` | material_preparation_and_shell_forming; pressure_shell_joining; heat_treatment; machining_cleaning_and_finishing; inspection_pressure_test_and_release | One electricity, natural-gas, diesel, or oxygen row | Meter, invoice, tank, or cylinder record | row_id; meter/source id; opening/closing reading or stock; receipts; returns; reference conditions; calorific value; equipment/process; batch; allocation driver | Read calibrated meters or reconcile supplier and stock records separately for each carrier and row_id | MJ; kWh; kg; m3 | Each batch or monthly, with reporting-period closure | Complete reporting period | All directly controlled in-scope equipment | Apply declared unit conversion and causal allocation; never combine carriers; normalize to process or reference output | Calibration; invoice; tank/cylinder ledger; fuel specification; allocation worksheet |
-| `cp_water_balance` | heat_treatment; machining_cleaning_and_finishing; inspection_pressure_test_and_release | One process-water input or cleaning-wastewater output | Meter and recirculation balance | row_id; meter id; opening/closing reading; make-up; recirculated; discharged; transferred; temperature; density; process; batch | Reconcile inlet, reuse, inventory, and discharge meters; sample composition where wastewater crosses the boundary | kg; m3 | Each batch or monthly, with reporting-period closure | Complete reporting period | In-scope quench, cleaning, rinsing, and hydrostatic-test systems | Count only net make-up as input and boundary-crossing wastewater as output; convert volume to mass with documented density | Meter calibration; water balance; density record; wastewater analysis; discharge or transfer record |
-| `cp_surface_chemicals` | machining_cleaning_and_finishing | Sodium hydroxide, powder coating, and powder-coating waste as separate rows | Chemical issue, concentration, recovery, return, and waste record | row_id; chemical/product; concentration; batch; opening stock; receipts; issued; recovered; returned; closing stock; waste mass; destination | Reconcile each named chemical independently using calibrated mass records and measured concentration | kg | Each batch with monthly closure | Complete reporting period | Declared cleaning and coating route | Calculate active sodium hydroxide separately; exclude reusable recovered powder from net input and waste; normalize by accepted finished output | Supplier specification; concentration test; scale calibration; stock balance; waste ticket |
-| `cp_direct_emissions` | heat_treatment | Fossil carbon dioxide from on-site fuel combustion | Fuel-carbon balance or validated stack measurement | row_id; fuel quantity; fuel carbon content; biogenic fraction; oxidation basis; stack result; monitoring period; assigned furnace output | Use one declared method per emission and period; reconcile calculated and measured values when both exist without double counting | kg | Each furnace batch with annual/reporting-period closure | Complete reporting period | In-scope fuel-fired heat-treatment equipment | Apply `cr_fossil_co2`; allocate only assigned fuel or measured stack mass; normalize by accepted heat-treated output | Fuel analysis or supplier specification; calibrated meter; stack QA record; reconciliation worksheet |
-| `cp_final_product_and_tests` | inspection_pressure_test_and_release | Accepted product and rejected steel or aluminium container rows | Test, inspection, weighment, marking, and rejection record | row_id; serial/lot; material; route; empty mass; water capacity; service pressure; test pressure; test method; result; rejection reason; scrap mass; release date | Link calibrated weighing and required inspection/test records to each serial number or production lot | kg; item; pressure unit as declared | Each item or prescribed lot | Complete reporting period | All in-scope containers released or rejected | Sum accepted net empty mass for the denominator; assign rejected material once by material; normalize all rows to accepted mass | Scale and pressure-gauge calibration; test certificate; material traceability; release authorization; rejection disposition |
+| `cp_material_balance` | material_preparation_and_shell_forming | Each metal stock input and each segregated metal scrap output | Batch issue, weighment, return, scrap, and inventory record | row_id; material/alloy; heat/cast; supplier; opening stock; receipts; issued mass; returned mass; accepted work-in-process; scrap mass; batch; unit | Reconcile calibrated scales, stock ledger, production issue, and scrap dispatch records for each material and row_id. Sum only records assigned to the row and batch; prevent duplicate scrap assignment; normalize by accepted output | kg | Each batch with monthly closure | Complete reporting period | All in-scope forming operations | per 1 kg reference flow | Scale calibration; material certificate; heat/cast traceability; stock reconciliation; scrap ticket |
+| `cp_welding_consumables` | pressure_shell_joining | Flux-cored welding wire | Consumable issue and return record | row_id; consumable grade; batch; opening stock; receipts; issued mass; returned mass; joint/work order; accepted output | Reconcile stores and work-order records for each qualified welding procedure. Net consumption equals issue minus verified unused return; normalize by accepted joined-shell mass | kg | Each batch with monthly closure | Complete reporting period | In-scope joined pressure shells and attachments | per 1 kg reference flow | Consumable certificate; qualified procedure; stores reconciliation; work order |
+| `cp_energy_and_fuel` | material_preparation_and_shell_forming; pressure_shell_joining; heat_treatment; machining_cleaning_and_finishing; inspection_pressure_test_and_release | One electricity, natural-gas, diesel, or oxygen row | Meter, invoice, tank, or cylinder record | row_id; meter/source id; opening/closing reading or stock; receipts; returns; reference conditions; calorific value; equipment/process; batch; allocation driver | Read calibrated meters or reconcile supplier and stock records separately for each carrier and row_id. Apply declared unit conversion and causal allocation; never combine carriers; normalize to process or reference output | MJ; kWh; kg; m3 | Each batch or monthly, with reporting-period closure | Complete reporting period | All directly controlled in-scope equipment | per 1 kg reference flow | Calibration; invoice; tank/cylinder ledger; fuel specification; allocation worksheet |
+| `cp_water_balance` | heat_treatment; machining_cleaning_and_finishing; inspection_pressure_test_and_release | One process-water input or cleaning-wastewater output | Meter and recirculation balance | row_id; meter id; opening/closing reading; make-up; recirculated; discharged; transferred; temperature; density; process; batch | Reconcile inlet, reuse, inventory, and discharge meters; sample composition where wastewater crosses the boundary. Count only net make-up as input and boundary-crossing wastewater as output; convert volume to mass with documented density | kg; m3 | Each batch or monthly, with reporting-period closure | Complete reporting period | In-scope quench, cleaning, rinsing, and hydrostatic-test systems | per 1 kg reference flow | Meter calibration; water balance; density record; wastewater analysis; discharge or transfer record |
+| `cp_surface_chemicals` | machining_cleaning_and_finishing | Sodium hydroxide, powder coating, and powder-coating waste as separate rows | Chemical issue, concentration, recovery, return, and waste record | row_id; chemical/product; concentration; batch; opening stock; receipts; issued; recovered; returned; closing stock; waste mass; destination | Reconcile each named chemical independently using calibrated mass records and measured concentration. Calculate active sodium hydroxide separately; exclude reusable recovered powder from net input and waste; normalize by accepted finished output | kg | Each batch with monthly closure | Complete reporting period | Declared cleaning and coating route | per 1 kg reference flow | Supplier specification; concentration test; scale calibration; stock balance; waste ticket |
+| `cp_direct_emissions` | heat_treatment | Fossil carbon dioxide from on-site fuel combustion | Fuel-carbon balance or validated stack measurement | row_id; fuel quantity; fuel carbon content; biogenic fraction; oxidation basis; stack result; monitoring period; assigned furnace output | Use one declared method per emission and period; reconcile calculated and measured values when both exist without double counting. Apply `cr_fossil_co2`; allocate only assigned fuel or measured stack mass; normalize by accepted heat-treated output | kg | Each furnace batch with annual/reporting-period closure | Complete reporting period | In-scope fuel-fired heat-treatment equipment | per 1 kg reference flow | Fuel analysis or supplier specification; calibrated meter; stack QA record; reconciliation worksheet |
+| `cp_final_product_and_tests` | inspection_pressure_test_and_release | Accepted product and rejected steel or aluminium container rows | Test, inspection, weighment, marking, and rejection record | row_id; serial/lot; material; route; empty mass; water capacity; service pressure; test pressure; test method; result; rejection reason; scrap mass; release date | Link calibrated weighing and required inspection/test records to each serial number or production lot. Sum accepted net empty mass for the denominator; assign rejected material once by material; normalize all rows to accepted mass | kg; item; pressure unit as declared | Each item or prescribed lot | Complete reporting period | All in-scope containers released or rejected | per 1 kg reference flow | Scale and pressure-gauge calibration; test certificate; material traceability; release authorization; rejection disposition |
 
 ### Calculation Rules
 
@@ -602,6 +640,7 @@ Record the net mass of rejected aluminium containers or destructive aluminium te
 | `cr_fossil_co2` | heat_treatment_co2 | Fossil CO2 mass = fossil fuel mass × fossil carbon mass fraction × oxidation fraction × 44/12, or the equivalent calculation from standardized gas volume; do not add a stack result representing the same emission. | Fuel quantity; reference conditions or density; fossil carbon content; oxidation fraction | kg fossil carbon dioxide |  |
 | `cr_metal_balance` | steel and aluminium material rows | For each material and batch, input mass = accepted work-in-process mass + returned reusable stock + reported scrap/waste + documented inventory change; investigate and disclose residual imbalance. | Material issue; return; accepted output; scrap; inventory change | Material-specific reconciliation and normalized flows |  |
 | `cr_recovered_powder` | powder_coating; powder_coating_waste | Net powder input = issued powder − unused return; waste output = collected residue dispatched as waste; powder recovered and reused within the process is neither a new input nor a waste crossing. | Issue; unused return; recovered reuse; waste dispatch | kg powder input and kg powder-coating waste |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

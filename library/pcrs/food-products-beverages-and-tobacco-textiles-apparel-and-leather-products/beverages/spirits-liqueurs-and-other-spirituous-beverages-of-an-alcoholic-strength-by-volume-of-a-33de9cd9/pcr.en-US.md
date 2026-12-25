@@ -33,11 +33,11 @@ The PCR excludes beer, wine and other non-spirit fermented beverages; denatured 
 | How much | 1 kg packaged product |
 | How well | Product identity, formulation, legal name, packaging format and alcoholic strength by volume at 20 °C are declared; ABV is about 40% vol |
 | How long or cycle | One production lot delivered at the packaging gate; no use duration is assigned |
-| reference_flow_link | The reference amount below is the mass of packaged product leaving the foreground packaging process |
+| reference_flow_link | `packaged_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Packaged spirit, liqueur or other spirituous beverage, about 40% vol |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
@@ -45,6 +45,8 @@ The PCR excludes beer, wine and other non-spirit fermented beverages; denatured 
 | Required qualifiers | selected route; legal or commercial product name; ABV at 20 °C; ingredient formulation; agricultural or neutral-alcohol feedstock identity; maturation status and duration; filtration technology; primary and secondary packaging composition; production geography and period; co-product treatment |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The reference amount below is the mass of packaged product leaving the foreground packaging process
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ Record malted barley received for a declared cereal-spirit formulation; it is no
 - Amount rule: measured accepted mass by production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -124,7 +126,7 @@ Record maize grain received for a declared cereal-spirit formulation; it is not 
 - Amount rule: measured accepted mass by production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -139,7 +141,7 @@ Record sugar-cane molasses received when it is the declared fermentable sugar fe
 - Amount rule: measured accepted mass by production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -154,7 +156,7 @@ Record grape must received when it is the declared fermentable fruit feedstock.
 - Amount rule: measured accepted mass by production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -169,7 +171,7 @@ Record potatoes received when they are the declared starch feedstock.
 - Amount rule: measured accepted mass by production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -184,7 +186,7 @@ Record water added during milling, cooking, mashing or slurrying.
 - Amount rule: metered or batch-recipe water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -199,7 +201,7 @@ Record formulated alpha-amylase used for liquefaction when additional enzyme is 
 - Amount rule: issued mass from batch or dosing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -214,7 +216,7 @@ Record formulated glucoamylase used for saccharification when additional enzyme 
 - Amount rule: issued mass from batch or dosing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -228,13 +230,15 @@ Record formulated glucoamylase used for saccharification when additional enzyme 
 
 Record the wet mass transferred to fermentation.
 
+Source basis — per production lot.
+
 - Selected flow: Prepared fermentable mash
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or volume converted with batch density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
 - Sources: `eu-fdm-bref-2019`
@@ -250,7 +254,7 @@ Record separated spent grain whether sold as feed, recovered for energy, treated
 - Amount rule: measured wet mass with moisture or dry-matter content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_records`
@@ -266,13 +270,15 @@ Record separated spent grain whether sold as feed, recovered for energy, treated
 
 Record prepared mash entering the fermentation vessel.
 
+Source basis — per production lot.
+
 - Selected flow: Prepared fermentable mash
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or volume converted with batch density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
 - Sources: `eu-fdm-bref-2019`
@@ -286,7 +292,7 @@ Record the declared yeast preparation dosed to the mash.
 - Amount rule: issued or dosed mass by fermentation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -301,7 +307,7 @@ Record diammonium phosphate only when used as the fermentation nutrient.
 - Amount rule: dosed mass by fermentation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -316,7 +322,7 @@ Record potable water added directly during fermentation.
 - Amount rule: metered or recipe water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -331,7 +337,7 @@ Record electricity for agitation, pumps, controls and fermentation equipment.
 - Amount rule: submetered use or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -346,7 +352,7 @@ Record make-up or once-through cooling water crossing the process boundary; excl
 - Amount rule: metered make-up or once-through water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -360,13 +366,15 @@ Record make-up or once-through cooling water crossing the process boundary; excl
 
 Record fermented mash transferred to distillation.
 
+Source basis — per production lot.
+
 - Selected flow: Fermented spirit mash
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or volume converted with batch density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
 - Sources: `eu-fdm-bref-2019`
@@ -382,7 +390,7 @@ Record separated yeast slurry leaving the process as feed, recovery material or 
 - Amount rule: measured wet mass with solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_records`
@@ -399,7 +407,7 @@ Record carbon dioxide released to air; separately record any captured quantity a
 - Amount rule: measured release or carbon-balance calculation from collected sugar, product alcohol and captured carbon dioxide
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_records`
@@ -415,13 +423,15 @@ Record carbon dioxide released to air; separately record any captured quantity a
 
 Record fermented mash charged to the still.
 
+Source basis — per distillation batch.
+
 - Selected flow: Fermented spirit mash
 - Flow property / unit: Mass / kg
 - Amount rule: measured charge mass or volume converted with batch density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per distillation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
 - Sources: `eu-fdm-bref-2019`
@@ -435,7 +445,7 @@ Record purchased or internally generated steam delivered to the still without co
 - Amount rule: metered delivered steam energy or mass converted using measured pressure and enthalpy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -450,7 +460,7 @@ Record electricity for pumps, controls, condensers and distillation equipment.
 - Amount rule: submetered use or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -465,7 +475,7 @@ Record make-up or once-through water used to condense spirit vapour.
 - Amount rule: metered make-up or once-through water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -480,7 +490,7 @@ Record natural gas combusted for distillation steam or direct heat when used.
 - Amount rule: metered fuel volume converted with supplier lower heating value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -495,7 +505,7 @@ Record fuel oil combusted for distillation heat only when used; do not combine i
 - Amount rule: metered or purchased mass reconciled to tank inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -510,7 +520,7 @@ Record wood pellets combusted for distillation heat only when used; retain moist
 - Amount rule: measured consumed mass from delivery and stock records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -524,13 +534,15 @@ Record wood pellets combusted for distillation heat only when used; retain moist
 
 Record the retained distillate, including mass and LPA, before maturation or blending.
 
+Source basis — per distillation batch.
+
 - Selected flow: New-make distilled spirit
 - Flow property / unit: Mass / kg
 - Amount rule: measured retained-cut mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per distillation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
 - Sources: `eu-spirit-drinks-regulation-2019`; `eu-fdm-bref-2019`
@@ -544,7 +556,7 @@ Record separated fusel oil as a co-product only when recovered and leaving the s
 - Amount rule: measured recovered mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -561,7 +573,7 @@ Record pot ale separately from other liquid residues and state whether it is fee
 - Amount rule: measured wet mass or volume converted with density and solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -576,7 +588,7 @@ Record spent wash or vinasse from column or molasses distillation separately fro
 - Amount rule: measured wet mass or volume converted with density and solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_records`
@@ -588,12 +600,14 @@ Record spent wash or vinasse from column or molasses distillation separately fro
 
 Calculate fossil carbon dioxide from each collected fossil-fuel record and the documented fuel factor.
 
+Source basis — per 1 kg packaged reference product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: fuel-specific calculation from measured natural gas and fuel-oil use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distillation_records`
@@ -603,12 +617,14 @@ Calculate fossil carbon dioxide from each collected fossil-fuel record and the d
 
 Calculate biogenic carbon dioxide from collected wood-pellet use and keep it separate from fossil carbon dioxide.
 
+Source basis — per 1 kg packaged reference product.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: fuel-specific calculation from measured biomass use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distillation_records`
@@ -618,12 +634,14 @@ Calculate biogenic carbon dioxide from collected wood-pellet use and keep it sep
 
 Record measured stack emissions or calculate nitrogen oxides separately for each fuel and combustion unit.
 
+Source basis — per 1 kg packaged reference product.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or fuel-specific factor applied to measured fuel use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distillation_records`
@@ -633,12 +651,14 @@ Record measured stack emissions or calculate nitrogen oxides separately for each
 
 Record sulfur dioxide for sulfur-bearing fuels and zero it only with verified fuel composition or monitoring.
 
+Source basis — per 1 kg packaged reference product.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or sulfur-balance calculation from measured fuel use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distillation_records`
@@ -648,12 +668,14 @@ Record sulfur dioxide for sulfur-bearing fuels and zero it only with verified fu
 
 Record particulate matter from the applicable combustion plant, especially biomass or fuel-oil firing.
 
+Source basis — per 1 kg packaged reference product.
+
 - Selected flow: Particulate matter, to air
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or technology-specific factor applied to measured fuel use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distillation_records`
@@ -668,7 +690,7 @@ Record uncondensed ethanol released to air from distillation and spirit handling
 - Amount rule: measured release or pure-alcohol mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distillation_records`
@@ -684,13 +706,15 @@ Record uncondensed ethanol released to air from distillation and spirit handling
 
 Record spirit filled into casks with mass and LPA at filling.
 
+Source basis — per maturation lot.
+
 - Selected flow: New-make distilled spirit
 - Flow property / unit: Mass / kg
 - Amount rule: measured cask-fill mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per maturation lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maturation_records`
 - Sources: `eu-spirit-drinks-regulation-2019`; `whiskey-lca-ireland-2025`
@@ -704,7 +728,7 @@ Record each oak cask or allocated cask use, including new/reused status, capacit
 - Amount rule: cask mass allocated by documented use cycles or direct one-use mass when not reused
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maturation_records`
@@ -714,12 +738,14 @@ Record each oak cask or allocated cask use, including new/reused status, capacit
 
 Record warehouse electricity allocated over the declared maturation period.
 
+Source basis — per 1 kg packaged reference product.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered warehouse electricity allocated by occupied cask-volume-time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maturation_records`
@@ -733,13 +759,15 @@ Record warehouse electricity allocated over the declared maturation period.
 
 Record withdrawn matured spirit with mass, LPA and maturation duration.
 
+Source basis — per maturation lot.
+
 - Selected flow: Matured distilled spirit
 - Flow property / unit: Mass / kg
 - Amount rule: measured withdrawal mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per maturation lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maturation_records`
 - Sources: `eu-spirit-drinks-regulation-2019`; `whiskey-lca-ireland-2025`
@@ -750,12 +778,14 @@ Record withdrawn matured spirit with mass, LPA and maturation duration.
 
 Calculate ethanol lost to air from the difference between cask-fill and withdrawal alcohol, adjusted for transfers and samples.
 
+Source basis — per 1 kg packaged reference product.
+
 - Selected flow: Ethanol, to air
 - Flow property / unit: Mass / kg
 - Amount rule: cask or lot pure-alcohol mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maturation_records`
@@ -776,7 +806,7 @@ Record purchased neutral ethyl alcohol of agricultural origin by mass and LPA; t
 - Amount rule: received mass and certified ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -791,7 +821,7 @@ Record sucrose used to sweeten the liqueur when present in the declared formulat
 - Amount rule: issued mass reconciled to batch recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -806,7 +836,7 @@ Record honey separately when used as a sweetening ingredient.
 - Amount rule: issued mass reconciled to batch recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -821,7 +851,7 @@ Record vanilla extract separately when it is the declared flavour ingredient.
 - Amount rule: issued mass reconciled to batch recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -836,7 +866,7 @@ Record plain caramel colour separately when used.
 - Amount rule: dosed mass reconciled to batch recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -851,7 +881,7 @@ Record potable water used for dissolving sugar and preparing the liqueur base.
 - Amount rule: metered or recipe water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -866,7 +896,7 @@ Record electricity for mixing, pumps and controls.
 - Amount rule: submetered use or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -881,7 +911,7 @@ Record steam used for sugar dissolution when heat is applied.
 - Amount rule: metered delivered energy or steam mass converted with measured pressure and enthalpy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
@@ -895,13 +925,15 @@ Record steam used for sugar dissolution when heat is applied.
 
 Record the mixed and dissolved liqueur base transferred to maceration or blending.
 
+Source basis — per formulation batch.
+
 - Selected flow: Prepared liqueur base
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per formulation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liqueur_preparation_records`
 - Sources: `eu-spirit-drinks-regulation-2019`
@@ -916,13 +948,15 @@ Record the mixed and dissolved liqueur base transferred to maceration or blendin
 
 Record prepared liqueur base entering maceration or extraction.
 
+Source basis — per extraction batch.
+
 - Selected flow: Prepared liqueur base
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per extraction batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
 - Sources: `eu-spirit-drinks-regulation-2019`
@@ -936,7 +970,7 @@ Record sour cherries separately when macerated for the declared product.
 - Amount rule: accepted mass charged to extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
@@ -951,7 +985,7 @@ Record orange peel separately when macerated or extracted for the declared produ
 - Amount rule: accepted mass charged to extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
@@ -966,7 +1000,7 @@ Record juniper berries separately when macerated, infused or distilled for flavo
 - Amount rule: accepted mass charged to extraction batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
@@ -980,13 +1014,15 @@ Record juniper berries separately when macerated, infused or distilled for flavo
 
 Record clarified extract or macerated base transferred to blending.
 
+Source basis — per extraction batch.
+
 - Selected flow: Flavoured liqueur base
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per extraction batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
 - Sources: `eu-spirit-drinks-regulation-2019`
@@ -1002,7 +1038,7 @@ Record extracted sour-cherry solids separately when the ingredient is used.
 - Amount rule: measured drained wet mass with moisture content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
@@ -1017,7 +1053,7 @@ Record extracted orange-peel solids separately when the ingredient is used.
 - Amount rule: measured drained wet mass with moisture content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
@@ -1032,7 +1068,7 @@ Record extracted juniper solids separately when the ingredient is used.
 - Amount rule: measured drained wet mass with moisture content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_maceration_records`
@@ -1048,13 +1084,15 @@ Record extracted juniper solids separately when the ingredient is used.
 
 Record matured or unmatured Route A spirit entering blending; it is not applicable to Route B.
 
+Source basis — per blending batch.
+
 - Selected flow: Distilled spirit for blending
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per blending batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_records`
 - Sources: `eu-spirit-drinks-regulation-2019`
@@ -1063,13 +1101,15 @@ Record matured or unmatured Route A spirit entering blending; it is not applicab
 
 Record prepared or flavoured Route B liqueur base entering blending; it is not applicable to Route A.
 
+Source basis — per blending batch.
+
 - Selected flow: Liqueur base for blending
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per blending batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_records`
 - Sources: `eu-spirit-drinks-regulation-2019`
@@ -1083,7 +1123,7 @@ Record potable water added to reach declared bottling strength.
 - Amount rule: metered or recipe mass, reconciled with ABV and product mass balances
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_records`
@@ -1098,7 +1138,7 @@ Record sucrose added during finishing separately and only when permitted and use
 - Amount rule: dosed mass reconciled to recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_records`
@@ -1113,7 +1153,7 @@ Record plain caramel colour added during finishing separately and only when perm
 - Amount rule: dosed mass reconciled to recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_records`
@@ -1128,7 +1168,7 @@ Record electricity for tanks, agitation, pumps and controls.
 - Amount rule: submetered use or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_records`
@@ -1142,13 +1182,15 @@ Record electricity for tanks, agitation, pumps and controls.
 
 Record blended beverage transferred to filtration with mass and certified ABV.
 
+Source basis — per blending batch.
+
 - Selected flow: Blended spirituous beverage, about 40% vol
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per blending batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_records`
 - Sources: `eu-spirit-drinks-regulation-2019`
@@ -1163,13 +1205,15 @@ Record blended beverage transferred to filtration with mass and certified ABV.
 
 Record blended beverage entering the declared filtration technology.
 
+Source basis — per filtration batch.
+
 - Selected flow: Blended spirituous beverage, about 40% vol
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per filtration batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
 - Sources:
@@ -1183,7 +1227,7 @@ Record diatomaceous earth separately when used as the filter aid.
 - Amount rule: issued mass by filtration batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1198,7 +1242,7 @@ Record activated carbon separately when used.
 - Amount rule: issued mass by filtration batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1213,7 +1257,7 @@ Record cellulose filter sheets or media separately when used.
 - Amount rule: consumed mass by filtration batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1228,7 +1272,7 @@ Record electricity for pumps, chillers and filter equipment.
 - Amount rule: submetered use or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1243,7 +1287,7 @@ When an ammonia refrigeration system serves chill filtration or product cooling,
 - Amount rule: purchased or charged make-up mass assigned to the declared filtration and cooling load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1258,7 +1302,7 @@ When an HFC-134a refrigeration system serves chill filtration or product cooling
 - Amount rule: purchased or charged make-up mass assigned to the declared filtration and cooling load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1272,13 +1316,15 @@ When an HFC-134a refrigeration system serves chill filtration or product cooling
 
 Record filtered beverage transferred to packaging.
 
+Source basis — per filtration batch.
+
 - Selected flow: Filtered spirituous beverage, about 40% vol
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass and ABV at 20 °C
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per filtration batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
 - Sources:
@@ -1294,7 +1340,7 @@ Record spent diatomaceous earth with retained product separately from other filt
 - Amount rule: measured wet mass with retained-liquid content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1309,7 +1355,7 @@ Record spent activated carbon separately from other filter wastes.
 - Amount rule: measured wet mass with retained-liquid content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1324,7 +1370,7 @@ Record spent cellulose media separately from other filter wastes.
 - Amount rule: measured wet mass with retained-liquid content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filtration_records`
@@ -1341,7 +1387,7 @@ For an applicable ammonia refrigeration system, record ammonia leakage to air se
 - Amount rule: measured leakage or documented refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_filtration_records`
@@ -1356,7 +1402,7 @@ For an applicable HFC-134a refrigeration system, record HFC-134a leakage to air 
 - Amount rule: measured leakage or documented refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_filtration_records`
@@ -1372,13 +1418,15 @@ For an applicable HFC-134a refrigeration system, record HFC-134a leakage to air 
 
 Record filtered beverage entering the filler.
 
+Source basis — per packaging lot.
+
 - Selected flow: Filtered spirituous beverage, about 40% vol
 - Flow property / unit: Mass / kg
 - Amount rule: measured filler-feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources:
@@ -1392,7 +1440,7 @@ Record empty glass bottles by received mass, including breakage.
 - Amount rule: issued bottle mass from unit count and verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1407,7 +1455,7 @@ Record aluminium closures separately when used.
 - Amount rule: issued count multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1422,7 +1470,7 @@ Record plastic closures separately when used; do not combine them with aluminium
 - Amount rule: issued count multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1437,7 +1485,7 @@ Record paper labels separately from cartons.
 - Amount rule: issued count multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1452,7 +1500,7 @@ Record corrugated shipping cartons separately from labels.
 - Amount rule: issued count multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1467,7 +1515,7 @@ Record stretch film separately when used for palletisation.
 - Amount rule: issued roll mass minus returned roll and core mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1482,7 +1530,7 @@ Record allocated pallet use, including reuse cycles and losses.
 - Amount rule: pallet mass allocated by documented use cycles
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1497,7 +1545,7 @@ Record electricity for filling, capping, labelling, conveying and case packing.
 - Amount rule: line-metered electricity or documented allocation by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1511,12 +1559,14 @@ Record electricity for filling, capping, labelling, conveying and case packing.
 
 Record conforming packaged product at the packaging gate.
 
+Output measurement — fixed reference amount of conforming packaged output.
+
 - Selected flow: Packaged spirit, liqueur or other spirituous beverage, about 40% vol
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference amount of conforming packaged output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -1532,7 +1582,7 @@ Record off-specification beverage separately, including whether it is reworked, 
 - Amount rule: measured mass with destination and recovery status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1547,7 +1597,7 @@ Record broken and rejected glass separately.
 - Amount rule: measured waste mass or reconciled bottle count and unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1562,7 +1612,7 @@ Record rejected aluminium closures separately.
 - Amount rule: measured waste mass or reconciled count and unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1577,7 +1627,7 @@ Record rejected polyethylene stretch-film scrap separately from closure waste.
 - Amount rule: measured polyethylene waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1592,7 +1642,7 @@ Record rejected polypropylene closures separately from polyethylene film and oth
 - Amount rule: measured waste mass or reconciled closure count and unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1607,7 +1657,7 @@ Record rejected coated-paper labels separately from corrugated cartons.
 - Amount rule: measured waste mass or reconciled label count and unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1622,7 +1672,7 @@ Record rejected corrugated cartons separately from paper labels.
 - Amount rule: measured waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1637,7 +1687,7 @@ Record pallets leaving service as waste wood separately from reusable pallet inv
 - Amount rule: measured discarded pallet mass allocated to product throughput
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1658,7 +1708,7 @@ Record water used for cleaning and disinfection, including clean-in-place make-u
 - Amount rule: metered cleaning-water mass allocated to product lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1673,7 +1723,7 @@ Record electricity for clean-in-place pumps and wastewater treatment.
 - Amount rule: submetered use or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1688,7 +1738,7 @@ Record steam used to heat cleaning solutions separately from distillation steam.
 - Amount rule: metered delivered energy or steam mass converted with pressure and enthalpy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1703,7 +1753,7 @@ Record sodium hydroxide active mass used for alkaline cleaning.
 - Amount rule: solution mass multiplied by supplier active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1718,7 +1768,7 @@ Record nitric acid active mass used for acid cleaning.
 - Amount rule: solution mass multiplied by supplier active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1733,7 +1783,7 @@ Record peracetic acid active mass used for disinfection.
 - Amount rule: solution mass multiplied by supplier active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1752,7 +1802,7 @@ Record combined discharged process wastewater after internal reuse, keeping raw 
 - Amount rule: measured discharge mass or volume converted with density, with COD, BOD, suspended solids, pH and alcohol concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1767,7 +1817,7 @@ Record dewatered treatment sludge with wet mass and dry-solids content.
 - Amount rule: measured wet mass and dry-solids fraction allocated to treated product load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_utility_waste_records`
@@ -1789,16 +1839,16 @@ Record dewatered treatment sludge with wet mass and dry-solids content.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material_records` | `raw_material_preparation` | named feedstocks, water, enzymes, prepared mash and spent grain | weighbridge, batch sheet, meter and laboratory record | lot id; material id; accepted mass; water; enzyme dose; mash transfer; spent-grain wet mass; moisture | reconcile receipts, issues, transfers and residues by lot | kg | each lot | representative 12 months and all seasonal campaigns | all included preparation lines | sum inputs and outputs by product lot, then normalize to packaged output | calibrated scales/meters; supplier identity; moisture method; reconciliation |
-| `cp_fermentation_records` | `fermentation` | mash, yeast, nutrient, water, electricity, cooling, fermented mash, spent yeast and carbon dioxide | batch, meter and laboratory record | fermenter id; charge mass; doses; utilities; ABV; transferred mass; captured CO2; yeast residue | collect each fermentation batch and reconcile carbon and alcohol | kg; kWh; % vol | each batch | representative 12 months | all included fermenters | aggregate only batches assigned to the declared product | calibration; ABV method; batch completeness; carbon-balance check |
-| `cp_distillation_records` | `distillation` | mash, steam, electricity, cooling water, each fuel, spirit, residues, co-products and air emissions | still log, meters, tank records and monitoring | charge; retained cuts; ABV; steam; electricity; cooling water; fuel by type; residues; stack data | collect each run and reconcile mass and pure alcohol | kg; MJ; kWh; LPA | each run; continuous meters monthly | representative 12 months | all stills and thermal units serving the product | submeter first; otherwise allocate with documented causal driver | meter calibration; fuel certificates; ABV test; monitoring method; balance closure |
-| `cp_maturation_records` | `maturation` | casks, spirit stocks, electricity and ethanol loss | cask ledger, warehouse meter and stocktake | cask id; mass; prior use; fill/withdrawal date; fill/withdrawal mass and ABV; electricity | follow cask or homogeneous maturation lot from fill to withdrawal | kg; LPA; kWh; day | each cask movement; monthly meter | full declared maturation period | all warehouses holding the product | allocate warehouse service by occupied cask-volume-time | cask traceability; stocktake; meter calibration; loss reconciliation |
-| `cp_liqueur_preparation_records` | `liqueur_preparation` | neutral alcohol, each ingredient, water, electricity, steam and prepared base | receipt certificate, recipe, dosing and meter record | batch id; alcohol mass and ABV; each ingredient mass; water; utilities; transfer mass | reconcile certified receipts and actual dosing to prepared base | kg; LPA; kWh; MJ | each batch | representative 12 months | all preparation vessels | aggregate batches for the declared formulation only | supplier certificates; calibrated dosing; approved recipe; ABV test |
-| `cp_maceration_records` | `maceration_extraction` | base, each botanical, flavoured base and each spent botanical | batch and weigh record | batch id; base mass; botanical identity and mass; duration; output mass; spent wet mass and moisture | follow each extraction batch and keep botanical records separate | kg; day | each batch | representative 12 months | all extraction vessels | normalize declared product batches to packaged output | material identity; calibrated scale; batch reconciliation |
-| `cp_blending_records` | `blending_reduction` | route-specific base, reduction water, finishing ingredients, electricity and blended beverage | batch, recipe, meter and laboratory record | route; input masses and ABV; water; additives; electricity; output mass and ABV | reconcile mass and pure alcohol for each blend | kg; LPA; kWh | each batch | representative 12 months | all blend tanks | aggregate only conforming declared-product batches | approved recipe; ABV test at 20 °C; calibrated meters; balance closure |
-| `cp_filtration_records` | `filtration` | beverage, each filter medium, electricity, filtered beverage and each spent medium | issue, meter, transfer and waste record | technology; input/output mass; each medium mass; electricity; spent wet mass | collect each filtration campaign and retain media separately | kg; kWh | each campaign | representative 12 months | all filters serving the product | reconcile input, output, retained product and waste | scale and meter calibration; waste tickets; campaign completeness |
-| `cp_packaging_records` | `packaging` | beverage, each packaging component, electricity, packaged output, rejects and each packaging waste | bill of materials, line count, unit mass, meter and waste record | SKU; filled mass; component count and unit mass; electricity; conforming units; reject mass; waste by material | reconcile issued components and beverage to conforming output and rejects | kg; kWh; item | each packaging lot | representative 12 months | all packaging lines for the SKU | calculate material mass from verified unit mass and count; allocate pallets by use cycles | approved bill of materials; checkweigher; unit-mass sample; waste tickets |
-| `cp_site_utility_waste_records` | `site_cleaning_treatment` | cleaning water, electricity, steam, each chemical, wastewater and sludge | CIP log, meters, chemical issue, discharge and treatment record | circuit; water; steam; electricity; solution mass and concentration; discharge; COD/BOD/TSS/pH/alcohol; sludge wet and dry mass | meter each cleaning circuit and treatment output; retain source-process tags | kg; kWh; MJ | each clean; continuous discharge with composite sampling | representative 12 months | all included foreground operations and treatment units | submeter first; otherwise allocate by cleaning cycle or measured pollutant load | calibration; chemical certificates; laboratory QA; discharge and sludge records |
+| `cp_raw_material_records` | `raw_material_preparation` | named feedstocks, water, enzymes, prepared mash and spent grain | weighbridge, batch sheet, meter and laboratory record | lot id; material id; accepted mass; water; enzyme dose; mash transfer; spent-grain wet mass; moisture | reconcile receipts, issues, transfers and residues by lot. sum inputs and outputs by product lot, then normalize to packaged output | kg | each lot | representative 12 months and all seasonal campaigns | all included preparation lines | per 1 kg reference flow | calibrated scales/meters; supplier identity; moisture method; reconciliation |
+| `cp_fermentation_records` | `fermentation` | mash, yeast, nutrient, water, electricity, cooling, fermented mash, spent yeast and carbon dioxide | batch, meter and laboratory record | fermenter id; charge mass; doses; utilities; ABV; transferred mass; captured CO2; yeast residue | collect each fermentation batch and reconcile carbon and alcohol. aggregate only batches assigned to the declared product | kg; kWh; % vol | each batch | representative 12 months | all included fermenters | per 1 kg reference flow | calibration; ABV method; batch completeness; carbon-balance check |
+| `cp_distillation_records` | `distillation` | mash, steam, electricity, cooling water, each fuel, spirit, residues, co-products and air emissions | still log, meters, tank records and monitoring | charge; retained cuts; ABV; steam; electricity; cooling water; fuel by type; residues; stack data | collect each run and reconcile mass and pure alcohol. submeter first; otherwise allocate with documented causal driver | kg; MJ; kWh; LPA | each run; continuous meters monthly | representative 12 months | all stills and thermal units serving the product | per 1 kg reference flow | meter calibration; fuel certificates; ABV test; monitoring method; balance closure |
+| `cp_maturation_records` | `maturation` | casks, spirit stocks, electricity and ethanol loss | cask ledger, warehouse meter and stocktake | cask id; mass; prior use; fill/withdrawal date; fill/withdrawal mass and ABV; electricity | follow cask or homogeneous maturation lot from fill to withdrawal. allocate warehouse service by occupied cask-volume-time | kg; LPA; kWh; day | each cask movement; monthly meter | full declared maturation period | all warehouses holding the product | per 1 kg reference flow | cask traceability; stocktake; meter calibration; loss reconciliation |
+| `cp_liqueur_preparation_records` | `liqueur_preparation` | neutral alcohol, each ingredient, water, electricity, steam and prepared base | receipt certificate, recipe, dosing and meter record | batch id; alcohol mass and ABV; each ingredient mass; water; utilities; transfer mass | reconcile certified receipts and actual dosing to prepared base. aggregate batches for the declared formulation only | kg; LPA; kWh; MJ | each batch | representative 12 months | all preparation vessels | per 1 kg reference flow | supplier certificates; calibrated dosing; approved recipe; ABV test |
+| `cp_maceration_records` | `maceration_extraction` | base, each botanical, flavoured base and each spent botanical | batch and weigh record | batch id; base mass; botanical identity and mass; duration; output mass; spent wet mass and moisture | follow each extraction batch and keep botanical records separate. normalize declared product batches to packaged output | kg; day | each batch | representative 12 months | all extraction vessels | per 1 kg reference flow | material identity; calibrated scale; batch reconciliation |
+| `cp_blending_records` | `blending_reduction` | route-specific base, reduction water, finishing ingredients, electricity and blended beverage | batch, recipe, meter and laboratory record | route; input masses and ABV; water; additives; electricity; output mass and ABV | reconcile mass and pure alcohol for each blend. aggregate only conforming declared-product batches | kg; LPA; kWh | each batch | representative 12 months | all blend tanks | per 1 kg reference flow | approved recipe; ABV test at 20 °C; calibrated meters; balance closure |
+| `cp_filtration_records` | `filtration` | beverage, each filter medium, electricity, filtered beverage and each spent medium | issue, meter, transfer and waste record | technology; input/output mass; each medium mass; electricity; spent wet mass | collect each filtration campaign and retain media separately. reconcile input, output, retained product and waste | kg; kWh | each campaign | representative 12 months | all filters serving the product | per 1 kg reference flow | scale and meter calibration; waste tickets; campaign completeness |
+| `cp_packaging_records` | `packaging` | beverage, each packaging component, electricity, packaged output, rejects and each packaging waste | bill of materials, line count, unit mass, meter and waste record | SKU; filled mass; component count and unit mass; electricity; conforming units; reject mass; waste by material | reconcile issued components and beverage to conforming output and rejects. calculate material mass from verified unit mass and count; allocate pallets by use cycles | kg; kWh; item | each packaging lot | representative 12 months | all packaging lines for the SKU | per 1 kg reference flow | approved bill of materials; checkweigher; unit-mass sample; waste tickets |
+| `cp_site_utility_waste_records` | `site_cleaning_treatment` | cleaning water, electricity, steam, each chemical, wastewater and sludge | CIP log, meters, chemical issue, discharge and treatment record | circuit; water; steam; electricity; solution mass and concentration; discharge; COD/BOD/TSS/pH/alcohol; sludge wet and dry mass | meter each cleaning circuit and treatment output; retain source-process tags. submeter first; otherwise allocate by cleaning cycle or measured pollutant load | kg; kWh; MJ | each clean; continuous discharge with composite sampling | representative 12 months | all included foreground operations and treatment units | per 1 kg reference flow | calibration; chemical certificates; laboratory QA; discharge and sludge records |
 
 ### Calculation Rules
 
@@ -1811,6 +1861,7 @@ Record dewatered treatment sludge with wet mass and dry-solids content.
 | `calc_combustion_emissions` | each thermal fuel | apply fuel-specific measured composition or documented emission factor to measured fuel use; keep fossil and biogenic carbon dioxide separate | fuel by type; heating value; emission factor or stack result | individual combustion emissions | `eu-fdm-bref-2019` |
 | `calc_maturation_loss` | maturation | ethanol loss = alcohol filled + alcohol added − alcohol withdrawn − samples − documented transfers, converted to ethanol mass | cask/lot LPA records | ethanol to air | `eu-fdm-bref-2019` |
 | `calc_cask_pallet_reuse` | reusable oak casks and wooden pallets | allocated mass = item mass × losses or one service share / verified lifetime service cycles; disclose allocation convention | item mass; cycles; losses; product throughput | allocated item mass | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ The PCR excludes dry mixtures of cocoa powder with sugars or sweeteners, chocola
 | How much | 1 kg of cocoa powder as delivered at the powder manufacturer's gate |
 | How well | No added sugar or sweetener; declared cocoa-butter/fat category, moisture, alkalization status, particle-size specification, and food-grade conformity; moisture shall not exceed 7% m/m where CXS 105-1981 applies |
 | How long or cycle | One production lot delivered at the factory gate; storage beyond the declared on-site holding period is outside the reference service unless explicitly included |
-| reference_flow_link | rf_cocoa_powder_not_sweetened |
+| reference_flow_link | `reference_powder_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cocoa powder, not sweetened `2601a019-8ff4-4296-8773-24f0901f8419` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes dry mixtures of cocoa powder with sugars or sweeteners, chocola
 | Required qualifiers | cocoa-butter/fat category or measured fat content; as-delivered moisture; natural or alkalized status and alkalizing agent when applicable; bean origin or blend; declared starting material and production route; particle-size specification; packaging format and net mass; production geography and reference period; cocoa-butter co-product treatment and allocation method |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — rf_cocoa_powder_not_sweetened
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record the net mass of received beans used by the production lot, including decl
 - Amount rule: Measured net cocoa bean input allocated to the lot or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_to_liquor_records`
@@ -126,7 +128,7 @@ Record metered or invoice-reconciled electricity used for cleaning, roasting aux
 - Amount rule: Metered or allocated electricity for the bean-to-liquor process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_to_liquor_records`
@@ -149,7 +151,7 @@ Record each fuel, steam, or purchased-heat carrier separately in the foreground 
 - Amount rule: Measured fuel or heat consumption converted on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_to_liquor_records`
@@ -180,7 +182,7 @@ Record the measured liquor mass transferred to alkalization or pressing, with mo
 - Amount rule: Measured cocoa liquor output from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_to_liquor_records`
@@ -197,7 +199,7 @@ Record separately sold by-products and wastes; do not assign avoided burdens wit
 - Amount rule: Measured net shell, foreign-material, and rejected-bean output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_to_liquor_records`
@@ -222,7 +224,7 @@ Report measured or permitted direct stack and fugitive releases by individual su
 - Amount rule: Substance-specific measured or calculated direct release after control
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_release_records`
@@ -251,7 +253,7 @@ Record whether nibs, liquor, cake, or powder enter alkalization and link the amo
 - Amount rule: Measured cocoa material entering the alkalization vessel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alkalization_records`
@@ -261,13 +263,15 @@ Record whether nibs, liquor, cake, or powder enter alkalization and link the amo
 
 Record each alkaline compound separately by commercial-product mass and active content; do not merge different compounds into one published flow.
 
+Source basis — per 1 kg alkalized cocoa material output.
+
 - Selected flow: Unresolved potassium carbonate, calcium carbonate, sodium hydroxide, or other declared alkalizing-agent product flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured commercial product input and declared active concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg alkalized cocoa material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alkalization_records`
 - Sources: `icco-processing-cocoa`
@@ -284,13 +288,15 @@ Record each alkaline compound separately by commercial-product mass and active c
 
 Record water added to the aqueous alkaline solution and any directly metered process water.
 
+Source basis — per 1 kg alkalized cocoa material output.
+
 - Selected flow: Unresolved process water product flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured water input to alkalization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg alkalized cocoa material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alkalization_records`
 - Sources: `icco-processing-cocoa`
@@ -320,7 +326,7 @@ Record the material state, pH or process specification, moisture, and net mass t
 - Amount rule: Measured alkalized material output after inventory correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alkalization_records`
@@ -332,13 +338,15 @@ Record the material state, pH or process specification, moisture, and net mass t
 
 Record transferred wastewater as a waste flow and report direct water emissions separately after on-site treatment.
 
+Source basis — per 1 kg alkalized cocoa material output.
+
 - Selected flow: Unresolved wastewater waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or mass-balance-calculated wastewater transferred from alkalization
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg alkalized cocoa material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_alkalization_records`
 - Sources: `icco-processing-cocoa`
@@ -368,7 +376,7 @@ Record hot cocoa liquor input by mass, fat content, moisture, and lot, linked to
 - Amount rule: Measured cocoa liquor mass entering the press
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
@@ -391,7 +399,7 @@ Record electricity and any other energy carrier separately; retain metering and 
 - Amount rule: Metered or equipment-submetered pressing energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
@@ -422,7 +430,7 @@ Record cake output mass, moisture, residual fat category, and transfer to powder
 - Amount rule: Measured cocoa cake output from pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
@@ -432,13 +440,15 @@ Record cake output mass, moisture, residual fat category, and transfer to powder
 
 Record cocoa butter as a separate product output whenever it has a product destination; retain its measured mass and quality state for allocation.
 
+Source basis — per 1 kg cocoa liquor pressed.
+
 - Selected flow: Unresolved cocoa butter product flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured cocoa butter output from pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cocoa liquor pressed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
 - Sources: `icco-processing-cocoa`; `mass-balance-identity`
@@ -471,7 +481,7 @@ Record cocoa cake from on-site pressing or an upstream supplier, including resid
 - Amount rule: Measured cocoa cake input to finishing after inventory correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_finishing_records`
@@ -494,7 +504,7 @@ Record metered electricity for cake cooling, breaking, milling, classification, 
 - Amount rule: Metered or allocated electricity for powder finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_finishing_records`
@@ -517,7 +527,7 @@ Record each bag, liner, carton, drum, pallet, and wrap material separately by ma
 - Amount rule: Purchased or issued packaging mass attributable to the packed reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_finishing_records`
@@ -543,12 +553,14 @@ Record each bag, liner, carton, drum, pallet, and wrap material separately by ma
 
 Record exactly the net conforming powder mass at the declared gate; retain fat category, moisture, alkalization status, particle size, packaging, and lot identity.
 
+Output measurement — Fixed reference output of 1 kg conforming packed powder.
+
 - Selected flow: Cocoa powder, not sweetened `2601a019-8ff4-4296-8773-24f0901f8419`
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference output of 1 kg conforming packed powder
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-105-1981`
@@ -564,7 +576,7 @@ Record material sent to waste treatment separately from internally reworked powd
 - Amount rule: Measured off-spec powder and collected dust leaving as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_finishing_records`
@@ -589,7 +601,7 @@ Report only substance-specific uncaptured releases after control; collected dust
 - Amount rule: Measured or calculated uncaptured powder dust release after control
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference cocoa powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_release_records`
@@ -618,11 +630,11 @@ Report only substance-specific uncaptured releases after control; collected dust
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bean_to_liquor_records` | `bean_to_liquor` | Bean, liquor, shell/reject, electricity, and roasting-energy quantities | weighbridge, scale, meter, fuel invoice, batch, and inventory records | lot id; origin/blend; input/output mass; moisture; inventory change; electricity; fuel/heat quantity and basis; shell/reject mass; operating time | Calibrated scales and meters reconciled to purchasing, production, and inventory records | kg; kWh; MJ; native fuel unit | Per lot or meter-reading interval, aggregated to the declared reference period | Representative declared operating period including relevant production variation | Reporting facility and included equipment | Correct inventory change, convert units transparently, then normalize net quantities to conforming powder output | Calibration or verification records; meter coverage; invoices; lot traceability; reconciliation log |
-| `cp_alkalization_records` | `alkalization` | Cocoa material, alkaline compound, water, output, and wastewater | formulation, batch, scale, water meter, laboratory, and transfer records | material state; input/output mass; compound identity; commercial mass; active concentration; water; temperature/pressure if retained; moisture; pH or specification; wastewater | Batch-level recording with calibrated scales or meters and laboratory result linkage | kg; concentration unit; pH; process-condition unit | Each alkalization batch | All included batches in the declared reference period | Reporting facility and included alkalization equipment | Aggregate compound-specific and water records without merging identities; reconcile input, output, wastewater, releases, and inventory change | Formulation authorization; certificates; calibration; laboratory method/result; batch reconciliation |
-| `cp_pressing_records` | `liquor_pressing` | Liquor, cake, cocoa butter, and pressing energy | batch, scale, press, meter, laboratory, and inventory records | liquor/cake/butter mass; fat content; moisture; batch id; energy; inventory change; destination | Direct mass measurement with laboratory characterization and submetered or allocated energy | kg; kWh; MJ; percentage | Each press campaign or reconciled reporting interval | All included campaigns in the declared reference period | Reporting facility and included presses | Reconcile liquor input to cake, butter, residues, releases, and inventory change on a consistent basis before allocation | Scale and meter checks; laboratory result; destination evidence; mass-balance reconciliation |
-| `cp_powder_finishing_records` | `powder_finishing` | Cake, electricity, packaging, conforming powder, rework, and waste | batch, scale, meter, packaging issue, quality-release, and inventory records | cake mass/specification; electricity; packaging material/mass; powder output; moisture; fat category; alkalization status; particle size; rework; waste; inventory change | Direct measurement linked to lot release and packaging bill of materials | kg; kWh; specification unit | Each lot or meter-reading interval, aggregated to the declared reference period | All conforming and rejected production in the declared reference period | Reporting facility and included finishing/packing equipment | Separate conforming output, internal rework, waste, and inventory change; normalize inputs to net conforming packed powder | Calibration; packaging bill; batch traceability; laboratory release; inventory reconciliation |
-| `cp_direct_release_records` | `bean_to_liquor`; `powder_finishing` | Direct air and water releases | stack/fugitive monitoring, control-device records, permits, discharge measurements, and accepted calculation records | substance; location; measured concentration/amount; flow rate; duration; control efficiency; calculation factor/source; detection limit | Substance-specific measurement or documented calculation from collected activity data | substance-specific mass and measurement units | At monitoring frequency required by the applicable control plan and for each material operating condition | Declared period covering normal operation and relevant abnormal events | All included foreground release points | Calculate each release separately, subtract only documented captured material, and normalize to conforming powder output | Laboratory report; instrument calibration; permit record; factor reference; control-device log |
+| `cp_bean_to_liquor_records` | `bean_to_liquor` | Bean, liquor, shell/reject, electricity, and roasting-energy quantities | weighbridge, scale, meter, fuel invoice, batch, and inventory records | lot id; origin/blend; input/output mass; moisture; inventory change; electricity; fuel/heat quantity and basis; shell/reject mass; operating time | Calibrated scales and meters reconciled to purchasing, production, and inventory records. Correct inventory change, convert units transparently, then normalize net quantities to conforming powder output | kg; kWh; MJ; native fuel unit | Per lot or meter-reading interval, aggregated to the declared reference period | Representative declared operating period including relevant production variation | Reporting facility and included equipment | per 1 kg reference flow | Calibration or verification records; meter coverage; invoices; lot traceability; reconciliation log |
+| `cp_alkalization_records` | `alkalization` | Cocoa material, alkaline compound, water, output, and wastewater | formulation, batch, scale, water meter, laboratory, and transfer records | material state; input/output mass; compound identity; commercial mass; active concentration; water; temperature/pressure if retained; moisture; pH or specification; wastewater | Batch-level recording with calibrated scales or meters and laboratory result linkage. Aggregate compound-specific and water records without merging identities; reconcile input, output, wastewater, releases, and inventory change | kg; concentration unit; pH; process-condition unit | Each alkalization batch | All included batches in the declared reference period | Reporting facility and included alkalization equipment | per 1 kg reference flow | Formulation authorization; certificates; calibration; laboratory method/result; batch reconciliation |
+| `cp_pressing_records` | `liquor_pressing` | Liquor, cake, cocoa butter, and pressing energy | batch, scale, press, meter, laboratory, and inventory records | liquor/cake/butter mass; fat content; moisture; batch id; energy; inventory change; destination | Direct mass measurement with laboratory characterization and submetered or allocated energy. Reconcile liquor input to cake, butter, residues, releases, and inventory change on a consistent basis before allocation | kg; kWh; MJ; percentage | Each press campaign or reconciled reporting interval | All included campaigns in the declared reference period | Reporting facility and included presses | per 1 kg reference flow | Scale and meter checks; laboratory result; destination evidence; mass-balance reconciliation |
+| `cp_powder_finishing_records` | `powder_finishing` | Cake, electricity, packaging, conforming powder, rework, and waste | batch, scale, meter, packaging issue, quality-release, and inventory records | cake mass/specification; electricity; packaging material/mass; powder output; moisture; fat category; alkalization status; particle size; rework; waste; inventory change | Direct measurement linked to lot release and packaging bill of materials. Separate conforming output, internal rework, waste, and inventory change; normalize inputs to net conforming packed powder | kg; kWh; specification unit | Each lot or meter-reading interval, aggregated to the declared reference period | All conforming and rejected production in the declared reference period | Reporting facility and included finishing/packing equipment | per 1 kg reference flow | Calibration; packaging bill; batch traceability; laboratory release; inventory reconciliation |
+| `cp_direct_release_records` | `bean_to_liquor`; `powder_finishing` | Direct air and water releases | stack/fugitive monitoring, control-device records, permits, discharge measurements, and accepted calculation records | substance; location; measured concentration/amount; flow rate; duration; control efficiency; calculation factor/source; detection limit | Substance-specific measurement or documented calculation from collected activity data. Calculate each release separately, subtract only documented captured material, and normalize to conforming powder output | substance-specific mass and measurement units | At monitoring frequency required by the applicable control plan and for each material operating condition | Declared period covering normal operation and relevant abnormal events | All included foreground release points | per 1 kg reference flow | Laboratory report; instrument calibration; permit record; factor reference; control-device log |
 
 ### Calculation Rules
 
@@ -633,6 +645,7 @@ Report only substance-specific uncaptured releases after control; collected dust
 | `calc_process_mass_balance` | Each included process | reconciliation residual = corrected inputs − products − wastes − direct mass releases − ending inventory plus beginning inventory; investigate and disclose material residuals | input/output/waste/release masses; inventory change; consistent moisture basis | process residual and reconciliation status | `mass-balance-identity` |
 | `calc_energy_conversion` | Energy carriers | Convert only with documented unit and heating-value convention; keep native quantity, factor, and result | native energy or fuel quantity; conversion factor; heating-value basis | kWh or MJ and traceable conversion |  |
 | `calc_allocation_factor` | Joint pressing burdens | allocation factor = selected physical relationship or economic value for one co-product / sum of the same basis across all co-products | measured co-product quantities and properties or documented prices | allocation factors summing to one | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

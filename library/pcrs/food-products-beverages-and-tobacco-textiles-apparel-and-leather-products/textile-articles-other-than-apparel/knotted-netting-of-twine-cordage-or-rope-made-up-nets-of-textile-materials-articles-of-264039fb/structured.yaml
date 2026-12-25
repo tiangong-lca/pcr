@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net mass of conforming finished product, excluding removable packaging"
   how_well: "Meets the declared material, construction, mesh or article geometry, dimensions, dry or wet strength, finish, accessory and acceptance-test specification"
   how_long_or_cycle: "One production lot at the manufacturing-facility gate; service life is not part of this gate-to-gate unit"
-  reference_flow_link: "The functional unit is realized by exactly 1,000 kg net reference product at the declared conditioning state"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use material-, construction-, geography- and route-specific datasets for every received product input; do not substitute an unconditional average across PA, PES, PP, PE, natural fibre, virgin, recovered, monofilament, multifilament or preformed-netting routes"
   disclosure: "Declare the input gate, actual unit operations, material and construction route, wet and thermal operations, each chemical and accessory, packaging treatment, output test condition, excluded operations, upstream data gaps and any same-category purchased input"
 reference_flow_definition:
-  reference_amount: "1,000 kg net finished product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Knotted netting of twine, cordage or rope, made up nets of textile materials, articles of yarn, strip, twine, cordage, rope or cables n.e.c."
     uuid: "e3759580-0bc6-4410-a0fe-f8b239ba715d"
@@ -158,13 +158,13 @@ process_inventory:
           name: "Polyamide netting yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyamide netting yarn is recorded only for lots that consume this exact polymer and received yarn form."
+          description: "Polyamide netting yarn is recorded only for lots that consume this exact polymer and received yarn form. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed receipts adjusted for stock change and normalized to the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -177,13 +177,13 @@ process_inventory:
           name: "Polyester netting yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyester netting yarn is recorded separately from every other polymer."
+          description: "Polyester netting yarn is recorded separately from every other polymer. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed receipts adjusted for stock change and normalized to the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -196,13 +196,13 @@ process_inventory:
           name: "Polypropylene netting yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polypropylene netting yarn is recorded only when it physically crosses the facility boundary."
+          description: "Polypropylene netting yarn is recorded only when it physically crosses the facility boundary. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed receipts adjusted for stock change and normalized to the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -215,13 +215,13 @@ process_inventory:
           name: "Polyethylene netting yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyethylene netting yarn is recorded separately from polyethylene rope and purchased netting."
+          description: "Polyethylene netting yarn is recorded separately from polyethylene rope and purchased netting. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed receipts adjusted for stock change and normalized to the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -234,13 +234,13 @@ process_inventory:
           name: "Cotton netting twine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cotton netting twine represents only cotton; another natural fibre requires its own card in the produced dataset."
+          description: "Cotton netting twine represents only cotton; another natural fibre requires its own card in the produced dataset. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed receipts adjusted for stock change and normalized to the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -253,13 +253,13 @@ process_inventory:
           name: "Preformed polyamide netting"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased unfinished polyamide netting is recorded for made-up-net conversion routes and not combined with yarn."
+          description: "Purchased unfinished polyamide netting is recorded for made-up-net conversion routes and not combined with yarn. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed receipts adjusted for stock change and normalized to the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -272,13 +272,13 @@ process_inventory:
           name: "Preformed polyethylene netting"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased unfinished polyethylene netting is recorded as a distinct received intermediate."
+          description: "Purchased unfinished polyethylene netting is recorded as a distinct received intermediate. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed receipts adjusted for stock change and normalized to the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -291,13 +291,13 @@ process_inventory:
           name: "Polyethylene rope"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyethylene rope is recorded when used as an edge, headline, footrope, mounting member or article component."
+          description: "Polyethylene rope is recorded when used as an edge, headline, footrope, mounting member or article component. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed issue to the production lot minus documented return to stock"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -310,13 +310,13 @@ process_inventory:
           name: "Polypropylene rope"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polypropylene rope is recorded separately from polyethylene rope and polypropylene yarn."
+          description: "Polypropylene rope is recorded separately from polyethylene rope and polypropylene yarn. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed issue to the production lot minus documented return to stock"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -329,13 +329,13 @@ process_inventory:
           name: "Polyamide sewing thread"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyamide sewing or joining thread is recorded when used to assemble panels or attach components."
+          description: "Polyamide sewing or joining thread is recorded when used to assemble panels or attach components. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed or stock-controlled issue to the production lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -348,13 +348,13 @@ process_inventory:
           name: "Electricity, low voltage, facility supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for netting machines, cutters, sewing, splicing, heat-setting, ventilation, drying and packing is metered as one facility supply only when the voltage and supply mix are the same."
+          description: "Electricity for netting machines, cutters, sewing, splicing, heat-setting, ventilation, drying and packing is metered as one facility supply only when the voltage and supply mix are the same. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Submetered use or documented equipment power multiplied by operating time"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -367,13 +367,13 @@ process_inventory:
           name: "Freshwater, supplied process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Freshwater supplied to washing, dyeing, coating preparation or other wet finishing is recorded when that route occurs."
+          description: "Freshwater supplied to washing, dyeing, coating preparation or other wet finishing is recorded when that route occurs. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Metered intake allocated to the declared product lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -386,13 +386,13 @@ process_inventory:
           name: "Steam, saturated, purchased"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Purchased saturated steam is recorded only when delivered across the facility boundary for heat-setting, washing, dyeing, drying or coating."
+          description: "Purchased saturated steam is recorded only when delivered across the facility boundary for heat-setting, washing, dyeing, drying or coating. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Supplier meter or reconciled boiler-house delivery record at declared pressure and condensate-return condition"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -405,13 +405,13 @@ process_inventory:
           name: "Corrugated board box"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Corrugated board boxes supplied with the product are recorded by actual issued mass and excluded from reference product mass."
+          description: "Corrugated board boxes supplied with the product are recorded by actual issued mass and excluded from reference product mass. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed or specification-based box mass multiplied by boxes used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -432,13 +432,13 @@ process_inventory:
           flow_ref:
             uuid: "e3759580-0bc6-4410-a0fe-f8b239ba715d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The output is weighed after final conditioning and inspection; removable packaging is excluded."
+          description: "The output is weighed after final conditioning and inspection; removable packaging is excluded. Output measurement — Conforming net output normalized to exactly 1,000 kg. Source basis — per 1,000 kg net reference product."
           amount:
-            expression: "Conforming net output normalized to exactly 1,000 kg"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -452,13 +452,13 @@ process_inventory:
           name: "Polyamide netting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Clean or contaminated polyamide offcuts are weighed separately and their destination is declared."
+          description: "Clean or contaminated polyamide offcuts are weighed separately and their destination is declared. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed waste containers adjusted for stock and verified same-line reuse"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -471,13 +471,13 @@ process_inventory:
           name: "Polyester netting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polyester offcuts are not combined with polyamide or polyolefin offcuts."
+          description: "Polyester offcuts are not combined with polyamide or polyolefin offcuts. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed waste containers adjusted for stock and verified same-line reuse"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -490,13 +490,13 @@ process_inventory:
           name: "Polypropylene netting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polypropylene offcuts are recorded as one polymer-specific waste exchange."
+          description: "Polypropylene offcuts are recorded as one polymer-specific waste exchange. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed waste containers adjusted for stock and verified same-line reuse"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -509,13 +509,13 @@ process_inventory:
           name: "Polyethylene netting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polyethylene offcuts are recorded separately from polypropylene and mixed waste."
+          description: "Polyethylene offcuts are recorded separately from polypropylene and mixed waste. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed waste containers adjusted for stock and verified same-line reuse"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -528,13 +528,13 @@ process_inventory:
           name: "Wastewater from textile-net finishing"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater transferred to on-site or external treatment is recorded separately from freshwater intake and direct water emissions."
+          description: "Wastewater transferred to on-site or external treatment is recorded separately from freshwater intake and direct water emissions. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Metered discharge or reconciled wet-process water balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -547,13 +547,13 @@ process_inventory:
           name: "Waste corrugated board box"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Corrugated boxes discarded within the foreground boundary are weighed as a distinct waste flow."
+          description: "Corrugated boxes discarded within the foreground boundary are weighed as a distinct waste flow. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "Weighed discarded boxes net of documented return or reuse"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -593,48 +593,48 @@ dataset_production:
       flow_role: "Textile and assembly material inputs"
       record_type: "Purchase, goods-receipt, issue and stock records"
       raw_fields: "supplier; material identity; grade; construction; lot; opening stock; receipts; issues; returns; closing stock; mass; moisture basis"
-      collection_method: "Reconcile lot issues and stock change to production records"
+      collection_method: "Reconcile lot issues and stock change to production records. Sum by exact material identity and product lot; no cross-polymer grouping"
       unit: "kg"
       frequency: "Each lot with monthly reconciliation"
       temporal_coverage: "Same representative period as output"
       site_scope: "Reporting facility and declared outsourced operations"
-      aggregation_rule: "Sum by exact material identity and product lot; no cross-polymer grouping"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Supplier specification, weighbridge or calibrated scale record, stock reconciliation"
     - protocol_id: cp_energy_records
       process_id: "net_article_manufacture"
       flow_role: "Electricity input"
       record_type: "Meter and equipment runtime records"
       raw_fields: "meter id; voltage; supply contract; start/end reading; machine power; runtime; lot"
-      collection_method: "Prefer submeter; otherwise documented power-time calculation"
+      collection_method: "Prefer submeter; otherwise documented power-time calculation. Allocate shared use by a documented causal driver"
       unit: "kWh"
       frequency: "Per batch, shift or meter interval"
       temporal_coverage: "At least one representative production period"
       site_scope: "In-scope equipment and shared services"
-      aggregation_rule: "Allocate shared use by a documented causal driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, invoice reconciliation, runtime log"
     - protocol_id: cp_water_steam_records
       process_id: "net_article_manufacture"
       flow_role: "Freshwater and purchased steam"
       record_type: "Meter and supplier records"
       raw_fields: "water meter; steam meter; pressure; temperature; condensate return; batch; start/end reading"
-      collection_method: "Meter each carrier separately and reconcile water balance"
+      collection_method: "Meter each carrier separately and reconcile water balance. Normalize only after carrier-specific reconciliation"
       unit: "m3 or kg"
       frequency: "Per batch or meter interval"
       temporal_coverage: "Same period as wet/thermal production"
       site_scope: "In-scope wet and thermal operations"
-      aggregation_rule: "Normalize only after carrier-specific reconciliation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration, supplier invoice, water balance"
     - protocol_id: cp_packaging_records
       process_id: "net_article_manufacture"
       flow_role: "Packaging input"
       record_type: "Packing bill and material specification"
       raw_fields: "component id; material; unit mass; units used; returns; recycled content"
-      collection_method: "Weigh representative component or use verified specification"
+      collection_method: "Weigh representative component or use verified specification. Sum each atomic packaging component separately"
       unit: "kg"
       frequency: "Each packaging specification and lot"
       temporal_coverage: "Current packaging design during reporting period"
       site_scope: "Product dispatched from reporting facility"
-      aggregation_rule: "Sum each atomic packaging component separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Supplier specification and packing record"
     - protocol_id: cp_product_output
       process_id: "net_article_manufacture"
@@ -653,12 +653,12 @@ dataset_production:
       flow_role: "Polymer-specific offcuts, wastewater and packaging waste"
       record_type: "Waste container, meter, transfer and destination records"
       raw_fields: "waste identity; polymer; contamination; mass or volume; same-line return; destination; receiver; date"
-      collection_method: "Weigh each waste stream or meter wastewater; verify transfers"
+      collection_method: "Weigh each waste stream or meter wastewater; verify transfers. Keep waste identities and destinations separate; subtract only verified same-line return"
       unit: "kg or m3"
       frequency: "Each container, transfer or discharge interval"
       temporal_coverage: "Complete reporting period"
       site_scope: "All in-scope waste leaving or recirculating within facility"
-      aggregation_rule: "Keep waste identities and destinations separate; subtract only verified same-line return"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale or meter calibration, transfer note, receiver evidence"
   calculation_rules:
     - id: calc_reference_normalization
@@ -797,19 +797,19 @@ data_sources:
     used_for: "Separate measurement of manufacturing scraps and explicit recycling or treatment scenarios"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:85e52d39fc361a2ebfb69422e90522001776ca7f21d37e56efb3b0736a14c752"
+  source_sha256: "sha256:8bdc1287f47cb89628b5db0958a688a0f021986603a218da04e4e99c6a711b06"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8139"
+    - unit_id: "normative_8209"
       family: "system_boundary"
       span:
         start:
-          offset: 8139
-          line: 66
+          offset: 8209
+          line: 70
           column: 1
         end:
-          offset: 10957
-          line: 86
+          offset: 11027
+          line: 90
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received yarn, monofilament, strip, twine, cordage, rope, cable or preformed textile netting with supplier, material family, composition, construction, dimensions, finish, moisture basis and delivery form declared |\n| starting_condition_role | Purchased or interfacility product input whose upstream fibre, polymer and intermediate manufacturing burdens are represented by route-specific upstream datasets |\n| product_classification_scope | CPC 27320 only; ambiguous fabric, apparel, unconverted cordage, metal mesh or function-specific articles require classification review before this PCR is used |\n| recursive_input_rule | When purchased netting or another input already falls within CPC 27320, use its supplier dataset as an upstream product input and inventory only the incremental conversion at the reporting facility; do not recreate upstream operations already represented |\n| upstream_dataset_requirement | Use material-, construction-, geography- and route-specific datasets for every received product input; do not substitute an unconditional average across PA, PES, PP, PE, natural fibre, virgin, recovered, monofilament, multifilament or preformed-netting routes |\n| disclosure | Declare the input gate, actual unit operations, material and construction route, wet and thermal operations, each chemical and accessory, packaging treatment, output test condition, excluded operations, upstream data gaps and any same-category purchased input |\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | Foreground facility | Include receipt and internal handling, actual knotting or net formation, cutting, tapering, joining, sewing, splicing, mounting, heat-setting, wet finishing, coating, drying, inspection, repair of manufacturing defects and packing through the factory gate. | `un-cpc-v3-2025`; `fao-fisheries-assessment-2013`; `eu-pef-2021` |\n| `boundary_route_specificity` | Product routes | Include only operations performed for the declared product lot and keep materially different polymers, constructions, finishes and product forms separate. | `fao-fisheries-assessment-2013`; `iso-1107-2017`; `eu-pef-2021` |\n| `boundary_upstream_inputs` | Received products | Link every received yarn, twine, rope, netting or accessory to an upstream dataset; a supplier-free material label is insufficient for cradle-to-gate use. | `eu-pef-2021` |\n| `boundary_inventory_completeness` | Inputs and outputs | Add every actual chemical, coating, dye, pigment, stabilizer, adhesive, lubricant, packaging component, waste and direct emission as a separate atomic exchange; no grouped carrier, chemical, packaging or waste row is allowed. | `eu-pef-2021` |\n\n"
       headings:
@@ -828,12 +828,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8139
-              line: 66
+              offset: 8209
+              line: 70
               column: 1
             end:
-              offset: 8160
-              line: 66
+              offset: 8230
+              line: 70
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -848,16 +848,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26147"
+    - unit_id: "normative_27171"
       family: "allocation"
       span:
         start:
-          offset: 26147
-          line: 427
+          offset: 27171
+          line: 473
           column: 1
         end:
-          offset: 27400
-          line: 436
+          offset: 28424
+          line: 482
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared lines and utilities | Prefer submetering, lot records, time records and physical separation so allocation is avoided. | `eu-pef-2021` |\n| `allocation_physical_relation` | Unavoidable shared inputs and outputs | When separation is impossible, use a documented causal physical relation such as machine time, metered energy, wet-process batch load or net product mass; do not default to revenue. | `eu-pef-2021` |\n| `allocation_multi_output_disclosure` | Saleable offcuts or co-products | Keep gross output and waste records visible, state whether the secondary output remains a waste or becomes a co-product, and disclose the allocation basis and sensitivity. | `eu-pef-2021`; `zlaugotne-fishing-net-waste-2025` |\n| `allocation_recycling_boundary` | Internal reuse and exported recycling | Subtract same-line reuse only when its return is measured and does not double count upstream burden. Report exported recycling destination separately and do not claim an avoided burden inside this gate-to-gate dataset without an explicitly declared downstream model. | `eu-pef-2021`; `zlaugotne-fishing-net-waste-2025` |\n\n"
       headings:
@@ -876,12 +876,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26147
-              line: 427
+              offset: 27171
+              line: 473
               column: 1
             end:
-              offset: 26187
-              line: 427
+              offset: 27211
+              line: 473
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -896,16 +896,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33422"
+    - unit_id: "normative_34751"
       family: "validation"
       span:
         start:
-          offset: 33422
-          line: 467
+          offset: 34751
+          line: 515
           column: 1
         end:
-          offset: 35008
-          line: 478
+          offset: 36337
+          line: 526
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Dataset identity | Fail if CPC 27320 scope, article form, material family, construction, product dimensions or conditioning state is absent or contradicts the reference flow. | `un-cpc-v3-2025`; `fao-fisheries-assessment-2013` |\n| `validation_reference_mass` | Quantitative reference | Fail unless net conforming product equals exactly 1,000 kg after normalization and removable packaging is excluded. | `eu-pef-2021` |\n| `validation_atomic_inventory` | Inventory rows | Fail if a row groups multiple polymers, energy carriers, chemicals, packaging components, waste streams or emissions, or if a UUID is used without exact hybrid and state-code-100 direct verification. | `eu-pef-2021` |\n| `validation_route_and_tests` | Production and quality | Fail if the actual unit operations are undisclosed or a mesh/breaking result lacks the applicable definition, test method and dry/wet condition. | `iso-1107-2017`; `iso-1805-2006`; `iso-1806-2002`; `iso-16663-1-2009` |\n| `validation_mass_balance` | Textile materials | Fail if material inputs, output, waste and WIP do not reconcile within a declared measured tolerance or if the residual is hidden by allocation. | `eu-pef-2021` |\n| `validation_waste_destination` | Offcuts and wastewater | Fail if polymer-specific manufacturing scraps or wastewater are omitted when generated, or if reuse, recycling, treatment and disposal destinations are not distinguished. | `zlaugotne-fishing-net-waste-2025`; `eu-pef-2021` |\n\n"
       headings:
@@ -924,12 +924,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33422
-              line: 467
+              offset: 34751
+              line: 515
               column: 1
             end:
-              offset: 33444
-              line: 467
+              offset: 34773
+              line: 515
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -948,233 +948,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_8139"
+      unit_id: "normative_8209"
       source_span:
         start:
-          offset: 9780
-          line: 81
+          offset: 9850
+          line: 85
           column: 1
         end:
-          offset: 10155
-          line: 81
+          offset: 10225
+          line: 85
           column: 376
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_8139"
+      unit_id: "normative_8209"
       source_span:
         start:
-          offset: 10156
-          line: 82
+          offset: 10226
+          line: 86
           column: 1
         end:
-          offset: 10428
-          line: 82
+          offset: 10498
+          line: 86
           column: 273
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_8139"
+      unit_id: "normative_8209"
       source_span:
         start:
-          offset: 10429
-          line: 83
+          offset: 10499
+          line: 87
           column: 1
         end:
-          offset: 10652
-          line: 83
+          offset: 10722
+          line: 87
           column: 224
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_8139"
+      unit_id: "normative_8209"
       source_span:
         start:
-          offset: 10653
-          line: 84
+          offset: 10723
+          line: 88
           column: 1
         end:
-          offset: 10955
-          line: 84
+          offset: 11025
+          line: 88
           column: 303
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_26147"
+      unit_id: "normative_27171"
       source_span:
         start:
-          offset: 26260
-          line: 431
+          offset: 27284
+          line: 477
           column: 1
         end:
-          offset: 26425
-          line: 431
+          offset: 27449
+          line: 477
           column: 166
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_26147"
+      unit_id: "normative_27171"
       source_span:
         start:
-          offset: 26426
-          line: 432
+          offset: 27450
+          line: 478
           column: 1
         end:
-          offset: 26700
-          line: 432
+          offset: 27724
+          line: 478
           column: 275
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_multi_output_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_26147"
+      unit_id: "normative_27171"
       source_span:
         start:
-          offset: 26701
-          line: 433
+          offset: 27725
+          line: 479
           column: 1
         end:
-          offset: 27001
-          line: 433
+          offset: 28025
+          line: 479
           column: 301
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_26147"
+      unit_id: "normative_27171"
       source_span:
         start:
-          offset: 27002
-          line: 434
+          offset: 28026
+          line: 480
           column: 1
         end:
-          offset: 27398
-          line: 434
+          offset: 28422
+          line: 480
           column: 397
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_33422"
+      unit_id: "normative_34751"
       source_span:
         start:
-          offset: 33517
-          line: 471
+          offset: 34846
+          line: 519
           column: 1
         end:
-          offset: 33771
-          line: 471
+          offset: 35100
+          line: 519
           column: 255
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_33422"
+      unit_id: "normative_34751"
       source_span:
         start:
-          offset: 33772
-          line: 472
+          offset: 35101
+          line: 520
           column: 1
         end:
-          offset: 33962
-          line: 472
+          offset: 35291
+          line: 520
           column: 191
     - pointer: "/validation_rules/2"
       rule_id: "validation_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_33422"
+      unit_id: "normative_34751"
       source_span:
         start:
-          offset: 33963
-          line: 473
+          offset: 35292
+          line: 521
           column: 1
         end:
-          offset: 34231
-          line: 473
+          offset: 35560
+          line: 521
           column: 269
     - pointer: "/validation_rules/3"
       rule_id: "validation_route_and_tests"
       identity_kind: "explicit"
-      unit_id: "normative_33422"
+      unit_id: "normative_34751"
       source_span:
         start:
-          offset: 34232
-          line: 474
+          offset: 35561
+          line: 522
           column: 1
         end:
-          offset: 34508
-          line: 474
+          offset: 35837
+          line: 522
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_33422"
+      unit_id: "normative_34751"
       source_span:
         start:
-          offset: 34509
-          line: 475
+          offset: 35838
+          line: 523
           column: 1
         end:
-          offset: 34721
-          line: 475
+          offset: 36050
+          line: 523
           column: 213
     - pointer: "/validation_rules/5"
       rule_id: "validation_waste_destination"
       identity_kind: "explicit"
-      unit_id: "normative_33422"
+      unit_id: "normative_34751"
       source_span:
         start:
-          offset: 34722
-          line: 476
+          offset: 36051
+          line: 524
           column: 1
         end:
-          offset: 35006
-          line: 476
+          offset: 36335
+          line: 524
           column: 285
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8139"
+      unit_id: "normative_8209"
       source_span:
         start:
-          offset: 8139
-          line: 66
-          column: 1
-        end:
-          offset: 8160
-          line: 66
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8139"
-      source_span:
-        start:
-          offset: 8188
+          offset: 8209
           line: 70
           column: 1
         end:
-          offset: 9707
-          line: 77
+          offset: 8230
+          line: 70
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8209"
+      source_span:
+        start:
+          offset: 8258
+          line: 74
+          column: 1
+        end:
+          offset: 9777
+          line: 81
           column: 277
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26147"
+      unit_id: "normative_27171"
       source_span:
         start:
-          offset: 26147
-          line: 427
+          offset: 27171
+          line: 473
           column: 1
         end:
-          offset: 26187
-          line: 427
+          offset: 27211
+          line: 473
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33422"
+      unit_id: "normative_34751"
       source_span:
         start:
-          offset: 33422
-          line: 467
+          offset: 34751
+          line: 515
           column: 1
         end:
-          offset: 33444
-          line: 467
+          offset: 34773
+          line: 515
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1183,5 +1183,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:85e52d39fc361a2ebfb69422e90522001776ca7f21d37e56efb3b0736a14c752"
-  generated_content_sha256: "sha256:d5dbb5e415a7b62345b58365b51871b458a36671390f181c29bc03b0d379f1db"
+    sha256: "sha256:8bdc1287f47cb89628b5db0958a688a0f021986603a218da04e4e99c6a711b06"
+  generated_content_sha256: "sha256:31a8361c1517df30cd470e56eb187ac81dc0cf47bcb1af96feabf72fc580d9cc"

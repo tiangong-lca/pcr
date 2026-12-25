@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格成品净质量 |
 | How well | 符合声明的图样或零件号、材料牌号、热处理规范、尺寸与公差要求、表面状态和验收准则 |
 | How long or cycle | 一次工厂门口批次放行；不包含使用寿命或使用周期 |
-| reference_flow_link | 一个参考数量等于最终检验放行的 1 kg 合格成品零件净质量 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 43320次级所列制品的零件 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件系列和图样或零件号；拟装入的 CPC 43320 母件；材料和合金牌号；外购原料或预成形件状态；制造路线；热处理路线和状态；表面处理路线和状态；尺寸与公差等级；合格批次状态；净质量基准；地域；技术；报告期；工厂门口状态 |
 
 构建前景数据包时，所有必需限定信息都应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失限定信息时，参考流不完整。
+
+产品及交付条件　一个参考数量等于最终检验放行的 1 kg 合格成品零件净质量
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告批次领用的实测接收质量，并按有记录的期初和期末库存调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alloy_steel_bar_input`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电量，或依据机床运行时间和额定或实测负荷从公用电表进行有记录的分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_electricity`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期内计量并归属于机加工的补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_process_water`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外购量加期初库存、减期末库存和有记录转移量后分摊至报告批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_metalworking_fluid_concentrate`
@@ -172,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的附着液基准计量报告批次移除的切屑质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_low_alloy_steel_machining_chips`
@@ -187,7 +189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物转移质量，并依据有记录的生产量或加工液使用记录分摊至报告批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_metalworking_fluid`
@@ -210,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：校准仪表或供应商账单中归属于报告批次热处理周期的体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_natural_gas`
@@ -225,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：服务于报告批次热处理周期的分表计量或有记录分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_electricity`
@@ -240,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供给热处理淬火系统的实测补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quench_process_water`
@@ -262,12 +264,14 @@ sync_with: pcr.en-US.md
 
 仅报告前景热处理边界内天然气燃烧产生的直接化石源二氧化碳。燃料上游和外购电力排放保留在各自背景数据集中。
 
+原始记录基准　每 1 kg 合格成品零件。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：依据前景天然气实测量及有记录的场址燃料碳和氧化方法计算，或采用合规的烟气直接测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_treatment_fossil_co2`
@@ -288,7 +292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外购氢氧化钠产品量加期初库存、减期末库存和有记录转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sodium_hydroxide`
@@ -303,7 +307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供给清洗和漂洗阶段的实测补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_process_water`
@@ -318,7 +322,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清洗报告批次的分表计量或有记录分摊电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_electricity`
@@ -343,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开清洗系统的实测废水质量，或按有记录密度由体积换算的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -366,7 +370,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告批次检验和放行的分表计量电量或有记录的设备运行时间分摊量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_inspection_electricity`
@@ -384,12 +388,14 @@ sync_with: pcr.en-US.md
 
 参考产品是最终检验放行的合格未包装零件净质量。尚未确认单独供应 CPC 43332 零件边界的精确天工公开产品流 UUID。
 
+产出计量　报告批次放行的合格成品零件实测净质量。
+
 - 选定流：43320次级所列制品的零件
 - 流属性/单位：Mass / kg
-- 数量规则：报告批次放行的合格成品零件实测净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_product`
@@ -410,25 +416,27 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_alloy_steel_bar_input` | `machining_and_dimensional_finishing` | 合金钢条杆投入 | 接收、领用和库存记录 | 材料牌号；供应商；接收与领用质量；期初和期末库存；批次链接 | 协调地磅、秤、ERP 和库房记录 | kg | 每次接收和领用 | 完整报告期 | 所有投入纳入批次的原料 | 接收量 + 期初库存 - 期末库存 - 有记录转移量 | 秤校准；供应商证书；库存核对 |
-| `cp_machining_electricity` | `machining_and_dimensional_finishing` | 电力 | 仪表和机器运行记录 | 表计起止；kWh；机器编号；运行时间；实测或额定负荷；批次链接 | 优先专用分表，否则按运行时间和负荷进行有记录分摊 | kWh 和 MJ | 每班或每批 | 完整报告期 | 所有纳入机加工设备和辅助设备 | kWh 换算 MJ，归属总量除以合格参考产品质量 | 仪表校准；分摊核对；运行日志 |
-| `cp_machining_process_water` | `machining_and_dimensional_finishing` | 工艺补充水 | 水表和槽罐记录 | 表计起止；槽罐加水；密度依据；批次链接 | 专用补充水表或槽罐加水核对 | kg 或 m3 | 每批或每日 | 完整报告期 | 机加工冷却和漂洗系统 | 排除循环量；必要时体积换算质量；按合格质量归一化 | 仪表校准；槽罐日志；泄漏和排放记录 |
-| `cp_metalworking_fluid_concentrate` | `machining_and_dimensional_finishing` | 浓缩物投入 | 采购、领用和库存记录 | 产品名称；配方；浓度；质量；期初和期末库存；转移量 | 协调采购和库房记录 | kg | 每次领用 | 完整报告期 | 所有纳入的机加工液系统 | 采购量 + 期初库存 - 期末库存 - 转移量，分摊至纳入批次 | 供应商文件；称量记录；库存核对 |
-| `cp_low_alloy_steel_machining_chips` | `machining_and_dimensional_finishing` | 机加工切屑输出 | 切屑容器称量和外运记录 | 合金系列；毛重和皮重；附着液状态；污染；去向；批次链接 | 校准容器秤和外运核对 | kg | 每个容器 | 完整报告期 | 纳入机加工产生的切屑 | 容器净质量分摊至纳入批次；保持附着液基准一致 | 秤校准；照片或检查；废物转移单 |
-| `cp_waste_metalworking_fluid` | `machining_and_dimensional_finishing` | 废加工液 | 槽液位、质量和废物转移记录 | 加工液身份；质量或体积；密度；收集日期；去向；批次分摊 | 校准槽罐或转移称量并进行库存核对 | kg | 每次转移 | 完整报告期 | 离开纳入机加工系统的废液 | 期初废液库存 + 产生量 - 期末库存 - 内部再用量，按合格质量归一化 | 转移联单；密度记录；槽罐校准 |
-| `cp_heat_treatment_natural_gas` | `heat_treatment` | 炉用天然气 | 燃气表、账单和周期记录 | 表计起止；参考条件；周期号；炉号；装载质量；批次链接 | 优先专用校准仪表，否则按周期进行有记录分摊 | m3 | 每周期或每日 | 完整纳入热处理期 | 纳入炉和直接相关燃烧器 | 按分支仪表或有记录周期用量分摊并按处理合格质量归一化 | 仪表校准；供应商账单核对；周期日志 |
-| `cp_heat_treatment_electricity` | `heat_treatment` | 电力 | 分表和周期记录 | kWh；炉号；辅助负荷；周期号；装载质量；批次链接 | 专用分表或按周期时间与负荷分摊 | kWh 和 MJ | 每周期 | 完整纳入热处理期 | 纳入炉和辅助设备 | kWh 换算 MJ，归属总量按合格质量归一化 | 仪表校准；周期日志；分摊核对 |
-| `cp_quench_process_water` | `heat_treatment` | 淬火补充水 | 补充水表和槽罐记录 | 补充量；排放；泄漏；密度依据；周期和批次链接 | 校准补充水表或槽罐平衡 | kg 或 m3 | 每周期或每日 | 完整纳入淬火期 | 纳入水基淬火系统 | 只计补充水；体积换算质量；按合格质量归一化 | 仪表校准；槽罐平衡；维护日志 |
-| `cp_heat_treatment_fossil_co2` | `heat_treatment` | 直接化石源二氧化碳 | 燃料分析、燃气表、排放计算或烟气记录 | 天然气体积；参考条件；碳含量或供应商因子；氧化依据；可用时实测 CO2；周期链接 | 有记录的燃料碳计算或合规直接测量 | kg | 每周期或报告间隔 | 完整纳入燃烧期 | 仅厂内炉燃烧 | 计算并归一化直接化石源 CO2；排除燃料上游和外购电力排放 | 仪表校准；因子来源；计算复核或仪器 QA |
-| `cp_cleaning_sodium_hydroxide` | `aqueous_alkaline_cleaning` | 氢氧化钠 | 采购、配槽和库存记录 | 产品质量；浓度；期初/期末库存；槽液添加；转移量；批次链接 | 协调采购和槽液记录 | kg | 每次添加 | 完整纳入清洗期 | 纳入碱性清洗槽 | 产品采购量 + 期初库存 - 期末库存 - 转移量；分别报告产品和有效成分质量 | 供应商规范；秤校准；槽液分析 |
-| `cp_cleaning_process_water` | `aqueous_alkaline_cleaning` | 清洗和漂洗补充水 | 补充水表和槽液记录 | 表计起止；槽液加水；漂洗补充；再用；密度依据；批次链接 | 校准补充水表或槽液平衡 | kg 或 m3 | 每班或每日 | 完整纳入清洗期 | 纳入清洗槽和漂洗槽 | 跨越过程边界的补充水只计一次；体积换算质量；按合格质量归一化 | 仪表校准；槽液日志；再用记录 |
-| `cp_cleaning_electricity` | `aqueous_alkaline_cleaning` | 电力 | 分表和运行记录 | kWh；槽加热器；泵和抽排负荷；运行时间；批次链接 | 专用分表或有记录运行时间-负荷分摊 | kWh 和 MJ | 每班 | 完整纳入清洗期 | 纳入清洗设备和辅助设备 | kWh 换算 MJ，归属总量按合格质量归一化 | 仪表校准；运行日志；分摊核对 |
-| `cp_cleaning_wastewater` | `aqueous_alkaline_cleaning` | 清洗废水 | 排放或转移仪表及分析记录 | 质量或体积；密度；pH；溶解与悬浮金属；固体；去向；批次链接 | 校准仪表或槽罐转移并进行代表性采样 | kg 或 m3 | 每次排放或转移 | 完整纳入清洗期 | 离开纳入清洗系统的废水 | 扣除有记录内部再用量；体积换算质量；按合格质量归一化 | 仪表校准；采样记录；实验室结果；转移单 |
-| `cp_inspection_electricity` | `final_inspection_and_release` | 检验电力 | 分表和设备运行记录 | kWh；设备编号；运行时间；负荷；批次链接 | 专用分表或有记录运行时间-负荷分摊 | kWh 和 MJ | 每批或每班 | 完整报告期 | 纳入计量和测试设备 | kWh 换算 MJ，归属总量按合格质量归一化 | 仪表校准；设备日志；分摊核对 |
+| `cp_alloy_steel_bar_input` | `machining_and_dimensional_finishing` | 合金钢条杆投入 | 接收、领用和库存记录 | 材料牌号；供应商；接收与领用质量；期初和期末库存；批次链接 | 协调地磅、秤、ERP 和库房记录。接收量 + 期初库存 - 期末库存 - 有记录转移量 | kg | 每次接收和领用 | 完整报告期 | 所有投入纳入批次的原料 | 每 1 kg 参考流 | 秤校准；供应商证书；库存核对 |
+| `cp_machining_electricity` | `machining_and_dimensional_finishing` | 电力 | 仪表和机器运行记录 | 表计起止；kWh；机器编号；运行时间；实测或额定负荷；批次链接 | 优先专用分表，否则按运行时间和负荷进行有记录分摊。kWh 换算 MJ，归属总量除以合格参考产品质量 | kWh 和 MJ | 每班或每批 | 完整报告期 | 所有纳入机加工设备和辅助设备 | 每 1 kg 参考流 | 仪表校准；分摊核对；运行日志 |
+| `cp_machining_process_water` | `machining_and_dimensional_finishing` | 工艺补充水 | 水表和槽罐记录 | 表计起止；槽罐加水；密度依据；批次链接 | 专用补充水表或槽罐加水核对。排除循环量；必要时体积换算质量；按合格质量归一化 | kg 或 m3 | 每批或每日 | 完整报告期 | 机加工冷却和漂洗系统 | 每 1 kg 参考流 | 仪表校准；槽罐日志；泄漏和排放记录 |
+| `cp_metalworking_fluid_concentrate` | `machining_and_dimensional_finishing` | 浓缩物投入 | 采购、领用和库存记录 | 产品名称；配方；浓度；质量；期初和期末库存；转移量 | 协调采购和库房记录。采购量 + 期初库存 - 期末库存 - 转移量，分摊至纳入批次 | kg | 每次领用 | 完整报告期 | 所有纳入的机加工液系统 | 每 1 kg 参考流 | 供应商文件；称量记录；库存核对 |
+| `cp_low_alloy_steel_machining_chips` | `machining_and_dimensional_finishing` | 机加工切屑输出 | 切屑容器称量和外运记录 | 合金系列；毛重和皮重；附着液状态；污染；去向；批次链接 | 校准容器秤和外运核对。容器净质量分摊至纳入批次；保持附着液基准一致 | kg | 每个容器 | 完整报告期 | 纳入机加工产生的切屑 | 每 1 kg 参考流 | 秤校准；照片或检查；废物转移单 |
+| `cp_waste_metalworking_fluid` | `machining_and_dimensional_finishing` | 废加工液 | 槽液位、质量和废物转移记录 | 加工液身份；质量或体积；密度；收集日期；去向；批次分摊 | 校准槽罐或转移称量并进行库存核对。期初废液库存 + 产生量 - 期末库存 - 内部再用量，按合格质量归一化 | kg | 每次转移 | 完整报告期 | 离开纳入机加工系统的废液 | 每 1 kg 参考流 | 转移联单；密度记录；槽罐校准 |
+| `cp_heat_treatment_natural_gas` | `heat_treatment` | 炉用天然气 | 燃气表、账单和周期记录 | 表计起止；参考条件；周期号；炉号；装载质量；批次链接 | 优先专用校准仪表，否则按周期进行有记录分摊。按分支仪表或有记录周期用量分摊并按处理合格质量归一化 | m3 | 每周期或每日 | 完整纳入热处理期 | 纳入炉和直接相关燃烧器 | 每 1 kg 参考流 | 仪表校准；供应商账单核对；周期日志 |
+| `cp_heat_treatment_electricity` | `heat_treatment` | 电力 | 分表和周期记录 | kWh；炉号；辅助负荷；周期号；装载质量；批次链接 | 专用分表或按周期时间与负荷分摊。kWh 换算 MJ，归属总量按合格质量归一化 | kWh 和 MJ | 每周期 | 完整纳入热处理期 | 纳入炉和辅助设备 | 每 1 kg 参考流 | 仪表校准；周期日志；分摊核对 |
+| `cp_quench_process_water` | `heat_treatment` | 淬火补充水 | 补充水表和槽罐记录 | 补充量；排放；泄漏；密度依据；周期和批次链接 | 校准补充水表或槽罐平衡。只计补充水；体积换算质量；按合格质量归一化 | kg 或 m3 | 每周期或每日 | 完整纳入淬火期 | 纳入水基淬火系统 | 每 1 kg 参考流 | 仪表校准；槽罐平衡；维护日志 |
+| `cp_heat_treatment_fossil_co2` | `heat_treatment` | 直接化石源二氧化碳 | 燃料分析、燃气表、排放计算或烟气记录 | 天然气体积；参考条件；碳含量或供应商因子；氧化依据；可用时实测 CO2；周期链接 | 有记录的燃料碳计算或合规直接测量。计算并归一化直接化石源 CO2；排除燃料上游和外购电力排放 | kg | 每周期或报告间隔 | 完整纳入燃烧期 | 仅厂内炉燃烧 | 每 1 kg 参考流 | 仪表校准；因子来源；计算复核或仪器 QA |
+| `cp_cleaning_sodium_hydroxide` | `aqueous_alkaline_cleaning` | 氢氧化钠 | 采购、配槽和库存记录 | 产品质量；浓度；期初/期末库存；槽液添加；转移量；批次链接 | 协调采购和槽液记录。产品采购量 + 期初库存 - 期末库存 - 转移量；分别报告产品和有效成分质量 | kg | 每次添加 | 完整纳入清洗期 | 纳入碱性清洗槽 | 每 1 kg 参考流 | 供应商规范；秤校准；槽液分析 |
+| `cp_cleaning_process_water` | `aqueous_alkaline_cleaning` | 清洗和漂洗补充水 | 补充水表和槽液记录 | 表计起止；槽液加水；漂洗补充；再用；密度依据；批次链接 | 校准补充水表或槽液平衡。跨越过程边界的补充水只计一次；体积换算质量；按合格质量归一化 | kg 或 m3 | 每班或每日 | 完整纳入清洗期 | 纳入清洗槽和漂洗槽 | 每 1 kg 参考流 | 仪表校准；槽液日志；再用记录 |
+| `cp_cleaning_electricity` | `aqueous_alkaline_cleaning` | 电力 | 分表和运行记录 | kWh；槽加热器；泵和抽排负荷；运行时间；批次链接 | 专用分表或有记录运行时间-负荷分摊。kWh 换算 MJ，归属总量按合格质量归一化 | kWh 和 MJ | 每班 | 完整纳入清洗期 | 纳入清洗设备和辅助设备 | 每 1 kg 参考流 | 仪表校准；运行日志；分摊核对 |
+| `cp_cleaning_wastewater` | `aqueous_alkaline_cleaning` | 清洗废水 | 排放或转移仪表及分析记录 | 质量或体积；密度；pH；溶解与悬浮金属；固体；去向；批次链接 | 校准仪表或槽罐转移并进行代表性采样。扣除有记录内部再用量；体积换算质量；按合格质量归一化 | kg 或 m3 | 每次排放或转移 | 完整纳入清洗期 | 离开纳入清洗系统的废水 | 每 1 kg 参考流 | 仪表校准；采样记录；实验室结果；转移单 |
+| `cp_inspection_electricity` | `final_inspection_and_release` | 检验电力 | 分表和设备运行记录 | kWh；设备编号；运行时间；负荷；批次链接 | 专用分表或有记录运行时间-负荷分摊。kWh 换算 MJ，归属总量按合格质量归一化 | kWh 和 MJ | 每批或每班 | 完整报告期 | 纳入计量和测试设备 | 每 1 kg 参考流 | 仪表校准；设备日志；分摊核对 |
 | `cp_reference_product` | `final_inspection_and_release` | 合格成品零件 | 合格批次和称量记录 | 零件号；合格数量；单件或批次净质量；不合格数量/质量；放行状态 | 校准秤并链接最终验收记录 | kg | 每批 | 完整报告期 | 数据集中所有合格未包装零件 | 仅汇总合格净质量；与投入、切屑、废物、不合格品和库存变化核对 | 秤校准；签署放行记录；质量平衡核对 |
 
 ### 计算规则

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 制造场址工厂门处 1 kg 可销售产品 |
 | How well | 符合声明的钢级、截面几何形状、尺寸及公差、热处理状态、表面状态和适用产品规范 |
 | How long or cycle | 工厂门处一个生产输出；不表示使用阶段寿命 |
-| reference_flow_link | 该功能单位由下述单一参考产品流实现 |
+| reference_flow_link | `fd_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 无缝非圆形截面钢管和空心异型材 `13a951fc-19a6-4ff3-98a7-9cb44ed2db2f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 钢的合金类别和钢级；非圆形截面几何形状；外形尺寸和壁厚；尺寸公差或产品标准；热处理状态；表面状态和涂层状态；生产技术；工厂门位置；生产年份；包装是否计入 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　该功能单位由下述单一参考产品流实现
 
 ## 4. 计量与单位规则
 
@@ -94,13 +96,15 @@ sync_with: pcr.en-US.md
 
 记录进入无缝成形线的具体钢坯或实心钢棒质量。数据集应说明合金类别、钢级、几何形状、供应状态，以及上游是否实施表面处理。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：声明钢级钢坯
 - 流属性/单位：Mass / kg
 - 数量规则：计量投入过程的接收状态质量，并与生产和库存记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_material_balance`
 - 来源：`worldsteel-lci-study-2021`; `eu-jrc-fmp-bref-2022`
@@ -109,13 +113,15 @@ sync_with: pcr.en-US.md
 
 记录供应至再加热或直接燃烧热成形设备的气态天然气。若未使用天然气，应记录不适用证据，并将每种实际燃料分别作为原子交换加入。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：计量或开票的可归属热成形天然气体积，并保留仪表参比状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_energy`
 - 来源：`worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -124,13 +130,15 @@ sync_with: pcr.en-US.md
 
 记录坯料搬运、穿孔或挤压、延伸、定径、泵、风机及分配的辅助设备所耗电力，不得与燃料合并。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：交流电 `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量可归属于热成形的电力，并采用披露的换算方法转换为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_energy`
 - 来源：`worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -139,13 +147,15 @@ sync_with: pcr.en-US.md
 
 记录用于除鳞、冷却及其他热成形用途的补充工艺用水；应从总循环量中扣除有记录的闭路循环量。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：计量跨越过程边界的补充水；采用密度换算时应记录换算依据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_water`
 - 来源：`worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -162,13 +172,15 @@ sync_with: pcr.en-US.md
 
 记录在最终热处理、矫直、切割、检验和出厂之前从热成形转入精整的计量质量。该流是场址特定内部中间产品，并非可销售参考产品。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：热成形无缝非圆形钢制空心型材
 - 流属性/单位：Mass / kg
 - 数量规则：计量由精整过程接收的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_material_balance`
 - 来源：`worldsteel-lci-study-2021`
@@ -179,13 +191,15 @@ sync_with: pcr.en-US.md
 
 记录从产品或水系统中分离并跨越过程边界的氧化铁皮。应声明含水率、含油量以及回收或处置去向。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：氧化铁皮 `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - 流属性/单位：Mass / kg
 - 数量规则：按声明湿基或干基计量离开热成形过程的氧化铁皮质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_material_balance`
 - 来源：`worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -194,13 +208,15 @@ sync_with: pcr.en-US.md
 
 将在精整之前产生的钢制切头和废品记录为工业后钢废料。去向记录应区分场内回炉材料和场外废钢转移。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：工业后钢废料 `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - 流属性/单位：Mass / kg
 - 数量规则：计量热成形产生并离开本过程边界的废钢质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_material_balance`
 - 来源：`worldsteel-lci-methodology-2017`
@@ -211,13 +227,15 @@ sync_with: pcr.en-US.md
 
 记录热成形设备燃料燃烧直接排入空气的化石源二氧化碳。排除上游电力排放，并保留燃料碳计算或烟气测量证据。
 
+原始记录基准　每 kg 热成形无缝非圆形空心型材输出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：直接烟气计量质量，或根据化石燃料计量值和有记录的碳平衡计算质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 热成形无缝非圆形空心型材输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hot_forming_emissions`
 - 来源：`worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -237,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量精整过程接收的转移质量，仅按有记录的库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_material_balance`
@@ -252,7 +270,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量可归属于精整的电力，并采用披露的换算方法转换为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_energy`
@@ -267,7 +285,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或开票的可归属精整供热天然气体积，并保留仪表参比状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_energy`
@@ -282,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量可归属于精整的补充水，并记录用途和密度换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_water`
@@ -300,12 +318,14 @@ sync_with: pcr.en-US.md
 
 仅记录声明工厂门处的合格可销售产品。其数量即参考流，不包括废品、切头和单独转移的废钢。
 
+产出计量　计量可销售产品质量并归一化为恰好 1 kg。
+
 - 选定流：无缝非圆形截面钢管和空心异型材 `13a951fc-19a6-4ff3-98a7-9cb44ed2db2f`
 - 流属性/单位：Mass / kg
-- 数量规则：计量可销售产品质量并归一化为恰好 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_material_balance`
@@ -322,7 +342,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开过程边界的精整废钢质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_material_balance`
@@ -339,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接烟气计量质量，或根据化石燃料计量值和有记录的碳平衡计算质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_emissions`
@@ -359,14 +379,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_hot_forming_material_balance` | `hot_forming_and_sizing` | 钢坯投入、中间产品输出、氧化铁皮和废钢 | 地磅、秤、生产及库存记录 | 时间戳；批次；钢级；投入质量；中间产品质量；氧化铁皮质量及基准；废钢质量；库存变化；去向 | 经校准称量和批次核对 | kg | 每批采集并按月核对 | 至少一个有代表性的生产年度 | 报告的热成形生产线 | 汇总验收记录，按核实的库存变化调整，再除以热成形输出 | 校准记录；批次核对；钢级追溯；去向记录 |
-| `cp_hot_forming_energy` | `hot_forming_and_sizing` | 天然气和交流电 | 燃气表、电表和生产记录 | 计量周期；期初和期末读数；参比状态；电力单位；换算系数；分配基准；输出质量 | 经校准分表或有记录的总表分配 | m3 和 MJ | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 报告生产线及可归属共用设备 | 扣除非生产用量，按记录分配共用量，各能源载体分别除以热成形输出 | 仪表校准；发票核对；分配工作表 |
-| `cp_hot_forming_water` | `hot_forming_and_sizing` | 工艺补充水 | 水表和循环水系统记录 | 补充水体积或质量；密度；总循环量；排污；过程归属；输出质量 | 经校准补充水表；不得采用闭路总循环量 | kg | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 热成形水系统 | 必要时按有记录的密度换算，仅汇总补充水，并除以热成形输出 | 仪表校准；水平衡；系统图 |
-| `cp_hot_forming_emissions` | `hot_forming_and_sizing` | 直接化石源二氧化碳 | 烟气监测或燃料碳计算记录 | 烟气结果或燃料量；碳含量；氧化系数；周期；设备；输出质量 | 经核实烟气测量或基于计量化石燃料的碳平衡 | kg | 监测周期或燃料核算周期 | 与生产相同的代表年度 | 热成形直接燃烧源 | 仅汇总直接化石源二氧化碳，并除以热成形输出 | 监测报告；燃料证书；计算工作表 |
-| `cp_finishing_material_balance` | `finishing_and_dispatch` | 中间产品投入、可销售产品和废钢 | 生产、称量、检验和库存记录 | 时间戳；批次；钢级；中间产品质量；可销售质量；废钢质量；库存变化；处置 | 经校准称量和批次核对 | kg | 每批采集并按月核对 | 至少一个有代表性的生产年度 | 报告的精整生产线 | 核对投入、可销售产品、废钢和库存变化；归一化为 1 kg 可销售产品 | 校准记录；检验放行；核对记录；钢级追溯 |
-| `cp_finishing_energy` | `finishing_and_dispatch` | 交流电和路线特定天然气 | 燃气表、电表、炉窑日志和生产记录 | 计量周期；读数；参比状态；热处理路线；电力单位；换算系数；输出质量 | 经校准分表或有记录的总表分配 | m3 和 MJ | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 精整生产线及可归属共用设备 | 电力与天然气分开；仅凭路线证据将天然气标为不适用；各能源载体除以可销售输出 | 仪表校准；发票核对；炉窑日志；分配工作表 |
-| `cp_finishing_water` | `finishing_and_dispatch` | 工艺补充水 | 水表、试验区和循环系统记录 | 补充水体积或质量；密度；用途；总循环量；排污；输出质量 | 按冷却、清洗或试验归属的经校准补充水表 | kg | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 精整和试验水系统 | 汇总跨越边界的补充水，并除以可销售输出 | 仪表校准；水平衡；试验记录 |
-| `cp_finishing_emissions` | `finishing_and_dispatch` | 直接化石源二氧化碳 | 烟气监测或燃料碳计算记录 | 烟气结果或燃料量；碳含量；氧化系数；周期；设备；输出质量 | 经核实烟气测量或基于计量化石燃料的碳平衡 | kg | 监测周期或燃料核算周期 | 与生产相同的代表年度 | 精整直接燃烧源 | 仅汇总直接化石源二氧化碳；未使用直接化石燃料时标为不适用 | 监测报告；燃料证书；计算工作表 |
+| `cp_hot_forming_material_balance` | `hot_forming_and_sizing` | 钢坯投入、中间产品输出、氧化铁皮和废钢 | 地磅、秤、生产及库存记录 | 时间戳；批次；钢级；投入质量；中间产品质量；氧化铁皮质量及基准；废钢质量；库存变化；去向 | 经校准称量和批次核对。汇总验收记录，按核实的库存变化调整，再除以热成形输出 | kg | 每批采集并按月核对 | 至少一个有代表性的生产年度 | 报告的热成形生产线 | 每 1 kg 参考流 | 校准记录；批次核对；钢级追溯；去向记录 |
+| `cp_hot_forming_energy` | `hot_forming_and_sizing` | 天然气和交流电 | 燃气表、电表和生产记录 | 计量周期；期初和期末读数；参比状态；电力单位；换算系数；分配基准；输出质量 | 经校准分表或有记录的总表分配。扣除非生产用量，按记录分配共用量，各能源载体分别除以热成形输出 | m3 和 MJ | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 报告生产线及可归属共用设备 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表 |
+| `cp_hot_forming_water` | `hot_forming_and_sizing` | 工艺补充水 | 水表和循环水系统记录 | 补充水体积或质量；密度；总循环量；排污；过程归属；输出质量 | 经校准补充水表；不得采用闭路总循环量。必要时按有记录的密度换算，仅汇总补充水，并除以热成形输出 | kg | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 热成形水系统 | 每 1 kg 参考流 | 仪表校准；水平衡；系统图 |
+| `cp_hot_forming_emissions` | `hot_forming_and_sizing` | 直接化石源二氧化碳 | 烟气监测或燃料碳计算记录 | 烟气结果或燃料量；碳含量；氧化系数；周期；设备；输出质量 | 经核实烟气测量或基于计量化石燃料的碳平衡。仅汇总直接化石源二氧化碳，并除以热成形输出 | kg | 监测周期或燃料核算周期 | 与生产相同的代表年度 | 热成形直接燃烧源 | 每 1 kg 参考流 | 监测报告；燃料证书；计算工作表 |
+| `cp_finishing_material_balance` | `finishing_and_dispatch` | 中间产品投入、可销售产品和废钢 | 生产、称量、检验和库存记录 | 时间戳；批次；钢级；中间产品质量；可销售质量；废钢质量；库存变化；处置 | 经校准称量和批次核对。核对投入、可销售产品、废钢和库存变化；归一化为 1 kg 可销售产品 | kg | 每批采集并按月核对 | 至少一个有代表性的生产年度 | 报告的精整生产线 | 每 1 kg 参考流 | 校准记录；检验放行；核对记录；钢级追溯 |
+| `cp_finishing_energy` | `finishing_and_dispatch` | 交流电和路线特定天然气 | 燃气表、电表、炉窑日志和生产记录 | 计量周期；读数；参比状态；热处理路线；电力单位；换算系数；输出质量 | 经校准分表或有记录的总表分配。电力与天然气分开；仅凭路线证据将天然气标为不适用；各能源载体除以可销售输出 | m3 和 MJ | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 精整生产线及可归属共用设备 | 每 1 kg 参考流 | 仪表校准；发票核对；炉窑日志；分配工作表 |
+| `cp_finishing_water` | `finishing_and_dispatch` | 工艺补充水 | 水表、试验区和循环系统记录 | 补充水体积或质量；密度；用途；总循环量；排污；输出质量 | 按冷却、清洗或试验归属的经校准补充水表。汇总跨越边界的补充水，并除以可销售输出 | kg | 按计量周期采集并按月核对 | 与生产相同的代表年度 | 精整和试验水系统 | 每 1 kg 参考流 | 仪表校准；水平衡；试验记录 |
+| `cp_finishing_emissions` | `finishing_and_dispatch` | 直接化石源二氧化碳 | 烟气监测或燃料碳计算记录 | 烟气结果或燃料量；碳含量；氧化系数；周期；设备；输出质量 | 经核实烟气测量或基于计量化石燃料的碳平衡。仅汇总直接化石源二氧化碳；未使用直接化石燃料时标为不适用 | kg | 监测周期或燃料核算周期 | 与生产相同的代表年度 | 精整直接燃烧源 | 每 1 kg 参考流 | 监测报告；燃料证书；计算工作表 |
 
 ### 计算规则
 
@@ -375,6 +395,7 @@ sync_with: pcr.en-US.md
 | `calc_normalize_process_rows` | 每个清单行 | 归一化数量 = 经核实周期或批次交换量除以匹配的过程输出；最终过程各行再按 1 kg 可销售产品表示。 | 交换记录；过程输出；库存变化；适用时的换算系数 | 各行声明单位下每过程输出或参考流的数量 | `worldsteel-lci-methodology-2017`; `worldsteel-lci-study-2021` |
 | `calc_intermediate_reconciliation` | `hf_hot_formed_profile_output`; `fd_hot_formed_profile_input` | 精整投入 = 热成形输出 + 中间产品期初库存 - 期末库存 - 精整之前单独记录的损失。 | 两过程转移记录；中间产品库存记录；有记录损失 | 核对后的中间产品转移质量 | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | `hf_fossil_co2`; `fd_fossil_co2` | 优先采用经核实的烟气质量；否则根据计量化石燃料、有记录的碳含量和氧化基准计算直接化石源 CO2，并将生物源碳和上游排放分开。 | 烟气测量或燃料量；碳含量；氧化基准；输出质量 | 每过程输出的化石源 CO2 kg | `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

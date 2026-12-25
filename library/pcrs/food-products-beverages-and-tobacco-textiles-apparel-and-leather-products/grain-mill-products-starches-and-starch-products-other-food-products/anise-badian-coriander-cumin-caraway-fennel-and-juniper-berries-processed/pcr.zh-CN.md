@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，不含一级、二级和三级包装 |
 | How well | 满足所声明物种身份、最终形态、粒径或筛分规格、水分或水活度准则、食品安全规格和放行等级 |
 | How long or cycle | 在工厂门口放行的一批完整制造批次或报告期生产批；声明储存时长 |
-| reference_flow_link | 包装与储存过程放行的净合格 CPC 23924 产品质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 八角、八角茴香、芫荽、小茴香、胡荽、茴香和杜松子，加工而成 `1ae74dcb-8fbf-4b6d-a2d4-d2effa668cce` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 准确普通名和科学物种；商品植物部位；来料状态和水分基准；加工路线；干燥技术与热源；微生物减除路线或明确未采用；最终形态；粒径或筛分规格；净产品质量；包装配置；放行等级；场址地域；报告期；储存时长 |
 
 构建前景数据包时，`必需限定信息` 中的每一项必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失限定信息会使参考流不完整。包装质量作为清单投入记录，不计入 1 kg 参考数量。
+
+产品及交付条件　包装与储存过程放行的净合格 CPC 23924 产品质量
 
 ## 4. 计量与单位规则
 
@@ -111,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net conforming product of the 同一物种和形态
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
@@ -126,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net conforming product of the 同一物种和形态
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
@@ -141,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net conforming product of the 同一物种和形态
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
@@ -156,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net conforming product of the 同一物种和形态
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
@@ -171,7 +173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net conforming product of the 同一物种和形态
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
@@ -186,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net conforming product of the 同一物种和形态
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
@@ -201,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net conforming product of the 同一物种和形态
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
@@ -211,13 +213,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Grid electricity, medium voltage”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的植物原料。
+
 - 选定流：中压电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -241,8 +245,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -256,8 +260,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -271,8 +275,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`eu-pef-2021-2279`
@@ -281,13 +285,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Rejected anise fruit”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的 茴香果实。
+
 - 选定流：Rejected anise fruit
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受的 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -296,13 +302,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Rejected star anise fruit”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的 star 茴香果实。
+
 - 选定流：Rejected star anise fruit
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受的 star 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -311,13 +319,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Rejected coriander fruit”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的 芫荽果实。
+
 - 选定流：Rejected coriander fruit
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受的 芫荽果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -326,13 +336,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Rejected cumin fruit”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的 孜然果实。
+
 - 选定流：Rejected cumin fruit
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受的 孜然果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -341,13 +353,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Rejected caraway fruit”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的 葛缕子果实。
+
 - 选定流：Rejected caraway fruit
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受的 葛缕子果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -356,13 +370,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Rejected sweet fennel fruit”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的 甜茴香果实。
+
 - 选定流：Rejected sweet fennel fruit
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受的 甜茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -371,13 +387,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Rejected juniper berries”跨越“接收、身份核验与初步分选”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 接受的 杜松子。
+
 - 选定流：Rejected juniper berries
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受的 杜松子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -391,8 +409,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -406,8 +424,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_identity`
 - 来源：`codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -424,13 +442,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Grid electricity, medium voltage”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后植物原料。
+
 - 选定流：中压电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `fao-herb-spice-processing`, `eu-bat-fdm-2019-2031`
@@ -444,8 +464,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 清理后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -464,13 +484,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Anise cleaning screenings”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后的 茴香果实。
+
 - 选定流：Anise cleaning screenings
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -479,13 +501,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Star anise cleaning screenings”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后的 star 茴香果实。
+
 - 选定流：Star anise cleaning screenings
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 star 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `codex-cxs-358-2024`
@@ -494,13 +518,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Coriander cleaning screenings”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后的 芫荽果实。
+
 - 选定流：Coriander cleaning screenings
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 芫荽果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -509,13 +535,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Cumin cleaning screenings”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后的 孜然果实。
+
 - 选定流：Cumin cleaning screenings
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 孜然果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `codex-cxs-327-2017`
@@ -524,13 +552,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Caraway cleaning screenings”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后的 葛缕子果实。
+
 - 选定流：Caraway cleaning screenings
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 葛缕子果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -539,13 +569,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Sweet fennel cleaning screenings”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后的 甜茴香果实。
+
 - 选定流：Sweet fennel cleaning screenings
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 甜茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -554,13 +586,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Juniper berry cleaning screenings”跨越“干式清理、分级与异物去除”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清理后的 杜松子。
+
 - 选定流：Juniper berry cleaning screenings
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 杜松子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`codex-cxc-42-1995`, `codex-cxs-358-2024`
@@ -574,8 +608,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -589,8 +623,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 star 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -604,8 +638,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 芫荽果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -619,8 +653,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 孜然果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -634,8 +668,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 葛缕子果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -649,8 +683,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 甜茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -664,8 +698,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清理后的 杜松子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -681,8 +715,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后的 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -696,8 +730,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后的 star 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -711,8 +745,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后的 芫荽果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -726,8 +760,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后的 孜然果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -741,8 +775,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后的 葛缕子果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -756,8 +790,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后的 甜茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -771,8 +805,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清理后的 杜松子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_cleaning`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -787,13 +821,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Potable water”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后植物原料。
+
 - 选定流：饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清洗后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `fao-herb-spice-processing`, `eu-bat-fdm-2019-2031`
@@ -807,8 +843,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 清洗后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -827,13 +863,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Anise fruit washing wastewater”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后的 茴香果实。
+
 - 选定流：Anise fruit washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清洗后的 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -842,13 +880,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Star anise fruit washing wastewater”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后的 star 茴香果实。
+
 - 选定流：Star anise fruit washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清洗后的 star 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -857,13 +897,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Coriander fruit washing wastewater”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后的 芫荽果实。
+
 - 选定流：Coriander fruit washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清洗后的 芫荽果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -872,13 +914,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Cumin fruit washing wastewater”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后的 孜然果实。
+
 - 选定流：Cumin fruit washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清洗后的 孜然果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `codex-cxs-327-2017`, `eu-bat-fdm-2019-2031`
@@ -887,13 +931,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Caraway fruit washing wastewater”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后的 葛缕子果实。
+
 - 选定流：Caraway fruit washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清洗后的 葛缕子果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -902,13 +948,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Sweet fennel fruit washing wastewater”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后的 甜茴香果实。
+
 - 选定流：Sweet fennel fruit washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清洗后的 甜茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -917,13 +965,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Juniper berry washing wastewater”跨越“湿法清洗与沥水”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 清洗后的 杜松子。
+
 - 选定流：Juniper berry washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 清洗后的 杜松子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_washing`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -940,13 +990,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Grid electricity, medium voltage”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后植物原料。
+
 - 选定流：中压电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`, `eu-pef-2021-2279`
@@ -960,8 +1012,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -975,8 +1027,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -990,8 +1042,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1005,8 +1057,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1020,8 +1072,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1035,8 +1087,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `fao-herb-spice-processing`
@@ -1045,13 +1097,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Dry firewood for spice smoke drying”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 烟熏干燥后植物原料。
+
 - 选定流：Dry firewood for spice smoke drying
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、称量和燃料台账采集干薪柴质量及其水分基准；仅在烟熏干燥路线实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 烟熏干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1060,13 +1114,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Ammonia refrigerant R717”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 主动冷却的植物原料。
+
 - 选定流：氨制冷剂R717
 - 流属性/单位：Mass / kg
 - 数量规则：从制冷剂充注、维护和库存记录采集本制冷剂的具体数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 主动冷却的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-pef-2021-2279`
@@ -1080,8 +1136,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从制冷剂充注、维护和库存记录采集本制冷剂的具体数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 主动冷却的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-pef-2021-2279`
@@ -1095,8 +1151,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从制冷剂充注、维护和库存记录采集本制冷剂的具体数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 主动冷却的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-pef-2021-2279`
@@ -1122,8 +1178,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -1137,8 +1193,8 @@ sync_with: pcr.en-US.md
 - 数量规则：以实测干薪柴质量、实测水分及有文件依据的生物源碳含量或排放因子计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 烟熏干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1152,8 +1208,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1167,8 +1223,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1182,8 +1238,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1197,8 +1253,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1212,8 +1268,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干燥后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1227,8 +1283,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 主动冷却的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-pef-2021-2279`
@@ -1242,8 +1298,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 主动冷却的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-pef-2021-2279`
@@ -1257,8 +1313,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 主动冷却的植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`eu-pef-2021-2279`
@@ -1267,13 +1323,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Anise fruit dust to air”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后的 茴香果实。
+
 - 选定流：Anise fruit dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干燥后的 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1282,13 +1340,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Star anise fruit dust to air”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后的 star 茴香果实。
+
 - 选定流：Star anise fruit dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干燥后的 star 茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1297,13 +1357,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Coriander fruit dust to air”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后的 芫荽果实。
+
 - 选定流：Coriander fruit dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干燥后的 芫荽果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1312,13 +1374,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Cumin fruit dust to air”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后的 孜然果实。
+
 - 选定流：Cumin fruit dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干燥后的 孜然果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `codex-cxs-327-2017`, `eu-bat-fdm-2019-2031`
@@ -1327,13 +1391,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Caraway fruit dust to air”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后的 葛缕子果实。
+
 - 选定流：Caraway fruit dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干燥后的 葛缕子果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1342,13 +1408,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Sweet fennel fruit dust to air”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后的 甜茴香果实。
+
 - 选定流：Sweet fennel fruit dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干燥后的 甜茴香果实
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1357,13 +1425,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Juniper berry dust to air”跨越“受控干燥与冷却”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 干燥后的 杜松子。
+
 - 选定流：Juniper berry dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干燥后的 杜松子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_cooling`
 - 来源：`codex-cxc-78-2017`, `eu-bat-fdm-2019-2031`
@@ -1378,13 +1448,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Grid electricity, medium voltage”跨越“微生物减除处理”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 处理后植物原料。
+
 - 选定流：中压电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 处理后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_reduction`
 - 来源：`codex-cxc-42-1995`, `codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1393,13 +1465,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Food-grade product-contact steam”跨越“微生物减除处理”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg steam-处理后植物原料。
+
 - 选定流：Food-grade product-contact steam
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg steam-处理后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_reduction`
 - 来源：`codex-cxc-42-1995`, `codex-cxc-78-2017`
@@ -1413,8 +1487,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg steam-处理后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_reduction`
 - 来源：`codex-cxc-42-1995`, `eu-bat-fdm-2019-2031`
@@ -1423,13 +1497,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Gamma irradiation treatment service for food”跨越“微生物减除处理”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 伽马辐照后植物原料。
+
 - 选定流：Gamma irradiation treatment service for food
 - 流属性/单位：Mass / kg treated
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 伽马辐照后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_reduction`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1438,13 +1514,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Electron-beam irradiation treatment service for food”跨越“微生物减除处理”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg electron-beam-处理后植物原料。
+
 - 选定流：Electron-beam irradiation treatment service for food
 - 流属性/单位：Mass / kg treated
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg electron-beam-处理后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_reduction`
 - 来源：`codex-cxc-78-2017`, `eu-pef-2021-2279`
@@ -1468,8 +1546,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg steam-处理后植物原料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_reduction`
 - 来源：`codex-cxc-42-1995`, `eu-bat-fdm-2019-2031`
@@ -1486,13 +1564,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Grid electricity, medium voltage”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 合格加工产品。
+
 - 选定流：中压电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格加工产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxs-327-2017`, `codex-cxs-358-2024`, `eu-bat-fdm-2019-2031`
@@ -1506,8 +1586,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格加工产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-pef-2021-2279`, `eu-bat-fdm-2019-2031`
@@ -1516,13 +1596,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Silicon dioxide, food grade”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 合格粉状产品。
+
 - 选定流：Silicon dioxide, food grade
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格粉状产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxs-327-2017`, `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1536,8 +1618,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格粉状产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxs-327-2017`, `codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1556,13 +1638,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Anise milling oversize”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg conforming 茴香产品。
+
 - 选定流：Anise milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1571,13 +1655,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Star anise milling oversize”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg conforming star 茴香产品。
+
 - 选定流：Star anise milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming star 茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1586,13 +1672,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Coriander milling oversize”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg conforming 芫荽产品。
+
 - 选定流：Coriander milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 芫荽产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1601,13 +1689,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Cumin milling oversize”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg conforming 孜然产品。
+
 - 选定流：Cumin milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 孜然产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxs-327-2017`, `eu-pef-2021-2279`
@@ -1616,13 +1706,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Caraway milling oversize”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg conforming 葛缕子产品。
+
 - 选定流：Caraway milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 葛缕子产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1631,13 +1723,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Sweet fennel milling oversize”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg conforming 甜茴香产品。
+
 - 选定流：Sweet fennel milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 甜茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxc-42-1995`, `eu-pef-2021-2279`
@@ -1646,13 +1740,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Juniper berry milling oversize”跨越“破碎、研磨与筛分”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg conforming 杜松子产品。
+
 - 选定流：Juniper berry milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 杜松子产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`codex-cxs-358-2024`, `eu-pef-2021-2279`
@@ -1666,8 +1762,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1681,8 +1777,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming star 茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1696,8 +1792,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 芫荽产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1711,8 +1807,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 孜然产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1726,8 +1822,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 葛缕子产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1741,8 +1837,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 甜茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1756,8 +1852,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 杜松子产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1773,8 +1869,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1788,8 +1884,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming star 茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1803,8 +1899,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 芫荽产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1818,8 +1914,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 孜然产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1833,8 +1929,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 葛缕子产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1848,8 +1944,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 甜茴香产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1863,8 +1959,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg conforming 杜松子产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_milling_sieving`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -1884,7 +1980,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1899,7 +1995,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1914,7 +2010,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1929,7 +2025,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1944,7 +2040,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1959,7 +2055,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1974,7 +2070,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1989,7 +2085,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2004,7 +2100,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2019,7 +2115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -2034,7 +2130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2044,12 +2140,14 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Ammonia refrigerant R717”跨越“包装、受控储存与放行”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 1 kg 冷藏放行产品及所声明储存时长。
+
 - 选定流：氨制冷剂R717
 - 流属性/单位：Mass / kg
 - 数量规则：从制冷剂充注、维护和库存记录采集本制冷剂的具体数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏放行产品及所声明储存时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2064,7 +2162,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从制冷剂充注、维护和库存记录采集本制冷剂的具体数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏放行产品及所声明储存时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2079,7 +2177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从制冷剂充注、维护和库存记录采集本制冷剂的具体数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏放行产品及所声明储存时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2097,12 +2195,14 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Anise, badian, coriander, cumin, caraway, fennel and juniper berries, processed `1ae74dcb-8fbf-4b6d-a2d4-d2effa668cce`”跨越“包装、受控储存与放行”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+产出计量　固定为 1 kg 净合格产品，并排除所有包装组件与不合格品。
+
 - 选定流：八角、八角茴香、芫荽、小茴香、胡荽、茴香和杜松子，加工而成 `1ae74dcb-8fbf-4b6d-a2d4-d2effa668cce`
 - 流属性/单位：Mass / kg
-- 数量规则：固定为 1 kg 净合格产品，并排除所有包装组件与不合格品。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg net conforming product 并声明全部必需限定信息
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_release`
@@ -2119,7 +2219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2134,7 +2234,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2149,7 +2249,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2164,7 +2264,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2179,7 +2279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2194,7 +2294,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2209,7 +2309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2224,7 +2324,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2239,7 +2339,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2254,7 +2354,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2269,7 +2369,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net released 茴香产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2284,7 +2384,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net released star 茴香产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2299,7 +2399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net released 芫荽产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2314,7 +2414,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net released 孜然产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2329,7 +2429,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net released 葛缕子产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2344,7 +2444,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net released 甜茴香产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2359,7 +2459,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg net released 杜松子产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2376,7 +2476,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏放行产品及所声明储存时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -2391,7 +2491,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏放行产品及所声明储存时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -2406,7 +2506,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接测量，或以实测活动数据和有文件依据的单项因子计算该具体空气排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏放行产品及所声明储存时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -2427,7 +2527,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2442,7 +2542,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2457,7 +2557,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2472,7 +2572,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2487,7 +2587,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2502,7 +2602,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2517,7 +2617,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2542,7 +2642,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2557,7 +2657,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2572,7 +2672,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2587,7 +2687,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -2605,13 +2705,15 @@ sync_with: pcr.en-US.md
 
 本卡仅记录具体流“Grid electricity, medium voltage”跨越“场内废水处理”过程边界的数量；其适用性、归一化和证据要求由下列机器字段确定。
 
+原始记录基准　每 m3 处理后的工艺废水。
+
 - 选定流：中压电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`, `eu-pef-2021-2279`
@@ -2625,8 +2727,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2640,8 +2742,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2655,8 +2757,8 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与该批次或报告期对应的实测活动数据，按第 8 节适用计算规则计算，并保留因子与单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2672,8 +2774,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2687,8 +2789,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2702,8 +2804,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2717,8 +2819,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2732,8 +2834,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2747,8 +2849,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2762,8 +2864,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2777,8 +2879,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2792,8 +2894,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2807,8 +2909,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2822,8 +2924,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2845,8 +2947,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2860,8 +2962,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2875,8 +2977,8 @@ sync_with: pcr.en-US.md
 - 数量规则：从所列采集协议对应的批次、计量、称量、台账或处置记录采集该具体流数量；仅在该原子交换实际适用时记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理后的工艺废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wwt`
 - 来源：`eu-bat-fdm-2019-2031`
@@ -2892,7 +2994,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期间实测排水量与该单一污染物浓度计算，保留采样方法、单位换算和计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
@@ -2907,7 +3009,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期间实测排水量与该单一污染物浓度计算，保留采样方法、单位换算和计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
@@ -2922,7 +3024,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期间实测排水量与该单一污染物浓度计算，保留采样方法、单位换算和计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
@@ -2937,7 +3039,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期间实测排水量与该单一污染物浓度计算，保留采样方法、单位换算和计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
@@ -2952,7 +3054,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期间实测排水量与该单一污染物浓度计算，保留采样方法、单位换算和计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
@@ -2967,7 +3069,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期间实测排水量与该单一污染物浓度计算，保留采样方法、单位换算和计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
@@ -2982,7 +3084,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以同期间实测排水量与该单一污染物浓度计算，保留采样方法、单位换算和计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wwt`
@@ -3004,15 +3106,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_identity` | `receipt_and_identity_control` | 植物投入、接收用电、来料包装废物、拒收植物物料、石块和金属 | 地磅、秤、检查、供应商及仪表记录 | 物种；科学名；植物部位；批次；来料状态；来源；毛重与皮重；水分或水活度；接受质量；拒收原因；用电；废物质量；去向 | 按批次核对供应商交付、经校准质量读数、身份核验及检查处置 | kg；kWh | 每批并按月核对 | 研究期内各批次 | 所声明加工设施 | 仅汇总一个所声明物种和来料状态；质量核对后归一化 | 校准记录；供应商规格；身份结果；批次台账；废物联单 |
-| `cp_dry_cleaning` | `dry_cleaning_grading` | 用电、压缩空气、物种特定筛下物、捕集粉尘和向空气排放的粉尘 | 分表、运行日志、收集器称量及排放测量 | 设备；运行时长；功率；空气体积和压力；投入质量；筛下物；收集器质量；排气流量；粉尘浓度；物种 | 读取阶段仪表并按批称量每个分离组分；排放样品与生产期匹配 | kWh；m3；kg | 每个生产期并按报告期核对 | 覆盖研究期的代表性生产期 | 所声明加工设施 | 不跨物种合并；由匹配流量和浓度计算排放负荷 | 仪表记录；秤检查；收集器日志；排放测试 |
-| `cp_wet_washing` | `wet_washing_draining` | 清洗水、用电和物种特定清洗废水 | 水表、电表、批次和废水记录 | 物种；批次；投入质量；水量；用电；废水量；去向；采样时间 | 差额核查供水、保留水分和废水；清洁消毒水保持分开 | m3；kWh；kg | 每个清洗生产期 | 研究期全部适用生产期 | 所声明加工设施 | 仅汇总相同物种和清洗路线的生产期 | 仪表校准；批记录；排放记录 |
-| `cp_drying_cooling` | `controlled_drying_cooling` | 用电、蒸汽、热水、每种燃料、制冷剂、燃烧排放和物种特定粉尘 | 分表、燃料、蒸汽、温度、制冷剂、批次和排放记录 | 干燥机；物种；进出质量与水分；时长；用电；蒸汽质量与状态；热水流量与温度；燃料量与热值；制冷剂平衡；烟气流量与浓度 | 将公用工程和排放记录匹配到所声明干燥生产期；记录间接或直接加热 | kWh；MJ；kg；m3；L | 每生产期并按年核对制冷剂 | 代表性生产期和完整报告期 | 所声明加工设施 | 共用干燥机按实测时长和负荷分配；不得无拆分地平均物种 | 仪表校准；燃料发票；热值证明；维护日志；烟气测试；水分测试 |
-| `cp_microbial_reduction` | `microbial_reduction` | 用电、产品接触蒸汽、水、辐照服务和冷凝液 | 处理批次、公用工程仪表、服务证书、剂量及排放记录 | 技术；物种；批质量；用电；蒸汽质量与状态；水；吸收剂量；服务商；冷凝液体积；验证结果 | 将处理批质量与经验证路线及公用工程或服务记录核对 | kg；kWh；m3；适用时 kGy | 每个处理批次 | 研究期全部适用批次 | 所声明设施和受托处理设施 | 蒸汽、伽马、电子束和 UV 路线保持分开 | 批放行；仪表记录；处理证书；验证记录 |
-| `cp_milling_sieving` | `crushing_grinding_sieving` | 用电、压缩空气、每种抗结剂、物种特定筛上物、捕集粉尘和逸散粉尘 | 批次、配方、分表、筛分、收集器和排放记录 | 物种；形态；磨机；筛孔；粒径分布；时长；用电；压缩空气；添加剂质量；进料与产品质量；筛上物；收集器质量；排气数据 | 将物料平衡和能源匹配到一个物种、一种形态和一个筛分规格 | kg；kWh；m3；mm；µm | 每生产期 | 覆盖研究期的代表性生产期 | 所声明加工设施 | 不跨物种或形态汇总；内部返工不计废物 | 批记录；配方；筛分测试；校准；收集器日志；排放测试 |
-| `cp_packaging_release` | `packaging_storage_release` | 用电、每个包装组件、制冷剂、包装废料、不合格品和参考输出 | 包装领用、生产、仓储、维护和放行记录 | 物种；形态；粒径规格；净产品质量；包装组件及质量；拒收包装质量；放行件数；用电；制冷剂期初、补充、回收和期末量；储存时长；放行状态 | 核对领用组件、退库、废料、包装后毛重、包装皮重和净放行质量 | kg；kWh；day | 每包装批并按月、年核对 | 完整报告期内的全部包装批次 | 所声明加工设施 | 仅对净放行产品归一化；排除包装和不合格质量 | 秤校准；包装 BOM；库存台账；放行证书；制冷剂日志 |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | 水、用电、热水、每种清洗或消毒化学品及每股废水 | 清洁消毒计划、仪表、加药、供应商和排放记录 | 区域或设备；干式清洁动作；水；用电；热水流量与温度；化学品身份、浓度及剂量；废水体积、pH 和去向 | 分别记录每种化学品有效成分，并将液体排放关联到清洁步骤 | m3；kWh；MJ；kg | 每次清洁消毒事件并按生产期分配 | 完整报告期内全部适用清洁消毒事件 | 服务所声明产品的整个前景设施区域 | 共用清洁消毒按设备清洁时长或面积及生产期使用量分配；披露驱动量 | 仪表记录；加药日志；安全数据表；清洁消毒验证；排放记录 |
-| `cp_onsite_wwt` | `onsite_wastewater_treatment` | 每股进水废水、用电、每种处理化学品、出水、污泥、筛渣及每种污染物 | 流量计、加药、实验室、污泥及废物记录 | 来源流；进出水流量；用电；化学品身份与剂量；pH；COD；BOD5；TOC；总氮；总磷；TSS；氯化物；污泥湿质量和干固体；去向 | 可用时使用同期流量比例复合采样并保留实验室方法 | m3；kWh；kg；mg/L | 连续或按批计量流量；按许可或代表性频率测污染物 | 完整报告期 | 服务所声明设施的场内处理 | 由匹配的流量和浓度逐污染物计算负荷；共用处理按实测来源负荷或体积分配 | 流量校准；实验室报告；加药日志；污泥联单；排放许可记录 |
+| `cp_receipt_identity` | `receipt_and_identity_control` | 植物投入、接收用电、来料包装废物、拒收植物物料、石块和金属 | 地磅、秤、检查、供应商及仪表记录 | 物种；科学名；植物部位；批次；来料状态；来源；毛重与皮重；水分或水活度；接受质量；拒收原因；用电；废物质量；去向 | 按批次核对供应商交付、经校准质量读数、身份核验及检查处置。仅汇总一个所声明物种和来料状态；质量核对后归一化 | kg；kWh | 每批并按月核对 | 研究期内各批次 | 所声明加工设施 | 每 1 kg 参考流 | 校准记录；供应商规格；身份结果；批次台账；废物联单 |
+| `cp_dry_cleaning` | `dry_cleaning_grading` | 用电、压缩空气、物种特定筛下物、捕集粉尘和向空气排放的粉尘 | 分表、运行日志、收集器称量及排放测量 | 设备；运行时长；功率；空气体积和压力；投入质量；筛下物；收集器质量；排气流量；粉尘浓度；物种 | 读取阶段仪表并按批称量每个分离组分；排放样品与生产期匹配。不跨物种合并；由匹配流量和浓度计算排放负荷 | kWh；m3；kg | 每个生产期并按报告期核对 | 覆盖研究期的代表性生产期 | 所声明加工设施 | 每 1 kg 参考流 | 仪表记录；秤检查；收集器日志；排放测试 |
+| `cp_wet_washing` | `wet_washing_draining` | 清洗水、用电和物种特定清洗废水 | 水表、电表、批次和废水记录 | 物种；批次；投入质量；水量；用电；废水量；去向；采样时间 | 差额核查供水、保留水分和废水；清洁消毒水保持分开。仅汇总相同物种和清洗路线的生产期 | m3；kWh；kg | 每个清洗生产期 | 研究期全部适用生产期 | 所声明加工设施 | 每 1 kg 参考流 | 仪表校准；批记录；排放记录 |
+| `cp_drying_cooling` | `controlled_drying_cooling` | 用电、蒸汽、热水、每种燃料、制冷剂、燃烧排放和物种特定粉尘 | 分表、燃料、蒸汽、温度、制冷剂、批次和排放记录 | 干燥机；物种；进出质量与水分；时长；用电；蒸汽质量与状态；热水流量与温度；燃料量与热值；制冷剂平衡；烟气流量与浓度 | 将公用工程和排放记录匹配到所声明干燥生产期；记录间接或直接加热。共用干燥机按实测时长和负荷分配；不得无拆分地平均物种 | kWh；MJ；kg；m3；L | 每生产期并按年核对制冷剂 | 代表性生产期和完整报告期 | 所声明加工设施 | 每 1 kg 参考流 | 仪表校准；燃料发票；热值证明；维护日志；烟气测试；水分测试 |
+| `cp_microbial_reduction` | `microbial_reduction` | 用电、产品接触蒸汽、水、辐照服务和冷凝液 | 处理批次、公用工程仪表、服务证书、剂量及排放记录 | 技术；物种；批质量；用电；蒸汽质量与状态；水；吸收剂量；服务商；冷凝液体积；验证结果 | 将处理批质量与经验证路线及公用工程或服务记录核对。蒸汽、伽马、电子束和 UV 路线保持分开 | kg；kWh；m3；适用时 kGy | 每个处理批次 | 研究期全部适用批次 | 所声明设施和受托处理设施 | 每 1 kg 参考流 | 批放行；仪表记录；处理证书；验证记录 |
+| `cp_milling_sieving` | `crushing_grinding_sieving` | 用电、压缩空气、每种抗结剂、物种特定筛上物、捕集粉尘和逸散粉尘 | 批次、配方、分表、筛分、收集器和排放记录 | 物种；形态；磨机；筛孔；粒径分布；时长；用电；压缩空气；添加剂质量；进料与产品质量；筛上物；收集器质量；排气数据 | 将物料平衡和能源匹配到一个物种、一种形态和一个筛分规格。不跨物种或形态汇总；内部返工不计废物 | kg；kWh；m3；mm；µm | 每生产期 | 覆盖研究期的代表性生产期 | 所声明加工设施 | 每 1 kg 参考流 | 批记录；配方；筛分测试；校准；收集器日志；排放测试 |
+| `cp_packaging_release` | `packaging_storage_release` | 用电、每个包装组件、制冷剂、包装废料、不合格品和参考输出 | 包装领用、生产、仓储、维护和放行记录 | 物种；形态；粒径规格；净产品质量；包装组件及质量；拒收包装质量；放行件数；用电；制冷剂期初、补充、回收和期末量；储存时长；放行状态 | 核对领用组件、退库、废料、包装后毛重、包装皮重和净放行质量。仅对净放行产品归一化；排除包装和不合格质量 | kg；kWh；day | 每包装批并按月、年核对 | 完整报告期内的全部包装批次 | 所声明加工设施 | 每 1 kg 参考流 | 秤校准；包装 BOM；库存台账；放行证书；制冷剂日志 |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | 水、用电、热水、每种清洗或消毒化学品及每股废水 | 清洁消毒计划、仪表、加药、供应商和排放记录 | 区域或设备；干式清洁动作；水；用电；热水流量与温度；化学品身份、浓度及剂量；废水体积、pH 和去向 | 分别记录每种化学品有效成分，并将液体排放关联到清洁步骤。共用清洁消毒按设备清洁时长或面积及生产期使用量分配；披露驱动量 | m3；kWh；MJ；kg | 每次清洁消毒事件并按生产期分配 | 完整报告期内全部适用清洁消毒事件 | 服务所声明产品的整个前景设施区域 | 每 1 kg 参考流 | 仪表记录；加药日志；安全数据表；清洁消毒验证；排放记录 |
+| `cp_onsite_wwt` | `onsite_wastewater_treatment` | 每股进水废水、用电、每种处理化学品、出水、污泥、筛渣及每种污染物 | 流量计、加药、实验室、污泥及废物记录 | 来源流；进出水流量；用电；化学品身份与剂量；pH；COD；BOD5；TOC；总氮；总磷；TSS；氯化物；污泥湿质量和干固体；去向 | 可用时使用同期流量比例复合采样并保留实验室方法。由匹配的流量和浓度逐污染物计算负荷；共用处理按实测来源负荷或体积分配 | m3；kWh；kg；mg/L | 连续或按批计量流量；按许可或代表性频率测污染物 | 完整报告期 | 服务所声明设施的场内处理 | 每 1 kg 参考流 | 流量校准；实验室报告；加药日志；污泥联单；排放许可记录 |
 
 ### 计算规则
 
@@ -3026,6 +3128,7 @@ sync_with: pcr.en-US.md
 | `calc_combustion_emission` | 每项干燥机燃烧空气排放 | 排放 = 实测燃料量 × 燃料特定且有文件依据的因子，或直接实测烟气负荷；燃料活动记录保持分开 | 燃料使用；适用时热值；因子或烟气测量 | 一种指定空气物质的 kg | `eu-pef-2021-2279`, `eu-bat-fdm-2019-2031` |
 | `calc_water_pollutant_load` | 每项最终出水污染物 | 负荷 = 同期出水体积 × 实测浓度并作单位换算 | 出水流量；一种污染物浓度 | 一种指定污染物向水体排放的 kg | `eu-bat-fdm-2019-2031` |
 | `calc_mass_balance` | 每个物种特定生产期 | 植物来料质量 + 实测添加剂 = 净放行产品 + 每项实测植物损失 + 实测保留或去除水分 + 期末在制品；调查余量 | 批质量；水分；添加剂；筛下物；粉尘；拒收物；产品；在制品 | 物种和形态特定平衡及余量 | `codex-cxc-78-2017`, `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -33,11 +33,11 @@ The PCR excludes ordinary alloy-steel bars and rods that expressly exclude high-
 | How much | 1 kg net product mass |
 | How well | Conforming to the purchaser-declared high-speed-steel grade, dimensions, form, surface condition and delivery condition |
 | How long or cycle | One completed production and dispatch lot; no use-phase service life is represented |
-| reference_flow_link | 1 kg of conforming mill-gate product output equals 1 kg of the reference flow |
+| reference_flow_link | `pr_hss_bars_rods` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Bars and rods of high-speed steel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes ordinary alloy-steel bars and rods that expressly exclude high-
 | Required qualifiers | high-speed-steel grade and applicable grade specification; straight bar or rod/coil form; nominal dimensions and dimensional tolerance; hot-working technology; heat-treatment condition; surface condition; billet source and billet production route; production site and geography; reference period; net-mass and packaging exclusion |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent field. The missing Tiangong reference-product UUID remains an explicit review issue; it shall not be replaced by a neighboring alloy, silico-manganese, non-alloy or flat-steel flow.
+
+Product and gate — 1 kg of conforming mill-gate product output equals 1 kg of the reference flow
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ The billet is the steel-bearing starting product for the foreground conversion. 
 - Amount rule: Weighed or inventory-reconciled billet charged to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -116,7 +118,7 @@ Record gaseous natural gas delivered to burners that serve the foreground proces
 - Amount rule: Metered natural gas allocated to the declared product lot from furnace-level or justified site-level records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_metering`
@@ -131,7 +133,7 @@ Record delivered electrical energy consumed by the foreground equipment. Use the
 - Amount rule: Metered electricity for the foreground process, or a documented allocation from site meters when submetering is unavailable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -146,7 +148,7 @@ Include this row only when purchased or on-site-generated industrial oxygen cros
 - Amount rule: Metered oxygen supplied to applicable foreground burners; otherwise mark the row not applicable with supporting furnace records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output when oxygen enrichment is used
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_metering`
@@ -161,7 +163,7 @@ Record net make-up water delivered to the foreground descaling and cooling circu
 - Amount rule: Metered make-up water minus documented transfers to processes outside this foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_metering`
@@ -176,7 +178,7 @@ Include sodium hydroxide only when the declared product route uses a NaOH-based 
 - Amount rule: Delivered solution mass multiplied by lot-specific NaOH mass fraction, adjusted for opening and closing bath inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output when NaOH cleaning is used
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -194,12 +196,14 @@ Include sodium hydroxide only when the declared product route uses a NaOH-based 
 
 This is the reference product output after every producer-applied operation in the declared delivery condition. Keep the UUID empty until an exact public state-100 flow for this product category is verified.
 
+Output measurement — 1 kg reference product output; retain the measured lot output before normalization.
+
 - Selected flow: Bars and rods of high-speed steel
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg reference product output; retain the measured lot output before normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg conforming mill-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -215,7 +219,7 @@ Record mill scale removed during reheating, hot working, descaling or scale-bear
 - Amount rule: Weighed separated mill scale, adjusted for opening and closing storage inventory and assigned to the declared product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -230,7 +234,7 @@ Include this waste only when a NaOH-based cleaning bath is discharged from the f
 - Amount rule: Weighed or volume-and-density-calculated liquor sent to on-site or off-site treatment, adjusted for bath inventory changes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output when alkaline cleaning is used
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -247,7 +251,7 @@ Record fossil carbon dioxide emitted directly from natural-gas combustion in for
 - Amount rule: Site-measured direct fossil CO2 or a separately documented fuel-carbon calculation reconciled to the natural-gas record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming high-speed-steel bar or rod output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -264,15 +268,17 @@ Record fossil carbon dioxide emitted directly from natural-gas combustion in for
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `billet_to_bar_rod` | Billet, product, sodium hydroxide, mill scale and spent alkaline liquor | Calibrated scale tickets, batch sheets, purchase records, bath records and storage inventory | lot_id; grade; input_mass_kg; output_mass_kg; solution_mass_kg; concentration_mass_fraction; waste_mass_kg; opening_inventory_kg; closing_inventory_kg | Reconcile physical receipts, issues, returns, product weights and waste dispatches by grade and lot | kg | Each lot; aggregate monthly and annually | Prefer one representative year; justify any shorter period and cover all declared operating modes | Producing site and named foreground line | Sum boundary-crossing quantities plus closing inventory minus opening inventory, assign only documented shared quantities, then divide by conforming product mass | Scale calibration; stock reconciliation; certificates; bath analyses; waste transfer records; exception log |
-| `cp_gas_metering` | `billet_to_bar_rod` | Natural gas and industrial oxygen | Calibrated furnace or supply meters and supplier statements | timestamp; meter_id; gas_identity; volume; temperature; pressure; wet_dry_basis; product_lot; furnace_status | Read meters at lot or campaign boundaries and reconcile to supplier totals; normalize to one declared volume reference condition | m3 | Continuous or each shift; reconcile monthly | Same representative period as product output and all applicable furnace modes | Producing site and applicable furnaces | Sum normalized gas volume assigned by measured furnace operation or documented causal allocation, then divide by conforming product mass | Meter calibration; supplier reconciliation; furnace log; allocation rationale |
-| `cp_energy_metering` | `billet_to_bar_rod` | Purchased electricity | Revenue, submeter or equipment-meter records | timestamp; meter_id; kWh; voltage_level; supplier_or_grid; product_lot; equipment_status | Prefer process submeters; otherwise reconcile site purchases and allocate with documented equipment load, time or processed mass | kWh and MJ | Continuous or each shift; reconcile monthly | Same representative period as product output and all declared route states | Producing site and foreground equipment | Subtract documented exports and out-of-scope uses, convert kWh to MJ, allocate only residual shared use, then divide by conforming product mass | Meter calibration; invoice reconciliation; load study; grid or supplier evidence |
-| `cp_water_metering` | `billet_to_bar_rod` | Process-water make-up | Calibrated make-up meters, tank records and water-balance records | timestamp; meter_id; source; volume_or_mass; temperature; density; recycle_flow; discharge_flow; product_lot | Meter net water crossing the foreground boundary and reconcile make-up, recycle, evaporation and discharge | kg | Continuous or daily; reconcile monthly | Same representative period as product output, including shutdown and maintenance effects where material | Producing site and descaling or cooling circuits | Convert volume using documented density when needed, subtract out-of-scope transfers, and divide net make-up by conforming product mass | Meter calibration; annual water balance; maintenance log; reconciliation variance |
-| `cp_direct_air_emissions` | `billet_to_bar_rod` | Direct fossil carbon dioxide | Stack monitoring, regulated emissions report or fuel-carbon inventory | source_id; timestamp; fossil_CO2_kg; measurement_method; natural_gas_volume; carbon_factor; oxidation_factor; product_lot | Use source-specific monitoring where available; otherwise retain a transparent fuel-carbon calculation and reconcile it to the gas meter | kg | Continuous, campaign or reporting-period basis; reconcile annually | Same representative period and foreground combustion sources as the natural-gas record | Producing site and foreground furnaces only | Sum direct fossil CO2 from included sources, exclude upstream electricity and off-site supply emissions, then divide by conforming product mass | Monitoring QA/QC; calculation workbook; fuel certificate; regulatory or inventory reconciliation |
+| `cp_material_mass_balance` | `billet_to_bar_rod` | Billet, product, sodium hydroxide, mill scale and spent alkaline liquor | Calibrated scale tickets, batch sheets, purchase records, bath records and storage inventory | lot_id; grade; input_mass_kg; output_mass_kg; solution_mass_kg; concentration_mass_fraction; waste_mass_kg; opening_inventory_kg; closing_inventory_kg | Reconcile physical receipts, issues, returns, product weights and waste dispatches by grade and lot. Sum boundary-crossing quantities plus closing inventory minus opening inventory, assign only documented shared quantities, then divide by conforming product mass | kg | Each lot; aggregate monthly and annually | Prefer one representative year; justify any shorter period and cover all declared operating modes | Producing site and named foreground line | per 1 kg reference flow | Scale calibration; stock reconciliation; certificates; bath analyses; waste transfer records; exception log |
+| `cp_gas_metering` | `billet_to_bar_rod` | Natural gas and industrial oxygen | Calibrated furnace or supply meters and supplier statements | timestamp; meter_id; gas_identity; volume; temperature; pressure; wet_dry_basis; product_lot; furnace_status | Read meters at lot or campaign boundaries and reconcile to supplier totals; normalize to one declared volume reference condition. Sum normalized gas volume assigned by measured furnace operation or documented causal allocation, then divide by conforming product mass | m3 | Continuous or each shift; reconcile monthly | Same representative period as product output and all applicable furnace modes | Producing site and applicable furnaces | per 1 kg reference flow | Meter calibration; supplier reconciliation; furnace log; allocation rationale |
+| `cp_energy_metering` | `billet_to_bar_rod` | Purchased electricity | Revenue, submeter or equipment-meter records | timestamp; meter_id; kWh; voltage_level; supplier_or_grid; product_lot; equipment_status | Prefer process submeters; otherwise reconcile site purchases and allocate with documented equipment load, time or processed mass. Subtract documented exports and out-of-scope uses, convert kWh to MJ, allocate only residual shared use, then divide by conforming product mass | kWh and MJ | Continuous or each shift; reconcile monthly | Same representative period as product output and all declared route states | Producing site and foreground equipment | per 1 kg reference flow | Meter calibration; invoice reconciliation; load study; grid or supplier evidence |
+| `cp_water_metering` | `billet_to_bar_rod` | Process-water make-up | Calibrated make-up meters, tank records and water-balance records | timestamp; meter_id; source; volume_or_mass; temperature; density; recycle_flow; discharge_flow; product_lot | Meter net water crossing the foreground boundary and reconcile make-up, recycle, evaporation and discharge. Convert volume using documented density when needed, subtract out-of-scope transfers, and divide net make-up by conforming product mass | kg | Continuous or daily; reconcile monthly | Same representative period as product output, including shutdown and maintenance effects where material | Producing site and descaling or cooling circuits | per 1 kg reference flow | Meter calibration; annual water balance; maintenance log; reconciliation variance |
+| `cp_direct_air_emissions` | `billet_to_bar_rod` | Direct fossil carbon dioxide | Stack monitoring, regulated emissions report or fuel-carbon inventory | source_id; timestamp; fossil_CO2_kg; measurement_method; natural_gas_volume; carbon_factor; oxidation_factor; product_lot | Use source-specific monitoring where available; otherwise retain a transparent fuel-carbon calculation and reconcile it to the gas meter. Sum direct fossil CO2 from included sources, exclude upstream electricity and off-site supply emissions, then divide by conforming product mass | kg | Continuous, campaign or reporting-period basis; reconcile annually | Same representative period and foreground combustion sources as the natural-gas record | Producing site and foreground furnaces only | per 1 kg reference flow | Monitoring QA/QC; calculation workbook; fuel certificate; regulatory or inventory reconciliation |
 
 ### Calculation Rules
 

@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 制造工厂门口 1 kg 包装燕麦奶 |
 | How well | 满足声明的配方、燕麦含量、强化、感官和微生物放行规格、热处理路线、包装形式及储存条件 |
 | How long or cycle | 工厂放行时；保质期和储存制度是必需限定信息，不转换为服务持续时间 |
-| reference_flow_link | 所有纳入的前景流均以 1 kg 合格包装燕麦奶为定量归一化参考 |
+| reference_flow_link | `oat_milk_reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 燕麦奶 `ad17fd2f-4977-4a51-b80b-f52061c153ec` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 燕麦占比和燕麦配料形态；配方或产品变体；可得时的固形物或干物质基准；强化和甜味剂状态；酶处理；热处理路线；均质；包装形式和净装量；常温或冷藏储存；地理区域；生产期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　所有纳入的前景流均以 1 kg 合格包装燕麦奶为定量归一化参考
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所表示生产期的接收质量，扣除有记录的退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_materials_and_packaging`
@@ -128,7 +130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：输送至产品接触准备步骤的实测或计量水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_energy`
@@ -150,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各产品接触制备步骤的领用量减有记录的退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_materials_and_packaging`
@@ -164,7 +166,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或从工厂总表按有记录的方法分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_energy`
@@ -189,13 +191,15 @@ sync_with: pcr.en-US.md
 
 将转移的中间体记录为计算的内部产品流，使制备产率和转移量与下一过程一致。
 
+原始记录基准　每个生产期浆料制备过程的产出。
+
 - 选定流：已制备燕麦浆或提取液，内部中间体（Tiangong UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或罐体积变化按产品特定密度换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个生产期浆料制备过程的产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_and_intermediate_yield`
 
@@ -210,7 +214,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物容器质量，或由库存记录支持的差额计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_and_wastewater`
@@ -235,13 +239,15 @@ sync_with: pcr.en-US.md
 
 按相同质量和时期基准记录从浆料制备转移的内部中间体。
 
+原始记录基准　每个生产期的调配燕麦基料产出。
+
 - 选定流：已制备燕麦浆或提取液，内部中间体（Tiangong UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：与 `prepared_oat_slurry_output` 匹配的转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个生产期的调配燕麦基料产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_and_intermediate_yield`
 
@@ -254,7 +260,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各配料和配方变体的领用量减退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_materials_and_packaging`
@@ -268,7 +274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或从工厂总表按有记录的方法分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_energy`
@@ -293,13 +299,15 @@ sync_with: pcr.en-US.md
 
 按同一生产期质量基准记录转移到最终热处理的调配液体。
 
+原始记录基准　每个生产期调配过程的产出。
+
 - 选定流：调配燕麦基料，内部中间体（Tiangong UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或罐体积变化按产品特定密度换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个生产期调配过程的产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_and_intermediate_yield`
 
@@ -312,7 +320,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明期实测湿质量，加实测或有代表性的干物质比例
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_and_wastewater`
@@ -336,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往各废物处理路线的实测湿质量和声明干物质比例
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_and_wastewater`
@@ -361,13 +369,15 @@ sync_with: pcr.en-US.md
 
 记录从调配过程转移的内部基料，并与最终产品、损失和库存变化核对。
 
+原始记录基准　每个生产期放行的燕麦奶。
+
 - 选定流：调配燕麦基料，内部中间体（Tiangong UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：与 `formulated_oat_base_output` 匹配的转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个生产期放行的燕麦奶
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_and_intermediate_yield`
 
@@ -380,7 +390,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量载能体用量，或由实测载能体数量和有记录的转换效率计算热量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_energy`
@@ -402,7 +412,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或从工厂总表按有记录的方法分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_energy`
@@ -424,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用包装质量，或部件件数乘经核实的单件质量，并扣除退回库存
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials_and_packaging`
@@ -449,12 +459,14 @@ sync_with: pcr.en-US.md
 
 仅将满足声明质量规格并已放行的产品记录为定量参考输出。
 
+产出计量　放行净产品质量归一化后的 1 kg 参考输出。
+
 - 选定流：燕麦奶 `ad17fd2f-4977-4a51-b80b-f52061c153ec`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：放行净产品质量归一化后的 1 kg 参考输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -469,7 +481,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测不合格质量加不合格包装件内产品质量，减同一时期有记录的返工质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_and_intermediate_yield`
@@ -491,7 +503,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废料质量，或领用质量减成品包装质量和退回库存
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_materials_and_packaging`
@@ -521,7 +533,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量清洗水，或经验证的单次循环体积乘经核实的循环次数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -543,7 +555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用的配制产品质量，或由浓度和投加记录计算的活性物质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -557,7 +569,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或从共享工厂总表按有记录的方法分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_energy`
@@ -589,7 +601,7 @@ sync_with: pcr.en-US.md
 - 数量规则：出水流量计读数或水衡算结果，并尽可能按处理路线区分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_and_wastewater`
@@ -613,7 +625,7 @@ sync_with: pcr.en-US.md
 - 数量规则：年度或生产期制冷剂补充量加有记录的损失，并分配到所表示生产期
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的合格包装燕麦奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_energy`
@@ -634,11 +646,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_materials_and_packaging` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | 燕麦配料、调配材料、加工助剂和包装 | 接收、领用、退料、配方、物料清单和库存记录 | 物料 id；供应商；批次；接收质量；领用质量；退回质量；水分或浓度；包装件数；部件质量；配方变体 | 经校准的接收或生产线秤、库存系统、供应商证明及经核实的物料清单 | kg；item；质量分数 | 每次交付和生产领用；按月汇总 | 连续 12 个月或声明的代表性生产期 | 代表性工厂和声明的产品变体 | 用期初库存 + 接收 - 期末库存 - 退料核对领用或消耗质量；按放行净产品质量归一化 | 校准记录；库存核对；供应商规格；批准配方和物料清单 |
-| `cp_water_and_energy` | all processes | 工艺水、电力、热、燃料、制冷和共享公用工程 | 总表、分表、账单、燃料接收及运行时数记录 | 仪表 id；期初和期末读数；单位；载能体；过程或产线；运行期；生产期；分配驱动量；热回收转移 | 优先使用经校准的总表或分表；否则从工厂总量按有记录的工程方法分配 | kg；m3；kWh；MJ；载能体特定单位 | 可得时连续或逐批；按月汇总 | 连续 12 个月或声明的代表性生产期 | 所表示生产线及披露的共享服务 | 扣除有记录的非生产使用和重复分表；按因果驱动量分配共享总量；保留载能体身份 | 仪表校准或核查；账单核对；分配工作表；运行日志 |
-| `cp_product_and_intermediate_yield` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | 中间体转移、最终产品、返工、不合格品和库存变化 | 罐体、流量计、灌装计数、地磅、放行、不合格品和库存记录 | 批次 id；罐期初和期末质量或体积；密度；转移质量；灌装件数；净装量；放行质量；不合格质量；返工质量；库存变化 | 经校准的罐体或流量测量及放行包装核对 | kg；L 加密度换算；item | 每批或每生产期；按产品变体和月份汇总 | 连续 12 个月或声明的代表性生产期 | 所表示工艺链和声明的产品变体 | 核对匹配转移；仅按合格放行净产品质量归一化 | 校准；放行证明；密度测量；灌装控制检查；批次核对 |
-| `cp_residue_waste_and_wastewater` | all processes | 燕麦固形物、废弃物、废物和废水 | 容器秤、地磅、干物质检测、出水表、转移联单和处理发票 | 物料类型；湿质量；干物质比例；去向；产品或废物状态；处理路线；出水体积；检测结果；时期 | 每次发运或每容器称量；出水计量；按工厂计划取样 | kg 湿基；kg 干物质；m3；浓度单位 | 每次发运及连续或逐批出水读数；按月汇总 | 连续 12 个月或声明的代表性生产期 | 全部所表示废物和共产品去向 | 产品输出与废物分开；用于分配时湿基换算干基；核对废物发运和出水总量 | 秤或仪表校准；实验室结果；接收规格；转移单；处理联单 |
-| `cp_cleaning_records` | `cleaning_and_utilities` | 清洗水、化学品、循环和消毒能源 | 原位清洗配方、投加、循环计数、水表、化学品领用及温度-时间日志 | 回路；循环类型；循环次数；水量；化学品；浓度；投加量；温度；持续时间；服务产线 | 优先使用自动清洗日志和分表；否则采用经验证配方乘循环次数 | kg；m3；L；质量分数；cycle；kWh；MJ | 每次清洗循环；按月汇总 | 连续 12 个月或声明的代表性生产期 | 服务于所表示燕麦奶生产的回路和共享系统 | 专用循环直接归属；共享循环按清洗回路时间或产品接触体积等因果驱动量分配 | 经验证清洗配方；投加校准；卫生验证；计量记录 |
+| `cp_materials_and_packaging` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | 燕麦配料、调配材料、加工助剂和包装 | 接收、领用、退料、配方、物料清单和库存记录 | 物料 id；供应商；批次；接收质量；领用质量；退回质量；水分或浓度；包装件数；部件质量；配方变体 | 经校准的接收或生产线秤、库存系统、供应商证明及经核实的物料清单。用期初库存 + 接收 - 期末库存 - 退料核对领用或消耗质量；按放行净产品质量归一化 | kg；item；质量分数 | 每次交付和生产领用；按月汇总 | 连续 12 个月或声明的代表性生产期 | 代表性工厂和声明的产品变体 | 每 1 kg 参考流 | 校准记录；库存核对；供应商规格；批准配方和物料清单 |
+| `cp_water_and_energy` | all processes | 工艺水、电力、热、燃料、制冷和共享公用工程 | 总表、分表、账单、燃料接收及运行时数记录 | 仪表 id；期初和期末读数；单位；载能体；过程或产线；运行期；生产期；分配驱动量；热回收转移 | 优先使用经校准的总表或分表；否则从工厂总量按有记录的工程方法分配。扣除有记录的非生产使用和重复分表；按因果驱动量分配共享总量；保留载能体身份 | kg；m3；kWh；MJ；载能体特定单位 | 可得时连续或逐批；按月汇总 | 连续 12 个月或声明的代表性生产期 | 所表示生产线及披露的共享服务 | 每 1 kg 参考流 | 仪表校准或核查；账单核对；分配工作表；运行日志 |
+| `cp_product_and_intermediate_yield` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | 中间体转移、最终产品、返工、不合格品和库存变化 | 罐体、流量计、灌装计数、地磅、放行、不合格品和库存记录 | 批次 id；罐期初和期末质量或体积；密度；转移质量；灌装件数；净装量；放行质量；不合格质量；返工质量；库存变化 | 经校准的罐体或流量测量及放行包装核对。核对匹配转移；仅按合格放行净产品质量归一化 | kg；L 加密度换算；item | 每批或每生产期；按产品变体和月份汇总 | 连续 12 个月或声明的代表性生产期 | 所表示工艺链和声明的产品变体 | 每 1 kg 参考流 | 校准；放行证明；密度测量；灌装控制检查；批次核对 |
+| `cp_residue_waste_and_wastewater` | all processes | 燕麦固形物、废弃物、废物和废水 | 容器秤、地磅、干物质检测、出水表、转移联单和处理发票 | 物料类型；湿质量；干物质比例；去向；产品或废物状态；处理路线；出水体积；检测结果；时期 | 每次发运或每容器称量；出水计量；按工厂计划取样。产品输出与废物分开；用于分配时湿基换算干基；核对废物发运和出水总量 | kg 湿基；kg 干物质；m3；浓度单位 | 每次发运及连续或逐批出水读数；按月汇总 | 连续 12 个月或声明的代表性生产期 | 全部所表示废物和共产品去向 | 每 1 kg 参考流 | 秤或仪表校准；实验室结果；接收规格；转移单；处理联单 |
+| `cp_cleaning_records` | `cleaning_and_utilities` | 清洗水、化学品、循环和消毒能源 | 原位清洗配方、投加、循环计数、水表、化学品领用及温度-时间日志 | 回路；循环类型；循环次数；水量；化学品；浓度；投加量；温度；持续时间；服务产线 | 优先使用自动清洗日志和分表；否则采用经验证配方乘循环次数。专用循环直接归属；共享循环按清洗回路时间或产品接触体积等因果驱动量分配 | kg；m3；L；质量分数；cycle；kWh；MJ | 每次清洗循环；按月汇总 | 连续 12 个月或声明的代表性生产期 | 服务于所表示燕麦奶生产的回路和共享系统 | 每 1 kg 参考流 | 经验证清洗配方；投加校准；卫生验证；计量记录 |
 
 ### 计算规则
 
@@ -650,6 +662,7 @@ sync_with: pcr.en-US.md
 | `cr_dry_matter` | 燕麦配料和分离固形物 | 干物质质量 = 湿质量 x 实测干物质比例 | 湿质量；干物质比例 | kg 干物质 | `mass-balance-identity` |
 | `cr_mass_balance` | 每个过程和所表示时期 | 残差 = 总质量投入 + 期初库存 - 产品输出 - 共产品输出 - 废物输出 - 实测基本流质量输出 - 期末库存；调查并披露显著残差，不得强制放入虚构流 | 全部实测质量流；期初和期末库存 | 质量衡算残差及核对说明 | `mass-balance-identity` |
 | `cr_coproduct_fraction` | 无法避免的物理分配 | 输出 i 的分配比例 = 输出 i 的选定物理量 / 全部共产品选定物理量之和；全部输出采用相同湿基或干物质基准 | 统一物理基准的输出量 | 总和为 1 的分配比例 | `iso-14044-2006`; `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

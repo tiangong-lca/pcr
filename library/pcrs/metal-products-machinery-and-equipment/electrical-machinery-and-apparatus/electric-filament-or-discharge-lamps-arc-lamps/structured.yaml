@@ -50,7 +50,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier-specific datasets where available; otherwise use technologically, geographically, and temporally representative secondary datasets and disclose substitutions"
   disclosure: "Declare included production sites, route shares, upstream dataset choices, cut-offs, allocation, packaging treatment, mercury and hazardous-substance handling, and all excluded life-cycle stages"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Electric filament or discharge lamps, arc lamps"
     uuid: "73b0a95f-d108-410a-ba2e-fac299a73970"
@@ -178,7 +178,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -192,13 +192,13 @@ process_inventory:
           name: "Freight transport service"
           flow_type: "product"
           property_unit: "Transport service / tkm"
-          description: "Record supplier-to-site distance, mode, payload, and delivered mass for materials, components, subassemblies, fill materials, and packaging."
+          description: "Record supplier-to-site distance, mode, payload, and delivered mass for materials, components, subassemblies, fill materials, and packaging. Source basis — per 1 kg net saleable complete lamps."
           amount:
             expression: "Delivered tonnes multiplied by supplier-to-site distance for each mode and shipment"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -217,14 +217,14 @@ process_inventory:
           name: "Accepted lamp materials and components"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Accepted materials and components are transferred to the relevant preparation or assembly process without collapsing route identity."
+          description: "Accepted materials and components are transferred to the relevant preparation or assembly process without collapsing route identity. Source basis — per kg accepted material or component."
           amount:
             expression: "Accepted input mass net of receipt rejects and inventory change"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg accepted material or component"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_material_component_batch
@@ -243,7 +243,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -262,14 +262,14 @@ process_inventory:
           name: "Glass or ceramic lamp envelope stock"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record glass bulbs, glass tubing, quartz envelopes, ceramic arc tubes, and related parts entering preparation, with material and route declared."
+          description: "Record glass bulbs, glass tubing, quartz envelopes, ceramic arc tubes, and related parts entering preparation, with material and route declared. Source basis — per kg prepared envelope or arc tube."
           amount:
             expression: "Batch-issued mass from production records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared envelope or arc tube"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_component_batch
@@ -282,14 +282,14 @@ process_inventory:
           name: "Envelope preparation water and process chemicals"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record process water, deionized water, detergents, acids, solvents, binders, lacquers, tin compounds, silica coatings, and other consumed process materials; non-applicable materials are reported as not used, not as inferred zeroes."
+          description: "Record process water, deionized water, detergents, acids, solvents, binders, lacquers, tin compounds, silica coatings, and other consumed process materials; non-applicable materials are reported as not used, not as inferred zeroes. Source basis — per kg prepared envelope or arc tube."
           amount:
             expression: "Metered or batch-issued amount by material and route"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared envelope or arc tube"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_chemical_batch
@@ -301,14 +301,14 @@ process_inventory:
           name: "Electricity and thermal energy carriers"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and fuels used for forming, rinsing, drying, baking, annealing, coating, cleaning, and ventilation."
+          description: "Record electricity and fuels used for forming, rinsing, drying, baking, annealing, coating, cleaning, and ventilation. Source basis — per kg prepared envelope or arc tube."
           amount:
             expression: "Sub-metered consumption or documented equipment-energy calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared envelope or arc tube"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -327,14 +327,14 @@ process_inventory:
           name: "Prepared lamp envelope or arc tube"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record route-specific prepared, cleaned, and where applicable coated envelope mass released to assembly."
+          description: "Record route-specific prepared, cleaned, and where applicable coated envelope mass released to assembly. Source basis — per kg prepared envelope or arc tube."
           amount:
             expression: "Measured output mass accepted for assembly"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared envelope or arc tube"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_production_output
@@ -347,14 +347,14 @@ process_inventory:
           name: "Envelope preparation wastes and wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record broken or rejected glass/ceramic, spent coating or cleaning solutions, filter residues, and wastewater separately by treatment destination."
+          description: "Record broken or rejected glass/ceramic, spent coating or cleaning solutions, filter residues, and wastewater separately by treatment destination. Source basis — per kg prepared envelope or arc tube."
           amount:
             expression: "Weighed solid waste and metered wastewater with concentration records retained separately"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared envelope or arc tube"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_log
@@ -367,14 +367,14 @@ process_inventory:
           name: "Substance-specific emissions to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or permit-calculated releases from coating, drying, cleaning, acid treatment, combustion, and ventilation to air or water."
+          description: "Record measured or permit-calculated releases from coating, drying, cleaning, acid treatment, combustion, and ventilation to air or water. Source basis — per kg prepared envelope or arc tube."
           amount:
             expression: "Monitored release or documented mass-balance/permit calculation by substance and compartment"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared envelope or arc tube"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_release_monitoring
@@ -390,14 +390,14 @@ process_inventory:
           name: "Filament-lamp assembly components"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the prepared envelope, tungsten filament or halogen filament assembly, electrodes, lead wires, mount, cap, getter, cement, and route-specific auxiliary materials."
+          description: "Record the prepared envelope, tungsten filament or halogen filament assembly, electrodes, lead wires, mount, cap, getter, cement, and route-specific auxiliary materials. Source basis — per kg sealed filament-lamp assembly."
           amount:
             expression: "Batch-issued mass by material and product model"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sealed filament-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_component_batch
@@ -410,14 +410,14 @@ process_inventory:
           name: "Filament-lamp fill gases and halogen compounds"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record inert gases and halogen compounds actually charged; keep formulation and dose linked to the product route and batch."
+          description: "Record inert gases and halogen compounds actually charged; keep formulation and dose linked to the product route and batch. Source basis — per kg sealed filament-lamp assembly."
           amount:
             expression: "Charged mass from cylinder, dosing, and batch records net of inventory change"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg sealed filament-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_fill_dose
@@ -429,14 +429,14 @@ process_inventory:
           name: "Electricity and thermal energy carriers"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and fuels for mounting, evacuation, gas filling, flame sealing, annealing, ventilation, and in-process checks."
+          description: "Record electricity and fuels for mounting, evacuation, gas filling, flame sealing, annealing, ventilation, and in-process checks. Source basis — per kg sealed filament-lamp assembly."
           amount:
             expression: "Sub-metered consumption or documented equipment-energy calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed filament-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -454,14 +454,14 @@ process_inventory:
           name: "Sealed filament lamp assembly"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record accepted sealed incandescent or halogen lamp assemblies by subtype without combining them with discharge routes."
+          description: "Record accepted sealed incandescent or halogen lamp assemblies by subtype without combining them with discharge routes. Source basis — per kg sealed filament-lamp assembly."
           amount:
             expression: "Accepted output mass before common finishing and packaging"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sealed filament-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_production_output
@@ -474,14 +474,14 @@ process_inventory:
           name: "Filament-route manufacturing waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected filaments, mounts, sealed lamps, glass, metal, getter, cement, and captured residues by treatment route."
+          description: "Record rejected filaments, mounts, sealed lamps, glass, metal, getter, cement, and captured residues by treatment route. Source basis — per kg sealed filament-lamp assembly."
           amount:
             expression: "Weighed waste and reject mass by material and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed filament-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_log
@@ -499,14 +499,14 @@ process_inventory:
           name: "Fluorescent-lamp assembly components and coating materials"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared glass tubes, phosphors and binders, electrode mounts, lead wires, exhaust tubes, starting devices, caps, cement, silicone or other coatings, and integrated parts by product subtype."
+          description: "Record prepared glass tubes, phosphors and binders, electrode mounts, lead wires, exhaust tubes, starting devices, caps, cement, silicone or other coatings, and integrated parts by product subtype. Source basis — per kg sealed fluorescent-lamp assembly."
           amount:
             expression: "Batch-issued mass by material, formulation, and product model"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sealed fluorescent-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_component_batch
@@ -520,14 +520,14 @@ process_inventory:
           name: "Fluorescent-lamp fill gas and mercury"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record inert-gas charge and mercury input from actual dosing records; retain product-contained mercury, recovered mercury, waste mercury, and unaccounted loss as separate balance terms."
+          description: "Record inert-gas charge and mercury input from actual dosing records; retain product-contained mercury, recovered mercury, waste mercury, and unaccounted loss as separate balance terms. Source basis — per kg sealed fluorescent-lamp assembly."
           amount:
             expression: "Batch input net of inventory change, measured product dose, recovered material, and waste records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg sealed fluorescent-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_mercury_fill_balance
@@ -541,14 +541,14 @@ process_inventory:
           name: "Electricity and thermal energy carriers"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and fuels for coating circulation, drying, baking, mount assembly, evacuation, filling, sealing, ventilation, and in-process checks."
+          description: "Record electricity and fuels for coating circulation, drying, baking, mount assembly, evacuation, filling, sealing, ventilation, and in-process checks. Source basis — per kg sealed fluorescent-lamp assembly."
           amount:
             expression: "Sub-metered consumption or documented equipment-energy calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed fluorescent-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -566,14 +566,14 @@ process_inventory:
           name: "Sealed fluorescent lamp assembly"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record accepted sealed fluorescent lamp assemblies by subtype and integrated-control-gear state."
+          description: "Record accepted sealed fluorescent lamp assemblies by subtype and integrated-control-gear state. Source basis — per kg sealed fluorescent-lamp assembly."
           amount:
             expression: "Accepted output mass before common finishing and packaging"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sealed fluorescent-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_production_output
@@ -586,14 +586,14 @@ process_inventory:
           name: "Fluorescent-lamp manufacturing waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record off-specification lamps, phosphor residues, mercury-contaminated filters and cleaning materials, coating waste, glass, metals, electronics, and wastewater by hazardous classification and destination."
+          description: "Record off-specification lamps, phosphor residues, mercury-contaminated filters and cleaning materials, coating waste, glass, metals, electronics, and wastewater by hazardous classification and destination. Source basis — per kg sealed fluorescent-lamp assembly."
           amount:
             expression: "Weighed waste and reject mass by material, hazardous status, and treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed fluorescent-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_log
@@ -607,14 +607,14 @@ process_inventory:
           name: "Substance-specific emissions to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record mercury, solvent, combustion, coating, and wastewater releases by substance and environmental compartment; reconcile mercury releases to the batch balance."
+          description: "Record mercury, solvent, combustion, coating, and wastewater releases by substance and environmental compartment; reconcile mercury releases to the batch balance. Source basis — per kg sealed fluorescent-lamp assembly."
           amount:
             expression: "Monitored release or documented calculation reconciled with fill-material and waste balances"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed fluorescent-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_release_monitoring
@@ -631,14 +631,14 @@ process_inventory:
           name: "Non-fluorescent discharge or arc-lamp assembly components"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared glass, quartz or ceramic envelope/arc tube, electrodes, mounts, lead wires, caps, cements, getters, outer bulbs, reflectors supplied as part of the lamp, and route-specific components."
+          description: "Record prepared glass, quartz or ceramic envelope/arc tube, electrodes, mounts, lead wires, caps, cements, getters, outer bulbs, reflectors supplied as part of the lamp, and route-specific components. Source basis — per kg sealed discharge or arc-lamp assembly."
           amount:
             expression: "Batch-issued mass by material, route, and product model"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sealed discharge or arc-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_component_batch
@@ -652,14 +652,14 @@ process_inventory:
           name: "Route-specific discharge or arc fill materials"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record actual charge of noble gases, sodium, mercury, metal halides and other vapours or additives by route. Mercury-free xenon or other lamps report measured formulation evidence rather than inheriting a mercury value from another arc route."
+          description: "Record actual charge of noble gases, sodium, mercury, metal halides and other vapours or additives by route. Mercury-free xenon or other lamps report measured formulation evidence rather than inheriting a mercury value from another arc route. Source basis — per kg sealed discharge or arc-lamp assembly."
           amount:
             expression: "Batch input net of inventory change, measured product dose, recovery, waste, and documented losses"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg sealed discharge or arc-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_mercury_fill_balance
@@ -674,14 +674,14 @@ process_inventory:
           name: "Electricity and thermal energy carriers"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and fuels for electrode production when foreground, arc-tube assembly, evacuation, dosing, sealing, annealing, cleaning, ventilation, and in-process testing."
+          description: "Record electricity and fuels for electrode production when foreground, arc-tube assembly, evacuation, dosing, sealing, annealing, cleaning, ventilation, and in-process testing. Source basis — per kg sealed discharge or arc-lamp assembly."
           amount:
             expression: "Sub-metered consumption or documented equipment-energy calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed discharge or arc-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -700,14 +700,14 @@ process_inventory:
           name: "Sealed non-fluorescent discharge or arc-lamp assembly"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record accepted assemblies separately for mercury vapour, metal halide, sodium, xenon, other discharge, and other arc subtypes."
+          description: "Record accepted assemblies separately for mercury vapour, metal halide, sodium, xenon, other discharge, and other arc subtypes. Source basis — per kg sealed discharge or arc-lamp assembly."
           amount:
             expression: "Accepted output mass before common finishing and packaging"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg sealed discharge or arc-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_production_output
@@ -720,14 +720,14 @@ process_inventory:
           name: "Discharge or arc-lamp manufacturing waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected arc tubes and lamps, fill-material residues, contaminated cleaning media and filters, glass/quartz/ceramic, metals, and other wastes by hazardous classification and treatment destination."
+          description: "Record rejected arc tubes and lamps, fill-material residues, contaminated cleaning media and filters, glass/quartz/ceramic, metals, and other wastes by hazardous classification and treatment destination. Source basis — per kg sealed discharge or arc-lamp assembly."
           amount:
             expression: "Weighed waste and reject mass by material, hazardous status, and treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed discharge or arc-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_log
@@ -741,14 +741,14 @@ process_inventory:
           name: "Substance-specific emissions to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record fill-material, cleaning, combustion, acid-treatment, and ventilation releases by substance and compartment; reconcile mercury-bearing routes to their batch balance."
+          description: "Record fill-material, cleaning, combustion, acid-treatment, and ventilation releases by substance and compartment; reconcile mercury-bearing routes to their batch balance. Source basis — per kg sealed discharge or arc-lamp assembly."
           amount:
             expression: "Monitored release or documented calculation reconciled with fill-material and waste balances"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg sealed discharge or arc-lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_release_monitoring
@@ -765,14 +765,14 @@ process_inventory:
           name: "Integrated lamp control-gear components"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record ballast or control electronics, magnetic components, printed circuit boards, wiring, housing, potting, and other parts only when physically integrated into the complete lamp."
+          description: "Record ballast or control electronics, magnetic components, printed circuit boards, wiring, housing, potting, and other parts only when physically integrated into the complete lamp. Source basis — per kg integrated lamp assembly."
           amount:
             expression: "Batch-issued component mass for integrated-lamp models"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg integrated lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_component_batch
@@ -785,14 +785,14 @@ process_inventory:
           name: "Electricity and thermal energy carriers"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and thermal energy for electronics assembly, soldering, potting, housing assembly, and in-process electrical checks."
+          description: "Record electricity and thermal energy for electronics assembly, soldering, potting, housing assembly, and in-process electrical checks. Source basis — per kg integrated lamp assembly."
           amount:
             expression: "Sub-metered consumption or documented equipment-energy calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg integrated lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -810,14 +810,14 @@ process_inventory:
           name: "Integrated complete lamp assembly before finishing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the complete pre-finish lamp assembly including physically integrated control gear and its mass."
+          description: "Record the complete pre-finish lamp assembly including physically integrated control gear and its mass. Source basis — per kg integrated lamp assembly."
           amount:
             expression: "Accepted output mass including integrated control gear"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg integrated lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_production_output
@@ -830,14 +830,14 @@ process_inventory:
           name: "Integrated control-gear manufacturing waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected components, soldering residues, offcuts, potting waste, and failed integrated assemblies by treatment destination."
+          description: "Record rejected components, soldering residues, offcuts, potting waste, and failed integrated assemblies by treatment destination. Source basis — per kg integrated lamp assembly."
           amount:
             expression: "Weighed waste and reject mass by material and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg integrated lamp assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_log
@@ -861,7 +861,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -880,7 +880,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -902,13 +902,13 @@ process_inventory:
           flow_ref:
             uuid: "73b0a95f-d108-410a-ba2e-fac299a73970"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the PCR reference product. Report net lamp mass separately from supplied packaging and retain route-stratified mass and count."
+          description: "This is the PCR reference product. Report net lamp mass separately from supplied packaging and retain route-stratified mass and count. Output measurement — 1 kg net saleable complete lamp output by reference-flow normalization."
           amount:
-            expression: "1 kg net saleable complete lamp output by reference-flow normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -925,7 +925,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -945,7 +945,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -966,7 +966,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable complete lamps"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1004,120 +1004,120 @@ dataset_production:
       flow_role: "material and component input/output"
       record_type: "purchase, warehouse, bill-of-material, and batch issue records"
       raw_fields: "item id; route; supplier; opening/closing inventory; purchased; issued; returned; rejected; measured mass; lot"
-      collection_method: "Reconcile warehouse and batch records to production orders and weigh representative components where records are count-based"
+      collection_method: "Reconcile warehouse and batch records to production orders and weigh representative components where records are count-based. Sum net accepted or issued mass by material, route, model, and site; normalize by route output mass"
       unit: "kg and item"
       frequency: "Each batch, aggregated for reporting period"
       temporal_coverage: "Same reporting period as reference output"
       site_scope: "Every included production site and outsourced foreground operation"
-      aggregation_rule: "Sum net accepted or issued mass by material, route, model, and site; normalize by route output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale records; inventory reconciliation; supplier specification; production order"
     - protocol_id: cp_transport_records
       process_id: "component_supply"
       flow_role: "inbound transport"
       record_type: "shipment and freight records"
       raw_fields: "origin; destination; mode; distance; delivered mass; payload; empty return rule"
-      collection_method: "Use shipment documents and route distance evidence; separate modes and suppliers"
+      collection_method: "Use shipment documents and route distance evidence; separate modes and suppliers. Sum delivered tonnes multiplied by distance for each mode"
       unit: "tkm"
       frequency: "Each shipment, aggregated for reporting period"
       temporal_coverage: "Same reporting period as material receipt"
       site_scope: "All inbound flows included in foreground boundary"
-      aggregation_rule: "Sum delivered tonnes multiplied by distance for each mode"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Freight invoice; bill of lading; route evidence"
     - protocol_id: cp_water_chemical_batch
       process_id: "envelope_preparation"
       flow_role: "process water and chemicals"
       record_type: "meter, purchase, tank, and batch records"
       raw_fields: "substance; concentration; opening/closing stock; purchased; charged; recovered; discarded; meter reading"
-      collection_method: "Reconcile meters and material balances to preparation batches"
+      collection_method: "Reconcile meters and material balances to preparation batches. Convert to substance mass; aggregate by route and normalize by prepared output mass"
       unit: "kg, m3, or L with density/concentration"
       frequency: "Each batch or meter interval"
       temporal_coverage: "Representative operating period covering included routes"
       site_scope: "Each preparation line and site"
-      aggregation_rule: "Convert to substance mass; aggregate by route and normalize by prepared output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated meter; batch sheet; laboratory concentration; stock reconciliation"
     - protocol_id: cp_energy_meter
       process_id: "all_foreground_processes"
       flow_role: "electricity, fuel, and thermal energy"
       record_type: "sub-meter, utility, fuel, and equipment operating records"
       raw_fields: "carrier; meter start/end; fuel quantity; operating time; load; allocation driver; site"
-      collection_method: "Prefer sub-metering; otherwise calculate from documented rated load and measured operating time with shared loads allocated causally"
+      collection_method: "Prefer sub-metering; otherwise calculate from documented rated load and measured operating time with shared loads allocated causally. Sum by carrier, process, route, and site; normalize by corresponding output"
       unit: "kWh or MJ"
       frequency: "Meter interval or production batch"
       temporal_coverage: "Representative operating period covering production variability"
       site_scope: "Each included site and process line"
-      aggregation_rule: "Sum by carrier, process, route, and site; normalize by corresponding output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; utility invoice reconciliation; equipment log"
     - protocol_id: cp_fill_dose
       process_id: "filament_lamp_assembly"
       flow_role: "inert gas and halogen charge"
       record_type: "cylinder, dosing, and batch records"
       raw_fields: "substance; cylinder/tank mass; opening/closing stock; charged quantity; recovered quantity; batch; model"
-      collection_method: "Gravimetric or validated dosing-system balance"
+      collection_method: "Gravimetric or validated dosing-system balance. Net charged mass divided by accepted route output mass"
       unit: "kg, g, or mg converted to kg"
       frequency: "Each batch"
       temporal_coverage: "Same reporting period as route output"
       site_scope: "Each dosing line and site"
-      aggregation_rule: "Net charged mass divided by accepted route output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Dosing calibration; cylinder weigh ticket; batch reconciliation"
     - protocol_id: cp_mercury_fill_balance
       process_id: "fluorescent_lamp_assembly_discharge_arc_lamp_assembly"
       flow_role: "mercury and other fill-material input, product content, recovery, waste, and loss"
       record_type: "secure inventory, dosing, product test, recovery, waste, and release records"
       raw_fields: "substance; opening/closing inventory; purchased; charged; product-contained; recovered; waste; air release; water release; unaccounted balance; batch; route"
-      collection_method: "Closed material balance with calibrated dosing and independent waste/release records"
+      collection_method: "Closed material balance with calibrated dosing and independent waste/release records. Input plus opening stock minus closing stock equals product content plus recovery, waste, and environmental releases; investigate residual"
       unit: "kg, g, or mg converted to kg"
       frequency: "Each batch with period reconciliation"
       temporal_coverage: "Same reporting period as route output"
       site_scope: "Every included mercury or metal-vapour dosing operation"
-      aggregation_rule: "Input plus opening stock minus closing stock equals product content plus recovery, waste, and environmental releases; investigate residual"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Dosing calibration; secure inventory; product assay or engineering dose verification; waste manifest; release monitoring"
     - protocol_id: cp_production_output
       process_id: "all_foreground_processes"
       flow_role: "accepted intermediate and saleable output"
       record_type: "production order, count, mass, quality release, and transfer records"
       raw_fields: "route; subtype; model; count; gross/net mass; packaging mass; accepted; rejected; transfer; release status"
-      collection_method: "Weigh output or apply a validated route/model count-to-mass factor with periodic re-weighing"
+      collection_method: "Weigh output or apply a validated route/model count-to-mass factor with periodic re-weighing. Sum accepted net mass by route/model; retain reject mass and reconcile transfers"
       unit: "kg and item"
       frequency: "Each batch or shift"
       temporal_coverage: "Same reporting period as inventory inputs"
       site_scope: "Every included site and route"
-      aggregation_rule: "Sum accepted net mass by route/model; retain reject mass and reconcile transfers"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; release record; count-to-mass sample"
     - protocol_id: cp_waste_log
       process_id: "all_foreground_processes"
       flow_role: "waste and rejects"
       record_type: "waste log, scale ticket, hazardous-waste manifest, and treatment receipt"
       raw_fields: "process; route; substance/material; hazardous code; mass; destination; recovery/treatment; date"
-      collection_method: "Weigh at hand-off and reconcile internal reject records to external receipts"
+      collection_method: "Weigh at hand-off and reconcile internal reject records to external receipts. Sum by process, route, material, hazard class, and destination"
       unit: "kg"
       frequency: "Each waste movement, aggregated for reporting period"
       temporal_coverage: "Same reporting period as production"
       site_scope: "Every included site and contractor hand-off"
-      aggregation_rule: "Sum by process, route, material, hazard class, and destination"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale ticket; manifest; contractor receipt; internal reject record"
     - protocol_id: cp_release_monitoring
       process_id: "envelope_preparation_fluorescent_discharge_arc_assembly_finishing_testing_packaging"
       flow_role: "emissions to air and water"
       record_type: "stack, workplace capture, wastewater, permit, incident, and mass-balance records"
       raw_fields: "substance; compartment; concentration; flow; duration; method; detection limit; incident quantity; calculation inputs"
-      collection_method: "Use direct monitoring where required; otherwise apply a documented calculation to collected activity records and reconcile mercury-bearing releases"
+      collection_method: "Use direct monitoring where required; otherwise apply a documented calculation to collected activity records and reconcile mercury-bearing releases. Sum mass by substance, compartment, process, route, and site"
       unit: "kg substance"
       frequency: "Monitoring event, batch, or permit interval"
       temporal_coverage: "Same reporting period as production"
       site_scope: "Every included direct emission point and incident"
-      aggregation_rule: "Sum mass by substance, compartment, process, route, and site"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Laboratory report; calibrated monitor; permit report; incident record; calculation audit"
     - protocol_id: cp_finishing_test_packaging
       process_id: "finishing_testing_packaging"
       flow_role: "finishing material, test energy, packaging, and release performance"
       record_type: "bill of material, packaging specification, meter, test, ageing, and quality-release records"
       raw_fields: "model; route; finishing material; packaging material/mass; test electricity; burn-in time; rated power; luminous flux; CRI; CCT/spectrum; rated life; cap/interface; pass/fail"
-      collection_method: "Link finishing and test records to released production lots and weigh supplied packaging separately"
+      collection_method: "Link finishing and test records to released production lots and weigh supplied packaging separately. Sum inventory flows by lot and mass-weight performance qualifiers only when a mix is explicitly reported"
       unit: "kg, kWh, W, lm, h, K, and declared test units"
       frequency: "Each lot, aggregated for reporting period"
       temporal_coverage: "Same reporting period as saleable output"
       site_scope: "Every finishing and release-test operation"
-      aggregation_rule: "Sum inventory flows by lot and mass-weight performance qualifiers only when a mix is explicitly reported"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test equipment calibration; packaging weigh record; release certificate; product specification"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1201,6 +1201,15 @@ dataset_production:
       source_ids:
         - us-epa-mercury-emissions-lamp-manufacture
         - us-epa-electrical-components-effluent-guidelines
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_scope
       applies_to: "reference product and route"
@@ -1342,18 +1351,18 @@ data_sources:
     used_for: "Arc-route quartz, electrode, assembly, packaging and manufacturing-energy process evidence; not used as a numeric proxy for other routes"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0ad350aab755d6694990236657afbaa10296f1ef7876e48165f041eb88dd857e"
+  source_sha256: "sha256:a6368f9f0df29d6bb75a6cf79f7587ca1eb895cfc3da562bc0408a8a2733117f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6781"
+    - unit_id: "normative_6778"
       family: "system_boundary"
       span:
         start:
-          offset: 6781
+          offset: 6778
           line: 63
           column: 1
         end:
-          offset: 9771
+          offset: 9768
           line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased raw materials, components, subassemblies, fill materials, process chemicals, utilities, and packaging arrive at the foreground manufacturing boundary with route and supplier dataset identity declared |\n| starting_condition_role | Cradle-to-gate upstream inputs to complete-lamp manufacturing |\n| product_classification_scope | Complete products within the semantic scope of electric filament or discharge lamps and arc lamps; no LED, luminaire, part, or single-route proxy |\n| recursive_input_rule | A purchased complete lamp within this same category is recorded as an upstream product input with its own route-specific dataset and is not re-expanded inside the receiving foreground process |\n| upstream_dataset_requirement | Use supplier-specific datasets where available; otherwise use technologically, geographically, and temporally representative secondary datasets and disclose substitutions |\n| disclosure | Declare included production sites, route shares, upstream dataset choices, cut-offs, allocation, packaging treatment, mercury and hazardous-substance handling, and all excluded life-cycle stages |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_manufacturing_stage` | foreground manufacturing boundary | Include production and inbound transport of materials and components, envelope preparation, route-specific lamp fabrication, assembly, integrated control gear when supplied as part of the lamp, finishing, ageing and release testing, primary and secondary packaging, factory utilities, emissions, wastewater, rejects, and manufacturing-waste treatment to the declared hand-off point. | pep-ecopassport-pcr-ed4-2021; us-epa-electrical-components-effluent-guidelines |\n| `boundary_route_separation` | technology coverage | Model filament, fluorescent, other gas-discharge, and arc-lamp operations as distinct strata. A mixed dataset shall retain route results and use measured production mass for aggregation. LED or luminaire data shall not fill a missing route. | eu-ecodesign-light-sources-2019-2020; welz-et-al-2011-lighting-lca |\n| `boundary_hazardous_materials` | mercury and other hazardous or scarce constituents | Include trace fill materials, phosphors, electrode coatings, cleaning agents, mercury losses and captured residues regardless of ordinary mass cut-off when they may be hazardous or environmentally significant. | pep-ecopassport-pcr-ed4-2021; eu-mercury-regulation-2017-852-consolidated; eu-mercury-products-inventory-2019 |\n| `boundary_downstream_exclusion` | distribution, installation, use, and end-of-life | Exclude downstream stages from this manufacturing reference dataset; if they are added in a lifecycle model, use separate route- and geography-specific scenarios and do not merge them into the factory-gate inventory. | pep-ecopassport-pcr-ed4-2021; us-epa-universal-waste-lamps |\n\n"
@@ -1373,11 +1382,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6781
+              offset: 6778
               line: 63
               column: 1
             end:
-              offset: 6802
+              offset: 6799
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -1393,16 +1402,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43013"
+    - unit_id: "normative_44127"
       family: "allocation"
       span:
         start:
-          offset: 43013
-          line: 777
+          offset: 44127
+          line: 837
           column: 1
         end:
-          offset: 44776
-          line: 786
+          offset: 45890
+          line: 846
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | route-specific and multi-product manufacturing | First subdivide metered processes and production records by filament, fluorescent, other discharge, arc, and integrated-control-gear route. Keep dedicated coating, dosing, electrode, arc-tube, ageing, and waste-treatment lines with their measured products. | pep-ecopassport-pcr-ed4-2021 |\n| `allocation_physical_relationship` | unavoidable shared utilities and processes | Where subdivision is not feasible, use the physical parameter that best represents causality: metered operating time or equipment load for energy, processed mass for handling, processed surface area for route-specific wet treatment when documented, and item count only when product size and mass are sufficiently homogeneous. | pep-ecopassport-pcr-ed4-2021; us-epa-electrical-components-effluent-guidelines |\n| `allocation_mass_weighted_mix` | category production mix | Aggregate route-specific results only by net mass of conforming saleable output during the same reporting period. Preserve every route result and its weight; do not use market share, sales revenue, lamp count, LED production, or a single product as an undisclosed proxy. | pep-ecopassport-pcr-ed4-2021; welz-et-al-2011-lighting-lca |\n| `allocation_recycling_no_credit` | manufacturing scrap and recovered material | Report treatment inputs and outputs within the manufacturing waste chain to the declared hand-off point. Do not subtract an avoided-burden recycling credit from the factory-gate inventory; any beyond-boundary credit belongs in a separately declared lifecycle scenario. | pep-ecopassport-pcr-ed4-2021 |\n\n"
       headings:
@@ -1421,12 +1430,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43013
-              line: 777
+              offset: 44127
+              line: 837
               column: 1
             end:
-              offset: 43053
-              line: 777
+              offset: 44167
+              line: 837
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1441,16 +1450,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_58040"
+    - unit_id: "normative_59943"
       family: "validation"
       span:
         start:
-          offset: 58040
-          line: 829
+          offset: 59943
+          line: 890
           column: 1
         end:
-          offset: 61210
-          line: 844
+          offset: 63113
+          line: 905
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require flow UUID `73b0a95f-d108-410a-ba2e-fac299a73970`, Product flow, state 100 identity evidence, CPC 46510 scope, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validate_product_exclusions` | product identity | Fail if the reference output is an LED/OLED light source or module, luminaire, lighting fitting, portable self-powered lamp, illuminated sign, lamp part, separate control gear, candle, tungsten filament, or other intermediate. | eu-ecodesign-light-sources-2019-2020 |\n| `validate_route_declared` | every foreground package | Require exactly one declared route for a route-specific package, or a complete route list with mass weights for a mixed package. At least one matching conditional route process must be present. | eu-ecodesign-light-sources-2019-2020; us-epa-electrical-components-effluent-guidelines |\n| `validate_no_single_route_proxy` | mixed category dataset | Fail a category-wide claim if any filament, fluorescent, other discharge, or arc route in scope is represented by LED, luminaire, component, or another lamp route without separately measured data and an explicit review decision. | welz-et-al-2011-lighting-lca |\n| `validate_reference_amount` | saleable output | Require exactly 1 kg net saleable complete lamp mass after normalization; supplied packaging mass shall be reported separately. | pep-ecopassport-pcr-ed4-2021 |\n| `validate_process_transfer_balance` | process map | Require every included process output transferred to the next process to reconcile with next-process input, rejects, inventory change, and any external transfer. | pep-ecopassport-pcr-ed4-2021 |\n| `validate_material_completeness` | manufacturing inventory | Require route-specific records for major materials/components, energy, water and chemicals where used, fill materials, packaging, saleable output, rejects, wastes, and direct releases. Missing items require a justified not-applicable or documented cut-off decision. | pep-ecopassport-pcr-ed4-2021; us-epa-electrical-components-effluent-guidelines |\n| `validate_mercury_balance` | fluorescent and mercury-bearing discharge or arc routes | Require a non-negative, reconciled mercury balance and substance-specific air, water, product, recovery, and waste terms. A regulatory maximum is not accepted as the foreground amount. | eu-mercury-regulation-2017-852-consolidated; us-epa-mercury-emissions-lamp-manufacture |\n| `validate_integrated_control_gear` | self-ballasted or integrated products | Require integrated control-gear mass and assembly inventory when present; fail if separate control gear or an entire luminaire is included in the reference product. | eu-ecodesign-light-sources-2019-2020 |\n| `validate_data_quality` | foreground and secondary evidence | Require reporting-period, site, route, calibration, completeness, source, representativeness, allocation, and uncertainty evidence sufficient for independent reproduction. | pep-ecopassport-pcr-ed4-2021 |\n\n"
       headings:
@@ -1469,12 +1478,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 58040
-              line: 829
+              offset: 59943
+              line: 890
               column: 1
             end:
-              offset: 58062
-              line: 829
+              offset: 59965
+              line: 890
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1493,285 +1502,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_manufacturing_stage"
       identity_kind: "explicit"
-      unit_id: "normative_6781"
+      unit_id: "normative_6778"
       source_span:
         start:
-          offset: 8088
+          offset: 8085
           line: 78
           column: 1
         end:
-          offset: 8624
+          offset: 8621
           line: 78
           column: 537
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_6781"
+      unit_id: "normative_6778"
       source_span:
         start:
-          offset: 8625
+          offset: 8622
           line: 79
           column: 1
         end:
-          offset: 8990
+          offset: 8987
           line: 79
           column: 366
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_hazardous_materials"
       identity_kind: "explicit"
-      unit_id: "normative_6781"
+      unit_id: "normative_6778"
       source_span:
         start:
-          offset: 8991
+          offset: 8988
           line: 80
           column: 1
         end:
-          offset: 9402
+          offset: 9399
           line: 80
           column: 412
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6781"
+      unit_id: "normative_6778"
       source_span:
         start:
-          offset: 9403
+          offset: 9400
           line: 81
           column: 1
         end:
-          offset: 9769
+          offset: 9766
           line: 81
           column: 367
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_43013"
+      unit_id: "normative_44127"
       source_span:
         start:
-          offset: 43126
-          line: 781
+          offset: 44240
+          line: 841
           column: 1
         end:
-          offset: 43502
-          line: 781
+          offset: 44616
+          line: 841
           column: 377
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_43013"
+      unit_id: "normative_44127"
       source_span:
         start:
-          offset: 43503
-          line: 782
+          offset: 44617
+          line: 842
           column: 1
         end:
-          offset: 43995
-          line: 782
+          offset: 45109
+          line: 842
           column: 493
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_mass_weighted_mix"
       identity_kind: "explicit"
-      unit_id: "normative_43013"
+      unit_id: "normative_44127"
       source_span:
         start:
-          offset: 43996
-          line: 783
+          offset: 45110
+          line: 843
           column: 1
         end:
-          offset: 44390
-          line: 783
+          offset: 45504
+          line: 843
           column: 395
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_43013"
+      unit_id: "normative_44127"
       source_span:
         start:
-          offset: 44391
-          line: 784
+          offset: 45505
+          line: 844
           column: 1
         end:
-          offset: 44774
-          line: 784
+          offset: 45888
+          line: 844
           column: 384
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 58135
-          line: 833
+          offset: 60038
+          line: 894
           column: 1
         end:
-          offset: 58430
-          line: 833
+          offset: 60333
+          line: 894
           column: 296
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 58431
-          line: 834
+          offset: 60334
+          line: 895
           column: 1
         end:
-          offset: 58751
-          line: 834
+          offset: 60654
+          line: 895
           column: 321
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_declared"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 58752
-          line: 835
+          offset: 60655
+          line: 896
           column: 1
         end:
-          offset: 59093
-          line: 835
+          offset: 60996
+          line: 896
           column: 342
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_single_route_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 59094
-          line: 836
+          offset: 60997
+          line: 897
           column: 1
         end:
-          offset: 59417
-          line: 836
+          offset: 61320
+          line: 897
           column: 324
     - pointer: "/validation_rules/4"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 59418
-          line: 837
+          offset: 61321
+          line: 898
           column: 1
         end:
-          offset: 59628
-          line: 837
+          offset: 61531
+          line: 898
           column: 211
     - pointer: "/validation_rules/5"
       rule_id: "validate_process_transfer_balance"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 59629
-          line: 838
+          offset: 61532
+          line: 899
           column: 1
         end:
-          offset: 59877
-          line: 838
+          offset: 61780
+          line: 899
           column: 249
     - pointer: "/validation_rules/6"
       rule_id: "validate_material_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 59878
-          line: 839
+          offset: 61781
+          line: 900
           column: 1
         end:
-          offset: 60289
-          line: 839
+          offset: 62192
+          line: 900
           column: 412
     - pointer: "/validation_rules/7"
       rule_id: "validate_mercury_balance"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 60290
-          line: 840
+          offset: 62193
+          line: 901
           column: 1
         end:
-          offset: 60654
-          line: 840
+          offset: 62557
+          line: 901
           column: 365
     - pointer: "/validation_rules/8"
       rule_id: "validate_integrated_control_gear"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 60655
-          line: 841
+          offset: 62558
+          line: 902
           column: 1
         end:
-          offset: 60939
-          line: 841
+          offset: 62842
+          line: 902
           column: 285
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 60940
-          line: 842
+          offset: 62843
+          line: 903
           column: 1
         end:
-          offset: 61208
-          line: 842
+          offset: 63111
+          line: 903
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6781"
+      unit_id: "normative_6778"
       source_span:
         start:
-          offset: 6781
+          offset: 6778
           line: 63
           column: 1
         end:
-          offset: 6802
+          offset: 6799
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6781"
+      unit_id: "normative_6778"
       source_span:
         start:
-          offset: 6830
+          offset: 6827
           line: 67
           column: 1
         end:
-          offset: 8015
+          offset: 8012
           line: 74
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43013"
+      unit_id: "normative_44127"
       source_span:
         start:
-          offset: 43013
-          line: 777
+          offset: 44127
+          line: 837
           column: 1
         end:
-          offset: 43053
-          line: 777
+          offset: 44167
+          line: 837
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_58040"
+      unit_id: "normative_59943"
       source_span:
         start:
-          offset: 58040
-          line: 829
+          offset: 59943
+          line: 890
           column: 1
         end:
-          offset: 58062
-          line: 829
+          offset: 59965
+          line: 890
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1780,5 +1789,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0ad350aab755d6694990236657afbaa10296f1ef7876e48165f041eb88dd857e"
-  generated_content_sha256: "sha256:73ceaec93a3f214086af8092daa7767ee929e05bf264c1345c3aa7b9caff975c"
+    sha256: "sha256:a6368f9f0df29d6bb75a6cf79f7587ca1eb895cfc3da562bc0408a8a2733117f"
+  generated_content_sha256: "sha256:c18f0d5e2afa3ea7066c2118a93073055e30bc71de8a742f1701768ac927763c"

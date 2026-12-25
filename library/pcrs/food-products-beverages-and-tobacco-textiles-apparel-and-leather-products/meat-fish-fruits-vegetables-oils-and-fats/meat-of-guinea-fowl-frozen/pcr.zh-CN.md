@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格冷冻珍珠鸡肉净质量，不含包装、包装内气体、游离冰和托盘质量 |
 | How well | 声明等级；整胴体或分割件；带骨或去骨；带皮或去皮；冷冻温度状态；镀冰状态；包装形式 |
 | How long or cycle | 一个放行生产批次，或截至冷冻工厂门交付的声明报告期生产组合 |
-| reference_flow_link | `frozen_packaging_storage` 中的 `reference_frozen_guinea_fowl_meat` |
+| reference_flow_link | `reference_frozen_guinea_fowl_meat` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 珍珠鸡肉，冷冻 `4671befd-6e3d-446b-a29e-d8db90e539ef` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 珍珠鸡种或声明生产群体；冷冻状态；产品温度基准；整胴体、分割或去骨形态；带骨状态；带皮状态；镀冰状态；产品净质量；包装形式；工厂与地域；报告期；分配方法；共产品状态与去向 |
 
 构建前景数据包时，每项必需限定信息均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失限定信息会使参考流定义不完整。
+
+产品及交付条件　`frozen_packaging_storage` 中的 `reference_frozen_guinea_fowl_meat`
 
 ## 4. 计量与单位规则
 
@@ -111,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准地磅或批次秤记录该具体禽只流，并同批次接收和处置记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bird_mass`
@@ -126,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -141,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用水表或有记录的过程水平衡计量该具体水流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -168,7 +170,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准地磅或批次秤记录该具体禽只流，并同批次接收和处置记录核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_live_bird_mass`
@@ -185,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -200,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -215,7 +217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -240,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤，或通过有记录的过程物料平衡计算该具体物料量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
@@ -255,7 +257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -270,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用水表或有记录的过程水平衡计量该具体水流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -285,7 +287,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -300,7 +302,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -315,7 +317,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体材料的采购、期初库存、领用、退回和期末库存记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inventory`
@@ -330,7 +332,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体材料的采购、期初库存、领用、退回和期末库存记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inventory`
@@ -357,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤，或通过有记录的过程物料平衡计算该具体物料量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_process_mass_balance`
@@ -372,7 +374,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -387,7 +389,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -402,7 +404,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -417,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -432,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -447,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -462,7 +464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -477,7 +479,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -492,7 +494,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -509,7 +511,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -524,7 +526,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -539,7 +541,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -554,7 +556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -569,7 +571,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -584,7 +586,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -599,7 +601,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -614,7 +616,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -629,7 +631,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -644,7 +646,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -659,7 +661,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -674,7 +676,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -689,7 +691,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -704,7 +706,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -719,7 +721,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -734,7 +736,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -759,7 +761,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤，或通过有记录的过程物料平衡计算该具体物料量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
@@ -774,7 +776,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -789,7 +791,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用水表或有记录的过程水平衡计量该具体水流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -804,7 +806,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -831,7 +833,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤，或通过有记录的过程物料平衡计算该具体物料量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_process_mass_balance`
@@ -846,7 +848,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -861,7 +863,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -876,7 +878,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -893,7 +895,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -908,7 +910,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -923,7 +925,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -938,7 +940,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -953,7 +955,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -968,7 +970,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -993,7 +995,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤，或通过有记录的过程物料平衡计算该具体物料量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
@@ -1008,7 +1010,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -1023,7 +1025,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用专用水表或有记录的过程水平衡计量该具体水流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -1038,7 +1040,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该具体材料的采购、期初库存、领用、退回和期末库存记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inventory`
@@ -1053,7 +1055,7 @@ R717 氨制冷剂作为一个单独定量的产品交换进入预冷、表层冻
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1068,7 +1070,7 @@ R744 二氧化碳制冷剂作为一个单独定量的产品交换进入预冷、
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1083,7 +1085,7 @@ R134a 1,1,1,2-四氟乙烷制冷剂作为一个单独定量的产品交换进入
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1098,7 +1100,7 @@ R404A 制冷剂作为一个单独定量的产品交换进入预冷、表层冻�
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1113,7 +1115,7 @@ R507A 制冷剂作为一个单独定量的产品交换进入预冷、表层冻�
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1128,7 +1130,7 @@ R448A 制冷剂作为一个单独定量的产品交换进入预冷、表层冻�
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1143,7 +1145,7 @@ R449A 制冷剂作为一个单独定量的产品交换进入预冷、表层冻�
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1158,7 +1160,7 @@ R290 丙烷制冷剂作为一个单独定量的产品交换进入预冷、表层
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1173,7 +1175,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：根据该具体制冷剂的期初库存、采购、设备充注、回收、退回和期末库存计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1188,7 +1190,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体材料的采购、期初库存、领用、退回和期末库存记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inventory`
@@ -1203,7 +1205,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体材料的采购、期初库存、领用、退回和期末库存记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inventory`
@@ -1230,7 +1232,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用完成质量、冷冻状态和产品温度检查后的放行批次净质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_release`
@@ -1247,7 +1249,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -1262,7 +1264,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1279,7 +1281,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1294,7 +1296,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1309,7 +1311,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1324,7 +1326,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1339,7 +1341,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1354,7 +1356,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1369,7 +1371,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1384,7 +1386,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1399,7 +1401,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1414,7 +1416,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1435,7 +1437,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用完成质量、冷冻状态和产品温度检查后的放行批次净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_release`
@@ -1450,7 +1452,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -1465,7 +1467,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1480,7 +1482,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1495,7 +1497,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1510,7 +1512,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1525,7 +1527,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1540,7 +1542,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1555,7 +1557,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1570,7 +1572,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1585,7 +1587,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1600,7 +1602,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1615,7 +1617,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1630,7 +1632,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体材料的采购、期初库存、领用、退回和期末库存记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inventory`
@@ -1645,7 +1647,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体材料的采购、期初库存、领用、退回和期末库存记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inventory`
@@ -1667,12 +1669,14 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 
 冷冻珍珠鸡肉作为一个单独定量的产品交换离开冷冻产品包装、贴标、码垛、冻藏与工厂门交付边界。这是唯一带 UUID 的清单行，也是唯一的定量参考。
 
+产出计量　固定为 1 kg 合格冷冻珍珠鸡肉净质量；不含包装、包装内气体、游离冰和托盘质量。
+
 - 选定流：珍珠鸡肉，冷冻 `4671befd-6e3d-446b-a29e-d8db90e539ef`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：固定为 1 kg 合格冷冻珍珠鸡肉净质量；不含包装、包装内气体、游离冰和托盘质量。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_product_release`
@@ -1689,7 +1693,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -1704,7 +1708,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1719,7 +1723,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1734,7 +1738,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1749,7 +1753,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1764,7 +1768,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1779,7 +1783,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1794,7 +1798,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1809,7 +1813,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1824,7 +1828,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1839,7 +1843,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1854,7 +1858,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：用领用件数乘以核实的单件质量，并按退回、期末库存和单独记录的边角料调整该具体材料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inventory`
@@ -1871,7 +1875,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1886,7 +1890,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1907,7 +1911,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用水表或有记录的过程水平衡计量该具体水流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -1922,7 +1926,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -1937,7 +1941,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -1952,7 +1956,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -1967,7 +1971,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -1982,7 +1986,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -1997,7 +2001,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2012,7 +2016,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2027,7 +2031,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2042,7 +2046,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2057,7 +2061,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2072,7 +2076,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2087,7 +2091,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2102,7 +2106,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2119,7 +2123,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2134,7 +2138,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2149,7 +2153,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2164,7 +2168,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2187,7 +2191,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2202,7 +2206,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2219,7 +2223,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -2234,7 +2238,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -2249,7 +2253,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -2264,7 +2268,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -2281,7 +2285,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用相匹配的排水体积和实验室浓度记录，计算该具体参数的排放负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2296,7 +2300,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用相匹配的排水体积和实验室浓度记录，计算该具体参数的排放负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2311,7 +2315,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用相匹配的排水体积和实验室浓度记录，计算该具体参数的排放负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2326,7 +2330,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用相匹配的排水体积和实验室浓度记录，计算该具体参数的排放负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2341,7 +2345,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用相匹配的排水体积和实验室浓度记录，计算该具体参数的排放负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2356,7 +2360,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用相匹配的排水体积和实验室浓度记录，计算该具体参数的排放负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -2371,7 +2375,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2386,7 +2390,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2407,7 +2411,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用水表或有记录的过程水平衡计量该具体水流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -2422,7 +2426,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -2437,7 +2441,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用经校准燃料表，或该具体燃料的采购、储罐、领用和期末库存记录，并声明能量基准。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -2452,7 +2456,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用经校准燃料表，或该具体燃料的采购、储罐、领用和期末库存记录，并声明能量基准。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -2467,7 +2471,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用经校准燃料表，或该具体燃料的采购、储罐、领用和期末库存记录，并声明能量基准。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -2482,7 +2486,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用经校准燃料表，或该具体燃料的采购、储罐、领用和期末库存记录，并声明能量基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_inventory`
@@ -2497,7 +2501,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2512,7 +2516,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用采购、领用、溶液浓度和库存记录，计算该具体化学品的纯物质当量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -2539,7 +2543,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -2554,7 +2558,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -2569,7 +2573,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用专用计量表，或从经核对的设施能源平衡中按有记录的因果关系分配该具体公用工程量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -2586,7 +2590,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流相匹配的流量计、转移、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -2601,7 +2605,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用该具体物流的容器称量、交运、处理和去向记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -2618,7 +2622,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2633,7 +2637,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2648,7 +2652,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2663,7 +2667,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2678,7 +2682,7 @@ R22 二氟一氯甲烷制冷剂作为一个单独定量的产品交换进入预�
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2693,7 +2697,7 @@ PM10 颗粒物，排放至空气作为一个单独定量的基本流从场内燃
 - 数量规则：使用直接监测，或根据采集的活动、组成、检修和损失记录计算该具体排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门合格冷冻珍珠鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2713,23 +2717,25 @@ PM10 颗粒物，排放至空气作为一个单独定量的基本流从场内燃
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_bird_mass` | `live_guinea_fowl_reception` | 活禽接收与处置 | 地磅与批次记录 | lot_id; supplier; origin; arrival_time; gross_mass; tare_mass; accepted_mass; rejected_mass; dead_on_arrival_mass | 经校准地磅或批次秤，并同接收记录核对 | kg | 每批 | 完整报告期 | 全部代表性接收批次 | 按批求和，核对验收与拒收处置 | 校准记录；签收单；处置日志 |
-| `cp_process_mass_balance` | 全部屠宰与肉加工过程 | 胴体、肉、器官与中间流 | 生产与称量记录 | batch_id; input_mass; output_mass; product_state; trim_mass; bone_mass; organ_mass; inventory_change | 经校准秤与生产线记录 | kg | 每批或每班 | 完整报告期 | 全部代表性生产线 | 归一化前核对投入、产出、库存变化和有记录损失 | 校准；批次单；平衡异常日志 |
-| `cp_energy_records` | 全部过程 | 电力、蒸汽与热水 | 计量表与公用工程记录 | meter_id; timestamp; opening_reading; closing_reading; energy_carrier; generated_amount; transferred_amount | 专用计量表，或从核对后场址总表按有记录因果关系分配 | kWh; MJ | 连续或每账单期 | 完整报告期 | 全部代表性设备与公用工程 | 分别汇总具体载体，并核对进口、生产和内部转移 | 仪表校准；账单；核对记录 |
-| `cp_fuel_inventory` | `onsite_energy_generation` | 单一燃料 | 燃料计量、账单与储罐记录 | fuel_identity; quantity; unit; energy_basis; opening_stock; purchases; issues; closing_stock | 对每种燃料进行计量或库存核对 | MJ | 每次交付及报告期 | 完整报告期 | 全部场内燃烧单元 | 按燃料和声明能量基准分别计算消耗 | 账单；储罐校准；燃料规格 |
-| `cp_water_balance` | 全部过程 | 工艺水、预冷水与公用工程用水 | 水表记录 | meter_id; source; destination; opening_reading; closing_reading; recirculation; discharge | 专用水表与有记录水平衡 | m3 | 连续或每日 | 完整报告期 | 全部代表性水回路 | 分开外部补充、内部回用与排水 | 仪表校准；平衡核对 |
-| `cp_material_inventory` | 适用过程 | 具名加工材料、冰、气体与载冷剂 | 采购与库存记录 | material_identity; concentration; opening_stock; purchases; issues; returns; closing_stock | 材料特定库存核对 | kg | 每次领用及报告期 | 完整报告期 | 全部代表性材料 | 每种具体材料分别计算 | 账单；规格；库存记录 |
-| `cp_chemical_inventory` | 清洗与公用工程 | 具名化学品 | 化学品领用与浓度记录 | chemical_identity; formulation; active_fraction; opening_stock; purchases; issues; closing_stock | 物料平衡并换算为纯物质当量 | kg | 每次领用及报告期 | 完整报告期 | 全部代表性化学品仓储与加药点 | 不得跨化学品身份聚合 | 安全数据表；浓度检测；库存核对 |
-| `cp_refrigerant_balance` | `prechilling_freezing` | 每种制冷剂与逸散组分 | 设备与检修记录 | equipment_id; refrigerant_identity; blend_composition; opening_stock; purchases; charge; recovery; returns; closing_stock; service_loss | 报告期制冷剂质量平衡 | kg | 每次检修及报告期 | 完整报告期 | 每个代表性制冷回路 | 分别计算每种制冷剂投入和每种逸散组分 | 检修账单；钢瓶称量；组成规格 |
-| `cp_packaging_inventory` | `frozen_packaging_storage` | 每种包装材料与边角料 | 物料清单、领用与废料记录 | material_identity; units_issued; unit_mass; returns; scrap_mass; reusable_cycles | 件数乘以核实单件质量并核对库存 | kg | 每生产批次及报告期 | 完整报告期 | 每条代表性包装线 | 每种材料分别计算，并从产品净质量排除包装 | 供应商规格；称量检查；领用记录 |
-| `cp_product_release` | 冻结与冷冻交付 | 合格参考产品 | 批次放行记录 | lot_id; net_mass; product_form; bone_status; skin_status; product_temperature; frozen_state; glazing_status; packaging_format; release_decision | 经校准成品秤并审查质量与温度 | kg | 每批 | 完整报告期 | 全部参考产品批次 | 仅汇总放行净产品；排除不合格及非产品质量 | 校准；温度日志；放行证明 |
-| `cp_waste_byproduct_records` | 全部过程 | 单一共产品与废物 | 称量交运与处理记录 | stream_identity; container_tare; gross_mass; net_mass; product_or_waste_status; destination; date | 经校准秤或有记录容器质量 | kg | 每次转移 | 完整报告期 | 每项声明物流与去向 | 每种物理流和状态分开 | 过磅单；联单；去向证据 |
-| `cp_wastewater_records` | `sanitation_wastewater_management` | 废水、处理输出与水排放 | 流量计与实验室记录 | stream_identity; volume; sample_time; concentration; parameter; treatment_route; sludge_mass; destination | 匹配流量测量与代表性采样 | m3; kg | 连续流量与基于风险的采样 | 完整报告期 | 每个排口与处理路线 | 以匹配体积乘浓度计算负荷；核对污泥与外送 | 仪表校准；实验室报告；许可记录 |
-| `cp_air_emissions` | 制冷、包装、废水与能源 | 直接空气排放 | 监测、质量平衡与检修记录 | emission_identity; source; activity; concentration; flow_rate; duration; composition; calculated_loss | 直接监测，或根据采集的排放源记录计算 | kg | 按适用情况连续、生产周期或检修事件 | 完整报告期 | 每个直接排放源 | 分别计算并报告每项基本流 | 监测报告；检修记录；计算表 |
+| `cp_live_bird_mass` | `live_guinea_fowl_reception` | 活禽接收与处置 | 地磅与批次记录 | lot_id; supplier; origin; arrival_time; gross_mass; tare_mass; accepted_mass; rejected_mass; dead_on_arrival_mass | 经校准地磅或批次秤，并同接收记录核对。按批求和，核对验收与拒收处置 | kg | 每批 | 完整报告期 | 全部代表性接收批次 | 每 1 kg 参考流 | 校准记录；签收单；处置日志 |
+| `cp_process_mass_balance` | 全部屠宰与肉加工过程 | 胴体、肉、器官与中间流 | 生产与称量记录 | batch_id; input_mass; output_mass; product_state; trim_mass; bone_mass; organ_mass; inventory_change | 经校准秤与生产线记录。归一化前核对投入、产出、库存变化和有记录损失 | kg | 每批或每班 | 完整报告期 | 全部代表性生产线 | 每 1 kg 参考流 | 校准；批次单；平衡异常日志 |
+| `cp_energy_records` | 全部过程 | 电力、蒸汽与热水 | 计量表与公用工程记录 | meter_id; timestamp; opening_reading; closing_reading; energy_carrier; generated_amount; transferred_amount | 专用计量表，或从核对后场址总表按有记录因果关系分配。分别汇总具体载体，并核对进口、生产和内部转移 | kWh; MJ | 连续或每账单期 | 完整报告期 | 全部代表性设备与公用工程 | 每 1 kg 参考流 | 仪表校准；账单；核对记录 |
+| `cp_fuel_inventory` | `onsite_energy_generation` | 单一燃料 | 燃料计量、账单与储罐记录 | fuel_identity; quantity; unit; energy_basis; opening_stock; purchases; issues; closing_stock | 对每种燃料进行计量或库存核对。按燃料和声明能量基准分别计算消耗 | MJ | 每次交付及报告期 | 完整报告期 | 全部场内燃烧单元 | 每 1 kg 参考流 | 账单；储罐校准；燃料规格 |
+| `cp_water_balance` | 全部过程 | 工艺水、预冷水与公用工程用水 | 水表记录 | meter_id; source; destination; opening_reading; closing_reading; recirculation; discharge | 专用水表与有记录水平衡。分开外部补充、内部回用与排水 | m3 | 连续或每日 | 完整报告期 | 全部代表性水回路 | 每 1 kg 参考流 | 仪表校准；平衡核对 |
+| `cp_material_inventory` | 适用过程 | 具名加工材料、冰、气体与载冷剂 | 采购与库存记录 | material_identity; concentration; opening_stock; purchases; issues; returns; closing_stock | 材料特定库存核对。每种具体材料分别计算 | kg | 每次领用及报告期 | 完整报告期 | 全部代表性材料 | 每 1 kg 参考流 | 账单；规格；库存记录 |
+| `cp_chemical_inventory` | 清洗与公用工程 | 具名化学品 | 化学品领用与浓度记录 | chemical_identity; formulation; active_fraction; opening_stock; purchases; issues; closing_stock | 物料平衡并换算为纯物质当量。不得跨化学品身份聚合 | kg | 每次领用及报告期 | 完整报告期 | 全部代表性化学品仓储与加药点 | 每 1 kg 参考流 | 安全数据表；浓度检测；库存核对 |
+| `cp_refrigerant_balance` | `prechilling_freezing` | 每种制冷剂与逸散组分 | 设备与检修记录 | equipment_id; refrigerant_identity; blend_composition; opening_stock; purchases; charge; recovery; returns; closing_stock; service_loss | 报告期制冷剂质量平衡。分别计算每种制冷剂投入和每种逸散组分 | kg | 每次检修及报告期 | 完整报告期 | 每个代表性制冷回路 | 每 1 kg 参考流 | 检修账单；钢瓶称量；组成规格 |
+| `cp_packaging_inventory` | `frozen_packaging_storage` | 每种包装材料与边角料 | 物料清单、领用与废料记录 | material_identity; units_issued; unit_mass; returns; scrap_mass; reusable_cycles | 件数乘以核实单件质量并核对库存。每种材料分别计算，并从产品净质量排除包装 | kg | 每生产批次及报告期 | 完整报告期 | 每条代表性包装线 | 每 1 kg 参考流 | 供应商规格；称量检查；领用记录 |
+| `cp_product_release` | 冻结与冷冻交付 | 合格参考产品 | 批次放行记录 | lot_id; net_mass; product_form; bone_status; skin_status; product_temperature; frozen_state; glazing_status; packaging_format; release_decision | 经校准成品秤并审查质量与温度。仅汇总放行净产品；排除不合格及非产品质量 | kg | 每批 | 完整报告期 | 全部参考产品批次 | 每 1 kg 参考流 | 校准；温度日志；放行证明 |
+| `cp_waste_byproduct_records` | 全部过程 | 单一共产品与废物 | 称量交运与处理记录 | stream_identity; container_tare; gross_mass; net_mass; product_or_waste_status; destination; date | 经校准秤或有记录容器质量。每种物理流和状态分开 | kg | 每次转移 | 完整报告期 | 每项声明物流与去向 | 每 1 kg 参考流 | 过磅单；联单；去向证据 |
+| `cp_wastewater_records` | `sanitation_wastewater_management` | 废水、处理输出与水排放 | 流量计与实验室记录 | stream_identity; volume; sample_time; concentration; parameter; treatment_route; sludge_mass; destination | 匹配流量测量与代表性采样。以匹配体积乘浓度计算负荷；核对污泥与外送 | m3; kg | 连续流量与基于风险的采样 | 完整报告期 | 每个排口与处理路线 | 每 1 kg 参考流 | 仪表校准；实验室报告；许可记录 |
+| `cp_air_emissions` | 制冷、包装、废水与能源 | 直接空气排放 | 监测、质量平衡与检修记录 | emission_identity; source; activity; concentration; flow_rate; duration; composition; calculated_loss | 直接监测，或根据采集的排放源记录计算。分别计算并报告每项基本流 | kg | 按适用情况连续、生产周期或检修事件 | 完整报告期 | 每个直接排放源 | 每 1 kg 参考流 | 监测报告；检修记录；计算表 |
 
 ### 计算规则
 

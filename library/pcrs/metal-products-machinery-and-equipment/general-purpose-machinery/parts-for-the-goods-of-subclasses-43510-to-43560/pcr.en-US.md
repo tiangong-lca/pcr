@@ -33,11 +33,11 @@ Complete lifting or handling machines, CPC 43580 buckets, shovels, grabs and gri
 | How much | 1 kg net mass of accepted finished part |
 | How well | Conforming to the declared drawing revision, material grade, tolerance class, treatment state, surface condition, and inspection status |
 | How long or cycle | One production lot represented by the reporting period; no use-stage service life is included |
-| reference_flow_link | The reference flow is the measured net mass of accepted finished parts leaving the producing factory gate |
+| reference_flow_link | `output_finished_lifting_handling_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished lifting and handling equipment part |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Complete lifting or handling machines, CPC 43580 buckets, shovels, grabs and gri
 | Required qualifiers | intended parent-machine family; part name and drawing number/revision; material and alloy grade; net finished mass; manufacturing route; heat-treatment state; coating or surface condition; dimensional or tolerance class; acceptance status; production geography; reporting period; recycled-content claim basis; unpackaged factory-gate state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the measured net mass of accepted finished parts leaving the producing factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ This is the mass of alloy-steel bar stock received for the representative machin
 - Amount rule: measured accepted bar-stock mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input`
@@ -115,7 +117,7 @@ Electricity used by covered cutting, machining, finishing, inspection, and alloc
 - Amount rule: metered or invoiced electricity allocated to the reported lot and converted to MJ with a documented factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_input`
@@ -130,7 +132,7 @@ Oxygen is included only when thermal cutting using supplied industrial oxygen oc
 - Amount rule: supplier-metered or invoiced industrial oxygen consumed by the reported lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part produced with the thermal-cutting route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_industrial_oxygen`
@@ -148,12 +150,14 @@ Oxygen is included only when thermal cutting using supplied industrial oxygen oc
 
 This is the accepted net output mass of the separately supplied part at the declared factory-gate state. Its exact Tiangong product UUID remains unresolved.
 
+Output measurement — measured accepted output mass normalized to 1 kg.
+
 - Selected flow: Finished lifting and handling equipment part
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted output mass normalized to 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_output`
@@ -170,7 +174,7 @@ Clean alloy-steel offcuts and machining chips leaving the foreground process as 
 - Amount rule: measured mass of segregated steel offcuts and chips leaving the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_output`
@@ -193,7 +197,7 @@ Natural gas is recorded only for the declared on-site gas-fired heat-treatment r
 - Amount rule: metered or invoiced gaseous natural gas allocated to the heat-treated production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part receiving on-site gas-fired heat treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas`
@@ -220,7 +224,7 @@ Direct fossil carbon dioxide is included only for natural gas combusted within t
 - Amount rule: measured stack mass or verified site combustion-emissions ledger amount allocated to the heat-treated production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part receiving on-site gas-fired heat treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_fossil_co2`
@@ -241,7 +245,7 @@ Process water is included only when it crosses the site boundary for the declare
 - Amount rule: metered process-water mass allocated to the cleaned production lot, net of documented closed-loop reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part receiving on-site aqueous cleaning
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -270,18 +274,20 @@ Process water is included only when it crosses the site boundary for the declare
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input` | `part_manufacturing` | alloy-steel bar input | purchase, receiving, issue, and return records | material identity; heat/lot; gross issued mass; returned mass; moisture/contamination correction if any | reconcile calibrated scale or verified ERP issue records to the production order | kg | each lot | full reporting period | all covered production lines | sum net issued mass and divide by accepted finished output mass | purchase certificate; material certificate; scale calibration; lot reconciliation |
-| `cp_energy_input` | `part_manufacturing` | purchased electricity | meter and invoice records | opening/closing readings; submeter value; invoice quantity; conversion factor; allocation driver | reconcile site meter, submeters, and invoices; allocate only covered operations | MJ | monthly and each production campaign when submetered | full reporting period | all covered operations and allocated auxiliaries | convert documented source unit to MJ, subtract excluded loads, and divide by accepted output mass | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_industrial_oxygen` | `part_manufacturing` | industrial oxygen input | supplier meter, cylinder, or invoice records | supplied volume; opening/closing stock; returned stock; reference temperature and pressure; allocation driver | reconcile consumption and stock change for thermal cutting | m3 | each lot or delivery cycle | all thermal-cutting campaigns in the reporting period | all applicable thermal-cutting equipment at the producing site | allocate consumed volume to thermally cut accepted output mass | supplier specification; invoice; stock ledger; meter certificate |
+| `cp_material_input` | `part_manufacturing` | alloy-steel bar input | purchase, receiving, issue, and return records | material identity; heat/lot; gross issued mass; returned mass; moisture/contamination correction if any | reconcile calibrated scale or verified ERP issue records to the production order. sum net issued mass and divide by accepted finished output mass | kg | each lot | full reporting period | all covered production lines | per 1 kg reference flow | purchase certificate; material certificate; scale calibration; lot reconciliation |
+| `cp_energy_input` | `part_manufacturing` | purchased electricity | meter and invoice records | opening/closing readings; submeter value; invoice quantity; conversion factor; allocation driver | reconcile site meter, submeters, and invoices; allocate only covered operations. convert documented source unit to MJ, subtract excluded loads, and divide by accepted output mass | MJ | monthly and each production campaign when submetered | full reporting period | all covered operations and allocated auxiliaries | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_industrial_oxygen` | `part_manufacturing` | industrial oxygen input | supplier meter, cylinder, or invoice records | supplied volume; opening/closing stock; returned stock; reference temperature and pressure; allocation driver | reconcile consumption and stock change for thermal cutting. allocate consumed volume to thermally cut accepted output mass | m3 | each lot or delivery cycle | all thermal-cutting campaigns in the reporting period | all applicable thermal-cutting equipment at the producing site | per 1 kg reference flow | supplier specification; invoice; stock ledger; meter certificate |
 | `cp_finished_output` | `part_manufacturing` | accepted finished part output | final inspection and weighing records | part identity; drawing revision; count; unit mass or lot mass; rejected mass; acceptance status | weigh accepted output after final finishing and before transport packaging | kg | each lot | full reporting period | all accepted product in scope | sum accepted net mass; normalize inventory to 1 kg | calibrated scale record; inspection release; lot traceability |
-| `cp_scrap_output` | `part_manufacturing` | post-industrial steel scrap | scrap-bin and dispatch records | alloy family; offcut mass; chip mass; contamination status; destination | weigh segregated offcuts and chips and reconcile with dispatch records | kg | each lot or bin dispatch | full reporting period | all covered machining lines | sum segregated steel scrap and allocate by production order or processed mass | scale calibration; bin identity; recycler receipt; mass-balance reconciliation |
-| `cp_natural_gas` | `onsite_heat_treatment` | gaseous natural gas input | meter and invoice records | meter readings; invoiced volume; reference conditions; allocation driver | reconcile furnace or site meter to invoice and isolate covered heat-treatment campaigns | m3 | each campaign and monthly | all applicable heat-treatment campaigns | all applicable heat-treatment furnaces at the producing site | allocate by metered furnace use or documented heat-treatment load | meter calibration; invoice; furnace log; allocation worksheet |
-| `cp_direct_fossil_co2` | `onsite_heat_treatment` | direct fossil carbon dioxide output | stack measurement or verified emissions ledger | measured CO2 mass or ledger amount; fuel identity; monitoring period; allocation driver | use site measurement or a separately verified facility combustion ledger; do not substitute upstream electricity emissions | kg | each monitoring period | all applicable heat-treatment campaigns | all applicable on-site combustion units serving the covered heat-treatment route | allocate the verified direct emission to covered heat-treatment output | monitoring report; ledger verification; allocation worksheet |
-| `cp_process_water` | `aqueous_cleaning` | process water input | meter, tank, and invoice records | inlet reading; make-up water; recovered water; discharged water; allocation driver | reconcile make-up water to the cleaning line water balance | kg | each lot and monthly | all applicable cleaning campaigns | all applicable aqueous-cleaning lines at the producing site | use net external make-up water and divide by accepted cleaned output mass | meter calibration; water balance; invoice; production log |
+| `cp_scrap_output` | `part_manufacturing` | post-industrial steel scrap | scrap-bin and dispatch records | alloy family; offcut mass; chip mass; contamination status; destination | weigh segregated offcuts and chips and reconcile with dispatch records. sum segregated steel scrap and allocate by production order or processed mass | kg | each lot or bin dispatch | full reporting period | all covered machining lines | per 1 kg reference flow | scale calibration; bin identity; recycler receipt; mass-balance reconciliation |
+| `cp_natural_gas` | `onsite_heat_treatment` | gaseous natural gas input | meter and invoice records | meter readings; invoiced volume; reference conditions; allocation driver | reconcile furnace or site meter to invoice and isolate covered heat-treatment campaigns. allocate by metered furnace use or documented heat-treatment load | m3 | each campaign and monthly | all applicable heat-treatment campaigns | all applicable heat-treatment furnaces at the producing site | per 1 kg reference flow | meter calibration; invoice; furnace log; allocation worksheet |
+| `cp_direct_fossil_co2` | `onsite_heat_treatment` | direct fossil carbon dioxide output | stack measurement or verified emissions ledger | measured CO2 mass or ledger amount; fuel identity; monitoring period; allocation driver | use site measurement or a separately verified facility combustion ledger; do not substitute upstream electricity emissions. allocate the verified direct emission to covered heat-treatment output | kg | each monitoring period | all applicable heat-treatment campaigns | all applicable on-site combustion units serving the covered heat-treatment route | per 1 kg reference flow | monitoring report; ledger verification; allocation worksheet |
+| `cp_process_water` | `aqueous_cleaning` | process water input | meter, tank, and invoice records | inlet reading; make-up water; recovered water; discharged water; allocation driver | reconcile make-up water to the cleaning line water balance. use net external make-up water and divide by accepted cleaned output mass | kg | each lot and monthly | all applicable cleaning campaigns | all applicable aqueous-cleaning lines at the producing site | per 1 kg reference flow | meter calibration; water balance; invoice; production log |
 
 ### Calculation Rules
 

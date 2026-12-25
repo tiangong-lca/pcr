@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 珊瑚及类似产品，软体动物、甲壳动物或棘皮动物的贝壳，以及墨鱼骨 `9d3c928f-f381-4d92-8452-944adaf37906` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -106,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次或报告期计量进料毛质量和净质量，并记录含水率或固含量基准。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：进料质量和接收质量归一化至 1 kg 最终参考产品。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receipt`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在相同含水基准下，用实测进料质量减去实测接收拒收物计算接收质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终参考产品的接收质量。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_source_receipt`
@@ -148,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次计量拒收质量并记录再利用、回收、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终参考产品的拒收质量。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_wastewater`
@@ -167,12 +167,14 @@ sync_with: pcr.en-US.md
 
 对于报告经营者控制的采集或交付活动，使用已通过资格确认的来源材料记录。
 
+原始记录基准　与 1 kg 最终参考产品相关的运输质量。
+
 - 选定流：珊瑚及类似产品，软体动物、甲壳动物或棘皮动物的贝壳，以及墨鱼骨 `9d3c928f-f381-4d92-8452-944adaf37906`
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测装载和交付质量，并声明含水基准和损失。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：与 1 kg 最终参考产品相关的运输质量。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_collection_transport`
@@ -181,12 +183,14 @@ sync_with: pcr.en-US.md
 
 仅当柴油为实际受前景控制的能源载体时使用本行；其他载体应选择其他 Tiangong 流。
 
+原始记录基准　与 1 kg 最终参考产品相关运输服务所用燃料。
+
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位：Mass / kg
 - 数量规则：依据加油、油箱、发票或设备日志记录燃料，并关联到采集或交付路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：与 1 kg 最终参考产品相关运输服务所用燃料。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_collection_transport`
@@ -206,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用直接监测、许可证记录或依据所采集活动数据的批准计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 最终参考产品的直接相互作用或释放。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_releases`
@@ -224,7 +228,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在相同含水基准下，用装载质量减去实测运输损失计算交付质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 最终参考产品的交付质量。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_collection_transport`
@@ -240,7 +244,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或核算装载质量与交付质量之差，排除实测含水变化。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 最终参考产品的损失质量。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_collection_transport`
@@ -259,13 +263,15 @@ sync_with: pcr.en-US.md
 
 本输入是进入适用清洗、脱盐、去除有机残留、干燥或分选步骤的已接收材料。
 
+原始记录基准　每 1 kg 制备材料输出和每 1 kg 最终参考产品的制备投入。
+
 - 选定流：珊瑚及类似产品，软体动物、甲壳动物或棘皮动物的贝壳，以及墨鱼骨 `9d3c928f-f381-4d92-8452-944adaf37906`
 - 流属性/单位：Mass / kg
 - 数量规则：使用实测接收投入质量和含水率或固含量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 制备材料输出和每 1 kg 最终参考产品的制备投入。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_material`
 
@@ -273,13 +279,15 @@ sync_with: pcr.en-US.md
 
 使用淡水、海水、回用水或其他水进行清洗或脱盐时分别记录。
 
+原始记录基准　每吨进入适用清洗步骤的壳料用水，并归一化至每 1 kg 最终参考产品。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg；当体积是原始记录时保留实测 m3
 - 数量规则：使用水表、水箱、发票或批次记录，并区分淡水、海水和回用水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨进入适用清洗步骤的壳料用水，并归一化至每 1 kg 最终参考产品。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_water`
 - 来源：`shell-waste-management-2023`
@@ -297,13 +305,15 @@ sync_with: pcr.en-US.md
 
 记录清洗设备、加热、灭菌、干燥、通风和分选实际使用的电力、热能或燃料。
 
+原始记录基准　每 1 kg 制备材料输出的制备能源。
+
 - 选定流：选择场址和载体特定的 Tiangong 电力、热力或燃料流。
 - 流属性/单位：能量、质量或体积 / 按记录使用 kWh、MJ、kg 或 L
 - 数量规则：使用分表、设备表、燃料、发票或经分配的公用工程记录，并保留载体和地理信息。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 制备材料输出的制备能源。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_energy_and_agents`
 - 来源：`shell-waste-management-2023`
@@ -312,13 +322,15 @@ sync_with: pcr.en-US.md
 
 仅在实际使用时记录洗涤剂、酶、消毒剂、溶剂、酸、碱或其他试剂；形成化学上不同输出的处理不适用本 PCR。
 
+原始记录基准　每 1 kg 制备材料输出的试剂用量。
+
 - 选定流：为所用每种试剂选择实际 Tiangong 产品流。
 - 流属性/单位：质量或体积 / 按记录使用 kg 或 L
 - 数量规则：采用采购、投加或批次配方记录，并保留浓度和回收信息。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 制备材料输出的试剂用量。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_energy_and_agents`
 - 来源：`shell-waste-management-2023`
@@ -339,13 +351,15 @@ sync_with: pcr.en-US.md
 
 本输出是经过适用清洗、脱盐、干燥和分选后、可选粒径减小之前的简单制备材料。
 
+原始记录基准　每 1 kg 最终参考产品的制备输出质量。
+
 - 选定流：珊瑚及类似产品，软体动物、甲壳动物或棘皮动物的贝壳，以及墨鱼骨 `9d3c928f-f381-4d92-8452-944adaf37906`
 - 流属性/单位：Mass / kg
 - 数量规则：按批次计量输出质量和含水率或固含量基准；需要时计算归一化干质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终参考产品的制备输出质量。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_material`
 
@@ -355,13 +369,15 @@ sync_with: pcr.en-US.md
 
 当处理方式不同时，分别记录去除的有机物、沉积物、盐、破碎非产品部分和分选拒收物。
 
+原始记录基准　每 1 kg 制备材料输出及每 1 kg 最终参考产品的残余物质量。
+
 - 选定流：为每种残余物和处理去向选择路线特定 Tiangong 废物流。
 - 流属性/单位：Mass / kg
 - 数量规则：按所声明含水基准计量残余物质量，并记录回收、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 制备材料输出及每 1 kg 最终参考产品的残余物质量。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_wastewater`
 
@@ -369,13 +385,15 @@ sync_with: pcr.en-US.md
 
 在废水或废盐水离开前景过程去往场内处理、场外处理、回用或排放的位置记录。
 
+原始记录基准　每 1 kg 制备材料输出和每 1 kg 最终参考产品的废水量。
+
 - 选定流：选择与废水组成及实际处理或排放去向相匹配的 Tiangong 废物流。
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：使用排放表、水箱记录或有文件依据的水平衡；在实测或法规要求时保留盐度、悬浮固体、有机负荷和处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 制备材料输出和每 1 kg 最终参考产品的废水量。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_wastewater`
 
@@ -385,13 +403,15 @@ sync_with: pcr.en-US.md
 
 对未由废物处理或能源供应过程表示的实测粉尘、挥发性释放、燃烧排放或直接水排放分别实例化行。
 
+原始记录基准　每 1 kg 制备材料输出及每 1 kg 最终参考产品的直接释放。
+
 - 选定流：选择每个适用的 Tiangong 基本流和接收环境介质。
 - 流属性/单位：使用所选 Tiangong 流属性和单位。
 - 数量规则：使用直接监测，或基于采集活动数据和有引用因子的批准计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 制备材料输出及每 1 kg 最终参考产品的直接释放。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_releases`
 
@@ -405,13 +425,15 @@ sync_with: pcr.en-US.md
 
 当清洁材料被破碎、研磨、筛分、过筛或分级为所声明产品形态时使用本输入。
 
+原始记录基准　每 1 kg 合格分级输出的制备投入。
+
 - 选定流：珊瑚及类似产品，软体动物、甲壳动物或棘皮动物的贝壳，以及墨鱼骨 `9d3c928f-f381-4d92-8452-944adaf37906`
 - 流属性/单位：Mass / kg
 - 数量规则：为每次分级作业计量制备投入质量和含水基准。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格分级输出的制备投入。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_and_grading`
 
@@ -419,13 +441,15 @@ sync_with: pcr.en-US.md
 
 记录破碎机、磨机、筛网、除尘和物料搬运实际使用的电力或燃料。
 
+原始记录基准　每 1 kg 合格分级输出的能源。
+
 - 选定流：选择场址和载体特定的 Tiangong 能源流。
 - 流属性/单位：能量、质量或体积 / 按记录使用 kWh、MJ、kg 或 L
 - 数量规则：使用设备表、公用工程表、生产日志或有文件依据的共享能源分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格分级输出的能源。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_and_grading`
 - 来源：`bivalve-shell-valorization-2022`
@@ -446,13 +470,15 @@ sync_with: pcr.en-US.md
 
 本输出保留产品类别身份和质量参考流属性，同时携带最终机械等级。
 
+原始记录基准　传递至最终参考流的合格输出。
+
 - 选定流：珊瑚及类似产品，软体动物、甲壳动物或棘皮动物的贝壳，以及墨鱼骨 `9d3c928f-f381-4d92-8452-944adaf37906`
 - 流属性/单位：Mass / kg
 - 数量规则：按所声明等级和含水基准计量合格输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：传递至最终参考流的合格输出。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_and_grading`
 
@@ -462,13 +488,15 @@ sync_with: pcr.en-US.md
 
 按再利用或处理去向记录规格外细料、超尺寸部分、异物和控制设备收集粉尘。
 
+原始记录基准　每 1 kg 合格分级输出及每 1 kg 最终参考产品的规格外部分。
+
 - 选定流：若内部循环或作为所声明等级销售，使用同类别产品流；否则选择路线特定 Tiangong 废物流。
 - 流属性/单位：Mass / kg
 - 数量规则：计量每个部分，并识别内部循环、共产品销售、回收或废物去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格分级输出及每 1 kg 最终参考产品的规格外部分。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_and_grading`
 
@@ -478,13 +506,15 @@ sync_with: pcr.en-US.md
 
 仅当实测或批准计算的释放跨越环境边界时记录基本流输出；收集粉尘仍属于废物流或可回收产品流。
 
+原始记录基准　每 1 kg 合格分级输出的未捕集颗粒物。
+
 - 选定流：选择与粒径和接收环境介质相匹配的 Tiangong 颗粒物基本流。
 - 流属性/单位：Mass / kg
 - 数量规则：使用烟道或工作场所至环境的监测记录，或带引用计算方法的控制效率记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格分级输出的未捕集颗粒物。
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_releases`
 
@@ -503,7 +533,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在增加包装皮重之前，使用所声明含水基准下的最终批次或批号质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：传递至 1 kg 最终参考产品的产品质量。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_gate_release`
@@ -517,7 +547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用采购、物料清单或包装线记录，并在适用时声明可重复使用容器循环次数。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终参考产品供应或消耗的包装材料。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_gate_release`
@@ -526,12 +556,14 @@ sync_with: pcr.en-US.md
 
 在实际发生时记录出厂搬运、通风、湿度控制、储存和包装能源。
 
+原始记录基准　每 1 kg 最终参考产品的能源。
+
 - 选定流：选择场址和载体特定的 Tiangong 能源流。
 - 流属性/单位：能量、质量或体积 / 按记录使用 kWh、MJ、kg 或 L
 - 数量规则：使用电表、设备日志或在所声明储存时长内有文件依据的共享公用工程分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终参考产品的能源。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_gate_release`
@@ -552,12 +584,14 @@ sync_with: pcr.en-US.md
 
 这是完成最终质量、含水率、等级、来源证明、包装和质量检查后的参考输出。
 
+产出计量　将定量参考设为 1 kg，并保留实测批次或报告期输出作为归一化分母。
+
 - 选定流：珊瑚及类似产品，软体动物、甲壳动物或棘皮动物的贝壳，以及墨鱼骨 `9d3c928f-f381-4d92-8452-944adaf37906`
 - 流属性/单位：Mass / kg
-- 数量规则：将定量参考设为 1 kg，并保留实测批次或报告期输出作为归一化分母。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 所声明出厂产品。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -572,7 +606,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用报告期废物票据、数量或物料平衡记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终参考产品的废物质量。
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_wastewater`
@@ -597,15 +631,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_receipt` | `source_qualification_and_receipt` | 来源、接收材料和接收拒收物 | 批次接收与来源证明记录 | 供应商或采集 ID；分类单元或材料族；来源路线和地理；先前产品或废物状态；适用的许可证或 CITES 引用；毛质量和净质量；含水率或固含量；拒收质量和去向 | 地磅、校准秤、供应商文件、采集日志、检验和许可证检查 | kg；质量分数 | 每批次或批号 | 数据集期间代表的全部批次 | 每个纳入来源和接收场址 | 仅在统一含水基准后汇总质量；保留来源级记录 | 秤校准；供应商文件；检验记录；适用许可证或 CITES 证据 |
-| `cp_collection_transport` | `controlled_collection_and_delivery` | 材料移动、燃料和损失 | 行程、船舶或设备活动日志 | 路线；方式；起点和终点；装载和交付质量；距离；燃料或能源；载荷率；空驶；损失质量 | 行程日志、GPS 或路线记录、燃料记录、发票和接收核验 | kg；km；tkm；kWh；MJ；L | 每次受控行程或作业 | 数据集代表的全部受控采集和交付 | 每条受控路线和车辆或船舶类别 | 按行程计算质量-距离；汇总燃料和损失；归一化至接收材料和最终产品 | 路线证据；燃料发票；计量记录；装载票据 |
-| `cp_preparation_material` | `cleaning_drying_and_sorting` | 材料投入和制备输出 | 批次生产和含水记录 | 投入质量；输出质量；含水率或固含量；材料族；清洗路线；干燥路线；等级；时间戳 | 校准秤、含水试验、批次单和生产日志 | kg；质量分数 | 每个制备批次 | 包括正常路线变化的代表性运营期 | 每条制备线和材料族 | 合并批次前计算干质量；报告加权含水率和总输出 | 秤和含水方法记录；批次核算 |
-| `cp_preparation_water` | `cleaning_drying_and_sorting` | 淡水、海水、回用水和废水 | 计量或批次用水记录 | 水源；表计起止；水箱补充；回用体积；排放体积；盐度；要求时的悬浮固体或有机负荷 | 校准水表、水箱记录、发票或有文件依据的水平衡 | kg 或 m3 | 每批次或表计区间 | 与制备生产相同期间 | 每个水源和制备线 | 分开保留水源；按水源汇总并归一化至制备和最终产品 | 水表校准；发票；实验室或排放记录 |
-| `cp_preparation_energy_and_agents` | `cleaning_drying_and_sorting` | 能源载体和清洗试剂 | 计量、发票、燃料和投加记录 | 载体或试剂；Tiangong 流；数量；单位；浓度；设备；批次或期间；回收 | 分表、公用工程账单、燃料日志、采购记录和投加系统 | kWh；MJ；kg；L | 每批次或账单区间 | 与制备生产相同期间 | 每条过程线和公用工程或试剂 | 优先直接计量；否则使用有文件依据的因果驱动因素分配共享用量 | 计量校准；发票；投加日志；分配记录 |
-| `cp_waste_and_wastewater` | `source_qualification_and_receipt`; `cleaning_drying_and_sorting`; `packaging_storage_and_gate_release` | 固体拒收物、残余物、废水和包装废物 | 废物票据、排放或内部回收记录 | 废物身份；质量或体积；含水率；来源过程；内部循环；运输方；处理或排放去向 | 秤、容器计数、转移联单、排放表、实验室记录或核算平衡 | kg 或 m3 | 每次运输、排放或报告区间 | 与关联生产相同期间 | 每个前景废物和废水去向 | 分开保留去向和处理路线；汇总经核验记录后归一化 | 废物联单；处理收据；排放许可或试验；平衡核算 |
-| `cp_size_reduction_and_grading` | `size_reduction_and_grading` | 材料、能源、等级、规格外部分和收集粉尘 | 作业生产和设备记录 | 投入与输出质量；含水率；目标粒径；筛分结果；设备时间；能源；循环料；规格外和粉尘质量 | 秤、筛分分析、设备表和生产日志 | kg；mm 或 µm；kWh；MJ | 每次作业 | 数据集代表的全部作业 | 每条线、材料族和等级 | 核算等级部分和循环料；按因果设备记录分配共享能源 | 秤、筛网和计量校准；作业平衡 |
-| `cp_packaging_and_gate_release` | `packaging_storage_and_gate_release` | 最终产品、包装、储存和出厂输出 | 批号、物料清单、公用工程和发运记录 | 产品质量和含水率；包装材料和质量；重复使用次数；储存时长；储存能源；发运 ID | 最终秤、包装 BOM、库存、计量表和发运文件 | kg；item；day；kWh；MJ | 每批号和公用工程区间 | 与最终生产相同期间 | 每种包装形式和储存条件 | 将包装和分配的储存能源归一化至发运参考产品 | 最终秤核验；BOM；计量和发运记录 |
-| `cp_direct_releases` | `controlled_collection_and_delivery`; `cleaning_drying_and_sorting`; `size_reduction_and_grading` | 直接资源使用和基本流释放 | 监测、许可证或计算记录 | 流 UUID；环境介质；实测浓度或数量；气体或水体积；采样期；因子及来源；控制效率 | 直接监测或依据采集活动数据的批准计算 | 所选 Tiangong 参考单位 | 每次监测或规定报告区间 | 与产生过程相同期间 | 每个受控排放点或采集区域 | 在期间内积分实测值；避免与供应或处理数据集重复 | 校准；实验室样品链；许可证报告；有引用的因子和公式 |
+| `cp_source_receipt` | `source_qualification_and_receipt` | 来源、接收材料和接收拒收物 | 批次接收与来源证明记录 | 供应商或采集 ID；分类单元或材料族；来源路线和地理；先前产品或废物状态；适用的许可证或 CITES 引用；毛质量和净质量；含水率或固含量；拒收质量和去向 | 地磅、校准秤、供应商文件、采集日志、检验和许可证检查。仅在统一含水基准后汇总质量；保留来源级记录 | kg；质量分数 | 每批次或批号 | 数据集期间代表的全部批次 | 每个纳入来源和接收场址 | 每 1 kg 参考流 | 秤校准；供应商文件；检验记录；适用许可证或 CITES 证据 |
+| `cp_collection_transport` | `controlled_collection_and_delivery` | 材料移动、燃料和损失 | 行程、船舶或设备活动日志 | 路线；方式；起点和终点；装载和交付质量；距离；燃料或能源；载荷率；空驶；损失质量 | 行程日志、GPS 或路线记录、燃料记录、发票和接收核验。按行程计算质量-距离；汇总燃料和损失；归一化至接收材料和最终产品 | kg；km；tkm；kWh；MJ；L | 每次受控行程或作业 | 数据集代表的全部受控采集和交付 | 每条受控路线和车辆或船舶类别 | 每 1 kg 参考流 | 路线证据；燃料发票；计量记录；装载票据 |
+| `cp_preparation_material` | `cleaning_drying_and_sorting` | 材料投入和制备输出 | 批次生产和含水记录 | 投入质量；输出质量；含水率或固含量；材料族；清洗路线；干燥路线；等级；时间戳 | 校准秤、含水试验、批次单和生产日志。合并批次前计算干质量；报告加权含水率和总输出 | kg；质量分数 | 每个制备批次 | 包括正常路线变化的代表性运营期 | 每条制备线和材料族 | 每 1 kg 参考流 | 秤和含水方法记录；批次核算 |
+| `cp_preparation_water` | `cleaning_drying_and_sorting` | 淡水、海水、回用水和废水 | 计量或批次用水记录 | 水源；表计起止；水箱补充；回用体积；排放体积；盐度；要求时的悬浮固体或有机负荷 | 校准水表、水箱记录、发票或有文件依据的水平衡。分开保留水源；按水源汇总并归一化至制备和最终产品 | kg 或 m3 | 每批次或表计区间 | 与制备生产相同期间 | 每个水源和制备线 | 每 1 kg 参考流 | 水表校准；发票；实验室或排放记录 |
+| `cp_preparation_energy_and_agents` | `cleaning_drying_and_sorting` | 能源载体和清洗试剂 | 计量、发票、燃料和投加记录 | 载体或试剂；Tiangong 流；数量；单位；浓度；设备；批次或期间；回收 | 分表、公用工程账单、燃料日志、采购记录和投加系统。优先直接计量；否则使用有文件依据的因果驱动因素分配共享用量 | kWh；MJ；kg；L | 每批次或账单区间 | 与制备生产相同期间 | 每条过程线和公用工程或试剂 | 每 1 kg 参考流 | 计量校准；发票；投加日志；分配记录 |
+| `cp_waste_and_wastewater` | `source_qualification_and_receipt`; `cleaning_drying_and_sorting`; `packaging_storage_and_gate_release` | 固体拒收物、残余物、废水和包装废物 | 废物票据、排放或内部回收记录 | 废物身份；质量或体积；含水率；来源过程；内部循环；运输方；处理或排放去向 | 秤、容器计数、转移联单、排放表、实验室记录或核算平衡。分开保留去向和处理路线；汇总经核验记录后归一化 | kg 或 m3 | 每次运输、排放或报告区间 | 与关联生产相同期间 | 每个前景废物和废水去向 | 每 1 kg 参考流 | 废物联单；处理收据；排放许可或试验；平衡核算 |
+| `cp_size_reduction_and_grading` | `size_reduction_and_grading` | 材料、能源、等级、规格外部分和收集粉尘 | 作业生产和设备记录 | 投入与输出质量；含水率；目标粒径；筛分结果；设备时间；能源；循环料；规格外和粉尘质量 | 秤、筛分分析、设备表和生产日志。核算等级部分和循环料；按因果设备记录分配共享能源 | kg；mm 或 µm；kWh；MJ | 每次作业 | 数据集代表的全部作业 | 每条线、材料族和等级 | 每 1 kg 参考流 | 秤、筛网和计量校准；作业平衡 |
+| `cp_packaging_and_gate_release` | `packaging_storage_and_gate_release` | 最终产品、包装、储存和出厂输出 | 批号、物料清单、公用工程和发运记录 | 产品质量和含水率；包装材料和质量；重复使用次数；储存时长；储存能源；发运 ID | 最终秤、包装 BOM、库存、计量表和发运文件。将包装和分配的储存能源归一化至发运参考产品 | kg；item；day；kWh；MJ | 每批号和公用工程区间 | 与最终生产相同期间 | 每种包装形式和储存条件 | 每 1 kg 参考流 | 最终秤核验；BOM；计量和发运记录 |
+| `cp_direct_releases` | `controlled_collection_and_delivery`; `cleaning_drying_and_sorting`; `size_reduction_and_grading` | 直接资源使用和基本流释放 | 监测、许可证或计算记录 | 流 UUID；环境介质；实测浓度或数量；气体或水体积；采样期；因子及来源；控制效率 | 直接监测或依据采集活动数据的批准计算。在期间内积分实测值；避免与供应或处理数据集重复 | 所选 Tiangong 参考单位 | 每次监测或规定报告区间 | 与产生过程相同期间 | 每个受控排放点或采集区域 | 每 1 kg 参考流 | 校准；实验室样品链；许可证报告；有引用的因子和公式 |
 
 ### 计算规则
 
@@ -617,6 +651,7 @@ sync_with: pcr.en-US.md
 | `calc_transport_service` | 受控采集和交付 | 运输服务 = 运输吨数 × 路线公里数；纳入空驶时单独建模 | 行程质量；路线距离；空驶处理 | tkm |  |
 | `calc_material_balance` | 接收、制备和分级 | 将干材料投入及实测添加固体与干产品、共产品、废物、收集粉尘和废水实测固体进行核算；报告未闭合差值和所用接受阈值。 | 干投入；干输出；残余物；废水固体；收集粉尘 | 质量平衡结果和闭合差值 |  |
 | `calc_shared_utility` | 共享计量或公用工程 | 仅使用所声明的因果驱动因素分配共享公用工程；保留公用工程总量、驱动因素总量和分配份额。 | 公用工程总量；过程驱动因素；驱动因素总量 | 分配至过程的公用工程 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

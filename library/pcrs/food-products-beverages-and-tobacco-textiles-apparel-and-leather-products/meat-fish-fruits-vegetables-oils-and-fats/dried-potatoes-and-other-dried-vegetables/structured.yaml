@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of dried product, excluding packaging"
   how_well: "Vegetable identity, product form, finished-product moisture value and wet/dry measurement basis, pretreatment, drying route and technology, and packaging state are declared; the product meets the applicable commercial and food-safety specification"
   how_long_or_cycle: "One production lot delivered at the manufacturer gate; no use duration is assigned to this intermediate product"
-  reference_flow_link: "The functional unit is realized by exactly 1 kg of the reference product flow at the declared finished-product moisture"
+  reference_flow_link: "dried_vegetables_reference_product"
 system_boundary:
   rules:
     - rule_id: sb_factory_gate
@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative datasets for vegetable production, transport, water, energy carriers, pretreatment aids, packaging materials, and waste treatment as applicable; document geography, technology, time, and any proxy"
   disclosure: "Declare vegetable identity and form, incoming and final moisture values and bases, pretreatment, the single drying route and technology, drying medium/direct-contact status, product yield, packaging state, allocation choices, exclusions, and data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg net dried product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Dried Vegetables"
     uuid: "dc43358a-8159-496d-b2e9-a30c8fb3e38a"
@@ -130,14 +130,14 @@ process_inventory:
           name: "Product-specific fresh or succulent potato or vegetable flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the actual potato or vegetable entering the facility, including its identity, origin, received form, incoming moisture basis, and any prior treatment."
+          description: "Record the actual potato or vegetable entering the facility, including its identity, origin, received form, incoming moisture basis, and any prior treatment. Source basis — per kg prepared wet vegetable sent to drying."
           amount:
             expression: "measured net received mass allocated to the production lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared wet vegetable sent to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_raw_material
@@ -148,14 +148,14 @@ process_inventory:
           name: "Process water appropriate to the site supply"
           flow_type: "product"
           property_unit: "Volume or Mass / m3 or kg"
-          description: "Record water crossing the process boundary for washing, conveying, blanching, cooling, or other declared preparation; separate reused water and make-up water where material."
+          description: "Record water crossing the process boundary for washing, conveying, blanching, cooling, or other declared preparation; separate reused water and make-up water where material. Source basis — per kg prepared wet vegetable sent to drying."
           amount:
             expression: "metered or batch-record water supplied, net of documented internal recirculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared wet vegetable sent to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_inputs
@@ -167,14 +167,14 @@ process_inventory:
           name: "Substance-specific product flow selected for the actual pretreatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each declared peeling aid, anti-browning agent, firming agent, preservative, or other processing aid separately when used; do not assume a treatment applies to all vegetables."
+          description: "Record each declared peeling aid, anti-browning agent, firming agent, preservative, or other processing aid separately when used; do not assume a treatment applies to all vegetables. Source basis — per kg prepared wet vegetable sent to drying."
           amount:
             expression: "measured issue or batch recipe amount for each substance"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared wet vegetable sent to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_inputs
@@ -192,14 +192,14 @@ process_inventory:
           name: "Product-specific prepared wet vegetable flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Calculate the mass transferred to the declared dryer after sorting and pretreatment, with identity, form, pretreatment, and measured moisture basis retained."
+          description: "Calculate the mass transferred to the declared dryer after sorting and pretreatment, with identity, form, pretreatment, and measured moisture basis retained. Source basis — per kg prepared wet vegetable sent to drying."
           amount:
             expression: "measured transfer mass or calculated input less measured removals"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared wet vegetable sent to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_raw_material
@@ -212,14 +212,14 @@ process_inventory:
           name: "Destination-specific biogenic residue or waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record soil-bearing rejects, peel, trimmings, damaged material, and other removed vegetable fractions by actual destination and regulatory classification."
+          description: "Record soil-bearing rejects, peel, trimmings, damaged material, and other removed vegetable fractions by actual destination and regulatory classification. Source basis — per kg prepared wet vegetable sent to drying."
           amount:
             expression: "measured residue mass by destination or a disclosed lot mass-balance residual"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared wet vegetable sent to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_raw_material
@@ -231,14 +231,14 @@ process_inventory:
           name: "Site-specific wastewater flow to the actual treatment route"
           flow_type: "waste"
           property_unit: "Volume or Mass / m3 or kg"
-          description: "Record wastewater leaving the foreground process, including treatment destination and materially altered characteristics where available."
+          description: "Record wastewater leaving the foreground process, including treatment destination and materially altered characteristics where available. Source basis — per kg prepared wet vegetable sent to drying."
           amount:
             expression: "metered discharge or calculated water input less documented retained, evaporated, and recirculated water"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared wet vegetable sent to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_preparation_inputs
@@ -256,14 +256,14 @@ process_inventory:
           name: "Product-specific prepared wet vegetable flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the prepared vegetable entering the selected dryer, preserving vegetable identity, product form, pretreatment, feed moisture value, and moisture basis."
+          description: "Record the prepared vegetable entering the selected dryer, preserving vegetable identity, product form, pretreatment, feed moisture value, and moisture basis. Source basis — per kg dried vegetable leaving the dryer."
           amount:
             expression: "measured dryer feed mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dried vegetable leaving the dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_route
@@ -274,14 +274,14 @@ process_inventory:
           name: "Geography- and voltage-specific electricity supply"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for the declared dryer and its integral fans, pumps, vacuum, refrigeration, controls, and material handling; allocate shared meters transparently."
+          description: "Record metered electricity for the declared dryer and its integral fans, pumps, vacuum, refrigeration, controls, and material handling; allocate shared meters transparently. Source basis — per kg dried vegetable leaving the dryer."
           amount:
             expression: "metered electricity or documented engineering allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried vegetable leaving the dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_route
@@ -293,14 +293,14 @@ process_inventory:
           name: "Carrier-specific purchased heat or fuel flow"
           flow_type: "product"
           property_unit: "Energy, Mass, or Volume / MJ, kWh, kg, or m3 as metered"
-          description: "Record purchased heat and each fuel separately when used by the declared route. State whether combustion is on site and whether combustion gases contact the product."
+          description: "Record purchased heat and each fuel separately when used by the declared route. State whether combustion is on site and whether combustion gases contact the product. Source basis — per kg dried vegetable leaving the dryer."
           amount:
             expression: "metered delivery or consumption for the production lot, separately by carrier"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried vegetable leaving the dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_route
@@ -319,14 +319,14 @@ process_inventory:
           name: "Product-specific dried vegetable intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record dried output mass and measured moisture at dryer discharge. The record remains specific to the declared route and is not averaged with another technology."
+          description: "Record dried output mass and measured moisture at dryer discharge. The record remains specific to the declared route and is not averaged with another technology. Source basis — per kg dried vegetable leaving the dryer."
           amount:
             expression: "measured net dryer output at measured moisture"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried vegetable leaving the dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_route
@@ -339,14 +339,14 @@ process_inventory:
           name: "Destination-specific dried vegetable residue or waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record scorched, contaminated, spilled, or otherwise off-specification dried material by actual recovery or treatment destination."
+          description: "Record scorched, contaminated, spilled, or otherwise off-specification dried material by actual recovery or treatment destination. Source basis — per kg dried vegetable leaving the dryer."
           amount:
             expression: "measured mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dried vegetable leaving the dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_route
@@ -358,14 +358,14 @@ process_inventory:
           name: "Substance-specific elementary emission flow"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "When fuel is combusted on site, record each relevant elementary emission separately from measured fuel use and a documented current factor or direct measurement; do not double count emissions embedded in a purchased-energy dataset."
+          description: "When fuel is combusted on site, record each relevant elementary emission separately from measured fuel use and a documented current factor or direct measurement; do not double count emissions embedded in a purchased-energy dataset. Source basis — per kg dried vegetable leaving the dryer."
           amount:
             expression: "direct measurement or measured fuel consumption multiplied by a disclosed applicable emission factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried vegetable leaving the dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_route
@@ -387,7 +387,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net factory-gate dried product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -405,7 +405,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net factory-gate dried product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -424,7 +424,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net factory-gate dried product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -444,13 +444,13 @@ process_inventory:
           flow_ref:
             uuid: "dc43358a-8159-496d-b2e9-a30c8fb3e38a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Report exactly 1 kg net dried vegetable at the declared finished-product moisture and with all required qualifiers. Packaging mass is not part of the reference amount."
+          description: "Report exactly 1 kg net dried vegetable at the declared finished-product moisture and with all required qualifiers. Packaging mass is not part of the reference amount. Output measurement — fixed reference output of 1 kg net dried product."
           amount:
-            expression: "fixed reference output of 1 kg net dried product"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net factory-gate dried product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -468,7 +468,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net factory-gate dried product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -505,48 +505,48 @@ dataset_production:
       flow_role: "Vegetable receipt, transfer, rejects, and identity"
       record_type: "Lot receipt, weighbridge, scale, moisture test, and disposition records"
       raw_fields: "vegetable identity; origin; received form; received mass; incoming moisture value; moisture basis; rejected mass; prepared transfer mass; dates; lot id"
-      collection_method: "Reconcile calibrated mass records and representative moisture tests to each production lot"
+      collection_method: "Reconcile calibrated mass records and representative moisture tests to each production lot. Sum masses by lot; calculate mass-weighted moisture only among records with the same basis; normalize to prepared output"
       unit: "kg; % or kg water/kg material"
       frequency: "Each lot, with moisture sampling appropriate to within-lot variability"
       temporal_coverage: "Representative production period, normally at least 12 consecutive months or a justified shorter campaign"
       site_scope: "Each facility and product identity"
-      aggregation_rule: "Sum masses by lot; calculate mass-weighted moisture only among records with the same basis; normalize to prepared output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; sampling plan; laboratory method; lot reconciliation; origin and identity records"
     - protocol_id: cp_preparation_inputs
       process_id: "raw_preparation"
       flow_role: "Water, pretreatment inputs, and wastewater"
       record_type: "Meter, batch sheet, recipe, purchasing, and discharge records"
       raw_fields: "water make-up; recirculation; discharge; each aid identity and mass; operating time; treated mass; wastewater destination"
-      collection_method: "Prefer dedicated meters and verified batch issues; document shared-meter allocation"
+      collection_method: "Prefer dedicated meters and verified batch issues; document shared-meter allocation. Subtract documented internal recirculation only once; aggregate each material separately and normalize to prepared output"
       unit: "m3; kg; h"
       frequency: "Each lot or meter interval linked to production"
       temporal_coverage: "Same period as represented production"
       site_scope: "Each preparation line and facility"
-      aggregation_rule: "Subtract documented internal recirculation only once; aggregate each material separately and normalize to prepared output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter checks; batch sheets; formulation approval; invoices; discharge records"
     - protocol_id: cp_drying_route
       process_id: "declared_drying"
       flow_role: "Route identity, feed/output, moisture, energy, rejects, and direct emissions"
       record_type: "Dryer batch, control-system, meter, fuel, laboratory, and maintenance records"
       raw_fields: "route; equipment; feed mass and moisture basis; output mass and moisture basis; electricity; purchased heat; fuel by carrier; direct-contact status; time; temperature/pressure as relevant; rejects; emission measurement or factor reference"
-      collection_method: "Use calibrated meters and representative moisture sampling; retain route configuration and factor provenance"
+      collection_method: "Use calibrated meters and representative moisture sampling; retain route configuration and factor provenance. Reconcile feed dry solids and output; aggregate each carrier separately; normalize to measured dryer output at declared moisture"
       unit: "kg; % or kg water/kg material; kWh; MJ; fuel unit; h; process-condition unit"
       frequency: "Each lot or meter interval linked to one route"
       temporal_coverage: "Route-representative production period, normally at least 12 consecutive months or a justified seasonal campaign"
       site_scope: "Each dryer and facility; never pool incompatible technologies without separate datasets"
-      aggregation_rule: "Reconcile feed dry solids and output; aggregate each carrier separately; normalize to measured dryer output at declared moisture"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; lab method; control-system export; fuel invoices; route diagram; maintenance and factor records"
     - protocol_id: cp_finishing_packaging
       process_id: "finishing_packaging"
       flow_role: "Net product, packaging, electricity, and finishing wastes"
       record_type: "Packing, scale, bill-of-material, meter, quality-release, and waste records"
       raw_fields: "product identity; route link; input and net output mass; final moisture and basis; form; package format; each packaging mass; electricity; rejects; scrap destination; lot id"
-      collection_method: "Reconcile calibrated net-content and packaging records to released lots"
+      collection_method: "Reconcile calibrated net-content and packaging records to released lots. Sum released net product excluding packaging; keep packaging materials and waste destinations separate; normalize to 1 kg net product"
       unit: "kg; % or kg water/kg material; kWh"
       frequency: "Each released lot or meter interval"
       temporal_coverage: "Same period as represented production"
       site_scope: "Each finishing or packaging line and facility"
-      aggregation_rule: "Sum released net product excluding packaging; keep packaging materials and waste destinations separate; normalize to 1 kg net product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; bill of materials; quality certificate; packaging specification; meter and waste records"
   calculation_rules:
     - id: calc_reference_normalization
@@ -597,6 +597,15 @@ dataset_production:
       output: "substance-specific elementary emission per reference flow"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_route
       applies_to: "All represented production"
@@ -676,19 +685,19 @@ data_sources:
     used_for: "Functional/reference unit; system-boundary completeness; route datasets and production mixes; multi-functionality hierarchy; data collection, quality, and reporting"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:501a1d5df0e5b8a3ce180a6d9527a0a4e1d0be491c9ca47d499892b61004380b"
+  source_sha256: "sha256:f6b95a4e7973951b73503f672b6f269256d629d3820fda224d85dda5472cb3b3"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6341"
+    - unit_id: "normative_6418"
       family: "system_boundary"
       span:
         start:
-          offset: 6341
-          line: 60
+          offset: 6418
+          line: 64
           column: 1
         end:
-          offset: 9200
-          line: 80
+          offset: 9277
+          line: 84
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified fresh or otherwise succulent potatoes or vegetables received at the dehydration facility, with origin, product form, incoming moisture basis, prior preservation or pretreatment, and transport-to-gate status declared |\n| starting_condition_role | Foreground gate input; cultivation, harvest, and transport before facility receipt are represented by linked upstream datasets when the study extends upstream |\n| product_classification_scope | CPC 3.0 `21393`; methodology applies only when product identity and preservation by drying are consistent with the covered-products statement |\n| recursive_input_rule | An incoming dried vegetable already within this PCR category is recorded as a technosphere product input with its own upstream dataset and declared moisture and route; its earlier drying is not repeated inside the receiving process |\n| upstream_dataset_requirement | Link representative datasets for vegetable production, transport, water, energy carriers, pretreatment aids, packaging materials, and waste treatment as applicable; document geography, technology, time, and any proxy |\n| disclosure | Declare vegetable identity and form, incoming and final moisture values and bases, pretreatment, the single drying route and technology, drying medium/direct-contact status, product yield, packaging state, allocation choices, exclusions, and data gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_factory_gate` | Foreground unit process | Include receipt and storage at the facility, inspection/sorting, applicable washing and pretreatment, the declared drying route, cooling/equilibration, finishing, packaging where supplied, on-site utilities, wastes, wastewater, and direct emissions through the manufacturer gate. | `codex-cxc-5-1971`; `eu-pef-2021-2279` |\n| `sb_route_exclusivity` | Drying route | Model exactly one declared technology configuration per unit-process dataset. If a market or production mix is needed, keep route datasets separate and combine them only in a higher-level mix with documented mass shares and reference periods. | `codex-cxc-5-1971` |\n| `sb_upstream_linkage` | Linked lifecycle model | For cradle-to-gate or broader results, connect upstream vegetable production and all relevant supplied materials, energy, water, transport, packaging, and waste-treatment datasets; justify and disclose any exclusion. | `eu-pef-2021-2279` |\n| `sb_direct_contact` | Drying medium and direct-contact heating | Identify whether combustion gas or another drying medium contacts the food. Include consumed fuel and relevant direct emissions in the foreground where combustion occurs on site, and disclose product-contact controls. | `codex-cxc-5-1971`; `eu-pef-2021-2279` |\n\n"
       headings:
@@ -707,12 +716,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6341
-              line: 60
+              offset: 6418
+              line: 64
               column: 1
             end:
-              offset: 6362
-              line: 60
+              offset: 6439
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -727,16 +736,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23914"
+    - unit_id: "normative_24431"
       family: "allocation"
       span:
         start:
-          offset: 23914
-          line: 391
+          offset: 24431
+          line: 421
           column: 1
         end:
-          offset: 25298
-          line: 400
+          offset: 25815
+          line: 430
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | Shared processes and multiple outputs | First avoid allocation by sub-metering, subdividing the process, or keeping vegetable identities, product grades, and drying routes in separate unit processes. | `eu-pef-2021-2279` |\n| `alloc_physical` | Unavoidable joint production with a defensible physical relationship | If subdivision or system expansion cannot be applied, allocate according to the physical relationship that reflects how inputs and burdens change with the outputs, such as dry-solids mass or another documented causal parameter; do not select a basis only because data are convenient. | `eu-pef-2021-2279` |\n| `alloc_other_relationship` | Unavoidable joint production without a defensible physical relationship | If no physical relationship can be established, use another documented relationship, such as economic value, with contemporaneous prices, reference period, calculation, and sensitivity disclosed. | `eu-pef-2021-2279` |\n| `alloc_residues` | Rejects, by-products, recovered material, and wastes | Classify each output consistently with its actual destination. Do not assign zero burden or a credit merely from its name; document any burden split, substitution, treatment, and avoided-product assumption. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -755,12 +764,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23914
-              line: 391
+              offset: 24431
+              line: 421
               column: 1
             end:
-              offset: 23954
-              line: 391
+              offset: 24471
+              line: 421
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -775,16 +784,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33439"
+    - unit_id: "normative_34595"
       family: "validation"
       span:
         start:
-          offset: 33439
-          line: 433
+          offset: 34595
+          line: 464
           column: 1
         end:
-          offset: 35578
-          line: 445
+          offset: 36734
+          line: 476
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | Reference flow | The output shall use Dried Vegetables `dc43358a-8159-496d-b2e9-a30c8fb3e38a`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, normalized to exactly 1 kg net product excluding packaging. |  |\n| `val_required_qualifiers` | Product and dataset metadata | Reject conformance when vegetable identity, product form, incoming and final moisture values and bases, pretreatment, drying route/technology, packaging state, or net-mass basis is missing. | `codex-cxc-5-1971` |\n| `val_route_exclusivity` | Process map | Confirm that the unit-process inventory represents one declared route. A higher-level mix is acceptable only when route datasets remain separate and documented shares sum to 1 for a common specification and period. | `codex-cxc-5-1971`; `eu-pef-2021-2279` |\n| `val_mass_balance` | Foreground inventory | Confirm that input vegetable mass and dry solids reconcile with net product, removed water, rejects, samples, and other losses; report the unexplained residual and its investigation. |  |\n| `val_inventory_completeness` | Foreground and linked inventory | Confirm coverage of applicable water, pretreatment materials, electricity, heat and fuels by carrier, packaging, rejects, wastewater, direct emissions, upstream links, and waste destinations without double counting. | `eu-pef-2021-2279` |\n| `val_codex_controls` | Processing and storage records | Confirm that the dataset declares applicable sorting, washing/preparation, drying-medium contact, finished-product moisture control, packaging protection, and storage humidity controls; absence from the physical process must be explicit rather than silently assumed. | `codex-cxc-5-1971` |\n| `val_data_quality` | Dataset evidence | Confirm temporal, geographic, technological, and measurement representativeness, record calibration and sampling evidence, disclose proxies and exclusions, and identify the trigger for replacing any `reasoned_estimate`. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -803,12 +812,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33439
-              line: 433
+              offset: 34595
+              line: 464
               column: 1
             end:
-              offset: 33461
-              line: 433
+              offset: 34617
+              line: 464
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -827,246 +836,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6341"
+      unit_id: "normative_6418"
       source_span:
         start:
-          offset: 7901
-          line: 75
+          offset: 7978
+          line: 79
           column: 1
         end:
-          offset: 8271
-          line: 75
+          offset: 8348
+          line: 79
           column: 371
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_6341"
+      unit_id: "normative_6418"
       source_span:
         start:
-          offset: 8272
-          line: 76
+          offset: 8349
+          line: 80
           column: 1
         end:
-          offset: 8579
-          line: 76
+          offset: 8656
+          line: 80
           column: 308
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_upstream_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_6341"
+      unit_id: "normative_6418"
       source_span:
         start:
-          offset: 8580
-          line: 77
+          offset: 8657
+          line: 81
           column: 1
         end:
-          offset: 8870
-          line: 77
+          offset: 8947
+          line: 81
           column: 291
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_direct_contact"
       identity_kind: "explicit"
-      unit_id: "normative_6341"
+      unit_id: "normative_6418"
       source_span:
         start:
-          offset: 8871
-          line: 78
+          offset: 8948
+          line: 82
           column: 1
         end:
-          offset: 9198
-          line: 78
+          offset: 9275
+          line: 82
           column: 328
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_23914"
+      unit_id: "normative_24431"
       source_span:
         start:
-          offset: 24027
-          line: 395
+          offset: 24544
+          line: 425
           column: 1
         end:
-          offset: 24267
-          line: 395
+          offset: 24784
+          line: 425
           column: 241
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_23914"
+      unit_id: "normative_24431"
       source_span:
         start:
-          offset: 24268
-          line: 396
+          offset: 24785
+          line: 426
           column: 1
         end:
-          offset: 24666
-          line: 396
+          offset: 25183
+          line: 426
           column: 399
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_23914"
+      unit_id: "normative_24431"
       source_span:
         start:
-          offset: 24667
-          line: 397
+          offset: 25184
+          line: 427
           column: 1
         end:
-          offset: 24990
-          line: 397
+          offset: 25507
+          line: 427
           column: 324
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_residues"
       identity_kind: "explicit"
-      unit_id: "normative_23914"
+      unit_id: "normative_24431"
       source_span:
         start:
-          offset: 24991
-          line: 398
+          offset: 25508
+          line: 428
           column: 1
         end:
-          offset: 25296
-          line: 398
+          offset: 25813
+          line: 428
           column: 306
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 33534
-          line: 437
+          offset: 34690
+          line: 468
           column: 1
         end:
-          offset: 33829
-          line: 437
+          offset: 34985
+          line: 468
           column: 296
     - pointer: "/validation_rules/1"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 33830
-          line: 438
+          offset: 34986
+          line: 469
           column: 1
         end:
-          offset: 34103
-          line: 438
+          offset: 35259
+          line: 469
           column: 274
     - pointer: "/validation_rules/2"
       rule_id: "val_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 34104
-          line: 439
+          offset: 35260
+          line: 470
           column: 1
         end:
-          offset: 34403
-          line: 439
+          offset: 35559
+          line: 470
           column: 300
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 34404
-          line: 440
+          offset: 35560
+          line: 471
           column: 1
         end:
-          offset: 34637
-          line: 440
+          offset: 35793
+          line: 471
           column: 234
     - pointer: "/validation_rules/4"
       rule_id: "val_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 34638
-          line: 441
+          offset: 35794
+          line: 472
           column: 1
         end:
-          offset: 34943
-          line: 441
+          offset: 36099
+          line: 472
           column: 306
     - pointer: "/validation_rules/5"
       rule_id: "val_codex_controls"
       identity_kind: "explicit"
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 34944
-          line: 442
+          offset: 36100
+          line: 473
           column: 1
         end:
-          offset: 35291
-          line: 442
+          offset: 36447
+          line: 473
           column: 348
     - pointer: "/validation_rules/6"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 35292
-          line: 443
+          offset: 36448
+          line: 474
           column: 1
         end:
-          offset: 35576
-          line: 443
+          offset: 36732
+          line: 474
           column: 285
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6341"
+      unit_id: "normative_6418"
       source_span:
         start:
-          offset: 6341
-          line: 60
-          column: 1
-        end:
-          offset: 6362
-          line: 60
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6341"
-      source_span:
-        start:
-          offset: 6390
+          offset: 6418
           line: 64
           column: 1
         end:
-          offset: 7828
-          line: 71
+          offset: 6439
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6418"
+      source_span:
+        start:
+          offset: 6467
+          line: 68
+          column: 1
+        end:
+          offset: 7905
+          line: 75
           column: 269
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23914"
+      unit_id: "normative_24431"
       source_span:
         start:
-          offset: 23914
-          line: 391
+          offset: 24431
+          line: 421
           column: 1
         end:
-          offset: 23954
-          line: 391
+          offset: 24471
+          line: 421
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33439"
+      unit_id: "normative_34595"
       source_span:
         start:
-          offset: 33439
-          line: 433
+          offset: 34595
+          line: 464
           column: 1
         end:
-          offset: 33461
-          line: 433
+          offset: 34617
+          line: 464
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1075,5 +1084,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:501a1d5df0e5b8a3ce180a6d9527a0a4e1d0be491c9ca47d499892b61004380b"
-  generated_content_sha256: "sha256:c48e9d421b256904ec3b4e28db8acd19cc896f79d4cd378109f25eb527024265"
+    sha256: "sha256:f6b95a4e7973951b73503f672b6f269256d629d3820fda224d85dda5472cb3b3"
+  generated_content_sha256: "sha256:7ce4894f7e3adee0f01f6ada057336a502fd7d110b40dc4a01b03846008934ba"

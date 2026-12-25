@@ -33,11 +33,11 @@ Complete instruments, radio-astronomy instruments, separately classified lenses,
 | How much | 1 kg net mass of saleable finished parts or accessories, excluding packaging mass |
 | How well | Conforms to the declared drawing revision, material specification, dimensional tolerances, surface condition, cleanliness requirement, and acceptance test |
 | How long or cycle | One delivered production lot at the factory gate; service life is reported separately and is not part of the mass-based reference amount |
-| reference_flow_link | The reference product output `finished_optical_instrument_part` normalized to 1 kg net finished-product mass |
+| reference_flow_link | `finished_optical_instrument_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished-product mass |
+| Reference amount | 1 |
 | Reference product flow | Finished optical-instrument part or accessory (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ Complete instruments, radio-astronomy instruments, separately classified lenses,
 | Required qualifiers | part number and drawing revision; parent-instrument type and model; part or accessory function; principal material and grade; manufacturing route; surface treatment and cleanliness state; net product mass; packaging inclusion; site and geography; production period; acceptance criteria and test result |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The reference product output `finished_optical_instrument_part` normalized to 1 kg net finished-product mass
+
+Quantity basis — 1 kg net finished-product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +103,7 @@ Primary aluminium-alloy sheet crosses the site boundary as the representative-ro
 - Amount rule: measured sheet mass issued to the production lot minus documented unused sheet returned to controlled stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging`
@@ -114,7 +118,7 @@ Electricity powers machining, finishing, cleaning and directly attributable supp
 - Amount rule: measured process electricity plus a documented allocation of shared electricity, converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
@@ -129,7 +133,7 @@ Cutting fluid is recorded when supplied to machining, including make-up fluid bu
 - Amount rule: opening inventory plus purchases and make-up minus closing inventory and unused transfers, net of onsite closed-loop reuse
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_chemicals`
@@ -144,7 +148,7 @@ Process water is recorded only when aqueous rinsing or cleaning occurs. Water re
 - Amount rule: metered or tank-balance make-up water crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product; not applicable when no aqueous cleaning occurs
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -159,7 +163,7 @@ Sodium hydroxide is recorded only when it is added as a discrete alkaline-cleani
 - Amount rule: measured sodium-hydroxide product added to the cleaning bath, net of unopened material returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product; not applicable when sodium-hydroxide cleaning is absent
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemicals`
@@ -177,13 +181,15 @@ Sodium hydroxide is recorded only when it is added as a discrete alkaline-cleani
 
 This internal intermediate is the measured component transferred from fabrication to final assembly and inspection. Its foreground flow identity must preserve drawing, material, surface and cleanliness state.
 
+Source basis — per production lot and normalized per 1 kg net accepted finished product.
+
 - Selected flow: Machined and cleaned optical-instrument component (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass released from fabrication to finalization, including pieces later rejected in final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production lot and normalized per 1 kg net accepted finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer`
 - Sources: `us-epa-2003-mpm-development`
@@ -199,7 +205,7 @@ Chips and swarf removed from the declared aluminium-alloy stock are recorded at 
 - Amount rule: measured aluminium content of machining scrap dispatched offsite or transferred to a separately modelled recovery process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastes_and_rejects`
@@ -214,7 +220,7 @@ Waste cutting oil is recorded only for an oil-based cutting-fluid route when spe
 - Amount rule: measured spent cutting oil shipped for treatment or recovery, net of oil recovered and returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product; not applicable when no oil-based cutting fluid is discarded
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastes_and_rejects`
@@ -229,7 +235,7 @@ Waste alkaline liquor is recorded only when a spent sodium-hydroxide cleaning ba
 - Amount rule: measured mass of spent alkaline bath solution dispatched to onsite treatment or an offsite recipient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted finished product; not applicable when no alkaline bath is discharged
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastes_and_rejects`
@@ -247,13 +253,15 @@ Waste alkaline liquor is recorded only when a spent sodium-hydroxide cleaning ba
 
 This is the same site-specific internal intermediate released by `precision_fabrication`; quantity and identity shall reconcile exactly between the two processes.
 
+Source basis — per production lot and normalized per 1 kg net accepted finished product.
+
 - Selected flow: Machined and cleaned optical-instrument component (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass received from fabrication, including pieces subsequently rejected
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production lot and normalized per 1 kg net accepted finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfer`
 - Sources: `us-epa-2003-mpm-development`
@@ -267,7 +275,7 @@ Electricity powers assembly tools, dimensional or functional inspection and dire
 - Amount rule: measured process electricity plus a documented allocation of shared electricity, converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
@@ -282,7 +290,7 @@ Corrugated-board boxes are recorded when delivered with the saleable product. Th
 - Amount rule: measured box mass issued to accepted product shipments, net of unused boxes returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product; not applicable when no corrugated-board box is supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging`
@@ -297,7 +305,7 @@ Low-density polyethylene foil is recorded when used as a discrete protective wra
 - Amount rule: measured PE-LD film mass issued to accepted product shipments, net of unused film returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product; not applicable when no PE-LD film is supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging`
@@ -315,12 +323,14 @@ Low-density polyethylene foil is recorded when used as a discrete protective wra
 
 This is the conforming, saleable reference product after assembly where applicable, inspection and packaging. The UUID remains unresolved because no exact public state-100 target-category flow was found.
 
+Output measurement — fixed at 1 kg net accepted finished-product mass for the reference flow.
+
 - Selected flow: Finished optical-instrument part or accessory (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: fixed at 1 kg net accepted finished-product mass for the reference flow
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_output`
@@ -337,7 +347,7 @@ A finished or near-finished target-category part failing documented acceptance c
 - Amount rule: measured rejected-part mass leaving controlled rework, calculated from reject disposition records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_rejects`
@@ -359,12 +369,12 @@ A finished or near-finished target-category part failing documented acceptance c
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_packaging` | precision_fabrication; finalization | Aluminium stock and discrete packaging inputs | Purchase, receiving, bill-of-material and issue/return records | material identity; grade; supplier; received mass; issued mass; returned mass; packaging component; lot | Reconcile calibrated scale records and inventory transactions to production lots | kg | Each receipt and production lot | At least one representative continuous 12-month period or the full campaign for campaign production | All foreground production and packaging operations at the declared site | Sum net issues by flow and divide by net accepted product mass | Scale calibration, supplier specification, transaction trace and lot reconciliation |
-| `cp_energy` | precision_fabrication; finalization | Purchased electricity | Submeter, machine controller and facility meter records | meter id; opening and closing reading; unit; timestamp; machine time; allocation driver; conversion factor | Prefer process submetering; otherwise reconcile machine-level records to the facility meter and document allocation | kWh and MJ | Per lot or shift, aggregated monthly | Same period as production output | All directly attributable equipment plus disclosed shared services | Convert kWh to MJ and divide attributable energy by net accepted product mass | Meter calibration or utility invoice reconciliation and allocation worksheet |
-| `cp_process_chemicals` | precision_fabrication | Cutting fluid and sodium hydroxide | Purchase, batch make-up, replenishment, recovery and inventory records | product identity; formulation; concentration; opening stock; additions; recovery; closing stock | Mass balance each chemical over the production period | kg | Each addition and month-end inventory | Same period as production output | Machining and alkaline-cleaning systems serving the declared product | Net boundary input divided by net accepted product mass | Supplier specification, calibrated scale or delivery record, and signed bath log |
-| `cp_water` | precision_fabrication | Process water | Submeter or tank-balance records | meter id; readings; make-up; recirculation; discharge; density; timestamp | Meter make-up water or calculate a reconciled tank balance without double-counting recirculation | kg | Per lot or daily, aggregated monthly | Same period as production output | Aqueous cleaning and rinse operations for the declared product | Net make-up water divided by net accepted product mass | Meter calibration, tank-volume check and water-balance reconciliation |
-| `cp_internal_transfer` | precision_fabrication; finalization | Machined and cleaned component transfer | Traveller, work-order and scale records | part id; drawing revision; material; surface state; cleanliness state; piece count; transfer mass; timestamp | Record release from fabrication and receipt by finalization under the same transfer id | kg | Each transfer lot | Same period as production output | Inter-process transfers within the foreground site | Reconcile output and input transfer mass exactly before normalization | Signed traveller and calibrated scale record |
-| `cp_wastes_and_rejects` | precision_fabrication; finalization | Machining scrap, spent liquids and rejected parts | Waste container, shipment, treatment and reject-disposition records | waste identity; source operation; gross and tare mass; aluminium content where applicable; contamination; recovery; destination; reject reason | Weigh each dispatched waste or controlled internal treatment transfer and reconcile rejects to inspection records | kg | Each container or shipment and each reject disposition | Same period as production output | All foreground waste and reject points for the declared product | Sum net waste mass by atomic flow and divide by net accepted product mass | Scale calibration, waste manifest, treatment receipt and nonconformance record |
+| `cp_material_and_packaging` | precision_fabrication; finalization | Aluminium stock and discrete packaging inputs | Purchase, receiving, bill-of-material and issue/return records | material identity; grade; supplier; received mass; issued mass; returned mass; packaging component; lot | Reconcile calibrated scale records and inventory transactions to production lots. Sum net issues by flow and divide by net accepted product mass | kg | Each receipt and production lot | At least one representative continuous 12-month period or the full campaign for campaign production | All foreground production and packaging operations at the declared site | per 1 kg reference flow | Scale calibration, supplier specification, transaction trace and lot reconciliation |
+| `cp_energy` | precision_fabrication; finalization | Purchased electricity | Submeter, machine controller and facility meter records | meter id; opening and closing reading; unit; timestamp; machine time; allocation driver; conversion factor | Prefer process submetering; otherwise reconcile machine-level records to the facility meter and document allocation. Convert kWh to MJ and divide attributable energy by net accepted product mass | kWh and MJ | Per lot or shift, aggregated monthly | Same period as production output | All directly attributable equipment plus disclosed shared services | per 1 kg reference flow | Meter calibration or utility invoice reconciliation and allocation worksheet |
+| `cp_process_chemicals` | precision_fabrication | Cutting fluid and sodium hydroxide | Purchase, batch make-up, replenishment, recovery and inventory records | product identity; formulation; concentration; opening stock; additions; recovery; closing stock | Mass balance each chemical over the production period. Net boundary input divided by net accepted product mass | kg | Each addition and month-end inventory | Same period as production output | Machining and alkaline-cleaning systems serving the declared product | per 1 kg reference flow | Supplier specification, calibrated scale or delivery record, and signed bath log |
+| `cp_water` | precision_fabrication | Process water | Submeter or tank-balance records | meter id; readings; make-up; recirculation; discharge; density; timestamp | Meter make-up water or calculate a reconciled tank balance without double-counting recirculation. Net make-up water divided by net accepted product mass | kg | Per lot or daily, aggregated monthly | Same period as production output | Aqueous cleaning and rinse operations for the declared product | per 1 kg reference flow | Meter calibration, tank-volume check and water-balance reconciliation |
+| `cp_internal_transfer` | precision_fabrication; finalization | Machined and cleaned component transfer | Traveller, work-order and scale records | part id; drawing revision; material; surface state; cleanliness state; piece count; transfer mass; timestamp | Record release from fabrication and receipt by finalization under the same transfer id. Reconcile output and input transfer mass exactly before normalization | kg | Each transfer lot | Same period as production output | Inter-process transfers within the foreground site | per 1 kg reference flow | Signed traveller and calibrated scale record |
+| `cp_wastes_and_rejects` | precision_fabrication; finalization | Machining scrap, spent liquids and rejected parts | Waste container, shipment, treatment and reject-disposition records | waste identity; source operation; gross and tare mass; aluminium content where applicable; contamination; recovery; destination; reject reason | Weigh each dispatched waste or controlled internal treatment transfer and reconcile rejects to inspection records. Sum net waste mass by atomic flow and divide by net accepted product mass | kg | Each container or shipment and each reject disposition | Same period as production output | All foreground waste and reject points for the declared product | per 1 kg reference flow | Scale calibration, waste manifest, treatment receipt and nonconformance record |
 | `cp_finished_output` | finalization | Accepted reference product | Final inspection, packing and shipment records | part id; parent instrument; drawing revision; accepted count; net mass; packaging mass; test result; shipment id | Weigh accepted product separately from packaging and link acceptance records to shipment | kg | Each lot and shipment | Same period as inventory inputs | All final inspection and packing stations for the declared product | Sum net accepted mass and use it as the normalization denominator | Calibrated scale, signed inspection report and shipment reconciliation |
 
 ### Calculation Rules
@@ -375,6 +385,7 @@ A finished or near-finished target-category part failing documented acceptance c
 | `calc_electricity` | fabrication_electricity; final_assembly_electricity | Attributable electricity in MJ = metered kWh × 3.6; where only a shared meter exists, multiply by the disclosed causal allocation share before normalization. | meter readings; machine time or other approved physical driver; net accepted product mass | MJ electricity per kg reference product | `eu-2021-2279-pef` |
 | `calc_scrap_balance` | metal_machining_scrap | Reconcile aluminium issued = aluminium in accepted product + aluminium in internal work in progress + aluminium content of scrap + aluminium in rejected parts + quantified residual difference. Investigate and disclose any material residual. | material issues; accepted product; internal transfer; scrap aluminium content; rejects | reconciled aluminium mass balance | `us-epa-2003-mpm-development` |
 | `calc_reference_normalization` | all_inventory_rows | Normalized exchange = attributable exchange amount during the period / net mass of accepted finished parts during the same period. | attributable exchange amount; accepted net product mass | exchange per 1 kg net finished product | |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

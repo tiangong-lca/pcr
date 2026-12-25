@@ -63,12 +63,14 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg 净产品 |
+| Reference amount | 1 |
 | Reference product flow | Pepper (Piper spp.), processed `99d5d3c5-870f-458f-b492-a610d37c8034` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | species_or_cultivar; pepper_colour_class; presentation_style; incoming_material_state; wet_pretreatment_route; depericarping_route; drying_route; sanitization_route; grade_or_specification; final_moisture_percent_wet_basis; packaging_format; production_site; production_period |
+
+计量口径　1 kg 净产品
 
 ## 4. 测量与单位规则
 
@@ -146,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：对声明为 `black` 的批次称量验收投入；记录物种或品种、成熟度、水分、供应商状态和加工前异物
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lot_records`
@@ -162,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：对声明为 `white` 的批次称量验收投入；记录物种或品种、成熟度、水分、供应商状态和拟采用的脱皮路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lot_records`
@@ -178,7 +180,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅对声明为 `dehydrated_green` 的批次称量验收投入；记录成熟度、水分、保藏处理和干燥路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lot_records`
@@ -194,7 +196,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在链接上游加工胡椒数据集时记录称量投入；记录产品类别、形态、水分、既往路线和上游数据集身份
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lot_records`
@@ -210,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量接收输送机、取样器、秤、风选和接收室服务的用电，或按设备运行时间计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
@@ -224,13 +226,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每接收批次。
+
 - 选定流：具有声明起始状态的已验收 *Piper* 属胡椒批次
 - 流属性/单位：Mass / kg
 - 数量规则：分别称量所有拒收胡椒和异物后得到的验收投入质量
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每接收批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lot_records`
 - 质量证据：签署的批次处置决定和质量核算
@@ -242,12 +246,14 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 1 kg 放行参考产品。
+
 - 选定流：拒收 *Piper* 属胡椒浆果
 - 流属性/单位：Mass / kg
 - 数量规则：称量发往声明处理或用途的霉变、虫害、损伤或不合规范浆果
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -272,7 +278,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量接收时移除的植物性物质；不得与石块、土壤或拒收浆果合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -288,7 +294,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量接收时移除的矿物性异物；不得与植物性物质合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -304,7 +310,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量接收后丢弃的黄麻包装；退回或再用袋另行记录，不作为废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -319,7 +325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量接收后丢弃的聚丙烯包装；退回或再用袋另行记录，不作为废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -335,13 +341,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 分离浆果。
+
 - 选定流：带穗或成簇的 *Piper* 属胡椒浆果
 - 流属性/单位：Mass / kg
 - 数量规则：称量进入脱粒的验收胡椒果穗；仅当声明起始状态含果穗或果簇时纳入
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 kg 分离浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_threshing_records`
 - 质量证据：批次称量记录和声明的进厂原料状态
@@ -351,13 +359,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 分离浆果。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：脱粒机及配套输送机的计量用电，或额定功率 × 运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 分离浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或设备铭牌、运行时间记录和批次质量
@@ -370,13 +380,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每脱粒批次。
+
 - 选定流：分离后的 *Piper* 属胡椒浆果
 - 流属性/单位：Mass / kg
 - 数量规则：称量脱粒后、湿处理或干燥前的浆果
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每脱粒批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_threshing_records`
 - 质量证据：经校准称量票据和批次核算
@@ -387,13 +399,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 分离浆果。
+
 - 选定流：脱粒移除的胡椒果穗和梗
 - 流属性/单位：Mass / kg
 - 数量规则：按去向称量分离果穗和梗；不得与拒收浆果合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 kg 分离浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：分隔容器质量和去向记录
@@ -405,13 +419,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 分离浆果。
+
 - 选定流：脱粒时释放到空气的胡椒颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测捕集量加排放量平衡或技术特定排放估计；捕集粉尘作为废物，未捕集粉尘在此报告
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 分离浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_emission_records`
 - 质量证据：除尘器粉尘质量记录、烟道测试或书面工程估计及运行时间
@@ -426,13 +442,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：进入清洗、热烫或脱水青胡椒处理的已声明 *Piper* 属胡椒浆果
 - 流属性/单位：Mass / kg
 - 数量规则：称量按路线分隔的胡椒投入；标识 `black`、`white` 或 `dehydrated_green` 及精确处理方式
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_pretreatment_records`
 - 质量证据：批次质量、路线声明、处理设定点和操作记录
@@ -442,13 +460,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：胡椒清洗或热烫工艺用水
 - 流属性/单位：Volume / m3
 - 数量规则：计量供给声明湿处理批次的补充水；仅扣除独立计量的回用水，不得与清洁用水合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：经校准水表、批次记录、水质结果和回用记录
@@ -467,13 +487,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：泵、输送机、搅拌器和控制系统的计量用电或设备运行时间用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或额定功率 × 运行时间及批次质量
@@ -482,13 +504,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：仅当批次使用蒸汽加热时计量外购蒸汽；不得与热水或现场燃料合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：蒸汽表、压力和焓基准及处理批次记录
@@ -497,13 +521,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：仅在实际使用时计量输入热水能量；水体积另行记录，不得与蒸汽合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：流量及进出口温度记录、热量计算和批次记录
@@ -512,13 +538,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：现场燃烧用于湿处理加热的天然气
 - 流属性/单位：Volume / m3
 - 数量规则：仅当选定路线现场用天然气加热水时计量；与 LPG 和柴油分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：燃气表、供应商热值、燃烧器记录和批次分配
@@ -528,13 +556,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：现场燃烧用于湿处理加热的液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：仅在使用时称量或按发票核算 LPG；与天然气和柴油分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：储罐质量或交付核算、供应商热值、燃烧器记录和批次分配
@@ -544,13 +574,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：现场燃烧用于湿处理加热的柴油
 - 流属性/单位：Volume / L
 - 数量规则：仅在使用时计量柴油；与天然气和 LPG 分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：储罐液位或流量计、供应商密度和热值、燃烧器记录及批次分配
@@ -560,13 +592,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 脱水青胡椒。
+
 - 选定流：食品添加剂二氧化硫
 - 流属性/单位：Mass / kg
 - 数量规则：仅对 `dehydrated_green` 记录实测添加量；黑胡椒和白胡椒记录零；核实适用法律和买方限值
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 kg 脱水青胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_input_records`
 - 质量证据：批次配方、经校准加料记录、添加剂证书和成品测试
@@ -580,13 +614,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每湿处理批次。
+
 - 选定流：经清洗、热烫或处理的 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：称量输出并记录处理路线、温度-时间及沥水后水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每湿处理批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_pretreatment_records`
 - 质量证据：经校准衡器、处理记录、水分样品和路线身份
@@ -597,13 +633,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：胡椒清洗或热烫废水
 - 流属性/单位：Volume / m3
 - 数量规则：计量湿预处理排放废水，扣除另行实测的产品滞留水或蒸发水；记录去向和处理
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：出水表或储罐平衡、取样结果及排放或处理凭证
@@ -613,13 +651,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：从湿处理水中移除的沉积物、土壤和胡椒碎屑
 - 流属性/单位：Mass / kg
 - 数量规则：称量筛网、过滤器或水槽移除的脱水固体；不得与废水体积合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：容器皮重/毛重记录、固体水分说明和去向凭证
@@ -630,13 +670,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：化石二氧化碳，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按各化石燃料记录量、低位热值和所选 CO2 因子分别计算；外购蒸汽或热水记零以免重复计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料记录、热值来源、因子版本、氧化假设和计算表
@@ -646,13 +688,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：甲烷，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按各现场燃料和技术适用 CH4 因子计算；外购热力记零
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料记录、因子来源和版本、设备类别及计算表
@@ -662,13 +706,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 预处理胡椒。
+
 - 选定流：氧化亚氮，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按各现场燃料和技术适用 N2O 因子计算；外购热力记零
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 预处理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料记录、因子来源和版本、设备类别及计算表
@@ -684,13 +730,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 浸沤浆果。
+
 - 选定流：白胡椒水浸沤用充分成熟 *Piper* 属浆果
 - 流属性/单位：Mass / kg
 - 数量规则：称量进入声明水浸沤批次的分隔浆果；记录品种、成熟度、进料水分、槽体和开始时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 浸沤浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_retting_records`
 - 质量证据：批次称量票据、成熟度检查、槽体身份和路线门禁
@@ -700,13 +748,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 进入浸沤的浆果。
+
 - 选定流：白胡椒浸沤工艺用水
 - 流属性/单位：Volume / m3
 - 数量规则：计量每个浸沤槽的初始水和更换水；流水路线和静态槽路线保持分离
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 进入浸沤的浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：经校准水表或槽体尺寸和液位、换水记录、水源测试及批次质量
@@ -725,13 +775,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 进入浸沤的浆果。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：计量水循环、曝气、泵和槽体操作用电，或按设备运行时间计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 进入浸沤的浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或额定功率 × 运行时间、设备身份和批次质量
@@ -744,13 +796,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每浸沤批次。
+
 - 选定流：果皮已软化的浸沤 *Piper* 属浆果
 - 流属性/单位：Mass / kg
 - 数量规则：声明浸沤时长后称量沥水输出；脱皮前记录水分和滞留水
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每浸沤批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_retting_records`
 - 质量证据：沥水批次质量、水分结果、时长、温度、pH 和槽体记录
@@ -762,13 +816,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 进入浸沤的浆果。
+
 - 选定流：白胡椒浸沤废水
 - 流属性/单位：Volume / m3
 - 数量规则：按槽体和排放事件计量废浸沤水；适用时记录处理、回用、去向、pH、COD、溶解氧和浊度
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 进入浸沤的浆果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：出水体积、注明日期的混合样、认可或书面测试及处理凭证
@@ -793,13 +849,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 白胡椒籽粒。
+
 - 选定流：进入声明脱皮工序的浸沤、蒸汽处理或成熟 *Piper* 属浆果
 - 流属性/单位：Mass / kg
 - 数量规则：按 `water_retting_plus_removal`、`mechanical_peeling`、`steam_assisted_peeling` 或另一精确序列分隔称量投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 白胡椒籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_depericarping_records`
 - 质量证据：批次质量、路线门禁、上游批次链接和设备或人工操作记录
@@ -809,13 +867,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 白胡椒籽粒。
+
 - 选定流：白胡椒籽粒清洗工艺用水
 - 流属性/单位：Volume / m3
 - 数量规则：计量脱皮期间或之后的用水；不得与浸沤或设备清洁用水合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 白胡椒籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：经校准水表、水质结果、批次质量和回用记录
@@ -824,13 +884,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 白胡椒籽粒。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：机械脱皮机、泵和分离器的计量用电，或额定功率 × 运行时间；无动力设备的全人工路线记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 白胡椒籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或设备铭牌、运行时间和批次质量
@@ -839,13 +901,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 白胡椒籽粒。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：仅对声明的蒸汽辅助路线计量蒸汽；不得与现场燃料或蒸汽杀菌合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 白胡椒籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：蒸汽表、压力和焓基准及脱皮批次记录
@@ -858,13 +922,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每脱皮批次。
+
 - 选定流：去除果皮后的白色 *Piper* 属胡椒籽粒
 - 流属性/单位：Mass / kg
 - 数量规则：称量清洗和沥水后的籽粒；干燥前记录残留果皮比例和水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每脱皮批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_depericarping_records`
 - 质量证据：经校准衡器、果皮目视检查、水分结果和批次核算
@@ -876,13 +942,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 白胡椒籽粒。
+
 - 选定流：白胡椒生产中移除的胡椒果皮
 - 流属性/单位：Mass / kg
 - 数量规则：按去向称量湿或干果皮；记录水分，不得与籽粒拒收物合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 白胡椒籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：容器皮重/毛重、水分说明和去向凭证
@@ -891,13 +959,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 白胡椒籽粒。
+
 - 选定流：白胡椒脱皮清洗废水
 - 流属性/单位：Volume / m3
 - 数量规则：计量脱皮后的清洗出水；与浸沤废水和设备清洁废水分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 白胡椒籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：出水表或槽体平衡、取样记录和处理或排放凭证
@@ -908,13 +978,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 白胡椒籽粒。
+
 - 选定流：机械脱皮释放到空气的胡椒颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：由实测捕集粉尘和设备或烟道平衡计算未捕集粉尘；无粉尘产生路线记零
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 白胡椒籽粒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_emission_records`
 - 质量证据：除尘器粉尘质量、烟道测试或工程估计及运行时间
@@ -929,13 +1001,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 清理胡椒。
+
 - 选定流：进入干法清理与分级的整粒或研磨 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：称量投入并声明产品类别、形态、水分和过程位置
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 kg 清理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_grading_records`
 - 质量证据：批次质量、批次链接、筛网或分选器设置和进料检查
@@ -945,13 +1019,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 清理胡椒。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：风选器、去石机、磁选器、分级机和输送机的计量用电，或额定功率 × 运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 清理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或设备功率、运行时间和批次质量
@@ -964,13 +1040,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每清理分级批次。
+
 - 选定流：清理并分级的 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：按声明等级和形态称量合格输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每清理分级批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_grading_records`
 - 质量证据：称量票据、筛分或分级结果、缺陷测试和放行记录
@@ -982,13 +1060,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 清理胡椒。
+
 - 选定流：分级移除的轻质胡椒果和小粒
 - 流属性/单位：Mass / kg
 - 数量规则：按去向称量分离的轻果和小粒；不得与石块、植物性物质或等外粉末合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 kg 清理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：分隔称量记录、等级测试和去向凭证
@@ -998,13 +1078,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 清理胡椒。
+
 - 选定流：干法清理移除的胡椒梗、叶和糠壳
 - 流属性/单位：Mass / kg
 - 数量规则：称量风选或人工分拣移除的植物性物质；与矿物性物质分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 kg 清理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：分隔容器质量和去向凭证
@@ -1013,13 +1095,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 清理胡椒。
+
 - 选定流：去石时移除的石块、砂和土壤
 - 流属性/单位：Mass / kg
 - 数量规则：称量去石机或人工分拣移除的矿物性物质；与植物性物质分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 kg 清理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：分隔容器质量和去向凭证
@@ -1030,13 +1114,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 清理胡椒。
+
 - 选定流：风选和分级释放到空气的胡椒颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：未捕集粉尘与捕集胡椒粉尘废物分开计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 清理胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_emission_records`
 - 质量证据：除尘器粉尘质量、烟道测试或工程估计及设备运行时间
@@ -1052,13 +1138,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 日晒干胡椒。
+
 - 选定流：露天日晒用湿 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：摊铺前称量路线分隔投入并记录产品类别和水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 日晒干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：批次称量、水分样品、晒场记录、开始时间和天气记录
@@ -1072,13 +1160,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每日晒批次。
+
 - 选定流：露天日晒干 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：达到声明干燥终点后称量输出；记录最终水分、时长、翻动、覆盖事件和污染控制
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每日晒批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：经校准衡器、水分测试、时间-天气记录和放行检查
@@ -1090,13 +1180,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+计算依据　用 `calc_moisture_removed` 根据干湿胡椒质量和水分测量计算。原始记录基准　每 kg 日晒干胡椒。
+
 - 选定流：胡椒干燥排放到空气的水
 - 流属性/单位：Mass / kg
-- 数量规则：用 `calc_moisture_removed` 根据干湿胡椒质量和水分测量计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 日晒干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：配对批次质量、水分测试、取样方法和计算表
@@ -1111,13 +1203,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 太阳能干胡椒。
+
 - 选定流：封闭式太阳能干燥用湿 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：装载前称量路线分隔投入并记录产品类别和水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 太阳能干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：批次称量、水分样品、干燥器身份和开始记录
@@ -1126,13 +1220,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 太阳能干胡椒。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：风机、控制和输送设备的计量用电，或额定功率 × 运行时间；被动式太阳能干燥器记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 太阳能干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或设备功率、运行时间和批次质量
@@ -1154,13 +1250,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每太阳能干燥批次。
+
 - 选定流：封闭式太阳能干燥 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：称量输出并记录最终水分、干燥时长、温度、气流和防护状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每太阳能干燥批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：经校准衡器、水分测试、时间-温度记录和放行检查
@@ -1172,13 +1270,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+计算依据　用 `calc_moisture_removed` 根据干湿胡椒质量和水分测量计算。原始记录基准　每 kg 太阳能干胡椒。
+
 - 选定流：胡椒干燥排放到空气的水
 - 流属性/单位：Mass / kg
-- 数量规则：用 `calc_moisture_removed` 根据干湿胡椒质量和水分测量计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 太阳能干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：配对批次质量、水分测试、取样方法和计算表
@@ -1193,13 +1293,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：机械热风干燥用湿 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：装载前称量路线分隔投入并记录产品类别、形态和水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：批次称量、水分结果、干燥器身份和开始记录
@@ -1209,13 +1311,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：计量风机、加热器、泵、控制和输送设备用电；电加热与燃料加热路线保持分离
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或设备功率、运行时间和批次质量
@@ -1233,13 +1337,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：仅在选择时计量供给干燥器换热器的蒸汽；不得与现场燃料合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：蒸汽表、压力和焓基准及批次分配
@@ -1248,13 +1354,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：现场燃烧用于热风干燥的天然气
 - 流属性/单位：Volume / m3
 - 数量规则：仅对声明的燃气干燥器计量天然气；与 LPG、柴油、生物质和外购蒸汽分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：燃气表、供应商热值、燃烧器记录和批次分配
@@ -1264,13 +1372,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：现场燃烧用于热风干燥的液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：仅对声明的 LPG 干燥器称量或按发票核算 LPG；与其他载体分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：储罐质量或交付核算、供应商热值、燃烧器记录和批次分配
@@ -1280,13 +1390,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：现场燃烧用于热风干燥的柴油
 - 流属性/单位：Volume / L
 - 数量规则：仅对声明的柴油干燥器计量柴油；与其他载体分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：储罐液位或流量计、供应商密度和热值、燃烧器记录及批次分配
@@ -1296,13 +1408,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：现场燃烧的干胡椒梗、果皮或其他已识别胡椒生物质
 - 流属性/单位：Mass / kg
 - 数量规则：按确切残余物种类称量干生物质并实测水分；不得与另一身份的外购生物质合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：燃料称量记录、残余物身份、水分、热值来源和燃烧器记录
@@ -1316,13 +1430,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每干燥批次。
+
 - 选定流：机械热风干燥 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：称量输出并记录最终水分、温度-时间曲线、气流及燃料或供热路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每干燥批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：经校准衡器、水分结果、连续时间-温度记录和批次放行
@@ -1334,13 +1450,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+计算依据　用 `calc_moisture_removed` 根据干湿胡椒质量和水分测量计算。原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：胡椒干燥排放到空气的水
 - 流属性/单位：Mass / kg
-- 数量规则：用 `calc_moisture_removed` 根据干湿胡椒质量和水分测量计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_batch_records`
 - 质量证据：配对批次质量、水分测试、取样方法和计算表
@@ -1349,13 +1467,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：化石二氧化碳，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按天然气、LPG 和柴油活动量及所选 CO2 因子分别计算；电力、外购蒸汽和生物质记零以防重复计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料记录、热值、因子版本、氧化假设和计算表
@@ -1365,13 +1485,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：生物源二氧化碳，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：仅按记录的胡椒生物质燃料及书面碳含量或因子基准计算；与化石 CO2 分开报告
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：生物质质量、水分、碳含量或因子来源、氧化假设和计算表
@@ -1381,13 +1503,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：甲烷，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按各燃烧燃料和技术适用 CH4 因子分别计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料记录、因子来源和版本、设备类别及计算表
@@ -1397,13 +1521,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：氧化亚氮，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按各燃烧燃料和技术适用 N2O 因子分别计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料记录、因子来源和版本、设备类别及计算表
@@ -1413,13 +1539,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：氮氧化物，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：记录烟道测量，或按各燃料使用已识别技术特定监管因子计算；不得由 IPCC 温室气体因子推算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：烟道测试或引用的当地因子、氧修正、燃料记录和计算表
@@ -1428,13 +1556,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：二氧化硫，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：记录烟道测量，或按实际燃料硫含量分别计算；不得为气体、LPG、柴油或生物质赋通用值
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：烟道测试或供应商硫分析、燃料质量、控制效率和计算表
@@ -1443,13 +1573,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 热风干胡椒。
+
 - 选定流：干燥器燃烧排放到空气的颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：记录烟道测量，或按燃料、燃烧技术和控制装置分别计算；不得与胡椒产品粉尘合并
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 热风干胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：烟道测试或引用的当地因子、控制装置记录、燃料活动量和计算表
@@ -1464,13 +1596,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 研磨胡椒。
+
 - 选定流：用于破碎、研磨或制粉的清理后整粒 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：按产品类别、目标形态、水分和磨机生产期分隔称量投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 kg 研磨胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_records`
 - 质量证据：批次称量、批次链接、目标粒径规范和磨机清洁放行
@@ -1480,13 +1614,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 研磨胡椒。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：破碎机、磨机、筛、风选和输送机的计量用电，或额定功率 × 运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 研磨胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或设备功率、运行时间、筛网身份和批次质量
@@ -1504,13 +1640,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 低温研磨胡椒。
+
 - 选定流：液氮
 - 流属性/单位：Mass / kg
 - 数量规则：仅对声明的低温研磨路线计量液氮；常温研磨记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 低温研磨胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_input_records`
 - 质量证据：储罐液位或交付核算、喷注记录和批次质量
@@ -1523,13 +1661,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每研磨生产期。
+
 - 选定流：破碎、裂粒、粗磨、研磨或粉末 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：按声明形态和粒径标准称量合格输出；返工另行记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每研磨生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milling_records`
 - 质量证据：称量票据、筛析、留样和放行记录
@@ -1541,13 +1681,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 研磨胡椒。
+
 - 选定流：送往废物处理的不合格研磨胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：称量未返工或未作为产品出售的物料；记录原因和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 kg 研磨胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：分隔称量记录、处置批准和去向凭证
@@ -1556,13 +1698,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 研磨胡椒。
+
 - 选定流：作为废物收集的捕集胡椒粉尘
 - 流属性/单位：Mass / kg
 - 数量规则：称量未返回产品的过滤器或收集器粉尘；与未捕集空气排放分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 研磨胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 质量证据：收集器清空质量、再用决定和去向凭证
@@ -1573,13 +1717,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 研磨胡椒。
+
 - 选定流：研磨时释放到空气的胡椒颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：根据烟道测量或捕集加排放粉尘平衡计算未捕集粉尘；不得与燃烧颗粒物合并
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 研磨胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_emission_records`
 - 质量证据：烟道测试或工程估计、收集器质量、气流和运行时间
@@ -1595,13 +1741,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：进入声明杀菌技术的 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：按产品类别、形态、水分和确切杀菌路线分隔称量投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitization_records`
 - 质量证据：批次质量、技术身份、经验证工艺规范和处理前样品
@@ -1611,13 +1759,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：电力，工厂供电组合
 - 流属性/单位：Energy / kWh
 - 数量规则：计量蒸汽发生器辅机、干热设备、现场辐照设备、泵和控制用电；保留技术声明
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：分表或设备功率、运行时间和批次质量
@@ -1626,13 +1776,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 蒸汽杀菌胡椒。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：仅对声明的蒸汽杀菌路线计量蒸汽；不得与现场燃料或湿预处理蒸汽合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 蒸汽杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：蒸汽表、压力和焓基准、处理时长和批次质量
@@ -1650,13 +1802,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 蒸汽杀菌胡椒。
+
 - 选定流：蒸汽杀菌工艺用水
 - 流属性/单位：Volume / m3
 - 数量规则：计量穿越产品杀菌边界的补充水；与清洁用水分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 蒸汽杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：水表、水质结果、蒸汽平衡和批次记录
@@ -1665,13 +1819,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：现场燃烧用于产品杀菌的天然气
 - 流属性/单位：Volume / m3
 - 数量规则：仅对声明的燃气干热或蒸汽路线计量天然气；与 LPG 和外购蒸汽分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：燃气表、供应商热值、设备记录和批次分配
@@ -1681,13 +1837,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：现场燃烧用于产品杀菌的液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：仅对声明的 LPG 燃烧路线称量或按发票核算 LPG；与天然气和外购蒸汽分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
 - 质量证据：储罐质量或交付核算、供应商热值、设备记录和批次分配
@@ -1701,13 +1859,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每杀菌批次。
+
 - 选定流：杀菌后的 *Piper* 属胡椒
 - 流属性/单位：Mass / kg
 - 数量规则：称量处理输出并记录产品类别、形态、处理技术、剂量或时间-温度规范、水分和测试结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每杀菌批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitization_records`
 - 质量证据：经校准衡器、经验证工艺记录、处理前后水分及微生物或买方要求的放行结果
@@ -1719,13 +1879,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 蒸汽杀菌胡椒。
+
 - 选定流：产品杀菌冷凝废水
 - 流属性/单位：Volume / m3
 - 数量规则：计量排放而非回收的冷凝水；与产品清洗和设备清洁废水分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 蒸汽杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 质量证据：冷凝水表或储罐平衡、回用记录及排放或处理凭证
@@ -1736,13 +1898,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：化石二氧化碳，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按现场天然气和 LPG 分别计算；外购蒸汽和电力记零以防重复计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料活动量、热值、因子版本、氧化假设和计算表
@@ -1752,13 +1916,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：甲烷，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按各现场燃料和技术适用 CH4 因子分别计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料活动量、因子来源和版本、设备类别及计算表
@@ -1768,13 +1934,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：氧化亚氮，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：按各现场燃料和技术适用 N2O 因子分别计算
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_combustion_emission_records`
 - 质量证据：燃料活动量、因子来源和版本、设备类别及计算表
@@ -1784,13 +1952,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 kg 杀菌胡椒。
+
 - 选定流：产品杀菌时排放到空气的水
 - 流属性/单位：Mass / kg
 - 数量规则：根据胡椒水分变化和未回收蒸汽平衡计算；不得重复计算冷凝废水
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 kg 杀菌胡椒
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitization_records`
 - 质量证据：处理前后质量和水分、蒸汽平衡、冷凝水记录和计算表
@@ -1810,7 +1980,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按清洁事件计量用水；与胡椒清洗、浸沤、脱皮和杀菌用水分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1834,7 +2004,7 @@ sync_with: pcr.en-US.md
 - 数量规则：吸尘器、压力清洗机、泵和清洁辅助设备的计量用电或设备运行时间用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
@@ -1849,7 +2019,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在使用时按产品浓度 × 溶液质量计算投加活性质量；不得与其他消毒剂合并
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_input_records`
@@ -1864,7 +2034,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在使用时按产品浓度 × 溶液质量计算投加活性质量；不得与其他清洁化学品合并
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_input_records`
@@ -1879,7 +2049,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅在使用时按产品浓度 × 溶液质量计算投加活性质量；不得与次氯酸钠或另一消毒剂合并
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_input_records`
@@ -1898,7 +2068,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按清洁事件计量湿清洁出水；保留化学品身份和浓度，与工艺废水分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1913,7 +2083,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和去向称量废过滤器和擦拭物；材料不同时在数据包中新增原子行
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1928,7 +2098,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量未退回供应商的 HDPE 容器；其他聚合物容器须用独立原子行
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1949,7 +2119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转移至包装线的胡椒，保留产品类别、形态、等级、水分、杀菌和路线限定词
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1964,7 +2134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：灌装、封口、贴标、输送和托盘缠膜的计量用电，或设备功率 × 运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
@@ -1979,7 +2149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：牛皮纸袋或纸层领用质量减实测未用退料；仅用于声明包装形式
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1994,7 +2164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：聚乙烯内衬领用质量减实测未用退料；不得与聚丙烯或其他聚合物合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2009,7 +2179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用袋质量减实测未用退料；排除另行记录的聚乙烯内衬
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2024,7 +2194,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明零售形式所灌装玻璃罐质量；排除另行记录的封盖和标签
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2039,7 +2209,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于声明包装的金属封盖质量；如聚合物内嵌件具有实质性，须另行记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2054,7 +2224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸板箱领用质量减经核实的未用退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2069,7 +2239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按经核实的周转次数和再用历史计算消耗或分配的托盘净质量；退回托盘不得作为一次性投入
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -2084,7 +2254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：膜领用质量减未用卷材余量，分配至发运的托盘化产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -2098,13 +2268,15 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每包装生产期。
+
 - 选定流：贮存和最终放行前的包装加工 *Piper* 属胡椒
 - 流属性/单位：Mass / kg net pepper
 - 数量规则：扣除灌装损失后包装验收的胡椒净质量，不含包装质量
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每包装生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
 - 质量证据：灌装单元数、皮重核实、检重记录、拒收记录和净质量核算
@@ -2120,7 +2292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量牛皮纸切边、破损袋和拒收纸包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2135,7 +2307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量拒收内衬和缠绕膜边角料；其他聚合物保持分离
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2150,7 +2322,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量破损或拒收聚丙烯袋；与内衬和其他聚合物分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2165,7 +2337,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量破碎或拒收玻璃罐，排除金属封盖和胡椒残余物
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2180,7 +2352,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量拒收金属封盖；具有实质性的非金属内嵌件须分离
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2195,7 +2367,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量破损纸箱和纸板切边
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2210,7 +2382,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量退役托盘质量，并按其书面再用历史分配
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每包装生产期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -2231,7 +2403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入贮存的包装胡椒净质量，链接至确切路线、批次和包装形式
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_records`
@@ -2246,7 +2418,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量贮存、通风、照明和冷却用电，按占用质量-时间或另一披露的因果驱动分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每贮存期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carrier_records`
@@ -2261,7 +2433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅记录成品贮存设备 R-134a 补充量；无相关设备或化学品时记零
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -2276,7 +2448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅记录成品贮存设备 R-410A 补充量；不得与另一制冷剂合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -2291,7 +2463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅记录成品贮存设备 R-32 补充量；不得与另一制冷剂合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -2306,7 +2478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅记录成品贮存设备 R-404A 补充量；不得与另一制冷剂合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -2320,12 +2492,14 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+产出计量　工厂门恰好 1 kg 净重放行胡椒，不含包装质量，并携带所有必需产品和路线限定词。
+
 - 选定流：辣椒（蒌属），加工品 `99d5d3c5-870f-458f-b492-a610d37c8034`
 - 流属性/单位：Mass / kg
-- 数量规则：工厂门恰好 1 kg 净重放行胡椒，不含包装质量，并携带所有必需产品和路线限定词
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：参考量 1 kg
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_records`
@@ -2343,7 +2517,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初充注量 + R-134a 补充量 - 期末充注量 - 回收 R-134a；仅在平衡完整时记录零
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2358,7 +2532,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初充注量 + R-410A 补充量 - 期末充注量 - 回收 R-410A；不得用通用制冷剂损失代替
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2373,7 +2547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初充注量 + R-32 补充量 - 期末充注量 - 回收 R-32；不得用通用制冷剂损失代替
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2388,7 +2562,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初充注量 + R-404A 补充量 - 期末充注量 - 回收 R-404A；不得用通用制冷剂损失代替
 - 数值来源模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每报告期并归一化至放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2412,25 +2586,25 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_lot_records` | `receiving_and_lot_qualification` | 接收胡椒、取样、拒收和验收批次 | lot_record | 称量票据、供应商批次、路线门禁、水分、异物和检查 | 校准称量和受控批次记录 | kg；质量分数 | 每批 | 完整报告期 | 范围内每个接收点 | 验收加拒收质量与接收质量核算 | 衡器核查、批次谱系和检查记录 |
-| `cp_energy_carrier_records` | `hot_air_drying` | 电力、蒸汽、热水、天然气、LPG、柴油和生物质 | meter_and_invoice_record | 仪表、发票、储罐或钢瓶平衡、运行时间、热值和分配驱动 | 仪表读数和原始凭证核算 | kWh；MJ；kg；m3 | 每生产期或每月 | 完整报告期 | 范围内每个用能过程 | 按声明驱动将过程记录与工厂总量核算 | 仪表核查、发票和核算工作表 |
-| `cp_waste_records` | `dry_cleaning_and_grading` | 每种固体废物材料 | waste_transfer_record | 材料身份、容器皮重和毛重、去向、凭证和路线 | 校准称量和转移凭证复核 | kg | 每次外运 | 完整报告期 | 范围内每个产废过程 | 按材料、过程、路线和生产期汇总 | 衡器核查、转移凭证和路线记录 |
-| `cp_threshing_records` | `threshing` | 果穗分离 | batch_record | 投入、分离浆果、梗、运行时间和电力 | 批次称量和仪表读数 | kg；h；kWh | 每批 | 完整报告期 | 范围内每条脱粒线 | 按批闭合湿质量平衡后以放行质量汇总 | 衡器和仪表核查及批次表 |
-| `cp_dust_emission_records` | `milling_and_sieving` | 胡椒粉尘释放 | emission_measurement_record | 捕集效率、捕集粉尘、烟道或室内测量和运行时间 | 代表性测量或透明质量平衡计算 | kg；mg/m3；h | 每生产期或代表性监测测试 | 代表性运行条件和报告期 | 范围内每个粉尘排放点 | 测量结果仅适用于有记录的匹配运行时数 | 测试报告、采样方法和运行日志 |
-| `cp_wet_pretreatment_records` | `wet_pretreatment` | 清洗、热烫和保藏处理 | batch_record | 胡椒质量、水、温度-时间曲线、化学品身份和剂量及排水 | 批次称量、计量和受控投加记录 | kg；m3；degC；min | 每批 | 完整报告期 | 范围内每个湿预处理容器或产线 | 按批核算水和化学品领用 | 校准、批次表和化学品领用记录 |
-| `cp_water_and_wastewater_records` | `white_pepper_retting` | 供水和每股废水 | meter_and_sample_record | 进水表、出水表或槽体平衡、取样时间、浓度和去向 | 计量体积与时间匹配的取样 | m3；kg/m3 | 每生产期 | 含匹配采样区间的完整报告期 | 范围内每个进水和排放点 | 计算负荷前匹配样品和体积期间 | 仪表核查、取样计划、实验室结果和去向记录 |
-| `cp_chemical_input_records` | `product_sanitization` | 每种清洁、预处理和杀菌化学品 | chemical_issue_record | 产品质量、活性浓度、安全数据表、稀释和领用记录 | 受控领用记录和剂量计算 | kg 产品；kg 活性物质 | 每次投加 | 完整报告期 | 范围内每个用化学品过程 | 按化学品和过程分别计算活性质量 | 产品规范、安全数据表和领用记录 |
-| `cp_combustion_emission_records` | `hot_air_drying` | 现场燃料燃烧 | fuel_and_emission_record | 燃料身份和数量、低位热值、设备、因子或测试结果及计算 | 计量燃料结合特定来源因子或测量 | kg；m3；MJ；kg 污染物 | 每报告期 | 完整报告期 | 范围内每个固定燃烧装置 | 按燃料、设备和污染物分别计算 | 燃料记录、因子来源或测试报告及计算表 |
-| `cp_retting_records` | `white_pepper_retting` | 白胡椒水浸沤 | batch_record | 浆果质量、注水和换水、容器体积、时长、温度、废水体积和样品结果 | 批次称量、容器记录、计量和取样 | kg；m3；h；degC | 每浸沤批次 | 完整报告期 | 范围内每个浸沤容器和排放路线 | 浸沤批次与非浸沤路线分开 | 批次表、仪表核查和实验室结果 |
-| `cp_depericarping_records` | `depericarping` | 去果皮和籽粒清洗 | batch_record | 投入、籽粒、果皮、清洗水、电力和路线技术 | 批次称量和公用工程计量 | kg；m3；kWh | 每批 | 完整报告期 | 范围内每条脱皮线 | 按批闭合湿质量和干物质平衡 | 衡器和仪表核查及批次表 |
-| `cp_cleaning_grading_records` | `dry_cleaning_and_grading` | 干法清理、风选、分级和分拣 | lot_record | 投入、验收胡椒、各拒收物、粉尘、电力和设备设置 | 批次称量、仪表读数和设备日志 | kg；kWh | 每批次或生产期 | 完整报告期 | 范围内每条清理和分级线 | 按批次或生产期闭合质量平衡 | 衡器和仪表核查及设备日志 |
-| `cp_drying_batch_records` | `hot_air_drying` | 日晒、封闭太阳能和热风干燥 | batch_record | 投入/输出质量和水分、时间、温度、天气或干燥器设置及每种载体 | 配对批次称量、水分测试和运行日志 | kg；质量分数；h；degC；kWh；MJ | 每批 | 完整报告期和声明季节 | 范围内每种干燥路线和干燥器 | 按路线分别计算去除水和干物质损失 | 衡器、水分方法和仪器核查及批次日志 |
-| `cp_milling_records` | `milling_and_sieving` | 破碎、研磨和筛分 | campaign_record | 进料、合格级分、过大返料、粉尘、拒收物、电力和设置 | 生产期称量、计量和设备日志 | kg；kWh | 每生产期和产品形态 | 完整报告期 | 范围内每条研磨和筛分线 | 按产品形态分别闭合质量平衡 | 衡器和仪表核查及设备日志 |
-| `cp_sanitization_records` | `product_sanitization` | 蒸汽、干热、辐照或其他已识别处理 | treatment_batch_record | 技术、投入/输出质量、时间-剂量-温度、公用工程、拒收物和证书 | 批次称量和处理控制器记录 | kg；min；degC；处理特定剂量；kWh；MJ | 每批 | 完整报告期 | 范围内每种杀菌技术和产线 | 技术路线保持分离并核算处理质量 | 处理证书、控制器记录和衡器核查 |
-| `cp_cleaning_records` | `equipment_cleaning` | 设备或房间干式和湿式清洁 | cleaning_event_record | 事件、区域或设备、水、化学品、废物、废水和生产期分配 | 受控清洁日志、计量和领用记录 | event；m3；kg | 每事件 | 完整报告期 | 范围内每个清洁区域和设备 | 通过书面生产期链接归一化 | 清洁日志、仪表核查和化学品领用记录 |
-| `cp_packaging_records` | `packaging` | 灌装和每一包装层 | packaging_issue_record | 胡椒净质量、材料身份、领退质量、边角料、件数和皮重 | 校准称量和材料领退记录 | kg；item | 每形式和生产期 | 完整报告期 | 范围内每条包装线和形式 | 投入与包装品、边角料和退料核算 | 衡器核查、包装规范和领退记录 |
-| `cp_storage_records` | `finished_goods_storage` | 成品贮存和放行 | lot_release_record | 批次接收、放行质量、时长、条件、损失和放行测试 | 仓库批次记录和校准称量 | kg；day；degC | 每批 | 完整报告期 | 范围内每个成品贮存地点 | 核算贮存、拒收、损失和放行质量 | 仓库记录、放行测试和衡器核查 |
-| `cp_refrigerant_records` | `finished_goods_storage` | 各贮存制冷剂化学品 | equipment_charge_record | 设备台账、化学品标签、期初和期末充注量、补充、回收和维修 | 设备级制冷剂质量平衡 | kg | 至少每年及每次维修 | 完整报告期 | 范围内每个冷藏装置 | 按设备和化学品分别闭合平衡 | 设备台账、维修记录和制冷剂发票 |
+| `cp_receiving_lot_records` | `receiving_and_lot_qualification` | 接收胡椒、取样、拒收和验收批次 | lot_record | 称量票据、供应商批次、路线门禁、水分、异物和检查 | 校准称量和受控批次记录。验收加拒收质量与接收质量核算 | kg；质量分数 | 每批 | 完整报告期 | 范围内每个接收点 | 每 1 kg 参考流 | 衡器核查、批次谱系和检查记录 |
+| `cp_energy_carrier_records` | `hot_air_drying` | 电力、蒸汽、热水、天然气、LPG、柴油和生物质 | meter_and_invoice_record | 仪表、发票、储罐或钢瓶平衡、运行时间、热值和分配驱动 | 仪表读数和原始凭证核算。按声明驱动将过程记录与工厂总量核算 | kWh；MJ；kg；m3 | 每生产期或每月 | 完整报告期 | 范围内每个用能过程 | 每 1 kg 参考流 | 仪表核查、发票和核算工作表 |
+| `cp_waste_records` | `dry_cleaning_and_grading` | 每种固体废物材料 | waste_transfer_record | 材料身份、容器皮重和毛重、去向、凭证和路线 | 校准称量和转移凭证复核。按材料、过程、路线和生产期汇总 | kg | 每次外运 | 完整报告期 | 范围内每个产废过程 | 每 1 kg 参考流 | 衡器核查、转移凭证和路线记录 |
+| `cp_threshing_records` | `threshing` | 果穗分离 | batch_record | 投入、分离浆果、梗、运行时间和电力 | 批次称量和仪表读数。按批闭合湿质量平衡后以放行质量汇总 | kg；h；kWh | 每批 | 完整报告期 | 范围内每条脱粒线 | 每 1 kg 参考流 | 衡器和仪表核查及批次表 |
+| `cp_dust_emission_records` | `milling_and_sieving` | 胡椒粉尘释放 | emission_measurement_record | 捕集效率、捕集粉尘、烟道或室内测量和运行时间 | 代表性测量或透明质量平衡计算。测量结果仅适用于有记录的匹配运行时数 | kg；mg/m3；h | 每生产期或代表性监测测试 | 代表性运行条件和报告期 | 范围内每个粉尘排放点 | 每 1 kg 参考流 | 测试报告、采样方法和运行日志 |
+| `cp_wet_pretreatment_records` | `wet_pretreatment` | 清洗、热烫和保藏处理 | batch_record | 胡椒质量、水、温度-时间曲线、化学品身份和剂量及排水 | 批次称量、计量和受控投加记录。按批核算水和化学品领用 | kg；m3；degC；min | 每批 | 完整报告期 | 范围内每个湿预处理容器或产线 | 每 1 kg 参考流 | 校准、批次表和化学品领用记录 |
+| `cp_water_and_wastewater_records` | `white_pepper_retting` | 供水和每股废水 | meter_and_sample_record | 进水表、出水表或槽体平衡、取样时间、浓度和去向 | 计量体积与时间匹配的取样。计算负荷前匹配样品和体积期间 | m3；kg/m3 | 每生产期 | 含匹配采样区间的完整报告期 | 范围内每个进水和排放点 | 每 1 kg 参考流 | 仪表核查、取样计划、实验室结果和去向记录 |
+| `cp_chemical_input_records` | `product_sanitization` | 每种清洁、预处理和杀菌化学品 | chemical_issue_record | 产品质量、活性浓度、安全数据表、稀释和领用记录 | 受控领用记录和剂量计算。按化学品和过程分别计算活性质量 | kg 产品；kg 活性物质 | 每次投加 | 完整报告期 | 范围内每个用化学品过程 | 每 1 kg 参考流 | 产品规范、安全数据表和领用记录 |
+| `cp_combustion_emission_records` | `hot_air_drying` | 现场燃料燃烧 | fuel_and_emission_record | 燃料身份和数量、低位热值、设备、因子或测试结果及计算 | 计量燃料结合特定来源因子或测量。按燃料、设备和污染物分别计算 | kg；m3；MJ；kg 污染物 | 每报告期 | 完整报告期 | 范围内每个固定燃烧装置 | 每 1 kg 参考流 | 燃料记录、因子来源或测试报告及计算表 |
+| `cp_retting_records` | `white_pepper_retting` | 白胡椒水浸沤 | batch_record | 浆果质量、注水和换水、容器体积、时长、温度、废水体积和样品结果 | 批次称量、容器记录、计量和取样。浸沤批次与非浸沤路线分开 | kg；m3；h；degC | 每浸沤批次 | 完整报告期 | 范围内每个浸沤容器和排放路线 | 每 1 kg 参考流 | 批次表、仪表核查和实验室结果 |
+| `cp_depericarping_records` | `depericarping` | 去果皮和籽粒清洗 | batch_record | 投入、籽粒、果皮、清洗水、电力和路线技术 | 批次称量和公用工程计量。按批闭合湿质量和干物质平衡 | kg；m3；kWh | 每批 | 完整报告期 | 范围内每条脱皮线 | 每 1 kg 参考流 | 衡器和仪表核查及批次表 |
+| `cp_cleaning_grading_records` | `dry_cleaning_and_grading` | 干法清理、风选、分级和分拣 | lot_record | 投入、验收胡椒、各拒收物、粉尘、电力和设备设置 | 批次称量、仪表读数和设备日志。按批次或生产期闭合质量平衡 | kg；kWh | 每批次或生产期 | 完整报告期 | 范围内每条清理和分级线 | 每 1 kg 参考流 | 衡器和仪表核查及设备日志 |
+| `cp_drying_batch_records` | `hot_air_drying` | 日晒、封闭太阳能和热风干燥 | batch_record | 投入/输出质量和水分、时间、温度、天气或干燥器设置及每种载体 | 配对批次称量、水分测试和运行日志。按路线分别计算去除水和干物质损失 | kg；质量分数；h；degC；kWh；MJ | 每批 | 完整报告期和声明季节 | 范围内每种干燥路线和干燥器 | 每 1 kg 参考流 | 衡器、水分方法和仪器核查及批次日志 |
+| `cp_milling_records` | `milling_and_sieving` | 破碎、研磨和筛分 | campaign_record | 进料、合格级分、过大返料、粉尘、拒收物、电力和设置 | 生产期称量、计量和设备日志。按产品形态分别闭合质量平衡 | kg；kWh | 每生产期和产品形态 | 完整报告期 | 范围内每条研磨和筛分线 | 每 1 kg 参考流 | 衡器和仪表核查及设备日志 |
+| `cp_sanitization_records` | `product_sanitization` | 蒸汽、干热、辐照或其他已识别处理 | treatment_batch_record | 技术、投入/输出质量、时间-剂量-温度、公用工程、拒收物和证书 | 批次称量和处理控制器记录。技术路线保持分离并核算处理质量 | kg；min；degC；处理特定剂量；kWh；MJ | 每批 | 完整报告期 | 范围内每种杀菌技术和产线 | 每 1 kg 参考流 | 处理证书、控制器记录和衡器核查 |
+| `cp_cleaning_records` | `equipment_cleaning` | 设备或房间干式和湿式清洁 | cleaning_event_record | 事件、区域或设备、水、化学品、废物、废水和生产期分配 | 受控清洁日志、计量和领用记录。通过书面生产期链接归一化 | event；m3；kg | 每事件 | 完整报告期 | 范围内每个清洁区域和设备 | 每 1 kg 参考流 | 清洁日志、仪表核查和化学品领用记录 |
+| `cp_packaging_records` | `packaging` | 灌装和每一包装层 | packaging_issue_record | 胡椒净质量、材料身份、领退质量、边角料、件数和皮重 | 校准称量和材料领退记录。投入与包装品、边角料和退料核算 | kg；item | 每形式和生产期 | 完整报告期 | 范围内每条包装线和形式 | 每 1 kg 参考流 | 衡器核查、包装规范和领退记录 |
+| `cp_storage_records` | `finished_goods_storage` | 成品贮存和放行 | lot_release_record | 批次接收、放行质量、时长、条件、损失和放行测试 | 仓库批次记录和校准称量。核算贮存、拒收、损失和放行质量 | kg；day；degC | 每批 | 完整报告期 | 范围内每个成品贮存地点 | 每 1 kg 参考流 | 仓库记录、放行测试和衡器核查 |
+| `cp_refrigerant_records` | `finished_goods_storage` | 各贮存制冷剂化学品 | equipment_charge_record | 设备台账、化学品标签、期初和期末充注量、补充、回收和维修 | 设备级制冷剂质量平衡。按设备和化学品分别闭合平衡 | kg | 至少每年及每次维修 | 完整报告期 | 范围内每个冷藏装置 | 每 1 kg 参考流 | 设备台账、维修记录和制冷剂发票 |
 
 ### 计算规则
 
@@ -2444,6 +2618,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 冷藏 | 损失 = 期初充注量 + 补充量 - 期末充注量 - 回收量 | 设备和化学品特定充注记录 | kg 排放到空气的制冷剂 | `eu-pef-method-2021` |
 | `calc_packaging_mass` | 包装 | 包装消耗 = 领用质量 - 经核实未用退料；可重复使用份额按实测质量除以记录使用次数 | 材料身份、领退、实测质量和再用历史 | 每种包装材料 kg |  |
 | `calc_weighted_mix` | 明确声明的产品混合物 | 混合交换量 = 各独立建模路线交换量 × 披露的放行质量份额之和 | 路线特定数据集及总和为 1 的份额 | 仅用于披露的有意产品混合物 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

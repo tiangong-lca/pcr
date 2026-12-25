@@ -35,11 +35,11 @@ The foreground data package shall identify the production route, feed origin, zi
 | How much | 1 kg unwrought zinc at the zinc-production facility gate |
 | How well | Meets the declared zinc grade, composition, physical-form, and customer or product-specification requirements |
 | How long or cycle | One production lot; no service duration is assigned |
-| reference_flow_link | The normalized output row `out_unwrought_zinc` |
+| reference_flow_link | `out_unwrought_zinc` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Zinc, unwrought |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground data package shall identify the production route, feed origin, zi
 | Required qualifiers | production route; primary and secondary feed shares; product physical form; zinc grade and purity; alloying status and composition; facility geography; technology; reference year; electricity supply; fuel mix; sulfuric-acid recovery status; allocation method; facility-gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The normalized output row `out_unwrought_zinc`
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record zinc concentrate received from beneficiation when a primary route is used
 - Amount rule: measured received concentrate mass, with moisture and zinc grade retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_mass`
@@ -117,7 +119,7 @@ Record net sulfuric acid entering the hydrometallurgical route after separating 
 - Amount rule: purchased plus transferred-in sulfuric acid, excluding internal recycle, with concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_mass`
@@ -132,7 +134,7 @@ Record process water consumed in leaching, washing, cooling make-up, gas cleanin
 - Amount rule: metered water entering the foreground system minus separately measured pass-through returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -147,7 +149,7 @@ Record electricity delivered across the facility boundary for electrolysis, reto
 - Amount rule: revenue-meter imports minus metered exports, with onsite generation reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -162,7 +164,7 @@ Record natural gas consumed for direct process heat only when the facility uses 
 - Amount rule: metered natural-gas consumption assigned to included zinc-production operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_meter`
@@ -177,7 +179,7 @@ Record metallurgical coke only for thermal reduction, Imperial Smelting, electro
 - Amount rule: measured coke charged to included zinc-production operations, with moisture, ash, and carbon content retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_meter`
@@ -194,7 +196,7 @@ Record zinc scrap accepted as a waste input only when the secondary route is inc
 - Amount rule: measured received zinc-scrap mass, with moisture, zinc content, and contaminants retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_mass`
@@ -212,12 +214,14 @@ No elementary input is prescribed. Resource extractions embodied in purchased pr
 
 Record only conforming zinc metal leaving the facility in unwrought market form. The reference-product UUID remains unresolved because the zinc-ingot candidate conflicts with its fabricated-zinc classification.
 
+Output measurement — normalize measured net saleable unwrought-zinc output to 1 kg.
+
 - Selected flow: Zinc, unwrought
 - Flow property / unit: Mass / kg
-- Amount rule: normalize measured net saleable unwrought-zinc output to 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_mass`
@@ -232,7 +236,7 @@ Record sulfuric acid leaving the foreground facility as a saleable co-product; d
 - Amount rule: measured exported acid solution mass with acid concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
@@ -249,7 +253,7 @@ Record zinc slag crossing the facility boundary from thermal zinc production or 
 - Amount rule: measured slag mass leaving the foreground system, separated from internally recycled slag
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -264,7 +268,7 @@ Record solid residue leaving leaching and purification in the hydrometallurgical
 - Amount rule: measured residue mass leaving the foreground system, with wet mass, moisture, dry mass, and zinc content retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -281,7 +285,7 @@ Record direct fossil carbon dioxide from carbonaceous reducing agents and onsite
 - Amount rule: measured direct fossil CO2 or facility carbon balance for included operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions`
@@ -296,7 +300,7 @@ Record sulfur dioxide remaining after sulfur recovery and air-pollution control,
 - Amount rule: measured controlled stack plus quantified fugitive sulfur-dioxide emissions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions`
@@ -311,7 +315,7 @@ Record zinc in controlled and fugitive air emissions as elemental zinc mass, not
 - Amount rule: measured zinc mass in stack and fugitive air releases
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions`
@@ -326,7 +330,7 @@ Record dissolved and suspended zinc discharged across the facility water boundar
 - Amount rule: treated-effluent volume multiplied by representative zinc concentration, plus separately measured direct releases
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable unwrought zinc output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions`
@@ -343,18 +347,20 @@ Record dissolved and suspended zinc discharged across the facility water boundar
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feed_mass` | `zinc_unwrought_production` | zinc concentrate and zinc scrap | weighbridge and laboratory records | received mass; tare; moisture; zinc grade; lot id; supplier; feed route | reconcile weighbridge tickets with laboratory certificates and stock change | kg; mass fraction | each receipt and monthly close | representative continuous 12-month period | all feed receiving points in scope | receipts plus opening stock minus closing stock, separated by feed type, then normalized | calibrated scale records; sampling plan; laboratory QA/QC; stock reconciliation |
-| `cp_reagent_mass` | `zinc_unwrought_production` | sulfuric acid input | purchase, transfer, tank, and concentration records | solution mass or volume; density; acid fraction; opening and closing stock; internal recycle | reconcile invoices and calibrated tank measurements; distinguish purchased, generated, recycled, and exported acid | kg solution; kg H2SO4 | batch or daily meter and monthly close | same 12-month period as product output | all included acid storage and process circuits | purchased plus transfer-in plus opening stock minus closing stock minus export, excluding internal recycle | tank calibration; density and assay method; invoice reconciliation |
-| `cp_water_meter` | `zinc_unwrought_production` | process water input | water-meter records | withdrawal; purchased water; returned pass-through water; meter id | read calibrated boundary and sub-meters and reconcile with utility invoices | kg or m3 | daily or monthly | same 12-month period as product output | all included water entry points | net consumed boundary water, converted with documented density when needed | meter calibration; water balance; missing-data log |
-| `cp_electricity_meter` | `zinc_unwrought_production` | purchased electricity input | revenue and sub-meter records | imported kWh; exported kWh; onsite generation; voltage; meter id | reconcile revenue meter, sub-meters, and onsite generation records | kWh | interval or monthly | same 12-month period as product output | all included electrical boundary meters | imports minus exports; do not net onsite generation against fuel inputs without disclosure | meter calibration; invoices; energy balance |
-| `cp_fuel_meter` | `zinc_unwrought_production` | natural gas and metallurgical coke | fuel meter, scale, inventory, and assay records | gas volume; reference conditions; calorific value; coke mass; moisture; ash; carbon; stock change | reconcile gas bills and calibrated meters; reconcile coke receipts, scales, and stocks | m3; MJ; kg | continuous or each delivery and monthly close | same 12-month period as product output | all included fuel and reductant entry points | consumption equals receipts plus opening stock minus closing stock, separated by material and use | meter and scale calibration; supplier assay; carbon balance |
-| `cp_product_mass` | `zinc_unwrought_production` | unwrought zinc and sulfuric acid outputs | casting scale, dispatch, tank, and laboratory records | gross cast zinc; internal remelt; off-spec return; net saleable zinc; acid solution mass; acid fraction; shipment id | reconcile production, internal return, inventory, and dispatch records | kg | lot and monthly close | same 12-month period as inputs | all product and co-product exit points | net saleable output equals shipped plus closing stock minus opening stock, excluding internal recycle | calibrated scales and tanks; product assay; dispatch reconciliation |
-| `cp_waste_mass` | `zinc_unwrought_production` | zinc slag and zinc-bearing leach residue | waste scale, manifest, moisture, and assay records | wet mass; moisture; dry mass; zinc grade; destination; internal recycle | reconcile scales, waste manifests, laboratory assays, and internal returns | kg | each shipment and monthly close | same 12-month period as product output | all included waste exit points | external output only; internal recycle remains inside the boundary | scale calibration; chain of custody; laboratory QA/QC; waste-handler receipt |
-| `cp_emissions` | `zinc_unwrought_production` | fossil CO2, sulfur dioxide, zinc to air, and zinc to water | continuous monitoring, stack tests, effluent monitoring, fuel and reductant assays | gas flow; concentration; operating hours; effluent flow; zinc concentration; fuel carbon; coke carbon; control-device downtime | use validated direct measurements where available; otherwise calculate from collected activity and assay data with stated equations | kg; concentration; flow rate | continuous, campaign, or permit-compliant sampling with monthly aggregation | representative continuous 12-month period including abnormal operation | all included point, fugitive, and water discharge boundaries | sum measured points and justified fugitive estimates; prevent process-energy double counting | calibration; detection limits; sampling representativeness; laboratory QA/QC; mass and carbon balances |
+| `cp_feed_mass` | `zinc_unwrought_production` | zinc concentrate and zinc scrap | weighbridge and laboratory records | received mass; tare; moisture; zinc grade; lot id; supplier; feed route | reconcile weighbridge tickets with laboratory certificates and stock change. receipts plus opening stock minus closing stock, separated by feed type, then normalized | kg; mass fraction | each receipt and monthly close | representative continuous 12-month period | all feed receiving points in scope | per 1 kg reference flow | calibrated scale records; sampling plan; laboratory QA/QC; stock reconciliation |
+| `cp_reagent_mass` | `zinc_unwrought_production` | sulfuric acid input | purchase, transfer, tank, and concentration records | solution mass or volume; density; acid fraction; opening and closing stock; internal recycle | reconcile invoices and calibrated tank measurements; distinguish purchased, generated, recycled, and exported acid. purchased plus transfer-in plus opening stock minus closing stock minus export, excluding internal recycle | kg solution; kg H2SO4 | batch or daily meter and monthly close | same 12-month period as product output | all included acid storage and process circuits | per 1 kg reference flow | tank calibration; density and assay method; invoice reconciliation |
+| `cp_water_meter` | `zinc_unwrought_production` | process water input | water-meter records | withdrawal; purchased water; returned pass-through water; meter id | read calibrated boundary and sub-meters and reconcile with utility invoices. net consumed boundary water, converted with documented density when needed | kg or m3 | daily or monthly | same 12-month period as product output | all included water entry points | per 1 kg reference flow | meter calibration; water balance; missing-data log |
+| `cp_electricity_meter` | `zinc_unwrought_production` | purchased electricity input | revenue and sub-meter records | imported kWh; exported kWh; onsite generation; voltage; meter id | reconcile revenue meter, sub-meters, and onsite generation records. imports minus exports; do not net onsite generation against fuel inputs without disclosure | kWh | interval or monthly | same 12-month period as product output | all included electrical boundary meters | per 1 kg reference flow | meter calibration; invoices; energy balance |
+| `cp_fuel_meter` | `zinc_unwrought_production` | natural gas and metallurgical coke | fuel meter, scale, inventory, and assay records | gas volume; reference conditions; calorific value; coke mass; moisture; ash; carbon; stock change | reconcile gas bills and calibrated meters; reconcile coke receipts, scales, and stocks. consumption equals receipts plus opening stock minus closing stock, separated by material and use | m3; MJ; kg | continuous or each delivery and monthly close | same 12-month period as product output | all included fuel and reductant entry points | per 1 kg reference flow | meter and scale calibration; supplier assay; carbon balance |
+| `cp_product_mass` | `zinc_unwrought_production` | unwrought zinc and sulfuric acid outputs | casting scale, dispatch, tank, and laboratory records | gross cast zinc; internal remelt; off-spec return; net saleable zinc; acid solution mass; acid fraction; shipment id | reconcile production, internal return, inventory, and dispatch records. net saleable output equals shipped plus closing stock minus opening stock, excluding internal recycle | kg | lot and monthly close | same 12-month period as inputs | all product and co-product exit points | per 1 kg reference flow | calibrated scales and tanks; product assay; dispatch reconciliation |
+| `cp_waste_mass` | `zinc_unwrought_production` | zinc slag and zinc-bearing leach residue | waste scale, manifest, moisture, and assay records | wet mass; moisture; dry mass; zinc grade; destination; internal recycle | reconcile scales, waste manifests, laboratory assays, and internal returns. external output only; internal recycle remains inside the boundary | kg | each shipment and monthly close | same 12-month period as product output | all included waste exit points | per 1 kg reference flow | scale calibration; chain of custody; laboratory QA/QC; waste-handler receipt |
+| `cp_emissions` | `zinc_unwrought_production` | fossil CO2, sulfur dioxide, zinc to air, and zinc to water | continuous monitoring, stack tests, effluent monitoring, fuel and reductant assays | gas flow; concentration; operating hours; effluent flow; zinc concentration; fuel carbon; coke carbon; control-device downtime | use validated direct measurements where available; otherwise calculate from collected activity and assay data with stated equations. sum measured points and justified fugitive estimates; prevent process-energy double counting | kg; concentration; flow rate | continuous, campaign, or permit-compliant sampling with monthly aggregation | representative continuous 12-month period including abnormal operation | all included point, fugitive, and water discharge boundaries | per 1 kg reference flow | calibration; detection limits; sampling representativeness; laboratory QA/QC; mass and carbon balances |
 
 ### Calculation Rules
 

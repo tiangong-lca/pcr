@@ -40,11 +40,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格服装质量，不含包装 |
 | How well | 符合声明的产品规格和最终验收标准，并声明服装子型、纤维成分、结构、尺码或产量加权尺码组合、组件、颜色、整理与含湿状态 |
 | How long or cycle | 一个声明的生产批次或代表性报告期；使用寿命和穿着次数属于独立的下游使用限定信息 |
-| reference_flow_link | 质量归一化的制造参考流；转换为单件或基于使用的功能单位时，必须采用实测服装质量以及明确的寿命/使用情景 |
+| reference_flow_link | `finished_cpc28221_garment` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格成品服装 |
+| 参考数量 | 1 |
 | 参考产品流 | 针织或钩编的男装、男童套装、外衣、夹克衫、长裤、短裤及其类似物品 `e5e9f30a-061b-4cbc-bdb3-3d86985acff6` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 服装子型；预期穿着者群体；纤维成分和质量百分比；针织或钩编结构；外层面料、里料与衬料规格；辅料与闭合件配置；尺码或产量加权尺码组合；单件服装质量或分布；颜色与着色路线；整理处理；成品含湿状态；制造场址和地理位置；所含操作；报告期；包装排除；投影为基于使用的功能单位时的预期使用次数和护理情景 |
 
 构建前景数据包时，`必需限定信息` 中每一项都应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺少必需限定信息会使参考流不完整。
+
+产品及交付条件　质量归一化的制造参考流；转换为单件或基于使用的功能单位时，必须采用实测服装质量以及明确的寿命/使用情景
+
+计量口径　1 kg 净合格成品服装
 
 ## 4. 计量与单位规则
 
@@ -114,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据经核验的领料、退料与库存变动记录计算净面料消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_records`
@@ -124,13 +128,15 @@ sync_with: pcr.en-US.md
 
 铺布、裁剪、抽风及直接相关控制所用电力与缝制、整理和包装用电分别记录。
 
+原始记录基准　每 kg 合格外层裁片。
+
 - 选定流：用户侧低压交流电力
 - 流属性/单位：Energy / kWh
 - 数量规则：裁剪设备及其直接辅助设备的分表用电量，或有文件依据的物理分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格外层裁片
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -147,13 +153,15 @@ sync_with: pcr.en-US.md
 
 为所声明服装子型验收合格的裁片是铺布和裁剪过程的实测内部输出。
 
+原始记录基准　每 kg 合格外层裁片。
+
 - 选定流：65% 聚酯纤维/35% 棉针织服装外层裁片
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转移至成衣组装的合格裁片实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格外层裁片
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -164,13 +172,15 @@ sync_with: pcr.en-US.md
 
 代表性外层面料的边角料和不可用布片作为一种成分特定的废物交换离开裁剪过程；保留实际去向。
 
+原始记录基准　每 kg 合格外层裁片。
+
 - 选定流：65% 聚酯纤维/35% 棉针织裁剪废料
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按裁剪批次和去向实测净废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格外层裁片
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -187,13 +197,15 @@ sync_with: pcr.en-US.md
 
 从裁剪过程转移的合格外层裁片作为缝制与组装的内部材料输入记录。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：65% 聚酯纤维/35% 棉针织服装外层裁片
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：来自 material_cutting 的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -202,13 +214,15 @@ sync_with: pcr.en-US.md
 
 跨越场址边界的成品聚酯纤维缝纫线与外层面料及其他组件独立记录。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：成品聚酯纤维缝纫线
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：领料质量减去有文件记录的退料所得净缝纫线消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -217,13 +231,15 @@ sync_with: pcr.en-US.md
 
 机织聚酯纤维里料是有里夹克、大衣、西服套装或长裤的一项独立条件组件；仅当经批准的物料清单确认没有里料时才不适用。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：成品 100% 聚酯纤维机织服装里料，90 g/m2
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：依据领料、退料与库存变动记录计算净里料消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -232,13 +248,15 @@ sync_with: pcr.en-US.md
 
 使用聚酯纤维粘合衬料稳定前片、领部、腰头或可比服装部件时，将其作为独立条件交换记录。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：100% 聚酯纤维非织造粘合服装衬料，45 g/m2
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：依据领料、退料与库存变动记录计算净衬料消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -247,13 +265,15 @@ sync_with: pcr.en-US.md
 
 服装规格规定使用尼龙线圈拉链时，将其独立记录；质量来自经核验的组件质量和批次级计数。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：5 号尼龙线圈聚酯带拉链
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：安装拉链件数乘以经核验的平均单件质量，并与领料和退料记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_component_count_mass_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -262,13 +282,15 @@ sync_with: pcr.en-US.md
 
 经批准的服装规格含有聚酯四孔纽扣时，将其作为一种组件特定交换记录。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：15 mm 聚酯四孔服装纽扣
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：安装纽扣件数乘以经核验的平均单件质量，并与领料和退料记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_component_count_mass_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -277,13 +299,15 @@ sync_with: pcr.en-US.md
 
 缝纫机、电力熨烫设备、抽风及直接相关组装控制所用电力仅在本过程中记录。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：用户侧低压交流电力
 - 流属性/单位：Energy / kWh
 - 数量规则：缝制与组装的分表用电量，或有文件依据的物理分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -300,13 +324,15 @@ sync_with: pcr.en-US.md
 
 缝制和组装后验收合格的成衣在条件性湿整理或终检前计量。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：组装完成的 65% 聚酯纤维/35% 棉针织男式服装
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格组装输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -317,13 +343,15 @@ sync_with: pcr.en-US.md
 
 线头和不可用聚酯缝纫线段作为一种具体废物交换离开组装过程，不与外层面料裁剪废料合并。
 
+原始记录基准　每 kg 合格组装成衣。
+
 - 选定流：聚酯缝纫线线头
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按生产批次和去向实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格组装成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_records`
 - 来源：`af-pefcr-2025-v3-1`
@@ -340,13 +368,15 @@ sync_with: pcr.en-US.md
 
 转入声明的洗涤或湿整理配方的组装成衣在处理前计量。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：组装完成的 65% 聚酯纤维/35% 棉针织男式服装
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入纳入范围内湿整理批次的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -355,13 +385,15 @@ sync_with: pcr.en-US.md
 
 供应成衣洗涤或湿整理的新鲜工艺水与循环用水和废水分别记录。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：成衣湿整理用新鲜工艺水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至所声明整理批次的计量新鲜水输入
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -370,13 +402,15 @@ sync_with: pcr.en-US.md
 
 所声明的非离子洗涤剂制剂与氢氧化钠及每种其他工艺化学品独立记录。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：C12-15 脂肪醇聚氧乙烯醚（7 EO）70% 水溶液洗涤剂制剂
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：所声明配方的净制剂领用质量，并与退料和库存记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_recipe_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -385,13 +419,15 @@ sync_with: pcr.en-US.md
 
 经批准的成衣整理配方使用碱处理时，氢氧化钠是一项独立条件化学品交换。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：氢氧化钠 50% 水溶液
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：所声明配方的 50% 溶液净领用质量，并与退料和库存记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_recipe_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -400,13 +436,15 @@ sync_with: pcr.en-US.md
 
 浴液加热、熨烫、干燥或焙烘使用的外购饱和蒸汽与电力和场内燃料独立记录。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：0.5 MPa(g) 外购饱和蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：供给所声明整理批次的计量蒸汽；仅当供应商核算采用该基础时扣除单独计量的冷凝水回流
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -415,13 +453,15 @@ sync_with: pcr.en-US.md
 
 洗涤设备、泵、脱水、干燥、焙烘及直接相关控制所用电力仅在整理过程中记录。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：用户侧低压交流电力
 - 流属性/单位：Energy / kWh
 - 数量规则：纳入整理批次的分表用电量，或有文件依据的物理分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -438,13 +478,15 @@ sync_with: pcr.en-US.md
 
 声明的湿处理或热处理和调湿后验收合格的成衣是该过程的实测输出。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：湿整理后的 65% 聚酯纤维/35% 棉针织男式服装
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入终检的实测调湿合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -455,13 +497,15 @@ sync_with: pcr.en-US.md
 
 所声明成衣整理配方排出的废水与新鲜水、化学品和固体残渣独立记录，并保留实际处理路线。
 
+原始记录基准　每 kg 合格湿整理成衣。
+
 - 选定流：65% 聚酯纤维/35% 棉针织服装湿整理废水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至所声明整理批次的计量排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格湿整理成衣
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -483,7 +527,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 garment_assembly 转入终检的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
@@ -498,7 +542,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 garment_wet_finishing 转入终检的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
@@ -513,7 +557,7 @@ sync_with: pcr.en-US.md
 - 数量规则：终检与包装的分表用电量，或有文件依据的物理分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_records`
@@ -528,7 +572,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放服装袋件数乘以经核验的平均单件质量，再扣除有记录的未用退料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -543,7 +587,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所包装服装分配纸箱件数，并乘以经核验的平均纸箱质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -561,12 +605,14 @@ sync_with: pcr.en-US.md
 
 这是定量参考输出。包装不计入其质量，并在单独的输入卡中记录。
 
+产出计量　根据实测净合格输出归一化后恰好为 1 kg。
+
 - 选定流：针织或钩编的男装、男童套装、外衣、夹克衫、长裤、短裤及其类似物品 `e5e9f30a-061b-4cbc-bdb3-3d86985acff6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据实测净合格输出归一化后恰好为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`unsd-cpc-3-2025`
@@ -582,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次和去向实测不合格服装净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格成品服装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_records`
@@ -606,15 +652,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `material_cutting`; `garment_assembly` | 外层面料、缝纫线、里料和衬料 | 收货、领料、退料、库存和称量记录 | 材料身份；成分；规格；供应商批次；期初库存；收货；领料；退料；期末库存；净质量 | 经校准秤和受控库存记录 | kg | 每个材料批次和生产订单 | 完整报告期 | 全部纳入仓库、裁剪线和组装线 | 按材料和订单计算净消耗量；与库存变动核对 | 秤校准；供应商规格；批次追溯；库存核对 |
-| `cp_component_count_mass_records` | `garment_assembly` | 尼龙线圈拉链和聚酯四孔纽扣 | 组件领退料和单件质量测试记录 | 组件身份；规格；批次；领用件数；退回件数；安装件数；样本数；样本质量；平均单件质量 | 受控计数加经校准秤单件质量测试 | 件和 kg | 每个组件批次和生产订单 | 完整报告期 | 全部纳入组装线 | 净安装件数 × 经核验平均单件质量；与领料减退料核对 | 计数核对；秤校准；单件质量测试；物料清单 |
-| `cp_electricity_records` | `material_cutting`; `garment_assembly`; `garment_wet_finishing`; `inspection_packaging` | 用户侧低压电力 | 过程分表或有文件依据的分配记录 | 电表 id；起始读数；终止读数；kWh；过程 id；批次；时间区间；共表分配驱动 | 经校准分表；仅在无专用计量时采用有文件依据的物理分配 | kWh | 每批或计量区间 | 完整报告期 | 每个纳入用电点 | 有效读数差仅分配一次至过程和批次 | 校准；读数日志；分配工作表；发票核对 |
-| `cp_production_output_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | 裁片、组装成衣、检验输入和合格输出 | 生产转移、称量和检验记录 | 产品 id；服装子型；订单；批次；限定信息；毛质量；包装质量；净质量；合格数量；不合格数量 | 与生产和放行记录关联的经校准秤 | kg | 每个生产批次 | 完整报告期 | 全部纳入生产线 | 合计合格净输出；与次品和包装分别记录 | 秤校准；转移记录；检验放行；批次谱系 |
-| `cp_waste_mass_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | 针织裁剪废料、聚酯缝纫线线头和不合格服装 | 废物称量和转移记录 | 废物身份；成分；来源 row_id；批次；毛质量；皮重；净质量；返工状态；去向 | 在产生或发运处用经校准秤称量，并与去向证据核对 | kg | 每次废物转移 | 完整报告期 | 每个纳入废物产生点 | 按原子废物行、批次和去向合计净质量 | 秤校准；转移单；去向收据；返工日志 |
-| `cp_wet_finishing_records` | `garment_wet_finishing` | 成衣输入/输出、新鲜工艺水和废水 | 批次单、转移称量和进出水计量记录 | 配方 id；服装批次；输入质量；输出质量；进水表；出水表；循环水；排放路线；处理 | 与整理批次关联的经校准秤和流量计 | kg 和 m3 | 每个整理批次或计量区间 | 完整报告期 | 全部纳入整理线和排放点 | 分别汇总每项交换；核对成衣和水量平衡 | 校准；批次单；水平衡；排放记录 |
-| `cp_chemical_recipe_records` | `garment_wet_finishing` | 非离子洗涤剂和氢氧化钠 | 配方、领料、退料、浓度和库存记录 | 化学品身份；制剂；供应商；批次；领用质量；退回质量；活性分数；配方 id | 受控配方和库存记录，并与供应商规格或安全数据表核对 | kg 制剂和 kg 活性物 | 每个整理批次 | 完整报告期 | 每个纳入配方和生产线 | 按化学品计算净制剂质量；仅在规定时计算活性物当量质量 | 批次单；供应商规格；安全数据表；库存核对 |
-| `cp_steam_records` | `garment_wet_finishing` | 外购饱和蒸汽 | 蒸汽计量和供应商记录 | 仪表 id；起始读数；终止读数；蒸汽质量；压力；冷凝水回流；批次 | 经校准蒸汽表，并与供应商发票核对 | kg | 每个批次或计量区间 | 完整报告期 | 全部纳入蒸汽用户 | 将有效仪表读数差分配至适用批次 | 校准；供应商发票；压力日志；冷凝水记录 |
-| `cp_packaging_records` | `inspection_packaging` | PE-LD 服装袋和瓦楞纸板箱 | 包装领退料、计数、规格和单件质量记录 | 包装身份；材料；规格；领用件数；退回件数；包装服装件数；样本质量；平均单件质量 | 受控计数记录加经校准秤单件质量测试 | 件和 kg | 每个包装批次和生产订单 | 完整报告期 | 每个纳入包装线 | 净包装件数 × 经核验平均单件质量；按包装服装质量分配共用纸箱 | 规格；计数核对；秤校准；包装记录 |
+| `cp_material_mass_records` | `material_cutting`; `garment_assembly` | 外层面料、缝纫线、里料和衬料 | 收货、领料、退料、库存和称量记录 | 材料身份；成分；规格；供应商批次；期初库存；收货；领料；退料；期末库存；净质量 | 经校准秤和受控库存记录。按材料和订单计算净消耗量；与库存变动核对 | kg | 每个材料批次和生产订单 | 完整报告期 | 全部纳入仓库、裁剪线和组装线 | 每 1 kg 参考流 | 秤校准；供应商规格；批次追溯；库存核对 |
+| `cp_component_count_mass_records` | `garment_assembly` | 尼龙线圈拉链和聚酯四孔纽扣 | 组件领退料和单件质量测试记录 | 组件身份；规格；批次；领用件数；退回件数；安装件数；样本数；样本质量；平均单件质量 | 受控计数加经校准秤单件质量测试。净安装件数 × 经核验平均单件质量；与领料减退料核对 | 件和 kg | 每个组件批次和生产订单 | 完整报告期 | 全部纳入组装线 | 每 1 kg 参考流 | 计数核对；秤校准；单件质量测试；物料清单 |
+| `cp_electricity_records` | `material_cutting`; `garment_assembly`; `garment_wet_finishing`; `inspection_packaging` | 用户侧低压电力 | 过程分表或有文件依据的分配记录 | 电表 id；起始读数；终止读数；kWh；过程 id；批次；时间区间；共表分配驱动 | 经校准分表；仅在无专用计量时采用有文件依据的物理分配。有效读数差仅分配一次至过程和批次 | kWh | 每批或计量区间 | 完整报告期 | 每个纳入用电点 | 每 1 kg 参考流 | 校准；读数日志；分配工作表；发票核对 |
+| `cp_production_output_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | 裁片、组装成衣、检验输入和合格输出 | 生产转移、称量和检验记录 | 产品 id；服装子型；订单；批次；限定信息；毛质量；包装质量；净质量；合格数量；不合格数量 | 与生产和放行记录关联的经校准秤。合计合格净输出；与次品和包装分别记录 | kg | 每个生产批次 | 完整报告期 | 全部纳入生产线 | 每 1 kg 参考流 | 秤校准；转移记录；检验放行；批次谱系 |
+| `cp_waste_mass_records` | `material_cutting`; `garment_assembly`; `inspection_packaging` | 针织裁剪废料、聚酯缝纫线线头和不合格服装 | 废物称量和转移记录 | 废物身份；成分；来源 row_id；批次；毛质量；皮重；净质量；返工状态；去向 | 在产生或发运处用经校准秤称量，并与去向证据核对。按原子废物行、批次和去向合计净质量 | kg | 每次废物转移 | 完整报告期 | 每个纳入废物产生点 | 每 1 kg 参考流 | 秤校准；转移单；去向收据；返工日志 |
+| `cp_wet_finishing_records` | `garment_wet_finishing` | 成衣输入/输出、新鲜工艺水和废水 | 批次单、转移称量和进出水计量记录 | 配方 id；服装批次；输入质量；输出质量；进水表；出水表；循环水；排放路线；处理 | 与整理批次关联的经校准秤和流量计。分别汇总每项交换；核对成衣和水量平衡 | kg 和 m3 | 每个整理批次或计量区间 | 完整报告期 | 全部纳入整理线和排放点 | 每 1 kg 参考流 | 校准；批次单；水平衡；排放记录 |
+| `cp_chemical_recipe_records` | `garment_wet_finishing` | 非离子洗涤剂和氢氧化钠 | 配方、领料、退料、浓度和库存记录 | 化学品身份；制剂；供应商；批次；领用质量；退回质量；活性分数；配方 id | 受控配方和库存记录，并与供应商规格或安全数据表核对。按化学品计算净制剂质量；仅在规定时计算活性物当量质量 | kg 制剂和 kg 活性物 | 每个整理批次 | 完整报告期 | 每个纳入配方和生产线 | 每 1 kg 参考流 | 批次单；供应商规格；安全数据表；库存核对 |
+| `cp_steam_records` | `garment_wet_finishing` | 外购饱和蒸汽 | 蒸汽计量和供应商记录 | 仪表 id；起始读数；终止读数；蒸汽质量；压力；冷凝水回流；批次 | 经校准蒸汽表，并与供应商发票核对。将有效仪表读数差分配至适用批次 | kg | 每个批次或计量区间 | 完整报告期 | 全部纳入蒸汽用户 | 每 1 kg 参考流 | 校准；供应商发票；压力日志；冷凝水记录 |
+| `cp_packaging_records` | `inspection_packaging` | PE-LD 服装袋和瓦楞纸板箱 | 包装领退料、计数、规格和单件质量记录 | 包装身份；材料；规格；领用件数；退回件数；包装服装件数；样本质量；平均单件质量 | 受控计数记录加经校准秤单件质量测试。净包装件数 × 经核验平均单件质量；按包装服装质量分配共用纸箱 | 件和 kg | 每个包装批次和生产订单 | 完整报告期 | 每个纳入包装线 | 每 1 kg 参考流 | 规格；计数核对；秤校准；包装记录 |
 
 ### 计算规则
 
@@ -626,6 +672,7 @@ sync_with: pcr.en-US.md
 | `calc_reference_normalization` | 每项清单交换 | 归一化交换 = 报告期交换量 ÷ 报告期净合格成品服装质量 | 交换量；合格产品质量 | 每 1 kg 参考产品的交换量 | `ec-pef-2021-2279` |
 | `calc_garment_mass_balance` | 从裁剪到终检 | 核对外层面料、缝纫线、里料、衬料、闭合件、合格服装、实测库存变化、裁剪废料、线头、不合格服装和保留返工；调查每项残差。 | 材料输入；中间和最终输出；废物；库存变化；保留返工 | 报告期质量平衡核对 | `af-pefcr-2025-v3-1` |
 | `calc_water_balance` | 条件性湿整理 | 水平衡残差 = 新鲜进水 + 其他声明水输入 - 废水排放 - 实测产品水分变化 - 单独计量的蒸发或滞留水 | 进出水表；成衣含湿；蒸发估算 | 披露的水平衡残差 | `eu-textiles-bat-2022-2508` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

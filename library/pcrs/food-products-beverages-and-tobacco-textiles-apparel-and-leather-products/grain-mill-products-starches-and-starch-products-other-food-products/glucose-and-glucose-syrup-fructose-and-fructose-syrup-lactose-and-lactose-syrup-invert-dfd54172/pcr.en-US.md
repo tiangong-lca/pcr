@@ -37,11 +37,11 @@ The PCR excludes native or modified starch sold as the reference product, sucros
 | How much | 1 kg net product as supplied at the reporting facility gate |
 | How well | conforming to the declared commercial or regulatory specification, with product subtype, physical form, total solids or moisture basis, and composition descriptors reported as applicable |
 | How long or cycle | one production batch or campaign represented by the declared reporting period |
-| reference_flow_link | rf_declared_sugar_product |
+| reference_flow_link | `declared_sugar_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Dextrose Monohydrate `8f56ee97-f5f8-4685-a958-74f586b40cd9` (representative product form only) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ The PCR excludes native or modified starch sold as the reference product, sucros
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comments, product descriptions, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
 The representative product flow may be retained only when the actual product is Dextrose Monohydrate and the dataset specification is compatible with that identity. Otherwise, the data producer must select and fully read back a more specific Tiangong product flow before using it, or leave the product-flow UUID unresolved for review rather than substituting the representative UUID.
+
+Product and gate — rf_declared_sugar_product
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ Record every route-specific feedstock crossing the facility boundary, such as st
 - Amount rule: measured net receipt by feedstock lot, corrected for returns and linked to measured moisture or total solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipts`
@@ -124,7 +126,7 @@ Record freshwater and externally supplied process water used for washing, diluti
 - Amount rule: metered or calculated from calibrated batch additions, net of separately measured returned water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -145,7 +147,7 @@ Record the mass and composition of the prepared stream transferred to conversion
 - Amount rule: measured transfer mass or calculated mass from calibrated vessel level and batch-specific density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_streams`
@@ -162,7 +164,7 @@ Record screened foreign material, off-specification feedstock, filter residues, 
 - Amount rule: measured container, scale, or disposal record mass by waste type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_coproducts`
@@ -185,7 +187,7 @@ Record the actual feedstock entering hydrolysis, saccharification, isomerisation
 - Amount rule: measured transfer or receipt mass with batch-specific solids or composition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_streams`
@@ -200,7 +202,7 @@ Record enzymes, acids, bases, catalysts, salts, decolourising agents, ion-exchan
 - Amount rule: issued-to-batch mass or volume minus measured returns, normalized by conforming product output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_processing_materials`
@@ -215,7 +217,7 @@ Record metered electricity for agitation, pumping, separation, controls, and oth
 - Amount rule: submetered use, or documented equipment-hour allocation when no dedicated meter exists
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -230,7 +232,7 @@ Record steam, heat, or fuel used for gelatinisation, reaction temperature contro
 - Amount rule: metered use or documented boiler and distribution allocation with conversion efficiency retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -251,7 +253,7 @@ Record the actual intermediate product identity, mass, total solids or moisture,
 - Amount rule: measured transfer mass with batch-specific solids and product-identity test result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_streams`
@@ -268,7 +270,7 @@ Record purge, washing, spent regenerant, mother-liquor losses classified as wast
 - Amount rule: metered discharge or balanced tank-volume record by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -291,7 +293,7 @@ Record the converted stream or directly purchased/prepared sugar stream entering
 - Amount rule: measured transfer or receipt mass with solids and composition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_streams`
@@ -306,7 +308,7 @@ Record activated carbon, filter aids, resin make-up and regenerants, anticaking 
 - Amount rule: issued quantity minus measured returns or reusable stock change, normalized by conforming product output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_processing_materials`
@@ -321,7 +323,7 @@ Record electricity used for filtration, pumping, centrifugation, cooling, crysta
 - Amount rule: submetered use, or documented equipment-hour allocation when no dedicated meter exists
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -336,7 +338,7 @@ Record steam, heat, or fuel for evaporation, concentration, drying, hot cleaning
 - Amount rule: metered use or documented boiler and distribution allocation with conversion efficiency retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -352,12 +354,14 @@ Record steam, heat, or fuel for evaporation, concentration, drying, hot cleaning
 
 Record conforming net product output by actual subtype and form. `Dextrose Monohydrate` is selected only for matching crystalline monohydrate product; otherwise select a more specific product flow or retain an explicit unresolved identity issue.
 
+Output measurement — measured conforming net output normalized to exactly 1 kg reference product.
+
 - Selected flow: Dextrose Monohydrate `8f56ee97-f5f8-4685-a958-74f586b40cd9` only when the actual product matches; otherwise route-specific product flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured conforming net output normalized to exactly 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net declared product at the reporting facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_records`
@@ -372,7 +376,7 @@ Record each saleable co-product or recovered fraction separately, including moth
 - Amount rule: measured dispatched mass or inventory-adjusted production mass by co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_coproducts`
@@ -389,7 +393,7 @@ Record spent carbon, filter media, off-specification product managed as waste, c
 - Amount rule: measured container, scale, manifest, or service-provider record mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_coproducts`
@@ -404,7 +408,7 @@ Record condensate not reused, washing water, spent regenerant, product losses to
 - Amount rule: metered discharge or balanced tank-volume record, net of separately measured reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -421,7 +425,7 @@ Record measured or permitted direct emissions from dryers, material handling, bo
 - Amount rule: monitored emission mass or documented calculation from measured activity and an applicable source factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -442,7 +446,7 @@ Record treatment chemicals, electricity, heat, and externally supplied treatment
 - Amount rule: treatment-system meter, stock, invoice, or batch record allocated to product-attributable wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -459,7 +463,7 @@ Record wastewater transferred from preparation, conversion, and finishing withou
 - Amount rule: summed metered or balanced internal transfers to the treatment system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -478,7 +482,7 @@ Record recovered biogas, reusable water, or another useful treatment output only
 - Amount rule: measured recovered amount net of flaring, internal loss, and non-use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -495,7 +499,7 @@ Record sludge or other treatment residues by measured wet and, when available, d
 - Amount rule: measured removal mass with moisture or solids record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -512,7 +516,7 @@ Record the discharged water volume and monitored pollutant loads by receiving co
 - Amount rule: monitored discharge volume multiplied by matched-period concentration for each pollutant, or direct load measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
@@ -530,21 +534,23 @@ Record the discharged water volume and monitored pollutant loads by receiving co
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_receipts` | `feedstock_preparation` | declared carbohydrate feedstock | receipt, scale, and supplier quality record | material identity; supplier; lot; gross, tare, and net mass; total solids or moisture; composition; return quantity | weighbridge or calibrated scale plus supplier certificate and receiving test | kg as supplied; kg dry matter | each lot | complete reporting period | all included receiving points | sum accepted net receipts by material and normalize to conforming output | calibration, ticket, certificate, and rejection record |
-| `cp_process_water` | `feedstock_preparation` | preparation and process water | meter and batch record | meter id; opening and closing readings; batch additions; recycled-water transfer; purpose | calibrated meter or calibrated vessel addition | m3 or kg | continuous or each batch | complete reporting period | all included processes | external make-up water minus measured returns; report internal reuse separately | meter calibration, balance check, and missing-data log |
-| `cp_intermediate_streams` | `feedstock_preparation`; `route_specific_conversion`; `product_finishing` | internal carbohydrate streams | tank, flow-meter, and laboratory record | stream identity; source and destination; mass or volume; density; temperature; total solids; composition | calibrated mass or volume measurement with matched sample | kg; m3; mass fraction | each transfer or batch | complete reporting period | all included process transfers | convert to mass with matched density, retain as-supplied and dry-matter bases, and reconcile by batch | instrument calibration, sample id, laboratory method, and mass-balance reconciliation |
-| `cp_processing_materials` | `route_specific_conversion`; `product_finishing` | conversion, purification, finishing, and packaging materials | stock issue, batch sheet, and purchase record | material identity; lot; issued quantity; returned quantity; concentration; unit; purpose | controlled stores issue or metered dosing | kg, L, or purchase unit | each batch or issue | complete reporting period | all included processes | issued minus returned quantity, converted with measured concentration or density where needed | stock reconciliation, dosing calibration, and purchase specification |
-| `cp_energy_records` | `route_specific_conversion`; `product_finishing` | electricity, steam, heat, and fuel | meter, invoice, and equipment-run record | carrier; meter id; readings; fuel quantity; steam condition; allocation driver; conversion factor | submeter preferred; otherwise documented engineering allocation | kWh, MJ, kg, Nm3, or invoice unit | continuous, monthly, or each batch | complete reporting period | all included processes and shared utilities | subtract exports, preserve carrier-specific totals, and allocate shared utilities with recorded driver | meter calibration, invoice reconciliation, and conversion sheet |
+| `cp_feedstock_receipts` | `feedstock_preparation` | declared carbohydrate feedstock | receipt, scale, and supplier quality record | material identity; supplier; lot; gross, tare, and net mass; total solids or moisture; composition; return quantity | weighbridge or calibrated scale plus supplier certificate and receiving test. sum accepted net receipts by material and normalize to conforming output | kg as supplied; kg dry matter | each lot | complete reporting period | all included receiving points | per 1 kg reference flow | calibration, ticket, certificate, and rejection record |
+| `cp_process_water` | `feedstock_preparation` | preparation and process water | meter and batch record | meter id; opening and closing readings; batch additions; recycled-water transfer; purpose | calibrated meter or calibrated vessel addition. external make-up water minus measured returns; report internal reuse separately | m3 or kg | continuous or each batch | complete reporting period | all included processes | per 1 kg reference flow | meter calibration, balance check, and missing-data log |
+| `cp_intermediate_streams` | `feedstock_preparation`; `route_specific_conversion`; `product_finishing` | internal carbohydrate streams | tank, flow-meter, and laboratory record | stream identity; source and destination; mass or volume; density; temperature; total solids; composition | calibrated mass or volume measurement with matched sample. convert to mass with matched density, retain as-supplied and dry-matter bases, and reconcile by batch | kg; m3; mass fraction | each transfer or batch | complete reporting period | all included process transfers | per 1 kg reference flow | instrument calibration, sample id, laboratory method, and mass-balance reconciliation |
+| `cp_processing_materials` | `route_specific_conversion`; `product_finishing` | conversion, purification, finishing, and packaging materials | stock issue, batch sheet, and purchase record | material identity; lot; issued quantity; returned quantity; concentration; unit; purpose | controlled stores issue or metered dosing. issued minus returned quantity, converted with measured concentration or density where needed | kg, L, or purchase unit | each batch or issue | complete reporting period | all included processes | per 1 kg reference flow | stock reconciliation, dosing calibration, and purchase specification |
+| `cp_energy_records` | `route_specific_conversion`; `product_finishing` | electricity, steam, heat, and fuel | meter, invoice, and equipment-run record | carrier; meter id; readings; fuel quantity; steam condition; allocation driver; conversion factor | submeter preferred; otherwise documented engineering allocation. subtract exports, preserve carrier-specific totals, and allocate shared utilities with recorded driver | kWh, MJ, kg, Nm3, or invoice unit | continuous, monthly, or each batch | complete reporting period | all included processes and shared utilities | per 1 kg reference flow | meter calibration, invoice reconciliation, and conversion sheet |
 | `cp_final_product_records` | `product_finishing` | declared reference product | production, packing, warehouse, and quality record | actual product subtype; flow UUID used; batch; gross, tare, and net mass; total solids or moisture; composition; packaging; release status | calibrated scale or mass flow meter plus release test | kg as supplied; kg dry matter | each batch and shipment | complete reporting period | all included product lines | accepted net output adjusted for stock change and returns; normalize inventory to 1 kg | calibration, batch release, warehouse reconciliation, and product specification |
-| `cp_waste_and_coproducts` | `feedstock_preparation`; `product_finishing` | rejects, co-products, and wastes | scale, container, manifest, and dispatch record | material identity; product/waste status; mass; moisture; destination; treatment; revenue where allocation needs it | calibrated scale or service-provider record | kg wet; kg dry matter | each removal or shipment | complete reporting period | all included processes | sum by identity and destination; keep products and wastes separate | scale record, manifest, destination evidence, and stock reconciliation |
-| `cp_wastewater_records` | `route_specific_conversion`; `product_finishing`; `onsite_wastewater_treatment` | wastewater generation and transfer | meter, tank, and routing record | source process; destination; volume; density where used; reused volume; transfer time | calibrated flow meter or balanced tank measurement | m3 or kg | continuous or each transfer | complete reporting period | all included drains and transfer points | sum net external discharge or treatment transfer; exclude internal reuse from external input and output totals | meter calibration, water balance, routing diagram, and missing-data log |
-| `cp_direct_emissions` | `product_finishing` | direct air emissions | stack test, continuous monitor, permit, and activity record | source; pollutant; concentration; flow; duration; activity; factor and factor source if calculated | compliant monitoring or source-specific calculation | kg pollutant | monitoring event and operating period | representative operation within reporting period | all included direct sources | calculate matched-period mass by source and sum without replacing non-detects by unsupported zeroes | laboratory report, calibration, operating log, and calculation file |
-| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | treatment inputs, residues, and recovered outputs | meter, stock, laboratory, and removal record | input identity; quantity; treated volume; sludge mass and solids; recovered gas or water; destination | treatment-system meters, calibrated scale, and laboratory test | input-specific; m3; kg; MJ | continuous, each batch, or each removal | complete reporting period | on-site treatment system | allocate treatment totals to measured wastewater source loads and reconcile outputs | meter calibration, treatment log, laboratory result, and destination record |
-| `cp_effluent_monitoring` | `onsite_wastewater_treatment` | treated discharge and pollutant loads | discharge meter and laboratory record | discharge volume; sample time; pollutant; concentration; receiving compartment; detection limit | calibrated discharge meter and representative compliant sampling | m3; mg/L; kg | permit or operational monitoring frequency | complete reporting period | every included discharge point | match volume and concentration periods and calculate pollutant mass load | chain of custody, accredited laboratory result, meter calibration, and permit record |
+| `cp_waste_and_coproducts` | `feedstock_preparation`; `product_finishing` | rejects, co-products, and wastes | scale, container, manifest, and dispatch record | material identity; product/waste status; mass; moisture; destination; treatment; revenue where allocation needs it | calibrated scale or service-provider record. sum by identity and destination; keep products and wastes separate | kg wet; kg dry matter | each removal or shipment | complete reporting period | all included processes | per 1 kg reference flow | scale record, manifest, destination evidence, and stock reconciliation |
+| `cp_wastewater_records` | `route_specific_conversion`; `product_finishing`; `onsite_wastewater_treatment` | wastewater generation and transfer | meter, tank, and routing record | source process; destination; volume; density where used; reused volume; transfer time | calibrated flow meter or balanced tank measurement. sum net external discharge or treatment transfer; exclude internal reuse from external input and output totals | m3 or kg | continuous or each transfer | complete reporting period | all included drains and transfer points | per 1 kg reference flow | meter calibration, water balance, routing diagram, and missing-data log |
+| `cp_direct_emissions` | `product_finishing` | direct air emissions | stack test, continuous monitor, permit, and activity record | source; pollutant; concentration; flow; duration; activity; factor and factor source if calculated | compliant monitoring or source-specific calculation. calculate matched-period mass by source and sum without replacing non-detects by unsupported zeroes | kg pollutant | monitoring event and operating period | representative operation within reporting period | all included direct sources | per 1 kg reference flow | laboratory report, calibration, operating log, and calculation file |
+| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | treatment inputs, residues, and recovered outputs | meter, stock, laboratory, and removal record | input identity; quantity; treated volume; sludge mass and solids; recovered gas or water; destination | treatment-system meters, calibrated scale, and laboratory test. allocate treatment totals to measured wastewater source loads and reconcile outputs | input-specific; m3; kg; MJ | continuous, each batch, or each removal | complete reporting period | on-site treatment system | per 1 kg reference flow | meter calibration, treatment log, laboratory result, and destination record |
+| `cp_effluent_monitoring` | `onsite_wastewater_treatment` | treated discharge and pollutant loads | discharge meter and laboratory record | discharge volume; sample time; pollutant; concentration; receiving compartment; detection limit | calibrated discharge meter and representative compliant sampling. match volume and concentration periods and calculate pollutant mass load | m3; mg/L; kg | permit or operational monitoring frequency | complete reporting period | every included discharge point | per 1 kg reference flow | chain of custody, accredited laboratory result, meter calibration, and permit record |
 
 ### Calculation Rules
 

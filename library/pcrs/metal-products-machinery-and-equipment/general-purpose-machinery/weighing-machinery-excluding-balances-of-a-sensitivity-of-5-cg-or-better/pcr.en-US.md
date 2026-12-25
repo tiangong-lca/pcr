@@ -33,11 +33,11 @@ Balances with a sensitivity of 5 cg or better, standalone weights and parts, lab
 | How much | 1 kg net mass of complete weighing machinery |
 | How well | Declared automatic or non-automatic mode, rated minimum and maximum capacity, scale or verification interval, accuracy class where applicable, load-receptor configuration, electrical supply, and intended product or application |
 | How long or cycle | Production through the packaged factory-gate state; service life and number of weighing cycles are declared metadata but are outside the inventory boundary |
-| reference_flow_link | The output row `weighing_machine_output`, normalized to 1 kg net product mass |
+| reference_flow_link | `weighing_machine_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Weighing machinery (excluding balances of a sensitivity of 5 cg or better); Tiangong UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Balances with a sensitivity of 5 cg or better, standalone weights and parts, lab
 | Required qualifiers | instrument automation mode; rated minimum and maximum capacity; scale interval or verification scale interval; accuracy class when applicable; load-receptor type; mechanical, electromechanical, or electronic architecture; electrical supply; intended weighed product or application; net product mass; included accessories; factory geography; production year |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The output row `weighing_machine_output`, normalized to 1 kg net product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Record carbon steel sheet crossing the site boundary for in-house manufacture. K
 - Amount rule: Measured receipts plus opening stock minus closing stock and documented returns for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -113,7 +115,7 @@ Record electrical energy consumed by cutting, forming, machining, welding, venti
 - Amount rule: Metered fabrication electricity allocated to conforming component output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_gas_meters`
@@ -127,7 +129,7 @@ Record gaseous natural gas only when it is combusted within the foreground bound
 - Amount rule: Metered natural-gas volume attributable to fabrication, with meter reference conditions declared
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_gas_meters`
@@ -141,7 +143,7 @@ Record industrial oxygen only for oxygen-fuel cutting performed within the foreg
 - Amount rule: Supplier delivery or meter volume assigned to oxygen-fuel cutting, with purity and reference conditions declared
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_gas_meters`
@@ -165,7 +167,7 @@ Record ferrous offcuts and rejected fabricated steel components leaving fabricat
 - Amount rule: Measured dispatch mass plus closing scrap accumulation minus opening scrap accumulation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -181,7 +183,7 @@ Record only direct fossil carbon dioxide released by natural gas combusted in th
 - Amount rule: Calculate from metered natural-gas use and an applicable reviewed fuel carbon or emission factor; retain factor source, oxidation assumption, and calculation record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_emissions`
@@ -201,7 +203,7 @@ Record water charged to and added to the cleaning bath when this process is oper
 - Amount rule: Metered or batch-recorded water charged to and added to the cleaning system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_alkaline_cleaning_batches`
@@ -215,7 +217,7 @@ Record sodium hydroxide crossing the foreground boundary for bath preparation or
 - Amount rule: As-supplied solution or solid mass charged, retaining concentration when dry-active-mass calculations are used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_alkaline_cleaning_batches`
@@ -229,7 +231,7 @@ Record electricity used by bath heating, pumps, extraction, and directly attribu
 - Amount rule: Submetered energy or documented equipment power multiplied by logged operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_alkaline_cleaning_batches`
@@ -253,7 +255,7 @@ Record spent bath liquor removed from the cleaning system for treatment. Declare
 - Amount rule: Measured dispatched mass plus closing stored mass minus opening stored mass for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_alkaline_cleaning_batches`
@@ -275,7 +277,7 @@ Record the populated controller assembly only for electronic weighing machines. 
 - Amount rule: Measured or supplier-declared mass of conforming assemblies consumed, adjusted for inventory change and returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_and_packaging_records`
@@ -289,7 +291,7 @@ Record electricity consumed by assembly tools, instrument energisation, calibrat
 - Amount rule: Submetered energy or documented equipment power multiplied by logged operating time and allocated to conforming output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_and_packaging_records`
@@ -303,7 +305,7 @@ Record corrugated-board boxes supplied for the dispatched product. Other packagi
 - Amount rule: Measured or supplier-declared box mass consumed for conforming dispatched machines, adjusted for packaging inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_and_packaging_records`
@@ -320,12 +322,14 @@ Record corrugated-board boxes supplied for the dispatched product. Other packagi
 
 Record only conforming complete weighing machinery that has passed the declared factory calibration or functional test and is released for dispatch. The product UUID remains unresolved; mass property and unit group are confirmed.
 
+Output measurement — 1 kg net complete-machine mass as the reference output; retain actual total conforming output mass used as the normalization denominator.
+
 - Selected flow: Weighing machinery (excluding balances of a sensitivity of 5 cg or better); Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net complete-machine mass as the reference output; retain actual total conforming output mass used as the normalization denominator
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg complete weighing machinery output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_and_packaging_records`
@@ -345,15 +349,17 @@ Record only conforming complete weighing machinery that has passed the declared 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `component_fabrication` | steel input and scrap output | purchase, stock, production, and waste-dispatch records | material identity; grade; opening stock; receipts; returns; closing stock; conforming transfer mass; scrap opening stock; scrap dispatch; scrap closing stock | reconcile signed inventory records to calibrated scales and fabrication batches | kg | each receipt and dispatch; monthly reconciliation | at least 12 consecutive representative months or the full production campaign | all site operations producing covered metal components | calculate net consumption and scrap generation for the same period; allocate only after reconciliation | scale calibration; purchase and dispatch documents; stock count; batch genealogy |
-| `cp_energy_and_gas_meters` | `component_fabrication` | fabrication electricity, natural gas, and industrial oxygen | utility meter, submeter, cylinder, bulk delivery, and operating records | opening and closing readings; deliveries; meter factor; reference conditions; purity; equipment; operating time; downtime; allocated output | use calibrated submeters where available; otherwise reconcile site totals and documented equipment drivers | MJ for electricity; m3 for gases | continuous or per batch; monthly reconciliation | at least 12 consecutive representative months or the full production campaign | fabrication equipment and directly attributable auxiliaries | subtract unrelated and idle loads, apply documented physical allocation, then normalize | meter calibration; invoices; delivery tickets; operating logs; allocation worksheet |
-| `cp_direct_combustion_emissions` | `component_fabrication` | fossil carbon dioxide | fuel meter and reviewed factor calculation record | fuel volume; reference conditions; gas composition or factor; factor unit; oxidation assumption; factor source; calculated emission | calculate from reconciled foreground fuel use using an applicable reviewed factor | kg | each reporting period | same period as fuel inventory | foreground combustion equipment only | sum source-specific emissions and divide by conforming output mass | fuel reconciliation; factor source; calculation review |
-| `cp_alkaline_cleaning_batches` | `alkaline_parts_cleaning` | water, sodium hydroxide, electricity, and waste alkaline liquor | bath make-up, replenishment, meter, maintenance, and waste-transfer records | batch id; water charge; sodium hydroxide mass and concentration; electricity; parts throughput; bath life; removed liquor mass; composition; destination | reconcile batch sheets, chemical issues, submeters, stored waste, and transfer documents | kg for materials and waste; MJ for electricity | each bath make-up, replenishment, and discharge | all batches in the representative period | cleaning equipment treating covered components | aggregate covered batches; allocate by cleaned-parts mass only when direct assignment is unavailable | batch sheets; meter checks; chemical certificates; waste manifest; mass-balance review |
-| `cp_assembly_and_packaging_records` | `assembly_calibration_packaging` | electronic control assembly, electricity, corrugated boxes, and conforming output | bill of materials, stock, submeter, test, packaging, and release records | model; serial or batch id; controller mass and quantity; box mass and quantity; electricity; test duration; rejects; rework; net output mass | reconcile issued components and packaging with release records and submetered or engineering energy records | kg and MJ | per batch or production order; monthly reconciliation | at least 12 consecutive representative months or the full production campaign | covered final assembly, factory calibration, testing, and packaging | include rework burden; exclude nonconforming output from denominator; normalize by released net product mass | approved bill of materials; supplier declarations; meter records; calibration and test result; release record |
+| `cp_material_mass_balance` | `component_fabrication` | steel input and scrap output | purchase, stock, production, and waste-dispatch records | material identity; grade; opening stock; receipts; returns; closing stock; conforming transfer mass; scrap opening stock; scrap dispatch; scrap closing stock | reconcile signed inventory records to calibrated scales and fabrication batches. calculate net consumption and scrap generation for the same period; allocate only after reconciliation | kg | each receipt and dispatch; monthly reconciliation | at least 12 consecutive representative months or the full production campaign | all site operations producing covered metal components | per 1 kg reference flow | scale calibration; purchase and dispatch documents; stock count; batch genealogy |
+| `cp_energy_and_gas_meters` | `component_fabrication` | fabrication electricity, natural gas, and industrial oxygen | utility meter, submeter, cylinder, bulk delivery, and operating records | opening and closing readings; deliveries; meter factor; reference conditions; purity; equipment; operating time; downtime; allocated output | use calibrated submeters where available; otherwise reconcile site totals and documented equipment drivers. subtract unrelated and idle loads, apply documented physical allocation, then normalize | MJ for electricity; m3 for gases | continuous or per batch; monthly reconciliation | at least 12 consecutive representative months or the full production campaign | fabrication equipment and directly attributable auxiliaries | per 1 kg reference flow | meter calibration; invoices; delivery tickets; operating logs; allocation worksheet |
+| `cp_direct_combustion_emissions` | `component_fabrication` | fossil carbon dioxide | fuel meter and reviewed factor calculation record | fuel volume; reference conditions; gas composition or factor; factor unit; oxidation assumption; factor source; calculated emission | calculate from reconciled foreground fuel use using an applicable reviewed factor. sum source-specific emissions and divide by conforming output mass | kg | each reporting period | same period as fuel inventory | foreground combustion equipment only | per 1 kg reference flow | fuel reconciliation; factor source; calculation review |
+| `cp_alkaline_cleaning_batches` | `alkaline_parts_cleaning` | water, sodium hydroxide, electricity, and waste alkaline liquor | bath make-up, replenishment, meter, maintenance, and waste-transfer records | batch id; water charge; sodium hydroxide mass and concentration; electricity; parts throughput; bath life; removed liquor mass; composition; destination | reconcile batch sheets, chemical issues, submeters, stored waste, and transfer documents. aggregate covered batches; allocate by cleaned-parts mass only when direct assignment is unavailable | kg for materials and waste; MJ for electricity | each bath make-up, replenishment, and discharge | all batches in the representative period | cleaning equipment treating covered components | per 1 kg reference flow | batch sheets; meter checks; chemical certificates; waste manifest; mass-balance review |
+| `cp_assembly_and_packaging_records` | `assembly_calibration_packaging` | electronic control assembly, electricity, corrugated boxes, and conforming output | bill of materials, stock, submeter, test, packaging, and release records | model; serial or batch id; controller mass and quantity; box mass and quantity; electricity; test duration; rejects; rework; net output mass | reconcile issued components and packaging with release records and submetered or engineering energy records. include rework burden; exclude nonconforming output from denominator; normalize by released net product mass | kg and MJ | per batch or production order; monthly reconciliation | at least 12 consecutive representative months or the full production campaign | covered final assembly, factory calibration, testing, and packaging | per 1 kg reference flow | approved bill of materials; supplier declarations; meter records; calibration and test result; release record |
 
 ### Calculation Rules
 

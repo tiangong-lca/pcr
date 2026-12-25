@@ -39,7 +39,7 @@ The category excludes nickel ores and concentrates sold without metallurgical co
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Nickel metallurgy intermediate product (UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,13 +98,15 @@ This consolidated process prevents route-by-exchange Cartesian duplication. Each
 
 Record this input only for a route receiving a concentrated sulphidic nickel feed.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Nickel sulphide concentrate (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured concentrate mass crossing the site gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -113,13 +115,15 @@ Record this input only for a route receiving a concentrated sulphidic nickel fee
 
 Record this input only for a route receiving oxidic laterite, including a declared limonite or saprolite state.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Nickel laterite ore (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured laterite mass crossing the site gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -128,13 +132,15 @@ Record this input only for a route receiving oxidic laterite, including a declar
 
 Record silica sand when used as flux in the declared thermal route.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: silica sand `854527a0-1a8f-43af-b7c5-8c20d22e61ff`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured silica sand charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -143,13 +149,15 @@ Record silica sand when used as flux in the declared thermal route.
 
 Record elemental sulfur only when it is added to form a sulphide matte or for another declared metallurgical reaction.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Sulfur `36a73796-51c8-44d6-9615-c4bc338274ec`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured elemental sulfur charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -158,13 +166,15 @@ Record elemental sulfur only when it is added to form a sulphide matte or for an
 
 Record metallurgical coke only when used as reductant or furnace fuel.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: metallurgical coke `a94c42b1-7fa9-42f3-a9d1-1e7353e8490d`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured metallurgical coke charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -173,13 +183,15 @@ Record metallurgical coke only when used as reductant or furnace fuel.
 
 Record purchased gaseous natural gas combusted in dryers, kilns, furnaces, or auxiliary units.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Net metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -188,13 +200,15 @@ Record purchased gaseous natural gas combusted in dryers, kilns, furnaces, or au
 
 Record net imported alternating-current electricity for process and auxiliary equipment.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Net metered imported electricity after deducting separately metered site-gate exports
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -203,13 +217,15 @@ Record net imported alternating-current electricity for process and auxiliary eq
 
 Record purchased or over-the-fence industrial oxygen; exclude on-site oxygen-production electricity only when that production is represented by a separate upstream dataset.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: Net metered oxygen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -218,13 +234,15 @@ Record purchased or over-the-fence industrial oxygen; exclude on-site oxygen-pro
 
 Record net make-up process water after measured internal water recycle.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured process-water input crossing the site gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -233,13 +251,15 @@ Record net make-up process water after measured internal water recycle.
 
 Record sulfuric acid only when purchased or transferred into a hydrometallurgical route; do not net it against recovered sulfuric acid output.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Sulfuric acid `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured sulfuric-acid solution mass, with concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -248,13 +268,15 @@ Record sulfuric acid only when purchased or transferred into a hydrometallurgica
 
 Record aqueous ammonia only for an ammonia-leach or precipitation route.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Aqueous ammonia `058124f8-5e84-4070-b6c0-4bacac3a0024`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured aqueous-ammonia solution mass, with concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -263,13 +285,15 @@ Record aqueous ammonia only for an ammonia-leach or precipitation route.
 
 Record hydrogen sulfide only when supplied as the precipitation reagent for a nickel-cobalt sulphide intermediate.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Hydrogen sulfide (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured hydrogen-sulfide mass, excluding carrier gas mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -278,13 +302,15 @@ Record hydrogen sulfide only when supplied as the precipitation reagent for a ni
 
 Record sodium hydroxide only when used for pH control, precipitation, scrubbing, or water treatment within the foreground boundary.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured sodium-hydroxide solution or solid mass, with concentration and physical state declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -305,12 +331,14 @@ No elementary input is generically required. Resource extractions belong in upst
 
 This is the category-wide reference product; its exact product name and state shall be declared because no single public UUID covers every included intermediate.
 
+Output measurement — 1,000 kg after normalizing measured dispatch mass for the declared reporting period. Source basis — 1,000 kg declared product as shipped.
+
 - Selected flow: Nickel metallurgy intermediate product (UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg after normalizing measured dispatch mass for the declared reporting period
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg declared product as shipped
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_dispatch`
@@ -320,13 +348,15 @@ This is the category-wide reference product; its exact product name and state sh
 
 Record sulfuric acid exported from an on-site off-gas acid plant as a co-product; do not record internally consumed acid as a gross output.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Sulfuric acid `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured sulfuric-acid solution mass crossing the site gate, with concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_dispatch`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -337,13 +367,15 @@ Record sulfuric acid exported from an on-site off-gas acid plant as a co-product
 
 Record net nickel smelter slag leaving the site after internal slag cleaning and returns; disclose recovery or disposal destination and nickel assay.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: nickel smelter slag `4fcb4fe9-a429-4de3-aaf0-a0ed897fd4ce`
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured slag mass crossing the site gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -352,13 +384,15 @@ Record net nickel smelter slag leaving the site after internal slag cleaning and
 
 Record net captured nickel-bearing flue-gas dust transferred off site after subtracting measured internal recycle.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Nickel-bearing flue-gas dust (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured captured-dust mass crossing the site gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -369,13 +403,15 @@ Record net captured nickel-bearing flue-gas dust transferred off site after subt
 
 Record direct fossil carbon dioxide from on-site combustion and carbon reductant oxidation; exclude upstream electricity emissions.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or carbon-balance calculation for direct foreground sources
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -384,13 +420,15 @@ Record direct fossil carbon dioxide from on-site combustion and carbon reductant
 
 Record atomic sulfur dioxide released to the ordinary unspecified-air compartment after capture and acid production; do not substitute a sulfur-oxides umbrella flow.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: Sulfur dioxide to air, unspecified (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack and diffuse sulfur dioxide after on-site abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -399,13 +437,15 @@ Record atomic sulfur dioxide released to the ordinary unspecified-air compartmen
 
 Record total measured nickel mass released to air after on-site capture, using the unspecified-air compartment only when a more specific receiving compartment is unavailable.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: nickel `08a91e70-3ddc-11dd-96c8-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack plus quantified diffuse nickel emissions after abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -414,13 +454,15 @@ Record total measured nickel mass released to air after on-site capture, using t
 
 Record total measured nickel mass in direct treated-water releases, using the unspecified-water compartment only when the receiving water is not available.
 
+Source basis — per 1,000 kg declared product as shipped.
+
 - Selected flow: nickel `08a91e70-3ddc-11dd-96ce-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Discharge volume multiplied by flow-weighted nickel concentration after on-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg declared product as shipped
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_emissions`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -440,14 +482,14 @@ Record total measured nickel mass in direct treated-water releases, using the un
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `nickel_intermediate_production` | Feed, flux, sulfur, and coke inputs | Weighbridge, belt scale, batch ticket, invoice, and assay | gross mass; tare; moisture; dry solids; Ni; S; Co; Cu; material state; lot id | Reconcile calibrated receipt and charge records to inventory change | kg and mass fraction | Each lot and monthly reconciliation | Same reporting period as product output | All included site units | Sum net consumed mass and normalize by dispatch output | Scale calibration, stock reconciliation, sampling plan, assay certificate |
-| `cp_energy_and_gas` | `nickel_intermediate_production` | Natural gas, electricity, and oxygen inputs | Custody meter and submeter records | meter start/end; import; export; pressure; temperature; gas condition; oxygen purity; outage | Reconcile site-gate meters with route-unit submeters | m3 and MJ | Continuous or each billing interval | At least one representative production campaign and the reporting period | All included site units | Net imports divided by qualifying product output | Meter calibration, invoice reconciliation, missing-data log |
-| `cp_water_records` | `nickel_intermediate_production` | Net process-water input | Intake and recycle meter records | make-up water; returned water; inventory change; source; quality | Water balance using calibrated meters | kg | Daily or continuous, monthly reconciliation | Same reporting period as product output | Foreground water system | Site-gate make-up water divided by qualifying output | Meter calibration and water-balance closure |
-| `cp_reagent_records` | `nickel_intermediate_production` | Acid, ammonia, hydrogen sulfide, and sodium hydroxide inputs | Tank level, flow meter, batch ticket, invoice, concentration assay | delivered mass; opening/closing stock; concentration; purity; physical state; return | Reconcile purchases, stock change, and batch dosing | kg solution and mass fraction | Each delivery and batch, monthly reconciliation | Same reporting period as applicable route output | Reagent storage and included route units | Net pure or solution mass as explicitly labelled, normalized by output | Tank calibration, concentration certificate, dosing reconciliation |
-| `cp_product_dispatch` | `nickel_intermediate_production` | Reference product and exported acid | Dispatch scale, tank meter, product assay, inventory | product mass; acid mass; moisture; dry solids; Ni; S; Co; Cu; acid concentration; lot | Reconcile production, inventory change, and dispatch | kg and mass fraction | Each lot or transfer | Complete reporting period | All product finishing and dispatch points | Lot-weighted mass and assays; normalize reference product to 1,000 kg | Scale calibration, assay QA/QC, inventory reconciliation |
-| `cp_waste_records` | `nickel_intermediate_production` | Slag and captured dust outputs | Scale tickets, containers, inventory, transfer manifests, assays | mass; Ni; Co; Cu; moisture; origin; internal return; destination; waste status | Reconcile generated, internally returned, stored, and transferred quantities | kg and mass fraction | Each transfer, monthly reconciliation | Same reporting period as product output | All included collection and treatment units | Report net site-gate waste after internal returns | Manifest, scale calibration, representative assay, stock reconciliation |
-| `cp_air_emissions` | `nickel_intermediate_production` | Direct carbon dioxide, sulfur dioxide, and nickel to air | Continuous monitor, stack test, fuel/carbon record, diffuse survey | gas flow; concentration; operating hours; fuel carbon; coke carbon; captured sulfur; detection limit | Integrate valid measurements; use documented carbon balance only for carbon dioxide gaps | kg | Continuous where available and each required test | Representative operating states across the reporting period | All included stacks and quantified diffuse sources | Sum direct releases after abatement and normalize by output | Monitor calibration, valid-data coverage, stack-test report, carbon-balance closure |
-| `cp_water_emissions` | `nickel_intermediate_production` | Nickel to water | Discharge meter and flow-proportional sample | discharge volume; Ni concentration; detection limit; bypass; receiving water | Multiply integrated discharge by flow-weighted concentration | kg | Continuous flow and permit-consistent sampling | Same reporting period as product output | All direct foreground discharge points | Sum post-treatment direct releases and normalize by output | Laboratory accreditation, blanks, duplicates, meter calibration, permit record |
+| `cp_material_receipts` | `nickel_intermediate_production` | Feed, flux, sulfur, and coke inputs | Weighbridge, belt scale, batch ticket, invoice, and assay | gross mass; tare; moisture; dry solids; Ni; S; Co; Cu; material state; lot id | Reconcile calibrated receipt and charge records to inventory change. Sum net consumed mass and normalize by dispatch output | kg and mass fraction | Each lot and monthly reconciliation | Same reporting period as product output | All included site units | per 1000 kg reference flow | Scale calibration, stock reconciliation, sampling plan, assay certificate |
+| `cp_energy_and_gas` | `nickel_intermediate_production` | Natural gas, electricity, and oxygen inputs | Custody meter and submeter records | meter start/end; import; export; pressure; temperature; gas condition; oxygen purity; outage | Reconcile site-gate meters with route-unit submeters. Net imports divided by qualifying product output | m3 and MJ | Continuous or each billing interval | At least one representative production campaign and the reporting period | All included site units | per 1000 kg reference flow | Meter calibration, invoice reconciliation, missing-data log |
+| `cp_water_records` | `nickel_intermediate_production` | Net process-water input | Intake and recycle meter records | make-up water; returned water; inventory change; source; quality | Water balance using calibrated meters. Site-gate make-up water divided by qualifying output | kg | Daily or continuous, monthly reconciliation | Same reporting period as product output | Foreground water system | per 1000 kg reference flow | Meter calibration and water-balance closure |
+| `cp_reagent_records` | `nickel_intermediate_production` | Acid, ammonia, hydrogen sulfide, and sodium hydroxide inputs | Tank level, flow meter, batch ticket, invoice, concentration assay | delivered mass; opening/closing stock; concentration; purity; physical state; return | Reconcile purchases, stock change, and batch dosing. Net pure or solution mass as explicitly labelled, normalized by output | kg solution and mass fraction | Each delivery and batch, monthly reconciliation | Same reporting period as applicable route output | Reagent storage and included route units | per 1000 kg reference flow | Tank calibration, concentration certificate, dosing reconciliation |
+| `cp_product_dispatch` | `nickel_intermediate_production` | Reference product and exported acid | Dispatch scale, tank meter, product assay, inventory | product mass; acid mass; moisture; dry solids; Ni; S; Co; Cu; acid concentration; lot | Reconcile production, inventory change, and dispatch. Lot-weighted mass and assays; normalize reference product to 1,000 kg | kg and mass fraction | Each lot or transfer | Complete reporting period | All product finishing and dispatch points | per 1000 kg reference flow | Scale calibration, assay QA/QC, inventory reconciliation |
+| `cp_waste_records` | `nickel_intermediate_production` | Slag and captured dust outputs | Scale tickets, containers, inventory, transfer manifests, assays | mass; Ni; Co; Cu; moisture; origin; internal return; destination; waste status | Reconcile generated, internally returned, stored, and transferred quantities. Report net site-gate waste after internal returns | kg and mass fraction | Each transfer, monthly reconciliation | Same reporting period as product output | All included collection and treatment units | per 1000 kg reference flow | Manifest, scale calibration, representative assay, stock reconciliation |
+| `cp_air_emissions` | `nickel_intermediate_production` | Direct carbon dioxide, sulfur dioxide, and nickel to air | Continuous monitor, stack test, fuel/carbon record, diffuse survey | gas flow; concentration; operating hours; fuel carbon; coke carbon; captured sulfur; detection limit | Integrate valid measurements; use documented carbon balance only for carbon dioxide gaps. Sum direct releases after abatement and normalize by output | kg | Continuous where available and each required test | Representative operating states across the reporting period | All included stacks and quantified diffuse sources | per 1000 kg reference flow | Monitor calibration, valid-data coverage, stack-test report, carbon-balance closure |
+| `cp_water_emissions` | `nickel_intermediate_production` | Nickel to water | Discharge meter and flow-proportional sample | discharge volume; Ni concentration; detection limit; bypass; receiving water | Multiply integrated discharge by flow-weighted concentration. Sum post-treatment direct releases and normalize by output | kg | Continuous flow and permit-consistent sampling | Same reporting period as product output | All direct foreground discharge points | per 1000 kg reference flow | Laboratory accreditation, blanks, duplicates, meter calibration, permit record |
 
 ### Calculation Rules
 
@@ -460,6 +502,7 @@ Record total measured nickel mass in direct treated-water releases, using the un
 | `calc_direct_co2` | `out_carbon_dioxide_fossil` | Prefer measured direct CO2; otherwise apply a documented carbon balance to consumed fossil fuel and reductant carbon, subtracting measured carbon retained in products or wastes. | Fuel and coke carbon; retained carbon; measured CO2 | kg direct fossil CO2 | `eu-jrc-nfm-bref-2017` |
 | `calc_nickel_water` | `out_nickel_water` | nickel release = sum of discharge volume interval × flow-weighted nickel concentration interval; handle below-detection values by the declared laboratory rule. | Discharge volume; nickel concentration; detection limit | kg nickel to water | `eu-jrc-nfm-bref-2017` |
 | `calc_mass_balance` | Ni, S, Co, and Cu balance | Reconcile measured inputs, product, co-products, wastes, emissions, and inventory change; investigate material imbalance before publication. | Assays and masses for all relevant exchanges | Element balance and closure statement | `eu-jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

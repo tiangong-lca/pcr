@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 生产工厂大门处 1 kg 销售状态产品 |
 | How well | 符合已声明的物种、路线、水分、残油、含壳量、处理、污染控制和市场等级规格 |
 | How long or cycle | 工厂大门放行的一个生产批次；不指定服务持续时间 |
-| reference_flow_link | 功能单位由恰好 1 kg 已声明销售状态参考产品实现；另行报告干物质结果，不得以其静默替代销售状态质量 |
+| reference_flow_link | `reference_oil_cake` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 芥菜籽油饼 `1fb23bcc-f166-4b96-b451-56264a8af86a` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 含油物种及必要时的品种；提取路线；机械/溶剂/联合路线；使用时的溶剂身份；脱壳和回添壳；水分与干物质分数；残油；处理和烘烤状态；物理形态；饲料/食品/工业等级；设施地点；生产期间 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。所选 Tiangong 流是芥菜籽机械压榨饼的代表性精确类别身份；若声明产品并非芥菜籽机械压榨饼，必须选择另一个与类别匹配的 Tiangong 产品流。
+
+产品及交付条件　功能单位由恰好 1 kg 已声明销售状态参考产品实现；另行报告干物质结果，不得以其静默替代销售状态质量
 
 ## 4. 计量与单位规则
 
@@ -98,12 +100,14 @@ sync_with: pcr.en-US.md
 
 油籽或含油果实携带其上游负荷跨越设施边界。采集批次质量和水分；当用于产率或质量计算时采集含油量和杂质。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：类别和来源特定的油籽或含油果实产品流
 - 流属性/单位：Mass / kg
 - 数量规则：归属于报告生产批次的各批次实测净接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -113,12 +117,14 @@ sync_with: pcr.en-US.md
 
 输送、吸风、破碎、脱壳、研磨、调质辅助和轧胚用电由专用电表计量或通过共享电表分配。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：地理和电压特定的电力产品流
 - 流属性/单位：Energy / kWh
 - 数量规则：生产批次的实测或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -134,12 +140,14 @@ sync_with: pcr.en-US.md
 
 已制备原料是用于产率和质量平衡控制的内部中间体，并送往已声明提取路线。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：场址特定的已制备含油原料中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或接收质量减去实测去除物和库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_mass_outputs`
@@ -151,12 +159,14 @@ sync_with: pcr.en-US.md
 
 按去向和处理路线记录离开前景过程的杂质、损伤种子和不可销售清理拒收物。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：按去向区分的生物源或混合制备废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按处置去向实测的拒收物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -168,12 +178,14 @@ sync_with: pcr.en-US.md
 
 记录输送、干燥、吸风和粒度减小环节经控制设施后的实测或许可颗粒物释放。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：粒径和环境介质特定的颗粒物基本流
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的烟道/无组织测量或有文件支持的工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -189,12 +201,14 @@ sync_with: pcr.en-US.md
 
 记录进入压榨机的已制备含油原料，作为路线特定质量平衡投入。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：场址特定的已制备含油原料中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测压榨进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -204,12 +218,14 @@ sync_with: pcr.en-US.md
 
 压榨用电及可归属的调质热在来源台账中按公用工程分别记录，仅为展示才汇总。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：地理和技术特定的电力、蒸汽或燃料产品流
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：压榨的实测或分配公用工程消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -225,12 +241,14 @@ sync_with: pcr.en-US.md
 
 粗油是共享提取操作的共产品，在下游精炼之前计量。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：油籽特定的粗植物油产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按有记录的库存变化修正的实测粗油产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -240,12 +258,14 @@ sync_with: pcr.en-US.md
 
 压榨饼在干燥、冷却、研磨、制粒或掺混之前计量。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：油籽特定的压榨饼中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测压榨饼产出和水分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -265,12 +285,14 @@ sync_with: pcr.en-US.md
 
 采集进入溶剂萃取的物料质量和水分，用于提取及溶剂平衡。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：场址特定的已制备胚片或预压饼中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测萃取器进料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -280,12 +302,14 @@ sync_with: pcr.en-US.md
 
 跨越设施边界的新鲜有机溶剂按扣除对外返还溶剂后的净量报告，并与内部回收循环分开。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：已声明的萃取溶剂产品流，适用时通常为 n-hexane
 - 流属性/单位：Mass / kg
 - 数量规则：采购溶剂减库存增加量和对外返还溶剂，并与产品、废物和释放记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
@@ -295,12 +319,14 @@ sync_with: pcr.en-US.md
 
 电力、直接或间接蒸汽、燃料、冷却水及其他外购公用工程在归一化之前分别记录。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：地理和技术特定的电力、蒸汽、燃料和水产品流
 - 流属性/单位：Energy 或 Mass / kWh、MJ、kg 或 m3
 - 数量规则：萃取、蒸馏、冷凝、回收和转移的实测或分配公用工程消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -316,12 +342,14 @@ sync_with: pcr.en-US.md
 
 脱溶剂粗油是共产品，在储存或下游精炼之前计量。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：油籽特定的粗植物油产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按库存变化修正的实测脱溶剂粗油产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -331,12 +359,14 @@ sync_with: pcr.en-US.md
 
 含溶剂或已脱溶剂的萃取固体在已声明的残余物后处理交接点计量，并披露准确状态。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：油籽和状态特定的萃取固体中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量、水分和溶剂状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -348,12 +378,14 @@ sync_with: pcr.en-US.md
 
 离开溶剂循环的冷凝液或处理残余物按质量、溶剂含量和处理去向记录，不得与回收溶剂净额抵销。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：按去向区分的含溶剂废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测废物质量及分析或计算的溶剂含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solvent_balance`
@@ -365,12 +397,14 @@ sync_with: pcr.en-US.md
 
 实测或由质量平衡得到的释放量按化学物质特定空气基本流报告；使用 n-hexane 时不得以通用 VOC 流替代。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：化学物质特定的有机溶剂空气基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测有组织和无组织释放，或溶剂平衡残差，并披露方法层级
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -386,12 +420,14 @@ sync_with: pcr.en-US.md
 
 压榨饼或萃取固体以提取过程声明的状态进入后处理步骤。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：油籽和路线特定的提取残余物中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量、水分、残油及适用时的溶剂状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -401,12 +437,14 @@ sync_with: pcr.en-US.md
 
 蒸汽、燃料、电力、冷却水以及有意掺混的壳或其他添加物在来源记录中分别记录，并在具体数据集中采用匹配 Tiangong 流。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：地理和技术特定的公用工程或已声明添加物产品流
 - 流属性/单位：Energy 或 Mass / kWh、MJ、kg 或 m3
 - 数量规则：脱溶剂/烘烤、干燥、冷却、研磨、分级、制粒、储存和装运的实测、称量或分配投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -422,12 +460,14 @@ sync_with: pcr.en-US.md
 
 成品类别产品以已声明水分、残油、处理、物理形态和等级规格离开工厂大门。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。批次核对时，按地磅、包装或装运记录核实销售状态质量。每 1,000 kg 的清单除以 1,000 后按 1 kg 申报。
+
 - 选定流：代表性芥菜籽机械路线采用 芥菜籽油饼 `1fb23bcc-f166-4b96-b451-56264a8af86a`；其他产品采用与类别匹配的 Tiangong 产品流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：由地磅、包装或装运记录支持的 1,000 kg 销售状态参考产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`mass-balance-identity`
@@ -438,12 +478,14 @@ sync_with: pcr.en-US.md
 
 离开过程的不合格固体和捕集颗粒物按回收、返工、出售或处置路线报告；内部返工物料予以跟踪，但不得作为外部产出重复计数。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：按去向区分的固体过程废物流
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录内部返工后的实测外部废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs`
@@ -455,12 +497,14 @@ sync_with: pcr.en-US.md
 
 报告干燥、冷却、研磨、分级、储存和装运环节经治理后的颗粒物释放。
 
+原始记录基准　每 1,000 kg 销售状态参考产品。
+
 - 选定流：粒径和环境介质特定的颗粒物基本流
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的实测释放或有文件支持的工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 销售状态参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -481,11 +525,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `oilseed_preparation` | 接收含油原料 | 地磅、收货、供应商和实验室记录 | lot_id; species; origin; supplier; gross_mass; tare_mass; moisture; oil_content_if_used; foreign_matter; receipt_time | 校准地磅加代表性实验室样品 | kg; mass fraction | 每个进厂批次 | 与产出相同代表期间 | 供应声明产品的全部含油原料 | 按生产批次或有记录库存核算分配净批次质量 | 校准记录；采样计划；实验室方法；供应商追溯 |
-| `cp_utilities` | 所有纳入过程 | 电力、蒸汽、燃料、水和添加物 | 公用工程仪表、发票和分配记录 | meter_id; opening; closing; unit; fuel/addition mass; allocation_driver; process_id; timestamp | 优先专用表；共享表按有记录运行时间、吞吐量或工程驱动分配 | 来源单位及换算的 kWh、MJ、kg 或 m3 | 至少每月及重要批次运行 | 连续代表性 12 个月或已声明生产期 | 所有纳入设备和公用工程 | 专用用量加披露的共享用量分配；排除无关生产 | 仪表校准；发票；分配工作表；换算因子 |
-| `cp_mass_outputs` | 所有纳入过程 | 中间体、产品、共产品、拒收物和库存 | 称量、库存、发运和实验室记录 | lot_id; flow_role; gross_mass; tare_mass; moisture; residual_oil_if_relevant; opening_stock; closing_stock; destination | 校准秤、地磅、罐计量或经验证质量平衡 | kg; mass fraction | 每批或每次转移，按月核对 | 与物料和公用工程记录相同期间 | 所有纳入产出和内部转移点 | 汇总外部产出，并核对内部转移和库存变化且不重复计数 | 校准记录；库存核对；实验室方法；发运记录 |
-| `cp_solvent_balance` | `solvent_extraction` | 溶剂补充、回收、库存、产品、废物和释放 | 采购、罐存、回收、排放和分析记录 | solvent_identity; purchased_mass; returned_mass; opening_stock; closing_stock; recovered_internal_mass; product_or_waste_solvent; measured_release | 采购和库存记录加回收计量及分析检测 | kg | 每次溶剂接收并至少每月平衡 | 完整报告期间 | 完整溶剂循环和排放点 | 计算净外部补充并闭合溶剂平衡；内部总回收量另行保留 | 采购发票；罐体校准；分析方法；平衡核对 |
-| `cp_air_emissions` | 所有纳入过程 | 颗粒物和有机溶剂释放 | 烟道检测、监测、泄漏调查和工程计算记录 | source_id; pollutant; concentration; gas_flow; operating_time; fugitive_method; control_efficiency; detection_limit | 合规烟道检测、连续/定期监测、泄漏调查或有文件支持的质量平衡/工程方法 | kg 及源测量单位 | 法定或许可频次及每次重要路线变化 | 代表性报告期间 | 所有纳入有组织和无组织源 | 将浓度和活动量换算为污染物质量；已知溶剂不得以通用 VOC 替代 | 检测报告；仪器校准；许可报告；方法说明 |
+| `cp_material_receipts` | `oilseed_preparation` | 接收含油原料 | 地磅、收货、供应商和实验室记录 | lot_id; species; origin; supplier; gross_mass; tare_mass; moisture; oil_content_if_used; foreign_matter; receipt_time | 校准地磅加代表性实验室样品。按生产批次或有记录库存核算分配净批次质量 | kg; mass fraction | 每个进厂批次 | 与产出相同代表期间 | 供应声明产品的全部含油原料 | 每 1 kg 参考流 | 校准记录；采样计划；实验室方法；供应商追溯 |
+| `cp_utilities` | 所有纳入过程 | 电力、蒸汽、燃料、水和添加物 | 公用工程仪表、发票和分配记录 | meter_id; opening; closing; unit; fuel/addition mass; allocation_driver; process_id; timestamp | 优先专用表；共享表按有记录运行时间、吞吐量或工程驱动分配。专用用量加披露的共享用量分配；排除无关生产 | 来源单位及换算的 kWh、MJ、kg 或 m3 | 至少每月及重要批次运行 | 连续代表性 12 个月或已声明生产期 | 所有纳入设备和公用工程 | 每 1 kg 参考流 | 仪表校准；发票；分配工作表；换算因子 |
+| `cp_mass_outputs` | 所有纳入过程 | 中间体、产品、共产品、拒收物和库存 | 称量、库存、发运和实验室记录 | lot_id; flow_role; gross_mass; tare_mass; moisture; residual_oil_if_relevant; opening_stock; closing_stock; destination | 校准秤、地磅、罐计量或经验证质量平衡。汇总外部产出，并核对内部转移和库存变化且不重复计数 | kg; mass fraction | 每批或每次转移，按月核对 | 与物料和公用工程记录相同期间 | 所有纳入产出和内部转移点 | 每 1 kg 参考流 | 校准记录；库存核对；实验室方法；发运记录 |
+| `cp_solvent_balance` | `solvent_extraction` | 溶剂补充、回收、库存、产品、废物和释放 | 采购、罐存、回收、排放和分析记录 | solvent_identity; purchased_mass; returned_mass; opening_stock; closing_stock; recovered_internal_mass; product_or_waste_solvent; measured_release | 采购和库存记录加回收计量及分析检测。计算净外部补充并闭合溶剂平衡；内部总回收量另行保留 | kg | 每次溶剂接收并至少每月平衡 | 完整报告期间 | 完整溶剂循环和排放点 | 每 1 kg 参考流 | 采购发票；罐体校准；分析方法；平衡核对 |
+| `cp_air_emissions` | 所有纳入过程 | 颗粒物和有机溶剂释放 | 烟道检测、监测、泄漏调查和工程计算记录 | source_id; pollutant; concentration; gas_flow; operating_time; fugitive_method; control_efficiency; detection_limit | 合规烟道检测、连续/定期监测、泄漏调查或有文件支持的质量平衡/工程方法。将浓度和活动量换算为污染物质量；已知溶剂不得以通用 VOC 替代 | kg 及源测量单位 | 法定或许可频次及每次重要路线变化 | 代表性报告期间 | 所有纳入有组织和无组织源 | 每 1 kg 参考流 | 检测报告；仪器校准；许可报告；方法说明 |
 | `cp_product_quality` | `residue_finishing` | 参考产品质量和等级 | 放行批次实验室、规格和不合格记录 | lot_id; moisture; dry_matter; residual_oil; hull_content; protein_if_claimed; solvent_residue_if_relevant; physical_form; grade; intended_use; nonconformance | 代表性批次采样及经验证实验室或规格方法 | mass fraction 及声明单位 | 每个放行批次或有记录风险计划 | 与参考质量相同产出批次 | 范围内所有参考产品等级 | 保留批次结果；质量加权平均可描述报告期但不得抹去等级差异 | 采样计划；方法标识；实验室能力；分析证书 |
 | `cp_prices_and_allocation` | `mechanical_extraction`; `solvent_extraction` | 共产品分配 | 发票、合同、生产和代表性市场记录 | product_id; saleable_mass; price; currency; price_basis; contract_date; separation_point | 共同分离点的审计销售记录或代表性市场记录 | currency/kg as sold 和 dry matter | 每月或每合同期间 | 与物理生产相同期间 | 接收共享负荷的全部可销售共产品 | 在一致水分和价格基准上计算质量与收入份额；记录零价格或不可销售产出 | 发票；合同；货币换算；敏感性工作表 |
 
@@ -498,6 +542,7 @@ sync_with: pcr.en-US.md
 | `calc_mass_balance` | 各过程和前景总计 | 不平衡量 = 投入 + 期初库存 - 产出 - 期末库存；必须调查，不得将无解释残差强制归入参考产品 | 实测产品/废物质量；库存；重要时的实测排放 | 有符号不平衡量及占总实测投入百分比 | `mass-balance-identity` |
 | `calc_net_solvent_makeup` | 溶剂萃取路线 | 净外部溶剂补充 = 采购 + 外部接收 - 外部返还 - 库存增加；与产品、废物和释放中溶剂核对，内部回收另行记录 | 采购/返还记录；期初/期末库存；产品/废物检测；实测排放 | kg 净补充和溶剂平衡闭合 | `epa-ap42-vegetable-oil-1995`; `mass-balance-identity` |
 | `calc_economic_allocation` | 物理分配无可辩护依据时的共享提取负荷 | 产品 i 收入份额 = 可销售质量 i x 代表价格 i / 共同分离点所有共产品“可销售质量 x 价格”之和 | 共产品质量；同期可比价格；水分基准 | 各可销售共产品分配因子 | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

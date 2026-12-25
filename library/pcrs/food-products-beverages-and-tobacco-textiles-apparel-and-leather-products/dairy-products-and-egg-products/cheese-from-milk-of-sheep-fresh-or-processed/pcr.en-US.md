@@ -37,11 +37,11 @@ Codex product standards are used only to identify applicable product states, ing
 | How much | 1 kg of reference product on the declared net, drained, or as-packed mass basis |
 | How well | Conforms to the producer's declared product specification and applicable market requirements; species origin and product-state declarations are complete |
 | How long or cycle | One completed production batch through facility-gate release; ripening or holding duration is recorded when applicable |
-| reference_flow_link | The mass-normalized output of `final_conditioning_packaging`, linked to the declared product state and the batch records that establish sheep-only dairy origin |
+| reference_flow_link | `released_sheep_cheese` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cheese from milk of sheep, fresh or processed `d2800438-b79a-4065-98ab-b7b0fe10ce97` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Codex product standards are used only to identify applicable product states, ing
 | Required qualifiers | sheep milk only; product state (fresh/unripened, ripened, whey cheese/curd, grated/powdered, or processed); raw-milk or heat-treatment status where relevant; ripening or holding duration where applicable; drained or in-brine basis; ingredient and formulation declaration; packaging basis; facility-gate geography and period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, reference flow comments, the product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The mass-normalized output of `final_conditioning_packaging`, linked to the declared product state and the batch records that establish sheep-only dairy origin
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +113,7 @@ Record only milk lots with evidence of sheep origin. Supplier, lot, received mas
 - Amount rule: measured accepted sheep milk mass for each batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
@@ -130,7 +132,7 @@ Record mass transferred to cheesemaking after any filtration, separation, standa
 - Amount rule: measured transfer mass or batch mass reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_output_records`
@@ -146,7 +148,7 @@ Keep rejected milk, filter residues, spills, and their destinations separate fro
 - Amount rule: measured or reconciled rejected mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -166,7 +168,7 @@ Transfer the conditioned sheep milk mass without substituting a generic milk-to-
 - Amount rule: measured batch transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
@@ -180,7 +182,7 @@ Record each ingredient separately with supplier, lot, species origin where dairy
 - Amount rule: batch issue or dosing record for each ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_formula_records`
@@ -199,7 +201,7 @@ Record the actual batch output and its route disposition: direct fresh-cheese re
 - Amount rule: measured output mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_output_records`
@@ -213,7 +215,7 @@ Measure whey by mass or validated volume-to-mass conversion and record whether i
 - Amount rule: measured or batch-reconciled whey mass by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_output_records`
@@ -229,7 +231,7 @@ Record separately by recovery, feed, treatment, or disposal destination.
 - Amount rule: measured or reconciled loss mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -249,7 +251,7 @@ Keep the whey source lot and any upstream allocation or burden attached to the i
 - Amount rule: measured received or transferred whey mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
@@ -263,7 +265,7 @@ Record acidulants, salt, milk additions, or other route-specific ingredients fro
 - Amount rule: batch issue or dosing record for each ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_formula_records`
@@ -281,7 +283,7 @@ Record the saleable mass and declared fresh, packed, or further-conditioned stat
 - Amount rule: measured batch output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_output_records`
@@ -297,7 +299,7 @@ Record mass, concentration when relevant to treatment, and destination without a
 - Amount rule: measured or reconciled residual mass by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_loss_waste_records`
@@ -317,7 +319,7 @@ Record lot mass, product state, moisture or dry-matter measurement if used for p
 - Amount rule: measured lot transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
@@ -331,7 +333,7 @@ Record dry salt, water, reused brine, and make-up or replacement separately; do 
 - Amount rule: measured make-up, addition, and transfer quantities by lot or tank cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_records`
@@ -350,7 +352,7 @@ Record released mass, ripening or brining duration, and drained or in-brine stat
 - Amount rule: measured lot output on the declared mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_output_records`
@@ -366,7 +368,7 @@ Keep spent brine, washings, rind trimming, rejected cheese, and evaporative mass
 - Amount rule: measured discharge or reconciled loss by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_loss_waste_records`
@@ -386,7 +388,7 @@ Record each cheese input lot and verify that all dairy cheese and milk ingredien
 - Amount rule: measured mass of each input lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
@@ -400,7 +402,7 @@ Record each ingredient, water addition, processing aid, and dairy origin from th
 - Amount rule: batch issue, dosing, or formulation reconciliation for each material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_formula_records`
@@ -419,7 +421,7 @@ Record mass and the exact processed state and formulation associated with the ba
 - Amount rule: measured saleable batch output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_output_records`
@@ -435,7 +437,7 @@ Record start-up, trimming, filter, off-specification, and cleaning-recovery loss
 - Amount rule: measured or reconciled mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -455,7 +457,7 @@ Record grid or supplier electricity at the narrowest available meter boundary; d
 - Amount rule: metered electricity attributed to included processes using documented direct measurement or site allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -470,7 +472,7 @@ Instantiate only when steam crosses the facility boundary; retain supplier press
 - Amount rule: supplier meter or invoice quantity, kept separate from on-site fuel use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -485,7 +487,7 @@ Instantiate only when hot water is purchased as an energy service; declare suppl
 - Amount rule: metered heat or calculated from metered mass, temperature difference, and documented heat capacity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -500,7 +502,7 @@ Instantiate when natural gas is burned on site for boilers, pasteurisation, hot 
 - Amount rule: metered or invoiced carrier quantity; retain the declared higher/lower heating-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -515,7 +517,7 @@ Instantiate when LPG is burned on site; do not merge it with natural gas or dies
 - Amount rule: tank issue, delivery, or stock-reconciliation quantity with documented heating-value conversion when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -530,7 +532,7 @@ Instantiate only for stationary thermal equipment or directly attributable inter
 - Amount rule: issue or purchase quantity reconciled to equipment operating records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -545,7 +547,7 @@ Record water incorporated into cheese, brine, whey handling, or direct product-c
 - Amount rule: metered quantity or batch dosing record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -560,7 +562,7 @@ Record CIP, manual wash-down, crate cleaning, and sanitation water separately fr
 - Amount rule: metered quantity or documented allocation from a complete facility water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -575,7 +577,7 @@ Instantiate when caustic soda is used for CIP or equipment cleaning; retain supp
 - Amount rule: issued solution mass multiplied by measured or supplier-declared active fraction, retaining both gross and active mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -590,7 +592,7 @@ Instantiate when nitric acid is used in acid-CIP cycles; do not combine it with 
 - Amount rule: issued solution mass multiplied by measured or supplier-declared active fraction, retaining both gross and active mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -605,7 +607,7 @@ Instantiate when peracetic acid is used; preserve formulation concentration inst
 - Amount rule: dosed formulation mass with supplier active concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -620,7 +622,7 @@ Instantiate when sodium hypochlorite is used; retain available-chlorine concentr
 - Amount rule: dosed formulation mass with available-chlorine fraction retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -639,7 +641,7 @@ Record discharge volume and destination; retain sampling data for relevant load 
 - Amount rule: metered discharge or validated water-balance calculation by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -656,7 +658,7 @@ Report COD load for the discharged dairy wastewater from matched flow and concen
 - Amount rule: matched discharge volume multiplied by representative COD concentration, with sampling coverage retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -671,7 +673,7 @@ Report five-day biochemical oxygen-demand load separately from COD.
 - Amount rule: matched discharge volume multiplied by representative BOD5 concentration, with sampling coverage retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -686,7 +688,7 @@ Report total-nitrogen load when monitored or required for the discharge route.
 - Amount rule: matched discharge volume multiplied by representative total-nitrogen concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -701,7 +703,7 @@ Report total-phosphorus load separately from nitrogen and suspended solids.
 - Amount rule: matched discharge volume multiplied by representative total-phosphorus concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -716,7 +718,7 @@ Report suspended-solids load from matched discharge and analytical records.
 - Amount rule: matched discharge volume multiplied by representative TSS concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -731,7 +733,7 @@ Report oil-and-grease load when monitored or material for the selected discharge
 - Amount rule: matched discharge volume multiplied by representative oil-and-grease concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -746,7 +748,7 @@ Instantiate for R717 systems and calculate loss from substance-specific service 
 - Amount rule: opening charge plus additions minus recovered quantity and closing charge, with leak-event reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -760,7 +762,7 @@ Instantiate for R404A systems; never combine the blend mass with ammonia or anot
 - Amount rule: opening charge plus additions minus recovered quantity and closing charge, with leak-event reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -780,7 +782,7 @@ Record the cheese lot entering final conditioning with the product-state qualifi
 - Amount rule: measured mass entering final release operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_output_records`
@@ -794,7 +796,7 @@ Instantiate for flexible polymer film and declare polymer, layer structure, recy
 - Amount rule: issued mass or item count multiplied by verified film mass, net of returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -808,7 +810,7 @@ Instantiate for tubs, cups, trays, lids, or closures; retain polymer and compone
 - Amount rule: component count multiplied by verified component mass, net of returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -822,7 +824,7 @@ Instantiate for cartons, cases, dividers, or sleeves made from corrugated board.
 - Amount rule: component count multiplied by verified board-component mass, net of returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -836,7 +838,7 @@ Instantiate for aluminium foil or foil-dominant lids; multilayer laminates remai
 - Amount rule: issued mass or component count multiplied by verified component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -850,7 +852,7 @@ Instantiate for glass jars or containers and record closure materials separately
 - Amount rule: accepted container count multiplied by verified container mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -864,7 +866,7 @@ Instantiate when pallets are included; allocate reusable pallets using verified 
 - Amount rule: pallet mass divided by verified reuse cycles and allocated to dispatched product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -877,12 +879,14 @@ Instantiate when pallets are included; allocate reusable pallets using verified 
 
 This output is the declared sheep-milk cheese in its stated fresh/ripened/processed, brine, ingredient, and packaging state.
 
+Output measurement — exactly 1 kg on the declared reference mass basis.
+
 - Selected flow: Cheese from milk of sheep, fresh or processed `d2800438-b79a-4065-98ab-b7b0fe10ce97`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg on the declared reference mass basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -897,7 +901,7 @@ Record rejected and trimmed flexible film separately from other polymers and by 
 - Amount rule: measured or issue-reconciled scrap mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -911,7 +915,7 @@ Record rejected tubs, cups, trays, lids, and closures by polymer and destination
 - Amount rule: measured or count-to-mass reconciled scrap by polymer and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -925,7 +929,7 @@ Record damaged cartons, cases, dividers, and sleeves separately from plastic pac
 - Amount rule: measured or issue-reconciled scrap mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -939,7 +943,7 @@ Record foil and foil-dominant laminate scrap separately and retain laminate comp
 - Amount rule: measured or issue-reconciled scrap mass by composition and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -953,7 +957,7 @@ Record broken or rejected glass containers separately from closure and label was
 - Amount rule: measured broken-container mass or rejected count multiplied by verified container mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -967,7 +971,7 @@ Record start-up, changeover, damaged-pack, and pre-release returned cheese separ
 - Amount rule: measured or batch-mass-balance-reconciled product loss by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_loss_waste_records`
@@ -984,19 +988,21 @@ Record start-up, changeover, damaged-pack, and pre-release returned cheese separ
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_lot_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture` | Milk, whey, and cheese intermediate inputs and transfers | receiving ticket, batch sheet, tank or scale record, supplier declaration | lot_id; supplier; animal_species; material_state; raw_or_heat_treated_status; gross_mass; tare_mass; net_mass; volume; density_basis; timestamp; destination_batch | Calibrated weighing or metering linked to lot and batch; retain sheep-origin evidence | kg; L or m3 with applicable density | Each receipt and transfer | All qualifying batches in the declared period | Each included facility and supplier lot | Sum accepted net mass by material and batch; keep rejects and non-sheep lots separate | Scale or meter calibration; supplier species declaration; lot trace; reconciliation to inventory |
-| `cp_ingredient_formula_records` | `primary_cheesemaking`; `whey_cheese_recovery`; `processed_cheese_manufacture` | Cultures, coagulants, salt, acidulants, water additions, and other ingredients | approved formulation, issue ticket, dosing log | batch_id; ingredient_id; supplier_lot; dairy_species_origin; issued_mass; returned_mass; dosed_mass; concentration; formulation_revision | Reconcile issued, returned, and dosed quantities to approved batch formula | kg; L with density where applicable | Each batch | All qualifying batches | Each product and formulation at each facility | Net ingredient use by batch and ingredient; no default recipe substitution | Formula approval; lot trace; dosing-device calibration; issue-return reconciliation |
-| `cp_batch_output_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture`; `final_conditioning_packaging` | Intermediates, co-products, and saleable output | batch yield sheet, scale record, tank meter, warehouse release | batch_id; product_state; entry_mass; output_mass; whey_mass_or_volume; brine_state; ripening_start_end; pack_basis; disposition; timestamp | Direct weighing or metering, linked across process steps and dispositions | kg; L or m3 with applicable density | Each batch or lot movement | All qualifying batches | Each included process line | Sum measured outputs by batch and disposition; normalize only after qualified reference mass is known | Calibration; batch genealogy; warehouse reconciliation; retained product-state declaration |
-| `cp_brine_records` | `salting_ripening_brining` | Salt, make-up water, reused brine, cheese carried brine, and spent brine | tank log, dosing log, laboratory record, discharge ticket | tank_id; cycle_id; initial_mass_or_volume; salt_addition; water_addition; transferred_in_out; concentration; cheese_lot; spent_brine_mass_or_volume; destination | Meter or weigh additions and removals; sample concentration when used in process calculation | kg; m3; concentration in recorded unit | Each tank cycle and cheese lot | All applicable cycles | Each brine system | Tank mass balance by cycle; allocate only with documented cheese-lot driver | Meter/scale calibration; sample result; tank reconciliation; destination record |
-| `cp_utility_records` | `facility_utilities_cleaning` | Electricity, fuels, thermal energy, water, and cleaning materials | meter, invoice, stock issue, production log | meter_id; opening_closing_reading; carrier; unit; fuel_quality_or_calorific_value; water_use; chemical_id; concentration; operating_time; process_or_line | Read submeters where available; reconcile invoices and stocks; document shared-service allocation driver | kWh; MJ; kg; m3 | Per batch where metered, otherwise daily or monthly | Representative declared period including seasonal and product-mix variation | Each facility and meter boundary | Subtract verified non-process use; allocate shared totals with a documented causal driver; reconcile to facility total | Meter calibration; invoice; stock reconciliation; allocation worksheet; completeness check |
-| `cp_wastewater_records` | `facility_utilities_cleaning` | Wastewater and separately managed water streams | discharge meter, water balance, sample and treatment record | stream_id; destination; volume; sampling_time; pH; temperature; COD_or_TOC; nitrogen; phosphorus; chloride; conductivity; treatment | Meter discharge where possible; otherwise validated water balance; sample parameters relevant to treatment and permit context | m3 and parameter-specific units | Continuous or per discharge; representative sampling | Declared period | Each discharge point and treatment destination | Sum by stream and destination; report loads only from matched flow and concentration data | Meter calibration; laboratory method; sampling plan; water-balance reconciliation |
-| `cp_refrigerant_records` | `facility_utilities_cleaning` | Refrigerant losses | equipment service and refrigerant inventory log | equipment_id; refrigerant; opening_charge; additions; recovery; closing_charge; service_date; leak_event | Substance-specific mass reconciliation over the declared period | kg | Each service event and period close | Declared period | All refrigeration serving included operations | Additions plus opening charge minus recovered and closing charge, checked for unexplained imbalance | Service certificate; cylinder records; equipment inventory; reconciliation sign-off |
-| `cp_packaging_records` | `final_conditioning_packaging` | Primary, secondary, and tertiary packaging | bill of materials, issue record, component specification, weighed sample | packaging_component; material; supplier; component_mass; count_issued; count_returned; scrap_count; recycled_content_claim; pack_format | Reconcile issued and returned counts; convert using supplier specification or representative weighing | item; kg | Each pack format and batch | All qualifying production | Each product and packaging format | Net count multiplied by verified component mass; keep materials and packaging levels separate | Current specification; sample-weighing record; issue-return reconciliation |
-| `cp_loss_waste_records` | all included processes | Rejected material, spills, curd fines, residual whey, spent brine, off-specification cheese, packaging waste, and other losses | waste scale, production loss log, transfer note, treatment or sales record | batch_id; material; mass_or_volume; solids_or_concentration_if_relevant; cause; destination; recovery_status; ticket_id | Weigh or meter at transfer; otherwise close a documented material balance | kg; m3 | Each event or batch | Declared period | Each process and destination | Sum by material, cause, and destination; do not net valuable co-products against waste | Scale/meter evidence; destination ticket; mass-balance reconciliation; supervisor review |
+| `cp_material_lot_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture` | Milk, whey, and cheese intermediate inputs and transfers | receiving ticket, batch sheet, tank or scale record, supplier declaration | lot_id; supplier; animal_species; material_state; raw_or_heat_treated_status; gross_mass; tare_mass; net_mass; volume; density_basis; timestamp; destination_batch | Calibrated weighing or metering linked to lot and batch; retain sheep-origin evidence. Sum accepted net mass by material and batch; keep rejects and non-sheep lots separate | kg; L or m3 with applicable density | Each receipt and transfer | All qualifying batches in the declared period | Each included facility and supplier lot | per 1 kg reference flow | Scale or meter calibration; supplier species declaration; lot trace; reconciliation to inventory |
+| `cp_ingredient_formula_records` | `primary_cheesemaking`; `whey_cheese_recovery`; `processed_cheese_manufacture` | Cultures, coagulants, salt, acidulants, water additions, and other ingredients | approved formulation, issue ticket, dosing log | batch_id; ingredient_id; supplier_lot; dairy_species_origin; issued_mass; returned_mass; dosed_mass; concentration; formulation_revision | Reconcile issued, returned, and dosed quantities to approved batch formula. Net ingredient use by batch and ingredient; no default recipe substitution | kg; L with density where applicable | Each batch | All qualifying batches | Each product and formulation at each facility | per 1 kg reference flow | Formula approval; lot trace; dosing-device calibration; issue-return reconciliation |
+| `cp_batch_output_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture`; `final_conditioning_packaging` | Intermediates, co-products, and saleable output | batch yield sheet, scale record, tank meter, warehouse release | batch_id; product_state; entry_mass; output_mass; whey_mass_or_volume; brine_state; ripening_start_end; pack_basis; disposition; timestamp | Direct weighing or metering, linked across process steps and dispositions. Sum measured outputs by batch and disposition; normalize only after qualified reference mass is known | kg; L or m3 with applicable density | Each batch or lot movement | All qualifying batches | Each included process line | per 1 kg reference flow | Calibration; batch genealogy; warehouse reconciliation; retained product-state declaration |
+| `cp_brine_records` | `salting_ripening_brining` | Salt, make-up water, reused brine, cheese carried brine, and spent brine | tank log, dosing log, laboratory record, discharge ticket | tank_id; cycle_id; initial_mass_or_volume; salt_addition; water_addition; transferred_in_out; concentration; cheese_lot; spent_brine_mass_or_volume; destination | Meter or weigh additions and removals; sample concentration when used in process calculation. Tank mass balance by cycle; allocate only with documented cheese-lot driver | kg; m3; concentration in recorded unit | Each tank cycle and cheese lot | All applicable cycles | Each brine system | per 1 kg reference flow | Meter/scale calibration; sample result; tank reconciliation; destination record |
+| `cp_utility_records` | `facility_utilities_cleaning` | Electricity, fuels, thermal energy, water, and cleaning materials | meter, invoice, stock issue, production log | meter_id; opening_closing_reading; carrier; unit; fuel_quality_or_calorific_value; water_use; chemical_id; concentration; operating_time; process_or_line | Read submeters where available; reconcile invoices and stocks; document shared-service allocation driver. Subtract verified non-process use; allocate shared totals with a documented causal driver; reconcile to facility total | kWh; MJ; kg; m3 | Per batch where metered, otherwise daily or monthly | Representative declared period including seasonal and product-mix variation | Each facility and meter boundary | per 1 kg reference flow | Meter calibration; invoice; stock reconciliation; allocation worksheet; completeness check |
+| `cp_wastewater_records` | `facility_utilities_cleaning` | Wastewater and separately managed water streams | discharge meter, water balance, sample and treatment record | stream_id; destination; volume; sampling_time; pH; temperature; COD_or_TOC; nitrogen; phosphorus; chloride; conductivity; treatment | Meter discharge where possible; otherwise validated water balance; sample parameters relevant to treatment and permit context. Sum by stream and destination; report loads only from matched flow and concentration data | m3 and parameter-specific units | Continuous or per discharge; representative sampling | Declared period | Each discharge point and treatment destination | per 1 kg reference flow | Meter calibration; laboratory method; sampling plan; water-balance reconciliation |
+| `cp_refrigerant_records` | `facility_utilities_cleaning` | Refrigerant losses | equipment service and refrigerant inventory log | equipment_id; refrigerant; opening_charge; additions; recovery; closing_charge; service_date; leak_event | Substance-specific mass reconciliation over the declared period. Additions plus opening charge minus recovered and closing charge, checked for unexplained imbalance | kg | Each service event and period close | Declared period | All refrigeration serving included operations | per 1 kg reference flow | Service certificate; cylinder records; equipment inventory; reconciliation sign-off |
+| `cp_packaging_records` | `final_conditioning_packaging` | Primary, secondary, and tertiary packaging | bill of materials, issue record, component specification, weighed sample | packaging_component; material; supplier; component_mass; count_issued; count_returned; scrap_count; recycled_content_claim; pack_format | Reconcile issued and returned counts; convert using supplier specification or representative weighing. Net count multiplied by verified component mass; keep materials and packaging levels separate | item; kg | Each pack format and batch | All qualifying production | Each product and packaging format | per 1 kg reference flow | Current specification; sample-weighing record; issue-return reconciliation |
+| `cp_loss_waste_records` | all included processes | Rejected material, spills, curd fines, residual whey, spent brine, off-specification cheese, packaging waste, and other losses | waste scale, production loss log, transfer note, treatment or sales record | batch_id; material; mass_or_volume; solids_or_concentration_if_relevant; cause; destination; recovery_status; ticket_id | Weigh or meter at transfer; otherwise close a documented material balance. Sum by material, cause, and destination; do not net valuable co-products against waste | kg; m3 | Each event or batch | Declared period | Each process and destination | per 1 kg reference flow | Scale/meter evidence; destination ticket; mass-balance reconciliation; supervisor review |
 
 ### Calculation Rules
 

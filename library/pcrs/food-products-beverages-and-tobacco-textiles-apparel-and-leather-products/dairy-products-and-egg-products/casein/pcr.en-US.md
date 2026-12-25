@@ -35,11 +35,11 @@ The foreground boundary is factory-gate production from the declared milk-derive
 | How much | 1 kg net casein product, excluding packaging |
 | How well | Product is identified as acid casein or rennet/other enzyme-coagulated casein and declares edible or technical grade, moisture or dry-matter basis, physical form, and applicable product specification |
 | How long or cycle | One delivered factory-gate production output; no service duration applies |
-| reference_flow_link | rf_casein |
+| reference_flow_link | `casein_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Casein `53f7b47f-8d1a-4420-8e79-e931990656e6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground boundary is factory-gate production from the declared milk-derive
 | Required qualifiers | coagulation route; edible or technical grade; moisture or dry-matter basis and test method; milk animal origin; physical form; product specification; facility and geography; production period; packaging status |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — rf_casein
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record the qualified skimmed milk or other declared product obtained from milk t
 - Amount rule: measured received mass attributable to the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coagulation_batch_records`
@@ -126,7 +128,7 @@ Record this row only when acid precipitation is the actual route. Identify direc
 - Amount rule: measured purchased or prepared amount attributable to acid-route batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dry acid casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coagulation_batch_records`
@@ -149,7 +151,7 @@ Record this row only when rennet or another suitable coagulating enzyme is the a
 - Amount rule: measured commercial preparation amount attributable to enzyme-route batches, with preparation strength disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dry enzyme-coagulated casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coagulation_batch_records`
@@ -172,7 +174,7 @@ Record metered or defensibly allocated electricity for feed handling, agitation,
 - Amount rule: metered electricity or calculated allocation from verified submeter and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resource_meter_records`
@@ -195,7 +197,7 @@ Record steam, hot-water, or fuel-derived thermal energy used within coagulation,
 - Amount rule: measured energy carrier use converted with documented factors and allocated to the actual route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resource_meter_records`
@@ -222,7 +224,7 @@ Calculate wet curd leaving coagulation from measured transfer mass and moisture 
 - Amount rule: measured wet curd mass and calculated dry-matter equivalent by batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coagulation_batch_records`
@@ -245,7 +247,7 @@ Record the liquid stream separated from the coagulum as a co-product when it lea
 - Amount rule: measured transfer mass or volume converted with measured density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coagulation_batch_records`
@@ -273,7 +275,7 @@ Carry the route-specific wet curd from coagulation into separation and washing w
 - Amount rule: measured internal transfer reconciled to the coagulation output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_dewatering_records`
@@ -295,7 +297,7 @@ Record potable or process-quality water that crosses into curd washing; include 
 - Amount rule: measured make-up water plus separately recorded recovered-water input, net of internal recirculation counted within the process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_dewatering_records`
@@ -318,7 +320,7 @@ Record electricity for separation, washing, pumping, and mechanical dewatering.
 - Amount rule: metered electricity or calculated allocation from verified submeter and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resource_meter_records`
@@ -345,7 +347,7 @@ Record dewatered curd mass and moisture or dry matter before drying, retaining t
 - Amount rule: measured transfer mass corrected only with measured moisture or dry matter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_dewatering_records`
@@ -369,7 +371,7 @@ Record the net liquid waste stream leaving washing and dewatering, including des
 - Amount rule: measured discharge or transfer volume converted with measured or justified density and reconciled to the process water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_dewatering_records`
@@ -398,7 +400,7 @@ Carry the measured dewatered curd into drying and reconcile it to the upstream o
 - Amount rule: measured internal transfer corrected only with measured moisture or dry matter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_finishing_records`
@@ -420,7 +422,7 @@ Record electricity for drying auxiliaries, milling, conveying, sieving, dust con
 - Amount rule: metered electricity or calculated allocation from verified submeter and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resource_meter_records`
@@ -443,7 +445,7 @@ Record delivered steam, hot air, or fuel-derived thermal energy used for drying,
 - Amount rule: measured energy carrier use converted with documented factors and allocated to the dryer campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resource_meter_records`
@@ -466,7 +468,7 @@ Record packaging only when the declared factory-gate product is packaged. Omit t
 - Amount rule: measured packaging issued minus verified returns and unused material, by packaging type
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_finishing_records`
@@ -488,12 +490,14 @@ Record packaging only when the declared factory-gate product is packaged. Omit t
 
 Report the net dry casein product at the manufacturing gate. The UUID, property, unit group, and unit are fixed by section 3; product quality values remain measured foreground qualifiers.
 
+Output measurement — exactly 1 kg net reference product after normalization.
+
 - Selected flow: Casein `53f7b47f-8d1a-4420-8e79-e931990656e6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net reference product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `un-cpc-3-0-casein`; `codex-cxs-290-1995`
@@ -518,7 +522,7 @@ Record off-specification casein, collected fines not returned as internal rework
 - Amount rule: measured waste transfer net of documented internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_finishing_records`
@@ -542,7 +546,7 @@ Record only the measured or calculated release to air after abatement. Do not co
 - Amount rule: measured concentration and gas flow integrated over operating time, or another documented site-specific method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_and_wastewater_records`
@@ -571,7 +575,7 @@ Include only wastewater treated within the reporting facility. Off-site treatmen
 - Amount rule: measured treatment inflow attributable to casein production and reconciled with upstream wastewater outputs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_and_wastewater_records`
@@ -596,7 +600,7 @@ Record treatment electricity and chemicals as separate underlying records; aggre
 - Amount rule: metered electricity and measured chemical issue records attributable to casein wastewater
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_and_wastewater_records`
@@ -623,7 +627,7 @@ Record sludge and other treatment residues by measured mass, solids basis, and d
 - Amount rule: measured wet mass with dry-solids content and destination declared
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_and_wastewater_records`
@@ -648,7 +652,7 @@ Record actual releases to water by receiving compartment and monitored relevant 
 - Amount rule: measured flow combined with site-specific monitored concentrations or loads for relevant substances
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry casein reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_and_wastewater_records`
@@ -673,15 +677,17 @@ Record actual releases to water by receiving compartment and monitored relevant 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_coagulation_batch_records` | `casein_coagulation` | feed, route agent, curd, and serum | batch production record | batch id; route; feed identity and mass; acidulant, starter, or enzyme identity and amount; curd mass; serum mass or volume and density; moisture or dry matter; timestamps | calibrated scales, tank levels, flow meters, formulation records, and laboratory results reconciled by batch | kg; L; kg/L; mass fraction | each batch or continuous campaign with defined cut points | all batches or campaigns in the declared reporting period | each producing facility and route | sum attributable records, convert volumes with measured density, calculate dry mass with measured moisture, and normalize to net dry casein output | calibration records; batch sheets; laboratory certificates; reconciliation sign-off |
-| `cp_washing_dewatering_records` | `curd_recovery_washing` | curd transfer, water, dewatered curd, and wastewater | batch and meter record | batch id; inlet curd mass and moisture; make-up and recovered water; outlet curd mass and moisture; wastewater flow; recycle; destination | transfer scales, water and wastewater meters, moisture tests, and batch mass balance | kg; L; mass fraction | each batch plus meter total for each campaign | all production days in the declared reporting period | each washing and dewatering line | reconcile inlet, outlet, recycle, and wastewater; count internal recirculation once; normalize to net dry casein | meter calibration; laboratory results; signed water balance; destination records |
-| `cp_drying_finishing_records` | `drying_finishing` | dryer feed, casein product, packaging, waste, and internal rework | batch, inventory, and quality record | campaign id; route; wet feed mass and moisture; net casein mass and moisture; grade; product specification; packaging issued and returned; off-specification mass; fines; rework; destinations | calibrated scales, moisture tests, warehouse issue records, quality release records, and waste manifests | kg; mass fraction | each batch or dryer campaign | all campaigns in the declared reporting period | each dryer and finishing line | reconcile dry solids, net internal rework once, subtract packaging from reference product mass, and normalize to 1 kg net casein | scale calibration; laboratory certificate; release record; inventory reconciliation; waste manifest |
-| `cp_resource_meter_records` | `casein_coagulation`; `curd_recovery_washing`; `drying_finishing` | electricity and thermal energy | meter and utility record | meter id; process or line; timestamp; opening and closing readings; energy carrier; steam or fuel amount; conversion factor; operating time; allocation driver | calibrated submeters where available; otherwise documented engineering allocation from main meters and operating records | kWh; MJ; carrier-specific units | meter interval and each production campaign | complete declared reporting period including shutdown and cleaning where attributable | each facility, route, and major process | subtract verified non-production loads, allocate shared use with documented causal driver, preserve electricity and thermal energy separately, and normalize to net casein | meter calibration; invoices; conversion-factor source; allocation worksheet; operating log |
-| `cp_emission_and_wastewater_records` | `drying_finishing`; `onsite_wastewater_treatment` | particulate release, treatment inputs, sludge, and treated discharge | monitoring and transfer record | source id; flow; concentration; parameter; sampling time; operating time; treatment electricity and chemicals; sludge mass and solids; receiving compartment; destination | site monitoring, laboratory analysis, flow meters, emission calculations, chemical issue records, and waste transfer records | kg; kg/h; mg/Nm3; m3; mg/L; kWh; mass fraction | according to permit and monitoring plan, plus each material operating change | representative normal operation and declared reporting period | each relevant emission point and treatment system | integrate measured concentration and flow over attributable operation, calculate loads, normalize to net casein, and retain non-detect treatment | monitoring report; laboratory accreditation; calibration; chain of custody; permit record; calculation worksheet |
+| `cp_coagulation_batch_records` | `casein_coagulation` | feed, route agent, curd, and serum | batch production record | batch id; route; feed identity and mass; acidulant, starter, or enzyme identity and amount; curd mass; serum mass or volume and density; moisture or dry matter; timestamps | calibrated scales, tank levels, flow meters, formulation records, and laboratory results reconciled by batch. sum attributable records, convert volumes with measured density, calculate dry mass with measured moisture, and normalize to net dry casein output | kg; L; kg/L; mass fraction | each batch or continuous campaign with defined cut points | all batches or campaigns in the declared reporting period | each producing facility and route | per 1 kg reference flow | calibration records; batch sheets; laboratory certificates; reconciliation sign-off |
+| `cp_washing_dewatering_records` | `curd_recovery_washing` | curd transfer, water, dewatered curd, and wastewater | batch and meter record | batch id; inlet curd mass and moisture; make-up and recovered water; outlet curd mass and moisture; wastewater flow; recycle; destination | transfer scales, water and wastewater meters, moisture tests, and batch mass balance. reconcile inlet, outlet, recycle, and wastewater; count internal recirculation once; normalize to net dry casein | kg; L; mass fraction | each batch plus meter total for each campaign | all production days in the declared reporting period | each washing and dewatering line | per 1 kg reference flow | meter calibration; laboratory results; signed water balance; destination records |
+| `cp_drying_finishing_records` | `drying_finishing` | dryer feed, casein product, packaging, waste, and internal rework | batch, inventory, and quality record | campaign id; route; wet feed mass and moisture; net casein mass and moisture; grade; product specification; packaging issued and returned; off-specification mass; fines; rework; destinations | calibrated scales, moisture tests, warehouse issue records, quality release records, and waste manifests. reconcile dry solids, net internal rework once, subtract packaging from reference product mass, and normalize to 1 kg net casein | kg; mass fraction | each batch or dryer campaign | all campaigns in the declared reporting period | each dryer and finishing line | per 1 kg reference flow | scale calibration; laboratory certificate; release record; inventory reconciliation; waste manifest |
+| `cp_resource_meter_records` | `casein_coagulation`; `curd_recovery_washing`; `drying_finishing` | electricity and thermal energy | meter and utility record | meter id; process or line; timestamp; opening and closing readings; energy carrier; steam or fuel amount; conversion factor; operating time; allocation driver | calibrated submeters where available; otherwise documented engineering allocation from main meters and operating records. subtract verified non-production loads, allocate shared use with documented causal driver, preserve electricity and thermal energy separately, and normalize to net casein | kWh; MJ; carrier-specific units | meter interval and each production campaign | complete declared reporting period including shutdown and cleaning where attributable | each facility, route, and major process | per 1 kg reference flow | meter calibration; invoices; conversion-factor source; allocation worksheet; operating log |
+| `cp_emission_and_wastewater_records` | `drying_finishing`; `onsite_wastewater_treatment` | particulate release, treatment inputs, sludge, and treated discharge | monitoring and transfer record | source id; flow; concentration; parameter; sampling time; operating time; treatment electricity and chemicals; sludge mass and solids; receiving compartment; destination | site monitoring, laboratory analysis, flow meters, emission calculations, chemical issue records, and waste transfer records. integrate measured concentration and flow over attributable operation, calculate loads, normalize to net casein, and retain non-detect treatment | kg; kg/h; mg/Nm3; m3; mg/L; kWh; mass fraction | according to permit and monitoring plan, plus each material operating change | representative normal operation and declared reporting period | each relevant emission point and treatment system | per 1 kg reference flow | monitoring report; laboratory accreditation; calibration; chain of custody; permit record; calculation worksheet |
 
 ### Calculation Rules
 

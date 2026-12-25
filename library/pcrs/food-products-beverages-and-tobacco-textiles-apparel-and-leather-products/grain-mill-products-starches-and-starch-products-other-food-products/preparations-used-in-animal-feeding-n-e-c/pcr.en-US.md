@@ -35,11 +35,11 @@ This PCR does not cover single feed materials marketed without compound-feed man
 | How much | 1,000 kg of compound feed on an as-fed basis |
 | How well | Feed conforms to its declared formulation and nutrient specification, to declared moisture content, and to applicable feed-safety and labelling rules |
 | How long or cycle | Continuous mill operation averaged over a 12-month production period |
-| reference_flow_link | Process packaging_dispatch, Outputs, Product flows, row reference_product_output |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Assorted Feed `cb2b142b-0ed1-4d6f-9283-cfef94451a75` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This PCR does not cover single feed materials marketed without compound-feed man
 | Required qualifiers | feed form (mash, meal, pellet, crumble, extruded); target animal class; formulation identifier; moisture content as-fed; dispatch form (bulk or bagged, with bag size); production country and site; 12-month production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Process packaging_dispatch, Outputs, Product flows, row reference_product_output
 
 ## 4. Measurement and Unit Rules
 
@@ -103,12 +105,14 @@ The foreground boundary contains the feed-mill operations from ingredient recept
 
 Cereal grains form the energy base of most formulations and cross the boundary at the receiving weighbridge. The row records the representative cereal class flow; the concrete dataset substitutes the actual grains of the declared formulation.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
 - Flow property / unit: Mass / kg
 - Amount rule: weighbridge or receiving-scale mass per formulation, as-received
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_receipts`
@@ -127,12 +131,14 @@ Cereal grains form the energy base of most formulations and cross the boundary a
 
 Protein meals supply the protein fraction of the formulation and are recorded per received consignment. The representative class flow is substituted by the actual protein meals of the formulation in a concrete dataset.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Soybean Meal `69147c54-6d24-41d0-a1bd-fd0f6ae5e7e5`
 - Flow property / unit: Mass / kg
 - Amount rule: weighbridge or receiving-scale mass per formulation, as-received
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_receipts`
@@ -151,12 +157,14 @@ Protein meals supply the protein fraction of the formulation and are recorded pe
 
 Fibrous co-products of grain milling are common formulation components. The representative class flow is substituted by the actual fibrous ingredients of the formulation.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Wheat bran `671bf2d3-9ac9-4cc3-b48a-8676cd42b2cc`
 - Flow property / unit: Mass / kg
 - Amount rule: weighbridge or receiving-scale mass per formulation, as-received
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_receipts`
@@ -174,12 +182,14 @@ Fibrous co-products of grain milling are common formulation components. The repr
 
 Fats and oils are added for energy density and as pelleting aids. The representative flow is crude vegetable oil; the concrete dataset substitutes the actual fat source.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Soya bean oil, crude `6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3`
 - Flow property / unit: Mass / kg
 - Amount rule: metered or weighed addition per formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_receipts`
@@ -197,12 +207,14 @@ Fats and oils are added for energy density and as pelleting aids. The representa
 
 Mineral ingredients supply calcium and other macro minerals. The representative flow is substituted by the actual mineral sources of the formulation.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: limestone powder `a3317ee0-aae8-4d22-b720-fe24bc73d3c4`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed addition per formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_receipts`
@@ -220,12 +232,14 @@ Mineral ingredients supply calcium and other macro minerals. The representative 
 
 Salt is added as a mineral carrier and palatability component of the formulation.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Mineral salt, animal feed supplement `158e4fa8-8175-4436-8cb4-c2e2fc45c33d`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed addition per formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_receipts`
@@ -243,12 +257,14 @@ Salt is added as a mineral carrier and palatability component of the formulation
 
 Premixes carry vitamins, trace minerals, and other micro-ingredients into the formulation and are dosed per batch.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Vitamin and mineral premix, for feed `d5514f47-d1d0-470f-a04e-89e521c62841`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed addition per batch from dosing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_micro_ingredient_dosing`
@@ -267,12 +283,14 @@ Premixes carry vitamins, trace minerals, and other micro-ingredients into the fo
 
 Synthetic amino acids balance the protein fraction and are dosed per batch. The representative flow is substituted by the actual amino acids of the formulation.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: L-Lysine `c919f32a-3feb-4129-88d0-244862f8efca`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed addition per batch from dosing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_micro_ingredient_dosing`
@@ -290,12 +308,14 @@ Synthetic amino acids balance the protein fraction and are dosed per batch. The 
 
 Electricity powers unloaders, conveyors, elevators, and silo auxiliaries; it is metered at mill level and allocated to processes from sub-meters or operating records.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered electricity assigned to reception and conveying duty
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
@@ -313,12 +333,14 @@ Electricity powers unloaders, conveyors, elevators, and silo auxiliaries; it is 
 
 Diesel powers yard loaders and forklifts moving ingredients and packaging inside the mill boundary.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Diesel `9fc9d30c-0229-459c-a7f5-8f55d6533225`
 - Flow property / unit: Mass / kg
 - Amount rule: fuel-issue or tank records assigned to internal logistics
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_logs`
@@ -346,12 +368,14 @@ Diesel powers yard loaders and forklifts moving ingredients and packaging inside
 
 Bags, liners, and wrapping from received ingredients leave the boundary as packaging waste for declared downstream treatment.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Plastic Waste `3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or counted packaging waste per production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -369,12 +393,14 @@ Bags, liners, and wrapping from received ingredients leave the boundary as packa
 
 Screenings, foreign material, and non-recyclable rejects removed at reception leave the boundary as organic waste.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Food Debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed waste per production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -394,12 +420,14 @@ Screenings, foreign material, and non-recyclable rejects removed at reception le
 
 Grain dust escapes to air at tipping pits, conveyors, and silo vents when dust collection does not return it to the process.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - Flow property / unit: Mass / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_records`
@@ -423,12 +451,14 @@ Grain dust escapes to air at tipping pits, conveyors, and silo vents when dust c
 
 Grinding is one of the dominant electrical duties of the mill and is metered or assigned from operating records.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered or assigned grinding electricity per tonne ground
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
@@ -459,12 +489,14 @@ Grinding is one of the dominant electrical duties of the mill and is metered or 
 
 Dust escaping grinding and aspiration systems is emitted to air.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - Flow property / unit: Mass / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_records`
@@ -488,12 +520,14 @@ Dust escaping grinding and aspiration systems is emitted to air.
 
 Batching scales, dosing augers, and mixers consume electricity metered or assigned from operating records.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered or assigned batching and mixing electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
@@ -523,12 +557,14 @@ Batching scales, dosing augers, and mixers consume electricity metered or assign
 
 Dust from micro-ingredient dosing and mixer vents escapes to air.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - Flow property / unit: Mass / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_records`
@@ -552,13 +588,15 @@ Dust from micro-ingredient dosing and mixer vents escapes to air.
 
 Boiler fuel generates conditioning steam; combustion burdens belong to the linked upstream gas dataset, not to the foreground.
 
+Source basis — per 1,000 kg conditioned feed.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered boiler fuel per tonne of conditioned feed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conditioned feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_logs`
 
@@ -575,13 +613,15 @@ Boiler fuel generates conditioning steam; combustion burdens belong to the linke
 
 The pellet press or extruder drive is the single largest electrical load of a pelleting line.
 
+Source basis — per 1,000 kg pelleted or extruded feed.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered or assigned press electricity per tonne pelleted
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg pelleted or extruded feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
 
@@ -599,13 +639,15 @@ The pellet press or extruder drive is the single largest electrical load of a pe
 
 Make-up water feeds the steam boiler; condensate return is declared where operated.
 
+Source basis — per 1,000 kg conditioned feed.
+
 - Selected flow: Tap water `3a8411b6-e476-4f98-9d77-0d492661a07f`
 - Flow property / unit: Mass / kg
 - Amount rule: metered boiler make-up water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meters`
 
@@ -640,13 +682,15 @@ Make-up water feeds the steam boiler; condensate return is declared where operat
 
 Cooler fans, crumblers, and screens consume electricity; fines are returned to the line as internal recycle.
 
+Source basis — per 1,000 kg cooled feed.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered or assigned cooling and screening electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cooled feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
 
@@ -675,13 +719,15 @@ Cooler fans, crumblers, and screens consume electricity; fines are returned to t
 
 Fines escaping the cooler cyclone and screening vents are emitted to air.
 
+Source basis — per 1,000 kg cooled feed.
+
 - Selected flow: Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - Flow property / unit: Mass / kg
 - Amount rule: measured or declared estimate from dust-control records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cooled feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_records`
 
@@ -704,13 +750,15 @@ Fines escaping the cooler cyclone and screening vents are emitted to air.
 
 Bagged feed is packed in woven polypropylene bags counted with their nominal fill mass; bulk dispatch records zero bags.
 
+Source basis — per 1,000 kg bagged feed output.
+
 - Selected flow: Woven polypropylene bag `9bfaad07-355e-467a-9bab-f95094e7c869`
 - Flow property / unit: Number of items / items
 - Amount rule: counted bags with declared nominal fill mass per bag
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg bagged feed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 
@@ -727,12 +775,14 @@ Bagged feed is packed in woven polypropylene bags counted with their nominal fil
 
 Bagging lines, palletisers, and bulk out-loading consume metered or assigned electricity.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered or assigned packaging and loading electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
@@ -758,12 +808,14 @@ Bagging lines, palletisers, and bulk out-loading consume metered or assigned ele
 
 Conforming compound feed leaves the foreground boundary here; this row is the PCR reference flow.
 
+Output measurement — reference amount 1,000 kg as-fed, from dispatch weighbridge or packing records.
+
 - Selected flow: Assorted Feed `cb2b142b-0ed1-4d6f-9283-cfef94451a75`
 - Flow property / unit: Mass / kg
-- Amount rule: reference amount 1,000 kg as-fed, from dispatch weighbridge or packing records
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow of this PCR
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output`
@@ -783,12 +835,14 @@ Conforming compound feed leaves the foreground boundary here; this row is the PC
 
 Damaged bags and wrapping rejected at the packing line leave the boundary as packaging waste.
 
+Source basis — per 1,000 kg compound feed output.
+
 - Selected flow: Plastic Waste `3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or counted rejects per production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg compound feed output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -821,15 +875,15 @@ The feed-mill foreground is a single-product-per-batch operation; co-production 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ingredient_receipts` | ingredient_reception_storage | feed material inputs | weighbridge and goods-receipt records | ingredient class, supplier, received mass, moisture on receipt, linked formulation | calibrated weighbridge and receipt system | kg | per consignment | 12 months | feed mill site | sum per ingredient class per formulation, normalized per 1,000 kg output | weighbridge calibration certificate, supplier delivery notes |
-| `cp_micro_ingredient_dosing` | batching_mixing | micro-ingredient and additive inputs | batch dosing records | premix, amino acid, salt, mineral dose per batch, batch count | batch control system or manual dosing log | kg | per batch | 12 months | feed mill site | sum per formulation, normalized per 1,000 kg output | batch reports, dosing scale calibration |
-| `cp_electricity_meters` | all processes | electricity inputs | utility meter and sub-meter records | kWh per meter and period, duty assignment rules | utility invoices plus sub-meter or operating-hour assignment | kWh | monthly | 12 months | feed mill site | mill total split by duty per process map | meter certificates, utility invoices |
-| `cp_fuel_logs` | conditioning_pelleting, ingredient_reception_storage | boiler fuel and internal diesel | fuel meter and issue records | gas volume per period, diesel issued per vehicle or duty | gas utility meter, fuel-issue log | m3; kg | monthly | 12 months | feed mill site | per duty, normalized per process output basis | meter certificates, fuel invoices |
-| `cp_water_meters` | conditioning_pelleting | boiler feed water | water meter records | make-up water volume per period | site or line water meter | kg | monthly | 12 months | feed mill site | per 1,000 kg conditioned feed | meter records, water invoices |
-| `cp_packaging_records` | packaging_dispatch | packaging inputs | packaging stock and usage records | bag type, bags used, nominal fill mass | stores issue records and packing-line counters | items | monthly | 12 months | feed mill site | items per 1,000 kg bagged output | supplier specifications, stock reconciliation |
+| `cp_ingredient_receipts` | ingredient_reception_storage | feed material inputs | weighbridge and goods-receipt records | ingredient class, supplier, received mass, moisture on receipt, linked formulation | calibrated weighbridge and receipt system. sum per ingredient class per formulation, normalized per 1,000 kg output | kg | per consignment | 12 months | feed mill site | per 1000 kg reference flow | weighbridge calibration certificate, supplier delivery notes |
+| `cp_micro_ingredient_dosing` | batching_mixing | micro-ingredient and additive inputs | batch dosing records | premix, amino acid, salt, mineral dose per batch, batch count | batch control system or manual dosing log. sum per formulation, normalized per 1,000 kg output | kg | per batch | 12 months | feed mill site | per 1000 kg reference flow | batch reports, dosing scale calibration |
+| `cp_electricity_meters` | all processes | electricity inputs | utility meter and sub-meter records | kWh per meter and period, duty assignment rules | utility invoices plus sub-meter or operating-hour assignment. mill total split by duty per process map | kWh | monthly | 12 months | feed mill site | per 1000 kg reference flow | meter certificates, utility invoices |
+| `cp_fuel_logs` | conditioning_pelleting, ingredient_reception_storage | boiler fuel and internal diesel | fuel meter and issue records | gas volume per period, diesel issued per vehicle or duty | gas utility meter, fuel-issue log. per duty, normalized per process output basis | m3; kg | monthly | 12 months | feed mill site | per 1000 kg reference flow | meter certificates, fuel invoices |
+| `cp_water_meters` | conditioning_pelleting | boiler feed water | water meter records | make-up water volume per period | site or line water meter. per 1,000 kg conditioned feed | kg | monthly | 12 months | feed mill site | per 1000 kg reference flow | meter records, water invoices |
+| `cp_packaging_records` | packaging_dispatch | packaging inputs | packaging stock and usage records | bag type, bags used, nominal fill mass | stores issue records and packing-line counters. items per 1,000 kg bagged output | items | monthly | 12 months | feed mill site | per 1000 kg reference flow | supplier specifications, stock reconciliation |
 | `cp_production_output` | packaging_dispatch | reference product output | dispatch and packing records | formulation, dispatched mass, form, bag count or bulk volume | dispatch weighbridge and packing records | kg | per batch or daily | 12 months | feed mill site | sum per formulation per period | calibrated scale records, sales dispatch notes |
-| `cp_waste_records` | ingredient_reception_storage, packaging_dispatch | waste outputs | waste transfer records | waste stream, mass, destination contractor | waste transfer notes or site weighings | kg | per collection | 12 months | feed mill site | per waste stream, normalized per 1,000 kg output | contractor receipts, transfer notes |
-| `cp_dust_records` | size_reduction, batching_mixing, conditioning_pelleting, cooling_screening, ingredient_reception_storage | dust emissions to air | stack or fugitive dust records | measured concentration or declared estimate, control device type | periodic measurement or declared engineering estimate | kg | annual | 12 months | feed mill site | per emission point, normalized per process output basis | measurement reports or declared estimate note |
+| `cp_waste_records` | ingredient_reception_storage, packaging_dispatch | waste outputs | waste transfer records | waste stream, mass, destination contractor | waste transfer notes or site weighings. per waste stream, normalized per 1,000 kg output | kg | per collection | 12 months | feed mill site | per 1000 kg reference flow | contractor receipts, transfer notes |
+| `cp_dust_records` | size_reduction, batching_mixing, conditioning_pelleting, cooling_screening, ingredient_reception_storage | dust emissions to air | stack or fugitive dust records | measured concentration or declared estimate, control device type | periodic measurement or declared engineering estimate. per emission point, normalized per process output basis | kg | annual | 12 months | feed mill site | per 1000 kg reference flow | measurement reports or declared estimate note |
 | `cp_moisture_tests` | ingredient_reception_storage, packaging_dispatch | moisture qualifiers | laboratory moisture tests | moisture percent per ingredient lot and per product lot | oven or rapid moisture analyser per in-house method | % | per lot | 12 months | feed mill site | lot average per formulation | laboratory records |
 
 ### Calculation Rules
@@ -842,6 +896,7 @@ The feed-mill foreground is a single-product-per-batch operation; co-production 
 | `calc_specific_electricity` | electricity inputs | process electricity intensity = assigned kWh per process divided by process output over the period | cp_electricity_meters | kWh per 1,000 kg process output | `lpelc-feed-processing-energy` |
 | `calc_specific_gas` | natural gas input | boiler gas intensity = metered gas volume divided by conditioned feed mass over the period | cp_fuel_logs | m3 per 1,000 kg conditioned feed |  |
 | `calc_dry_matter` | reference product and feed materials | dry matter = as-fed mass multiplied by (1 minus moisture fraction); reported alongside, never instead of, as-fed amounts | cp_moisture_tests | kg dry matter |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

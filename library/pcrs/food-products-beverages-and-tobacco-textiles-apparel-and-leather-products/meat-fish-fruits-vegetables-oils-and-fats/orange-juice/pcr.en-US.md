@@ -35,11 +35,11 @@ The generic Tiangong reference flow is a representative category flow. A foregro
 | How much | 1 kg of the as-sold orange juice product |
 | How well | Meets the declared product specification and applicable orange-juice authenticity, composition, hygiene, and labelling requirements; route and soluble-solids basis are disclosed |
 | How long or cycle | One production batch or accounting period at the manufacturer-gate handoff; no use-stage service duration is implied |
-| reference_flow_link | The reference product output row `orange_juice_reference_output` is exactly 1 kg per reference flow |
+| reference_flow_link | `orange_juice_reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Orange juice `858ebbd0-452b-443d-9964-94ee3f2c1c57` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The generic Tiangong reference flow is a representative category flow. A foregro
 | Required qualifiers | orange species or commercial specification; directly expressed, not-from-concentrate, from-concentrate, or concentrated route; measured °Brix and concentration state; pulp or cell content; ingredient and physically restored orange-component statement; preservation treatment; bulk or packaging format; handoff temperature; geography; reference period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, reference flow comments, product descriptions, or equivalent fields. Missing qualifiers make the reference flow incomplete. The representative Tiangong flow shall not be used to imply that two products with different concentration, composition, preservation, packaging, or handoff states are interchangeable.
+
+Product and gate — The reference product output row `orange_juice_reference_output` is exactly 1 kg per reference flow
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Record the net mass of sound oranges entering the controlled plant. Select a cur
 - Amount rule: Net accepted and rejected fruit mass from calibrated receiving scales before normalization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -121,7 +123,7 @@ Record supplied water crossing the process boundary for fruit washing and prepar
 - Amount rule: Metered make-up water attributable to received oranges
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -139,13 +141,15 @@ Record supplied water crossing the process boundary for fruit washing and prepar
 
 Record the fruit mass released to extraction after removal of debris and rejected fruit.
 
+Source basis — per kg accepted prepared oranges.
+
 - Selected flow: Internal intermediate product; no external Tiangong flow is prescribed
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated as received oranges minus measured debris and rejected fruit, reconciled with direct transfer mass where available
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared oranges
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -155,13 +159,15 @@ Record the fruit mass released to extraction after removal of debris and rejecte
 
 Record each measured destination separately when rejected fruit, leaves, soil, or other debris leaves the preparation process.
 
+Source basis — per kg accepted prepared oranges.
+
 - Selected flow: Dataset-specific Tiangong waste flow matching material and treatment destination; UUID shall be selected and read back when the foreground package is built
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by material class and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared oranges
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -169,13 +175,15 @@ Record each measured destination separately when rejected fruit, leaves, soil, o
 
 Record wastewater leaving washing after subtracting separately measured recirculation and evaporation; retain pollutant measurements where available.
 
+Source basis — per kg accepted prepared oranges.
+
 - Selected flow: Dataset-specific Tiangong wastewater flow matching discharge or treatment destination; UUID shall be selected and read back when the foreground package is built
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge attributable to fruit preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared oranges
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
 - Sources: `world-bank-fruit-vegetable-processing-1998`
@@ -192,13 +200,15 @@ Record wastewater leaving washing after subtracting separately measured recircul
 
 Transfer the reconciled intermediate mass from `prepared_oranges_output` without adding an upstream burden a second time.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Internal intermediate product; no external Tiangong flow is prescribed
 - Flow property / unit: Mass / kg
 - Amount rule: Equal to the linked prepared-orange output from the preceding foreground process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -206,13 +216,15 @@ Transfer the reconciled intermediate mass from `prepared_oranges_output` without
 
 Record extraction make-up water separately when used by the declared extraction and finishing route.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Potable or process-water supply matching the facility source
 - Flow property / unit: Volume / m3
 - Amount rule: metered or batch-recorded water addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -221,13 +233,15 @@ Record extraction make-up water separately when used by the declared extraction 
 
 Record pectinase enzyme preparation separately when used by the declared extraction and finishing route.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Pectinase enzyme preparation product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch dose at delivered concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -236,13 +250,15 @@ Record pectinase enzyme preparation separately when used by the declared extract
 
 Record ascorbic acid processing aid separately when used by the declared extraction and finishing route.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Ascorbic acid product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -251,13 +267,15 @@ Record ascorbic acid processing aid separately when used by the declared extract
 
 Record filtration aid separately when used by the declared extraction and finishing route.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Declared mineral or cellulose filter-aid product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue to extraction or finishing equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -274,13 +292,15 @@ Record filtration aid separately when used by the declared extraction and finish
 
 Record juice after extraction and finishing before concentration, reconstitution, or final stabilization. Measure mass and °Brix at the defined transfer point.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Internal intermediate orange juice; use the representative Tiangong reference flow only if the intermediate is also the declared reference product
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass with paired soluble-solids measurement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_mass`
 - Sources: `fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -289,13 +309,15 @@ Record juice after extraction and finishing before concentration, reconstitution
 
 Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Orange peel co-product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured exported mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_allocation`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -304,13 +326,15 @@ Record this exported co-product with separate mass, specification, market status
 
 Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Orange pulp or juice-cell co-product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured exported mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_allocation`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -319,13 +343,15 @@ Record this exported co-product with separate mass, specification, market status
 
 Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Orange-seed co-product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured exported mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_allocation`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -334,13 +360,15 @@ Record this exported co-product with separate mass, specification, market status
 
 Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Orange essential-oil product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured exported mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_allocation`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -351,13 +379,15 @@ Record this exported co-product with separate mass, specification, market status
 
 Record waste orange peel separately by treatment destination before recovery credit or netting.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Orange-peel food-residue waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured peel not released as a co-product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
 - Sources: `world-bank-fruit-vegetable-processing-1998`
@@ -366,13 +396,15 @@ Record waste orange peel separately by treatment destination before recovery cre
 
 Record waste orange pulp and cells separately by treatment destination before recovery credit or netting.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Orange-pulp or juice-cell residue waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured pulp and cells not released as co-products
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
 - Sources: `world-bank-fruit-vegetable-processing-1998`
@@ -381,13 +413,15 @@ Record waste orange pulp and cells separately by treatment destination before re
 
 Record waste orange seeds separately by treatment destination before recovery credit or netting.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Orange-seed residue waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured seeds not released as a co-product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
 - Sources: `world-bank-fruit-vegetable-processing-1998`
@@ -396,13 +430,15 @@ Record waste orange seeds separately by treatment destination before recovery cr
 
 Record extraction wastewater separately by treatment destination before recovery credit or netting.
 
+Source basis — per kg intermediate orange juice output.
+
 - Selected flow: Wastewater flow matching the receiving treatment route
 - Flow property / unit: Volume / m3
 - Amount rule: metered discharge or reconciled extraction water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg intermediate orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
 - Sources: `world-bank-fruit-vegetable-processing-1998`
@@ -419,13 +455,15 @@ Record extraction wastewater separately by treatment destination before recovery
 
 Record the linked juice mass and measured °Brix entering evaporation or another physical concentration operation.
 
+Source basis — per kg orange juice concentrate output.
+
 - Selected flow: Internal intermediate product; no external Tiangong flow is prescribed
 - Flow property / unit: Mass / kg
 - Amount rule: Measured feed mass with paired °Brix
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg orange juice concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_mass`
 
@@ -433,13 +471,15 @@ Record the linked juice mass and measured °Brix entering evaporation or another
 
 Record concentration electricity separately for the included concentration route.
 
+Source basis — per kg orange juice concentrate.
+
 - Selected flow: Purchased electricity supply matching facility voltage and geography
 - Flow property / unit: Energy / kWh
 - Amount rule: metered evaporator, pump, vacuum, and cooling-system electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: eu-jrc-fdm-bref-2019
@@ -448,13 +488,15 @@ Record concentration electricity separately for the included concentration route
 
 Record concentration steam separately for the included concentration route.
 
+Source basis — per kg orange juice concentrate.
+
 - Selected flow: Purchased steam supply matching declared steam conditions
 - Flow property / unit: Energy or Mass / MJ or kg steam
 - Amount rule: steam meter reading corrected for conditions and condensate return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: eu-jrc-fdm-bref-2019
@@ -463,12 +505,14 @@ Record concentration steam separately for the included concentration route.
 
 Record concentration natural gas separately for the included concentration route.
 
+Source basis — per kg orange juice concentrate.
+
 - Selected flow: Natural gas supply matching facility geography and pressure
 - Flow property / unit: Energy or Volume / MJ lower heating value or Nm3
 - Amount rule: fuel meter reading with lower heating value and standard-condition conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -478,13 +522,15 @@ Record concentration natural gas separately for the included concentration route
 
 Record concentration cooling-water make-up separately for the included concentration route.
 
+Source basis — per kg orange juice concentrate.
+
 - Selected flow: Process-water supply matching the facility source
 - Flow property / unit: Volume / m3
 - Amount rule: make-up meter reading after separating recirculation and blowdown
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: eu-jrc-fdm-bref-2019
@@ -493,13 +539,15 @@ Record concentration cooling-water make-up separately for the included concentra
 
 Record concentration r717 make-up separately for the included concentration route.
 
+Source basis — per kg orange juice concentrate.
+
 - Selected flow: Ammonia (R717) refrigerant product flow
 - Flow property / unit: Mass / kg
 - Amount rule: service-log make-up mass; circulating charge is not consumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: eu-jrc-fdm-bref-2019
@@ -508,13 +556,15 @@ Record concentration r717 make-up separately for the included concentration rout
 
 Record concentration r404a make-up separately for the included concentration route.
 
+Source basis — per kg orange juice concentrate.
+
 - Selected flow: R404A refrigerant product flow
 - Flow property / unit: Mass / kg
 - Amount rule: service-log make-up mass; circulating charge is not consumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: eu-jrc-fdm-bref-2019
@@ -531,13 +581,15 @@ Record concentration r404a make-up separately for the included concentration rou
 
 Record concentrate mass, °Brix, recovered aroma or volatile components added back, and storage condition.
 
+Source basis — per kg orange juice concentrate output.
+
 - Selected flow: Use a current specific Tiangong orange juice concentrate flow when publicly available and semantically matched; otherwise use the representative Orange juice flow with an explicit concentrated-product qualifier
 - Flow property / unit: Mass / kg
 - Amount rule: Measured concentrate output mass with paired °Brix
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg orange juice concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_mass`
 - Sources: `fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -546,13 +598,15 @@ Record concentrate mass, °Brix, recovered aroma or volatile components added ba
 
 Record this recovered component separately by disposition before internal reuse, sale, or waste classification.
 
+Source basis — per kg orange juice concentrate output.
+
 - Selected flow: Orange-aroma product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg orange juice concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_allocation`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -561,13 +615,15 @@ Record this recovered component separately by disposition before internal reuse,
 
 Record this recovered component separately by disposition before internal reuse, sale, or waste classification.
 
+Source basis — per kg orange juice concentrate output.
+
 - Selected flow: Orange volatile-component product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg orange juice concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_allocation`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -576,13 +632,15 @@ Record this recovered component separately by disposition before internal reuse,
 
 Record this recovered component separately by disposition before internal reuse, sale, or waste classification.
 
+Source basis — per kg orange juice concentrate output.
+
 - Selected flow: Orange essential-oil product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg orange juice concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_allocation`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -593,13 +651,15 @@ Record this recovered component separately by disposition before internal reuse,
 
 Record evaporator condensate separately by reuse, discharge, or treatment destination.
 
+Source basis — per kg orange juice concentrate output.
+
 - Selected flow: Process-condensate flow
 - Flow property / unit: Volume / m3
 - Amount rule: metered condensate or concentration water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg orange juice concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
 - Sources: `world-bank-fruit-vegetable-processing-1998`
@@ -608,13 +668,15 @@ Record evaporator condensate separately by reuse, discharge, or treatment destin
 
 Record wastewater from cleaning concentration equipment separately from process condensate.
 
+Source basis — per kg orange juice concentrate output.
+
 - Selected flow: Wastewater flow matching the receiving treatment route
 - Flow property / unit: Volume / m3
 - Amount rule: metered discharge or documented cleaning-water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg orange juice concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
 - Sources: `world-bank-fruit-vegetable-processing-1998`
@@ -630,7 +692,7 @@ Record measured or reconciled refrigerant loss separately by substance; do not c
 - Amount rule: charge added minus documented recovery and inventory change, allocated to the included equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -645,7 +707,7 @@ Record measured or reconciled refrigerant loss separately by substance; do not c
 - Amount rule: charge added minus documented recovery and inventory change, allocated to the included equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg orange juice concentrate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -661,13 +723,15 @@ Record measured or reconciled refrigerant loss separately by substance; do not c
 
 Record concentrate mass, supplier or linked foreground dataset, measured °Brix, and whether it is purchased or internally transferred.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Current specific Tiangong concentrate flow when matched; otherwise the representative Orange juice flow with an explicit concentrate qualifier and upstream dataset
 - Flow property / unit: Mass / kg
 - Amount rule: Measured concentrate mass charged to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_mass`
 - Sources: `fao-who-cxs-247-2005`
@@ -676,13 +740,15 @@ Record concentrate mass, supplier or linked foreground dataset, measured °Brix,
 
 Record water added to restore concentrate to the declared product specification. The water supply shall meet the applicable potable-water requirement.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Dataset-specific Tiangong potable-water product flow matching the supply; UUID shall be selected and read back when the foreground package is built
 - Flow property / unit: Volume / m3
 - Amount rule: Metered batch addition, reconciled with final mass and soluble-solids balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_mass`
 - Sources: `fao-who-cxs-247-2005`
@@ -691,13 +757,15 @@ Record water added to restore concentrate to the declared product specification.
 
 Record restored orange aroma separately when it is permitted, declared, and physically added; do not use it as a balancing flow.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Orange-aroma product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`
@@ -706,13 +774,15 @@ Record restored orange aroma separately when it is permitted, declared, and phys
 
 Record restored orange volatile components separately when it is permitted, declared, and physically added; do not use it as a balancing flow.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Orange volatile-component product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`
@@ -721,13 +791,15 @@ Record restored orange volatile components separately when it is permitted, decl
 
 Record restored orange pulp and cells separately when it is permitted, declared, and physically added; do not use it as a balancing flow.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Orange pulp or juice-cell product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`
@@ -736,13 +808,15 @@ Record restored orange pulp and cells separately when it is permitted, declared,
 
 Record ascorbic acid addition separately when it is permitted, declared, and physically added; do not use it as a balancing flow.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Ascorbic acid product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`
@@ -751,13 +825,15 @@ Record ascorbic acid addition separately when it is permitted, declared, and phy
 
 Record citric acid addition separately when it is permitted, declared, and physically added; do not use it as a balancing flow.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Citric acid product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-who-cxs-247-2005`
@@ -774,13 +850,15 @@ Record citric acid addition separately when it is permitted, declared, and physi
 
 Record final blended mass and measured °Brix before stabilization or handoff.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Internal intermediate product; use the representative Tiangong flow only if this is the reference-product handoff
 - Flow property / unit: Mass / kg
 - Amount rule: Measured output mass with paired °Brix and mass-balance reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_mass`
 - Sources: `fao-who-cxs-247-2005`
@@ -791,13 +869,15 @@ Record final blended mass and measured °Brix before stabilization or handoff.
 
 Record reworked internal material as an internal transfer; record only net discarded product by destination as waste.
 
+Source basis — per kg blended orange juice output.
+
 - Selected flow: Dataset-specific Tiangong waste flow matching product state and treatment destination; UUID shall be selected and read back when the foreground package is built
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net discarded mass after rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg blended orange juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -818,7 +898,7 @@ Record the linked or purchased juice mass, °Brix, temperature, and route status
 - Amount rule: Measured input mass with paired product-quality record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_mass`
@@ -832,7 +912,7 @@ Record final-conditioning electricity separately for pasteurization or other dec
 - Amount rule: metered pasteurization, cooling, storage, and filling electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -847,7 +927,7 @@ Record final-conditioning steam separately for pasteurization or other declared 
 - Amount rule: steam meter reading corrected for conditions and condensate return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -857,12 +937,14 @@ Record final-conditioning steam separately for pasteurization or other declared 
 
 Record final-conditioning natural gas separately for pasteurization or other declared preservation, cooling, storage, and filling.
 
+Source basis — per 1 kg reference orange juice.
+
 - Selected flow: Natural gas supply matching facility geography and pressure
 - Flow property / unit: Energy or Volume / MJ lower heating value or Nm3
 - Amount rule: fuel meter reading with lower heating value and standard-condition conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -877,7 +959,7 @@ Record final-conditioning cooling-water make-up separately for pasteurization or
 - Amount rule: make-up meter reading after separating recirculation and blowdown
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -892,7 +974,7 @@ Record final-conditioning r717 make-up separately for pasteurization or other de
 - Amount rule: service-log make-up mass; circulating charge is not consumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -907,7 +989,7 @@ Record final-conditioning r404a make-up separately for pasteurization or other d
 - Amount rule: service-log make-up mass; circulating charge is not consumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -922,7 +1004,7 @@ Record steel packaging separately from every other primary, secondary, or tertia
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -936,7 +1018,7 @@ Record aluminium packaging separately from every other primary, secondary, or te
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -950,7 +1032,7 @@ Record glass packaging separately from every other primary, secondary, or tertia
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -964,7 +1046,7 @@ Record pet packaging separately from every other primary, secondary, or tertiary
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -978,7 +1060,7 @@ Record polypropylene packaging separately from every other primary, secondary, o
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -992,7 +1074,7 @@ Record polyethylene packaging separately from every other primary, secondary, or
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1006,7 +1088,7 @@ Record paperboard packaging separately from every other primary, secondary, or t
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1020,7 +1102,7 @@ Record corrugated-board packaging separately from every other primary, secondary
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1034,7 +1116,7 @@ Record paper labels separately from every other primary, secondary, or tertiary 
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1048,7 +1130,7 @@ Record wooden pallets separately from every other primary, secondary, or tertiar
 - Amount rule: issued material minus measured unused returns, normalized by conforming product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1065,12 +1147,14 @@ Record wooden pallets separately from every other primary, secondary, or tertiar
 
 This is the quantitative reference. Record conforming net output at the declared bulk or packaged handoff and preserve all required qualifiers.
 
+Output measurement — Exactly 1 kg after normalization from measured conforming net output.
+
 - Selected flow: Orange juice `858ebbd0-452b-443d-9964-94ee3f2c1c57`; replace with a more specific current public Tiangong flow when it matches the actual declared product more closely
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg after normalization from measured conforming net output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -1085,7 +1169,7 @@ Record rejected orange juice separately by material and treatment destination be
 - Amount rule: measured rejected juice before rework or recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1100,7 +1184,7 @@ Record filling and cleaning wastewater separately by material and treatment dest
 - Amount rule: metered discharge or line water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1115,7 +1199,7 @@ Record steel packaging waste separately by material and treatment destination be
 - Amount rule: issued steel packaging minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1130,7 +1214,7 @@ Record aluminium packaging waste separately by material and treatment destinatio
 - Amount rule: issued aluminium packaging minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1145,7 +1229,7 @@ Record glass packaging waste separately by material and treatment destination be
 - Amount rule: issued glass packaging minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1160,7 +1244,7 @@ Record pet packaging waste separately by material and treatment destination befo
 - Amount rule: issued PET packaging minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1175,7 +1259,7 @@ Record polypropylene packaging waste separately by material and treatment destin
 - Amount rule: issued PP packaging minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1190,7 +1274,7 @@ Record polyethylene packaging waste separately by material and treatment destina
 - Amount rule: issued PE packaging minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1205,7 +1289,7 @@ Record paperboard packaging waste separately by material and treatment destinati
 - Amount rule: issued paperboard minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1220,7 +1304,7 @@ Record corrugated-board packaging waste separately by material and treatment des
 - Amount rule: issued corrugated board minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1235,7 +1319,7 @@ Record paper-label waste separately by material and treatment destination before
 - Amount rule: issued paper labels minus incorporated material and documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1250,7 +1334,7 @@ Record wooden-pallet waste separately by material and treatment destination befo
 - Amount rule: measured pallet loss or allocated non-reusable pallet share
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -1267,7 +1351,7 @@ Record measured or reconciled refrigerant loss separately by substance; do not c
 - Amount rule: charge added minus documented recovery and inventory change, allocated to the included equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1282,7 +1366,7 @@ Record measured or reconciled refrigerant loss separately by substance; do not c
 - Amount rule: charge added minus documented recovery and inventory change, allocated to the included equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference orange juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1303,13 +1387,13 @@ Record measured or reconciled refrigerant loss separately by substance; do not c
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_reconstitution_blending` | Fruit, ingredients, aids, intermediate transfers, rejects, residues, and losses | Scale tickets, batch sheets, inventory issues, and destination records | timestamp; batch_id; material_id; gross_mass; tare_mass; net_mass; route; destination; instrument_id | Calibrated scales and reconciled batch or inventory records | kg | Each batch or receipt | At least 12 representative months, or the full shorter seasonal campaign with season disclosed | Every included facility and outsourced controlled operation | Sum net mass by material and destination; reconcile opening inventory plus receipts against closing inventory plus outputs and losses; normalize after allocation | Scale calibration, batch sign-off, inventory reconciliation, and destination evidence |
-| `cp_product_quality_mass` | `juice_extraction_finishing`; `juice_concentration_storage`; `juice_reconstitution_blending`; `stabilization_filling_handoff` | Juice mass, °Brix, route state, pulp, treatment, and handoff quality | Flowmeter or scale records, laboratory results, product specification, and batch release | timestamp; batch_id; input_mass; output_mass; brix; sample_temperature; method; pulp_content; treatment; product_state; release_status | Paired mass and representative product sampling using the applicable analytical method | kg and °Brix | Each batch, tank, or custody-transfer lot | Same period as the inventory | Every included product line and product state | Mass-weight batch results; do not average concentrate and single-strength states without separate strata | Instrument calibration, laboratory method, sample chain, product specification, and release record |
-| `cp_utility_records` | `juice_concentration_storage`; `stabilization_filling_handoff` | Electricity, fuels, steam, heat, cooling, and refrigerant balance | Dedicated meters, invoices, equipment logs, and refrigerant service records | timestamp; meter_id; opening; closing; unit; fuel_or_refrigerant_id; purchase; recovery; closing_inventory; operating_hours | Prefer dedicated meters; otherwise allocate shared utilities using a documented engineering driver | Native meter or invoice unit | Continuous or monthly, with batch links where available | At least 12 representative months or the full seasonal campaign | Every included facility and relevant utility system | Subtract non-production use and internal transfers; allocate shared use using the declared driver; convert once and normalize after allocation | Meter calibration, invoices, runtime logs, service records, and allocation calculation |
-| `cp_water_wastewater` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_concentration_storage`; `stabilization_filling_handoff` | Water supply, internal recirculation, net wastewater, and pollutant load | Supply and discharge meters, cleaning logs, treatment records, and laboratory analyses | timestamp; source; supplied_volume; recirculated_volume; discharged_volume; destination; pollutant; concentration; sample_method | Meter each major water circuit and discharge point; sample pollutants at representative operating conditions | m3 and pollutant-specific units | Continuous or per batch; analyses at permit or risk-based frequency | At least 12 representative months or the full seasonal campaign | Every included facility, discharge point, and outsourced treatment route | Report gross supply, internal recirculation, and net discharge separately; calculate pollutant mass as volume times measured concentration | Meter calibration, sampling plan, laboratory reports, permit records, and treatment receipts |
-| `cp_coproduct_allocation` | `juice_extraction_finishing`; `juice_concentration_storage` | Saleable co-product quantity, function, price, and destination | Scale tickets, sales records, specifications, and contracts | timestamp; batch_id; coproduct_id; mass; specification; destination; price; currency; price_basis; revenue | Measure exported quantity and use transaction or contract prices from the same period | kg and currency per declared unit | Each shipment; prices summarized monthly or seasonally | Same representative period as the inventory | All facilities producing co-products | Apply subdivision first; otherwise calculate allocation shares from the selected physical driver or same-period economic values | Scale calibration, invoices, contracts, specification, allocation workbook, and sensitivity record |
-| `cp_packaging_records` | `stabilization_filling_handoff` | Primary, secondary, and tertiary packaging | Bills of materials, issue and return records, item counts, and package mass tests | packaging_id; material; items_issued; items_returned; item_mass; filled_units; scrap_mass | Reconcile issued and returned items and verify item mass with representative weighing | item and kg | Each production batch or packaging run | Same representative period as the inventory | Each included packaging configuration and line | Net items used times measured item mass plus measured scrap, divided by conforming product mass | Approved bill of materials, scale calibration, package mass sample, and reconciliation |
-| `cp_waste_records` | `stabilization_filling_handoff` | Rejected juice, packaging waste by material, and filling or cleaning wastewater | Reject logs, packaging reconciliation, waste dispatch records, and wastewater meters | timestamp; batch_id; waste_id; material; mass; volume; origin; destination; treatment; rework_or_recovery | Measure each waste material and discharge separately before rework, recovery, treatment, or allocation | kg and m3 | Each batch, waste dispatch, or discharge interval | Same representative period as the inventory | Every included filling line, package configuration, and discharge point | Sum by flow identity and destination; reconcile packaging waste to issue/return records and wastewater to the water balance | Calibrated scales and meters, reject log, waste receipt, discharge record, and reconciliation |
+| `cp_material_mass_balance` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_reconstitution_blending` | Fruit, ingredients, aids, intermediate transfers, rejects, residues, and losses | Scale tickets, batch sheets, inventory issues, and destination records | timestamp; batch_id; material_id; gross_mass; tare_mass; net_mass; route; destination; instrument_id | Calibrated scales and reconciled batch or inventory records. Sum net mass by material and destination; reconcile opening inventory plus receipts against closing inventory plus outputs and losses; normalize after allocation | kg | Each batch or receipt | At least 12 representative months, or the full shorter seasonal campaign with season disclosed | Every included facility and outsourced controlled operation | per 1 kg reference flow | Scale calibration, batch sign-off, inventory reconciliation, and destination evidence |
+| `cp_product_quality_mass` | `juice_extraction_finishing`; `juice_concentration_storage`; `juice_reconstitution_blending`; `stabilization_filling_handoff` | Juice mass, °Brix, route state, pulp, treatment, and handoff quality | Flowmeter or scale records, laboratory results, product specification, and batch release | timestamp; batch_id; input_mass; output_mass; brix; sample_temperature; method; pulp_content; treatment; product_state; release_status | Paired mass and representative product sampling using the applicable analytical method. Mass-weight batch results; do not average concentrate and single-strength states without separate strata | kg and °Brix | Each batch, tank, or custody-transfer lot | Same period as the inventory | Every included product line and product state | per 1 kg reference flow | Instrument calibration, laboratory method, sample chain, product specification, and release record |
+| `cp_utility_records` | `juice_concentration_storage`; `stabilization_filling_handoff` | Electricity, fuels, steam, heat, cooling, and refrigerant balance | Dedicated meters, invoices, equipment logs, and refrigerant service records | timestamp; meter_id; opening; closing; unit; fuel_or_refrigerant_id; purchase; recovery; closing_inventory; operating_hours | Prefer dedicated meters; otherwise allocate shared utilities using a documented engineering driver. Subtract non-production use and internal transfers; allocate shared use using the declared driver; convert once and normalize after allocation | Native meter or invoice unit | Continuous or monthly, with batch links where available | At least 12 representative months or the full seasonal campaign | Every included facility and relevant utility system | per 1 kg reference flow | Meter calibration, invoices, runtime logs, service records, and allocation calculation |
+| `cp_water_wastewater` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_concentration_storage`; `stabilization_filling_handoff` | Water supply, internal recirculation, net wastewater, and pollutant load | Supply and discharge meters, cleaning logs, treatment records, and laboratory analyses | timestamp; source; supplied_volume; recirculated_volume; discharged_volume; destination; pollutant; concentration; sample_method | Meter each major water circuit and discharge point; sample pollutants at representative operating conditions. Report gross supply, internal recirculation, and net discharge separately; calculate pollutant mass as volume times measured concentration | m3 and pollutant-specific units | Continuous or per batch; analyses at permit or risk-based frequency | At least 12 representative months or the full seasonal campaign | Every included facility, discharge point, and outsourced treatment route | per 1 kg reference flow | Meter calibration, sampling plan, laboratory reports, permit records, and treatment receipts |
+| `cp_coproduct_allocation` | `juice_extraction_finishing`; `juice_concentration_storage` | Saleable co-product quantity, function, price, and destination | Scale tickets, sales records, specifications, and contracts | timestamp; batch_id; coproduct_id; mass; specification; destination; price; currency; price_basis; revenue | Measure exported quantity and use transaction or contract prices from the same period. Apply subdivision first; otherwise calculate allocation shares from the selected physical driver or same-period economic values | kg and currency per declared unit | Each shipment; prices summarized monthly or seasonally | Same representative period as the inventory | All facilities producing co-products | per 1 kg reference flow | Scale calibration, invoices, contracts, specification, allocation workbook, and sensitivity record |
+| `cp_packaging_records` | `stabilization_filling_handoff` | Primary, secondary, and tertiary packaging | Bills of materials, issue and return records, item counts, and package mass tests | packaging_id; material; items_issued; items_returned; item_mass; filled_units; scrap_mass | Reconcile issued and returned items and verify item mass with representative weighing. Net items used times measured item mass plus measured scrap, divided by conforming product mass | item and kg | Each production batch or packaging run | Same representative period as the inventory | Each included packaging configuration and line | per 1 kg reference flow | Approved bill of materials, scale calibration, package mass sample, and reconciliation |
+| `cp_waste_records` | `stabilization_filling_handoff` | Rejected juice, packaging waste by material, and filling or cleaning wastewater | Reject logs, packaging reconciliation, waste dispatch records, and wastewater meters | timestamp; batch_id; waste_id; material; mass; volume; origin; destination; treatment; rework_or_recovery | Measure each waste material and discharge separately before rework, recovery, treatment, or allocation. Sum by flow identity and destination; reconcile packaging waste to issue/return records and wastewater to the water balance | kg and m3 | Each batch, waste dispatch, or discharge interval | Same representative period as the inventory | Every included filling line, package configuration, and discharge point | per 1 kg reference flow | Calibrated scales and meters, reject log, waste receipt, discharge record, and reconciliation |
 
 ### Calculation Rules
 
@@ -1321,6 +1405,7 @@ Record measured or reconciled refrigerant loss separately by substance; do not c
 | `calc_single_strength_equivalent` | Optional cross-concentration result | Single-strength-equivalent mass equals as-sold mass multiplied by measured as-sold °Brix divided by the declared single-strength target °Brix | As-sold mass; measured °Brix; target °Brix | Additional kg single-strength-equivalent result | `fao-who-cxs-247-2005` |
 | `calc_pollutant_load` | Wastewater pollutant releases | Pollutant mass equals net discharged wastewater volume multiplied by representative measured concentration with consistent unit conversion | Discharged volume; measured concentration; sampling period | Pollutant mass by discharge destination | `world-bank-fruit-vegetable-processing-1998` |
 | `calc_economic_allocation` | Shared burdens assigned economically | Allocation share for a co-product equals its same-period quantity times price divided by the sum of quantity times price for all co-products; apply the share only to the remaining indivisible burden | Co-product quantities; same-period prices; remaining shared inputs and outputs | Allocated inventory by co-product | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

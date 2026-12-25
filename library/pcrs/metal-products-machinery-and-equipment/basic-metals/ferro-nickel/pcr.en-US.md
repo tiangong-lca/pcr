@@ -35,11 +35,11 @@ This PCR does not cover refined nickel, nickel matte, nickel oxide sinter, gener
 | How much | 1,000 kg as-delivered ferro-nickel at the producing plant gate |
 | How well | Declared nickel mass fraction, iron balance and specified impurities; declared product form; representative of the stated route, facility, geography, and reference period |
 | How long or cycle | One production campaign or commercial lot, aggregated over a representative reporting period |
-| reference_flow_link | TianGong product flow `0e9b30a3-8769-480e-a8ff-e7f1aa3f752f` (Ferronickel / 镍铁; product flow; CPC 41114; state code 100) |
+| reference_flow_link | `finished_ferronickel` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | `1000 kg` |
+| Reference amount | 1000 |
 | Reference product flow | Ferronickel / 镍铁 `0e9b30a3-8769-480e-a8ff-e7f1aa3f752f` |
 | Reference flow property | Mass — `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass — `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This PCR does not cover refined nickel, nickel matte, nickel oxide sinter, gener
 | Required qualifiers | Nickel mass fraction and analytical basis; declared impurities or specification; product form; primary or secondary production route; nickel-bearing feed type and recycled-feed share; wet/dry/as-delivered mass basis; facility and geography; reference period; allocation choices; residue and recycle fate; plant-gate location |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — TianGong product flow `0e9b30a3-8769-480e-a8ff-e7f1aa3f752f` (Ferronickel / 镍铁; product flow; CPC 41114; state code 100)
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +104,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record each ore, concentrate, calcine, residue, or recycled nickel-bearing feed separately. Measure receipt mass, moisture, nickel content, origin, and waste/product status.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select the semantically matching TianGong product or waste flow for each feed; no feed UUID is prescribed by this candidate PCR.
 - Flow property / unit: Mass / kg; composition as kg/kg or % by mass
 - Amount rule: Collected receipt mass corrected to the declared wet or dry basis and normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_receipt`
@@ -125,12 +129,14 @@ Record each ore, concentrate, calcine, residue, or recycled nickel-bearing feed 
 
 Record electricity, thermal fuels, binders, water, and other preparation auxiliaries as separate carrier- or material-specific exchanges.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select a route-, geography-, and carrier-specific TianGong flow for every material or energy input.
 - Flow property / unit: Energy / kWh or MJ; mass / kg; water / m3
 - Amount rule: Metered or purchase-reconciled amount for feed preparation, normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_materials`
@@ -144,12 +150,14 @@ Record electricity, thermal fuels, binders, water, and other preparation auxilia
 
 Record the mass, moisture, and nickel content transferred to thermal pretreatment or directly to electric smelting.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Internal product flow defined by the foreground model.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balance-derived transfer amount.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feed_receipt`
@@ -161,12 +169,14 @@ Record the mass, moisture, and nickel content transferred to thermal pretreatmen
 
 Record rejects, spilled material, and captured dust by destination; subtract only material demonstrably returned inside the same accounting period through the internal-recycle rule.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select destination-specific waste or recovered-product flows; keep hazardous status explicit.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed removal plus stock-change reconciliation, normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_fate`
@@ -178,12 +188,14 @@ Record rejects, spilled material, and captured dust by destination; subtract onl
 
 Record measured or calculated particulate and other direct releases from drying, handling, and storage after abatement; do not substitute captured dust for emitted particulate.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select pollutant- and compartment-specific TianGong elementary flows.
 - Flow property / unit: Mass / kg
 - Amount rule: Monitoring result or emission calculation for the reporting period, normalized to the reference flow.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -199,12 +211,14 @@ Record measured or calculated particulate and other direct releases from drying,
 
 Record prepared feed entering the kiln, roaster, dryer, or equivalent unit, including internally recycled pelletized dust.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Internal prepared-feed flow defined by the foreground model.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed transfer or reconciled mass balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_pretreatment`
@@ -214,12 +228,14 @@ Record prepared feed entering the kiln, roaster, dryer, or equivalent unit, incl
 
 Record each coal, coke, fuel, reductant, electricity, and binder input separately; distinguish fuel use from material carbon retained in intermediates.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select carrier- and geography-specific TianGong product flows.
 - Flow property / unit: Mass / kg; energy / MJ or kWh
 - Amount rule: Metered, weighed, or purchase-reconciled amount normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_materials`
@@ -241,12 +257,14 @@ Record each coal, coke, fuel, reductant, electricity, and binder input separatel
 
 Record mass, moisture, and where available degree of calcination or pre-reduction at transfer to smelting.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Internal intermediate product flow defined by the foreground model.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed transfer or reconciled dry-mass balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_pretreatment`
@@ -258,12 +276,14 @@ Record mass, moisture, and where available degree of calcination or pre-reductio
 
 Record captured dust before recycle, recovery, or disposal and state its final fate.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select destination-specific waste or recovered-product flows.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed collection plus stock-change reconciliation, reported gross and net of documented internal return.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_fate`
@@ -283,12 +303,14 @@ Record captured dust before recycle, recovery, or disposal and state its final f
 
 Record pollutant-specific stack and fugitive releases, including particulate, nickel-bearing particulate, sulfur oxides, nitrogen oxides, carbon monoxide, and greenhouse gases where applicable.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select pollutant- and compartment-specific TianGong elementary flows.
 - Flow property / unit: Mass / kg
 - Amount rule: Monitoring or source-specific calculation after abatement, normalized to the reference flow.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -304,12 +326,14 @@ Record pollutant-specific stack and fugitive releases, including particulate, ni
 
 Record treated primary feed or eligible secondary feed entering each electric furnace, with mass and composition.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Internal intermediate flow defined by the foreground model.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed transfer or reconciled mass balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electric_smelting`
@@ -319,12 +343,14 @@ Record treated primary feed or eligible secondary feed entering each electric fu
 
 Record furnace and directly attributable auxiliary electricity using the geographically appropriate supply mix.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select a geography- and voltage-specific TianGong electricity product flow.
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered furnace electricity plus attributable auxiliaries, normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_materials`
@@ -342,12 +368,14 @@ Record furnace and directly attributable auxiliary electricity using the geograp
 
 Record every reductant, consumable electrode, flux, and refractory addition separately by material identity.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select material-specific TianGong product flows.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed issue or stock-reconciled consumption normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_materials`
@@ -369,12 +397,14 @@ Record every reductant, consumable electrode, flux, and refractory addition sepa
 
 Record tapped crude alloy mass and nickel composition before refining.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Internal crude-alloy product flow defined by the foreground model.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or calculated from tap mass and representative composition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electric_smelting`
@@ -386,12 +416,14 @@ Record tapped crude alloy mass and nickel composition before refining.
 
 Record slag and captured dust as separate flows with composition and final fate; do not classify them as co-products solely because they leave the site.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select residue- and destination-specific waste or recovered-product flows.
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or volume-and-density-derived mass, reconciled with stocks and internal recycle.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_fate`
@@ -411,12 +443,14 @@ Record slag and captured dust as separate flows with composition and final fate;
 
 Record pollutant-specific stack and fugitive releases after abatement, including metal-bearing particulate, carbon monoxide, sulfur oxides, and greenhouse gases where applicable.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select pollutant- and compartment-specific TianGong elementary flows.
 - Flow property / unit: Mass / kg
 - Amount rule: Monitoring result or source-specific mass-balance calculation normalized to the reference flow.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -432,12 +466,14 @@ Record pollutant-specific stack and fugitive releases after abatement, including
 
 Record crude ferro-nickel, oxygen, fluxes, energy carriers, water, and other refining or finishing materials as separate exchanges.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Use the internal crude-alloy flow and select material-, energy-, and geography-specific TianGong flows for purchased inputs.
 - Flow property / unit: Mass / kg; energy / kWh or MJ; water / m3
 - Amount rule: Metered, weighed, or stock-reconciled amounts normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_finishing`
@@ -451,12 +487,14 @@ Record crude ferro-nickel, oxygen, fluxes, energy carriers, water, and other ref
 
 Normalize the accepted, sampled commercial product to the reference amount and retain the unnormalized production total in the foreground records.
 
+Output measurement — Set to 1,000 kg after normalization of the accepted plant-gate product total. Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Ferronickel / 镍铁 `0e9b30a3-8769-480e-a8ff-e7f1aa3f752f`
-- Flow property / unit: Mass — `93a60a56-a3c8-11da-a746-0800200b9a66` / kg — unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Set to 1,000 kg after normalization of the accepted plant-gate product total.
+- Flow property / unit: Mass — `93a60a56-a3c8-11da-a746-0800200b9a66`  — unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-method-2021`; `iso-6501-2020`
@@ -467,12 +505,14 @@ Normalize the accepted, sampled commercial product to the reference amount and r
 
 Record each residue separately with composition, waste status, treatment, recovery, and final destination.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select residue-, treatment-, and destination-specific TianGong waste or recovered-product flows.
 - Flow property / unit: Mass / kg; wastewater / m3 or kg
 - Amount rule: Weighed, metered, or reconciled amount normalized to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_fate`
@@ -492,12 +532,14 @@ Record each residue separately with composition, waste status, treatment, recove
 
 Record pollutant-specific air and water releases from refining, casting, granulation, cooling, and abatement after subtracting captured material.
 
+Source basis — 1,000 kg finished ferro-nickel.
+
 - Selected flow: Select pollutant- and compartment-specific TianGong elementary flows.
 - Flow property / unit: Mass / kg
 - Amount rule: Monitoring result, wastewater analysis, or source-specific calculation normalized to the reference flow.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg finished ferro-nickel
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_water_emissions`
@@ -515,18 +557,20 @@ Record pollutant-specific air and water releases from refining, casting, granula
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feed_receipt` | `feed_preparation` | Nickel-bearing feeds and prepared feed | Weighbridge, sampler, laboratory, stock ledger | Gross/net mass; moisture; Ni, Fe and impurity content; origin; waste status; stock change | Calibrated weighing plus representative lot sampling and chemical analysis | kg; % mass | Each lot, aggregated monthly | At least 12 consecutive representative months unless campaign production is justified | All production lines in declared facility scope | Mass-weight composition and reconcile opening/closing stocks | Calibration certificates, sampling plan, laboratory QA/QC, stock reconciliation |
-| `cp_energy_materials` | All applicable processes | Electricity, fuels, reductants, electrodes, fluxes, auxiliaries | Meters, invoices, issue records, stock ledger | Quantity; carrier/material identity; meter; calorific value; stock change | Process meter where available; otherwise reconciled allocation from site total | kWh; MJ; kg; m3 | Continuous or each issue, aggregated monthly | Same period as production denominator | Declared production lines plus attributable utilities | Sum by carrier and subtract documented non-production use | Meter calibration, invoice reconciliation, allocation worksheet |
-| `cp_thermal_pretreatment` | `thermal_pretreatment` | Feed, calcine, dust, energy, operating state | Belt scales, batch logs, laboratory, control system | Input/output mass; moisture; temperature; composition; operating hours | Metered transfer and reconciled dry-mass balance | kg; °C; h | Each batch or continuous shift record | Same period as production denominator | Every included kiln, roaster, or dryer | Aggregate by unit and route; retain outages and bypasses | Instrument calibration, lab results, mass-balance closure |
-| `cp_electric_smelting` | `electric_smelting` | Furnace feed, electricity, crude alloy, slag | Furnace meters, tap records, laboratory, stock ledger | Feed mass/composition; kWh; tap mass/composition; slag mass; operating hours | Metered electricity, weighed or calculated taps, representative sampling | kg; kWh; % mass | Each heat or shift | Same period as production denominator | Every included electric furnace | Aggregate by furnace and route; reconcile Ni and dry mass | Meter calibration, heat logs, laboratory QA/QC, balance closure |
-| `cp_refining_finishing` | `refining_finishing` | Crude alloy, auxiliaries, finished product | Heat/lot logs, scales, laboratory, utility meters | Input/output mass; Ni and impurities; product form; rejected product; energy/water | Calibrated weighing, representative lot sampling, and direct metering | kg; % mass; kWh; m3 | Each heat or lot | Same period as production denominator | All included refining and finishing lines | Aggregate accepted product only; track rejects and rework separately | Sampling certificates, calibration, product specification, production reconciliation |
-| `cp_air_emissions` | `feed_preparation`; `thermal_pretreatment`; `electric_smelting` | Direct stack and fugitive air emissions | CEMS, stack tests, abatement logs, activity data | Pollutant concentration; gas flow; operating time; capture efficiency; bypass events | Continuous monitoring or representative testing; calculation only with source-specific factors | kg; mg/Nm3; Nm3/h | Continuous or permit-compliant tests | Representative of reporting period and operating states | Every material emission point and disclosed fugitive source | Integrate concentration and flow; include starts, stops, and bypasses | Calibration, accredited test reports, detection limits, uncertainty, abatement uptime |
-| `cp_air_water_emissions` | `refining_finishing` | Direct air and water releases | CEMS/tests, wastewater meter and analysis, abatement logs | Pollutant concentration; flow; operating time; discharge volume | Monitoring and pollutant-specific mass calculation | kg; mg/Nm3; mg/L; m3 | Continuous or permit-compliant tests | Representative of reporting period | All refining, casting, granulation, and wastewater outlets | Integrate concentration and flow; keep air and water compartments separate | Calibration, laboratory QA/QC, detection limits, uncertainty |
-| `cp_residue_fate` | All applicable processes | Slag, dust, rejects, wastewater solids, spent materials | Scales, manifests, invoices, stock ledger | Gross generation; internal return; external shipment; composition; destination; legal status | Weighing or validated volume-density conversion plus stock reconciliation | kg; m3 | Each movement, aggregated monthly | Same period as production denominator | Entire declared facility | Report gross, internal return, external recovery, treatment, and disposal separately | Weigh tickets, manifests, receiver evidence, stock balance, classification records |
+| `cp_feed_receipt` | `feed_preparation` | Nickel-bearing feeds and prepared feed | Weighbridge, sampler, laboratory, stock ledger | Gross/net mass; moisture; Ni, Fe and impurity content; origin; waste status; stock change | Calibrated weighing plus representative lot sampling and chemical analysis. Mass-weight composition and reconcile opening/closing stocks | kg; % mass | Each lot, aggregated monthly | At least 12 consecutive representative months unless campaign production is justified | All production lines in declared facility scope | per 1000 kg reference flow | Calibration certificates, sampling plan, laboratory QA/QC, stock reconciliation |
+| `cp_energy_materials` | All applicable processes | Electricity, fuels, reductants, electrodes, fluxes, auxiliaries | Meters, invoices, issue records, stock ledger | Quantity; carrier/material identity; meter; calorific value; stock change | Process meter where available; otherwise reconciled allocation from site total. Sum by carrier and subtract documented non-production use | kWh; MJ; kg; m3 | Continuous or each issue, aggregated monthly | Same period as production denominator | Declared production lines plus attributable utilities | per 1000 kg reference flow | Meter calibration, invoice reconciliation, allocation worksheet |
+| `cp_thermal_pretreatment` | `thermal_pretreatment` | Feed, calcine, dust, energy, operating state | Belt scales, batch logs, laboratory, control system | Input/output mass; moisture; temperature; composition; operating hours | Metered transfer and reconciled dry-mass balance. Aggregate by unit and route; retain outages and bypasses | kg; °C; h | Each batch or continuous shift record | Same period as production denominator | Every included kiln, roaster, or dryer | per 1000 kg reference flow | Instrument calibration, lab results, mass-balance closure |
+| `cp_electric_smelting` | `electric_smelting` | Furnace feed, electricity, crude alloy, slag | Furnace meters, tap records, laboratory, stock ledger | Feed mass/composition; kWh; tap mass/composition; slag mass; operating hours | Metered electricity, weighed or calculated taps, representative sampling. Aggregate by furnace and route; reconcile Ni and dry mass | kg; kWh; % mass | Each heat or shift | Same period as production denominator | Every included electric furnace | per 1000 kg reference flow | Meter calibration, heat logs, laboratory QA/QC, balance closure |
+| `cp_refining_finishing` | `refining_finishing` | Crude alloy, auxiliaries, finished product | Heat/lot logs, scales, laboratory, utility meters | Input/output mass; Ni and impurities; product form; rejected product; energy/water | Calibrated weighing, representative lot sampling, and direct metering. Aggregate accepted product only; track rejects and rework separately | kg; % mass; kWh; m3 | Each heat or lot | Same period as production denominator | All included refining and finishing lines | per 1000 kg reference flow | Sampling certificates, calibration, product specification, production reconciliation |
+| `cp_air_emissions` | `feed_preparation`; `thermal_pretreatment`; `electric_smelting` | Direct stack and fugitive air emissions | CEMS, stack tests, abatement logs, activity data | Pollutant concentration; gas flow; operating time; capture efficiency; bypass events | Continuous monitoring or representative testing; calculation only with source-specific factors. Integrate concentration and flow; include starts, stops, and bypasses | kg; mg/Nm3; Nm3/h | Continuous or permit-compliant tests | Representative of reporting period and operating states | Every material emission point and disclosed fugitive source | per 1000 kg reference flow | Calibration, accredited test reports, detection limits, uncertainty, abatement uptime |
+| `cp_air_water_emissions` | `refining_finishing` | Direct air and water releases | CEMS/tests, wastewater meter and analysis, abatement logs | Pollutant concentration; flow; operating time; discharge volume | Monitoring and pollutant-specific mass calculation. Integrate concentration and flow; keep air and water compartments separate | kg; mg/Nm3; mg/L; m3 | Continuous or permit-compliant tests | Representative of reporting period | All refining, casting, granulation, and wastewater outlets | per 1000 kg reference flow | Calibration, laboratory QA/QC, detection limits, uncertainty |
+| `cp_residue_fate` | All applicable processes | Slag, dust, rejects, wastewater solids, spent materials | Scales, manifests, invoices, stock ledger | Gross generation; internal return; external shipment; composition; destination; legal status | Weighing or validated volume-density conversion plus stock reconciliation. Report gross, internal return, external recovery, treatment, and disposal separately | kg; m3 | Each movement, aggregated monthly | Same period as production denominator | Entire declared facility | per 1000 kg reference flow | Weigh tickets, manifests, receiver evidence, stock balance, classification records |
 
 ### Calculation Rules
 

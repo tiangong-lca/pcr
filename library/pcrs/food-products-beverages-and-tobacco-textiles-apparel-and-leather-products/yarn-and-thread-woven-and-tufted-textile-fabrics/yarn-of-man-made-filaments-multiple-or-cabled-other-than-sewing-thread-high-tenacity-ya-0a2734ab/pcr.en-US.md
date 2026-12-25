@@ -33,11 +33,11 @@ The minimum foreground boundary begins with purchased qualifying filament yarn o
 | How much | 1,000 kg net yarn mass |
 | How well | Conforming to CPC 26421 with declared filament material, number of component ends, ply or cable construction, twist direction and twist level, linear density, and package form |
 | How long or cycle | One completed production lot at the factory gate; no use-stage service duration is assigned |
-| reference_flow_link | Net mass of the qualifying output flow from `doubling_twisting_winding` |
+| reference_flow_link | `output_multiple_cabled_yarn` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net yarn mass |
+| Reference amount | 1000 |
 | Reference product flow | Yarn of man-made filaments, multiple or cabled (other than sewing thread, high tenacity yarn of polyamides, polyesters or viscose rayon), not put up for retail sale `d3526e15-e0a8-4d96-8688-2738fd9d20ba` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The minimum foreground boundary begins with purchased qualifying filament yarn o
 | Required qualifiers | filament polymer or material; number of component ends; ply or cable construction; S or Z twist direction; twist level; linear density; high-tenacity exclusion confirmation; non-retail market state; net-mass basis; production geography and reporting period |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — Net mass of the qualifying output flow from `doubling_twisting_winding`
+
+Quantity basis — 1,000 kg net yarn mass
 
 ## 4. Measurement and Unit Rules
 
@@ -91,12 +95,14 @@ When constructing a foreground data package, every required qualifier must be de
 
 Record purchased polyester filament yarn when it enters the reported lot as a component yarn.
 
+Source basis — per 1,000 kg net qualifying yarn output.
+
 - Selected flow: Polyester Filament `30173859-61d4-4518-ba9e-6846b8491c1b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Foreground net mass entering the lot, reconciled against output and polyester yarn waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -105,12 +111,14 @@ Record purchased polyester filament yarn when it enters the reported lot as a co
 
 Record ordinary-strength Nylon 6 filament yarn when it enters the reported lot; high-tenacity polyamide yarn is outside this PCR.
 
+Source basis — per 1,000 kg net qualifying yarn output.
+
 - Selected flow: Nylon 6 filament yarn, non-high-tenacity
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Foreground net mass entering the lot, reconciled against output and Nylon 6 yarn waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -119,12 +127,14 @@ Record ordinary-strength Nylon 6 filament yarn when it enters the reported lot; 
 
 Record purchased artificial filament yarn when it enters the reported lot as a component yarn.
 
+Source basis — per 1,000 kg net qualifying yarn output.
+
 - Selected flow: Artificial filament yarn (except sewing thread and multiple or cabled yarn), not put up for retail sale `af18d089-ed9e-4dd9-b3e3-5f5decb6c61b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Foreground net mass entering the lot, reconciled against output and artificial filament yarn waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -133,12 +143,14 @@ Record purchased artificial filament yarn when it enters the reported lot as a c
 
 Record metered electricity supplied to the twisting and winding machinery and directly supporting equipment within the process boundary.
 
+Source basis — per 1,000 kg net qualifying yarn output.
+
 - Selected flow: Alternating current, 1-35 kV, consumption mix at user `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Foreground submeter or reconciled facility-meter consumption for the reported lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -155,12 +167,14 @@ Record metered electricity supplied to the twisting and winding machinery and di
 
 Record only output that satisfies the product identity and all exclusions in this PCR.
 
+Output measurement — Foreground net mass of accepted qualifying yarn output; use this measurement as the normalization denominator. Source basis — 1,000 kg net qualifying yarn output.
+
 - Selected flow: Yarn of man-made filaments, multiple or cabled (other than sewing thread, high tenacity yarn of polyamides, polyesters or viscose rayon), not put up for retail sale `d3526e15-e0a8-4d96-8688-2738fd9d20ba`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Foreground net mass of accepted qualifying yarn output; use this measurement as the normalization denominator.
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -171,12 +185,14 @@ Record only output that satisfies the product identity and all exclusions in thi
 
 Record polyester filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste.
 
+Source basis — per 1,000 kg net qualifying yarn output.
+
 - Selected flow: Waste polyester filament yarn
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Foreground segregated waste mass leaving the process or transferred to on-site recovery.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -185,12 +201,14 @@ Record polyester filament yarn removed as breaks, start-up loss, off-specificati
 
 Record ordinary-strength Nylon 6 filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste.
 
+Source basis — per 1,000 kg net qualifying yarn output.
+
 - Selected flow: Waste Nylon 6 filament yarn
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Foreground segregated waste mass leaving the process or transferred to on-site recovery.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -199,12 +217,14 @@ Record ordinary-strength Nylon 6 filament yarn removed as breaks, start-up loss,
 
 Record artificial filament yarn removed as breaks, start-up loss, off-specification yarn, or winding waste.
 
+Source basis — per 1,000 kg net qualifying yarn output.
+
 - Selected flow: Waste artificial filament yarn
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Foreground segregated waste mass leaving the process or transferred to on-site recovery.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net qualifying yarn output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -221,12 +241,14 @@ Record artificial filament yarn removed as breaks, start-up loss, off-specificat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_mass_balance` | `doubling_twisting_winding` | filament-yarn inputs, qualifying yarn output, and polymer-specific yarn wastes | weighbridge, scale, lot ledger, and quality-release records | timestamp; lot_id; material_identity; polymer; high_tenacity_flag; input_mass; accepted_output_mass; waste_mass; carrier_tare; disposition | Weigh each input, accepted output, and segregated waste stream on calibrated equipment; subtract documented carrier tare and link every record to the lot. | kg | each lot and each waste handover | entire reporting period | all included lines and shifts | sum net masses by row_id and lot, then normalize with `calc_normalize_reference_mass` | calibration records; tare records; lot genealogy; quality-release status; waste transfer records |
-| `cp_electricity_meter` | `doubling_twisting_winding` | `input_medium_voltage_electricity` | electricity submeter or reconciled facility meter | meter_id; timestamp_start; timestamp_end; opening_reading; closing_reading; original_unit; machine_runtime; measured_load; lot_id | Read the dedicated submeter for each lot; when shared, reconcile facility readings and allocate only with documented operating time and measured load. | original meter unit and MJ | each lot or meter interval | entire reporting period | all included twisting, winding, and directly supporting equipment | subtract opening from closing readings, remove documented out-of-boundary use, allocate shared use, convert to MJ, and normalize | meter identity; meter calibration or verification; reconciliation; allocation record |
+| `cp_yarn_mass_balance` | `doubling_twisting_winding` | filament-yarn inputs, qualifying yarn output, and polymer-specific yarn wastes | weighbridge, scale, lot ledger, and quality-release records | timestamp; lot_id; material_identity; polymer; high_tenacity_flag; input_mass; accepted_output_mass; waste_mass; carrier_tare; disposition | Weigh each input, accepted output, and segregated waste stream on calibrated equipment; subtract documented carrier tare and link every record to the lot. sum net masses by row_id and lot, then normalize with `calc_normalize_reference_mass` | kg | each lot and each waste handover | entire reporting period | all included lines and shifts | per 1000 kg reference flow | calibration records; tare records; lot genealogy; quality-release status; waste transfer records |
+| `cp_electricity_meter` | `doubling_twisting_winding` | `input_medium_voltage_electricity` | electricity submeter or reconciled facility meter | meter_id; timestamp_start; timestamp_end; opening_reading; closing_reading; original_unit; machine_runtime; measured_load; lot_id | Read the dedicated submeter for each lot; when shared, reconcile facility readings and allocate only with documented operating time and measured load. subtract opening from closing readings, remove documented out-of-boundary use, allocate shared use, convert to MJ, and normalize | original meter unit and MJ | each lot or meter interval | entire reporting period | all included twisting, winding, and directly supporting equipment | per 1000 kg reference flow | meter identity; meter calibration or verification; reconciliation; allocation record |
 
 ### Calculation Rules
 

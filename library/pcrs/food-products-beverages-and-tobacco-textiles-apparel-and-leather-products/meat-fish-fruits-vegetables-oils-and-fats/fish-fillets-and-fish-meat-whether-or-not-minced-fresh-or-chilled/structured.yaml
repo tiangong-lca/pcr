@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product mass"
   how_well: "Fresh or chilled, declared species and product form, meeting applicable food-safety and commercial quality requirements"
   how_long_or_cycle: "One delivery of product at the processing-facility gate; no use duration is assigned"
-  reference_flow_link: "The reference flow is the net mass of conforming packed product leaving the foreground system"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -40,7 +40,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use a representative upstream dataset for the received fish form and declared capture or aquaculture origin; do not substitute a fillet dataset for whole or gutted fish without documenting the mass and co-product consequences"
   disclosure: "Declare capture or aquaculture origin, species, received form, prior preservation, inbound temperature condition, included facility operations, outsourced processing, allocation method, co-product destinations, packaging, geographic scope, and reporting period"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Fish fillets and fish meat (whether or not minced), fresh or chilled"
     uuid: "a1c31d45-a225-426f-908a-f79eae6c071f"
@@ -134,7 +134,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -161,7 +161,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -181,7 +181,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -198,14 +198,14 @@ process_inventory:
           name: "Accepted chilled fish"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record accepted wet mass transferred to preparation."
+          description: "Record accepted wet mass transferred to preparation. Source basis — per kg accepted fish output."
           amount:
             expression: "measured or mass-balanced transferred wet mass"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted fish output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_lot_mass_temperature
@@ -225,14 +225,14 @@ process_inventory:
           name: "Accepted chilled fish"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the accepted chilled fish transferred from receipt."
+          description: "Record the accepted chilled fish transferred from receipt. Source basis — per kg prepared edible output."
           amount:
             expression: "transferred wet mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared edible output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_lot_mass_temperature
@@ -250,7 +250,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -277,14 +277,14 @@ process_inventory:
           name: "Prepared edible fish fillets or fish meat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record edible product after cutting, optional skinning or deboning, trimming, meat recovery, and optional mincing."
+          description: "Record edible product after cutting, optional skinning or deboning, trimming, meat recovery, and optional mincing. Source basis — per kg prepared edible output."
           amount:
             expression: "measured wet mass released to final chilling and packing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared edible output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_destination_mass
@@ -296,14 +296,14 @@ process_inventory:
           name: "Saleable fish co-products"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record heads, frames, skins, trimmings, mince fractions, or other materials that leave as products, by destination and quality status."
+          description: "Record heads, frames, skins, trimmings, mince fractions, or other materials that leave as products, by destination and quality status. Source basis — per kg prepared edible output."
           amount:
             expression: "measured wet mass by co-product and destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared edible output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_destination_mass
@@ -316,14 +316,14 @@ process_inventory:
           name: "Fish processing residues"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record non-product organic residues by treatment route; do not combine them with saleable co-products."
+          description: "Record non-product organic residues by treatment route; do not combine them with saleable co-products. Source basis — per kg prepared edible output."
           amount:
             expression: "measured wet mass by treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared edible output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_destination_mass
@@ -341,14 +341,14 @@ process_inventory:
           name: "Prepared edible fish fillets or fish meat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared edible output received for final conditioning and packing."
+          description: "Record prepared edible output received for final conditioning and packing. Source basis — per kg packed net product."
           amount:
             expression: "transferred wet mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg packed net product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_lot_mass_temperature
@@ -366,7 +366,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -393,7 +393,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -421,13 +421,13 @@ process_inventory:
           flow_ref:
             uuid: "a1c31d45-a225-426f-908a-f79eae6c071f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference product leaving the facility gate."
+          description: "This is the reference product leaving the facility gate. Output measurement — exactly 1 kg net product mass after allocation and normalization."
           amount:
-            expression: "exactly 1 kg net product mass after allocation and normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -441,14 +441,14 @@ process_inventory:
           name: "Packing losses and packaging waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected product and packaging waste by material and destination."
+          description: "Record rejected product and packaging waste by material and destination. Source basis — per kg packed net product."
           amount:
             expression: "measured mass or reconciled issue-minus-product balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg packed net product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_destination_mass
@@ -471,7 +471,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -497,7 +497,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -524,7 +524,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -544,7 +544,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed net product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -579,48 +579,48 @@ dataset_production:
       flow_role: "Lot mass, product form, and temperature"
       record_type: "weighbridge or scale record; receiving and dispatch log; temperature log"
       raw_fields: "lot_id; species; origin; received_form; input_mass_kg; transferred_mass_kg; packed_net_mass_kg; temperature_deg_c; criterion; timestamp; instrument_id; rejection_mass_kg"
-      collection_method: "Calibrated scale and calibrated temperature instrument, linked to production lot"
+      collection_method: "Calibrated scale and calibrated temperature instrument, linked to production lot. Sum masses by lot and product; calculate mass-weighted annual or campaign intensity; retain exceptional lots and explain exclusions"
       unit: "kg; deg C"
       frequency: "Each lot and each required control point"
       temporal_coverage: "Representative continuous 12-month period or complete declared campaign"
       site_scope: "Every included facility and outsourced foreground step"
-      aggregation_rule: "Sum masses by lot and product; calculate mass-weighted annual or campaign intensity; retain exceptional lots and explain exclusions"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; lot traceability; temperature-monitoring record; reconciliation sign-off"
     - protocol_id: cp_utilities_materials
       process_id: "all_processes"
       flow_role: "Water, ice, energy, packaging, and cleaning materials"
       record_type: "meter; invoice; stock issue; bill of materials"
       raw_fields: "period; meter_id; carrier_or_material; opening_stock; purchases; closing_stock; issued_quantity; returned_quantity; unit; allocation_driver"
-      collection_method: "Submetering preferred; otherwise reconciled procurement/stock record with documented engineering allocation"
+      collection_method: "Submetering preferred; otherwise reconciled procurement/stock record with documented engineering allocation. Net use divided by allocated packed output after stock reconciliation"
       unit: "kg; m3; kWh; MJ"
       frequency: "Per batch where available and at least monthly"
       temporal_coverage: "Same period as product output, normally 12 consecutive months"
       site_scope: "Every included facility; separate material or energy carrier"
-      aggregation_rule: "Net use divided by allocated packed output after stock reconciliation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoices; stock ledger; allocation worksheet"
     - protocol_id: cp_output_destination_mass
       process_id: "receipt_cold_holding_filleting_meat_preparation_washing_chilling_packing"
       flow_role: "Product, co-product, reject, and waste mass and destination"
       record_type: "scale ticket; dispatch record; waste manifest"
       raw_fields: "lot_id; output_type; product_or_waste_status; mass_kg; destination; value_or_function; treatment_route; timestamp"
-      collection_method: "Weigh each material stream or use a documented mass balance when direct weighing is impracticable"
+      collection_method: "Weigh each material stream or use a documented mass balance when direct weighing is impracticable. Sum by output identity and destination; no netting of product and waste"
       unit: "kg"
       frequency: "Each dispatch or disposal event"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every included facility and external destination category"
-      aggregation_rule: "Sum by output identity and destination; no netting of product and waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; sales or transfer record; waste manifest; mass-balance reconciliation"
     - protocol_id: cp_wastewater_refrigerant
       process_id: "sanitation_wastewater_support"
       flow_role: "Wastewater and refrigerant release"
       record_type: "discharge meter and sampling record; refrigerant service log"
       raw_fields: "discharge_volume; load_indicator; concentration; treatment_route; refrigerant_species; opening_charge; additions; recovery; closing_charge"
-      collection_method: "Direct measurement where available; otherwise documented water balance and refrigerant mass balance"
+      collection_method: "Direct measurement where available; otherwise documented water balance and refrigerant mass balance. Aggregate measured discharge and calculate species-specific refrigerant loss; allocate only shared support quantities"
       unit: "m3; kg; concentration unit"
       frequency: "Per discharge sample and service event; aggregate monthly"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every included facility"
-      aggregation_rule: "Aggregate measured discharge and calculate species-specific refrigerant loss; allocate only shared support quantities"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Laboratory record; meter calibration; service invoice; charge reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -660,6 +660,15 @@ dataset_production:
       output: "allocated inventory by output"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "Product and fish inputs"
@@ -733,19 +742,19 @@ data_sources:
     used_for: "System-boundary disclosure; allocation hierarchy; foreground data quality, representativeness, completeness, and validation requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4b88889ddbf8105797f5a2b90eb3c8f79ae1e3fd7b4e0b0cfde5b099cf7ef284"
+  source_sha256: "sha256:dbc503e825f4f58b1042e40505cd8270388d1055cd7a065197078fe894ebdf65"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5411"
+    - unit_id: "normative_5448"
       family: "system_boundary"
       span:
         start:
-          offset: 5411
-          line: 58
+          offset: 5448
+          line: 60
           column: 1
         end:
-          offset: 7736
-          line: 79
+          offset: 7773
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Fish or fish portions received at the processing facility, with species, origin, received form, mass, temperature condition, supplier or lot, and upstream dataset reference declared |\n| starting_condition_role | Upstream product input entering the foreground fish-processing system |\n| product_classification_scope | Edible fish fillets and fish meat, whether or not minced, fresh or chilled |\n| recursive_input_rule | A purchased fresh or chilled fillet or fish-meat input already within this category is recorded once as an upstream product input and is not recursively reprocessed in the same model; only actual additional foreground operations are inventoried |\n| upstream_dataset_requirement | Use a representative upstream dataset for the received fish form and declared capture or aquaculture origin; do not substitute a fillet dataset for whole or gutted fish without documenting the mass and co-product consequences |\n| disclosure | Declare capture or aquaculture origin, species, received form, prior preservation, inbound temperature condition, included facility operations, outsourced processing, allocation method, co-product destinations, packaging, geographic scope, and reporting period |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | Foreground system | Include all on-site operations required to convert the declared received fish form into conforming fresh or chilled fillets or fish meat through packed cold dispatch, including refrigeration, sanitation, water, packaging, and management of offcuts and wastewater. | `codex-cxc-52-2003` |\n| `boundary_upstream_identity` | Received fish | Keep fishing or aquaculture, landing, and inbound transport upstream unless they are operated by the reporting organization or intentionally added; always link the received form to an upstream dataset with matching origin and form. | `eu-pef-2021-2279` |\n| `boundary_cold_chain` | Product handling | Keep time and temperature control within the foreground boundary from receipt through dispatch and record deviations; fresh product shall not be represented as frozen or as preserved by another treatment. | `codex-cxc-52-2003` |\n\n"
       headings:
@@ -764,12 +773,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5411
-              line: 58
+              offset: 5448
+              line: 60
               column: 1
             end:
-              offset: 5432
-              line: 58
+              offset: 5469
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -784,16 +793,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23958"
+    - unit_id: "normative_24274"
       family: "allocation"
       span:
         start:
-          offset: 23958
-          line: 496
+          offset: 24274
+          line: 514
           column: 1
         end:
-          offset: 25299
-          line: 505
+          offset: 25615
+          line: 523
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | Multi-output processing | Avoid allocation by separately metering or subdividing filleting, mincing, chilling, and packing operations where technically feasible. | `eu-pef-2021-2279` |\n| `allocation_physical_relation` | Shared operations with saleable fish co-products | Where subdivision is not feasible and a defensible physical relationship represents resource use, allocate shared inputs and emissions using that relationship; wet mass may be used only when it reasonably reflects the underlying process relationship. | `eu-pef-2021-2279` |\n| `allocation_economic_fallback` | Joint outputs without a defensible physical relationship | Use a documented economic relationship only when subdivision and a representative physical relationship are not feasible; report prices, geography, time basis, averaging, and sensitivity to the allocation choice. | `eu-pef-2021-2279` |\n| `allocation_waste_not_coproduct` | Offcuts, spoiled fish, sludge, and packaging waste | Classify an output as a co-product only when it leaves as a product with a documented destination and value or function; otherwise model it as waste and include treatment attributable to the foreground system. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -812,12 +821,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23958
-              line: 496
+              offset: 24274
+              line: 514
               column: 1
             end:
-              offset: 23998
-              line: 496
+              offset: 24314
+              line: 514
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -832,16 +841,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31855"
+    - unit_id: "normative_32810"
       family: "validation"
       span:
         start:
-          offset: 31855
-          line: 535
+          offset: 32810
+          line: 554
           column: 1
         end:
-          offset: 33626
-          line: 547
+          offset: 34581
+          line: 566
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Confirm exactly 1 kg net product mass, the specified product-flow UUID, Mass property UUID, unit-group UUID, kg unit, and all required qualifiers. |  |\n| `validate_scope_state` | Product identity and boundary | Reject datasets for frozen or otherwise preserved product; verify that the received form and included processing route can produce the declared fresh or chilled fillet or fish-meat output. | `codex-cxc-52-2003` |\n| `validate_cold_chain_records` | Receipt through dispatch | Require time-temperature records and documented response to deviations for every declared control point. | `codex-cxc-52-2003` |\n| `validate_mass_balance` | Each process and reporting period | Reconcile fish inputs with edible output, saleable co-products, rejects, waste, and documented carryover; investigate rather than automatically accept values outside the provisional QA screen. |  |\n| `validate_allocation` | Multi-output operations | Confirm that subdivision was considered first, the selected driver is justified, outputs are not double counted as both co-product and waste, and allocation fractions reconcile to the unallocated total. | `eu-pef-2021-2279` |\n| `validate_provisional_ranges` | QA guardrails | Treat all `reasoned_estimate` ranges as non-normative screening values; flag exceedances for review and replace or confirm the ranges with reviewed evidence before activation. |  |\n| `validate_data_completeness` | Foreground package | Require full facility, temporal, route, utility, packaging, co-product, waste, wastewater, refrigerant, and source disclosure or an explicit documented exclusion. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -860,12 +869,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31855
-              line: 535
+              offset: 32810
+              line: 554
               column: 1
             end:
-              offset: 31877
-              line: 535
+              offset: 32832
+              line: 554
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -884,233 +893,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5411"
+      unit_id: "normative_5448"
       source_span:
         start:
-          offset: 6821
-          line: 75
+          offset: 6858
+          line: 77
           column: 1
         end:
-          offset: 7156
-          line: 75
+          offset: 7193
+          line: 77
           column: 336
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_identity"
       identity_kind: "explicit"
-      unit_id: "normative_5411"
+      unit_id: "normative_5448"
       source_span:
         start:
-          offset: 7157
-          line: 76
+          offset: 7194
+          line: 78
           column: 1
         end:
-          offset: 7460
-          line: 76
+          offset: 7497
+          line: 78
           column: 304
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cold_chain"
       identity_kind: "explicit"
-      unit_id: "normative_5411"
+      unit_id: "normative_5448"
       source_span:
         start:
-          offset: 7461
-          line: 77
+          offset: 7498
+          line: 79
           column: 1
         end:
-          offset: 7734
-          line: 77
+          offset: 7771
+          line: 79
           column: 274
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_23958"
+      unit_id: "normative_24274"
       source_span:
         start:
-          offset: 24071
-          line: 500
+          offset: 24387
+          line: 518
           column: 1
         end:
-          offset: 24284
-          line: 500
+          offset: 24600
+          line: 518
           column: 214
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_23958"
+      unit_id: "normative_24274"
       source_span:
         start:
-          offset: 24285
-          line: 501
+          offset: 24601
+          line: 519
           column: 1
         end:
-          offset: 24644
-          line: 501
+          offset: 24960
+          line: 519
           column: 360
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_23958"
+      unit_id: "normative_24274"
       source_span:
         start:
-          offset: 24645
-          line: 502
+          offset: 24961
+          line: 520
           column: 1
         end:
-          offset: 24974
-          line: 502
+          offset: 25290
+          line: 520
           column: 330
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_not_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_23958"
+      unit_id: "normative_24274"
       source_span:
         start:
-          offset: 24975
-          line: 503
+          offset: 25291
+          line: 521
           column: 1
         end:
-          offset: 25297
-          line: 503
+          offset: 25613
+          line: 521
           column: 323
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 31950
-          line: 539
+          offset: 32905
+          line: 558
           column: 1
         end:
-          offset: 32151
-          line: 539
+          offset: 33106
+          line: 558
           column: 202
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_state"
       identity_kind: "explicit"
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 32152
-          line: 540
+          offset: 33107
+          line: 559
           column: 1
         end:
-          offset: 32423
-          line: 540
+          offset: 33378
+          line: 559
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "validate_cold_chain_records"
       identity_kind: "explicit"
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 32424
-          line: 541
+          offset: 33379
+          line: 560
           column: 1
         end:
-          offset: 32613
-          line: 541
+          offset: 33568
+          line: 560
           column: 190
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 32614
-          line: 542
+          offset: 33569
+          line: 561
           column: 1
         end:
-          offset: 32875
-          line: 542
+          offset: 33830
+          line: 561
           column: 262
     - pointer: "/validation_rules/4"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 32876
-          line: 543
+          offset: 33831
+          line: 562
           column: 1
         end:
-          offset: 33153
-          line: 543
+          offset: 34108
+          line: 562
           column: 278
     - pointer: "/validation_rules/5"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 33154
-          line: 544
+          offset: 34109
+          line: 563
           column: 1
         end:
-          offset: 33384
-          line: 544
+          offset: 34339
+          line: 563
           column: 231
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 33385
-          line: 545
+          offset: 34340
+          line: 564
           column: 1
         end:
-          offset: 33624
-          line: 545
+          offset: 34579
+          line: 564
           column: 240
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5411"
+      unit_id: "normative_5448"
       source_span:
         start:
-          offset: 5411
-          line: 58
+          offset: 5448
+          line: 60
           column: 1
         end:
-          offset: 5432
-          line: 58
+          offset: 5469
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5411"
+      unit_id: "normative_5448"
       source_span:
         start:
-          offset: 5460
-          line: 62
+          offset: 5497
+          line: 64
           column: 1
         end:
-          offset: 6728
-          line: 69
+          offset: 6765
+          line: 71
           column: 278
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23958"
+      unit_id: "normative_24274"
       source_span:
         start:
-          offset: 23958
-          line: 496
+          offset: 24274
+          line: 514
           column: 1
         end:
-          offset: 23998
-          line: 496
+          offset: 24314
+          line: 514
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31855"
+      unit_id: "normative_32810"
       source_span:
         start:
-          offset: 31855
-          line: 535
+          offset: 32810
+          line: 554
           column: 1
         end:
-          offset: 31877
-          line: 535
+          offset: 32832
+          line: 554
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1119,5 +1128,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4b88889ddbf8105797f5a2b90eb3c8f79ae1e3fd7b4e0b0cfde5b099cf7ef284"
-  generated_content_sha256: "sha256:b7170971402b98f5473b0de35605c5d637d7b38acf2f4e839b4d5e3998389460"
+    sha256: "sha256:dbc503e825f4f58b1042e40505cd8270388d1055cd7a065197078fe894ebdf65"
+  generated_content_sha256: "sha256:813a7506786f5f04e782cbc01fd079ffd260981971e0e54dc02e11d85f0fdb82"

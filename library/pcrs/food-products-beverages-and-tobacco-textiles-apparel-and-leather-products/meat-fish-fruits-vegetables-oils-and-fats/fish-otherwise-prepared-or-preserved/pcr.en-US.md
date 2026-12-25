@@ -33,11 +33,11 @@ The PCR also applies to another otherwise-prepared or preserved fish product onl
 | How much | 1 kg net mass of frozen surimi, excluding packaging |
 | How well | Conforms to the declared fish species or species mix, formulation, additive system, moisture, gel-strength or commercial grade, contaminant and food-safety controls, packaging configuration, and frozen product specification |
 | How long or cycle | One production batch at the factory gate; any frozen-storage duration represented before dispatch is declared separately |
-| reference_flow_link | Surimi `e6684e76-c555-40b8-9a7f-ecb12f574320` |
+| reference_flow_link | `surimi_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Surimi `e6684e76-c555-40b8-9a7f-ecb12f574320` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The PCR also applies to another otherwise-prepared or preserved fish product onl
 | Required qualifiers | fish species or species mix; raw-fish state; product form; frozen or other preservation state; formulation and adjuvant ingredients; moisture basis; gel-strength or commercial grade; net mass and packaging configuration; facility geography; production period; frozen-storage duration; allocation method |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field. Missing qualifiers make the reference flow incomplete for that data package.
+
+Product and gate — Surimi `e6684e76-c555-40b8-9a7f-ecb12f574320`
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -98,7 +102,7 @@ Record the wet mass of accepted fish or fish flesh entering the represented manu
 - Amount rule: measured accepted wet mass entering the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_records`
@@ -121,7 +125,7 @@ Record metered or reconciled water supplied for washing and dewatering cycles, e
 - Amount rule: measured water supplied to the represented production and supporting operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -144,7 +148,7 @@ Record each cryoprotective, pH-control, texture, salt, sugar, polyhydric-alcohol
 - Amount rule: measured issued mass less documented return to inventory for each ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_records`
@@ -159,7 +163,7 @@ Record packaging components separately by material and component type using purc
 - Amount rule: component count multiplied by verified component mass, reconciled to issued packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -182,7 +186,7 @@ Record electricity used by meat separation, washing and dewatering, refining, mi
 - Amount rule: metered consumption or reconciled equipment consumption assigned to the represented production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -204,7 +208,7 @@ Record refrigerant charged to freezing and cold-storage equipment during the rep
 - Amount rule: measured refrigerant additions reconciled with service and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output during the reporting period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -225,12 +229,14 @@ No direct elementary input is prescribed. Record groundwater, surface water, or 
 
 The reference output is conforming packaged frozen surimi ready for dispatch after the declared factory-gate storage period.
 
+Output measurement — exactly 1 kg net mass after normalization; preserve measured gross batch output before normalization.
+
 - Selected flow: Surimi `e6684e76-c555-40b8-9a7f-ecb12f574320`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net mass after normalization; preserve measured gross batch output before normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg net mass reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -245,7 +251,7 @@ Record heads, viscera, bones, skin, scales, dark meat, refining rejects, insolub
 - Amount rule: measured or mass-balance-calculated wet mass dispatched to each treatment or recovery route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residue_records`
@@ -268,7 +274,7 @@ Record wastewater from washing, dewatering, sanitation, thawing, and other wet o
 - Amount rule: measured discharge or water-balance estimate reconciled with water inputs and retained product moisture
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -291,7 +297,7 @@ Record rejected packaging, labels, cartons, liners, pallets, and other non-fish 
 - Amount rule: measured dispatched mass or verified count-to-mass calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -315,7 +321,7 @@ Calculate direct emissions of each refrigerant from inventory change, additions,
 - Amount rule: refrigerant mass balance for the reporting period allocated to represented production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen surimi output during the reporting period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -340,19 +346,21 @@ Calculate direct emissions of each refrigerant from inventory change, additions,
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input_records` | `surimi_manufacturing` | accepted fish and formulation ingredients | receiving, weigh, issue, return, formulation, and lot records | date; lot_id; supplier; species; origin; state; ingredient_id; gross_mass; tare_mass; returned_mass; unit | calibrated scales and inventory reconciliation | kg | each lot and batch | full represented production period | all represented receiving and formulation points | sum accepted or net-issued mass by material and batch, then normalize to net output | calibration records; supplier and lot traceability; formulation authorization; reconciliation |
-| `cp_water_records` | `surimi_manufacturing` | process and cleaning water | meter, batch, and sanitation records | meter_id; start_reading; end_reading; batch_id; use_area; unit | submeter reading or reconciled facility water balance | kg or m3 | each batch where metered, otherwise at least monthly | full represented production period | all represented process and sanitation uses | convert volume using declared density when necessary, subtract excluded uses, and normalize to net output | meter calibration; coverage map; balance reconciliation |
-| `cp_packaging_records` | `surimi_manufacturing` | packaging inputs | packing-line count, issue, return, and component-mass records | component_id; material; count_used; count_returned; sampled_component_mass; unit | verified count-to-mass calculation reconciled to stores | kg | each packaging configuration and batch | full represented production period | all represented packing lines | net component count multiplied by verified component mass, summed by material | sampling record; scale calibration; issue-return reconciliation |
-| `cp_energy_records` | `surimi_manufacturing` | electricity and other energy | utility meter, invoice, submeter, equipment runtime, and production records | meter_id; opening; closing; unit; period; equipment; runtime; output_mass | direct submetering preferred; otherwise documented engineering or production allocation | kWh or MJ | continuous or monthly, aligned to production | full represented production period including declared frozen storage | all represented processing, refrigeration, storage, sanitation, and treatment operations | subtract excluded loads, allocate shared loads under section 7, convert units explicitly, and normalize to net output | meter calibration; invoices; load inventory; reconciliation |
+| `cp_material_input_records` | `surimi_manufacturing` | accepted fish and formulation ingredients | receiving, weigh, issue, return, formulation, and lot records | date; lot_id; supplier; species; origin; state; ingredient_id; gross_mass; tare_mass; returned_mass; unit | calibrated scales and inventory reconciliation. sum accepted or net-issued mass by material and batch, then normalize to net output | kg | each lot and batch | full represented production period | all represented receiving and formulation points | per 1 kg reference flow | calibration records; supplier and lot traceability; formulation authorization; reconciliation |
+| `cp_water_records` | `surimi_manufacturing` | process and cleaning water | meter, batch, and sanitation records | meter_id; start_reading; end_reading; batch_id; use_area; unit | submeter reading or reconciled facility water balance. convert volume using declared density when necessary, subtract excluded uses, and normalize to net output | kg or m3 | each batch where metered, otherwise at least monthly | full represented production period | all represented process and sanitation uses | per 1 kg reference flow | meter calibration; coverage map; balance reconciliation |
+| `cp_packaging_records` | `surimi_manufacturing` | packaging inputs | packing-line count, issue, return, and component-mass records | component_id; material; count_used; count_returned; sampled_component_mass; unit | verified count-to-mass calculation reconciled to stores. net component count multiplied by verified component mass, summed by material | kg | each packaging configuration and batch | full represented production period | all represented packing lines | per 1 kg reference flow | sampling record; scale calibration; issue-return reconciliation |
+| `cp_energy_records` | `surimi_manufacturing` | electricity and other energy | utility meter, invoice, submeter, equipment runtime, and production records | meter_id; opening; closing; unit; period; equipment; runtime; output_mass | direct submetering preferred; otherwise documented engineering or production allocation. subtract excluded loads, allocate shared loads under section 7, convert units explicitly, and normalize to net output | kWh or MJ | continuous or monthly, aligned to production | full represented production period including declared frozen storage | all represented processing, refrigeration, storage, sanitation, and treatment operations | per 1 kg reference flow | meter calibration; invoices; load inventory; reconciliation |
 | `cp_product_output_records` | `surimi_manufacturing` | conforming surimi output | batch, checkweigh, grade, moisture, release, storage, and dispatch records | batch_id; product_id; species; formulation; gross_mass; packaging_mass; net_mass; moisture; grade; freeze_time; storage_duration; release_status | calibrated checkweighing and quality-release system | kg | each batch | full represented production period | all represented output and cold-storage locations | sum released net mass by product, exclude packaging and rejects, retain gross pre-normalization total | scale calibration; quality release; lot traceability; cold-chain log |
-| `cp_residue_records` | `surimi_manufacturing` | fish residues and recovered solids | bin weights, dispatch tickets, recovery records, and mass balance | batch_id; residue_type; wet_mass; moisture_or_solids; destination; revenue_status; unit | direct weighing preferred; reconciled mass balance when direct measurement is unavailable | kg | each batch or dispatch | full represented production period | all preparation, washing, refining, and wastewater-solids points | sum by residue type and destination, then normalize to net output | scale calibration; dispatch ticket; receiver record; mass-balance closure |
-| `cp_wastewater_records` | `surimi_manufacturing` | process wastewater | discharge meter, tank, laboratory, and treatment records | period; discharge_mass_or_volume; solids; organic_load; destination; treatment_stage; unit | direct discharge measurement or documented water balance with sampling | kg or m3 | continuous, batch, or representative sampling | full represented production period | all represented discharge points | aggregate by treatment destination, convert volume when necessary, and normalize to net output | meter calibration; sampling plan; laboratory result; water-balance closure |
-| `cp_packaging_waste_records` | `surimi_manufacturing` | packaging and other solid waste | waste weights, counts, dispatch tickets, and treatment records | period; material; count; component_mass; waste_mass; destination; unit | direct weighing or verified count-to-mass calculation | kg | each batch or dispatch | full represented production period | all represented packing and storage areas | sum by material and destination, then normalize to net output | scale calibration; dispatch ticket; count-to-mass sampling |
-| `cp_refrigerant_records` | `surimi_manufacturing` | refrigerant makeup and emissions | inventory, purchase, charge, recovery, disposal, and service records | refrigerant_id; opening_stock; purchases; additions; recoveries; disposals; closing_stock; equipment_id; period; unit | substance-specific refrigerant mass balance | kg | each service event and reporting-period close | full represented production period | all represented freezing and cold-storage systems | calculate loss by substance, allocate shared systems under section 7, and normalize to net output | service tickets; invoices; inventory reconciliation; equipment register |
+| `cp_residue_records` | `surimi_manufacturing` | fish residues and recovered solids | bin weights, dispatch tickets, recovery records, and mass balance | batch_id; residue_type; wet_mass; moisture_or_solids; destination; revenue_status; unit | direct weighing preferred; reconciled mass balance when direct measurement is unavailable. sum by residue type and destination, then normalize to net output | kg | each batch or dispatch | full represented production period | all preparation, washing, refining, and wastewater-solids points | per 1 kg reference flow | scale calibration; dispatch ticket; receiver record; mass-balance closure |
+| `cp_wastewater_records` | `surimi_manufacturing` | process wastewater | discharge meter, tank, laboratory, and treatment records | period; discharge_mass_or_volume; solids; organic_load; destination; treatment_stage; unit | direct discharge measurement or documented water balance with sampling. aggregate by treatment destination, convert volume when necessary, and normalize to net output | kg or m3 | continuous, batch, or representative sampling | full represented production period | all represented discharge points | per 1 kg reference flow | meter calibration; sampling plan; laboratory result; water-balance closure |
+| `cp_packaging_waste_records` | `surimi_manufacturing` | packaging and other solid waste | waste weights, counts, dispatch tickets, and treatment records | period; material; count; component_mass; waste_mass; destination; unit | direct weighing or verified count-to-mass calculation. sum by material and destination, then normalize to net output | kg | each batch or dispatch | full represented production period | all represented packing and storage areas | per 1 kg reference flow | scale calibration; dispatch ticket; count-to-mass sampling |
+| `cp_refrigerant_records` | `surimi_manufacturing` | refrigerant makeup and emissions | inventory, purchase, charge, recovery, disposal, and service records | refrigerant_id; opening_stock; purchases; additions; recoveries; disposals; closing_stock; equipment_id; period; unit | substance-specific refrigerant mass balance. calculate loss by substance, allocate shared systems under section 7, and normalize to net output | kg | each service event and reporting-period close | full represented production period | all represented freezing and cold-storage systems | per 1 kg reference flow | service tickets; invoices; inventory reconciliation; equipment register |
 
 ### Calculation Rules
 

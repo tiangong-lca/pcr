@@ -39,11 +39,13 @@ sync_with: pcr.en-US.md
 | How much | 整理设施门口 1 kg 可销售产出的净干质量 |
 | How well | 满足生产者声明的水分、残余油脂、植物性杂质和质量规格；声明路线与羊毛细度类别；不含梳理或精梳 |
 | How long or cycle | 一个完整生产批次或生产周期；不适用使用寿命 |
-| reference_flow_link | 每个数据集一个参考流。已核验的 `Scoured Wool` 行代表脱脂路线；碳化路线只能在强制披露较窄身份限制的前提下使用该行。 |
+| reference_flow_link | `scoured_wool_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净干质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 洗净毛 `1f286780-8831-47b4-88dd-582d6b7f8947` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +53,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 路线（`degreased_route` 或 `carbonized_route`）；绵羊毛纤维直径类别；纯羊毛状态；来料状态；产出水分基准及方法；残余油脂规格；植物性杂质规格；未梳理或精梳状态；适用时的碳化化学方案；适用时的碳化流 UUID 限制 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　每个数据集一个参考流。已核验的 `Scoured Wool` 行代表脱脂路线；碳化路线只能在强制披露较窄身份限制的前提下使用该行。
+
+计量口径　1 kg 净干质量
 
 ## 4. 计量与单位规则
 
@@ -99,6 +105,8 @@ sync_with: pcr.en-US.md
 
 ###### 接收的含脂原绵羊毛（`raw_wool_input`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：含脂的绵羊毛，包括剪前水洗的绵羊毛 `bc0047e4-c6e8-4758-b86e-887af8a1f176`
 - Direction: inputs
 - Flow type: product
@@ -108,8 +116,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按投入批次实测净干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_moisture`
 - Source id or status: `cp_batch_mass_moisture`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -125,6 +133,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗和漂洗用淡水（`scouring_water_input`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Direction: inputs
 - Flow type: product
@@ -134,8 +144,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测新鲜水总体积 × 实测水密度，扣除单独计量的内部回用；保留原始体积记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
 - Source id or status: `cp_water_balance`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -151,6 +161,8 @@ sync_with: pcr.en-US.md
 
 ###### 醇聚氧乙烯醚水洗剂活性物（`scouring_alcohol_ethoxylate_detergent`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：醇聚氧乙烯醚水洗剂活性物
 - Direction: inputs
 - Flow type: product
@@ -160,8 +172,8 @@ sync_with: pcr.en-US.md
 - 数量规则：交付配方质量 × 经核验的活性物质量分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；UUID unresolved，需前景映射
@@ -177,6 +189,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳酸钠水洗助剂活性物（`scouring_sodium_carbonate`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：碳酸钠 `5462c2da-d3dd-41f0-a78f-51024d2d1a69`
 - Direction: inputs
 - Flow type: product
@@ -186,8 +200,8 @@ sync_with: pcr.en-US.md
 - 数量规则：交付产品质量 × 经核验的碳酸钠质量分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -203,6 +217,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗和干燥购入电力（`scouring_electricity`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：交流电 `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Direction: inputs
 - Flow type: product
@@ -212,8 +228,8 @@ sync_with: pcr.en-US.md
 - 数量规则：路线可归属计量电力；共用电力按有记录的设备或运行小时分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_use`
 - Source id or status: `cp_energy_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -229,6 +245,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗和干燥现场燃烧天然气（`scouring_natural_gas`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：天然气 `78279a0e-8c85-421e-a1aa-2281166ee11f`
 - Direction: inputs
 - Flow type: product
@@ -238,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测天然气量 × 有记录的总热值换算因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_use`
@@ -255,6 +273,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗和干燥间接热用购入蒸汽（`scouring_purchased_steam`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：蒸汽热 `74d07391-d5e4-4beb-bd80-4fe9a7617cf1`
 - Direction: inputs
 - Flow type: product
@@ -264,8 +284,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测蒸汽质量 × 有记录的交付焓因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_use`
 - Source id or status: `cp_energy_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -289,16 +309,20 @@ sync_with: pcr.en-US.md
 
 ###### 可销售洗净羊毛（`scoured_wool_output`）
 
+计量依据　干质量归一化后的固定参考产出。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：洗净毛 `1f286780-8831-47b4-88dd-582d6b7f8947`
 - Direction: outputs
 - Flow type: product
 - UUID status: 已核验天工产品流；按合同不写版本
 - Applicability: `aqueous_scouring_and_drying` 的参考产出
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：干质量归一化后的固定参考产出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净干可销售洗净羊毛产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_batch_mass_moisture`
@@ -316,6 +340,8 @@ sync_with: pcr.en-US.md
 
 ###### 可销售回收羊毛脂（`recovered_wool_grease`）
 
+原始记录基准　每 1 kg 净干可销售洗净羊毛产出。
+
 - 选定流：可销售回收羊毛脂
 - Direction: outputs
 - Flow type: product
@@ -325,8 +351,8 @@ sync_with: pcr.en-US.md
 - 数量规则：销售或有益利用转移的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干可销售洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved，需前景映射
@@ -344,6 +370,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的废洗涤液（`spent_scouring_liquor`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：废羊毛洗涤液
 - Direction: outputs
 - Flow type: waste
@@ -353,8 +381,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排液体积；各污染物按匹配浓度与体积计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
 - Source id or status: `cp_wastewater_monitoring`；UUID unresolved
@@ -370,6 +398,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的水洗线漂洗废水（`scouring_rinse_wastewater`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：羊毛水洗漂洗废水
 - Direction: outputs
 - Flow type: waste
@@ -379,8 +409,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测漂洗排水；各负荷按匹配浓度与体积计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
 - Source id or status: `cp_wastewater_monitoring`；UUID unresolved
@@ -396,6 +426,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的水洗设备清洁废水（`scouring_cleaning_wastewater`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：羊毛水洗设备清洁废水
 - Direction: outputs
 - Flow type: waste
@@ -405,8 +437,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测清洁排水；各负荷按匹配浓度与体积计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
 - Source id or status: `cp_wastewater_monitoring`；UUID unresolved
@@ -422,6 +454,8 @@ sync_with: pcr.en-US.md
 
 ###### 开松除尘去除的污土（`opening_dirt_waste`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：含脂原毛中去除的污土
 - Direction: outputs
 - Flow type: waste
@@ -431,8 +465,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测收集质量 × 干固体分数；混合收集时按声明的取样法确定污土分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -448,6 +482,8 @@ sync_with: pcr.en-US.md
 
 ###### 开松除尘去除的砂（`opening_sand_waste`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：含脂原毛中去除的砂
 - Direction: outputs
 - Flow type: waste
@@ -457,8 +493,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测收集质量 × 干固体分数 × 砂分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -474,6 +510,8 @@ sync_with: pcr.en-US.md
 
 ###### 开松除尘去除的植物性杂质（`opening_vegetable_matter_waste`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：含脂原毛中去除的植物性杂质
 - Direction: outputs
 - Flow type: waste
@@ -483,8 +521,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测收集质量 × 干固体分数 × 植物性杂质分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -500,6 +538,8 @@ sync_with: pcr.en-US.md
 
 ###### 洗涤液污物分离污泥（`scouring_dirt_sludge`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：羊毛水洗污物分离污泥
 - Direction: outputs
 - Flow type: waste
@@ -509,8 +549,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿污泥质量 × 实测干固体分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -526,6 +566,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗废水处理污泥（`scouring_wwt_sludge`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：羊毛水洗废水处理污泥
 - Direction: outputs
 - Flow type: waste
@@ -535,8 +577,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿污泥质量 × 实测干固体分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -552,6 +594,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的不可销售羊毛脂（`non_saleable_wool_grease`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：不可销售羊毛脂
 - Direction: outputs
 - Flow type: waste
@@ -561,8 +605,8 @@ sync_with: pcr.en-US.md
 - 数量规则：送往已记录处理去向的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -580,6 +624,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗线燃烧的化石二氧化碳（`scouring_fossil_co2_to_air`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：二氧化碳（化石源），排入未指定空气区室 `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Direction: outputs
 - Flow type: elementary
@@ -589,7 +635,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或实测燃料 × 有记录燃料特定 CO2 因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_and_fuel_emissions`
@@ -606,6 +652,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗线燃烧的氮氧化物（`scouring_nox_to_air`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：以二氧化氮表示的氮氧化物，排入空气
 - Direction: outputs
 - Flow type: elementary
@@ -615,7 +663,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或燃料用量 × 设备/燃料特定 NOx 因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_and_fuel_emissions`
@@ -632,6 +680,8 @@ sync_with: pcr.en-US.md
 
 ###### 水洗线燃烧的二氧化硫（`scouring_so2_to_air`）
 
+原始记录基准　每 1 kg 净干洗净羊毛产出。
+
 - 选定流：二氧化硫排入空气
 - Direction: outputs
 - Flow type: elementary
@@ -641,7 +691,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或燃料用量 × 燃料硫特定 SO2 因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干洗净羊毛产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_and_fuel_emissions`
@@ -664,6 +714,8 @@ sync_with: pcr.en-US.md
 
 ###### 进入碳化的洗净羊毛（`scoured_wool_input`）
 
+原始记录基准　每 1 kg 净干可销售碳化羊毛产出。
+
 - 选定流：洗净毛 `1f286780-8831-47b4-88dd-582d6b7f8947`
 - Direction: inputs
 - Flow type: product
@@ -673,8 +725,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按投入批次实测净干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干可销售碳化羊毛产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_moisture`
 - Source id or status: `cp_batch_mass_moisture`；已核验天工身份
@@ -690,6 +742,8 @@ sync_with: pcr.en-US.md
 
 ###### 散毛碳化用硫酸（`carbonising_sulphuric_acid`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：硫酸 `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Direction: inputs
 - Flow type: product
@@ -699,8 +753,8 @@ sync_with: pcr.en-US.md
 - 数量规则：交付硫酸溶液质量 × 经核验 H2SO4 分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -716,6 +770,8 @@ sync_with: pcr.en-US.md
 
 ###### 散毛碳化用气态氯化氢（`carbonising_hydrogen_chloride`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：气态氯化氢 `4f19a304-7b3b-11dd-ad8b-0800200c9a66`
 - Direction: inputs
 - Flow type: product
@@ -725,8 +781,8 @@ sync_with: pcr.en-US.md
 - 数量规则：钢瓶、储罐或计量系统转移的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -742,6 +798,8 @@ sync_with: pcr.en-US.md
 
 ###### 散毛碳化用氯化铝（`carbonising_aluminium_chloride`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：氯化铝
 - Direction: inputs
 - Flow type: product
@@ -751,8 +809,8 @@ sync_with: pcr.en-US.md
 - 数量规则：交付质量 × 声明水合态的活性分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；UUID unresolved
@@ -768,6 +826,8 @@ sync_with: pcr.en-US.md
 
 ###### 非离子碳化洗涤剂活性物（`carbonising_detergent`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：非离子碳化洗涤剂活性物
 - Direction: inputs
 - Flow type: product
@@ -777,8 +837,8 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投料 × 活性物分数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；UUID unresolved
@@ -794,6 +854,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化羊毛中和用乙酸钠（`carbonising_sodium_acetate`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：醋酸钠 `a4f6e8d2-1c9b-4d5e-8f7a-2b3c4d5e6f7a`
 - Direction: inputs
 - Flow type: product
@@ -803,8 +865,8 @@ sync_with: pcr.en-US.md
 - 数量规则：交付质量 × 声明水合态活性分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -820,6 +882,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化羊毛中和用氨（`carbonising_ammonia`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：氨 `f5325a9a-4bdc-46ea-b878-b88700767ddd`
 - Direction: inputs
 - Flow type: product
@@ -829,8 +893,8 @@ sync_with: pcr.en-US.md
 - 数量规则：交付氨水或气氨质量 × NH3 分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_use`
 - Source id or status: `cp_chemical_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -846,6 +910,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化、中和和漂洗用淡水（`carbonising_water_input`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Direction: inputs
 - Flow type: product
@@ -855,8 +921,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测新鲜水总体积 × 实测水密度，扣除单独计量的内部回用；保留原始体积记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
 - Source id or status: `cp_water_balance`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -872,6 +938,8 @@ sync_with: pcr.en-US.md
 
 ###### 散毛碳化购入电力（`carbonising_electricity`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：交流电 `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Direction: inputs
 - Flow type: product
@@ -881,8 +949,8 @@ sync_with: pcr.en-US.md
 - 数量规则：碳化批次可归属计量电力；共用电力按有记录驱动分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_use`
 - Source id or status: `cp_energy_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -898,6 +966,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化供热现场燃烧天然气（`carbonising_natural_gas`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：天然气 `78279a0e-8c85-421e-a1aa-2281166ee11f`
 - Direction: inputs
 - Flow type: product
@@ -907,7 +977,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测天然气量 × 有记录的总热值换算因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_use`
@@ -924,6 +994,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化供热购入蒸汽（`carbonising_purchased_steam`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：蒸汽热 `74d07391-d5e4-4beb-bd80-4fe9a7617cf1`
 - Direction: inputs
 - Flow type: product
@@ -933,8 +1005,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测蒸汽质量 × 交付焓因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_use`
 - Source id or status: `cp_energy_use`；天工 flow get 已核验 state_code=100；仅存 UUID，不写数据集版本
@@ -967,7 +1039,7 @@ sync_with: pcr.en-US.md
 - 数量规则：干质量归一化后的固定参考产出，并声明 `carbonized_route` 与限制
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净干可销售碳化羊毛产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_batch_mass_moisture`
@@ -987,6 +1059,8 @@ sync_with: pcr.en-US.md
 
 ###### 机械去除的碳化植物颗粒（`carbonised_vegetable_particles`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：羊毛中去除的碳化植物颗粒
 - Direction: outputs
 - Flow type: waste
@@ -996,8 +1070,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测收集/外运质量并按水分校正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -1013,6 +1087,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化线治理设施捕集粉尘（`carbonising_captured_dust`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：捕集的碳化粉尘
 - Direction: outputs
 - Flow type: waste
@@ -1022,8 +1098,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测收集/外运质量并按水分校正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -1039,6 +1115,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化过程拒收羊毛纤维（`carbonising_rejected_wool`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：拒收碳化羊毛纤维
 - Direction: outputs
 - Flow type: waste
@@ -1048,8 +1126,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测拒收质量并按水分校正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_byproducts_and_waste`
 - Source id or status: `cp_byproducts_and_waste`；UUID unresolved
@@ -1065,6 +1143,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的废硫酸碳化液（`carbonising_spent_sulphuric_acid_liquor`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：废硫酸碳化液
 - Direction: outputs
 - Flow type: waste
@@ -1074,8 +1154,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测硫酸排液体积；按匹配浓度和体积计算活性 H2SO4 及污染物负荷
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
 - Source id or status: `cp_wastewater_monitoring`；UUID unresolved
@@ -1091,6 +1171,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的废氯化铝碳化液（`carbonising_spent_aluminium_chloride_liquor`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：废氯化铝碳化液
 - Direction: outputs
 - Flow type: waste
@@ -1100,8 +1182,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测氯化铝排液体积；按匹配浓度和体积计算氯化铝及污染物负荷
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
 - Source id or status: `cp_wastewater_monitoring`；UUID unresolved，需前景映射
@@ -1117,6 +1199,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的碳化中和废水（`carbonising_neutralisation_wastewater`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：碳化中和废水
 - Direction: outputs
 - Flow type: waste
@@ -1126,8 +1210,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排水；按匹配浓度和体积计算负荷
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
 - Source id or status: `cp_wastewater_monitoring`；UUID unresolved
@@ -1143,6 +1227,8 @@ sync_with: pcr.en-US.md
 
 ###### 送处理的碳化漂洗废水（`carbonising_rinse_wastewater`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：碳化羊毛漂洗废水
 - Direction: outputs
 - Flow type: waste
@@ -1152,8 +1238,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测漂洗排水；按匹配浓度和体积计算负荷
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
 - Source id or status: `cp_wastewater_monitoring`；UUID unresolved
@@ -1171,6 +1257,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化和破碎后排放的总粉尘（`carbonising_dust_to_air`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：碳化和破碎排入空气的总粉尘
 - Direction: outputs
 - Flow type: elementary
@@ -1180,8 +1268,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测烟道排放或有记录的捕集-排放质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_and_fuel_emissions`
 - Source id or status: `cp_air_and_fuel_emissions`；UUID unresolved
@@ -1197,6 +1285,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化线燃烧的化石二氧化碳（`carbonising_fossil_co2_to_air`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：二氧化碳（化石源），排入未指定空气区室 `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Direction: outputs
 - Flow type: elementary
@@ -1206,7 +1296,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或燃料用量 × 燃料特定 CO2 因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_and_fuel_emissions`
@@ -1223,6 +1313,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化线燃烧的氮氧化物（`carbonising_nox_to_air`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：以二氧化氮表示的氮氧化物，排入空气
 - Direction: outputs
 - Flow type: elementary
@@ -1232,7 +1324,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或燃料用量 × 设备/燃料特定 NOx 因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_and_fuel_emissions`
@@ -1249,6 +1341,8 @@ sync_with: pcr.en-US.md
 
 ###### 碳化线燃烧的二氧化硫（`carbonising_so2_to_air`）
 
+原始记录基准　每 1 kg 净干碳化产出。
+
 - 选定流：二氧化硫排入空气
 - Direction: outputs
 - Flow type: elementary
@@ -1258,7 +1352,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或燃料用量 × 燃料硫特定 SO2 因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净干碳化产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_and_fuel_emissions`
@@ -1288,13 +1382,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass_moisture` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 进料羊毛与可销售产出的质量、水分和质量规格 | 地磅、经校准秤和实验室水分/质量记录 | lot_id; route; fibre_diameter_class; gross_mass; tare_mass; moisture_fraction; residual_grease; vegetable_matter; saleable_status | 每批投入和产出称量；按声明的场址或合同方法取样测水分和质量；核对路线模块间转移 | kg wet; kg dry; mass fraction; µm where reported | 每批 | 至少三个连续代表性生产期并覆盖报告年度 | 数据集内每个设施和路线 | 各批转为干质量，按路线和细度类别汇总，仅除以对应可销售干产出 | 秤校准、取样计划、实验室方法、拒收批记录、质量核对 |
-| `cp_water_balance` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 总用水、内部回用和废水体积 | 流量计、罐液位变化和经核验公用工程记录 | meter_id; opening_reading; closing_reading; recycle_volume; purge_volume; cleaning_volume; route; batch_id | 在关键过程位置计量，区分总取水、内部回用和排放 | L or m3 | 连续或每批，按月汇总 | 完整报告年度或完整代表性活动 | 每条生产线及共用水系统 | 仅在无直接批次计量时按实测运行时间和经核验流量分摊共用水；分别报告总量、回用和排放 | 仪表校准、水流图、水量平衡、与公用事业账单核对 |
-| `cp_chemical_use` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 洗涤剂、助剂、酸和中和剂 | 加药日志、批记录、储罐库存和采购核对 | chemical_id; supplier; formulation; concentration; opening_stock; receipts; closing_stock; dose; route; batch_id | 记录交付溶液和活性浓度，核对自动加药与库存变动 | kg solution; kg active substance | 每批，按月核对 | 完整报告年度或完整代表性活动 | 每条线、每种化学品和每条路线 | 计算活性物质量/对应干产出；化学替代方案保持分列 | 加药系统校准、供应商 SDS/规格、库存核对、偏差记录 |
-| `cp_energy_use` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 电力、燃料、蒸汽和回收热 | 分表、燃料表、发票和设备日志 | carrier; meter_id; opening_reading; closing_reading; heating_mode; recovered_heat; run_time; route | 优先生产线或设备计量；共用公用工程仅按有记录的工程驱动量分摊 | kWh; MJ; kg steam; carrier unit | 连续或每批，按月汇总 | 完整报告年度或完整代表性活动 | 每个设施、生产线和路线 | 保留各能源载体；不得从总载体记录中扣减内部回收热，回收热另行披露 | 仪表校准、发票核对、分摊工作表、运行小时日志 |
-| `cp_byproducts_and_waste` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 回收羊毛脂、污土、污泥、碳化颗粒、粉尘和拒收物 | 经校准秤、外运联单和干固体检测 | stream_id; route; gross_mass; tare_mass; moisture_or_dry_solids; destination; sale_or_waste_status; batch_id | 每次外运或每个容器称量；对含水变化废物测水分/干固体 | kg wet; kg dry | 每次外运，按月汇总 | 完整报告年度或完整代表性活动 | 每个设施、路线和去向 | 可销售副产品与废物分开汇总，干质量归一化到对应产出 | 秤校准、外运联单、去向证明、干固体结果 |
-| `cp_wastewater_monitoring` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 废水体积和污染物负荷 | 关键点位流量比例监测和实验室分析 | stream_id; route; volume; pH; temperature; conductivity; COD_or_TOC; TSS; relevant_chemicals; sample_time; destination | 监测关键点位，以浓度乘对应排水体积计算负荷，标明预处理和最终处理点 | m3; mg/L; kg pollutant | 重要流量连续监测；实验室频率依据许可和过程波动 | 完整报告年度或完整代表性活动 | 每股重要废水及最终排放/转移点 | 按路线汇总实测负荷；共用末端处理按预处理负荷和体积并披露方法 | 仪表校准、样品监管链、认可实验室结果、取样计划、处理转移记录 |
-| `cp_air_and_fuel_emissions` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 直接燃烧污染物和碳化粉尘 | 烟道测试、连续监测、燃料记录、捕集粉尘平衡和批准因子 | source_id; pollutant; concentration; flow; operating_time; fuel_use; factor; captured_dust; released_dust; route | 有要求时优先直接测量；否则以实测燃料和适用辖区有引用因子计算 | kg pollutant; mg/Nm3; Nm3; kg fuel | 许可频率及每种代表性工况 | 完整报告年度或完整代表性活动 | 每个直接排放点和路线 | 按污染物分别计算质量，发布清单不得聚合污染物；捕集废物与释放排放分列 | 烟道测试报告、监测仪校准、因子引用、燃料核对、除尘维护记录 |
+| `cp_batch_mass_moisture` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 进料羊毛与可销售产出的质量、水分和质量规格 | 地磅、经校准秤和实验室水分/质量记录 | lot_id; route; fibre_diameter_class; gross_mass; tare_mass; moisture_fraction; residual_grease; vegetable_matter; saleable_status | 每批投入和产出称量；按声明的场址或合同方法取样测水分和质量；核对路线模块间转移。各批转为干质量，按路线和细度类别汇总，仅除以对应可销售干产出 | kg wet; kg dry; mass fraction; µm where reported | 每批 | 至少三个连续代表性生产期并覆盖报告年度 | 数据集内每个设施和路线 | 每 1 kg 参考流 | 秤校准、取样计划、实验室方法、拒收批记录、质量核对 |
+| `cp_water_balance` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 总用水、内部回用和废水体积 | 流量计、罐液位变化和经核验公用工程记录 | meter_id; opening_reading; closing_reading; recycle_volume; purge_volume; cleaning_volume; route; batch_id | 在关键过程位置计量，区分总取水、内部回用和排放。仅在无直接批次计量时按实测运行时间和经核验流量分摊共用水；分别报告总量、回用和排放 | L or m3 | 连续或每批，按月汇总 | 完整报告年度或完整代表性活动 | 每条生产线及共用水系统 | 每 1 kg 参考流 | 仪表校准、水流图、水量平衡、与公用事业账单核对 |
+| `cp_chemical_use` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 洗涤剂、助剂、酸和中和剂 | 加药日志、批记录、储罐库存和采购核对 | chemical_id; supplier; formulation; concentration; opening_stock; receipts; closing_stock; dose; route; batch_id | 记录交付溶液和活性浓度，核对自动加药与库存变动。计算活性物质量/对应干产出；化学替代方案保持分列 | kg solution; kg active substance | 每批，按月核对 | 完整报告年度或完整代表性活动 | 每条线、每种化学品和每条路线 | 每 1 kg 参考流 | 加药系统校准、供应商 SDS/规格、库存核对、偏差记录 |
+| `cp_energy_use` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 电力、燃料、蒸汽和回收热 | 分表、燃料表、发票和设备日志 | carrier; meter_id; opening_reading; closing_reading; heating_mode; recovered_heat; run_time; route | 优先生产线或设备计量；共用公用工程仅按有记录的工程驱动量分摊。保留各能源载体；不得从总载体记录中扣减内部回收热，回收热另行披露 | kWh; MJ; kg steam; carrier unit | 连续或每批，按月汇总 | 完整报告年度或完整代表性活动 | 每个设施、生产线和路线 | 每 1 kg 参考流 | 仪表校准、发票核对、分摊工作表、运行小时日志 |
+| `cp_byproducts_and_waste` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 回收羊毛脂、污土、污泥、碳化颗粒、粉尘和拒收物 | 经校准秤、外运联单和干固体检测 | stream_id; route; gross_mass; tare_mass; moisture_or_dry_solids; destination; sale_or_waste_status; batch_id | 每次外运或每个容器称量；对含水变化废物测水分/干固体。可销售副产品与废物分开汇总，干质量归一化到对应产出 | kg wet; kg dry | 每次外运，按月汇总 | 完整报告年度或完整代表性活动 | 每个设施、路线和去向 | 每 1 kg 参考流 | 秤校准、外运联单、去向证明、干固体结果 |
+| `cp_wastewater_monitoring` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 废水体积和污染物负荷 | 关键点位流量比例监测和实验室分析 | stream_id; route; volume; pH; temperature; conductivity; COD_or_TOC; TSS; relevant_chemicals; sample_time; destination | 监测关键点位，以浓度乘对应排水体积计算负荷，标明预处理和最终处理点。按路线汇总实测负荷；共用末端处理按预处理负荷和体积并披露方法 | m3; mg/L; kg pollutant | 重要流量连续监测；实验室频率依据许可和过程波动 | 完整报告年度或完整代表性活动 | 每股重要废水及最终排放/转移点 | 每 1 kg 参考流 | 仪表校准、样品监管链、认可实验室结果、取样计划、处理转移记录 |
+| `cp_air_and_fuel_emissions` | `aqueous_scouring_and_drying`; `loose_fibre_carbonising` | 直接燃烧污染物和碳化粉尘 | 烟道测试、连续监测、燃料记录、捕集粉尘平衡和批准因子 | source_id; pollutant; concentration; flow; operating_time; fuel_use; factor; captured_dust; released_dust; route | 有要求时优先直接测量；否则以实测燃料和适用辖区有引用因子计算。按污染物分别计算质量，发布清单不得聚合污染物；捕集废物与释放排放分列 | kg pollutant; mg/Nm3; Nm3; kg fuel | 许可频率及每种代表性工况 | 完整报告年度或完整代表性活动 | 每个直接排放点和路线 | 每 1 kg 参考流 | 烟道测试报告、监测仪校准、因子引用、燃料核对、除尘维护记录 |
 
 ### 计算规则
 
@@ -1308,6 +1402,8 @@ sync_with: pcr.en-US.md
 | `calc_carbonising_conditions` | 硫酸散纤维碳化 | 记录槽液酸浓度、脱液后残留酸和水、干燥温度、焙烘温度及最终 pH。BREF 典型描述为 6–9% 无机酸溶液、压榨/离心后保留 5–7.5% 硫酸和 50–65% 水、65–90 °C 干燥、105–130 °C 焙烘、最终 pH 6；偏离时要求解释，不自动覆盖实测值。 | bath_acid_percent; retained_acid_percent; retained_water_percent; drying_temperature; baking_temperature; final_pH | disclosed carbonizing-condition record and QA flag | `eu-txt-bref-2023` |
 | `calc_wastewater_load` | 每股废水 | `load_kg = concentration_mg_per_L × discharge_volume_L / 1,000,000`；只合计匹配样品和体积并说明插值。 | concentration_mg_per_L; discharge_volume_L | kg pollutant by stream and route | `eu-txt-bat-2022-2508` |
 | `calc_mass_reconciliation` | 每条路线 | 核对干羊毛投入与可销售干羊毛、回收羊毛脂、干残余物、拒收物和实测损失；调查并披露重要不平衡，不得用平衡流掩盖缺失记录。 | dry_wool_input; saleable_dry_output; recovered_grease; dry_residues; rejects; measured_losses | mass-balance difference and explanation | `iso-14044-2006`; `eu-txt-bref-2023` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 脱脂羊毛取 `scoured_wool_output`，炭化后取 `carbonized_wool_output`，均按净干质量计。炭化羊毛须保留产品流身份限制的披露。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

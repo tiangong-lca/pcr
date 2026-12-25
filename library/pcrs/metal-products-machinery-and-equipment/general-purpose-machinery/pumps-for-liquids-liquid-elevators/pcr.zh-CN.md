@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品泵净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 泵 `bbd91be4-dc00-44c2-8bc1-f67ee79174a7` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 泵送原理；被输送液体及相容性限值；是否包含驱动装置；额定流量；额定扬程或排出压力；额定转速；效率或测试依据；过流部件材料；密封配置；生产地域；报告期；泵净质量；运输包装质量 |
 
 构建前景数据包时，所有必需限定信息均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失必需限定信息的数据包视为参考流不完整。
+
+计量口径　1 kg 成品泵净质量
 
 ## 4. 计量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用于最终通过工厂大门放行泵的合格泵壳投料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_receiving`
@@ -119,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付泵内合格叶轮的实测质量或产品特定 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_receiving`
@@ -133,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付泵内合格泵轴的实测质量或产品特定 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_receiving`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给已放行泵产品的组件准备计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foreground_electricity`
@@ -171,7 +173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量并转移至经核实回收路线的黑色金属废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_scrap_records`
@@ -193,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付泵内电动机的实测质量或产品特定 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_receiving`
@@ -208,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付泵内轴承的实测质量或产品特定 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_receiving`
@@ -222,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付泵内机械轴封的实测质量或产品特定 BOM 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_receiving`
@@ -236,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购和领用记录与期末库存及泵产量核对，留在产品内的润滑剂另保留实测充注量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_consumable_records`
@@ -250,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给已放行泵产品的泵装配计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foreground_electricity`
@@ -282,7 +284,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给通过测试泵的测试回路计量补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_water_balance`
@@ -297,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给通过测试泵的计量测试电力；如存在单独计量的回收电力，则予以扣除
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_foreground_electricity`
@@ -322,7 +324,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或按水量平衡计算并排至声明处理路线的测试用水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_test_water_balance`
@@ -344,7 +346,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将采购和包装记录与已包装并放行的泵发运记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -362,12 +364,14 @@ sync_with: pcr.en-US.md
 
 参考输出为通过声明放行测试的可销售泵净质量。运输包装不计入本输出质量，而作为单独投入流报告。
 
+产出计量　对合格生产量归一化后恰为 1 kg 成品泵净质量。
+
 - 选定流：泵 `bbd91be4-dc00-44c2-8bc1-f67ee79174a7`
 - 流属性/单位：Mass / kg
-- 数量规则：对合格生产量归一化后恰为 1 kg 成品泵净质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 成品泵净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_pump_mass`
@@ -387,16 +391,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_receiving` | `component_preparation`; `pump_assembly` | 泵壳、叶轮、轴、电动机、轴承和密封 | BOM、收货记录、称量记录、生产完工记录 | 零件号；版本；供应商；数量；单件质量；合格质量；不合格质量；泵型号；是否含驱动装置 | 将受控 BOM 与合格收货量及放行泵型号核对；高质量占比零件由秤量复核 | kg 和 item | 每次 BOM 变更并按月核对 | 与输出相同的代表性报告期 | 声明数据集内全部生产场址 | 汇总放行泵内的合格组件质量，再除以放行泵净质量 | BOM 批准记录、校准记录、收货台账、差异调查 |
-| `cp_foreground_electricity` | `component_preparation`; `pump_assembly`; `production_testing` | 过程电力 | 结算电表、分表、机器或试验台日志 | 期初和期末读数；kWh；过程；机器时间；测试时长；分配对象；回收电力 | 优先采用分表；否则采用因果物理驱动因素分配已核对的场址总表 | kWh，换算为 MJ | 连续或每班；按月汇总 | 至少连续 12 个代表性月份，或有理由说明的生产活动期 | 仅报告工厂 | 扣除单独计量的非生产负荷和回收电力，按过程分配，换算为 MJ，再除以放行泵净质量 | 电表校准、发票核对、分配工作表 |
-| `cp_scrap_records` | `component_preparation` | 送往回收的黑色金属废料 | 校准秤单和回收商转移单 | 废物代码；合金类别；毛重和皮重；污染情况；去向；转移日期 | 称量每批出厂废料，并根据转移文件核实去向 | kg | 每批发运 | 与输出相同的代表性报告期 | 仅报告工厂 | 汇总符合条件且送往回收的黑色金属废料，再除以放行泵净质量 | 秤校准、转移单、回收商接收证明 |
-| `cp_consumable_records` | `pump_assembly` | 润滑剂 | 采购、领用、库存和充注记录 | 产品代码；配方；期初库存；采购；期末库存；其他用途；实测充注；泄漏 | 对采购和库存实施质量平衡；剥离其他产品及非泵用途 | kg | 每月及每次充注设置变化 | 与输出相同的代表性报告期 | 仅报告工厂 | 期初库存加采购减期末库存和核实的其他用途，再除以放行泵净质量 | 库存核对、充注设备校准、差异复核 |
-| `cp_test_water_balance` | `production_testing` | 测试用水投入和废水输出 | 水表、储罐液位、排水表、实验室和维护记录 | 补充水体积或质量；排水体积或质量；密度；温度；回路库存变化；泄漏；处理路线；污染物 | 计量补充水和排水；核对循环回路库存变化；污染物影响处理身份时进行取样 | kg；换算时保留体积和密度 | 每个测试活动期或连续；按月汇总 | 与输出相同的代表性报告期 | 声明数据集内全部生产测试回路 | 投入等于排水加库存变化、蒸发或其他单独有证据的损失；按因果测试时长或工况分配至合格泵 | 仪表校准、水量平衡闭合、样品结果、处理接收证明 |
-| `cp_packaging_records` | `packaging_release` | 瓦楞纸板 | 包装规范、采购领用、包装和发运记录 | 包装代码；纸板等级；单件质量；使用数量；返回包装；损坏包装；泵型号 | 将包装领用量与已包装并放行的泵发运核对，并验证单件质量 | kg 和 item | 每次包装设计变更并按月核对 | 与输出相同的代表性报告期 | 报告包装场址 | 已发运泵的纸板净消耗量除以放行泵净质量 | 受控包装规范、秤量检查、库存核对 |
+| `cp_bom_receiving` | `component_preparation`; `pump_assembly` | 泵壳、叶轮、轴、电动机、轴承和密封 | BOM、收货记录、称量记录、生产完工记录 | 零件号；版本；供应商；数量；单件质量；合格质量；不合格质量；泵型号；是否含驱动装置 | 将受控 BOM 与合格收货量及放行泵型号核对；高质量占比零件由秤量复核。汇总放行泵内的合格组件质量，再除以放行泵净质量 | kg 和 item | 每次 BOM 变更并按月核对 | 与输出相同的代表性报告期 | 声明数据集内全部生产场址 | 每 1 kg 参考流 | BOM 批准记录、校准记录、收货台账、差异调查 |
+| `cp_foreground_electricity` | `component_preparation`; `pump_assembly`; `production_testing` | 过程电力 | 结算电表、分表、机器或试验台日志 | 期初和期末读数；kWh；过程；机器时间；测试时长；分配对象；回收电力 | 优先采用分表；否则采用因果物理驱动因素分配已核对的场址总表。扣除单独计量的非生产负荷和回收电力，按过程分配，换算为 MJ，再除以放行泵净质量 | kWh，换算为 MJ | 连续或每班；按月汇总 | 至少连续 12 个代表性月份，或有理由说明的生产活动期 | 仅报告工厂 | 每 1 kg 参考流 | 电表校准、发票核对、分配工作表 |
+| `cp_scrap_records` | `component_preparation` | 送往回收的黑色金属废料 | 校准秤单和回收商转移单 | 废物代码；合金类别；毛重和皮重；污染情况；去向；转移日期 | 称量每批出厂废料，并根据转移文件核实去向。汇总符合条件且送往回收的黑色金属废料，再除以放行泵净质量 | kg | 每批发运 | 与输出相同的代表性报告期 | 仅报告工厂 | 每 1 kg 参考流 | 秤校准、转移单、回收商接收证明 |
+| `cp_consumable_records` | `pump_assembly` | 润滑剂 | 采购、领用、库存和充注记录 | 产品代码；配方；期初库存；采购；期末库存；其他用途；实测充注；泄漏 | 对采购和库存实施质量平衡；剥离其他产品及非泵用途。期初库存加采购减期末库存和核实的其他用途，再除以放行泵净质量 | kg | 每月及每次充注设置变化 | 与输出相同的代表性报告期 | 仅报告工厂 | 每 1 kg 参考流 | 库存核对、充注设备校准、差异复核 |
+| `cp_test_water_balance` | `production_testing` | 测试用水投入和废水输出 | 水表、储罐液位、排水表、实验室和维护记录 | 补充水体积或质量；排水体积或质量；密度；温度；回路库存变化；泄漏；处理路线；污染物 | 计量补充水和排水；核对循环回路库存变化；污染物影响处理身份时进行取样。投入等于排水加库存变化、蒸发或其他单独有证据的损失；按因果测试时长或工况分配至合格泵 | kg；换算时保留体积和密度 | 每个测试活动期或连续；按月汇总 | 与输出相同的代表性报告期 | 声明数据集内全部生产测试回路 | 每 1 kg 参考流 | 仪表校准、水量平衡闭合、样品结果、处理接收证明 |
+| `cp_packaging_records` | `packaging_release` | 瓦楞纸板 | 包装规范、采购领用、包装和发运记录 | 包装代码；纸板等级；单件质量；使用数量；返回包装；损坏包装；泵型号 | 将包装领用量与已包装并放行的泵发运核对，并验证单件质量。已发运泵的纸板净消耗量除以放行泵净质量 | kg 和 item | 每次包装设计变更并按月核对 | 与输出相同的代表性报告期 | 报告包装场址 | 每 1 kg 参考流 | 受控包装规范、秤量检查、库存核对 |
 | `cp_finished_pump_mass` | `packaging_release` | 可销售泵净输出 | 校准秤、序列号记录、完工和放行记录 | 序列号或批次；型号；是否含驱动装置；泵净质量；包装质量；合格状态；放行日期 | 按适用性称量代表性单元或每台泵；将放行数量和净质量与生产台账核对 | kg 和 item | 每台放行泵或有统计依据的型号批次 | 与投入相同的代表性报告期 | 声明数据集内所有放行点 | 汇总通过放行测试的泵净质量；排除包装、不合格品和在制品 | 秤校准、放行证明、生产台账核对 |
 
 ### 计算规则

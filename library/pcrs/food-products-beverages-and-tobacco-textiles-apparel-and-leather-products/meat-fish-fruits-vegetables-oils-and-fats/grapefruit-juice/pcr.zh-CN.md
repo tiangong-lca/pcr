@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 葡萄柚汁 `796385da-cb79-4275-8087-13bc9656ff65` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至代表性生产批次的验收鲜葡萄柚质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_route_mass_records`
@@ -126,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：鲜果路线的计量或水箱平衡供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_route_utility_records`
@@ -148,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：路线分表读数或场址电力的有记录分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_route_utility_records`
@@ -173,13 +173,15 @@ sync_with: pcr.en-US.md
 
 记录机械榨汁与筛滤或精制之后、进入调配或保藏之前的实测果汁质量。
 
+原始记录基准　每 kg 验收鲜葡萄柚及每 1 kg 参考葡萄柚汁。
+
 - 选定流：Grapefruit juice, intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：榨汁过程交接点实测中间体果汁质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收鲜葡萄柚及每 1 kg 参考葡萄柚汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_route_mass_records`
 
@@ -187,13 +189,15 @@ sync_with: pcr.en-US.md
 
 仅在精油以有记录用途或市场离开过程时作为共产品记录，否则按实际废物处理记录。
 
+原始记录基准　每 kg 验收鲜葡萄柚。
+
 - 选定流：Grapefruit essential oil
 - 流属性/单位：Mass / kg
 - 数量规则：作为共产品离开榨汁过程的实测回收精油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收鲜葡萄柚
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_route_mass_records`
 
@@ -201,13 +205,15 @@ sync_with: pcr.en-US.md
 
 仅在有记录下游用途使其成为共产品时，将分离柑橘固体记作产品输出，并声明材料状态和去向。
 
+原始记录基准　每 kg 验收鲜葡萄柚。
+
 - 选定流：Grapefruit peel, pulp, and seeds for further use
 - 流属性/单位：Mass / kg
 - 数量规则：发运继续利用的实测残余物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收鲜葡萄柚
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_route_mass_records`
 
@@ -217,13 +223,15 @@ sync_with: pcr.en-US.md
 
 按去向记录不具共产品功能的拒收鲜果、果皮、果肉、种子及其他有机固体。
 
+原始记录基准　每 kg 验收鲜葡萄柚及每 1 kg 参考葡萄柚汁。
+
 - 选定流：Citrus processing organic waste
 - 流属性/单位：Mass / kg
 - 数量规则：按目的地与处理路线实测的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收鲜葡萄柚及每 1 kg 参考葡萄柚汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_route_mass_records`
 - 数量范围：暂定柑橘固体质量平衡筛选
@@ -244,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至鲜果路线的实测或水量平衡废水质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site_water_effluent_records`
@@ -274,7 +282,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按浓缩状态和供应商批次实测的投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_batch_records`
@@ -296,7 +304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次计量或配方记录的加水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_batch_records`
@@ -318,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各物质的配方或领料记录质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_batch_records`
@@ -332,7 +340,7 @@ sync_with: pcr.en-US.md
 - 数量规则：路线分表读数或场址电力的有记录分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_utility_records`
@@ -357,13 +365,15 @@ sync_with: pcr.en-US.md
 
 记录转入保藏过程的实测配方产出，以及可溶性固形物、温度和路线份额。
 
+原始记录基准　每 1 kg 参考葡萄柚汁。
+
 - 选定流：Grapefruit juice, blended intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：调配过程交接点实测批次产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_batch_records`
 
@@ -378,7 +388,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至调配批次的实测或质量平衡损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_reconstitution_batch_records`
@@ -408,7 +418,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从榨汁和/或调配转入的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_gate_batch_records`
@@ -422,7 +432,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量载能体用量或有记录设备能量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stabilisation_utility_records`
@@ -444,7 +454,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程分表读数或场址电力的有记录分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stabilisation_utility_records`
@@ -466,7 +476,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和组件的包装领用记录减退回未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_factory_gate_batch_records`
@@ -491,12 +501,14 @@ sync_with: pcr.en-US.md
 
 这是在已声明保藏和出厂准备后，于加工场址门口放行的成品葡萄柚汁净质量。
 
+产出计量　固定输出 1 kg 葡萄柚汁净质量，不含包装。
+
 - 选定流：葡萄柚汁 `796385da-cb79-4275-8087-13bc9656ff65`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定输出 1 kg 葡萄柚汁净质量，不含包装
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -511,7 +523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物质量或经核对的批次质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_gate_batch_records`
@@ -535,7 +547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据设备维护和生产记录分配的年度或生产期制冷剂损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site_environmental_records`
@@ -555,7 +567,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至代表性生产的计量 CIP 与卫生用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_water_effluent_records`
@@ -577,7 +589,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按化学品的领料、加药或罐体平衡质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_water_effluent_records`
@@ -599,7 +611,7 @@ sync_with: pcr.en-US.md
 - 数量规则：服务分表读数或分配至代表性生产的有记录电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_service_utility_records`
@@ -631,7 +643,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至代表性生产的废水流量计总量或有记录场址水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_site_water_effluent_records`
@@ -653,7 +665,7 @@ sync_with: pcr.en-US.md
 - 数量规则：带水分基准和去向的实测残余物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考葡萄柚汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_environmental_records`
@@ -676,15 +688,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fresh_route_mass_records` | `fresh_fruit_extraction` | 鲜果、果汁中间体、精油、可利用残余物及废物质量 | 地磅、批次票、罐位、发运记录 | lot_id; timestamp; accepted_fruit_mass_kg; rejected_fruit_mass_kg; juice_intermediate_mass_kg; oil_mass_kg; usable_residue_mass_kg; waste_mass_kg; moisture_basis; destination | 按生产批次核对校准秤、罐体计量及发运记录。 | kg | 每批或每班 | 完整代表性生产期间 | 所有受控鲜果生产线 | 按批次与路线求和，归一化至参考产品净质量，并分开共产品与废物去向。 | 秤校准；批次核对；签署的发运或废物记录 |
-| `cp_fresh_route_utility_records` | `fresh_fruit_extraction` | 水和电力 | 计量表、账单、设备日志 | meter_id; opening_reading; closing_reading; timestamp; route_runtime; production_mass_kg; allocation_driver | 使用路线分表；无分表时核对场址总量，仅用有记录因果驱动因子分配剩余量。 | kg 水；kWh | 计量间隔及各生产期 | 完整代表性生产期间 | 所有受控鲜果生产线 | 扣除经核实非生产用量，分配至路线并归一化。 | 计量表校准；账单核对；分配工作表 |
-| `cp_reconstitution_batch_records` | `reconstitution_blending` | 葡萄柚衍生输入、水、配料、中间体产出及损失 | 配方、批记录、罐表、实验室结果 | batch_id; input_id; supplier; origin; concentration_state; input_mass_kg; water_mass_kg; ingredient_mass_kg; output_mass_kg; brix_20c; temperature; loss_mass_kg | 每批核对领料、校准罐表或秤读数及可溶性固形物结果。 | kg；°Brix | 每批 | 完整代表性生产期间 | 所有受控调配线 | 按配方与路线份额汇总，计算质量平衡并归一化。 | 批准配方；仪器校准；批次放行记录 |
-| `cp_reconstitution_utility_records` | `reconstitution_blending` | 电力及其他路线公用工程 | 计量表与设备运行日志 | meter_id; opening_reading; closing_reading; runtime; rated_load; batch_id; output_mass_kg | 优先分表；否则使用经验证运行时间与负荷分配剩余量。 | kWh | 计量间隔及各批次生产期 | 完整代表性生产期间 | 所有受控调配线 | 将路线公用工程分配至批次并归一化。 | 计量表校准；运行日志；计算工作表 |
-| `cp_factory_gate_batch_records` | `stabilisation_factory_gate` | 果汁输入、成品输出、包装及产品或包装损失 | 批记录、灌装计数、包装清单、秤、仓库放行 | batch_id; input_mass_kg; finished_net_mass_kg; package_component; package_mass_kg; rejected_product_mass_kg; packaging_scrap_mass_kg; preservation_method; storage_state | 核对过程转移、灌装或秤记录、包装领用、拒收及仓库放行。 | kg | 每批或每班 | 完整代表性生产期间 | 所有受控保藏与灌装线 | 汇总放行净产品，包装与损失分别归一化至参考产品。 | 秤与灌装机校准；包装库存核对；放行记录 |
-| `cp_stabilisation_utility_records` | `stabilisation_factory_gate` | 热能、电力、冷却及制冷 | 计量表、燃料或蒸汽账单、设备日志 | carrier_id; quantity; unit; energy_content; meter_reading; runtime; preservation_method; product_mass_kg | 使用过程分表，或用有记录换算因子核对载能体账单与设备记录。 | kWh；MJ；载能体特定单位 | 计量间隔及各生产期 | 完整代表性生产期间 | 所有受控保藏、冷却、灌装及贮存设备 | 分开载能体，分配至代表性操作并归一化。 | 计量表校准；账单；能量换算记录 |
-| `cp_site_water_effluent_records` | `site_services_effluent` | 清洗水、清洗化学品及废水 | 水表、加药日志、废水表、实验室样品 | meter_id; water_source; water_mass_kg; chemical_id; chemical_mass_kg; effluent_mass_kg; COD; BOD; TSS; pH; discharge_destination; sampling_time | 核对进水、回用、产品用水、蒸发及废水表，并保留加药和代表性废水分析。 | kg；适用时 mg/L | 每次清洗或计量间隔；依许可或场址计划采样 | 完整代表性生产期间 | 所有受控过程与废水系统 | 仅用有记录驱动因子分配剩余共享服务并归一化。 | 计量表校准；加药记录；实验室报告；水量平衡 |
-| `cp_site_service_utility_records` | `site_services_effluent` | 共享场址服务的电力与其他公用工程 | 分表、账单、设备日志 | meter_id; quantity; unit; runtime; service_area; production_mass_kg; allocation_driver | 尽可能分表；否则核对场址总量并按因果关系分配剩余服务用量。 | kWh；MJ；载能体特定单位 | 计量间隔 | 完整代表性生产期间 | 所有相关受控场址服务 | 移除已单独计量产品过程用量，分配剩余量并归一化。 | 计量表校准；账单核对；分配工作表 |
-| `cp_site_environmental_records` | `site_services_effluent` | 制冷剂损失、处理残余物及直接释放 | 制冷剂维护日志、残余物票据、许可监测、排放计算 | substance_id; opening_inventory; purchases; closing_inventory; recovered_mass; emitted_mass; residue_mass; moisture_basis; destination; monitoring_result; factor_source | 使用逐物质库存平衡、校准计量或应用于采集活动数据的批准因子。 | kg；释放特定单位 | 每次维护及报告期 | 完整代表性生产期间 | 所有受控制冷与处理系统 | 逐物质或残余物计算并归一化。 | 维护证书；库存核对；实验室或许可记录；因子引用 |
+| `cp_fresh_route_mass_records` | `fresh_fruit_extraction` | 鲜果、果汁中间体、精油、可利用残余物及废物质量 | 地磅、批次票、罐位、发运记录 | lot_id; timestamp; accepted_fruit_mass_kg; rejected_fruit_mass_kg; juice_intermediate_mass_kg; oil_mass_kg; usable_residue_mass_kg; waste_mass_kg; moisture_basis; destination | 按生产批次核对校准秤、罐体计量及发运记录。按批次与路线求和，归一化至参考产品净质量，并分开共产品与废物去向。 | kg | 每批或每班 | 完整代表性生产期间 | 所有受控鲜果生产线 | 每 1 kg 参考流 | 秤校准；批次核对；签署的发运或废物记录 |
+| `cp_fresh_route_utility_records` | `fresh_fruit_extraction` | 水和电力 | 计量表、账单、设备日志 | meter_id; opening_reading; closing_reading; timestamp; route_runtime; production_mass_kg; allocation_driver | 使用路线分表；无分表时核对场址总量，仅用有记录因果驱动因子分配剩余量。扣除经核实非生产用量，分配至路线并归一化。 | kg 水；kWh | 计量间隔及各生产期 | 完整代表性生产期间 | 所有受控鲜果生产线 | 每 1 kg 参考流 | 计量表校准；账单核对；分配工作表 |
+| `cp_reconstitution_batch_records` | `reconstitution_blending` | 葡萄柚衍生输入、水、配料、中间体产出及损失 | 配方、批记录、罐表、实验室结果 | batch_id; input_id; supplier; origin; concentration_state; input_mass_kg; water_mass_kg; ingredient_mass_kg; output_mass_kg; brix_20c; temperature; loss_mass_kg | 每批核对领料、校准罐表或秤读数及可溶性固形物结果。按配方与路线份额汇总，计算质量平衡并归一化。 | kg；°Brix | 每批 | 完整代表性生产期间 | 所有受控调配线 | 每 1 kg 参考流 | 批准配方；仪器校准；批次放行记录 |
+| `cp_reconstitution_utility_records` | `reconstitution_blending` | 电力及其他路线公用工程 | 计量表与设备运行日志 | meter_id; opening_reading; closing_reading; runtime; rated_load; batch_id; output_mass_kg | 优先分表；否则使用经验证运行时间与负荷分配剩余量。将路线公用工程分配至批次并归一化。 | kWh | 计量间隔及各批次生产期 | 完整代表性生产期间 | 所有受控调配线 | 每 1 kg 参考流 | 计量表校准；运行日志；计算工作表 |
+| `cp_factory_gate_batch_records` | `stabilisation_factory_gate` | 果汁输入、成品输出、包装及产品或包装损失 | 批记录、灌装计数、包装清单、秤、仓库放行 | batch_id; input_mass_kg; finished_net_mass_kg; package_component; package_mass_kg; rejected_product_mass_kg; packaging_scrap_mass_kg; preservation_method; storage_state | 核对过程转移、灌装或秤记录、包装领用、拒收及仓库放行。汇总放行净产品，包装与损失分别归一化至参考产品。 | kg | 每批或每班 | 完整代表性生产期间 | 所有受控保藏与灌装线 | 每 1 kg 参考流 | 秤与灌装机校准；包装库存核对；放行记录 |
+| `cp_stabilisation_utility_records` | `stabilisation_factory_gate` | 热能、电力、冷却及制冷 | 计量表、燃料或蒸汽账单、设备日志 | carrier_id; quantity; unit; energy_content; meter_reading; runtime; preservation_method; product_mass_kg | 使用过程分表，或用有记录换算因子核对载能体账单与设备记录。分开载能体，分配至代表性操作并归一化。 | kWh；MJ；载能体特定单位 | 计量间隔及各生产期 | 完整代表性生产期间 | 所有受控保藏、冷却、灌装及贮存设备 | 每 1 kg 参考流 | 计量表校准；账单；能量换算记录 |
+| `cp_site_water_effluent_records` | `site_services_effluent` | 清洗水、清洗化学品及废水 | 水表、加药日志、废水表、实验室样品 | meter_id; water_source; water_mass_kg; chemical_id; chemical_mass_kg; effluent_mass_kg; COD; BOD; TSS; pH; discharge_destination; sampling_time | 核对进水、回用、产品用水、蒸发及废水表，并保留加药和代表性废水分析。仅用有记录驱动因子分配剩余共享服务并归一化。 | kg；适用时 mg/L | 每次清洗或计量间隔；依许可或场址计划采样 | 完整代表性生产期间 | 所有受控过程与废水系统 | 每 1 kg 参考流 | 计量表校准；加药记录；实验室报告；水量平衡 |
+| `cp_site_service_utility_records` | `site_services_effluent` | 共享场址服务的电力与其他公用工程 | 分表、账单、设备日志 | meter_id; quantity; unit; runtime; service_area; production_mass_kg; allocation_driver | 尽可能分表；否则核对场址总量并按因果关系分配剩余服务用量。移除已单独计量产品过程用量，分配剩余量并归一化。 | kWh；MJ；载能体特定单位 | 计量间隔 | 完整代表性生产期间 | 所有相关受控场址服务 | 每 1 kg 参考流 | 计量表校准；账单核对；分配工作表 |
+| `cp_site_environmental_records` | `site_services_effluent` | 制冷剂损失、处理残余物及直接释放 | 制冷剂维护日志、残余物票据、许可监测、排放计算 | substance_id; opening_inventory; purchases; closing_inventory; recovered_mass; emitted_mass; residue_mass; moisture_basis; destination; monitoring_result; factor_source | 使用逐物质库存平衡、校准计量或应用于采集活动数据的批准因子。逐物质或残余物计算并归一化。 | kg；释放特定单位 | 每次维护及报告期 | 完整代表性生产期间 | 所有受控制冷与处理系统 | 每 1 kg 参考流 | 维护证书；库存核对；实验室或许可记录；因子引用 |
 
 ### 计算规则
 
@@ -695,6 +707,7 @@ sync_with: pcr.en-US.md
 | `calc_route_mass_balance` | 各路线及生产批次 | 质量平衡差 = 实测输入总质量 - 实测产品、共产品、废物及释放输出总质量；应调查差异而非强制归零 | 全部实测质量输入与输出；水分和浓缩状态 | 已披露差异与核对状态 |  |
 | `calc_reconstitution_brix_check` | 复原葡萄柚汁 | 将 20 °C 下修正折光可溶性固形物与 Codex 10.0 °Brix 下限及已声明更严格市场规则比较 | 修正结果；测量温度和修正；适用阈值 | 通过/不通过、实测值与引用阈值 | `codex-cxs-247-2005`; `us-21-cfr-146-132` |
 | `calc_allocation_factor` | 剩余多功能负荷 | 输出 i 分配因子 = 输出 i 的有记录驱动因子 / 所有共产品同类驱动因子之和；仅在第 7 节层级后使用 | 同一驱动因子的输出数量或价值；细分评估 | 各输出的已披露分配因子 | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -35,11 +35,11 @@ The data producer shall apply the product standard and legal requirements valid 
 | How much | 1 kg |
 | How well | A released, conforming batch with the required product and market qualifiers disclosed |
 | How long or cycle | The facility reporting period used to construct the production-weighted dataset; no use-phase service duration is included |
-| reference_flow_link | motor_gasoline_ref |
+| reference_flow_link | `motor_gasoline_ref` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Gasoline `e6677cd5-b574-4e00-a3bd-c373ac796135` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -110,7 +110,7 @@ Record each crude oil, condensate, unfinished oil and purchased intermediate str
 - Amount rule: measured receipt mass adjusted for documented inventory transfers and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_separation_records`
@@ -125,7 +125,7 @@ Record make-up water, demulsifiers, caustic and other chemicals delivered specif
 - Amount rule: metered, invoiced or stock-reconciled consumption by material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_separation_records`
@@ -147,13 +147,15 @@ No elementary input is prescribed separately from the selected upstream product 
 
 Record measured transfers of naphtha and other fractions from primary separation to conversion, treating, blending, fuel or co-product routes.
 
+Source basis — per process output and reconciled to the facility reporting period.
+
 - Selected flow: Refinery intermediate streams, separated by stream identity
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from calibrated transfer meters and tank inventory changes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per process output and reconciled to the facility reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_separation_records`
 - Sources: `epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015`
@@ -169,7 +171,7 @@ Record residues leaving separation for onsite or offsite treatment without netti
 - Amount rule: measured transfer quantity with composition or dry-matter basis retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_separation_records`
@@ -186,7 +188,7 @@ Create one exchange per measured or calculated pollutant released directly from 
 - Amount rule: monitored release or regulator-approved calculation based on operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_separation_records`
@@ -202,13 +204,15 @@ Create one exchange per measured or calculated pollutant released directly from 
 
 Record each internal or purchased feed stream entering the route-specific conversion and treating units used for the gasoline blend.
 
+Source basis — per unit output and facility reporting period.
+
 - Selected flow: Refinery intermediate feed streams, separated by unit and stream identity
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled across unit boundaries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per unit output and facility reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015`
@@ -217,13 +221,15 @@ Record each internal or purchased feed stream entering the route-specific conver
 
 Record purchased and internally supplied hydrogen, catalyst make-up, caustic, amines, solvents and other process chemicals by consuming unit.
 
+Source basis — per unit output and normalized to 1 kg finished motor gasoline.
+
 - Selected flow: Hydrogen, catalysts and treating chemicals, recorded as separate product flows
 - Flow property / unit: Mass / kg
 - Amount rule: meter, invoice, batch-charge or catalyst-inventory consumption attributable to the included units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per unit output and normalized to 1 kg finished motor gasoline
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `eu-jrc-ref-bref-2015`
@@ -244,13 +250,15 @@ No elementary input is prescribed separately from the selected upstream and util
 
 Record each route-specific gasoline component transferred to final blending, retaining its unit of origin and measured properties.
 
+Source basis — per unit output and normalized to 1 kg finished motor gasoline.
+
 - Selected flow: Treated gasoline-range blend components
 - Flow property / unit: Mass / kg
 - Amount rule: measured net component production after unit recycle and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per unit output and normalized to 1 kg finished motor gasoline
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015`
@@ -259,13 +267,15 @@ Record each route-specific gasoline component transferred to final blending, ret
 
 Record LPG, refinery gas, sulfur-bearing streams, coke and other co-products separately, identifying internal consumption and external sale without double counting.
 
+Source basis — per unit output and facility reporting period.
+
 - Selected flow: Unit-specific refinery co-products and internal fuels
 - Flow property / unit: Mass or energy with documented conversion / kg or MJ
 - Amount rule: measured net output by destination and inventory state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per unit output and facility reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `eu-jrc-ref-bref-2015`
@@ -281,7 +291,7 @@ Record spent catalyst, catalyst fines, filter solids and unit residues by treatm
 - Amount rule: weighed shipment or inventory-change quantity on a stated wet or dry basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
@@ -298,7 +308,7 @@ Create species-specific exchanges for direct releases from process heaters, crac
 - Amount rule: continuous monitoring, stack test, mass balance or regulator-approved calculation from operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conversion_treating_records`
@@ -319,7 +329,7 @@ Record purchased electricity and steam, refinery fuels, natural gas, make-up wat
 - Amount rule: metered or invoiced quantity assigned to included operations using the declared utility-allocation driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities_environment_records`
@@ -331,13 +341,15 @@ Record purchased electricity and steam, refinery fuels, natural gas, make-up wat
 
 Record wastewater, oily sludge, spent caustic and other residuals transferred from included foreground units to shared onsite treatment.
 
+Source basis — per facility reporting period and allocated to 1 kg finished motor gasoline.
+
 - Selected flow: Refinery wastewater and treatment feed wastes, separated by source and type
 - Flow property / unit: Volume and mass with composition / m3 and kg
 - Amount rule: measured transfer quantity reconciled to treatment-plant influent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per facility reporting period and allocated to 1 kg finished motor gasoline
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_environment_records`
 - Sources: `eu-jrc-ref-bref-2015`
@@ -354,13 +366,15 @@ No elementary input is prescribed separately from water-withdrawal flows selecte
 
 Record internally generated steam, electricity and hydrogen delivered to included units and recovered sulfur or other saleable treatment products by destination.
 
+Source basis — per service output and facility reporting period.
+
 - Selected flow: Steam, electricity, hydrogen and recovered products as separate product flows
 - Flow property / unit: Energy or mass / MJ, kWh or kg
 - Amount rule: metered output less documented distribution loss, separated by receiving unit or allocation pool
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per service output and facility reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities_environment_records`
 - Sources: `eu-jrc-ref-bref-2015`
@@ -376,7 +390,7 @@ Record wastewater-treatment sludge, sulfur-recovery residues, spent sorbent and 
 - Amount rule: weighed shipment or inventory-change quantity on a declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_environment_records`
@@ -393,7 +407,7 @@ Create species-specific exchanges for combustion, hydrogen production, flaring, 
 - Amount rule: monitored release or calculation from fuel, flare, influent, effluent and operating records using the approved site method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities_environment_records`
@@ -409,12 +423,14 @@ Create species-specific exchanges for combustion, hydrogen production, flaring, 
 
 Record every component entering the finished blend, including its source unit or supplier, fossil or biogenic status, measured quantity and relevant quality properties.
 
+Source basis — per released finished batch and normalized to 1 kg finished motor gasoline.
+
 - Selected flow: Gasoline blend components, oxygenates and additives as separate product flows
 - Flow property / unit: Mass / kg, retaining required volume-fraction records
 - Amount rule: measured batch charge corrected for inventory and transfer differences
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per released finished batch and normalized to 1 kg finished motor gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_certification_records`
@@ -424,12 +440,14 @@ Record every component entering the finished blend, including its source unit or
 
 Record purchased motor gasoline, returned batch material or internal rework as a separate same-category input and link it to the upstream or prior-batch dataset selected under the recursive-input rule.
 
+Source basis — per released finished batch and normalized to 1 kg finished motor gasoline.
+
 - Selected flow: Gasoline `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured input mass by supplier or prior-batch identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per released finished batch and normalized to 1 kg finished motor gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_certification_records`
@@ -451,12 +469,14 @@ No elementary input is prescribed separately from upstream datasets.
 
 Record only batches that pass the applicable specification and facility release decision; nonconforming material remains rework or off-spec stock.
 
+Source basis — per released batch and normalized to 1 kg finished motor gasoline.
+
 - Selected flow: Gasoline `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: released batch mass calculated from certified volume and batch density or measured directly by mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per released batch and normalized to 1 kg finished motor gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_blending_certification_records`
@@ -473,7 +493,7 @@ Record nonconforming batches, slops and residues by actual destination; material
 - Amount rule: measured quantity from batch disposition and tank reconciliation records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_certification_records`
@@ -490,7 +510,7 @@ Record species-specific evaporative, vent and spill-related releases that cross 
 - Amount rule: monitored or mass-balance release calculated from batch and control-system records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_blending_certification_records`
@@ -506,12 +526,14 @@ Record species-specific evaporative, vent and spill-related releases that cross 
 
 Record released gasoline received from blending by batch and grade, using the same density and temperature basis as the dispatch reconciliation.
 
+Source basis — per storage period and normalized to 1 kg dispatched motor gasoline.
+
 - Selected flow: Gasoline `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: transfer mass from certified batch records and storage-tank receipts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per storage period and normalized to 1 kg dispatched motor gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -533,12 +555,14 @@ No elementary input is prescribed separately from upstream datasets.
 
 This is the quantitative reference output. Measure net conforming gasoline transferred across the declared gate after accounting for returns and documented inventory changes.
 
+Output measurement — measured net dispatch mass; normalize the completed dataset to exactly 1 kg.
+
 - Selected flow: Gasoline `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net dispatch mass; normalize the completed dataset to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -555,7 +579,7 @@ Record storage and loading residues by actual recovery, rework, treatment or dis
 - Amount rule: measured removal or recovery quantity with moisture and hydrocarbon content retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -572,7 +596,7 @@ Record species-specific breathing, working, transfer and loading releases after 
 - Amount rule: monitored or approved tank/loading calculation using actual throughput, controls and operating conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished motor gasoline dispatched at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_dispatch_records`
@@ -595,11 +619,11 @@ Record species-specific breathing, working, transfer and loading releases after 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_separation_records` | `feedstock_separation` | feedstock receipts, separated streams, desalting inputs, residues and direct releases | calibrated meters; tank gauges; invoices; laboratory assays; operating and emissions records | timestamp; material/stream id; supplier/origin; mass or volume; density and temperature; water/sulfur or other relevant assay; opening/closing inventory; destination; meter id; uncertainty; pollutant and monitoring basis | reconcile receipts, unit transfers, tank inventories, residues and monitored releases by stream and reporting period | kg; m3; kg pollutant | continuous or per transfer, batch and reporting period | complete foreground reporting period, including startup, shutdown and abnormal events | all included receipt, desalting and primary-separation units | sum measured quantities, convert volume with batch density, reconcile inventory change, then normalize after allocation | meter calibration; laboratory method; invoice/tank reconciliation; data-gap and abnormal-event log |
-| `cp_conversion_treating_records` | `conversion_treating` | conversion feeds, auxiliaries, components, co-products, spent materials and direct releases | unit meters; production logs; catalyst and chemical inventory; laboratory assays; continuous monitors and approved calculations | unit id; route; feed/output stream; mass; energy; hydrogen; catalyst/chemical charge; recycle; inventory change; operating hours; pollutant; monitoring method; control status | reconcile each included unit before aggregation and retain route-specific transfers and emissions | kg; MJ; kWh; kg pollutant | continuous, batch charge and reporting period | complete foreground reporting period with downtime and abnormal operation | every included conversion and treating unit | calculate net unit outputs and direct releases, then assign or allocate them with the declared driver | meter calibration; assay; catalyst inventory; CEMS/stack-test record; unit mass-and-energy balance |
-| `cp_utilities_environment_records` | `utilities_environment` | purchased and onsite utilities, environmental-treatment loads, recovered products, residuals and releases | utility meters; fuel analyses; invoices; flare logs; hydrogen/steam/power balances; wastewater and waste records | service id; source; meter; quantity; energy basis; receiving unit; influent/effluent quantity and composition; flare flow/composition; waste mass/moisture; recovered-product mass | reconcile generated, purchased, distributed, exported and lost services; reconcile treatment influent and outputs | MJ; kWh; kg; m3; kg pollutant | continuous/monthly and reporting period | same period as production, including abnormal operation | all shared utility and environmental-control systems serving included processes | assign direct metered services first; allocate remaining shared service by declared causal driver | calibrated meters; fuel analysis; treatment laboratory data; flare and waste manifests; allocation reconciliation |
-| `cp_blending_certification_records` | `blending_certification` | blend components, same-category inputs, released batches, off-spec material and blending releases | batch tickets; blend-control system; tank gauges; component certificates; accredited or approved laboratory tests; release/disposition records | batch id; component id/source; fossil/biogenic status; mass/volume; density/temperature; octane; sulfur; benzene; oxygenate; volatility/RVP; distillation; grade; specification; release status; rework destination | retain one component and quality record set per batch and reconcile blend inputs to released, rework and loss quantities | kg; m3; property-specific units | each component transfer and finished batch | every released and nonconforming batch in the reporting period | all finished-gasoline blend tanks and certification points | calculate component fractions and batch mass; aggregate only conforming released batches to the declared grade mix | calibration; certificate of analysis; laboratory method; chain of custody; signed release/disposition record |
-| `cp_storage_dispatch_records` | `storage_dispatch` | finished-gasoline receipts, inventories, dispatch, returns, residues and releases | custody-transfer meters; tank gauges; dispatch tickets; vapor-control records; spill and residue records | batch/grade; tank; opening/closing stock; receipts; dispatch; returns; density/temperature; meter id; destination; vapor-control status; residue or spill disposition | reconcile each tank and grade on one mass basis before summing net refinery-gate dispatch | kg; m3; kg pollutant | each transfer and reporting period | complete foreground reporting period | all finished-product tanks and dispatch points inside the declared gate | receipts + opening stock - closing stock - net dispatch - documented transfers = reconciled loss or unexplained difference; calculate emissions separately | custody-transfer calibration; tank table; dispatch document; vapor-control operation; variance investigation |
+| `cp_feedstock_separation_records` | `feedstock_separation` | feedstock receipts, separated streams, desalting inputs, residues and direct releases | calibrated meters; tank gauges; invoices; laboratory assays; operating and emissions records | timestamp; material/stream id; supplier/origin; mass or volume; density and temperature; water/sulfur or other relevant assay; opening/closing inventory; destination; meter id; uncertainty; pollutant and monitoring basis | reconcile receipts, unit transfers, tank inventories, residues and monitored releases by stream and reporting period. sum measured quantities, convert volume with batch density, reconcile inventory change, then normalize after allocation | kg; m3; kg pollutant | continuous or per transfer, batch and reporting period | complete foreground reporting period, including startup, shutdown and abnormal events | all included receipt, desalting and primary-separation units | per 1 kg reference flow | meter calibration; laboratory method; invoice/tank reconciliation; data-gap and abnormal-event log |
+| `cp_conversion_treating_records` | `conversion_treating` | conversion feeds, auxiliaries, components, co-products, spent materials and direct releases | unit meters; production logs; catalyst and chemical inventory; laboratory assays; continuous monitors and approved calculations | unit id; route; feed/output stream; mass; energy; hydrogen; catalyst/chemical charge; recycle; inventory change; operating hours; pollutant; monitoring method; control status | reconcile each included unit before aggregation and retain route-specific transfers and emissions. calculate net unit outputs and direct releases, then assign or allocate them with the declared driver | kg; MJ; kWh; kg pollutant | continuous, batch charge and reporting period | complete foreground reporting period with downtime and abnormal operation | every included conversion and treating unit | per 1 kg reference flow | meter calibration; assay; catalyst inventory; CEMS/stack-test record; unit mass-and-energy balance |
+| `cp_utilities_environment_records` | `utilities_environment` | purchased and onsite utilities, environmental-treatment loads, recovered products, residuals and releases | utility meters; fuel analyses; invoices; flare logs; hydrogen/steam/power balances; wastewater and waste records | service id; source; meter; quantity; energy basis; receiving unit; influent/effluent quantity and composition; flare flow/composition; waste mass/moisture; recovered-product mass | reconcile generated, purchased, distributed, exported and lost services; reconcile treatment influent and outputs. assign direct metered services first; allocate remaining shared service by declared causal driver | MJ; kWh; kg; m3; kg pollutant | continuous/monthly and reporting period | same period as production, including abnormal operation | all shared utility and environmental-control systems serving included processes | per 1 kg reference flow | calibrated meters; fuel analysis; treatment laboratory data; flare and waste manifests; allocation reconciliation |
+| `cp_blending_certification_records` | `blending_certification` | blend components, same-category inputs, released batches, off-spec material and blending releases | batch tickets; blend-control system; tank gauges; component certificates; accredited or approved laboratory tests; release/disposition records | batch id; component id/source; fossil/biogenic status; mass/volume; density/temperature; octane; sulfur; benzene; oxygenate; volatility/RVP; distillation; grade; specification; release status; rework destination | retain one component and quality record set per batch and reconcile blend inputs to released, rework and loss quantities. calculate component fractions and batch mass; aggregate only conforming released batches to the declared grade mix | kg; m3; property-specific units | each component transfer and finished batch | every released and nonconforming batch in the reporting period | all finished-gasoline blend tanks and certification points | per 1 kg reference flow | calibration; certificate of analysis; laboratory method; chain of custody; signed release/disposition record |
+| `cp_storage_dispatch_records` | `storage_dispatch` | finished-gasoline receipts, inventories, dispatch, returns, residues and releases | custody-transfer meters; tank gauges; dispatch tickets; vapor-control records; spill and residue records | batch/grade; tank; opening/closing stock; receipts; dispatch; returns; density/temperature; meter id; destination; vapor-control status; residue or spill disposition | reconcile each tank and grade on one mass basis before summing net refinery-gate dispatch. receipts + opening stock - closing stock - net dispatch - documented transfers = reconciled loss or unexplained difference; calculate emissions separately | kg; m3; kg pollutant | each transfer and reporting period | complete foreground reporting period | all finished-product tanks and dispatch points inside the declared gate | per 1 kg reference flow | custody-transfer calibration; tank table; dispatch document; vapor-control operation; variance investigation |
 
 ### Calculation Rules
 
@@ -611,6 +635,7 @@ Record species-specific breathing, working, transfer and loading releases after 
 | `calc_allocation_factor` | shared unit or refinery burden | allocation factor = selected causal or physical driver for gasoline divided by the same driver summed over all co-products; factors across the pool shall sum to 1 within rounding tolerance | metered drivers; product energy or other physical relation; co-product set | burden-allocation factors | `iso-14044-2006`; `argonne-refinery-allocation-2003` |
 | `calc_reference_normalization` | completed foreground inventory | normalized amount = allocated reporting-period amount divided by net kg of conforming motor gasoline dispatched at the declared gate | allocated inventory; reference dispatch mass | inventory amount per 1 kg reference flow | `eu-pef-method-2021` |
 | `calc_storage_reconciliation` | finished-product tankage and dispatch | reconcile receipts, dispatch, returns and inventory change first; classify only supported releases as emissions or wastes and retain unexplained variance as a data-quality finding | tank and custody-transfer records; spill, vapor and residue records | net dispatch, supported loss flows and unexplained variance | `eu-jrc-ref-bref-2015` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

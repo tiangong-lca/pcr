@@ -35,11 +35,11 @@ Whey powder, acid whey powder, whey protein concentrate or isolate sold as a dry
 | How much | 1 kg wet product at the declared plant gate |
 | How well | meets the declared sweet/acid identity, source-process specification, solids and composition basis, pH or acidity, microbiological or commercial specification, and treatment state |
 | How long or cycle | one production batch or reporting-period output, normalized to 1 kg dispatched product |
-| reference_flow_link | reference product output `whey_reference_product` from `storage_and_dispatch` |
+| reference_flow_link | `whey_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Whey `7ee9083e-5a51-476e-b96f-1501752e169a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Whey powder, acid whey powder, whey protein concentrate or isolate sold as a dry
 | Required qualifiers | sweet or acid whey; originating dairy product and animal species; raw, clarified, pasteurised, cooled, or concentrated state; total solids or dry matter; protein, fat, lactose, ash or mineral basis when available; pH or titratable acidity; temperature; bulk or packaging form; manufacturing geography; plant gate; allocation treatment of upstream shared dairy operations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — reference product output `whey_reference_product` from `storage_and_dispatch`
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record the wet whey entering the foreground system, including origin, sweet/acid
 - Amount rule: measured wet mass received or transferred into the whey recovery line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_whey_batch_mass_and_composition`
@@ -127,7 +129,7 @@ Record electricity consumed by receipt, pumping, screening, transfer, and initia
 - Amount rule: metered electricity or documented equipment allocation for whey receipt and recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -154,7 +156,7 @@ Calculate the wet intermediate transferred after accounting for retained heel, s
 - Amount rule: measured transfer mass or reconciled batch mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_whey_batch_mass_and_composition`
@@ -175,7 +177,7 @@ Record whey spillage, retained heel, sampling loss, or rejected raw whey that is
 - Amount rule: measured waste-whey mass or reconciled mass-balance difference assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -202,7 +204,7 @@ Record the wet mass and composition of recovered whey entering the included cond
 - Amount rule: measured transfer mass from recovery or receipt tank
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_whey_batch_mass_and_composition`
@@ -221,7 +223,7 @@ Record electricity for clarification, separation, pasteurisation auxiliaries, co
 - Amount rule: metered electricity or documented equipment allocation for included conditioning operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -240,7 +242,7 @@ Record purchased steam crossing the facility boundary for pasteurisation or evap
 - Amount rule: metered steam mass; retain pressure, temperature, condensate return, and enthalpy calculation in the foreground record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -259,7 +261,7 @@ Record purchased hot water used as a thermal utility as a separate carrier from 
 - Amount rule: metered hot-water mass with supply and return temperatures retained for the heat calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -278,7 +280,7 @@ Record natural gas supplied to an on-site boiler or direct heater used for inclu
 - Amount rule: metered gas quantity converted with a documented net calorific value and allocated to conditioning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -297,7 +299,7 @@ Record diesel supplied to an on-site boiler or heater used for included conditio
 - Amount rule: measured diesel issue or tank-stock difference allocated to conditioning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -316,7 +318,7 @@ Record liquefied petroleum gas supplied to an on-site boiler or heater used for 
 - Amount rule: measured LPG issue or tank-stock difference allocated to conditioning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -335,7 +337,7 @@ Record cold or ambient process and cleaning water crossing the process boundary 
 - Amount rule: metered water or validated tank-volume record assigned to included conditioning and cleaning operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_and_materials`
@@ -354,7 +356,7 @@ Record sodium hydroxide supplied to the whey line by product mass and active con
 - Amount rule: inventory issue, dosing-controller, or purchase mass of sodium hydroxide reconciled to included cleaning or disinfection cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_and_materials`
@@ -373,7 +375,7 @@ Record nitric acid supplied to the whey line separately from phosphoric acid and
 - Amount rule: inventory issue, dosing-controller, or purchase mass of nitric acid reconciled to included cleaning or disinfection cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_and_materials`
@@ -392,7 +394,7 @@ Record phosphoric acid supplied to the whey line separately from nitric acid and
 - Amount rule: inventory issue, dosing-controller, or purchase mass of phosphoric acid reconciled to included cleaning or disinfection cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_and_materials`
@@ -411,7 +413,7 @@ Record peracetic acid disinfectant supplied to the whey line by product mass and
 - Amount rule: inventory issue, dosing-controller, or purchase mass of peracetic acid reconciled to included cleaning or disinfection cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_and_materials`
@@ -430,7 +432,7 @@ Record sodium hypochlorite disinfectant only when it is actually supplied to the
 - Amount rule: inventory issue, dosing-controller, or purchase mass of sodium hypochlorite reconciled to included cleaning or disinfection cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_and_materials`
@@ -457,7 +459,7 @@ Record the wet mass, solids, pH or acidity, temperature, and treatment state of 
 - Amount rule: measured conditioned-whey transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_whey_batch_mass_and_composition`
@@ -476,7 +478,7 @@ Record whey cream only when clarification or separation produces a physically se
 - Amount rule: measured wet mass and composition of the separately transferred recovered output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_allocation`
@@ -495,7 +497,7 @@ Record recovered milk fat only when it is a physically separate output distinct 
 - Amount rule: measured wet mass and composition of the separately transferred recovered output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_allocation`
@@ -514,7 +516,7 @@ Record separator fines as a product only when their quantity, quality, use, and 
 - Amount rule: measured wet mass and composition of the separately transferred recovered output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_allocation`
@@ -533,7 +535,7 @@ Record fluid whey permeate only when membrane treatment produces a separate pump
 - Amount rule: measured wet mass and composition of the separately transferred recovered output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_and_allocation`
@@ -554,7 +556,7 @@ Record separately collected evaporator condensate that leaves conditioning for w
 - Amount rule: measured waste-stream mass or volume converted with documented density and assigned to its destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -573,7 +575,7 @@ Record separator fines that lack a documented product destination as one specifi
 - Amount rule: measured waste-stream mass or volume converted with documented density and assigned to its destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -592,7 +594,7 @@ Record spent residue physically removed from filters used in included whey condi
 - Amount rule: measured waste-stream mass or volume converted with documented density and assigned to its destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -611,7 +613,7 @@ Record an off-specification conditioned-whey batch as waste only when it is not 
 - Amount rule: measured waste-stream mass or volume converted with documented density and assigned to its destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -630,7 +632,7 @@ Record the wastewater stream transferred from conditioning and CIP to on-site or
 - Amount rule: measured waste-stream mass or volume converted with documented density and assigned to its destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -651,7 +653,7 @@ Calculate fossil carbon dioxide released from natural gas, diesel, or LPG actual
 - Amount rule: measured release or calculation from actual fuel use with a reviewed substance-specific factor and documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -670,7 +672,7 @@ Record nitrogen monoxide as a separate substance when measured or derived from a
 - Amount rule: measured release or calculation from actual fuel use with a reviewed substance-specific factor and documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -689,7 +691,7 @@ Record nitrogen dioxide as a separate substance when measured or derived from a 
 - Amount rule: measured release or calculation from actual fuel use with a reviewed substance-specific factor and documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -708,7 +710,7 @@ Record sulfur dioxide as a separate substance when measured or calculated from d
 - Amount rule: measured release or calculation from actual fuel use with a reviewed substance-specific factor and documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -733,7 +735,7 @@ Record the mass, composition, temperature, and condition of fluid whey entering 
 - Amount rule: measured transfer mass into final storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_whey_batch_mass_and_composition`
@@ -752,7 +754,7 @@ Record stage-specific electricity for tank agitation, refrigeration, transfer, a
 - Amount rule: metered electricity or documented equipment allocation for storage and dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -771,7 +773,7 @@ Record anhydrous ammonia added to an R717 refrigeration circuit serving included
 - Amount rule: measured refrigerant purchase or inventory balance assigned once to the included refrigeration system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -790,7 +792,7 @@ Record low-density polyethylene packaging film crossing the declared product gat
 - Amount rule: bill-of-materials or issue quantity converted with measured or supplier-documented item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -809,7 +811,7 @@ Record high-density polyethylene packaging container crossing the declared produ
 - Amount rule: bill-of-materials or issue quantity converted with measured or supplier-documented item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -828,7 +830,7 @@ Record paper packaging label crossing the declared product gate without combinin
 - Amount rule: bill-of-materials or issue quantity converted with measured or supplier-documented item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -847,7 +849,7 @@ Record corrugated fibreboard packaging crossing the declared product gate withou
 - Amount rule: bill-of-materials or issue quantity converted with measured or supplier-documented item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -866,7 +868,7 @@ Record steel packaging container crossing the declared product gate without comb
 - Amount rule: bill-of-materials or issue quantity converted with measured or supplier-documented item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -885,7 +887,7 @@ Record aluminium packaging container crossing the declared product gate without 
 - Amount rule: bill-of-materials or issue quantity converted with measured or supplier-documented item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -907,12 +909,14 @@ Record aluminium packaging container crossing the declared product gate without 
 
 This is the reference product; record dispatched wet mass and every required qualifier for the declared fluid whey.
 
+Output measurement — 1 kg conforming wet product at the declared plant gate.
+
 - Selected flow: Whey `7ee9083e-5a51-476e-b96f-1501752e169a`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg conforming wet product at the declared plant gate
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -933,7 +937,7 @@ Record off-specification product, tank heel, samples, spillage, or expired fluid
 - Amount rule: measured loss or reconciled storage-and-dispatch mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -952,7 +956,7 @@ Record low-density polyethylene packaging film scrap generated before dispatch a
 - Amount rule: measured scrap or rejected-item mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -971,7 +975,7 @@ Record rejected high-density polyethylene packaging containers generated before 
 - Amount rule: measured scrap or rejected-item mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -990,7 +994,7 @@ Record paper packaging label scrap generated before dispatch as one material-spe
 - Amount rule: measured scrap or rejected-item mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -1009,7 +1013,7 @@ Record corrugated fibreboard packaging scrap generated before dispatch as one ma
 - Amount rule: measured scrap or rejected-item mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -1028,7 +1032,7 @@ Record rejected steel packaging containers generated before dispatch as one mate
 - Amount rule: measured scrap or rejected-item mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -1047,7 +1051,7 @@ Record rejected aluminium packaging containers generated before dispatch as one 
 - Amount rule: measured scrap or rejected-item mass assigned to its documented destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -1068,7 +1072,7 @@ Record ammonia released from an R717 refrigeration circuit serving included whey
 - Amount rule: measured leak or refrigerant inventory-balance loss assigned once to the included refrigeration system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1093,7 +1097,7 @@ Record electricity attributable to equalisation, pumping, aeration, separation, 
 - Amount rule: metered treatment electricity or documented allocation based on whey-line hydraulic or pollutant load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1114,7 +1118,7 @@ Record the physical wastewater transfer from the conditioning boundary to on-sit
 - Amount rule: measured wastewater mass or volume converted using documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1139,7 +1143,7 @@ Record biogas as a product only when anaerobic treatment produces a measured str
 - Amount rule: measured recovered quantity transferred to its documented use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1158,7 +1162,7 @@ Record recovered water as a product only when its quantity, quality, reuse, and 
 - Amount rule: measured recovered quantity transferred to its documented use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1177,7 +1181,7 @@ Record struvite only when phosphorus recovery produces a physically separate out
 - Amount rule: measured recovered quantity transferred to its documented use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1198,7 +1202,7 @@ Record wastewater-treatment sludge as a distinct wet and, where material, dry-ma
 - Amount rule: measured wet mass or volume converted with documented density; retain dry mass when material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1217,7 +1221,7 @@ Record digestate from anaerobic treatment separately from aerobic sludge and scr
 - Amount rule: measured wet mass or volume converted with documented density; retain dry mass when material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1236,7 +1240,7 @@ Record gross solids physically removed by screens or sieves as one separate wast
 - Amount rule: measured wet mass or volume converted with documented density; retain dry mass when material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1255,7 +1259,7 @@ Record treated wastewater transferred to a sewer or off-site treatment system as
 - Amount rule: measured wet mass or volume converted with documented density; retain dry mass when material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1276,7 +1280,7 @@ Record the treated water mass directly discharged to a receiving surface water b
 - Amount rule: final-effluent volume converted to mass using documented density and normalized to reference product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1295,7 +1299,7 @@ Calculate chemical oxygen demand as one monitored water-emission parameter from 
 - Amount rule: final-effluent volume multiplied by representative COD concentration with documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1314,7 +1318,7 @@ Calculate total nitrogen as one monitored water-emission parameter from final-ef
 - Amount rule: final-effluent volume multiplied by representative TN concentration with documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1333,7 +1337,7 @@ Calculate total phosphorus as one monitored water-emission parameter from final-
 - Amount rule: final-effluent volume multiplied by representative TP concentration with documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1352,7 +1356,7 @@ Calculate total suspended solids as one monitored water-emission parameter from 
 - Amount rule: final-effluent volume multiplied by representative TSS concentration with documented unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming fluid whey dispatched at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_effluent_and_emissions`
@@ -1375,16 +1379,18 @@ Calculate total suspended solids as one monitored water-emission parameter from 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_whey_batch_mass_and_composition` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | whey feedstock, intermediates, product, co-products, and losses | batch, tank, laboratory, and dispatch records | batch/lot id; source process; species; sweet/acid status; timestamp; wet mass; total solids; protein/fat/lactose/ash when available; pH or acidity; temperature; treatment state; destination | calibrated tank, load cell, flow meter, weighbridge, and representative laboratory sampling | kg and declared composition units | each batch, transfer, or dispatch lot | representative continuous 12-month period or complete declared campaign | all included whey lines, tanks, and dispatch points | reconcile opening stock + inputs = outputs + closing stock + losses, then normalize conforming dispatch mass to 1 kg | calibration, sample chain of custody, laboratory method, batch reconciliation, and signed release record |
-| `cp_energy_and_utilities` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | electricity, fuel, steam, heat, refrigeration, and other utilities | meter, invoice, and operating-hour records | meter id; start/end reading; fuel quantity; steam pressure/temperature or enthalpy; equipment hours/load; allocation driver; production mass | dedicated meter preferred; otherwise documented engineering allocation reconciled to facility totals | kWh, MJ, kg fuel, kg steam, or source unit | continuous or each billing period | same period as product output | all included whey equipment and shared utility systems | subtract unrelated loads, allocate documented shared loads, convert with recorded factors, and divide by conforming product kg | meter calibration, invoices, operating logs, conversion factors, and allocation reconciliation |
-| `cp_cleaning_water_and_materials` | liquid_whey_conditioning; storage_and_dispatch | process water, CIP water, cleaning and disinfection products | water meter, CIP recipe, dosing, and purchase/issue records | CIP cycle id; water volume; rinse endpoint; chemical product and active concentration; dose; temperature; line/tank; recovered or discharged quantity | submeter and dosing controller preferred; otherwise validated tank volume and recipe record | kg or m3 water; kg product; active concentration | each cleaning cycle or daily | same period as product output | all included lines, tanks, and loading systems | assign cycles to equipment and product route, reconcile purchases, and normalize to conforming product kg | meter calibration, dosing calibration, CIP logs, conductivity/pH/turbidity endpoint, and purchase reconciliation |
-| `cp_packaging_and_dispatch` | storage_and_dispatch | packaging and dispatched whey | bill of materials, packaging issue, count, loading, and dispatch records | packaging item/material; item mass; count; tare; gross/net product mass; bulk/packaged state; destination; lot id | calibrated scale, item-count reconciliation, and dispatch documentation | kg | each dispatch lot | same period as product output | all included dispatch modes | convert counts to mass, exclude reusable assets unless loss/replacement is attributable, and normalize to dispatched product kg | scale calibration, supplier specification, issue reconciliation, and dispatch record |
-| `cp_waste_effluent_and_emissions` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch; onsite_effluent_management | product loss, residues, wastewater, sludge, direct releases, and treatment outputs | waste transfer, flow-meter, sampling, laboratory, incident, and treatment records | stream id; source process; wet/dry mass; wastewater volume; sample time; concentration; destination; treatment route; recovery output; incident loss | calibrated scales/meters and representative sampling under documented analytical methods | kg, m3, mg/L, or pollutant-specific unit | each transfer and representative sampling event | same period as product output, covering operating and cleaning periods | all included lines and on-site treatment | calculate pollutant mass from flow and concentration, reconcile whey losses with batch balance, and normalize to conforming product kg | calibration, sampling plan, laboratory accreditation or QA, manifests, treatment logs, and mass reconciliation |
-| `cp_coproduct_and_allocation` | liquid_whey_conditioning; onsite_effluent_management; shared upstream dairy operations | co-product identity and allocation | production, composition, sales, transfer, and allocation records | output id; amount; composition/function; destination; price and currency where used; price period/geography; physical relation; subdivision evidence; allocation factor; factor sum | collect process-specific records and document the allocation hierarchy decision | kg, composition units, currency/kg, or physical driver | each allocation period and material route change | same period as shared inventory and outputs | all multifunctional operations linked to the whey dataset | assign direct flows first, calculate reviewed factors for residual shared burdens, and require factors to sum to one within rounding tolerance | signed methodology decision, source records, price or physical-driver evidence, sensitivity result, and factor-sum check |
+| `cp_whey_batch_mass_and_composition` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | whey feedstock, intermediates, product, co-products, and losses | batch, tank, laboratory, and dispatch records | batch/lot id; source process; species; sweet/acid status; timestamp; wet mass; total solids; protein/fat/lactose/ash when available; pH or acidity; temperature; treatment state; destination | calibrated tank, load cell, flow meter, weighbridge, and representative laboratory sampling. reconcile opening stock + inputs = outputs + closing stock + losses, then normalize conforming dispatch mass to 1 kg | kg and declared composition units | each batch, transfer, or dispatch lot | representative continuous 12-month period or complete declared campaign | all included whey lines, tanks, and dispatch points | per 1 kg reference flow | calibration, sample chain of custody, laboratory method, batch reconciliation, and signed release record |
+| `cp_energy_and_utilities` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | electricity, fuel, steam, heat, refrigeration, and other utilities | meter, invoice, and operating-hour records | meter id; start/end reading; fuel quantity; steam pressure/temperature or enthalpy; equipment hours/load; allocation driver; production mass | dedicated meter preferred; otherwise documented engineering allocation reconciled to facility totals. subtract unrelated loads, allocate documented shared loads, convert with recorded factors, and divide by conforming product kg | kWh, MJ, kg fuel, kg steam, or source unit | continuous or each billing period | same period as product output | all included whey equipment and shared utility systems | per 1 kg reference flow | meter calibration, invoices, operating logs, conversion factors, and allocation reconciliation |
+| `cp_cleaning_water_and_materials` | liquid_whey_conditioning; storage_and_dispatch | process water, CIP water, cleaning and disinfection products | water meter, CIP recipe, dosing, and purchase/issue records | CIP cycle id; water volume; rinse endpoint; chemical product and active concentration; dose; temperature; line/tank; recovered or discharged quantity | submeter and dosing controller preferred; otherwise validated tank volume and recipe record. assign cycles to equipment and product route, reconcile purchases, and normalize to conforming product kg | kg or m3 water; kg product; active concentration | each cleaning cycle or daily | same period as product output | all included lines, tanks, and loading systems | per 1 kg reference flow | meter calibration, dosing calibration, CIP logs, conductivity/pH/turbidity endpoint, and purchase reconciliation |
+| `cp_packaging_and_dispatch` | storage_and_dispatch | packaging and dispatched whey | bill of materials, packaging issue, count, loading, and dispatch records | packaging item/material; item mass; count; tare; gross/net product mass; bulk/packaged state; destination; lot id | calibrated scale, item-count reconciliation, and dispatch documentation. convert counts to mass, exclude reusable assets unless loss/replacement is attributable, and normalize to dispatched product kg | kg | each dispatch lot | same period as product output | all included dispatch modes | per 1 kg reference flow | scale calibration, supplier specification, issue reconciliation, and dispatch record |
+| `cp_waste_effluent_and_emissions` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch; onsite_effluent_management | product loss, residues, wastewater, sludge, direct releases, and treatment outputs | waste transfer, flow-meter, sampling, laboratory, incident, and treatment records | stream id; source process; wet/dry mass; wastewater volume; sample time; concentration; destination; treatment route; recovery output; incident loss | calibrated scales/meters and representative sampling under documented analytical methods. calculate pollutant mass from flow and concentration, reconcile whey losses with batch balance, and normalize to conforming product kg | kg, m3, mg/L, or pollutant-specific unit | each transfer and representative sampling event | same period as product output, covering operating and cleaning periods | all included lines and on-site treatment | per 1 kg reference flow | calibration, sampling plan, laboratory accreditation or QA, manifests, treatment logs, and mass reconciliation |
+| `cp_coproduct_and_allocation` | liquid_whey_conditioning; onsite_effluent_management; shared upstream dairy operations | co-product identity and allocation | production, composition, sales, transfer, and allocation records | output id; amount; composition/function; destination; price and currency where used; price period/geography; physical relation; subdivision evidence; allocation factor; factor sum | collect process-specific records and document the allocation hierarchy decision. assign direct flows first, calculate reviewed factors for residual shared burdens, and require factors to sum to one within rounding tolerance | kg, composition units, currency/kg, or physical driver | each allocation period and material route change | same period as shared inventory and outputs | all multifunctional operations linked to the whey dataset | per 1 kg reference flow | signed methodology decision, source records, price or physical-driver evidence, sensitivity result, and factor-sum check |
 
 ### Calculation Rules
 

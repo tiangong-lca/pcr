@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 已放行成品 |
 | How well | 符合申报的化学体系、电压、容量、能量、安全构型与放行测试规范 |
 | How long or cycle | 一个生产批次；寿命性能作为独立限定信息 |
-| reference_flow_link | 放行成品净质量归一化为 1 kg |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | 3C 锂电池 `000abc1e-59e3-4336-bfd6-66575a4b0bda` |
 | Reference flow property | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 化学体系；产品层级；用途；型号；电压；容量；适用时的额定能量；荷电状态；包含的部件与包装；路线；工厂；地域；期间 |
 
 该 state100 流为 Product/Mass，且精确分类至 CPC 46420。它不是铅酸、镍系或其他蓄电池路线的身份；这些产品在核实精确 state100 流前保持 UUID 未解析。
+
+产品及交付条件　放行成品净质量归一化为 1 kg
 
 ## 4. 计量与单位规则
 
@@ -99,13 +101,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 镍锰钴酸锂正极活性材料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -114,13 +118,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 磷酸铁锂正极活性材料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -129,13 +135,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 锰酸锂正极活性材料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -144,13 +152,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 石墨负极活性材料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -159,13 +169,15 @@ sync_with: pcr.en-US.md
 
 仅适用于铅酸极板路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 蓄电池铅膏用氧化铅
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -174,13 +186,15 @@ sync_with: pcr.en-US.md
 
 仅适用于铅酸极板路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铅合金板栅
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -189,13 +203,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 氢氧化镍正极材料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -204,13 +220,15 @@ sync_with: pcr.en-US.md
 
 仅适用于镍镉负极路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 氢氧化镉负极材料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -219,13 +237,15 @@ sync_with: pcr.en-US.md
 
 仅适用于镍氢负极路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 储氢合金负极材料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -234,13 +254,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚偏二氟乙烯粘结剂
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -249,13 +271,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 丁苯橡胶粘结剂
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -264,13 +288,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系与配方路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 导电炭黑
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -279,13 +305,15 @@ sync_with: pcr.en-US.md
 
 仅适用于锂离子 PVDF 电极浆料路线；原生及外部再生 NMP 与内部循环量分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: N-甲基-2-吡咯烷酮（NMP） `5c41bfdd-a740-4672-aa66-88df7ea25f81`
 - 流属性/单位: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -294,13 +322,15 @@ sync_with: pcr.en-US.md
 
 仅适用于水性浆料、清洗或和膏路线；不得与冷却水合并。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 去离子水 `5b3acbab-2518-4406-8736-d21f222d757a`
 - 流属性/单位: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`
@@ -309,13 +339,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定电极路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铝箔集流体
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-nickel-battery-1996`
@@ -324,13 +356,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定电极路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铜箔集流体
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-nickel-battery-1996`
@@ -339,13 +373,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定电极路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 镀镍钢电极基体
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-nickel-battery-1996`
@@ -354,13 +390,15 @@ sync_with: pcr.en-US.md
 
 可归属于电极或极板制备的厂内计量电力；适用于所有使用电气设备的现场路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 厂内交流电
 - 流属性/单位: Energy / kWh
 - 数量规则: 记录可归属于本过程的混合、涂布、干燥、固化、辊压、分切、通风及干燥间计量电力；不得与热载能体合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_utilities`
 - 来源: `ec-battery-pefcr-2018`; `porzio-scown-2021`
@@ -373,13 +411,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备锂离子正极
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -388,13 +428,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备锂离子负极
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -403,13 +445,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备铅酸正极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -418,13 +462,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备铅酸负极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -433,13 +479,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备氢氧化镍正极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -448,13 +496,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备镉负极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -463,13 +513,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备金属氢化物负极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_materials`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -480,13 +532,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: NMP 蒸馏残渣
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -495,13 +549,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 锂离子正极涂层废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -510,13 +566,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 锂离子负极涂层废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -525,13 +583,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 含铅铅膏废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -540,13 +600,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 含镉极板废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -555,13 +617,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 含镍极板废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -572,13 +636,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的 N-甲基-2-吡咯烷酮
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -587,13 +653,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的铅
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -602,13 +670,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的镍
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -617,13 +687,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的镉
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_electrode_waste_releases`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -638,13 +710,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备锂离子正极
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -653,13 +727,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备锂离子负极
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -668,13 +744,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备铅酸正极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -683,13 +761,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备铅酸负极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -698,13 +778,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备氢氧化镍正极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -713,13 +795,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备镉负极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -728,13 +812,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已制备金属氢化物负极板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -743,13 +829,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚乙烯蓄电池隔膜
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -758,13 +846,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚丙烯蓄电池隔膜
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -773,13 +863,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 玻璃纤维毡蓄电池隔膜
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -788,13 +880,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 碳酸乙烯酯电解液溶剂
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -803,13 +897,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 碳酸二甲酯电解液溶剂
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -818,13 +914,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 六氟磷酸锂电解质盐
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -833,13 +931,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 硫酸电解液
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -848,13 +948,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 氢氧化钾电解液
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -863,13 +965,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 钢制电芯壳体
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -878,13 +982,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铝塑复合软包膜
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -893,13 +999,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚丙烯蓄电池壳体
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -908,13 +1016,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铜蓄电池端子
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -923,13 +1033,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铅蓄电池端子
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -938,13 +1050,15 @@ sync_with: pcr.en-US.md
 
 可归属于电芯装配、注液、封装、真空及干燥间设备的厂内计量电力。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 厂内交流电
 - 流属性/单位: Energy / kWh
 - 数量规则: 记录叠片或卷绕、注液、封装、真空、干燥间及直接归属通风的计量电力；不得与热载能体合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_utilities`
 - 来源: `ec-battery-pefcr-2018`; `porzio-scown-2021`
@@ -957,13 +1071,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成锂离子可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -972,13 +1088,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成铅酸可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -987,13 +1105,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成镍镉可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -1002,13 +1122,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成镍氢可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_materials`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -1019,13 +1141,15 @@ sync_with: pcr.en-US.md
 
 仅适用于锂离子碳酸酯电解液路线；通过直接分流或有文件支撑的废物组成平衡确定该组分。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 碳酸乙烯酯电解液废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1034,13 +1158,15 @@ sync_with: pcr.en-US.md
 
 仅适用于锂离子碳酸酯电解液路线；通过直接分流或有文件支撑的废物组成平衡确定该组分。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 碳酸二甲酯电解液废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1049,13 +1175,15 @@ sync_with: pcr.en-US.md
 
 仅适用于使用 LiPF6 的锂离子电解液路线；通过直接分流或有文件支撑的废物组成平衡确定该组分。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 六氟磷酸锂电解质盐废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1064,13 +1192,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或材料路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 废硫酸电解液
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1079,13 +1209,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或材料路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 废氢氧化钾电解液
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1094,13 +1226,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或材料路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚乙烯隔膜废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1109,13 +1243,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系或材料路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚丙烯隔膜废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1126,13 +1262,15 @@ sync_with: pcr.en-US.md
 
 仅适用于使用碳酸乙烯酯的锂离子路线；与其他每种电解液溶剂分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的碳酸乙烯酯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `us-epa-ap42-lead-acid-1995`; `ec-battery-pefcr-2018`
@@ -1141,13 +1279,15 @@ sync_with: pcr.en-US.md
 
 仅适用于使用碳酸二甲酯的锂离子路线；与其他每种电解液溶剂分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的碳酸二甲酯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `us-epa-ap42-lead-acid-1995`; `ec-battery-pefcr-2018`
@@ -1156,13 +1296,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线；具体数据集须按单一物质继续细分。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的硫酸雾
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cell_waste_releases`
 - 来源: `us-epa-ap42-lead-acid-1995`; `ec-battery-pefcr-2018`
@@ -1177,13 +1319,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成锂离子可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1192,13 +1336,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成铅酸可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1207,13 +1353,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成镍镉可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1222,13 +1370,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 未化成镍氢可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1237,13 +1387,15 @@ sync_with: pcr.en-US.md
 
 可归属于化成、老化、循环与放行测试的进口厂内计量电力。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 厂内交流电
 - 流属性/单位: Energy / kWh
 - 数量规则: 记录化成、老化、循环与放行测试的进口计量电力；仅可扣除另行计量且内部复用的返还电力。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`; `porzio-scown-2021`
@@ -1252,13 +1404,15 @@ sync_with: pcr.en-US.md
 
 跨越化成冷却边界的去离子补水；仅在实际采用该水质时适用。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 去离子水 `5b3acbab-2518-4406-8736-d21f222d757a`
 - 流属性/单位: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则: 仅记录跨越过程边界的去离子冷却水补水；闭路循环量不得重复作为投入。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1271,13 +1425,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试锂离子可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1286,13 +1442,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试铅酸可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1301,13 +1459,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试镍镉可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1316,13 +1476,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定化学体系路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试镍氢可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-battery-pefcr-2018`
@@ -1331,13 +1493,15 @@ sync_with: pcr.en-US.md
 
 单独计量、离开化成测试并跨越申报前景边界的电力。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 化成测试外送电力
 - 流属性/单位: Energy / kWh
 - 数量规则: 仅记录单独计量且跨越前景边界的电力；不得同时从进口电力中扣减。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `ec-pef-method-2021`
@@ -1348,13 +1512,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；废水流不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 报废锂离子可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1363,13 +1529,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；废水流不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 报废铅酸可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1378,13 +1546,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；废水流不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 报废镍镉可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1393,13 +1563,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；废水流不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 报废镍氢可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1408,13 +1580,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；废水流不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 化成过程废水
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1425,13 +1599,15 @@ sync_with: pcr.en-US.md
 
 仅适用于铅酸化成路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的氢气
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `us-epa-ap42-lead-acid-1995`
@@ -1440,13 +1616,15 @@ sync_with: pcr.en-US.md
 
 仅适用于铅酸化成路线。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的硫酸雾
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_formation_testing`
 - 来源: `us-epa-ap42-lead-acid-1995`
@@ -1461,13 +1639,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试锂离子可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1476,13 +1656,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试铅酸可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1491,13 +1673,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试镍镉可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1506,13 +1690,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 已测试镍氢可充电电芯
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1521,13 +1707,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铝制电池包外壳
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1536,13 +1724,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 钢制电池包外壳
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1551,13 +1741,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铜母排
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1566,13 +1758,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 绝缘铜电缆
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1581,13 +1775,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 电池管理系统印制电路板
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1596,13 +1792,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 电池包电连接器
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1611,13 +1809,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 乙二醇冷却液
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1626,13 +1826,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 去离子水 `5b3acbab-2518-4406-8736-d21f222d757a`
 - 流属性/单位: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1641,13 +1843,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 瓦楞纸箱
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1656,13 +1860,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 木托盘
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1671,13 +1877,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定产品构型或包装边界。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚乙烯包装膜
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1686,13 +1894,15 @@ sync_with: pcr.en-US.md
 
 可归属于模组或电池包连接、紧固、焊接、控制器安装及最终测试的厂内计量电力。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 厂内交流电
 - 流属性/单位: Energy / kWh
 - 数量规则: 记录连接、紧固、焊接、电子器件安装、泄漏测试及最终装配的计量电力；不得与热或燃料合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`
@@ -1703,15 +1913,19 @@ sync_with: pcr.en-US.md
 
 ###### 3C 锂电池 (`reference_product_output`)
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 已核实的 CPC 46420 Product/Mass 参考产出，仅适用于申报的 3C 锂电池路线。
+
+产出计量　对通过放行测试的 CPC 46420 代表性锂电池路线精确设为 1 kg；其他化学体系在核实精确的 Product/Mass、CPC 46420 state100 流前保持未解析。原始记录基准　1 kg 合格蓄电池成品。
 
 - 选定流: 3C 锂电池 `000abc1e-59e3-4336-bfd6-66575a4b0bda`
 - 流属性/单位: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则: 对通过放行测试的 CPC 46420 代表性锂电池路线精确设为 1 kg；其他化学体系在核实精确的 Product/Mass、CPC 46420 state100 流前保持未解析。
+- 数量规则: 1 kg
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 1 kg 合格蓄电池成品
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `unsd-cpc-3-0`
@@ -1722,13 +1936,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定材料或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铝外壳废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`
@@ -1737,13 +1953,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定材料或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 钢外壳废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`
@@ -1752,13 +1970,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定材料或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 铜母排废料
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`
@@ -1767,13 +1987,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定材料或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 电池管理电子废物
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`
@@ -1782,13 +2004,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定材料或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 瓦楞纸包装废物
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`
@@ -1797,13 +2021,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定材料或产品构型。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 聚乙烯包装膜废物
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_pack_assembly`
 - 来源: `ec-battery-pefcr-2018`
@@ -1818,13 +2044,15 @@ sync_with: pcr.en-US.md
 
 服务于申报蓄电池制造路线的计量蒸汽；与热水及燃料分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 蓄电池制造用蒸汽
 - 流属性/单位: Energy / MJ
 - 数量规则: 记录服务于申报产品的实际计量载能体；不得合并为“热”。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_utilities`
 - 来源: `ec-battery-pefcr-2018`
@@ -1833,13 +2061,15 @@ sync_with: pcr.en-US.md
 
 服务于申报蓄电池制造路线的计量热水能量；与蒸汽分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 蓄电池制造用热水
 - 流属性/单位: Energy / MJ
 - 数量规则: 记录服务于申报产品的实际计量载能体；不得合并为“热”。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_utilities`
 - 来源: `ec-battery-pefcr-2018`
@@ -1848,13 +2078,15 @@ sync_with: pcr.en-US.md
 
 在服务于申报产品的设备中燃烧的计量天然气；与其他燃料分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 厂内燃烧天然气
 - 流属性/单位: Energy / MJ
 - 数量规则: 记录该单一燃料服务于申报产品的低位发热量计量能量；不同燃料不得合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_utilities`
 - 来源: `ec-pef-method-2021`
@@ -1863,13 +2095,15 @@ sync_with: pcr.en-US.md
 
 在服务于申报产品的设备中燃烧的计量柴油；与其他燃料分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 厂内燃烧柴油
 - 流属性/单位: Energy / MJ
 - 数量规则: 记录该单一燃料服务于申报产品的低位发热量计量能量；不同燃料不得合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_utilities`
 - 来源: `ec-pef-method-2021`
@@ -1878,13 +2112,15 @@ sync_with: pcr.en-US.md
 
 在服务于申报产品的设备中燃烧的计量 LPG；与其他燃料分开记录。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 厂内燃烧液化石油气
 - 流属性/单位: Energy / MJ
 - 数量规则: 记录该单一燃料服务于申报产品的低位发热量计量能量；不同燃料不得合并。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_utilities`
 - 来源: `ec-pef-method-2021`
@@ -1893,13 +2129,15 @@ sync_with: pcr.en-US.md
 
 补充至服务于申报产品冷却设备的具名 R-134a；其他制冷剂须另设独立行。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: R-134a 制冷剂
 - 流属性/单位: Mass / kg
 - 数量规则: 记录补充至服务于申报产品设备的外购 R-134a；其他制冷剂必须另设具体名称行。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_utilities`
 - 来源: `ec-pef-method-2021`
@@ -1912,13 +2150,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；记录实际收集的废水，且不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 含铅蓄电池制造废水
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`
@@ -1927,13 +2167,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；记录实际收集的废水，且不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 含镍蓄电池制造废水
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`
@@ -1942,13 +2184,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；记录实际收集的废水，且不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 含镉蓄电池制造废水
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`
@@ -1957,13 +2201,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线；记录实际收集的废水，且不得替代逐物质水排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 含钴蓄电池制造废水
 - 流属性/单位: Mass / kg
 - 数量规则: 依据已核对的收货、领用、仪表、实验室或废物记录填写该路线的前景数量；只有在书面判定不适用时才可填零。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`
@@ -1974,13 +2220,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至水体的铅
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -1989,13 +2237,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至水体的镍
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2004,13 +2254,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至水体的镉
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2019,13 +2271,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至水体的钴
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2034,13 +2288,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的化石二氧化碳
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2049,13 +2305,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的一氧化氮
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2064,13 +2322,15 @@ sync_with: pcr.en-US.md
 
 仅适用于按二氧化氮质量报告的实测或计算现场燃烧排放。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的二氧化氮
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2079,13 +2339,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的二氧化硫
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2094,13 +2356,15 @@ sync_with: pcr.en-US.md
 
 仅适用于所述特定路线或现场排放源。
 
+原始记录基准　每 kg 本过程合格产出。
+
 - 选定流: 排放至空气的 R-134a 制冷剂
 - 流属性/单位: Mass / kg
 - 数量规则: 依据监测或有文件支撑的物质平衡，记录该单一具名物质排入指定环境介质的质量。
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 kg 本过程合格产出
-- 基准类型: 过程产出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_site_releases`
 - 来源: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2120,16 +2384,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_electrode_materials` | electrode_plate_preparation | 路线特定材料与已制备电极 | 源记录 | 收货、领用、退回、库存、批次产出 | 将具名交换记录与过程产出和库存变化核对 | kg | 逐批；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_electrode_utilities` | electrode_plate_preparation | 电力 | 源记录 | 仪表编号、读数、分配因子、产出质量 | 将具名交换记录与过程产出和库存变化核对 | kWh | 连续；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_electrode_waste_releases` | electrode_plate_preparation | 废料与单一物质空气排放 | 源记录 | 废物标识、质量、物质、介质、浓度、体积 | 将具名交换记录与过程产出和库存变化核对 | kg | 逐次转移或监测 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_cell_materials` | cell_assembly_sealing | 电芯部件、电解液组分与封装电芯 | 源记录 | BOM 版本、物料、批次、领用、退回、产出质量 | 将具名交换记录与过程产出和库存变化核对 | kg | 逐批；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_cell_utilities` | cell_assembly_sealing | 电力 | 源记录 | 仪表编号、读数、分配因子、产出质量 | 将具名交换记录与过程产出和库存变化核对 | kWh | 连续；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_cell_waste_releases` | cell_assembly_sealing | 分材料废物与单一物质空气排放 | 源记录 | 废物标识、质量、物质、介质、浓度、体积 | 将具名交换记录与过程产出和库存变化核对 | kg | 逐次转移或监测 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_formation_testing` | formation_ageing_testing | 电芯、电力、水、报废品、废水与排放 | 源记录 | 化成设备日志、仪表读数、批次、合格判定、质量、排放结果 | 将具名交换记录与过程产出和库存变化核对 | kg, kWh | 逐循环与批次 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_pack_assembly` | module_pack_assembly | 电芯、电池包部件、包装、电力、产品与分材料废物 | 源记录 | 实装 BOM、领用、退回、仪表、放行质量、废物票据 | 将具名交换记录与过程产出和库存变化核对 | kg, kWh | 逐批；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_site_utilities` | site_utilities_treatment | 蒸汽、热水、燃料与制冷剂补充 | 源记录 | 载能体标识、仪表或发票、发热量、分配因子 | 将具名交换记录与过程产出和库存变化核对 | kg, MJ | 连续或逐发票 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
-| `cp_site_releases` | site_utilities_treatment | 路线特定废水与单一物质排放 | 源记录 | 水流标识、体积、物质、浓度、介质、处理 | 将具名交换记录与过程产出和库存变化核对 | kg, m3 | 逐监测事件；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 仅合并相同流、路线、介质与单位 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_electrode_materials` | electrode_plate_preparation | 路线特定材料与已制备电极 | 源记录 | 收货、领用、退回、库存、批次产出 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg | 逐批；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_electrode_utilities` | electrode_plate_preparation | 电力 | 源记录 | 仪表编号、读数、分配因子、产出质量 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kWh | 连续；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_electrode_waste_releases` | electrode_plate_preparation | 废料与单一物质空气排放 | 源记录 | 废物标识、质量、物质、介质、浓度、体积 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg | 逐次转移或监测 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_cell_materials` | cell_assembly_sealing | 电芯部件、电解液组分与封装电芯 | 源记录 | BOM 版本、物料、批次、领用、退回、产出质量 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg | 逐批；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_cell_utilities` | cell_assembly_sealing | 电力 | 源记录 | 仪表编号、读数、分配因子、产出质量 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kWh | 连续；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_cell_waste_releases` | cell_assembly_sealing | 分材料废物与单一物质空气排放 | 源记录 | 废物标识、质量、物质、介质、浓度、体积 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg | 逐次转移或监测 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_formation_testing` | formation_ageing_testing | 电芯、电力、水、报废品、废水与排放 | 源记录 | 化成设备日志、仪表读数、批次、合格判定、质量、排放结果 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg, kWh | 逐循环与批次 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_pack_assembly` | module_pack_assembly | 电芯、电池包部件、包装、电力、产品与分材料废物 | 源记录 | 实装 BOM、领用、退回、仪表、放行质量、废物票据 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg, kWh | 逐批；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_site_utilities` | site_utilities_treatment | 蒸汽、热水、燃料与制冷剂补充 | 源记录 | 载能体标识、仪表或发票、发热量、分配因子 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg, MJ | 连续或逐发票 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
+| `cp_site_releases` | site_utilities_treatment | 路线特定废水与单一物质排放 | 源记录 | 水流标识、体积、物质、浓度、介质、处理 | 将具名交换记录与过程产出和库存变化核对。仅合并相同流、路线、介质与单位 | kg, m3 | 逐监测事件；每月核对 | 同一代表性期间 | 所有服务产线与系统 | 每 1 kg 参考流 | 校准、发票、BOM、实验室或联单证据 |
 
 ### 计算规则
 
@@ -2140,6 +2404,8 @@ sync_with: pcr.en-US.md
 | `calc_substance_release` | 每项空气或水排放物质 | 浓度 × 实测流量，或有文件支撑的投入产出物质平衡，并保留换算。 | 物质浓度；流量；需要时的密度 | 按物质与介质的 kg | `us-epa-battery-effluent-guidelines` |
 | `calc_energy_register` | 电力 | 进口电力减去单独计量的内部返还量；外送电力保持独立产出。 | 进口；内部返还；外送 | 净投入及独立外送 | `ec-pef-method-2021` |
 | `calc_mass_balance` | 每个过程与数据包 | 将投入和期初库存与产品、每项废物、每项排放及期末库存核对；调查残差。 | 原子行与库存 | 残差及说明 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 仅匹配的放行锂电池取 reference_product_output。若以经检测的电芯出售，按对应电芯放行质量核对，不另计电池包装配。其他化学体系或形态须核实产品身份后才能绑定。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

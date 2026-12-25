@@ -31,11 +31,11 @@ This PCR applies to factory production of finished oil filters, petrol filters a
 | How much | 1 kg net mass of quality-released finished filter, excluding tertiary transport packaging. |
 | How well | Conforms to the declared product specification and the applicable performance test protocol for the selected filter type. |
 | How long or cycle | One manufacturing batch or reporting-period production aggregate normalized to 1 kg of conforming output. |
-| reference_flow_link | The reference product output row `reference_product` of process `filter_manufacture`. |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Oil filters, petrol filters and air intake filters for internal combustion engines `0e3e8dc9-4b71-41a8-9e9f-0a6b2938317c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ This PCR applies to factory production of finished oil filters, petrol filters a
 | Required qualifiers | filter type; filtration medium and grade; rated flow or nominal size; applicable performance test protocol; product drawing or model; manufacturing site and geography; reporting period; net-product mass convention; packaging inclusion; quality-release state |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete.
+
+Product and gate — The reference product output row `reference_product` of process `filter_manufacture`.
 
 ## 4. Measurement and Unit Rules
 
@@ -96,7 +98,7 @@ Resin-treated cellulose filter paper crosses the factory gate and is converted b
 - Amount rule: Collect net issued mass minus documented return to stores, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -111,7 +113,7 @@ PVC plastisol is an atomic compound input used when the declared air-filter desi
 - Amount rule: Collect batch-issued mass minus documented reusable return, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -126,7 +128,7 @@ PVC adhesive is recorded when the declared oil- or petrol-filter design uses it 
 - Amount rule: Collect batch-issued mass minus documented reusable return, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -141,7 +143,7 @@ Cold-rolled steel strip crosses the boundary when it is formed into clips or oth
 - Amount rule: Collect issued mass minus documented reusable return, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -156,7 +158,7 @@ Expanded steel sheet crosses the boundary when it forms an inner or outer retain
 - Amount rule: Collect issued mass minus documented reusable return, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -171,7 +173,7 @@ A stamped steel filter end cap is recorded as a purchased component when it cros
 - Amount rule: Collect accepted component mass issued to production, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -186,7 +188,7 @@ Purchased electricity crosses the site meter boundary and powers applicable conv
 - Amount rule: Sum allocated metered kWh and convert to MJ, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -201,7 +203,7 @@ Corrugated paperboard boxes cross the boundary when used as sale packaging for r
 - Amount rule: Collect boxes issued minus reusable returns and normalize their mass to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -219,12 +221,14 @@ Corrugated paperboard boxes cross the boundary when used as sale packaging for r
 
 This is the quality-released finished filter at the factory gate and is the quantitative reference for all normalized exchanges.
 
+Output measurement — Fixed at 1 kg of net conforming finished product.
+
 - Selected flow: Oil filters, petrol filters and air intake filters for internal combustion engines `0e3e8dc9-4b71-41a8-9e9f-0a6b2938317c`
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed at 1 kg of net conforming finished product.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -241,7 +245,7 @@ Record resin-treated cellulose filter-paper offcuts leaving production for the d
 - Amount rule: Collect segregated outbound mass plus documented stock change, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -256,7 +260,7 @@ Record segregated PVC compound waste arising from plastisol or PVC-adhesive use 
 - Amount rule: Collect segregated outbound mass plus documented stock change, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -271,7 +275,7 @@ Record segregated steel cutting, stamping and trimming scrap leaving production.
 - Amount rule: Collect segregated outbound mass plus documented stock change, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -286,7 +290,7 @@ Record cardboard packaging waste generated inside the factory boundary, separate
 - Amount rule: Collect segregated outbound mass plus documented stock change, normalized to 1 kg of conforming product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -303,7 +307,7 @@ Record non-methane volatile organic compounds directly released from compound ap
 - Amount rule: Calculate direct release from measured exhaust or site compound mass balance, normalized to 1 kg of conforming product.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming finished filter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -321,15 +325,17 @@ Record non-methane volatile organic compounds directly released from compound ap
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_material_inputs | filter_manufacture | Each atomic material, component and sale-packaging input | inventory issue, purchase, batch or weigh record | item identity; grade or specification; opening stock; receipts; closing stock; return to stores; issued mass; lot; product family | Reconcile stores and batch records; convert item counts or area only with documented measured mass factors. | kg | Each batch with monthly reconciliation | At least one representative continuous 12-month period or the full production campaign | Declared manufacturing site and product line | Sum net consumed mass attributable to the declared product, then divide by conforming output mass. | Calibrated scale records, ERP extracts, invoices, bills of material and stock reconciliation. |
-| cp_electricity | filter_manufacture | Purchased electricity | revenue meter, submeter or equipment energy log | meter identifiers; opening and closing readings; kWh; voltage; grid supplier; equipment runtime; allocation driver | Prefer product-line submetering; otherwise allocate site meter consumption with documented causal drivers. | kWh | Meter interval or monthly | Same period as product output | Declared site and included equipment | Sum attributable kWh, multiply by 3.6, and divide by conforming output mass. | Meter calibration, bills, submeter logs and allocation worksheet. |
+| cp_material_inputs | filter_manufacture | Each atomic material, component and sale-packaging input | inventory issue, purchase, batch or weigh record | item identity; grade or specification; opening stock; receipts; closing stock; return to stores; issued mass; lot; product family | Reconcile stores and batch records; convert item counts or area only with documented measured mass factors. Sum net consumed mass attributable to the declared product, then divide by conforming output mass. | kg | Each batch with monthly reconciliation | At least one representative continuous 12-month period or the full production campaign | Declared manufacturing site and product line | per 1 kg reference flow | Calibrated scale records, ERP extracts, invoices, bills of material and stock reconciliation. |
+| cp_electricity | filter_manufacture | Purchased electricity | revenue meter, submeter or equipment energy log | meter identifiers; opening and closing readings; kWh; voltage; grid supplier; equipment runtime; allocation driver | Prefer product-line submetering; otherwise allocate site meter consumption with documented causal drivers. Sum attributable kWh, multiply by 3.6, and divide by conforming output mass. | kWh | Meter interval or monthly | Same period as product output | Declared site and included equipment | per 1 kg reference flow | Meter calibration, bills, submeter logs and allocation worksheet. |
 | cp_product_output | filter_manufacture | Conforming product and rejected output | production and quality-release record | filter type; model; batch; gross output; rejected mass; rework; released net mass; packaging convention | Reconcile production totals with quality-release and weigh records. | kg | Each batch | Same period as inputs | Declared site and product line | Sum only quality-released net product mass under the declared packaging convention. | Quality release, calibrated scale records and production ledger. |
-| cp_waste_outputs | filter_manufacture | Each segregated waste output | waste weigh ticket, container log and stock record | waste identity; contamination or curing state; treatment destination; opening stock; generated estimate; outbound mass; closing stock | Weigh each segregated stream and reconcile temporary storage stock change. | kg | Each shipment with monthly stock reconciliation | Same period as inputs | Declared site and included operations | outbound mass + closing stock - opening stock, divided by conforming output mass. | Weigh tickets, contractor receipts, container logs and stock reconciliation. |
-| cp_direct_air_emissions | filter_manufacture | Direct NMVOC release to air | stack or workplace exhaust test and compound mass-balance record | compound input; VOC fraction; retained mass; captured mass; destroyed mass; exhaust flow; concentration; test duration | Prefer representative measured exhaust mass; otherwise use a documented site-specific compound mass balance. | kg | Representative test plus reporting-period reconciliation | Same period as compound use and product output | Declared site emission points serving included operations | Sum uncaptured direct release and divide by conforming output mass; do not include upstream emissions. | Laboratory report, sampling method, flow calibration, safety data and mass-balance worksheet. |
+| cp_waste_outputs | filter_manufacture | Each segregated waste output | waste weigh ticket, container log and stock record | waste identity; contamination or curing state; treatment destination; opening stock; generated estimate; outbound mass; closing stock | Weigh each segregated stream and reconcile temporary storage stock change. outbound mass + closing stock - opening stock, divided by conforming output mass. | kg | Each shipment with monthly stock reconciliation | Same period as inputs | Declared site and included operations | per 1 kg reference flow | Weigh tickets, contractor receipts, container logs and stock reconciliation. |
+| cp_direct_air_emissions | filter_manufacture | Direct NMVOC release to air | stack or workplace exhaust test and compound mass-balance record | compound input; VOC fraction; retained mass; captured mass; destroyed mass; exhaust flow; concentration; test duration | Prefer representative measured exhaust mass; otherwise use a documented site-specific compound mass balance. Sum uncaptured direct release and divide by conforming output mass; do not include upstream emissions. | kg | Representative test plus reporting-period reconciliation | Same period as compound use and product output | Declared site emission points serving included operations | per 1 kg reference flow | Laboratory report, sampling method, flow calibration, safety data and mass-balance worksheet. |
 
 ### Calculation Rules
 

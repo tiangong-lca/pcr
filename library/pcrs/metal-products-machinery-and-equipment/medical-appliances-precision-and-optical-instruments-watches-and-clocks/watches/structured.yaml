@@ -124,7 +124,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted packaged watch"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -143,7 +143,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packaged watch"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -163,7 +163,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packaged watch fitted with a metal band"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -182,7 +182,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packaged watch fitted with a leather strap"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -201,7 +201,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packaged watch fitted with an elastomer strap"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -220,7 +220,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted packaged battery-powered watch receiving a separate cell"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -240,7 +240,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted packaged watch when isopropanol cleaning is used"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -260,7 +260,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted packaged watch"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -281,7 +281,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted packaged watch when wet cleaning or testing is used"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -301,7 +301,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packaged watch supplied with a paper box"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -321,7 +321,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packaged watch containing a printed insert"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -339,13 +339,13 @@ process_inventory:
           name: "Watches (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
-          description: "This is the declared reference product after functional testing, quality release, and retail-unit packaging. The Tiangong product-flow UUID remains unresolved; the item-count property and reference unit are confirmed."
+          description: "This is the declared reference product after functional testing, quality release, and retail-unit packaging. The Tiangong product-flow UUID remains unresolved; the item-count property and reference unit are confirmed. Output measurement — Count of accepted, released, retail-unit packaged watches."
           amount:
-            expression: "Count of accepted, released, retail-unit packaged watches"
+            expression: "1 Item(s)"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "one accepted packaged watch"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -366,7 +366,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted packaged watch"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -384,7 +384,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted packaged watch when isopropanol cleaning is used"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -417,72 +417,72 @@ dataset_production:
       flow_role: "movement, case, band or strap, and button-cell inputs"
       record_type: "approved bill of materials; receiving and issue records; supplier specifications; reject records"
       raw_fields: "component identity; material; supplier; lot; opening and closing stock; receipts; returns; issued mass or count; reject mass or count; product variant"
-      collection_method: "Reconcile approved BOM to lot-level warehouse issues and physical or supplier-declared mass; separate mutually exclusive strap and power routes"
+      collection_method: "Reconcile approved BOM to lot-level warehouse issues and physical or supplier-declared mass; separate mutually exclusive strap and power routes. Net issued quantity plus attributable rejected quantity divided by accepted watches of the matching variant"
       unit: "kg and Item(s)"
       frequency: "Each production lot with monthly reconciliation"
       temporal_coverage: "Representative continuous 12-month period or complete shorter campaign disclosed"
       site_scope: "All lines and subcontracted steps controlled by the reporting assembly site"
-      aggregation_rule: "Net issued quantity plus attributable rejected quantity divided by accepted watches of the matching variant"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Approved BOM revision, calibrated balance records, warehouse reconciliation, supplier specifications, and variance investigation"
     - protocol_id: cp_solvent_records
       process_id: "watch_final_assembly"
       flow_role: "isopropanol input and spent-solution output"
       record_type: "purchase, inventory, recovery, and waste consignment records"
       raw_fields: "opening stock; receipts; closing stock; returned or recovered solvent; spent-solution mass; purity; water content; destination"
-      collection_method: "Monthly solvent mass balance reconciled to cleaning operation records and waste dispatches"
+      collection_method: "Monthly solvent mass balance reconciled to cleaning operation records and waste dispatches. Net consumed input and off-site waste mass divided by accepted watches; unexplained balance disclosed"
       unit: "kg"
       frequency: "Monthly and each waste dispatch"
       temporal_coverage: "Same period as accepted-watch output"
       site_scope: "All included cleaning stations and on-site solvent recovery"
-      aggregation_rule: "Net consumed input and off-site waste mass divided by accepted watches; unexplained balance disclosed"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Calibrated stock measurement, purchase invoices, recovery logs, waste manifests, and mass-balance closure"
     - protocol_id: cp_electricity_metering
       process_id: "watch_final_assembly"
       flow_role: "assembly, testing, cleaning, packaging, and supporting electricity"
       record_type: "revenue meter, submeter, and equipment runtime records"
       raw_fields: "meter start and end; multiplier; equipment runtime; rated or measured load; production downtime; accepted watch count; grid contract"
-      collection_method: "Prefer submeters; reconcile included submeters and allocated supporting loads to the facility meter"
+      collection_method: "Prefer submeters; reconcile included submeters and allocated supporting loads to the facility meter. Net included kWh converted to MJ and divided by accepted watches; residual shared load allocated by disclosed physical driver"
       unit: "kWh and MJ"
       frequency: "Continuous or shift readings with monthly reconciliation"
       temporal_coverage: "Representative continuous 12-month period or complete shorter campaign disclosed"
       site_scope: "Included production lines and directly supporting facility loads"
-      aggregation_rule: "Net included kWh converted to MJ and divided by accepted watches; residual shared load allocated by disclosed physical driver"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Meter calibration, utility invoices, reconciliation, driver records, and documented conversion"
     - protocol_id: cp_water_metering
       process_id: "watch_final_assembly"
       flow_role: "cleaning and wet-test process water"
       record_type: "water meter, tank balance, batch log, and discharge record"
       raw_fields: "make-up water; drain volume or mass; recirculation inventory change; batch count; accepted watch count; reference conditions"
-      collection_method: "Meter net make-up where possible; otherwise perform a documented tank balance without repeatedly counting recirculation"
+      collection_method: "Meter net make-up where possible; otherwise perform a documented tank balance without repeatedly counting recirculation. Net boundary-crossing water mass divided by accepted watches"
       unit: "kg or m3 with conversion"
       frequency: "Each batch or monthly meter reconciliation"
       temporal_coverage: "Same period as accepted-watch output"
       site_scope: "Included cleaning and water-resistance test systems"
-      aggregation_rule: "Net boundary-crossing water mass divided by accepted watches"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Meter calibration, tank dimensions, density assumption, leak checks, and reconciliation"
     - protocol_id: cp_packaging_bom
       process_id: "watch_final_assembly"
       flow_role: "paper box and printed paper insert"
       record_type: "packaging BOM; receiving and issue records; supplier mass specifications"
       raw_fields: "packaging item identity; material; mass per item; issued count; returned count; rejected count; accepted watch count"
-      collection_method: "Reconcile packaging BOM and issues to accepted retail units; record each additional non-paper component separately"
+      collection_method: "Reconcile packaging BOM and issues to accepted retail units; record each additional non-paper component separately. Net packaging mass issued plus attributable rejects divided by accepted watches using that configuration"
       unit: "kg and Item(s)"
       frequency: "Each packaging specification and monthly reconciliation"
       temporal_coverage: "Same period as accepted-watch output"
       site_scope: "All retail-unit packaging applied at the reporting site"
-      aggregation_rule: "Net packaging mass issued plus attributable rejects divided by accepted watches using that configuration"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Approved packaging specification, calibrated sample weighing, issue records, and reconciliation"
     - protocol_id: cp_output_and_rejects
       process_id: "watch_final_assembly"
       flow_role: "accepted finished watches and rejected assembled watches"
       record_type: "quality-release, production, rework, and waste records"
       raw_fields: "product model; movement route; material configuration; packaged accepted count; rejected count and mass; rework entry and release; waste destination"
-      collection_method: "Reconcile final quality release to packaging and dispatch records; track rework until accepted output or waste exit"
+      collection_method: "Reconcile final quality release to packaging and dispatch records; track rework until accepted output or waste exit. Accepted count is the denominator; only rejects leaving the system are waste outputs"
       unit: "Item(s) and kg"
       frequency: "Each lot with monthly reconciliation"
       temporal_coverage: "Same period as all input protocols"
       site_scope: "All included final assembly and quality-release lines"
-      aggregation_rule: "Accepted count is the denominator; only rejects leaving the system are waste outputs"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Signed release records, test logs, rework genealogy, calibrated reject weighing, and dispatch manifests"
   calculation_rules:
     - id: calc_net_component_input
@@ -613,7 +613,7 @@ data_sources:
     used_for: "Mechanical-watch movement and external-case decomposition, material and processing disclosure, and electricity-geography sensitivity; not used as range evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2a02b1975d2d0ecd62491b9f33acc9994e4c2ff52f0846f731eaa000995da5ce"
+  source_sha256: "sha256:314b8bcac5f90b67980087211c00d24b54d9b19de524b6dd78e61640c3175959"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5627"
@@ -664,16 +664,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22389"
+    - unit_id: "normative_21959"
       family: "allocation"
       span:
         start:
-          offset: 22389
-          line: 320
+          offset: 21959
+          line: 322
           column: 1
         end:
-          offset: 23620
-          line: 329
+          offset: 23190
+          line: 331
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Multi-product assembly and packaging operations | Avoid allocation by separate product bills of materials, accepted and reject counts, direct labor or machine records, and submetered utility data wherever practicable. |  |\n| `allocation_shared_utilities` | Shared electricity, water, and directly supporting facility loads | Allocate only the residual shared amount using a documented physical driver that reflects consumption, such as measured machine hours, test cycles, or occupied equipment time; retain the total and reconciliation. |  |\n| `allocation_rework` | Internal rework | Assign rework inputs and losses to the product family that caused them and count only successfully released watches in the reference-product denominator. |  |\n| `allocation_recycling` | Recovered solvent, recyclable rejects, and waste treatment | Report recovered materials and wastes at the foreground boundary without netting avoided virgin-material or treatment credits into the foreground inventory; place substitution or recycling credits in an explicitly disclosed downstream scenario. |  |\n\n"
       headings:
@@ -692,12 +692,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22389
-              line: 320
+              offset: 21959
+              line: 322
               column: 1
             end:
-              offset: 22429
-              line: 320
+              offset: 21999
+              line: 322
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -712,16 +712,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32255"
+    - unit_id: "normative_32094"
       family: "validation"
       span:
         start:
-          offset: 32255
-          line: 362
+          offset: 32094
+          line: 366
           column: 1
         end:
-          offset: 34129
-          line: 373
+          offset: 33968
+          line: 377
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_output` | Reference flow | Confirm exactly one `finished_watch` reference output is reported as one accepted packaged item and that rejects do not increase the denominator. | `un-cpc-3-0-structure-2025`; `un-cpc-2-1-hs-correspondence-2013` |\n| `validate_route_exclusivity` | Band, strap, movement, and power inputs | Confirm only the material and power rows applicable to the declared product configuration carry amounts; justify any weighted product-family average with model-level quantities. | `casio-environmental-report-2003`; `hes-so-he-arc-mechanical-watch-eco-audit-2022` |\n| `validate_inventory_reconciliation` | Components, utilities, solvent, water, output, rework, and waste | Confirm all normalized values use the same accepted-watch denominator and period, and reconcile each protocol to source totals before normalization. |  |\n| `validate_no_umbrella_flows` | Site-specific additions | Reject combined labels such as utilities, packaging materials, mixed chemicals, wastes and residues, or emissions to air; every added row must represent one physical or chemical exchange. |  |\n| `validate_boundary_claim` | Dataset profile | A gate-to-gate dataset must not be presented as cradle-to-gate unless all required upstream component and supply datasets are linked; use, maintenance, transport, and end-of-life require separate downstream modelling. | `casio-environmental-report-2003`; `hes-so-he-arc-mechanical-watch-eco-audit-2022` |\n| `validate_unresolved_identities` | UUID-empty rows | Keep unresolved rows visible and do not publish an exact Tiangong identity until a public state-100 direct read confirms semantic identity, classification, flow type, property, unit group, product state, geography, technology, and general comment. |  |\n\n"
       headings:
@@ -740,12 +740,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32255
-              line: 362
+              offset: 32094
+              line: 366
               column: 1
             end:
-              offset: 32277
-              line: 362
+              offset: 32116
+              line: 366
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -816,132 +816,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_22389"
+      unit_id: "normative_21959"
       source_span:
         start:
-          offset: 22502
-          line: 324
+          offset: 22072
+          line: 326
           column: 1
         end:
-          offset: 22759
-          line: 324
+          offset: 22329
+          line: 326
           column: 258
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_22389"
+      unit_id: "normative_21959"
       source_span:
         start:
-          offset: 22760
-          line: 325
+          offset: 22330
+          line: 327
           column: 1
         end:
-          offset: 23079
-          line: 325
+          offset: 22649
+          line: 327
           column: 320
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_22389"
+      unit_id: "normative_21959"
       source_span:
         start:
-          offset: 23080
-          line: 326
+          offset: 22650
+          line: 328
           column: 1
         end:
-          offset: 23280
-          line: 326
+          offset: 22850
+          line: 328
           column: 201
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_22389"
+      unit_id: "normative_21959"
       source_span:
         start:
-          offset: 23281
-          line: 327
+          offset: 22851
+          line: 329
           column: 1
         end:
-          offset: 23618
-          line: 327
+          offset: 23188
+          line: 329
           column: 338
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_output"
       identity_kind: "explicit"
-      unit_id: "normative_32255"
+      unit_id: "normative_32094"
       source_span:
         start:
-          offset: 32350
-          line: 366
+          offset: 32189
+          line: 370
           column: 1
         end:
-          offset: 32613
-          line: 366
+          offset: 32452
+          line: 370
           column: 264
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_32255"
+      unit_id: "normative_32094"
       source_span:
         start:
-          offset: 32614
-          line: 367
+          offset: 32453
+          line: 371
           column: 1
         end:
-          offset: 32953
-          line: 367
+          offset: 32792
+          line: 371
           column: 340
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_32255"
+      unit_id: "normative_32094"
       source_span:
         start:
-          offset: 32954
-          line: 368
+          offset: 32793
+          line: 372
           column: 1
         end:
-          offset: 33214
-          line: 368
+          offset: 33053
+          line: 372
           column: 261
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_umbrella_flows"
       identity_kind: "explicit"
-      unit_id: "normative_32255"
+      unit_id: "normative_32094"
       source_span:
         start:
-          offset: 33215
-          line: 369
+          offset: 33054
+          line: 373
           column: 1
         end:
-          offset: 33466
-          line: 369
+          offset: 33305
+          line: 373
           column: 252
     - pointer: "/validation_rules/4"
       rule_id: "validate_boundary_claim"
       identity_kind: "explicit"
-      unit_id: "normative_32255"
+      unit_id: "normative_32094"
       source_span:
         start:
-          offset: 33467
-          line: 370
+          offset: 33306
+          line: 374
           column: 1
         end:
-          offset: 33819
-          line: 370
+          offset: 33658
+          line: 374
           column: 353
     - pointer: "/validation_rules/5"
       rule_id: "validate_unresolved_identities"
       identity_kind: "explicit"
-      unit_id: "normative_32255"
+      unit_id: "normative_32094"
       source_span:
         start:
-          offset: 33820
-          line: 371
+          offset: 33659
+          line: 375
           column: 1
         end:
-          offset: 34127
-          line: 371
+          offset: 33966
+          line: 375
           column: 308
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -970,27 +970,27 @@ normative_context:
           column: 304
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22389"
+      unit_id: "normative_21959"
       source_span:
         start:
-          offset: 22389
-          line: 320
+          offset: 21959
+          line: 322
           column: 1
         end:
-          offset: 22429
-          line: 320
+          offset: 21999
+          line: 322
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32255"
+      unit_id: "normative_32094"
       source_span:
         start:
-          offset: 32255
-          line: 362
+          offset: 32094
+          line: 366
           column: 1
         end:
-          offset: 32277
-          line: 362
+          offset: 32116
+          line: 366
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -999,5 +999,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2a02b1975d2d0ecd62491b9f33acc9994e4c2ff52f0846f731eaa000995da5ce"
-  generated_content_sha256: "sha256:907a6d8bb15686f3e74ca2940010ea2615299d3ddfa16daaaf5a6e61d5e070e1"
+    sha256: "sha256:314b8bcac5f90b67980087211c00d24b54d9b19de524b6dd78e61640c3175959"
+  generated_content_sha256: "sha256:491b349e5f538113f49f242ab49b9764b4caaa5518b828ac8b8ab9b44af12c1f"

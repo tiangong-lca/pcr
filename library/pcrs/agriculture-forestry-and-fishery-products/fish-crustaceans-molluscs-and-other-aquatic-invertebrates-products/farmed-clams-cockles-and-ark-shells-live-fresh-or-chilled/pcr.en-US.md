@@ -35,7 +35,9 @@ This PCR applies to foreground data packages produced by farm operators or by pr
 | How much | 1 kg drained live weight in shell |
 | How well | Marketable size grade; live, fresh or chilled state as declared; mortality and reject share within declared limits |
 | How long or cycle | One grow-out production cycle from stocking to dispatch, including landing-site handling |
-| reference_flow_link | Process `landing_site_handling`, Outputs, Product flows, row `reference_product_output` |
+| reference_flow_link | `reference_product_output` |
+
+Select one physical output for the declared route using the conditions on the linked card. The reference quantity applies to that output alone.
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +49,8 @@ This PCR applies to foreground data packages produced by farm operators or by pr
 | Required qualifiers | species; culture system (intertidal flat, pond, or suspended); product state (live, fresh, or chilled); in-shell drained live weight; production region and site; grow-out cycle period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Use `reference_product_output` after `landing_site_handling` or the saleable portion of `harvested_clams` for direct release at landing. Both use drained in-shell live weight.
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +103,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Clam seed from a hatchery, nursery or natural collection crosses the foreground boundary at stocking and starts the grow-out cycle. The quantity is obtained from stocking logs and supplier delivery notes.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Clam seed (spat), live, at farm gate
 - Flow property / unit: Mass / kg
 - Amount rule: stocked seed mass per production cycle, with seed count and size grade recorded alongside
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_stocking_records`
 
@@ -122,13 +128,15 @@ Clam seed from a hatchery, nursery or natural collection crosses the foreground 
 
 Nitrogen fertilizer such as urea is recorded when pond fertilization is practised to sustain phytoplankton. The quantity is obtained from purchase invoices and field application logs.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Nitrogen fertilizer (urea or equivalent)
 - Flow property / unit: Mass / kg
 - Amount rule: applied fertilizer mass per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_records`
 
@@ -145,13 +153,15 @@ Nitrogen fertilizer such as urea is recorded when pond fertilization is practise
 
 Phosphate fertilizer is recorded when pond fertilization is practised. The quantity is obtained from purchase invoices and field application logs.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Superphosphate `8c9749b5-e19f-4480-a575-3058aff804b3`
 - Flow property / unit: Mass / kg
 - Amount rule: applied fertilizer mass per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_records`
 
@@ -168,13 +178,15 @@ Phosphate fertilizer is recorded when pond fertilization is practised. The quant
 
 Lime is recorded when ponds or culture bottoms are disinfected or conditioned before stocking. The quantity is obtained from pond preparation logs and purchase invoices.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: hydrated lime dry slaked `88c10493-a480-431e-9ea2-372d3a99318d`
 - Flow property / unit: Mass / kg
 - Amount rule: applied lime mass per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pond_preparation_records`
 
@@ -191,13 +203,15 @@ Lime is recorded when ponds or culture bottoms are disinfected or conditioned be
 
 Electricity powers aerators and water exchange pumps during grow-out. The quantity is obtained from meter readings or utility bills allocated to the grow-out process.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered electricity allocated to grow-out per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
 
@@ -214,13 +228,15 @@ Electricity powers aerators and water exchange pumps during grow-out. The quanti
 
 Diesel fuels culture boats and machinery used for inspection, maintenance and in-situ work during grow-out. The quantity is obtained from fuel purchase records and equipment logs.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Diesel `9fc9d30c-0229-459c-a7f5-8f55d6533225`
 - Flow property / unit: Mass / kg
 - Amount rule: diesel consumed by grow-out operations per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 
@@ -237,13 +253,15 @@ Diesel fuels culture boats and machinery used for inspection, maintenance and in
 
 Nets, mesh bags, ropes and other plastic culture gear are consumed over their service life. The quantity is obtained from stock records and replacement logs annualized per cycle.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: polyethylene low density granulate (PE-LD) `4f19f116-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: annualized consumption of plastic gear per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_consumption_records`
 
@@ -260,13 +278,15 @@ Nets, mesh bags, ropes and other plastic culture gear are consumed over their se
 
 Bamboo stakes and supports are recorded when intertidal or pond culture uses bamboo structures. The quantity is obtained from stock records annualized per cycle.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Bamboo Wood `b5a65214-5930-42b6-994f-02fbcf42798b`
 - Flow property / unit: Volume / m3
 - Amount rule: annualized bamboo consumption per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_consumption_records`
 
@@ -291,13 +311,15 @@ Bamboo stakes and supports are recorded when intertidal or pond culture uses bam
 
 Market-size live clams standing in the culture system at the end of grow-out transfer to harvesting. The quantity equals the harvested yield reconciled with harvest records.
 
+Source basis — per production cycle output.
+
 - Selected flow: Farmed clams, cockles and ark shells, live, fresh or chilled `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - Flow property / unit: Mass / kg
 - Amount rule: marketable live weight per production cycle reconciled with harvest yield records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production cycle output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_yield_records`
 
@@ -316,13 +338,15 @@ Market-size live clams standing in the culture system at the end of grow-out tra
 
 Worn-out nets, ropes and other plastic gear leave the process as waste at replacement. The quantity is obtained from waste transfer notes or weighed disposal records.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Plastic Waste `3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3`
 - Flow property / unit: Mass / kg
 - Amount rule: disposed plastic gear mass per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -339,13 +363,15 @@ Worn-out nets, ropes and other plastic gear leave the process as waste at replac
 
 Clams that die during grow-out and their shell residues are collected or returned to the culture bottom. The quantity is estimated from periodic mortality inspections.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Dead stock and shell residues from bivalve culture
 - Flow property / unit: Mass / kg
 - Amount rule: estimated dead stock mass per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_records`
 
@@ -364,13 +390,15 @@ Clams that die during grow-out and their shell residues are collected or returne
 
 Net nitrogen exchange between the culture system and coastal water combines fertilizer input, influent water nitrogen, harvested biomass removal and sediment retention; negative values denote net removal by the clams. The quantity is calculated by rule `cr_nutrient_balance`.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: nitrogen, total (excluding N2) `e1716164-e906-48e4-ad77-8f2ec4a9a4c5`
 - Flow property / unit: Mass / kg
 - Amount rule: net nitrogen exchange per production cycle from the nutrient balance calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_nutrient_balance_records`
 
@@ -387,13 +415,15 @@ Net nitrogen exchange between the culture system and coastal water combines fert
 
 Net phosphorus exchange between the culture system and coastal water follows the same balance as nitrogen; negative values denote net removal. The quantity is calculated by rule `cr_nutrient_balance`.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: phosphorus, total `f9df3107-6b59-4067-b920-3c61cf3630c7`
 - Flow property / unit: Mass / kg
 - Amount rule: net phosphorus exchange per production cycle from the nutrient balance calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_nutrient_balance_records`
 
@@ -410,13 +440,15 @@ Net phosphorus exchange between the culture system and coastal water follows the
 
 Biodeposits and maintenance activities change suspended solids exchange with the surrounding water. The quantity is modelled when direct measurement is unavailable.
 
+Source basis — per kg marketable live clams transferred to harvest.
+
 - Selected flow: Suspended solids, unspecified `618d3d9a-9f85-417d-b0c4-e87942a9e345`
 - Flow property / unit: Mass / kg
 - Amount rule: modelled net suspended solids per production cycle
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg marketable live clams transferred to harvest
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 - Range: Suspended solids screening estimate
@@ -438,13 +470,15 @@ Biodeposits and maintenance activities change suspended solids exchange with the
 
 Diesel fuels harvest boats, dredges and pump systems during harvesting. The quantity is obtained from fuel purchase records and equipment logs allocated to harvesting.
 
+Source basis — per kg harvested live clams landed.
+
 - Selected flow: Diesel `9fc9d30c-0229-459c-a7f5-8f55d6533225`
 - Flow property / unit: Mass / kg
 - Amount rule: diesel consumed by harvesting per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested live clams landed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records_harvest`
 
@@ -461,13 +495,15 @@ Diesel fuels harvest boats, dredges and pump systems during harvesting. The quan
 
 Electricity powers hydraulic harvesting pumps and winches where used. The quantity is obtained from meter readings allocated to harvesting.
 
+Source basis — per kg harvested live clams landed.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered electricity allocated to harvesting per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested live clams landed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records_harvest`
 
@@ -490,15 +526,17 @@ Electricity powers hydraulic harvesting pumps and winches where used. The quanti
 
 ###### Harvested live clams landed (`harvested_clams`)
 
-Harvested live clams are landed and transferred to landing-site handling. The quantity is obtained from landing weighing records.
+Weigh landed live clams before transfer to handling or direct release. For direct release reconcile the landing weight with the saleable dispatch weight.
+
+Source basis — per production cycle output.
 
 - Selected flow: Farmed clams, cockles and ark shells, live, fresh or chilled `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - Flow property / unit: Mass / kg
 - Amount rule: landed live weight per production cycle from calibrated weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production cycle output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_yield_records_harvest`
 
@@ -517,13 +555,15 @@ Harvested live clams are landed and transferred to landing-site handling. The qu
 
 Undersized clams and incidental by-catch sorted at harvest are returned to the culture water. The quantity is estimated from sorting records at landing.
 
+Source basis — per kg harvested live clams landed.
+
 - Selected flow: Undersized clams and incidental by-catch returned alive
 - Flow property / unit: Mass / kg
 - Amount rule: estimated returned mass per production cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested live clams landed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_yield_records_harvest`
 
@@ -542,13 +582,15 @@ Undersized clams and incidental by-catch sorted at harvest are returned to the c
 
 Dredging, raking or hydraulic harvesting disturbs sediment and releases suspended solids. The quantity is modelled when direct measurement is unavailable.
 
+Source basis — per kg harvested live clams landed.
+
 - Selected flow: Suspended solids, unspecified `618d3d9a-9f85-417d-b0c4-e87942a9e345`
 - Flow property / unit: Mass / kg
 - Amount rule: modelled suspended solids release per production cycle
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg harvested live clams landed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 - Range: Harvest sediment disturbance screening estimate
@@ -570,13 +612,15 @@ Dredging, raking or hydraulic harvesting disturbs sediment and releases suspende
 
 Clean water for washing and depuration crosses the boundary at the landing facility; seawater may substitute tap water and is recorded as water volume with the source declared. The quantity is obtained from water meters or pumping records.
 
+Source basis — per kg dispatched live, fresh or chilled clams.
+
 - Selected flow: Tap water `3a8411b6-e476-4f98-9d77-0d492661a07f`
 - Flow property / unit: Volume / m3
 - Amount rule: metered water volume per handling season
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dispatched live, fresh or chilled clams
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 
@@ -593,13 +637,15 @@ Clean water for washing and depuration crosses the boundary at the landing facil
 
 Electricity powers depuration pumps, aeration, ice making and cold storage at the landing facility. The quantity is obtained from meter readings allocated to handling.
 
+Source basis — per kg dispatched live, fresh or chilled clams.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: metered electricity allocated to handling per season
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dispatched live, fresh or chilled clams
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
 
@@ -616,13 +662,15 @@ Electricity powers depuration pumps, aeration, ice making and cold storage at th
 
 Ice is recorded when the product is chilled for dispatch. The quantity is obtained from purchase invoices or ice-maker records.
 
+Source basis — per kg dispatched live, fresh or chilled clams.
+
 - Selected flow: Ice and snow `1ff2c05e-4b5d-4971-9883-65f2a6b0007f`
 - Flow property / unit: Mass / kg
 - Amount rule: ice consumed per handling season
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dispatched live, fresh or chilled clams
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ice_records`
 
@@ -647,12 +695,16 @@ Ice is recorded when the product is chilled for dispatch. The quantity is obtain
 
 The reference product leaves the landing-site gate live, fresh or chilled for first sale. The quantity is obtained from dispatch weighing records and equals the reference flow amount of 1 kg in the normalized data package.
 
+Measurement basis — dispatched live weight per handling season; normalized to 1 kg reference flow.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Farmed clams, cockles and ark shells, live, fresh or chilled `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - Flow property / unit: Mass / kg
-- Amount rule: dispatched live weight per handling season; normalized to 1 kg reference flow
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: reference flow of 1 kg dispatched product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_dispatch_records`
@@ -672,13 +724,15 @@ The reference product leaves the landing-site gate live, fresh or chilled for fi
 
 Dead or broken clams rejected during grading leave the process as organic waste. The quantity is obtained from grading line records.
 
+Source basis — per kg dispatched live, fresh or chilled clams.
+
 - Selected flow: Rejected dead or broken clams from grading
 - Flow property / unit: Mass / kg
 - Amount rule: rejected mass per handling season
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dispatched live, fresh or chilled clams
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_records`
 
@@ -697,13 +751,15 @@ Dead or broken clams rejected during grading leave the process as organic waste.
 
 Depuration and washing effluent carries organic matter measured as chemical oxygen demand. The quantity is modelled from effluent volume and declared effluent quality or measured directly.
 
+Source basis — per kg dispatched live, fresh or chilled clams.
+
 - Selected flow: Chemical Oxygen Demand `e57fc631-2c77-457a-aa30-be79e357792b`
 - Flow property / unit: Mass / kg
 - Amount rule: modelled or measured COD load per handling season
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dispatched live, fresh or chilled clams
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 - Range: Effluent COD screening estimate
@@ -719,13 +775,15 @@ Depuration and washing effluent carries organic matter measured as chemical oxyg
 
 Washing effluent carries sand, silt and shell debris as suspended solids. The quantity is modelled from effluent volume and declared effluent quality or measured directly.
 
+Source basis — per kg dispatched live, fresh or chilled clams.
+
 - Selected flow: Suspended solids, unspecified `618d3d9a-9f85-417d-b0c4-e87942a9e345`
 - Flow property / unit: Mass / kg
 - Amount rule: modelled or measured suspended solids load per handling season
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dispatched live, fresh or chilled clams
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 
 - Range: Effluent suspended solids screening estimate
@@ -751,23 +809,23 @@ Washing effluent carries sand, silt and shell debris as suspended solids. The qu
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_seed_stocking_records` | `grow_out_culture` | clam seed input | stocking log | seed batch id; stocked mass; seed count; size grade; stocking date | farm stocking records with supplier delivery notes | kg | per stocking event | full grow-out cycle | each pond or culture parcel | sum of stocked seed mass per cycle | supplier invoices; signed stocking log |
-| `cp_fertilizer_records` | `grow_out_culture` | fertilizer inputs | purchase and application log | product name; nutrient content; applied mass; application date | purchase invoices and field application log | kg | per application | full grow-out cycle | each pond | sum per cycle by fertilizer product | invoices; fertilizer label or specification |
-| `cp_pond_preparation_records` | `grow_out_culture` | lime input | preparation record | lime product; applied mass; date; pond area | pond preparation log with purchase invoices | kg | per pond preparation | one preparation per production cycle | each pond | sum per cycle | preparation log; purchase invoices |
-| `cp_electricity_records` | `grow_out_culture` | electricity input | metered consumption record | meter reading; period; allocated equipment | meter readings or utility bills, allocated by equipment hours where shared | kWh | monthly | at least one full production cycle | whole farm allocated to processes | sum per period allocated to each process | utility bills; meter reading records |
-| `cp_fuel_records` | `grow_out_culture` | diesel input | fuel log | fuel type; mass or volume; date; equipment | fuel purchase records and equipment logs | kg | per purchase or monthly | full production cycle | farm fleet allocated to processes | sum per cycle allocated to each process | fuel invoices; equipment hour logs |
-| `cp_material_consumption_records` | `grow_out_culture` | gear material inputs | consumption record | material type; mass or volume; service life; replaced share | stock records and replacement logs annualized over service life | kg or m3 | per replacement event | full production cycle | each culture parcel | annualized consumption summed per cycle | purchase invoices; inventory counts |
-| `cp_harvest_yield_records` | `grow_out_culture` | harvested output | harvest log | harvest date; parcel; landed live weight | landing weighing with calibrated scales | kg | per harvest event | harvest season of the cycle | each harvested parcel | sum per cycle | weighing records; sales slips |
-| `cp_mortality_records` | `grow_out_culture` | dead stock output | mortality log | event date; estimated mass; cause; disposal route | periodic mortality estimates during culture inspection | kg | monthly or per event | full production cycle | each culture parcel | sum per cycle | inspection notes; disposal records |
-| `cp_waste_records` | `grow_out_culture` | waste gear output | waste transfer log | waste type; mass; disposal route | waste transfer notes or weighed disposal records | kg | per disposal event | full production cycle | whole farm | sum per cycle | waste contractor receipts |
-| `cp_nutrient_balance_records` | `grow_out_culture` | nutrient balance inputs | water and biomass test record | fertilizer nutrient input; influent water nutrient concentration; harvested biomass nutrient content | laboratory analysis of water and biomass samples with fertilizer specifications | kg | water sampled at stocking, mid-cycle and harvest; biomass at harvest | full production cycle | each pond or water exchange zone | cycle nutrient balance normalized per kg output | laboratory reports; sampling records |
-| `cp_water_records` | `landing_site_handling` | process water input | water meter log | source type; volume; period | water meter readings or pumping records | m3 | monthly | handling season of the cycle | landing facility | sum per season | meter readings; utility bills |
-| `cp_ice_records` | `landing_site_handling` | ice input | ice consumption log | ice mass; date; source | purchase invoices or ice-maker records | kg | per dispatch day | handling season of the cycle | landing facility | sum per season | invoices; ice-maker logs |
-| `cp_product_dispatch_records` | `landing_site_handling` | reference product output | dispatch log | dispatch date; product state; mass; grade | calibrated scale weighing at dispatch | kg | per dispatch | handling season of the cycle | landing facility | sum per season | dispatch notes; sales records |
-| `cp_reject_records` | `landing_site_handling` | grading rejects output | grading log | reject mass; cause; disposal route | grading line records | kg | per grading batch | handling season of the cycle | landing facility | sum per season | grading logs; disposal records |
-| `cp_electricity_records_harvest` | `harvesting` | electricity input | metered consumption record | meter reading; period; allocated equipment | meter readings or utility bills allocated to harvesting equipment | kWh | monthly | harvest season of the cycle | farm allocated to harvesting | sum per harvest season allocated to the process | utility bills; meter reading records |
-| `cp_fuel_records_harvest` | `harvesting` | diesel input | fuel log | fuel type; mass or volume; date; equipment | fuel purchase records and equipment logs allocated to harvesting | kg | per purchase or monthly | harvest season of the cycle | farm fleet allocated to harvesting | sum per harvest season allocated to the process | fuel invoices; equipment hour logs |
-| `cp_harvest_yield_records_harvest` | `harvesting` | harvested output and returned undersized | harvest and sorting log | harvest date; parcel; landed live weight; returned undersized and by-catch estimate | landing weighing with calibrated scales and sorting estimates | kg | per harvest event | harvest season of the cycle | each harvested parcel | sum per cycle | weighing records; sorting notes |
+| `cp_seed_stocking_records` | `grow_out_culture` | clam seed input | stocking log | seed batch id; stocked mass; seed count; size grade; stocking date | farm stocking records with supplier delivery notes. sum of stocked seed mass per cycle | kg | per stocking event | full grow-out cycle | each pond or culture parcel | per 1 kg reference flow | supplier invoices; signed stocking log |
+| `cp_fertilizer_records` | `grow_out_culture` | fertilizer inputs | purchase and application log | product name; nutrient content; applied mass; application date | purchase invoices and field application log. sum per cycle by fertilizer product | kg | per application | full grow-out cycle | each pond | per 1 kg reference flow | invoices; fertilizer label or specification |
+| `cp_pond_preparation_records` | `grow_out_culture` | lime input | preparation record | lime product; applied mass; date; pond area | pond preparation log with purchase invoices. sum per cycle | kg | per pond preparation | one preparation per production cycle | each pond | per 1 kg reference flow | preparation log; purchase invoices |
+| `cp_electricity_records` | `grow_out_culture` | electricity input | metered consumption record | meter reading; period; allocated equipment | meter readings or utility bills, allocated by equipment hours where shared. sum per period allocated to each process | kWh | monthly | at least one full production cycle | whole farm allocated to processes | per 1 kg reference flow | utility bills; meter reading records |
+| `cp_fuel_records` | `grow_out_culture` | diesel input | fuel log | fuel type; mass or volume; date; equipment | fuel purchase records and equipment logs. sum per cycle allocated to each process | kg | per purchase or monthly | full production cycle | farm fleet allocated to processes | per 1 kg reference flow | fuel invoices; equipment hour logs |
+| `cp_material_consumption_records` | `grow_out_culture` | gear material inputs | consumption record | material type; mass or volume; service life; replaced share | stock records and replacement logs annualized over service life. annualized consumption summed per cycle | kg or m3 | per replacement event | full production cycle | each culture parcel | per 1 kg reference flow | purchase invoices; inventory counts |
+| `cp_harvest_yield_records` | `grow_out_culture` | harvested output | harvest log | harvest date; parcel; landed live weight | landing weighing with calibrated scales. sum per cycle | kg | per harvest event | harvest season of the cycle | each harvested parcel | per 1 kg reference flow | weighing records; sales slips |
+| `cp_mortality_records` | `grow_out_culture` | dead stock output | mortality log | event date; estimated mass; cause; disposal route | periodic mortality estimates during culture inspection. sum per cycle | kg | monthly or per event | full production cycle | each culture parcel | per 1 kg reference flow | inspection notes; disposal records |
+| `cp_waste_records` | `grow_out_culture` | waste gear output | waste transfer log | waste type; mass; disposal route | waste transfer notes or weighed disposal records. sum per cycle | kg | per disposal event | full production cycle | whole farm | per 1 kg reference flow | waste contractor receipts |
+| `cp_nutrient_balance_records` | `grow_out_culture` | nutrient balance inputs | water and biomass test record | fertilizer nutrient input; influent water nutrient concentration; harvested biomass nutrient content | laboratory analysis of water and biomass samples with fertilizer specifications. cycle nutrient balance normalized per kg output | kg | water sampled at stocking, mid-cycle and harvest; biomass at harvest | full production cycle | each pond or water exchange zone | per 1 kg reference flow | laboratory reports; sampling records |
+| `cp_water_records` | `landing_site_handling` | process water input | water meter log | source type; volume; period | water meter readings or pumping records. sum per season | m3 | monthly | handling season of the cycle | landing facility | per 1 kg reference flow | meter readings; utility bills |
+| `cp_ice_records` | `landing_site_handling` | ice input | ice consumption log | ice mass; date; source | purchase invoices or ice-maker records. sum per season | kg | per dispatch day | handling season of the cycle | landing facility | per 1 kg reference flow | invoices; ice-maker logs |
+| `cp_product_dispatch_records` | `landing_site_handling` | reference product output | dispatch log | dispatch date; product state; mass; grade | calibrated scale weighing at dispatch. sum per season | kg | per dispatch | handling season of the cycle | landing facility | per 1 kg reference flow | dispatch notes; sales records |
+| `cp_reject_records` | `landing_site_handling` | grading rejects output | grading log | reject mass; cause; disposal route | grading line records. sum per season | kg | per grading batch | handling season of the cycle | landing facility | per 1 kg reference flow | grading logs; disposal records |
+| `cp_electricity_records_harvest` | `harvesting` | electricity input | metered consumption record | meter reading; period; allocated equipment | meter readings or utility bills allocated to harvesting equipment. sum per harvest season allocated to the process | kWh | monthly | harvest season of the cycle | farm allocated to harvesting | per 1 kg reference flow | utility bills; meter reading records |
+| `cp_fuel_records_harvest` | `harvesting` | diesel input | fuel log | fuel type; mass or volume; date; equipment | fuel purchase records and equipment logs allocated to harvesting. sum per harvest season allocated to the process | kg | per purchase or monthly | harvest season of the cycle | farm fleet allocated to harvesting | per 1 kg reference flow | fuel invoices; equipment hour logs |
+| `cp_harvest_yield_records_harvest` | `harvesting` | harvested output and returned undersized | harvest and sorting log | harvest date; parcel; landed live weight; returned undersized and by-catch estimate | landing weighing with calibrated scales and sorting estimates. sum per cycle | kg | per harvest event | harvest season of the cycle | each harvested parcel | per 1 kg reference flow | weighing records; sorting notes |
 
 ### Calculation Rules
 
@@ -777,6 +835,8 @@ Washing effluent carries sand, silt and shell debris as suspended solids. The qu
 | `cr_electricity_unit_conversion` | electricity rows | electricity_MJ = electricity_kWh x 3.6 | metered electricity in kWh | electricity amount on an energy basis where the dataset requires it |  |
 | `cr_nutrient_balance` | `nutrient_n_exchange`; `nutrient_p_exchange` | net_nutrient_exchange = fertilizer_nutrient_input + influent_water_nutrient - harvested_biomass_nutrient - declared_sediment_retention; a negative result denotes net removal from the water and must be disclosed with its calculation inputs | fertilizer records; influent water nutrient tests; harvested biomass nutrient tests | net nitrogen or phosphorus exchange per kg reference product |  |
 | `cr_harvest_mass_closure` | `harvesting`; `landing_site_handling` | harvested_mass = dispatched_mass + grading_reject_mass + handling_mortality_mass; deviations beyond 10 percent must be explained in the data package | harvest yield records; dispatch records; reject records | reconciled harvest-to-dispatch mass closure |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | When landing_site_handling applies, use the dispatched mass of reference_product_output. Chilled or depurated lots require this step. For direct release at landing, use the saleable drained in-shell live weight from harvested_clams after reconciling rejects and losses. Count each released lot once. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

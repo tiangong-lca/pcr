@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 一台完整装置按声明利用率情景运行 |
 | How well | 达到声明的波长范围、辐射输出或辐照度、治疗或诊断性能、暴露控制配置及适用安全分类 |
 | How long or cycle | 声明的参考使用寿命，以年及运行小时或治疗循环表示，并包含声明的维护与光源更换制度 |
-| reference_flow_link | 一台可销售装置，其生命周期交换按该装置及声明参考使用寿命归一化 |
+| reference_flow_link | `packaged_apparatus` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 Item(s) |
+| 参考数量 | 1 |
 | 参考产品流 | 可销售紫外线或红外线医疗装置（Tiangong UUID 未解决） |
 | 参考流属性 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 紫外线、红外线或组合光源；医疗/外科/牙科/兽医预期用途；波长范围；光源技术；额定辐射输出或辐照度；暴露控制模式；市电或电池供电；装置型号及配置；已安装光源数量；净质量和包装质量；生产地域及年份；声明使用寿命；利用率情景；清洁/消毒状态；无菌状态（如有）；随附附件；包装配置；纳入报废阶段时的报废地域 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　一台可销售装置，其生命周期交换按该装置及声明参考使用寿命归一化
 
 ## 4. 计量与单位规则
 
@@ -101,13 +103,15 @@ sync_with: pcr.en-US.md
 
 声明装置安装紫外线发射模块时记录一个该类模块；仅红外线配置方可不适用本行。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：紫外线光源模块（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：已验收装置中所安装紫外线发射模块的实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
 - 来源：`iec-60601-2-57-2023`
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 声明装置安装红外线发射模块时记录一个该类模块；仅紫外线配置方可不适用本行。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：红外线光源模块（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：已验收装置中所安装红外线发射模块的实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
 - 来源：`iec-60601-2-57-2023`
@@ -131,13 +137,15 @@ sync_with: pcr.en-US.md
 
 仅当未装配元器件的印制线路板跨越装配边界时记录本行；采购的已装配控制组件需要日后确认其自身精确流身份。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：印制线路板 `a8bd954c-59b3-4317-b4de-02a17d6da5ca`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：安装于已验收装置中的印制线路板实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
 - 来源：
@@ -146,13 +154,15 @@ sync_with: pcr.en-US.md
 
 成品铝合金外壳作为一个采购装置部件跨越边界时记录。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：铝合金装置外壳（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：安装于已验收装置中的外壳实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
 - 来源：
@@ -161,13 +171,15 @@ sync_with: pcr.en-US.md
 
 成品不锈钢外壳作为一个采购装置部件跨越边界时记录。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：不锈钢装置外壳（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：安装于已验收装置中的外壳实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
 - 来源：
@@ -176,13 +188,15 @@ sync_with: pcr.en-US.md
 
 仅当光学玻璃毛坯在装配场址加工时记录本投入；采购的成品光学件需要其自身产品身份。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：光学玻璃毛坯 `a68c2948-174f-4e17-a3ee-f2b289d50d18`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：已验收装置所消耗光学玻璃毛坯的实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
 - 来源：
@@ -191,13 +205,15 @@ sync_with: pcr.en-US.md
 
 随附市电电源线或内部电源线组件存在时，将其作为一个产品投入记录。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：医疗装置电源线（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：安装于或随已验收装置供应的电源线实测验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
 - 来源：
@@ -206,13 +222,15 @@ sync_with: pcr.en-US.md
 
 记录机械和电气装配、控制配置、老化以及最终电气和光学/辐射度学测试所用计量电力。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：可归属于已验收装置的计量或设施分表电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_utilities`
 - 来源：
@@ -221,13 +239,15 @@ sync_with: pcr.en-US.md
 
 部件或装置清洁用工艺水跨越装配过程边界时记录。
 
+原始记录基准　每台已验收装配装置。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：可归属于已验收装置的计量或批次记录工艺水质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台已验收装配装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_utilities`
 - 来源：
@@ -244,13 +264,15 @@ sync_with: pcr.en-US.md
 
 记录通过声明的电气、光学/辐射度学、软件/控制和放行测试且尚未进行销售包装的完整装置。
 
+原始记录基准　每个装置装配批次。
+
 - 选定流：已装配紫外线或红外线医疗装置（Tiangong UUID 未解决）
 - 流属性/单位：Number of items / item
 - 数量规则：已验收装配装置数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个装置装配批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_units`
 - 来源：`un-cpc-3-0-structure-2025`; `iec-60601-2-57-2023`
@@ -269,13 +291,15 @@ sync_with: pcr.en-US.md
 
 记录参考装置消耗的瓦楞纸板销售箱和运输箱。
 
+原始记录基准　每台已放行包装装置。
+
 - 选定流：瓦楞纸箱 `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：已放行包装装置所消耗纸箱的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已放行包装装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom`
 - 来源：
@@ -284,13 +308,15 @@ sync_with: pcr.en-US.md
 
 记录用作袋、包裹或保护膜的非泡沫聚乙烯薄膜；将薄膜牌号和厚度保留为前景限定信息。
 
+原始记录基准　每台已放行包装装置。
+
 - 选定流：聚乙烯 `1ff32f1d-77ac-4a6f-b91c-67b08b13e55a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：已放行包装装置所消耗聚乙烯薄膜的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台已放行包装装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom`
 - 来源：
@@ -299,13 +325,15 @@ sync_with: pcr.en-US.md
 
 包装设备和最终放行作业用电单独计量或按物理驱动因素分配时记录。
 
+原始记录基准　每台已放行包装装置。
+
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；单位组 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：可归属于已放行装置的计量包装电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台已放行包装装置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_utilities`
 - 来源：
@@ -322,13 +350,15 @@ sync_with: pcr.en-US.md
 
 记录包含所有随附附件、说明书和销售包装的已放行参考产品。
 
+产出计量　已放行包装装置数量。原始记录基准　每个包装批次。
+
 - 选定流：可销售紫外线或红外线医疗装置（Tiangong UUID 未解决）
-- 流属性/单位：Number of items / item
-- 数量规则：已放行包装装置数量
+- 流属性/单位：Number of items / Item(s)
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_units`
 - 来源：`un-cpc-3-0-structure-2025`
@@ -347,12 +377,14 @@ sync_with: pcr.en-US.md
 
 按实际运输质量和路线距离记录包装装置的各段公路运输。
 
+原始记录基准　每台交付参考装置。
+
 - 选定流：公路货运服务 `482c5e1a-bd9d-53d0-afeb-f2d3b56e8179`
 - 流属性/单位：mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km；单位组 质量*距离（Unit of kg*km）`3620148f-c5db-48ce-9065-a10092089aca`
 - 数量规则：每段公路路线的运输质量乘路线距离
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每台交付参考装置
+- 归一化基准：每个参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distribution_routes`
@@ -362,12 +394,14 @@ sync_with: pcr.en-US.md
 
 仅当声明配送路线实际采用集装箱船海运时记录。
 
+原始记录基准　每台交付参考装置。
+
 - 选定流：海运货物运输，集装箱船 `eb46993a-20d8-400e-81eb-66732ff4900b`
 - 流属性/单位：mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km；单位组 质量*距离（Unit of kg*km）`3620148f-c5db-48ce-9065-a10092089aca`
 - 数量规则：每段集装箱船海运的运输质量乘海运路线距离
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每台交付参考装置
+- 归一化基准：每个参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_distribution_routes`
@@ -400,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：参考使用寿命内按运行模式计量的电力总和
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每台参考装置的使用寿命
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_use_logs`
@@ -415,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每次清洁实测用水量乘参考使用寿命内记录的清洁次数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每台参考装置的使用寿命
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_use_logs`
@@ -430,7 +464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：参考使用寿命内安装的替换紫外线发射器模块实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台参考装置的使用寿命
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance_logs`
@@ -445,7 +479,7 @@ sync_with: pcr.en-US.md
 - 数量规则：参考使用寿命内安装的替换红外线发射器模块实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台参考装置的使用寿命
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance_logs`
@@ -470,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：参考使用寿命内拆除的紫外线灯实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台参考装置的使用寿命
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance_logs`
@@ -485,7 +519,7 @@ sync_with: pcr.en-US.md
 - 数量规则：参考使用寿命内拆除的红外线灯实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台参考装置的使用寿命
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance_logs`
@@ -510,7 +544,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入声明报废路线的废弃装置实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每台废弃参考装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_records`
@@ -541,14 +575,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_assembly_bom` | `apparatus_assembly` | installed component input | 批准 BOM、收货与生产领料记录 | 型号；修订版；部件身份；供应商；批次；验收质量；领用质量；退料质量；合格装置数量 | 将批准 BOM 与仓库领料及合格生产记录核对 | kg 和 item | 每批或每生产期 | 连续 12 个月代表期，或生产不足 12 个月时的全部生产 | 范围内每个装配场址 | 净验收部件质量除以合格装配装置数量；不同配置分开 | 批准 BOM 修订版、供应商规格、校准秤记录及核对签字 |
-| `cp_assembly_utilities` | `apparatus_assembly`; `packaging_release` | electricity and process water | 公用工程表计、分表及生产日志 | 表计起止；kWh；水质量或体积；换算密度假设；运行小时；装置数量；分配驱动因素 | 优先读取专用表；否则按因果物理驱动因素分配经核对的设施总表 | kWh、MJ、kg 和 h | 每月及每个代表生产期 | 连续 12 个月代表期，或生产不足 12 个月时的全部生产 | 每个装配和包装场址 | 扣除有记录的非生产负荷，按声明驱动因素分配后除以合格输出 | 表计校准、账单核对、停机日志和分配工作表 |
-| `cp_output_units` | `apparatus_assembly`; `packaging_release` | accepted output | 放行与测试记录 | 序列号或批号；型号；配置；合格数量；拒收数量；净质量；包装质量；测试状态 | 只计通过声明放行测试的产品，并测量代表性净质量和毛质量 | item 和 kg | 每批 | 整个报告期 | 每个放行场址 | 按配置汇总合格产品；不得用废品抵减合格输出 | 签字放行记录、测试结果和秤校准 |
-| `cp_packaging_bom` | `packaging_release` | packaging input | 包装规格及领用记录 | 包装部件身份；材料；牌号；单位质量；领用数量；退回或废弃数量；放行装置数量 | 将包装 BOM 与领用量及放行产品核对 | kg 和 item | 每种包装配置及修订版 | 报告期 | 每个包装场址 | 净包装质量除以放行装置数量；可重复使用运输包装分开 | 批准包装规格、供应商声明及领用核对 |
-| `cp_distribution_routes` | `distribution` | freight service | 货运及路线记录 | 起点；终点；方式；车辆或船舶类别；运输毛质量；距离；装载率约定；空返；交付数量 | 将承运文件与地理空间或承运方距离记录匹配 | kg、km 和 kg*km | 每票货或代表性路线分层 | 报告期 | 所有纳入配送路线 | 各方式和各段分别计算后除以交付参考装置数 | 提单、承运发票、路线记录及质量核对 |
-| `cp_use_logs` | `use_maintenance` | use electricity and cleaning water | 表计、治疗日志及经验证说明 | 型号；运行模式；功率；时长；治疗次数；待机时间；清洁次数；每次用水；使用寿命基准 | 计量代表性装置，或结合记录利用率采用经验证的模式特定功率数据 | kWh、MJ、h、cycle 和 kg water | 每个试验期并年度更新利用率 | 声明的参考使用寿命情景 | 声明的用户地域和场所 | 按声明利用率情景汇总模式能耗和事件用水；不同用户设置分开 | 校准表计、协议、使用说明及情景批准 |
-| `cp_maintenance_logs` | `use_maintenance` | replacement emitter and spent lamp | 维修与零件记录 | 序列号；日期；发射器类型；零件号；安装质量；拆除质量；故障模式；运行小时；处理路线 | 核对维修工单、零件领用及拆除部件记录 | item、kg 和 h | 每次维护事件 | 声明的参考使用寿命 | 纳入的在用产品群或代表性维修样本 | 按光源技术汇总每台参考装置的安装与拆除质量 | 维修工单、零件规格、秤记录和废物转移联单 |
-| `cp_end_of_life_records` | `end_of_life` | discarded apparatus | 收集和处理记录 | 型号；净质量；污染状态；收集路线；处理设施；下游数据集；地域 | 将资产报废与收集及处理文件匹配 | item 和 kg | 每次处置事件或代表性情景更新 | 声明的报废情景年份 | 声明的报废地域 | 收集、再使用、处理、回收、再循环和处置路线分开；归一化至一台废弃装置 | 资产报废记录、废物转移联单、设施证据及情景批准 |
+| `cp_assembly_bom` | `apparatus_assembly` | installed component input | 批准 BOM、收货与生产领料记录 | 型号；修订版；部件身份；供应商；批次；验收质量；领用质量；退料质量；合格装置数量 | 将批准 BOM 与仓库领料及合格生产记录核对。净验收部件质量除以合格装配装置数量；不同配置分开 | kg 和 item | 每批或每生产期 | 连续 12 个月代表期，或生产不足 12 个月时的全部生产 | 范围内每个装配场址 | 每个参考流 | 批准 BOM 修订版、供应商规格、校准秤记录及核对签字 |
+| `cp_assembly_utilities` | `apparatus_assembly`; `packaging_release` | electricity and process water | 公用工程表计、分表及生产日志 | 表计起止；kWh；水质量或体积；换算密度假设；运行小时；装置数量；分配驱动因素 | 优先读取专用表；否则按因果物理驱动因素分配经核对的设施总表。扣除有记录的非生产负荷，按声明驱动因素分配后除以合格输出 | kWh、MJ、kg 和 h | 每月及每个代表生产期 | 连续 12 个月代表期，或生产不足 12 个月时的全部生产 | 每个装配和包装场址 | 每个参考流 | 表计校准、账单核对、停机日志和分配工作表 |
+| `cp_output_units` | `apparatus_assembly`; `packaging_release` | accepted output | 放行与测试记录 | 序列号或批号；型号；配置；合格数量；拒收数量；净质量；包装质量；测试状态 | 只计通过声明放行测试的产品，并测量代表性净质量和毛质量。按配置汇总合格产品；不得用废品抵减合格输出 | item 和 kg | 每批 | 整个报告期 | 每个放行场址 | 每个参考流 | 签字放行记录、测试结果和秤校准 |
+| `cp_packaging_bom` | `packaging_release` | packaging input | 包装规格及领用记录 | 包装部件身份；材料；牌号；单位质量；领用数量；退回或废弃数量；放行装置数量 | 将包装 BOM 与领用量及放行产品核对。净包装质量除以放行装置数量；可重复使用运输包装分开 | kg 和 item | 每种包装配置及修订版 | 报告期 | 每个包装场址 | 每个参考流 | 批准包装规格、供应商声明及领用核对 |
+| `cp_distribution_routes` | `distribution` | freight service | 货运及路线记录 | 起点；终点；方式；车辆或船舶类别；运输毛质量；距离；装载率约定；空返；交付数量 | 将承运文件与地理空间或承运方距离记录匹配。各方式和各段分别计算后除以交付参考装置数 | kg、km 和 kg*km | 每票货或代表性路线分层 | 报告期 | 所有纳入配送路线 | 每个参考流 | 提单、承运发票、路线记录及质量核对 |
+| `cp_use_logs` | `use_maintenance` | use electricity and cleaning water | 表计、治疗日志及经验证说明 | 型号；运行模式；功率；时长；治疗次数；待机时间；清洁次数；每次用水；使用寿命基准 | 计量代表性装置，或结合记录利用率采用经验证的模式特定功率数据。按声明利用率情景汇总模式能耗和事件用水；不同用户设置分开 | kWh、MJ、h、cycle 和 kg water | 每个试验期并年度更新利用率 | 声明的参考使用寿命情景 | 声明的用户地域和场所 | 每个参考流 | 校准表计、协议、使用说明及情景批准 |
+| `cp_maintenance_logs` | `use_maintenance` | replacement emitter and spent lamp | 维修与零件记录 | 序列号；日期；发射器类型；零件号；安装质量；拆除质量；故障模式；运行小时；处理路线 | 核对维修工单、零件领用及拆除部件记录。按光源技术汇总每台参考装置的安装与拆除质量 | item、kg 和 h | 每次维护事件 | 声明的参考使用寿命 | 纳入的在用产品群或代表性维修样本 | 每个参考流 | 维修工单、零件规格、秤记录和废物转移联单 |
+| `cp_end_of_life_records` | `end_of_life` | discarded apparatus | 收集和处理记录 | 型号；净质量；污染状态；收集路线；处理设施；下游数据集；地域 | 将资产报废与收集及处理文件匹配。收集、再使用、处理、回收、再循环和处置路线分开；归一化至一台废弃装置 | item 和 kg | 每次处置事件或代表性情景更新 | 声明的报废情景年份 | 声明的报废地域 | 每个参考流 | 资产报废记录、废物转移联单、设施证据及情景批准 |
 
 ### 计算规则
 
@@ -559,6 +593,7 @@ sync_with: pcr.en-US.md
 | `calc_transport_service` | 公路及海运 | 运输毛质量（kg）×路线距离（km）/交付装置数量 | 运输质量；分段距离；交付数量 | 每台交付装置的 kg*km | `eu-pef-2021-2279` |
 | `calc_lifetime_use` | 使用电力和清洁用水 | 声明参考使用寿命内各模式或事件数量×事件次数之和 | 各运行模式功率和小时；待机功率和小时；清洁用水和次数 | 每个参考使用寿命的 MJ 电力及 kg 工艺用水 | `eu-mdr-2017-745`; `eu-pef-2021-2279` |
 | `calc_replacement_balance` | 替换发射器和废灯行 | 按紫外线和红外线技术分别汇总安装替换件质量及拆除废灯质量 | 维修记录；安装零件质量；拆除零件质量 | 每个参考使用寿命的 kg 替换产品及 kg 废灯 | `eu-mdr-2017-745` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 Item(s) 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 Item(s) 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -37,7 +37,7 @@ The representative foreground route begins with a cotton/synthetic blended stapl
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Yarn (other than sewing thread) of synthetic staple fibres, containing less than 85% by weight of such fibres `914fcc34-ead6-4938-af63-b4ffa94e0a99` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -91,13 +91,15 @@ When constructing a foreground data package, every required qualifier shall be d
 
 This is the single incoming fibre intermediate for the representative cotton/synthetic route. Its lot composition and issued mass cross the foreground boundary at the spinning mill.
 
+Source basis — per 1 kg accepted conforming yarn output.
+
 - Selected flow: Blended staple fibre sliver; cotton and man-made fibres blend, at plant, CN `0d57947b-b2f9-4a30-8a2c-7f648fd0ee55`
 - Flow property / unit: Mass / kg
 - Amount rule: Record the issued sliver mass by production lot and normalize it to accepted conforming yarn output; do not apply a default yield.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted conforming yarn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sliver_mass`
 - Sources: `jrc-textiles-bref-2023`
@@ -106,13 +108,15 @@ This is the single incoming fibre intermediate for the representative cotton/syn
 
 This card covers the one declared Chinese user-side low-voltage electricity scenario used by motors, suction and winding equipment. Electricity for any separately modelled heat treatment is not combined here.
 
+Source basis — per 1 kg accepted conforming yarn output.
+
 - Selected flow: Alternating current; less than 1 kV; consumption mix, at user, CN `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: Record process-meter electricity or a documented submeter allocation for the included stages and normalize it to accepted conforming yarn output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conforming yarn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022`
@@ -121,13 +125,15 @@ This card covers the one declared Chinese user-side low-voltage electricity scen
 
 This is the single lubricant product applied to staple fibres or spinning equipment and attributable to the yarn lot. Its Tiangong identity remains unresolved because the retrieved POY and FDY oils are filament-yarn products.
 
+Source basis — per 1 kg accepted conforming yarn output.
+
 - Selected flow: Synthetic ester spinning lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: Record lubricant issued to the included spinning stages minus measured return to stock, normalized to accepted conforming yarn output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conforming yarn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_mass`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022`
@@ -144,12 +150,14 @@ This is the single lubricant product applied to staple fibres or spinning equipm
 
 This is the accepted reference product after winding and quality release at the spinning-mill gate.
 
+Output measurement — Record net accepted yarn mass after package tare and rejection accounting on the declared moisture basis.
+
 - Selected flow: Yarn (other than sewing thread) of synthetic staple fibres, containing less than 85% by weight of such fibres `914fcc34-ead6-4938-af63-b4ffa94e0a99`
 - Flow property / unit: Mass / kg
-- Amount rule: Record net accepted yarn mass after package tare and rejection accounting on the declared moisture basis.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted conforming yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass`
@@ -161,13 +169,15 @@ This is the accepted reference product after winding and quality release at the 
 
 This is the single separately collected loose-fibre waste stream captured from the representative drawing, spinning and winding route. It excludes fabric waste and generic particulate waste.
 
+Source basis — per 1 kg accepted conforming yarn output.
+
 - Selected flow: Captured polyester-cotton staple fibre waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh the captured loose-fibre waste removed from the included stages by lot or reporting period and normalize it to accepted conforming yarn output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted conforming yarn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_waste_mass`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022`
@@ -188,11 +198,11 @@ This is the single separately collected loose-fibre waste stream captured from t
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_sliver_mass` | `sliver_to_yarn_spinning` | Blended staple-fibre sliver input | Material issue and supplier composition records | lot_id; issued_mass_kg; returned_mass_kg; polymer; synthetic_fraction; co_fibre; co_fibre_fraction; moisture_basis; supplier | Reconciled warehouse issue records and supplier specification or composition test | kg | Each production lot | Dataset reporting period | Included spinning line and product | Sum issued minus returned mass, then divide by accepted yarn mass on the same basis | Calibrated scale record; lot trace; composition certificate or test |
-| `cp_electricity_meter` | `sliver_to_yarn_spinning` | Low-voltage electricity input | Meter record | meter_id; start_reading_kWh; end_reading_kWh; included_equipment; allocation_key; downtime | Dedicated meter preferred; otherwise documented submeter allocation | kWh | Each meter interval | Dataset reporting period | Included drawing, roving, spinning, suction and winding equipment | Net kWh divided by accepted yarn mass for the same interval | Meter identifier; reading images or export; allocation worksheet |
-| `cp_lubricant_mass` | `sliver_to_yarn_spinning` | Synthetic ester spinning lubricant input | Material issue record | product_name; safety_data_sheet; lot_id; issued_mass_kg; returned_mass_kg | Reconciled issue and return records | kg | Each issue or production lot | Dataset reporting period | Included spinning equipment and yarn product | Sum issued minus returned mass, then divide by accepted yarn mass | Issue record; return record; safety data sheet |
+| `cp_sliver_mass` | `sliver_to_yarn_spinning` | Blended staple-fibre sliver input | Material issue and supplier composition records | lot_id; issued_mass_kg; returned_mass_kg; polymer; synthetic_fraction; co_fibre; co_fibre_fraction; moisture_basis; supplier | Reconciled warehouse issue records and supplier specification or composition test. Sum issued minus returned mass, then divide by accepted yarn mass on the same basis | kg | Each production lot | Dataset reporting period | Included spinning line and product | per 1 kg reference flow | Calibrated scale record; lot trace; composition certificate or test |
+| `cp_electricity_meter` | `sliver_to_yarn_spinning` | Low-voltage electricity input | Meter record | meter_id; start_reading_kWh; end_reading_kWh; included_equipment; allocation_key; downtime | Dedicated meter preferred; otherwise documented submeter allocation. Net kWh divided by accepted yarn mass for the same interval | kWh | Each meter interval | Dataset reporting period | Included drawing, roving, spinning, suction and winding equipment | per 1 kg reference flow | Meter identifier; reading images or export; allocation worksheet |
+| `cp_lubricant_mass` | `sliver_to_yarn_spinning` | Synthetic ester spinning lubricant input | Material issue record | product_name; safety_data_sheet; lot_id; issued_mass_kg; returned_mass_kg | Reconciled issue and return records. Sum issued minus returned mass, then divide by accepted yarn mass | kg | Each issue or production lot | Dataset reporting period | Included spinning equipment and yarn product | per 1 kg reference flow | Issue record; return record; safety data sheet |
 | `cp_yarn_mass` | `sliver_to_yarn_spinning` | Finished conforming yarn output | Production and quality release record | lot_id; gross_mass_kg; package_tare_kg; rejected_mass_kg; accepted_mass_kg; moisture_basis; yarn_count; twist | Calibrated scale and quality-release system | kg | Each production lot | Dataset reporting period | Included product and spinning line | Sum accepted net yarn mass after tare and rejection accounting | Scale calibration; quality-release record; lot trace |
-| `cp_fibre_waste_mass` | `sliver_to_yarn_spinning` | Captured blended fibre waste output | Waste weighing record | lot_or_period; container_gross_mass_kg; container_tare_kg; fibre_composition; destination | Dedicated labelled container and calibrated scale | kg | Each container removal | Dataset reporting period | Included drawing, spinning, suction and winding equipment | Sum net captured-fibre waste and divide by accepted yarn mass for the matched period | Scale record; container label; waste transfer or reuse record |
+| `cp_fibre_waste_mass` | `sliver_to_yarn_spinning` | Captured blended fibre waste output | Waste weighing record | lot_or_period; container_gross_mass_kg; container_tare_kg; fibre_composition; destination | Dedicated labelled container and calibrated scale. Sum net captured-fibre waste and divide by accepted yarn mass for the matched period | kg | Each container removal | Dataset reporting period | Included drawing, spinning, suction and winding equipment | per 1 kg reference flow | Scale record; container label; waste transfer or reuse record |
 
 ### Calculation Rules
 
@@ -201,6 +211,7 @@ This is the single separately collected loose-fibre waste stream captured from t
 | `calc_normalize_inventory` | Every foreground inventory row | Divide the matched-period net flow quantity by accepted net yarn mass on the same moisture basis; retain raw quantities and period links. | net flow quantity; accepted yarn mass | flow quantity per kg accepted yarn | `eu-textiles-bat-2022` |
 | `calc_material_reconciliation` | Material inputs and outputs | Compare net sliver plus net lubricant against accepted yarn plus captured fibre waste. Disclose the unreconciled difference and add separately identified atomic flows when records show another material output. | sliver mass; lubricant mass; yarn mass; captured fibre waste mass | material reconciliation and disclosed difference | `eu-textiles-bat-2022` |
 | `calc_synthetic_fraction` | Product composition | Divide the dry or equivalently conditioned mass of synthetic staple fibre by total fibre mass using one consistent basis. | synthetic staple-fibre mass; total fibre mass | synthetic staple-fibre mass fraction | `unsd-cpc-3-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 手表或钟表机芯 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至机芯零部件制造的实测净入库量，并调整库存变化和退回边角料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_fabrication_records`
@@ -118,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至机芯零部件制造的实测净入库量，并调整库存变化和退回边角料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_fabrication_records`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：零部件制造工作中心分表计量电量或按因果关系分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_fabrication_records`
@@ -154,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从制造转出的合格零部件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_fabrication_records`
@@ -170,7 +170,7 @@ sync_with: pcr.en-US.md
 - 数量规则：首次交付时的实测废物质量，并与投入、合格输出、库存变化及其他已记录损失核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_component_fabrication_records`
@@ -192,7 +192,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入精密清洗的零部件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_precision_cleaning_records`
@@ -206,7 +206,7 @@ sync_with: pcr.en-US.md
 - 数量规则：补充水计量量减去未进入清洗系统且单独计量的回流水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_precision_cleaning_records`
@@ -220,7 +220,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购量加期初库存，减期末库存、场外退回量和转出的回收溶剂
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_precision_cleaning_records`
@@ -234,7 +234,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清洗工作中心分表计量电量或按因果关系分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_precision_cleaning_records`
@@ -256,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开清洗过程的合格零部件实测干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_precision_cleaning_records`
@@ -272,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放体积或经核实的清洗系统水平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_precision_cleaning_records`
@@ -286,7 +286,7 @@ sync_with: pcr.en-US.md
 - 数量规则：废物首次交付时容器实测毛质量扣除皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_precision_cleaning_records`
@@ -308,7 +308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至装配的零部件套件实测干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_movement_assembly_records`
@@ -322,7 +322,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至合格电子式或石英式机芯批次的实测收货质量，并调整库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格电子式或石英式参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_movement_assembly_records`
@@ -337,7 +337,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至合格电子式或石英式机芯批次的实测收货质量，并调整库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格电子式或石英式参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_movement_assembly_records`
@@ -352,7 +352,7 @@ sync_with: pcr.en-US.md
 - 数量规则：点胶器发放量加期初库存，减期末库存和回收的未用润滑剂
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_movement_assembly_records`
@@ -366,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：件数乘以声明电池化学体系和尺寸对应的实测批次平均单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 含电池合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_movement_assembly_records`
@@ -381,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配工作中心分表计量电量或按因果关系分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_movement_assembly_records`
@@ -403,7 +403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入测试的已装配机芯实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_movement_assembly_records`
@@ -427,7 +427,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入验收过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_adjustment_testing_records`
@@ -441,7 +441,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测试工作中心分表计量电量或按因果关系分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_adjustment_testing_records`
@@ -463,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入包装的合格机芯实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_adjustment_testing_records`
@@ -479,7 +479,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终处置时实测不合格净质量，扣除返工成功并返回合格输出的机芯
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_adjustment_testing_records`
@@ -501,7 +501,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入包装的机芯实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_packaging_records`
@@ -515,7 +515,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装件数乘以实测空箱质量，扣除声明边界内退回的可重复使用运输箱
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch_packaging_records`
@@ -532,12 +532,14 @@ sync_with: pcr.en-US.md
 
 记录工厂大门处的合格机芯或完整机芯套件。包装质量不计入 1 kg 净参考数量，应单独报告。
 
+产出计量　由合格批次实测质量得到的 1 kg 净合格机芯输出固定归一化恒等式。
+
 - 选定流：手表或钟表机芯
 - 流属性/单位：Mass / kg
-- 数量规则：由合格批次实测质量得到的 1 kg 净合格机芯输出固定归一化恒等式
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 净合格参考机芯输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`mass-balance-identity`
@@ -557,15 +559,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_fabrication_records` | `component_fabrication` | 所列各材料、电力、合格零部件及废料交换 | 采购和领料记录；盘点；衡器；电表；废物转移记录 | 机芯型号；材料牌号；期初和期末库存；收货；退回；合格输出质量；废料质量；表计读数；表计分配驱动因素；时间戳 | 按批次和报告期核对各原子材料及输出，并保留表计和衡器识别信息 | kg；MJ | 每批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部零部件制造工作中心 | 汇总净原子投入与输出，按记录的因果驱动因素分配共用表计，再归一化至合格参考输出 | 衡器和表计校准记录；库存核对；废物转移凭证；材料平衡 |
-| `cp_precision_cleaning_records` | `precision_cleaning` | 所列各零部件、水、异丙醇、电力、废水及废溶剂交换 | 批次单；化学品领料；槽液库存；水表和电表；排放表；废物联单 | 清洗路线；零部件质量；水；异丙醇采购、回收、库存和转移；电力；废水体积；废溶剂毛重和皮重；化学指标 | 按清洗周期核对，区分水相和溶剂路线及回收循环 | kg；m3；MJ | 每个清洗周期，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部清洗设备和本地抽排 | 按原子交换和路线汇总，扣除已记录的回收转移，并归一化至合格参考输出 | 表计校准记录；化学品库存核对；排放分析；废物联单 |
-| `cp_movement_assembly_records` | `movement_assembly` | 所列各零部件、电子元件、润滑剂、电池、电力及已装配中间产品交换 | 物料清单；领料；盘点；点胶记录；装配计数；衡器；电表 | 机芯型号；路线；零部件标识；数量；实测单件质量；润滑剂领用和库存；电池化学体系及尺寸；电力；已装配输出质量；时间戳 | 将零部件和耗材领用与各机芯批次核对；仅采用实测批次平均单件质量换算件数 | kg；MJ | 每个装配批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部装配线和洁净区域 | 按原子交换和路线汇总，扣除退回的未用投入，并归一化至合格参考输出 | 受控物料清单；校准衡器；库存核对；表计记录；批次追溯 |
-| `cp_adjustment_testing_records` | `adjustment_testing` | 已装配投入、电力、合格输出及不合格机芯 | 测试系统日志；检验记录；返工日志；衡器；电表；废物处置记录 | 机芯型号；投入件数和质量；测试规范；通过、失败及返工状态；合格质量；最终不合格质量；电力；时间戳 | 将各序列号或批次结果链接到声明的验收规范和最终处置 | kg；MJ | 每个测试批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部调校和测试工位 | 合格输出加最终不合格量必须与投入、库存变化和已记录返工损失核对；归一化至合格输出 | 测试设备校准；签署的验收记录；返工追溯；衡器和表计校准 |
-| `cp_dispatch_packaging_records` | `dispatch_packaging` | 合格机芯、瓦楞纸箱及参考输出 | 装箱单；包装领用记录；包装皮重测量；合格机芯称量记录 | 机芯型号；装配状态；合格净质量；包装类型；件数；空箱质量；复用或退回状态；最终发运净质量；时间戳 | 称量有代表性的空包装，并将领用包装与发运机芯核对 | kg | 每个发运批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部发运包装区域 | 单独报告包装；将原子包装质量归一化至 1 kg 净合格机芯输出 | 装箱单核对；校准衡器；包装规范；退回记录 |
+| `cp_component_fabrication_records` | `component_fabrication` | 所列各材料、电力、合格零部件及废料交换 | 采购和领料记录；盘点；衡器；电表；废物转移记录 | 机芯型号；材料牌号；期初和期末库存；收货；退回；合格输出质量；废料质量；表计读数；表计分配驱动因素；时间戳 | 按批次和报告期核对各原子材料及输出，并保留表计和衡器识别信息。汇总净原子投入与输出，按记录的因果驱动因素分配共用表计，再归一化至合格参考输出 | kg；MJ | 每批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部零部件制造工作中心 | 每 1 kg 参考流 | 衡器和表计校准记录；库存核对；废物转移凭证；材料平衡 |
+| `cp_precision_cleaning_records` | `precision_cleaning` | 所列各零部件、水、异丙醇、电力、废水及废溶剂交换 | 批次单；化学品领料；槽液库存；水表和电表；排放表；废物联单 | 清洗路线；零部件质量；水；异丙醇采购、回收、库存和转移；电力；废水体积；废溶剂毛重和皮重；化学指标 | 按清洗周期核对，区分水相和溶剂路线及回收循环。按原子交换和路线汇总，扣除已记录的回收转移，并归一化至合格参考输出 | kg；m3；MJ | 每个清洗周期，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部清洗设备和本地抽排 | 每 1 kg 参考流 | 表计校准记录；化学品库存核对；排放分析；废物联单 |
+| `cp_movement_assembly_records` | `movement_assembly` | 所列各零部件、电子元件、润滑剂、电池、电力及已装配中间产品交换 | 物料清单；领料；盘点；点胶记录；装配计数；衡器；电表 | 机芯型号；路线；零部件标识；数量；实测单件质量；润滑剂领用和库存；电池化学体系及尺寸；电力；已装配输出质量；时间戳 | 将零部件和耗材领用与各机芯批次核对；仅采用实测批次平均单件质量换算件数。按原子交换和路线汇总，扣除退回的未用投入，并归一化至合格参考输出 | kg；MJ | 每个装配批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部装配线和洁净区域 | 每 1 kg 参考流 | 受控物料清单；校准衡器；库存核对；表计记录；批次追溯 |
+| `cp_adjustment_testing_records` | `adjustment_testing` | 已装配投入、电力、合格输出及不合格机芯 | 测试系统日志；检验记录；返工日志；衡器；电表；废物处置记录 | 机芯型号；投入件数和质量；测试规范；通过、失败及返工状态；合格质量；最终不合格质量；电力；时间戳 | 将各序列号或批次结果链接到声明的验收规范和最终处置。合格输出加最终不合格量必须与投入、库存变化和已记录返工损失核对；归一化至合格输出 | kg；MJ | 每个测试批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部调校和测试工位 | 每 1 kg 参考流 | 测试设备校准；签署的验收记录；返工追溯；衡器和表计校准 |
+| `cp_dispatch_packaging_records` | `dispatch_packaging` | 合格机芯、瓦楞纸箱及参考输出 | 装箱单；包装领用记录；包装皮重测量；合格机芯称量记录 | 机芯型号；装配状态；合格净质量；包装类型；件数；空箱质量；复用或退回状态；最终发运净质量；时间戳 | 称量有代表性的空包装，并将领用包装与发运机芯核对。单独报告包装；将原子包装质量归一化至 1 kg 净合格机芯输出 | kg | 每个发运批次，按月核对 | 具有代表性的连续 12 个月或声明的生产周期 | 范围内全部发运包装区域 | 每 1 kg 参考流 | 装箱单核对；校准衡器；包装规范；退回记录 |
 
 ### 计算规则
 

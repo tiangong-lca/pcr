@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of frozen surimi, excluding packaging"
   how_well: "Conforms to the declared fish species or species mix, formulation, additive system, moisture, gel-strength or commercial grade, contaminant and food-safety controls, packaging configuration, and frozen product specification"
   how_long_or_cycle: "One production batch at the factory gate; any frozen-storage duration represented before dispatch is declared separately"
-  reference_flow_link: "Surimi e6684e76-c555-40b8-9a7f-ecb12f574320"
+  reference_flow_link: "surimi_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_route
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link fish production, fishing or aquaculture, ingredients, packaging, electricity, fuels, refrigerants, water supply, and inbound transport to geographically and technologically appropriate upstream datasets."
   disclosure: "Declare fish species and origin, raw-fish state, facility geography, route variants, preservation state, reporting period, frozen-storage duration, treatment of same-category inputs, cut-offs, and allocation choices."
 reference_flow_definition:
-  reference_amount: "1 kg net mass"
+  reference_amount: "1"
   product_flow_ref:
     name: "Surimi"
     uuid: "e6684e76-c555-40b8-9a7f-ecb12f574320"
@@ -121,7 +121,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -148,7 +148,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -175,7 +175,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -194,7 +194,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -221,7 +221,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -247,7 +247,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output during the reporting period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -267,13 +267,13 @@ process_inventory:
           flow_ref:
             uuid: "e6684e76-c555-40b8-9a7f-ecb12f574320"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The reference output is conforming packaged frozen surimi ready for dispatch after the declared factory-gate storage period."
+          description: "The reference output is conforming packaged frozen surimi ready for dispatch after the declared factory-gate storage period. Output measurement — exactly 1 kg net mass after normalization; preserve measured gross batch output before normalization."
           amount:
-            expression: "exactly 1 kg net mass after normalization; preserve measured gross batch output before normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg net mass reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -291,7 +291,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -318,7 +318,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -345,7 +345,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -372,7 +372,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen surimi output during the reporting period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -420,48 +420,48 @@ dataset_production:
       flow_role: "accepted fish and formulation ingredients"
       record_type: "receiving, weigh, issue, return, formulation, and lot records"
       raw_fields: "date; lot_id; supplier; species; origin; state; ingredient_id; gross_mass; tare_mass; returned_mass; unit"
-      collection_method: "calibrated scales and inventory reconciliation"
+      collection_method: "calibrated scales and inventory reconciliation. sum accepted or net-issued mass by material and batch, then normalize to net output"
       unit: "kg"
       frequency: "each lot and batch"
       temporal_coverage: "full represented production period"
       site_scope: "all represented receiving and formulation points"
-      aggregation_rule: "sum accepted or net-issued mass by material and batch, then normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; supplier and lot traceability; formulation authorization; reconciliation"
     - protocol_id: cp_water_records
       process_id: "surimi_manufacturing"
       flow_role: "process and cleaning water"
       record_type: "meter, batch, and sanitation records"
       raw_fields: "meter_id; start_reading; end_reading; batch_id; use_area; unit"
-      collection_method: "submeter reading or reconciled facility water balance"
+      collection_method: "submeter reading or reconciled facility water balance. convert volume using declared density when necessary, subtract excluded uses, and normalize to net output"
       unit: "kg or m3"
       frequency: "each batch where metered, otherwise at least monthly"
       temporal_coverage: "full represented production period"
       site_scope: "all represented process and sanitation uses"
-      aggregation_rule: "convert volume using declared density when necessary, subtract excluded uses, and normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; coverage map; balance reconciliation"
     - protocol_id: cp_packaging_records
       process_id: "surimi_manufacturing"
       flow_role: "packaging inputs"
       record_type: "packing-line count, issue, return, and component-mass records"
       raw_fields: "component_id; material; count_used; count_returned; sampled_component_mass; unit"
-      collection_method: "verified count-to-mass calculation reconciled to stores"
+      collection_method: "verified count-to-mass calculation reconciled to stores. net component count multiplied by verified component mass, summed by material"
       unit: "kg"
       frequency: "each packaging configuration and batch"
       temporal_coverage: "full represented production period"
       site_scope: "all represented packing lines"
-      aggregation_rule: "net component count multiplied by verified component mass, summed by material"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sampling record; scale calibration; issue-return reconciliation"
     - protocol_id: cp_energy_records
       process_id: "surimi_manufacturing"
       flow_role: "electricity and other energy"
       record_type: "utility meter, invoice, submeter, equipment runtime, and production records"
       raw_fields: "meter_id; opening; closing; unit; period; equipment; runtime; output_mass"
-      collection_method: "direct submetering preferred; otherwise documented engineering or production allocation"
+      collection_method: "direct submetering preferred; otherwise documented engineering or production allocation. subtract excluded loads, allocate shared loads under section 7, convert units explicitly, and normalize to net output"
       unit: "kWh or MJ"
       frequency: "continuous or monthly, aligned to production"
       temporal_coverage: "full represented production period including declared frozen storage"
       site_scope: "all represented processing, refrigeration, storage, sanitation, and treatment operations"
-      aggregation_rule: "subtract excluded loads, allocate shared loads under section 7, convert units explicitly, and normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; load inventory; reconciliation"
     - protocol_id: cp_product_output_records
       process_id: "surimi_manufacturing"
@@ -480,48 +480,48 @@ dataset_production:
       flow_role: "fish residues and recovered solids"
       record_type: "bin weights, dispatch tickets, recovery records, and mass balance"
       raw_fields: "batch_id; residue_type; wet_mass; moisture_or_solids; destination; revenue_status; unit"
-      collection_method: "direct weighing preferred; reconciled mass balance when direct measurement is unavailable"
+      collection_method: "direct weighing preferred; reconciled mass balance when direct measurement is unavailable. sum by residue type and destination, then normalize to net output"
       unit: "kg"
       frequency: "each batch or dispatch"
       temporal_coverage: "full represented production period"
       site_scope: "all preparation, washing, refining, and wastewater-solids points"
-      aggregation_rule: "sum by residue type and destination, then normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; dispatch ticket; receiver record; mass-balance closure"
     - protocol_id: cp_wastewater_records
       process_id: "surimi_manufacturing"
       flow_role: "process wastewater"
       record_type: "discharge meter, tank, laboratory, and treatment records"
       raw_fields: "period; discharge_mass_or_volume; solids; organic_load; destination; treatment_stage; unit"
-      collection_method: "direct discharge measurement or documented water balance with sampling"
+      collection_method: "direct discharge measurement or documented water balance with sampling. aggregate by treatment destination, convert volume when necessary, and normalize to net output"
       unit: "kg or m3"
       frequency: "continuous, batch, or representative sampling"
       temporal_coverage: "full represented production period"
       site_scope: "all represented discharge points"
-      aggregation_rule: "aggregate by treatment destination, convert volume when necessary, and normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; sampling plan; laboratory result; water-balance closure"
     - protocol_id: cp_packaging_waste_records
       process_id: "surimi_manufacturing"
       flow_role: "packaging and other solid waste"
       record_type: "waste weights, counts, dispatch tickets, and treatment records"
       raw_fields: "period; material; count; component_mass; waste_mass; destination; unit"
-      collection_method: "direct weighing or verified count-to-mass calculation"
+      collection_method: "direct weighing or verified count-to-mass calculation. sum by material and destination, then normalize to net output"
       unit: "kg"
       frequency: "each batch or dispatch"
       temporal_coverage: "full represented production period"
       site_scope: "all represented packing and storage areas"
-      aggregation_rule: "sum by material and destination, then normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; dispatch ticket; count-to-mass sampling"
     - protocol_id: cp_refrigerant_records
       process_id: "surimi_manufacturing"
       flow_role: "refrigerant makeup and emissions"
       record_type: "inventory, purchase, charge, recovery, disposal, and service records"
       raw_fields: "refrigerant_id; opening_stock; purchases; additions; recoveries; disposals; closing_stock; equipment_id; period; unit"
-      collection_method: "substance-specific refrigerant mass balance"
+      collection_method: "substance-specific refrigerant mass balance. calculate loss by substance, allocate shared systems under section 7, and normalize to net output"
       unit: "kg"
       frequency: "each service event and reporting-period close"
       temporal_coverage: "full represented production period"
       site_scope: "all represented freezing and cold-storage systems"
-      aggregation_rule: "calculate loss by substance, allocate shared systems under section 7, and normalize to net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "service tickets; invoices; inventory reconciliation; equipment register"
   calculation_rules:
     - id: calc_net_surimi_mass
@@ -662,19 +662,19 @@ data_sources:
     used_for: "Foreground primary-data expectations; technological, geographical, and temporal data-quality assessment; system-boundary completeness; subdivision and physical/economic allocation hierarchy; allocation disclosure and consistency"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:404c4218c863cf3c9d3342d6de5c06d779b0880f0a8ff8c54cec6f3d324a20fa"
+  source_sha256: "sha256:84350e7ca0aa526fc5e01e684bfe08a51b33da1c8ba28ddefa9479907a56e2b7"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5618"
+    - unit_id: "normative_5674"
       family: "system_boundary"
       span:
         start:
-          offset: 5618
-          line: 58
+          offset: 5674
+          line: 62
           column: 1
         end:
-          offset: 8182
-          line: 78
+          offset: 8238
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Fish and all purchased ingredients and packaging are received at the surimi manufacturing facility with supplier identity, quantity, product state, origin, and transport hand-off documented. |\n| starting_condition_role | factory_gate_input |\n| product_classification_scope | Frozen surimi represents CPC 3.0 code 21242; another otherwise-prepared or preserved fish product is covered only with its actual route and qualifiers declared. |\n| recursive_input_rule | Purchased surimi or another product within the same PCR scope is recorded as a visible technosphere input linked to an upstream dataset and is not recursively re-manufactured inside this foreground system. |\n| upstream_dataset_requirement | Link fish production, fishing or aquaculture, ingredients, packaging, electricity, fuels, refrigerants, water supply, and inbound transport to geographically and technologically appropriate upstream datasets. |\n| disclosure | Declare fish species and origin, raw-fish state, facility geography, route variants, preservation state, reporting period, frozen-storage duration, treatment of same-category inputs, cut-offs, and allocation choices. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_route` | representative frozen-surimi manufacture | Include the actual facility steps from raw-material reception through preparation, meat separation, repeated washing and dewatering, refining, final dewatering, ingredient mixing, packaging, freezing, metal detection, frozen storage, and dispatch preparation. | `codex-cxc-52-2003` |\n| `boundary_supporting_operations` | foreground supporting activities | Include measured cleaning and sanitation, process-water supply, wastewater handling before hand-off, refrigeration, on-site energy use, packaging losses, and handling of fish residues when they serve the represented production. | `codex-cxc-52-2003` |\n| `boundary_upstream_links` | purchased inputs | Represent purchased fish, ingredients, packaging, utilities, refrigerants, and inbound transport as product inputs linked to upstream datasets; do not treat their upstream burdens as zero. | `ghg-protocol-product-2011` |\n| `boundary_route_variants` | non-representative products or routes | Replace non-applicable representative steps with the actual preparation or preservation operations and disclose every material omission, addition, and preservation-state difference. | `codex-cxc-52-2003` |\n\n"
       headings:
@@ -693,12 +693,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5618
-              line: 58
+              offset: 5674
+              line: 62
               column: 1
             end:
-              offset: 5639
-              line: 58
+              offset: 5695
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -713,16 +713,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20838"
+    - unit_id: "normative_20761"
       family: "allocation"
       span:
         start:
-          offset: 20838
-          line: 331
+          offset: 20761
+          line: 337
           column: 1
         end:
-          offset: 22469
-          line: 341
+          offset: 22392
+          line: 347
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | separately measurable lines, batches, or operations | Avoid allocation where practicable by subdividing independently metered production lines, batches, storage periods, and treatment operations. | `ghg-protocol-product-2011` |\n| `allocation_physical_relation` | unavoidable shared burdens and co-products | When subdivision is not practicable, use a documented physical relationship that reflects how inputs and emissions change with surimi and co-product outputs; use measured wet mass only when mass is the relevant causal relation. | `ghg-protocol-product-2011` |\n| `allocation_economic_fallback` | co-products without a defensible physical relationship | If no defensible physical relationship exists, apply economic allocation using aligned price, quantity, geography, and reporting-period records, and disclose sensitivity to the selected period. | `ghg-protocol-product-2011` |\n| `allocation_waste_status` | fish residues, recovered solids, and other outputs | Classify an output as waste only when the holder discards it and no product revenue or intended beneficial use is represented; otherwise treat it as a co-product and apply the allocation hierarchy. | `ghg-protocol-product-2011` |\n| `allocation_consistency` | all foreground products and residues | Apply the same allocation method consistently to similar inputs and outputs, report allocation factors before normalization, and retain an unallocated mass-and-energy reconciliation. | `ghg-protocol-product-2011` |\n\n"
       headings:
@@ -741,12 +741,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20838
-              line: 331
+              offset: 20761
+              line: 337
               column: 1
             end:
-              offset: 20878
-              line: 331
+              offset: 20801
+              line: 337
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -761,16 +761,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32425"
+    - unit_id: "normative_32690"
       family: "validation"
       span:
         start:
-          offset: 32425
-          line: 380
+          offset: 32690
+          line: 388
           column: 1
         end:
-          offset: 34687
-          line: 393
+          offset: 34952
+          line: 401
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Confirm that the output uses Surimi `e6684e76-c555-40b8-9a7f-ecb12f574320`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and exactly 1 kg net mass excluding packaging. |  |\n| `validate_qualifiers` | dataset identity | Fail completeness when any required species, raw-fish state, product form, preservation state, formulation, moisture basis, grade, packaging, geography, period, storage duration, or allocation qualifier is missing. | `codex-cxc-52-2003` |\n| `validate_route_completeness` | representative process map | Confirm that every applicable reception, preparation, separation, washing and dewatering, refining, mixing, packaging, freezing, metal-detection, storage, and dispatch step is included or explicitly justified as not applicable. | `codex-cxc-52-2003` |\n| `validate_collection_links` | collected and calculated rows | Confirm that every foreground-record or calculated row links to an implemented collection protocol and retains its raw evidence and unit conversion. | `ghg-protocol-product-2011` |\n| `validate_mass_balance` | batch and reporting period | Confirm that wet-mass and packaging reconciliations were performed before normalization and that unexplained gaps are investigated and disclosed. |  |\n| `validate_allocation` | shared operations and co-products | Confirm subdivision was considered first, the selected physical or economic relationship is justified, factors sum to one, waste versus co-product status is documented, and the method is consistent across similar flows. | `ghg-protocol-product-2011` |\n| `validate_cold_chain_and_haccp` | product quality and food safety | Confirm that facility-specific HACCP, sanitation, metal-detection, time-temperature, deviation, corrective-action, and release records cover the represented production and frozen-storage period. | `codex-cxc-52-2003` |\n| `validate_estimate_disclosure` | provisional QA ranges and secondary estimates | Confirm that every `reasoned_estimate` is identified as provisional and is not presented as an industry benchmark or source-backed acceptance limit. |  |\n\n"
       headings:
@@ -789,12 +789,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32425
-              line: 380
+              offset: 32690
+              line: 388
               column: 1
             end:
-              offset: 32447
-              line: 380
+              offset: 32712
+              line: 388
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -813,272 +813,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_route"
       identity_kind: "explicit"
-      unit_id: "normative_5618"
+      unit_id: "normative_5674"
       source_span:
         start:
-          offset: 6952
-          line: 73
+          offset: 7008
+          line: 77
           column: 1
         end:
-          offset: 7310
-          line: 73
+          offset: 7366
+          line: 77
           column: 359
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_supporting_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5618"
+      unit_id: "normative_5674"
       source_span:
         start:
-          offset: 7311
-          line: 74
+          offset: 7367
+          line: 78
           column: 1
         end:
-          offset: 7634
-          line: 74
+          offset: 7690
+          line: 78
           column: 324
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5618"
+      unit_id: "normative_5674"
       source_span:
         start:
-          offset: 7635
-          line: 75
+          offset: 7691
+          line: 79
           column: 1
         end:
-          offset: 7904
-          line: 75
+          offset: 7960
+          line: 79
           column: 270
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_route_variants"
       identity_kind: "explicit"
-      unit_id: "normative_5618"
+      unit_id: "normative_5674"
       source_span:
         start:
-          offset: 7905
-          line: 76
+          offset: 7961
+          line: 80
           column: 1
         end:
-          offset: 8180
-          line: 76
+          offset: 8236
+          line: 80
           column: 276
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_20838"
+      unit_id: "normative_20761"
       source_span:
         start:
-          offset: 20951
-          line: 335
+          offset: 20874
+          line: 341
           column: 1
         end:
-          offset: 21213
-          line: 335
+          offset: 21136
+          line: 341
           column: 263
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_20838"
+      unit_id: "normative_20761"
       source_span:
         start:
-          offset: 21214
-          line: 336
+          offset: 21137
+          line: 342
           column: 1
         end:
-          offset: 21553
-          line: 336
+          offset: 21476
+          line: 342
           column: 340
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_20838"
+      unit_id: "normative_20761"
       source_span:
         start:
-          offset: 21554
-          line: 337
+          offset: 21477
+          line: 343
           column: 1
         end:
-          offset: 21871
-          line: 337
+          offset: 21794
+          line: 343
           column: 318
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_20838"
+      unit_id: "normative_20761"
       source_span:
         start:
-          offset: 21872
-          line: 338
+          offset: 21795
+          line: 344
           column: 1
         end:
-          offset: 22184
-          line: 338
+          offset: 22107
+          line: 344
           column: 313
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_20838"
+      unit_id: "normative_20761"
       source_span:
         start:
-          offset: 22185
-          line: 339
+          offset: 22108
+          line: 345
           column: 1
         end:
-          offset: 22467
-          line: 339
+          offset: 22390
+          line: 345
           column: 283
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 32520
-          line: 384
+          offset: 32785
+          line: 392
           column: 1
         end:
-          offset: 32793
-          line: 384
+          offset: 33058
+          line: 392
           column: 274
     - pointer: "/validation_rules/1"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 32794
-          line: 385
+          offset: 33059
+          line: 393
           column: 1
         end:
-          offset: 33077
-          line: 385
+          offset: 33342
+          line: 393
           column: 284
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 33078
-          line: 386
+          offset: 33343
+          line: 394
           column: 1
         end:
-          offset: 33392
-          line: 386
+          offset: 33657
+          line: 394
           column: 315
     - pointer: "/validation_rules/3"
       rule_id: "validate_collection_links"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 33393
-          line: 387
+          offset: 33658
+          line: 395
           column: 1
         end:
-          offset: 33637
-          line: 387
+          offset: 33902
+          line: 395
           column: 245
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 33638
-          line: 388
+          offset: 33903
+          line: 396
           column: 1
         end:
-          offset: 33845
-          line: 388
+          offset: 34110
+          line: 396
           column: 208
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 33846
-          line: 389
+          offset: 34111
+          line: 397
           column: 1
         end:
-          offset: 34159
-          line: 389
+          offset: 34424
+          line: 397
           column: 314
     - pointer: "/validation_rules/6"
       rule_id: "validate_cold_chain_and_haccp"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 34160
-          line: 390
+          offset: 34425
+          line: 398
           column: 1
         end:
-          offset: 34448
-          line: 390
+          offset: 34713
+          line: 398
           column: 289
     - pointer: "/validation_rules/7"
       rule_id: "validate_estimate_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 34449
-          line: 391
+          offset: 34714
+          line: 399
           column: 1
         end:
-          offset: 34685
-          line: 391
+          offset: 34950
+          line: 399
           column: 237
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5618"
+      unit_id: "normative_5674"
       source_span:
         start:
-          offset: 5618
-          line: 58
-          column: 1
-        end:
-          offset: 5639
-          line: 58
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5618"
-      source_span:
-        start:
-          offset: 5667
+          offset: 5674
           line: 62
           column: 1
         end:
-          offset: 6879
-          line: 69
+          offset: 5695
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5674"
+      source_span:
+        start:
+          offset: 5723
+          line: 66
+          column: 1
+        end:
+          offset: 6935
+          line: 73
           column: 234
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20838"
+      unit_id: "normative_20761"
       source_span:
         start:
-          offset: 20838
-          line: 331
+          offset: 20761
+          line: 337
           column: 1
         end:
-          offset: 20878
-          line: 331
+          offset: 20801
+          line: 337
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32425"
+      unit_id: "normative_32690"
       source_span:
         start:
-          offset: 32425
-          line: 380
+          offset: 32690
+          line: 388
           column: 1
         end:
-          offset: 32447
-          line: 380
+          offset: 32712
+          line: 388
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1087,5 +1087,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:404c4218c863cf3c9d3342d6de5c06d779b0880f0a8ff8c54cec6f3d324a20fa"
-  generated_content_sha256: "sha256:0379cd63c5508d7488379fb32ee480cedaa9602bbd6b09d50bf9064f2d9bb6f4"
+    sha256: "sha256:84350e7ca0aa526fc5e01e684bfe08a51b33da1c8ba28ddefa9479907a56e2b7"
+  generated_content_sha256: "sha256:7c44479fd75612041c3dc6c62bf3f325590b5a1d25d7b8cf715d9edf9233ae4e"

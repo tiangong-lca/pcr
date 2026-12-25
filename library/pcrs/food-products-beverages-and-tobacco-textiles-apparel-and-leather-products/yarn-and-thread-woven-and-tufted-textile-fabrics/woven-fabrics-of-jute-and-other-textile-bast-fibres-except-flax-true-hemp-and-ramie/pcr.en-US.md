@@ -37,7 +37,7 @@ The PCR covers greige and finished woven fabric only when the data package decla
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics of jute and other textile bast fibres (except flax, true hemp and ramie) `97e92077-1caf-4f27-9d87-9b49e9d6a4e2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,7 +99,7 @@ Spun jute or other in-scope bast-fibre yarn enters the mill for warping and weav
 - Amount rule: Supplier- and lot-recorded yarn mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_formation_materials`
@@ -114,7 +114,7 @@ Metered grid electricity supplies warping, sizing auxiliaries, loom drives, comp
 - Amount rule: Metered or invoice-reconciled electricity allocated to fabric formation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_formation_energy`
@@ -129,7 +129,7 @@ Modified starch is recorded when it is applied to protect and lubricate warp yar
 - Amount rule: Supplier- and batch-recorded mass of modified starch charged to sizing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_formation_materials`
@@ -144,7 +144,7 @@ Process water is recorded separately when it is supplied to prepare or apply the
 - Amount rule: Metered or batch-recorded water supplied to sizing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_formation_materials`
@@ -167,7 +167,7 @@ Greige woven fabric is the measured intermediate leaving fabric formation before
 - Amount rule: Lot-recorded mass of greige fabric released from weaving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_formation_materials`
@@ -184,7 +184,7 @@ Broken ends, loom waste, and other discarded in-scope yarn are recorded as one j
 - Amount rule: Weighed or inventory-reconciled mass sent to the declared recovery or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_formation_materials`
@@ -207,7 +207,7 @@ The measured greige intermediate enters the route-specific finishing and dispatc
 - Amount rule: Lot-recorded mass transferred from fabric formation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -222,7 +222,7 @@ Process water is recorded when used for desizing, washing, bleaching, dyeing, ri
 - Amount rule: Metered or batch-recorded water supplied to applicable finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -237,7 +237,7 @@ Sodium hydroxide is recorded when used in an applicable scouring, desizing, pH-c
 - Amount rule: Supplier- and batch-recorded delivered mass with concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -252,7 +252,7 @@ Hydrogen peroxide solution is recorded only when chlorine-free bleaching with th
 - Amount rule: Supplier- and batch-recorded delivered solution mass with concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -267,7 +267,7 @@ Metered grid electricity supplies wet-processing equipment, drying or curing aux
 - Amount rule: Metered or invoice-reconciled electricity allocated to finishing and dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -282,7 +282,7 @@ Purchased steam is recorded separately when it supplies washing, drying, curing,
 - Amount rule: Metered steam energy or supplier statement assigned to applicable finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -297,7 +297,7 @@ A paperboard tube is recorded when the accepted fabric is wound onto a tube for 
 - Amount rule: Purchasing or packing-record mass of paperboard tubes consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_records`
@@ -312,7 +312,7 @@ Polyethylene film is recorded when used to wrap the fabric roll for dispatch.
 - Amount rule: Purchasing or packing-record mass of polyethylene film consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_records`
@@ -330,12 +330,14 @@ Polyethylene film is recorded when used to wrap the fabric roll for dispatch.
 
 Accepted in-scope woven fabric leaves the foreground boundary in the declared greige or finished state; packaging mass is excluded from the reference amount.
 
+Output measurement — Weighed accepted net fabric mass released for dispatch.
+
 - Selected flow: Woven fabrics of jute and other textile bast fibres (except flax, true hemp and ramie) `97e92077-1caf-4f27-9d87-9b49e9d6a4e2`
 - Flow property / unit: Mass / kg
-- Amount rule: Weighed accepted net fabric mass released for dispatch
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_records`
@@ -352,7 +354,7 @@ Combined wastewater transferred to on-site or off-site treatment is recorded sep
 - Amount rule: Metered wastewater volume assigned to the applicable product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -367,7 +369,7 @@ Rejected edges, samples, and cut pieces of in-scope fabric are recorded as a fab
 - Amount rule: Weighed or inventory-reconciled offcut mass sent to the declared recovery or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_records`
@@ -385,16 +387,18 @@ Rejected edges, samples, and cut pieces of in-scope fabric are recorded as a fab
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabric_formation_materials` | `fabric_formation` | yarn, sizing agent, sizing water, greige output, and yarn waste | weighbridge, warehouse issue, batch, meter, and waste-transfer records | lot_id; flow_name; supplier; fibre_identity; quantity; unit; timestamp; destination | Reconcile issued inputs, metered water, greige output, stock change, and waste by production lot | kg or m3 as recorded | Each lot, aggregated monthly | At least one representative production year or the full declared period | All fabric-formation equipment serving the declared product | Sum by atomic flow and lot, then normalize to accepted reference-fabric mass | Calibrated scale or meter evidence; supplier documents; stock reconciliation; waste receipts |
-| `cp_fabric_formation_energy` | `fabric_formation` | grid electricity | submeter and invoice records | meter_id; opening_reading; closing_reading; period; production_line; allocation_key | Prefer direct submetering; reconcile to site invoices and document any allocation | kWh | Meter interval or monthly | Same period as product output | Fabric-formation equipment and assigned auxiliaries | Sum direct readings or documented allocation for the process | Meter calibration, invoice reconciliation, and allocation worksheet |
-| `cp_finishing_materials` | `finishing_and_dispatch` | greige fabric, water, sodium hydroxide, and hydrogen peroxide solution | batch recipe, issue, meter, supplier, and transfer records | lot_id; operation; chemical_name; concentration; quantity; unit; water_meter; fabric_mass | Record every applicable operation and reconcile chemical issues and water meters to the lot | kg or m3 as recorded | Each batch or continuous production run | Same period as product output | All on-site wet or chemical operations for the declared product | Sum each atomic flow separately; do not aggregate different chemicals | Batch sheets, safety data sheets, supplier specifications, meter calibration, and stock reconciliation |
-| `cp_finishing_energy` | `finishing_and_dispatch` | electricity and purchased steam | submeter, steam meter, and supplier records | meter_id; energy_carrier; reading; unit; pressure; temperature; period; operation | Measure each energy carrier separately and reconcile to supplier statements | kWh or MJ | Meter interval or monthly | Same period as product output | Finishing, inspection, packing, and assigned auxiliaries | Sum by energy carrier and process before normalization | Meter calibration, invoice reconciliation, and documented conversion factors |
-| `cp_wastewater_records` | `finishing_and_dispatch` | textile wastewater to treatment | effluent meter and treatment-transfer records | meter_id; volume; timestamp; destination; treatment_route; product_allocation | Measure wastewater at the relevant process or treatment transfer point and document allocation | m3 | Continuous totalizer or each batch | Same period as wet processing | Wastewater generated by the declared product route | Sum measured volume by destination and keep direct discharges separate | Meter calibration, treatment records, and route identification |
-| `cp_dispatch_records` | `finishing_and_dispatch` | packaging, accepted fabric, and fabric offcuts | packing list, scale, quality release, warehouse, and waste records | lot_id; net_fabric_mass; moisture_state; tube_mass; film_mass; offcut_mass; destination | Weigh accepted fabric net of packaging and reconcile packaging issues and offcuts | kg | Each lot | Full declared production period | Final inspection, winding, packing, and dispatch for the declared product | Sum accepted net mass and each packaging or waste flow separately | Scale calibration, quality-release record, packing list, and waste receipt |
+| `cp_fabric_formation_materials` | `fabric_formation` | yarn, sizing agent, sizing water, greige output, and yarn waste | weighbridge, warehouse issue, batch, meter, and waste-transfer records | lot_id; flow_name; supplier; fibre_identity; quantity; unit; timestamp; destination | Reconcile issued inputs, metered water, greige output, stock change, and waste by production lot. Sum by atomic flow and lot, then normalize to accepted reference-fabric mass | kg or m3 as recorded | Each lot, aggregated monthly | At least one representative production year or the full declared period | All fabric-formation equipment serving the declared product | per 1 kg reference flow | Calibrated scale or meter evidence; supplier documents; stock reconciliation; waste receipts |
+| `cp_fabric_formation_energy` | `fabric_formation` | grid electricity | submeter and invoice records | meter_id; opening_reading; closing_reading; period; production_line; allocation_key | Prefer direct submetering; reconcile to site invoices and document any allocation. Sum direct readings or documented allocation for the process | kWh | Meter interval or monthly | Same period as product output | Fabric-formation equipment and assigned auxiliaries | per 1 kg reference flow | Meter calibration, invoice reconciliation, and allocation worksheet |
+| `cp_finishing_materials` | `finishing_and_dispatch` | greige fabric, water, sodium hydroxide, and hydrogen peroxide solution | batch recipe, issue, meter, supplier, and transfer records | lot_id; operation; chemical_name; concentration; quantity; unit; water_meter; fabric_mass | Record every applicable operation and reconcile chemical issues and water meters to the lot. Sum each atomic flow separately; do not aggregate different chemicals | kg or m3 as recorded | Each batch or continuous production run | Same period as product output | All on-site wet or chemical operations for the declared product | per 1 kg reference flow | Batch sheets, safety data sheets, supplier specifications, meter calibration, and stock reconciliation |
+| `cp_finishing_energy` | `finishing_and_dispatch` | electricity and purchased steam | submeter, steam meter, and supplier records | meter_id; energy_carrier; reading; unit; pressure; temperature; period; operation | Measure each energy carrier separately and reconcile to supplier statements. Sum by energy carrier and process before normalization | kWh or MJ | Meter interval or monthly | Same period as product output | Finishing, inspection, packing, and assigned auxiliaries | per 1 kg reference flow | Meter calibration, invoice reconciliation, and documented conversion factors |
+| `cp_wastewater_records` | `finishing_and_dispatch` | textile wastewater to treatment | effluent meter and treatment-transfer records | meter_id; volume; timestamp; destination; treatment_route; product_allocation | Measure wastewater at the relevant process or treatment transfer point and document allocation. Sum measured volume by destination and keep direct discharges separate | m3 | Continuous totalizer or each batch | Same period as wet processing | Wastewater generated by the declared product route | per 1 kg reference flow | Meter calibration, treatment records, and route identification |
+| `cp_dispatch_records` | `finishing_and_dispatch` | packaging, accepted fabric, and fabric offcuts | packing list, scale, quality release, warehouse, and waste records | lot_id; net_fabric_mass; moisture_state; tube_mass; film_mass; offcut_mass; destination | Weigh accepted fabric net of packaging and reconcile packaging issues and offcuts. Sum accepted net mass and each packaging or waste flow separately | kg | Each lot | Full declared production period | Final inspection, winding, packing, and dispatch for the declared product | per 1 kg reference flow | Scale calibration, quality-release record, packing list, and waste receipt |
 
 ### Calculation Rules
 

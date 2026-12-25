@@ -35,11 +35,11 @@ The PCR excludes aircraft engines, rotary engines, engines of 1000 cc or less, c
 | How much | 1 kg net engine mass at the factory gate; the number of complete engines represented shall also be reported |
 | How well | Conforming to the declared engine family or model specification and the manufacturer's production acceptance criteria |
 | How long or cycle | One manufacturing cycle through factory-gate acceptance; service life and vehicle use are outside this PCR |
-| reference_flow_link | The reference flow is the measured net mass of accepted complete engines; one engine count is converted to kg using the same batch's measured net engine mass |
+| reference_flow_link | `at_reference_engine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Spark-ignition reciprocating internal combustion piston engines, of a cylinder capacity exceeding 1000 cc `573e22c4-3de9-4b1e-a339-0e5a453d1457` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The PCR excludes aircraft engines, rotary engines, engines of 1000 cc or less, c
 | Required qualifiers | engine family and model; total cylinder capacity in cc; spark-ignition and reciprocating configuration; cylinder count; aspiration; rated power; compatible test fuel; dry or filled mass basis; included accessories and emission-control components; manufacturing geography and reference year; supplier-versus-site process boundary; cold-test and hot-test status |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the measured net mass of accepted complete engines; one engine count is converted to kg using the same batch's measured net engine mass
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Record the mass of aluminium alloy incorporated in cast or wrought engine compon
 - Amount rule: calculated aluminium-alloy input from the product-specific bill of materials plus separately measured aluminium process loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted complete engine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_material_ledger`
@@ -120,7 +122,7 @@ Record the mass of not-further-worked alloy-steel bars or rods entering componen
 - Amount rule: calculated alloy-steel bar and rod input from purchase records and the product-specific bill of materials
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted complete engine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_material_ledger`
@@ -135,7 +137,7 @@ Record grey cast iron entering blocks, heads, camshafts or other engine componen
 - Amount rule: calculated grey-cast-iron input from purchase records and the product-specific bill of materials
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted complete engine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_material_ledger`
@@ -150,7 +152,7 @@ Record nitrile rubber only when it is present in the declared engine's seals, ho
 - Amount rule: calculated nitrile-rubber input from the product-specific bill of materials
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted complete engine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_material_ledger`
@@ -165,7 +167,7 @@ Record fresh cutting fluid make-up crossing into engine-component machining; rec
 - Amount rule: measured fresh cutting-fluid additions minus returned unopened material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_consumables`
@@ -180,7 +182,7 @@ Record purchased and on-site-generated electricity consumed by applicable castin
 - Amount rule: metered electricity allocated causally to the declared engine family and converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_energy`
@@ -195,7 +197,7 @@ Record gaseous natural gas when it crosses the boundary for on-site metal meltin
 - Amount rule: metered natural-gas volume at declared reference conditions allocated to the applicable engine operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_fuel`
@@ -210,7 +212,7 @@ Record process water supplied to machining-fluid make-up, part washing and other
 - Amount rule: metered process-water input allocated to the declared component operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -225,7 +227,7 @@ Record sodium hydroxide only when an alkaline aqueous cleaning bath or make-up s
 - Amount rule: mass of pure sodium hydroxide calculated from purchased solution mass and documented concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -250,7 +252,7 @@ Record aqueous wastewater leaving engine-part cleaning, before or after on-site 
 - Amount rule: measured cleaning wastewater transferred to the declared treatment or discharge boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_waste`
@@ -265,7 +267,7 @@ Record spent foundry moulding sand only when sand casting of engine components i
 - Amount rule: measured spent moulding sand transferred off site or to on-site recovery, net of internally recirculated sand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_waste`
@@ -277,12 +279,14 @@ Record spent foundry moulding sand only when sand casting of engine components i
 
 Record direct fossil carbon dioxide released by on-site combustion of fossil natural gas in component operations. Upstream electricity emissions remain in the electricity dataset.
 
+Source basis — per 1 kg accepted complete engine from the same production period.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or fuel-carbon-balance calculation for fossil natural gas consumed by component operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_direct_emissions`
@@ -303,7 +307,7 @@ Record electricity used for final assembly tools, handling, leak checks, cold te
 - Amount rule: metered assembly-and-test electricity allocated causally to accepted and rejected engines of the declared family
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
@@ -318,7 +322,7 @@ Record finished gasoline only when the production route includes a fuelled hot t
 - Amount rule: measured gasoline issued to hot tests minus measured recoverable returned fuel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_test_fuel`
@@ -336,12 +340,14 @@ Record finished gasoline only when the production route includes a fuelled hot t
 
 Record only complete engines that pass the declared production acceptance gate. Rejected engines and rework-in-process do not enter the reference-product quantity until accepted.
 
+Output measurement — measured net mass of accepted complete engines at the declared dry or filled state.
+
 - Selected flow: Spark-ignition reciprocating internal combustion piston engines, of a cylinder capacity exceeding 1000 cc `573e22c4-3de9-4b1e-a339-0e5a453d1457`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of accepted complete engines at the declared dry or filled state
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted complete engine reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product`
@@ -355,12 +361,14 @@ Record only complete engines that pass the declared production acceptance gate. 
 
 Record direct fossil carbon dioxide emitted during fuelled engine hot tests. This row is not applicable for cold-test-only production and excludes upstream gasoline production emissions.
 
+Source basis — per 1 kg accepted complete engine from the same production period.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: direct measurement or carbon-balance calculation from the fossil fraction of net gasoline consumed in hot tests
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted complete engine from the same production period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hot_test_emissions`
@@ -378,20 +386,22 @@ Record direct fossil carbon dioxide emitted during fuelled engine hot tests. Thi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_material_ledger` | `component_manufacture` | Each named material input | Product BOM, purchase and scrap records | material grade; supplied mass; incorporated mass; scrap mass; recycled content; component supplier; engine family; accepted engine mass | Reconcile product BOM with weighed receipts, supplier declarations and scrap ledgers | kg | Per engineering revision and monthly reconciliation | Representative production period, normally at least 12 months | All reporting sites and material suppliers in scope | Sum each chemically or physically distinct material, include measured process loss, then divide by accepted engine mass | Approved BOM revision; weighbridge or invoice records; supplier declarations; reconciliation sign-off |
-| `cp_component_consumables` | `component_manufacture` | Cutting fluid | Purchase, stock and issue records | opening stock; purchases; additions; returns; closing stock; concentration; production line | Tank or store mass balance, excluding internal recirculation | kg | Monthly | Same period as reference output | All machining cells in scope | Net fresh make-up divided by accepted engine mass | Calibrated scales or supplier invoices; tank reconciliation |
-| `cp_component_energy` | `component_manufacture` | Electricity | Meter readings and production logs | opening and closing meter; submeter values; exported electricity; machine-hours; accepted and rejected engine mass | Calibrated meter or reconciled utility invoice with causal allocation | kWh and MJ | Continuous or monthly | Same period as reference output | All component operations in scope | Net electricity times 3.6, divided by accepted engine mass | Meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_component_fuel` | `component_manufacture` | Gaseous natural gas | Meter and supplier records | gas volume; temperature; pressure; reference condition; operation; engine family; accepted engine mass | Calibrated meter reconciled to supplier statement | m3 | Continuous or monthly | Same period as reference output | All combustion units serving component operations | Net volume at declared conditions divided by accepted engine mass | Meter calibration; supplier bill; allocation worksheet |
-| `cp_cleaning_records` | `component_manufacture` | Process water and sodium hydroxide | Meter, batch sheet and chemical issue records | water mass or volume; solution mass; NaOH concentration; bath additions; bath returns; engine family; accepted engine mass | Meter water and calculate pure NaOH from documented solution concentration | kg | Per batch and monthly | Same period as reference output | Each applicable cleaning line | Sum net water and pure NaOH separately, then divide by accepted engine mass | Meter calibration; batch sheets; chemical certificate and concentration calculation |
-| `cp_component_waste` | `component_manufacture` | Each named waste output | Waste transfer and internal recovery records | waste identity; wet/dry basis; mass; destination; hazardous status; internal recovery; engine family | Weigh each waste stream at the transfer boundary and reconcile internal recirculation | kg | Per shipment and monthly | Same period as reference output | All component operations in scope | Net external transfer of each waste divided by accepted engine mass | Weighbridge tickets; manifests; treatment receipts; moisture statement |
-| `cp_component_direct_emissions` | `component_manufacture` | Fossil carbon dioxide | Stack measurement or fuel carbon-balance record | fuel quantity; carbon content; fossil fraction; oxidation factor; measured CO2; operating period | Use direct calibrated measurement when available, otherwise documented carbon balance | kg | Per campaign or monthly calculation | Same period as reference output | All on-site fossil combustion serving component operations | Fossil CO2 divided by accepted engine mass | Calibration and laboratory certificates or auditable carbon-balance worksheet |
-| `cp_assembly_energy` | `assembly_and_test` | Electricity | Assembly/test submeters and production logs | meter readings; test minutes; line hours; accepted and rejected engine mass | Calibrated submeter or utility reconciliation with causal allocation | kWh and MJ | Continuous or monthly | Same period as reference output | Assembly and production-test cells | Net electricity times 3.6, divided by accepted engine mass | Meter calibration; production and allocation records |
-| `cp_hot_test_fuel` | `assembly_and_test` | Gasoline | Fuel issue, return and hot-test records | issued mass; returned mass; grade; fossil fraction; engine family; test count; accepted and rejected engine mass | Weighed tank or calibrated fuel meter, reconciled to stock | kg | Per test or shift | Same period as reference output | All fuelled production-test stands | Net issued minus returned gasoline, divided by accepted engine mass | Meter calibration; stock reconciliation; test log |
-| `cp_hot_test_emissions` | `assembly_and_test` | Fossil carbon dioxide | Exhaust measurement or fuel carbon-balance record | measured CO2; fuel carbon content; fossil fraction; net fuel; oxidation factor; test count | Direct exhaust measurement or documented carbon balance | kg | Per representative test campaign or monthly | Same period as reference output | All fuelled production-test stands | Fossil CO2 divided by accepted engine mass; zero only when no fuelled test occurs | Analyzer calibration and test reports or auditable carbon-balance worksheet |
+| `cp_bom_material_ledger` | `component_manufacture` | Each named material input | Product BOM, purchase and scrap records | material grade; supplied mass; incorporated mass; scrap mass; recycled content; component supplier; engine family; accepted engine mass | Reconcile product BOM with weighed receipts, supplier declarations and scrap ledgers. Sum each chemically or physically distinct material, include measured process loss, then divide by accepted engine mass | kg | Per engineering revision and monthly reconciliation | Representative production period, normally at least 12 months | All reporting sites and material suppliers in scope | per 1 kg reference flow | Approved BOM revision; weighbridge or invoice records; supplier declarations; reconciliation sign-off |
+| `cp_component_consumables` | `component_manufacture` | Cutting fluid | Purchase, stock and issue records | opening stock; purchases; additions; returns; closing stock; concentration; production line | Tank or store mass balance, excluding internal recirculation. Net fresh make-up divided by accepted engine mass | kg | Monthly | Same period as reference output | All machining cells in scope | per 1 kg reference flow | Calibrated scales or supplier invoices; tank reconciliation |
+| `cp_component_energy` | `component_manufacture` | Electricity | Meter readings and production logs | opening and closing meter; submeter values; exported electricity; machine-hours; accepted and rejected engine mass | Calibrated meter or reconciled utility invoice with causal allocation. Net electricity times 3.6, divided by accepted engine mass | kWh and MJ | Continuous or monthly | Same period as reference output | All component operations in scope | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_component_fuel` | `component_manufacture` | Gaseous natural gas | Meter and supplier records | gas volume; temperature; pressure; reference condition; operation; engine family; accepted engine mass | Calibrated meter reconciled to supplier statement. Net volume at declared conditions divided by accepted engine mass | m3 | Continuous or monthly | Same period as reference output | All combustion units serving component operations | per 1 kg reference flow | Meter calibration; supplier bill; allocation worksheet |
+| `cp_cleaning_records` | `component_manufacture` | Process water and sodium hydroxide | Meter, batch sheet and chemical issue records | water mass or volume; solution mass; NaOH concentration; bath additions; bath returns; engine family; accepted engine mass | Meter water and calculate pure NaOH from documented solution concentration. Sum net water and pure NaOH separately, then divide by accepted engine mass | kg | Per batch and monthly | Same period as reference output | Each applicable cleaning line | per 1 kg reference flow | Meter calibration; batch sheets; chemical certificate and concentration calculation |
+| `cp_component_waste` | `component_manufacture` | Each named waste output | Waste transfer and internal recovery records | waste identity; wet/dry basis; mass; destination; hazardous status; internal recovery; engine family | Weigh each waste stream at the transfer boundary and reconcile internal recirculation. Net external transfer of each waste divided by accepted engine mass | kg | Per shipment and monthly | Same period as reference output | All component operations in scope | per 1 kg reference flow | Weighbridge tickets; manifests; treatment receipts; moisture statement |
+| `cp_component_direct_emissions` | `component_manufacture` | Fossil carbon dioxide | Stack measurement or fuel carbon-balance record | fuel quantity; carbon content; fossil fraction; oxidation factor; measured CO2; operating period | Use direct calibrated measurement when available, otherwise documented carbon balance. Fossil CO2 divided by accepted engine mass | kg | Per campaign or monthly calculation | Same period as reference output | All on-site fossil combustion serving component operations | per 1 kg reference flow | Calibration and laboratory certificates or auditable carbon-balance worksheet |
+| `cp_assembly_energy` | `assembly_and_test` | Electricity | Assembly/test submeters and production logs | meter readings; test minutes; line hours; accepted and rejected engine mass | Calibrated submeter or utility reconciliation with causal allocation. Net electricity times 3.6, divided by accepted engine mass | kWh and MJ | Continuous or monthly | Same period as reference output | Assembly and production-test cells | per 1 kg reference flow | Meter calibration; production and allocation records |
+| `cp_hot_test_fuel` | `assembly_and_test` | Gasoline | Fuel issue, return and hot-test records | issued mass; returned mass; grade; fossil fraction; engine family; test count; accepted and rejected engine mass | Weighed tank or calibrated fuel meter, reconciled to stock. Net issued minus returned gasoline, divided by accepted engine mass | kg | Per test or shift | Same period as reference output | All fuelled production-test stands | per 1 kg reference flow | Meter calibration; stock reconciliation; test log |
+| `cp_hot_test_emissions` | `assembly_and_test` | Fossil carbon dioxide | Exhaust measurement or fuel carbon-balance record | measured CO2; fuel carbon content; fossil fraction; net fuel; oxidation factor; test count | Direct exhaust measurement or documented carbon balance. Fossil CO2 divided by accepted engine mass; zero only when no fuelled test occurs | kg | Per representative test campaign or monthly | Same period as reference output | All fuelled production-test stands | per 1 kg reference flow | Analyzer calibration and test reports or auditable carbon-balance worksheet |
 | `cp_reference_product` | `assembly_and_test` | Accepted complete engine | Final inspection, scale and production records | engine model; serial or batch; cylinder capacity; dry/filled state; net mass; accepted count; rejected count; included accessories | Calibrated scale linked to final acceptance status | kg and item | Each batch or continuous | Same period as all foreground inputs | All final engine lines in scope | Sum accepted net mass; retain count and rejected mass separately | Scale calibration; acceptance log; configuration record |
 
 ### Calculation Rules

@@ -39,7 +39,7 @@ The category includes uncoated nickel and nickel-alloy semi-finished products so
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Bars, rods, profiles and wire, of nickel `ba8e5505-ab12-42bb-8dc3-4680a6914899` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -100,12 +100,14 @@ When constructing a foreground data package, all required qualifiers shall be de
 
 Record this input only when the represented route melts or otherwise begins from unwrought nickel at the site. Keep alloy designation, composition, primary or secondary origin, form, supplier, and upstream dataset explicit; no exact Tiangong product-flow UUID was confirmed.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Unwrought nickel
 - Flow property / unit: Mass / kg
 - Amount rule: measured net dry mass of unwrought nickel charged to product-attributed campaigns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_material_records`
@@ -115,12 +117,14 @@ Record this input only when the represented route melts or otherwise begins from
 
 Record a purchased nickel rod, bar, profile, or wire precursor once when direct rolling, drawing, or finishing begins from that state; apply the recursive-input rule and retain supplier product-state evidence.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Bars, rods, profiles and wire, of nickel `ba8e5505-ab12-42bb-8dc3-4680a6914899`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net dry mass of same-category precursor consumed by product-attributed campaigns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_material_records`
@@ -138,12 +142,14 @@ Record a purchased nickel rod, bar, profile, or wire precursor once when direct 
 
 Record only separately weighed nickel cuttings or rejected feed transferred to an internal closed loop or external recovery route; disclose composition, contamination, destination, and whether the loop stays inside the foreground system.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Nickel Scrap `3bf7374b-cece-4fd3-84af-c5252799fd38`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net dry mass of segregated nickel scrap leaving feed preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_material_records`
@@ -163,12 +169,14 @@ Record only separately weighed nickel cuttings or rejected feed transferred to a
 
 Record metered electricity for rolling, forging, extrusion, drawing, straightening, pumps, controls, and attributable auxiliaries used by the represented campaign.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: campaign-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_energy_records`
@@ -178,12 +186,14 @@ Record metered electricity for rolling, forging, extrusion, drawing, straighteni
 
 Record gas only when directly fired heating serves hot forming or reheating within this process; do not include upstream gas-supply emissions as direct foreground emissions.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: product-attributed metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_energy_records`
@@ -201,12 +211,14 @@ Record gas only when directly fired heating serves hot forming or reheating with
 
 Record product-attributed trim, end cuts, breakage, and off-specification nickel metal that is separately recovered as a recyclable product flow.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Nickel Scrap `3bf7374b-cece-4fd3-84af-c5252799fd38`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net dry mass of segregated recyclable nickel scrap from forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_scrap_records`
@@ -220,12 +232,14 @@ Record product-attributed trim, end cuts, breakage, and off-specification nickel
 
 Calculate only stack carbon dioxide from fossil natural gas combusted in forming furnaces. Exclude upstream electricity and fuel-supply emissions.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated direct fossil carbon dioxide from product-attributed fuel-carbon records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forming_energy_records`
@@ -241,12 +255,14 @@ Calculate only stack carbon dioxide from fossil natural gas combusted in forming
 
 Record electricity when resistance, induction, vacuum, or auxiliary equipment supplies a declared heat-treatment cycle.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: cycle- or campaign-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_energy_records`
@@ -256,12 +272,14 @@ Record electricity when resistance, induction, vacuum, or auxiliary equipment su
 
 Record gas only for a gas-fired annealing or other declared heat-treatment cycle serving the represented product.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: cycle- or campaign-attributed metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_energy_records`
@@ -283,12 +301,14 @@ Record gas only for a gas-fired annealing or other declared heat-treatment cycle
 
 Calculate only stack carbon dioxide from fossil natural gas combusted for heat treatment. Do not report grid or upstream fuel emissions as direct releases.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated direct fossil carbon dioxide from product-attributed fuel-carbon records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_energy_records`
@@ -304,12 +324,14 @@ Calculate only stack carbon dioxide from fossil natural gas combusted for heat t
 
 Record supplied process water for wet cleaning, rinsing, quenching, or finishing only when those operations are included; subtract verified recirculated water from fresh supplied input without erasing the internal recycle record.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh process-water mass supplied to product-attributed operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -319,12 +341,14 @@ Record supplied process water for wet cleaning, rinsing, quenching, or finishing
 
 Record sodium hydroxide only when an alkaline-cleaning bath is used; report dry sodium-hydroxide mass separately from carrier water and other bath constituents.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated dry sodium-hydroxide mass from replenishment records and verified concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -334,12 +358,14 @@ Record sodium hydroxide only when an alkaline-cleaning bath is used; report dry 
 
 Record electricity for pumps, polishing, grinding, bath control, extraction, and other surface-finishing equipment serving the represented product.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: operation-attributed metered electricity converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -359,12 +385,14 @@ Record electricity for pumps, polishing, grinding, bath control, extraction, and
 
 Record the segregated aqueous waste sent to on-site or off-site treatment, together with measured volume, nickel concentration, other declared constituents, treatment destination, and recycled fraction. No exact Tiangong waste-flow UUID was confirmed.
 
+Source basis — per 1,000 kg conforming reference product.
+
 - Selected flow: Nickel-containing surface-treatment wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured segregated wastewater volume leaving the surface-treatment operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -390,12 +418,14 @@ Record the segregated aqueous waste sent to on-site or off-site treatment, toget
 
 Report only conforming net product mass released at the declared site gate. The fixed amount establishes reference-flow normalization; measured campaign output and rejected product remain in the retained foreground records.
 
+Output measurement — exactly 1,000 kg net conforming reference product after campaign normalization.
+
 - Selected flow: Bars, rods, profiles and wire, of nickel `ba8e5505-ab12-42bb-8dc3-4680a6914899`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1,000 kg net conforming reference product after campaign normalization
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -416,15 +446,17 @@ Report only conforming net product mass released at the declared site gate. The 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feed_material_records` | `feed_preparation` | metal feed and preparation scrap | weighbridge, scale, receiving, issue, and scrap-transfer records | lot id; supplier; material form; alloy or grade; composition evidence; gross, tare, and net mass; moisture or contamination; disposition | reconcile calibrated scale records with material ledger and campaign assignment | kg | each receipt, issue, and transfer | complete represented campaigns within reporting period | all feed-preparation areas serving the declared product | sum net product-attributed input and external scrap; keep internal returns as separate loop records | calibration certificates; supplier certificates; lot traceability; reconciliation sign-off |
-| `cp_forming_energy_records` | `mechanical_forming` | electricity, natural gas, and direct combustion carbon | electricity meter; gas meter; furnace log; fuel specification | meter ids and readings; timestamps; product campaign; reference conditions; fuel carbon or verified supplier composition; allocation driver | use sub-metered readings where available and reconcile shared loads to production logs | MJ; m3; kg CO2 | each shift or batch with monthly reconciliation | complete represented campaigns within reporting period | forming lines and attributable auxiliaries | subtract validated baseline only when method is documented; allocate remaining shared load using one disclosed causal driver | meter calibration; invoices; furnace logs; allocation worksheet |
-| `cp_forming_scrap_records` | `mechanical_forming` | recyclable forming scrap | scrap-bin scale and transfer records | campaign; product grade; scrap type; gross, tare, and net mass; contamination; internal or external destination | weigh each segregated batch and reconcile to material balance | kg | each transfer | complete represented campaigns within reporting period | forming lines serving the declared product | sum net external scrap; retain internal-return quantities separately | scale calibration; transfer ticket; grade-segregation check |
-| `cp_heat_energy_records` | `heat_treatment` | electricity, natural gas, and direct combustion carbon | energy meters; furnace cycle logs; fuel specification | cycle id; furnace id; load mass; electricity; gas; reference conditions; fuel carbon or verified composition; timestamps; product assignment | link energy readings and fuel-carbon calculation to each declared thermal cycle | MJ; m3; kg CO2 | each cycle with monthly reconciliation | complete represented heat-treatment cycles | furnaces and attributable auxiliaries serving the declared product | aggregate product-attributed cycles and document shared-furnace allocation | calibration; cycle log; invoice reconciliation; calculation worksheet |
-| `cp_surface_treatment_records` | `surface_finishing` | water, sodium hydroxide, electricity, and nickel-containing wastewater | meters; bath make-up and replenishment logs; chemical certificates; wastewater tank and laboratory records | operation id; water and wastewater readings; electricity; reagent quantity and concentration; nickel concentration; recycled volume; treatment destination | reconcile meter and batch records; calculate dry reagent mass from verified concentration | kg; MJ; m3 | each batch or shift with monthly reconciliation | complete represented surface-treatment operations | all included wet and mechanical finishing areas | aggregate product-attributed records; subtract documented internal water recirculation once | calibration; reagent certificate; laboratory report; waste transfer record |
+| `cp_feed_material_records` | `feed_preparation` | metal feed and preparation scrap | weighbridge, scale, receiving, issue, and scrap-transfer records | lot id; supplier; material form; alloy or grade; composition evidence; gross, tare, and net mass; moisture or contamination; disposition | reconcile calibrated scale records with material ledger and campaign assignment. sum net product-attributed input and external scrap; keep internal returns as separate loop records | kg | each receipt, issue, and transfer | complete represented campaigns within reporting period | all feed-preparation areas serving the declared product | per 1000 kg reference flow | calibration certificates; supplier certificates; lot traceability; reconciliation sign-off |
+| `cp_forming_energy_records` | `mechanical_forming` | electricity, natural gas, and direct combustion carbon | electricity meter; gas meter; furnace log; fuel specification | meter ids and readings; timestamps; product campaign; reference conditions; fuel carbon or verified supplier composition; allocation driver | use sub-metered readings where available and reconcile shared loads to production logs. subtract validated baseline only when method is documented; allocate remaining shared load using one disclosed causal driver | MJ; m3; kg CO2 | each shift or batch with monthly reconciliation | complete represented campaigns within reporting period | forming lines and attributable auxiliaries | per 1000 kg reference flow | meter calibration; invoices; furnace logs; allocation worksheet |
+| `cp_forming_scrap_records` | `mechanical_forming` | recyclable forming scrap | scrap-bin scale and transfer records | campaign; product grade; scrap type; gross, tare, and net mass; contamination; internal or external destination | weigh each segregated batch and reconcile to material balance. sum net external scrap; retain internal-return quantities separately | kg | each transfer | complete represented campaigns within reporting period | forming lines serving the declared product | per 1000 kg reference flow | scale calibration; transfer ticket; grade-segregation check |
+| `cp_heat_energy_records` | `heat_treatment` | electricity, natural gas, and direct combustion carbon | energy meters; furnace cycle logs; fuel specification | cycle id; furnace id; load mass; electricity; gas; reference conditions; fuel carbon or verified composition; timestamps; product assignment | link energy readings and fuel-carbon calculation to each declared thermal cycle. aggregate product-attributed cycles and document shared-furnace allocation | MJ; m3; kg CO2 | each cycle with monthly reconciliation | complete represented heat-treatment cycles | furnaces and attributable auxiliaries serving the declared product | per 1000 kg reference flow | calibration; cycle log; invoice reconciliation; calculation worksheet |
+| `cp_surface_treatment_records` | `surface_finishing` | water, sodium hydroxide, electricity, and nickel-containing wastewater | meters; bath make-up and replenishment logs; chemical certificates; wastewater tank and laboratory records | operation id; water and wastewater readings; electricity; reagent quantity and concentration; nickel concentration; recycled volume; treatment destination | reconcile meter and batch records; calculate dry reagent mass from verified concentration. aggregate product-attributed records; subtract documented internal water recirculation once | kg; MJ; m3 | each batch or shift with monthly reconciliation | complete represented surface-treatment operations | all included wet and mechanical finishing areas | per 1000 kg reference flow | calibration; reagent certificate; laboratory report; waste transfer record |
 | `cp_release_mass_records` | `product_release` | conforming reference product | final scale, inspection, and release records | product form; alloy or grade; dimensions; temper; finish; gross, tare, and net mass; accepted and rejected mass; release id | weigh released product and link inspection result to campaign | kg | each released lot | complete represented campaigns within reporting period | declared manufacturing site gate | sum accepted net mass and normalize all inventory rows to 1,000 kg | scale calibration; inspection certificate; release authorization; mass-balance reconciliation |
 
 ### Calculation Rules

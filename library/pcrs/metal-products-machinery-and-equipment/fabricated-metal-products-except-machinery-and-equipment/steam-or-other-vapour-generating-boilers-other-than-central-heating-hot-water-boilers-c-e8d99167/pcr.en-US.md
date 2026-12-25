@@ -35,11 +35,11 @@ This mass-normalized factory-gate PCR supports comparison of manufacturing inven
 | How much | 1 kg of dry, saleable boiler as shipped, excluding temporary test water |
 | How well | Conforms to the declared boiler design, rated thermal output, working pressure, outlet medium and temperature, fuel or heat source, integral-component scope and factory acceptance requirements |
 | How long or cycle | One production lot at factory gate; not normalized to operating life or lifetime heat output |
-| reference_flow_link | The measured dry saleable mass of the `boiler_reference_product` output is normalized to 1 kg |
+| reference_flow_link | `boiler_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Steam/vapour-generating or super-heated-water boiler (UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This mass-normalized factory-gate PCR supports comparison of manufacturing inven
 | Required qualifiers | outlet medium; fire-tube/water-tube/hybrid/other design; rated thermal output; rated steam or hot-water capacity; maximum allowable working pressure; rated outlet temperature; fuel or heat source; integral economizer/air-preheater/burner/control scope; dry shipped mass; factory geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The measured dry saleable mass of the `boiler_reference_product` output is normalized to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ Record carbon-steel plate entering fabrication of pressure-retaining shells, dru
 - Amount rule: measured issued mass minus documented unopened returns to stores
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass_records`
@@ -115,7 +117,7 @@ Record rock wool installed within the sold boiler boundary. Apply only when the 
 - Amount rule: measured issued mass minus documented offcuts sent to separately recorded waste routes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass_records`
@@ -130,7 +132,7 @@ Record refractory bricks installed in the sold boiler. Apply only when refractor
 - Amount rule: measured issued refractory-brick mass attributable to saleable boilers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass_records`
@@ -145,7 +147,7 @@ Record flux-cored wire consumed in pressure-part or structural welding. Apply on
 - Amount rule: stores issue minus unused returns, reconciled to welding job records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass_records`
@@ -160,7 +162,7 @@ Record formulated protective coating applied to boiler surfaces. Apply only when
 - Amount rule: coating issued to application, including measured overspray and application losses within the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass_records`
@@ -175,7 +177,7 @@ Record purchased oxygen used for oxy-fuel cutting or gouging. Apply only when th
 - Amount rule: metered or supplier-invoiced oxygen volume attributable to boiler fabrication
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -190,7 +192,7 @@ Record process water introduced for factory hydrostatic pressure testing. Measur
 - Amount rule: measured fresh test-water input crossing the factory process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrostatic_test_water_records`
@@ -205,7 +207,7 @@ Record purchased electricity used by cutting, forming, welding, handling, assemb
 - Amount rule: submetered electricity or an auditable allocation of the factory meter to included boiler production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -220,7 +222,7 @@ Record gaseous natural gas burned during included hot testing, direct-fired curi
 - Amount rule: metered gas volume attributable to included factory operations at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -238,12 +240,14 @@ Record gaseous natural gas burned during included hot testing, direct-fired curi
 
 Record dry saleable boiler mass after factory acceptance and before shipment. Temporary test water and separately sold auxiliary plant are not part of this output.
 
+Output measurement — measured or BOM-reconciled dry mass of accepted saleable boilers.
+
 - Selected flow: Steam/vapour-generating or super-heated-water boiler (UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: measured or BOM-reconciled dry mass of accepted saleable boilers
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: normalized to 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_mass_records`
@@ -260,7 +264,7 @@ Record segregated ferrous plate, tube and section offcuts leaving the foreground
 - Amount rule: measured scrap dispatched from included boiler production, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_dispatch_records`
@@ -275,7 +279,7 @@ Record test water that leaves the foreground for sewerage, treatment or disposal
 - Amount rule: measured discharged hydrostatic-test water by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrostatic_test_water_records`
@@ -292,7 +296,7 @@ Record total particulate matter released to air from included welding after capt
 - Amount rule: measured outlet and fugitive particulate, or a documented process-specific calculation from welding-consumable use and control performance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emission_records`
@@ -307,7 +311,7 @@ Record volatile organic compounds released to air from liquid coating applicatio
 - Amount rule: calculate from collected coating mass, supplier VOC fraction, recovered solvent and measured control destruction or removal
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emission_records`
@@ -322,7 +326,7 @@ Record direct fossil carbon dioxide released by natural-gas combustion in includ
 - Amount rule: site stack measurement or documented fuel-carbon balance for the metered factory gas attributed to boiler production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dry saleable boiler output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emission_records`
@@ -339,15 +343,17 @@ Record direct fossil carbon dioxide released by natural-gas combustion in includ
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass_records` | `boiler_manufacture` | material inputs and saleable boiler output | controlled BOM, stores issue, return, job and final weight records | product_id; material_grade; flow_identity; supplier; issued_mass; returned_mass; installed_mass; scrap_link; dry_product_mass; unit | reconcile ERP/BOM quantities to job records and calibrated weighing where available | kg | each production order; aggregate for reporting period | complete reporting period | all included production lines at the declared factory | sum net issued atomic material and accepted dry output by product configuration, then normalize by dry saleable output mass | approved BOM revision; stores ledger; scale calibration; job closeout; mass reconciliation |
-| `cp_energy_and_gas_records` | `boiler_manufacture` | electricity, natural gas and industrial oxygen | submeter, main meter, invoice and production-driver records | meter_id; start_reading; end_reading; fuel_or_gas_identity; reference_temperature; reference_pressure; allocation_driver; product_id; unit | prefer process submeters; otherwise allocate the reconciled factory meter with a causal documented driver | MJ; m3 | monthly and each applicable test campaign | complete reporting period | included fabrication, coating and testing areas | subtract verified non-production use, allocate shared use, and normalize to dry saleable boiler mass | meter calibration; invoice reconciliation; allocation workbook; reference-condition record |
-| `cp_hydrostatic_test_water_records` | `boiler_manufacture` | test-water input and wastewater output | test sheet, water meter and discharge record | product_id; test_id; input_volume_or_mass; reused_quantity; retained_quantity; discharged_quantity; destination; density; unit | meter each fill and discharge or reconcile a dedicated tank balance | kg; m3 | each hydrostatic test | complete reporting period | all included test bays | convert to mass where needed, keep reuse explicit, sum fresh input and discharged output separately, normalize by dry saleable output mass | calibrated meter; signed test report; tank balance; discharge manifest |
-| `cp_waste_dispatch_records` | `boiler_manufacture` | steel scrap | segregated bin weight and dispatch record | waste_identity; alloy_family; gross_weight; tare; internal_reuse; destination; date; unit | weigh each dispatch and reconcile to production-area scrap bins | kg | each dispatch; monthly reconciliation | complete reporting period | all included fabrication areas | sum net externally dispatched scrap attributable to boiler production and normalize by dry saleable output mass | weighbridge ticket; waste manifest; bin reconciliation |
-| `cp_air_emission_records` | `boiler_manufacture` | welding particulate, coating VOC and fossil CO2 | stack test, CEMS, coating issue, supplier composition, consumable use, fuel and control records | source_id; pollutant_identity; measured_concentration; gas_flow; operating_time; consumable_mass; VOC_fraction; recovered_mass; control_efficiency; gas_volume; carbon_content; unit | use compliant measurements where available; otherwise use a transparent source-specific mass balance tied to collected activity and control data | kg; m3 | each test campaign or monthly activity balance | representative campaigns covering the reporting period and all applicable routes | all included emission points and documented fugitive releases | calculate gross and controlled releases by route, avoid double counting, sum by atomic flow and normalize by dry saleable output mass | laboratory report; instrument calibration; supplier SDS; control log; activity reconciliation |
+| `cp_bom_mass_records` | `boiler_manufacture` | material inputs and saleable boiler output | controlled BOM, stores issue, return, job and final weight records | product_id; material_grade; flow_identity; supplier; issued_mass; returned_mass; installed_mass; scrap_link; dry_product_mass; unit | reconcile ERP/BOM quantities to job records and calibrated weighing where available. sum net issued atomic material and accepted dry output by product configuration, then normalize by dry saleable output mass | kg | each production order; aggregate for reporting period | complete reporting period | all included production lines at the declared factory | per 1 kg reference flow | approved BOM revision; stores ledger; scale calibration; job closeout; mass reconciliation |
+| `cp_energy_and_gas_records` | `boiler_manufacture` | electricity, natural gas and industrial oxygen | submeter, main meter, invoice and production-driver records | meter_id; start_reading; end_reading; fuel_or_gas_identity; reference_temperature; reference_pressure; allocation_driver; product_id; unit | prefer process submeters; otherwise allocate the reconciled factory meter with a causal documented driver. subtract verified non-production use, allocate shared use, and normalize to dry saleable boiler mass | MJ; m3 | monthly and each applicable test campaign | complete reporting period | included fabrication, coating and testing areas | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation workbook; reference-condition record |
+| `cp_hydrostatic_test_water_records` | `boiler_manufacture` | test-water input and wastewater output | test sheet, water meter and discharge record | product_id; test_id; input_volume_or_mass; reused_quantity; retained_quantity; discharged_quantity; destination; density; unit | meter each fill and discharge or reconcile a dedicated tank balance. convert to mass where needed, keep reuse explicit, sum fresh input and discharged output separately, normalize by dry saleable output mass | kg; m3 | each hydrostatic test | complete reporting period | all included test bays | per 1 kg reference flow | calibrated meter; signed test report; tank balance; discharge manifest |
+| `cp_waste_dispatch_records` | `boiler_manufacture` | steel scrap | segregated bin weight and dispatch record | waste_identity; alloy_family; gross_weight; tare; internal_reuse; destination; date; unit | weigh each dispatch and reconcile to production-area scrap bins. sum net externally dispatched scrap attributable to boiler production and normalize by dry saleable output mass | kg | each dispatch; monthly reconciliation | complete reporting period | all included fabrication areas | per 1 kg reference flow | weighbridge ticket; waste manifest; bin reconciliation |
+| `cp_air_emission_records` | `boiler_manufacture` | welding particulate, coating VOC and fossil CO2 | stack test, CEMS, coating issue, supplier composition, consumable use, fuel and control records | source_id; pollutant_identity; measured_concentration; gas_flow; operating_time; consumable_mass; VOC_fraction; recovered_mass; control_efficiency; gas_volume; carbon_content; unit | use compliant measurements where available; otherwise use a transparent source-specific mass balance tied to collected activity and control data. calculate gross and controlled releases by route, avoid double counting, sum by atomic flow and normalize by dry saleable output mass | kg; m3 | each test campaign or monthly activity balance | representative campaigns covering the reporting period and all applicable routes | all included emission points and documented fugitive releases | per 1 kg reference flow | laboratory report; instrument calibration; supplier SDS; control log; activity reconciliation |
 
 ### Calculation Rules
 

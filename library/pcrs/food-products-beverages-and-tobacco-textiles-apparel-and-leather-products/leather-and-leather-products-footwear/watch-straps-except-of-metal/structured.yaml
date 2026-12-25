@@ -33,7 +33,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every finished material, chemical, utility, hardware and packaging input shall link to a geographically and technologically representative upstream dataset; finished leather data shall include tanning and finishing burdens"
   disclosure: "Declare material route, suppliers or dataset proxies, controlled processes, excluded operations, packaging, allocation, temporal coverage and unresolved upstream-data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Watch straps, except of metal"
     uuid: "19a79c1e-d7a4-422d-b754-47ea82969f9f"
@@ -131,14 +131,14 @@ process_inventory:
           name: "Finished bovine leather"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record finished bovine leather entering cutting or skiving for a leather-body route; tanning and leather finishing before receipt remain upstream."
+          description: "Record finished bovine leather entering cutting or skiving for a leather-body route; tanning and leather finishing before receipt remain upstream. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Net stock issue attributable to the batch after verified returns"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -152,14 +152,14 @@ process_inventory:
           name: "Silicone rubber compound"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the single declared silicone rubber compound entering moulding when the strap body uses this route."
+          description: "Record the single declared silicone rubber compound entering moulding when the strap body uses this route. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Net batch issue from supplier-labelled containers after verified returns"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -172,14 +172,14 @@ process_inventory:
           name: "Thermoplastic polyurethane granules"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the declared thermoplastic polyurethane grade entering injection moulding when applicable."
+          description: "Record the declared thermoplastic polyurethane grade entering injection moulding when applicable. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Hopper issue corrected for verified unopened returns"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -192,14 +192,14 @@ process_inventory:
           name: "Polyamide 6.6 woven webbing"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record polyamide 6.6 woven webbing entering cutting and end sealing for a textile-body route."
+          description: "Record polyamide 6.6 woven webbing entering cutting and end sealing for a textile-body route. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Roll issue less verified reusable remainder"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -212,14 +212,14 @@ process_inventory:
           name: "Polyester woven reinforcement fabric"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record polyester reinforcement fabric incorporated into a laminated leather or polymer strap body when present in the bill of materials."
+          description: "Record polyester reinforcement fabric incorporated into a laminated leather or polymer strap body when present in the bill of materials. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Net issued mass incorporated or scrapped in the batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -232,14 +232,14 @@ process_inventory:
           name: "Silicone-compatible pigment masterbatch"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record one supplier-identified pigment masterbatch used in the declared silicone route; each additional masterbatch requires another atomic row."
+          description: "Record one supplier-identified pigment masterbatch used in the declared silicone route; each additional masterbatch requires another atomic row. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Weighed recipe issue attributable to the batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -252,14 +252,14 @@ process_inventory:
           name: "Grid electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity consumed by cutting, skiving, moulding, webbing end sealing and directly attributable auxiliaries."
+          description: "Record electricity consumed by cutting, skiving, moulding, webbing end sealing and directly attributable auxiliaries. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Sub-metered consumption; otherwise calculated from documented equipment time and load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -272,14 +272,14 @@ process_inventory:
           name: "Process cooling water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record make-up cooling water crossing the foreground boundary for a moulding route; do not record recirculated internal water repeatedly."
+          description: "Record make-up cooling water crossing the foreground boundary for a moulding route; do not record recirculated internal water repeatedly. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Metered make-up water attributable to the batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -298,14 +298,14 @@ process_inventory:
           name: "Converted non-metal watch-strap body component"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the accepted, batch-specific non-metal strap body component transferred to hardware assembly; its exact material grade remains a required qualifier."
+          description: "Record the accepted, batch-specific non-metal strap body component transferred to hardware assembly; its exact material grade remains a required qualifier. Source basis — per conversion batch."
           amount:
             expression: "Calibrated accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per conversion batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -319,14 +319,14 @@ process_inventory:
           name: "Finished leather cutting offcuts"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record finished-leather pieces that leave the conversion process as waste after reusable pieces are separated."
+          description: "Record finished-leather pieces that leave the conversion process as waste after reusable pieces are separated. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Weighed waste by documented disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -339,14 +339,14 @@ process_inventory:
           name: "Cured silicone rubber moulding scrap"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record cured silicone flash, runners and rejected moulded pieces leaving the process as waste."
+          description: "Record cured silicone flash, runners and rejected moulded pieces leaving the process as waste. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Weighed waste by documented disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -359,14 +359,14 @@ process_inventory:
           name: "Thermoplastic polyurethane moulding scrap"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record TPU runners, purge and rejected moulded pieces leaving the process as waste."
+          description: "Record TPU runners, purge and rejected moulded pieces leaving the process as waste. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Weighed waste by documented disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -379,14 +379,14 @@ process_inventory:
           name: "Polyamide 6.6 webbing offcuts"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record cut ends and rejected polyamide webbing components leaving the process as waste."
+          description: "Record cut ends and rejected polyamide webbing components leaving the process as waste. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Weighed waste by documented disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -399,14 +399,14 @@ process_inventory:
           name: "Spent mould cooling water"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record cooling water only when it is discharged across the process boundary rather than retained in a closed loop."
+          description: "Record cooling water only when it is discharged across the process boundary rather than retained in a closed loop. Source basis — per 1 kg accepted converted strap body."
           amount:
             expression: "Metered discharge attributable to the batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted converted strap body"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_body_conversion
@@ -425,14 +425,14 @@ process_inventory:
           name: "Converted non-metal watch-strap body component"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record converted strap-body components issued from the preceding process."
+          description: "Record converted strap-body components issued from the preceding process. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Batch transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -445,14 +445,14 @@ process_inventory:
           name: "Stainless steel watch-strap buckle"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the declared buckle mass when a metal buckle is fitted; the strap body remains non-metal."
+          description: "Record the declared buckle mass when a metal buckle is fitted; the strap body remains non-metal. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Count multiplied by measured mean unit mass for the declared SKU"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -465,14 +465,14 @@ process_inventory:
           name: "Stainless steel watch spring bar"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record each stainless steel spring bar fitted at the watch interface."
+          description: "Record each stainless steel spring bar fitted at the watch interface. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Count multiplied by measured mean unit mass for the declared SKU"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -485,14 +485,14 @@ process_inventory:
           name: "Stainless steel buckle tongue"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the stainless steel tongue fitted to a tang buckle when present."
+          description: "Record the stainless steel tongue fitted to a tang buckle when present. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Count multiplied by measured mean unit mass for the declared SKU"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -505,14 +505,14 @@ process_inventory:
           name: "Silicone rubber watch-strap keeper"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record silicone keepers fitted to the declared strap."
+          description: "Record silicone keepers fitted to the declared strap. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Count multiplied by measured mean unit mass for the declared SKU"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -525,14 +525,14 @@ process_inventory:
           name: "Polyester sewing thread"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record polyester thread consumed in stitching strap layers or reinforcements."
+          description: "Record polyester thread consumed in stitching strap layers or reinforcements. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Net spool issue or stitch-length calculation supported by measured thread mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -545,14 +545,14 @@ process_inventory:
           name: "Waterborne polyurethane adhesive"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record one supplier-identified waterborne polyurethane adhesive used to laminate or secure components."
+          description: "Record one supplier-identified waterborne polyurethane adhesive used to laminate or secure components. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Weighed or stock-reconciled adhesive issue attributable to the batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -565,14 +565,14 @@ process_inventory:
           name: "Grid electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity consumed by sewing, pressing, hole punching and directly attributable assembly equipment."
+          description: "Record electricity consumed by sewing, pressing, hole punching and directly attributable assembly equipment. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Sub-metered consumption; otherwise calculated from documented equipment time and load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -591,14 +591,14 @@ process_inventory:
           name: "Assembled non-metal watch strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record accepted assembled straps transferred to finishing or quality control before removable packaging."
+          description: "Record accepted assembled straps transferred to finishing or quality control before removable packaging. Source basis — per assembly batch."
           amount:
             expression: "Calibrated accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per assembly batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -612,14 +612,14 @@ process_inventory:
           name: "Waste polyester sewing thread"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record cut thread ends and unusable spool remnants leaving assembly as waste."
+          description: "Record cut thread ends and unusable spool remnants leaving assembly as waste. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Weighed batch waste"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -632,14 +632,14 @@ process_inventory:
           name: "Cured polyurethane adhesive waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record cured excess adhesive and contaminated adhesive residue leaving assembly as waste."
+          description: "Record cured excess adhesive and contaminated adhesive residue leaving assembly as waste. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Weighed waste container change corrected for tare"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -652,14 +652,14 @@ process_inventory:
           name: "Rejected non-metal watch-strap assembly"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record assemblies rejected before finishing and not reworked within the same batch."
+          description: "Record assemblies rejected before finishing and not reworked within the same batch. Source basis — per 1 kg accepted assembled strap."
           amount:
             expression: "Weighed rejected assemblies by disposition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted assembled strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hardware_assembly
@@ -678,14 +678,14 @@ process_inventory:
           name: "Assembled non-metal watch strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record assembled straps entering surface finishing or cleaning."
+          description: "Record assembled straps entering surface finishing or cleaning. Source basis — per 1 kg finished strap."
           amount:
             expression: "Batch transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -698,14 +698,14 @@ process_inventory:
           name: "Waterborne polyurethane leather edge coating"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record one supplier-identified waterborne polyurethane edge coating for a leather route; additional coatings require separate atomic rows."
+          description: "Record one supplier-identified waterborne polyurethane edge coating for a leather route; additional coatings require separate atomic rows. Source basis — per 1 kg finished strap."
           amount:
             expression: "Weighed coating issue less verified return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -718,14 +718,14 @@ process_inventory:
           name: "Isopropyl alcohol"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record isopropyl alcohol issued for wipe cleaning when used."
+          description: "Record isopropyl alcohol issued for wipe cleaning when used. Source basis — per 1 kg finished strap."
           amount:
             expression: "Stock issue less verified return and captured residual"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -738,14 +738,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record water crossing the boundary for aqueous cleaning or coating preparation."
+          description: "Record water crossing the boundary for aqueous cleaning or coating preparation. Source basis — per 1 kg finished strap."
           amount:
             expression: "Metered or batch-recipe water attributable to the batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -758,14 +758,14 @@ process_inventory:
           name: "Cotton cleaning cloth"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record cotton cloth issued for surface wiping."
+          description: "Record cotton cloth issued for surface wiping. Source basis — per 1 kg finished strap."
           amount:
             expression: "Count multiplied by measured mean dry cloth mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -778,14 +778,14 @@ process_inventory:
           name: "Grid electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by coating, ventilation, cleaning and electric drying equipment."
+          description: "Record electricity used by coating, ventilation, cleaning and electric drying equipment. Source basis — per 1 kg finished strap."
           amount:
             expression: "Sub-metered consumption; otherwise calculated from documented equipment time and load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -798,14 +798,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased hot water as a separate utility only when it crosses the site boundary for finishing."
+          description: "Record purchased hot water as a separate utility only when it crosses the site boundary for finishing. Source basis — per 1 kg finished strap."
           amount:
             expression: "Metered thermal energy attributable to the batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -818,14 +818,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record natural gas consumed by on-site direct-fired drying as a separate fuel input."
+          description: "Record natural gas consumed by on-site direct-fired drying as a separate fuel input. Source basis — per 1 kg finished strap."
           amount:
             expression: "Metered fuel energy on a declared lower-heating-value basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -844,14 +844,14 @@ process_inventory:
           name: "Finished non-metal watch strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record accepted finished straps transferred to quality control before removable packaging."
+          description: "Record accepted finished straps transferred to quality control before removable packaging. Source basis — per finishing batch."
           amount:
             expression: "Calibrated accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per finishing batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -865,14 +865,14 @@ process_inventory:
           name: "Waste waterborne polyurethane edge coating"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record unused or contaminated edge coating leaving the process as waste."
+          description: "Record unused or contaminated edge coating leaving the process as waste. Source basis — per 1 kg finished strap."
           amount:
             expression: "Weighed waste container change corrected for tare"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -885,14 +885,14 @@ process_inventory:
           name: "Used cotton cleaning cloth"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record used cotton wiping cloth leaving the process as waste without combining it with solvent residue."
+          description: "Record used cotton wiping cloth leaving the process as waste without combining it with solvent residue. Source basis — per 1 kg finished strap."
           amount:
             expression: "Count multiplied by measured mean used-cloth mass or direct weighing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -905,14 +905,14 @@ process_inventory:
           name: "Watch-strap finishing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record aqueous cleaning or coating wastewater discharged to on-site or external treatment."
+          description: "Record aqueous cleaning or coating wastewater discharged to on-site or external treatment. Source basis — per 1 kg finished strap."
           amount:
             expression: "Metered discharge or batch water balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_finishing
@@ -926,14 +926,14 @@ process_inventory:
           name: "Isopropyl alcohol to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Calculate uncaptured isopropanol released directly to air; do not combine it with other volatile organic compounds."
+          description: "Calculate uncaptured isopropanol released directly to air; do not combine it with other volatile organic compounds. Source basis — per 1 kg finished strap."
           amount:
             expression: "Issued isopropanol minus returned solvent, solvent in collected waste and captured solvent"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_surface_finishing
@@ -945,14 +945,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Calculate direct fossil carbon dioxide from foreground natural-gas combustion when direct-fired drying is used."
+          description: "Calculate direct fossil carbon dioxide from foreground natural-gas combustion when direct-fired drying is used. Source basis — per 1 kg finished strap."
           amount:
             expression: "Foreground natural-gas record multiplied by the documented site or supplier combustion factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_surface_finishing
@@ -964,14 +964,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record or calculate nitrogen oxides from foreground natural-gas combustion as a separate elementary flow."
+          description: "Record or calculate nitrogen oxides from foreground natural-gas combustion as a separate elementary flow. Source basis — per 1 kg finished strap."
           amount:
             expression: "Site monitoring result or foreground fuel record multiplied by a documented equipment-specific factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_surface_finishing
@@ -987,14 +987,14 @@ process_inventory:
           name: "Finished non-metal watch strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record straps arriving from the conditional finishing process when that process is included."
+          description: "Record straps arriving from the conditional finishing process when that process is included. Source basis — per 1 kg accepted strap."
           amount:
             expression: "Batch transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_quality_control
@@ -1007,14 +1007,14 @@ process_inventory:
           name: "Assembled non-metal watch strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record assembled straps entering quality control directly when no surface-finishing process is included."
+          description: "Record assembled straps entering quality control directly when no surface-finishing process is included. Source basis — per 1 kg accepted strap."
           amount:
             expression: "Batch transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_quality_control
@@ -1027,14 +1027,14 @@ process_inventory:
           name: "Grid electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity consumed by product-specific inspection and test equipment."
+          description: "Record electricity consumed by product-specific inspection and test equipment. Source basis — per 1 kg accepted strap."
           amount:
             expression: "Sub-metered consumption or documented equipment-time calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_quality_control
@@ -1053,14 +1053,14 @@ process_inventory:
           name: "Accepted non-metal watch strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record straps released for packaging after the declared dimensional, closure-integrity and appearance criteria are met."
+          description: "Record straps released for packaging after the declared dimensional, closure-integrity and appearance criteria are met. Source basis — per quality-control batch."
           amount:
             expression: "Calibrated accepted net mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per quality-control batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_quality_control
@@ -1074,14 +1074,14 @@ process_inventory:
           name: "Rejected non-metal watch strap"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record failed straps leaving quality control as waste when they are not reworked within the same batch."
+          description: "Record failed straps leaving quality control as waste when they are not reworked within the same batch. Source basis — per 1 kg accepted strap."
           amount:
             expression: "Weighed rejected mass by documented disposition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_quality_control
@@ -1100,14 +1100,14 @@ process_inventory:
           name: "Accepted non-metal watch strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record accepted straps transferred from quality control for packing."
+          description: "Record accepted straps transferred from quality control for packing. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Batch transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1120,14 +1120,14 @@ process_inventory:
           name: "Low-density polyethylene watch-strap bag"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record one LDPE primary bag applied to the declared product when present."
+          description: "Record one LDPE primary bag applied to the declared product when present. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Count multiplied by measured mean empty-bag mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1140,14 +1140,14 @@ process_inventory:
           name: "Paperboard watch-strap folding carton"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record one paperboard retail or protective folding carton applied to the declared product when present."
+          description: "Record one paperboard retail or protective folding carton applied to the declared product when present. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Count multiplied by measured mean empty-carton mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1160,14 +1160,14 @@ process_inventory:
           name: "Printed paper watch-strap insert"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the printed paper instruction or identification insert packed with the strap."
+          description: "Record the printed paper instruction or identification insert packed with the strap. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Count multiplied by measured mean insert mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1180,14 +1180,14 @@ process_inventory:
           name: "Corrugated paperboard shipping carton"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the share of corrugated shipping cartons attributable to the packed batch."
+          description: "Record the share of corrugated shipping cartons attributable to the packed batch. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Empty-carton mass allocated by packed item count or verified occupied mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1200,14 +1200,14 @@ process_inventory:
           name: "Water-activated paper packaging tape"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record water-activated paper tape consumed in closing distribution cartons."
+          description: "Record water-activated paper tape consumed in closing distribution cartons. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Issued roll mass less verified remainder"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1220,14 +1220,14 @@ process_inventory:
           name: "Grid electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity consumed by product-specific sealing, labelling and packing equipment."
+          description: "Record electricity consumed by product-specific sealing, labelling and packing equipment. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Sub-metered consumption or documented equipment-time calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1247,15 +1247,15 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "19a79c1e-d7a4-422d-b754-47ea82969f9f"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the released product output at the factory gate on a net strap-mass basis; removable packaging mass is excluded."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record the released product output at the factory gate on a net strap-mass basis; removable packaging mass is excluded. Output measurement — Calibrated net mass normalized to the 1 kg reference amount. Source basis — per packaging batch."
           amount:
-            expression: "Calibrated net mass normalized to the 1 kg reference amount"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packaging batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1269,14 +1269,14 @@ process_inventory:
           name: "Waste paperboard packaging"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record damaged cartons and inserts leaving packaging as a single paperboard waste exchange."
+          description: "Record damaged cartons and inserts leaving packaging as a single paperboard waste exchange. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Weighed batch waste"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1289,14 +1289,14 @@ process_inventory:
           name: "Waste low-density polyethylene film"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record damaged LDPE bags and film trim leaving packaging as waste."
+          description: "Record damaged LDPE bags and film trim leaving packaging as waste. Source basis — per 1 kg net finished strap."
           amount:
             expression: "Weighed batch waste"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net finished strap"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -1338,60 +1338,60 @@ dataset_production:
       flow_role: "Strap-body materials, utilities, accepted components and route-specific wastes"
       record_type: "Batch issue, meter, production and waste records"
       raw_fields: "batch_id; SKU; material grade; issued and returned mass; item count; machine; meter start/end; accepted mass; waste mass and disposition"
-      collection_method: "Calibrated scales, stock reconciliation, sub-meter or documented equipment-time calculation, and batch genealogy"
+      collection_method: "Calibrated scales, stock reconciliation, sub-meter or documented equipment-time calculation, and batch genealogy. Sum each atomic exchange and normalize by accepted converted-body mass"
       unit: "kg; kWh; m3"
       frequency: "Every batch"
       temporal_coverage: "Representative production period, normally 12 consecutive months or the full shorter campaign"
       site_scope: "All controlled body-conversion lines"
-      aggregation_rule: "Sum each atomic exchange and normalize by accepted converted-body mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; supplier labels; batch tickets; meters; waste tickets; signed reconciliation"
     - protocol_id: cp_hardware_assembly
       process_id: "p_hardware_assembly"
       flow_role: "Body components, hardware, joining materials, electricity, assembled output and wastes"
       record_type: "Bill of materials, batch issue, count, meter and reject records"
       raw_fields: "batch_id; SKU; component type; count; mean unit mass; adhesive issue; thread issue; meter start/end; accepted and rejected mass"
-      collection_method: "BoM reconciliation, calibrated weighing, verified component counts and sub-metering or equipment-time calculation"
+      collection_method: "BoM reconciliation, calibrated weighing, verified component counts and sub-metering or equipment-time calculation. Convert counts to mass, sum each named flow and normalize by accepted assembly mass"
       unit: "kg; count; kWh"
       frequency: "Every batch"
       temporal_coverage: "Same period as reference production"
       site_scope: "All controlled assembly lines"
-      aggregation_rule: "Convert counts to mass, sum each named flow and normalize by accepted assembly mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BoM; sample-weighing record; batch traveller; meter and reject records"
     - protocol_id: cp_surface_finishing
       process_id: "p_surface_finishing"
       flow_role: "Coating, solvent, water, utilities, finished output, wastes and direct emissions"
       record_type: "Recipe, stock, meter, waste, capture and emissions records"
       raw_fields: "batch_id; coating issue/return; solvent issue/return; water; electricity; hot water; natural gas; captured solvent; waste mass; discharge; emission factor"
-      collection_method: "Calibrated issue weighing, meters, waste records and documented mass-balance or monitored-emission calculation"
+      collection_method: "Calibrated issue weighing, meters, waste records and documented mass-balance or monitored-emission calculation. Normalize each atomic input, waste and emission by finished mass"
       unit: "kg; kWh; MJ; m3"
       frequency: "Every batch and each relevant emission period"
       temporal_coverage: "Same period as reference production"
       site_scope: "All controlled finishing and direct-fired drying equipment"
-      aggregation_rule: "Normalize each atomic input, waste and emission by finished mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Recipe approval; SDS; calibration; meter; waste manifest; monitoring or factor record"
     - protocol_id: cp_quality_control
       process_id: "p_quality_control"
       flow_role: "Incoming straps, electricity, accepted output and rejects"
       record_type: "Batch transfer, test, inspection, meter and reject records"
       raw_fields: "batch_id; SKU; route; input mass; test plan; result; accepted mass; rejected mass; disposition; electricity"
-      collection_method: "Calibrated weighing, controlled inspection and testing, and sub-meter or equipment-time calculation"
+      collection_method: "Calibrated weighing, controlled inspection and testing, and sub-meter or equipment-time calculation. Sum accepted and rejected mass by batch; normalize by accepted net mass"
       unit: "kg; kWh"
       frequency: "Every batch"
       temporal_coverage: "Same period as reference production"
       site_scope: "All final-release stations"
-      aggregation_rule: "Sum accepted and rejected mass by batch; normalize by accepted net mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test plan; inspection log; calibration; release and disposition approval"
     - protocol_id: cp_packaging
       process_id: "p_packaging"
       flow_role: "Accepted straps, individual packaging components, electricity, reference output and packaging waste"
       record_type: "Packaging specification, count, issue, weighing, meter and waste records"
       raw_fields: "batch_id; SKU; accepted strap mass; packaging SKU; count; unit mass; electricity; damaged package mass; packed quantity"
-      collection_method: "Approved packaging BoM, component sampling, calibrated scales and meter or equipment-time calculation"
+      collection_method: "Approved packaging BoM, component sampling, calibrated scales and meter or equipment-time calculation. Convert each package count to mass and normalize inputs and wastes by net strap mass"
       unit: "kg; count; kWh"
       frequency: "Every batch"
       temporal_coverage: "Same period as reference production"
       site_scope: "All packing lines for the declared product"
-      aggregation_rule: "Convert each package count to mass and normalize inputs and wastes by net strap mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Packaging specification; supplier records; sample weights; meter; waste ticket"
   calculation_rules:
     - id: calc_net_reference_mass
@@ -1463,6 +1463,15 @@ dataset_production:
       output: "kg by packaging material"
       source_ids:
         - ec-apparel-footwear-pefcr-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all batch links"
@@ -1580,18 +1589,18 @@ data_sources:
     used_for: "Organisation of product BoM, manufacturing losses, packaging and manufacturing-process data without default quantities"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:461faf6b0506e926d32da804041e6d5f3de7aa27b8030dc8ea3cae7bb36c6fcb"
+  source_sha256: "sha256:1b9c4145c0cb05767af039292567ec954650d6189e9c98eca095f3b4bd70d6fd"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5296"
+    - unit_id: "normative_5293"
       family: "system_boundary"
       span:
         start:
-          offset: 5296
+          offset: 5293
           line: 62
           column: 1
         end:
-          offset: 7101
+          offset: 7098
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\nThe default study is cradle-to-factory-gate. The foreground starts with receipt of finished strap-body materials, joining materials, hardware and packaging and ends with released, packed straps. Product inputs require upstream datasets covering raw-material extraction and their own production. Distribution, consumer use and end-of-life are excluded unless a study explicitly expands the boundary.\n\nFor a leather route, tanning and finishing of hides are upstream. Do not insert tannery operations into a strap-assembly site's foreground inventory unless the reporting organization actually controls those operations and separately discloses them.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Finished leather, polymer compound or woven webbing and separately supplied hardware, joining materials and packaging are received with declared grade, mass, supplier and geography |\n| starting_condition_role | Foreground factory-gate conversion input |\n| product_classification_scope | Complete non-metal watch straps corresponding to CPC 3.0 subclass 29230 |\n| recursive_input_rule | A complete non-metal watch strap received for further processing is recorded once as a product input with its upstream dataset; do not recursively reconstruct the same category inside the receiving process |\n| upstream_dataset_requirement | Every finished material, chemical, utility, hardware and packaging input shall link to a geographically and technologically representative upstream dataset; finished leather data shall include tanning and finishing burdens |\n| disclosure | Declare material route, suppliers or dataset proxies, controlled processes, excluded operations, packaging, allocation, temporal coverage and unresolved upstream-data gaps |\n\n"
@@ -1611,11 +1620,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5296
+              offset: 5293
               line: 62
               column: 1
             end:
-              offset: 5317
+              offset: 5314
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -1641,16 +1650,16 @@ normative_context:
               line: 11
               column: 1
           markdown: "# Watch straps, except of metal\n+\n\n"
-    - unit_id: "normative_52183"
+    - unit_id: "normative_54503"
       family: "allocation"
       span:
         start:
-          offset: 52183
-          line: 1054
+          offset: 54503
+          line: 1166
           column: 1
         end:
-          offset: 53813
-          line: 1063
+          offset: 56133
+          line: 1175
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n- `allocation_avoid_by_subdivision`: First avoid allocation through batch separation, direct weighing, sub-metering, equipment-time records and separate waste tickets. Source: `ec-pef-method-2021-2279`.\n- `allocation_shared_equipment`: When shared equipment cannot be subdivided, allocate electricity and direct equipment utilities using the closest measured physical driver, normally machine time multiplied by documented load; disclose the driver. Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`.\n- `allocation_shared_materials`: Allocate adhesives, coatings, cleaning agents and packaging by batch issue, recipe, item count or measured mass linked to the declared SKU, not by revenue. Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`.\n- `allocation_rework`: Keep rework within the originating batch when genealogy and records are preserved. Material leaving the process for external recovery or treatment remains an explicit waste output. Source: `ec-pef-method-2021-2279`.\n- `allocation_recycling_credit`: Report gross material input and named waste output without netting an avoided-material credit into the foreground amount. Any downstream recycling substitution belongs to an explicitly declared lifecycle method outside this foreground package. Source: `ec-pef-method-2021-2279`.\n- `allocation_multi_product`: If physical relationships cannot represent a genuinely inseparable multi-product process, document the reason, method, affected flows and sensitivity before applying another allocation basis. Source: `ec-pef-method-2021-2279`.\n\n"
       headings:
@@ -1669,12 +1678,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52183
-              line: 1054
+              offset: 54503
+              line: 1166
               column: 1
             end:
-              offset: 52223
-              line: 1054
+              offset: 54543
+              line: 1166
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1699,16 +1708,16 @@ normative_context:
               line: 11
               column: 1
           markdown: "# Watch straps, except of metal\n+\n\n"
-    - unit_id: "normative_62579"
+    - unit_id: "normative_65563"
       family: "validation"
       span:
         start:
-          offset: 62579
-          line: 1102
+          offset: 65563
+          line: 1215
           column: 1
         end:
-          offset: 65188
-          line: 1117
+          offset: 68172
+          line: 1230
           column: 1
       markdown: "## 9. Validation Rules\n\n- `validate_reference_identity`: Confirm Product flow UUID `19a79c1e-d7a4-422d-b754-47ea82969f9f`, exact name \"Watch straps, except of metal\", public state 100, Mass property UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66` and kg reference unit. Source: `unsd-cpc-3-29230`.\n- `validate_scope`: Reject a dataset whose strap body is metal, or whose output is a watch, watch case, electronic band or standalone hardware rather than a complete non-metal watch strap. Source: `unsd-cpc-3-29230`.\n- `validate_reference_mass`: Verify that the normalized output equals 1 kg net accepted straps including permanent hardware and excluding removable packaging. Source: `ec-pef-method-2021-2279`.\n- `validate_route`: Confirm the declared material route matches body-conversion inputs, wastes, upstream datasets and conditional process inclusions. Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`.\n- `validate_inventory_completeness`: Reconcile the product-specific BoM and controlled operations to all known raw materials, energy, products, wastes and air/water/soil emissions. Source: `ec-pef-method-2021-2279`.\n- `validate_atomic_flows`: Reject any Selected flow that combines multiple materials, utilities, fuels, packaging components, wastes or emissions.\n- `validate_uuid_gate`: Accept a non-reference UUID only after exact hybrid and state-100 direct-read confirmation; otherwise require an empty UUID and a manifest row.\n- `validate_mass_balance`: Check named material inputs against accepted transfers, named wastes and stock changes and investigate material residuals. Source: `ec-pef-method-2021-2279`.\n- `validate_direct_emissions`: When natural gas or isopropanol is present, require a separate direct-emission record or documented zero-release/capture basis for each applicable elementary flow. Source: `ec-pef-method-2021-2279`.\n- `validate_leather_upstream`: For leather straps, require the finished-leather upstream dataset to cover tanning and finishing and keep those processes outside a non-tannery site foreground. Source: `jrc-tanning-hides-skins-bref-2013`.\n- `validate_packaging`: Confirm each applied packaging component is separate and that its mass is excluded from reference net mass. Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`.\n- `validate_bilingual_alignment`: Confirm English and Chinese process ids, row ids, selected-flow names, controlled tokens, UUIDs, rule ids, protocol ids, calculation ids, quality ids and source ids are identical and ordered consistently.\n\n"
       headings:
@@ -1727,12 +1736,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62579
-              line: 1102
+              offset: 65563
+              line: 1215
               column: 1
             end:
-              offset: 62601
-              line: 1102
+              offset: 65585
+              line: 1215
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1761,311 +1770,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5296"
+      unit_id: "normative_5293"
       source_span:
         start:
-          offset: 5319
+          offset: 5316
           line: 64
           column: 1
         end:
-          offset: 5717
+          offset: 5714
           line: 64
           column: 399
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5296"
+      unit_id: "normative_5293"
       source_span:
         start:
-          offset: 5719
+          offset: 5716
           line: 66
           column: 1
         end:
-          offset: 5967
+          offset: 5964
           line: 66
           column: 249
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_52183"
+      unit_id: "normative_54503"
       source_span:
         start:
-          offset: 52225
-          line: 1056
+          offset: 54545
+          line: 1168
           column: 1
         end:
-          offset: 52427
-          line: 1056
+          offset: 54747
+          line: 1168
           column: 203
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_52183"
+      unit_id: "normative_54503"
       source_span:
         start:
-          offset: 52428
-          line: 1057
+          offset: 54748
+          line: 1169
           column: 1
         end:
-          offset: 52744
-          line: 1057
+          offset: 55064
+          line: 1169
           column: 317
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_52183"
+      unit_id: "normative_54503"
       source_span:
         start:
-          offset: 52745
-          line: 1058
+          offset: 55065
+          line: 1170
           column: 1
         end:
-          offset: 53003
-          line: 1058
+          offset: 55323
+          line: 1170
           column: 259
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_52183"
+      unit_id: "normative_54503"
       source_span:
         start:
-          offset: 53004
-          line: 1059
+          offset: 55324
+          line: 1171
           column: 1
         end:
-          offset: 53242
-          line: 1059
+          offset: 55562
+          line: 1171
           column: 239
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_52183"
+      unit_id: "normative_54503"
       source_span:
         start:
-          offset: 53243
-          line: 1060
+          offset: 55563
+          line: 1172
           column: 1
         end:
-          offset: 53554
-          line: 1060
+          offset: 55874
+          line: 1172
           column: 312
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_52183"
+      unit_id: "normative_54503"
       source_span:
         start:
-          offset: 53555
-          line: 1061
+          offset: 55875
+          line: 1173
           column: 1
         end:
-          offset: 53811
-          line: 1061
+          offset: 56131
+          line: 1173
           column: 257
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 62603
-          line: 1104
+          offset: 65587
+          line: 1217
           column: 1
         end:
-          offset: 62931
-          line: 1104
+          offset: 65915
+          line: 1217
           column: 329
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 62932
-          line: 1105
+          offset: 65916
+          line: 1218
           column: 1
         end:
-          offset: 63148
-          line: 1105
+          offset: 66132
+          line: 1218
           column: 217
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 63149
-          line: 1106
+          offset: 66133
+          line: 1219
           column: 1
         end:
-          offset: 63342
-          line: 1106
+          offset: 66326
+          line: 1219
           column: 194
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 63343
-          line: 1107
+          offset: 66327
+          line: 1220
           column: 1
         end:
-          offset: 63562
-          line: 1107
+          offset: 66546
+          line: 1220
           column: 220
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 63563
-          line: 1108
+          offset: 66547
+          line: 1221
           column: 1
         end:
-          offset: 63778
-          line: 1108
+          offset: 66762
+          line: 1221
           column: 216
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 63779
-          line: 1109
+          offset: 66763
+          line: 1222
           column: 1
         end:
-          offset: 63925
-          line: 1109
+          offset: 66909
+          line: 1222
           column: 147
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 63926
-          line: 1110
+          offset: 66910
+          line: 1223
           column: 1
         end:
-          offset: 64093
-          line: 1110
+          offset: 67077
+          line: 1223
           column: 168
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 64094
-          line: 1111
+          offset: 67078
+          line: 1224
           column: 1
         end:
-          offset: 64278
-          line: 1111
+          offset: 67262
+          line: 1224
           column: 185
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 64279
-          line: 1112
+          offset: 67263
+          line: 1225
           column: 1
         end:
-          offset: 64508
-          line: 1112
+          offset: 67492
+          line: 1225
           column: 230
     - pointer: "/validation_rules/9"
       rule_id: "validation_rule_10"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 64509
-          line: 1113
+          offset: 67493
+          line: 1226
           column: 1
         end:
-          offset: 64745
-          line: 1113
+          offset: 67729
+          line: 1226
           column: 237
     - pointer: "/validation_rules/10"
       rule_id: "validation_rule_11"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 64746
-          line: 1114
+          offset: 67730
+          line: 1227
           column: 1
         end:
-          offset: 64947
-          line: 1114
+          offset: 67931
+          line: 1227
           column: 202
     - pointer: "/validation_rules/11"
       rule_id: "validation_rule_12"
       identity_kind: "snapshot_local"
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 64948
-          line: 1115
+          offset: 67932
+          line: 1228
           column: 1
         end:
-          offset: 65186
-          line: 1115
+          offset: 68170
+          line: 1228
           column: 239
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5296"
+      unit_id: "normative_5293"
       source_span:
         start:
-          offset: 5296
+          offset: 5293
           line: 62
           column: 1
         end:
-          offset: 5317
+          offset: 5314
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5296"
+      unit_id: "normative_5293"
       source_span:
         start:
-          offset: 5995
+          offset: 5992
           line: 70
           column: 1
         end:
-          offset: 7099
+          offset: 7096
           line: 77
           column: 189
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52183"
+      unit_id: "normative_54503"
       source_span:
         start:
-          offset: 52183
-          line: 1054
+          offset: 54503
+          line: 1166
           column: 1
         end:
-          offset: 52223
-          line: 1054
+          offset: 54543
+          line: 1166
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62579"
+      unit_id: "normative_65563"
       source_span:
         start:
-          offset: 62579
-          line: 1102
+          offset: 65563
+          line: 1215
           column: 1
         end:
-          offset: 62601
-          line: 1102
+          offset: 65585
+          line: 1215
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2074,5 +2083,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:461faf6b0506e926d32da804041e6d5f3de7aa27b8030dc8ea3cae7bb36c6fcb"
-  generated_content_sha256: "sha256:f3a20d808ff142b520a746ac7d0d620fe6d5844e0ce44573e8a61efe426bad54"
+    sha256: "sha256:1b9c4145c0cb05767af039292567ec954650d6189e9c98eca095f3b4bd70d6fd"
+  generated_content_sha256: "sha256:fa80dea35f32d45ad55c98da718bc7b5cb16451abb1fb623366f80eb19215335"

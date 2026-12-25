@@ -41,7 +41,7 @@ The data producer shall model the actual plant route. Cutting or deboning, glazi
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of chickens, frozen `00dbb94a-580a-4aae-979b-a7b1f4278116` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -109,7 +109,7 @@ Record live chickens after facility acceptance, including received mass, rejecte
 - Amount rule: accepted live-chicken mass assigned to the reporting product group
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bird_intake`
@@ -127,13 +127,15 @@ Record live chickens after facility acceptance, including received mass, rejecte
 
 Record metered water used for scalding, washing, evisceration, chilling where applicable, cleaning, and sanitation, net of separately metered reuse.
 
+Source basis — per 1 kg chilled dressed chicken output.
+
 - Selected flow: Unresolved — select the exact Tiangong water product flow before publication
 - Flow property / unit: Volume or Mass / m3 or kg
 - Amount rule: metered water allocated to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg chilled dressed chicken output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Range: Provisional water-use QA guardrail
@@ -149,13 +151,15 @@ Record metered water used for scalding, washing, evisceration, chilling where ap
 
 Record interval-metered or invoice-reconciled electricity for reception, slaughter, dressing, pumps, ventilation, chilling, cleaning, and allocated shared utilities.
 
+Source basis — per 1 kg chilled dressed chicken output.
+
 - Selected flow: Unresolved — select a geography- and voltage-appropriate Tiangong electricity flow before publication
 - Flow property / unit: Energy / kWh
 - Amount rule: measured electricity allocated to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg chilled dressed chicken output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Range: Provisional electricity QA guardrail
@@ -171,13 +175,15 @@ Record interval-metered or invoice-reconciled electricity for reception, slaught
 
 Record fuels, steam, or purchased heat separately by carrier for scalding, hot water, sanitation, and other thermal duties.
 
+Source basis — per 1 kg chilled dressed chicken output.
+
 - Selected flow: Unresolved — select each exact Tiangong fuel, steam, or heat flow before publication
 - Flow property / unit: Energy or carrier property / MJ or native carrier unit
 - Amount rule: measured carrier use converted with documented factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg chilled dressed chicken output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_records`
 - Range: Provisional thermal-energy QA guardrail
@@ -197,13 +203,15 @@ Record fuels, steam, or purchased heat separately by carrier for scalding, hot w
 
 Record saleable chilled carcass or meat mass transferred to cutting or freezing, with temperature and bone/skin state.
 
+Source basis — per process batch.
+
 - Selected flow: Unresolved — select an exact Tiangong intermediate product flow only if one exists
 - Flow property / unit: Mass / kg
 - Amount rule: weighed chilled dressed chicken transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Range: Provisional chilled-output yield QA guardrail
@@ -219,13 +227,15 @@ Record saleable chilled carcass or meat mass transferred to cutting or freezing,
 
 Record separately marketed edible co-products by product type and measured mass; do not include them in the reference product mass.
 
+Source basis — per 1 kg chilled dressed chicken output.
+
 - Selected flow: Unresolved — select exact Tiangong co-product flows before publication
 - Flow property / unit: Mass / kg
 - Amount rule: measured edible co-product mass by type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg chilled dressed chicken output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Range: Provisional edible co-product QA guardrail
@@ -243,13 +253,15 @@ Record separately marketed edible co-products by product type and measured mass;
 
 Record blood, feathers, inedible viscera, condemned material, mortality, and other animal by-products separately by destination and regulatory status.
 
+Source basis — per 1 kg chilled dressed chicken output.
+
 - Selected flow: Unresolved — select exact Tiangong waste or recoverable-product flows according to destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg chilled dressed chicken output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `codex-cxc-58-2005`
@@ -266,13 +278,15 @@ Record blood, feathers, inedible viscera, condemned material, mortality, and oth
 
 Record wastewater volume or mass at the process boundary and retain sampling data for solids, organic load, nutrients, fats, and treatment destination where available.
 
+Source basis — per 1 kg chilled dressed chicken output.
+
 - Selected flow: Unresolved — select the exact Tiangong wastewater flow or treatment input before publication
 - Flow property / unit: Volume or Mass / m3 or kg
 - Amount rule: metered discharge plus documented internal transfers to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg chilled dressed chicken output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Range: Provisional wastewater QA guardrail
@@ -294,13 +308,15 @@ Record wastewater volume or mass at the process boundary and retain sampling dat
 
 Record the mass and declared product state of chilled chicken entering cutting or deboning.
 
+Source basis — per cutting batch.
+
 - Selected flow: Unresolved — select an exact Tiangong intermediate product flow only if one exists
 - Flow property / unit: Mass / kg
 - Amount rule: weighed chilled chicken issued to cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
 
@@ -308,13 +324,15 @@ Record the mass and declared product state of chilled chicken entering cutting o
 
 Record electricity and water as separate inventory flows; this combined card defines the shared collection requirement but shall project to separate concrete exchanges.
 
+Source basis — per 1 kg prepared chicken meat output.
+
 - Selected flow: Unresolved — select exact Tiangong electricity and water flows before publication
 - Flow property / unit: Energy and Volume or Mass / kWh and m3 or kg
 - Amount rule: metered utilities allocated to cutting and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared chicken meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
 - Range: Provisional combined utility QA guardrail
@@ -334,13 +352,15 @@ Record electricity and water as separate inventory flows; this combined card def
 
 Record prepared meat transferred to freezing, with cut, bone, skin, and net-meat states.
 
+Source basis — per cutting batch.
+
 - Selected flow: Unresolved — select an exact Tiangong intermediate product flow only if one exists
 - Flow property / unit: Mass / kg
 - Amount rule: weighed prepared meat transferred to freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
 - Range: Provisional cutting-yield QA guardrail
@@ -358,13 +378,15 @@ Record prepared meat transferred to freezing, with cut, bone, skin, and net-meat
 
 Record bones, skin, fat, trimmings, and rejected meat separately by whether they are co-products, recoverable materials, animal by-products, or wastes.
 
+Source basis — per 1 kg prepared chicken meat output.
+
 - Selected flow: Unresolved — select exact Tiangong product or waste flows according to actual destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured residue mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared chicken meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
 - Range: Provisional cutting-residue QA guardrail
@@ -386,13 +408,15 @@ Record bones, skin, fat, trimmings, and rejected meat separately by whether they
 
 Record net chicken-meat mass entering the freezer, excluding any subsequently added glaze and packaging.
 
+Source basis — per freezing batch.
+
 - Selected flow: Unresolved — select an exact Tiangong chilled chicken intermediate only if one exists
 - Flow property / unit: Mass / kg
 - Amount rule: weighed net chicken meat entering freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per freezing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_packaging_records`
 
@@ -400,13 +424,15 @@ Record net chicken-meat mass entering the freezer, excluding any subsequently ad
 
 Record electricity for freezers, conveyors, pumps, fans, defrosting, and allocated refrigeration auxiliaries, separated from cold-store electricity.
 
+Source basis — per 1 kg frozen chicken meat before storage.
+
 - Selected flow: Unresolved — select a geography- and voltage-appropriate Tiangong electricity flow before publication
 - Flow property / unit: Energy / kWh
 - Amount rule: measured electricity allocated to freezing and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen chicken meat before storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_packaging_records`
 - Sources: `codex-cxc-8-1976`
@@ -428,7 +454,7 @@ Record potable water retained as glaze separately from process water when glazin
 - Amount rule: gross frozen mass minus measured net chicken-meat mass, reconciled to applied glaze water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_packaging_records`
@@ -450,7 +476,7 @@ Record primary, secondary, and tertiary packaging separately by material and mas
 - Amount rule: issued packaging minus returned and separately measured unused packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_packaging_records`
@@ -467,13 +493,15 @@ Record primary, secondary, and tertiary packaging separately by material and mas
 
 Record refrigerant type and make-up charged to freezing equipment, using a documented allocation of the site refrigerant balance.
 
+Source basis — per 1 kg frozen chicken meat before storage.
+
 - Selected flow: Unresolved — select the exact Tiangong refrigerant product flow before publication
 - Flow property / unit: Mass / kg
 - Amount rule: allocated annual refrigerant make-up from inventory reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen chicken meat before storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Range: Provisional refrigerant make-up QA guardrail
@@ -493,13 +521,15 @@ Record refrigerant type and make-up charged to freezing equipment, using a docum
 
 Record net chicken-meat mass leaving freezing separately from glaze and packaging mass, with freezer-exit temperature.
 
+Source basis — per freezing batch.
+
 - Selected flow: Unresolved — internal intermediate; do not reuse the reference-product UUID unless the exchange is the final plant-gate output
 - Flow property / unit: Mass / kg
 - Amount rule: net frozen chicken-meat mass after deducting glaze and packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per freezing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_packaging_records`
 - Sources: `codex-cxc-8-1976`
@@ -510,13 +540,15 @@ Record net chicken-meat mass leaving freezing separately from glaze and packagin
 
 Record damaged packaging, rejected frozen product, purge, spilled glaze, and other process losses separately by material and destination.
 
+Source basis — per 1 kg frozen chicken meat before storage.
+
 - Selected flow: Unresolved — select exact Tiangong waste flows before publication
 - Flow property / unit: Mass / kg
 - Amount rule: measured losses and stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg frozen chicken meat before storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_packaging_records`
 - Range: Provisional freezing and packaging loss QA guardrail
@@ -534,13 +566,15 @@ Record damaged packaging, rejected frozen product, purge, spilled glaze, and oth
 
 Calculate direct emissions by refrigerant species from the reconciled make-up balance unless leak measurements provide a better basis.
 
+Source basis — per 1 kg frozen chicken meat before storage.
+
 - Selected flow: Unresolved — select the exact Tiangong elementary flow for each emitted refrigerant before publication
 - Flow property / unit: Mass / kg
 - Amount rule: allocated refrigerant loss by species after subtracting recovered and transferred quantities
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen chicken meat before storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Range: Provisional direct refrigerant-emission QA guardrail
@@ -562,12 +596,14 @@ Calculate direct emissions by refrigerant species from the reconciled make-up ba
 
 Record net chicken-meat mass, glaze, packaging, entry temperature, storage location, and entry time.
 
+Source basis — per storage lot.
+
 - Selected flow: Unresolved — internal intermediate; do not use the reference-product UUID for an input without applying the recursive-input rule
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or stock-reconciled net chicken-meat mass entering storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per storage lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_store_records`
@@ -576,12 +612,14 @@ Record net chicken-meat mass, glaze, packaging, entry temperature, storage locat
 
 Record electricity for refrigeration, fans, lighting, defrost, doors, and allocated auxiliaries during the declared plant storage period.
 
+Source basis — per 1 kg-day of frozen chicken storage, then per 1 kg reference product using actual residence time.
+
 - Selected flow: Unresolved — select a geography- and voltage-appropriate Tiangong electricity flow before publication
 - Flow property / unit: Energy / kWh
 - Amount rule: metered cold-store electricity allocated by measured load or kg-day occupancy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg-day of frozen chicken storage, then per 1 kg reference product using actual residence time
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_store_records`
@@ -599,12 +637,14 @@ Record electricity for refrigeration, fans, lighting, defrost, doors, and alloca
 
 Record refrigerant type and the cold-store share of reconciled site make-up.
 
+Source basis — per 1 kg reference product using actual residence time.
+
 - Selected flow: Unresolved — select the exact Tiangong refrigerant product flow before publication
 - Flow property / unit: Mass / kg
 - Amount rule: allocated annual refrigerant make-up by equipment or cooling load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product using actual residence time
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -625,12 +665,14 @@ Record refrigerant type and the cold-store share of reconciled site make-up.
 
 This is the sole reference-product output. Report net chicken-meat mass excluding glaze and packaging, together with all required qualifiers and dispatch temperature.
 
+Output measurement — fixed quantitative reference of 1 kg net frozen chicken meat dispatched.
+
 - Selected flow: Meat of chickens, frozen `00dbb94a-580a-4aae-979b-a7b1f4278116`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed quantitative reference of 1 kg net frozen chicken meat dispatched
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxc-8-1976`
@@ -646,7 +688,7 @@ Record damaged, thawed, rejected, or inventory-short frozen product separately b
 - Amount rule: stock reconciliation and rejection records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_store_records`
@@ -665,12 +707,14 @@ Record damaged, thawed, rejected, or inventory-short frozen product separately b
 
 Calculate direct emissions by refrigerant species from the reconciled cold-store make-up balance unless direct leak measurements are available.
 
+Source basis — per 1 kg reference product using actual residence time.
+
 - Selected flow: Unresolved — select the exact Tiangong elementary flow for each emitted refrigerant before publication
 - Flow property / unit: Mass / kg
 - Amount rule: allocated refrigerant loss by species after subtracting recovered and transferred quantities
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product using actual residence time
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -699,12 +743,12 @@ Calculate direct emissions by refrigerant species from the reconciled cold-store
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_bird_intake` | `slaughter_dressing_chilling` | accepted live chickens and reception losses | weighbridge, receiving, supplier, and rejection records | received gross mass; tare; accepted mass; rejected mass; dead-on-arrival mass; supplier; origin; arrival time; upstream dataset reference | calibrated weighbridge or verified scales reconciled to receiving records | kg | each delivery | full reporting period | all suppliers and reception points serving the product group | sum accepted mass by supplier and product group; retain rejected and dead-on-arrival mass separately | scale calibration; ticket IDs; supplier traceability; completeness reconciliation |
-| `cp_slaughter_records` | `slaughter_dressing_chilling` | utilities, meat output, co-products, animal by-products, and wastewater | meters, production logs, invoices, scales, waste manifests, and laboratory records | water; electricity; fuel/steam/heat; chilled output mass; co-product mass; waste mass; wastewater volume; wastewater quality; operating hours | direct meters and scales preferred; reconcile invoices and stock changes for shared utilities | native unit and kg output | shift or batch for production; at least monthly for reconciliations | representative continuous period covering seasonality, normally at least 12 months | all relevant slaughter, dressing, chilling, sanitation, and utility areas | allocate shared totals with declared causal driver; normalize to kg chilled output | meter calibration; invoice reconciliation; mass balance; laboratory QA; treatment manifests |
-| `cp_cutting_records` | `cutting_deboning` | chilled input, prepared output, utilities, and residues | batch sheets, scales, meters, and waste records | chilled input mass; prepared output mass; cut; bone and skin state; electricity; water; bones; skin; trimmings; rejects | calibrated batch scales and submetering or documented allocation from site totals | kg, kWh, m3 | each batch or shift | all cutting campaigns in reporting period | all included cutting and deboning lines | calculate yield and normalize utilities and residues to kg prepared output | scale calibration; batch reconciliation; product specification; residue destination evidence |
-| `cp_freezing_packaging_records` | `freezing_glazing_packaging` | freezer input/output, electricity, glaze, packaging, losses, and temperature | batch scales, electricity meters, packaging issue records, temperature logger, and rejection records | net meat input; net frozen output; gross glazed mass; glaze mass; packaging by material; electricity; freezer-exit temperature; losses; freezer technology | calibrated scales, submetering, material issue reconciliation, and logged temperature measurements | kg, kWh, °C | each batch and continuous temperature logging | all freezing campaigns in reporting period | all freezers, glazing stations, and packaging lines serving the reference product | normalize to kg net frozen meat; keep glaze and packaging outside net meat mass | scale and meter calibration; packaging stock reconciliation; logger calibration; batch mass balance |
-| `cp_cold_store_records` | `frozen_storage_dispatch` | occupancy, residence time, electricity, temperature, dispatch, and losses | warehouse management system, electricity meter, temperature logger, dispatch scale, and stock counts | lot mass; entry and exit time; location; electricity; temperature; defrost events; dispatched net mass; losses | lot tracking, calibrated dispatch scales, submetering, and continuous or justified representative temperature logging | kg, day, kg-day, kWh, °C | each lot; continuous temperature; monthly energy reconciliation | full reporting period including seasonal ambient conditions | all on-site frozen stores serving the reference product | allocate electricity by measured load or kg-day; normalize to actual lot residence time and kg dispatched | warehouse traceability; meter and logger calibration; stock reconciliation; excursion records |
-| `cp_refrigerant_balance` | `freezing_glazing_packaging`; `frozen_storage_dispatch` | refrigerant make-up and direct emissions | refrigerant purchase, charge, recovery, service, transfer, and equipment records | refrigerant species; opening stock; purchases; charges; recovery; transfers; closing stock; equipment identity; cooling load or operating hours | annual mass-balance reconciliation supplemented by leak detection and service records | kg refrigerant | each service event with annual reconciliation | full reporting year | all refrigeration equipment serving included processes | calculate loss by species and allocate by direct equipment record, cooling load, or operating hours | purchase invoices; technician records; cylinder reconciliation; leak-test evidence |
+| `cp_live_bird_intake` | `slaughter_dressing_chilling` | accepted live chickens and reception losses | weighbridge, receiving, supplier, and rejection records | received gross mass; tare; accepted mass; rejected mass; dead-on-arrival mass; supplier; origin; arrival time; upstream dataset reference | calibrated weighbridge or verified scales reconciled to receiving records. sum accepted mass by supplier and product group; retain rejected and dead-on-arrival mass separately | kg | each delivery | full reporting period | all suppliers and reception points serving the product group | per 1 kg reference flow | scale calibration; ticket IDs; supplier traceability; completeness reconciliation |
+| `cp_slaughter_records` | `slaughter_dressing_chilling` | utilities, meat output, co-products, animal by-products, and wastewater | meters, production logs, invoices, scales, waste manifests, and laboratory records | water; electricity; fuel/steam/heat; chilled output mass; co-product mass; waste mass; wastewater volume; wastewater quality; operating hours | direct meters and scales preferred; reconcile invoices and stock changes for shared utilities. allocate shared totals with declared causal driver; normalize to kg chilled output | native unit and kg output | shift or batch for production; at least monthly for reconciliations | representative continuous period covering seasonality, normally at least 12 months | all relevant slaughter, dressing, chilling, sanitation, and utility areas | per 1 kg reference flow | meter calibration; invoice reconciliation; mass balance; laboratory QA; treatment manifests |
+| `cp_cutting_records` | `cutting_deboning` | chilled input, prepared output, utilities, and residues | batch sheets, scales, meters, and waste records | chilled input mass; prepared output mass; cut; bone and skin state; electricity; water; bones; skin; trimmings; rejects | calibrated batch scales and submetering or documented allocation from site totals. calculate yield and normalize utilities and residues to kg prepared output | kg, kWh, m3 | each batch or shift | all cutting campaigns in reporting period | all included cutting and deboning lines | per 1 kg reference flow | scale calibration; batch reconciliation; product specification; residue destination evidence |
+| `cp_freezing_packaging_records` | `freezing_glazing_packaging` | freezer input/output, electricity, glaze, packaging, losses, and temperature | batch scales, electricity meters, packaging issue records, temperature logger, and rejection records | net meat input; net frozen output; gross glazed mass; glaze mass; packaging by material; electricity; freezer-exit temperature; losses; freezer technology | calibrated scales, submetering, material issue reconciliation, and logged temperature measurements. normalize to kg net frozen meat; keep glaze and packaging outside net meat mass | kg, kWh, °C | each batch and continuous temperature logging | all freezing campaigns in reporting period | all freezers, glazing stations, and packaging lines serving the reference product | per 1 kg reference flow | scale and meter calibration; packaging stock reconciliation; logger calibration; batch mass balance |
+| `cp_cold_store_records` | `frozen_storage_dispatch` | occupancy, residence time, electricity, temperature, dispatch, and losses | warehouse management system, electricity meter, temperature logger, dispatch scale, and stock counts | lot mass; entry and exit time; location; electricity; temperature; defrost events; dispatched net mass; losses | lot tracking, calibrated dispatch scales, submetering, and continuous or justified representative temperature logging. allocate electricity by measured load or kg-day; normalize to actual lot residence time and kg dispatched | kg, day, kg-day, kWh, °C | each lot; continuous temperature; monthly energy reconciliation | full reporting period including seasonal ambient conditions | all on-site frozen stores serving the reference product | per 1 kg reference flow | warehouse traceability; meter and logger calibration; stock reconciliation; excursion records |
+| `cp_refrigerant_balance` | `freezing_glazing_packaging`; `frozen_storage_dispatch` | refrigerant make-up and direct emissions | refrigerant purchase, charge, recovery, service, transfer, and equipment records | refrigerant species; opening stock; purchases; charges; recovery; transfers; closing stock; equipment identity; cooling load or operating hours | annual mass-balance reconciliation supplemented by leak detection and service records. calculate loss by species and allocate by direct equipment record, cooling load, or operating hours | kg refrigerant | each service event with annual reconciliation | full reporting year | all refrigeration equipment serving included processes | per 1 kg reference flow | purchase invoices; technician records; cylinder reconciliation; leak-test evidence |
 
 ### Calculation Rules
 
@@ -716,6 +760,7 @@ Calculate direct emissions by refrigerant species from the reconciled cold-store
 | `calc_storage_service` | frozen storage | kg-day = sum for each lot of net meat mass multiplied by residence time; allocated storage electricity = store electricity multiplied by product-group kg-day / total compatible kg-day | lot mass; entry time; exit time; store electricity; total occupancy | kg-day and kWh per kg reference product | codex-cxc-8-1976 |
 | `calc_refrigerant_loss` | freezing and cold storage | refrigerant loss by species = opening stock + purchases + received transfers - closing stock - recovered stock - outgoing transfers; allocate only the share serving included equipment | refrigerant inventory and service records; equipment allocation driver | kg direct refrigerant emission per kg reference product |  |
 | `calc_allocation_factors` | co-products and shared utilities | calculate factors from the declared causal driver; verify that the complete factor set sums to 1 within rounding tolerance and retain unrounded factors | product quantities; causal driver; optional market values; shared inventory | documented allocation factors and sensitivity result | iso-14044-2006; fao-leap-poultry-2016 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

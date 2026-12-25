@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg of saleable other fruit juice at the processing-site factory gate."
   how_well: "Conforms to the declared fruit species or mixture, route, concentration state, soluble-solids value, clarity, preservation treatment, packaging format, and storage condition."
   how_long_or_cycle: "One production lot delivered at the factory gate; no use-stage duration is assigned."
-  reference_flow_link: "The reference product output row is reference_product_other_fruit_juice in stabilization_packaging."
+  reference_flow_link: "reference_product_other_fruit_juice"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_operations
@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link every purchased fruit, juice, concentrate, ingredient, processing aid, utility, refrigerant, packaging component, and offsite treatment service to a geographically and technologically representative upstream dataset."
   disclosure: "Declare fruit species and mixture, starting material, concentration state, route, preservation, packaging, storage, site geography, reference period, exclusions, allocation, and whether residues are products or wastes."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Passion-fruit juice"
     uuid: ""
@@ -157,13 +157,13 @@ process_inventory:
           name: "Fresh passion fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record each fruit species as a separate exchange when a mixture is produced."
+          description: "Record each fruit species as a separate exchange when a mixture is produced. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured accepted fruit mass at site receipt before washing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -177,13 +177,13 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record incoming water used directly to wash fruit."
+          description: "Record incoming water used directly to wash fruit. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered or batch-recorded incoming wash water, net of separately measured recycled water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -196,13 +196,13 @@ process_inventory:
           name: "Sodium hypochlorite"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record this sanitizer only when sodium hypochlorite is actually dosed to fruit-washing water."
+          description: "Record this sanitizer only when sodium hypochlorite is actually dosed to fruit-washing water. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "purchased active product mass reconciled with dosing records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -215,13 +215,13 @@ process_inventory:
           name: "Electricity, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for conveyors, washers, sorting, trimming, peeling, destoning, and size reduction assigned to this process."
+          description: "Record electricity for conveyors, washers, sorting, trimming, peeling, destoning, and size reduction assigned to this process. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "submetered electricity or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -240,13 +240,13 @@ process_inventory:
           name: "Prepared passion fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the cleaned and physically prepared fruit transferred to extraction."
+          description: "Record the cleaned and physically prepared fruit transferred to extraction. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured transfer mass or batch mass balance"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -260,13 +260,13 @@ process_inventory:
           name: "Rejected passion fruit waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record fruit rejected during receipt, sorting, trimming, peeling, destoning, or preparation when it leaves as waste."
+          description: "Record fruit rejected during receipt, sorting, trimming, peeling, destoning, or preparation when it leaves as waste. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured waste mass by destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -279,13 +279,13 @@ process_inventory:
           name: "Fruit-wash wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wash water leaving this process for onsite or offsite treatment."
+          description: "Record wash water leaving this process for onsite or offsite treatment. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered discharge or water balance assigned to fruit washing"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -304,13 +304,13 @@ process_inventory:
           name: "Prepared passion fruit"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record prepared fruit entering milling, crushing, grinding, pulping, or pressing."
+          description: "Record prepared fruit entering milling, crushing, grinding, pulping, or pressing. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured transfer mass from preparation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -323,13 +323,13 @@ process_inventory:
           name: "Pectinase enzyme preparation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record pectinase only when it is used for maceration, liquefaction, extraction, or clarification."
+          description: "Record pectinase only when it is used for maceration, liquefaction, extraction, or clarification. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "batch dosing record reconciled with inventory movement"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -343,13 +343,13 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record water added during maceration or extraction only when it becomes a process input."
+          description: "Record water added during maceration or extraction only when it becomes a process input. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered or batch-dosed extraction water"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -362,13 +362,13 @@ process_inventory:
           name: "Electricity, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for milling, crushing, pulping, pressing, pumping, centrifugation, and primary filtration."
+          description: "Record electricity for milling, crushing, pulping, pressing, pumping, centrifugation, and primary filtration. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "submetered electricity or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -387,13 +387,13 @@ process_inventory:
           name: "Raw passion-fruit juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record juice transferred from extraction to finishing before stabilization."
+          description: "Record juice transferred from extraction to finishing before stabilization. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured transfer mass or batch mass balance"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -406,13 +406,13 @@ process_inventory:
           name: "Recovered passion-fruit aroma"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record aroma recovered from the same kind of fruit only when it leaves extraction as a separately managed co-product or intermediate."
+          description: "Record aroma recovered from the same kind of fruit only when it leaves extraction as a separately managed co-product or intermediate. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured recovered mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -426,13 +426,13 @@ process_inventory:
           name: "Passion-fruit pomace"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Use this product row only when pomace is sold or transferred for a documented beneficial use and therefore is not waste."
+          description: "Use this product row only when pomace is sold or transferred for a documented beneficial use and therefore is not waste. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured wet mass by documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -446,13 +446,13 @@ process_inventory:
           name: "Passion-fruit pomace waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Use this waste row when pomace is discarded or sent to waste treatment rather than transferred as a co-product."
+          description: "Use this waste row when pomace is discarded or sent to waste treatment rather than transferred as a co-product. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured wet mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -465,13 +465,13 @@ process_inventory:
           name: "Juice-extraction wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record liquid reject or equipment drainage generated during extraction, separate from sanitation wastewater when separately measured."
+          description: "Record liquid reject or equipment drainage generated during extraction, separate from sanitation wastewater when separately measured. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered discharge or process water balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -490,13 +490,13 @@ process_inventory:
           name: "Raw passion-fruit juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record foreground-extracted or purchased single-strength juice entering finishing."
+          description: "Record foreground-extracted or purchased single-strength juice entering finishing. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured transfer or purchase mass by fruit species"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -509,13 +509,13 @@ process_inventory:
           name: "Passion-fruit juice concentrate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record each purchased concentrate by fruit species when the juice is reconstituted or blended from concentrate."
+          description: "Record each purchased concentrate by fruit species when the juice is reconstituted or blended from concentrate. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "received mass reconciled with batch formulation records and measured °Brix"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -528,13 +528,13 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record potable water incorporated into juice reconstituted from concentrate."
+          description: "Record potable water incorporated into juice reconstituted from concentrate. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "batch-dosed or metered water incorporated into product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -547,13 +547,13 @@ process_inventory:
           name: "Bentonite"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record bentonite only when it is actually used as a clarifying or filtration aid."
+          description: "Record bentonite only when it is actually used as a clarifying or filtration aid. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "batch dosing record reconciled with stock movement"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -566,13 +566,13 @@ process_inventory:
           name: "Diatomaceous earth"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record diatomaceous earth only when used in filtration."
+          description: "Record diatomaceous earth only when used in filtration. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "batch dosing record reconciled with stock movement"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -585,13 +585,13 @@ process_inventory:
           name: "Electricity, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for pumping, centrifugation, filtration, membrane separation, homogenization, cooling, and controls."
+          description: "Record electricity for pumping, centrifugation, filtration, membrane separation, homogenization, cooling, and controls. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "submetered electricity or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -604,13 +604,13 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased steam used for evaporation, heating, pasteurization, or cleaning heat in this process."
+          description: "Record purchased steam used for evaporation, heating, pasteurization, or cleaning heat in this process. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered purchased steam; exclude steam generated from natural gas already represented by the fuel row"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -623,13 +623,13 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record natural gas only when it is combusted onsite for process heat or steam generation assigned to finishing."
+          description: "Record natural gas only when it is combusted onsite for process heat or steam generation assigned to finishing. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered fuel at lower or higher heating value with the basis declared"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -642,13 +642,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R-134a)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record R-134a make-up assigned to finishing equipment only when that refrigerant is installed."
+          description: "Record R-134a make-up assigned to finishing equipment only when that refrigerant is installed. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "reconciled refrigerant purchases, additions, recovery, and inventory change"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -661,13 +661,13 @@ process_inventory:
           name: "Ammonia, anhydrous (R-717)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record anhydrous ammonia make-up assigned to finishing equipment only when ammonia refrigeration is installed."
+          description: "Record anhydrous ammonia make-up assigned to finishing equipment only when ammonia refrigeration is installed. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "reconciled refrigerant purchases, additions, recovery, and inventory change"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -686,13 +686,13 @@ process_inventory:
           name: "Stabilized passion-fruit juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record bulk juice transferred to filling after the declared finishing and stabilization operations."
+          description: "Record bulk juice transferred to filling after the declared finishing and stabilization operations. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured transfer mass and °Brix reconciled with formulation and concentration records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -707,13 +707,13 @@ process_inventory:
           name: "Fruit-juice clarification solids"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record separated suspended solids when they leave as waste."
+          description: "Record separated suspended solids when they leave as waste. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured wet mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -727,13 +727,13 @@ process_inventory:
           name: "Spent diatomaceous earth"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record spent diatomaceous earth separately after filtration."
+          description: "Record spent diatomaceous earth separately after filtration. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured wet mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -746,13 +746,13 @@ process_inventory:
           name: "Spent bentonite"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record spent bentonite separately after clarification."
+          description: "Record spent bentonite separately after clarification. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured wet mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -765,13 +765,13 @@ process_inventory:
           name: "Fruit-juice finishing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record evaporator condensate, membrane permeate rejected from reuse, and process drainage as wastewater only when they share the declared treatment destination."
+          description: "Record evaporator condensate, membrane permeate rejected from reuse, and process drainage as wastewater only when they share the declared treatment destination. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered discharge or process water balance by destination"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -785,13 +785,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record direct fossil carbon dioxide only for onsite natural-gas combustion assigned to this process."
+          description: "Record direct fossil carbon dioxide only for onsite natural-gas combustion assigned to this process. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured emission or fuel use multiplied by a documented facility or regulatory factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -804,13 +804,13 @@ process_inventory:
           name: "Methane, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record direct methane from onsite natural-gas combustion separately from carbon dioxide."
+          description: "Record direct methane from onsite natural-gas combustion separately from carbon dioxide. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured emission or fuel use multiplied by a documented facility or regulatory factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -823,13 +823,13 @@ process_inventory:
           name: "Dinitrogen monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record direct nitrous oxide from onsite combustion as an individual emission."
+          description: "Record direct nitrous oxide from onsite combustion as an individual emission. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured emission or fuel use multiplied by a documented facility or regulatory factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -842,13 +842,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record direct nitrogen oxides from the applicable stack test, continuous monitor, permit inventory, or documented factor."
+          description: "Record direct nitrogen oxides from the applicable stack test, continuous monitor, permit inventory, or documented factor. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured or documented-factor emission assigned to juice production"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -861,13 +861,13 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record direct sulfur dioxide when reported for the onsite combustion source."
+          description: "Record direct sulfur dioxide when reported for the onsite combustion source. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured or documented-factor emission assigned to juice production"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -880,13 +880,13 @@ process_inventory:
           name: "Particulate matter, diameter below 2.5 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record direct fine particulate matter from onsite combustion separately from gaseous pollutants."
+          description: "Record direct fine particulate matter from onsite combustion separately from gaseous pollutants. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured or documented-factor emission assigned to juice production"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -899,13 +899,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R-134a) to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record R-134a leaked from finishing refrigeration as an elementary emission."
+          description: "Record R-134a leaked from finishing refrigeration as an elementary emission. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "refrigerant mass balance assigned to finishing equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -918,13 +918,13 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record ammonia leaked from finishing refrigeration as an elementary emission."
+          description: "Record ammonia leaked from finishing refrigeration as an elementary emission. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "refrigerant mass balance assigned to finishing equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -941,13 +941,13 @@ process_inventory:
           name: "Stabilized passion-fruit juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record juice entering the declared thermal, non-thermal, aseptic, filling, and packaging sequence."
+          description: "Record juice entering the declared thermal, non-thermal, aseptic, filling, and packaging sequence. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -960,13 +960,13 @@ process_inventory:
           name: "Polyethylene terephthalate bottle"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the PET bottle body separately when the declared packaging route uses PET bottles."
+          description: "Record the PET bottle body separately when the declared packaging route uses PET bottles. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "product-specific bill of materials reconciled with packaging issues and inventory change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -979,13 +979,13 @@ process_inventory:
           name: "Polypropylene bottle closure"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the polypropylene closure separately from the bottle body."
+          description: "Record the polypropylene closure separately from the bottle body. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "product-specific bill of materials reconciled with packaging issues and inventory change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -998,13 +998,13 @@ process_inventory:
           name: "Polyethylene bottle label"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the polyethylene label or sleeve separately when used."
+          description: "Record the polyethylene label or sleeve separately when used. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "product-specific bill of materials reconciled with packaging issues and inventory change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1017,13 +1017,13 @@ process_inventory:
           name: "Corrugated board case"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record corrugated secondary packaging separately from primary packaging."
+          description: "Record corrugated secondary packaging separately from primary packaging. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "product-specific bill of materials reconciled with packaging issues and inventory change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1036,13 +1036,13 @@ process_inventory:
           name: "Wooden pallet"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record pallet mass attributable to the shipment, accounting separately for documented reuse."
+          description: "Record pallet mass attributable to the shipment, accounting separately for documented reuse. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "shipment record multiplied by attributable pallet mass and declared reuse accounting"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1055,13 +1055,13 @@ process_inventory:
           name: "Electricity, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for stabilization equipment assigned here, container handling, filling, sealing, coding, and case packing."
+          description: "Record electricity for stabilization equipment assigned here, container handling, filling, sealing, coding, and case packing. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "submetered electricity or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1080,14 +1080,14 @@ process_inventory:
           role: "Reference product: other fruit juice"
           name: "Passion-fruit juice"
           flow_type: "product"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This is the saleable reference product in the declared concentration, preservation, packaging, and storage state."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This is the saleable reference product in the declared concentration, preservation, packaging, and storage state. Output measurement — measured saleable output mass normalized by calc_reference_normalization to 1,000 kg. Source basis — 1,000 kg reference product at factory gate."
           amount:
-            expression: "measured saleable output mass normalized by calc_reference_normalization to 1,000 kg"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1101,13 +1101,13 @@ process_inventory:
           name: "Off-specification fruit juice waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record saleable juice losses and rejected finished product separately from wastewater."
+          description: "Record saleable juice losses and rejected finished product separately from wastewater. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured rejected product mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1120,13 +1120,13 @@ process_inventory:
           name: "Waste polyethylene terephthalate"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record rejected PET bottle material separately from other packaging waste."
+          description: "Record rejected PET bottle material separately from other packaging waste. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured packaging scrap mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1139,13 +1139,13 @@ process_inventory:
           name: "Waste polypropylene"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record rejected polypropylene closures separately from other packaging waste."
+          description: "Record rejected polypropylene closures separately from other packaging waste. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured packaging scrap mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1158,13 +1158,13 @@ process_inventory:
           name: "Waste polyethylene"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record rejected polyethylene labels or sleeves separately from other packaging waste."
+          description: "Record rejected polyethylene labels or sleeves separately from other packaging waste. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured packaging scrap mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1177,13 +1177,13 @@ process_inventory:
           name: "Waste corrugated board"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record rejected corrugated board separately from plastic packaging waste."
+          description: "Record rejected corrugated board separately from plastic packaging waste. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured packaging scrap mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1202,13 +1202,13 @@ process_inventory:
           name: "Packaged passion-fruit juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record packaged juice entering controlled-temperature storage before the factory gate."
+          description: "Record packaged juice entering controlled-temperature storage before the factory gate. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "warehouse receipt mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1221,13 +1221,13 @@ process_inventory:
           name: "Electricity, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for chilled or frozen storage assigned by measured occupancy and storage time."
+          description: "Record electricity for chilled or frozen storage assigned by measured occupancy and storage time. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "submetered electricity allocated by documented mass-time occupancy"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1241,13 +1241,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R-134a)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record R-134a make-up only when that refrigerant is installed in cold storage."
+          description: "Record R-134a make-up only when that refrigerant is installed in cold storage. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "refrigerant inventory balance assigned to cold-storage equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1260,13 +1260,13 @@ process_inventory:
           name: "Ammonia, anhydrous (R-717)"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record anhydrous ammonia make-up only when ammonia refrigeration is installed in cold storage."
+          description: "Record anhydrous ammonia make-up only when ammonia refrigeration is installed in cold storage. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "refrigerant inventory balance assigned to cold-storage equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1285,13 +1285,13 @@ process_inventory:
           name: "Packaged passion-fruit juice, cold stored"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record packaged juice released from controlled-temperature storage at the factory gate."
+          description: "Record packaged juice released from controlled-temperature storage at the factory gate. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "warehouse issue mass reconciled with storage losses"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1307,13 +1307,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R-134a) to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record R-134a leaked from cold-storage refrigeration as an elementary emission."
+          description: "Record R-134a leaked from cold-storage refrigeration as an elementary emission. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "refrigerant mass balance assigned to cold-storage equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1326,13 +1326,13 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record ammonia leaked from cold-storage refrigeration as an elementary emission."
+          description: "Record ammonia leaked from cold-storage refrigeration as an elementary emission. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "refrigerant mass balance assigned to cold-storage equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1349,13 +1349,13 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record incoming water used for equipment, line, container, and facility cleaning and rinsing."
+          description: "Record incoming water used for equipment, line, container, and facility cleaning and rinsing. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "sanitation meter or cycle-level water record assigned to in-scope production"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1368,13 +1368,13 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record sodium hydroxide only when used in an alkaline cleaning cycle."
+          description: "Record sodium hydroxide only when used in an alkaline cleaning cycle. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "purchased product mass reconciled with concentration, cycle volume, and stock records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1387,13 +1387,13 @@ process_inventory:
           name: "Nitric acid"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record nitric acid only when used in an acid cleaning cycle."
+          description: "Record nitric acid only when used in an acid cleaning cycle. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "purchased product mass reconciled with concentration, cycle volume, and stock records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1406,13 +1406,13 @@ process_inventory:
           name: "Peracetic acid"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record peracetic acid only when it is the disinfectant used after cleaning."
+          description: "Record peracetic acid only when it is the disinfectant used after cleaning. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "purchased product mass reconciled with concentration, cycle volume, and stock records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1425,13 +1425,13 @@ process_inventory:
           name: "Electricity, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for clean-in-place pumps, washers, and onsite wastewater equipment."
+          description: "Record electricity for clean-in-place pumps, washers, and onsite wastewater equipment. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "submetered electricity or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1444,13 +1444,13 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased steam used directly for sanitation, separate from process steam."
+          description: "Record purchased steam used directly for sanitation, separate from process steam. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered purchased steam assigned to sanitation cycles"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1471,13 +1471,13 @@ process_inventory:
           name: "Sanitation wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record combined cleaning and rinsing water leaving for onsite or offsite treatment."
+          description: "Record combined cleaning and rinsing water leaving for onsite or offsite treatment. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "metered discharge or water balance assigned to sanitation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1490,13 +1490,13 @@ process_inventory:
           name: "Fruit-juice wastewater-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record dewatered sludge from onsite wastewater treatment by actual destination."
+          description: "Record dewatered sludge from onsite wastewater treatment by actual destination. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured wet mass with dry-matter content retained as quality evidence"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1509,13 +1509,13 @@ process_inventory:
           name: "Fruit-juice wastewater screenings"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record coarse solids removed by onsite wastewater screens separately from sludge."
+          description: "Record coarse solids removed by onsite wastewater screens separately from sludge. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured wet mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1529,13 +1529,13 @@ process_inventory:
           name: "Methane, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record methane emitted from onsite wastewater treatment as an individual air emission."
+          description: "Record methane emitted from onsite wastewater treatment as an individual air emission. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured emission or treated organic load multiplied by a documented facility or regulatory factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1548,13 +1548,13 @@ process_inventory:
           name: "Dinitrogen monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record nitrous oxide emitted from onsite wastewater treatment separately from methane."
+          description: "Record nitrous oxide emitted from onsite wastewater treatment separately from methane. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "measured emission or treated nitrogen load multiplied by a documented facility or regulatory factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1567,13 +1567,13 @@ process_inventory:
           name: "Chemical oxygen demand to freshwater"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record chemical oxygen demand discharged to receiving water only when onsite treatment discharges directly."
+          description: "Record chemical oxygen demand discharged to receiving water only when onsite treatment discharges directly. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "matched effluent volume and laboratory concentration records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1586,13 +1586,13 @@ process_inventory:
           name: "Total nitrogen to freshwater"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record total nitrogen discharged to receiving water as a separate pollutant load."
+          description: "Record total nitrogen discharged to receiving water as a separate pollutant load. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "matched effluent volume and laboratory concentration records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1605,13 +1605,13 @@ process_inventory:
           name: "Total phosphorus to freshwater"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record total phosphorus discharged to receiving water as a separate pollutant load."
+          description: "Record total phosphorus discharged to receiving water as a separate pollutant load. Source basis — per 1,000 kg reference product at factory gate."
           amount:
             expression: "matched effluent volume and laboratory concentration records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product at factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1649,84 +1649,84 @@ dataset_production:
       flow_role: "received fruit, preparation inputs, prepared fruit, rejects, wash wastewater"
       record_type: "weighbridge, batch, meter, dosing, and waste records"
       raw_fields: "fruit species; supplier; accepted kg; rejected kg; prepared kg; wash-water m3; sanitizer kg; electricity kWh; wastewater m3; destination"
-      collection_method: "reconcile batch records with monthly purchase, meter, and waste totals"
+      collection_method: "reconcile batch records with monthly purchase, meter, and waste totals. sum by fruit species and route, then normalize with calc_reference_normalization"
       unit: "kg; m3; kWh"
       frequency: "each batch with monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period or full seasonal campaign"
       site_scope: "all in-scope receiving and preparation lines"
-      aggregation_rule: "sum by fruit species and route, then normalize with calc_reference_normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales and meters; supplier tickets; stock reconciliation; waste transfer notes"
     - protocol_id: cp_extraction_batch_balance
       process_id: "juice_extraction_separation"
       flow_role: "extraction inputs, juice, aroma, pomace, wastewater"
       record_type: "batch, meter, dosing, transfer, and waste records"
       raw_fields: "prepared fruit kg; enzyme kg; water m3; electricity kWh; raw juice kg and °Brix; aroma kg; pomace kg and destination; wastewater m3"
-      collection_method: "close mass and water balances for each extraction route"
+      collection_method: "close mass and water balances for each extraction route. keep species and route separate before reference-flow normalization"
       unit: "kg; m3; kWh; °Brix"
       frequency: "each batch with monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period or full seasonal campaign"
       site_scope: "all in-scope extraction lines"
-      aggregation_rule: "keep species and route separate before reference-flow normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales and meters; laboratory °Brix; dosing logs; transfer and destination records"
     - protocol_id: cp_finishing_material_utility_balance
       process_id: "formulation_finishing"
       flow_role: "juice formulation, aids, utilities, refrigerants, bulk output, finishing wastes"
       record_type: "batch recipe, stock, meter, refrigerant, transfer, and waste records"
       raw_fields: "juice and concentrate kg and °Brix; water m3; each aid kg; electricity kWh; steam MJ; natural gas MJ; refrigerant additions and recovery kg; bulk juice kg and °Brix; wastes kg or m3"
-      collection_method: "reconcile formulation and concentration balances with utility and stock records"
+      collection_method: "reconcile formulation and concentration balances with utility and stock records. calculate species-specific soluble-solids and mass balance before aggregation"
       unit: "kg; m3; kWh; MJ; °Brix"
       frequency: "each batch; utilities at least monthly"
       temporal_coverage: "representative continuous 12-month period or full seasonal campaign"
       site_scope: "all in-scope finishing equipment"
-      aggregation_rule: "calculate species-specific soluble-solids and mass balance before aggregation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated instruments; recipes; invoices; stock reconciliation; refrigerant service logs; laboratory records"
     - protocol_id: cp_packaging_bom_balance
       process_id: "stabilization_packaging"
       flow_role: "juice input, actual packaging components, electricity, product and packaging rejects"
       record_type: "bill of materials, packaging issue, line meter, production, warehouse, and scrap records"
       raw_fields: "juice input kg; each component identity and kg; electricity kWh; saleable output kg; off-spec juice kg; each scrap material kg and destination"
-      collection_method: "reconcile product-specific BoM and packaging issues with saleable units, inventory change, and scrap"
+      collection_method: "reconcile product-specific BoM and packaging issues with saleable units, inventory change, and scrap. preserve every packaging component as an individual exchange before normalization"
       unit: "kg; kWh"
       frequency: "each product run with monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period or full seasonal campaign"
       site_scope: "all in-scope stabilization and packaging lines"
-      aggregation_rule: "preserve every packaging component as an individual exchange before normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "approved BoM; purchase and issue records; line counts; calibrated scales; scrap transfer notes"
     - protocol_id: cp_storage_energy_refrigerant
       process_id: "cold_storage"
       flow_role: "stored product, electricity, refrigerant and leakage"
       record_type: "warehouse, submeter, occupancy, and refrigerant-service records"
       raw_fields: "product kg; entry and release times; temperature setpoint; electricity kWh; installed refrigerant; additions, recovery, and inventory change kg"
-      collection_method: "allocate submetered energy by documented mass-time occupancy and close refrigerant mass balance"
+      collection_method: "allocate submetered energy by documented mass-time occupancy and close refrigerant mass balance. normalize only the occupancy and refrigerant share attributable to the declared product"
       unit: "kg; kg·day; kWh; °C"
       frequency: "warehouse movement continuously; energy monthly; refrigerant per service event and annually"
       temporal_coverage: "representative continuous 12-month period or full seasonal campaign"
       site_scope: "all in-scope cold rooms and refrigeration systems"
-      aggregation_rule: "normalize only the occupancy and refrigerant share attributable to the declared product"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "warehouse logs; calibrated temperature and energy meters; service invoices; leak checks"
     - protocol_id: cp_sanitation_wastewater_records
       process_id: "sanitation_wastewater"
       flow_role: "sanitation inputs, wastewater, sludge and screenings"
       record_type: "cleaning-cycle, purchase, meter, treatment, laboratory, and waste records"
       raw_fields: "water m3; each cleaner and disinfectant kg; electricity kWh; steam MJ; wastewater m3; sludge and screenings kg; destinations; treatment operation"
-      collection_method: "reconcile cleaning cycles and treatment records with purchase, meter, and waste totals"
+      collection_method: "reconcile cleaning cycles and treatment records with purchase, meter, and waste totals. allocate shared sanitation by documented cycle time or cleaned production and keep treatment destinations separate"
       unit: "kg; m3; kWh; MJ"
       frequency: "each cleaning cycle; treatment and laboratory frequency required by permit; monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period or full seasonal campaign"
       site_scope: "all in-scope production lines and onsite treatment"
-      aggregation_rule: "allocate shared sanitation by documented cycle time or cleaned production and keep treatment destinations separate"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "approved cleaning procedures; chemical stock reconciliation; calibrated meters; laboratory certificates; waste transfer notes"
     - protocol_id: cp_direct_release_records
       process_id: "formulation_finishing"
       flow_role: "each onsite air or water elementary emission"
       record_type: "stack, continuous-monitor, permit, refrigerant, wastewater, fuel, and laboratory records"
       raw_fields: "source; substance; measured concentration or factor; gas, fuel, refrigerant, or effluent activity; sampling time; calculation basis"
-      collection_method: "calculate each substance separately from matched activity and concentration or a documented factor"
+      collection_method: "calculate each substance separately from matched activity and concentration or a documented factor. assign by direct process record first, otherwise by documented causal physical allocation"
       unit: "kg; source activity unit"
       frequency: "per measurement, service event, or permit frequency with annual reconciliation"
       temporal_coverage: "same period as foreground activity data"
       site_scope: "all in-scope direct release points"
-      aggregation_rule: "assign by direct process record first, otherwise by documented causal physical allocation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "laboratory reports; monitor QA; permit submissions; fuel and refrigerant reconciliation; calculation sheets"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1894,19 +1894,19 @@ data_sources:
     used_for: "company-specific bill of materials and manufacturing data, inventory completeness, allocation hierarchy, direct-emission records, data quality and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cf4aa1cd7eb2073911007caa47016738e83b6b6b95bb016ddd8a5c94b6acc12c"
+  source_sha256: "sha256:7a8ea69d1e28f476057a9091e6c2d74e92e6a33072ca7e9a40fb7f5f83b412dd"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6112"
+    - unit_id: "normative_6166"
       family: "system_boundary"
       span:
         start:
-          offset: 6112
-          line: 59
+          offset: 6166
+          line: 61
           column: 1
         end:
-          offset: 8840
-          line: 81
+          offset: 8894
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary is governed by:\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | processing_site | Include receipt, washing, preparation, extraction when applicable, formulation, clarification, concentration or reconstitution when applicable, stabilization, packaging, onsite storage, sanitation, onsite wastewater treatment, and all direct releases controlled by the processing site. | `conidi-2020-fruit-juice-membranes`; `fao-2001-fruit-juice-processing`; `codex-cxc-1-1969` |\n| `boundary_upstream_links` | purchased_inputs | Keep fruit, juice, concentrate, ingredients, processing aids, packaging components, electricity, steam, fuel, refrigerants, water, and offsite waste-treatment services as explicit product or waste exchanges linked to appropriate upstream datasets. | `eu-pef-2021-2279` |\n| `boundary_no_silent_cutoff` | inventory_completeness | Do not omit a material, energy, waste, or direct-emission exchange merely because it is small; any exclusion must be quantified, justified, and disclosed against the study's applicable cut-off rule. | `eu-pef-2021-2279` |\n| `boundary_distribution` | downstream_boundary | End the default foreground dataset at the factory gate. Distribution, retail refrigeration, consumer storage, consumption, and packaging end-of-life require separately declared downstream scenarios. | `eu-pef-2021-2279` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Sound fruit received at the processor, or purchased fruit juice or fruit-juice concentrate received for blending, reconstitution, or further processing. |\n| starting_condition_role | Foreground gate; cultivation and production of purchased juice or concentrate are upstream. |\n| product_classification_scope | Other fruit juices, n.e.c., including listed minor-fruit juices and fruit-juice mixtures, excluding the five separately classified fruit juices and non-juice products. |\n| recursive_input_rule | Purchased juice or concentrate that falls within the same product category remains an explicit product input; do not recursively recreate its upstream production inside this foreground process. |\n| upstream_dataset_requirement | Link every purchased fruit, juice, concentrate, ingredient, processing aid, utility, refrigerant, packaging component, and offsite treatment service to a geographically and technologically representative upstream dataset. |\n| disclosure | Declare fruit species and mixture, starting material, concentration state, route, preservation, packaging, storage, site geography, reference period, exclusions, allocation, and whether residues are products or wastes. |\n\n"
       headings:
@@ -1925,12 +1925,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6112
-              line: 59
+              offset: 6166
+              line: 61
               column: 1
             end:
-              offset: 6133
-              line: 59
+              offset: 6187
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1945,16 +1945,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_67098"
+    - unit_id: "normative_70394"
       family: "allocation"
       span:
         start:
-          offset: 67098
-          line: 1297
+          offset: 70394
+          line: 1445
           column: 1
         end:
-          offset: 68614
-          line: 1306
+          offset: 71910
+          line: 1454
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared_operations | Avoid allocation by submetering or subdividing fruit species, product routes, batches, packaging lines, storage, sanitation, and wastewater operations wherever directly attributable records can be obtained. | `eu-pef-2021-2279` |\n| `allocation_physical_second` | unavoidable_shared_burdens | When subdivision is not feasible, use a documented physical relationship that represents the causal use of the shared input or service; mass, operating time, metered volume, or mass-time occupancy may be used only when it is relevant to that shared operation. | `eu-pef-2021-2279` |\n| `allocation_economic_last` | co_products | If no relevant physical relationship can be justified for saleable juice, recovered aroma, or pomace co-products, allocate remaining shared burdens by consistent factory-gate economic value using a representative price period and disclose currency, period, quantities, and sensitivity. | `eu-pef-2021-2279`; `esparza-2020-fruit-vegetable-waste` |\n| `allocation_waste_destination` | residues_and_wastes | Classify each residue once as a product or waste according to its documented destination. Do not simultaneously use the pomace product and pomace waste rows for the same mass, and do not credit avoided products inside the default attributional foreground dataset. | `esparza-2020-fruit-vegetable-waste`; `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1973,12 +1973,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 67098
-              line: 1297
+              offset: 70394
+              line: 1445
               column: 1
             end:
-              offset: 67138
-              line: 1297
+              offset: 70434
+              line: 1445
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1993,16 +1993,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_78715"
+    - unit_id: "normative_82372"
       family: "validation"
       span:
         start:
-          offset: 78715
-          line: 1342
+          offset: 82372
+          line: 1492
           column: 1
         end:
-          offset: 81170
-          line: 1355
+          offset: 84827
+          line: 1505
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | product_identity | The declared product must be unfermented fruit juice within CPC 21439 and must not be one of the five separately classified juices, vegetable juice, nectar, purée sold as purée, or an alcoholic or non-juice drink. | `unstats-cpc-3-21439`; `codex-cxs-247-2005` |\n| `validate_reference_flow` | reference_product | The output must normalize to 1,000 kg using the confirmed mass property and unit group, and all required product qualifiers must be present. | `codex-cxs-247-2005` |\n| `validate_route_processes` | process_coverage | Every process used by the declared route must appear, including sanitation; direct-fruit routes require receiving and extraction, reconstituted routes require concentrate and incorporated-water records, and chilled or frozen routes require cold storage. | `conidi-2020-fruit-juice-membranes`; `fao-2001-fruit-juice-processing`; `codex-cxc-1-1969` |\n| `validate_atomic_inventory` | inventory_rows | Each ingredient, aid, packaging component, electricity supply, purchased steam, fuel, refrigerant, waste, and direct emission must be represented as one atomic exchange; collection labels and combined carrier rows are nonconforming. | `eu-pef-2021-2279` |\n| `validate_no_double_count` | utilities_and_residues | Purchased steam and fuel used to generate onsite steam must not represent the same heat, and a residue mass must not be recorded simultaneously as both co-product and waste. | `eu-pef-2021-2279`; `esparza-2020-fruit-vegetable-waste` |\n| `validate_balances` | mass_water_packaging | Species- and route-specific mass, reconstitution, packaging, water, refrigerant, and waste balances must be reconciled and unexplained differences documented before release. | `codex-cxs-247-2005`; `eu-pef-2021-2279` |\n| `validate_direct_releases` | elementary_flows | Every direct air or water release must identify one substance, release compartment, calculation method, matched activity record, and evidence source; wastewater volume alone does not represent its pollutant loads. | `eu-pef-2021-2279` |\n| `validate_ranges` | quantitative_ranges | No empirical or QA range may be added until at least two independent, original, boundary-compatible sources support the same unit and normalization basis; absent evidence remains an unresolved range need rather than an invented value. |  |\n\n"
       headings:
@@ -2021,12 +2021,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 78715
-              line: 1342
+              offset: 82372
+              line: 1492
               column: 1
             end:
-              offset: 78737
-              line: 1342
+              offset: 82394
+              line: 1492
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2045,259 +2045,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6112"
+      unit_id: "normative_6166"
       source_span:
         start:
-          offset: 6247
-          line: 65
+          offset: 6301
+          line: 67
           column: 1
         end:
-          offset: 6682
-          line: 65
+          offset: 6736
+          line: 67
           column: 436
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6112"
+      unit_id: "normative_6166"
       source_span:
         start:
-          offset: 6683
-          line: 66
+          offset: 6737
+          line: 68
           column: 1
         end:
-          offset: 7002
-          line: 66
+          offset: 7056
+          line: 68
           column: 320
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_no_silent_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_6112"
+      unit_id: "normative_6166"
       source_span:
         start:
-          offset: 7003
-          line: 67
+          offset: 7057
+          line: 69
           column: 1
         end:
-          offset: 7281
-          line: 67
+          offset: 7335
+          line: 69
           column: 279
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_distribution"
       identity_kind: "explicit"
-      unit_id: "normative_6112"
+      unit_id: "normative_6166"
       source_span:
         start:
-          offset: 7282
-          line: 68
+          offset: 7336
+          line: 70
           column: 1
         end:
-          offset: 7553
-          line: 68
+          offset: 7607
+          line: 70
           column: 272
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_67098"
+      unit_id: "normative_70394"
       source_span:
         start:
-          offset: 67211
-          line: 1301
+          offset: 70507
+          line: 1449
           column: 1
         end:
-          offset: 67493
-          line: 1301
+          offset: 70789
+          line: 1449
           column: 283
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_second"
       identity_kind: "explicit"
-      unit_id: "normative_67098"
+      unit_id: "normative_70394"
       source_span:
         start:
-          offset: 67494
-          line: 1302
+          offset: 70790
+          line: 1450
           column: 1
         end:
-          offset: 67838
-          line: 1302
+          offset: 71134
+          line: 1450
           column: 345
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_last"
       identity_kind: "explicit"
-      unit_id: "normative_67098"
+      unit_id: "normative_70394"
       source_span:
         start:
-          offset: 67839
-          line: 1303
+          offset: 71135
+          line: 1451
           column: 1
         end:
-          offset: 68230
-          line: 1303
+          offset: 71526
+          line: 1451
           column: 392
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_destination"
       identity_kind: "explicit"
-      unit_id: "normative_67098"
+      unit_id: "normative_70394"
       source_span:
         start:
-          offset: 68231
-          line: 1304
+          offset: 71527
+          line: 1452
           column: 1
         end:
-          offset: 68612
-          line: 1304
+          offset: 71908
+          line: 1452
           column: 382
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 78810
-          line: 1346
+          offset: 82467
+          line: 1496
           column: 1
         end:
-          offset: 79120
-          line: 1346
+          offset: 82777
+          line: 1496
           column: 311
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 79121
-          line: 1347
+          offset: 82778
+          line: 1497
           column: 1
         end:
-          offset: 79336
-          line: 1347
+          offset: 82993
+          line: 1497
           column: 216
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 79337
-          line: 1348
+          offset: 82994
+          line: 1498
           column: 1
         end:
-          offset: 79735
-          line: 1348
+          offset: 83392
+          line: 1498
           column: 399
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 79736
-          line: 1349
+          offset: 83393
+          line: 1499
           column: 1
         end:
-          offset: 80040
-          line: 1349
+          offset: 83697
+          line: 1499
           column: 305
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 80041
-          line: 1350
+          offset: 83698
+          line: 1500
           column: 1
         end:
-          offset: 80331
-          line: 1350
+          offset: 83988
+          line: 1500
           column: 291
     - pointer: "/validation_rules/5"
       rule_id: "validate_balances"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 80332
-          line: 1351
+          offset: 83989
+          line: 1501
           column: 1
         end:
-          offset: 80597
-          line: 1351
+          offset: 84254
+          line: 1501
           column: 266
     - pointer: "/validation_rules/6"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 80598
-          line: 1352
+          offset: 84255
+          line: 1502
           column: 1
         end:
-          offset: 80884
-          line: 1352
+          offset: 84541
+          line: 1502
           column: 287
     - pointer: "/validation_rules/7"
       rule_id: "validate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 80885
-          line: 1353
+          offset: 84542
+          line: 1503
           column: 1
         end:
-          offset: 81168
-          line: 1353
+          offset: 84825
+          line: 1503
           column: 284
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6112"
+      unit_id: "normative_6166"
       source_span:
         start:
-          offset: 6112
-          line: 59
+          offset: 6166
+          line: 61
           column: 1
         end:
-          offset: 6133
-          line: 59
+          offset: 6187
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6112"
+      unit_id: "normative_6166"
       source_span:
         start:
-          offset: 7581
-          line: 72
+          offset: 7635
+          line: 74
           column: 1
         end:
-          offset: 8838
-          line: 79
+          offset: 8892
+          line: 81
           column: 236
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_67098"
+      unit_id: "normative_70394"
       source_span:
         start:
-          offset: 67098
-          line: 1297
+          offset: 70394
+          line: 1445
           column: 1
         end:
-          offset: 67138
-          line: 1297
+          offset: 70434
+          line: 1445
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_78715"
+      unit_id: "normative_82372"
       source_span:
         start:
-          offset: 78715
-          line: 1342
+          offset: 82372
+          line: 1492
           column: 1
         end:
-          offset: 78737
-          line: 1342
+          offset: 82394
+          line: 1492
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2306,5 +2306,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cf4aa1cd7eb2073911007caa47016738e83b6b6b95bb016ddd8a5c94b6acc12c"
-  generated_content_sha256: "sha256:134f50d1027456f5a2c64858278dae3db727a5f7d2f48b9406ca5a5dd8ffe619"
+    sha256: "sha256:7a8ea69d1e28f476057a9091e6c2d74e92e6a33072ca7e9a40fb7f5f83b412dd"
+  generated_content_sha256: "sha256:5da113cd2929edbd9ee0d55d8aad4f7896c00dc454bce45b206824cc2df2f450"

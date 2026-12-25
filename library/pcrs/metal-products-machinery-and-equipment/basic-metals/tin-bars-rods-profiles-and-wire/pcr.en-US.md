@@ -24,7 +24,7 @@ Gate-to-gate production of tin or declared tin-alloy bars, rods, solid profiles 
 | How much | 1 kg net saleable product |
 | How well | Composition, form, dimensions, temper, surface and specification declared |
 | How long or cycle | Reporting-period production campaign |
-| reference_flow_link | Net factory-gate mass after internal returns and rejects |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -34,6 +34,8 @@ Gate-to-gate production of tin or declared tin-alloy bars, rods, solid profiles 
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | form; composition; dimensions; temper; surface; route; geography; period |
+Product and gate — Net factory-gate mass after internal returns and rejects
+
 ## 4. Measurement and Unit Rules
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
@@ -67,7 +69,7 @@ Record the received mass of the declared feedstock grade crossing the factory bo
 - Amount rule: measured received mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass`
@@ -79,7 +81,7 @@ Record electricity consumed by included production equipment and allocated auxil
 - Amount rule: metered attributable electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -90,12 +92,14 @@ Record electricity consumed by included production equipment and allocated auxil
 ##### Product flows
 ###### Reference product (`reference_product`)
 Record net conforming product mass after internal returns and rejects.
+Output measurement — fixed reference amount.
+
 - Selected flow: Tin Rod `e9c72b13-0d60-4d67-a1c9-b0c963ec62cf`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference amount
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -108,7 +112,7 @@ Record only segregated scrap leaving the foreground boundary; exclude internal r
 - Amount rule: weighed off-site mass; exclude internal returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass`
@@ -119,11 +123,13 @@ Record only segregated scrap leaving the foreground boundary; exclude internal r
 | --- | --- | --- | --- |
 | `allocation_subdivision` | shared production | Subdivide first; allocate residual shared burdens by net mass and disclose sensitivity. |  |
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
+
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
 ### Data Collection Protocols
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass` | `tin_semifabrication` | material mass | scale records | time; grade; gross; tare; disposition | calibrated scales | kg | each lot | representative 12 months or disclosed campaign | included lines | sum and normalize | calibration and reconciliation |
-| `cp_energy` | `tin_semifabrication` | electricity | meter records | meter; period; energy | submeter or documented allocation | kWh or MJ | monthly | production period | included equipment | subtract exclusions and normalize | invoices and meter checks |
+| `cp_mass` | `tin_semifabrication` | material mass | scale records | time; grade; gross; tare; disposition | calibrated scales. sum and normalize | kg | each lot | representative 12 months or disclosed campaign | included lines | per 1 kg reference flow | calibration and reconciliation |
+| `cp_energy` | `tin_semifabrication` | electricity | meter records | meter; period; energy | submeter or documented allocation. subtract exclusions and normalize | kWh or MJ | monthly | production period | included equipment | per 1 kg reference flow | invoices and meter checks |
 ### Calculation Rules
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |

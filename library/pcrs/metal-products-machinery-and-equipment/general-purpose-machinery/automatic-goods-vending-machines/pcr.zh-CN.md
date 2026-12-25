@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 所声明型号的一台验收合格成品机器 |
 | How well | 满足制造商声明的可售商品容量、出货可靠性、电气安全、适用时的温度功能及最终验收准则 |
 | How long or cycle | 一台具有声明设计使用寿命的机器；该声明描述功能和耐久性，本 PCR 仅量化工厂门生产 |
-| reference_flow_link | 过程 `machine_assembly_testing_packaging` 的输出行 `finished_vending_machine` |
+| reference_flow_link | `finished_vending_machine` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一台验收合格成品机器的实测净质量（kg），不含出厂包装 |
+| 参考数量 | M |
 | 参考产品流 | 自动售货机 `0b858929-f07a-4c83-b3f7-fa69f1fa8e0d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 型号标识；制造地域和基准年；机器净质量；机柜与出货配置；预包装商品类型；可售商品容量；付款或授权技术；常温、加热、制冷或组合配置；各间室温度；额定电压和频率；实测验收测试能耗；适用时的制冷剂种类和工厂充注量；设计使用寿命；出厂包装；分配方法 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　过程 `machine_assembly_testing_packaging` 的输出行 `finished_vending_machine`
+
+计量口径　一台验收合格成品机器的实测净质量（kg），不含出厂包装
 
 ## 4. 计量与单位规则
 
@@ -54,6 +58,7 @@ sync_with: pcr.en-US.md
 | `batch_to_machine` | 批次生产记录 | 记录所采用的质量、能量或件数 | kg、MJ 或件 | 使用型号特定批次。批次总量只能除以同一声明型号的合格机器数，并保留不合格机和在制品对账。 |
 | `electricity_conversion` | 装配和验收测试电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留 kWh 电表读数并按 1 kWh = 3.6 MJ 转换；声明电压、电网地域和计量边界。 |
 | `refrigerant_species_mass` | 制冷剂充注及充注损失 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 每种制冷剂必须使用单独行。对采购、退回、回收、库存变化、机器内充注量和实测释放质量进行对账；不得报告合并制冷剂量。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -100,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所声明型号合格机器应分摊的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -115,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装整体式冷凝机组时记录实测接收质量，否则记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格制冷型或组合型机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -130,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格机器内电动机安装质量之和
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -145,7 +150,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格机器内所安装线路板质量之和
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -160,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装 LCD 模组时记录其实测安装质量，否则记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -175,7 +180,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格机器内该总成的实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -190,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格机器内该模块的实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -205,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：型号特定批次应分摊的实测 kWh 乘以 3.6 MJ/kWh，再除以合格机器数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_and_test_records`
@@ -220,7 +225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：型号特定批次应分摊的实测供水量，否则记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -235,7 +240,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R404A 机器应分摊的钢瓶质量减少量，并与安装充注量、回收量和库存变化对账
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格 R404A 机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -250,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R134a 机器应分摊的钢瓶质量减少量，并与安装充注量、回收量和库存变化对账
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格 R134a 机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -265,7 +270,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R290 机器应分摊的钢瓶质量减少量，并与安装充注量、回收量和库存变化对账
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台验收合格 R290 机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -280,7 +285,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测托盘质量乘以每台包装机器应分摊的托盘比例，否则记录不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格包装机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -295,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台验收合格包装机器应分摊的实测瓦楞纸箱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台验收合格包装机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_and_packaging_mass`
@@ -317,12 +322,14 @@ sync_with: pcr.en-US.md
 
 按出厂包装前净质量记录验收合格的完整机器。
 
+产出计量　一台验收合格成品机器的实测净质量。
+
 - 选定流：自动售货机 `0b858929-f07a-4c83-b3f7-fa69f1fa8e0d`
 - 流属性/单位：Mass / kg
-- 数量规则：一台验收合格成品机器的实测净质量
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_machine_acceptance`
@@ -339,7 +346,7 @@ sync_with: pcr.en-US.md
 - 数量规则：型号特定批次应分摊的实测废水质量，否则记录不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格成品机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -356,7 +363,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分物种充注平衡中扣除已收集物质后的 R404A 正值未核销质量，否则记录不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格 R404A 机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -371,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分物种充注平衡中扣除已收集物质后的 R134a 正值未核销质量，否则记录不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格 R134a 机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -386,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分物种充注平衡中扣除已收集物质后的丙烷正值未核销质量，否则记录不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台验收合格 R290 机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -407,11 +414,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_and_packaging_mass` | `machine_assembly_testing_packaging` | 外购组件及出厂包装 | 物料清单、收货单、称量记录 | model_id; component_id; flow_name; supplier; supply_state; quantity; unit_mass; total_mass; pallet_share; reuse_state | 将受控物料清单与收货记录对账，并称量代表性组件或包装单元 | kg 和件 | 每次型号修订；每月对账 | 当前型号修订及报告年 | 最终装配场址及所声明供应商 | 对合格型号机器汇总同一流质量；不同组件身份保持分开 | 校准秤记录、供应商规格、收货单及版本受控物料清单 |
-| `cp_utility_and_test_records` | `machine_assembly_testing_packaging` | 装配及测试电力 | 分表和测试日志 | meter_id; start_kWh; end_kWh; model_id; accepted_units; rejected_units; test_mode; voltage; timestamp | 读取专用电表，或按有日志的型号特定周期时间分配共用电表 | kWh | 每个生产批次 | 代表性生产期，通常至少连续 12 个月 | 最终装配及验收测试边界 | 扣除已核实的非生产负荷，kWh 转换为 MJ，并除以合格型号机器数 | 电表校准、时间日志、生产订单及对账记录 |
-| `cp_water_balance` | `machine_assembly_testing_packaging` | 工艺水和废水 | 计量表、发票及排放记录 | inlet_mass_or_volume; wastewater_mass_or_volume; density; batch_id; model_id; treatment_destination; composition | 仅计量工艺用水和废水，或对校准储罐/称量记录进行对账；生活用水在边界外 | kg，体积转换采用实测密度 | 每批或每月 | 与生产清单相同期间 | 最终装配及测试工装清洗边界 | 仅将装配或测试工装清洗记录归入型号特定批次 | 计量表校准、发票、采样结果及排放联单 |
-| `cp_refrigerant_mass_balance` | `machine_assembly_testing_packaging` | 制冷剂充注及释放 | 钢瓶称量、充注站及回收日志 | species; cylinder_open_mass; cylinder_close_mass; purchased_mass; returned_mass; recovered_mass; inventory_change; accepted_installed_charge; rejected_unit_charge; captured_loss; measured_release | 使用校准秤和充注站记录，分别对 R404A、R134a 和丙烷 R290 进行闭合质量平衡 | kg | 每个钢瓶和生产批次 | 与制冷型号生产相同期间 | 最终制冷剂充注及回收边界 | 分物种对账；安装充注量归入合格机器，正值未捕集差额归入相应基本流排放行 | 秤校准、钢瓶编号、机器序列号、检漏及回收记录 |
+| `cp_component_and_packaging_mass` | `machine_assembly_testing_packaging` | 外购组件及出厂包装 | 物料清单、收货单、称量记录 | model_id; component_id; flow_name; supplier; supply_state; quantity; unit_mass; total_mass; pallet_share; reuse_state | 将受控物料清单与收货记录对账，并称量代表性组件或包装单元。对合格型号机器汇总同一流质量；不同组件身份保持分开 | kg 和件 | 每次型号修订；每月对账 | 当前型号修订及报告年 | 最终装配场址及所声明供应商 | 每个参考流 | 校准秤记录、供应商规格、收货单及版本受控物料清单 |
+| `cp_utility_and_test_records` | `machine_assembly_testing_packaging` | 装配及测试电力 | 分表和测试日志 | meter_id; start_kWh; end_kWh; model_id; accepted_units; rejected_units; test_mode; voltage; timestamp | 读取专用电表，或按有日志的型号特定周期时间分配共用电表。扣除已核实的非生产负荷，kWh 转换为 MJ，并除以合格型号机器数 | kWh | 每个生产批次 | 代表性生产期，通常至少连续 12 个月 | 最终装配及验收测试边界 | 每个参考流 | 电表校准、时间日志、生产订单及对账记录 |
+| `cp_water_balance` | `machine_assembly_testing_packaging` | 工艺水和废水 | 计量表、发票及排放记录 | inlet_mass_or_volume; wastewater_mass_or_volume; density; batch_id; model_id; treatment_destination; composition | 仅计量工艺用水和废水，或对校准储罐/称量记录进行对账；生活用水在边界外。仅将装配或测试工装清洗记录归入型号特定批次 | kg，体积转换采用实测密度 | 每批或每月 | 与生产清单相同期间 | 最终装配及测试工装清洗边界 | 每个参考流 | 计量表校准、发票、采样结果及排放联单 |
+| `cp_refrigerant_mass_balance` | `machine_assembly_testing_packaging` | 制冷剂充注及释放 | 钢瓶称量、充注站及回收日志 | species; cylinder_open_mass; cylinder_close_mass; purchased_mass; returned_mass; recovered_mass; inventory_change; accepted_installed_charge; rejected_unit_charge; captured_loss; measured_release | 使用校准秤和充注站记录，分别对 R404A、R134a 和丙烷 R290 进行闭合质量平衡。分物种对账；安装充注量归入合格机器，正值未捕集差额归入相应基本流排放行 | kg | 每个钢瓶和生产批次 | 与制冷型号生产相同期间 | 最终制冷剂充注及回收边界 | 每个参考流 | 秤校准、钢瓶编号、机器序列号、检漏及回收记录 |
 | `cp_finished_machine_acceptance` | `machine_assembly_testing_packaging` | 验收合格参考产品 | 称量、序列号及验收记录 | model_id; serial_number; net_mass; packaged_mass; vendible_capacity; configuration; temperature_class; voltage; frequency; test_energy; refrigerant; charge; acceptance_result | 每台称量，或对型号采用有依据的抽样，并将验收结果关联生产订单 | kg 和声明性能单位 | 每台合格机器或受统计控制批次 | 当前型号修订及报告年 | 最终装配及验收测试边界 | 仅在实质未变的同一型号内平均净质量；参考数量采用声明型号值 | 校准秤、验收清单、安全测试及型号规格 |
+| `cp_accepted_unit_mass` | `machine_assembly_testing_packaging` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或其他经核实的验收整机净质量记录核实验收质量。 |
 
 ### 计算规则
 
@@ -421,6 +429,7 @@ sync_with: pcr.en-US.md
 | `calc_electricity_mj` | `assembly_electricity` | electricity_MJ = 净计量 kWh × 3.6 / 同型号合格机器数 | 起止 kWh；排除负荷；同型号合格机器数 | 每台验收合格成品机器的 MJ |  |
 | `calc_refrigerant_charge_and_loss` | 制冷剂输入及分物种充注损失行 | 制冷剂净用量 = 期初库存 + 采购 - 期末库存 - 退回；未捕集损失 = 净用量 - 合格机安装充注量 - 不合格机充注量 - 回收或捕集质量。负值或重大不平衡结果必须调查。 | 分物种钢瓶、库存、安装充注、回收及释放记录 | 每台验收合格机器的安装充注量和未捕集损失（kg） | `eu-2019-2024-direct-sales-refrigeration` |
 | `calc_reference_mass_reconciliation` | 参考输出及包装 | 包装质量校验 = 机器净质量 + 木托盘分摊量 + 瓦楞纸箱 + 其他单独声明包装；无法解释的差异必须更正或披露 | 净质量和包装质量称量记录；各包装行 | 对账后的参考质量和包装披露 |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

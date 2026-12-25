@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品质量；除非明确作为所声明产品的一部分，否则不含二级和三级运输包装 |
 | How well | 符合所声明的产品规格、配方、馅料或表面装饰、水分/保藏状态、包装形式及适用食品安全要求 |
 | How long or cycle | 完成一次生产和包装周期并到达制造工厂门口；保质期是必需限定信息，但不是服务时长乘数 |
-| reference_flow_link | 参考流为 `cooling_finishing_and_packaging` 的 1 kg 净可销售输出 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净可销售糕点或蛋糕 |
+| 参考数量 | 1 |
 | 参考产品流 | Chinese Pastry / 中式糕点 `06ce1f04-75f8-43b5-bea0-af398fdd46b4` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品子类型；配方标识；原料和过敏原构成；馅料/表面装饰/涂层；膨松路线；热加工路线；净水分或保藏状态；包装形式及纳入的包装层级；生产场址和地理范围；储存条件和保质期；代表性生产期间；分配选择 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考流为 `cooling_finishing_and_packaging` 的 1 kg 净可销售输出
+
+计量口径　1 kg 净可销售糕点或蛋糕
 
 ## 4. 计量与单位规则
 
@@ -108,7 +112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：代表批次或经核对生产期间实际投用的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -131,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或按批次配方记录的产品形成用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -154,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或由实测设备功率和运行时间计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -185,7 +189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量或由批次记录进行质量平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -202,7 +206,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测废物；排除在代表系统内回流的有记录同产品返工
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_waste_and_rework`
@@ -227,13 +231,15 @@ sync_with: pcr.en-US.md
 
 记录进入条件性调理步骤的配制面糊或面团。
 
+原始记录基准　每 kg 调理输出。
+
 - 选定流：产品特定配制中间品
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 调理输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
 - 来源：`us-epa-bakery-act-1992`
@@ -247,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测能源，或设备功率/燃料消耗乘运行时间
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -273,13 +279,15 @@ sync_with: pcr.en-US.md
 
 记录转入成型或热加工的调理物；适用时保留酵母用量和作用时间。
 
+原始记录基准　每 kg 调理输出。
+
 - 选定流：产品特定调理中间品
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 调理输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_parameters`
 - 来源：`us-epa-bakery-act-1992`
@@ -297,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或依据有记录的发酵化学和配方计算；否则披露为未解决
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`us-epa-bakery-act-1992`
@@ -312,13 +320,15 @@ sync_with: pcr.en-US.md
 
 记录进入成型、包馅、烘焙、蒸制、油炸或其他热定型的质量。
 
+原始记录基准　每 kg 热加工输出。
+
 - 选定流：产品特定配制或调理中间品
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热加工输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_waste_and_rework`
 - 来源：`us-epa-bakery-act-1992`
@@ -332,7 +342,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的载体消耗，或由经校准设备和运行记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -355,7 +365,7 @@ sync_with: pcr.en-US.md
 - 数量规则：新油加入量减可回收油库存变化，并与产品吸油和废油核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -380,13 +390,15 @@ sync_with: pcr.en-US.md
 
 记录热定型后、后处理和包装前的合格及不合格输出。
 
+原始记录基准　每 kg 热加工输出。
+
 - 选定流：产品特定热加工糕点或蛋糕
 - 流属性/单位：Mass / kg
 - 数量规则：在所声明后处理水分状态实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热加工输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_waste_and_rework`
 - 来源：`china-gb-7099-2015`
@@ -402,7 +414,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按类型和去向实测未回用废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_waste_and_rework`
@@ -421,12 +433,14 @@ sync_with: pcr.en-US.md
 
 对符合所引 EPA 方法范围的酵母膨松烘焙产品，使用产品特定酵母用量和作用时间记录计算或测量烤炉 VOC。其他糕点和蛋糕不得类推使用该公式，应使用实测或适用司法辖区方法，否则披露缺口。
 
+计算依据　场址实测，或满足适用条件时使用 `calc_yeast_baking_voc`。
+
 - 选定流：Volatile organic compounds to air；在构建前景数据包时选择 UUID
 - 流属性/单位：Mass / kg
-- 数量规则：场址实测，或满足适用条件时使用 `calc_yeast_baking_voc`
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`us-epa-ap42-9-9-6`; `us-epa-bakery-act-1992`
@@ -446,7 +460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移和加入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -461,7 +475,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装 BOM 与领用组件和包装可销售单元核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -484,7 +498,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量或由实测功率和运行时间计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -510,12 +524,14 @@ sync_with: pcr.en-US.md
 
 该行是定量参考输出。只记录合格净产品质量；包装件数和毛重作为支持记录保留。
 
+产出计量　1 kg 净可销售成品。
+
 - 选定流：Chinese Pastry / 中式糕点 `06ce1f04-75f8-43b5-bea0-af398fdd46b4`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 净可销售成品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -530,7 +546,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按类型和处理去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_waste_and_rework`
@@ -560,7 +576,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测用水，或从场址总表合理分配到代表性生产
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_cleaning_and_wastewater`
@@ -583,7 +599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用或采购核对，并修正库存变化和稀释
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_cleaning_and_wastewater`
@@ -616,7 +632,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放，或由水平衡扣除产品用水、蒸发和其他出口计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_cleaning_and_wastewater`
@@ -642,12 +658,14 @@ sync_with: pcr.en-US.md
 
 记录发运前制冷、冷冻、湿度控制、循环风机、除霜和局部控制用电。
 
+原始记录基准　所声明场内储存时长下每 1 kg 净可销售产品。
+
 - 选定流：场址电力供应；在构建前景数据包时选择 UUID
 - 流属性/单位：Energy / kWh
 - 数量规则：实测用电，并按产品占用、质量、时间、温区和共享容量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：所声明场内储存时长下每 1 kg 净可销售产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_and_refrigerant`
@@ -678,7 +696,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测放行质量，并与储存次品和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_and_refrigerant`
@@ -694,7 +712,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净可销售成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_and_refrigerant`
@@ -713,12 +731,14 @@ sync_with: pcr.en-US.md
 
 依据维护和补充记录，按制冷剂物质区分记录受控储存的制冷剂泄漏。
 
+原始记录基准　所声明场内储存时长下每 1 kg 净可销售产品。
+
 - 选定流：制冷剂特定空气排放；在构建前景数据包时选择 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：制冷剂库存平衡或经核实的补充损失，并分配至代表性产品储存
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：所声明场内储存时长下每 1 kg 净可销售产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_and_refrigerant`
@@ -740,13 +760,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_recipe_and_batch_mass` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging` | 原料、水、中间转移、后处理组件、油炸油 | 批准配方、秤记录、领料单、批次日志 | product_id; recipe_version; batch_id; ingredient_id; as_used_mass; water_mass; transfer_mass; rework_mass; timestamp | 经校准秤、计量设备和核对后的批次记录 | kg | 每批次，按代表期间汇总 | 完整的声明代表性生产期间及所有纳入配方变体 | 数据集代表的所有场址和产线 | 按产品/配方汇总投入和转移；归一化到实测净可销售输出；不得用 Chinese Pastry 描述代替实际配方记录 | 校准记录；配方批准；批次核对；异常日志 |
-| `cp_yield_waste_and_rework` | all manufacturing processes | 合格输出、次品、残渣、返工、废物去向 | 秤记录、生产报表、废物联单 | batch_id; process_id; input_mass; conforming_output_mass; rework_in; rework_out; waste_mass; waste_type; destination; moisture_state | 经校准秤和按去向区分的废物记录 | kg | 每批或每班 | 与配方和输出数据相同期间 | 每个代表性产线/场址 | 核对过程和总体质量平衡；内部返工只计一次；净废物按参考输出归一化 | 秤校准；签署废物记录；质量平衡核对 |
-| `cp_energy_and_fuel` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging`; `cleaning_and_utility_support` | 电力、燃料、蒸汽和交付热 | 仪表、账单、燃料领用、设备运行 | meter_id; carrier; opening_reading; closing_reading; fuel_quantity; power; runtime; production_mass; allocation_driver | 优先分表；否则使用经校准运行模型并与场址总量核对 | 原生载体单位及记录换算后的 kWh 或 MJ | 连续、批次、班次或账单期 | 与生产相同代表期间，含相关季节工况 | 每个代表场址和共享公用系统 | 优先直接计量；否则按第 7 节因果驱动分配并与场址总量核对 | 仪表校准；账单；换算因子；核对残差和解释 |
-| `cp_packaging_bom` | `cooling_finishing_and_packaging` | 包装材料和边角料 | 包装 BOM、领用记录、单元数量、边角料记录 | product_id; package_format; component_id; material; unit_mass; units_used; recycled_content; scrap_mass; packaging_level | 组件称量和 BOM 核对 | kg | 每种包装形式或受控 BOM 变更 | 代表组合中的所有包装形式 | 每个代表性包装线/场址 | 组件质量 × 使用数量，另加实测边角料；归一化到净可销售产品质量 | BOM 批准；组件规格；抽样称量；领用核对 |
-| `cp_water_cleaning_and_wastewater` | `cleaning_and_utility_support` | 清洁水、清洁剂、废水、污泥 | 水表、清洁日志、化学品领用、排放记录 | water_in; recipe_water; cleaning_water; agent_mass; dilution; wastewater_volume; pollutant_load; sludge_mass; destination | 计量和库存平衡；可用时采样 | kg、m3 和污染物特定单位 | 班次、清洁事件或仪表期间 | 与生产相同代表期间 | 每个代表场址和处理系统 | 分开配方用水；共享清洁按因果活动分配；核对水输入输出 | 仪表校准；清洁计划；化学品库存；排放/采样记录 |
-| `cp_fermentation_parameters` | `fermentation_and_resting`; `forming_and_thermal_processing` | 酵母用量、作用时间、产品适用性、烤炉 VOC | 配方、醒发日志、过程控制记录、烟道测试 | product_id; yeast_type; initial_yeast_percent; initial_action_time_h; spike_yeast_percent; spike_action_time_h; leavening_route; oven_id; measured_voc | 配方和控制系统记录；可用时烟道测试 | %, h, kg VOC | 每种适用配方和生产活动 | 所有代表性酵母膨松烘焙产品 | 每个适用烤炉和产品路线 | 仅满足范围条件时使用 EPA 公式；否则使用实测或司法辖区特定方法 | 批准配方；带时间戳控制；适用性审查；烟道测试报告 |
-| `cp_storage_and_refrigerant` | `conditioned_storage` | 储存用电、时长、次品、制冷剂损失 | 分区仪表、仓储库存、维护和补充日志 | zone_id; temperature; humidity; product_mass; entry_time; exit_time; electricity; refrigerant_type; charge; recharge; recovered_mass; reject_mass | 分区计量、库存记录和制冷剂质量平衡 | kWh、kg、h 或 day | 连续或每次储存事件；每次维护 | 代表生产期间内声明的场内储存期 | 服务于代表产品的每个受控区域 | 用因果占用/时间/容量模型分配用电；用经核实库存平衡计算制冷剂损失 | 仪表校准；温度日志；服务记录；制冷剂发票和回收凭证 |
+| `cp_recipe_and_batch_mass` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging` | 原料、水、中间转移、后处理组件、油炸油 | 批准配方、秤记录、领料单、批次日志 | product_id; recipe_version; batch_id; ingredient_id; as_used_mass; water_mass; transfer_mass; rework_mass; timestamp | 经校准秤、计量设备和核对后的批次记录。按产品/配方汇总投入和转移；归一化到实测净可销售输出；不得用 Chinese Pastry 描述代替实际配方记录 | kg | 每批次，按代表期间汇总 | 完整的声明代表性生产期间及所有纳入配方变体 | 数据集代表的所有场址和产线 | 每 1 kg 参考流 | 校准记录；配方批准；批次核对；异常日志 |
+| `cp_yield_waste_and_rework` | all manufacturing processes | 合格输出、次品、残渣、返工、废物去向 | 秤记录、生产报表、废物联单 | batch_id; process_id; input_mass; conforming_output_mass; rework_in; rework_out; waste_mass; waste_type; destination; moisture_state | 经校准秤和按去向区分的废物记录。核对过程和总体质量平衡；内部返工只计一次；净废物按参考输出归一化 | kg | 每批或每班 | 与配方和输出数据相同期间 | 每个代表性产线/场址 | 每 1 kg 参考流 | 秤校准；签署废物记录；质量平衡核对 |
+| `cp_energy_and_fuel` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging`; `cleaning_and_utility_support` | 电力、燃料、蒸汽和交付热 | 仪表、账单、燃料领用、设备运行 | meter_id; carrier; opening_reading; closing_reading; fuel_quantity; power; runtime; production_mass; allocation_driver | 优先分表；否则使用经校准运行模型并与场址总量核对。优先直接计量；否则按第 7 节因果驱动分配并与场址总量核对 | 原生载体单位及记录换算后的 kWh 或 MJ | 连续、批次、班次或账单期 | 与生产相同代表期间，含相关季节工况 | 每个代表场址和共享公用系统 | 每 1 kg 参考流 | 仪表校准；账单；换算因子；核对残差和解释 |
+| `cp_packaging_bom` | `cooling_finishing_and_packaging` | 包装材料和边角料 | 包装 BOM、领用记录、单元数量、边角料记录 | product_id; package_format; component_id; material; unit_mass; units_used; recycled_content; scrap_mass; packaging_level | 组件称量和 BOM 核对。组件质量 × 使用数量，另加实测边角料；归一化到净可销售产品质量 | kg | 每种包装形式或受控 BOM 变更 | 代表组合中的所有包装形式 | 每个代表性包装线/场址 | 每 1 kg 参考流 | BOM 批准；组件规格；抽样称量；领用核对 |
+| `cp_water_cleaning_and_wastewater` | `cleaning_and_utility_support` | 清洁水、清洁剂、废水、污泥 | 水表、清洁日志、化学品领用、排放记录 | water_in; recipe_water; cleaning_water; agent_mass; dilution; wastewater_volume; pollutant_load; sludge_mass; destination | 计量和库存平衡；可用时采样。分开配方用水；共享清洁按因果活动分配；核对水输入输出 | kg、m3 和污染物特定单位 | 班次、清洁事件或仪表期间 | 与生产相同代表期间 | 每个代表场址和处理系统 | 每 1 kg 参考流 | 仪表校准；清洁计划；化学品库存；排放/采样记录 |
+| `cp_fermentation_parameters` | `fermentation_and_resting`; `forming_and_thermal_processing` | 酵母用量、作用时间、产品适用性、烤炉 VOC | 配方、醒发日志、过程控制记录、烟道测试 | product_id; yeast_type; initial_yeast_percent; initial_action_time_h; spike_yeast_percent; spike_action_time_h; leavening_route; oven_id; measured_voc | 配方和控制系统记录；可用时烟道测试。仅满足范围条件时使用 EPA 公式；否则使用实测或司法辖区特定方法 | %, h, kg VOC | 每种适用配方和生产活动 | 所有代表性酵母膨松烘焙产品 | 每个适用烤炉和产品路线 | 每 1 kg 参考流 | 批准配方；带时间戳控制；适用性审查；烟道测试报告 |
+| `cp_storage_and_refrigerant` | `conditioned_storage` | 储存用电、时长、次品、制冷剂损失 | 分区仪表、仓储库存、维护和补充日志 | zone_id; temperature; humidity; product_mass; entry_time; exit_time; electricity; refrigerant_type; charge; recharge; recovered_mass; reject_mass | 分区计量、库存记录和制冷剂质量平衡。用因果占用/时间/容量模型分配用电；用经核实库存平衡计算制冷剂损失 | kWh、kg、h 或 day | 连续或每次储存事件；每次维护 | 代表生产期间内声明的场内储存期 | 服务于代表产品的每个受控区域 | 每 1 kg 参考流 | 仪表校准；温度日志；服务记录；制冷剂发票和回收凭证 |
 
 ### 计算规则
 
@@ -759,6 +779,7 @@ sync_with: pcr.en-US.md
 | `calc_water_balance` | 配方、清洁和废水 | 核对进水与产品保留水、蒸发、废水和其他有记录出口；不得用配方水推断清洁水 | 水表；配方水；产品水分；废水；蒸发估算 | 用水和废水强度及残差 | `eu-fdm-bref-2019` |
 | `calc_yeast_baking_voc` | EPA 范围内酵母膨松烘焙产品 | VOC EF [lb VOC/short ton baked product] = 0.95 × Yi + 0.195 × ti - 0.51 × S - 0.86 × ts + 1.90；换算为 kg/kg 后乘产品输出。Yi、S 分别为初始和追加 baker's yeast 百分比，ti、ts 为相应作用时间（h）。 | 产品适用性；Yi；ti；S；ts；烘焙产品质量 | 产品特定烤炉 VOC 空气排放 | `us-epa-ap42-9-9-6`; `us-epa-bakery-act-1992` |
 | `calc_refrigerant_loss` | 受控储存 | 制冷剂损失 = 期初库存 + 采购/补充 - 期末库存 - 回收/转移质量，并按有记录的因果储存驱动分配给代表产品 | 制冷剂库存和服务记录；分配驱动 | 每 kg 产品的 kg 制冷剂排放 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

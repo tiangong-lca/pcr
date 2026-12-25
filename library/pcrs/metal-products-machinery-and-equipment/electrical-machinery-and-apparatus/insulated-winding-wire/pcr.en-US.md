@@ -37,11 +37,11 @@ The default reporting gate begins when bare conductor rod, wire, strip, or a pur
 | How much | 1 kg net accepted winding wire, excluding spool, reel, pallet, and other packaging |
 | How well | Conforms to the declared product specification, conductor material and geometry, insulation system and grade, thermal class, dimensional tolerances, electrical tests, and acceptance criteria |
 | How long or cycle | One declared production campaign or another documented representative period, normalized to accepted output |
-| reference_flow_link | The functional unit is represented by the verified TianGong Product flow Magnet wire / 电磁线 |
+| reference_flow_link | `accepted_insulated_winding_wire` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Magnet wire / 电磁线 `2bf8a4db-b29e-404a-ae6c-402adbb77af4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The default reporting gate begins when bare conductor rod, wire, strip, or a pur
 | Required qualifiers | conductor material; conductor shape and nominal dimensions; average diameter class when applicable; insulation system and material; insulation grade or build; thermal class; governing product specification and test methods; production route; production geography; production period; accepted net-mass and yield basis; coating and lubrication technique where applicable; packaging exclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is represented by the verified TianGong Product flow Magnet wire / 电磁线
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +113,7 @@ Record the actual copper, aluminium, copper-clad aluminium, brass, or other decl
 - Amount rule: measured received mass assigned to the production campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conductor_and_yield`
@@ -126,7 +128,7 @@ Record drawing lubricants, cleaning agents, dies or other consumables only when 
 - Amount rule: measured issue less documented return or recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conductor_and_yield`
@@ -141,7 +143,7 @@ Record electricity for drawing, rolling, annealing, cleaning, ventilation, and d
 - Amount rule: directly metered consumption or calculated allocation from a metered line total
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -156,7 +158,7 @@ Record each fuel or other thermal-energy carrier separately when annealing, clea
 - Amount rule: metered or invoice-reconciled consumption allocated by the energy-allocation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -171,7 +173,7 @@ Record make-up and discharged water separately from recirculated volume; do not 
 - Amount rule: measured make-up water assigned to conductor preparation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cooling`
@@ -189,13 +191,15 @@ Record make-up and discharged water separately from recirculated volume; do not 
 
 Record conforming conductor transferred to insulation application. Preserve material, shape, dimensions, and surface-condition identity.
 
+Source basis — per process output transferred to insulation application.
+
 - Selected flow: Prepared winding-wire conductor intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or reconciled mass calculated from accepted length and measured linear density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output transferred to insulation application
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conductor_and_yield`
 - Sources:
@@ -211,7 +215,7 @@ Record start-up wire, breaks, offcuts, and other metallic scrap by material and 
 - Amount rule: measured scrap mass, reconciled with transfer and stock-change records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_recycling`
@@ -226,7 +230,7 @@ Record purged emulsion, filters, sludge, and contaminated cleaning materials by 
 - Amount rule: measured dispatched waste plus documented stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_recycling`
@@ -241,7 +245,7 @@ Record discharged blowdown, cleaning water, or other wastewater only when it cro
 - Amount rule: measured discharge volume assigned to the production campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cooling`
@@ -258,7 +262,7 @@ Record measured or legally reported direct air emissions from on-site annealing 
 - Amount rule: monitored mass emission or calculation from measured fuel and an approved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -274,13 +278,15 @@ Record measured or legally reported direct air emissions from on-site annealing 
 
 Carry the prepared-conductor identity and mass from `conductor_preparation`; do not substitute a generic cable conductor.
 
+Source basis — per process output.
+
 - Selected flow: Prepared winding-wire conductor intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: linked transfer mass from conductor preparation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conductor_and_yield`
 - Sources:
@@ -294,7 +300,7 @@ Record each enamel resin or varnish, paper or tape, glass fibre, impregnant, adh
 - Amount rule: measured issued mass less documented returns and recovered material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_insulation_and_solvent`
@@ -309,7 +315,7 @@ For solvent-bearing routes, record virgin and recovered solvent separately, incl
 - Amount rule: site solvent balance using purchases, opening and closing stocks, recovered solvent, product retention, wastes, and measured releases
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_insulation_and_solvent`
@@ -324,7 +330,7 @@ Record electricity for coating or covering equipment, drives, ovens, ventilation
 - Amount rule: directly metered consumption or calculated allocation from a metered line total
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -339,7 +345,7 @@ Record each direct fuel or thermal-energy carrier used for drying, curing, setti
 - Amount rule: metered or invoice-reconciled consumption allocated by the energy-allocation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -354,7 +360,7 @@ Record make-up water and discharge separately. Do not count closed-loop recircul
 - Amount rule: measured make-up water assigned to insulation application
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cooling`
@@ -372,13 +378,15 @@ Record make-up water and discharge separately. Do not count closed-loop recircul
 
 Record the wire transferred to finishing with declared insulation system, number of applications or covering build, geometry, and test status.
 
+Source basis — per process output.
+
 - Selected flow: Insulated winding-wire intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or reconciled mass calculated from accepted length and linear density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_mass_and_quality`
 - Sources:
@@ -394,7 +402,7 @@ Record residual enamel, spent solvent, wipes, felts, filters, and related sludge
 - Amount rule: measured dispatched mass plus documented stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_recycling`
@@ -418,7 +426,7 @@ Record rejected or stripped wire by conductor metal, insulation condition, rewor
 - Amount rule: measured reject mass adjusted for documented internal rework
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_recycling`
@@ -433,7 +441,7 @@ Record wastewater only when it is generated and crosses the boundary. The absenc
 - Amount rule: measured discharge assigned to the production campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cooling`
@@ -450,7 +458,7 @@ Calculate total VOC released from solvent-bearing insulation and cleaning operat
 - Amount rule: solvent mass balance reconciled to product retention, recovered solvent, waste, captured loading, and direct release
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -465,7 +473,7 @@ Record substance-specific direct emissions such as nitrogen oxides and carbon mo
 - Amount rule: measured emission or calculation from monitored concentration and standardized gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -486,7 +494,7 @@ Record the VOC loading routed from insulation, cleaning, or lubricant applicatio
 - Amount rule: measured or mass-balance-derived VOC loading at the treatment inlet
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -501,7 +509,7 @@ Record treatment electricity and supplemental fuel separately from the productio
 - Amount rule: metered treatment-system consumption, net of no unverified recovered-heat credit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -524,7 +532,7 @@ Record recovered heat separately only when it is metered and demonstrably substi
 - Amount rule: metered useful heat delivered to the receiving process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -541,7 +549,7 @@ Record catalyst replacement and treatment residues in the period in which they a
 - Amount rule: measured replacement or disposal mass allocated over treated production for the catalyst service period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_recycling`
@@ -558,7 +566,7 @@ Record residual total VOC and, where required, substance-specific emissions afte
 - Amount rule: monitored mass emission or calculation from standardized concentration and waste-gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -591,7 +599,7 @@ Record nitrogen oxides, carbon monoxide, and other direct emissions from catalyt
 - Amount rule: monitored mass emission or calculation from standardized concentration and waste-gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -607,13 +615,15 @@ Record nitrogen oxides, carbon monoxide, and other direct emissions from catalyt
 
 Carry the declared insulation and geometry identity and linked transfer mass from the insulation process.
 
+Source basis — per process output.
+
 - Selected flow: Insulated winding-wire intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: linked transfer mass from insulation application
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_mass_and_quality`
 - Sources:
@@ -627,7 +637,7 @@ Record the actual lubricant or self-lubricating coating route. Do not apply roun
 - Amount rule: measured issue less return, or calculated from validated surface area and application rate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_packaging`
@@ -660,7 +670,7 @@ Record reels, spools, drums, wrapping, labels, pallets, and other packaging by m
 - Amount rule: measured issued packaging assigned to accepted product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_packaging`
@@ -675,7 +685,7 @@ Record directly metered or allocated electricity for test equipment, drives, han
 - Amount rule: directly metered consumption or calculated allocation from a metered line total
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -693,12 +703,14 @@ Record directly metered or allocated electricity for test equipment, drives, han
 
 This is the quantitative reference output. It must carry all required qualifiers and the verified product-flow, Mass-property, and unit-group identities.
 
+Output measurement — exactly 1 kg accepted net product, excluding packaging.
+
 - Selected flow: Magnet wire / 电磁线 `2bf8a4db-b29e-404a-ae6c-402adbb77af4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg accepted net product, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -714,7 +726,7 @@ Record failed electrical, dimensional, mechanical, or visual-test output by actu
 - Amount rule: measured rejected mass adjusted for documented re-entry into the same production campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_recycling`
@@ -729,7 +741,7 @@ Record packaging waste from incoming materials and rejected or damaged outbound 
 - Amount rule: measured dispatched mass plus documented stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net insulated winding wire
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastes_and_recycling`
@@ -754,14 +766,14 @@ Record packaging waste from incoming materials and rejected or damaged outbound 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_product_mass_and_quality` | insulation_application_and_curing; finishing_testing_and_packing | transferred intermediate and accepted reference product | production, test, and disposition record | product code; conductor material; shape; nominal dimensions; average diameter class; insulation system; grade; thermal class; specification; produced length; linear density; gross mass; packaging mass; accepted mass; rejected mass; test result; timestamp | calibrated scale plus validated length-to-mass conversion and linked quality records | kg; m; kg/m | each reel or production lot | declared representative campaign and at least the full averaging period | declared line and facility | sum accepted net mass after removing packaging; retain lot-level qualifier and disposition links | scale calibration; linear-density check; test certificate; batch reconciliation |
-| `cp_conductor_and_yield` | conductor_preparation | received conductor, consumables, prepared conductor, and yield | receiving, stock, issue, transfer, and scrap record | material id; supplier lot; material; form; dimensions; opening stock; receipts; issues; returns; closing stock; transfer mass; scrap mass; timestamp | calibrated weighing and stock reconciliation by material and campaign | kg | each receipt, issue, transfer, and campaign close | same period as reference-product data | declared facility and line | opening stock plus receipts minus closing stock, returns, and documented transfers; normalize to accepted output | scale calibration; supplier certificate; stock ledger; mass-balance closure |
-| `cp_insulation_and_solvent` | insulation_application_and_curing | insulation constituents, solvents, and coating balance | formulation, purchase, stock, issue, recovery, cleaning, and waste record | material id; formulation; solids fraction; solvent fraction; opening stock; purchase; issue; return; recovered solvent; closing stock; waste; retained coating; timestamp | batch tickets, calibrated weighing, supplier composition, and solvent mass balance | kg; % by mass | each formulation batch and campaign close | same period as reference-product and emission data | declared line, mixing area, and solvent system | reconcile each constituent and solvent over the averaging period; normalize to accepted output | supplier specification; batch ticket; scale calibration; solvent-balance closure |
-| `cp_energy_and_fuel` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | electricity, fuels, thermal energy, and recovered heat | meter, invoice, operating-time, and heat-recovery record | meter id; carrier; opening reading; closing reading; energy; operating time; product family; treatment status; recovered heat; timestamp | calibrated submeter or reconciled facility meter with documented causal allocation | kWh; MJ | continuous or each shift, aggregated monthly and by campaign | same representative period as production | declared meters, lines, ovens, and treatment units | direct meter first; otherwise apply the declared causal allocation driver and normalize to accepted output | calibration; invoice reconciliation; meter coverage map; allocation worksheet |
-| `cp_water_and_cooling` | conductor_preparation; insulation_application_and_curing | withdrawal, make-up, recirculation, and discharge | water meter, tank, discharge, and operating record | source; meter id; make-up; recirculation; discharge; evaporation estimate; stock change; destination; timestamp | calibrated meters and site water balance | m3 | continuous or each shift, aggregated by campaign | same representative period as production | declared line, cooling loop, and discharge point | report make-up and discharge; keep recirculation separate; normalize to accepted output | calibration; water-balance closure; discharge record |
-| `cp_direct_air_emissions` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment | VOC and other direct air emissions | solvent balance, stack test, continuous monitor, standardized gas-flow, and fuel record | substance; concentration; carbon basis; gas flow; temperature; pressure; moisture basis; oxygen basis; operating state; treatment state; duration; captured loading; solvent-balance inputs; timestamp | approved monitoring method or reconciled mass balance aligned with production operation | kg; g/kg; mg C/Nm3; Nm3 | legally required frequency and each representative campaign | same averaging period as production and solvent records | each declared source, capture point, bypass, and stack | calculate mass from concentration times standardized gas volume or by closed solvent balance; prevent captured and residual double counting | method report; instrument calibration; laboratory QA; solvent-balance closure; operating log |
-| `cp_wastes_and_recycling` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | scrap, rejects, coating waste, solvent waste, catalyst, wastewater, and packaging waste | weighing, manifest, stock, rework, and destination record | waste id; material; hazardous status; gross and tare mass; internal rework; recovered quantity; opening stock; closing stock; carrier; destination; treatment; date | calibrated weighing, waste manifest, rework log, and stock reconciliation | kg; m3 | each movement and campaign close | same representative period as production | declared facility and each storage or dispatch point | gross generation minus documented same-campaign re-entry; retain destination without avoided-production credit | scale calibration; manifest; recycler receipt; rework record; stock-balance closure |
-| `cp_finishing_and_packaging` | finishing_testing_and_packing | lubricant, surface area, packaging, and final disposition | formulation, issue, geometry, length, item-count, reuse, and packing record | lubricant id; issue; return; wire shape; dimensions; produced length; calculated surface area; package material; package mass or count; reuse status; accepted output; timestamp | calibrated weighing, dimensional measurement, production counter, and packaging bill of materials | kg; mg/m2; m2; item | each lot or packing batch | same representative period as accepted output | declared finishing and packing line | calculate geometry-specific surface area; reconcile lubricant and packaging issues; normalize to accepted net output | scale calibration; dimension gauge; counter verification; packaging specification |
+| `cp_product_mass_and_quality` | insulation_application_and_curing; finishing_testing_and_packing | transferred intermediate and accepted reference product | production, test, and disposition record | product code; conductor material; shape; nominal dimensions; average diameter class; insulation system; grade; thermal class; specification; produced length; linear density; gross mass; packaging mass; accepted mass; rejected mass; test result; timestamp | calibrated scale plus validated length-to-mass conversion and linked quality records. sum accepted net mass after removing packaging; retain lot-level qualifier and disposition links | kg; m; kg/m | each reel or production lot | declared representative campaign and at least the full averaging period | declared line and facility | per 1 kg reference flow | scale calibration; linear-density check; test certificate; batch reconciliation |
+| `cp_conductor_and_yield` | conductor_preparation | received conductor, consumables, prepared conductor, and yield | receiving, stock, issue, transfer, and scrap record | material id; supplier lot; material; form; dimensions; opening stock; receipts; issues; returns; closing stock; transfer mass; scrap mass; timestamp | calibrated weighing and stock reconciliation by material and campaign. opening stock plus receipts minus closing stock, returns, and documented transfers; normalize to accepted output | kg | each receipt, issue, transfer, and campaign close | same period as reference-product data | declared facility and line | per 1 kg reference flow | scale calibration; supplier certificate; stock ledger; mass-balance closure |
+| `cp_insulation_and_solvent` | insulation_application_and_curing | insulation constituents, solvents, and coating balance | formulation, purchase, stock, issue, recovery, cleaning, and waste record | material id; formulation; solids fraction; solvent fraction; opening stock; purchase; issue; return; recovered solvent; closing stock; waste; retained coating; timestamp | batch tickets, calibrated weighing, supplier composition, and solvent mass balance. reconcile each constituent and solvent over the averaging period; normalize to accepted output | kg; % by mass | each formulation batch and campaign close | same period as reference-product and emission data | declared line, mixing area, and solvent system | per 1 kg reference flow | supplier specification; batch ticket; scale calibration; solvent-balance closure |
+| `cp_energy_and_fuel` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | electricity, fuels, thermal energy, and recovered heat | meter, invoice, operating-time, and heat-recovery record | meter id; carrier; opening reading; closing reading; energy; operating time; product family; treatment status; recovered heat; timestamp | calibrated submeter or reconciled facility meter with documented causal allocation. direct meter first; otherwise apply the declared causal allocation driver and normalize to accepted output | kWh; MJ | continuous or each shift, aggregated monthly and by campaign | same representative period as production | declared meters, lines, ovens, and treatment units | per 1 kg reference flow | calibration; invoice reconciliation; meter coverage map; allocation worksheet |
+| `cp_water_and_cooling` | conductor_preparation; insulation_application_and_curing | withdrawal, make-up, recirculation, and discharge | water meter, tank, discharge, and operating record | source; meter id; make-up; recirculation; discharge; evaporation estimate; stock change; destination; timestamp | calibrated meters and site water balance. report make-up and discharge; keep recirculation separate; normalize to accepted output | m3 | continuous or each shift, aggregated by campaign | same representative period as production | declared line, cooling loop, and discharge point | per 1 kg reference flow | calibration; water-balance closure; discharge record |
+| `cp_direct_air_emissions` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment | VOC and other direct air emissions | solvent balance, stack test, continuous monitor, standardized gas-flow, and fuel record | substance; concentration; carbon basis; gas flow; temperature; pressure; moisture basis; oxygen basis; operating state; treatment state; duration; captured loading; solvent-balance inputs; timestamp | approved monitoring method or reconciled mass balance aligned with production operation. calculate mass from concentration times standardized gas volume or by closed solvent balance; prevent captured and residual double counting | kg; g/kg; mg C/Nm3; Nm3 | legally required frequency and each representative campaign | same averaging period as production and solvent records | each declared source, capture point, bypass, and stack | per 1 kg reference flow | method report; instrument calibration; laboratory QA; solvent-balance closure; operating log |
+| `cp_wastes_and_recycling` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | scrap, rejects, coating waste, solvent waste, catalyst, wastewater, and packaging waste | weighing, manifest, stock, rework, and destination record | waste id; material; hazardous status; gross and tare mass; internal rework; recovered quantity; opening stock; closing stock; carrier; destination; treatment; date | calibrated weighing, waste manifest, rework log, and stock reconciliation. gross generation minus documented same-campaign re-entry; retain destination without avoided-production credit | kg; m3 | each movement and campaign close | same representative period as production | declared facility and each storage or dispatch point | per 1 kg reference flow | scale calibration; manifest; recycler receipt; rework record; stock-balance closure |
+| `cp_finishing_and_packaging` | finishing_testing_and_packing | lubricant, surface area, packaging, and final disposition | formulation, issue, geometry, length, item-count, reuse, and packing record | lubricant id; issue; return; wire shape; dimensions; produced length; calculated surface area; package material; package mass or count; reuse status; accepted output; timestamp | calibrated weighing, dimensional measurement, production counter, and packaging bill of materials. calculate geometry-specific surface area; reconcile lubricant and packaging issues; normalize to accepted net output | kg; mg/m2; m2; item | each lot or packing batch | same representative period as accepted output | declared finishing and packing line | per 1 kg reference flow | scale calibration; dimension gauge; counter verification; packaging specification |
 
 ### Calculation Rules
 
@@ -773,6 +785,7 @@ Record packaging waste from incoming materials and rejected or damaged outbound 
 | `surface_area_lubricant_conversion` | finishing lubricant | lubricant per reference mass = application rate times measured geometry-specific surface area per produced length times accepted length / accepted net product mass | cp_finishing_and_packaging geometry, length, application rate, and accepted mass | kg lubricant per kg accepted product | `jrc-sts-bref-2020` |
 | `stack_mass_emission` | monitored waste-gas emissions | mass emission = concentration on the declared basis times standardized dry or wet gas volume over the aligned operating period; apply unit and carbon-to-substance conversions explicitly | cp_direct_air_emissions concentration, standardized gas flow, duration, basis, and substance identity | kg emission per kg accepted product | `eu-bat-conclusions-sts-2020` |
 | `shared_energy_allocation` | shared energy meters | allocated energy = metered period energy times the declared causal-driver share; mass share is permitted only under allocation_rule_3 | cp_energy_and_fuel meter and driver records | kWh or MJ per kg accepted product by process and carrier |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

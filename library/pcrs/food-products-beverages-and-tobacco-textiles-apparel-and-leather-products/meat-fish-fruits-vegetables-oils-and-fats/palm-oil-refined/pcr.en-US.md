@@ -33,11 +33,11 @@ The foreground boundary starts with crude palm oil received at the refinery inle
 | How much | 1,000 kg of conforming refined palm oil |
 | How well | The declared physical or chemical refining route, product grade, specification, geography, and bulk state are met; edible product claims must identify the applicable food specification, such as Codex CXS 210-1999 |
 | How long or cycle | One production batch or the declared reporting period, normalised to 1,000 kg of conforming output; no use duration is assigned |
-| reference_flow_link | The reference product output of `palm_oil_refining`, before fractionation or retail packaging |
+| reference_flow_link | `refined_palm_oil_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Palm oil, refined `029b6008-a809-4d77-8612-47451f7c98fa` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground boundary starts with crude palm oil received at the refinery inle
 | Required qualifiers | refining_route; product_grade; applicable_product_specification; production_geography; reporting_period; bulk_or_packaged_state; fractionation_status; allocation_basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference product output of `palm_oil_refining`, before fractionation or retail packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +101,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the loaded movement that brings crude palm oil to the refinery when this process is in scope.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Freight transport service by the actual mode
 - Flow property / unit: Transport service / tkm
 - Amount rule: transported CPO mass in tonnes multiplied by loaded distance in kilometres
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cpo_transport`
@@ -132,12 +136,14 @@ Record the loaded movement that brings crude palm oil to the refinery when this 
 
 Record all crude palm oil crossing the refinery gate for the reporting period, reconciled for opening and closing tank stocks.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Palm oil, crude `c25748fe-ebcf-4a0e-bcf9-544edb1645b1`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted CPO mass adjusted for inventory change and normalised to conforming refined palm oil output; compare the result with the MPOB multi-refinery benchmark of 1.055 kg CPO per kg RBD palm oil without substituting that benchmark for foreground data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -147,12 +153,14 @@ Record all crude palm oil crossing the refinery gate for the reporting period, r
 
 Record each refining aid separately, including phosphoric or citric acid, bleaching earth or clay, caustic soda for chemical refining, and any other route-specific chemical.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Route-specific refining aid
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue or dosing quantity by named material; do not aggregate different substances into one mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -162,12 +170,14 @@ Record each refining aid separately, including phosphoric or citric acid, bleach
 
 Record metered electricity used by refining, pumps, vacuum systems, cooling, filtration, storage, and allocated common utilities.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Electricity supply matching the declared grid and voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: meter readings or documented sub-meter allocation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_water`
@@ -177,12 +187,14 @@ Record metered electricity used by refining, pumps, vacuum systems, cooling, fil
 
 Record purchased steam and every fuel used to produce refinery steam separately; do not double count boiler fuel and purchased steam.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Purchased steam or named boiler fuel
 - Flow property / unit: Declared carrier property / MJ, kg, or m3 as measured
 - Amount rule: measured purchase, tank balance, or calibrated flow-meter quantity by carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_water`
@@ -192,12 +204,14 @@ Record purchased steam and every fuel used to produce refinery steam separately;
 
 Record freshwater and other supplied water used for steam generation, washing, cooling make-up, and route-specific refining operations.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Water supply matching the actual source
 - Flow property / unit: Volume / m3
 - Amount rule: metered withdrawal or documented tank balance by water source
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_water`
@@ -215,12 +229,14 @@ Record freshwater and other supplied water used for steam generation, washing, c
 
 Record only conforming bulk refined palm oil before fractionation or retail packaging as the reference product.
 
+Output measurement — exactly 1,000 kg after rejection, rework, and tank-stock adjustments. Source basis — 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Palm oil, refined `029b6008-a809-4d77-8612-47451f7c98fa`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1,000 kg after rejection, rework, and tank-stock adjustments
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-210-1999`; `mpob-yung-2020-refining-lca`
@@ -229,12 +245,14 @@ Record only conforming bulk refined palm oil before fractionation or retail pack
 
 Record PFAD separated during physical deacidification and deodorisation when it leaves the process for sale, recovery, transfer, or further use.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Palm fatty acid distillate `3c7cf631-4a11-4b19-a183-b19aa396dab3`
 - Flow property / unit: Mass / kg
 - Amount rule: measured PFAD tank, weighbridge, or dispatch mass adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_wastes`
@@ -244,12 +262,14 @@ Record PFAD separated during physical deacidification and deodorisation when it 
 
 For chemical refining, separately record soapstock and palm acid oil when generated, recovered, sold, or transferred.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Soapstock or palm acid oil matching the actual material
 - Flow property / unit: Mass / kg
 - Amount rule: measured output by named co-product and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_wastes`
@@ -261,12 +281,14 @@ For chemical refining, separately record soapstock and palm acid oil when genera
 
 Record spent bleaching earth and other filter residues with oil recovery, sale, treatment, or disposal destination distinguished.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Spent bleaching earth or named filter residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing mass adjusted for storage change and recovered oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_wastes`
@@ -276,12 +298,14 @@ Record spent bleaching earth and other filter residues with oil recovery, sale, 
 
 Record wastewater sent to onsite or external treatment; keep volume and measured quality parameters such as BOD and COD with the receiving treatment route.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Wastewater to the declared treatment route
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge volume after internal recycle and before the selected treatment process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_wastes`
@@ -293,12 +317,14 @@ Record wastewater sent to onsite or external treatment; keep volume and measured
 
 Calculate direct emissions from measured fuel use and controlled emission factors or stack measurements; keep biogenic and fossil carbon flows separate.
 
+Source basis — per 1,000 kg conforming refined palm oil output.
+
 - Selected flow: Substance-specific elementary emission to the correct compartment
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack emission or measured fuel quantity multiplied by a documented carrier-, technology-, and geography-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming refined palm oil output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_water`
@@ -314,13 +340,15 @@ Calculate direct emissions from measured fuel use and controlled emission factor
 
 Record purchased treatment services, electricity, chemicals, and other inputs when wastewater treatment is within the foreground boundary.
 
+Source basis — per m3 refinery wastewater treated.
+
 - Selected flow: Treatment input or service matching the actual system
 - Flow property / unit: Property and unit appropriate to each input
 - Amount rule: measured or invoiced quantity assigned to refinery wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 refinery wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `mpob-yung-2020-refining-lca`
@@ -339,13 +367,15 @@ Record purchased treatment services, electricity, chemicals, and other inputs wh
 
 Record sludge and other treatment residues by measured mass and destination.
 
+Source basis — per m3 refinery wastewater treated.
+
 - Selected flow: Treatment residue matching the actual material
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing mass adjusted for storage change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 refinery wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `mpob-yung-2020-refining-lca`
@@ -356,13 +386,15 @@ Record sludge and other treatment residues by measured mass and destination.
 
 Record measured pollutant loads discharged to water after treatment using concentration and flow data for the same period.
 
+Source basis — per m3 refinery wastewater treated.
+
 - Selected flow: Substance-specific elementary emission to water
 - Flow property / unit: Mass / kg
 - Amount rule: matched-period treated-water volume multiplied by measured discharge concentration, with unit conversion documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 refinery wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `mpob-yung-2020-refining-lca`
@@ -384,11 +416,11 @@ Record measured pollutant loads discharged to water after treatment using concen
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cpo_transport` | `cpo_inbound_transport` | crude palm oil delivery | weighbridge and logistics records | shipment_mass_t; origin; destination; loaded_distance_km; mode; vehicle_class; empty_return | Match shipment-level weighbridge tickets to route or carrier records | t; km | Per shipment | Same reporting period as refinery output | All included CPO deliveries | Sum shipment mass times loaded distance; treat empty returns separately | Weighbridge tickets, carrier invoices, route evidence, and reconciliation to CPO receipts |
-| `cp_material_balance` | `palm_oil_refining` | crude palm oil and refining aids | weighbridge, tank, invoice, and dosing records | opening_stock; receipts; issues_or_dosing; returns; closing_stock; rejected_or_reworked_mass; material_identity | Reconcile calibrated meters, tank measurements, weighbridge tickets, invoices, and batch dosing logs | kg by material | Per batch with monthly reconciliation | Complete declared reporting period and representative operating conditions | All refinery lines and storage tanks serving the declared product | Consumption equals opening stock plus receipts minus closing stock minus documented transfers; normalise by conforming output | Calibration records, stock reconciliation, supplier identity, batch logs, and exception records |
-| `cp_energy_and_water` | `palm_oil_refining` | electricity, steam, boiler fuel, water, and direct emissions | meter, purchase, tank, boiler, and stack records | meter_readings; purchases; stocks; carrier_identity; heating_value; steam_import; water_source; emission_measurement_or_factor | Use calibrated sub-meters where available; otherwise document allocation of common utilities from plant totals | kWh; MJ; kg; m3; emission kg | Continuous or per shift, aggregated monthly | Same reporting period as product output | All utility systems serving the declared refinery process | Reconcile purchases and stocks, prevent steam/fuel double counting, and normalise by conforming output | Meter calibration, invoices, boiler logs, fuel analysis, factor provenance, and reconciliation |
-| `cp_outputs_and_wastes` | `palm_oil_refining` | refined oil, co-products, wastes, and wastewater | tank, weighbridge, dispatch, waste-transfer, and laboratory records | opening_stock; production; dispatch; closing_stock; destination; market_status; wastewater_volume; BOD; COD | Reconcile production and dispatch records with tanks and waste manifests; sample wastewater using the applicable site method | kg; m3; mg/L | Per batch or shipment; wastewater per permit or operating plan | Same reporting period as material and utility inputs | All output tanks and waste routes for the declared product | Sum net output after stock change by named product or waste and preserve destination | Calibrated scales or tanks, sales records, waste manifests, sample chain of custody, and laboratory reports |
-| `cp_wastewater_treatment` | `wastewater_treatment` | treatment inputs, residues, and treated-water emissions | treatment meter, chemical, sludge, and laboratory records | influent_volume; effluent_volume; chemical_use; energy_use; sludge_mass; analyte; concentration; sampling_time | Match influent, effluent, chemical, energy, sludge, and laboratory records for the same treatment period | m3; kg; kWh; mg/L | Continuous or per treatment batch; sampling per permit | Same reporting period as refinery wastewater | Onsite system or documented external treatment route | Calculate loads from matched flow and concentration; normalise treatment inventory per m3 treated | Meter calibration, treatment log, laboratory QA/QC, waste transfer record, and mass/load reconciliation |
+| `cp_cpo_transport` | `cpo_inbound_transport` | crude palm oil delivery | weighbridge and logistics records | shipment_mass_t; origin; destination; loaded_distance_km; mode; vehicle_class; empty_return | Match shipment-level weighbridge tickets to route or carrier records. Sum shipment mass times loaded distance; treat empty returns separately | t; km | Per shipment | Same reporting period as refinery output | All included CPO deliveries | per 1000 kg reference flow | Weighbridge tickets, carrier invoices, route evidence, and reconciliation to CPO receipts |
+| `cp_material_balance` | `palm_oil_refining` | crude palm oil and refining aids | weighbridge, tank, invoice, and dosing records | opening_stock; receipts; issues_or_dosing; returns; closing_stock; rejected_or_reworked_mass; material_identity | Reconcile calibrated meters, tank measurements, weighbridge tickets, invoices, and batch dosing logs. Consumption equals opening stock plus receipts minus closing stock minus documented transfers; normalise by conforming output | kg by material | Per batch with monthly reconciliation | Complete declared reporting period and representative operating conditions | All refinery lines and storage tanks serving the declared product | per 1000 kg reference flow | Calibration records, stock reconciliation, supplier identity, batch logs, and exception records |
+| `cp_energy_and_water` | `palm_oil_refining` | electricity, steam, boiler fuel, water, and direct emissions | meter, purchase, tank, boiler, and stack records | meter_readings; purchases; stocks; carrier_identity; heating_value; steam_import; water_source; emission_measurement_or_factor | Use calibrated sub-meters where available; otherwise document allocation of common utilities from plant totals. Reconcile purchases and stocks, prevent steam/fuel double counting, and normalise by conforming output | kWh; MJ; kg; m3; emission kg | Continuous or per shift, aggregated monthly | Same reporting period as product output | All utility systems serving the declared refinery process | per 1000 kg reference flow | Meter calibration, invoices, boiler logs, fuel analysis, factor provenance, and reconciliation |
+| `cp_outputs_and_wastes` | `palm_oil_refining` | refined oil, co-products, wastes, and wastewater | tank, weighbridge, dispatch, waste-transfer, and laboratory records | opening_stock; production; dispatch; closing_stock; destination; market_status; wastewater_volume; BOD; COD | Reconcile production and dispatch records with tanks and waste manifests; sample wastewater using the applicable site method. Sum net output after stock change by named product or waste and preserve destination | kg; m3; mg/L | Per batch or shipment; wastewater per permit or operating plan | Same reporting period as material and utility inputs | All output tanks and waste routes for the declared product | per 1000 kg reference flow | Calibrated scales or tanks, sales records, waste manifests, sample chain of custody, and laboratory reports |
+| `cp_wastewater_treatment` | `wastewater_treatment` | treatment inputs, residues, and treated-water emissions | treatment meter, chemical, sludge, and laboratory records | influent_volume; effluent_volume; chemical_use; energy_use; sludge_mass; analyte; concentration; sampling_time | Match influent, effluent, chemical, energy, sludge, and laboratory records for the same treatment period. Calculate loads from matched flow and concentration; normalise treatment inventory per m3 treated | m3; kg; kWh; mg/L | Continuous or per treatment batch; sampling per permit | Same reporting period as refinery wastewater | Onsite system or documented external treatment route | per 1000 kg reference flow | Meter calibration, treatment log, laboratory QA/QC, waste transfer record, and mass/load reconciliation |
 | `cp_product_quality` | `palm_oil_refining` | refined palm oil conformity | batch certificate and laboratory results | batch_id; route; grade; specification; test_method; result; acceptance_status; rework_or_rejection | Sample and test each declared product according to the applicable specification and site quality plan | specification-dependent | Per batch or lot | Entire reporting period | Every lot counted as conforming output | Only accepted output enters the reference amount; rejected or reworked oil remains in the mass balance | Certificate of analysis, test method, laboratory QA/QC, and release record |
 
 ### Calculation Rules
@@ -400,6 +432,7 @@ Record measured pollutant loads discharged to water after treatment using concen
 | `calc_wastewater_load` | Pollutant discharged to water | load_kg = treated_water_volume_m3 * concentration_mg_per_L / 1000 | matched treated-water volume; analyte concentration | kg pollutant discharged | `mpob-yung-2020-refining-lca` |
 | `calc_economic_allocation` | Shared refining burdens for marketable co-products | allocation_share_i = mass_i * representative_price_i / sum(mass_j * representative_price_j) for all marketable co-products j | co-product masses; representative prices; price period; currency and basis | Allocation share for each marketable co-product | `mpob-yung-2020-refining-lca` |
 | `calc_mass_balance` | Refinery material balance | balance_gap = total_mass_inputs - total_mass_outputs - net_inventory_change, with separately documented evaporation or measurement terms where material | measured material inputs; products; co-products; wastes; stock changes | Mass-balance gap and reconciliation statement | `mpob-yung-2020-refining-lca` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门处 1 kg 合格成品零件净质量 |
 | How well | 满足所声明图纸、尺寸与公差、材料与牌号、表面精饰、适用时的涂层规格及检验接收准则 |
 | How long or cycle | 一个已完成制造批次；本 PCR 不主张使用寿命，使用寿命只能在下游装配产品研究中另行声明 |
-| reference_flow_link | 输出行 `finished_frame_part` 为定量参考并等于 1 kg |
+| reference_flow_link | `finished_frame_part` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 眼镜或护目镜框架及装配件的零件 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件类型及框架功能；材料族、成分及牌号；已完成或半成品状态；图纸或规格标识；尺寸与公差；表面精饰及涂层；连接路线；净质量及质量测定方法；制造地域及技术；批次及时间范围；包装纳入状态 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明全部必需限定信息。缺失任一限定信息即视为参考流定义不完整。
+
+产品及交付条件　输出行 `finished_frame_part` 为定量参考并等于 1 kg
+
+计量口径　1 kg 净质量
 
 ## 4. 计量与单位规则
 
@@ -103,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：净领用质量减去经核实未改变板材坯料退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_stock`
@@ -117,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：净领用质量减去经核实未改变钢丝坯料退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_stock`
@@ -131,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次并按 `electricity_energy` 换算的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity`
@@ -145,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的实测补充水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -159,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于该批次的配槽和补加物中无水氢氧化钠质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_bath_chemicals`
@@ -173,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除经核实退回量后的涂装工序清漆净领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_material`
@@ -195,7 +199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入最终检验和包装的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_transfer`
@@ -211,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景制造过程的实测边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_measurements`
@@ -225,7 +229,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除经核实内部回用量后离开前景过程的不锈钢废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_measurements`
@@ -239,7 +243,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入场内或场外处理的废水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -255,7 +259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据采集的场址测量或涂装记录计算直接排放到空气的 NMVOC 质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -269,7 +273,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据采集的测量值计算末端控制后直接排放到空气的 PM2.5 质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -289,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入最终检验和包装的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_transfer`
@@ -303,7 +307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：随该批次发运的瓦楞纸箱实测质量或由件数换算的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -320,12 +324,14 @@ sync_with: pcr.en-US.md
 
 这是最终接收后离开工厂门的参考产品。产品流 UUID 仍未解决，因为已审计的公开候选流表示完整框架或完整眼镜，而不是组件零件。
 
+产出计量　归一化数据集中恰好 1 kg 合格成品零件净质量。
+
 - 选定流：眼镜或护目镜框架及装配件的零件
 - 流属性/单位：Mass / kg
-- 数量规则：归一化数据集中恰好 1 kg 合格成品零件净质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 合格成品框架或装配件零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_product`
@@ -341,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景过程的最终不合格零件实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格 `finished_frame_part`
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rejects`
@@ -360,22 +366,24 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_stock` | `frame_part_manufacturing` | `cellulose_acetate_sheet`; `stainless_steel_wire` | 采购、领用、退回和库存记录 | 材料身份；成分或牌号；供应商；批次；期初库存；收货；领用；未改变材料退回；期末库存；质量 | 将批次领用和退回与库存变动及生产订单核对 | kg | 每次领用及批次结束 | 完整报告批次及核对周期 | 制造所声明零件的全部生产线 | 净消耗质量等于领用减去未改变材料退回，并与库存核对；按合格产品质量归一化 | 发票；材料证书；校准秤记录；签署的库存核对 |
-| `cp_electricity` | `frame_part_manufacturing` | `electricity` | 电表及生产工时记录 | 电表标识；起止读数；kWh；时间；生产订单；共用负荷；分配驱动量 | 读取专用电表，或用所声明因果驱动量分配已核对的共用电表 | kWh 和 MJ | 至少每班及批次结束 | 完整批次及共用电表核对周期 | 已纳入制造工序和可归属辅助设备 | 扣除有记录的非生产负荷，分配共用电量，将 kWh 换算为 MJ，并按合格质量归一化 | 电表校准；账单；抄表日志；分配工作表 |
-| `cp_water` | `frame_part_manufacturing` | `process_water` | 水表、储罐或批次配槽记录 | 仪表或容器标识；体积或质量；密度依据；工序；批次；循环；补充量 | 仅计量跨越边界的补充水，并与槽液和漂洗记录核对 | kg 或 m3 | 每批或每日，并在批次结束核对 | 完整报告批次 | 已纳入的清洗、漂洗、冷却、抛光和配槽 | 必要时将体积换算为质量，分配共用水量，并按合格质量归一化 | 仪表或容器校准；批次表；密度记录；核对记录 |
-| `cp_bath_chemicals` | `frame_part_manufacturing` | `sodium_hydroxide` | 配槽、分析、补加、领用和退回记录 | 产品身份；溶液质量；浓度；槽体标识；配槽；补加；退回；批次 | 将领用溶液与槽液记录核对并计算无水化学品质量 | kg 溶液及质量分数 | 每次配槽和补加 | 与报告批次重叠的完整槽液周期 | 用于所声明零件的槽体 | 无水 NaOH 质量等于净溶液质量乘以实测或供应商浓度；共槽时按槽液处理量分配 | 供应商证书；浓度试验；校准秤；槽液日志 |
-| `cp_coating_material` | `frame_part_manufacturing` | `acrylic_varnish` | 涂料领用、退回、配方和施涂记录 | 产品身份；批次；领用质量；退回质量；不挥发分；施涂路线；被涂零件批次 | 称量领用和退回清漆并与涂装工序核对 | kg | 每个涂装批次 | 报告批次对应的完整涂装批次 | 用于所声明零件的涂装线 | 清漆净投入等于领用减去经核实未改变退回量；按合格质量归一化 | 供应商规格；秤校准；批次表；领退核对 |
-| `cp_production_transfer` | `frame_part_manufacturing`; `inspection_packaging` | `unpacked_frame_part_output`; `unpacked_frame_part_input` | 生产订单转移记录 | 零件标识；批次；转移时合格状态；件数；抽样平均质量或直接质量；发送和接收时间 | 直接称量转移量，或按 `count_to_mass` 由件数换算，并核对两个过程 | kg | 每次转移 | 完整报告批次 | 制造与检验包装过程边界 | 汇总转移净质量并核对发送和接收记录 | 校准秤；抽样记录；签署的转移记录；差异调查 |
-| `cp_waste_measurements` | `frame_part_manufacturing` | `cellulose_acetate_offcuts`; `stainless_steel_scrap` | 分类废物容器和转移记录 | 废物身份；材料或牌号；污染；容器皮重和毛重；内部回用；去向；批次 | 每项分类流离开前景过程前称重 | kg | 每次容器转移 | 完整报告批次 | 全部已纳入制造工序 | 扣除经核实内部回用量后按原子流汇总废物净质量，并按合格质量归一化 | 秤校准；照片或标签；转移单；回收商收据 |
-| `cp_wastewater` | `frame_part_manufacturing` | `finishing_wastewater` | 储罐、排放和转移记录 | 来源工序；体积或质量；密度；悬浮物；适用时的溶解金属；处理路线；去向；日期；批次 | 计量进入场内处理、下水道或场外转移的废水，不重复计算循环量 | kg 及浓度单位 | 每次排放或转移 | 完整报告批次及重叠槽液周期 | 已纳入湿法工序 | 换算为质量，以有文件依据的处理量分配共用储罐，并按合格质量归一化 | 仪表或储罐校准；实验室结果；转移联单或排放记录；质量平衡核对 |
-| `cp_air_emissions` | `frame_part_manufacturing` | `nmvoc_to_air`; `pm25_to_air` | 烟道或工作场所排气测试及运行记录，或有文件记录的物料平衡 | 污染物；浓度；气体流量；时长；涂料投入及溶剂分数；捕集和去除效率；运行小时；批次 | 优先使用代表性实测浓度和气体流量；无测量时方可使用有完整记录的涂料或颗粒物质量平衡 | kg 污染物 | 每次代表性测试及每批计算 | 测试代表报告技术，运行时间覆盖完整批次 | 归属于所声明零件的全部排放点 | 按 `calc_air_emissions` 计算污染物质量，核对控制设备及旁路，并按合格质量归一化 | 实验室报告；仪器校准；运行日志；控制设备记录；计算工作表 |
-| `cp_packaging` | `inspection_packaging` | `corrugated_board_boxes` | 包装领用和发运记录 | 纸箱规格；供应商；件数；抽样或直接质量；重复使用次数；批次 | 称量纸箱，或对同一纸箱规格应用 `count_to_mass` | kg | 每个包装批次 | 完整报告批次 | 最终包装工序 | 汇总随产品发运的纸箱，调整有记录的重复使用分配，并按合格质量归一化 | 采购记录；纸箱规格；校准秤；抽样工作表 |
+| `cp_material_stock` | `frame_part_manufacturing` | `cellulose_acetate_sheet`; `stainless_steel_wire` | 采购、领用、退回和库存记录 | 材料身份；成分或牌号；供应商；批次；期初库存；收货；领用；未改变材料退回；期末库存；质量 | 将批次领用和退回与库存变动及生产订单核对。净消耗质量等于领用减去未改变材料退回，并与库存核对；按合格产品质量归一化 | kg | 每次领用及批次结束 | 完整报告批次及核对周期 | 制造所声明零件的全部生产线 | 每 1 kg 参考流 | 发票；材料证书；校准秤记录；签署的库存核对 |
+| `cp_electricity` | `frame_part_manufacturing` | `electricity` | 电表及生产工时记录 | 电表标识；起止读数；kWh；时间；生产订单；共用负荷；分配驱动量 | 读取专用电表，或用所声明因果驱动量分配已核对的共用电表。扣除有记录的非生产负荷，分配共用电量，将 kWh 换算为 MJ，并按合格质量归一化 | kWh 和 MJ | 至少每班及批次结束 | 完整批次及共用电表核对周期 | 已纳入制造工序和可归属辅助设备 | 每 1 kg 参考流 | 电表校准；账单；抄表日志；分配工作表 |
+| `cp_water` | `frame_part_manufacturing` | `process_water` | 水表、储罐或批次配槽记录 | 仪表或容器标识；体积或质量；密度依据；工序；批次；循环；补充量 | 仅计量跨越边界的补充水，并与槽液和漂洗记录核对。必要时将体积换算为质量，分配共用水量，并按合格质量归一化 | kg 或 m3 | 每批或每日，并在批次结束核对 | 完整报告批次 | 已纳入的清洗、漂洗、冷却、抛光和配槽 | 每 1 kg 参考流 | 仪表或容器校准；批次表；密度记录；核对记录 |
+| `cp_bath_chemicals` | `frame_part_manufacturing` | `sodium_hydroxide` | 配槽、分析、补加、领用和退回记录 | 产品身份；溶液质量；浓度；槽体标识；配槽；补加；退回；批次 | 将领用溶液与槽液记录核对并计算无水化学品质量。无水 NaOH 质量等于净溶液质量乘以实测或供应商浓度；共槽时按槽液处理量分配 | kg 溶液及质量分数 | 每次配槽和补加 | 与报告批次重叠的完整槽液周期 | 用于所声明零件的槽体 | 每 1 kg 参考流 | 供应商证书；浓度试验；校准秤；槽液日志 |
+| `cp_coating_material` | `frame_part_manufacturing` | `acrylic_varnish` | 涂料领用、退回、配方和施涂记录 | 产品身份；批次；领用质量；退回质量；不挥发分；施涂路线；被涂零件批次 | 称量领用和退回清漆并与涂装工序核对。清漆净投入等于领用减去经核实未改变退回量；按合格质量归一化 | kg | 每个涂装批次 | 报告批次对应的完整涂装批次 | 用于所声明零件的涂装线 | 每 1 kg 参考流 | 供应商规格；秤校准；批次表；领退核对 |
+| `cp_production_transfer` | `frame_part_manufacturing`; `inspection_packaging` | `unpacked_frame_part_output`; `unpacked_frame_part_input` | 生产订单转移记录 | 零件标识；批次；转移时合格状态；件数；抽样平均质量或直接质量；发送和接收时间 | 直接称量转移量，或按 `count_to_mass` 由件数换算，并核对两个过程。汇总转移净质量并核对发送和接收记录 | kg | 每次转移 | 完整报告批次 | 制造与检验包装过程边界 | 每 1 kg 参考流 | 校准秤；抽样记录；签署的转移记录；差异调查 |
+| `cp_waste_measurements` | `frame_part_manufacturing` | `cellulose_acetate_offcuts`; `stainless_steel_scrap` | 分类废物容器和转移记录 | 废物身份；材料或牌号；污染；容器皮重和毛重；内部回用；去向；批次 | 每项分类流离开前景过程前称重。扣除经核实内部回用量后按原子流汇总废物净质量，并按合格质量归一化 | kg | 每次容器转移 | 完整报告批次 | 全部已纳入制造工序 | 每 1 kg 参考流 | 秤校准；照片或标签；转移单；回收商收据 |
+| `cp_wastewater` | `frame_part_manufacturing` | `finishing_wastewater` | 储罐、排放和转移记录 | 来源工序；体积或质量；密度；悬浮物；适用时的溶解金属；处理路线；去向；日期；批次 | 计量进入场内处理、下水道或场外转移的废水，不重复计算循环量。换算为质量，以有文件依据的处理量分配共用储罐，并按合格质量归一化 | kg 及浓度单位 | 每次排放或转移 | 完整报告批次及重叠槽液周期 | 已纳入湿法工序 | 每 1 kg 参考流 | 仪表或储罐校准；实验室结果；转移联单或排放记录；质量平衡核对 |
+| `cp_air_emissions` | `frame_part_manufacturing` | `nmvoc_to_air`; `pm25_to_air` | 烟道或工作场所排气测试及运行记录，或有文件记录的物料平衡 | 污染物；浓度；气体流量；时长；涂料投入及溶剂分数；捕集和去除效率；运行小时；批次 | 优先使用代表性实测浓度和气体流量；无测量时方可使用有完整记录的涂料或颗粒物质量平衡。按 `calc_air_emissions` 计算污染物质量，核对控制设备及旁路，并按合格质量归一化 | kg 污染物 | 每次代表性测试及每批计算 | 测试代表报告技术，运行时间覆盖完整批次 | 归属于所声明零件的全部排放点 | 每 1 kg 参考流 | 实验室报告；仪器校准；运行日志；控制设备记录；计算工作表 |
+| `cp_packaging` | `inspection_packaging` | `corrugated_board_boxes` | 包装领用和发运记录 | 纸箱规格；供应商；件数；抽样或直接质量；重复使用次数；批次 | 称量纸箱，或对同一纸箱规格应用 `count_to_mass`。汇总随产品发运的纸箱，调整有记录的重复使用分配，并按合格质量归一化 | kg | 每个包装批次 | 完整报告批次 | 最终包装工序 | 每 1 kg 参考流 | 采购记录；纸箱规格；校准秤；抽样工作表 |
 | `cp_finished_product` | `inspection_packaging` | `finished_frame_part` | 最终检验和发运放行记录 | 零件标识；批次；合格件数；净质量；规格；包装皮重；放行状态 | 包装前称量合格零件，或采用经验证的件数转质量换算 | kg | 每个放行批次 | 完整报告批次 | 最终接收边界 | 汇总合格产品净质量；将归一化参考输出设为恰好 1 kg | 校准秤；接收记录；抽样工作表；发运放行 |
-| `cp_rejects` | `inspection_packaging` | `rejected_frame_part` | 检验处置和废物转移记录 | 零件标识；批次；不合格原因；件数；净质量；返工状态；去向 | 称量最终不合格零件，并将返工量与生产记录核对 | kg | 每次处置及批次结束 | 完整报告批次 | 最终检验及关联返工区域 | 仅汇总最终报废质量；排除成功返工；按合格质量归一化 | 检验记录；秤校准；返工核对；转移单 |
+| `cp_rejects` | `inspection_packaging` | `rejected_frame_part` | 检验处置和废物转移记录 | 零件标识；批次；不合格原因；件数；净质量；返工状态；去向 | 称量最终不合格零件，并将返工量与生产记录核对。仅汇总最终报废质量；排除成功返工；按合格质量归一化 | kg | 每次处置及批次结束 | 完整报告批次 | 最终检验及关联返工区域 | 每 1 kg 参考流 | 检验记录；秤校准；返工核对；转移单 |
 
 ### 计算规则
 

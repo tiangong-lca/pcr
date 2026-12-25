@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 包装腰果仁净重，不包括不随产品销售的运输包装 |
 | How well | 符合生产者声明的等级和批次规格，并报告缺陷、水分或调质状态及包装条件 |
 | How long or cycle | 一个可识别的生产批次或生产期；除场内加工和包装所需外，不计入仓储服务时长 |
-| reference_flow_link | `kernel_packing` 的合格包装果仁净输出 |
+| reference_flow_link | `packed_kernel_reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 去壳腰果 `8e888f2c-671c-44bf-8607-1bde41ac66b8` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 果仁形态和等级；批次或生产期标识；接收坚果的原产地和供应商批次可追溯性；果仁释放调质路线；水分或调质状态及测量基准；缺陷和不合格品基准；包装材料和包装规格；真空或保护气氛处理；净重基准；共产品和废物去向 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`kernel_packing` 的合格包装果仁净输出
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至加工批次的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -123,13 +125,15 @@ sync_with: pcr.en-US.md
 
 记录所选调质分支实际跨越边界的电力、燃料、外购热、蒸汽或热油。不同载能体须创建独立清单交换；本归一化行只是紧凑角色模式，绝不授权互斥分支同时发生。
 
+原始记录基准　每 1 kg 分离食用果仁产出。
+
 - 选定流：Site-selected energy carrier, purchased heat, or process utility
 - 流属性/单位：Energy / MJ，同时保留原始 kWh 或燃料单位记录及换算
 - 数量规则：仅分配至已声明调质路线的计量、发票或库存平衡用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 分离食用果仁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 数量范围：有条件的临时筛选范围；仅在路线记录不完整时使用，并在取得路线特定计量或经核对的采购记录时替换
@@ -145,13 +149,15 @@ sync_with: pcr.en-US.md
 
 只有所选分支向浸泡、蒸制、清洗或其他有记录的调质操作供水时才纳入用水。无用水投入的路线将本行记为不适用。
 
+原始记录基准　每 1 kg 分离食用果仁产出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：分配至批次和所选路线的实测或计量用水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 分离食用果仁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 数量范围：有条件的临时筛选范围；仅用于候选期 QA，并在取得路线特定用水测量时替换
@@ -180,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与批次质量平衡核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -202,7 +208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次和接收用途记录的实测发运共产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_disposition`
@@ -226,7 +232,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次和有记录处理目的地记录的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_disposition`
@@ -245,13 +251,15 @@ sync_with: pcr.en-US.md
 
 当燃料或热油系统在场内产生排放时，使用经审查的因子或直接测量分别报告每个基本流。只有前景边界内不发生直接释放时才可省略本模式。
 
+原始记录基准　每 1 kg 分离食用果仁产出。
+
 - 选定流：Pollutant-specific elementary flow selected for the declared route
 - 流属性/单位：Mass / kg
 - 数量规则：实测释放量，或实际燃料用量乘以已披露且经审查的污染物特定因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 分离食用果仁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
 - 数量范围：有条件的临时筛选范围；仅用于标记候选记录，并在取得路线特定测量或经审查因子时替换
@@ -278,7 +286,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与 `separated_kernel_output` 匹配的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -295,13 +303,15 @@ sync_with: pcr.en-US.md
 
 记录干燥或调质、去皮、拣选和分级实际使用的电力、燃料、外购热、压缩空气或其他物料型公用工程。在实施的清单中分开不同载能体。
 
+原始记录基准　每 1 kg 合格分级果仁产出。
+
 - 选定流：Site-selected electricity, energy carrier, purchased heat, or material utility
 - 流属性/单位：能源采用 Energy / MJ；非能源公用工程采用载体特定单位
 - 数量规则：分配至整理批次的计量、发票或库存平衡用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格分级果仁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 数量范围：有条件的临时筛选范围；仅在整理记录不完整时使用，并在取得过程特定计量或经核对的采购记录时替换
@@ -330,7 +340,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分级后的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_and_output_records`
@@ -352,7 +362,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次和接收用途记录的实测发运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_disposition`
@@ -376,7 +386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次和处理目的地记录的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_disposition`
@@ -406,7 +416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入包装的实测质量，并与包装产出和包装阶段损失核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_and_output_records`
@@ -428,7 +438,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各包装层实测领用质量，或件数乘以经核验的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -450,7 +460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按包装产出分配的计量电力和外购气体库存平衡量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -475,12 +485,14 @@ sync_with: pcr.en-US.md
 
 这是经净重核验并依据所声明批次和等级规格放行的参考产品。
 
+产出计量　归一化数据集恰好为 1 kg 合格包装产品净重。
+
 - 选定流：去壳腰果 `8e888f2c-671c-44bf-8607-1bde41ac66b8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化数据集恰好为 1 kg 合格包装产品净重
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-pef-2021-2279`
@@ -505,7 +517,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和处理目的地记录的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装果仁净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_disposition`
@@ -535,12 +547,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `kernel_release_shelling`; `kernel_finishing` | 接收物料、内部转移、果仁、果壳、种皮和不合格品 | 地磅、经校准秤、批次单 | lot_id; route_id; timestamp; gross_mass; tare_mass; net_mass; moisture_or_conditioning_state; destination | 称量每个接收批次和物料转移；核对转移和库存变化 | kg | 每批和每次转移 | 覆盖正常路线运行的代表性生产期 | 每个生产场址和路线 | 按批次和路线合计净质量；归一化前保留期初和期末库存 | 秤校准；签字批次记录；批次可追溯性；核对记录 |
-| `cp_utility_records` | 所有过程 | 电力、燃料、外购热、蒸汽、水、压缩空气、气氛气体 | 分表、发票、罐体或气瓶库存平衡、运行日志 | meter_start; meter_end; purchase_quantity; opening_stock; closing_stock; route_id; operating_hours; allocation_driver | 优先采用路线或产线计量；否则核对采购和库存，并使用披露的因果驱动分配 | 原始单位，另为能源记录 MJ、为质量记录 kg | 每班或每批抄表；每月核对发票和库存 | 与生产产出相同期间，并覆盖正常运行以及重大开停机事件 | 每个场址、路线和包装线 | 期初加采购减期末；分配至路线；单位仅换算一次；归一化至匹配的过程产出 | 仪表校准；发票；换算因子；分配工作表 |
-| `cp_residue_disposition` | 所有过程 | 共产品、内部再用、不合格品、废物和处理路线 | 称量单、发运单、废物联单、内部转移记录 | lot_id; material_type; mass; disposition_class; recipient; treatment; date | 称量每个去向并链接至来源批次或生产期 | kg | 每次发运或内部转移 | 与产品质量平衡相同生产期 | 每个场址和接收路线 | 按材料和互斥去向汇总；与质量平衡核对 | 秤校准；发运或废物文件；接收方证据 |
-| `cp_quality_and_output_records` | `kernel_finishing`; `kernel_packing` | 合格等级、水分或调质状态、缺陷、包装放行和净产出 | 实验室或生产质量记录、包装检查、经校准秤 | lot_id; kernel_form; grade; test_method; sample_plan; moisture_or_conditioning_result; defect_result; pack_size; net_mass; release_status | 按声明规格抽样评价批次；称量放行产出 | kg 及方法特定质量单位 | 每个放行批次 | 数据集期间纳入的所有批次 | 每个场址、等级和包装配置 | 保留批次结果；仅合计放行净质量；无披露不得合并不兼容等级或状态 | 试验方法；抽样记录；仪器校准；放行授权 |
-| `cp_packaging_records` | `kernel_packing` | 初级、次级和运输包装 | 采购或领用记录、物料清单、件数和单件质量试验 | material_id; layer; item_count; unit_mass; issued_mass; returned_mass; pack_output_mass | 称量领用材料，或用计数件数乘以经核验单件质量；核对退料和废料 | kg | 每个包装批次或生产期 | 与包装产出相同期间 | 每种包装配置 | 领用减退料，按材料和包装层分开，归一化至包装净产出 | 供应商规格；单件质量试验；领退料记录 |
-| `cp_direct_emissions` | `kernel_release_shelling` | 路线特定燃烧或工艺设备的场内污染物释放 | 直接测量或排放计算记录 | route_id; fuel_quantity; fuel_property; pollutant; factor; factor_source; control_efficiency; measured_release | 测量每项释放，或使用经审查的污染物特定因子从采集燃料量计算 | kg 每种污染物 | 每个监测期间或燃料批次 | 与路线产出相同期间 | 每个场内排放源 | 分别计算每种污染物；只汇总相同基本流；归一化至分离果仁产出 | 监测报告或燃料记录；因子引用；计算表；控制记录 |
+| `cp_material_mass_balance` | `kernel_release_shelling`; `kernel_finishing` | 接收物料、内部转移、果仁、果壳、种皮和不合格品 | 地磅、经校准秤、批次单 | lot_id; route_id; timestamp; gross_mass; tare_mass; net_mass; moisture_or_conditioning_state; destination | 称量每个接收批次和物料转移；核对转移和库存变化。按批次和路线合计净质量；归一化前保留期初和期末库存 | kg | 每批和每次转移 | 覆盖正常路线运行的代表性生产期 | 每个生产场址和路线 | 每 1 kg 参考流 | 秤校准；签字批次记录；批次可追溯性；核对记录 |
+| `cp_utility_records` | 所有过程 | 电力、燃料、外购热、蒸汽、水、压缩空气、气氛气体 | 分表、发票、罐体或气瓶库存平衡、运行日志 | meter_start; meter_end; purchase_quantity; opening_stock; closing_stock; route_id; operating_hours; allocation_driver | 优先采用路线或产线计量；否则核对采购和库存，并使用披露的因果驱动分配。期初加采购减期末；分配至路线；单位仅换算一次；归一化至匹配的过程产出 | 原始单位，另为能源记录 MJ、为质量记录 kg | 每班或每批抄表；每月核对发票和库存 | 与生产产出相同期间，并覆盖正常运行以及重大开停机事件 | 每个场址、路线和包装线 | 每 1 kg 参考流 | 仪表校准；发票；换算因子；分配工作表 |
+| `cp_residue_disposition` | 所有过程 | 共产品、内部再用、不合格品、废物和处理路线 | 称量单、发运单、废物联单、内部转移记录 | lot_id; material_type; mass; disposition_class; recipient; treatment; date | 称量每个去向并链接至来源批次或生产期。按材料和互斥去向汇总；与质量平衡核对 | kg | 每次发运或内部转移 | 与产品质量平衡相同生产期 | 每个场址和接收路线 | 每 1 kg 参考流 | 秤校准；发运或废物文件；接收方证据 |
+| `cp_quality_and_output_records` | `kernel_finishing`; `kernel_packing` | 合格等级、水分或调质状态、缺陷、包装放行和净产出 | 实验室或生产质量记录、包装检查、经校准秤 | lot_id; kernel_form; grade; test_method; sample_plan; moisture_or_conditioning_result; defect_result; pack_size; net_mass; release_status | 按声明规格抽样评价批次；称量放行产出。保留批次结果；仅合计放行净质量；无披露不得合并不兼容等级或状态 | kg 及方法特定质量单位 | 每个放行批次 | 数据集期间纳入的所有批次 | 每个场址、等级和包装配置 | 每 1 kg 参考流 | 试验方法；抽样记录；仪器校准；放行授权 |
+| `cp_packaging_records` | `kernel_packing` | 初级、次级和运输包装 | 采购或领用记录、物料清单、件数和单件质量试验 | material_id; layer; item_count; unit_mass; issued_mass; returned_mass; pack_output_mass | 称量领用材料，或用计数件数乘以经核验单件质量；核对退料和废料。领用减退料，按材料和包装层分开，归一化至包装净产出 | kg | 每个包装批次或生产期 | 与包装产出相同期间 | 每种包装配置 | 每 1 kg 参考流 | 供应商规格；单件质量试验；领退料记录 |
+| `cp_direct_emissions` | `kernel_release_shelling` | 路线特定燃烧或工艺设备的场内污染物释放 | 直接测量或排放计算记录 | route_id; fuel_quantity; fuel_property; pollutant; factor; factor_source; control_efficiency; measured_release | 测量每项释放，或使用经审查的污染物特定因子从采集燃料量计算。分别计算每种污染物；只汇总相同基本流；归一化至分离果仁产出 | kg 每种污染物 | 每个监测期间或燃料批次 | 与路线产出相同期间 | 每个场内排放源 | 每 1 kg 参考流 | 监测报告或燃料记录；因子引用；计算表；控制记录 |
 
 ### 计算规则
 
@@ -551,6 +563,7 @@ sync_with: pcr.en-US.md
 | `CAL-03` | 路线和包装备选分支 | 保持每个互斥调质或包装分支独立；只有以实测合格产出对路线特定清单加权后方可汇总，绝不得将完整备选清单相加到同一批次 | 路线标识；分支特定投入和产出；合格产出 | 路线特定清单及任何已披露的产量加权汇总 |  |
 | `CAL-04` | 按件计数的包装 | 包装质量 = 领用件数 x 经核验的单件质量，并对退回的未使用包装作调整、单独实测废料 | 件数；单件质量；退料；废料 | 按材料区分的包装投入和包装废物 |  |
 | `CAL-05` | 质量平衡 | 平衡差 = 接收物料投入 - 产品产出 - 共产品产出 - 废物产出 - 有记录的库存变化；调查差值，而不得将无法解释的差值强制归入产品或废物流 | 所有实测物料质量；期初和期末库存 | 已披露的质量平衡核对及未解释差值 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 农场门交付时按接收湿质量计的 1,000 kg |
 | How well | 声明品种或物种、生产地理范围、作季、建植方式、水分管理制度、农场门状态、含水率、杂质基准、干燥或储存状态、秸秆去向及分配方法 |
 | How long or cycle | 从声明的起始条件至农场门交付的一个完整作物周期 |
-| reference_flow_link | 天工精确产品流 UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b` |
+| reference_flow_link | `reference_paddy_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 按接收湿质量计的 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | 其他稻谷（未去壳），UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b` |
 | Reference flow property | 质量，UUID `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | 质量单位组，UUID `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 品种或物种；生产地理范围；作季或年份；建植方式；种植期间及种植前的水分管理制度；有机改良物类型与用量；农场门状态；湿基含水率及测量方法；杂质或异物基准；是否包括干燥或储存；秸秆去向；分配方法 |
 
 构建前景数据包时，必须在数据集元数据、过程注释、参考流注释、产品描述或等效数据包字段中声明 `Required qualifiers` 所列项目。缺少任何必填限定项，均会使该数据包的参考流定义不完整。如声称产品“适宜储存”，还必须具有不高于湿基 14% 的实测含水率，并披露干燥时点和储存状态；14% 不得作为所有农场门稻谷的通用含水率默认值。
+
+产品及交付条件　天工精确产品流 UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b`
+
+计量口径　按接收湿质量计的 1,000 kg
 
 ## 4. 测量与单位规则
 
@@ -101,13 +105,15 @@ sync_with: pcr.en-US.md
 
 记录投入本作物的种子，并区分外购种与自留种，避免重复计量。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: Rice Seeds，UUID `14c42414-b19b-47c4-863f-1b86b50ff6bf`
 - Flow property / unit: 质量 / kg，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: 作物周期内实际施用的前景质量，归一化至参考输出
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_material_inputs`
 - Sources: `fao-rice-production-guidelines`
@@ -116,13 +122,15 @@ sync_with: pcr.en-US.md
 
 记录输送至田间的水，不将降雨计作灌溉投入。保留测量点和换算假设。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: Natural water used for irrigation，UUID `4ad684b1-8e85-4dee-8d9c-55d1fa2d4432`
 - Flow property / unit: 质量 / kg，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: 本作物周期计量或计算的田间供水量；体积换算须披露密度假设
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集记录计算（`calculated_from_collection`）
 - Collection protocol: `cp_water_management`
 - Sources: `irri-alternate-wetting-drying`; `ipcc-2019-cropland-rice`
@@ -131,13 +139,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种商业矿质肥料、有机改良物、石灰与尿素。解析与实际产品匹配的天工产品流；不规定通用 UUID。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: 数据集特定的肥料或改良物产品流；构建时解析
 - Flow property / unit: 质量 / kg 产品，相关时另记 kg 养分
 - Amount rule: 按产品记录实际施用质量、养分含量、施用日期和方法
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_material_inputs`
 - Sources: `ipcc-2019-managed-soils`; `fao-rice-production-guidelines`
@@ -146,13 +156,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种除草剂、杀虫剂、杀菌剂或其他植保产品，并说明数值是制剂量还是活性成分量。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: 数据集特定产品流；构建时解析
 - Flow property / unit: 质量 / 明确标识的 kg 制剂或 kg 活性成分
 - Amount rule: 按产品、活性物质、日期与施用方法记录前景施用量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_material_inputs`
 - Sources: `fao-rice-production-guidelines`
@@ -161,13 +173,15 @@ sync_with: pcr.en-US.md
 
 记录拖拉机、水泵、收割机、干燥机及其他纳入的农场内作业所消耗的柴油。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: Diesel oil，UUID `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: 质量 / kg，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: 归属于本作物周期的前景燃料消耗；如由体积换算，披露密度
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_energy_operations`
 - Sources: `fao-rice-production-guidelines`
@@ -176,13 +190,15 @@ sync_with: pcr.en-US.md
 
 记录灌溉抽水、干燥、储存和其他纳入作业的电表用电。构建时解析地理、电压和市场匹配的天工电力流；已调查候选流的属性和适用性不满足本 PCR 要求，不能作为默认值。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: 数据集特定电力流；构建时解析
 - Flow property / unit: 能量 / 与所选流一致的 kWh 或 MJ
 - Amount rule: 分配至本作物周期和纳入作业的实测用电量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_energy_operations`
 - Sources: `fao-rice-production-guidelines`; `fao-rice-postharvest-operations`
@@ -197,12 +213,14 @@ sync_with: pcr.en-US.md
 
 使用天工中适合具体地点的基本流记录种植面积及适用的土地占用或转化。不规定通用土地利用 UUID。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: 地点与土地类别特定的基本流；构建时解析
 - Flow property / unit: 面积或面积时间 / 所选流要求的 ha、m2 或 m2·a
 - Amount rule: 归属于本作物周期的前景面积；相关时记录此前土地利用状态与转化时点
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_crop_identity_yield`
@@ -216,12 +234,14 @@ sync_with: pcr.en-US.md
 
 这是定量参考输出。记录交付时的按接收湿质量及实测含水率。
 
+产出计量　先记录未归一化的作物周期输出，再将按接收湿质量的输出归一化至 1,000 kg。原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: 其他稻谷（未去壳），UUID `bdbb913b-620c-42a0-baf6-c5802a2b6c4b`
-- Flow property / unit: 质量 / kg，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: 先记录未归一化的作物周期输出，再将按接收湿质量的输出归一化至 1,000 kg
+- Flow property / unit: 质量，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集记录计算（`calculated_from_collection`）
 - Collection protocol: `cp_crop_identity_yield`
@@ -231,13 +251,15 @@ sync_with: pcr.en-US.md
 
 仅当秸秆作为饲料级产品离开前景系统时纳入。若去向或等级不同，应解析实际产品流或废物流。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: Straw，UUID `b1dd1313-1bc0-4baf-8cfb-50e8ea2a307c`，仅在饲料级外售时适用
 - Flow property / unit: 质量 / kg 干物质，并记录水分
 - Amount rule: 使用实测含水率将实测外售质量换算为干物质
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集记录计算（`calculated_from_collection`）
 - Collection protocol: `cp_residue_management`
 - Sources: `ipcc-2019-managed-soils`
@@ -248,13 +270,15 @@ sync_with: pcr.en-US.md
 
 按实际去向和废物状态记录作为废物离开系统的淘汰或受损稻谷与残余物；不规定通用 UUID。
 
+原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: 数据集特定废物流；构建时解析
 - Flow property / unit: 质量 / kg，并声明水分或干物质基准
 - Amount rule: 作为废物离开前景边界的实测质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_residue_management`
 - Sources: `fao-rice-postharvest-operations`; `ipcc-2019-managed-soils`
@@ -265,13 +289,15 @@ sync_with: pcr.en-US.md
 
 使用适用的 IPCC 层级以及当地适用的种植期水分管理、种植前水分管理、有机改良物、土壤和品种因子计算稻田甲烷。
 
+计算依据　`calc_rice_methane_ipcc`。原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: Methane, biogenic, to air, unspecified，UUID `fe0acd60-3ddc-11dd-a8e8-0050c2490048`
 - Flow property / unit: 质量 / kg，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: `calc_rice_methane_ipcc`
+- Amount rule: 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 方法公式（`method_formula`）
 - Collection protocol: `cp_water_management`
 - Sources: `ipcc-2019-cropland-rice`
@@ -280,13 +306,15 @@ sync_with: pcr.en-US.md
 
 使用适用的 IPCC 层级和所采集的氮投入及秸秆记录，计算受管理土壤的直接和间接 N2O。
 
+计算依据　`calc_soil_n2o_ipcc`。原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: Nitrous oxide, to air, unspecified，UUID `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: 质量 / kg，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: `calc_soil_n2o_ipcc`
+- Amount rule: 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 方法公式（`method_formula`）
 - Collection protocol: `cp_material_inputs`
 - Sources: `ipcc-2019-managed-soils`
@@ -295,13 +323,15 @@ sync_with: pcr.en-US.md
 
 在使用石灰或尿素时计算其释放的 CO2。燃料燃烧排放属于适用的燃料使用建模路径，不得重复计算。
 
+计算依据　`calc_lime_urea_co2_ipcc`。原始记录基准　1,000 kg 参考稻谷。
+
 - Selected flow: Carbon dioxide, fossil, to air, unspecified，UUID `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: 质量 / kg，UUID `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 UUID `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: `calc_lime_urea_co2_ipcc`
+- Amount rule: 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 1,000 kg 参考稻谷
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 方法公式（`method_formula`）
 - Collection protocol: `cp_material_inputs`
 - Sources: `ipcc-2019-managed-soils`
@@ -322,11 +352,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_crop_identity_yield` | `paddy_cultivation_and_farm_gate_handoff` | 作物身份、面积、日期、输出、土地 | 田间与收获记录 | 品种/物种；田块 ID；地理；面积；建植方式；播种/移栽与收获日期；收获湿质量；含水率；杂质；损失 | 田间日志、经校准秤、含水率仪及地理空间或地籍记录 | ha；day；kg；湿基 % | 每田块、每作物周期 | 完整作物周期 | 每个纳入农场或田块分层 | 保留田块分层后汇总质量和面积；报告加权水分方法 | 仪器 ID、校准、田间日志、地磅或秤票 |
-| `cp_material_inputs` | `paddy_cultivation_and_farm_gate_handoff` | 种子、肥料、改良物、植保品 | 采购与施用记录 | 产品；供应商；数量；养分或活性成分；施用日期；方法；田块；自留种状态 | 发票、施用日志与库存核对 | kg 产品；kg 养分或活性成分 | 每次施用 | 完整作物周期 | 每个纳入农场或田块分层 | 按精确产品和田块汇总；不得混合产品质量与养分或活性成分质量 | 发票、标签、施用日志、库存记录 |
-| `cp_water_management` | `paddy_cultivation_and_farm_gate_handoff` | 灌溉与甲烷控制 | 仪表、水泵与田间水分记录 | 供水量；水源；泵送能源；淹水/排水日期；水深；种植前制度；有机改良物；种植期 | 仪表或校准泵记录与田间观察；声称 AWD 时使用水位管 | m3 或 kg；day；cm | 每次灌溉和制度变化 | 种植前及完整作物周期 | 每个纳入田块或水分管理分层 | 汇总供水量；为甲烷计算保留制度-天数分层 | 仪表校准、泵曲线、田间日志、AWD 水位管观察 |
-| `cp_energy_operations` | `paddy_cultivation_and_farm_gate_handoff` | 燃料、电力、机械、干燥 | 仪表、采购与运行小时记录 | 燃料类型和数量；电力；设备；小时；作业；干燥负荷；分配键 | 仪表、发票、燃料日志及设备小时记录 | kg、L、kWh、MJ、h | 每次作业或账期 | 完整作物周期及纳入的储存期 | 每个农场和共用设施 | 以有记录的物理驱动因子分配共用量；披露换算因子 | 发票、仪表读数、设备日志、校准或密度来源 |
-| `cp_residue_management` | `paddy_cultivation_and_farm_gate_handoff` | 秸秆、残余物、淘汰物 | 质量与去向记录 | 残余物类型；鲜质量；水分；干质量；留田/翻埋/焚烧/外运去向；买方或废物去向 | 秤量或含水率实测的抽样产量比；去向凭证 | kg 鲜物；水分 %；kg 干物质 | 每次收获与移出 | 完整作物周期 | 每个纳入田块或设施 | 按去向与目的地汇总；估算量保持单独标记 | 秤票、抽样记录、销售或废物转移记录 |
+| `cp_crop_identity_yield` | `paddy_cultivation_and_farm_gate_handoff` | 作物身份、面积、日期、输出、土地 | 田间与收获记录 | 品种/物种；田块 ID；地理；面积；建植方式；播种/移栽与收获日期；收获湿质量；含水率；杂质；损失 | 田间日志、经校准秤、含水率仪及地理空间或地籍记录。保留田块分层后汇总质量和面积；报告加权水分方法 | ha；day；kg；湿基 % | 每田块、每作物周期 | 完整作物周期 | 每个纳入农场或田块分层 | 每 1000 kg 参考流 | 仪器 ID、校准、田间日志、地磅或秤票 |
+| `cp_material_inputs` | `paddy_cultivation_and_farm_gate_handoff` | 种子、肥料、改良物、植保品 | 采购与施用记录 | 产品；供应商；数量；养分或活性成分；施用日期；方法；田块；自留种状态 | 发票、施用日志与库存核对。按精确产品和田块汇总；不得混合产品质量与养分或活性成分质量 | kg 产品；kg 养分或活性成分 | 每次施用 | 完整作物周期 | 每个纳入农场或田块分层 | 每 1000 kg 参考流 | 发票、标签、施用日志、库存记录 |
+| `cp_water_management` | `paddy_cultivation_and_farm_gate_handoff` | 灌溉与甲烷控制 | 仪表、水泵与田间水分记录 | 供水量；水源；泵送能源；淹水/排水日期；水深；种植前制度；有机改良物；种植期 | 仪表或校准泵记录与田间观察；声称 AWD 时使用水位管。汇总供水量；为甲烷计算保留制度-天数分层 | m3 或 kg；day；cm | 每次灌溉和制度变化 | 种植前及完整作物周期 | 每个纳入田块或水分管理分层 | 每 1000 kg 参考流 | 仪表校准、泵曲线、田间日志、AWD 水位管观察 |
+| `cp_energy_operations` | `paddy_cultivation_and_farm_gate_handoff` | 燃料、电力、机械、干燥 | 仪表、采购与运行小时记录 | 燃料类型和数量；电力；设备；小时；作业；干燥负荷；分配键 | 仪表、发票、燃料日志及设备小时记录。以有记录的物理驱动因子分配共用量；披露换算因子 | kg、L、kWh、MJ、h | 每次作业或账期 | 完整作物周期及纳入的储存期 | 每个农场和共用设施 | 每 1000 kg 参考流 | 发票、仪表读数、设备日志、校准或密度来源 |
+| `cp_residue_management` | `paddy_cultivation_and_farm_gate_handoff` | 秸秆、残余物、淘汰物 | 质量与去向记录 | 残余物类型；鲜质量；水分；干质量；留田/翻埋/焚烧/外运去向；买方或废物去向 | 秤量或含水率实测的抽样产量比；去向凭证。按去向与目的地汇总；估算量保持单独标记 | kg 鲜物；水分 %；kg 干物质 | 每次收获与移出 | 完整作物周期 | 每个纳入田块或设施 | 每 1000 kg 参考流 | 秤票、抽样记录、销售或废物转移记录 |
 | `cp_postharvest_condition` | `paddy_cultivation_and_farm_gate_handoff` | 清理、干燥、储存、交付 | 批次与设施记录 | 进出质量；干燥前后水分；淘汰物；能源；开始干燥时间；储存时长；交付状态 | 批次秤、含水率仪、干燥机与储存日志 | kg；湿基 %；kWh 或 MJ；day | 每批 | 收获至农场门交付 | 每个纳入农场内设施 | 核对批次质量、水分、淘汰物及参考输出 | 批次日志、仪表读数、校准、交付记录 |
 
 ### 计算规则
@@ -341,6 +371,7 @@ sync_with: pcr.en-US.md
 | `calc_lime_urea_co2_ipcc` | 石灰与尿素 CO2 | 对记录的石灰和尿素施用量使用所选 IPCC 碳排放因子，按方法规定将碳换算为 CO2，并仅归一化一次。 | 石灰和尿素数量及类型；因子 | 每作物周期及每 1,000 kg 稻谷的 kg 化石 CO2 | `ipcc-2019-managed-soils` |
 | `calc_moisture_dry_matter` | 稻谷与生物质 | 干质量 = 湿质量 ×（1 − 湿基水分分数）。不得用干质量替换湿质量参考流。 | 湿质量；湿基水分分数 | kg 干物质 | `fao-rice-postharvest-operations` |
 | `calc_allocation` | 共产品系统 | 将有记录的层级与因子应用于未分配总量；分配系统因子之和必须为一，且质量平衡须核对。 | 未分配清单；产出数量或其他合理驱动因子；因子 | 已分配清单与核对结果 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

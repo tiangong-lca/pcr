@@ -40,7 +40,7 @@ A producer shall declare the exact strap-body material and grade, construction r
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Watch straps, except of metal `19a79c1e-d7a4-422d-b754-47ea82969f9f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,13 +98,15 @@ For a leather route, tanning and finishing of hides are upstream. Do not insert 
 
 Record finished bovine leather entering cutting or skiving for a leather-body route; tanning and leather finishing before receipt remain upstream.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Finished bovine leather
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net stock issue attributable to the batch after verified returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`; `jrc-tanning-hides-skins-bref-2013`
@@ -113,13 +115,15 @@ Record finished bovine leather entering cutting or skiving for a leather-body ro
 
 Record the single declared silicone rubber compound entering moulding when the strap body uses this route.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Silicone rubber compound
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net batch issue from supplier-labelled containers after verified returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -128,13 +132,15 @@ Record the single declared silicone rubber compound entering moulding when the s
 
 Record the declared thermoplastic polyurethane grade entering injection moulding when applicable.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Thermoplastic polyurethane granules
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Hopper issue corrected for verified unopened returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -143,13 +149,15 @@ Record the declared thermoplastic polyurethane grade entering injection moulding
 
 Record polyamide 6.6 woven webbing entering cutting and end sealing for a textile-body route.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Polyamide 6.6 woven webbing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Roll issue less verified reusable remainder
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -158,13 +166,15 @@ Record polyamide 6.6 woven webbing entering cutting and end sealing for a textil
 
 Record polyester reinforcement fabric incorporated into a laminated leather or polymer strap body when present in the bill of materials.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Polyester woven reinforcement fabric
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net issued mass incorporated or scrapped in the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -173,13 +183,15 @@ Record polyester reinforcement fabric incorporated into a laminated leather or p
 
 Record one supplier-identified pigment masterbatch used in the declared silicone route; each additional masterbatch requires another atomic row.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Silicone-compatible pigment masterbatch
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed recipe issue attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -188,13 +200,15 @@ Record one supplier-identified pigment masterbatch used in the declared silicone
 
 Record electricity consumed by cutting, skiving, moulding, webbing end sealing and directly attributable auxiliaries.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered consumption; otherwise calculated from documented equipment time and load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -203,13 +217,15 @@ Record electricity consumed by cutting, skiving, moulding, webbing end sealing a
 
 Record make-up cooling water crossing the foreground boundary for a moulding route; do not record recirculated internal water repeatedly.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Process cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -230,13 +246,15 @@ None.
 
 Record the accepted, batch-specific non-metal strap body component transferred to hardware assembly; its exact material grade remains a required qualifier.
 
+Source basis — per conversion batch.
+
 - Selected flow: Converted non-metal watch-strap body component
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per conversion batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -247,13 +265,15 @@ Record the accepted, batch-specific non-metal strap body component transferred t
 
 Record finished-leather pieces that leave the conversion process as waste after reusable pieces are separated.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Finished leather cutting offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed waste by documented disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -262,13 +282,15 @@ Record finished-leather pieces that leave the conversion process as waste after 
 
 Record cured silicone flash, runners and rejected moulded pieces leaving the process as waste.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Cured silicone rubber moulding scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed waste by documented disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -277,13 +299,15 @@ Record cured silicone flash, runners and rejected moulded pieces leaving the pro
 
 Record TPU runners, purge and rejected moulded pieces leaving the process as waste.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Thermoplastic polyurethane moulding scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed waste by documented disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -292,13 +316,15 @@ Record TPU runners, purge and rejected moulded pieces leaving the process as was
 
 Record cut ends and rejected polyamide webbing components leaving the process as waste.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Polyamide 6.6 webbing offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed waste by documented disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -307,13 +333,15 @@ Record cut ends and rejected polyamide webbing components leaving the process as
 
 Record cooling water only when it is discharged across the process boundary rather than retained in a closed loop.
 
+Source basis — per 1 kg accepted converted strap body.
+
 - Selected flow: Spent mould cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted converted strap body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_conversion`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -333,13 +361,15 @@ None.
 
 Record converted strap-body components issued from the preceding process.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Converted non-metal watch-strap body component
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Batch transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -348,13 +378,15 @@ Record converted strap-body components issued from the preceding process.
 
 Record the declared buckle mass when a metal buckle is fitted; the strap body remains non-metal.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Stainless steel watch-strap buckle
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean unit mass for the declared SKU
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -363,13 +395,15 @@ Record the declared buckle mass when a metal buckle is fitted; the strap body re
 
 Record each stainless steel spring bar fitted at the watch interface.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Stainless steel watch spring bar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean unit mass for the declared SKU
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -378,13 +412,15 @@ Record each stainless steel spring bar fitted at the watch interface.
 
 Record the stainless steel tongue fitted to a tang buckle when present.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Stainless steel buckle tongue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean unit mass for the declared SKU
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -393,13 +429,15 @@ Record the stainless steel tongue fitted to a tang buckle when present.
 
 Record silicone keepers fitted to the declared strap.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Silicone rubber watch-strap keeper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean unit mass for the declared SKU
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -408,13 +446,15 @@ Record silicone keepers fitted to the declared strap.
 
 Record polyester thread consumed in stitching strap layers or reinforcements.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net spool issue or stitch-length calculation supported by measured thread mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -423,13 +463,15 @@ Record polyester thread consumed in stitching strap layers or reinforcements.
 
 Record one supplier-identified waterborne polyurethane adhesive used to laminate or secure components.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Waterborne polyurethane adhesive
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed or stock-reconciled adhesive issue attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -438,13 +480,15 @@ Record one supplier-identified waterborne polyurethane adhesive used to laminate
 
 Record electricity consumed by sewing, pressing, hole punching and directly attributable assembly equipment.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered consumption; otherwise calculated from documented equipment time and load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -465,13 +509,15 @@ None.
 
 Record accepted assembled straps transferred to finishing or quality control before removable packaging.
 
+Source basis — per assembly batch.
+
 - Selected flow: Assembled non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -482,13 +528,15 @@ Record accepted assembled straps transferred to finishing or quality control bef
 
 Record cut thread ends and unusable spool remnants leaving assembly as waste.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Waste polyester sewing thread
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed batch waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -497,13 +545,15 @@ Record cut thread ends and unusable spool remnants leaving assembly as waste.
 
 Record cured excess adhesive and contaminated adhesive residue leaving assembly as waste.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Cured polyurethane adhesive waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed waste container change corrected for tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -512,13 +562,15 @@ Record cured excess adhesive and contaminated adhesive residue leaving assembly 
 
 Record assemblies rejected before finishing and not reworked within the same batch.
 
+Source basis — per 1 kg accepted assembled strap.
+
 - Selected flow: Rejected non-metal watch-strap assembly
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed rejected assemblies by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted assembled strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hardware_assembly`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -538,13 +590,15 @@ None.
 
 Record assembled straps entering surface finishing or cleaning.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Assembled non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Batch transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -553,13 +607,15 @@ Record assembled straps entering surface finishing or cleaning.
 
 Record one supplier-identified waterborne polyurethane edge coating for a leather route; additional coatings require separate atomic rows.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Waterborne polyurethane leather edge coating
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed coating issue less verified return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -568,13 +624,15 @@ Record one supplier-identified waterborne polyurethane edge coating for a leathe
 
 Record isopropyl alcohol issued for wipe cleaning when used.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Isopropyl alcohol
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Stock issue less verified return and captured residual
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -583,13 +641,15 @@ Record isopropyl alcohol issued for wipe cleaning when used.
 
 Record water crossing the boundary for aqueous cleaning or coating preparation.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or batch-recipe water attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -598,13 +658,15 @@ Record water crossing the boundary for aqueous cleaning or coating preparation.
 
 Record cotton cloth issued for surface wiping.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Cotton cleaning cloth
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean dry cloth mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -613,13 +675,15 @@ Record cotton cloth issued for surface wiping.
 
 Record electricity used by coating, ventilation, cleaning and electric drying equipment.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered consumption; otherwise calculated from documented equipment time and load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -628,13 +692,15 @@ Record electricity used by coating, ventilation, cleaning and electric drying eq
 
 Record purchased hot water as a separate utility only when it crosses the site boundary for finishing.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered thermal energy attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -643,13 +709,15 @@ Record purchased hot water as a separate utility only when it crosses the site b
 
 Record natural gas consumed by on-site direct-fired drying as a separate fuel input.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered fuel energy on a declared lower-heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -670,13 +738,15 @@ None.
 
 Record accepted finished straps transferred to quality control before removable packaging.
 
+Source basis — per finishing batch.
+
 - Selected flow: Finished non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -687,13 +757,15 @@ Record accepted finished straps transferred to quality control before removable 
 
 Record unused or contaminated edge coating leaving the process as waste.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Waste waterborne polyurethane edge coating
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed waste container change corrected for tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -702,13 +774,15 @@ Record unused or contaminated edge coating leaving the process as waste.
 
 Record used cotton wiping cloth leaving the process as waste without combining it with solvent residue.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Used cotton cleaning cloth
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean used-cloth mass or direct weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -717,13 +791,15 @@ Record used cotton wiping cloth leaving the process as waste without combining i
 
 Record aqueous cleaning or coating wastewater discharged to on-site or external treatment.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Watch-strap finishing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or batch water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -734,13 +810,15 @@ Record aqueous cleaning or coating wastewater discharged to on-site or external 
 
 Calculate uncaptured isopropanol released directly to air; do not combine it with other volatile organic compounds.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Isopropyl alcohol to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Issued isopropanol minus returned solvent, solvent in collected waste and captured solvent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`
@@ -749,13 +827,15 @@ Calculate uncaptured isopropanol released directly to air; do not combine it wit
 
 Calculate direct fossil carbon dioxide from foreground natural-gas combustion when direct-fired drying is used.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Foreground natural-gas record multiplied by the documented site or supplier combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`
@@ -764,13 +844,15 @@ Calculate direct fossil carbon dioxide from foreground natural-gas combustion wh
 
 Record or calculate nitrogen oxides from foreground natural-gas combustion as a separate elementary flow.
 
+Source basis — per 1 kg finished strap.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Site monitoring result or foreground fuel record multiplied by a documented equipment-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_finishing`
 - Sources: `ec-pef-method-2021-2279`
@@ -786,13 +868,15 @@ Record or calculate nitrogen oxides from foreground natural-gas combustion as a 
 
 Record straps arriving from the conditional finishing process when that process is included.
 
+Source basis — per 1 kg accepted strap.
+
 - Selected flow: Finished non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Batch transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_control`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -801,13 +885,15 @@ Record straps arriving from the conditional finishing process when that process 
 
 Record assembled straps entering quality control directly when no surface-finishing process is included.
 
+Source basis — per 1 kg accepted strap.
+
 - Selected flow: Assembled non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Batch transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_control`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -816,13 +902,15 @@ Record assembled straps entering quality control directly when no surface-finish
 
 Record electricity consumed by product-specific inspection and test equipment.
 
+Source basis — per 1 kg accepted strap.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered consumption or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_control`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -843,13 +931,15 @@ None.
 
 Record straps released for packaging after the declared dimensional, closure-integrity and appearance criteria are met.
 
+Source basis — per quality-control batch.
+
 - Selected flow: Accepted non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated accepted net mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per quality-control batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_control`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -860,13 +950,15 @@ Record straps released for packaging after the declared dimensional, closure-int
 
 Record failed straps leaving quality control as waste when they are not reworked within the same batch.
 
+Source basis — per 1 kg accepted strap.
+
 - Selected flow: Rejected non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed rejected mass by documented disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_control`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -886,13 +978,15 @@ None.
 
 Record accepted straps transferred from quality control for packing.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Accepted non-metal watch strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Batch transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -901,13 +995,15 @@ Record accepted straps transferred from quality control for packing.
 
 Record one LDPE primary bag applied to the declared product when present.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Low-density polyethylene watch-strap bag
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean empty-bag mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -916,13 +1012,15 @@ Record one LDPE primary bag applied to the declared product when present.
 
 Record one paperboard retail or protective folding carton applied to the declared product when present.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Paperboard watch-strap folding carton
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean empty-carton mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -931,13 +1029,15 @@ Record one paperboard retail or protective folding carton applied to the declare
 
 Record the printed paper instruction or identification insert packed with the strap.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Printed paper watch-strap insert
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean insert mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -946,13 +1046,15 @@ Record the printed paper instruction or identification insert packed with the st
 
 Record the share of corrugated shipping cartons attributable to the packed batch.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Corrugated paperboard shipping carton
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Empty-carton mass allocated by packed item count or verified occupied mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -961,13 +1063,15 @@ Record the share of corrugated shipping cartons attributable to the packed batch
 
 Record water-activated paper tape consumed in closing distribution cartons.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Water-activated paper packaging tape
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Issued roll mass less verified remainder
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -976,13 +1080,15 @@ Record water-activated paper tape consumed in closing distribution cartons.
 
 Record electricity consumed by product-specific sealing, labelling and packing equipment.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered consumption or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1003,13 +1109,15 @@ None.
 
 Record the released product output at the factory gate on a net strap-mass basis; removable packaging mass is excluded.
 
+Output measurement — Calibrated net mass normalized to the 1 kg reference amount. Source basis — per packaging batch.
+
 - Selected flow: Watch straps, except of metal `19a79c1e-d7a4-422d-b754-47ea82969f9f`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Calibrated net mass normalized to the 1 kg reference amount
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per packaging batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1020,13 +1128,15 @@ Record the released product output at the factory gate on a net strap-mass basis
 
 Record damaged cartons and inserts leaving packaging as a single paperboard waste exchange.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Waste paperboard packaging
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed batch waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1035,13 +1145,15 @@ Record damaged cartons and inserts leaving packaging as a single paperboard wast
 
 Record damaged LDPE bags and film trim leaving packaging as waste.
 
+Source basis — per 1 kg net finished strap.
+
 - Selected flow: Waste low-density polyethylene film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed batch waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net finished strap
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1066,11 +1178,11 @@ None.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_body_conversion` | `p_body_conversion` | Strap-body materials, utilities, accepted components and route-specific wastes | Batch issue, meter, production and waste records | batch_id; SKU; material grade; issued and returned mass; item count; machine; meter start/end; accepted mass; waste mass and disposition | Calibrated scales, stock reconciliation, sub-meter or documented equipment-time calculation, and batch genealogy | kg; kWh; m3 | Every batch | Representative production period, normally 12 consecutive months or the full shorter campaign | All controlled body-conversion lines | Sum each atomic exchange and normalize by accepted converted-body mass | Calibration records; supplier labels; batch tickets; meters; waste tickets; signed reconciliation |
-| `cp_hardware_assembly` | `p_hardware_assembly` | Body components, hardware, joining materials, electricity, assembled output and wastes | Bill of materials, batch issue, count, meter and reject records | batch_id; SKU; component type; count; mean unit mass; adhesive issue; thread issue; meter start/end; accepted and rejected mass | BoM reconciliation, calibrated weighing, verified component counts and sub-metering or equipment-time calculation | kg; count; kWh | Every batch | Same period as reference production | All controlled assembly lines | Convert counts to mass, sum each named flow and normalize by accepted assembly mass | Approved BoM; sample-weighing record; batch traveller; meter and reject records |
-| `cp_surface_finishing` | `p_surface_finishing` | Coating, solvent, water, utilities, finished output, wastes and direct emissions | Recipe, stock, meter, waste, capture and emissions records | batch_id; coating issue/return; solvent issue/return; water; electricity; hot water; natural gas; captured solvent; waste mass; discharge; emission factor | Calibrated issue weighing, meters, waste records and documented mass-balance or monitored-emission calculation | kg; kWh; MJ; m3 | Every batch and each relevant emission period | Same period as reference production | All controlled finishing and direct-fired drying equipment | Normalize each atomic input, waste and emission by finished mass | Recipe approval; SDS; calibration; meter; waste manifest; monitoring or factor record |
-| `cp_quality_control` | `p_quality_control` | Incoming straps, electricity, accepted output and rejects | Batch transfer, test, inspection, meter and reject records | batch_id; SKU; route; input mass; test plan; result; accepted mass; rejected mass; disposition; electricity | Calibrated weighing, controlled inspection and testing, and sub-meter or equipment-time calculation | kg; kWh | Every batch | Same period as reference production | All final-release stations | Sum accepted and rejected mass by batch; normalize by accepted net mass | Test plan; inspection log; calibration; release and disposition approval |
-| `cp_packaging` | `p_packaging` | Accepted straps, individual packaging components, electricity, reference output and packaging waste | Packaging specification, count, issue, weighing, meter and waste records | batch_id; SKU; accepted strap mass; packaging SKU; count; unit mass; electricity; damaged package mass; packed quantity | Approved packaging BoM, component sampling, calibrated scales and meter or equipment-time calculation | kg; count; kWh | Every batch | Same period as reference production | All packing lines for the declared product | Convert each package count to mass and normalize inputs and wastes by net strap mass | Packaging specification; supplier records; sample weights; meter; waste ticket |
+| `cp_body_conversion` | `p_body_conversion` | Strap-body materials, utilities, accepted components and route-specific wastes | Batch issue, meter, production and waste records | batch_id; SKU; material grade; issued and returned mass; item count; machine; meter start/end; accepted mass; waste mass and disposition | Calibrated scales, stock reconciliation, sub-meter or documented equipment-time calculation, and batch genealogy. Sum each atomic exchange and normalize by accepted converted-body mass | kg; kWh; m3 | Every batch | Representative production period, normally 12 consecutive months or the full shorter campaign | All controlled body-conversion lines | per 1 kg reference flow | Calibration records; supplier labels; batch tickets; meters; waste tickets; signed reconciliation |
+| `cp_hardware_assembly` | `p_hardware_assembly` | Body components, hardware, joining materials, electricity, assembled output and wastes | Bill of materials, batch issue, count, meter and reject records | batch_id; SKU; component type; count; mean unit mass; adhesive issue; thread issue; meter start/end; accepted and rejected mass | BoM reconciliation, calibrated weighing, verified component counts and sub-metering or equipment-time calculation. Convert counts to mass, sum each named flow and normalize by accepted assembly mass | kg; count; kWh | Every batch | Same period as reference production | All controlled assembly lines | per 1 kg reference flow | Approved BoM; sample-weighing record; batch traveller; meter and reject records |
+| `cp_surface_finishing` | `p_surface_finishing` | Coating, solvent, water, utilities, finished output, wastes and direct emissions | Recipe, stock, meter, waste, capture and emissions records | batch_id; coating issue/return; solvent issue/return; water; electricity; hot water; natural gas; captured solvent; waste mass; discharge; emission factor | Calibrated issue weighing, meters, waste records and documented mass-balance or monitored-emission calculation. Normalize each atomic input, waste and emission by finished mass | kg; kWh; MJ; m3 | Every batch and each relevant emission period | Same period as reference production | All controlled finishing and direct-fired drying equipment | per 1 kg reference flow | Recipe approval; SDS; calibration; meter; waste manifest; monitoring or factor record |
+| `cp_quality_control` | `p_quality_control` | Incoming straps, electricity, accepted output and rejects | Batch transfer, test, inspection, meter and reject records | batch_id; SKU; route; input mass; test plan; result; accepted mass; rejected mass; disposition; electricity | Calibrated weighing, controlled inspection and testing, and sub-meter or equipment-time calculation. Sum accepted and rejected mass by batch; normalize by accepted net mass | kg; kWh | Every batch | Same period as reference production | All final-release stations | per 1 kg reference flow | Test plan; inspection log; calibration; release and disposition approval |
+| `cp_packaging` | `p_packaging` | Accepted straps, individual packaging components, electricity, reference output and packaging waste | Packaging specification, count, issue, weighing, meter and waste records | batch_id; SKU; accepted strap mass; packaging SKU; count; unit mass; electricity; damaged package mass; packed quantity | Approved packaging BoM, component sampling, calibrated scales and meter or equipment-time calculation. Convert each package count to mass and normalize inputs and wastes by net strap mass | kg; count; kWh | Every batch | Same period as reference production | All packing lines for the declared product | per 1 kg reference flow | Packaging specification; supplier records; sample weights; meter; waste ticket |
 
 ### Calculation Rules
 
@@ -1083,6 +1195,7 @@ None.
 | `calc_isopropanol_air` | Finishing solvent | Isopropanol issued − returned isopropanol − isopropanol retained in collected waste − captured isopropanol | stock and waste records; capture record | kg isopropanol to air | `ec-pef-method-2021-2279` |
 | `calc_direct_combustion` | Direct-fired drying | Multiply foreground natural-gas energy by the documented site-, supplier- or equipment-specific factor separately for each emission | natural-gas energy; factor identity and unit | kg named elementary emission | `ec-pef-method-2021-2279` |
 | `calc_packaging_mass` | Packaging | Sum each packaging SKU count × its measured empty unit mass; allocate shared shippers by documented packed-item or occupied-mass basis | counts; unit masses; allocation driver | kg by packaging material | `ec-apparel-footwear-pefcr-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

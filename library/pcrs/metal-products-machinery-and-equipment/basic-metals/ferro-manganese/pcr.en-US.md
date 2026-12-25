@@ -35,11 +35,11 @@ Silico-manganese, manganese metal, spiegeleisen, manganese ore or sinter sold as
 | How much | 1 kg net mass of saleable ferro-manganese at the producing plant gate |
 | How well | Meets the declared carbon grade, manganese content, impurity limits, and particle-size specification |
 | How long or cycle | One production reporting period ending when the accepted solid product is ready for dispatch |
-| reference_flow_link | Exactly 1 kg of the declared reference product flow represents the functional unit |
+| reference_flow_link | `reference_ferromanganese` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Ferromanganese `2f5d9ece-fe82-4e6d-a12d-47366582ec48` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Silico-manganese, manganese metal, spiegeleisen, manganese ore or sinter sold as
 | Required qualifiers | carbon grade; manganese content; impurity specification; particle-size range; product state; smelting route; refining route or none; furnace enclosure; production site and geography; reporting period; slag destination; recovered-gas destination |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Exactly 1 kg of the declared reference product flow represents the functional unit
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record manganese-bearing ore fines entering on-site agglomeration or sintering, 
 - Amount rule: measured as-received mass entering preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
@@ -116,7 +118,7 @@ Include coke breeze only when it is consumed as sinter fuel.
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
@@ -131,7 +133,7 @@ Include limestone charged as a preparation-stage flux separately from smelting f
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
@@ -146,7 +148,7 @@ Include natural gas only when used by the on-site sinter ignition burners.
 - Amount rule: metered gas volume at the supplier's declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
@@ -161,7 +163,7 @@ Record electricity metered to crushing, screening, conveying, mixing, and sinter
 - Amount rule: submetered electricity or allocated equipment-meter electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
@@ -184,7 +186,7 @@ Track the mass of prepared manganese sinter as an internal intermediate and do n
 - Amount rule: measured transfer mass after screening
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_records`
@@ -203,7 +205,7 @@ Record measured particulate matter released after preparation-stage controls; de
 - Amount rule: stack measurement or approved monitored emission calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_emissions`
@@ -224,7 +226,7 @@ Record the manganese-bearing ore or purchased sinter charged to the furnace, wit
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -239,7 +241,7 @@ Record iron-bearing ore added to the furnace burden.
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -254,7 +256,7 @@ Record metallurgical coke charged as a carbonaceous reducing agent.
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -269,7 +271,7 @@ Include low-volatile coal when it is charged as a separate reducing agent.
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -284,7 +286,7 @@ Record limestone charged directly to the smelting furnace.
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -299,7 +301,7 @@ Record dolomite charged directly to the smelting furnace.
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -314,7 +316,7 @@ Record electricity delivered to the submerged electric arc furnace and its direc
 - Amount rule: furnace and auxiliary meter reading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -329,7 +331,7 @@ Record carbonaceous paste consumed in self-baking furnace electrodes.
 - Amount rule: stock-balance consumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smelting_records`
@@ -344,7 +346,7 @@ Record only freshwater or purchased water added to the furnace cooling circuit, 
 - Amount rule: metered makeup-water volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -367,7 +369,7 @@ Measure crude alloy tapped from the reduction furnace before any grade-specific 
 - Amount rule: measured tapped alloy mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -382,7 +384,7 @@ Record slag leaving the smelting process and declare whether it is sold, transfe
 - Amount rule: measured slag mass leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -397,7 +399,7 @@ Include cleaned CO-rich gas as a co-product only when exported from the process 
 - Amount rule: metered exported gas volume multiplied by measured net calorific value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smelting_records`
@@ -414,7 +416,7 @@ Record captured dust only at the point it leaves internal recycling; keep intern
 - Amount rule: measured mass sent to off-site recovery or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smelting_records`
@@ -431,7 +433,7 @@ Record residual carbon monoxide released after combustion, recovery, or flaring,
 - Amount rule: monitored stack amount or engineering calculation from measured gas flow and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smelting_emissions`
@@ -446,7 +448,7 @@ Record controlled stack and quantified fugitive particulate matter separately in
 - Amount rule: monitored or permitted-calculation particulate release after controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smelting_emissions`
@@ -467,7 +469,7 @@ Record the internal crude alloy entering refining; include this row only when th
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
@@ -482,7 +484,7 @@ Include gaseous oxygen only for an oxygen-blown decarburisation route.
 - Amount rule: metered oxygen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
@@ -497,7 +499,7 @@ Include silico-manganese only for a declared silicothermic medium- or low-carbon
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
@@ -512,7 +514,7 @@ Record electricity consumed by the refining furnace, converter auxiliaries, and 
 - Amount rule: submetered electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
@@ -535,7 +537,7 @@ Measure medium- or low-carbon alloy transferred from refining to finishing and r
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
@@ -552,7 +554,7 @@ Record refining slag leaving the route and disclose recycle, sale, recovery, or 
 - Amount rule: measured mass leaving the refining process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
@@ -567,7 +569,7 @@ Record captured refining dust only when it leaves internal recycle for off-site 
 - Amount rule: measured outgoing mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_records`
@@ -584,7 +586,7 @@ Record carbon dioxide released by oxygen decarburisation or refining-energy comb
 - Amount rule: monitored amount or carbon-balance calculation from collected inputs and outputs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refining_emissions`
@@ -599,7 +601,7 @@ Record particulate matter released after the refining fume-control system and de
 - Amount rule: monitored stack amount or approved calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refining_emissions`
@@ -620,7 +622,7 @@ Record crude high-carbon alloy or refined alloy entering casting and sizing as o
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -635,7 +637,7 @@ Record electricity metered to casting-machine auxiliaries, crushing, screening, 
 - Amount rule: submetered electricity or equipment-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -653,12 +655,14 @@ Record electricity metered to casting-machine auxiliaries, crushing, screening, 
 
 This is the accepted solid product matching the declared grade and sizing specification.
 
+Output measurement — exactly 1 kg net accepted product.
+
 - Selected flow: Ferromanganese `2f5d9ece-fe82-4e6d-a12d-47366582ec48`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg net accepted product
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -672,7 +676,7 @@ Track undersize product returned to remelting or reprocessing as an internal loo
 - Amount rule: measured internal return mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -689,7 +693,7 @@ Record captured finishing dust only when it leaves internal recycle for recovery
 - Amount rule: measured outgoing mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -706,7 +710,7 @@ Record particulate matter released after controls from casting, crushing, screen
 - Amount rule: monitored or approved-calculation release after controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable ferro-manganese
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_emissions`
@@ -723,18 +727,20 @@ Record particulate matter released after controls from casting, crushing, screen
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_preparation_records` | `raw_material_preparation` | preparation inputs and sinter output | weighbridge, batch sheet, fuel meter, electricity meter | material id; as-received mass; moisture; Mn grade; fuel quantity; calorific value; electricity; sinter output | reconcile batch records to inventory movements and meters | kg, MJ, kWh | each batch and monthly close | same reporting period as reference product | all on-site preparation lines | sum quantities and normalize to accepted product mass | calibrated scales and meters; batch reconciliation; laboratory grade results |
-| `cp_preparation_emissions` | `raw_material_preparation` | preparation particulate release | stack test or continuous/periodic monitor | gas flow; concentration; operating hours; size fraction; control downtime | calculate pollutant mass from measured flow and concentration | kg | monitoring interval and monthly close | representative operating period within reporting year | every preparation emission point | sum point and quantified fugitive releases by size fraction | calibration certificates; test reports; operating logs |
-| `cp_smelting_records` | `ferromanganese_smelting` | furnace burden, energy, water, alloy, slag, gas, and dust | charge log, tap record, meters, stock balance | material id; mass; grade; electricity; water; gas flow; calorific value; tapped alloy; slag; dust destination | reconcile furnace campaign inputs and outputs | kg, kWh, m3, MJ | each charge or tap and monthly close | complete reporting period | all furnaces producing declared product | mass- and energy-balance aggregation by furnace campaign | calibrated meters; stock reconciliation; laboratory analyses |
-| `cp_smelting_emissions` | `ferromanganese_smelting` | CO and particulate releases | stack and fugitive monitoring | gas flow; CO concentration; particulate concentration; size fraction; operating time; capture status | calculate releases from measured flow, concentration, and time | kg | monitoring interval and monthly close | representative operating states including tapping | all furnace, tapping, and handling emission points | sum only consistent pollutants and compartments | monitoring QA records; control-device and flare logs |
-| `cp_refining_records` | `ferromanganese_refining` | route inputs, alloy, slag, and captured dust | heat sheet, oxygen meter, electricity meter, weigh records | route; input alloy; oxygen; silico-manganese; electricity; output alloy; carbon analysis; slag; dust destination | reconcile each refining heat | kg, Nm3, kWh | each heat and monthly close | all refining campaigns in reporting period | all refining vessels for declared product | aggregate by refining route before product-weighting | calibrated meters; heat sheets; laboratory carbon results |
-| `cp_refining_emissions` | `ferromanganese_refining` | refining CO2 and particulate releases | stack monitoring and carbon balance | gas flow; concentration; operating time; carbon in alloy inputs and outputs; size fraction | monitored release or documented carbon-balance calculation | kg | each campaign or monitoring interval | representative refining period | all refining emission points | aggregate by route and control configuration | stack-test report; carbon analyses; calculation audit trail |
-| `cp_finishing_records` | `casting_and_sizing` | finishing inputs, product, returns, dust, and electricity | casting log, scale tickets, screen records, meter | alloy feed; accepted product; particle size; undersize return; dust destination; electricity | reconcile finishing mass balance | kg, kWh | each batch and monthly close | complete reporting period | all casting and sizing lines | sum accepted output and normalize all rows to its net mass | calibrated scales; sieve or size test; inventory reconciliation |
-| `cp_finishing_emissions` | `casting_and_sizing` | finishing particulate release | stack or workplace extraction monitoring | gas flow; concentration; operating time; size fraction; capture status | calculate release after control | kg | monitoring interval and monthly close | representative casting and sizing period | all finishing emission points | sum releases by consistent size fraction and compartment | monitoring QA records; control-device logs |
+| `cp_preparation_records` | `raw_material_preparation` | preparation inputs and sinter output | weighbridge, batch sheet, fuel meter, electricity meter | material id; as-received mass; moisture; Mn grade; fuel quantity; calorific value; electricity; sinter output | reconcile batch records to inventory movements and meters. sum quantities and normalize to accepted product mass | kg, MJ, kWh | each batch and monthly close | same reporting period as reference product | all on-site preparation lines | per 1 kg reference flow | calibrated scales and meters; batch reconciliation; laboratory grade results |
+| `cp_preparation_emissions` | `raw_material_preparation` | preparation particulate release | stack test or continuous/periodic monitor | gas flow; concentration; operating hours; size fraction; control downtime | calculate pollutant mass from measured flow and concentration. sum point and quantified fugitive releases by size fraction | kg | monitoring interval and monthly close | representative operating period within reporting year | every preparation emission point | per 1 kg reference flow | calibration certificates; test reports; operating logs |
+| `cp_smelting_records` | `ferromanganese_smelting` | furnace burden, energy, water, alloy, slag, gas, and dust | charge log, tap record, meters, stock balance | material id; mass; grade; electricity; water; gas flow; calorific value; tapped alloy; slag; dust destination | reconcile furnace campaign inputs and outputs. mass- and energy-balance aggregation by furnace campaign | kg, kWh, m3, MJ | each charge or tap and monthly close | complete reporting period | all furnaces producing declared product | per 1 kg reference flow | calibrated meters; stock reconciliation; laboratory analyses |
+| `cp_smelting_emissions` | `ferromanganese_smelting` | CO and particulate releases | stack and fugitive monitoring | gas flow; CO concentration; particulate concentration; size fraction; operating time; capture status | calculate releases from measured flow, concentration, and time. sum only consistent pollutants and compartments | kg | monitoring interval and monthly close | representative operating states including tapping | all furnace, tapping, and handling emission points | per 1 kg reference flow | monitoring QA records; control-device and flare logs |
+| `cp_refining_records` | `ferromanganese_refining` | route inputs, alloy, slag, and captured dust | heat sheet, oxygen meter, electricity meter, weigh records | route; input alloy; oxygen; silico-manganese; electricity; output alloy; carbon analysis; slag; dust destination | reconcile each refining heat. aggregate by refining route before product-weighting | kg, Nm3, kWh | each heat and monthly close | all refining campaigns in reporting period | all refining vessels for declared product | per 1 kg reference flow | calibrated meters; heat sheets; laboratory carbon results |
+| `cp_refining_emissions` | `ferromanganese_refining` | refining CO2 and particulate releases | stack monitoring and carbon balance | gas flow; concentration; operating time; carbon in alloy inputs and outputs; size fraction | monitored release or documented carbon-balance calculation. aggregate by route and control configuration | kg | each campaign or monitoring interval | representative refining period | all refining emission points | per 1 kg reference flow | stack-test report; carbon analyses; calculation audit trail |
+| `cp_finishing_records` | `casting_and_sizing` | finishing inputs, product, returns, dust, and electricity | casting log, scale tickets, screen records, meter | alloy feed; accepted product; particle size; undersize return; dust destination; electricity | reconcile finishing mass balance. sum accepted output and normalize all rows to its net mass | kg, kWh | each batch and monthly close | complete reporting period | all casting and sizing lines | per 1 kg reference flow | calibrated scales; sieve or size test; inventory reconciliation |
+| `cp_finishing_emissions` | `casting_and_sizing` | finishing particulate release | stack or workplace extraction monitoring | gas flow; concentration; operating time; size fraction; capture status | calculate release after control. sum releases by consistent size fraction and compartment | kg | monitoring interval and monthly close | representative casting and sizing period | all finishing emission points | per 1 kg reference flow | monitoring QA records; control-device logs |
 
 ### Calculation Rules
 

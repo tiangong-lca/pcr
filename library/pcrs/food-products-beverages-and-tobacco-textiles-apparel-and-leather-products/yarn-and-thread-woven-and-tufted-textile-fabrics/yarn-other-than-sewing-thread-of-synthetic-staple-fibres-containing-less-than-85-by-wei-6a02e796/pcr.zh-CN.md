@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 含人造短纤维重量少85%的纱（缝纫线除外） `914fcc34-ead6-4938-af63-b4ffa94e0a99` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -91,13 +91,15 @@ sync_with: pcr.en-US.md
 
 这是代表性棉/合成纤维路线的单一进料纤维中间产品。其批次组成和领用质量在纺纱厂跨越前景边界。
 
+原始记录基准　每 1 kg 验收合格纱线输出。
+
 - 选定流：棉与化学纤维混合短纤条 `0d57947b-b2f9-4a30-8a2c-7f648fd0ee55`
 - 流属性/单位：Mass / kg
 - 数量规则：按生产批次记录领用纤维条质量，并按验收合格纱线输出归一化；不得采用默认得率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格纱线输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sliver_mass`
 - 来源：`jrc-textiles-bref-2023`
@@ -106,13 +108,15 @@ sync_with: pcr.en-US.md
 
 本卡仅覆盖电机、吸风和络筒设备使用的一个已声明中国用户侧低压电力场景。任何单独建模热处理的电力不得合并到此卡。
 
+原始记录基准　每 1 kg 验收合格纱线输出。
+
 - 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：记录纳入阶段的过程电表电量或有记录的分表分配电量，并按验收合格纱线输出归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格纱线输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022`
@@ -121,13 +125,15 @@ sync_with: pcr.en-US.md
 
 这是施用于短纤维或纺纱设备并可归属于纱线批次的单一润滑剂产品。检索到的 POY 和 FDY 油剂均为长丝纱产品，因此其 Tiangong 身份仍未解析。
 
+原始记录基准　每 1 kg 验收合格纱线输出。
+
 - 选定流：Synthetic ester spinning lubricant
 - 流属性/单位：Mass / kg
 - 数量规则：记录向纳入纺纱阶段发出的润滑剂质量，扣除实测退库量，并按验收合格纱线输出归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格纱线输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lubricant_mass`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022`
@@ -144,12 +150,14 @@ sync_with: pcr.en-US.md
 
 这是络筒并经质量放行后位于纺纱厂门的验收合格参考产品。
 
+产出计量　按已声明回潮基准，在扣除包装皮重和废品后记录净合格纱线质量。
+
 - 选定流：含人造短纤维重量少85%的纱（缝纫线除外） `914fcc34-ead6-4938-af63-b4ffa94e0a99`
 - 流属性/单位：Mass / kg
-- 数量规则：按已声明回潮基准，在扣除包装皮重和废品后记录净合格纱线质量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 验收合格纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass`
@@ -161,13 +169,15 @@ sync_with: pcr.en-US.md
 
 这是从代表性并条、纺纱和络筒路线单独收集的一个松散纤维废物流。其不包括织物废物和通用颗粒物废物。
 
+原始记录基准　每 1 kg 验收合格纱线输出。
+
 - 选定流：Captured polyester-cotton staple fibre waste
 - 流属性/单位：Mass / kg
 - 数量规则：按批次或报告期称量从纳入阶段清除的捕集松散纤维废物，并按验收合格纱线输出归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格纱线输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_waste_mass`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022`
@@ -188,11 +198,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_sliver_mass` | `sliver_to_yarn_spinning` | 混合短纤条投入 | 材料领用和供应商组成记录 | lot_id; issued_mass_kg; returned_mass_kg; polymer; synthetic_fraction; co_fibre; co_fibre_fraction; moisture_basis; supplier | 对账后的仓库领用记录，以及供应商规格或组成检测 | kg | 每个生产批次 | 数据集报告期 | 纳入的纺纱线和产品 | 领用质量减退库质量后求和，再按相同基准的合格纱线质量归一化 | 校准秤记录；批次追踪；组成证书或检测 |
-| `cp_electricity_meter` | `sliver_to_yarn_spinning` | 低压电力投入 | 电表记录 | meter_id; start_reading_kWh; end_reading_kWh; included_equipment; allocation_key; downtime | 优先使用专用电表，否则使用有记录的分表分配 | kWh | 每个电表间隔 | 数据集报告期 | 纳入的并条、粗纱、纺纱、吸风和络筒设备 | 净 kWh 除以同一期间合格纱线质量 | 电表标识；读数照片或导出；分配工作表 |
-| `cp_lubricant_mass` | `sliver_to_yarn_spinning` | 合成酯类纺纱润滑剂投入 | 材料领用记录 | product_name; safety_data_sheet; lot_id; issued_mass_kg; returned_mass_kg | 对账后的领用和退库记录 | kg | 每次领用或每个生产批次 | 数据集报告期 | 纳入的纺纱设备和纱线产品 | 领用质量减退库质量后求和，再按合格纱线质量归一化 | 领用记录；退库记录；安全数据表 |
+| `cp_sliver_mass` | `sliver_to_yarn_spinning` | 混合短纤条投入 | 材料领用和供应商组成记录 | lot_id; issued_mass_kg; returned_mass_kg; polymer; synthetic_fraction; co_fibre; co_fibre_fraction; moisture_basis; supplier | 对账后的仓库领用记录，以及供应商规格或组成检测。领用质量减退库质量后求和，再按相同基准的合格纱线质量归一化 | kg | 每个生产批次 | 数据集报告期 | 纳入的纺纱线和产品 | 每 1 kg 参考流 | 校准秤记录；批次追踪；组成证书或检测 |
+| `cp_electricity_meter` | `sliver_to_yarn_spinning` | 低压电力投入 | 电表记录 | meter_id; start_reading_kWh; end_reading_kWh; included_equipment; allocation_key; downtime | 优先使用专用电表，否则使用有记录的分表分配。净 kWh 除以同一期间合格纱线质量 | kWh | 每个电表间隔 | 数据集报告期 | 纳入的并条、粗纱、纺纱、吸风和络筒设备 | 每 1 kg 参考流 | 电表标识；读数照片或导出；分配工作表 |
+| `cp_lubricant_mass` | `sliver_to_yarn_spinning` | 合成酯类纺纱润滑剂投入 | 材料领用记录 | product_name; safety_data_sheet; lot_id; issued_mass_kg; returned_mass_kg | 对账后的领用和退库记录。领用质量减退库质量后求和，再按合格纱线质量归一化 | kg | 每次领用或每个生产批次 | 数据集报告期 | 纳入的纺纱设备和纱线产品 | 每 1 kg 参考流 | 领用记录；退库记录；安全数据表 |
 | `cp_yarn_mass` | `sliver_to_yarn_spinning` | 合格成品纱线输出 | 生产和质量放行记录 | lot_id; gross_mass_kg; package_tare_kg; rejected_mass_kg; accepted_mass_kg; moisture_basis; yarn_count; twist | 校准秤和质量放行系统 | kg | 每个生产批次 | 数据集报告期 | 纳入的产品和纺纱线 | 在扣除皮重和废品后汇总净合格纱线质量 | 秤校准；质量放行记录；批次追踪 |
-| `cp_fibre_waste_mass` | `sliver_to_yarn_spinning` | 捕集混合纤维废物输出 | 废物称量记录 | lot_or_period; container_gross_mass_kg; container_tare_kg; fibre_composition; destination | 专用标签容器和校准秤 | kg | 每次容器移除 | 数据集报告期 | 纳入的并条、纺纱、吸风和络筒设备 | 汇总净捕集纤维废物并除以匹配期间合格纱线质量 | 秤记录；容器标签；废物转移或再利用记录 |
+| `cp_fibre_waste_mass` | `sliver_to_yarn_spinning` | 捕集混合纤维废物输出 | 废物称量记录 | lot_or_period; container_gross_mass_kg; container_tare_kg; fibre_composition; destination | 专用标签容器和校准秤。汇总净捕集纤维废物并除以匹配期间合格纱线质量 | kg | 每次容器移除 | 数据集报告期 | 纳入的并条、纺纱、吸风和络筒设备 | 每 1 kg 参考流 | 秤记录；容器标签；废物转移或再利用记录 |
 
 ### 计算规则
 
@@ -201,6 +211,7 @@ sync_with: pcr.en-US.md
 | `calc_normalize_inventory` | 每条前景清单行 | 将匹配期间的净流量除以相同回潮基准的合格净纱质量；保留原始数量和期间链接。 | net flow quantity; accepted yarn mass | flow quantity per kg accepted yarn | `eu-textiles-bat-2022` |
 | `calc_material_reconciliation` | 材料投入和输出 | 将净纤维条加净润滑剂与合格纱线加捕集纤维废物进行比较。披露未核对差额；记录显示存在其他材料输出时，增加单独识别的原子流。 | sliver mass; lubricant mass; yarn mass; captured fibre waste mass | material reconciliation and disclosed difference | `eu-textiles-bat-2022` |
 | `calc_synthetic_fraction` | 产品组成 | 使用一个一致基准，将合成短纤维干质量或等效调湿质量除以总纤维质量。 | synthetic staple-fibre mass; total fibre mass | synthetic staple-fibre mass fraction | `unsd-cpc-3-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

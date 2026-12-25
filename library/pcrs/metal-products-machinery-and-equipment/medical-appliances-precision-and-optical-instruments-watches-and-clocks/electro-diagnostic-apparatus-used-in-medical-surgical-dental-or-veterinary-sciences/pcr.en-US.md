@@ -50,11 +50,11 @@ Excluded products are therapeutic electrical or ultrasonic equipment, defibrilla
 | How much | 1 kg net mass of accepted apparatus, excluding tertiary transport packaging and excluding any accessory or consumable not explicitly listed in the configuration |
 | How well | Complete, calibrated, quality-released, and capable of its declared diagnostic or monitoring function; supplied host, probes, accessories, display/computing, power hardware, battery, and packaged consumables are identified separately |
 | How long or cycle | One delivered product mass reference; no service duration or examination count is implied unless a use scenario is declared |
-| reference_flow_link | Reference product output of `final_assembly_calibration_and_packaging`; use-service results shall additionally report examinations or monitoring hours over the declared service life |
+| reference_flow_link | `finished_electrodiagnostic_apparatus` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Electro-diagnostic apparatus, used in medical, surgical, dental or veterinary sciences `81ec0b79-a1f0-4fb0-bc88-e6ac81427ebe` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -62,6 +62,8 @@ Excluded products are therapeutic electrical or ultrasonic equipment, defibrilla
 | Required qualifiers | diagnostic modality; measured physiological phenomenon or imaging mode; human or veterinary use; portable/mobile-cart/fixed installation; host-only/host-with-accessories/integrated-system boundary; included probes, transducers, cables, cuffs, sensor modules, docks, displays, computers, storage and printers; power-supply architecture; battery chemistry, capacity and replacement boundary; consumables boundary; net apparatus mass; production geography and year; use intensity and service life when use is included; patient-contact class and cleaning/disinfection scenario |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Reference product output of `final_assembly_calibration_and_packaging`; use-service results shall additionally report examinations or monitoring hours over the declared service life
 
 ## 4. Measurement and Unit Rules
 
@@ -118,13 +120,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record populated and bare printed circuit boards, semiconductors, connectors, memories, communication modules, and other electronic components entering the declared host or acquisition architecture.
 
+Source basis — per kg accepted electronics, display, computing, storage, and power subassembly.
+
 - Selected flow: Foreground-resolved electronic components and printed circuit assemblies
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier mass records or verified bill-of-material mass by component family
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted electronics, display, computing, storage, and power subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_supplier_mass`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -133,13 +137,15 @@ Record populated and bare printed circuit boards, semiconductors, connectors, me
 
 Record integrated displays, processors, local storage, printers, network modules, and dedicated remote computing hardware only when included in the product configuration.
 
+Source basis — per kg accepted electronics, display, computing, storage, and power subassembly.
+
 - Selected flow: Foreground-resolved display, computing, storage, and communication hardware
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or supplier-declared mass for each included block
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted electronics, display, computing, storage, and power subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_supplier_mass`
 - Sources: `who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`
@@ -148,13 +154,15 @@ Record integrated displays, processors, local storage, printers, network modules
 
 Record internal and external power supplies, chargers, power cables, and installed batteries separately by mass and battery chemistry.
 
+Source basis — per kg accepted electronics, display, computing, storage, and power subassembly.
+
 - Selected flow: Foreground-resolved power supply, charger, cable, and battery inputs
 - Flow property / unit: Mass / kg
 - Amount rule: Measured installed mass by power block and battery chemistry
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted electronics, display, computing, storage, and power subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_supplier_mass`
 - Sources: `who-oxygen-therapy-monitoring-2020`; `eu-batteries-regulation-2023-1542`
@@ -163,13 +171,15 @@ Record internal and external power supplies, chargers, power cables, and install
 
 Record metered electricity, compressed air, process heat, water, and directly used production chemicals for board assembly, soldering, cleaning, inspection, and subassembly testing.
 
+Source basis — per kg accepted electronics, display, computing, storage, and power subassembly.
+
 - Selected flow: Foreground-resolved manufacturing utilities
 - Flow property / unit: Energy, volume, or mass / native metered unit
 - Amount rule: Metered activity allocated to accepted subassembly output using the allocation rules in section 7
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electronics, display, computing, storage, and power subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_activity`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -186,13 +196,15 @@ Record metered electricity, compressed air, process heat, water, and directly us
 
 Record the mass of accepted electronics, display, computing, storage, and power subassembly transferred to final assembly.
 
+Source basis — per electronics subassembly production batch.
+
 - Selected flow: Foreground-specific accepted electronics and power subassembly
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per electronics subassembly production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_scrap_and_rework`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -203,13 +215,15 @@ Record the mass of accepted electronics, display, computing, storage, and power 
 
 Record printed-board scrap, component rejects, soldering residues, spent cleaning materials, and rework losses by treatment route; do not net them against accepted output.
 
+Source basis — per kg accepted electronics, display, computing, storage, and power subassembly.
+
 - Selected flow: Foreground-resolved electronics manufacturing waste by treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or inventory-reconciled waste and reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electronics, display, computing, storage, and power subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_scrap_and_rework`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -226,13 +240,15 @@ Record printed-board scrap, component rejects, soldering residues, spent cleanin
 
 Record polymers, metals, glass, elastomers, fasteners, cables, wheels, carts, docks, wall mounts, and protective parts included in the declared apparatus configuration.
 
+Source basis — per kg accepted enclosure and mechanical subassembly.
+
 - Selected flow: Foreground-resolved enclosure and mechanical materials
 - Flow property / unit: Mass / kg
 - Amount rule: Verified bill-of-material or supplier mass by material family
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted enclosure and mechanical subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_supplier_mass`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -241,13 +257,15 @@ Record polymers, metals, glass, elastomers, fasteners, cables, wheels, carts, do
 
 Record electricity, fuels, water, coatings, adhesives, machining fluids, and other direct activities used for moulding, forming, machining, coating, and mechanical assembly.
 
+Source basis — per kg accepted enclosure and mechanical subassembly.
+
 - Selected flow: Foreground-resolved mechanical fabrication utilities
 - Flow property / unit: Energy, volume, or mass / native metered unit
 - Amount rule: Metered activity allocated to accepted mechanical output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted enclosure and mechanical subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_activity`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -264,13 +282,15 @@ Record electricity, fuels, water, coatings, adhesives, machining fluids, and oth
 
 Record the accepted housing, chassis, cart, dock, mount, and other mechanical configuration transferred to final assembly.
 
+Source basis — per mechanical subassembly production batch.
+
 - Selected flow: Foreground-specific accepted enclosure and mechanical subassembly
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per mechanical subassembly production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_scrap_and_rework`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -281,13 +301,15 @@ Record the accepted housing, chassis, cart, dock, mount, and other mechanical co
 
 Record polymer, metal, glass, cable, coating, and mixed rejects by material and treatment route.
 
+Source basis — per kg accepted enclosure and mechanical subassembly.
+
 - Selected flow: Foreground-resolved mechanical manufacturing waste by treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or inventory-reconciled waste and reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted enclosure and mechanical subassembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_scrap_and_rework`
 - Sources: `kokare-cardiac-monitoring-lca-2021`
@@ -304,13 +326,15 @@ Record polymer, metal, glass, cable, coating, and mixed rejects by material and 
 
 Record the acquisition and signal-conditioning module and all reusable patient interfaces included in the supplied configuration. Distinguish monitoring sensor modules, ECG lead systems, ultrasound transducers, and other electro-diagnostic electrodes or interfaces.
 
+Source basis — per kg accepted modality subassembly and included reusable accessories.
+
 - Selected flow: Foreground-resolved modality modules, probes, transducers, patient cables, cuffs, and reusable accessories
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or supplier-declared mass by separately replaceable module or accessory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted modality subassembly and included reusable accessories
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_accessory_configuration`
 - Sources: `who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`; `eu-mdr-2017-745`
@@ -319,13 +343,15 @@ Record the acquisition and signal-conditioning module and all reusable patient i
 
 Record electricity, water, compressed air, adhesives, encapsulants, coupling materials, and test consumables used for acquisition-module and probe/accessory production.
 
+Source basis — per kg accepted modality subassembly and included reusable accessories.
+
 - Selected flow: Foreground-resolved modality-subassembly manufacturing utilities
 - Flow property / unit: Energy, volume, or mass / native metered unit
 - Amount rule: Metered activity allocated to accepted modality subassembly and accessories
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted modality subassembly and included reusable accessories
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_activity`
 - Sources: `iec-60601-2-37-2024`
@@ -342,13 +368,15 @@ Record electricity, water, compressed air, adhesives, encapsulants, coupling mat
 
 Record accepted acquisition modules and included reusable probes/accessories by modality and replaceable-item identity.
 
+Source basis — per modality-subassembly production batch.
+
 - Selected flow: Foreground-specific accepted modality subassembly and reusable accessories
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted output mass by module and accessory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per modality-subassembly production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_scrap_and_rework`
 - Sources: `who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`
@@ -359,13 +387,15 @@ Record accepted acquisition modules and included reusable probes/accessories by 
 
 Record rejected electronics, cables, probes, transducers, cuffs, sensors, encapsulants, and test items by treatment route.
 
+Source basis — per kg accepted modality subassembly and included reusable accessories.
+
 - Selected flow: Foreground-resolved modality-subassembly waste by treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or inventory-reconciled reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted modality subassembly and included reusable accessories
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_scrap_and_rework`
 - Sources: `who-radiotherapy-equipment-ultrasound-2021`
@@ -387,7 +417,7 @@ Record accepted electronics/power, mechanical, modality, probe/accessory, and se
 - Amount rule: Measured transfer mass reconciled to the configuration bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net accepted finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_mass_balance`
@@ -402,7 +432,7 @@ Record metered electricity and direct materials for assembly, software loading, 
 - Amount rule: Metered batch or line activity allocated to accepted finished apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net accepted finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_activity`
@@ -417,7 +447,7 @@ Record packaging supplied with the apparatus by material and mass. Tertiary dist
 - Amount rule: Measured packaging mass by material and packaging level
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net accepted finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -435,12 +465,14 @@ Record packaging supplied with the apparatus by material and mass. Tertiary dist
 
 Record only quality-released product matching the declared modality and configuration. Host, reusable accessories, installed battery, included delivered consumables, and packaging masses remain traceable below the aggregate.
 
+Output measurement — 1 kg net accepted apparatus.
+
 - Selected flow: Electro-diagnostic apparatus, used in medical, surgical, dental or veterinary sciences `81ec0b79-a1f0-4fb0-bc88-e6ac81427ebe`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net accepted apparatus
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -456,7 +488,7 @@ Record rejected assemblies, replaced test parts, calibration consumables, and pa
 - Amount rule: Weighed or inventory-reconciled waste and reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net accepted finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_mass_balance`
@@ -474,12 +506,14 @@ Record rejected assemblies, replaced test parts, calibration consumables, and pa
 
 Record measured active, idle, standby, charging, and off-mode electricity over the declared annual use and service life. State examinations, monitoring hours, occupancy, power-management settings, and electricity geography.
 
+Source basis — per declared service life and per examination or monitoring-hour; additionally per kg apparatus.
+
 - Selected flow: Geography-specific electricity supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Sum of measured mode power multiplied by mode hours, plus separately measured charging losses when applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared service life and per examination or monitoring-hour; additionally per kg apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_intensity_and_power`
@@ -489,12 +523,14 @@ Record measured active, idle, standby, charging, and off-mode electricity over t
 
 Record replaced probes, cables, cuffs, modules, power supplies, displays, batteries, and other parts over the service life without counting the original installed item twice.
 
+Source basis — per declared service life and per examination or monitoring-hour; additionally per kg apparatus.
+
 - Selected flow: Foreground-resolved replacement parts and batteries
 - Flow property / unit: Mass and count / kg and item
 - Amount rule: Service records multiplied by measured replacement-item mass; batteries remain separated by chemistry
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared service life and per examination or monitoring-hour; additionally per kg apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance_and_battery_records`
@@ -504,12 +540,14 @@ Record replaced probes, cables, cuffs, modules, power supplies, displays, batter
 
 Record modality-specific single-use electrodes, gel, recording media, probe covers, sample lines, wipes, and similar items actually consumed. Keep reusable accessories outside this row.
 
+Source basis — per examination or monitoring-hour over the declared service life; additionally per kg apparatus.
+
 - Selected flow: Foreground-resolved diagnostic consumables by material or product type
 - Flow property / unit: Mass, volume, or count / kg, L, or item
 - Amount rule: Purchasing, issue, or procedure records reconciled to declared examinations or monitoring hours
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per examination or monitoring-hour over the declared service life; additionally per kg apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables_and_reprocessing`
@@ -519,12 +557,14 @@ Record modality-specific single-use electrodes, gel, recording media, probe cove
 
 Record cleaning agents, disinfectants, water, wipes, probe covers, energy, and any sterilization service according to patient-contact class and manufacturer instructions. Distinguish console surfaces, external probes, endocavitary probes, and surgical probes.
 
+Source basis — per examination or monitoring-hour over the declared service life; additionally per kg apparatus.
+
 - Selected flow: Foreground-resolved cleaning, disinfection, and sterilization inputs
 - Flow property / unit: Mass, volume, energy, or count / kg, L, kWh, or item
 - Amount rule: Per-cycle measured or purchasing-reconciled quantity multiplied by documented cycle count
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per examination or monitoring-hour over the declared service life; additionally per kg apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumables_and_reprocessing`
@@ -547,7 +587,7 @@ Report examination count and/or monitoring hours as a complementary service deno
 - Amount rule: Completed examinations or verified monitoring hours over the declared period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared service life and additionally per kg apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_intensity_and_power`
@@ -559,12 +599,14 @@ Report examination count and/or monitoring hours as a complementary service deno
 
 Record infectious and non-infectious fractions, used gel and wipes, probe covers, electrodes, sample lines, recording media, replaced parts, and spent batteries by treatment route.
 
+Source basis — per examination or monitoring-hour over the declared service life; additionally per kg apparatus.
+
 - Selected flow: Foreground-resolved use-stage waste by infection status, material, and treatment route
 - Flow property / unit: Mass and count / kg and item
 - Amount rule: Weighed waste, purchase-to-waste reconciliation, and service records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per examination or monitoring-hour over the declared service life; additionally per kg apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables_and_reprocessing`
@@ -589,7 +631,7 @@ Record retired host, reusable accessories, batteries, remaining consumables, and
 - Amount rule: Measured retired mass by host, accessory, battery chemistry, packaging, and infectious status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per kg apparatus entering end-of-life management
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_records`
@@ -610,7 +652,7 @@ Record measured recovered metals, polymers, glass, circuit-board fractions, reus
 - Amount rule: Weighed recovered output by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per kg apparatus entering end-of-life management
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_records`
@@ -627,7 +669,7 @@ Record hazardous, infectious, mixed, incinerated, and landfilled residuals witho
 - Amount rule: Weighed residual output by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per kg apparatus entering end-of-life management
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_records`
@@ -651,16 +693,16 @@ Record hazardous, infectious, mixed, incinerated, and landfilled residuals witho
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_supplier_mass` | `electronics_display_and_power_subassembly`; `enclosure_and_mechanical_subassembly` | component and material inputs | bill of materials, supplier specification, receiving record, measured mass | part id; supplier; material or component family; quantity; unit mass; included configuration block; battery chemistry and capacity when applicable | Reconcile engineering BOM, procurement records, and measured sample mass for the exact configuration | kg, item, Wh | each design revision and production period | current design and reporting year | all manufacturing sites and material suppliers in scope | Sum quantity multiplied by verified unit mass; retain supplier-specific datasets before normalization | revision-controlled BOM, scale calibration, supplier declaration, sampling record |
-| `cp_manufacturing_activity` | `all_manufacturing_processes` | electricity, fuels, water, compressed air, chemicals, test and calibration activity | meters, invoices, equipment logs, batch travellers | activity type; meter start/end; native unit; batch; accepted output; machine time; test time; allocation driver | Prefer submetering; otherwise reconcile invoices to line logs and documented allocation drivers | native meter unit, h | each batch or at least monthly | representative continuous 12-month period where available | each foreground and material supplier manufacturing site | Allocate by direct measurement, machine time, line time, test duration, or disclosed fallback driver | meter identification, calibration, invoice reconciliation, production log |
-| `cp_output_scrap_and_rework` | `all_subassembly_processes` | accepted output, rejects, scrap, and rework | production and waste records | accepted mass; rejected mass; reworked mass; material; waste code; destination | Weigh outputs and reconcile to batch input and stock change | kg | each batch | same period as manufacturing activity | each manufacturing site | Sum by product, material, and destination; keep rework separate | calibrated scales, waste transfer record, mass-balance sign-off |
-| `cp_accessory_configuration` | `modality_probe_and_accessory_subassembly` | host, probe, transducer, cable, cuff, sensor module, dock, and accessory boundary | configuration BOM and product documentation | modality; installation; host id; accessory id; included/excluded status; unit mass; reusable/single-use status; patient-contact class | Verify supplied configuration against BOM, packing list, and instructions for use | kg, item | each configuration revision | current configuration | all configurations represented by the dataset | Sum included reusable items separately from host; never average across undeclared configurations | signed configuration record, packing list, instructions for use |
-| `cp_final_assembly_mass_balance` | `final_assembly_calibration_and_packaging` | transferred subassemblies, finished product, rejects, and calibration materials | batch traveller, quality-release record, scale record | input masses; net accepted mass; rejected mass; rework; serial or lot; calibration status | Reconcile every released batch to configuration BOM and weighed output | kg | each batch | reporting period | each final assembly site | Divide net accepted batch inventory by net accepted output mass | calibrated scale, quality-release signature, reconciliation report |
-| `cp_packaging_records` | `final_assembly_calibration_and_packaging` | primary, secondary, and tertiary packaging | packaging BOM, supplier record, sample weighing | material; packaging level; unit mass; quantity; recycled content if documented | Measure representative packaging sets and reconcile to purchased quantity | kg | each packaging revision | current packaging design | each packaging configuration | Sum by material and packaging level per net kg apparatus | scale calibration, packaging specification, sample record |
-| `cp_use_intensity_and_power` | `use_maintenance_and_reprocessing` | examination or monitoring service and electricity by mode | plug meter, onboard log, facility meter, scheduling record | active/idle/standby/charging/off power; mode hours; examinations; monitoring hours; annual utilization; service life; geography | Measure representative operation and reconcile mode hours to scheduling or monitoring logs | W, h, kWh, examination | representative measurement campaign plus annual reconciliation | declared use year and service life | each use setting represented | Sum mode power multiplied by mode time and separately report service denominator | meter calibration, log completeness, sampling plan, scenario approval |
-| `cp_maintenance_and_battery_records` | `use_maintenance_and_reprocessing` | replacement parts, batteries, and maintenance | service work orders, parts issue, battery test and purchasing records | part id; mass; quantity; date; reason; battery chemistry; capacity; charging data; disposal route | Reconcile service records to installed population and service life | kg, item, Wh | each maintenance event | full declared service life or justified projection | each use setting represented | Sum original and replacement parts separately; normalize to service and mass denominators | work order, part receipt, battery test, traceable projection method |
-| `cp_consumables_and_reprocessing` | `use_maintenance_and_reprocessing` | consumables, cleaning, disinfection, sterilization, and resulting waste | purchase/issue records, procedure logs, reprocessing logs, waste records | item or chemical; concentration; quantity; cycle; patient-contact class; probe/accessory id; water; energy; waste route | Reconcile issued quantities and documented cycles to examinations or monitoring hours; follow manufacturer instructions | kg, L, kWh, item, cycle | each procedure or representative campaign with annual reconciliation | declared use year and service life | each clinical or veterinary setting represented | Sum by modality, contact class, and cycle; multiply per-cycle records only by verified cycle count | instructions for use, infection-control protocol, lot record, waste manifest |
-| `cp_end_of_life_records` | `end_of_life_management` | retired equipment, decontamination, batteries, recovery, and residuals | asset retirement, decontamination certificate, treatment and weighing records | host/accessory/battery mass; infection status; decontamination; treatment route; recovered output; residual | Trace representative retired units through authorized treatment | kg, item | each retirement batch | declared retirement period | all end-of-life routes represented | Mass-balance input to recovered and residual outputs; retain route-specific results | asset register, decontamination certificate, scale ticket, treatment certificate |
+| `cp_bom_and_supplier_mass` | `electronics_display_and_power_subassembly`; `enclosure_and_mechanical_subassembly` | component and material inputs | bill of materials, supplier specification, receiving record, measured mass | part id; supplier; material or component family; quantity; unit mass; included configuration block; battery chemistry and capacity when applicable | Reconcile engineering BOM, procurement records, and measured sample mass for the exact configuration. Sum quantity multiplied by verified unit mass; retain supplier-specific datasets before normalization | kg, item, Wh | each design revision and production period | current design and reporting year | all manufacturing sites and material suppliers in scope | per 1 kg reference flow | revision-controlled BOM, scale calibration, supplier declaration, sampling record |
+| `cp_manufacturing_activity` | `all_manufacturing_processes` | electricity, fuels, water, compressed air, chemicals, test and calibration activity | meters, invoices, equipment logs, batch travellers | activity type; meter start/end; native unit; batch; accepted output; machine time; test time; allocation driver | Prefer submetering; otherwise reconcile invoices to line logs and documented allocation drivers. Allocate by direct measurement, machine time, line time, test duration, or disclosed fallback driver | native meter unit, h | each batch or at least monthly | representative continuous 12-month period where available | each foreground and material supplier manufacturing site | per 1 kg reference flow | meter identification, calibration, invoice reconciliation, production log |
+| `cp_output_scrap_and_rework` | `all_subassembly_processes` | accepted output, rejects, scrap, and rework | production and waste records | accepted mass; rejected mass; reworked mass; material; waste code; destination | Weigh outputs and reconcile to batch input and stock change. Sum by product, material, and destination; keep rework separate | kg | each batch | same period as manufacturing activity | each manufacturing site | per 1 kg reference flow | calibrated scales, waste transfer record, mass-balance sign-off |
+| `cp_accessory_configuration` | `modality_probe_and_accessory_subassembly` | host, probe, transducer, cable, cuff, sensor module, dock, and accessory boundary | configuration BOM and product documentation | modality; installation; host id; accessory id; included/excluded status; unit mass; reusable/single-use status; patient-contact class | Verify supplied configuration against BOM, packing list, and instructions for use. Sum included reusable items separately from host; never average across undeclared configurations | kg, item | each configuration revision | current configuration | all configurations represented by the dataset | per 1 kg reference flow | signed configuration record, packing list, instructions for use |
+| `cp_final_assembly_mass_balance` | `final_assembly_calibration_and_packaging` | transferred subassemblies, finished product, rejects, and calibration materials | batch traveller, quality-release record, scale record | input masses; net accepted mass; rejected mass; rework; serial or lot; calibration status | Reconcile every released batch to configuration BOM and weighed output. Divide net accepted batch inventory by net accepted output mass | kg | each batch | reporting period | each final assembly site | per 1 kg reference flow | calibrated scale, quality-release signature, reconciliation report |
+| `cp_packaging_records` | `final_assembly_calibration_and_packaging` | primary, secondary, and tertiary packaging | packaging BOM, supplier record, sample weighing | material; packaging level; unit mass; quantity; recycled content if documented | Measure representative packaging sets and reconcile to purchased quantity. Sum by material and packaging level per net kg apparatus | kg | each packaging revision | current packaging design | each packaging configuration | per 1 kg reference flow | scale calibration, packaging specification, sample record |
+| `cp_use_intensity_and_power` | `use_maintenance_and_reprocessing` | examination or monitoring service and electricity by mode | plug meter, onboard log, facility meter, scheduling record | active/idle/standby/charging/off power; mode hours; examinations; monitoring hours; annual utilization; service life; geography | Measure representative operation and reconcile mode hours to scheduling or monitoring logs. Sum mode power multiplied by mode time and separately report service denominator | W, h, kWh, examination | representative measurement campaign plus annual reconciliation | declared use year and service life | each use setting represented | per 1 kg reference flow | meter calibration, log completeness, sampling plan, scenario approval |
+| `cp_maintenance_and_battery_records` | `use_maintenance_and_reprocessing` | replacement parts, batteries, and maintenance | service work orders, parts issue, battery test and purchasing records | part id; mass; quantity; date; reason; battery chemistry; capacity; charging data; disposal route | Reconcile service records to installed population and service life. Sum original and replacement parts separately; normalize to service and mass denominators | kg, item, Wh | each maintenance event | full declared service life or justified projection | each use setting represented | per 1 kg reference flow | work order, part receipt, battery test, traceable projection method |
+| `cp_consumables_and_reprocessing` | `use_maintenance_and_reprocessing` | consumables, cleaning, disinfection, sterilization, and resulting waste | purchase/issue records, procedure logs, reprocessing logs, waste records | item or chemical; concentration; quantity; cycle; patient-contact class; probe/accessory id; water; energy; waste route | Reconcile issued quantities and documented cycles to examinations or monitoring hours; follow manufacturer instructions. Sum by modality, contact class, and cycle; multiply per-cycle records only by verified cycle count | kg, L, kWh, item, cycle | each procedure or representative campaign with annual reconciliation | declared use year and service life | each clinical or veterinary setting represented | per 1 kg reference flow | instructions for use, infection-control protocol, lot record, waste manifest |
+| `cp_end_of_life_records` | `end_of_life_management` | retired equipment, decontamination, batteries, recovery, and residuals | asset retirement, decontamination certificate, treatment and weighing records | host/accessory/battery mass; infection status; decontamination; treatment route; recovered output; residual | Trace representative retired units through authorized treatment. Mass-balance input to recovered and residual outputs; retain route-specific results | kg, item | each retirement batch | declared retirement period | all end-of-life routes represented | per 1 kg reference flow | asset register, decontamination certificate, scale ticket, treatment certificate |
 
 ### Calculation Rules
 
@@ -672,6 +714,7 @@ Record hazardous, infectious, mixed, incinerated, and landfilled residuals witho
 | `calc_consumables_and_disinfection` | consumables and reprocessing | Lifetime quantity = measured or purchase-reconciled quantity per cycle multiplied by verified cycle count; do not apply one modality's cycle to another | per-cycle quantity; examinations or monitoring events; contact class; reuse count | kg, L, kWh, or items per service denominator and kg apparatus | `cdc-disinfection-healthcare-equipment-2008`; `eu-mdr-2017-745` |
 | `calc_replacement_parts` | maintenance and batteries | Lifetime replacement inventory = sum of actual replacement events; projections shall use documented survival or service assumptions and be labelled as projections | service records; part mass; battery chemistry; service life | replacement mass and count per service life and kg apparatus | `eu-batteries-regulation-2023-1542` |
 | `calc_end_of_life_mass_balance` | end-of-life treatment | Retired input mass = recovered product output + residual waste output + measured direct releases, within documented stock change and moisture corrections | retired mass; recovered mass; residual mass; direct releases | route-specific mass balance | `eu-weee-directive-2012-19`; `eu-batteries-regulation-2023-1542` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

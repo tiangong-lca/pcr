@@ -35,11 +35,11 @@ The boundary begins with receipt of specified materials, bought-in components, e
 | How much | 1 kg net mass of market-ready part, excluding reusable transport packaging |
 | How well | Meets the declared material, dimensional, electrical, mechanical, surface, cleanliness, and lamp-interface acceptance criteria |
 | How long or cycle | One production lot delivered at the factory gate; no service duration is assigned to the part itself |
-| reference_flow_link | 1 kg of the declared CPC 46541 part at the specified finished state and quality |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts of electric filament or discharge lamps, parts of arc lamps `8234a28a-728c-4755-a4ed-834ace7ddfd8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The boundary begins with receipt of specified materials, bought-in components, e
 | Required qualifiers | part family; material and grade or composition; drawing or part number; dimensions and net mass per item when sold by count; finished or semi-finished state; compatible lamp technology; applicable electrical, thermal, mechanical and cleanliness specifications; surface finish or coating; manufacturing technology; production geography; reference year; recycled-content claim; packing configuration |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of the declared CPC 46541 part at the specified finished state and quality
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record borosilicate glass consumed when the declared product is a borosilicate g
 - Amount rule: Net purchased mass consumed, adjusted for opening and closing stock and internal returns; set not applicable for products without borosilicate glass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -116,7 +118,7 @@ Record the declared tungsten wire consumed to form mounting-ready filaments or t
 - Amount rule: Net purchased tungsten-wire mass consumed, adjusted for inventory change and verified internal returns; set not applicable when the declared part contains no tungsten wire
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -131,7 +133,7 @@ Record aluminium sheet consumed for lamp bases, contacts, brackets, or other dec
 - Amount rule: Net purchased aluminium-sheet mass consumed, adjusted for inventory change and internal returns; set not applicable when aluminium sheet is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -146,7 +148,7 @@ Record molybdenum wire consumed as a declared lead-in or support material. The f
 - Amount rule: Net purchased molybdenum-wire mass consumed, adjusted for inventory change and internal returns; set not applicable when molybdenum wire is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -161,7 +163,7 @@ Record metered electricity delivered to the foreground operations. Do not combin
 - Amount rule: Metered purchased electricity attributable to the declared part, converted from kWh when necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -176,7 +178,7 @@ Record natural gas supplied to on-site furnaces, burners, or heat-treatment equi
 - Amount rule: Metered corrected gas volume attributable to the declared part; set not applicable when no natural gas is combusted within the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -191,7 +193,7 @@ Record purchased industrial oxygen supplied to an oxy-fuel or other declared for
 - Amount rule: Metered corrected oxygen volume attributable to the declared part; set not applicable unless purchased industrial oxygen crosses the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -206,7 +208,7 @@ Record process water supplied for washing, wet cleaning, solution preparation, o
 - Amount rule: Metered or batch-recorded make-up process-water mass attributable to the declared part; set not applicable when no process water is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_chemical_records`
@@ -221,7 +223,7 @@ Record sodium hydroxide consumed in alkaline cleaning or surface preparation. Re
 - Amount rule: Active sodium-hydroxide mass issued to the declared process; set not applicable when no sodium hydroxide is used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_chemical_records`
@@ -236,7 +238,7 @@ Record corrugated-board boxes that leave the factory with the reference product.
 - Amount rule: Net mass of corrugated-board boxes transferred with the declared reference product; set not applicable for unpacked bulk delivery or a different separately inventoried package
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -254,12 +256,14 @@ Record corrugated-board boxes that leave the factory with the reference product.
 
 Record only conforming market-ready parts that meet the declared acceptance criteria. Rework and rejects remain outside this output until their final disposition is known.
 
+Output measurement — Normalize the net mass of conforming output to exactly 1 kg reference product.
+
 - Selected flow: Parts of electric filament or discharge lamps, parts of arc lamps `8234a28a-728c-4755-a4ed-834ace7ddfd8`
 - Flow property / unit: Mass / kg
-- Amount rule: Normalize the net mass of conforming output to exactly 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conforming_output_records`
@@ -276,7 +280,7 @@ Record borosilicate-glass offcuts and rejects that leave the foreground boundary
 - Amount rule: Measured mass exported as borosilicate-glass cullet, net of verified internal return; set not applicable when the declared route generates none
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -291,7 +295,7 @@ Record tungsten-wire offcuts, forming rejects, and recovered dust leaving the bo
 - Amount rule: Measured tungsten-scrap mass exported from the foreground facility, net of verified internal return; set not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -306,7 +310,7 @@ Record aluminium sheet offcuts and forming rejects that leave the foreground bou
 - Amount rule: Measured aluminium-scrap mass exported from the foreground facility, net of verified internal return; set not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -321,7 +325,7 @@ Record molybdenum-wire offcuts and forming rejects that leave the foreground bou
 - Amount rule: Measured molybdenum-scrap mass exported from the foreground facility, net of verified internal return; set not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -336,7 +340,7 @@ Record spent alkaline cleaning liquor when it leaves the foreground boundary for
 - Amount rule: Measured mass of spent alkaline liquor exported for treatment; set not applicable when no alkaline liquor leaves the facility
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_chemical_records`
@@ -353,7 +357,7 @@ Record fossil carbon dioxide released directly from on-site natural-gas combusti
 - Amount rule: Site measurement or calculation from collected natural-gas consumption, supplier composition, and documented oxidation assumptions; set not applicable when no fossil fuel is combusted on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -370,15 +374,17 @@ Record fossil carbon dioxide released directly from on-site natural-gas combusti
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `lamp_part_manufacturing` | Material inputs, packaging, material-specific scrap | Purchase, issue, inventory, weighbridge, production, and waste-transfer records | material identity; grade; supplier; opening stock; receipts; issues; closing stock; internal returns; exported scrap; package mass; lot; date | Reconcile calibrated scales and inventory transactions to each production lot | kg | Each lot, aggregated monthly | At least 12 representative months or the full production campaign if shorter | All foreground operations and storage under reporting-facility control | Net consumption = opening stock + receipts - closing stock - documented transfers; normalize allocated net consumption and exported waste by conforming output mass | Calibration records; stock reconciliation; bill of materials; weigh tickets; waste transfer notes; variance investigation |
-| `cp_energy_and_gas_records` | `lamp_part_manufacturing` | Electricity, natural gas, industrial oxygen | Submeter, utility invoice, tank or cylinder issue, and operating-hour records | meter id; opening and closing readings; volume correction conditions; invoice period; equipment; product lot; downtime | Use dedicated meters where available; otherwise allocate shared consumption with a documented causal driver | MJ; m3 | Each lot or meter interval, aggregated monthly | At least 12 representative months or the full campaign if shorter | All route-applicable foreground equipment | Subtract non-production use, reconcile to invoices, apply the approved allocation driver, and normalize by conforming output mass | Meter calibration; invoice reconciliation; operating log; temperature and pressure correction record |
-| `cp_water_and_chemical_records` | `lamp_part_manufacturing` | Process water, sodium hydroxide, waste alkaline liquor | Water meter, batch recipe, chemical issue, solution analysis, and waste-transfer records | water reading; solution mass; sodium-hydroxide concentration; make-up; purge; pH; contaminant result; destination; lot; date | Meter water and weigh or meter chemical solutions; sample spent liquor when composition affects treatment | kg | Each batch or discharge, aggregated monthly | At least 12 representative months or the full campaign if shorter | Wet-cleaning and surface-treatment operations under facility control | Convert supplied solution to active sodium-hydroxide mass; reconcile make-up, carryover, purge, and exported liquor; normalize by conforming output mass | Meter and scale calibration; concentration certificate or analysis; pH record; manifest; mass-balance check |
+| `cp_material_mass_balance` | `lamp_part_manufacturing` | Material inputs, packaging, material-specific scrap | Purchase, issue, inventory, weighbridge, production, and waste-transfer records | material identity; grade; supplier; opening stock; receipts; issues; closing stock; internal returns; exported scrap; package mass; lot; date | Reconcile calibrated scales and inventory transactions to each production lot. Net consumption = opening stock + receipts - closing stock - documented transfers; normalize allocated net consumption and exported waste by conforming output mass | kg | Each lot, aggregated monthly | At least 12 representative months or the full production campaign if shorter | All foreground operations and storage under reporting-facility control | per 1 kg reference flow | Calibration records; stock reconciliation; bill of materials; weigh tickets; waste transfer notes; variance investigation |
+| `cp_energy_and_gas_records` | `lamp_part_manufacturing` | Electricity, natural gas, industrial oxygen | Submeter, utility invoice, tank or cylinder issue, and operating-hour records | meter id; opening and closing readings; volume correction conditions; invoice period; equipment; product lot; downtime | Use dedicated meters where available; otherwise allocate shared consumption with a documented causal driver. Subtract non-production use, reconcile to invoices, apply the approved allocation driver, and normalize by conforming output mass | MJ; m3 | Each lot or meter interval, aggregated monthly | At least 12 representative months or the full campaign if shorter | All route-applicable foreground equipment | per 1 kg reference flow | Meter calibration; invoice reconciliation; operating log; temperature and pressure correction record |
+| `cp_water_and_chemical_records` | `lamp_part_manufacturing` | Process water, sodium hydroxide, waste alkaline liquor | Water meter, batch recipe, chemical issue, solution analysis, and waste-transfer records | water reading; solution mass; sodium-hydroxide concentration; make-up; purge; pH; contaminant result; destination; lot; date | Meter water and weigh or meter chemical solutions; sample spent liquor when composition affects treatment. Convert supplied solution to active sodium-hydroxide mass; reconcile make-up, carryover, purge, and exported liquor; normalize by conforming output mass | kg | Each batch or discharge, aggregated monthly | At least 12 representative months or the full campaign if shorter | Wet-cleaning and surface-treatment operations under facility control | per 1 kg reference flow | Meter and scale calibration; concentration certificate or analysis; pH record; manifest; mass-balance check |
 | `cp_conforming_output_records` | `lamp_part_manufacturing` | Reference product | Production, inspection, rejection, and net-mass records | part number; part family; lot; produced count; accepted count; rejected count; sampled net masses; acceptance result | Weigh representative conforming parts and reconcile accepted count to net lot mass | kg | Each lot | Full reporting period | Final inspection and dispatch point | Conforming mass = accepted count multiplied by verified lot-average net mass, or direct lot mass; normalize all exchanges to 1 kg | Calibrated-scale record; sampling plan; inspection release; production reconciliation |
-| `cp_direct_emission_records` | `lamp_part_manufacturing` | Direct fossil carbon dioxide | Stack measurement, fuel meter, supplier gas analysis, or documented site calculation | emission result; fuel volume; temperature; pressure; composition; fossil carbon fraction; oxidation assumption; equipment; lot or period | Prefer representative direct measurement; otherwise calculate from collected fuel and documented site-specific composition and assumptions | kg | Monitoring interval or fuel billing period, aggregated monthly | Same period as fuel inventory | All on-site natural-gas combustion attributable to the declared product | Reconcile calculated or measured fossil carbon dioxide to natural-gas consumption and normalize by conforming output mass | Monitoring QA; analyzer calibration; supplier composition; calculation workbook; independent mass-balance review |
+| `cp_direct_emission_records` | `lamp_part_manufacturing` | Direct fossil carbon dioxide | Stack measurement, fuel meter, supplier gas analysis, or documented site calculation | emission result; fuel volume; temperature; pressure; composition; fossil carbon fraction; oxidation assumption; equipment; lot or period | Prefer representative direct measurement; otherwise calculate from collected fuel and documented site-specific composition and assumptions. Reconcile calculated or measured fossil carbon dioxide to natural-gas consumption and normalize by conforming output mass | kg | Monitoring interval or fuel billing period, aggregated monthly | Same period as fuel inventory | All on-site natural-gas combustion attributable to the declared product | per 1 kg reference flow | Monitoring QA; analyzer calibration; supplier composition; calculation workbook; independent mass-balance review |
 
 ### Calculation Rules
 

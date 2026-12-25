@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net dry mass of saleable output at the preparation-facility gate"
   how_well: "Meets the producer's declared moisture, residual grease, vegetable-matter and quality specifications; route and wool-fineness class are stated; no carding or combing is included"
   how_long_or_cycle: "One completed production batch or campaign; no use-life duration applies"
-  reference_flow_link: "One reference flow per dataset. The verified Scoured Wool row represents the degreased route; a carbonized-route dataset uses it only with the mandatory narrower-identity limitation disclosure."
+  reference_flow_link: "scoured_wool_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_modules
@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Supply chain datasets are required for greasy/raw wool production, purchased scoured wool, chemicals, water, energy carriers, transport when included by study scope, and off-site waste or wastewater treatment. The upstream scoured-wool dataset shall be route- and fibre-type compatible."
   disclosure: "State route, facility configuration, geographic and temporal coverage, whether scouring and carbonizing are integrated, incoming and outgoing moisture basis, wool-fineness class, recovery/recycling configuration, wastewater destination, excluded treatment steps, and the narrower Scoured Wool UUID limitation for carbonized output."
 reference_flow_definition:
-  reference_amount: "1 kg net dry mass"
+  reference_amount: "1"
   product_flow_ref:
     name: "Scoured Wool"
     uuid: "1f286780-8831-47b4-88dd-582d6b7f8947"
@@ -130,14 +130,14 @@ process_inventory:
           flow_ref:
             uuid: "bc0047e4-c6e8-4758-b86e-887af8a1f176"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the purchased or transferred greasy/raw sheep wool entering the foreground route, including moisture, fineness class, contamination state and supplier lot."
+          description: "Record the purchased or transferred greasy/raw sheep wool entering the foreground route, including moisture, fineness class, contamination state and supplier lot. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured net dry mass by input lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_moisture
@@ -159,14 +159,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; retain raw metered L or m3 and measured density"
-          description: "Record gross metered water by batch or campaign before internal recycle is subtracted; maintain a separate internal-recycle record."
+          description: "Record gross metered water by batch or campaign before internal recycle is subtracted; maintain a separate internal-recycle record. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "metered gross fresh-water volume × measured water density, less separately metered internal recycle; retain the original volume record"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_balance
@@ -186,14 +186,14 @@ process_inventory:
           name: "Alcohol ethoxylate scouring detergent, active substance"
           flow_type: "product"
           property_unit: "Mass / kg active substance"
-          description: "Record the active alcohol ethoxylate detergent separately from water in the delivered formulation and from every builder or auxiliary."
+          description: "Record the active alcohol ethoxylate detergent separately from water in the delivered formulation and from every builder or auxiliary. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "delivered formulation mass × verified active mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_use
@@ -215,14 +215,14 @@ process_inventory:
           flow_ref:
             uuid: "5462c2da-d3dd-41f0-a78f-51024d2d1a69"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg Na2CO3 active substance"
-          description: "Record sodium carbonate separately from detergent. Omit this row when no sodium carbonate is used; another builder requires its own atomic row."
+          description: "Record sodium carbonate separately from detergent. Omit this row when no sodium carbonate is used; another builder requires its own atomic row. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "delivered product mass × verified sodium carbonate mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_use
@@ -244,14 +244,14 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Meter purchased electricity for opening, pumps, squeeze presses, centrifuges, controls and electrically driven drying equipment."
+          description: "Meter purchased electricity for opening, pumps, squeeze presses, centrifuges, controls and electrically driven drying equipment. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "metered electricity attributable to the route; shared use requires documented equipment or operating-hour allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_use
@@ -273,13 +273,13 @@ process_inventory:
           flow_ref:
             uuid: "78279a0e-8c85-421e-a1aa-2281166ee11f"
           property_unit: "Gross calorific value 93a60a56-a3c8-14da-a746-0800200c9a66 / MJ"
-          description: "Record natural gas separately from electricity and purchased steam; its direct emissions are reported as pollutant-specific elementary rows."
+          description: "Record natural gas separately from electricity and purchased steam; its direct emissions are reported as pollutant-specific elementary rows. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "metered gas × documented gross-calorific-value conversion factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -303,14 +303,14 @@ process_inventory:
           flow_ref:
             uuid: "74d07391-d5e4-4beb-bd80-4fe9a7617cf1"
           property_unit: "Gross calorific value 93a60a56-a3c8-14da-a746-0800200c9a66 / MJ; retain kg steam, pressure and enthalpy in raw records"
-          description: "Record imported steam separately; do not combine it with gas or internally recovered heat."
+          description: "Record imported steam separately; do not combine it with gas or internally recovered heat. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured steam mass × documented delivered-enthalpy factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_use
@@ -338,13 +338,13 @@ process_inventory:
           flow_ref:
             uuid: "1f286780-8831-47b4-88dd-582d6b7f8947"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the net dry saleable output after final mechanical dewatering and drying, before carding or combing."
+          description: "Record the net dry saleable output after final mechanical dewatering and drying, before carding or combing. Source basis — 1 kg net dry saleable scoured-wool process output. Measurement basis — fixed reference output after dry-mass normalization. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "fixed reference output after dry-mass normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net dry saleable scoured-wool process output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -365,14 +365,14 @@ process_inventory:
           name: "Recovered wool grease, saleable"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record saleable recovered grease separately from sludge or acid-cracked grease. Apply the fibre-class performance check only to the matching coarse or extra-/super-fine class."
+          description: "Record saleable recovered grease separately from sludge or acid-cracked grease. Apply the fibre-class performance check only to the matching coarse or extra-/super-fine class. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured net mass transferred to sale or beneficial use"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_byproducts_and_waste
@@ -393,14 +393,14 @@ process_inventory:
           name: "Spent wool-scouring liquor"
           flow_type: "waste"
           property_unit: "Volume / L or m3; each pollutant load / kg in its own elementary or treatment record"
-          description: "Record the post-recovery scouring liquor purge separately from rinse and equipment-cleaning wastewater."
+          description: "Record the post-recovery scouring liquor purge separately from rinse and equipment-cleaning wastewater. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "metered purge volume; calculate each pollutant load from matched concentration and volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -421,14 +421,14 @@ process_inventory:
           name: "Wool-scouring rinse wastewater"
           flow_type: "waste"
           property_unit: "Volume / L or m3; each pollutant load / kg in its own elementary or treatment record"
-          description: "Record rinse-bowl purge after internal recycle separately from spent scouring liquor."
+          description: "Record rinse-bowl purge after internal recycle separately from spent scouring liquor. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "metered rinse purge volume; calculate each pollutant load from matched concentration and volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -449,14 +449,14 @@ process_inventory:
           name: "Wool-scouring equipment-cleaning wastewater"
           flow_type: "waste"
           property_unit: "Volume / L or m3; each pollutant load / kg in its own elementary or treatment record"
-          description: "Record cleaning wastewater separately when it is metered or sampled as a distinct stream."
+          description: "Record cleaning wastewater separately when it is metered or sampled as a distinct stream. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "metered cleaning discharge; calculate each pollutant load from matched concentration and volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -476,14 +476,14 @@ process_inventory:
           name: "Dirt removed from greasy wool"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Record soil and dirt removed before scouring separately from sand and vegetable matter."
+          description: "Record soil and dirt removed before scouring separately from sand and vegetable matter. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured collection mass × measured dry-solids fraction; if mixed at collection, determine the dirt fraction by the declared sampling method"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -503,14 +503,14 @@ process_inventory:
           name: "Sand removed from greasy wool"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Record sand removed before scouring as a separate waste flow."
+          description: "Record sand removed before scouring as a separate waste flow. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured collection mass × measured dry-solids and sand fractions"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -530,14 +530,14 @@ process_inventory:
           name: "Vegetable matter removed from greasy wool"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Record burrs, seeds and other vegetable matter removed before scouring separately from soil and sand."
+          description: "Record burrs, seeds and other vegetable matter removed before scouring separately from soil and sand. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured collection mass × measured dry-solids and vegetable-matter fractions"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -557,14 +557,14 @@ process_inventory:
           name: "Wool-scouring dirt-separation sludge"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Record settled, centrifuged or hydrocyclone dirt sludge separately from recoverable grease and final wastewater-treatment sludge."
+          description: "Record settled, centrifuged or hydrocyclone dirt sludge separately from recoverable grease and final wastewater-treatment sludge. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured wet sludge mass × measured dry-solids fraction"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -585,14 +585,14 @@ process_inventory:
           name: "Wool-scouring wastewater-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Record sludge produced by on-site wastewater treatment independently from process dirt sludge."
+          description: "Record sludge produced by on-site wastewater treatment independently from process dirt sludge. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured wet sludge mass × measured dry-solids fraction"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -613,14 +613,14 @@ process_inventory:
           name: "Non-saleable wool grease"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record grease that is not transferred as a co-product, including acid-cracked grease, as its own waste stream."
+          description: "Record grease that is not transferred as a co-product, including acid-cracked grease, as its own waste stream. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured net mass dispatched to the documented treatment destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_byproducts_and_waste
@@ -643,13 +643,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg CO2"
-          description: "Report fossil carbon dioxide separately for fuel combusted inside the scouring foreground boundary."
+          description: "Report fossil carbon dioxide separately for fuel combusted inside the scouring foreground boundary. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured release or measured fuel use × documented fuel-specific CO2 factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -670,13 +670,13 @@ process_inventory:
           name: "Nitrogen oxides, expressed as nitrogen dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg NO2-equivalent on the stated factor basis"
-          description: "Report nitrogen oxides as the basis specified by the measurement or factor, without combining them with other pollutants."
+          description: "Report nitrogen oxides as the basis specified by the measurement or factor, without combining them with other pollutants. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured release or measured fuel use × documented equipment- and fuel-specific NOx factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -697,13 +697,13 @@ process_inventory:
           name: "Sulphur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg SO2"
-          description: "Report sulphur dioxide independently and omit the row only when fuel sulphur and monitoring evidence demonstrate no material release."
+          description: "Report sulphur dioxide independently and omit the row only when fuel sulphur and monitoring evidence demonstrate no material release. Source basis — per 1 kg net dry saleable scoured-wool process output."
           amount:
             expression: "measured release or measured fuel use × documented fuel-sulphur-specific SO2 factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable scoured-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -730,14 +730,14 @@ process_inventory:
           flow_ref:
             uuid: "1f286780-8831-47b4-88dd-582d6b7f8947"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Use measured scoured loose-wool input. For a carbonizing-only facility, link a separate upstream degreased-wool dataset and do not recurse to this carbonizing dataset."
+          description: "Use measured scoured loose-wool input. For a carbonizing-only facility, link a separate upstream degreased-wool dataset and do not recurse to this carbonizing dataset. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured net dry mass by input lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_moisture
@@ -759,14 +759,14 @@ process_inventory:
           flow_ref:
             uuid: "7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg H2SO4 active substance"
-          description: "Record sulphuric acid as active H2SO4 separately from formulation water and every alternative acid route."
+          description: "Record sulphuric acid as active H2SO4 separately from formulation water and every alternative acid route. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "delivered sulphuric-acid solution mass × verified H2SO4 mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_use
@@ -788,14 +788,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19a304-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg HCl"
-          description: "Record gaseous hydrogen chloride independently; do not convert it into or average it with sulphuric acid."
+          description: "Record gaseous hydrogen chloride independently; do not convert it into or average it with sulphuric acid. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured cylinder, tank or dosing-system mass transferred to the carbonizing batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chemical_use
@@ -815,14 +815,14 @@ process_inventory:
           name: "Aluminium chloride"
           flow_type: "product"
           property_unit: "Mass / kg declared AlCl3 basis"
-          description: "Record aluminium chloride independently; retain grade and hydration state because the delivered mass and active basis depend on them."
+          description: "Record aluminium chloride independently; retain grade and hydration state because the delivered mass and active basis depend on them. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "delivered product mass × verified active fraction on the declared hydration basis"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_use
@@ -842,14 +842,14 @@ process_inventory:
           name: "Non-ionic carbonizing detergent, active substance"
           flow_type: "product"
           property_unit: "Mass / kg active substance and kg solution"
-          description: "Include only when added to the carbonizing liquor; identify the formulation and active concentration."
+          description: "Include only when added to the carbonizing liquor; identify the formulation and active concentration. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured issue from dosing or batch records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chemical_use
@@ -871,14 +871,14 @@ process_inventory:
           flow_ref:
             uuid: "a4f6e8d2-1c9b-4d5e-8f7a-2b3c4d5e6f7a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg sodium acetate active substance"
-          description: "Record sodium acetate separately and retain grade, hydration state and final-pH evidence."
+          description: "Record sodium acetate separately and retain grade, hydration state and final-pH evidence. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "delivered product mass × verified active fraction on the declared hydration basis"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_use
@@ -900,14 +900,14 @@ process_inventory:
           flow_ref:
             uuid: "f5325a9a-4bdc-46ea-b878-b88700767ddd"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg NH3 active substance"
-          description: "Record ammonia separately as active NH3, including concentration when supplied as aqueous ammonia."
+          description: "Record ammonia separately as active NH3, including concentration when supplied as aqueous ammonia. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "delivered ammonia solution or gas mass × verified NH3 mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chemical_use
@@ -929,14 +929,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; retain raw metered L or m3 and measured density"
-          description: "Record gross intake and internal recycle separately for the carbonizing line."
+          description: "Record gross intake and internal recycle separately for the carbonizing line. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "metered gross fresh-water volume × measured water density, less separately metered internal recycle; retain the original volume record"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_balance
@@ -958,14 +958,14 @@ process_inventory:
           flow_ref:
             uuid: "4d0361a3-56cc-45f9-aa42-bb9103285bf9"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Meter electricity for liquor handling, hydroextraction, crushing, dust control, neutralization and electrically driven drying equipment."
+          description: "Meter electricity for liquor handling, hydroextraction, crushing, dust control, neutralization and electrically driven drying equipment. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "metered electricity attributable to carbonized batches; shared use requires documented equipment or operating-hour allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_use
@@ -987,13 +987,13 @@ process_inventory:
           flow_ref:
             uuid: "78279a0e-8c85-421e-a1aa-2281166ee11f"
           property_unit: "Gross calorific value 93a60a56-a3c8-14da-a746-0800200c9a66 / MJ"
-          description: "Record natural gas separately for acid-concentration drying, baking and final drying; direct pollutants are reported in individual elementary-flow rows."
+          description: "Record natural gas separately for acid-concentration drying, baking and final drying; direct pollutants are reported in individual elementary-flow rows. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "metered gas × documented gross-calorific-value conversion factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1016,14 +1016,14 @@ process_inventory:
           flow_ref:
             uuid: "74d07391-d5e4-4beb-bd80-4fe9a7617cf1"
           property_unit: "Gross calorific value 93a60a56-a3c8-14da-a746-0800200c9a66 / MJ; retain kg steam, pressure and enthalpy in raw records"
-          description: "Record imported steam separately from gas and internal heat recovery."
+          description: "Record imported steam separately from gas and internal heat recovery. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured steam mass × documented delivered-enthalpy factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_use
@@ -1051,13 +1051,13 @@ process_inventory:
           flow_ref:
             uuid: "1f286780-8831-47b4-88dd-582d6b7f8947"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the net dry saleable output after neutralization, rinsing and final drying. The selected Tiangong row names scoured wool and is not carbonized-specific; retain the limitation in metadata."
+          description: "Record the net dry saleable output after neutralization, rinsing and final drying. The selected Tiangong row names scoured wool and is not carbonized-specific; retain the limitation in metadata. Source basis — 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "fixed reference output after dry-mass normalization, with carbonized_route and identity limitation declared"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net dry saleable carbonized-wool process output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -1079,14 +1079,14 @@ process_inventory:
           name: "Carbonized vegetable particles from wool"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Measure mechanically removed carbonized vegetable particles separately from captured airborne dust and rejected wool fibre."
+          description: "Measure mechanically removed carbonized vegetable particles separately from captured airborne dust and rejected wool fibre. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured collection or dispatch mass adjusted for moisture"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -1106,14 +1106,14 @@ process_inventory:
           name: "Captured carbonizing dust"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Record dry dust removed from filters, cyclones or other abatement separately from released particulate matter."
+          description: "Record dry dust removed from filters, cyclones or other abatement separately from released particulate matter. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured collection or dispatch mass adjusted for moisture"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -1133,14 +1133,14 @@ process_inventory:
           name: "Rejected carbonized wool fibre"
           flow_type: "waste"
           property_unit: "Mass / kg dry mass"
-          description: "Record non-saleable wool fibre rejects independently from vegetable particles and dust."
+          description: "Record non-saleable wool fibre rejects independently from vegetable particles and dust. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured reject mass adjusted for moisture"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_byproducts_and_waste
@@ -1160,14 +1160,14 @@ process_inventory:
           name: "Spent sulphuric-acid carbonizing liquor"
           flow_type: "waste"
           property_unit: "Volume / L or m3; active H2SO4 and each pollutant load / kg"
-          description: "Record unrecovered sulphuric-acid liquor separately from neutralization and rinse wastewater."
+          description: "Record unrecovered sulphuric-acid liquor separately from neutralization and rinse wastewater. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "metered sulphuric-acid purge volume; calculate active H2SO4 and pollutant loads from matched concentration and volume"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -1188,14 +1188,14 @@ process_inventory:
           name: "Spent aluminium-chloride carbonizing liquor"
           flow_type: "waste"
           property_unit: "Volume / L or m3; aluminium chloride and each pollutant load / kg"
-          description: "Record unrecovered aluminium-chloride liquor independently from sulphuric-acid, neutralization and rinse streams."
+          description: "Record unrecovered aluminium-chloride liquor independently from sulphuric-acid, neutralization and rinse streams. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "metered aluminium-chloride purge volume; calculate aluminium chloride and pollutant loads from matched concentration and volume"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -1216,14 +1216,14 @@ process_inventory:
           name: "Carbonizing neutralization wastewater"
           flow_type: "waste"
           property_unit: "Volume / L or m3; each dissolved substance and pollutant load / kg"
-          description: "Record neutralization discharge separately and retain the actual acid/neutralizer combination and final pH."
+          description: "Record neutralization discharge separately and retain the actual acid/neutralizer combination and final pH. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "metered discharge volume; calculate each load from matched concentration and volume"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -1244,14 +1244,14 @@ process_inventory:
           name: "Carbonized-wool rinse wastewater"
           flow_type: "waste"
           property_unit: "Volume / L or m3; each pollutant load / kg in its own elementary or treatment record"
-          description: "Record post-neutralization rinse discharge separately; equipment cleaning requires its own row if separately measured and material."
+          description: "Record post-neutralization rinse discharge separately; equipment cleaning requires its own row if separately measured and material. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "metered rinse discharge; calculate each pollutant load from matched concentration and volume"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -1273,14 +1273,14 @@ process_inventory:
           name: "Dust, total, to air from carbonizing and crushing"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Measure controlled exhaust or calculate captured-versus-released dust for drying, baking, crushing and residue handling; do not combine captured waste with air emissions."
+          description: "Measure controlled exhaust or calculate captured-versus-released dust for drying, baking, crushing and residue handling; do not combine captured waste with air emissions. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured stack release or documented mass-balance calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_air_and_fuel_emissions
@@ -1302,13 +1302,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg CO2"
-          description: "Report fossil carbon dioxide separately for fuel combusted inside the carbonizing foreground boundary."
+          description: "Report fossil carbon dioxide separately for fuel combusted inside the carbonizing foreground boundary. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured release or measured fuel use × documented fuel-specific CO2 factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1329,13 +1329,13 @@ process_inventory:
           name: "Nitrogen oxides, expressed as nitrogen dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg NO2-equivalent on the stated factor basis"
-          description: "Report nitrogen oxides independently on the stated measurement or factor basis."
+          description: "Report nitrogen oxides independently on the stated measurement or factor basis. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured release or measured fuel use × documented equipment- and fuel-specific NOx factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1356,13 +1356,13 @@ process_inventory:
           name: "Sulphur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg SO2"
-          description: "Report sulphur dioxide independently and omit the row only when fuel sulphur and monitoring evidence demonstrate no material release."
+          description: "Report sulphur dioxide independently and omit the row only when fuel sulphur and monitoring evidence demonstrate no material release. Source basis — per 1 kg net dry saleable carbonized-wool process output."
           amount:
             expression: "measured release or measured fuel use × documented fuel-sulphur-specific SO2 factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net dry saleable carbonized-wool process output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1409,84 +1409,84 @@ dataset_production:
       flow_role: "Incoming wool and saleable output mass, moisture and quality"
       record_type: "Weighbridge, calibrated scale and laboratory moisture/quality records"
       raw_fields: "lot_id; route; fibre_diameter_class; gross_mass; tare_mass; moisture_fraction; residual_grease; vegetable_matter; saleable_status"
-      collection_method: "Weigh each input and output lot; sample moisture and quality with the declared site or contractual method; reconcile transfers between route modules"
+      collection_method: "Weigh each input and output lot; sample moisture and quality with the declared site or contractual method; reconcile transfers between route modules. Convert each lot to dry mass, aggregate by route and fineness class, and divide only by matching saleable dry output"
       unit: "kg wet; kg dry; mass fraction; µm where reported"
       frequency: "Every lot or batch"
       temporal_coverage: "At least three consecutive representative production periods and the reporting year"
       site_scope: "Every facility and route in the dataset"
-      aggregation_rule: "Convert each lot to dry mass, aggregate by route and fineness class, and divide only by matching saleable dry output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; sampling plan; laboratory method; rejected-lot log; mass reconciliation"
     - protocol_id: cp_water_balance
       process_id: "aqueous_scouring_and_drying_loose_fibre_carbonising"
       flow_role: "Gross water, internal recycle and wastewater volume"
       record_type: "Flow meters, tank changes and verified utility records"
       raw_fields: "meter_id; opening_reading; closing_reading; recycle_volume; purge_volume; cleaning_volume; route; batch_id"
-      collection_method: "Meter key process locations; distinguish gross intake, internal recycle and discharge"
+      collection_method: "Meter key process locations; distinguish gross intake, internal recycle and discharge. Allocate shared water by measured run time and verified flow only when direct batch metering is unavailable; report gross, recycle and discharge separately"
       unit: "L or m3"
       frequency: "Continuous or each batch; aggregate monthly"
       temporal_coverage: "Full reporting year or complete representative campaign"
       site_scope: "Each line and shared-water system"
-      aggregation_rule: "Allocate shared water by measured run time and verified flow only when direct batch metering is unavailable; report gross, recycle and discharge separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; water flow diagram; water mass balance; reconciliation to utility invoice"
     - protocol_id: cp_chemical_use
       process_id: "aqueous_scouring_and_drying_loose_fibre_carbonising"
       flow_role: "Detergent, builder, acid and neutralizing-agent use"
       record_type: "Dosing logs, batch sheets, tank inventory and purchase reconciliation"
       raw_fields: "chemical_id; supplier; formulation; concentration; opening_stock; receipts; closing_stock; dose; route; batch_id"
-      collection_method: "Record delivered solution and active concentration; reconcile automated dosing and stock movement"
+      collection_method: "Record delivered solution and active concentration; reconcile automated dosing and stock movement. Calculate active mass per matching dry output; keep chemical alternatives separate"
       unit: "kg solution; kg active substance"
       frequency: "Every batch; monthly reconciliation"
       temporal_coverage: "Full reporting year or complete representative campaign"
       site_scope: "Each line, chemical and route"
-      aggregation_rule: "Calculate active mass per matching dry output; keep chemical alternatives separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated dosing system; supplier SDS/specification; stock reconciliation; deviation log"
     - protocol_id: cp_energy_use
       process_id: "aqueous_scouring_and_drying_loose_fibre_carbonising"
       flow_role: "Electricity, fuel, steam and recovered heat"
       record_type: "Submeters, fuel meters, invoices and equipment logs"
       raw_fields: "carrier; meter_id; opening_reading; closing_reading; heating_mode; recovered_heat; run_time; route"
-      collection_method: "Prefer line or equipment metering; allocate shared utility only with documented engineering drivers"
+      collection_method: "Prefer line or equipment metering; allocate shared utility only with documented engineering drivers. Preserve carriers; subtract no internal recovered heat from gross carrier records; report recovery separately"
       unit: "kWh; MJ; kg steam; carrier unit"
       frequency: "Continuous or each batch; aggregate monthly"
       temporal_coverage: "Full reporting year or complete representative campaign"
       site_scope: "Each facility, line and route"
-      aggregation_rule: "Preserve carriers; subtract no internal recovered heat from gross carrier records; report recovery separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; allocation workbook; operating-hour log"
     - protocol_id: cp_byproducts_and_waste
       process_id: "aqueous_scouring_and_drying_loose_fibre_carbonising"
       flow_role: "Recovered grease, dirt, sludge, carbonized particles, dust and rejects"
       record_type: "Calibrated scales, dispatch notes and dry-solids tests"
       raw_fields: "stream_id; route; gross_mass; tare_mass; moisture_or_dry_solids; destination; sale_or_waste_status; batch_id"
-      collection_method: "Weigh each dispatch or container and determine moisture/dry solids for variable wet residues"
+      collection_method: "Weigh each dispatch or container and determine moisture/dry solids for variable wet residues. Aggregate saleable by-products separately from wastes and normalize dry mass to matching output"
       unit: "kg wet; kg dry"
       frequency: "Every dispatch; aggregate monthly"
       temporal_coverage: "Full reporting year or complete representative campaign"
       site_scope: "Each facility, route and destination"
-      aggregation_rule: "Aggregate saleable by-products separately from wastes and normalize dry mass to matching output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; dispatch note; destination certificate; dry-solids result"
     - protocol_id: cp_wastewater_monitoring
       process_id: "aqueous_scouring_and_drying_loose_fibre_carbonising"
       flow_role: "Wastewater volume and pollutant loads"
       record_type: "Flow-proportional monitoring and laboratory analysis at key locations"
       raw_fields: "stream_id; route; volume; pH; temperature; conductivity; COD_or_TOC; TSS; relevant_chemicals; sample_time; destination"
-      collection_method: "Monitor key locations and calculate load as concentration × matched discharge volume; identify pre-treatment and final-treatment points"
+      collection_method: "Monitor key locations and calculate load as concentration × matched discharge volume; identify pre-treatment and final-treatment points. Sum measured loads by route; allocate shared final treatment with pre-treatment loads and volume, documenting the method"
       unit: "m3; mg/L; kg pollutant"
       frequency: "Flow continuously where material; laboratory frequency based on permit and process variability"
       temporal_coverage: "Full reporting year or complete representative campaign"
       site_scope: "Each material wastewater stream and final discharge/transfer point"
-      aggregation_rule: "Sum measured loads by route; allocate shared final treatment with pre-treatment loads and volume, documenting the method"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; chain of custody; accredited laboratory result; sampling plan; treatment transfer record"
     - protocol_id: cp_air_and_fuel_emissions
       process_id: "aqueous_scouring_and_drying_loose_fibre_carbonising"
       flow_role: "Direct combustion pollutants and carbonizing dust"
       record_type: "Stack testing, continuous monitors, fuel records, captured-dust mass balance and approved factors"
       raw_fields: "source_id; pollutant; concentration; flow; operating_time; fuel_use; factor; captured_dust; released_dust; route"
-      collection_method: "Prefer direct measurement where required; otherwise calculate from measured fuel use and a cited jurisdiction-appropriate factor"
+      collection_method: "Prefer direct measurement where required; otherwise calculate from measured fuel use and a cited jurisdiction-appropriate factor. Calculate pollutant-specific mass, never aggregate pollutants for published inventory; separate captured waste from released emissions"
       unit: "kg pollutant; mg/Nm3; Nm3; kg fuel"
       frequency: "Permit frequency and each representative operating condition"
       temporal_coverage: "Full reporting year or complete representative campaign"
       site_scope: "Each direct emission point and route"
-      aggregation_rule: "Calculate pollutant-specific mass, never aggregate pollutants for published inventory; separate captured waste from released emissions"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Stack-test report; monitor calibration; factor reference; fuel reconciliation; dust-control maintenance log"
   calculation_rules:
     - id: calc_dry_mass
@@ -1575,6 +1575,25 @@ dataset_production:
       source_ids:
         - iso-14044-2006
         - eu-txt-bref-2023
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use scoured_wool_output for degreased wool and carbonized_wool_output after carbonising, both on a net dry basis. Retain the identity limitation for carbonised wool. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_route_identity
       applies_to: "Dataset identity"
@@ -1693,19 +1712,19 @@ data_sources:
     used_for: "LCI consistency, transparent allocation, normalization, documentation and data-quality framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:31669fe8744367d6ab9c88fc52bba2969377aebff3f313e50e191a5a85dbaeba"
+  source_sha256: "sha256:c4757fe11cfef60b92e8985e98c8676bc436e14ba52c3ca0bdf85600bcc27286"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7658"
+    - unit_id: "normative_7887"
       family: "system_boundary"
       span:
         start:
-          offset: 7658
-          line: 65
+          offset: 7887
+          line: 71
           column: 1
         end:
-          offset: 10711
-          line: 85
+          offset: 10940
+          line: 91
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Route-dependent: received greasy/raw sheep wool for a degreasing or integrated carbonized route; received scoured/degreased loose sheep wool for a carbonizing-only route |\n| starting_condition_role | Foreground gate input whose mass, moisture, wool-fineness class, contamination state and supplier identity anchor the route inventory |\n| product_classification_scope | Loose sheep wool after degreasing or loose-fibre carbonizing, not carded or combed; excludes non-sheep hair, blends and later textile transformations |\n| recursive_input_rule | Purchased scoured wool entering a carbonizing-only facility remains a same-category technosphere input. Link one upstream degreased-wool dataset and stop recursive expansion at that link; do not replace the upstream burden with the carbonizing dataset itself. |\n| upstream_dataset_requirement | Supply chain datasets are required for greasy/raw wool production, purchased scoured wool, chemicals, water, energy carriers, transport when included by study scope, and off-site waste or wastewater treatment. The upstream scoured-wool dataset shall be route- and fibre-type compatible. |\n| disclosure | State route, facility configuration, geographic and temporal coverage, whether scouring and carbonizing are integrated, incoming and outgoing moisture basis, wool-fineness class, recovery/recycling configuration, wastewater destination, excluded treatment steps, and the narrower Scoured Wool UUID limitation for carbonized output. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_modules` | foreground_process_selection | Include only the route modules actually operated. A degreased dataset includes aqueous scouring and drying; an integrated carbonized dataset includes scouring and carbonizing; a carbonizing-only dataset begins with an upstream scoured-wool input. | `eu-txt-bref-2023` |\n| `boundary_scouring_recovery` | aqueous_scouring | Include opening/de-dusting when performed, all scouring/rinsing bowls, mechanical dewatering, drying, grease and dirt separation, internal water recycle, wastewater sent to treatment, recovered wool grease, sludge/dirt, and direct on-site energy emissions. | `eu-txt-bref-2023`; `eu-txt-bat-2022-2508` |\n| `boundary_carbonising` | loose_fibre_carbonising | When the carbonized route applies, include acid preparation and impregnation, hydroextraction, drying and baking, crushing/removal of carbonized vegetable particles, neutralization/rinsing, final drying, acidic wastewater and dust/residue management. | `eu-txt-bref-2023` |\n| `boundary_excluded_steps` | downstream_and_nonproduct_operations | Exclude sheep husbandry, carding, combing, spinning, dyeing, bleaching, mothproofing, fabric carbonizing, packaging beyond the facility's saleable-output gate, and downstream textile manufacture; represent any included exception as a separately identified process. | `un-cpc-30-2025`; `eu-txt-bref-2023` |\n\n"
       headings:
@@ -1724,12 +1743,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7658
-              line: 65
+              offset: 7887
+              line: 71
               column: 1
             end:
-              offset: 7679
-              line: 65
+              offset: 7908
+              line: 71
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1744,16 +1763,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_83088"
+    - unit_id: "normative_85282"
       family: "allocation"
       span:
         start:
-          offset: 83088
-          line: 1364
+          offset: 85282
+          line: 1462
           column: 1
         end:
-          offset: 84756
-          line: 1373
+          offset: 86950
+          line: 1471
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | integrated_and_shared_operations | Avoid allocation first by submetering and subdividing scouring, recovery, carbonizing, wastewater treatment and shared utilities. If subdivision is not feasible, document whether system expansion is appropriate before applying allocation. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `allocation_recovered_grease` | recovered_wool_grease | Treat saleable recovered wool grease as a co-product, not as negative waste. Prefer direct measurement and subdivision of recovery operations. If residual shared burdens require allocation, use a documented physical relationship that reflects the operation; use economic allocation only when no defensible physical relationship exists and report a sensitivity case. | `eu-txt-bref-2023`; `eu-pef-2021-2279` |\n| `allocation_residues` | dirt_sludge_dust_and_wastewater | Assign handling and treatment burdens to the wool route that generated each residue. Do not give avoided-burden credit for composting, recycling, grease sale or other recovery unless the study applies an explicit, consistently documented system-expansion or substitution method. | `eu-txt-bat-2022-2508`; `eu-pef-2021-2279` |\n| `allocation_route_separation` | multiple_wool_routes_and_fineness_classes | Use production records to separate degreased and carbonized routes and wool-fineness classes. When a disclosed production-weighted mix is required, calculate from route-specific dry outputs and inventories; do not use an unweighted category average. | `eu-txt-bref-2023` |\n\n"
       headings:
@@ -1772,12 +1791,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 83088
-              line: 1364
+              offset: 85282
+              line: 1462
               column: 1
             end:
-              offset: 83128
-              line: 1364
+              offset: 85322
+              line: 1462
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1792,16 +1811,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_96847"
+    - unit_id: "normative_100248"
       family: "validation"
       span:
         start:
-          offset: 96847
-          line: 1413
+          offset: 100248
+          line: 1513
           column: 1
         end:
-          offset: 100052
-          line: 1428
+          offset: 103453
+          line: 1528
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference_flow | Fail when the reference product UUID, mass-property UUID, unit-group UUID or kg unit differs from this PCR. For `carbonized_route`, also fail when the narrower-identity limitation is absent. | `un-cpc-30-2025` |\n| `validate_route_process_set` | process_map_and_inventory | Fail when the declared route and included modules conflict: degreased requires scouring; integrated carbonized requires scouring plus carbonizing; carbonizing-only requires carbonizing and one upstream scoured-wool dataset. | `eu-txt-bref-2023` |\n| `validate_scope_qualifiers` | product_identity | Fail when route, sheep-wool fineness class, pure-wool status, incoming state, output moisture basis, residual grease/vegetable-matter specification or not-carded-or-combed state is missing; reject blends and downstream forms from this PCR. | `un-cpc-30-2025`; `eu-txt-bref-2023` |\n| `validate_no_unconditional_average` | aggregation | Fail when degreased and carbonized routes, different carbonizing chemistries, pure wool and blends, or coarse/fine wool are averaged without route-specific records, production weights and an explicit mixed-product scope. | `eu-txt-bref-2023` |\n| `validate_grease_recovery_conditioning` | recovered_wool_grease | Apply the 10-15 kg/t raw wool screen only to coarse wool typically above 35 µm and 50-60 kg/t only to extra-/super-fine wool typically below 20 µm. For other or mixed classes, report foreground rate without either screen. Flag outliers for explanation; do not replace observations. | `eu-txt-bat-2022-2508` |\n| `validate_carbonising_conditions` | sulphuric_acid_carbonising | Require measured bath/retained-acid conditions, drying and baking temperatures, neutralizing agent and final pH. Flag departures from the BREF typical condition ranges for route evidence and product-quality review; do not automatically fail a documented alternative technology. | `eu-txt-bref-2023` |\n| `validate_recovery_and_water_disclosure` | aqueous_scouring | Require gross water, recycle, discharge, recovered grease, dirt/sludge and wastewater destination. Flag absent grease recovery or water recycle for BAT applicability review rather than silently assuming zero. | `eu-txt-bat-2022-2508` |\n| `validate_foreground_completeness` | all_foreground_rows | Fail when a collected/calculated row lacks a collection protocol, matched temporal coverage, normalization basis or supporting record. Treat missing values as incomplete; never fill them from a `reasoned_estimate` range. | `eu-txt-bat-2022-2508`; `iso-14044-2006` |\n| `validate_mass_balance` | each_route | Fail when wet and dry bases are mixed. Flag material dry-mass imbalance for investigation and require an explanation for unresolved difference; prohibit undisclosed balancing flows. | `iso-14044-2006` |\n| `validate_allocation` | multifunctional_operations | Fail when co-product or shared-treatment allocation is undisclosed or when economic allocation is used without first documenting subdivision/system-expansion and physical-relationship assessment. | `eu-pef-2021-2279`; `iso-14044-2006` |\n\n"
       headings:
@@ -1820,12 +1839,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 96847
-              line: 1413
+              offset: 100248
+              line: 1513
               column: 1
             end:
-              offset: 96869
-              line: 1413
+              offset: 100270
+              line: 1513
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1844,285 +1863,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_modules"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7887"
       source_span:
         start:
-          offset: 9322
-          line: 80
+          offset: 9551
+          line: 86
           column: 1
         end:
-          offset: 9651
-          line: 80
+          offset: 9880
+          line: 86
           column: 330
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_scouring_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7887"
       source_span:
         start:
-          offset: 9652
-          line: 81
+          offset: 9881
+          line: 87
           column: 1
         end:
-          offset: 10007
-          line: 81
+          offset: 10236
+          line: 87
           column: 356
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_carbonising"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7887"
       source_span:
         start:
-          offset: 10008
-          line: 82
+          offset: 10237
+          line: 88
           column: 1
         end:
-          offset: 10334
-          line: 82
+          offset: 10563
+          line: 88
           column: 327
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_excluded_steps"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7887"
       source_span:
         start:
-          offset: 10335
-          line: 83
+          offset: 10564
+          line: 89
           column: 1
         end:
-          offset: 10709
-          line: 83
+          offset: 10938
+          line: 89
           column: 375
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_83088"
+      unit_id: "normative_85282"
       source_span:
         start:
-          offset: 83201
-          line: 1368
+          offset: 85395
+          line: 1466
           column: 1
         end:
-          offset: 83550
-          line: 1368
+          offset: 85744
+          line: 1466
           column: 350
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recovered_grease"
       identity_kind: "explicit"
-      unit_id: "normative_83088"
+      unit_id: "normative_85282"
       source_span:
         start:
-          offset: 83551
-          line: 1369
+          offset: 85745
+          line: 1467
           column: 1
         end:
-          offset: 84017
-          line: 1369
+          offset: 86211
+          line: 1467
           column: 467
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residues"
       identity_kind: "explicit"
-      unit_id: "normative_83088"
+      unit_id: "normative_85282"
       source_span:
         start:
-          offset: 84018
-          line: 1370
+          offset: 86212
+          line: 1468
           column: 1
         end:
-          offset: 84403
-          line: 1370
+          offset: 86597
+          line: 1468
           column: 386
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_83088"
+      unit_id: "normative_85282"
       source_span:
         start:
-          offset: 84404
-          line: 1371
+          offset: 86598
+          line: 1469
           column: 1
         end:
-          offset: 84754
-          line: 1371
+          offset: 86948
+          line: 1469
           column: 351
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 96942
-          line: 1417
+          offset: 100343
+          line: 1517
           column: 1
         end:
-          offset: 97204
-          line: 1417
+          offset: 100605
+          line: 1517
           column: 263
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_process_set"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 97205
-          line: 1418
+          offset: 100606
+          line: 1518
           column: 1
         end:
-          offset: 97512
-          line: 1418
+          offset: 100913
+          line: 1518
           column: 308
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 97513
-          line: 1419
+          offset: 100914
+          line: 1519
           column: 1
         end:
-          offset: 97844
-          line: 1419
+          offset: 101245
+          line: 1519
           column: 332
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_unconditional_average"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 97845
-          line: 1420
+          offset: 101246
+          line: 1520
           column: 1
         end:
-          offset: 98142
-          line: 1420
+          offset: 101543
+          line: 1520
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validate_grease_recovery_conditioning"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 98143
-          line: 1421
+          offset: 101544
+          line: 1521
           column: 1
         end:
-          offset: 98519
-          line: 1421
+          offset: 101920
+          line: 1521
           column: 377
     - pointer: "/validation_rules/5"
       rule_id: "validate_carbonising_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 98520
-          line: 1422
+          offset: 101921
+          line: 1522
           column: 1
         end:
-          offset: 98887
-          line: 1422
+          offset: 102288
+          line: 1522
           column: 368
     - pointer: "/validation_rules/6"
       rule_id: "validate_recovery_and_water_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 98888
-          line: 1423
+          offset: 102289
+          line: 1523
           column: 1
         end:
-          offset: 99187
-          line: 1423
+          offset: 102588
+          line: 1523
           column: 300
     - pointer: "/validation_rules/7"
       rule_id: "validate_foreground_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 99188
-          line: 1424
+          offset: 102589
+          line: 1524
           column: 1
         end:
-          offset: 99514
-          line: 1424
+          offset: 102915
+          line: 1524
           column: 327
     - pointer: "/validation_rules/8"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 99515
-          line: 1425
+          offset: 102916
+          line: 1525
           column: 1
         end:
-          offset: 99758
-          line: 1425
+          offset: 103159
+          line: 1525
           column: 244
     - pointer: "/validation_rules/9"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 99759
-          line: 1426
+          offset: 103160
+          line: 1526
           column: 1
         end:
-          offset: 100050
-          line: 1426
+          offset: 103451
+          line: 1526
           column: 292
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7658"
+      unit_id: "normative_7887"
       source_span:
         start:
-          offset: 7658
-          line: 65
+          offset: 7887
+          line: 71
           column: 1
         end:
-          offset: 7679
-          line: 65
+          offset: 7908
+          line: 71
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7658"
+      unit_id: "normative_7887"
       source_span:
         start:
-          offset: 7707
-          line: 69
+          offset: 7936
+          line: 75
           column: 1
         end:
-          offset: 9249
-          line: 76
+          offset: 9478
+          line: 82
           column: 349
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_83088"
+      unit_id: "normative_85282"
       source_span:
         start:
-          offset: 83088
-          line: 1364
+          offset: 85282
+          line: 1462
           column: 1
         end:
-          offset: 83128
-          line: 1364
+          offset: 85322
+          line: 1462
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_96847"
+      unit_id: "normative_100248"
       source_span:
         start:
-          offset: 96847
-          line: 1413
+          offset: 100248
+          line: 1513
           column: 1
         end:
-          offset: 96869
-          line: 1413
+          offset: 100270
+          line: 1513
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2131,5 +2150,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:31669fe8744367d6ab9c88fc52bba2969377aebff3f313e50e191a5a85dbaeba"
-  generated_content_sha256: "sha256:63e731d8b8902c33d845706586570ed081e7393cdfd8eb84715aa061b1c48b94"
+    sha256: "sha256:c4757fe11cfef60b92e8985e98c8676bc436e14ba52c3ca0bdf85600bcc27286"
+  generated_content_sha256: "sha256:a3c84479c3c2f72402121e3cb5e5efc424fdfd9aa49cd2e1514c97f72c4c6b5a"

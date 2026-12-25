@@ -33,11 +33,11 @@ The PCR excludes complete machines, generic fasteners and standard articles sold
 | How much | 1 kg of accepted finished part output |
 | How well | Conforms to the declared drawing revision, material specification, dimensional tolerances, surface condition and factory acceptance criteria |
 | How long or cycle | At factory-gate release for the declared production period; service life is reported separately and is not the reference-flow duration |
-| reference_flow_link | Net accepted output mass from `part_manufacturing` normalized to 1 kg, excluding rejected parts and production scrap |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished CPC 43944 machinery part or subassembly |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes complete machines, generic fasteners and standard articles sold
 | Required qualifiers | covered equipment family; part number and drawing revision; single component or subassembly; material composition and grades; finished mass; manufacturing technologies; surface treatment; plant and geography; reporting period; acceptance specification; recycled content; treatment of internal rework; factory-gate unpackaged state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net accepted output mass from `part_manufacturing` normalized to 1 kg, excluding rejected parts and production scrap
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Record separately when stainless sheet is issued to forming or machining for the
 - Amount rule: Net issued mass minus documented unused material returned unchanged to controlled inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -114,7 +116,7 @@ Record separately when primary aluminium-alloy sheet is issued; do not use this 
 - Amount rule: Net issued mass minus documented unused sheet returned unchanged to controlled inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -129,7 +131,7 @@ Record separately when PA6 granulate crosses the boundary for moulded parts; dec
 - Amount rule: Net dry-equivalent issued mass after subtracting documented unopened returns and internally returned regrind
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -144,7 +146,7 @@ Record metered electricity consumed by the included production operations and al
 - Amount rule: Metered process electricity plus consistently allocated shared-site electricity, converted under `mu_electricity`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -159,7 +161,7 @@ Record when process water is supplied for aqueous cleaning, rinsing or water-bas
 - Amount rule: Metered or mass-balanced process-water input attributable to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -174,7 +176,7 @@ Record only when a solid steel wire consumable is used for joining; flux-cored w
 - Amount rule: Issued wire mass less documented unused wire returned to controlled inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_welding_records`
@@ -189,7 +191,7 @@ Record only when carbon dioxide is purchased as welding shielding gas; mixture g
 - Amount rule: Delivered mass plus opening inventory minus closing inventory, returned cylinders and measured recovered gas
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_welding_records`
@@ -207,12 +209,14 @@ Record only when carbon dioxide is purchased as welding shielding gas; mixture g
 
 Record only accepted output conforming to the declared drawing and factory acceptance specification.
 
+Output measurement — Measured net accepted finished output mass, excluding distribution packaging.
+
 - Selected flow: Finished CPC 43944 machinery part or subassembly
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net accepted finished output mass, excluding distribution packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_records`
@@ -229,7 +233,7 @@ Record segregated stainless offcuts, chips and rejected stainless workpieces lea
 - Amount rule: Weighed stainless scrap sent to external treatment, net of documented internal closed-loop return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -244,7 +248,7 @@ Record segregated aluminium offcuts, chips and rejected aluminium workpieces lea
 - Amount rule: Weighed aluminium scrap sent to external treatment, net of documented internal closed-loop return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -259,7 +263,7 @@ Record PA6 runners, purge, trimmings and rejected mouldings leaving the foregrou
 - Amount rule: Weighed PA6 waste sent to external treatment, net of documented regrind returned within the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -274,7 +278,7 @@ Record water-miscible machining coolant removed from service and sent to externa
 - Amount rule: Weighed or documented transfer mass of spent coolant leaving the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -289,7 +293,7 @@ Record wastewater generated by aqueous part cleaning or rinsing that leaves the 
 - Amount rule: Metered discharge mass or water-balance result after subtracting measured evaporation and internal recirculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -306,7 +310,7 @@ Record direct fossil carbon dioxide released from the purchased shielding-gas in
 - Amount rule: Calculated purchased shielding-gas consumption minus measured capture or return; zero when the carbon-dioxide shielding route is not used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished unpackaged part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_welding_records`
@@ -323,15 +327,17 @@ Record direct fossil carbon dioxide released from the purchased shielding-gas in
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_records` | `part_manufacturing` | stainless sheet, primary aluminium-alloy sheet and PA6 input | purchase, warehouse issue and bill-of-material records | part number; material flow row; grade; form; supplier; virgin/recycled state; opening stock; receipts; issues; unchanged returns; closing stock; mass | Reconcile material ledger to the declared part and production order | kg | Each production order; monthly reconciliation | At least 12 consecutive representative months or the full campaign | Reporting site and declared part family | Sum net issues by atomic material flow, then divide by accepted output mass | Approved bill of materials; supplier certificate; calibrated scale records; stock reconciliation |
-| `cp_utility_records` | `part_manufacturing` | electricity, process water and cleaning wastewater | meters, invoices and water balance | meter id; opening/closing reading; unit; process allocation; recirculation; evaporation; wastewater discharge | Read dedicated meters where available; otherwise document a causal allocation and water balance | MJ for electricity; kg for water | Monthly and at route change | Same period as product output | Reporting site; included equipment and shared-load boundary declared | Convert units, subtract excluded loads, and normalize to accepted output mass | Meter calibration; invoice reconciliation; allocation worksheet; water-balance closure |
-| `cp_welding_records` | `part_manufacturing` | solid wire, carbon dioxide input and direct carbon dioxide release | issue, cylinder and capture records | wire issue/return mass; cylinder deliveries/returns; opening/closing gas stock; gas composition; captured gas | Reconcile consumable issues and cylinder inventory to welding orders | kg | Each welding order; monthly reconciliation | Same period as welded product output | Reporting site and declared welding cells | Net wire issue and gas consumption divided by accepted output; direct release by `calc_co2_release` | Supplier delivery records; inventory reconciliation; gas composition; capture meter if used |
+| `cp_material_records` | `part_manufacturing` | stainless sheet, primary aluminium-alloy sheet and PA6 input | purchase, warehouse issue and bill-of-material records | part number; material flow row; grade; form; supplier; virgin/recycled state; opening stock; receipts; issues; unchanged returns; closing stock; mass | Reconcile material ledger to the declared part and production order. Sum net issues by atomic material flow, then divide by accepted output mass | kg | Each production order; monthly reconciliation | At least 12 consecutive representative months or the full campaign | Reporting site and declared part family | per 1 kg reference flow | Approved bill of materials; supplier certificate; calibrated scale records; stock reconciliation |
+| `cp_utility_records` | `part_manufacturing` | electricity, process water and cleaning wastewater | meters, invoices and water balance | meter id; opening/closing reading; unit; process allocation; recirculation; evaporation; wastewater discharge | Read dedicated meters where available; otherwise document a causal allocation and water balance. Convert units, subtract excluded loads, and normalize to accepted output mass | MJ for electricity; kg for water | Monthly and at route change | Same period as product output | Reporting site; included equipment and shared-load boundary declared | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet; water-balance closure |
+| `cp_welding_records` | `part_manufacturing` | solid wire, carbon dioxide input and direct carbon dioxide release | issue, cylinder and capture records | wire issue/return mass; cylinder deliveries/returns; opening/closing gas stock; gas composition; captured gas | Reconcile consumable issues and cylinder inventory to welding orders. Net wire issue and gas consumption divided by accepted output; direct release by `calc_co2_release` | kg | Each welding order; monthly reconciliation | Same period as welded product output | Reporting site and declared welding cells | per 1 kg reference flow | Supplier delivery records; inventory reconciliation; gas composition; capture meter if used |
 | `cp_product_output_records` | `part_manufacturing` | accepted finished part | production and inspection records | part number; drawing revision; produced count; accepted count; rejected count; net unit mass; total accepted mass | Weigh representative units or production lots and reconcile to inspection release | kg | Each lot | Full reporting period | Reporting site and declared part | Sum accepted unpackaged mass only | Calibrated scale; inspection release; nonconformance log |
-| `cp_waste_records` | `part_manufacturing` | stainless scrap, aluminium scrap, PA6 scrap and spent coolant | waste container, transfer and treatment records | waste row; material grade; gross/tare mass; internal return; destination; treatment route; date | Weigh segregated waste or use verified transfer-document mass | kg | Each shipment; monthly reconciliation | Same period as product output | Reporting site | Sum external waste by atomic flow net of documented internal return, then normalize | Scale calibration; transfer note; waste classification; recycler receipt |
+| `cp_waste_records` | `part_manufacturing` | stainless scrap, aluminium scrap, PA6 scrap and spent coolant | waste container, transfer and treatment records | waste row; material grade; gross/tare mass; internal return; destination; treatment route; date | Weigh segregated waste or use verified transfer-document mass. Sum external waste by atomic flow net of documented internal return, then normalize | kg | Each shipment; monthly reconciliation | Same period as product output | Reporting site | per 1 kg reference flow | Scale calibration; transfer note; waste classification; recycler receipt |
 
 ### Calculation Rules
 

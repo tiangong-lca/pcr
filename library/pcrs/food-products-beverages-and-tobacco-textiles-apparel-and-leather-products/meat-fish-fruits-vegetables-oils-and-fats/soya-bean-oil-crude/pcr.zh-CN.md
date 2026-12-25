@@ -42,7 +42,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 粗豆油 `6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量接收大豆，并将验收投入归一化到 1 kg 最终粗油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_soybean_receipts`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用分表计量或有文件依据的分表规则将电力分配给预处理
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -147,7 +147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按能源载体和作业计量；未发生热预处理时标记为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -170,7 +170,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量；仅可按已记录水分进行换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_transfer_records`
@@ -185,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量豆皮产出并保留水分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_records`
@@ -202,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据接收和清理记录称量或核对筛除物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_records`
@@ -219,7 +219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：针对每个排放源和控制配置使用烟道测试、连续记录或已披露的批准排放计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_release_records`
@@ -235,13 +235,15 @@ sync_with: pcr.en-US.md
 
 记录进入提取过程的内部预处理原料，并与预处理过程输出核对。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Prepared soya bean flakes or press feed, internal
 - 流属性/单位：Mass / kg
 - 数量规则：计入已记录库存变化后，与对应内部转移输出相等
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_transfer_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -250,13 +252,15 @@ sync_with: pcr.en-US.md
 
 溶剂路线记录经期初期末库存调整的外购或外部供应补充溶剂；不得把全部循环溶剂记作投入。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Hexane or declared extraction solvent, make-up supply
 - 流属性/单位：Mass / kg
 - 数量规则：外部接收量加期初库存、减期末库存和有记录的外部转移；体积仅可用实测密度换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -265,13 +269,15 @@ sync_with: pcr.en-US.md
 
 记录浸出器或榨机、泵、真空系统、冷凝器、豆粕处理和回收辅助设备的计量电力。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Electricity, facility supply mix
 - 流属性/单位：Energy / kWh
 - 数量规则：通过有文件依据的分表计量提取和回收线电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -280,13 +286,15 @@ sync_with: pcr.en-US.md
 
 记录用于调质、油品汽提、豆粕脱溶与烘烤、干燥和溶剂回收的路线特定蒸汽、外购热或燃料。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Steam, heat, or fuel supply by carrier
 - 流属性/单位：Energy / MJ
 - 数量规则：按载体和蒸汽状态计量；区分场内燃料燃烧与外购热
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -295,13 +303,15 @@ sync_with: pcr.en-US.md
 
 记录蒸汽发生、冷凝器、洗涤和其他提取线用途的跨边界补充水；循环水不得重复计数。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Process water or cooling-water make-up
 - 流属性/单位：Mass / kg
 - 数量规则：按用途计量补充水；只有跨同一边界的实测回流水才可扣除
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -318,13 +328,15 @@ sync_with: pcr.en-US.md
 
 记录下游精炼前转入储存的粗油，并与最终装运、库存变化、样品、泄漏和不合格物料核对。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Crude soya bean oil, internal transfer
 - 流属性/单位：Mass / kg
 - 数量规则：油品脱溶后或压榨澄清后的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_transfer_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -333,13 +345,15 @@ sync_with: pcr.en-US.md
 
 按市场状态、水分、蛋白等级和去向分别记录已脱溶豆粕、白豆片、压榨饼或其他高蛋白共产品。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Soya bean meal, flakes, or press cake by declared grade
 - 流属性/单位：Mass / kg
 - 数量规则：称量各共产品流并保留水分和等级基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -348,13 +362,15 @@ sync_with: pcr.en-US.md
 
 将回收溶剂作为内部循环记录以检查溶剂平衡；不得分配上游负荷，也不得计入外部补充投入。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Recovered extraction solvent, internal
 - 流属性/单位：Mass / kg
 - 数量规则：实测返回过程循环的回收溶剂量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solvent_balance_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -365,13 +381,15 @@ sync_with: pcr.en-US.md
 
 按实测量和处理路线记录废水、分离器残渣、废洗涤材料、污泥和含油固体。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Facility-specific wastewater or extraction residue
 - 流属性/单位：Mass / kg
 - 数量规则：计量废水并称量残渣；实测时保留溶剂浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -382,13 +400,15 @@ sync_with: pcr.en-US.md
 
 溶剂路线应尽可能用场址期间平衡记录排气、泄漏、储存、停机和其他无组织来源的直接溶剂总损失。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Hexane or declared extraction solvent to air
 - 流属性/单位：Mass / kg
 - 数量规则：依据场址溶剂平衡计算，并分别报告进入产品或废水的实测残留，避免重复计数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -397,13 +417,15 @@ sync_with: pcr.en-US.md
 
 分别记录场内锅炉、干燥器、豆粕冷却器、排气口和控制装置的直接基本流；外购能源的上游排放由供应数据集承担。
 
+原始记录基准　每 1 kg 中间粗油产出。
+
 - 选定流：Each measured elementary flow to air or water
 - 流属性/单位：Mass / kg
 - 数量规则：使用监测值或与燃料、烟道、运行时间和控制效率绑定且已披露的批准计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_release_records`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -423,7 +445,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计入有记录转移损失或取样后，与提取过程输出相等
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_loadout_records`
@@ -438,7 +460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别计量或取得各物料的采购/领用记录；不得合并不同载体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_loadout_records`
@@ -456,12 +478,14 @@ sync_with: pcr.en-US.md
 
 这是脱溶、冷却、已声明粗油整理、储存和装运准备后的定量参考输出。
 
+产出计量　将实测净装运质量归一化为恰好 1 kg。
+
 - 选定流：粗豆油 `6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：将实测净装运质量归一化为恰好 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_loadout_records`
@@ -478,7 +502,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据核对后的油罐和事件记录称量或计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_loadout_records`
@@ -495,7 +519,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用罐区记录、监测或已披露的批准计算，并证明不与 `hexane_voc_release` 重复
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口最终粗大豆油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_release_records`
@@ -517,13 +541,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_soybean_receipts` | `soybean_receiving_preparation` | 接收大豆 | 地磅、接收检验和供应商批次记录 | lot_id; supplier; origin; receipt_time; gross_mass; tare_mass; net_mass; moisture; foreign_matter; damaged_seed_fraction; accepted_mass | 校准地磅与有代表性的批次取样 | kg; mass % | 每次交付 | 至少连续 12 个月或声明期间的全部生产季 | 代表工厂的全部供应批次 | 汇总验收净质量；拒收质量单列；计算水分和杂质加权值 | 秤校准、取样计划、实验室结果及库存核对 |
-| `cp_utility_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | 电力、燃料、蒸汽、热和水 | 仪表、发票、锅炉日志和分表记录 | carrier; meter_id; opening_reading; closing_reading; unit; steam_pressure_temperature; fuel_LHV_HHV_basis; allocation_driver; operating_hours | 优先校准分表；否则依据全厂记录进行有文件依据的工程分配 | kWh; MJ; kg steam; kg water; carrier-specific | 连续或每个账单期 | 与产品和共产品记录相同期间 | 全部纳入设备和场内公用工程系统 | 按载体和过程汇总；仅用有文件依据的因子换算；期间核对后归一化 | 仪表校准、发票、锅炉效率记录和分配工作表 |
-| `cp_process_transfer_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | 预处理原料与中间粗油 | 皮带秤、罐计量、批记录和转移日志 | timestamp; source_process; destination_process; mass_or_volume; density; temperature; moisture; opening_stock; closing_stock; samples | 内部转移点直接计量 | 首选 kg；使用 L 时记录密度和温度 | 每批或连续累计 | 与参考产出相同期间 | 纳入过程之间的全部内部转移 | 归一化前核对发送与接收记录及库存变化 | 校准、批次追溯和签字确认的转移核对 |
-| `cp_solvent_balance_records` | `oil_extraction_recovery` | 新鲜、回收、储存、转移、残留和释放溶剂 | 采购记录、罐计量、流量计、回收计量、产品/残渣检测和事件日志 | solvent_identity; receipts; opening_stock; closing_stock; external_transfers; recovered_internal; residual_in_oil; residual_in_meal; residual_in_wastewater; measured_vent_release; spill_release | 含实测库存变化的期间物料平衡，并单列非空气去向 | 首选 kg；使用 L 时记录实测密度 | 每次交付及每日或每批库存；每月和每年进行期间平衡 | 完整声明生产期间 | 整个溶剂系统、储存、回收、排气、产品和废水 | 计算净补充量并核对各去向；防止储存损失与排气损失重复 | 罐校准、密度与温度记录、采购发票、回收仪表检查和事件报告 |
-| `cp_coproduct_waste_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | 豆皮、豆粕或豆饼、筛除物、废水和残渣 | 秤、罐表、实验室检测、废物联单和销售记录 | stream_id; quantity; moisture; grade; protein_or_oil_content_if_relevant; destination; sale_or_waste_status; treatment | 计量每个不同物流和去向 | kg; kg water; 需要质量换算时 m3 仅可结合密度 | 每批、每次装运或处置 | 与参考产出相同期间 | 纳入过程产生的全部共产品和废物 | 按物流、等级和去向汇总；不得用共产品抵减投入 | 秤校准、销售发票、联单、实验室结果和质量平衡核对 |
-| `cp_storage_loadout_records` | `crude_oil_storage_loadout` | 粗油储存、整理与参考装运 | 罐计量、称重或流量计票据、公用工程领用记录和质量检测 | tank_id; opening_stock; closing_stock; receipts; loadout_mass; density; temperature; filtration_or_degumming_status; storage_days; nitrogen; utilities; samples; off_spec; spills | 校准罐计量和交接计量，并进行批次检测 | 首选 kg；使用 L 时记录密度和温度 | 每次转移、每日库存及每个装运批次 | 完整声明生产期间 | 范围内全部粗油罐和装运线 | 核对提取转移、库存变化、装运、样品、不合格料和泄漏；归一化合格净装运量 | 校准与交接票据、罐区核对、批次谱系和实验室报告 |
-| `cp_direct_release_records` | `soybean_receiving_preparation`; `oil_extraction_recovery`; `crude_oil_storage_loadout` | 直接基本流 | 烟道测试、连续监测、溶剂平衡、许可计算、废水检测和事件日志 | source_id; pollutant; method; concentration; flow_rate; operating_time; control_device; control_efficiency; discharge_quantity; incident_quantity | 排放源特定监测或已披露的批准计算 | kg pollutant; supporting concentration and flow fields | 方法或许可要求的频次；事件发生时记录 | 与活动数据相同期间 | 每个纳入的排气口、烟道、排口、储罐和无组织排放源 | 分别计算各基本流并将溶剂排放与溶剂平衡核对 | 方法引用、校准、检出限、控制运行日志和审核轨迹 |
+| `cp_soybean_receipts` | `soybean_receiving_preparation` | 接收大豆 | 地磅、接收检验和供应商批次记录 | lot_id; supplier; origin; receipt_time; gross_mass; tare_mass; net_mass; moisture; foreign_matter; damaged_seed_fraction; accepted_mass | 校准地磅与有代表性的批次取样。汇总验收净质量；拒收质量单列；计算水分和杂质加权值 | kg; mass % | 每次交付 | 至少连续 12 个月或声明期间的全部生产季 | 代表工厂的全部供应批次 | 每 1 kg 参考流 | 秤校准、取样计划、实验室结果及库存核对 |
+| `cp_utility_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | 电力、燃料、蒸汽、热和水 | 仪表、发票、锅炉日志和分表记录 | carrier; meter_id; opening_reading; closing_reading; unit; steam_pressure_temperature; fuel_LHV_HHV_basis; allocation_driver; operating_hours | 优先校准分表；否则依据全厂记录进行有文件依据的工程分配。按载体和过程汇总；仅用有文件依据的因子换算；期间核对后归一化 | kWh; MJ; kg steam; kg water; carrier-specific | 连续或每个账单期 | 与产品和共产品记录相同期间 | 全部纳入设备和场内公用工程系统 | 每 1 kg 参考流 | 仪表校准、发票、锅炉效率记录和分配工作表 |
+| `cp_process_transfer_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | 预处理原料与中间粗油 | 皮带秤、罐计量、批记录和转移日志 | timestamp; source_process; destination_process; mass_or_volume; density; temperature; moisture; opening_stock; closing_stock; samples | 内部转移点直接计量。归一化前核对发送与接收记录及库存变化 | 首选 kg；使用 L 时记录密度和温度 | 每批或连续累计 | 与参考产出相同期间 | 纳入过程之间的全部内部转移 | 每 1 kg 参考流 | 校准、批次追溯和签字确认的转移核对 |
+| `cp_solvent_balance_records` | `oil_extraction_recovery` | 新鲜、回收、储存、转移、残留和释放溶剂 | 采购记录、罐计量、流量计、回收计量、产品/残渣检测和事件日志 | solvent_identity; receipts; opening_stock; closing_stock; external_transfers; recovered_internal; residual_in_oil; residual_in_meal; residual_in_wastewater; measured_vent_release; spill_release | 含实测库存变化的期间物料平衡，并单列非空气去向。计算净补充量并核对各去向；防止储存损失与排气损失重复 | 首选 kg；使用 L 时记录实测密度 | 每次交付及每日或每批库存；每月和每年进行期间平衡 | 完整声明生产期间 | 整个溶剂系统、储存、回收、排气、产品和废水 | 每 1 kg 参考流 | 罐校准、密度与温度记录、采购发票、回收仪表检查和事件报告 |
+| `cp_coproduct_waste_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | 豆皮、豆粕或豆饼、筛除物、废水和残渣 | 秤、罐表、实验室检测、废物联单和销售记录 | stream_id; quantity; moisture; grade; protein_or_oil_content_if_relevant; destination; sale_or_waste_status; treatment | 计量每个不同物流和去向。按物流、等级和去向汇总；不得用共产品抵减投入 | kg; kg water; 需要质量换算时 m3 仅可结合密度 | 每批、每次装运或处置 | 与参考产出相同期间 | 纳入过程产生的全部共产品和废物 | 每 1 kg 参考流 | 秤校准、销售发票、联单、实验室结果和质量平衡核对 |
+| `cp_storage_loadout_records` | `crude_oil_storage_loadout` | 粗油储存、整理与参考装运 | 罐计量、称重或流量计票据、公用工程领用记录和质量检测 | tank_id; opening_stock; closing_stock; receipts; loadout_mass; density; temperature; filtration_or_degumming_status; storage_days; nitrogen; utilities; samples; off_spec; spills | 校准罐计量和交接计量，并进行批次检测。核对提取转移、库存变化、装运、样品、不合格料和泄漏；归一化合格净装运量 | 首选 kg；使用 L 时记录密度和温度 | 每次转移、每日库存及每个装运批次 | 完整声明生产期间 | 范围内全部粗油罐和装运线 | 每 1 kg 参考流 | 校准与交接票据、罐区核对、批次谱系和实验室报告 |
+| `cp_direct_release_records` | `soybean_receiving_preparation`; `oil_extraction_recovery`; `crude_oil_storage_loadout` | 直接基本流 | 烟道测试、连续监测、溶剂平衡、许可计算、废水检测和事件日志 | source_id; pollutant; method; concentration; flow_rate; operating_time; control_device; control_efficiency; discharge_quantity; incident_quantity | 排放源特定监测或已披露的批准计算。分别计算各基本流并将溶剂排放与溶剂平衡核对 | kg pollutant; supporting concentration and flow fields | 方法或许可要求的频次；事件发生时记录 | 与活动数据相同期间 | 每个纳入的排气口、烟道、排口、储罐和无组织排放源 | 每 1 kg 参考流 | 方法引用、校准、检出限、控制运行日志和审核轨迹 |
 
 ### 计算规则
 
@@ -535,6 +559,7 @@ sync_with: pcr.en-US.md
 | `calc_hexane_temporary_screen` | 缺少场址平衡的溶剂路线 | AP-42 的 3.3 L/Mg 原料大豆因子仅为 D 级临时筛查默认值。必须用有文件依据的密度和实测大豆处理量换算，标记结果为临时值，并在比较性或发布级使用前替换。 | 原料大豆处理量；3.3 L/Mg 筛查因子；代表性密度 | 明确标记的临时总损失筛查值 | `us-epa-ap42-9-11-1-1995` |
 | `calc_process_mass_balance` | 各过程及完整前景系统 | 在一致水分和溶剂基准上核对实测投入 = 产品 + 共产品 + 废物 + 排放 + 库存变化 + 已记录测量差额 | 全部质量流、库存、水分和残留溶剂记录 | 平衡闭合度和未解释差额 | `iso-14044-2006`; `us-epa-ap42-9-11-1-1995` |
 | `calc_allocation_factors` | 共享过程负荷 | 输出 i 的分配因子 = i 的声明分配数量或价值 / 所有共产品同一基准之和；因子须在舍入容差内合计为 1 | 实测共产品数量、选定物理关系或价值及声明期间 | 分配因子和敏感性方案 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

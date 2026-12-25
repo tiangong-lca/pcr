@@ -39,11 +39,13 @@ The normative Chinese product name in this library is **去壳稻米**. The sele
 | How much | 1 kg net husked rice |
 | How well | Meets the declared product specification and applicable legal/contract quality limits; moisture and impurity basis declared; not intentionally whitened or polished |
 | How long or cycle | One production lot at the declared mill/factory gate; no use-duration function applies to this mass product |
-| reference_flow_link | One kilogram of net conforming output from `dehusking_and_separation`, or from the last included conditioning/packaging process when that later gate is declared |
+| reference_flow_link | `husked_rice_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Husked rice `f762700e-8463-40fa-a164-0ecd28c744d6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +53,8 @@ The normative Chinese product name in this library is **去壳稻米**. The sele
 | Required qualifiers | dehusking state; declared gate; moisture content and measurement basis; rice species/variety or grain class when known; geographic origin; production technology; conditioning/drying status; bulk or packaging status; product grade and applicable specification; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One kilogram of net conforming output from `dehusking_and_separation`, or from the last included conditioning/packaging process when that later gate is declared
 
 ## 4. Measurement and Unit Rules
 
@@ -110,7 +114,7 @@ Record all paddy entering the foreground, including supplier/origin, lot, receip
 - Amount rule: measured net receipt mass adjusted for documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paddy_receipts`
@@ -132,7 +136,7 @@ Record metered or equipment-submetered electricity used for intake, conveying, s
 - Amount rule: measured electricity attributable to receipt and cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_cleaning`
@@ -162,7 +166,7 @@ Calculate the internal transfer from measured receipts, removed foreign matter, 
 - Amount rule: calculated mass transferred to `dehusking_and_separation`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paddy_receipts`
@@ -182,13 +186,15 @@ Calculate the internal transfer from measured receipts, removed foreign matter, 
 
 Measure rejects removed by screens, destoners, magnets, or manual sorting and record treatment or disposal destination.
 
+Source basis — per kg paddy received.
+
 - Selected flow: Grain-cleaning rejects
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg paddy received
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_outputs_cleaning`
 - Range: Provisional cleaning-reject screening range
@@ -217,7 +223,7 @@ Record the measured internal transfer from cleaning, reconciled to the preceding
 - Amount rule: measured or reconciled internal-transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dehusking_mass_outputs`
@@ -239,7 +245,7 @@ Record electricity used by huskers, separators, aspiration, conveying, and assoc
 - Amount rule: measured electricity attributable to dehusking and separation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_dehusking`
@@ -264,12 +270,16 @@ Record electricity used by huskers, separators, aspiration, conveying, and assoc
 
 Record net conforming husked rice after separation. The product has only the husk removed; intentional bran or germ removal is excluded.
 
+Measurement basis — exactly 1 kg net conforming reference product after normalization.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Husked rice `f762700e-8463-40fa-a164-0ecd28c744d6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net conforming reference product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-198-1995-rice`
@@ -292,7 +302,7 @@ Measure separated husk and declare whether it is sold, used internally, transfer
 - Amount rule: measured husk mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_outputs_dehusking`
@@ -316,7 +326,7 @@ Measure non-conforming rice fractions separately from husk and record recovery, 
 - Amount rule: measured mass by material class and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_outputs_dehusking`
@@ -340,7 +350,7 @@ Include this row when dehusking or aspiration vents directly to air. Use stack/a
 - Amount rule: measured release or calculated release from collected operating records and a declared factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net husked rice reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -363,13 +373,15 @@ Include this row when dehusking or aspiration vents directly to air. Use stack/a
 
 Record the internal transfer or separately purchased husked rice. Purchased same-category input must retain its upstream dataset and must not be treated as internally produced.
 
+Source basis — per 1 kg conditioned husked rice released.
+
 - Selected flow: Husked rice
 - Flow property / unit: Mass / kg
 - Amount rule: measured input mass and origin by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned husked rice released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_mass_and_moisture`
 
@@ -377,13 +389,15 @@ Record the internal transfer or separately purchased husked rice. Purchased same
 
 Include when conditioning or storage occurs before the declared output gate.
 
+Source basis — per 1 kg conditioned husked rice released.
+
 - Selected flow: Electricity, supplied to the facility
 - Flow property / unit: Energy / kWh
 - Amount rule: measured electricity attributable to the included lot and storage period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned husked rice released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_conditioning`
 - Range: Provisional conditioning-electricity screening range
@@ -399,13 +413,15 @@ Include when conditioning or storage occurs before the declared output gate.
 
 Include when thermal drying is used. Preserve the purchased energy-carrier identity and link its supply dataset; if fuel is combusted on-site, add fuel-specific direct emissions using documented factors or measurements in the concrete dataset.
 
+Source basis — per 1 kg conditioned husked rice released.
+
 - Selected flow: Thermal energy carrier or fuel, technology-specific
 - Flow property / unit: Energy / MJ
 - Amount rule: measured purchased energy or fuel converted to lower/heating-value energy with the declared basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned husked rice released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_conditioning`
 - Range: Provisional thermal-energy screening range
@@ -429,13 +445,15 @@ Include when thermal drying is used. Preserve the purchased energy-carrier ident
 
 Record product released from conditioning/storage with mass, moisture, release date, and storage loss reconciled.
 
+Source basis — per 1 kg conditioned husked rice released.
+
 - Selected flow: Husked rice
 - Flow property / unit: Mass / kg
 - Amount rule: measured net released mass; use as the reference output when this is the declared gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned husked rice released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_mass_and_moisture`
 - Sources: `codex-cxs-198-1995-rice`
@@ -446,13 +464,15 @@ Record product released from conditioning/storage with mass, moisture, release d
 
 Record measured mass lost or removed during conditioning/storage and its destination.
 
+Source basis — per 1 kg conditioned husked rice released.
+
 - Selected flow: Off-specification husked rice or storage loss
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from measured input, output, stock change, sampling removals, and moisture change; reconcile with physical records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned husked rice released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_mass_and_moisture`
 - Sources: `mass-balance-identity`
@@ -477,13 +497,15 @@ Record measured mass lost or removed during conditioning/storage and its destina
 
 Record the measured product mass entering the packaging line and reconcile it with packaged output, spills, samples, and stock change.
 
+Source basis — per 1 kg net packaged husked rice.
+
 - Selected flow: Husked rice
 - Flow property / unit: Mass / kg
 - Amount rule: measured net product input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged husked rice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Range: Provisional packaging-line rice-input screening range
@@ -499,13 +521,15 @@ Record the measured product mass entering the packaging line and reconcile it wi
 
 Record each material and component separately, including bags, liners, labels, closures, cartons, and pallets when within the declared gate.
 
+Source basis — per 1 kg net packaged husked rice.
+
 - Selected flow: Packaging material, material-specific
 - Flow property / unit: Mass / kg
 - Amount rule: purchased or issued mass less documented unused return, normalized to packed product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged husked rice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Range: Provisional packaging-mass screening range
@@ -534,7 +558,7 @@ Record net rice mass separately from packaging mass. Use this as the reference o
 - Amount rule: exactly 1 kg net husked rice after normalization; packaging excluded
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-198-1995-rice`
@@ -554,13 +578,15 @@ Record net rice mass separately from packaging mass. Use this as the reference o
 
 Record packaging offcuts, damaged containers, and spilled rice separately by material and destination.
 
+Source basis — per 1 kg net packaged husked rice.
+
 - Selected flow: Packaging scrap and spilled product, material-specific
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap and spill mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged husked rice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Range: Provisional packaging-scrap screening range
@@ -590,16 +616,16 @@ Record packaging offcuts, damaged containers, and spilled rice separately by mat
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_paddy_receipts` | `paddy_receipt_and_cleaning` | paddy input and cleaned-paddy transfer | weighbridge, scale, lot, moisture, impurity, and stock records | timestamp; supplier/origin; lot_id; gross_mass; tare_mass; net_mass; moisture_percent; impurity_percent; opening_stock; closing_stock | calibrated weighbridge/scale plus representative moisture and impurity sampling | kg; % m/m | each receipt and each internal transfer | full reporting period, with seasonal campaigns represented | every included facility and outsourced cleaning operation | sum net mass by lot and period; reconcile transfers and stock change; normalize to net reference output | calibration certificate; sampling plan; weigh tickets; stock reconciliation |
-| `cp_process_energy_cleaning` | `paddy_receipt_and_cleaning` | cleaning electricity | utility meter, submeter, and equipment log | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | prefer process submetering; otherwise reconcile facility totals and document allocation | kWh | each batch/campaign or at least monthly | full reporting period | every included receipt and cleaning line | subtract non-production uses; allocate only documented shared energy; normalize to reference output | meter calibration; invoices; meter photos/exports; allocation worksheet |
-| `cp_residue_outputs_cleaning` | `paddy_receipt_and_cleaning` | cleaning rejects | scale tickets, container counts with verified mass, transfer notes, and treatment records | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | weigh each cleaning-reject stream or use verified container mass and periodic checks | kg; % m/m | each transfer or batch | full reporting period | all included cleaning-residue collection points | sum by material and destination; reconcile to cleaning mass balance | scale calibration; transfer receipt; treatment record; photographs or sampling record where relevant |
-| `cp_process_energy_dehusking` | `dehusking_and_separation` | dehusking electricity | utility meter, submeter, and equipment log | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | prefer process submetering; otherwise reconcile facility totals and document allocation | kWh | each batch/campaign or at least monthly | full reporting period | every included dehusking and separation line | subtract non-production uses; allocate only documented shared energy; normalize to reference output | meter calibration; invoices; meter photos/exports; allocation worksheet |
-| `cp_residue_outputs_dehusking` | `dehusking_and_separation` | husk, fines, and off-spec product | scale tickets, container counts with verified mass, transfer notes, sales/treatment records | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | weigh each dehusking residue stream or use verified container mass and periodic checks | kg; % m/m | each transfer or batch | full reporting period | all included dehusking-residue collection points | sum by material and destination; reconcile to dehusking mass balance | scale calibration; transfer receipt; buyer/treatment record; photographs or sampling record where relevant |
-| `cp_dehusking_mass_outputs` | `dehusking_and_separation` | cleaned paddy input and husked-rice output | inlet/outlet scale, production log, laboratory quality result, and stock record | batch_id; input_mass; output_mass; moisture_in; moisture_out; bran_removal_or_milling_state; start_time; end_time; opening_stock; closing_stock | calibrated mass measurement and lot-linked quality sampling | kg; % m/m | each production batch or continuous-run shift | full reporting period | every included dehusking line | reconcile input/output and stocks; normalize net conforming output to 1 kg | calibration; batch log; moisture result; product specification/inspection record |
-| `cp_air_emissions` | `dehusking_and_separation` | particulate released to air | stack test, dust-collector record, operating hours, material throughput, and factor documentation | emission_point; pollutant_identity; measured_concentration_or_factor; gas_flow_or_throughput; operating_time; control_efficiency; method | direct compliant measurement preferred; otherwise documented calculation tied to collected activity | kg pollutant; method-native units | per test and operating period | representative operating conditions within reporting period | every material emission point | calculate released mass by emission point and normalize to reference output; keep captured dust in waste outputs | test report; instrument calibration; factor provenance; control-device maintenance log |
-| `cp_conditioning_mass_and_moisture` | `conditioning_and_storage` | conditioned product and storage loss | batch mass, moisture tests, silo/bin stock, temperature/aeration, and release records | lot_id; input_mass; output_mass; moisture_in; moisture_out; opening_stock; closing_stock; storage_days; rejected_mass | calibrated mass measurement, representative moisture sampling, and stock reconciliation | kg; % m/m; day | each lot transfer; stock at least monthly | entire included storage/conditioning interval | each included dryer, bin, warehouse, or contractor | reconcile product, moisture change, removals, and stock; normalize to released product | calibration; laboratory/moisture-meter checks; inventory count; release certificate |
-| `cp_process_energy_conditioning` | `conditioning_and_storage` | conditioning electricity and purchased thermal energy | utility meter, submeter, fuel invoice, tank/stock, and equipment log | meter_id; opening_reading; closing_reading; fuel_quantity; unit; heating_value_basis; allocation_driver; operating_hours | prefer process submetering; otherwise reconcile facility totals and document allocation | kWh; MJ; fuel-native unit | each batch/campaign or at least monthly | entire included storage/conditioning interval | each included dryer, bin, warehouse, or contractor | subtract non-production uses; allocate only documented shared energy; normalize to conditioned product | meter calibration; invoices; meter photos/exports; allocation worksheet |
-| `cp_packaging_records` | `packaging` | rice input/output, packaging material, and scrap | packaging bill of materials, issue/return records, packed-unit count, net-content checks, scrap and spill logs | package_type; material; unit_mass; units_used; unused_return; product_input; net_product_output; scrap_mass; spill_mass | verified BOM plus scale/count records and periodic net-content checks | kg; item | each packaging run | full reporting period | every included packaging line | calculate actual packaging consumption and reconcile rice input/output; exclude packaging from reference mass | supplier specification; scale calibration; issue/return record; net-content inspection |
+| `cp_paddy_receipts` | `paddy_receipt_and_cleaning` | paddy input and cleaned-paddy transfer | weighbridge, scale, lot, moisture, impurity, and stock records | timestamp; supplier/origin; lot_id; gross_mass; tare_mass; net_mass; moisture_percent; impurity_percent; opening_stock; closing_stock | calibrated weighbridge/scale plus representative moisture and impurity sampling. sum net mass by lot and period; reconcile transfers and stock change; normalize to net reference output | kg; % m/m | each receipt and each internal transfer | full reporting period, with seasonal campaigns represented | every included facility and outsourced cleaning operation | per 1 kg reference flow | calibration certificate; sampling plan; weigh tickets; stock reconciliation |
+| `cp_process_energy_cleaning` | `paddy_receipt_and_cleaning` | cleaning electricity | utility meter, submeter, and equipment log | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | prefer process submetering; otherwise reconcile facility totals and document allocation. subtract non-production uses; allocate only documented shared energy; normalize to reference output | kWh | each batch/campaign or at least monthly | full reporting period | every included receipt and cleaning line | per 1 kg reference flow | meter calibration; invoices; meter photos/exports; allocation worksheet |
+| `cp_residue_outputs_cleaning` | `paddy_receipt_and_cleaning` | cleaning rejects | scale tickets, container counts with verified mass, transfer notes, and treatment records | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | weigh each cleaning-reject stream or use verified container mass and periodic checks. sum by material and destination; reconcile to cleaning mass balance | kg; % m/m | each transfer or batch | full reporting period | all included cleaning-residue collection points | per 1 kg reference flow | scale calibration; transfer receipt; treatment record; photographs or sampling record where relevant |
+| `cp_process_energy_dehusking` | `dehusking_and_separation` | dehusking electricity | utility meter, submeter, and equipment log | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | prefer process submetering; otherwise reconcile facility totals and document allocation. subtract non-production uses; allocate only documented shared energy; normalize to reference output | kWh | each batch/campaign or at least monthly | full reporting period | every included dehusking and separation line | per 1 kg reference flow | meter calibration; invoices; meter photos/exports; allocation worksheet |
+| `cp_residue_outputs_dehusking` | `dehusking_and_separation` | husk, fines, and off-spec product | scale tickets, container counts with verified mass, transfer notes, sales/treatment records | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | weigh each dehusking residue stream or use verified container mass and periodic checks. sum by material and destination; reconcile to dehusking mass balance | kg; % m/m | each transfer or batch | full reporting period | all included dehusking-residue collection points | per 1 kg reference flow | scale calibration; transfer receipt; buyer/treatment record; photographs or sampling record where relevant |
+| `cp_dehusking_mass_outputs` | `dehusking_and_separation` | cleaned paddy input and husked-rice output | inlet/outlet scale, production log, laboratory quality result, and stock record | batch_id; input_mass; output_mass; moisture_in; moisture_out; bran_removal_or_milling_state; start_time; end_time; opening_stock; closing_stock | calibrated mass measurement and lot-linked quality sampling. reconcile input/output and stocks; normalize net conforming output to 1 kg | kg; % m/m | each production batch or continuous-run shift | full reporting period | every included dehusking line | per 1 kg reference flow | calibration; batch log; moisture result; product specification/inspection record |
+| `cp_air_emissions` | `dehusking_and_separation` | particulate released to air | stack test, dust-collector record, operating hours, material throughput, and factor documentation | emission_point; pollutant_identity; measured_concentration_or_factor; gas_flow_or_throughput; operating_time; control_efficiency; method | direct compliant measurement preferred; otherwise documented calculation tied to collected activity. calculate released mass by emission point and normalize to reference output; keep captured dust in waste outputs | kg pollutant; method-native units | per test and operating period | representative operating conditions within reporting period | every material emission point | per 1 kg reference flow | test report; instrument calibration; factor provenance; control-device maintenance log |
+| `cp_conditioning_mass_and_moisture` | `conditioning_and_storage` | conditioned product and storage loss | batch mass, moisture tests, silo/bin stock, temperature/aeration, and release records | lot_id; input_mass; output_mass; moisture_in; moisture_out; opening_stock; closing_stock; storage_days; rejected_mass | calibrated mass measurement, representative moisture sampling, and stock reconciliation. reconcile product, moisture change, removals, and stock; normalize to released product | kg; % m/m; day | each lot transfer; stock at least monthly | entire included storage/conditioning interval | each included dryer, bin, warehouse, or contractor | per 1 kg reference flow | calibration; laboratory/moisture-meter checks; inventory count; release certificate |
+| `cp_process_energy_conditioning` | `conditioning_and_storage` | conditioning electricity and purchased thermal energy | utility meter, submeter, fuel invoice, tank/stock, and equipment log | meter_id; opening_reading; closing_reading; fuel_quantity; unit; heating_value_basis; allocation_driver; operating_hours | prefer process submetering; otherwise reconcile facility totals and document allocation. subtract non-production uses; allocate only documented shared energy; normalize to conditioned product | kWh; MJ; fuel-native unit | each batch/campaign or at least monthly | entire included storage/conditioning interval | each included dryer, bin, warehouse, or contractor | per 1 kg reference flow | meter calibration; invoices; meter photos/exports; allocation worksheet |
+| `cp_packaging_records` | `packaging` | rice input/output, packaging material, and scrap | packaging bill of materials, issue/return records, packed-unit count, net-content checks, scrap and spill logs | package_type; material; unit_mass; units_used; unused_return; product_input; net_product_output; scrap_mass; spill_mass | verified BOM plus scale/count records and periodic net-content checks. calculate actual packaging consumption and reconcile rice input/output; exclude packaging from reference mass | kg; item | each packaging run | full reporting period | every included packaging line | per 1 kg reference flow | supplier specification; scale calibration; issue/return record; net-content inspection |
 
 ### Calculation Rules
 
@@ -611,6 +637,8 @@ Record packaging offcuts, damaged containers, and spilled rice separately by mat
 | `calc_process_mass_balance` | cleaning, dehusking, conditioning, and packaging | reconcile measured mass inputs with products, co-products, wastes, moisture change, and stock change; investigate and disclose unexplained imbalance rather than forcing closure | measured inputs; outputs; moisture; stocks | mass-balance statement and unexplained difference | `mass-balance-identity` |
 | `calc_energy_normalization` | purchased electricity and thermal energy | energy per reference flow = attributable metered energy / net conforming output mass; retain original carrier and conversion basis | meter/invoice values; allocation driver; output mass | kWh or MJ per kg reference flow | `mass-balance-identity` |
 | `calc_allocation_share` | unavoidable shared burdens | allocated burden = shared burden × documented allocation share; shares across all co-products must sum to 1 on the same physical and moisture basis | shared burden; co-product quantities; selected physical relation | burden assigned to husked rice and each co-product | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `husked_rice_output` at dehusking, `conditioned_husked_rice_output` after conditioning or storage, or `packaged_husked_rice_output` after packaging. Choose the last included output. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

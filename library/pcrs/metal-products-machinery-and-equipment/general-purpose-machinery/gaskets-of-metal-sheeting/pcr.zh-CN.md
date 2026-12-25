@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格成品密封垫净质量，不含非产品组成部分的包装 |
 | How well | 符合申报的图纸或密封垫标准、尺寸与公差、材料牌号、结构、适用时的压力等级以及检验接收准则 |
 | How long or cycle | 工厂大门处一个有记录的生产批次；不包括使用寿命和使用阶段密封性能 |
-| reference_flow_link | 归一化为 1 kg 产品净质量的合格成品输出 `finished_metal_sheeting_gasket` |
+| reference_flow_link | `finished_metal_sheeting_gasket` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 金属片制密封垫 `566e5c48-5523-4e69-98c9-0a8ad67d24d4` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 密封垫结构；金属合金及牌号；存在填充材料时其种类、牌号和质量分数；公称尺寸和净质量；适用标准或图纸及压力等级；表面处理或涂层；制造地域和参考期；检验接收依据；包装状态；再生材料含量和废料分配约定 |
 
 构建前景数据包时，`必需限定信息` 中的每一项都必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，参考流定义不完整。
+
+产品及交付条件　归一化为 1 kg 产品净质量的合格成品输出 `finished_metal_sheeting_gasket`
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量领用质量并扣除退回薄板、修正库存变化；仅当申报的合金路线不使用碳钢薄板时记录为零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sheet_materials`
@@ -114,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量领用质量并扣除退回薄板、修正库存变化；仅当申报的合金路线不使用不锈钢薄板时记录为零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sheet_materials`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：薄板制备过程的计量电力，必要时由 kWh 换算，并按生产期产出修正。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sheet_preparation_energy`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购量加期初库存，减期末库存及作为产品离开的回收液，再按产出归一化；有记录证明为干式路线时记录为零。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_fluid`
@@ -167,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移坯料质量，并修正在制品库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sheet_preparation_outputs`
@@ -184,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：废料发运计量质量加期末废料库存、减期初废料库存，并归属到生产期。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sheet_preparation_outputs`
@@ -199,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或有记录的处理发运质量，并修正场内废液库存变化；未使用切削液或期间内无废液离场时记录为零。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sheet_preparation_outputs`
@@ -216,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用生产期的烟道或作业排风实测值，或有文件依据的捕集量与释放量质量计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sheet_preparation_outputs`
@@ -237,7 +239,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量接收坯料质量，并修正在制品库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials`
@@ -252,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量领用质量并扣除退回材料、修正库存变化；仅当申报结构不含石墨填料时记录为零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials`
@@ -267,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量领用质量并扣除退回材料、修正库存变化；仅当申报结构不含 PTFE 填料时记录为零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials`
@@ -282,7 +284,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配与完工过程的计量电力，必要时由 kWh 换算，并按生产期产出修正。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_energy`
@@ -297,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或批次记录的水投入，并扣除循环水；无水基清洗或漂洗时记录为零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -312,7 +314,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据溶液质量和实测浓度计算投入清洗过程的纯产品当量氢氧化钠；未使用氢氧化钠时记录为零。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_inputs`
@@ -327,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用纸箱数量乘以核实的平均单箱质量，并扣除未使用退回量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -342,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量薄膜领用量，或用薄膜长度乘以核实的单位长度质量，并扣除未使用退回量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -360,12 +362,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过申报的尺寸、材料、结构、标记和检验准则的产品。
 
+产出计量　由合格成品密封垫实测净质量归一化后为 1 kg。
+
 - 选定流：金属片制密封垫 `566e5c48-5523-4e69-98c9-0a8ad67d24d4`
 - 流属性/单位：Mass / kg
-- 数量规则：由合格成品密封垫实测净质量归一化后为 1 kg。
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品密封垫净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_outputs`
@@ -382,7 +386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量边角料发运量，加期末库存、减期初库存；不使用石墨填料时记录为零。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_outputs`
@@ -397,7 +401,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量边角料发运量，加期末库存、减期初库存；不使用 PTFE 填料时记录为零。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_outputs`
@@ -412,7 +416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或有记录的处理发运质量，并修正槽液库存变化；无废碱性清洗液离开过程时记录为零。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品密封垫输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_outputs`
@@ -431,19 +435,21 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_sheet_materials` | `sheet_preparation` | 碳钢和不锈钢薄板投入 | 采购、领用、退回和库存记录 | 材料牌号；厚度；供应商；期初库存；领用质量；退回质量；期末库存；批次标识 | 按材料牌号采用校准秤计量并核对库存 | kg | 每批，按月核对 | 有代表性的连续 12 个月，或申报的较短生产活动中的所有批次 | 所有纳入的薄板制备线 | 按牌号汇总净领用质量并归属至合格输出批次 | 秤校准；供应商证书；库存核对；批次追溯 |
-| `cp_sheet_preparation_energy` | `sheet_preparation` | 外购电力 | 电表与设备运行记录 | 电表起止读数；kWh；设备标识；运行时间；批次标识；产出质量 | 专用电表或有文件依据的分表分配 | kWh 和 MJ | 每班或每批 | 与产品产出相同期间 | 所有纳入的切割、修边设备及局部控制设备 | 汇总 kWh，扣除无关负荷，换算为 MJ，再除以合格产出质量 | 电表校准；分配工作表；生产日志 |
-| `cp_cutting_fluid` | `sheet_preparation` | 切削液投入 | 采购、补加、回收和库存记录 | 配方；期初库存；采购量；回收产品；期末库存；批次标识 | 质量票据或容器质量结合库存平衡 | kg | 每次补加，按月核对 | 与产品产出相同期间 | 所有湿式切割与修边设备 | 采购量加期初库存，减期末库存和回收产品 | 采购发票；库存台账；配方数据表 |
-| `cp_sheet_preparation_outputs` | `sheet_preparation` | 坯料、废钢、废切削液和颗粒物排放 | 转移票据、废料和废物联单、排放测试与控制记录 | 坯料质量；在制品库存；废料质量；废切削液质量；实测或捕集粉尘质量；控制效率；批次与日期 | 校准秤、联单及适用的排放测量或质量平衡计算 | kg | 每批或每次发运；排放按适用监测频次 | 与产品产出相同期间 | 所有纳入的薄板制备线及控制设备 | 分别核对坯料转移和每种输出库存变化；计算释放颗粒物时不得与捕集废物合并 | 秤校准；签署的联单；测试报告；控制设备维护记录 |
-| `cp_assembly_materials` | `forming_assembly_finishing` | 密封垫坯料和填充材料投入 | 转移、领用、退回和库存记录 | 坯料质量；填充材料种类与牌号；厚度；期初库存；领用质量；退回质量；期末库存；批次标识 | 按填充材料种类采用校准秤计量并核对库存 | kg | 每批，按月核对 | 与产品产出相同期间 | 所有纳入的成形、缠绕、包覆和装配线 | 按原子材料流汇总净投入并核对内部坯料转移 | 秤校准；供应商数据表；库存核对；批次追溯 |
-| `cp_assembly_energy` | `forming_assembly_finishing` | 外购电力 | 电表与设备运行记录 | 电表起止读数；kWh；设备标识；运行时间；批次标识；产出质量 | 专用电表或有文件依据的分表分配 | kWh 和 MJ | 每班或每批 | 与产品产出相同期间 | 所有纳入的装配、清洗、检验、抽排和包装设备 | 汇总 kWh，扣除无关负荷，换算为 MJ，再除以合格产出质量 | 电表校准；分配工作表；生产日志 |
-| `cp_cleaning_inputs` | `forming_assembly_finishing` | 工艺用水和氢氧化钠 | 水表、批次配方、化学品领用、浓度和库存记录 | 水质量或体积；溶液质量；氢氧化钠浓度；期初和期末库存；批次标识 | 校准水表或秤结合浓度记录 | kg 和质量分数 | 每个清洗批次 | 与产品产出相同期间 | 所有纳入的水基碱洗槽和漂洗 | 扣除循环水；根据溶液质量和浓度计算纯产品当量氢氧化钠 | 仪表校准；批次表；化学品证书；浓度测试 |
-| `cp_packaging` | `forming_assembly_finishing` | 瓦楞纸箱和 PE-LD 薄膜 | 包装领用、数量、单件质量和退回记录 | 纸箱数量与质量；薄膜质量或长度及单位长度质量；退回量；产品批次 | 计数结合核实的平均质量或直接称量 | kg | 每个包装批次 | 与产品产出相同期间 | 所有纳入的包装工位 | 分别计算每种包装流的净领用质量并除以合格产品质量 | 秤校准；包装规格；领用与退回记录 |
-| `cp_final_outputs` | `forming_assembly_finishing` | 成品、填充材料边角料和废碱液 | 最终检验、净质量、废物发运和库存记录 | 合格产品质量；不合格质量；边角料种类与质量；槽液发运质量；槽液库存变化；批次标识 | 校准秤、检验记录和处理联单 | kg | 每批或每次发运 | 与产品产出相同期间 | 所有纳入的完工线、废物存放区和清洗槽 | 汇总合格产品净质量；分别核对每种废物；将所有行归一化到 1 kg 产品 | 秤校准；检验放行；签署的废物联单；库存核对 |
+| `cp_sheet_materials` | `sheet_preparation` | 碳钢和不锈钢薄板投入 | 采购、领用、退回和库存记录 | 材料牌号；厚度；供应商；期初库存；领用质量；退回质量；期末库存；批次标识 | 按材料牌号采用校准秤计量并核对库存。按牌号汇总净领用质量并归属至合格输出批次 | kg | 每批，按月核对 | 有代表性的连续 12 个月，或申报的较短生产活动中的所有批次 | 所有纳入的薄板制备线 | 每 1 kg 参考流 | 秤校准；供应商证书；库存核对；批次追溯 |
+| `cp_sheet_preparation_energy` | `sheet_preparation` | 外购电力 | 电表与设备运行记录 | 电表起止读数；kWh；设备标识；运行时间；批次标识；产出质量 | 专用电表或有文件依据的分表分配。汇总 kWh，扣除无关负荷，换算为 MJ，再除以合格产出质量 | kWh 和 MJ | 每班或每批 | 与产品产出相同期间 | 所有纳入的切割、修边设备及局部控制设备 | 每 1 kg 参考流 | 电表校准；分配工作表；生产日志 |
+| `cp_cutting_fluid` | `sheet_preparation` | 切削液投入 | 采购、补加、回收和库存记录 | 配方；期初库存；采购量；回收产品；期末库存；批次标识 | 质量票据或容器质量结合库存平衡。采购量加期初库存，减期末库存和回收产品 | kg | 每次补加，按月核对 | 与产品产出相同期间 | 所有湿式切割与修边设备 | 每 1 kg 参考流 | 采购发票；库存台账；配方数据表 |
+| `cp_sheet_preparation_outputs` | `sheet_preparation` | 坯料、废钢、废切削液和颗粒物排放 | 转移票据、废料和废物联单、排放测试与控制记录 | 坯料质量；在制品库存；废料质量；废切削液质量；实测或捕集粉尘质量；控制效率；批次与日期 | 校准秤、联单及适用的排放测量或质量平衡计算。分别核对坯料转移和每种输出库存变化；计算释放颗粒物时不得与捕集废物合并 | kg | 每批或每次发运；排放按适用监测频次 | 与产品产出相同期间 | 所有纳入的薄板制备线及控制设备 | 每 1 kg 参考流 | 秤校准；签署的联单；测试报告；控制设备维护记录 |
+| `cp_assembly_materials` | `forming_assembly_finishing` | 密封垫坯料和填充材料投入 | 转移、领用、退回和库存记录 | 坯料质量；填充材料种类与牌号；厚度；期初库存；领用质量；退回质量；期末库存；批次标识 | 按填充材料种类采用校准秤计量并核对库存。按原子材料流汇总净投入并核对内部坯料转移 | kg | 每批，按月核对 | 与产品产出相同期间 | 所有纳入的成形、缠绕、包覆和装配线 | 每 1 kg 参考流 | 秤校准；供应商数据表；库存核对；批次追溯 |
+| `cp_assembly_energy` | `forming_assembly_finishing` | 外购电力 | 电表与设备运行记录 | 电表起止读数；kWh；设备标识；运行时间；批次标识；产出质量 | 专用电表或有文件依据的分表分配。汇总 kWh，扣除无关负荷，换算为 MJ，再除以合格产出质量 | kWh 和 MJ | 每班或每批 | 与产品产出相同期间 | 所有纳入的装配、清洗、检验、抽排和包装设备 | 每 1 kg 参考流 | 电表校准；分配工作表；生产日志 |
+| `cp_cleaning_inputs` | `forming_assembly_finishing` | 工艺用水和氢氧化钠 | 水表、批次配方、化学品领用、浓度和库存记录 | 水质量或体积；溶液质量；氢氧化钠浓度；期初和期末库存；批次标识 | 校准水表或秤结合浓度记录。扣除循环水；根据溶液质量和浓度计算纯产品当量氢氧化钠 | kg 和质量分数 | 每个清洗批次 | 与产品产出相同期间 | 所有纳入的水基碱洗槽和漂洗 | 每 1 kg 参考流 | 仪表校准；批次表；化学品证书；浓度测试 |
+| `cp_packaging` | `forming_assembly_finishing` | 瓦楞纸箱和 PE-LD 薄膜 | 包装领用、数量、单件质量和退回记录 | 纸箱数量与质量；薄膜质量或长度及单位长度质量；退回量；产品批次 | 计数结合核实的平均质量或直接称量。分别计算每种包装流的净领用质量并除以合格产品质量 | kg | 每个包装批次 | 与产品产出相同期间 | 所有纳入的包装工位 | 每 1 kg 参考流 | 秤校准；包装规格；领用与退回记录 |
+| `cp_final_outputs` | `forming_assembly_finishing` | 成品、填充材料边角料和废碱液 | 最终检验、净质量、废物发运和库存记录 | 合格产品质量；不合格质量；边角料种类与质量；槽液发运质量；槽液库存变化；批次标识 | 校准秤、检验记录和处理联单。汇总合格产品净质量；分别核对每种废物；将所有行归一化到 1 kg 产品 | kg | 每批或每次发运 | 与产品产出相同期间 | 所有纳入的完工线、废物存放区和清洗槽 | 每 1 kg 参考流 | 秤校准；检验放行；签署的废物联单；库存核对 |
 
 ### 计算规则
 

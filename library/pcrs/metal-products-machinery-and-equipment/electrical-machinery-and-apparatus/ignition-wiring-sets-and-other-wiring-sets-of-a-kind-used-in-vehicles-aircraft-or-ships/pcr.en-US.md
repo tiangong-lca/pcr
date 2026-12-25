@@ -35,7 +35,7 @@ The foreground gate-to-gate boundary begins with purchased wires, cables, termin
 | How much | 1 kg net mass of accepted finished wiring set |
 | How well | Complete according to the declared bill of materials and drawing, with applicable inspection and electrical acceptance tests passed |
 | How long or cycle | One production lot or reporting-period output normalized to 1 kg of accepted product at the plant gate |
-| reference_flow_link | The reference amount is the accepted output mass of the Tiangong product flow identified below |
+| reference_flow_link | `finished_wiring_set` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ The foreground gate-to-gate boundary begins with purchased wires, cables, termin
 | Required qualifiers | application family (road vehicle, aircraft, or ship); harness function and circuit type; declared voltage class; conductor material and gauge or cross-section range; insulation and jacket system; connector and termination technology; shielding and protective-covering configuration; production geography and site; production period; applicable drawing or bill-of-material revision; applicable acceptance and test specification; treatment of supplied packaging |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is the accepted output mass of the Tiangong product flow identified below
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record all purchased insulated conductors, multicore cables, shielded cables, an
 - Amount rule: measured issued mass minus unused returned mass, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -117,7 +119,7 @@ Record contacts, terminals, connector housings, seals, grommets, splice devices,
 - Amount rule: item count multiplied by verified unit mass, or direct issued mass where available
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_materials`
@@ -132,7 +134,7 @@ Record complete purchased leads, branches, or sub-harnesses only when they cross
 - Amount rule: measured received-and-consumed mass for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -146,7 +148,7 @@ Record electricity and other metered utilities used for cutting, stripping, crim
 - Amount rule: submetered use or allocated shared-meter use for the preparation process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_energy`
@@ -163,13 +165,15 @@ Record electricity and other metered utilities used for cutting, stripping, crim
 
 Record the measured mass of prepared conductors, terminated leads, and subassemblies transferred to harness assembly as an internal intermediate output.
 
+Source basis — per process output transferred to harness assembly.
+
 - Selected flow: Internal prepared-lead and subassembly flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or reconciled input mass less recorded preparation scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output transferred to harness assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_output_waste`
 
@@ -184,7 +188,7 @@ Record conductor offcuts, stripped insulation, rejected crimps, damaged terminal
 - Amount rule: measured scrap mass by waste stream; do not net revenue against material input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_output_waste`
@@ -206,7 +210,7 @@ Record the same internal intermediate quantity transferred from component prepar
 - Amount rule: measured transfer mass equal to the corresponding internal output after reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials`
@@ -220,7 +224,7 @@ Record tapes, sleeves, tubes, braid, shields, ties, clips, labels, boots, mouldi
 - Amount rule: measured issued mass or item count multiplied by verified unit mass, less unused returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_materials`
@@ -235,7 +239,7 @@ Record electricity and other metered utilities for layout boards, taping, braidi
 - Amount rule: submetered use or allocated shared-meter use for harness assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
@@ -252,13 +256,15 @@ Record electricity and other metered utilities for layout boards, taping, braidi
 
 Record the assembled but not yet accepted harness mass transferred to the final inspection, test, and packaging process.
 
+Source basis — per process output transferred to final testing.
+
 - Selected flow: Internal assembled-harness flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or reconciled assembly input less recorded assembly waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output transferred to final testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_output_waste`
 
@@ -273,7 +279,7 @@ Record tapes, sleeves, ties, labels, moulding materials, rejected branches, and 
 - Amount rule: measured waste mass by waste stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_output_waste`
@@ -295,7 +301,7 @@ Record the internal assembled-harness mass entering final inspection and electri
 - Amount rule: measured transfer mass equal to the corresponding internal output after reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_finish_inputs`
@@ -309,7 +315,7 @@ Record packaging and any final labels, caps, protectors, or preservatives added 
 - Amount rule: measured issued mass or item count multiplied by verified unit mass, less unused returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_finish_inputs`
@@ -323,7 +329,7 @@ Record metered electricity for continuity testing and any design-required insula
 - Amount rule: submetered use or allocated shared-meter use for test, rework, and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_finish_energy`
@@ -341,12 +347,14 @@ Record metered electricity for continuity testing and any design-required insula
 
 Record only complete wiring sets that passed the applicable inspection and electrical acceptance requirements as reference-product output.
 
+Output measurement — measured net mass of accepted finished wiring sets; reference amount equals 1 kg.
+
 - Selected flow: Ignition wiring sets and other wiring sets of a kind used in vehicles, aircraft or ships `4b3f48dd-97a6-427e-9baf-742d7eb6e9c2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net mass of accepted finished wiring sets; reference amount equals 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_output_tests`
@@ -363,7 +371,7 @@ Record rejected units or parts that leave the rework loop as waste, classified b
 - Amount rule: measured mass of final rejects transferred out of the rework loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished wiring set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_output_tests`
@@ -385,15 +393,15 @@ Record rejected units or parts that leave the rework loop as waste, classified b
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_preparation` | wires, cables, terminals, connectors, seals, and purchased subassemblies | receiving, issue, return, BOM, unit-mass, and inventory records | item_id; material_or_component_description; supplier; quantity_received; quantity_issued; quantity_returned; unit_mass; opening_stock; closing_stock; lot_id; product_family | reconcile ERP or warehouse movements to verified BOM and unit-mass records | kg and item | each receipt and issue; aggregate monthly | representative reporting period or complete production campaign | all preparation lines in the declared site | sum consumed mass by item and product family; retain purchased subassemblies as single rows unless their datasets exclude embedded components | purchase record; BOM revision; calibrated scale or supplier mass evidence; stock reconciliation |
-| `cp_component_energy` | `component_preparation` | preparation electricity and utilities | meter, submeter, equipment-runtime, and utility invoice records | meter_id; reading_start; reading_end; utility_type; machine_runtime; allocation_driver; production_lot | read submeters; allocate only shared consumption using a documented physical driver | metered utility unit | per shift or meter interval; aggregate monthly | same period as material and accepted-output records | all preparation equipment in the declared site | subtract meter readings and allocate shared use by machine time or another justified physical driver | meter identity; calibration or invoice; allocation worksheet |
-| `cp_component_output_waste` | `component_preparation` | prepared-lead transfers and preparation scrap | transfer weighment, scrap-bin, rejection, and waste-dispatch records | lot_id; output_mass; scrap_material; scrap_mass; destination; date | weigh internal transfers and segregated scrap; reconcile to material inputs | kg | each transfer and waste dispatch; aggregate monthly | same period as component inputs | all preparation lines in the declared site | sum transfers and scrap by product family, material, and destination | scale calibration; transfer ticket; waste manifest; reconciliation record |
-| `cp_assembly_materials` | `harness_assembly` | prepared leads and protective, securing, identification, and finishing materials | transfer, issue, return, BOM, count, and unit-mass records | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | reconcile internal transfers and warehouse issues to verified BOM and unit masses | kg and item | each transfer and issue; aggregate monthly | same period as accepted-output records | all harness assembly lines in the declared site | sum consumed mass by item and product family | BOM and drawing revision; scale or unit-mass evidence; stock reconciliation |
-| `cp_assembly_energy` | `harness_assembly` | assembly electricity and utilities | meter, equipment-runtime, and utility records | meter_id; reading_start; reading_end; utility_type; runtime; allocation_driver; production_lot | read submeters; allocate shared consumption using documented physical drivers | metered utility unit | per shift or meter interval; aggregate monthly | same period as assembly material records | all assembly equipment in the declared site | subtract meter readings and allocate shared use by machine time or another justified physical driver | meter identity; calibration or invoice; allocation worksheet |
-| `cp_assembly_output_waste` | `harness_assembly` | assembled-harness transfers and assembly waste | transfer weighment, scrap-bin, rejection, and waste-dispatch records | lot_id; output_mass; waste_material; waste_mass; destination; date | weigh internal transfers and segregated waste | kg | each transfer and waste dispatch; aggregate monthly | same period as assembly inputs | all assembly lines in the declared site | sum transfers and waste by product family, material, and destination | scale calibration; transfer ticket; waste manifest; reconciliation record |
-| `cp_test_finish_inputs` | `testing_finishing_packaging` | assembled harnesses, packaging, labels, caps, and finishing inputs | transfer, issue, return, BOM, count, and unit-mass records | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | reconcile internal transfers and issued materials to verified BOM and unit masses | kg and item | each transfer and issue; aggregate monthly | same period as accepted-output records | all test, rework, and packaging areas in the declared site | sum consumed mass by item and product family; keep packaging separate from net reference-product mass | BOM and packaging specification; scale or unit-mass evidence; stock reconciliation |
-| `cp_test_finish_energy` | `testing_finishing_packaging` | test, rework, and packaging electricity | meter, test-cycle, equipment-runtime, and utility records | meter_id; reading_start; reading_end; test_cycles; runtime; allocation_driver; lot_id | read submeters; allocate shared consumption using test cycles, machine time, or another physical driver | kWh | per shift or meter interval; aggregate monthly | same period as accepted-output records | all test, rework, and packaging equipment in the declared site | subtract meter readings and allocate shared use by documented physical driver | meter identity; calibration or invoice; test-equipment log; allocation worksheet |
-| `cp_finished_output_tests` | `testing_finishing_packaging` | accepted output, inspection and test status, rework, and final rejects | scale, production, test, nonconformance, rework, and waste records | serial_or_lot_id; product_family; drawing_revision; net_mass; test_specification; test_result; rework_status; reject_mass; waste_destination; date | weigh accepted and rejected output and link test and inspection records to the lot or serial identity | kg and test status | each lot or unit as required by the acceptance specification; aggregate monthly | same period as all foreground inputs | all accepted output and final rejects from the declared site | sum accepted net mass and final reject mass; exclude unresolved work in progress from both until disposition | scale calibration; current drawing and BOM; test-equipment calibration; traceable inspection and test report; nonconformance disposition |
+| `cp_component_materials` | `component_preparation` | wires, cables, terminals, connectors, seals, and purchased subassemblies | receiving, issue, return, BOM, unit-mass, and inventory records | item_id; material_or_component_description; supplier; quantity_received; quantity_issued; quantity_returned; unit_mass; opening_stock; closing_stock; lot_id; product_family | reconcile ERP or warehouse movements to verified BOM and unit-mass records. sum consumed mass by item and product family; retain purchased subassemblies as single rows unless their datasets exclude embedded components | kg and item | each receipt and issue; aggregate monthly | representative reporting period or complete production campaign | all preparation lines in the declared site | per 1 kg reference flow | purchase record; BOM revision; calibrated scale or supplier mass evidence; stock reconciliation |
+| `cp_component_energy` | `component_preparation` | preparation electricity and utilities | meter, submeter, equipment-runtime, and utility invoice records | meter_id; reading_start; reading_end; utility_type; machine_runtime; allocation_driver; production_lot | read submeters; allocate only shared consumption using a documented physical driver. subtract meter readings and allocate shared use by machine time or another justified physical driver | metered utility unit | per shift or meter interval; aggregate monthly | same period as material and accepted-output records | all preparation equipment in the declared site | per 1 kg reference flow | meter identity; calibration or invoice; allocation worksheet |
+| `cp_component_output_waste` | `component_preparation` | prepared-lead transfers and preparation scrap | transfer weighment, scrap-bin, rejection, and waste-dispatch records | lot_id; output_mass; scrap_material; scrap_mass; destination; date | weigh internal transfers and segregated scrap; reconcile to material inputs. sum transfers and scrap by product family, material, and destination | kg | each transfer and waste dispatch; aggregate monthly | same period as component inputs | all preparation lines in the declared site | per 1 kg reference flow | scale calibration; transfer ticket; waste manifest; reconciliation record |
+| `cp_assembly_materials` | `harness_assembly` | prepared leads and protective, securing, identification, and finishing materials | transfer, issue, return, BOM, count, and unit-mass records | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | reconcile internal transfers and warehouse issues to verified BOM and unit masses. sum consumed mass by item and product family | kg and item | each transfer and issue; aggregate monthly | same period as accepted-output records | all harness assembly lines in the declared site | per 1 kg reference flow | BOM and drawing revision; scale or unit-mass evidence; stock reconciliation |
+| `cp_assembly_energy` | `harness_assembly` | assembly electricity and utilities | meter, equipment-runtime, and utility records | meter_id; reading_start; reading_end; utility_type; runtime; allocation_driver; production_lot | read submeters; allocate shared consumption using documented physical drivers. subtract meter readings and allocate shared use by machine time or another justified physical driver | metered utility unit | per shift or meter interval; aggregate monthly | same period as assembly material records | all assembly equipment in the declared site | per 1 kg reference flow | meter identity; calibration or invoice; allocation worksheet |
+| `cp_assembly_output_waste` | `harness_assembly` | assembled-harness transfers and assembly waste | transfer weighment, scrap-bin, rejection, and waste-dispatch records | lot_id; output_mass; waste_material; waste_mass; destination; date | weigh internal transfers and segregated waste. sum transfers and waste by product family, material, and destination | kg | each transfer and waste dispatch; aggregate monthly | same period as assembly inputs | all assembly lines in the declared site | per 1 kg reference flow | scale calibration; transfer ticket; waste manifest; reconciliation record |
+| `cp_test_finish_inputs` | `testing_finishing_packaging` | assembled harnesses, packaging, labels, caps, and finishing inputs | transfer, issue, return, BOM, count, and unit-mass records | item_id; description; quantity_issued; quantity_returned; unit_mass; transfer_mass; lot_id; product_family | reconcile internal transfers and issued materials to verified BOM and unit masses. sum consumed mass by item and product family; keep packaging separate from net reference-product mass | kg and item | each transfer and issue; aggregate monthly | same period as accepted-output records | all test, rework, and packaging areas in the declared site | per 1 kg reference flow | BOM and packaging specification; scale or unit-mass evidence; stock reconciliation |
+| `cp_test_finish_energy` | `testing_finishing_packaging` | test, rework, and packaging electricity | meter, test-cycle, equipment-runtime, and utility records | meter_id; reading_start; reading_end; test_cycles; runtime; allocation_driver; lot_id | read submeters; allocate shared consumption using test cycles, machine time, or another physical driver. subtract meter readings and allocate shared use by documented physical driver | kWh | per shift or meter interval; aggregate monthly | same period as accepted-output records | all test, rework, and packaging equipment in the declared site | per 1 kg reference flow | meter identity; calibration or invoice; test-equipment log; allocation worksheet |
+| `cp_finished_output_tests` | `testing_finishing_packaging` | accepted output, inspection and test status, rework, and final rejects | scale, production, test, nonconformance, rework, and waste records | serial_or_lot_id; product_family; drawing_revision; net_mass; test_specification; test_result; rework_status; reject_mass; waste_destination; date | weigh accepted and rejected output and link test and inspection records to the lot or serial identity. sum accepted net mass and final reject mass; exclude unresolved work in progress from both until disposition | kg and test status | each lot or unit as required by the acceptance specification; aggregate monthly | same period as all foreground inputs | all accepted output and final rejects from the declared site | per 1 kg reference flow | scale calibration; current drawing and BOM; test-equipment calibration; traceable inspection and test report; nonconformance disposition |
 
 ### Calculation Rules
 
@@ -403,6 +411,7 @@ Record rejected units or parts that leave the rework loop as waste, classified b
 | `calc_net_material_consumption` | mass-issued materials | consumed mass = opening stock + receipts - closing stock - documented returns or transfers out | opening stock; receipts; closing stock; returns; transfers | consumed input mass in kg | eu-pef-method-2021 |
 | `calc_normalize_reference_mass` | every foreground inventory row | normalized amount = reporting-period row amount / reporting-period accepted finished-product mass | aggregated row amount; accepted finished-product mass | amount per 1 kg accepted wiring set | iso-14044-2006; eu-pef-method-2021 |
 | `calc_mass_reconciliation` | whole foreground system | residual = total material inputs - accepted net product - exported waste and scrap - final rejects - closing work-in-progress increase + opening work-in-progress decrease; investigate and disclose the residual without forced adjustment | material inputs; accepted product; waste; scrap; rejects; work-in-progress change; stock change | mass reconciliation and disclosed residual in kg | eu-pef-method-2021 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -37,7 +37,7 @@ Complete turbines, parts for hydraulic, gas, wind, aircraft, or internal-combust
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished steam-turbine part |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -95,7 +95,7 @@ The prepared blank crosses the factory boundary as the principal material input 
 - Amount rule: measured lot input net of returned unused blank; declare alloy grade, forged state, dimensions, supplier, and upstream route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -109,7 +109,7 @@ Purchased electricity supplies the included machines and auxiliaries and is coll
 - Amount rule: metered or causally allocated kWh converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
@@ -123,7 +123,7 @@ Natural gas crosses the boundary only when included on-site thermal equipment co
 - Amount rule: metered gas at declared reference conditions; record only when an on-site furnace or burner serves the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_records`
@@ -137,7 +137,7 @@ Industrial oxygen crosses the boundary only for included oxy-fuel cutting or hea
 - Amount rule: metered, cylinder-accounted, or invoiced oxygen; record only when oxy-fuel cutting or heating occurs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_records`
@@ -151,7 +151,7 @@ Process water crosses the boundary only when aqueous cleaning or rinsing is incl
 - Amount rule: measured supplied water less separately metered internal reuse; record only when aqueous cleaning occurs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_input_records`
@@ -165,7 +165,7 @@ Sodium hydroxide crosses the boundary only as the active chemical supplied to an
 - Amount rule: active-equivalent mass charged and allocated to the lot; record only when alkaline cleaning occurs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_liquid_input_records`
@@ -179,7 +179,7 @@ Fresh cutting fluid crosses the boundary as make-up for machining the declared l
 - Amount rule: measured fresh cutting-fluid or concentrate-equivalent make-up allocated to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_input_records`
@@ -196,12 +196,14 @@ Fresh cutting fluid crosses the boundary as make-up for machining the declared l
 ###### Conforming steam-turbine part (`reference_product`)
 
 The inspected and accepted part leaves the process as the reference product.
+Output measurement — measured net mass of inspected, accepted CPC 43153 output; normalize to exactly 1 kg. Source basis — per declared lot before normalization to 1 kg.
+
 - Selected flow: Finished steam-turbine part
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of inspected, accepted CPC 43153 output; normalize to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared lot before normalization to 1 kg
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -217,7 +219,7 @@ Steel chips leave the machining system as a separately measured waste exchange.
 - Amount rule: measured mass transferred from the lot and reconciled to material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -231,7 +233,7 @@ Spent cutting fluid leaves the machining system for declared treatment or dispos
 - Amount rule: measured mass removed from the machining system; declare water content, contaminants, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_liquid_records`
@@ -245,7 +247,7 @@ Spent alkaline liquor leaves an included cleaning bath as a separately measured 
 - Amount rule: measured drained bath mass allocated to the lot; record only when alkaline cleaning occurs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_liquid_records`
@@ -261,7 +263,7 @@ Fossil carbon dioxide crosses the environment boundary from included on-site com
 - Amount rule: verified or directly measured on-site fossil CO2 allocated to the lot; exclude upstream electricity and outsourced-operation emissions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming steam-turbine part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -277,16 +279,18 @@ Fossil carbon dioxide crosses the environment boundary from included on-site com
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `integrated_part_manufacture` | blank, product, chips | scale, issue, production, and transfer records | lot; part; input; return; conforming output; chip mass | calibrated scales reconciled to records | kg | each lot | full period | included operations | sum by lot, subtract returns, divide by conforming output | calibration; reconciliation; transfer ticket |
-| `cp_electricity_records` | `integrated_part_manufacture` | electricity | meter and allocation records | meter; opening/closing kWh; machine hours; driver | submeter or documented causal allocation | kWh | shift or billing interval | full period | included equipment | allocate, convert with `calc_electricity_mj`, normalize | calibration; invoice; allocation worksheet |
-| `cp_gas_records` | `integrated_part_manufacture` | natural gas and oxygen | meter, cylinder, supplier records | identity; volume; temperature; pressure; dry/wet basis; allocation | meter, cylinder balance, or invoice | m3 | lot or delivery interval | full period | included gas equipment | reference-condition conversion and lot allocation | certificate; invoice; conversion record |
-| `cp_liquid_input_records` | `integrated_part_manufacture` | water, NaOH, cutting fluid | meter, batch, purchase, make-up records | identity; mass; concentration; dilution; recovery; lot | calibrated meter or scale | kg | each event | full period | included systems | sum net fresh input; calculate active NaOH; normalize | calibration; batch sheet; supplier specification |
-| `cp_waste_liquid_records` | `integrated_part_manufacture` | spent fluid and alkaline liquor | tank, drum, manifest records | identity; mass; water; chemistry; contaminants; destination | calibrated tank or scale | kg | each removal | full period | collection points | sum by identity and lot allocation; normalize | calibration; manifest; treatment receipt |
-| `cp_direct_emission_records` | `integrated_part_manufacture` | fossil CO2 | emissions or stack record | source; fossil attribution; CO2; period; driver | verified monitoring and allocation | kg | reporting interval | full period | included combustion | allocate verified CO2 and normalize | monitoring QA/QC; calibration; reconciliation |
+| `cp_material_mass_balance` | `integrated_part_manufacture` | blank, product, chips | scale, issue, production, and transfer records | lot; part; input; return; conforming output; chip mass | calibrated scales reconciled to records. sum by lot, subtract returns, divide by conforming output | kg | each lot | full period | included operations | per 1 kg reference flow | calibration; reconciliation; transfer ticket |
+| `cp_electricity_records` | `integrated_part_manufacture` | electricity | meter and allocation records | meter; opening/closing kWh; machine hours; driver | submeter or documented causal allocation. allocate, convert with `calc_electricity_mj`, normalize | kWh | shift or billing interval | full period | included equipment | per 1 kg reference flow | calibration; invoice; allocation worksheet |
+| `cp_gas_records` | `integrated_part_manufacture` | natural gas and oxygen | meter, cylinder, supplier records | identity; volume; temperature; pressure; dry/wet basis; allocation | meter, cylinder balance, or invoice. reference-condition conversion and lot allocation | m3 | lot or delivery interval | full period | included gas equipment | per 1 kg reference flow | certificate; invoice; conversion record |
+| `cp_liquid_input_records` | `integrated_part_manufacture` | water, NaOH, cutting fluid | meter, batch, purchase, make-up records | identity; mass; concentration; dilution; recovery; lot | calibrated meter or scale. sum net fresh input; calculate active NaOH; normalize | kg | each event | full period | included systems | per 1 kg reference flow | calibration; batch sheet; supplier specification |
+| `cp_waste_liquid_records` | `integrated_part_manufacture` | spent fluid and alkaline liquor | tank, drum, manifest records | identity; mass; water; chemistry; contaminants; destination | calibrated tank or scale. sum by identity and lot allocation; normalize | kg | each removal | full period | collection points | per 1 kg reference flow | calibration; manifest; treatment receipt |
+| `cp_direct_emission_records` | `integrated_part_manufacture` | fossil CO2 | emissions or stack record | source; fossil attribution; CO2; period; driver | verified monitoring and allocation. allocate verified CO2 and normalize | kg | reporting interval | full period | included combustion | per 1 kg reference flow | monitoring QA/QC; calibration; reconciliation |
 
 ### Calculation Rules
 

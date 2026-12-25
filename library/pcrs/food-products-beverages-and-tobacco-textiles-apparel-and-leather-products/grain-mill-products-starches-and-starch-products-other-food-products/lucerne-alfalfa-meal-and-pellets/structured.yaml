@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net conforming product as released at the producing facility gate"
   how_well: "Meets the declared final-form, moisture, particle-size or pellet-dimension, feed-grade, and quality-release specification"
   how_long_or_cycle: "One production lot or a declared representative production period with route-specific records"
-  reference_flow_link: "All foreground exchanges are normalized to the net mass of the declared meal or pellet product released from the same route and period"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_identity
@@ -61,7 +61,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use traceable upstream datasets for lucerne cultivation and field operations, purchased predried or dehydrated lucerne, fuels, utilities, exact additives, and packaging materials"
   disclosure: "Declare received lucerne state, artificial-drying technology and heat source, grinding/screen settings, meal or pellet form, conditioning medium, every actual binder substance or none, internal recycles, bulk or package configuration, site, period, and all boundary exclusions"
 reference_flow_definition:
-  reference_amount: "1 kg net product; packaging mass excluded"
+  reference_amount: "1"
   product_flow_ref:
     name: "Lucerne (alfalfa) meal and pellets"
     uuid: "f984b084-e66e-4d11-8365-354ae0ad5a74"
@@ -203,14 +203,14 @@ process_inventory:
           name: "Electricity, grid"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by the dryer feed system, drum or alternative dryer drives, fans, cyclones, controls, and product transfer assigned to the declared drying technology."
+          description: "Record electricity used by the dryer feed system, drum or alternative dryer drives, fans, cyclones, controls, and product transfer assigned to the declared drying technology. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Drying-stage submeter record or documented equipment-time allocation from a site meter"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -224,14 +224,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased steam only when it supplies heat to the declared indirect or hybrid drying technology; keep it separate from steam used in pellet conditioning."
+          description: "Record purchased steam only when it supplies heat to the declared indirect or hybrid drying technology; keep it separate from steam used in pellet conditioning. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Metered delivered steam energy using recorded mass, pressure, enthalpy, and condensate return"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -244,14 +244,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased hot water as its own heat carrier only when it crosses the drying-process boundary."
+          description: "Record purchased hot water as its own heat carrier only when it crosses the drying-process boundary. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Metered hot-water mass flow multiplied by the documented inlet-to-return enthalpy difference"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -264,14 +264,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Net calorific energy / MJ"
-          description: "Record natural gas consumed by the declared dryer burner without combining it with any other fuel."
+          description: "Record natural gas consumed by the declared dryer burner without combining it with any other fuel. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Metered gas volume converted with the supplier composition, pressure, temperature, and declared net-calorific-value convention"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -284,14 +284,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record diesel delivered to the dryer heat system only when this exact fuel is used; do not merge it with receiving-stage diesel."
+          description: "Record diesel delivered to the dryer heat system only when this exact fuel is used; do not merge it with receiving-stage diesel. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Burner fuel meter, calibrated tank balance, or purchase-and-stock record assigned to the drying period"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -303,14 +303,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record liquefied petroleum gas only for a dryer burner using this fuel and retain its supplier composition."
+          description: "Record liquefied petroleum gas only for a dryer burner using this fuel and retain its supplier composition. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Calibrated delivery or tank-mass record assigned to the declared dryer and period"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -322,14 +322,14 @@ process_inventory:
           name: "Hard coal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record hard coal only when the declared dryer is coal-fired; retain grade, moisture, ash, sulfur, and calorific-value records."
+          description: "Record hard coal only when the declared dryer is coal-fired; retain grade, moisture, ash, sulfur, and calorific-value records. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Weighed coal delivered from the dryer fuel store, corrected only with documented stock changes"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -342,14 +342,14 @@ process_inventory:
           name: "Wood chips"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record wood chips only when this exact biomass fuel supplies the dryer; retain species or source class, moisture, ash, and calorific-value records."
+          description: "Record wood chips only when this exact biomass fuel supplies the dryer; retain species or source class, moisture, ash, and calorific-value records. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Weighed wood-chip consumption from delivery and stock records for the dryer period"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -362,14 +362,14 @@ process_inventory:
           name: "Recovered alfalfa-dryer exhaust heat"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record heat recovered from the alfalfa dryer exhaust and returned for predrying only when measured across the recovery boundary; do not treat avoided purchased heat as a negative input."
+          description: "Record heat recovered from the alfalfa dryer exhaust and returned for predrying only when measured across the recovery boundary; do not treat avoided purchased heat as a negative input. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Calculated recovered heat from measured gas or secondary-fluid flow, inlet and outlet state, and documented heat capacity"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -387,14 +387,14 @@ process_inventory:
           name: "Dried lucerne (alfalfa) chops"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the dried chopped lucerne leaving the dryer and primary product-recovery system before grinding, with moisture measured for the same production lot."
+          description: "Record the dried chopped lucerne leaving the dryer and primary product-recovery system before grinding, with moisture measured for the same production lot. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured discharge mass reconciled with inlet mass, moisture removed, recovered dust, wastes, and releases"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -406,14 +406,14 @@ process_inventory:
           name: "Recovered lucerne (alfalfa) dryer dust"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record lucerne solids recovered by the primary cyclone or equivalent device when they are returned to production or transferred as a separately tracked material."
+          description: "Record lucerne solids recovered by the primary cyclone or equivalent device when they are returned to production or transferred as a separately tracked material. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured recovered dry mass by collection device and destination before any internal return"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -427,14 +427,14 @@ process_inventory:
           name: "Discarded lucerne (alfalfa) dryer dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record recovered alfalfa dryer dust sent to waste management rather than returned as product material."
+          description: "Record recovered alfalfa dryer dust sent to waste management rather than returned as product material. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured dry mass removed from the dust-control system, with destination and moisture recorded"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -447,14 +447,14 @@ process_inventory:
           name: "Coal combustion ash"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record ash generated only by hard-coal combustion in the dryer and keep it separate from biomass ash."
+          description: "Record ash generated only by hard-coal combustion in the dryer and keep it separate from biomass ash. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured ash removed from the coal-fired dryer furnace and air-pollution-control system"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -467,14 +467,14 @@ process_inventory:
           name: "Wood combustion ash"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record ash generated only by wood-chip combustion in the dryer and keep it separate from coal ash and product dust."
+          description: "Record ash generated only by wood-chip combustion in the dryer and keep it separate from coal ash and product dust. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured ash removed from the wood-fired dryer furnace and air-pollution-control system"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_records
@@ -488,14 +488,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record fossil carbon dioxide released by the dryer burner from natural gas, diesel, LPG, or hard coal separately from biogenic carbon dioxide."
+          description: "Record fossil carbon dioxide released by the dryer burner from natural gas, diesel, LPG, or hard coal separately from biogenic carbon dioxide. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Calculated from measured fossil-fuel consumption, supplier carbon content or a documented applicable factor, and oxidation evidence"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -507,14 +507,14 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record carbon dioxide from wood-chip combustion separately and do not include fossil carbon from auxiliary fuels in this card."
+          description: "Record carbon dioxide from wood-chip combustion separately and do not include fossil carbon from auxiliary fuels in this card. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Calculated from measured wood-chip consumption, documented dry-matter carbon content, and oxidation evidence"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -526,14 +526,14 @@ process_inventory:
           name: "Methane, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record unburned fossil methane only for fossil-fuel dryer combustion and keep any biogenic wastewater methane in its own card."
+          description: "Record unburned fossil methane only for fossil-fuel dryer combustion and keep any biogenic wastewater methane in its own card. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured stack load or calculation from fuel-specific site activity and a documented applicable emission factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -545,14 +545,14 @@ process_inventory:
           name: "Dinitrogen monoxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrous oxide from dryer fuel combustion as one chemical emission distinct from nitric oxide and nitrogen dioxide."
+          description: "Record nitrous oxide from dryer fuel combustion as one chemical emission distinct from nitric oxide and nitrogen dioxide. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured stack load or calculation from measured fuel consumption and a documented fuel- and technology-specific factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -564,14 +564,14 @@ process_inventory:
           name: "Carbon monoxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record carbon monoxide released by the declared dryer burner from measured stack data or a documented fuel-specific calculation."
+          description: "Record carbon monoxide released by the declared dryer burner from measured stack data or a documented fuel-specific calculation. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured stack load or calculation from measured fuel consumption and a documented applicable factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -584,14 +584,14 @@ process_inventory:
           name: "Nitric oxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitric oxide as its own measured or calculated chemical emission; do not use a combined nitrogen-oxides selector."
+          description: "Record nitric oxide as its own measured or calculated chemical emission; do not use a combined nitrogen-oxides selector. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured species-resolved stack load or calculation from measured fuel use and a documented species-resolved factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -604,14 +604,14 @@ process_inventory:
           name: "Nitrogen dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrogen dioxide as its own measured or calculated chemical emission, separate from nitric oxide."
+          description: "Record nitrogen dioxide as its own measured or calculated chemical emission, separate from nitric oxide. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured species-resolved stack load or calculation from measured fuel use and a documented species-resolved factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -624,14 +624,14 @@ process_inventory:
           name: "Sulfur dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record sulfur dioxide from sulfur-bearing dryer fuel using the measured fuel sulfur balance or stack measurement; do not use a combined sulfur-oxides selector."
+          description: "Record sulfur dioxide from sulfur-bearing dryer fuel using the measured fuel sulfur balance or stack measurement; do not use a combined sulfur-oxides selector. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured stack load or calculation from measured fuel mass, sulfur content, retention, and documented oxidation convention"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -644,14 +644,14 @@ process_inventory:
           name: "Particulate matter, diameter below 2.5 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the post-control dryer particulate fraction below 2.5 µm from the declared dryer and dust-control configuration."
+          description: "Record the post-control dryer particulate fraction below 2.5 µm from the declared dryer and dust-control configuration. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured stack load or size-resolved calculation from documented dryer tests and actual operating data"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -664,14 +664,14 @@ process_inventory:
           name: "Particulate matter, diameter 2.5–10 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the non-overlapping post-control dryer particulate fraction from 2.5 µm through 10 µm and do not duplicate the fine fraction."
+          description: "Record the non-overlapping post-control dryer particulate fraction from 2.5 µm through 10 µm and do not duplicate the fine fraction. Source basis — Per 1 kg dried lucerne chops from the declared dryer."
           amount:
             expression: "Measured stack load or size-resolved calculation from documented dryer tests and actual operating data"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg dried lucerne chops from the declared dryer"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_records
@@ -688,14 +688,14 @@ process_inventory:
           name: "Electricity, grid"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by the hammermill or declared mill, pneumatic transfer, meal cyclone, bag filter, and sieving equipment."
+          description: "Record electricity used by the hammermill or declared mill, pneumatic transfer, meal cyclone, bag filter, and sieving equipment. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Grinding-stage submeter record or documented equipment-time allocation from a site meter"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -709,14 +709,14 @@ process_inventory:
           name: "Compressed air"
           flow_type: "product"
           property_unit: "Volume / Nm3"
-          description: "Record purchased or centrally generated compressed air only when its quantity is metered or calculated for pneumatic meal transfer or filter cleaning."
+          description: "Record purchased or centrally generated compressed air only when its quantity is metered or calculated for pneumatic meal transfer or filter cleaning. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Metered standard volume or calculated volume from logged compressor output and grinding-stage demand"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_grinding_records
@@ -735,14 +735,14 @@ process_inventory:
           name: "Lucerne (alfalfa) meal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record meal after the declared grinding and sieving configuration before final meal release or pellet conditioning."
+          description: "Record meal after the declared grinding and sieving configuration before final meal release or pellet conditioning. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Measured meal mass reconciled with dried lucerne input, coarse screenings, recovered dust, discarded dust, and moisture change"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_grinding_records
@@ -754,14 +754,14 @@ process_inventory:
           name: "Coarse lucerne (alfalfa) screenings"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the coarse lucerne fraction separated by the declared screen before any return to the mill or external transfer."
+          description: "Record the coarse lucerne fraction separated by the declared screen before any return to the mill or external transfer. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Measured mass collected from the coarse screen outlet by destination and moisture"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -774,14 +774,14 @@ process_inventory:
           name: "Recovered lucerne (alfalfa) grinding dust"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record dust collected by the meal cyclone or bag filter when it is returned to the meal or pelleting route."
+          description: "Record dust collected by the meal cyclone or bag filter when it is returned to the meal or pelleting route. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Measured recovered dry mass by collection device before internal return"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -795,14 +795,14 @@ process_inventory:
           name: "Discarded lucerne (alfalfa) grinding dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record collected grinding dust removed from production for waste management, separately from dust returned as product material."
+          description: "Record collected grinding dust removed from production for waste management, separately from dust returned as product material. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Measured dry mass removed from each dust collector with destination recorded"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -816,14 +816,14 @@ process_inventory:
           name: "Particulate matter, diameter below 2.5 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the post-control grinding and meal-transfer particulate fraction below 2.5 µm."
+          description: "Record the post-control grinding and meal-transfer particulate fraction below 2.5 µm. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Pollutant mass from measured channelled and documented fugitive releases for grinding and sieving"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_grinding_records
@@ -836,14 +836,14 @@ process_inventory:
           name: "Particulate matter, diameter 2.5–10 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the non-overlapping post-control grinding and meal-transfer particulate fraction from 2.5 µm through 10 µm."
+          description: "Record the non-overlapping post-control grinding and meal-transfer particulate fraction from 2.5 µm through 10 µm. Source basis — Per 1 kg lucerne meal leaving grinding and sieving."
           amount:
             expression: "Pollutant mass from measured channelled and documented fugitive releases for grinding and sieving"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg lucerne meal leaving grinding and sieving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_grinding_records
@@ -866,7 +866,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product from the same raw-state route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -886,7 +886,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product from the same raw-state route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -906,7 +906,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product from the same purchased-dehydrated route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -926,7 +926,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the same route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -946,7 +946,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the same route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -973,7 +973,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product from the same raw-state route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -992,7 +992,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product from the same raw-state route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1011,7 +1011,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the same route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1030,7 +1030,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the same route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1050,7 +1050,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the same route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1070,7 +1070,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the same route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1088,14 +1088,14 @@ process_inventory:
           name: "Lucerne (alfalfa) meal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only lucerne meal entering the declared pellet route and reconcile it to the grinding output and any stored meal inventory change."
+          description: "Record only lucerne meal entering the declared pellet route and reconcile it to the grinding output and any stored meal inventory change. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill."
           amount:
             expression: "Measured pellet-mill feed mass by production lot and moisture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pelleting_records
@@ -1108,14 +1108,14 @@ process_inventory:
           name: "Conditioning water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record liquid water deliberately added in the pellet-conditioning chamber separately from steam condensate and cleaning water."
+          description: "Record liquid water deliberately added in the pellet-conditioning chamber separately from steam condensate and cleaning water. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill."
           amount:
             expression: "Metered liquid-water mass added to the declared pellet lot"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pelleting_records
@@ -1128,14 +1128,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record steam introduced to the pellet conditioner separately from drying steam and liquid conditioning water."
+          description: "Record steam introduced to the pellet conditioner separately from drying steam and liquid conditioning water. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill."
           amount:
             expression: "Calculated delivered steam energy from measured steam mass, pressure, temperature, and condensate condition"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_pelleting_records
@@ -1148,14 +1148,14 @@ process_inventory:
           name: "Electricity, grid"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by the conditioner, feeders, pellet mill, cutting equipment, and local extraction assigned to the pellet-forming stage. If a binder is actually added, insert a separate product-input card named for that exact substance and record its mass and legal feed identity. Do not use binder, additive, or a list of possible substances as the Selected flow; when no binder is used, declare binder_substance_and_mass_or_none: none in the data package."
+          description: "Record electricity used by the conditioner, feeders, pellet mill, cutting equipment, and local extraction assigned to the pellet-forming stage. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill. If a binder is actually added, insert a separate product-input card named for that exact substance and record its mass and legal feed identity. Do not use binder, additive, or a list of possible substances as the Selected flow; when no binder is used, declare binder_substance_and_mass_or_none: none in the data package."
           amount:
             expression: "Pelleting-stage submeter record or documented equipment-time allocation from a site meter"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pelleting_records
@@ -1174,14 +1174,14 @@ process_inventory:
           name: "Hot lucerne (alfalfa) pellets"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record pellets at pellet-mill discharge before cooling and final screening."
+          description: "Record pellets at pellet-mill discharge before cooling and final screening. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill."
           amount:
             expression: "Measured pellet-mill discharge mass reconciled with meal, water, steam condensate, start-up reject, dust, and inventory change"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_pelleting_records
@@ -1195,14 +1195,14 @@ process_inventory:
           name: "Lucerne (alfalfa) pellet-mill start-up reject"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record lucerne material discharged during pellet-mill start-up or upset that is not returned to production."
+          description: "Record lucerne material discharged during pellet-mill start-up or upset that is not returned to production. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill."
           amount:
             expression: "Measured mass by event, cause, moisture, and waste destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pelleting_records
@@ -1215,14 +1215,14 @@ process_inventory:
           name: "Particulate matter, diameter below 2.5 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the post-control particulate fraction below 2.5 µm from pellet-mill feeding, extrusion, cutting, and transfer."
+          description: "Record the post-control particulate fraction below 2.5 µm from pellet-mill feeding, extrusion, cutting, and transfer. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill."
           amount:
             expression: "Pollutant mass from measured channelled and documented fugitive releases for pelleting"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_pelleting_records
@@ -1235,14 +1235,14 @@ process_inventory:
           name: "Particulate matter, diameter 2.5–10 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the non-overlapping post-control particulate fraction from 2.5 µm through 10 µm from pelleting operations."
+          description: "Record the non-overlapping post-control particulate fraction from 2.5 µm through 10 µm from pelleting operations. Source basis — Per 1 kg hot lucerne pellets leaving the pellet mill."
           amount:
             expression: "Pollutant mass from measured channelled and documented fugitive releases for pelleting"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg hot lucerne pellets leaving the pellet mill"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_pelleting_records
@@ -1259,14 +1259,14 @@ process_inventory:
           name: "Hot lucerne (alfalfa) pellets"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record hot lucerne pellets entering the cooler and screen, reconciled to the pellet-mill discharge."
+          description: "Record hot lucerne pellets entering the cooler and screen, reconciled to the pellet-mill discharge. Source basis — Per 1 kg cooled screened lucerne pellets."
           amount:
             expression: "Measured transfer mass or reconciled pellet-mill output for the same lot"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg cooled screened lucerne pellets"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_records
@@ -1279,14 +1279,14 @@ process_inventory:
           name: "Electricity, grid"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by cooler fans, conveyors, screens, cyclones, and local dust controls."
+          description: "Record electricity used by cooler fans, conveyors, screens, cyclones, and local dust controls. Source basis — Per 1 kg cooled screened lucerne pellets."
           amount:
             expression: "Cooling-stage submeter record or documented equipment-time allocation from a site meter"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg cooled screened lucerne pellets"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -1306,14 +1306,14 @@ process_inventory:
           name: "Cooled screened lucerne (alfalfa) pellets"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record pellets after the declared cooling and screen specification and before packaging or bulk storage."
+          description: "Record pellets after the declared cooling and screen specification and before packaging or bulk storage. Source basis — Per 1 kg cooled screened lucerne pellets."
           amount:
             expression: "Measured accepted pellet mass reconciled with hot pellets, recovered fines, discarded fines, dust, and inventory change"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg cooled screened lucerne pellets"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_records
@@ -1326,14 +1326,14 @@ process_inventory:
           name: "Recovered lucerne (alfalfa) pellet fines"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record fines separated by the pellet screen before they are returned to the meal bin or pellet mill."
+          description: "Record fines separated by the pellet screen before they are returned to the meal bin or pellet mill. Source basis — Per 1 kg cooled screened lucerne pellets."
           amount:
             expression: "Measured fines mass by screen outlet and documented internal-return destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg cooled screened lucerne pellets"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -1347,14 +1347,14 @@ process_inventory:
           name: "Discarded lucerne (alfalfa) pellet fines"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record pellet fines sent to waste management instead of being returned to production or sold as feed material."
+          description: "Record pellet fines sent to waste management instead of being returned to production or sold as feed material. Source basis — Per 1 kg cooled screened lucerne pellets."
           amount:
             expression: "Measured discarded fines mass with destination and moisture recorded"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg cooled screened lucerne pellets"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -1368,14 +1368,14 @@ process_inventory:
           name: "Particulate matter, diameter below 2.5 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the post-control particulate fraction below 2.5 µm from pellet cooling, screening, and transfer."
+          description: "Record the post-control particulate fraction below 2.5 µm from pellet cooling, screening, and transfer. Source basis — Per 1 kg cooled screened lucerne pellets."
           amount:
             expression: "Pollutant mass from measured channelled and documented fugitive releases for cooling and screening"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg cooled screened lucerne pellets"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_records
@@ -1388,14 +1388,14 @@ process_inventory:
           name: "Particulate matter, diameter 2.5–10 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the non-overlapping post-control particulate fraction from 2.5 µm through 10 µm from cooling and screening."
+          description: "Record the non-overlapping post-control particulate fraction from 2.5 µm through 10 µm from cooling and screening. Source basis — Per 1 kg cooled screened lucerne pellets."
           amount:
             expression: "Pollutant mass from measured channelled and documented fugitive releases for cooling and screening"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg cooled screened lucerne pellets"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_records
@@ -1418,7 +1418,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1438,7 +1438,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1458,7 +1458,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1478,7 +1478,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1498,7 +1498,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1518,7 +1518,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1538,7 +1538,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1558,7 +1558,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net palletized reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1580,13 +1580,13 @@ process_inventory:
           flow_ref:
             uuid: "f984b084-e66e-4d11-8365-354ae0ad5a74"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the sole UUID-bearing reference exchange and represents the declared meal or pellet form after conformity release."
+          description: "This is the sole UUID-bearing reference exchange and represents the declared meal or pellet form after conformity release. Output measurement — Exactly 1 kg net conforming released product; packaging mass excluded."
           amount:
-            expression: "Exactly 1 kg net conforming released product; packaging mass excluded"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net reference product at the producing facility gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -1606,7 +1606,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1625,7 +1625,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1644,7 +1644,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1664,7 +1664,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1684,7 +1684,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1704,7 +1704,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1724,7 +1724,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1745,7 +1745,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1765,7 +1765,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 kg net reference product released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1789,7 +1789,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the cleaned route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1810,7 +1810,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the cleaned route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1830,7 +1830,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the cleaned route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1859,7 +1859,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the cleaned route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1879,7 +1879,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product from the cleaned route and period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1900,7 +1900,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net reference product over the filter service period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1921,14 +1921,14 @@ process_inventory:
           name: "Electricity, grid"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by screening, pumping, aeration, mixing, settling, filtration, or sludge handling for alfalfa-process wastewater. Every coagulant, neutralizing agent, nutrient, antifoam, or other treatment chemical actually consumed requires its own product-input card naming one exact substance; no generic treatment-chemical card is permitted."
+          description: "Record electricity used by screening, pumping, aeration, mixing, settling, filtration, or sludge handling for alfalfa-process wastewater. Source basis — Per 1 m3 alfalfa-process wastewater treated. Every coagulant, neutralizing agent, nutrient, antifoam, or other treatment chemical actually consumed requires its own product-input card naming one exact substance; no generic treatment-chemical card is permitted."
           amount:
             expression: "Treatment-system submeter record or documented equipment-time allocation to alfalfa-process wastewater"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1943,14 +1943,14 @@ process_inventory:
           name: "Lucerne (alfalfa) equipment-wash wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record only the alfalfa equipment-wash wastewater entering the on-site treatment train and reconcile it to the cleaning-process output and buffer-storage change."
+          description: "Record only the alfalfa equipment-wash wastewater entering the on-site treatment train and reconcile it to the cleaning-process output and buffer-storage change. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Influent flow-meter or calibrated-tank volume for the declared treatment period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1969,14 +1969,14 @@ process_inventory:
           name: "Treated lucerne (alfalfa) process effluent"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record the treated wastewater volume leaving the on-site treatment boundary before direct discharge, sewer transfer, or another declared destination."
+          description: "Record the treated wastewater volume leaving the on-site treatment boundary before direct discharge, sewer transfer, or another declared destination. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Effluent flow-meter volume reconciled with influent, recycled water, evaporation, sludge water, and storage change"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1989,14 +1989,14 @@ process_inventory:
           name: "Lucerne (alfalfa) wastewater-treatment screenings"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record gross alfalfa solids removed by screens or sieves before biological or physicochemical treatment."
+          description: "Record gross alfalfa solids removed by screens or sieves before biological or physicochemical treatment. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Measured wet mass with moisture or dry-solids test and destination recorded"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2009,14 +2009,14 @@ process_inventory:
           name: "Lucerne (alfalfa) wastewater-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record sludge removed from the treatment process with wet mass, dry solids, treatment route, and destination."
+          description: "Record sludge removed from the treatment process with wet mass, dry solids, treatment route, and destination. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Measured wet sludge mass multiplied by measured dry-solids fraction when a dry-mass result is required"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2030,14 +2030,14 @@ process_inventory:
           name: "Chemical oxygen demand, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record the chemical oxygen demand load in the treated effluent as the official aggregate water-quality parameter, without combining it with BOD5 or suspended solids."
+          description: "Record the chemical oxygen demand load in the treated effluent as the official aggregate water-quality parameter, without combining it with BOD5 or suspended solids. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Effluent volume multiplied by paired flow-weighted COD concentration for the same discharge period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2050,14 +2050,14 @@ process_inventory:
           name: "Biochemical oxygen demand, 5 days, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record five-day biochemical oxygen demand as a separate effluent parameter with the test duration retained."
+          description: "Record five-day biochemical oxygen demand as a separate effluent parameter with the test duration retained. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Effluent volume multiplied by paired flow-weighted BOD5 concentration for the same discharge period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2070,14 +2070,14 @@ process_inventory:
           name: "Total suspended solids, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record total suspended solids in the treated effluent separately from COD, BOD5, nitrogen, and phosphorus."
+          description: "Record total suspended solids in the treated effluent separately from COD, BOD5, nitrogen, and phosphorus. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Effluent volume multiplied by paired flow-weighted TSS concentration for the same discharge period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2090,14 +2090,14 @@ process_inventory:
           name: "Total nitrogen, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record total nitrogen in treated effluent as the official water-quality parameter and retain the analytical method; do not merge it with total phosphorus."
+          description: "Record total nitrogen in treated effluent as the official water-quality parameter and retain the analytical method; do not merge it with total phosphorus. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Effluent volume multiplied by paired flow-weighted total-nitrogen concentration for the same discharge period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2110,14 +2110,14 @@ process_inventory:
           name: "Total phosphorus, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record total phosphorus in treated effluent as its own official water-quality parameter."
+          description: "Record total phosphorus in treated effluent as its own official water-quality parameter. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Effluent volume multiplied by paired flow-weighted total-phosphorus concentration for the same discharge period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2130,14 +2130,14 @@ process_inventory:
           name: "Methane, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record biogenic methane released by an anaerobic or mixed treatment stage, excluding captured methane transferred as biogas."
+          description: "Record biogenic methane released by an anaerobic or mixed treatment stage, excluding captured methane transferred as biogas. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Measured uncaptured methane load or calculation from measured degradable load, treatment performance, capture, and oxidation records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2150,14 +2150,14 @@ process_inventory:
           name: "Dinitrogen monoxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrous oxide released by a nitrogen-removal treatment stage as one chemical emission when that stage operates."
+          description: "Record nitrous oxide released by a nitrogen-removal treatment stage as one chemical emission when that stage operates. Source basis — Per 1 m3 alfalfa-process wastewater treated."
           amount:
             expression: "Measured emission load or calculation from measured nitrogen throughput and a documented treatment-specific factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per 1 m3 alfalfa-process wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2208,96 +2208,96 @@ dataset_production:
       flow_role: "Received lucerne by state; receiving utilities; rejects; removed soil and stones; receiving dust"
       record_type: "Scale, meter, inspection, moisture, waste, and emission records"
       raw_fields: "lot_id; received_state; supplier; origin; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture; electricity; diesel; separated_soil; separated_stones; dust_measurement"
-      collection_method: "Calibrated weighbridge or hopper scale, moisture method, utility records, waste-container weights, and stage emission measurement or calculation"
+      collection_method: "Calibrated weighbridge or hopper scale, moisture method, utility records, waste-container weights, and stage emission measurement or calculation. Sum state-specific accepted and rejected masses and utilities; normalize only to output from the linked route"
       unit: "kg; % moisture; kWh; kg fuel; kg emission"
       frequency: "Each lot and each receiving operating shift"
       temporal_coverage: "Representative contiguous production period, normally at least 12 months or all campaigns if seasonal"
       site_scope: "One identified production site"
-      aggregation_rule: "Sum state-specific accepted and rejected masses and utilities; normalize only to output from the linked route"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter calibration; lot tickets; moisture reports; fuel records; waste manifests; emission method and calculation workbook"
     - protocol_id: cp_drying_records
       process_id: "thermal_drying"
       flow_role: "Dryer utilities, fuels, recovered heat, dried chops, recovered dust, ash, and individual air emissions"
       record_type: "Stage meters, fuel stocks, mass and moisture balance, control-device records, and stack measurements"
       raw_fields: "dryer_id; dryer_type; fuel_identity; fuel_quantity; fuel_quality; electricity; steam_state; hot_water_state; recovered_heat_states; inlet_mass_and_moisture; outlet_mass_and_moisture; dust_mass; ash_mass; stack_flow; pollutant_concentrations; operating_hours"
-      collection_method: "Read calibrated meters and scales; retain fuel analyses and emission-test data; calculate heat and species-resolved loads using declared equations"
+      collection_method: "Read calibrated meters and scales; retain fuel analyses and emission-test data; calculate heat and species-resolved loads using declared equations. Aggregate only one dryer technology and fuel configuration; calculate mass, heat, and pollutant totals before normalization"
       unit: "kWh; MJ; kg; % moisture; Nm3; kg pollutant"
       frequency: "Per batch or shift for activity data and at the legally or technically applicable emission-monitoring frequency"
       temporal_coverage: "Complete declared drying campaign or representative annual period"
       site_scope: "One identified dryer system at one site"
-      aggregation_rule: "Aggregate only one dryer technology and fuel configuration; calculate mass, heat, and pollutant totals before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter and scale calibration; supplier certificates; moisture tests; stack-test reports; control-device logs; calculation workbook"
     - protocol_id: cp_grinding_records
       process_id: "grinding_and_sieving"
       flow_role: "Grinding utilities, meal, screenings, recovered and discarded dust, and individual particulate fractions"
       record_type: "Stage meters, scales, screen records, dust-collector records, and emission measurements"
       raw_fields: "mill_id; screen_specification; feed_mass; feed_moisture; electricity; compressed_air; meal_mass; screenings_mass; recovered_dust_mass; discarded_dust_mass; stack_flow; pm25; pm_coarse"
-      collection_method: "Submeter and calibrated mass records linked to mill and screen settings; size-resolved emission measurement or documented calculation"
+      collection_method: "Submeter and calibrated mass records linked to mill and screen settings; size-resolved emission measurement or documented calculation. Reconcile inputs, internal returns, meal, screenings, discarded dust, and releases before normalization"
       unit: "kWh; Nm3; kg; % moisture; kg pollutant"
       frequency: "Each production lot or shift"
       temporal_coverage: "Complete declared route period"
       site_scope: "One identified grinding and sieving train"
-      aggregation_rule: "Reconcile inputs, internal returns, meal, screenings, discarded dust, and releases before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter and scale calibration; screen specification; filter and cyclone logs; emission reports; mass-balance workbook"
     - protocol_id: cp_pelleting_records
       process_id: "steam_conditioning_and_pelleting"
       flow_role: "Meal, exact binder cards if any, conditioning water, steam, electricity, hot pellets, reject, and particulate"
       record_type: "Batch formulation, meters, scales, pellet-mill operating and emission records"
       raw_fields: "lot_id; meal_mass_and_moisture; binder_substance_and_mass_or_none; water_mass; steam_mass_pressure_temperature; electricity; hot_pellet_mass_and_moisture; reject_mass; stack_flow; pm25; pm_coarse"
-      collection_method: "Link product-specific formulation and mill settings to calibrated feed, water, steam, power, output, reject, and emission records"
+      collection_method: "Link product-specific formulation and mill settings to calibrated feed, water, steam, power, output, reject, and emission records. Keep every exact binder separate; reconcile meal, added water, steam condensate, product, reject, dust, and inventory change"
       unit: "kg; % moisture; MJ; kWh; kg pollutant"
       frequency: "Each pellet lot or shift"
       temporal_coverage: "Complete declared pellet route period"
       site_scope: "One identified conditioner and pellet mill"
-      aggregation_rule: "Keep every exact binder separate; reconcile meal, added water, steam condensate, product, reject, dust, and inventory change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Formulation and legal identity; meter and scale calibration; pellet-mill logs; release tests; emission reports"
     - protocol_id: cp_cooling_records
       process_id: "pellet_cooling_and_screening"
       flow_role: "Hot pellets, cooling electricity, accepted pellets, recovered and discarded fines, and particulate"
       record_type: "Stage meters, scales, screen and cooler records, and emission measurements"
       raw_fields: "lot_id; cooler_id; screen_specification; hot_pellet_mass; electricity; accepted_pellet_mass; recovered_fines_mass; discarded_fines_mass; inlet_and_outlet_temperature; moisture; stack_flow; pm25; pm_coarse"
-      collection_method: "Calibrated mass and power measurements linked to cooler and screen settings, with size-resolved release measurement or calculation"
+      collection_method: "Calibrated mass and power measurements linked to cooler and screen settings, with size-resolved release measurement or calculation. Reconcile hot pellets, accepted pellets, internal fines, discarded fines, dust, and inventory change before normalization"
       unit: "kg; kWh; °C; % moisture; kg pollutant"
       frequency: "Each pellet lot or shift"
       temporal_coverage: "Complete declared pellet route period"
       site_scope: "One identified cooler and screen train"
-      aggregation_rule: "Reconcile hot pellets, accepted pellets, internal fines, discarded fines, dust, and inventory change before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter and scale calibration; screen specification; cooler logs; moisture tests; emission reports"
     - protocol_id: cp_packaging_release_records
       process_id: "packaging_storage_and_release"
       flow_role: "Meal or pellets, electricity, each packaging component, net reference output, off-spec product, packaging waste, and load-out dust"
       record_type: "Packaging issue, scale, warehouse, release, waste, and emission records"
       raw_fields: "final_form; lot_id; product_input_mass; moisture; grade; packaging_component_identity_and_mass; pallet_tracking; electricity; net_released_mass; offspec_mass; each_packaging_waste_mass; stack_flow; pm25; pm_coarse"
-      collection_method: "Calibrated product scales, packaging stock reconciliation, pallet records, quality release, warehouse meters, waste weights, and emission measurement or calculation"
+      collection_method: "Calibrated product scales, packaging stock reconciliation, pallet records, quality release, warehouse meters, waste weights, and emission measurement or calculation. Keep meal and pellet routes and each packaging material separate; use net released mass as denominator"
       unit: "kg; kWh; % moisture; kg pollutant"
       frequency: "Each released lot and monthly inventory reconciliation"
       temporal_coverage: "Complete declared release period"
       site_scope: "One identified site and packaging or bulk line"
-      aggregation_rule: "Keep meal and pellet routes and each packaging material separate; use net released mass as denominator"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter calibration; packaging specifications and invoices; stock records; quality certificates; waste manifests; emission reports"
     - protocol_id: cp_cleaning_records
       process_id: "cleaning_and_maintenance"
       flow_role: "Electricity, compressed air, wet-cleaning water, exact chemicals if any, sweepings, wash wastewater, and filter fabric"
       record_type: "Cleaning event, utility, chemical issue, waste, wastewater, and maintenance records"
       raw_fields: "event_id; equipment_train; dry_or_wet_method; electricity; compressed_air; water_mass; exact_chemical_identity_and_mass; sweepings_mass; wastewater_volume; used_filter_mass; destination"
-      collection_method: "Event-level log linked to calibrated utility meters, material issues, waste weights, wastewater meters or tanks, and maintenance work orders"
+      collection_method: "Event-level log linked to calibrated utility meters, material issues, waste weights, wastewater meters or tanks, and maintenance work orders. Assign each event to the cleaned route by equipment time or processed mass and keep each chemical and waste separate"
       unit: "kWh; Nm3; kg; m3"
       frequency: "Each cleaning or maintenance event"
       temporal_coverage: "Same period as linked production routes"
       site_scope: "One identified site and equipment train"
-      aggregation_rule: "Assign each event to the cleaned route by equipment time or processed mass and keep each chemical and waste separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Cleaning logs; meter calibration; safety and product specifications; chemical issue records; waste manifests; maintenance orders"
     - protocol_id: cp_wastewater_treatment_records
       process_id: "onsite_wastewater_treatment"
       flow_role: "Wastewater, electricity, exact reagents if any, effluent, screenings, sludge, five water parameters, methane, and nitrous oxide"
       record_type: "Flow, laboratory, treatment-operation, chemical, waste, and gas records"
       raw_fields: "influent_volume; effluent_volume; recycle_and_storage; electricity; exact_reagent_identity_and_mass; screenings_mass_and_solids; sludge_mass_and_solids; cod; bod5; tss; total_nitrogen; total_phosphorus; methane; nitrous_oxide; sampling_times"
-      collection_method: "Calibrated flow and power meters, representative paired samples, accredited or documented analytical methods, waste weights, and gas measurement or calculation"
+      collection_method: "Calibrated flow and power meters, representative paired samples, accredited or documented analytical methods, waste weights, and gas measurement or calculation. Use flow-weighted pollutant loads; reconcile water balance and assign shared treatment by actual influent volume and pollutant load"
       unit: "m3; kWh; kg; mg/L; kg pollutant"
       frequency: "Continuous or daily flow totals; sampling at applicable permit or BAT frequency"
       temporal_coverage: "Complete declared treatment and discharge period"
       site_scope: "One identified on-site treatment train"
-      aggregation_rule: "Use flow-weighted pollutant loads; reconcile water balance and assign shared treatment by actual influent volume and pollutant load"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; chain of custody; laboratory reports; treatment logs; reagent records; waste manifests; emissions calculation workbook"
   calculation_rules:
     - id: calc_reference_normalization
@@ -2419,6 +2419,15 @@ dataset_production:
       output: "Disclosed mass-balance residual and reconciliation result"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -2558,19 +2567,19 @@ data_sources:
     used_for: "Product-specific BoM, company-specific manufacturing data, complete inputs and outputs, allocation, reference-flow normalization, data quality, transparency, and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b183386e8049f43bc433e10f366eeb9530b6bb26e178046cdab2147dcee236d3"
+  source_sha256: "sha256:0fdc8e309912576efacb4e3c5d8b2335592b76dbb28506304b8d8d1ebe7ce4d5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8094"
+    - unit_id: "normative_8161"
       family: "system_boundary"
       span:
         start:
-          offset: 8094
-          line: 70
+          offset: 8161
+          line: 74
           column: 1
         end:
-          offset: 11064
-          line: 92
+          offset: 11131
+          line: 96
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Facility-gate receipt of fresh wilted chopped lucerne, field-dried lucerne, or purchased dehydrated lucerne, with state, moisture, origin, supplier, and lot identity recorded |\n| starting_condition_role | Foreground entry point for a route-specific meal or pellet production data package |\n| product_classification_scope | CPC 23320 lucerne (alfalfa) meal and pellets only |\n| recursive_input_rule | Purchased lucerne meal or pellets that already meet CPC 23320 shall not be hidden inside the same foreground route; disclose the quantity and supplier dataset and model it as an upstream input or create a separately bounded toll-processing package |\n| upstream_dataset_requirement | Use traceable upstream datasets for lucerne cultivation and field operations, purchased predried or dehydrated lucerne, fuels, utilities, exact additives, and packaging materials |\n| disclosure | Declare received lucerne state, artificial-drying technology and heat source, grinding/screen settings, meal or pellet form, conditioning medium, every actual binder substance or none, internal recycles, bulk or package configuration, site, period, and all boundary exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_identity` | Product category | Include only the exact CPC 23320 product; reject any bakery interpretation and do not broaden the category to mixed feed preparations. | `un-cpc-3-2025` |\n| `boundary_foreground_start` | Raw-material supply | Begin foreground collection at facility receipt; cultivation, harvest, field wilting/chopping, and inbound transport remain upstream but require disclosed background datasets. | `us-epa-ap42-alfalfa-1996`; `eu-pef-2021-2279` |\n| `boundary_route_lock` | Foreground route | Lock one received material state, artificial-drying technology or none, grinding/sieving configuration, pelleting route or none, and final form; report materially different routes separately. | `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `eu-pef-2021-2279` |\n| `boundary_factory_operations` | Manufacturing | Include all on-site operations from receipt through release, including utilities, dust recovery, cleaning, wastes, direct emissions, and conditional on-site wastewater treatment. | `eu-jrc-fdm-bref-2019`; `eu-fdm-bat-2019`; `fefac-pefcr-feed-data-2021` |\n| `boundary_downstream_exclusion` | Downstream stages | Exclude outbound distribution, animal feeding and digestion, manure management, retail, use, and packaging end-of-life from the foreground result and disclose the exclusions. | `fefac-pefcr-feed-data-2021`; `eu-pef-2021-2279` |\n| `boundary_no_cutoff_by_label` | Inventory completeness | Do not omit an actual exchange because it lacks a Tiangong UUID or is small; retain one exact semantic flow, leave its UUID blank, and document the unresolved identity. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2589,12 +2598,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8094
-              line: 70
+              offset: 8161
+              line: 74
               column: 1
             end:
-              offset: 8115
-              line: 70
+              offset: 8182
+              line: 74
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2609,16 +2618,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_90900"
+    - unit_id: "normative_92384"
       family: "allocation"
       span:
         start:
-          offset: 90900
-          line: 1713
+          offset: 92384
+          line: 1837
           column: 1
         end:
-          offset: 93303
-          line: 1724
+          offset: 94787
+          line: 1848
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_route_separation` | Distinct raw states and manufacturing technologies | Prefer subdivision. Keep fresh-wilted, field-dried, and purchased-dehydrated inputs; each dryer technology and fuel; meal and pellet forms; and bulk and packaged release routes separately metered or calculated. Do not allocate by averaging unlike routes. | `eu-pef-2021-2279`; `us-epa-ap42-alfalfa-1996` |\n| `allocation_internal_recycle` | Recovered dryer or grinding dust, coarse screenings, and pellet fines | Measure each fraction before return. An internal return carries the originating process burden and is neither a co-product nor an avoided waste credit; prevent double counting at the sending and receiving processes. | `us-epa-ap42-alfalfa-1996`; `fao-feed-milling` |\n| `allocation_saleable_lucerne_fraction` | A separately saleable lucerne screening, meal fraction, dust fraction, or pellet-fines product | First subdivide the process where records allow. If subdivision is not possible, use a documented physical relation that reflects the causal production process; use economic allocation only when no defensible physical relation exists, and disclose quantities, prices, period, and sensitivity. | `eu-pef-2021-2279` |\n| `allocation_energy_and_utilities` | Shared electricity, steam, hot water, fuel, compressed air, and treatment services | Allocate shared utilities using stage submeters; otherwise use documented equipment time, rated demand corrected by measured load, processed mass, or wastewater volume. Do not use revenue to allocate a shared utility. | `fefac-pefcr-feed-data-2021`; `eu-pef-2021-2279` |\n| `allocation_waste_and_disposal` | Rejects, discarded dust, ash, packaging waste, screenings, sludge, and wastewater | Assign generation to the process and product route that caused it. Model treatment or disposal transparently; do not create an avoided-product credit in the foreground inventory unless a separately reviewed downstream substitution model is declared. | `eu-fdm-bat-2019`; `eu-pef-2021-2279` |\n| `allocation_packaging_reuse` | Reusable wood pallets | Allocate pallet manufacture only over documented foreground reuse cycles within the declared ownership and return system; do not assume a reuse count. | `fefac-pefcr-feed-data-2021`; `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2637,12 +2646,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 90900
-              line: 1713
+              offset: 92384
+              line: 1837
               column: 1
             end:
-              offset: 90940
-              line: 1713
+              offset: 92424
+              line: 1837
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2657,16 +2666,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_108688"
+    - unit_id: "normative_110911"
       family: "validation"
       span:
         start:
-          offset: 108688
-          line: 1767
+          offset: 110911
+          line: 1892
           column: 1
         end:
-          offset: 112387
-          line: 1784
+          offset: 114610
+          line: 1909
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require UUID `f984b084-e66e-4d11-8365-354ae0ad5a74`, Product flow type, exact CPC 23320, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. Reject the conflicting remote bakery `generalComment`. | `un-cpc-3-2025` |\n| `validate_reference_amount` | Reference output | Require exactly 1 kg net conforming as-sold meal or pellets and exclude all packaging mass. | `un-cpc-3-2025`; `eu-fdm-bat-2019` |\n| `validate_route_lock` | Data package identity | Fail when final form, received lucerne state, drying technology and heat source or none, grinding/screen configuration, pelleting and conditioning route or none, binder identity or none, release moisture, packaging, site, or period is missing; fail when unlike routes are averaged. | `us-epa-ap42-alfalfa-1996`; `eu-fdm-bat-2019`; `eu-pef-2021-2279` |\n| `validate_process_coverage` | Process map | Require receiving, grinding/sieving, packaging or bulk release, and cleaning; require drying, pelleting, cooling/screening, and on-site wastewater treatment exactly when their inclusion conditions apply. | `us-epa-ap42-alfalfa-1996`; `fao-feed-milling`; `eu-fdm-bat-2019` |\n| `validate_atomic_selected_flow` | Inventory cards | Require every Selected flow to be one exact exchange. Reject collective or selector labels for feed, materials, energy, fuels, packaging, chemicals, additives, by-products, wastes, pollutants, or emissions. | `eu-pef-2021-2279` |\n| `validate_unlisted_actual_flow` | Actual binders, chemicals, fuels, packaging, wastes, and emissions | If an actual legal flow is not listed, require a newly authored exact card with its own row_id, property/unit, rule, protocol, sources, and unresolved UUID entry; fail any generic placeholder. | `eu-pef-2021-2279` |\n| `validate_uuid_policy` | Tiangong references | Allow only the verified reference product, Mass property, and unit-group UUIDs in this candidate. Require every other UUID cell to remain blank until exact hybrid search and direct public state100 read both verify the same semantic flow. |  |\n| `validate_uuid_closure` | Manifest review metadata | Require every inventory card without a UUID, except the UUID-bearing reference output, to have exactly one matching unresolved entry by row_id; reject missing, duplicate, or stale entries. |  |\n| `validate_amount_provenance` | Non-reference inventory quantities | Require `foreground_record` or `calculated_value` tied to a collection protocol and calculation rule where applicable; reject fabricated defaults, unsupported intervals, and undocumented estimates. | `fefac-pefcr-feed-data-2021`; `eu-pef-2021-2279` |\n| `validate_material_balance` | Each route | Require reconciled input, output, moisture, internal recycle, waste, emission, and inventory-change terms and a disclosed investigated residual. | `eu-pef-2021-2279` |\n| `validate_emission_separation` | Direct emissions | Require separate chemical cards for fossil CO2, biogenic CO2, fossil methane, nitrous oxide, carbon monoxide, nitric oxide, nitrogen dioxide, and sulfur dioxide when present; require non-overlapping particulate-size cards and separate COD, BOD5, TSS, total nitrogen, and total phosphorus loads. | `eu-fdm-bat-2019`; `eu-pef-2021-2279` |\n| `validate_data_quality` | Package evidence | Require calibration, product-specific composition, site activity data, source and factor identity, allocation records, route representativeness, quality assessment, and evidence available for review. | `eu-pef-2021-2279`; `fefac-pefcr-feed-data-2021` |\n\n"
       headings:
@@ -2685,12 +2694,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 108688
-              line: 1767
+              offset: 110911
+              line: 1892
               column: 1
             end:
-              offset: 108710
-              line: 1767
+              offset: 110933
+              line: 1892
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2709,363 +2718,363 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_identity"
       identity_kind: "explicit"
-      unit_id: "normative_8094"
+      unit_id: "normative_8161"
       source_span:
         start:
-          offset: 9437
-          line: 85
+          offset: 9504
+          line: 89
           column: 1
         end:
-          offset: 9634
-          line: 85
+          offset: 9701
+          line: 89
           column: 198
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_foreground_start"
       identity_kind: "explicit"
-      unit_id: "normative_8094"
+      unit_id: "normative_8161"
       source_span:
         start:
-          offset: 9635
-          line: 86
+          offset: 9702
+          line: 90
           column: 1
         end:
-          offset: 9915
-          line: 86
+          offset: 9982
+          line: 90
           column: 281
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_lock"
       identity_kind: "explicit"
-      unit_id: "normative_8094"
+      unit_id: "normative_8161"
       source_span:
         start:
-          offset: 9916
-          line: 87
+          offset: 9983
+          line: 91
           column: 1
         end:
-          offset: 10222
-          line: 87
+          offset: 10289
+          line: 91
           column: 307
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_factory_operations"
       identity_kind: "explicit"
-      unit_id: "normative_8094"
+      unit_id: "normative_8161"
       source_span:
         start:
-          offset: 10223
-          line: 88
+          offset: 10290
+          line: 92
           column: 1
         end:
-          offset: 10527
-          line: 88
+          offset: 10594
+          line: 92
           column: 305
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_8094"
+      unit_id: "normative_8161"
       source_span:
         start:
-          offset: 10528
-          line: 89
+          offset: 10595
+          line: 93
           column: 1
         end:
-          offset: 10811
-          line: 89
+          offset: 10878
+          line: 93
           column: 284
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_no_cutoff_by_label"
       identity_kind: "explicit"
-      unit_id: "normative_8094"
+      unit_id: "normative_8161"
       source_span:
         start:
-          offset: 10812
-          line: 90
+          offset: 10879
+          line: 94
           column: 1
         end:
-          offset: 11062
-          line: 90
+          offset: 11129
+          line: 94
           column: 251
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_90900"
+      unit_id: "normative_92384"
       source_span:
         start:
-          offset: 91013
-          line: 1717
+          offset: 92497
+          line: 1841
           column: 1
         end:
-          offset: 91405
-          line: 1717
+          offset: 92889
+          line: 1841
           column: 393
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_90900"
+      unit_id: "normative_92384"
       source_span:
         start:
-          offset: 91406
-          line: 1718
+          offset: 92890
+          line: 1842
           column: 1
         end:
-          offset: 91778
-          line: 1718
+          offset: 93262
+          line: 1842
           column: 373
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_saleable_lucerne_fraction"
       identity_kind: "explicit"
-      unit_id: "normative_90900"
+      unit_id: "normative_92384"
       source_span:
         start:
-          offset: 91779
-          line: 1719
+          offset: 93263
+          line: 1843
           column: 1
         end:
-          offset: 92234
-          line: 1719
+          offset: 93718
+          line: 1843
           column: 456
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_energy_and_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_90900"
+      unit_id: "normative_92384"
       source_span:
         start:
-          offset: 92235
-          line: 1720
+          offset: 93719
+          line: 1844
           column: 1
         end:
-          offset: 92628
-          line: 1720
+          offset: 94112
+          line: 1844
           column: 394
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_waste_and_disposal"
       identity_kind: "explicit"
-      unit_id: "normative_90900"
+      unit_id: "normative_92384"
       source_span:
         start:
-          offset: 92629
-          line: 1721
+          offset: 94113
+          line: 1845
           column: 1
         end:
-          offset: 93040
-          line: 1721
+          offset: 94524
+          line: 1845
           column: 412
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_packaging_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_90900"
+      unit_id: "normative_92384"
       source_span:
         start:
-          offset: 93041
-          line: 1722
+          offset: 94525
+          line: 1846
           column: 1
         end:
-          offset: 93301
-          line: 1722
+          offset: 94785
+          line: 1846
           column: 261
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 108783
-          line: 1771
+          offset: 111006
+          line: 1896
           column: 1
         end:
-          offset: 109110
-          line: 1771
+          offset: 111333
+          line: 1896
           column: 328
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 109111
-          line: 1772
+          offset: 111334
+          line: 1897
           column: 1
         end:
-          offset: 109292
-          line: 1772
+          offset: 111515
+          line: 1897
           column: 182
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_lock"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 109293
-          line: 1773
+          offset: 111516
+          line: 1898
           column: 1
         end:
-          offset: 109694
-          line: 1773
+          offset: 111917
+          line: 1898
           column: 402
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 109695
-          line: 1774
+          offset: 111918
+          line: 1899
           column: 1
         end:
-          offset: 110014
-          line: 1774
+          offset: 112237
+          line: 1899
           column: 320
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_selected_flow"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 110015
-          line: 1775
+          offset: 112238
+          line: 1900
           column: 1
         end:
-          offset: 110298
-          line: 1775
+          offset: 112521
+          line: 1900
           column: 284
     - pointer: "/validation_rules/5"
       rule_id: "validate_unlisted_actual_flow"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 110299
-          line: 1776
+          offset: 112522
+          line: 1901
           column: 1
         end:
-          offset: 110619
-          line: 1776
+          offset: 112842
+          line: 1901
           column: 321
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_policy"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 110620
-          line: 1777
+          offset: 112843
+          line: 1902
           column: 1
         end:
-          offset: 110911
-          line: 1777
+          offset: 113134
+          line: 1902
           column: 292
     - pointer: "/validation_rules/7"
       rule_id: "validate_uuid_closure"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 110912
-          line: 1778
+          offset: 113135
+          line: 1903
           column: 1
         end:
-          offset: 111160
-          line: 1778
+          offset: 113383
+          line: 1903
           column: 249
     - pointer: "/validation_rules/8"
       rule_id: "validate_amount_provenance"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 111161
-          line: 1779
+          offset: 113384
+          line: 1904
           column: 1
         end:
-          offset: 111481
-          line: 1779
+          offset: 113704
+          line: 1904
           column: 321
     - pointer: "/validation_rules/9"
       rule_id: "validate_material_balance"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 111482
-          line: 1780
+          offset: 113705
+          line: 1905
           column: 1
         end:
-          offset: 111694
-          line: 1780
+          offset: 113917
+          line: 1905
           column: 213
     - pointer: "/validation_rules/10"
       rule_id: "validate_emission_separation"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 111695
-          line: 1781
+          offset: 113918
+          line: 1906
           column: 1
         end:
-          offset: 112085
-          line: 1781
+          offset: 114308
+          line: 1906
           column: 391
     - pointer: "/validation_rules/11"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 112086
-          line: 1782
+          offset: 114309
+          line: 1907
           column: 1
         end:
-          offset: 112385
-          line: 1782
+          offset: 114608
+          line: 1907
           column: 300
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8094"
+      unit_id: "normative_8161"
       source_span:
         start:
-          offset: 8094
-          line: 70
-          column: 1
-        end:
-          offset: 8115
-          line: 70
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8094"
-      source_span:
-        start:
-          offset: 8143
+          offset: 8161
           line: 74
           column: 1
         end:
-          offset: 9364
-          line: 81
+          offset: 8182
+          line: 74
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_8161"
+      source_span:
+        start:
+          offset: 8210
+          line: 78
+          column: 1
+        end:
+          offset: 9431
+          line: 85
           column: 294
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_90900"
+      unit_id: "normative_92384"
       source_span:
         start:
-          offset: 90900
-          line: 1713
+          offset: 92384
+          line: 1837
           column: 1
         end:
-          offset: 90940
-          line: 1713
+          offset: 92424
+          line: 1837
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_108688"
+      unit_id: "normative_110911"
       source_span:
         start:
-          offset: 108688
-          line: 1767
+          offset: 110911
+          line: 1892
           column: 1
         end:
-          offset: 108710
-          line: 1767
+          offset: 110933
+          line: 1892
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3074,5 +3083,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b183386e8049f43bc433e10f366eeb9530b6bb26e178046cdab2147dcee236d3"
-  generated_content_sha256: "sha256:52c4ce493258c33e21b2e609141d69ca6eee97afc76f2b7b1b92eaa1ab664c87"
+    sha256: "sha256:0fdc8e309912576efacb4e3c5d8b2335592b76dbb28506304b8d8d1ebe7ce4d5"
+  generated_content_sha256: "sha256:d7f10acdd6d9e459339870c9b6c4fed3c1b8b2e34f3c0ba932b4ece7da744681"

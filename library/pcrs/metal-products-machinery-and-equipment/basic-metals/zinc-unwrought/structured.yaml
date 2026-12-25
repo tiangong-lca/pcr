@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg unwrought zinc at the zinc-production facility gate"
   how_well: "Meets the declared zinc grade, composition, physical-form, and customer or product-specification requirements"
   how_long_or_cycle: "One production lot; no service duration is assigned"
-  reference_flow_link: "The normalized output row out_unwrought_zinc"
+  reference_flow_link: "out_unwrought_zinc"
 system_boundary:
   rules:
     - rule_id: boundary_facility_gate
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically and technologically representative upstream datasets for concentrate, scrap preparation, electricity, fuels, reagents, water supply, and external waste treatment"
   disclosure: "Declare route, feed shares and grades, included unit operations, onsite energy generation, internal recycling, controlled and fugitive emission points, water boundary, residue destinations, co-products, and cut-offs"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Zinc, unwrought"
     uuid: ""
@@ -142,7 +142,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -163,7 +163,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -184,7 +184,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,7 +204,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -225,7 +225,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -247,7 +247,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -270,7 +270,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -288,13 +288,13 @@ process_inventory:
           name: "Zinc, unwrought"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only conforming zinc metal leaving the facility in unwrought market form. The reference-product UUID remains unresolved because the zinc-ingot candidate conflicts with its fabricated-zinc classification."
+          description: "Record only conforming zinc metal leaving the facility in unwrought market form. The reference-product UUID remains unresolved because the zinc-ingot candidate conflicts with its fabricated-zinc classification. Output measurement — normalize measured net saleable unwrought-zinc output to 1 kg."
           amount:
-            expression: "normalize measured net saleable unwrought-zinc output to 1 kg"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -317,7 +317,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -339,7 +339,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -359,7 +359,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -381,7 +381,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -400,7 +400,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -421,7 +421,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -443,7 +443,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable unwrought zinc output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -481,96 +481,96 @@ dataset_production:
       flow_role: "zinc concentrate and zinc scrap"
       record_type: "weighbridge and laboratory records"
       raw_fields: "received mass; tare; moisture; zinc grade; lot id; supplier; feed route"
-      collection_method: "reconcile weighbridge tickets with laboratory certificates and stock change"
+      collection_method: "reconcile weighbridge tickets with laboratory certificates and stock change. receipts plus opening stock minus closing stock, separated by feed type, then normalized"
       unit: "kg; mass fraction"
       frequency: "each receipt and monthly close"
       temporal_coverage: "representative continuous 12-month period"
       site_scope: "all feed receiving points in scope"
-      aggregation_rule: "receipts plus opening stock minus closing stock, separated by feed type, then normalized"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scale records; sampling plan; laboratory QA/QC; stock reconciliation"
     - protocol_id: cp_reagent_mass
       process_id: "zinc_unwrought_production"
       flow_role: "sulfuric acid input"
       record_type: "purchase, transfer, tank, and concentration records"
       raw_fields: "solution mass or volume; density; acid fraction; opening and closing stock; internal recycle"
-      collection_method: "reconcile invoices and calibrated tank measurements; distinguish purchased, generated, recycled, and exported acid"
+      collection_method: "reconcile invoices and calibrated tank measurements; distinguish purchased, generated, recycled, and exported acid. purchased plus transfer-in plus opening stock minus closing stock minus export, excluding internal recycle"
       unit: "kg solution; kg H2SO4"
       frequency: "batch or daily meter and monthly close"
       temporal_coverage: "same 12-month period as product output"
       site_scope: "all included acid storage and process circuits"
-      aggregation_rule: "purchased plus transfer-in plus opening stock minus closing stock minus export, excluding internal recycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "tank calibration; density and assay method; invoice reconciliation"
     - protocol_id: cp_water_meter
       process_id: "zinc_unwrought_production"
       flow_role: "process water input"
       record_type: "water-meter records"
       raw_fields: "withdrawal; purchased water; returned pass-through water; meter id"
-      collection_method: "read calibrated boundary and sub-meters and reconcile with utility invoices"
+      collection_method: "read calibrated boundary and sub-meters and reconcile with utility invoices. net consumed boundary water, converted with documented density when needed"
       unit: "kg or m3"
       frequency: "daily or monthly"
       temporal_coverage: "same 12-month period as product output"
       site_scope: "all included water entry points"
-      aggregation_rule: "net consumed boundary water, converted with documented density when needed"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; water balance; missing-data log"
     - protocol_id: cp_electricity_meter
       process_id: "zinc_unwrought_production"
       flow_role: "purchased electricity input"
       record_type: "revenue and sub-meter records"
       raw_fields: "imported kWh; exported kWh; onsite generation; voltage; meter id"
-      collection_method: "reconcile revenue meter, sub-meters, and onsite generation records"
+      collection_method: "reconcile revenue meter, sub-meters, and onsite generation records. imports minus exports; do not net onsite generation against fuel inputs without disclosure"
       unit: "kWh"
       frequency: "interval or monthly"
       temporal_coverage: "same 12-month period as product output"
       site_scope: "all included electrical boundary meters"
-      aggregation_rule: "imports minus exports; do not net onsite generation against fuel inputs without disclosure"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; energy balance"
     - protocol_id: cp_fuel_meter
       process_id: "zinc_unwrought_production"
       flow_role: "natural gas and metallurgical coke"
       record_type: "fuel meter, scale, inventory, and assay records"
       raw_fields: "gas volume; reference conditions; calorific value; coke mass; moisture; ash; carbon; stock change"
-      collection_method: "reconcile gas bills and calibrated meters; reconcile coke receipts, scales, and stocks"
+      collection_method: "reconcile gas bills and calibrated meters; reconcile coke receipts, scales, and stocks. consumption equals receipts plus opening stock minus closing stock, separated by material and use"
       unit: "m3; MJ; kg"
       frequency: "continuous or each delivery and monthly close"
       temporal_coverage: "same 12-month period as product output"
       site_scope: "all included fuel and reductant entry points"
-      aggregation_rule: "consumption equals receipts plus opening stock minus closing stock, separated by material and use"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter and scale calibration; supplier assay; carbon balance"
     - protocol_id: cp_product_mass
       process_id: "zinc_unwrought_production"
       flow_role: "unwrought zinc and sulfuric acid outputs"
       record_type: "casting scale, dispatch, tank, and laboratory records"
       raw_fields: "gross cast zinc; internal remelt; off-spec return; net saleable zinc; acid solution mass; acid fraction; shipment id"
-      collection_method: "reconcile production, internal return, inventory, and dispatch records"
+      collection_method: "reconcile production, internal return, inventory, and dispatch records. net saleable output equals shipped plus closing stock minus opening stock, excluding internal recycle"
       unit: "kg"
       frequency: "lot and monthly close"
       temporal_coverage: "same 12-month period as inputs"
       site_scope: "all product and co-product exit points"
-      aggregation_rule: "net saleable output equals shipped plus closing stock minus opening stock, excluding internal recycle"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales and tanks; product assay; dispatch reconciliation"
     - protocol_id: cp_waste_mass
       process_id: "zinc_unwrought_production"
       flow_role: "zinc slag and zinc-bearing leach residue"
       record_type: "waste scale, manifest, moisture, and assay records"
       raw_fields: "wet mass; moisture; dry mass; zinc grade; destination; internal recycle"
-      collection_method: "reconcile scales, waste manifests, laboratory assays, and internal returns"
+      collection_method: "reconcile scales, waste manifests, laboratory assays, and internal returns. external output only; internal recycle remains inside the boundary"
       unit: "kg"
       frequency: "each shipment and monthly close"
       temporal_coverage: "same 12-month period as product output"
       site_scope: "all included waste exit points"
-      aggregation_rule: "external output only; internal recycle remains inside the boundary"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; chain of custody; laboratory QA/QC; waste-handler receipt"
     - protocol_id: cp_emissions
       process_id: "zinc_unwrought_production"
       flow_role: "fossil CO2, sulfur dioxide, zinc to air, and zinc to water"
       record_type: "continuous monitoring, stack tests, effluent monitoring, fuel and reductant assays"
       raw_fields: "gas flow; concentration; operating hours; effluent flow; zinc concentration; fuel carbon; coke carbon; control-device downtime"
-      collection_method: "use validated direct measurements where available; otherwise calculate from collected activity and assay data with stated equations"
+      collection_method: "use validated direct measurements where available; otherwise calculate from collected activity and assay data with stated equations. sum measured points and justified fugitive estimates; prevent process-energy double counting"
       unit: "kg; concentration; flow rate"
       frequency: "continuous, campaign, or permit-compliant sampling with monthly aggregation"
       temporal_coverage: "representative continuous 12-month period including abnormal operation"
       site_scope: "all included point, fugitive, and water discharge boundaries"
-      aggregation_rule: "sum measured points and justified fugitive estimates; prevent process-energy double counting"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; detection limits; sampling representativeness; laboratory QA/QC; mass and carbon balances"
   calculation_rules:
     - id: calc_normalize_inventory
@@ -719,19 +719,19 @@ data_sources:
     used_for: "Original text verifies electrolytic, electrothermic, Imperial Smelting, Waelz-kiln, and secondary routes; carbonaceous reductant and direct process-CO2 accounting; plant-specific activity data; allocation and double-counting controls"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f31294ed5be01c43e718cab3fd6ea7cc667433ec74b32452e96c8d14d788973e"
+  source_sha256: "sha256:db3f96c593cfb6aaac0e33fbeb8e4b2a0e8290dc7377155594611678fb6f71eb"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5548"
+    - unit_id: "normative_5586"
       family: "system_boundary"
       span:
         start:
-          offset: 5548
-          line: 62
+          offset: 5586
+          line: 64
           column: 1
         end:
-          offset: 8130
-          line: 82
+          offset: 8168
+          line: 84
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Zinc concentrate received at the primary smelter gate and/or sorted zinc scrap received at the secondary zinc-recovery gate, together with purchased utilities and reagents |\n| starting_condition_role | Upstream products and wastes entering the foreground zinc-production facility |\n| product_classification_scope | Unwrought zinc metal only; zinc compounds, powders, fabricated products, and zinc waste are outside the reference-product identity |\n| recursive_input_rule | Purchased unwrought zinc used for remelting shall be recorded as a separate product input with an upstream dataset and shall not be silently treated as internal recycle or recursively expanded within this PCR |\n| upstream_dataset_requirement | Use geographically and technologically representative upstream datasets for concentrate, scrap preparation, electricity, fuels, reagents, water supply, and external waste treatment |\n| disclosure | Declare route, feed shares and grades, included unit operations, onsite energy generation, internal recycling, controlled and fugitive emission points, water boundary, residue destinations, co-products, and cut-offs |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_facility_gate` | all routes | Include all unit operations from receipt of qualified concentrate or scrap through saleable unwrought-zinc casting, including directly associated onsite off-gas, effluent, and residue treatment. | `us-epa-ap42-zinc-smelting-1986`; `us-epa-ap42-secondary-zinc-1981` |\n| `boundary_upstream` | purchased inputs | Model mining, concentration, scrap collection and preparation outside the facility, purchased energy, reagents, and water through upstream datasets; do not duplicate their upstream emissions as direct facility emissions. | `us-epa-ap42-zinc-smelting-1986`; `us-epa-ap42-secondary-zinc-1981` |\n| `boundary_route_disclosure` | route-dependent operations | Include roasting, leaching, purification and electrowinning only when used; include sintering, reduction, retorting, condensation or secondary pretreatment only when used, and state every exclusion. | `us-epa-ap42-zinc-smelting-1986`; `us-epa-ap42-secondary-zinc-1981`; `ipcc-2006-metal-industry-zinc` |\n| `boundary_carbon_accounting` | fuels and carbonaceous reductants | Separate direct process carbon dioxide from fuel-combustion emissions and prevent double counting with upstream coke production or energy datasets. | `ipcc-2006-metal-industry-zinc` |\n\n"
       headings:
@@ -750,12 +750,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5548
-              line: 62
+              offset: 5586
+              line: 64
               column: 1
             end:
-              offset: 5569
-              line: 62
+              offset: 5607
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -770,16 +770,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21096"
+    - unit_id: "normative_20939"
       family: "allocation"
       span:
         start:
-          offset: 21096
-          line: 335
+          offset: 20939
+          line: 339
           column: 1
         end:
-          offset: 22516
-          line: 344
+          offset: 22359
+          line: 348
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | separately metered unit operations | Avoid allocation by subdividing primary, secondary, acid-production, lead-recovery, residue-treatment, and utility operations wherever separate measurements exist. | `us-epa-ap42-zinc-smelting-1986`; `us-epa-ap42-secondary-zinc-1981` |\n| `allocation_joint_lead_zinc` | simultaneous lead and zinc production | Assign jointly consumed coke and direct process emissions using a documented plant-specific physical relationship or mass balance; report factors and prevent double counting between lead and zinc. | `ipcc-2006-metal-industry-zinc` |\n| `allocation_sulfuric_acid` | saleable sulfuric acid | First assign directly measured acid-plant inputs and outputs to acid production; allocate only residual inseparable burdens using a declared physical relationship, or economic allocation when no defensible physical relation exists, and report a sensitivity result. | `us-epa-ap42-zinc-smelting-1986` |\n| `allocation_waste_inputs` | zinc scrap and other waste feeds | State the waste-allocation convention, any incoming burden, pretreatment boundary, and credits; do not claim avoided primary zinc production inside the inventory unless the study applies and discloses a consequential substitution model. | `us-epa-ap42-secondary-zinc-1981` |\n\n"
       headings:
@@ -798,12 +798,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21096
-              line: 335
+              offset: 20939
+              line: 339
               column: 1
             end:
-              offset: 21136
-              line: 335
+              offset: 20979
+              line: 339
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -818,16 +818,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31035"
+    - unit_id: "normative_31220"
       family: "validation"
       span:
         start:
-          offset: 31035
-          line: 382
+          offset: 31220
+          line: 388
           column: 1
         end:
-          offset: 33098
-          line: 395
+          offset: 33283
+          line: 401
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_output` | `out_unwrought_zinc` | Net saleable unwrought-zinc output shall equal 1 kg after normalization, and gross casting, internal remelt, off-spec return, and inventory change shall remain auditable. |  |\n| `validate_product_boundary` | reference product | Reject a dataset whose reference output is zinc powder, zinc oxide, a fabricated zinc product, or zinc scrap rather than unwrought zinc metal. | `un-cpc-3-0-structure-2025` |\n| `validate_route_rows` | route-specific inventory | A route-specific row shall be present only when its declared operation is used; absence shall be supported by route documentation, not a zero entered without explanation. | `us-epa-ap42-zinc-smelting-1986`; `us-epa-ap42-secondary-zinc-1981`; `ipcc-2006-metal-industry-zinc` |\n| `validate_zinc_balance` | feed, product, co-product, slag, residue, and emissions | Complete a contained-zinc balance using consistent wet/dry bases and assays; investigate and explain the residual. |  |\n| `validate_sulfur_balance` | sulfide concentrate, sulfuric acid, sulfur dioxide, and sulfur-bearing residue | Complete a sulfur balance when sulfide concentrate is processed and distinguish recovered acid from emitted sulfur dioxide. | `us-epa-ap42-zinc-smelting-1986` |\n| `validate_carbon_double_count` | natural gas, coke, and fossil carbon dioxide | Demonstrate that process CO2, onsite fuel-combustion CO2, upstream fuel burdens, and coke-production emissions are neither omitted nor double counted. | `ipcc-2006-metal-industry-zinc` |\n| `validate_uuid_gaps` | unresolved Tiangong flows | Before publication, resolve or explicitly review the unwrought-zinc reference product, electricity, leach-residue, and sulfur-dioxide UUID gaps; do not substitute a near match. |  |\n| `validate_sources` | externally constrained rules | Every external source id shall resolve to the Data Sources table and shall be used only for the original-text-supported role stated there. |  |\n\n"
       headings:
@@ -846,12 +846,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31035
-              line: 382
+              offset: 31220
+              line: 388
               column: 1
             end:
-              offset: 31057
-              line: 382
+              offset: 31242
+              line: 388
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -870,259 +870,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_facility_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5548"
+      unit_id: "normative_5586"
       source_span:
         start:
-          offset: 6866
-          line: 77
+          offset: 6904
+          line: 79
           column: 1
         end:
-          offset: 7174
-          line: 77
+          offset: 7212
+          line: 79
           column: 309
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_5548"
+      unit_id: "normative_5586"
       source_span:
         start:
-          offset: 7175
-          line: 78
+          offset: 7213
+          line: 80
           column: 1
         end:
-          offset: 7510
-          line: 78
+          offset: 7548
+          line: 80
           column: 336
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_5548"
+      unit_id: "normative_5586"
       source_span:
         start:
-          offset: 7511
-          line: 79
+          offset: 7549
+          line: 81
           column: 1
         end:
-          offset: 7875
-          line: 79
+          offset: 7913
+          line: 81
           column: 365
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_carbon_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_5548"
+      unit_id: "normative_5586"
       source_span:
         start:
-          offset: 7876
-          line: 80
+          offset: 7914
+          line: 82
           column: 1
         end:
-          offset: 8128
-          line: 80
+          offset: 8166
+          line: 82
           column: 253
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_21096"
+      unit_id: "normative_20939"
       source_span:
         start:
-          offset: 21209
-          line: 339
+          offset: 21052
+          line: 343
           column: 1
         end:
-          offset: 21510
-          line: 339
+          offset: 21353
+          line: 343
           column: 302
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_joint_lead_zinc"
       identity_kind: "explicit"
-      unit_id: "normative_21096"
+      unit_id: "normative_20939"
       source_span:
         start:
-          offset: 21511
-          line: 340
+          offset: 21354
+          line: 344
           column: 1
         end:
-          offset: 21816
-          line: 340
+          offset: 21659
+          line: 344
           column: 306
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_sulfuric_acid"
       identity_kind: "explicit"
-      unit_id: "normative_21096"
+      unit_id: "normative_20939"
       source_span:
         start:
-          offset: 21817
-          line: 341
+          offset: 21660
+          line: 345
           column: 1
         end:
-          offset: 22174
-          line: 341
+          offset: 22017
+          line: 345
           column: 358
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_21096"
+      unit_id: "normative_20939"
       source_span:
         start:
-          offset: 22175
-          line: 342
+          offset: 22018
+          line: 346
           column: 1
         end:
-          offset: 22514
-          line: 342
+          offset: 22357
+          line: 346
           column: 340
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_output"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 31130
-          line: 386
+          offset: 31315
+          line: 392
           column: 1
         end:
-          offset: 31360
-          line: 386
+          offset: 31545
+          line: 392
           column: 231
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 31361
-          line: 387
+          offset: 31546
+          line: 393
           column: 1
         end:
-          offset: 31587
-          line: 387
+          offset: 31772
+          line: 393
           column: 227
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_rows"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 31588
-          line: 388
+          offset: 31773
+          line: 394
           column: 1
         end:
-          offset: 31916
-          line: 388
+          offset: 32101
+          line: 394
           column: 329
     - pointer: "/validation_rules/3"
       rule_id: "validate_zinc_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 31917
-          line: 389
+          offset: 32102
+          line: 395
           column: 1
         end:
-          offset: 32122
-          line: 389
+          offset: 32307
+          line: 395
           column: 206
     - pointer: "/validation_rules/4"
       rule_id: "validate_sulfur_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 32123
-          line: 390
+          offset: 32308
+          line: 396
           column: 1
         end:
-          offset: 32394
-          line: 390
+          offset: 32579
+          line: 396
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_carbon_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 32395
-          line: 391
+          offset: 32580
+          line: 397
           column: 1
         end:
-          offset: 32663
-          line: 391
+          offset: 32848
+          line: 397
           column: 269
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 32664
-          line: 392
+          offset: 32849
+          line: 398
           column: 1
         end:
-          offset: 32898
-          line: 392
+          offset: 33083
+          line: 398
           column: 235
     - pointer: "/validation_rules/7"
       rule_id: "validate_sources"
       identity_kind: "explicit"
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 32899
-          line: 393
+          offset: 33084
+          line: 399
           column: 1
         end:
-          offset: 33096
-          line: 393
+          offset: 33281
+          line: 399
           column: 198
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5548"
+      unit_id: "normative_5586"
       source_span:
         start:
-          offset: 5548
-          line: 62
+          offset: 5586
+          line: 64
           column: 1
         end:
-          offset: 5569
-          line: 62
+          offset: 5607
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5548"
+      unit_id: "normative_5586"
       source_span:
         start:
-          offset: 5597
-          line: 66
+          offset: 5635
+          line: 68
           column: 1
         end:
-          offset: 6793
-          line: 73
+          offset: 6831
+          line: 75
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21096"
+      unit_id: "normative_20939"
       source_span:
         start:
-          offset: 21096
-          line: 335
+          offset: 20939
+          line: 339
           column: 1
         end:
-          offset: 21136
-          line: 335
+          offset: 20979
+          line: 339
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31035"
+      unit_id: "normative_31220"
       source_span:
         start:
-          offset: 31035
-          line: 382
+          offset: 31220
+          line: 388
           column: 1
         end:
-          offset: 31057
-          line: 382
+          offset: 31242
+          line: 388
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1131,5 +1131,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f31294ed5be01c43e718cab3fd6ea7cc667433ec74b32452e96c8d14d788973e"
-  generated_content_sha256: "sha256:d6b12893d0174cd5102475686c36be45de8a8f12ac065ab86ac351f72ef29bd8"
+    sha256: "sha256:db3f96c593cfb6aaac0e33fbeb8e4b2a0e8290dc7377155594611678fb6f71eb"
+  generated_content_sha256: "sha256:94a42cec5f79d06a959fd1b0a58dccf7c66d8036be780e90f6232e9959f88179"

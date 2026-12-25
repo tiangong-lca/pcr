@@ -35,11 +35,11 @@ This PCR excludes copper, aluminium, plastics, textile netting, barbed wire, ins
 | How much | 1 kg net mass of conforming factory-gate product |
 | How well | Meets the declared product family, steel grade, construction, aperture or mesh geometry, wire diameter or strand dimensions, surface finish or coating, dimensional tolerance, and applicable customer specification |
 | How long or cycle | One factory-gate delivery; service life and use cycles are outside this cradle-to-gate reference |
-| reference_flow_link | The reference amount is 1 kg of the `reference_product_output` flow after normalising the production campaign to net conforming output |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Wire Mesh `f225c346-5bf4-489e-9342-9e1dcedca6ae` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This PCR excludes copper, aluminium, plastics, textile netting, barbed wire, ins
 | Required qualifiers | product family (`wire_cloth`, `welded_grill_or_netting`, `woven_or_knotted_netting_or_fencing`, or `expanded_metal`); iron or steel grade and alloy family; wire diameter or sheet thickness; aperture, mesh or strand geometry; welded, woven, knotted, raised or flattened construction; coating material and coating state; sheet, panel or roll delivery form; net product mass; production route and starting feedstock state; manufacturing site and geography; reference period; recycled-content claim basis; included finishing operations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is 1 kg of the `reference_product_output` flow after normalising the production campaign to net conforming output
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record this input only when wire drawing occurs within the foreground site. The 
 - Amount rule: Measured received mass issued to the covered production campaign, net of stock change and material returned to stores
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -117,7 +119,7 @@ Record purchased wire that crosses the site boundary for weaving, knotting, weld
 - Amount rule: Measured received mass issued to the covered production campaign, net of stock change and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -132,7 +134,7 @@ Record the flat steel feedstock only for the expanded-metal route. The UUID rema
 - Amount rule: Measured received mass issued to slit-and-stretch production, net of stock change and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -147,7 +149,7 @@ Record electricity crossing the site meter for drawing, welding, weaving, expand
 - Amount rule: Metered electricity allocated from submetered operations or a documented campaign allocation and converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -162,7 +164,7 @@ Record fresh lubricating oil crossing the boundary only when oil-based drawing l
 - Amount rule: Purchased mass plus opening stock minus closing stock and separately documented recovered oil returned to use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -177,7 +179,7 @@ Record this acid product only when a 30% hydrochloric-acid supply crosses the bo
 - Amount rule: Purchased solution mass plus opening stock minus closing stock and off-site returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -192,7 +194,7 @@ Record zinc metal only when hot-dip galvanising occurs within the foreground bou
 - Amount rule: Zinc purchases plus opening bath inventory minus closing bath inventory, off-site returns, and separately measured recoverable zinc-bearing outputs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -207,7 +209,7 @@ Record process water crossing the site boundary when used for aqueous cleaning, 
 - Amount rule: Metered or tank-balanced make-up water crossing the foreground boundary, excluding internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -222,7 +224,7 @@ Record natural gas only for on-site fired heating, drying, heat treatment, or ga
 - Amount rule: Metered volume at declared reference conditions, assigned by submeter or documented campaign allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -240,12 +242,14 @@ Record natural gas only for on-site fired heating, drying, heat treatment, or ga
 
 Record net conforming product after route-specific forming and all included finishing. Use the selected Tiangong Chinese and English baseNames only as database display identities; preserve the fuller declared product qualifiers.
 
+Output measurement — Net measured conforming output, normalised to exactly 1 kg reference product.
+
 - Selected flow: Wire Mesh `f225c346-5bf4-489e-9342-9e1dcedca6ae`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Net measured conforming output, normalised to exactly 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -262,7 +266,7 @@ Record steel offcuts, trimmings, rejected pieces, and other segregated post-indu
 - Amount rule: Weighed mass leaving the site, adjusted for documented stock change and excluding material internally reworked into conforming product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -277,7 +281,7 @@ Record this specific waste only when hydrochloric-acid pickling is performed and
 - Amount rule: Weighed or metered spent bath liquor transferred off site or to a separately modelled treatment process, net of regenerated liquor returned to the bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -292,7 +296,7 @@ Record zinc dross only when it is separately removed from an on-site galvanising
 - Amount rule: Weighed segregated zinc dross leaving the bath and crossing the site or treatment boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_waste_mass`
@@ -309,7 +313,7 @@ Record direct fossil carbon dioxide crossing to air only from on-site combustion
 - Amount rule: Facility stack or emissions-system record assigned to the included combustion units and production campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -325,15 +329,17 @@ Record direct fossil carbon dioxide crossing to air only from on-site combustion
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `route_specific_fabrication` | `steel_wire_rod_input`; `steel_wire_input`; `steel_sheet_input`; `lubricating_oil_input`; `hydrochloric_acid_30_input`; `zinc_metal_input` | purchase, weighbridge, stores, bath-inventory, and issue records | material identity; alloy/grade; form; coating state; solution concentration; supplier; received mass; opening stock; closing stock; returns; campaign id | Reconcile receipts and stores or bath inventory to material issued to each declared campaign | kg | each receipt and campaign; aggregate monthly or by production campaign | At least 12 consecutive representative months, or the full shorter campaign with justification | All foreground lines and stores serving the declared product | Sum receipts + opening stock - closing stock - off-site returns; assign only material issued to the declared campaign | Calibrated scale records; invoices; batch certificates; stock reconciliation; concentration certificate; exception log |
-| `cp_energy_meters` | `route_specific_fabrication` | `electricity_input`; `natural_gas_input` | utility invoices, main meters, submeters, and operating-hour records | meter id; opening reading; closing reading; unit; reference conditions for gas; production line; operating hours; campaign id | Prefer route and line submeters; otherwise allocate a reconciled main-meter balance using documented causal operating data | kWh, MJ, or m3 | continuous or shift readings; reconcile monthly | Same period as production output, normally at least 12 representative months | All included site operations and documented auxiliary loads | Net imports minus separately metered exports; convert kWh to MJ; allocate shared consumption by the disclosed driver | Meter calibration; invoice reconciliation; submeter coverage; downtime and missing-data log |
-| `cp_water_meter` | `route_specific_fabrication` | `process_water_input` | water meters, tank levels, make-up logs, and production records | source; meter id; opening and closing readings; tank stock change; recirculation; discharge; campaign id | Measure fresh process-water make-up crossing the boundary and reconcile tank stock changes | kg or m3 with measured density | daily or per batch; reconcile monthly | Same period as production output | Cleaning, rinsing, bath make-up, and direct process cooling included in the route | Fresh input + opening stock - closing stock - documented off-site return; do not count internal recirculation repeatedly | Meter calibration; tank reconciliation; water-source and quality record; density record when converting volume |
-| `cp_output_and_waste_mass` | `route_specific_fabrication` | `reference_product_output`; `steel_scrap_output`; `spent_pickling_liquor_output`; `zinc_dross_output` | finished-goods scales, batch records, waste manifests, tank transfers, and recovery records | product family; grade; geometry; coating; conforming mass; reject mass; scrap mass; liquor mass; dross mass; stock change; destination; campaign id | Weigh conforming output and each segregated waste; meter tank transfers where weighing is impracticable | kg | each batch or shipment; reconcile monthly | Same period as material and energy inputs | All included lines, finishing areas, and waste storage serving the declared product | Sum net conforming product and each named output separately; subtract documented returns and internal rework; normalise inventory to 1 kg conforming output | Calibrated scales or meters; inspection release; waste manifest; stock reconciliation; internal-rework log |
-| `cp_direct_emissions` | `route_specific_fabrication` | `fossil_co2_output` | continuous-emissions, stack-test, or facility emissions records | source id; fuel source; measurement method; concentration or mass rate; flow rate; operating time; campaign id | Use direct monitored or documented facility emissions records for included on-site combustion sources | kg | continuous, test campaign, or reporting period matching production | Same period as fuel and product output | Included on-site combustion units only | Sum source-specific direct fossil CO2 and assign by measured unit throughput or documented causal driver | Instrument calibration; stack-test report; source-to-fuel reconciliation; missing-data treatment |
+| `cp_material_receipts` | `route_specific_fabrication` | `steel_wire_rod_input`; `steel_wire_input`; `steel_sheet_input`; `lubricating_oil_input`; `hydrochloric_acid_30_input`; `zinc_metal_input` | purchase, weighbridge, stores, bath-inventory, and issue records | material identity; alloy/grade; form; coating state; solution concentration; supplier; received mass; opening stock; closing stock; returns; campaign id | Reconcile receipts and stores or bath inventory to material issued to each declared campaign. Sum receipts + opening stock - closing stock - off-site returns; assign only material issued to the declared campaign | kg | each receipt and campaign; aggregate monthly or by production campaign | At least 12 consecutive representative months, or the full shorter campaign with justification | All foreground lines and stores serving the declared product | per 1 kg reference flow | Calibrated scale records; invoices; batch certificates; stock reconciliation; concentration certificate; exception log |
+| `cp_energy_meters` | `route_specific_fabrication` | `electricity_input`; `natural_gas_input` | utility invoices, main meters, submeters, and operating-hour records | meter id; opening reading; closing reading; unit; reference conditions for gas; production line; operating hours; campaign id | Prefer route and line submeters; otherwise allocate a reconciled main-meter balance using documented causal operating data. Net imports minus separately metered exports; convert kWh to MJ; allocate shared consumption by the disclosed driver | kWh, MJ, or m3 | continuous or shift readings; reconcile monthly | Same period as production output, normally at least 12 representative months | All included site operations and documented auxiliary loads | per 1 kg reference flow | Meter calibration; invoice reconciliation; submeter coverage; downtime and missing-data log |
+| `cp_water_meter` | `route_specific_fabrication` | `process_water_input` | water meters, tank levels, make-up logs, and production records | source; meter id; opening and closing readings; tank stock change; recirculation; discharge; campaign id | Measure fresh process-water make-up crossing the boundary and reconcile tank stock changes. Fresh input + opening stock - closing stock - documented off-site return; do not count internal recirculation repeatedly | kg or m3 with measured density | daily or per batch; reconcile monthly | Same period as production output | Cleaning, rinsing, bath make-up, and direct process cooling included in the route | per 1 kg reference flow | Meter calibration; tank reconciliation; water-source and quality record; density record when converting volume |
+| `cp_output_and_waste_mass` | `route_specific_fabrication` | `reference_product_output`; `steel_scrap_output`; `spent_pickling_liquor_output`; `zinc_dross_output` | finished-goods scales, batch records, waste manifests, tank transfers, and recovery records | product family; grade; geometry; coating; conforming mass; reject mass; scrap mass; liquor mass; dross mass; stock change; destination; campaign id | Weigh conforming output and each segregated waste; meter tank transfers where weighing is impracticable. Sum net conforming product and each named output separately; subtract documented returns and internal rework; normalise inventory to 1 kg conforming output | kg | each batch or shipment; reconcile monthly | Same period as material and energy inputs | All included lines, finishing areas, and waste storage serving the declared product | per 1 kg reference flow | Calibrated scales or meters; inspection release; waste manifest; stock reconciliation; internal-rework log |
+| `cp_direct_emissions` | `route_specific_fabrication` | `fossil_co2_output` | continuous-emissions, stack-test, or facility emissions records | source id; fuel source; measurement method; concentration or mass rate; flow rate; operating time; campaign id | Use direct monitored or documented facility emissions records for included on-site combustion sources. Sum source-specific direct fossil CO2 and assign by measured unit throughput or documented causal driver | kg | continuous, test campaign, or reporting period matching production | Same period as fuel and product output | Included on-site combustion units only | per 1 kg reference flow | Instrument calibration; stack-test report; source-to-fuel reconciliation; missing-data treatment |
 
 ### Calculation Rules
 

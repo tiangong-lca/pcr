@@ -37,7 +37,7 @@ It excludes nickel ores and concentrates, nickel matte, nickel oxide sinter and 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net saleable product |
+| Reference amount | 1000 |
 | Reference product flow | Powders and flakes of nickel (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ It excludes nickel ores and concentrates, nickel matte, nickel oxide sinter and 
 | Required qualifiers | elemental nickel or declared nickel alloy status; powder or flake morphology; production route; nickel content and relevant impurities; particle-size distribution; apparent density when specified; surface treatment or passivation; moisture; geographic and temporal scope; recycled-feed share; packaging type; net-versus-gross mass basis |
 
 All required qualifiers must be declared in dataset metadata, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Quantity basis — 1,000 kg net saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -97,12 +99,14 @@ The foreground boundary begins with nickel-bearing feed, process chemicals, util
 
 Nickel monoxide crosses the carbonyl-process boundary as the route-specific nickel feed.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Nickel monoxide `3e78d4a3-6ff2-4726-b43c-d761ff8624b0`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured delivered mass on a declared moisture basis, with nickel content and internal-return share recorded.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbonyl_records`
@@ -112,12 +116,14 @@ Nickel monoxide crosses the carbonyl-process boundary as the route-specific nick
 
 Hydrogen crosses the boundary as the reducing gas for converting the oxide feed to impure nickel metal.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Industrial hydrogen (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Meter net hydrogen makeup entering oxide reduction; separately record recovered or purged hydrogen.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbonyl_records`
@@ -127,12 +133,14 @@ Hydrogen crosses the boundary as the reducing gas for converting the oxide feed 
 
 Carbon monoxide makeup crosses the boundary to replace losses from the closed carbonyl circulation loop.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Carbon Monoxide `69422d71-f1a5-4c70-bb58-126262b8ddc2`
 - Flow property / unit: Mass / kg
 - Amount rule: Meter net carbon monoxide makeup after recovered carbon monoxide recycle; retain gross circulation and purge records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbonyl_records`
@@ -142,12 +150,14 @@ Carbon monoxide makeup crosses the boundary to replace losses from the closed ca
 
 Electricity crosses the boundary to operate the carbonyl route and its gas-handling and abatement equipment.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity attributable to reduction, carbonyl formation, separation, decomposition, gas handling, filtration, and auxiliaries.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbonyl_records`
@@ -157,12 +167,14 @@ Electricity crosses the boundary to operate the carbonyl route and its gas-handl
 
 Natural gas crosses the boundary as the separately metered afterburner fuel.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Meter natural gas supplied to the afterburner; record reference conditions and do not combine recovered hydrogen with purchased natural gas.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbonyl_records`
@@ -172,12 +184,14 @@ Natural gas crosses the boundary as the separately metered afterburner fuel.
 
 Process water crosses the boundary as net makeup for cooling, dust handling, and associated operations.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Meter net process-water makeup for gas cooling, dust slurrying, and associated operations; exclude recirculated water from external makeup.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbonyl_records`
@@ -191,12 +205,14 @@ Process water crosses the boundary as net makeup for cooling, dust handling, and
 
 Captured nickel monoxide dust crosses the boundary only when transferred off-site for recovery or disposal.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Nickel monoxide filter dust from carbonyl off-gas treatment (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh captured nickel monoxide dust leaving for recovery or disposal; exclude dust internally returned without crossing the boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carbonyl_records`
@@ -208,12 +224,14 @@ Captured nickel monoxide dust crosses the boundary only when transferred off-sit
 
 Residual fossil carbon monoxide crosses the environmental boundary after carbonyl off-gas treatment.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate mass from validated post-abatement stack concentration and dry-normal gas flow over matching operating time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbonyl_records`
@@ -223,12 +241,14 @@ Residual fossil carbon monoxide crosses the environmental boundary after carbony
 
 Fossil carbon dioxide crosses the environmental boundary from direct fuel combustion and carbon monoxide oxidation.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate direct fossil carbon dioxide from metered fossil fuel and oxidized fossil carbon monoxide using a documented carbon balance; exclude upstream electricity emissions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbonyl_records`
@@ -238,12 +258,14 @@ Fossil carbon dioxide crosses the environmental boundary from direct fuel combus
 
 Any monitored residual nickel carbonyl crosses the environmental boundary as a chemically specific air emission.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Nickel carbonyl emitted to air (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate any controlled residual release from validated monitoring or documented detection-limit treatment; never substitute total elemental nickel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbonyl_records`
@@ -253,12 +275,14 @@ Any monitored residual nickel carbonyl crosses the environmental boundary as a c
 
 Elemental nickel in post-filter particulate matter crosses the environmental boundary as an air emission.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Nickel emitted to air, unspecified compartment (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate elemental nickel mass from validated post-filter particulate concentration and stack-flow records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carbonyl_records`
@@ -274,12 +298,14 @@ Elemental nickel in post-filter particulate matter crosses the environmental bou
 
 Nickel sulfate crosses the pressure-reduction boundary in the purified nickel-bearing feed solution.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Nickel Sulfate `7249a3b5-f72e-4195-af83-4c058ac5cc94`
 - Flow property / unit: Mass / kg
 - Amount rule: Record nickel-sulfate-equivalent mass and solution mass, concentration, nickel assay, moisture, and upstream purification boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydred_records`
@@ -289,12 +315,14 @@ Nickel sulfate crosses the pressure-reduction boundary in the purified nickel-be
 
 Hydrogen crosses the boundary as the reducing gas supplied to pressure autoclaves.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Industrial hydrogen (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Meter net hydrogen supplied to reduction autoclaves, with pressure, purity, recovered gas, and purge disclosed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydred_records`
@@ -304,12 +332,14 @@ Hydrogen crosses the boundary as the reducing gas supplied to pressure autoclave
 
 Ammonia crosses the boundary as route-specific reagent and acid-neutralization input.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Ammonia `f5325a9a-4bdc-46ea-b878-b88700767ddd`
 - Flow property / unit: Mass / kg
 - Amount rule: Record net ammonia makeup on an anhydrous-NH3 equivalent basis and disclose supplied concentration and state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydred_records`
@@ -319,12 +349,14 @@ Ammonia crosses the boundary as route-specific reagent and acid-neutralization i
 
 External ammonium sulfate crosses the boundary only as net route makeup after internal recovery.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Ammonium sulfate `8c6f0cbb-16d7-4dc9-8d55-e8dea17d7faf`
 - Flow property / unit: Mass / kg
 - Amount rule: Record net external ammonium sulfate makeup; internal recovered material is an internal recycle unless it leaves as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydred_records`
@@ -334,12 +366,14 @@ External ammonium sulfate crosses the boundary only as net route makeup after in
 
 Electricity crosses the boundary to operate pressure reduction, separation, recovery, and abatement equipment.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity for solution handling, autoclaves, gas compression, filtration, crystallization, drying, scrubbing, and auxiliaries.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydred_records`
@@ -349,12 +383,14 @@ Electricity crosses the boundary to operate pressure reduction, separation, reco
 
 Process water crosses the boundary as net makeup for solution preparation, washing, and scrubbing.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Meter net process-water makeup for solution preparation, washing, and scrubbing; exclude internal recirculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydred_records`
@@ -368,12 +404,14 @@ Process water crosses the boundary as net makeup for solution preparation, washi
 
 Recovered ammonium sulfate crosses the boundary only when sold or transferred as a co-product.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Ammonium sulfate `8c6f0cbb-16d7-4dc9-8d55-e8dea17d7faf`
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh dry ammonium sulfate leaving as a saleable or transferred co-product; record moisture, purity, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydred_records`
@@ -385,12 +423,14 @@ Recovered ammonium sulfate crosses the boundary only when sold or transferred as
 
 Residual ammonia crosses the environmental boundary after gas scrubbing.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: ammonia `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate post-scrubber release from validated concentration and gas-flow records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydred_records`
@@ -400,12 +440,14 @@ Residual ammonia crosses the environmental boundary after gas scrubbing.
 
 Elemental nickel in post-abatement particulate matter crosses the environmental boundary as an air emission.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Nickel emitted to air, unspecified compartment (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate elemental nickel from validated post-abatement particulate concentration and stack-flow records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydred_records`
@@ -415,12 +457,14 @@ Elemental nickel in post-abatement particulate matter crosses the environmental 
 
 Elemental nickel crosses the environmental boundary in final water discharged by the reporting facility.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: nickel `08a91e70-3ddc-11dd-96ce-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate elemental nickel in final discharged water from validated concentration and discharge-volume records; separately model off-site treatment when applicable.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydred_records`
@@ -436,12 +480,14 @@ Elemental nickel crosses the environmental boundary in final water discharged by
 
 Purchased elemental nickel powder crosses the boundary as feed to wet flaking; internal powder is an internal transfer.
 
+Source basis — per 1,000 kg net saleable flake product.
+
 - Selected flow: Elemental nickel powder (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh purchased nickel powder; treat internally produced powder as an internal transfer and retain its mass only for process reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable flake product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flaking_records`
@@ -451,12 +497,14 @@ Purchased elemental nickel powder crosses the boundary as feed to wet flaking; i
 
 White spirit crosses the boundary as net milling-liquid makeup after internal solvent recovery.
 
+Source basis — per 1,000 kg net saleable flake product.
+
 - Selected flow: White spirit and special boiling point industrial spirits `5fb93398-c4c6-4b60-bb16-ca956bc35985`
 - Flow property / unit: Mass / kg
 - Amount rule: Meter net white-spirit makeup after recovered-solvent recycle; disclose grade and recovered fraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable flake product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flaking_records`
@@ -466,12 +514,14 @@ White spirit crosses the boundary as net milling-liquid makeup after internal so
 
 Electricity crosses the boundary to operate milling, separation, drying, vacuum, and auxiliary equipment.
 
+Source basis — per 1,000 kg net saleable flake product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity for milling, solid-liquid separation, vacuum systems, drying, protective-gas handling, and auxiliaries.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable flake product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flaking_records`
@@ -485,12 +535,14 @@ Electricity crosses the boundary to operate milling, separation, drying, vacuum,
 
 Spent white spirit crosses the boundary only when transferred off-site for recovery or disposal.
 
+Source basis — per 1,000 kg net saleable flake product.
+
 - Selected flow: Spent white spirit from nickel flake milling (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh solvent-bearing liquid leaving for recovery or disposal; exclude internally recovered solvent from external waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable flake product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flaking_records`
@@ -506,12 +558,14 @@ Spent white spirit crosses the boundary only when transferred off-site for recov
 
 Electricity crosses the boundary to operate product finishing, dust collection, and packaging equipment.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Meter electricity for drying, screening, classification, blending, dust collection, conveying, and packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -521,12 +575,14 @@ Electricity crosses the boundary to operate product finishing, dust collection, 
 
 Natural gas crosses the boundary only when direct-fired drying or heating is used.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Meter natural gas only when direct-fired drying or heating is used; otherwise record zero with equipment evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -536,12 +592,14 @@ Natural gas crosses the boundary only when direct-fired drying or heating is use
 
 Process water crosses the boundary only when finishing or dust-control equipment consumes net makeup water.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Meter net process-water makeup used by finishing or dust-control equipment; otherwise record zero with equipment evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -551,12 +609,14 @@ Process water crosses the boundary only when finishing or dust-control equipment
 
 Steel drums cross the boundary as a concrete packaging component supplied with the product.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Steel packaging drum (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh drums supplied for the reference product, including lids and closures; record substantiated reusable-drum cycles.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -566,12 +626,14 @@ Steel drums cross the boundary as a concrete packaging component supplied with t
 
 Polyethylene bags cross the boundary as a concrete liner or packaging component supplied with the product.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Polyethylene bag `10647902-9822-4b06-bc95-f1f30f10c261`
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh bags or liners supplied with the reference product; record zero only when another separately modelled packaging configuration is documented.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -585,12 +647,14 @@ Polyethylene bags cross the boundary as a concrete liner or packaging component 
 
 Conforming nickel powder or flake crosses the boundary as the reference product at the factory gate.
 
+Output measurement — Fixed reference output of 1,000 kg net saleable product meeting the declared specification; packaging mass is excluded. Source basis — 1,000 kg net saleable product.
+
 - Selected flow: Powders and flakes of nickel (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference output of 1,000 kg net saleable product meeting the declared specification; packaging mass is excluded.
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -601,12 +665,14 @@ Conforming nickel powder or flake crosses the boundary as the reference product 
 
 Elemental nickel in post-abatement finishing exhaust crosses the environmental boundary as an air emission.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: Nickel emitted to air, unspecified compartment (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate elemental nickel from validated post-abatement particulate concentration and exhaust-flow records for finishing.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
@@ -623,14 +689,16 @@ Elemental nickel in post-abatement finishing exhaust crosses the environmental b
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_carbonyl_records` | `carbonyl_powder` | Carbonyl-route feeds, utilities, wastes, and air releases | Meters, weigh tickets, batch logs, assays, stack monitoring, abatement logs | feed mass and Ni assay; H2 and CO makeup/recycle/purge; electricity; natural gas; water; product; dust; stack concentration, flow, time, moisture, oxygen and reference conditions | Reconcile calibrated meters and batch records; calculate stack masses from validated concentration and flow | kg, m3, MJ, kg Ni, mg/Nm3, Nm3 | Batch or continuous; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All carbonyl equipment and shared abatement apportioned by measured drivers | Sum external exchanges; subtract documented internal returns only; normalize by conforming net product | Calibrations, assay QA/QC, stack reports, detection limits, downtime and mass-balance reconciliation |
-| `cp_hydred_records` | `hydrogen_reduction_powder` | Solution-reduction feeds, utilities, co-product, and releases | Delivery records, solution flowmeters, batch logs, assays, gas meters, crystallizer, stack and effluent monitoring | solution mass/volume/concentration/Ni assay; H2; NH3; ammonium sulfate; electricity; water; product and co-product; exhaust concentration/flow; effluent volume and Ni | Reconcile batch and utility records; convert solution quantities to declared chemical equivalents; calculate emissions from validated concentration and flow | kg, m3, MJ, kg Ni, mg/Nm3, mg/L | Each batch or continuous; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All reduction, crystallization, drying, scrubbing, and shared equipment | Sum external inputs and boundary-crossing outputs; normalize by conforming net product | Calibrations, laboratory methods, certificates, scrubber records, detection limits, and nickel balance |
-| `cp_flaking_records` | `wet_flaking` | Nickel powder, white spirit, electricity, and spent solvent | Weigh tickets, batch sheets, solvent tank inventory, recovery records, electricity meters | powder feed; solvent charge, recovery, makeup, purge and off-site waste; electricity; flake output; moisture | Close solvent and nickel balances by batch and period | kg, MJ | Each batch; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All milling, separation, drying, and solvent-recovery equipment | Count purchased feed and net solvent makeup once; normalize by conforming net flake output | Calibrations, solvent reconciliation, waste manifests, and product assay |
-| `cp_finishing_records` | `finishing_packaging` | Finishing utilities, packaging, reference output, and nickel release | Meters, packaging issue records, production and quality logs, stack tests | electricity; natural gas; water; drum and liner mass; gross/net product; rejects/recycle; particle size, moisture and Ni assay; exhaust concentration and flow | Reconcile saleable output to finishing input and rejects; calculate emissions from validated concentration and flow | kg, MJ, m3, kg Ni, mg/Nm3 | Each lot or continuous; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All drying, classification, blending, dust collection, and packaging equipment | Normalize external exchanges to 1,000 kg conforming net product | Calibrations, packaging specifications, quality certificates, stack tests, reject logs, and product mass balance |
+| `cp_carbonyl_records` | `carbonyl_powder` | Carbonyl-route feeds, utilities, wastes, and air releases | Meters, weigh tickets, batch logs, assays, stack monitoring, abatement logs | feed mass and Ni assay; H2 and CO makeup/recycle/purge; electricity; natural gas; water; product; dust; stack concentration, flow, time, moisture, oxygen and reference conditions | Reconcile calibrated meters and batch records; calculate stack masses from validated concentration and flow. Sum external exchanges; subtract documented internal returns only; normalize by conforming net product | kg, m3, MJ, kg Ni, mg/Nm3, Nm3 | Batch or continuous; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All carbonyl equipment and shared abatement apportioned by measured drivers | per 1000 kg reference flow | Calibrations, assay QA/QC, stack reports, detection limits, downtime and mass-balance reconciliation |
+| `cp_hydred_records` | `hydrogen_reduction_powder` | Solution-reduction feeds, utilities, co-product, and releases | Delivery records, solution flowmeters, batch logs, assays, gas meters, crystallizer, stack and effluent monitoring | solution mass/volume/concentration/Ni assay; H2; NH3; ammonium sulfate; electricity; water; product and co-product; exhaust concentration/flow; effluent volume and Ni | Reconcile batch and utility records; convert solution quantities to declared chemical equivalents; calculate emissions from validated concentration and flow. Sum external inputs and boundary-crossing outputs; normalize by conforming net product | kg, m3, MJ, kg Ni, mg/Nm3, mg/L | Each batch or continuous; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All reduction, crystallization, drying, scrubbing, and shared equipment | per 1000 kg reference flow | Calibrations, laboratory methods, certificates, scrubber records, detection limits, and nickel balance |
+| `cp_flaking_records` | `wet_flaking` | Nickel powder, white spirit, electricity, and spent solvent | Weigh tickets, batch sheets, solvent tank inventory, recovery records, electricity meters | powder feed; solvent charge, recovery, makeup, purge and off-site waste; electricity; flake output; moisture | Close solvent and nickel balances by batch and period. Count purchased feed and net solvent makeup once; normalize by conforming net flake output | kg, MJ | Each batch; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All milling, separation, drying, and solvent-recovery equipment | per 1000 kg reference flow | Calibrations, solvent reconciliation, waste manifests, and product assay |
+| `cp_finishing_records` | `finishing_packaging` | Finishing utilities, packaging, reference output, and nickel release | Meters, packaging issue records, production and quality logs, stack tests | electricity; natural gas; water; drum and liner mass; gross/net product; rejects/recycle; particle size, moisture and Ni assay; exhaust concentration and flow | Reconcile saleable output to finishing input and rejects; calculate emissions from validated concentration and flow. Normalize external exchanges to 1,000 kg conforming net product | kg, MJ, m3, kg Ni, mg/Nm3 | Each lot or continuous; monthly and annual aggregation | At least 12 representative consecutive months unless a shorter campaign is justified | All drying, classification, blending, dust collection, and packaging equipment | per 1000 kg reference flow | Calibrations, packaging specifications, quality certificates, stack tests, reject logs, and product mass balance |
 
 ### Calculation Rules
 

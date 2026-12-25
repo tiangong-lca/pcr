@@ -33,11 +33,11 @@ Complete weighing machinery, complete fire extinguishers or spraying appliances,
 | How much | 1,000 kg net mass of conforming saleable parts, excluding packaging mass |
 | How well | Meets the declared part number, material grade or formulation, dimensional tolerances, surface condition, coating specification, inspection plan, and applicable legal or customer requirements |
 | How long or cycle | One completed manufacturing batch represented over the declared reporting period; no use-life performance is claimed |
-| reference_flow_link | Net conforming output from `component_manufacture`; packaging, rejects, and production scrap are separate exchanges |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Parts for the goods of subclasses 43922, 43923 and 43933, weighing machine weights, parts of agricultural or horticultural mechanical appliances for projecting, dispersing or spraying liquids or powders `2e29c602-77c9-4507-a7de-ccac1ff525b8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Complete weighing machinery, complete fire extinguishers or spraying appliances,
 | Required qualifiers | CPC-covered product subtype; part number or family rule; parent-machine application; material grade or polymer formulation; net product mass; drawing revision; manufacturing route; heat treatment; surface treatment or coating; quality specification and inspection status; included packaging; production site and geography; technology; reporting period; recycled-content claim basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net conforming output from `component_manufacture`; packaging, rejects, and production scrap are separate exchanges
 
 ## 4. Measurement and Unit Rules
 
@@ -93,12 +95,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record only when this exact material state appears in the bill of materials; other steel grades or forms require separate rows.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Non-alloy steel bars `b904bee3-489f-4ee7-88b9-2a9a06d62113`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Supplier receipts plus opening stock minus closing stock consumed by the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_packaging_records`
@@ -108,12 +112,14 @@ Record only when this exact material state appears in the bill of materials; oth
 
 Record only when this exact purchased state is used; do not merge strip, ingot, secondary alloy, or other aluminium forms.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Primary aluminum alloy sheet `2a9549cc-dc9e-43a7-9379-7a0c0a0e4832`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Supplier receipts plus opening stock minus closing stock consumed by the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_packaging_records`
@@ -123,12 +129,14 @@ Record only when this exact purchased state is used; do not merge strip, ingot, 
 
 Record only for routes that purchase cast iron; the UUID is unresolved because the exact-name candidate has a conflicting classification.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Cast-iron feedstock
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier receipts plus opening stock minus closing stock consumed by the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_packaging_records`
@@ -138,12 +146,14 @@ Record only for routes that purchase cast iron; the UUID is unresolved because t
 
 Record only for polypropylene moulding routes; other polymers and recycled formulations require separate rows.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: polypropylene granulate (PP) `4f19f11d-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Supplier receipts plus opening stock minus closing stock consumed by the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_packaging_records`
@@ -153,12 +163,14 @@ Record only for polypropylene moulding routes; other polymers and recycled formu
 
 Include all purchased electricity used by production equipment, ventilation, compressed-air generation, process cooling, cleaning, coating, inspection, and packaging.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Dedicated meter reading or documented causal allocation from a reconciled site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_gas_records`
@@ -168,12 +180,14 @@ Include all purchased electricity used by production equipment, ventilation, com
 
 Include only when natural gas is combusted on site for melting, heating, heat treatment, coating cure, or another declared operation.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Metered volume attributable to the batch at disclosed reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_gas_records`
@@ -183,12 +197,14 @@ Include only when natural gas is combusted on site for melting, heating, heat tr
 
 Include only when purchased oxygen is consumed in thermal cutting, melting, or another declared operation.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: Supplier or flow-meter volume attributable to the batch with pressure, purity, temperature, and supply boundary disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_gas_records`
@@ -198,12 +214,14 @@ Include only when purchased oxygen is consumed in thermal cutting, melting, or a
 
 Include only when carbon dioxide is purchased for welding; do not use this row for combustion emissions.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Carbon dioxide `27f41c1c-535e-4d2a-bce9-2c7f4de11549`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Cylinder inventory balance or mass-flow record attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_gas_records`
@@ -213,12 +231,14 @@ Include only when carbon dioxide is purchased for welding; do not use this row f
 
 Include only water consumed or incorporated in machining, cooling, aqueous cleaning, rinsing, or surface treatment; separately disclose recirculation.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Make-up water meter or tank balance, excluding internally recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -228,12 +248,14 @@ Include only water consumed or incorporated in machining, cooling, aqueous clean
 
 Include only when consumed in aqueous cleaning or surface treatment; report supplied solution mass and concentration.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Supplier issue record for supplied product attributable to the batch, with concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -243,12 +265,14 @@ Include only when consumed in aqueous cleaning or surface treatment; report supp
 
 Include fresh cutting fluid added to machining systems; disclose formulation, dilution water, recirculation, and stock change.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Cutting Fluid `576d250f-4f36-4385-939d-0f03b8f95a10`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Fresh concentrate issued plus opening stock minus closing stock attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -258,12 +282,14 @@ Include fresh cutting fluid added to machining systems; disclose formulation, di
 
 Include only powder coating applied to the declared parts; report fresh input net of documented recovery to stock.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Powder Coating `0c581697-0eed-4b86-a070-b94966eb7344`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Fresh powder issued plus opening stock minus closing stock and recovered powder returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -273,12 +299,14 @@ Include only powder coating applied to the declared parts; report fresh input ne
 
 Include only corrugated cardboard supplied with the saleable product; exclude reusable packaging unless its allocated loss is recorded.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Corrugated cardboard `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Supplied item count multiplied by verified item mass, or direct packaging issue mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_packaging_records`
@@ -288,12 +316,14 @@ Include only corrugated cardboard supplied with the saleable product; exclude re
 
 Include only polyethylene film supplied with the product. The UUID is unresolved because the exact-name candidate has a conflicting classification.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Supplied item count or length multiplied by verified unit mass, or direct issue mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_packaging_records`
@@ -311,12 +341,14 @@ Include only polyethylene film supplied with the product. The UUID is unresolved
 
 Record only inspected saleable parts within the boundary; rejects and rework-in-progress are excluded.
 
+Output measurement — Set to 1,000 kg after normalization from measured net conforming batch mass. Source basis — 1,000 kg reference product output.
+
 - Selected flow: Parts for the goods of subclasses 43922, 43923 and 43933, weighing machine weights, parts of agricultural or horticultural mechanical appliances for projecting, dispersing or spraying liquids or powders `2e29c602-77c9-4507-a7de-ccac1ff525b8`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Set to 1,000 kg after normalization from measured net conforming batch mass
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_waste_emission_records`
@@ -328,12 +360,14 @@ Record only inspected saleable parts within the boundary; rejects and rework-in-
 
 Include steel offcuts, chips, and rejected steel parts leaving as scrap; separately record other metal and polymer wastes.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed outgoing scrap plus closing scrap stock minus opening scrap stock attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_emission_records`
@@ -343,12 +377,14 @@ Include steel offcuts, chips, and rejected steel parts leaving as scrap; separat
 
 Include only wastewater discharged or sent to treatment from aqueous cleaning or surface treatment; disclose composition, treatment, and destination.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: Wastewater from cleaning `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Discharge meter, tank transfer mass, or verified volume-to-mass conversion attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_emission_records`
@@ -360,12 +396,14 @@ Include only wastewater discharged or sent to treatment from aqueous cleaning or
 
 Include direct fossil carbon dioxide from on-site fuel combustion; exclude upstream electricity emissions and purchased shielding-gas input.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Direct measurement or calculation from metered fossil fuel using a documented carbon-content method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_waste_emission_records`
@@ -375,12 +413,14 @@ Include direct fossil carbon dioxide from on-site fuel combustion; exclude upstr
 
 Include measured or permitted PM10 from grinding, blasting, thermal cutting, or coating only when present. The UUID remains unresolved until the site release compartment is verified.
 
+Source basis — per 1,000 kg net conforming saleable part output.
+
 - Selected flow: particles (PM10), emission to air
 - Flow property / unit: Mass / kg
 - Amount rule: Site-specific measurement or documented calculation from control-device records and a verified emission method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming saleable part output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_waste_emission_records`
@@ -396,14 +436,16 @@ Include measured or permitted PM10 from grinding, blasting, thermal cutting, or 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_packaging_records` | `component_manufacture` | material and supplied packaging by row_id | invoice, receipt, issue, stock count, bill of materials, item-mass test | identity, grade or formulation, supplier, quantity, unit, lot, opening and closing stock, batch, packaging count, item mass | Reconcile receipts, issues, returns, and stocks; weigh representative packaging when converting count to mass | kg | each batch; monthly reconciliation | output reporting period | all included lines at the site | Sum batch-attributable consumption by atomic flow and normalize | calibrated scale, supplier specification, stock reconciliation, bill-of-material revision |
-| `cp_energy_gas_records` | `component_manufacture` | electricity and each gas by row_id | meter, invoice, cylinder balance, runtime | meter readings, invoice quantity, unit, reference conditions, purity, cylinder stock, line, batch, allocation driver | Prefer dedicated meters; otherwise allocate a reconciled site total using a causal physical driver | MJ, m3, or kg by row | meter interval or cylinder change; monthly aggregation | output reporting period | included equipment and utilities | Sum net purchases, adjust stock or exports, allocate, and normalize | calibration, invoice reconciliation, reference-condition record, allocation worksheet |
-| `cp_water_chemical_records` | `component_manufacture` | process water and each chemical by row_id | meter, tank balance, issue, stock count, formulation | fresh input, concentration, dilution water, recovered amount, opening and closing stock, batch, line | Record fresh material crossing the boundary and separately track internal recirculation and recovery to stock | kg | each batch; monthly reconciliation | output reporting period | included wet, machining, and coating operations | Net fresh input equals receipts or issues plus opening stock minus closing stock and returns; normalize | calibration, concentration certificate, bath log, inventory reconciliation |
-| `cp_output_waste_emission_records` | `component_manufacture` | product, each waste, and each direct emission by row_id | production mass, inspection, waste manifest, meter, stack test, fuel record | output and reject mass, waste mass, stock change, discharge, contaminant, treatment, fuel carbon data, PM10 result, compartment | Weigh outputs and wastes, meter discharges, and use direct emissions measurement where available | kg | each batch, discharge, or required test | output reporting period | all included release points and destinations | Reconcile stocks, calculate emissions from collected inputs where needed, and normalize | calibration, inspection release, waste manifest, laboratory or stack report, calculation worksheet |
+| `cp_material_packaging_records` | `component_manufacture` | material and supplied packaging by row_id | invoice, receipt, issue, stock count, bill of materials, item-mass test | identity, grade or formulation, supplier, quantity, unit, lot, opening and closing stock, batch, packaging count, item mass | Reconcile receipts, issues, returns, and stocks; weigh representative packaging when converting count to mass. Sum batch-attributable consumption by atomic flow and normalize | kg | each batch; monthly reconciliation | output reporting period | all included lines at the site | per 1000 kg reference flow | calibrated scale, supplier specification, stock reconciliation, bill-of-material revision |
+| `cp_energy_gas_records` | `component_manufacture` | electricity and each gas by row_id | meter, invoice, cylinder balance, runtime | meter readings, invoice quantity, unit, reference conditions, purity, cylinder stock, line, batch, allocation driver | Prefer dedicated meters; otherwise allocate a reconciled site total using a causal physical driver. Sum net purchases, adjust stock or exports, allocate, and normalize | MJ, m3, or kg by row | meter interval or cylinder change; monthly aggregation | output reporting period | included equipment and utilities | per 1000 kg reference flow | calibration, invoice reconciliation, reference-condition record, allocation worksheet |
+| `cp_water_chemical_records` | `component_manufacture` | process water and each chemical by row_id | meter, tank balance, issue, stock count, formulation | fresh input, concentration, dilution water, recovered amount, opening and closing stock, batch, line | Record fresh material crossing the boundary and separately track internal recirculation and recovery to stock. Net fresh input equals receipts or issues plus opening stock minus closing stock and returns; normalize | kg | each batch; monthly reconciliation | output reporting period | included wet, machining, and coating operations | per 1000 kg reference flow | calibration, concentration certificate, bath log, inventory reconciliation |
+| `cp_output_waste_emission_records` | `component_manufacture` | product, each waste, and each direct emission by row_id | production mass, inspection, waste manifest, meter, stack test, fuel record | output and reject mass, waste mass, stock change, discharge, contaminant, treatment, fuel carbon data, PM10 result, compartment | Weigh outputs and wastes, meter discharges, and use direct emissions measurement where available. Reconcile stocks, calculate emissions from collected inputs where needed, and normalize | kg | each batch, discharge, or required test | output reporting period | all included release points and destinations | per 1000 kg reference flow | calibration, inspection release, waste manifest, laboratory or stack report, calculation worksheet |
 
 ### Calculation Rules
 

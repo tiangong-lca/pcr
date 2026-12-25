@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net conforming product at the factory gate"
   how_well: "Conforming to the declared product specification, with nonconforming offcuts and rejects excluded from net product mass"
   how_long_or_cycle: "One production reporting period, normally 12 consecutive months, covering representative campaigns for the declared product mix"
-  reference_flow_link: "The normalized output row copper_rod_output provides the representative reference product; datasets for bar or profile variants must retain the same mass basis and declare the different form."
+  reference_flow_link: "copper_rod_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use product- and geography-appropriate datasets for externally supplied copper feed, alloying content, electricity, fuel, gases, water and treatment reagents; disclose missing or proxy datasets."
   disclosure: "Declare the starting copper state, refined-copper or alloy grade, recycled-content accounting, included process sequence, internal copper recirculation, surface-treatment route, energy supply, water recirculation and factory-gate product state."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Copper rod"
     uuid: "d5e5708d-dac7-4278-b2a0-068ed90df983"
@@ -120,7 +120,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -140,7 +140,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -160,7 +160,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -180,7 +180,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming reference product for a route using supplied oxygen"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -200,7 +200,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -220,7 +220,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming reference product for a route with on-site neutralisation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -240,13 +240,13 @@ process_inventory:
           flow_ref:
             uuid: "d5e5708d-dac7-4278-b2a0-068ed90df983"
           property_unit: "Mass / kg"
-          description: "Record net conforming factory-gate product after subtracting offcuts, rejects and work in progress. Copper rod is the representative Tiangong flow; bar and profile datasets retain the mass basis and declare their actual form."
+          description: "Record net conforming factory-gate product after subtracting offcuts, rejects and work in progress. Copper rod is the representative Tiangong flow; bar and profile datasets retain the mass basis and declare their actual form. Output measurement — measured net conforming product mass used as the normalization denominator."
           amount:
-            expression: "measured net conforming product mass used as the normalization denominator"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "exactly 1 kg net conforming reference product after normalization"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -269,7 +269,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -297,72 +297,72 @@ dataset_production:
       flow_role: "cathode copper feed"
       record_type: "weighbridge, invoice and charge record"
       raw_fields: "identity; supplier; grade; recycled-content claim; gross mass; returns; charge mass"
-      collection_method: "reconcile receipts to charge records"
+      collection_method: "reconcile receipts to charge records. sum external charged mass by specific feed identity"
       unit: "kg"
       frequency: "each delivery and charge"
       temporal_coverage: "complete reporting period"
       site_scope: "all product-serving lines"
-      aggregation_rule: "sum external charged mass by specific feed identity"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales, invoices, stock reconciliation and supplier specification"
     - protocol_id: cp_electricity
       process_id: "integrated_manufacture"
       flow_role: "electricity input"
       record_type: "meter and production log"
       raw_fields: "meter id; readings; generated electricity; exports; allocation driver; downtime"
-      collection_method: "read submeters or reconcile facility meter to equipment"
+      collection_method: "read submeters or reconcile facility meter to equipment. net imports plus attributable generation less exports, after subdivision"
       unit: "MJ"
       frequency: "at least monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all included operations"
-      aggregation_rule: "net imports plus attributable generation less exports, after subdivision"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, bills and meter map"
     - protocol_id: cp_natural_gas
       process_id: "integrated_manufacture"
       flow_role: "natural-gas input"
       record_type: "fuel meter and invoice"
       raw_fields: "volume; temperature; pressure; reference condition; heating value; equipment; hours"
-      collection_method: "reconcile meters and invoices to operating logs"
+      collection_method: "reconcile meters and invoices to operating logs. sum attributable gas at one documented reference condition"
       unit: "m3"
       frequency: "at least monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all included gas-fired equipment"
-      aggregation_rule: "sum attributable gas at one documented reference condition"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice reconciliation and fuel specification"
     - protocol_id: cp_industrial_oxygen
       process_id: "integrated_manufacture"
       flow_role: "industrial-oxygen input"
       record_type: "flow meter or delivery record"
       raw_fields: "source; purity; pressure; reference condition; volume; operation"
-      collection_method: "reconcile delivery or generation meter with route logs"
+      collection_method: "reconcile delivery or generation meter with route logs. sum attributable supplied volume at one reference condition"
       unit: "m3"
       frequency: "each delivery or campaign"
       temporal_coverage: "applicable campaigns"
       site_scope: "oxygen-using operations"
-      aggregation_rule: "sum attributable supplied volume at one reference condition"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "delivery tickets, meter checks and route logs"
     - protocol_id: cp_process_water
       process_id: "integrated_manufacture"
       flow_role: "process-water intake"
       record_type: "water meter and balance"
       raw_fields: "source; intake; makeup; recirculation; blowdown; discharge"
-      collection_method: "meter external intake and construct a water balance"
+      collection_method: "meter external intake and construct a water balance. sum external intake once; report recirculation separately"
       unit: "kg"
       frequency: "at least monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all included water systems"
-      aggregation_rule: "sum external intake once; report recirculation separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated meters and water-balance reconciliation"
     - protocol_id: cp_sodium_hydroxide
       process_id: "integrated_manufacture"
       flow_role: "sodium-hydroxide solution"
       record_type: "delivery and dosing record"
       raw_fields: "solution mass; concentration; batch; dosing point; treated-water volume"
-      collection_method: "reconcile inventory with dosing logs"
+      collection_method: "reconcile inventory with dosing logs. sum attributable solution mass and retain concentration"
       unit: "kg solution"
       frequency: "each delivery and batch"
       temporal_coverage: "applicable campaigns"
       site_scope: "on-site treatment"
-      aggregation_rule: "sum attributable solution mass and retain concentration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "analysis certificates, stock reconciliation and dosing calibration"
     - protocol_id: cp_product_output
       process_id: "integrated_manufacture"
@@ -381,12 +381,12 @@ dataset_production:
       flow_role: "direct fossil carbon dioxide"
       record_type: "stack measurement or carbon ledger"
       raw_fields: "equipment; measured emission; fuel carbon; fuel use; oxidation basis; biogenic fraction"
-      collection_method: "monitor directly or retain a documented facility calculation"
+      collection_method: "monitor directly or retain a documented facility calculation. sum direct foreground fossil CO2 only"
       unit: "kg"
       frequency: "each monitoring period or monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all included direct fossil sources"
-      aggregation_rule: "sum direct foreground fossil CO2 only"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "monitoring QA or traceable carbon calculation and fuel records"
   calculation_rules:
     - id: calc_reference_normalization
@@ -483,19 +483,19 @@ data_sources:
     used_for: "Process sequence, boundary, water recirculation, surface treatment, residue and emission completeness"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:813d8baa0b22c38f3bc8415db869a1d3a1e551a249f6bccbfc494502fae9d908"
+  source_sha256: "sha256:2dafd9482cde391b72da62a98cd44f5c2f14eed1ef764dc0c7967755da48b447"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5165"
+    - unit_id: "normative_5202"
       family: "system_boundary"
       span:
         start:
-          offset: 5165
-          line: 58
+          offset: 5202
+          line: 60
           column: 1
         end:
-          offset: 8106
-          line: 79
+          offset: 8143
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins with externally supplied copper-bearing feed and other products crossing the facility gate and ends with net conforming bar, rod or profile released at the factory gate. For an integrated facility it includes relevant melting, holding, casting, extrusion or rolling, drawing, annealing, surface treatment, straightening, sawing, recirculation and on-site treatment operations. A purchased billet or other precursor is represented by its upstream product dataset; upstream mining, concentration, smelting, refining and off-site recycling are not recreated inside this foreground inventory.\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_product_form` | product category boundary | Include only worked products with a uniform solid cross-section that meet the declared bar, rod or profile form; exclude coiled wire and hollow tube or pipe. | `un-cpc-3-0-2025`; `cjeu-hydro-energo-2020` |\n| `boundary_integrated_operations` | foreground operations | Include every manufacturing and on-site treatment operation controlled by the reporting facility that materially serves the reference product, and disclose which melting, casting, forming, heat-treatment and cleaning steps are present. | `eu-jrc-nfm-bref-2017` |\n| `boundary_upstream_products` | supplied feed, energy and chemicals | Link supplied cathode, billet, scrap accepted as a product or waste, energy, gases, water and chemicals to separate upstream datasets; do not place their upstream burdens in direct site exchanges. | `eu-jrc-nfm-bref-2017` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Externally supplied copper cathode, billet, or segregated copper-bearing feed entering the controlled manufacturing site; the selected starting condition and copper grade must be declared |\n| starting_condition_role | Upstream product or waste input whose prior production or recovery is represented by a separate dataset |\n| product_classification_scope | Solid worked copper and copper-alloy bars, rods and profiles corresponding to CPC 3.0 code 41512, subject to the physical form boundary above |\n| recursive_input_rule | A same-category bar, rod or profile received for further drawing, annealing or finishing is recorded once as a product input with its own upstream dataset; its embedded production is not recursively rebuilt in the receiving process. |\n| upstream_dataset_requirement | Use product- and geography-appropriate datasets for externally supplied copper feed, alloying content, electricity, fuel, gases, water and treatment reagents; disclose missing or proxy datasets. |\n| disclosure | Declare the starting copper state, refined-copper or alloy grade, recycled-content accounting, included process sequence, internal copper recirculation, surface-treatment route, energy supply, water recirculation and factory-gate product state. |\n\n"
       headings:
@@ -514,12 +514,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5165
-              line: 58
+              offset: 5202
+              line: 60
               column: 1
             end:
-              offset: 5186
-              line: 58
+              offset: 5223
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -534,16 +534,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15911"
+    - unit_id: "normative_15734"
       family: "allocation"
       span:
         start:
-          offset: 15911
-          line: 231
+          offset: 15734
+          line: 235
           column: 1
         end:
-          offset: 16799
-          line: 239
+          offset: 16622
+          line: 243
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared operations and treatment systems | Subdivide or meter product lines and stages before allocation whenever records permit. |  |\n| `allocation_internal_copper` | internally returned copper-bearing material | Treat internal recirculation as an internal loop: record its mass for balance and quality control, but assign neither a new upstream burden nor an external co-product credit. | `eu-jrc-nfm-bref-2017` |\n| `allocation_external_outputs` | externally transferred co-products and wastes | Where subdivision is infeasible, apply declared physical allocation when a causal physical relation exists; otherwise use justified economic allocation. Do not apply avoided-burden credit unless a separate consequential study is declared. |  |\n\n"
       headings:
@@ -562,12 +562,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15911
-              line: 231
+              offset: 15734
+              line: 235
               column: 1
             end:
-              offset: 15951
-              line: 231
+              offset: 15774
+              line: 235
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -582,16 +582,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23135"
+    - unit_id: "normative_23275"
       family: "validation"
       span:
         start:
-          offset: 23135
-          line: 272
+          offset: 23275
+          line: 278
           column: 1
         end:
-          offset: 24282
-          line: 282
+          offset: 24422
+          line: 288
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Confirm exactly 1 kg net conforming bar, rod or profile and all required qualifiers. | `un-cpc-3-0-2025`; `cjeu-hydro-energo-2020` |\n| `validate_boundary` | foreground system | Confirm that the starting condition and actual integrated process sequence match included meters, records and upstream links. | `eu-jrc-nfm-bref-2017` |\n| `validate_no_double_count` | copper and utilities | Confirm internal copper recirculation is not a new external input and upstream product burdens are not repeated as direct foreground emissions. |  |\n| `validate_completeness` | waste and elementary outputs | Require each actual dross, dust, refractory, sludge, spent solution, offcut, reject, wastewater discharge and direct air emission to be a specific atomic exchange or demonstrated absent. | `eu-jrc-nfm-bref-2017` |\n| `validate_ranges` | important flows | Treat absent external benchmark ranges as evidence gaps; retain foreground measurement and review unresolved range-evidence needs before publication. |  |\n\n"
       headings:
@@ -610,12 +610,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23135
-              line: 272
+              offset: 23275
+              line: 278
               column: 1
             end:
-              offset: 23157
-              line: 272
+              offset: 23297
+              line: 278
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -634,255 +634,255 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 5188
-          line: 60
+          offset: 5225
+          line: 62
           column: 1
         end:
-          offset: 5807
-          line: 60
+          offset: 5844
+          line: 62
           column: 620
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_product_form"
       identity_kind: "explicit"
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 5880
-          line: 64
+          offset: 5917
+          line: 66
           column: 1
         end:
-          offset: 6141
-          line: 64
+          offset: 6178
+          line: 66
           column: 262
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_integrated_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 6142
-          line: 65
+          offset: 6179
+          line: 67
           column: 1
         end:
-          offset: 6465
-          line: 65
+          offset: 6502
+          line: 67
           column: 324
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_products"
       identity_kind: "explicit"
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 6466
-          line: 66
+          offset: 6503
+          line: 68
           column: 1
         end:
-          offset: 6760
-          line: 66
+          offset: 6797
+          line: 68
           column: 295
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_15911"
+      unit_id: "normative_15734"
       source_span:
         start:
-          offset: 16024
-          line: 235
+          offset: 15847
+          line: 239
           column: 1
         end:
-          offset: 16190
-          line: 235
+          offset: 16013
+          line: 239
           column: 167
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_copper"
       identity_kind: "explicit"
-      unit_id: "normative_15911"
+      unit_id: "normative_15734"
       source_span:
         start:
-          offset: 16191
-          line: 236
+          offset: 16014
+          line: 240
           column: 1
         end:
-          offset: 16471
-          line: 236
+          offset: 16294
+          line: 240
           column: 281
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_external_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_15911"
+      unit_id: "normative_15734"
       source_span:
         start:
-          offset: 16472
-          line: 237
+          offset: 16295
+          line: 241
           column: 1
         end:
-          offset: 16797
-          line: 237
+          offset: 16620
+          line: 241
           column: 326
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_23135"
+      unit_id: "normative_23275"
       source_span:
         start:
-          offset: 23230
-          line: 276
+          offset: 23370
+          line: 282
           column: 1
         end:
-          offset: 23412
-          line: 276
+          offset: 23552
+          line: 282
           column: 183
     - pointer: "/validation_rules/1"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_23135"
+      unit_id: "normative_23275"
       source_span:
         start:
-          offset: 23413
-          line: 277
+          offset: 23553
+          line: 283
           column: 1
         end:
-          offset: 23609
-          line: 277
+          offset: 23749
+          line: 283
           column: 197
     - pointer: "/validation_rules/2"
       rule_id: "validate_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_23135"
+      unit_id: "normative_23275"
       source_span:
         start:
-          offset: 23610
-          line: 278
+          offset: 23750
+          line: 284
           column: 1
         end:
-          offset: 23812
-          line: 278
+          offset: 23952
+          line: 284
           column: 203
     - pointer: "/validation_rules/3"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_23135"
+      unit_id: "normative_23275"
       source_span:
         start:
-          offset: 23813
-          line: 279
+          offset: 23953
+          line: 285
           column: 1
         end:
-          offset: 24085
-          line: 279
+          offset: 24225
+          line: 285
           column: 273
     - pointer: "/validation_rules/4"
       rule_id: "validate_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_23135"
+      unit_id: "normative_23275"
       source_span:
         start:
-          offset: 24086
-          line: 280
+          offset: 24226
+          line: 286
           column: 1
         end:
-          offset: 24280
-          line: 280
+          offset: 24420
+          line: 286
           column: 195
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 5165
-          line: 58
+          offset: 5202
+          line: 60
           column: 1
         end:
-          offset: 5186
-          line: 58
+          offset: 5223
+          line: 60
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 5188
-          line: 60
+          offset: 5225
+          line: 62
           column: 1
         end:
-          offset: 5807
-          line: 60
+          offset: 5844
+          line: 62
           column: 620
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 5880
-          line: 64
+          offset: 5917
+          line: 66
           column: 1
         end:
-          offset: 6141
-          line: 64
+          offset: 6178
+          line: 66
           column: 262
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 6142
-          line: 65
+          offset: 6179
+          line: 67
           column: 1
         end:
-          offset: 6465
-          line: 65
+          offset: 6502
+          line: 67
           column: 324
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 6466
-          line: 66
+          offset: 6503
+          line: 68
           column: 1
         end:
-          offset: 6760
-          line: 66
+          offset: 6797
+          line: 68
           column: 295
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5165"
+      unit_id: "normative_5202"
       source_span:
         start:
-          offset: 6788
-          line: 70
+          offset: 6825
+          line: 72
           column: 1
         end:
-          offset: 8104
-          line: 77
+          offset: 8141
+          line: 79
           column: 262
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15911"
+      unit_id: "normative_15734"
       source_span:
         start:
-          offset: 15911
-          line: 231
+          offset: 15734
+          line: 235
           column: 1
         end:
-          offset: 15951
-          line: 231
+          offset: 15774
+          line: 235
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23135"
+      unit_id: "normative_23275"
       source_span:
         start:
-          offset: 23135
-          line: 272
+          offset: 23275
+          line: 278
           column: 1
         end:
-          offset: 23157
-          line: 272
+          offset: 23297
+          line: 278
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -891,5 +891,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:813d8baa0b22c38f3bc8415db869a1d3a1e551a249f6bccbfc494502fae9d908"
-  generated_content_sha256: "sha256:55110621ed9c6c8014b8d128680572cb0532802097644a9a1bad162b20d469a6"
+    sha256: "sha256:2dafd9482cde391b72da62a98cd44f5c2f14eed1ef764dc0c7967755da48b447"
+  generated_content_sha256: "sha256:bd1f501f579c9e421de1d438591f4b4d8543cca15fb4d70d76f36e4cbc15a3dc"

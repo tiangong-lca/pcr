@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 成品仪器净质量，不含运输和销售包装 |
 | How well | 按所声明配置完整且可运行；依据制造商试验计划及所声明的应用特定校准和性能要求验收合格 |
 | How long or cycle | 所声明报告期或生产批次内生产的产出 |
-| reference_flow_link | 过程 `calibration_and_performance_verification` 中的 `finished_instrument_output` |
+| reference_flow_link | `finished_instrument_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 测量或探测电离辐射用仪器及器械 `0144e43c-eb28-46f2-be33-804023379cf1` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品型号或产品族；探测器原理；辐射类型；被测量；额定测量或探测范围；便携式、固定式或集成式配置；应用或性能等级；随附探头、附件、电池和软件；生产地域和场址；采用的校准和性能标准；校准配置和参考辐射或辐射源；仪器净质量；作为整体组成部分的固件或软件版本 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　过程 `calibration_and_performance_verification` 中的 `finished_instrument_output`
 
 ## 4. 计量与单位规则
 
@@ -102,13 +104,15 @@ sync_with: pcr.en-US.md
 
 记录成为场内制造探测器或传感器分总成一部分的每项材料、零件、气体、闪烁体、半导体元件、光学部件、电极、壳体、密封件和外购传感元件。构建前景数据包时选择精确的天工产品流。
 
+原始记录基准　每 kg 转移至最终装配的合格探测器或传感器分总成。
+
 - 选定流：场址和技术特定的探测器材料及零件
 - 流属性/单位：Mass / kg；必要时进行件数到质量换算
 - 数量规则：按材料或零件测量的领用量减去有记录的未使用退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格探测器或传感器分总成
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
 
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 记录用于探测器制造、填充、封装、清洁及过程内测试的计量或按技术依据分配的电力和其他公用工程。
 
+原始记录基准　每 kg 转移至最终装配的合格探测器或传感器分总成。
+
 - 选定流：场址特定电力和公用工程产品流
 - 流属性/单位：能源载体特定属性 / 计量单位
 - 数量规则：计量的过程消耗或分配的共享表计消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格探测器或传感器分总成
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utility_records`
 
@@ -138,13 +144,15 @@ sync_with: pcr.en-US.md
 
 记录放行至最终装配的探测器或传感器分总成实测质量。该中间产出不是完整仪器参考产品。
 
+原始记录基准　每 kg 转移至最终装配的合格探测器或传感器分总成。
+
 - 选定流：技术特定探测器或传感器分总成产品流
 - 流属性/单位：Mass / kg
 - 数量规则：放行至最终装配的合格分总成实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格探测器或传感器分总成
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 
@@ -154,13 +162,15 @@ sync_with: pcr.en-US.md
 
 按处理路径和监管分类分别记录被拒收的传感元件、不合格探测器材料、受污染擦拭物、废过程化学品及其他废物。
 
+原始记录基准　每 kg 转移至最终装配的合格探测器或传感器分总成。
+
 - 选定流：按材料和处理路径区分的场址特定废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测废物转移联单、容器或生产日志数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格探测器或传感器分总成
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
 
@@ -170,13 +180,15 @@ sync_with: pcr.en-US.md
 
 记录场内探测器生产向空气、水或土壤的实测或按许可方法计算的排放，包括与技术特定气体或化学品相关的任何受控排放；不得仅凭外购材料质量推断排放。
 
+原始记录基准　每 kg 转移至最终装配的合格探测器或传感器分总成。
+
 - 选定流：场址特定基本流
 - 流属性/单位：流特定属性 / 报告单位
 - 数量规则：实测排放或采用有文件记录的方法按监测活动计算的排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格探测器或传感器分总成
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
 
@@ -190,13 +202,15 @@ sync_with: pcr.en-US.md
 
 记录外购印制板、半导体、无源元件、连接器、显示器、焊料、助焊剂、涂层、清洗剂及其他电子材料。场内制造裸印制电路板时，分别记录清洁、表面准备、镀覆、掩膜和蚀刻投入及废物。
 
+原始记录基准　每 kg 转移至最终装配的合格电子组件。
+
 - 选定流：场址特定电子元器件和过程材料产品流
 - 流属性/单位：Mass / kg，或以实测部件质量换算的件数
 - 数量规则：实测领用量减去有记录的未使用退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格电子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
 - 来源：`us-epa-pcb-pollution-prevention-1990`
@@ -205,13 +219,15 @@ sync_with: pcr.en-US.md
 
 记录用于电路板制造或贴装、焊接、清洗、涂覆及电子测试的计量或按技术依据分配的能源。
 
+原始记录基准　每 kg 转移至最终装配的合格电子组件。
+
 - 选定流：场址特定电力和公用工程产品流
 - 流属性/单位：能源载体特定属性 / 计量单位
 - 数量规则：计量的过程消耗或分配的共享表计消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格电子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utility_records`
 
@@ -227,13 +243,15 @@ sync_with: pcr.en-US.md
 
 记录放行至最终仪器装配的电子组件实测质量。
 
+原始记录基准　每 kg 转移至最终装配的合格电子组件。
+
 - 选定流：产品特定电子组件流
 - 流属性/单位：Mass / kg
 - 数量规则：放行至最终装配的合格电子组件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格电子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 
@@ -243,13 +261,15 @@ sync_with: pcr.en-US.md
 
 记录前景边界内作业产生的不合格电路板和元件、焊料和助焊剂残余、废镀液或蚀刻液、漂洗水及其他废物。
 
+原始记录基准　每 kg 转移至最终装配的合格电子组件。
+
 - 选定流：按处理路径区分的场址特定废物和废水流
 - 流属性/单位：Mass / kg；废水体积换算质量时采用实测密度
 - 数量规则：实测废物转移量、槽液更换量、废水表计或生产日志数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格电子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
 - 来源：`us-epa-pcb-pollution-prevention-1990`
@@ -260,13 +280,15 @@ sync_with: pcr.en-US.md
 
 记录场内电路板制造、焊接、清洗、涂覆及相关处理系统向空气、水和土壤的实测或按许可方法计算的排放。
 
+原始记录基准　每 kg 转移至最终装配的合格电子组件。
+
 - 选定流：场址特定基本流
 - 流属性/单位：流特定属性 / 报告单位
 - 数量规则：实测排放或根据监测活动形成的有文件记录的计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格电子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
 - 来源：`us-epa-pcb-pollution-prevention-1990`
@@ -281,13 +303,15 @@ sync_with: pcr.en-US.md
 
 记录用于场内成形、机加工、注塑和表面处理的金属、聚合物、玻璃、屏蔽材料、紧固件、涂料、镀覆化学品、清洗剂及外购机械零件。
 
+原始记录基准　每 kg 转移至最终装配的合格外壳和机械零件。
+
 - 选定流：场址特定材料和过程化学品产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用量减去有记录的未使用退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格外壳和机械零件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
 
@@ -295,13 +319,15 @@ sync_with: pcr.en-US.md
 
 记录场内机械生产和表面处理所用的计量或按技术依据分配的电力、燃料、压缩空气、水和其他公用工程。
 
+原始记录基准　每 kg 转移至最终装配的合格外壳和机械零件。
+
 - 选定流：场址特定能源和公用工程产品流
 - 流属性/单位：能源载体特定属性 / 计量单位
 - 数量规则：计量的过程消耗或分配的共享表计消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格外壳和机械零件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utility_records`
 
@@ -317,13 +343,15 @@ sync_with: pcr.en-US.md
 
 记录放行至最终装配的外壳和机械零件实测质量。
 
+原始记录基准　每 kg 转移至最终装配的合格外壳和机械零件。
+
 - 选定流：产品特定外壳和机械零件流
 - 流属性/单位：Mass / kg
 - 数量规则：放行至最终装配的合格零件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格外壳和机械零件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 
@@ -333,13 +361,15 @@ sync_with: pcr.en-US.md
 
 按材料和处理路径分别记录金属和聚合物废料、废磨料和表面处理介质、废槽液、污泥、漂洗水及其他废物。
 
+原始记录基准　每 kg 转移至最终装配的合格外壳和机械零件。
+
 - 选定流：按处理路径区分的场址特定废物和废水流
 - 流属性/单位：Mass / kg；废水体积换算质量时采用实测密度
 - 数量规则：实测废物转移量、槽液更换量、废水表计或生产日志数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格外壳和机械零件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
 
@@ -349,13 +379,15 @@ sync_with: pcr.en-US.md
 
 记录机加工、注塑、涂覆、镀覆、清洁及场内处理的实测或按许可方法计算的排放。
 
+原始记录基准　每 kg 转移至最终装配的合格外壳和机械零件。
+
 - 选定流：场址特定基本流
 - 流属性/单位：流特定属性 / 报告单位
 - 数量规则：实测排放或根据监测活动形成的有文件记录的计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至最终装配的合格外壳和机械零件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
 
@@ -369,13 +401,15 @@ sync_with: pcr.en-US.md
 
 记录交付配置中包含的全部外购和场内分总成及部件，包括探测器组件、电子组件、外壳、显示器、电池或电源、探头、线缆、紧固件和随附附件。外购 Radiation detector module 是投入，而不是完整仪器参考流。
 
+原始记录基准　每 kg 转移至校准和性能验证的组装仪器。
+
 - 选定流：产品特定部件和分总成产品流
 - 流属性/单位：Mass / kg，或以实测部件质量换算的件数
 - 数量规则：实测领用量减去未使用退料量，并与实际装机物料清单核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移至校准和性能验证的组装仪器
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_records`
 - 来源：`eu-rohs-2011-65-consolidated-2021`; `iec-61010-1-2010-amd1-2016`
@@ -384,13 +418,15 @@ sync_with: pcr.en-US.md
 
 记录用于装配、清洁、软件或固件加载、配置及过程内检查的计量或按技术依据分配的能源。
 
+原始记录基准　每 kg 转移至校准和性能验证的组装仪器。
+
 - 选定流：场址特定电力和公用工程产品流
 - 流属性/单位：能源载体特定属性 / 计量单位
 - 数量规则：计量的过程消耗或分配的共享表计消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至校准和性能验证的组装仪器
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utility_records`
 
@@ -406,13 +442,15 @@ sync_with: pcr.en-US.md
 
 记录转移至校准和性能验证的组装仪器净质量。
 
+原始记录基准　每 kg 转移至校准和性能验证的组装仪器。
+
 - 选定流：产品特定组装仪器中间流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转移至校准和性能验证的组装仪器实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移至校准和性能验证的组装仪器
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 
@@ -422,13 +460,15 @@ sync_with: pcr.en-US.md
 
 按材料和处理路径分别记录不合格部件、损坏组件、耗材和来料部件包装。留在场址内的返工不得同时作为废物和新投入重复计算。
 
+原始记录基准　每 kg 转移至校准和性能验证的组装仪器。
+
 - 选定流：按材料和处理路径区分的场址特定废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测废物转移量或生产日志数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至校准和性能验证的组装仪器
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
 
@@ -449,7 +489,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入校准和验证的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_calibration_records`
@@ -463,7 +503,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的试验消耗，或按试验时间和设备负荷进行技术分配的设施消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_calibration_records`
@@ -478,7 +518,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于受试生产批次的实测消耗量或有文件记录的服务数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_calibration_records`
@@ -496,12 +536,14 @@ sync_with: pcr.en-US.md
 
 本流为定量参考。只有完成所声明的校准、功能、安全和应用特定性能检查后，才记录验收合格仪器。
 
+产出计量　验收合格仪器实测净质量，准确归一化到 1 kg。
+
 - 选定流：测量或探测电离辐射用仪器及器械 `0144e43c-eb28-46f2-be33-804023379cf1`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg（Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`）
-- 数量规则：验收合格仪器实测净质量，准确归一化到 1 kg
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` （Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：准确的 1 kg 验收合格成品仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_production_output_records`
@@ -516,7 +558,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测质量，或使用型号特定实测质量换算的件数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_calibration_records`
@@ -532,7 +574,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物转移量或试验日志数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
@@ -548,7 +590,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或有文件记录的监管计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emission_records`
@@ -568,7 +610,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入包装的验收合格仪器实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -582,7 +624,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于验收合格产品的包装材料实测领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -597,7 +639,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的包装消耗或分配的共享表计消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utility_records`
@@ -619,7 +661,7 @@ sync_with: pcr.en-US.md
 - 数量规则：准确的 1 kg 验收合格仪器净质量，加上单独报告的包装质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：准确的 1 kg 验收合格成品仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -635,7 +677,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装废物实测数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收合格仪器净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -657,12 +699,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_records` | `detector_subassembly_production`; `electronics_and_pcb_production`; `enclosure_and_mechanical_parts`; `final_instrument_assembly` | 材料、部件、探测器组件、电子组件、外壳零件、电源系统、探头、线缆和附件 | ERP 领退料记录、物料清单、采购记录、批次表、称量记录 | product_model; part_id; material_or_component; supplier; quantity_issued; quantity_returned; unit; measured_mass; included_configuration; lot; process_id | 将领用减退料量与实际装机物料清单核对，并用实测零件质量换算件数 | 原始采购单位和 kg | 每批次或生产订单 | 与验收产出相同的报告期 | 每个纳入的制造场址及作为前景表示的外包步骤 | 按流和过程汇总净消耗量，再用 `calc_reference_normalization` 归一化 | 批准的物料清单、秤校准、批次追溯、供应商声明及核对记录 |
-| `cp_energy_utility_records` | 全部前景过程 | 电力、燃料、压缩空气、水和外购热能 | 表计、分表、账单、设备功率及运行时间日志 | meter_id; carrier; opening_reading; closing_reading; unit; process_id; equipment_id; operating_time; rated_or_measured_load; allocation_driver | 优先使用过程表计；否则以有文件记录的因果驱动因素分配共享表计 | 能源载体特定计量单位 | 至少每月；间歇性高负荷试验按批次 | 完整的所声明报告期 | 每个纳入场址 | 按能源载体和过程汇总，扣除有记录的非生产用途，实施分配后用 `calc_reference_normalization` 归一化 | 表计校准或账单、覆盖核对、分配工作表及设备负荷证据 |
-| `cp_production_output_records` | 全部前景过程 | 合格中间产出和验收合格成品产出 | 生产放行、质量放行、计数记录及经校准的称量记录 | product_model; process_id; lot; quantity_count; gross_mass; tare; net_mass; acceptance_status; release_time | 称量放行产出；只有同型号或有文件记录的按产量加权实测质量才可换算件数 | kg 和件数 | 每批次 | 完整的所声明报告期 | 每个纳入场址 | 仅汇总验收合格净产出；不合格和返工数量分开 | 经校准的秤记录、质量放行、批次谱系及件数到质量工作表 |
-| `cp_test_calibration_records` | `calibration_and_performance_verification` | 校准、功能、安全、环境、电磁、机械、辐射、固件、试验失败和复测活动 | 校准证书、试验日志、设备日志、辐射源或辐射场证书、服务记录 | product_model; serial_or_lot; detector; firmware; test_standard; test_method; measured_quantity; radiation_type; reference_source_or_field; source_certificate; test_equipment; result; acceptance_limit; pass_fail; test_time; energy; consumables; rework; retest | 采集每项必需试验和校准事件及其可归属资源；保留应用特定判据 | 试验特定单位、hour、kWh、kg 和件数 | 按所声明标准和试验计划，对每台仪器或有统计依据的生产批次 | 完整的所声明报告期 | 每个纳入的校准和试验设施 | 按产品型号汇总可归属资源及失败情况；归一化到验收合格净产出 | 可追溯校准或源证书、受控程序、试验设备校准、原始结果、验收记录及复测历史 |
-| `cp_waste_emission_records` | 全部前景过程 | 固体和液体废物、废水及直接排放 | 废物联单、地磅单、废水表、实验室分析、烟道或排口监测、许可计算 | process_id; waste_or_emission; quantity; unit; date; treatment_route; destination; measurement_method; calculation_factor; regulated_classification | 尽可能在源头测量；否则核对设施总量并采用因果驱动因素分配 | 流特定单位 | 每次转移或监测间隔 | 完整的所声明报告期 | 每个纳入场址 | 按流、环境区室和处理路径汇总；仅扣除有文件记录的范围外数量；归一化到过程产出或参考流 | 联单、表计校准、实验室报告、许可方法、因子来源和质量平衡核对 |
-| `cp_packaging_records` | `packaging` | 包装材料、包装废物及装运毛质量与净质量 | 包装规范、领用记录、称量记录和废物记录 | product_model; packaging_material; reusable_status; quantity; unit; packaging_mass; net_instrument_mass; gross_shipped_mass; waste_mass | 称量或采用受控包装规范，并将仪器净质量加包装与装运毛质量核对 | kg 和件数 | 每项包装规范及生产批次 | 与验收产出相同的报告期 | 每个纳入的包装场址 | 汇总每件验收产品按材料分列的包装，并归一化到 1 kg 仪器净质量 | 批准的包装规范、经校准的称量记录、重复使用证据及毛净质量核对 |
+| `cp_material_component_records` | `detector_subassembly_production`; `electronics_and_pcb_production`; `enclosure_and_mechanical_parts`; `final_instrument_assembly` | 材料、部件、探测器组件、电子组件、外壳零件、电源系统、探头、线缆和附件 | ERP 领退料记录、物料清单、采购记录、批次表、称量记录 | product_model; part_id; material_or_component; supplier; quantity_issued; quantity_returned; unit; measured_mass; included_configuration; lot; process_id | 将领用减退料量与实际装机物料清单核对，并用实测零件质量换算件数。按流和过程汇总净消耗量，再用 `calc_reference_normalization` 归一化 | 原始采购单位和 kg | 每批次或生产订单 | 与验收产出相同的报告期 | 每个纳入的制造场址及作为前景表示的外包步骤 | 每 1 kg 参考流 | 批准的物料清单、秤校准、批次追溯、供应商声明及核对记录 |
+| `cp_energy_utility_records` | 全部前景过程 | 电力、燃料、压缩空气、水和外购热能 | 表计、分表、账单、设备功率及运行时间日志 | meter_id; carrier; opening_reading; closing_reading; unit; process_id; equipment_id; operating_time; rated_or_measured_load; allocation_driver | 优先使用过程表计；否则以有文件记录的因果驱动因素分配共享表计。按能源载体和过程汇总，扣除有记录的非生产用途，实施分配后用 `calc_reference_normalization` 归一化 | 能源载体特定计量单位 | 至少每月；间歇性高负荷试验按批次 | 完整的所声明报告期 | 每个纳入场址 | 每 1 kg 参考流 | 表计校准或账单、覆盖核对、分配工作表及设备负荷证据 |
+| `cp_production_output_records` | 全部前景过程 | 合格中间产出和验收合格成品产出 | 生产放行、质量放行、计数记录及经校准的称量记录 | product_model; process_id; lot; quantity_count; gross_mass; tare; net_mass; acceptance_status; release_time | 称量放行产出；只有同型号或有文件记录的按产量加权实测质量才可换算件数。仅汇总验收合格净产出；不合格和返工数量分开 | kg 和件数 | 每批次 | 完整的所声明报告期 | 每个纳入场址 | 每 1 kg 参考流 | 经校准的秤记录、质量放行、批次谱系及件数到质量工作表 |
+| `cp_test_calibration_records` | `calibration_and_performance_verification` | 校准、功能、安全、环境、电磁、机械、辐射、固件、试验失败和复测活动 | 校准证书、试验日志、设备日志、辐射源或辐射场证书、服务记录 | product_model; serial_or_lot; detector; firmware; test_standard; test_method; measured_quantity; radiation_type; reference_source_or_field; source_certificate; test_equipment; result; acceptance_limit; pass_fail; test_time; energy; consumables; rework; retest | 采集每项必需试验和校准事件及其可归属资源；保留应用特定判据。按产品型号汇总可归属资源及失败情况；归一化到验收合格净产出 | 试验特定单位、hour、kWh、kg 和件数 | 按所声明标准和试验计划，对每台仪器或有统计依据的生产批次 | 完整的所声明报告期 | 每个纳入的校准和试验设施 | 每 1 kg 参考流 | 可追溯校准或源证书、受控程序、试验设备校准、原始结果、验收记录及复测历史 |
+| `cp_waste_emission_records` | 全部前景过程 | 固体和液体废物、废水及直接排放 | 废物联单、地磅单、废水表、实验室分析、烟道或排口监测、许可计算 | process_id; waste_or_emission; quantity; unit; date; treatment_route; destination; measurement_method; calculation_factor; regulated_classification | 尽可能在源头测量；否则核对设施总量并采用因果驱动因素分配。按流、环境区室和处理路径汇总；仅扣除有文件记录的范围外数量；归一化到过程产出或参考流 | 流特定单位 | 每次转移或监测间隔 | 完整的所声明报告期 | 每个纳入场址 | 每 1 kg 参考流 | 联单、表计校准、实验室报告、许可方法、因子来源和质量平衡核对 |
+| `cp_packaging_records` | `packaging` | 包装材料、包装废物及装运毛质量与净质量 | 包装规范、领用记录、称量记录和废物记录 | product_model; packaging_material; reusable_status; quantity; unit; packaging_mass; net_instrument_mass; gross_shipped_mass; waste_mass | 称量或采用受控包装规范，并将仪器净质量加包装与装运毛质量核对。汇总每件验收产品按材料分列的包装，并归一化到 1 kg 仪器净质量 | kg 和件数 | 每项包装规范及生产批次 | 与验收产出相同的报告期 | 每个纳入的包装场址 | 每 1 kg 参考流 | 批准的包装规范、经校准的称量记录、重复使用证据及毛净质量核对 |
 
 ### 计算规则
 
@@ -673,6 +715,7 @@ sync_with: pcr.en-US.md
 | `calc_shared_energy` | 共享电力和公用工程表计 | 可归属能源 = 共享消耗总量 × 有文件记录的因果驱动因素份额；无法直接分表时使用设备试验或运行时间乘以可归属负荷 | 计量的共享消耗；设备负荷；运行或试验时间；生产记录 | 分配至产品的能源载体特定能源 | `eu-pef-2021-2279` |
 | `calc_mass_reconciliation` | 物料清单、中间产出、验收产品、不合格品、废物和未使用退料 | 核对投入质量与产品组成质量、未使用退料、转移的中间产出、废物及实测库存变化；报告残差及调查，不得采用虚构验收容差 | 物料领退记录；中间和成品产出质量；废物质量；库存变化 | 材料特定质量平衡表及未解释残差 |  |
 | `calc_packaging_separation` | 包装产出 | 装运毛质量 = 验收合格仪器净质量 + 已计入产品配置的随附附件质量 + 包装质量；分别报告仪器净质量和包装 | 仪器净质量；配置记录；按材料分列的包装质量；装运毛质量 | 1 kg 净参考产品加单独的 kg 包装流 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

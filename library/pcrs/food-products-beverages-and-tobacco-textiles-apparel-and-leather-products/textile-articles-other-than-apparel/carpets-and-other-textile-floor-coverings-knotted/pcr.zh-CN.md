@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 验收合格地毯的净干质量；不含运输托盘和可重复使用运输设备，但包括随产品供应的不可重复使用销售包装 |
 | How well | 符合已声明的纤维组成、结型、结密度、尺寸、绒高、颜色/图案、整理路线、水分状态和质量验收标准 |
 | How long or cycle | 生产至制造厂门口；使用寿命另行声明，本质量型生产参考不预设使用寿命 |
-| reference_flow_link | 输出行 `knotted_carpet_output` |
+| reference_flow_link | `knotted_carpet_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 打结地毯及其他铺地织物 `a718c51e-66e1-40e5-bd73-00cb16f1b722` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 各纤维质量组成；绒纱材料及染色状态；经纱和纬纱材料；结型；结密度；尺寸；绒高；整理与洗涤路线；干质量/水分基准；包装纳入情况；生产地域和期间 |
 
 构建前景数据包时，必须在数据集元数据、产品描述、参考流备注或等效字段中记录全部必需限定信息。缺少任何限定信息即视为参考流定义不完整。
+
+产品及交付条件　输出行 `knotted_carpet_output`
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ status: candidate
 - 数量规则：领用质量减去已识别并退回库存的未使用纱线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_material_records`
@@ -114,7 +116,7 @@ status: candidate
 - 数量规则：经纱领用质量减去已识别并退回库存的未使用经纱
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_material_records`
@@ -129,7 +131,7 @@ status: candidate
 - 数量规则：纬纱领用质量减去已识别并退回库存的未使用纬纱
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_material_records`
@@ -144,7 +146,7 @@ status: candidate
 - 数量规则：锁边纱领用质量减去已识别并退回库存的未使用纱线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_material_records`
@@ -159,7 +161,7 @@ status: candidate
 - 数量规则：归属于地毯洗涤的实测供应工艺水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -174,7 +176,7 @@ status: candidate
 - 数量规则：称量或依据票据记录的地毯洗涤批次洗涤剂领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_washing_chemical_records`
@@ -189,7 +191,7 @@ status: candidate
 - 数量规则：纳入过程的计量电量；共用电表采用有记录的因果分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -204,7 +206,7 @@ status: candidate
 - 数量规则：纳入验收合格已包装产品的薄膜净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -222,12 +224,14 @@ status: candidate
 
 验收合格成品是经过洗涤、干燥、拉伸、精剪、检验和包装后的定量参考输出。记录总质量和排除的包装质量，使净干地毯基准可审计。
 
+产出计量　实测验收合格地毯净干质量；将数据包归一化到 1 kg。
+
 - 选定流：打结地毯及其他铺地织物 `a718c51e-66e1-40e5-bd73-00cb16f1b722`
 - 流属性/单位：Mass / kg
-- 数量规则：实测验收合格地毯净干质量；将数据包归一化到 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_acceptance_records`
@@ -244,7 +248,7 @@ status: candidate
 - 数量规则：按批次和去向称量收集的羊毛绒纱修剪料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_waste_records`
@@ -259,7 +263,7 @@ status: candidate
 - 数量规则：按批次和去向称量收集的棉纱下脚料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_waste_records`
@@ -274,7 +278,7 @@ status: candidate
 - 数量规则：实测废水质量，或依据计量排水体积和有记录密度换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格打结地毯成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -293,16 +297,18 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_material_records` | `integrated_knotted_carpet_manufacturing` | 绒纱、经纱、纬纱和锁边纱投入 | 库存领退料与批次物料清单 | product_id; supplier; lot; fibre_content; dyed_state; yarn_count_ply; role; issued_mass; returned_mass; batch_id | 校准秤加受控库存领退料记录 | kg | 每次领用和退回 | 报告期内全部符合要求批次 | 每个制造场址 | 按身份和用途汇总领用减退回质量，再除以合格输出质量 | 秤校准；签字库存记录；供应商规格；批次核对 |
-| `cp_water_wastewater_records` | `integrated_knotted_carpet_manufacturing` | 工艺用水投入和地毯洗涤废水输出 | 流量计和排放记录 | meter_id; timestamp; batch_id; supplied_water; wastewater_volume_or_mass; temperature; density_method; destination; pH; COD_or_TOC; TSS; relevant_chemistry_parameters | 校准供排水流量计及适用监测计划规定的代表性取样 | kg; m3; 各参数特定单位 | 每批或连续流量计总量；参数按适用频率 | 报告期内全部洗涤作业 | 每个制造场址和洗涤线 | 核对流量计期初期末读数，仅依据有记录因果证据分配 | 流量计校准；实验室方法；样品监管链；排放日志 |
-| `cp_washing_chemical_records` | `integrated_knotted_carpet_manufacturing` | 非离子型地毯洗涤剂 | 配方领用记录 | supplier_product; formulation_id; lot; active_content; issued_mass; returned_mass; batch_id | 校准秤或受控加料系统加供应商规格 | kg | 每批 | 报告期内全部洗涤批次 | 每个洗涤位置 | 按精确配方汇总净领用质量，再除以合格输出质量 | 秤/加料器校准；供应商 SDS 或规格；领退料记录 |
-| `cp_energy_records` | `integrated_knotted_carpet_manufacturing` | 低压交流电 | 电表和运行记录 | meter_id; voltage_level; opening_reading; closing_reading; timestamp; process_step; machine_hours; batch_id | 校准分表；共用电表要求有记录因果分配 | kWh | 连续或每个报告间隔 | 包括季节性干燥条件的代表性完整报告期 | 每个制造场址 | 汇总纳入过程电量，再除以合格输出质量 | 电表校准；账单；运行日志；分配工作表 |
-| `cp_packaging_records` | `integrated_knotted_carpet_manufacturing` | LDPE 销售包装膜 | 包装领用和产品规格 | material_grade; supplier; recycled_content; thickness; issued_mass; returned_mass; product_batch | 校准秤和受控包装领退料记录 | kg | 每个包装批次 | 报告期内全部合格产品 | 每个包装位置 | 纳入产品的不可重复使用薄膜净质量除以合格输出质量 | 秤校准；供应商规格；包装核对 |
-| `cp_solid_waste_records` | `integrated_knotted_carpet_manufacturing` | 羊毛修剪料和棉纱下脚料 | 分类废物称量和转移记录 | waste_identity; fibre_content; source_step; batch_id; gross_mass; tare_mass; destination; recovery_or_disposal_route | 分类容器、校准秤和匹配转移联单 | kg | 每个容器或转移批次 | 报告期内全部合格生产 | 每个制造场址和去向 | 按精确废物身份和去向汇总净质量，再除以合格输出质量 | 秤校准；容器日志；转移联单；处理确认 |
+| `cp_yarn_material_records` | `integrated_knotted_carpet_manufacturing` | 绒纱、经纱、纬纱和锁边纱投入 | 库存领退料与批次物料清单 | product_id; supplier; lot; fibre_content; dyed_state; yarn_count_ply; role; issued_mass; returned_mass; batch_id | 校准秤加受控库存领退料记录。按身份和用途汇总领用减退回质量，再除以合格输出质量 | kg | 每次领用和退回 | 报告期内全部符合要求批次 | 每个制造场址 | 每 1 kg 参考流 | 秤校准；签字库存记录；供应商规格；批次核对 |
+| `cp_water_wastewater_records` | `integrated_knotted_carpet_manufacturing` | 工艺用水投入和地毯洗涤废水输出 | 流量计和排放记录 | meter_id; timestamp; batch_id; supplied_water; wastewater_volume_or_mass; temperature; density_method; destination; pH; COD_or_TOC; TSS; relevant_chemistry_parameters | 校准供排水流量计及适用监测计划规定的代表性取样。核对流量计期初期末读数，仅依据有记录因果证据分配 | kg; m3; 各参数特定单位 | 每批或连续流量计总量；参数按适用频率 | 报告期内全部洗涤作业 | 每个制造场址和洗涤线 | 每 1 kg 参考流 | 流量计校准；实验室方法；样品监管链；排放日志 |
+| `cp_washing_chemical_records` | `integrated_knotted_carpet_manufacturing` | 非离子型地毯洗涤剂 | 配方领用记录 | supplier_product; formulation_id; lot; active_content; issued_mass; returned_mass; batch_id | 校准秤或受控加料系统加供应商规格。按精确配方汇总净领用质量，再除以合格输出质量 | kg | 每批 | 报告期内全部洗涤批次 | 每个洗涤位置 | 每 1 kg 参考流 | 秤/加料器校准；供应商 SDS 或规格；领退料记录 |
+| `cp_energy_records` | `integrated_knotted_carpet_manufacturing` | 低压交流电 | 电表和运行记录 | meter_id; voltage_level; opening_reading; closing_reading; timestamp; process_step; machine_hours; batch_id | 校准分表；共用电表要求有记录因果分配。汇总纳入过程电量，再除以合格输出质量 | kWh | 连续或每个报告间隔 | 包括季节性干燥条件的代表性完整报告期 | 每个制造场址 | 每 1 kg 参考流 | 电表校准；账单；运行日志；分配工作表 |
+| `cp_packaging_records` | `integrated_knotted_carpet_manufacturing` | LDPE 销售包装膜 | 包装领用和产品规格 | material_grade; supplier; recycled_content; thickness; issued_mass; returned_mass; product_batch | 校准秤和受控包装领退料记录。纳入产品的不可重复使用薄膜净质量除以合格输出质量 | kg | 每个包装批次 | 报告期内全部合格产品 | 每个包装位置 | 每 1 kg 参考流 | 秤校准；供应商规格；包装核对 |
+| `cp_solid_waste_records` | `integrated_knotted_carpet_manufacturing` | 羊毛修剪料和棉纱下脚料 | 分类废物称量和转移记录 | waste_identity; fibre_content; source_step; batch_id; gross_mass; tare_mass; destination; recovery_or_disposal_route | 分类容器、校准秤和匹配转移联单。按精确废物身份和去向汇总净质量，再除以合格输出质量 | kg | 每个容器或转移批次 | 报告期内全部合格生产 | 每个制造场址和去向 | 每 1 kg 参考流 | 秤校准；容器日志；转移联单；处理确认 |
 | `cp_product_acceptance_records` | `integrated_knotted_carpet_manufacturing` | 验收合格打结地毯输出 | 最终检验和称量记录 | product_id; batch_id; fibre_composition; knot_type; knot_density; dimensions; pile_height; finishing_route; moisture_condition; net_carpet_mass; packaging_mass; acceptance_status | 校准秤加有记录最终检验 | kg | 每件成品 | 报告期内全部合格地毯 | 每个制造场址 | 汇总合格净干地毯质量；不合格产品保留单独处置 | 秤校准；检验记录；产品规格；拒收日志 |
 
 ### 计算规则

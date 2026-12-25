@@ -33,11 +33,11 @@ The PCR excludes complete CPC 43320 goods, parts of ball or roller bearings in C
 | How much | 1 kg net mass of accepted finished part |
 | How well | Conforms to the declared drawing or part number, material grade, heat-treatment specification, dimensional and tolerance requirements, surface condition, and acceptance criteria |
 | How long or cycle | One factory-gate lot release; no service life or use cycle is included |
-| reference_flow_link | One reference amount equals 1 kg of accepted net finished-part mass leaving final inspection |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts for the goods of subclass 43320 |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes complete CPC 43320 goods, parts of ball or roller bearings in C
 | Required qualifiers | part family and drawing or part number; intended CPC 43320 parent good; material and alloy grade; purchased stock or preform state; manufacturing route; heat-treatment route and state; surface-treatment route and condition; dimensional and tolerance class; accepted-lot status; net-mass basis; geography; technology; reporting period; factory-gate condition |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — One reference amount equals 1 kg of accepted net finished-part mass leaving final inspection
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Purchased alloy-steel bar crosses the foreground boundary as the representative 
 - Amount rule: measured received mass charged to the reporting lot, adjusted for documented opening and closing stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_alloy_steel_bar_input`
@@ -117,7 +119,7 @@ Purchased electricity powers machine tools, pumps, local extraction, and directl
 - Amount rule: submetered electricity or a documented allocation from a common meter using machine operating time and rated or measured load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_electricity`
@@ -132,7 +134,7 @@ Process water is recorded when it is supplied across the machining boundary for 
 - Amount rule: measured make-up water charged to machining during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_process_water`
@@ -147,7 +149,7 @@ Record one commercially supplied water-miscible metalworking-fluid concentrate i
 - Amount rule: purchased concentrate plus opening inventory minus closing inventory and documented transfers, allocated to the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metalworking_fluid_concentrate`
@@ -172,7 +174,7 @@ Collect low-alloy steel chips separately at the machining process boundary. Decl
 - Amount rule: measured chip mass removed from the reporting lot, on the declared adhering-fluid basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_low_alloy_steel_machining_chips`
@@ -187,7 +189,7 @@ Spent metalworking fluid leaving the machining system for off-site recovery, tre
 - Amount rule: measured waste-transfer mass allocated to the reporting lot using documented production or fluid-use records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_metalworking_fluid`
@@ -210,7 +212,7 @@ Natural gas is included only when a gas-fired furnace serves the declared on-sit
 - Amount rule: calibrated meter or supplier-bill volume attributable to heat-treatment cycles for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_natural_gas`
@@ -225,7 +227,7 @@ Electricity powers furnace controls, fans, pumps, material handling, and other d
 - Amount rule: submetered or documented allocated electricity for heat-treatment cycles serving the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_electricity`
@@ -240,7 +242,7 @@ Process water is included only for a water-based quench or quench-system make-up
 - Amount rule: measured make-up water supplied to the heat-treatment quench system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quench_process_water`
@@ -262,12 +264,14 @@ Process water is included only for a water-based quench or quench-system make-up
 
 Report only direct fossil carbon dioxide from natural-gas combustion inside the foreground heat-treatment boundary. Upstream fuel and purchased-electricity emissions remain in their background datasets.
 
+Source basis — per 1 kg accepted finished part.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from measured foreground natural-gas consumption using the documented site fuel-carbon and oxidation method, or use compliant direct stack measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment_fossil_co2`
@@ -288,7 +292,7 @@ Sodium hydroxide is recorded when it is purchased for the declared aqueous alkal
 - Amount rule: purchased sodium-hydroxide product plus opening inventory minus closing inventory and documented transfers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sodium_hydroxide`
@@ -303,7 +307,7 @@ Record make-up water crossing into cleaning and rinsing; internal recirculation 
 - Amount rule: measured make-up water supplied to cleaning and rinse stages
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_process_water`
@@ -318,7 +322,7 @@ Electricity powers bath heating, pumps, extraction, and directly attributable ma
 - Amount rule: submetered or documented allocated electricity for cleaning the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_electricity`
@@ -343,7 +347,7 @@ Record cleaning wastewater when it leaves the cleaning system for on-site or off
 - Amount rule: measured wastewater mass, or volume converted with documented density, leaving the cleaning system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -366,7 +370,7 @@ Electricity powers dimensional metrology, non-destructive testing, cleaning reta
 - Amount rule: submetered electricity or documented equipment-runtime allocation for inspection and release of the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_electricity`
@@ -384,12 +388,14 @@ Electricity powers dimensional metrology, non-destructive testing, cleaning reta
 
 The reference product is the net mass of accepted, unpackaged parts released from final inspection. No exact public TianGong product-flow UUID is confirmed for the separately supplied CPC 43332 part boundary.
 
+Output measurement — measured net mass of accepted finished parts released from the reporting lot.
+
 - Selected flow: Parts for the goods of subclass 43320
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of accepted finished parts released from the reporting lot
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product`
@@ -410,25 +416,27 @@ The reference product is the net mass of accepted, unpackaged parts released fro
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_alloy_steel_bar_input` | `machining_and_dimensional_finishing` | alloy-steel bar input | receiving, issue, and inventory records | material grade; supplier; received and issued mass; opening and closing stock; lot link | reconciled weighbridge, scale, ERP, and stores records | kg | each receipt and issue | complete reporting period | all stock charged to included lots | receipts + opening stock - closing stock - documented transfers | scale calibration; supplier certificate; inventory reconciliation |
-| `cp_machining_electricity` | `machining_and_dimensional_finishing` | electricity | meter and machine-runtime records | meter start/end; kWh; machine id; runtime; measured or rated load; lot link | dedicated submeter preferred; otherwise documented runtime-load allocation | kWh and MJ | each shift or batch | complete reporting period | all included machining equipment and auxiliaries | convert kWh to MJ and divide attributable total by accepted reference-product mass | meter calibration; allocation reconciliation; operating log |
-| `cp_machining_process_water` | `machining_and_dimensional_finishing` | process-water make-up | water meter and tank records | meter start/end; tank additions; density basis; lot link | dedicated make-up meter or reconciled tank additions | kg or m3 | each batch or daily | complete reporting period | machining coolant and rinse systems | exclude recirculation; convert volume to mass where needed; normalize to accepted mass | meter calibration; tank log; leak and purge record |
-| `cp_metalworking_fluid_concentrate` | `machining_and_dimensional_finishing` | concentrate input | purchase, issue, and inventory records | product name; formulation; concentration; mass; opening and closing inventory; transfers | reconciled purchase and stores records | kg | each issue | complete reporting period | all included machining fluid systems | purchases + opening inventory - closing inventory - transfers, allocated to included lots | supplier document; scale record; inventory reconciliation |
-| `cp_low_alloy_steel_machining_chips` | `machining_and_dimensional_finishing` | machining-chip output | chip-container weighing and dispatch records | alloy family; gross and tare mass; adhering-fluid condition; contamination; destination; lot link | calibrated container scale and dispatch reconciliation | kg | each container | complete reporting period | chips generated by included machining | net container mass allocated to included lots; keep adhering-fluid basis consistent | scale calibration; photos or inspection; waste transfer note |
-| `cp_waste_metalworking_fluid` | `machining_and_dimensional_finishing` | waste fluid | tank level, mass, and waste-transfer records | fluid identity; mass or volume; density; collection date; destination; lot allocation | calibrated tank or transfer weighing with inventory reconciliation | kg | each transfer | complete reporting period | spent fluid leaving included machining systems | opening waste stock + generation - closing stock - internal reuse, normalized to accepted mass | transfer manifest; density record; tank calibration |
-| `cp_heat_treatment_natural_gas` | `heat_treatment` | furnace natural gas | gas meter, bill, and cycle records | meter start/end; reference conditions; cycle id; furnace id; loaded mass; lot link | dedicated calibrated meter preferred; otherwise documented cycle allocation | m3 | each cycle or daily | complete included heat-treatment period | included furnaces and directly linked burners | allocate measured volume by metered branch or documented cycle consumption; normalize to treated accepted mass | meter calibration; supplier bill reconciliation; cycle log |
-| `cp_heat_treatment_electricity` | `heat_treatment` | electricity | submeter and cycle records | kWh; furnace id; auxiliary loads; cycle id; loaded mass; lot link | dedicated submeter or cycle-time/load allocation | kWh and MJ | each cycle | complete included heat-treatment period | included furnaces and auxiliaries | convert kWh to MJ and normalize attributable total to accepted mass | meter calibration; cycle log; allocation reconciliation |
-| `cp_quench_process_water` | `heat_treatment` | quench make-up water | make-up meter and tank records | make-up amount; purge; leak; density basis; cycle and lot link | calibrated make-up meter or tank balance | kg or m3 | each cycle or daily | complete included quench period | included water-based quench system | count make-up only; convert volume to mass; normalize to accepted mass | meter calibration; tank balance; maintenance log |
-| `cp_heat_treatment_fossil_co2` | `heat_treatment` | direct fossil carbon dioxide | fuel analysis, gas meter, and emission-calculation or stack records | natural-gas volume; reference conditions; carbon content or supplier factor; oxidation basis; measured CO2 where available; cycle link | documented fuel-carbon calculation or compliant direct measurement | kg | each cycle or reporting interval | complete included combustion period | on-site furnace combustion only | calculate and normalize direct fossil CO2; exclude upstream fuel and purchased-electricity emissions | meter calibration; factor provenance; calculation check or instrument QA |
-| `cp_cleaning_sodium_hydroxide` | `aqueous_alkaline_cleaning` | sodium hydroxide | purchase, bath-make-up, and inventory records | product mass; concentration; opening/closing inventory; bath additions; transfers; lot link | reconciled purchase and bath records | kg | each addition | complete included cleaning period | included alkaline cleaning baths | product purchases + opening inventory - closing inventory - transfers; report product and active mass distinctly | supplier specification; scale calibration; bath analysis |
-| `cp_cleaning_process_water` | `aqueous_alkaline_cleaning` | cleaning and rinse make-up water | make-up meter and bath records | meter start/end; bath additions; rinse make-up; reuse; density basis; lot link | calibrated make-up meter or bath balance | kg or m3 | each shift or daily | complete included cleaning period | included baths and rinses | count make-up crossing the process boundary once; convert volume to mass; normalize to accepted mass | meter calibration; bath log; reuse record |
-| `cp_cleaning_electricity` | `aqueous_alkaline_cleaning` | electricity | submeter and operating records | kWh; bath heater; pump and extraction loads; operating time; lot link | dedicated submeter or documented runtime-load allocation | kWh and MJ | each shift | complete included cleaning period | included cleaning equipment and auxiliaries | convert kWh to MJ and normalize attributable total to accepted mass | meter calibration; operating log; allocation reconciliation |
-| `cp_cleaning_wastewater` | `aqueous_alkaline_cleaning` | cleaning wastewater | discharge or transfer meter and analysis records | mass or volume; density; pH; dissolved and suspended metals; solids; destination; lot link | calibrated meter or tank transfer with representative sampling | kg or m3 | each discharge or transfer | complete included cleaning period | wastewater leaving included cleaning system | subtract documented internal reuse; convert volume to mass; normalize to accepted mass | meter calibration; sampling record; laboratory result; transfer note |
-| `cp_inspection_electricity` | `final_inspection_and_release` | inspection electricity | submeter and equipment-runtime records | kWh; equipment id; runtime; load; lot link | dedicated submeter or documented runtime-load allocation | kWh and MJ | each lot or shift | complete reporting period | included metrology and test equipment | convert kWh to MJ and normalize attributable total to accepted mass | meter calibration; equipment log; allocation reconciliation |
+| `cp_alloy_steel_bar_input` | `machining_and_dimensional_finishing` | alloy-steel bar input | receiving, issue, and inventory records | material grade; supplier; received and issued mass; opening and closing stock; lot link | reconciled weighbridge, scale, ERP, and stores records. receipts + opening stock - closing stock - documented transfers | kg | each receipt and issue | complete reporting period | all stock charged to included lots | per 1 kg reference flow | scale calibration; supplier certificate; inventory reconciliation |
+| `cp_machining_electricity` | `machining_and_dimensional_finishing` | electricity | meter and machine-runtime records | meter start/end; kWh; machine id; runtime; measured or rated load; lot link | dedicated submeter preferred; otherwise documented runtime-load allocation. convert kWh to MJ and divide attributable total by accepted reference-product mass | kWh and MJ | each shift or batch | complete reporting period | all included machining equipment and auxiliaries | per 1 kg reference flow | meter calibration; allocation reconciliation; operating log |
+| `cp_machining_process_water` | `machining_and_dimensional_finishing` | process-water make-up | water meter and tank records | meter start/end; tank additions; density basis; lot link | dedicated make-up meter or reconciled tank additions. exclude recirculation; convert volume to mass where needed; normalize to accepted mass | kg or m3 | each batch or daily | complete reporting period | machining coolant and rinse systems | per 1 kg reference flow | meter calibration; tank log; leak and purge record |
+| `cp_metalworking_fluid_concentrate` | `machining_and_dimensional_finishing` | concentrate input | purchase, issue, and inventory records | product name; formulation; concentration; mass; opening and closing inventory; transfers | reconciled purchase and stores records. purchases + opening inventory - closing inventory - transfers, allocated to included lots | kg | each issue | complete reporting period | all included machining fluid systems | per 1 kg reference flow | supplier document; scale record; inventory reconciliation |
+| `cp_low_alloy_steel_machining_chips` | `machining_and_dimensional_finishing` | machining-chip output | chip-container weighing and dispatch records | alloy family; gross and tare mass; adhering-fluid condition; contamination; destination; lot link | calibrated container scale and dispatch reconciliation. net container mass allocated to included lots; keep adhering-fluid basis consistent | kg | each container | complete reporting period | chips generated by included machining | per 1 kg reference flow | scale calibration; photos or inspection; waste transfer note |
+| `cp_waste_metalworking_fluid` | `machining_and_dimensional_finishing` | waste fluid | tank level, mass, and waste-transfer records | fluid identity; mass or volume; density; collection date; destination; lot allocation | calibrated tank or transfer weighing with inventory reconciliation. opening waste stock + generation - closing stock - internal reuse, normalized to accepted mass | kg | each transfer | complete reporting period | spent fluid leaving included machining systems | per 1 kg reference flow | transfer manifest; density record; tank calibration |
+| `cp_heat_treatment_natural_gas` | `heat_treatment` | furnace natural gas | gas meter, bill, and cycle records | meter start/end; reference conditions; cycle id; furnace id; loaded mass; lot link | dedicated calibrated meter preferred; otherwise documented cycle allocation. allocate measured volume by metered branch or documented cycle consumption; normalize to treated accepted mass | m3 | each cycle or daily | complete included heat-treatment period | included furnaces and directly linked burners | per 1 kg reference flow | meter calibration; supplier bill reconciliation; cycle log |
+| `cp_heat_treatment_electricity` | `heat_treatment` | electricity | submeter and cycle records | kWh; furnace id; auxiliary loads; cycle id; loaded mass; lot link | dedicated submeter or cycle-time/load allocation. convert kWh to MJ and normalize attributable total to accepted mass | kWh and MJ | each cycle | complete included heat-treatment period | included furnaces and auxiliaries | per 1 kg reference flow | meter calibration; cycle log; allocation reconciliation |
+| `cp_quench_process_water` | `heat_treatment` | quench make-up water | make-up meter and tank records | make-up amount; purge; leak; density basis; cycle and lot link | calibrated make-up meter or tank balance. count make-up only; convert volume to mass; normalize to accepted mass | kg or m3 | each cycle or daily | complete included quench period | included water-based quench system | per 1 kg reference flow | meter calibration; tank balance; maintenance log |
+| `cp_heat_treatment_fossil_co2` | `heat_treatment` | direct fossil carbon dioxide | fuel analysis, gas meter, and emission-calculation or stack records | natural-gas volume; reference conditions; carbon content or supplier factor; oxidation basis; measured CO2 where available; cycle link | documented fuel-carbon calculation or compliant direct measurement. calculate and normalize direct fossil CO2; exclude upstream fuel and purchased-electricity emissions | kg | each cycle or reporting interval | complete included combustion period | on-site furnace combustion only | per 1 kg reference flow | meter calibration; factor provenance; calculation check or instrument QA |
+| `cp_cleaning_sodium_hydroxide` | `aqueous_alkaline_cleaning` | sodium hydroxide | purchase, bath-make-up, and inventory records | product mass; concentration; opening/closing inventory; bath additions; transfers; lot link | reconciled purchase and bath records. product purchases + opening inventory - closing inventory - transfers; report product and active mass distinctly | kg | each addition | complete included cleaning period | included alkaline cleaning baths | per 1 kg reference flow | supplier specification; scale calibration; bath analysis |
+| `cp_cleaning_process_water` | `aqueous_alkaline_cleaning` | cleaning and rinse make-up water | make-up meter and bath records | meter start/end; bath additions; rinse make-up; reuse; density basis; lot link | calibrated make-up meter or bath balance. count make-up crossing the process boundary once; convert volume to mass; normalize to accepted mass | kg or m3 | each shift or daily | complete included cleaning period | included baths and rinses | per 1 kg reference flow | meter calibration; bath log; reuse record |
+| `cp_cleaning_electricity` | `aqueous_alkaline_cleaning` | electricity | submeter and operating records | kWh; bath heater; pump and extraction loads; operating time; lot link | dedicated submeter or documented runtime-load allocation. convert kWh to MJ and normalize attributable total to accepted mass | kWh and MJ | each shift | complete included cleaning period | included cleaning equipment and auxiliaries | per 1 kg reference flow | meter calibration; operating log; allocation reconciliation |
+| `cp_cleaning_wastewater` | `aqueous_alkaline_cleaning` | cleaning wastewater | discharge or transfer meter and analysis records | mass or volume; density; pH; dissolved and suspended metals; solids; destination; lot link | calibrated meter or tank transfer with representative sampling. subtract documented internal reuse; convert volume to mass; normalize to accepted mass | kg or m3 | each discharge or transfer | complete included cleaning period | wastewater leaving included cleaning system | per 1 kg reference flow | meter calibration; sampling record; laboratory result; transfer note |
+| `cp_inspection_electricity` | `final_inspection_and_release` | inspection electricity | submeter and equipment-runtime records | kWh; equipment id; runtime; load; lot link | dedicated submeter or documented runtime-load allocation. convert kWh to MJ and normalize attributable total to accepted mass | kWh and MJ | each lot or shift | complete reporting period | included metrology and test equipment | per 1 kg reference flow | meter calibration; equipment log; allocation reconciliation |
 | `cp_reference_product` | `final_inspection_and_release` | accepted finished part | accepted-lot and weighing records | part number; accepted count; individual or batch net mass; rejected count/mass; release status | calibrated scale linked to final acceptance record | kg | each lot | complete reporting period | all accepted unpackaged parts in the dataset | sum accepted net mass only; reconcile against input, chips, waste, rejects, and inventory change | scale calibration; signed release record; mass-balance reconciliation |
 
 ### Calculation Rules

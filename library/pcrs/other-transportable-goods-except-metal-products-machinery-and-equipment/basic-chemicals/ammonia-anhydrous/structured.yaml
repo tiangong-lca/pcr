@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg NH3 on a 100% NH3-equivalent mass basis"
   how_well: "Product qualifies as anhydrous ammonia under the declared grade or specification; actual purity and water content are reported and aqueous ammonia is excluded"
   how_long_or_cycle: "One reporting period representative of the declared plant, route, and operating campaign"
-  reference_flow_link: "Net saleable anhydrous ammonia leaving final conditioning and entering plant-gate storage or loading"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: route_complete_boundary
@@ -59,7 +59,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Route-specific datasets must represent feedstock or hydrogen production, electricity and fuels, upstream methane where hydrocarbon supply is used, and carbon-capture transport and storage where a storage claim is made."
   disclosure: "Declare route, hydrogen source, energy supply, upstream methane treatment, capture boundary, allocation, and storage conditions; never label an undeclared or single-route result as generic anhydrous ammonia."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Ammonia, anhydrous"
     uuid: "a0e3299b-9484-4ec3-89d3-cd1e2d6c2225"
@@ -167,7 +167,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -187,7 +187,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -208,7 +208,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -228,7 +228,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -243,14 +243,14 @@ process_inventory:
           name: "Route-specific hydrogen or raw synthesis gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Report hydrogen or raw synthesis gas transferred to conditioning with composition and pressure basis."
+          description: "Report hydrogen or raw synthesis gas transferred to conditioning with composition and pressure basis. Source basis — per process output transferred to gas conditioning."
           amount:
             expression: "measured transfer quantity with dry-gas composition and hydrogen content"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per process output transferred to gas conditioning"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_syngas_transfer
@@ -271,7 +271,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -288,14 +288,14 @@ process_inventory:
           name: "Route-specific hydrogen or raw synthesis gas"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Receive the declared raw synthesis gas or hydrogen stream and retain its composition and upstream dataset link."
+          description: "Receive the declared raw synthesis gas or hydrogen stream and retain its composition and upstream dataset link. Source basis — per process output of conditioned synthesis gas."
           amount:
             expression: "transferred amount reconciled to the upstream process output"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per process output of conditioned synthesis gas"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_syngas_transfer
@@ -313,7 +313,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -333,7 +333,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -350,14 +350,14 @@ process_inventory:
           name: "Conditioned synthesis gas for ammonia synthesis"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Report the nitrogen-hydrogen feed transferred to the synthesis loop with composition and impurity specification."
+          description: "Report the nitrogen-hydrogen feed transferred to the synthesis loop with composition and impurity specification. Source basis — per process output transferred to ammonia synthesis."
           amount:
             expression: "measured flow or reconciled dry-gas mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per process output transferred to ammonia synthesis"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_syngas_transfer
@@ -375,7 +375,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -398,7 +398,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -416,14 +416,14 @@ process_inventory:
           name: "Conditioned synthesis gas for ammonia synthesis"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record feed composition, recycle basis, and make-up gas separately so loop recycle is not double-counted as an external input."
+          description: "Record feed composition, recycle basis, and make-up gas separately so loop recycle is not double-counted as an external input. Source basis — per 1 kg NH3-equivalent synthesis output."
           amount:
             expression: "make-up gas entering the loop, reconciled to composition and production records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg NH3-equivalent synthesis output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_synthesis_operations
@@ -435,14 +435,14 @@ process_inventory:
           name: "Electricity, steam, fuel, and cooling utility supplied to the synthesis loop"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record compression, circulation, heating, cooling, and refrigeration energy by carrier without netting undocumented exports."
+          description: "Record compression, circulation, heating, cooling, and refrigeration energy by carrier without netting undocumented exports. Source basis — per 1 kg NH3-equivalent synthesis output."
           amount:
             expression: "metered carrier-specific consumption allocated to the synthesis loop"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent synthesis output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_records
@@ -455,14 +455,14 @@ process_inventory:
           name: "Spent ammonia-synthesis catalyst"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record catalyst replacement and destination over a representative operating period."
+          description: "Record catalyst replacement and destination over a representative operating period. Source basis — per 1 kg NH3-equivalent synthesis output."
           amount:
             expression: "replacement mass normalized over production during the catalyst service interval"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg NH3-equivalent synthesis output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_records
@@ -480,14 +480,14 @@ process_inventory:
           flow_ref:
             uuid: "a0e3299b-9484-4ec3-89d3-cd1e2d6c2225"
           property_unit: "Mass / kg"
-          description: "Transfer condensed ammonia to final conditioning with production mass, purity, and water content."
+          description: "Transfer condensed ammonia to final conditioning with production mass, purity, and water content. Source basis — per process output of crude anhydrous ammonia."
           amount:
             expression: "measured condensed-ammonia mass corrected using the measured NH3 mass fraction"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per process output of crude anhydrous ammonia"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_quality
@@ -499,14 +499,14 @@ process_inventory:
           name: "Declared recovered purge gas, hydrogen, fuel gas, or exported energy"
           flow_type: "product"
           property_unit: "Mass or energy / kg or MJ"
-          description: "Record recovered purge gas, hydrogen, fuel gas, or exported steam as separate co-product flows when they leave the process boundary."
+          description: "Record recovered purge gas, hydrogen, fuel gas, or exported steam as separate co-product flows when they leave the process boundary. Source basis — per 1 kg NH3-equivalent synthesis output."
           amount:
             expression: "measured export with composition or energy content and destination"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent synthesis output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_coproducts
@@ -521,14 +521,14 @@ process_inventory:
           name: "Declared synthesis-loop emission to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record ammonia, hydrogen, methane, and other reportable releases from purge, vent, flare, seals, and relief events."
+          description: "Record ammonia, hydrogen, methane, and other reportable releases from purge, vent, flare, seals, and relief events. Source basis — per 1 kg NH3-equivalent synthesis output."
           amount:
             expression: "monitoring, event log, flare calculation, or reconciled mass balance by pollutant"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent synthesis output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -552,7 +552,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -571,7 +571,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -591,7 +591,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -610,13 +610,13 @@ process_inventory:
           flow_ref:
             uuid: "a0e3299b-9484-4ec3-89d3-cd1e2d6c2225"
           property_unit: "Mass / kg"
-          description: "This is the reference product after quality verification and inventory reconciliation at the declared plant gate."
+          description: "This is the reference product after quality verification and inventory reconciliation at the declared plant gate. Output measurement — 1 kg NH3 equivalent calculated from net saleable mass and measured NH3 mass fraction."
           amount:
-            expression: "1 kg NH3 equivalent calculated from net saleable mass and measured NH3 mass fraction"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg NH3-equivalent reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -639,7 +639,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -662,7 +662,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -682,11 +682,11 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
-              collection_protocol_id: cp_carbon_capture
+              collection_protocol_id: cp_energy_records
               source_ids:
                 - eu-cbam-2023-1773
             ranges: []
@@ -707,7 +707,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -727,7 +727,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -749,7 +749,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 kg NH3-equivalent final product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -792,144 +792,144 @@ dataset_production:
       flow_role: "route feedstock and supplied hydrogen"
       record_type: "meter, invoice, supplier certificate, composition test"
       raw_fields: "material id; source; mass; energy content; carbon content; hydrogen content; route; opening and closing stock"
-      collection_method: "calibrated custody-transfer meter or reconciled inventory"
+      collection_method: "calibrated custody-transfer meter or reconciled inventory. sum receipts plus opening stock minus closing stock, segregated by source and energetic or non-energetic use"
       unit: "kg, m3, or MJ with conversion basis"
       frequency: "batch and monthly"
       temporal_coverage: "same reporting period as product output"
       site_scope: "all route-defining supply to the declared plant"
-      aggregation_rule: "sum receipts plus opening stock minus closing stock, segregated by source and energetic or non-energetic use"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, laboratory certificate, and reconciliation record"
     - protocol_id: cp_energy_records
       process_id: "all_processes"
       flow_role: "electricity, fuels, steam, cooling, and exported energy"
       record_type: "meter, fuel ticket, invoice, utility balance"
       raw_fields: "carrier; meter id; quantity; unit; conversion factor; import; export; process assignment"
-      collection_method: "calibrated meter and energy balance"
+      collection_method: "calibrated meter and energy balance. sum by carrier and process; report gross imports and exports before net result"
       unit: "kWh or MJ"
       frequency: "hourly to monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all included plant units"
-      aggregation_rule: "sum by carrier and process; report gross imports and exports before net result"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, invoices, and energy-balance closure"
     - protocol_id: cp_upstream_methane
       process_id: "hydrogen_syngas_supply"
       flow_role: "hydrocarbon upstream methane"
       record_type: "supplier inventory or route model"
       raw_fields: "feedstock source; geography; period; quantity; methane stages; emission factor or measured loss; uncertainty"
-      collection_method: "supplier-specific data preferred; otherwise traceable route model"
+      collection_method: "supplier-specific data preferred; otherwise traceable route model. quantity-weighted supplier result; do not mix measured and modelled results without disclosure"
       unit: "kg CH4 and kg feedstock or MJ"
       frequency: "supplier period, at least annual"
       temporal_coverage: "period aligned or temporally adjusted"
       site_scope: "all hydrocarbon feedstock suppliers"
-      aggregation_rule: "quantity-weighted supplier result; do not mix measured and modelled results without disclosure"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier assurance, model version, source citation, and uncertainty"
     - protocol_id: cp_syngas_transfer
       process_id: "hydrogen_syngas_supply_gas_conditioning"
       flow_role: "hydrogen, raw syngas, nitrogen, and conditioned syngas"
       record_type: "flow meter and composition analysis"
       raw_fields: "dry and wet flow; H2; N2; CO; CO2; CH4; water; pressure; temperature"
-      collection_method: "calibrated flow measurement and gas analysis"
+      collection_method: "calibrated flow measurement and gas analysis. convert to a common dry-gas basis and reconcile H, N, and C balances"
       unit: "kg or Nm3 with reference conditions"
       frequency: "continuous or shift"
       temporal_coverage: "representative operating campaign and annual reconciliation"
       site_scope: "all transfer points between route steps"
-      aggregation_rule: "convert to a common dry-gas basis and reconcile H, N, and C balances"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "analyzer calibration, reference conditions, and balance closure"
     - protocol_id: cp_synthesis_operations
       process_id: "ammonia_synthesis"
       flow_role: "make-up gas, recycle, purge, and ammonia production"
       record_type: "distributed control system and production log"
       raw_fields: "make-up flow; recycle flow; purge flow; composition; pressure; temperature; catalyst period; condensed NH3"
-      collection_method: "continuous process instrumentation"
+      collection_method: "continuous process instrumentation. external input excludes internal recycle; aggregate production-weighted operating periods"
       unit: "kg, Nm3, deg C, and pressure with basis"
       frequency: "continuous"
       temporal_coverage: "complete reporting period with outages disclosed"
       site_scope: "synthesis loop and associated refrigeration"
-      aggregation_rule: "external input excludes internal recycle; aggregate production-weighted operating periods"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "instrument calibration, outage log, and synthesis-loop balance"
     - protocol_id: cp_product_quality
       process_id: "ammonia_synthesis_product_conditioning_storage"
       flow_role: "NH3 purity and water content"
       record_type: "representative product sample and laboratory result"
       raw_fields: "sample id; lot or tank; sampling time; sampling method; NH3 fraction; water; oil or other grade parameters"
-      collection_method: "declared safe sampling procedure and validated analytical method"
+      collection_method: "declared safe sampling procedure and validated analytical method. mass-weighted result; retain out-of-spec dispositions separately"
       unit: "mass fraction, mg/kg, or declared grade unit"
       frequency: "each lot, tank, or statistically justified campaign"
       temporal_coverage: "same lots and period as reported product"
       site_scope: "all saleable product represented by the dataset"
-      aggregation_rule: "mass-weighted result; retain out-of-spec dispositions separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "chain of custody, method identifier, laboratory QA, and repeatability"
     - protocol_id: cp_product_output
       process_id: "product_conditioning_storage"
       flow_role: "net saleable product and inventory"
       record_type: "custody meter, weighbridge, tank gauge, and sales record"
       raw_fields: "gross product mass; deliveries; returns; opening and closing inventory; purity; temperature; pressure"
-      collection_method: "calibrated mass measurement with inventory reconciliation"
+      collection_method: "calibrated mass measurement with inventory reconciliation. net saleable mass multiplied by measured NH3 mass fraction"
       unit: "kg"
       frequency: "batch and monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all product tanks and loading points"
-      aggregation_rule: "net saleable mass multiplied by measured NH3 mass fraction"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, sales reconciliation, and tank inventory closure"
     - protocol_id: cp_direct_emissions
       process_id: "all_processes"
       flow_role: "stack, vent, flare, fugitive, and wastewater emissions"
       record_type: "continuous monitor, stack test, leak survey, event log, or calculation"
       raw_fields: "source id; pollutant; concentration; flow; duration; event; recovery; flare efficiency; method"
-      collection_method: "source-appropriate monitoring or documented mass balance"
+      collection_method: "source-appropriate monitoring or documented mass balance. calculate by pollutant and source, then sum without double counting routed streams"
       unit: "kg pollutant"
       frequency: "continuous, event, or test campaign"
       temporal_coverage: "complete reporting period including start-up and shutdown"
       site_scope: "every included emission point"
-      aggregation_rule: "calculate by pollutant and source, then sum without double counting routed streams"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "monitor QA, test report, leak survey, event log, and calculation sheet"
     - protocol_id: cp_carbon_capture
       process_id: "gas_conditioning_carbon_handling"
       flow_role: "generated, separated, captured, used, transported, stored, and vented CO2"
       record_type: "meter, carbon balance, custody transfer, transport and injection record"
       raw_fields: "stream mass; carbon content; capture point; destination; transport loss; injected mass; leakage; permanence evidence"
-      collection_method: "metering and chain-of-custody reconciliation"
+      collection_method: "metering and chain-of-custody reconciliation. generated equals emitted plus exported for use plus stored plus inventory change and documented losses"
       unit: "kg CO2"
       frequency: "continuous and shipment"
       temporal_coverage: "complete reporting period and applicable storage monitoring period"
       site_scope: "all CO2 streams connected to ammonia production"
-      aggregation_rule: "generated equals emitted plus exported for use plus stored plus inventory change and documented losses"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, recipient record, injection verification, and balance closure"
     - protocol_id: cp_coproducts
       process_id: "all_multi_output_processes"
       flow_role: "oxygen, purge gas, hydrogen, steam, electricity, and CO2 co-products"
       record_type: "meter, invoice, and use record"
       raw_fields: "product; quantity; quality; energy content; destination; internal or external use; allocation key"
-      collection_method: "calibrated measurement and transaction record"
+      collection_method: "calibrated measurement and transaction record. report gross quantities before allocation and reconcile internal use"
       unit: "kg, MJ, or kWh"
       frequency: "batch and monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all material co-products and exports"
-      aggregation_rule: "report gross quantities before allocation and reconcile internal use"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, invoice, destination evidence, and allocation worksheet"
     - protocol_id: cp_storage_operations
       process_id: "product_conditioning_storage"
       flow_role: "storage conditions, inventory change, loading, and releases"
       record_type: "tank gauge, temperature and pressure historian, loading log, relief and maintenance log"
       raw_fields: "tank id; opening and closing mass; temperature; pressure; pressure basis; receipts; deliveries; recovered boil-off; vents; relief events"
-      collection_method: "calibrated tank instrumentation and event reconciliation"
+      collection_method: "calibrated tank instrumentation and event reconciliation. mass balance by tank and total system; report routine and non-routine losses separately"
       unit: "kg, deg C, and pressure with basis"
       frequency: "continuous and event"
       temporal_coverage: "complete reporting period"
       site_scope: "all ammonia storage and loading equipment"
-      aggregation_rule: "mass balance by tank and total system; report routine and non-routine losses separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "gauge calibration, historian completeness, and signed event records"
     - protocol_id: cp_waste_records
       process_id: "all_processes"
       flow_role: "wastewater and solid or liquid waste"
       record_type: "discharge meter, manifest, laboratory analysis, and inventory"
       raw_fields: "waste id; mass or volume; composition; hazard status; destination; recovery or treatment"
-      collection_method: "measured discharge or weighed shipment"
+      collection_method: "measured discharge or weighed shipment. sum by waste type and destination; reconcile stored waste inventory"
       unit: "kg or m3"
       frequency: "shipment and monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all included process areas"
-      aggregation_rule: "sum by waste type and destination; reconcile stored waste inventory"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "manifest, analysis, treatment receipt, and inventory closure"
   calculation_rules:
     - id: calc_nh3_equivalent
@@ -1028,6 +1028,15 @@ dataset_production:
       output: "storage mass balance and loss quantity"
       source_ids:
         - cdc-niosh-ammonia
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1161,19 +1170,19 @@ data_sources:
     used_for: "Physical state, liquefied compressed storage, temperature and pressure disclosure, and release pathways"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:8d7e56135667477da889359868ae93a36586dc4a6a9163e60f61abe023f5d323"
+  source_sha256: "sha256:acac19b95bb153e90a47900d720147617ba44b8951dfaefb01faffb56ac35d9a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5314"
+    - unit_id: "normative_5358"
       family: "system_boundary"
       span:
         start:
-          offset: 5314
-          line: 60
+          offset: 5358
+          line: 62
           column: 1
         end:
-          offset: 8628
-          line: 82
+          offset: 8672
+          line: 84
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Extraction or production of route-defining feedstock, hydrogen, electricity, fuels, water, and other material inputs, represented by foreground records or traceable upstream datasets |\n| starting_condition_role | Cradle-to-plant-gate starting condition for route comparison and foreground package production |\n| product_classification_scope | CPC 3.0 code 34651 only; aqueous ammonia under CPC 34652 and downstream ammonia derivatives are outside scope |\n| recursive_input_rule | If anhydrous ammonia from the same category enters blending, conditioning, or storage, record it as a technosphere input with a separate upstream dataset and do not recreate its upstream production inside the receiving process. |\n| upstream_dataset_requirement | Route-specific datasets must represent feedstock or hydrogen production, electricity and fuels, upstream methane where hydrocarbon supply is used, and carbon-capture transport and storage where a storage claim is made. |\n| disclosure | Declare route, hydrogen source, energy supply, upstream methane treatment, capture boundary, allocation, and storage conditions; never label an undeclared or single-route result as generic anhydrous ammonia. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `route_complete_boundary` | foreground_system_boundary | Include route-defining feedstock or hydrogen production, air or nitrogen supply, synthesis-gas purification where applicable, ammonia synthesis, condensation, refrigeration, storage, and plant-gate loading. | `iea-ammonia-roadmap-2021`; `us-epa-ap42-ammonia` |\n| `feedstock_energy_separation` | foreground_system_boundary | Distinguish feedstock used non-energetically from fuel, steam, and electricity used for process energy, while preserving complete energy and carbon balances. | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |\n| `upstream_methane_boundary` | hydrocarbon_supply | Include or explicitly link upstream methane supply-chain emissions for natural gas, biogas, or other methane-containing feedstocks; disclose data source, geography, period, and whether measured or modelled. | `iea-ammonia-roadmap-2021` |\n| `hydrogen_route_boundary` | hydrogen_supply | Identify whether hydrogen is produced on site or supplied separately and identify steam reforming, gasification, electrolysis, chlor-alkali, biomass, or other production route; separately supplied hydrogen carries its own upstream inventory. | `iea-ammonia-roadmap-2021`; `eu-cbam-2023-1773` |\n| `carbon_capture_boundary` | carbon_dioxide_handling | Report CO2 generated, separated, captured, vented, used, transported, injected, and demonstrably stored as separate quantities; do not treat separation, sale, utilization, or temporary binding as permanent storage without the corresponding boundary and evidence. | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |\n| `storage_loading_boundary` | product_conditioning_and_storage | Include refrigeration or compression, inventory change, storage losses, boil-off recovery, vents, flares, and loading operations up to the declared plant gate; downstream distribution and use are excluded unless added as a separate scenario. | `cdc-niosh-ammonia` |\n\n"
       headings:
@@ -1192,12 +1201,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5314
-              line: 60
+              offset: 5358
+              line: 62
               column: 1
             end:
-              offset: 5335
-              line: 60
+              offset: 5379
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1212,16 +1221,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32567"
+    - unit_id: "normative_32745"
       family: "allocation"
       span:
         start:
-          offset: 32567
-          line: 604
+          offset: 32745
+          line: 626
           column: 1
         end:
-          offset: 34139
-          line: 614
+          offset: 34317
+          line: 636
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivision_first` | foreground_burden_allocation | Subdivide route steps and meter dedicated inputs before allocating shared utilities or emissions; internal recycle is not a co-product and must not receive burden. | `eu-cbam-2023-1773` |\n| `oxygen_coproduct` | electrolysis_or_air_separation | If oxygen is vented, assign no avoided-product credit. If oxygen is sold or used outside the modelled step, report its amount and apply the declared method consistently without assuming zero-burden hydrogen or nitrogen. | `eu-cbam-2023-1773` |\n| `energy_export` | purge_gas_and_energy_recovery | Prefer system subdivision for purge-gas recovery and steam or electricity export; if allocation remains necessary, use a documented physical relationship before economic allocation and report sensitivity to the selected basis. | `us-epa-ap42-ammonia` |\n| `carbon_dioxide_coproduct` | separated_carbon_dioxide | Report generated, separated, vented, used, exported, and stored CO2 before any credit or deduction. A sale or utilization credit must follow the selected study method and cannot be represented as permanent storage without permanence evidence. | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |\n| `allocation_closure` | all_multi_output_processes | Report unallocated totals, allocation keys, recipients, allocated results, and a closure check; do not use an allocation rule to conceal route, capture, or energy data gaps. | `eu-cbam-2023-1773` |\n\n"
       headings:
@@ -1240,12 +1249,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32567
-              line: 604
+              offset: 32745
+              line: 626
               column: 1
             end:
-              offset: 32607
-              line: 604
+              offset: 32785
+              line: 626
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1260,16 +1269,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47148"
+    - unit_id: "normative_48165"
       family: "validation"
       span:
         start:
-          offset: 47148
-          line: 659
+          offset: 48165
+          line: 682
           column: 1
         end:
-          offset: 50080
-          line: 674
+          offset: 51097
+          line: 697
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product_not_aqueous` | foreground_dataset_conformance | Reject a data package that represents aqueous ammonia, ammonium hydroxide, or a solution merely normalized to NH3 content; the physical product must meet the declared anhydrous-ammonia specification. | `unsd-cpc-v3-2025`; `iso-7105-1985` |\n| `validate_reference_identity` | foreground_dataset_conformance | Require the selected product flow UUID, Mass flow-property UUID, Units of mass unit-group UUID, kg reference unit, and 1 kg NH3-equivalent amount to match this PCR. | `unsd-cpc-v3-2025` |\n| `validate_required_qualifiers` | foreground_dataset_conformance | Reject an incomplete reference flow when any required qualifier for purity, route, hydrogen source, energy, upstream methane, capture, allocation, or storage condition is missing. | `iea-ammonia-roadmap-2021`; `cdc-niosh-ammonia` |\n| `validate_route_consistency` | foreground_dataset_conformance | Require all included processes, inputs, emissions, and upstream datasets to agree with the declared route; unused alternative routes must not be blended into a generic result. | `iea-ammonia-roadmap-2021`; `eu-cbam-2023-1773` |\n| `validate_mass_energy_balance` | foreground_dataset_conformance | Require documented material, nitrogen, hydrogen, carbon, product-storage, and carrier-specific energy closure; internal recycle and energy export must not be double counted. | `us-epa-ap42-ammonia`; `us-epa-ghgrp-ammonia-tsd-2009` |\n| `validate_upstream_methane` | foreground_dataset_conformance | Hydrocarbon routes must include or link an upstream methane result with feedstock source, geography, period, method, and uncertainty. | `iea-ammonia-roadmap-2021` |\n| `validate_capture_disposition` | foreground_dataset_conformance | Require generated, separated, captured, vented, used, transported, injected, stored, leaked, and inventory-change CO2 fields to close; do not accept separation or sale alone as permanent storage. | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |\n| `validate_allocation_closure` | foreground_dataset_conformance | Require pre-allocation totals, co-product quantities, allocation keys, recipients, sensitivity where material, and zero unexplained allocation difference. | `eu-cbam-2023-1773` |\n| `validate_storage_conditions` | foreground_dataset_conformance | Require storage temperature, pressure, pressure basis, inventory change, loading loss, recovery, and abnormal-event treatment to be present and mutually consistent. | `cdc-niosh-ammonia` |\n| `validate_low_carbon_claim` | foreground_dataset_conformance | Reject a low-carbon, renewable, blue, green, or equivalent claim unless the declared hydrogen, electricity, feedstock, methane, capture, allocation, and storage evidence supports the exact route represented. | `iea-ammonia-roadmap-2021`; `eu-cbam-2023-1773` |\n\n"
       headings:
@@ -1288,12 +1297,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47148
-              line: 659
+              offset: 48165
+              line: 682
               column: 1
             end:
-              offset: 47170
-              line: 659
+              offset: 48187
+              line: 682
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1312,324 +1321,324 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "route_complete_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 6688
-          line: 75
+          offset: 6732
+          line: 77
           column: 1
         end:
-          offset: 7007
-          line: 75
+          offset: 7051
+          line: 77
           column: 320
     - pointer: "/system_boundary/rules/1"
       rule_id: "feedstock_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 7008
-          line: 76
+          offset: 7052
+          line: 78
           column: 1
         end:
-          offset: 7285
-          line: 76
+          offset: 7329
+          line: 78
           column: 278
     - pointer: "/system_boundary/rules/2"
       rule_id: "upstream_methane_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 7286
-          line: 77
+          offset: 7330
+          line: 79
           column: 1
         end:
-          offset: 7576
-          line: 77
+          offset: 7620
+          line: 79
           column: 291
     - pointer: "/system_boundary/rules/3"
       rule_id: "hydrogen_route_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 7577
-          line: 78
+          offset: 7621
+          line: 80
           column: 1
         end:
-          offset: 7918
-          line: 78
+          offset: 7962
+          line: 80
           column: 342
     - pointer: "/system_boundary/rules/4"
       rule_id: "carbon_capture_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 7919
-          line: 79
+          offset: 7963
+          line: 81
           column: 1
         end:
-          offset: 8294
-          line: 79
+          offset: 8338
+          line: 81
           column: 376
     - pointer: "/system_boundary/rules/5"
       rule_id: "storage_loading_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 8295
-          line: 80
+          offset: 8339
+          line: 82
           column: 1
         end:
-          offset: 8626
-          line: 80
+          offset: 8670
+          line: 82
           column: 332
     - pointer: "/allocation_rules/0"
       rule_id: "subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_32567"
+      unit_id: "normative_32745"
       source_span:
         start:
-          offset: 32680
-          line: 608
+          offset: 32858
+          line: 630
           column: 1
         end:
-          offset: 32922
-          line: 608
+          offset: 33100
+          line: 630
           column: 243
     - pointer: "/allocation_rules/1"
       rule_id: "oxygen_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_32567"
+      unit_id: "normative_32745"
       source_span:
         start:
-          offset: 32923
-          line: 609
+          offset: 33101
+          line: 631
           column: 1
         end:
-          offset: 33222
-          line: 609
+          offset: 33400
+          line: 631
           column: 300
     - pointer: "/allocation_rules/2"
       rule_id: "energy_export"
       identity_kind: "explicit"
-      unit_id: "normative_32567"
+      unit_id: "normative_32745"
       source_span:
         start:
-          offset: 33223
-          line: 610
+          offset: 33401
+          line: 632
           column: 1
         end:
-          offset: 33527
-          line: 610
+          offset: 33705
+          line: 632
           column: 305
     - pointer: "/allocation_rules/3"
       rule_id: "carbon_dioxide_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_32567"
+      unit_id: "normative_32745"
       source_span:
         start:
-          offset: 33528
-          line: 611
+          offset: 33706
+          line: 633
           column: 1
         end:
-          offset: 33885
-          line: 611
+          offset: 34063
+          line: 633
           column: 358
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_closure"
       identity_kind: "explicit"
-      unit_id: "normative_32567"
+      unit_id: "normative_32745"
       source_span:
         start:
-          offset: 33886
-          line: 612
+          offset: 34064
+          line: 634
           column: 1
         end:
-          offset: 34137
-          line: 612
+          offset: 34315
+          line: 634
           column: 252
     - pointer: "/validation_rules/0"
       rule_id: "validate_product_not_aqueous"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 47243
-          line: 663
+          offset: 48260
+          line: 686
           column: 1
         end:
-          offset: 47550
-          line: 663
+          offset: 48567
+          line: 686
           column: 308
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 47551
-          line: 664
+          offset: 48568
+          line: 687
           column: 1
         end:
-          offset: 47805
-          line: 664
+          offset: 48822
+          line: 687
           column: 255
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 47806
-          line: 665
+          offset: 48823
+          line: 688
           column: 1
         end:
-          offset: 48105
-          line: 665
+          offset: 49122
+          line: 688
           column: 300
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 48106
-          line: 666
+          offset: 49123
+          line: 689
           column: 1
         end:
-          offset: 48399
-          line: 666
+          offset: 49416
+          line: 689
           column: 294
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_energy_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 48400
-          line: 667
+          offset: 49417
+          line: 690
           column: 1
         end:
-          offset: 48700
-          line: 667
+          offset: 49717
+          line: 690
           column: 301
     - pointer: "/validation_rules/5"
       rule_id: "validate_upstream_methane"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 48701
-          line: 668
+          offset: 49718
+          line: 691
           column: 1
         end:
-          offset: 48930
-          line: 668
+          offset: 49947
+          line: 691
           column: 230
     - pointer: "/validation_rules/6"
       rule_id: "validate_capture_disposition"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 48931
-          line: 669
+          offset: 49948
+          line: 692
           column: 1
         end:
-          offset: 49251
-          line: 669
+          offset: 50268
+          line: 692
           column: 321
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation_closure"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 49252
-          line: 670
+          offset: 50269
+          line: 693
           column: 1
         end:
-          offset: 49497
-          line: 670
+          offset: 50514
+          line: 693
           column: 246
     - pointer: "/validation_rules/8"
       rule_id: "validate_storage_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 49498
-          line: 671
+          offset: 50515
+          line: 694
           column: 1
         end:
-          offset: 49753
-          line: 671
+          offset: 50770
+          line: 694
           column: 256
     - pointer: "/validation_rules/9"
       rule_id: "validate_low_carbon_claim"
       identity_kind: "explicit"
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 49754
-          line: 672
+          offset: 50771
+          line: 695
           column: 1
         end:
-          offset: 50078
-          line: 672
+          offset: 51095
+          line: 695
           column: 325
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 5314
-          line: 60
+          offset: 5358
+          line: 62
           column: 1
         end:
-          offset: 5335
-          line: 60
+          offset: 5379
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5314"
+      unit_id: "normative_5358"
       source_span:
         start:
-          offset: 5363
-          line: 64
+          offset: 5407
+          line: 66
           column: 1
         end:
-          offset: 6615
-          line: 71
+          offset: 6659
+          line: 73
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32567"
+      unit_id: "normative_32745"
       source_span:
         start:
-          offset: 32567
-          line: 604
+          offset: 32745
+          line: 626
           column: 1
         end:
-          offset: 32607
-          line: 604
+          offset: 32785
+          line: 626
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47148"
+      unit_id: "normative_48165"
       source_span:
         start:
-          offset: 47148
-          line: 659
+          offset: 48165
+          line: 682
           column: 1
         end:
-          offset: 47170
-          line: 659
+          offset: 48187
+          line: 682
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1638,5 +1647,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:8d7e56135667477da889359868ae93a36586dc4a6a9163e60f61abe023f5d323"
-  generated_content_sha256: "sha256:141fea096c3dbb634375206863bedc0e15d98f09591f9d2e45b23ae0a5ce3751"
+    sha256: "sha256:acac19b95bb153e90a47900d720147617ba44b8951dfaefb01faffb56ac35d9a"
+  generated_content_sha256: "sha256:5e1277a34863017272cbcbbf65506f9723baea1753d6afa7360c737fa291a92d"

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 声明物种、养殖或养殖育肥证明、种苗来源、养殖路线、活/鲜/冷藏状态、整鱼或声明产品基准、规格等级、收获和暂养条件以及边界 |
 | How long or cycle | 一个养殖批次、育肥周期、收获批次或报告期，并归一化至可销售产品产出 |
-| reference_flow_link | 见下方参考数量和产品流 |
+| reference_flow_link | `marketable_live_fresh_or_chilled_farmed_tuna` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled `2d170776-6886-4a54-9341-ee064d0f182a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 构建前景数据包时，`Required qualifiers` 中列出的项目必须在数据集元数据、过程说明、参考流注释、产品描述或等效字段中声明。缺少必需限定信息会使该数据包的参考流定义不完整。
 
 质量是主要参考基准。计数、网箱、拖带、转运、箱、桶、活体暂养或规格等级记录只有在保留净质量、每 kg 尾数或平均个体质量、产品形态以及抽样或皮重方法时，才可用于归一化。
+
+产品及交付条件　见下方参考数量和产品流
 
 ## 4. 测量与单位规则
 
@@ -119,13 +121,15 @@ sync_with: pcr.en-US.md
 
 本行记录进入声明养殖路线的购买、内部生产、转运或捕获式金枪鱼种群。
 
+原始记录基准　每 1,000 kg 可销售参考产品。
+
 - 选定流：Juvenile tuna `20aa3377-d508-4626-bddd-867de01d7ba7`；路线特定的亲鱼、鱼卵、仔鱼、供应方鱼或捕获野生种群按前景记录选择
 - 流属性/单位：带生命阶段的质量或尾数 / kg、item、egg count 或 stage count
 - 数量规则：计量尾数、可测质量、生命阶段、接受数量、捕获或供应来源，以及进入孵化、养成或育肥的转运损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
 - 来源：`fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
@@ -142,13 +146,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
+
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`；路线特定氧气、拖带、船舶服务、麻醉剂或转运材料按场址记录选择
 - 流属性/单位：质量、体积、燃料或能量 / kg、m3、L、MJ 或 kWh
 - 数量规则：按投放事件计量或分配水、氧气、船舶燃料、拖带、运输、麻醉剂、转运设备和操作投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每次投放事件，并在归一化后每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
 - 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
@@ -167,13 +173,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每次投放事件，并在归一化后每 1,000 kg 可销售参考产品。
+
 - 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定死亡鱼、剔除种群和有机残余物按场址记录选择
 - 流属性/单位：质量或尾数 / kg 或 item
 - 数量规则：计量死亡尾数、可获得时的死亡质量、剔除种群、残余物质量、处置路线和回收路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每次投放事件，并在归一化后每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_residue_and_escape_records`
 - 数量范围：转运死亡暂定筛选估计
@@ -193,13 +201,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　进入受控养成或育肥的已接受种群。
+
 - 选定流：Juvenile tuna `20aa3377-d508-4626-bddd-867de01d7ba7`
 - 流属性/单位：带平均规格的质量或尾数 / kg 或 item
 - 数量规则：捕获、接收、运输、驯化、分级和转运损失后的已接受种群计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：进入受控养成或育肥的已接受种群
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
 - 数量范围：种群接受质量平衡 QA 校验
@@ -221,13 +231,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每 1,000 kg 可销售参考产品。
+
 - 选定流：Juvenile tuna `20aa3377-d508-4626-bddd-867de01d7ba7`
 - 流属性/单位：质量或尾数 / kg 或 item
 - 数量规则：分配到每个网箱、池槽、网栏或场址的已接受种群，包含投放日期、平均质量、尾数和生物量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stock_origin_capture_transfer_and_stocking_records`
 - 来源：`fao-atlantic-bluefin-tuna-culture`, `asc-farm-standard-2025`
@@ -244,13 +256,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
+
 - 选定流：Fresh bait `40685ba7-0e7f-41bc-92b0-cec9e6696f19`; Fry feed `3b09065d-9675-4dad-8d0e-1035b5cca324`；路线特定养成饲料、饵料鱼、活饵、药物、补充剂或添加物按前景记录选择
 - 流属性/单位：质量、体积、活性成分或剂量 / kg、L、g active ingredient 或 dose
 - 数量规则：计量配合饲料、鲜饵、冻饵、活饵、药饵、添加物、投喂损失以及供应方或饵料物种基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_bait_and_feed_composition_records`
 - 来源：`fao-atlantic-bluefin-tuna-culture`, `fao-capture-based-aquaculture-2008`, `asc-feed-standard-2026`, `asc-farm-standard-2025`
@@ -267,13 +281,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每个养殖单元，并在归一化后每 1,000 kg 可销售参考产品。
+
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`；路线特定氧气、网衣、网箱、锚、浮子、船舶服务、清洗、潜水、监测或维护投入按场址记录选择
 - 流属性/单位：质量、体积、能量、燃料、件数、长度或服务量 / kg、m3、kWh、L、MJ、item、m 或 service unit
 - 数量规则：计量或分配受控水、电力、船舶燃料、网箱材料、网衣清洗、监测、增氧、养殖服务和维护投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个养殖单元，并在归一化后每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_energy_vessel_cage_and_site_records`
 - 来源：`fao-capture-based-aquaculture-guidelines-2011`, `asc-farm-standard-2025`
@@ -292,13 +308,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品。
+
 - 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定死亡鱼、未食饲料、鱼体残余物、网衣清洗残余物、逃逸生物和废物处理流按场址记录选择
 - 流属性/单位：质量或尾数 / kg 或 item
 - 数量规则：计量死亡尾数和质量、饲料残余、污泥或有机残余物、适用时的逃逸尾数、去向、处置路线、回收路线和受纳环境
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个养成或育肥批次，并在归一化后每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_residue_and_escape_records`
 - 来源：`asc-farm-standard-2025`
@@ -319,13 +337,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　进入最终处理的收获规格生物量。
+
 - 选定流：Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled `2d170776-6886-4a54-9341-ee064d0f182a`
 - 流属性/单位：质量 / kg
 - 数量规则：根据投放、生长、饲料或饵料投入、死亡、逃逸和分级计算收获规格活体生物量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：进入最终处理的收获规格生物量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_harvest_product_packout_records`
 - 数量范围：收获生物量质量平衡 QA 校验
@@ -347,13 +367,15 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每 1,000 kg 可销售参考产品。
+
 - 选定流：Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled `2d170776-6886-4a54-9341-ee064d0f182a`
 - 流属性/单位：质量 / kg
 - 数量规则：计量进入分级、放血、活体暂养、冷藏、包装或发运的收获生物量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_product_packout_records`
 - 来源：`codex-cxc-52-2003`, `asc-farm-standard-2025`
@@ -370,12 +392,14 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每 1,000 kg 可销售参考产品。
+
 - 选定流：Packaging, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；路线特定冰、冰袋、氧气、活体包装材料、箱、内衬、制冷剂或托盘按场址记录选择
 - 流属性/单位：质量、体积、能量或件数 / kg、m3、kWh 或 item
 - 数量规则：计量包装、冰、冷藏、清洗、活体暂养氧气、电力、制冷剂服务和发运准备数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_ice_chilling_and_dispatch_records`
@@ -395,12 +419,14 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每 1,000 kg 可销售参考产品。
+
 - 选定流：Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`；路线特定剔除物、放血水、废水、包装废物、内脏和鱼体残余物按场址记录选择
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：计量剔除鱼、处理损失、放血水、废水、包装废物、残余物质量、处置路线、回收路线和受纳环境
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_residue_and_escape_records`
@@ -421,12 +447,14 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+产出计量　在声明分级、冷藏、沥水、包装皮重排除和产品形态归一化后的固定参考输出。
+
 - 选定流：Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled `2d170776-6886-4a54-9341-ee064d0f182a`
 - 流属性/单位：质量 / kg
-- 数量规则：在声明分级、冷藏、沥水、包装皮重排除和产品形态归一化后的固定参考输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 数量范围：固定参考输出 QA 校验
@@ -448,12 +476,14 @@ sync_with: pcr.en-US.md
 
 此行记录在声明的过程和系统边界内选定的交换。
 
+原始记录基准　每 1,000 kg 已交付参考产品或 tonne-km。
+
 - 选定流：Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`；路线特定运输服务、制冷剂服务、冰、活体暂养氧气或可重复使用包装支持按场址记录选择
 - 流属性/单位：燃料、能量、质量或运输服务 / L、MJ、kWh、kg 或 tonne-km
 - 数量规则：仅当声明参考流交付超过养殖场、收获、发运或包装场边界时纳入；记录距离、方式、装载率、温控、活体暂养条件和相关返程物流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 已交付参考产品或 tonne-km
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_delivery_records`
@@ -479,7 +509,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明边界处的交付质量，不包括运输包装皮重和冰，除非合同将其作为产品基准的一部分
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：已交付参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_delivery_records`
@@ -507,13 +537,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_stock_origin_capture_transfer_and_stocking_records` | `stock_capture_hatchery_transfer_and_stocking`; `growout_fattening_and_husbandry` | biological stock, capture-based stock, transfer, accepted stocking | hatchery record, supplier invoice, capture log, permit, transfer log, stocking log, mortality log | species, origin, capture area, permit, supplier, life stage, count, mean mass, total mass, transfer route, stocking date, cage or tank, accepted count, accepted mass, transfer mortality | 批次记录与网箱或池槽库存核对 | kg, item, date, permit id | 每次投放事件 | 完整报告期或生产周期 | hatchery, supplier, capture vessel, transfer route, cage, tank, or farm site | 来源种群加转入量减死亡和剔除量，与已接受投放生物量核对；归一化到可销售产出 | 供应方文件、许可、转运日志、网箱库存、死亡记录和负责人签字 |
-| `cp_feed_bait_and_feed_composition_records` | `growout_fattening_and_husbandry` | feed, fresh bait, formulated feed, additives, feeding losses | feed invoice, feed log, bait purchase, bait species log, formulation sheet, feeding record | feed or bait type, supplier, species, mass, dry/wet/as-fed basis, moisture, feeding date, cage or lot, uneaten feed, additive or medication, marine ingredient disclosure | 称重单、供应方声明、投喂系统记录和养殖日志 | kg, %, dose, date | 每批饲料交付和投喂期 | 完整养成或育肥周期 | each cage, tank, site, and feed supplier | 按批次和基准汇总饲料或饵料质量；只有在有水分或供应方证据时换算；归一化到可销售产出 | 发票、饲料声明、投喂日志、配方表和库存核对 |
-| `cp_water_energy_vessel_cage_and_site_records` | `growout_fattening_and_husbandry`; `stock_capture_hatchery_transfer_and_stocking` | water, oxygen, electricity, fuel, vessel service, cage materials, site service | meter log, fuel invoice, vessel log, oxygen log, cage maintenance log, net cleaning log, service invoice | electricity, fuel, oxygen, water, vessel hours, distance, cage, net, anchor, float, cleaning, maintenance, allocation driver, site and batch | 计量记录、发票、船舶日志和维护记录 | kWh, L, MJ, kg, m3, item, m, h, tonne-km | 每月和每次重大作业 | 完整报告期或周期 | farm site, vessel, cage, tank, hatchery, or delivery route | 共享记录按直接计量、作业日志、生物量-时间、网箱-时间或声明物理驱动因子分配 | 计量读数、发票、服务日志、分配工作表和相关校准记录 |
-| `cp_mortality_residue_and_escape_records` | `stock_capture_hatchery_transfer_and_stocking`; `growout_fattening_and_husbandry`; `harvest_live_holding_chilling_and_packout` | mortalities, rejected stock, residue, uneaten feed, sludge, escapes, wastewater | mortality log, escape report, residue log, wastewater record, disposal note | date, species, count, mass, cause, cage or tank, fate, disposal route, recovery route, escape count, corrective action, receiving environment | 日常养殖记录、事故报告、废物票据和处理记录 | kg, item, m3, date | 每次事件和每月核对 | 完整报告期或周期 | cage, tank, transfer route, harvest area, packhouse, or waste route | 按去向汇总和分类；核对种群平衡和产品质量；归一化到参考输出 | 死亡记录、废物转运单、逃逸事件文件、处理记录和主管复核 |
-| `cp_harvest_product_packout_records` | `growout_fattening_and_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, grading, product form, marketable output | harvest log, grading sheet, packout record, sales note, scale ticket | harvest date, species, cage or tank, live mass, product form, count, size grade, bleeding or gutting status, chilled or live state, rejected mass, marketable mass, destination | 校准秤、分级记录、销售记录和包装场核对 | kg, item, grade, date | 每次收获和包装批次 | 完整报告期或周期 | harvest site, live-holding unit, packhouse, or dispatch gate | 收获生物量加采购量减剔除和残余物，与可销售产出核对；全部流归一化到 1 kg 参考产品 | 秤校准、收获单、包装记录、发运记录和销售核对 |
-| `cp_packaging_ice_chilling_and_dispatch_records` | `harvest_live_holding_chilling_and_packout` | packaging, ice, live holding, chilling, washing, refrigerant service | packaging invoice, ice log, temperature log, water meter, oxygen log, refrigerant service record, dispatch sheet | packaging material, item count, tare, ice mass, oxygen, water, electricity, refrigerant service, temperature, holding time, lot, destination | 发票、计量表、温度记录和发运记录 | kg, item, m3, kWh, deg C, h | 每个包装批次和每月核对 | 收获、暂养、包装和发运期间 | packhouse, live-holding unit, cold room, dispatch gate | 按实测 lot、包装件数、产品质量、暂养时长或温控区域分配到产品批次 | 发票、温度日志、校准记录、发运单和操作员复核 |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics | 承运文件、车辆日志、计量记录和发运核对 | kg, km, tonne-km, L, kWh, h, deg C | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | 承运发票、路线记录、温度日志和发运签字 |
+| `cp_stock_origin_capture_transfer_and_stocking_records` | `stock_capture_hatchery_transfer_and_stocking`; `growout_fattening_and_husbandry` | biological stock, capture-based stock, transfer, accepted stocking | hatchery record, supplier invoice, capture log, permit, transfer log, stocking log, mortality log | species, origin, capture area, permit, supplier, life stage, count, mean mass, total mass, transfer route, stocking date, cage or tank, accepted count, accepted mass, transfer mortality | 批次记录与网箱或池槽库存核对。来源种群加转入量减死亡和剔除量，与已接受投放生物量核对；归一化到可销售产出 | kg, item, date, permit id | 每次投放事件 | 完整报告期或生产周期 | hatchery, supplier, capture vessel, transfer route, cage, tank, or farm site | 每 1 kg 参考流 | 供应方文件、许可、转运日志、网箱库存、死亡记录和负责人签字 |
+| `cp_feed_bait_and_feed_composition_records` | `growout_fattening_and_husbandry` | feed, fresh bait, formulated feed, additives, feeding losses | feed invoice, feed log, bait purchase, bait species log, formulation sheet, feeding record | feed or bait type, supplier, species, mass, dry/wet/as-fed basis, moisture, feeding date, cage or lot, uneaten feed, additive or medication, marine ingredient disclosure | 称重单、供应方声明、投喂系统记录和养殖日志。按批次和基准汇总饲料或饵料质量；只有在有水分或供应方证据时换算；归一化到可销售产出 | kg, %, dose, date | 每批饲料交付和投喂期 | 完整养成或育肥周期 | each cage, tank, site, and feed supplier | 每 1 kg 参考流 | 发票、饲料声明、投喂日志、配方表和库存核对 |
+| `cp_water_energy_vessel_cage_and_site_records` | `growout_fattening_and_husbandry`; `stock_capture_hatchery_transfer_and_stocking` | water, oxygen, electricity, fuel, vessel service, cage materials, site service | meter log, fuel invoice, vessel log, oxygen log, cage maintenance log, net cleaning log, service invoice | electricity, fuel, oxygen, water, vessel hours, distance, cage, net, anchor, float, cleaning, maintenance, allocation driver, site and batch | 计量记录、发票、船舶日志和维护记录。共享记录按直接计量、作业日志、生物量-时间、网箱-时间或声明物理驱动因子分配 | kWh, L, MJ, kg, m3, item, m, h, tonne-km | 每月和每次重大作业 | 完整报告期或周期 | farm site, vessel, cage, tank, hatchery, or delivery route | 每 1 kg 参考流 | 计量读数、发票、服务日志、分配工作表和相关校准记录 |
+| `cp_mortality_residue_and_escape_records` | `stock_capture_hatchery_transfer_and_stocking`; `growout_fattening_and_husbandry`; `harvest_live_holding_chilling_and_packout` | mortalities, rejected stock, residue, uneaten feed, sludge, escapes, wastewater | mortality log, escape report, residue log, wastewater record, disposal note | date, species, count, mass, cause, cage or tank, fate, disposal route, recovery route, escape count, corrective action, receiving environment | 日常养殖记录、事故报告、废物票据和处理记录。按去向汇总和分类；核对种群平衡和产品质量；归一化到参考输出 | kg, item, m3, date | 每次事件和每月核对 | 完整报告期或周期 | cage, tank, transfer route, harvest area, packhouse, or waste route | 每 1 kg 参考流 | 死亡记录、废物转运单、逃逸事件文件、处理记录和主管复核 |
+| `cp_harvest_product_packout_records` | `growout_fattening_and_husbandry`; `harvest_live_holding_chilling_and_packout` | harvest biomass, grading, product form, marketable output | harvest log, grading sheet, packout record, sales note, scale ticket | harvest date, species, cage or tank, live mass, product form, count, size grade, bleeding or gutting status, chilled or live state, rejected mass, marketable mass, destination | 校准秤、分级记录、销售记录和包装场核对。收获生物量加采购量减剔除和残余物，与可销售产出核对；全部流归一化到 1 kg 参考产品 | kg, item, grade, date | 每次收获和包装批次 | 完整报告期或周期 | harvest site, live-holding unit, packhouse, or dispatch gate | 每 1 kg 参考流 | 秤校准、收获单、包装记录、发运记录和销售核对 |
+| `cp_packaging_ice_chilling_and_dispatch_records` | `harvest_live_holding_chilling_and_packout` | packaging, ice, live holding, chilling, washing, refrigerant service | packaging invoice, ice log, temperature log, water meter, oxygen log, refrigerant service record, dispatch sheet | packaging material, item count, tare, ice mass, oxygen, water, electricity, refrigerant service, temperature, holding time, lot, destination | 发票、计量表、温度记录和发运记录。按实测 lot、包装件数、产品质量、暂养时长或温控区域分配到产品批次 | kg, item, m3, kWh, deg C, h | 每个包装批次和每月核对 | 收获、暂养、包装和发运期间 | packhouse, live-holding unit, cold room, dispatch gate | 每 1 kg 参考流 | 发票、温度日志、校准记录、发运单和操作员复核 |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, live or chilled delivery condition | delivery note, transport invoice, fuel record, route plan, temperature or live-holding log | origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics | 承运文件、车辆日志、计量记录和发运核对。计算 tonne-km，并按装载质量、距离、温控区域和相关返程物流分配燃料或服务 | kg, km, tonne-km, L, kWh, h, deg C | 每条交付路线 | 声明范围内的交付期间 | delivery route, vehicle, vessel, or carrier | 每 1 kg 参考流 | 承运发票、路线记录、温度日志和发运签字 |
 
 ### Calculation Rules
 
@@ -525,6 +555,8 @@ sync_with: pcr.en-US.md
 | `feed_or_bait_conversion_disclosure` | feed and bait rows | feed or bait ratio = feed or bait mass on declared basis / live biomass gain or marketable output；没有换算证据时不得混用干基、湿基、活体或解冻基准 | feed or bait mass, moisture or basis, biomass gain, marketable output | declared feed or bait ratio and basis | `asc-feed-standard-2026`, `fao-capture-based-aquaculture-2008` |
 | `product_form_yield` | harvested and packed product | marketable product mass = harvested mass - rejected mass - bleed, gutting, drainage, ice, tare, and handling losses according to declared product basis | harvest mass, rejected mass, product-form records, packout records | marketable live, fresh, or chilled mass | `codex-cxc-52-2003` |
 | `delivery_tonne_kilometres` | delivered reference product | tonne-km = delivered product mass in tonnes x one-way or contract-declared route distance；按装载占比分配温控或活体暂养投入 | delivered mass, distance, route, load factor, temperature or live-holding condition | tonne-km and delivered product inventory | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### Data Quality Requirements
 

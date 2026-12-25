@@ -33,11 +33,11 @@ Frozen sheep meat, edible or inedible offal as reference products, rendered prod
 | How much | 1 kg net conforming product at factory gate |
 | How well | Meets the declared species, cut, bone status, temperature, hygiene, quality grade, and packaging specification |
 | How long or cycle | At factory-gate release; the declared chilled holding time is reported, but no default shelf life is imposed |
-| reference_flow_link | The net mass of conforming fresh or chilled sheep meat required to provide the declared product function; packaging is excluded from product mass and recorded separately |
+| reference_flow_link | `fresh_chilled_sheep_meat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of sheep, fresh or chilled `f77c69e0-fe2f-421a-9f33-23b4a09bd9ba` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Frozen sheep meat, edible or inedible offal as reference products, rendered prod
 | Required qualifiers | sheep species confirmation; product cut or carcass form; bone-in or boneless status; fresh or chilled state; product temperature at release; net product mass; edible specification and grade; slaughter and cutting sites; production period; chilled holding time; packaging configuration; allocation method; co-product dispositions; wastewater route |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The net mass of conforming fresh or chilled sheep meat required to provide the declared product function; packaging is excluded from product mass and recorded separately
 
 ## 4. Measurement and Unit Rules
 
@@ -102,13 +104,15 @@ The foreground starts when live sheep are accepted at the slaughterhouse gate an
 
 Live sheep cross the foreground gate after acceptance and are linked to supplier and upstream husbandry records.
 
+Source basis — per receiving batch.
+
 - Selected flow: Live sheep for slaughter
 - Flow property / unit: Mass / kg live mass
 - Amount rule: Calibrated accepted live mass for the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -117,13 +121,15 @@ Live sheep cross the foreground gate after acceptance and are linked to supplier
 
 Water supplied for animal watering and lairage cleaning is metered for this stage only.
 
+Source basis — per kg rested sheep transferred.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or allocated lairage water use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg rested sheep transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -132,13 +138,15 @@ Water supplied for animal watering and lairage cleaning is metered for this stag
 
 Electricity for unloading equipment, ventilation, lighting, and stage pumps is recorded separately.
 
+Source basis — per kg rested sheep transferred.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered use or documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg rested sheep transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`; `eu-pef-2021`
@@ -147,13 +155,15 @@ Electricity for unloading equipment, ventilation, lighting, and stage pumps is r
 
 Diesel is conditional on directly operated diesel equipment or a site generator and is absent only with documented evidence.
 
+Source basis — per kg rested sheep transferred.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass or volume / kg or L
 - Amount rule: Metered or inventory-reconciled diesel consumed by this stage when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg rested sheep transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -170,13 +180,15 @@ Diesel is conditional on directly operated diesel equipment or a site generator 
 
 Accepted sheep released from lairage retain the receiving batch identity and are weighed or reconciled by count and live mass.
 
+Source basis — per receiving batch.
+
 - Selected flow: Rested live sheep for slaughter
 - Flow property / unit: Mass / kg live mass
 - Amount rule: Measured or reconciled live mass transferred to slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -187,13 +199,15 @@ Accepted sheep released from lairage retain the receiving batch identity and are
 
 Collected sheep manure is weighed separately from wash water and assigned its actual recovery or treatment destination.
 
+Source basis — per kg rested sheep transferred.
+
 - Selected flow: Sheep manure from lairage
 - Flow property / unit: Mass / kg
 - Amount rule: Measured collected manure sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg rested sheep transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -202,13 +216,15 @@ Collected sheep manure is weighed separately from wash water and assigned its ac
 
 Wash water leaving lairage is measured independently and transferred to the declared wastewater route.
 
+Source basis — per kg rested sheep transferred.
+
 - Selected flow: Sheep-lairage wash water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or water-balance result for lairage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg rested sheep transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -217,13 +233,15 @@ Wash water leaving lairage is measured independently and transferred to the decl
 
 An animal rejected or dead before slaughter is weighed as a distinct waste flow and linked to its legal disposition.
 
+Source basis — per receiving batch.
+
 - Selected flow: Dead sheep carcass waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass sent to the documented treatment route when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receiving batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -234,13 +252,15 @@ An animal rejected or dead before slaughter is weighed as a distinct waste flow 
 
 Direct fossil carbon dioxide is calculated only for diesel combusted in foreground equipment.
 
+Source basis — per kg rested sheep transferred.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from reconciled diesel use and the documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg rested sheep transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_animal_receiving_lairage`
 - Sources: `eu-pef-2021`
@@ -255,13 +275,15 @@ Direct fossil carbon dioxide is calculated only for diesel combusted in foregrou
 
 Rested sheep enter slaughter under the same batch identity used at receiving.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Rested live sheep for slaughter
 - Flow property / unit: Mass / kg live mass
 - Amount rule: Measured or reconciled mass received from lairage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -270,13 +292,15 @@ Rested sheep enter slaughter under the same batch identity used at receiving.
 
 Water used for slaughter and carcass dressing is metered separately from lairage and sanitation water.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or allocated slaughter-process water use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -285,13 +309,15 @@ Water used for slaughter and carcass dressing is metered separately from lairage
 
 Electricity for stunning, hoisting, dressing equipment, extraction, and pumps is recorded for slaughter only.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered use or documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`; `eu-pef-2021`
@@ -300,13 +326,15 @@ Electricity for stunning, hoisting, dressing equipment, extraction, and pumps is
 
 Purchased steam is conditional on the actual heat system and is recorded at the delivery meter without merging it with hot water or fuels.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass or energy / kg or MJ
 - Amount rule: Metered purchased steam used by slaughter when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -315,13 +343,15 @@ Purchased steam is conditional on the actual heat system and is recorded at the 
 
 Natural gas is conditional on direct site combustion for slaughter heat and is reconciled separately from LPG.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy or volume / MJ or m3
 - Amount rule: Metered slaughter-attributable gas use with declared calorific value when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -330,13 +360,15 @@ Natural gas is conditional on direct site combustion for slaughter heat and is r
 
 LPG is conditional on direct LPG-fired heating and is recorded independently from natural gas and steam.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-reconciled LPG consumed for slaughter heat when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -353,13 +385,15 @@ LPG is conditional on direct LPG-fired heating and is recorded independently fro
 
 The dressed carcass is weighed at the declared hot-carcass point before chilling.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Hot dressed sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Calibrated hot-carcass mass for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -368,13 +402,15 @@ The dressed carcass is weighed at the declared hot-carcass point before chilling
 
 Blood recovered as a saleable or usable output is weighed separately and its destination is documented.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Sheep blood
 - Flow property / unit: Mass / kg
 - Amount rule: Measured blood mass sent to the declared product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -383,13 +419,15 @@ Blood recovered as a saleable or usable output is weighed separately and its des
 
 Liver approved for edible use is weighed as its own co-product and is not part of the CPC 21115 reference mass.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Fresh sheep liver
 - Flow property / unit: Mass / kg
 - Amount rule: Measured approved liver mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `un-cpc-3-2025`; `ec-jrc-sa-bref-jrc135916`
@@ -398,13 +436,15 @@ Liver approved for edible use is weighed as its own co-product and is not part o
 
 Kidney approved for edible use is weighed independently from liver and heart.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Fresh sheep kidney
 - Flow property / unit: Mass / kg
 - Amount rule: Measured approved kidney mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `un-cpc-3-2025`; `ec-jrc-sa-bref-jrc135916`
@@ -413,13 +453,15 @@ Kidney approved for edible use is weighed independently from liver and heart.
 
 Heart approved for edible use is weighed independently from other anatomical outputs.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Fresh sheep heart
 - Flow property / unit: Mass / kg
 - Amount rule: Measured approved heart mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `un-cpc-3-2025`; `ec-jrc-sa-bref-jrc135916`
@@ -428,13 +470,15 @@ Heart approved for edible use is weighed independently from other anatomical out
 
 Removed sheepskin is weighed before preservation or transfer and its actual destination is retained.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Raw sheepskin
 - Flow property / unit: Mass / kg
 - Amount rule: Measured raw sheepskin mass transferred from dressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -443,13 +487,15 @@ Removed sheepskin is weighed before preservation or transfer and its actual dest
 
 Fat removed during dressing is weighed separately from meat, blood, skin, and condemned tissue.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Sheep adipose tissue from dressing
 - Flow property / unit: Mass / kg
 - Amount rule: Measured fat mass sent to the declared product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -460,13 +506,15 @@ Fat removed during dressing is weighed separately from meat, blood, skin, and co
 
 Rumen content is weighed or mass-balanced as one distinct organic waste stream with its treatment route recorded.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Sheep rumen content
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or mass-balanced rumen content sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -475,13 +523,15 @@ Rumen content is weighed or mass-balanced as one distinct organic waste stream w
 
 Condemned lung is weighed separately and linked to its controlled treatment route.
 
+Source basis — per slaughter batch.
+
 - Selected flow: Condemned sheep lung
 - Flow property / unit: Mass / kg
 - Amount rule: Measured condemned lung mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per slaughter batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -490,13 +540,15 @@ Condemned lung is weighed separately and linked to its controlled treatment rout
 
 Process wastewater from slaughter and dressing is measured independently from lairage and cutting wastewater.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Sheep-slaughter process wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or slaughter-stage water-balance result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -507,13 +559,15 @@ Process wastewater from slaughter and dressing is measured independently from la
 
 Direct fossil carbon dioxide from slaughter-attributable natural-gas combustion is calculated independently.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from reconciled natural-gas use and documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `eu-pef-2021`
@@ -522,13 +576,15 @@ Direct fossil carbon dioxide from slaughter-attributable natural-gas combustion 
 
 Direct fossil carbon dioxide from slaughter-attributable LPG combustion is calculated separately from natural gas.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from reconciled LPG use and documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_dressing`
 - Sources: `eu-pef-2021`
@@ -543,13 +599,15 @@ Direct fossil carbon dioxide from slaughter-attributable LPG combustion is calcu
 
 Hot carcasses enter chilling with batch, mass, and time records preserved.
 
+Source basis — per chilling batch.
+
 - Selected flow: Hot dressed sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hot-carcass mass received from dressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per chilling batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_chilling`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -558,13 +616,15 @@ Hot carcasses enter chilling with batch, mass, and time records preserved.
 
 Electricity for refrigeration, fans, controls, and chilling-room operation is recorded for this stage only.
 
+Source basis — per kg chilled carcass.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered use or documented refrigeration-load allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_chilling`
 - Sources: `ec-jrc-sa-bref-jrc135916`; `eu-pef-2021`
@@ -573,13 +633,15 @@ Electricity for refrigeration, fans, controls, and chilling-room operation is re
 
 Ammonia refrigerant is conditional on an R-717 system and is reconciled from charge, purchase, recovery, and service records.
 
+Source basis — per kg chilled carcass.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: Net R-717 make-up supplied to the carcass-chilling system when applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carcass_chilling`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -596,13 +658,15 @@ Ammonia refrigerant is conditional on an R-717 system and is reconciled from cha
 
 The carcass is weighed after the declared chilling period and linked to temperature records.
 
+Source basis — per chilling batch.
+
 - Selected flow: Chilled sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Calibrated chilled-carcass mass released from chilling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per chilling batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_chilling`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -613,13 +677,15 @@ The carcass is weighed after the declared chilling period and linked to temperat
 
 Condensate collected from the carcass-chilling area is measured separately from other wastewater.
 
+Source basis — per kg chilled carcass.
+
 - Selected flow: Carcass-chilling condensate
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or collected condensate volume transferred to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_carcass_chilling`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -630,13 +696,15 @@ Condensate collected from the carcass-chilling area is measured separately from 
 
 Direct ammonia refrigerant loss is calculated from the carcass-chilling refrigerant balance.
 
+Source basis — per kg chilled carcass.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-717 loss assigned to carcass chilling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carcass_chilling`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -651,13 +719,15 @@ Direct ammonia refrigerant loss is calculated from the carcass-chilling refriger
 
 Chilled carcasses entering cutting retain the chilling batch identity and measured mass.
 
+Source basis — per cutting batch.
+
 - Selected flow: Chilled sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured chilled-carcass mass received for cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -666,13 +736,15 @@ Chilled carcasses entering cutting retain the chilling batch identity and measur
 
 Water directly used in cutting-area operations is metered separately from sanitation water.
 
+Source basis — per kg packaged meat.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or allocated cutting-stage water use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -681,13 +753,15 @@ Water directly used in cutting-area operations is metered separately from sanita
 
 Electricity for cutting, deboning, conveyors, vacuum equipment, and packaging is recorded for this stage.
 
+Source basis — per kg packaged meat.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered use or documented equipment-based allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`; `eu-pef-2021`
@@ -696,13 +770,15 @@ Electricity for cutting, deboning, conveyors, vacuum equipment, and packaging is
 
 Corrugated paperboard used for the declared product is recorded independently from plastic film.
 
+Source basis — per kg packaged meat.
+
 - Selected flow: Corrugated paperboard meat carton
 - Flow property / unit: Mass / kg
 - Amount rule: Measured carton mass issued minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`; `eu-pef-2021`
@@ -711,13 +787,15 @@ Corrugated paperboard used for the declared product is recorded independently fr
 
 Low-density polyethylene film is recorded as one specific packaging material and not combined with paperboard.
 
+Source basis — per kg packaged meat.
+
 - Selected flow: Low-density polyethylene meat-packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Measured film mass issued minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`; `eu-pef-2021`
@@ -734,13 +812,15 @@ Low-density polyethylene film is recorded as one specific packaging material and
 
 Conforming packaged meat is weighed before factory-gate chilled storage and excludes packaging mass.
 
+Source basis — per cutting batch.
+
 - Selected flow: Packaged fresh or chilled sheep meat
 - Flow property / unit: Mass / kg net meat
 - Amount rule: Measured net conforming meat mass transferred to chilled storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `un-cpc-3-2025`; `ec-jrc-sa-bref-jrc135916`
@@ -749,13 +829,15 @@ Conforming packaged meat is weighed before factory-gate chilled storage and excl
 
 Edible trimming routed to another product is weighed separately from the declared reference cut.
 
+Source basis — per cutting batch.
+
 - Selected flow: Edible sheep-meat trimming
 - Flow property / unit: Mass / kg
 - Amount rule: Measured edible trimming mass sent to the declared product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -764,13 +846,15 @@ Edible trimming routed to another product is weighed separately from the declare
 
 Bone removed during cutting is weighed as its own output and assigned its actual destination.
 
+Source basis — per cutting batch.
+
 - Selected flow: Sheep bone from cutting
 - Flow property / unit: Mass / kg
 - Amount rule: Measured bone mass sent to the declared product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -779,13 +863,15 @@ Bone removed during cutting is weighed as its own output and assigned its actual
 
 Fat removed during cutting is weighed separately from edible trimming and bone.
 
+Source basis — per cutting batch.
+
 - Selected flow: Sheep adipose tissue from cutting
 - Flow property / unit: Mass / kg
 - Amount rule: Measured fat mass sent to the declared product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -796,13 +882,15 @@ Fat removed during cutting is weighed separately from edible trimming and bone.
 
 Wastewater leaving cutting is measured independently from slaughter and sanitation wastewater.
 
+Source basis — per kg packaged meat.
+
 - Selected flow: Sheep-meat cutting wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or cutting-stage water-balance result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -811,13 +899,15 @@ Wastewater leaving cutting is measured independently from slaughter and sanitati
 
 Rejected meat leaving cutting is weighed separately from edible trimming and linked to its treatment route.
 
+Source basis — per cutting batch.
+
 - Selected flow: Rejected fresh sheep meat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected meat mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cutting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -826,13 +916,15 @@ Rejected meat leaving cutting is weighed separately from edible trimming and lin
 
 Damaged or unused corrugated cartons discarded during packaging are weighed separately from plastic waste.
 
+Source basis — per kg packaged meat.
+
 - Selected flow: Waste corrugated paperboard meat carton
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded corrugated-carton mass sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -841,13 +933,15 @@ Damaged or unused corrugated cartons discarded during packaging are weighed sepa
 
 Discarded low-density polyethylene film is weighed independently from paperboard waste.
 
+Source basis — per kg packaged meat.
+
 - Selected flow: Waste low-density polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded LDPE-film mass sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -864,13 +958,15 @@ Discarded low-density polyethylene film is weighed independently from paperboard
 
 Packaged meat enters chilled storage with net mass, packaging, time, and temperature records linked.
 
+Source basis — per storage release batch.
+
 - Selected flow: Packaged fresh or chilled sheep meat
 - Flow property / unit: Mass / kg net meat
 - Amount rule: Measured net conforming meat mass received from cutting or carcass release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per storage release batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilled_storage`
 - Sources: `un-cpc-3-2025`; `ec-jrc-sa-bref-jrc135916`
@@ -884,7 +980,7 @@ Electricity for cold rooms, fans, controls, and product handling is recorded sep
 - Amount rule: Submetered use or time-and-load allocation for factory-gate chilled storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilled_storage`
@@ -899,7 +995,7 @@ Ammonia refrigerant is conditional on an R-717 storage system and is reconciled 
 - Amount rule: Net R-717 make-up assigned to chilled storage when applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilled_storage`
@@ -917,12 +1013,14 @@ Ammonia refrigerant is conditional on an R-717 storage system and is reconciled 
 
 This is net conforming sheep meat released at the factory gate in the declared fresh or chilled state.
 
+Output measurement — 1 kg net reference output.
+
 - Selected flow: Meat of sheep, fresh or chilled `f77c69e0-fe2f-421a-9f33-23b4a09bd9ba`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net reference output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming fresh or chilled sheep meat
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -938,7 +1036,7 @@ Product rejected during storage or release is weighed and linked to its actual t
 - Amount rule: Measured rejected chilled-meat mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilled_storage`
@@ -955,7 +1053,7 @@ Direct ammonia refrigerant loss is calculated from storage-specific charge and s
 - Amount rule: Calculated unrecovered R-717 loss assigned to chilled storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilled_storage`
@@ -976,7 +1074,7 @@ Water used for cleaning and disinfection is metered separately from production-s
 - Amount rule: Metered sanitation water use for the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -991,7 +1089,7 @@ Electricity for cleaning systems, screening, pumping, aeration, and sludge handl
 - Amount rule: Submetered use or documented equipment-based allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1006,7 +1104,7 @@ Purchased hot water is conditional on external supply and is kept separate from 
 - Amount rule: Metered purchased hot water with supply and return temperatures when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1021,7 +1119,7 @@ Formulated sodium hydroxide cleaner is recorded by product mass and active conce
 - Amount rule: Measured issued cleaner mass minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1036,7 +1134,7 @@ Formulated peracetic acid disinfectant is recorded independently from caustic cl
 - Amount rule: Measured issued disinfectant mass minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1048,13 +1146,15 @@ Formulated peracetic acid disinfectant is recorded independently from caustic cl
 
 Lairage wash water enters the actual on-site treatment or transfer route as its own wastewater stream.
 
+Source basis — per treatment period.
+
 - Selected flow: Sheep-lairage wash water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured lairage wastewater received
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per treatment period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -1063,13 +1163,15 @@ Lairage wash water enters the actual on-site treatment or transfer route as its 
 
 Slaughter wastewater enters treatment as a distinct stream and is not merged in the inventory with lairage wastewater.
 
+Source basis — per treatment period.
+
 - Selected flow: Sheep-slaughter process wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured slaughter wastewater received
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per treatment period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -1078,13 +1180,15 @@ Slaughter wastewater enters treatment as a distinct stream and is not merged in 
 
 Carcass-chilling condensate is recorded separately when routed to wastewater handling.
 
+Source basis — per treatment period.
+
 - Selected flow: Carcass-chilling condensate
 - Flow property / unit: Volume / m3
 - Amount rule: Measured chilling condensate received when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per treatment period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -1093,13 +1197,15 @@ Carcass-chilling condensate is recorded separately when routed to wastewater han
 
 Cutting wastewater enters treatment as its own measured stream.
 
+Source basis — per treatment period.
+
 - Selected flow: Sheep-meat cutting wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured cutting wastewater received when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per treatment period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
 - Sources: `ec-jrc-sa-bref-jrc135916`
@@ -1121,7 +1227,7 @@ Treated effluent transferred to off-site treatment is measured as one specific w
 - Amount rule: Metered treated effluent sent to the declared off-site route when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1136,7 +1242,7 @@ Screened solids from wastewater handling are weighed separately from treatment s
 - Amount rule: Measured screenings mass sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1151,7 +1257,7 @@ Dewatered sludge is weighed independently from screenings and linked to moisture
 - Amount rule: Measured sludge mass with dry-matter content and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1168,7 +1274,7 @@ COD is reported as a separate direct water emission only for the monitored final
 - Amount rule: Calculated from measured final-effluent volume and representative COD concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1183,7 +1289,7 @@ Total nitrogen is reported independently from COD and phosphorus for the monitor
 - Amount rule: Calculated from measured final-effluent volume and representative total-nitrogen concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1198,7 +1304,7 @@ Total phosphorus is reported as its own monitored direct water emission.
 - Amount rule: Calculated from measured final-effluent volume and representative total-phosphorus concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1221,12 +1327,12 @@ Total phosphorus is reported as its own monitored direct water emission.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_animal_receiving_lairage` | `animal_receiving_lairage` | live sheep, water, electricity, diesel, rested sheep, manure, wastewater, carcass waste, diesel CO2 | receiving and batch records, meters, fuel logs, scales, waste records | batch_id; supplier; species; accepted_live_kg; rejected_live_kg; rested_live_kg; water_m3; electricity_kWh; diesel_quantity; manure_kg; wash_water_m3; dead_carcass_kg; destination | Link calibrated weighbridge or count-to-mass records, stage meters, inventory movements, and waste documents by batch and period | kg; m3; kWh; L or kg | each batch; utilities by meter interval | justified representative production period or complete campaign, with gaps disclosed | every included receiving and lairage site | sum linked records and normalize to rested sheep and final reference output without double counting | scale and meter calibration; supplier and acceptance records; fuel reconciliation; waste transfer records |
-| `cp_slaughter_dressing` | `slaughter_dressing` | sheep input, water, electricity, steam, fuels, carcass, anatomical outputs, wastes, wastewater, combustion CO2 | slaughter batch, meter, scale, fuel, product, inspection, and waste records | batch_id; sheep_input_kg; water_m3; electricity_kWh; steam_kg; natural_gas_quantity; gas_calorific_value; lpg_kg; carcass_kg; blood_kg; liver_kg; kidney_kg; heart_kg; skin_kg; fat_kg; rumen_content_kg; condemned_lung_kg; wastewater_m3; destinations | Link every measured carrier and anatomical output to slaughter batch and inspection disposition | kg; m3; kWh; MJ | each batch; utilities by meter interval | justified representative production period or complete campaign, with gaps disclosed | every included slaughter and dressing site | reconcile input, carcass, each co-product, waste, wastewater, and allocation keys before normalization | scale and meter calibration; inspection records; product dispatch; fuel invoices; waste manifests |
-| `cp_carcass_chilling` | `carcass_chilling` | carcass input, electricity, R-717, chilled carcass, condensate, R-717 loss | batch, temperature, meter, refrigerant, service, scale, and condensate records | batch_id; hot_carcass_kg; chilled_carcass_kg; inlet_temperature; release_temperature; start_time; release_time; electricity_kWh; r717_charge_kg; r717_purchase_kg; r717_recovery_kg; condensate_m3 | Link carcass mass and time-temperature records to refrigeration meters and a closed refrigerant balance | kg; kWh; m3 | each batch; refrigerant by service event | justified representative production period or complete campaign, with gaps disclosed | every included carcass-chilling system | calculate chilling loss and unrecovered refrigerant only from reconciled records; normalize to chilled carcass | scale and temperature calibration; meter checks; service reports; refrigerant inventory reconciliation |
-| `cp_cutting_packaging` | `cutting_packaging` | carcass, water, electricity, carton, LDPE, packaged meat, trimming, bone, fat, wastewater, rejects, packaging wastes | cutting batch, BOM, meter, issue-return, scale, inspection, and waste records | batch_id; carcass_input_kg; water_m3; electricity_kWh; carton_input_kg; carton_return_kg; ldpe_input_kg; ldpe_return_kg; packaged_meat_kg; trimming_kg; bone_kg; fat_kg; wastewater_m3; rejected_meat_kg; carton_waste_kg; ldpe_waste_kg; destinations | Reconcile cut yields, packaging issues and returns, meters, and disposition-specific outputs by batch | kg; m3; kWh | each batch; utilities by meter interval | justified representative production period or complete campaign, with gaps disclosed | every included cutting and packaging site | reconcile input mass to all product and waste outputs, then normalize to packaged net meat | scale and meter calibration; BOM and packaging specifications; inspection and dispatch records; waste manifests |
-| `cp_chilled_storage` | `chilled_storage` | packaged meat, electricity, R-717, reference output, reject, R-717 loss | storage batch, temperature, time, meter, scale, refrigerant, service, and release records | batch_id; input_meat_kg; output_meat_kg; rejected_kg; entry_temperature; release_temperature; storage_hours; electricity_kWh; r717_charge_kg; r717_purchase_kg; r717_recovery_kg | Link net product mass and time-temperature history to storage electricity and refrigerant records | kg; kWh; h | each release batch; refrigerant by service event | justified representative production period or complete campaign, with gaps disclosed | every included factory-gate chilled store | sum batch-specific records and normalize to net conforming reference output | scale, temperature, and meter calibration; release records; service reports; refrigerant reconciliation |
-| `cp_sanitation_wastewater` | `sanitation_wastewater` | water, electricity, hot water, cleaner, disinfectant, stage wastewater, effluent, screenings, sludge, water emissions | sanitation log, chemical issue-return, meters, laboratory, treatment, sludge, and transfer records | period_id; water_m3; electricity_kWh; hot_water_quantity; supply_temperature; return_temperature; sodium_hydroxide_product_kg; sodium_hydroxide_concentration; peracetic_product_kg; peracetic_concentration; lairage_wastewater_m3; slaughter_wastewater_m3; condensate_m3; cutting_wastewater_m3; offsite_effluent_m3; screenings_kg; sludge_kg; sludge_dry_matter; discharge_m3; cod_concentration; total_n_concentration; total_p_concentration | Reconcile chemical use and stage water flows; pair accredited or controlled sampling with final-discharge volume | kg; m3; kWh; MJ | each cleaning cycle or meter interval; emissions by sampling plan | justified representative production period or complete campaign, with gaps disclosed | every included sanitation and wastewater system | preserve stage wastewater identities; calculate each direct water emission separately from discharge volume and concentration | meter calibration; chemical inventory; sampling plan; laboratory QA; treatment log; waste and off-site transfer records |
+| `cp_animal_receiving_lairage` | `animal_receiving_lairage` | live sheep, water, electricity, diesel, rested sheep, manure, wastewater, carcass waste, diesel CO2 | receiving and batch records, meters, fuel logs, scales, waste records | batch_id; supplier; species; accepted_live_kg; rejected_live_kg; rested_live_kg; water_m3; electricity_kWh; diesel_quantity; manure_kg; wash_water_m3; dead_carcass_kg; destination | Link calibrated weighbridge or count-to-mass records, stage meters, inventory movements, and waste documents by batch and period. sum linked records and normalize to rested sheep and final reference output without double counting | kg; m3; kWh; L or kg | each batch; utilities by meter interval | justified representative production period or complete campaign, with gaps disclosed | every included receiving and lairage site | per 1 kg reference flow | scale and meter calibration; supplier and acceptance records; fuel reconciliation; waste transfer records |
+| `cp_slaughter_dressing` | `slaughter_dressing` | sheep input, water, electricity, steam, fuels, carcass, anatomical outputs, wastes, wastewater, combustion CO2 | slaughter batch, meter, scale, fuel, product, inspection, and waste records | batch_id; sheep_input_kg; water_m3; electricity_kWh; steam_kg; natural_gas_quantity; gas_calorific_value; lpg_kg; carcass_kg; blood_kg; liver_kg; kidney_kg; heart_kg; skin_kg; fat_kg; rumen_content_kg; condemned_lung_kg; wastewater_m3; destinations | Link every measured carrier and anatomical output to slaughter batch and inspection disposition. reconcile input, carcass, each co-product, waste, wastewater, and allocation keys before normalization | kg; m3; kWh; MJ | each batch; utilities by meter interval | justified representative production period or complete campaign, with gaps disclosed | every included slaughter and dressing site | per 1 kg reference flow | scale and meter calibration; inspection records; product dispatch; fuel invoices; waste manifests |
+| `cp_carcass_chilling` | `carcass_chilling` | carcass input, electricity, R-717, chilled carcass, condensate, R-717 loss | batch, temperature, meter, refrigerant, service, scale, and condensate records | batch_id; hot_carcass_kg; chilled_carcass_kg; inlet_temperature; release_temperature; start_time; release_time; electricity_kWh; r717_charge_kg; r717_purchase_kg; r717_recovery_kg; condensate_m3 | Link carcass mass and time-temperature records to refrigeration meters and a closed refrigerant balance. calculate chilling loss and unrecovered refrigerant only from reconciled records; normalize to chilled carcass | kg; kWh; m3 | each batch; refrigerant by service event | justified representative production period or complete campaign, with gaps disclosed | every included carcass-chilling system | per 1 kg reference flow | scale and temperature calibration; meter checks; service reports; refrigerant inventory reconciliation |
+| `cp_cutting_packaging` | `cutting_packaging` | carcass, water, electricity, carton, LDPE, packaged meat, trimming, bone, fat, wastewater, rejects, packaging wastes | cutting batch, BOM, meter, issue-return, scale, inspection, and waste records | batch_id; carcass_input_kg; water_m3; electricity_kWh; carton_input_kg; carton_return_kg; ldpe_input_kg; ldpe_return_kg; packaged_meat_kg; trimming_kg; bone_kg; fat_kg; wastewater_m3; rejected_meat_kg; carton_waste_kg; ldpe_waste_kg; destinations | Reconcile cut yields, packaging issues and returns, meters, and disposition-specific outputs by batch. reconcile input mass to all product and waste outputs, then normalize to packaged net meat | kg; m3; kWh | each batch; utilities by meter interval | justified representative production period or complete campaign, with gaps disclosed | every included cutting and packaging site | per 1 kg reference flow | scale and meter calibration; BOM and packaging specifications; inspection and dispatch records; waste manifests |
+| `cp_chilled_storage` | `chilled_storage` | packaged meat, electricity, R-717, reference output, reject, R-717 loss | storage batch, temperature, time, meter, scale, refrigerant, service, and release records | batch_id; input_meat_kg; output_meat_kg; rejected_kg; entry_temperature; release_temperature; storage_hours; electricity_kWh; r717_charge_kg; r717_purchase_kg; r717_recovery_kg | Link net product mass and time-temperature history to storage electricity and refrigerant records. sum batch-specific records and normalize to net conforming reference output | kg; kWh; h | each release batch; refrigerant by service event | justified representative production period or complete campaign, with gaps disclosed | every included factory-gate chilled store | per 1 kg reference flow | scale, temperature, and meter calibration; release records; service reports; refrigerant reconciliation |
+| `cp_sanitation_wastewater` | `sanitation_wastewater` | water, electricity, hot water, cleaner, disinfectant, stage wastewater, effluent, screenings, sludge, water emissions | sanitation log, chemical issue-return, meters, laboratory, treatment, sludge, and transfer records | period_id; water_m3; electricity_kWh; hot_water_quantity; supply_temperature; return_temperature; sodium_hydroxide_product_kg; sodium_hydroxide_concentration; peracetic_product_kg; peracetic_concentration; lairage_wastewater_m3; slaughter_wastewater_m3; condensate_m3; cutting_wastewater_m3; offsite_effluent_m3; screenings_kg; sludge_kg; sludge_dry_matter; discharge_m3; cod_concentration; total_n_concentration; total_p_concentration | Reconcile chemical use and stage water flows; pair accredited or controlled sampling with final-discharge volume. preserve stage wastewater identities; calculate each direct water emission separately from discharge volume and concentration | kg; m3; kWh; MJ | each cleaning cycle or meter interval; emissions by sampling plan | justified representative production period or complete campaign, with gaps disclosed | every included sanitation and wastewater system | per 1 kg reference flow | meter calibration; chemical inventory; sampling plan; laboratory QA; treatment log; waste and off-site transfer records |
 
 ### Calculation Rules
 
@@ -1238,6 +1344,7 @@ Total phosphorus is reported as its own monitored direct water emission.
 | `calc_refrigerant_loss` | R-717 systems | Calculate unrecovered loss from opening stock, purchases, additions, recovery, transfers, and closing stock; assign by system records or documented load. | refrigerant inventory and service fields | kg R-717 to air and make-up input | `ec-jrc-sa-bref-jrc135916` |
 | `calc_water_emission` | direct final wastewater discharge | For each pollutant, multiply representative final-effluent concentration by the matched discharge volume, apply unit conversion, and do not sum different substances. | discharge volume; COD, total N, or total P concentration | kg of the named emission to water | `ec-jrc-sa-bref-jrc135916` |
 | `calc_allocation` | multi-output process | Apply the declared allocation hierarchy and key to reconciled shared burdens; retain pre-allocation totals, output quantities, prices if used, and allocated shares. | shared inventory; output masses; causal parameter or prices | inventory assigned to the reference product | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

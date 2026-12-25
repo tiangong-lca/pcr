@@ -37,11 +37,11 @@ Inventory authoring follows `atomic_flows:v1`: every energy carrier, utility, ma
 | How much | 1 kg net powder as delivered in the declared 25 kg lined sack |
 | How well | Ground/powdered seed only; moisture <= 8.0% w/w; total ash <= 3.0% dry basis; acid-insoluble ash <= 0.5% dry basis; water-insoluble ash <= 1.5% dry basis; volatile oil >= 5.0 ml/100 g dry basis; no live insects; particle-size contract declared |
 | How long or cycle | One released production lot; on-site holding through factory-gate dispatch only |
-| reference_flow_link | rf_ground_nutmeg_powder |
+| reference_flow_link | `reference_ground_nutmeg_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Nutmeg, mace, cardamoms, processed `55268cb7-f7b1-4d34-9c53-cc3f158b52d8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Inventory authoring follows `atomic_flows:v1`: every energy carrier, utility, ma
 | Required qualifiers | `species=Myristica_fragrans_Houtt`; `product_form=ground_powdered_seed`; `microbial_reduction=saturated_steam_continuous`; `post_treatment_drying=electric_hot_air`; `package=25_kg_kraft_sack_with_ldpe_liner`; `moisture_wet_basis_percent`; `particle_size_spec`; `kernel_origin`; `production_geography`; `reference_period` |
 
 The Tiangong reference flow is classification-broad. It is usable here only with every required qualifier above. A dataset missing `species` or `product_form`, or representing a weighted mean across nutmeg, mace, cardamom, whole seed, broken seed or powder, is non-conforming.
+
+Product and gate — rf_ground_nutmeg_powder
 
 ## 4. Measurement and Unit Rules
 
@@ -121,7 +123,7 @@ Record only dried whole shelled *Myristica fragrans* kernels; mace and cardamom 
 - Amount rule: Measured net kernel input corrected for beginning and ending inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed reference powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
@@ -140,6 +142,8 @@ Record only dried whole shelled *Myristica fragrans* kernels; mace and cardamom 
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg cleaned whole kernels.
+
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
 - Flow property / unit: Energy / kWh
@@ -151,8 +155,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered electricity for intake conveyor, aspirator, sorter, magnets and dust collection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cleaned whole kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `meter_calibration; equipment_runtime_log; allocation_workpaper`
@@ -178,6 +182,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per receiving-cleaning lot.
+
 - Flow name: Cleaned whole nutmeg kernels, Myristica fragrans
 - Selected flow: Cleaned whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -189,8 +195,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured kernels released to steam treatment after inventory correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving-cleaning lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `scale_calibration; inspection_release; batch_reconciliation`
@@ -201,6 +207,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Rejected nutmeg kernels (`rejected_nutmeg_kernel_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg cleaned whole kernels.
 
 - Flow name: Rejected nutmeg kernels
 - Selected flow: Rejected nutmeg kernels
@@ -213,8 +221,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed mouldy, insect-damaged or otherwise rejected kernels sent to declared waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cleaned whole kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `waste_scale_record; rejection_log; destination_receipt`
@@ -232,6 +240,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg dried kernel input.
+
 - Flow name: Plant debris separated from nutmeg kernels
 - Selected flow: Plant debris separated from nutmeg kernels
 - Flow property / unit: Mass / kg
@@ -243,8 +253,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed stems, leaves and other plant debris sent to declared waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dried kernel input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `foreign_matter_log; waste_scale_record; destination_receipt`
@@ -253,6 +263,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Separated stones (`stone_foreign_matter_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg dried kernel input.
 
 - Flow name: Stones separated from nutmeg kernels
 - Selected flow: Stones separated from nutmeg kernels
@@ -265,8 +277,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed stones sent to declared waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dried kernel input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `foreign_matter_log; waste_scale_record; destination_receipt`
@@ -275,6 +287,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Separated metal foreign matter (`metal_foreign_matter_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg dried kernel input.
 
 - Flow name: Metal foreign matter separated from nutmeg kernels
 - Selected flow: Metal foreign matter separated from nutmeg kernels
@@ -287,8 +301,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed ferrous and non-ferrous metal pieces sent to declared waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dried kernel input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `foreign_matter_log; magnet_cleaning_log; metal_detector_reject_log; waste_scale_record; destination_receipt`
@@ -297,6 +311,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Captured intake nutmeg dust (`receiving_captured_nutmeg_dust_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg cleaned whole kernels.
 
 - Flow name: Captured nutmeg dust from receiving and cleaning
 - Selected flow: Captured nutmeg dust from receiving and cleaning
@@ -309,8 +325,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed dust removed from aspiration and filters and transferred as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cleaned whole kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `filter_change_log; waste_scale_record; destination_receipt`
@@ -321,6 +337,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### PM10 released from receiving and cleaning (`receiving_pm10_air`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg cleaned whole kernels.
 
 - Flow name: Particulate matter, aerodynamic diameter < 10 um, to air
 - Selected flow: Particulate matter, aerodynamic diameter < 10 um, to air
@@ -333,8 +351,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: `pm10_kg = measured_concentration_kg_per_m3 * exhaust_volume_m3`, after documented control
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cleaned whole kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `sampling_report; airflow_calibration; dust_collector_log; detection_limit`
@@ -358,6 +376,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per steam-treatment campaign.
+
 - Flow name: Cleaned whole nutmeg kernels, Myristica fragrans
 - Selected flow: Cleaned whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -369,8 +389,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured mass charged to the continuous steam system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per steam-treatment campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `scale_calibration; campaign_log; lot_linkage`
@@ -379,6 +399,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Purchased saturated steam (`purchased_saturated_steam_input`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg steam-treated kernels.
 
 - Flow name: Saturated steam, purchased, at facility
 - Selected flow: Saturated steam, purchased, at facility
@@ -391,8 +413,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered steam delivered to the treatment chamber, corrected for condensate return when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg steam-treated kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `steam_meter_calibration; pressure_temperature_log; condensate_return_record`
@@ -410,6 +432,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg steam-treated kernels.
+
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
 - Flow property / unit: Energy / kWh
@@ -421,8 +445,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered electricity for conveyors, vacuum, controls, fans and auxiliaries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg steam-treated kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `meter_calibration; equipment_runtime_log; allocation_workpaper`
@@ -448,6 +472,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per steam-treatment campaign.
+
 - Flow name: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Selected flow: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -459,8 +485,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured mass leaving treatment with moisture, time and temperature linked to campaign record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per steam-treatment campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `validated_process_record; time_temperature_log; moisture_test; batch_reconciliation`
@@ -471,6 +497,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Steam-treatment condensate wastewater (`steam_condensate_wastewater`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg steam-treated kernels.
 
 - Flow name: Steam-treatment condensate wastewater
 - Selected flow: Steam-treatment condensate wastewater
@@ -483,8 +511,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered or mass-balance-calculated condensate collected for sewer or off-site treatment; do not merge with sanitation wastewater
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg steam-treated kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `drain_meter_record; steam_balance; transfer_receipt`
@@ -510,6 +538,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per dryer lot.
+
 - Flow name: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Selected flow: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -521,8 +551,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured wet-kernel mass charged to the dryer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per dryer lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `scale_calibration; moisture_test; lot_linkage`
@@ -531,6 +561,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Electric dryer and fan electricity (`electric_dryer_electricity`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg dried cooled kernels.
 
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
@@ -543,8 +575,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered electricity for electric heaters, circulation fans, exhaust fans, conveyors and cooling fans
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dried cooled kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `meter_calibration; dryer_runtime_log; temperature_log`
@@ -570,6 +602,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per dryer lot.
+
 - Flow name: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Selected flow: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -581,8 +615,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured released mass after moisture and temperature acceptance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per dryer lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `scale_calibration; moisture_test; release_record; batch_reconciliation`
@@ -596,6 +630,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg dried cooled kernels.
+
 - Flow name: Water, vapour, to air
 - Selected flow: Water, vapour, to air
 - Flow property / unit: Mass / kg
@@ -607,8 +643,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: `water_vapour_kg = wet_kernel_water_kg - dried_kernel_water_kg - collected_liquid_water_kg`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dried cooled kernels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `paired_moisture_tests; calibrated_scales; water_balance`
@@ -633,6 +669,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per milling lot.
+
 - Flow name: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Selected flow: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -644,8 +682,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured kernel mass charged to milling after inventory correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per milling lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `scale_calibration; lot_linkage; moisture_test`
@@ -654,6 +692,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Milling, sieving and dust-control electricity (`grinding_sieving_electricity`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg conforming loose powder.
 
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
@@ -666,8 +706,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered electricity for hammer mill, sieve, conveyor, magnet, metal detector and dust collector
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming loose powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `meter_calibration; equipment_runtime_log; production_log`
@@ -693,6 +733,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per milling lot.
+
 - Flow name: Ground nutmeg powder, Myristica fragrans, loose
 - Selected flow: Ground nutmeg powder, Myristica fragrans, loose
 - Flow property / unit: Mass / kg
@@ -704,8 +746,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured powder passing the declared sieve and metal-control release criteria
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per milling lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `scale_calibration; sieve_test; metal_detector_check; laboratory_release`
@@ -716,6 +758,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Off-spec ground nutmeg powder (`offspec_ground_nutmeg_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg conforming loose powder.
 
 - Flow name: Off-spec ground nutmeg powder
 - Selected flow: Off-spec ground nutmeg powder
@@ -728,8 +772,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed off-spec powder sent to waste; documented internal rework is excluded from net waste and retained as an internal loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming loose powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `nonconformance_record; waste_scale_record; destination_receipt; rework_log`
@@ -747,6 +791,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg conforming loose powder.
+
 - Flow name: Captured nutmeg dust from milling and sieving
 - Selected flow: Captured nutmeg dust from milling and sieving
 - Flow property / unit: Mass / kg
@@ -758,8 +804,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed dust removed from filters and transferred as waste; do not merge with off-spec powder
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming loose powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `filter_change_log; waste_scale_record; destination_receipt`
@@ -770,6 +816,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### PM10 released from milling and sieving (`milling_pm10_air`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg conforming loose powder.
 
 - Flow name: Particulate matter, aerodynamic diameter < 10 um, to air
 - Selected flow: Particulate matter, aerodynamic diameter < 10 um, to air
@@ -782,8 +830,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: `pm10_kg = measured_concentration_kg_per_m3 * exhaust_volume_m3`, after documented control
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming loose powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `sampling_report; airflow_calibration; dust_collector_log; detection_limit`
@@ -807,6 +855,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per packing lot.
+
 - Flow name: Ground nutmeg powder, Myristica fragrans, loose
 - Selected flow: Ground nutmeg powder, Myristica fragrans, loose
 - Flow property / unit: Mass / kg
@@ -818,8 +868,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Measured loose powder issued to packing after inventory correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing`
 - Quality evidence: `scale_calibration; lot_linkage; inventory_reconciliation`
@@ -840,7 +890,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: `kraft_paper_kg = conforming_sack_count * verified_kraft_mass_per_sack_kg + attributable_kraft_scrap_kg`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed reference powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -870,7 +920,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: `ldpe_kg = conforming_liner_count * verified_ldpe_mass_per_liner_kg + attributable_ldpe_scrap_kg`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed reference powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -900,7 +950,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered electricity for filler, checkweigher, sealer, conveyor and metal detector
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed reference powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing`
@@ -927,6 +977,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Output measurement — Fixed reference amount of 1 kg net conforming packed powder.
+
 - Flow name: Nutmeg, mace, cardamoms, processed
 - Selected flow: Nutmeg, mace, cardamoms, processed `55268cb7-f7b1-4d34-9c53-cc3f158b52d8`
 - Flow property / unit: Mass / kg
@@ -935,10 +987,10 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Flow type: `product`
 - Measurement basis: `net_reference_mass`
 - Unit: kg
-- Amount rule: Fixed reference amount of 1 kg net conforming packed powder
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg packed reference powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packing`
@@ -962,7 +1014,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed kraft-paper scrap sent to declared recycling or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed reference powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing`
@@ -984,7 +1036,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed LDPE scrap sent to declared recycling or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed reference powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing`
@@ -1014,7 +1066,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered or runtime-allocated electricity for dedicated industrial vacuum cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed reference powder supported by sanitation interval
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_sanitation`
@@ -1054,7 +1106,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Weighed dry product residue and dust removed during routine sanitation and sent to declared waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed reference powder supported by sanitation interval
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_sanitation`
@@ -1083,6 +1135,8 @@ This process is gated. It is included only for a documented contamination or cor
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per documented cleaning event, then allocated only to attributable production.
+
 - Flow name: Water, potable, at facility
 - Selected flow: Water, potable, at facility
 - Flow property / unit: Mass / kg
@@ -1094,8 +1148,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered minimum water used in the controlled event
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per documented cleaning event, then allocated only to attributable production
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `water_meter_record; sanitation_authorization; event_log`
@@ -1113,6 +1167,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per documented cleaning event, then allocated only to attributable production.
+
 - Flow name: Ethanol, food-contact disinfectant, active ingredient
 - Selected flow: Ethanol, food-contact disinfectant, active ingredient
 - Flow property / unit: Mass / kg
@@ -1124,8 +1180,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Issued disinfectant solution mass multiplied by measured or certificate active-ethanol fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per documented cleaning event, then allocated only to attributable production
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `chemical_issue_record; supplier_certificate; formulation_record; event_log`
@@ -1143,6 +1199,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per documented cleaning event, then allocated only to attributable production.
+
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
 - Flow property / unit: Energy / kWh
@@ -1154,8 +1212,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered or runtime-allocated electricity for ventilation and complete post-cleaning drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per documented cleaning event, then allocated only to attributable production
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `meter_or_rated_load_record; drying_verification; restart_authorization`
@@ -1175,6 +1233,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per documented cleaning event, then allocated only to attributable production.
+
 - Flow name: Controlled-cleaning wastewater containing ethanol residues
 - Selected flow: Controlled-cleaning wastewater containing ethanol residues
 - Flow property / unit: Mass / kg
@@ -1186,8 +1246,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: Metered or event water-balance wastewater transferred to sewer or off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per documented cleaning event, then allocated only to attributable production
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `drain_meter_record; event_water_balance; transfer_or_discharge_record`
@@ -1198,6 +1258,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Ethanol released to air during controlled cleaning (`controlled_cleaning_ethanol_air`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per documented cleaning event, then allocated only to attributable production.
 
 - Flow name: Ethanol, to air
 - Selected flow: Ethanol, to air
@@ -1210,8 +1272,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount rule: `ethanol_to_air_kg = ethanol_input_kg - ethanol_in_wastewater_kg - ethanol_in_collected_residue_kg`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per documented cleaning event, then allocated only to attributable production
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `chemical_issue_record; wastewater_test_or_balance; event_mass_balance`
@@ -1234,13 +1296,13 @@ The following protocol machine fields are canonical and identical in both langua
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_cleaning` | `receiving_cleaning` | `all_atomic_cards` | `batch_meter_waste_emission_records` | `lot_id; species; kernel_form; input_mass_kg; input_moisture_percent; output_mass_kg; rejected_kernel_mass_kg; plant_debris_mass_kg; stone_mass_kg; metal_mass_kg; captured_dust_mass_kg; electricity_kwh; pm10_concentration_kg_per_m3; exhaust_volume_m3; inventory_change_kg` | `calibrated_weighing; calibrated_metering; representative_sampling; direct_waste_weighing; substance_specific_emission_measurement` | `kg; kWh; percent_wet_basis; kg_per_m3; m3` | `each_lot_and_meter_interval` | `all_represented_lots_and_operating_modes` | `reporting_facility_receiving_and_cleaning_equipment` | `inventory_correct_each_atomic_flow_then_normalize_to_cleaned_kernel_output_and_reference_product` | `scale_calibration; meter_calibration; sampling_report; lot_traceability; mass_balance; destination_receipt` |
-| `cp_steam_decontamination` | `steam_decontamination` | `all_atomic_cards` | `campaign_meter_process_validation_records` | `campaign_id; kernel_input_kg; steam_input_kg; condensate_return_kg; electricity_kwh; treatment_time_s; treatment_temperature_c; pressure_kpa; wet_kernel_output_kg; output_moisture_percent; condensate_wastewater_kg` | `calibrated_weighing; steam_metering; electricity_metering; continuous_time_temperature_logging; wastewater_metering_or_balance` | `kg; kWh; s; degC; kPa; percent_wet_basis` | `each_campaign_and_meter_interval` | `all_represented_treatment_campaigns` | `reporting_facility_continuous_steam_system` | `campaign_reconcile_then_normalize_to_steam_treated_kernel_output_and_reference_product` | `validation_study; sensor_calibration; steam_meter_calibration; time_temperature_record; water_balance; lot_traceability` |
-| `cp_electric_drying_cooling` | `electric_drying_cooling` | `all_atomic_cards` | `dryer_batch_meter_laboratory_records` | `dryer_lot_id; wet_kernel_input_kg; input_moisture_percent; electricity_kwh; dryer_time_h; dryer_temperature_c; dried_kernel_output_kg; output_moisture_percent; output_temperature_c; collected_liquid_water_kg` | `calibrated_weighing; electricity_metering; continuous_temperature_logging; validated_moisture_test; water_mass_balance` | `kg; kWh; h; degC; percent_wet_basis` | `each_dryer_lot_and_meter_interval` | `all_represented_dryer_lots` | `reporting_facility_electric_dryer_and_ambient_cooler` | `paired_moisture_mass_balance_then_normalize_to_dried_cooled_kernel_output_and_reference_product` | `scale_calibration; meter_calibration; moisture_method; temperature_log; release_record; water_balance` |
-| `cp_grinding_sieving` | `grinding_sieving` | `all_atomic_cards` | `mill_batch_meter_quality_waste_emission_records` | `mill_lot_id; kernel_input_kg; electricity_kwh; sieve_spec; powder_output_kg; offspec_waste_kg; captured_dust_kg; pm10_concentration_kg_per_m3; exhaust_volume_m3; rework_kg; inventory_change_kg` | `calibrated_weighing; electricity_metering; sieve_test; direct_waste_weighing; substance_specific_emission_measurement` | `kg; kWh; kg_per_m3; m3` | `each_mill_lot_and_meter_interval` | `all_represented_milling_lots_and_particle_sizes` | `reporting_facility_mill_sieve_metal_control_and_dust_collector` | `exclude_internal_rework_from_net_exchange_totals_reconcile_atomic_flows_then_normalize_to_conforming_loose_powder` | `scale_calibration; meter_calibration; sieve_test; metal_detector_check; sampling_report; mass_balance` |
-| `cp_packing` | `packing` | `all_atomic_cards` | `packing_batch_bom_meter_quality_waste_records` | `packing_lot_id; loose_powder_input_kg; conforming_sack_count; rejected_sack_count; net_powder_output_kg; kraft_mass_per_sack_kg; ldpe_mass_per_liner_kg; kraft_scrap_kg; ldpe_scrap_kg; electricity_kwh; moisture_percent; volatile_oil_ml_per_100g_dry; particle_size_result` | `calibrated_weighing; verified_component_mass; packaging_issue_reconciliation; electricity_metering; validated_laboratory_test` | `kg; count; kWh; percent_wet_basis; ml_per_100g_dry` | `each_packing_lot_and_meter_interval` | `all_represented_packing_lots` | `reporting_facility_25kg_lined_sack_line` | `component_specific_packaging_balance_and_net_product_normalization_to_1kg_reference_product` | `scale_calibration; packaging_bom; component_mass_check; meter_calibration; laboratory_release; lot_traceability` |
-| `cp_dry_sanitation` | `dry_sanitation` | `all_atomic_cards` | `sanitation_runtime_waste_records` | `sanitation_event_id; start_time; end_time; supported_lot_ids; vacuum_runtime_h; vacuum_power_kw; electricity_kwh; collected_residue_kg; waste_destination` | `sanitation_log; meter_or_runtime_power_calculation; direct_residue_weighing` | `h; kW; kWh; kg` | `each_sanitation_event` | `all_routine_events_supporting_represented_lots` | `post_treatment_dry_hygiene_area` | `allocate_only_to_supported_lots_by_recorded_output_mass_never_to_unrelated_production` | `sanitation_verification; equipment_record; waste_scale_record; destination_receipt; lot_linkage` |
-| `cp_controlled_wet_cleaning` | `controlled_wet_cleaning` | `all_atomic_cards` | `corrective_event_water_chemical_energy_waste_emission_records` | `event_id; trigger; attributable_lot_ids; water_input_kg; disinfectant_solution_kg; ethanol_fraction; electricity_kwh; wastewater_kg; wastewater_ethanol_kg; collected_residue_ethanol_kg; drying_verification; restart_authorization` | `event_authorization; water_metering; chemical_issue_reconciliation; electricity_metering_or_runtime_calculation; wastewater_metering_or_balance; ethanol_mass_balance` | `kg; fraction; kWh` | `each_gated_corrective_event` | `only_documented_events_attributable_to_represented_production` | `controlled_cleaning_area_and_affected_equipment` | `event_specific_atomic_balance_allocate_only_to_attributable_lots_no_probability_weighting` | `corrective_action_record; meter_calibration; supplier_certificate; drying_verification; environmental_result; restart_authorization; event_mass_balance` |
+| `cp_receiving_cleaning` | `receiving_cleaning` | `all_atomic_cards` | `batch_meter_waste_emission_records` | `lot_id; species; kernel_form; input_mass_kg; input_moisture_percent; output_mass_kg; rejected_kernel_mass_kg; plant_debris_mass_kg; stone_mass_kg; metal_mass_kg; captured_dust_mass_kg; electricity_kwh; pm10_concentration_kg_per_m3; exhaust_volume_m3; inventory_change_kg` | `calibrated_weighing; calibrated_metering; representative_sampling; direct_waste_weighing; substance_specific_emission_measurement`. `inventory_correct_each_atomic_flow_then_normalize_to_cleaned_kernel_output_and_reference_product` | `kg; kWh; percent_wet_basis; kg_per_m3; m3` | `each_lot_and_meter_interval` | `all_represented_lots_and_operating_modes` | `reporting_facility_receiving_and_cleaning_equipment` | per 1 kg reference flow | `scale_calibration; meter_calibration; sampling_report; lot_traceability; mass_balance; destination_receipt` |
+| `cp_steam_decontamination` | `steam_decontamination` | `all_atomic_cards` | `campaign_meter_process_validation_records` | `campaign_id; kernel_input_kg; steam_input_kg; condensate_return_kg; electricity_kwh; treatment_time_s; treatment_temperature_c; pressure_kpa; wet_kernel_output_kg; output_moisture_percent; condensate_wastewater_kg` | `calibrated_weighing; steam_metering; electricity_metering; continuous_time_temperature_logging; wastewater_metering_or_balance`. `campaign_reconcile_then_normalize_to_steam_treated_kernel_output_and_reference_product` | `kg; kWh; s; degC; kPa; percent_wet_basis` | `each_campaign_and_meter_interval` | `all_represented_treatment_campaigns` | `reporting_facility_continuous_steam_system` | per 1 kg reference flow | `validation_study; sensor_calibration; steam_meter_calibration; time_temperature_record; water_balance; lot_traceability` |
+| `cp_electric_drying_cooling` | `electric_drying_cooling` | `all_atomic_cards` | `dryer_batch_meter_laboratory_records` | `dryer_lot_id; wet_kernel_input_kg; input_moisture_percent; electricity_kwh; dryer_time_h; dryer_temperature_c; dried_kernel_output_kg; output_moisture_percent; output_temperature_c; collected_liquid_water_kg` | `calibrated_weighing; electricity_metering; continuous_temperature_logging; validated_moisture_test; water_mass_balance`. `paired_moisture_mass_balance_then_normalize_to_dried_cooled_kernel_output_and_reference_product` | `kg; kWh; h; degC; percent_wet_basis` | `each_dryer_lot_and_meter_interval` | `all_represented_dryer_lots` | `reporting_facility_electric_dryer_and_ambient_cooler` | per 1 kg reference flow | `scale_calibration; meter_calibration; moisture_method; temperature_log; release_record; water_balance` |
+| `cp_grinding_sieving` | `grinding_sieving` | `all_atomic_cards` | `mill_batch_meter_quality_waste_emission_records` | `mill_lot_id; kernel_input_kg; electricity_kwh; sieve_spec; powder_output_kg; offspec_waste_kg; captured_dust_kg; pm10_concentration_kg_per_m3; exhaust_volume_m3; rework_kg; inventory_change_kg` | `calibrated_weighing; electricity_metering; sieve_test; direct_waste_weighing; substance_specific_emission_measurement`. `exclude_internal_rework_from_net_exchange_totals_reconcile_atomic_flows_then_normalize_to_conforming_loose_powder` | `kg; kWh; kg_per_m3; m3` | `each_mill_lot_and_meter_interval` | `all_represented_milling_lots_and_particle_sizes` | `reporting_facility_mill_sieve_metal_control_and_dust_collector` | per 1 kg reference flow | `scale_calibration; meter_calibration; sieve_test; metal_detector_check; sampling_report; mass_balance` |
+| `cp_packing` | `packing` | `all_atomic_cards` | `packing_batch_bom_meter_quality_waste_records` | `packing_lot_id; loose_powder_input_kg; conforming_sack_count; rejected_sack_count; net_powder_output_kg; kraft_mass_per_sack_kg; ldpe_mass_per_liner_kg; kraft_scrap_kg; ldpe_scrap_kg; electricity_kwh; moisture_percent; volatile_oil_ml_per_100g_dry; particle_size_result` | `calibrated_weighing; verified_component_mass; packaging_issue_reconciliation; electricity_metering; validated_laboratory_test`. `component_specific_packaging_balance_and_net_product_normalization_to_1kg_reference_product` | `kg; count; kWh; percent_wet_basis; ml_per_100g_dry` | `each_packing_lot_and_meter_interval` | `all_represented_packing_lots` | `reporting_facility_25kg_lined_sack_line` | per 1 kg reference flow | `scale_calibration; packaging_bom; component_mass_check; meter_calibration; laboratory_release; lot_traceability` |
+| `cp_dry_sanitation` | `dry_sanitation` | `all_atomic_cards` | `sanitation_runtime_waste_records` | `sanitation_event_id; start_time; end_time; supported_lot_ids; vacuum_runtime_h; vacuum_power_kw; electricity_kwh; collected_residue_kg; waste_destination` | `sanitation_log; meter_or_runtime_power_calculation; direct_residue_weighing`. `allocate_only_to_supported_lots_by_recorded_output_mass_never_to_unrelated_production` | `h; kW; kWh; kg` | `each_sanitation_event` | `all_routine_events_supporting_represented_lots` | `post_treatment_dry_hygiene_area` | per 1 kg reference flow | `sanitation_verification; equipment_record; waste_scale_record; destination_receipt; lot_linkage` |
+| `cp_controlled_wet_cleaning` | `controlled_wet_cleaning` | `all_atomic_cards` | `corrective_event_water_chemical_energy_waste_emission_records` | `event_id; trigger; attributable_lot_ids; water_input_kg; disinfectant_solution_kg; ethanol_fraction; electricity_kwh; wastewater_kg; wastewater_ethanol_kg; collected_residue_ethanol_kg; drying_verification; restart_authorization` | `event_authorization; water_metering; chemical_issue_reconciliation; electricity_metering_or_runtime_calculation; wastewater_metering_or_balance; ethanol_mass_balance`. `event_specific_atomic_balance_allocate_only_to_attributable_lots_no_probability_weighting` | `kg; fraction; kWh` | `each_gated_corrective_event` | `only_documented_events_attributable_to_represented_production` | `controlled_cleaning_area_and_affected_equipment` | per 1 kg reference flow | `corrective_action_record; meter_calibration; supplier_certificate; drying_verification; environmental_result; restart_authorization; event_mass_balance` |
 
 ### Calculation Rules
 
@@ -1254,6 +1316,7 @@ The following protocol machine fields are canonical and identical in both langua
 | `calc_packaging_components` | Kraft paper and LDPE | `component_input_kg = conforming_component_count * verified_component_mass_kg + attributable_component_scrap_kg` | `component_count; verified_component_mass_kg; component_scrap_kg` | `kraft_paper_input_kg_or_ldpe_input_kg` | `mass-balance-identity` |
 | `calc_shared_electricity` | Shared electricity meter | `allocated_kwh = shared_meter_kwh * equipment_runtime_h * measured_or_rated_load_kw / sum_all_supported_equipment_runtime_load` | `shared_meter_kwh; runtime_h; measured_or_rated_load_kw` | `process_electricity_kwh` |  |
 | `calc_ethanol_to_air` | Controlled wet cleaning | `ethanol_to_air_kg = ethanol_input_kg - ethanol_in_wastewater_kg - ethanol_in_collected_residue_kg` | `ethanol_input_kg; ethanol_in_wastewater_kg; ethanol_in_collected_residue_kg` | `controlled_cleaning_ethanol_air_kg` | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

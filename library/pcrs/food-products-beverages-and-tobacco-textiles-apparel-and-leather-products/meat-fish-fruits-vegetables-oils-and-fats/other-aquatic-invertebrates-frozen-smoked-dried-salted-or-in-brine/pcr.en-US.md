@@ -35,11 +35,13 @@ Fish, crustaceans, molluscs, aquatic mammals, terrestrial invertebrates, and pro
 | How much | 1 kg of conforming product on the route-specific net-mass basis below |
 | How well | Product meets the declared organism identity, intended-use class, preservation route, moisture or salt condition, temperature where relevant, and acceptance specification |
 | How long or cycle | One production lot at facility gate; no storage-service duration is included unless separately declared |
-| reference_flow_link | One-to-one with the exact generic Tiangong CPC 21269 product flow and the selected mutually exclusive terminal route |
+| reference_flow_link | `frozen_reference_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg conforming product, excluding packaging |
+| Reference amount | 1 |
 | Reference product flow | Other aquatic invertebrates, frozen, smoked, dried, salted or in brine `026ea2a8-cdc9-469d-9eb5-10a7d33efab6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,10 @@ Fish, crustaceans, molluscs, aquatic mammals, terrestrial invertebrates, and pro
 | Required qualifiers | organism or taxonomic identity; preservation route; edible, feed, bait, research, or technical intended use; product acceptance specification; net-mass method; moisture content or dry-matter basis where relevant; salt content or brine salinity where relevant; glaze fraction and deglazed mass for frozen product where applicable; drained mass and retained-brine treatment for product in brine; temperature at gate where relevant; packaging inclusion |
 
 For frozen product, the 1 kg reference amount is deglazed net product mass and glaze water is inventoried separately. For smoked or dried product it is as-sold net product mass with moisture declared. For salted product it is as-sold net product mass with moisture and salt content declared. For product in brine it is drained product mass; supplied brine is reported separately. Another commercial mass convention may be disclosed only with measured conversion to this reference basis.
+
+Product and gate — One-to-one with the exact generic Tiangong CPC 21269 product flow and the selected mutually exclusive terminal route
+
+Quantity basis — 1 kg conforming product, excluding packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +105,15 @@ For frozen product, the 1 kg reference amount is deglazed net product mass and g
 
 Record the actual received material under its own product identity; do not label it with the CPC 21269 reference flow unless it is already a purchased preserved intermediate.
 
+Source basis — per kg prepared material output.
+
 - Selected flow: Most specific raw or chilled other-aquatic-invertebrate product flow available
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipt mass accepted into the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation`
 - Sources: `unsd-cpc-3-0-21269`
@@ -114,13 +122,15 @@ Record the actual received material under its own product identity; do not label
 
 Record water crossing the facility boundary for washing, thawing, or preparation only when used.
 
+Source basis — per kg prepared material output.
+
 - Selected flow: Process water appropriate to the declared quality
 - Flow property / unit: Volume or mass / m3 or kg
 - Amount rule: Metered, batch-tank, or invoice-allocated use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation`
 - Sources: `codex-cxc-52-2003`
@@ -137,13 +147,15 @@ Record water crossing the facility boundary for washing, thawing, or preparation
 
 Calculate accepted prepared material from batch measurements before it enters the selected terminal route.
 
+Source basis — per kg prepared material output.
+
 - Selected flow: Prepared other-aquatic-invertebrate intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted prepared mass from the lot mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_preparation`
 - Sources: `codex-cxc-52-2003`
@@ -154,13 +166,15 @@ Calculate accepted prepared material from batch measurements before it enters th
 
 Record sorting rejects, trimmings, and other residues by actual management route; do not assume they are food co-products.
 
+Source basis — per kg prepared material output.
+
 - Selected flow: Most specific residue or waste flow available
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balance-derived quantity by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation`
 
@@ -176,13 +190,15 @@ Record sorting rejects, trimmings, and other residues by actual management route
 
 The prepared intermediate crosses into the selected freezing lot and is the material basis for route yield.
 
+Source basis — per kg deglazed frozen product output.
+
 - Selected flow: Prepared other-aquatic-invertebrate intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed prepared mass charged to the freezer lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg deglazed frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_route`
 
@@ -190,13 +206,15 @@ The prepared intermediate crosses into the selected freezing lot and is the mate
 
 Record electricity consumed by the included freezing route equipment and route-integrated handling.
 
+Source basis — per kg deglazed frozen product output.
+
 - Selected flow: Site electricity supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered freezer, cold-room, glazing, and route-integrated packing electricity allocated to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg deglazed frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_route`
 - Range: Provisional screening value used only when metered or invoice data are unavailable; replace when representative foreground data or reviewed route evidence becomes available
@@ -212,13 +230,15 @@ Record electricity consumed by the included freezing route equipment and route-i
 
 Record water applied as ice glaze separately from the deglazed reference product mass.
 
+Source basis — per kg deglazed frozen product output.
+
 - Selected flow: Water of the declared quality
 - Flow property / unit: Mass / kg
 - Amount rule: Measured glaze water applied, conditional on glazing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg deglazed frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_route`
 - Sources: `codex-cxc-52-2003`
@@ -227,13 +247,15 @@ Record water applied as ice glaze separately from the deglazed reference product
 
 Record packaging that crosses the facility boundary with the frozen product without adding it to reference mass.
 
+Source basis — per kg deglazed frozen product output.
+
 - Selected flow: Actual primary and secondary packaging materials by material type
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued packaging mass attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg deglazed frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_route`
 
@@ -249,12 +271,16 @@ Record packaging that crosses the facility boundary with the frozen product with
 
 This output realizes the reference flow only for the declared `frozen` route and deglazed mass convention.
 
+Measurement basis — 1 kg deglazed conforming frozen product after conversion from measured gross and glaze masses.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Other aquatic invertebrates, frozen, smoked, dried, salted or in brine `026ea2a8-cdc9-469d-9eb5-10a7d33efab6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg deglazed conforming frozen product after conversion from measured gross and glaze masses
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_route`
@@ -266,13 +292,15 @@ This output realizes the reference flow only for the declared `frozen` route and
 
 Record wastewater and rejected material leaving the freezing route by their actual treatment destinations.
 
+Source basis — per kg deglazed frozen product output.
+
 - Selected flow: Wastewater and rejected-product flows by actual treatment destination
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Measured or mass-balance-derived quantity by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg deglazed frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_route`
 
@@ -282,13 +310,15 @@ Record wastewater and rejected material leaving the freezing route by their actu
 
 Record substance-specific refrigerant released from included equipment when a loss is demonstrated.
 
+Source basis — per kg deglazed frozen product output.
+
 - Selected flow: Refrigerant elementary flow matching the charged substance
 - Flow property / unit: Mass / kg
 - Amount rule: Measured recharge less documented recovery, allocated to the lot; include only for equipment within the boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg deglazed frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_route`
 
@@ -302,13 +332,15 @@ Record substance-specific refrigerant released from included equipment when a lo
 
 The prepared intermediate crosses into exactly one selected smoking or drying mode and anchors route yield.
 
+Source basis — per kg as-sold smoked or dried output.
+
 - Selected flow: Prepared other-aquatic-invertebrate intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed prepared mass charged to the selected route mode
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg as-sold smoked or dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking_drying_route`
 
@@ -316,13 +348,15 @@ The prepared intermediate crosses into exactly one selected smoking or drying mo
 
 Record each energy carrier consumed by the selected smoking or drying equipment and route-integrated handling.
 
+Source basis — per kg as-sold smoked or dried output.
+
 - Selected flow: Actual electricity, fuel, or thermal-energy supplies recorded separately
 - Flow property / unit: Energy or mass / kWh, MJ, or kg
 - Amount rule: Metered or invoice-allocated energy for the selected `smoked` or `dried` mode
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg as-sold smoked or dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking_drying_route`
 - Range: Provisional screening energy used only when route-specific records are unavailable; replace when metered records or reviewed technology evidence becomes available
@@ -338,13 +372,15 @@ Record each energy carrier consumed by the selected smoking or drying equipment 
 
 Record smoke-generating material only for a `smoked` route with direct smoke generation inside the boundary.
 
+Source basis — per kg smoked output.
+
 - Selected flow: Actual wood or other smoke-generating material
 - Flow property / unit: Mass / kg
 - Amount rule: Measured consumption; include only when route mode is `smoked` and direct smoke generation occurs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg smoked output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking_drying_route`
 - Sources: `codex-cxc-52-2003`
@@ -353,13 +389,15 @@ Record smoke-generating material only for a `smoked` route with direct smoke gen
 
 Record packaging leaving with the smoked or dried product without adding it to reference mass.
 
+Source basis — per kg as-sold smoked or dried output.
+
 - Selected flow: Actual primary and secondary packaging materials by material type
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued packaging mass attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg as-sold smoked or dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking_drying_route`
 
@@ -380,7 +418,7 @@ This output realizes the reference flow only for the declared `smoked` or `dried
 - Amount rule: 1 kg as-sold conforming product with route mode and measured moisture declared
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking_drying_route`
@@ -392,13 +430,15 @@ This output realizes the reference flow only for the declared `smoked` or `dried
 
 Record route-specific solid and liquid residues separately by composition and destination where practicable.
 
+Source basis — per kg as-sold smoked or dried output.
+
 - Selected flow: Product rejects, ash, condensate, and wastewater flows by actual route and destination
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Measured or mass-balance-derived quantity by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg as-sold smoked or dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_smoking_drying_route`
 
@@ -408,13 +448,15 @@ Record route-specific solid and liquid residues separately by composition and de
 
 Record substance-specific emissions released directly by included combustion or smoke generation.
 
+Source basis — per kg as-sold smoked or dried output.
+
 - Selected flow: Substance-specific emissions to air from on-site combustion or smoke generation
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emissions or calculated fuel-specific emissions; omit only when no direct-emission source is inside the boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg as-sold smoked or dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_smoking_drying_route`
 
@@ -428,13 +470,15 @@ Record substance-specific emissions released directly by included combustion or 
 
 The prepared intermediate crosses into exactly one selected dry-salting or brining mode and anchors route yield.
 
+Source basis — per kg salted net product or drained brined output.
+
 - Selected flow: Prepared other-aquatic-invertebrate intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed prepared mass charged to the selected route mode
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg salted net product or drained brined output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_brining_route`
 
@@ -442,13 +486,15 @@ The prepared intermediate crosses into exactly one selected dry-salting or brini
 
 Record all salt charged directly or through prepared brine so product and spent-brine salt can be reconciled.
 
+Source basis — per kg salted net product or drained brined output.
+
 - Selected flow: Food-grade or declared non-food-grade salt matching intended use
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed salt charged directly or contained in prepared brine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg salted net product or drained brined output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_brining_route`
 - Sources: `codex-cxc-52-2003`
@@ -465,13 +511,15 @@ Record all salt charged directly or through prepared brine so product and spent-
 
 Record water used to prepare or replenish brine separately from the drained reference product mass.
 
+Source basis — per kg drained brined product output.
+
 - Selected flow: Water of the declared quality
 - Flow property / unit: Mass / kg
 - Amount rule: Measured water charged to make or replenish brine; include only for `in_brine` mode
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg drained brined product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_brining_route`
 - Sources: `codex-cxc-52-2003`
@@ -480,13 +528,15 @@ Record water used to prepare or replenish brine separately from the drained refe
 
 Record each energy carrier consumed by the selected salting or brining equipment and route-integrated handling.
 
+Source basis — per kg salted net product or drained brined output.
+
 - Selected flow: Actual electricity, fuel, or thermal-energy supplies recorded separately
 - Flow property / unit: Energy or mass / kWh, MJ, or kg
 - Amount rule: Metered or invoice-allocated energy for mixing, pumping, conditioning, cooling, and route-integrated packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg salted net product or drained brined output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_brining_route`
 
@@ -494,13 +544,15 @@ Record each energy carrier consumed by the selected salting or brining equipment
 
 Record packaging leaving with the salted or brined product without adding it to reference mass.
 
+Source basis — per kg salted net product or drained brined output.
+
 - Selected flow: Actual primary and secondary packaging materials by material type
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued packaging mass attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg salted net product or drained brined output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_brining_route`
 
@@ -521,7 +573,7 @@ This output realizes the reference flow only for the declared `salted` or `in_br
 - Amount rule: 1 kg conforming salted net product or drained brined product with moisture, salt condition, and retained-brine treatment declared
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_salting_brining_route`
@@ -533,13 +585,15 @@ This output realizes the reference flow only for the declared `salted` or `in_br
 
 Record spent brine, wastewater, and rejected material separately by composition and actual treatment destination.
 
+Source basis — per kg salted net product or drained brined output.
+
 - Selected flow: Spent brine, wastewater, and rejected-product flows by actual treatment destination
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Measured discharge or mass-balance-derived quantity by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg salted net product or drained brined output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_brining_route`
 
@@ -559,10 +613,10 @@ Record spent brine, wastewater, and rejected material separately by composition 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_preparation` | `receiving_preparation` | Received mass, preparation water, accepted intermediate, and residues | Batch records and measurements | lot_id; organism_identity; intended_use; input_mass; water_use; prepared_mass; residue_mass; destination | Calibrated scales, meters or tank records, and lot reconciliation | kg; m3 | Each lot, with utilities reconciled at least monthly | Declared representative production period including seasonal campaigns | All included receiving and preparation operations | Sum records by lot, reconcile mass, then divide by prepared output | Calibration records; invoices or meter logs; lot sheets; residue transfer records |
-| `cp_freezing_route` | `freezing_route` | Material, energy, glaze, packaging, output, wastes, and refrigerant | Batch, meter, invoice, and maintenance records | lot_id; prepared_mass; electricity; glaze_water; packaging_mass; gross_frozen_mass; glaze_mass; deglazed_mass; waste; refrigerant_charge; refrigerant_recovery | Lot weighing, submetering or allocation, packaging issue records, deglazing test, and refrigerant service balance | kg; kWh; m3 | Each lot; utilities and refrigerant reconciled over the declared period | Declared representative freezing period | All included freezing, glazing, cold holding, and route-integrated packing equipment | Convert output to deglazed mass, allocate shared utilities by documented causal driver, and normalize to 1 kg output | Scale and meter calibration; deglazing test; invoices; service records; lot reconciliation |
-| `cp_smoking_drying_route` | `smoking_drying_route` | Material, energy, smoke material, packaging, output, residues, and direct emissions | Batch, meter, recipe, fuel, and emissions records | lot_id; route_mode; prepared_mass; energy_by_carrier; smoke_material; packaging_mass; product_mass; moisture; waste_by_destination; emission_factor_or_measurement | Lot weighing, meters or invoices, recipe records, moisture test, and measured or factor-based emissions | kg; kWh; MJ | Each lot, with utilities reconciled over the declared period | Declared representative smoking or drying period | Only the selected smoking or drying equipment and route-integrated packing | Keep energy carriers separate, calculate direct emissions where applicable, and normalize to 1 kg as-sold output | Calibration; invoices; recipe and moisture tests; emissions method record; lot reconciliation |
-| `cp_salting_brining_route` | `salting_brining_route` | Material, salt, brine water, energy, packaging, output, spent brine, and rejects | Batch, recipe, meter, invoice, and product-test records | lot_id; route_mode; prepared_mass; salt_mass; brine_water; brine_salinity; energy_by_carrier; packaging_mass; gross_product_mass; drained_mass; moisture; product_salt; spent_brine; waste | Lot weighing, recipe sheets, salinity and moisture tests, meters, invoices, and draining protocol | kg; kWh; MJ | Each lot, with utilities reconciled over the declared period | Declared representative salting or brining period | Only the selected dry-salting or brining equipment and route-integrated packing | Reconcile salt and water, calculate drained product mass for brined output, and normalize to 1 kg route output | Scale and meter calibration; recipe sheets; salinity/moisture tests; draining record; lot reconciliation |
+| `cp_receiving_preparation` | `receiving_preparation` | Received mass, preparation water, accepted intermediate, and residues | Batch records and measurements | lot_id; organism_identity; intended_use; input_mass; water_use; prepared_mass; residue_mass; destination | Calibrated scales, meters or tank records, and lot reconciliation. Sum records by lot, reconcile mass, then divide by prepared output | kg; m3 | Each lot, with utilities reconciled at least monthly | Declared representative production period including seasonal campaigns | All included receiving and preparation operations | per 1 kg reference flow | Calibration records; invoices or meter logs; lot sheets; residue transfer records |
+| `cp_freezing_route` | `freezing_route` | Material, energy, glaze, packaging, output, wastes, and refrigerant | Batch, meter, invoice, and maintenance records | lot_id; prepared_mass; electricity; glaze_water; packaging_mass; gross_frozen_mass; glaze_mass; deglazed_mass; waste; refrigerant_charge; refrigerant_recovery | Lot weighing, submetering or allocation, packaging issue records, deglazing test, and refrigerant service balance. Convert output to deglazed mass, allocate shared utilities by documented causal driver, and normalize to 1 kg output | kg; kWh; m3 | Each lot; utilities and refrigerant reconciled over the declared period | Declared representative freezing period | All included freezing, glazing, cold holding, and route-integrated packing equipment | per 1 kg reference flow | Scale and meter calibration; deglazing test; invoices; service records; lot reconciliation |
+| `cp_smoking_drying_route` | `smoking_drying_route` | Material, energy, smoke material, packaging, output, residues, and direct emissions | Batch, meter, recipe, fuel, and emissions records | lot_id; route_mode; prepared_mass; energy_by_carrier; smoke_material; packaging_mass; product_mass; moisture; waste_by_destination; emission_factor_or_measurement | Lot weighing, meters or invoices, recipe records, moisture test, and measured or factor-based emissions. Keep energy carriers separate, calculate direct emissions where applicable, and normalize to 1 kg as-sold output | kg; kWh; MJ | Each lot, with utilities reconciled over the declared period | Declared representative smoking or drying period | Only the selected smoking or drying equipment and route-integrated packing | per 1 kg reference flow | Calibration; invoices; recipe and moisture tests; emissions method record; lot reconciliation |
+| `cp_salting_brining_route` | `salting_brining_route` | Material, salt, brine water, energy, packaging, output, spent brine, and rejects | Batch, recipe, meter, invoice, and product-test records | lot_id; route_mode; prepared_mass; salt_mass; brine_water; brine_salinity; energy_by_carrier; packaging_mass; gross_product_mass; drained_mass; moisture; product_salt; spent_brine; waste | Lot weighing, recipe sheets, salinity and moisture tests, meters, invoices, and draining protocol. Reconcile salt and water, calculate drained product mass for brined output, and normalize to 1 kg route output | kg; kWh; MJ | Each lot, with utilities reconciled over the declared period | Declared representative salting or brining period | Only the selected dry-salting or brining equipment and route-integrated packing | per 1 kg reference flow | Scale and meter calibration; recipe sheets; salinity/moisture tests; draining record; lot reconciliation |
 
 ### Calculation Rules
 
@@ -572,6 +626,8 @@ Record spent brine, wastewater, and rejected material separately by composition 
 | `calc_normalization` | All inventory rows | normalized quantity = period or lot quantity divided by conforming reference product mass in kg. | inventory_quantity; conforming_reference_mass_kg | quantity_per_kg_reference_product | `eu-pef-2021-2279` |
 | `calc_mass_balance` | Each included process | Reconcile measured material inputs with product, co-product, waste, retained brine or glaze, and quantified mass transfer or loss; investigate and disclose material imbalance. | input_masses; product_masses; waste_masses; retained_or_removed_water; measured_losses | process_mass_balance | `eu-pef-2021-2279` |
 | `calc_route_selection` | Process map | Set exactly one terminal route flag true for each reference flow and exclude inventories from all non-selected route processes. | preservation_route; route_mode | selected_route_inventory | `unsd-cpc-3-0-21269` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `frozen_reference_product` for frozen product after the specified glaze adjustment, `smoke_dry_reference_product` for smoked or dried product, or `salt_brine_reference_product` for salted or brined product. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

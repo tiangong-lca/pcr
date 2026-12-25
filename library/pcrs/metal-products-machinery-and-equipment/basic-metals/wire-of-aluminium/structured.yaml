@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Each external aluminium-bearing input, alloying material, electricity/fuel supply, treatment chemical, packaging input and off-site treatment service requires a geographically and temporally appropriate upstream dataset or a documented unresolved data gap."
   disclosure: "Declare starting material form, alloy and temper; primary/recycled shares and chain-of-custody basis; drawing and heat-treatment route; surface treatment/coating; geography and period; scrap destination and allocation method; integration with melting/casting/rolling; and excluded downstream operations."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Aluminum wire"
     uuid: "89db8507-09bd-45f8-ba96-4e459058412c"
@@ -146,13 +146,13 @@ process_inventory:
           name: "Site-specific aluminium or aluminium-alloy wire rod/drawing stock; Tiangong UUID required during foreground package construction"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record each received or integrated lot of aluminium wire rod/drawing stock by alloy, state, supplier or internal source and upstream dataset. Do not use an unspecified-metal or construction-profile candidate as a default aluminium input."
+          description: "Record each received or integrated lot of aluminium wire rod/drawing stock by alloy, state, supplier or internal source and upstream dataset. Do not use an unspecified-metal or construction-profile candidate as a default aluminium input. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured net stock mass entering the foreground route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -174,13 +174,13 @@ process_inventory:
           name: "Individual site-specific water and treatment-product flows; Tiangong UUIDs required during foreground package construction"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record water, cleaners, pickling agents, rinses, carrier coatings and other preparations as separate facility flows in the foreground package; this card defines their shared collection rule without authorizing aggregation in the final inventory."
+          description: "Record water, cleaners, pickling agents, rinses, carrier coatings and other preparations as separate facility flows in the foreground package; this card defines their shared collection rule without authorizing aggregation in the final inventory. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "metered water plus invoice, batch-sheet or tank-makeup records for each supplied product"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -207,13 +207,13 @@ process_inventory:
           name: "Prepared aluminium drawing stock, internal intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the measured intermediate mass after pretreatment. This internal transfer closes the pretreatment balance and is not an external coproduct."
+          description: "Record the measured intermediate mass after pretreatment. This internal transfer closes the pretreatment balance and is not an external coproduct. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured transfer mass or calculated input mass less measured pretreatment removals"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -235,13 +235,13 @@ process_inventory:
           name: "Site-specific pretreatment wastewater, spent bath and residue flows; Tiangong UUIDs required during foreground package construction"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Represent wastewater, spent bath, scale, sludge and captured residues as separate waste or elementary flows according to their actual destination and composition."
+          description: "Represent wastewater, spent bath, scale, sludge and captured residues as separate waste or elementary flows according to their actual destination and composition. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured discharge/treatment records plus collected residue mass, disaggregated by waste route"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -268,13 +268,13 @@ process_inventory:
           name: "Prepared aluminium drawing stock, internal intermediate, or received stock on documented bypass"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Use the prepared-stock transfer when pretreatment is included; otherwise use the measured received drawing stock. The two paths are mutually exclusive for the same mass."
+          description: "Use the prepared-stock transfer when pretreatment is included; otherwise use the measured received drawing stock. The two paths are mutually exclusive for the same mass. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured mass entering the first drawing pass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -296,13 +296,13 @@ process_inventory:
           name: "Site-specific electricity supply; Tiangong UUID required during foreground package construction"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity from meters or an allocation of facility meters to drawing lines. Select the geographically and voltage-appropriate Tiangong supply flow during package construction."
+          description: "Record electricity from meters or an allocation of facility meters to drawing lines. Select the geographically and voltage-appropriate Tiangong supply flow during package construction. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "metered drawing-line electricity or documented allocation from facility electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -322,13 +322,13 @@ process_inventory:
           name: "Site-specific drawing lubricant or die-treatment product; Tiangong UUID required during foreground package construction"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record each lubricant, soap, emulsion and die-treatment product separately, including make-up and documented recirculation."
+          description: "Record each lubricant, soap, emulsion and die-treatment product separately, including make-up and documented recirculation. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "purchased plus opening inventory minus closing inventory, adjusted for recovered product"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -355,13 +355,13 @@ process_inventory:
           name: "Drawn aluminium wire, internal intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the mass after the final drawing pass and before any separately metered heat treatment or finishing step."
+          description: "Record the mass after the final drawing pass and before any separately metered heat treatment or finishing step. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured transfer mass or calculation from feed mass less measured drawing scrap and retained samples"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -383,13 +383,13 @@ process_inventory:
           name: "Site-specific aluminium drawing scrap; Tiangong waste-flow UUID required during foreground package construction"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record clean and contaminated aluminium scrap separately by destination, internal return, external recycler, sale, disposal and measured mass."
+          description: "Record clean and contaminated aluminium scrap separately by destination, internal return, external recycler, sale, disposal and measured mass. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured scrap mass leaving the process or returned to an integrated remelting step"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -410,13 +410,13 @@ process_inventory:
           name: "Site-specific spent lubricant and contaminated-residue waste flows; Tiangong UUIDs required during foreground package construction"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record spent lubricant, filter cake and contaminated residues separately by treatment route and prevent recovered lubricant from being counted as both avoided input and waste output."
+          description: "Record spent lubricant, filter cake and contaminated residues separately by treatment route and prevent recovered lubricant from being counted as both avoided input and waste output. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured collection and treatment-transfer mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -442,13 +442,13 @@ process_inventory:
           name: "Drawn aluminium wire, internal intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only the mass routed through annealing or another heat treatment; bypassed product is transferred directly to finishing."
+          description: "Record only the mass routed through annealing or another heat treatment; bypassed product is transferred directly to finishing. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured routed mass by alloy, temper target, furnace and campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -469,13 +469,13 @@ process_inventory:
           name: "Individual site-specific electricity and fuel supplies; Tiangong UUIDs required during foreground package construction"
           flow_type: "product"
           property_unit: "Energy / MJ, preserving kWh meter records where applicable"
-          description: "Create separate inventory flows for each metered electricity or fuel supply. This collection card must not be published as an aggregated mixed-energy flow."
+          description: "Create separate inventory flows for each metered electricity or fuel supply. This collection card must not be published as an aggregated mixed-energy flow. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "furnace- or campaign-metered energy, or a documented allocation of facility energy to treated mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -502,13 +502,13 @@ process_inventory:
           name: "Heat-treated aluminium wire, internal intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record measured accepted wire after heat treatment plus separately measured heat-treatment rejects."
+          description: "Record measured accepted wire after heat treatment plus separately measured heat-treatment rejects. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured accepted transfer mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -537,13 +537,13 @@ process_inventory:
           name: "Drawn or heat-treated aluminium wire, internal intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record exactly one routed intermediate for each lot: heat-treated wire when heat treatment applies, otherwise drawn wire on the documented bypass."
+          description: "Record exactly one routed intermediate for each lot: heat-treated wire when heat treatment applies, otherwise drawn wire on the documented bypass. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured finishing-line input mass with mutually exclusive route flag"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -564,13 +564,13 @@ process_inventory:
           name: "Individual site-specific finishing and packaging product flows; Tiangong UUIDs required during foreground package construction"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record each coating, cleaner, marking material, reel, spool, wrapping and other non-returnable packaging flow separately. Returnable carriers remain outside product mass and are modelled according to the study convention."
+          description: "Record each coating, cleaner, marking material, reel, spool, wrapping and other non-returnable packaging flow separately. Returnable carriers remain outside product mass and are modelled according to the study convention. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "batch records and packaging issue records, net of documented returns"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -598,13 +598,13 @@ process_inventory:
           flow_ref:
             uuid: "89db8507-09bd-45f8-ba96-4e459058412c"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the only reference product output. It represents the full category without fixing a diameter, alloy, temper or end use; all such characteristics are required qualifiers."
+          description: "This is the only reference product output. It represents the full category without fixing a diameter, alloy, temper or end use; all such characteristics are required qualifiers. Output measurement — exactly 1,000 kg net saleable finished wire."
           amount:
-            expression: "exactly 1,000 kg net saleable finished wire"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -628,13 +628,13 @@ process_inventory:
           name: "Individual site-specific aluminium scrap and non-metal waste flows; Tiangong UUIDs required during foreground package construction"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record aluminium rejects separately from packaging and treatment wastes, with mass, destination and any internal return to remelting."
+          description: "Record aluminium rejects separately from packaging and treatment wastes, with mass, destination and any internal return to remelting. Source basis — per 1,000 kg net saleable finished wire."
           amount:
             expression: "measured reject, retained-sample and waste-transfer mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -681,48 +681,48 @@ dataset_production:
       flow_role: "external stock, internal transfers, saleable product"
       record_type: "scale tickets, production-order records, coil/lot weights, inventory movements"
       raw_fields: "timestamp; lot_id; alloy; temper/state; source/destination process; gross_mass; tare_mass; net_mass; route_flag; meter/scale_id"
-      collection_method: "calibrated scales reconciled to production and inventory records"
+      collection_method: "calibrated scales reconciled to production and inventory records. sum net mass by lot and process; reconcile opening/closing work in progress"
       unit: "kg"
       frequency: "per lot or transfer"
       temporal_coverage: "complete declared reporting period"
       site_scope: "every included line and outsourced step under operational control"
-      aggregation_rule: "sum net mass by lot and process; reconcile opening/closing work in progress"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration records; lot traceability; inventory reconciliation; rejected-lot log"
     - protocol_id: cp_consumables
       process_id: "stock_pretreatment_wire_drawing_finishing_and_release"
       flow_role: "water, chemicals, lubricants, coatings, packaging"
       record_type: "meters, invoices, tank levels, batch sheets, issue/return records"
       raw_fields: "product_id; supplier; quantity; unit; concentration; opening_stock; purchases; closing_stock; recovered_quantity; process_id"
-      collection_method: "direct meter or mass-balance calculation from auditable stock records"
+      collection_method: "direct meter or mass-balance calculation from auditable stock records. product-specific quantity = opening + purchases - closing - documented recovery; allocate shared use by measured causal driver"
       unit: "kg, with original m3 retained where metered"
       frequency: "per batch or monthly"
       temporal_coverage: "complete declared reporting period"
       site_scope: "every included line and shared utility allocation"
-      aggregation_rule: "product-specific quantity = opening + purchases - closing - documented recovery; allocate shared use by measured causal driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoices; batch sheets; stock reconciliation; concentration certificate"
     - protocol_id: cp_energy
       process_id: "wire_drawing_heat_treatment_finishing_and_release"
       flow_role: "electricity and fuel"
       record_type: "submeter, utility invoice, fuel issue, furnace campaign log"
       raw_fields: "meter_id; timestamp; energy_carrier; reading_start; reading_end; unit; line/furnace; treated_mass; allocation_driver"
-      collection_method: "direct submeter preferred; otherwise documented facility-to-line allocation"
+      collection_method: "direct submeter preferred; otherwise documented facility-to-line allocation. subtract verified non-production use and allocate shared energy by causal meter, operating time or treated mass"
       unit: "kWh or MJ, preserving source unit"
       frequency: "continuous, batch or monthly"
       temporal_coverage: "complete declared reporting period"
       site_scope: "every included line, furnace and shared service"
-      aggregation_rule: "subtract verified non-production use and allocate shared energy by causal meter, operating time or treated mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoices; operating-hour log; allocation worksheet"
     - protocol_id: cp_waste_outputs
       process_id: "stock_pretreatment_wire_drawing_finishing_and_release"
       flow_role: "scrap, spent bath, lubricant, wastewater, sludge, packaging waste"
       record_type: "scales, manifests, recycler receipts, discharge meters, laboratory records"
       raw_fields: "waste_id; composition; alloy; contamination; mass/volume; destination; internal_return; recycler/treatment; date"
-      collection_method: "measured at generation or transfer and reconciled to manifests"
+      collection_method: "measured at generation or transfer and reconciled to manifests. sum by waste identity and destination; separately reconcile internal aluminium return"
       unit: "kg, with original m3 retained for wastewater"
       frequency: "per transfer or batch"
       temporal_coverage: "complete declared reporting period"
       site_scope: "all included lines and on-site treatment"
-      aggregation_rule: "sum by waste identity and destination; separately reconcile internal aluminium return"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales/meters; signed manifests; recycler receipts; analytical results"
     - protocol_id: cp_product_qualification
       process_id: "finishing_and_release"
@@ -880,18 +880,18 @@ data_sources:
     used_for: "Fixed reference amount, yield, route weighting and process/facility mass-balance calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:48567031c1d30b119be38bbfcec6e5fe89036db52892c3be3b676fef7ad6f10d"
+  source_sha256: "sha256:95d04887cd9abc302e377323089348b9278f705cb56236ffdcf5de7d4da29802"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6469"
+    - unit_id: "normative_6465"
       family: "system_boundary"
       span:
         start:
-          offset: 6469
+          offset: 6465
           line: 63
           column: 1
         end:
-          offset: 9826
+          offset: 9822
           line: 84
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground aluminium-wire production | Include directly controlled stock preparation, drawing/forming, in-line or batch heat treatment, finishing, inspection, on-site material handling, waste handling to the first off-site transfer, and release at the producing factory gate. | `eu-fmp-bref-2022`; `astm-b211-b211m-19`; `astm-b230-b230m-22` |\n| `boundary_upstream_link` | purchased or separately produced aluminium inputs | Link primary aluminium, secondary aluminium, alloying, remelting, casting and wire-rod/drawing-stock production to traceable upstream datasets; include them in the foreground only when physically integrated and supported by facility records. | `environdec-basic-aluminium-pcr-1-0-2` |\n| `boundary_direct_flows` | all foreground processes | Record electricity, fuels, water, lubricants, treatment chemicals, coating materials, packaging, process scrap, spent consumables, wastewater, solid wastes and direct elementary flows when they cross the foreground boundary; disclose every omitted or unavailable material flow. | `iai-aluminium-scrap-carbon-footprint-2025` |\n| `boundary_downstream_exclusion` | product use after factory release | Exclude insulation, stranding, cable or conductor assembly, installation, use, maintenance and end-of-life from this factory-gate package unless a separately declared downstream model adds them. |  |\n| `boundary_analogue_limit` | process-map interpretation | Use the EU FMP BREF only for the generic drawing sequence of pretreatment, drawing, optional heat treatment and finishing; confirm the actual aluminium route, chemicals and emission points from foreground records. | `eu-fmp-bref-2022` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Aluminium or aluminium-alloy drawing stock or wire rod is received at the foreground gate with declared alloy, temper/state, mass, supplier, recycled-content claim and upstream dataset; an integrated facility instead declares the first included melting, casting or rolling step. |\n| starting_condition_role | Prevents upstream aluminium production and drawing-stock preparation from being silently omitted or double counted. |\n| product_classification_scope | CPC 3.0 subclass 41533, limited to finished uninsulated single aluminium wire and explicitly separated from drawing stock, insulated wire, stranded conductors and cable. |\n| recursive_input_rule | If an input is itself finished aluminium wire within this PCR scope, record it as a visible product input with a distinct upstream dataset and do not recursively expand the same PCR inside the foreground package. |\n| upstream_dataset_requirement | Each external aluminium-bearing input, alloying material, electricity/fuel supply, treatment chemical, packaging input and off-site treatment service requires a geographically and temporally appropriate upstream dataset or a documented unresolved data gap. |\n| disclosure | Declare starting material form, alloy and temper; primary/recycled shares and chain-of-custody basis; drawing and heat-treatment route; surface treatment/coating; geography and period; scrap destination and allocation method; integration with melting/casting/rolling; and excluded downstream operations. |\n\n"
@@ -911,11 +911,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6469
+              offset: 6465
               line: 63
               column: 1
             end:
-              offset: 6490
+              offset: 6486
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -931,16 +931,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32463"
+    - unit_id: "normative_33202"
       family: "allocation"
       span:
         start:
-          offset: 32463
-          line: 557
+          offset: 33202
+          line: 591
           column: 1
         end:
-          offset: 34033
-          line: 566
+          offset: 34772
+          line: 600
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | separately metered lines, lots and optional steps | Subdivide or use direct meter/lot records before allocating shared facility burdens; bypassed pretreatment and heat treatment receive no burden from those steps. |  |\n| `allocation_shared_operations` | shared operations producing multiple saleable wire grades or dimensions | When subdivision is not possible and the causal relationship is comparable, allocate shared transformation burdens by measured net saleable wire mass; disclose and justify any different causal basis. | `environdec-basic-aluminium-pcr-1-0-2` |\n| `allocation_process_scrap` | drawing and finishing aluminium scrap | Record scrap mass, alloy/contamination state, destination and chosen cut-off, substitution or coproduct approach. The library default includes transformation burdens in the wire dataset and applies no avoided-burden credit; a different programme-required approach must be reported separately and must not count the same recycling benefit twice. | `iai-aluminium-scrap-carbon-footprint-2025`; `environdec-basic-aluminium-pcr-1-0-2` |\n| `allocation_internal_recycling` | scrap returned to an integrated remelting step | Keep the internal scrap loop visible in the facility mass balance, include remelting inputs and emissions when integrated, and do not represent the same scrap as an external waste output. | `iai-aluminium-scrap-carbon-footprint-2025`; `mass-balance-identity` |\n\n"
       headings:
@@ -959,12 +959,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32463
-              line: 557
+              offset: 33202
+              line: 591
               column: 1
             end:
-              offset: 32503
-              line: 557
+              offset: 33242
+              line: 591
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -979,16 +979,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41635"
+    - unit_id: "normative_42651"
       family: "validation"
       span:
         start:
-          offset: 41635
-          line: 598
+          offset: 42651
+          line: 634
           column: 1
         end:
-          offset: 43788
-          line: 610
+          offset: 44804
+          line: 646
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require product UUID `89db8507-09bd-45f8-ba96-4e459058412c`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg and exactly 1,000 kg net saleable output. | `mass-balance-identity` |\n| `validate_required_qualifiers` | product metadata | Reject a package that omits alloy, temper, cross-sectional shape/dimensions, finish/coating, intended grade/application, route, geography, period, recycled-content basis or factory-gate state. | `astm-b211-b211m-19`; `astm-b230-b230m-22` |\n| `validate_scope_exclusions` | product and boundary | Reject drawing stock, bar/rod/profile, insulated wire, stranded conductor, cable, fabricated wire article, construction-site delivery or installed system as the reference product of this PCR. | `environdec-basic-aluminium-pcr-1-0-2` |\n| `validate_route_logic` | process map | Require wire drawing and finishing/release; require an explicit included/bypassed decision for pretreatment and heat treatment; prevent duplicate intermediate input on bypass paths. | `eu-fmp-bref-2022` |\n| `validate_inventory_evidence` | inventory rows | Require collected or calculated foreground amounts, linked collection protocols, source units, normalization to the reference flow and distinct Tiangong identities before publication; reasoned-estimate ranges may screen data but may not replace records. |  |\n| `validate_mass_scrap_allocation` | facility mass balance and recycling | Require reconciled aluminium inputs, product, work in progress, internal returns, scrap and rejects; require one disclosed scrap-allocation method and prohibit duplicate recycling credit. | `mass-balance-identity`; `iai-aluminium-scrap-carbon-footprint-2025`; `environdec-basic-aluminium-pcr-1-0-2` |\n| `validate_source_status` | methodology review | Recheck the current EPD International aluminium PCR and replace or confirm all provisional reasoned-estimate screens before active or published use. | `environdec-basic-aluminium-pcr-1-0-2` |\n\n"
       headings:
@@ -1007,12 +1007,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41635
-              line: 598
+              offset: 42651
+              line: 634
               column: 1
             end:
-              offset: 41657
-              line: 598
+              offset: 42673
+              line: 634
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1031,259 +1031,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6469"
+      unit_id: "normative_6465"
       source_span:
         start:
-          offset: 6563
+          offset: 6559
           line: 67
           column: 1
         end:
-          offset: 6933
+          offset: 6929
           line: 67
           column: 371
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_link"
       identity_kind: "explicit"
-      unit_id: "normative_6469"
+      unit_id: "normative_6465"
       source_span:
         start:
-          offset: 6934
+          offset: 6930
           line: 68
           column: 1
         end:
-          offset: 7299
+          offset: 7295
           line: 68
           column: 366
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_flows"
       identity_kind: "explicit"
-      unit_id: "normative_6469"
+      unit_id: "normative_6465"
       source_span:
         start:
-          offset: 7300
+          offset: 7296
           line: 69
           column: 1
         end:
-          offset: 7680
+          offset: 7676
           line: 69
           column: 381
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6469"
+      unit_id: "normative_6465"
       source_span:
         start:
-          offset: 7681
+          offset: 7677
           line: 70
           column: 1
         end:
-          offset: 7952
+          offset: 7948
           line: 70
           column: 272
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_analogue_limit"
       identity_kind: "explicit"
-      unit_id: "normative_6469"
+      unit_id: "normative_6465"
       source_span:
         start:
-          offset: 7953
+          offset: 7949
           line: 71
           column: 1
         end:
-          offset: 8248
+          offset: 8244
           line: 71
           column: 296
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_32463"
+      unit_id: "normative_33202"
       source_span:
         start:
-          offset: 32576
-          line: 561
+          offset: 33315
+          line: 595
           column: 1
         end:
-          offset: 32829
-          line: 561
+          offset: 33568
+          line: 595
           column: 254
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_32463"
+      unit_id: "normative_33202"
       source_span:
         start:
-          offset: 32830
-          line: 562
+          offset: 33569
+          line: 596
           column: 1
         end:
-          offset: 33181
-          line: 562
+          offset: 33920
+          line: 596
           column: 352
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_process_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_32463"
+      unit_id: "normative_33202"
       source_span:
         start:
-          offset: 33182
-          line: 563
+          offset: 33921
+          line: 597
           column: 1
         end:
-          offset: 33685
-          line: 563
+          offset: 34424
+          line: 597
           column: 504
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_32463"
+      unit_id: "normative_33202"
       source_span:
         start:
-          offset: 33686
-          line: 564
+          offset: 34425
+          line: 598
           column: 1
         end:
-          offset: 34031
-          line: 564
+          offset: 34770
+          line: 598
           column: 346
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 41730
-          line: 602
+          offset: 42746
+          line: 638
           column: 1
         end:
-          offset: 42028
-          line: 602
+          offset: 43044
+          line: 638
           column: 299
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 42029
-          line: 603
+          offset: 43045
+          line: 639
           column: 1
         end:
-          offset: 42322
-          line: 603
+          offset: 43338
+          line: 639
           column: 294
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 42323
-          line: 604
+          offset: 43339
+          line: 640
           column: 1
         end:
-          offset: 42612
-          line: 604
+          offset: 43628
+          line: 640
           column: 290
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_logic"
       identity_kind: "explicit"
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 42613
-          line: 605
+          offset: 43629
+          line: 641
           column: 1
         end:
-          offset: 42858
-          line: 605
+          offset: 43874
+          line: 641
           column: 246
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 42859
-          line: 606
+          offset: 43875
+          line: 642
           column: 1
         end:
-          offset: 43168
-          line: 606
+          offset: 44184
+          line: 642
           column: 310
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_scrap_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 43169
-          line: 607
+          offset: 44185
+          line: 643
           column: 1
         end:
-          offset: 43544
-          line: 607
+          offset: 44560
+          line: 643
           column: 376
     - pointer: "/validation_rules/6"
       rule_id: "validate_source_status"
       identity_kind: "explicit"
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 43545
-          line: 608
+          offset: 44561
+          line: 644
           column: 1
         end:
-          offset: 43786
-          line: 608
+          offset: 44802
+          line: 644
           column: 242
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6469"
+      unit_id: "normative_6465"
       source_span:
         start:
-          offset: 6469
+          offset: 6465
           line: 63
           column: 1
         end:
-          offset: 6490
+          offset: 6486
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6469"
+      unit_id: "normative_6465"
       source_span:
         start:
-          offset: 8276
+          offset: 8272
           line: 75
           column: 1
         end:
-          offset: 9824
+          offset: 9820
           line: 82
           column: 321
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32463"
+      unit_id: "normative_33202"
       source_span:
         start:
-          offset: 32463
-          line: 557
+          offset: 33202
+          line: 591
           column: 1
         end:
-          offset: 32503
-          line: 557
+          offset: 33242
+          line: 591
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41635"
+      unit_id: "normative_42651"
       source_span:
         start:
-          offset: 41635
-          line: 598
+          offset: 42651
+          line: 634
           column: 1
         end:
-          offset: 41657
-          line: 598
+          offset: 42673
+          line: 634
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1292,5 +1292,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:48567031c1d30b119be38bbfcec6e5fe89036db52892c3be3b676fef7ad6f10d"
-  generated_content_sha256: "sha256:9cfe28c15ddb0f5d053c34d78106a88ef0ce870bbceb7201061aea73aa7128cd"
+    sha256: "sha256:95d04887cd9abc302e377323089348b9278f705cb56236ffdcf5de7d4da29802"
+  generated_content_sha256: "sha256:01afad7fde610296cf576a82c38d449588f09f1910c2ced67113478bbfd547cb"

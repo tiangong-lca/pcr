@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 电子计算器和具有计算功能的袖珍数据记录、复制和显示机器 `1ac055b2-f5e3-46e4-9d11-31402df2ed75` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配线净领用质量的计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
@@ -116,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配领用的计量质量或物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
@@ -131,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配领用的计量质量或物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
@@ -146,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配领用的计量质量或物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
@@ -161,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电表计量电力，或从装配区域电表按有文件记录的方式分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_electricity`
@@ -179,12 +179,14 @@ sync_with: pcr.en-US.md
 
 记录功能测试后放行的净合格产品质量，不含包装。
 
+产出计量　1 kg 参考产品。
+
 - 选定流：电子计算器和具有计算功能的袖珍数据记录、复制和显示机器 `1ac055b2-f5e3-46e4-9d11-31402df2ed75`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 参考产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-structure-2025`
@@ -200,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往废物处理的已装配不合格品计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reject_waste_mass`
@@ -223,7 +225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包括电池外壳在内的已安装电池计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：适用型号每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom_mass`
@@ -256,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格和不合格产品中安装电池片的计数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：适用型号每 1 kg 净合格未包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_power_component_count`
@@ -286,15 +288,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom_mass` | `calculator_final_assembly`; `button_cell_installation` | 各外购组件消耗质量 | 批准的物料清单、收货记录、领料记录和组件质量测量 | model_id; supplier_part_id; component_flow; unit_mass; issued_quantity; returned_quantity; rejected_quantity; scale_id | 核对批准的 BOM 与物料领用和退料；通过校准称量验证单位质量 | kg | 每生产批次，按月汇总 | 完整报告期 | 所声明场址内生产覆盖型号的全部生产线 | 按原子组件汇总净领用质量并除以净合格输出质量 | BOM 版本、采购/领料记录、秤具校准和核对签字 |
-| `cp_assembly_electricity` | `calculator_final_assembly` | 装配和功能测试电力 | 电表读数和设备运行记录 | meter_id; opening_reading; closing_reading; meter_unit; covered_equipment; operating_time; allocation_driver; excluded_loads | 读取专用电表，或按有文件记录的运行时间分配装配区电表 | 电表单位，经验证换算后为 MJ | 至少每月 | 完整报告期 | 所声明的装配和测试设备 | 扣除排除负荷，采用有记录的因果分配，再除以净合格输出质量 | 电表标识、读数日志、换算记录和分配工作表 |
+| `cp_component_bom_mass` | `calculator_final_assembly`; `button_cell_installation` | 各外购组件消耗质量 | 批准的物料清单、收货记录、领料记录和组件质量测量 | model_id; supplier_part_id; component_flow; unit_mass; issued_quantity; returned_quantity; rejected_quantity; scale_id | 核对批准的 BOM 与物料领用和退料；通过校准称量验证单位质量。按原子组件汇总净领用质量并除以净合格输出质量 | kg | 每生产批次，按月汇总 | 完整报告期 | 所声明场址内生产覆盖型号的全部生产线 | 每 1 kg 参考流 | BOM 版本、采购/领料记录、秤具校准和核对签字 |
+| `cp_assembly_electricity` | `calculator_final_assembly` | 装配和功能测试电力 | 电表读数和设备运行记录 | meter_id; opening_reading; closing_reading; meter_unit; covered_equipment; operating_time; allocation_driver; excluded_loads | 读取专用电表，或按有文件记录的运行时间分配装配区电表。扣除排除负荷，采用有记录的因果分配，再除以净合格输出质量 | 电表单位，经验证换算后为 MJ | 至少每月 | 完整报告期 | 所声明的装配和测试设备 | 每 1 kg 参考流 | 电表标识、读数日志、换算记录和分配工作表 |
 | `cp_finished_product_mass` | `calculator_final_assembly` | 合格未包装成品 | 放行数量和经验证净单位质量 | model_id; released_quantity; sampled_unit_mass; packaging_tare; scale_id; release_status | 按型号抽样称量未包装产品，并与放行数量核对 | kg | 每型号和报告期 | 完整报告期 | 所声明生产场址 | 汇总放行数量乘以经验证净单位质量 | 放行记录、抽样方案、秤具校准和去皮记录 |
-| `cp_reject_waste_mass` | `calculator_final_assembly` | 不合格成品计算器废物 | 不合格品和废物处置记录 | model_id; reject_quantity; measured_mass; rework_return; disposition; waste_ticket | 称量离开过程的已装配不合格品，排除报告期内返工产品 | kg | 每次废物运输或生产批次 | 完整报告期 | 所声明生产场址 | 汇总处置的不合格品质量并除以净合格输出质量 | 不合格品日志、称量记录和废物转移凭证 |
-| `cp_power_component_count` | `photovoltaic_cell_installation` | 安装的光伏电池数量 | 批准的 BOM 和合格/不合格产品数量 | model_id; power_configuration; cells_per_unit; released_quantity; rejected_quantity; BOM_revision | 适用型号的经验证单机电池片数量乘以装配产品数量 | Item(s) | 每生产批次，按月汇总 | 完整报告期 | 所有适用覆盖型号 | 汇总安装电池片数量并除以净合格输出质量 | BOM 批准、电源路线声明和生产数量核对 |
+| `cp_reject_waste_mass` | `calculator_final_assembly` | 不合格成品计算器废物 | 不合格品和废物处置记录 | model_id; reject_quantity; measured_mass; rework_return; disposition; waste_ticket | 称量离开过程的已装配不合格品，排除报告期内返工产品。汇总处置的不合格品质量并除以净合格输出质量 | kg | 每次废物运输或生产批次 | 完整报告期 | 所声明生产场址 | 每 1 kg 参考流 | 不合格品日志、称量记录和废物转移凭证 |
+| `cp_power_component_count` | `photovoltaic_cell_installation` | 安装的光伏电池数量 | 批准的 BOM 和合格/不合格产品数量 | model_id; power_configuration; cells_per_unit; released_quantity; rejected_quantity; BOM_revision | 适用型号的经验证单机电池片数量乘以装配产品数量。汇总安装电池片数量并除以净合格输出质量 | Item(s) | 每生产批次，按月汇总 | 完整报告期 | 所有适用覆盖型号 | 每 1 kg 参考流 | BOM 批准、电源路线声明和生产数量核对 |
 
 ### 计算规则
 

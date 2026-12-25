@@ -33,11 +33,11 @@ Circular seamless pipe, welded pipe or hollow section, centrifugally cast pipe, 
 | How much | 1 kg of saleable product at the manufacturing-site gate |
 | How well | Conforming to the declared steel grade, cross-sectional geometry, dimensions and tolerances, heat-treatment condition, surface condition, and applicable product specification |
 | How long or cycle | One production output at the factory gate; no use-stage service life is represented |
-| reference_flow_link | The functional unit is realized by the single reference product flow defined below |
+| reference_flow_link | `fd_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tubes and pipes, of non-circular cross-section and hollow profiles, seamless, of steel `13a951fc-19a6-4ff3-98a7-9cb44ed2db2f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Circular seamless pipe, welded pipe or hollow section, centrifugally cast pipe, 
 | Required qualifiers | steel alloy family and grade; non-circular section geometry; outside dimensions and wall thickness; dimensional tolerance or product standard; heat-treatment condition; surface condition and coating status; production technology; factory-gate location; production year; packaging inclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the single reference product flow defined below
 
 ## 4. Measurement and Unit Rules
 
@@ -94,13 +96,15 @@ The foreground boundary starts with received steel billet or solid bar and ends 
 
 Record the mass of the specific steel billet or solid bar charged to the seamless-forming line. The dataset shall state the alloy family, grade, geometry, supplier state, and whether any surface conditioning occurred upstream.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: Steel billet of the declared grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-received mass charged to the process, reconciled to production and stock records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_material_balance`
 - Sources: `worldsteel-lci-study-2021`; `eu-jrc-fmp-bref-2022`
@@ -109,13 +113,15 @@ Record the mass of the specific steel billet or solid bar charged to the seamles
 
 Record gaseous natural gas delivered to reheating or direct-fired hot-forming equipment. If no natural gas is used, document non-applicability and add each actual fuel as its own atomic exchange.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: measured or invoiced gas volume attributable to hot forming, with meter reference conditions retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_energy`
 - Sources: `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -124,13 +130,15 @@ Record gaseous natural gas delivered to reheating or direct-fired hot-forming eq
 
 Record electricity consumed by billet handling, piercing or extrusion, elongation, sizing, pumps, fans, and allocated ancillary equipment without combining it with fuel.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity attributable to hot forming, converted to MJ using a disclosed conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_energy`
 - Sources: `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -139,13 +147,15 @@ Record electricity consumed by billet handling, piercing or extrusion, elongatio
 
 Record make-up process water supplied for descaling, cooling, and other hot-forming uses after subtracting documented closed-loop recirculation from gross circulation.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water crossing the process boundary, with any density conversion documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_water`
 - Sources: `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -162,13 +172,15 @@ Record make-up process water supplied for descaling, cooling, and other hot-form
 
 Record the measured mass transferred from hot forming to finishing before final heat treatment, straightening, cutting, inspection, and dispatch. This is a site-specific internal intermediate, not the saleable reference product.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: Hot-formed seamless non-circular steel hollow profile
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass accepted by the finishing process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_material_balance`
 - Sources: `worldsteel-lci-study-2021`
@@ -179,13 +191,15 @@ Record the measured mass transferred from hot forming to finishing before final 
 
 Record iron-oxide scale separated from the product or water circuit and crossing the process boundary. Declare moisture, oil content, and recovery or disposal destination.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of mill scale leaving hot forming on the declared wet or dry basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_material_balance`
 - Sources: `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -194,13 +208,15 @@ Record iron-oxide scale separated from the product or water circuit and crossing
 
 Record steel crop ends and rejected pieces generated before finishing as post-industrial steel scrap. Keep internally remelted material and off-site scrap transfers distinguishable in the destination record.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass generated by hot forming and leaving this process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_material_balance`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -211,13 +227,15 @@ Record steel crop ends and rejected pieces generated before finishing as post-in
 
 Record fossil carbon dioxide emitted directly to air from fuel combusted in hot-forming equipment. Exclude upstream electricity emissions and retain the fuel-carbon calculation or stack-measurement evidence.
 
+Source basis — per kg of hot-formed seamless non-circular hollow-profile output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured direct stack mass or calculated mass from metered fossil fuel and documented carbon balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of hot-formed seamless non-circular hollow-profile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_forming_emissions`
 - Sources: `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022`
@@ -237,7 +255,7 @@ Record the measured mass of the internal hot-formed profile accepted into finish
 - Amount rule: measured transfer mass accepted into finishing, adjusted only for documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -252,7 +270,7 @@ Record electricity consumed by cooling systems, straightening, cutting, non-dest
 - Amount rule: metered electricity attributable to finishing, converted to MJ using a disclosed conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -267,7 +285,7 @@ Record gaseous natural gas only when direct-fired heat treatment or another fini
 - Amount rule: measured or invoiced gas volume attributable to finishing heat, with meter reference conditions retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -282,7 +300,7 @@ Record make-up process water used in finishing cooling, hydrostatic testing, or 
 - Amount rule: measured make-up water attributable to finishing, with use and density conversion documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_water`
@@ -300,12 +318,14 @@ Record make-up process water used in finishing cooling, hydrostatic testing, or 
 
 Record only conforming saleable product at the declared factory gate. The amount is the reference flow and excludes rejected pieces, crop ends, and separately transferred scrap.
 
+Output measurement — measured saleable product mass normalized to exactly 1 kg.
+
 - Selected flow: Tubes and pipes, of non-circular cross-section and hollow profiles, seamless, of steel `13a951fc-19a6-4ff3-98a7-9cb44ed2db2f`
 - Flow property / unit: Mass / kg
-- Amount rule: measured saleable product mass normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -322,7 +342,7 @@ Record cut ends, test pieces, and rejected finished pieces leaving finishing as 
 - Amount rule: measured finishing scrap mass leaving the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -339,7 +359,7 @@ Record fossil carbon dioxide emitted directly to air from natural gas or another
 - Amount rule: measured direct stack mass or calculated mass from metered fossil fuel and documented carbon balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_emissions`
@@ -359,14 +379,14 @@ Record fossil carbon dioxide emitted directly to air from natural gas or another
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_hot_forming_material_balance` | `hot_forming_and_sizing` | billet input, intermediate output, mill scale, and steel scrap | weighbridge, scale, production, and stock records | timestamp; batch; grade; input mass; intermediate mass; scale mass and basis; scrap mass; stock change; destination | Calibrated weighing and batch reconciliation | kg | Per batch with monthly reconciliation | At least one representative production year | Reporting hot-forming line | Sum accepted records, adjust for verified stock change, then divide by hot-formed output | calibration record; batch reconciliation; grade traceability; destination record |
-| `cp_hot_forming_energy` | `hot_forming_and_sizing` | natural gas and alternating current | fuel meter, electricity meter, and production records | meter period; opening and closing readings; reference conditions; electricity unit; conversion factor; allocation basis; output mass | Calibrated submeter or documented allocation from site meter | m3 and MJ | Meter interval with monthly reconciliation | Same representative year as production | Reporting line and attributable shared equipment | Subtract non-production use, allocate documented shared use, and divide each carrier separately by hot-formed output | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_hot_forming_water` | `hot_forming_and_sizing` | process-water make-up | water meter and recirculation-system records | make-up volume or mass; density; gross circulation; purge; process assignment; output mass | Calibrated make-up meter; do not use gross closed-loop circulation | kg | Meter interval with monthly reconciliation | Same representative year as production | Hot-forming water circuits | Convert volume with documented density when needed, sum make-up only, and divide by hot-formed output | meter calibration; water balance; circuit diagram |
-| `cp_hot_forming_emissions` | `hot_forming_and_sizing` | direct fossil carbon dioxide | stack monitoring or fuel-carbon calculation record | stack result or fuel amount; carbon content; oxidation factor; period; equipment; output mass | Verified stack measurement or documented carbon balance from metered fossil fuel | kg | Monitoring interval or fuel-accounting period | Same representative year as production | Direct-fired hot-forming sources | Sum direct fossil carbon dioxide only and divide by hot-formed output | monitoring report; fuel certificate; calculation worksheet |
-| `cp_finishing_material_balance` | `finishing_and_dispatch` | intermediate input, saleable product, and steel scrap | production, scale, inspection, and stock records | timestamp; batch; grade; intermediate mass; saleable mass; scrap mass; stock change; disposition | Calibrated weighing and batch reconciliation | kg | Per batch with monthly reconciliation | At least one representative production year | Reporting finishing line | Reconcile input, saleable product, scrap, and stock change; normalize to 1 kg saleable product | calibration record; inspection release; reconciliation; grade traceability |
-| `cp_finishing_energy` | `finishing_and_dispatch` | alternating current and route-specific natural gas | fuel meter, electricity meter, furnace log, and production records | meter period; readings; reference conditions; heat-treatment route; electricity unit; conversion factor; output mass | Calibrated submeter or documented allocation from site meter | m3 and MJ | Meter interval with monthly reconciliation | Same representative year as production | Finishing line and attributable shared equipment | Separate electricity and gas; mark gas not applicable only with route evidence; divide each carrier by saleable output | meter calibration; invoice reconciliation; furnace log; allocation worksheet |
-| `cp_finishing_water` | `finishing_and_dispatch` | process-water make-up | water meter, test-bay, and recirculation records | make-up volume or mass; density; use; gross circulation; purge; output mass | Calibrated make-up meter assigned to cooling, washing, or testing | kg | Meter interval with monthly reconciliation | Same representative year as production | Finishing and test-water circuits | Sum boundary-crossing make-up only and divide by saleable output | meter calibration; water balance; test records |
-| `cp_finishing_emissions` | `finishing_and_dispatch` | direct fossil carbon dioxide | stack monitoring or fuel-carbon calculation record | stack result or fuel amount; carbon content; oxidation factor; period; equipment; output mass | Verified stack measurement or documented carbon balance from metered fossil fuel | kg | Monitoring interval or fuel-accounting period | Same representative year as production | Direct-fired finishing sources | Sum direct fossil carbon dioxide only; mark not applicable when no direct fossil fuel is used | monitoring report; fuel certificate; calculation worksheet |
+| `cp_hot_forming_material_balance` | `hot_forming_and_sizing` | billet input, intermediate output, mill scale, and steel scrap | weighbridge, scale, production, and stock records | timestamp; batch; grade; input mass; intermediate mass; scale mass and basis; scrap mass; stock change; destination | Calibrated weighing and batch reconciliation. Sum accepted records, adjust for verified stock change, then divide by hot-formed output | kg | Per batch with monthly reconciliation | At least one representative production year | Reporting hot-forming line | per 1 kg reference flow | calibration record; batch reconciliation; grade traceability; destination record |
+| `cp_hot_forming_energy` | `hot_forming_and_sizing` | natural gas and alternating current | fuel meter, electricity meter, and production records | meter period; opening and closing readings; reference conditions; electricity unit; conversion factor; allocation basis; output mass | Calibrated submeter or documented allocation from site meter. Subtract non-production use, allocate documented shared use, and divide each carrier separately by hot-formed output | m3 and MJ | Meter interval with monthly reconciliation | Same representative year as production | Reporting line and attributable shared equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_hot_forming_water` | `hot_forming_and_sizing` | process-water make-up | water meter and recirculation-system records | make-up volume or mass; density; gross circulation; purge; process assignment; output mass | Calibrated make-up meter; do not use gross closed-loop circulation. Convert volume with documented density when needed, sum make-up only, and divide by hot-formed output | kg | Meter interval with monthly reconciliation | Same representative year as production | Hot-forming water circuits | per 1 kg reference flow | meter calibration; water balance; circuit diagram |
+| `cp_hot_forming_emissions` | `hot_forming_and_sizing` | direct fossil carbon dioxide | stack monitoring or fuel-carbon calculation record | stack result or fuel amount; carbon content; oxidation factor; period; equipment; output mass | Verified stack measurement or documented carbon balance from metered fossil fuel. Sum direct fossil carbon dioxide only and divide by hot-formed output | kg | Monitoring interval or fuel-accounting period | Same representative year as production | Direct-fired hot-forming sources | per 1 kg reference flow | monitoring report; fuel certificate; calculation worksheet |
+| `cp_finishing_material_balance` | `finishing_and_dispatch` | intermediate input, saleable product, and steel scrap | production, scale, inspection, and stock records | timestamp; batch; grade; intermediate mass; saleable mass; scrap mass; stock change; disposition | Calibrated weighing and batch reconciliation. Reconcile input, saleable product, scrap, and stock change; normalize to 1 kg saleable product | kg | Per batch with monthly reconciliation | At least one representative production year | Reporting finishing line | per 1 kg reference flow | calibration record; inspection release; reconciliation; grade traceability |
+| `cp_finishing_energy` | `finishing_and_dispatch` | alternating current and route-specific natural gas | fuel meter, electricity meter, furnace log, and production records | meter period; readings; reference conditions; heat-treatment route; electricity unit; conversion factor; output mass | Calibrated submeter or documented allocation from site meter. Separate electricity and gas; mark gas not applicable only with route evidence; divide each carrier by saleable output | m3 and MJ | Meter interval with monthly reconciliation | Same representative year as production | Finishing line and attributable shared equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; furnace log; allocation worksheet |
+| `cp_finishing_water` | `finishing_and_dispatch` | process-water make-up | water meter, test-bay, and recirculation records | make-up volume or mass; density; use; gross circulation; purge; output mass | Calibrated make-up meter assigned to cooling, washing, or testing. Sum boundary-crossing make-up only and divide by saleable output | kg | Meter interval with monthly reconciliation | Same representative year as production | Finishing and test-water circuits | per 1 kg reference flow | meter calibration; water balance; test records |
+| `cp_finishing_emissions` | `finishing_and_dispatch` | direct fossil carbon dioxide | stack monitoring or fuel-carbon calculation record | stack result or fuel amount; carbon content; oxidation factor; period; equipment; output mass | Verified stack measurement or documented carbon balance from metered fossil fuel. Sum direct fossil carbon dioxide only; mark not applicable when no direct fossil fuel is used | kg | Monitoring interval or fuel-accounting period | Same representative year as production | Direct-fired finishing sources | per 1 kg reference flow | monitoring report; fuel certificate; calculation worksheet |
 
 ### Calculation Rules
 
@@ -375,6 +395,7 @@ Record fossil carbon dioxide emitted directly to air from natural gas or another
 | `calc_normalize_process_rows` | every inventory row | Normalized amount = verified period or batch exchange divided by the matching process output; final-process rows are then expressed per 1 kg saleable product. | exchange record; process output; stock change; conversion factor where applicable | amount in the row's declared unit per process output or reference flow | `worldsteel-lci-methodology-2017`; `worldsteel-lci-study-2021` |
 | `calc_intermediate_reconciliation` | `hf_hot_formed_profile_output`; `fd_hot_formed_profile_input` | Finishing input = hot-forming output + opening intermediate stock - closing intermediate stock - separately documented loss before finishing. | both process transfer records; intermediate stock records; documented loss | reconciled intermediate transfer mass | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | `hf_fossil_co2`; `fd_fossil_co2` | Prefer verified stack mass; otherwise calculate direct fossil CO2 from metered fossil fuel, documented carbon content, and oxidation basis, keeping biogenic carbon and upstream emissions separate. | stack measurement or fuel amount; carbon content; oxidation basis; output mass | kg fossil CO2 per process output | `worldsteel-lci-methodology-2017`; `eu-jrc-fmp-bref-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

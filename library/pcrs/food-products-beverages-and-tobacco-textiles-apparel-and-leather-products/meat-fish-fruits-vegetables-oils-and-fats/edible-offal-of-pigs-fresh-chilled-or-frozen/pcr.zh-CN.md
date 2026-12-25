@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 设施大门放行时 1 kg 净合格产品质量，不含全部包装。 |
 | How well | 批次满足声明的器官身份、合法可食用状态、产品形态、卫生放行准则、温度—时间规格与包装规格。 |
 | How long or cycle | 一个生产批次通过设施大门放行；仅包含达到声明鲜、冷藏或冷冻放行条件之前的保鲜。 |
-| reference_flow_link | 过程 `packaging_storage_and_release` 的输出行 `packaging_storage_and_release_reference_product`。 |
+| reference_flow_link | `packaging_storage_and_release_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格产品，不含包装 |
+| 参考数量 | 1 |
 | 参考产品流 | 新鲜、冷藏或冷冻的猪食用内脏 `17a80845-90d9-42a4-8a70-fee47fe2b380` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 确切猪器官身份；合法可食用状态及司法辖区；鲜、冷藏或冷冻状态；产品形态与修整状态；放行温度与时间规格；净质量与包装排除；包装物料清单；一体化屠宰或外购器官路线起点；设施与地理；报告期；适用时的屠宰分配方法；安装制冷剂身份；废水去向与处理状态 |
 
 构建前景数据包时，全部必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。限定信息缺失时，参考流实施不完整。
+
+产品及交付条件　过程 `packaging_storage_and_release` 的输出行 `packaging_storage_and_release_reference_product`。
+
+计量口径　1 kg 净合格产品，不含包装
 
 ## 4. 计量与单位规则
 
@@ -120,7 +124,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明生产批次接收的活猪计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_animal_receipt_records`
@@ -135,7 +139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_water_records`
@@ -150,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_electricity_records`
@@ -165,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_thermal_records`
@@ -180,7 +184,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_thermal_records`
@@ -195,7 +199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_fuel_records`
@@ -210,7 +214,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_fuel_records`
@@ -225,7 +229,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_fuel_records`
@@ -246,7 +250,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_water_records`
@@ -261,7 +265,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_water_records`
@@ -275,13 +279,15 @@ _本方向与流类型未定义原子交换。_
 
 记录通过宰前控制并转入一体化屠宰过程的生猪。
 
+计算依据　依据个体或批次接收及拒收记录，按 calc_receipt_mass_balance 计算合格质量。原始记录基准　按合格活猪输出。
+
 - 选定流：Accepted live pig
 - 流属性/单位：Mass / kg
-- 数量规则：依据个体或批次接收及拒收记录，按 calc_receipt_mass_balance 计算合格质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按合格活猪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_animal_receipt_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -297,7 +303,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次及记录去向下的接收时死亡猪计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_receipt_waste_records`
@@ -312,7 +318,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次及记录去向下的判废活猪计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_receipt_waste_records`
@@ -327,7 +333,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次及记录去向下的接收阶段猪粪计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_receipt_waste_records`
@@ -342,7 +348,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次及记录去向下的接收阶段污染稻草垫料计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_receipt_waste_records`
@@ -354,12 +360,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -369,12 +377,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -384,12 +394,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -399,12 +411,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -414,12 +428,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -429,12 +445,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -444,12 +462,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -459,12 +479,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -474,12 +496,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至生猪接收与宰前控制的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pig_receipt_and_ante_mortem_air_emission_records`
@@ -495,13 +519,15 @@ _本方向与流类型未定义原子交换。_
 
 记录宰前验收后的转移量，不得重复上游活猪投入。
 
+原始记录基准　按合格活猪投入。
+
 - 选定流：Accepted live pig
 - 流属性/单位：Mass / kg
 - 数量规则：由 pig_receipt_and_ante_mortem 转入的合格质量计算值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -515,7 +541,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_water_records`
@@ -530,7 +556,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_electricity_records`
@@ -545,7 +571,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_thermal_records`
@@ -560,7 +586,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_thermal_records`
@@ -575,7 +601,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_fuel_records`
@@ -590,7 +616,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_fuel_records`
@@ -605,7 +631,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_fuel_records`
@@ -626,7 +652,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_water_records`
@@ -641,7 +667,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_water_records`
@@ -655,13 +681,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪肝共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪肝质量。
+
 - 选定流：Recovered pig liver
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪肝质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -670,13 +698,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪心共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪心质量。
+
 - 选定流：Recovered pig heart
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪心质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -685,13 +715,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪肾共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪肾质量。
+
 - 选定流：Recovered pig kidney
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪肾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -700,13 +732,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪舌共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪舌质量。
+
 - 选定流：Recovered pig tongue
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪舌质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -715,13 +749,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪胃共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪胃质量。
+
 - 选定流：Recovered pig stomach
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪胃质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -730,13 +766,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪小肠共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪小肠质量。
+
 - 选定流：Recovered pig small intestine
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪小肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -745,13 +783,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪大肠共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪大肠质量。
+
 - 选定流：Recovered pig large intestine
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪大肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -760,13 +800,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪肺共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪肺质量。
+
 - 选定流：Recovered pig lung
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪肺质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -775,13 +817,15 @@ _本方向与流类型未定义原子交换。_
 
 记录回收并单独分流、进入整理前的可食用猪脾共产品。
 
+计算依据　依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪脾质量。
+
 - 选定流：Recovered pig spleen
 - 流属性/单位：Mass / kg
-- 数量规则：依据器官称量记录，按 calc_slaughter_mass_balance 计算回收猪脾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -790,13 +834,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当猪胴体离开屠宰并有记录的有益用途、且参与声明分配时记录。
 
+计算依据　依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+
 - 选定流：Pig carcass
 - 流属性/单位：Mass / kg
-- 数量规则：依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -805,13 +851,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当作为产品回收的猪血离开屠宰并有记录的有益用途、且参与声明分配时记录。
 
+计算依据　依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+
 - 选定流：Pig blood for recovery
 - 流属性/单位：Mass / kg
-- 数量规则：依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -820,13 +868,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当作为产品回收的猪皮离开屠宰并有记录的有益用途、且参与声明分配时记录。
 
+计算依据　依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+
 - 选定流：Pig skin for recovery
 - 流属性/单位：Mass / kg
-- 数量规则：依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -835,13 +885,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当作为产品回收的猪鬃离开屠宰并有记录的有益用途、且参与声明分配时记录。
 
+计算依据　依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+
 - 选定流：Pig bristles for recovery
 - 流属性/单位：Mass / kg
-- 数量规则：依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -850,13 +902,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当作为产品回收的猪蹄离开屠宰并有记录的有益用途、且参与声明分配时记录。
 
+计算依据　依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+
 - 选定流：Pig feet for recovery
 - 流属性/单位：Mass / kg
-- 数量规则：依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -865,13 +919,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当去舌后的猪头离开屠宰并有记录的有益用途、且参与声明分配时记录。
 
+计算依据　依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+
 - 选定流：Pig head after tongue removal
 - 流属性/单位：Mass / kg
-- 数量规则：依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -880,13 +936,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当作为产品回收的猪腹脂离开屠宰并有记录的有益用途、且参与声明分配时记录。
 
+计算依据　依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+
 - 选定流：Pig abdominal fat for recovery
 - 流属性/单位：Mass / kg
-- 数量规则：依据称量记录按 calc_slaughter_mass_balance 计算共产品质量；不得设置默认分配份额。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -902,8 +960,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪肝的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -917,8 +975,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪心的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -932,8 +990,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪肾的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -947,8 +1005,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪舌的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -962,8 +1020,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪胃的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -977,8 +1035,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪小肠的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -992,8 +1050,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪大肠的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1007,8 +1065,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪肺的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1022,8 +1080,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废猪脾的计量质量及其记录处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合格活猪投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1037,7 +1095,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次猪胃内容物的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1052,7 +1110,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次猪小肠内容物的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1067,7 +1125,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次猪大肠内容物的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1082,7 +1140,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次判废猪胴体的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1097,7 +1155,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次废弃猪血的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1112,7 +1170,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次废弃猪皮的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1127,7 +1185,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次废弃猪鬃的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1142,7 +1200,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次废弃猪蹄的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1157,7 +1215,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次废弃去舌猪头的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1172,7 +1230,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次废弃猪腹脂的计量质量及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_slaughter_waste_records`
@@ -1187,7 +1245,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次生猪屠宰废水的计量体积及记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_and_organ_recovery_wastewater_records`
@@ -1199,12 +1257,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1214,12 +1274,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1229,12 +1291,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1244,12 +1308,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1259,12 +1325,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1274,12 +1342,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1289,12 +1359,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1304,12 +1376,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1319,12 +1393,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至屠宰与器官回收的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_and_organ_recovery_air_emission_records`
@@ -1340,13 +1416,15 @@ _本方向与流类型未定义原子交换。_
 
 记录来自一体化屠宰或供应商数据集的一种声明回收猪肝；不得合并器官身份。
 
+原始记录基准　按整理过程输出。
+
 - 选定流：Recovered pig liver
 - 流属性/单位：Mass / kg
 - 数量规则：声明批次回收猪肝的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1360,8 +1438,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪心的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1375,8 +1453,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪肾的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1390,8 +1468,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪舌的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1405,8 +1483,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪胃的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1420,8 +1498,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪小肠的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1435,8 +1513,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪大肠的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1450,8 +1528,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪肺的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1465,8 +1543,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：声明批次回收猪脾的接收计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1480,7 +1558,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_water_records`
@@ -1495,7 +1573,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_electricity_records`
@@ -1510,7 +1588,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_thermal_records`
@@ -1525,7 +1603,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_thermal_records`
@@ -1540,7 +1618,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_fuel_records`
@@ -1555,7 +1633,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_fuel_records`
@@ -1570,7 +1648,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_fuel_records`
@@ -1591,7 +1669,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_water_records`
@@ -1606,7 +1684,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_water_records`
@@ -1620,13 +1698,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪肝。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪肝质量。
+
 - 选定流：Prepared pig liver
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪肝质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1635,13 +1715,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪心。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪心质量。
+
 - 选定流：Prepared pig heart
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪心质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1650,13 +1732,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪肾。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪肾质量。
+
 - 选定流：Prepared pig kidney
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪肾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1665,13 +1749,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪舌。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪舌质量。
+
 - 选定流：Prepared pig tongue
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪舌质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1680,13 +1766,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪胃。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪胃质量。
+
 - 选定流：Prepared pig stomach
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪胃质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1695,13 +1783,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪小肠。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪小肠质量。
+
 - 选定流：Prepared pig small intestine
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪小肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1710,13 +1800,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪大肠。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪大肠质量。
+
 - 选定流：Prepared pig large intestine
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪大肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1725,13 +1817,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪肺。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪肺质量。
+
 - 选定流：Prepared pig lung
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪肺质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1740,13 +1834,15 @@ _本方向与流类型未定义原子交换。_
 
 记录经卫生整理并转入恰好一条市场状态分支的猪脾。
 
+计算依据　依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪脾质量。
+
 - 选定流：Prepared pig spleen
 - 流属性/单位：Mass / kg
-- 数量规则：依据接收与剔除质量记录，按 calc_organ_preparation_mass_balance 计算整理后猪脾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_organ_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1762,8 +1858,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪肝修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1777,8 +1873,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪心修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1792,8 +1888,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪肾修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1807,8 +1903,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪舌修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1822,8 +1918,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪胃修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1837,8 +1933,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪小肠修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1852,8 +1948,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪大肠修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1867,8 +1963,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪肺修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1882,8 +1978,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪脾修整废物的计量质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按整理过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_edible_organ_preparation_preparation_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -1897,7 +1993,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：依据采集的清洗周期记录计量或按批次计算体积；不得采用默认用水因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_wastewater_records`
@@ -1909,12 +2005,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -1924,12 +2022,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -1939,12 +2039,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -1954,12 +2056,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -1969,12 +2073,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -1984,12 +2090,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -1999,12 +2107,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -2014,12 +2124,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -2029,12 +2141,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至可食用器官整理的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_edible_organ_preparation_air_emission_records`
@@ -2050,13 +2164,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当鲜品为唯一声明市场状态时记录整理后猪肝；另两条状态分支必须不存在。
 
+原始记录基准　按鲜品器官输出。
+
 - 选定流：Prepared pig liver
 - 流属性/单位：Mass / kg
 - 数量规则：进入鲜品分支的整理后猪肝计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2070,8 +2186,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪心计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2085,8 +2201,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪肾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2100,8 +2216,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪舌计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2115,8 +2231,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪胃计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2130,8 +2246,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪小肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2145,8 +2261,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪大肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2160,8 +2276,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪肺计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2175,8 +2291,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入鲜品分支的整理后猪脾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2190,7 +2306,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_water_records`
@@ -2205,7 +2321,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_electricity_records`
@@ -2220,7 +2336,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_thermal_records`
@@ -2235,7 +2351,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_thermal_records`
@@ -2250,7 +2366,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_fuel_records`
@@ -2265,7 +2381,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_fuel_records`
@@ -2280,7 +2396,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_fuel_records`
@@ -2301,7 +2417,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_water_records`
@@ -2316,7 +2432,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_water_records`
@@ -2330,13 +2446,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪肝。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪肝质量。
+
 - 选定流：Fresh pig liver
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪肝质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2345,13 +2463,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪心。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪心质量。
+
 - 选定流：Fresh pig heart
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪心质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2360,13 +2480,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪肾。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪肾质量。
+
 - 选定流：Fresh pig kidney
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪肾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2375,13 +2497,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪舌。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪舌质量。
+
 - 选定流：Fresh pig tongue
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪舌质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2390,13 +2514,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪胃。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪胃质量。
+
 - 选定流：Fresh pig stomach
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪胃质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2405,13 +2531,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪小肠。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪小肠质量。
+
 - 选定流：Fresh pig small intestine
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪小肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2420,13 +2548,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪大肠。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪大肠质量。
+
 - 选定流：Fresh pig large intestine
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪大肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2435,13 +2565,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪肺。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪肺质量。
+
 - 选定流：Fresh pig lung
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪肺质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2450,13 +2582,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的鲜品猪脾。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格鲜品猪脾质量。
+
 - 选定流：Fresh pig spleen
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格鲜品猪脾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2472,8 +2606,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪肝的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2487,8 +2621,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪心的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2502,8 +2636,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪肾的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2517,8 +2651,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪舌的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2532,8 +2666,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪胃的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2547,8 +2681,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪小肠的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2562,8 +2696,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪大肠的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2577,8 +2711,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪肺的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2592,8 +2726,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废鲜品猪脾的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按鲜品器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fresh_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2607,7 +2741,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：依据操作记录计量或计算该分支特定废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_wastewater_records`
@@ -2619,12 +2753,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2634,12 +2770,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2649,12 +2787,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2664,12 +2804,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2679,12 +2821,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2694,12 +2838,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2709,12 +2855,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2724,12 +2872,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2739,12 +2889,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至鲜品状态调理的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fresh_state_conditioning_air_emission_records`
@@ -2760,13 +2912,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当冷藏为唯一声明市场状态时记录整理后猪肝；另两条状态分支必须不存在。
 
+原始记录基准　按冷藏器官输出。
+
 - 选定流：Prepared pig liver
 - 流属性/单位：Mass / kg
 - 数量规则：进入冷藏分支的整理后猪肝计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2780,8 +2934,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪心计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2795,8 +2949,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪肾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2810,8 +2964,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪舌计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2825,8 +2979,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪胃计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2840,8 +2994,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪小肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2855,8 +3009,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪大肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2870,8 +3024,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪肺计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2885,8 +3039,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷藏分支的整理后猪脾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -2900,7 +3054,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_water_records`
@@ -2915,7 +3069,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_electricity_records`
@@ -2930,7 +3084,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_thermal_records`
@@ -2945,7 +3099,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_thermal_records`
@@ -2960,7 +3114,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_fuel_records`
@@ -2975,7 +3129,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_fuel_records`
@@ -2990,7 +3144,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_fuel_records`
@@ -3005,7 +3159,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的氨制冷剂（R-717）补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_refrigerant_records`
@@ -3020,7 +3174,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的HFC-134a 制冷剂补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_refrigerant_records`
@@ -3035,7 +3189,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的R-404A 制冷剂混合物补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_refrigerant_records`
@@ -3056,7 +3210,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_water_records`
@@ -3071,7 +3225,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_water_records`
@@ -3085,13 +3239,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪肝。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪肝质量。
+
 - 选定流：Chilled pig liver
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪肝质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3100,13 +3256,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪心。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪心质量。
+
 - 选定流：Chilled pig heart
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪心质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3115,13 +3273,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪肾。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪肾质量。
+
 - 选定流：Chilled pig kidney
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪肾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3130,13 +3290,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪舌。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪舌质量。
+
 - 选定流：Chilled pig tongue
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪舌质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3145,13 +3307,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪胃。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪胃质量。
+
 - 选定流：Chilled pig stomach
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪胃质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3160,13 +3324,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪小肠。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪小肠质量。
+
 - 选定流：Chilled pig small intestine
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪小肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3175,13 +3341,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪大肠。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪大肠质量。
+
 - 选定流：Chilled pig large intestine
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪大肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3190,13 +3358,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪肺。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪肺质量。
+
 - 选定流：Chilled pig lung
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪肺质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3205,13 +3375,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷藏猪脾。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷藏猪脾质量。
+
 - 选定流：Chilled pig spleen
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷藏猪脾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3227,8 +3399,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪肝的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3242,8 +3414,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪心的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3257,8 +3429,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪肾的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3272,8 +3444,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪舌的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3287,8 +3459,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪胃的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3302,8 +3474,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪小肠的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3317,8 +3489,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪大肠的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3332,8 +3504,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪肺的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3347,8 +3519,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷藏猪脾的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷藏器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilled_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3362,7 +3534,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：依据操作记录计量或计算该分支特定废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_wastewater_records`
@@ -3374,12 +3546,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3389,12 +3563,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3404,12 +3580,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3419,12 +3597,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3434,12 +3614,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3449,12 +3631,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3464,12 +3648,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3479,12 +3665,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3494,12 +3682,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷藏状态调理的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_air_emission_records`
@@ -3509,12 +3699,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段氨制冷剂直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_refrigerant_records`
@@ -3524,12 +3716,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-134a直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_refrigerant_records`
@@ -3539,12 +3733,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-125直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：五氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_refrigerant_records`
@@ -3554,12 +3750,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-143a直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：1,1,1-三氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilled_state_conditioning_refrigerant_records`
@@ -3575,13 +3773,15 @@ _本方向与流类型未定义原子交换。_
 
 仅当冷冻为唯一声明市场状态时记录整理后猪肝；另两条状态分支必须不存在。
 
+原始记录基准　按冷冻器官输出。
+
 - 选定流：Prepared pig liver
 - 流属性/单位：Mass / kg
 - 数量规则：进入冷冻分支的整理后猪肝计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3595,8 +3795,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪心计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3610,8 +3810,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪肾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3625,8 +3825,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪舌计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3640,8 +3840,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪胃计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3655,8 +3855,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪小肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3670,8 +3870,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪大肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3685,8 +3885,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪肺计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3700,8 +3900,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入冷冻分支的整理后猪脾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3715,7 +3915,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_water_records`
@@ -3730,7 +3930,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_electricity_records`
@@ -3745,7 +3945,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_thermal_records`
@@ -3760,7 +3960,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_thermal_records`
@@ -3775,7 +3975,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_fuel_records`
@@ -3790,7 +3990,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_fuel_records`
@@ -3805,7 +4005,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_fuel_records`
@@ -3820,7 +4020,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的氨制冷剂（R-717）补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_refrigerant_records`
@@ -3835,7 +4035,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的HFC-134a 制冷剂补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_refrigerant_records`
@@ -3850,7 +4050,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的R-404A 制冷剂混合物补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_refrigerant_records`
@@ -3871,7 +4071,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_water_records`
@@ -3886,7 +4086,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_water_records`
@@ -3900,13 +4100,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪肝。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪肝质量。
+
 - 选定流：Frozen pig liver
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪肝质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3915,13 +4117,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪心。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪心质量。
+
 - 选定流：Frozen pig heart
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪心质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3930,13 +4134,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪肾。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪肾质量。
+
 - 选定流：Frozen pig kidney
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪肾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3945,13 +4151,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪舌。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪舌质量。
+
 - 选定流：Frozen pig tongue
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪舌质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3960,13 +4168,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪胃。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪胃质量。
+
 - 选定流：Frozen pig stomach
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪胃质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3975,13 +4185,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪小肠。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪小肠质量。
+
 - 选定流：Frozen pig small intestine
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪小肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -3990,13 +4202,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪大肠。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪大肠质量。
+
 - 选定流：Frozen pig large intestine
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪大肠质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4005,13 +4219,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪肺。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪肺质量。
+
 - 选定流：Frozen pig lung
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪肺质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4020,13 +4236,15 @@ _本方向与流类型未定义原子交换。_
 
 记录满足声明器官、温度、时间与卫生规格的冷冻猪脾。
 
+计算依据　按 calc_state_conditioning_mass_balance 计算合格冷冻猪脾质量。
+
 - 选定流：Frozen pig spleen
 - 流属性/单位：Mass / kg
-- 数量规则：按 calc_state_conditioning_mass_balance 计算合格冷冻猪脾质量。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_state_mass_balance`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4042,8 +4260,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪肝的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4057,8 +4275,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪心的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4072,8 +4290,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪肾的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4087,8 +4305,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪舌的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4102,8 +4320,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪胃的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4117,8 +4335,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪小肠的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4132,8 +4350,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪大肠的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4147,8 +4365,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪肺的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4162,8 +4380,8 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：判废冷冻猪脾的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按冷冻器官输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_state_conditioning_state_waste_records`
 - 来源：`eu-jrc-sa-bref`；`eu-pef-2021-2279`
@@ -4177,7 +4395,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：依据操作记录计量或计算该分支特定废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_wastewater_records`
@@ -4189,12 +4407,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4204,12 +4424,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4219,12 +4441,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4234,12 +4458,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4249,12 +4475,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4264,12 +4492,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4279,12 +4509,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4294,12 +4526,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4309,12 +4543,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至冷冻状态调理的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_air_emission_records`
@@ -4324,12 +4560,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段氨制冷剂直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_refrigerant_records`
@@ -4339,12 +4577,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-134a直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_refrigerant_records`
@@ -4354,12 +4594,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-125直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：五氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_refrigerant_records`
@@ -4369,12 +4611,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-143a直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：1,1,1-三氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_state_conditioning_refrigerant_records`
@@ -4395,7 +4639,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪肝计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4410,7 +4654,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪心计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4425,7 +4669,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪肾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4440,7 +4684,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪舌计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4455,7 +4699,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪胃计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4470,7 +4714,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪小肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4485,7 +4729,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪大肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4500,7 +4744,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪肺计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4515,7 +4759,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格鲜品猪脾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4530,7 +4774,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪肝计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4545,7 +4789,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪心计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4560,7 +4804,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪肾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4575,7 +4819,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪舌计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4590,7 +4834,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪胃计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4605,7 +4849,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪小肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4620,7 +4864,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪大肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4635,7 +4879,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪肺计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4650,7 +4894,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷藏猪脾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4665,7 +4909,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪肝计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4680,7 +4924,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪心计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4695,7 +4939,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪肾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4710,7 +4954,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪舌计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4725,7 +4969,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪胃计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4740,7 +4984,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪小肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4755,7 +4999,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪大肠计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4770,7 +5014,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪肺计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4785,7 +5029,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：进入包装与放行的合格冷冻猪脾计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_mass_records`
@@ -4800,7 +5044,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的低密度聚乙烯薄膜计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4815,7 +5059,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的聚酰胺阻隔膜计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4830,7 +5074,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的聚对苯二甲酸乙二醇酯托盘计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4845,7 +5089,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的聚丙烯托盘计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4860,7 +5104,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的发泡聚苯乙烯托盘计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4875,7 +5119,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的纸板盒计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4890,7 +5134,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的瓦楞纸板箱计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4905,7 +5149,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的铝箔计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4920,7 +5164,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的木托盘计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4935,7 +5179,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：放行批次使用的低密度聚乙烯缠绕膜计量或供应商声明质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_bom_records`
@@ -4950,7 +5194,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_water_records`
@@ -4965,7 +5209,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_electricity_records`
@@ -4980,7 +5224,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_thermal_records`
@@ -4995,7 +5239,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_thermal_records`
@@ -5010,7 +5254,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_fuel_records`
@@ -5025,7 +5269,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_fuel_records`
@@ -5040,7 +5284,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_fuel_records`
@@ -5055,7 +5299,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的氨制冷剂（R-717）补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_refrigerant_records`
@@ -5070,7 +5314,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的HFC-134a 制冷剂补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_refrigerant_records`
@@ -5085,7 +5329,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：通过本阶段制冷剂平衡核对的R-404A 制冷剂混合物补充与回收质量；不得采用默认泄漏率。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_refrigerant_records`
@@ -5106,7 +5350,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_water_records`
@@ -5121,7 +5365,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_water_records`
@@ -5135,12 +5379,14 @@ _本方向与流类型未定义原子交换。_
 
 通过已核验的 CPC 21153 产品流身份放行恰好一种声明猪器官和恰好一种声明市场状态；包装质量不计入。
 
+产出计量　按 calc_reference_product_normalization 计算净合格放行质量并归一化为恰好 1 kg。
+
 - 选定流：新鲜、冷藏或冷冻的猪食用内脏 `17a80845-90d9-42a4-8a70-fee47fe2b380`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：按 calc_reference_product_normalization 计算净合格放行质量并归一化为恰好 1 kg。
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格参考产品，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_reference_release_records`
@@ -5157,7 +5403,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5172,7 +5418,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5187,7 +5433,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5202,7 +5448,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5217,7 +5463,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5232,7 +5478,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5247,7 +5493,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5262,7 +5508,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5277,7 +5523,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5292,7 +5538,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5307,7 +5553,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5322,7 +5568,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5337,7 +5583,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5352,7 +5598,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5367,7 +5613,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5382,7 +5628,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5397,7 +5643,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5412,7 +5658,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5427,7 +5673,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5442,7 +5688,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5457,7 +5703,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5472,7 +5718,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5487,7 +5733,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5502,7 +5748,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5517,7 +5763,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5532,7 +5778,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5547,7 +5793,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：该确切器官—状态组合的判废计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_release_waste_records`
@@ -5562,7 +5808,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废低密度聚乙烯薄膜的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5577,7 +5823,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废聚酰胺阻隔膜的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5592,7 +5838,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废聚对苯二甲酸乙二醇酯托盘的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5607,7 +5853,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废聚丙烯托盘的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5622,7 +5868,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废发泡聚苯乙烯托盘的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5637,7 +5883,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废纸板盒的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5652,7 +5898,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废瓦楞纸板箱的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5667,7 +5913,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废铝箔的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5682,7 +5928,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废木托盘的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5697,7 +5943,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：废低密度聚乙烯缠绕膜的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_and_release_packaging_waste_records`
@@ -5709,12 +5955,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5724,12 +5972,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5739,12 +5989,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5754,12 +6006,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5769,12 +6023,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5784,12 +6040,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5799,12 +6057,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5814,12 +6074,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5829,12 +6091,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至包装、状态控制储存与放行的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_air_emission_records`
@@ -5844,12 +6108,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段氨制冷剂直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_refrigerant_records`
@@ -5859,12 +6125,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-134a直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_refrigerant_records`
@@ -5874,12 +6142,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-125直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：五氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_refrigerant_records`
@@ -5889,12 +6159,14 @@ _本方向与流类型未定义原子交换。_
 
 将本阶段HFC-143a直接释放作为单独基本流记录；对于 R-404A，采用供应商组成而非 PCR 默认比例。
 
+计算依据　依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+
 - 选定流：1,1,1-三氟乙烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据该确切物质的充注、补充、回收和维护记录，按 calc_refrigerant_mass_balance 计算。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_and_release_refrigerant_records`
@@ -5915,7 +6187,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的氢氧化钠配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -5930,7 +6202,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的硝酸配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -5945,7 +6217,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的次氯酸钠配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -5960,7 +6232,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的过氧乙酸配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -5975,7 +6247,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的过氧化氢配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -5990,7 +6262,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的二氧化氯配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -6005,7 +6277,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的氯化铁配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -6020,7 +6292,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的氢氧化钙配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -6035,7 +6307,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：用于清洗、消毒或处理的聚丙烯酰胺絮凝剂配制产品计量质量；有效浓度另在协议字段记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_chemical_dosing_records`
@@ -6050,7 +6322,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的自来水计量体积；不得采用类别默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_water_records`
@@ -6065,7 +6337,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的电网电力计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_electricity_records`
@@ -6080,7 +6352,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购蒸汽计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_thermal_records`
@@ -6095,7 +6367,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的外购热水计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_thermal_records`
@@ -6110,7 +6382,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的天然气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_fuel_records`
@@ -6125,7 +6397,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的柴油计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_fuel_records`
@@ -6140,7 +6412,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的液化石油气计量、发票或库存平衡量；不得采用默认值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_fuel_records`
@@ -6157,7 +6429,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：与产生过程记录核对的转入废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_balance_records`
@@ -6172,7 +6444,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：与产生过程记录核对的转入废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_balance_records`
@@ -6187,7 +6459,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：与产生过程记录核对的转入废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_balance_records`
@@ -6202,7 +6474,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：与产生过程记录核对的转入废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_balance_records`
@@ -6217,7 +6489,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：与产生过程记录核对的转入废水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_balance_records`
@@ -6234,7 +6506,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地下水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_water_records`
@@ -6249,7 +6521,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录归属于本阶段的地表水取水计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_water_records`
@@ -6272,7 +6544,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录分流高浓度猪器官加工废水的计量体积及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_output_records`
@@ -6287,7 +6559,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录分流低浓度猪器官加工废水的计量体积及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_output_records`
@@ -6302,7 +6574,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录处理后猪器官加工出水的计量体积及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_output_records`
@@ -6317,7 +6589,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录废水处理污泥的计量体积及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_output_records`
@@ -6332,7 +6604,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录猪器官加工筛渣的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_output_records`
@@ -6347,7 +6619,7 @@ _本方向与流类型未定义原子交换。_
 - 数量规则：记录隔油产生的废猪脂的计量质量及去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_and_wastewater_management_wastewater_output_records`
@@ -6359,12 +6631,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的化学需氧量作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算化学需氧量排放；不得采用默认浓度。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算化学需氧量排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6374,12 +6648,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的生化需氧量作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算生化需氧量排放；不得采用默认浓度。
+
 - 选定流：Biochemical oxygen demand to water
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算生化需氧量排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6389,12 +6665,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的悬浮物作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算悬浮物排放；不得采用默认浓度。
+
 - 选定流：悬浮固体，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算悬浮物排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6404,12 +6682,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的以氮计铵作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以氮计铵排放；不得采用默认浓度。
+
 - 选定流：Ammonium, as nitrogen, to water
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以氮计铵排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6419,12 +6699,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的以氮计硝酸盐作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以氮计硝酸盐排放；不得采用默认浓度。
+
 - 选定流：Nitrate, as nitrogen, to water
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以氮计硝酸盐排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6434,12 +6716,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的以氮计亚硝酸盐作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以氮计亚硝酸盐排放；不得采用默认浓度。
+
 - 选定流：Nitrite, as nitrogen, to water
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以氮计亚硝酸盐排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6449,12 +6733,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的以磷计磷酸盐作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以磷计磷酸盐排放；不得采用默认浓度。
+
 - 选定流：Phosphate, as phosphorus, to water
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算以磷计磷酸盐排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6464,12 +6750,14 @@ _本方向与流类型未定义原子交换。_
 
 将任何场内处理后排入受纳水体的氯化物作为独立基本流记录。
 
+计算依据　依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算氯化物排放；不得采用默认浓度。
+
 - 选定流：氯化物，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：依据匹配的出水体积与浓度记录，按 calc_wastewater_pollutant_load 计算氯化物排放；不得采用默认浓度。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_effluent_sampling_records`
@@ -6479,12 +6767,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接化石二氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6494,12 +6784,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接一氧化碳排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6509,12 +6801,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接化石甲烷排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：化石源甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6524,12 +6818,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接氧化亚氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6539,12 +6835,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接一氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6554,12 +6852,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接二氧化氮排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6569,12 +6869,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接二氧化硫排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6584,12 +6886,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接小于 2.5 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径小于2.5微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6599,12 +6903,14 @@ _本方向与流类型未定义原子交换。_
 
 仅记录由场内燃烧产生并分配至清洗消毒与废水管理的直接2.5 至 10 微米颗粒物排放；排除能源供应上游排放。
 
+计算依据　依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+
 - 选定流：粒径2.5至10微米的颗粒物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：依据监测排放或已记录的单一燃料投入，按 calc_combustion_air_emissions 计算本阶段直接排放。
+- 数量规则：每 1 kg 的归属量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按分配至声明器官和市场状态后的每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_and_wastewater_management_air_emission_records`
@@ -6630,75 +6936,75 @@ _本方向与流类型未定义原子交换。_
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_pig_receipt_and_ante_mortem_animal_receipt_records` | `pig_receipt_and_ante_mortem` | 活猪接收与宰前处置 | 过磅与检验记录 | lot_id; supplier_id; receipt_time; animal_count; gross_mass; tare_mass; acceptance_status; disposition | 按批次核对经校准地磅读数与兽医验收记录。 | kg and count | 每个接收批次 | 报告期内全部接收批次 | 报告设施 | 分别汇总合格与拒收质量并保留批次身份。 | 地磅校准；兽医记录；核对签字 |
-| `cp_pig_receipt_and_ante_mortem_receipt_waste_records` | `pig_receipt_and_ante_mortem` | 接收废物质量与去向 | 废物称量与转运记录 | lot_id; waste_identity; measured_mass; container_tare; destination; dispatch_date | 逐项称量具名废物流并与转运记录核对。 | kg | 每批次或每次转运 | 全部纳入的接收操作 | 报告设施 | 按确切废物身份与去向分别汇总后再分配。 | 秤具校准；废物转移记录；质量平衡复核 |
-| `cp_pig_receipt_and_ante_mortem_water_records` | `pig_receipt_and_ante_mortem` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_pig_receipt_and_ante_mortem_electricity_records` | `pig_receipt_and_ante_mortem` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_pig_receipt_and_ante_mortem_thermal_records` | `pig_receipt_and_ante_mortem` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_pig_receipt_and_ante_mortem_fuel_records` | `pig_receipt_and_ante_mortem` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_pig_receipt_and_ante_mortem_air_emission_records` | `pig_receipt_and_ante_mortem` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
-| `cp_slaughter_and_organ_recovery_slaughter_mass_balance` | `slaughter_and_organ_recovery` | 屠宰投入、回收器官与共产品质量平衡 | 屠宰批次得率记录 | lot_id; accepted_live_mass; exact_output_identity; gross_output_mass; tare_mass; edible_status; destination; timestamp | 逐一称量每种器官与共产品，并与合格活猪投入核对。 | kg | 每个屠宰批次 | 报告期内全部一体化屠宰批次 | 报告屠宰线 | 按确切输出身份应用 calc_slaughter_mass_balance，并保留未核对质量调查。 | 秤具校准；兽医处置；签字质量平衡 |
-| `cp_slaughter_and_organ_recovery_slaughter_waste_records` | `slaughter_and_organ_recovery` | 单项屠宰废物质量与去向 | 废物称量与转运记录 | lot_id; exact_waste_identity; measured_mass; destination; treatment_route; timestamp | 逐项称量具名屠宰废物，并与转运或处理记录核对。 | kg | 每批次或每次转运 | 全部一体化屠宰批次 | 报告屠宰线 | 按确切废物身份与去向汇总，禁止产品—废物重复计数。 | 秤具校准；处置记录；质量平衡核对 |
-| `cp_slaughter_and_organ_recovery_wastewater_records` | `slaughter_and_organ_recovery` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 应用已记录的来源过程链接，避免与清洗用水重复计数。 | 仪表校准；清洗周期日志；来源流核对 |
-| `cp_slaughter_and_organ_recovery_water_records` | `slaughter_and_organ_recovery` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_slaughter_and_organ_recovery_electricity_records` | `slaughter_and_organ_recovery` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_slaughter_and_organ_recovery_thermal_records` | `slaughter_and_organ_recovery` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_slaughter_and_organ_recovery_fuel_records` | `slaughter_and_organ_recovery` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_slaughter_and_organ_recovery_air_emission_records` | `slaughter_and_organ_recovery` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
-| `cp_edible_organ_preparation_organ_mass_balance` | `edible_organ_preparation` | 接收、整理后与修整器官质量 | 器官批次质量平衡记录 | lot_id; exact_organ_identity; received_mass; prepared_mass; trimming_waste_mass; hold_or_drain_change; disposition | 在接收、整理后和每个剔除点称量同一种声明器官。 | kg | 每个器官批次 | 全部整理批次 | 报告整理线 | 一次仅对一种器官身份应用 calc_organ_preparation_mass_balance。 | 秤具校准；器官身份可追溯性；签字质量平衡 |
-| `cp_edible_organ_preparation_preparation_waste_records` | `edible_organ_preparation` | 器官特定整理剔除质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; reject_identity; measured_mass; destination; timestamp | 对声明器官分别称量修整物并记录最终去向。 | kg | 每个器官批次 | 全部整理批次 | 报告整理线 | 按确切器官和废物身份汇总，并与器官质量平衡核对。 | 秤具校准；处置记录；质量平衡复核 |
-| `cp_edible_organ_preparation_wastewater_records` | `edible_organ_preparation` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 应用已记录的来源过程链接，避免与清洗用水重复计数。 | 仪表校准；清洗周期日志；来源流核对 |
-| `cp_edible_organ_preparation_water_records` | `edible_organ_preparation` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_edible_organ_preparation_electricity_records` | `edible_organ_preparation` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_edible_organ_preparation_thermal_records` | `edible_organ_preparation` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_edible_organ_preparation_fuel_records` | `edible_organ_preparation` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_edible_organ_preparation_air_emission_records` | `edible_organ_preparation` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
-| `cp_fresh_state_conditioning_state_mass_balance` | `fresh_state_conditioning` | 单一器官状态调理质量平衡 | 状态调理批次记录 | lot_id; exact_organ_identity; declared_state; input_mass; conforming_output_mass; reject_mass; start_time; end_time; temperature_record | 称量一种器官进入和离开恰好一条声明状态分支的质量，并保留温度—时间记录。 | kg and degrees Celsius with time | 每个状态调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 仅在选定器官—状态组合内应用 calc_state_conditioning_mass_balance。 | 秤具校准；温度记录仪校准；分支选择复核 |
-| `cp_fresh_state_conditioning_state_waste_records` | `fresh_state_conditioning` | 器官—状态特定判废质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; declared_state; measured_reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量判废产品。 | kg | 每个调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 按确切器官、状态和去向汇总，并与状态质量平衡核对。 | 秤具校准；判废记录；去向证据 |
-| `cp_fresh_state_conditioning_wastewater_records` | `fresh_state_conditioning` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 应用已记录的来源过程链接，避免与清洗用水重复计数。 | 仪表校准；清洗周期日志；来源流核对 |
-| `cp_fresh_state_conditioning_water_records` | `fresh_state_conditioning` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_fresh_state_conditioning_electricity_records` | `fresh_state_conditioning` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_fresh_state_conditioning_thermal_records` | `fresh_state_conditioning` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_fresh_state_conditioning_fuel_records` | `fresh_state_conditioning` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_fresh_state_conditioning_air_emission_records` | `fresh_state_conditioning` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
-| `cp_chilled_state_conditioning_state_mass_balance` | `chilled_state_conditioning` | 单一器官状态调理质量平衡 | 状态调理批次记录 | lot_id; exact_organ_identity; declared_state; input_mass; conforming_output_mass; reject_mass; start_time; end_time; temperature_record | 称量一种器官进入和离开恰好一条声明状态分支的质量，并保留温度—时间记录。 | kg and degrees Celsius with time | 每个状态调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 仅在选定器官—状态组合内应用 calc_state_conditioning_mass_balance。 | 秤具校准；温度记录仪校准；分支选择复核 |
-| `cp_chilled_state_conditioning_state_waste_records` | `chilled_state_conditioning` | 器官—状态特定判废质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; declared_state; measured_reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量判废产品。 | kg | 每个调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 按确切器官、状态和去向汇总，并与状态质量平衡核对。 | 秤具校准；判废记录；去向证据 |
-| `cp_chilled_state_conditioning_wastewater_records` | `chilled_state_conditioning` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 应用已记录的来源过程链接，避免与清洗用水重复计数。 | 仪表校准；清洗周期日志；来源流核对 |
-| `cp_chilled_state_conditioning_water_records` | `chilled_state_conditioning` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_chilled_state_conditioning_electricity_records` | `chilled_state_conditioning` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_chilled_state_conditioning_thermal_records` | `chilled_state_conditioning` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_chilled_state_conditioning_fuel_records` | `chilled_state_conditioning` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_chilled_state_conditioning_air_emission_records` | `chilled_state_conditioning` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
-| `cp_chilled_state_conditioning_refrigerant_records` | `chilled_state_conditioning` | 单一制冷剂充注、补充、回收与释放平衡 | 制冷维护与库存记录 | equipment_id; exact_refrigerant_identity; opening_charge; make_up_mass; recovered_mass; closing_charge; service_date; supplier_composition | 依据维护日志和库存记录逐种安装制冷剂分别核对。 | kg | 每次维护及年度核对 | 归属于本阶段的全部制冷设备 | 报告设施 | 按确切物质应用 calc_refrigerant_mass_balance；R-404A 组分采用供应商组成。 | 维护证书；钢瓶秤校准；库存核对；供应商规格 |
-| `cp_frozen_state_conditioning_state_mass_balance` | `frozen_state_conditioning` | 单一器官状态调理质量平衡 | 状态调理批次记录 | lot_id; exact_organ_identity; declared_state; input_mass; conforming_output_mass; reject_mass; start_time; end_time; temperature_record | 称量一种器官进入和离开恰好一条声明状态分支的质量，并保留温度—时间记录。 | kg and degrees Celsius with time | 每个状态调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 仅在选定器官—状态组合内应用 calc_state_conditioning_mass_balance。 | 秤具校准；温度记录仪校准；分支选择复核 |
-| `cp_frozen_state_conditioning_state_waste_records` | `frozen_state_conditioning` | 器官—状态特定判废质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; declared_state; measured_reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量判废产品。 | kg | 每个调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 按确切器官、状态和去向汇总，并与状态质量平衡核对。 | 秤具校准；判废记录；去向证据 |
-| `cp_frozen_state_conditioning_wastewater_records` | `frozen_state_conditioning` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 应用已记录的来源过程链接，避免与清洗用水重复计数。 | 仪表校准；清洗周期日志；来源流核对 |
-| `cp_frozen_state_conditioning_water_records` | `frozen_state_conditioning` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_frozen_state_conditioning_electricity_records` | `frozen_state_conditioning` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_frozen_state_conditioning_thermal_records` | `frozen_state_conditioning` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_frozen_state_conditioning_fuel_records` | `frozen_state_conditioning` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_frozen_state_conditioning_air_emission_records` | `frozen_state_conditioning` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
-| `cp_frozen_state_conditioning_refrigerant_records` | `frozen_state_conditioning` | 单一制冷剂充注、补充、回收与释放平衡 | 制冷维护与库存记录 | equipment_id; exact_refrigerant_identity; opening_charge; make_up_mass; recovered_mass; closing_charge; service_date; supplier_composition | 依据维护日志和库存记录逐种安装制冷剂分别核对。 | kg | 每次维护及年度核对 | 归属于本阶段的全部制冷设备 | 报告设施 | 按确切物质应用 calc_refrigerant_mass_balance；R-404A 组分采用供应商组成。 | 维护证书；钢瓶秤校准；库存核对；供应商规格 |
-| `cp_packaging_storage_and_release_release_mass_records` | `packaging_storage_and_release` | 进入包装放行的一种器官—状态产品 | 批次放行与称量记录 | lot_id; exact_organ_identity; declared_state; input_net_mass; reject_mass; released_net_mass; packaging_mass; release_time | 放行时分别称量确切器官—状态产品和包装。 | kg | 每个放行批次 | 全部参考产品批次 | 报告包装与放行线 | 仅对净产品质量应用 calc_reference_product_normalization。 | 秤具校准；批次放行证书；产品—包装皮重记录 |
-| `cp_packaging_storage_and_release_release_waste_records` | `packaging_storage_and_release` | 器官—状态特定放行判废质量 | 放行判废与去向记录 | lot_id; exact_organ_identity; declared_state; reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量放行判废物。 | kg | 每个放行批次 | 全部参考产品批次 | 报告包装与放行线 | 按确切器官、状态和去向汇总，并与放行质量核对。 | 秤具校准；放行记录；去向证据 |
-| `cp_packaging_storage_and_release_packaging_bom_records` | `packaging_storage_and_release` | 单一包装组件投入 | 产品特定包装物料清单与领用记录 | lot_id; packaging_component_identity; supplier; item_count; unit_mass; total_mass; recycled_content_if_claimed | 将领用包装与产品特定物料清单及实测或供应商声明单件质量核对。 | kg and item count | 每个包装规格及放行批次 | 参考产品使用的全部包装 | 报告包装线 | 逐个具名组件计算质量，并从参考产品净质量中排除包装。 | 批准物料清单；供应商规格；称量或件数核对 |
-| `cp_packaging_storage_and_release_packaging_waste_records` | `packaging_storage_and_release` | 单一包装组件废物质量 | 包装判废与废物转运记录 | lot_id; exact_component_identity; measured_waste_mass; destination; timestamp | 按确切组件身份分别称量废弃包装。 | kg | 每班次或每次转运 | 全部包装操作 | 报告包装线 | 按确切组件与去向汇总，并与包装领用量核对。 | 秤具校准；转运记录；包装质量平衡 |
+| `cp_pig_receipt_and_ante_mortem_animal_receipt_records` | `pig_receipt_and_ante_mortem` | 活猪接收与宰前处置 | 过磅与检验记录 | lot_id; supplier_id; receipt_time; animal_count; gross_mass; tare_mass; acceptance_status; disposition | 按批次核对经校准地磅读数与兽医验收记录。分别汇总合格与拒收质量并保留批次身份。 | kg and count | 每个接收批次 | 报告期内全部接收批次 | 报告设施 | 每 1 kg 参考流 | 地磅校准；兽医记录；核对签字 |
+| `cp_pig_receipt_and_ante_mortem_receipt_waste_records` | `pig_receipt_and_ante_mortem` | 接收废物质量与去向 | 废物称量与转运记录 | lot_id; waste_identity; measured_mass; container_tare; destination; dispatch_date | 逐项称量具名废物流并与转运记录核对。按确切废物身份与去向分别汇总后再分配。 | kg | 每批次或每次转运 | 全部纳入的接收操作 | 报告设施 | 每 1 kg 参考流 | 秤具校准；废物转移记录；质量平衡复核 |
+| `cp_pig_receipt_and_ante_mortem_water_records` | `pig_receipt_and_ante_mortem` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_pig_receipt_and_ante_mortem_electricity_records` | `pig_receipt_and_ante_mortem` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_pig_receipt_and_ante_mortem_thermal_records` | `pig_receipt_and_ante_mortem` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_pig_receipt_and_ante_mortem_fuel_records` | `pig_receipt_and_ante_mortem` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_pig_receipt_and_ante_mortem_air_emission_records` | `pig_receipt_and_ante_mortem` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_slaughter_and_organ_recovery_slaughter_mass_balance` | `slaughter_and_organ_recovery` | 屠宰投入、回收器官与共产品质量平衡 | 屠宰批次得率记录 | lot_id; accepted_live_mass; exact_output_identity; gross_output_mass; tare_mass; edible_status; destination; timestamp | 逐一称量每种器官与共产品，并与合格活猪投入核对。按确切输出身份应用 calc_slaughter_mass_balance，并保留未核对质量调查。 | kg | 每个屠宰批次 | 报告期内全部一体化屠宰批次 | 报告屠宰线 | 每 1 kg 参考流 | 秤具校准；兽医处置；签字质量平衡 |
+| `cp_slaughter_and_organ_recovery_slaughter_waste_records` | `slaughter_and_organ_recovery` | 单项屠宰废物质量与去向 | 废物称量与转运记录 | lot_id; exact_waste_identity; measured_mass; destination; treatment_route; timestamp | 逐项称量具名屠宰废物，并与转运或处理记录核对。按确切废物身份与去向汇总，禁止产品—废物重复计数。 | kg | 每批次或每次转运 | 全部一体化屠宰批次 | 报告屠宰线 | 每 1 kg 参考流 | 秤具校准；处置记录；质量平衡核对 |
+| `cp_slaughter_and_organ_recovery_wastewater_records` | `slaughter_and_organ_recovery` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。应用已记录的来源过程链接，避免与清洗用水重复计数。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 每 1 kg 参考流 | 仪表校准；清洗周期日志；来源流核对 |
+| `cp_slaughter_and_organ_recovery_water_records` | `slaughter_and_organ_recovery` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_slaughter_and_organ_recovery_electricity_records` | `slaughter_and_organ_recovery` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_slaughter_and_organ_recovery_thermal_records` | `slaughter_and_organ_recovery` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_slaughter_and_organ_recovery_fuel_records` | `slaughter_and_organ_recovery` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_slaughter_and_organ_recovery_air_emission_records` | `slaughter_and_organ_recovery` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_edible_organ_preparation_organ_mass_balance` | `edible_organ_preparation` | 接收、整理后与修整器官质量 | 器官批次质量平衡记录 | lot_id; exact_organ_identity; received_mass; prepared_mass; trimming_waste_mass; hold_or_drain_change; disposition | 在接收、整理后和每个剔除点称量同一种声明器官。一次仅对一种器官身份应用 calc_organ_preparation_mass_balance。 | kg | 每个器官批次 | 全部整理批次 | 报告整理线 | 每 1 kg 参考流 | 秤具校准；器官身份可追溯性；签字质量平衡 |
+| `cp_edible_organ_preparation_preparation_waste_records` | `edible_organ_preparation` | 器官特定整理剔除质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; reject_identity; measured_mass; destination; timestamp | 对声明器官分别称量修整物并记录最终去向。按确切器官和废物身份汇总，并与器官质量平衡核对。 | kg | 每个器官批次 | 全部整理批次 | 报告整理线 | 每 1 kg 参考流 | 秤具校准；处置记录；质量平衡复核 |
+| `cp_edible_organ_preparation_wastewater_records` | `edible_organ_preparation` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。应用已记录的来源过程链接，避免与清洗用水重复计数。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 每 1 kg 参考流 | 仪表校准；清洗周期日志；来源流核对 |
+| `cp_edible_organ_preparation_water_records` | `edible_organ_preparation` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_edible_organ_preparation_electricity_records` | `edible_organ_preparation` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_edible_organ_preparation_thermal_records` | `edible_organ_preparation` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_edible_organ_preparation_fuel_records` | `edible_organ_preparation` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_edible_organ_preparation_air_emission_records` | `edible_organ_preparation` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_fresh_state_conditioning_state_mass_balance` | `fresh_state_conditioning` | 单一器官状态调理质量平衡 | 状态调理批次记录 | lot_id; exact_organ_identity; declared_state; input_mass; conforming_output_mass; reject_mass; start_time; end_time; temperature_record | 称量一种器官进入和离开恰好一条声明状态分支的质量，并保留温度—时间记录。仅在选定器官—状态组合内应用 calc_state_conditioning_mass_balance。 | kg and degrees Celsius with time | 每个状态调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 每 1 kg 参考流 | 秤具校准；温度记录仪校准；分支选择复核 |
+| `cp_fresh_state_conditioning_state_waste_records` | `fresh_state_conditioning` | 器官—状态特定判废质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; declared_state; measured_reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量判废产品。按确切器官、状态和去向汇总，并与状态质量平衡核对。 | kg | 每个调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 每 1 kg 参考流 | 秤具校准；判废记录；去向证据 |
+| `cp_fresh_state_conditioning_wastewater_records` | `fresh_state_conditioning` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。应用已记录的来源过程链接，避免与清洗用水重复计数。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 每 1 kg 参考流 | 仪表校准；清洗周期日志；来源流核对 |
+| `cp_fresh_state_conditioning_water_records` | `fresh_state_conditioning` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_fresh_state_conditioning_electricity_records` | `fresh_state_conditioning` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_fresh_state_conditioning_thermal_records` | `fresh_state_conditioning` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_fresh_state_conditioning_fuel_records` | `fresh_state_conditioning` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_fresh_state_conditioning_air_emission_records` | `fresh_state_conditioning` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_chilled_state_conditioning_state_mass_balance` | `chilled_state_conditioning` | 单一器官状态调理质量平衡 | 状态调理批次记录 | lot_id; exact_organ_identity; declared_state; input_mass; conforming_output_mass; reject_mass; start_time; end_time; temperature_record | 称量一种器官进入和离开恰好一条声明状态分支的质量，并保留温度—时间记录。仅在选定器官—状态组合内应用 calc_state_conditioning_mass_balance。 | kg and degrees Celsius with time | 每个状态调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 每 1 kg 参考流 | 秤具校准；温度记录仪校准；分支选择复核 |
+| `cp_chilled_state_conditioning_state_waste_records` | `chilled_state_conditioning` | 器官—状态特定判废质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; declared_state; measured_reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量判废产品。按确切器官、状态和去向汇总，并与状态质量平衡核对。 | kg | 每个调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 每 1 kg 参考流 | 秤具校准；判废记录；去向证据 |
+| `cp_chilled_state_conditioning_wastewater_records` | `chilled_state_conditioning` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。应用已记录的来源过程链接，避免与清洗用水重复计数。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 每 1 kg 参考流 | 仪表校准；清洗周期日志；来源流核对 |
+| `cp_chilled_state_conditioning_water_records` | `chilled_state_conditioning` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_chilled_state_conditioning_electricity_records` | `chilled_state_conditioning` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_chilled_state_conditioning_thermal_records` | `chilled_state_conditioning` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_chilled_state_conditioning_fuel_records` | `chilled_state_conditioning` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_chilled_state_conditioning_air_emission_records` | `chilled_state_conditioning` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_chilled_state_conditioning_refrigerant_records` | `chilled_state_conditioning` | 单一制冷剂充注、补充、回收与释放平衡 | 制冷维护与库存记录 | equipment_id; exact_refrigerant_identity; opening_charge; make_up_mass; recovered_mass; closing_charge; service_date; supplier_composition | 依据维护日志和库存记录逐种安装制冷剂分别核对。按确切物质应用 calc_refrigerant_mass_balance；R-404A 组分采用供应商组成。 | kg | 每次维护及年度核对 | 归属于本阶段的全部制冷设备 | 报告设施 | 每 1 kg 参考流 | 维护证书；钢瓶秤校准；库存核对；供应商规格 |
+| `cp_frozen_state_conditioning_state_mass_balance` | `frozen_state_conditioning` | 单一器官状态调理质量平衡 | 状态调理批次记录 | lot_id; exact_organ_identity; declared_state; input_mass; conforming_output_mass; reject_mass; start_time; end_time; temperature_record | 称量一种器官进入和离开恰好一条声明状态分支的质量，并保留温度—时间记录。仅在选定器官—状态组合内应用 calc_state_conditioning_mass_balance。 | kg and degrees Celsius with time | 每个状态调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 每 1 kg 参考流 | 秤具校准；温度记录仪校准；分支选择复核 |
+| `cp_frozen_state_conditioning_state_waste_records` | `frozen_state_conditioning` | 器官—状态特定判废质量 | 剔除物称量与去向记录 | lot_id; exact_organ_identity; declared_state; measured_reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量判废产品。按确切器官、状态和去向汇总，并与状态质量平衡核对。 | kg | 每个调理批次 | 选定状态分支内全部批次 | 报告状态调理线 | 每 1 kg 参考流 | 秤具校准；判废记录；去向证据 |
+| `cp_frozen_state_conditioning_wastewater_records` | `frozen_state_conditioning` | 过程特定废水产生 | 废水计量或批次清洗记录 | source_process; stream_identity; meter_reading; batch_volume; start_time; end_time; organ_identity; state_identity | 计量具名过程废水，或依据已核验批次清洗记录计算体积。应用已记录的来源过程链接，避免与清洗用水重复计数。 | m3 | 每批次或连续计量区间 | 全部纳入生产批次 | 报告设施 | 每 1 kg 参考流 | 仪表校准；清洗周期日志；来源流核对 |
+| `cp_frozen_state_conditioning_water_records` | `frozen_state_conditioning` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_frozen_state_conditioning_electricity_records` | `frozen_state_conditioning` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_frozen_state_conditioning_thermal_records` | `frozen_state_conditioning` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_frozen_state_conditioning_fuel_records` | `frozen_state_conditioning` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_frozen_state_conditioning_air_emission_records` | `frozen_state_conditioning` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_frozen_state_conditioning_refrigerant_records` | `frozen_state_conditioning` | 单一制冷剂充注、补充、回收与释放平衡 | 制冷维护与库存记录 | equipment_id; exact_refrigerant_identity; opening_charge; make_up_mass; recovered_mass; closing_charge; service_date; supplier_composition | 依据维护日志和库存记录逐种安装制冷剂分别核对。按确切物质应用 calc_refrigerant_mass_balance；R-404A 组分采用供应商组成。 | kg | 每次维护及年度核对 | 归属于本阶段的全部制冷设备 | 报告设施 | 每 1 kg 参考流 | 维护证书；钢瓶秤校准；库存核对；供应商规格 |
+| `cp_packaging_storage_and_release_release_mass_records` | `packaging_storage_and_release` | 进入包装放行的一种器官—状态产品 | 批次放行与称量记录 | lot_id; exact_organ_identity; declared_state; input_net_mass; reject_mass; released_net_mass; packaging_mass; release_time | 放行时分别称量确切器官—状态产品和包装。仅对净产品质量应用 calc_reference_product_normalization。 | kg | 每个放行批次 | 全部参考产品批次 | 报告包装与放行线 | 每 1 kg 参考流 | 秤具校准；批次放行证书；产品—包装皮重记录 |
+| `cp_packaging_storage_and_release_release_waste_records` | `packaging_storage_and_release` | 器官—状态特定放行判废质量 | 放行判废与去向记录 | lot_id; exact_organ_identity; declared_state; reject_mass; rejection_reason; destination | 针对确切器官—状态组合单独称量放行判废物。按确切器官、状态和去向汇总，并与放行质量核对。 | kg | 每个放行批次 | 全部参考产品批次 | 报告包装与放行线 | 每 1 kg 参考流 | 秤具校准；放行记录；去向证据 |
+| `cp_packaging_storage_and_release_packaging_bom_records` | `packaging_storage_and_release` | 单一包装组件投入 | 产品特定包装物料清单与领用记录 | lot_id; packaging_component_identity; supplier; item_count; unit_mass; total_mass; recycled_content_if_claimed | 将领用包装与产品特定物料清单及实测或供应商声明单件质量核对。逐个具名组件计算质量，并从参考产品净质量中排除包装。 | kg and item count | 每个包装规格及放行批次 | 参考产品使用的全部包装 | 报告包装线 | 每 1 kg 参考流 | 批准物料清单；供应商规格；称量或件数核对 |
+| `cp_packaging_storage_and_release_packaging_waste_records` | `packaging_storage_and_release` | 单一包装组件废物质量 | 包装判废与废物转运记录 | lot_id; exact_component_identity; measured_waste_mass; destination; timestamp | 按确切组件身份分别称量废弃包装。按确切组件与去向汇总，并与包装领用量核对。 | kg | 每班次或每次转运 | 全部包装操作 | 报告包装线 | 每 1 kg 参考流 | 秤具校准；转运记录；包装质量平衡 |
 | `cp_packaging_storage_and_release_reference_release_records` | `packaging_storage_and_release` | 参考产品净放行与归一化 | 最终放行与归一化记录 | lot_id; exact_organ_identity; declared_state; conforming_net_mass; packaging_mass; reference_normalization_factor; release_specification | 核验一种器官和一种状态，排除包装质量，再将合格净质量归一化为 1 kg。 | kg | 每个放行批次及报告期汇总 | 全部参考产品批次 | 报告包装与放行线 | 应用 calc_reference_product_normalization，不得合并器官或状态身份。 | 放行证书；秤具校准；分支选择检查；归一化工作表 |
-| `cp_packaging_storage_and_release_water_records` | `packaging_storage_and_release` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_packaging_storage_and_release_electricity_records` | `packaging_storage_and_release` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_packaging_storage_and_release_thermal_records` | `packaging_storage_and_release` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_packaging_storage_and_release_fuel_records` | `packaging_storage_and_release` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_packaging_storage_and_release_air_emission_records` | `packaging_storage_and_release` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
-| `cp_packaging_storage_and_release_refrigerant_records` | `packaging_storage_and_release` | 单一制冷剂充注、补充、回收与释放平衡 | 制冷维护与库存记录 | equipment_id; exact_refrigerant_identity; opening_charge; make_up_mass; recovered_mass; closing_charge; service_date; supplier_composition | 依据维护日志和库存记录逐种安装制冷剂分别核对。 | kg | 每次维护及年度核对 | 归属于本阶段的全部制冷设备 | 报告设施 | 按确切物质应用 calc_refrigerant_mass_balance；R-404A 组分采用供应商组成。 | 维护证书；钢瓶秤校准；库存核对；供应商规格 |
-| `cp_sanitation_and_wastewater_management_wastewater_balance_records` | `sanitation_and_wastewater_management` | 来源分离废水转移平衡 | 来源流仪表与转移记录 | source_process; exact_stream_identity; source_volume; transferred_volume; bypass_volume; destination; timestamp | 逐项核对每股具名来源流从产生到场内管理的体积。 | m3 | 每批次或连续区间 | 全部纳入废水流 | 报告设施 | 逐股平衡来源流并调查差异。 | 仪表校准；流程图；转移核对 |
-| `cp_sanitation_and_wastewater_management_chemical_dosing_records` | `sanitation_and_wastewater_management` | 单一清洗、消毒或处理化学品投加 | 化学品领用与投加记录 | exact_chemical_identity; formulation_concentration; batch_or_meter_id; issued_mass; returned_mass; dose_time; target_operation | 依据库房领用、退库和投加记录逐种配方身份分别核对。 | kg formulated product | 每次投加及每月库存核对 | 全部清洗、消毒与场内处理操作 | 报告设施 | 按确切配方计算领用减退回质量，并将有效浓度保留为元数据。 | 供应商 SDS 或规格；投加校准；库存核对 |
-| `cp_sanitation_and_wastewater_management_wastewater_output_records` | `sanitation_and_wastewater_management` | 单项废水处理输出质量或体积 | 处理输出与去向记录 | exact_output_identity; measured_mass_or_volume; sampling_or_dispatch_time; destination; treatment_status | 在处理点或转运点分别计量每项输出。 | kg or m3 as applicable | 每批次、采样事件或转运 | 全部场内废水管理 | 报告设施 | 按确切输出身份与去向汇总，不得将不同流净额相抵。 | 仪表或秤具校准；转运记录；处理日志 |
-| `cp_sanitation_and_wastewater_management_effluent_sampling_records` | `sanitation_and_wastewater_management` | 单项出水污染物负荷 | 匹配的出水流量与实验室结果 | sample_id; pollutant_identity; concentration; concentration_unit; effluent_volume; discharge_compartment; sample_time; laboratory_method | 将有代表性的污染物浓度与对应排放出水体积匹配。 | kg after conversion | 每个规定采样事件及报告期计算 | 全部处理后或未处理排放出水 | 报告设施排放点 | 逐种污染物和受纳隔室应用 calc_wastewater_pollutant_load。 | 认可实验室报告；样品交接链；流量计校准；计算复核 |
-| `cp_sanitation_and_wastewater_management_water_records` | `sanitation_and_wastewater_management` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 以期末减期初读数计算，仅用有文件支持的因果键分配。 | 水表校准；水表图；读数日志；核对记录 |
-| `cp_sanitation_and_wastewater_management_electricity_records` | `sanitation_and_wastewater_management` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 按电表计算净用电，共用电量采用已披露因果键。 | 电表校准；发票核对；分表覆盖 |
-| `cp_sanitation_and_wastewater_management_thermal_records` | `sanitation_and_wastewater_management` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 逐种载体分别汇总，绝不合并蒸汽与热水。 | 仪表校准；供应商记录；换算工作表 |
-| `cp_sanitation_and_wastewater_management_fuel_records` | `sanitation_and_wastewater_management` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 按燃料身份计算期初库存加接收量减期末库存。 | 储罐校准；发票；库存核对；燃料规格 |
-| `cp_sanitation_and_wastewater_management_air_emission_records` | `sanitation_and_wastewater_management` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_packaging_storage_and_release_water_records` | `packaging_storage_and_release` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_packaging_storage_and_release_electricity_records` | `packaging_storage_and_release` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_packaging_storage_and_release_thermal_records` | `packaging_storage_and_release` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_packaging_storage_and_release_fuel_records` | `packaging_storage_and_release` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_packaging_storage_and_release_air_emission_records` | `packaging_storage_and_release` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
+| `cp_packaging_storage_and_release_refrigerant_records` | `packaging_storage_and_release` | 单一制冷剂充注、补充、回收与释放平衡 | 制冷维护与库存记录 | equipment_id; exact_refrigerant_identity; opening_charge; make_up_mass; recovered_mass; closing_charge; service_date; supplier_composition | 依据维护日志和库存记录逐种安装制冷剂分别核对。按确切物质应用 calc_refrigerant_mass_balance；R-404A 组分采用供应商组成。 | kg | 每次维护及年度核对 | 归属于本阶段的全部制冷设备 | 报告设施 | 每 1 kg 参考流 | 维护证书；钢瓶秤校准；库存核对；供应商规格 |
+| `cp_sanitation_and_wastewater_management_wastewater_balance_records` | `sanitation_and_wastewater_management` | 来源分离废水转移平衡 | 来源流仪表与转移记录 | source_process; exact_stream_identity; source_volume; transferred_volume; bypass_volume; destination; timestamp | 逐项核对每股具名来源流从产生到场内管理的体积。逐股平衡来源流并调查差异。 | m3 | 每批次或连续区间 | 全部纳入废水流 | 报告设施 | 每 1 kg 参考流 | 仪表校准；流程图；转移核对 |
+| `cp_sanitation_and_wastewater_management_chemical_dosing_records` | `sanitation_and_wastewater_management` | 单一清洗、消毒或处理化学品投加 | 化学品领用与投加记录 | exact_chemical_identity; formulation_concentration; batch_or_meter_id; issued_mass; returned_mass; dose_time; target_operation | 依据库房领用、退库和投加记录逐种配方身份分别核对。按确切配方计算领用减退回质量，并将有效浓度保留为元数据。 | kg formulated product | 每次投加及每月库存核对 | 全部清洗、消毒与场内处理操作 | 报告设施 | 每 1 kg 参考流 | 供应商 SDS 或规格；投加校准；库存核对 |
+| `cp_sanitation_and_wastewater_management_wastewater_output_records` | `sanitation_and_wastewater_management` | 单项废水处理输出质量或体积 | 处理输出与去向记录 | exact_output_identity; measured_mass_or_volume; sampling_or_dispatch_time; destination; treatment_status | 在处理点或转运点分别计量每项输出。按确切输出身份与去向汇总，不得将不同流净额相抵。 | kg or m3 as applicable | 每批次、采样事件或转运 | 全部场内废水管理 | 报告设施 | 每 1 kg 参考流 | 仪表或秤具校准；转运记录；处理日志 |
+| `cp_sanitation_and_wastewater_management_effluent_sampling_records` | `sanitation_and_wastewater_management` | 单项出水污染物负荷 | 匹配的出水流量与实验室结果 | sample_id; pollutant_identity; concentration; concentration_unit; effluent_volume; discharge_compartment; sample_time; laboratory_method | 将有代表性的污染物浓度与对应排放出水体积匹配。逐种污染物和受纳隔室应用 calc_wastewater_pollutant_load。 | kg after conversion | 每个规定采样事件及报告期计算 | 全部处理后或未处理排放出水 | 报告设施排放点 | 每 1 kg 参考流 | 认可实验室报告；样品交接链；流量计校准；计算复核 |
+| `cp_sanitation_and_wastewater_management_water_records` | `sanitation_and_wastewater_management` | 单一来源用水或取水 | 水表与分配记录 | meter_id; water_source_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 读取经校准的来源特定水表，共用水表与操作记录核对。以期末减期初读数计算，仅用有文件支持的因果键分配。 | m3 | 连续或每生产班次 | 归属于本阶段的全部生产与清洗时段 | 报告设施及声明取水点 | 每 1 kg 参考流 | 水表校准；水表图；读数日志；核对记录 |
+| `cp_sanitation_and_wastewater_management_electricity_records` | `sanitation_and_wastewater_management` | 电网电力消耗 | 电表与发票记录 | meter_id; supplier; tariff_or_grid_identity; opening_reading; closing_reading; timestamp; stage_allocation_key | 将本阶段分表读数与设施电费发票核对。按电表计算净用电，共用电量采用已披露因果键。 | kWh | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 电表校准；发票核对；分表覆盖 |
+| `cp_sanitation_and_wastewater_management_thermal_records` | `sanitation_and_wastewater_management` | 单一外购热载体消耗 | 热量计量与供应商记录 | carrier_identity; meter_id; opening_reading; closing_reading; temperature; pressure; enthalpy_basis; timestamp; allocation_key | 蒸汽与热水分别计量，仅依据记录的热力条件换算。逐种载体分别汇总，绝不合并蒸汽与热水。 | MJ with original meter unit retained | 连续或每生产班次 | 归属于本阶段的全部运行时段 | 报告设施 | 每 1 kg 参考流 | 仪表校准；供应商记录；换算工作表 |
+| `cp_sanitation_and_wastewater_management_fuel_records` | `sanitation_and_wastewater_management` | 单一燃料消耗 | 燃料计量、发票与库存平衡记录 | fuel_identity; opening_stock; receipts; closing_stock; meter_reading; lower_heating_value_if_used; timestamp; stage_allocation_key | 依据储罐、仪表与发票逐种燃料身份独立核对。按燃料身份计算期初库存加接收量减期末库存。 | kg or MJ as recorded | 每次交付及每月核对 | 归属于本阶段的全部燃料 | 报告设施 | 每 1 kg 参考流 | 储罐校准；发票；库存核对；燃料规格 |
+| `cp_sanitation_and_wastewater_management_air_emission_records` | `sanitation_and_wastewater_management` | 单项直接燃烧排放 | 烟气监测或燃料法计算记录 | pollutant_identity; stack_id; concentration; exhaust_flow; monitoring_time; fuel_identity; fuel_quantity; approved_factor_if_used; allocation_key | 优先采用匹配烟气监测；无监测时依据已记录活动量和已披露因子逐种污染物与燃料计算。按污染物和阶段应用 calc_combustion_air_emissions，不纳入上游排放。 | kg | 每次监测及报告期计算 | 归属于本阶段的全部场内燃烧 | 报告设施直接释放 | 每 1 kg 参考流 | 监测报告；燃料记录；因子出处；计算复核 |
 
 ### 计算规则
 
@@ -6712,6 +7018,7 @@ _本方向与流类型未定义原子交换。_
 | `calc_refrigerant_mass_balance` | chilled_state_conditioning; frozen_state_conditioning; packaging_storage_and_release | 对每种确切制冷剂物质，释放量等于期初充注量加补充量减回收量和期末充注量，仅按有记录的转移调整；R-404A 组分排放采用供应商组成。 | opening charge; make-up; recovered mass; closing charge; documented transfers; supplier composition | mass released for one refrigerant substance | `eu-jrc-sa-bref`；`eu-pef-2021-2279` |
 | `calc_wastewater_pollutant_load` | sanitation_and_wastewater_management | 对每种具名污染物和排放隔室，负荷等于匹配浓度乘排放出水体积并换算单位；仅在存在匹配进出水记录时才可扣除处理去除量。 | pollutant concentration; matched effluent volume; unit conversion; discharge compartment | mass of one pollutant discharged to water | `eu-jrc-sa-bref`；`eu-pef-2021-2279` |
 | `calc_reference_product_normalization` | reference product release | 核验一种声明器官及鲜、冷藏或冷冻中恰好一条分支，从放行毛质量中扣除包装质量，再将所有已分配前景交换除以合格产品净质量，报告恰好 1 kg。 | exact organ identity; declared state; gross release mass; packaging mass; allocated foreground exchanges | inventory normalized to 1 kg net conforming reference product | `unsd-cpc-21153`；`eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

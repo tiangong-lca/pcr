@@ -50,11 +50,11 @@ card, or other CPC 47550 medium shall never be extrapolated to the whole CPC 452
 | How much | 1 kg net finished storage unit at the manufacturer gate, excluding detachable transport packaging |
 | How well | Passes the declared functional, capacity, interface, firmware, data-protection, redundancy, safety, quality, and power tests for the exact delivered model and configuration |
 | How long or cycle | One completed production lot ending at manufacturer-gate release; the represented production period and any burn-in duration are declared; service life is not implied |
-| reference_flow_link | The reference flow is the released output of `final_configuration_test_packaging`, normalized to 1 kg net finished storage unit |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Fixed media storage units `ba7ecdd7-4b59-4793-b8a6-c65d7874eeb3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -66,6 +66,8 @@ dataset metadata, process notes, reference-flow comment, product description, or
 Missing qualifiers make the reference flow incomplete. Equal mass does not establish functional equivalence between
 different capacities, storage media, interfaces, controllers, redundancy levels, performance classes, or delivery
 configurations.
+
+Product and gate — The reference flow is the released output of `final_configuration_test_packaging`, normalized to 1 kg net finished storage unit
 
 ## 4. Measurement and Unit Rules
 
@@ -122,13 +124,15 @@ spindle motor, magnets, controller electronics and boards; for fixed SSD routes 
 controller, memory, printed circuit board and interface components. Bare memory evidence does not represent the
 finished storage unit.
 
+Source basis — per qualified fixed-media device set.
+
 - Selected flow: Route-specific storage media and electronic components; select verified Tiangong product flows during dataset construction
 - Flow property / unit: Mass / kg; component count retained
 - Amount rule: Measured receiving, bill-of-materials, and production-issue quantities by component, supplier, model, and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per qualified fixed-media device set
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_components_bom`
 - Sources: `seagate-enterprise-hdd-2016`
@@ -138,13 +142,15 @@ finished storage unit.
 Record route-specific housings, covers, bases, fasteners, seals, adhesives, internal cables, connectors, thermal
 materials, labels, and other mechanical inputs used in a standalone device.
 
+Source basis — per qualified fixed-media device set.
+
 - Selected flow: Mechanical and enclosure inputs; select material- and geography-specific Tiangong flows during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: Measured bill-of-materials and production-issue mass by material and part
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per qualified fixed-media device set
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_components_bom`
 - Sources: `seagate-enterprise-hdd-2016`
@@ -154,13 +160,15 @@ materials, labels, and other mechanical inputs used in a standalone device.
 Record purchased HDDs, assembled fixed SSDs, or hybrid drives when the reporting site qualifies or integrates complete
 devices rather than manufacturing them. Link each input to an upstream dataset and apply the recursive input rule.
 
+Source basis — per qualified fixed-media device set.
+
 - Selected flow: Fixed media storage units `ba7ecdd7-4b59-4793-b8a6-c65d7874eeb3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured received net mass and count by supplier, model, medium, capacity, interface, and destination configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per qualified fixed-media device set
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_components_bom`
 - Sources: `epa-energy-star-storage-2-1-2022`
@@ -170,13 +178,15 @@ devices rather than manufacturing them. Link each input to an upstream dataset a
 Record electricity, fuel, heat, supplied cooling, water, cleaning agents, process chemicals, gases, lubricants and
 other consumables actually used for in-house component preparation, assembly, cleaning, joining and device testing.
 
+Source basis — per qualified fixed-media device set.
+
 - Selected flow: Route- and site-specific utilities and process materials; select verified Tiangong flows during dataset construction
 - Flow property / unit: Carrier- or material-specific property / kWh, MJ, m3, kg, or native unit
 - Amount rule: Metered use or reconciled purchase and stock records assigned to the represented route and production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per qualified fixed-media device set
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_process_materials`
 
@@ -191,13 +201,15 @@ other consumables actually used for in-house component preparation, assembly, cl
 Record the measured net output mass and count of qualified standalone devices transferred to final release or to array
 and enclosure integration, retaining medium, capacity, interface, controller, and route identity.
 
+Source basis — per fixed-media device supply lot.
+
 - Selected flow: Qualified fixed-media devices; internal product flow
 - Flow property / unit: Mass / kg; item count retained
 - Amount rule: Measured transfer mass and count for the same production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per fixed-media device supply lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_quality`
 
@@ -208,13 +220,15 @@ and enclosure integration, retaining medium, capacity, interface, controller, an
 Record rejected components, defective devices, metal, glass, electronic, chemical and packaging wastes gross by type
 and destination; do not net recycling proceeds or recovered material against inputs.
 
+Source basis — per qualified fixed-media device set.
+
 - Selected flow: Route-specific manufacturing waste; select verified Tiangong waste flows during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or documented gross waste by source lot, waste type, treatment, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per qualified fixed-media device set
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 
@@ -225,13 +239,15 @@ and destination; do not net recycling proceeds or recovered material against inp
 Record measured direct air emissions, wastewater substances, and other elementary flows from in-house manufacture by
 substance and compartment. Do not infer emissions solely from purchased-material quantities.
 
+Calculation — Measured release or calculated value from matched flow and concentration records under `calc_discharge_emission`. Source basis — per qualified fixed-media device set.
+
 - Selected flow: Substance- and compartment-specific elementary flows; select verified Tiangong flows during dataset construction
 - Flow property / unit: Mass / kg
-- Amount rule: Measured release or calculated value from matched flow and concentration records under `calc_discharge_emission`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per qualified fixed-media device set
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 
@@ -246,13 +262,15 @@ substance and compartment. Do not infer emissions solely from purchased-material
 Record the exact drive count, mass, medium, model, capacity, interface and upstream dataset for devices installed in
 the delivered array or enclosure.
 
+Source basis — per integrated storage unit.
+
 - Selected flow: Fixed media storage units `ba7ecdd7-4b59-4793-b8a6-c65d7874eeb3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured installed net mass and count from configuration and bill-of-materials records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per integrated storage unit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integration_configuration`
 - Sources: `epa-energy-star-storage-2-1-2022`; `eu-2019-424-storage-ecodesign`
@@ -262,13 +280,15 @@ the delivered array or enclosure.
 Record included storage controllers, cache, boards, backplanes, chassis, power supplies, fans, internal network
 elements, cables, fasteners, thermal materials and firmware-bearing hardware by exact configuration.
 
+Source basis — per integrated storage unit.
+
 - Selected flow: Configuration-specific system hardware; select verified Tiangong flows during dataset construction
 - Flow property / unit: Mass / kg; item count retained
 - Amount rule: Measured bill-of-materials mass and count for the delivered configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per integrated storage unit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integration_configuration`
 - Sources: `epa-energy-star-storage-2-1-2022`; `eu-2019-424-storage-ecodesign`
@@ -278,13 +298,15 @@ elements, cables, fasteners, thermal materials and firmware-bearing hardware by 
 Record metered or reconciled electricity, cleaning agents, joining materials and other consumables for mechanical and
 electrical integration.
 
+Source basis — per integrated storage unit.
+
 - Selected flow: Site-specific electricity and integration consumables; select verified Tiangong flows during dataset construction
 - Flow property / unit: Energy or material-specific property / kWh or kg
 - Amount rule: Metered or reconciled use assigned to the integration lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per integrated storage unit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_process_materials`
 
@@ -299,13 +321,15 @@ electrical integration.
 Record the integrated unit transferred to final configuration and testing, with all installed hardware, firmware,
 capacity, controller, power-supply, cooling and redundancy configuration retained.
 
+Source basis — per array or enclosure integration lot.
+
 - Selected flow: Integrated fixed-media storage unit; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass and count by exact configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per array or enclosure integration lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_quality`
 
@@ -316,13 +340,15 @@ capacity, controller, power-supply, cooling and redundancy configuration retaine
 Record rejected hardware, replaced parts, cut-offs, electronic waste and other integration waste gross by type and
 destination.
 
+Source basis — per integrated storage unit.
+
 - Selected flow: Configuration-specific integration waste; select verified Tiangong waste flows during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or documented gross waste by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per integrated storage unit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 
@@ -339,13 +365,15 @@ destination.
 Record the qualified standalone device or integrated storage unit entering firmware loading, final configuration,
 testing, release, mass measurement and packaging.
 
+Source basis — per released fixed-media storage unit.
+
 - Selected flow: Fixed-media device or integrated storage unit; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured input mass and count reconciled to the same release lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per released fixed-media storage unit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_quality`
 
@@ -354,13 +382,15 @@ testing, release, mass measurement and packaging.
 Record electricity for conditioning, formatting, firmware loading, functional tests, burn-in and power tests, plus
 consumables used for final quality release.
 
+Calculation — Metered electricity or time-resolved power calculated under `calc_test_energy`, plus measured consumable issues. Source basis — per released fixed-media storage unit.
+
 - Selected flow: Site-specific electricity and release consumables; select verified Tiangong flows during dataset construction
 - Flow property / unit: Energy or material-specific property / kWh or kg
-- Amount rule: Metered electricity or time-resolved power calculated under `calc_test_energy`, plus measured consumable issues
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per released fixed-media storage unit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_power_functional_test`
 - Sources: `epa-energy-star-storage-2-1-2022`
@@ -370,13 +400,15 @@ consumables used for final quality release.
 Record cartons, cushioning, films, bags, pallets, labels, manuals and other packaging separately from net reference
 product mass.
 
+Source basis — per released fixed-media storage unit.
+
 - Selected flow: Material-specific packaging; select verified Tiangong product flows during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: Verified mass per packaging article multiplied by issued count, reconciled to the release lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per released fixed-media storage unit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
 - Sources: `seagate-enterprise-hdd-2016`
@@ -392,12 +424,14 @@ product mass.
 Record the net finished mass and count of units passing declared capacity, interface, firmware, functional,
 data-protection, redundancy, safety, quality and power tests at the manufacturer gate.
 
+Output measurement — Exactly 1 kg net released fixed-media storage unit, derived from measured release-lot mass excluding detachable packaging.
+
 - Selected flow: Fixed media storage units `ba7ecdd7-4b59-4793-b8a6-c65d7874eeb3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net released fixed-media storage unit, derived from measured release-lot mass excluding detachable packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -413,7 +447,7 @@ destination.
 - Amount rule: Weighed or documented gross waste and rejects from the release lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
@@ -436,13 +470,13 @@ destination.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_components_bom` | `fixed_media_device_supply` | Storage media, electronics, mechanical parts, enclosure, and purchased devices | Approved bill of materials, supplier receipt, production issue, and return record | part number; supplier; material or component description; HDD or SSD route; capacity; interface; controller; quantity; measured or supplier mass; opening stock; receipts; returns; closing stock; destination lot; upstream dataset | Reconcile approved bill of materials and stock movement to issued and returned quantities for each homogeneous lot | kg; item | Every bill-of-material revision and production lot | Full represented production period | All receiving and device-manufacturing sites in scope | Sum by part, supplier, route and lot; keep purchased complete devices separate from components | Approved BOM, supplier specification, receiving record, scale record, stock reconciliation, and upstream dataset link |
-| `cp_utilities_process_materials` | `fixed_media_device_supply`; `array_enclosure_integration` | Electricity, fuel, heat, cooling, water, chemicals, gases, lubricants, cleaning and joining materials | Meter, invoice, stock, batch, equipment, and line log | carrier or material; quantity; unit; meter interval; equipment; line; route; lot; operating time; production output; allocation driver | Use dedicated meters and batch issues first; otherwise reconcile site totals and document a causal allocation | kWh; MJ; m3; kg; native carrier unit | Meter interval and every material issue; reconcile at least monthly | Full represented production period | All included production and integration sites | Preserve carriers and materials; sum by process, route and lot; report allocation shares | Meter calibration, invoice, stock balance, batch sheet, equipment log, and allocation workbook |
-| `cp_integration_configuration` | `array_enclosure_integration` | Installed drives, controller, chassis, backplane, power supplies, cooling, cables, network elements, firmware, and redundancy | Configuration BOM, assembly traveller, firmware and test configuration record | SKU; installed drive model and count; per-drive capacity; controller model and count; cache; backplane; chassis; PSU model, count and redundancy; fan count; internal network elements; cables; firmware; RAID or data-protection mode; mass; serials | Reconcile configuration BOM, serial scan, assembly and test records for each unit or homogeneous lot | kg; item; byte | Every integrated unit or homogeneous configuration lot | Full represented production period | All included integration sites | Aggregate only identical configurations; preserve component counts and capacity conventions | Approved configuration, serial record, scale result, firmware record, assembly sign-off, and test report |
-| `cp_power_functional_test` | `final_configuration_test_packaging` | Functional, capacity, burn-in, active, ready-idle, and deep-idle testing | Automated test log, calibrated power-meter file, test-bay meter, and release record | model; serial or lot; installed configuration; firmware; capacity result and convention; interface; workload; input voltage and frequency; PSU count and mode; ambient temperature; power samples; averaging period; active, ready-idle and deep-idle power; test duration; defects; disposition | Use calibrated true-RMS power measurement or dedicated test-bay metering; link all results to the exact tested configuration | W; kWh; hour; byte | Every released configuration; sampling only with declared plan and coverage | Full represented production period and complete burn-in or test cycle | All final-test and burn-in areas | Calculate configuration-specific averages; sum test energy separately; do not merge product power attributes with factory energy | Calibration certificate, raw time series, test method, configuration export, release sign-off, and sampling plan |
-| `cp_output_quality` | all processes | Internal transfers, released product mass, count, capacity, configuration, quality, and yield | Transfer, scale, serial, test, release, and packing record | input mass; output mass; unit count; serials; model; configuration; raw and usable capacity; passed tests; rejects; rework; stock change; packaging mass; date | Weigh and reconcile the same lot or unit boundary and link to test and configuration records | kg; item; byte | Every production and release lot | Full represented production period | All included production, integration, test, and release sites | Sum only homogeneous products; calculate yields and residuals by process and lot | Calibrated scale, serial genealogy, transfer record, release report, and mass-balance review |
-| `cp_packaging` | `final_configuration_test_packaging` | Product and transport packaging | Packaging BOM, supplier specification, sample weighing, issue and return record | article; material; supplier; mass per item; item count; recycled content; reusable trips; returns; losses; destination lot | Weigh representative articles and reconcile issued, returned, and scrapped counts | kg; item; trip | Every packaging specification and release lot | Full represented production period | All packaging and dispatch points in scope | Multiply verified mass per article by net issued count; divide reusable packaging only by documented completed trips | Supplier specification, sample weighing, packaging BOM, stock reconciliation, and return log |
-| `cp_waste_emissions` | all processes | Rejects, scrap, wastewater, direct emissions, treatment, and destination | Waste ticket, scale, treatment log, discharge meter, laboratory sample, and emission record | process; lot; waste or substance identity; gross mass or volume; compartment; concentration; treatment; destination; recovery; date; calculation method | Weigh waste transfers; meter discharges; pair samples with matching flows and operating states; retain gross quantities | kg; m3; kg substance | Every transfer or treatment batch; sampling at declared frequency | Full represented production period | All included waste, discharge, and direct-emission points | Sum gross outputs by type, process, compartment and destination; never net credits against inputs | Scale ticket, licensed transfer record, treatment certificate, meter data, laboratory result, and mass or water balance |
+| `cp_components_bom` | `fixed_media_device_supply` | Storage media, electronics, mechanical parts, enclosure, and purchased devices | Approved bill of materials, supplier receipt, production issue, and return record | part number; supplier; material or component description; HDD or SSD route; capacity; interface; controller; quantity; measured or supplier mass; opening stock; receipts; returns; closing stock; destination lot; upstream dataset | Reconcile approved bill of materials and stock movement to issued and returned quantities for each homogeneous lot. Sum by part, supplier, route and lot; keep purchased complete devices separate from components | kg; item | Every bill-of-material revision and production lot | Full represented production period | All receiving and device-manufacturing sites in scope | per 1 kg reference flow | Approved BOM, supplier specification, receiving record, scale record, stock reconciliation, and upstream dataset link |
+| `cp_utilities_process_materials` | `fixed_media_device_supply`; `array_enclosure_integration` | Electricity, fuel, heat, cooling, water, chemicals, gases, lubricants, cleaning and joining materials | Meter, invoice, stock, batch, equipment, and line log | carrier or material; quantity; unit; meter interval; equipment; line; route; lot; operating time; production output; allocation driver | Use dedicated meters and batch issues first; otherwise reconcile site totals and document a causal allocation. Preserve carriers and materials; sum by process, route and lot; report allocation shares | kWh; MJ; m3; kg; native carrier unit | Meter interval and every material issue; reconcile at least monthly | Full represented production period | All included production and integration sites | per 1 kg reference flow | Meter calibration, invoice, stock balance, batch sheet, equipment log, and allocation workbook |
+| `cp_integration_configuration` | `array_enclosure_integration` | Installed drives, controller, chassis, backplane, power supplies, cooling, cables, network elements, firmware, and redundancy | Configuration BOM, assembly traveller, firmware and test configuration record | SKU; installed drive model and count; per-drive capacity; controller model and count; cache; backplane; chassis; PSU model, count and redundancy; fan count; internal network elements; cables; firmware; RAID or data-protection mode; mass; serials | Reconcile configuration BOM, serial scan, assembly and test records for each unit or homogeneous lot. Aggregate only identical configurations; preserve component counts and capacity conventions | kg; item; byte | Every integrated unit or homogeneous configuration lot | Full represented production period | All included integration sites | per 1 kg reference flow | Approved configuration, serial record, scale result, firmware record, assembly sign-off, and test report |
+| `cp_power_functional_test` | `final_configuration_test_packaging` | Functional, capacity, burn-in, active, ready-idle, and deep-idle testing | Automated test log, calibrated power-meter file, test-bay meter, and release record | model; serial or lot; installed configuration; firmware; capacity result and convention; interface; workload; input voltage and frequency; PSU count and mode; ambient temperature; power samples; averaging period; active, ready-idle and deep-idle power; test duration; defects; disposition | Use calibrated true-RMS power measurement or dedicated test-bay metering; link all results to the exact tested configuration. Calculate configuration-specific averages; sum test energy separately; do not merge product power attributes with factory energy | W; kWh; hour; byte | Every released configuration; sampling only with declared plan and coverage | Full represented production period and complete burn-in or test cycle | All final-test and burn-in areas | per 1 kg reference flow | Calibration certificate, raw time series, test method, configuration export, release sign-off, and sampling plan |
+| `cp_output_quality` | all processes | Internal transfers, released product mass, count, capacity, configuration, quality, and yield | Transfer, scale, serial, test, release, and packing record | input mass; output mass; unit count; serials; model; configuration; raw and usable capacity; passed tests; rejects; rework; stock change; packaging mass; date | Weigh and reconcile the same lot or unit boundary and link to test and configuration records. Sum only homogeneous products; calculate yields and residuals by process and lot | kg; item; byte | Every production and release lot | Full represented production period | All included production, integration, test, and release sites | per 1 kg reference flow | Calibrated scale, serial genealogy, transfer record, release report, and mass-balance review |
+| `cp_packaging` | `final_configuration_test_packaging` | Product and transport packaging | Packaging BOM, supplier specification, sample weighing, issue and return record | article; material; supplier; mass per item; item count; recycled content; reusable trips; returns; losses; destination lot | Weigh representative articles and reconcile issued, returned, and scrapped counts. Multiply verified mass per article by net issued count; divide reusable packaging only by documented completed trips | kg; item; trip | Every packaging specification and release lot | Full represented production period | All packaging and dispatch points in scope | per 1 kg reference flow | Supplier specification, sample weighing, packaging BOM, stock reconciliation, and return log |
+| `cp_waste_emissions` | all processes | Rejects, scrap, wastewater, direct emissions, treatment, and destination | Waste ticket, scale, treatment log, discharge meter, laboratory sample, and emission record | process; lot; waste or substance identity; gross mass or volume; compartment; concentration; treatment; destination; recovery; date; calculation method | Weigh waste transfers; meter discharges; pair samples with matching flows and operating states; retain gross quantities. Sum gross outputs by type, process, compartment and destination; never net credits against inputs | kg; m3; kg substance | Every transfer or treatment batch; sampling at declared frequency | Full represented production period | All included waste, discharge, and direct-emission points | per 1 kg reference flow | Scale ticket, licensed transfer record, treatment certificate, meter data, laboratory result, and mass or water balance |
 
 ### Calculation Rules
 
@@ -455,6 +489,7 @@ destination.
 | `calc_mass_balance` | Each manufacturing, integration, and release lot | Reconcile opening stock + received inputs = transferred or released products + rejects + waste + closing stock + documented residual, using consistent product and packaging boundaries. | `cp_components_bom`; `cp_integration_configuration`; `cp_output_quality`; `cp_packaging`; `cp_waste_emissions` | kg and residual percentage by process and lot |  |
 | `calc_discharge_emission` | Measured wastewater or air substances | Emitted mass = matched discharge or exhaust flow × representative measured concentration after unit conversion. Do not apply a sample from another route or operating state without representativeness evidence. | `cp_waste_emissions` | kg substance by compartment |  |
 | `calc_shared_burden` | Unmetered shared operations | Allocated amount = gross shared amount × declared causal share. Shares must use the hierarchy in Section 7 and sum to one for the shared amount. | Applicable collection protocol; production, machine, time, area, throughput, or price records | Allocated amount and allocation share | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

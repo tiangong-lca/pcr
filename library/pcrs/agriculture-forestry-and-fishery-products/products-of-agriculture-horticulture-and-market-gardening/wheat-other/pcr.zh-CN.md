@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 按声明收货水分基准计的 1,000 kg 净可销售籽粒 |
 | How well | 适合声明加工用途的小麦；CXS 199-1995 范围内供人类食品加工的普通小麦和硬粒小麦水分不高于 14.5% m/m，并满足该标准的质量和安全限定条件；其他小麦类型遵循另行声明的目的地规范 |
 | How long or cycle | 一个声明作物周期及其配套的收获后调质批次；除非明确建模，否则不包括声明系统门后的储存 |
-| reference_flow_link | 参考产品输出行 `tempered_wheat_reference_product` 的数量等于 1,000 kg |
+| reference_flow_link | `tempered_wheat_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Tempered wheat grain `78bd12e1-801c-4f96-a880-dba39e22783c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 物种或品种；种用状态；预定用途；地理区域；作物季；灌溉制度；耕作和轮作背景；水分含量和测量方法；市场等级；干燥和清理状态；润麦状态；最终系统门 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流注释、产品描述或等效数据包字段中声明 `Required qualifiers` 所列项目。缺少任一必需限定项时，该数据包的参考流定义不完整。
+
+产品及交付条件　参考产品输出行 `tempered_wheat_reference_product` 的数量等于 1,000 kg
 
 ## 4. 测量与单位规则
 
@@ -100,12 +102,14 @@ sync_with: pcr.en-US.md
 
 记录进入作物周期的外购或自留播种种子。具体种子流 UUID 尚待按声明种子类型和地理区域选定。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 播种用小麦种子
 - Flow property / unit: Mass / kg
 - Amount rule: 声明田地面积实际领用的种子量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_crop_inputs`
@@ -122,12 +126,14 @@ sync_with: pcr.en-US.md
 
 分别记录矿质肥料、粪肥、堆肥、石灰、尿素及其他改良剂的产品质量、养分分析、施用日期和田地面积。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 肥料和土壤改良剂产品
 - Flow property / unit: Mass / kg product and kg declared nutrient
 - Amount rule: 与田间施用记录核对的实测采购、领用或施用质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_crop_inputs`
@@ -144,12 +150,14 @@ sync_with: pcr.en-US.md
 
 分别记录配制除草剂、杀菌剂、杀虫剂、生长调节剂和种子处理产品；可获得时记录有效成分浓度。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 植物保护产品
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: 实测领用或施用的配制产品质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_crop_inputs`
@@ -166,12 +174,14 @@ sync_with: pcr.en-US.md
 
 仅在发生灌溉时纳入灌溉水。记录送达水量；研究要求时另记资源取水量和水源类型，不得重复计算。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 灌溉供水
 - Flow property / unit: Volume / m3
 - Amount rule: 仪表、泵运行时间推算或水务账单记录的田间供水量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_crop_inputs`
@@ -188,12 +198,14 @@ sync_with: pcr.en-US.md
 
 按作业分别记录柴油、汽油、电力和其他能源载体；保留采购或仪表物理单位及能源汇总换算方法。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 田间燃料和电力供应
 - Flow property / unit: Energy / MJ
 - Amount rule: 实测燃料领用和电表记录，按已披露因子换算为 MJ
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 基于收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_crop_inputs`
@@ -218,12 +230,14 @@ sync_with: pcr.en-US.md
 
 记录总收获籽粒及扣除田间剔除物后的净可销售数量。每个代表批次均须测量水分。
 
+原始记录基准　每公顷、每作物周期。
+
 - Selected flow: 收获的非种用小麦籽粒
 - Flow property / unit: Mass / kg
 - Amount rule: 收获量和可销售籽粒量的实测磅单或校准质量记录
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每公顷、每作物周期
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_harvest_outputs`
@@ -241,12 +255,14 @@ sync_with: pcr.en-US.md
 
 仅在秸秆或其他作物产品被有意收集并作为产品离田时记录。留田或翻入土壤的残余物不是输出产品。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 收集小麦秸秆或声明作物联产品
 - Flow property / unit: Mass / kg dry matter
 - Amount rule: 实测或计算的收集干质量，不含返田残余物
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 基于收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_harvest_outputs`
@@ -267,12 +283,14 @@ sync_with: pcr.en-US.md
 
 依据收集的氮输入、残余物管理和区域条件，采用声明的 IPCC 层级或认可区域方法，计算直接和间接 N2O 及相关氮损失路径。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 按环境介质区分的一氧化二氮和相关受管理土壤氮排放
 - Flow property / unit: Mass / kg emitted substance
 - Amount rule: 分别计算直接 N2O、挥发与沉降、淋溶与径流路径
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 基于收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_nitrogen_activity`
@@ -291,12 +309,14 @@ sync_with: pcr.en-US.md
 
 发生石灰或尿素施用时，依据收集的施用质量和所选 IPCC 方法计算 CO2。
 
+原始记录基准　每 1,000 kg 净可销售籽粒产出。
+
 - Selected flow: 石灰和尿素施用产生的空气中二氧化碳
 - Flow property / unit: Mass / kg CO2
 - Amount rule: 根据石灰和尿素实测施用质量以及声明含碳量或默认因子计算
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售籽粒产出
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 作物周期（`crop_cycle`）
 - Evidence kind: 基于收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_nitrogen_activity`
@@ -321,13 +341,15 @@ sync_with: pcr.en-US.md
 
 记录每个接收批次的实测质量和水分，并与种植输出或上游小麦数据集核对。
 
+原始记录基准　每 1,000 kg 净可销售润麦籽粒产出。
+
 - Selected flow: 收获的非种用小麦籽粒
 - Flow property / unit: Mass / kg
 - Amount rule: 清理和调质前按批次测量的接收质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售润麦籽粒产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_postharvest_inputs`
 - Range: 暂定接收量与产品量比值筛查
@@ -343,13 +365,15 @@ sync_with: pcr.en-US.md
 
 记录润麦加水量以及单独计量的清洗用水。没有水分平衡时，不得仅从籽粒质量差推断吸水量。
 
+原始记录基准　每 1,000 kg 净可销售润麦籽粒产出。
+
 - Selected flow: 工艺用水
 - Flow property / unit: Mass / kg
 - Amount rule: 按批次测量的加水量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售润麦籽粒产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_postharvest_inputs`
 - Range: 暂定润麦用水筛查
@@ -365,13 +389,15 @@ sync_with: pcr.en-US.md
 
 分别记录用于干燥、输送、通风、清理、搬运和润麦的电力与燃料。
 
+原始记录基准　每 1,000 kg 净可销售润麦籽粒产出。
+
 - Selected flow: 收获后操作的电力和燃料供应
 - Flow property / unit: Energy / MJ
 - Amount rule: 实测仪表、账单或设备日志数据，按已披露因子换算为 MJ
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售润麦籽粒产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 基于收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_postharvest_inputs`
 - Range: 暂定收获后能源筛查
@@ -395,12 +421,14 @@ sync_with: pcr.en-US.md
 
 这是经所含干燥、清理、搬运和润麦操作后的声明参考产品。
 
+产出计量　按声明水分基准计恰好 1,000 kg 净可销售产品。
+
 - Selected flow: Tempered wheat grain `78bd12e1-801c-4f96-a880-dba39e22783c`
 - Flow property / unit: Mass / kg
-- Amount rule: 按声明水分基准计恰好 1,000 kg 净可销售产品
+- Amount rule: 1000 kg
 - Value mode: 固定值（`fixed_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: PCR 参考流
+- Normalization basis: 每 1000 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 来源规则（`source_rule`）
 - Range: 参考流恒等约束
@@ -418,13 +446,15 @@ sync_with: pcr.en-US.md
 
 记录筛下物、石块、作为废物收集的粉尘以及从可销售产品中剔除的籽粒。出售或作为联产品利用的物料应改记为产品流。
 
+原始记录基准　每 1,000 kg 净可销售润麦籽粒产出。
+
 - Selected flow: 小麦清理筛下物和剔除物
 - Flow property / unit: Mass / kg
 - Amount rule: 按批次测量的剔除或收集废物质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1,000 kg 净可销售润麦籽粒产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_postharvest_outputs`
 - Range: 暂定清理损失筛查
@@ -442,13 +472,15 @@ sync_with: pcr.en-US.md
 
 记录干燥、输送和清理产生的实测或计算未捕集颗粒物排放；不得包括已计入收集筛下物的粉尘。
 
+原始记录基准　每 1,000 kg 净可销售润麦籽粒产出。
+
 - Selected flow: 籽粒搬运产生的空气颗粒物
 - Flow property / unit: Mass / kg
 - Amount rule: 实测排放，或根据设备特定因子和处理量计算排放
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1,000 kg 净可销售润麦籽粒产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1000 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 基于收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_postharvest_outputs`
 - Range: 暂定粉尘排放筛查
@@ -469,17 +501,17 @@ sync_with: pcr.en-US.md
 | `allocation_rotation` | shared_rotation_operations | 作物特定操作直接归属。真正跨作物或跨年度共享的操作按处理面积、作业时间或实测用量等物理驱动量分配，并披露驱动量和时期。 | `fao-leap-animal-feeds-2016` |
 | `allocation_waste` | postharvest_rejects | 无预期市场或内部生产用途的物料作为废物。筛下物或剔除籽粒若销售或用于生产，应改记为产品流并应用多功能性层级。 | `eu-pef-2021-2279` |
 
-## 8. 前景数据收集、计算与质量规则
+## 8. 前景数据采集、计算与质量规则
 
-### 数据收集规程
+### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_crop_inputs` | `crop_cultivation` | 种子、肥料、改良剂、植保、灌溉、燃料和电力输入 | 发票、领用单、施用日志、仪表、田间记录 | 产品身份；数量；养分或有效成分分析；田地面积；日期；作业；仪表或发票编号 | 将采购和领用量与田间施用及仪表记录核对 | 原始单位，以及经记录换算后的 kg、m3、kWh 或 MJ | 每次施用或作业 | 完整声明作物周期 | 每块代表田地或同质田组 | 按产品和田块求和，再按净可销售籽粒产量归一化 | 发票或领用记录、校准仪表、施用日志、田地图和换算因子来源 |
-| `cp_harvest_outputs` | `crop_cultivation` | 收获籽粒和收集作物联产品 | 磅单、产量监测仪、水分检测、田间与仓储日志 | 总质量；净质量；水分；田地面积；批次号；剔除质量；收集秸秆质量和干物质比例 | 校准衡器或经验证产量监测仪，并与入库单核对 | kg、% m/m 水分、ha | 每个收获批次 | 声明作物周期的完整收获期 | 每块代表田地和每个仓储接收点 | 分别汇总批次干物质与收货质量，保留产量加权水分 | 衡器校准、水分仪校准、批次核对和田间至仓储质量平衡 |
-| `cp_nitrogen_activity` | `crop_cultivation` | 受管理土壤氮和碳活动数据 | 肥料记录、改良剂分析、产量和残余物记录、土壤和管理记录 | 合成 N；有机 N；残余物产量和含 N 量；移除比例；尿素；石灰；土壤类型；气候；灌溉；方法层级 | 汇编声明 IPCC 或认可区域方法所需活动数据 | kg N、kg 产品、kg 干物质、ha | 每次施用和年度作物周期计算 | 完整作物周期及适用排放期 | 每块代表田地或同质排放分层 | 分层计算后汇总排放，再按可销售籽粒产出归一化 | 来源记录、实验室分析、方法版本、因子、公式和独立复算 |
-| `cp_postharvest_inputs` | `postharvest_conditioning` | 接收籽粒、调质水、电力和燃料 | 接收单、水分检测、水与能源仪表、发票、批次日志 | 批次号；接收质量和水分；加水量；电力；燃料；作业；起止时间 | 校准衡器、水分检测、仪表、发票或设备日志 | kg、% m/m 水分、m3、kWh、MJ | 每批次和账单期 | 数据集代表的全部批次和操作 | 每个代表性接收与调质场地 | 共享仪表总量按实测处理量或运行时间分配并披露方法 | 衡器和仪表校准、发票、批次表和仪表核对 |
-| `cp_postharvest_outputs` | `postharvest_conditioning` | 可销售籽粒、筛下物、剔除物和粉尘 | 出库单、水分与等级检测、废物单、排放测量或设备因子 | 可销售质量；水分；等级；废物质量；去向；颗粒物结果或因子；处理量 | 校准衡器和实验室或检验记录；优先实测排放 | kg 和 % m/m 水分 | 每个成品批次和废物流转 | 全部代表性收获后批次 | 每个代表性发运、仓储与废物处理场地 | 按湿基和干基核对来料籽粒、加水、可销售产出、废物和水分变化 | 衡器校准、检测报告、废物接收单、质量平衡检查及所用因子来源 |
+| `cp_crop_inputs` | `crop_cultivation` | 种子、肥料、改良剂、植保、灌溉、燃料和电力输入 | 发票、领用单、施用日志、仪表、田间记录 | 产品身份；数量；养分或有效成分分析；田地面积；日期；作业；仪表或发票编号 | 将采购和领用量与田间施用及仪表记录核对。按产品和田块求和，再按净可销售籽粒产量归一化 | 原始单位，以及经记录换算后的 kg、m3、kWh 或 MJ | 每次施用或作业 | 完整声明作物周期 | 每块代表田地或同质田组 | 每 1000 kg 参考流 | 发票或领用记录、校准仪表、施用日志、田地图和换算因子来源 |
+| `cp_harvest_outputs` | `crop_cultivation` | 收获籽粒和收集作物联产品 | 磅单、产量监测仪、水分检测、田间与仓储日志 | 总质量；净质量；水分；田地面积；批次号；剔除质量；收集秸秆质量和干物质比例 | 校准衡器或经验证产量监测仪，并与入库单核对。分别汇总批次干物质与收货质量，保留产量加权水分 | kg、% m/m 水分、ha | 每个收获批次 | 声明作物周期的完整收获期 | 每块代表田地和每个仓储接收点 | 每 1000 kg 参考流 | 衡器校准、水分仪校准、批次核对和田间至仓储质量平衡 |
+| `cp_nitrogen_activity` | `crop_cultivation` | 受管理土壤氮和碳活动数据 | 肥料记录、改良剂分析、产量和残余物记录、土壤和管理记录 | 合成 N；有机 N；残余物产量和含 N 量；移除比例；尿素；石灰；土壤类型；气候；灌溉；方法层级 | 汇编声明 IPCC 或认可区域方法所需活动数据。分层计算后汇总排放，再按可销售籽粒产出归一化 | kg N、kg 产品、kg 干物质、ha | 每次施用和年度作物周期计算 | 完整作物周期及适用排放期 | 每块代表田地或同质排放分层 | 每 1000 kg 参考流 | 来源记录、实验室分析、方法版本、因子、公式和独立复算 |
+| `cp_postharvest_inputs` | `postharvest_conditioning` | 接收籽粒、调质水、电力和燃料 | 接收单、水分检测、水与能源仪表、发票、批次日志 | 批次号；接收质量和水分；加水量；电力；燃料；作业；起止时间 | 校准衡器、水分检测、仪表、发票或设备日志。共享仪表总量按实测处理量或运行时间分配并披露方法 | kg、% m/m 水分、m3、kWh、MJ | 每批次和账单期 | 数据集代表的全部批次和操作 | 每个代表性接收与调质场地 | 每 1000 kg 参考流 | 衡器和仪表校准、发票、批次表和仪表核对 |
+| `cp_postharvest_outputs` | `postharvest_conditioning` | 可销售籽粒、筛下物、剔除物和粉尘 | 出库单、水分与等级检测、废物单、排放测量或设备因子 | 可销售质量；水分；等级；废物质量；去向；颗粒物结果或因子；处理量 | 校准衡器和实验室或检验记录；优先实测排放。按湿基和干基核对来料籽粒、加水、可销售产出、废物和水分变化 | kg 和 % m/m 水分 | 每个成品批次和废物流转 | 全部代表性收获后批次 | 每个代表性发运、仓储与废物处理场地 | 每 1000 kg 参考流 | 衡器校准、检测报告、废物接收单、质量平衡检查及所用因子来源 |
 
 ### 计算规则
 
@@ -490,6 +522,7 @@ sync_with: pcr.en-US.md
 | `calc_managed_soil_emissions` | 受管理土壤氮排放 | 将声明 IPCC 层级公式用于合成与有机 N、作物残余物 N、挥发、沉降、淋溶和径流活动数据；需要时将 N2O-N 换算为 N2O，并避免路径间重复计算。 | 氮活动字段；残余物数据；区域条件；所选因子 | 直接和间接 N2O 及相关氮损失流 | `ipcc-2019-managed-soils` |
 | `calc_lime_urea_co2` | 石灰和尿素施用 | 依据收集的石灰和尿素施用量及声明 IPCC 含碳量或排放因子计算 CO2。 | 石灰类型和质量；尿素质量；所选因子 | 每作物周期 kg CO2 | `ipcc-2019-managed-soils` |
 | `calc_postharvest_mass_balance` | 收获后调质 | 核对接收干物质与可销售产品干物质、收集联产品、废物和实测损失；加水和除水须与干物质损失分开报告。 | 接收与输出质量；水分；加水；废物与联产品质量 | 含未解释差额的湿质量和干物质平衡 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

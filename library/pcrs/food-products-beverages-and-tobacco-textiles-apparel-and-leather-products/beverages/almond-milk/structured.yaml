@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net almond-based beverage"
   how_well: "Meets the declared recipe, food-safety treatment, packaging configuration, and market-state specification"
   how_long_or_cycle: "One production-batch output at the beverage plant gate; shelf life is declared but not modelled unless storage is included"
-  reference_flow_link: "One kilogram of packaged Almond milk output from beverage_finishing"
+  reference_flow_link: "packaged_almond_milk"
 system_boundary:
   rules:
     - rule_id: boundary_complete_foreground
@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link upstream datasets for almond material, other ingredients, water, energy carriers, packaging, transport to the plant, and external waste or wastewater treatment. Supplier-specific datasets are preferred when material."
   disclosure: "Declare received almond form and origin, formulation route, on-site preparation and separation, thermal-treatment route, residue status and destination, packaging configuration, included transport, and any excluded or externally operated process."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Almond milk"
     uuid: "c2d5b4f7-ef33-477e-8b8c-4114e05d3346"
@@ -140,7 +140,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -167,7 +167,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -193,7 +193,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -207,14 +207,14 @@ process_inventory:
           name: "Electricity, supplied to the site"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for preparation, wet milling, pumping, separation, mixing, and transfer using submetered data or a documented allocation from a shared meter."
+          description: "Record electricity for preparation, wet milling, pumping, separation, mixing, and transfer using submetered data or a documented allocation from a shared meter. Source basis — per 1 kg formulated beverage transferred to finishing, then normalized to reference output."
           amount:
             expression: "metered electricity or calculated equipment load multiplied by operating time"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg formulated beverage transferred to finishing, then normalized to reference output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_records
@@ -239,14 +239,14 @@ process_inventory:
           name: "Formulated almond beverage, intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Calculate the transferred beverage from calibrated vessel or flow measurements and reconcile it with batch inputs, retained material, samples, spills, and separated residue."
+          description: "Calculate the transferred beverage from calibrated vessel or flow measurements and reconcile it with batch inputs, retained material, samples, spills, and separated residue. Source basis — per production batch."
           amount:
             expression: "measured transfer mass or volume converted with measured batch density"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per production batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_batch_output_records
@@ -264,7 +264,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -296,7 +296,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -314,7 +314,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -340,7 +340,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -367,7 +367,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -395,13 +395,13 @@ process_inventory:
           flow_ref:
             uuid: "c2d5b4f7-ef33-477e-8b8c-4114e05d3346"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This row is the quantitative reference. Net beverage mass excludes packaging and is reconciled to accepted filled units."
+          description: "This row is the quantitative reference. Net beverage mass excludes packaging and is reconciled to accepted filled units. Output measurement — 1 kg net packaged almond milk."
           amount:
-            expression: "1 kg net packaged almond milk"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -419,7 +419,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -445,7 +445,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -469,7 +469,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -495,7 +495,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -529,7 +529,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged almond milk"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -576,84 +576,84 @@ dataset_production:
       flow_role: "Almond and recipe inputs"
       record_type: "Purchase, receiving, inventory, and batch-issue records"
       raw_fields: "material id; supplier; origin; lot; input form; moisture or solids basis; opening and closing inventory; issued mass; returned mass"
-      collection_method: "Reconcile lot and batch records to calibrated scales"
+      collection_method: "Reconcile lot and batch records to calibrated scales. Sum consumed mass equal to opening plus receipts minus closing, returns, and documented diversions; normalize to accepted output"
       unit: "kg as supplied and kg dry matter when converted"
       frequency: "Each batch; monthly reconciliation"
       temporal_coverage: "At least 12 consecutive representative months when available; otherwise the declared production period"
       site_scope: "All included lines and products"
-      aggregation_rule: "Sum consumed mass equal to opening plus receipts minus closing, returns, and documented diversions; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; supplier specification; signed batch record; inventory reconciliation"
     - protocol_id: cp_water_and_wastewater_records
       process_id: "almond_base_preparation_cleaning_and_wastewater"
       flow_role: "Formulation, preparation, cleaning water, and wastewater"
       record_type: "Meter, batch, cleaning-cycle, and effluent records"
       raw_fields: "meter start and end; batch charge; cycle volume; incorporated water; cooling water; effluent volume or mass; density; pollutant tests; destination"
-      collection_method: "Read calibrated meters and reconcile with batch recipes and water balance"
+      collection_method: "Read calibrated meters and reconcile with batch recipes and water balance. Separate incorporated, evaporated, recirculated, and discharged water; normalize net use and effluent to accepted output"
       unit: "kg or m3 with documented density"
       frequency: "Each batch or shift; monthly reconciliation"
       temporal_coverage: "Same reporting period as accepted product output, including seasonal and cleaning-cycle variation"
       site_scope: "All included water users and discharge points"
-      aggregation_rule: "Separate incorporated, evaporated, recirculated, and discharged water; normalize net use and effluent to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; recipe record; cleaning log; laboratory result; utility invoice reconciliation"
     - protocol_id: cp_energy_records
       process_id: "almond_base_preparation_beverage_finishing_cleaning_and_wastewater"
       flow_role: "Electricity and thermal energy"
       record_type: "Submeter, fuel, steam, purchased-heat, and equipment records"
       raw_fields: "meter readings; carrier; energy unit; equipment load; run time; throughput; shared-meter allocation driver"
-      collection_method: "Prefer submetering; otherwise calculate from verified load and time or allocate a reconciled shared meter"
+      collection_method: "Prefer submetering; otherwise calculate from verified load and time or allocate a reconciled shared meter. Sum by carrier; subtract unrelated loads; allocate shared use with a causal driver; normalize to accepted output"
       unit: "kWh or MJ by carrier"
       frequency: "Each campaign or shift; monthly reconciliation"
       temporal_coverage: "Same reporting period as accepted product output, including start-up, shutdown, and seasonal loads"
       site_scope: "All foreground equipment and utilities"
-      aggregation_rule: "Sum by carrier; subtract unrelated loads; allocate shared use with a causal driver; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; utility invoice; equipment specification; run log; allocation worksheet"
     - protocol_id: cp_batch_output_records
       process_id: "almond_base_preparation_beverage_finishing"
       flow_role: "Intermediate transfer and accepted product"
       record_type: "Vessel, flowmeter, density, filler, and quality-release records"
       raw_fields: "batch id; transfer volume or mass; density; filled units; net fill; accepted units; samples; rework; hold and reject quantities"
-      collection_method: "Measure transfer and accepted fill; convert volume with measured batch density"
+      collection_method: "Measure transfer and accepted fill; convert volume with measured batch density. Reconcile formulated transfer to accepted output, losses, samples, rework, and inventory change"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Every represented batch in the declared reporting period"
       site_scope: "All included production lines"
-      aggregation_rule: "Reconcile formulated transfer to accepted output, losses, samples, rework, and inventory change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated vessel or meter; density test; filler checks; release record; mass-balance sign-off"
     - protocol_id: cp_packaging_records
       process_id: "beverage_finishing"
       flow_role: "Packaging inputs and scrap"
       record_type: "Bill of materials, issue, unit-count, inventory, and scrap records"
       raw_fields: "component id; material; mass per unit; recycled content; issued count or mass; accepted units; returned units; scrap; destination"
-      collection_method: "Reconcile component issue and measured scrap against accepted filled units"
+      collection_method: "Reconcile component issue and measured scrap against accepted filled units. Calculate consumed mass by material and normalize to net beverage mass; keep reusable assets separate"
       unit: "kg"
       frequency: "Each campaign; monthly reconciliation"
       temporal_coverage: "Same reporting period and product-packaging configurations as accepted output"
       site_scope: "Primary, secondary, and attributable tertiary packaging"
-      aggregation_rule: "Calculate consumed mass by material and normalize to net beverage mass; keep reusable assets separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Verified component mass; supplier specification; inventory record; scrap ticket"
     - protocol_id: cp_residue_and_loss_records
       process_id: "almond_base_preparation_beverage_finishing"
       flow_role: "Almond residue, rejects, off-specification beverage, and packaging loss"
       record_type: "Scale, dispatch, rework, waste-manifest, and destination records"
       raw_fields: "material type; wet mass; dry-matter result when used; rework; destination; waste or co-product status; revenue if economic allocation is used"
-      collection_method: "Weigh each material stream or verify container mass and collection frequency"
+      collection_method: "Weigh each material stream or verify container mass and collection frequency. Subtract internal rework; aggregate by destination and status; normalize to accepted output"
       unit: "kg wet and kg dry matter where relevant"
       frequency: "Each batch or dispatch"
       temporal_coverage: "Same reporting period as production, with dispatch timing and inventory change reconciled"
       site_scope: "All included loss and residue streams"
-      aggregation_rule: "Subtract internal rework; aggregate by destination and status; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; dispatch ticket; waste manifest; buyer record; dry-matter test"
     - protocol_id: cp_cleaning_records
       process_id: "cleaning_and_wastewater"
       flow_role: "Cleaning agents and cleaning cycles"
       record_type: "Chemical dosing, concentration, cycle, and inventory records"
       raw_fields: "chemical id; supplied concentration; dose; cycle count; line; opening and closing inventory; returned chemical"
-      collection_method: "Read dosing system or reconcile issued chemical to completed cycles"
+      collection_method: "Read dosing system or reconcile issued chemical to completed cycles. Sum by chemical; separate active-substance conversions; normalize to accepted output"
       unit: "kg as supplied and kg active substance when converted"
       frequency: "Each cleaning cycle; monthly reconciliation"
       temporal_coverage: "Every cleaning cycle attributable to the declared production period"
       site_scope: "All included wet-processing and filling equipment"
-      aggregation_rule: "Sum by chemical; separate active-substance conversions; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Doser calibration; safety data sheet; concentration test; cleaning log; inventory reconciliation"
     - protocol_id: cp_thermal_process_records
       process_id: "beverage_finishing"
@@ -720,6 +720,15 @@ dataset_production:
       output: "Product-attributable utility by carrier"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and scope"
@@ -827,19 +836,19 @@ data_sources:
     used_for: "Almond-beverage formulation, homogenisation, thermal-treatment process decomposition, route disclosure, and process-record needs; experimental conditions are not category defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:42ca9b2f68ff848ff52d6135a99fb78b7f63dcc9a66ebf71d8397eb9c029892e"
+  source_sha256: "sha256:58ea34f27932d623796a975289fcdf5cbcf84664a4e2024f8b9d4256e1e81220"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6470"
+    - unit_id: "normative_6510"
       family: "system_boundary"
       span:
         start:
-          offset: 6470
-          line: 63
+          offset: 6510
+          line: 65
           column: 1
         end:
-          offset: 8906
-          line: 83
+          offset: 8946
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Almonds or a declared almond ingredient and all other formulation, utility, cleaning, and packaging inputs received at the beverage plant |\n| starting_condition_role | Foreground manufacturing-gate input condition |\n| product_classification_scope | CPC 3.0 code 24422 as classification context; canonical scope is the almond-based beverage definition in this PCR |\n| recursive_input_rule | An almond-milk or almond-beverage intermediate purchased from another producer is recorded once as an upstream product input with its own supplier dataset; do not recursively recreate its manufacturing inventory inside this foreground process. |\n| upstream_dataset_requirement | Link upstream datasets for almond material, other ingredients, water, energy carriers, packaging, transport to the plant, and external waste or wastewater treatment. Supplier-specific datasets are preferred when material. |\n| disclosure | Declare received almond form and origin, formulation route, on-site preparation and separation, thermal-treatment route, residue status and destination, packaging configuration, included transport, and any excluded or externally operated process. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_complete_foreground` | Beverage plant foreground | Include all material and energy flows for preparation/formulation, stabilisation, thermal treatment, filling, packaging, cleaning, and on-site waste handling that occur inside the declared plant boundary. | `eu-pef-2021`; `iso-14044-2006` |\n| `boundary_no_silent_cutoff` | Inventory completeness | Do not omit a known flow solely because no default amount is supplied; collect it, document a justified negligible-flow screen, or disclose the data gap. | `eu-pef-2021` |\n| `boundary_upstream_links` | Purchased inputs and treatment services | Represent excluded upstream production and off-site treatment with linked datasets and disclose dataset geography, technology, and reference period. | `eu-pef-2021`; `iso-14044-2006` |\n| `boundary_route_disclosure` | Product and process identity | Declare whether the beverage is made by direct almond extraction or by formulation from almond ingredients and whether it is pasteurised, UHT-treated, or otherwise stabilised. | `fda-pbma-guidance-2023`; `redan-2024-almond-beverage-htst` |\n\n"
       headings:
@@ -858,12 +867,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6470
-              line: 63
+              offset: 6510
+              line: 65
               column: 1
             end:
-              offset: 6491
-              line: 63
+              offset: 6531
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -878,16 +887,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27678"
+    - unit_id: "normative_27703"
       family: "allocation"
       span:
         start:
-          offset: 27678
-          line: 461
+          offset: 27703
+          line: 469
           column: 1
         end:
-          offset: 28976
-          line: 470
+          offset: 29001
+          line: 478
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | Shared operations and outputs | Avoid allocation first by process subdivision, separate metering, or expanding the data collection to preserve physical causality. | `iso-14044-2006`; `eu-pef-2021` |\n| `allocation_physical_then_economic` | Unavoidable multifunctionality | When subdivision is not feasible, use a documented physical relationship that reflects causality; use economic allocation only when a defensible physical relationship cannot be established, and disclose prices, period, currency, and sensitivity. | `iso-14044-2006`; `eu-pef-2021` |\n| `allocation_residue_status` | Almond residue and recovered off-specification product | Classify the output before allocation. Waste receives no co-product credit and carries its treatment; a saleable co-product receives the selected allocation only after its quantity, destination, and market status are evidenced. | `eu-pef-2021` |\n| `allocation_shared_utilities` | Shared energy, water, cleaning, and packaging lines | Prefer submetered or cycle-specific use; otherwise allocate by documented equipment operating time, throughput, or another causal driver and report the driver. | `eu-pef-2021` |\n\n"
       headings:
@@ -906,12 +915,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27678
-              line: 461
+              offset: 27703
+              line: 469
               column: 1
             end:
-              offset: 27718
-              line: 461
+              offset: 27743
+              line: 469
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -926,16 +935,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39369"
+    - unit_id: "normative_40108"
       family: "validation"
       span:
         start:
-          offset: 39369
-          line: 507
+          offset: 40108
+          line: 516
           column: 1
         end:
-          offset: 41543
-          line: 521
+          offset: 42282
+          line: 530
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The product flow UUID, Mass flow-property UUID, mass unit-group UUID, kg unit, and 1 kg net amount must match the reference-flow definition. |  |\n| `validate_required_qualifiers` | Dataset metadata | Fail completeness when any required qualifier is missing or when plant source, treatment route, packaging, or market state is ambiguous. | `fda-pbma-guidance-2023`; `codex-stan-206-1999` |\n| `validate_process_coverage` | Foreground inventory | Confirm that all three required process groups are represented and that omitted route-specific operations are explicitly not applicable rather than silently absent. | `redan-2024-almond-beverage-htst`; `eu-pef-2021` |\n| `validate_mass_balance` | Batch and period inventory | Require a documented mass-balance residual and investigate material unexplained differences before the dataset is released. | `eu-pef-2021` |\n| `validate_water_separation` | Water inventory | Confirm that incorporated, preparation, cleaning, cooling, recirculated, and discharged water are separated or that any aggregation is justified and non-duplicative. |  |\n| `validate_energy_carriers` | Energy inventory | Confirm that electricity and each thermal-energy carrier are reported separately and converted with documented factors. | `eu-pef-2021` |\n| `validate_residue_allocation` | Almond residue and off-specification output | Confirm destination and waste or co-product status before applying allocation or treatment; no unsubstantiated avoided-product credit is allowed. | `iso-14044-2006`; `eu-pef-2021` |\n| `validate_reasoned_estimates` | Provisional ranges | Treat every `reasoned_estimate` range as a screening flag only; do not replace collected foreground values with its midpoint or publish it as an allowed range without review. |  |\n| `validate_data_quality_disclosure` | Published dataset package | Confirm temporal, geographical, technological, completeness, meter-quality, proxy, allocation, and uncertainty disclosures and identify every skipped check. | `iso-14044-2006`; `eu-pef-2021` |\n\n"
       headings:
@@ -954,12 +963,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39369
-              line: 507
+              offset: 40108
+              line: 516
               column: 1
             end:
-              offset: 39391
-              line: 507
+              offset: 40130
+              line: 516
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -978,272 +987,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_complete_foreground"
       identity_kind: "explicit"
-      unit_id: "normative_6470"
+      unit_id: "normative_6510"
       source_span:
         start:
-          offset: 7812
-          line: 78
+          offset: 7852
+          line: 80
           column: 1
         end:
-          offset: 8115
-          line: 78
+          offset: 8155
+          line: 80
           column: 304
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_no_silent_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_6470"
+      unit_id: "normative_6510"
       source_span:
         start:
-          offset: 8116
-          line: 79
+          offset: 8156
+          line: 81
           column: 1
         end:
-          offset: 8344
-          line: 79
+          offset: 8384
+          line: 81
           column: 229
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6470"
+      unit_id: "normative_6510"
       source_span:
         start:
-          offset: 8345
-          line: 80
+          offset: 8385
+          line: 82
           column: 1
         end:
-          offset: 8601
-          line: 80
+          offset: 8641
+          line: 82
           column: 257
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_route_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_6470"
+      unit_id: "normative_6510"
       source_span:
         start:
-          offset: 8602
-          line: 81
+          offset: 8642
+          line: 83
           column: 1
         end:
-          offset: 8904
-          line: 81
+          offset: 8944
+          line: 83
           column: 303
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_27678"
+      unit_id: "normative_27703"
       source_span:
         start:
-          offset: 27791
-          line: 465
+          offset: 27816
+          line: 473
           column: 1
         end:
-          offset: 28018
-          line: 465
+          offset: 28043
+          line: 473
           column: 228
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_27678"
+      unit_id: "normative_27703"
       source_span:
         start:
-          offset: 28019
-          line: 466
+          offset: 28044
+          line: 474
           column: 1
         end:
-          offset: 28373
-          line: 466
+          offset: 28398
+          line: 474
           column: 355
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_27678"
+      unit_id: "normative_27703"
       source_span:
         start:
-          offset: 28374
-          line: 467
+          offset: 28399
+          line: 475
           column: 1
         end:
-          offset: 28708
-          line: 467
+          offset: 28733
+          line: 475
           column: 335
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_27678"
+      unit_id: "normative_27703"
       source_span:
         start:
-          offset: 28709
-          line: 468
+          offset: 28734
+          line: 476
           column: 1
         end:
-          offset: 28974
-          line: 468
+          offset: 28999
+          line: 476
           column: 266
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 39464
-          line: 511
+          offset: 40203
+          line: 520
           column: 1
         end:
-          offset: 39660
-          line: 511
+          offset: 40399
+          line: 520
           column: 197
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 39661
-          line: 512
+          offset: 40400
+          line: 521
           column: 1
         end:
-          offset: 39903
-          line: 512
+          offset: 40642
+          line: 521
           column: 243
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 39904
-          line: 513
+          offset: 40643
+          line: 522
           column: 1
         end:
-          offset: 40176
-          line: 513
+          offset: 40915
+          line: 522
           column: 273
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 40177
-          line: 514
+          offset: 40916
+          line: 523
           column: 1
         end:
-          offset: 40375
-          line: 514
+          offset: 41114
+          line: 523
           column: 199
     - pointer: "/validation_rules/4"
       rule_id: "validate_water_separation"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 40376
-          line: 515
+          offset: 41115
+          line: 524
           column: 1
         end:
-          offset: 40596
-          line: 515
+          offset: 41335
+          line: 524
           column: 221
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_carriers"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 40597
-          line: 516
+          offset: 41336
+          line: 525
           column: 1
         end:
-          offset: 40784
-          line: 516
+          offset: 41523
+          line: 525
           column: 188
     - pointer: "/validation_rules/6"
       rule_id: "validate_residue_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 40785
-          line: 517
+          offset: 41524
+          line: 526
           column: 1
         end:
-          offset: 41046
-          line: 517
+          offset: 41785
+          line: 526
           column: 262
     - pointer: "/validation_rules/7"
       rule_id: "validate_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 41047
-          line: 518
+          offset: 41786
+          line: 527
           column: 1
         end:
-          offset: 41281
-          line: 518
+          offset: 42020
+          line: 527
           column: 235
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 41282
-          line: 519
+          offset: 42021
+          line: 528
           column: 1
         end:
-          offset: 41541
-          line: 519
+          offset: 42280
+          line: 528
           column: 260
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6470"
+      unit_id: "normative_6510"
       source_span:
         start:
-          offset: 6470
-          line: 63
+          offset: 6510
+          line: 65
           column: 1
         end:
-          offset: 6491
-          line: 63
+          offset: 6531
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6470"
+      unit_id: "normative_6510"
       source_span:
         start:
-          offset: 6519
-          line: 67
+          offset: 6559
+          line: 69
           column: 1
         end:
-          offset: 7739
-          line: 74
+          offset: 7779
+          line: 76
           column: 264
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27678"
+      unit_id: "normative_27703"
       source_span:
         start:
-          offset: 27678
-          line: 461
+          offset: 27703
+          line: 469
           column: 1
         end:
-          offset: 27718
-          line: 461
+          offset: 27743
+          line: 469
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39369"
+      unit_id: "normative_40108"
       source_span:
         start:
-          offset: 39369
-          line: 507
+          offset: 40108
+          line: 516
           column: 1
         end:
-          offset: 39391
-          line: 507
+          offset: 40130
+          line: 516
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1252,5 +1261,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:42ca9b2f68ff848ff52d6135a99fb78b7f63dcc9a66ebf71d8397eb9c029892e"
-  generated_content_sha256: "sha256:70da366a5119cfbbfe6c25e78883769711be8d2806f76f73d78e7da4ae865b87"
+    sha256: "sha256:58ea34f27932d623796a975289fcdf5cbcf84664a4e2024f8b9d4256e1e81220"
+  generated_content_sha256: "sha256:b4352e4f9ffa348b92543db0512f4ec1070a4d72261a5df9660b27ca9b2f0522"

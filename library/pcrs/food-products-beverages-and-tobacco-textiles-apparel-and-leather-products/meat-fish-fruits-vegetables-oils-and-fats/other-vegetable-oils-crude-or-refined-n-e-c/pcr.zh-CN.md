@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格油，不含包装质量 |
 | How well | 声明植物来源、提取和精炼路线、等级/规范、添加剂状态、水分与杂质基准、物态和包装状态 |
 | How long or cycle | 一个放行批次或声明的代表性生产期；本中间产品不设使用寿命 |
-| reference_flow_link | `storage_packaging_release` 中的 `release_reference_product` |
+| reference_flow_link | `release_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 其他未另分类的粗制或精制植物油 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 植物俗名和学名；含油原料；粗制、初榨、冷榨或精制状态；机械、溶剂、化学精炼或物理精炼路线；食用或技术等级；适用规范；物态和发运温度；散装或包装物料清单；场址、地域和数据期 |
 
 构建前景数据包时，每项必需限定信息都应写入元数据、过程说明、参考流备注、产品说明或等效字段。现有通用或仅精炼 Tiangong 候选均无法覆盖完整的粗制或精制语义边界，因此参考产品 UUID 保持未解决。
+
+产品及交付条件　`storage_packaging_release` 中的 `release_reference_product`
 
 ## 4. 计量与单位规则
 
@@ -109,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录净接收芝麻籽质量；仅适用于芝麻路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -124,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录净接收干乳木果仁质量；仅适用于乳木果路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -139,7 +141,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录净接收稳定化或未稳定化米糠质量；仅适用于米糠油路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -154,7 +156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录净接收玉米胚芽质量；仅适用于玉米油路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -169,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录净接收棕榈仁质量；仅适用于棕榈仁油路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -184,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录净接收亚麻籽质量；仅适用于亚麻籽油路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -199,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量制备电力，或采用有记录的因果分摊。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -214,7 +216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量调质或热处理使用的蒸汽焓。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -229,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅计量直接燃烧制备设备消耗的天然气。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
@@ -244,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量清洗或调质的外部补充水，不含循环水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -259,7 +261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用冷藏原料库时，按库存平衡分配制冷剂补充量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -286,7 +288,7 @@ sync_with: pcr.en-US.md
 - 数量规则：芝麻路线清理、调质、焙炒和破碎后的实测转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
@@ -303,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量去除异物。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -320,7 +322,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录除尘后的实测释放或经验证计算值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
@@ -336,13 +338,15 @@ sync_with: pcr.en-US.md
 
 已制备芝麻籽作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：已制备芝麻籽
 - 流属性/单位：Mass / kg
 - 数量规则：实测进入压榨或萃取的芝麻原料；其他植物路线新增其准确原料卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`gonzalez-sesame-biorefinery-2025`
@@ -351,13 +355,15 @@ sync_with: pcr.en-US.md
 
 电力作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：设施供电电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量驱动、压榨、泵送、过滤和溶剂回收电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -366,13 +372,15 @@ sync_with: pcr.en-US.md
 
 蒸汽作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：计量蒸煮、脱溶或溶剂回收的蒸汽焓。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`fao-oil-processing-1994`; `sun-rice-bran-oil-2022`
@@ -381,13 +389,15 @@ sync_with: pcr.en-US.md
 
 天然气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：天然气
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量提取设备直接使用的天然气；只有外购蒸汽过界时省略。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
 - 来源：`eu-fdm-bat-2019`
@@ -396,13 +406,15 @@ sync_with: pcr.en-US.md
 
 正己烷作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：正己烷
 - 流属性/单位：Mass / kg
 - 数量规则：由采购与库存平衡计算补充量；仅适用于声明的溶剂路线。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
 - 来源：`fao-oil-processing-1994`; `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -411,13 +423,15 @@ sync_with: pcr.en-US.md
 
 工艺水作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：工艺水
 - 流属性/单位：Volume / m3
 - 数量规则：计量提取、分离或清洗的外部用水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 来源：`jasaw-shea-resource-use-2015`; `naangmenyele-shea-input-output-2023`; `eu-fdm-bat-2019`
@@ -438,13 +452,15 @@ sync_with: pcr.en-US.md
 
 粗芝麻油作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：粗芝麻油
 - 流属性/单位：Mass / kg
 - 数量规则：实测澄清粗芝麻油；其他植物路线新增其准确粗油卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`gonzalez-sesame-biorefinery-2025`; `fao-cxc-79-2019`
@@ -453,13 +469,15 @@ sync_with: pcr.en-US.md
 
 芝麻压榨饼作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗芝麻油。
+
 - 选定流：芝麻压榨饼
 - 流属性/单位：Mass / kg
 - 数量规则：按水分、残油基准和去向称量饼粕。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 粗芝麻油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_records`
 - 来源：`gonzalez-sesame-biorefinery-2025`; `fao-oil-processing-1994`
@@ -470,13 +488,15 @@ sync_with: pcr.en-US.md
 
 废油过滤介质作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：废油过滤介质
 - 流属性/单位：Mass / kg
 - 数量规则：按处理去向称量含滞留油的废介质。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`eu-fdm-bat-2019`
@@ -485,13 +505,15 @@ sync_with: pcr.en-US.md
 
 植物油提取废水作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：植物油提取废水
 - 流属性/单位：Volume / m3
 - 数量规则：计量转入处理或场外去向的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
 - 来源：`naangmenyele-shea-input-output-2023`; `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -502,13 +524,15 @@ sync_with: pcr.en-US.md
 
 正己烷排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：排入空气的正己烷
 - 流属性/单位：Mass / kg
 - 数量规则：溶剂路线控制后的实测释放或分配到空气的溶剂平衡损失。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
 - 来源：`sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -517,13 +541,15 @@ sync_with: pcr.en-US.md
 
 颗粒物排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 粗制植物油。
+
 - 选定流：排入空气的颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：记录控制设施后的实测释放或经验证计算值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
 - 来源：`eu-fdm-bat-2019`
@@ -538,13 +564,15 @@ sync_with: pcr.en-US.md
 
 粗芝麻油作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：粗芝麻油
 - 流属性/单位：Mass / kg
 - 数量规则：实测进入精炼的粗芝麻油；其他植物路线新增其准确粗油卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`fao-cxc-79-2019`; `gonzalez-sesame-biorefinery-2025`
@@ -553,13 +581,15 @@ sync_with: pcr.en-US.md
 
 工艺水作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：工艺水
 - 流属性/单位：Volume / m3
 - 数量规则：计量脱胶、洗涤、真空系统和清洁外部用水，不含循环水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 来源：`fao-cxc-79-2019`; `eu-fdm-bat-2019`
@@ -568,13 +598,15 @@ sync_with: pcr.en-US.md
 
 磷酸作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：磷酸
 - 流属性/单位：Mass / kg
 - 数量规则：按浓度折算配方领用量；仅使用时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -583,13 +615,15 @@ sync_with: pcr.en-US.md
 
 柠檬酸作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：柠檬酸
 - 流属性/单位：Mass / kg
 - 数量规则：按浓度折算配方领用量；仅使用时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -598,13 +632,15 @@ sync_with: pcr.en-US.md
 
 氢氧化钠作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：氢氧化钠
 - 流属性/单位：Mass / kg
 - 数量规则：由溶液浓度和领用记录计算活性 NaOH 质量；仅化学中和路线。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chemical_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -613,13 +649,15 @@ sync_with: pcr.en-US.md
 
 脱色土作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：脱色土
 - 流属性/单位：Mass / kg
 - 数量规则：称量加入批次的干燥黏土质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -628,13 +666,15 @@ sync_with: pcr.en-US.md
 
 活性炭作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：活性炭
 - 流属性/单位：Mass / kg
 - 数量规则：称量加入的干活性炭；仅用于污染物去除时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`fao-oil-processing-1994`
@@ -643,13 +683,15 @@ sync_with: pcr.en-US.md
 
 蒸汽作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：计量加热、汽提和脱臭的蒸汽焓。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`; `sun-rice-bran-oil-2022`
@@ -658,13 +700,15 @@ sync_with: pcr.en-US.md
 
 电力作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：设施供电电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量精炼、真空、泵送、过滤和冷却电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -673,13 +717,15 @@ sync_with: pcr.en-US.md
 
 天然气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：天然气
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量精炼设备直接用气；只有外购蒸汽过界时省略。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
 - 来源：`sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -688,13 +734,15 @@ sync_with: pcr.en-US.md
 
 氮气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：氮气
 - 流属性/单位：Mass / kg
 - 数量规则：使用惰化或汽提时记录计量或供应商数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
 - 来源：`eu-fdm-bat-2019`
@@ -715,13 +763,15 @@ sync_with: pcr.en-US.md
 
 精制芝麻油作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：精制芝麻油
 - 流属性/单位：Mass / kg
 - 数量规则：实测转入储存的合格精制芝麻油；其他植物路线新增准确精制油卡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`fao-cxc-79-2019`; `gonzalez-sesame-biorefinery-2025`
@@ -730,13 +780,15 @@ sync_with: pcr.en-US.md
 
 湿油脚作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：植物油湿油脚
 - 流属性/单位：Mass / kg
 - 数量规则：称量湿油脚并声明水分和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -745,13 +797,15 @@ sync_with: pcr.en-US.md
 
 皂脚作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：植物油皂脚
 - 流属性/单位：Mass / kg
 - 数量规则：按水分和去向称量皂脚；仅化学中和路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -762,13 +816,15 @@ sync_with: pcr.en-US.md
 
 废脱色土作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：废脱色土
 - 流属性/单位：Mass / kg
 - 数量规则：按去向称量含滞留油的废土。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`fao-cxc-79-2019`; `eu-fdm-bat-2019`
@@ -777,13 +833,15 @@ sync_with: pcr.en-US.md
 
 脱臭馏出物作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：植物油脱臭馏出物
 - 流属性/单位：Mass / kg
 - 数量规则：按批次和去向称量馏出物；仅物理精炼或脱臭路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_records`
 - 来源：`fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -792,13 +850,15 @@ sync_with: pcr.en-US.md
 
 植物油精炼废水作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 精制植物油。
+
 - 选定流：植物油精炼废水
 - 流属性/单位：Volume / m3
 - 数量规则：计量转入场内处理或场外去向的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精制植物油
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
 - 来源：`fao-oil-processing-1994`; `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -822,7 +882,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测进入最终储存的粗油；仅粗芝麻油路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
@@ -837,7 +897,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测进入最终储存的精制油；仅精制芝麻油路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
@@ -852,7 +912,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量储存、泵送、灌装、冷却和装运电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -867,7 +927,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量直接加热储存或灌装用气；不存在时省略。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
@@ -882,7 +942,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用冷却储油时，按库存平衡分配制冷剂补充量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -897,7 +957,7 @@ sync_with: pcr.en-US.md
 - 数量规则：桶数乘经核验的净包装质量，再分配至放行油。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -912,7 +972,7 @@ sync_with: pcr.en-US.md
 - 数量规则：容器数乘经核验的净容器质量，再分配至放行油。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -927,7 +987,7 @@ sync_with: pcr.en-US.md
 - 数量规则：箱数乘经核验的净纸箱质量，再分配至放行油。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -949,12 +1009,14 @@ sync_with: pcr.en-US.md
 
 参考其他植物油作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+产出计量　放行损失后、包装皮重前恰好 1 kg 净合格油。
+
 - 选定流：其他未另分类的粗制或精制植物油
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：放行损失后、包装皮重前恰好 1 kg 净合格油。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`unsd-cpc-3-2025`; `eu-pef-method-2021`
@@ -970,7 +1032,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按植物来源和去向称量未返工油。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -985,7 +1047,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量废弃 HDPE 包装。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1000,7 +1062,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量废弃瓦楞纸板。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1017,7 +1079,7 @@ sync_with: pcr.en-US.md
 - 数量规则：除非记录回收或其他去向，否则将制冷剂库存平衡损失分配至空气。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1033,13 +1095,15 @@ sync_with: pcr.en-US.md
 
 天然气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每计量公用工程产出及每 1 kg 放行油品。
+
 - 选定流：天然气
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量锅炉或供热设施的天然气消耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每计量公用工程产出及每 1 kg 放行油品
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
 - 来源：`eu-fdm-bat-2019`; `sun-rice-bran-oil-2022`
@@ -1048,13 +1112,15 @@ sync_with: pcr.en-US.md
 
 燃料油作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每计量公用工程产出及每 1 kg 放行油品。
+
 - 选定流：燃料油
 - 流属性/单位：Mass / kg
 - 数量规则：计量或通过储罐平衡核算锅炉燃料油消耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每计量公用工程产出及每 1 kg 放行油品
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
 - 来源：`eu-fdm-bat-2019`
@@ -1063,13 +1129,15 @@ sync_with: pcr.en-US.md
 
 乳木果仁残渣燃料作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每计量公用工程产出及每 1 kg 放行油品。
+
 - 选定流：乳木果仁残渣
 - 流属性/单位：Mass / kg
 - 数量规则：称量场内燃烧的干乳木果残渣；仅适用于乳木果路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每计量公用工程产出及每 1 kg 放行油品
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
 - 来源：`jasaw-shea-resource-use-2015`; `naangmenyele-shea-input-output-2023`
@@ -1078,13 +1146,15 @@ sync_with: pcr.en-US.md
 
 废水处理用电作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 m3 处理废水及每 1 kg 放行油品。
+
 - 选定流：设施供电电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量泵、曝气、脱水及控制系统用电。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水及每 1 kg 放行油品
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`eu-fdm-bat-2019`
@@ -1093,13 +1163,15 @@ sync_with: pcr.en-US.md
 
 氢氧化钠作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 m3 处理废水及每 1 kg 放行油品。
+
 - 选定流：氢氧化钠
 - 流属性/单位：Mass / kg
 - 数量规则：依据领用量与浓度记录计算废水处理中使用的 NaOH 有效质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水及每 1 kg 放行油品
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_chemical_records`
 - 来源：`eu-fdm-bat-2019`
@@ -1108,13 +1180,15 @@ sync_with: pcr.en-US.md
 
 三氯化铁作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 m3 处理废水及每 1 kg 放行油品。
+
 - 选定流：三氯化铁
 - 流属性/单位：Mass / kg
 - 数量规则：依据领用量与浓度记录计算处理中使用的三氯化铁有效质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水及每 1 kg 放行油品
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_chemical_records`
 - 来源：`eu-fdm-bat-2019`
@@ -1140,7 +1214,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量输送至前景过程的有用蒸汽焓。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -1155,7 +1229,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转供回用的处理后水；不得同时计作新鲜取水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1172,7 +1246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量湿污泥，并申报干物质含量与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1184,12 +1258,14 @@ sync_with: pcr.en-US.md
 
 化石二氧化碳排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 放行油品。
+
 - 选定流：排入空气的化石二氧化碳
 - 流属性/单位：Mass / kg
 - 数量规则：依据实测消耗与经审查因子，逐种化石燃料分别计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
@@ -1199,12 +1275,14 @@ sync_with: pcr.en-US.md
 
 生物源二氧化碳排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 放行油品。
+
 - 选定流：排入空气的生物源二氧化碳
 - 流属性/单位：Mass / kg
 - 数量规则：对生物质燃料单独计算；不得与化石二氧化碳合并。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
@@ -1214,12 +1292,14 @@ sync_with: pcr.en-US.md
 
 甲烷排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 放行油品。
+
 - 选定流：排入空气的甲烷
 - 流属性/单位：Mass / kg
 - 数量规则：逐个燃烧或处理源分别实测或计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
@@ -1229,12 +1309,14 @@ sync_with: pcr.en-US.md
 
 一氧化二氮排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 放行油品。
+
 - 选定流：排入空气的一氧化二氮
 - 流属性/单位：Mass / kg
 - 数量规则：逐个燃烧或处理源分别实测或计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
@@ -1244,12 +1326,14 @@ sync_with: pcr.en-US.md
 
 一氧化氮排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 放行油品。
+
 - 选定流：排入空气的一氧化氮
 - 流属性/单位：Mass / kg
 - 数量规则：记录控制后的实测排放，或依据实测燃料及运行数据计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
@@ -1259,12 +1343,14 @@ sync_with: pcr.en-US.md
 
 二氧化硫排入空气作为一个原子交换跨越该过程边界；其数量按下述规则取得。
 
+原始记录基准　每 1 kg 放行油品。
+
 - 选定流：排入空气的二氧化硫
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放，或依据燃料含硫量和控制效率计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_records`
@@ -1279,7 +1365,7 @@ sync_with: pcr.en-US.md
 - 数量规则：处理后排放体积乘以流量比例 COD 浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -1294,7 +1380,7 @@ sync_with: pcr.en-US.md
 - 数量规则：处理后排放体积乘以流量比例总磷浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行油品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -1316,20 +1402,20 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `oil_material_preparation`; `oil_extraction_crude_finishing`; `oil_refining` | 植物原料与粗油 | 地磅、秤、储罐液位、供应商证明、批次票据 | 植物名称；物料状态；批次；毛重；皮重；净重；水分；实测含油率；来源；时间戳 | 核对验收、批次领用及库存 | kg；% m/m | 每批 | 与产出相同代表期 | 所有纳入场址与产线 | 按准确植物原料及状态汇总，不合并不同油种 | 校准；供应商证明；拒收记录；库存核对 |
-| `cp_process_outputs` | 所有生产过程 | 制备原料、粗油、精炼油及参考产品 | 秤、储罐液位、流量计、批次与放行记录 | 身份；路线/状态；质量；水分；质量结果；去向；期初/期末库存；时间戳 | 测量每次转移并核对罐存或包装库存 | kg | 每批；期间核对 | 与投入相同期间 | 每条纳入产线 | 按准确植物身份及状态汇总合格产出 | 校准；批次平衡；实验室放行 |
-| `cp_energy_records` | 所有纳入过程 | 电力与蒸汽 | 电表、分表、账单、蒸汽流量与状态记录 | 表读数；载能体；压力；温度；冷凝水回收；设备；批次归属 | 优先直接计量，否则采用文件化因果分配 | kWh；MJ | 连续或每批；月度核对 | 与产出相同期间 | 所有相关计量点及公用系统 | 扣除非生产负荷，防止燃料制能重复计数 | 校准；账单；仪表图；分配工作表 |
-| `cp_fuel_records` | 制备、提取、精炼、放行与公用工程 | 每一种燃料 | 流量计、储罐液位、采购、库存及燃料规格 | 燃料身份；数量；单位；密度；热值；硫；生物质水分；设备；期间 | 逐种载能体核对采购、库存与计量 | kg；m3；MJ | 连续或每次交付；月度核对 | 与产出相同期间 | 每台燃烧装置 | 用文件化的载能体特定因子换算，不设通用燃料合计 | 仪表校准；发票；燃料证书；库存平衡 |
-| `cp_water_records` | 制备、提取与精炼 | 新鲜水及循环水 | 供水表、分表、清洗日志 | 水源；读数；用途；循环；蒸发估算；去向 | 分别计量外部补水与内部循环 | m3 | 连续或每次事件；月度核对 | 与产出相同期间 | 所有纳入水系统 | 外部取水扣除文件化外送量；循环水不得重复计入 | 校准；水费单；循环图；平衡闭合 |
-| `cp_solvent_balance` | `oil_extraction_crude_finishing` | 正己烷 | 采购、库存、回收计量、产品/饼粕检测、废物与排放记录 | 期初库存；采购；期末库存；回收溶剂；产品残留；饼粕残留；废物；排放 | 完成期间溶剂质量平衡 | kg | 每批及期间核对 | 与溶剂路线产出相同期间 | 每条用溶剂产线 | 投入应与回收、库存、残留、废物及排放在披露闭合度内相等 | 盘库；回收计量校准；检测报告；废物联单 |
-| `cp_chemical_records` | `oil_refining` | 每一种精炼化学品或助剂 | 采购、领用、配方、退回与库存记录 | 化学品身份；浓度；批次；期初；收货；领用；退回；期末；生产批次 | 逐种化学品分别计算有效物质 | kg 有效物质 | 每批；月度核对 | 与产出相同期间 | 所有精炼线 | 期初加收货减期末和退回，按实际配方归属 | 发票；证书；配方授权；盘库 |
-| `cp_refrigerant_records` | 制备与放行 | 氨制冷剂 | 钢瓶、维修与回收日志 | 制冷剂身份；期初；添加；回收；转移；期末；事故 | 年度或生产期质量平衡并归属事件 | kg | 每次维修；年度核对 | 与产出相同期间 | 所有纳入制冷系统 | 补充减回收和库存变化等于按去向记录的损失 | 维修证书；检漏；钢瓶记录 |
-| `cp_packaging_records` | `storage_packaging_release` | 每一种包装部件 | 物料清单、计数、样品质量、采购及废料记录 | 材料；部件；件数；样品质量；灌装油量；退回；废料 | 计数并核验部件质量 | kg；件 | 每种包装形式；月度核对 | 与包装产出相同期间 | 所有纳入产线 | 部件质量除以合格净油量；散装产品包装记零 | BOM；校准秤；采购与废料核对 |
-| `cp_coproduct_records` | 提取与精炼 | 饼粕、湿胶质、皂脚及馏出物 | 秤、储罐液位、销售及去向记录 | 身份；湿重；干物质；残油；质量；去向；分配用价格 | 测量每项产出并保留产品/废物决策 | kg | 每批或发运 | 与产出相同期间 | 每个联产品出口 | 按身份及去向汇总，保留分配输入 | 校准；销售记录；去向证据；实验室结果 |
-| `cp_waste_records` | 所有纳入过程 | 每一种废物流 | 秤、联单、收集与处理记录 | 废物身份；质量；水分；危险状态；去向；处理；日期 | 称量每批外运或核对容器数 | kg | 每次外运 | 与产出相同期间 | 所有废物产生点 | 按准确废物及去向汇总 | 秤校准；联单；承包商回执 |
-| `cp_wastewater_records` | 提取、精炼及处理 | 废水与水排放 | 进/排水计、流量比例样、实验室报告 | 体积；采样时间；COD；磷；其他物质浓度；处理；去向 | 计量流量并采用有代表性的混合采样 | m3；mg/L；kg | 连续流量；依许可或论证计划采样 | 与产出相同期间 | 所有纳入排口 | 浓度乘体积；按物质和去向汇总 | 仪表校准；样品监管链；认可实验室报告 |
-| `cp_emission_records` | 所有纳入过程 | 每一种直接空气排放 | 烟道测试、连续监测、燃料与运行记录 | 物质；浓度；流量；时长；燃料；控制效率；不确定性 | 优先直接测量；计算须保留公式和实测输入 | kg；mg/Nm3 | 连续或代表性测试期 | 与产出相同期间 | 每个纳入排放源 | 按物质及介质分别计算汇总 | 监测仪校准；烟道报告；因子审查；控制日志 |
-| `cp_treatment_chemical_records` | `onsite_utilities_wastewater` | 每一种处理化学品 | 采购、领用、浓度及库存记录 | 化学品；浓度；领用；退回；期初/期末库存；处理体积 | 由溶液记录计算有效物质 | kg 有效物质 | 每批；月度核对 | 与废水相同期间 | 所有处理单元 | 归属至处理体积并归一化至放行油品 | 发票；证书；库存核对；操作日志 |
+| `cp_material_receipts` | `oil_material_preparation`; `oil_extraction_crude_finishing`; `oil_refining` | 植物原料与粗油 | 地磅、秤、储罐液位、供应商证明、批次票据 | 植物名称；物料状态；批次；毛重；皮重；净重；水分；实测含油率；来源；时间戳 | 核对验收、批次领用及库存。按准确植物原料及状态汇总，不合并不同油种 | kg；% m/m | 每批 | 与产出相同代表期 | 所有纳入场址与产线 | 每 1 kg 参考流 | 校准；供应商证明；拒收记录；库存核对 |
+| `cp_process_outputs` | 所有生产过程 | 制备原料、粗油、精炼油及参考产品 | 秤、储罐液位、流量计、批次与放行记录 | 身份；路线/状态；质量；水分；质量结果；去向；期初/期末库存；时间戳 | 测量每次转移并核对罐存或包装库存。按准确植物身份及状态汇总合格产出 | kg | 每批；期间核对 | 与投入相同期间 | 每条纳入产线 | 每 1 kg 参考流 | 校准；批次平衡；实验室放行 |
+| `cp_energy_records` | 所有纳入过程 | 电力与蒸汽 | 电表、分表、账单、蒸汽流量与状态记录 | 表读数；载能体；压力；温度；冷凝水回收；设备；批次归属 | 优先直接计量，否则采用文件化因果分配。扣除非生产负荷，防止燃料制能重复计数 | kWh；MJ | 连续或每批；月度核对 | 与产出相同期间 | 所有相关计量点及公用系统 | 每 1 kg 参考流 | 校准；账单；仪表图；分配工作表 |
+| `cp_fuel_records` | 制备、提取、精炼、放行与公用工程 | 每一种燃料 | 流量计、储罐液位、采购、库存及燃料规格 | 燃料身份；数量；单位；密度；热值；硫；生物质水分；设备；期间 | 逐种载能体核对采购、库存与计量。用文件化的载能体特定因子换算，不设通用燃料合计 | kg；m3；MJ | 连续或每次交付；月度核对 | 与产出相同期间 | 每台燃烧装置 | 每 1 kg 参考流 | 仪表校准；发票；燃料证书；库存平衡 |
+| `cp_water_records` | 制备、提取与精炼 | 新鲜水及循环水 | 供水表、分表、清洗日志 | 水源；读数；用途；循环；蒸发估算；去向 | 分别计量外部补水与内部循环。外部取水扣除文件化外送量；循环水不得重复计入 | m3 | 连续或每次事件；月度核对 | 与产出相同期间 | 所有纳入水系统 | 每 1 kg 参考流 | 校准；水费单；循环图；平衡闭合 |
+| `cp_solvent_balance` | `oil_extraction_crude_finishing` | 正己烷 | 采购、库存、回收计量、产品/饼粕检测、废物与排放记录 | 期初库存；采购；期末库存；回收溶剂；产品残留；饼粕残留；废物；排放 | 完成期间溶剂质量平衡。投入应与回收、库存、残留、废物及排放在披露闭合度内相等 | kg | 每批及期间核对 | 与溶剂路线产出相同期间 | 每条用溶剂产线 | 每 1 kg 参考流 | 盘库；回收计量校准；检测报告；废物联单 |
+| `cp_chemical_records` | `oil_refining` | 每一种精炼化学品或助剂 | 采购、领用、配方、退回与库存记录 | 化学品身份；浓度；批次；期初；收货；领用；退回；期末；生产批次 | 逐种化学品分别计算有效物质。期初加收货减期末和退回，按实际配方归属 | kg 有效物质 | 每批；月度核对 | 与产出相同期间 | 所有精炼线 | 每 1 kg 参考流 | 发票；证书；配方授权；盘库 |
+| `cp_refrigerant_records` | 制备与放行 | 氨制冷剂 | 钢瓶、维修与回收日志 | 制冷剂身份；期初；添加；回收；转移；期末；事故 | 年度或生产期质量平衡并归属事件。补充减回收和库存变化等于按去向记录的损失 | kg | 每次维修；年度核对 | 与产出相同期间 | 所有纳入制冷系统 | 每 1 kg 参考流 | 维修证书；检漏；钢瓶记录 |
+| `cp_packaging_records` | `storage_packaging_release` | 每一种包装部件 | 物料清单、计数、样品质量、采购及废料记录 | 材料；部件；件数；样品质量；灌装油量；退回；废料 | 计数并核验部件质量。部件质量除以合格净油量；散装产品包装记零 | kg；件 | 每种包装形式；月度核对 | 与包装产出相同期间 | 所有纳入产线 | 每 1 kg 参考流 | BOM；校准秤；采购与废料核对 |
+| `cp_coproduct_records` | 提取与精炼 | 饼粕、湿胶质、皂脚及馏出物 | 秤、储罐液位、销售及去向记录 | 身份；湿重；干物质；残油；质量；去向；分配用价格 | 测量每项产出并保留产品/废物决策。按身份及去向汇总，保留分配输入 | kg | 每批或发运 | 与产出相同期间 | 每个联产品出口 | 每 1 kg 参考流 | 校准；销售记录；去向证据；实验室结果 |
+| `cp_waste_records` | 所有纳入过程 | 每一种废物流 | 秤、联单、收集与处理记录 | 废物身份；质量；水分；危险状态；去向；处理；日期 | 称量每批外运或核对容器数。按准确废物及去向汇总 | kg | 每次外运 | 与产出相同期间 | 所有废物产生点 | 每 1 kg 参考流 | 秤校准；联单；承包商回执 |
+| `cp_wastewater_records` | 提取、精炼及处理 | 废水与水排放 | 进/排水计、流量比例样、实验室报告 | 体积；采样时间；COD；磷；其他物质浓度；处理；去向 | 计量流量并采用有代表性的混合采样。浓度乘体积；按物质和去向汇总 | m3；mg/L；kg | 连续流量；依许可或论证计划采样 | 与产出相同期间 | 所有纳入排口 | 每 1 kg 参考流 | 仪表校准；样品监管链；认可实验室报告 |
+| `cp_emission_records` | 所有纳入过程 | 每一种直接空气排放 | 烟道测试、连续监测、燃料与运行记录 | 物质；浓度；流量；时长；燃料；控制效率；不确定性 | 优先直接测量；计算须保留公式和实测输入。按物质及介质分别计算汇总 | kg；mg/Nm3 | 连续或代表性测试期 | 与产出相同期间 | 每个纳入排放源 | 每 1 kg 参考流 | 监测仪校准；烟道报告；因子审查；控制日志 |
+| `cp_treatment_chemical_records` | `onsite_utilities_wastewater` | 每一种处理化学品 | 采购、领用、浓度及库存记录 | 化学品；浓度；领用；退回；期初/期末库存；处理体积 | 由溶液记录计算有效物质。归属至处理体积并归一化至放行油品 | kg 有效物质 | 每批；月度核对 | 与废水相同期间 | 所有处理单元 | 每 1 kg 参考流 | 发票；证书；库存核对；操作日志 |
 
 ### 计算规则
 
@@ -1341,6 +1427,7 @@ sync_with: pcr.en-US.md
 | `calc_solvent_closure` | 溶剂路线 | 期初库存 + 采购 = 期末库存 + 回收溶剂 + 产品/饼粕残留 + 废物 + 排放 + 未解释差额 | 完整溶剂记录 | 溶剂闭合及按去向损失 | `eu-fdm-bat-2019`; `sun-rice-bran-oil-2022` |
 | `calc_water_emission` | 处理后排放 | 排放物质质量 = 排放体积 × 流量比例浓度，并作单位换算 | 排放体积；浓度；采样覆盖 | 每参考产品的物质 kg | `eu-fdm-bat-2019` |
 | `calc_allocation_share` | 多产出过程 | 应用申报的细分与分配层级；同一共同过程的联产品份额之和为一 | 直接归属；物理参数或一致价格 | 可复现分配份额 | `iso-14044-2006`; `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

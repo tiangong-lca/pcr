@@ -35,11 +35,11 @@ Complete appliances, generic fasteners, seals, actuators, instruments, pipe fitt
 | How much | 1 kg of finished or declared semi-finished part at the manufacturer's gate |
 | How well | Conforming to the declared drawing/specification, material grade, dimensions and tolerances, surface condition, and applicable pressure-temperature or sealing requirements |
 | How long or cycle | One delivered production lot; no service duration is assigned unless a downstream study documents the complete appliance life |
-| reference_flow_link | 1 kg of the declared covered part meeting all required qualifiers |
+| reference_flow_link | `finished_valve_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts for the goods of subclass 43240 (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Complete appliances, generic fasteners, seals, actuators, instruments, pipe fitt
 | Required qualifiers | part type and function; finished or semi-finished state; material grade and stock form; net product mass; drawing/specification and revision; dimensions and tolerances; pressure-temperature or sealing class when applicable; heat-treatment condition; surface treatment; production site and geography; reporting period; packaging inclusion |
 
 Every required qualifier shall be declared in metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — 1 kg of the declared covered part meeting all required qualifiers
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record this input only for the chromium-steel route; other material routes shall
 - Amount rule: purchased mass entering machining, adjusted for opening and closing inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of conforming covered part from the same production scope
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -119,7 +121,7 @@ Record metered electricity used by machine tools and directly attributable auxil
 - Amount rule: metered or allocated delivered electricity for machining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of conforming covered part from the same production scope
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -134,7 +136,7 @@ Record purchased make-up cutting fluid; keep recovered recirculating inventory d
 - Amount rule: purchased make-up mass consumed after inventory adjustment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of conforming covered part from the same production scope
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -149,7 +151,7 @@ Record water used for water-miscible cutting fluid or direct machining when it c
 - Amount rule: metered or batch-recorded water mass attributable to machining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of conforming covered part from the same production scope
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -174,7 +176,7 @@ Record chips, turnings, and offcuts leaving machining; state alloy grade, oil co
 - Amount rule: measured scrap dispatched or transferred to treatment, adjusted for scrap inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of conforming covered part from the same production scope
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -192,13 +194,15 @@ Record chips, turnings, and offcuts leaving machining; state alloy grade, oil co
 
 Record gaseous natural gas only for directly fired or gas-heated equipment.
 
+Source basis — per kg of heat-treated covered part.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: corrected metered natural-gas volume attributable to heat treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of heat-treated covered part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: us-epa-fabricated-metal-products-1995
@@ -207,13 +211,15 @@ Record gaseous natural gas only for directly fired or gas-heated equipment.
 
 Record furnace and directly attributable auxiliary electricity.
 
+Source basis — per kg of heat-treated covered part.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered or allocated delivered electricity for heat treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of heat-treated covered part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: us-epa-fabricated-metal-products-1995
@@ -234,13 +240,15 @@ Record furnace and directly attributable auxiliary electricity.
 
 Record only direct on-site fossil carbon dioxide from natural-gas combustion; exclude upstream electricity emissions.
 
+Source basis — per kg of heat-treated covered part.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: monitored site emission mass attributable to heat treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of heat-treated covered part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: us-epa-fabricated-metal-products-1995
@@ -255,13 +263,15 @@ Record only direct on-site fossil carbon dioxide from natural-gas combustion; ex
 
 Record supplied sodium-hydroxide mass only when present; retain solution concentration separately.
 
+Source basis — per kg of cleaned covered part.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: purchased sodium-hydroxide mass in cleaning make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of cleaned covered part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
 - Sources: us-epa-fabricated-metal-products-1995
@@ -270,13 +280,15 @@ Record supplied sodium-hydroxide mass only when present; retain solution concent
 
 Record metered water crossing the cleaning boundary for bath make-up and rinsing.
 
+Source basis — per kg of cleaned covered part.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered water mass attributable to cleaning and rinsing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of cleaned covered part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
 - Sources: us-epa-fabricated-metal-products-1995
@@ -295,13 +307,15 @@ Record metered water crossing the cleaning boundary for bath make-up and rinsing
 
 Record cleaning and rinse wastewater leaving for on-site or off-site treatment; disclose composition and destination.
 
+Source basis — per kg of cleaned covered part.
+
 - Selected flow: Wastewater from cleaning `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - Flow property / unit: Mass / kg
 - Amount rule: measured wastewater mass leaving cleaning, adjusted for storage changes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of cleaned covered part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
 - Sources: us-epa-fabricated-metal-products-1995
@@ -323,7 +337,7 @@ Record boxes included in the sale or needed for the declared factory-gate state.
 - Amount rule: issued box mass less returned unused boxes, allocated to released parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of conforming covered part released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -340,12 +354,14 @@ Record boxes included in the sale or needed for the declared factory-gate state.
 
 This is the reference product after conformity release. Its exact Tiangong product-flow UUID remains unresolved.
 
+Output measurement — fixed reference amount of 1 kg of conforming covered part.
+
 - Selected flow: Parts for the goods of subclass 43240 (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference amount of 1 kg of conforming covered part
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: un-cpc-3-0-structure-2025; eu-pef-method-2021
@@ -369,10 +385,10 @@ This is the reference product after conformity release. Its exact Tiangong produ
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_machining_records` | `p_primary_machining` | chromium steel, electricity, cutting fluid, process water, steel scrap | purchase/issue records, meters, scrap tickets, production log | inventories; purchases/issues; meter readings; scrap mass; conforming mass; rejects; rework; identifiers | Reconcile records to the same machines, lots, and period | kg; MJ | Per batch where available and at least monthly | Representative continuous 12-month period or justified shorter campaign | All attributable on-site machining | Sum net inputs/outputs, allocate shared resources, divide by conforming mass | calibrated meters/scales, invoices, batch travellers, scrap tickets, reconciliation sign-off |
-| `cp_heat_treatment_records` | `p_heat_treatment` | natural gas, electricity, fossil carbon dioxide | meters, furnace logs, emissions records, production log | corrected gas volume; electricity; monitored CO2; furnace; recipe; load; output mass | Match meters or allocation to furnace batches and technology | m3; MJ; kg | Per batch or meter interval and at least monthly | Representative continuous 12-month period or justified shorter campaign | On-site heat treatment | Sum attributable records and divide by heat-treated conforming mass | calibration, reference-condition record, furnace log, emissions monitoring record |
-| `cp_cleaning_records` | `p_aqueous_cleaning` | sodium hydroxide, water, cleaning wastewater | chemical issues, meters, bath logs, production log | chemical mass/concentration; water; wastewater; bath inventory; treated mass; destination | Reconcile make-up, rinse water, wastewater, inventories, and output | kg | Per batch or meter interval and at least monthly | Representative continuous 12-month period or justified shorter campaign | On-site aqueous cleaning | Sum net inputs and wastewater, divide by cleaned conforming mass | invoices, calibrated meters/scales, bath analyses, transfer manifests, mass-balance review |
-| `cp_release_records` | `p_final_release` | corrugated boxes and finished part | packaging issues and final inspection/production records | boxes issued/returned; box mass; conforming mass; rejects; rework; part/specification revision | Link packaging and release records to the same order or period | kg | Per order or batch and at least monthly | Representative continuous 12-month period or justified shorter campaign | Final release and packing | Divide net box mass by conforming mass; set reference output to 1 kg | scale checks, packaging specification, inspection release, production reconciliation |
+| `cp_machining_records` | `p_primary_machining` | chromium steel, electricity, cutting fluid, process water, steel scrap | purchase/issue records, meters, scrap tickets, production log | inventories; purchases/issues; meter readings; scrap mass; conforming mass; rejects; rework; identifiers | Reconcile records to the same machines, lots, and period. Sum net inputs/outputs, allocate shared resources, divide by conforming mass | kg; MJ | Per batch where available and at least monthly | Representative continuous 12-month period or justified shorter campaign | All attributable on-site machining | per 1 kg reference flow | calibrated meters/scales, invoices, batch travellers, scrap tickets, reconciliation sign-off |
+| `cp_heat_treatment_records` | `p_heat_treatment` | natural gas, electricity, fossil carbon dioxide | meters, furnace logs, emissions records, production log | corrected gas volume; electricity; monitored CO2; furnace; recipe; load; output mass | Match meters or allocation to furnace batches and technology. Sum attributable records and divide by heat-treated conforming mass | m3; MJ; kg | Per batch or meter interval and at least monthly | Representative continuous 12-month period or justified shorter campaign | On-site heat treatment | per 1 kg reference flow | calibration, reference-condition record, furnace log, emissions monitoring record |
+| `cp_cleaning_records` | `p_aqueous_cleaning` | sodium hydroxide, water, cleaning wastewater | chemical issues, meters, bath logs, production log | chemical mass/concentration; water; wastewater; bath inventory; treated mass; destination | Reconcile make-up, rinse water, wastewater, inventories, and output. Sum net inputs and wastewater, divide by cleaned conforming mass | kg | Per batch or meter interval and at least monthly | Representative continuous 12-month period or justified shorter campaign | On-site aqueous cleaning | per 1 kg reference flow | invoices, calibrated meters/scales, bath analyses, transfer manifests, mass-balance review |
+| `cp_release_records` | `p_final_release` | corrugated boxes and finished part | packaging issues and final inspection/production records | boxes issued/returned; box mass; conforming mass; rejects; rework; part/specification revision | Link packaging and release records to the same order or period. Divide net box mass by conforming mass; set reference output to 1 kg | kg | Per order or batch and at least monthly | Representative continuous 12-month period or justified shorter campaign | Final release and packing | per 1 kg reference flow | scale checks, packaging specification, inspection release, production reconciliation |
 
 ### Calculation Rules
 
@@ -381,6 +397,7 @@ This is the reference product after conformity release. Its exact Tiangong produ
 | `cr_net_consumption` | purchased products | Net consumption = purchases or issues + opening inventory - closing inventory - documented returns | transactions and inventories for one scope and period | net boundary-crossing quantity | eu-pef-method-2021 |
 | `cr_reference_normalization` | variable inventory rows | Normalized amount = attributable net quantity / net conforming-part mass for the same scope and period | net quantity, conforming mass, allocation driver if needed | amount per kg reference flow or process output | eu-pef-method-2021 |
 | `cr_scrap_reconciliation` | machining material balance | Reconcile metal input with conforming output, scrap, rejects, rework transfers, and inventory changes; investigate unexplained imbalance. | metal input, output, scrap, rejects, rework, inventories | documented mass balance and residual | us-epa-fabricated-metal-products-1995 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

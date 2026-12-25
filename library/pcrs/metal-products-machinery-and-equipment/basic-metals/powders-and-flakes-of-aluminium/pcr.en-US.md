@@ -35,11 +35,11 @@ Aluminium paste or slurry, formulated pigment or pyrotechnic mixtures, aluminium
 | How much | 1 kg net product, excluding packaging mass |
 | How well | Conforming to declared grade/composition, particle-size distribution, morphology, surface treatment or lubricant content, moisture, and contamination limits |
 | How long or cycle | One representative production campaign within the dataset reference period |
-| reference_flow_link | `reference_product` output of `powder_flake_manufacture` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net dry product |
+| Reference amount | 1 |
 | Reference product flow | Powders and flakes of aluminium |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Aluminium paste or slurry, formulated pigment or pyrotechnic mixtures, aluminium
 | Required qualifiers | powder or flake; aluminium or alloy grade and composition; particle-size distribution; morphology; surface coating, passivation, or lubricant content; moisture; production route and atomizing gas; feed origin and recycled content; packaging; geography; reference period |
 
 All required qualifiers shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field.
+
+Product and gate — `reference_product` output of `powder_flake_manufacture`
+
+Quantity basis — 1 kg net dry product
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +106,7 @@ Record unwrought aluminium or alloy feed only for melting and atomization; ident
 - Amount rule: measured accepted feed charged to the campaign, net of stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_mass_records`
@@ -117,7 +121,7 @@ Record one specified dry powder feed only when making flakes from purchased or s
 - Amount rule: measured powder issued to the campaign, net of stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming flake product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_mass_records`
@@ -132,7 +136,7 @@ Record site-metered electricity for all included operations.
 - Amount rule: metered or equipment-rated consumption reconciled to campaign hours and allocated under section 7
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -147,7 +151,7 @@ Record gaseous nitrogen only for atomization, inerting, or closed-cycle dry mill
 - Amount rule: metered supply at declared reference conditions, net of stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product for the nitrogen route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -162,7 +166,7 @@ Record gaseous argon only for the documented atomization or inerting route; disc
 - Amount rule: metered supply at declared reference conditions, net of stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product for the argon route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -177,7 +181,7 @@ Record compressed air only for air atomization or directly metered process servi
 - Amount rule: metered delivery at declared conditions, or compressor electricity when volume is unavailable, without double counting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product for the air route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -192,7 +196,7 @@ Record gaseous natural gas only when burned on site, for example for tundish pre
 - Amount rule: metered site consumption assigned to the campaign at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product when direct gas firing is used
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -207,7 +211,7 @@ Record boundary-crossing cooling make-up or once-through water, not recirculatin
 - Amount rule: metered make-up or once-through water less separately metered non-process uses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -222,7 +226,7 @@ Record stearic acid only when added as a process-control agent in dry flake mill
 - Amount rule: weighed quantity issued to the campaign, corrected for returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming flake product when used
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_mass_records`
@@ -237,7 +241,7 @@ Record the polyethylene bag transferred with the product; add other packaging co
 - Amount rule: bag mass multiplied by bags supplied, excluding reusable packaging not transferred
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming bagged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_mass_records`
@@ -254,7 +258,7 @@ Record clean foil scrap only when it crosses the site boundary as dry-flake feed
 - Amount rule: weighed accepted scrap charged, net of rejected deliveries and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming flake product for the scrap route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_mass_records`
@@ -272,12 +276,14 @@ No elementary input is prescribed. Add any measured site-specific elementary inp
 
 This is net saleable dry product conforming to the declared specification; its category-level UUID remains unresolved.
 
+Output measurement — exactly 1 kg net dry conforming product after normalization; packaging is excluded.
+
 - Selected flow: Powders and flakes of aluminium
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net dry conforming product after normalization; packaging is excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow identity
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -294,7 +300,7 @@ Record off-spec powder only when it leaves for treatment or disposal; internal r
 - Amount rule: weighed mass dispatched off site and reconciled to transfer records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product when exported
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_mass_records`
@@ -309,7 +315,7 @@ Record spent refractory only when removed from included equipment and dispatched
 - Amount rule: weighed dispatched mass assigned by documented service life or operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming atomized product when applicable
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_mass_records`
@@ -321,12 +327,14 @@ Record spent refractory only when removed from included equipment and dispatched
 
 Record direct on-site fossil carbon dioxide from natural-gas combustion; exclude upstream emissions.
 
+Source basis — per 1 kg net dry conforming product when fossil fuel is burned.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or verified site emission record assigned to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product when fossil fuel is burned
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -341,7 +349,7 @@ Record aluminium-bearing particulate released to ambient air after controls, not
 - Amount rule: stack test, continuous monitor, or control-system mass balance for net release after controls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -358,14 +366,16 @@ Record aluminium-bearing particulate released to ambient air after controls, not
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_solid_mass_records` | `powder_flake_manufacture` | solid inputs and outputs | scale, stock, production, and dispatch records | timestamp; material; grade; lot; gross; tare; moisture; opening stock; closing stock; destination; instrument | Reconcile receipts, issues, stock change, product, and dispatch by campaign | kg | each transaction and campaign close | representative consecutive campaigns | declared line and storage | sum net mass by material and campaign, then normalize | calibration; stock reconciliation; lot and transfer records |
-| `cp_energy_and_gas_records` | `powder_flake_manufacture` | electricity and each supplied gas | meter, invoice, tank, and equipment records | timestamp; meter; opening; closing; native unit; gas pressure; gas temperature; equipment; hours; allocation key | Prefer dedicated meters; reconcile shared totals and use documented causal allocation | native unit; MJ; m3 | continuous or each shift, monthly reconciliation | same campaigns as product | line plus documented shared utilities | subtract non-production use, assign campaign, normalize | calibration; invoices; historian; allocation worksheet |
-| `cp_water_records` | `powder_flake_manufacture` | process-water make-up | make-up or once-through meter | timestamp; meter; opening; closing; unit; density basis; discharge; hours | Meter boundary-crossing water and exclude recirculation | kg | continuous or each shift, monthly reconciliation | same campaigns as product | water connections serving the line | subtract non-process use and normalize | calibration; water balance; invoice |
-| `cp_direct_emission_records` | `powder_flake_manufacture` | direct carbon dioxide and aluminium particulate | stack, verified emission, or control mass balance | time; pollutant; concentration; exhaust flow; duration; detection limit; control status; method; uncertainty | Match net releases after controls to operating campaigns | kg | per monitoring plan and material change | representative operation in dataset period | all direct release points | integrate campaign release and normalize | laboratory; calibration; stack test; reconciliation |
+| `cp_solid_mass_records` | `powder_flake_manufacture` | solid inputs and outputs | scale, stock, production, and dispatch records | timestamp; material; grade; lot; gross; tare; moisture; opening stock; closing stock; destination; instrument | Reconcile receipts, issues, stock change, product, and dispatch by campaign. sum net mass by material and campaign, then normalize | kg | each transaction and campaign close | representative consecutive campaigns | declared line and storage | per 1 kg reference flow | calibration; stock reconciliation; lot and transfer records |
+| `cp_energy_and_gas_records` | `powder_flake_manufacture` | electricity and each supplied gas | meter, invoice, tank, and equipment records | timestamp; meter; opening; closing; native unit; gas pressure; gas temperature; equipment; hours; allocation key | Prefer dedicated meters; reconcile shared totals and use documented causal allocation. subtract non-production use, assign campaign, normalize | native unit; MJ; m3 | continuous or each shift, monthly reconciliation | same campaigns as product | line plus documented shared utilities | per 1 kg reference flow | calibration; invoices; historian; allocation worksheet |
+| `cp_water_records` | `powder_flake_manufacture` | process-water make-up | make-up or once-through meter | timestamp; meter; opening; closing; unit; density basis; discharge; hours | Meter boundary-crossing water and exclude recirculation. subtract non-process use and normalize | kg | continuous or each shift, monthly reconciliation | same campaigns as product | water connections serving the line | per 1 kg reference flow | calibration; water balance; invoice |
+| `cp_direct_emission_records` | `powder_flake_manufacture` | direct carbon dioxide and aluminium particulate | stack, verified emission, or control mass balance | time; pollutant; concentration; exhaust flow; duration; detection limit; control status; method; uncertainty | Match net releases after controls to operating campaigns. integrate campaign release and normalize | kg | per monitoring plan and material change | representative operation in dataset period | all direct release points | per 1 kg reference flow | laboratory; calibration; stack test; reconciliation |
 
 ### Calculation Rules
 

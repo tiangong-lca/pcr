@@ -14,7 +14,7 @@ functional_unit:
   how_much: "One accepted finished machine of the declared model"
   how_well: "Meets the manufacturer's declared vendible capacity, dispensing reliability, electrical safety, temperature function where applicable, and final acceptance criteria"
   how_long_or_cycle: "One machine with a declared design service life; this declaration describes function and durability, while this PCR quantifies factory-gate production only"
-  reference_flow_link: "Output row finished_vending_machine from process machine_assembly_testing_packaging"
+  reference_flow_link: "finished_vending_machine"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -50,7 +50,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier- and geography-specific upstream datasets for every purchased component, refrigerant, utility and packaging item; disclose proxies and missing supplier data"
   disclosure: "Declare component supply state, in-house versus purchased operations, configuration, refrigerant species and charge, test boundary, rejected units, packaging state, geography, year and exclusions"
 reference_flow_definition:
-  reference_amount: "Measured net mass in kg of one accepted finished machine, excluding dispatch packaging"
+  reference_amount: "M"
   product_flow_ref:
     name: "Automatic goods vending machines"
     uuid: "0b858929-f07a-4c83-b3f7-fa69f1fa8e0d"
@@ -108,6 +108,13 @@ measurement_rules:
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
     rule: "Keep each refrigerant species in a separate row. Reconcile purchased, returned, recovered, inventory-change, installed-charge and measured-release masses; never report a combined refrigerant amount."
+  - id: accepted_unit_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass."
 process_map:
   - id: machine_assembly_testing_packaging
     name: "Machine assembly, acceptance testing, refrigerant charging and packaging"
@@ -133,7 +140,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -152,7 +159,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted refrigerated or combination machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -173,7 +180,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -194,7 +201,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -215,7 +222,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -234,7 +241,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -253,7 +260,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -274,7 +281,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -294,7 +301,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -314,7 +321,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted R404A machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -335,7 +342,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted R134a machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -356,7 +363,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per one accepted R290 machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -377,7 +384,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packed machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -398,7 +405,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per one accepted packed machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -419,13 +426,13 @@ process_inventory:
           flow_ref:
             uuid: "0b858929-f07a-4c83-b3f7-fa69f1fa8e0d"
           property_unit: "Mass / kg"
-          description: "Record the accepted complete machine at net mass before dispatch packaging."
+          description: "Record the accepted complete machine at net mass before dispatch packaging. Output measurement — measured net mass of one accepted finished machine."
           amount:
-            expression: "measured net mass of one accepted finished machine"
+            expression: "M kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -447,7 +454,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per one accepted finished machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -466,7 +473,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted R404A machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -487,7 +494,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted R134a machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -506,7 +513,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per one accepted R290 machine"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -538,48 +545,48 @@ dataset_production:
       flow_role: "purchased components and dispatch packaging"
       record_type: "bill of material, receipt, scale record"
       raw_fields: "model_id; component_id; flow_name; supplier; supply_state; quantity; unit_mass; total_mass; pallet_share; reuse_state"
-      collection_method: "Reconcile approved bill of material to receipts and weigh representative components or packed units"
+      collection_method: "Reconcile approved bill of material to receipts and weigh representative components or packed units. Sum identical-flow masses for accepted model units; keep different component identities separate"
       unit: "kg and item"
       frequency: "each model revision; reconcile monthly"
       temporal_coverage: "current model revision and reporting year"
       site_scope: "final assembly site and declared suppliers"
-      aggregation_rule: "Sum identical-flow masses for accepted model units; keep different component identities separate"
+      aggregation_rule: "per reference flow"
       quality_evidence: "calibrated-scale record, supplier specification, receipt and revision-controlled bill of material"
     - protocol_id: cp_utility_and_test_records
       process_id: "machine_assembly_testing_packaging"
       flow_role: "assembly and test electricity"
       record_type: "submeter and test log"
       raw_fields: "meter_id; start_kWh; end_kWh; model_id; accepted_units; rejected_units; test_mode; voltage; timestamp"
-      collection_method: "Read dedicated meter or allocate a shared meter by logged machine-specific cycle time"
+      collection_method: "Read dedicated meter or allocate a shared meter by logged machine-specific cycle time. Subtract verified non-production loads, convert kWh to MJ and divide by accepted model units"
       unit: "kWh"
       frequency: "each production batch"
       temporal_coverage: "representative production period, normally at least 12 consecutive months"
       site_scope: "final assembly and acceptance-test boundary"
-      aggregation_rule: "Subtract verified non-production loads, convert kWh to MJ and divide by accepted model units"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration, time log, production order and reconciliation"
     - protocol_id: cp_water_balance
       process_id: "machine_assembly_testing_packaging"
       flow_role: "process water and wastewater"
       record_type: "meter, invoice and discharge record"
       raw_fields: "inlet_mass_or_volume; wastewater_mass_or_volume; density; batch_id; model_id; treatment_destination; composition"
-      collection_method: "Meter process-only water and wastewater or reconcile calibrated tank/weight records; keep sanitary water outside the boundary"
+      collection_method: "Meter process-only water and wastewater or reconcile calibrated tank/weight records; keep sanitary water outside the boundary. Attribute only assembly or test-fixture cleaning records to the model-specific batch"
       unit: "kg, with measured density for volume conversion"
       frequency: "each batch or monthly"
       temporal_coverage: "same period as production inventory"
       site_scope: "final assembly and test-fixture cleaning boundary"
-      aggregation_rule: "Attribute only assembly or test-fixture cleaning records to the model-specific batch"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration, invoices, sampling results and discharge manifest"
     - protocol_id: cp_refrigerant_mass_balance
       process_id: "machine_assembly_testing_packaging"
       flow_role: "refrigerant charge and release"
       record_type: "cylinder scale, charge station and recovery log"
       raw_fields: "species; cylinder_open_mass; cylinder_close_mass; purchased_mass; returned_mass; recovered_mass; inventory_change; accepted_installed_charge; rejected_unit_charge; captured_loss; measured_release"
-      collection_method: "Perform a closed mass balance separately for R404A, R134a and propane R290 using calibrated scales and charge-station records"
+      collection_method: "Perform a closed mass balance separately for R404A, R134a and propane R290 using calibrated scales and charge-station records. Reconcile each species; assign installed charge to accepted units and positive uncaptured imbalance to the matching elementary-emission row"
       unit: "kg"
       frequency: "each cylinder and production batch"
       temporal_coverage: "same period as refrigerated-model production"
       site_scope: "final refrigerant charging and recovery boundary"
-      aggregation_rule: "Reconcile each species; assign installed charge to accepted units and positive uncaptured imbalance to the matching elementary-emission row"
+      aggregation_rule: "per reference flow"
       quality_evidence: "scale calibration, cylinder IDs, machine serial numbers, leak check and recovery record"
     - protocol_id: cp_finished_machine_acceptance
       process_id: "machine_assembly_testing_packaging"
@@ -593,6 +600,18 @@ dataset_production:
       site_scope: "final assembly and acceptance-test boundary"
       aggregation_rule: "Average net mass only within one materially unchanged model; reference amount is the declared model value"
       quality_evidence: "calibrated scale, acceptance checklist, safety test and model specification"
+    - protocol_id: cp_accepted_unit_mass
+      process_id: "machine_assembly_testing_packaging"
+      flow_role: "accepted net reference mass"
+      record_type: "configuration-specific acceptance records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; mass determination method; supporting record"
+      collection_method: "Use traceable acceptance records for the accepted unit of the same configuration"
+      unit: "kg"
+      frequency: "each acceptance lot by configuration"
+      temporal_coverage: "same period as product release"
+      site_scope: "acceptance site of the declared unit"
+      aggregation_rule: "accepted net mass per unit"
+      quality_evidence: "Verify the accepted mass against weighing records or other verified net mass records for the accepted machine. Apply the inclusions and exclusions in Section 4."
   calculation_rules:
     - id: calc_batch_normalization
       applies_to: "batch component, utility, water and waste totals"
@@ -631,6 +650,15 @@ dataset_production:
         - "net and packaged scale records"
         - "each packaging row"
       output: "reconciled reference mass and packaging disclosure"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit."
+      inputs:
+        - "accepted count"
+        - "accepted net mass"
+        - "attributable exchanges"
+      output: "exchange per functional unit"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -722,19 +750,19 @@ data_sources:
     used_for: "Refrigerated and combination configuration qualifiers, vendible-capacity and test fields, and R404A, R290 and R134a refrigerant examples; not used as an empirical range"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f9287e56595407f2d4dc7b80ca36dc00239b8df02c0833e86862aeccf40685b4"
+  source_sha256: "sha256:5d4381a4c731b2ece4fd4069143f293b6299a2742b2d8f815397030d667c278a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5864"
+    - unit_id: "normative_6103"
       family: "system_boundary"
       span:
         start:
-          offset: 5864
-          line: 58
+          offset: 6103
+          line: 63
           column: 1
         end:
-          offset: 8706
-          line: 80
+          offset: 8945
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins when purchased cabinet, mechanical, electronic, refrigeration and packaging items and factory utilities cross into final machine assembly. It ends when the accepted machine and its separately recorded dispatch packaging are ready at the factory gate. Supplier production of purchased items is upstream; use and end-of-life are downstream and excluded from the core result.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased cabinet/frame, mechanical and electronic assemblies, optional refrigeration equipment and refrigerant, packaging, electricity and conditional cleaning water are received at the final assembly site |\n| starting_condition_role | Factory-gate modular assembly starting point |\n| product_classification_scope | Complete new automatic goods vending machine; parts and rebuilt machines are outside this product identity |\n| recursive_input_rule | A complete used vending machine entering rebuilding is not recursively treated as a purchased new-machine input; model that route in a separately disclosed remanufacturing dataset |\n| upstream_dataset_requirement | Use supplier- and geography-specific upstream datasets for every purchased component, refrigerant, utility and packaging item; disclose proxies and missing supplier data |\n| disclosure | Declare component supply state, in-house versus purchased operations, configuration, refrigerant species and charge, test boundary, rejected units, packaging state, geography, year and exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_complete_machine` | product identity | Include only a complete accepted machine in the reference output; cabinet, frame, dispensing, payment, refrigeration and display items remain component inputs. | `un-cpc-3-0-structure-2025` |\n| `sb_factory_gate` | core product system | Include final assembly, wiring, firmware loading when performed at the site, acceptance testing, conditional refrigerant charging and dispatch packaging up to factory-gate readiness. | `ec-jrc-eup-lot12-2007` |\n| `sb_refrigerated_route` | refrigerated and combination configurations | Include condensing equipment, declared refrigerant input and species-specific charging loss only when the machine contains that refrigeration route; disclose compartment temperatures and energy-test method. | `eu-2019-2024-direct-sales-refrigeration`; `us-epa-energy-star-vending-v4-2019` |\n| `sb_downstream_modules` | distribution, use, maintenance and end-of-life | Exclude these stages from the core factory-gate result. If added, report them as separate modules with service life, vendible capacity, operating mode, daily energy, refrigerant leakage, repair and recovery assumptions. | `eu-2019-2024-direct-sales-refrigeration` |\n\n"
       headings:
@@ -753,12 +781,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5864
-              line: 58
+              offset: 6103
+              line: 63
               column: 1
             end:
-              offset: 5885
-              line: 58
+              offset: 6124
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -773,16 +801,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24108"
+    - unit_id: "normative_24099"
       family: "allocation"
       span:
         start:
-          offset: 24108
-          line: 395
+          offset: 24099
+          line: 402
           column: 1
         end:
-          offset: 25265
-          line: 404
+          offset: 25256
+          line: 411
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivide_models` | mixed-model production | Prefer model-specific production orders, meters, work centres and bills of material so unlike machines are not pooled before normalization. |  |\n| `al_shared_operations` | shared assembly, test and packaging burdens | Allocate a shared burden by a documented physical causal driver such as machine-specific cycle time, measured test energy, component mass or packaging count. Accepted-unit count may be used only when models consume materially equivalent operations. |  |\n| `al_rejected_units` | rejected and reworked machines | Attribute rework and rejected-unit burdens to the production batch that caused them; do not remove those burdens from accepted output without disclosure. |  |\n| `al_no_recycling_credit` | scrap, returnable packaging and recovered refrigerant | Report recovered material crossing the boundary separately when present. Do not assign avoided-burden or recycling credit inside the core factory-gate dataset unless a separately declared study method requires it. |  |\n\n"
       headings:
@@ -801,12 +829,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24108
-              line: 395
+              offset: 24099
+              line: 402
               column: 1
             end:
-              offset: 24148
-              line: 395
+              offset: 24139
+              line: 402
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -821,16 +849,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32268"
+    - unit_id: "normative_33507"
       family: "validation"
       span:
         start:
-          offset: 32268
-          line: 435
+          offset: 33507
+          line: 444
           column: 1
         end:
-          offset: 34392
-          line: 448
+          offset: 35631
+          line: 457
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_reference_identity` | reference flow | Confirm the output UUID is the complete CPC 43934 machine, not a cabinet, frame or machinery part, and confirm the reference amount equals the declared model's measured net mass. | `un-cpc-3-0-structure-2025` |\n| `vr_atomic_inventory` | every inventory row | Reject collection labels and combined utilities, components, refrigerants, wastes or emissions; each row must identify one physical exchange and one applicable property/unit. |  |\n| `vr_component_completeness` | purchased assemblies | Reconcile the cabinet, condensing unit when applicable, motors, board, display, dispensing mechanism and payment module to the model bill of material; disclose additional material components rather than hiding them in a combined row. | `ec-jrc-eup-lot12-2007` |\n| `vr_energy` | `assembly_electricity` | Verify meter boundary, kWh-to-MJ conversion, model-specific allocation and exclusion of use-phase electricity. | `eu-2019-2024-direct-sales-refrigeration` |\n| `vr_refrigerant_route` | refrigerant inputs and outputs | Require exactly the declared refrigerant species rows for each refrigerated model, reconcile charge and loss, and reject a combined refrigerant row or an emission assigned to the wrong air compartment. | `us-epa-energy-star-vending-v4-2019` |\n| `vr_bilingual_uuid` | UUID-bearing rows | Confirm English and Chinese use the same UUID and that Chinese uses the direct-read TianGong baseName; for HFC-134a retain the English baseName because TianGong provides no Chinese baseName. |  |\n| `vr_range_evidence` | amount ranges | Reject an externally inferred range unless at least two independent original sources have compatible boundary, functional unit and product state; specification limits are not empirical ranges. |  |\n| `vr_boundary_disclosure` | dataset profile | Confirm the core result ends at factory-gate readiness and that any distribution, use, maintenance or end-of-life scenario is a separate disclosed module. | `eu-2019-2024-direct-sales-refrigeration` |\n\n"
       headings:
@@ -849,12 +877,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32268
-              line: 435
+              offset: 33507
+              line: 444
               column: 1
             end:
-              offset: 32290
-              line: 435
+              offset: 33529
+              line: 444
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -873,272 +901,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5864"
+      unit_id: "normative_6103"
       source_span:
         start:
-          offset: 5887
-          line: 60
+          offset: 6126
+          line: 65
           column: 1
         end:
-          offset: 6290
-          line: 60
+          offset: 6529
+          line: 65
           column: 404
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_complete_machine"
       identity_kind: "explicit"
-      unit_id: "normative_5864"
+      unit_id: "normative_6103"
       source_span:
         start:
-          offset: 7505
-          line: 75
+          offset: 7744
+          line: 80
           column: 1
         end:
-          offset: 7741
-          line: 75
+          offset: 7980
+          line: 80
           column: 237
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5864"
+      unit_id: "normative_6103"
       source_span:
         start:
-          offset: 7742
-          line: 76
+          offset: 7981
+          line: 81
           column: 1
         end:
-          offset: 7996
-          line: 76
+          offset: 8235
+          line: 81
           column: 255
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_refrigerated_route"
       identity_kind: "explicit"
-      unit_id: "normative_5864"
+      unit_id: "normative_6103"
       source_span:
         start:
-          offset: 7997
-          line: 77
+          offset: 8236
+          line: 82
           column: 1
         end:
-          offset: 8361
-          line: 77
+          offset: 8600
+          line: 82
           column: 365
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_downstream_modules"
       identity_kind: "explicit"
-      unit_id: "normative_5864"
+      unit_id: "normative_6103"
       source_span:
         start:
-          offset: 8362
-          line: 78
+          offset: 8601
+          line: 83
           column: 1
         end:
-          offset: 8704
-          line: 78
+          offset: 8943
+          line: 83
           column: 343
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivide_models"
       identity_kind: "explicit"
-      unit_id: "normative_24108"
+      unit_id: "normative_24099"
       source_span:
         start:
-          offset: 24221
-          line: 399
+          offset: 24212
+          line: 406
           column: 1
         end:
-          offset: 24416
-          line: 399
+          offset: 24407
+          line: 406
           column: 196
     - pointer: "/allocation_rules/1"
       rule_id: "al_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_24108"
+      unit_id: "normative_24099"
       source_span:
         start:
-          offset: 24417
-          line: 400
+          offset: 24408
+          line: 407
           column: 1
         end:
-          offset: 24743
-          line: 400
+          offset: 24734
+          line: 407
           column: 327
     - pointer: "/allocation_rules/2"
       rule_id: "al_rejected_units"
       identity_kind: "explicit"
-      unit_id: "normative_24108"
+      unit_id: "normative_24099"
       source_span:
         start:
-          offset: 24744
-          line: 401
+          offset: 24735
+          line: 408
           column: 1
         end:
-          offset: 24959
-          line: 401
+          offset: 24950
+          line: 408
           column: 216
     - pointer: "/allocation_rules/3"
       rule_id: "al_no_recycling_credit"
       identity_kind: "explicit"
-      unit_id: "normative_24108"
+      unit_id: "normative_24099"
       source_span:
         start:
-          offset: 24960
-          line: 402
+          offset: 24951
+          line: 409
           column: 1
         end:
-          offset: 25263
-          line: 402
+          offset: 25254
+          line: 409
           column: 304
     - pointer: "/validation_rules/0"
       rule_id: "vr_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 32363
-          line: 439
+          offset: 33602
+          line: 448
           column: 1
         end:
-          offset: 32618
-          line: 439
+          offset: 33857
+          line: 448
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "vr_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 32619
-          line: 440
+          offset: 33858
+          line: 449
           column: 1
         end:
-          offset: 32846
-          line: 440
+          offset: 34085
+          line: 449
           column: 228
     - pointer: "/validation_rules/2"
       rule_id: "vr_component_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 32847
-          line: 441
+          offset: 34086
+          line: 450
           column: 1
         end:
-          offset: 33163
-          line: 441
+          offset: 34402
+          line: 450
           column: 317
     - pointer: "/validation_rules/3"
       rule_id: "vr_energy"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 33164
-          line: 442
+          offset: 34403
+          line: 451
           column: 1
         end:
-          offset: 33361
-          line: 442
+          offset: 34600
+          line: 451
           column: 198
     - pointer: "/validation_rules/4"
       rule_id: "vr_refrigerant_route"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 33362
-          line: 443
+          offset: 34601
+          line: 452
           column: 1
         end:
-          offset: 33664
-          line: 443
+          offset: 34903
+          line: 452
           column: 303
     - pointer: "/validation_rules/5"
       rule_id: "vr_bilingual_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 33665
-          line: 444
+          offset: 34904
+          line: 453
           column: 1
         end:
-          offset: 33904
-          line: 444
+          offset: 35143
+          line: 453
           column: 240
     - pointer: "/validation_rules/6"
       rule_id: "vr_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 33905
-          line: 445
+          offset: 35144
+          line: 454
           column: 1
         end:
-          offset: 34142
-          line: 445
+          offset: 35381
+          line: 454
           column: 238
     - pointer: "/validation_rules/7"
       rule_id: "vr_boundary_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 34143
-          line: 446
+          offset: 35382
+          line: 455
           column: 1
         end:
-          offset: 34390
-          line: 446
+          offset: 35629
+          line: 455
           column: 248
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5864"
+      unit_id: "normative_6103"
       source_span:
         start:
-          offset: 5864
-          line: 58
+          offset: 6103
+          line: 63
           column: 1
         end:
-          offset: 5885
-          line: 58
+          offset: 6124
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5864"
+      unit_id: "normative_6103"
       source_span:
         start:
-          offset: 6318
-          line: 64
+          offset: 6557
+          line: 69
           column: 1
         end:
-          offset: 7432
-          line: 71
+          offset: 7671
+          line: 76
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24108"
+      unit_id: "normative_24099"
       source_span:
         start:
-          offset: 24108
-          line: 395
+          offset: 24099
+          line: 402
           column: 1
         end:
-          offset: 24148
-          line: 395
+          offset: 24139
+          line: 402
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32268"
+      unit_id: "normative_33507"
       source_span:
         start:
-          offset: 32268
-          line: 435
+          offset: 33507
+          line: 444
           column: 1
         end:
-          offset: 32290
-          line: 435
+          offset: 33529
+          line: 444
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1147,5 +1175,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f9287e56595407f2d4dc7b80ca36dc00239b8df02c0833e86862aeccf40685b4"
-  generated_content_sha256: "sha256:e30c6f76e6666834887b391f76be4403f19d86214bd6963a009de6b9b53488c4"
+    sha256: "sha256:5d4381a4c731b2ece4fd4069143f293b6299a2742b2d8f815397030d667c278a"
+  generated_content_sha256: "sha256:208dee30381eed214973f460a51d6308be32000289e5d855bb85d84990ebadeb"

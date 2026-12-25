@@ -35,11 +35,11 @@ Rechargeable accumulators, rechargeable battery packs, capacitors, battery parts
 | How much | One conforming primary cell or primary battery of the declared chemistry, format, and rated capacity |
 | How well | Meets the declared rated voltage and capacity under the stated discharge load, duty cycle, temperature, and end-point voltage, and meets the declared leakage and safety acceptance criteria |
 | How long or cycle | One non-rechargeable discharge life, with the declared shelf-life and storage condition |
-| reference_flow_link | One sale-ready item of the declared primary cell or primary battery at the manufacturing-site gate |
+| reference_flow_link | `alkaline_battery_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 item |
+| Reference amount | 1 |
 | Reference product flow | Alkaline battery `b8cd9a54-b808-450f-8aa6-3ea2a037c416` |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -47,6 +47,8 @@ Rechargeable accumulators, rechargeable battery packs, capacitors, battery parts
 | Required qualifiers | primary chemistry and electrode couple; IEC or equivalent designation; cell or multi-cell battery; physical format and dimensions; nominal and rated voltage; rated capacity and capacity unit; discharge load and duty cycle; test temperature; end-point voltage; shelf-life claim and storage condition; leakage and safety acceptance criteria; package configuration; manufacturing site and geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. A non-alkaline product may use this PCR only after replacing the representative product flow with an exact route-specific flow and providing its complete route-specific inventory.
+
+Product and gate — One sale-ready item of the declared primary cell or primary battery at the manufacturing-site gate
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ Record manganese dioxide received for the cathode mixture of the representative 
 - Amount rule: measured net mass consumed, excluding returned unopened material and separately quantified internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -115,7 +117,7 @@ Record zinc dust or powder received for the gelled anode of the representative a
 - Amount rule: measured net zinc-dust mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -130,7 +132,7 @@ Record the as-delivered potassium-hydroxide input and its solution concentration
 - Amount rule: measured net as-delivered mass consumed, with potassium-hydroxide concentration and water content retained as qualifiers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -145,7 +147,7 @@ Record battery-grade graphite powder added as the cathode conductor. The exact T
 - Amount rule: measured net graphite-powder mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -160,7 +162,7 @@ Record nickel-plated steel sheet received for the can, covers, or terminals. The
 - Amount rule: measured net nickel-plated steel-sheet mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -175,7 +177,7 @@ Record brass received for the anode current collector of the representative cyli
 - Amount rule: measured net brass mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -190,7 +192,7 @@ Record separator paper received for the representative route. If another separat
 - Amount rule: measured net separator-paper mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -205,7 +207,7 @@ Record nylon 6 resin received for an on-site molded cell seal. If a finished sea
 - Amount rule: measured net nylon 6 resin mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -220,7 +222,7 @@ Record plastic film consumed as the insulating exterior label substrate. Printin
 - Amount rule: measured net plastic-film mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -235,7 +237,7 @@ Record paper boxes only when they cross the factory gate with the reference prod
 - Amount rule: measured net paper-box mass shipped with conforming product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -250,7 +252,7 @@ Record water supplied across the foreground boundary for material preparation or
 - Amount rule: measured net process-water input after separately metered closed-loop return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -265,7 +267,7 @@ Record metered electricity delivered to material preparation, forming, assembly,
 - Amount rule: metered net purchased electricity assigned to the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -287,12 +289,14 @@ No default elementary input is specified. Direct environmental withdrawals, when
 
 Record only items that pass the declared inspection, electrical performance, leakage, marking, and packaging criteria.
 
+Output measurement — counted conforming sale-ready output items.
+
 - Selected flow: Alkaline battery `b8cd9a54-b808-450f-8aa6-3ea2a037c416`
-- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s); unit group `5beb6eed-33a9-47b8-9ede-1dfe8f679159`
-- Amount rule: counted conforming sale-ready output items
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; unit group `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_test`
@@ -309,7 +313,7 @@ Record complete alkaline batteries rejected during inspection or electrical test
 - Amount rule: counted rejected complete items leaving the foreground boundary as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -324,7 +328,7 @@ Record separately collected potassium-hydroxide-bearing electrolyte or cleaning 
 - Amount rule: measured mass transferred off site, with potassium-hydroxide concentration and treatment route declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 conforming sale-ready battery item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -344,15 +348,17 @@ No default direct emission is prescribed. Add each measured or permitted direct 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_bom` | `primary_battery_manufacturing` | Active, structural, seal, label, and packaging material inputs | Purchase receipts, lot issue/return records, bill of materials, and inventory reconciliation | material identity; supplier; lot; chemistry or grade; concentration or coating; gross issue; return; opening and closing stock; conforming output items | Reconcile ERP or warehouse records to production lots and verify representative lots against weighed issues | kg and Item(s) | Each lot, aggregated monthly | At least 12 consecutive months or the full campaign for campaign production | All operations included in the declared manufacturing site | Net consumption equals receipts plus opening stock minus returns, closing stock, and separately documented transfers; divide by conforming output items | Supplier specifications, calibrated scale records, stock reconciliation, and signed bill-of-material revision |
-| `cp_water_meter` | `primary_battery_manufacturing` | Process-water input | Water meter and batch make-up records | meter id; opening and closing reading; make-up water; return water; electrolyte-solution water; downtime; output items | Read calibrated site or process meters and reconcile batch additions; exclude water embedded in purchased solutions | kg or m3 with density and temperature | Daily or per batch, aggregated monthly | Same period as output | Included process lines and allocated auxiliaries | Net boundary input divided by conforming output items | Meter calibration, density conversion, line coverage, and reconciliation to invoices |
-| `cp_electricity_meter` | `primary_battery_manufacturing` | Purchased electricity input | Revenue meter, submeter, and operating-hour records | meter id; opening and closing reading; line load; auxiliary allocation; downtime; voltage level; supplier and grid geography; output items | Use calibrated submeters where available; otherwise document an engineering allocation from the site meter | kWh converted to MJ | Hourly or daily, aggregated monthly | Same period as output | Included process lines and allocated auxiliaries | Net metered electricity minus documented exports, divided by conforming output items | Meter calibration, invoice reconciliation, submeter coverage, and allocation worksheet |
+| `cp_material_bom` | `primary_battery_manufacturing` | Active, structural, seal, label, and packaging material inputs | Purchase receipts, lot issue/return records, bill of materials, and inventory reconciliation | material identity; supplier; lot; chemistry or grade; concentration or coating; gross issue; return; opening and closing stock; conforming output items | Reconcile ERP or warehouse records to production lots and verify representative lots against weighed issues. Net consumption equals receipts plus opening stock minus returns, closing stock, and separately documented transfers; divide by conforming output items | kg and Item(s) | Each lot, aggregated monthly | At least 12 consecutive months or the full campaign for campaign production | All operations included in the declared manufacturing site | per reference flow | Supplier specifications, calibrated scale records, stock reconciliation, and signed bill-of-material revision |
+| `cp_water_meter` | `primary_battery_manufacturing` | Process-water input | Water meter and batch make-up records | meter id; opening and closing reading; make-up water; return water; electrolyte-solution water; downtime; output items | Read calibrated site or process meters and reconcile batch additions; exclude water embedded in purchased solutions. Net boundary input divided by conforming output items | kg or m3 with density and temperature | Daily or per batch, aggregated monthly | Same period as output | Included process lines and allocated auxiliaries | per reference flow | Meter calibration, density conversion, line coverage, and reconciliation to invoices |
+| `cp_electricity_meter` | `primary_battery_manufacturing` | Purchased electricity input | Revenue meter, submeter, and operating-hour records | meter id; opening and closing reading; line load; auxiliary allocation; downtime; voltage level; supplier and grid geography; output items | Use calibrated submeters where available; otherwise document an engineering allocation from the site meter. Net metered electricity minus documented exports, divided by conforming output items | kWh converted to MJ | Hourly or daily, aggregated monthly | Same period as output | Included process lines and allocated auxiliaries | per reference flow | Meter calibration, invoice reconciliation, submeter coverage, and allocation worksheet |
 | `cp_output_and_test` | `primary_battery_manufacturing` | Conforming output and performance qualifiers | Production count, inspection record, and electrical test record | chemistry; designation; format; cell count; voltage; test load; duty cycle; temperature; end-point voltage; capacity; leakage result; accepted items; packaging configuration | Count accepted items after final test and link sampled performance results to lot and test method | Item(s), V, A or ohm, h, Ah or Wh, degree C | Each lot | Same period as inputs | All sale-ready output from the declared site | Sum accepted items; retain lot-weighted performance statistics without converting between unlike test conditions | Counter verification, test-equipment calibration, sampling plan, and nonconformance log |
-| `cp_waste_records` | `primary_battery_manufacturing` | Rejected batteries and alkaline liquid waste | Nonconformance log, waste scale ticket, manifest, and treatment receipt | waste identity; source lot; item count or mass; electrolyte concentration; storage change; destination; treatment route; date | Reconcile generated, internally reworked, stored, and off-site transferred quantities | Item(s) or kg | Each transfer, reconciled monthly | Same period as output | All waste-generating operations in scope | Waste generated equals off-site transfer plus closing storage minus opening storage minus documented rework return | Scale calibration, signed transfer record, treatment receipt, and storage reconciliation |
+| `cp_waste_records` | `primary_battery_manufacturing` | Rejected batteries and alkaline liquid waste | Nonconformance log, waste scale ticket, manifest, and treatment receipt | waste identity; source lot; item count or mass; electrolyte concentration; storage change; destination; treatment route; date | Reconcile generated, internally reworked, stored, and off-site transferred quantities. Waste generated equals off-site transfer plus closing storage minus opening storage minus documented rework return | Item(s) or kg | Each transfer, reconciled monthly | Same period as output | All waste-generating operations in scope | per reference flow | Scale calibration, signed transfer record, treatment receipt, and storage reconciliation |
 
 ### Calculation Rules
 

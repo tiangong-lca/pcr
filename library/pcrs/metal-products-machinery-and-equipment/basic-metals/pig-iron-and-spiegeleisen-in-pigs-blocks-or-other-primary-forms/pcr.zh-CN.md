@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 锭状、块状或其他初级形状的生铁或镜铁 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,12 +99,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 块铁矿石
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -114,12 +116,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 铁矿烧结矿
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -129,12 +133,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 铁矿球团矿
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -144,12 +150,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态镜铁产品。
+
 - 选定流： 锰矿石
 - 流属性/单位： 质量 / kg
 - 数量规则： 镜铁生产批次的计量净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 合格固态镜铁产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -159,12 +167,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 冶金焦炭
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -174,12 +184,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 喷吹煤粉
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量或称量的喷吹质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -189,12 +201,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位： 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / Nm3
 - 数量规则： 在已声明基准状态下计量的标准体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_gases`
@@ -204,12 +218,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 重质燃料油
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的消耗质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -219,12 +235,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 石灰石
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -234,12 +252,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 白云石
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -249,12 +269,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 橄榄石
 - 流属性/单位： 质量 / kg
 - 数量规则： 报告期内计量的净入炉质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -264,12 +286,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位： 体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / Nm3
 - 数量规则： 报告期内计量的氧气供应标准体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -279,12 +303,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则： 过程消耗的净计量电量，按精确换算关系 3.6 MJ/kWh 从 kWh 转为 MJ
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_electricity`
@@ -294,12 +320,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 工艺水
 - 流属性/单位： 体积 / m3
 - 数量规则： 边界计量取水量减去有记录的返还供应方水量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_water`
@@ -309,12 +337,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 铝碳质耐火材料
 - 流属性/单位： 质量 / kg
 - 数量规则： 安装质量减去回收可再用存量后，按产品产量分摊
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_materials`
@@ -324,12 +354,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 高炉出铁口炮泥
 - 流属性/单位： 质量 / kg
 - 数量规则： 计量领用质量减去退回的未用材料质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_materials`
@@ -347,12 +379,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 液态生铁或镜铁
 - 流属性/单位： 质量 / kg
 - 数量规则： 转入铸锭的铁水称量质量或物料衡算质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_outputs`
@@ -362,12 +396,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 高炉原始炉顶煤气
 - 流属性/单位： 体积 / Nm3
 - 数量规则： 转入煤气净化的计量标准体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_gases`
@@ -377,12 +413,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 熔融高炉矿渣
 - 流属性/单位： 质量 / kg
 - 数量规则： 矿渣称量质量或物料衡算产出质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_outputs`
@@ -394,12 +432,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 出铁场收集粉尘
 - 流属性/单位： 质量 / kg
 - 数量规则： 从收集设备移出的净计量质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_bf_wastes`
@@ -411,12 +451,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则： 经验证的监测排放质量或碳平衡排放质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_air_emissions`
@@ -426,12 +468,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排放到空气的一氧化碳
 - 流属性/单位： 质量 / kg
 - 数量规则： 采用经验证的浓度、流量和时间计算排放质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_air_emissions`
@@ -441,12 +485,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排放到空气的二氧化硫
 - 流属性/单位： 质量 / kg
 - 数量规则： 采用经验证的浓度、流量和时间计算排放质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_air_emissions`
@@ -456,12 +502,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排放到空气的一氧化氮
 - 流属性/单位： 质量 / kg
 - 数量规则： 采用经验证的分物种浓度、流量和时间计算排放质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_air_emissions`
@@ -471,12 +519,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排放到空气的二氧化氮
 - 流属性/单位： 质量 / kg
 - 数量规则： 采用经验证的分物种浓度、流量和时间计算排放质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_air_emissions`
@@ -486,12 +536,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排放到空气的粒径不大于 10 µm 颗粒物
 - 流属性/单位： 质量 / kg
 - 数量规则： 采用经验证的浓度、流量和时间计算排放质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_bf_air_emissions`
@@ -507,12 +559,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 液态生铁或镜铁
 - 流属性/单位： 质量 / kg
 - 数量规则： 铸锭接收铁水的称量质量或物料衡算质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_cast_materials`
@@ -522,12 +576,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则： 过程消耗的净计量电量，按精确换算关系 3.6 MJ/kWh 从 kWh 转为 MJ
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cast_electricity`
@@ -537,12 +593,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 冷却水
 - 流属性/单位： 体积 / m3
 - 数量规则： 边界计量的补充水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cast_water`
@@ -560,12 +618,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+产出计量　在钢铁厂出厂门放行的合格产品称量质量。原始记录基准　1,000 kg 合格固态初级形状产品。
+
 - 选定流： 锭状、块状或其他初级形状的生铁或镜铁
 - 流属性/单位： 质量 / kg
-- 数量规则： 在钢铁厂出厂门放行的合格产品称量质量
+- 数量规则： 1000 kg
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cast_product_output`
@@ -577,12 +637,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 不合格生铁或镜铁铸块
 - 流属性/单位： 质量 / kg
 - 数量规则： 离开合格产品流的不合格品称量质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_cast_materials`
@@ -600,12 +662,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 高炉原始炉顶煤气
 - 流属性/单位： 体积 / Nm3
 - 数量规则： 进入煤气净化的计量标准体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_gas_cleaning_gases`
@@ -615,12 +679,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则： 煤气净化消耗的净计量电量，按精确换算关系 3.6 MJ/kWh 从 kWh 转为 MJ
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_gas_cleaning_electricity`
@@ -630,12 +696,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 煤气洗涤水
 - 流属性/单位： 体积 / m3
 - 数量规则： 边界计量的湿式洗涤器补充水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_gas_cleaning_water`
@@ -653,12 +721,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 净化高炉煤气
 - 流属性/单位： 体积 / Nm3
 - 数量规则： 离开煤气净化系统的计量标准体积，并按去向分列
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_gas_cleaning_gases`
@@ -670,12 +740,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 高炉煤气净化粗灰
 - 流属性/单位： 质量 / kg
 - 数量规则： 从干式预除尘设备移出的净计量质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_gas_cleaning_wastes`
@@ -685,12 +757,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 高炉煤气净化污泥
 - 流属性/单位： 质量 / kg
 - 数量规则： 移出物的湿基或干基净质量，并声明固体基准
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_gas_cleaning_wastes`
@@ -700,12 +774,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 高炉煤气洗涤废水
 - 流属性/单位： 体积 / m3
 - 数量规则： 离开煤气净化水循环的计量废水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_gas_cleaning_water`
@@ -723,12 +799,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 熔融高炉矿渣
 - 流属性/单位： 质量 / kg
 - 数量规则： 处理过程接收矿渣的称量质量或物料衡算质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_slag_materials`
@@ -738,12 +816,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 矿渣粒化水
 - 流属性/单位： 体积 / m3
 - 数量规则： 边界计量的粒化补充水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slag_water`
@@ -753,12 +833,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则： 矿渣处理消耗的净计量电量，按精确换算关系 3.6 MJ/kWh 从 kWh 转为 MJ
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slag_electricity`
@@ -776,12 +858,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 粒化高炉矿渣
 - 流属性/单位： 质量 / kg
 - 数量规则： 可销售产出的干基当量称量质量
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_slag_materials`
@@ -791,12 +875,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 风冷高炉矿渣
 - 流属性/单位： 质量 / kg
 - 数量规则： 可销售产出的称量质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slag_materials`
@@ -808,12 +894,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 送处置的高炉矿渣
 - 流属性/单位： 质量 / kg
 - 数量规则： 送往处置的称量质量
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slag_materials`
@@ -831,12 +919,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则： 废水处理消耗的净计量电量，按精确换算关系 3.6 MJ/kWh 从 kWh 转为 MJ
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_wastewater_electricity`
@@ -848,12 +938,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 高炉煤气洗涤废水
 - 流属性/单位： 体积 / m3
 - 数量规则： 进入处理系统的计量废水体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_wastewater_feed`
@@ -871,12 +963,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 煤气洗涤废水处理污泥
 - 流属性/单位： 质量 / kg
 - 数量规则： 移出物的计量湿基或干基质量，并声明固体基准
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_wastewater_sludge`
@@ -888,12 +982,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排入淡水的水
 - 流属性/单位： 体积 / m3
 - 数量规则： 经处理出水的计量排放体积
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_wastewater_discharge`
@@ -903,12 +999,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排入淡水的悬浮物
 - 流属性/单位： 质量 / kg
 - 数量规则： 经验证的浓度乘以排放体积
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_wastewater_discharge`
@@ -918,12 +1016,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排入淡水的铁
 - 流属性/单位： 质量 / kg
 - 数量规则： 经验证的总铁浓度乘以排放体积
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_wastewater_discharge`
@@ -933,12 +1033,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排入淡水的铅
 - 流属性/单位： 质量 / kg
 - 数量规则： 经验证的总铅浓度乘以排放体积
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_wastewater_discharge`
@@ -948,12 +1050,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排入淡水的锌
 - 流属性/单位： 质量 / kg
 - 数量规则： 经验证的总锌浓度乘以排放体积
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_wastewater_discharge`
@@ -963,12 +1067,14 @@ sync_with: pcr.en-US.md
 
 按本卡所述过程边界记录该原子交换，并按指定采集协议取得或计算数量。
 
+原始记录基准　每 1,000 kg 合格固态初级形状产品。
+
 - 选定流： 排入淡水的易释放氰化物
 - 流属性/单位： 质量 / kg
 - 数量规则： 经验证的易释放氰化物浓度乘以排放体积
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 合格固态初级形状产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 基于采集计算 (`calculated_from_collection`)
 - 采集协议： `cp_wastewater_discharge`
@@ -986,32 +1092,34 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id（协议标识） | process_id（过程标识） | 流角色 | 记录类型 | raw_fields（原始字段） | 采集方法 | 单位 | 频次 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bf_materials` | `blast_furnace_ironmaking` | 炉料、还原剂、熔剂、氧气、耐火材料和出铁口消耗品 | 汽车衡、给料机、库存、发票和领料记录 | opening_stock; receipts; transfers_in; closing_stock; transfers_out; measured_feed; product_grade | 核对库存变动与经校准给料机或汽车衡汇总值 | kg | 每班或每批；按月汇总 | 与产品产出的报告期相同 | 数据集所含全部高炉 | 净消耗 = 期初库存 + 收料 + 转入 - 期末库存 - 转出；与计量给料量核对 | 校准记录、库存核对、材料证书和差异调查 |
-| `cp_bf_gases` | `blast_furnace_ironmaking` | 气态天然气和原始炉顶煤气 | 气体流量计和组成分析 | normal_volume; temperature; pressure; moisture; lower_heating_value; destination | 在已声明基准状态下采用经校准流量计量 | Nm3 | 连续；按月汇总 | 与产品产出的报告期相同 | 所有纳入的高炉和热风炉 | 汇总有效时间区间体积；仅按有记录的相邻期间方法填补缺口 | 流量计校准、数据可用率报告和气体分析 |
-| `cp_bf_electricity` | `blast_furnace_ironmaking` | 过程用电 | 结算电表或分表数据 | imported_kWh; exported_kWh; meter_id; allocation_key | 经校准计量，并对共享负荷采用有记录的分摊 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的高炉、出铁场及可归属热风设备 | 净输入减输出；共享负荷按交付服务分摊 | 电表校准及与全场电力平衡核对 |
-| `cp_bf_water` | `blast_furnace_ironmaking` | 补充水 | 水表和水平衡记录 | withdrawal_m3; supplier_return_m3; recycled_m3; meter_id | 边界计量，循环水另行记录 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 纳入的高炉和出铁场水系统 | 边界取水减去返还供应方水量；排除内部循环 | 水表校准和闭合水平衡审查 |
-| `cp_bf_outputs` | `blast_furnace_ironmaking` | 铁水和熔融矿渣 | 铁水包称重、液位或体积记录及生产日志 | tap_id; molten_iron_kg; slag_kg; transfer_destination | 可用时直接称量，否则采用经验证的容器体积与密度平衡 | kg | 每炉次 | 与产品产出的报告期相同 | 供应已声明产品的每次出铁 | 按产品生产批次和去向汇总有效炉次 | 衡器校准、炉次核对和物料衡算闭合 |
-| `cp_bf_wastes` | `blast_furnace_ironmaking` | 出铁场粉尘 | 废物容器称重和去向记录 | container_id; gross_mass; tare_mass; moisture; destination | 对每次外运或每个容器称重；采用干基时予以报告 | kg | 每次移出 | 与产品产出的报告期相同 | 所有纳入的出铁场收集系统 | 按去向汇总净质量；内部回收另行记录 | 衡器记录、废物转移联单和含水率试验 |
-| `cp_bf_air_emissions` | `blast_furnace_ironmaking` | 直接空气基本流 | 连续监测、烟道测试、气体流量、运行日志和碳平衡 | concentration; flow_rate; duration; oxygen_reference; operating_state; fuel_carbon | 经验证的监测，或配合流量测量的代表性采样；有依据时对 CO2 采用碳平衡 | kg | 连续或符合许可要求的监测期 | 代表报告期内正常和异常运行 | 所有实质性排气筒和已量化捕集点 | 按时间区间将浓度和流量换算为质量；汇总有效区间并披露缺口 | 校准、实验室 QA/QC、检出限、覆盖率和不确定性 |
-| `cp_cast_materials` | `pig_casting_and_cooling` | 熔融投入和不合格铸块 | 铁水包称重和铸锭生产日志 | molten_input_kg; reject_kg; return_destination; product_kind | 核对熔融投入、合格产品、不合格品和返回物 | kg | 每次铸锭或每批 | 与产品产出的报告期相同 | 生产已声明产品的全部铸锭线 | 按产品生产批次汇总；不得重复计算返回的不合格品 | 衡器校准和铸锭物料衡算闭合 |
-| `cp_cast_electricity` | `pig_casting_and_cooling` | 铸锭用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的铸锭和产品搬运设备 | 净计量消耗 | 电表校准及与全场平衡核对 |
-| `cp_cast_water` | `pig_casting_and_cooling` | 冷却补充水 | 水表 | makeup_m3; recycled_m3; blowdown_m3 | 边界计量，循环水另行记录 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 纳入的铸锭水循环 | 仅汇总补充水，并与排污和损失核对 | 水表校准和水平衡闭合 |
+| `cp_bf_materials` | `blast_furnace_ironmaking` | 炉料、还原剂、熔剂、氧气、耐火材料和出铁口消耗品 | 汽车衡、给料机、库存、发票和领料记录 | opening_stock; receipts; transfers_in; closing_stock; transfers_out; measured_feed; product_grade | 核对库存变动与经校准给料机或汽车衡汇总值。净消耗 = 期初库存 + 收料 + 转入 - 期末库存 - 转出；与计量给料量核对 | kg | 每班或每批；按月汇总 | 与产品产出的报告期相同 | 数据集所含全部高炉 | 每 1000 kg 参考流 | 校准记录、库存核对、材料证书和差异调查 |
+| `cp_bf_gases` | `blast_furnace_ironmaking` | 气态天然气和原始炉顶煤气 | 气体流量计和组成分析 | normal_volume; temperature; pressure; moisture; lower_heating_value; destination | 在已声明基准状态下采用经校准流量计量。汇总有效时间区间体积；仅按有记录的相邻期间方法填补缺口 | Nm3 | 连续；按月汇总 | 与产品产出的报告期相同 | 所有纳入的高炉和热风炉 | 每 1000 kg 参考流 | 流量计校准、数据可用率报告和气体分析 |
+| `cp_bf_electricity` | `blast_furnace_ironmaking` | 过程用电 | 结算电表或分表数据 | imported_kWh; exported_kWh; meter_id; allocation_key | 经校准计量，并对共享负荷采用有记录的分摊。净输入减输出；共享负荷按交付服务分摊 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的高炉、出铁场及可归属热风设备 | 每 1000 kg 参考流 | 电表校准及与全场电力平衡核对 |
+| `cp_bf_water` | `blast_furnace_ironmaking` | 补充水 | 水表和水平衡记录 | withdrawal_m3; supplier_return_m3; recycled_m3; meter_id | 边界计量，循环水另行记录。边界取水减去返还供应方水量；排除内部循环 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 纳入的高炉和出铁场水系统 | 每 1000 kg 参考流 | 水表校准和闭合水平衡审查 |
+| `cp_bf_outputs` | `blast_furnace_ironmaking` | 铁水和熔融矿渣 | 铁水包称重、液位或体积记录及生产日志 | tap_id; molten_iron_kg; slag_kg; transfer_destination | 可用时直接称量，否则采用经验证的容器体积与密度平衡。按产品生产批次和去向汇总有效炉次 | kg | 每炉次 | 与产品产出的报告期相同 | 供应已声明产品的每次出铁 | 每 1000 kg 参考流 | 衡器校准、炉次核对和物料衡算闭合 |
+| `cp_bf_wastes` | `blast_furnace_ironmaking` | 出铁场粉尘 | 废物容器称重和去向记录 | container_id; gross_mass; tare_mass; moisture; destination | 对每次外运或每个容器称重；采用干基时予以报告。按去向汇总净质量；内部回收另行记录 | kg | 每次移出 | 与产品产出的报告期相同 | 所有纳入的出铁场收集系统 | 每 1000 kg 参考流 | 衡器记录、废物转移联单和含水率试验 |
+| `cp_bf_air_emissions` | `blast_furnace_ironmaking` | 直接空气基本流 | 连续监测、烟道测试、气体流量、运行日志和碳平衡 | concentration; flow_rate; duration; oxygen_reference; operating_state; fuel_carbon | 经验证的监测，或配合流量测量的代表性采样；有依据时对 CO2 采用碳平衡。按时间区间将浓度和流量换算为质量；汇总有效区间并披露缺口 | kg | 连续或符合许可要求的监测期 | 代表报告期内正常和异常运行 | 所有实质性排气筒和已量化捕集点 | 每 1000 kg 参考流 | 校准、实验室 QA/QC、检出限、覆盖率和不确定性 |
+| `cp_cast_materials` | `pig_casting_and_cooling` | 熔融投入和不合格铸块 | 铁水包称重和铸锭生产日志 | molten_input_kg; reject_kg; return_destination; product_kind | 核对熔融投入、合格产品、不合格品和返回物。按产品生产批次汇总；不得重复计算返回的不合格品 | kg | 每次铸锭或每批 | 与产品产出的报告期相同 | 生产已声明产品的全部铸锭线 | 每 1000 kg 参考流 | 衡器校准和铸锭物料衡算闭合 |
+| `cp_cast_electricity` | `pig_casting_and_cooling` | 铸锭用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量。净计量消耗 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的铸锭和产品搬运设备 | 每 1000 kg 参考流 | 电表校准及与全场平衡核对 |
+| `cp_cast_water` | `pig_casting_and_cooling` | 冷却补充水 | 水表 | makeup_m3; recycled_m3; blowdown_m3 | 边界计量，循环水另行记录。仅汇总补充水，并与排污和损失核对 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 纳入的铸锭水循环 | 每 1000 kg 参考流 | 水表校准和水平衡闭合 |
 | `cp_cast_product_output` | `pig_casting_and_cooling` | 合格参考产品 | 经校准产品秤和质量放行记录 | product_mass_kg; product_kind; grade; chemistry; physical_form; release_status | 称量合格放行产品并关联实验室证书 | kg | 每批次 | 与全部清单行的报告期相同 | 数据集表示的全部合格产出 | 仅汇总合格批次；将清单归一化至 1,000 kg | 衡器校准、批次可追溯性和化学成分证书 |
-| `cp_gas_cleaning_gases` | `blast_furnace_gas_cleaning` | 原始和净化高炉煤气 | 气体流量计、组成分析和去向日志 | raw_Nm3; clean_Nm3; temperature; pressure; lower_heating_value; destination | 在共同基准状态下采用经校准的进出口气体计量 | Nm3 | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入高炉的完整煤气净化系统 | 核对原始、净化、放散和燃烧体积 | 流量计校准、气体分析和体积平衡闭合 |
-| `cp_gas_cleaning_electricity` | `blast_furnace_gas_cleaning` | 煤气净化用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的净化系统 | 净计量消耗 | 电表校准及与全场平衡核对 |
-| `cp_gas_cleaning_water` | `blast_furnace_gas_cleaning` | 洗涤补充水和废水 | 水表 | makeup_m3; recycled_m3; wastewater_m3; solids | 经校准的进出口计量 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 仅限湿法净化系统 | 核对补充、循环、蒸发、污泥含水和废水 | 水表校准和水平衡闭合 |
-| `cp_gas_cleaning_wastes` | `blast_furnace_gas_cleaning` | 粗灰和污泥 | 容器称重、含水率试验和去向记录 | gross_mass; tare_mass; moisture; solids; destination | 对每次移出称重并声明湿基或干基 | kg | 每次移出 | 与产品产出的报告期相同 | 纳入的干式和湿式净化阶段 | 按物料和去向汇总净质量 | 衡器记录、含水率试验和废物转移联单 |
-| `cp_slag_materials` | `blast_furnace_slag_processing` | 熔融矿渣、矿渣产品和处置矿渣 | 渣罐称重、皮带秤、产品发运和废物联单 | input_kg; granulated_kg; air_cooled_kg; disposal_kg; moisture; destination | 按路线核对处理投入和全部产出 | kg | 每批或每次发运 | 与产品产出的报告期相同 | 全部场内矿渣路线 | 按一致的含水基准和去向汇总 | 衡器校准、发运记录、规格试验和物料衡算闭合 |
-| `cp_slag_water` | `blast_furnace_slag_processing` | 粒化补充水 | 水表 | makeup_m3; recycled_m3; blowdown_m3 | 边界计量，循环水另行记录 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 仅限湿法粒化路线 | 仅汇总补充水并核对循环 | 水表校准和水平衡闭合 |
-| `cp_slag_electricity` | `blast_furnace_slag_processing` | 矿渣处理用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的矿渣处理设备 | 净计量消耗 | 电表校准及与全场平衡核对 |
-| `cp_wastewater_feed` | `gas_scrubbing_wastewater_treatment` | 洗涤废水进水 | 进水流量计和采样 | inflow_m3; suspended_solids; iron; lead; zinc; cyanide | 经校准流量计和代表性混合样 | m3 | 连续计量流量；按控制计划采样 | 与产品产出的报告期相同 | 纳入洗涤水的场内处理 | 汇总有效进水区间并保留浓度记录 | 流量计校准、样品流转记录、实验室 QA/QC 和检出限 |
-| `cp_wastewater_electricity` | `gas_scrubbing_wastewater_treatment` | 处理用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的处理设备 | 净计量消耗 | 电表校准及与全场平衡核对 |
-| `cp_wastewater_sludge` | `gas_scrubbing_wastewater_treatment` | 处理污泥 | 容器称重、固体含量试验和联单 | gross_mass; tare_mass; solids_fraction; destination | 对每次移出称重并声明湿基或干基 | kg | 每次移出 | 与产品产出的报告期相同 | 纳入的处理系统 | 按去向汇总净质量 | 衡器记录、固体含量试验和废物转移联单 |
-| `cp_wastewater_discharge` | `gas_scrubbing_wastewater_treatment` | 水和污染物排放 | 出水流量计和实验室分析 | discharge_m3; suspended_solids; total_iron; total_lead; total_zinc; easily_released_cyanide | 经校准流量计配合合格的瞬时样或混合样 | m3 和 kg | 连续计量流量；按控制计划采样 | 代表报告期 | 每个纳入的排放口 | 水量取自流量计；污染物质量 = 浓度 × 对应排放体积 | 流量计校准、样品流转记录、实验室 QA/QC、检出限和数据覆盖率 |
+| `cp_gas_cleaning_gases` | `blast_furnace_gas_cleaning` | 原始和净化高炉煤气 | 气体流量计、组成分析和去向日志 | raw_Nm3; clean_Nm3; temperature; pressure; lower_heating_value; destination | 在共同基准状态下采用经校准的进出口气体计量。核对原始、净化、放散和燃烧体积 | Nm3 | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入高炉的完整煤气净化系统 | 每 1000 kg 参考流 | 流量计校准、气体分析和体积平衡闭合 |
+| `cp_gas_cleaning_electricity` | `blast_furnace_gas_cleaning` | 煤气净化用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量。净计量消耗 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的净化系统 | 每 1000 kg 参考流 | 电表校准及与全场平衡核对 |
+| `cp_gas_cleaning_water` | `blast_furnace_gas_cleaning` | 洗涤补充水和废水 | 水表 | makeup_m3; recycled_m3; wastewater_m3; solids | 经校准的进出口计量。核对补充、循环、蒸发、污泥含水和废水 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 仅限湿法净化系统 | 每 1000 kg 参考流 | 水表校准和水平衡闭合 |
+| `cp_gas_cleaning_wastes` | `blast_furnace_gas_cleaning` | 粗灰和污泥 | 容器称重、含水率试验和去向记录 | gross_mass; tare_mass; moisture; solids; destination | 对每次移出称重并声明湿基或干基。按物料和去向汇总净质量 | kg | 每次移出 | 与产品产出的报告期相同 | 纳入的干式和湿式净化阶段 | 每 1000 kg 参考流 | 衡器记录、含水率试验和废物转移联单 |
+| `cp_slag_materials` | `blast_furnace_slag_processing` | 熔融矿渣、矿渣产品和处置矿渣 | 渣罐称重、皮带秤、产品发运和废物联单 | input_kg; granulated_kg; air_cooled_kg; disposal_kg; moisture; destination | 按路线核对处理投入和全部产出。按一致的含水基准和去向汇总 | kg | 每批或每次发运 | 与产品产出的报告期相同 | 全部场内矿渣路线 | 每 1000 kg 参考流 | 衡器校准、发运记录、规格试验和物料衡算闭合 |
+| `cp_slag_water` | `blast_furnace_slag_processing` | 粒化补充水 | 水表 | makeup_m3; recycled_m3; blowdown_m3 | 边界计量，循环水另行记录。仅汇总补充水并核对循环 | m3 | 连续或每日；按月汇总 | 与产品产出的报告期相同 | 仅限湿法粒化路线 | 每 1000 kg 参考流 | 水表校准和水平衡闭合 |
+| `cp_slag_electricity` | `blast_furnace_slag_processing` | 矿渣处理用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量。净计量消耗 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的矿渣处理设备 | 每 1000 kg 参考流 | 电表校准及与全场平衡核对 |
+| `cp_wastewater_feed` | `gas_scrubbing_wastewater_treatment` | 洗涤废水进水 | 进水流量计和采样 | inflow_m3; suspended_solids; iron; lead; zinc; cyanide | 经校准流量计和代表性混合样。汇总有效进水区间并保留浓度记录 | m3 | 连续计量流量；按控制计划采样 | 与产品产出的报告期相同 | 纳入洗涤水的场内处理 | 每 1000 kg 参考流 | 流量计校准、样品流转记录、实验室 QA/QC 和检出限 |
+| `cp_wastewater_electricity` | `gas_scrubbing_wastewater_treatment` | 处理用电 | 分表数据 | imported_kWh; exported_kWh; meter_id | 经校准的分表计量。净计量消耗 | kWh | 连续；按月汇总 | 与产品产出的报告期相同 | 纳入的处理设备 | 每 1000 kg 参考流 | 电表校准及与全场平衡核对 |
+| `cp_wastewater_sludge` | `gas_scrubbing_wastewater_treatment` | 处理污泥 | 容器称重、固体含量试验和联单 | gross_mass; tare_mass; solids_fraction; destination | 对每次移出称重并声明湿基或干基。按去向汇总净质量 | kg | 每次移出 | 与产品产出的报告期相同 | 纳入的处理系统 | 每 1000 kg 参考流 | 衡器记录、固体含量试验和废物转移联单 |
+| `cp_wastewater_discharge` | `gas_scrubbing_wastewater_treatment` | 水和污染物排放 | 出水流量计和实验室分析 | discharge_m3; suspended_solids; total_iron; total_lead; total_zinc; easily_released_cyanide | 经校准流量计配合合格的瞬时样或混合样。水量取自流量计；污染物质量 = 浓度 × 对应排放体积 | m3 和 kg | 连续计量流量；按控制计划采样 | 代表报告期 | 每个纳入的排放口 | 每 1000 kg 参考流 | 流量计校准、样品流转记录、实验室 QA/QC、检出限和数据覆盖率 |
 
 ### 计算规则
 

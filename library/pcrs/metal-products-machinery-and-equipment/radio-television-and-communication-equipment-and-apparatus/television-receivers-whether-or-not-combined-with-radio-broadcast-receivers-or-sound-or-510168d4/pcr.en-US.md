@@ -35,7 +35,7 @@ The minimum foreground boundary is component and material inputs through televis
 | How much | 1 kg net finished television receiver, excluding distribution packaging |
 | How well | Conforms to the declared display technology, viewable screen dimensions, native resolution, receiver/smart functions, included accessories, and power-state test configuration |
 | How long or cycle | One production output at factory gate; service life and use pattern shall be declared separately when the use module is included |
-| reference_flow_link | Output of `television_final_assembly_and_test` |
+| reference_flow_link | `finished_television_receiver` |
 
 | Field | Value |
 | --- | --- |
@@ -106,8 +106,8 @@ Record the complete supplied display panel/module by technology, size, native re
 - Amount rule: Supplier BOM or receiving mass allocated to conforming television output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
 - Sources: `epd-international-pcr-2024-06`; `us-epa-display-lca-vol1-ch1`
@@ -121,8 +121,8 @@ Record LED or other backlight sources, light guides, diffuser and optical films,
 - Amount rule: Supplier BOM mass; avoid double counting parts already included in the display module
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
 - Sources: `eu-2019-2021-electronic-displays`; `us-epa-display-lca-vol1-ch1`
@@ -136,8 +136,8 @@ Record the main board, television tuner/receiver, smart-system electronics, timi
 - Amount rule: Supplier BOM or verified disassembly mass per conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
 - Sources: `epd-international-pcr-2024-06`; `us-epa-display-lca-vol1-ch1`
@@ -151,8 +151,8 @@ Record front and rear enclosure parts, stand or feet, wall-mount hardware suppli
 - Amount rule: BOM mass by component and material grade
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
 - Sources: `eu-2019-2021-electronic-displays`; `us-epa-display-lca-vol1-ch1`
@@ -166,8 +166,8 @@ Record built-in loudspeaker drivers, cabinets, acoustic parts, amplifiers not al
 - Amount rule: Supplier BOM mass per conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
 - Sources: `eu-2019-2021-electronic-displays`; `epd-international-pcr-2024-06`
@@ -181,8 +181,8 @@ Record cartons, moulded fibre or plastic cushioning, films, bags, tapes, labels,
 - Amount rule: Packaging BOM and receiving records per packed conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom_mass`
 - Sources: `epd-international-pcr-2024-06`
@@ -196,8 +196,8 @@ Record solders, adhesives, cleaning agents, protective materials, inks, lubrican
 - Amount rule: Purchase/issue records adjusted for stock change and manufacturing waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom_mass`
 - Sources: `epd-international-pcr-2024-06`
@@ -211,8 +211,8 @@ Record metered electricity for assembly, programming, material handling, environ
 - Amount rule: Metered electricity assigned to conforming production using documented subdivision or allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
 - Sources: `epd-international-pcr-2024-06`
@@ -226,8 +226,8 @@ Record electricity consumed during burn-in, functional checks, display calibrati
 - Amount rule: Metered tester/product demand or validated power multiplied by logged test duration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_test_energy`
 - Sources: `epd-international-pcr-2024-06`
@@ -246,11 +246,11 @@ Record only conforming finished consumer television receivers meeting the declar
 
 - Selected flow: Television receivers, whether or not combined with radio-broadcast receivers or sound or video recording or reproducing apparatus `7ee7acef-9633-4d5f-9b53-20641c3b9b65`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Net mass of conforming receiver output
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_mass`
 - Sources:
@@ -266,8 +266,8 @@ Record panel/module rejects, electronic scrap, metals, plastics, glass, packagin
 - Amount rule: Measured waste dispatch and internal scrap records reconciled to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished television receiver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_waste`
 - Sources: `epd-international-pcr-2024-06`
@@ -289,18 +289,18 @@ Record panel/module rejects, electronic scrap, metals, plastics, glass, packagin
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom_mass` | `television_final_assembly_and_test` | Display module, backlight, electronic assemblies, enclosure/stand/hardware, loudspeakers, accessories, and auxiliaries | BOM, supplier specification, receiving record, verified disassembly | part number; supplier; quantity; unit mass; material; display technology; included subassemblies; effective dates | Export the released BOM for each included model family, verify high-mass and critical electronic/display assemblies against supplier or receiving data, and reconcile substitutions | kg | Each BOM revision and at least annually | Representative production period, normally 12 consecutive months | Each included final-assembly site and supplier configuration | Production- or sales-weight included model families; retain model-level records and avoid unweighted averaging | Approved BOM; supplier declarations; receiving measurements; mass reconciliation |
-| `cp_packaging_bom_mass` | `television_final_assembly_and_test` | Packaging by material and component | Packaging specification, receiving and reuse records | component; material; unit mass; units per product; recycled content if evidenced; reuse cycles; loss rate | Weigh or obtain supplier mass for each packaging component and reconcile to packed units; document reusable packaging circulation | kg | Each packaging revision and at least annually | Same period as product output | Each packaging configuration and site | Production- or sales-weight configurations; allocate reusable packaging over evidenced cycles | Packaging drawing/BOM; scale records; supplier specification; reuse logs |
-| `cp_assembly_energy` | `television_final_assembly_and_test` | Assembly and facility electricity | Revenue-grade or calibrated meter, invoice with submeter allocation | meter start/end; kWh; line/site; products; output mass; downtime; allocation driver; electricity supplier/mix | Prefer line/process submeters; otherwise reconcile site invoices and exclude or allocate unrelated operations using the declared rule | kWh | Monthly or finer | At least 12 consecutive representative months | Each included assembly site | Sum period energy and divide by conforming net output after documented allocation | Meter calibration; invoices; production logs; reconciliation |
-| `cp_product_test_energy` | `television_final_assembly_and_test` | Burn-in and release-test electricity | Test-station meter or validated power-time record | test type; power; duration; configuration; units tested; retests | Measure representative test stations or multiply validated configuration-specific power by logged duration; include retests and rejects consistently | kWh | Continuous logs or representative campaign per configuration | Same period as product output | Each test route | Sum test energy for conforming and consistently assigned rejected output, then normalize to net output | Meter record; test log; sampling plan; instrument calibration |
+| `cp_component_bom_mass` | `television_final_assembly_and_test` | Display module, backlight, electronic assemblies, enclosure/stand/hardware, loudspeakers, accessories, and auxiliaries | BOM, supplier specification, receiving record, verified disassembly | part number; supplier; quantity; unit mass; material; display technology; included subassemblies; effective dates | Export the released BOM for each included model family, verify high-mass and critical electronic/display assemblies against supplier or receiving data, and reconcile substitutions. Production- or sales-weight included model families; retain model-level records and avoid unweighted averaging. | kg | Each BOM revision and at least annually | Representative production period, normally 12 consecutive months | Each included final-assembly site and supplier configuration | per 1 kg reference flow | Approved BOM; supplier declarations; receiving measurements; mass reconciliation |
+| `cp_packaging_bom_mass` | `television_final_assembly_and_test` | Packaging by material and component | Packaging specification, receiving and reuse records | component; material; unit mass; units per product; recycled content if evidenced; reuse cycles; loss rate | Weigh or obtain supplier mass for each packaging component and reconcile to packed units; document reusable packaging circulation. Production- or sales-weight configurations; allocate reusable packaging over evidenced cycles. | kg | Each packaging revision and at least annually | Same period as product output | Each packaging configuration and site | per 1 kg reference flow | Packaging drawing/BOM; scale records; supplier specification; reuse logs |
+| `cp_assembly_energy` | `television_final_assembly_and_test` | Assembly and facility electricity | Revenue-grade or calibrated meter, invoice with submeter allocation | meter start/end; kWh; line/site; products; output mass; downtime; allocation driver; electricity supplier/mix | Prefer line/process submeters; otherwise reconcile site invoices and exclude or allocate unrelated operations using the declared rule. Sum period energy and divide by conforming net output after documented allocation. | kWh | Monthly or finer | At least 12 consecutive representative months | Each included assembly site | per 1 kg reference flow | Meter calibration; invoices; production logs; reconciliation |
+| `cp_product_test_energy` | `television_final_assembly_and_test` | Burn-in and release-test electricity | Test-station meter or validated power-time record | test type; power; duration; configuration; units tested; retests | Measure representative test stations or multiply validated configuration-specific power by logged duration; include retests and rejects consistently. Sum test energy for conforming and consistently assigned rejected output, then normalize to net output. | kWh | Continuous logs or representative campaign per configuration | Same period as product output | Each test route | per 1 kg reference flow | Meter record; test log; sampling plan; instrument calibration |
 | `cp_finished_product_mass` | `television_final_assembly_and_test` | Conforming net receiver output | Production release and calibrated scale record | model; units; net unit mass; included accessories; packaging excluded; date; site | Weigh representative finished units and reconcile unit counts to released production | kg | Per model introduction/change and monthly output | Same period as inventory inputs | Each included site and model family | Sum conforming net output mass; production- or sales-weight category aggregation | Scale calibration; release records; output reconciliation |
-| `cp_manufacturing_waste` | `television_final_assembly_and_test` | Scrap and rejected assemblies by material and route | Waste dispatch, recycler receipt, internal scrap ledger | material; mass; hazardous status; origin; treatment route; recovered quantity; date | Reconcile dispatched and internally reused waste with stock changes and production rejects; preserve treatment route | kg | Monthly or finer | Same period as product output | Each included site | Sum by material and treatment route; no netting against inputs without allocation disclosure | Weighbridge tickets; recycler certificates; scrap ledger; balance check |
+| `cp_manufacturing_waste` | `television_final_assembly_and_test` | Scrap and rejected assemblies by material and route | Waste dispatch, recycler receipt, internal scrap ledger | material; mass; hazardous status; origin; treatment route; recovered quantity; date | Reconcile dispatched and internally reused waste with stock changes and production rejects; preserve treatment route. Sum by material and treatment route; no netting against inputs without allocation disclosure. | kg | Monthly or finer | Same period as product output | Each included site | per 1 kg reference flow | Weighbridge tickets; recycler certificates; scrap ledger; balance check |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `normalize_to_reference_mass` | All manufacturing exchanges | Divide the exchange total assigned to conforming production by net finished-receiver output mass for the same sites and period. | Assigned exchange; conforming units; model net masses | Exchange per 1 kg net finished receiver | `epd-international-pcr-2024-06` |
+| `normalize_to_reference_mass` | All manufacturing exchanges | Divide the exchange total assigned to conforming production by net finished-receiver output mass for the same sites and period. Use conforming receiver mass before distribution packaging. Retain the model-level amounts and apply the declared weighting rule only when combining models. Do not normalize an exchange already reported per kg of finished receivers a second time. | Assigned exchange; conforming units; model net masses | Exchange per 1 kg net finished receiver | `epd-international-pcr-2024-06` |
 | `screen_area` | Viewable display | Calculate viewable screen area from measured active horizontal width multiplied by active vertical height; convert to m2 and retain dimensions. For non-rectangular active areas, use documented active-area geometry. | Active width; active height; geometry | Viewable screen area in m2 | `eu-2019-2021-electronic-displays`; `energy-star-tv-9-1` |
 | `component_mass_reconciliation` | Product BOM | Sum product-component masses, excluding distribution packaging, and compare with measured net finished-product mass. Investigate and disclose residual mass rather than forcing an unexplained balancing item. | Component masses; net product mass | Reconciled BOM and residual | `epd-international-pcr-2024-06` |
 | `packaging_intensity` | Packaging | Sum packaging component masses after applying evidenced reuse cycles and divide by net finished-product output mass; report material totals separately. | Packaging component mass; units; reuse cycles; output mass | kg packaging per kg net receiver by material | `epd-international-pcr-2024-06` |

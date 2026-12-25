@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 Item(s) |
+| 参考数量 | 1 |
 | 参考产品流 | 感量为5厘克或更精密的天平（Tiangong UUID 未解决） |
 | 参考流属性 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -102,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商物料清单质量加计量的可归属制造投入，按合格天平归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -117,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于一台合格天平的经核实铝合金质量，路线损耗仅计一次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：产品所含 ABS 质量加前景模塑损耗，不重复计算供应商损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -147,7 +147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商物料清单质量加适用时的前景切割损耗，按合格天平归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台配玻璃防风罩的合格完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -162,7 +162,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格天平随附 PET 防护罩的核实质量；未随附时标记为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -177,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于一台合格天平的供应商部件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -192,7 +192,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于一台合格天平的供应商部件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -207,7 +207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：代表性制造期内可归属于报告产品的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_records`
@@ -222,7 +222,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格天平对应的实测或供应商申明纸箱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -237,7 +237,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格天平对应的实测或供应商申明 EPP 内衬质量；采用另一项已具体列示的防护系统时标记为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_packaging`
@@ -255,12 +255,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过申明验收测试并符合本类别感量阈值的完整天平。
 
+产出计量　清点合格天平，并归一化为一台合格产品。
+
 - 选定流：感量为5厘克或更精密的天平（Tiangong UUID 未解决）
 - 流属性/单位：Number of items / Item(s)
-- 数量规则：清点合格天平，并归一化为一台合格产品
+- 数量规则：1 Item(s)
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_accepted_output`
@@ -277,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格天平对应的称量钢废料；场内未加工钢材时标记为不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -292,7 +294,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格天平对应的称量铝废料；场内未加工铝材时标记为不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -307,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格天平对应的称量 ABS 废料；场内未模塑 ABS 时标记为不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -322,7 +324,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格天平对应的不合格装配板称量质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每台检验合格的完整天平
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -343,14 +345,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算和质量规则
 
+将归属总量除以相同申报配置的合格单元数。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_packaging` | `balance_manufacture` | 材料、组件和包装输入 | 经批准的物料清单；供应商声明；收货和称量记录 | model_id; supplier_part_id; material_or_component_identity; composition; quantity_per_unit; measured_mass; included_accessories; packaging_configuration; supplier_geography; product_state | 将已发布物料清单与实测产品及包装质量核对；核验供应商成分并防止组件和材料重复计算 | kg 和 Item(s) | 每次工程版本发布和供应商变更 | 报告期内按产量加权的配置 | 范围内全部前景产品型号和供应场址 | 按原子流汇总经核验输入质量并除以合格天平数量；保留路线特定的不适用证据 | 已签署物料清单版本；称量设备校准记录；供应商规格；质量核对记录 |
-| `cp_electricity_records` | `balance_manufacture` | 外购制造电力 | 经校准电表、分表和电力发票记录 | meter_id; opening_reading; closing_reading; unit; voltage_level; grid_supplier; production_period; machine_or_test_time; accepted_units; rejected_units | 读取经校准的电表或发票，将分表计量及分配后的用电映射至加工、装配、调校、预热和测试 | kWh 或 MJ | 每月或每生产批次 | 至少十二个有代表性的月份，或完整的较短生产期 | 每个前景制造场址 | 将 kWh 换算为 MJ，按所声明的因果驱动因素分配，并除以合格产品数量，同时保留不合格产品负荷 | 电表校准或发票核对；分配驱动因素记录；与场址总量的完整性核查 |
+| `cp_bom_and_packaging` | `balance_manufacture` | 材料、组件和包装输入 | 经批准的物料清单；供应商声明；收货和称量记录 | model_id; supplier_part_id; material_or_component_identity; composition; quantity_per_unit; measured_mass; included_accessories; packaging_configuration; supplier_geography; product_state | 将已发布物料清单与实测产品及包装质量核对；核验供应商成分并防止组件和材料重复计算。按原子流汇总经核验输入质量并除以合格天平数量；保留路线特定的不适用证据 | kg 和 Item(s) | 每次工程版本发布和供应商变更 | 报告期内按产量加权的配置 | 范围内全部前景产品型号和供应场址 | 每个参考流 | 已签署物料清单版本；称量设备校准记录；供应商规格；质量核对记录 |
+| `cp_electricity_records` | `balance_manufacture` | 外购制造电力 | 经校准电表、分表和电力发票记录 | meter_id; opening_reading; closing_reading; unit; voltage_level; grid_supplier; production_period; machine_or_test_time; accepted_units; rejected_units | 读取经校准的电表或发票，将分表计量及分配后的用电映射至加工、装配、调校、预热和测试。将 kWh 换算为 MJ，按所声明的因果驱动因素分配，并除以合格产品数量，同时保留不合格产品负荷 | kWh 或 MJ | 每月或每生产批次 | 至少十二个有代表性的月份，或完整的较短生产期 | 每个前景制造场址 | 每个参考流 | 电表校准或发票核对；分配驱动因素记录；与场址总量的完整性核查 |
 | `cp_accepted_output` | `balance_manufacture` | 合格天平输出 | 产品规格、调校、验收测试和放行记录 | model_id; serial_or_lot_id; sensitivity_declaration; sensitivity_test_basis; capacity; readability_or_scale_interval; repeatability; accuracy_class_if_applicable; sensing_principle; acceptance_status; product_mass; included_accessories | 仅统计完成有文件记录的调校和验收测试后放行的产品 | Item(s) 和 kg | 每台产品或采用统计控制的批次 | 完整报告期 | 每个前景装配和放行场址 | 按型号汇总合格产品；报告产品系列时按产量加权型号特定输入 | 可追溯验收记录；经校准测试砝码；仪器测试记录；放行授权 |
-| `cp_waste_records` | `balance_manufacture` | 分类制造废物 | 地磅票、废物转移单、回收商收据和质量平衡记录 | waste_id; material_identity; gross_mass; tare_mass; destination; treatment_route; hazardous_status; production_period; accepted_units | 使用经校准地磅票、回收商收据或质量平衡记录；钢、铝、ABS 和装配印制电路板废物应分开记录 | kg | 每次运输并每月核对 | 与生产和电力记录相同期间 | 每个前景制造场址 | 净废物质量等于毛重减皮重；按直接过程记录或所声明的因果驱动因素分配，并除以合格产品数量 | 称量设备校准；废物转移单；回收商收据；材料分类审核 |
+| `cp_waste_records` | `balance_manufacture` | 分类制造废物 | 地磅票、废物转移单、回收商收据和质量平衡记录 | waste_id; material_identity; gross_mass; tare_mass; destination; treatment_route; hazardous_status; production_period; accepted_units | 使用经校准地磅票、回收商收据或质量平衡记录；钢、铝、ABS 和装配印制电路板废物应分开记录。净废物质量等于毛重减皮重；按直接过程记录或所声明的因果驱动因素分配，并除以合格产品数量 | kg | 每次运输并每月核对 | 与生产和电力记录相同期间 | 每个前景制造场址 | 每个参考流 | 称量设备校准；废物转移单；回收商收据；材料分类审核 |
 
 ### 计算规则
 

@@ -41,7 +41,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 白炽灯或放电灯，弧光灯 `73b0a95f-d108-410a-ba2e-fac299a73970` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -109,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购、仓储及批次领料记录中的验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_batch`
@@ -119,12 +119,14 @@ sync_with: pcr.en-US.md
 
 记录材料、部件、子组件、填充材料和包装从供应商到场址的距离、方式、载重和交付质量。
 
+原始记录基准　每 1 kg 可销售完整灯净质量。
+
 - 选定流：货物运输服务
 - 流属性/单位：Transport service / tkm
 - 数量规则：各运输方式和批次的交付吨数乘以供应商至场址距离
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport_records`
@@ -142,13 +144,15 @@ sync_with: pcr.en-US.md
 
 验收材料和部件转入相应准备或装配过程，不合并路线身份。
 
+原始记录基准　每 kg 验收材料或部件。
+
 - 选定流：验收的灯材料和部件
 - 流属性/单位：Mass / kg
 - 数量规则：验收投入质量扣除接收不合格品和库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收材料或部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_component_batch`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -164,7 +168,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按废物代码和去向称量的不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_log`
@@ -182,13 +186,15 @@ sync_with: pcr.en-US.md
 
 记录进入准备阶段的玻璃泡壳、玻璃管、石英外壳、陶瓷弧管及相关部件，并声明材料和路线。
 
+原始记录基准　每 kg 已准备外壳或弧管。
+
 - 选定流：玻璃或陶瓷灯外壳坯料
 - 流属性/单位：Mass / kg
 - 数量规则：生产记录中的批次领料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已准备外壳或弧管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_batch`
 - 来源：`us-epa-electrical-components-effluent-guidelines`; `ams-osram-xbo-short-arc-lca`
@@ -197,13 +203,15 @@ sync_with: pcr.en-US.md
 
 记录工艺水、去离子水、洗涤剂、酸、溶剂、粘结剂、漆、锡化合物、二氧化硅涂层及其他消耗的工艺材料；不适用材料报告“未使用”，不得推断为零。
 
+原始记录基准　每 kg 已准备外壳或弧管。
+
 - 选定流：外壳准备用水和工艺化学品
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和路线计量或批次领用的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已准备外壳或弧管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_chemical_batch`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -212,13 +220,15 @@ sync_with: pcr.en-US.md
 
 记录成形、冲洗、干燥、烘烤、退火、涂层、清洗及通风所用电力和燃料。
 
+原始记录基准　每 kg 已准备外壳或弧管。
+
 - 选定流：电力及热能载体
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：分表计量能耗或有记录的设备能耗计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已准备外壳或弧管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meter`
 - 来源：`pep-ecopassport-pcr-ed4-2021`; `us-epa-electrical-components-effluent-guidelines`
@@ -235,13 +245,15 @@ sync_with: pcr.en-US.md
 
 记录按路线完成准备、清洗并在适用时完成涂层且放行至装配的外壳质量。
 
+原始记录基准　每 kg 已准备外壳或弧管。
+
 - 选定流：已准备灯外壳或弧管
 - 流属性/单位：Mass / kg
 - 数量规则：放行至装配的实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已准备外壳或弧管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -252,13 +264,15 @@ sync_with: pcr.en-US.md
 
 按处理去向分别记录破损或不合格玻璃/陶瓷、废涂层或清洗液、过滤残渣和废水。
 
+原始记录基准　每 kg 已准备外壳或弧管。
+
 - 选定流：外壳准备废物和废水
 - 流属性/单位：Mass / kg
 - 数量规则：称量固体废物及计量废水，浓度记录另行保留
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已准备外壳或弧管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_log`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -269,13 +283,15 @@ sync_with: pcr.en-US.md
 
 记录涂层、干燥、清洗、酸处理、燃烧及通风产生的实测或按许可方法计算的空气或水体排放。
 
+原始记录基准　每 kg 已准备外壳或弧管。
+
 - 选定流：按物质区分的空气或水体排放
 - 流属性/单位：Mass / kg
 - 数量规则：按物质和环境区室的监测排放或有记录的质量平衡/许可计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已准备外壳或弧管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_release_monitoring`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -290,13 +306,15 @@ sync_with: pcr.en-US.md
 
 记录已准备外壳、钨丝或卤素灯丝组件、电极、引线、装架、灯头、吸气剂、胶泥及路线特定辅助材料。
 
+原始记录基准　每 kg 已封接灯丝灯组件。
+
 - 选定流：灯丝灯装配部件
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和产品型号记录的批次领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已封接灯丝灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_batch`
 - 来源：`us-epa-electrical-components-effluent-guidelines`; `welz-et-al-2011-lighting-lca`
@@ -305,13 +323,15 @@ sync_with: pcr.en-US.md
 
 记录真实充入的惰性气体和卤素化合物；配方和剂量须与产品路线及批次关联。
 
+原始记录基准　每 kg 已封接灯丝灯组件。
+
 - 选定流：灯丝灯填充气体和卤素化合物
 - 流属性/单位：Mass / kg
 - 数量规则：钢瓶、配料及批次记录的充入质量扣除库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已封接灯丝灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_fill_dose`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -320,13 +340,15 @@ sync_with: pcr.en-US.md
 
 记录装架、抽空、充气、火焰封接、退火、通风及过程检查所用电力和燃料。
 
+原始记录基准　每 kg 已封接灯丝灯组件。
+
 - 选定流：电力及热能载体
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：分表计量能耗或有记录的设备能耗计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接灯丝灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meter`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -343,13 +365,15 @@ sync_with: pcr.en-US.md
 
 按子类型记录合格的已封接白炽灯或卤素灯组件，不与放电路线合并。
 
+原始记录基准　每 kg 已封接灯丝灯组件。
+
 - 选定流：已封接灯丝灯组件
 - 流属性/单位：Mass / kg
 - 数量规则：共同精整和包装前的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已封接灯丝灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -360,13 +384,15 @@ sync_with: pcr.en-US.md
 
 按处理路线记录不合格灯丝、装架、已封接灯、玻璃、金属、吸气剂、胶泥及捕集残渣。
 
+原始记录基准　每 kg 已封接灯丝灯组件。
+
 - 选定流：灯丝路线制造废物
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和去向称量的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接灯丝灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_log`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -383,13 +409,15 @@ sync_with: pcr.en-US.md
 
 按产品子类型记录已准备玻璃管、荧光粉及粘结剂、电极装架、引线、排气管、启动装置、灯头、胶泥、硅酮或其他涂层和集成部件。
 
+原始记录基准　每 kg 已封接荧光灯组件。
+
 - 选定流：荧光灯装配部件和涂层材料
 - 流属性/单位：Mass / kg
 - 数量规则：按材料、配方及产品型号记录的批次领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已封接荧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_batch`
 - 来源：`us-epa-electrical-components-effluent-guidelines`; `us-doe-critical-materials-strategy-2011`; `welz-et-al-2011-lighting-lca`
@@ -398,13 +426,15 @@ sync_with: pcr.en-US.md
 
 从真实配料记录中记录惰性气体充入量和汞投入；分别保留产品含汞量、回收汞、废物中的汞和未解释损失等平衡项。
 
+原始记录基准　每 kg 已封接荧光灯组件。
+
 - 选定流：荧光灯填充气体和汞
 - 流属性/单位：Mass / kg
 - 数量规则：批次投入扣除库存变化，并结合实测产品剂量、回收材料和废物记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已封接荧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_mercury_fill_balance`
 - 来源：`eu-ecodesign-light-sources-2019-2020`; `eu-mercury-regulation-2017-852-consolidated`; `us-epa-electrical-components-effluent-guidelines`
@@ -413,13 +443,15 @@ sync_with: pcr.en-US.md
 
 记录涂层循环、干燥、烘烤、装架、抽空、充填、封接、通风及过程检查所用电力和燃料。
 
+原始记录基准　每 kg 已封接荧光灯组件。
+
 - 选定流：电力及热能载体
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：分表计量能耗或有记录的设备能耗计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接荧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meter`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -436,13 +468,15 @@ sync_with: pcr.en-US.md
 
 按子类型和集成控制装置状态记录合格的已封接荧光灯组件。
 
+原始记录基准　每 kg 已封接荧光灯组件。
+
 - 选定流：已封接荧光灯组件
 - 流属性/单位：Mass / kg
 - 数量规则：共同精整和包装前的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已封接荧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -453,13 +487,15 @@ sync_with: pcr.en-US.md
 
 按危害分类和去向记录不合格灯、荧光粉残渣、汞污染过滤器和清洁材料、涂层废物、玻璃、金属、电子件和废水。
 
+原始记录基准　每 kg 已封接荧光灯组件。
+
 - 选定流：荧光灯制造废物
 - 流属性/单位：Mass / kg
 - 数量规则：按材料、危害状态和处理去向称量的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接荧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_log`
 - 来源：`us-epa-electrical-components-effluent-guidelines`; `us-epa-universal-waste-lamps`
@@ -470,13 +506,15 @@ sync_with: pcr.en-US.md
 
 按物质和环境区室记录汞、溶剂、燃烧、涂层和废水排放；汞排放须与批次平衡核对。
 
+原始记录基准　每 kg 已封接荧光灯组件。
+
 - 选定流：按物质区分的空气或水体排放
 - 流属性/单位：Mass / kg
 - 数量规则：监测排放或与填充材料和废物平衡核对的有记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接荧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_release_monitoring`
 - 来源：`us-epa-mercury-emissions-lamp-manufacture`; `us-epa-electrical-components-effluent-guidelines`
@@ -491,13 +529,15 @@ sync_with: pcr.en-US.md
 
 记录已准备的玻璃、石英或陶瓷外壳/弧管、电极、装架、引线、灯头、胶泥、吸气剂、外泡壳、作为灯组成部分供应的反射器以及路线特定部件。
 
+原始记录基准　每 kg 已封接放电灯或弧光灯组件。
+
 - 选定流：非荧光放电灯或弧光灯装配部件
 - 流属性/单位：Mass / kg
 - 数量规则：按材料、路线及产品型号记录的批次领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已封接放电灯或弧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_batch`
 - 来源：`us-epa-electrical-components-effluent-guidelines`; `eu-mercury-products-inventory-2019`; `ams-osram-xbo-short-arc-lca`
@@ -506,13 +546,15 @@ sync_with: pcr.en-US.md
 
 按路线记录稀有气体、钠、汞、金属卤化物及其他蒸气或添加剂的真实充入量。无汞氙灯或其他灯应报告实测配方证据，不得从其他弧光路线继承汞值。
 
+原始记录基准　每 kg 已封接放电灯或弧光灯组件。
+
 - 选定流：路线特定的放电或弧光填充材料
 - 流属性/单位：Mass / kg
 - 数量规则：批次投入扣除库存变化、实测产品剂量、回收、废物及有记录的损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已封接放电灯或弧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_mercury_fill_balance`
 - 来源：`eu-ecodesign-light-sources-2019-2020`; `eu-mercury-products-inventory-2019`; `eu-mercury-regulation-2017-852-consolidated`; `ams-osram-xbo-short-arc-lca`
@@ -521,13 +563,15 @@ sync_with: pcr.en-US.md
 
 记录前景电极生产、弧管装配、抽空、配料、封接、退火、清洗、通风及过程测试所用电力和燃料。
 
+原始记录基准　每 kg 已封接放电灯或弧光灯组件。
+
 - 选定流：电力及热能载体
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：分表计量能耗或有记录的设备能耗计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接放电灯或弧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meter`
 - 来源：`us-epa-electrical-components-effluent-guidelines`; `ams-osram-xbo-short-arc-lca`
@@ -544,13 +588,15 @@ sync_with: pcr.en-US.md
 
 分别记录汞蒸气、金属卤化物、钠、氙、其他放电及其他弧光子类型的合格组件。
 
+原始记录基准　每 kg 已封接放电灯或弧光灯组件。
+
 - 选定流：已封接非荧光放电灯或弧光灯组件
 - 流属性/单位：Mass / kg
 - 数量规则：共同精整和包装前的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已封接放电灯或弧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`us-epa-electrical-components-effluent-guidelines`
@@ -561,13 +607,15 @@ sync_with: pcr.en-US.md
 
 按危害分类和处理去向记录不合格弧管和灯、填充材料残渣、污染清洗介质和过滤器、玻璃/石英/陶瓷、金属及其他废物。
 
+原始记录基准　每 kg 已封接放电灯或弧光灯组件。
+
 - 选定流：放电灯或弧光灯制造废物
 - 流属性/单位：Mass / kg
 - 数量规则：按材料、危害状态和处理去向称量的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接放电灯或弧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_log`
 - 来源：`us-epa-electrical-components-effluent-guidelines`; `us-epa-universal-waste-lamps`
@@ -578,13 +626,15 @@ sync_with: pcr.en-US.md
 
 按物质和环境区室记录填充材料、清洗、燃烧、酸处理及通风排放；含汞路线须与批次平衡核对。
 
+原始记录基准　每 kg 已封接放电灯或弧光灯组件。
+
 - 选定流：按物质区分的空气或水体排放
 - 流属性/单位：Mass / kg
 - 数量规则：监测排放或与填充材料和废物平衡核对的有记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已封接放电灯或弧光灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_release_monitoring`
 - 来源：`us-epa-mercury-emissions-lamp-manufacture`; `us-epa-electrical-components-effluent-guidelines`
@@ -599,13 +649,15 @@ sync_with: pcr.en-US.md
 
 仅当控制装置实际集成在完整灯内时，记录镇流器或控制电子件、磁性元件、印刷电路板、布线、外壳、灌封材料及其他部件。
 
+原始记录基准　每 kg 集成灯组件。
+
 - 选定流：集成灯控制装置部件
 - 流属性/单位：Mass / kg
 - 数量规则：集成灯型号的批次领用部件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 集成灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_component_batch`
 - 来源：`eu-ecodesign-light-sources-2019-2020`; `welz-et-al-2011-lighting-lca`
@@ -614,13 +666,15 @@ sync_with: pcr.en-US.md
 
 记录电子装配、焊接、灌封、外壳装配及过程电气检查所用电力和热能。
 
+原始记录基准　每 kg 集成灯组件。
+
 - 选定流：电力及热能载体
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：分表计量能耗或有记录的设备能耗计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 集成灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meter`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -637,13 +691,15 @@ sync_with: pcr.en-US.md
 
 记录包含实际集成控制装置及其质量的精整前完整灯组件。
 
+原始记录基准　每 kg 集成灯组件。
+
 - 选定流：精整前集成完整灯组件
 - 流属性/单位：Mass / kg
 - 数量规则：包含集成控制装置的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 集成灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`eu-ecodesign-light-sources-2019-2020`
@@ -654,13 +710,15 @@ sync_with: pcr.en-US.md
 
 按处理去向记录不合格部件、焊接残渣、边角料、灌封废物和失败的集成组件。
 
+原始记录基准　每 kg 集成灯组件。
+
 - 选定流：集成控制装置制造废物
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和去向称量的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 集成灯组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_log`
 - 来源：`pep-ecopassport-pcr-ed4-2021`
@@ -682,7 +740,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按路线和产品型号记录的合格转入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
@@ -697,7 +755,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用的材料和包装，加上计量或计算的测试能耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_test_packaging`
@@ -715,12 +773,14 @@ sync_with: pcr.en-US.md
 
 这是 PCR 参考产品。灯净质量与随附包装分开报告，并保留按路线分层的质量和件数。
 
+产出计量　按参考流归一化定义的 1 kg 可销售完整灯净输出。
+
 - 选定流：白炽灯或放电灯，弧光灯 `73b0a95f-d108-410a-ba2e-fac299a73970`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按参考流归一化定义的 1 kg 可销售完整灯净输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -734,7 +794,7 @@ sync_with: pcr.en-US.md
 - 数量规则：随参考输出供应的实测包装质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_test_packaging`
@@ -751,7 +811,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料、路线和去向称量的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_log`
@@ -768,7 +828,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物质和环境区室的监测排放或有记录的计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售完整灯净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_release_monitoring`
@@ -789,16 +849,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_batch` | `component_supply`; `envelope_preparation`; 路线装配过程；`control_gear_integration` | 材料和部件投入/产出 | 采购、仓储、物料清单及批次领料记录 | 物料 id；路线；供应商；期初/期末库存；采购量；领用量；退回量；不合格量；实测质量；批次 | 将仓储和批次记录与生产订单核对；以件数记录时称量具有代表性的部件 | kg 和 item | 每批，报告期汇总 | 与参考输出相同报告期 | 每个纳入的生产场址及外包前景操作 | 按材料、路线、型号和场址汇总净验收或领用质量；按路线输出质量归一化 | 校准秤记录；库存核对；供应商规格；生产订单 |
-| `cp_transport_records` | `component_supply` | 入厂运输 | 运输及货运记录 | 起点；终点；方式；距离；交付质量；载重；空返规则 | 使用运输单据和路线距离证据，分别记录方式和供应商 | tkm | 每批运输，报告期汇总 | 与材料接收相同报告期 | 前景边界内全部入厂流 | 各方式交付吨数乘以距离并求和 | 运费发票；提单；路线证据 |
-| `cp_water_chemical_batch` | `envelope_preparation` | 工艺水和化学品 | 仪表、采购、储罐及批次记录 | 物质；浓度；期初/期末库存；采购量；投料量；回收量；废弃量；仪表读数 | 将仪表和物料平衡与准备批次核对 | kg、m3 或 L，并记录密度/浓度 | 每批或仪表区间 | 覆盖所纳入路线的代表性运行期 | 各准备生产线和场址 | 换算为物质质量；按路线汇总并按准备输出质量归一化 | 校准仪表；批次单；实验室浓度；库存核对 |
-| `cp_energy_meter` | 全部前景过程 | 电力、燃料和热能 | 分表、公用工程、燃料及设备运行记录 | 载体；仪表起止读数；燃料数量；运行时间；负荷；分配驱动；场址 | 优先分表计量；否则用有记录的额定负荷及实测运行时间计算，并按因果驱动分配共用负荷 | kWh 或 MJ | 仪表区间或生产批次 | 覆盖生产波动的代表性运行期 | 每个纳入场址和生产线 | 按载体、过程、路线和场址汇总；按相应输出归一化 | 仪表校准；公用工程账单核对；设备日志 |
-| `cp_fill_dose` | `filament_lamp_assembly` | 惰性气体及卤素充入 | 钢瓶、配料及批次记录 | 物质；钢瓶/储罐质量；期初/期末库存；充入量；回收量；批次；型号 | 重量法或经验证的配料系统平衡 | kg、g 或 mg，换算为 kg | 每批 | 与路线输出相同报告期 | 各配料生产线和场址 | 净充入质量除以合格路线输出质量 | 配料校准；钢瓶称量单；批次核对 |
-| `cp_mercury_fill_balance` | `fluorescent_lamp_assembly`; `discharge_arc_lamp_assembly` | 汞及其他填充材料投入、产品含量、回收、废物和损失 | 安全库存、配料、产品测试、回收、废物及排放记录 | 物质；期初/期末库存；采购量；充入量；产品含量；回收量；废物；空气排放；水体排放；未解释平衡；批次；路线 | 使用校准配料系统和独立废物/排放记录建立闭合物料平衡 | kg、g 或 mg，换算为 kg | 每批并进行期间核对 | 与路线输出相同报告期 | 每个纳入的汞或金属蒸气配料操作 | 投入加期初库存减期末库存等于产品含量、回收、废物及环境排放之和；调查残差 | 配料校准；安全库存；产品化验或工程剂量验证；废物联单；排放监测 |
-| `cp_production_output` | 全部前景过程 | 合格中间品和可销售输出 | 生产订单、件数、质量、质量放行及转移记录 | 路线；子类型；型号；件数；毛/净质量；包装质量；合格量；不合格量；转移量；放行状态 | 称量输出，或采用已验证的路线/型号件数转质量因子并定期复称 | kg 和 item | 每批或每班 | 与清单投入相同报告期 | 每个纳入场址和路线 | 按路线/型号汇总合格净质量；保留不合格质量并核对转移 | 校准秤；放行记录；件数转质量抽样 |
-| `cp_waste_log` | 全部前景过程 | 废物和不合格品 | 废物台账、地磅单、有害废物联单和处理回执 | 过程；路线；物质/材料；危废代码；质量；去向；回收/处理；日期 | 交接时称量，并将内部不合格记录与外部回执核对 | kg | 每次废物转移，报告期汇总 | 与生产相同报告期 | 每个纳入场址和承包商交接点 | 按过程、路线、材料、危害类别和去向汇总 | 地磅单；联单；承包商回执；内部不合格记录 |
-| `cp_release_monitoring` | `envelope_preparation`; 荧光/放电/弧光装配；`finishing_testing_packaging` | 空气和水体排放 | 烟道、工作场所捕集、废水、许可、事故及质量平衡记录 | 物质；区室；浓度；流量；持续时间；方法；检出限；事故数量；计算输入 | 要求时使用直接监测；否则对采集的活动记录应用有文件支持的计算，并核对含汞排放 | kg 物质 | 监测事件、批次或许可区间 | 与生产相同报告期 | 每个纳入的直接排放点和事故 | 按物质、区室、过程、路线和场址汇总质量 | 实验室报告；校准监测仪；许可报告；事故记录；计算审计 |
-| `cp_finishing_test_packaging` | `finishing_testing_packaging` | 精整材料、测试能源、包装及放行性能 | 物料清单、包装规格、仪表、测试、老炼和质量放行记录 | 型号；路线；精整材料；包装材料/质量；测试电力；点亮时间；额定功率；光通量；CRI；CCT/光谱；额定寿命；灯头/接口；合格/不合格 | 将精整和测试记录关联到放行生产批次，并单独称量随附包装 | kg、kWh、W、lm、h、K 及声明测试单位 | 每批次，报告期汇总 | 与可销售输出相同报告期 | 每个精整和出厂测试操作 | 按批次汇总清单流；仅在明确报告组合时按质量加权性能限定信息 | 测试设备校准；包装称量记录；放行证书；产品规格 |
+| `cp_material_component_batch` | `component_supply`; `envelope_preparation`; 路线装配过程；`control_gear_integration` | 材料和部件投入/产出 | 采购、仓储、物料清单及批次领料记录 | 物料 id；路线；供应商；期初/期末库存；采购量；领用量；退回量；不合格量；实测质量；批次 | 将仓储和批次记录与生产订单核对；以件数记录时称量具有代表性的部件。按材料、路线、型号和场址汇总净验收或领用质量；按路线输出质量归一化 | kg 和 item | 每批，报告期汇总 | 与参考输出相同报告期 | 每个纳入的生产场址及外包前景操作 | 每 1 kg 参考流 | 校准秤记录；库存核对；供应商规格；生产订单 |
+| `cp_transport_records` | `component_supply` | 入厂运输 | 运输及货运记录 | 起点；终点；方式；距离；交付质量；载重；空返规则 | 使用运输单据和路线距离证据，分别记录方式和供应商。各方式交付吨数乘以距离并求和 | tkm | 每批运输，报告期汇总 | 与材料接收相同报告期 | 前景边界内全部入厂流 | 每 1 kg 参考流 | 运费发票；提单；路线证据 |
+| `cp_water_chemical_batch` | `envelope_preparation` | 工艺水和化学品 | 仪表、采购、储罐及批次记录 | 物质；浓度；期初/期末库存；采购量；投料量；回收量；废弃量；仪表读数 | 将仪表和物料平衡与准备批次核对。换算为物质质量；按路线汇总并按准备输出质量归一化 | kg、m3 或 L，并记录密度/浓度 | 每批或仪表区间 | 覆盖所纳入路线的代表性运行期 | 各准备生产线和场址 | 每 1 kg 参考流 | 校准仪表；批次单；实验室浓度；库存核对 |
+| `cp_energy_meter` | 全部前景过程 | 电力、燃料和热能 | 分表、公用工程、燃料及设备运行记录 | 载体；仪表起止读数；燃料数量；运行时间；负荷；分配驱动；场址 | 优先分表计量；否则用有记录的额定负荷及实测运行时间计算，并按因果驱动分配共用负荷。按载体、过程、路线和场址汇总；按相应输出归一化 | kWh 或 MJ | 仪表区间或生产批次 | 覆盖生产波动的代表性运行期 | 每个纳入场址和生产线 | 每 1 kg 参考流 | 仪表校准；公用工程账单核对；设备日志 |
+| `cp_fill_dose` | `filament_lamp_assembly` | 惰性气体及卤素充入 | 钢瓶、配料及批次记录 | 物质；钢瓶/储罐质量；期初/期末库存；充入量；回收量；批次；型号 | 重量法或经验证的配料系统平衡。净充入质量除以合格路线输出质量 | kg、g 或 mg，换算为 kg | 每批 | 与路线输出相同报告期 | 各配料生产线和场址 | 每 1 kg 参考流 | 配料校准；钢瓶称量单；批次核对 |
+| `cp_mercury_fill_balance` | `fluorescent_lamp_assembly`; `discharge_arc_lamp_assembly` | 汞及其他填充材料投入、产品含量、回收、废物和损失 | 安全库存、配料、产品测试、回收、废物及排放记录 | 物质；期初/期末库存；采购量；充入量；产品含量；回收量；废物；空气排放；水体排放；未解释平衡；批次；路线 | 使用校准配料系统和独立废物/排放记录建立闭合物料平衡。投入加期初库存减期末库存等于产品含量、回收、废物及环境排放之和；调查残差 | kg、g 或 mg，换算为 kg | 每批并进行期间核对 | 与路线输出相同报告期 | 每个纳入的汞或金属蒸气配料操作 | 每 1 kg 参考流 | 配料校准；安全库存；产品化验或工程剂量验证；废物联单；排放监测 |
+| `cp_production_output` | 全部前景过程 | 合格中间品和可销售输出 | 生产订单、件数、质量、质量放行及转移记录 | 路线；子类型；型号；件数；毛/净质量；包装质量；合格量；不合格量；转移量；放行状态 | 称量输出，或采用已验证的路线/型号件数转质量因子并定期复称。按路线/型号汇总合格净质量；保留不合格质量并核对转移 | kg 和 item | 每批或每班 | 与清单投入相同报告期 | 每个纳入场址和路线 | 每 1 kg 参考流 | 校准秤；放行记录；件数转质量抽样 |
+| `cp_waste_log` | 全部前景过程 | 废物和不合格品 | 废物台账、地磅单、有害废物联单和处理回执 | 过程；路线；物质/材料；危废代码；质量；去向；回收/处理；日期 | 交接时称量，并将内部不合格记录与外部回执核对。按过程、路线、材料、危害类别和去向汇总 | kg | 每次废物转移，报告期汇总 | 与生产相同报告期 | 每个纳入场址和承包商交接点 | 每 1 kg 参考流 | 地磅单；联单；承包商回执；内部不合格记录 |
+| `cp_release_monitoring` | `envelope_preparation`; 荧光/放电/弧光装配；`finishing_testing_packaging` | 空气和水体排放 | 烟道、工作场所捕集、废水、许可、事故及质量平衡记录 | 物质；区室；浓度；流量；持续时间；方法；检出限；事故数量；计算输入 | 要求时使用直接监测；否则对采集的活动记录应用有文件支持的计算，并核对含汞排放。按物质、区室、过程、路线和场址汇总质量 | kg 物质 | 监测事件、批次或许可区间 | 与生产相同报告期 | 每个纳入的直接排放点和事故 | 每 1 kg 参考流 | 实验室报告；校准监测仪；许可报告；事故记录；计算审计 |
+| `cp_finishing_test_packaging` | `finishing_testing_packaging` | 精整材料、测试能源、包装及放行性能 | 物料清单、包装规格、仪表、测试、老炼和质量放行记录 | 型号；路线；精整材料；包装材料/质量；测试电力；点亮时间；额定功率；光通量；CRI；CCT/光谱；额定寿命；灯头/接口；合格/不合格 | 将精整和测试记录关联到放行生产批次，并单独称量随附包装。按批次汇总清单流；仅在明确报告组合时按质量加权性能限定信息 | kg、kWh、W、lm、h、K 及声明测试单位 | 每批次，报告期汇总 | 与可销售输出相同报告期 | 每个精整和出厂测试操作 | 每 1 kg 参考流 | 测试设备校准；包装称量记录；放行证书；产品规格 |
 
 ### 计算规则
 
@@ -811,6 +871,7 @@ sync_with: pcr.en-US.md
 | `calc_route_mix` | 混合类别数据集 | 混合数量 = sum（路线归一化数量 × 路线可销售净质量）/ sum（路线可销售净质量）。与汇总值一并发布路线权重及分路线结果。 | 路线特定归一化结果；路线可销售净质量 | 质量加权类别生产组合 | pep-ecopassport-pcr-ed4-2021; welz-et-al-2011-lighting-lca |
 | `calc_transport_service` | 入厂运输 | 每种方式、每批运输服务 = 交付质量（吨）× 路线距离（km）；按方式求和。 | 批次质量；距离；方式 | 各运输方式的 tkm | pep-ecopassport-pcr-ed4-2021 |
 | `calc_emission_from_monitoring` | 监测排放 | 排放质量 = 实测浓度 × 实测流量 × 持续时间，并进行单位换算和声明低于检出限的处理；事故数量另行相加。 | 浓度；流量；持续时间；检出限；事故记录 | 按区室的 kg 物质 | us-epa-mercury-emissions-lamp-manufacture; us-epa-electrical-components-effluent-guidelines |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

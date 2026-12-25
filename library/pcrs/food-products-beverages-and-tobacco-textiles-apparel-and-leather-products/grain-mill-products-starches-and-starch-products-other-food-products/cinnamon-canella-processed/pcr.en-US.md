@@ -44,7 +44,7 @@ Ground cinnamon, bark powder, chips intended for milling or oil extraction, esse
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cinnamon (canella), processed `3955425f-128e-48d4-b46e-04bf9ee70c22` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -117,7 +117,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured wet mass received before rejection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bark_mass_moisture`
@@ -147,6 +147,8 @@ No elementary flow enters this process.
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per received batch, then per 1 kg reference product.
+
 - Flow name: `accepted_dry_cleaned_cassia_bark`
 - Selected flow: `accepted_dry_cleaned_cassia_bark`
 - Flow property / unit: Mass / kg
@@ -158,8 +160,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: `accepted_cleaned_bark_kg = fresh_peeled_cassia_bark_input_kg - foreign_matter_kg - mould_damaged_bark_kg`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per received batch, then per 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bark_mass_moisture`
 - Quality evidence: `signed_batch_mass_balance`
@@ -169,6 +171,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Removed foreign matter (`removed_foreign_matter_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg accepted cleaned bark.
 
 - Flow name: `foreign_matter_from_bark_dry_cleaning`
 - Selected flow: `foreign_matter_from_bark_dry_cleaning`
@@ -181,8 +185,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured stones, soil, plant debris, string, plastic, and other foreign matter; keep disposal fates separate in raw records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted cleaned bark
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_solid_waste_dust`
 - Quality evidence: `labelled_waste_container_scale_ticket_and_fate_record`
@@ -190,6 +194,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Mould-damaged or nonconforming bark (`mould_damaged_bark_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg accepted cleaned bark.
 
 - Flow name: `mould_damaged_or_nonconforming_cassia_bark`
 - Selected flow: `mould_damaged_or_nonconforming_cassia_bark`
@@ -202,8 +208,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured rejected bark; record treatment or disposal and prohibit return to product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted cleaned bark
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_solid_waste_dust`
 - Quality evidence: `rejection_log_scale_ticket_and_disposition_record`
@@ -214,6 +220,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Fugitive bark dust to air (`receipt_bark_dust_to_air`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg accepted cleaned bark.
 
 - Flow name: `cinnamon_bark_dust_to_air_at_receipt`
 - Selected flow: `cinnamon_bark_dust_to_air_at_receipt`
@@ -226,8 +234,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured release or `generated_dust_kg - collected_dust_kg`; do not use a negative result.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted cleaned bark
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reject_solid_waste_dust`
 - Quality evidence: `dust_collection_mass_and_control_device_operating_record`
@@ -250,6 +258,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per dryer batch.
+
 - Flow name: `accepted_dry_cleaned_cassia_bark`
 - Selected flow: `accepted_dry_cleaned_cassia_bark`
 - Flow property / unit: Mass / kg
@@ -261,8 +271,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured bark charged to the dryer.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per dryer batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bark_mass_moisture`
 - Quality evidence: `dryer_charge_scale_record_and_batch_link`
@@ -270,6 +280,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Electricity for resistive heating (`dryer_heater_electricity`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg dried bark.
 
 - Flow name: `grid_electricity_for_resistive_dryer_heating`
 - Selected flow: `grid_electricity_for_resistive_dryer_heating`
@@ -282,8 +294,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Metered electricity used by heating elements during the batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dried bark
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_electricity`
 - Quality evidence: `calibrated_submeter_start_end_readings_and_batch_time`
@@ -300,6 +312,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg dried bark.
+
 - Flow name: `grid_electricity_for_dryer_fans_and_controls`
 - Selected flow: `grid_electricity_for_dryer_fans_and_controls`
 - Flow property / unit: Electrical energy / kWh
@@ -311,8 +325,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Metered fan, conveyor, sensor, and control electricity excluding heater electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dried bark
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_electricity`
 - Quality evidence: `submeter_or_power_runtime_record_reconciled_to_site_bill`
@@ -341,6 +355,8 @@ No elementary flow enters this process. Steam, hot water, fuels, and refrigerant
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per dryer batch.
+
 - Flow name: `dried_whole_cassia_bark_before_grading`
 - Selected flow: `dried_whole_cassia_bark_before_grading`
 - Flow property / unit: Mass / kg
@@ -352,8 +368,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured discharge mass after reaching moisture content ≤14% wet basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per dryer batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bark_mass_moisture`
 - Quality evidence: `calibrated_discharge_scale_moisture_test_temperature_time_log`
@@ -369,6 +385,8 @@ No waste output is expected; separately record any scorched or contaminated bark
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg dried bark.
+
 - Flow name: `water_to_air_from_cinnamon_bark_drying`
 - Selected flow: `water_to_air_from_cinnamon_bark_drying`
 - Flow property / unit: Mass / kg
@@ -380,8 +398,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: `bark_water_to_air_kg = dryer_charge_kg * incoming_moisture_fraction - dried_bark_kg * final_moisture_fraction`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dried bark
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_bark_mass_moisture`
 - Quality evidence: `paired_mass_and_moisture_results_with_nonnegative_mass_balance`
@@ -397,6 +415,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per grading batch.
+
 - Flow name: `dried_whole_cassia_bark_before_grading`
 - Selected flow: `dried_whole_cassia_bark_before_grading`
 - Flow property / unit: Mass / kg
@@ -408,8 +428,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured dried bark entering grading and cutting.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grade_cut_yield`
 - Quality evidence: `batch_link_and_calibrated_feed_scale`
@@ -417,6 +437,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Electricity for grading and cutting (`grader_cutter_electricity`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg graded whole bark sticks.
 
 - Flow name: `grid_electricity_for_grading_and_stick_cutting`
 - Selected flow: `grid_electricity_for_grading_and_stick_cutting`
@@ -429,8 +451,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Metered or power-times-runtime electricity for graders, conveyors, and cutters.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg graded whole bark sticks
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_electricity`
 - Quality evidence: `submeter_or_nameplate_runtime_record_reconciled_to_operating_log`
@@ -459,6 +481,8 @@ No elementary flow enters this process.
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per grading batch.
+
 - Flow name: `graded_whole_cassia_bark_sticks`
 - Selected flow: `graded_whole_cassia_bark_sticks`
 - Flow property / unit: Mass / kg
@@ -470,8 +494,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured accepted whole-stick mass meeting declared grade and length; no powder fraction is included.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grade_cut_yield`
 - Quality evidence: `grade_sheet_length_check_no_grinding_declaration_and_scale_record`
@@ -482,6 +506,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Bark trimming residue (`bark_trimming_residue_waste`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg graded whole bark sticks.
 
 - Flow name: `cinnamon_bark_trimming_residue_not_sold`
 - Selected flow: `cinnamon_bark_trimming_residue_not_sold`
@@ -494,8 +520,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured non-saleable trims. If sold, model a separate co-product and apply the allocation rules.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg graded whole bark sticks
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_solid_waste_dust`
 - Quality evidence: `labelled_trim_container_scale_ticket_and_fate_record`
@@ -513,6 +539,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg graded whole bark sticks.
+
 - Flow name: `collected_cinnamon_bark_dust`
 - Selected flow: `collected_cinnamon_bark_dust`
 - Flow property / unit: Mass / kg
@@ -524,8 +552,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured captured dust from grading and cutting; never include it in whole-stick product mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg graded whole bark sticks
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_solid_waste_dust`
 - Quality evidence: `dust_container_tare_gross_mass_and_disposition_record`
@@ -535,6 +563,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Fugitive grading dust to air (`grading_bark_dust_to_air`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg graded whole bark sticks.
 
 - Flow name: `cinnamon_bark_dust_to_air_from_grading`
 - Selected flow: `cinnamon_bark_dust_to_air_from_grading`
@@ -547,8 +577,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured release or documented dust mass balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg graded whole bark sticks
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reject_solid_waste_dust`
 - Quality evidence: `dust_control_inspection_collection_mass_and_nonnegative_balance`
@@ -571,6 +601,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per packaging batch.
+
 - Flow name: `graded_whole_cassia_bark_sticks`
 - Selected flow: `graded_whole_cassia_bark_sticks`
 - Flow property / unit: Mass / kg
@@ -582,8 +614,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured graded-stick mass charged to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per packaging batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
 - Quality evidence: `calibrated_net_scale_and_batch_link`
@@ -603,7 +635,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Carton count multiplied by verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -633,7 +665,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Liner count multiplied by verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -663,7 +695,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Label count multiplied by verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -685,7 +717,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Issued strap length multiplied by verified linear density.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -706,7 +738,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Metered or power-times-runtime packaging equipment electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_electricity`
@@ -728,6 +760,8 @@ No elementary flow enters this process.
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per packaging batch.
+
 - Flow name: `bulk_packed_whole_cassia_bark_sticks`
 - Selected flow: `bulk_packed_whole_cassia_bark_sticks`
 - Flow property / unit: Mass / kg
@@ -739,8 +773,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Gross packed mass minus separately verified packaging tare.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_mass`
 - Quality evidence: `gross_tare_net_reconciliation_and_batch_label_check`
@@ -762,7 +796,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured corrugated offcuts and damaged cartons.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_mass`
@@ -783,7 +817,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured rejected liners and liner offcuts.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_mass`
@@ -804,7 +838,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured release-liner waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_mass`
@@ -825,7 +859,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured strap offcuts and rejected straps.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_mass`
@@ -845,6 +879,8 @@ No direct elementary output is expected from packaging; record measured releases
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per storage lot.
+
 - Flow name: `bulk_packed_whole_cassia_bark_sticks`
 - Selected flow: `bulk_packed_whole_cassia_bark_sticks`
 - Flow property / unit: Mass / kg
@@ -856,7 +892,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Net packed product mass placed in ambient dry storage.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per storage lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ambient_storage_release`
@@ -877,7 +913,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Metered ambient-store electricity allocated by `kg_product * storage_days`; no refrigeration load is permitted.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ambient_storage_release`
@@ -907,6 +943,8 @@ No elementary input is permitted. Refrigerants `R-134a`, `R-410A`, `R-32`, ammon
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Output measurement — 1 kg net released product meeting every required qualifier.
+
 - Flow name: `Cinnamon (canella), processed`
 - Selected flow: Cinnamon (canella), processed `3955425f-128e-48d4-b46e-04bf9ee70c22`
 - Flow property / unit: Mass / kg
@@ -915,10 +953,10 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Flow type: `product`
 - Measurement basis: `released_net_mass_at_facility_gate`
 - Unit: kg
-- Amount: 1 kg net released product meeting every required qualifier.
+- Amount: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_ambient_storage_release`
@@ -942,6 +980,8 @@ No default elementary output is expected because the locked route uses ambient, 
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg reference product using documented batch allocation.
+
 - Flow name: `potable_water_for_floor_and_equipment_sanitation`
 - Selected flow: `potable_water_for_floor_and_equipment_sanitation`
 - Flow property / unit: Mass / kg
@@ -953,7 +993,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured cold water used for facility and equipment sanitation; never report as bark-washing water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product using documented batch allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -972,6 +1012,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg reference product using documented batch allocation.
+
 - Flow name: `hot_potable_water_for_equipment_sanitation`
 - Selected flow: `hot_potable_water_for_equipment_sanitation`
 - Flow property / unit: Mass / kg
@@ -983,7 +1025,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured hot water supplied to sanitation; record supply temperature and upstream utility dataset separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product using documented batch allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -993,6 +1035,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Sodium hydroxide cleaning agent (`sodium_hydroxide_cleaner`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg reference product using documented batch allocation.
 
 - Flow name: `sodium_hydroxide_cleaning_agent_as_supplied`
 - Selected flow: `sodium_hydroxide_cleaning_agent_as_supplied`
@@ -1005,7 +1049,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured formulated cleaner mass and declared NaOH concentration; record only when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product using documented batch allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -1014,6 +1058,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Sodium hypochlorite sanitizer (`sodium_hypochlorite_sanitizer`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg reference product using documented batch allocation.
 
 - Flow name: `sodium_hypochlorite_sanitizer_as_supplied`
 - Selected flow: `sodium_hypochlorite_sanitizer_as_supplied`
@@ -1026,7 +1072,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured formulated sanitizer mass and declared available-chlorine concentration; record only when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product using documented batch allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -1035,6 +1081,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 ###### Electricity for sanitation equipment (`sanitation_equipment_electricity`)
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
+
+Source basis — per 1 kg reference product using documented batch allocation.
 
 - Flow name: `grid_electricity_for_sanitation_equipment`
 - Selected flow: `grid_electricity_for_sanitation_equipment`
@@ -1047,7 +1095,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Metered or power-times-runtime electricity for pumps, vacuum cleaners, and cleaning equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product using documented batch allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operation_electricity`
@@ -1073,6 +1121,8 @@ No product output is created by sanitation.
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg reference product using documented batch allocation.
+
 - Flow name: `facility_sanitation_wastewater_to_treatment`
 - Selected flow: `facility_sanitation_wastewater_to_treatment`
 - Flow property / unit: Mass / kg
@@ -1084,7 +1134,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured wastewater transferred to treatment; exclude separately measured direct emissions to water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product using documented batch allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_water_emissions`
@@ -1102,6 +1152,8 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow.
 
+Source basis — per 1 kg reference product using documented batch allocation.
+
 - Flow name: `dry_sanitation_sweepings_from_cinnamon_processing`
 - Selected flow: `dry_sanitation_sweepings_from_cinnamon_processing`
 - Flow property / unit: Mass / kg
@@ -1113,7 +1165,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: Measured dry sweepings from floors and equipment, kept separate from bark trim and captured dust.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product using documented batch allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_solid_waste_dust`
@@ -1136,7 +1188,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: `cod_to_water_kg = direct_discharge_m3 * cod_mg_per_L / 1000`; zero when all wastewater is transferred to treatment without direct discharge.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_water_emissions`
@@ -1157,7 +1209,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: `bod5_to_water_kg = direct_discharge_m3 * bod5_mg_per_L / 1000`; zero when all wastewater is transferred to treatment without direct discharge.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_water_emissions`
@@ -1178,7 +1230,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 - Amount: `tss_to_water_kg = direct_discharge_m3 * tss_mg_per_L / 1000`; zero when all wastewater is transferred to treatment without direct discharge.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_water_emissions`
@@ -1199,15 +1251,15 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bark_mass_moisture` | `bark_receipt_and_dry_cleaning`; `electric_hot_air_drying` | bark masses, moisture, dryer charge and discharge | scale and laboratory records | `batch_id; timestamp; species; origin; wet_mass_kg; reject_mass_kg; sample_id; wet_sample_mass_g; dry_sample_mass_g; moisture_percent; dryer_setpoint_C; drying_time_h` | Calibrated scales and representative moisture sampling with declared method. | kg; g; % wet basis; °C; h | Every batch | Complete batch from receipt through dryer discharge | All lines producing the declared product | Sum masses by batch; calculate moisture only on one wet-basis convention; normalize after batch closure. | Calibration certificates, sample chain, test report, signed batch mass balance. |
-| `cp_reject_solid_waste_dust` | `bark_receipt_and_dry_cleaning`; `grading_and_stick_cutting`; `facility_sanitation` | rejects, trims, captured dust, sweepings, fugitive dust | waste and control-device records | `batch_id; material_id; gross_kg; tare_kg; net_kg; stage; fate; generated_dust_kg; collected_dust_kg` | Tared material-specific containers and disposition records. | kg | Every batch or container change | Same reporting period as production | Entire facility with production-line attribution | Keep every material and fate separate; calculate fugitive dust as generated minus collected only when both are measured. | Scale checks, labelled containers, photographs or manifests, nonnegative balance. |
-| `cp_operation_electricity` | `electric_hot_air_drying`; `grading_and_stick_cutting`; `bulk_carton_packaging`; `facility_sanitation` | atomic electricity rows | meter or runtime records | `meter_id; start_kWh; end_kWh; equipment_id; rated_kW; runtime_h; batch_id; operation` | Dedicated submeter preferred; otherwise verified power-times-runtime. | kWh | Every batch | Representative continuous 12-month period where available | Each named unit operation | Keep heater, fans/controls, grading/cutting, packaging, and sanitation electricity separate. | Meter calibration, photographs, runtime log, site-bill reconciliation. |
-| `cp_grade_cut_yield` | `grading_and_stick_cutting` | feed, accepted sticks, trims, dust | scale and grade records | `batch_id; feed_kg; accepted_sticks_kg; trim_kg; dust_kg; grade; stick_length_mm; grinding_used` | Weigh each fraction and inspect declared whole-bark form. | kg; mm | Every batch | Complete grading batch | All graders and cutters | Require `feed_kg = accepted_sticks_kg + trim_kg + dust_kg + unexplained_loss_kg`; investigate unexplained loss. | Calibrated scale, grade sheet, length sample, `grinding_used=false`. |
-| `cp_packaging_material_mass` | `bulk_carton_packaging` | product and each packaging material | issue, count, mass, and invoice records | `batch_id; net_product_kg; carton_count; carton_unit_kg; liner_count; liner_unit_kg; label_count; label_unit_kg; strap_length_m; strap_kg_per_m; gross_kg; tare_kg` | Count-times-unit-mass or direct weighing, by material. | kg; count; m | Every packaging batch | Same period as packed product | All packaging lines | Calculate each material independently; reconcile gross, tare, and net mass. | Supplier specification, unit-mass sample, scale record, batch label. |
-| `cp_packaging_waste_mass` | `bulk_carton_packaging` | material-specific offcuts | waste records | `batch_id; waste_material_id; gross_kg; tare_kg; net_kg; fate` | Tared, material-specific waste containers. | kg | Every container change | Same period as packaging | All packaging lines | No combined packaging-waste row; aggregate only within the identical material id and fate. | Scale ticket, labelled bin, recycling or disposal receipt. |
-| `cp_ambient_storage_release` | `ambient_dry_storage` | inventory days, electricity, and release | warehouse and meter records | `batch_id; entry_date; release_date; net_kg; storage_location; temperature_C; relative_humidity_percent; meter_start_kWh; meter_end_kWh; refrigeration_used; release_moisture_percent` | Warehouse management records, ambient logger, submeter, release test. | kg; day; °C; %; kWh | Each lot and monthly meter period | Entire declared storage duration | Ambient store areas holding the product | Allocate shared electricity by kg-day; require `refrigeration_used=false`. | Inventory reconciliation, logger data, meter record, release authorization. |
-| `cp_sanitation_inputs` | `facility_sanitation` | cold water, hot water, NaOH cleaner, NaOCl sanitizer | meter and chemical issue records | `sanitation_event_id; batch_ids; cold_water_kg; hot_water_kg; hot_water_temperature_C; naoh_product_kg; naoh_concentration_percent; naocl_product_kg; available_chlorine_percent; area_m2; duration_h` | Utility meters and controlled chemical issue/dosing logs. | kg; °C; %; m2; h | Every sanitation event | Same period as attributable production | Named equipment and floor zones | Allocate by documented causal driver, preferably equipment time or cleaned area; never describe this water as bark washing. | Meter readings, sanitation sign-off, SDS, concentration checks. |
-| `cp_wastewater_water_emissions` | `facility_sanitation` | wastewater and COD, BOD5, TSS direct emissions | effluent and laboratory records | `event_id; wastewater_kg; transferred_to_treatment_kg; direct_discharge_m3; cod_mg_per_L; bod5_mg_per_L; tss_mg_per_L; sample_id; destination` | Effluent meter or balance plus representative accredited sampling. | kg; m3; mg/L | Every discharge or representative campaign | Same period as sanitation | Each discharge destination | Keep wastewater-to-treatment separate from direct emissions; apply each concentration only to its matched direct-discharge volume. | Chain of custody, laboratory accreditation, meter calibration, treatment manifest. |
+| `cp_bark_mass_moisture` | `bark_receipt_and_dry_cleaning`; `electric_hot_air_drying` | bark masses, moisture, dryer charge and discharge | scale and laboratory records | `batch_id; timestamp; species; origin; wet_mass_kg; reject_mass_kg; sample_id; wet_sample_mass_g; dry_sample_mass_g; moisture_percent; dryer_setpoint_C; drying_time_h` | Calibrated scales and representative moisture sampling with declared method. Sum masses by batch; calculate moisture only on one wet-basis convention; normalize after batch closure. | kg; g; % wet basis; °C; h | Every batch | Complete batch from receipt through dryer discharge | All lines producing the declared product | per 1 kg reference flow | Calibration certificates, sample chain, test report, signed batch mass balance. |
+| `cp_reject_solid_waste_dust` | `bark_receipt_and_dry_cleaning`; `grading_and_stick_cutting`; `facility_sanitation` | rejects, trims, captured dust, sweepings, fugitive dust | waste and control-device records | `batch_id; material_id; gross_kg; tare_kg; net_kg; stage; fate; generated_dust_kg; collected_dust_kg` | Tared material-specific containers and disposition records. Keep every material and fate separate; calculate fugitive dust as generated minus collected only when both are measured. | kg | Every batch or container change | Same reporting period as production | Entire facility with production-line attribution | per 1 kg reference flow | Scale checks, labelled containers, photographs or manifests, nonnegative balance. |
+| `cp_operation_electricity` | `electric_hot_air_drying`; `grading_and_stick_cutting`; `bulk_carton_packaging`; `facility_sanitation` | atomic electricity rows | meter or runtime records | `meter_id; start_kWh; end_kWh; equipment_id; rated_kW; runtime_h; batch_id; operation` | Dedicated submeter preferred; otherwise verified power-times-runtime. Keep heater, fans/controls, grading/cutting, packaging, and sanitation electricity separate. | kWh | Every batch | Representative continuous 12-month period where available | Each named unit operation | per 1 kg reference flow | Meter calibration, photographs, runtime log, site-bill reconciliation. |
+| `cp_grade_cut_yield` | `grading_and_stick_cutting` | feed, accepted sticks, trims, dust | scale and grade records | `batch_id; feed_kg; accepted_sticks_kg; trim_kg; dust_kg; grade; stick_length_mm; grinding_used` | Weigh each fraction and inspect declared whole-bark form. Require `feed_kg = accepted_sticks_kg + trim_kg + dust_kg + unexplained_loss_kg`; investigate unexplained loss. | kg; mm | Every batch | Complete grading batch | All graders and cutters | per 1 kg reference flow | Calibrated scale, grade sheet, length sample, `grinding_used=false`. |
+| `cp_packaging_material_mass` | `bulk_carton_packaging` | product and each packaging material | issue, count, mass, and invoice records | `batch_id; net_product_kg; carton_count; carton_unit_kg; liner_count; liner_unit_kg; label_count; label_unit_kg; strap_length_m; strap_kg_per_m; gross_kg; tare_kg` | Count-times-unit-mass or direct weighing, by material. Calculate each material independently; reconcile gross, tare, and net mass. | kg; count; m | Every packaging batch | Same period as packed product | All packaging lines | per 1 kg reference flow | Supplier specification, unit-mass sample, scale record, batch label. |
+| `cp_packaging_waste_mass` | `bulk_carton_packaging` | material-specific offcuts | waste records | `batch_id; waste_material_id; gross_kg; tare_kg; net_kg; fate` | Tared, material-specific waste containers. No combined packaging-waste row; aggregate only within the identical material id and fate. | kg | Every container change | Same period as packaging | All packaging lines | per 1 kg reference flow | Scale ticket, labelled bin, recycling or disposal receipt. |
+| `cp_ambient_storage_release` | `ambient_dry_storage` | inventory days, electricity, and release | warehouse and meter records | `batch_id; entry_date; release_date; net_kg; storage_location; temperature_C; relative_humidity_percent; meter_start_kWh; meter_end_kWh; refrigeration_used; release_moisture_percent` | Warehouse management records, ambient logger, submeter, release test. Allocate shared electricity by kg-day; require `refrigeration_used=false`. | kg; day; °C; %; kWh | Each lot and monthly meter period | Entire declared storage duration | Ambient store areas holding the product | per 1 kg reference flow | Inventory reconciliation, logger data, meter record, release authorization. |
+| `cp_sanitation_inputs` | `facility_sanitation` | cold water, hot water, NaOH cleaner, NaOCl sanitizer | meter and chemical issue records | `sanitation_event_id; batch_ids; cold_water_kg; hot_water_kg; hot_water_temperature_C; naoh_product_kg; naoh_concentration_percent; naocl_product_kg; available_chlorine_percent; area_m2; duration_h` | Utility meters and controlled chemical issue/dosing logs. Allocate by documented causal driver, preferably equipment time or cleaned area; never describe this water as bark washing. | kg; °C; %; m2; h | Every sanitation event | Same period as attributable production | Named equipment and floor zones | per 1 kg reference flow | Meter readings, sanitation sign-off, SDS, concentration checks. |
+| `cp_wastewater_water_emissions` | `facility_sanitation` | wastewater and COD, BOD5, TSS direct emissions | effluent and laboratory records | `event_id; wastewater_kg; transferred_to_treatment_kg; direct_discharge_m3; cod_mg_per_L; bod5_mg_per_L; tss_mg_per_L; sample_id; destination` | Effluent meter or balance plus representative accredited sampling. Keep wastewater-to-treatment separate from direct emissions; apply each concentration only to its matched direct-discharge volume. | kg; m3; mg/L | Every discharge or representative campaign | Same period as sanitation | Each discharge destination | per 1 kg reference flow | Chain of custody, laboratory accreditation, meter calibration, treatment manifest. |
 
 ### Calculation Rules
 
@@ -1219,6 +1271,7 @@ Record this named flow as a separate atomic exchange for the unit process; prese
 | `calc_packaging_material` | Each packaging input | `material_kg = item_count * measured_unit_mass_kg` or `strap_kg = strap_length_m * strap_kg_per_m` | counts, lengths, unit masses | material-specific kg | `mass-balance-identity` |
 | `calc_storage_electricity` | Ambient store | `allocated_kWh = warehouse_kWh * batch_kg_days / total_warehouse_kg_days` | submeter kWh and inventory kg-days | batch storage kWh | `mass-balance-identity` |
 | `calc_water_emission` | COD, BOD5, or TSS | `emission_kg = direct_discharge_m3 * concentration_mg_per_L / 1000` | matched volume and concentration | pollutant-specific kg | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ It excludes whole fish sold without filleting or meat recovery, frozen products,
 | How much | 1 kg net product mass |
 | How well | Fresh or chilled, declared species and product form, meeting applicable food-safety and commercial quality requirements |
 | How long or cycle | One delivery of product at the processing-facility gate; no use duration is assigned |
-| reference_flow_link | The reference flow is the net mass of conforming packed product leaving the foreground system |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Fish fillets and fish meat (whether or not minced), fresh or chilled `a1c31d45-a225-426f-908a-f79eae6c071f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ It excludes whole fish sold without filleting or meat recovery, frozen products,
 | Required qualifiers | fish species or species mix; capture or aquaculture origin; received form; fillet or other meat form; minced or non-minced; skin and bone condition; fresh or chilled claim; product temperature criterion; chilling medium; packaging format; net mass basis; facility geography and reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the net mass of conforming packed product leaving the foreground system
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record the actual received form that crosses the facility boundary. Do not assig
 - Amount rule: measured accepted wet mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_temperature`
@@ -125,7 +127,7 @@ Record purchased or internally supplied ice or chilled water that crosses the re
 - Amount rule: measured or calculated from issued mass and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_materials`
@@ -142,7 +144,7 @@ Record fish rejected at receipt and residues removed before accepted-input weigh
 - Amount rule: measured wet mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_destination_mass`
@@ -160,13 +162,15 @@ None expected as direct elementary flows unless site-specific refrigerant leakag
 
 Record accepted wet mass transferred to preparation.
 
+Source basis — per kg accepted fish output.
+
 - Selected flow: Accepted chilled fish
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balanced transferred wet mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_temperature`
 - Sources: `codex-cxc-52-2003`
@@ -189,13 +193,15 @@ None expected.
 
 Record the accepted chilled fish transferred from receipt.
 
+Source basis — per kg prepared edible output.
+
 - Selected flow: Accepted chilled fish
 - Flow property / unit: Mass / kg
 - Amount rule: transferred wet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared edible output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_temperature`
 - Sources: `codex-cxc-52-2003`
@@ -209,7 +215,7 @@ Record water used for product-contact rinsing, washing, or line operation in thi
 - Amount rule: submetered volume converted using documented density, or allocated facility meter record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_materials`
@@ -239,13 +245,15 @@ None expected.
 
 Record edible product after cutting, optional skinning or deboning, trimming, meat recovery, and optional mincing.
 
+Source basis — per kg prepared edible output.
+
 - Selected flow: Prepared edible fish fillets or fish meat
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass released to final chilling and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared edible output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_destination_mass`
 - Sources: `codex-cxc-52-2003`
@@ -254,13 +262,15 @@ Record edible product after cutting, optional skinning or deboning, trimming, me
 
 Record heads, frames, skins, trimmings, mince fractions, or other materials that leave as products, by destination and quality status.
 
+Source basis — per kg prepared edible output.
+
 - Selected flow: Saleable fish co-products
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass by co-product and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared edible output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_destination_mass`
 - Sources: `eu-pef-2021-2279`
@@ -271,13 +281,15 @@ Record heads, frames, skins, trimmings, mince fractions, or other materials that
 
 Record non-product organic residues by treatment route; do not combine them with saleable co-products.
 
+Source basis — per kg prepared edible output.
+
 - Selected flow: Fish processing residues
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared edible output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_destination_mass`
 - Sources: `codex-cxc-52-2003`
@@ -296,13 +308,15 @@ None expected.
 
 Record prepared edible output received for final conditioning and packing.
 
+Source basis — per kg packed net product.
+
 - Selected flow: Prepared edible fish fillets or fish meat
 - Flow property / unit: Mass / kg
 - Amount rule: transferred wet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packed net product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_temperature`
 - Sources: `codex-cxc-52-2003`
@@ -316,7 +330,7 @@ Record water and ice used for final washing, chilling, or packing, separated whe
 - Amount rule: measured issued mass or metered volume with documented conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_materials`
@@ -339,7 +353,7 @@ Record each packaging material by material type and measured issued mass, net of
 - Amount rule: measured or bill-of-material mass by packaging component
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_materials`
@@ -369,12 +383,14 @@ None expected.
 
 This is the reference product leaving the facility gate.
 
+Output measurement — exactly 1 kg net product mass after allocation and normalization.
+
 - Selected flow: Fish fillets and fish meat (whether or not minced), fresh or chilled `a1c31d45-a225-426f-908a-f79eae6c071f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net product mass after allocation and normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_lot_mass_temperature`
@@ -386,13 +402,15 @@ This is the reference product leaving the facility gate.
 
 Record rejected product and packaging waste by material and destination.
 
+Source basis — per kg packed net product.
+
 - Selected flow: Packing losses and packaging waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass or reconciled issue-minus-product balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packed net product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_destination_mass`
 - Sources:
@@ -416,7 +434,7 @@ Record energy used by refrigeration, cutting, pumping, ice making, compressed ai
 - Amount rule: measured by submeter; otherwise allocate facility records using documented engineering drivers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_materials`
@@ -439,7 +457,7 @@ Record water, detergents, and disinfectants used for included sanitation activit
 - Amount rule: measured issued quantity or procurement-and-stock balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_materials`
@@ -470,7 +488,7 @@ Record wastewater mass or volume and treatment destination, with measured load i
 - Amount rule: metered discharge or water balance, segregated by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_refrigerant`
@@ -487,7 +505,7 @@ Record direct refrigerant loss to air from included refrigeration equipment by r
 - Amount rule: calculated from charge, additions, recovery, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_refrigerant`
@@ -508,10 +526,10 @@ Record direct refrigerant loss to air from included refrigeration equipment by r
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_temperature` | `receipt_cold_holding`; `filleting_meat_preparation`; `washing_chilling_packing` | Lot mass, product form, and temperature | weighbridge or scale record; receiving and dispatch log; temperature log | lot_id; species; origin; received_form; input_mass_kg; transferred_mass_kg; packed_net_mass_kg; temperature_deg_c; criterion; timestamp; instrument_id; rejection_mass_kg | Calibrated scale and calibrated temperature instrument, linked to production lot | kg; deg C | Each lot and each required control point | Representative continuous 12-month period or complete declared campaign | Every included facility and outsourced foreground step | Sum masses by lot and product; calculate mass-weighted annual or campaign intensity; retain exceptional lots and explain exclusions | Calibration records; lot traceability; temperature-monitoring record; reconciliation sign-off |
-| `cp_utilities_materials` | All processes | Water, ice, energy, packaging, and cleaning materials | meter; invoice; stock issue; bill of materials | period; meter_id; carrier_or_material; opening_stock; purchases; closing_stock; issued_quantity; returned_quantity; unit; allocation_driver | Submetering preferred; otherwise reconciled procurement/stock record with documented engineering allocation | kg; m3; kWh; MJ | Per batch where available and at least monthly | Same period as product output, normally 12 consecutive months | Every included facility; separate material or energy carrier | Net use divided by allocated packed output after stock reconciliation | Meter calibration; invoices; stock ledger; allocation worksheet |
-| `cp_output_destination_mass` | `receipt_cold_holding`; `filleting_meat_preparation`; `washing_chilling_packing` | Product, co-product, reject, and waste mass and destination | scale ticket; dispatch record; waste manifest | lot_id; output_type; product_or_waste_status; mass_kg; destination; value_or_function; treatment_route; timestamp | Weigh each material stream or use a documented mass balance when direct weighing is impracticable | kg | Each dispatch or disposal event | Same period as reference product | Every included facility and external destination category | Sum by output identity and destination; no netting of product and waste | Scale calibration; sales or transfer record; waste manifest; mass-balance reconciliation |
-| `cp_wastewater_refrigerant` | `sanitation_wastewater_support` | Wastewater and refrigerant release | discharge meter and sampling record; refrigerant service log | discharge_volume; load_indicator; concentration; treatment_route; refrigerant_species; opening_charge; additions; recovery; closing_charge | Direct measurement where available; otherwise documented water balance and refrigerant mass balance | m3; kg; concentration unit | Per discharge sample and service event; aggregate monthly | Same period as reference product | Every included facility | Aggregate measured discharge and calculate species-specific refrigerant loss; allocate only shared support quantities | Laboratory record; meter calibration; service invoice; charge reconciliation |
+| `cp_lot_mass_temperature` | `receipt_cold_holding`; `filleting_meat_preparation`; `washing_chilling_packing` | Lot mass, product form, and temperature | weighbridge or scale record; receiving and dispatch log; temperature log | lot_id; species; origin; received_form; input_mass_kg; transferred_mass_kg; packed_net_mass_kg; temperature_deg_c; criterion; timestamp; instrument_id; rejection_mass_kg | Calibrated scale and calibrated temperature instrument, linked to production lot. Sum masses by lot and product; calculate mass-weighted annual or campaign intensity; retain exceptional lots and explain exclusions | kg; deg C | Each lot and each required control point | Representative continuous 12-month period or complete declared campaign | Every included facility and outsourced foreground step | per 1 kg reference flow | Calibration records; lot traceability; temperature-monitoring record; reconciliation sign-off |
+| `cp_utilities_materials` | All processes | Water, ice, energy, packaging, and cleaning materials | meter; invoice; stock issue; bill of materials | period; meter_id; carrier_or_material; opening_stock; purchases; closing_stock; issued_quantity; returned_quantity; unit; allocation_driver | Submetering preferred; otherwise reconciled procurement/stock record with documented engineering allocation. Net use divided by allocated packed output after stock reconciliation | kg; m3; kWh; MJ | Per batch where available and at least monthly | Same period as product output, normally 12 consecutive months | Every included facility; separate material or energy carrier | per 1 kg reference flow | Meter calibration; invoices; stock ledger; allocation worksheet |
+| `cp_output_destination_mass` | `receipt_cold_holding`; `filleting_meat_preparation`; `washing_chilling_packing` | Product, co-product, reject, and waste mass and destination | scale ticket; dispatch record; waste manifest | lot_id; output_type; product_or_waste_status; mass_kg; destination; value_or_function; treatment_route; timestamp | Weigh each material stream or use a documented mass balance when direct weighing is impracticable. Sum by output identity and destination; no netting of product and waste | kg | Each dispatch or disposal event | Same period as reference product | Every included facility and external destination category | per 1 kg reference flow | Scale calibration; sales or transfer record; waste manifest; mass-balance reconciliation |
+| `cp_wastewater_refrigerant` | `sanitation_wastewater_support` | Wastewater and refrigerant release | discharge meter and sampling record; refrigerant service log | discharge_volume; load_indicator; concentration; treatment_route; refrigerant_species; opening_charge; additions; recovery; closing_charge | Direct measurement where available; otherwise documented water balance and refrigerant mass balance. Aggregate measured discharge and calculate species-specific refrigerant loss; allocate only shared support quantities | m3; kg; concentration unit | Per discharge sample and service event; aggregate monthly | Same period as reference product | Every included facility | per 1 kg reference flow | Laboratory record; meter calibration; service invoice; charge reconciliation |
 
 ### Calculation Rules
 
@@ -521,6 +539,7 @@ Record direct refrigerant loss to air from included refrigeration equipment by r
 | `calc_mass_balance` | Each process and reporting period | mass-balance difference = total mass inputs - total product outputs - total co-product outputs - total waste outputs - documented water carryover or evaporation | measured input and output wet masses; documented moisture or carryover terms | absolute and relative reconciliation difference | `codex-cxc-52-2003` |
 | `calc_refrigerant_loss` | Refrigeration system | refrigerant loss = opening charge + additions - recovered refrigerant - closing charge, not less than zero unless a documented correction is applied | opening_charge; additions; recovery; closing_charge | kg refrigerant released by species |  |
 | `calc_allocation` | Shared multi-output operations | Apply the selected subdivision, physical, or economic allocation rule consistently to all shared inputs and emissions; preserve unallocated totals and allocation fractions | shared totals; output quantities; physical driver or prices | allocated inventory by output | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

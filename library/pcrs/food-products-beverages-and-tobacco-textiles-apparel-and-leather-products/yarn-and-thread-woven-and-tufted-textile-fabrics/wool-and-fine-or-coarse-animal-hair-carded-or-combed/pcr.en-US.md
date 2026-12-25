@@ -37,11 +37,11 @@ Excluded products are greasy or merely scoured wool that has not been carded or 
 | How much | 1 kg net product mass on the declared dry, conditioned, or commercial mass basis |
 | How well | Meets the lot specification for declared animal species or commercial fibre name, composition, carded or combed route, product form, mean fibre diameter or grade, length specification, colour or treatment state, moisture basis, and contaminant limits |
 | How long or cycle | One production batch or homogeneous reporting campaign; no use duration is assigned to the intermediate fibre |
-| reference_flow_link | 1 kg of conforming dispatched product equals 1 kg of the reference product flow on the same declared mass basis |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Wool and fine or coarse animal hair, carded or combed `7919afd2-a0eb-41f6-a192-705e27597637` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Excluded products are greasy or merely scoured wool that has not been carded or 
 | Required qualifiers | animal species or accepted commercial fibre name; mass fraction of each fibre in a blend; received state as greasy, scoured, dehaired, carded or other intermediate; output route as carded or combed; product form as loose fibre, sliver, roving before spinning or top; mean fibre diameter or declared grade; fibre length specification; moisture and commercial mass basis; bleaching, carbonising, dyeing, shrink-resist, mothproofing and other treatment flags; recycled-content flag; geography; reporting period; factory-gate and packaging state |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — 1 kg of conforming dispatched product equals 1 kg of the reference product flow on the same declared mass basis
 
 ## 4. Measurement and Unit Rules
 
@@ -107,6 +109,8 @@ Reasoned-estimate ranges below are deliberately broad candidate-stage screening 
 
 ###### Received animal-fibre lot (`received_animal_fibre_lot`)
 
+Source basis — per 1,000 kg reference product, reported separately by fibre type and received state.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record each fibre species or accepted commercial name, blend fraction, supplier lot, received state, measured mass, moisture basis and upstream dataset separately. Lots with materially different fibre types or prior treatment shall not be merged before route selection.
@@ -119,7 +123,7 @@ Record each fibre species or accepted commercial name, blend fraction, supplier 
 - Amount rule: measured net received mass on its recorded moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product, reported separately by fibre type and received state
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
@@ -142,6 +146,8 @@ Record each fibre species or accepted commercial name, blend fraction, supplier 
 
 ###### Route-released fibre lot (`route_released_fibre_lot`)
 
+Source basis — per received lot.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Release the lot to the declared route only after identity, input state and required processing flags are complete.
@@ -154,8 +160,8 @@ Release the lot to the declared route only after identity, input state and requi
 - Amount rule: measured released mass, equal to accepted input less quarantined or rejected mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per received lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipt`
 - Range: Measured lot-specific released mass
@@ -169,6 +175,8 @@ Release the lot to the declared route only after identity, input state and requi
 
 ###### Rejected or quarantined received material (`received_material_reject`)
 
+Source basis — per 1,000 kg received fibre.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record nonconforming fibre and its final destination; do not subtract it without a mass record.
@@ -181,8 +189,8 @@ Record nonconforming fibre and its final destination; do not subtract it without
 - Amount rule: measured rejected or quarantined mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg received fibre
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
 - Range: Provisional receipt-loss screen, to be replaced by lot records
@@ -206,6 +214,8 @@ Record nonconforming fibre and its final destination; do not subtract it without
 
 Record gross freshwater intake and reused water separately. Net consumption equals gross intake less measured water returned to the same process.
 
+Source basis — per 1,000 kg raw or otherwise received fibre entering scouring.
+
 - Selected flow: Process water; at plant, global mix `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - Direction: Input
 - Flow type: Product flow
@@ -215,8 +225,8 @@ Record gross freshwater intake and reused water separately. Net consumption equa
 - Amount rule: metered mass; when only volume is metered, multiply by campaign-specific water density and retain both records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg raw or otherwise received fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -233,6 +243,8 @@ Record gross freshwater intake and reused water separately. Net consumption equa
 
 Record the specific supplied detergent product as one flow. If more than one detergent SKU is used, repeat this atomic row for each SKU rather than summing unlike products.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Nonionic wool-scouring detergent product
 - Direction: Input
 - Flow type: Product flow
@@ -242,8 +254,8 @@ Record the specific supplied detergent product as one flow. If more than one det
 - Amount rule: weighed or batch-dosed product mass; retain active-content and supplier-SKU metadata
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -260,6 +272,8 @@ Record the specific supplied detergent product as one flow. If more than one det
 
 Record sodium carbonate separately from detergent and all other chemicals.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Sodium carbonate
 - Direction: Input
 - Flow type: Product flow
@@ -269,8 +283,8 @@ Record sodium carbonate separately from detergent and all other chemicals.
 - Amount rule: weighed or batch-dosed sodium carbonate product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -287,6 +301,8 @@ Record sodium carbonate separately from detergent and all other chemicals.
 
 This row represents electricity only; steam and fuels are separate rows.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Electricity
 - Direction: Input
 - Flow type: Product flow
@@ -296,8 +312,8 @@ This row represents electricity only; steam and fuels are separate rows.
 - Amount rule: submetered electricity or allocated meter use from operating time and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -314,6 +330,8 @@ This row represents electricity only; steam and fuels are separate rows.
 
 This row represents purchased steam only and is omitted for directly fired or electricity-only heating.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Steam; 11.0 MPaG; production mix, at plant `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Direction: Input
 - Flow type: Product flow
@@ -323,8 +341,8 @@ This row represents purchased steam only and is omitted for directly fired or el
 - Amount rule: metered steam mass; when only energy is metered, retain pressure, enthalpy basis and conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -341,6 +359,8 @@ This row represents purchased steam only and is omitted for directly fired or el
 
 This row represents natural gas only; do not combine LPG, diesel or other fuels with it.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Natural gas in the gaseous state; production mixing, at consumption `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Direction: Input
 - Flow type: Product flow
@@ -350,8 +370,8 @@ This row represents natural gas only; do not combine LPG, diesel or other fuels 
 - Amount rule: gas-meter delivered volume; retain supplier temperature, pressure and lower-heating-value records separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -374,6 +394,8 @@ This row represents natural gas only; do not combine LPG, diesel or other fuels 
 
 ###### Scoured and dewatered fibre (`scoured_fibre_output`)
 
+Source basis — per scouring campaign.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Measure output by declared fibre type and route before further opening, carding or combing.
@@ -386,8 +408,8 @@ Measure output by declared fibre type and route before further opening, carding 
 - Amount rule: measured net fibre output on the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per scouring campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Mass-balance output bound
@@ -402,6 +424,8 @@ Measure output by declared fibre type and route before further opening, carding 
 
 ###### Recovered wool grease (`recovered_wool_grease`)
 
+Source basis — per 1,000 kg raw wool fibre pretreated by scouring.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record recovered grease only when separated as a physical output. The source-backed ranges below apply to raw wool scouring under the stated diameter conditions, not to other animal hair.
@@ -414,8 +438,8 @@ Record recovered grease only when separated as a physical output. The source-bac
 - Amount rule: measured recovered grease mass by scouring campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg raw wool fibre pretreated by scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -442,6 +466,8 @@ Record recovered grease only when separated as a physical output. The source-bac
 
 ###### Scouring wastewater (`scouring_wastewater`)
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record wastewater leaving the scouring process after internal reuse, including flow and measured pollutant parameters required by the applicable discharge or treatment route.
@@ -454,8 +480,8 @@ Record wastewater leaving the scouring process after internal reuse, including f
 - Amount rule: metered discharge volume after deducting internal recycle, linked to analytical sampling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -472,6 +498,8 @@ Record wastewater leaving the scouring process after internal reuse, including f
 
 Record separated dirt as one waste flow and retain moisture basis and destination.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Scouring dirt
 - Direction: Output
 - Flow type: Waste flow
@@ -481,8 +509,8 @@ Record separated dirt as one waste flow and retain moisture basis and destinatio
 - Amount rule: weighed dirt mass, with wet or dry basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -499,6 +527,8 @@ Record separated dirt as one waste flow and retain moisture basis and destinatio
 
 Record burrs separately from other vegetable matter, dirt and sludge.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Burr waste
 - Direction: Output
 - Flow type: Waste flow
@@ -508,8 +538,8 @@ Record burrs separately from other vegetable matter, dirt and sludge.
 - Amount rule: weighed or reconciled burr mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -526,6 +556,8 @@ Record burrs separately from other vegetable matter, dirt and sludge.
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Vegetable matter rejected during scouring
 - Direction: Output
 - Flow type: Waste flow
@@ -535,8 +567,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: weighed or reconciled non-burr vegetable-matter mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -553,6 +585,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record sludge separately from dirt and burrs, with wet mass, dry-matter fraction and treatment route.
 
+Source basis — per 1,000 kg fibre entering scouring.
+
 - Selected flow: Primary scouring sludge
 - Direction: Output
 - Flow type: Waste flow
@@ -562,8 +596,8 @@ Record sludge separately from dirt and burrs, with wet mass, dry-matter fraction
 - Amount rule: weighed wet sludge mass with measured dry-matter fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -586,6 +620,8 @@ Record sludge separately from dirt and burrs, with wet mass, dry-matter fraction
 
 ###### Fibre entering dehairing or opening (`dehairing_input_fibre`)
 
+Source basis — per 1,000 kg dehaired or opened output.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Keep fibre species, grade and prior state separate through the process mass balance.
@@ -598,8 +634,8 @@ Keep fibre species, grade and prior state separate through the process mass bala
 - Amount rule: measured process input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg dehaired or opened output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional species- and technology-specific input screen
@@ -613,6 +649,8 @@ Keep fibre species, grade and prior state separate through the process mass bala
 
 ###### Dehairing and opening electricity (`dehairing_opening_electricity`)
 
+Source basis — per 1,000 kg dehaired or opened output.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record metered electricity for the equipment and allocated extraction system.
@@ -625,8 +663,8 @@ Record metered electricity for the equipment and allocated extraction system.
 - Amount rule: submetered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dehaired or opened output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Range: Provisional electricity screen
@@ -648,6 +686,8 @@ Record metered electricity for the equipment and allocated extraction system.
 
 ###### Dehaired or opened fibre (`dehaired_opened_fibre`)
 
+Source basis — per process campaign.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Measure the accepted fibre output separately from removed guard hair, dust and rejects.
@@ -660,8 +700,8 @@ Measure the accepted fibre output separately from removed guard hair, dust and r
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Measured campaign-specific accepted output
@@ -677,6 +717,8 @@ Measure the accepted fibre output separately from removed guard hair, dust and r
 
 Record guard hair as a separate product co-output if saleable or as this waste flow if discarded; do not combine it with dust or off-spec fibre.
 
+Source basis — per 1,000 kg fibre entering dehairing or opening.
+
 - Selected flow: Cashmere guard hair
 - Direction: Output
 - Flow type: Waste flow
@@ -686,8 +728,8 @@ Record guard hair as a separate product co-output if saleable or as this waste f
 - Amount rule: measured or reconciled discarded guard-hair mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering dehairing or opening
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional discarded guard-hair screen
@@ -703,6 +745,8 @@ Record guard hair as a separate product co-output if saleable or as this waste f
 
 Record dust captured in filters or housekeeping as a solid waste, separate from air emissions.
 
+Source basis — per 1,000 kg fibre entering dehairing or opening.
+
 - Selected flow: Cashmere fibre dust
 - Direction: Output
 - Flow type: Waste flow
@@ -712,8 +756,8 @@ Record dust captured in filters or housekeeping as a solid waste, separate from 
 - Amount rule: weighed captured dust and filter contents
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg fibre entering dehairing or opening
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional captured-dust screen
@@ -729,6 +773,8 @@ Record dust captured in filters or housekeeping as a solid waste, separate from 
 
 Record off-spec fibre separately from guard hair and dust.
 
+Source basis — per 1,000 kg fibre entering dehairing.
+
 - Selected flow: Off-spec dehaired cashmere fibre
 - Direction: Output
 - Flow type: Waste flow
@@ -738,8 +784,8 @@ Record off-spec fibre separately from guard hair and dust.
 - Amount rule: weighed rejected fibre mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering dehairing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional off-spec-fibre screen
@@ -757,6 +803,8 @@ Record off-spec fibre separately from guard hair and dust.
 
 This row is only the uncaptured particulate emission to air; collected filter dust remains a separate waste row.
 
+Source basis — per 1,000 kg dehaired or opened output.
+
 - Selected flow: Particles (PM10), urban air, low stack `9fbb4fce-ed5b-11e6-bc64-92361f002671`
 - Direction: Output
 - Flow type: Elementary flow
@@ -766,8 +814,8 @@ This row is only the uncaptured particulate emission to air; collected filter du
 - Amount rule: measured particulate mass or concentration multiplied by matched exhaust-gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dehaired or opened output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -788,6 +836,8 @@ This row is only the uncaptured particulate emission to air; collected filter du
 
 ###### Fibre entering carding (`carding_input_fibre`)
 
+Source basis — per 1,000 kg carded output.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record each species, blend recipe and prior-treatment state. Blending across materially different fibre types shall follow a measured recipe and remain visible in product metadata.
@@ -800,8 +850,8 @@ Record each species, blend recipe and prior-treatment state. Blending across mat
 - Amount rule: measured fibre feed by lot and blend component
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg carded output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional carding input screen
@@ -815,6 +865,8 @@ Record each species, blend recipe and prior-treatment state. Blending across mat
 
 ###### Carding electricity (`carding_electricity`)
 
+Source basis — per 1,000 kg carded output.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record card, feed, extraction and humidification electricity that serves the declared carding campaign.
@@ -827,8 +879,8 @@ Record card, feed, extraction and humidification electricity that serves the dec
 - Amount rule: submetered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg carded output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Range: Provisional carding electricity screen
@@ -850,6 +902,8 @@ Record card, feed, extraction and humidification electricity that serves the dec
 
 ###### Carded fibre or sliver (`carded_fibre_output`)
 
+Source basis — per carding campaign.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record the output form, fibre identity, blend, moisture basis, mean fibre diameter or grade, and length specification.
@@ -862,8 +916,8 @@ Record the output form, fibre identity, blend, moisture basis, mean fibre diamet
 - Amount rule: measured accepted carded output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per carding campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_quality`
 - Range: Declared process-output reference
@@ -882,6 +936,8 @@ Record the output form, fibre identity, blend, moisture basis, mean fibre diamet
 
 Record discarded short fibre separately from vegetable matter and floor sweepings; a saleable short-fibre co-product is moved to product outputs.
 
+Source basis — per 1,000 kg fibre entering carding.
+
 - Selected flow: Short sheep-wool fibre rejected by carding
 - Direction: Output
 - Flow type: Waste flow
@@ -891,8 +947,8 @@ Record discarded short fibre separately from vegetable matter and floor sweeping
 - Amount rule: weighed or reconciled discarded short-fibre mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering carding
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -909,6 +965,8 @@ Record discarded short fibre separately from vegetable matter and floor sweeping
 
 Record burrs and vegetable matter separately from fibre and sweepings.
 
+Source basis — per 1,000 kg fibre entering carding.
+
 - Selected flow: Vegetable matter rejected by carding
 - Direction: Output
 - Flow type: Waste flow
@@ -918,8 +976,8 @@ Record burrs and vegetable matter separately from fibre and sweepings.
 - Amount rule: weighed or reconciled vegetable-matter mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering carding
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -936,6 +994,8 @@ Record burrs and vegetable matter separately from fibre and sweepings.
 
 Record floor sweepings as a distinct mixed solid waste; do not add them to clean short fibre.
 
+Source basis — per 1,000 kg fibre entering carding.
+
 - Selected flow: Carding floor sweepings
 - Direction: Output
 - Flow type: Waste flow
@@ -945,8 +1005,8 @@ Record floor sweepings as a distinct mixed solid waste; do not add them to clean
 - Amount rule: weighed sweepings mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering carding
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional sweepings screen
@@ -968,6 +1028,8 @@ Record floor sweepings as a distinct mixed solid waste; do not add them to clean
 
 ###### Carded sliver entering combing (`combing_input_sliver`)
 
+Source basis — per 1,000 kg combed top output.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Preserve the carded-input lot identity and measured route yield; do not substitute a category-average topmaking yield.
@@ -980,8 +1042,8 @@ Preserve the carded-input lot identity and measured route yield; do not substitu
 - Amount rule: measured sliver input mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg combed top output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional combing input screen
@@ -995,6 +1057,8 @@ Preserve the carded-input lot identity and measured route yield; do not substitu
 
 ###### Gilling and combing electricity (`combing_electricity`)
 
+Source basis — per 1,000 kg combed top output.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record gill, comb, extraction and humidification electricity serving the declared route.
@@ -1007,8 +1071,8 @@ Record gill, comb, extraction and humidification electricity serving the declare
 - Amount rule: submetered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg combed top output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Range: Provisional combing electricity screen
@@ -1030,6 +1094,8 @@ Record gill, comb, extraction and humidification electricity serving the declare
 
 ###### Combed animal-fibre top (`combed_top_output`)
 
+Source basis — per combing campaign.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record fibre alignment route, species or blend, moisture basis, mean fibre diameter or grade, and top length specification.
@@ -1042,8 +1108,8 @@ Record fibre alignment route, species or blend, moisture basis, mean fibre diame
 - Amount rule: measured accepted top mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per combing campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_quality`
 - Range: Measured campaign-specific conforming combed-top output
@@ -1059,6 +1125,8 @@ Record fibre alignment route, species or blend, moisture basis, mean fibre diame
 
 Record noils here only when they are waste; saleable noils are represented as a separate product co-output.
 
+Source basis — per 1,000 kg sliver entering combing.
+
 - Selected flow: Sheep-wool combing noils sent to waste treatment
 - Direction: Output
 - Flow type: Waste flow
@@ -1068,8 +1136,8 @@ Record noils here only when they are waste; saleable noils are represented as a 
 - Amount rule: weighed or reconciled discarded noil mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg sliver entering combing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -1086,6 +1154,8 @@ Record noils here only when they are waste; saleable noils are represented as a 
 
 Record remaining vegetable matter separately from noils.
 
+Source basis — per 1,000 kg sliver entering combing.
+
 - Selected flow: Vegetable matter rejected by combing
 - Direction: Output
 - Flow type: Waste flow
@@ -1095,8 +1165,8 @@ Record remaining vegetable matter separately from noils.
 - Amount rule: weighed or reconciled vegetable-matter mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg sliver entering combing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `iwto-wool-lca-guidelines-2016`
@@ -1121,6 +1191,8 @@ Record remaining vegetable matter separately from noils.
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output for the named treatment.
+
 - Applicability: Conditional; include only for a declared wet treatment.
 - Selected flow: Process water; at plant, global mix `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - Direction: Input
@@ -1130,8 +1202,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: metered mass supplied to the named treatment; when only volume is metered, multiply by campaign-specific water density and retain recycled water separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output for the named treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1148,6 +1220,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg carbonised fibre output.
+
 - Applicability: Conditional; include only for carbonising when the supplied product is sulfuric acid.
 - Selected flow: Sulfuric acid solution, 98%; industrial reagent input, at plant `efbf8d56-3521-45c1-aac1-3564408f3d01`
 - Direction: Input
@@ -1157,8 +1231,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: weighed or batch-dosed supplied solution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg carbonised fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1175,6 +1249,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg bleached fibre output.
+
 - Applicability: Conditional; include only for peroxide bleaching.
 - Selected flow: Hydrogen peroxide, 50% in water; textile mill, CN `2ef759d9-dc11-4c3e-b61f-83222f3c60ff`
 - Direction: Input
@@ -1184,8 +1260,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: weighed or batch-dosed supplied solution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg bleached fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1202,6 +1278,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only when sodium carbonate is actually dosed in the named treatment.
 - Selected flow: Sodium carbonate
 - Direction: Input
@@ -1211,8 +1289,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: weighed or batch-dosed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1229,6 +1307,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Instantiate one row per supplied dyestuff SKU; never combine colourants into a single additives row.
 
+Source basis — per 1,000 kg dyed fibre output.
+
 - Applicability: Conditional; include only for fibre dyeing.
 - Selected flow: Acid Red 1 dyestuff product
 - Direction: Input
@@ -1238,8 +1318,8 @@ Instantiate one row per supplied dyestuff SKU; never combine colourants into a s
 - Amount rule: net stock issue or calibrated dosing for this SKU
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg dyed fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1254,6 +1334,8 @@ Instantiate one row per supplied dyestuff SKU; never combine colourants into a s
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg shrink-resist-treated fibre output.
+
 - Applicability: Conditional; include only when a shrink-resist polymer is applied.
 - Selected flow: Polyamide-epichlorohydrin shrink-resist resin
 - Direction: Input
@@ -1263,8 +1345,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: net stock issue or calibrated dosing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg shrink-resist-treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1279,6 +1361,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg mothproofed fibre output.
+
 - Applicability: Conditional; include only when a declared mothproofing agent is applied.
 - Selected flow: Permethrin mothproofing agent
 - Direction: Input
@@ -1288,8 +1372,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: net stock issue or calibrated dosing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg mothproofed fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1304,6 +1388,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only for the named treatment when electricity is consumed.
 - Selected flow: Electricity
 - Direction: Input
@@ -1313,8 +1399,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: submetered electricity or equipment power multiplied by logged operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1331,6 +1417,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only when purchased steam is consumed by the named treatment.
 - Selected flow: Purchased steam
 - Direction: Input
@@ -1340,8 +1428,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: steam-meter reading, or measured condensate multiplied by documented enthalpy difference
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1358,6 +1446,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only when natural gas directly supplies treatment heat; omit when heat is fully represented by purchased steam.
 - Selected flow: Natural gas in the gaseous state; production mixing, at consumption `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Direction: Input
@@ -1367,8 +1457,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: gas-meter delivered volume; retain supplier temperature, pressure and lower-heating-value records separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1391,6 +1481,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 ###### Treated carded fibre or combed top (`treated_fibre_output`)
 
+Source basis — per treatment campaign.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Retain the treatment flag and process-specific yield; do not merge untreated and treated output without a measured production mix.
@@ -1403,8 +1495,8 @@ Retain the treatment flag and process-specific yield; do not merge untreated and
 - Amount rule: measured accepted treated output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_quality`
 - Range: Measured treatment-campaign conforming output
@@ -1420,6 +1512,8 @@ Retain the treatment flag and process-specific yield; do not merge untreated and
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only for a wet optional treatment and route to the declared treatment destination.
 - Selected flow: Wool-fibre dyeing wastewater
 - Direction: Output
@@ -1429,8 +1523,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: metered gross discharge from the named treatment before internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1447,6 +1541,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only when treatment rejects are generated.
 - Selected flow: Off-spec dyed combed sheep-wool top
 - Direction: Output
@@ -1456,8 +1552,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: weighed rejected fibre sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Range: Provisional treatment-reject screen; replace with campaign records before review
@@ -1473,6 +1569,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only when the named treatment generates separately collected sludge before central wastewater treatment.
 - Selected flow: Wool-fibre dyeing sludge
 - Direction: Output
@@ -1482,8 +1580,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: weighed sludge transferred to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1517,7 +1615,7 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: submetered electricity or equipment power multiplied by logged operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
@@ -1544,7 +1642,7 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: steam-meter reading, or measured condensate multiplied by documented enthalpy difference
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
@@ -1571,7 +1669,7 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: gas-meter delivered volume; retain supplier temperature, pressure and lower-heating-value records separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
@@ -1598,7 +1696,7 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: packing-list issue quantity multiplied by measured unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -1624,7 +1722,7 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: packing-list issue quantity multiplied by measured unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -1650,7 +1748,7 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: dispatched pallet count multiplied by measured unit mass and divided by documented lifetime cycles when reusable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -1673,6 +1771,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 ###### Reference carded or combed animal fibre (`reference_product_output`)
 
+For batch reconciliation, use the declared moisture or commercial mass basis. Divide the inventory for 1,000 kg by 1,000 to report 1 kg.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 This is the only reference product. Record other saleable fibre fractions separately and do not add their mass to the reference amount.
@@ -1682,10 +1782,10 @@ This is the only reference product. Record other saleable fibre fractions separa
 - Flow type: Product flow
 - UUID status: confirmed by Tiangong CLI direct read at state 100 as Product / CPC 26150 / Mass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1,000 kg net conforming product on the declared moisture or commercial mass basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_final_product_quality`
@@ -1713,6 +1813,8 @@ This is the only reference product. Record other saleable fibre fractions separa
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include only when onsite wastewater treatment is operated.
 - Selected flow: Electricity
 - Direction: Input
@@ -1722,8 +1824,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: treatment-plant submeter reading or equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1740,6 +1842,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include only when ferric chloride is actually dosed.
 - Selected flow: Ferric chloride solution
 - Direction: Input
@@ -1749,8 +1853,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: net stock issue or calibrated dosing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1765,6 +1869,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include only when sodium hydroxide is actually dosed.
 - Selected flow: Sodium hydroxide solution, 30%; industrial reagent input, at plant `7115909b-796c-4b3d-b40a-1a7c693d12d0`
 - Direction: Input
@@ -1774,8 +1880,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: net stock issue or calibrated dosing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1790,6 +1896,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Instantiate one row per supplied polymer SKU.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include only when a polymer flocculant is actually dosed.
 - Selected flow: Anionic polyacrylamide flocculant
 - Direction: Input
@@ -1799,8 +1907,8 @@ Instantiate one row per supplied polymer SKU.
 - Amount rule: net stock issue or calibrated dosing for this SKU
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_use`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1817,6 +1925,8 @@ Instantiate one row per supplied polymer SKU.
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg greasy fibre entering scouring.
+
 - Applicability: Conditional; include only when scouring wastewater enters onsite treatment.
 - Selected flow: Scouring wastewater
 - Direction: Input
@@ -1826,8 +1936,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: metered scouring wastewater entering onsite treatment before recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg greasy fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1844,6 +1954,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg treated fibre output.
+
 - Applicability: Conditional; include only when wastewater from the named optional treatment enters onsite treatment.
 - Selected flow: Wool-fibre dyeing wastewater
 - Direction: Input
@@ -1853,8 +1965,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: metered named-treatment wastewater entering onsite treatment before recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg treated fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1875,6 +1987,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 ###### Recycled water returned to process (`recycled_water_output`)
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Required when the parent process is included and this atomic flow is physically present; otherwise omit the row.
 
 Record only water physically returned to a named process and do not subtract it twice from gross intake.
@@ -1887,8 +2001,8 @@ Record only water physically returned to a named process and do not subtract it 
 - Amount rule: metered water returned to a named scouring or treatment step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1908,6 +2022,8 @@ Record only water physically returned to a named process and do not subtract it 
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include when onsite treatment produces sludge.
 - Selected flow: Wastewater-treatment sludge
 - Direction: Output
@@ -1917,8 +2033,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: weighed sludge transferred to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1937,6 +2053,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include when treated effluent leaves the product system to a receiving water body or sewer.
 - Selected flow: Treated textile wastewater
 - Direction: Output
@@ -1946,8 +2064,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: calibrated discharge-meter reading after onsite treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1965,6 +2083,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include when COD is required by the applicable permit or study and treated effluent is discharged.
 - Selected flow: Chemical Oxygen Demand, emissions to water, unspecified `e57fc631-2c77-457a-aa30-be79e357792b`
 - Direction: Output
@@ -1974,8 +2094,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: flow-proportional COD concentration multiplied by treated-effluent volume, with unit conversion and sampling coverage documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -1990,6 +2110,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg fibre entering the associated wet process.
+
 - Applicability: Conditional; include when suspended solids are required by the applicable permit or study and treated effluent is discharged.
 - Selected flow: Suspended solids, unspecified, emissions to water `618d3d9a-9f85-417d-b0c4-e87942a9e345`
 - Direction: Output
@@ -1999,8 +2121,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: flow-proportional suspended-solids concentration multiplied by treated-effluent volume, with unit conversion and sampling coverage documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg fibre entering the associated wet process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -2015,6 +2137,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 Record this atomic flow separately; instantiate it only when its applicability condition holds, and never combine it with another material, carrier, waste or emission.
 
+Source basis — per 1,000 kg greasy fibre entering scouring.
+
 - Applicability: Conditional; include for scouring effluent when grease or oil is required by the applicable permit or study.
 - Selected flow: Wool grease, to water
 - Direction: Output
@@ -2024,8 +2148,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 - Amount rule: flow-proportional grease-and-oil concentration multiplied by treated-effluent volume, with unit conversion and sampling coverage documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg greasy fibre entering scouring
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_emissions`
 - Sources: `eu-2022-2508-textiles-bat`
@@ -2052,14 +2176,14 @@ Record this atomic flow separately; instantiate it only when its applicability c
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipt` | `material_receipt_and_route_declaration` | Received, released and rejected fibre lots | Scale ticket, supplier certificate and lot-routing record | lot_id; supplier_id; species_or_commercial_name; composition_mass_fraction; received_state; treatment_flags; gross_mass; tare_mass; net_mass; moisture_basis; measured_moisture; route_id; upstream_dataset_ref; rejected_mass; rejection_reason | Calibrated scale plus supplier and laboratory identity review | kg; percent | Every lot | All lots in the reporting period | Every reporting site and outsourced receipt point in scope | Sum accepted and rejected mass by homogeneous fibre type, received state and route; no pooling before route-specific yield is retained | Scale calibration; lot certificate; chain-of-custody record; laboratory report where required |
-| `cp_process_mass_balance` | `scouring_and_dewatering`; `dehairing_and_opening`; `carding`; `gilling_and_combing` | Fibre inputs, accepted outputs, grease, noils, guard hair and residues | Batch production and weighing record | campaign_id; route_id; fibre_type; input_mass; output_mass_by_fraction; moisture_basis; measured_moisture; inventory_change; spill_or_unmeasured_loss; destination_by_fraction | Calibrated scales and reconciled batch tickets at process boundaries | kg | Every campaign | Representative full reporting year or every campaign for shorter studies | Each included line and outsourced process | Reconcile on a common dry or declared mass basis by process and route; report weighted production mix only after campaign-level results are retained | Scale calibration; closed mass-balance worksheet; supervisor sign-off |
-| `cp_wet_processing` | `scouring_and_dewatering`; `optional_fibre_treatments` | Gross water intake, recycled water and wet-process operation | Water meter and batch log | campaign_id; meter_start; meter_end; water_source; recycled_water_volume; bath_volume; operating_time; fibre_input_mass; temperature | Calibrated meter readings linked to batch logs | m3; hour; degree C; kg | Every campaign or continuous meter with monthly reconciliation | Full reporting period with seasonal coverage | Each wet-processing line | Gross intake minus measured same-process recycle gives net intake; keep discharge as a separate balance | Meter calibration; trend chart; water-balance reconciliation |
-| `cp_chemical_use` | `scouring_and_dewatering`; `optional_fibre_treatments` | Detergent and treatment chemical use | Weighing, dosing and inventory record | campaign_id; product_name; supplier; active_ingredient; concentration; issued_mass_or_volume; returned_mass; treatment_function; safety_classification | Calibrated dosing system or stock issue reconciled to inventory | kg; L; percent active | Every batch with monthly stock reconciliation | Full reporting period | Each process and contractor in scope | Net issued amount by named product and treatment, normalized only after route separation | Dosing calibration; invoice; stock reconciliation; formulation sheet |
-| `cp_energy_use` | `scouring_and_dewatering`; `dehairing_and_opening`; `carding`; `gilling_and_combing`; `optional_fibre_treatments`; `drying_conditioning_and_packing`; `onsite_wastewater_and_residue_handling` | Electricity, fuel and purchased heat | Submeter, utility meter, fuel issue or equipment-time calculation | campaign_id; carrier; meter_start; meter_end; fuel_quantity; heating_value_source; equipment_power; operating_time; allocation_driver | Prefer process submeter; otherwise documented calculation with concurrent operating records | kWh; MJ; kg; m3 | Continuous or each campaign, reconciled monthly | Full reporting period including seasonal conditions | Each included process line | Keep carriers separate; allocate shared meters by causal operating time or measured load and disclose residual unallocated use | Meter calibration; invoices; operating log; allocation worksheet |
-| `cp_wastewater_and_emissions` | `scouring_and_dewatering`; `optional_fibre_treatments`; `onsite_wastewater_and_residue_handling` | Wastewater, sludge, residues and pollutant-specific emissions | Flow meter, analytical report, waste manifest and treatment log | campaign_id; source_process; gross_discharge_volume; recycle_volume; sampling_time; pollutant_name; concentration; receiving_compartment; treatment_step; sludge_wet_mass; sludge_dry_matter; residue_destination | Representative flow-proportional sampling where practicable, calibrated flow measurement, accredited analysis and weighed waste transfer | m3; mg/L; kg; percent dry matter | Per permit and campaign; at least enough to represent operating variability | Full reporting period and abnormal events | Each discharge point and treatment unit in scope | Calculate pollutant loads separately; reconcile water and residue balances; do not combine different pollutants or destinations | Laboratory accreditation; chain of custody; meter calibration; permit report; waste manifest |
-| `cp_final_product_quality` | `carding`; `gilling_and_combing`; `optional_fibre_treatments`; `drying_conditioning_and_packing` | Product mass, fibre identity, composition and quality qualifiers | Dispatch scale, quality certificate and laboratory result | batch_id; product_form; species_or_commercial_name; composition; route; treatment_flags; net_mass; moisture_basis; measured_moisture; mean_fibre_diameter_or_grade; length_specification; colour; contamination_result | Calibrated dispatch scale and applicable textile test methods | kg; percent; micrometre or declared grade; mm | Every dispatched batch or statistically justified lot plan | Full reporting period | Each dispatching site | Aggregate only conforming batches with compatible qualifiers; retain batch distribution and production-weighted mean | Scale calibration; certificate of analysis; ISO 17751 report when applied; nonconformance log |
-| `cp_packaging_and_dispatch` | `drying_conditioning_and_packing` | Packaging and dispatch state | Packing list and returnable-container register | batch_id; packaging_material; packaging_mass; item_count; unit_mass; reusable_flag; returns; pallet_tare; net_product_mass | Weigh representative unit packaging and reconcile to packing issues | kg; item | Every dispatch batch | Full reporting period | Each dispatch point | Sum packaging by material; subtract tare from reference product; amortize reusable packaging only with documented cycles | Packing list; tare check; return register |
+| `cp_material_receipt` | `material_receipt_and_route_declaration` | Received, released and rejected fibre lots | Scale ticket, supplier certificate and lot-routing record | lot_id; supplier_id; species_or_commercial_name; composition_mass_fraction; received_state; treatment_flags; gross_mass; tare_mass; net_mass; moisture_basis; measured_moisture; route_id; upstream_dataset_ref; rejected_mass; rejection_reason | Calibrated scale plus supplier and laboratory identity review. Sum accepted and rejected mass by homogeneous fibre type, received state and route; no pooling before route-specific yield is retained | kg; percent | Every lot | All lots in the reporting period | Every reporting site and outsourced receipt point in scope | per 1 kg reference flow | Scale calibration; lot certificate; chain-of-custody record; laboratory report where required |
+| `cp_process_mass_balance` | `scouring_and_dewatering`; `dehairing_and_opening`; `carding`; `gilling_and_combing` | Fibre inputs, accepted outputs, grease, noils, guard hair and residues | Batch production and weighing record | campaign_id; route_id; fibre_type; input_mass; output_mass_by_fraction; moisture_basis; measured_moisture; inventory_change; spill_or_unmeasured_loss; destination_by_fraction | Calibrated scales and reconciled batch tickets at process boundaries. Reconcile on a common dry or declared mass basis by process and route; report weighted production mix only after campaign-level results are retained | kg | Every campaign | Representative full reporting year or every campaign for shorter studies | Each included line and outsourced process | per 1 kg reference flow | Scale calibration; closed mass-balance worksheet; supervisor sign-off |
+| `cp_wet_processing` | `scouring_and_dewatering`; `optional_fibre_treatments` | Gross water intake, recycled water and wet-process operation | Water meter and batch log | campaign_id; meter_start; meter_end; water_source; recycled_water_volume; bath_volume; operating_time; fibre_input_mass; temperature | Calibrated meter readings linked to batch logs. Gross intake minus measured same-process recycle gives net intake; keep discharge as a separate balance | m3; hour; degree C; kg | Every campaign or continuous meter with monthly reconciliation | Full reporting period with seasonal coverage | Each wet-processing line | per 1 kg reference flow | Meter calibration; trend chart; water-balance reconciliation |
+| `cp_chemical_use` | `scouring_and_dewatering`; `optional_fibre_treatments` | Detergent and treatment chemical use | Weighing, dosing and inventory record | campaign_id; product_name; supplier; active_ingredient; concentration; issued_mass_or_volume; returned_mass; treatment_function; safety_classification | Calibrated dosing system or stock issue reconciled to inventory. Net issued amount by named product and treatment, normalized only after route separation | kg; L; percent active | Every batch with monthly stock reconciliation | Full reporting period | Each process and contractor in scope | per 1 kg reference flow | Dosing calibration; invoice; stock reconciliation; formulation sheet |
+| `cp_energy_use` | `scouring_and_dewatering`; `dehairing_and_opening`; `carding`; `gilling_and_combing`; `optional_fibre_treatments`; `drying_conditioning_and_packing`; `onsite_wastewater_and_residue_handling` | Electricity, fuel and purchased heat | Submeter, utility meter, fuel issue or equipment-time calculation | campaign_id; carrier; meter_start; meter_end; fuel_quantity; heating_value_source; equipment_power; operating_time; allocation_driver | Prefer process submeter; otherwise documented calculation with concurrent operating records. Keep carriers separate; allocate shared meters by causal operating time or measured load and disclose residual unallocated use | kWh; MJ; kg; m3 | Continuous or each campaign, reconciled monthly | Full reporting period including seasonal conditions | Each included process line | per 1 kg reference flow | Meter calibration; invoices; operating log; allocation worksheet |
+| `cp_wastewater_and_emissions` | `scouring_and_dewatering`; `optional_fibre_treatments`; `onsite_wastewater_and_residue_handling` | Wastewater, sludge, residues and pollutant-specific emissions | Flow meter, analytical report, waste manifest and treatment log | campaign_id; source_process; gross_discharge_volume; recycle_volume; sampling_time; pollutant_name; concentration; receiving_compartment; treatment_step; sludge_wet_mass; sludge_dry_matter; residue_destination | Representative flow-proportional sampling where practicable, calibrated flow measurement, accredited analysis and weighed waste transfer. Calculate pollutant loads separately; reconcile water and residue balances; do not combine different pollutants or destinations | m3; mg/L; kg; percent dry matter | Per permit and campaign; at least enough to represent operating variability | Full reporting period and abnormal events | Each discharge point and treatment unit in scope | per 1 kg reference flow | Laboratory accreditation; chain of custody; meter calibration; permit report; waste manifest |
+| `cp_final_product_quality` | `carding`; `gilling_and_combing`; `optional_fibre_treatments`; `drying_conditioning_and_packing` | Product mass, fibre identity, composition and quality qualifiers | Dispatch scale, quality certificate and laboratory result | batch_id; product_form; species_or_commercial_name; composition; route; treatment_flags; net_mass; moisture_basis; measured_moisture; mean_fibre_diameter_or_grade; length_specification; colour; contamination_result | Calibrated dispatch scale and applicable textile test methods. Aggregate only conforming batches with compatible qualifiers; retain batch distribution and production-weighted mean | kg; percent; micrometre or declared grade; mm | Every dispatched batch or statistically justified lot plan | Full reporting period | Each dispatching site | per 1 kg reference flow | Scale calibration; certificate of analysis; ISO 17751 report when applied; nonconformance log |
+| `cp_packaging_and_dispatch` | `drying_conditioning_and_packing` | Packaging and dispatch state | Packing list and returnable-container register | batch_id; packaging_material; packaging_mass; item_count; unit_mass; reusable_flag; returns; pallet_tare; net_product_mass | Weigh representative unit packaging and reconcile to packing issues. Sum packaging by material; subtract tare from reference product; amortize reusable packaging only with documented cycles | kg; item | Every dispatch batch | Full reporting period | Each dispatch point | per 1 kg reference flow | Packing list; tare check; return register |
 
 ### Calculation Rules
 
@@ -2072,6 +2196,8 @@ Record this atomic flow separately; instantiate it only when its applicability c
 | `calc_net_water_consumption` | Wet processing | net_water_consumption = gross_water_intake - water_reused_or_recycled_to_the_same_process | gross_water_intake; recycled_water_volume | Net process water consumption | `eu-2022-2508-textiles-bat`; `mass-balance-identity` |
 | `calc_pollutant_load` | Wastewater and direct emissions | pollutant_load = matched_flow_volume * pollutant_concentration with unit conversion; use time-weighted integration for variable continuous discharge | discharge_volume; concentration; sampling_period; unit_conversion | Pollutant-specific mass by receiving compartment | `eu-2022-2508-textiles-bat` |
 | `calc_production_mix` | A dataset intentionally representing multiple measured campaigns | production_mix_value = sum(campaign_value * conforming_output_mass) / sum(conforming_output_mass), only after campaign-level fibre, route and treatment qualifiers remain available | campaign_value; conforming_output_mass; route_id; fibre_type; treatment_flags | Disclosed production-weighted mix | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

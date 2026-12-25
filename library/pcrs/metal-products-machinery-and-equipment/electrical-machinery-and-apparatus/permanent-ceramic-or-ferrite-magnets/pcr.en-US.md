@@ -33,11 +33,11 @@ The product must obtain its permanent-magnet function primarily from hard ferrit
 | How much | 1 kg net mass of accepted finished magnets |
 | How well | Conforming to the declared ferrite composition or grade, magnetic-property specification, dimensions and tolerances, magnetization state or pattern, and surface condition |
 | How long or cycle | One representative production lot or campaign at the manufacturing plant gate |
-| reference_flow_link | Net accepted output of `finishing_magnetization_packaging`, excluding reusable transport packaging and rejected product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Permanent ceramic or ferrite magnets `59fbfc86-a725-413c-b3df-d6f7683036d5` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,26 +99,26 @@ Record iron oxide, barium carbonate or strontium carbonate, and each composition
 
 - Selected flow: Foreground-selected product flow for each received precursor; no universal input UUID is prescribed
 - Flow property / unit: Mass / kg
-- Amount rule: measured net material issued to the process minus documented returns to stock
+- Amount rule: measured net material issued to the process minus documented returns to stock. Retain the process rate (per kg quality-qualified ferrite powder output) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg quality-qualified ferrite powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_materials`
 - Sources: `cui-et-al-2022-part-i`
 
 ###### Powder-preparation energy carriers (`powder_energy`)
 
-Record metered electricity and each fuel used for mixing, granulation, calcination, crushing, milling, classification, drying, material transfer, and emission control.
+Record metered electricity and each fuel used for mixing, granulation, calcination, crushing, milling, classification, drying, material transfer, and emission control. Allocate shared loads under `calc_shared_energy` in section 8.
 
 - Selected flow: Foreground-selected electricity and fuel product flows
 - Flow property / unit: Energy / kWh or MJ, preserving the metered unit and conversion factor
-- Amount rule: measured process energy or allocated facility energy under `calc_shared_energy`
+- Amount rule: Use metered process energy where available. Otherwise subtract out-of-scope loads from metered facility energy and multiply by the documented causal share. Retain the process rate (per kg quality-qualified ferrite powder output) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg quality-qualified ferrite powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_utilities`
 - Sources: `ec-ceramic-bref-2007`
@@ -129,11 +129,11 @@ Record freshwater and reused water used in wet milling, slurry handling, washing
 
 - Selected flow: Foreground-selected water product flow
 - Flow property / unit: Volume / m3 or Mass / kg with recorded conversion basis
-- Amount rule: metered intake and separately metered or calculated recirculated water
+- Amount rule: metered intake and separately metered or calculated recirculated water. Retain the process rate (per kg quality-qualified ferrite powder output) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg quality-qualified ferrite powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_utilities`
 - Sources: `ec-ceramic-bref-2007`
@@ -152,11 +152,11 @@ Record ferrite powder released for sintered or bonded forming, with chemistry, d
 
 - Selected flow: Foreground-defined hard-ferrite powder intermediate; not the finished reference-product flow
 - Flow property / unit: Mass / kg
-- Amount rule: measured released powder mass on the declared moisture basis
+- Amount rule: measured released powder mass on the declared moisture basis. Retain the process rate (per kg quality-qualified ferrite powder output) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg quality-qualified ferrite powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_outputs`
 - Sources: `cui-et-al-2022-part-i`
@@ -169,11 +169,11 @@ Record collected dust, off-spec powder, filter residues, wastewater, and sludge 
 
 - Selected flow: Foreground-selected waste flow for each residue or wastewater stream
 - Flow property / unit: Mass / kg; wastewater may use m3 when concentration and density basis are retained
-- Amount rule: measured transfer, treatment, or inventory-change record by destination
+- Amount rule: measured transfer, treatment, or inventory-change record by destination. Retain the process rate (per kg quality-qualified ferrite powder output) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg quality-qualified ferrite powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_powder_outputs`
 - Sources: `ec-ceramic-bref-2007`
@@ -186,11 +186,11 @@ Record each measured or permitted direct air or water emission separately, inclu
 
 - Selected flow: Foreground-selected elementary flow for each reported substance and compartment
 - Flow property / unit: Mass / kg
-- Amount rule: stack or discharge measurement, validated engineering calculation, or regulatory report attributable to this process
+- Amount rule: stack or discharge measurement, validated engineering calculation, or regulatory report attributable to this process. Retain the process rate (per kg quality-qualified ferrite powder output) and scale it to the finished reference flow under section 8.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg quality-qualified ferrite powder output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_powder_outputs`
 - Sources: `ec-ceramic-bref-2007`
@@ -207,26 +207,26 @@ Record transferred or purchased hard-ferrite powder, water, binder, lubricant, a
 
 - Selected flow: Foreground-selected product flow for each powder and forming input
 - Flow property / unit: Mass / kg
-- Amount rule: measured net input to the sintered route
+- Amount rule: measured net input to the sintered route. Retain the process rate (per kg sintered magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sintered magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sintered_inputs`
 - Sources: `cui-et-al-2022-part-i`
 
 ###### Sintered-route electricity and fuels (`sintered_energy`)
 
-Record electricity and each fuel for pressing, dewatering or drying, sintering, controlled cooling, conveying, and emission control.
+Record electricity and each fuel for pressing, dewatering or drying, sintering, controlled cooling, conveying, and emission control. Allocate shared loads under `calc_shared_energy` in section 8.
 
 - Selected flow: Foreground-selected electricity and fuel product flows
 - Flow property / unit: Energy / kWh or MJ, preserving metered unit and conversion factor
-- Amount rule: measured process energy or allocated facility energy under `calc_shared_energy`
+- Amount rule: Use metered process energy where available. Otherwise subtract out-of-scope loads from metered facility energy and multiply by the documented causal share. Retain the process rate (per kg sintered magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sintered magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sintered_inputs`
 - Sources: `cui-et-al-2022-part-i`; `ec-ceramic-bref-2007`
@@ -245,11 +245,11 @@ Record quality-accepted sintered blanks transferred to finishing, including rout
 
 - Selected flow: Foreground-defined sintered hard-ferrite magnet intermediate; not the finished reference-product flow
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted blank mass transferred to finishing
+- Amount rule: measured accepted blank mass transferred to finishing. Retain the process rate (per kg sintered magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sintered magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sintered_outputs`
 - Sources: `cui-et-al-2022-part-i`
@@ -262,11 +262,11 @@ Record green and fired rejects, collected dust, spent filters, sludge, and waste
 
 - Selected flow: Foreground-selected waste flow for each material and treatment route
 - Flow property / unit: Mass / kg; wastewater may use m3 with retained concentration and density basis
-- Amount rule: measured reject, collection, and transfer records by destination
+- Amount rule: measured reject, collection, and transfer records by destination. Retain the process rate (per kg sintered magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sintered magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sintered_outputs`
 - Sources: `ec-ceramic-bref-2007`
@@ -279,11 +279,11 @@ Record direct stack and fugitive emissions by substance and compartment, includi
 
 - Selected flow: Foreground-selected elementary flow for each reported substance and compartment
 - Flow property / unit: Mass / kg
-- Amount rule: measurement, validated engineering calculation, or regulatory record attributable to the sintered route
+- Amount rule: measurement, validated engineering calculation, or regulatory record attributable to the sintered route. Retain the process rate (per kg sintered magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sintered magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sintered_outputs`
 - Sources: `ec-ceramic-bref-2007`
@@ -300,26 +300,26 @@ Record ferrite powder, polymer or elastomer binder, and each additive used in th
 
 - Selected flow: Foreground-selected product flow for each ferrite powder, binder, and additive
 - Flow property / unit: Mass / kg
-- Amount rule: measured net material issued to compounding and forming minus documented returns
+- Amount rule: measured net material issued to compounding and forming minus documented returns. Retain the process rate (per kg bonded magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg bonded magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bonded_inputs`
 - Sources: `cui-et-al-2022-part-ii`
 
 ###### Bonded-route electricity and thermal energy (`bonded_energy`)
 
-Record electricity and thermal energy for compounding, pelletizing, mould heating, injection, extrusion, calendering or compression, curing or cooling, and pollution control.
+Record electricity and thermal energy for compounding, pelletizing, mould heating, injection, extrusion, calendering or compression, curing or cooling, and pollution control. Allocate shared loads under `calc_shared_energy` in section 8.
 
 - Selected flow: Foreground-selected electricity and energy-carrier product flows
 - Flow property / unit: Energy / kWh or MJ, preserving metered unit and conversion factor
-- Amount rule: measured process energy or allocated facility energy under `calc_shared_energy`
+- Amount rule: Use metered process energy where available. Otherwise subtract out-of-scope loads from metered facility energy and multiply by the documented causal share. Retain the process rate (per kg bonded magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bonded magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bonded_inputs`
 - Sources: `cui-et-al-2022-part-ii`
@@ -338,11 +338,11 @@ Record released moulded, extruded, calendered, or compression-bonded blanks, inc
 
 - Selected flow: Foreground-defined bonded hard-ferrite magnet intermediate; not the finished reference-product flow
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted blank mass transferred to finishing
+- Amount rule: measured accepted blank mass transferred to finishing. Retain the process rate (per kg bonded magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg bonded magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bonded_outputs`
 - Sources: `cui-et-al-2022-part-ii`
@@ -355,11 +355,11 @@ Record compounding residues, moulding purge, edge trim, cuttings, and off-spec p
 
 - Selected flow: Foreground-selected waste flow for each material and treatment route
 - Flow property / unit: Mass / kg
-- Amount rule: measured collection and transfer records net of documented internal recycle
+- Amount rule: measured collection and transfer records net of documented internal recycle. Retain the process rate (per kg bonded magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bonded magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bonded_outputs`
 - Sources: `cui-et-al-2022-part-ii`
@@ -372,11 +372,11 @@ Record direct volatile, particulate, or other reported emissions from compoundin
 
 - Selected flow: Foreground-selected elementary flow for each reported substance and compartment
 - Flow property / unit: Mass / kg
-- Amount rule: measurement, validated engineering calculation, or regulatory record attributable to the bonded route
+- Amount rule: measurement, validated engineering calculation, or regulatory record attributable to the bonded route. Retain the process rate (per kg bonded magnet blanks released to finishing) and scale it to the finished reference flow under section 8.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bonded magnet blanks released to finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bonded_outputs`
 - Sources: `cui-et-al-2022-part-ii`; `ec-ceramic-bref-2007`
@@ -396,7 +396,7 @@ Record sintered or bonded blanks transferred from the declared route. Do not com
 - Amount rule: measured internal transfer mass received by finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inputs`
@@ -411,7 +411,7 @@ Record grinding or cutting media, water, cleaning agents, coating materials, adh
 - Amount rule: measured net consumption by material and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inputs`
@@ -419,14 +419,14 @@ Record grinding or cutting media, water, cleaning agents, coating materials, adh
 
 ###### Finishing and magnetization electricity (`finishing_energy`)
 
-Record electricity for cutting, grinding, cleaning, coating or curing, magnetization, inspection, conveying, and packaging.
+Record electricity for cutting, grinding, cleaning, coating or curing, magnetization, inspection, conveying, and packaging. Allocate shared loads under `calc_shared_energy` in section 8.
 
 - Selected flow: Foreground-selected electricity product flow
 - Flow property / unit: Energy / kWh
-- Amount rule: measured process electricity or allocated facility electricity under `calc_shared_energy`
+- Amount rule: Use metered process electricity where available. Otherwise subtract out-of-scope loads from metered facility electricity and multiply by the documented causal share.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inputs`
@@ -446,10 +446,10 @@ Record only magnets released after dimensional and magnetic-quality checks, pres
 
 - Selected flow: Permanent ceramic or ferrite magnets `59fbfc86-a725-413c-b3df-d6f7683036d5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: net measured mass of accepted finished product; normalized to 1 kg reference flow
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_release`
@@ -466,7 +466,7 @@ Record off-spec magnets, cuttings, collected dust, grinding sludge, spent abrasi
 - Amount rule: measured collection, transfer, and treatment records net of documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_outputs`
@@ -483,7 +483,7 @@ Record direct particulate, volatile, or waterborne emissions from finishing and 
 - Amount rule: measurement, validated engineering calculation, or regulatory record attributable to finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_outputs`
@@ -504,22 +504,22 @@ Record direct particulate, volatile, or waterborne emissions from finishing and 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_powder_materials` | `ferrite_powder_preparation` | precursor materials and additives | purchase, warehouse issue, return, and formulation records | material id; supplier lot; chemistry; moisture basis; gross issue; return; unit | reconcile calibrated scales and inventory transactions to each powder lot | kg | each lot; monthly reconciliation | full reporting period | all on-site powder lines in scope | net issued mass by material divided by released powder mass | calibration records; supplier specification; inventory reconciliation |
-| `cp_powder_utilities` | `ferrite_powder_preparation` | electricity, fuels, and water | meters, fuel invoices, and operating logs | meter id; start/end reading; fuel quantity; water withdrawal; recirculation; operating hours | direct submetering preferred; otherwise apply `calc_shared_energy` | kWh; MJ; m3 | continuous or each batch; monthly reconciliation | full reporting period | included powder preparation and controls | sum by utility, subtract verified exports, normalize to released powder | meter calibration; invoice reconciliation; allocation log |
-| `cp_powder_outputs` | `ferrite_powder_preparation` | powder output, residues, wastewater, and emissions | scale tickets, transfer logs, waste manifests, stack/discharge tests | powder mass; dry basis; residue mass; destination; wastewater volume; substance; concentration; flow rate | weigh outputs and use validated monitoring or regulatory calculation for emissions | kg; m3 | each transfer; monitoring frequency required by permit | full reporting period | included powder line and control devices | aggregate by output, destination, substance, and compartment | scale calibration; chain of custody; laboratory and permit reports |
-| `cp_sintered_inputs` | `sintered_forming_and_firing` | powder, aids, water, electricity, and fuels | batch sheets, warehouse issues, meters, and kiln logs | powder lot; additive; water; meter readings; fuel; press route; orientation; kiln cycle | reconcile batch recipe and utility records to released blank lots | kg; kWh; MJ; m3 | each batch or kiln cycle | full reporting period | all included sintered lines | aggregate by declared product grade and route before normalization | recipe approval; meter calibration; kiln trace |
-| `cp_sintered_outputs` | `sintered_forming_and_firing` | blanks, rejects, waste, wastewater, and emissions | transfer weights, reject logs, waste manifests, monitoring records | blank mass; reject stage; recycle mass; waste destination; wastewater; emitted substance | weigh transfers and losses; calculate monitored emissions from retained raw measurements | kg; m3 | each batch or transfer; monitoring frequency required by permit | full reporting period | all included sintered lines and controls | aggregate separately by product, recycle, treatment route, substance, and compartment | scale calibration; mass reconciliation; laboratory and permit reports |
-| `cp_bonded_inputs` | `bonded_compounding_and_forming` | ferrite powder, binder, additives, and energy | formulation, issue, return, meter, and machine logs | powder lot; binder type; additive; issued/returned mass; machine energy; cycle or run time | reconcile approved formulation and measured consumption to each product run | kg; kWh; MJ | each compounding or forming run | full reporting period | all included bonded-magnet lines | aggregate by formulation and forming route before normalization | formulation approval; supplier specification; meter and scale calibration |
-| `cp_bonded_outputs` | `bonded_compounding_and_forming` | blanks, purge, trim, rejects, and emissions | transfer weights, scrap logs, recycling records, monitoring records | accepted blank mass; purge; trim; reject; recycle; destination; substance; concentration | weigh all material outputs and calculate emissions from retained measurements | kg | each run or transfer; monitoring frequency required by permit | full reporting period | all included bonded-magnet lines and controls | aggregate separately by output, recycle, waste route, substance, and compartment | scale calibration; scrap reconciliation; laboratory or permit report |
-| `cp_finishing_inputs` | `finishing_magnetization_packaging` | blanks, consumables, water, electricity, and packaging | transfer, issue, return, meter, and work-order records | blank mass; consumable; coating; water; electricity; packaging; work order | reconcile line inputs and utility meters to quality-released lots | kg; kWh; m3 | each lot; monthly reconciliation | full reporting period | all included finishing, magnetization, and packaging lines | net consumption by material and route divided by accepted output | calibration; work-order reconciliation; approved bill of materials |
-| `cp_finishing_outputs` | `finishing_magnetization_packaging` | rejects, residues, wastewater, and direct emissions | reject logs, waste manifests, discharge and air-monitoring records | reject mass; offcut; sludge; wastewater; destination; substance; concentration; flow rate | weigh transfers and calculate releases from validated measurements | kg; m3 | each transfer; monitoring frequency required by permit | full reporting period | included finishing lines and controls | aggregate by route, destination, substance, and compartment | scale calibration; chain of custody; laboratory and permit reports |
+| `cp_powder_materials` | `ferrite_powder_preparation` | precursor materials and additives | purchase, warehouse issue, return, and formulation records | material id; supplier lot; chemistry; moisture basis; gross issue; return; unit | reconcile calibrated scales and inventory transactions to each powder lot. Net issued mass by material divided by released powder mass. | kg | each lot; monthly reconciliation | full reporting period | all on-site powder lines in scope | per 1 kg reference flow | calibration records; supplier specification; inventory reconciliation |
+| `cp_powder_utilities` | `ferrite_powder_preparation` | electricity, fuels, and water | meters, fuel invoices, and operating logs | meter id; start/end reading; fuel quantity; water withdrawal; recirculation; operating hours | direct submetering preferred; otherwise apply `calc_shared_energy`. Sum by utility, subtract verified exports, normalize to released powder. | kWh; MJ; m3 | continuous or each batch; monthly reconciliation | full reporting period | included powder preparation and controls | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation log |
+| `cp_powder_outputs` | `ferrite_powder_preparation` | powder output, residues, wastewater, and emissions | scale tickets, transfer logs, waste manifests, stack/discharge tests | powder mass; dry basis; residue mass; destination; wastewater volume; substance; concentration; flow rate | weigh outputs and use validated monitoring or regulatory calculation for emissions. Aggregate by output, destination, substance, and compartment. | kg; m3 | each transfer; monitoring frequency required by permit | full reporting period | included powder line and control devices | per 1 kg reference flow | scale calibration; chain of custody; laboratory and permit reports |
+| `cp_sintered_inputs` | `sintered_forming_and_firing` | powder, aids, water, electricity, and fuels | batch sheets, warehouse issues, meters, and kiln logs | powder lot; additive; water; meter readings; fuel; press route; orientation; kiln cycle | reconcile batch recipe and utility records to released blank lots. Aggregate by declared product grade and route before normalization. | kg; kWh; MJ; m3 | each batch or kiln cycle | full reporting period | all included sintered lines | per 1 kg reference flow | recipe approval; meter calibration; kiln trace |
+| `cp_sintered_outputs` | `sintered_forming_and_firing` | blanks, rejects, waste, wastewater, and emissions | transfer weights, reject logs, waste manifests, monitoring records | blank mass; reject stage; recycle mass; waste destination; wastewater; emitted substance | weigh transfers and losses; calculate monitored emissions from retained raw measurements. Aggregate separately by product, recycle, treatment route, substance, and compartment. | kg; m3 | each batch or transfer; monitoring frequency required by permit | full reporting period | all included sintered lines and controls | per 1 kg reference flow | scale calibration; mass reconciliation; laboratory and permit reports |
+| `cp_bonded_inputs` | `bonded_compounding_and_forming` | ferrite powder, binder, additives, and energy | formulation, issue, return, meter, and machine logs | powder lot; binder type; additive; issued/returned mass; machine energy; cycle or run time | reconcile approved formulation and measured consumption to each product run. Aggregate by formulation and forming route before normalization. | kg; kWh; MJ | each compounding or forming run | full reporting period | all included bonded-magnet lines | per 1 kg reference flow | formulation approval; supplier specification; meter and scale calibration |
+| `cp_bonded_outputs` | `bonded_compounding_and_forming` | blanks, purge, trim, rejects, and emissions | transfer weights, scrap logs, recycling records, monitoring records | accepted blank mass; purge; trim; reject; recycle; destination; substance; concentration | weigh all material outputs and calculate emissions from retained measurements. Aggregate separately by output, recycle, waste route, substance, and compartment. | kg | each run or transfer; monitoring frequency required by permit | full reporting period | all included bonded-magnet lines and controls | per 1 kg reference flow | scale calibration; scrap reconciliation; laboratory or permit report |
+| `cp_finishing_inputs` | `finishing_magnetization_packaging` | blanks, consumables, water, electricity, and packaging | transfer, issue, return, meter, and work-order records | blank mass; consumable; coating; water; electricity; packaging; work order | reconcile line inputs and utility meters to quality-released lots. Net consumption by material and route divided by accepted output. | kg; kWh; m3 | each lot; monthly reconciliation | full reporting period | all included finishing, magnetization, and packaging lines | per 1 kg reference flow | calibration; work-order reconciliation; approved bill of materials |
+| `cp_finishing_outputs` | `finishing_magnetization_packaging` | rejects, residues, wastewater, and direct emissions | reject logs, waste manifests, discharge and air-monitoring records | reject mass; offcut; sludge; wastewater; destination; substance; concentration; flow rate | weigh transfers and calculate releases from validated measurements. Aggregate by route, destination, substance, and compartment. | kg; m3 | each transfer; monitoring frequency required by permit | full reporting period | included finishing lines and controls | per 1 kg reference flow | scale calibration; chain of custody; laboratory and permit reports |
 | `cp_quality_release` | `finishing_magnetization_packaging` | accepted reference product and specification evidence | calibrated scale, lot release, dimensional inspection, and magnetic test records | lot id; route; net mass; count; grade; dimensions; tolerance; magnetic test; magnetization pattern; coating; acceptance status | weigh accepted output and link it to released inspection and magnetic-test records | kg | each released lot | full reporting period | all product lines represented by the dataset | sum accepted net mass only; preserve route-separated totals | scale calibration; inspection-system calibration; signed release record; test report |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_reference_output` | Reference product | Sum accepted net lot mass after quality release; exclude packaging and all rejected or reworked mass. Normalize the inventory by this mass. | accepted lot masses; rejection and rework status | kg accepted finished magnet and normalization denominator | `iec-60404-8-1-2023` |
+| `calc_reference_output` | Reference product | Sum accepted net lot mass after quality release; exclude packaging and all rejected or reworked mass. Normalize the inventory by this mass. For a rate per kg of released powder or accepted blanks, multiply by the corresponding mass attributable to the lot before dividing by its accepted net finished magnet mass. Keep sintered and bonded routes separate. Do not divide a finished-product intensity again. | accepted lot masses; rejection and rework status | kg accepted finished magnet and normalization denominator | `iec-60404-8-1-2023` |
 | `calc_material_consumption` | Material inputs | Net consumed mass = opening stock + receipts - closing stock - documented returns or transfers out; reconcile to lot-level issues where available. | inventory and lot issue records | kg net material consumed by input | `iso-14044-2006` |
 | `calc_shared_energy` | Shared utilities | Prefer direct submetering. If unavailable, shared utility = total metered utility multiplied by the documented causal driver share after excluding out-of-scope loads. | meter total; out-of-scope loads; equipment time, throughput, or other causal driver | kWh or MJ attributable to the product | `eu-pef-2021-2279` |
 | `calc_direct_emission` | Stack and discharge measurements | Emitted mass = validated concentration multiplied by corrected flow and operating time, with unit, moisture, temperature, pressure, and detection-limit treatment retained. | concentration; flow; operating time; correction data | kg substance by compartment | `ec-ceramic-bref-2007` |

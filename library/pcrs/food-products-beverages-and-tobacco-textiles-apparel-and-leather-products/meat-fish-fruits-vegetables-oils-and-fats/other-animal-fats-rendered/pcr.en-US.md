@@ -35,11 +35,11 @@ For directly rendered fats and oils, the route shall be declared as dry renderin
 | How much | 1 kg net compliant product; packaging mass is excluded. |
 | How well | Meets the declared contractual specification, contamination controls, applicable animal-by-product status and release criteria. |
 | How long or cycle | One identified batch or continuous-production campaign within the declared reporting period. |
-| reference_flow_link | The reference exchange is the output card `packaging_reference_product_output` in process `packaging_storage_release`. |
+| reference_flow_link | `packaging_reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other animal fats, rendered `42e4d7de-ef5e-4dd5-96f9-8680da80c5db` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ For directly rendered fats and oils, the route shall be declared as dry renderin
 | Required qualifiers | exact animal species or wool source; anatomical tissue or upstream product feedstock; exact CPC 21529 product identity; dry-rendering or wet-rendering route and separation steps for rendered-tissue products; upstream rendering route for fraction feeds; wool-scouring recovery route for wool-grease products; batch or continuous mode; product grade; human-consumption/feed/technical intended-use status; site geography; reporting period; packaging configuration; co-product and waste destinations |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, product description or an equivalent field. A generic “other animal fat” label without the exact product and source identity is incomplete.
+
+Product and gate — The reference exchange is the output card `packaging_reference_product_output` in process `packaging_storage_release`.
 
 ## 4. Measurement and Unit Rules
 
@@ -115,7 +117,7 @@ Horse fat, unrendered is a distinct source input. The receiving record shall ide
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -130,7 +132,7 @@ Rabbit fat, unrendered is a distinct source input. The receiving record shall id
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -145,7 +147,7 @@ Bear fat, unrendered is a distinct source input. The receiving record shall iden
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -160,7 +162,7 @@ Crab fat, unrendered is a distinct source input. The receiving record shall iden
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -175,7 +177,7 @@ Mollusc fat, unrendered is a distinct source input. The receiving record shall i
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -190,7 +192,7 @@ Turtle fat, unrendered is a distinct source input. The receiving record shall id
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -205,7 +207,7 @@ Bovine bone tissue is a distinct source input. The receiving record shall identi
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -220,7 +222,7 @@ Bovine marrow tissue is a distinct source input. The receiving record shall iden
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -235,7 +237,7 @@ Bovine foot tissue is a distinct source input. The receiving record shall identi
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -250,7 +252,7 @@ Chrysalis biomass is a distinct source input. The receiving record shall identif
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -265,7 +267,7 @@ Egg yolk is a distinct source input. The receiving record shall identify animal 
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -280,7 +282,7 @@ Electricity, grid is one atomic exchange at the source-material receiving and se
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -295,7 +297,7 @@ Diesel fuel is one atomic exchange at the source-material receiving and segregat
 - Amount rule: Record the quantity assigned to Source-material receiving and segregation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -325,7 +327,7 @@ Rejected horse fat is one atomic exchange at the source-material receiving and s
 - Amount rule: Record the quantity leaving Source-material receiving and segregation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -340,7 +342,7 @@ Rejected rabbit fat is one atomic exchange at the source-material receiving and 
 - Amount rule: Record the quantity leaving Source-material receiving and segregation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -355,7 +357,7 @@ High-density polyethylene feedstock-container waste is one atomic exchange at th
 - Amount rule: Record the quantity leaving Source-material receiving and segregation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receiving`
@@ -379,7 +381,7 @@ Electricity, grid is one atomic exchange at the dry rendering, separation and pu
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -394,7 +396,7 @@ Purchased steam is one atomic exchange at the dry rendering, separation and puri
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -409,7 +411,7 @@ Purchased hot water is one atomic exchange at the dry rendering, separation and 
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -424,7 +426,7 @@ Natural gas is one atomic exchange at the dry rendering, separation and purifica
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -439,7 +441,7 @@ Diesel fuel is one atomic exchange at the dry rendering, separation and purifica
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -454,7 +456,7 @@ Liquefied petroleum gas is one atomic exchange at the dry rendering, separation 
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -469,7 +471,7 @@ Process water is recorded only for auxiliary cooling, sealing, condensers or scr
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -484,7 +486,7 @@ Diatomaceous earth filter aid is one atomic exchange at the dry rendering, separ
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -499,7 +501,7 @@ Activated carbon filtration medium is one atomic exchange at the dry rendering, 
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -514,7 +516,7 @@ Cellulose filter sheet is one atomic exchange at the dry rendering, separation a
 - Amount rule: Record the quantity assigned to Dry rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -540,7 +542,7 @@ Horse rendered protein meal is one atomic exchange at the dry rendering, separat
 - Amount rule: Record the quantity leaving Dry rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -555,7 +557,7 @@ Rabbit rendered protein meal is one atomic exchange at the dry rendering, separa
 - Amount rule: Record the quantity leaving Dry rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -570,7 +572,7 @@ Bovine bone rendering solids is one atomic exchange at the dry rendering, separa
 - Amount rule: Record the quantity leaving Dry rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -586,7 +588,7 @@ Spent diatomaceous earth is one atomic exchange at the dry rendering, separation
 - Amount rule: Record the quantity leaving Dry rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -601,7 +603,7 @@ Spent activated carbon is one atomic exchange at the dry rendering, separation a
 - Amount rule: Record the quantity leaving Dry rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -616,7 +618,7 @@ Used cellulose filter sheet is one atomic exchange at the dry rendering, separat
 - Amount rule: Record the quantity leaving Dry rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_rendering`
@@ -627,12 +629,14 @@ Used cellulose filter sheet is one atomic exchange at the dry rendering, separat
 
 Carbon dioxide, fossil, to air is one atomic exchange at the dry rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_rendering`
@@ -642,12 +646,14 @@ Carbon dioxide, fossil, to air is one atomic exchange at the dry rendering, sepa
 
 Nitrogen oxides to air is one atomic exchange at the dry rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_rendering`
@@ -657,12 +663,14 @@ Nitrogen oxides to air is one atomic exchange at the dry rendering, separation a
 
 Sulfur dioxide to air is one atomic exchange at the dry rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_rendering`
@@ -672,12 +680,14 @@ Sulfur dioxide to air is one atomic exchange at the dry rendering, separation an
 
 Particulate matter, diameter below 2.5 um, to air is one atomic exchange at the dry rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Particulate matter, diameter below 2.5 um, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_rendering`
@@ -687,12 +697,14 @@ Particulate matter, diameter below 2.5 um, to air is one atomic exchange at the 
 
 Ammonia to air is one atomic exchange at the dry rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_rendering`
@@ -702,12 +714,14 @@ Ammonia to air is one atomic exchange at the dry rendering, separation and purif
 
 Hydrogen sulfide to air is one atomic exchange at the dry rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Hydrogen sulfide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_rendering`
@@ -717,12 +731,14 @@ Hydrogen sulfide to air is one atomic exchange at the dry rendering, separation 
 
 Trimethylamine to air is one atomic exchange at the dry rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Trimethylamine to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_rendering`
@@ -742,7 +758,7 @@ Electricity, grid is one atomic exchange at the wet rendering, separation and pu
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -757,7 +773,7 @@ Purchased steam is one atomic exchange at the wet rendering, separation and puri
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -772,7 +788,7 @@ Purchased hot water is one atomic exchange at the wet rendering, separation and 
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -787,7 +803,7 @@ Natural gas is one atomic exchange at the wet rendering, separation and purifica
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -802,7 +818,7 @@ Diesel fuel is one atomic exchange at the wet rendering, separation and purifica
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -817,7 +833,7 @@ Liquefied petroleum gas is one atomic exchange at the wet rendering, separation 
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -832,7 +848,7 @@ Process water is one atomic exchange at the wet rendering, separation and purifi
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -847,7 +863,7 @@ Diatomaceous earth filter aid is one atomic exchange at the wet rendering, separ
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -862,7 +878,7 @@ Activated carbon filtration medium is one atomic exchange at the wet rendering, 
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -877,7 +893,7 @@ Cellulose filter sheet is one atomic exchange at the wet rendering, separation a
 - Amount rule: Record the quantity assigned to Wet rendering, separation and purification from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -903,7 +919,7 @@ Horse rendered protein meal is one atomic exchange at the wet rendering, separat
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -918,7 +934,7 @@ Rabbit rendered protein meal is one atomic exchange at the wet rendering, separa
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -933,7 +949,7 @@ Bovine bone rendering solids is one atomic exchange at the wet rendering, separa
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -948,7 +964,7 @@ Horse rendering aqueous phase is recorded as a product output only when it has a
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -963,7 +979,7 @@ Rabbit rendering aqueous phase is recorded as a product output only when it has 
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -978,7 +994,7 @@ Bovine bone rendering aqueous phase is recorded as a product output only when it
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -994,7 +1010,7 @@ Spent diatomaceous earth is one atomic exchange at the wet rendering, separation
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -1009,7 +1025,7 @@ Spent activated carbon is one atomic exchange at the wet rendering, separation a
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -1024,7 +1040,7 @@ Used cellulose filter sheet is one atomic exchange at the wet rendering, separat
 - Amount rule: Record the quantity leaving Wet rendering, separation and purification from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_rendering`
@@ -1035,12 +1051,14 @@ Used cellulose filter sheet is one atomic exchange at the wet rendering, separat
 
 Carbon dioxide, fossil, to air is one atomic exchange at the wet rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_rendering`
@@ -1050,12 +1068,14 @@ Carbon dioxide, fossil, to air is one atomic exchange at the wet rendering, sepa
 
 Nitrogen oxides to air is one atomic exchange at the wet rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_rendering`
@@ -1065,12 +1085,14 @@ Nitrogen oxides to air is one atomic exchange at the wet rendering, separation a
 
 Sulfur dioxide to air is one atomic exchange at the wet rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_rendering`
@@ -1080,12 +1102,14 @@ Sulfur dioxide to air is one atomic exchange at the wet rendering, separation an
 
 Particulate matter, diameter below 2.5 um, to air is one atomic exchange at the wet rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Particulate matter, diameter below 2.5 um, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_rendering`
@@ -1095,12 +1119,14 @@ Particulate matter, diameter below 2.5 um, to air is one atomic exchange at the 
 
 Ammonia to air is one atomic exchange at the wet rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_rendering`
@@ -1110,12 +1136,14 @@ Ammonia to air is one atomic exchange at the wet rendering, separation and purif
 
 Hydrogen sulfide to air is one atomic exchange at the wet rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Hydrogen sulfide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_rendering`
@@ -1125,12 +1153,14 @@ Hydrogen sulfide to air is one atomic exchange at the wet rendering, separation 
 
 Trimethylamine to air is one atomic exchange at the wet rendering, separation and purification boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Trimethylamine to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct stack or workplace-boundary measurement where available; otherwise calculate from measured activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_rendering`
@@ -1150,7 +1180,7 @@ Pig fat, rendered is an upstream product input to fractionation. Its source anim
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1165,7 +1195,7 @@ Tallow is an upstream product input to fractionation. Its source animal, renderi
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1180,7 +1210,7 @@ Electricity, grid is one atomic exchange at the rendered-fat fractionation bound
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1195,7 +1225,7 @@ Purchased steam is one atomic exchange at the rendered-fat fractionation boundar
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1210,7 +1240,7 @@ Purchased hot water is one atomic exchange at the rendered-fat fractionation bou
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1225,7 +1255,7 @@ Natural gas is one atomic exchange at the rendered-fat fractionation boundary. R
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1240,7 +1270,7 @@ Diesel fuel is one atomic exchange at the rendered-fat fractionation boundary. R
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1255,7 +1285,7 @@ Liquefied petroleum gas is one atomic exchange at the rendered-fat fractionation
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1270,7 +1300,7 @@ Process water is one atomic exchange at the rendered-fat fractionation boundary.
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1285,7 +1315,7 @@ Diatomaceous earth filter aid is one atomic exchange at the rendered-fat fractio
 - Amount rule: Record the quantity assigned to Rendered-fat fractionation from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1311,7 +1341,7 @@ Lard oil is one CPC 21529 fraction. The dataset shall declare whether this named
 - Amount rule: Record the quantity leaving Rendered-fat fractionation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1326,7 +1356,7 @@ Lard stearin is one CPC 21529 fraction. The dataset shall declare whether this n
 - Amount rule: Record the quantity leaving Rendered-fat fractionation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1341,7 +1371,7 @@ Oleo-oil is one CPC 21529 fraction. The dataset shall declare whether this named
 - Amount rule: Record the quantity leaving Rendered-fat fractionation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1356,7 +1386,7 @@ Oleostearin is one CPC 21529 fraction. The dataset shall declare whether this na
 - Amount rule: Record the quantity leaving Rendered-fat fractionation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1371,7 +1401,7 @@ Tallow oil is one CPC 21529 fraction. The dataset shall declare whether this nam
 - Amount rule: Record the quantity leaving Rendered-fat fractionation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1387,7 +1417,7 @@ Spent diatomaceous earth is one atomic exchange at the rendered-fat fractionatio
 - Amount rule: Record the quantity leaving Rendered-fat fractionation from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_fractionation`
@@ -1411,7 +1441,7 @@ Crude wool grease is the distinct upstream feed for CPC 21529 wool-grease deriva
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1426,7 +1456,7 @@ Electricity, grid is one atomic exchange at the wool-grease separation and deriv
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1441,7 +1471,7 @@ Purchased steam is one atomic exchange at the wool-grease separation and derivat
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1456,7 +1486,7 @@ Purchased hot water is one atomic exchange at the wool-grease separation and der
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1471,7 +1501,7 @@ Natural gas is one atomic exchange at the wool-grease separation and derivative 
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1486,7 +1516,7 @@ Diesel fuel is one atomic exchange at the wool-grease separation and derivative 
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1501,7 +1531,7 @@ Liquefied petroleum gas is one atomic exchange at the wool-grease separation and
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1516,7 +1546,7 @@ Process water is one atomic exchange at the wool-grease separation and derivativ
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1531,7 +1561,7 @@ Sodium carbonate is recorded as one chemical or filtration input only when the d
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1546,7 +1576,7 @@ Sulfuric acid is recorded as one chemical or filtration input only when the decl
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1561,7 +1591,7 @@ Diatomaceous earth filter aid is recorded as one chemical or filtration input on
 - Amount rule: Record the quantity assigned to Wool-grease separation and derivative processing from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1587,7 +1617,7 @@ Lanolin is one named CPC 21529 product. Keep its production lot, grade and refer
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1602,7 +1632,7 @@ Wool alcohols is one named CPC 21529 product. Keep its production lot, grade and
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1617,7 +1647,7 @@ Wool grease olein is one named CPC 21529 product. Keep its production lot, grade
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1632,7 +1662,7 @@ Wool grease stearin is one named CPC 21529 product. Keep its production lot, gra
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1648,7 +1678,7 @@ Wool-scouring grit is one atomic exchange at the wool-grease separation and deri
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1663,7 +1693,7 @@ Wool-grease separation sludge is one atomic exchange at the wool-grease separati
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1678,7 +1708,7 @@ Wool-scouring wastewater is one atomic exchange at the wool-grease separation an
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1693,7 +1723,7 @@ Spent diatomaceous earth is one atomic exchange at the wool-grease separation an
 - Amount rule: Record the quantity leaving Wool-grease separation and derivative processing from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wool_grease`
@@ -1717,7 +1747,7 @@ Steel packaging drum is one packaging component. Record its issued mass for the 
 - Amount rule: Record the quantity assigned to Packaging, finished storage and release from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1732,7 +1762,7 @@ High-density polyethylene packaging drum is one packaging component. Record its 
 - Amount rule: Record the quantity assigned to Packaging, finished storage and release from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1747,7 +1777,7 @@ Low-density polyethylene packaging liner is one packaging component. Record its 
 - Amount rule: Record the quantity assigned to Packaging, finished storage and release from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1762,7 +1792,7 @@ Corrugated fibreboard carton is one packaging component. Record its issued mass 
 - Amount rule: Record the quantity assigned to Packaging, finished storage and release from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1777,7 +1807,7 @@ Wooden pallet is one packaging component. Record its issued mass for the declare
 - Amount rule: Record the quantity assigned to Packaging, finished storage and release from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1792,7 +1822,7 @@ Polyethylene stretch film is one packaging component. Record its issued mass for
 - Amount rule: Record the quantity assigned to Packaging, finished storage and release from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1807,7 +1837,7 @@ Electricity, grid is one atomic exchange at the packaging, finished storage and 
 - Amount rule: Record the quantity assigned to Packaging, finished storage and release from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1828,12 +1858,14 @@ No exchange is preset for this direction and flow type; if one exists on site, a
 
 This is the verified Tiangong Product reference flow for exact CPC 21529. The generic database name is made specific in each dataset by the mandatory animal source, feedstock, named fat or oil product and route qualifiers.
 
+Output measurement — Set to exactly 1 kg net compliant product after subtracting packaging tare under `calc_reference_net_mass`; the exact product identity remains a required qualifier.
+
 - Selected flow: Other animal fats, rendered `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - Flow property / unit: Mass / kg
-- Amount rule: Set to exactly 1 kg net compliant product after subtracting packaging tare under `calc_reference_net_mass`; the exact product identity remains a required qualifier.
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -1849,7 +1881,7 @@ Steel packaging waste is one atomic exchange at the packaging, finished storage 
 - Amount rule: Record the quantity leaving Packaging, finished storage and release from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1864,7 +1896,7 @@ High-density polyethylene packaging waste is one atomic exchange at the packagin
 - Amount rule: Record the quantity leaving Packaging, finished storage and release from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1879,7 +1911,7 @@ Low-density polyethylene liner waste is one atomic exchange at the packaging, fi
 - Amount rule: Record the quantity leaving Packaging, finished storage and release from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1894,7 +1926,7 @@ Corrugated fibreboard packaging waste is one atomic exchange at the packaging, f
 - Amount rule: Record the quantity leaving Packaging, finished storage and release from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1909,7 +1941,7 @@ Wooden pallet waste is one atomic exchange at the packaging, finished storage an
 - Amount rule: Record the quantity leaving Packaging, finished storage and release from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1924,7 +1956,7 @@ Polyethylene stretch-film waste is one atomic exchange at the packaging, finishe
 - Amount rule: Record the quantity leaving Packaging, finished storage and release from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1948,7 +1980,7 @@ Process water is one atomic exchange at the equipment cleaning and disinfection 
 - Amount rule: Record the quantity assigned to Equipment cleaning and disinfection from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1963,7 +1995,7 @@ Purchased hot water is one atomic exchange at the equipment cleaning and disinfe
 - Amount rule: Record the quantity assigned to Equipment cleaning and disinfection from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1978,7 +2010,7 @@ Electricity, grid is one atomic exchange at the equipment cleaning and disinfect
 - Amount rule: Record the quantity assigned to Equipment cleaning and disinfection from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1993,7 +2025,7 @@ Sodium hydroxide is one atomic exchange at the equipment cleaning and disinfecti
 - Amount rule: Record the quantity assigned to Equipment cleaning and disinfection from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2008,7 +2040,7 @@ Nitric acid is one atomic exchange at the equipment cleaning and disinfection bo
 - Amount rule: Record the quantity assigned to Equipment cleaning and disinfection from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2023,7 +2055,7 @@ Sodium hypochlorite is one atomic exchange at the equipment cleaning and disinfe
 - Amount rule: Record the quantity assigned to Equipment cleaning and disinfection from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2038,7 +2070,7 @@ Peracetic acid is one atomic exchange at the equipment cleaning and disinfection
 - Amount rule: Record the quantity assigned to Equipment cleaning and disinfection from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2068,7 +2100,7 @@ Equipment pre-rinse wastewater is a separately identifiable wastewater stream. R
 - Amount rule: Record the quantity leaving Equipment cleaning and disinfection from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2083,7 +2115,7 @@ Alkaline cleaning wastewater is a separately identifiable wastewater stream. Rec
 - Amount rule: Record the quantity leaving Equipment cleaning and disinfection from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2098,7 +2130,7 @@ Acid cleaning wastewater is a separately identifiable wastewater stream. Record 
 - Amount rule: Record the quantity leaving Equipment cleaning and disinfection from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2113,7 +2145,7 @@ Disinfection wastewater is a separately identifiable wastewater stream. Record i
 - Amount rule: Record the quantity leaving Equipment cleaning and disinfection from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -2137,7 +2169,7 @@ Electricity, grid is one atomic exchange at the on-site wastewater treatment bou
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2152,7 +2184,7 @@ Ferric chloride is one atomic exchange at the on-site wastewater treatment bound
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2167,7 +2199,7 @@ Calcium hydroxide is one atomic exchange at the on-site wastewater treatment bou
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2182,7 +2214,7 @@ Sodium hydroxide is one atomic exchange at the on-site wastewater treatment boun
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2198,7 +2230,7 @@ Dry-rendering condensate wastewater is one wastewater input to on-site treatment
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2213,7 +2245,7 @@ Wet-rendering aqueous wastewater is one wastewater input to on-site treatment. R
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2228,7 +2260,7 @@ Wool-scouring wastewater is one wastewater input to on-site treatment. Record vo
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2243,7 +2275,7 @@ Alkaline cleaning wastewater is one wastewater input to on-site treatment. Recor
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2258,7 +2290,7 @@ Acid cleaning wastewater is one wastewater input to on-site treatment. Record vo
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2273,7 +2305,7 @@ Disinfection wastewater is one wastewater input to on-site treatment. Record vol
 - Amount rule: Record the quantity assigned to On-site wastewater treatment from calibrated meters, scales, invoices, issue records or batch logs; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2299,7 +2331,7 @@ Wastewater-treatment screenings is one atomic exchange at the on-site wastewater
 - Amount rule: Record the quantity leaving On-site wastewater treatment from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2314,7 +2346,7 @@ Dissolved-air-flotation sludge is one atomic exchange at the on-site wastewater 
 - Amount rule: Record the quantity leaving On-site wastewater treatment from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2329,7 +2361,7 @@ Biological wastewater-treatment sludge is one atomic exchange at the on-site was
 - Amount rule: Record the quantity leaving On-site wastewater treatment from calibrated scales, transfer records, waste tickets or laboratory-backed calculations; do not substitute a default value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -2340,12 +2372,14 @@ Biological wastewater-treatment sludge is one atomic exchange at the on-site was
 
 Chemical oxygen demand to water is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2355,12 +2389,14 @@ Chemical oxygen demand to water is one atomic exchange at the on-site wastewater
 
 Biochemical oxygen demand to water is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+
 - Selected flow: Biochemical oxygen demand to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2370,12 +2406,14 @@ Biochemical oxygen demand to water is one atomic exchange at the on-site wastewa
 
 Total suspended solids to water is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+
 - Selected flow: Total suspended solids to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2385,12 +2423,14 @@ Total suspended solids to water is one atomic exchange at the on-site wastewater
 
 Total nitrogen to water is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+
 - Selected flow: Total nitrogen to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2400,12 +2440,14 @@ Total nitrogen to water is one atomic exchange at the on-site wastewater treatme
 
 Total phosphorus to water is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+
 - Selected flow: Total phosphorus to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2415,12 +2457,14 @@ Total phosphorus to water is one atomic exchange at the on-site wastewater treat
 
 Animal fat to water is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+
 - Selected flow: Animal fat to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2430,12 +2474,14 @@ Animal fat to water is one atomic exchange at the on-site wastewater treatment b
 
 Ammoniacal nitrogen to water is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+
 - Selected flow: Ammoniacal nitrogen to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate discharged load from matched effluent volume and representative measured concentration under `calc_effluent_load`; do not use an author default concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2445,12 +2491,14 @@ Ammoniacal nitrogen to water is one atomic exchange at the on-site wastewater tr
 
 Methane to air is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Methane to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2460,12 +2508,14 @@ Methane to air is one atomic exchange at the on-site wastewater treatment bounda
 
 Nitrous oxide to air is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Nitrous oxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2475,12 +2525,14 @@ Nitrous oxide to air is one atomic exchange at the on-site wastewater treatment 
 
 Ammonia to air is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2490,12 +2542,14 @@ Ammonia to air is one atomic exchange at the on-site wastewater treatment bounda
 
 Hydrogen sulfide to air is one atomic exchange at the on-site wastewater treatment boundary. Record it only when the named flow is physically present and traceable to the declared batch.
 
+Calculation — Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+
 - Selected flow: Hydrogen sulfide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Use direct measurement where available; otherwise calculate from measured treatment activity and a documented site-specific factor under `calc_air_emission`. Do not use an author default.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant CPC 21529 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater`
@@ -2514,18 +2568,20 @@ Hydrogen sulfide to air is one atomic exchange at the on-site wastewater treatme
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_receiving` | `source_material_receiving` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_dry_rendering` | `dry_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_wet_rendering` | `wet_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_fat_fractionation` | `rendered_fat_fractionation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_wool_grease` | `wool_grease_processing` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_packaging_release` | `packaging_storage_release` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_cleaning` | `cleaning_disinfection` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_wastewater` | `onsite_wastewater_treatment` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile source-specific flow meters, treatment logbooks, chemical dosing, laboratory chain-of-custody results, sludge tickets and discharge records. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_source_receiving` | `source_material_receiving` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_dry_rendering` | `dry_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_wet_rendering` | `wet_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_fat_fractionation` | `rendered_fat_fractionation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_wool_grease` | `wool_grease_processing` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_packaging_release` | `packaging_storage_release` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_cleaning` | `cleaning_disinfection` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile batch ledgers with calibrated meters or scales, invoices, issue records, laboratory results, transfer records and waste tickets for every atomic row. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_wastewater` | `onsite_wastewater_treatment` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | Reconcile source-specific flow meters, treatment logbooks, chemical dosing, laboratory chain-of-custody results, sludge tickets and discharge records. Sum only records for the same named flow and process; allocate shared records under an explicit calculation rule. | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | per 1 kg reference flow | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
 
 ### Calculation Rules
 

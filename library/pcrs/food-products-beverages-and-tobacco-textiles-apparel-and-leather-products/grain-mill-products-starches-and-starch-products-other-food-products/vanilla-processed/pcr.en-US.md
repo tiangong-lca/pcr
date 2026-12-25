@@ -35,11 +35,11 @@ The PCR covers processed vanilla made from declared *Vanilla* species when the i
 | How much | 1,000 kg net processed vanilla, excluding packaging. |
 | How well | Declared species, `selected_product_form`, class/grade, moisture on wet basis, vanillin specification when claimed, absence of live insects, package configuration, and conformance basis. |
 | How long or cycle | One completed production lot at the plant gate; no use duration is assigned. |
-| reference_flow_link | `rf_processed_vanilla` |
+| reference_flow_link | `packaged_processed_vanilla` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net product |
+| Reference amount | 1000 |
 | Reference product flow | Vanilla, processed `34e7961c-4ef0-42f4-a62c-6231e257cd65` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The PCR covers processed vanilla made from declared *Vanilla* species when the i
 | Required qualifiers | species; cultivar or trade name when known; country of origin; country and year of harvest when available; `selected_product_form`; class/grade; measured moisture wet basis; vanillin specification and method when claimed; killing method; sweating regime; drying technology; conditioning duration; package configuration; net product mass; production lot; temporal coverage |
 
 When constructing a foreground data package, every item in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent data-package field. Missing required qualifiers make the reference flow incomplete.
+
+Product and gate — `rf_processed_vanilla`
+
+Quantity basis — 1,000 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -112,6 +116,8 @@ All `reasoned_estimate` ranges below are provisional screening intervals, not de
 
 The mass at the facility gate includes only the traceable harvested vanilla-pod lot before curing.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Mature fresh vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -119,7 +125,7 @@ The mass at the facility gate includes only the traceable harvested vanilla-pod 
 - Amount rule: Weigh each received lot before sorting and normalize to net packaged product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -142,6 +148,8 @@ The mass at the facility gate includes only the traceable harvested vanilla-pod 
 
 Accepted pods are the measured fresh-pod output transferred to hot-water killing.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Accepted fresh vanilla pods
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -149,7 +157,7 @@ Accepted pods are the measured fresh-pod output transferred to hot-water killing
 - Amount rule: Received fresh-pod mass minus rejected-pod mass and plant-debris mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -161,6 +169,8 @@ Accepted pods are the measured fresh-pod output transferred to hot-water killing
 
 Pods rejected for immaturity, decay, severe splitting, pest damage, or other documented nonconformity are weighed separately.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Rejected fresh vanilla pods
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -168,7 +178,7 @@ Pods rejected for immaturity, decay, severe splitting, pest damage, or other doc
 - Amount rule: Weigh rejects by lot and record the disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -186,6 +196,8 @@ Pods rejected for immaturity, decay, severe splitting, pest damage, or other doc
 
 Stems, leaves, and other vanilla-plant matter removed from the pod lot are one solid-waste stream and are not combined with rejected pods.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Vanilla plant debris
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -193,7 +205,7 @@ Stems, leaves, and other vanilla-plant matter removed from the pod lot are one s
 - Amount rule: Weigh collected plant debris by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -209,6 +221,8 @@ Stems, leaves, and other vanilla-plant matter removed from the pod lot are one s
 
 The accepted fresh pods enter the documented hot-water treatment batch.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Accepted fresh vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -216,7 +230,7 @@ The accepted fresh pods enter the documented hot-water treatment batch.
 - Amount rule: Measure batch charge mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_killing_records`
@@ -226,6 +240,8 @@ The accepted fresh pods enter the documented hot-water treatment batch.
 
 Hot water crossing the process boundary is recorded separately from electricity; recirculated water is counted once at make-up and its reuse is documented.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Hot water, 60–70 °C
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -233,7 +249,7 @@ Hot water crossing the process boundary is recorded separately from electricity;
 - Amount rule: Meter or weigh make-up hot water supplied to killing batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_killing_records`
@@ -251,6 +267,8 @@ Hot water crossing the process boundary is recorded separately from electricity;
 
 Electricity for pumps, controls, and directly metered electric heating is recorded as one electricity exchange; purchased hot-water energy is not double counted here.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -258,7 +276,7 @@ Electricity for pumps, controls, and directly metered electric heating is record
 - Amount rule: Meter killing-equipment electricity and subtract documented non-route loads.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_killing_records`
@@ -280,6 +298,8 @@ Electricity for pumps, controls, and directly metered electric heating is record
 
 Killed pods are weighed or calculated from a closed batch mass balance before sweating.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Hot-water-killed vanilla pods
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -287,7 +307,7 @@ Killed pods are weighed or calculated from a closed batch mass balance before sw
 - Amount rule: Measure batch output mass; where immediate weighing is infeasible, calculate from input pods and measured water retained/lost and flag the method.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_killing_records`
@@ -299,6 +319,8 @@ Killed pods are weighed or calculated from a closed batch mass balance before sw
 
 Spent killing water sent to treatment or discharge is a distinct aqueous waste stream.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Wastewater from vanilla hot-water killing
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -306,7 +328,7 @@ Spent killing water sent to treatment or discharge is a distinct aqueous waste s
 - Amount rule: Meter discharged bath water and record destination and treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_killing_records`
@@ -318,6 +340,8 @@ Spent killing water sent to treatment or discharge is a distinct aqueous waste s
 
 Water lost from the open hot-water bath to indoor or outdoor air is calculated separately from wastewater.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Water, to air
 - Direction: Output (`output`)
 - Flow type: Elementary flow (`elementary`)
@@ -325,7 +349,7 @@ Water lost from the open hot-water bath to indoor or outdoor air is calculated s
 - Amount rule: Calculate by water-and-pod mass balance after subtracting wastewater and water retained in pods.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_killing_records`
@@ -341,6 +365,8 @@ Water lost from the open hot-water bath to indoor or outdoor air is calculated s
 
 Killed pods are charged to the warm, humid sweating stage as a separate measured intermediate.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Hot-water-killed vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -348,7 +374,7 @@ Killed pods are charged to the warm, humid sweating stage as a separate measured
 - Amount rule: Measure lot mass entering sweating.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sweating_records`
@@ -358,6 +384,8 @@ Killed pods are charged to the warm, humid sweating stage as a separate measured
 
 Electricity for a controlled chamber, fans, sensors, or humidification is recorded only when used; a documented passive sweating route records zero.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -365,7 +393,7 @@ Electricity for a controlled chamber, fans, sensors, or humidification is record
 - Amount rule: Meter electricity attributable to sweating equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sweating_records`
@@ -387,6 +415,8 @@ Electricity for a controlled chamber, fans, sensors, or humidification is record
 
 Pods completing the declared sweating schedule are weighed before staged drying.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Sweated vanilla pods
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -394,7 +424,7 @@ Pods completing the declared sweating schedule are weighed before staged drying.
 - Amount rule: Measure lot output mass after sweating.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sweating_records`
@@ -406,6 +436,8 @@ Pods completing the declared sweating schedule are weighed before staged drying.
 
 Mouldy, rotten, or otherwise nonconforming pods removed during sweating are weighed separately and isolated from conforming pods.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Spoiled vanilla pods from sweating
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -413,7 +445,7 @@ Mouldy, rotten, or otherwise nonconforming pods removed during sweating are weig
 - Amount rule: Weigh removals and record disposition and reason.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sweating_records`
@@ -433,6 +465,8 @@ Mouldy, rotten, or otherwise nonconforming pods removed during sweating are weig
 
 Moisture leaving pods during sweating and venting to air is calculated by stage mass balance.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Water, to air
 - Direction: Output (`output`)
 - Flow type: Elementary flow (`elementary`)
@@ -440,7 +474,7 @@ Moisture leaving pods during sweating and venting to air is calculated by stage 
 - Amount rule: Input killed-pod mass minus sweated-pod mass minus solid rejects and collected liquid loss.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sweating_records`
@@ -456,6 +490,8 @@ Moisture leaving pods during sweating and venting to air is calculated by stage 
 
 Sweated pods enter the declared sun, solar-assisted, ambient, or controlled-air drying sequence.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Sweated vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -463,7 +499,7 @@ Sweated pods enter the declared sun, solar-assisted, ambient, or controlled-air 
 - Amount rule: Measure lot mass entering staged drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -473,6 +509,8 @@ Sweated pods enter the declared sun, solar-assisted, ambient, or controlled-air 
 
 Electricity for fans, tray dryers, controls, and dehumidification is recorded only when used; passive solar and ambient periods record zero rather than being averaged with controlled drying.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -480,7 +518,7 @@ Electricity for fans, tray dryers, controls, and dehumidification is recorded on
 - Amount rule: Meter drying-equipment electricity by lot or allocate from submetered operating hours and rated load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -502,6 +540,8 @@ Electricity for fans, tray dryers, controls, and dehumidification is recorded on
 
 Pods completing staged drying are weighed with moisture and flexibility/condition observations retained.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Dried vanilla pods
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -509,7 +549,7 @@ Pods completing staged drying are weighed with moisture and flexibility/conditio
 - Amount rule: Measure lot output mass at the drying endpoint.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -521,6 +561,8 @@ Pods completing staged drying are weighed with moisture and flexibility/conditio
 
 Mouldy, burnt, brittle, or otherwise rejected pods removed during drying are weighed separately.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Rejected vanilla pods from drying
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -528,7 +570,7 @@ Mouldy, burnt, brittle, or otherwise rejected pods removed during drying are wei
 - Amount rule: Weigh drying rejects and record reason and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -548,6 +590,8 @@ Mouldy, burnt, brittle, or otherwise rejected pods removed during drying are wei
 
 Water removed from pods and vented during drying is calculated as a distinct elementary output.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Water, to air
 - Direction: Output (`output`)
 - Flow type: Elementary flow (`elementary`)
@@ -555,7 +599,7 @@ Water removed from pods and vented during drying is calculated as a distinct ele
 - Amount rule: Sweated-pod input mass minus dried-pod output mass minus solid rejects and any collected condensate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
@@ -571,6 +615,8 @@ Water removed from pods and vented during drying is calculated as a distinct ele
 
 Dried pods are charged to the declared conditioning containers or room.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Dried vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -578,7 +624,7 @@ Dried pods are charged to the declared conditioning containers or room.
 - Amount rule: Measure mass entering conditioning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -588,6 +634,8 @@ Dried pods are charged to the declared conditioning containers or room.
 
 Electricity for ventilation, temperature/humidity control, and monitoring is recorded when used; ambient conditioning records zero.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -595,7 +643,7 @@ Electricity for ventilation, temperature/humidity control, and monitoring is rec
 - Amount rule: Meter or allocate conditioning-equipment electricity over the recorded residence time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -617,6 +665,8 @@ Electricity for ventilation, temperature/humidity control, and monitoring is rec
 
 Conditioned pods are weighed after the declared residence period and moisture equilibration.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Conditioned vanilla pods
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -624,7 +674,7 @@ Conditioned pods are weighed after the declared residence period and moisture eq
 - Amount rule: Measure lot output mass and associated moisture result.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -636,6 +686,8 @@ Conditioned pods are weighed after the declared residence period and moisture eq
 
 Mouldy or otherwise nonconforming conditioned pods are isolated and weighed.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Rejected vanilla pods from conditioning
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -643,7 +695,7 @@ Mouldy or otherwise nonconforming conditioned pods are isolated and weighed.
 - Amount rule: Weigh removals and record reason and disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -663,6 +715,8 @@ Mouldy or otherwise nonconforming conditioned pods are isolated and weighed.
 
 Net moisture loss during conditioning is calculated separately from rejected-pod mass.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Water, to air
 - Direction: Output (`output`)
 - Flow type: Elementary flow (`elementary`)
@@ -670,7 +724,7 @@ Net moisture loss during conditioning is calculated separately from rejected-pod
 - Amount rule: Dried-pod input mass minus conditioned-pod output mass minus solid rejects and collected condensate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_records`
@@ -686,6 +740,8 @@ Net moisture loss during conditioning is calculated separately from rejected-pod
 
 Conditioned pods enter final inspection with lot identity preserved.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Conditioned vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -693,7 +749,7 @@ Conditioned pods enter final inspection with lot identity preserved.
 - Amount rule: Measure mass entering grading.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grading_records`
@@ -703,6 +759,8 @@ Conditioned pods enter final inspection with lot identity preserved.
 
 Electricity for lighting, conveyors, scales, or optical sorting is recorded when attributable to the lot.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -710,7 +768,7 @@ Electricity for lighting, conveyors, scales, or optical sorting is recorded when
 - Amount rule: Meter or allocate equipment electricity by operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grading_records`
@@ -724,6 +782,8 @@ Electricity for lighting, conveyors, scales, or optical sorting is recorded when
 
 Pods meeting the declared species, form, grade, moisture, and quality specification proceed to the selected form route or packaging.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Conforming graded vanilla pods
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -731,7 +791,7 @@ Pods meeting the declared species, form, grade, moisture, and quality specificat
 - Amount rule: Weigh each conforming grade separately; do not merge grades before allocation and disclosure.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grading_records`
@@ -741,6 +801,8 @@ Pods meeting the declared species, form, grade, moisture, and quality specificat
 
 Off-grade pods sold for a declared downstream vanilla use are recorded as a separate product output, not as waste.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Saleable off-grade cured vanilla pods
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -748,7 +810,7 @@ Off-grade pods sold for a declared downstream vanilla use are recorded as a sepa
 - Amount rule: Weigh saleable off-grade output and retain grade, destination, and revenue records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grading_records`
@@ -760,6 +822,8 @@ Off-grade pods sold for a declared downstream vanilla use are recorded as a sepa
 
 Vegetative matter not accepted as final vanilla is weighed separately from off-grade saleable product.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Extraneous vanilla-plant matter
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -767,7 +831,7 @@ Vegetative matter not accepted as final vanilla is weighed separately from off-g
 - Amount rule: Weigh matter removed during final inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grading_records`
@@ -783,6 +847,8 @@ Vegetative matter not accepted as final vanilla is weighed separately from off-g
 
 This input is present only for a lot declared as `selected_product_form = cut`.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Conforming graded vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -790,7 +856,7 @@ This input is present only for a lot declared as `selected_product_form = cut`.
 - Amount rule: Measure pod mass charged to the cutter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -800,6 +866,8 @@ This input is present only for a lot declared as `selected_product_form = cut`.
 
 Electricity attributable to the cutting equipment is recorded separately.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -807,7 +875,7 @@ Electricity attributable to the cutting equipment is recorded separately.
 - Amount rule: Meter or calculate from verified equipment load and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -821,6 +889,8 @@ Electricity attributable to the cutting equipment is recorded separately.
 
 Cut vanilla is the measured principal output of this conditional route.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Cut cured vanilla
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -828,7 +898,7 @@ Cut vanilla is the measured principal output of this conditional route.
 - Amount rule: Weigh conforming cut product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -838,6 +908,8 @@ Cut vanilla is the measured principal output of this conditional route.
 
 Captured edible fines sold or internally used as vanilla are recorded as a distinct product output.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Recovered vanilla fines
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -845,7 +917,7 @@ Captured edible fines sold or internally used as vanilla are recorded as a disti
 - Amount rule: Weigh captured saleable fines and record disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -857,6 +929,8 @@ Captured edible fines sold or internally used as vanilla are recorded as a disti
 
 Captured fines that are not saleable or internally reused are recorded as a distinct solid waste; do not duplicate mass reported as recovered product.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Discarded vanilla fines
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -864,7 +938,7 @@ Captured fines that are not saleable or internally reused are recorded as a dist
 - Amount rule: Weigh discarded fines and record treatment or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -880,6 +954,8 @@ Captured fines that are not saleable or internally reused are recorded as a dist
 
 This feed is present only for a lot declared as `selected_product_form = ground_or_powdered`.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Cured vanilla pods for grinding
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -887,7 +963,7 @@ This feed is present only for a lot declared as `selected_product_form = ground_
 - Amount rule: Measure cured vanilla mass charged to the grinder.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -897,6 +973,8 @@ This feed is present only for a lot declared as `selected_product_form = ground_
 
 Grinder, sieve, and dust-control electricity is recorded as one metered electricity exchange.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -904,7 +982,7 @@ Grinder, sieve, and dust-control electricity is recorded as one metered electric
 - Amount rule: Meter or calculate from verified equipment load and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -918,6 +996,8 @@ Grinder, sieve, and dust-control electricity is recorded as one metered electric
 
 Ground or powdered vanilla is weighed after the declared particle-size control.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Ground or powdered cured vanilla
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -925,7 +1005,7 @@ Ground or powdered vanilla is weighed after the declared particle-size control.
 - Amount rule: Weigh conforming ground/powdered output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -935,6 +1015,8 @@ Ground or powdered vanilla is weighed after the declared particle-size control.
 
 Vanilla powder recovered in a dust collector and returned or sold is measured separately as a product output.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Captured vanilla powder dust
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -942,7 +1024,7 @@ Vanilla powder recovered in a dust collector and returned or sold is measured se
 - Amount rule: Weigh collected edible dust and record reuse or sale.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -954,6 +1036,8 @@ Vanilla powder recovered in a dust collector and returned or sold is measured se
 
 Captured powder that is not returned or sold is recorded as a separate solid waste and is not combined with the fugitive air emission.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Discarded captured vanilla powder dust
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -961,7 +1045,7 @@ Captured powder that is not returned or sold is recorded as a separate solid was
 - Amount rule: Weigh discarded captured powder and record treatment or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -973,6 +1057,8 @@ Captured powder that is not returned or sold is recorded as a separate solid was
 
 Only uncaptured airborne particulate crossing the facility boundary is reported here; captured dust is not double counted.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Particulate matter, >10 µm, to air
 - Direction: Output (`output`)
 - Flow type: Elementary flow (`elementary`)
@@ -980,7 +1066,7 @@ Only uncaptured airborne particulate crossing the facility boundary is reported 
 - Amount rule: Measure at the exhaust or calculate from a documented dust-control mass balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_records`
@@ -996,6 +1082,8 @@ Only uncaptured airborne particulate crossing the facility boundary is reported 
 
 This input is present only for a lot declared as `selected_product_form = pulp_and_seeds`.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Conditioned cured vanilla pods for opening
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1003,7 +1091,7 @@ This input is present only for a lot declared as `selected_product_form = pulp_a
 - Amount rule: Measure cured pod mass charged to opening/separation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pod_opening_records`
@@ -1013,6 +1101,8 @@ This input is present only for a lot declared as `selected_product_form = pulp_a
 
 Electricity for mechanical opening and separation is recorded when equipment is used.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1020,7 +1110,7 @@ Electricity for mechanical opening and separation is recorded when equipment is 
 - Amount rule: Meter or calculate from verified equipment load and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pod_opening_records`
@@ -1034,6 +1124,8 @@ Electricity for mechanical opening and separation is recorded when equipment is 
 
 Pulp and seeds are mechanically recovered without solvent and weighed as the principal conditional product.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Vanilla pulp and seeds
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -1041,7 +1133,7 @@ Pulp and seeds are mechanically recovered without solvent and weighed as the pri
 - Amount rule: Weigh conforming pulp-and-seed output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pod_opening_records`
@@ -1051,6 +1143,8 @@ Pulp and seeds are mechanically recovered without solvent and weighed as the pri
 
 Emptied cured pod skins retained for sale or internal vanilla use are a separate product output.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Emptied cured vanilla pod skins
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
@@ -1058,7 +1152,7 @@ Emptied cured pod skins retained for sale or internal vanilla use are a separate
 - Amount rule: Weigh only saleable or internally reused emptied pod skins and document disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pod_opening_records`
@@ -1070,6 +1164,8 @@ Emptied cured pod skins retained for sale or internal vanilla use are a separate
 
 Emptied pod skins not sold or internally reused are recorded as a distinct solid waste; do not duplicate mass reported as a product output.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Discarded emptied vanilla pod skins
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -1077,7 +1173,7 @@ Emptied pod skins not sold or internally reused are recorded as a distinct solid
 - Amount rule: Weigh discarded emptied pod skins and record treatment or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pod_opening_records`
@@ -1093,6 +1189,8 @@ Emptied pod skins not sold or internally reused are recorded as a distinct solid
 
 This input is present only when `selected_product_form = whole`.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Whole cured vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1100,7 +1198,7 @@ This input is present only when `selected_product_form = whole`.
 - Amount rule: Weigh unpackaged conforming whole pods entering the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1110,6 +1208,8 @@ This input is present only when `selected_product_form = whole`.
 
 This input is present only when `selected_product_form = split`; naturally split pods do not pass through the cutting process.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Naturally split cured vanilla pods
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1117,7 +1217,7 @@ This input is present only when `selected_product_form = split`; naturally split
 - Amount rule: Weigh unpackaged conforming naturally split pods entering the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1127,6 +1227,8 @@ This input is present only when `selected_product_form = split`; naturally split
 
 This input is present only when `selected_product_form = cut` and is the output of `cutting`.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Cut cured vanilla
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1134,7 +1236,7 @@ This input is present only when `selected_product_form = cut` and is the output 
 - Amount rule: Weigh unpackaged conforming cut vanilla entering the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1144,6 +1246,8 @@ This input is present only when `selected_product_form = cut` and is the output 
 
 This input is present only when `selected_product_form = ground_or_powdered` and is the output of `grinding`.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Ground vanilla powder
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1151,7 +1255,7 @@ This input is present only when `selected_product_form = ground_or_powdered` and
 - Amount rule: Weigh unpackaged conforming ground vanilla powder entering the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1161,6 +1265,8 @@ This input is present only when `selected_product_form = ground_or_powdered` and
 
 This input is present only when `selected_product_form = pulp_and_seeds` and is the output of `pod_opening`.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Vanilla pulp and seeds
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1168,7 +1274,7 @@ This input is present only when `selected_product_form = pulp_and_seeds` and is 
 - Amount rule: Weigh unpackaged conforming vanilla pulp and seeds entering the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1178,6 +1284,8 @@ This input is present only when `selected_product_form = pulp_and_seeds` and is 
 
 Electricity for filling, sealing, weighing, and labelling is recorded separately.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1185,7 +1293,7 @@ Electricity for filling, sealing, weighing, and labelling is recorded separately
 - Amount rule: Meter or allocate packaging-line electricity by operating time and throughput.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1195,6 +1303,8 @@ Electricity for filling, sealing, weighing, and labelling is recorded separately
 
 Waxed paper is recorded only when it is an actual liner or pod wrap in the declared package configuration.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Waxed paper packaging liner
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1202,7 +1312,7 @@ Waxed paper is recorded only when it is an actual liner or pod wrap in the decla
 - Amount rule: Weigh issued liner material minus returned unused material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1220,6 +1330,8 @@ Waxed paper is recorded only when it is an actual liner or pod wrap in the decla
 
 Tinplate container mass is recorded only for the actual bulk or retail configuration using metal containers.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Tinplate packaging container
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1227,7 +1339,7 @@ Tinplate container mass is recorded only for the actual bulk or retail configura
 - Amount rule: Sum container tare mass from bill of materials or verified unit mass times count.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1245,6 +1357,8 @@ Tinplate container mass is recorded only for the actual bulk or retail configura
 
 Paperboard is recorded only when an actual outer or direct-contact box is used.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Corrugated paperboard packaging box
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1252,7 +1366,7 @@ Paperboard is recorded only when an actual outer or direct-contact box is used.
 - Amount rule: Sum verified unit mass times box count.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1270,6 +1384,8 @@ Paperboard is recorded only when an actual outer or direct-contact box is used.
 
 Polyethylene film or preformed pouch mass is recorded only when used in the declared configuration.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Polyethylene packaging pouch
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1277,7 +1393,7 @@ Polyethylene film or preformed pouch mass is recorded only when used in the decl
 - Amount rule: Sum verified pouch mass times used count plus measured film trim.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1295,6 +1411,8 @@ Polyethylene film or preformed pouch mass is recorded only when used in the decl
 
 Paper labels are recorded as a separate packaging component when used.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Paper package label
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1302,7 +1420,7 @@ Paper labels are recorded as a separate packaging component when used.
 - Amount rule: Sum verified label mass times applied count.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1316,14 +1434,16 @@ Paper labels are recorded as a separate packaging component when used.
 
 This is the net processed-vanilla output at the plant gate; packaging mass is excluded from the reference amount.
 
+Output measurement — Set normalized net product to 1,000 kg from measured gross packed mass minus all packaging-component masses. Source basis — 1,000 kg net processed vanilla.
+
 - Selected flow: Packaged processed vanilla, net product
 - Direction: Output (`output`)
 - Flow type: Product flow (`product`)
 - Flow property / unit: Mass / kg
-- Amount rule: Set normalized net product to 1,000 kg from measured gross packed mass minus all packaging-component masses.
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1335,6 +1455,8 @@ This is the net processed-vanilla output at the plant gate; packaging mass is ex
 
 Waxed-paper trim and damaged liner material not entering a package are weighed separately.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Waste waxed-paper packaging offcuts
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -1342,7 +1464,7 @@ Waxed-paper trim and damaged liner material not entering a package are weighed s
 - Amount rule: Weigh offcuts and record recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1352,6 +1474,8 @@ Waxed-paper trim and damaged liner material not entering a package are weighed s
 
 Paperboard trim and damaged boxes are recorded separately from waxed paper and plastic waste.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Waste corrugated paperboard offcuts
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -1359,7 +1483,7 @@ Paperboard trim and damaged boxes are recorded separately from waxed paper and p
 - Amount rule: Weigh paperboard waste and record recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1369,6 +1493,8 @@ Paperboard trim and damaged boxes are recorded separately from waxed paper and p
 
 Polyethylene trim and rejected pouches are recorded as a distinct plastic-waste flow.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Waste polyethylene packaging film
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -1376,7 +1502,7 @@ Polyethylene trim and rejected pouches are recorded as a distinct plastic-waste 
 - Amount rule: Weigh polyethylene waste and record recovery or disposal route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1392,6 +1518,8 @@ Polyethylene trim and rejected pouches are recorded as a distinct plastic-waste 
 
 Water used to clean food-contact equipment and surfaces is recorded independently from the hot-water killing bath.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Potable process water
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1399,7 +1527,7 @@ Water used to clean food-contact equipment and surfaces is recorded independentl
 - Amount rule: Meter direct sanitation water or allocate a shared meter by documented cleaning event and equipment area.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -1417,6 +1545,8 @@ Water used to clean food-contact equipment and surfaces is recorded independentl
 
 Record sodium hydroxide only when present in the actual cleaning formulation, converted to 100% active NaOH mass.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Sodium hydroxide, 100% active substance
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1424,7 +1554,7 @@ Record sodium hydroxide only when present in the actual cleaning formulation, co
 - Amount rule: Purchased formulation mass × supplier-declared NaOH mass fraction, allocated to the lot.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1434,6 +1564,8 @@ Record sodium hydroxide only when present in the actual cleaning formulation, co
 
 Record peracetic acid only when present in the actual sanitizer, converted to 100% active peracetic-acid mass.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Peracetic acid, 100% active substance
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1441,7 +1573,7 @@ Record peracetic acid only when present in the actual sanitizer, converted to 10
 - Amount rule: Purchased formulation mass × supplier-declared peracetic-acid mass fraction, allocated to the lot.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -1451,6 +1583,8 @@ Record peracetic acid only when present in the actual sanitizer, converted to 10
 
 Electricity for pressure washing, cleaning-in-place pumps, or drying is recorded only when used.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Electricity, low voltage
 - Direction: Input (`input`)
 - Flow type: Product flow (`product`)
@@ -1458,7 +1592,7 @@ Electricity for pressure washing, cleaning-in-place pumps, or drying is recorded
 - Amount rule: Meter or allocate sanitation-equipment electricity by documented operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -1472,6 +1606,8 @@ Electricity for pressure washing, cleaning-in-place pumps, or drying is recorded
 
 Cleaning wastewater is measured separately from the spent killing bath and linked to its treatment or discharge destination.
 
+Source basis — per 1,000 kg net processed vanilla.
+
 - Selected flow: Wastewater from vanilla-processing sanitation
 - Direction: Output (`output`)
 - Flow type: Waste flow (`waste`)
@@ -1479,7 +1615,7 @@ Cleaning wastewater is measured separately from the spent killing bath and linke
 - Amount rule: Meter wastewater or calculate sanitation-water input minus documented evaporation and retained water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net processed vanilla
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -1497,21 +1633,23 @@ Cleaning wastewater is measured separately from the spent killing bath and linke
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `fresh_pod_receiving` | `received_fresh_vanilla_pods`; `accepted_fresh_vanilla_pods`; `rejected_fresh_vanilla_pods`; `vanilla_plant_debris` | weighbridge/scale and inspection log | lot_id; species; origin; harvest_date; received_kg; rejected_kg; debris_kg; rejection_reason; disposition | Calibrated scale and lot inspection | kg | Every received lot | At least 12 consecutive months or all lots for a shorter campaign | Every facility in scope | Sum masses by lot; calculate accepted mass; normalize by net packaged output | Calibration certificate; signed inspection log; lot photos; disposition record |
-| `cp_killing_records` | `hot_water_killing` | `killing_fresh_pod_input`; `killing_hot_water`; `killing_electricity`; `killed_vanilla_pods`; `killing_wastewater`; `killing_water_to_air` | batch sheet, meter, and mass balance | batch_id; pod_input_kg; water_makeup_kg; water_temperature_C_time_series; immersion_min; electricity_kWh; pod_output_kg; wastewater_kg; retained_water_kg | Calibrated scale, water meter, temperature logger, timer, electricity submeter | kg; °C; min; kWh | Every killing batch | Same period as reference product | Every killing unit in scope | Sum batch records; calculate water-to-air by closed mass balance; reject negative residuals | Meter calibration; logger file; operator sign-off; mass-balance closure |
-| `cp_sweating_records` | `sweating_curing` | `sweating_killed_pod_input`; `sweating_electricity`; `sweated_vanilla_pods`; `sweating_spoiled_pods`; `sweating_water_to_air` | lot sheet and environmental logger | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; temperature_C; relative_humidity_percent; duration_h; rejection_reason | Calibrated scales, submeter, temperature/RH logger | kg; kWh; °C; %; h | Every lot and sweating cycle | Same period as reference product | Every sweating room/chamber in scope | Sum energy and masses; time-weight conditions; calculate water loss by mass balance | Calibration; raw logger export; reject log; mass-balance closure |
-| `cp_drying_records` | `staged_drying` | `drying_sweated_pod_input`; `drying_electricity`; `dried_vanilla_pods`; `drying_rejected_pods`; `drying_water_to_air` | lot sheet, meter, and moisture record | lot_id; technology; input_kg; output_kg; reject_kg; electricity_kWh; drying_hours; temperature_C; relative_humidity_percent; moisture_percent; condensate_kg | Calibrated scales, electricity submeter, environmental logger, declared moisture method | kg; kWh; h; °C; % | Every lot and drying stage | Same period as reference product | Every dryer/rack system in scope | Keep passive and controlled stages separate; sum only within declared route; calculate water loss | Calibration; logger export; moisture test; mass-balance closure |
-| `cp_conditioning_records` | `conditioning_equilibration` | `conditioning_dried_pod_input`; `conditioning_electricity`; `conditioned_vanilla_pods`; `conditioning_rejected_pods`; `conditioning_water_to_air` | conditioning lot sheet | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; start_time; end_time; temperature_C; relative_humidity_percent; moisture_percent | Calibrated scales, submeter, environmental logger, moisture test | kg; kWh; h; °C; % | Every conditioning lot | Same period as reference product | Every conditioning room/container in scope | Residence-time weighted conditions; calculate water loss by mass balance | Calibration; logger export; moisture result; inspection record |
-| `cp_grading_records` | `grading_form_selection` | `grading_conditioned_pod_input`; `grading_electricity`; `graded_vanilla_pods`; `saleable_offgrade_vanilla_pods`; `grading_extraneous_matter` | grade and yield record | lot_id; species; form; grade; input_kg; conforming_kg_by_grade; offgrade_kg; extraneous_matter_kg; electricity_kWh; disposition; revenue | Calibrated scale and documented grade inspection | kg; kWh; currency | Every lot | Same period as reference product | Every grading line in scope | Preserve each grade; reconcile input to all outputs | Calibration; test certificates; grade sheet; sales/disposition evidence |
-| `cp_cutting_records` | `cutting` | `cutting_pod_input`; `cutting_electricity`; `cut_vanilla_output`; `cutting_recovered_fines`; `discarded_cutting_fines` | production and equipment log | lot_id; input_kg; output_kg; recovered_fines_kg; discarded_fines_kg; electricity_kWh; particle_or_length_specification; disposition | Calibrated scales and submeter | kg; kWh | Every cut-form lot | Same period as reference product | Every cutter in scope | Reconcile input, cut output, recovered fines, discarded fines, and measured losses | Calibration; batch sheet; product specification; disposition record |
-| `cp_grinding_records` | `grinding` | `grinding_vanilla_input`; `grinding_electricity`; `ground_vanilla_output`; `grinding_captured_dust`; `discarded_grinding_dust`; `grinding_particulate_to_air` | production, meter, and dust-control log | lot_id; input_kg; product_kg; recovered_dust_kg; discarded_dust_kg; exhaust_dust_kg; electricity_kWh; particle_size; disposition | Calibrated scales, submeter, and exhaust measurement or documented dust mass balance | kg; kWh | Every ground/powdered lot | Same period as reference product | Every grinder and dust-control unit in scope | Reconcile product, recovered dust, discarded dust, and air emissions to input | Calibration; batch record; sieve result; dust-control and disposition evidence |
-| `cp_pod_opening_records` | `pod_opening` | `pod_opening_input`; `pod_opening_electricity`; `vanilla_pulp_seeds_output`; `emptied_vanilla_pod_skins`; `discarded_emptied_pod_skins` | production and equipment log | lot_id; input_kg; pulp_seeds_kg; saleable_pod_skins_kg; discarded_pod_skins_kg; electricity_kWh; pod_skin_disposition | Calibrated scales and submeter | kg; kWh | Every pulp-and-seeds lot | Same period as reference product | Every opening/separation unit in scope | Reconcile input to pulp/seeds, saleable pod skins, discarded pod skins, and measured losses | Calibration; batch sheet; disposition record |
-| `cp_packaging_records` | `packaging` | `packaging_whole_pod_input`; `packaging_split_pod_input`; `packaging_cut_vanilla_input`; `packaging_ground_vanilla_input`; `packaging_pulp_seeds_input`; `packaging_electricity`; `packaging_waxed_paper`; `packaging_tinplate_container`; `packaging_paperboard_box`; `packaging_polyethylene_pouch`; `packaging_paper_label`; `packaged_processed_vanilla`; `waste_waxed_paper_offcuts`; `waste_paperboard_offcuts`; `waste_polyethylene_film` | packaging BOM, count, scale, and meter | lot_id; selected_product_form; unpackaged_product_kg; gross_packed_kg; component_id; component_unit_mass_kg; component_count; trim_kg; electricity_kWh; net_product_kg | Verified bill of materials, calibrated scale, count, submeter | kg; count; kWh | Every packaging lot | Same period as reference product | Every packaging line and storage area in scope | Activate exactly one form input and actual components only; sum by material; calculate net product separately | Supplier specification; tare check; calibration; reconciliation |
-| `cp_sanitation_records` | `lot_sanitation` | `sanitation_process_water`; `sanitation_sodium_hydroxide`; `sanitation_peracetic_acid`; `sanitation_electricity`; `sanitation_wastewater` | cleaning event, purchase, formulation, meter, and allocation log | event_id; affected_equipment; water_kg; formulation_name; formulation_kg; active_mass_fraction; electricity_kWh; wastewater_kg; allocation_driver; allocated_share | Meters, issue records, supplier formulation certificate, documented allocation | kg; kWh; fraction | Every cleaning event attributable to covered production | Same period as reference product | All equipment and surfaces used by the covered lot | Convert formulations to active mass; allocate shared events once; reconcile water | Meter calibration; supplier certificate; cleaning sign-off; allocation worksheet |
+| `cp_receiving_records` | `fresh_pod_receiving` | `received_fresh_vanilla_pods`; `accepted_fresh_vanilla_pods`; `rejected_fresh_vanilla_pods`; `vanilla_plant_debris` | weighbridge/scale and inspection log | lot_id; species; origin; harvest_date; received_kg; rejected_kg; debris_kg; rejection_reason; disposition | Calibrated scale and lot inspection. Sum masses by lot; calculate accepted mass; normalize by net packaged output | kg | Every received lot | At least 12 consecutive months or all lots for a shorter campaign | Every facility in scope | per 1000 kg reference flow | Calibration certificate; signed inspection log; lot photos; disposition record |
+| `cp_killing_records` | `hot_water_killing` | `killing_fresh_pod_input`; `killing_hot_water`; `killing_electricity`; `killed_vanilla_pods`; `killing_wastewater`; `killing_water_to_air` | batch sheet, meter, and mass balance | batch_id; pod_input_kg; water_makeup_kg; water_temperature_C_time_series; immersion_min; electricity_kWh; pod_output_kg; wastewater_kg; retained_water_kg | Calibrated scale, water meter, temperature logger, timer, electricity submeter. Sum batch records; calculate water-to-air by closed mass balance; reject negative residuals | kg; °C; min; kWh | Every killing batch | Same period as reference product | Every killing unit in scope | per 1000 kg reference flow | Meter calibration; logger file; operator sign-off; mass-balance closure |
+| `cp_sweating_records` | `sweating_curing` | `sweating_killed_pod_input`; `sweating_electricity`; `sweated_vanilla_pods`; `sweating_spoiled_pods`; `sweating_water_to_air` | lot sheet and environmental logger | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; temperature_C; relative_humidity_percent; duration_h; rejection_reason | Calibrated scales, submeter, temperature/RH logger. Sum energy and masses; time-weight conditions; calculate water loss by mass balance | kg; kWh; °C; %; h | Every lot and sweating cycle | Same period as reference product | Every sweating room/chamber in scope | per 1000 kg reference flow | Calibration; raw logger export; reject log; mass-balance closure |
+| `cp_drying_records` | `staged_drying` | `drying_sweated_pod_input`; `drying_electricity`; `dried_vanilla_pods`; `drying_rejected_pods`; `drying_water_to_air` | lot sheet, meter, and moisture record | lot_id; technology; input_kg; output_kg; reject_kg; electricity_kWh; drying_hours; temperature_C; relative_humidity_percent; moisture_percent; condensate_kg | Calibrated scales, electricity submeter, environmental logger, declared moisture method. Keep passive and controlled stages separate; sum only within declared route; calculate water loss | kg; kWh; h; °C; % | Every lot and drying stage | Same period as reference product | Every dryer/rack system in scope | per 1000 kg reference flow | Calibration; logger export; moisture test; mass-balance closure |
+| `cp_conditioning_records` | `conditioning_equilibration` | `conditioning_dried_pod_input`; `conditioning_electricity`; `conditioned_vanilla_pods`; `conditioning_rejected_pods`; `conditioning_water_to_air` | conditioning lot sheet | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; start_time; end_time; temperature_C; relative_humidity_percent; moisture_percent | Calibrated scales, submeter, environmental logger, moisture test. Residence-time weighted conditions; calculate water loss by mass balance | kg; kWh; h; °C; % | Every conditioning lot | Same period as reference product | Every conditioning room/container in scope | per 1000 kg reference flow | Calibration; logger export; moisture result; inspection record |
+| `cp_grading_records` | `grading_form_selection` | `grading_conditioned_pod_input`; `grading_electricity`; `graded_vanilla_pods`; `saleable_offgrade_vanilla_pods`; `grading_extraneous_matter` | grade and yield record | lot_id; species; form; grade; input_kg; conforming_kg_by_grade; offgrade_kg; extraneous_matter_kg; electricity_kWh; disposition; revenue | Calibrated scale and documented grade inspection. Preserve each grade; reconcile input to all outputs | kg; kWh; currency | Every lot | Same period as reference product | Every grading line in scope | per 1000 kg reference flow | Calibration; test certificates; grade sheet; sales/disposition evidence |
+| `cp_cutting_records` | `cutting` | `cutting_pod_input`; `cutting_electricity`; `cut_vanilla_output`; `cutting_recovered_fines`; `discarded_cutting_fines` | production and equipment log | lot_id; input_kg; output_kg; recovered_fines_kg; discarded_fines_kg; electricity_kWh; particle_or_length_specification; disposition | Calibrated scales and submeter. Reconcile input, cut output, recovered fines, discarded fines, and measured losses | kg; kWh | Every cut-form lot | Same period as reference product | Every cutter in scope | per 1000 kg reference flow | Calibration; batch sheet; product specification; disposition record |
+| `cp_grinding_records` | `grinding` | `grinding_vanilla_input`; `grinding_electricity`; `ground_vanilla_output`; `grinding_captured_dust`; `discarded_grinding_dust`; `grinding_particulate_to_air` | production, meter, and dust-control log | lot_id; input_kg; product_kg; recovered_dust_kg; discarded_dust_kg; exhaust_dust_kg; electricity_kWh; particle_size; disposition | Calibrated scales, submeter, and exhaust measurement or documented dust mass balance. Reconcile product, recovered dust, discarded dust, and air emissions to input | kg; kWh | Every ground/powdered lot | Same period as reference product | Every grinder and dust-control unit in scope | per 1000 kg reference flow | Calibration; batch record; sieve result; dust-control and disposition evidence |
+| `cp_pod_opening_records` | `pod_opening` | `pod_opening_input`; `pod_opening_electricity`; `vanilla_pulp_seeds_output`; `emptied_vanilla_pod_skins`; `discarded_emptied_pod_skins` | production and equipment log | lot_id; input_kg; pulp_seeds_kg; saleable_pod_skins_kg; discarded_pod_skins_kg; electricity_kWh; pod_skin_disposition | Calibrated scales and submeter. Reconcile input to pulp/seeds, saleable pod skins, discarded pod skins, and measured losses | kg; kWh | Every pulp-and-seeds lot | Same period as reference product | Every opening/separation unit in scope | per 1000 kg reference flow | Calibration; batch sheet; disposition record |
+| `cp_packaging_records` | `packaging` | `packaging_whole_pod_input`; `packaging_split_pod_input`; `packaging_cut_vanilla_input`; `packaging_ground_vanilla_input`; `packaging_pulp_seeds_input`; `packaging_electricity`; `packaging_waxed_paper`; `packaging_tinplate_container`; `packaging_paperboard_box`; `packaging_polyethylene_pouch`; `packaging_paper_label`; `packaged_processed_vanilla`; `waste_waxed_paper_offcuts`; `waste_paperboard_offcuts`; `waste_polyethylene_film` | packaging BOM, count, scale, and meter | lot_id; selected_product_form; unpackaged_product_kg; gross_packed_kg; component_id; component_unit_mass_kg; component_count; trim_kg; electricity_kWh; net_product_kg | Verified bill of materials, calibrated scale, count, submeter. Activate exactly one form input and actual components only; sum by material; calculate net product separately | kg; count; kWh | Every packaging lot | Same period as reference product | Every packaging line and storage area in scope | per 1000 kg reference flow | Supplier specification; tare check; calibration; reconciliation |
+| `cp_sanitation_records` | `lot_sanitation` | `sanitation_process_water`; `sanitation_sodium_hydroxide`; `sanitation_peracetic_acid`; `sanitation_electricity`; `sanitation_wastewater` | cleaning event, purchase, formulation, meter, and allocation log | event_id; affected_equipment; water_kg; formulation_name; formulation_kg; active_mass_fraction; electricity_kWh; wastewater_kg; allocation_driver; allocated_share | Meters, issue records, supplier formulation certificate, documented allocation. Convert formulations to active mass; allocate shared events once; reconcile water | kg; kWh; fraction | Every cleaning event attributable to covered production | Same period as reference product | All equipment and surfaces used by the covered lot | per 1000 kg reference flow | Meter calibration; supplier certificate; cleaning sign-off; allocation worksheet |
 | `cp_quality_records` | `grading_form_selection` | final product identity and conformance | laboratory and inspection record | lot_id; species; selected_product_form; class_grade; moisture_percent_wet_basis; vanillin_g_per_100g_when_claimed; extraneous_matter_percent; live_insect_count; method; laboratory | Representative sampling and cited/declared analytical method | % w/w; g/100 g; count | Every finished lot or justified sampling plan | Same period as reference product | Every finished-product lot and laboratory in scope | No averaging across species/form/grade cells; link result to packaged lot | Laboratory report; chain of custody; method version; sample plan |
 
 ### Calculation Rules

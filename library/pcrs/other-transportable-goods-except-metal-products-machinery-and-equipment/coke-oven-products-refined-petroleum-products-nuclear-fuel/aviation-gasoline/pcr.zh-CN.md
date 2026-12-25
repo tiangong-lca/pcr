@@ -35,11 +35,11 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 | How much | 1 kg |
 | How well | 符合所声明的适用航空汽油规范和牌号，并保留批次放行证据 |
 | How long or cycle | 一个有代表性的报告期，由已放行生产批次归一化 |
-| reference_flow_link | aviation_gasoline_output |
+| reference_flow_link | `aviation_gasoline_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 航空汽油 `60324705-7a75-4213-82e6-30e7b9a24bc9` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：投入已放行批次的组分实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_components`
@@ -124,7 +124,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：注入已放行批次的添加剂实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_components`
@@ -147,7 +147,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：可归属于调合与放行过程的分表计量或发票核对电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_utilities`
@@ -170,7 +170,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：可归属于已放行航空汽油批次的实测或分配用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_utilities`
@@ -196,12 +196,14 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 
 参考产品只有在所声明批次规范和牌号经验证后才放行。归一化数量来自已放行批次质量，而非容器名义容量。
 
+产出计量　报告期已放行航空汽油质量除以报告期已放行航空汽油质量。
+
 - 选定流：航空汽油 `60324705-7a75-4213-82e6-30e7b9a24bc9`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：报告期已放行航空汽油质量除以报告期已放行航空汽油质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_product_release`
@@ -218,7 +220,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：送往各废物处理路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rework`
@@ -241,7 +243,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：送往处理的实测废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rework`
@@ -266,7 +268,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：监测释放量，或使用实际吞吐量、物料性质、设备、控制和运行条件进行场址特定工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -290,13 +292,15 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 
 记录符合规范并已放行的航空汽油转入储存与装载阶段。这是前景内部连接，不作为另一个产品系统递归展开。
 
+原始记录基准　每 1 kg 在厂界装载的航空汽油。
+
 - 选定流：航空汽油 `60324705-7a75-4213-82e6-30e7b9a24bc9`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入已放行产品储存的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在厂界装载的航空汽油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_loading_throughput`
 - 来源：`epa-ap42-5-2`
@@ -313,13 +317,15 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 
 记录可归属于已放行航空汽油的储罐循环、泵送、仪表、蒸气控制和装载计量电力。
 
+原始记录基准　每 1 kg 在厂界装载的航空汽油。
+
 - 选定流：场址选择的电力供应产品流
 - 流属性/单位：Energy / kWh
 - 数量规则：可归属于储存和装载的分表计量或发票核对电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在厂界装载的航空汽油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_loading_utilities`
 - 来源：`eu-pef-2021-2279`
@@ -349,7 +355,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 - 数量规则：厂界装载交接质量归一化至 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 在厂界装载的航空汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_loading_throughput`
@@ -361,13 +367,15 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 
 记录送往处理的残油、受污染排水和未回收装载泄漏。返回返工的回收物料应单独记录。
 
+原始记录基准　每 1 kg 在厂界装载的航空汽油。
+
 - 选定流：与实际物料和处理路线匹配的场址废物流
 - 流属性/单位：Mass / kg
 - 数量规则：储存和装载环节送往处理的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在厂界装载的航空汽油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_loading_losses`
 - 来源：`epa-ap42-5-2`
@@ -386,13 +394,15 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 
 采用监测或场址特定工程方法记录呼吸、工作、静置、装载和逸散损失。使用工程方法时保留吞吐量、温度、蒸气压、装载方式、蒸气控制收集效率、控制效率和停机时间等输入。
 
+原始记录基准　每 1 kg 在厂界装载的航空汽油。
+
 - 选定流：场址为向空气释放的物质选择的基本流
 - 流属性/单位：Mass / kg
 - 数量规则：储存和装载的监测释放量或场址特定工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在厂界装载的航空汽油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_loading_losses`
 - 来源：`epa-ap42-5-2`
@@ -420,14 +430,14 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_components` | `blending_release` | `base_blend_components`; `grade_specific_additives` | 批次票据、储罐液位、质量流量计、配方单、供应商记录 | batch_id; component_id; supplier_or_on_site_source; mass; unit; additive_function; specification; grade; lead_content; oxygenate_status; timestamp | 将投料质量与配方和批次记录核对 | kg | 每批次 | 完整报告期 | 范围内全部调合线 | 汇总已接受投料并按已放行产品质量归一化 | 经校准的仪表或液位记录；签署配方；供应商批次可追溯性 |
-| `cp_blending_utilities` | `blending_release` | `blending_electricity`; `blending_water` | 分表、发票、实验室和清洗日志 | meter_id; opening; closing; unit; timestamp; process_scope; allocation_driver | 优先直接分表，否则采用有文件记录的细分或因果分配 | kWh; kg | 连续或每账单期 | 完整报告期 | 范围内全部调合、检测和清洗作业 | 扣除无关负荷，汇总后按已放行产品质量归一化 | 仪表校准；发票核对；分配工作表 |
+| `cp_batch_components` | `blending_release` | `base_blend_components`; `grade_specific_additives` | 批次票据、储罐液位、质量流量计、配方单、供应商记录 | batch_id; component_id; supplier_or_on_site_source; mass; unit; additive_function; specification; grade; lead_content; oxygenate_status; timestamp | 将投料质量与配方和批次记录核对。汇总已接受投料并按已放行产品质量归一化 | kg | 每批次 | 完整报告期 | 范围内全部调合线 | 每 1 kg 参考流 | 经校准的仪表或液位记录；签署配方；供应商批次可追溯性 |
+| `cp_blending_utilities` | `blending_release` | `blending_electricity`; `blending_water` | 分表、发票、实验室和清洗日志 | meter_id; opening; closing; unit; timestamp; process_scope; allocation_driver | 优先直接分表，否则采用有文件记录的细分或因果分配。扣除无关负荷，汇总后按已放行产品质量归一化 | kWh; kg | 连续或每账单期 | 完整报告期 | 范围内全部调合、检测和清洗作业 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表 |
 | `cp_finished_product_release` | `blending_release` | `aviation_gasoline_output` | 批次放行证书和交接或储罐质量记录 | batch_id; released_mass; unit; specification; edition; grade; lead_status; lead_content; oxygenate_status; test_results; release_decision; timestamp | 验证规范和牌号身份，仅汇总已放行产品 | kg | 每个已放行批次 | 完整报告期 | 范围内全部已放行批次 | 汇总已放行质量；不合格和返工批次单独保留 | 签署证书；实验室认可或 QA 记录；经校准质量测量或密度-体积测量 |
-| `cp_waste_and_rework` | `blending_release` | `off_spec_and_spill_waste`; `blending_wastewater` | 废物联单、泄漏日志、废水表、返工票据 | event_or_batch_id; material_identity; mass_or_volume; density; destination; treatment_route; rework_status; timestamp | 测量每个出口并与批次质量平衡核对 | kg | 每次事件及每月核对 | 完整报告期 | 全部调合相关废物和废水 | 按物料及路线汇总；用实测密度换算体积 | 联单或仪表；事件记录；处理回执；质量平衡核对 |
-| `cp_direct_air_emissions` | `blending_release` | `blending_air_emissions` | 监测结果、泄漏检测、吞吐量和工程计算输入 | source_id; substance; measured_concentration_or_factor; throughput; vapor_pressure; temperature; control_status; collection_efficiency; control_efficiency; downtime; result_mass; method | 优先直接监测，否则采用场址特定并有文件记录的工程计算 | kg | 按监测计划并覆盖每次物料事件 | 完整报告期 | 范围内全部通风口、泄漏、置换蒸气和溢漏 | 按具名物质汇总并按已放行产品质量归一化 | 方法引用；仪器 QA；输入记录；计算工作簿 |
-| `cp_storage_loading_throughput` | `storage_loading` | `released_product_to_storage`; `plant_gate_aviation_gasoline` | 储罐库存、转移仪表、交接和批次记录 | tank_id; batch_id; opening_mass; receipts; loaded_mass; closing_mass; density; temperature; timestamp | 核对储存库存变化和交接转移 | kg | 每次转移并每月核对 | 完整报告期 | 范围内全部已放行产品储罐和装载台 | 按罐和批次进行质量平衡；按厂界装载质量归一化 | 经校准转移仪表；液位记录；交接文件；核对签字 |
-| `cp_storage_loading_utilities` | `storage_loading` | `storage_loading_electricity` | 分表和发票记录 | meter_id; opening; closing; unit; timestamp; equipment_scope; allocation_driver | 优先直接分表，否则采用有文件记录的因果分配 | kWh | 连续或每账单期 | 完整报告期 | 范围内储罐、泵、蒸气控制和装载设备 | 汇总可归属用量并按装载质量归一化 | 仪表校准；发票核对；分配工作表 |
-| `cp_storage_loading_losses` | `storage_loading` | `storage_loading_waste`; `storage_loading_air_emissions` | 储罐和装载日志、泄漏记录、蒸气控制日志、监测和计算输入 | tank_or_rack_id; substance_or_material; throughput; temperature; vapor_pressure; loading_method; control_status; collection_efficiency; control_efficiency; downtime; waste_mass; emission_mass; timestamp | 采用监测或场址特定储存装载计算并进行物料核对 | kg | 可得时每次装载事件并每月核对 | 完整报告期 | 范围内全部储罐和装载台 | 按物质或废物路线汇总并按装载质量归一化 | 控制装置记录；检查日志；事件记录；方法和计算工作簿 |
+| `cp_waste_and_rework` | `blending_release` | `off_spec_and_spill_waste`; `blending_wastewater` | 废物联单、泄漏日志、废水表、返工票据 | event_or_batch_id; material_identity; mass_or_volume; density; destination; treatment_route; rework_status; timestamp | 测量每个出口并与批次质量平衡核对。按物料及路线汇总；用实测密度换算体积 | kg | 每次事件及每月核对 | 完整报告期 | 全部调合相关废物和废水 | 每 1 kg 参考流 | 联单或仪表；事件记录；处理回执；质量平衡核对 |
+| `cp_direct_air_emissions` | `blending_release` | `blending_air_emissions` | 监测结果、泄漏检测、吞吐量和工程计算输入 | source_id; substance; measured_concentration_or_factor; throughput; vapor_pressure; temperature; control_status; collection_efficiency; control_efficiency; downtime; result_mass; method | 优先直接监测，否则采用场址特定并有文件记录的工程计算。按具名物质汇总并按已放行产品质量归一化 | kg | 按监测计划并覆盖每次物料事件 | 完整报告期 | 范围内全部通风口、泄漏、置换蒸气和溢漏 | 每 1 kg 参考流 | 方法引用；仪器 QA；输入记录；计算工作簿 |
+| `cp_storage_loading_throughput` | `storage_loading` | `released_product_to_storage`; `plant_gate_aviation_gasoline` | 储罐库存、转移仪表、交接和批次记录 | tank_id; batch_id; opening_mass; receipts; loaded_mass; closing_mass; density; temperature; timestamp | 核对储存库存变化和交接转移。按罐和批次进行质量平衡；按厂界装载质量归一化 | kg | 每次转移并每月核对 | 完整报告期 | 范围内全部已放行产品储罐和装载台 | 每 1 kg 参考流 | 经校准转移仪表；液位记录；交接文件；核对签字 |
+| `cp_storage_loading_utilities` | `storage_loading` | `storage_loading_electricity` | 分表和发票记录 | meter_id; opening; closing; unit; timestamp; equipment_scope; allocation_driver | 优先直接分表，否则采用有文件记录的因果分配。汇总可归属用量并按装载质量归一化 | kWh | 连续或每账单期 | 完整报告期 | 范围内储罐、泵、蒸气控制和装载设备 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表 |
+| `cp_storage_loading_losses` | `storage_loading` | `storage_loading_waste`; `storage_loading_air_emissions` | 储罐和装载日志、泄漏记录、蒸气控制日志、监测和计算输入 | tank_or_rack_id; substance_or_material; throughput; temperature; vapor_pressure; loading_method; control_status; collection_efficiency; control_efficiency; downtime; waste_mass; emission_mass; timestamp | 采用监测或场址特定储存装载计算并进行物料核对。按物质或废物路线汇总并按装载质量归一化 | kg | 可得时每次装载事件并每月核对 | 完整报告期 | 范围内全部储罐和装载台 | 每 1 kg 参考流 | 控制装置记录；检查日志；事件记录；方法和计算工作簿 |
 
 ### 计算规则
 
@@ -438,6 +448,7 @@ Jet A、Jet A-1、其他煤油型涡轮燃料、汽油型喷气燃料、车用�
 | `calc_batch_mass_balance` | 调合和储存阶段 | 期初库存 + 接收 + 转入 = 期末库存 + 放行或装载产品 + 转出 + 返工 + 废物 + 废水含产品 + 直接损失；调查并披露残余不平衡 | 库存、吞吐、返工、废物、废水、泄漏和排放记录 | 已核对质量平衡及残差 | `eu-pef-2021-2279` |
 | `calc_direct_air_release` | 调合、储存和装载排放 | 有实测质量时优先使用；否则采用有文件记录的工程方法，并使用实际液体性质、吞吐量、设备、装载方式、控制收集效率、控制效率和停机时间 | 监测数据或设施特定方法输入 | 每种具名释放物质的 kg | `epa-ap42-5-1`; `epa-ap42-5-2` |
 | `calc_shared_operation_allocation` | 共用公用工程和直接排放 | 优先细分；不可行时，分配量 = 共用量 × 有文件记录的因果物理驱动占比；只有在说明理由并进行敏感性分析时才使用其他关系 | 共用量；驱动总量；产品驱动量；分配理由 | 分配给航空汽油的数量 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

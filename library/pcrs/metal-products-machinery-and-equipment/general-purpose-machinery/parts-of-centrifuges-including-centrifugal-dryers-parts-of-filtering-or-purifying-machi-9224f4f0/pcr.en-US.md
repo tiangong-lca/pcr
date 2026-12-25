@@ -33,11 +33,11 @@ Complete centrifuges, complete filtering or purifying machines, undedicated fast
 | How much | 1 kg net mass of finished part, excluding shipment packaging. |
 | How well | Conforms to the declared drawing/specification, material grade, dimensions, surface condition and applicable balance, cleanliness, leak or performance criteria. |
 | How long or cycle | One production lot delivered at the factory gate; no service-life equivalence is asserted. |
-| reference_flow_link | The functional unit is realized by 1 kg of the finished reference product output. |
+| reference_flow_link | `finished_machinery_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished centrifuge or filtering/purifying machinery part |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Complete centrifuges, complete filtering or purifying machines, undedicated fast
 | Required qualifiers | part type and intended machine/application; drawing or specification revision; material grade and composition; net finished mass and principal dimensions; applicable pressure, temperature and chemical-compatibility rating; surface treatment or coating; applicable balance, cleanliness, leak or filtration-performance test; manufacturing site and geography; recycled-content claim and accounting method; shipment packaging configuration; production period |
 
 When constructing a foreground data package, every required qualifier must be declared in metadata, process notes, reference-flow comment, product description or an equivalent field.
+
+Product and gate — The functional unit is realized by 1 kg of the finished reference product output.
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Net issued mass by grade, less documented return to stores.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -119,7 +121,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Net issued plate mass by grade, less documented return to stores.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -134,7 +136,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Net issued sheet mass by alloy, less documented return to stores.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -149,7 +151,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Dry resin charged, net of documented clean regrind returned within the process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -164,7 +166,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Purchased or tank make-up mass consumed; state concentration for diluted fluid.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -179,7 +181,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -194,7 +196,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Metered or batch-charge water entering the process, converted under `water_mass`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -219,7 +221,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Weighed net ferrous scrap transferred to waste management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -234,7 +236,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Weighed net aluminium scrap transferred to waste management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -249,7 +251,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Net spent cutting oil transferred to waste management; disclose water fraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -264,7 +266,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Metered or tank-derived wastewater crossing to treatment, net of verified recirculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_part_fabrication`
@@ -281,7 +283,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Measured or calculated direct release after controls; exclude captured dust waste.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_part_fabrication`
@@ -302,7 +304,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Wire issue or feeder consumption net of documented unused return.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joining_assembly`
@@ -317,7 +319,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Delivered-cylinder or bulk-meter volume at declared reference conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joining_assembly`
@@ -332,7 +334,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Supplier delivery or cylinder mass difference allocated to the welded lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joining_assembly`
@@ -347,7 +349,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joining_assembly`
@@ -380,7 +382,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Solution mass times declared active fraction, unless modeled as supplied solution.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment`
@@ -395,7 +397,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Solution mass times declared active fraction, unless modeled as supplied solution.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment`
@@ -410,7 +412,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Metered make-up and rinse water, net of verified closed-loop recirculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment`
@@ -425,7 +427,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment`
@@ -440,7 +442,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Metered delivered volume at declared reference conditions for in-scope heating.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment`
@@ -465,7 +467,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Metered or tank-derived discharge to treatment, net of reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment`
@@ -480,7 +482,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Wet mass transferred to waste management; declare dry solids and metal content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment`
@@ -497,7 +499,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Metered fuel times disclosed carbon-content/emission and oxidation factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment`
@@ -518,7 +520,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Sub-metered or causally allocated electricity, converted under `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_testing_packaging`
@@ -533,7 +535,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Net box mass times boxes used, allocated over conforming shipment mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_testing_packaging`
@@ -548,7 +550,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Net film consumed for shipped conforming parts.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_testing_packaging`
@@ -563,7 +565,7 @@ Record this atomic exchange only when it crosses the declared foreground process
 - Amount rule: Pallet mass divided by declared uses and conforming product mass carried.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_testing_packaging`
@@ -581,12 +583,14 @@ Record this atomic exchange only when it crosses the declared foreground process
 
 Record this atomic exchange only when it crosses the declared foreground process boundary.
 
+Output measurement — Fixed at 1 kg net conforming output after rejection and rework, excluding packaging.
+
 - Selected flow: Finished centrifuge or filtering/purifying machinery part
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed at 1 kg net conforming output after rejection and rework, excluding packaging.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1 kg finished machinery part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_final_testing_packaging`
@@ -608,14 +612,16 @@ Record this atomic exchange only when it crosses the declared foreground process
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_part_fabrication` | `part_fabrication` | listed inputs, wastes and particulate | issue/return, meter, waste and emission records | material/grade, issued/returned mass, meter readings, allocation driver, waste mass, emission method, output mass | Reconcile ERP/store records, meters, waste manifests and control records to lots. | kg; MJ | lot or monthly | 12 representative months or full campaign | all in-scope fabrication equipment | Sum net exchanges and divide by conforming output; prevent recirculation double count. | invoices, issue slips, calibration, waste tickets and reconciliation |
-| `cp_joining_assembly` | `joining_assembly` | wire, gases and electricity | feeder, cylinder, bulk-gas and electricity records | wire issue/return, gas quantity/conditions, meter, weld lot, output | Collect by batch or allocate reconciled totals using weld time or length. | kg; m3; MJ | joining lot or monthly | same period as reference product | all in-scope joining cells | Net consumption divided by conforming output for route lots. | feeder, supplier, gas and electricity records |
-| `cp_surface_treatment` | `surface_treatment` | chemicals, water, energy, wastewater, sludge and CO2 | bath, meter, discharge and waste records | product mass/concentration, meter readings, discharge, sludge, factor, treated output | Reconcile bath logs and utilities with wastewater/sludge transfers and treated output. | kg; m3; MJ | bath campaign or monthly | same period including bath dumps | in-scope treatment and wastewater equipment | Direct assignment or causal treatment-area/bath-loading driver; calculate active chemical and CO2. | bath analysis, calibration, manifests and factor record |
-| `cp_final_testing_packaging` | `final_testing_packaging` | final electricity, packaging and reference output | test, meter, BOM, scale and shipment records | accepted/rejected mass, meter, package mass/count, reuse, test, shipment | Reconcile accepted output to disposition and packaging issued. | kg; MJ | lot or shipment | same period | final test and packing area | Normalize to 1 kg net conforming output; exclude packaging from output mass. | scales, meters, acceptance and shipment records |
+| `cp_part_fabrication` | `part_fabrication` | listed inputs, wastes and particulate | issue/return, meter, waste and emission records | material/grade, issued/returned mass, meter readings, allocation driver, waste mass, emission method, output mass | Reconcile ERP/store records, meters, waste manifests and control records to lots. Sum net exchanges and divide by conforming output; prevent recirculation double count. | kg; MJ | lot or monthly | 12 representative months or full campaign | all in-scope fabrication equipment | per 1 kg reference flow | invoices, issue slips, calibration, waste tickets and reconciliation |
+| `cp_joining_assembly` | `joining_assembly` | wire, gases and electricity | feeder, cylinder, bulk-gas and electricity records | wire issue/return, gas quantity/conditions, meter, weld lot, output | Collect by batch or allocate reconciled totals using weld time or length. Net consumption divided by conforming output for route lots. | kg; m3; MJ | joining lot or monthly | same period as reference product | all in-scope joining cells | per 1 kg reference flow | feeder, supplier, gas and electricity records |
+| `cp_surface_treatment` | `surface_treatment` | chemicals, water, energy, wastewater, sludge and CO2 | bath, meter, discharge and waste records | product mass/concentration, meter readings, discharge, sludge, factor, treated output | Reconcile bath logs and utilities with wastewater/sludge transfers and treated output. Direct assignment or causal treatment-area/bath-loading driver; calculate active chemical and CO2. | kg; m3; MJ | bath campaign or monthly | same period including bath dumps | in-scope treatment and wastewater equipment | per 1 kg reference flow | bath analysis, calibration, manifests and factor record |
+| `cp_final_testing_packaging` | `final_testing_packaging` | final electricity, packaging and reference output | test, meter, BOM, scale and shipment records | accepted/rejected mass, meter, package mass/count, reuse, test, shipment | Reconcile accepted output to disposition and packaging issued. Normalize to 1 kg net conforming output; exclude packaging from output mass. | kg; MJ | lot or shipment | same period | final test and packing area | per 1 kg reference flow | scales, meters, acceptance and shipment records |
 
 ### Calculation Rules
 

@@ -38,11 +38,11 @@ The scope excludes fresh unprocessed peppers, products of *Piper nigrum*, sauces
 | How much | 1 kg net product, excluding packaging mass |
 | How well | Conforming to the declared moisture basis, particle form and size, stalk/seed/placenta inclusion, treatment status, ingredient formula and packaging specification |
 | How long or cycle | One finished production lot at the reporting-facility plant gate; any foreground storage duration is declared |
-| reference_flow_link | The reference amount is the net mass of the verified CPC 23922 product flow after all included processing and before distribution |
+| reference_flow_link | `processed_dry_chillies_and_peppers_reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Chillies and peppers, dry (Capsicum spp., Pimenta), processed `fa9bf702-43d4-414e-a2da-0dad135e5df7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,10 @@ The scope excludes fresh unprocessed peppers, products of *Piper nigrum*, sauces
 | Required qualifiers | scientific species; cultivar or trade type; chilli, paprika or allspice designation; incoming fresh or dried state; incoming and product moisture result with basis; drying technology and whether on site; microbial-reduction method or none; stalk, seed and placenta inclusion; whole, cut, broken, cracked, crushed, flaked, ground or powdered form; declared particle-size specification; each added ingredient or none; packaging configuration; storage condition and duration; geography; reporting period; plant-gate location |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, product description or an equivalent package field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The reference amount is the net mass of the verified CPC 23922 product flow after all included processing and before distribution
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -119,7 +123,7 @@ Fresh ripe fruit of Capsicum annuum is one botanically explicit incoming feedsto
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -133,7 +137,7 @@ Dried fruit of Capsicum annuum is one botanically explicit incoming feedstock ca
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -147,7 +151,7 @@ Fresh ripe fruit of Capsicum frutescens is one botanically explicit incoming fee
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -161,7 +165,7 @@ Dried fruit of Capsicum frutescens is one botanically explicit incoming feedstoc
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -175,7 +179,7 @@ Fresh ripe fruit of Capsicum chinense is one botanically explicit incoming feeds
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -189,7 +193,7 @@ Dried fruit of Capsicum chinense is one botanically explicit incoming feedstock 
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -203,7 +207,7 @@ Fresh berries of Pimenta dioica is one botanically explicit incoming feedstock c
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -217,7 +221,7 @@ Dried berries of Pimenta dioica is one botanically explicit incoming feedstock c
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -231,7 +235,7 @@ Fresh berries of Pimenta racemosa var. racemosa is one botanically explicit inco
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -245,7 +249,7 @@ Dried berries of Pimenta racemosa var. racemosa is one botanically explicit inco
 - Amount rule: Record the weighed received mass for this species and incoming state; do not combine it with another species, cultivar group or moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_mass`
@@ -259,7 +263,7 @@ Electricity, facility supply is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electricity, facility supply attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utility_records`
@@ -277,7 +281,7 @@ Mouldy Capsicum fruit is recorded as one separately managed waste stream only wh
 - Amount rule: Record the weighed or mass-balance quantity of Mouldy Capsicum fruit; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_sorting_residues`
@@ -291,7 +295,7 @@ Mouldy Pimenta berries is recorded as one separately managed waste stream only w
 - Amount rule: Record the weighed or mass-balance quantity of Mouldy Pimenta berries; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_sorting_residues`
@@ -305,7 +309,7 @@ Foreign plant debris from pepper sorting is recorded as one separately managed w
 - Amount rule: Record the weighed or mass-balance quantity of Foreign plant debris from pepper sorting; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_sorting_residues`
@@ -319,7 +323,7 @@ Stones from pepper sorting is recorded as one separately managed waste stream on
 - Amount rule: Record the weighed or mass-balance quantity of Stones from pepper sorting; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_sorting_residues`
@@ -333,7 +337,7 @@ Ferrous metal pieces from pepper sorting is recorded as one separately managed w
 - Amount rule: Record the weighed or mass-balance quantity of Ferrous metal pieces from pepper sorting; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_sorting_residues`
@@ -353,7 +357,7 @@ Process water for pepper washing is a single process input. Record it only for e
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Process water for pepper washing attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water_records`
@@ -367,7 +371,7 @@ Electricity, facility supply is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electricity, facility supply attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_utility_records`
@@ -381,7 +385,7 @@ Steam, purchased is a single process input. Record it only for equipment or oper
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Steam, purchased attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_utility_records`
@@ -395,7 +399,7 @@ Hot water, purchased is a single process input. Record it only for equipment or 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Hot water, purchased attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_utility_records`
@@ -409,7 +413,7 @@ Sodium hypochlorite is a single process input. Record it only for equipment or o
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Sodium hypochlorite attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_chemical_records`
@@ -423,7 +427,7 @@ Peracetic acid is a single process input. Record it only for equipment or operat
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Peracetic acid attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_chemical_records`
@@ -441,7 +445,7 @@ Capsicum stalks is recorded as a co-product only when it leaves the process with
 - Amount rule: Record the separately weighed mass of Capsicum stalks sold or transferred as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_material_balance`
@@ -455,7 +459,7 @@ Capsicum seeds is recorded as a co-product only when it leaves the process with 
 - Amount rule: Record the separately weighed mass of Capsicum seeds sold or transferred as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_material_balance`
@@ -471,7 +475,7 @@ Discarded Capsicum stalks is recorded as one separately managed waste stream onl
 - Amount rule: Record the weighed or mass-balance quantity of Discarded Capsicum stalks; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_material_balance`
@@ -485,7 +489,7 @@ Discarded Capsicum seeds is recorded as one separately managed waste stream only
 - Amount rule: Record the weighed or mass-balance quantity of Discarded Capsicum seeds; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_material_balance`
@@ -499,7 +503,7 @@ Damaged pepper fruit tissue is recorded as one separately managed waste stream o
 - Amount rule: Record the weighed or mass-balance quantity of Damaged pepper fruit tissue; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_material_balance`
@@ -513,7 +517,7 @@ Wastewater from pepper washing is recorded as one separately managed waste strea
 - Amount rule: Record the weighed or mass-balance quantity of Wastewater from pepper washing; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_wastewater_records`
@@ -533,7 +537,7 @@ Electricity, facility supply is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electricity, facility supply attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_utility_records`
@@ -547,7 +551,7 @@ Steam, purchased is a single process input. Record it only for equipment or oper
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Steam, purchased attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_utility_records`
@@ -561,7 +565,7 @@ Hot water, purchased is a single process input. Record it only for equipment or 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Hot water, purchased attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_utility_records`
@@ -579,7 +583,7 @@ Over-dried pepper material is recorded as one separately managed waste stream on
 - Amount rule: Record the weighed or mass-balance quantity of Over-dried pepper material; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_material_balance`
@@ -595,7 +599,7 @@ Water vapour to air is one direct elementary emission. Record it only when the d
 - Amount rule: Calculate the water mass removed from measured incoming and outgoing mass and moisture data, reconciled with rejects; do not infer it from an assumed moisture content.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_material_balance`
@@ -609,7 +613,7 @@ Pepper particulate dust to air is one direct elementary emission. Record it only
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_air_emission_records`
@@ -629,7 +633,7 @@ Electricity, facility supply is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electricity, facility supply attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_treatment_records`
@@ -643,7 +647,7 @@ Steam, purchased is a single process input. Record it only for equipment or oper
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Steam, purchased attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_treatment_records`
@@ -657,7 +661,7 @@ Ethylene oxide is recorded as one treatment chemical only when its use is legal 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Ethylene oxide attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_treatment_records`
@@ -671,7 +675,7 @@ Propylene oxide is recorded as one treatment chemical only when its use is legal
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Propylene oxide attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_treatment_records`
@@ -685,7 +689,7 @@ Gamma irradiation treatment service for dried spices is a single process input. 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Gamma irradiation treatment service for dried spices attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_treatment_records`
@@ -699,7 +703,7 @@ Electron-beam treatment service for dried spices is a single process input. Reco
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electron-beam treatment service for dried spices attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_treatment_records`
@@ -717,7 +721,7 @@ Ethylene oxide to air is one direct elementary emission. Record it only when the
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_microbial_treatment_emission_records`
@@ -731,7 +735,7 @@ Propylene oxide to air is one direct elementary emission. Record it only when th
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_microbial_treatment_emission_records`
@@ -751,7 +755,7 @@ Electricity, facility supply is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electricity, facility supply attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_utility_records`
@@ -765,7 +769,7 @@ Compressed air is a single process input. Record it only for equipment or operat
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Compressed air attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_utility_records`
@@ -779,7 +783,7 @@ Silicon dioxide is recorded only when it is specifically identified in the produ
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Silicon dioxide attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_ingredient_records`
@@ -793,7 +797,7 @@ Calcium silicate is recorded only when it is specifically identified in the prod
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Calcium silicate attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_ingredient_records`
@@ -807,7 +811,7 @@ Tricalcium phosphate is recorded only when it is specifically identified in the 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Tricalcium phosphate attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_ingredient_records`
@@ -825,7 +829,7 @@ Capsicum stalks is recorded as a co-product only when it leaves the process with
 - Amount rule: Record the separately weighed mass of Capsicum stalks sold or transferred as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_material_balance`
@@ -839,7 +843,7 @@ Capsicum seeds is recorded as a co-product only when it leaves the process with 
 - Amount rule: Record the separately weighed mass of Capsicum seeds sold or transferred as a co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_material_balance`
@@ -855,7 +859,7 @@ Discarded Capsicum stalks is recorded as one separately managed waste stream onl
 - Amount rule: Record the weighed or mass-balance quantity of Discarded Capsicum stalks; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_material_balance`
@@ -869,7 +873,7 @@ Discarded Capsicum seeds is recorded as one separately managed waste stream only
 - Amount rule: Record the weighed or mass-balance quantity of Discarded Capsicum seeds; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_material_balance`
@@ -883,7 +887,7 @@ Captured pepper dust is recorded as one separately managed waste stream only whe
 - Amount rule: Record the weighed or mass-balance quantity of Captured pepper dust; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_dust_records`
@@ -899,7 +903,7 @@ Pepper particulate dust to air is one direct elementary emission. Record it only
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_dust_records`
@@ -919,7 +923,7 @@ Electricity, facility supply is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electricity, facility supply attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_utility_records`
@@ -933,7 +937,7 @@ Nitrogen gas is a single process input. Record it only for equipment or operatio
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Nitrogen gas attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -947,7 +951,7 @@ Low-density polyethylene film is a single process input. Record it only for equi
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Low-density polyethylene film attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -961,7 +965,7 @@ Polypropylene film is a single process input. Record it only for equipment or op
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Polypropylene film attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -975,7 +979,7 @@ Polyethylene terephthalate jar is a single process input. Record it only for equ
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Polyethylene terephthalate jar attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -989,7 +993,7 @@ Glass jar is a single process input. Record it only for equipment or operations 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Glass jar attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -1003,7 +1007,7 @@ Aluminium foil is a single process input. Record it only for equipment or operat
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Aluminium foil attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -1017,7 +1021,7 @@ Corrugated fibreboard box is a single process input. Record it only for equipmen
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Corrugated fibreboard box attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -1031,7 +1035,7 @@ Paper label is a single process input. Record it only for equipment or operation
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Paper label attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -1045,7 +1049,7 @@ Wood pallet is a single process input. Record it only for equipment or operation
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Wood pallet attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -1059,7 +1063,7 @@ Low-density polyethylene stretch film is a single process input. Record it only 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Low-density polyethylene stretch film attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
@@ -1073,7 +1077,7 @@ Ammonia refrigerant (R717) is a single process input. Record it only for equipme
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Ammonia refrigerant (R717) attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_refrigerant_inventory`
@@ -1087,7 +1091,7 @@ Carbon dioxide refrigerant (R744) is a single process input. Record it only for 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Carbon dioxide refrigerant (R744) attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_refrigerant_inventory`
@@ -1101,7 +1105,7 @@ Carbon dioxide refrigerant (R744) is a single process input. Record it only for 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of 1,1,1,2-Tetrafluoroethane refrigerant (R134a) attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_refrigerant_inventory`
@@ -1114,12 +1118,14 @@ Carbon dioxide refrigerant (R744) is a single process input. Record it only for 
 
 This is the verified CPC 23922 reference product flow. One dataset represents one declared botanical identity, incoming state, processing route, particle form and packaging state, never an average across Capsicum, Pimenta or product styles.
 
+Output measurement — Exactly 1 kg net product at the plant gate, excluding packaging mass.
+
 - Selected flow: Chillies and peppers, dry (Capsicum spp., Pimenta), processed `fa9bf702-43d4-414e-a2da-0dad135e5df7`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net product at the plant gate, excluding packaging mass.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net packaged reference product at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_reference_product_mass`
@@ -1135,7 +1141,7 @@ Low-density polyethylene packaging waste is recorded as one separately managed w
 - Amount rule: Record the weighed or mass-balance quantity of Low-density polyethylene packaging waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1149,7 +1155,7 @@ Polypropylene packaging waste is recorded as one separately managed waste stream
 - Amount rule: Record the weighed or mass-balance quantity of Polypropylene packaging waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1163,7 +1169,7 @@ Polyethylene terephthalate packaging waste is recorded as one separately managed
 - Amount rule: Record the weighed or mass-balance quantity of Polyethylene terephthalate packaging waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1177,7 +1183,7 @@ Glass packaging waste is recorded as one separately managed waste stream only wh
 - Amount rule: Record the weighed or mass-balance quantity of Glass packaging waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1191,7 +1197,7 @@ Aluminium packaging waste is recorded as one separately managed waste stream onl
 - Amount rule: Record the weighed or mass-balance quantity of Aluminium packaging waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1205,7 +1211,7 @@ Corrugated fibreboard packaging waste is recorded as one separately managed wast
 - Amount rule: Record the weighed or mass-balance quantity of Corrugated fibreboard packaging waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1219,7 +1225,7 @@ Paper label waste is recorded as one separately managed waste stream only when i
 - Amount rule: Record the weighed or mass-balance quantity of Paper label waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1233,7 +1239,7 @@ Wood pallet waste is recorded as one separately managed waste stream only when i
 - Amount rule: Record the weighed or mass-balance quantity of Wood pallet waste; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1249,7 +1255,7 @@ Ammonia to air is one direct elementary emission. Record it only when the declar
 - Amount rule: Calculate R717 loss from a substance-specific refrigerant mass balance using opening stock, purchases, additions, recovery, returns and closing stock.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_inventory`
@@ -1263,7 +1269,7 @@ Carbon dioxide, fossil, to air is one direct elementary emission. Record it only
 - Amount rule: Calculate R744 loss from a substance-specific refrigerant mass balance; keep it separate from combustion carbon dioxide.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_inventory`
@@ -1277,7 +1283,7 @@ Carbon dioxide, fossil, to air is one direct elementary emission. Record it only
 - Amount rule: Calculate R134a loss from a substance-specific refrigerant mass balance using opening stock, purchases, additions, recovery, returns and closing stock.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_inventory`
@@ -1297,7 +1303,7 @@ Water for equipment cleaning is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Water for equipment cleaning attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_material_records`
@@ -1311,7 +1317,7 @@ Electricity, facility supply is a single process input. Record it only for equip
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Electricity, facility supply attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_utility_records`
@@ -1325,7 +1331,7 @@ Sodium hydroxide is a single process input. Record it only for equipment or oper
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Sodium hydroxide attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_material_records`
@@ -1339,7 +1345,7 @@ Sodium hypochlorite is a single process input. Record it only for equipment or o
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Sodium hypochlorite attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_material_records`
@@ -1353,7 +1359,7 @@ Peracetic acid is a single process input. Record it only for equipment or operat
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Peracetic acid attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_material_records`
@@ -1371,7 +1377,7 @@ Wastewater from equipment cleaning is recorded as one separately managed waste s
 - Amount rule: Record the weighed or mass-balance quantity of Wastewater from equipment cleaning; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater_records`
@@ -1385,7 +1391,7 @@ Sludge from pepper-processing wastewater treatment is recorded as one separately
 - Amount rule: Record the weighed or mass-balance quantity of Sludge from pepper-processing wastewater treatment; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater_records`
@@ -1399,7 +1405,7 @@ Spent sodium hydroxide cleaning solution is recorded as one separately managed w
 - Amount rule: Record the weighed or mass-balance quantity of Spent sodium hydroxide cleaning solution; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_waste_records`
@@ -1413,7 +1419,7 @@ Spent sodium hypochlorite disinfectant solution is recorded as one separately ma
 - Amount rule: Record the weighed or mass-balance quantity of Spent sodium hypochlorite disinfectant solution; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_waste_records`
@@ -1427,7 +1433,7 @@ Spent peracetic acid disinfectant solution is recorded as one separately managed
 - Amount rule: Record the weighed or mass-balance quantity of Spent peracetic acid disinfectant solution; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_waste_records`
@@ -1441,7 +1447,7 @@ Pepper dust collected by dry cleaning is recorded as one separately managed wast
 - Amount rule: Record the weighed or mass-balance quantity of Pepper dust collected by dry cleaning; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_waste_records`
@@ -1457,7 +1463,7 @@ Chemical oxygen demand to water is one direct elementary emission. Record it onl
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_records`
@@ -1471,7 +1477,7 @@ Biochemical oxygen demand (5-day) to water is one direct elementary emission. Re
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_records`
@@ -1485,7 +1491,7 @@ Total suspended solids to water is one direct elementary emission. Record it onl
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_records`
@@ -1499,7 +1505,7 @@ Total nitrogen to water is one direct elementary emission. Record it only when t
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_records`
@@ -1513,7 +1519,7 @@ Total phosphorus to water is one direct elementary emission. Record it only when
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_records`
@@ -1527,7 +1533,7 @@ Chloride to water is one direct elementary emission. Record it only when the dec
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_records`
@@ -1547,7 +1553,7 @@ Natural gas is a single process input. Record it only for equipment or operation
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Natural gas attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_fuel_records`
@@ -1561,7 +1567,7 @@ Liquefied petroleum gas is a single process input. Record it only for equipment 
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Liquefied petroleum gas attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_fuel_records`
@@ -1575,7 +1581,7 @@ Diesel fuel is a single process input. Record it only for equipment or operation
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Diesel fuel attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_fuel_records`
@@ -1589,7 +1595,7 @@ Wood pellets is a single process input. Record it only for equipment or operatio
 - Amount rule: Record the metered, invoiced, weighed or inventory-reconciled quantity of Wood pellets attributable to this process; do not insert a default quantity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_fuel_records`
@@ -1607,7 +1613,7 @@ Ash from wood-pellet combustion is recorded as one separately managed waste stre
 - Amount rule: Record the weighed or mass-balance quantity of Ash from wood-pellet combustion; keep it separate from every other residue stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_combustion_residue_records`
@@ -1623,7 +1629,7 @@ Carbon dioxide, fossil, to air is one direct elementary emission. Record it only
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1637,7 +1643,7 @@ Carbon dioxide, biogenic, to air is one direct elementary emission. Record it on
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1651,7 +1657,7 @@ Methane to air is one direct elementary emission. Record it only when the declar
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1665,7 +1671,7 @@ Nitrous oxide to air is one direct elementary emission. Record it only when the 
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1679,7 +1685,7 @@ Nitrogen oxides to air is one direct elementary emission. Record it only when th
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1693,7 +1699,7 @@ Sulfur dioxide to air is one direct elementary emission. Record it only when the
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1707,7 +1713,7 @@ Carbon monoxide to air is one direct elementary emission. Record it only when th
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1721,7 +1727,7 @@ Particulate matter, PM10, to air is one direct elementary emission. Record it on
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1735,7 +1741,7 @@ Particulate matter, PM2.5, to air is one direct elementary emission. Record it o
 - Amount rule: Use a measured mass, or calculate mass from measured activity and a disclosed substance-specific method; do not substitute a combined emission total.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_air_emission_records`
@@ -1754,40 +1760,42 @@ Particulate matter, PM2.5, to air is one direct elementary emission. Record it o
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_identity_mass` | `raw_material_receipt_and_sorting` | botanical feedstock identity and mass | lot receipt record | scientific name; cultivar or trade type; supplier lot; incoming fresh or dried state; moisture result and basis; gross mass; tare mass; accepted mass | Verify supplier documents and calibrated scale records by botanical identity and lot | kg | each received lot | complete reporting period | all reporting-facility receipts | Sum only the one declared species, cultivar grouping and incoming state used for the reference product | supplier specification; lot traceability; scale calibration; moisture test |
-| `cp_receipt_utility_records` | `raw_material_receipt_and_sorting` | receipt and sorting electricity | meter or allocated utility record | meter start; meter end; operating hours; allocation driver; accepted mass | Read a dedicated meter or allocate a documented facility meter to receipt and sorting | kWh | each batch or monthly | complete reporting period | reporting facility | Sum attributable electricity and normalize to net reference output | meter records; invoices; allocation worksheet |
-| `cp_receipt_sorting_residues` | `raw_material_receipt_and_sorting` | each sorting reject | separate residue record | residue identity; container tare; gross mass; destination; lot | Weigh each reject stream separately at removal | kg | each removal | complete reporting period | receipt and sorting area | Sum by row identity without combining mould, plant debris, stone or metal | scale record; waste transfer record; photographs where used |
-| `cp_preparation_water_records` | `washing_and_preparation` | pepper washing water | water meter record | meter start; meter end; batch; recirculated volume; discharged volume | Meter fresh water entering pepper washing and separate any recirculated loop | m3 | each batch or shift | complete reporting period | washing line | Sum net water entering the foreground boundary and normalize to net reference output | meter calibration; batch log; water balance |
-| `cp_preparation_utility_records` | `washing_and_preparation` | electricity, steam or hot water by individual row | utility record | utility identity; meter start; meter end; invoice quantity; allocation driver; batch | Meter each utility separately or allocate with a documented physical driver | kWh or MJ | each batch or monthly | complete reporting period | washing and preparation equipment | Aggregate separately for electricity, steam and hot water | meter record; invoice; allocation worksheet |
-| `cp_preparation_chemical_records` | `washing_and_preparation` | one washing chemical | batch formulation and stock record | chemical name; concentration; opening stock; receipts; closing stock; returned mass; batch dose | Reconcile each named chemical independently and verify actual legal use | kg | each batch and monthly close | complete reporting period | washing line | Calculate consumption separately for each chemical; exclude unused candidates | batch sheet; safety data sheet; purchase and stock records |
-| `cp_preparation_material_balance` | `washing_and_preparation` | prepared material, stalks, seeds and trimmed tissue by individual row | weighing record | incoming mass; prepared mass; row identity; co-product mass; waste mass; destination | Weigh separated material streams and assign each stream exclusively as product or waste | kg | each batch | complete reporting period | preparation line | Reconcile mass by batch and sum each row separately | scale calibration; batch balance; transfer or waste record |
-| `cp_preparation_wastewater_records` | `washing_and_preparation` | pepper washing wastewater | flow record | discharge volume; recirculated volume; destination; batch | Meter or calculate the wastewater volume from a closed water balance | m3 | each batch or daily | complete reporting period | washing line discharge | Sum wastewater leaving for treatment without combining cleaning wastewater | flow meter; water balance; transfer record |
-| `cp_drying_utility_records` | `drying` | each drying utility | meter or utility record | utility identity; meter start; meter end; operating time; dryer; batch; allocation driver | Meter electricity, purchased steam and purchased hot water independently for the declared dryer | kWh or MJ | each batch or monthly | complete reporting period | drying equipment | Aggregate each utility separately and normalize to dry output | meter calibration; invoice; dryer log; allocation worksheet |
-| `cp_drying_material_balance` | `drying` | drying mass, moisture, reject and water loss | batch drying record | incoming mass; incoming moisture and basis; dry output mass; output moisture and basis; reject mass | Measure mass and moisture at both sides of the declared drying step | kg and mass fraction | each batch | complete reporting period | drying equipment | Close the batch mass balance and calculate water removed without default moisture assumptions | scale and moisture-instrument calibration; batch record |
-| `cp_drying_air_emission_records` | `drying` | pepper particulate dust from drying | stack or fugitive emission record | sampling point; flow; concentration; duration; captured dust; batch | Measure dust mass or calculate from measured flow and concentration for the declared discharge | kg | representative test and each reporting period | drying exhausts | Calculate only pepper particulate dust from drying and document control efficiency | sampling report; instrument calibration; control-device log | undefined |
-| `cp_microbial_treatment_records` | `microbial_reduction_treatment` | each treatment input or service | treatment batch record | treatment method; legal authorisation; validation reference; input identity; dose or service mass; time; temperature or dose; batch | Record only the one validated treatment actually applied and each input separately | kg, MJ, kWh or kg treated | each treatment batch | complete reporting period | treatment equipment or contracted service | Sum by treatment technology and substance; do not combine alternatives | validation report; batch certificate; utility meter; supplier invoice |
-| `cp_microbial_treatment_emission_records` | `microbial_reduction_treatment` | each fumigant emitted to air | substance-specific emission record | substance; charge; recovered mass; residual mass; measured exhaust concentration; exhaust flow; duration | Use substance-specific recovery balance or measured exhaust data | kg | each fumigation batch or representative test | complete reporting period | fumigation equipment and exhaust | Calculate ethylene oxide and propylene oxide independently | monitoring report; material balance; abatement log |
-| `cp_milling_utility_records` | `milling_sieving_and_formulation` | electricity or compressed air by individual row | meter or utility record | utility identity; meter start; meter end; operating hours; batch; allocation driver | Meter each utility separately for the declared milling and sieving equipment | kWh or m3 | each batch or monthly | complete reporting period | milling and sieving equipment | Aggregate each utility separately and normalize to product output | meter calibration; equipment log; allocation worksheet |
-| `cp_formulation_ingredient_records` | `milling_sieving_and_formulation` | one named anticaking agent | formula and stock record | chemical identity; legal authorisation; formula mass; opening stock; receipts; closing stock; returned mass | Reconcile each explicitly named ingredient against the product formula and stock | kg | each batch and monthly close | complete reporting period | formulation equipment | Calculate each anticaking agent separately; exclude every agent not actually used | approved formula; batch sheet; purchase and stock records |
-| `cp_milling_material_balance` | `milling_sieving_and_formulation` | stalk or seed product or waste by individual row | separation weighing record | incoming mass; product mass; stalk mass; seed mass; row classification; destination | Weigh separated stalks and seeds and assign each exclusively as co-product or waste | kg | each batch | complete reporting period | milling and sieving line | Reconcile batch mass and sum each row separately | scale calibration; batch balance; sales or waste record |
-| `cp_milling_dust_records` | `milling_sieving_and_formulation` | captured pepper dust or pepper dust to air | dust collection and emission record | captured dust mass; exhaust flow; dust concentration; duration; filter change; batch | Weigh captured dust and measure or calculate emitted pepper dust separately | kg | each removal and representative emission test | complete reporting period | milling dust-control system | Keep captured waste and direct air emission as separate balances | waste scale record; emission test; filter log |
-| `cp_packaging_utility_records` | `packaging_and_storage` | packaging and storage electricity | meter or allocated utility record | meter start; meter end; operating hours; storage duration; allocation driver | Meter packaging and storage electricity or allocate it with a documented physical driver | kWh | each batch or monthly | complete reporting period | packaging and finished-product storage | Sum attributable electricity and normalize to net product output | meter record; invoice; allocation worksheet |
-| `cp_packaging_material_records` | `packaging_and_storage` | one packaging component or nitrogen | bill of materials and issue record | component material identity; supplier item; units issued; units returned; measured unit mass; nitrogen mass; batch | Record each packaging material and nitrogen separately from the product-specific bill of materials | kg | each packaging batch | complete reporting period | packaging line | Calculate component mass independently and exclude unused packaging candidates | product specification; issue record; unit-mass test; supplier invoice |
-| `cp_storage_refrigerant_inventory` | `packaging_and_storage` | one named refrigerant | substance-specific refrigerant inventory | substance; equipment; opening stock; purchases; additions; recovery; returns; closing stock | Complete an independent mass balance for R717, R744 and R134a whenever that substance is present | kg | each service event and annual close | complete reporting period | finished-product storage equipment | Calculate loss separately by refrigerant and allocate by documented equipment service | service invoice; cylinder weight; recovery record; inventory sign-off |
+| `cp_receipt_identity_mass` | `raw_material_receipt_and_sorting` | botanical feedstock identity and mass | lot receipt record | scientific name; cultivar or trade type; supplier lot; incoming fresh or dried state; moisture result and basis; gross mass; tare mass; accepted mass | Verify supplier documents and calibrated scale records by botanical identity and lot. Sum only the one declared species, cultivar grouping and incoming state used for the reference product | kg | each received lot | complete reporting period | all reporting-facility receipts | per 1 kg reference flow | supplier specification; lot traceability; scale calibration; moisture test |
+| `cp_receipt_utility_records` | `raw_material_receipt_and_sorting` | receipt and sorting electricity | meter or allocated utility record | meter start; meter end; operating hours; allocation driver; accepted mass | Read a dedicated meter or allocate a documented facility meter to receipt and sorting. Sum attributable electricity and normalize to net reference output | kWh | each batch or monthly | complete reporting period | reporting facility | per 1 kg reference flow | meter records; invoices; allocation worksheet |
+| `cp_receipt_sorting_residues` | `raw_material_receipt_and_sorting` | each sorting reject | separate residue record | residue identity; container tare; gross mass; destination; lot | Weigh each reject stream separately at removal. Sum by row identity without combining mould, plant debris, stone or metal | kg | each removal | complete reporting period | receipt and sorting area | per 1 kg reference flow | scale record; waste transfer record; photographs where used |
+| `cp_preparation_water_records` | `washing_and_preparation` | pepper washing water | water meter record | meter start; meter end; batch; recirculated volume; discharged volume | Meter fresh water entering pepper washing and separate any recirculated loop. Sum net water entering the foreground boundary and normalize to net reference output | m3 | each batch or shift | complete reporting period | washing line | per 1 kg reference flow | meter calibration; batch log; water balance |
+| `cp_preparation_utility_records` | `washing_and_preparation` | electricity, steam or hot water by individual row | utility record | utility identity; meter start; meter end; invoice quantity; allocation driver; batch | Meter each utility separately or allocate with a documented physical driver. Aggregate separately for electricity, steam and hot water | kWh or MJ | each batch or monthly | complete reporting period | washing and preparation equipment | per 1 kg reference flow | meter record; invoice; allocation worksheet |
+| `cp_preparation_chemical_records` | `washing_and_preparation` | one washing chemical | batch formulation and stock record | chemical name; concentration; opening stock; receipts; closing stock; returned mass; batch dose | Reconcile each named chemical independently and verify actual legal use. Calculate consumption separately for each chemical; exclude unused candidates | kg | each batch and monthly close | complete reporting period | washing line | per 1 kg reference flow | batch sheet; safety data sheet; purchase and stock records |
+| `cp_preparation_material_balance` | `washing_and_preparation` | prepared material, stalks, seeds and trimmed tissue by individual row | weighing record | incoming mass; prepared mass; row identity; co-product mass; waste mass; destination | Weigh separated material streams and assign each stream exclusively as product or waste. Reconcile mass by batch and sum each row separately | kg | each batch | complete reporting period | preparation line | per 1 kg reference flow | scale calibration; batch balance; transfer or waste record |
+| `cp_preparation_wastewater_records` | `washing_and_preparation` | pepper washing wastewater | flow record | discharge volume; recirculated volume; destination; batch | Meter or calculate the wastewater volume from a closed water balance. Sum wastewater leaving for treatment without combining cleaning wastewater | m3 | each batch or daily | complete reporting period | washing line discharge | per 1 kg reference flow | flow meter; water balance; transfer record |
+| `cp_drying_utility_records` | `drying` | each drying utility | meter or utility record | utility identity; meter start; meter end; operating time; dryer; batch; allocation driver | Meter electricity, purchased steam and purchased hot water independently for the declared dryer. Aggregate each utility separately and normalize to dry output | kWh or MJ | each batch or monthly | complete reporting period | drying equipment | per 1 kg reference flow | meter calibration; invoice; dryer log; allocation worksheet |
+| `cp_drying_material_balance` | `drying` | drying mass, moisture, reject and water loss | batch drying record | incoming mass; incoming moisture and basis; dry output mass; output moisture and basis; reject mass | Measure mass and moisture at both sides of the declared drying step. Close the batch mass balance and calculate water removed without default moisture assumptions | kg and mass fraction | each batch | complete reporting period | drying equipment | per 1 kg reference flow | scale and moisture-instrument calibration; batch record |
+| `cp_drying_air_emission_records` | `drying` | pepper particulate dust from drying | stack or fugitive emission record | sampling point; flow; concentration; duration; captured dust; batch | Measure dust mass or calculate from measured flow and concentration for the declared discharge. sampling report; instrument calibration; control-device log | kg | representative test and each reporting period | drying exhausts | Calculate only pepper particulate dust from drying and document control efficiency | per 1 kg reference flow | undefined |
+| `cp_microbial_treatment_records` | `microbial_reduction_treatment` | each treatment input or service | treatment batch record | treatment method; legal authorisation; validation reference; input identity; dose or service mass; time; temperature or dose; batch | Record only the one validated treatment actually applied and each input separately. Sum by treatment technology and substance; do not combine alternatives | kg, MJ, kWh or kg treated | each treatment batch | complete reporting period | treatment equipment or contracted service | per 1 kg reference flow | validation report; batch certificate; utility meter; supplier invoice |
+| `cp_microbial_treatment_emission_records` | `microbial_reduction_treatment` | each fumigant emitted to air | substance-specific emission record | substance; charge; recovered mass; residual mass; measured exhaust concentration; exhaust flow; duration | Use substance-specific recovery balance or measured exhaust data. Calculate ethylene oxide and propylene oxide independently | kg | each fumigation batch or representative test | complete reporting period | fumigation equipment and exhaust | per 1 kg reference flow | monitoring report; material balance; abatement log |
+| `cp_milling_utility_records` | `milling_sieving_and_formulation` | electricity or compressed air by individual row | meter or utility record | utility identity; meter start; meter end; operating hours; batch; allocation driver | Meter each utility separately for the declared milling and sieving equipment. Aggregate each utility separately and normalize to product output | kWh or m3 | each batch or monthly | complete reporting period | milling and sieving equipment | per 1 kg reference flow | meter calibration; equipment log; allocation worksheet |
+| `cp_formulation_ingredient_records` | `milling_sieving_and_formulation` | one named anticaking agent | formula and stock record | chemical identity; legal authorisation; formula mass; opening stock; receipts; closing stock; returned mass | Reconcile each explicitly named ingredient against the product formula and stock. Calculate each anticaking agent separately; exclude every agent not actually used | kg | each batch and monthly close | complete reporting period | formulation equipment | per 1 kg reference flow | approved formula; batch sheet; purchase and stock records |
+| `cp_milling_material_balance` | `milling_sieving_and_formulation` | stalk or seed product or waste by individual row | separation weighing record | incoming mass; product mass; stalk mass; seed mass; row classification; destination | Weigh separated stalks and seeds and assign each exclusively as co-product or waste. Reconcile batch mass and sum each row separately | kg | each batch | complete reporting period | milling and sieving line | per 1 kg reference flow | scale calibration; batch balance; sales or waste record |
+| `cp_milling_dust_records` | `milling_sieving_and_formulation` | captured pepper dust or pepper dust to air | dust collection and emission record | captured dust mass; exhaust flow; dust concentration; duration; filter change; batch | Weigh captured dust and measure or calculate emitted pepper dust separately. Keep captured waste and direct air emission as separate balances | kg | each removal and representative emission test | complete reporting period | milling dust-control system | per 1 kg reference flow | waste scale record; emission test; filter log |
+| `cp_packaging_utility_records` | `packaging_and_storage` | packaging and storage electricity | meter or allocated utility record | meter start; meter end; operating hours; storage duration; allocation driver | Meter packaging and storage electricity or allocate it with a documented physical driver. Sum attributable electricity and normalize to net product output | kWh | each batch or monthly | complete reporting period | packaging and finished-product storage | per 1 kg reference flow | meter record; invoice; allocation worksheet |
+| `cp_packaging_material_records` | `packaging_and_storage` | one packaging component or nitrogen | bill of materials and issue record | component material identity; supplier item; units issued; units returned; measured unit mass; nitrogen mass; batch | Record each packaging material and nitrogen separately from the product-specific bill of materials. Calculate component mass independently and exclude unused packaging candidates | kg | each packaging batch | complete reporting period | packaging line | per 1 kg reference flow | product specification; issue record; unit-mass test; supplier invoice |
+| `cp_storage_refrigerant_inventory` | `packaging_and_storage` | one named refrigerant | substance-specific refrigerant inventory | substance; equipment; opening stock; purchases; additions; recovery; returns; closing stock | Complete an independent mass balance for R717, R744 and R134a whenever that substance is present. Calculate loss separately by refrigerant and allocate by documented equipment service | kg | each service event and annual close | complete reporting period | finished-product storage equipment | per 1 kg reference flow | service invoice; cylinder weight; recovery record; inventory sign-off |
 | `cp_reference_product_mass` | `packaging_and_storage` | net packaged reference product | finished-product mass record | product code; scientific name; cultivar; form; particle size; moisture result and basis; package configuration; gross mass; packaging tare; net mass | Verify net product mass and all required qualifiers for each finished lot | kg | each finished lot | complete reporting period | reporting facility plant gate | Sum net mass of only the declared reference product and set the reference amount to 1 kg | scale calibration; product specification; lot release; packaging tare test |
-| `cp_packaging_waste_records` | `packaging_and_storage` | one packaging waste material | material-specific waste record | material identity; container tare; gross mass; destination; batch | Weigh each packaging waste material separately | kg | each removal | complete reporting period | packaging line | Sum each polymer, glass, aluminium, board, paper or wood row independently | scale record; waste transfer note; material specification |
-| `cp_cleaning_material_records` | `cleaning_and_wastewater_management` | one cleaning material | cleaning and stock record | material identity; concentration; opening stock; receipts; closing stock; returned mass; cleaning event | Meter water and reconcile each named cleaning chemical independently | m3 or kg | each cleaning event and monthly close | complete reporting period | all included foreground areas | Aggregate each material separately; exclude candidates not actually used | cleaning log; purchase and stock record; water meter |
-| `cp_cleaning_utility_records` | `cleaning_and_wastewater_management` | cleaning and wastewater electricity | meter or allocated utility record | meter start; meter end; equipment; operating time; allocation driver | Meter electricity or allocate it with a documented physical driver | kWh | each cleaning event or monthly | complete reporting period | cleaning and wastewater equipment | Sum attributable electricity and normalize to net product output | meter record; invoice; allocation worksheet |
-| `cp_cleaning_wastewater_records` | `cleaning_and_wastewater_management` | cleaning wastewater or treatment sludge by individual row | flow and residue record | wastewater volume; sludge identity; wet mass; dry solids; destination; period | Meter wastewater volume and weigh sludge separately | m3 or kg | daily or each removal | complete reporting period | reporting-facility discharge and treatment | Keep wastewater and sludge as separate rows and reconcile with treatment records | flow meter; laboratory solids result; transfer note |
-| `cp_cleaning_waste_records` | `cleaning_and_wastewater_management` | one spent solution or dry-cleaning dust stream | material-specific waste record | waste identity; mass; concentration where applicable; destination; cleaning event | Weigh or reconcile each spent solution and collected dust stream separately | kg | each removal | complete reporting period | cleaning operations | Sum each named waste stream independently | scale record; chemical balance; waste transfer note |
-| `cp_wastewater_pollutant_records` | `cleaning_and_wastewater_management` | one wastewater pollutant | discharge monitoring record | pollutant identity; sample result; flow; sampling period; discharge destination | Use representative concentration and matched discharge volume for each pollutant | kg | permit or risk-based monitoring frequency | complete reporting period | final reporting-facility discharge | Calculate each pollutant load independently and do not combine parameters | laboratory report; sampling chain of custody; flow-meter calibration |
-| `cp_onsite_fuel_records` | `onsite_thermal_energy_supply` | one named fuel | fuel meter or stock record | fuel identity; opening stock; purchases; closing stock; returned quantity; meter reading; equipment; allocation driver | Meter or reconcile each fuel separately for on-site combustion | MJ or kg | each delivery and monthly close | complete reporting period | all included combustion equipment | Calculate consumption independently by fuel and allocate with a documented physical driver | invoice; tank or meter calibration; stock reconciliation |
-| `cp_onsite_combustion_residue_records` | `onsite_thermal_energy_supply` | wood-pellet combustion ash | residue weighing record | fuel identity; ash container tare; gross mass; destination; period | Weigh ash from wood-pellet combustion separately from all other residues | kg | each removal | complete reporting period | wood-pellet combustion equipment | Sum ash and normalize to net reference output | scale record; waste transfer note; combustion log |
-| `cp_onsite_air_emission_records` | `onsite_thermal_energy_supply` | one combustion pollutant | substance-specific stack or factor record | fuel identity; fuel quantity; pollutant; measured concentration; exhaust flow; duration; factor source where used | Measure each pollutant or calculate it from measured fuel use and a disclosed pollutant- and fuel-specific method | kg | representative monitoring and each reporting period | all included combustion points | Calculate each substance independently by fuel and preserve fossil or biogenic carbon identity | stack report; fuel analysis; meter calibration; disclosed factor source | undefined |
+| `cp_packaging_waste_records` | `packaging_and_storage` | one packaging waste material | material-specific waste record | material identity; container tare; gross mass; destination; batch | Weigh each packaging waste material separately. Sum each polymer, glass, aluminium, board, paper or wood row independently | kg | each removal | complete reporting period | packaging line | per 1 kg reference flow | scale record; waste transfer note; material specification |
+| `cp_cleaning_material_records` | `cleaning_and_wastewater_management` | one cleaning material | cleaning and stock record | material identity; concentration; opening stock; receipts; closing stock; returned mass; cleaning event | Meter water and reconcile each named cleaning chemical independently. Aggregate each material separately; exclude candidates not actually used | m3 or kg | each cleaning event and monthly close | complete reporting period | all included foreground areas | per 1 kg reference flow | cleaning log; purchase and stock record; water meter |
+| `cp_cleaning_utility_records` | `cleaning_and_wastewater_management` | cleaning and wastewater electricity | meter or allocated utility record | meter start; meter end; equipment; operating time; allocation driver | Meter electricity or allocate it with a documented physical driver. Sum attributable electricity and normalize to net product output | kWh | each cleaning event or monthly | complete reporting period | cleaning and wastewater equipment | per 1 kg reference flow | meter record; invoice; allocation worksheet |
+| `cp_cleaning_wastewater_records` | `cleaning_and_wastewater_management` | cleaning wastewater or treatment sludge by individual row | flow and residue record | wastewater volume; sludge identity; wet mass; dry solids; destination; period | Meter wastewater volume and weigh sludge separately. Keep wastewater and sludge as separate rows and reconcile with treatment records | m3 or kg | daily or each removal | complete reporting period | reporting-facility discharge and treatment | per 1 kg reference flow | flow meter; laboratory solids result; transfer note |
+| `cp_cleaning_waste_records` | `cleaning_and_wastewater_management` | one spent solution or dry-cleaning dust stream | material-specific waste record | waste identity; mass; concentration where applicable; destination; cleaning event | Weigh or reconcile each spent solution and collected dust stream separately. Sum each named waste stream independently | kg | each removal | complete reporting period | cleaning operations | per 1 kg reference flow | scale record; chemical balance; waste transfer note |
+| `cp_wastewater_pollutant_records` | `cleaning_and_wastewater_management` | one wastewater pollutant | discharge monitoring record | pollutant identity; sample result; flow; sampling period; discharge destination | Use representative concentration and matched discharge volume for each pollutant. Calculate each pollutant load independently and do not combine parameters | kg | permit or risk-based monitoring frequency | complete reporting period | final reporting-facility discharge | per 1 kg reference flow | laboratory report; sampling chain of custody; flow-meter calibration |
+| `cp_onsite_fuel_records` | `onsite_thermal_energy_supply` | one named fuel | fuel meter or stock record | fuel identity; opening stock; purchases; closing stock; returned quantity; meter reading; equipment; allocation driver | Meter or reconcile each fuel separately for on-site combustion. Calculate consumption independently by fuel and allocate with a documented physical driver | MJ or kg | each delivery and monthly close | complete reporting period | all included combustion equipment | per 1 kg reference flow | invoice; tank or meter calibration; stock reconciliation |
+| `cp_onsite_combustion_residue_records` | `onsite_thermal_energy_supply` | wood-pellet combustion ash | residue weighing record | fuel identity; ash container tare; gross mass; destination; period | Weigh ash from wood-pellet combustion separately from all other residues. Sum ash and normalize to net reference output | kg | each removal | complete reporting period | wood-pellet combustion equipment | per 1 kg reference flow | scale record; waste transfer note; combustion log |
+| `cp_onsite_air_emission_records` | `onsite_thermal_energy_supply` | one combustion pollutant | substance-specific stack or factor record | fuel identity; fuel quantity; pollutant; measured concentration; exhaust flow; duration; factor source where used | Measure each pollutant or calculate it from measured fuel use and a disclosed pollutant- and fuel-specific method. stack report; fuel analysis; meter calibration; disclosed factor source | kg | representative monitoring and each reporting period | all included combustion points | Calculate each substance independently by fuel and preserve fossil or biogenic carbon identity | per 1 kg reference flow | undefined |
 
 ### Calculation Rules
 

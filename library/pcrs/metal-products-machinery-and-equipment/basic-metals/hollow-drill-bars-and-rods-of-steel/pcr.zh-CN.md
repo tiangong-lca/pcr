@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 制造厂门口 1 kg 未包装合格产品净质量 |
 | How well | 满足声明的钢种、横截面、内外尺寸、热处理状态、直线度、长度、表面状态和检验要求 |
 | How long or cycle | 一个生产批次直至工厂门口放行；不包括使用寿命期服务 |
-| reference_flow_link | 过程 `hollow_drill_steel_manufacturing` 中的 `reference_hollow_drill_steel` |
+| reference_flow_link | `reference_hollow_drill_steel` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 钢制空心钻杆和钻杆 `f809f600-17ff-48b3-85da-01f93dbede3c` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 钢种及合金状态；半成品坯料形态；成形路线；横截面形状；最大外部尺寸；最大内部尺寸；成品长度；热处理状态；表面状态或涂层；检验或合格规范；工厂地理位置；生产期；不含包装的边界 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　过程 `hollow_drill_steel_manufacturing` 中的 `reference_hollow_drill_steel`
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计投入该生产批次的合格合金钢坯料质量，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计投入该生产批次的合格非合金钢坯料质量，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计分配至所纳入作业的电表读数，按需换算为 MJ，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_gas_balance`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计归属于该批次的校正计量体积，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_gas_balance`
@@ -162,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计归属于该批次的校正外购氧气计量体积，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_gas_balance`
@@ -177,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计进入所纳入系统的补充工艺用水质量，排除内部循环量，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_balance`
@@ -199,12 +201,14 @@ sync_with: pcr.en-US.md
 
 该合格未包装输出承载参考流。不合格件保留在废钢行中，不计入参考产品质量。
 
+产出计量　实测批次质量核对后，将归一化合格产品输出设为 1 kg。
+
 - 选定流：钢制空心钻杆和钻杆 `f809f600-17ff-48b3-85da-01f93dbede3c`
 - 流属性/单位：Mass / kg
-- 数量规则：实测批次质量核对后，将归一化合格产品输出设为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -221,7 +225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计外运工业后钢废料实测质量，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -236,7 +240,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计以接收状态离开前景边界的氧化铁皮实测质量，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -251,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由实测排放质量或同期间体积和已记录密度计算质量，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_balance`
@@ -268,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计烟囱实测质量，或根据核对后的化石燃料碳和氧化记录计算，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -283,7 +287,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计符合要求的烟气监测结果或经验证的设备特定计算结果，以 NO2 计，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -298,7 +302,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合计治理后所纳入排放源的实测颗粒物质量，再除以合格空心钻钢净质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -314,14 +318,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `hollow_drill_steel_manufacturing` | 钢坯料、合格产品、钢废料和氧化铁皮 | 地磅单、批次秤记录、生产和质量记录、残余物外运记录 | 批次号；钢种；坯料形态；投入质量；合格产品质量；不合格质量；废钢质量；氧化铁皮质量；含水/含油基准；去向 | 采用校准质量计量，并与批次或同质生产期核对 | kg | 每批或每班，按月汇总 | 至少连续 12 个有代表性的月份；不足 12 个月的生产活动覆盖整个生产期 | 声明工厂内全部纳入的成形和精整作业 | 核对投入、合格输出、残余物、库存变化和已记录损失；按合格产品质量归一化 | 校准证书；批次追溯；质量平衡核对；去向记录；缺口说明 |
-| `cp_energy_and_gas_balance` | `hollow_drill_steel_manufacturing` | 外购电力、天然气和工业氧气 | 计量表、发票、炉窑日志、生产计划 | 表计编号；期初/期末读数；单位；基准条件；燃料组成；氧气纯度；设备；运行小时；批次或生产期 | 优先采用校准直接计量；仅以有记录的因果驱动因素分配发票量 | kWh、MJ 或计量的 m3 | 连续或每班，按月汇总 | 至少连续 12 个有代表性的月份；不足 12 个月的生产活动覆盖整个生产期 | 所有纳入的生产及环境控制设备 | 扣除输出和排除用途；按第 4 节换算单位；按第 7 节分配剩余共用量；按合格产品质量归一化 | 表计校准；发票核对；能源平衡；炉窑和生产日志 |
-| `cp_water_balance` | `hollow_drill_steel_manufacturing` | 补充工艺用水和废水 | 供排水表、储罐记录、实验室报告、水循环图 | 进水体积/质量；循环体积；排水体积/质量；密度；蒸发估计；水流识别；处理状态；去向 | 分别计量补充水和排水并建立水量平衡 | kg 或实测 m3 | 连续或每日，按月汇总 | 至少连续 12 个有代表性的月份；不足 12 个月的生产活动覆盖整个生产期 | 所有纳入的除鳞、冷却、淬火、精整和治理水路 | 排除内部循环量；核对进水、排水、蒸发、夹带及库存变化；将跨边界质量按合格产品质量归一化 | 表计校准；年度水量平衡；水流图；密度依据；处理和化验记录 |
-| `cp_direct_air_emissions` | `hollow_drill_steel_manufacturing` | 直接化石源 CO2、NOx 和颗粒物 | 烟气监测、燃料分析、计量数据、检测报告、治理日志 | 排放源编号；污染物；浓度；流量；时长；氧基准；燃料碳；氧化依据；治理状态；运行状态；产品质量 | 有条件时采用符合要求的直接测量；否则使用核对记录进行透明的设备特定计算 | kg 污染物及辅助计量单位 | 有在线监测时连续采集，否则每个合规检测期采集；汇总至生产期 | 与生产数据相同的代表性期间，并记录异常运行 | 每个纳入的炉窑及相关机械加工或治理排放点 | 按需将浓度和烟气流量换算为质量；仅由化石碳计算 CO2；合计纳入排放源并按合格产品质量归一化 | 监测标准及校准；实验室报告；计算工作簿；排放源清单；异常运行记录 |
+| `cp_material_mass_balance` | `hollow_drill_steel_manufacturing` | 钢坯料、合格产品、钢废料和氧化铁皮 | 地磅单、批次秤记录、生产和质量记录、残余物外运记录 | 批次号；钢种；坯料形态；投入质量；合格产品质量；不合格质量；废钢质量；氧化铁皮质量；含水/含油基准；去向 | 采用校准质量计量，并与批次或同质生产期核对。核对投入、合格输出、残余物、库存变化和已记录损失；按合格产品质量归一化 | kg | 每批或每班，按月汇总 | 至少连续 12 个有代表性的月份；不足 12 个月的生产活动覆盖整个生产期 | 声明工厂内全部纳入的成形和精整作业 | 每 1 kg 参考流 | 校准证书；批次追溯；质量平衡核对；去向记录；缺口说明 |
+| `cp_energy_and_gas_balance` | `hollow_drill_steel_manufacturing` | 外购电力、天然气和工业氧气 | 计量表、发票、炉窑日志、生产计划 | 表计编号；期初/期末读数；单位；基准条件；燃料组成；氧气纯度；设备；运行小时；批次或生产期 | 优先采用校准直接计量；仅以有记录的因果驱动因素分配发票量。扣除输出和排除用途；按第 4 节换算单位；按第 7 节分配剩余共用量；按合格产品质量归一化 | kWh、MJ 或计量的 m3 | 连续或每班，按月汇总 | 至少连续 12 个有代表性的月份；不足 12 个月的生产活动覆盖整个生产期 | 所有纳入的生产及环境控制设备 | 每 1 kg 参考流 | 表计校准；发票核对；能源平衡；炉窑和生产日志 |
+| `cp_water_balance` | `hollow_drill_steel_manufacturing` | 补充工艺用水和废水 | 供排水表、储罐记录、实验室报告、水循环图 | 进水体积/质量；循环体积；排水体积/质量；密度；蒸发估计；水流识别；处理状态；去向 | 分别计量补充水和排水并建立水量平衡。排除内部循环量；核对进水、排水、蒸发、夹带及库存变化；将跨边界质量按合格产品质量归一化 | kg 或实测 m3 | 连续或每日，按月汇总 | 至少连续 12 个有代表性的月份；不足 12 个月的生产活动覆盖整个生产期 | 所有纳入的除鳞、冷却、淬火、精整和治理水路 | 每 1 kg 参考流 | 表计校准；年度水量平衡；水流图；密度依据；处理和化验记录 |
+| `cp_direct_air_emissions` | `hollow_drill_steel_manufacturing` | 直接化石源 CO2、NOx 和颗粒物 | 烟气监测、燃料分析、计量数据、检测报告、治理日志 | 排放源编号；污染物；浓度；流量；时长；氧基准；燃料碳；氧化依据；治理状态；运行状态；产品质量 | 有条件时采用符合要求的直接测量；否则使用核对记录进行透明的设备特定计算。按需将浓度和烟气流量换算为质量；仅由化石碳计算 CO2；合计纳入排放源并按合格产品质量归一化 | kg 污染物及辅助计量单位 | 有在线监测时连续采集，否则每个合规检测期采集；汇总至生产期 | 与生产数据相同的代表性期间，并记录异常运行 | 每个纳入的炉窑及相关机械加工或治理排放点 | 每 1 kg 参考流 | 监测标准及校准；实验室报告；计算工作簿；排放源清单；异常运行记录 |
 
 ### 计算规则
 

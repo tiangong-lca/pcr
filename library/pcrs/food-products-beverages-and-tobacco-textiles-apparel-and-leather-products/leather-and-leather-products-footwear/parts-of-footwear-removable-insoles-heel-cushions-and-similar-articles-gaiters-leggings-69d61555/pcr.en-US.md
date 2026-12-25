@@ -33,11 +33,11 @@ It does not cover complete footwear, orthopaedic appliances, skating boots, upst
 | How much | 1 kg net mass of the declared conforming finished product at factory gate |
 | How well | Meeting the declared part-family, material, construction, size, performance, and quality specification |
 | How long or cycle | Declare the intended service-life or use-cycle relationship to the footwear or protective article; no cross-category default lifetime is imposed |
-| reference_flow_link | The net mass of the one declared finished product needed to provide its stated function; packaging is outside the 1 kg reference amount and is inventoried separately |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts of footwear, removable insoles, heel cushions and similar articles, gaiters, leggings and similar articles, and parts thereof `13caecd4-f313-436a-8ab4-2abfbab600bb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ It does not cover complete footwear, orthopaedic appliances, skating boots, upst
 | Required qualifiers | exact product family and model; intended function; CPC 29600 scope justification; material and formulation; construction and manufacturing route; size or production-weighted size mix; performance specification; net mass; bill of materials by mass; incorporated recycled content; packaging configuration; factory geography; reporting period; included sites and subcontractors |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The net mass of the one declared finished product needed to provide its stated function; packaging is outside the 1 kg reference amount and is inventoried separately
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +101,15 @@ The following cards are atomic route exemplars supported by the target evidence.
 
 Record the exact EVA sheet grade only when it is converted into the declared insole, heel cushion, sole layer or similar part.
 
+Source basis — per kg accepted cut EVA part.
+
 - Selected flow: Expanded ethylene-vinyl acetate foam sheet
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted sheet mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cut EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`
@@ -114,13 +118,15 @@ Record the exact EVA sheet grade only when it is converted into the declared ins
 
 Record finished bovine leather separately when cutting a declared footwear upper or another leather footwear part.
 
+Source basis — per kg accepted cut leather part.
+
 - Selected flow: Finished bovine upper leather
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted leather mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cut leather part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `rossi-leather-shoe-lca-2021`; `footwear-manufacturing-4-0-2021`
@@ -129,13 +135,15 @@ Record finished bovine leather separately when cutting a declared footwear upper
 
 Record the declared woven polyester construction separately when it is cut for a gaiter, legging or footwear upper.
 
+Source basis — per kg accepted cut polyester part.
+
 - Selected flow: Polyester woven fabric, declared construction
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted fabric mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cut polyester part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`
@@ -144,13 +152,15 @@ Record the declared woven polyester construction separately when it is cut for a
 
 Record cellulose board separately when it becomes the structural layer of the declared insole, heel cushion or other part.
 
+Source basis — per kg accepted cut cellulose-board part.
+
 - Selected flow: Cellulose insole board
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted board mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cut cellulose-board part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `rossi-leather-shoe-lca-2021`
@@ -159,13 +169,15 @@ Record cellulose board separately when it becomes the structural layer of the de
 
 Record electricity for cutting, splitting, skiving, punching, extraction, conveyors and associated preparation equipment in this process.
 
+Source basis — per kg accepted cut part.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered consumption or equipment power multiplied by operating time and documented load factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cut part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`; `footwear-manufacturing-4-0-2021`
@@ -182,13 +194,15 @@ Record electricity for cutting, splitting, skiving, punching, extraction, convey
 
 This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming EVA blanks.
 
+Source basis — per converting batch.
+
 - Selected flow: Die-cut EVA removable-insole blank
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted blank mass transferred to finishing or further assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per converting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`
@@ -197,13 +211,15 @@ This product output crosses the converting-process boundary after cutting; deter
 
 This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming bovine-leather panels.
 
+Source basis — per converting batch.
+
 - Selected flow: Cut bovine-leather footwear upper panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted panel mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per converting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `footwear-manufacturing-4-0-2021`
@@ -212,13 +228,15 @@ This product output crosses the converting-process boundary after cutting; deter
 
 This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming polyester panels.
 
+Source basis — per converting batch.
+
 - Selected flow: Cut polyester gaiter panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted panel mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per converting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`
@@ -227,13 +245,15 @@ This product output crosses the converting-process boundary after cutting; deter
 
 This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming cellulose blanks.
 
+Source basis — per converting batch.
+
 - Selected flow: Cut cellulose heel-cushion blank
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted blank mass transferred to finishing or further assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per converting batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `rossi-leather-shoe-lca-2021`
@@ -244,13 +264,15 @@ This product output crosses the converting-process boundary after cutting; deter
 
 This waste crosses the converting-process boundary as separately identified EVA cutting scrap; weigh it by the declared recovery or treatment route.
 
+Source basis — per kg accepted cut EVA part.
+
 - Selected flow: EVA foam cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured offcut mass by declared recycling, recovery or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cut EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`
@@ -259,13 +281,15 @@ This waste crosses the converting-process boundary as separately identified EVA 
 
 This waste crosses the converting-process boundary as separately identified bovine-leather cutting scrap; weigh it by the declared recovery or treatment route.
 
+Source basis — per kg accepted cut leather part.
+
 - Selected flow: Bovine upper-leather cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured offcut mass by declared recycling, recovery or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cut leather part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `footwear-manufacturing-4-0-2021`
@@ -274,13 +298,15 @@ This waste crosses the converting-process boundary as separately identified bovi
 
 This waste crosses the converting-process boundary as separately identified polyester cutting scrap; weigh it by the declared recovery or treatment route.
 
+Source basis — per kg accepted cut polyester part.
+
 - Selected flow: Polyester fabric cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured offcut mass by declared recycling, recovery or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cut polyester part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`
@@ -289,13 +315,15 @@ This waste crosses the converting-process boundary as separately identified poly
 
 This waste crosses the converting-process boundary as separately identified cellulose-board cutting scrap; weigh it by the declared recovery or treatment route.
 
+Source basis — per kg accepted cut cellulose-board part.
+
 - Selected flow: Cellulose insole-board cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured offcut mass by declared recycling, recovery or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cut cellulose-board part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sheet_part_converting`
 - Sources: `af-pefcr-3-1-2025`
@@ -312,13 +340,15 @@ This waste crosses the converting-process boundary as separately identified cell
 
 This compound crosses the moulding-process boundary as the declared polymer feed; determine its quantity from batch issue and return records reconciled to measured mass.
 
+Source basis — per kg conforming moulded EVA part.
+
 - Selected flow: Expandable ethylene-vinyl acetate footwear compound
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted compound mass fed to the moulding machine minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming moulded EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eva_part_moulding`
 - Sources: `bianchi-recycled-eva-footwear-2023`
@@ -327,13 +357,15 @@ This compound crosses the moulding-process boundary as the declared polymer feed
 
 This agent crosses the moulding-process boundary when applied to the mould; determine its quantity from batch issue records or calibrated dispensing records.
 
+Source basis — per kg conforming moulded EVA part.
+
 - Selected flow: Silicone-based mould release agent
 - Flow property / unit: Mass / kg
 - Amount rule: Measured agent issued to moulding minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming moulded EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eva_part_moulding`
 - Sources: `bianchi-recycled-eva-footwear-2023`
@@ -342,13 +374,15 @@ This agent crosses the moulding-process boundary when applied to the mould; dete
 
 This electricity crosses the moulding-process boundary to operate heating, injection, compression, cooling and auxiliary equipment; meter or allocate it from a documented submeter.
 
+Source basis — per kg conforming moulded EVA part.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered injection-moulding, temperature-control, grinding and auxiliary electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming moulded EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eva_part_moulding`
 - Sources: `bianchi-recycled-eva-footwear-2023`; `af-pefcr-3-1-2025`
@@ -365,13 +399,15 @@ This electricity crosses the moulding-process boundary to operate heating, injec
 
 This product output crosses the moulding-process boundary after trimming and inspection; determine its quantity from the measured mass of conforming EVA outsoles.
 
+Source basis — per moulding batch.
+
 - Selected flow: Moulded EVA footwear outsole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming part mass after gate, runner and excess-material removal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per moulding batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eva_part_moulding`
 - Sources: `bianchi-recycled-eva-footwear-2023`
@@ -382,13 +418,15 @@ This product output crosses the moulding-process boundary after trimming and ins
 
 This waste crosses the moulding-process boundary as separately removed crosslinked EVA gates; weigh it by the declared internal-recovery or off-site-treatment route.
 
+Source basis — per kg conforming moulded EVA part.
+
 - Selected flow: Crosslinked EVA injection-moulding gates
 - Flow property / unit: Mass / kg
 - Amount rule: Measured gate mass by declared internal recovery or off-site treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming moulded EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eva_part_moulding`
 - Sources: `bianchi-recycled-eva-footwear-2023`
@@ -397,13 +435,15 @@ This waste crosses the moulding-process boundary as separately removed crosslink
 
 This waste crosses the moulding-process boundary as separately removed crosslinked EVA runners; weigh it by the declared internal-recovery or off-site-treatment route.
 
+Source basis — per kg conforming moulded EVA part.
+
 - Selected flow: Crosslinked EVA injection-moulding runners
 - Flow property / unit: Mass / kg
 - Amount rule: Measured runner mass by declared internal recovery or off-site treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming moulded EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eva_part_moulding`
 - Sources: `bianchi-recycled-eva-footwear-2023`
@@ -412,13 +452,15 @@ This waste crosses the moulding-process boundary as separately removed crosslink
 
 This waste crosses the moulding-process boundary after inspection rejects a moulded part; weigh it by the declared internal-recovery or off-site-treatment route.
 
+Source basis — per kg conforming moulded EVA part.
+
 - Selected flow: Defective moulded EVA footwear part
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected part mass by declared internal recovery or off-site treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming moulded EVA part
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eva_part_moulding`
 - Sources: `bianchi-recycled-eva-footwear-2023`
@@ -435,13 +477,15 @@ This waste crosses the moulding-process boundary after inspection rejects a moul
 
 This cut panel crosses into sewn assembly as a product input; determine its quantity from issued and returned panel mass reconciled to the declared model.
 
+Source basis — per assembly batch.
+
 - Selected flow: Cut bovine-leather footwear upper panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted panel mass received from cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `footwear-manufacturing-4-0-2021`
@@ -450,13 +494,15 @@ This cut panel crosses into sewn assembly as a product input; determine its quan
 
 This cut panel crosses into sewn assembly as a product input; determine its quantity from issued and returned panel mass reconciled to the declared model.
 
+Source basis — per assembly batch.
+
 - Selected flow: Cut polyester gaiter panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted panel mass received from cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `af-pefcr-3-1-2025`
@@ -465,13 +511,15 @@ This cut panel crosses into sewn assembly as a product input; determine its quan
 
 This thread crosses into sewn assembly as a material input; determine its quantity from issued and returned mass or a validated length-to-mass conversion.
 
+Source basis — per kg conforming assembled article.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: Measured thread issued minus returned spool mass and unused thread
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming assembled article
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `footwear-manufacturing-4-0-2021`
@@ -480,13 +528,15 @@ This thread crosses into sewn assembly as a material input; determine its quanti
 
 This adhesive crosses into sewn assembly when bonding the declared part; determine its quantity from issue-and-return records or calibrated dispensing records.
 
+Source basis — per kg conforming bonded article.
+
 - Selected flow: Polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Measured formulated adhesive issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming bonded article
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `footwear-manufacturing-4-0-2021`
@@ -495,13 +545,15 @@ This adhesive crosses into sewn assembly when bonding the declared part; determi
 
 This electricity crosses the assembly-process boundary to operate stitching, adhesive application, pressing and auxiliary equipment; meter or allocate it from a documented submeter.
 
+Source basis — per kg conforming assembled article.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered sewing, adhesive application, pressing, extraction and conveyor electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming assembled article
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `af-pefcr-3-1-2025`; `footwear-manufacturing-4-0-2021`
@@ -518,13 +570,15 @@ This electricity crosses the assembly-process boundary to operate stitching, adh
 
 This product output crosses the assembly-process boundary after stitching and bonding; determine its quantity from the measured mass of conforming declared-model uppers.
 
+Source basis — per assembly batch.
+
 - Selected flow: Assembled footwear upper
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming upper mass transferred to finishing or footwear assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `footwear-manufacturing-4-0-2021`
@@ -533,13 +587,15 @@ This product output crosses the assembly-process boundary after stitching and bo
 
 This product output crosses the assembly-process boundary after stitching and bonding; determine its quantity from the measured mass of conforming declared-model gaiters.
 
+Source basis — per assembly batch.
+
 - Selected flow: Assembled textile gaiter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming gaiter mass transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `af-pefcr-3-1-2025`
@@ -550,13 +606,15 @@ This product output crosses the assembly-process boundary after stitching and bo
 
 This waste crosses the assembly-process boundary as separately collected cured adhesive residue; weigh it by the declared treatment route.
 
+Source basis — per kg conforming bonded article.
+
 - Selected flow: Cured polyurethane adhesive residue
 - Flow property / unit: Mass / kg
 - Amount rule: Measured cured residue sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming bonded article
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sewn_part_assembly`
 - Sources: `footwear-manufacturing-4-0-2021`
@@ -573,13 +631,15 @@ This waste crosses the assembly-process boundary as separately collected cured a
 
 This is the one specific conforming part from the applicable upstream route, not a mixture of part families.
 
+Source basis — per finishing batch.
+
 - Selected flow: Unboxed declared CPC 29600 footwear part
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass received from the applicable manufacturing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
 - Sources: `af-pefcr-3-1-2025`
@@ -593,7 +653,7 @@ This electricity crosses the finishing-process boundary to operate inspection, t
 - Amount rule: Submetered finishing, inspection, testing and packaging electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -608,7 +668,7 @@ This box crosses the finishing-process boundary as a packaging input for the dec
 - Amount rule: Count multiplied by measured mass of the exact box specification
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_packaging`
@@ -623,7 +683,7 @@ This bag crosses the finishing-process boundary as a packaging input for the dec
 - Amount rule: Count multiplied by measured mass of the exact bag specification
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_packaging`
@@ -641,12 +701,14 @@ This bag crosses the finishing-process boundary as a packaging input for the dec
 
 This is the conforming declared product that crosses the factory gate; weigh net finished-product mass excluding packaging and normalize the dataset to 1 kg.
 
+Output measurement — Exactly 1 kg net conforming finished product after normalization.
+
 - Selected flow: Parts of footwear, removable insoles, heel cushions and similar articles, gaiters, leggings and similar articles, and parts thereof `13caecd4-f313-436a-8ab4-2abfbab600bb`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net conforming finished product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -663,7 +725,7 @@ This waste crosses the finishing-process boundary when final inspection rejects 
 - Amount rule: Measured reject mass by exact material composition and declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -686,10 +748,10 @@ This waste crosses the finishing-process boundary when final inspection rejects 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_sheet_part_converting` | `sheet_part_converting` | material, electricity, accepted part and offcut exchanges | purchase, issue/return, scale, meter and waste-dispatch records | material id; lot; issued mass; returned mass; accepted cut mass; offcut mass; treatment route; kWh; machine time; output model and size | Reconcile signed material movements and calibrated weighing with stage electricity records | kg; kWh | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included cutting site and subcontractor | Sum by atomic flow and treatment route, allocate only under section 7, normalize to accepted cut output and reference product | Calibration; invoices; issue/return slips; cutting plan; production log; waste transfer record |
-| `cp_eva_part_moulding` | `eva_part_moulding` | EVA compound, release agent, electricity, product, gate/runner and reject exchanges | batch recipe, hopper issue, scale, meter, machine and waste records | compound lot and formulation; virgin and recovered mass; release-agent mass; kWh; conforming part mass; gate/runner mass; reject mass; recovery or disposal route | Reconcile each moulding batch and retain machine-cycle and recovery records | kg; kWh | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included moulding site and subcontractor | Sum by atomic flow and waste route; separately report internally recovered material; normalize to conforming moulded output and reference product | Calibrated scales/meters; recipe; machine log; reject log; waste transfer record |
-| `cp_sewn_part_assembly` | `sewn_part_assembly` | panels, thread, adhesive, electricity, assembled article and residue exchanges | issue/return, scale, meter, sewing, bonding and waste records | panel mass; thread mass; adhesive formulation and mass; kWh; conforming output mass and units; residue mass; reject mass | Reconcile material issue and return with accepted output and residue for each model and size mix | kg; kWh; item | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included sewing or bonding site and subcontractor | Sum by atomic flow; use unit allocation only under section 7; normalize using measured output mass | Scale/meter calibration; bill of materials; work order; adhesive record; inspection and waste record |
-| `cp_finishing_packaging` | `finishing_packaging` | unboxed product, electricity, paperboard box, LDPE bag, conforming output and reject exchanges | receipt, scale, meter, packaging issue and inspection records | incoming mass; kWh; box count and unit mass; bag count and unit mass; conforming net mass; reject mass and treatment route | Reconcile accepted incoming part, packaging issued, conforming net output and rejects | kg; kWh; item | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included finishing and packaging site | Sum by atomic flow; keep packaging outside net product; normalize to 1 kg conforming net output | Calibrated scales/meters; packaging specification; inspection log; production and waste records |
+| `cp_sheet_part_converting` | `sheet_part_converting` | material, electricity, accepted part and offcut exchanges | purchase, issue/return, scale, meter and waste-dispatch records | material id; lot; issued mass; returned mass; accepted cut mass; offcut mass; treatment route; kWh; machine time; output model and size | Reconcile signed material movements and calibrated weighing with stage electricity records. Sum by atomic flow and treatment route, allocate only under section 7, normalize to accepted cut output and reference product | kg; kWh | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included cutting site and subcontractor | per 1 kg reference flow | Calibration; invoices; issue/return slips; cutting plan; production log; waste transfer record |
+| `cp_eva_part_moulding` | `eva_part_moulding` | EVA compound, release agent, electricity, product, gate/runner and reject exchanges | batch recipe, hopper issue, scale, meter, machine and waste records | compound lot and formulation; virgin and recovered mass; release-agent mass; kWh; conforming part mass; gate/runner mass; reject mass; recovery or disposal route | Reconcile each moulding batch and retain machine-cycle and recovery records. Sum by atomic flow and waste route; separately report internally recovered material; normalize to conforming moulded output and reference product | kg; kWh | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included moulding site and subcontractor | per 1 kg reference flow | Calibrated scales/meters; recipe; machine log; reject log; waste transfer record |
+| `cp_sewn_part_assembly` | `sewn_part_assembly` | panels, thread, adhesive, electricity, assembled article and residue exchanges | issue/return, scale, meter, sewing, bonding and waste records | panel mass; thread mass; adhesive formulation and mass; kWh; conforming output mass and units; residue mass; reject mass | Reconcile material issue and return with accepted output and residue for each model and size mix. Sum by atomic flow; use unit allocation only under section 7; normalize using measured output mass | kg; kWh; item | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included sewing or bonding site and subcontractor | per 1 kg reference flow | Scale/meter calibration; bill of materials; work order; adhesive record; inspection and waste record |
+| `cp_finishing_packaging` | `finishing_packaging` | unboxed product, electricity, paperboard box, LDPE bag, conforming output and reject exchanges | receipt, scale, meter, packaging issue and inspection records | incoming mass; kWh; box count and unit mass; bag count and unit mass; conforming net mass; reject mass and treatment route | Reconcile accepted incoming part, packaging issued, conforming net output and rejects. Sum by atomic flow; keep packaging outside net product; normalize to 1 kg conforming net output | kg; kWh; item | Each batch with monthly reconciliation | At least one representative production year or the full shorter campaign | Every included finishing and packaging site | per 1 kg reference flow | Calibrated scales/meters; packaging specification; inspection log; production and waste records |
 
 ### Calculation Rules
 
@@ -699,6 +761,7 @@ This waste crosses the finishing-process boundary when final inspection rejects 
 | `calc_process_loss` | each material process | loss rate = (accepted input - returned input - conforming transferred output) / accepted input; reconcile the resulting mass with separately measured waste and inventory change | accepted input; return; output; waste; opening and closing stock | process-specific loss rate and mass-balance finding | `af-pefcr-3-1-2025` |
 | `calc_item_mass` | item-based part and packaging records | mass = item count multiplied by measured mean mass for the identical specification and documented sample | count; sample masses; specification and size mix | kg of part or packaging component | `af-pefcr-3-1-2025` |
 | `calc_shared_electricity` | shared electrical equipment | allocated kWh = metered kWh multiplied by the documented allocation share from machine time, processed mass or processed units consistent with section 7 | metered kWh; machine time; processed mass or units | process electricity by declared product | `af-pefcr-3-1-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ The rules are cradle-to-factory-gate rules for a foreground data package. Agricu
 | How much | 1 kg net product content at factory gate; packaging mass is excluded from the 1 kg but included as inventory inputs |
 | How well | Released product meeting the applicable legal, customer and Codex specification, including package integrity and the scheduled thermal process or validated cold-preservation condition where relevant |
 | How long or cycle | One production campaign represented by a temporally representative reporting period; shelf life is a required qualifier, not a multiplier |
-| reference_flow_link | The reference output row `finished_preserved_product`; no full-scope Tiangong product-flow UUID has been verified |
+| reference_flow_link | `finished_preserved_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product content |
+| Reference amount | 1 |
 | Reference product flow | Other vegetables and pulses, preserved other than by vinegar, acetic acid or sugar, n.e.c. |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The rules are cradle-to-factory-gate rules for a foreground data package. Agricu
 | Required qualifiers | Vegetable or pulse identity; preservation route; packing medium; drained or undrained reference basis; soluble or total solids when applicable; package format and net content; ambient, chilled or frozen storage state; shelf life; production geography; reporting period; inclusion or exclusion of secondary and tertiary packaging |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference output row `finished_preserved_product`; no full-scope Tiangong product-flow UUID has been verified
+
+Quantity basis — 1 kg net product content
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +105,15 @@ Do not substitute a universal time-temperature schedule. Record the product-, fi
 
 Record sweet corn entering the representative thermal route after receiving acceptance.
 
+Source basis — Per 1 kg prepared sweet corn output.
+
 - Selected flow: Sweet corn, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed accepted input attributable to the representative route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared sweet corn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `unsd-cpc-v3-21399-2025`
@@ -116,13 +122,15 @@ Record sweet corn entering the representative thermal route after receiving acce
 
 Record sound tomatoes entering a preserved-tomato, concentrate or powder route.
 
+Source basis — Per 1 kg prepared tomato output.
+
 - Selected flow: Tomato, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed accepted tomato input for the declared tomato route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared tomato output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `codex-cxs-13-1981`, `codex-cxs-57-1981`
@@ -131,13 +139,15 @@ Record sound tomatoes entering a preserved-tomato, concentrate or powder route.
 
 Record Chinese cabbage entering a kimchi route.
 
+Source basis — Per 1 kg prepared Chinese cabbage output.
+
 - Selected flow: Chinese cabbage, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed accepted cabbage input for the fermentation batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared Chinese cabbage output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `codex-cxs-223-2001`
@@ -146,13 +156,15 @@ Record Chinese cabbage entering a kimchi route.
 
 Record fresh olives entering the declared table-olive route.
 
+Source basis — Per 1 kg prepared olive output.
+
 - Selected flow: Olive, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed accepted olive input for the treatment batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared olive output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `codex-cxs-66-1981`
@@ -161,13 +173,15 @@ Record fresh olives entering the declared table-olive route.
 
 Record green beans entering a qualifying further-processed frozen route.
 
+Source basis — Per 1 kg prepared green bean output.
+
 - Selected flow: Green bean, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed accepted bean input for the declared route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared green bean output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `unsd-cpc-v3-21399-2025`, `codex-cxs-320-2015`
@@ -176,13 +190,15 @@ Record green beans entering a qualifying further-processed frozen route.
 
 Record green peas entering a qualifying further-processed frozen route.
 
+Source basis — Per 1 kg prepared green pea output.
+
 - Selected flow: Green pea, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed accepted pea input for the declared route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared green pea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `unsd-cpc-v3-21399-2025`, `codex-cxs-320-2015`
@@ -191,13 +207,15 @@ Record green peas entering a qualifying further-processed frozen route.
 
 Record water contacting product during washing, conveying or blanching preparation.
 
+Source basis — Per 1 kg prepared route feed.
+
 - Selected flow: Water, potable, at factory
 - Flow property / unit: Volume / m3
 - Amount rule: Submetered make-up water minus separately metered recirculated water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared route feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-water`
 - Sources: `codex-cxc-23-1979`, `eu-jrc-fdm-bref-2019`
@@ -206,13 +224,15 @@ Record water contacting product during washing, conveying or blanching preparati
 
 Record electricity used by sorting, washing, peeling, cutting and conveying equipment.
 
+Source basis — Per 1 kg prepared route feed.
+
 - Selected flow: Electricity, grid mix, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered consumption or documented equipment-time allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared route feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -233,13 +253,15 @@ None.
 
 Record the single identified prepared vegetable or pulse passed to preservation; the dataset description shall retain its botanical identity.
 
+Source basis — Quantitative reference of the preparation process.
+
 - Selected flow: Prepared vegetable or pulse route feed
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed accepted feed leaving preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Quantitative reference of the preparation process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -250,13 +272,15 @@ Record the single identified prepared vegetable or pulse passed to preservation;
 
 Record spoiled or specification-rejected vegetable matter separately from intentional trimming residues.
 
+Source basis — Per 1 kg prepared route feed.
+
 - Selected flow: Rejected vegetable matter
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed reject-bin mass net of container tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared route feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -265,13 +289,15 @@ Record spoiled or specification-rejected vegetable matter separately from intent
 
 Record stems, pods, cores, skins or other intentional trimming residue as one physical residue stream only when handled together.
 
+Source basis — Per 1 kg prepared route feed.
+
 - Selected flow: Vegetable trimming residue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed residue-bin mass net of container tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared route feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -280,13 +306,15 @@ Record stems, pods, cores, skins or other intentional trimming residue as one ph
 
 Record washing, conveying and blanching-preparation wastewater before treatment.
 
+Source basis — Per 1 kg prepared route feed.
+
 - Selected flow: Vegetable preparation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Submetered discharge or documented water balance excluding recirculated water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg prepared route feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -305,13 +333,15 @@ None.
 
 Record the identified output of preparation entering the selected preservation route.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Prepared vegetable or pulse route feed
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed transfer into preservation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-materials`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -320,13 +350,15 @@ Record the identified output of preparation entering the selected preservation r
 
 Record water retained in packing medium, brine or formulation separately from preparation and cleaning water.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Water, potable, at factory
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or batch-formulation water charged to preservation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-water`
 - Sources: `codex-cxs-297-2009`, `codex-cxs-66-1981`
@@ -335,13 +367,15 @@ Record water retained in packing medium, brine or formulation separately from pr
 
 Record salt used in packing medium, brining, salting or seasoning.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Sodium chloride, food grade
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed batch addition net of returned material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-297-2009`, `codex-cxs-66-1981`, `codex-cxs-223-2001`
@@ -350,13 +384,15 @@ Record salt used in packing medium, brining, salting or seasoning.
 
 Record food-grade calcium chloride only when used as a firming agent.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Calcium chloride, food grade
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed formulation addition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-297-2009`
@@ -365,13 +401,15 @@ Record food-grade calcium chloride only when used as a firming agent.
 
 Record food-grade citric acid used for product adjustment; confirm that acidification does not move the product to the vinegar or acetic-acid class.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Citric acid, food grade
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed formulation addition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-297-2009`
@@ -380,13 +418,15 @@ Record food-grade citric acid used for product adjustment; confirm that acidific
 
 Record sodium hydroxide charged to the alkali-treated olive route.
 
+Source basis — Per 1 kg treated olives.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed chemical addition net of returned solution.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg treated olives
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-66-1981`
@@ -395,13 +435,15 @@ Record sodium hydroxide charged to the alkali-treated olive route.
 
 Record red pepper powder used in kimchi seasoning.
 
+Source basis — Per 1 kg kimchi bulk product.
+
 - Selected flow: Red pepper powder
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed batch addition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg kimchi bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-223-2001`
@@ -410,13 +452,15 @@ Record red pepper powder used in kimchi seasoning.
 
 Record garlic used in the declared kimchi seasoning.
 
+Source basis — Per 1 kg kimchi bulk product.
+
 - Selected flow: Garlic, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed batch addition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg kimchi bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-223-2001`
@@ -425,13 +469,15 @@ Record garlic used in the declared kimchi seasoning.
 
 Record ginger used in the declared kimchi seasoning.
 
+Source basis — Per 1 kg kimchi bulk product.
+
 - Selected flow: Ginger, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed batch addition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg kimchi bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-223-2001`
@@ -440,13 +486,15 @@ Record ginger used in the declared kimchi seasoning.
 
 Record radish used in the declared kimchi seasoning.
 
+Source basis — Per 1 kg kimchi bulk product.
+
 - Selected flow: Radish, fresh
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed batch addition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg kimchi bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-ingredients`
 - Sources: `codex-cxs-223-2001`
@@ -455,13 +503,15 @@ Record radish used in the declared kimchi seasoning.
 
 Record electricity for pumps, cutters, evaporators, dryers, fermenters, retorts, freezers and controls attributable to the selected route.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Electricity, grid mix, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: Route submeter reading; exclude separately metered refrigeration electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `eu-jrc-fdm-bref-2019`, `frankowska-vegetables-2019`
@@ -470,13 +520,15 @@ Record electricity for pumps, cutters, evaporators, dryers, fermenters, retorts,
 
 Record externally supplied steam used for blanching, cooking, retorting, evaporation or drying.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Steam, purchased, at factory
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered useful energy based on steam and condensate conditions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `codex-cxc-23-1979`, `eu-jrc-fdm-bref-2019`
@@ -485,13 +537,15 @@ Record externally supplied steam used for blanching, cooking, retorting, evapora
 
 Record externally supplied non-steam heat used by preservation equipment.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Heat, purchased, at factory
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered useful heat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -500,13 +554,15 @@ Record externally supplied non-steam heat used by preservation equipment.
 
 Record electricity supplied to cold rooms, chillers and freezers for the qualifying product route.
 
+Source basis — Per 1 kg chilled or frozen preserved bulk product.
+
 - Selected flow: Electricity, grid mix, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: Refrigeration submeter reading allocated by measured service load or product residence time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg chilled or frozen preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `codex-cxs-223-2001`, `codex-cxs-320-2015`, `eu-jrc-fdm-bref-2019`
@@ -527,13 +583,15 @@ None.
 
 Record the declared preserved product before final package release, retaining the exact product and route identity.
 
+Source basis — Quantitative reference of the preservation process.
+
 - Selected flow: Preserved vegetable or pulse, bulk
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed conforming output transferred to filling or final release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Quantitative reference of the preservation process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-product`
 - Sources: `codex-cxs-297-2009`
@@ -544,13 +602,15 @@ Record the declared preserved product before final package release, retaining th
 
 Record off-spec or spilled preserved product separately from raw preparation residue.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Off-spec preserved vegetable product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or mass-balanced route loss with reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -559,13 +619,15 @@ Record off-spec or spilled preserved product separately from raw preparation res
 
 Record skins removed from the tomato route.
 
+Source basis — Per 1 kg tomato concentrate or powder.
+
 - Selected flow: Tomato skin residue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed residue leaving screening.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg tomato concentrate or powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `codex-cxs-57-1981`
@@ -574,13 +636,15 @@ Record skins removed from the tomato route.
 
 Record seeds removed from the tomato route separately from skins.
 
+Source basis — Per 1 kg tomato concentrate or powder.
+
 - Selected flow: Tomato seed residue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed seed residue leaving screening.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg tomato concentrate or powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `codex-cxs-57-1981`
@@ -589,13 +653,15 @@ Record seeds removed from the tomato route separately from skins.
 
 Record spent brine from olive treatment or fermentation before treatment.
 
+Source basis — Per 1 kg table olive bulk product.
+
 - Selected flow: Spent olive brine
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or tank-volume discharge.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg table olive bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `codex-cxs-66-1981`, `eu-jrc-fdm-bref-2019`
@@ -604,13 +670,15 @@ Record spent brine from olive treatment or fermentation before treatment.
 
 Record process water discharged by blanching, cooling, fermentation washing, retorting, evaporation or freezing.
 
+Source basis — Per 1 kg preserved bulk product.
+
 - Selected flow: Vegetable preservation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Submetered route discharge excluding cleaning wastewater and spent brine.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg preserved bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -621,13 +689,15 @@ Record process water discharged by blanching, cooling, fermentation washing, ret
 
 Record measured tomato powder particulate emitted after the installed air-control device.
 
+Source basis — Per 1 kg tomato powder.
+
 - Selected flow: Particulate matter, to air, unspecified particle size
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack measurement or reconciled capture-efficiency calculation for the drying route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg tomato powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -642,13 +712,15 @@ Record measured tomato powder particulate emitted after the installed air-contro
 
 Record preserved bulk product entering final filling or packaging.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Preserved vegetable or pulse, bulk
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed transfer to the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-product`
 - Sources: `codex-cxs-297-2009`
@@ -657,13 +729,15 @@ Record preserved bulk product entering final filling or packaging.
 
 Record the can body as a separate packaging component.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Tinplate steel can body
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued component count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `codex-cxs-297-2009`, `frankowska-vegetables-2019`
@@ -672,13 +746,15 @@ Record the can body as a separate packaging component.
 
 Record the can end separately from the can body.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Tinplate steel can end
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued component count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `codex-cxs-297-2009`, `frankowska-vegetables-2019`
@@ -687,13 +763,15 @@ Record the can end separately from the can body.
 
 Record the glass container separately from its closure.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Glass food jar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued jar count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `codex-cxs-297-2009`, `frankowska-vegetables-2019`
@@ -702,13 +780,15 @@ Record the glass container separately from its closure.
 
 Record the steel jar closure separately from the jar.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Steel food-jar closure
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued closure count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `codex-cxs-297-2009`
@@ -717,13 +797,15 @@ Record the steel jar closure separately from the jar.
 
 Record each retort pouch as one supplied laminate article; disclose its layer composition in metadata.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Multilayer retort pouch
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued pouch count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `codex-cxc-23-1979`
@@ -732,13 +814,15 @@ Record each retort pouch as one supplied laminate article; disclose its layer co
 
 Record the primary bag used for frozen product.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Polyethylene frozen-food bag
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued bag count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `codex-cxs-320-2015`
@@ -747,13 +831,15 @@ Record the primary bag used for frozen product.
 
 Record paper labels separately from containers and closures.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Printed paper label
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued label count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `frankowska-vegetables-2019`
@@ -762,13 +848,15 @@ Record paper labels separately from containers and closures.
 
 Record the secondary transport case separately from primary packaging.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Corrugated cardboard case
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued case count multiplied by verified unit mass, reconciled to line returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `frankowska-vegetables-2019`
@@ -777,13 +865,15 @@ Record the secondary transport case separately from primary packaging.
 
 Record pallet stretch film separately from other plastic packaging.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Polyethylene stretch film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed roll consumption net of unused returned film.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `frankowska-vegetables-2019`
@@ -792,13 +882,15 @@ Record pallet stretch film separately from other plastic packaging.
 
 Record non-returnable pallet use or the measured loss share of a returnable pallet pool.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Pallet issue records multiplied by verified mass and documented reuse allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-packaging`
 - Sources: `eu-pef-2021-2279`
@@ -807,13 +899,15 @@ Record non-returnable pallet use or the measured loss share of a returnable pall
 
 Record electricity used by filling, exhausting, sealing, labelling, inspection and case packing.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Electricity, grid mix, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: Packaging-line submeter reading.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `codex-cxc-23-1979`, `eu-jrc-fdm-bref-2019`
@@ -834,13 +928,15 @@ None.
 
 This is the reference output. Its exact vegetable or pulse, route, packing medium, product state and package shall be stated in dataset metadata.
 
+Output measurement — Set to 1 kg net product content; packaging mass is inventoried separately. Source basis — Quantitative reference of the foreground data package.
+
 - Selected flow: Other vegetables and pulses, preserved other than by vinegar, acetic acid or sugar, n.e.c.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Set to 1 kg net product content; packaging mass is inventoried separately.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Quantitative reference of the foreground data package
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-product`
 - Sources: `unsd-cpc-v3-21399-2025`
@@ -851,13 +947,15 @@ This is the reference output. Its exact vegetable or pulse, route, packing mediu
 
 Record sealed or filled product rejected before release, including its contents; record recoverable package components separately when disassembled.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Off-spec packaged preserved vegetable product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed reject mass net of separately recovered packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `codex-cxc-23-1979`
@@ -866,13 +964,15 @@ Record sealed or filled product rejected before release, including its contents;
 
 Record rejected can bodies, can ends and steel closures handled as one steel scrap stream.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Steel packaging scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed steel scrap net of container tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -881,13 +981,15 @@ Record rejected can bodies, can ends and steel closures handled as one steel scr
 
 Record broken or rejected glass jars separately from metal closures.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Glass packaging scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed glass scrap net of container tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -896,13 +998,15 @@ Record broken or rejected glass jars separately from metal closures.
 
 Record rejected pouches, bags and stretch film handled as the declared plastic scrap stream; split by polymer when separately handled.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Plastic packaging scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed plastic scrap net of container tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -911,13 +1015,15 @@ Record rejected pouches, bags and stretch film handled as the declared plastic s
 
 Record rejected labels and corrugated case material handled as the declared paper scrap stream.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Paper packaging scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed paper scrap net of container tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -936,13 +1042,15 @@ None.
 
 Record natural gas combusted on-site separately from every other fuel.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Natural gas, combusted on-site
 - Flow property / unit: Energy / MJ LHV
 - Amount rule: Metered volume converted with supplier-period lower heating value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-fuels`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -951,13 +1059,15 @@ Record natural gas combusted on-site separately from every other fuel.
 
 Record diesel combusted in stationary utility equipment separately.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Diesel fuel, combusted on-site
 - Flow property / unit: Energy / MJ LHV
 - Amount rule: Purchase and tank records converted with supplier-period lower heating value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-fuels`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -966,13 +1076,15 @@ Record diesel combusted in stationary utility equipment separately.
 
 Record liquefied petroleum gas combusted on-site separately.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Liquefied petroleum gas, combusted on-site
 - Flow property / unit: Energy / MJ LHV
 - Amount rule: Purchase and tank records converted with supplier-period lower heating value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-fuels`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -981,13 +1093,15 @@ Record liquefied petroleum gas combusted on-site separately.
 
 Record heavy fuel oil combusted on-site separately.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Heavy fuel oil, combusted on-site
 - Flow property / unit: Energy / MJ LHV
 - Amount rule: Purchase and tank records converted with supplier-period lower heating value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-fuels`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -996,13 +1110,15 @@ Record heavy fuel oil combusted on-site separately.
 
 Record wood chips combusted on-site separately from fossil fuels and state moisture content.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Wood chips, combusted on-site
 - Flow property / unit: Energy / MJ LHV
 - Amount rule: Weighed fuel converted with batch-specific lower heating value and moisture evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-fuels`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1011,13 +1127,15 @@ Record wood chips combusted on-site separately from fossil fuels and state moist
 
 Record make-up water entering on-site steam generation.
 
+Source basis — Per measured useful steam output.
+
 - Selected flow: Boiler feedwater
 - Flow property / unit: Volume / m3
 - Amount rule: Boiler make-up water meter reading.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful steam output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-water`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1038,13 +1156,15 @@ None.
 
 Record useful steam delivered to foreground users after distribution losses.
 
+Source basis — Quantitative reference of the steam utility process.
+
 - Selected flow: Steam, generated on-site
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered steam energy net of condensate return.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Quantitative reference of the steam utility process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1055,13 +1175,15 @@ Record useful steam delivered to foreground users after distribution losses.
 
 Record boiler blowdown water before treatment.
 
+Source basis — Per measured useful steam output.
+
 - Selected flow: Boiler blowdown wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or documented cycles-of-concentration balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful steam output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1070,13 +1192,15 @@ Record boiler blowdown water before treatment.
 
 Record solid ash from wood-chip or heavy-fuel-oil combustion separately from food residues and sludge.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Boiler ash
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed ash removed from utility equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1087,13 +1211,15 @@ Record solid ash from wood-chip or heavy-fuel-oil combustion separately from foo
 
 Record fossil carbon dioxide from on-site fuel combustion.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack measurement or fuel-specific calculation from recorded fossil fuel carbon content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-pef-2021-2279`
@@ -1102,13 +1228,15 @@ Record fossil carbon dioxide from on-site fuel combustion.
 
 Record biogenic carbon dioxide from wood-chip combustion separately from fossil carbon dioxide.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack measurement or biomass-carbon calculation from recorded wood-chip carbon content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-pef-2021-2279`
@@ -1117,13 +1245,15 @@ Record biogenic carbon dioxide from wood-chip combustion separately from fossil 
 
 Record nitrogen oxides from on-site combustion as the monitored reporting species.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack monitoring or fuel- and equipment-specific calculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1132,13 +1262,15 @@ Record nitrogen oxides from on-site combustion as the monitored reporting specie
 
 Record sulfur dioxide from on-site combustion separately.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack monitoring or calculation from measured fuel sulfur content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1147,13 +1279,15 @@ Record sulfur dioxide from on-site combustion separately.
 
 Record unburned methane from on-site combustion separately.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Methane, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack monitoring or fuel- and equipment-specific calculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1162,13 +1296,15 @@ Record unburned methane from on-site combustion separately.
 
 Record nitrous oxide from on-site combustion separately.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Dinitrogen monoxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack monitoring or fuel- and equipment-specific calculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1177,13 +1313,15 @@ Record nitrous oxide from on-site combustion separately.
 
 Record carbon monoxide from on-site combustion separately.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack monitoring or fuel- and equipment-specific calculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1192,13 +1330,15 @@ Record carbon monoxide from on-site combustion separately.
 
 Record particulate matter emitted after combustion air controls.
 
+Source basis — Per measured useful utility output.
+
 - Selected flow: Particulate matter, to air, unspecified particle size
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Stack monitoring or equipment-specific calculation after control efficiency.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured useful utility output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1207,13 +1347,15 @@ Record particulate matter emitted after combustion air controls.
 
 Record unrecovered R134a loss separately from every other refrigerant.
 
+Source basis — Per 1 kg refrigerated preserved product.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: R134a additions plus opening inventory minus recovery and closing inventory.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg refrigerated preserved product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-refrigerants`
 - Sources: `eu-pef-2021-2279`
@@ -1222,13 +1364,15 @@ Record unrecovered R134a loss separately from every other refrigerant.
 
 Record unrecovered R404A loss as its own refrigerant flow; use constituent flows instead if required by the target database.
 
+Source basis — Per 1 kg refrigerated preserved product.
+
 - Selected flow: Refrigerant R404A, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: R404A additions plus opening inventory minus recovery and closing inventory.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg refrigerated preserved product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-refrigerants`
 - Sources: `eu-pef-2021-2279`
@@ -1237,13 +1381,15 @@ Record unrecovered R404A loss as its own refrigerant flow; use constituent flows
 
 Record unrecovered ammonia refrigerant loss separately.
 
+Source basis — Per 1 kg refrigerated preserved product.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Ammonia additions plus opening inventory minus recovery and closing inventory.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg refrigerated preserved product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-refrigerants`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1258,13 +1404,15 @@ Record unrecovered ammonia refrigerant loss separately.
 
 Record water used for equipment, floor and container cleaning separately from product water.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Water, potable, at factory
 - Flow property / unit: Volume / m3
 - Amount rule: Cleaning-system submeter reading net of measured reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-water`
 - Sources: `codex-cxc-23-1979`, `eu-jrc-fdm-bref-2019`
@@ -1273,13 +1421,15 @@ Record water used for equipment, floor and container cleaning separately from pr
 
 Record sodium hydroxide used for cleaning separately from olive treatment chemical.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Sodium hydroxide cleaning agent
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Chemical issue or dosing-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-cleaning`
 - Sources: `codex-cxc-23-1979`, `eu-jrc-fdm-bref-2019`
@@ -1288,13 +1438,15 @@ Record sodium hydroxide used for cleaning separately from olive treatment chemic
 
 Record nitric acid used for cleaning separately.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Nitric acid cleaning agent
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Chemical issue or dosing-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-cleaning`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1303,13 +1455,15 @@ Record nitric acid used for cleaning separately.
 
 Record phosphoric acid used for cleaning separately.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Phosphoric acid cleaning agent
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Chemical issue or dosing-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-cleaning`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1318,13 +1472,15 @@ Record phosphoric acid used for cleaning separately.
 
 Record sodium hypochlorite used for sanitation separately.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Sodium hypochlorite sanitizer
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Chemical issue or dosing-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-cleaning`
 - Sources: `codex-cxc-23-1979`
@@ -1333,13 +1489,15 @@ Record sodium hypochlorite used for sanitation separately.
 
 Record peracetic acid used for sanitation separately.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Peracetic acid sanitizer
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Chemical issue or dosing-system record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-cleaning`
 - Sources: `codex-cxc-23-1979`
@@ -1348,13 +1506,15 @@ Record peracetic acid used for sanitation separately.
 
 Record electricity used by clean-in-place pumps, washers and sanitation equipment.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Electricity, grid mix, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: Cleaning-system submeter reading or documented operating-time allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1379,13 +1539,15 @@ None.
 
 Record spent alkaline cleaning solution separately from acid and sanitizer wastewater.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Alkaline cleaning wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Cleaning-program discharge meter or tank-volume record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1394,13 +1556,15 @@ Record spent alkaline cleaning solution separately from acid and sanitizer waste
 
 Record spent acid cleaning solution separately.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Acid cleaning wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Cleaning-program discharge meter or tank-volume record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1409,13 +1573,15 @@ Record spent acid cleaning solution separately.
 
 Record spent sanitizer solution separately from alkaline and acid cleaning wastewater.
 
+Source basis — Per 1 kg net finished product.
+
 - Selected flow: Sanitizer wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Sanitation-program discharge meter or tank-volume record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net finished product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `codex-cxc-23-1979`
@@ -1434,13 +1600,15 @@ None.
 
 Record the metered combined influent only after all upstream wastewater streams have been retained as separate process outputs.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Food-processing wastewater, to on-site treatment
 - Flow property / unit: Volume / m3
 - Amount rule: Treatment inlet flow meter reconciled to upstream wastewater streams.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1449,13 +1617,15 @@ Record the metered combined influent only after all upstream wastewater streams 
 
 Record electricity used by on-site wastewater treatment.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Electricity, grid mix, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: Treatment-plant submeter reading.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-energy`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1464,13 +1634,15 @@ Record electricity used by on-site wastewater treatment.
 
 Record ferric chloride used in wastewater treatment separately.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Ferric chloride coagulant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Dosing-system or chemical issue record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-treatment-chemicals`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1479,13 +1651,15 @@ Record ferric chloride used in wastewater treatment separately.
 
 Record wastewater flocculant polymer separately from coagulant.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Wastewater flocculant polymer
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Dosing-system or chemical issue record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-treatment-chemicals`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1510,13 +1684,15 @@ None.
 
 Record final treated effluent volume; direct pollutant releases are separate elementary-flow cards.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Treated food-processing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Final-effluent flow meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1525,13 +1701,15 @@ Record final treated effluent volume; direct pollutant releases are separate ele
 
 Record primary sludge separately from biological sludge and state wet or dry basis.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Primary food-processing wastewater sludge
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed removal with measured dry-matter fraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1540,13 +1718,15 @@ Record primary sludge separately from biological sludge and state wet or dry bas
 
 Record waste biological sludge separately from primary sludge and state wet or dry basis.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Biological food-processing wastewater sludge
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed removal with measured dry-matter fraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1555,13 +1735,15 @@ Record waste biological sludge separately from primary sludge and state wet or d
 
 Record screenings removed at treatment inlet separately from sludge.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Food-processing wastewater screenings
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed screened solids net of container tare.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-waste`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1572,13 +1754,15 @@ Record screenings removed at treatment inlet separately from sludge.
 
 Record chemical oxygen demand discharged in final effluent.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Flow-weighted final-effluent concentration multiplied by discharged volume.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-effluent`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1587,13 +1771,15 @@ Record chemical oxygen demand discharged in final effluent.
 
 Record total nitrogen discharged in final effluent separately.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Nitrogen, total, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Flow-weighted final-effluent concentration multiplied by discharged volume.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-effluent`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1602,13 +1788,15 @@ Record total nitrogen discharged in final effluent separately.
 
 Record total phosphorus discharged in final effluent separately.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Phosphorus, total, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Flow-weighted final-effluent concentration multiplied by discharged volume.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-effluent`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1617,13 +1805,15 @@ Record total phosphorus discharged in final effluent separately.
 
 Record suspended solids discharged in final effluent separately.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Suspended solids, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Flow-weighted final-effluent concentration multiplied by discharged volume.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-effluent`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1632,13 +1822,15 @@ Record suspended solids discharged in final effluent separately.
 
 Record measured or plant-modelled methane released by on-site wastewater treatment.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Methane, biogenic, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Off-gas measurement or treatment-specific carbon balance using recorded influent and effluent data.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-pef-2021-2279`
@@ -1647,13 +1839,15 @@ Record measured or plant-modelled methane released by on-site wastewater treatme
 
 Record measured or plant-modelled nitrous oxide released by nitrogen treatment.
 
+Source basis — Per 1 m3 wastewater influent treated.
+
 - Selected flow: Dinitrogen monoxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Off-gas measurement or treatment-specific nitrogen balance using recorded operating data.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 m3 wastewater influent treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `protocol-emissions`
 - Sources: `eu-pef-2021-2279`
@@ -1670,20 +1864,20 @@ Saleable tomato skins, seeds, vegetable residues, recovered brine ingredients, r
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| protocol-materials | preparation; preservation | vegetable or pulse input; intermediate | weighbridge, scale or batch record | material identity, supplier, lot, gross mass, tare, accepted mass, route, batch | Calibrated weighing reconciled to inventory movement | kg | Each receipt or batch | At least one representative annual period including seasonal campaigns | Each included site and route | Sum accepted mass by exact material and route; no aggregation across botanical identities | Calibration, lot traceability and annual mass balance |
-| protocol-ingredients | preservation | ingredient | formulation and dispensing record | ingredient identity, batch, issued mass, returned mass, concentration | Calibrated dispensing or verified formulation record | kg | Each batch | Same period as product output | Each included line | Sum net additions by atomic ingredient | Formula authorization and stock reconciliation |
-| protocol-packaging | packaging_release | packaging component | component issue and line return | component identity, composition, unit mass, issued count, returned count, rejects | Count multiplied by verified unit mass | kg | Each production order | Same period as product output | Each package format | Sum each component separately; allocate shared tertiary packaging by shipped mass | Supplier specification, count reconciliation and unit-mass checks |
-| protocol-product | preservation; packaging_release | conforming output | filler, check-weigher and release record | product identity, route, gross mass, tare, net mass, packing medium, solids, package, status | Calibrated weighing and quality release | kg | Each batch | Same period as all inputs | Each included product route | Sum only conforming released net content | Calibration and release certificate |
-| protocol-water | all applicable processes | incoming water | water meter and tank record | meter id, opening, closing, recirculation, use area | Submeter or reconciled water balance | m3 | Daily or per batch | Representative annual period | Each included site | Sum make-up water by use; do not count recirculation as new input | Meter calibration and site water balance |
-| protocol-energy | all applicable processes | electricity, heat or steam | meter and utility record | meter id, opening, closing, export, steam state, condensate return, process time | Calibrated submeter; documented allocation only for shared meter | kWh or MJ | Daily or per batch | Representative annual period | Each included site and line | Sum by energy carrier and route; subtract documented exports | Meter calibration, invoices and allocation check |
-| protocol-fuels | onsite_utilities | individual fuel | meter, purchase and tank record | fuel identity, quantity, density, LHV, moisture, opening and closing stock | Metered or stock-reconciled consumption | MJ LHV | Delivery and monthly reconciliation | Representative annual period | Each on-site utility unit | Convert each fuel separately; do not use a combined fuel flow | Invoice, tank reconciliation and supplier LHV |
-| protocol-refrigerants | onsite_utilities | individual refrigerant loss | service and inventory record | chemical identity, opening stock, additions, recovery, closing stock, equipment | Refrigerant mass balance | kg | Every service event and annual reconciliation | Representative annual period | Each refrigeration system | Calculate each chemical separately | Service tickets and inventory reconciliation |
-| protocol-cleaning | cleaning | individual cleaning agent | dosing and chemical issue record | chemical identity, concentration, issued mass, returned mass, program | Calibrated dosing or stock reconciliation | kg | Each cleaning program | Representative annual period | Each included line | Sum active supplied product by chemical | Dosing calibration and safety-data-sheet identity |
-| protocol-treatment-chemicals | wastewater_treatment | individual treatment chemical | dosing and chemical issue record | chemical identity, concentration, issued mass, returned mass, treatment stage | Calibrated dosing or stock reconciliation | kg | Each dosing period | Representative annual period | Each on-site treatment system | Sum net addition by chemical; do not aggregate coagulant and flocculant | Dosing calibration, chemical identity and stock reconciliation |
-| protocol-waste | all applicable processes | solid waste or sludge | waste scale and consignment record | waste identity, gross mass, tare, dry matter, destination, recovery status | Calibrated scale or contractor ticket | kg | Each collection | Same period as product output | Each included site | Sum each physically separate waste stream and destination | Ticket reconciliation and dry-matter analysis for sludge |
-| protocol-wastewater | all applicable processes | wastewater volume | flow meter and batch discharge | stream identity, volume, destination, recirculation | Submeter or verified water balance | m3 | Continuous total or each discharge | Representative annual period | Each source and treatment system | Preserve source streams before treatment aggregation | Meter calibration and water-balance closure |
-| protocol-effluent | wastewater_treatment | pollutant to water | flow and laboratory record | sampling time, flow, concentration, method, detection limit | Flow-weighted sampling and accredited analysis | kg | Permit frequency or representative composite sampling | Same period as treatment operation | Final discharge point | Multiply flow-weighted concentration by discharge volume for each pollutant | Laboratory report, method and detection-limit treatment |
-| protocol-emissions | preservation; onsite_utilities; wastewater_treatment | direct emission to air | stack, off-gas or engineering record | species, concentration or factor, gas flow, fuel or activity, control state | Measurement preferred; otherwise equipment-specific calculation from collected activity | kg | Permit frequency and representative operation | Representative annual period | Each direct emission source | Calculate each species separately | Monitoring report or calculation inputs and factor provenance |
+| protocol-materials | preparation; preservation | vegetable or pulse input; intermediate | weighbridge, scale or batch record | material identity, supplier, lot, gross mass, tare, accepted mass, route, batch | Calibrated weighing reconciled to inventory movement. Sum accepted mass by exact material and route; no aggregation across botanical identities | kg | Each receipt or batch | At least one representative annual period including seasonal campaigns | Each included site and route | per 1 kg reference flow | Calibration, lot traceability and annual mass balance |
+| protocol-ingredients | preservation | ingredient | formulation and dispensing record | ingredient identity, batch, issued mass, returned mass, concentration | Calibrated dispensing or verified formulation record. Sum net additions by atomic ingredient | kg | Each batch | Same period as product output | Each included line | per 1 kg reference flow | Formula authorization and stock reconciliation |
+| protocol-packaging | packaging_release | packaging component | component issue and line return | component identity, composition, unit mass, issued count, returned count, rejects | Count multiplied by verified unit mass. Sum each component separately; allocate shared tertiary packaging by shipped mass | kg | Each production order | Same period as product output | Each package format | per 1 kg reference flow | Supplier specification, count reconciliation and unit-mass checks |
+| protocol-product | preservation; packaging_release | conforming output | filler, check-weigher and release record | product identity, route, gross mass, tare, net mass, packing medium, solids, package, status | Calibrated weighing and quality release. Sum only conforming released net content | kg | Each batch | Same period as all inputs | Each included product route | per 1 kg reference flow | Calibration and release certificate |
+| protocol-water | all applicable processes | incoming water | water meter and tank record | meter id, opening, closing, recirculation, use area | Submeter or reconciled water balance. Sum make-up water by use; do not count recirculation as new input | m3 | Daily or per batch | Representative annual period | Each included site | per 1 kg reference flow | Meter calibration and site water balance |
+| protocol-energy | all applicable processes | electricity, heat or steam | meter and utility record | meter id, opening, closing, export, steam state, condensate return, process time | Calibrated submeter; documented allocation only for shared meter. Sum by energy carrier and route; subtract documented exports | kWh or MJ | Daily or per batch | Representative annual period | Each included site and line | per 1 kg reference flow | Meter calibration, invoices and allocation check |
+| protocol-fuels | onsite_utilities | individual fuel | meter, purchase and tank record | fuel identity, quantity, density, LHV, moisture, opening and closing stock | Metered or stock-reconciled consumption. Convert each fuel separately; do not use a combined fuel flow | MJ LHV | Delivery and monthly reconciliation | Representative annual period | Each on-site utility unit | per 1 kg reference flow | Invoice, tank reconciliation and supplier LHV |
+| protocol-refrigerants | onsite_utilities | individual refrigerant loss | service and inventory record | chemical identity, opening stock, additions, recovery, closing stock, equipment | Refrigerant mass balance. Calculate each chemical separately | kg | Every service event and annual reconciliation | Representative annual period | Each refrigeration system | per 1 kg reference flow | Service tickets and inventory reconciliation |
+| protocol-cleaning | cleaning | individual cleaning agent | dosing and chemical issue record | chemical identity, concentration, issued mass, returned mass, program | Calibrated dosing or stock reconciliation. Sum active supplied product by chemical | kg | Each cleaning program | Representative annual period | Each included line | per 1 kg reference flow | Dosing calibration and safety-data-sheet identity |
+| protocol-treatment-chemicals | wastewater_treatment | individual treatment chemical | dosing and chemical issue record | chemical identity, concentration, issued mass, returned mass, treatment stage | Calibrated dosing or stock reconciliation. Sum net addition by chemical; do not aggregate coagulant and flocculant | kg | Each dosing period | Representative annual period | Each on-site treatment system | per 1 kg reference flow | Dosing calibration, chemical identity and stock reconciliation |
+| protocol-waste | all applicable processes | solid waste or sludge | waste scale and consignment record | waste identity, gross mass, tare, dry matter, destination, recovery status | Calibrated scale or contractor ticket. Sum each physically separate waste stream and destination | kg | Each collection | Same period as product output | Each included site | per 1 kg reference flow | Ticket reconciliation and dry-matter analysis for sludge |
+| protocol-wastewater | all applicable processes | wastewater volume | flow meter and batch discharge | stream identity, volume, destination, recirculation | Submeter or verified water balance. Preserve source streams before treatment aggregation | m3 | Continuous total or each discharge | Representative annual period | Each source and treatment system | per 1 kg reference flow | Meter calibration and water-balance closure |
+| protocol-effluent | wastewater_treatment | pollutant to water | flow and laboratory record | sampling time, flow, concentration, method, detection limit | Flow-weighted sampling and accredited analysis. Multiply flow-weighted concentration by discharge volume for each pollutant | kg | Permit frequency or representative composite sampling | Same period as treatment operation | Final discharge point | per 1 kg reference flow | Laboratory report, method and detection-limit treatment |
+| protocol-emissions | preservation; onsite_utilities; wastewater_treatment | direct emission to air | stack, off-gas or engineering record | species, concentration or factor, gas flow, fuel or activity, control state | Measurement preferred; otherwise equipment-specific calculation from collected activity. Calculate each species separately | kg | Permit frequency and representative operation | Representative annual period | Each direct emission source | per 1 kg reference flow | Monitoring report or calculation inputs and factor provenance |
 
 ### Calculation Rules
 
@@ -1694,6 +1888,7 @@ Saleable tomato skins, seeds, vegetable residues, recovered brine ingredients, r
 | steam-energy | Purchased or on-site steam | useful steam energy = steam mass × (supply enthalpy - returned-condensate enthalpy) | steam mass, pressure, temperature, condensate state | MJ useful steam | eu-jrc-fdm-bref-2019 |
 | pollutant-load | Wastewater release | pollutant mass = flow-weighted concentration × discharged volume, with explicit unit conversion | concentration; discharge volume | kg pollutant | eu-jrc-fdm-bref-2019 |
 | refrigerant-loss | Each refrigerant | loss = opening inventory + additions - recovered mass - closing inventory; investigate negative or implausible balances | refrigerant inventory and service records | kg emitted chemical | eu-pef-2021-2279 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

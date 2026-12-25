@@ -37,11 +37,11 @@ The category is technologically diverse. A dataset shall represent one declared 
 | How much | 1 kg net finished product, excluding external packaging |
 | How well | Meets the declared connector-interface, fibre-compatibility, end-face, cleanliness, insertion-loss or attenuation, return-loss, and applicable performance acceptance criteria |
 | How long or cycle | The declared manufacturing reporting period or complete production campaign represented by the foreground records |
-| reference_flow_link | The net conforming output mass is linked to the Tiangong product flow and Mass reference property below |
+| reference_flow_link | `packaged_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Connectors for optical fibres, optical fibre bundles or cables `5f90c9f6-a484-428c-8846-89bece3a62ec` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The category is technologically diverse. A dataset shall represent one declared 
 | Required qualifiers | product form: plug, adaptor or coupler, receptacle, connector set, or other declared form; connector-interface family and mating configuration; single-fibre or multi-fibre channel count; compatible fibre type and category, including single-mode or multimode; ferrule, alignment element or lens form and material, or not applicable; housing, shell, sleeve, spring, boot and protective-cap material breakdown as applicable; end-face geometry or optical-interface finish, including PC, UPC, APC, expanded-beam, pre-polished or other declared design; termination and assembly route; declared optical test wavelength and launch condition; insertion-loss or attenuation test method, acceptance criterion and coverage; return-loss test method, acceptance criterion and coverage; end-face inspection and cleaning method; operating-service environment or performance grade; assembly yield, rework and reject basis; packaging bill of materials; production geography, period and represented product-mix shares |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The net conforming output mass is linked to the Tiangong product flow and Mass reference property below
 
 ## 4. Measurement and Unit Rules
 
@@ -114,7 +116,7 @@ Record each material entering in-house component fabrication separately by mater
 - Amount rule: measured issued mass minus documented returns to stores
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -129,7 +131,7 @@ Record electricity, fuels, and thermal energy consumed by forming, machining, mo
 - Amount rule: metered process energy or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_energy`
@@ -144,7 +146,7 @@ Record water, machining fluids, mould-release agents, plating chemicals, coating
 - Amount rule: measured consumption by material or chemical identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_water_and_aids`
@@ -167,7 +169,7 @@ Record accepted component mass transferred to kitting, disaggregated by componen
 - Amount rule: calculated from accepted component counts and measured product-specific mass, reconciled to production records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_yield_and_waste`
@@ -184,7 +186,7 @@ Record scrap and rejected components by material and destination, distinguishing
 - Amount rule: measured waste mass plus documented reject mass leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_yield_and_waste`
@@ -199,7 +201,7 @@ Record wastewater and spent baths when wet machining, cleaning, plating, or coat
 - Amount rule: measured discharge or removal quantity by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_water_and_aids`
@@ -216,7 +218,7 @@ Record reportable direct air or water emissions from onsite thermal, coating, pl
 - Amount rule: measured or permit-method calculated direct emission
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -237,7 +239,7 @@ Record the product-specific bill of materials for purchased ferrules, alignment 
 - Amount rule: received or issued mass reconciled to product-specific bill of materials and inventory movement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_parts_bom`
@@ -252,7 +254,7 @@ Record packaging received with connector components and its material-specific ma
 - Amount rule: measured received packaging mass assigned to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_kitting`
@@ -267,7 +269,7 @@ Record electricity used for incoming inspection, controlled storage, automated f
 - Amount rule: metered electricity or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_kitting`
@@ -290,7 +292,7 @@ Record accepted components released to termination or assembly after incoming in
 - Amount rule: accepted issued mass calculated from receiving and inspection records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_and_kitting`
@@ -307,7 +309,7 @@ Record rejected incoming parts and discarded incoming packaging separately by ma
 - Amount rule: measured rejected or discarded mass by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_and_kitting`
@@ -330,7 +332,7 @@ Record the kitted connector body, ferrule or optical interface, and the exact fi
 - Amount rule: measured or bill-of-material mass issued to termination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_termination_materials_and_energy`
@@ -345,7 +347,7 @@ Record adhesives, primers, crimp parts, splice protectors, polishing films or sl
 - Amount rule: measured issue less documented return, with count-to-mass conversion where needed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_termination_materials_and_energy`
@@ -360,7 +362,7 @@ Record electricity and thermal energy for preparation, adhesive curing, cleaving
 - Amount rule: metered energy or documented equipment-time allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_termination_materials_and_energy`
@@ -383,7 +385,7 @@ Record terminated and end-face-prepared interfaces transferred to final assembly
 - Amount rule: calculated accepted mass after termination inspection
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_termination_yield_and_waste`
@@ -400,7 +402,7 @@ Record fibre offcuts, spent polishing media, contaminated wipes, adhesive waste,
 - Amount rule: measured waste and reject mass, including outsourced hazardous-waste records where applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_termination_yield_and_waste`
@@ -417,7 +419,7 @@ Record reportable direct emissions from adhesives, solvents, cleaning agents, or
 - Amount rule: monitored or documented calculation-method emission
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -438,7 +440,7 @@ Record every component entering assembly by function and material, including fer
 - Amount rule: measured or bill-of-material mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials_and_energy`
@@ -453,7 +455,7 @@ Record assembly adhesives, lubricants, fasteners, compressed air, electricity, a
 - Amount rule: measured issue or metered consumption, with documented shared-resource allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials_and_energy`
@@ -476,7 +478,7 @@ Record assembled product mass before final cleaning, inspection, and optical tes
 - Amount rule: calculated accepted assembly mass from production and weight records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_yield_and_waste`
@@ -493,7 +495,7 @@ Record assembly rejects and residues by material, reason, rework status, and fin
 - Amount rule: measured mass leaving assembly without internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_yield_and_waste`
@@ -516,7 +518,7 @@ Record the product form, interface, fibre type, end-face condition, batch, and m
 - Amount rule: measured or calculated submitted mass by batch and product variant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_input_and_energy`
@@ -531,7 +533,7 @@ Record electricity for inspection and test equipment plus cleaning consumables a
 - Amount rule: metered energy and measured consumable issue less returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_input_and_energy`
@@ -554,7 +556,7 @@ Record only products that pass the declared inspection and optical-performance a
 - Amount rule: measured conforming net product mass before external packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conforming_output_and_tests`
@@ -569,7 +571,7 @@ Record products routed to rework and all repeated cleaning, polishing, assembly,
 - Amount rule: measured rework mass by failure mode and destination process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_yield_rework_and_rejects`
@@ -586,7 +588,7 @@ Record products rejected after final inspection or optical testing by material, 
 - Amount rule: measured final reject mass excluding successfully reworked product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_yield_rework_and_rejects`
@@ -609,7 +611,7 @@ Record the net conforming product transferred to packaging by product variant.
 - Amount rule: measured net conforming product mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_mass`
@@ -624,7 +626,7 @@ Record bags, trays, reels, caps used only for shipment protection, labels, carto
 - Amount rule: measured packaging issue and metered or allocated packaging energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom_and_energy`
@@ -642,12 +644,14 @@ Record bags, trays, reels, caps used only for shipment protection, labels, carto
 
 Record 1 kg net conforming connector hardware at the plant gate with packaging inventoried separately.
 
+Output measurement — normalize the measured net conforming output to exactly 1 kg; do not add packaging mass.
+
 - Selected flow: Connectors for optical fibres, optical fibre bundles or cables `5f90c9f6-a484-428c-8846-89bece3a62ec`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: normalize the measured net conforming output to exactly 1 kg; do not add packaging mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output_mass`
@@ -664,7 +668,7 @@ Record packaging scrap and damaged packaging by material and treatment route.
 - Amount rule: measured packaging waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming final connector hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom_and_energy`
@@ -685,26 +689,28 @@ Record packaging scrap and damaged packaging by material and treatment route.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_fabrication` | raw materials for in-house connector components | material issue and return record | product id; component function; material grade; supplied state; lot; gross issue; return; unit; date | ERP issue and return records reconciled to calibrated weighing | kg | per lot or batch | declared reporting period | all onsite component lines in scope | sum net issue by material and product variant, then normalize to conforming output | supplier specification; material certificate; scale calibration; ERP reconciliation |
-| `cp_component_energy` | `component_fabrication` | energy for component forming and finishing | meter and equipment-run record | energy carrier; meter id; start and end readings; machine; run time; batch; allocation driver | calibrated submeter or shared-meter allocation using documented physical driver | kWh or MJ | per batch or meter interval | declared reporting period | all onsite component operations in scope | aggregate by carrier and allocate only documented shared use | meter calibration; utility reconciliation; allocation worksheet |
-| `cp_component_water_and_aids` | `component_fabrication` | process water, aids, wastewater and spent baths | meter, issue, discharge and waste manifest | material or chemical id; quantity; concentration; batch; discharge; treatment route; date | calibrated meter, inventory issue, laboratory record, and waste manifest | kg or m3 | per batch or discharge | declared reporting period | wet or chemical component operations in scope | aggregate separately by material and treatment route | meter calibration; SDS; laboratory result; waste manifest |
-| `cp_component_yield_and_waste` | `component_fabrication` | accepted components, scrap and rejects | production and scrap record | component id; material; started count or mass; accepted count or mass; rework; scrap; destination | production execution record reconciled to calibrated weight samples and waste records | count and kg | per batch | declared reporting period | all onsite component lines in scope | calculate accepted mass and material-specific scrap without double-counting rework | batch traveler; scale calibration; waste ticket; reconciliation |
-| `cp_direct_emissions` | `component_fabrication` | direct air and water emissions | monitoring or permit-calculation record | pollutant; source; measured value; activity; factor or method; period; control device | direct monitoring or documented regulatory calculation method | pollutant-specific kg | monitoring or reporting interval | declared reporting period | all onsite sources attributable to included processes | aggregate pollutant-specific releases and document allocation of shared sources | calibration; laboratory report; permit method; calculation worksheet |
-| `cp_purchased_parts_bom` | `parts_receiving_and_kitting` | purchased connector and adaptor components | product-specific bill of materials and receiving record | SKU; product form; interface; component function; material; supplier state; quantity; unit mass; supplier; lot | controlled BOM reconciled to purchase receipts, inventory movements and calibrated mass samples | kg | per BOM revision and receiving lot | declared reporting period | all represented SKUs and suppliers | calculate mass by component and material; weight product-mix shares by conforming output mass | approved BOM; supplier declaration; sample weighing; receiving inspection |
-| `cp_receiving_and_kitting` | `parts_receiving_and_kitting` | incoming packaging, kitting energy, accepted parts and rejects | receiving, inspection, packaging and meter record | lot; component; accepted; rejected; reason; packaging material and mass; energy; date | receiving inspection system, calibrated scale and meter or documented allocation | kg and kWh | per lot or batch | declared reporting period | receiving and kitting area for represented production | aggregate accepted and rejected mass, packaging and energy by represented product | inspection record; scale and meter calibration; waste ticket |
-| `cp_termination_materials_and_energy` | `termination_and_endface` | fibre, termination consumables and energy | batch traveler, material issue and equipment record | product id; fibre type; termination route; adhesive; polishing or cleaning consumable; issued and returned quantity; energy; batch | controlled issue records, equipment counters, calibrated scale and meter | kg, count, kWh or MJ | per batch | declared reporting period | all included termination and end-face lines | convert counts using product-specific measured mass and aggregate by route and product | BOM; batch traveler; scale and meter calibration; consumable lot trace |
-| `cp_termination_yield_and_waste` | `termination_and_endface` | accepted interfaces, rework and termination waste | termination inspection and waste record | started units; accepted units; rework; fibre offcuts; polishing waste; adhesive waste; reject mass; destination | batch inspection record and calibrated waste weighing | count and kg | per batch | declared reporting period | all included termination routes | calculate accepted mass, rework and waste by route without double-counting | inspection record; scale calibration; waste manifest |
-| `cp_assembly_materials_and_energy` | `connector_adapter_assembly` | assembly components, aids and energy | assembly BOM, issue, meter and machine record | product id; component; material; issued quantity; return; aid; energy; machine time; batch | controlled BOM and issue records with calibrated meter or physical-driver allocation | kg, kWh or MJ | per batch | declared reporting period | all connector and adaptor assembly lines in scope | aggregate net materials and energy by product and route | approved BOM; issue reconciliation; meter calibration; allocation worksheet |
-| `cp_assembly_yield_and_waste` | `connector_adapter_assembly` | assembled product, rework and rejects | assembly production and reject record | started units or mass; accepted; rework; reject; failure mode; material; destination | production execution record and calibrated weighing | count and kg | per batch | declared reporting period | all assembly lines in scope | calculate assembled mass, rework and unrecovered rejects by product | batch record; scale calibration; reject disposition |
-| `cp_test_input_and_energy` | `inspection_and_optical_testing` | products submitted, test energy and cleaning consumables | test-queue, meter and consumable record | product id; batch; submitted count and mass; equipment; energy; cleaning material; quantity; date | test execution system, calibrated meter and controlled consumable issue | count, kg, kWh or MJ | per test batch or meter interval | declared reporting period | all final inspection and optical-test stations in scope | aggregate submitted product, energy and consumables by product and test route | test queue; meter calibration; consumable reconciliation |
-| `cp_conforming_output_and_tests` | `inspection_and_optical_testing` | conforming output and optical-performance evidence | serialized or lot test and inspection record | product form; interface; fibre type; end-face; wavelength; launch condition; method; instrument; calibration; insertion loss or attenuation; return loss; acceptance criterion; tested count; passed count; output mass | IEC-aligned or declared equivalent test procedure using calibrated equipment, linked to product and batch | dB, count and kg | per tested item or declared sample | declared reporting period | every represented product and test route | retain distributions and coverage by SKU; sum only conforming net output mass | raw test file; calibration certificate; end-face image or report; acceptance specification |
-| `cp_final_yield_rework_and_rejects` | `inspection_and_optical_testing` | final yield, rework and rejects | disposition and rework-loop record | submitted; first-pass pass; rework route; retest; final pass; reject; failure mode; reject mass; destination | quality management system linked to production and test records | count and kg | per batch | declared reporting period | all products submitted to final quality assurance | calculate first-pass and final yield, rework and reject rates on one consistent count or mass basis | disposition approval; rework traveler; retest result; waste ticket |
-| `cp_packaging_bom_and_energy` | `packaging` | outbound packaging, packaging energy and scrap | packaging specification, issue, meter and waste record | product id; packaging level; material; quantity; unit mass; issue; return; energy; scrap; date | controlled packaging BOM, calibrated sample weighing, issue reconciliation and meter | kg and kWh or MJ | per packaging batch and specification revision | declared reporting period | all packaging applied at plant gate | aggregate packaging and scrap by material and product; keep energy by carrier | approved packaging specification; scale and meter calibration; issue and waste reconciliation |
-| `cp_product_output_mass` | `packaging` | net conforming reference-product mass | final production and shipment record | product id; conforming count; net unit mass; net product mass; packaging mass; lot; shipment date | calibrated scale or validated product-specific count-to-mass conversion, reconciled to shipments | kg | per production or shipment lot | declared reporting period | all represented products leaving the plant gate | sum net product mass excluding packaging and normalize inventory to 1 kg | scale calibration; product mass study; shipment reconciliation |
+| `cp_component_materials` | `component_fabrication` | raw materials for in-house connector components | material issue and return record | product id; component function; material grade; supplied state; lot; gross issue; return; unit; date | ERP issue and return records reconciled to calibrated weighing. sum net issue by material and product variant, then normalize to conforming output | kg | per lot or batch | declared reporting period | all onsite component lines in scope | per 1 kg reference flow | supplier specification; material certificate; scale calibration; ERP reconciliation |
+| `cp_component_energy` | `component_fabrication` | energy for component forming and finishing | meter and equipment-run record | energy carrier; meter id; start and end readings; machine; run time; batch; allocation driver | calibrated submeter or shared-meter allocation using documented physical driver. aggregate by carrier and allocate only documented shared use | kWh or MJ | per batch or meter interval | declared reporting period | all onsite component operations in scope | per 1 kg reference flow | meter calibration; utility reconciliation; allocation worksheet |
+| `cp_component_water_and_aids` | `component_fabrication` | process water, aids, wastewater and spent baths | meter, issue, discharge and waste manifest | material or chemical id; quantity; concentration; batch; discharge; treatment route; date | calibrated meter, inventory issue, laboratory record, and waste manifest. aggregate separately by material and treatment route | kg or m3 | per batch or discharge | declared reporting period | wet or chemical component operations in scope | per 1 kg reference flow | meter calibration; SDS; laboratory result; waste manifest |
+| `cp_component_yield_and_waste` | `component_fabrication` | accepted components, scrap and rejects | production and scrap record | component id; material; started count or mass; accepted count or mass; rework; scrap; destination | production execution record reconciled to calibrated weight samples and waste records. calculate accepted mass and material-specific scrap without double-counting rework | count and kg | per batch | declared reporting period | all onsite component lines in scope | per 1 kg reference flow | batch traveler; scale calibration; waste ticket; reconciliation |
+| `cp_direct_emissions` | `component_fabrication` | direct air and water emissions | monitoring or permit-calculation record | pollutant; source; measured value; activity; factor or method; period; control device | direct monitoring or documented regulatory calculation method. aggregate pollutant-specific releases and document allocation of shared sources | pollutant-specific kg | monitoring or reporting interval | declared reporting period | all onsite sources attributable to included processes | per 1 kg reference flow | calibration; laboratory report; permit method; calculation worksheet |
+| `cp_purchased_parts_bom` | `parts_receiving_and_kitting` | purchased connector and adaptor components | product-specific bill of materials and receiving record | SKU; product form; interface; component function; material; supplier state; quantity; unit mass; supplier; lot | controlled BOM reconciled to purchase receipts, inventory movements and calibrated mass samples. calculate mass by component and material; weight product-mix shares by conforming output mass | kg | per BOM revision and receiving lot | declared reporting period | all represented SKUs and suppliers | per 1 kg reference flow | approved BOM; supplier declaration; sample weighing; receiving inspection |
+| `cp_receiving_and_kitting` | `parts_receiving_and_kitting` | incoming packaging, kitting energy, accepted parts and rejects | receiving, inspection, packaging and meter record | lot; component; accepted; rejected; reason; packaging material and mass; energy; date | receiving inspection system, calibrated scale and meter or documented allocation. aggregate accepted and rejected mass, packaging and energy by represented product | kg and kWh | per lot or batch | declared reporting period | receiving and kitting area for represented production | per 1 kg reference flow | inspection record; scale and meter calibration; waste ticket |
+| `cp_termination_materials_and_energy` | `termination_and_endface` | fibre, termination consumables and energy | batch traveler, material issue and equipment record | product id; fibre type; termination route; adhesive; polishing or cleaning consumable; issued and returned quantity; energy; batch | controlled issue records, equipment counters, calibrated scale and meter. convert counts using product-specific measured mass and aggregate by route and product | kg, count, kWh or MJ | per batch | declared reporting period | all included termination and end-face lines | per 1 kg reference flow | BOM; batch traveler; scale and meter calibration; consumable lot trace |
+| `cp_termination_yield_and_waste` | `termination_and_endface` | accepted interfaces, rework and termination waste | termination inspection and waste record | started units; accepted units; rework; fibre offcuts; polishing waste; adhesive waste; reject mass; destination | batch inspection record and calibrated waste weighing. calculate accepted mass, rework and waste by route without double-counting | count and kg | per batch | declared reporting period | all included termination routes | per 1 kg reference flow | inspection record; scale calibration; waste manifest |
+| `cp_assembly_materials_and_energy` | `connector_adapter_assembly` | assembly components, aids and energy | assembly BOM, issue, meter and machine record | product id; component; material; issued quantity; return; aid; energy; machine time; batch | controlled BOM and issue records with calibrated meter or physical-driver allocation. aggregate net materials and energy by product and route | kg, kWh or MJ | per batch | declared reporting period | all connector and adaptor assembly lines in scope | per 1 kg reference flow | approved BOM; issue reconciliation; meter calibration; allocation worksheet |
+| `cp_assembly_yield_and_waste` | `connector_adapter_assembly` | assembled product, rework and rejects | assembly production and reject record | started units or mass; accepted; rework; reject; failure mode; material; destination | production execution record and calibrated weighing. calculate assembled mass, rework and unrecovered rejects by product | count and kg | per batch | declared reporting period | all assembly lines in scope | per 1 kg reference flow | batch record; scale calibration; reject disposition |
+| `cp_test_input_and_energy` | `inspection_and_optical_testing` | products submitted, test energy and cleaning consumables | test-queue, meter and consumable record | product id; batch; submitted count and mass; equipment; energy; cleaning material; quantity; date | test execution system, calibrated meter and controlled consumable issue. aggregate submitted product, energy and consumables by product and test route | count, kg, kWh or MJ | per test batch or meter interval | declared reporting period | all final inspection and optical-test stations in scope | per 1 kg reference flow | test queue; meter calibration; consumable reconciliation |
+| `cp_conforming_output_and_tests` | `inspection_and_optical_testing` | conforming output and optical-performance evidence | serialized or lot test and inspection record | product form; interface; fibre type; end-face; wavelength; launch condition; method; instrument; calibration; insertion loss or attenuation; return loss; acceptance criterion; tested count; passed count; output mass | IEC-aligned or declared equivalent test procedure using calibrated equipment, linked to product and batch. retain distributions and coverage by SKU; sum only conforming net output mass | dB, count and kg | per tested item or declared sample | declared reporting period | every represented product and test route | per 1 kg reference flow | raw test file; calibration certificate; end-face image or report; acceptance specification |
+| `cp_final_yield_rework_and_rejects` | `inspection_and_optical_testing` | final yield, rework and rejects | disposition and rework-loop record | submitted; first-pass pass; rework route; retest; final pass; reject; failure mode; reject mass; destination | quality management system linked to production and test records. calculate first-pass and final yield, rework and reject rates on one consistent count or mass basis | count and kg | per batch | declared reporting period | all products submitted to final quality assurance | per 1 kg reference flow | disposition approval; rework traveler; retest result; waste ticket |
+| `cp_packaging_bom_and_energy` | `packaging` | outbound packaging, packaging energy and scrap | packaging specification, issue, meter and waste record | product id; packaging level; material; quantity; unit mass; issue; return; energy; scrap; date | controlled packaging BOM, calibrated sample weighing, issue reconciliation and meter. aggregate packaging and scrap by material and product; keep energy by carrier | kg and kWh or MJ | per packaging batch and specification revision | declared reporting period | all packaging applied at plant gate | per 1 kg reference flow | approved packaging specification; scale and meter calibration; issue and waste reconciliation |
+| `cp_product_output_mass` | `packaging` | net conforming reference-product mass | final production and shipment record | product id; conforming count; net unit mass; net product mass; packaging mass; lot; shipment date | calibrated scale or validated product-specific count-to-mass conversion, reconciled to shipments. sum net product mass excluding packaging and normalize inventory to 1 kg | kg | per production or shipment lot | declared reporting period | all represented products leaving the plant gate | per 1 kg reference flow | scale calibration; product mass study; shipment reconciliation |
 
 ### Calculation Rules
 

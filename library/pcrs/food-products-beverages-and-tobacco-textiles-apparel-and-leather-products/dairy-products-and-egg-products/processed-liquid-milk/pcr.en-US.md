@@ -37,11 +37,11 @@ Tiangong process `bf42212c-0425-402b-85bc-64ec44aec568` is an identity reference
 | How much | 1 kg net mass of processed liquid milk, excluding the mass of its primary and secondary packaging |
 | How well | Conforms to the declared animal species, fat class, solids or fortification specification, heat-treatment route, homogenisation state, packaging configuration, and applicable food-safety requirements |
 | How long or cycle | One production lot at release from the dairy gate; shelf-life duration and required storage temperature are declared but no consumer storage service is included |
-| reference_flow_link | The functional unit is realised by exactly 1 kg of the Tiangong product flow specified below |
+| reference_flow_link | `processed_liquid_milk_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net processed liquid milk |
+| Reference amount | 1 |
 | Reference product flow | Processed liquid milk `02cfe33a-6f85-4477-bfde-c8057d01cfa1` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Tiangong process `bf42212c-0425-402b-85bc-64ec44aec568` is an identity reference
 | Required qualifiers | animal species and source-milk identity; raw-milk versus composition-equivalent reconstituted route; fat class or measured fat content; protein and total-solids basis; heat-treatment route; homogenisation state; fortification; package material and nominal fill size or bulk delivery; net-product mass basis; production geography; dairy-gate storage temperature; declared shelf life |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realised by exactly 1 kg of the Tiangong product flow specified below
+
+Quantity basis — 1 kg net processed liquid milk
 
 ## 4. Measurement and Unit Rules
 
@@ -101,12 +105,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Accepted raw milk, or declared preserved milk components and water for a composition-equivalent reconstituted route, enters the foreground dairy after quantity, temperature, quality, species, and composition checks.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Site- and species-specific source milk or declared reconstitution components; exact Tiangong flow identity must be selected for the foreground package
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection, normalized to the net reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milk_mass_and_composition`
@@ -124,12 +130,14 @@ Accepted raw milk, or declared preserved milk components and water for a composi
 
 Electricity for unloading, pumping, cooling, storage agitation, clarification, and separation is recorded from submeters or a documented facility allocation.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Geography- and voltage-matched electricity product flow
 - Flow property / unit: Energy / kWh
 - Amount rule: measured electricity attributable to reception and standardisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -147,12 +155,14 @@ Electricity for unloading, pumping, cooling, storage agitation, clarification, a
 
 Accepted milk after the declared clarification, separation, composition adjustment, reconstitution, or storage steps is passed to heat treatment.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Standardised milk intermediate, represented as an internal product flow without reusing the final reference product as an external output
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled with source milk, co-products, rejects, and retained line inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milk_mass_and_composition`
@@ -162,12 +172,14 @@ Accepted milk after the declared clarification, separation, composition adjustme
 
 When fat standardisation or separation produces a marketable milk fraction, record its measured mass and composition as a co-product rather than a waste.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Exact cream or milk-fraction product flow matching the sold or transferred material
 - Flow property / unit: Mass / kg
 - Amount rule: measured co-product mass and composition leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milk_mass_and_composition`
@@ -179,12 +191,14 @@ When fat standardisation or separation produces a marketable milk fraction, reco
 
 Rejected deliveries, filter or separator residues, and milk lost during reception are recorded by destination; recovered food or feed material is reclassified as a product only when it has a documented use.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Destination-specific organic waste or wastewater flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejection, spill, filter-residue, and separator-discharge mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_effluent_records`
@@ -202,12 +216,14 @@ Rejected deliveries, filter or separator residues, and milk lost during receptio
 
 The reconciled intermediate milk from reception and standardisation enters the validated heat-treatment route.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Standardised milk internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass from the preceding process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milk_mass_and_composition`
@@ -217,12 +233,14 @@ The reconciled intermediate milk from reception and standardisation enters the v
 
 Electricity for pumping, homogenisation, heat-exchange auxiliaries, cooling, filling, packaging equipment, and product storage is retained as a separate carrier.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Geography- and voltage-matched electricity product flow
 - Flow property / unit: Energy / kWh
 - Amount rule: measured submetered electricity or documented allocation from facility meters
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -232,12 +250,14 @@ Electricity for pumping, homogenisation, heat-exchange auxiliaries, cooling, fil
 
 Fuel, steam, or hot-water inputs used for heat treatment and product-temperature control are recorded as separate purchased carriers or on-site fuel inputs without combining their delivered quantities.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Carrier- and supplier-specific fuel, steam, or hot-water product flow
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered thermal energy or calculated energy from measured fuel use and a documented conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -247,12 +267,14 @@ Fuel, steam, or hot-water inputs used for heat treatment and product-temperature
 
 All package components needed to contain and protect the reference product are recorded by material and component, including caps, closures, labels, and aseptic barrier layers where present.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Material-specific packaging product flows matching the actual package bill of materials
 - Flow property / unit: Mass / kg
 - Amount rule: issued packaging minus documented reusable or recycled in-process scrap, reconciled with good packaged units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -278,12 +300,14 @@ All package components needed to contain and protect the reference product are r
 
 The released, conforming product at the dairy gate is the quantitative reference output.
 
+Output measurement — fixed at 1 kg net liquid-milk mass after release checks; package mass is excluded.
+
 - Selected flow: Processed liquid milk `02cfe33a-6f85-4477-bfde-c8057d01cfa1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed at 1 kg net liquid-milk mass after release checks; package mass is excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-22110`
@@ -294,12 +318,14 @@ The released, conforming product at the dairy gate is the quantitative reference
 
 Product losses, start-up and shutdown losses, damaged packages, and packaging offcuts are separately measured and assigned to reuse, recovery, wastewater, recycling, treatment, or disposal.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Destination-specific milk-product waste and packaging-waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balanced rejected product and packaging material by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_effluent_records`
@@ -311,12 +337,14 @@ Product losses, start-up and shutdown losses, damaged packages, and packaging of
 
 When mechanical refrigeration serves the declared route, leakage is reported by actual refrigerant species; no generic refrigerant elementary flow may replace the substance-specific flow.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Exact Tiangong elementary flow for the recorded refrigerant species emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: annual inventory loss plus service additions minus documented recovery, allocated to the declared product route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -332,12 +360,14 @@ When mechanical refrigeration serves the declared route, leakage is reported by 
 
 Potable or otherwise approved water used for product-contact operations, rinsing, tanker and line cleaning, CIP, and floor cleaning is measured at the relevant boundary.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Geography- and quality-matched water supply product flow
 - Flow property / unit: Volume / m3
 - Amount rule: metered process and cleaning water attributable to the declared product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cip_and_water_records`
@@ -347,12 +377,14 @@ Potable or otherwise approved water used for product-contact operations, rinsing
 
 Alkaline, acidic, disinfecting, and other cleaning agents are recorded by supplied formulation and active concentration without substituting a generic chemical for an unknown formulation.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Formulation- or active-ingredient-specific chemical product flow
 - Flow property / unit: Mass / kg
 - Amount rule: issued chemical mass reconciled with stock change and dilution records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cip_and_water_records`
@@ -372,13 +404,15 @@ Alkaline, acidic, disinfecting, and other cleaning agents are recorded by suppli
 
 Milk-bearing rinses, CIP discharge, tanker and line wash water, and other contaminated streams are recorded at the discharge or treatment-entry meter with destination and on-site treatment declared.
 
+Source basis — per 1 kg accepted source milk.
+
 - Selected flow: Wastewater flow matching the actual treatment route and receiving system
 - Flow property / unit: Volume / m3
 - Amount rule: measured process-wastewater discharge attributable to the declared product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted source milk
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_effluent_records`
 - Sources: `ifc-dairy-ehs-2007`; `eu-fdm-bat-2019`
@@ -396,12 +430,14 @@ Milk-bearing rinses, CIP discharge, tanker and line wash water, and other contam
 
 When wastewater is treated on site, treatment sludge and other residuals are recorded by wet or dry mass basis and destination.
 
+Source basis — per 1 kg net processed liquid milk at dairy gate.
+
 - Selected flow: Destination-specific wastewater-treatment sludge flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured sludge mass with solids content, treatment, recovery, and disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net processed liquid milk at dairy gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_effluent_records`
@@ -425,13 +461,13 @@ When wastewater is treated on site, treatment sludge and other residuals are rec
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_milk_mass_and_composition` | `milk_reception_and_standardisation` | source milk, intermediates, products, co-products | weighbridge, calibrated flow meter, silo balance, laboratory record, batch record | delivery mass or volume; density and temperature when converted; species; supplier; fat; protein; total solids; accepted or rejected mass; intermediate transfer; co-product mass | capture each delivery and production lot; reconcile daily mass and composition | kg; kg/kg; °C | each delivery and lot, aggregated daily and monthly | at least 12 consecutive representative months or the full campaign | all reception, storage, separation, and product lines serving the declared product | sum masses after stock correction; calculate composition-weighted averages; normalize to released net product | calibration records, laboratory QA, stock reconciliation, rejection logs |
-| `cp_utility_records` | `heat_treatment_and_filling` | electricity and thermal carriers | utility meter, submeter, invoice, fuel or steam meter | carrier identity; meter start and end; fuel quantity; steam or heat quantity; electricity; production downtime; allocation driver | capture carrier-specific meters and reconcile with facility invoices | kWh; MJ; MWh; carrier unit | continuous or shift, aggregated monthly | at least 12 consecutive representative months or the full campaign | all meters serving reception, processing, filling, cold storage, and allocated utilities | subtract excluded users; preserve carriers; allocate shared quantities with section 7 rules; normalize to accepted milk and net product | meter calibration, invoice reconciliation, documented conversion factors |
+| `cp_milk_mass_and_composition` | `milk_reception_and_standardisation` | source milk, intermediates, products, co-products | weighbridge, calibrated flow meter, silo balance, laboratory record, batch record | delivery mass or volume; density and temperature when converted; species; supplier; fat; protein; total solids; accepted or rejected mass; intermediate transfer; co-product mass | capture each delivery and production lot; reconcile daily mass and composition. sum masses after stock correction; calculate composition-weighted averages; normalize to released net product | kg; kg/kg; °C | each delivery and lot, aggregated daily and monthly | at least 12 consecutive representative months or the full campaign | all reception, storage, separation, and product lines serving the declared product | per 1 kg reference flow | calibration records, laboratory QA, stock reconciliation, rejection logs |
+| `cp_utility_records` | `heat_treatment_and_filling` | electricity and thermal carriers | utility meter, submeter, invoice, fuel or steam meter | carrier identity; meter start and end; fuel quantity; steam or heat quantity; electricity; production downtime; allocation driver | capture carrier-specific meters and reconcile with facility invoices. subtract excluded users; preserve carriers; allocate shared quantities with section 7 rules; normalize to accepted milk and net product | kWh; MJ; MWh; carrier unit | continuous or shift, aggregated monthly | at least 12 consecutive representative months or the full campaign | all meters serving reception, processing, filling, cold storage, and allocated utilities | per 1 kg reference flow | meter calibration, invoice reconciliation, documented conversion factors |
 | `cp_heat_treatment_records` | `heat_treatment_and_filling` | validated treatment and release | automated time-temperature chart, divert-valve record, sterilisation or UHT validation, release test | route; inlet and outlet temperature; holding time; flow or batch; diversion events; validation criterion; release status | retain continuous critical-control records and exception review for each lot | °C; s or min; pass/fail | continuous for each lot | full reporting period | every heat-treatment line serving the declared product | link each released lot to treatment record and applicable legal or HACCP criterion | instrument calibration, HACCP verification, release authorization |
-| `cp_packaging_records` | `heat_treatment_and_filling` | primary packaging and rejects | bill of materials, issue and return log, filler count, scrap record | component; material; supplier; component mass; units issued; good units; scrap; recycled or disposed quantity | reconcile packaging stock and line counts by product code | kg; item | each production lot, aggregated monthly | full reporting period | every filling and packing line serving the declared product | issued minus returned stock, separated by component and destination, divided by net product | supplier specifications, component weigh checks, line reconciliation |
-| `cp_cip_and_water_records` | `sanitation_and_wastewater_management` | water and cleaning agents | water meter, CIP recipe, chemical issue and stock record | water volume; CIP circuit; cycle count; concentration; supplied formulation; chemical mass; recovered rinse; product route | meter water and reconcile chemical issues with recipes and stock | m3; kg; kg active ingredient | each CIP cycle or shift, aggregated monthly | full reporting period | all circuits and cleaning activities attributable to the declared product | subtract documented reuse; allocate shared cycles by causal driver; normalize to net product | meter calibration, concentration tests, CIP completion logs, stock reconciliation |
-| `cp_waste_and_effluent_records` | `sanitation_and_wastewater_management` | rejects, wastewater, sludge, packaging waste | waste scale, effluent meter, treatment log, disposal or recovery manifest | waste identity; mass or volume; solids content; COD or BOD when monitored; treatment; destination; recovery status | meter or weigh each stream at a defined boundary and retain destination evidence | kg; m3; kg dry solids | continuous or each shipment, aggregated monthly | full reporting period | all product-route and shared treatment streams | keep streams separate; apply stock or solids correction; normalize to accepted milk and net product | meter calibration, laboratory QA, manifests, treatment records |
-| `cp_refrigerant_records` | `heat_treatment_and_filling` | refrigerant emissions | refrigerant inventory, purchase, service, recovery, and equipment log | refrigerant species; opening and closing charge; additions; recovered mass; equipment and service event | annual mass balance by refrigerant species and equipment group | kg | each service event, reconciled annually | full reporting year | refrigeration equipment serving the declared route | opening inventory plus additions minus closing inventory and recovered mass, allocated by documented cooling-load driver | service certificates, cylinder records, leak-test and recovery logs |
+| `cp_packaging_records` | `heat_treatment_and_filling` | primary packaging and rejects | bill of materials, issue and return log, filler count, scrap record | component; material; supplier; component mass; units issued; good units; scrap; recycled or disposed quantity | reconcile packaging stock and line counts by product code. issued minus returned stock, separated by component and destination, divided by net product | kg; item | each production lot, aggregated monthly | full reporting period | every filling and packing line serving the declared product | per 1 kg reference flow | supplier specifications, component weigh checks, line reconciliation |
+| `cp_cip_and_water_records` | `sanitation_and_wastewater_management` | water and cleaning agents | water meter, CIP recipe, chemical issue and stock record | water volume; CIP circuit; cycle count; concentration; supplied formulation; chemical mass; recovered rinse; product route | meter water and reconcile chemical issues with recipes and stock. subtract documented reuse; allocate shared cycles by causal driver; normalize to net product | m3; kg; kg active ingredient | each CIP cycle or shift, aggregated monthly | full reporting period | all circuits and cleaning activities attributable to the declared product | per 1 kg reference flow | meter calibration, concentration tests, CIP completion logs, stock reconciliation |
+| `cp_waste_and_effluent_records` | `sanitation_and_wastewater_management` | rejects, wastewater, sludge, packaging waste | waste scale, effluent meter, treatment log, disposal or recovery manifest | waste identity; mass or volume; solids content; COD or BOD when monitored; treatment; destination; recovery status | meter or weigh each stream at a defined boundary and retain destination evidence. keep streams separate; apply stock or solids correction; normalize to accepted milk and net product | kg; m3; kg dry solids | continuous or each shipment, aggregated monthly | full reporting period | all product-route and shared treatment streams | per 1 kg reference flow | meter calibration, laboratory QA, manifests, treatment records |
+| `cp_refrigerant_records` | `heat_treatment_and_filling` | refrigerant emissions | refrigerant inventory, purchase, service, recovery, and equipment log | refrigerant species; opening and closing charge; additions; recovered mass; equipment and service event | annual mass balance by refrigerant species and equipment group. opening inventory plus additions minus closing inventory and recovered mass, allocated by documented cooling-load driver | kg | each service event, reconciled annually | full reporting year | refrigeration equipment serving the declared route | per 1 kg reference flow | service certificates, cylinder records, leak-test and recovery logs |
 
 ### Calculation Rules
 
@@ -443,6 +479,7 @@ When wastewater is treated on site, treatment sludge and other residuals are rec
 | `calc_site_energy_intensity` | facility-level energy QA | specific energy = total delivered electricity plus delivered thermal energy converted to MWh divided by tonnes of raw materials; retain carrier-specific exchanges separately | electricity; thermal energy; raw-material mass | MWh/tonne raw materials | `eu-fdm-bat-2019` |
 | `calc_wastewater_intensity` | facility-level wastewater QA | specific wastewater discharge = metered process-wastewater discharge divided by tonnes of raw materials | process wastewater volume; raw-material mass | m3/tonne raw materials | `eu-fdm-bat-2019` |
 | `calc_refrigerant_loss` | refrigeration | emitted mass = opening charge plus additions minus closing charge minus recovered refrigerant, calculated separately for each species | inventory and service records | kg refrigerant emitted by species | `ifc-dairy-ehs-2007` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

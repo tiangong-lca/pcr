@@ -33,11 +33,11 @@ It excludes buffalo, sheep, goat, camel, or other non-cattle milk fats; vegetabl
 | How much | 1 kg net product mass at the processor gate |
 | How well | Conforming to the declared product specification; butter shall meet the applicable CXS 279-1971 identity and composition, while anhydrous milkfat, milkfat, butter oil or ghee shall meet the applicable CXS 280-1973 identity and composition |
 | How long or cycle | One completed production batch or continuous production campaign represented over the declared reference period; no service life is assigned |
-| reference_flow_link | The quantitative reference is the net saleable product output from `product_packaging_and_storage`; the exact product form is a required qualifier because the selected Tiangong flow represents anhydrous milkfat |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable product |
+| Reference amount | 1 |
 | Reference product flow | Anhydrous milk fat `7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ It excludes buffalo, sheep, goat, camel, or other non-cattle milk fats; vegetabl
 | Required qualifiers | product form; cattle-milk origin; milkfat fraction and moisture specification; salted or unsalted status; cultured or sweet-cream status when applicable; manufacturing route; bulk or packaged state; packaging material and net mass; geography; technology; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. The Tiangong reference flow is valid directly for anhydrous milkfat, ghee, clarified butter and butter-oil forms represented by that identity. For ordinary butter or another covered form, retain the same mass basis but resolve and disclose a form-specific product-flow identity before publication; do not silently relabel the anhydrous-milkfat UUID.
+
+Product and gate — The quantitative reference is the net saleable product output from `product_packaging_and_storage`; the exact product form is a required qualifier because the selected Tiangong flow represents anhydrous milkfat
+
+Quantity basis — 1 kg net saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +103,15 @@ At least one of `butter_manufacture` and `concentrated_milkfat_manufacture` shal
 
 Cattle milk accepted at the processor gate is recorded independently from cream and butter.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Cattle milk
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted cattle-milk mass for the receipt batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_receipt`
 - Sources: `codex-cxs-279-1971`; `codex-cxs-280-1973`
@@ -114,13 +120,15 @@ Cattle milk accepted at the processor gate is recorded independently from cream 
 
 Cattle-milk cream accepted at the processor gate is recorded as its own dairy input.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Cattle-milk cream
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted cattle-milk cream mass for the receipt batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_receipt`
 - Sources: `codex-cxs-279-1971`; `codex-cxs-280-1973`
@@ -129,13 +137,15 @@ Cattle-milk cream accepted at the processor gate is recorded as its own dairy in
 
 Received cattle-milk butter is conditional on a rework or concentrated-milkfat route and is not merged with milk or cream.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Cattle-milk butter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted cattle-milk butter mass when this input is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dairy_material_receipt`
 - Sources: `codex-cxs-279-1971`; `codex-cxs-280-1973`
@@ -144,13 +154,15 @@ Received cattle-milk butter is conditional on a rework or concentrated-milkfat r
 
 Electricity for reception, pumping, separation, pasteurization support and cooling is recorded for this stage.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -159,13 +171,15 @@ Electricity for reception, pumping, separation, pasteurization support and cooli
 
 Purchased steam used in preparation is metered separately from hot water and fuels.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to reception and cream preparation when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -174,13 +188,15 @@ Purchased steam used in preparation is metered separately from hot water and fue
 
 Purchased hot water is recorded with supply conditions and kept distinct from steam.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot water assigned to this stage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -189,13 +205,15 @@ Purchased hot water is recorded with supply conditions and kept distinct from st
 
 Natural gas combusted for preparation heat is recorded separately from diesel and LPG.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas use with the documented calorific value when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -204,13 +222,15 @@ Natural gas combusted for preparation heat is recorded separately from diesel an
 
 Diesel used by directly operated preparation equipment or heat generation is recorded independently.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -219,13 +239,15 @@ Diesel used by directly operated preparation equipment or heat generation is rec
 
 LPG used for preparation heat is recorded independently from natural gas and diesel.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -234,13 +256,15 @@ LPG used for preparation heat is recorded independently from natural gas and die
 
 Fresh process water for preparation and cooling make-up is measured separately from internally recycled water.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `codex-cxc-57-2004`
@@ -249,13 +273,15 @@ Fresh process water for preparation and cooling make-up is measured separately f
 
 Ammonia refrigerant make-up is conditional on an R-717 system and is balanced separately from R-134a.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-717 make-up assigned to this stage from stock and service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -264,13 +290,15 @@ Ammonia refrigerant make-up is conditional on an R-717 system and is balanced se
 
 R-134a refrigerant make-up is conditional on equipment using that substance and is balanced separately from R-717.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (R-134a)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-134a make-up assigned to this stage from stock and service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -279,13 +307,15 @@ R-134a refrigerant make-up is conditional on equipment using that substance and 
 
 Sodium hydroxide cleaning solution used by the reception and preparation line is recorded separately from acid and disinfectant.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Sodium hydroxide cleaning solution
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -294,13 +324,15 @@ Sodium hydroxide cleaning solution used by the reception and preparation line is
 
 Nitric acid cleaning solution is recorded as a distinct CIP chemical.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Nitric acid cleaning solution
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -309,13 +341,15 @@ Nitric acid cleaning solution is recorded as a distinct CIP chemical.
 
 Peracetic acid disinfectant is recorded separately from both alkaline and acid cleaners.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Peracetic acid disinfectant
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued disinfectant minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -332,13 +366,15 @@ Peracetic acid disinfectant is recorded separately from both alkaline and acid c
 
 Prepared cattle-milk cream transferred to product formation is measured as a single intermediate product.
 
+Source basis — per preparation campaign.
+
 - Selected flow: Prepared cattle-milk cream
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass reconciled with stock, receipts, rejects and losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `fao-dairy-accounting`
@@ -347,13 +383,15 @@ Prepared cattle-milk cream transferred to product formation is measured as a sin
 
 Prepared cattle-milk butter transferred to the concentrated-milkfat route is recorded independently from cream.
 
+Source basis — per preparation campaign.
+
 - Selected flow: Prepared cattle-milk butter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass when the butter-feed route is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `fao-dairy-accounting`; `tetrapak-amf-handbook`
@@ -362,13 +400,15 @@ Prepared cattle-milk butter transferred to the concentrated-milkfat route is rec
 
 Skim milk separated when whole cattle milk is received is measured as a distinct co-product.
 
+Source basis — per preparation campaign.
+
 - Selected flow: Cattle skim milk
 - Flow property / unit: Mass / kg
 - Amount rule: Measured skim-milk mass transferred to its documented product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `fao-idf-dairy-lca-2010`; `fao-dairy-accounting`
@@ -379,13 +419,15 @@ Skim milk separated when whole cattle milk is received is measured as a distinct
 
 Rejected cattle milk is weighed separately from rejected cream, butter and wastewater.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Rejected cattle milk
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected cattle-milk mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `tetrapak-dairy-effluent`
@@ -394,13 +436,15 @@ Rejected cattle milk is weighed separately from rejected cream, butter and waste
 
 Rejected cattle-milk cream is recorded as its own waste flow.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Rejected cattle-milk cream
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected cream mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `tetrapak-dairy-effluent`
@@ -409,13 +453,15 @@ Rejected cattle-milk cream is recorded as its own waste flow.
 
 Rejected cattle-milk butter is recorded separately when the butter-feed route is used.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Rejected cattle-milk butter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected butter mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `tetrapak-dairy-effluent`
@@ -424,13 +470,15 @@ Rejected cattle-milk butter is recorded separately when the butter-feed route is
 
 Wastewater leaving reception and cream preparation is measured independently from product rejects and solid residue.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Dairy reception and cream-preparation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured discharge adjusted for documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `tetrapak-dairy-effluent`
@@ -439,13 +487,15 @@ Wastewater leaving reception and cream preparation is measured independently fro
 
 Solids removed by reception or cream-preparation filtration are weighed as one specific solid waste.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Dairy reception filter residue
 - Flow property / unit: Mass / kg
 - Amount rule: Measured filter-residue mass sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `tetrapak-dairy-effluent`
@@ -456,13 +506,15 @@ Solids removed by reception or cream-preparation filtration are weighed as one s
 
 Direct fossil carbon dioxide from on-site fuel combustion assigned to this stage is reported separately.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured fuel quantity and a documented substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -471,13 +523,15 @@ Direct fossil carbon dioxide from on-site fuel combustion assigned to this stage
 
 Direct nitrogen oxides from included combustion equipment are recorded as their own air emission.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from fuel and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -486,13 +540,15 @@ Direct nitrogen oxides from included combustion equipment are recorded as their 
 
 Direct sulfur dioxide from included fuel combustion is recorded separately from nitrogen oxides.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from fuel sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -501,13 +557,15 @@ Direct sulfur dioxide from included fuel combustion is recorded separately from 
 
 Fine particulate matter from included combustion is reported as a size-specific air exchange.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from equipment-specific operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -516,13 +574,15 @@ Fine particulate matter from included combustion is reported as a size-specific 
 
 Unrecovered R-717 assigned to reception and cream preparation is reported independently.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-717 from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -531,13 +591,15 @@ Unrecovered R-717 assigned to reception and cream preparation is reported indepe
 
 Unrecovered R-134a assigned to this stage is reported independently from R-717.
 
+Source basis — per kg prepared dairy-fat feed.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-134a from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared dairy-fat feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -552,13 +614,15 @@ Unrecovered R-134a assigned to this stage is reported independently from R-717.
 
 Prepared cattle-milk cream entering the churn or continuous buttermaker is recorded by batch.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Prepared cattle-milk cream
 - Flow property / unit: Mass / kg
 - Amount rule: Measured cream mass charged to butter manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `fao-dairy-accounting`; `tetrapak-butter-handbook`
@@ -567,13 +631,15 @@ Prepared cattle-milk cream entering the churn or continuous buttermaker is recor
 
 Starter culture is conditional on cultured butter and is recorded separately from salt, water and color.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Lactic acid starter culture
 - Flow property / unit: Mass / kg
 - Amount rule: Measured culture mass issued to the batch minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxs-279-1971`
@@ -582,13 +648,15 @@ Starter culture is conditional on cultured butter and is recorded separately fro
 
 Food-grade sodium chloride is conditional on salted butter and is measured independently from other ingredients.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Sodium chloride, food grade
 - Flow property / unit: Mass / kg
 - Amount rule: Measured salt mass issued to the batch minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxs-279-1971`
@@ -597,13 +665,15 @@ Food-grade sodium chloride is conditional on salted butter and is measured indep
 
 Potable water intentionally incorporated into the formulation is measured separately from process and CIP water.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Potable formulation water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured formulation-water mass added to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxs-279-1971`; `codex-cxc-57-2004`
@@ -612,13 +682,15 @@ Potable water intentionally incorporated into the formulation is measured separa
 
 A beta-carotene color preparation is recorded only when used and is not combined with culture or salt.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Beta-carotene color preparation
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured color-preparation mass issued to the batch minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxs-279-1971`
@@ -627,13 +699,15 @@ A beta-carotene color preparation is recorded only when used and is not combined
 
 Electricity for ripening, churning, working, pumping and controls is recorded for the butter route.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter allocated butter-route electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`
@@ -642,13 +716,15 @@ Electricity for ripening, churning, working, pumping and controls is recorded fo
 
 Purchased steam is recorded separately from hot water and directly combusted fuels.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to the butter route when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`
@@ -657,13 +733,15 @@ Purchased steam is recorded separately from hot water and directly combusted fue
 
 Purchased hot water is recorded with supply conditions as a separate carrier.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot water assigned to the butter route when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`
@@ -672,13 +750,15 @@ Purchased hot water is recorded with supply conditions as a separate carrier.
 
 Natural gas combusted for butter-route heat is recorded separately from diesel and LPG.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas use with documented calorific value when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-butter-handbook`
@@ -687,13 +767,15 @@ Natural gas combusted for butter-route heat is recorded separately from diesel a
 
 Diesel used by included butter-route equipment or heat generation is recorded independently.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled butter-route diesel use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -702,13 +784,15 @@ Diesel used by included butter-route equipment or heat generation is recorded in
 
 LPG used for butter-route heat is recorded independently from natural gas and diesel.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled butter-route LPG use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -717,13 +801,15 @@ LPG used for butter-route heat is recorded independently from natural gas and di
 
 Process water used for butter washing or line operation is measured separately from formulation water and CIP chemicals.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured butter-route process-water intake when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `codex-cxc-57-2004`; `tetrapak-butter-handbook`
@@ -732,13 +818,15 @@ Process water used for butter washing or line operation is measured separately f
 
 R-717 make-up is conditional on ammonia refrigeration serving the butter route.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-717 make-up assigned to the butter route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -747,13 +835,15 @@ R-717 make-up is conditional on ammonia refrigeration serving the butter route.
 
 R-134a make-up is conditional on equipment using that substance and is balanced separately from R-717.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (R-134a)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-134a make-up assigned to the butter route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -762,13 +852,15 @@ R-134a make-up is conditional on equipment using that substance and is balanced 
 
 Sodium hydroxide cleaning solution used on the butter line is recorded separately.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Sodium hydroxide cleaning solution
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -777,13 +869,15 @@ Sodium hydroxide cleaning solution used on the butter line is recorded separatel
 
 Nitric acid cleaning solution used on the butter line is recorded independently from alkaline cleaner.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Nitric acid cleaning solution
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -792,13 +886,15 @@ Nitric acid cleaning solution used on the butter line is recorded independently 
 
 Peracetic acid disinfectant is recorded separately from both CIP cleaners.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Peracetic acid disinfectant
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued disinfectant minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -815,13 +911,15 @@ Peracetic acid disinfectant is recorded separately from both CIP cleaners.
 
 Conforming unpacked cattle-milk butter is measured after churning, drainage and working.
 
+Source basis — per butter production campaign.
+
 - Selected flow: Cattle-milk butter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unpacked butter mass passing the declared specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per butter production campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxs-279-1971`; `fao-dairy-accounting`
@@ -830,13 +928,15 @@ Conforming unpacked cattle-milk butter is measured after churning, drainage and 
 
 Butterfat produced by the declared churning route is recorded separately from ordinary butter.
 
+Source basis — per butter production campaign.
+
 - Selected flow: Cattle-milk butterfat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unpacked butterfat mass passing the declared specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per butter production campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `codex-cxs-279-1971`; `fao-dairy-accounting`
@@ -845,13 +945,15 @@ Butterfat produced by the declared churning route is recorded separately from or
 
 Buttermilk with documented product status is weighed as a specific co-product.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Buttermilk
 - Flow property / unit: Mass / kg
 - Amount rule: Measured buttermilk mass transferred to its documented product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `fao-dairy-accounting`; `tetrapak-butter-handbook`
@@ -862,13 +964,15 @@ Buttermilk with documented product status is weighed as a specific co-product.
 
 Wastewater from butter washing, cleaning and product-contact loss is measured separately from solid waste.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Butter-manufacturing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured discharge adjusted for documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `tetrapak-dairy-effluent`
@@ -877,13 +981,15 @@ Wastewater from butter washing, cleaning and product-contact loss is measured se
 
 Off-spec butter leaving the process under a waste-management obligation is weighed independently from buttermilk.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Off-spec cattle-milk butter waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured off-spec butter mass sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `tetrapak-dairy-effluent`
@@ -892,13 +998,15 @@ Off-spec butter leaving the process under a waste-management obligation is weigh
 
 Product-contact solids removed from the butter line are recorded as a distinct solid waste.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Butter product-contact filter residue
 - Flow property / unit: Mass / kg
 - Amount rule: Measured filter-residue mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_butter_batch`
 - Sources: `tetrapak-dairy-effluent`
@@ -909,13 +1017,15 @@ Product-contact solids removed from the butter line are recorded as a distinct s
 
 Direct fossil carbon dioxide from fuel combustion assigned to the butter route is reported separately.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured fuel quantity and a documented substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -924,13 +1034,15 @@ Direct fossil carbon dioxide from fuel combustion assigned to the butter route i
 
 Nitrogen oxides from included butter-route combustion are recorded as their own air exchange.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from fuel and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -939,13 +1051,15 @@ Nitrogen oxides from included butter-route combustion are recorded as their own 
 
 Sulfur dioxide from included fuel combustion is reported separately from nitrogen oxides.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from fuel sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -954,13 +1068,15 @@ Sulfur dioxide from included fuel combustion is reported separately from nitroge
 
 Fine particulate matter from included butter-route combustion is reported by size.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from equipment-specific operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -969,13 +1085,15 @@ Fine particulate matter from included butter-route combustion is reported by siz
 
 Unrecovered R-717 assigned to the butter route is reported independently.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-717 from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -984,13 +1102,15 @@ Unrecovered R-717 assigned to the butter route is reported independently.
 
 Unrecovered R-134a assigned to the butter route is reported independently from R-717.
 
+Source basis — per kg unpacked butter-route product.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-134a from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked butter-route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1005,13 +1125,15 @@ Unrecovered R-134a assigned to the butter route is reported independently from R
 
 Cattle-milk cream charged to concentration is measured independently from butter feed.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Cattle-milk cream
 - Flow property / unit: Mass / kg
 - Amount rule: Measured cream mass charged to the concentration campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1020,13 +1142,15 @@ Cattle-milk cream charged to concentration is measured independently from butter
 
 Cattle-milk butter charged to concentration is recorded as its own feed flow.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Cattle-milk butter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured butter mass charged to the concentration campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1035,13 +1159,15 @@ Cattle-milk butter charged to concentration is recorded as its own feed flow.
 
 Electricity for separation, concentration, vacuum, pumping and controls is recorded for this route.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter allocated concentration-route electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-amf-handbook`
@@ -1050,13 +1176,15 @@ Electricity for separation, concentration, vacuum, pumping and controls is recor
 
 Purchased steam is recorded separately from hot water and directly combusted fuels.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to concentration when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-amf-handbook`
@@ -1065,13 +1193,15 @@ Purchased steam is recorded separately from hot water and directly combusted fue
 
 Purchased hot water is recorded with supply conditions as a separate carrier.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot water assigned to concentration when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-amf-handbook`
@@ -1080,13 +1210,15 @@ Purchased hot water is recorded with supply conditions as a separate carrier.
 
 Natural gas combusted for concentration heat is recorded separately from diesel and LPG.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas use with documented calorific value when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `tetrapak-amf-handbook`
@@ -1095,13 +1227,15 @@ Natural gas combusted for concentration heat is recorded separately from diesel 
 
 Diesel used by included concentration equipment or heat generation is recorded independently.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1110,13 +1244,15 @@ Diesel used by included concentration equipment or heat generation is recorded i
 
 LPG used for concentration heat is recorded independently from natural gas and diesel.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1125,13 +1261,15 @@ LPG used for concentration heat is recorded independently from natural gas and d
 
 Process water used in concentration is measured separately from cleaning chemicals and condensate.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured process-water intake assigned to concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `codex-cxc-57-2004`; `tetrapak-amf-handbook`
@@ -1140,13 +1278,15 @@ Process water used in concentration is measured separately from cleaning chemica
 
 Diatomaceous earth used for polishing filtration is conditional and is recorded separately from CIP chemicals.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Diatomaceous earth filter aid
 - Flow property / unit: Mass / kg
 - Amount rule: Measured filter-aid mass issued to the concentration campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `tetrapak-amf-handbook`
@@ -1155,13 +1295,15 @@ Diatomaceous earth used for polishing filtration is conditional and is recorded 
 
 R-717 make-up is conditional on ammonia refrigeration serving concentration.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-717 make-up assigned to concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1170,13 +1312,15 @@ R-717 make-up is conditional on ammonia refrigeration serving concentration.
 
 R-134a make-up is conditional on equipment using that substance and is balanced separately from R-717.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (R-134a)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-134a make-up assigned to concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1185,13 +1329,15 @@ R-134a make-up is conditional on equipment using that substance and is balanced 
 
 Sodium hydroxide cleaning solution used on the concentration line is recorded separately.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Sodium hydroxide cleaning solution
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -1200,13 +1346,15 @@ Sodium hydroxide cleaning solution used on the concentration line is recorded se
 
 Nitric acid cleaning solution is recorded independently from alkaline cleaner.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Nitric acid cleaning solution
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -1215,13 +1363,15 @@ Nitric acid cleaning solution is recorded independently from alkaline cleaner.
 
 Peracetic acid disinfectant is recorded separately from both CIP cleaners.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Peracetic acid disinfectant
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured issued disinfectant minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -1238,13 +1388,15 @@ Peracetic acid disinfectant is recorded separately from both CIP cleaners.
 
 Anhydrous milkfat passing the declared CXS 280 specification is measured before filling.
 
+Source basis — per concentration campaign.
+
 - Selected flow: Anhydrous milk fat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unpacked anhydrous-milkfat mass passing the declared specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per concentration campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxs-280-1973`
@@ -1253,13 +1405,15 @@ Anhydrous milkfat passing the declared CXS 280 specification is measured before 
 
 Butter oil produced by the concentration route is recorded independently from anhydrous milkfat and ghee.
 
+Source basis — per concentration campaign.
+
 - Selected flow: Cattle-milk butter oil
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unpacked butter-oil mass passing the declared specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per concentration campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1268,13 +1422,15 @@ Butter oil produced by the concentration route is recorded independently from an
 
 Ghee produced from cattle milk is recorded as a separate product form.
 
+Source basis — per concentration campaign.
+
 - Selected flow: Ghee from cattle milk
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unpacked ghee mass passing the declared specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per concentration campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1283,13 +1439,15 @@ Ghee produced from cattle milk is recorded as a separate product form.
 
 A separated non-fat milk phase with documented product status is measured independently from condensate and wastewater.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Separated non-fat cattle-milk phase
 - Flow property / unit: Mass / kg
 - Amount rule: Measured separated non-fat phase sent to its documented product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1300,13 +1458,15 @@ A separated non-fat milk phase with documented product status is measured indepe
 
 Condensate recovered from moisture removal is measured separately from cleaning wastewater.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Milkfat-concentration condensate
 - Flow property / unit: Volume / m3
 - Amount rule: Measured condensate sent to the documented reuse or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `tetrapak-amf-handbook`
@@ -1315,13 +1475,15 @@ Condensate recovered from moisture removal is measured separately from cleaning 
 
 Wastewater from concentration and line cleaning is measured as a distinct liquid waste.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Concentrated-milkfat processing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured discharge adjusted for documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `tetrapak-amf-handbook`; `tetrapak-dairy-effluent`
@@ -1330,13 +1492,15 @@ Wastewater from concentration and line cleaning is measured as a distinct liquid
 
 Spent filter aid and retained solids are weighed as one specific filter-residue waste.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Spent diatomaceous-earth filter residue
 - Flow property / unit: Mass / kg
 - Amount rule: Measured filter-residue mass sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `tetrapak-amf-handbook`; `tetrapak-dairy-effluent`
@@ -1345,13 +1509,15 @@ Spent filter aid and retained solids are weighed as one specific filter-residue 
 
 Off-spec concentrated milkfat leaving under a waste-management obligation is weighed independently.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Off-spec concentrated milkfat waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured off-spec milkfat mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentrated_milkfat_batch`
 - Sources: `tetrapak-dairy-effluent`
@@ -1362,13 +1528,15 @@ Off-spec concentrated milkfat leaving under a waste-management obligation is wei
 
 Direct fossil carbon dioxide from fuel combustion assigned to concentration is reported separately.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured fuel quantity and a documented substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1377,13 +1545,15 @@ Direct fossil carbon dioxide from fuel combustion assigned to concentration is r
 
 Nitrogen oxides from included combustion are recorded as their own air exchange.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from fuel and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -1392,13 +1562,15 @@ Nitrogen oxides from included combustion are recorded as their own air exchange.
 
 Sulfur dioxide from included combustion is reported separately from nitrogen oxides.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from fuel sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -1407,13 +1579,15 @@ Sulfur dioxide from included combustion is reported separately from nitrogen oxi
 
 Fine particulate matter from included combustion is reported by size.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from equipment-specific operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
 - Sources:
@@ -1422,13 +1596,15 @@ Fine particulate matter from included combustion is reported by size.
 
 Unrecovered R-717 assigned to concentration is reported independently.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-717 from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1437,13 +1613,15 @@ Unrecovered R-717 assigned to concentration is reported independently.
 
 Unrecovered R-134a assigned to concentration is reported independently from R-717.
 
+Source basis — per kg unpacked concentrated milkfat product.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-134a from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg unpacked concentrated milkfat product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `fao-idf-dairy-lca-2010`
@@ -1463,7 +1641,7 @@ Unpacked cattle-milk butter entering filling is recorded independently from conc
 - Amount rule: Measured unpacked butter mass received for filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1478,7 +1656,7 @@ Unpacked anhydrous milkfat entering filling is recorded as its own product input
 - Amount rule: Measured unpacked anhydrous-milkfat mass received for filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1493,7 +1671,7 @@ Unpacked cattle-milk butter oil is recorded separately from anhydrous milkfat an
 - Amount rule: Measured unpacked butter-oil mass received for filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1508,7 +1686,7 @@ Unpacked cattle-milk ghee is recorded as a separate input product form.
 - Amount rule: Measured unpacked ghee mass received for filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1523,7 +1701,7 @@ Aluminium foil used for the declared pack is recorded independently from paperbo
 - Amount rule: Issued aluminium-foil mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1538,7 +1716,7 @@ Paperboard cartons are measured as their own packaging exchange.
 - Amount rule: Issued paperboard-carton mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1553,7 +1731,7 @@ Low-density polyethylene film is recorded separately from rigid plastic packagin
 - Amount rule: Issued LDPE-film mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1568,7 +1746,7 @@ High-density polyethylene pails are recorded as one rigid packaging component wh
 - Amount rule: Issued HDPE-pail mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1583,7 +1761,7 @@ Steel drums used for bulk milkfat are recorded independently from polymer pails.
 - Amount rule: Issued steel-drum mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1598,7 +1776,7 @@ Electricity for filling, sealing, handling and cold storage is recorded for this
 - Amount rule: Measured or time-and-throughput allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1613,7 +1791,7 @@ Purchased steam used in filling or sanitation is recorded separately from hot wa
 - Amount rule: Measured purchased steam assigned to this stage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1628,7 +1806,7 @@ Purchased hot water is recorded with supply conditions as a distinct carrier.
 - Amount rule: Measured purchased hot water assigned to this stage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1643,7 +1821,7 @@ Natural gas combusted for filling or storage support is recorded separately from
 - Amount rule: Metered natural-gas use with documented calorific value when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1658,7 +1836,7 @@ Diesel used by directly operated handling or standby equipment is recorded indep
 - Amount rule: Metered or stock-reconciled diesel use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1673,7 +1851,7 @@ LPG used by included filling or storage equipment is recorded independently.
 - Amount rule: Stock-reconciled LPG use when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utilities`
@@ -1688,7 +1866,7 @@ Process water used in filling and storage-area operations is recorded separately
 - Amount rule: Measured process-water intake assigned to this stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1703,7 +1881,7 @@ R-717 make-up is conditional on ammonia refrigeration serving product storage.
 - Amount rule: Calculated net R-717 make-up assigned to packaging and storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1718,7 +1896,7 @@ R-134a make-up is conditional on equipment using that substance and is balanced 
 - Amount rule: Calculated net R-134a make-up assigned to packaging and storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1733,7 +1911,7 @@ Sodium hydroxide cleaning solution used on the filling line is recorded separate
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1748,7 +1926,7 @@ Nitric acid cleaning solution is recorded independently from alkaline cleaner.
 - Amount rule: Measured issued solution minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1763,7 +1941,7 @@ Peracetic acid disinfectant is recorded separately from both CIP cleaners.
 - Amount rule: Measured issued disinfectant minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1781,12 +1959,14 @@ Peracetic acid disinfectant is recorded separately from both CIP cleaners.
 
 This is the verified reference product flow at the processor gate, measured net of packaging.
 
+Output measurement — Exactly 1 kg net conforming saleable product, excluding packaging.
+
 - Selected flow: Anhydrous milk fat `7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net conforming saleable product, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1803,7 +1983,7 @@ Off-spec packaged butter leaving under a waste-management obligation is weighed 
 - Amount rule: Measured off-spec packaged butter mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1818,7 +1998,7 @@ Off-spec packaged anhydrous milkfat is recorded as its own waste flow.
 - Amount rule: Measured off-spec anhydrous-milkfat mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1833,7 +2013,7 @@ Off-spec packaged butter oil is recorded separately from other product losses.
 - Amount rule: Measured off-spec butter-oil mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1848,7 +2028,7 @@ Off-spec packaged ghee is recorded as a distinct product-loss waste.
 - Amount rule: Measured off-spec ghee mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1863,7 +2043,7 @@ Discarded aluminium foil is weighed independently from paperboard and plastic pa
 - Amount rule: Measured discarded aluminium-foil mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1878,7 +2058,7 @@ Discarded paperboard cartons are recorded as their own packaging waste.
 - Amount rule: Measured discarded paperboard-carton mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1893,7 +2073,7 @@ Discarded LDPE film is weighed independently from rigid plastic packaging waste.
 - Amount rule: Measured discarded LDPE-film mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1908,7 +2088,7 @@ Discarded HDPE pails are recorded separately from film and metal drums.
 - Amount rule: Measured discarded HDPE-pail mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1923,7 +2103,7 @@ Discarded steel drums are recorded as a distinct metal packaging waste.
 - Amount rule: Measured discarded steel-drum mass sent to the documented route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1938,7 +2118,7 @@ Wastewater from filling-line cleaning is measured separately from product and pa
 - Amount rule: Measured discharge adjusted for documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -1955,7 +2135,7 @@ Direct fossil carbon dioxide from fuel combustion assigned to packaging and stor
 - Amount rule: Calculated from each measured fuel quantity and a documented substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
@@ -1970,7 +2150,7 @@ Nitrogen oxides from included combustion are recorded as their own air exchange.
 - Amount rule: Measured or calculated from fuel and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
@@ -1985,7 +2165,7 @@ Sulfur dioxide from included combustion is reported separately from nitrogen oxi
 - Amount rule: Measured or calculated from fuel sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
@@ -2000,7 +2180,7 @@ Fine particulate matter from included combustion is reported by size.
 - Amount rule: Measured or calculated from equipment-specific operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_utilities`
@@ -2015,7 +2195,7 @@ Unrecovered R-717 assigned to packaging and storage is reported independently.
 - Amount rule: Calculated unrecovered R-717 from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2030,7 +2210,7 @@ Unrecovered R-134a assigned to packaging and storage is reported independently f
 - Amount rule: Calculated unrecovered R-134a from the substance-specific stock balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable declared product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2053,14 +2233,14 @@ Unrecovered R-134a assigned to packaging and storage is reported independently f
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_dairy_material_receipt` | `reception_and_cream_preparation` | Cattle milk; cattle-milk cream; cattle-milk butter | Weighbridge, calibrated tank or mass-flow record plus certificate of analysis | timestamp; supplier and origin; exact material identity; gross and tare or meter mass; milkfat; water or total solids; temperature; acceptance status; upstream dataset id | Record cattle milk, cattle-milk cream and cattle-milk butter as three separate receipt series and reconcile each accepted quantity to storage movement | kg and % m/m | Each receipt | At least one representative 12-month period or all campaigns in a shorter disclosed seasonal production period | Every included site and material source | Sum each exact material separately; mass-weight composition within, but never across, material identities; retain each rejected material separately | Meter calibration; supplier certificate; laboratory result; intake and tank reconciliation |
-| `cp_process_utilities` | `reception_and_cream_preparation` | Electricity; purchased steam; purchased hot water; natural gas; diesel; LPG; carbon dioxide; nitrogen oxides; sulfur dioxide; PM2.5 | Sub-meter, invoice, fuel stock, operating log and emission measurement or calculation record | process_id; exact energy or emission identity; meter start and end or stock movement; quantity; unit; fuel net calorific value when used; steam condition when used; operating time; line throughput; allocation driver; emission factor or measurement basis when used | Record electricity, purchased steam, purchased hot water, natural gas, diesel and LPG separately by process; record carbon dioxide, nitrogen oxides, sulfur dioxide and PM2.5 as four separate air-emission series | kWh, MJ, kg fuel, kg steam or kg emission | Each batch or at least monthly | Same period as product output | Every included process line and shared utility centre | Convert each energy identity separately; subtract exports; allocate only residual shared use; calculate each named emission separately; normalize to conforming output | Meter calibration; invoice; stock reconciliation; conversion source; allocation worksheet; emission measurement or factor record |
-| `cp_water_and_wastewater` | `reception_and_cream_preparation` | Process water; sodium hydroxide; nitric acid; peracetic acid; wastewater | Water and effluent meter, chemical issue record and treatment log | process_id; exact exchange identity; intake or issue; internal recycle; discharge; quantity; unit; concentration for each CIP chemical; sampling point; destination | Record process water, sodium hydroxide, nitric acid, peracetic acid and wastewater as five separate series for every included process | kg or m3 | Daily or per campaign | Same period as product output | Entire included dairy site with process allocation | Keep each water or chemical identity and each process wastewater separate; do not double count recycle; allocate a shared discharge only by measured volume or documented load driver | Meter calibration; chemical issue reconciliation; water balance; laboratory report; treatment operator record |
-| `cp_process_mass_balance` | `reception_and_cream_preparation` | Prepared cattle-milk cream; prepared cattle-milk butter; cattle skim milk; rejected cattle milk; rejected cattle-milk cream; rejected cattle-milk butter; filter residue | Tank, batch and transfer records | exact exchange identity; opening stock; receipt; transfer mass; closing stock; reject mass; residue mass; milkfat; moisture | Reconcile each named material independently for every campaign and for monthly totals | kg and % m/m | Each transfer and campaign | Same period as product output | Each included site and line | Preserve separate balances for prepared cream, prepared butter, skim milk, each rejected dairy material and filter residue; investigate rather than merge unexplained loss | Calibrated meters; signed batch record; reconciliation residual and investigation |
-| `cp_butter_batch` | `butter_manufacture` | Cattle-milk cream; starter culture; sodium chloride; formulation water; beta-carotene; cattle-milk butter; cattle-milk butterfat; buttermilk; off-spec butter; filter residue | Churn or continuous-line batch record, ingredient issue record and laboratory result | exact exchange identity; input mass; batch start and end; product or co-product mass; milkfat; moisture; reject or residue mass | Record each named butter input and output separately for every batch or continuous campaign and retain composition tests | kg and % m/m | Each batch or campaign | Same period as product output | Every butter line | Reconcile total mass and milkfat while preserving one series per named input, product, co-product, waste and residue | Calibrated meters and scales; ingredient certificate; composition method; release record; mass and fat closure |
-| `cp_concentrated_milkfat_batch` | `concentrated_milkfat_manufacture` | Cattle-milk cream; cattle-milk butter; diatomaceous earth; anhydrous milkfat; butter oil; ghee; non-fat cattle-milk phase; condensate; wastewater; filter residue; off-spec concentrated milkfat | Campaign flowmeter, tank, evaporator or separator record, filter-aid issue record and product laboratory result | exact exchange identity; input mass and composition; product mass, milkfat and water; separated phase mass; condensate; reject; residue; operating time | Record every named input and output separately for each campaign and laboratory release lot | kg and % m/m | Each campaign or lot | Same period as product output | Every concentration line | Reconcile total mass and milkfat while keeping anhydrous milkfat, butter oil, ghee, non-fat phase, condensate, wastewater, filter residue and reject as separate series | Flowmeter and scale calibration; laboratory result; campaign log; issue record; mass and fat closure |
-| `cp_packaging_and_storage` | `product_packaging_and_storage` | Unpacked butter; unpacked anhydrous milkfat; unpacked butter oil; unpacked ghee; aluminium foil; paperboard; LDPE film; HDPE pail; steel drum; released reference product; each off-spec product; each packaging waste | Filler counter or scale, packaging issue log, warehouse and reject record | exact product or packaging identity; unpacked input; packed net output; issued packaging mass; unused return; waste mass; reject mass; rework; storage time and temperature | Record each named product, packaging input, off-spec product and packaging waste as a separate series and reconcile each production lot to released warehouse quantity | kg product, kg packaging, hours and degrees Celsius | Each lot | Same period as product output | Every included filling line and on-site store | Net product excludes packaging; calculate consumption and waste separately for aluminium foil, paperboard, LDPE film, HDPE pail and steel drum; keep each product form separate | Scale calibration; packaging specification; batch release; warehouse movement and waste disposition |
-| `cp_refrigerant_records` | `product_packaging_and_storage` | R717 make-up; R717 emission; R134a make-up; R134a emission | Maintenance and refrigerant stock record | exact refrigerant; equipment; opening stock; purchase; recharge; recovery; closing stock; unrecovered loss; service area; process_id; period | Calculate R717 and R134a make-up separately and calculate unrecovered R717 and R134a emissions separately from reconciled stocks and service events | kg of the named refrigerant | Each service event and annual reconciliation | Same period as product output | All refrigeration serving included processes | Keep one series per refrigerant and per make-up or emission direction; allocate shared equipment only by documented cooling load or operating-time driver | Technician record; purchase and recovery certificate; stock reconciliation |
+| `cp_dairy_material_receipt` | `reception_and_cream_preparation` | Cattle milk; cattle-milk cream; cattle-milk butter | Weighbridge, calibrated tank or mass-flow record plus certificate of analysis | timestamp; supplier and origin; exact material identity; gross and tare or meter mass; milkfat; water or total solids; temperature; acceptance status; upstream dataset id | Record cattle milk, cattle-milk cream and cattle-milk butter as three separate receipt series and reconcile each accepted quantity to storage movement. Sum each exact material separately; mass-weight composition within, but never across, material identities; retain each rejected material separately | kg and % m/m | Each receipt | At least one representative 12-month period or all campaigns in a shorter disclosed seasonal production period | Every included site and material source | per 1 kg reference flow | Meter calibration; supplier certificate; laboratory result; intake and tank reconciliation |
+| `cp_process_utilities` | `reception_and_cream_preparation` | Electricity; purchased steam; purchased hot water; natural gas; diesel; LPG; carbon dioxide; nitrogen oxides; sulfur dioxide; PM2.5 | Sub-meter, invoice, fuel stock, operating log and emission measurement or calculation record | process_id; exact energy or emission identity; meter start and end or stock movement; quantity; unit; fuel net calorific value when used; steam condition when used; operating time; line throughput; allocation driver; emission factor or measurement basis when used | Record electricity, purchased steam, purchased hot water, natural gas, diesel and LPG separately by process; record carbon dioxide, nitrogen oxides, sulfur dioxide and PM2.5 as four separate air-emission series. Convert each energy identity separately; subtract exports; allocate only residual shared use; calculate each named emission separately; normalize to conforming output | kWh, MJ, kg fuel, kg steam or kg emission | Each batch or at least monthly | Same period as product output | Every included process line and shared utility centre | per 1 kg reference flow | Meter calibration; invoice; stock reconciliation; conversion source; allocation worksheet; emission measurement or factor record |
+| `cp_water_and_wastewater` | `reception_and_cream_preparation` | Process water; sodium hydroxide; nitric acid; peracetic acid; wastewater | Water and effluent meter, chemical issue record and treatment log | process_id; exact exchange identity; intake or issue; internal recycle; discharge; quantity; unit; concentration for each CIP chemical; sampling point; destination | Record process water, sodium hydroxide, nitric acid, peracetic acid and wastewater as five separate series for every included process. Keep each water or chemical identity and each process wastewater separate; do not double count recycle; allocate a shared discharge only by measured volume or documented load driver | kg or m3 | Daily or per campaign | Same period as product output | Entire included dairy site with process allocation | per 1 kg reference flow | Meter calibration; chemical issue reconciliation; water balance; laboratory report; treatment operator record |
+| `cp_process_mass_balance` | `reception_and_cream_preparation` | Prepared cattle-milk cream; prepared cattle-milk butter; cattle skim milk; rejected cattle milk; rejected cattle-milk cream; rejected cattle-milk butter; filter residue | Tank, batch and transfer records | exact exchange identity; opening stock; receipt; transfer mass; closing stock; reject mass; residue mass; milkfat; moisture | Reconcile each named material independently for every campaign and for monthly totals. Preserve separate balances for prepared cream, prepared butter, skim milk, each rejected dairy material and filter residue; investigate rather than merge unexplained loss | kg and % m/m | Each transfer and campaign | Same period as product output | Each included site and line | per 1 kg reference flow | Calibrated meters; signed batch record; reconciliation residual and investigation |
+| `cp_butter_batch` | `butter_manufacture` | Cattle-milk cream; starter culture; sodium chloride; formulation water; beta-carotene; cattle-milk butter; cattle-milk butterfat; buttermilk; off-spec butter; filter residue | Churn or continuous-line batch record, ingredient issue record and laboratory result | exact exchange identity; input mass; batch start and end; product or co-product mass; milkfat; moisture; reject or residue mass | Record each named butter input and output separately for every batch or continuous campaign and retain composition tests. Reconcile total mass and milkfat while preserving one series per named input, product, co-product, waste and residue | kg and % m/m | Each batch or campaign | Same period as product output | Every butter line | per 1 kg reference flow | Calibrated meters and scales; ingredient certificate; composition method; release record; mass and fat closure |
+| `cp_concentrated_milkfat_batch` | `concentrated_milkfat_manufacture` | Cattle-milk cream; cattle-milk butter; diatomaceous earth; anhydrous milkfat; butter oil; ghee; non-fat cattle-milk phase; condensate; wastewater; filter residue; off-spec concentrated milkfat | Campaign flowmeter, tank, evaporator or separator record, filter-aid issue record and product laboratory result | exact exchange identity; input mass and composition; product mass, milkfat and water; separated phase mass; condensate; reject; residue; operating time | Record every named input and output separately for each campaign and laboratory release lot. Reconcile total mass and milkfat while keeping anhydrous milkfat, butter oil, ghee, non-fat phase, condensate, wastewater, filter residue and reject as separate series | kg and % m/m | Each campaign or lot | Same period as product output | Every concentration line | per 1 kg reference flow | Flowmeter and scale calibration; laboratory result; campaign log; issue record; mass and fat closure |
+| `cp_packaging_and_storage` | `product_packaging_and_storage` | Unpacked butter; unpacked anhydrous milkfat; unpacked butter oil; unpacked ghee; aluminium foil; paperboard; LDPE film; HDPE pail; steel drum; released reference product; each off-spec product; each packaging waste | Filler counter or scale, packaging issue log, warehouse and reject record | exact product or packaging identity; unpacked input; packed net output; issued packaging mass; unused return; waste mass; reject mass; rework; storage time and temperature | Record each named product, packaging input, off-spec product and packaging waste as a separate series and reconcile each production lot to released warehouse quantity. Net product excludes packaging; calculate consumption and waste separately for aluminium foil, paperboard, LDPE film, HDPE pail and steel drum; keep each product form separate | kg product, kg packaging, hours and degrees Celsius | Each lot | Same period as product output | Every included filling line and on-site store | per 1 kg reference flow | Scale calibration; packaging specification; batch release; warehouse movement and waste disposition |
+| `cp_refrigerant_records` | `product_packaging_and_storage` | R717 make-up; R717 emission; R134a make-up; R134a emission | Maintenance and refrigerant stock record | exact refrigerant; equipment; opening stock; purchase; recharge; recovery; closing stock; unrecovered loss; service area; process_id; period | Calculate R717 and R134a make-up separately and calculate unrecovered R717 and R134a emissions separately from reconciled stocks and service events. Keep one series per refrigerant and per make-up or emission direction; allocate shared equipment only by documented cooling load or operating-time driver | kg of the named refrigerant | Each service event and annual reconciliation | Same period as product output | All refrigeration serving included processes | per 1 kg reference flow | Technician record; purchase and recovery certificate; stock reconciliation |
 
 ### Calculation Rules
 
@@ -2071,6 +2251,7 @@ Unrecovered R-134a assigned to packaging and storage is reported independently f
 | `calc_milkfat_balance` | Reception, butter and concentrated milkfat routes | sum(input mass × input milkfat fraction) = sum(output mass × output milkfat fraction) + measured fat in waste and loss; report unexplained residual | mass and milkfat test results for all material streams | milkfat-balance residual | `codex-cxs-279-1971`; `codex-cxs-280-1973`; `fao-dairy-accounting` |
 | `calc_energy_conversion` | Fuels, steam and purchased heat | convert each measured carrier with its disclosed lower or higher heating value or enthalpy convention; never mix conventions within the reported series and never count both steam and its generating fuel | carrier quantity; calorific value or steam enthalpy; efficiency only when converting delivered to useful heat | MJ or kWh by carrier and process | `fao-idf-dairy-lca-2010` |
 | `calc_coproduct_allocation` | Residual shared burdens after subdivision | allocated burden to product i = residual shared burden × declared allocation factor i; factors shall sum to 1 across co-products and a material alternative allocation shall be reported as sensitivity | residual shared burden; product quantities; physical relation or economic values; reference period | allocated residual burden and sensitivity result | `fao-idf-dairy-lca-2010` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

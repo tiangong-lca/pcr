@@ -38,11 +38,11 @@ Pipe and tube bodies, hollow profiles, centrifugally cast pipe, fittings made by
 | How much | 1 kg of accepted finished fitting |
 | How well | Meets the declared material grade, dimensional and connection specification, pressure or service class, surface condition, heat-treatment state, coating state, and acceptance test requirements |
 | How long or cycle | One factory-gate delivery of accepted product; service life is outside this cradle-to-gate reference |
-| reference_flow_link | 1 kg of accepted reference product output from `casting_and_finishing`, including permanent factory-applied coating when declared and excluding removable distribution packaging |
+| reference_flow_link | `finished_fitting` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tube or pipe fittings, of cast-iron or of cast-steel `39f3bbea-17e4-4e7b-9e89-9fbf72f5937d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,8 @@ Pipe and tube bodies, hollow profiles, centrifugally cast pipe, fittings made by
 | Required qualifiers | cast-iron or cast-steel family; alloy or material grade; fitting form; nominal size and wall class; connection type; pressure or service class; applicable product specification; heat-treatment state; coating material and thickness or uncoated state; leak or pressure-test status; included accessories; site; geography; production period; furnace technology; mould and core system; reference-product net mass basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of accepted reference product output from `casting_and_finishing`, including permanent factory-applied coating when declared and excluding removable distribution packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ Record weighed purchased steel scrap crossing the site gate. Declare scrap grade
 - Amount rule: measured purchased steel scrap charged, net of stock change and excluding internal foundry returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_materials`
@@ -124,7 +126,7 @@ Record pig iron only when it is part of the declared cast-iron furnace charge; o
 - Amount rule: measured pig iron charged, net of stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_materials`
@@ -139,7 +141,7 @@ Record ferrosilicon when used for chemistry adjustment or inoculation and declar
 - Amount rule: measured ferrosilicon added to furnace or ladle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_materials`
@@ -154,7 +156,7 @@ Record lump ferromanganese when used and declare carbon grade and manganese cont
 - Amount rule: measured ferromanganese added to furnace or ladle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_materials`
@@ -169,7 +171,7 @@ Record limestone only for furnace routes that consume it as flux.
 - Amount rule: measured limestone charged as flux
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_materials`
@@ -184,7 +186,7 @@ Record coke only for a declared cupola route and disclose the purchased grade, a
 - Amount rule: measured purchased coke charged to the cupola
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_materials`
@@ -199,7 +201,7 @@ Record alternating-current electricity consumed by charge preparation, electric 
 - Amount rule: metered or allocated melting-area electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_charge_utilities`
@@ -214,7 +216,7 @@ Record gaseous natural gas only when consumed in on-site charge preparation, a f
 - Amount rule: metered or allocated natural gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_utilities`
@@ -229,7 +231,7 @@ Record industrial oxygen only when oxygen lancing or another declared metal-trea
 - Amount rule: metered oxygen at declared purity, pressure, and reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_charge_utilities`
@@ -254,7 +256,7 @@ Record slag leaving the reporting site after deducting any on-site recirculation
 - Amount rule: measured outward foundry melting slag, net of on-site reuse and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_melt_outputs`
@@ -271,7 +273,7 @@ Record direct fossil carbon dioxide from on-site melting, holding, ladle heating
 - Amount rule: integrated direct measurement or site-specific carbon balance using collected fuel and carbon-charge records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_melt_emissions`
@@ -286,7 +288,7 @@ Record direct fossil carbon monoxide emitted to air after applicable on-site con
 - Amount rule: integrated measured or calculated controlled emission for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_melt_emissions`
@@ -301,7 +303,7 @@ Record nitrogen dioxide emitted to air when quantified as a distinct species. Do
 - Amount rule: integrated measured or speciated calculated direct emission after applicable controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_melt_emissions`
@@ -316,7 +318,7 @@ Record sulfur dioxide emitted to outdoor air after controls. Do not use indoor, 
 - Amount rule: integrated measured or fuel-sulfur-balance direct emission after applicable controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_melt_emissions`
@@ -331,7 +333,7 @@ Record total particulate matter of unspecified particle size released to outdoor
 - Amount rule: integrated controlled stack and captured-fugitive emission assigned to melting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_melt_emissions`
@@ -352,7 +354,7 @@ Record purchased silica sand added to the mould/core system, excluding reclaimed
 - Amount rule: measured virgin silica sand input net of stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_materials`
@@ -367,7 +369,7 @@ Record bentonite only when used as the declared green-sand clay binder.
 - Amount rule: measured purchased bentonite addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_materials`
@@ -382,7 +384,7 @@ Record phenolic resin only when used in the declared mould or core formulation; 
 - Amount rule: measured as-supplied phenolic resin consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_materials`
@@ -397,7 +399,7 @@ Record process water added to wet moulding sand or used directly in this process
 - Amount rule: measured process-water input net of recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_materials`
@@ -412,7 +414,7 @@ Record gaseous natural gas only when an on-site core oven or mould dryer consume
 - Amount rule: metered or allocated natural gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_utilities`
@@ -427,7 +429,7 @@ Record electricity for sand preparation, mixing, moulding, core making, drying, 
 - Amount rule: metered or allocated mould/core electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mould_utilities`
@@ -452,7 +454,7 @@ Record spent silica-based foundry sand leaving the site after internal reclamati
 - Amount rule: measured outward spent foundry sand net of on-site reclamation and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mould_outputs`
@@ -469,7 +471,7 @@ Record fossil carbon monoxide emitted to air from binder reaction and fuel-fired
 - Amount rule: integrated controlled emission assigned to mould and core production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mould_emissions`
@@ -484,7 +486,7 @@ Record particulate matter released to outdoor air from sand handling, mixing, fo
 - Amount rule: integrated controlled stack and captured-fugitive emission assigned to mould/core production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mould_emissions`
@@ -505,7 +507,7 @@ Record electricity for pouring support, cooling conveyors, shakeout, cutting, gr
 - Amount rule: metered or allocated casting and finishing electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_inputs`
@@ -520,7 +522,7 @@ Record cast steel shot only when consumed in on-site shot blasting. Net recovere
 - Amount rule: measured purchased shot consumed net of stock change and recovered-media inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inputs`
@@ -538,12 +540,14 @@ Record cast steel shot only when consumed in on-site shot blasting. Net recovere
 
 The output is the inspection-accepted fitting that realizes the reference flow, including its declared permanent coating when applicable.
 
+Output measurement — exactly 1 kg accepted finished fitting by reference-flow definition.
+
 - Selected flow: Tube or pipe fittings, of cast-iron or of cast-steel `39f3bbea-17e4-4e7b-9e89-9fbf72f5937d`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg accepted finished fitting by reference-flow definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-structure-2025`
@@ -559,7 +563,7 @@ Record captured ferrous dust leaving the site from cutting, grinding, shot blast
 - Amount rule: measured outward captured finishing dust net of stock change and on-site recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_outputs`
@@ -576,7 +580,7 @@ Record particulate matter released to outdoor air from shakeout, cutting, grindi
 - Amount rule: integrated controlled stack and captured-fugitive emission assigned to finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted fitting output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_emissions`
@@ -597,7 +601,7 @@ Record electricity only for on-site heat-treatment cycles applicable to the decl
 - Amount rule: metered or allocated heat-treatment electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg heat-treated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment`
@@ -612,7 +616,7 @@ Record gaseous natural gas only for an on-site fuel-fired heat-treatment cycle.
 - Amount rule: metered or allocated natural gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg heat-treated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment`
@@ -639,7 +643,7 @@ Record direct fossil carbon dioxide only for fuel-fired on-site heat treatment; 
 - Amount rule: integrated direct measurement or site-specific carbon balance using collected heat-treatment fuel records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg heat-treated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment`
@@ -660,7 +664,7 @@ Record as-supplied fusion-bonded epoxy powder only when applied on site. Declare
 - Amount rule: measured fresh coating powder issued to the line net of returned unopened material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg coated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_coating`
@@ -675,7 +679,7 @@ Record electricity for surface preparation, powder application, recovery equipme
 - Amount rule: metered or allocated coating-line electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg coated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_coating`
@@ -690,7 +694,7 @@ Record gaseous natural gas only when the on-site coating cure oven is fuel fired
 - Amount rule: metered or allocated coating-oven natural gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg coated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_coating`
@@ -715,7 +719,7 @@ Record powder coating waste leaving the site after deducting overspray powder re
 - Amount rule: measured outward powder coating waste net of on-site recovery and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg coated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_coating`
@@ -732,7 +736,7 @@ Record direct fossil carbon dioxide only when the on-site coating oven burns nat
 - Amount rule: integrated direct measurement or site-specific carbon balance using collected coating-oven fuel records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg coated accepted fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_coating`
@@ -749,23 +753,25 @@ Record direct fossil carbon dioxide only when the on-site coating oven burns nat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_charge_materials` | `charge_and_melt` | purchased metal, alloy, flux and coke inputs | weigh tickets; purchase and issue records; stock records; batch sheets | material identity; supplier; grade/composition; gross and tare mass; batch; issue date; opening and closing stock; internal-return mass | calibrated weighbridge, platform scale, or batch scale reconciled to procurement and stock | kg | each receipt and furnace batch | representative continuous production period, normally at least 12 months or the full campaign if shorter | all charge preparation, furnace and ladle areas serving the declared product | sum purchased consumption plus opening stock minus closing stock; exclude internal returns; divide by accepted product mass | calibration records; supplier certificates; stock reconciliation; batch traceability |
-| `cp_charge_utilities` | `charge_and_melt` | electricity, natural gas and oxygen | meters; invoices; production logs | meter id; start/end reading; energy or volume; reference conditions; allocation driver; operating hours; product mass | process submeter preferred; otherwise documented allocation from reconciled site meter | MJ; m3 | continuous or per batch with monthly reconciliation | same period as product output | all charge, melting, holding, ladle and melting-control equipment | subtract nonproduction and unrelated loads; apply documented conversion; divide by accepted product mass | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_melt_outputs` | `charge_and_melt` | outward slag | waste weigh tickets; stock records; treatment manifests | waste identity; mass; destination; date; opening/closing stock; on-site reuse | calibrated scale and manifest reconciliation | kg | each shipment with monthly reconciliation | same period as product output | all melting and metal-treatment units serving the declared product | outward shipments plus closing stock minus opening stock; subtract on-site recirculation; divide by accepted product mass | scale calibration; manifests; stock reconciliation |
-| `cp_melt_emissions` | `charge_and_melt` | direct melting emissions | stack tests; continuous monitors; exhaust-flow records; fuel and carbon analyses; control logs | pollutant species; concentration; dry/wet basis; temperature; pressure; flow; operating time; control status; fuel use; carbon or sulfur content | integrate representative measured concentration and standardized flow; use site-specific carbon or sulfur balance only when measurement is unavailable | kg | continuous where monitored and each representative test campaign | same operating period as product output, including abnormal periods separately | captured stacks and documented fugitive sources from charge handling, furnaces, alloying, slagging and tapping | integrate mass over time, subtract neither captured waste nor upstream emissions, then divide by accepted product mass | test report; monitor QA/QC; flow calibration; control uptime; fuel analysis |
-| `cp_mould_materials` | `mould_and_core` | sand, bentonite, phenolic resin and process water | purchase, issue, batch and water-meter records | material identity; grade; binder chemistry; sand system; mass or volume; density; opening/closing stock; reclaimed-sand quantity; product mass | calibrated batch scales and dedicated water meter, reconciled to stock | kg | each batch with monthly reconciliation | same period as product output | all mould, core and sand-reclamation lines serving the declared product | purchased consumption plus opening stock minus closing stock; exclude reclaimed internal sand; divide by accepted product mass | calibration; formulation sheets; procurement and stock reconciliation |
-| `cp_mould_utilities` | `mould_and_core` | mould/core electricity and natural gas | meters; invoices; equipment logs | meter readings; volume reference conditions; operating hours; line; product mass | submeter or documented equipment-hour allocation | MJ; m3 | continuous or per shift with monthly reconciliation | same period as product output | mould, core, drying and reclamation equipment | subtract unrelated loads, convert units and divide by accepted product mass | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_mould_outputs` | `mould_and_core` | outward spent foundry sand | waste weigh tickets; reclamation and stock records; manifests | sand system; binder; mass; destination; on-site reclamation; stock change | calibrated scale and material-balance reconciliation | kg | each shipment with monthly reconciliation | same period as product output | all mould/core systems serving the declared product | outward shipments plus closing stock minus opening stock; exclude internal reclamation; divide by accepted product mass | scale calibration; manifests; reclamation log |
-| `cp_mould_emissions` | `mould_and_core` | mould/core direct air emissions | stack tests; monitors; exhaust-flow and control records | species; concentration; basis; flow; operating time; control status; product mass | integrate measured concentration and standardized exhaust flow | kg | continuous or representative campaign | same period as product output | sand handling, mixing, moulding, reclamation and core ovens | integrate controlled mass over time and divide by accepted product mass | test report; monitor QA/QC; flow calibration; control uptime |
-| `cp_finishing_inputs` | `casting_and_finishing` | finishing electricity and cast steel shot | meters; invoices; shot issue and stock records | electricity; shot purchases/issues; recovered shot; stock change; equipment hours; product mass | submeter and calibrated material scales; documented allocation where shared | MJ; kg | continuous or per shift with monthly reconciliation | same period as product output | pouring support, cooling, shakeout, cutting, grinding, blasting, machining and inspection | net purchased shot and assigned electricity divided by accepted product mass | meter and scale calibration; stock reconciliation; allocation worksheet |
-| `cp_finishing_outputs` | `casting_and_finishing` | accepted product and outward finishing dust | accepted-product scale records; rejection logs; waste weigh tickets; stock and manifest records | accepted mass; rejected mass; dust mass; destination; stock change; date; product family | calibrated product and waste scales with production/waste reconciliation | kg | each batch and each waste shipment | same period as all inputs | all finishing and acceptance operations serving the declared product | sum accepted product; compute outward dust plus closing minus opening stock; divide inventory by accepted mass | calibration; inspection release; reject log; manifests; reconciliation |
-| `cp_finishing_emissions` | `casting_and_finishing` | direct finishing particulate | stack tests; monitors; exhaust-flow and control records | particulate concentration; basis; flow; operating time; control status; product mass | integrate measured concentration and standardized exhaust flow | kg | continuous or representative campaign | same period as product output | shakeout, cutting, grinding, blasting and machining emission points | integrate controlled mass over time and divide by accepted product mass | test report; monitor QA/QC; flow calibration; control uptime |
-| `cp_heat_treatment` | `heat_treatment` | heat-treatment energy and direct fossil carbon dioxide | recipe; batch load; meters; fuel analysis; emission records | cycle; temperature; duration; load mass; electricity; gas; gas conditions; carbon content; control status | batch meters or documented furnace allocation; direct measurement or site carbon balance for CO2 | MJ; m3; kg | each heat-treatment batch | same period as heat-treated product output | all on-site heat-treatment furnaces serving the declared product | assign energy and emissions by measured batch load and divide by accepted heat-treated product mass | meter calibration; recipe record; batch traceability; fuel analysis |
-| `cp_surface_coating` | `surface_coating` | epoxy powder, electricity, natural gas, coating waste and direct fossil carbon dioxide | formulation and issue records; thickness tests; meters; waste manifests; fuel analysis | powder identity; issue and recovered mass; thickness; electricity; gas and conditions; waste mass/state; carbon content; product mass | calibrated scales and meters; coating-thickness tests; direct measurement or site carbon balance for CO2 | kg; MJ; m3 | each coating batch with monthly reconciliation | same period as coated product output | all on-site preparation, application, recovery and cure equipment | net fresh powder, assigned energy, outward waste and direct CO2 divided by accepted coated product mass | calibration; formulation certificate; thickness test; stock reconciliation; manifests; fuel analysis |
+| `cp_charge_materials` | `charge_and_melt` | purchased metal, alloy, flux and coke inputs | weigh tickets; purchase and issue records; stock records; batch sheets | material identity; supplier; grade/composition; gross and tare mass; batch; issue date; opening and closing stock; internal-return mass | calibrated weighbridge, platform scale, or batch scale reconciled to procurement and stock. sum purchased consumption plus opening stock minus closing stock; exclude internal returns; divide by accepted product mass | kg | each receipt and furnace batch | representative continuous production period, normally at least 12 months or the full campaign if shorter | all charge preparation, furnace and ladle areas serving the declared product | per 1 kg reference flow | calibration records; supplier certificates; stock reconciliation; batch traceability |
+| `cp_charge_utilities` | `charge_and_melt` | electricity, natural gas and oxygen | meters; invoices; production logs | meter id; start/end reading; energy or volume; reference conditions; allocation driver; operating hours; product mass | process submeter preferred; otherwise documented allocation from reconciled site meter. subtract nonproduction and unrelated loads; apply documented conversion; divide by accepted product mass | MJ; m3 | continuous or per batch with monthly reconciliation | same period as product output | all charge, melting, holding, ladle and melting-control equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_melt_outputs` | `charge_and_melt` | outward slag | waste weigh tickets; stock records; treatment manifests | waste identity; mass; destination; date; opening/closing stock; on-site reuse | calibrated scale and manifest reconciliation. outward shipments plus closing stock minus opening stock; subtract on-site recirculation; divide by accepted product mass | kg | each shipment with monthly reconciliation | same period as product output | all melting and metal-treatment units serving the declared product | per 1 kg reference flow | scale calibration; manifests; stock reconciliation |
+| `cp_melt_emissions` | `charge_and_melt` | direct melting emissions | stack tests; continuous monitors; exhaust-flow records; fuel and carbon analyses; control logs | pollutant species; concentration; dry/wet basis; temperature; pressure; flow; operating time; control status; fuel use; carbon or sulfur content | integrate representative measured concentration and standardized flow; use site-specific carbon or sulfur balance only when measurement is unavailable. integrate mass over time, subtract neither captured waste nor upstream emissions, then divide by accepted product mass | kg | continuous where monitored and each representative test campaign | same operating period as product output, including abnormal periods separately | captured stacks and documented fugitive sources from charge handling, furnaces, alloying, slagging and tapping | per 1 kg reference flow | test report; monitor QA/QC; flow calibration; control uptime; fuel analysis |
+| `cp_mould_materials` | `mould_and_core` | sand, bentonite, phenolic resin and process water | purchase, issue, batch and water-meter records | material identity; grade; binder chemistry; sand system; mass or volume; density; opening/closing stock; reclaimed-sand quantity; product mass | calibrated batch scales and dedicated water meter, reconciled to stock. purchased consumption plus opening stock minus closing stock; exclude reclaimed internal sand; divide by accepted product mass | kg | each batch with monthly reconciliation | same period as product output | all mould, core and sand-reclamation lines serving the declared product | per 1 kg reference flow | calibration; formulation sheets; procurement and stock reconciliation |
+| `cp_mould_utilities` | `mould_and_core` | mould/core electricity and natural gas | meters; invoices; equipment logs | meter readings; volume reference conditions; operating hours; line; product mass | submeter or documented equipment-hour allocation. subtract unrelated loads, convert units and divide by accepted product mass | MJ; m3 | continuous or per shift with monthly reconciliation | same period as product output | mould, core, drying and reclamation equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_mould_outputs` | `mould_and_core` | outward spent foundry sand | waste weigh tickets; reclamation and stock records; manifests | sand system; binder; mass; destination; on-site reclamation; stock change | calibrated scale and material-balance reconciliation. outward shipments plus closing stock minus opening stock; exclude internal reclamation; divide by accepted product mass | kg | each shipment with monthly reconciliation | same period as product output | all mould/core systems serving the declared product | per 1 kg reference flow | scale calibration; manifests; reclamation log |
+| `cp_mould_emissions` | `mould_and_core` | mould/core direct air emissions | stack tests; monitors; exhaust-flow and control records | species; concentration; basis; flow; operating time; control status; product mass | integrate measured concentration and standardized exhaust flow. integrate controlled mass over time and divide by accepted product mass | kg | continuous or representative campaign | same period as product output | sand handling, mixing, moulding, reclamation and core ovens | per 1 kg reference flow | test report; monitor QA/QC; flow calibration; control uptime |
+| `cp_finishing_inputs` | `casting_and_finishing` | finishing electricity and cast steel shot | meters; invoices; shot issue and stock records | electricity; shot purchases/issues; recovered shot; stock change; equipment hours; product mass | submeter and calibrated material scales; documented allocation where shared. net purchased shot and assigned electricity divided by accepted product mass | MJ; kg | continuous or per shift with monthly reconciliation | same period as product output | pouring support, cooling, shakeout, cutting, grinding, blasting, machining and inspection | per 1 kg reference flow | meter and scale calibration; stock reconciliation; allocation worksheet |
+| `cp_finishing_outputs` | `casting_and_finishing` | accepted product and outward finishing dust | accepted-product scale records; rejection logs; waste weigh tickets; stock and manifest records | accepted mass; rejected mass; dust mass; destination; stock change; date; product family | calibrated product and waste scales with production/waste reconciliation. sum accepted product; compute outward dust plus closing minus opening stock; divide inventory by accepted mass | kg | each batch and each waste shipment | same period as all inputs | all finishing and acceptance operations serving the declared product | per 1 kg reference flow | calibration; inspection release; reject log; manifests; reconciliation |
+| `cp_finishing_emissions` | `casting_and_finishing` | direct finishing particulate | stack tests; monitors; exhaust-flow and control records | particulate concentration; basis; flow; operating time; control status; product mass | integrate measured concentration and standardized exhaust flow. integrate controlled mass over time and divide by accepted product mass | kg | continuous or representative campaign | same period as product output | shakeout, cutting, grinding, blasting and machining emission points | per 1 kg reference flow | test report; monitor QA/QC; flow calibration; control uptime |
+| `cp_heat_treatment` | `heat_treatment` | heat-treatment energy and direct fossil carbon dioxide | recipe; batch load; meters; fuel analysis; emission records | cycle; temperature; duration; load mass; electricity; gas; gas conditions; carbon content; control status | batch meters or documented furnace allocation; direct measurement or site carbon balance for CO2. assign energy and emissions by measured batch load and divide by accepted heat-treated product mass | MJ; m3; kg | each heat-treatment batch | same period as heat-treated product output | all on-site heat-treatment furnaces serving the declared product | per 1 kg reference flow | meter calibration; recipe record; batch traceability; fuel analysis |
+| `cp_surface_coating` | `surface_coating` | epoxy powder, electricity, natural gas, coating waste and direct fossil carbon dioxide | formulation and issue records; thickness tests; meters; waste manifests; fuel analysis | powder identity; issue and recovered mass; thickness; electricity; gas and conditions; waste mass/state; carbon content; product mass | calibrated scales and meters; coating-thickness tests; direct measurement or site carbon balance for CO2. net fresh powder, assigned energy, outward waste and direct CO2 divided by accepted coated product mass | kg; MJ; m3 | each coating batch with monthly reconciliation | same period as coated product output | all on-site preparation, application, recovery and cure equipment | per 1 kg reference flow | calibration; formulation certificate; thickness test; stock reconciliation; manifests; fuel analysis |
 
 ### Calculation Rules
 

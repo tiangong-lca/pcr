@@ -35,11 +35,11 @@ The declared product is the saleable woven textile floor covering at the manufac
 | How much | 1 kg of net saleable product at the manufacturing plant gate |
 | How well | Conforms to the declared construction, fibre composition, dimensions, mass per area, backing or coating state, and quality grade |
 | How long or cycle | One completed manufacturing batch; service life is outside this factory-gate reference |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the declared reference product output |
+| reference_flow_link | `reference_woven_carpet_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Carpets and other textile floor coverings, woven, not tufted or flocked `d54c5255-fc7f-4613-86da-08cf2afe8632` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The declared product is the saleable woven textile floor covering at the manufac
 | Required qualifiers | fibre composition by mass; woven construction; product form; dimensions; mass per area; backing or coating state and composition; dyeing or printing state; quality grade; manufacturing geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the declared reference product output
 
 ## 4. Measurement and Unit Rules
 
@@ -98,13 +100,15 @@ The foreground boundary begins when yarn and any separately purchased dyes, auxi
 
 Record wool carpet yarn only when it is the specific yarn crossing into this process. Other fibre compositions and distinct warp, weft, pile, or binding yarn identities require separate exchanges in the foreground dataset.
 
+Source basis — per kg greige woven carpet output.
+
 - Selected flow: Wool carpet yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued yarn mass net of returned unused yarn
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg greige woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -113,13 +117,15 @@ Record wool carpet yarn only when it is the specific yarn crossing into this pro
 
 Record metered grid electricity consumed by yarn preparation, loom operation, dust extraction, and directly attributable auxiliaries.
 
+Source basis — per kg greige woven carpet output.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity allocated to the weaving batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -136,13 +142,15 @@ Record metered grid electricity consumed by yarn preparation, loom operation, du
 
 Record the measured mass of woven carpet web accepted for wet processing or final finishing.
 
+Source basis — process output before wet processing or finishing.
+
 - Selected flow: Greige woven carpet
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted greige woven carpet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output before wet processing or finishing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -153,13 +161,15 @@ Record the measured mass of woven carpet web accepted for wet processing or fina
 
 Record only woven carpet loom-start and defective woven-piece offcuts sent to one declared treatment route. Yarn ends and other waste identities require separate foreground exchanges.
 
+Source basis — per kg greige woven carpet output.
+
 - Selected flow: Woven carpet loom-start offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -176,13 +186,15 @@ Record only woven carpet loom-start and defective woven-piece offcuts sent to on
 
 Record the measured greige woven carpet entering the wet-processing route.
 
+Source basis — per kg wet-finished woven carpet output.
+
 - Selected flow: Greige woven carpet
 - Flow property / unit: Mass / kg
 - Amount rule: measured input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg wet-finished woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -191,13 +203,15 @@ Record the measured greige woven carpet entering the wet-processing route.
 
 Record metered freshwater entering pretreatment, dyeing, printing, washing, or rinsing operations.
 
+Source basis — per kg wet-finished woven carpet output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered water supplied to the wet-processing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg wet-finished woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -206,13 +220,15 @@ Record metered freshwater entering pretreatment, dyeing, printing, washing, or r
 
 Record one declared acid dyestuff formulation used for wool or polyamide fibre when applicable. Reactive, disperse, pigment, and other formulations require separate exchanges in the foreground dataset.
 
+Source basis — per kg wet-finished woven carpet output.
+
 - Selected flow: Acid dyestuff formulation
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or invoiced formulation mass charged to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg wet-finished woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -221,13 +237,15 @@ Record one declared acid dyestuff formulation used for wool or polyamide fibre w
 
 Record metered grid electricity used by wet-processing equipment, pumps, ventilation, and drying equipment; thermal energy is a separate exchange in a concrete dataset when used.
 
+Source basis — per kg wet-finished woven carpet output.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity allocated to the wet-processing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg wet-finished woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -244,13 +262,15 @@ Record metered grid electricity used by wet-processing equipment, pumps, ventila
 
 Record the measured mass of conforming woven carpet leaving wet processing for final finishing.
 
+Source basis — wet-processing output.
+
 - Selected flow: Wet-finished woven carpet
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: wet-processing output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -261,13 +281,15 @@ Record the measured mass of conforming woven carpet leaving wet processing for f
 
 Record wastewater leaving wet processing at its actual treatment state before on-site or off-site treatment.
 
+Source basis — per kg wet-finished woven carpet output.
+
 - Selected flow: Textile wet-finishing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered wastewater volume discharged from the batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg wet-finished woven carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -289,7 +311,7 @@ Record greige woven carpet entering final finishing only when the wet-processing
 - Amount rule: measured input mass; not applicable when wet-finished woven carpet enters this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
@@ -304,7 +326,7 @@ Record wet-finished woven carpet entering final finishing only when the wet-proc
 - Amount rule: measured input mass; not applicable when greige woven carpet enters this process directly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
@@ -319,7 +341,7 @@ Record styrene-butadiene latex backing formulation only when it is applied. Natu
 - Amount rule: weighed or metered compound mass consumed by the batch; not applicable when no backing or coating is applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
@@ -334,7 +356,7 @@ Record metered grid electricity used for backing or coating equipment, curing au
 - Amount rule: metered electricity allocated to the finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
@@ -349,7 +371,7 @@ Record the mass of polyethylene film crossing the system boundary as product pac
 - Amount rule: measured or purchase-accounted film mass consumed by the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
@@ -367,12 +389,14 @@ Record the mass of polyethylene film crossing the system boundary as product pac
 
 This is the exact public Tiangong reference product selected for CPC 27220 and is normalized to 1 kg.
 
+Output measurement — net accepted product mass divided by the same net accepted product mass, yielding exactly 1 kg reference product.
+
 - Selected flow: Carpets and other textile floor coverings, woven, not tufted or flocked `d54c5255-fc7f-4613-86da-08cf2afe8632`
 - Flow property / unit: Mass / kg
-- Amount rule: net accepted product mass divided by the same net accepted product mass, yielding exactly 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_batch_records`
@@ -389,7 +413,7 @@ Record the measured mass of woven carpet edge trim and rejected cut pieces sent 
 - Amount rule: measured mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
@@ -411,9 +435,9 @@ Record the measured mass of woven carpet edge trim and rejected cut pieces sent 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_weaving_batch_records` | `yarn_preparation_and_weaving` | yarn, electricity, greige output, and offcut records | batch production record and utility meter allocation | batch_id; product_id; yarn_material_id; yarn_mass_kg; electricity_kwh; accepted_output_kg; offcut_kg; treatment_route | reconcile warehouse issues and returns, batch scales, loom counters, and submeter or documented meter allocation | kg; kWh | each batch, aggregated monthly | at least 12 representative months or the full shorter production campaign | every reporting-site weaving line producing the declared product | sum flow-specific records by batch, then divide by accepted greige output; do not combine different yarn identities before upstream datasets are assigned | calibrated scale records, meter records, stock reconciliation, batch release record, and treatment receipt |
-| `cp_wet_processing_batch_records` | `wet_processing` | greige input, water, dyestuff, electricity, finished output, and wastewater records | recipe, batch record, meter record, and discharge record | batch_id; product_id; input_kg; chemical_id; chemical_mass_kg; water_m3; electricity_kwh; output_kg; wastewater_m3; treatment_state | reconcile recipe charges and weighed additions with inlet, utility, output, and discharge meters | kg; m3; kWh | each wet-processing batch, aggregated monthly | at least 12 representative months or the full shorter production campaign | every reporting-site wet-processing line used for the declared product | sum each chemically specific flow and utility separately, then divide by accepted wet-finished output | calibrated meters and scales, approved recipe, batch record, laboratory release record, and wastewater log |
-| `cp_finishing_batch_records` | `finishing_and_packaging` | woven web, backing compound, electricity, packaging film, saleable product, and trim waste records | batch record, formulation issue, meter allocation, packing record, and quality release | batch_id; product_id; input_web_kg; compound_id; compound_kg; electricity_kwh; packaging_film_kg; accepted_product_kg; trim_waste_kg; treatment_route | reconcile material issues, line meter data, scales, packing records, and final quality release | kg; kWh | each finishing batch, aggregated monthly | at least 12 representative months or the full shorter production campaign | every reporting-site finishing line producing the declared product | sum each specific exchange by batch and normalize to net accepted product; exclude shipping pallets from reference mass | calibrated scale and meter records, formulation issue record, packaging reconciliation, quality release, and waste receipt |
+| `cp_weaving_batch_records` | `yarn_preparation_and_weaving` | yarn, electricity, greige output, and offcut records | batch production record and utility meter allocation | batch_id; product_id; yarn_material_id; yarn_mass_kg; electricity_kwh; accepted_output_kg; offcut_kg; treatment_route | reconcile warehouse issues and returns, batch scales, loom counters, and submeter or documented meter allocation. sum flow-specific records by batch, then divide by accepted greige output; do not combine different yarn identities before upstream datasets are assigned | kg; kWh | each batch, aggregated monthly | at least 12 representative months or the full shorter production campaign | every reporting-site weaving line producing the declared product | per 1 kg reference flow | calibrated scale records, meter records, stock reconciliation, batch release record, and treatment receipt |
+| `cp_wet_processing_batch_records` | `wet_processing` | greige input, water, dyestuff, electricity, finished output, and wastewater records | recipe, batch record, meter record, and discharge record | batch_id; product_id; input_kg; chemical_id; chemical_mass_kg; water_m3; electricity_kwh; output_kg; wastewater_m3; treatment_state | reconcile recipe charges and weighed additions with inlet, utility, output, and discharge meters. sum each chemically specific flow and utility separately, then divide by accepted wet-finished output | kg; m3; kWh | each wet-processing batch, aggregated monthly | at least 12 representative months or the full shorter production campaign | every reporting-site wet-processing line used for the declared product | per 1 kg reference flow | calibrated meters and scales, approved recipe, batch record, laboratory release record, and wastewater log |
+| `cp_finishing_batch_records` | `finishing_and_packaging` | woven web, backing compound, electricity, packaging film, saleable product, and trim waste records | batch record, formulation issue, meter allocation, packing record, and quality release | batch_id; product_id; input_web_kg; compound_id; compound_kg; electricity_kwh; packaging_film_kg; accepted_product_kg; trim_waste_kg; treatment_route | reconcile material issues, line meter data, scales, packing records, and final quality release. sum each specific exchange by batch and normalize to net accepted product; exclude shipping pallets from reference mass | kg; kWh | each finishing batch, aggregated monthly | at least 12 representative months or the full shorter production campaign | every reporting-site finishing line producing the declared product | per 1 kg reference flow | calibrated scale and meter records, formulation issue record, packaging reconciliation, quality release, and waste receipt |
 
 ### Calculation Rules
 
@@ -423,6 +447,7 @@ Record the measured mass of woven carpet edge trim and rejected cut pieces sent 
 | `calc_area_to_mass` | area-based production and sales records | product mass = product area multiplied by measured batch-specific mass per area | product_area_m2; measured_mass_per_area_kg_per_m2 | product_mass_kg | `epd-cpcr004-2025` |
 | `calc_energy_unit` | electricity or thermal-energy records | MJ = kWh multiplied by 3.6 when a common energy unit is required; keep electricity and thermal energy as distinct exchanges | recorded_energy_kwh | energy_MJ | `ec-environmental-footprint-2021` |
 | `calc_mass_balance` | each process and reporting period | mass-balance difference = total mass inputs minus saleable and intermediate products, separately recorded wastes, and quantified direct mass emissions | mass input records; product output records; waste records; direct emission records | disclosed unexplained mass-balance difference | `jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

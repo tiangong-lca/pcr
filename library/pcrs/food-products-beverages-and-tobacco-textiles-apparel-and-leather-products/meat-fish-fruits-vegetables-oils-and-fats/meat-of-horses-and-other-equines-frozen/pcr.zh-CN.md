@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，不含每项包装组件 |
 | How well | 符合声明的商业与食品安全放行规范；声明物种、胴体或分割形态、带骨状态与放行时冷冻状态 |
 | How long or cycle | 一个生产批次直至冷冻库放行；声明储存持续时间与放行条件 |
-| reference_flow_link | 过程 `packaging_frozen_storage_and_release` 中的参考输出行 `pkg_reference_frozen_equine_meat` |
+| reference_flow_link | `pkg_reference_frozen_equine_meat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg 净合格冷冻产品；不含包装质量 |
+| Reference amount | 1 |
 | Reference product flow | Meat of horses and other equines, frozen `b1d61fc0-90f2-4ef0-959b-b62596caca1a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | Required qualifiers | equine species; carcass or cut form; bone state; frozen state at release; reporting facility; geography; reporting period; frozen-storage duration; frozen-storage condition; packaging configuration; co-product status; allocation method |
 
 构建前景数据包时，每项必需限定信息必须出现在数据集元数据、过程说明、参考流备注、产品说明或等效字段中。缺失任一限定信息即视为参考流定义不完整。
+
+产品及交付条件　过程 `packaging_frozen_storage_and_release` 中的参考输出行 `pkg_reference_frozen_equine_meat`
+
+计量口径　1 kg 净合格冷冻产品；不含包装质量
 
 ## 4. 计量与单位规则
 
@@ -114,13 +118,15 @@ sync_with: pcr.en-US.md
 
 活体马科动物在屠宰设施门口跨入前景边界；物种与供应批次作为这一项投入的声明属性保留。
 
+原始记录基准　每 kg 已接收活体马科动物。
+
 - 选定流：Live equine animal
 - 流属性/单位：Mass / kg live weight
 - 数量规则：依据校准衡器并扣除皮重，按批次记录经核实的净活重。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -134,8 +140,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告期内该阶段经计量或核对的耗水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -149,8 +155,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录阶段电表读数；仅有共用电表时，使用有文件依据的运行驱动量分配实测总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -164,8 +170,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于该阶段的计量或供应商核对蒸汽质量；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -179,8 +185,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据仪表、交付记录或有文件依据的平衡，记录归属于该阶段的热水质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -194,8 +200,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录燃料消耗量，并按声明的计量与热值基准换算为能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -209,8 +215,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的领用或计量柴油质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -224,8 +230,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的交付或领用液化石油气质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -247,8 +253,8 @@ sync_with: pcr.en-US.md
 - 数量规则：在记录接收拒收与死亡调整后，记录净已接收活重。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -264,8 +270,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按事件记录实际尸体质量，或记录有文件依据的衡器质量平衡结果。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -279,8 +285,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告期内收集的湿质量及其有文件依据的去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -294,8 +300,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录计量排放体积，或依据该区域有文件依据的水平衡计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -311,8 +317,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -326,8 +332,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -341,8 +347,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -356,8 +362,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收活体马科动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_live_equine_receiving_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -372,13 +378,15 @@ sync_with: pcr.en-US.md
 
 已接收活体动物作为由接收阶段转入的定量内部投入进入屠宰阶段。
 
+原始记录基准　每 kg 马科动物胴体输出。
+
 - 选定流：Accepted live equine animal
 - 流属性/单位：Mass / kg live weight
 - 数量规则：使用按批次与接收阶段核对的已接收活重。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -392,8 +400,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告期内该阶段经计量或核对的耗水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -407,8 +415,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录阶段电表读数；仅有共用电表时，使用有文件依据的运行驱动量分配实测总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -422,8 +430,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于该阶段的计量或供应商核对蒸汽质量；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -437,8 +445,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据仪表、交付记录或有文件依据的平衡，记录归属于该阶段的热水质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -452,8 +460,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录燃料消耗量，并按声明的计量与热值基准换算为能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -467,8 +475,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的领用或计量柴油质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -482,8 +490,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的交付或领用液化石油气质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -505,8 +513,8 @@ sync_with: pcr.en-US.md
 - 数量规则：在声明的胴体整理点之后按批次记录经核实的热胴体质量.
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -520,8 +528,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录交付至有文件依据产品去向的已收集血液质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -535,8 +543,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录扣除无关异物后的净皮质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -550,8 +558,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据检验与发运记录记录获准器官质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -567,8 +575,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据批次或发运记录，记录隔离湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -582,8 +590,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据批次或发运记录，记录隔离湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -597,8 +605,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据批次或发运记录，记录隔离湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -612,8 +620,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据批次或发运记录，记录隔离湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -627,8 +635,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据批次或发运记录，记录隔离湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -642,8 +650,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据批次或发运记录，记录隔离湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -657,8 +665,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录隔离流量计体积，或依据有文件依据的区域水平衡计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -674,8 +682,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -689,8 +697,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -704,8 +712,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -719,8 +727,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 马科动物胴体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -735,13 +743,15 @@ sync_with: pcr.en-US.md
 
 马科动物胴体作为由屠宰阶段转入的定量内部产品进入整理与分割阶段。
 
+原始记录基准　每 kg 未冻结马科动物肉块。
+
 - 选定流：Equine carcass
 - 流属性/单位：Mass / kg
 - 数量规则：使用按批次与屠宰阶段核对的胴体质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -755,8 +765,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告期内该阶段经计量或核对的耗水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -770,8 +780,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录阶段电表读数；仅有共用电表时，使用有文件依据的运行驱动量分配实测总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -785,8 +795,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于该阶段的计量或供应商核对蒸汽质量；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -800,8 +810,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据仪表、交付记录或有文件依据的平衡，记录归属于该阶段的热水质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -815,8 +825,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录燃料消耗量，并按声明的计量与热值基准换算为能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -830,8 +840,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的领用或计量柴油质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -845,8 +855,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的交付或领用液化石油气质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -868,8 +878,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录修整后、预冷前经核实的净肉质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -883,8 +893,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录称量的获准脂肪质量及其发运去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -898,8 +908,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录称量的获准骨质量及其发运去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -913,8 +923,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录称量的获准修整料质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -930,8 +940,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录隔离湿质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -945,8 +955,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录隔离湿质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -960,8 +970,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录隔离湿质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -975,8 +985,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录隔离湿质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -990,8 +1000,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录计量排放体积，或依据有文件依据的分割区域水平衡计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1007,8 +1017,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1022,8 +1032,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1037,8 +1047,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1052,8 +1062,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未冻结马科动物肉块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_equine_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1068,13 +1078,15 @@ sync_with: pcr.en-US.md
 
 未冻结马科动物肉块作为由分割阶段转入的定量内部产品进入预冷与冻结阶段。
 
+原始记录基准　每 kg 包装前冷冻马科动物肉。
+
 - 选定流：Unfrozen equine meat cuts
 - 流属性/单位：Mass / kg
 - 数量规则：使用按批次与分割阶段核对的净肉质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1088,8 +1100,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告期内该阶段经计量或核对的耗水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1103,8 +1115,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录阶段电表读数；仅有共用电表时，使用有文件依据的运行驱动量分配实测总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1118,8 +1130,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于该阶段的计量或供应商核对蒸汽质量；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1133,8 +1145,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据仪表、交付记录或有文件依据的平衡，记录归属于该阶段的热水质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1148,8 +1160,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录燃料消耗量，并按声明的计量与热值基准换算为能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1163,8 +1175,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的领用或计量柴油质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1178,8 +1190,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录分配至该阶段的交付或领用液化石油气质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1193,8 +1205,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据制冷剂维护日志记录归属于本阶段的采购或领用补充质量；仅在有系统完好记录时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1208,8 +1220,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据制冷剂维护日志记录归属于本阶段的采购或领用补充质量；仅在有系统完好记录时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1231,8 +1243,8 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次记录放行进入包装时经核实的冷冻肉净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1248,8 +1260,8 @@ sync_with: pcr.en-US.md
 - 数量规则：记录计量体积，或依据有文件依据的除霜周期用水记录计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1265,8 +1277,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据期初库存、记录补充量、期末库存与回收量计算阶段损失；不指定默认泄漏率。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1280,8 +1292,8 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据期初库存、记录补充量、期末库存与回收量计算阶段损失；不指定默认泄漏率。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1295,8 +1307,8 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1310,8 +1322,8 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1325,8 +1337,8 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1340,8 +1352,8 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装前冷冻马科动物肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_prechilling_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1361,7 +1373,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：使用按批次与冻结阶段核对的冷冻肉净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1376,7 +1388,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录报告期内该阶段经计量或核对的耗水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1391,7 +1403,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录阶段电表读数；仅有共用电表时，使用有文件依据的运行驱动量分配实测总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1406,7 +1418,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录归属于该阶段的计量或供应商核对蒸汽质量；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1421,7 +1433,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据仪表、交付记录或有文件依据的平衡，记录归属于该阶段的热水质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1436,7 +1448,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录燃料消耗量，并按声明的计量与热值基准换算为能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1451,7 +1463,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录分配至该阶段的领用或计量柴油质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1466,7 +1478,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录分配至该阶段的交付或领用液化石油气质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1481,7 +1493,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据制冷剂维护日志记录归属于冷冻库的采购或领用补充质量；仅在有系统完好记录时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1496,7 +1508,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据制冷剂维护日志记录归属于冷冻库的采购或领用补充质量；仅在有系统完好记录时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1511,7 +1523,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录归属于放行产品的领用净材料质量；相关时采用有文件依据的重复使用分摊。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1526,7 +1538,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录归属于放行产品的领用净材料质量；相关时采用有文件依据的重复使用分摊。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1541,7 +1553,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录归属于放行产品的领用净材料质量；相关时采用有文件依据的重复使用分摊。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1556,7 +1568,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录归属于放行产品的领用净材料质量；相关时采用有文件依据的重复使用分摊。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1571,7 +1583,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录归属于放行产品的领用净材料质量；相关时采用有文件依据的重复使用分摊。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1589,12 +1601,14 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 
 经核验的天工 Product 流是唯一参考输出；表示冷冻库放行时的净合格冷冻马科动物肉，不含包装质量。
 
+产出计量　扣除全部包装质量后，固定为 1 kg 净参考产品。
+
 - 选定流：冷冻的马肉和其他马肉 `b1d61fc0-90f2-4ef0-959b-b62596caca1a`
 - 流属性/单位：Mass / kg
-- 数量规则：扣除全部包装质量后，固定为 1 kg 净参考产品。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1611,7 +1625,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录计量体积，或依据有文件依据的区域水平衡计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1626,7 +1640,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录计量体积，或依据有文件依据的区域水平衡计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1641,7 +1655,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录隔离净质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1656,7 +1670,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录隔离净质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1671,7 +1685,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录隔离净质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1686,7 +1700,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录隔离净质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1701,7 +1715,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录隔离净质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1716,7 +1730,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：记录隔离净质量及有文件依据的处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1733,7 +1747,7 @@ R-134a 制冷剂排放由冻结制冷回路进入空气，作为一项独立基�
 - 数量规则：依据期初库存、记录补充量、期末库存与回收量计算冷冻库损失；不指定默认泄漏率。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1748,7 +1762,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据期初库存、记录补充量、期末库存与回收量计算冷冻库损失；不指定默认泄漏率。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1763,7 +1777,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1778,7 +1792,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1793,7 +1807,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1808,7 +1822,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_frozen_storage_release_records`
@@ -1829,7 +1843,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录报告期内该阶段经计量或核对的耗水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1844,7 +1858,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录阶段电表读数；仅有共用电表时，使用有文件依据的运行驱动量分配实测总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1859,7 +1873,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录归属于该阶段的计量或供应商核对蒸汽质量；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1874,7 +1888,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据仪表、交付记录或有文件依据的平衡，记录归属于该阶段的热水质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1889,7 +1903,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录燃料消耗量，并按声明的计量与热值基准换算为能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1904,7 +1918,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录分配至该阶段的领用或计量柴油质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1919,7 +1933,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录分配至该阶段的交付或领用液化石油气质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1934,7 +1948,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据库存、投配与批次记录记录领用溶液质量及浓度；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1949,7 +1963,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据库存、投配与批次记录记录领用溶液质量及浓度；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1964,7 +1978,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据库存、投配与批次记录记录领用溶液质量及浓度；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1979,7 +1993,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据库存、投配与批次记录记录领用溶液质量及浓度；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2004,7 +2018,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录计量排放体积，或依据有文件依据的卫生用水平衡计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2021,7 +2035,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2036,7 +2050,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2051,7 +2065,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2066,7 +2080,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按有文件依据的卫生分配驱动量折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2087,7 +2101,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录报告期内该阶段经计量或核对的耗水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2102,7 +2116,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录阶段电表读数；仅有共用电表时，使用有文件依据的运行驱动量分配实测总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2117,7 +2131,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录归属于该阶段的计量或供应商核对蒸汽质量；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2132,7 +2146,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据仪表、交付记录或有文件依据的平衡，记录归属于该阶段的热水质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2147,7 +2161,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录燃料消耗量，并按声明的计量与热值基准换算为能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2162,7 +2176,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录分配至该阶段的领用或计量柴油质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2177,7 +2191,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录分配至该阶段的交付或领用液化石油气质量，并与库存记录核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2192,7 +2206,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据处理日志记录投配溶液质量及浓度；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2207,7 +2221,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据处理日志记录投配溶液质量及浓度；仅在有不存在证据时填零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2224,7 +2238,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：使用产生阶段的体积，并与处理入口流量平衡核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2239,7 +2253,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：使用产生阶段的体积，并与处理入口流量平衡核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2254,7 +2268,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：使用产生阶段的体积，并与处理入口流量平衡核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2269,7 +2283,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：使用产生阶段的体积，并与处理入口流量平衡核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2284,7 +2298,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：使用产生阶段的体积，并与处理入口流量平衡核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2299,7 +2313,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：使用产生阶段的体积，并与处理入口流量平衡核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2314,7 +2328,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：使用产生阶段的体积，并与处理入口流量平衡核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2337,7 +2351,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：记录最终出水流量计体积及排放或转移去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2352,7 +2366,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据运行记录记录脱水后湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2367,7 +2381,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据运行记录记录脱水后湿质量及处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2384,7 +2398,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：在完成空白、单位与时间对齐检查后，依据匹配的出水体积及实验室浓度记录计算化学需氧量水体排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2399,7 +2413,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：在完成空白、单位与时间对齐检查后，依据匹配的出水体积及实验室浓度记录计算总氮水体排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2414,7 +2428,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：在完成空白、单位与时间对齐检查后，依据匹配的出水体积及实验室浓度记录计算总磷水体排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2429,7 +2443,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：在完成空白、单位与时间对齐检查后，依据匹配的出水体积及实验室浓度记录计算总悬浮固体水体排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2444,7 +2458,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2459,7 +2473,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2474,7 +2488,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2489,7 +2503,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 - 数量规则：依据采集的阶段燃料记录以及数据集披露的实测或排放因子基准计算；本 PCR 不指定默认值。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：按实测处理体积折算至每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment_records`
@@ -2515,13 +2529,13 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_equine_receiving_records` | `live_equine_receiving_and_lairage` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;evidence_ref | direct_measurement_plus_record_reconciliation | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;stock_record;dispatch_record |
-| `cp_equine_slaughter_records` | `equine_slaughter_bleeding_skinning_evisceration` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
-| `cp_equine_cutting_records` | `equine_carcass_dressing_and_cutting` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
-| `cp_prechilling_freezing_records` | `prechilling_and_freezing` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_process_output | calibration_log;weigh_ticket;meter_log;invoice;refrigerant_service_log;stock_record |
-| `cp_packaging_frozen_storage_release_records` | `packaging_frozen_storage_and_release` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;issued_mass;returned_mass;waste_mass;product_net_mass;meter_reading;storage_duration;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_normalize_to_reference_output | calibration_log;weigh_ticket;meter_log;invoice;packaging_issue_record;release_record;refrigerant_service_log |
-| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | all_atomic_exchanges | site_measurement_record | timestamp;cleaning_event;flow_name;issued_mass;solution_concentration;meter_reading;discharge_volume;unit;served_area;served_process;evidence_ref | direct_measurement_plus_sanitation_allocation | native_record_unit_then_card_unit | per_cleaning_event_plus_continuous_meter | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | sum_valid_records_then_allocate_with_documented_sanitation_driver | meter_log;dosing_log;stock_record;cleaning_schedule;calibration_log |
-| `cp_onsite_wastewater_treatment_records` | `onsite_wastewater_treatment` | all_atomic_exchanges | site_measurement_record | timestamp;flow_name;inlet_volume;outlet_volume;chemical_dose;wet_residue_mass;sample_time;concentration;unit;destination;evidence_ref | direct_measurement_plus_matched_flow_concentration_calculation | native_record_unit_then_card_unit | continuous_flow_plus_each_compliance_sample | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | time_align_valid_records_then_normalize_to_reference_output | flow_meter_log;laboratory_report;chain_of_custody;dosing_log;residue_dispatch_record;calibration_log |
+| `cp_live_equine_receiving_records` | `live_equine_receiving_and_lairage` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;evidence_ref | direct_measurement_plus_record_reconciliation。sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | 每 1 kg 参考流 | calibration_log;weigh_ticket;meter_log;invoice;stock_record;dispatch_record |
+| `cp_equine_slaughter_records` | `equine_slaughter_bleeding_skinning_evisceration` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation。sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | 每 1 kg 参考流 | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
+| `cp_equine_cutting_records` | `equine_carcass_dressing_and_cutting` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;unit;destination;inspection_status;evidence_ref | direct_measurement_plus_mass_balance_reconciliation。sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | 每 1 kg 参考流 | calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record |
+| `cp_prechilling_freezing_records` | `prechilling_and_freezing` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance。sum_valid_records_then_normalize_to_process_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | 每 1 kg 参考流 | calibration_log;weigh_ticket;meter_log;invoice;refrigerant_service_log;stock_record |
+| `cp_packaging_frozen_storage_release_records` | `packaging_frozen_storage_and_release` | all_atomic_exchanges | site_measurement_record | timestamp;lot_id;flow_name;issued_mass;returned_mass;waste_mass;product_net_mass;meter_reading;storage_duration;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref | direct_measurement_plus_inventory_balance。sum_valid_records_then_normalize_to_reference_output | native_record_unit_then_card_unit | continuous_meter_or_per_lot_record | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | 每 1 kg 参考流 | calibration_log;weigh_ticket;meter_log;invoice;packaging_issue_record;release_record;refrigerant_service_log |
+| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | all_atomic_exchanges | site_measurement_record | timestamp;cleaning_event;flow_name;issued_mass;solution_concentration;meter_reading;discharge_volume;unit;served_area;served_process;evidence_ref | direct_measurement_plus_sanitation_allocation。sum_valid_records_then_allocate_with_documented_sanitation_driver | native_record_unit_then_card_unit | per_cleaning_event_plus_continuous_meter | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | 每 1 kg 参考流 | meter_log;dosing_log;stock_record;cleaning_schedule;calibration_log |
+| `cp_onsite_wastewater_treatment_records` | `onsite_wastewater_treatment` | all_atomic_exchanges | site_measurement_record | timestamp;flow_name;inlet_volume;outlet_volume;chemical_dose;wet_residue_mass;sample_time;concentration;unit;destination;evidence_ref | direct_measurement_plus_matched_flow_concentration_calculation。time_align_valid_records_then_normalize_to_reference_output | native_record_unit_then_card_unit | continuous_flow_plus_each_compliance_sample | declared_reporting_period_covering_all_in_scope_operations | reporting_facility | 每 1 kg 参考流 | flow_meter_log;laboratory_report;chain_of_custody;dosing_log;residue_dispatch_record;calibration_log |
 
 ### 计算规则
 
@@ -2537,6 +2551,7 @@ R-134a 制冷剂排放由冷冻储存制冷回路进入空气，作为一项独�
 | `calc_wastewater_flow_balance` | 场内废水处理 | 处理体积平衡 = 分别记录的入口废水体积之和 + 处理用水 - 处理后废水体积 - 污泥中有文件依据的持水量 - 有文件依据的蒸发量 | 每项入口体积；处理用水；出水体积；污泥含水量；蒸发记录 | 废水处理体积平衡残差 | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_effluent_pollutant_load` | 每项水体排放 | 排放质量 = 时间匹配的最终出水体积乘以经核实的最终出水浓度并进行单位换算；每项分析物分别计算 | 最终出水体积；分析物浓度；采样时间；单位换算 | 单项水体排放质量 | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_reference_product_mass` | 参考产品 | 净参考质量 = 放行包装批次毛质量 - 全部包装组件质量；将前景清单归一化为恰好 1 kg 净合格冷冻产品 | 放行毛质量；每项包装组件质量；放行状态 | 1 kg 净参考产品 | `un-cpc-3-0`; `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

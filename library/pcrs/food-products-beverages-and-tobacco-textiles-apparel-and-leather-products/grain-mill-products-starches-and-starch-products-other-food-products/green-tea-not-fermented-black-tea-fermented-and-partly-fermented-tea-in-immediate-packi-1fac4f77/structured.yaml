@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net tea content, excluding the mass of packaging"
   how_well: "Conforming to the declared tea identity, processing route, commercial specification, ingredient declaration, and packaging configuration"
   how_long_or_cycle: "One delivery of a non-durable food product at the packaging output gate; no service duration is assigned"
-  reference_flow_link: "The reference flow is the net conforming packaged-tea output needed to provide the functional unit"
+  reference_flow_link: "packaged_tea_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_steps
@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every fresh-leaf, purchased made-tea, ingredient, packaging, energy, water, transport, and waste-treatment input originating outside the controlled foreground shall carry a geographically and temporally representative upstream dataset or an explicit documented data gap."
   disclosure: "Declare the starting material state, controlled process steps, excluded steps, tea type and form, packaging format and net content, geography, reporting period, supplier-data coverage, and all substitutions or proxies."
 reference_flow_definition:
-  reference_amount: "1 kg net tea content at the immediate-packaging output gate"
+  reference_amount: "1"
   product_flow_ref:
     name: "Green tea (not fermented), black tea (fermented) and partly fermented tea, in immediate packings of a content not exceeding 3 kg"
     uuid: "549f6c0d-6dd6-488d-a7c4-b1d5821fe309"
@@ -141,14 +141,14 @@ process_inventory:
           name: "Fresh Camellia sinensis tea shoots and leaves"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tea_material_receipts
@@ -167,14 +167,14 @@ process_inventory:
           name: "Unpackaged green tea, not fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tea_material_receipts
@@ -193,14 +193,14 @@ process_inventory:
           name: "Unpackaged black tea, fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tea_material_receipts
@@ -219,14 +219,14 @@ process_inventory:
           name: "Unpackaged partly fermented tea"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tea_material_receipts
@@ -245,14 +245,14 @@ process_inventory:
           name: "High-voltage alternating current, 35–330 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -271,14 +271,14 @@ process_inventory:
           name: "Medium-voltage alternating current, 1–35 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -297,14 +297,14 @@ process_inventory:
           name: "Low-voltage alternating current, below 1 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -323,14 +323,14 @@ process_inventory:
           name: "On-site photovoltaic alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -351,14 +351,14 @@ process_inventory:
           flow_ref:
             uuid: "cbc1f372-5c64-4ad5-a938-89b9396758c9"
           property_unit: "Gross calorific value 93a60a56-a3c8-14da-a746-0800200c9a66 / MJ"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -377,14 +377,14 @@ process_inventory:
           name: "Purchased hot-water heat"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -405,14 +405,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -433,14 +433,14 @@ process_inventory:
           flow_ref:
             uuid: "d54ae71a-1245-4e3f-b694-dbf2b22bbf7d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -461,14 +461,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -489,14 +489,14 @@ process_inventory:
           flow_ref:
             uuid: "53afe53a-7bbc-4b82-8e39-df2c6bbb2c46"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -515,14 +515,14 @@ process_inventory:
           name: "Hard coal"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -541,14 +541,14 @@ process_inventory:
           name: "Biomass briquette fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -567,14 +567,14 @@ process_inventory:
           name: "Biogas, 50–80% methane"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -595,14 +595,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -623,14 +623,14 @@ process_inventory:
           flow_ref:
             uuid: "86e15f5d-a7dd-40be-8dc4-ac9fa826a309"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -651,14 +651,14 @@ process_inventory:
           flow_ref:
             uuid: "76513c71-a148-484e-865f-2ab54afb4331"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -677,14 +677,14 @@ process_inventory:
           name: "Anhydrous ammonia refrigerant"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -705,14 +705,14 @@ process_inventory:
           flow_ref:
             uuid: "4f197bf2-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -733,14 +733,14 @@ process_inventory:
           flow_ref:
             uuid: "4f197bf3-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -761,14 +761,14 @@ process_inventory:
           flow_ref:
             uuid: "5b3acbab-2518-4406-8736-d21f222d757a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -793,14 +793,14 @@ process_inventory:
           name: "Unpackaged green tea, not fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -819,14 +819,14 @@ process_inventory:
           name: "Unpackaged black tea, fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -845,14 +845,14 @@ process_inventory:
           name: "Unpackaged partly fermented tea"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -872,14 +872,14 @@ process_inventory:
           name: "Tea stalk waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -898,14 +898,14 @@ process_inventory:
           name: "Tea fibre waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -924,14 +924,14 @@ process_inventory:
           name: "Off-grade tea waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -950,14 +950,14 @@ process_inventory:
           name: "Captured tea dust waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -976,14 +976,14 @@ process_inventory:
           name: "Tea-processing wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -1005,14 +1005,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1033,14 +1033,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-9c15-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1061,14 +1061,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1089,14 +1089,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-96e5-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1117,14 +1117,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-96ee-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1143,14 +1143,14 @@ process_inventory:
           name: "Sulfur dioxide, emission to air, unspecified"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1171,14 +1171,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-9610-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1199,14 +1199,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-94c3-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1225,14 +1225,14 @@ process_inventory:
           name: "Particles, PM10, emission to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1253,14 +1253,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1281,14 +1281,14 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a6d2-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1307,14 +1307,14 @@ process_inventory:
           name: "R-404A refrigerant, emission to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1335,14 +1335,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-a2a9-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured made tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured made tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -1365,14 +1365,14 @@ process_inventory:
           name: "Unpackaged green tea, not fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tea_material_receipts
@@ -1391,14 +1391,14 @@ process_inventory:
           name: "Unpackaged black tea, fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tea_material_receipts
@@ -1417,14 +1417,14 @@ process_inventory:
           name: "Unpackaged partly fermented tea"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tea_material_receipts
@@ -1443,14 +1443,14 @@ process_inventory:
           name: "Food-grade jasmine flowers"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recipe_and_route_records
@@ -1469,14 +1469,14 @@ process_inventory:
           name: "Food-grade bergamot essential oil"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recipe_and_route_records
@@ -1495,14 +1495,14 @@ process_inventory:
           name: "Food-grade ethyl acetate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recipe_and_route_records
@@ -1521,14 +1521,14 @@ process_inventory:
           name: "Food-grade carbon dioxide"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_recipe_and_route_records
@@ -1547,14 +1547,14 @@ process_inventory:
           name: "High-voltage alternating current, 35–330 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1573,14 +1573,14 @@ process_inventory:
           name: "Medium-voltage alternating current, 1–35 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1599,14 +1599,14 @@ process_inventory:
           name: "Low-voltage alternating current, below 1 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1625,14 +1625,14 @@ process_inventory:
           name: "On-site photovoltaic alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1653,14 +1653,14 @@ process_inventory:
           flow_ref:
             uuid: "cbc1f372-5c64-4ad5-a938-89b9396758c9"
           property_unit: "Gross calorific value 93a60a56-a3c8-14da-a746-0800200c9a66 / MJ"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1679,14 +1679,14 @@ process_inventory:
           name: "Purchased hot-water heat"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1707,14 +1707,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1735,14 +1735,14 @@ process_inventory:
           flow_ref:
             uuid: "d54ae71a-1245-4e3f-b694-dbf2b22bbf7d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1763,14 +1763,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1791,14 +1791,14 @@ process_inventory:
           flow_ref:
             uuid: "53afe53a-7bbc-4b82-8e39-df2c6bbb2c46"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1817,14 +1817,14 @@ process_inventory:
           name: "Hard coal"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1843,14 +1843,14 @@ process_inventory:
           name: "Biomass briquette fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1869,14 +1869,14 @@ process_inventory:
           name: "Biogas, 50–80% methane"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1897,14 +1897,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1925,14 +1925,14 @@ process_inventory:
           flow_ref:
             uuid: "86e15f5d-a7dd-40be-8dc4-ac9fa826a309"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1953,14 +1953,14 @@ process_inventory:
           flow_ref:
             uuid: "76513c71-a148-484e-865f-2ab54afb4331"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -1979,14 +1979,14 @@ process_inventory:
           name: "Anhydrous ammonia refrigerant"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -2011,14 +2011,14 @@ process_inventory:
           name: "Unpackaged green tea, not fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -2037,14 +2037,14 @@ process_inventory:
           name: "Unpackaged black tea, fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -2063,14 +2063,14 @@ process_inventory:
           name: "Unpackaged partly fermented tea"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -2090,14 +2090,14 @@ process_inventory:
           name: "Spent jasmine flowers"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2116,14 +2116,14 @@ process_inventory:
           name: "Off-grade tea waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2142,14 +2142,14 @@ process_inventory:
           name: "Captured tea dust waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2168,14 +2168,14 @@ process_inventory:
           name: "Decaffeination wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -2194,14 +2194,14 @@ process_inventory:
           name: "Spent ethyl acetate"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2221,14 +2221,14 @@ process_inventory:
           name: "Particles, PM10, emission to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2249,14 +2249,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2277,14 +2277,14 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a6d2-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2303,14 +2303,14 @@ process_inventory:
           name: "R-404A refrigerant, emission to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2331,14 +2331,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-a2a9-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per kg of measured finished tea output from this process."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg of measured finished tea output from this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -2361,14 +2361,14 @@ process_inventory:
           name: "Unpackaged green tea, not fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -2387,14 +2387,14 @@ process_inventory:
           name: "Unpackaged black tea, fermented"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -2413,14 +2413,14 @@ process_inventory:
           name: "Unpackaged partly fermented tea"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_and_inventory_records
@@ -2439,14 +2439,14 @@ process_inventory:
           name: "Tea-bag filter paper"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2465,14 +2465,14 @@ process_inventory:
           name: "Cotton tea-bag thread"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2493,14 +2493,14 @@ process_inventory:
           flow_ref:
             uuid: "89db8507-09bd-45f8-ba96-4e459058412c"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2519,14 +2519,14 @@ process_inventory:
           name: "Polypropylene packaging film"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2545,14 +2545,14 @@ process_inventory:
           name: "Polyethylene packaging film"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2573,14 +2573,14 @@ process_inventory:
           flow_ref:
             uuid: "d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2601,14 +2601,14 @@ process_inventory:
           flow_ref:
             uuid: "12d5d744-7725-4dbc-b102-43c80547f777"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2629,14 +2629,14 @@ process_inventory:
           flow_ref:
             uuid: "f09b782f-b3db-4b1e-8473-597edcc5b6d7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2657,14 +2657,14 @@ process_inventory:
           flow_ref:
             uuid: "eca48ea8-ab83-444f-98b2-15ab82570c80"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2685,14 +2685,14 @@ process_inventory:
           flow_ref:
             uuid: "d5890643-6859-42b5-9e05-556b072c6a8c"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2711,14 +2711,14 @@ process_inventory:
           name: "Water-based food-packaging adhesive"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2737,14 +2737,14 @@ process_inventory:
           name: "Food-contact packaging printing ink"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2765,14 +2765,14 @@ process_inventory:
           flow_ref:
             uuid: "0161e346-2ac3-48be-b61d-e94ebb6f4b0f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2793,14 +2793,14 @@ process_inventory:
           flow_ref:
             uuid: "8bde297e-98df-463f-bcb4-0db52bf6e0b5"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2819,14 +2819,14 @@ process_inventory:
           name: "Low-density polyethylene stretch film"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2847,14 +2847,14 @@ process_inventory:
           flow_ref:
             uuid: "4b49871e-95be-4e0c-9223-9902f9eaa763"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2875,14 +2875,14 @@ process_inventory:
           flow_ref:
             uuid: "2452c680-7e60-4e7d-b170-fb98ac7a9fe2"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_bom_records
@@ -2901,14 +2901,14 @@ process_inventory:
           name: "High-voltage alternating current, 35–330 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -2927,14 +2927,14 @@ process_inventory:
           name: "Medium-voltage alternating current, 1–35 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -2953,14 +2953,14 @@ process_inventory:
           name: "Low-voltage alternating current, below 1 kV, consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -2979,14 +2979,14 @@ process_inventory:
           name: "On-site photovoltaic alternating current"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3007,14 +3007,14 @@ process_inventory:
           flow_ref:
             uuid: "cbc1f372-5c64-4ad5-a938-89b9396758c9"
           property_unit: "Gross calorific value 93a60a56-a3c8-14da-a746-0800200c9a66 / MJ"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3033,14 +3033,14 @@ process_inventory:
           name: "Purchased hot-water heat"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3061,14 +3061,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3089,14 +3089,14 @@ process_inventory:
           flow_ref:
             uuid: "d54ae71a-1245-4e3f-b694-dbf2b22bbf7d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3117,14 +3117,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3145,14 +3145,14 @@ process_inventory:
           flow_ref:
             uuid: "53afe53a-7bbc-4b82-8e39-df2c6bbb2c46"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3171,14 +3171,14 @@ process_inventory:
           name: "Hard coal"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3197,14 +3197,14 @@ process_inventory:
           name: "Biomass briquette fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3223,14 +3223,14 @@ process_inventory:
           name: "Biogas, 50–80% methane"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3251,14 +3251,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3279,14 +3279,14 @@ process_inventory:
           flow_ref:
             uuid: "86e15f5d-a7dd-40be-8dc4-ac9fa826a309"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3307,14 +3307,14 @@ process_inventory:
           flow_ref:
             uuid: "76513c71-a148-484e-865f-2ab54afb4331"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3333,14 +3333,14 @@ process_inventory:
           name: "Anhydrous ammonia refrigerant"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuel_records
@@ -3367,13 +3367,13 @@ process_inventory:
           flow_ref:
             uuid: "549f6c0d-6dd6-488d-a7c4-b1d5821fe309"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Output measurement — Exactly 1 kg net conforming tea content, excluding packaging mass."
           amount:
-            expression: "Exactly 1 kg net conforming tea content, excluding packaging mass"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -3393,14 +3393,14 @@ process_inventory:
           name: "Discarded tea-bag filter paper"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3421,14 +3421,14 @@ process_inventory:
           flow_ref:
             uuid: "7e78f0a8-c042-47ca-a742-3bac92be1477"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3449,14 +3449,14 @@ process_inventory:
           flow_ref:
             uuid: "88215d1b-e6b6-4ec7-af7f-83375e80637b"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3477,14 +3477,14 @@ process_inventory:
           flow_ref:
             uuid: "72270223-04b1-4986-a546-94e5a0821317"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3505,14 +3505,14 @@ process_inventory:
           flow_ref:
             uuid: "96c5f842-ea53-419b-b1cd-c02c479efb45"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3533,14 +3533,14 @@ process_inventory:
           flow_ref:
             uuid: "8a2f76f2-95c1-4c2c-8997-e84be2114a87"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3559,14 +3559,14 @@ process_inventory:
           name: "Glass packaging waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3585,14 +3585,14 @@ process_inventory:
           name: "Discarded wooden pallet"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3611,14 +3611,14 @@ process_inventory:
           name: "Rejected tea waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3638,14 +3638,14 @@ process_inventory:
           name: "Particles, PM10, emission to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3666,14 +3666,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-9293-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3694,14 +3694,14 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-a6d2-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3720,14 +3720,14 @@ process_inventory:
           name: "R-404A refrigerant, emission to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3748,14 +3748,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-a2a9-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this exchange separately so one row identifies one physical or chemical flow."
+          description: "Record this exchange separately so one row identifies one physical or chemical flow. Source basis — per 1 kg net conforming packaged tea output."
           amount:
             expression: "Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming packaged tea output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_emission_records
@@ -3802,84 +3802,84 @@ dataset_production:
       flow_role: "Tea identity, recipe, and route"
       record_type: "Batch route sheet and approved product specification"
       raw_fields: "batch_id; tea_type; material_form; oxidation_or_fermentation_state; process_steps; ingredient_ids; ingredient_quantities; treatment; moisture_basis"
-      collection_method: "Reconcile approved recipe and executed batch route; retain deviations and release decision"
+      collection_method: "Reconcile approved recipe and executed batch route; retain deviations and release decision. Mass-weight route records by conforming net output; do not combine undeclared tea forms"
       unit: "kg and declared route fields"
       frequency: "Every batch"
       temporal_coverage: "Same period as foreground inventory"
       site_scope: "Every represented site and product route"
-      aggregation_rule: "Mass-weight route records by conforming net output; do not combine undeclared tea forms"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Signed route sheet; approved specification; batch release record"
     - protocol_id: cp_tea_material_receipts
       process_id: "tea_primary_manufacture_tea_finishing_blending"
       flow_role: "Fresh leaf, made tea, and ingredients received"
       record_type: "Calibrated scale ticket, goods receipt, supplier lot record"
       raw_fields: "date; supplier; lot_id; material_identity; origin; gross_mass; tare; net_mass; moisture; accepted_mass; rejected_mass; upstream_dataset_id"
-      collection_method: "Reconcile scale tickets to goods receipts and lot inventory"
+      collection_method: "Reconcile scale tickets to goods receipts and lot inventory. Sum accepted mass by material identity and route; preserve supplier coverage"
       unit: "kg as received; moisture in declared basis"
       frequency: "Every receipt or batch"
       temporal_coverage: "Same period as foreground inventory"
       site_scope: "All suppliers and sites represented"
-      aggregation_rule: "Sum accepted mass by material identity and route; preserve supplier coverage"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; receipt reconciliation; supplier certificate where applicable"
     - protocol_id: cp_energy_and_fuel_records
       process_id: "tea_primary_manufacture_tea_finishing_blending_tea_immediate_packaging"
       flow_role: "Electricity, fuel, and purchased heat"
       record_type: "Submeter, main meter, fuel receipt, run-time allocation record"
       raw_fields: "meter_id; opening; closing; unit; fuel_identity; purchased_quantity; stock_change; process_time; allocation_key; conversion_factor"
-      collection_method: "Prefer process submetering; reconcile allocated values to site meters and purchases"
+      collection_method: "Prefer process submetering; reconcile allocated values to site meters and purchases. Sum by energy carrier; allocate only residual shared use under section 7"
       unit: "Raw meter or purchase unit; converted kWh or MJ when needed"
       frequency: "Per batch, shift, or meter interval"
       temporal_coverage: "At least one representative year or the full shorter campaign"
       site_scope: "Every represented site"
-      aggregation_rule: "Sum by energy carrier; allocate only residual shared use under section 7"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_water_records
       process_id: "tea_primary_manufacture_tea_finishing_blending"
       flow_role: "Supplied water and wastewater"
       record_type: "Water meter, discharge meter, cleaning log, treatment record"
       raw_fields: "source; opening; closing; use_area; discharge_volume; stock_or_evaporation_basis; destination; treatment"
-      collection_method: "Meter process and cleaning water where possible; otherwise reconcile a documented water balance"
+      collection_method: "Meter process and cleaning water where possible; otherwise reconcile a documented water balance. Sum supply and discharge by source and destination; normalize to process output"
       unit: "m3 or kg"
       frequency: "Per meter interval and cleaning event"
       temporal_coverage: "Same period as foreground inventory"
       site_scope: "Every represented site"
-      aggregation_rule: "Sum supply and discharge by source and destination; normalize to process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; water balance; treatment invoice or log"
     - protocol_id: cp_packaging_bom_records
       process_id: "tea_immediate_packaging"
       flow_role: "Immediate, secondary, and tertiary packaging"
       record_type: "Approved BOM, component specification, unit-mass test, issue and return record"
       raw_fields: "sku; package_net_content; component_id; material; unit_mass; units_issued; units_returned; conforming_packs; rejects; shipment_allocation"
-      collection_method: "Verify component unit mass and reconcile BOM issues, returns, output, and waste"
+      collection_method: "Verify component unit mass and reconcile BOM issues, returns, output, and waste. Calculate component mass per net kg output; keep components and materials separate"
       unit: "g or kg per component; package content in kg"
       frequency: "Every SKU and production campaign"
       temporal_coverage: "Same period as foreground inventory"
       site_scope: "All packaging formats represented"
-      aggregation_rule: "Calculate component mass per net kg output; keep components and materials separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM; calibrated unit-mass test; inventory reconciliation; label record"
     - protocol_id: cp_output_and_inventory_records
       process_id: "tea_primary_manufacture_tea_finishing_blending_tea_immediate_packaging"
       flow_role: "Intermediate and final product output"
       record_type: "Calibrated scale, production count, stock and release record"
       raw_fields: "batch_id; product_identity; gross_mass; tare; net_tea_mass; packaging_mass; pack_count; net_content_per_pack; moisture; stock_change; disposition"
-      collection_method: "Reconcile weighed output and pack count to released stock and declared net content"
+      collection_method: "Reconcile weighed output and pack count to released stock and declared net content. Sum conforming net output; keep packaging mass and nonconforming dispositions separate"
       unit: "kg net tea; kg packaging; count"
       frequency: "Every batch"
       temporal_coverage: "Same period as foreground inventory"
       site_scope: "Every represented product and site"
-      aggregation_rule: "Sum conforming net output; keep packaging mass and nonconforming dispositions separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; legal metrology or label check; release and stock reconciliation"
     - protocol_id: cp_waste_and_emission_records
       process_id: "tea_primary_manufacture_tea_finishing_blending_tea_immediate_packaging"
       flow_role: "Residues, rejects, packaging waste, wastewater, and direct emissions"
       record_type: "Waste scale ticket, transfer note, treatment invoice, emissions monitor, fuel calculation record"
       raw_fields: "material_or_substance; mass_or_volume; origin_process; disposition; treatment; compartment; monitor_result; activity_data; factor_source"
-      collection_method: "Measure transferred material; calculate emissions only from collected activity data and a cited factor method"
+      collection_method: "Measure transferred material; calculate emissions only from collected activity data and a cited factor method. Sum separately by identity, disposition, treatment, and environmental compartment"
       unit: "kg, m3, or measured concentration and flow"
       frequency: "Every transfer or monitoring interval"
       temporal_coverage: "Same period as foreground inventory"
       site_scope: "Every represented site"
-      aggregation_rule: "Sum separately by identity, disposition, treatment, and environmental compartment"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale ticket; transfer note; treatment receipt; monitor calibration; cited calculation sheet"
   calculation_rules:
     - id: calc_net_reference_output
@@ -3935,6 +3935,15 @@ dataset_production:
       output: "allocated amount by product"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and tea inputs"
@@ -4041,19 +4050,19 @@ data_sources:
     used_for: "Green-tea product identity and the need to retain applicable product, packing, and marking specifications; no proprietary numerical requirement is reproduced"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:59fe969484bb4285e1921a4cbb782b94df9821f32528d5db60d64193e7850509"
+  source_sha256: "sha256:418e41836e1b0f94fcd6fda964573ed0bee39534f1ce354fd763f922a8dd5e4b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6732"
+    - unit_id: "normative_6794"
       family: "system_boundary"
       span:
         start:
-          offset: 6732
-          line: 61
+          offset: 6794
+          line: 65
           column: 1
         end:
-          offset: 9843
-          line: 82
+          offset: 9905
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Reception of fresh tea shoots or leaves when primary manufacture is controlled, or reception of purchased made tea when the foreground operator begins with made tea |\n| starting_condition_role | The first physically measured tea-material input to the controlled foreground system |\n| product_classification_scope | CPC 3.0 code 23913 output: green, black, or partly fermented tea in immediate packings with net content not exceeding 3 kg |\n| recursive_input_rule | If an input is itself a CPC 23913 packaged-tea product, record it as a separate technosphere input with its upstream dataset and disclose repacking or further processing; do not recursively recreate its prior production inside the same process or relabel it as newly manufactured tea. |\n| upstream_dataset_requirement | Every fresh-leaf, purchased made-tea, ingredient, packaging, energy, water, transport, and waste-treatment input originating outside the controlled foreground shall carry a geographically and temporally representative upstream dataset or an explicit documented data gap. |\n| disclosure | Declare the starting material state, controlled process steps, excluded steps, tea type and form, packaging format and net content, geography, reporting period, supplier-data coverage, and all substitutions or proxies. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_steps` | controlled tea manufacture | Include every route step actually performed between the declared starting condition and made tea, including route-applicable withering or heat treatment, rolling or maceration, oxidation or fermentation, drying, grading, and handling; mark steps that do not apply rather than assuming one route for all tea forms. | `fao-tea-processing-2005` |\n| `boundary_packaging` | immediate packaged product | Include filling, tea-bag or inner-pack formation when applicable, immediate container components, labels and closures, attributable secondary or tertiary packaging, packaging losses, and packaging-line energy needed to place the reference product on the market. | `eu-pef-2021`; `iso-3720-2011`; `iso-11287-2011` |\n| `boundary_upstream_links` | inputs outside foreground control | Link excluded upstream production, inbound transport, utilities, ingredients, packaging manufacture, and waste treatment through explicit upstream datasets; justify and disclose any omitted process. | `eu-pef-2021` |\n| `boundary_outputs` | foreground outputs | Identify the reference packaged tea, saleable co-products, recoverable by-products, off-grade tea, tea residues, packaging scrap, wastewater, dust, and direct combustion or process emissions when they occur. | `eu-pef-2021` |\n| `boundary_no_silent_scope_shift` | product identity and starting condition | Do not use the category representative flow to conceal a different tea form, a package above 3 kg, an extract or beverage, or a gate-to-gate starting condition that lacks the required upstream dataset links. | `un-cpc-v3-23913` |\n\n"
       headings:
@@ -4072,12 +4081,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6732
-              line: 61
+              offset: 6794
+              line: 65
               column: 1
             end:
-              offset: 6753
-              line: 61
+              offset: 6815
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -4092,16 +4101,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_172082"
+    - unit_id: "normative_177605"
       family: "allocation"
       span:
         start:
-          offset: 172082
-          line: 3361
+          offset: 177605
+          line: 3633
           column: 1
         end:
-          offset: 173681
-          line: 3371
+          offset: 179204
+          line: 3643
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared foreground processes | Avoid allocation first by separately metering and subdividing route, product, and packaging operations; use system expansion only when the substituted function and dataset are explicit and justified. | `eu-pef-2021` |\n| `allocation_physical` | unavoidable shared burdens | When subdivision or justified system expansion is not possible, use a measurable physical relationship that reflects how the shared input or process burden changes with the products, and document the factor and period. | `eu-pef-2021` |\n| `allocation_other_relationship` | shared burdens lacking a defensible physical relationship | Use another relationship, including economic allocation only as a last resort, with product values, reference period, currency, factor calculation, and a sensitivity check disclosed. | `eu-pef-2021` |\n| `allocation_residue_status` | tea residues, off-grade tea, recovered dust, rework, and packaging scrap | Determine and document whether each output is a co-product, by-product, rework, recyclable material, or waste before applying allocation or credit; do not assign avoided burden merely because an output leaves the site. | `eu-pef-2021` |\n| `allocation_consistency` | multi-product reporting period | Apply one declared allocation hierarchy consistently to all shared foreground utilities, cleaning, storage, and packaging-area burdens and reconcile allocated totals to the unallocated facility total. | `eu-pef-2021` |\n\n"
       headings:
@@ -4120,12 +4129,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 172082
-              line: 3361
+              offset: 177605
+              line: 3633
               column: 1
             end:
-              offset: 172122
-              line: 3361
+              offset: 177645
+              line: 3633
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -4140,16 +4149,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_183290"
+    - unit_id: "normative_189527"
       family: "validation"
       span:
         start:
-          offset: 183290
-          line: 3406
+          offset: 189527
+          line: 3679
           column: 1
         end:
-          offset: 185979
-          line: 3421
+          offset: 192216
+          line: 3694
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_scope` | declared reference product | Confirm that the product is green, black, or partly fermented tea in an immediate packing whose net content is not greater than 3 kg and is not an excluded extract, instant preparation, beverage, herbal infusion, or maté product. | `un-cpc-v3-23913` |\n| `validate_specific_form` | product identity | Require the concrete tea form, fermentation or oxidation state, presentation, processing route, ingredients or treatments, and packaging configuration; reject an unspecified category-only identity. | `iso-3720-2011`; `iso-11287-2011` |\n| `validate_representative_flow_use` | Tiangong reference flow | Require a documented search for a more specific real product flow; when the category-labelled UUID is retained, label it as representative and reject any claim that it silently identifies a different narrower tea form. | |\n| `validate_reference_mass` | quantitative reference | Confirm that the reference amount is exactly 1 kg net conforming tea content and that all immediate and distribution packaging masses are excluded from that amount and inventoried separately. | |\n| `validate_starting_condition` | foreground boundary | Require the declared fresh-leaf or made-tea starting condition and upstream dataset links for all production outside foreground control; reject an undisclosed gate-to-gate scope shift. | `eu-pef-2021` |\n| `validate_route_coverage` | process inventory | Confirm that every controlled, route-applicable manufacture, finishing, and packaging step is represented and that non-applicable steps are explicitly marked. | `fao-tea-processing-2005`; `eu-pef-2021` |\n| `validate_packaging_bom` | packaging inventory | Reconcile immediate, secondary, and tertiary packaging component quantities to BOM, issue and return records, pack counts, waste, and net output for every represented format. | `eu-pef-2021` |\n| `validate_mass_balance` | tea-material inventory | Calculate and report process-level tea mass-balance discrepancy; investigate unexplained loss and never force a balance by inserting an undocumented flow. | |\n| `validate_allocation` | shared foreground burdens | Confirm that subdivision or system expansion was considered first, all residual allocation factors are documented, and allocated totals reconcile to facility totals. | `eu-pef-2021` |\n| `validate_data_quality` | reporting-period dataset | Report temporal, geographical, technological, site, supplier, and measurement coverage; list proxies, exclusions, missing upstream datasets, and incomplete checks as limitations. | `eu-pef-2021` |\n\n"
       headings:
@@ -4168,12 +4177,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 183290
-              line: 3406
+              offset: 189527
+              line: 3679
               column: 1
             end:
-              offset: 183312
-              line: 3406
+              offset: 189549
+              line: 3679
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -4192,311 +4201,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_steps"
       identity_kind: "explicit"
-      unit_id: "normative_6732"
+      unit_id: "normative_6794"
       source_span:
         start:
-          offset: 8211
-          line: 76
+          offset: 8273
+          line: 80
           column: 1
         end:
-          offset: 8610
-          line: 76
+          offset: 8672
+          line: 80
           column: 400
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_6732"
+      unit_id: "normative_6794"
       source_span:
         start:
-          offset: 8611
-          line: 77
+          offset: 8673
+          line: 81
           column: 1
         end:
-          offset: 8979
-          line: 77
+          offset: 9041
+          line: 81
           column: 369
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6732"
+      unit_id: "normative_6794"
       source_span:
         start:
-          offset: 8980
-          line: 78
+          offset: 9042
+          line: 82
           column: 1
         end:
-          offset: 9262
-          line: 78
+          offset: 9324
+          line: 82
           column: 283
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_6732"
+      unit_id: "normative_6794"
       source_span:
         start:
-          offset: 9263
-          line: 79
+          offset: 9325
+          line: 83
           column: 1
         end:
-          offset: 9532
-          line: 79
+          offset: 9594
+          line: 83
           column: 270
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_no_silent_scope_shift"
       identity_kind: "explicit"
-      unit_id: "normative_6732"
+      unit_id: "normative_6794"
       source_span:
         start:
-          offset: 9533
-          line: 80
+          offset: 9595
+          line: 84
           column: 1
         end:
-          offset: 9841
-          line: 80
+          offset: 9903
+          line: 84
           column: 309
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_172082"
+      unit_id: "normative_177605"
       source_span:
         start:
-          offset: 172195
-          line: 3365
+          offset: 177718
+          line: 3637
           column: 1
         end:
-          offset: 172465
-          line: 3365
+          offset: 177988
+          line: 3637
           column: 271
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_172082"
+      unit_id: "normative_177605"
       source_span:
         start:
-          offset: 172466
-          line: 3366
+          offset: 177989
+          line: 3638
           column: 1
         end:
-          offset: 172757
-          line: 3366
+          offset: 178280
+          line: 3638
           column: 292
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_172082"
+      unit_id: "normative_177605"
       source_span:
         start:
-          offset: 172758
-          line: 3367
+          offset: 178281
+          line: 3639
           column: 1
         end:
-          offset: 173054
-          line: 3367
+          offset: 178577
+          line: 3639
           column: 297
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_172082"
+      unit_id: "normative_177605"
       source_span:
         start:
-          offset: 173055
-          line: 3368
+          offset: 178578
+          line: 3640
           column: 1
         end:
-          offset: 173398
-          line: 3368
+          offset: 178921
+          line: 3640
           column: 344
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_172082"
+      unit_id: "normative_177605"
       source_span:
         start:
-          offset: 173399
-          line: 3369
+          offset: 178922
+          line: 3641
           column: 1
         end:
-          offset: 173679
-          line: 3369
+          offset: 179202
+          line: 3641
           column: 281
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 183385
-          line: 3410
+          offset: 189622
+          line: 3683
           column: 1
         end:
-          offset: 183695
-          line: 3410
+          offset: 189932
+          line: 3683
           column: 311
     - pointer: "/validation_rules/1"
       rule_id: "validate_specific_form"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 183696
-          line: 3411
+          offset: 189933
+          line: 3684
           column: 1
         end:
-          offset: 183979
-          line: 3411
+          offset: 190216
+          line: 3684
           column: 284
     - pointer: "/validation_rules/2"
       rule_id: "validate_representative_flow_use"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 183980
-          line: 3412
+          offset: 190217
+          line: 3685
           column: 1
         end:
-          offset: 184267
-          line: 3412
+          offset: 190504
+          line: 3685
           column: 288
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 184268
-          line: 3413
+          offset: 190505
+          line: 3686
           column: 1
         end:
-          offset: 184518
-          line: 3413
+          offset: 190755
+          line: 3686
           column: 251
     - pointer: "/validation_rules/4"
       rule_id: "validate_starting_condition"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 184519
-          line: 3414
+          offset: 190756
+          line: 3687
           column: 1
         end:
-          offset: 184777
-          line: 3414
+          offset: 191014
+          line: 3687
           column: 259
     - pointer: "/validation_rules/5"
       rule_id: "validate_route_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 184778
-          line: 3415
+          offset: 191015
+          line: 3688
           column: 1
         end:
-          offset: 185031
-          line: 3415
+          offset: 191268
+          line: 3688
           column: 254
     - pointer: "/validation_rules/6"
       rule_id: "validate_packaging_bom"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 185032
-          line: 3416
+          offset: 191269
+          line: 3689
           column: 1
         end:
-          offset: 185275
-          line: 3416
+          offset: 191512
+          line: 3689
           column: 244
     - pointer: "/validation_rules/7"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 185276
-          line: 3417
+          offset: 191513
+          line: 3690
           column: 1
         end:
-          offset: 185487
-          line: 3417
+          offset: 191724
+          line: 3690
           column: 212
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 185488
-          line: 3418
+          offset: 191725
+          line: 3691
           column: 1
         end:
-          offset: 185725
-          line: 3418
+          offset: 191962
+          line: 3691
           column: 238
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 185726
-          line: 3419
+          offset: 191963
+          line: 3692
           column: 1
         end:
-          offset: 185977
-          line: 3419
+          offset: 192214
+          line: 3692
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6732"
+      unit_id: "normative_6794"
       source_span:
         start:
-          offset: 6732
-          line: 61
-          column: 1
-        end:
-          offset: 6753
-          line: 61
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6732"
-      source_span:
-        start:
-          offset: 6781
+          offset: 6794
           line: 65
           column: 1
         end:
-          offset: 8138
-          line: 72
+          offset: 6815
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6794"
+      source_span:
+        start:
+          offset: 6843
+          line: 69
+          column: 1
+        end:
+          offset: 8200
+          line: 76
           column: 236
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_172082"
+      unit_id: "normative_177605"
       source_span:
         start:
-          offset: 172082
-          line: 3361
+          offset: 177605
+          line: 3633
           column: 1
         end:
-          offset: 172122
-          line: 3361
+          offset: 177645
+          line: 3633
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_183290"
+      unit_id: "normative_189527"
       source_span:
         start:
-          offset: 183290
-          line: 3406
+          offset: 189527
+          line: 3679
           column: 1
         end:
-          offset: 183312
-          line: 3406
+          offset: 189549
+          line: 3679
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4505,5 +4514,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:59fe969484bb4285e1921a4cbb782b94df9821f32528d5db60d64193e7850509"
-  generated_content_sha256: "sha256:fd5ed300e8f8161d713dbc37860107eea59e24cd464f7a3f242ac8a0efe7af42"
+    sha256: "sha256:418e41836e1b0f94fcd6fda964573ed0bee39534f1ce354fd763f922a8dd5e4b"
+  generated_content_sha256: "sha256:16374df70e3e913bfcc26e6a60733d878f8f84246be54139f20a873328e3a03c"

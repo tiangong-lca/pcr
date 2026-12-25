@@ -37,11 +37,11 @@ Excluded products are unassembled frames and mountings sold as products, unworke
 | How much | One conforming saleable eyewear unit: one pair of spectacles or goggles, or one analogous single protector as sold |
 | How well | Meets the declared prescription or optical order and the applicable performance or conformity class, such as ISO 21987, ISO 12312-1, ISO 16321-1, or a declared jurisdictional equivalent |
 | How long or cycle | The declared design or warranted service life; this factory-gate inventory excludes use and replacement unless explicitly extended |
-| reference_flow_link | Measured mass of the finished eyewear unit, excluding detachable accessories and packaging, with unit count and mass-per-unit retained |
+| reference_flow_link | `finished_eyewear_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured kg of one conforming saleable eyewear unit, excluding detachable accessories and packaging |
+| Reference amount | M |
 | Reference product flow | Spectacles, goggles and the like, corrective, protective or other `0e324723-d349-47ea-9c61-c324c8e11d9a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Excluded products are unassembled frames and mountings sold as products, unworke
 | Required qualifiers | saleable-unit definition and count; corrective/protective/sun/sport/other function; lens material; optical power, filter category, or protected hazard as applicable; frame material and construction; coatings and tint; applicable conformity standard and class; measured product mass excluding packaging; manufacturing route; production geography; factory-gate and packaging state; declared service life |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — Measured mass of the finished eyewear unit, excluding detachable accessories and packaging, with unit count and mass-per-unit retained
+
+Quantity basis — Measured kg of one conforming saleable eyewear unit, excluding detachable accessories and packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -59,6 +63,7 @@ When constructing a foreground data package, every item listed in `Required qual
 | `energy_conversion` | Electricity rows | Net calorific value | MJ | Preserve metered energy; convert kWh to MJ using 1 kWh = 3.6 MJ and do not convert electricity to fuel mass. |
 | `wet_waste_basis` | Wastewater and wet grinding waste | Mass | kg | Record wet mass crossing the boundary and separately retain dry-solids mass, water content, composition, and treatment destination so water and solids are not double counted. |
 | `route_mass_balance` | Integrated frame and lens routes | Mass | kg | Reconcile gross material inputs with internal product output, segregated wastes, recoveries, and inventory change for the same reporting period and route. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -100,13 +105,15 @@ When constructing a foreground data package, every item listed in `Required qual
 
 Record cellulose acetate sheet actually cut or formed into frames; do not substitute generic plastic sheet.
 
+Source basis — per measured kg of frame output transferred to final assembly.
+
 - Selected flow: Cellulose acetate sheet
 - Flow property / unit: Mass / kg
 - Amount rule: Measured gross cellulose acetate sheet issued to the route, net of documented same-quality return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of frame output transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_materials`
 - Sources: `ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023`
@@ -115,13 +122,15 @@ Record cellulose acetate sheet actually cut or formed into frames; do not substi
 
 Record stainless steel entering metal-frame parts; retain alloy grade and semi-finished form.
 
+Source basis — per measured kg of frame output transferred to final assembly.
+
 - Selected flow: Stainless steel `84c2403f-5062-5d68-8276-838384d32b89`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stainless-steel mass issued to the declared frame route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of frame output transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_materials`
 - Sources: `ace-tate-eyewear-lca-2018`
@@ -130,13 +139,15 @@ Record stainless steel entering metal-frame parts; retain alloy grade and semi-f
 
 Record polycarbonate granulate only for an injection-moulded or additive frame route using this polymer.
 
+Source basis — per measured kg of frame output transferred to final assembly.
+
 - Selected flow: Polycarbonate granulate `0c945ca0-edf2-41f3-ba9e-23af3e75c6d1`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured polycarbonate granulate issued to the declared frame route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of frame output transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_materials`
 - Sources:
@@ -145,13 +156,15 @@ Record polycarbonate granulate only for an injection-moulded or additive frame r
 
 Record metered electricity used by frame cutting, moulding, machining, joining, finishing, and attributable auxiliaries.
 
+Source basis — per measured kg of frame output transferred to final assembly.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or an allocation from a reconciled meter using documented machine time and power
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of frame output transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_electricity`
 - Sources: `ace-tate-eyewear-lca-2018`
@@ -168,13 +181,15 @@ Record metered electricity used by frame cutting, moulding, machining, joining, 
 
 Record conforming frames transferred from integrated frame manufacture to final assembly; do not count purchased frames again.
 
+Source basis — per integrated frame-production batch.
+
 - Selected flow: Frames and mountings for spectacles, goggles or the like `8b6b0bdd-aae1-44f1-a5f8-11a984c38cf1`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of conforming frame output transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per integrated frame-production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_outputs`
 - Sources: `ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023`
@@ -185,13 +200,15 @@ Record conforming frames transferred from integrated frame manufacture to final 
 
 Record segregated cellulose acetate offcuts and machining chips leaving the process for reuse, recycling, or treatment.
 
+Source basis — per measured kg of frame output transferred to final assembly.
+
 - Selected flow: Cellulose acetate frame offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet- or dry-as-received mass, with condition and destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of frame output transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_outputs`
 - Sources: `ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023`
@@ -200,13 +217,15 @@ Record segregated cellulose acetate offcuts and machining chips leaving the proc
 
 Record segregated steel cuttings and rejected metal frame parts crossing to recycling or treatment.
 
+Source basis — per measured kg of frame output transferred to final assembly.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass leaving the process, with alloy grade and destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of frame output transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_outputs`
 - Sources: `ace-tate-eyewear-lca-2018`
@@ -215,13 +234,15 @@ Record segregated steel cuttings and rejected metal frame parts crossing to recy
 
 Record segregated polycarbonate sprues, offcuts, and rejected mouldings; exclude material internally reground and returned within the same measured batch.
 
+Source basis — per measured kg of frame output transferred to final assembly.
+
 - Selected flow: Polycarbonate frame offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass crossing from the process to recycling or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of frame output transferred to final assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frame_outputs`
 - Sources:
@@ -238,13 +259,15 @@ Record segregated polycarbonate sprues, offcuts, and rejected mouldings; exclude
 
 Record optical-glass pressing blanks only for the declared glass-lens route.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Optical Glass Pressing Blank `a68c2948-174f-4e17-a3ee-f2b289d50d18`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured gross blank mass entering generating, grinding, polishing, or edging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_materials`
 - Sources: `ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -253,13 +276,15 @@ Record optical-glass pressing blanks only for the declared glass-lens route.
 
 Record polycarbonate granulate only when lenses are moulded from this polymer within the foreground boundary.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Polycarbonate granulate `0c945ca0-edf2-41f3-ba9e-23af3e75c6d1`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured granulate issued to lens moulding, net of documented same-quality return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_materials`
 - Sources:
@@ -268,13 +293,15 @@ Record polycarbonate granulate only when lenses are moulded from this polymer wi
 
 Record cerium oxide consumed in glass-lens polishing; declare purity and slurry preparation.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Cerium oxide `b23ee368-01e2-4fcd-8e8f-e8115ee04555`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased plus opening stock minus closing stock, recoveries, and measured waste for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lens_materials`
 - Sources: `zeiss-spectacle-lens-manufacturing`
@@ -283,13 +310,15 @@ Record cerium oxide consumed in glass-lens polishing; declare purity and slurry 
 
 Record isopropanol crossing into lens or final cleaning; keep aqueous concentration and recovered solvent separate.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Isopropanol `a4a75541-e156-4e30-947c-ba067a682afd`
 - Flow property / unit: Mass / kg
 - Amount rule: Neat isopropanol mass in purchased or prepared cleaning solution, calculated from measured solution mass and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lens_materials`
 - Sources: `zeiss-spectacle-lens-manufacturing`
@@ -298,13 +327,15 @@ Record isopropanol crossing into lens or final cleaning; keep aqueous concentrat
 
 Record process water supplied for grinding, polishing, de-blocking, rinsing, or cleaning; internally recirculated water is not counted again as an external input.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or tank-weighed make-up water entering the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_water`
 - Sources: `ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -313,13 +344,15 @@ Record process water supplied for grinding, polishing, de-blocking, rinsing, or 
 
 Record electricity used for moulding, generating, polishing, cleaning, drying, coating, edging, and attributable extraction or vacuum systems.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity or reconciled equipment-level calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_electricity`
 - Sources: `ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -336,13 +369,15 @@ Record electricity used for moulding, generating, polishing, cleaning, drying, c
 
 Record conforming lenses after all in-scope optical working, coating, and edging and before mounting.
 
+Source basis — per integrated lens-production batch.
+
 - Selected flow: Finished spectacle lens
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of conforming finished lenses transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per integrated lens-production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_outputs`
 - Sources: `iso-21987-2017`; `zeiss-spectacle-lens-manufacturing`
@@ -353,13 +388,15 @@ Record conforming lenses after all in-scope optical working, coating, and edging
 
 Record segregated polycarbonate swarf or solids removed during generating and edging; do not combine it with wastewater.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Polycarbonate lens-grinding waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dry solids or wet waste with water content separately determined
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_outputs`
 - Sources: `ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -368,13 +405,15 @@ Record segregated polycarbonate swarf or solids removed during generating and ed
 
 Record segregated optical-glass cuttings, chips, and grinding solids from the glass-lens route.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: waste from glass production `9e75655e-039d-421e-abec-bbe625491bc6`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dry solids or wet waste with water content separately determined
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_outputs`
 - Sources: `zeiss-spectacle-lens-manufacturing`
@@ -383,13 +422,15 @@ Record segregated optical-glass cuttings, chips, and grinding solids from the gl
 
 Record wastewater discharged to treatment after lens grinding, polishing, de-blocking, rinsing, or cleaning, with solids and contaminants characterized.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: Lens-grinding wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or weighed wet wastewater crossing to on-site or off-site treatment, excluding recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lens_outputs`
 - Sources: `ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -400,13 +441,15 @@ Record wastewater discharged to treatment after lens grinding, polishing, de-blo
 
 Record only the reconciled isopropanol mass that passes abatement and crosses the environmental boundary to outdoor air.
 
+Source basis — per measured kg of conforming finished-lens output.
+
 - Selected flow: isopropanol `fe0acd60-3ddc-11dd-a843-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Stack or vent measurement, or solvent mass balance after recovery, wastewater, waste, and inventory change; do not assume all input evaporates
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of conforming finished-lens output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_release`
 - Sources: `eu-pef-method-2021`
@@ -426,7 +469,7 @@ Record each purchased or internally transferred frame once, with origin and inte
 - Amount rule: Measured frame mass entering assembly, excluding internally transferred output already balanced within the same product system from upstream duplication
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming saleable eyewear unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials`
@@ -441,7 +484,7 @@ Record the measured mass of purchased or internally transferred finished lenses 
 - Amount rule: Measured lens mass entering assembly, retaining lens count, material, optical state, and coating state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming saleable eyewear unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials`
@@ -456,7 +499,7 @@ Record electricity for edging performed at assembly, mounting, cleaning, inspect
 - Amount rule: Submetered electricity or reconciled equipment-level calculation for the final process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming saleable eyewear unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_electricity`
@@ -471,7 +514,7 @@ Record corrugated-board boxes supplied with the reference product or used as att
 - Amount rule: Measured box mass multiplied by boxes attributable to one saleable unit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming saleable eyewear unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -486,7 +529,7 @@ Record PE-LD film sleeves or bags supplied with the product; do not combine othe
 - Amount rule: Measured film mass multiplied by pieces attributable to one saleable unit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming saleable eyewear unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -504,12 +547,14 @@ Record PE-LD film sleeves or bags supplied with the product; do not combine othe
 
 This is the reference product output after assembly, cleaning, conformity inspection, and packaging preparation.
 
+Output measurement — Measured mass of one conforming saleable eyewear unit excluding detachable accessories and packaging.
+
 - Selected flow: Spectacles, goggles and the like, corrective, protective or other `0e324723-d349-47ea-9c61-c324c8e11d9a`
 - Flow property / unit: Mass / kg
-- Amount rule: Measured mass of one conforming saleable eyewear unit excluding detachable accessories and packaging
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one conforming saleable eyewear unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product`
@@ -534,18 +579,19 @@ This is the reference product output after assembly, cleaning, conformity inspec
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_frame_materials` | `integrated_frame_manufacturing` | frame material inputs | purchase, stock, issue, and return records | material identity; grade; gross issue; returned stock; recycled content; supplier; batch | Reconcile BOM issues with warehouse and production records | kg | per batch, monthly reconciliation | representative 12 months or declared campaign | each frame-manufacturing site and route | Sum net material crossing into the route and normalize to conforming frame output | invoices, weigh tickets, BOM revision, stock reconciliation |
-| `cp_frame_electricity` | `integrated_frame_manufacturing` | frame electricity | meter and machine records | meter start/end; machine hours; rated or measured load; output mass | Submeter preferred; otherwise reconcile equipment calculation to facility meter | kWh and MJ | continuous or per shift | representative 12 months or declared campaign | each frame-manufacturing site | Convert kWh to MJ and divide by conforming frame output | calibrated meter record, reconciliation, downtime log |
-| `cp_frame_outputs` | `integrated_frame_manufacturing` | frame product and segregated wastes | production and waste records | conforming frame mass; waste mass; material; moisture; destination; internal return | Weigh conforming transfer and each segregated waste stream | kg | per batch | same period as frame inputs | each frame-manufacturing site and route | Sum by atomic material and destination; exclude same-batch internal return from exported waste | calibrated scale, waste transfer note, mass-balance reconciliation |
-| `cp_lens_materials` | `integrated_lens_manufacturing` | lens materials and cleaning chemical | purchase, stock, issue, concentration, and recovery records | substance; grade; solution mass; concentration; opening/closing stock; recovery; batch | Reconcile material issues and concentration certificates | kg | per batch, monthly reconciliation | representative 12 months or declared campaign | each lens-manufacturing site and route | Calculate neat substance mass and normalize to conforming lens output | invoices, certificates, stock record, preparation sheet |
-| `cp_lens_water` | `integrated_lens_manufacturing` | process-water input | meter or tank record | make-up water; recirculation; discharge; batch output | Meter make-up water at the process boundary | kg or m3 | continuous or per batch | representative 12 months or declared campaign | each lens-finishing site | Count external make-up once; convert volume using measured or declared density | calibrated meter, tank log, water balance |
-| `cp_lens_electricity` | `integrated_lens_manufacturing` | lens electricity | meter and equipment records | meter start/end; equipment hours; load; route; output mass | Submeter preferred; otherwise reconcile equipment calculation to facility meter | kWh and MJ | continuous or per shift | representative 12 months or declared campaign | each lens-manufacturing site and route | Convert kWh to MJ and normalize to conforming lens output | calibrated meter, reconciliation, equipment log |
-| `cp_lens_outputs` | `integrated_lens_manufacturing` | finished lenses, solids, and wastewater | production, wastewater, and waste records | lens mass/count; reject mass; waste identity; wet/dry mass; water content; discharge mass; treatment | Weigh lens output and solids; meter or weigh wastewater; sample composition | kg | per batch with periodic representative sampling | same period as lens inputs | each lens-manufacturing site and route | Keep each polymer, glass waste, and wastewater separate and close wet/dry mass balance | scale and meter calibration, laboratory results, transfer notes |
-| `cp_solvent_release` | `integrated_lens_manufacturing` | isopropanol release to air | stack test or solvent balance | neat input; recovered mass; wastewater mass; waste mass; stock change; measured vent concentration and flow | Prefer vent measurement; otherwise complete reconciled solvent balance | kg | measurement campaign plus monthly balance | representative operating conditions and 12-month balance | each solvent-using site | Release = input minus recovery, wastewater, solid waste, product retention, and stock increase; floor at zero and investigate imbalance | stack-test report, concentration certificate, recovery and waste records |
-| `cp_assembly_materials` | `final_assembly_packaging` | frame and lens inputs | BOM, issue, and transfer records | frame mass/count; lens mass/count; material; origin; internal/purchased flag; product model | Weigh representative components and reconcile counts to completed units | kg and count | per model and batch | representative 12 months or declared campaign | each assembly site | Sum purchased inputs once; preserve internal transfers for unit-process linkage without duplicating upstream burdens | BOM, scale record, transfer record, supplier identity |
-| `cp_assembly_electricity` | `final_assembly_packaging` | assembly electricity | meter and equipment records | meter start/end; machine hours; load; conforming unit count | Submeter preferred; otherwise reconcile equipment calculation | kWh and MJ | continuous or per shift | representative 12 months or declared campaign | each assembly site | Convert kWh to MJ and normalize to conforming units | calibrated meter, reconciliation, downtime log |
-| `cp_packaging_materials` | `final_assembly_packaging` | atomic packaging inputs | packaging specification and issue records | material; piece mass; pieces issued; returned stock; units packed | Weigh each packaging component and reconcile issue counts | kg and count | per packaging specification and batch | current packaging specification | each packaging site | Multiply measured piece mass by attributable count and keep polymers and paper products separate | specification, supplier declaration, scale record, issue reconciliation |
+| `cp_frame_materials` | `integrated_frame_manufacturing` | frame material inputs | purchase, stock, issue, and return records | material identity; grade; gross issue; returned stock; recycled content; supplier; batch | Reconcile BOM issues with warehouse and production records. Sum net material crossing into the route and normalize to conforming frame output | kg | per batch, monthly reconciliation | representative 12 months or declared campaign | each frame-manufacturing site and route | per reference flow | invoices, weigh tickets, BOM revision, stock reconciliation |
+| `cp_frame_electricity` | `integrated_frame_manufacturing` | frame electricity | meter and machine records | meter start/end; machine hours; rated or measured load; output mass | Submeter preferred; otherwise reconcile equipment calculation to facility meter. Convert kWh to MJ and divide by conforming frame output | kWh and MJ | continuous or per shift | representative 12 months or declared campaign | each frame-manufacturing site | per reference flow | calibrated meter record, reconciliation, downtime log |
+| `cp_frame_outputs` | `integrated_frame_manufacturing` | frame product and segregated wastes | production and waste records | conforming frame mass; waste mass; material; moisture; destination; internal return | Weigh conforming transfer and each segregated waste stream. Sum by atomic material and destination; exclude same-batch internal return from exported waste | kg | per batch | same period as frame inputs | each frame-manufacturing site and route | per reference flow | calibrated scale, waste transfer note, mass-balance reconciliation |
+| `cp_lens_materials` | `integrated_lens_manufacturing` | lens materials and cleaning chemical | purchase, stock, issue, concentration, and recovery records | substance; grade; solution mass; concentration; opening/closing stock; recovery; batch | Reconcile material issues and concentration certificates. Calculate neat substance mass and normalize to conforming lens output | kg | per batch, monthly reconciliation | representative 12 months or declared campaign | each lens-manufacturing site and route | per reference flow | invoices, certificates, stock record, preparation sheet |
+| `cp_lens_water` | `integrated_lens_manufacturing` | process-water input | meter or tank record | make-up water; recirculation; discharge; batch output | Meter make-up water at the process boundary. Count external make-up once; convert volume using measured or declared density | kg or m3 | continuous or per batch | representative 12 months or declared campaign | each lens-finishing site | per reference flow | calibrated meter, tank log, water balance |
+| `cp_lens_electricity` | `integrated_lens_manufacturing` | lens electricity | meter and equipment records | meter start/end; equipment hours; load; route; output mass | Submeter preferred; otherwise reconcile equipment calculation to facility meter. Convert kWh to MJ and normalize to conforming lens output | kWh and MJ | continuous or per shift | representative 12 months or declared campaign | each lens-manufacturing site and route | per reference flow | calibrated meter, reconciliation, equipment log |
+| `cp_lens_outputs` | `integrated_lens_manufacturing` | finished lenses, solids, and wastewater | production, wastewater, and waste records | lens mass/count; reject mass; waste identity; wet/dry mass; water content; discharge mass; treatment | Weigh lens output and solids; meter or weigh wastewater; sample composition. Keep each polymer, glass waste, and wastewater separate and close wet/dry mass balance | kg | per batch with periodic representative sampling | same period as lens inputs | each lens-manufacturing site and route | per reference flow | scale and meter calibration, laboratory results, transfer notes |
+| `cp_solvent_release` | `integrated_lens_manufacturing` | isopropanol release to air | stack test or solvent balance | neat input; recovered mass; wastewater mass; waste mass; stock change; measured vent concentration and flow | Prefer vent measurement; otherwise complete reconciled solvent balance. Release = input minus recovery, wastewater, solid waste, product retention, and stock increase; floor at zero and investigate imbalance | kg | measurement campaign plus monthly balance | representative operating conditions and 12-month balance | each solvent-using site | per reference flow | stack-test report, concentration certificate, recovery and waste records |
+| `cp_assembly_materials` | `final_assembly_packaging` | frame and lens inputs | BOM, issue, and transfer records | frame mass/count; lens mass/count; material; origin; internal/purchased flag; product model | Weigh representative components and reconcile counts to completed units. Sum purchased inputs once; preserve internal transfers for unit-process linkage without duplicating upstream burdens | kg and count | per model and batch | representative 12 months or declared campaign | each assembly site | per reference flow | BOM, scale record, transfer record, supplier identity |
+| `cp_assembly_electricity` | `final_assembly_packaging` | assembly electricity | meter and equipment records | meter start/end; machine hours; load; conforming unit count | Submeter preferred; otherwise reconcile equipment calculation. Convert kWh to MJ and normalize to conforming units | kWh and MJ | continuous or per shift | representative 12 months or declared campaign | each assembly site | per reference flow | calibrated meter, reconciliation, downtime log |
+| `cp_packaging_materials` | `final_assembly_packaging` | atomic packaging inputs | packaging specification and issue records | material; piece mass; pieces issued; returned stock; units packed | Weigh each packaging component and reconcile issue counts. Multiply measured piece mass by attributable count and keep polymers and paper products separate | kg and count | per packaging specification and batch | current packaging specification | each packaging site | per reference flow | specification, supplier declaration, scale record, issue reconciliation |
 | `cp_finished_product` | `final_assembly_packaging` | reference product output | inspection and weighing record | conforming unit count; item/pair definition; product mass; model; lens state; frame state; rejects | Weigh a representative sample or every unit and reconcile to inspected count | kg and count | per batch or statistically justified sampling plan | representative 12 months or declared campaign | each final assembly site | Calculate weighted mean product mass and total conforming output; keep packaging excluded | calibrated scale, sampling plan, inspection and conformity record |
+| `cp_accepted_unit_mass` | `final_assembly_packaging` | accepted net reference mass | acceptance and weighing records | configuration; accepted net mass; lot; accepted count; weighing basis | Use traceable weighing records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | weighing evidence matched to acceptance and configuration |
 
 ### Calculation Rules
 
@@ -556,6 +602,8 @@ This is the reference product output after assembly, cleaning, conformity inspec
 | `calc_neat_isopropanol` | isopropanol input | Neat isopropanol mass = solution mass × measured mass fraction | solution mass; concentration certificate or measurement | kg isopropanol |  |
 | `calc_solvent_release` | isopropanol to air | Release = neat input − recovered solvent − wastewater load − solid-waste load − product retention − stock increase; use only when all terms are reconciled | collected solvent-balance fields | kg released to air | `eu-pef-method-2021` |
 | `calc_process_mass_balance` | integrated frame and lens routes | Mass-balance residual = gross atomic material inputs − conforming internal output − exported atomic wastes − measured recovery − inventory increase | matched-period material, output, waste, recovery, and stock records | kg residual and percent of gross input | `eu-pef-method-2021` |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per M kg reference flow |  |
 
 ### Data Quality Requirements
 

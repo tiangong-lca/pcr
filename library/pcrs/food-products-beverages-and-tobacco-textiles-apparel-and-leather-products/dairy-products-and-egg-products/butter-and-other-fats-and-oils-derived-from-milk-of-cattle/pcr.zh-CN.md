@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 加工厂门口 1 kg 净产品质量 |
 | How well | 符合所声明产品规格；黄油应符合适用的 CXS 279-1971 身份和组成要求，无水乳脂、乳脂、黄油油或酥油应符合适用的 CXS 280-1973 身份和组成要求 |
 | How long or cycle | 所声明参考期内一个完整生产批次或连续生产周期；不赋予使用寿命 |
-| reference_flow_link | 定量参考为 `product_packaging_and_storage` 的净可销售产品输出；由于所选 Tiangong 流表示无水乳脂，因此精确产品形态是必需限定信息 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净可销售产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 无水乳脂 `7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态；牛乳来源；乳脂分数和水分规格；有盐或无盐状态；适用时的发酵或甜奶油状态；生产路线；散装或包装状态；包装材料和净质量；地域；技术；参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。所选 Tiangong 参考流可直接用于该身份所表示的无水乳脂、酥油、澄清黄油和黄油油形态。普通黄油或其他涵盖形态仍采用相同质量基准，但在发布前必须解析并披露形态专属产品流身份；不得静默地将无水乳脂 UUID 改称为其他产品。
+
+产品及交付条件　定量参考为 `product_packaging_and_storage` 的净可销售产品输出；由于所选 Tiangong 流表示无水乳脂，因此精确产品形态是必需限定信息
+
+计量口径　1 kg 净可销售产品
 
 ## 4. 计量与单位规则
 
@@ -99,13 +103,15 @@ sync_with: pcr.en-US.md
 
 在加工厂门验收的牛乳与奶油和黄油分开记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Cattle milk
 - 流属性/单位：Mass / kg
 - 数量规则：接收批次验收牛乳的实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_dairy_material_receipt`
 - 来源：`codex-cxs-279-1971`; `codex-cxs-280-1973`
@@ -114,13 +120,15 @@ sync_with: pcr.en-US.md
 
 在加工厂门验收的牛乳奶油作为独立乳品输入记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Cattle-milk cream
 - 流属性/单位：Mass / kg
 - 数量规则：接收批次验收牛乳奶油的实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_dairy_material_receipt`
 - 来源：`codex-cxs-279-1971`; `codex-cxs-280-1973`
@@ -129,13 +137,15 @@ sync_with: pcr.en-US.md
 
 接收牛乳黄油仅在返工或浓缩乳脂路线适用，并且不与牛乳或奶油合并。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Cattle-milk butter
 - 流属性/单位：Mass / kg
 - 数量规则：使用该输入时验收牛乳黄油的实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_dairy_material_receipt`
 - 来源：`codex-cxs-279-1971`; `codex-cxs-280-1973`
@@ -144,13 +154,15 @@ sync_with: pcr.en-US.md
 
 接收、泵送、分离、巴氏杀菌辅助和冷却用电仅在本阶段记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：实测或分表分配电力
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -159,13 +171,15 @@ sync_with: pcr.en-US.md
 
 制备使用的外购蒸汽与热水和燃料分开计量。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至接收和奶油制备的外购蒸汽实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -174,13 +188,15 @@ sync_with: pcr.en-US.md
 
 外购热水记录供水条件，并与蒸汽分开。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至本阶段的外购热水实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -189,13 +205,15 @@ sync_with: pcr.en-US.md
 
 制备供热燃烧的天然气与柴油和 LPG 分开记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：使用时计量天然气用量及有记录的热值
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`; `tetrapak-amf-handbook`
@@ -204,13 +222,15 @@ sync_with: pcr.en-US.md
 
 直接运营制备设备或供热使用的柴油单独记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：适用时计量或库存核对的柴油用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -219,13 +239,15 @@ sync_with: pcr.en-US.md
 
 制备供热使用的 LPG 与天然气和柴油分开记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：适用时库存核对的 LPG 用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -234,13 +256,15 @@ sync_with: pcr.en-US.md
 
 制备和冷却补水使用的新鲜工艺水与内部循环水分开计量。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至本阶段的新鲜工艺水实测取用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`codex-cxc-57-2004`
@@ -249,13 +273,15 @@ sync_with: pcr.en-US.md
 
 氨制冷剂补充仅适用于 R-717 系统，并与 R-134a 分开平衡。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：氨制冷剂（R-717）
 - 流属性/单位：Mass / kg
 - 数量规则：根据库存和维修记录计算分配至本阶段的 R-717 净补充量
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -264,13 +290,15 @@ sync_with: pcr.en-US.md
 
 R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：1,1,1,2-四氟乙烷制冷剂（R-134a）
 - 流属性/单位：Mass / kg
 - 数量规则：根据库存和维修记录计算分配至本阶段的 R-134a 净补充量
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -279,13 +307,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 接收和制备线使用的氢氧化钠清洗液与酸和消毒剂分开记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：氢氧化钠清洗液
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -294,13 +324,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 硝酸清洗液作为独立 CIP 化学品记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Nitric acid cleaning solution
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -309,13 +341,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 过氧乙酸消毒剂与碱性和酸性清洗剂分开记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：过氧乙酸消毒剂
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：消毒剂实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -332,13 +366,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 转入产品形成过程的制备牛乳奶油作为单一中间产品计量。
 
+原始记录基准　每个制备周期。
+
 - 选定流：Prepared cattle-milk cream
 - 流属性/单位：Mass / kg
 - 数量规则：与库存、接收量、拒收和损失核对的实测转移质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个制备周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_mass_balance`
 - 来源：`fao-dairy-accounting`
@@ -347,13 +383,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 转入浓缩乳脂路线的制备牛乳黄油与奶油分开记录。
 
+原始记录基准　每个制备周期。
+
 - 选定流：Prepared cattle-milk butter
 - 流属性/单位：Mass / kg
 - 数量规则：使用黄油原料路线时的实测转移质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个制备周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_mass_balance`
 - 来源：`fao-dairy-accounting`; `tetrapak-amf-handbook`
@@ -362,13 +400,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 接收全脂牛乳时分离的脱脂乳作为独立共产品计量。
 
+原始记录基准　每个制备周期。
+
 - 选定流：Cattle skim milk
 - 流属性/单位：Mass / kg
 - 数量规则：转入有记录产品去向的脱脂乳实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个制备周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_mass_balance`
 - 来源：`fao-idf-dairy-lca-2010`; `fao-dairy-accounting`
@@ -379,13 +419,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 被拒牛乳与被拒奶油、黄油和废水分开称重。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Rejected cattle milk
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的被拒牛乳实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_mass_balance`
 - 来源：`tetrapak-dairy-effluent`
@@ -394,13 +436,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 被拒牛乳奶油作为独立废物流记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Rejected cattle-milk cream
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的被拒奶油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_mass_balance`
 - 来源：`tetrapak-dairy-effluent`
@@ -409,13 +453,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 使用黄油原料路线时，被拒牛乳黄油单独记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Rejected cattle-milk butter
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的被拒黄油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_mass_balance`
 - 来源：`tetrapak-dairy-effluent`
@@ -424,13 +470,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 离开接收与奶油制备的废水与产品拒收物和固体残渣分开计量。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Dairy reception and cream-preparation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：按有记录内部回用调整的实测排水量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`tetrapak-dairy-effluent`
@@ -439,13 +487,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 接收或奶油制备过滤去除的固体作为一种具体固体废物称重。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：Dairy reception filter residue
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录处理路线的过滤残渣实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_mass_balance`
 - 来源：`tetrapak-dairy-effluent`
@@ -456,13 +506,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 分配至本阶段的现场燃料燃烧直接化石二氧化碳单独报告。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据每种实测燃料量及有记录的物质特定因子计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -471,13 +523,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 纳入燃烧设备的直接氮氧化物作为独立空气排放记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据燃料和设备特定记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -486,13 +540,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 纳入燃料燃烧的直接二氧化硫与氮氧化物分开记录。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据燃料硫含量和设备记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -501,13 +557,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 纳入燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据设备特定运行记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -516,13 +574,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 分配至接收与奶油制备的未回收 R-717 单独报告。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据物质特定库存平衡计算未回收 R-717
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -531,13 +591,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 分配至本阶段的未回收 R-134a 与 R-717 分开报告。
 
+原始记录基准　每 kg 制备乳脂原料。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据物质特定库存平衡计算未回收 R-134a
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 制备乳脂原料
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -552,13 +614,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 进入搅拌机或连续制黄油机的制备牛乳奶油按批次记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Prepared cattle-milk cream
 - 流属性/单位：Mass / kg
 - 数量规则：进入黄油制造的奶油实测投料质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`fao-dairy-accounting`; `tetrapak-butter-handbook`
@@ -567,13 +631,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 发酵剂仅在发酵黄油适用，并与盐、水和着色剂分开记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Lactic acid starter culture
 - 流属性/单位：Mass / kg
 - 数量规则：批次发酵剂实测领用质量减有记录的退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxs-279-1971`
@@ -582,13 +648,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 食品级氯化钠仅在有盐黄油适用，并与其他配料分开计量。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Sodium chloride, food grade
 - 流属性/单位：Mass / kg
 - 数量规则：批次食盐实测领用质量减有记录的退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxs-279-1971`
@@ -597,13 +665,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 有意加入配方的饮用水与工艺水和 CIP 用水分开计量。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Potable formulation water
 - 流属性/单位：Mass / kg
 - 数量规则：批次加入配方水的实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxs-279-1971`; `codex-cxc-57-2004`
@@ -612,13 +682,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 β-胡萝卜素着色制剂仅在使用时记录，并且不与发酵剂或盐合并。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Beta-carotene color preparation
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：批次着色制剂实测领用质量减有记录的退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxs-279-1971`
@@ -627,13 +699,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 熟化、搅拌、揉炼、泵送和控制用电在黄油路线记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：实测或分表分配的黄油路线电力
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`
@@ -642,13 +716,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 外购蒸汽与热水和直接燃烧燃料分开记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至黄油路线的外购蒸汽实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`
@@ -657,13 +733,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 外购热水记录供水条件，并作为独立载体。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至黄油路线的外购热水实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`
@@ -672,13 +750,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 黄油路线供热燃烧的天然气与柴油和 LPG 分开记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：使用时计量天然气用量及有记录的热值
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-butter-handbook`
@@ -687,13 +767,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 纳入黄油路线设备或供热使用的柴油单独记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：适用时计量或库存核对的黄油路线柴油用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -702,13 +784,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 黄油路线供热使用的 LPG 与天然气和柴油分开记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：适用时库存核对的黄油路线 LPG 用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -717,13 +801,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 黄油洗涤或生产线运行使用的工艺水与配方水和 CIP 化学品分开计量。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：使用时黄油路线工艺水实测取用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`codex-cxc-57-2004`; `tetrapak-butter-handbook`
@@ -732,13 +818,15 @@ R-134a 制冷剂补充仅适用于使用该物质的设备，并与 R-717 分开
 
 R-717 补充仅在氨制冷服务黄油路线时适用。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：氨制冷剂（R-717）
 - 流属性/单位：Mass / kg
 - 数量规则：分配至黄油路线的 R-717 净补充量计算值
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -747,13 +835,15 @@ R-717 补充仅在氨制冷服务黄油路线时适用。
 
 R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：1,1,1,2-四氟乙烷制冷剂（R-134a）
 - 流属性/单位：Mass / kg
 - 数量规则：分配至黄油路线的 R-134a 净补充量计算值
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -762,13 +852,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 黄油生产线使用的氢氧化钠清洗液单独记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：氢氧化钠清洗液
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -777,13 +869,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 黄油生产线使用的硝酸清洗液与碱性清洗剂分开记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Nitric acid cleaning solution
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -792,13 +886,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 过氧乙酸消毒剂与两种 CIP 清洗剂分开记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：过氧乙酸消毒剂
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：消毒剂实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -815,13 +911,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 合格未包装牛乳黄油在搅拌、排液和揉炼后计量。
 
+原始记录基准　每个黄油生产周期。
+
 - 选定流：Cattle-milk butter
 - 流属性/单位：Mass / kg
 - 数量规则：通过声明规格的未包装黄油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个黄油生产周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxs-279-1971`; `fao-dairy-accounting`
@@ -830,13 +928,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 声明搅拌路线生产的黄油脂与普通黄油分开记录。
 
+原始记录基准　每个黄油生产周期。
+
 - 选定流：Cattle-milk butterfat
 - 流属性/单位：Mass / kg
 - 数量规则：通过声明规格的未包装黄油脂实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个黄油生产周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`codex-cxs-279-1971`; `fao-dairy-accounting`
@@ -845,13 +945,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 具有产品状态记录的酪乳作为具体共产品称重。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Buttermilk
 - 流属性/单位：Mass / kg
 - 数量规则：转入有记录产品去向的酪乳实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`fao-dairy-accounting`; `tetrapak-butter-handbook`
@@ -862,13 +964,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 黄油洗涤、清洗和产品接触损失形成的废水与固体废物分开计量。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Butter-manufacturing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：按有记录内部回用调整的实测排水量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`tetrapak-dairy-effluent`
@@ -877,13 +981,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 以废物管理义务离开过程的不合格黄油与酪乳分开称重。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Off-spec cattle-milk butter waste
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录处理路线的不合格黄油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`tetrapak-dairy-effluent`
@@ -892,13 +998,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 黄油生产线去除的产品接触固体作为独立固体废物记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：Butter product-contact filter residue
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录路线的过滤残渣实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_butter_batch`
 - 来源：`tetrapak-dairy-effluent`
@@ -909,13 +1017,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 分配至黄油路线的燃料燃烧直接化石二氧化碳单独报告。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据每种实测燃料量及有记录的物质特定因子计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -924,13 +1034,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 纳入黄油路线燃烧的氮氧化物作为独立空气交换记录。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据燃料和设备特定记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -939,13 +1051,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 纳入燃料燃烧的二氧化硫与氮氧化物分开报告。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据燃料硫含量和设备记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -954,13 +1068,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 纳入黄油路线燃烧产生的细颗粒物按粒径报告。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据设备特定运行记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -969,13 +1085,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 分配至黄油路线的未回收 R-717 单独报告。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据物质特定库存平衡计算未回收 R-717
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -984,13 +1102,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 分配至黄油路线的未回收 R-134a 与 R-717 分开报告。
 
+原始记录基准　每 kg 未包装黄油路线产品。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据物质特定库存平衡计算未回收 R-134a
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装黄油路线产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1005,13 +1125,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 进入浓缩过程的牛乳奶油与黄油原料分开计量。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Cattle-milk cream
 - 流属性/单位：Mass / kg
 - 数量规则：进入浓缩生产周期的奶油实测投料质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1020,13 +1142,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 进入浓缩过程的牛乳黄油作为独立原料流记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Cattle-milk butter
 - 流属性/单位：Mass / kg
 - 数量规则：进入浓缩生产周期的黄油实测投料质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1035,13 +1159,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 分离、浓缩、真空、泵送和控制用电在本路线记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：实测或分表分配的浓缩路线电力
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-amf-handbook`
@@ -1050,13 +1176,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 外购蒸汽与热水和直接燃烧燃料分开记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至浓缩过程的外购蒸汽实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-amf-handbook`
@@ -1065,13 +1193,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 外购热水记录供水条件，并作为独立载体。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至浓缩过程的外购热水实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-amf-handbook`
@@ -1080,13 +1210,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 浓缩供热燃烧的天然气与柴油和 LPG 分开记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：使用时计量天然气用量及有记录的热值
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`tetrapak-amf-handbook`
@@ -1095,13 +1227,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 纳入浓缩设备或供热使用的柴油单独记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：适用时计量或库存核对的柴油用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1110,13 +1244,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 浓缩供热使用的 LPG 与天然气和柴油分开记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：适用时库存核对的 LPG 用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1125,13 +1261,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 浓缩过程使用的工艺水与清洗化学品和冷凝水分开计量。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至浓缩过程的工艺水实测取用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`codex-cxc-57-2004`; `tetrapak-amf-handbook`
@@ -1140,13 +1278,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 用于精滤的硅藻土仅在适用时记录，并与 CIP 化学品分开。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Diatomaceous earth filter aid
 - 流属性/单位：Mass / kg
 - 数量规则：浓缩生产周期过滤助剂的实测领用质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`tetrapak-amf-handbook`
@@ -1155,13 +1295,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 R-717 补充仅在氨制冷服务浓缩路线时适用。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：氨制冷剂（R-717）
 - 流属性/单位：Mass / kg
 - 数量规则：分配至浓缩路线的 R-717 净补充量计算值
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1170,13 +1312,15 @@ R-717 补充仅在氨制冷服务浓缩路线时适用。
 
 R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：1,1,1,2-四氟乙烷制冷剂（R-134a）
 - 流属性/单位：Mass / kg
 - 数量规则：分配至浓缩路线的 R-134a 净补充量计算值
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1185,13 +1329,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 浓缩生产线使用的氢氧化钠清洗液单独记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：氢氧化钠清洗液
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -1200,13 +1346,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 硝酸清洗液与碱性清洗剂分开记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Nitric acid cleaning solution
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -1215,13 +1363,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 过氧乙酸消毒剂与两种 CIP 清洗剂分开记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：过氧乙酸消毒剂
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：消毒剂实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxc-57-2004`; `tetrapak-dairy-effluent`
@@ -1238,13 +1388,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 通过声明 CXS 280 规格的无水乳脂在灌装前计量。
 
+原始记录基准　每个浓缩生产周期。
+
 - 选定流：Anhydrous milk fat
 - 流属性/单位：Mass / kg
 - 数量规则：通过声明规格的未包装无水乳脂实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个浓缩生产周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxs-280-1973`
@@ -1253,13 +1405,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 浓缩路线生产的黄油油与无水乳脂和酥油分开记录。
 
+原始记录基准　每个浓缩生产周期。
+
 - 选定流：Cattle-milk butter oil
 - 流属性/单位：Mass / kg
 - 数量规则：通过声明规格的未包装黄油油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个浓缩生产周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1268,13 +1422,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 牛乳制酥油作为独立产品形态记录。
 
+原始记录基准　每个浓缩生产周期。
+
 - 选定流：Ghee from cattle milk
 - 流属性/单位：Mass / kg
 - 数量规则：通过声明规格的未包装酥油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每个浓缩生产周期
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1283,13 +1439,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 具有产品状态记录的分离非脂乳相与冷凝水和废水分开计量。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Separated non-fat cattle-milk phase
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录产品去向的分离非脂相实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`codex-cxs-280-1973`; `tetrapak-amf-handbook`
@@ -1300,13 +1458,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 水分去除过程回收的冷凝水与清洗废水分开计量。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Milkfat-concentration condensate
 - 流属性/单位：Volume / m3
 - 数量规则：送往有记录回用或处理路线的冷凝水实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`tetrapak-amf-handbook`
@@ -1315,13 +1475,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 浓缩和生产线清洗产生的废水作为独立液体废物计量。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Concentrated-milkfat processing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：按有记录内部回用调整的实测排水量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_water_and_wastewater`
 - 来源：`tetrapak-amf-handbook`; `tetrapak-dairy-effluent`
@@ -1330,13 +1492,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 废过滤助剂及截留固体作为一种具体过滤残渣废物称重。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Spent diatomaceous-earth filter residue
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录处理路线的过滤残渣实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`tetrapak-amf-handbook`; `tetrapak-dairy-effluent`
@@ -1345,13 +1509,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 以废物管理义务离开的不合格浓缩乳脂单独称重。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：Off-spec concentrated milkfat waste
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录路线的不合格乳脂实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_concentrated_milkfat_batch`
 - 来源：`tetrapak-dairy-effluent`
@@ -1362,13 +1528,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 分配至浓缩路线的燃料燃烧直接化石二氧化碳单独报告。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据每种实测燃料量及有记录的物质特定因子计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1377,13 +1545,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 纳入燃烧的氮氧化物作为独立空气交换记录。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据燃料和设备特定记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -1392,13 +1562,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 纳入燃烧的二氧化硫与氮氧化物分开报告。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据燃料硫含量和设备记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -1407,13 +1579,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 纳入燃烧产生的细颗粒物按粒径报告。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据设备特定运行记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
 - 来源：
@@ -1422,13 +1596,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 分配至浓缩路线的未回收 R-717 单独报告。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据物质特定库存平衡计算未回收 R-717
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1437,13 +1613,15 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 分配至浓缩路线的未回收 R-134a 与 R-717 分开报告。
 
+原始记录基准　每 kg 未包装浓缩乳脂产品。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据物质特定库存平衡计算未回收 R-134a
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 kg 未包装浓缩乳脂产品
-- 基准类型：过程输出 (`process_output`)
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
 - 来源：`fao-idf-dairy-lca-2010`
@@ -1463,7 +1641,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：灌装接收的未包装黄油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1478,7 +1656,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：灌装接收的未包装无水乳脂实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1493,7 +1671,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：灌装接收的未包装黄油油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1508,7 +1686,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：灌装接收的未包装酥油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1523,7 +1701,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：铝箔领用质量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1538,7 +1716,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：纸板箱领用质量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1553,7 +1731,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：LDPE 膜领用质量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1568,7 +1746,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：HDPE 桶领用质量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1583,7 +1761,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：钢桶领用质量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1598,7 +1776,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：实测或按时间和吞吐量分配的电力
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
@@ -1613,7 +1791,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：使用时分配至本阶段的外购蒸汽实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
@@ -1628,7 +1806,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：使用时分配至本阶段的外购热水实测量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
@@ -1643,7 +1821,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：使用时计量天然气用量及有记录的热值
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
@@ -1658,7 +1836,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：适用时计量或库存核对的柴油用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
@@ -1673,7 +1851,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：适用时库存核对的 LPG 用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_process_utilities`
@@ -1688,7 +1866,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：分配至本阶段的工艺水实测取用量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1703,7 +1881,7 @@ R-717 补充仅在氨制冷服务产品储存时适用。
 - 数量规则：分配至包装和储存的 R-717 净补充量计算值
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
@@ -1718,7 +1896,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：分配至包装和储存的 R-134a 净补充量计算值
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
@@ -1733,7 +1911,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1748,7 +1926,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：清洗液实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1763,7 +1941,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：消毒剂实测领用量减有记录的未用退回量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1781,12 +1959,14 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 这是加工厂门已核验参考产品流，按不含包装的净质量计量。
 
+产出计量　恰好 1 kg 净合格可销售产品，不含包装。
+
 - 选定流：无水乳脂 `7f8eef6e-3ea0-4f74-bf72-c6f95af2c3fc`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 净合格可销售产品，不含包装
+- 数量规则：1 kg
 - 数值来源模式：固定值 (`fixed_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：身份引用 (`identity_reference`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1803,7 +1983,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的不合格包装黄油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1818,7 +1998,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的不合格无水乳脂实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1833,7 +2013,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的不合格黄油油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1848,7 +2028,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的不合格酥油实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1863,7 +2043,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的废铝箔实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1878,7 +2058,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的废纸板箱实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1893,7 +2073,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的废 LDPE 膜实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1908,7 +2088,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的废 HDPE 桶实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1923,7 +2103,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：送往有记录路线的废钢桶实测质量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1938,7 +2118,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：按有记录内部回用调整的实测排水量
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_and_storage`
@@ -1955,7 +2135,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：根据每种实测燃料量及有记录的物质特定因子计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
@@ -1970,7 +2150,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：根据燃料和设备特定记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
@@ -1985,7 +2165,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：根据燃料硫含量和设备记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
@@ -2000,7 +2180,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：根据设备特定运行记录实测或计算
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_process_utilities`
@@ -2015,7 +2195,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：根据物质特定库存平衡计算未回收 R-717
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
@@ -2030,7 +2210,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 - 数量规则：根据物质特定库存平衡计算未回收 R-134a
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净可销售所声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_refrigerant_records`
@@ -2053,14 +2233,14 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_dairy_material_receipt` | `reception_and_cream_preparation` | 牛乳；牛乳奶油；牛乳黄油 | 地磅、校准罐或质量流量记录及分析证书 | 时间戳；供应商和来源；精确物料身份；毛重和皮重或仪表质量；乳脂；水分或总固体；温度；验收状态；上游数据集 id | 将牛乳、牛乳奶油和牛乳黄油记录为三个独立接收序列，并将每种验收数量与储罐移动核对 | kg 和 % m/m | 每次接收 | 至少一个有代表性的连续 12 个月，或已披露较短季节生产期内的全部生产周期 | 每个纳入场址和物料来源 | 每种精确物料分别合计；仅在同一物料身份内质量加权组成；每种拒收物料另行保留 | 仪表校准；供应商证书；实验室结果；接收和储罐核对 |
-| `cp_process_utilities` | `reception_and_cream_preparation` | 电力；外购蒸汽；外购热水；天然气；柴油；LPG；二氧化碳；氮氧化物；二氧化硫；PM2.5 | 分表、账单、燃料库存、运行日志以及排放测量或计算记录 | process_id；精确能源或排放身份；仪表起止值或库存变动；数量；单位；使用燃料时的净热值；使用蒸汽时的蒸汽条件；运行时间；生产线吞吐量；分配驱动；使用时的排放因子或测量基准 | 按过程分别记录电力、外购蒸汽、外购热水、天然气、柴油和 LPG；将二氧化碳、氮氧化物、二氧化硫和 PM2.5 记录为四个独立空气排放序列 | kWh、MJ、kg 燃料、kg 蒸汽或 kg 排放 | 每批或至少每月 | 与产品输出相同期间 | 每条纳入过程线和共享公用工程中心 | 每种能源身份分别换算；扣除外输；仅分配剩余共享用量；每种具名排放分别计算；归一化到合格输出 | 仪表校准；账单；库存核对；换算来源；分配工作表；排放测量或因子记录 |
-| `cp_water_and_wastewater` | `reception_and_cream_preparation` | 工艺水；氢氧化钠；硝酸；过氧乙酸；废水 | 水表、排水表、化学品领用记录和处理日志 | process_id；精确交换身份；取水或领用；内部回用；排放；数量；单位；每种 CIP 化学品的浓度；采样点；去向 | 对每个纳入过程，将工艺水、氢氧化钠、硝酸、过氧乙酸和废水记录为五个独立序列 | kg 或 m3 | 每日或每个生产周期 | 与产品输出相同期间 | 整个纳入乳品场址及过程分配 | 保持每种水或化学品身份及每个过程废水相互独立；不得重复计算回用；共享排放仅按实测体积或有记录负荷驱动分配 | 仪表校准；化学品领用核对；水平衡；实验室报告；处理运营记录 |
-| `cp_process_mass_balance` | `reception_and_cream_preparation` | 制备牛乳奶油；制备牛乳黄油；牛脱脂乳；拒收牛乳；拒收牛乳奶油；拒收牛乳黄油；过滤残渣 | 储罐、批次和转移记录 | 精确交换身份；期初库存；接收；转移质量；期末库存；拒收质量；残渣质量；乳脂；水分 | 对每个生产周期及月度总量逐一核对每种具名物料 | kg 和 % m/m | 每次转移和生产周期 | 与产品输出相同期间 | 每个纳入场址和生产线 | 为制备奶油、制备黄油、脱脂乳、每种拒收乳品物料和过滤残渣保留独立平衡；调查而不是合并未解释损失 | 校准仪表；签署批次记录；核对残差及调查 |
-| `cp_butter_batch` | `butter_manufacture` | 牛乳奶油；发酵剂；氯化钠；配方用水；β-胡萝卜素；牛乳黄油；牛乳乳脂；酪乳；不合格黄油；过滤残渣 | 搅拌器或连续线批次记录、配料领用记录和实验室结果 | 精确交换身份；投入质量；批次开始和结束；产品或共产品质量；乳脂；水分；拒收或残渣质量 | 对每个批次或连续生产周期分别记录每种具名黄油投入和输出，并保留组成检测 | kg 和 % m/m | 每个批次或生产周期 | 与产品输出相同期间 | 每条黄油线 | 核对总质量和乳脂，同时为每种具名投入、产品、共产品、废物和残渣保留一个序列 | 校准仪表和秤；配料证书；组成方法；放行记录；质量和脂肪闭合 |
-| `cp_concentrated_milkfat_batch` | `concentrated_milkfat_manufacture` | 牛乳奶油；牛乳黄油；硅藻土；无水乳脂；黄油油；酥油；牛乳非脂相；冷凝液；废水；过滤残渣；不合格浓缩乳脂 | 生产周期流量计、储罐、蒸发器或分离器记录、过滤助剂领用记录和产品实验室结果 | 精确交换身份；投入质量和组成；产品质量、乳脂和水分；分离相质量；冷凝液；拒收；残渣；运行时间 | 对每个生产周期和实验室放行批次分别记录每种具名投入和输出 | kg 和 % m/m | 每个生产周期或批次 | 与产品输出相同期间 | 每条浓缩线 | 核对总质量和乳脂，同时将无水乳脂、黄油油、酥油、非脂相、冷凝液、废水、过滤残渣和拒收保持为独立序列 | 流量计和秤校准；实验室结果；生产周期日志；领用记录；质量和脂肪闭合 |
-| `cp_packaging_and_storage` | `product_packaging_and_storage` | 未包装黄油；未包装无水乳脂；未包装黄油油；未包装酥油；铝箔；纸板；LDPE 薄膜；HDPE 桶；钢桶；放行参考产品；每种不合格产品；每种包装废物 | 灌装机计数器或秤、包装领用、仓库和废品记录 | 精确产品或包装身份；未包装投入；包装净输出；领用包装质量；未用退回；废物质量；拒收质量；返工；储存时间和温度 | 将每种具名产品、包装投入、不合格产品和包装废物记录为独立序列，并将每个生产批次与放行仓库数量核对 | kg 产品、kg 包装、小时和摄氏度 | 每个批次 | 与产品输出相同期间 | 每条纳入灌装线和现场仓库 | 净产品不含包装；分别计算铝箔、纸板、LDPE 薄膜、HDPE 桶和钢桶的消耗及废物；每种产品形态保持独立 | 秤校准；包装规格；批次放行；仓库移动和废物处置 |
-| `cp_refrigerant_records` | `product_packaging_and_storage` | R717 补充；R717 排放；R134a 补充；R134a 排放 | 维护和制冷剂库存记录 | 精确制冷剂；设备；期初库存；采购；补充；回收；期末库存；未回收损失；服务区域；process_id；期间 | 分别计算 R717 和 R134a 补充，并根据核对库存和维护事件分别计算未回收的 R717 和 R134a 排放 | kg 具名制冷剂 | 每次维护及年度核对 | 与产品输出相同期间 | 服务于纳入过程的所有制冷系统 | 按制冷剂及补充或排放方向分别保留一个序列；共享设备仅按有记录冷负荷或运行时间驱动分配 | 技师记录；采购和回收证书；库存核对 |
+| `cp_dairy_material_receipt` | `reception_and_cream_preparation` | 牛乳；牛乳奶油；牛乳黄油 | 地磅、校准罐或质量流量记录及分析证书 | 时间戳；供应商和来源；精确物料身份；毛重和皮重或仪表质量；乳脂；水分或总固体；温度；验收状态；上游数据集 id | 将牛乳、牛乳奶油和牛乳黄油记录为三个独立接收序列，并将每种验收数量与储罐移动核对。每种精确物料分别合计；仅在同一物料身份内质量加权组成；每种拒收物料另行保留 | kg 和 % m/m | 每次接收 | 至少一个有代表性的连续 12 个月，或已披露较短季节生产期内的全部生产周期 | 每个纳入场址和物料来源 | 每 1 kg 参考流 | 仪表校准；供应商证书；实验室结果；接收和储罐核对 |
+| `cp_process_utilities` | `reception_and_cream_preparation` | 电力；外购蒸汽；外购热水；天然气；柴油；LPG；二氧化碳；氮氧化物；二氧化硫；PM2.5 | 分表、账单、燃料库存、运行日志以及排放测量或计算记录 | process_id；精确能源或排放身份；仪表起止值或库存变动；数量；单位；使用燃料时的净热值；使用蒸汽时的蒸汽条件；运行时间；生产线吞吐量；分配驱动；使用时的排放因子或测量基准 | 按过程分别记录电力、外购蒸汽、外购热水、天然气、柴油和 LPG；将二氧化碳、氮氧化物、二氧化硫和 PM2.5 记录为四个独立空气排放序列。每种能源身份分别换算；扣除外输；仅分配剩余共享用量；每种具名排放分别计算；归一化到合格输出 | kWh、MJ、kg 燃料、kg 蒸汽或 kg 排放 | 每批或至少每月 | 与产品输出相同期间 | 每条纳入过程线和共享公用工程中心 | 每 1 kg 参考流 | 仪表校准；账单；库存核对；换算来源；分配工作表；排放测量或因子记录 |
+| `cp_water_and_wastewater` | `reception_and_cream_preparation` | 工艺水；氢氧化钠；硝酸；过氧乙酸；废水 | 水表、排水表、化学品领用记录和处理日志 | process_id；精确交换身份；取水或领用；内部回用；排放；数量；单位；每种 CIP 化学品的浓度；采样点；去向 | 对每个纳入过程，将工艺水、氢氧化钠、硝酸、过氧乙酸和废水记录为五个独立序列。保持每种水或化学品身份及每个过程废水相互独立；不得重复计算回用；共享排放仅按实测体积或有记录负荷驱动分配 | kg 或 m3 | 每日或每个生产周期 | 与产品输出相同期间 | 整个纳入乳品场址及过程分配 | 每 1 kg 参考流 | 仪表校准；化学品领用核对；水平衡；实验室报告；处理运营记录 |
+| `cp_process_mass_balance` | `reception_and_cream_preparation` | 制备牛乳奶油；制备牛乳黄油；牛脱脂乳；拒收牛乳；拒收牛乳奶油；拒收牛乳黄油；过滤残渣 | 储罐、批次和转移记录 | 精确交换身份；期初库存；接收；转移质量；期末库存；拒收质量；残渣质量；乳脂；水分 | 对每个生产周期及月度总量逐一核对每种具名物料。为制备奶油、制备黄油、脱脂乳、每种拒收乳品物料和过滤残渣保留独立平衡；调查而不是合并未解释损失 | kg 和 % m/m | 每次转移和生产周期 | 与产品输出相同期间 | 每个纳入场址和生产线 | 每 1 kg 参考流 | 校准仪表；签署批次记录；核对残差及调查 |
+| `cp_butter_batch` | `butter_manufacture` | 牛乳奶油；发酵剂；氯化钠；配方用水；β-胡萝卜素；牛乳黄油；牛乳乳脂；酪乳；不合格黄油；过滤残渣 | 搅拌器或连续线批次记录、配料领用记录和实验室结果 | 精确交换身份；投入质量；批次开始和结束；产品或共产品质量；乳脂；水分；拒收或残渣质量 | 对每个批次或连续生产周期分别记录每种具名黄油投入和输出，并保留组成检测。核对总质量和乳脂，同时为每种具名投入、产品、共产品、废物和残渣保留一个序列 | kg 和 % m/m | 每个批次或生产周期 | 与产品输出相同期间 | 每条黄油线 | 每 1 kg 参考流 | 校准仪表和秤；配料证书；组成方法；放行记录；质量和脂肪闭合 |
+| `cp_concentrated_milkfat_batch` | `concentrated_milkfat_manufacture` | 牛乳奶油；牛乳黄油；硅藻土；无水乳脂；黄油油；酥油；牛乳非脂相；冷凝液；废水；过滤残渣；不合格浓缩乳脂 | 生产周期流量计、储罐、蒸发器或分离器记录、过滤助剂领用记录和产品实验室结果 | 精确交换身份；投入质量和组成；产品质量、乳脂和水分；分离相质量；冷凝液；拒收；残渣；运行时间 | 对每个生产周期和实验室放行批次分别记录每种具名投入和输出。核对总质量和乳脂，同时将无水乳脂、黄油油、酥油、非脂相、冷凝液、废水、过滤残渣和拒收保持为独立序列 | kg 和 % m/m | 每个生产周期或批次 | 与产品输出相同期间 | 每条浓缩线 | 每 1 kg 参考流 | 流量计和秤校准；实验室结果；生产周期日志；领用记录；质量和脂肪闭合 |
+| `cp_packaging_and_storage` | `product_packaging_and_storage` | 未包装黄油；未包装无水乳脂；未包装黄油油；未包装酥油；铝箔；纸板；LDPE 薄膜；HDPE 桶；钢桶；放行参考产品；每种不合格产品；每种包装废物 | 灌装机计数器或秤、包装领用、仓库和废品记录 | 精确产品或包装身份；未包装投入；包装净输出；领用包装质量；未用退回；废物质量；拒收质量；返工；储存时间和温度 | 将每种具名产品、包装投入、不合格产品和包装废物记录为独立序列，并将每个生产批次与放行仓库数量核对。净产品不含包装；分别计算铝箔、纸板、LDPE 薄膜、HDPE 桶和钢桶的消耗及废物；每种产品形态保持独立 | kg 产品、kg 包装、小时和摄氏度 | 每个批次 | 与产品输出相同期间 | 每条纳入灌装线和现场仓库 | 每 1 kg 参考流 | 秤校准；包装规格；批次放行；仓库移动和废物处置 |
+| `cp_refrigerant_records` | `product_packaging_and_storage` | R717 补充；R717 排放；R134a 补充；R134a 排放 | 维护和制冷剂库存记录 | 精确制冷剂；设备；期初库存；采购；补充；回收；期末库存；未回收损失；服务区域；process_id；期间 | 分别计算 R717 和 R134a 补充，并根据核对库存和维护事件分别计算未回收的 R717 和 R134a 排放。按制冷剂及补充或排放方向分别保留一个序列；共享设备仅按有记录冷负荷或运行时间驱动分配 | kg 具名制冷剂 | 每次维护及年度核对 | 与产品输出相同期间 | 服务于纳入过程的所有制冷系统 | 每 1 kg 参考流 | 技师记录；采购和回收证书；库存核对 |
 
 ### 计算规则
 
@@ -2071,6 +2251,7 @@ R-134a 补充仅适用于使用该物质的设备，并与 R-717 分开平衡。
 | `calc_milkfat_balance` | 接收、黄油和浓缩乳脂路线 | 输入质量 × 输入乳脂分数之和 = 输出质量 × 输出乳脂分数之和 + 废物和损失中的实测脂肪；报告未解释残差 | 所有物料流的质量和乳脂检测结果 | 乳脂平衡残差 | `codex-cxs-279-1971`; `codex-cxs-280-1973`; `fao-dairy-accounting` |
 | `calc_energy_conversion` | 燃料、蒸汽和外购热 | 用已披露低位或高位热值或焓约定换算每种实测载体；同一报告序列不得混用约定，且将交付热转为有用热时才采用效率 | 载体数量；热值或蒸汽焓；适用时效率 | 按载体和过程的 MJ 或 kWh | `fao-idf-dairy-lca-2010` |
 | `calc_coproduct_allocation` | 细分后的剩余共享负荷 | 产品 i 的分配负荷 = 剩余共享负荷 × 所声明分配因子 i；各共产品因子之和应为 1，方法具有实质影响时报告替代分配敏感性 | 剩余共享负荷；产品数量；物理关系或经济价值；参考期 | 分配后的剩余负荷和敏感性结果 | `fao-idf-dairy-lca-2010` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

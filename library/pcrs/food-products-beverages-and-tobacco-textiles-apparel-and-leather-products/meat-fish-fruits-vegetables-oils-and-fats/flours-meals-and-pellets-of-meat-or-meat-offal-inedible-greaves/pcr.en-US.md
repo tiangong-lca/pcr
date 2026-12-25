@@ -35,11 +35,11 @@ The PCR does not average the full CPC 21190 class. It excludes meat meal without
 | How much | 1 kg as-produced MBM at the plant gate |
 | How well | A released lot with declared animal species mix, animal-by-product category, processing method, moisture, crude protein, crude fat, ash, particle-size specification, and legal use restriction |
 | How long or cycle | One representative production campaign within the declared reporting period, normalised to 1 kg released MBM |
-| reference_flow_link | Output row `meat_and_bone_meal` from process `meal_finishing_storage` |
+| reference_flow_link | `meat_and_bone_meal` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat and bone meal (MBM) `c9d74b2c-9179-4330-a54e-f63cc2c86f95` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The PCR does not average the full CPC 21190 class. It excludes meat meal without
 | Required qualifiers | mammalian species mix; animal-by-product regulatory category; Method 1 critical-control-point status; continuous dry-rendering technology; geography; reporting period; purchased-steam source; electricity mix; moisture; crude protein; crude fat; ash; particle-size specification; bulk state; rendered-fat co-product status; allocation method; legal use restriction |
 
 All required qualifiers shall be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent foreground data-package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — Output row `meat_and_bone_meal` from process `meal_finishing_storage`
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +113,7 @@ Accepted offal, bone, tissue and other declared mammalian animal by-products cro
 - Amount rule: weigh every accepted load and subtract separately weighed receiving rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -139,7 +141,7 @@ Electricity powers receiving conveyors, pumps, metal removal, the crusher and lo
 - Amount rule: allocate a dedicated submeter or time-and-load calculation to accepted raw material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -179,7 +181,7 @@ Accepted material reduced to the declared particle size transfers to sterilisati
 - Amount rule: calculate accepted input minus measured rejects and documented receiving losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -201,7 +203,7 @@ Foreign material and rejected animal material removed before rendering leave as 
 - Amount rule: weigh by reject class before dispatch or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -223,7 +225,7 @@ Fugitive volatile organic compounds from raw-material receiving and short-term h
 - Amount rule: measured or calculated mass release for the reporting period; zero is permitted only with documented enclosure and capture evidence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -249,7 +251,7 @@ The prepared material from receiving enters pressure sterilisation and the conti
 - Amount rule: equal the transferred output from `size_reduced_animal_byproducts` after documented hold-up adjustment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -269,7 +271,7 @@ Purchased steam supplies Method 1 pressure sterilisation and indirect heat for c
 - Amount rule: meter delivered steam or calculate it from calibrated condensate return and documented losses without combining it with electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -297,7 +299,7 @@ Electricity powers steriliser controls, continuous cooker drives, pumps, vapour 
 - Amount rule: use a dedicated meter or equipment-level runtime calculation for this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -337,7 +339,7 @@ Dehydrated cooked material containing released fat and protein-mineral solids tr
 - Amount rule: measure transfer mass or close the cooker mass balance using feed, condensate, captured vapour and measured losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -359,7 +361,7 @@ Condensed water removed during dehydration is retained as a distinct wastewater 
 - Amount rule: meter condensate volume and convert with measured or documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -387,7 +389,7 @@ Enclosed cooker vapours and non-condensables transfer to the declared odour-cont
 - Amount rule: record standardised gas volume and pollutant loading from flow and concentration measurements or permit calculations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -409,7 +411,7 @@ VOC that bypasses capture at the cooker is reported as a direct elementary relea
 - Amount rule: calculate released pollutant mass from measured flow, concentration, capture efficiency and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -435,7 +437,7 @@ Sterilised rendered material enters draining and screw pressing for physical sep
 - Amount rule: equal the transferred cooker output after documented hold-up adjustment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -455,7 +457,7 @@ Electricity powers the drainer, screw press, fat pumps and separation controls.
 - Amount rule: use a dedicated meter or runtime-and-load calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -495,7 +497,7 @@ Pressed solids containing protein, bone mineral and residual fat transfer to gri
 - Amount rule: weigh press cake or calculate it from press input, rendered fat, fines and measured losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -515,7 +517,7 @@ Separately marketed rendered fat leaves the press train as a co-product whose qu
 - Amount rule: meter or weigh saleable fat after separation and before storage losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -545,7 +547,7 @@ Protein fines and non-saleable separation sludge that are not internally recycle
 - Amount rule: weigh dispatched material; document and subtract internal recycle once
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -565,7 +567,7 @@ Enclosed press vapours transfer to the odour-control process as a separate waste
 - Amount rule: record standardised flow and pollutant loading using source testing or permit calculations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -587,7 +589,7 @@ VOC that bypasses press capture is quantified separately as a direct release to 
 - Amount rule: calculate released pollutant mass from measured flow, concentration, capture efficiency and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -613,7 +615,7 @@ Pressed protein-mineral solids enter grinding and screening without blending wit
 - Amount rule: equal transferred `pressed_solids` after documented hold-up adjustment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -633,7 +635,7 @@ Electricity powers grinding, screening, dust collection, conveying and bulk-stor
 - Amount rule: use a dedicated meter or equipment-level runtime calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -664,16 +666,18 @@ None at process input.
 
 Screened, released bulk MBM is the reference product and shall remain separate from off-specification meal and other meal routes.
 
+Output measurement — exactly 1 kg released as-produced MBM after all rejected and internally recycled material is excluded.
+
 - Direction: `outputs`
 - Flow type: `product`
 - Requirement: `required`
 - Selected flow: Meat and bone meal (MBM) `c9d74b2c-9179-4330-a54e-f63cc2c86f95`
 - Tiangong UUID: `c9d74b2c-9179-4330-a54e-f63cc2c86f95`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg released as-produced MBM after all rejected and internally recycled material is excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_release`
@@ -695,7 +699,7 @@ Meal that fails the declared release specification and is not internally reworke
 - Amount rule: weigh rejected lots; document rework separately and net it once
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -717,7 +721,7 @@ Residual particulate matter after the declared dust-control device is reported a
 - Amount rule: calculate emitted mass from measured exhaust flow, particulate concentration, control efficiency and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -743,7 +747,7 @@ Supplied water used in the selected multistage wet-scrubber and process-area cle
 - Amount rule: meter supplied water to scrubber make-up and cleaning separately, then sum only for this process total
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -771,7 +775,7 @@ Sodium hypochlorite used by the selected wet-scrubber route is recorded as its d
 - Amount rule: sum purchase and dosing-meter records, adjusted for opening and closing stock; declare active concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_control_chemicals`
@@ -791,7 +795,7 @@ Electricity powers capture fans, pumps, wet scrubbing, wastewater transfer and t
 - Amount rule: use a dedicated meter or runtime-and-load calculation for control equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -813,7 +817,7 @@ The complete condensate output from rendering enters wastewater control without 
 - Amount rule: equal transferred `cooker_condensate` after documented storage change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
@@ -833,7 +837,7 @@ Captured cooker off-gas enters the selected multistage wet-scrubber train as a s
 - Amount rule: equal transferred `captured_cooker_offgas` after documented duct losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -853,7 +857,7 @@ Captured screw-press off-gas enters the wet-scrubber train as its own inlet stre
 - Amount rule: equal transferred `captured_press_offgas` after documented duct losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -885,7 +889,7 @@ Final wastewater leaving foreground treatment is recorded separately from conden
 - Amount rule: meter discharged volume and retain concentration and load records for regulated parameters
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -913,7 +917,7 @@ Separated sludge from wastewater and wet-scrubber control leaves as a distinct s
 - Amount rule: weigh dispatched sludge and measure or document moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -935,7 +939,7 @@ VOC remaining after the wet-scrubber train is reported as a direct release and i
 - Amount rule: calculate outlet pollutant mass from measured standardised flow, concentration and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -953,16 +957,18 @@ VOC remaining after the wet-scrubber train is reported as a direct release and i
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `receiving_size_reduction`; `sterilisation_dry_rendering`; `fat_separation_pressing`; `meal_finishing_storage` | raw material, intermediates, MBM and rendered fat | scale, flowmeter, tank and stock records | timestamp; lot; stream; gross; tare; net mass; moisture; opening stock; closing stock; recycle | calibrated scales/meters plus reconciled stock change | kg; kg dry matter | each load/lot; daily reconciliation | complete representative reporting period declared and justified by the dataset producer | all equipment and storage serving the declared route | sum accepted mass by stream, adjust stock change and internal recycle once, then normalise to released MBM | calibration, lot traceability, stock reconciliation and signed mass-balance review |
-| `cp_energy` | all processes | electricity and purchased steam | meter, invoice, condensate and runtime records | meter id; opening; closing; unit; steam pressure; steam temperature; condensate return; equipment power; runtime | dedicated meters preferred; documented allocation only for shared meters | kWh; MJ; kg steam | continuous/daily meter; monthly invoice | same period as mass records | all route equipment; shared services disclosed | convert with documented factors, preserve carrier separation, subtract exports, normalise to released MBM | meter calibration, invoice reconciliation and conversion worksheet |
-| `cp_water_wastewater` | `sterilisation_dry_rendering`; `odor_wastewater_control` | supplied water, condensate and wastewater | flowmeter, tank and laboratory records | stream; volume; mass; density; COD; BOD; total suspended solids; nitrogen; phosphorus; discharge destination | separate meters and representative laboratory sampling | kg; m3; kg pollutant | continuous/daily volume; sampling at permit or campaign frequency | same period as production | all route water inlets, internal transfers and discharge points | keep streams separate, calculate pollutant load as concentration × volume, normalise to released MBM | meter calibration, chain of custody, method and detection-limit record |
-| `cp_air_emissions` | all processes | VOC, particulate and controlled off-gas | source test, continuous/periodic monitor, duct flow, permit and runtime records | source id; pollutant; concentration; standardised flow; temperature; moisture; capture efficiency; control efficiency; operating hours | direct source test preferred; otherwise documented regulatory calculation | kg pollutant; Nm3 gas | each test and operating-period calculation | representative operating states across reporting period | every declared source and control-device inlet/outlet | concentration × standardised flow × time, adjusted only by measured capture/control efficiency, normalised to released MBM | test report, calibration, operating log and uncertainty statement |
-| `cp_waste` | all processes | rejects, fines, off-spec meal and sludge | waste ticket, scale, tank and treatment records | date; waste class; gross; tare; net mass; moisture; destination; treatment; internal recycle | weigh each shipment or calibrated tank drawdown | kg as received; kg dry matter | each shipment; monthly reconciliation | same period as production | all route waste points | sum by atomic waste stream and destination, subtract documented internal recycle once, normalise to released MBM | signed ticket, receiver, treatment code and moisture evidence |
-| `cp_control_chemicals` | `odor_wastewater_control` | sodium hypochlorite | invoice, tank inventory and dosing records | product; active concentration; opening stock; purchases; closing stock; dosing meter | stock balance reconciled to dosing meter | kg solution; kg active substance | batch/monthly | same period as production | all route scrubbers | opening + purchases − closing, report solution and active mass, normalise to released MBM | supplier specification, invoice and dosing calibration |
+| `cp_material_mass` | `receiving_size_reduction`; `sterilisation_dry_rendering`; `fat_separation_pressing`; `meal_finishing_storage` | raw material, intermediates, MBM and rendered fat | scale, flowmeter, tank and stock records | timestamp; lot; stream; gross; tare; net mass; moisture; opening stock; closing stock; recycle | calibrated scales/meters plus reconciled stock change. sum accepted mass by stream, adjust stock change and internal recycle once, then normalise to released MBM | kg; kg dry matter | each load/lot; daily reconciliation | complete representative reporting period declared and justified by the dataset producer | all equipment and storage serving the declared route | per 1 kg reference flow | calibration, lot traceability, stock reconciliation and signed mass-balance review |
+| `cp_energy` | all processes | electricity and purchased steam | meter, invoice, condensate and runtime records | meter id; opening; closing; unit; steam pressure; steam temperature; condensate return; equipment power; runtime | dedicated meters preferred; documented allocation only for shared meters. convert with documented factors, preserve carrier separation, subtract exports, normalise to released MBM | kWh; MJ; kg steam | continuous/daily meter; monthly invoice | same period as mass records | all route equipment; shared services disclosed | per 1 kg reference flow | meter calibration, invoice reconciliation and conversion worksheet |
+| `cp_water_wastewater` | `sterilisation_dry_rendering`; `odor_wastewater_control` | supplied water, condensate and wastewater | flowmeter, tank and laboratory records | stream; volume; mass; density; COD; BOD; total suspended solids; nitrogen; phosphorus; discharge destination | separate meters and representative laboratory sampling. keep streams separate, calculate pollutant load as concentration × volume, normalise to released MBM | kg; m3; kg pollutant | continuous/daily volume; sampling at permit or campaign frequency | same period as production | all route water inlets, internal transfers and discharge points | per 1 kg reference flow | meter calibration, chain of custody, method and detection-limit record |
+| `cp_air_emissions` | all processes | VOC, particulate and controlled off-gas | source test, continuous/periodic monitor, duct flow, permit and runtime records | source id; pollutant; concentration; standardised flow; temperature; moisture; capture efficiency; control efficiency; operating hours | direct source test preferred; otherwise documented regulatory calculation. concentration × standardised flow × time, adjusted only by measured capture/control efficiency, normalised to released MBM | kg pollutant; Nm3 gas | each test and operating-period calculation | representative operating states across reporting period | every declared source and control-device inlet/outlet | per 1 kg reference flow | test report, calibration, operating log and uncertainty statement |
+| `cp_waste` | all processes | rejects, fines, off-spec meal and sludge | waste ticket, scale, tank and treatment records | date; waste class; gross; tare; net mass; moisture; destination; treatment; internal recycle | weigh each shipment or calibrated tank drawdown. sum by atomic waste stream and destination, subtract documented internal recycle once, normalise to released MBM | kg as received; kg dry matter | each shipment; monthly reconciliation | same period as production | all route waste points | per 1 kg reference flow | signed ticket, receiver, treatment code and moisture evidence |
+| `cp_control_chemicals` | `odor_wastewater_control` | sodium hypochlorite | invoice, tank inventory and dosing records | product; active concentration; opening stock; purchases; closing stock; dosing meter | stock balance reconciled to dosing meter. opening + purchases − closing, report solution and active mass, normalise to released MBM | kg solution; kg active substance | batch/monthly | same period as production | all route scrubbers | per 1 kg reference flow | supplier specification, invoice and dosing calibration |
 | `cp_method1_ccp` | `receiving_size_reduction`; `sterilisation_dry_rendering` | particle size, time, core temperature and absolute pressure | daily size check and sterilisation batch/continuous control records | timestamp; line; maximum particle size; core temperature; residence time; absolute pressure; alarm; deviation; disposition | validated instruments with uninterrupted electronic record and daily crusher check | mm; °C; min; bar absolute | continuous for sterilisation; daily for size reduction | every production campaign represented | complete declared route | flag any interval below the declared minimum; segregate affected output until disposition is documented | calibration, validation, alarm history, deviation investigation and release approval |
 | `cp_product_release` | `meal_finishing_storage` | released MBM quality and reference mass | lot scale and laboratory certificate | lot; species mix; category; moisture; crude protein; crude fat; ash; particle size; release decision; legal use restriction | representative sampling and laboratory method declared by dataset producer | kg; mass %; mm | each released lot | all released lots in reporting period | all MBM silos serving route | mass-weight lot results and report distribution; reference quantity remains as-produced mass | sampling plan, method, laboratory QA/QC and authorised release |
 | `cp_allocation` | `fat_separation_pressing`; shared services | MBM/fat allocation | dispatch, invoice, cost and production records | product; saleable mass; net revenue; price period; currency; shared exchange; allocation factor | reconcile annual mass and positive net revenue to audited records | kg; currency; fraction | monthly, aggregated annually | same period as inventory | declared plant and route | apply subdivision first; otherwise calculate selected and sensitivity factors from co-period output data | audited reconciliation, price source, formula and factor sum check |

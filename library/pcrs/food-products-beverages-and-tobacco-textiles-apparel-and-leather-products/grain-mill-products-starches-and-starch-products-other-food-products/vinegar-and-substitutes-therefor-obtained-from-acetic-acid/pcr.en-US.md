@@ -37,11 +37,15 @@ The PCR excludes industrial acetic acid sold as a chemical, acetate salts and bu
 | How much | 1 kg net product |
 | How well | Conforming to the declared product identity, route, acid-strength specification, physical form, market or jurisdictional specification, and packaging state |
 | How long or cycle | One production batch or reporting-period output delivered at the declared plant gate; use and storage duration are outside this reference function |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the declared finished product. The category-labelled representative flow is used only for finished liquid vinegar when no more specific real flow is available. |
+| reference_flow_link | `finished_bulk_vinegar` |
+
+Bulk vinegar uses `finished_bulk_vinegar` and bulk substitute uses `finished_bulk_acetic_acid_substitute`. If packaged, use `packaged_finished_vinegar` or `packaged_finished_substitute` respectively, excluding packaging.
+
+Keep the flow identity of the selected output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Vinegar and substitutes therefor obtained from acetic acid `20393649-bcc3-43f0-a2df-1a99c0005e29` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +53,8 @@ The PCR excludes industrial acetic acid sold as a chemical, acetate salts and bu
 | Required qualifiers | specific product name and form; fermentation vinegar or acetic-acid-substitute route; agricultural substrate or acetic-acid origin; acid strength and test basis; physical state; bulk or packaged state; geography and market specification; production technology; aging and thermal treatment when applicable; selected product-flow UUID and reason for any replacement |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the declared finished product. The category-labelled representative flow is used only for finished liquid vinegar when no more specific real flow is available.
 
 ## 4. Measurement and Unit Rules
 
@@ -103,6 +109,8 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record Grape must as one independently quantified exchange.
 
+Source basis — per kg prepared substrate output.
+
 - Selected flow: Grape must
 - UUID status: unresolved - Rejected a combined wine/grape-must category candidate that did not establish grape-must identity and reference property.
 - Applicability: Include only for a grape-must route; omit when wine, cider, ethanol, sugar, rice, or wheat is the recorded feedstock.
@@ -110,8 +118,8 @@ Record Grape must as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -127,8 +135,8 @@ Record Wine as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -144,8 +152,8 @@ Record Cider as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -161,8 +169,8 @@ Record Food-grade ethanol of agricultural origin as one independently quantified
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -178,8 +186,8 @@ Record Soft white sugar as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -195,8 +203,8 @@ Record Rice as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -212,8 +220,8 @@ Record Food-grade wheat grain as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -229,8 +237,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -246,8 +254,8 @@ Record Amylase, medium-temperature as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -263,8 +271,8 @@ Record Glucoamylase, 1500 U/g as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -280,8 +288,8 @@ Record Food-grade pectinase as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -297,8 +305,8 @@ Record Diammonium phosphate, purity above 99.5% as one independently quantified 
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -322,8 +330,8 @@ Record Prepared fermentable agricultural substrate as one independently quantifi
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `mas-et-al-2014-wine-vinegar`
@@ -341,8 +349,8 @@ Record Rejected agricultural feedstock separately by measured quantity and desti
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -358,8 +366,8 @@ Record Fruit pomace separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -375,8 +383,8 @@ Record Spent grain separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -392,8 +400,8 @@ Record Food-feedstock preparation wastewater separately by measured quantity and
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared substrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -410,6 +418,8 @@ Record Food-feedstock preparation wastewater separately by measured quantity and
 
 Record Prepared fermentable agricultural substrate as one independently quantified exchange.
 
+Source basis — per kg alcoholic liquid output.
+
 - Selected flow: Prepared fermentable agricultural substrate
 - UUID status: unresolved - No exact internal-intermediate flow identity was found.
 - Applicability: Required only when alcoholic fermentation is performed on site; omit for purchased-alcohol or purchased-wine routes.
@@ -417,8 +427,8 @@ Record Prepared fermentable agricultural substrate as one independently quantifi
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -434,8 +444,8 @@ Record Saccharomyces cerevisiae fermentation yeast as one independently quantifi
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -451,8 +461,8 @@ Record Diammonium phosphate, purity above 99.5% as one independently quantified 
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -468,8 +478,8 @@ Record Alternating current, below 1 kV, grid consumption mix as one independentl
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -485,8 +495,8 @@ Record Alternating current, 1-35 kV, grid consumption mix as one independently q
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -502,8 +512,8 @@ Record Alternating current, above 35 kV, grid consumption mix as one independent
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -519,8 +529,8 @@ Record Alternating current, on-site photovoltaic supply as one independently qua
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -536,8 +546,8 @@ Record Steam, 11.0 MPaG as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -553,8 +563,8 @@ Record Hot water, 80 °C as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -570,8 +580,8 @@ Record Natural gas in the gaseous state as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -587,8 +597,8 @@ Record Liquefied petroleum gas as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -604,8 +614,8 @@ Record Diesel oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -621,8 +631,8 @@ Record Heavy oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -638,8 +648,8 @@ Record Biogas, 50-80% methane as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -655,8 +665,8 @@ Record Compressed air as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -672,8 +682,8 @@ Record Refrigerant, R134a as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -689,8 +699,8 @@ Record Refrigerant, R717 ammonia as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -706,8 +716,8 @@ Record Refrigerant, R744 carbon dioxide as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -723,8 +733,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -740,8 +750,8 @@ Record Groundwater for process use as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -757,8 +767,8 @@ Record Cooling water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -774,8 +784,8 @@ Record Deionised water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -791,8 +801,8 @@ Record Process Water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -816,8 +826,8 @@ Record Alcoholic liquid for acetification as one independently quantified exchan
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -835,8 +845,8 @@ Record Wine lees separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -852,8 +862,8 @@ Record Spent yeast biomass separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -869,8 +879,8 @@ Record Rejected alcoholic fermentation liquid separately by measured quantity an
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -886,8 +896,8 @@ Record Alcoholic-fermentation wastewater separately by measured quantity and des
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -905,8 +915,8 @@ Record Carbon dioxide, biogenic, to air unspecified only as the named elementary
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `spain-rd-661-2012-consolidated-2026`
@@ -922,8 +932,8 @@ Record Ethanol, to air unspecified only as the named elementary exchange and dec
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg alcoholic liquid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `mas-et-al-2014-wine-vinegar`
@@ -938,6 +948,8 @@ Record Ethanol, to air unspecified only as the named elementary exchange and dec
 
 Record Alcoholic liquid for acetification as one independently quantified exchange.
 
+Source basis — per kg raw fermentation vinegar output.
+
 - Selected flow: Alcoholic liquid for acetification
 - UUID status: unresolved - No exact internal alcoholic-intermediate flow identity was found.
 - Applicability: Required for the fermentation-vinegar route; omit for the acetic-acid-substitute route.
@@ -945,8 +957,8 @@ Record Alcoholic liquid for acetification as one independently quantified exchan
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -962,8 +974,8 @@ Record Mother vinegar culture as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -979,8 +991,8 @@ Record Acetic acid bacteria culture as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -996,8 +1008,8 @@ Record Diammonium phosphate, purity above 99.5% as one independently quantified 
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -1013,8 +1025,8 @@ Record Industrial oxygen as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `mas-et-al-2014-wine-vinegar`
@@ -1030,8 +1042,8 @@ Record Alternating current, below 1 kV, grid consumption mix as one independentl
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1047,8 +1059,8 @@ Record Alternating current, 1-35 kV, grid consumption mix as one independently q
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1064,8 +1076,8 @@ Record Alternating current, above 35 kV, grid consumption mix as one independent
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1081,8 +1093,8 @@ Record Alternating current, on-site photovoltaic supply as one independently qua
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1098,8 +1110,8 @@ Record Steam, 11.0 MPaG as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1115,8 +1127,8 @@ Record Hot water, 80 °C as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1132,8 +1144,8 @@ Record Natural gas in the gaseous state as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1149,8 +1161,8 @@ Record Liquefied petroleum gas as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1166,8 +1178,8 @@ Record Diesel oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1183,8 +1195,8 @@ Record Heavy oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1200,8 +1212,8 @@ Record Biogas, 50-80% methane as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1217,8 +1229,8 @@ Record Compressed air as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1234,8 +1246,8 @@ Record Refrigerant, R134a as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1251,8 +1263,8 @@ Record Refrigerant, R717 ammonia as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1268,8 +1280,8 @@ Record Refrigerant, R744 carbon dioxide as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1285,8 +1297,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1302,8 +1314,8 @@ Record Groundwater for process use as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1319,8 +1331,8 @@ Record Cooling water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1336,8 +1348,8 @@ Record Deionised water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1353,8 +1365,8 @@ Record Process Water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1374,8 +1386,8 @@ Record Oxygen, resource from air as one independently quantified exchange.
 - Amount rule: Calculated from collected aeration and composition records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_operation`
 - Sources: `mas-et-al-2014-wine-vinegar`
@@ -1395,8 +1407,8 @@ Record Raw fermentation vinegar as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `mas-et-al-2014-wine-vinegar`; `jrc-fdm-bref-2019`
@@ -1414,8 +1426,8 @@ Record Spent acetic acid bacteria biomass separately by measured quantity and de
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -1431,8 +1443,8 @@ Record Acetification sludge separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -1448,8 +1460,8 @@ Record Rejected fermentation vinegar separately by measured quantity and destina
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -1465,8 +1477,8 @@ Record Vinegar-acetification wastewater separately by measured quantity and dest
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -1484,8 +1496,8 @@ Record Ethanol, to air unspecified only as the named elementary exchange and dec
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `mas-et-al-2014-wine-vinegar`
@@ -1501,8 +1513,8 @@ Record Acetic acid, to air unspecified only as the named elementary exchange and
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw fermentation vinegar output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `mas-et-al-2014-wine-vinegar`
@@ -1517,6 +1529,8 @@ Record Acetic acid, to air unspecified only as the named elementary exchange and
 
 Record Food-grade acetic acid, 98% as one independently quantified exchange.
 
+Source basis — per kg raw formulated substitute output.
+
 - Selected flow: Food-grade acetic acid, 98%
 - UUID status: unresolved - Rejected industrial-grade, textile-use, and unspecified 98% acetic-acid candidates that did not establish food grade.
 - Applicability: Required for the acetic-acid-substitute route; omit for the fermentation-vinegar route.
@@ -1524,8 +1538,8 @@ Record Food-grade acetic acid, 98% as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1541,8 +1555,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1558,8 +1572,8 @@ Record Salt, food-grade as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1575,8 +1589,8 @@ Record Food-grade caramel colour as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1592,8 +1606,8 @@ Record Citric Acid as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1609,8 +1623,8 @@ Record Alternating current, below 1 kV, grid consumption mix as one independentl
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1626,8 +1640,8 @@ Record Alternating current, 1-35 kV, grid consumption mix as one independently q
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1643,8 +1657,8 @@ Record Alternating current, above 35 kV, grid consumption mix as one independent
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1660,8 +1674,8 @@ Record Alternating current, on-site photovoltaic supply as one independently qua
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1677,8 +1691,8 @@ Record Steam, 11.0 MPaG as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1694,8 +1708,8 @@ Record Hot water, 80 °C as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1711,8 +1725,8 @@ Record Natural gas in the gaseous state as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1728,8 +1742,8 @@ Record Liquefied petroleum gas as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1745,8 +1759,8 @@ Record Diesel oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1762,8 +1776,8 @@ Record Heavy oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1779,8 +1793,8 @@ Record Biogas, 50-80% methane as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1796,8 +1810,8 @@ Record Compressed air as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1813,8 +1827,8 @@ Record Refrigerant, R134a as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1830,8 +1844,8 @@ Record Refrigerant, R717 ammonia as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1847,8 +1861,8 @@ Record Refrigerant, R744 carbon dioxide as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1864,8 +1878,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1881,8 +1895,8 @@ Record Groundwater for process use as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1898,8 +1912,8 @@ Record Cooling water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1915,8 +1929,8 @@ Record Deionised water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1932,8 +1946,8 @@ Record Process Water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -1957,8 +1971,8 @@ Record Raw edible acetic-acid vinegar substitute as one independently quantified
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `eu-commission-2016-263`; `us-fda-cpg-562-100`; `jrc-fdm-bref-2019`
@@ -1976,8 +1990,8 @@ Record Rejected edible acetic-acid vinegar substitute separately by measured qua
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -1993,8 +2007,8 @@ Record Dilute acetic acid spill waste separately by measured quantity and destin
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2010,8 +2024,8 @@ Record Acetic-acid-formulation wastewater separately by measured quantity and de
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw formulated substitute output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2028,6 +2042,8 @@ Record Acetic-acid-formulation wastewater separately by measured quantity and de
 
 Record Raw fermentation vinegar as one independently quantified exchange.
 
+Source basis — per kg finished bulk product.
+
 - Selected flow: Raw fermentation vinegar
 - UUID status: unresolved - No exact raw-fermentation-vinegar flow was found.
 - Applicability: Required only for the fermentation-vinegar route; mutually exclusive with the raw substitute input for one product batch.
@@ -2035,8 +2051,8 @@ Record Raw fermentation vinegar as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2052,8 +2068,8 @@ Record Raw edible acetic-acid vinegar substitute as one independently quantified
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2069,8 +2085,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2086,8 +2102,8 @@ Record Citric Acid as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2103,8 +2119,8 @@ Record Salt, food-grade as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2120,8 +2136,8 @@ Record Bentonite, wine clarification grade as one independently quantified excha
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2137,8 +2153,8 @@ Record Diatomaceous earth filter aid as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2154,8 +2170,8 @@ Record Gelatin, purity above 99.5% as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2171,8 +2187,8 @@ Record Polyvinylpolypyrrolidone, beverage grade as one independently quantified 
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2188,8 +2204,8 @@ Record Sodium hydroxide, 95-98% as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2205,8 +2221,8 @@ Record Nitric acid, 50% aqueous solution as one independently quantified exchang
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2222,8 +2238,8 @@ Record Peracetic acid disinfectant as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
 - Sources: `spain-rd-661-2012-consolidated-2026`; `jrc-fdm-bref-2019`
@@ -2239,8 +2255,8 @@ Record Alternating current, below 1 kV, grid consumption mix as one independentl
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2256,8 +2272,8 @@ Record Alternating current, 1-35 kV, grid consumption mix as one independently q
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2273,8 +2289,8 @@ Record Alternating current, above 35 kV, grid consumption mix as one independent
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2290,8 +2306,8 @@ Record Alternating current, on-site photovoltaic supply as one independently qua
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2307,8 +2323,8 @@ Record Steam, 11.0 MPaG as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2324,8 +2340,8 @@ Record Hot water, 80 °C as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2341,8 +2357,8 @@ Record Natural gas in the gaseous state as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2358,8 +2374,8 @@ Record Liquefied petroleum gas as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2375,8 +2391,8 @@ Record Diesel oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2392,8 +2408,8 @@ Record Heavy oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2409,8 +2425,8 @@ Record Biogas, 50-80% methane as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2426,8 +2442,8 @@ Record Compressed air as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2443,8 +2459,8 @@ Record Refrigerant, R134a as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2460,8 +2476,8 @@ Record Refrigerant, R717 ammonia as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2477,8 +2493,8 @@ Record Refrigerant, R744 carbon dioxide as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2494,8 +2510,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2511,8 +2527,8 @@ Record Groundwater for process use as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2528,8 +2544,8 @@ Record Cooling water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2545,8 +2561,8 @@ Record Deionised water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2562,8 +2578,8 @@ Record Process Water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -2580,14 +2596,18 @@ Record Process Water as one independently quantified exchange.
 
 Record Vinegar and substitutes therefor obtained from acetic acid as one independently quantified exchange.
 
+Measurement basis — Measured net released mass at the declared plant gate.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Vinegar and substitutes therefor obtained from acetic acid `20393649-bcc3-43f0-a2df-1a99c0005e29`
 - UUID status: verified at state_code 100: Product flow; reference property matches Mass
 - Applicability: Required only for the representative finished-liquid vinegar route; mutually exclusive with the finished substitute output for one batch.
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net released mass at the declared plant gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg declared finished bulk product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_output`
@@ -2604,7 +2624,7 @@ Record Finished edible acetic-acid vinegar substitute as one independently quant
 - Amount rule: Measured net released mass at the declared plant gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg declared finished bulk product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_output`
@@ -2623,8 +2643,8 @@ Record Spent diatomaceous earth filter aid separately by measured quantity and d
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2640,8 +2660,8 @@ Record Vinegar clarification sludge separately by measured quantity and destinat
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2657,8 +2677,8 @@ Record Spent food-grade filter media separately by measured quantity and destina
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2674,8 +2694,8 @@ Record Rejected finished fermentation vinegar separately by measured quantity an
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2691,8 +2711,8 @@ Record Rejected finished acetic-acid vinegar substitute separately by measured q
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2708,8 +2728,8 @@ Record Vinegar-finishing wastewater separately by measured quantity and destinat
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2727,8 +2747,8 @@ Record Acetic acid, to air unspecified only as the named elementary exchange and
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2744,8 +2764,8 @@ Record Carbon dioxide, fossil, to air unspecified only as the named elementary e
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2761,8 +2781,8 @@ Record Carbon monoxide, fossil, to air unspecified only as the named elementary 
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2778,8 +2798,8 @@ Record Nitrogen monoxide, to non-urban air or high stacks only as the named elem
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2795,8 +2815,8 @@ Record Sulfur oxides, to air unspecified only as the named elementary exchange a
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2812,8 +2832,8 @@ Record Particles, PM2.5, to air unspecified only as the named elementary exchang
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2829,8 +2849,8 @@ Record HFC-134a, to air unspecified only as the named elementary exchange and de
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2846,8 +2866,8 @@ Record Ammonia, to air unspecified only as the named elementary exchange and dec
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2863,8 +2883,8 @@ Record Methane, fossil, to air unspecified only as the named elementary exchange
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2880,8 +2900,8 @@ Record Chemical Oxygen Demand, to water unspecified only as the named elementary
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2897,8 +2917,8 @@ Record Biological oxygen demand, to fresh water only as the named elementary exc
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2914,8 +2934,8 @@ Record Nitrogen, total excluding N2, to fresh water only as the named elementary
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2931,8 +2951,8 @@ Record Phosphorus, total, to fresh water only as the named elementary exchange a
 - Amount rule: Measured release or documented calculation from collected operating, discharge, or composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg finished bulk product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `jrc-fdm-bref-2019`
@@ -2954,7 +2974,7 @@ Record Vinegar and substitutes therefor obtained from acetic acid as one indepen
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -2971,7 +2991,7 @@ Record Finished edible acetic-acid vinegar substitute as one independently quant
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -2981,6 +3001,8 @@ Record Finished edible acetic-acid vinegar substitute as one independently quant
 
 Record Glass bottle for food liquids as one independently quantified exchange.
 
+Source basis — per kg net packaged product.
+
 - Selected flow: Glass bottle for food liquids
 - UUID status: unresolved - Rejected plate-glass and glass-jar candidates because neither established a bottle for food liquids.
 - Applicability: Include only when a glass bottle leaves with the declared product; omit for plastic-container routes.
@@ -2988,8 +3010,8 @@ Record Glass bottle for food liquids as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3005,8 +3027,8 @@ Record PET bottle for food liquids as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3022,8 +3044,8 @@ Record HDPE bottle for food liquids as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3039,8 +3061,8 @@ Record Plastic packaging closure cap as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3056,8 +3078,8 @@ Record Aluminium screw cap closure as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3073,8 +3095,8 @@ Record Label, paper as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3090,8 +3112,8 @@ Record Corrugated cardboard, type C, E, or F as one independently quantified exc
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3107,8 +3129,8 @@ Record LDPE stretch film as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3124,8 +3146,8 @@ Record Pallets and load boards of wood as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3141,8 +3163,8 @@ Record Sodium hydroxide, 95-98% as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3158,8 +3180,8 @@ Record Nitric acid, 50% aqueous solution as one independently quantified exchang
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3175,8 +3197,8 @@ Record Peracetic acid disinfectant as one independently quantified exchange.
 - Amount rule: Metered, weighed, or batch-recorded quantity reconciled to purchasing, stock, transfer, or dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3192,8 +3214,8 @@ Record Alternating current, below 1 kV, grid consumption mix as one independentl
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3209,8 +3231,8 @@ Record Alternating current, 1-35 kV, grid consumption mix as one independently q
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3226,8 +3248,8 @@ Record Alternating current, above 35 kV, grid consumption mix as one independent
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3243,8 +3265,8 @@ Record Alternating current, on-site photovoltaic supply as one independently qua
 - Amount rule: Sub-metered electricity or documented calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3260,8 +3282,8 @@ Record Steam, 11.0 MPaG as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3277,8 +3299,8 @@ Record Hot water, 80 °C as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3294,8 +3316,8 @@ Record Natural gas in the gaseous state as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3311,8 +3333,8 @@ Record Liquefied petroleum gas as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3328,8 +3350,8 @@ Record Diesel oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3345,8 +3367,8 @@ Record Heavy oil as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3362,8 +3384,8 @@ Record Biogas, 50-80% methane as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3379,8 +3401,8 @@ Record Compressed air as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3396,8 +3418,8 @@ Record Refrigerant, R134a as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3413,8 +3435,8 @@ Record Refrigerant, R717 ammonia as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3430,8 +3452,8 @@ Record Refrigerant, R744 carbon dioxide as one independently quantified exchange
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3447,8 +3469,8 @@ Record Tap water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3464,8 +3486,8 @@ Record Groundwater for process use as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3481,8 +3503,8 @@ Record Cooling water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3498,8 +3520,8 @@ Record Deionised water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3515,8 +3537,8 @@ Record Process Water as one independently quantified exchange.
 - Amount rule: Sub-metered, invoiced, weighed, or documented allocated use reconciled to facility totals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `jrc-fdm-bref-2019`
@@ -3540,7 +3562,7 @@ Record Packaged finished liquid vinegar as one independently quantified exchange
 - Amount rule: Measured net filled product mass excluding packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_output`
@@ -3557,7 +3579,7 @@ Record Packaged edible acetic-acid vinegar substitute as one independently quant
 - Amount rule: Measured net filled product mass excluding packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_output`
@@ -3576,8 +3598,8 @@ Record Waste glass bottles from filling separately by measured quantity and dest
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3593,8 +3615,8 @@ Record Waste PET bottles separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3610,8 +3632,8 @@ Record Waste HDPE bottles separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3627,8 +3649,8 @@ Record Waste aluminium screw-cap closures separately by measured quantity and de
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3644,8 +3666,8 @@ Record Packaging waste, paper separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3661,8 +3683,8 @@ Record Packaging waste, cardboard separately by measured quantity and destinatio
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3678,8 +3700,8 @@ Record Waste LDPE stretch film separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3695,8 +3717,8 @@ Record Waste wooden pallets separately by measured quantity and destination.
 - Amount rule: Measured dispatch quantity or documented mass-balance result; keep destination-specific records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `jrc-fdm-bref-2019`
@@ -3718,13 +3740,13 @@ Record Waste wooden pallets separately by measured quantity and destination.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_product_identity_output` | `finishing`; `packaging` | finished product identity and output | release, laboratory, and dispatch records | product name; route; substrate or acetic-acid origin; acid strength; method; physical form; treatment; packaging state; flow UUID; batch; net mass; density if used | Reconcile quality release and calibrated mass records; document why the selected flow is exact or a disclosed proxy | kg plus declared quality units | each batch, aggregated monthly or annually | representative continuous 12-month period or all batches in the declared shorter campaign | every included site and line | sum released net mass by product and route; no cross-route averaging before separate results are available | calibration, laboratory method, batch release, flow-selection record, dispatch reconciliation |
-| `cp_material_inputs` | all material-consuming processes | feedstocks, acetic acid, water, cultures, ingredients, auxiliaries, and internal transfers | receiving, inventory, recipe, meter, and transfer records | material identity; supplier; flow UUID; batch; route; quantity; unit; concentration; density; opening stock; receipts; closing stock; returns; internal transfer | Reconcile purchasing and stock movement with batch issues; separate internal recirculation from external inputs | kg or declared native unit with conversion evidence | each receipt and batch | same period as product output | every included site and route | consumption equals opening stock plus receipts minus closing stock, returns, and documented transfers; normalize after route separation | supplier specification, scale or meter calibration, stock reconciliation, batch sheet |
-| `cp_energy_utilities` | all processes | electricity, fuels, steam, cooling, water, and cleaning utilities | sub-meter, invoice, and operating records | meter id; carrier; opening and closing reading; quantity; unit; process or line; operating hours; allocation driver | Prefer process sub-meters; otherwise allocate facility totals using a documented physical driver and reconcile to invoices | declared energy or mass unit | continuous or per batch; aggregate monthly | same period as product output | every included site | subtract excluded uses, assign direct meters, allocate residual documented totals, then normalize to the applicable process output | meter calibration, invoice reconciliation, allocation worksheet |
-| `cp_process_operation` | `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation`; `finishing` | route and operating state | batch log and control-system record | route; equipment; start and end time; input and output batch; technology; aeration or mixing basis; temperature; aging duration; filtration; thermal treatment; rework | Capture contemporaneous batch and control-system records; link all internal intermediate transfers | declared operating units | each batch | all batches in reporting period | every included line | retain batch-level route identity; aggregate only like products and technologies | signed batch record, control-system export, deviation log |
-| `cp_process_outputs` | `feedstock_preparation`; `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation` | internal intermediate outputs | calibrated vessel, scale, and transfer records | intermediate identity; batch; mass or volume; density; concentration; sender; receiver; losses | Reconcile sender and receiver transfer records and use measured density for volume conversion | kg | each transfer | all transfers in reporting period | every included site | sum reconciled accepted transfers; keep route-specific intermediates separate | calibration, paired transfer records, mass-balance reconciliation |
-| `cp_waste_emissions` | all processes | wastes, wastewater, and direct emissions | waste tickets, wastewater meters and analyses, emission monitors, and calculation records | flow identity; state; quantity; unit; destination; treatment; fossil or biogenic basis; sampling and calculation method | Measure at source where possible; otherwise use a documented calculation from collected activity data without inventing factors | kg or declared emission unit | each shipment, discharge, sample, or batch; aggregate monthly | same period as product output | every included site and discharge point | sum by flow and destination; keep measured and calculated results separate before normalization | manifests, laboratory reports, meter calibration, formula and input trace |
-| `cp_packaging_records` | `packaging` | packaging materials, packed product, and scrap | bill of materials, issue, count, fill-weight, and reject records | packaging material; supplier; flow UUID; item mass; units issued; units packed; rejects; net fill mass | Reconcile packaging issues and rejects to packed units; verify count-to-mass conversion with measured item mass | kg | each packaging run | all included runs in reporting period | every included packaging line | sum by packaging material; normalize to net product mass, not gross packed mass | packaging specification, sample weighing, fill-control and reject records |
+| `cp_product_identity_output` | `finishing`; `packaging` | finished product identity and output | release, laboratory, and dispatch records | product name; route; substrate or acetic-acid origin; acid strength; method; physical form; treatment; packaging state; flow UUID; batch; net mass; density if used | Reconcile quality release and calibrated mass records; document why the selected flow is exact or a disclosed proxy. sum released net mass by product and route; no cross-route averaging before separate results are available | kg plus declared quality units | each batch, aggregated monthly or annually | representative continuous 12-month period or all batches in the declared shorter campaign | every included site and line | per 1 kg reference flow | calibration, laboratory method, batch release, flow-selection record, dispatch reconciliation |
+| `cp_material_inputs` | all material-consuming processes | feedstocks, acetic acid, water, cultures, ingredients, auxiliaries, and internal transfers | receiving, inventory, recipe, meter, and transfer records | material identity; supplier; flow UUID; batch; route; quantity; unit; concentration; density; opening stock; receipts; closing stock; returns; internal transfer | Reconcile purchasing and stock movement with batch issues; separate internal recirculation from external inputs. consumption equals opening stock plus receipts minus closing stock, returns, and documented transfers; normalize after route separation | kg or declared native unit with conversion evidence | each receipt and batch | same period as product output | every included site and route | per 1 kg reference flow | supplier specification, scale or meter calibration, stock reconciliation, batch sheet |
+| `cp_energy_utilities` | all processes | electricity, fuels, steam, cooling, water, and cleaning utilities | sub-meter, invoice, and operating records | meter id; carrier; opening and closing reading; quantity; unit; process or line; operating hours; allocation driver | Prefer process sub-meters; otherwise allocate facility totals using a documented physical driver and reconcile to invoices. subtract excluded uses, assign direct meters, allocate residual documented totals, then normalize to the applicable process output | declared energy or mass unit | continuous or per batch; aggregate monthly | same period as product output | every included site | per 1 kg reference flow | meter calibration, invoice reconciliation, allocation worksheet |
+| `cp_process_operation` | `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation`; `finishing` | route and operating state | batch log and control-system record | route; equipment; start and end time; input and output batch; technology; aeration or mixing basis; temperature; aging duration; filtration; thermal treatment; rework | Capture contemporaneous batch and control-system records; link all internal intermediate transfers. retain batch-level route identity; aggregate only like products and technologies | declared operating units | each batch | all batches in reporting period | every included line | per 1 kg reference flow | signed batch record, control-system export, deviation log |
+| `cp_process_outputs` | `feedstock_preparation`; `alcoholic_fermentation`; `acetification`; `acetic_acid_formulation` | internal intermediate outputs | calibrated vessel, scale, and transfer records | intermediate identity; batch; mass or volume; density; concentration; sender; receiver; losses | Reconcile sender and receiver transfer records and use measured density for volume conversion. sum reconciled accepted transfers; keep route-specific intermediates separate | kg | each transfer | all transfers in reporting period | every included site | per 1 kg reference flow | calibration, paired transfer records, mass-balance reconciliation |
+| `cp_waste_emissions` | all processes | wastes, wastewater, and direct emissions | waste tickets, wastewater meters and analyses, emission monitors, and calculation records | flow identity; state; quantity; unit; destination; treatment; fossil or biogenic basis; sampling and calculation method | Measure at source where possible; otherwise use a documented calculation from collected activity data without inventing factors. sum by flow and destination; keep measured and calculated results separate before normalization | kg or declared emission unit | each shipment, discharge, sample, or batch; aggregate monthly | same period as product output | every included site and discharge point | per 1 kg reference flow | manifests, laboratory reports, meter calibration, formula and input trace |
+| `cp_packaging_records` | `packaging` | packaging materials, packed product, and scrap | bill of materials, issue, count, fill-weight, and reject records | packaging material; supplier; flow UUID; item mass; units issued; units packed; rejects; net fill mass | Reconcile packaging issues and rejects to packed units; verify count-to-mass conversion with measured item mass. sum by packaging material; normalize to net product mass, not gross packed mass | kg | each packaging run | all included runs in reporting period | every included packaging line | per 1 kg reference flow | packaging specification, sample weighing, fill-control and reject records |
 
 ### Calculation Rules
 
@@ -3734,6 +3756,8 @@ Record Waste wooden pallets separately by measured quantity and destination.
 | `calc_volume_to_mass` | any volume-based liquid record | mass = measured volume multiplied by product- or batch-specific measured density at the documented condition | volume; density; measurement temperature and method | kg liquid |  |
 | `calc_mass_reconciliation` | each foreground process | reconcile external inputs plus internal received transfers with product, internal sent transfers, waste, emissions, stock change, and documented measurement difference; investigate rather than force-close material differences | all measured mass inputs, outputs, transfers, stock changes, waste, and emissions | process mass-balance check and disclosed residual | `jrc-fdm-bref-2019` |
 | `calc_allocation` | shared processes | apply the documented hierarchy in Section 7 after direct assignment; retain the chosen driver and all numerator and denominator values | directly assigned records; co-product quantities; physical driver or economic data | allocated inventory by product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | For bulk release select `finished_bulk_vinegar` or `finished_bulk_acetic_acid_substitute`. For filled units use the net contents of `packaged_finished_vinegar` or `packaged_finished_substitute` respectively. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

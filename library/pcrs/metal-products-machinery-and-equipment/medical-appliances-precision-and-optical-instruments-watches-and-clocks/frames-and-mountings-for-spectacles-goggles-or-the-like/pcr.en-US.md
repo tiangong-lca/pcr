@@ -33,11 +33,11 @@ Finished spectacles, goggles, sunglasses, lenses, optical filters, eye protector
 | How much | 1 kg net mass of conforming frames and mountings at the manufacturing factory gate |
 | How well | Meets the declared purchaser specification and applicable frame requirements; prescription spectacle frames shall state whether conformity to ISO 12870:2024 or another named specification was assessed |
 | How long or cycle | Factory-gate delivery; service life is not part of this reference flow and shall be declared separately when downstream use is modelled |
-| reference_flow_link | The reference product output `finished_spectacle_frame` realizes the functional unit after normalization to its measured net mass |
+| reference_flow_link | `finished_spectacle_frame` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Frames and mountings for spectacles, goggles or the like `8b6b0bdd-aae1-44f1-a5f8-11a984c38cf1` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Finished spectacles, goggles, sunglasses, lenses, optical filters, eye protector
 | Required qualifiers | frame application; frame construction; principal material and grade; plastics-sheet or metal route; finish and coating system; lens-retention design; nominal size; unglazed market state; packed or unpacked mass convention; production site and geography; production period; applicable conformity specification |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference product output `finished_spectacle_frame` realizes the functional unit after normalization to its measured net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record sheet consumed by cutting, planing, milling, bowing, and side production 
 - Amount rule: measured consumed mass from purchase and stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -116,7 +118,7 @@ Record nickel-silver wire consumed by straightening, swaging, pressing, rim form
 - Amount rule: measured consumed mass from purchase and stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -131,7 +133,7 @@ Record the mass of miniature steel hinges installed in the product; do not subst
 - Amount rule: measured purchased mass allocated by installed count and batch-weighed unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_inputs`
@@ -146,7 +148,7 @@ Record steel screws installed to join frame fronts and sides or close rims.
 - Amount rule: measured purchased mass allocated by installed count and batch-weighed unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_inputs`
@@ -161,7 +163,7 @@ Record pumice powder issued to barrel or vibratory polishing when it crosses the
 - Amount rule: measured issued mass minus unused material returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_inputs`
@@ -176,7 +178,7 @@ Record water supplied to cleaning, polishing, and route-specific aqueous finishi
 - Amount rule: metered water crossing the production boundary, excluding domestic use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -191,7 +193,7 @@ Record purchased electrical energy for cutting, forming, polishing, cleaning, fi
 - Amount rule: metered line electricity plus causally allocated shared production electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -206,7 +208,7 @@ Record sodium hydroxide used to make up an alkaline cleaning bath when that chem
 - Amount rule: measured pure-product-equivalent mass added to the cleaning bath
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finish_inputs`
@@ -221,7 +223,7 @@ Record chromium trioxide added to a chromium-plating bath only when that finishi
 - Amount rule: measured pure-product-equivalent bath make-up and replenishment mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finish_inputs`
@@ -236,7 +238,7 @@ Record acrylic varnish consumed when the declared metal-frame finish uses this f
 - Amount rule: measured coating issued minus unused coating returned, with formulation and solids content retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_inputs`
@@ -251,7 +253,7 @@ Record corrugated board boxes allocated to the frames packed within the producti
 - Amount rule: measured box mass allocated by packed frame count or measured packed batch mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -273,12 +275,14 @@ No elementary flow is an input to the default frame-production process.
 
 Record conforming unglazed frames and mountings after inspection and packing, excluding final lenses and separately sold cases.
 
+Output measurement — normalize measured conforming net product mass to 1 kg.
+
 - Selected flow: Frames and mountings for spectacles, goggles or the like `8b6b0bdd-aae1-44f1-a5f8-11a984c38cf1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: normalize measured conforming net product mass to 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_rejects`
@@ -295,7 +299,7 @@ Record segregated cellulose acetate sheet pieces removed during planing, cutting
 - Amount rule: measured mass transferred to reuse, recycling, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -310,7 +314,7 @@ Record segregated clean nickel-silver wire, rim, bridge, and side scrap from cut
 - Amount rule: measured mass transferred to internal reuse, recycling, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -325,7 +329,7 @@ Record spent polishing media removed from barrel or vibratory finishing as one s
 - Amount rule: measured mass transferred from the polishing operation to treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -340,7 +344,7 @@ Record a separately managed aqueous waste containing chromium from bath replacem
 - Amount rule: measured transfer mass or measured volume converted with contemporaneous waste density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_outputs`
@@ -355,7 +359,7 @@ Record spent sodium-hydroxide cleaning bath removed as a separately managed alka
 - Amount rule: measured transfer mass or measured volume converted with contemporaneous waste density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_outputs`
@@ -370,7 +374,7 @@ Record complete frames rejected after inspection and not returned to production;
 - Amount rule: measured mass of final rejects transferred to reuse, recycling, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_rejects`
@@ -387,7 +391,7 @@ Record direct NMVOC released to unspecified air from the declared varnish applic
 - Amount rule: measured emission or documented solvent mass balance minus captured and transferred solvent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -402,7 +406,7 @@ Record direct PM0.2-PM2.5 released to unspecified air from grinding, polishing, 
 - Amount rule: measured concentration multiplied by normalized dry gas volume for the corresponding production period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming frame output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -419,18 +423,20 @@ Record direct PM0.2-PM2.5 released to unspecified air from grinding, polishing, 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `frame_production` | principal frame materials | purchase, stock, and return records | material_id; grade; supplier; receipts_mass; opening_stock; closing_stock; returns_mass; route | reconcile traceable stock records with calibrated scale readings | kg | each lot and monthly reconciliation | same period as product output | all in-scope lines at the declared site | receipts plus opening stock minus closing stock, returns, and transfers | purchase documents; stock ledger; scale calibration; material specification |
-| `cp_component_inputs` | `frame_production` | hinges and screws | bill of materials, issue records, and batch-weighing records | component_id; material; installed_count; issued_count; returned_count; sample_count; sample_mass | count installed components and convert with representative batch mass | count and kg | each model or lot | same period as product output | all in-scope models | installed count multiplied by documented mean unit mass, reconciled to issues | bill of materials; count record; scale calibration; sampling record |
-| `cp_finish_inputs` | `frame_production` | polishing, cleaning, plating, and coating inputs | issue, return, bath make-up, and formulation records | product_id; formulation; concentration; issued_mass; returned_mass; make_up_mass; bath_id; route | weigh issued and returned product and reconcile bath additions | kg | each issue and bath addition | same period as product output | each in-scope finishing line | sum net issue or pure-product-equivalent addition by chemistry | stock ledger; batch ticket; supplier specification; scale calibration |
-| `cp_utilities` | `frame_production` | process water and electricity | meter and operating records | meter_id; opening_reading; closing_reading; native_unit; allocation_driver; domestic_exclusion | read calibrated line meters or allocate shared meters with a documented causal driver | kg water and native energy unit | at least monthly and at campaign boundaries | representative continuous period covering the output | all in-scope production and controls | meter difference minus documented exclusions, normalized to conforming output | meter calibration; readings; allocation worksheet; production log |
-| `cp_packaging` | `frame_production` | corrugated board boxes | packaging issue and packed-batch records | box_id; issued_count; returned_count; sample_count; sample_mass; packed_frame_count | reconcile issued boxes and batch-weigh representative boxes | count and kg | each packaging lot | same period as product output | packing operation | net used count multiplied by documented mean box mass and allocated to packed frames | issue record; weighing record; scale calibration; packing log |
-| `cp_output_and_rejects` | `frame_production` | conforming output and final rejects | production, inspection, and disposition records | model_id; gross_mass; excluded_lens_mass; excluded_case_mass; conforming_count; conforming_net_mass; reject_count; reject_mass; disposition | weigh conforming output and segregated final rejects after inspection | kg and count | each production lot | same period as inputs | all in-scope models and lines | sum conforming net mass and rejects separately; normalize inputs to conforming mass | inspection record; scale calibration; disposition record; applicable test report |
-| `cp_waste_outputs` | `frame_production` | segregated offcuts, scrap, polishing media, and liquid wastes | container, tank, manifest, and transfer records | waste_id; composition; source_operation; gross_mass; tare_mass; volume; density; destination; transfer_date | weigh containers or measure tank volume with contemporaneous density | kg; volume and density when converted | each transfer, at least monthly reconciliation | same period as product output | all in-scope waste collection points | net transfer mass by waste identity and destination | scale or tank calibration; density record; waste manifest; receiving record |
-| `cp_air_emissions` | `frame_production` | NMVOC and PM0.2-PM2.5 | stack or room-exhaust measurements and solvent balance | pollutant; concentration; dry_gas_volume; sampling_period; capture_mass; transferred_solvent_mass; production_mass | use site measurement for the matching compartment and size fraction; NMVOC may also use a complete solvent mass balance | kg and supporting concentration/volume units | each required test and production period | representative operating conditions in the declared period | each in-scope emission point | pollutant concentration times dry gas volume, or verified solvent balance, normalized to conforming output | laboratory report; instrument calibration; flow measurement; solvent reconciliation; control-device record |
+| `cp_material_inputs` | `frame_production` | principal frame materials | purchase, stock, and return records | material_id; grade; supplier; receipts_mass; opening_stock; closing_stock; returns_mass; route | reconcile traceable stock records with calibrated scale readings. receipts plus opening stock minus closing stock, returns, and transfers | kg | each lot and monthly reconciliation | same period as product output | all in-scope lines at the declared site | per 1 kg reference flow | purchase documents; stock ledger; scale calibration; material specification |
+| `cp_component_inputs` | `frame_production` | hinges and screws | bill of materials, issue records, and batch-weighing records | component_id; material; installed_count; issued_count; returned_count; sample_count; sample_mass | count installed components and convert with representative batch mass. installed count multiplied by documented mean unit mass, reconciled to issues | count and kg | each model or lot | same period as product output | all in-scope models | per 1 kg reference flow | bill of materials; count record; scale calibration; sampling record |
+| `cp_finish_inputs` | `frame_production` | polishing, cleaning, plating, and coating inputs | issue, return, bath make-up, and formulation records | product_id; formulation; concentration; issued_mass; returned_mass; make_up_mass; bath_id; route | weigh issued and returned product and reconcile bath additions. sum net issue or pure-product-equivalent addition by chemistry | kg | each issue and bath addition | same period as product output | each in-scope finishing line | per 1 kg reference flow | stock ledger; batch ticket; supplier specification; scale calibration |
+| `cp_utilities` | `frame_production` | process water and electricity | meter and operating records | meter_id; opening_reading; closing_reading; native_unit; allocation_driver; domestic_exclusion | read calibrated line meters or allocate shared meters with a documented causal driver. meter difference minus documented exclusions, normalized to conforming output | kg water and native energy unit | at least monthly and at campaign boundaries | representative continuous period covering the output | all in-scope production and controls | per 1 kg reference flow | meter calibration; readings; allocation worksheet; production log |
+| `cp_packaging` | `frame_production` | corrugated board boxes | packaging issue and packed-batch records | box_id; issued_count; returned_count; sample_count; sample_mass; packed_frame_count | reconcile issued boxes and batch-weigh representative boxes. net used count multiplied by documented mean box mass and allocated to packed frames | count and kg | each packaging lot | same period as product output | packing operation | per 1 kg reference flow | issue record; weighing record; scale calibration; packing log |
+| `cp_output_and_rejects` | `frame_production` | conforming output and final rejects | production, inspection, and disposition records | model_id; gross_mass; excluded_lens_mass; excluded_case_mass; conforming_count; conforming_net_mass; reject_count; reject_mass; disposition | weigh conforming output and segregated final rejects after inspection. sum conforming net mass and rejects separately; normalize inputs to conforming mass | kg and count | each production lot | same period as inputs | all in-scope models and lines | per 1 kg reference flow | inspection record; scale calibration; disposition record; applicable test report |
+| `cp_waste_outputs` | `frame_production` | segregated offcuts, scrap, polishing media, and liquid wastes | container, tank, manifest, and transfer records | waste_id; composition; source_operation; gross_mass; tare_mass; volume; density; destination; transfer_date | weigh containers or measure tank volume with contemporaneous density. net transfer mass by waste identity and destination | kg; volume and density when converted | each transfer, at least monthly reconciliation | same period as product output | all in-scope waste collection points | per 1 kg reference flow | scale or tank calibration; density record; waste manifest; receiving record |
+| `cp_air_emissions` | `frame_production` | NMVOC and PM0.2-PM2.5 | stack or room-exhaust measurements and solvent balance | pollutant; concentration; dry_gas_volume; sampling_period; capture_mass; transferred_solvent_mass; production_mass | use site measurement for the matching compartment and size fraction; NMVOC may also use a complete solvent mass balance. pollutant concentration times dry gas volume, or verified solvent balance, normalized to conforming output | kg and supporting concentration/volume units | each required test and production period | representative operating conditions in the declared period | each in-scope emission point | per 1 kg reference flow | laboratory report; instrument calibration; flow measurement; solvent reconciliation; control-device record |
 
 ### Calculation Rules
 

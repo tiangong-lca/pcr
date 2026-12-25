@@ -39,7 +39,7 @@ The record excludes photographic plates, film, paper and equipment; bulk unmixed
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable preparation |
+| Reference amount | 1 |
 | Reference product flow | Photographic developer solution `1ad173c7-fe76-44fa-9f02-9942dbe1bcbc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The record excludes photographic plates, film, paper and equipment; bulk unmixed
 | Required qualifiers | product family; formulation or recipe version; liquid or dry physical state; concentrate, ready-to-use, measured-portion or retail-ready state; active-ingredient identities and as-supplied concentrations; release specification; primary and secondary packaging; production geography; batch and reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The confirmed reference UUID is the representative developer solution; datasets for another covered product family must state that family explicitly and must not relabel the confirmed developer flow as another preparation.
+
+Quantity basis — 1 kg net saleable preparation
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Record water incorporated into liquid or wet-process preparations; exclude equip
 - Amount rule: batch-metered or recipe-issued water incorporated into the formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -120,7 +122,7 @@ Record electricity for dosing, agitation, pumping, temperature control, filtrati
 - Amount rule: metered electricity allocated to the formulation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -135,7 +137,7 @@ Include only for a formulation whose verified recipe contains hydroquinone; keep
 - Amount rule: as-supplied hydroquinone mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -150,7 +152,7 @@ Include only when sodium carbonate is an ingredient in the declared formulation.
 - Amount rule: as-supplied sodium carbonate mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -165,7 +167,7 @@ Include only when sodium hydroxide is an ingredient in the declared formulation;
 - Amount rule: as-supplied sodium hydroxide mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -180,7 +182,7 @@ Include only when sodium sulfite is an ingredient in the declared formulation; d
 - Amount rule: as-supplied sodium sulfite mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -195,7 +197,7 @@ Include only for fixer or bleach-fix formulations containing ammonium thiosulfat
 - Amount rule: as-supplied ammonium thiosulfate mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -210,7 +212,7 @@ Include only for stop-bath, fixer or other declared formulations containing acet
 - Amount rule: as-supplied acetic acid mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -225,7 +227,7 @@ Include only for a verified bleach or bleach-fix recipe containing ferric ammoni
 - Amount rule: as-supplied ferric ammonium EDTA mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -240,7 +242,7 @@ Include only when potassium bromide is present in the declared developer or rela
 - Amount rule: as-supplied potassium bromide mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -265,7 +267,7 @@ Record unreworked rejected product transferred to internal or external waste man
 - Amount rule: weighed unreworked off-specification preparation leaving the foreground production system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
@@ -282,7 +284,7 @@ Include only when dry charging, blending or milling produces measured PM0.2-PM2.
 - Amount rule: measured or control-device-calculated PM0.2-PM2.5 released to unspecified air
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -298,13 +300,15 @@ Include only when dry charging, blending or milling produces measured PM0.2-PM2.
 
 Record water incorporated into or used as process water for an onsite sensitizing-emulsion batch; cleaning water remains under `cl_process_water`.
 
+Source basis — per 1 kg released sensitizing emulsion.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: batch-metered process water attributable to onsite sensitizing-emulsion preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released sensitizing emulsion
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_records`
 - Sources:
@@ -313,13 +317,15 @@ Record water incorporated into or used as process water for an onsite sensitizin
 
 Record electricity for precipitation, agitation, temperature control, washing, ripening and sensitization when those operations occur onsite.
 
+Source basis — per 1 kg released sensitizing emulsion.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the onsite sensitizing-emulsion batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released sensitizing emulsion
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_records`
 - Sources:
@@ -328,13 +334,15 @@ Record electricity for precipitation, agitation, temperature control, washing, r
 
 Include only for onsite silver-halide sensitizing-emulsion preparation and record the as-supplied precursor mass.
 
+Source basis — per 1 kg released sensitizing emulsion.
+
 - Selected flow: Silver nitrate
 - Flow property / unit: Mass / kg
 - Amount rule: as-supplied silver nitrate mass issued to the emulsion batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released sensitizing emulsion
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_records`
 - Sources: `us-epa-photographic-processing-1981`
@@ -343,13 +351,15 @@ Include only for onsite silver-halide sensitizing-emulsion preparation and recor
 
 Include only for onsite gelatin-based sensitizing-emulsion preparation; disclose grade and animal or other source where known.
 
+Source basis — per 1 kg released sensitizing emulsion.
+
 - Selected flow: Photographic-grade gelatin
 - Flow property / unit: Mass / kg
 - Amount rule: as-supplied photographic-grade gelatin mass issued to the emulsion batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released sensitizing emulsion
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_records`
 - Sources: `us-epa-photographic-processing-1981`
@@ -358,13 +368,15 @@ Include only for onsite gelatin-based sensitizing-emulsion preparation; disclose
 
 Include only when potassium bromide is used to form the declared onsite silver-halide emulsion.
 
+Source basis — per 1 kg released sensitizing emulsion.
+
 - Selected flow: Potassium bromide
 - Flow property / unit: Mass / kg
 - Amount rule: as-supplied potassium bromide mass issued to the emulsion batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released sensitizing emulsion
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_records`
 - Sources: `us-epa-photographic-processing-1981`
@@ -381,13 +393,15 @@ Include only when potassium bromide is used to form the declared onsite silver-h
 
 Record released sensitizing emulsion transferred to filling or sold as the covered product; the UUID remains unresolved and may not be replaced with the confirmed developer-solution UUID.
 
+Source basis — per 1 kg released sensitizing emulsion.
+
 - Selected flow: Photographic sensitizing emulsion
 - Flow property / unit: Mass / kg
 - Amount rule: released sensitizing-emulsion mass from batch records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released sensitizing emulsion
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emulsion_records`
 - Sources: `un-cpc-3-0-structure-2025`
@@ -411,7 +425,7 @@ Include only when the declared liquid product is filled into an HDPE bottle; rec
 - Amount rule: purchased finished HDPE bottle mass consumed for released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -426,7 +440,7 @@ Include only when corrugated board boxes are used for the declared sale unit or 
 - Amount rule: purchased corrugated box mass consumed for released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -441,7 +455,7 @@ Record electricity for transfer pumps, filling, closure, labelling, packing and 
 - Amount rule: metered electricity allocated to filling and packaging released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -459,12 +473,14 @@ Record electricity for transfer pumps, filling, closure, labelling, packing and 
 
 This is the representative reference output. Another covered product family must use a separately confirmed product identity and must not retain this developer UUID under a different name.
 
+Output measurement — net released product mass calculated from accepted fill units and verified net fill mass.
+
 - Selected flow: Photographic developer solution `1ad173c7-fe76-44fa-9f02-9942dbe1bcbc`
 - Flow property / unit: Mass / kg
-- Amount rule: net released product mass calculated from accepted fill units and verified net fill mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -489,7 +505,7 @@ Record fresh process water used to rinse formulation, transfer and filling equip
 - Amount rule: metered fresh cleaning water allocated to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -514,7 +530,7 @@ Record the liquid waste transferred to onsite or external treatment from cleanin
 - Amount rule: transferred wastewater volume after subtracting verified closed-loop reuse and retained product returned to the same batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -537,11 +553,11 @@ Record the liquid waste transferred to onsite or external treatment from cleanin
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_formulation_records` | `formulation` | ingredients, utilities and off-specification material | batch recipe, weigh ticket, issue log, meter and disposition record | batch_id; formulation_version; ingredient_id; supplier_lot; as_supplied_mass; purity_or_concentration; water_mass; electricity; rework_mass; offspec_mass; disposition | Reconcile signed recipe issues, calibrated scales, batch meters and release or waste records | kg; MJ | every batch | all batches in the reporting period | all in-scope formulation lines | Sum by atomic flow and divide by net released product mass; retain product-family separation | calibration records; recipe approval; supplier certificate; batch reconciliation; disposition record |
-| `cp_emulsion_records` | `sensitizing_emulsion_preparation` | emulsion precursors, utilities and output | batch recipe, weigh ticket, process meter and release record | batch_id; emulsion_recipe; silver_nitrate_mass; gelatin_mass; potassium_bromide_mass; water_mass; electricity; released_emulsion_mass | Reconcile issued precursors and metered utilities with released emulsion | kg; MJ | every applicable batch | all onsite sensitizing-emulsion batches in the reporting period | all in-scope emulsion lines | Sum each atomic flow and divide by released sensitizing-emulsion mass | calibration records; recipe approval; supplier certificates; batch release record |
-| `cp_packaging_records` | `finishing_packaging` | packaging, line electricity and released product | packaging bill of materials, inventory issue, fill counter, net-fill check and meter | product_code; package_configuration; bottle_mass; box_mass; accepted_unit_count; rejected_unit_count; verified_net_fill_mass; electricity | Reconcile purchased packaging issues, accepted fills, rejected fills, net-fill checks and line meters | kg; MJ; item | every filling batch | all released batches in the reporting period | all in-scope filling lines | Calculate consumed packaging and electricity per net released product mass | bill of materials; scale calibration; fill-control chart; inventory reconciliation; meter record |
-| `cp_cleaning_records` | `equipment_cleaning` | cleaning water and wastewater | cleaning log, inlet meter, transfer meter and waste manifest | campaign_id; product_family; fresh_water_mass; recycled_water_mass; retained_product_returned; wastewater_volume; destination; pH; relevant_constituents | Reconcile cleaning events, water meters, storage-tank transfer and waste shipment | kg; m3 | every cleaning event | all cleaning events attributable to reporting-period batches | all in-scope formulation and filling equipment | Allocate by causal campaign; subtract only verified closed-loop reuse and same-batch retained product | meter calibration; signed cleaning log; wastewater analysis; transfer or manifest record |
-| `cp_air_emissions` | `formulation` | PM0.2-PM2.5 direct emission | stack test, continuous or periodic measurement, material balance and control-device record | source_id; operating_hours; measured_pm25; exhaust_flow; control_efficiency; bypass_hours; dry_material_throughput | Use applicable measured emissions or a documented calculation from measured activity and control performance | kg | each test and reporting interval | all dry handling, blending or milling operation in the reporting period | all in-scope controlled and uncontrolled sources | Sum releases to the declared compartment and divide by net released product mass | test report; instrument calibration; control inspection; bypass log |
+| `cp_formulation_records` | `formulation` | ingredients, utilities and off-specification material | batch recipe, weigh ticket, issue log, meter and disposition record | batch_id; formulation_version; ingredient_id; supplier_lot; as_supplied_mass; purity_or_concentration; water_mass; electricity; rework_mass; offspec_mass; disposition | Reconcile signed recipe issues, calibrated scales, batch meters and release or waste records. Sum by atomic flow and divide by net released product mass; retain product-family separation | kg; MJ | every batch | all batches in the reporting period | all in-scope formulation lines | per 1 kg reference flow | calibration records; recipe approval; supplier certificate; batch reconciliation; disposition record |
+| `cp_emulsion_records` | `sensitizing_emulsion_preparation` | emulsion precursors, utilities and output | batch recipe, weigh ticket, process meter and release record | batch_id; emulsion_recipe; silver_nitrate_mass; gelatin_mass; potassium_bromide_mass; water_mass; electricity; released_emulsion_mass | Reconcile issued precursors and metered utilities with released emulsion. Sum each atomic flow and divide by released sensitizing-emulsion mass | kg; MJ | every applicable batch | all onsite sensitizing-emulsion batches in the reporting period | all in-scope emulsion lines | per 1 kg reference flow | calibration records; recipe approval; supplier certificates; batch release record |
+| `cp_packaging_records` | `finishing_packaging` | packaging, line electricity and released product | packaging bill of materials, inventory issue, fill counter, net-fill check and meter | product_code; package_configuration; bottle_mass; box_mass; accepted_unit_count; rejected_unit_count; verified_net_fill_mass; electricity | Reconcile purchased packaging issues, accepted fills, rejected fills, net-fill checks and line meters. Calculate consumed packaging and electricity per net released product mass | kg; MJ; item | every filling batch | all released batches in the reporting period | all in-scope filling lines | per 1 kg reference flow | bill of materials; scale calibration; fill-control chart; inventory reconciliation; meter record |
+| `cp_cleaning_records` | `equipment_cleaning` | cleaning water and wastewater | cleaning log, inlet meter, transfer meter and waste manifest | campaign_id; product_family; fresh_water_mass; recycled_water_mass; retained_product_returned; wastewater_volume; destination; pH; relevant_constituents | Reconcile cleaning events, water meters, storage-tank transfer and waste shipment. Allocate by causal campaign; subtract only verified closed-loop reuse and same-batch retained product | kg; m3 | every cleaning event | all cleaning events attributable to reporting-period batches | all in-scope formulation and filling equipment | per 1 kg reference flow | meter calibration; signed cleaning log; wastewater analysis; transfer or manifest record |
+| `cp_air_emissions` | `formulation` | PM0.2-PM2.5 direct emission | stack test, continuous or periodic measurement, material balance and control-device record | source_id; operating_hours; measured_pm25; exhaust_flow; control_efficiency; bypass_hours; dry_material_throughput | Use applicable measured emissions or a documented calculation from measured activity and control performance. Sum releases to the declared compartment and divide by net released product mass | kg | each test and reporting interval | all dry handling, blending or milling operation in the reporting period | all in-scope controlled and uncontrolled sources | per 1 kg reference flow | test report; instrument calibration; control inspection; bypass log |
 
 ### Calculation Rules
 
@@ -553,6 +569,7 @@ Record the liquid waste transferred to onsite or external treatment from cleanin
 | `calc_packaging_normalization` | packaging rows | Packaging mass = net inventory issued minus verified unused returns and separately recorded packaging waste; divide by net released product mass. | issued packaging mass; unused return; packaging waste; net released mass | kg/kg reference product |  |
 | `calc_wastewater_normalization` | `cl_photochemical_wastewater` | Net wastewater = measured treatment-transfer volume minus verified volume returned to the same closed loop; divide by net released product mass. | transfer volume; closed-loop return volume; net released product mass | m3/kg reference product |  |
 | `calc_pm_normalization` | `fm_pm25_air` | Sum measured or documented control-adjusted PM0.2-PM2.5 mass released during attributable operating periods and divide by net released product mass. | measured emission mass or activity factor; control performance; operating period; net released product mass | kg/kg reference product | us-epa-chemical-preparations-neshap-2009 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 净产品质量 1 kg，不含包装 |
 | How well | 声明产品形态、已知时的牛类别、预期用途等级、带骨状态、包装状态、热状态、发运温度和所含路线 |
 | How long or cycle | 一个生产批次或生产周期归一化到 1 kg；覆盖已声明报告期 |
-| reference_flow_link | 所选前景路线的最终合格牛肉输出 |
+| reference_flow_link | `slaughter_meat_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Beef `06f53118-716c-472d-b6f2-c5924840395c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 鲜或冷藏状态；产品形态或分割部位；已知时的牛类别；预期用途等级；带骨状态；净质量基准；包装状态；发运温度；设施门口；所含路线；报告期 |
 
 所选天工流仅提供身份。每个前景数据包必须声明上述限定信息，不得继承未声明的数据库路线限定。
+
+产品及交付条件　所选前景路线的最终合格牛肉输出
 
 ## 4. 计量与单位规则
 
@@ -98,13 +100,15 @@ sync_with: pcr.en-US.md
 
 ###### 验收活牛（`accepted_live_cattle`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：奶牛 `aba9fdf6-b7e4-45cc-a0dd-034cec2b4fc0`
 - 流属性/单位：Mass / kg 活重
 - 数量规则：批次验收活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_outputs`
 - 来源：
@@ -119,13 +123,15 @@ sync_with: pcr.en-US.md
 
 ###### 工艺和清洗水（`slaughter_water`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：扣除有据内部循环后的计量或发票供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utilities`
 - 来源：
@@ -140,13 +146,15 @@ sync_with: pcr.en-US.md
 
 ###### 屠宰用电（`slaughter_electricity`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
 - 流属性/单位：能源 / kWh 或 MJ
 - 数量规则：可归属的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utilities`
 - 来源：
@@ -161,13 +169,15 @@ sync_with: pcr.en-US.md
 
 ###### 屠宰热量或燃料（`slaughter_heat`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：热能 `260672cc-62f0-48c3-b09e-22e71519be74`
 - 流属性/单位：能源 / MJ
 - 数量规则：计量热量或按净热值计算的燃料能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utilities`
 - 来源：
@@ -190,12 +200,14 @@ sync_with: pcr.en-US.md
 
 ###### 合格牛肉（`slaughter_meat_output`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 - 选定流：牛肉 `06f53118-716c-472d-b6f2-c5924840395c`
 - 流属性/单位：Mass / kg
-- 数量规则：归一化输出 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：声明参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -212,13 +224,15 @@ sync_with: pcr.en-US.md
 
 ###### 牛原皮（`raw_hides_output`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：牛生皮 `440c2098-2f4e-4632-9dcf-32329bcbe4de`
 - 流属性/单位：Mass / kg 湿皮
 - 数量规则：有有益利用去向证据的实测产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_outputs`
 - 来源：
@@ -233,13 +247,15 @@ sync_with: pcr.en-US.md
 
 ###### 牛食用内脏（`edible_offal_output`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：新鲜、冷藏或冷冻的牛食用内脏 `a6673976-2ef4-4502-b9f5-bbc57099bb40`
 - 流属性/单位：Mass / kg
 - 数量规则：作为产品转移的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_outputs`
 - 来源：
@@ -256,13 +272,15 @@ sync_with: pcr.en-US.md
 
 ###### 屠宰废水（`slaughter_wastewater`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：送往处理的屠宰废水
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：扣除循环量后的计量排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_wastes`
 - 来源：
@@ -277,13 +295,15 @@ sync_with: pcr.en-US.md
 
 ###### 不可食动物材料（`inedible_animal_material`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：送往处理的不可食动物材料
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和处理路线计量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_wastes`
 - 来源：
@@ -300,12 +320,14 @@ sync_with: pcr.en-US.md
 
 ###### 现场燃料使用的直接排放（`slaughter_direct_releases`）
 
+原始记录基准　每 1 kg 合格牛肉输出。
+
 - 选定流：逐项选择适用的空气基本流
 - 流属性/单位：Mass / kg 排放物
 - 数量规则：采集燃料量乘适用且有据的因子，或直接测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格牛肉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_direct_releases`
@@ -327,13 +349,15 @@ sync_with: pcr.en-US.md
 
 ###### 冷却牛肉输入（`chilling_meat_input`）
 
+原始记录基准　每 1 kg 冷藏输出。
+
 - 选定流：牛肉 `06f53118-716c-472d-b6f2-c5924840395c`
 - 流属性/单位：Mass / kg
 - 数量规则：链接上游屠宰输出的实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷藏输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_mass_energy`
 - 来源：
@@ -348,13 +372,15 @@ sync_with: pcr.en-US.md
 
 ###### 冷却用电（`chilling_electricity`）
 
+原始记录基准　每 1 kg 冷藏输出。
+
 - 选定流：Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
 - 流属性/单位：能源 / kWh 或 MJ
 - 数量规则：制冷、风机、泵和冷库的计量用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷藏输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_mass_energy`
 - 来源：
@@ -369,13 +395,15 @@ sync_with: pcr.en-US.md
 
 ###### 制冷剂补充（`chilling_refrigerant_makeup`）
 
+原始记录基准　每 1 kg 冷藏输出。
+
 - 选定流：制冷剂，R134a（四氟乙烷） `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - 流属性/单位：Mass / kg 制冷剂
 - 数量规则：期初加购入减期末、转移和回收
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_refrigerant`
 - 来源：
@@ -398,13 +426,15 @@ sync_with: pcr.en-US.md
 
 ###### 冷藏牛肉（`chilled_meat_output`）
 
+原始记录基准　冷却过程输出。
+
 - 选定流：牛肉 `06f53118-716c-472d-b6f2-c5924840395c`
 - 流属性/单位：Mass / kg
 - 数量规则：归一化冷藏输出 1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：冷却过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
 - 来源：`mass-balance-identity`
@@ -424,13 +454,15 @@ sync_with: pcr.en-US.md
 
 ###### 排入空气的制冷剂（`chilling_refrigerant_release`）
 
+原始记录基准　每 1 kg 冷藏输出。
+
 - 选定流：选择适用的制冷剂空气基本流
 - 流属性/单位：Mass / kg 制冷剂
 - 数量规则：未回收的设备特定净损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷藏输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_refrigerant`
 - 来源：
@@ -451,13 +483,15 @@ sync_with: pcr.en-US.md
 
 ###### 分割或包装牛肉输入（`cutting_meat_input`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：牛肉 `06f53118-716c-472d-b6f2-c5924840395c`
 - 流属性/单位：Mass / kg
 - 数量规则：链接上游过程的实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_outputs`
 - 来源：
@@ -472,13 +506,15 @@ sync_with: pcr.en-US.md
 
 ###### 分割和包装用电（`cutting_packaging_electricity`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
 - 流属性/单位：能源 / kWh 或 MJ
 - 数量规则：分割、包装、环境调节和包装后冷藏的计量用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_utilities`
 - 来源：
@@ -493,13 +529,15 @@ sync_with: pcr.en-US.md
 
 ###### 分割用水（`cutting_water`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：计量净供水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_utilities`
 - 来源：
@@ -514,13 +552,15 @@ sync_with: pcr.en-US.md
 
 ###### 塑料初级包装（`primary_packaging`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：聚乙烯薄膜 `e64eb06c-6dc9-45f1-b003-3dc6c44b27e2`
 - 流属性/单位：Mass / kg
 - 数量规则：领用量减有据退回未用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_outputs`
 - 来源：
@@ -535,13 +575,15 @@ sync_with: pcr.en-US.md
 
 ###### 瓦楞纸次级包装（`secondary_packaging`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：瓦楞纸板 `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - 流属性/单位：Mass / kg
 - 数量规则：领用量减有据退回未用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_outputs`
 - 来源：
@@ -564,12 +606,14 @@ sync_with: pcr.en-US.md
 
 ###### 合格鲜或冷藏牛肉（`final_meat_output`）
 
+产出计量　归一化净输出 1 kg。
+
 - 选定流：牛肉 `06f53118-716c-472d-b6f2-c5924840395c`
-- 流属性/单位：Mass / kg 净产品
-- 数量规则：归一化净输出 1 kg
+- 流属性/单位：Mass  净产品 / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：声明参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -586,13 +630,15 @@ sync_with: pcr.en-US.md
 
 ###### 合格修整肉和回收脂肪（`cutting_coproducts`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：牛脂 `74260d26-09ba-4d24-93bd-c7687c2f2511`
 - 流属性/单位：Mass / kg
 - 数量规则：按实际产品身份计量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_outputs`
 - 来源：
@@ -601,13 +647,15 @@ sync_with: pcr.en-US.md
 
 ###### 分割和包装残余物（`cutting_packaging_waste`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：送往处理的分割和包装残余物
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和处理路线计量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_outputs`
 - 来源：
@@ -622,13 +670,15 @@ sync_with: pcr.en-US.md
 
 ###### 分割废水（`cutting_wastewater`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：送往处理的分割废水
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：扣除循环量后的计量排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packaging_utilities`
 - 来源：
@@ -645,13 +695,15 @@ sync_with: pcr.en-US.md
 
 ###### 冷藏制冷剂排入空气（`packaged_refrigerant_release`）
 
+原始记录基准　每 1 kg 净合格输出。
+
 - 选定流：选择适用的制冷剂空气基本流
 - 流属性/单位：Mass / kg 制冷剂
 - 数量规则：未回收的设备特定净损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaged_refrigerant`
 - 来源：
@@ -680,15 +732,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_slaughter_mass_outputs` | `slaughter_dressing` | 活牛、牛肉、原皮、内脏和共产品 | 称量及生产/发运记录 | batch_id; cattle_class; head_count; live_mass; output_id; output_mass; destination; time | 导出校准批次称量和去向记录 | kg 和 count | 每批或每次发运 | 完整报告期 | 所有接收和输出点 | 按批次和去向求和并对牛肉归一化 | 校准、批次核对、去向证据 |
-| `cp_slaughter_utilities` | `slaughter_dressing` | 水、电力、热量或燃料 | 仪表、发票和库存记录 | meter_id; opening; closing; quantity; unit; fuel_ncv; allocation_basis | 专用仪表或有据物理分摊 | kg; m3; kWh; MJ | 仪表周期，按月至少汇总 | 完整报告期 | 屠宰和清洗系统 | 净消耗对输出归一化 | 校准、发票和库存核对 |
-| `cp_slaughter_wastes` | `slaughter_dressing` | 废水和动物残余物 | 排水仪表、废物称量和联单 | stream_id; mass_or_volume; recirculation; route; manifest_id | 计量排水并按路线称量固体 | kg 或 m3 | 连续或每次发运 | 完整报告期 | 所有排放和转移点 | 扣除循环并按路线汇总归一化 | 校准、联单、处理凭证 |
-| `cp_slaughter_direct_releases` | `slaughter_dressing` | 燃料直接排放 | 燃料、因子或测量记录 | fuel_id; quantity; pollutant_id; factor; factor_unit; factor_source; measured_release | 按采集燃料和因子逐污染物计算或直接测量 | kg 物质 | 每燃料周期或监测事件 | 完整报告期 | 范围内现场燃烧 | 各基本流分别汇总归一化 | 燃料核对、因子引用、监测报告 |
-| `cp_chilling_mass_energy` | `chilling_cold_holding` | 肉、温度、时间和电力 | 称量、温度、时间和仪表记录 | batch_id; input_mass; output_mass; entry_temp; exit_temp; entry_time; exit_time; electricity | 将批次链接到校准记录和仪表 | kg; °C; time; kWh | 每批和每仪表周期 | 完整报告期和保持时段 | 所有冷却设备和冷库 | 将质量和能源对冷藏输出归一化 | 校准、批次链接、仪表核对 |
-| `cp_chilling_refrigerant` | `chilling_cold_holding` | 制冷剂补充和排放 | 库存和维修记录 | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | 设备特定库存平衡 | kg 制冷剂 | 每次维修和期末 | 完整报告期 | 仅冷却设备 | 每台设备只计算一次未回收损失 | 采购、维修、回收凭证 |
-| `cp_cutting_packaging_outputs` | `cutting_packaging` | 肉、包装、共产品和残余物 | 称量、BOM、库存和去向记录 | batch_id; meat_input; product_output; material_id; opening; receipts; issues; returns; closing; scrap; destination | 按批次和材料核对称量及库存 | kg | 每批和库存周期 | 完整报告期 | 分割和包装线 | 按身份和去向汇总并对净输出归一化 | 校准、库存和质量核对 |
-| `cp_cutting_packaging_utilities` | `cutting_packaging` | 电力、水和废水 | 仪表和发票记录 | meter_id; opening; closing; unit; allocation_basis; discharge; recirculation | 专用仪表或有据共享负荷分摊 | kg; m3; kWh; MJ | 仪表周期，按月至少汇总 | 完整报告期 | 已纳入操作和清洗 | 净供应/排放对净输出归一化 | 校准、发票核对、分摊表 |
-| `cp_packaged_refrigerant` | `cutting_packaging` | 包装后冷藏制冷剂排放 | 库存和维修记录 | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | 仅平衡未分配给冷却过程的设备 | kg 制冷剂 | 每次维修和期末 | 完整报告期 | 包装后冷藏 | 每台设备只计算一次未回收损失 | 维修、回收、范围核对 |
+| `cp_slaughter_mass_outputs` | `slaughter_dressing` | 活牛、牛肉、原皮、内脏和共产品 | 称量及生产/发运记录 | batch_id; cattle_class; head_count; live_mass; output_id; output_mass; destination; time | 导出校准批次称量和去向记录。按批次和去向求和并对牛肉归一化 | kg 和 count | 每批或每次发运 | 完整报告期 | 所有接收和输出点 | 每 1 kg 参考流 | 校准、批次核对、去向证据 |
+| `cp_slaughter_utilities` | `slaughter_dressing` | 水、电力、热量或燃料 | 仪表、发票和库存记录 | meter_id; opening; closing; quantity; unit; fuel_ncv; allocation_basis | 专用仪表或有据物理分摊。净消耗对输出归一化 | kg; m3; kWh; MJ | 仪表周期，按月至少汇总 | 完整报告期 | 屠宰和清洗系统 | 每 1 kg 参考流 | 校准、发票和库存核对 |
+| `cp_slaughter_wastes` | `slaughter_dressing` | 废水和动物残余物 | 排水仪表、废物称量和联单 | stream_id; mass_or_volume; recirculation; route; manifest_id | 计量排水并按路线称量固体。扣除循环并按路线汇总归一化 | kg 或 m3 | 连续或每次发运 | 完整报告期 | 所有排放和转移点 | 每 1 kg 参考流 | 校准、联单、处理凭证 |
+| `cp_slaughter_direct_releases` | `slaughter_dressing` | 燃料直接排放 | 燃料、因子或测量记录 | fuel_id; quantity; pollutant_id; factor; factor_unit; factor_source; measured_release | 按采集燃料和因子逐污染物计算或直接测量。各基本流分别汇总归一化 | kg 物质 | 每燃料周期或监测事件 | 完整报告期 | 范围内现场燃烧 | 每 1 kg 参考流 | 燃料核对、因子引用、监测报告 |
+| `cp_chilling_mass_energy` | `chilling_cold_holding` | 肉、温度、时间和电力 | 称量、温度、时间和仪表记录 | batch_id; input_mass; output_mass; entry_temp; exit_temp; entry_time; exit_time; electricity | 将批次链接到校准记录和仪表。将质量和能源对冷藏输出归一化 | kg; °C; time; kWh | 每批和每仪表周期 | 完整报告期和保持时段 | 所有冷却设备和冷库 | 每 1 kg 参考流 | 校准、批次链接、仪表核对 |
+| `cp_chilling_refrigerant` | `chilling_cold_holding` | 制冷剂补充和排放 | 库存和维修记录 | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | 设备特定库存平衡。每台设备只计算一次未回收损失 | kg 制冷剂 | 每次维修和期末 | 完整报告期 | 仅冷却设备 | 每 1 kg 参考流 | 采购、维修、回收凭证 |
+| `cp_cutting_packaging_outputs` | `cutting_packaging` | 肉、包装、共产品和残余物 | 称量、BOM、库存和去向记录 | batch_id; meat_input; product_output; material_id; opening; receipts; issues; returns; closing; scrap; destination | 按批次和材料核对称量及库存。按身份和去向汇总并对净输出归一化 | kg | 每批和库存周期 | 完整报告期 | 分割和包装线 | 每 1 kg 参考流 | 校准、库存和质量核对 |
+| `cp_cutting_packaging_utilities` | `cutting_packaging` | 电力、水和废水 | 仪表和发票记录 | meter_id; opening; closing; unit; allocation_basis; discharge; recirculation | 专用仪表或有据共享负荷分摊。净供应/排放对净输出归一化 | kg; m3; kWh; MJ | 仪表周期，按月至少汇总 | 完整报告期 | 已纳入操作和清洗 | 每 1 kg 参考流 | 校准、发票核对、分摊表 |
+| `cp_packaged_refrigerant` | `cutting_packaging` | 包装后冷藏制冷剂排放 | 库存和维修记录 | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | 仅平衡未分配给冷却过程的设备。每台设备只计算一次未回收损失 | kg 制冷剂 | 每次维修和期末 | 完整报告期 | 包装后冷藏 | 每 1 kg 参考流 | 维修、回收、范围核对 |
 
 ### 计算规则
 
@@ -700,6 +752,8 @@ sync_with: pcr.en-US.md
 | `calc_energy_conversion` | 能源 | 用有据因子换算，并保留原单位和能源载体 | quantity; unit; factor | 按载体的 kWh 或 MJ |  |
 | `calc_refrigerant_loss` | 制冷 | 期初 + 购入 + 补加 - 期末 - 转移 - 回收 | stock and service fields | kg 未回收制冷剂 | `mass-balance-identity` |
 | `calc_packaging_consumption` | 包装 | 期初 + 入库 - 期末 - 未用退回；废料和随产品包装单列 | stock and output fields | 消耗、废料和发运包装质量 | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 直接放行取 slaughter_meat_output，仅经冷却后放行取 chilled_meat_output，经分割或包装后放行取 final_meat_output。核对实测转移量和损耗。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

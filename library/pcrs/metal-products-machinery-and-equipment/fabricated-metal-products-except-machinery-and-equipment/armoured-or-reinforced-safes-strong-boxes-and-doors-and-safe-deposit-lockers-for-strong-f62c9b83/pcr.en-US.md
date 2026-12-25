@@ -33,11 +33,11 @@ The PCR does not cover ordinary non-reinforced cabinets, furniture, locks suppli
 | How much | 1000 kg net finished product, excluding external transport packaging |
 | How well | The declared product type, security or fire-performance designation where applicable, lock configuration, principal barrier construction, and factory acceptance status are stated |
 | How long or cycle | One manufactured and released product; service life is disclosed separately and is not embedded in the reference amount |
-| reference_flow_link | finished_secure_storage_product |
+| reference_flow_link | `finished_secure_storage_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Armoured or reinforced safes, strong-boxes and doors and safe deposit lockers for strong-rooms, cash or deed boxes and the like, of base metal 35affc80-58a8-406b-9e08-574796726703 |
 | Reference flow property | Mass (93a60a56-a3c8-11da-a746-0800200b9a66) |
 | Reference unit group | Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66) |
@@ -98,12 +98,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Specific sheet stock crosses the site boundary for cutting, forming, and welding into the body and door. Determine consumption from issued mass less traceable returns, reconciled with stock change.
 
+Calculation — Measure net sheet consumption and normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Uncoated carbon-steel sheet
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure net sheet consumption and normalize with `calc_mass_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_body_materials
@@ -113,12 +115,14 @@ Specific sheet stock crosses the site boundary for cutting, forming, and welding
 
 Solid consumable electrode crosses the process boundary only when gas metal arc welding or another documented solid-wire route is used. Determine net wire consumption from spool issues, returns, and stock change.
 
+Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Solid welding wire
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
 - Amount rule: Record measured consumption for the applicable welding route; otherwise record zero or not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_body_materials
@@ -128,12 +132,14 @@ Solid consumable electrode crosses the process boundary only when gas metal arc 
 
 Flux-cored consumable wire crosses the process boundary when the FCAW route is used. Determine net wire consumption from spool issues, returns, and stock change.
 
+Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Flux Cored Wire 1b74a576-06e0-4764-97ce-11a73f8a4752
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
 - Amount rule: Record measured consumption for FCAW; otherwise record zero or not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_body_materials
@@ -143,12 +149,14 @@ Flux-cored consumable wire crosses the process boundary when the FCAW route is u
 
 Electricity crosses the process boundary to operate cutting, forming, extraction, and welding equipment. Use submetered energy or a documented machine-load allocation when a dedicated meter is unavailable.
 
+Calculation — Record delivered electricity and normalize with `calc_energy_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Electricity 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
 - Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200b9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
-- Amount rule: Record delivered electricity and normalize with `calc_energy_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_fabrication_electricity
@@ -168,12 +176,14 @@ Electricity crosses the process boundary to operate cutting, forming, extraction
 
 Offcuts and rejected steel parts leave fabrication as a separately measured waste flow. Record gross collected scrap less any verified internal remelt or direct reuse that never leaves the same process system.
 
+Calculation — Measure dispatched scrap by scale ticket and normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Scrap steel c3fc5605-baa3-4b25-9934-ecf7fcbc72da
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure dispatched scrap by scale ticket and normalize with `calc_mass_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_fabrication_waste
@@ -185,12 +195,14 @@ Offcuts and rejected steel parts leave fabrication as a separately measured wast
 
 Airborne particulate generated by welding crosses the process boundary after accounting for capture and exhaust controls. Keep the audited particle-size-unspecified identity unless measurement establishes a different exact elementary-flow identity.
 
+Calculation — Use measured released mass or a documented process- and consumable-specific calculation under `calc_welding_particulate`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Particulate matter, particle size unspecified 0ce3dedb-caca-407b-a856-a90470eb8ec0
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Use measured released mass or a documented process- and consumable-specific calculation under `calc_welding_particulate`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol ID: cp_welding_emissions
@@ -206,12 +218,14 @@ Airborne particulate generated by welding crosses the process boundary after acc
 
 The formulated cementitious compound crosses the assembly boundary for filling or installing the reinforcing barrier. Measure the complete supplied mixture as one product exchange and disclose its formulation basis without splitting it into unverified constituents.
 
+Calculation — Reconcile batch input, returned material, and residual waste, then normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Cementitious security-barrier compound
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Reconcile batch input, returned material, and residual waste, then normalize with `calc_mass_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_assembly_materials
@@ -221,12 +235,14 @@ The formulated cementitious compound crosses the assembly boundary for filling o
 
 The complete declared lock assembly crosses the site boundary for installation in the door or box. Record the purchased assembly mass and disclose mechanical, electronic, or combined configuration.
 
+Calculation — Sum accepted lock assemblies installed in released products and normalize their mass with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Secure-storage lock assembly
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Sum accepted lock assemblies installed in released products and normalize their mass with `calc_mass_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_assembly_materials
@@ -236,12 +252,14 @@ The complete declared lock assembly crosses the site boundary for installation i
 
 Electricity crosses the process boundary for mixing, filling, curing support, fitting, and lock or hardware assembly. Use a dedicated meter or a documented equipment-time allocation.
 
+Calculation — Record delivered electricity and normalize with `calc_energy_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Electricity 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
 - Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200b9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
-- Amount rule: Record delivered electricity and normalize with `calc_energy_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_assembly_electricity
@@ -261,12 +279,14 @@ Electricity crosses the process boundary for mixing, filling, curing support, fi
 
 Off-spec, spilled, or residual cementitious barrier compound leaves assembly as a separately quantified waste. Report wet or cured state and the downstream treatment route.
 
+Calculation — Measure collected waste by batch or container mass and normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Cementitious security-barrier compound waste
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure collected waste by batch or container mass and normalize with `calc_mass_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_assembly_waste
@@ -284,12 +304,14 @@ Off-spec, spilled, or residual cementitious barrier compound leaves assembly as 
 
 Powder coating crosses the process boundary when the product uses an on-site powder-coating route. Determine net consumption from issued powder, recoverable recirculation, stock change, and separately collected waste.
 
+Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Powder Coating 0c581697-0eed-4b86-a070-b94966eb7344
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
 - Amount rule: Record net fresh powder consumed; otherwise record zero or not applicable for a non-powder route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_finishing_materials
@@ -299,12 +321,14 @@ Powder coating crosses the process boundary when the product uses an on-site pow
 
 Process water crosses the boundary when aqueous cleaning or pretreatment is performed on site. Record make-up water separately from recirculated internal water.
 
+Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Process Water 94a04f7e-2d5c-41f0-b182-d54a3b373a02
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
 - Amount rule: Record net make-up water for the applicable route; otherwise record zero or not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_finishing_utilities
@@ -314,12 +338,14 @@ Process water crosses the boundary when aqueous cleaning or pretreatment is perf
 
 Electricity crosses the process boundary for pretreatment equipment, booths, extraction, recovery, and curing. Submeter the route or allocate a shared meter by documented equipment operating time and load.
 
+Calculation — Record delivered electricity for the applicable finishing route and normalize with `calc_energy_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Electricity 890a70b7-b677-4e2a-8a1b-7d017e0a10ae
 - Flow property / unit: Net calorific value (93a60a56-a3c8-11da-a746-0800200b9a66); Units of energy (93a60a57-a3c8-11da-a746-0800200c9a66); MJ
-- Amount rule: Record delivered electricity for the applicable finishing route and normalize with `calc_energy_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_finishing_utilities
@@ -339,12 +365,14 @@ Electricity crosses the process boundary for pretreatment equipment, booths, ext
 
 Spent or unrecoverable coating powder leaves finishing as a discrete waste flow. Exclude internally recovered powder that remains within the same process loop.
 
+Calculation — Measure dispatched or treated waste mass and normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Powder coating waste 9aa53a82-5462-400e-9096-efab7718201f
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure dispatched or treated waste mass and normalize with `calc_mass_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_finishing_wastes
@@ -354,12 +382,14 @@ Spent or unrecoverable coating powder leaves finishing as a discrete waste flow.
 
 Wastewater discharged from aqueous cleaning or pretreatment leaves finishing as a distinct liquid waste flow. Record discharge mass and disclose whether on-site treatment occurs before the measured boundary point.
 
+Calculation — Measure discharged wastewater for the applicable route and normalize with `calc_mass_normalization`; otherwise record zero or not applicable. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Aqueous surface-treatment wastewater
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure discharged wastewater for the applicable route and normalize with `calc_mass_normalization`; otherwise record zero or not applicable.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_finishing_wastes
@@ -377,12 +407,14 @@ Wastewater discharged from aqueous cleaning or pretreatment leaves finishing as 
 
 Corrugated cardboard crosses the process boundary as product-specific transport packaging. Determine the mass installed on released products, excluding returned or unused stock.
 
+Calculation — Measure packaging mass and normalize with `calc_mass_normalization`. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Corrugated cardboard 8bde297e-98df-463f-bcb4-0db52bf6e0b5
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure packaging mass and normalize with `calc_mass_normalization`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_packaging_materials
@@ -392,12 +424,14 @@ Corrugated cardboard crosses the process boundary as product-specific transport 
 
 A pine-wood pallet crosses the process boundary when it is shipped with the product. Record the dry or as-received pallet mass and any reuse assumption separately.
 
+Calculation — Measure pallet mass shipped with released products and normalize with `calc_mass_normalization`; otherwise record zero or not applicable. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Pine-wood pallet
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure pallet mass shipped with released products and normalize with `calc_mass_normalization`; otherwise record zero or not applicable.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_packaging_materials
@@ -407,12 +441,14 @@ A pine-wood pallet crosses the process boundary when it is shipped with the prod
 
 Plastic film crosses the process boundary as wrapping or protective packaging when used. Determine installed film mass from issue and product-pack records.
 
+Calculation — Measure film mass shipped with released products and normalize with `calc_mass_normalization`; otherwise record zero or not applicable. Source basis — 1000 kg finished secure-storage product.
+
 - Selected flow: Plastic Film 8c3dd40c-a22b-48b5-bdec-7da4d3282bfa
 - Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Measure film mass shipped with released products and normalize with `calc_mass_normalization`; otherwise record zero or not applicable.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1000 kg finished secure-storage product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol ID: cp_packaging_materials
@@ -430,12 +466,14 @@ Plastic film crosses the process boundary as wrapping or protective packaging wh
 
 The accepted complete safe, strong-box, strong-room door, locker, cash box, deed box, or like product leaves final release as the quantitative reference. Record net finished mass before external transport packaging.
 
+Output measurement — Set the normalized output to exactly 1000 kg after reconciling measured accepted production.
+
 - Selected flow: Armoured or reinforced safes, strong-boxes and doors and safe deposit lockers for strong-rooms, cash or deed boxes and the like, of base metal 35affc80-58a8-406b-9e08-574796726703
-- Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66); kg
-- Amount rule: Set the normalized output to exactly 1000 kg after reconciling measured accepted production.
+- Flow property / unit: Mass (93a60a56-a3c8-11da-a746-0800200b9a66); Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66) / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Reference product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol ID: cp_finished_product
@@ -457,21 +495,23 @@ The accepted complete safe, strong-box, strong-room door, locker, cash box, deed
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_body_materials | body_fabrication_and_welding | steel sheet and route-specific welding wire inputs | receiving and stock record | item identity; lot; opening stock; receipts; issues; returns; closing stock; mass | reconcile enterprise records to physical stock | kg | each lot and monthly close | at least 12 consecutive representative months | all fabrication lines serving the declared product | sum net consumption by exact material identity and welding route | purchase records; calibrated scales; stock reconciliation |
-| cp_fabrication_electricity | body_fabrication_and_welding | electricity_fabrication | meter and equipment log | meter start; meter end; equipment; operating time; load; losses | dedicated submeter or documented load-time allocation | kWh and MJ | continuous or each shift | same representative period as production | all included fabrication equipment | sum delivered energy and convert retained kWh readings to MJ | meter calibration; allocation worksheet |
-| cp_fabrication_waste | body_fabrication_and_welding | steel_scrap | waste dispatch record | waste identity; container tare; gross mass; destination; date | calibrated scale and dispatch ticket | kg | each dispatch | same representative period as production | fabrication waste collection points | sum net dispatched mass by destination | scale calibration; tickets; recycler receipt |
-| cp_welding_emissions | body_fabrication_and_welding | welding_particulate | emission test or operating record | process; consumable; mass consumed; capture efficiency; exhaust measurement; factor reference | source test or process-specific calculation | kg | each test and monthly activity | representative operating conditions and annualized data period | every welding route in scope | calculate released mass after documented controls and sum by route | test report; factor edition; control inspection |
-| cp_assembly_materials | barrier_and_lock_assembly | cementitious_barrier and lock_assembly | batch and component issue record | identity; formulation or model; batch; receipts; issues; returns; stock change; mass | batch reconciliation and installed-component count or mass | kg | each batch or production order | at least 12 consecutive representative months | all assembly lines serving the declared product | sum net installed or consumed mass by exact component | batch sheet; bill of materials; scale records |
-| cp_assembly_electricity | barrier_and_lock_assembly | electricity_assembly | meter and equipment log | meter readings; equipment; operating time; load | submeter or documented load-time allocation | kWh and MJ | continuous or each shift | same representative period as production | all included assembly equipment | sum delivered energy by product family | meter calibration; allocation worksheet |
-| cp_assembly_waste | barrier_and_lock_assembly | barrier_compound_waste | batch residual and waste record | state; batch; container tare; gross mass; destination | batch reconciliation and calibrated weighing | kg | each batch or dispatch | same representative period as production | all barrier preparation and filling points | sum net waste mass by state and destination | scale record; waste manifest |
-| cp_finishing_materials | surface_finishing | powder_coating | coating issue and recovery record | coating identity; batch; fresh issue; recovered return; stock change; waste | booth-level material balance | kg | each batch and monthly close | same representative period as production | each finishing route used | fresh issue plus opening stock minus return and closing stock | batch sheet; inventory record; scale calibration |
-| cp_finishing_utilities | surface_finishing | process_water and electricity_finishing | utility meter | meter start; meter end; route; operating time; density assumption if needed | dedicated meter or documented route allocation | kg; kWh; MJ | continuous or each shift | same representative period as production | all included pretreatment, booth, recovery, and curing equipment | sum by route and convert units under Section 4 | meter calibration; allocation and conversion worksheet |
-| cp_finishing_wastes | surface_finishing | powder_coating_waste and surface_treatment_wastewater | waste and discharge record | identity; state; volume or mass; density; treatment point; destination | calibrated weighing or flow metering at the declared boundary | kg | each dispatch or continuous discharge | same representative period as production | every included finishing route | sum separately by exact waste identity and treatment route | waste manifest; meter calibration; treatment log |
-| cp_packaging_materials | packaging_and_final_release | corrugated cardboard, pine pallet, and plastic film | packaging issue and pack record | material identity; supplier; units; unit mass; issues; returns; shipped quantity | weigh representative items and reconcile issues to released products | kg | each packaging design and monthly close | same representative period as production | all packaging stations for the declared product | sum installed mass separately for each packaging material | pack specification; scale records; stock reconciliation |
+| cp_body_materials | body_fabrication_and_welding | steel sheet and route-specific welding wire inputs | receiving and stock record | item identity; lot; opening stock; receipts; issues; returns; closing stock; mass | reconcile enterprise records to physical stock. sum net consumption by exact material identity and welding route | kg | each lot and monthly close | at least 12 consecutive representative months | all fabrication lines serving the declared product | per 1000 kg reference flow | purchase records; calibrated scales; stock reconciliation |
+| cp_fabrication_electricity | body_fabrication_and_welding | electricity_fabrication | meter and equipment log | meter start; meter end; equipment; operating time; load; losses | dedicated submeter or documented load-time allocation. sum delivered energy and convert retained kWh readings to MJ | kWh and MJ | continuous or each shift | same representative period as production | all included fabrication equipment | per 1000 kg reference flow | meter calibration; allocation worksheet |
+| cp_fabrication_waste | body_fabrication_and_welding | steel_scrap | waste dispatch record | waste identity; container tare; gross mass; destination; date | calibrated scale and dispatch ticket. sum net dispatched mass by destination | kg | each dispatch | same representative period as production | fabrication waste collection points | per 1000 kg reference flow | scale calibration; tickets; recycler receipt |
+| cp_welding_emissions | body_fabrication_and_welding | welding_particulate | emission test or operating record | process; consumable; mass consumed; capture efficiency; exhaust measurement; factor reference | source test or process-specific calculation. calculate released mass after documented controls and sum by route | kg | each test and monthly activity | representative operating conditions and annualized data period | every welding route in scope | per 1000 kg reference flow | test report; factor edition; control inspection |
+| cp_assembly_materials | barrier_and_lock_assembly | cementitious_barrier and lock_assembly | batch and component issue record | identity; formulation or model; batch; receipts; issues; returns; stock change; mass | batch reconciliation and installed-component count or mass. sum net installed or consumed mass by exact component | kg | each batch or production order | at least 12 consecutive representative months | all assembly lines serving the declared product | per 1000 kg reference flow | batch sheet; bill of materials; scale records |
+| cp_assembly_electricity | barrier_and_lock_assembly | electricity_assembly | meter and equipment log | meter readings; equipment; operating time; load | submeter or documented load-time allocation. sum delivered energy by product family | kWh and MJ | continuous or each shift | same representative period as production | all included assembly equipment | per 1000 kg reference flow | meter calibration; allocation worksheet |
+| cp_assembly_waste | barrier_and_lock_assembly | barrier_compound_waste | batch residual and waste record | state; batch; container tare; gross mass; destination | batch reconciliation and calibrated weighing. sum net waste mass by state and destination | kg | each batch or dispatch | same representative period as production | all barrier preparation and filling points | per 1000 kg reference flow | scale record; waste manifest |
+| cp_finishing_materials | surface_finishing | powder_coating | coating issue and recovery record | coating identity; batch; fresh issue; recovered return; stock change; waste | booth-level material balance. fresh issue plus opening stock minus return and closing stock | kg | each batch and monthly close | same representative period as production | each finishing route used | per 1000 kg reference flow | batch sheet; inventory record; scale calibration |
+| cp_finishing_utilities | surface_finishing | process_water and electricity_finishing | utility meter | meter start; meter end; route; operating time; density assumption if needed | dedicated meter or documented route allocation. sum by route and convert units under Section 4 | kg; kWh; MJ | continuous or each shift | same representative period as production | all included pretreatment, booth, recovery, and curing equipment | per 1000 kg reference flow | meter calibration; allocation and conversion worksheet |
+| cp_finishing_wastes | surface_finishing | powder_coating_waste and surface_treatment_wastewater | waste and discharge record | identity; state; volume or mass; density; treatment point; destination | calibrated weighing or flow metering at the declared boundary. sum separately by exact waste identity and treatment route | kg | each dispatch or continuous discharge | same representative period as production | every included finishing route | per 1000 kg reference flow | waste manifest; meter calibration; treatment log |
+| cp_packaging_materials | packaging_and_final_release | corrugated cardboard, pine pallet, and plastic film | packaging issue and pack record | material identity; supplier; units; unit mass; issues; returns; shipped quantity | weigh representative items and reconcile issues to released products. sum installed mass separately for each packaging material | kg | each packaging design and monthly close | same representative period as production | all packaging stations for the declared product | per 1000 kg reference flow | pack specification; scale records; stock reconciliation |
 | cp_finished_product | packaging_and_final_release | finished_secure_storage_product | final inspection and production record | product type; model; protection designation; lock configuration; accepted count; net mass; rejected count | calibrated weighing and acceptance record | kg | each product or statistically justified homogeneous batch | same representative period as all inputs | all release points for the declared product | sum accepted net mass before packaging; normalize to 1000 kg | scale calibration; inspection release; production ledger |
 
 ### Calculation Rules

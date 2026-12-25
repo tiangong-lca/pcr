@@ -33,7 +33,7 @@ A USB contact smart-card reader is the representative configuration (`acs-acr39u
 | How much | 1 kg of accepted complete devices of one model; report corresponding device count |
 | How well | Pass declared protocol, interface, read/write and acceptance tests; record failure criteria |
 | How long or cycle | One manufacturing reporting period; no use-life claim. A service comparison needs independently declared duty cycle and lifetime |
-| reference_flow_link | reference_product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -94,7 +94,7 @@ Required; includes the fitted reading interface. Declare board model, contact or
 - Amount rule: Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted complete devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly_test`
@@ -109,7 +109,7 @@ inclusion_condition: fitted ABS enclosure. Record finished moulded part mass, re
 - Amount rule: Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted complete devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly_test`
@@ -124,7 +124,7 @@ inclusion_condition: USB cable is supplied with the device. Record complete cabl
 - Amount rule: Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted complete devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly_test`
@@ -139,7 +139,7 @@ Include assembly, firmware loading, functional testing, rework and attributable 
 - Amount rule: Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted complete devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly_test`
@@ -152,13 +152,15 @@ Include assembly, firmware loading, functional testing, rework and attributable 
 
 Record accepted complete devices by one model and configuration. Exclude packaging mass. The same accepted output denominator is used for packing.
 
+Output measurement — Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg.
+
 - Selected flow: Other input or output peripheral devices `25b5cd7d-87b6-4790-8626-ce835d1edcad`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg
+- Amount rule: 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted complete devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly_test`
@@ -175,7 +177,7 @@ inclusion_condition: unrecoverable reader assemblies leave the site for treatmen
 - Amount rule: Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted complete devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_assembly_test`
@@ -196,7 +198,7 @@ inclusion_condition: corrugated box is used for delivery. Weigh box mass allocat
 - Amount rule: Measured period quantity divided by accepted device net mass; reference output normalizes to 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted complete devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_packing`
@@ -210,12 +212,14 @@ inclusion_condition: corrugated box is used for delivery. Weigh box mass allocat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_assembly_test | assembly_test | components; electricity; accepted and rejected devices | production records | model; batch; component issue and return mass; opening and closing stock; accepted count; net unit mass; reject mass; kWh; test duration; power; rework; treatment destination | weigh and reconcile stock; meter electricity including test hosts; retain acceptance and waste transfer records | kg; count; kWh; h | each batch and meter interval | declared continuous representative reporting period | one site and model | sum net issues and measured energy; divide by accepted net mass; avoid rework double count | calibration; BOM; stock reconciliation; supplier composition; test log |
-| cp_packing | packing | box consumption | packing record | box mass; counts issued and returned; accepted device mass; configuration | weigh representative boxes and reconcile issues with delivery records | kg; count | each shipment | same reporting period as assembly | same site and model | net box mass divided by accepted device mass | scale calibration and packing BOM |
+| cp_assembly_test | assembly_test | components; electricity; accepted and rejected devices | production records | model; batch; component issue and return mass; opening and closing stock; accepted count; net unit mass; reject mass; kWh; test duration; power; rework; treatment destination | weigh and reconcile stock; meter electricity including test hosts; retain acceptance and waste transfer records. sum net issues and measured energy; divide by accepted net mass; avoid rework double count | kg; count; kWh; h | each batch and meter interval | declared continuous representative reporting period | one site and model | per 1 kg reference flow | calibration; BOM; stock reconciliation; supplier composition; test log |
+| cp_packing | packing | box consumption | packing record | box mass; counts issued and returned; accepted device mass; configuration | weigh representative boxes and reconcile issues with delivery records. net box mass divided by accepted device mass | kg; count | each shipment | same reporting period as assembly | same site and model | per 1 kg reference flow | scale calibration and packing BOM |
 
 ### Calculation Rules
 

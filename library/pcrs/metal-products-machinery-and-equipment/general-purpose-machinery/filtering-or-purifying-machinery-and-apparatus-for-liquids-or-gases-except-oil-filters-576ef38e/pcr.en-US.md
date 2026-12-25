@@ -40,7 +40,7 @@ The PCR excludes oil filters, petrol filters, and air-intake filters for interna
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Filtering or purifying machinery and apparatus for liquids or gases |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -102,7 +102,7 @@ Record the net mass of 316 stainless-steel sheet issued to parts installed in ac
 - Amount rule: measured issue mass minus documented returns, normalized to accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_bom`
@@ -117,7 +117,7 @@ Record the net mass of cold-rolled non-alloy carbon-steel sheet issued to instal
 - Amount rule: measured issue mass minus documented returns, normalized to accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_bom`
@@ -132,7 +132,7 @@ Record electricity metered for included cutting, forming, machining, welding, cl
 - Amount rule: metered electricity attributable to included fabrication and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_utilities`
@@ -147,7 +147,7 @@ Record only process water that crosses the site boundary for included fabricatio
 - Amount rule: metered net process-water input to included fabrication and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_utilities`
@@ -162,7 +162,7 @@ Record this row only when flux-cored welding is used on parts installed in the a
 - Amount rule: measured wire issue less documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted apparatus using flux-cored welding
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_bom`
@@ -177,7 +177,7 @@ Record sodium hydroxide as active chemical mass when an alkaline cleaning bath i
 - Amount rule: purchased or issued sodium-hydroxide active mass attributable to included cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted apparatus using alkaline cleaning
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_bom`
@@ -200,7 +200,7 @@ Record segregated stainless-steel offcuts and machining scrap leaving the proces
 - Amount rule: measured mass transferred from included fabrication to a documented recipient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -215,7 +215,7 @@ Record carbon-steel offcuts and machining scrap leaving the process as a separat
 - Amount rule: measured mass transferred from included fabrication to a documented recipient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -230,7 +230,7 @@ Record spent cutting oil removed from included machining and transferred as wast
 - Amount rule: measured waste cutting-oil mass transferred off process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted apparatus with oil-based machining
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -245,7 +245,7 @@ Record the measured wastewater leaving aqueous metal cleaning or finishing befor
 - Amount rule: measured net wastewater mass transferred from included metal finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted apparatus using aqueous metal finishing
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -262,7 +262,7 @@ Use this exact compartment-specific row only when monitored fabrication particul
 - Amount rule: measured or test-derived PM10 mass at the documented high-stack release point
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted apparatus produced during the monitored period
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_air_emissions`
@@ -283,7 +283,7 @@ Record the net mass of the purchased replaceable cartridge installed in the repr
 - Amount rule: installed dry cartridge mass from product-specific bill of materials or verified weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -298,7 +298,7 @@ Record this component only when the accepted apparatus contains the specified st
 - Amount rule: installed sealing-cover mass from product-specific bill of materials or verified weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted apparatus using this sealing cover
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -313,7 +313,7 @@ Record electricity metered for assembly tools, controls configuration, acceptanc
 - Amount rule: metered electricity attributable to assembly, testing, and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_utilities`
@@ -328,7 +328,7 @@ Record fresh process water entering hydrostatic or leak testing. Reused test wat
 - Amount rule: metered fresh and make-up water entering accepted-product testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted apparatus receiving water-based testing
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_utilities`
@@ -343,7 +343,7 @@ Record the mass of corrugated board boxes delivered with the accepted apparatus.
 - Amount rule: packaging specification mass verified by issue records or weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted packaged apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -358,7 +358,7 @@ Record this row only when a Euro wooden pallet is delivered with the apparatus. 
 - Amount rule: delivered Euro-pallet mass allocated to the accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted apparatus using a Euro pallet
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -373,7 +373,7 @@ Record the mass of non-cellular PE-LD foil delivered as protective wrap. Do not 
 - Amount rule: product-specific packaging specification mass verified by issue records or weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted packaged apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -391,12 +391,14 @@ Record the mass of non-cellular PE-LD foil delivered as protective wrap. Do not 
 
 This is the PCR reference product output. Count one apparatus only after it meets the declared acceptance criteria and includes the configuration and packaging represented by the foreground inventory; the category-wide TianGong product UUID remains unresolved.
 
+Output measurement — exactly 1 accepted and packaged apparatus.
+
 - Selected flow: Filtering or purifying machinery and apparatus for liquids or gases
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: exactly 1 accepted and packaged apparatus
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -412,7 +414,7 @@ Record wastewater leaving hydrostatic or leak testing for sewerage or external t
 - Amount rule: measured wastewater mass leaving the test-water loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted apparatus receiving water-based testing
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_wastewater`
@@ -432,18 +434,20 @@ Record wastewater leaving hydrostatic or leak testing for sewerage or external t
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_bom` | `fabrication_finishing` | product-specific material and process-chemical inputs | engineering bill of materials, purchase and issue records, returns, stock change | product model; material identity and grade; supplier; issued mass; returned mass; opening and closing stock; accepted quantity | reconcile engineering BoM with stores and production-order records | kg | each production order; aggregate monthly | representative reporting period or the full campaign for batch production | all sites performing included fabrication | net issued mass attributable to accepted units divided by accepted unit count | approved BoM revision; invoices; calibrated scale or supplier mass; issue and return records; reconciliation sign-off |
-| `cp_fabrication_utilities` | `fabrication_finishing` | electricity and process-water inputs | submeter, utility meter, or logged equipment meter | meter id; opening and closing readings; unit; operating period; included equipment; accepted quantity | read calibrated meters and reconcile with site totals | native meter unit and converted MJ or kg | each shift or batch; aggregate monthly | representative reporting period or full campaign | meters covering included fabrication and finishing | net use after documented internal recovery divided by accepted unit count under section 7 | calibration record; meter photographs or exports; site-utility reconciliation; conversion worksheet |
-| `cp_fabrication_wastes` | `fabrication_finishing` | segregated scrap, waste cutting oil, and wastewater outputs | scale tickets, waste transfer notes, tank or flow meters | waste identity; grade or composition; mass or volume; density if converted; date; recipient; treatment destination; accepted quantity | weigh or meter each transfer and reconcile storage change | kg | each transfer; aggregate monthly | same period as production inventory | all included fabrication and finishing lines | transferred quantity adjusted for storage change and allocated under section 7 | scale calibration; transfer note; waste classification; recipient receipt; storage reconciliation |
-| `cp_fabrication_air_emissions` | `fabrication_finishing` | PM10 high-stack emission | continuous monitor or representative stack test with operating records | stack id and compartment; particle-size definition; concentration; flow rate; test duration; operating load; accepted quantity | calculate released mass only for the documented urban high-stack compartment | kg | continuous aggregation or each valid test campaign | representative operating states in the reporting period | each included emission point | measured concentration multiplied by dry-gas flow and duration, then allocated to accepted units | accredited test report or monitor QA; calibration; flow and moisture correction; operating log |
-| `cp_assembly_bom` | `assembly_testing_packaging` | installed filter and sealing components plus delivered packaging | product-specific BoM, packaging specification, issue records, weighing | model and configuration; component identity; material; quantity; unit mass; issued mass; returns; packaging scenario | reconcile released BoM and packaging specification with stores records and sample weighing | kg | each model revision and production order; aggregate monthly | representative reporting period or full campaign | all assembly and packaging sites | net installed or delivered mass divided by accepted unit count | released drawings and BoM; supplier declarations; issue records; calibrated sample weighing |
-| `cp_assembly_utilities` | `assembly_testing_packaging` | electricity and fresh test-water inputs | assembly and test meters, test logs | meter id; readings; unit; test method; water make-up; recirculation; accepted quantity | meter included assembly, test, drying, and packaging operations | native meter unit and converted MJ or kg | each test batch; aggregate monthly | representative reporting period or full campaign | all included assembly and test stations | net use divided by accepted unit count under section 7 | calibration; test log; meter export; site-total reconciliation; conversion worksheet |
+| `cp_fabrication_bom` | `fabrication_finishing` | product-specific material and process-chemical inputs | engineering bill of materials, purchase and issue records, returns, stock change | product model; material identity and grade; supplier; issued mass; returned mass; opening and closing stock; accepted quantity | reconcile engineering BoM with stores and production-order records. net issued mass attributable to accepted units divided by accepted unit count | kg | each production order; aggregate monthly | representative reporting period or the full campaign for batch production | all sites performing included fabrication | per reference flow | approved BoM revision; invoices; calibrated scale or supplier mass; issue and return records; reconciliation sign-off |
+| `cp_fabrication_utilities` | `fabrication_finishing` | electricity and process-water inputs | submeter, utility meter, or logged equipment meter | meter id; opening and closing readings; unit; operating period; included equipment; accepted quantity | read calibrated meters and reconcile with site totals. net use after documented internal recovery divided by accepted unit count under section 7 | native meter unit and converted MJ or kg | each shift or batch; aggregate monthly | representative reporting period or full campaign | meters covering included fabrication and finishing | per reference flow | calibration record; meter photographs or exports; site-utility reconciliation; conversion worksheet |
+| `cp_fabrication_wastes` | `fabrication_finishing` | segregated scrap, waste cutting oil, and wastewater outputs | scale tickets, waste transfer notes, tank or flow meters | waste identity; grade or composition; mass or volume; density if converted; date; recipient; treatment destination; accepted quantity | weigh or meter each transfer and reconcile storage change. transferred quantity adjusted for storage change and allocated under section 7 | kg | each transfer; aggregate monthly | same period as production inventory | all included fabrication and finishing lines | per reference flow | scale calibration; transfer note; waste classification; recipient receipt; storage reconciliation |
+| `cp_fabrication_air_emissions` | `fabrication_finishing` | PM10 high-stack emission | continuous monitor or representative stack test with operating records | stack id and compartment; particle-size definition; concentration; flow rate; test duration; operating load; accepted quantity | calculate released mass only for the documented urban high-stack compartment. measured concentration multiplied by dry-gas flow and duration, then allocated to accepted units | kg | continuous aggregation or each valid test campaign | representative operating states in the reporting period | each included emission point | per reference flow | accredited test report or monitor QA; calibration; flow and moisture correction; operating log |
+| `cp_assembly_bom` | `assembly_testing_packaging` | installed filter and sealing components plus delivered packaging | product-specific BoM, packaging specification, issue records, weighing | model and configuration; component identity; material; quantity; unit mass; issued mass; returns; packaging scenario | reconcile released BoM and packaging specification with stores records and sample weighing. net installed or delivered mass divided by accepted unit count | kg | each model revision and production order; aggregate monthly | representative reporting period or full campaign | all assembly and packaging sites | per reference flow | released drawings and BoM; supplier declarations; issue records; calibrated sample weighing |
+| `cp_assembly_utilities` | `assembly_testing_packaging` | electricity and fresh test-water inputs | assembly and test meters, test logs | meter id; readings; unit; test method; water make-up; recirculation; accepted quantity | meter included assembly, test, drying, and packaging operations. net use divided by accepted unit count under section 7 | native meter unit and converted MJ or kg | each test batch; aggregate monthly | representative reporting period or full campaign | all included assembly and test stations | per reference flow | calibration; test log; meter export; site-total reconciliation; conversion worksheet |
 | `cp_assembly_output` | `assembly_testing_packaging` | accepted complete apparatus | serial-number register and acceptance record | model; serial number; configuration; test result; completion date; packaging status; dry shipping mass | count only accepted and packaged units matching the declared configuration | Item(s) | each completed unit | same period as input and waste data | all final assembly sites | accepted count is the denominator for reference-flow normalization | signed acceptance record; serial register; packaging release; rejected-unit log |
-| `cp_assembly_wastewater` | `assembly_testing_packaging` | wastewater from water-based acceptance testing | test-loop meter, tank record, or waste transfer record | water input; recovered volume; wastewater quantity; density; discharge date; destination; test count | meter wastewater leaving the recirculation loop and reconcile input, recovery, and storage | kg | each discharge; aggregate monthly | same period as water input and accepted production | all water-based test stations | net wastewater leaving the process divided by accepted unit count | calibrated meter or tank; discharge record; water balance; treatment or sewer receipt |
+| `cp_assembly_wastewater` | `assembly_testing_packaging` | wastewater from water-based acceptance testing | test-loop meter, tank record, or waste transfer record | water input; recovered volume; wastewater quantity; density; discharge date; destination; test count | meter wastewater leaving the recirculation loop and reconcile input, recovery, and storage. net wastewater leaving the process divided by accepted unit count | kg | each discharge; aggregate monthly | same period as water input and accepted production | all water-based test stations | per reference flow | calibrated meter or tank; discharge record; water balance; treatment or sewer receipt |
 
 ### Calculation Rules
 

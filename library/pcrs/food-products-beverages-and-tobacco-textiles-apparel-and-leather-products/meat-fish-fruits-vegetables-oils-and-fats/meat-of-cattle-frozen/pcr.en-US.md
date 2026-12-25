@@ -41,7 +41,7 @@ Fresh or chilled cattle meat, edible offal, prepared meals, cooked or cured meat
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of cattle, frozen `16e6d353-2acd-4dc3-99b3-fce9d27fbbd7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -106,7 +106,7 @@ Record accepted cattle lots and measured live weight entering the integrated aba
 - Amount rule: Sum accepted live-weight records for cattle attributable to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen cattle meat reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_material_balance`
@@ -124,13 +124,15 @@ Record accepted cattle lots and measured live weight entering the integrated aba
 
 Record metered or defensibly sub-metered electricity for receiving, slaughter, dressing, chilling, pumps, compressed air, lighting, and sanitation.
 
+Source basis — per 1 kg dressed chilled meat output.
+
 - Selected flow: Electricity, supplied at plant (UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity allocated to the process and production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -147,13 +149,15 @@ Record metered or defensibly sub-metered electricity for receiving, slaughter, d
 
 Record incoming process and sanitation water, preserving measured volume and any conversion to mass.
 
+Source basis — per 1 kg dressed chilled meat output.
+
 - Selected flow: Process water (UUID unresolved)
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered water entering the process during the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources: `fao-leap-large-ruminants-2016`; `codex-cxc-58-2005`
@@ -170,13 +174,15 @@ Record incoming process and sanitation water, preserving measured volume and any
 
 Record each fuel or purchased thermal-energy carrier separately. Direct combustion emissions shall be inventoried as substance-specific elementary flows when combustion occurs inside the foreground.
 
+Source basis — per 1 kg dressed chilled meat output.
+
 - Selected flow: Fuel or thermal energy, carrier-specific (UUID unresolved)
 - Flow property / unit: Energy or mass / MJ, kWh, or kg
 - Amount rule: Metered or invoiced carrier quantity allocated to slaughter and primary chilling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -201,12 +207,14 @@ Record each fuel or purchased thermal-energy carrier separately. Direct combusti
 
 Calculate the accepted chilled meat output from calibrated lot weights after dressing and primary chilling.
 
+Source basis — per production lot and per 1 kg downstream net frozen cattle meat.
+
 - Selected flow: Dressed and chilled cattle meat (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured chilled carcass and edible meat mass transferred to the next included process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production lot and per 1 kg downstream net frozen cattle meat
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_material_balance`
@@ -224,13 +232,15 @@ Calculate the accepted chilled meat output from calibrated lot weights after dre
 
 Record each revenue-generating hide, edible co-product, tallow, rendering material, or other product separately by mass and revenue category. Flow UUIDs remain unresolved pending exact lookup.
 
+Source basis — per production lot and per 1 kg dressed chilled meat output.
+
 - Selected flow: Slaughter co-product, product-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of each saleable co-product by production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production lot and per 1 kg dressed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_material_balance`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -249,13 +259,15 @@ Record each revenue-generating hide, edible co-product, tallow, rendering materi
 
 Record condemned material, gut contents, screenings, and other non-revenue residuals by treatment route without recasting saleable co-products as waste.
 
+Source basis — per 1 kg dressed chilled meat output.
+
 - Selected flow: Slaughter residual or condemned material, route-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass dispatched to each treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastes`
 - Sources: `fao-leap-large-ruminants-2016`; `codex-cxc-58-2005`
@@ -272,13 +284,15 @@ Record condemned material, gut contents, screenings, and other non-revenue resid
 
 Record wastewater volume or mass, treatment destination, and measured or sampled load indicators required by the selected treatment dataset.
 
+Source basis — per 1 kg dressed chilled meat output.
+
 - Selected flow: Wastewater from meat processing (UUID unresolved)
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered wastewater discharge plus documented unmetered streams
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg dressed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastes`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -303,13 +317,15 @@ Record wastewater volume or mass, treatment destination, and measured or sampled
 
 Record internal transfer or purchased chilled cattle meat by presentation and lot. Purchased meat requires a traceable upstream dataset covering omitted production stages.
 
+Source basis — per 1 kg prepared chilled meat sent to freezing.
+
 - Selected flow: Chilled cattle meat (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured chilled meat mass accepted for the declared preparation route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared chilled meat sent to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_material_balance`
 - Sources: `codex-cxc-58-2005`; `fao-leap-large-ruminants-2016`
@@ -326,13 +342,15 @@ Record internal transfer or purchased chilled cattle meat by presentation and lo
 
 Record primary and secondary packaging by material and mass; exclude reusable transport items from net product mass and model them separately when in scope.
 
+Source basis — per 1 kg prepared chilled meat sent to freezing.
+
 - Selected flow: Food-contact and secondary packaging material, material-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Issued packaging less documented returns and unused stock, by material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared chilled meat sent to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_material_balance`
 - Sources: `codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991`
@@ -349,13 +367,15 @@ Record primary and secondary packaging by material and mass; exclude reusable tr
 
 Record electricity for cutting, deboning, mincing, packaging, room cooling, compressed air, and sanitation attributable to this process.
 
+Source basis — per 1 kg prepared chilled meat output.
+
 - Selected flow: Electricity, supplied at plant (UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or defensibly sub-metered electricity allocated to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_utilities`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -385,7 +405,7 @@ Record the net prepared meat transferred to freezing, preserving presentation, b
 - Amount rule: Measured accepted net meat mass transferred to freezing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen cattle meat reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_material_balance`
@@ -403,13 +423,15 @@ Record the net prepared meat transferred to freezing, preserving presentation, b
 
 Record bones, fat, trimmings, or other saleable outputs separately when they leave for another market.
 
+Source basis — per 1 kg prepared chilled meat output.
+
 - Selected flow: Preparation co-product, product-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of each revenue-generating output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_material_balance`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -428,13 +450,15 @@ Record bones, fat, trimmings, or other saleable outputs separately when they lea
 
 Record non-revenue meat rejects and packaging scrap separately by treatment route.
 
+Source basis — per 1 kg prepared chilled meat output.
+
 - Selected flow: Meat-processing or packaging waste, route-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste mass dispatched to each treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_material_balance`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -459,13 +483,15 @@ Record non-revenue meat rejects and packaging scrap separately by treatment rout
 
 Record the net meat mass and temperature entering the freezing equipment by lot.
 
+Source basis — per 1 kg released frozen cattle meat.
+
 - Selected flow: Prepared chilled cattle meat (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured input mass to the quick-freezing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released frozen cattle meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_batch_energy`
 - Sources: `codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991`
@@ -482,13 +508,15 @@ Record the net meat mass and temperature entering the freezing equipment by lot.
 
 Record freezer, fan, pump, conveyor, defrost, and attributable auxiliary electricity during the batch or continuous production period.
 
+Source basis — per 1 kg released frozen cattle meat.
+
 - Selected flow: Electricity, supplied at plant (UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity allocated to frozen product released in the same operating period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released frozen cattle meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_batch_energy`
 - Sources: `codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991`
@@ -505,13 +533,15 @@ Record freezer, fan, pump, conveyor, defrost, and attributable auxiliary electri
 
 Record each refrigerant species added to equipment serving quick freezing and allocate only the attributable portion.
 
+Source basis — per 1 kg released frozen cattle meat.
+
 - Selected flow: Refrigerant, substance-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant additions allocated from a documented system mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released frozen cattle meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -536,13 +566,15 @@ Record each refrigerant species added to equipment serving quick freezing and al
 
 Release only lots whose thermal-centre temperature and food-safety checks meet the declared requirements.
 
+Source basis — exactly 1 kg released frozen cattle meat before included storage losses.
+
 - Selected flow: Frozen cattle meat, internal transfer (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net frozen product mass released after thermal stabilization
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg released frozen cattle meat before included storage losses
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_batch_energy`
 - Sources: `codex-cxc-8-1976-2008`
@@ -561,13 +593,15 @@ Release only lots whose thermal-centre temperature and food-safety checks meet t
 
 Record rejected product, purge, damaged packaging, and other losses by treatment route.
 
+Source basis — per 1 kg released frozen cattle meat.
+
 - Selected flow: Freezing reject or product loss, route-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected or lost mass leaving the freezing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released frozen cattle meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_batch_energy`
 - Sources: `codex-cxc-8-1976-2008`
@@ -586,13 +620,15 @@ Record rejected product, purge, damaged packaging, and other losses by treatment
 
 Inventory each leaked refrigerant as a substance-specific elementary flow; do not use an aggregate refrigerant-emissions proxy. UUIDs remain unresolved until the specific refrigerant is known and exactly matched.
 
+Source basis — per 1 kg released frozen cattle meat.
+
 - Selected flow: Refrigerant emitted to air, substance-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered refrigerant loss attributable to quick freezing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released frozen cattle meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `fao-leap-large-ruminants-2016`
@@ -620,7 +656,7 @@ Record lot mass, entry time, packaging form, and thermal condition at cold-store
 - Amount rule: Measured net frozen meat mass accepted into storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen cattle meat at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_lot_energy_temperature`
@@ -638,12 +674,14 @@ Record lot mass, entry time, packaging form, and thermal condition at cold-store
 
 Record cold-store compressors, fans, pumps, defrost, lighting, controls, and attributable auxiliaries over the actual lot storage duration.
 
+Source basis — per kg-month of frozen meat stored, then normalized to the actual reference-lot duration.
+
 - Selected flow: Electricity, supplied at plant (UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: Time- and capacity-consistent allocation of metered cold-store electricity to stored lot mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg-month of frozen meat stored, then normalized to the actual reference-lot duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_lot_energy_temperature`
@@ -661,12 +699,14 @@ Record cold-store compressors, fans, pumps, defrost, lighting, controls, and att
 
 Record each refrigerant species added to equipment serving frozen storage and allocate only the attributable portion.
 
+Source basis — per kg-month of frozen meat stored, then normalized to actual duration.
+
 - Selected flow: Refrigerant, substance-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant additions allocated from the cold-store system mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg-month of frozen meat stored, then normalized to actual duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -692,12 +732,14 @@ Record each refrigerant species added to equipment serving frozen storage and al
 
 This row realizes the functional unit after all included storage losses. The Tiangong product UUID is held only in the reference-flow definition and is not repeated as an inventory UUID.
 
+Output measurement — exactly 1 kg net frozen cattle meat at the declared plant gate.
+
 - Selected flow: Meat of cattle, frozen, reference product
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net frozen cattle meat at the declared plant gate
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -723,7 +765,7 @@ Record dehydration, damaged packs, temperature-abuse rejects, and expired lots b
 - Amount rule: Measured inventory loss and rejected mass during the declared storage period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen cattle meat at the declared gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_lot_energy_temperature`
@@ -743,12 +785,14 @@ Record dehydration, damaged packs, temperature-abuse rejects, and expired lots b
 
 Inventory each leaked refrigerant as a substance-specific elementary flow using the same system mass balance as refrigerant make-up.
 
+Source basis — per kg-month of frozen meat stored, then normalized to actual duration.
+
 - Selected flow: Refrigerant emitted to air, substance-specific (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered refrigerant loss attributable to stored lots
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg-month of frozen meat stored, then normalized to actual duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -778,14 +822,14 @@ Inventory each leaked refrigerant as a substance-specific elementary flow using 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_slaughter_material_balance` | `slaughter_and_dressing` | live cattle, dressed meat, and saleable co-products | lot weight and dispatch records | lot_id; animal_count; live_weight; hot_carcass_weight; chilled_weight; co_product_type; co_product_mass; timestamp | calibrated scales reconciled to production and dispatch records | kg | each lot | all production days in the representative period | each included abattoir | sum by lot and output category; reconcile opening and closing work-in-process | scale calibration, lot traceability, reconciliation sign-off, and exception log |
-| `cp_slaughter_utilities` | `slaughter_and_dressing` | electricity, fuels, thermal energy, and water | meter, invoice, and operating-hour records | meter_id; opening_reading; closing_reading; fuel_quantity; water_volume; operating_hours; production_mass; allocation_basis | direct meters or documented sub-meter/allocation method | kWh; MJ; kg; m3 | shift, day, or invoice period | representative continuous 12-month period where available | each included facility and utility system | subtract non-production uses; allocate shared use consistently; normalize to chilled output | meter calibration, invoices, allocation worksheet, and missing-data flags |
-| `cp_slaughter_wastes` | `slaughter_and_dressing` | wastewater, condemned material, and non-revenue residuals | flowmeter, weighbridge, manifest, and laboratory records | stream_id; mass_or_volume; destination; treatment_route; COD; nitrogen; sampling_time | metering or weighing plus representative composite sampling where treatment data require composition | kg; m3; mg/L | each dispatch and scheduled sampling | same period as product and utilities | each included discharge and waste route | aggregate by stream and route; preserve sampled loads and uncertainty | meter or scale checks, laboratory report, waste manifest, and mass-balance reconciliation |
-| `cp_cutting_material_balance` | `cutting_and_packaging` | chilled meat, prepared meat, packaging, co-products, and rejects | batch weights and stock issue records | batch_id; input_mass; output_mass; presentation; bone_state; packaging_material; packaging_mass; co_product_mass; reject_mass | calibrated scales and inventory issue/return records | kg | each batch | all batches in representative period | each included cutting or packaging line | reconcile mass by batch; aggregate only like presentations | calibration, batch traveller, packaging bill, and yield reconciliation |
-| `cp_cutting_utilities` | `cutting_and_packaging` | cutting-room and packaging electricity | meter and operating records | meter_id; reading; operating_hours; line_output; allocation_basis | sub-meter or documented engineering allocation from facility meter | kWh | shift or day | same period as prepared-meat output | each included line and shared utility | allocate shared electricity consistently and normalize to prepared output | meter evidence, equipment schedule, and allocation review |
-| `cp_freezing_batch_energy` | `quick_freezing` | meat input, frozen output, electricity, rejects, and release temperature | batch or continuous-run records | lot_id; input_mass; output_mass; electricity; start_time; end_time; inlet_temperature; thermal_centre_temperature; reject_mass | calibrated scales, electricity meter, and calibrated product-temperature sensors | kg; kWh; °C; h | each lot or continuous run | all freezing runs in representative period | each freezer and production line | match energy and mass time windows; normalize to released frozen output | meter calibration, temperature-sensor calibration, release record, and downtime log |
-| `cp_refrigerant_balance` | `quick_freezing` | freezer and cold-store refrigerant make-up and emissions | refrigerant inventory and service records | refrigerant_species; opening_inventory; additions; recovery; transfers; closing_inventory; equipment_id; service_date | mass balance from weighed cylinders, purchase records, and service logs | kg | each service event with annual reconciliation | representative 12-month period including seasonal operation | each refrigeration system serving included processes | calculate unrecovered loss by species and allocate using documented equipment service or load basis | cylinder weights, invoices, technician logs, leak test, and reconciliation |
-| `cp_storage_lot_energy_temperature` | `frozen_storage` | stored mass, duration, electricity, temperatures, losses, and release mass | warehouse management, interval meter, temperature logger, and loss records | lot_id; entry_mass; exit_mass; entry_time; exit_time; interval_kWh; air_temperature; product_temperature; loss_reason; loss_mass | lot timestamps linked to interval electricity and calibrated continuous temperature loggers | kg; day; kWh; °C | continuous temperature and meter intervals; each lot movement | complete declared storage period and representative annual facility period | each included cold room and lot | calculate lot-days; allocate electricity consistently by capacity and time; reconcile losses | logger and meter calibration, alarm history, stock reconciliation, and corrective-action record |
+| `cp_slaughter_material_balance` | `slaughter_and_dressing` | live cattle, dressed meat, and saleable co-products | lot weight and dispatch records | lot_id; animal_count; live_weight; hot_carcass_weight; chilled_weight; co_product_type; co_product_mass; timestamp | calibrated scales reconciled to production and dispatch records. sum by lot and output category; reconcile opening and closing work-in-process | kg | each lot | all production days in the representative period | each included abattoir | per 1 kg reference flow | scale calibration, lot traceability, reconciliation sign-off, and exception log |
+| `cp_slaughter_utilities` | `slaughter_and_dressing` | electricity, fuels, thermal energy, and water | meter, invoice, and operating-hour records | meter_id; opening_reading; closing_reading; fuel_quantity; water_volume; operating_hours; production_mass; allocation_basis | direct meters or documented sub-meter/allocation method. subtract non-production uses; allocate shared use consistently; normalize to chilled output | kWh; MJ; kg; m3 | shift, day, or invoice period | representative continuous 12-month period where available | each included facility and utility system | per 1 kg reference flow | meter calibration, invoices, allocation worksheet, and missing-data flags |
+| `cp_slaughter_wastes` | `slaughter_and_dressing` | wastewater, condemned material, and non-revenue residuals | flowmeter, weighbridge, manifest, and laboratory records | stream_id; mass_or_volume; destination; treatment_route; COD; nitrogen; sampling_time | metering or weighing plus representative composite sampling where treatment data require composition. aggregate by stream and route; preserve sampled loads and uncertainty | kg; m3; mg/L | each dispatch and scheduled sampling | same period as product and utilities | each included discharge and waste route | per 1 kg reference flow | meter or scale checks, laboratory report, waste manifest, and mass-balance reconciliation |
+| `cp_cutting_material_balance` | `cutting_and_packaging` | chilled meat, prepared meat, packaging, co-products, and rejects | batch weights and stock issue records | batch_id; input_mass; output_mass; presentation; bone_state; packaging_material; packaging_mass; co_product_mass; reject_mass | calibrated scales and inventory issue/return records. reconcile mass by batch; aggregate only like presentations | kg | each batch | all batches in representative period | each included cutting or packaging line | per 1 kg reference flow | calibration, batch traveller, packaging bill, and yield reconciliation |
+| `cp_cutting_utilities` | `cutting_and_packaging` | cutting-room and packaging electricity | meter and operating records | meter_id; reading; operating_hours; line_output; allocation_basis | sub-meter or documented engineering allocation from facility meter. allocate shared electricity consistently and normalize to prepared output | kWh | shift or day | same period as prepared-meat output | each included line and shared utility | per 1 kg reference flow | meter evidence, equipment schedule, and allocation review |
+| `cp_freezing_batch_energy` | `quick_freezing` | meat input, frozen output, electricity, rejects, and release temperature | batch or continuous-run records | lot_id; input_mass; output_mass; electricity; start_time; end_time; inlet_temperature; thermal_centre_temperature; reject_mass | calibrated scales, electricity meter, and calibrated product-temperature sensors. match energy and mass time windows; normalize to released frozen output | kg; kWh; °C; h | each lot or continuous run | all freezing runs in representative period | each freezer and production line | per 1 kg reference flow | meter calibration, temperature-sensor calibration, release record, and downtime log |
+| `cp_refrigerant_balance` | `quick_freezing` | freezer and cold-store refrigerant make-up and emissions | refrigerant inventory and service records | refrigerant_species; opening_inventory; additions; recovery; transfers; closing_inventory; equipment_id; service_date | mass balance from weighed cylinders, purchase records, and service logs. calculate unrecovered loss by species and allocate using documented equipment service or load basis | kg | each service event with annual reconciliation | representative 12-month period including seasonal operation | each refrigeration system serving included processes | per 1 kg reference flow | cylinder weights, invoices, technician logs, leak test, and reconciliation |
+| `cp_storage_lot_energy_temperature` | `frozen_storage` | stored mass, duration, electricity, temperatures, losses, and release mass | warehouse management, interval meter, temperature logger, and loss records | lot_id; entry_mass; exit_mass; entry_time; exit_time; interval_kWh; air_temperature; product_temperature; loss_reason; loss_mass | lot timestamps linked to interval electricity and calibrated continuous temperature loggers. calculate lot-days; allocate electricity consistently by capacity and time; reconcile losses | kg; day; kWh; °C | continuous temperature and meter intervals; each lot movement | complete declared storage period and representative annual facility period | each included cold room and lot | per 1 kg reference flow | logger and meter calibration, alarm history, stock reconciliation, and corrective-action record |
 | `cp_coproduct_revenue` | `slaughter_and_dressing` | allocation shares for meat and co-products | sales and production records | product_id; mass; net_price; currency; market; transaction_date; excluded_fees | audited or traceable invoices matched to production quantities | kg and currency/kg | each transaction, summarized monthly | representative 12-month period aligned with inventory | each included facility and output market | calculate revenue by product and representative revenue shares; test material price variation | invoice sample, currency method, reconciliation to accounts, and sensitivity worksheet |
 
 ### Calculation Rules
@@ -799,6 +843,7 @@ Inventory each leaked refrigerant as a substance-specific elementary flow using 
 | `calc_storage_energy` | frozen storage | allocated storage electricity = interval electricity × documented lot allocation share; lot result = sum allocated electricity over entry-to-exit intervals | interval electricity; lot mass; occupied capacity; entry and exit time | kWh per stored lot and kWh/(kg·month) | `codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991` |
 | `calc_revenue_share` | shared slaughter and preparation burdens | revenue share_i = quantity_i × representative net price_i / sum(quantity_j × representative net price_j) for all revenue-generating co-products j | product quantities; net prices; currency and period | allocation share by product | `fao-leap-large-ruminants-2016` |
 | `calc_mass_balance` | each process and full foreground | mass-balance gap = total measured inputs - total measured product outputs - total measured waste outputs - documented inventory change; investigate rather than force-close material gaps | inputs; outputs; wastes; inventory change | absolute and relative mass-balance gap | `fao-leap-large-ruminants-2016` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

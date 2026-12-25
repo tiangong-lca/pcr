@@ -41,7 +41,7 @@ The foreground boundary begins with accepted aquatic raw material at the product
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Flours, meals and pellets, inedible, of fish, crustaceans, molluscs or other aquatic invertebrates `c14df87e-86ae-4718-a6a6-f8808c8fe661` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,7 +105,7 @@ Record lot-specific fish, crustacean, mollusc or other aquatic-invertebrate mate
 - Amount rule: measured accepted wet or declared dry mass by lot, before preparation losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -132,7 +132,7 @@ Calculate the mass transferred after draining, sorting and size reduction. Trans
 - Amount rule: accepted mass minus measured rejects, removed free liquid and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -143,13 +143,15 @@ Calculate the mass transferred after draining, sorting and size reduction. Trans
 
 Record rejected raw material, foreign matter and separately removed material by actual treatment destination; do not classify a marketable output as waste.
 
+Source basis — per kg accepted raw material.
+
 - Selected flow: Receiving rejects (site-selected Tiangong waste flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass by lot and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted raw material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Range: Provisional reject-fraction screen; applies only when calibrated reject weighing is unavailable and shall be replaced when representative lot records exist
@@ -171,13 +173,15 @@ Record rejected raw material, foreign matter and separately removed material by 
 
 Record only material assigned to this route. The same material shall not enter `direct_drying_conversion`.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Prepared aquatic-animal material (site-selected Tiangong flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured route-feed mass reconciled to `prepared_material_output`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
 - Sources: `codex-cxc-52-2003`
@@ -186,13 +190,15 @@ Record only material assigned to this route. The same material shall not enter `
 
 Record metered or allocated electricity for cooking controls, pressing, pumping, drying auxiliaries and milling on this route.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Electricity, supplied (site-selected Tiangong flow; UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: route-metered electricity or allocation from a documented submetering calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
 - Range: Provisional electricity screen; applies only before representative route metering and shall be replaced when metered campaign data are available
@@ -208,13 +214,15 @@ Record metered or allocated electricity for cooking controls, pressing, pumping,
 
 Record each purchased steam, heat or fuel carrier separately; record direct combustion emissions under the corresponding elementary flows.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Thermal energy carrier (carrier-specific Tiangong flow; UUID unresolved)
 - Flow property / unit: Energy / MJ
 - Amount rule: metered carrier consumption and lower- or higher-heating-value convention as declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
 - Range: Provisional thermal-energy screen; applies only before representative route metering and shall be replaced when carrier-specific metered data are available
@@ -234,13 +242,15 @@ Record each purchased steam, heat or fuel carrier separately; record direct comb
 
 Measure dried intermediate sent to final conditioning and record moisture at the transfer point.
 
+Source basis — per kg prepared material input.
+
 - Selected flow: Inedible aquatic-animal meal intermediate (site-selected Tiangong flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass on the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
 - Range: Provisional intermediate-yield screen; applies only until complete route mass balances are reviewed and shall then be replaced by facility evidence
@@ -256,13 +266,15 @@ Measure dried intermediate sent to final conditioning and record moisture at the
 
 Record each marketable separated output independently. If none is produced, record the row as not applicable rather than assigning zero burden by assumption.
 
+Source basis — per kg prepared material input.
+
 - Selected flow: Recovered aquatic-animal co-product (co-product-specific Tiangong flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured saleable co-product mass by type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
 - Range: Provisional co-product-yield screen; applies only where a co-product is recovered and shall be replaced when representative separation records exist
@@ -280,13 +292,15 @@ Record each marketable separated output independently. If none is produced, reco
 
 Record wastewater and solid residues separately in the foreground dataset by treatment destination; this card defines their common collection rule, not a combined database flow.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Wastewater or process residue (waste-specific Tiangong flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured discharge or transfer quantity for each waste type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
 - Range: Provisional waste-output screen; applies only before waste-specific measurement and shall be replaced by monitored discharge and transfer records
@@ -304,13 +318,15 @@ Record wastewater and solid residues separately in the foreground dataset by tre
 
 Record each measured or calculated direct combustion, drying or dust emission as its own elementary flow when it crosses the environment boundary.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Direct emission (substance-specific Tiangong elementary flow; UUID unresolved)
 - Flow property / unit: substance-specific property / substance-specific unit
 - Amount rule: monitored value or calculation from collected carrier use and a reviewed factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_route_records`
 
@@ -324,13 +340,15 @@ Record each measured or calculated direct combustion, drying or dust emission as
 
 Record only material assigned to direct drying without a pressing/separation stage. The same material shall not enter `wet_thermal_conversion`.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Prepared aquatic-animal material (site-selected Tiangong flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured route-feed mass reconciled to `prepared_material_output`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_route_records`
 
@@ -338,13 +356,15 @@ Record only material assigned to direct drying without a pressing/separation sta
 
 Record electricity and each thermal carrier as separate product-flow exchanges in the foreground dataset, using this common route collection rule.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Electricity or thermal energy carrier (carrier-specific Tiangong flow; UUID unresolved)
 - Flow property / unit: Energy / kWh or MJ, retained by carrier
 - Amount rule: metered carrier-specific consumption; do not sum unlike units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_route_records`
 - Range: Provisional combined route-energy screen; applies only for first-pass completeness review and shall be replaced by separate carrier-specific ranges when representative metering exists
@@ -364,13 +384,15 @@ Record electricity and each thermal carrier as separate product-flow exchanges i
 
 Measure dried and milled intermediate sent to final conditioning and record moisture at the transfer point.
 
+Source basis — per kg prepared material input.
+
 - Selected flow: Inedible aquatic-animal meal intermediate (site-selected Tiangong flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass on the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_route_records`
 - Range: Provisional direct-route yield screen; applies only until complete route mass balances are reviewed and shall then be replaced by facility evidence
@@ -388,13 +410,15 @@ Measure dried and milled intermediate sent to final conditioning and record mois
 
 Record non-recycled rejects, dust-control residues and off-specification material by treatment destination; internal recycle is recorded separately and not double counted as waste.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Direct-route process waste (waste-specific Tiangong flow; UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured waste transfer minus documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_route_records`
 - Range: Provisional direct-route waste screen; applies only before representative waste weighing and shall be replaced when route-specific records exist
@@ -412,13 +436,15 @@ Record non-recycled rejects, dust-control residues and off-specification materia
 
 Record each measured or calculated direct combustion or particulate emission as its own elementary flow when it crosses the environment boundary.
 
+Source basis — per kg dried meal intermediate.
+
 - Selected flow: Direct emission (substance-specific Tiangong elementary flow; UUID unresolved)
 - Flow property / unit: substance-specific property / substance-specific unit
 - Amount rule: monitored value or calculation from collected carrier use and a reviewed factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried meal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_route_records`
 
@@ -437,7 +463,7 @@ Receive intermediate from exactly one route per lot or separately metered datase
 - Amount rule: measured input reconciled to the selected route output and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -451,7 +477,7 @@ Record electricity for final milling, sieving, optional pelletizing, cooling and
 - Amount rule: metered electricity or documented equipment-level calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -473,7 +499,7 @@ Include each packaging material only when packaging is supplied with the factory
 - Amount rule: measured or purchase-reconciled packaging consumption net of unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -494,12 +520,14 @@ Include each packaging material only when packaging is supplied with the factory
 
 Release the reference product only after confirming its non-food identity, declared product form and required mass-basis qualifiers.
 
+Output measurement — fixed reference output of 1 kg net conforming product.
+
 - Selected flow: Flours, meals and pellets, inedible, of fish, crustaceans, molluscs or other aquatic invertebrates `c14df87e-86ae-4718-a6a6-f8808c8fe661`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: fixed reference output of 1 kg net conforming product
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -514,7 +542,7 @@ Record off-specification product, packaging losses and non-recycled fines separa
 - Amount rule: measured mass minus documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -541,10 +569,10 @@ Record off-specification product, packaging losses and non-recycled fines separa
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `raw_material_receiving` | accepted material, prepared transfer, removed liquid and rejects | lot ticket, scale record, inspection and specification record | lot_id; source composition; inedible status; gross_mass; net/drained/deglazed_mass; moisture; salt_or_salinity; free_liquid_or_glaze; rejects; inventory_change | calibrated weighing plus lot inspection and representative sampling | kg and declared fractions | each lot | representative production period including material variability | all included receiving points | reconcile accepted input to prepared transfer, rejects, removed liquid and stock change; normalize to net reference output | scale calibration; sampling/test method; lot traceability; reconciliation sign-off |
-| `cp_wet_route_records` | `wet_thermal_conversion` | route feed, utilities, intermediate, co-products, wastes and direct emissions | batch log, meter, invoice, laboratory result and waste record | batch_id; feed_mass; feed_moisture; electricity; carrier_energy; water; intermediate_mass/moisture; co-product_mass; wastewater; residue; emission_activity_data; inventory_change | route submetering and batch mass balance; calculate emissions only with reviewed factors | kg, kWh, MJ and substance-specific units | each batch or meter interval | representative operating period covering load and raw-material variability | all equipment assigned to wet route | aggregate only compatible batches; normalize to dried intermediate and then net reference output | meter calibration; carrier conversion convention; moisture method; mass-balance closure; factor identity |
-| `cp_direct_route_records` | `direct_drying_conversion` | route feed, energy, intermediate, wastes and direct emissions | batch log, meter, invoice, laboratory result and waste record | batch_id; feed_mass/moisture; electricity; thermal_carrier; intermediate_mass/moisture; rejects; fines; emission_activity_data; inventory_change | route submetering and batch mass balance; keep energy carriers separate | kg, kWh, MJ and substance-specific units | each batch or meter interval | representative operating period covering load and raw-material variability | all equipment assigned to direct route | aggregate only compatible batches; normalize to dried intermediate and then net reference output | meter calibration; moisture method; mass-balance closure; factor identity |
-| `cp_final_conditioning_records` | `final_conditioning` | selected intermediate, sizing/pelletizing energy, packaging, product and rejects | production order, meter, bill of materials, scale and release specification | lot_id; route_id; intermediate_mass/moisture; electricity; product_form; packaging_by_material; gross_mass; net_mass; product_moisture; salt_or_salinity; rejects; inventory_change | calibrated weighing, metering, packaging reconciliation and release sampling | kg, kWh and declared fractions | each production lot | same representative period as selected route | all final-conditioning and packing lines in scope | reconcile route input to net product, rejects and stock change; exclude packaging/free liquid/removable glaze from reference mass | scale/meter calibration; bill of materials; release test; route traceability; reconciliation sign-off |
+| `cp_receiving_records` | `raw_material_receiving` | accepted material, prepared transfer, removed liquid and rejects | lot ticket, scale record, inspection and specification record | lot_id; source composition; inedible status; gross_mass; net/drained/deglazed_mass; moisture; salt_or_salinity; free_liquid_or_glaze; rejects; inventory_change | calibrated weighing plus lot inspection and representative sampling. reconcile accepted input to prepared transfer, rejects, removed liquid and stock change; normalize to net reference output | kg and declared fractions | each lot | representative production period including material variability | all included receiving points | per 1 kg reference flow | scale calibration; sampling/test method; lot traceability; reconciliation sign-off |
+| `cp_wet_route_records` | `wet_thermal_conversion` | route feed, utilities, intermediate, co-products, wastes and direct emissions | batch log, meter, invoice, laboratory result and waste record | batch_id; feed_mass; feed_moisture; electricity; carrier_energy; water; intermediate_mass/moisture; co-product_mass; wastewater; residue; emission_activity_data; inventory_change | route submetering and batch mass balance; calculate emissions only with reviewed factors. aggregate only compatible batches; normalize to dried intermediate and then net reference output | kg, kWh, MJ and substance-specific units | each batch or meter interval | representative operating period covering load and raw-material variability | all equipment assigned to wet route | per 1 kg reference flow | meter calibration; carrier conversion convention; moisture method; mass-balance closure; factor identity |
+| `cp_direct_route_records` | `direct_drying_conversion` | route feed, energy, intermediate, wastes and direct emissions | batch log, meter, invoice, laboratory result and waste record | batch_id; feed_mass/moisture; electricity; thermal_carrier; intermediate_mass/moisture; rejects; fines; emission_activity_data; inventory_change | route submetering and batch mass balance; keep energy carriers separate. aggregate only compatible batches; normalize to dried intermediate and then net reference output | kg, kWh, MJ and substance-specific units | each batch or meter interval | representative operating period covering load and raw-material variability | all equipment assigned to direct route | per 1 kg reference flow | meter calibration; moisture method; mass-balance closure; factor identity |
+| `cp_final_conditioning_records` | `final_conditioning` | selected intermediate, sizing/pelletizing energy, packaging, product and rejects | production order, meter, bill of materials, scale and release specification | lot_id; route_id; intermediate_mass/moisture; electricity; product_form; packaging_by_material; gross_mass; net_mass; product_moisture; salt_or_salinity; rejects; inventory_change | calibrated weighing, metering, packaging reconciliation and release sampling. reconcile route input to net product, rejects and stock change; exclude packaging/free liquid/removable glaze from reference mass | kg, kWh and declared fractions | each production lot | same representative period as selected route | all final-conditioning and packing lines in scope | per 1 kg reference flow | scale/meter calibration; bill of materials; release test; route traceability; reconciliation sign-off |
 
 ### Calculation Rules
 
@@ -554,6 +582,7 @@ Record off-specification product, packaging losses and non-recycled fines separa
 | `calc_dry_matter` | each material balance point | dry_matter_mass = measured_mass × (1 - moisture_mass_fraction); apply only when moisture is expressed as a 0-to-1 wet-basis mass fraction and preserve the test method | measured_mass; moisture_mass_fraction; basis declaration | kg dry matter |  |
 | `calc_normalized_exchange` | each inventory exchange | normalized_amount = compatible-period exchange amount / compatible-period net conforming reference-product output | exchange amount; net output; route and period identifiers | amount per 1 kg net reference product | `eu-pef-2021-2279` |
 | `calc_mass_balance` | each process and full foreground system | discrepancy = inputs + opening_stock - products - co-products - wastes - removed_liquids - closing_stock; calculate on both declared wet mass and dry matter when moisture changes materially | all mass inputs/outputs; stock change; moisture data | signed and percentage discrepancy with investigation note |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

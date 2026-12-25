@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use a supplier-specific or representative steel-wire dataset consistent with declared grade, diameter, coating state, geography, technology, and delivery boundary; purchased coated wire must already include its coating burdens"
   disclosure: "Declare forming route, number and form of strands, barb geometry and spacing, coating route and sequence, in-house versus purchased coating, product yield, scrap destination, packaging, site geography, technology, and reporting period"
 reference_flow_definition:
-  reference_amount: "1,000 kg net product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Barbed wire of iron or steel"
     uuid: ""
@@ -119,13 +119,13 @@ process_inventory:
           flow_ref:
             uuid: "62bb3717-f62c-43e0-baca-46a1e6f847c4"
           property_unit: "Mass / kg"
-          description: "Steel wire crosses the foreground gate as the metal feed for line strands and barbs. Pool line-wire and barb-wire mass only when they share the same TianGong identity, grade and coating state; otherwise instantiate the row separately in the dataset."
+          description: "Steel wire crosses the foreground gate as the metal feed for line strands and barbs. Pool line-wire and barb-wire mass only when they share the same TianGong identity, grade and coating state; otherwise instantiate the row separately in the dataset. Source basis — per 1,000 kg net barbed-wire product."
           amount:
             expression: "Net steel-wire mass issued to the production route, reconciled from receipt, inventory and return records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -140,13 +140,13 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity metered or defensibly allocated to forming, twisting, winding, ventilation, and in-house galvanising auxiliaries. Keep upstream generation emissions in the electricity supply dataset."
+          description: "Record electricity metered or defensibly allocated to forming, twisting, winding, ventilation, and in-house galvanising auxiliaries. Keep upstream generation emissions in the electricity supply dataset. Source basis — per 1,000 kg net barbed-wire product."
           amount:
             expression: "Metered purchased electricity converted to MJ and allocated to the declared product route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -161,13 +161,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Include process water crossing the site boundary for galvanising rinses, bath makeup and cooling only when these operations are inside the foreground route. Exclude closed-loop recirculation from gross input but record makeup and purge."
+          description: "Include process water crossing the site boundary for galvanising rinses, bath makeup and cooling only when these operations are inside the foreground route. Exclude closed-loop recirculation from gross input but record makeup and purge. Source basis — per 1,000 kg net barbed-wire product."
           amount:
             expression: "Metered process-water makeup attributable to the declared production route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -182,13 +182,13 @@ process_inventory:
           flow_ref:
             uuid: "964d524a-87f5-4b63-a856-2e31a8f21b67"
           property_unit: "Mass / kg"
-          description: "Include hydrochloric acid only when an in-house continuous galvanising line pickles wire. Declare delivered concentration and subtract returned or recovered solution without converting solution mass to pure HCl mass."
+          description: "Include hydrochloric acid only when an in-house continuous galvanising line pickles wire. Declare delivered concentration and subtract returned or recovered solution without converting solution mass to pure HCl mass. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Net delivered hydrochloric-acid solution consumed by the applicable pickling step"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -201,13 +201,13 @@ process_inventory:
           name: "Zinc metal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include metallic zinc added to the molten bath only for in-house zinc coating. Record alloy grade and distinguish gross additions from recovered zinc returned to the bath."
+          description: "Include metallic zinc added to the molten bath only for in-house zinc coating. Record alloy grade and distinguish gross additions from recovered zinc returned to the bath. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Net zinc-metal additions attributable to the declared coated product"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -222,13 +222,13 @@ process_inventory:
           flow_ref:
             uuid: "e5d10a05-c796-4974-9871-fad1bfb5ddb8"
           property_unit: "Mass / kg"
-          description: "Include zinc chloride only when it is added to the in-house aqueous galvanising flux bath. Record product purity and net additions rather than the circulating bath inventory."
+          description: "Include zinc chloride only when it is added to the in-house aqueous galvanising flux bath. Record product purity and net additions rather than the circulating bath inventory. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Net zinc-chloride product added to the applicable flux bath"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -243,13 +243,13 @@ process_inventory:
           flow_ref:
             uuid: "0d0e3c27-1f93-4dc1-80d0-392a3226cd4f"
           property_unit: "Mass / kg"
-          description: "Include ammonium chloride only when it is added to the in-house zinc-chloride/ammonium-chloride flux bath. Record product purity and net additions separately from zinc chloride."
+          description: "Include ammonium chloride only when it is added to the in-house zinc-chloride/ammonium-chloride flux bath. Record product purity and net additions separately from zinc chloride. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Net ammonium-chloride product added to the applicable flux bath"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -264,13 +264,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Include gaseous natural gas only when it directly heats the in-house zinc bath or associated dryer. State volume reference conditions and exclude gas used by unrelated site operations."
+          description: "Include gaseous natural gas only when it directly heats the in-house zinc bath or associated dryer. State volume reference conditions and exclude gas used by unrelated site operations. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Metered or sub-meter-allocated natural gas consumed by applicable galvanising equipment"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -285,13 +285,13 @@ process_inventory:
           flow_ref:
             uuid: "56fe4f71-b594-4b55-8553-c87f2516737d"
           property_unit: "Mass / kg"
-          description: "Include steel strapping only when it leaves the factory with the saleable coil. Do not include reusable handling straps or pallets in the net reference-product mass."
+          description: "Include steel strapping only when it leaves the factory with the saleable coil. Do not include reusable handling straps or pallets in the net reference-product mass. Source basis — per 1,000 kg net barbed-wire product."
           amount:
             expression: "Issued mass of non-returnable steel strapping shipped with the reference product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -309,13 +309,13 @@ process_inventory:
           name: "Barbed wire of iron or steel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the reference product leaving the foreground system. Measure only conforming dry product and declare construction, dimensions, strength class, coating and coil mass."
+          description: "This is the reference product leaving the foreground system. Measure only conforming dry product and declare construction, dimensions, strength class, coating and coil mass. Output measurement — Measured net mass of conforming saleable barbed-wire coils. Source basis — 1,000 kg net barbed-wire product."
           amount:
-            expression: "Measured net mass of conforming saleable barbed-wire coils"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net barbed-wire product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -331,13 +331,13 @@ process_inventory:
           flow_ref:
             uuid: "89e89b90-d82e-4631-b2ab-cd3c5986ca0e"
           property_unit: "Mass / kg"
-          description: "Record offcuts, start-up wire, rejected barb sections and other steel-wire scrap leaving the foreground route. Retain destination and recovery status without subtracting scrap from gross steel-wire input."
+          description: "Record offcuts, start-up wire, rejected barb sections and other steel-wire scrap leaving the foreground route. Retain destination and recovery status without subtracting scrap from gross steel-wire input. Source basis — per 1,000 kg net barbed-wire product."
           amount:
             expression: "Measured mass of steel-wire scrap leaving the foreground system"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -349,13 +349,13 @@ process_inventory:
           name: "Zinc dross"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Include zinc dross removed from the coating bath only for in-house galvanising. Record recycled quantities as a waste output with destination; do not credit recycling inside this factory-gate inventory."
+          description: "Include zinc dross removed from the coating bath only for in-house galvanising. Record recycled quantities as a waste output with destination; do not credit recycling inside this factory-gate inventory. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Measured zinc-dross mass removed from the applicable bath and leaving the foreground system"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -368,13 +368,13 @@ process_inventory:
           name: "Acidic iron-bearing rinse wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Include the acidic aqueous waste stream discharged to on-site or off-site treatment from in-house pickling and rinsing. Report it before treatment and do not combine it with unrelated sanitary or cooling-water discharges."
+          description: "Include the acidic aqueous waste stream discharged to on-site or off-site treatment from in-house pickling and rinsing. Report it before treatment and do not combine it with unrelated sanitary or cooling-water discharges. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Metered or tank-mass-balanced wastewater sent from applicable pickling and rinsing to treatment"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -390,13 +390,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record only direct fossil carbon dioxide from natural-gas combustion in foreground galvanising equipment. Exclude upstream electricity and fuel-supply emissions."
+          description: "Record only direct fossil carbon dioxide from natural-gas combustion in foreground galvanising equipment. Exclude upstream electricity and fuel-supply emissions. Source basis — per 1,000 kg net barbed-wire product requiring in-house galvanising."
           amount:
             expression: "Facility-recorded direct fossil carbon-dioxide emission attributable to applicable foreground natural-gas combustion"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house galvanising"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -410,13 +410,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-aab0-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Include hydrogen chloride emitted from in-house hydrochloric-acid pickling after the declared abatement system. Use stack measurement or a documented site mass balance and do not combine it with other acid gases."
+          description: "Include hydrogen chloride emitted from in-house hydrochloric-acid pickling after the declared abatement system. Use stack measurement or a documented site mass balance and do not combine it with other acid gases. Source basis — per 1,000 kg net barbed-wire product requiring in-house hydrochloric-acid pickling."
           amount:
             expression: "Measured or facility-recorded post-abatement hydrogen-chloride emission from applicable pickling"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net barbed-wire product requiring in-house hydrochloric-acid pickling"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -445,48 +445,48 @@ dataset_production:
       flow_role: "steel wire, acids, zinc, flux salts and steel strapping inputs"
       record_type: "purchase, goods receipt, issue, return and stock records"
       raw_fields: "material identity; supplier; batch; delivered state; concentration or grade; opening stock; receipts; issues; returns; closing stock; mass; applicable route"
-      collection_method: "Reconcile net consumption as opening stock plus receipts minus returns and closing stock; link issues to production orders"
+      collection_method: "Reconcile net consumption as opening stock plus receipts minus returns and closing stock; link issues to production orders. Sum route-attributable net consumption and normalize to net conforming product mass"
       unit: "kg"
       frequency: "monthly with annual reconciliation"
       temporal_coverage: "at least 12 consecutive months or documented representative campaign"
       site_scope: "all lines and stores serving the declared product at the reporting site"
-      aggregation_rule: "Sum route-attributable net consumption and normalize to net conforming product mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales; inventory reconciliation; supplier certificates; batch and production-order linkage"
     - protocol_id: cp_energy_and_water
       process_id: "barbed_wire_manufacturing"
       flow_role: "electricity, natural gas and process water"
       record_type: "utility meter, sub-meter and invoice records"
       raw_fields: "meter id; opening and closing readings; unit; reference conditions for gas; allocation driver; downtime; product route; output mass"
-      collection_method: "Prefer dedicated meters; otherwise reconcile site totals and allocate only documented route consumption"
+      collection_method: "Prefer dedicated meters; otherwise reconcile site totals and allocate only documented route consumption. Convert units under Section 4, sum eligible consumption, and normalize to net conforming product mass"
       unit: "MJ, m3, kg"
       frequency: "monthly"
       temporal_coverage: "at least 12 consecutive months or documented representative campaign"
       site_scope: "equipment and utilities inside the declared foreground boundary"
-      aggregation_rule: "Convert units under Section 4, sum eligible consumption, and normalize to net conforming product mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoices; site reconciliation; allocation worksheet"
     - protocol_id: cp_product_and_waste
       process_id: "barbed_wire_manufacturing"
       flow_role: "reference product, steel-wire scrap, zinc dross and acidic rinse wastewater"
       record_type: "production, scale, weighbridge, tank and waste-transfer records"
       raw_fields: "product code; construction; coating state; gross mass; tare; net mass; reject mass; waste identity; destination; recovery status; wastewater volume or mass; density"
-      collection_method: "Weigh products and solid residues; meter or tank-balance wastewater before treatment; reconcile output and reject records"
+      collection_method: "Weigh products and solid residues; meter or tank-balance wastewater before treatment; reconcile output and reject records. Sum each atomic output separately and normalize to 1,000 kg net conforming product"
       unit: "kg"
       frequency: "per batch or shipment, aggregated monthly"
       temporal_coverage: "same period as inputs"
       site_scope: "all forming, galvanising and dispatch operations in scope"
-      aggregation_rule: "Sum each atomic output separately and normalize to 1,000 kg net conforming product"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales; tare records; waste manifests; tank calibration; production reconciliation"
     - protocol_id: cp_air_emissions
       process_id: "barbed_wire_manufacturing"
       flow_role: "direct fossil carbon dioxide and hydrogen chloride"
       record_type: "emissions inventory, fuel record and stack-test record"
       raw_fields: "emission identity; source equipment; measurement period; measured concentration and flow where applicable; reported mass; abatement status; allocation basis"
-      collection_method: "Use facility-verified direct-emission records; for HCl prefer representative post-abatement stack measurement linked to operating hours"
+      collection_method: "Use facility-verified direct-emission records; for HCl prefer representative post-abatement stack measurement linked to operating hours. Sum direct emissions attributable to the route and normalize to net conforming product mass"
       unit: "kg"
       frequency: "per test and monthly or annual emissions reconciliation"
       temporal_coverage: "representative tests plus the same production period as the inventory"
       site_scope: "only foreground combustion and pickling emission points"
-      aggregation_rule: "Sum direct emissions attributable to the route and normalize to net conforming product mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stack-test report; instrument calibration; fuel and operating-hour reconciliation; emissions approval record"
   calculation_rules:
     - id: calc_net_material_consumption
@@ -585,19 +585,19 @@ data_sources:
     used_for: "Wire-to-finished-product boundary, wire drawing context, continuous wire galvanising sequence, hydrochloric-acid pickling, zinc-chloride/ammonium-chloride flux, zinc bath heating, water use, hydrogen-chloride control, wastewater and zinc-dross process decomposition"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7b683a8957d4ccae5e80fc89ed468a3f28f86bd666bbe3cdbe45c91842aea17e"
+  source_sha256: "sha256:844af040ddbf3d6cd7d311da49a0f0ea830f10f35225654b355b7926a9218b38"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5555"
+    - unit_id: "normative_5578"
       family: "system_boundary"
       span:
         start:
-          offset: 5555
-          line: 59
+          offset: 5578
+          line: 61
           column: 1
         end:
-          offset: 7779
-          line: 78
+          offset: 7802
+          line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Steel wire coils received at the reporting site with steel grade, wire diameter, coating state, supplier, and delivered mass documented |\n| starting_condition_role | Foreground gate input whose upstream dataset carries steelmaking, rolling, drawing, and any coating completed before receipt |\n| product_classification_scope | The specific iron-or-steel barbed and twisted fencing-wire forms defined by CPC 42946; nearby mesh, cable, baling-wire, post, and gate products are outside scope |\n| recursive_input_rule | Externally sourced barbed wire used as rework or feed is recorded as a separately disclosed secondary product input with its own upstream dataset; do not recurse into this PCR or merge it with the steel-wire row |\n| upstream_dataset_requirement | Use a supplier-specific or representative steel-wire dataset consistent with declared grade, diameter, coating state, geography, technology, and delivery boundary; purchased coated wire must already include its coating burdens |\n| disclosure | Declare forming route, number and form of strands, barb geometry and spacing, coating route and sequence, in-house versus purchased coating, product yield, scrap destination, packaging, site geography, technology, and reporting period |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground product system | Include all on-site operations from receipt of steel wire through forming, twisting, barb application, winding, conditional coating, inspection, and sale-unit strapping; stop at the factory gate. | `un-cpc-3-0-structure-2025`; `eu-jrc-fmp-bref-2022` |\n| `boundary_coating_route` | coated products | Include continuous hot-dip galvanising only when it occurs on-site; when pre-coated wire is purchased, place coating upstream and prohibit double counting. | `eu-jrc-fmp-bref-2022` |\n| `boundary_exclusions` | downstream life cycle | Exclude fence posts, mesh, gates, installation, use, maintenance, downstream transport, and end-of-life unless a study explicitly adds them outside this factory-gate dataset. | `un-cpc-3-0-structure-2025` |\n\n"
       headings:
@@ -616,12 +616,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5555
-              line: 59
+              offset: 5578
+              line: 61
               column: 1
             end:
-              offset: 5576
-              line: 59
+              offset: 5599
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -636,16 +636,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20756"
+    - unit_id: "normative_21469"
       family: "allocation"
       span:
         start:
-          offset: 20756
-          line: 329
+          offset: 21469
+          line: 361
           column: 1
         end:
-          offset: 21632
-          line: 337
+          offset: 22345
+          line: 369
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | shared site operations | Prefer subdivision, sub-metering, production orders, and material issues that assign forming and galvanising exchanges directly to the declared product route. | |\n| `allocation_shared_operations` | remaining shared exchanges | When subdivision is not feasible, allocate shared exchanges by net mass of conforming wire products only after documenting why mass reflects the physical relationship; disclose the allocation fraction and sensitivity. | |\n| `allocation_scrap_and_dross` | steel-wire scrap and zinc dross | Report each residue at measured mass and destination without subtracting it from gross inputs or applying an avoided-burden credit inside this factory-gate dataset. | `eu-jrc-fmp-bref-2022` |\n\n"
       headings:
@@ -664,12 +664,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20756
-              line: 329
+              offset: 21469
+              line: 361
               column: 1
             end:
-              offset: 20796
-              line: 329
+              offset: 21509
+              line: 361
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -684,16 +684,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27728"
+    - unit_id: "normative_28718"
       family: "validation"
       span:
         start:
-          offset: 27728
-          line: 366
+          offset: 28718
+          line: 400
           column: 1
         end:
-          offset: 29001
-          line: 376
+          offset: 29991
+          line: 410
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Reject a data package that lacks any required qualifier or mixes barbed wire with baling wire, mesh, posts, gates, cable, or non-metal fencing products. | `un-cpc-3-0-structure-2025` |\n| `validate_mass_reconciliation` | steel and zinc material balance | Confirm that issued steel and zinc are reconciled against conforming product, stock change, scrap, dross and documented process losses; investigate unexplained imbalance. | |\n| `validate_coating_consistency` | coated product route | Require one declared coating sequence and verify that pre-coated purchased wire does not also receive upstream coating burdens in the foreground galvanising rows. | `eu-jrc-fmp-bref-2022` |\n| `validate_direct_emissions` | elementary outputs | Confirm direct fossil carbon dioxide includes foreground combustion only and hydrogen chloride is specific to applicable post-abatement pickling emissions. | `eu-jrc-fmp-bref-2022` |\n| `validate_inventory_completeness` | reporting period | Reconcile product output, materials, utilities, wastes and direct emissions to the same site, route and time period; disclose exclusions and data gaps. | |\n\n"
       headings:
@@ -712,12 +712,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27728
-              line: 366
+              offset: 28718
+              line: 400
               column: 1
             end:
-              offset: 27750
-              line: 366
+              offset: 28740
+              line: 400
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -736,194 +736,194 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5555"
+      unit_id: "normative_5578"
       source_span:
         start:
-          offset: 6983
-          line: 74
+          offset: 7006
+          line: 76
           column: 1
         end:
-          offset: 7290
-          line: 74
+          offset: 7313
+          line: 76
           column: 308
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_coating_route"
       identity_kind: "explicit"
-      unit_id: "normative_5555"
+      unit_id: "normative_5578"
       source_span:
         start:
-          offset: 7291
-          line: 75
+          offset: 7314
+          line: 77
           column: 1
         end:
-          offset: 7520
-          line: 75
+          offset: 7543
+          line: 77
           column: 230
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5555"
+      unit_id: "normative_5578"
       source_span:
         start:
-          offset: 7521
-          line: 76
+          offset: 7544
+          line: 78
           column: 1
         end:
-          offset: 7777
-          line: 76
+          offset: 7800
+          line: 78
           column: 257
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_20756"
+      unit_id: "normative_21469"
       source_span:
         start:
-          offset: 20869
-          line: 333
+          offset: 21582
+          line: 365
           column: 1
         end:
-          offset: 21085
-          line: 333
+          offset: 21798
+          line: 365
           column: 217
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_20756"
+      unit_id: "normative_21469"
       source_span:
         start:
-          offset: 21086
-          line: 334
+          offset: 21799
+          line: 366
           column: 1
         end:
-          offset: 21371
-          line: 334
+          offset: 22084
+          line: 366
           column: 286
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_and_dross"
       identity_kind: "explicit"
-      unit_id: "normative_20756"
+      unit_id: "normative_21469"
       source_span:
         start:
-          offset: 21372
-          line: 335
+          offset: 22085
+          line: 367
           column: 1
         end:
-          offset: 21630
-          line: 335
+          offset: 22343
+          line: 367
           column: 259
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_27728"
+      unit_id: "normative_28718"
       source_span:
         start:
-          offset: 27823
-          line: 370
+          offset: 28813
+          line: 404
           column: 1
         end:
-          offset: 28058
-          line: 370
+          offset: 29048
+          line: 404
           column: 236
     - pointer: "/validation_rules/1"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_27728"
+      unit_id: "normative_28718"
       source_span:
         start:
-          offset: 28059
-          line: 371
+          offset: 29049
+          line: 405
           column: 1
         end:
-          offset: 28302
-          line: 371
+          offset: 29292
+          line: 405
           column: 244
     - pointer: "/validation_rules/2"
       rule_id: "validate_coating_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_27728"
+      unit_id: "normative_28718"
       source_span:
         start:
-          offset: 28303
-          line: 372
+          offset: 29293
+          line: 406
           column: 1
         end:
-          offset: 28550
-          line: 372
+          offset: 29540
+          line: 406
           column: 248
     - pointer: "/validation_rules/3"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_27728"
+      unit_id: "normative_28718"
       source_span:
         start:
-          offset: 28551
-          line: 373
+          offset: 29541
+          line: 407
           column: 1
         end:
-          offset: 28786
-          line: 373
+          offset: 29776
+          line: 407
           column: 236
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_27728"
+      unit_id: "normative_28718"
       source_span:
         start:
-          offset: 28787
-          line: 374
+          offset: 29777
+          line: 408
           column: 1
         end:
-          offset: 28999
-          line: 374
+          offset: 29989
+          line: 408
           column: 213
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5555"
+      unit_id: "normative_5578"
       source_span:
         start:
-          offset: 5555
-          line: 59
+          offset: 5578
+          line: 61
           column: 1
         end:
-          offset: 5576
-          line: 59
+          offset: 5599
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5555"
+      unit_id: "normative_5578"
       source_span:
         start:
-          offset: 5604
-          line: 63
+          offset: 5627
+          line: 65
           column: 1
         end:
-          offset: 6910
-          line: 70
+          offset: 6933
+          line: 72
           column: 252
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20756"
+      unit_id: "normative_21469"
       source_span:
         start:
-          offset: 20756
-          line: 329
+          offset: 21469
+          line: 361
           column: 1
         end:
-          offset: 20796
-          line: 329
+          offset: 21509
+          line: 361
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27728"
+      unit_id: "normative_28718"
       source_span:
         start:
-          offset: 27728
-          line: 366
+          offset: 28718
+          line: 400
           column: 1
         end:
-          offset: 27750
-          line: 366
+          offset: 28740
+          line: 400
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -932,5 +932,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7b683a8957d4ccae5e80fc89ed468a3f28f86bd666bbe3cdbe45c91842aea17e"
-  generated_content_sha256: "sha256:7c170cec623148d3d7dd65c6f60ac6fb3311cdd40ddb9559a3c459aa3b4f67e0"
+    sha256: "sha256:844af040ddbf3d6cd7d311da49a0f0ea830f10f35225654b355b7926a9218b38"
+  generated_content_sha256: "sha256:41afaccb8ae5b45a5c97b125465e8d8261d88ea6d17f36be78e55b2c9349903d"

@@ -50,11 +50,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格设备净质量，不含三级运输包装，也不含配置中未明确列出的任何附件或耗材 |
 | How well | 完整、已校准、已通过质量放行并能执行所声明诊断或监护功能；分别识别随附主机、探头、附件、显示/计算、电源硬件、电池和包装耗材 |
 | How long or cycle | 一次交付产品的质量参考；除非声明使用情景，否则不隐含服务期限或检查次数 |
-| reference_flow_link | `final_assembly_calibration_and_packaging` 的参考产品输出；使用服务结果还应按所声明使用寿命报告检查次数或监护小时 |
+| reference_flow_link | `finished_electrodiagnostic_apparatus` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 用于内科、外科、牙科或兽医科学的电子诊断仪器 `81ec0b79-a1f0-4fb0-bc88-e6ac81427ebe` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -62,6 +62,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 诊断模态；被测生理现象或成像模式；人用或兽医用；便携/移动推车/固定安装；仅主机/主机含附件/集成系统边界；纳入的探头、换能器、电缆、袖带、传感器模块、底座、显示器、计算机、存储和打印机；电源架构；电池化学体系、容量和更换边界；耗材边界；设备净质量；生产地区和年份；纳入使用时的使用强度和使用寿命；患者接触类别及清洗/消毒情景 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`final_assembly_calibration_and_packaging` 的参考产品输出；使用服务结果还应按所声明使用寿命报告检查次数或监护小时
 
 ## 4. 计量与单位规则
 
@@ -118,13 +120,15 @@ sync_with: pcr.en-US.md
 
 记录进入已声明主机或采集架构的裸板及贴装印制电路板、半导体、连接器、存储器、通信模块和其他电子元件。
 
+原始记录基准　每 kg 合格电子、显示、计算、存储和电源子组件。
+
 - 选定流：由前景解析的电子元件及印制电路组件
 - 流属性/单位：Mass / kg
 - 数量规则：按元件族的供应商质量记录或经核验物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格电子、显示、计算、存储和电源子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_supplier_mass`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -133,13 +137,15 @@ sync_with: pcr.en-US.md
 
 只有纳入产品配置时，才记录集成显示器、处理器、本地存储、打印机、网络模块和专用远程计算硬件。
 
+原始记录基准　每 kg 合格电子、显示、计算、存储和电源子组件。
+
 - 选定流：由前景解析的显示、计算、存储及通信硬件
 - 流属性/单位：Mass / kg
 - 数量规则：每个纳入模块的实测或供应商声明质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格电子、显示、计算、存储和电源子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_supplier_mass`
 - 来源：`who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`
@@ -148,13 +154,15 @@ sync_with: pcr.en-US.md
 
 分别按质量和电池化学体系记录内外置电源、充电器、电源线及安装电池。
 
+原始记录基准　每 kg 合格电子、显示、计算、存储和电源子组件。
+
 - 选定流：由前景解析的电源、充电器、电缆和电池投入
 - 流属性/单位：Mass / kg
 - 数量规则：按电源模块及电池化学体系实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格电子、显示、计算、存储和电源子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_supplier_mass`
 - 来源：`who-oxygen-therapy-monitoring-2020`; `eu-batteries-regulation-2023-1542`
@@ -163,13 +171,15 @@ sync_with: pcr.en-US.md
 
 记录电路板装配、焊接、清洗、检验和子组件测试直接使用的计量电力、压缩空气、工艺热、水和化学品。
 
+原始记录基准　每 kg 合格电子、显示、计算、存储和电源子组件。
+
 - 选定流：由前景解析的制造公用工程
 - 流属性/单位：能量、体积或质量 / 原始计量单位
 - 数量规则：按第 7 节分配规则将实测活动分配至合格子组件输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格电子、显示、计算、存储和电源子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_activity`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -186,13 +196,15 @@ sync_with: pcr.en-US.md
 
 记录转入总装的合格电子、显示、计算、存储和电源子组件质量。
 
+原始记录基准　每个电子子组件生产批次。
+
 - 选定流：前景特定的合格电子及电源子组件
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个电子子组件生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_scrap_and_rework`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -203,13 +215,15 @@ sync_with: pcr.en-US.md
 
 按处理路线记录印制电路板废料、元件不合格品、焊接残余、废清洗材料及返工损失；不得与合格输出相抵。
 
+原始记录基准　每 kg 合格电子、显示、计算、存储和电源子组件。
+
 - 选定流：按处理路线由前景解析的电子制造废物
 - 流属性/单位：Mass / kg
 - 数量规则：称量或库存核对的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格电子、显示、计算、存储和电源子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_scrap_and_rework`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -226,13 +240,15 @@ sync_with: pcr.en-US.md
 
 记录已声明设备配置内的聚合物、金属、玻璃、弹性体、紧固件、电缆、脚轮、推车、底座、壁挂件和保护件。
 
+原始记录基准　每 kg 合格外壳及机械子组件。
+
 - 选定流：由前景解析的外壳及机械材料
 - 流属性/单位：Mass / kg
 - 数量规则：按材料族核验的物料清单或供应商质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格外壳及机械子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_supplier_mass`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -241,13 +257,15 @@ sync_with: pcr.en-US.md
 
 记录成型、机加工、涂覆和机械装配所用电力、燃料、水、涂料、胶黏剂、加工液及其他直接活动。
 
+原始记录基准　每 kg 合格外壳及机械子组件。
+
 - 选定流：由前景解析的机械制造公用工程
 - 流属性/单位：能量、体积或质量 / 原始计量单位
 - 数量规则：分配至合格机械输出的实测活动
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格外壳及机械子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_activity`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -264,13 +282,15 @@ sync_with: pcr.en-US.md
 
 记录转入总装的合格外壳、机架、推车、底座、安装件及其他机械配置。
 
+原始记录基准　每个机械子组件生产批次。
+
 - 选定流：前景特定的合格外壳及机械子组件
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个机械子组件生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_scrap_and_rework`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -281,13 +301,15 @@ sync_with: pcr.en-US.md
 
 按材料和处理路线记录聚合物、金属、玻璃、电缆、涂层及混合不合格品。
 
+原始记录基准　每 kg 合格外壳及机械子组件。
+
 - 选定流：按处理路线由前景解析的机械制造废物
 - 流属性/单位：Mass / kg
 - 数量规则：称量或库存核对的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格外壳及机械子组件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_scrap_and_rework`
 - 来源：`kokare-cardiac-monitoring-lca-2021`
@@ -304,13 +326,15 @@ sync_with: pcr.en-US.md
 
 记录供应配置内的采集及信号调理模块和全部可重复使用患者接口。区分监护传感器模块、心电导联系统、超声换能器及其他电诊断电极或接口。
 
+原始记录基准　每 kg 合格模态子组件及纳入的可重复使用附件。
+
 - 选定流：由前景解析的模态模块、探头、换能器、患者电缆、袖带及可重复使用附件
 - 流属性/单位：Mass / kg
 - 数量规则：按可单独更换模块或附件的实测或供应商声明质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格模态子组件及纳入的可重复使用附件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_accessory_configuration`
 - 来源：`who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`; `eu-mdr-2017-745`
@@ -319,13 +343,15 @@ sync_with: pcr.en-US.md
 
 记录采集模块及探头/附件生产所用电力、水、压缩空气、胶黏剂、封装材料、耦合材料及测试耗材。
 
+原始记录基准　每 kg 合格模态子组件及纳入的可重复使用附件。
+
 - 选定流：由前景解析的模态子组件制造公用工程
 - 流属性/单位：能量、体积或质量 / 原始计量单位
 - 数量规则：分配至合格模态子组件和附件的实测活动
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格模态子组件及纳入的可重复使用附件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_activity`
 - 来源：`iec-60601-2-37-2024`
@@ -342,13 +368,15 @@ sync_with: pcr.en-US.md
 
 按模态和可更换物品身份记录合格采集模块及纳入的可重复使用探头/附件。
 
+原始记录基准　每个模态子组件生产批次。
+
 - 选定流：前景特定的合格模态子组件及可重复使用附件
 - 流属性/单位：Mass / kg
 - 数量规则：按模块和附件实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个模态子组件生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_scrap_and_rework`
 - 来源：`who-oxygen-therapy-monitoring-2020`; `who-radiotherapy-equipment-ultrasound-2021`
@@ -359,13 +387,15 @@ sync_with: pcr.en-US.md
 
 按处理路线记录不合格电子件、电缆、探头、换能器、袖带、传感器、封装材料和测试物品。
 
+原始记录基准　每 kg 合格模态子组件及纳入的可重复使用附件。
+
 - 选定流：按处理路线由前景解析的模态子组件废物
 - 流属性/单位：Mass / kg
 - 数量规则：称量或库存核对的不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格模态子组件及纳入的可重复使用附件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_scrap_and_rework`
 - 来源：`who-radiotherapy-equipment-ultrasound-2021`
@@ -387,7 +417,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与配置物料清单核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_mass_balance`
@@ -402,7 +432,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至合格成品设备的实测批次或生产线活动
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_activity`
@@ -417,7 +447,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和包装层级实测包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -435,12 +465,14 @@ sync_with: pcr.en-US.md
 
 仅记录与已声明模态和配置相符并通过质量放行的产品。主机、可重复使用附件、安装电池、随附交付耗材和包装质量在汇总值下保持可追溯。
 
+产出计量　1 kg 合格设备净质量。
+
 - 选定流：用于内科、外科、牙科或兽医科学的电子诊断仪器 `81ec0b79-a1f0-4fb0-bc88-e6ac81427ebe`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 合格设备净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -456,7 +488,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量或库存核对的废物及不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_mass_balance`
@@ -479,7 +511,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各模式实测功率乘以模式小时之和，加上适用时单独实测的充电损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个已声明使用寿命及每次检查或监护小时，并附每 kg 设备结果
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_use_intensity_and_power`
@@ -494,7 +526,7 @@ sync_with: pcr.en-US.md
 - 数量规则：服务记录乘以实测更换件质量；电池按化学体系分列
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个已声明使用寿命及每次检查或监护小时，并附每 kg 设备结果
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_maintenance_and_battery_records`
@@ -509,7 +541,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购、领用或操作记录与所声明检查次数或监护小时核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：使用寿命内每次检查或监护小时，并附每 kg 设备结果
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_consumables_and_reprocessing`
@@ -524,7 +556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每循环实测或采购核对数量乘以有记录的循环次数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：使用寿命内每次检查或监护小时，并附每 kg 设备结果
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_consumables_and_reprocessing`
@@ -547,7 +579,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所声明期间内完成的检查或经核验监护小时
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每个已声明使用寿命，并附每 kg 设备结果
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_use_intensity_and_power`
@@ -564,7 +596,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物、采购到废物核对及服务记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：使用寿命内每次检查或监护小时，并附每 kg 设备结果
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_consumables_and_reprocessing`
@@ -589,7 +621,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按主机、附件、电池化学体系、包装和感染状态实测退役质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 kg 进入报废管理的设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_records`
@@ -610,7 +642,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和去向称量的回收输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 kg 进入报废管理的设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_records`
@@ -627,7 +659,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向称量的残余输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 kg 进入报废管理的设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_end_of_life_records`
@@ -651,16 +683,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_supplier_mass` | `electronics_display_and_power_subassembly`; `enclosure_and_mechanical_subassembly` | 部件及材料投入 | 物料清单、供应商规格、收货记录、实测质量 | 零件 id；供应商；材料或部件族；数量；单位质量；纳入配置模块；适用时电池化学体系和容量 | 对确切配置核对工程 BOM、采购记录和实测样本质量 | kg、item、Wh | 每次设计修订及生产期 | 当前设计及报告年度 | 范围内所有制造场址和材料供应商 | 数量乘核验单位质量后求和；归一化前保留供应商特定数据集 | 受控版本 BOM、秤校准、供应商声明、抽样记录 |
-| `cp_manufacturing_activity` | `all_manufacturing_processes` | 电力、燃料、水、压缩空气、化学品、测试及校准活动 | 仪表、发票、设备日志、批次流转单 | 活动类型；仪表起止；原始单位；批次；合格输出；机器时间；测试时间；分配驱动 | 优先分表计量；否则将发票与生产线日志和有记录分配驱动核对 | 原始计量单位、h | 每批次或至少每月 | 可得时为有代表性的连续 12 个月 | 每个前景及重要供应商制造场址 | 按直接计量、机器时间、生产线时间、测试时长或披露的备选驱动分配 | 仪表标识、校准、发票核对、生产日志 |
-| `cp_output_scrap_and_rework` | `all_subassembly_processes` | 合格输出、不合格品、废料及返工 | 生产及废物记录 | 合格质量；不合格质量；返工质量；材料；废物代码；去向 | 称量输出并与批次投入及库存变化核对 | kg | 每批次 | 与制造活动相同期间 | 每个制造场址 | 按产品、材料和去向求和；返工分列 | 校准秤、废物转移记录、质量平衡签字 |
-| `cp_accessory_configuration` | `modality_probe_and_accessory_subassembly` | 主机、探头、换能器、电缆、袖带、传感器模块、底座及附件边界 | 配置 BOM 和产品文件 | 模态；安装；主机 id；附件 id；纳入/排除；单位质量；重复使用/一次性；患者接触类别 | 依据 BOM、装箱单及使用说明核验供应配置 | kg、item | 每次配置修订 | 当前配置 | 数据集代表的全部配置 | 可重复使用纳入物与主机分列汇总；不得对未声明配置取平均 | 已签署配置记录、装箱单、使用说明 |
-| `cp_final_assembly_mass_balance` | `final_assembly_calibration_and_packaging` | 转移子组件、成品、不合格品及校准材料 | 批次流转单、质量放行记录、称量记录 | 投入质量；合格净质量；不合格质量；返工；序列号或批号；校准状态 | 将每个放行批次与配置 BOM 和称量输出核对 | kg | 每批次 | 报告期 | 每个总装场址 | 将合格批次净清单除以合格净输出质量 | 校准秤、质量放行签字、核对报告 |
-| `cp_packaging_records` | `final_assembly_calibration_and_packaging` | 初级、次级及三级包装 | 包装 BOM、供应商记录、样本称量 | 材料；包装层级；单位质量；数量；有记录时再生含量 | 称量代表性包装组并与采购数量核对 | kg | 每次包装修订 | 当前包装设计 | 每种包装配置 | 按每 kg 设备净质量汇总各材料和包装层级 | 秤校准、包装规格、样本记录 |
-| `cp_use_intensity_and_power` | `use_maintenance_and_reprocessing` | 检查或监护服务及按模式用电 | 插座电表、机载日志、设施仪表、排程记录 | 活动/空闲/待机/充电/关机功率；模式小时；检查；监护小时；年利用率；使用寿命；地区 | 计量代表性运行，并将模式小时与排程或监护日志核对 | W、h、kWh、examination | 代表性测量期并进行年度核对 | 已声明使用年度及使用寿命 | 每种代表性使用场景 | 模式功率乘模式时间后求和，并分列服务分母 | 仪表校准、日志完整性、抽样计划、情景批准 |
-| `cp_maintenance_and_battery_records` | `use_maintenance_and_reprocessing` | 更换零件、电池及维护 | 服务工单、零件领用、电池测试及采购记录 | 零件 id；质量；数量；日期；原因；电池化学体系；容量；充电数据；处置路线 | 将服务记录与安装设备群及使用寿命核对 | kg、item、Wh | 每次维护事件 | 完整使用寿命或合理预测 | 每种代表性使用场景 | 原装和更换件分列汇总；按服务及质量分母归一化 | 工单、零件收据、电池测试、可追溯预测方法 |
-| `cp_consumables_and_reprocessing` | `use_maintenance_and_reprocessing` | 耗材、清洗、消毒、灭菌及废物 | 采购/领用记录、操作日志、再处理日志、废物记录 | 物品或化学品；浓度；数量；循环；患者接触类别；探头/附件 id；水；能源；废物路线 | 将领用数量和有记录循环与检查次数或监护小时核对；遵循制造商说明 | kg、L、kWh、item、cycle | 每次操作或代表性测量期并进行年度核对 | 已声明使用年度及使用寿命 | 每种代表性临床或兽医场景 | 按模态、接触类别和循环汇总；每循环记录仅乘经核验循环次数 | 使用说明、感染控制方案、批号记录、废物联单 |
-| `cp_end_of_life_records` | `end_of_life_management` | 退役设备、去污、电池、回收及残余 | 资产退役、去污证明、处理及称量记录 | 主机/附件/电池质量；感染状态；去污；处理路线；回收输出；残余 | 追踪代表性退役设备至授权处理 | kg、item | 每个退役批次 | 已声明退役期间 | 代表的全部报废路线 | 对投入、回收和残余输出做质量平衡；保留路线特定结果 | 资产台账、去污证明、磅单、处理证明 |
+| `cp_bom_and_supplier_mass` | `electronics_display_and_power_subassembly`; `enclosure_and_mechanical_subassembly` | 部件及材料投入 | 物料清单、供应商规格、收货记录、实测质量 | 零件 id；供应商；材料或部件族；数量；单位质量；纳入配置模块；适用时电池化学体系和容量 | 对确切配置核对工程 BOM、采购记录和实测样本质量。数量乘核验单位质量后求和；归一化前保留供应商特定数据集 | kg、item、Wh | 每次设计修订及生产期 | 当前设计及报告年度 | 范围内所有制造场址和材料供应商 | 每 1 kg 参考流 | 受控版本 BOM、秤校准、供应商声明、抽样记录 |
+| `cp_manufacturing_activity` | `all_manufacturing_processes` | 电力、燃料、水、压缩空气、化学品、测试及校准活动 | 仪表、发票、设备日志、批次流转单 | 活动类型；仪表起止；原始单位；批次；合格输出；机器时间；测试时间；分配驱动 | 优先分表计量；否则将发票与生产线日志和有记录分配驱动核对。按直接计量、机器时间、生产线时间、测试时长或披露的备选驱动分配 | 原始计量单位、h | 每批次或至少每月 | 可得时为有代表性的连续 12 个月 | 每个前景及重要供应商制造场址 | 每 1 kg 参考流 | 仪表标识、校准、发票核对、生产日志 |
+| `cp_output_scrap_and_rework` | `all_subassembly_processes` | 合格输出、不合格品、废料及返工 | 生产及废物记录 | 合格质量；不合格质量；返工质量；材料；废物代码；去向 | 称量输出并与批次投入及库存变化核对。按产品、材料和去向求和；返工分列 | kg | 每批次 | 与制造活动相同期间 | 每个制造场址 | 每 1 kg 参考流 | 校准秤、废物转移记录、质量平衡签字 |
+| `cp_accessory_configuration` | `modality_probe_and_accessory_subassembly` | 主机、探头、换能器、电缆、袖带、传感器模块、底座及附件边界 | 配置 BOM 和产品文件 | 模态；安装；主机 id；附件 id；纳入/排除；单位质量；重复使用/一次性；患者接触类别 | 依据 BOM、装箱单及使用说明核验供应配置。可重复使用纳入物与主机分列汇总；不得对未声明配置取平均 | kg、item | 每次配置修订 | 当前配置 | 数据集代表的全部配置 | 每 1 kg 参考流 | 已签署配置记录、装箱单、使用说明 |
+| `cp_final_assembly_mass_balance` | `final_assembly_calibration_and_packaging` | 转移子组件、成品、不合格品及校准材料 | 批次流转单、质量放行记录、称量记录 | 投入质量；合格净质量；不合格质量；返工；序列号或批号；校准状态 | 将每个放行批次与配置 BOM 和称量输出核对。将合格批次净清单除以合格净输出质量 | kg | 每批次 | 报告期 | 每个总装场址 | 每 1 kg 参考流 | 校准秤、质量放行签字、核对报告 |
+| `cp_packaging_records` | `final_assembly_calibration_and_packaging` | 初级、次级及三级包装 | 包装 BOM、供应商记录、样本称量 | 材料；包装层级；单位质量；数量；有记录时再生含量 | 称量代表性包装组并与采购数量核对。按每 kg 设备净质量汇总各材料和包装层级 | kg | 每次包装修订 | 当前包装设计 | 每种包装配置 | 每 1 kg 参考流 | 秤校准、包装规格、样本记录 |
+| `cp_use_intensity_and_power` | `use_maintenance_and_reprocessing` | 检查或监护服务及按模式用电 | 插座电表、机载日志、设施仪表、排程记录 | 活动/空闲/待机/充电/关机功率；模式小时；检查；监护小时；年利用率；使用寿命；地区 | 计量代表性运行，并将模式小时与排程或监护日志核对。模式功率乘模式时间后求和，并分列服务分母 | W、h、kWh、examination | 代表性测量期并进行年度核对 | 已声明使用年度及使用寿命 | 每种代表性使用场景 | 每 1 kg 参考流 | 仪表校准、日志完整性、抽样计划、情景批准 |
+| `cp_maintenance_and_battery_records` | `use_maintenance_and_reprocessing` | 更换零件、电池及维护 | 服务工单、零件领用、电池测试及采购记录 | 零件 id；质量；数量；日期；原因；电池化学体系；容量；充电数据；处置路线 | 将服务记录与安装设备群及使用寿命核对。原装和更换件分列汇总；按服务及质量分母归一化 | kg、item、Wh | 每次维护事件 | 完整使用寿命或合理预测 | 每种代表性使用场景 | 每 1 kg 参考流 | 工单、零件收据、电池测试、可追溯预测方法 |
+| `cp_consumables_and_reprocessing` | `use_maintenance_and_reprocessing` | 耗材、清洗、消毒、灭菌及废物 | 采购/领用记录、操作日志、再处理日志、废物记录 | 物品或化学品；浓度；数量；循环；患者接触类别；探头/附件 id；水；能源；废物路线 | 将领用数量和有记录循环与检查次数或监护小时核对；遵循制造商说明。按模态、接触类别和循环汇总；每循环记录仅乘经核验循环次数 | kg、L、kWh、item、cycle | 每次操作或代表性测量期并进行年度核对 | 已声明使用年度及使用寿命 | 每种代表性临床或兽医场景 | 每 1 kg 参考流 | 使用说明、感染控制方案、批号记录、废物联单 |
+| `cp_end_of_life_records` | `end_of_life_management` | 退役设备、去污、电池、回收及残余 | 资产退役、去污证明、处理及称量记录 | 主机/附件/电池质量；感染状态；去污；处理路线；回收输出；残余 | 追踪代表性退役设备至授权处理。对投入、回收和残余输出做质量平衡；保留路线特定结果 | kg、item | 每个退役批次 | 已声明退役期间 | 代表的全部报废路线 | 每 1 kg 参考流 | 资产台账、去污证明、磅单、处理证明 |
 
 ### 计算规则
 
@@ -672,6 +704,7 @@ sync_with: pcr.en-US.md
 | `calc_consumables_and_disinfection` | 耗材及再处理 | 寿命期数量 = 实测或采购核对的每循环数量乘经核验循环次数；不得把一种模态的循环用于另一模态 | 每循环数量；检查或监护事件；接触类别；重复使用次数 | 每服务分母及每 kg 设备的 kg、L、kWh 或件数 | `cdc-disinfection-healthcare-equipment-2008`; `eu-mdr-2017-745` |
 | `calc_replacement_parts` | 维护及电池 | 寿命期更换清单为实际更换事件之和；预测必须采用有记录的存活或服务假设并标注为预测 | 服务记录；零件质量；电池化学体系；使用寿命 | 每使用寿命及每 kg 设备的更换质量和件数 | `eu-batteries-regulation-2023-1542` |
 | `calc_end_of_life_mass_balance` | 报废处理 | 在有记录的库存变化和含水率修正范围内，退役投入质量 = 回收产品输出 + 残余废物输出 + 实测直接排放 | 退役质量；回收质量；残余质量；直接排放 | 路线特定质量平衡 | `eu-weee-directive-2012-19`; `eu-batteries-regulation-2023-1542` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

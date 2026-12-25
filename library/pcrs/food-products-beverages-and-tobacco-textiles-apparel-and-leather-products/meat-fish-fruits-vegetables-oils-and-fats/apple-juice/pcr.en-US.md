@@ -39,11 +39,11 @@ The Tiangong `Apple juice` product flow selected below is the category reference
 | How much | 1 kg of as-is apple juice, excluding the mass of separate packaging |
 | How well | The directly expressed/NFC or from-concentrate route, apple-only identity, actual soluble solids, clear/cloudy or pulp state, preservation method, package/bulk state, storage regime, and applicable food-safety release status are declared |
 | How long or cycle | One production batch at the manufacturing gate; declared shelf life and temperature regime are product qualifiers, not an extension of the foreground time boundary |
-| reference_flow_link | The reference amount and UUID-backed product flow below realize the functional unit |
+| reference_flow_link | `apple_juice_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg as-is apple juice at the declared manufacturing gate |
+| Reference amount | 1 |
 | Reference product flow | Apple juice `3db6b381-99a9-4976-8955-aa9b65903844` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ The Tiangong `Apple juice` product flow selected below is the category reference
 | Required qualifiers | directly expressed/NFC or from-concentrate route; country or market specification; measured soluble solids and measurement condition; clear/cloudy and pulp state; preservation method; package type and size or bulk state; ambient/chilled/frozen storage regime; manufacturing geography and gate; shelf life; apple-only or any declared permitted ingredients |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount and UUID-backed product flow below realize the functional unit
+
+Quantity basis — 1 kg as-is apple juice at the declared manufacturing gate
 
 ## 4. Measurement and Unit Rules
 
@@ -106,14 +110,16 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the mass of apples crossing the receiving gate and retain supplier, cultivar or blend where known, harvest/storage condition, lot identity, and acceptance results.
 
+Source basis — per kg accepted apples delivered to milling and ultimately normalized to 1 kg reference apple juice.
+
 - Selected flow: Apple `dae75a0f-16b9-47ff-9ee7-63058aebcfe2`
 - Applicability: Whole-apple route only; mutually exclusive with purchased juice or purchased concentrate as the declared starting condition
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed mass received, before rejected fruit is removed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling and ultimately normalized to 1 kg reference apple juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `codex-cxc-50-2003`
@@ -122,14 +128,16 @@ Record the mass of apples crossing the receiving gate and retain supplier, culti
 
 Record water contacting apples before milling separately from detergent and sanitizer dosing.
 
+Source basis — per kg accepted apples delivered to milling.
+
 - Selected flow: Tap water `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
 - Applicability: Potable-water washing route only; exclude recirculated water until its make-up and purge are separated
 - Flow property / unit: Mass / kg
 - Amount rule: Metered washing-water make-up attributable to receiving and preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `codex-cxc-50-2003`
@@ -138,14 +146,16 @@ Record water contacting apples before milling separately from detergent and sani
 
 Record sodium hypochlorite separately from water and from non-chlorine sanitizers.
 
+Source basis — per kg accepted apples delivered to milling.
+
 - Selected flow: Sodium hypochlorite `28c4ca0f-c924-4d2a-93dd-b9ac93009d25`
 - Applicability: Chlorine-sanitized washing route only; mutually exclusive with peracetic-acid sanitizer for the same dose
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or dosing-system-reconciled sodium hypochlorite input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `codex-cxc-50-2003`
@@ -154,14 +164,16 @@ Record sodium hypochlorite separately from water and from non-chlorine sanitizer
 
 Record peracetic acid separately when used instead of a chlorine sanitizer.
 
+Source basis — per kg accepted apples delivered to milling.
+
 - Selected flow: Peracetic acid
 - Applicability: Peracetic-acid sanitizing route only; mutually exclusive with sodium hypochlorite for the same dose
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or dosing-system-reconciled peracetic acid input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `codex-cxc-50-2003`
@@ -178,14 +190,16 @@ Record peracetic acid separately when used instead of a chlorine sanitizer.
 
 Measure accepted apples leaving sorting and washing for milling; keep internal transfers identifiable so they are not double counted as external products.
 
+Source basis — per kg accepted apples delivered to milling.
+
 - Selected flow: Prepared apples
 - Applicability: Whole-apple route only; this output is the same internal exchange used by `prepared_apples_input`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or mass-balance-calculated accepted apples transferred to extraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `codex-cxc-50-2003`
@@ -196,14 +210,16 @@ Measure accepted apples leaving sorting and washing for milling; keep internal t
 
 Record mouldy, rotten, damaged, or otherwise rejected apples separately by destination and classification as waste or recovered material.
 
+Source basis — per kg accepted apples delivered to milling.
+
 - Selected flow: Rejected apples
 - Applicability: Apples rejected before milling only; do not include leaves, twigs, stones, or packaging debris
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed rejected mass by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `codex-cxc-50-2003`
@@ -212,14 +228,16 @@ Record mouldy, rotten, damaged, or otherwise rejected apples separately by desti
 
 Record leaves, twigs, stones, and non-fruit debris removed from received apples separately from rejected fruit.
 
+Source basis — per kg accepted apples delivered to milling.
+
 - Selected flow: Fruit-line sorting debris
 - Applicability: Non-fruit debris removed during receiving and sorting only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed debris mass by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `codex-cxc-50-2003`
@@ -228,14 +246,16 @@ Record leaves, twigs, stones, and non-fruit debris removed from received apples 
 
 Record wastewater volume or mass, discharge destination, and any separately managed solids; do not infer the amount from water input without accounting for carryover and losses.
 
+Source basis — per kg accepted apples delivered to milling.
+
 - Selected flow: Apple-washing wastewater
 - Applicability: Receiving-and-washing discharge only; keep separately treated sanitation concentrate in its own waste row
 - Flow property / unit: Volume / m3 or Mass / kg, preserving the measured property and conversion basis
 - Amount rule: Metered discharge or documented water balance for receiving and washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted apples delivered to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -252,14 +272,16 @@ Record wastewater volume or mass, discharge destination, and any separately mana
 
 Link this internal input to `prepared_apples`, or record purchased prepared fruit explicitly if it crosses the declared gate.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Prepared apples
 - Applicability: Whole-apple extraction route only; this input is the same internal exchange as `prepared_apples`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Same transfer quantity as the preceding process output after documented storage change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `codex-cxc-50-2003`; `fao-fruit-juice-processing-2001`
@@ -268,14 +290,16 @@ Link this internal input to `prepared_apples`, or record purchased prepared frui
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Grid electricity, low voltage
 - Applicability: Low-voltage grid supply only; mutually exclusive with medium-voltage supply for the same meter interval
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered milling and pressing electricity assigned to the low-voltage grid supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -284,14 +308,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Grid electricity, medium voltage
 - Applicability: Medium-voltage grid supply only; mutually exclusive with low-voltage supply for the same meter interval
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered milling and pressing electricity assigned to the medium-voltage grid supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -300,14 +326,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Applicability: Purchased-steam route only; mutually exclusive with fuel input for the same delivered heat
 - Flow property / unit: Mass / kg
 - Amount rule: Metered steam supplied to extraction equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -316,14 +344,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Applicability: On-site natural-gas heat route only; mutually exclusive with diesel and LPG for each combustion record
 - Flow property / unit: Gross calorific value / MJ
 - Amount rule: Metered natural-gas energy used for extraction heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -332,14 +362,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Applicability: On-site diesel heat route only; mutually exclusive with natural gas and LPG for each combustion record
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or invoice-reconciled diesel oil used for extraction heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -348,14 +380,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Liquefied petroleum gas `3786072f-d3ce-4941-9249-ed5d346b21a6`
 - Applicability: On-site LPG heat route only; mutually exclusive with natural gas and diesel for each combustion record
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or invoice-reconciled LPG used for extraction heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -364,14 +398,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Applicability: Pneumatic milling or pressing equipment only
 - Flow property / unit: Volume / m3
 - Amount rule: Metered compressed air attributable to extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -380,14 +416,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Applicability: Extraction process-water input only; do not combine with cleaning water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered process water attributable to milling and pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -396,14 +434,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Filter cloth `117b035a-6255-425d-92b9-6c65ff1be2ab`
 - Applicability: Press-cloth route only; exclude reusable cloth until replacement loss is quantified
 - Flow property / unit: Mass / kg
 - Amount rule: Issued filter-cloth mass adjusted for stock change and documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -420,14 +460,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Measure raw juice after pressing and before finishing losses. Record soluble solids, temperature, and whether free-run and press fractions are combined.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Raw extracted apple juice
 - Applicability: Foreground extraction route only; mutually exclusive with purchased single-strength juice as the finishing input
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or tank-level-reconciled raw juice output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `codex-cxc-50-2003`; `fao-fruit-juice-processing-2001`
@@ -438,14 +480,16 @@ Measure raw juice after pressing and before finishing losses. Record soluble sol
 
 Record pomace, seeds, screenings, and press losses separately where their destinations differ. Classify a sold or used material as a co-product only with destination and revenue or physical-use evidence; otherwise retain the appropriate waste flow.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Apple pomace
 - Applicability: Wet pomace separated after pressing only; seeds and screen rejects use their own rows
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg wet mass, with moisture content recorded when relevant
 - Amount rule: Weighed output or extraction mass balance by reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -454,14 +498,16 @@ Record pomace, seeds, screenings, and press losses separately where their destin
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Apple seeds
 - Applicability: Seed fraction separately recovered from pomace only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed seed fraction by reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -470,14 +516,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Apple extraction screen rejects
 - Applicability: Solids removed by extraction screens only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed screen-reject mass by reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -486,14 +534,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg raw juice leaving extraction.
+
 - Selected flow: Lost raw apple juice
 - Applicability: Raw juice leaving the product path as a separately measured loss only
 - Flow property / unit: Mass / kg
 - Amount rule: Tank, floor-loss, or mass-balance record of raw juice loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg raw juice leaving extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -510,14 +560,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record raw or purchased single-strength apple juice entering the actual finishing train, including its soluble solids and clear/cloudy state.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Single-strength apple juice
 - Applicability: Finishing route only; identify the exchange as internal raw juice or purchased single-strength juice without combining the two origins
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or tank-level-reconciled input to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -526,14 +578,16 @@ Record raw or purchased single-strength apple juice entering the actual finishin
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Pectinase
 - Applicability: Enzymatic depectinisation route only; absent from untreated cloudy-juice route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed pectinase dose by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -542,14 +596,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: amylase `ec31f8f1-1870-4f41-846a-3632072a5d9f`
 - Applicability: Enzymatic starch-treatment route only; absent when no amylase is dosed
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed amylase dose by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -558,14 +614,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: gelatin `aa9b81c7-64ab-40a2-9419-50fedc25a2c7`
 - Applicability: Gelatin-fining route only; absent from non-gelatin clarification
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed gelatin dose by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -574,14 +632,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Bentonite `e01d9941-db32-46cb-b577-ebc584597a2d`
 - Applicability: Bentonite-fining route only; absent from non-bentonite clarification
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed bentonite dose by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -590,14 +650,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Activated carbon `6b978f9e-864d-421d-8e63-8e44f17c5874`
 - Applicability: Activated-carbon treatment route only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed activated-carbon dose by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -606,14 +668,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Diatomaceous earth filter aid `af13e1e4-290c-412d-b3fe-dcba0b4c5b81`
 - Applicability: Diatomaceous-earth filtration route only; mutually exclusive with perlite for each filter charge
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed filter-aid charge and make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -622,14 +686,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Perlite filter aid `45203225-538a-422b-bf66-16f2e7931f18`
 - Applicability: Perlite filtration route only; mutually exclusive with diatomaceous earth for each filter charge
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed filter-aid charge and make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -638,14 +704,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Filter cloth `117b035a-6255-425d-92b9-6c65ff1be2ab`
 - Applicability: Cloth-filtration route only; replacement loss excludes reusable cloth still in service
 - Flow property / unit: Mass / kg
 - Amount rule: Filter-cloth replacement mass adjusted for stock and reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -654,14 +722,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Applicability: Water crossing the finishing boundary only; keep clean-in-place discharge in `finishing_wastewater`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered finishing-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -670,14 +740,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Grid electricity, low voltage
 - Applicability: Low-voltage grid supply only; mutually exclusive with medium-voltage supply for the same meter interval
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered finishing electricity assigned to low-voltage supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -686,14 +758,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Grid electricity, medium voltage
 - Applicability: Medium-voltage grid supply only; mutually exclusive with low-voltage supply for the same meter interval
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered finishing electricity assigned to medium-voltage supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -702,14 +776,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Applicability: Steam-heated finishing route only; mutually exclusive with hot-water heat for the same duty
 - Flow property / unit: Mass / kg
 - Amount rule: Metered steam used by finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -718,14 +794,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Industrial hot water
 - Applicability: Hot-water-heated finishing route only; mutually exclusive with steam for the same duty
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered hot-water heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -734,14 +812,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Applicability: Pneumatic finishing equipment only
 - Flow property / unit: Volume / m3
 - Amount rule: Metered compressed air attributable to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -758,14 +838,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Measure juice leaving the finishing train and record its clear/cloudy state, soluble solids, pulp or turbidity descriptor, and temperature.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Finished intermediate apple juice
 - Applicability: The declared finishing route only; clear, cloudy, and pulp-containing campaigns remain separate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or tank-level-reconciled output from finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -776,14 +858,16 @@ Measure juice leaving the finishing train and record its clear/cloudy state, sol
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Retained apple solids
 - Applicability: Solids removed from juice during finishing only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed wet solids with moisture content retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -792,14 +876,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Spent bentonite
 - Applicability: Bentonite-fining route only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent bentonite and retained solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -808,14 +894,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: spent activated carbon `aff33890-3f08-40f9-9310-a7f77213de05`
 - Applicability: Activated-carbon treatment route only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent activated carbon
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -824,14 +912,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Spent diatomaceous earth
 - Applicability: Diatomaceous-earth filtration route only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent diatomaceous earth and retained solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -840,14 +930,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Spent perlite
 - Applicability: Perlite filtration route only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent perlite and retained solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -856,14 +948,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Spent filter cloth
 - Applicability: Discarded cloth-filtration media only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed discarded filter cloth
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -872,14 +966,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg finished intermediate juice.
+
 - Selected flow: Apple-juice finishing wastewater
 - Applicability: Liquid discharge from finishing and its cleaning cycle only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered discharge reconciled with water and product-loss records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished intermediate juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -896,14 +992,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record the mass and soluble solids of apple juice entering concentration and link an internal transfer or purchased input to its upstream dataset.
 
+Source basis — per kg concentrate output and ultimately per 1 kg reference apple juice.
+
 - Selected flow: Single-strength apple juice
 - Applicability: Concentration route only; the same mass must not also be recorded as reconstitution feed
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or tank-level-reconciled feed with measured soluble solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg concentrate output and ultimately per 1 kg reference apple juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -912,14 +1010,16 @@ Record the mass and soluble solids of apple juice entering concentration and lin
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Grid electricity, low voltage
 - Applicability: Low-voltage grid supply only; mutually exclusive with medium-voltage supply for the same meter interval
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered concentration electricity assigned to low-voltage supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -928,14 +1028,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Grid electricity, medium voltage
 - Applicability: Medium-voltage grid supply only; mutually exclusive with low-voltage supply for the same meter interval
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered concentration electricity assigned to medium-voltage supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -944,14 +1046,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Applicability: Purchased-steam evaporator route only; mutually exclusive with hot water or fuel for the same heat duty
 - Flow property / unit: Mass / kg
 - Amount rule: Metered steam supplied to the evaporator
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -960,14 +1064,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Industrial hot water
 - Applicability: Hot-water-heated concentration route only; mutually exclusive with steam for the same heat duty
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered hot-water heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -976,14 +1082,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Applicability: On-site natural-gas heat route only; mutually exclusive with diesel, fuel oil, and LPG for each combustion record
 - Flow property / unit: Gross calorific value / MJ
 - Amount rule: Metered natural-gas energy attributable to concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -992,14 +1100,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Applicability: On-site diesel heat route only; mutually exclusive with natural gas, fuel oil, and LPG for each combustion record
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or invoice-reconciled diesel oil attributable to concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1008,14 +1118,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Heavy fuel oil
 - Applicability: On-site heavy-fuel-oil heat route only; mutually exclusive with natural gas, diesel, and LPG for each combustion record
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or invoice-reconciled heavy fuel oil attributable to concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1024,14 +1136,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Liquefied petroleum gas `3786072f-d3ce-4941-9249-ed5d346b21a6`
 - Applicability: On-site LPG heat route only; mutually exclusive with natural gas, diesel, and fuel oil for each combustion record
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or invoice-reconciled LPG attributable to concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1040,14 +1154,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Applicability: Pneumatic or vacuum-control equipment only
 - Flow property / unit: Volume / m3
 - Amount rule: Metered compressed air attributable to concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1056,14 +1172,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Industrial cooling water
 - Applicability: Once-through or closed-loop cooling-water make-up only; keep the two systems separate in source records
 - Flow property / unit: Mass / kg
 - Amount rule: Metered cooling-water make-up attributable to concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1072,14 +1190,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Applicability: Evaporator and aroma-system cleaning-water input only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered cleaning-water input attributable to concentration campaigns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1088,14 +1208,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Applicability: Alkaline clean-in-place step only; mutually exclusive with nitric acid for each chemical-dose record
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or dosing-system-reconciled sodium hydroxide input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1104,14 +1226,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Nitric acid, 50% aqueous solution
 - Applicability: Acid clean-in-place step only; mutually exclusive with sodium hydroxide for each chemical-dose record
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or dosing-system-reconciled nitric acid solution input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1128,14 +1252,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Measure concentrate mass and soluble solids. This is an internal or purchased-input category intermediate under this PCR, not the reference output when concentrate is sold as concentrate.
 
+Source basis — per kg concentrate output and ultimately per 1 kg reference apple juice.
+
 - Selected flow: Apple juice concentrate
 - Applicability: Concentration route only; this intermediate is not the reference output under this PCR
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed concentrate output with measured soluble solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg concentrate output and ultimately per 1 kg reference apple juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -1144,14 +1270,16 @@ Measure concentrate mass and soluble solids. This is an internal or purchased-in
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Recovered apple aroma
 - Applicability: Aroma-recovery route with documented reuse or sale only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or mass-balance-calculated recovered aroma
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -1160,14 +1288,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Reusable apple-juice evaporator condensate
 - Applicability: Condensate with a documented internal use or external product destination only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered condensate transferred to the documented use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `fao-fruit-juice-processing-2001`
@@ -1178,14 +1308,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record discarded condensate, cleaning wastewater, off-spec concentrate, and other losses by actual treatment destination.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Apple-juice concentration wastewater
 - Applicability: Aqueous discharge from concentration and aroma handling only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered concentration discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1194,14 +1326,16 @@ Record discarded condensate, cleaning wastewater, off-spec concentrate, and othe
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Off-spec apple juice concentrate
 - Applicability: Concentrate rejected from the product path only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed off-spec concentrate by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1210,14 +1344,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Waste Alkaline Liquor `ce738ef0-a711-4650-a38b-34479efd7559`
 - Applicability: Spent sodium-hydroxide cleaning solution only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or tank-reconciled spent alkaline liquor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1226,14 +1362,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg concentrate output.
+
 - Selected flow: Waste Acid `5fc1e55d-c7b8-4e60-b514-f0bfdd99eea9`
 - Applicability: Spent nitric-acid cleaning solution only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or tank-reconciled spent acid liquor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1250,14 +1388,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record mass, measured soluble solids, source, and upstream dataset for each concentrate lot. Do not model concentrate as single-strength apple juice without a solids balance.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Apple juice concentrate
 - Applicability: From-concentrate route only; mutually exclusive with single-strength juice as the declared starting input to reconstitution
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed concentrate input by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -1266,14 +1406,16 @@ Record mass, measured soluble solids, source, and upstream dataset for each conc
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Tap water `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
 - Applicability: From-concentrate route only; water used for equipment cleaning is excluded
 - Flow property / unit: Mass / kg
 - Amount rule: Metered formulation water by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -1282,14 +1424,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Restored apple aroma
 - Applicability: From-concentrate route with documented aroma restoration only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or dosing-system-reconciled aroma addition by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -1298,14 +1442,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Apple pulp
 - Applicability: Pulp-restoration route only; absent from clear juice without restored pulp
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed apple-pulp addition by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -1314,14 +1460,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Ascorbic acid
 - Applicability: Formulation route in which ascorbic acid is permitted and dosed only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed ascorbic-acid addition by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -1338,14 +1486,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Calculate and verify the output from collected masses and soluble-solids measurements; retain evidence of applicable authenticity and market-specification conformity.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Reconstituted apple juice
 - Applicability: From-concentrate route only; the batch must pass the soluble-solids balance before transfer
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Batch output mass verified by ingredient mass and soluble-solids balances
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `codex-cxs-247-2005-2025`
@@ -1356,14 +1506,16 @@ Calculate and verify the output from collected masses and soluble-solids measure
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Spilled reconstituted apple juice
 - Applicability: Measured spills leaving the product path only
 - Flow property / unit: Mass / kg
 - Amount rule: Recorded spill mass reconciled to the batch balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1372,14 +1524,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Off-spec reconstituted apple juice
 - Applicability: Rejected reconstitution batches leaving the product path only
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed rejected batch mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1388,14 +1542,16 @@ Record this atomic exchange separately under its stated applicability.
 
 Record this atomic exchange separately under its stated applicability.
 
+Source basis — per kg reconstituted apple juice output.
+
 - Selected flow: Apple-juice reconstitution wastewater
 - Applicability: Reconstitution-vessel and line cleaning discharge only
 - Flow property / unit: Mass / kg
 - Amount rule: Metered discharge reconciled to water and product-loss records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reconstituted apple juice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1418,7 +1574,7 @@ Record the actual directly expressed, finished, or reconstituted juice entering 
 - Amount rule: Weighed or tank-level-reconciled juice input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1434,7 +1590,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered finalisation electricity assigned to low-voltage grid supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1450,7 +1606,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered finalisation electricity assigned to medium-voltage grid supply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1466,7 +1622,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered photovoltaic electricity consumed by finalisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1482,7 +1638,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered cogeneration electricity consumed by finalisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1498,7 +1654,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered steam used for preservation and filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1514,7 +1670,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered hot-water heat used for preservation and filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1530,7 +1686,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered natural-gas energy attributable to finalisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1546,7 +1702,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed or invoice-reconciled diesel oil attributable to finalisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1562,7 +1718,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed or invoice-reconciled heavy fuel oil attributable to finalisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1578,7 +1734,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed or invoice-reconciled LPG attributable to finalisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1594,7 +1750,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered compressed air attributable to finalisation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1610,7 +1766,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Metered gaseous nitrogen used in filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1626,7 +1782,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed liquid nitrogen used in filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1642,7 +1798,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Service-record make-up mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1658,7 +1814,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Service-record make-up mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1674,7 +1830,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Service-record make-up mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1690,7 +1846,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Service-record make-up mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1706,7 +1862,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued glass-bottle mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1722,7 +1878,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued PET-bottle mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1738,7 +1894,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued aseptic-carton mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1754,7 +1910,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued liner mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1770,7 +1926,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Drum mass allocated by documented reuse cycles and adjusted for rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -1786,7 +1942,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: IBC mass allocated by documented reuse cycles and adjusted for rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -1802,7 +1958,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued cap mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1818,7 +1974,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued cap mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1834,7 +1990,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued label mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1850,7 +2006,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued corrugated-cardboard mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1866,7 +2022,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Issued shrink-film mass adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1882,7 +2038,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Pallet mass allocated by documented reuse cycles and released product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -1900,12 +2056,14 @@ Record this atomic exchange separately under its stated applicability.
 
 Record only product that passes the declared quality and release criteria. The category flow is representative; replace it with a more specific public flow when one matches the actual product state and retain all required qualifiers.
 
+Output measurement — 1 kg net as-is released apple juice at the manufacturing gate.
+
 - Selected flow: Apple juice `3db6b381-99a9-4976-8955-aa9b65903844`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net as-is released apple juice at the manufacturing gate
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-247-2005-2025`
@@ -1922,7 +2080,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed rejected juice by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1938,7 +2096,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed rejected glass bottles by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1954,7 +2112,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed rejected PET bottles by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1970,7 +2128,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed rejected aseptic cartons by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -1986,7 +2144,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed rejected polyethylene packaging by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -2002,7 +2160,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed rejected aluminium caps by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -2018,7 +2176,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed paper and cardboard packaging waste by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -2034,7 +2192,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Weighed rejected pallet mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -2050,7 +2208,7 @@ Record clean-in-place and filling-line wastewater, product losses to drain, and 
 - Amount rule: Metered discharge or documented water balance for finalisation operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finalisation_records`
@@ -2068,7 +2226,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: Charge loss multiplied by the documented refrigerant mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -2084,7 +2242,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: R404A charge loss multiplied by the documented HFC-125 mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -2100,7 +2258,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: R404A charge loss multiplied by the documented HFC-143a mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -2116,7 +2274,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: R717 charge-balance or service-loss calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -2132,7 +2290,7 @@ Record this atomic exchange separately under its stated applicability.
 - Amount rule: R744 charge-balance or service-loss calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference apple juice output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finalisation_records`
@@ -2153,12 +2311,12 @@ Record this atomic exchange separately under its stated applicability.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `apple_receiving_preparation` | apples; water; cleaners; prepared apples; rejects; wastewater | weighbridge, receiving, dosing, meter, quality, and discharge records | lot_id; supplier; received_mass_kg; accepted_mass_kg; rejected_mass_kg; water_m3; density; cleaner_mass_kg; wastewater_m3; destination; stock_change | Calibrated scales and meters reconciled with lot acceptance and dispatch records | kg; m3 | Each lot or batch, aggregated monthly | Representative production period covering seasonal apple supply | Each included receiving and preparation line | Sum accepted production records; allocate shared cleaning by measured run time or documented driver; reconcile stock change | Calibration, lot acceptance, invoice, meter, cleaning, and waste-transfer records |
-| `cp_extraction_records` | `juice_extraction` | prepared apples; energy; aids; raw juice; pomace | batch, scale, tank, meter, dosing, and residue records | batch_id; apple_mass_kg; juice_mass_kg; juice_brix; pomace_mass_kg; pomace_moisture; electricity_kWh; steam_kg; aid_mass_kg; destination | Calibrated scales, tank measurements, meters, and production logs | kg; kWh | Each batch or production run, aggregated monthly | Representative production period covering operating modes | Each included mill and press line | Reconcile input, output, residue, moisture, evaporation, and stock change before normalization | Scale and meter calibration, batch logs, laboratory results, and residue dispatch records |
-| `cp_finishing_records` | `juice_finishing` | juice input; processing aids; utilities; finished juice; residues; wastewater | tank, dosing, meter, laboratory, filter-change, and discharge records | batch_id; input_mass_kg; output_mass_kg; input_brix; output_brix; aid_mass_kg; energy; water_m3; residue_mass_kg; wastewater_m3; technology | Calibrated tank/scale measurements, dosing records, meters, and quality tests | kg; m3; kWh | Each batch or filter campaign, aggregated monthly | Representative production period covering each declared finishing route | Each included finishing line | Keep clear/cloudy technologies separate; reconcile product retained in filters and cleaning losses | Calibration, batch recipe, filter logs, laboratory results, and waste records |
-| `cp_concentration_records` | `juice_concentration` | juice feed; utilities; concentrate; recovered products; condensate and losses | tank, solids, utility meter, aroma recovery, and discharge records | campaign_id; feed_mass_kg; feed_brix; concentrate_mass_kg; concentrate_brix; steam; electricity; cooling; recovered_mass; condensate_m3; losses; stock_change | Calibrated mass/tank measurements, soluble-solids analysis, utility meters, and recovery logs | kg; m3; kWh; degree Brix | Each concentration campaign, aggregated monthly | Representative period covering evaporator loads and cleaning cycles | Each included concentration and aroma-recovery train | Apply total-mass and soluble-solids balances; keep useful recovered streams separate by destination | Calibration, laboratory, utility, recovery, cleaning, and discharge records |
-| `cp_reconstitution_records` | `juice_reconstitution` | concentrate; water; permitted ingredients; reconstituted juice; losses | lot, recipe, scale, dosing, water meter, tank, and laboratory records | batch_id; concentrate_lot; concentrate_mass_kg; concentrate_brix; water_mass_kg; ingredient_mass_kg; output_mass_kg; output_brix; losses; market_specification | Calibrated scales/meters plus approved batch recipe and laboratory verification | kg; degree Brix | Each batch | Representative period covering formulations and suppliers | Each included reconstitution line and formulation | Close total-mass and soluble-solids balances for each batch before aggregation | Calibration, supplier certificate, approved recipe, laboratory result, and deviation record |
-| `cp_finalisation_records` | `preservation_packaging_dispatch` | juice input; energy; packaging; released juice; rejects; wastewater; refrigerant | tank/scale, thermal or non-thermal control, utility meter, packaging issue, release, waste, cleaning, and service records | batch_id; juice_input_kg; process_parameters; energy; packaging_item_mass; items_used; product_output_kg; held_or_rejected_kg; wastewater_m3; refrigerant_charge_and_makeup_kg; release_status | Calibrated meters and scales reconciled to line, release, warehouse, waste, and maintenance records | kg; m3; kWh; route-specific control unit | Each batch and packaging run, aggregated monthly | Representative period covering product formats and operating modes | Each included preservation, filling, storage, and bulk-dispatch system | Include released output only; separate formats and routes before weighted aggregation | Calibration, validated process record, packaging specification, quality release, warehouse, waste, and service evidence |
+| `cp_receiving_records` | `apple_receiving_preparation` | apples; water; cleaners; prepared apples; rejects; wastewater | weighbridge, receiving, dosing, meter, quality, and discharge records | lot_id; supplier; received_mass_kg; accepted_mass_kg; rejected_mass_kg; water_m3; density; cleaner_mass_kg; wastewater_m3; destination; stock_change | Calibrated scales and meters reconciled with lot acceptance and dispatch records. Sum accepted production records; allocate shared cleaning by measured run time or documented driver; reconcile stock change | kg; m3 | Each lot or batch, aggregated monthly | Representative production period covering seasonal apple supply | Each included receiving and preparation line | per 1 kg reference flow | Calibration, lot acceptance, invoice, meter, cleaning, and waste-transfer records |
+| `cp_extraction_records` | `juice_extraction` | prepared apples; energy; aids; raw juice; pomace | batch, scale, tank, meter, dosing, and residue records | batch_id; apple_mass_kg; juice_mass_kg; juice_brix; pomace_mass_kg; pomace_moisture; electricity_kWh; steam_kg; aid_mass_kg; destination | Calibrated scales, tank measurements, meters, and production logs. Reconcile input, output, residue, moisture, evaporation, and stock change before normalization | kg; kWh | Each batch or production run, aggregated monthly | Representative production period covering operating modes | Each included mill and press line | per 1 kg reference flow | Scale and meter calibration, batch logs, laboratory results, and residue dispatch records |
+| `cp_finishing_records` | `juice_finishing` | juice input; processing aids; utilities; finished juice; residues; wastewater | tank, dosing, meter, laboratory, filter-change, and discharge records | batch_id; input_mass_kg; output_mass_kg; input_brix; output_brix; aid_mass_kg; energy; water_m3; residue_mass_kg; wastewater_m3; technology | Calibrated tank/scale measurements, dosing records, meters, and quality tests. Keep clear/cloudy technologies separate; reconcile product retained in filters and cleaning losses | kg; m3; kWh | Each batch or filter campaign, aggregated monthly | Representative production period covering each declared finishing route | Each included finishing line | per 1 kg reference flow | Calibration, batch recipe, filter logs, laboratory results, and waste records |
+| `cp_concentration_records` | `juice_concentration` | juice feed; utilities; concentrate; recovered products; condensate and losses | tank, solids, utility meter, aroma recovery, and discharge records | campaign_id; feed_mass_kg; feed_brix; concentrate_mass_kg; concentrate_brix; steam; electricity; cooling; recovered_mass; condensate_m3; losses; stock_change | Calibrated mass/tank measurements, soluble-solids analysis, utility meters, and recovery logs. Apply total-mass and soluble-solids balances; keep useful recovered streams separate by destination | kg; m3; kWh; degree Brix | Each concentration campaign, aggregated monthly | Representative period covering evaporator loads and cleaning cycles | Each included concentration and aroma-recovery train | per 1 kg reference flow | Calibration, laboratory, utility, recovery, cleaning, and discharge records |
+| `cp_reconstitution_records` | `juice_reconstitution` | concentrate; water; permitted ingredients; reconstituted juice; losses | lot, recipe, scale, dosing, water meter, tank, and laboratory records | batch_id; concentrate_lot; concentrate_mass_kg; concentrate_brix; water_mass_kg; ingredient_mass_kg; output_mass_kg; output_brix; losses; market_specification | Calibrated scales/meters plus approved batch recipe and laboratory verification. Close total-mass and soluble-solids balances for each batch before aggregation | kg; degree Brix | Each batch | Representative period covering formulations and suppliers | Each included reconstitution line and formulation | per 1 kg reference flow | Calibration, supplier certificate, approved recipe, laboratory result, and deviation record |
+| `cp_finalisation_records` | `preservation_packaging_dispatch` | juice input; energy; packaging; released juice; rejects; wastewater; refrigerant | tank/scale, thermal or non-thermal control, utility meter, packaging issue, release, waste, cleaning, and service records | batch_id; juice_input_kg; process_parameters; energy; packaging_item_mass; items_used; product_output_kg; held_or_rejected_kg; wastewater_m3; refrigerant_charge_and_makeup_kg; release_status | Calibrated meters and scales reconciled to line, release, warehouse, waste, and maintenance records. Include released output only; separate formats and routes before weighted aggregation | kg; m3; kWh; route-specific control unit | Each batch and packaging run, aggregated monthly | Representative period covering product formats and operating modes | Each included preservation, filling, storage, and bulk-dispatch system | per 1 kg reference flow | Calibration, validated process record, packaging specification, quality release, warehouse, waste, and service evidence |
 
 ### Calculation Rules
 
@@ -2169,6 +2327,7 @@ Record this atomic exchange separately under its stated applicability.
 | `calc_reconstitution_solids` | Reconstituted juice batches | dry-solids proxy balance = sum(input mass x measured soluble-solids fraction) compared with output mass x measured output soluble-solids fraction; use this as a QA balance, not as a universal conversion of Brix to dry matter | concentrate, water, ingredient, and output masses; measured soluble solids | batch solids-balance check and reconstitution ratio | `codex-cxs-247-2005-2025` |
 | `calc_packaging_mass` | Packaged apple juice | packaging mass per kg juice = sum(items used x verified mass per item) / released juice mass, adjusted for rejects and documented reuse cycles | packaging counts; item masses; rejects; reuse cycles; released juice mass | packaging inventory per 1 kg reference product | `fao-fruit-juice-processing-2001` |
 | `calc_allocation_factor` | Evidenced co-products | Calculate factors from the selected physical relationship or from contemporaneous output quantity x price at a common gate; factors for one process must sum to one | output quantities; physical relation or prices; period and currency | disclosed allocation factors and sensitivity result where material | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

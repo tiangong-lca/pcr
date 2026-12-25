@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净放行产品质量 |
 | How well | 符合所声明煤油型航空涡轮燃料牌号与规范、具有有效质量证书或等效放行记录的均质批次 |
 | How long or cycle | 一个放行批次；年度或生产期数据集在已声明报告期内汇总所有放行批次 |
-| reference_flow_link | 定量参考交换为认证成品批次扣除实测储存和装载损失后装出的净质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 煤油型喷气燃料 `e1ede47a-b840-45e6-b711-98cb547902cf` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 适用燃料规范和牌号；石油衍生、合成及协同加工组分份额；制造点；地理范围；生产路线；批次或报告期；15°C 密度；低位热值及其基准；添加剂组合；质量证书标识；储存与装载边界 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　定量参考交换为认证成品批次扣除实测储存和装载损失后装出的净质量
 
 ## 4. 计量与单位规则
 
@@ -105,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除库存变化和退回物料后的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
@@ -128,7 +130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量氢气供应量扣除已在其他位置计入的实测排放或返回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogen_and_chemicals`
@@ -151,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归因于所含组分作业的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
@@ -174,7 +176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量载体使用量；需要时声明焓值或热值换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
@@ -197,7 +199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应至所含组分作业的计量补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater`
@@ -228,7 +230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入调合的实测组分质量，并与储罐库存变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance`
@@ -246,13 +248,15 @@ sync_with: pcr.en-US.md
 
 分别记录共享炼油单元产生的每种共产品。未分配生产清单和分配关系必须保留以供审查。
 
+原始记录基准　分配前每报告期炼油厂吞吐量。
+
 - 选定流：与每种实际炼油共产品相匹配的数据集特定 Tiangong 产品流
 - 流属性/单位：质量或能量 / kg 或 MJ
 - 数量规则：分配前的实测共产品输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配前每报告期炼油厂吞吐量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`eu-pef-2021-2279`
@@ -276,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从所含组分作业转出的实测废水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater`
@@ -299,7 +303,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至储存、回收或处理的称重或单据记录废物量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -324,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或基于场址活动记录和认可因子的有文件依据计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -348,13 +352,15 @@ sync_with: pcr.en-US.md
 
 按批次身份、质量、组分类型、来源和认证状态，分别记录投入批次的每种石油衍生、合成、协同加工和返工组分。
 
+原始记录基准　每 1 kg 储存和装载损失前的调合批次。
+
 - 选定流：与每种调合组分相匹配的数据集特定 Tiangong 产品流
 - 流属性/单位：质量 / kg
 - 数量规则：批次转移质量；以体积计量时使用批次特定密度换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 储存和装载损失前的调合批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_blending`
 - 来源：`mod-def-stan-91-091-14`; `astm-d1655-23`
@@ -363,13 +369,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种添加剂的合格产品身份、活性浓度、剂量、加注点及批次证书条目。
 
+原始记录基准　每 1 kg 调合批次。
+
 - 选定流：与合格添加剂相匹配的数据集特定 Tiangong 添加剂产品流
 - 流属性/单位：质量 / kg
 - 数量规则：向放行批次加注的实测添加剂剂量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 调合批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_blending`
 - 来源：`mod-def-stan-91-091-14`; `astm-d1655-23`
@@ -378,13 +386,15 @@ sync_with: pcr.en-US.md
 
 在可归因于批次作业时，记录调合泵、转移、取样和场址实验室工作的计量电力。
 
+原始记录基准　每 1 kg 调合批次。
+
 - 选定流：与实际电网或供应组合相匹配的数据集特定 Tiangong 电力产品流
 - 流属性/单位：能量 / kWh
 - 数量规则：用于调合和质量放行的计量或透明分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 调合批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
 - 来源：`eu-pef-2021-2279`
@@ -409,13 +419,15 @@ sync_with: pcr.en-US.md
 
 仅记录按所声明规范放行的均质批次。保留该规范要求的证书身份及所有组分和添加剂声明。
 
+原始记录基准　每个放行批次。
+
 - 选定流：煤油型喷气燃料 `e1ede47a-b840-45e6-b711-98cb547902cf`
 - 流属性/单位：质量 / kg
 - 数量规则：成品储存和装载损失前的实测放行批次质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个放行批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_quality_release`
 - 来源：`mod-def-stan-91-091-14`; `astm-d1655-23`; `faa-ac-20-24d-chg1`
@@ -435,13 +447,15 @@ sync_with: pcr.en-US.md
 
 记录转至返工、降级、回收或处理的不合格物料。重新投入后续批次的返工物料仍作为可追溯产品输入，不得作为避免废物处置信用。
 
+原始记录基准　每 1 kg 放行批次输出。
+
 - 选定流：与实际去向相匹配的数据集特定 Tiangong 产品流或废物流
 - 流属性/单位：质量 / kg
 - 数量规则：按去向路线计量的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行批次输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_quality_release`
 - 来源：`mod-def-stan-91-091-14`
@@ -460,13 +474,15 @@ sync_with: pcr.en-US.md
 
 记录调合、取样和转移过程中跨越环境边界的物质特定挥发性排放。
 
+原始记录基准　每 1 kg 放行批次输出。
+
 - 选定流：每种排放物质和大气舱室所对应的数据集特定 Tiangong 基本流
 - 流属性/单位：质量 / kg
 - 数量规则：根据批次和场址记录实测或计算的挥发损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行批次输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`eu-jrc-ref-bref-2015`; `us-epa-ap42-5-1-2015`
@@ -486,7 +502,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与放行证书关联的实测储罐接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_and_loading`
@@ -509,7 +525,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于成品储存和装载的计量或透明分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meters`
@@ -535,12 +551,14 @@ sync_with: pcr.en-US.md
 
 跨越炼油厂或制造型终端发运计量表的净数量为参考产品输出；该数量应核对认证储罐接收量、库存变化、循环量、样品、返工量和实测损失。
 
+产出计量　固定归一化为 1 kg 净发运合格产品。
+
 - 选定流：煤油型喷气燃料 `e1ede47a-b840-45e6-b711-98cb547902cf`
 - 流属性/单位：质量 / kg
-- 数量规则：固定归一化为 1 kg 净发运合格产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -566,7 +584,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从成品储存和装载系统移出的实测数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -591,7 +609,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据储罐、装载和蒸气控制记录实测或计算的损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -620,7 +638,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归因于炼油厂或终端废水处理的计量或采购记录数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater`
@@ -645,7 +663,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场内处理系统接收的实测废水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater`
@@ -674,7 +692,7 @@ sync_with: pcr.en-US.md
 - 数量规则：符合已声明回用规范的实测回收数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater`
@@ -699,7 +717,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至场外或进一步场内处理的实测残渣量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -724,7 +742,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排放体积乘以同期废水浓度，并按采样覆盖率校正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净发运参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater`
@@ -754,15 +772,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_balance` | `component_manufacture_or_receipt` | 原料、组分、中间体、共产品和库存平衡 | 质量台账和储罐记录 | batch_id; material_id; opening_inventory; receipts; transfers; outputs; closing_inventory; density_15c; meter_status | 校准质量或体积流量计及储罐核对 | kg 和 m3 | 每次转移和每月结算 | 报告期内所有纳入批次 | 所有纳入组分单元和储罐 | 按物料和期间核对期初库存 + 接收量 - 输出量 - 期末库存 | 仪表校准；储罐计量验证；核对签字 |
-| `cp_hydrogen_and_chemicals` | `component_manufacture_or_receipt` | 氢气和处理化学品 | 仪表和领用记录 | material_id; supplier; quantity; purity; unit; unit_id; batch; destination | 校准仪表、称重单或受控领用记录 | kg | 每次转移或每班 | 所有实际运行处理生产期 | 所有纳入处理单元 | 按物料求和并在分配后归一化 | 校准；采购核对；纯度证书 |
-| `cp_utility_meters` | all | 电力、燃料、蒸汽和热 | 公用工程计量记录 | meter_id; timestamp; opening; closing; unit; energy_basis; pressure; temperature; allocation_key | 校准场址仪表或分表读数 | kWh、MJ、kg 或 m3 | 依据仪表按小时、班次或月 | 完整报告期 | 纳入单元、罐区、装载和实验室 | 扣除外供和范围外用量；采用已披露共享公用工程分配 | 校准；仪表覆盖图；账单核对 |
-| `cp_water_and_wastewater` | all | 补充水、废水、处理和排水 | 流量计和实验室记录 | stream_id; volume; timestamp; source_or_destination; sample_id; concentration; analyte; detection_limit | 校准流量计和代表性采样 | m3 和 kg | 连续或每次排放并配套同期采样 | 完整报告期 | 所有纳入水和废水系统 | 匹配浓度与流量期间；按物质负荷求和；避免重复记录转移和排放 | 仪表校准；实验室 QA/QC；采样计划 |
-| `cp_waste_records` | all | 固体和液体残渣 | 称重单和转移联单 | waste_id; description; quantity; unit; date; treatment_route; carrier; recovery_status | 地磅、容器记录和废物联单 | kg 或 m3 | 每次装运或内部转移 | 完整报告期 | 所有纳入单元和废物储存区 | 按废物类型和路线求和；核对废物期初与期末库存 | 地磅校准；签字联单；接收方记录 |
-| `cp_direct_emissions` | all | 直接大气和水体排放 | 监测和因子计算记录 | source_id; substance; compartment; measured_value; activity_data; factor; factor_source; control_status; period | 连续监测、定期测试、物料衡算或认可因子计算 | kg | 按排放源确定监测频率 | 完整报告期 | 每个纳入排放源 | 分别计算每种物质并在分配后归一化 | 监测校准；测试报告；因子溯源；治理设施停运日志 |
-| `cp_batch_blending` | `batch_blending_and_release` | 调合组分和添加剂 | 批次配方和转移记录 | batch_id; component_batch_id; component_type; volume; mass; density_15c; additive_id; additive_dose; addition_point | 受控批次配方及校准转移计量 | kg、m3 和 mg/L | 每个批次 | 报告期内每个放行和拒收批次 | 调合罐和添加剂系统 | 采用批次特定密度换算体积；将配方与储罐质量核对 | 仪表校准；组分证书；添加剂合格与领用记录 |
-| `cp_batch_quality_release` | `batch_blending_and_release` | 规范检测、均质性、放行、隔离和返工 | 证书和实验室记录 | batch_id; tank_id; specification; grade; sample_id; test_method; result; limit; additive_declaration; component_share; release_status; certificate_id | 代表性批次采样及认可或受控实验室测试 | 规范单位 | 每批放行前 | 报告期内每个批次 | 制造点 | 不得通过平均掩盖失败；仅汇总合格放行批次，并单独报告拒收或返工质量 | 质量证书；实验室 QA/QC；样品监管链；授权放行签字 |
-| `cp_storage_and_loading` | `finished_storage_and_loading` | 认证储罐接收、库存、样品、损失和发运 | 储罐和装载台账 | batch_id; tank_id; receipt_mass; opening_inventory; closing_inventory; sample_mass; rework_mass; dispatch_mass; meter_id | 校准储罐计量和发运流量计，并维持批次追溯 | kg 和 m3 | 每次转移和发运；每日库存 | 报告期内所有放行燃料 | 成品储罐至制造点发运计量表 | 将认证接收量与净发运、库存变化、样品、返工和损失核对 | 仪表校准；储罐核对；发运单；证书关联 |
+| `cp_material_balance` | `component_manufacture_or_receipt` | 原料、组分、中间体、共产品和库存平衡 | 质量台账和储罐记录 | batch_id; material_id; opening_inventory; receipts; transfers; outputs; closing_inventory; density_15c; meter_status | 校准质量或体积流量计及储罐核对。按物料和期间核对期初库存 + 接收量 - 输出量 - 期末库存 | kg 和 m3 | 每次转移和每月结算 | 报告期内所有纳入批次 | 所有纳入组分单元和储罐 | 每 1 kg 参考流 | 仪表校准；储罐计量验证；核对签字 |
+| `cp_hydrogen_and_chemicals` | `component_manufacture_or_receipt` | 氢气和处理化学品 | 仪表和领用记录 | material_id; supplier; quantity; purity; unit; unit_id; batch; destination | 校准仪表、称重单或受控领用记录。按物料求和并在分配后归一化 | kg | 每次转移或每班 | 所有实际运行处理生产期 | 所有纳入处理单元 | 每 1 kg 参考流 | 校准；采购核对；纯度证书 |
+| `cp_utility_meters` | all | 电力、燃料、蒸汽和热 | 公用工程计量记录 | meter_id; timestamp; opening; closing; unit; energy_basis; pressure; temperature; allocation_key | 校准场址仪表或分表读数。扣除外供和范围外用量；采用已披露共享公用工程分配 | kWh、MJ、kg 或 m3 | 依据仪表按小时、班次或月 | 完整报告期 | 纳入单元、罐区、装载和实验室 | 每 1 kg 参考流 | 校准；仪表覆盖图；账单核对 |
+| `cp_water_and_wastewater` | all | 补充水、废水、处理和排水 | 流量计和实验室记录 | stream_id; volume; timestamp; source_or_destination; sample_id; concentration; analyte; detection_limit | 校准流量计和代表性采样。匹配浓度与流量期间；按物质负荷求和；避免重复记录转移和排放 | m3 和 kg | 连续或每次排放并配套同期采样 | 完整报告期 | 所有纳入水和废水系统 | 每 1 kg 参考流 | 仪表校准；实验室 QA/QC；采样计划 |
+| `cp_waste_records` | all | 固体和液体残渣 | 称重单和转移联单 | waste_id; description; quantity; unit; date; treatment_route; carrier; recovery_status | 地磅、容器记录和废物联单。按废物类型和路线求和；核对废物期初与期末库存 | kg 或 m3 | 每次装运或内部转移 | 完整报告期 | 所有纳入单元和废物储存区 | 每 1 kg 参考流 | 地磅校准；签字联单；接收方记录 |
+| `cp_direct_emissions` | all | 直接大气和水体排放 | 监测和因子计算记录 | source_id; substance; compartment; measured_value; activity_data; factor; factor_source; control_status; period | 连续监测、定期测试、物料衡算或认可因子计算。分别计算每种物质并在分配后归一化 | kg | 按排放源确定监测频率 | 完整报告期 | 每个纳入排放源 | 每 1 kg 参考流 | 监测校准；测试报告；因子溯源；治理设施停运日志 |
+| `cp_batch_blending` | `batch_blending_and_release` | 调合组分和添加剂 | 批次配方和转移记录 | batch_id; component_batch_id; component_type; volume; mass; density_15c; additive_id; additive_dose; addition_point | 受控批次配方及校准转移计量。采用批次特定密度换算体积；将配方与储罐质量核对 | kg、m3 和 mg/L | 每个批次 | 报告期内每个放行和拒收批次 | 调合罐和添加剂系统 | 每 1 kg 参考流 | 仪表校准；组分证书；添加剂合格与领用记录 |
+| `cp_batch_quality_release` | `batch_blending_and_release` | 规范检测、均质性、放行、隔离和返工 | 证书和实验室记录 | batch_id; tank_id; specification; grade; sample_id; test_method; result; limit; additive_declaration; component_share; release_status; certificate_id | 代表性批次采样及认可或受控实验室测试。不得通过平均掩盖失败；仅汇总合格放行批次，并单独报告拒收或返工质量 | 规范单位 | 每批放行前 | 报告期内每个批次 | 制造点 | 每 1 kg 参考流 | 质量证书；实验室 QA/QC；样品监管链；授权放行签字 |
+| `cp_storage_and_loading` | `finished_storage_and_loading` | 认证储罐接收、库存、样品、损失和发运 | 储罐和装载台账 | batch_id; tank_id; receipt_mass; opening_inventory; closing_inventory; sample_mass; rework_mass; dispatch_mass; meter_id | 校准储罐计量和发运流量计，并维持批次追溯。将认证接收量与净发运、库存变化、样品、返工和损失核对 | kg 和 m3 | 每次转移和发运；每日库存 | 报告期内所有放行燃料 | 成品储罐至制造点发运计量表 | 每 1 kg 参考流 | 仪表校准；储罐核对；发运单；证书关联 |
 | `cp_allocation_records` | `component_manufacture_or_receipt` | 共享炼油负荷和共产品 | 分配工作表和源台账 | unit_id; input_total; output_id; output_quantity; physical_driver; price; currency; period; allocation_factor | 根据计量单元和产品记录完成审查计算 | 无量纲及源单位 | 每报告期及物料路线变更时 | 与前景清单相同期间 | 所有对产品有贡献的共享单元 | 应用所声明层级并保留未分配和分配后总量 | 独立复算；因子和校验；源台账关联；敏感性结果 |
 
 ### 计算规则
@@ -775,6 +793,7 @@ sync_with: pcr.en-US.md
 | `calc_effluent_load` | 处理后排水 | 物质质量 = 同期排放体积 × 浓度，并记录单位和检出限处理 | 排放体积；分析物浓度；采样覆盖率 | 排向水体的物质 kg | `eu-jrc-ref-bref-2015` |
 | `calc_allocation` | 共享炼油负荷 | 首先细分；否则应用有依据的物理关系；仅将经济分配作为有文件依据的后备方案；验证共享负荷的所有分配因子之和为 1 | 未分配清单；输出；分配驱动因子 | 分配后清单和因子集合 | `eu-pef-2021-2279` |
 | `calc_storage_reconciliation` | 成品储存与装载 | 认证接收量 = 净发运量 + 期末库存 - 期初库存 + 样品 + 返工转移 + 实测损失，并披露无法解释的差额 | 储罐和发运台账字段 | 经核对的净参考输出和损失平衡 | `mass-balance-identity`; `mod-def-stan-91-091-14` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

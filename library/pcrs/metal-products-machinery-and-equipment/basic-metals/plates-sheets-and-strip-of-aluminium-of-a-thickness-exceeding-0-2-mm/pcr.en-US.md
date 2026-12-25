@@ -37,11 +37,11 @@ Aluminium foil of thickness not exceeding 0.2 mm, reroll stock that has not reac
 | How much | 1,000 kg net saleable product, excluding packaging |
 | How well | Conforms to the declared alloy designation, temper, nominal thickness and tolerance, geometry, surface treatment, finish and delivery specification |
 | How long or cycle | One production campaign or reporting-period allocation normalized to the reference amount |
-| reference_flow_link | `4f197be4-7b3b-11dd-ad8b-0800200c9a66` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | aluminium sheet `4f197be4-7b3b-11dd-ad8b-0800200c9a66` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Aluminium foil of thickness not exceeding 0.2 mm, reroll stock that has not reac
 | Required qualifiers | alloy designation and composition specification; temper and heat-treatment state; finished nominal thickness > 0.2 mm and tolerance; plate, sheet or strip form and coil/cut-length geometry; hot-rolled, cold-rolled or continuous-cast/strip-cast route; ingot, slab, molten-metal or continuous-cast feedstock origin; annealing and other heat treatment; surface treatment, cladding or coating; primary, pre-consumer and post-consumer aluminium shares and calculation method; internal rolling-scrap return route; mill finish and final delivery state; plant, geography and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 
 ## 4. Measurement and Unit Rules
 
@@ -107,13 +109,15 @@ The foreground boundary begins with receipt of the declared metallic feedstock a
 
 Record each primary aluminium, recycled wrought-alloy ingot, alloying addition, rolling slab, molten-metal or purchased reroll-stock input separately. Retain supplier, alloy, mass, pre-/post-consumer origin and whether the material is an internal return.
 
+Source basis — per 1,000 kg output from `cast_stock_preparation`.
+
 - Selected flow: Primary aluminium, recycled aluminium, alloying material, molten aluminium, rolling ingot/slab or purchased reroll stock; one exchange per distinct material identity
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass adjusted for documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg output from `cast_stock_preparation`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_stock_records`
 - Sources: `european-aluminium-epr-2024`
@@ -122,13 +126,15 @@ Record each primary aluminium, recycled wrought-alloy ingot, alloying addition, 
 
 When on-site melting or casting is included, record electricity, fuels, fluxes, grain refiners, degassing media, cooling water and other consumables as separate exchanges.
 
+Source basis — per 1,000 kg output from `cast_stock_preparation`.
+
 - Selected flow: carrier- or material-specific product flow; no aggregated generic substitute
 - Flow property / unit: Energy or Mass / measured carrier unit, MJ, kWh or kg
 - Amount rule: metered or purchased quantity attributable to the included campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg output from `cast_stock_preparation`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_stock_records`
 - Sources: `european-aluminium-epr-2024`
@@ -143,13 +149,15 @@ When on-site melting or casting is included, record electricity, fuels, fluxes, 
 
 Record the alloyed slab, ingot or other route-specific rolling stock transferred to the next included operation.
 
+Source basis — per 1,000 kg output from `cast_stock_preparation`.
+
 - Selected flow: alloy- and route-specific rolling stock
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg output from `cast_stock_preparation`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_stock_records`
 - Sources: `european-aluminium-epr-2024`
@@ -160,13 +168,15 @@ Record the alloyed slab, ingot or other route-specific rolling stock transferred
 
 Keep dross, skimmings, filter residues and other metal-bearing residues separate by actual destination and metal recovery route.
 
+Source basis — per 1,000 kg output from `cast_stock_preparation`.
+
 - Selected flow: destination-specific aluminium-bearing residue or waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatched or internally treated mass and measured recovered metal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg output from `cast_stock_preparation`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_stock_records`
 - Sources: `iai-aluminium-scrap-2025`
@@ -177,13 +187,15 @@ Keep dross, skimmings, filter residues and other metal-bearing residues separate
 
 Create a separate elementary exchange for each monitored direct air or water release attributable to included melting and casting operations.
 
+Source basis — per 1,000 kg output from `cast_stock_preparation`.
+
 - Selected flow: substance-specific Tiangong elementary flow confirmed during dataset construction
 - Flow property / unit: substance-appropriate property / measured reporting unit
 - Amount rule: monitored release or permitted mass-balance calculation, without substituting a generic emission flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg output from `cast_stock_preparation`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_stock_records`
 
@@ -197,13 +209,15 @@ Create a separate elementary exchange for each monitored direct air or water rel
 
 Record rolling stock, fuel, electricity, rolling oil, cooling water and roll-shop consumables as separate exchanges; preserve the slab/ingot source and alloy identity.
 
+Source basis — per 1,000 kg hot-rolled output.
+
 - Selected flow: route-specific rolling stock plus separate carrier- and material-specific inputs
 - Flow property / unit: Mass or Energy / kg, kWh, MJ or measured carrier unit
 - Amount rule: measured issue, meter or purchase records attributable to the hot-rolling campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `european-aluminium-epr-2024`
@@ -218,13 +232,15 @@ Record rolling stock, fuel, electricity, rolling oil, cooling water and roll-sho
 
 Preserve the alloy, outgoing gauge, route and whether the output is an intermediate or the declared saleable state.
 
+Source basis — per 1,000 kg hot-rolled output.
+
 - Selected flow: alloy-, gauge- and route-specific hot-rolled intermediate or saleable product
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg hot-rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 
@@ -234,13 +250,15 @@ Preserve the alloy, outgoing gauge, route and whether the output is an intermedi
 
 Distinguish scrap returned inside the product system from scrap crossing the boundary; record alloy segregation and destination.
 
+Source basis — per 1,000 kg hot-rolled output.
+
 - Selected flow: route- and destination-specific aluminium scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass before remelting or dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `iai-aluminium-scrap-2025`
@@ -251,13 +269,15 @@ Distinguish scrap returned inside the product system from scrap crossing the bou
 
 Record each monitored release separately and retain its link to the rolling campaign and relevant control equipment.
 
+Source basis — per 1,000 kg hot-rolled output.
+
 - Selected flow: separate substance-specific elementary flow for each monitored direct release
 - Flow property / unit: substance-appropriate property / measured reporting unit
 - Amount rule: monitored furnace, air-control and wastewater release attributable to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 
@@ -271,13 +291,15 @@ Record each monitored release separately and retain its link to the rolling camp
 
 Record molten aluminium or other declared metallic feed, electricity, fuel, cooling water, lubricant and casting-roll consumables separately.
 
+Source basis — per 1,000 kg continuous-cast/rolled output.
+
 - Selected flow: route-specific molten-metal feed plus separate carrier- and material-specific inputs
 - Flow property / unit: Mass or Energy / kg, kWh, MJ or measured carrier unit
 - Amount rule: measured feed, meter or purchase records attributable to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg continuous-cast/rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_continuous_route_records`
 - Sources: `european-aluminium-epr-2024`
@@ -292,13 +314,15 @@ Record molten aluminium or other declared metallic feed, electricity, fuel, cool
 
 Preserve alloy, outgoing gauge and the continuous-casting or strip-casting route identity through later operations.
 
+Source basis — per 1,000 kg continuous-cast/rolled output.
+
 - Selected flow: alloy-, gauge- and route-specific continuous-cast strip, thin slab or rolled coil
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg continuous-cast/rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_continuous_route_records`
 
@@ -308,13 +332,15 @@ Preserve alloy, outgoing gauge and the continuous-casting or strip-casting route
 
 Separate internally returned metal from residues or scrap sent to another treatment or recovery route.
 
+Source basis — per 1,000 kg continuous-cast/rolled output.
+
 - Selected flow: destination-specific aluminium scrap, dross or casting residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass before internal return, treatment or dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg continuous-cast/rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_continuous_route_records`
 - Sources: `iai-aluminium-scrap-2025`
@@ -331,13 +357,15 @@ Separate internally returned metal from residues or scrap sent to another treatm
 
 Record the incoming hot-rolled or continuous-cast stock, electricity, rolling lubricant, coolant and cleaning media separately.
 
+Source basis — per 1,000 kg cold-rolled output.
+
 - Selected flow: declared incoming aluminium stock plus separate carrier- and material-specific inputs
 - Flow property / unit: Mass or Energy / kg, kWh, MJ or measured carrier unit
 - Amount rule: measured issue, meter or purchase records attributable to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cold-rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_rolling_records`
 - Sources: `european-aluminium-epr-2024`
@@ -352,13 +380,15 @@ Record the incoming hot-rolled or continuous-cast stock, electricity, rolling lu
 
 Preserve the incoming route, achieved gauge, alloy and temper stage for the output transferred or sold.
 
+Source basis — per 1,000 kg cold-rolled output.
+
 - Selected flow: alloy-, gauge-, temper-stage- and route-specific cold-rolled intermediate or saleable product
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cold-rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_rolling_records`
 
@@ -368,13 +398,15 @@ Preserve the incoming route, achieved gauge, alloy and temper stage for the outp
 
 Keep aluminium trim scrap separate from spent rolling oil, filters and wastewater-treatment residues.
 
+Source basis — per 1,000 kg cold-rolled output.
+
 - Selected flow: destination-specific aluminium scrap or non-metal waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured generated mass by waste identity and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cold-rolled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_rolling_records`
 - Sources: `iai-aluminium-scrap-2025`
@@ -391,13 +423,15 @@ Keep aluminium trim scrap separate from spent rolling oil, filters and wastewate
 
 Record the aluminium intermediate, electricity, each furnace fuel and protective or process gas separately, and identify batch versus continuous treatment.
 
+Source basis — per 1,000 kg treated output.
+
 - Selected flow: declared aluminium intermediate plus separate energy-carrier and process-gas flows
 - Flow property / unit: Mass or Energy / kg, kWh, MJ or measured carrier unit
 - Amount rule: measured charge, meter and purchase records attributable to the heat-treatment cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: `iso-2107-2023`
@@ -412,13 +446,15 @@ Record the aluminium intermediate, electricity, each furnace fuel and protective
 
 Link the accepted output to its furnace cycle and retain the alloy, gauge and resulting temper designation.
 
+Source basis — per 1,000 kg treated output.
+
 - Selected flow: alloy-, temper-, gauge- and route-specific treated intermediate or saleable product
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass associated with the recorded furnace cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 
@@ -430,13 +466,15 @@ Link the accepted output to its furnace cycle and retain the alloy, gauge and re
 
 Calculate only releases attributable to the recorded treatment cycle and keep each emitted substance separate.
 
+Source basis — per 1,000 kg treated output.
+
 - Selected flow: separate substance-specific elementary flow for each monitored direct release
 - Flow property / unit: substance-appropriate property / measured reporting unit
 - Amount rule: monitored or fuel-balanced direct furnace emissions attributable to the treatment cycle
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment_records`
 
@@ -450,13 +488,15 @@ Calculate only releases attributable to the recorded treatment cycle and keep ea
 
 Record the aluminium substrate, water, electricity, cleaners, etchants, conversion chemicals, anodizing electrolyte, cladding material, paint or other coating material as separate exchanges.
 
+Source basis — per 1,000 kg treated output.
+
 - Selected flow: declared aluminium substrate plus treatment-specific material, water and energy flows
 - Flow property / unit: Mass, volume or Energy / kg, m3, kWh, MJ or measured unit
 - Amount rule: measured issue, bath make-up, meter or purchase records attributable to the treated product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources: `iso-6361-1-2011`
@@ -471,13 +511,15 @@ Record the aluminium substrate, water, electricity, cleaners, etchants, conversi
 
 Preserve the substrate, treatment identity and retained treatment-material mass in the product record.
 
+Source basis — per 1,000 kg treated output.
+
 - Selected flow: product-specific treated plate, sheet or strip; do not use it as an untreated category proxy
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output including retained coating mass, with aluminium substrate and coating masses disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 
@@ -487,13 +529,15 @@ Preserve the substrate, treatment identity and retained treatment-material mass 
 
 Keep liquid, sludge, filter and coating wastes separate by composition and actual treatment destination.
 
+Source basis — per 1,000 kg treated output.
+
 - Selected flow: destination-specific wastewater, spent bath, sludge, filter or coating waste
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: measured discharge or dispatched mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 
@@ -503,13 +547,15 @@ Keep liquid, sludge, filter and coating wastes separate by composition and actua
 
 Record monitored residual releases after on-site treatment as separate substance-specific elementary exchanges.
 
+Source basis — per 1,000 kg treated output.
+
 - Selected flow: separate substance-specific elementary flow for each monitored release after on-site treatment
 - Flow property / unit: substance-appropriate property / measured reporting unit
 - Amount rule: monitored air or water release attributable to the treated product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 
@@ -523,12 +569,14 @@ Record monitored residual releases after on-site treatment as separate substance
 
 Record the incoming aluminium product, electricity, protective film, paper, pallets, straps and other packaging separately.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: declared aluminium intermediate plus separate energy and packaging material flows
 - Flow property / unit: Mass or Energy / kg, kWh, MJ or measured unit
 - Amount rule: measured issue, meter or purchase records attributable to saleable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -543,12 +591,14 @@ Record the incoming aluminium product, electricity, protective film, paper, pall
 
 This is the reference product only after all declared route, heat-treatment, surface and delivery-state requirements have been met.
 
+Output measurement — exactly 1,000 kg net saleable unpackaged product.
+
 - Selected flow: aluminium sheet `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1,000 kg net saleable unpackaged product
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -558,12 +608,14 @@ This is the reference product only after all declared route, heat-treatment, sur
 
 Record final trim/slitting scrap separately from packaging waste and state whether each scrap flow returns inside the product system or crosses the system boundary.
 
+Source basis — per 1,000 kg net saleable product.
+
 - Selected flow: destination-specific aluminium scrap or packaging waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured generated mass by identity and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -588,13 +640,13 @@ Record final trim/slitting scrap separately from packaging waste and state wheth
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cast_stock_records` | `cast_stock_preparation` | metallic charge, cast stock, utilities, residues and direct releases | weighbridge, charge sheet, inventory movement, meter, laboratory and environmental record | batch id; supplier; alloy; origin category; input/output mass; stock change; carrier quantity; residue mass; recovered metal; release quantity | reconcile charge, production and environmental records by cast campaign | kg, kWh, MJ, m3 or substance reporting unit | each cast/campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included melting/casting lines and outsourced steps identified | sum accepted records, subtract documented stock change and normalize to accepted cast-stock output | calibrated scales/meters, certificates of analysis, supplier declarations, manifests and environmental reports |
-| `cp_hot_rolling_records` | `hot_rolling` | rolling stock, energy, consumables, product, scrap and releases | production order, meter, tank, weighbridge and environmental record | campaign; slab id; alloy; input/output mass; fuel; electricity; oil; water; scrap mass/destination; release quantity | join records by rolling campaign and reconcile metal mass | kg, kWh, MJ, m3 or substance reporting unit | each campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included hot mills and reheating furnaces | allocate direct records first, then documented causal physical driver | calibration records, production reconciliation and waste manifests |
-| `cp_continuous_route_records` | `continuous_casting_rolling` | molten feed, energy, consumables, strip, scrap and residues | cast log, meter, tank, weighbridge and environmental record | campaign; alloy; molten input; strip output; fuel; electricity; water; lubricant; scrap/residue mass and destination | join records by casting campaign and reconcile metal mass | kg, kWh, MJ, m3 or substance reporting unit | each campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included casting/rolling lines | allocate direct records first, then documented causal physical driver | calibrated meters/scales, cast logs and waste manifests |
-| `cp_cold_rolling_records` | `cold_rolling` | incoming stock, energy, lubricant, output and wastes | coil genealogy, production order, meter, lubricant and waste record | coil id; alloy; temper stage; thickness in/out; input/output mass; electricity; lubricant; water; scrap; spent media | join by coil/campaign and reconcile metal mass | kg, kWh, m3 or measured unit | each coil/campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included cold mills | sum product-specific records; shared loads use disclosed physical driver | coil genealogy, calibrated meters/scales and waste manifests |
-| `cp_heat_treatment_records` | `annealing_heat_treatment` | charge, energy, gas, output and direct emissions | furnace batch, recipe, meter and emission record | furnace; cycle; alloy; temper in/out; charge/output mass; time/temperature; fuel; electricity; gas; monitored emissions | join furnace cycle to treated lots and normalize to accepted output | kg, kWh, MJ, Nm3 or substance reporting unit | each furnace cycle | representative 12 consecutive months or declared campaign | all included furnaces and outsourced treatment identified | direct batch record or occupancy/treated-mass allocation with basis disclosed | furnace logs, calibrated meters and conformance test records |
-| `cp_surface_treatment_records` | `surface_treatment` | substrate, chemicals, coating, water, energy, product, wastewater and releases | treatment lot, bath log, coating record, meter, discharge and waste record | lot; treatment; substrate/coating mass; chemical make-up; water; energy; wastewater; sludge; release quantity | join treatment lot and bath records; allocate shared bath losses by causal driver | kg, m3, kWh, MJ or substance reporting unit | each lot with bath and monthly reconciliation | representative 12 consecutive months or declared campaign | every included treatment/coating line and outsourced step | direct lot record or documented area/mass/line-time driver | bath analyses, coating tests, meter calibration, discharge reports and manifests |
-| `cp_finishing_records` | `finishing_delivery` | incoming product, saleable output, trim scrap, packaging and energy | coil/cut-length genealogy, scale, inspection, packing and dispatch record | product id; alloy; temper; thickness; route; surface; input/output mass; scrap; package mass; delivery state | join final genealogy to accepted output and dispatch; exclude packaging from reference mass | kg, kWh or measured unit | each saleable lot with monthly reconciliation | representative 12 consecutive months or declared campaign | all finishing and packing lines | sum accepted lot records to 1,000 kg reference product | calibrated scale, inspection certificate, packing list and dispatch record |
+| `cp_cast_stock_records` | `cast_stock_preparation` | metallic charge, cast stock, utilities, residues and direct releases | weighbridge, charge sheet, inventory movement, meter, laboratory and environmental record | batch id; supplier; alloy; origin category; input/output mass; stock change; carrier quantity; residue mass; recovered metal; release quantity | reconcile charge, production and environmental records by cast campaign. sum accepted records, subtract documented stock change and normalize to accepted cast-stock output | kg, kWh, MJ, m3 or substance reporting unit | each cast/campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included melting/casting lines and outsourced steps identified | per 1000 kg reference flow | calibrated scales/meters, certificates of analysis, supplier declarations, manifests and environmental reports |
+| `cp_hot_rolling_records` | `hot_rolling` | rolling stock, energy, consumables, product, scrap and releases | production order, meter, tank, weighbridge and environmental record | campaign; slab id; alloy; input/output mass; fuel; electricity; oil; water; scrap mass/destination; release quantity | join records by rolling campaign and reconcile metal mass. allocate direct records first, then documented causal physical driver | kg, kWh, MJ, m3 or substance reporting unit | each campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included hot mills and reheating furnaces | per 1000 kg reference flow | calibration records, production reconciliation and waste manifests |
+| `cp_continuous_route_records` | `continuous_casting_rolling` | molten feed, energy, consumables, strip, scrap and residues | cast log, meter, tank, weighbridge and environmental record | campaign; alloy; molten input; strip output; fuel; electricity; water; lubricant; scrap/residue mass and destination | join records by casting campaign and reconcile metal mass. allocate direct records first, then documented causal physical driver | kg, kWh, MJ, m3 or substance reporting unit | each campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included casting/rolling lines | per 1000 kg reference flow | calibrated meters/scales, cast logs and waste manifests |
+| `cp_cold_rolling_records` | `cold_rolling` | incoming stock, energy, lubricant, output and wastes | coil genealogy, production order, meter, lubricant and waste record | coil id; alloy; temper stage; thickness in/out; input/output mass; electricity; lubricant; water; scrap; spent media | join by coil/campaign and reconcile metal mass. sum product-specific records; shared loads use disclosed physical driver | kg, kWh, m3 or measured unit | each coil/campaign with monthly reconciliation | representative 12 consecutive months or declared campaign | all included cold mills | per 1000 kg reference flow | coil genealogy, calibrated meters/scales and waste manifests |
+| `cp_heat_treatment_records` | `annealing_heat_treatment` | charge, energy, gas, output and direct emissions | furnace batch, recipe, meter and emission record | furnace; cycle; alloy; temper in/out; charge/output mass; time/temperature; fuel; electricity; gas; monitored emissions | join furnace cycle to treated lots and normalize to accepted output. direct batch record or occupancy/treated-mass allocation with basis disclosed | kg, kWh, MJ, Nm3 or substance reporting unit | each furnace cycle | representative 12 consecutive months or declared campaign | all included furnaces and outsourced treatment identified | per 1000 kg reference flow | furnace logs, calibrated meters and conformance test records |
+| `cp_surface_treatment_records` | `surface_treatment` | substrate, chemicals, coating, water, energy, product, wastewater and releases | treatment lot, bath log, coating record, meter, discharge and waste record | lot; treatment; substrate/coating mass; chemical make-up; water; energy; wastewater; sludge; release quantity | join treatment lot and bath records; allocate shared bath losses by causal driver. direct lot record or documented area/mass/line-time driver | kg, m3, kWh, MJ or substance reporting unit | each lot with bath and monthly reconciliation | representative 12 consecutive months or declared campaign | every included treatment/coating line and outsourced step | per 1000 kg reference flow | bath analyses, coating tests, meter calibration, discharge reports and manifests |
+| `cp_finishing_records` | `finishing_delivery` | incoming product, saleable output, trim scrap, packaging and energy | coil/cut-length genealogy, scale, inspection, packing and dispatch record | product id; alloy; temper; thickness; route; surface; input/output mass; scrap; package mass; delivery state | join final genealogy to accepted output and dispatch; exclude packaging from reference mass. sum accepted lot records to 1,000 kg reference product | kg, kWh or measured unit | each saleable lot with monthly reconciliation | representative 12 consecutive months or declared campaign | all finishing and packing lines | per 1000 kg reference flow | calibrated scale, inspection certificate, packing list and dispatch record |
 
 ### Calculation Rules
 
@@ -605,6 +657,7 @@ Record final trim/slitting scrap separately from packaging waste and state wheth
 | `calc_recycled_shares` | Metallic charge | calculate primary, pre-consumer and post-consumer aluminium shares on the declared metallic-input basis; show internal return separately and apply the declared scrap methodology | supplier declarations; charge records; internal return; scrap origin | disclosed primary/recycled shares and denominator | `iai-aluminium-scrap-2025` |
 | `calc_area_mass` | Area-based records | mass = measured area × declared finished thickness × product-specific density, or use direct lot mass where available; retain coating mass separately | area; thickness; density/composition; coating mass | kg of aluminium substrate and kg of coating | `iso-6361-1-2011` |
 | `calc_shared_burden` | Shared lines and utilities | apply the selected causal physical driver to each product group and document denominator, coverage and sensitivity | metered total; line time; furnace occupancy; throughput; product groups | allocated foreground exchange by product group | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

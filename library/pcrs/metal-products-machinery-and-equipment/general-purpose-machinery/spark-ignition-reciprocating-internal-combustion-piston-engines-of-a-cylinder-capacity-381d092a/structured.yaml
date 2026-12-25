@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net engine mass at the factory gate; the number of complete engines represented shall also be reported"
   how_well: "Conforming to the declared engine family or model specification and the manufacturer's production acceptance criteria"
   how_long_or_cycle: "One manufacturing cycle through factory-gate acceptance; service life and vehicle use are outside this PCR"
-  reference_flow_link: "The reference flow is the measured net mass of accepted complete engines; one engine count is converted to kg using the same batch's measured net engine mass"
+  reference_flow_link: "at_reference_engine"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically and technologically representative datasets for each purchased material and component; disclose recycled content, allocation method, production geography, reference year and data gaps"
   disclosure: "Declare engine model/family, mass state, cylinder capacity, included accessories, supplier-versus-site operations, casting and cleaning routes, test route, rejected-engine treatment and all exclusions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Spark-ignition reciprocating internal combustion piston engines, of a cylinder capacity exceeding 1000 cc"
     uuid: "573e22c4-3de9-4b1e-a339-0e5a453d1457"
@@ -144,7 +144,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted complete engine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -166,7 +166,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted complete engine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -186,7 +186,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted complete engine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -208,7 +208,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted complete engine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -229,7 +229,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -250,7 +250,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -271,7 +271,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -292,7 +292,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -313,7 +313,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -342,7 +342,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -361,7 +361,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -377,13 +377,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide released by on-site combustion of fossil natural gas in component operations. Upstream electricity emissions remain in the electricity dataset."
+          description: "Record direct fossil carbon dioxide released by on-site combustion of fossil natural gas in component operations. Upstream electricity emissions remain in the electricity dataset. Source basis — per 1 kg accepted complete engine from the same production period."
           amount:
             expression: "stack measurement or fuel-carbon-balance calculation for fossil natural gas consumed by component operations"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -407,7 +407,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -428,7 +428,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -448,13 +448,13 @@ process_inventory:
           flow_ref:
             uuid: "573e22c4-3de9-4b1e-a339-0e5a453d1457"
           property_unit: "Mass / kg"
-          description: "Record only complete engines that pass the declared production acceptance gate. Rejected engines and rework-in-process do not enter the reference-product quantity until accepted."
+          description: "Record only complete engines that pass the declared production acceptance gate. Rejected engines and rework-in-process do not enter the reference-product quantity until accepted. Output measurement — measured net mass of accepted complete engines at the declared dry or filled state."
           amount:
-            expression: "measured net mass of accepted complete engines at the declared dry or filled state"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg accepted complete engine reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -472,13 +472,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide emitted during fuelled engine hot tests. This row is not applicable for cold-test-only production and excludes upstream gasoline production emissions."
+          description: "Record direct fossil carbon dioxide emitted during fuelled engine hot tests. This row is not applicable for cold-test-only production and excludes upstream gasoline production emissions. Source basis — per 1 kg accepted complete engine from the same production period."
           amount:
             expression: "direct measurement or carbon-balance calculation from the fossil fraction of net gasoline consumed in hot tests"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted complete engine from the same production period"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -514,120 +514,120 @@ dataset_production:
       flow_role: "Each named material input"
       record_type: "Product BOM, purchase and scrap records"
       raw_fields: "material grade; supplied mass; incorporated mass; scrap mass; recycled content; component supplier; engine family; accepted engine mass"
-      collection_method: "Reconcile product BOM with weighed receipts, supplier declarations and scrap ledgers"
+      collection_method: "Reconcile product BOM with weighed receipts, supplier declarations and scrap ledgers. Sum each chemically or physically distinct material, include measured process loss, then divide by accepted engine mass"
       unit: "kg"
       frequency: "Per engineering revision and monthly reconciliation"
       temporal_coverage: "Representative production period, normally at least 12 months"
       site_scope: "All reporting sites and material suppliers in scope"
-      aggregation_rule: "Sum each chemically or physically distinct material, include measured process loss, then divide by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM revision; weighbridge or invoice records; supplier declarations; reconciliation sign-off"
     - protocol_id: cp_component_consumables
       process_id: "component_manufacture"
       flow_role: "Cutting fluid"
       record_type: "Purchase, stock and issue records"
       raw_fields: "opening stock; purchases; additions; returns; closing stock; concentration; production line"
-      collection_method: "Tank or store mass balance, excluding internal recirculation"
+      collection_method: "Tank or store mass balance, excluding internal recirculation. Net fresh make-up divided by accepted engine mass"
       unit: "kg"
       frequency: "Monthly"
       temporal_coverage: "Same period as reference output"
       site_scope: "All machining cells in scope"
-      aggregation_rule: "Net fresh make-up divided by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales or supplier invoices; tank reconciliation"
     - protocol_id: cp_component_energy
       process_id: "component_manufacture"
       flow_role: "Electricity"
       record_type: "Meter readings and production logs"
       raw_fields: "opening and closing meter; submeter values; exported electricity; machine-hours; accepted and rejected engine mass"
-      collection_method: "Calibrated meter or reconciled utility invoice with causal allocation"
+      collection_method: "Calibrated meter or reconciled utility invoice with causal allocation. Net electricity times 3.6, divided by accepted engine mass"
       unit: "kWh and MJ"
       frequency: "Continuous or monthly"
       temporal_coverage: "Same period as reference output"
       site_scope: "All component operations in scope"
-      aggregation_rule: "Net electricity times 3.6, divided by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_component_fuel
       process_id: "component_manufacture"
       flow_role: "Gaseous natural gas"
       record_type: "Meter and supplier records"
       raw_fields: "gas volume; temperature; pressure; reference condition; operation; engine family; accepted engine mass"
-      collection_method: "Calibrated meter reconciled to supplier statement"
+      collection_method: "Calibrated meter reconciled to supplier statement. Net volume at declared conditions divided by accepted engine mass"
       unit: "m3"
       frequency: "Continuous or monthly"
       temporal_coverage: "Same period as reference output"
       site_scope: "All combustion units serving component operations"
-      aggregation_rule: "Net volume at declared conditions divided by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; supplier bill; allocation worksheet"
     - protocol_id: cp_cleaning_records
       process_id: "component_manufacture"
       flow_role: "Process water and sodium hydroxide"
       record_type: "Meter, batch sheet and chemical issue records"
       raw_fields: "water mass or volume; solution mass; NaOH concentration; bath additions; bath returns; engine family; accepted engine mass"
-      collection_method: "Meter water and calculate pure NaOH from documented solution concentration"
+      collection_method: "Meter water and calculate pure NaOH from documented solution concentration. Sum net water and pure NaOH separately, then divide by accepted engine mass"
       unit: "kg"
       frequency: "Per batch and monthly"
       temporal_coverage: "Same period as reference output"
       site_scope: "Each applicable cleaning line"
-      aggregation_rule: "Sum net water and pure NaOH separately, then divide by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; batch sheets; chemical certificate and concentration calculation"
     - protocol_id: cp_component_waste
       process_id: "component_manufacture"
       flow_role: "Each named waste output"
       record_type: "Waste transfer and internal recovery records"
       raw_fields: "waste identity; wet/dry basis; mass; destination; hazardous status; internal recovery; engine family"
-      collection_method: "Weigh each waste stream at the transfer boundary and reconcile internal recirculation"
+      collection_method: "Weigh each waste stream at the transfer boundary and reconcile internal recirculation. Net external transfer of each waste divided by accepted engine mass"
       unit: "kg"
       frequency: "Per shipment and monthly"
       temporal_coverage: "Same period as reference output"
       site_scope: "All component operations in scope"
-      aggregation_rule: "Net external transfer of each waste divided by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Weighbridge tickets; manifests; treatment receipts; moisture statement"
     - protocol_id: cp_component_direct_emissions
       process_id: "component_manufacture"
       flow_role: "Fossil carbon dioxide"
       record_type: "Stack measurement or fuel carbon-balance record"
       raw_fields: "fuel quantity; carbon content; fossil fraction; oxidation factor; measured CO2; operating period"
-      collection_method: "Use direct calibrated measurement when available, otherwise documented carbon balance"
+      collection_method: "Use direct calibrated measurement when available, otherwise documented carbon balance. Fossil CO2 divided by accepted engine mass"
       unit: "kg"
       frequency: "Per campaign or monthly calculation"
       temporal_coverage: "Same period as reference output"
       site_scope: "All on-site fossil combustion serving component operations"
-      aggregation_rule: "Fossil CO2 divided by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration and laboratory certificates or auditable carbon-balance worksheet"
     - protocol_id: cp_assembly_energy
       process_id: "assembly_and_test"
       flow_role: "Electricity"
       record_type: "Assembly/test submeters and production logs"
       raw_fields: "meter readings; test minutes; line hours; accepted and rejected engine mass"
-      collection_method: "Calibrated submeter or utility reconciliation with causal allocation"
+      collection_method: "Calibrated submeter or utility reconciliation with causal allocation. Net electricity times 3.6, divided by accepted engine mass"
       unit: "kWh and MJ"
       frequency: "Continuous or monthly"
       temporal_coverage: "Same period as reference output"
       site_scope: "Assembly and production-test cells"
-      aggregation_rule: "Net electricity times 3.6, divided by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; production and allocation records"
     - protocol_id: cp_hot_test_fuel
       process_id: "assembly_and_test"
       flow_role: "Gasoline"
       record_type: "Fuel issue, return and hot-test records"
       raw_fields: "issued mass; returned mass; grade; fossil fraction; engine family; test count; accepted and rejected engine mass"
-      collection_method: "Weighed tank or calibrated fuel meter, reconciled to stock"
+      collection_method: "Weighed tank or calibrated fuel meter, reconciled to stock. Net issued minus returned gasoline, divided by accepted engine mass"
       unit: "kg"
       frequency: "Per test or shift"
       temporal_coverage: "Same period as reference output"
       site_scope: "All fuelled production-test stands"
-      aggregation_rule: "Net issued minus returned gasoline, divided by accepted engine mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; stock reconciliation; test log"
     - protocol_id: cp_hot_test_emissions
       process_id: "assembly_and_test"
       flow_role: "Fossil carbon dioxide"
       record_type: "Exhaust measurement or fuel carbon-balance record"
       raw_fields: "measured CO2; fuel carbon content; fossil fraction; net fuel; oxidation factor; test count"
-      collection_method: "Direct exhaust measurement or documented carbon balance"
+      collection_method: "Direct exhaust measurement or documented carbon balance. Fossil CO2 divided by accepted engine mass; zero only when no fuelled test occurs"
       unit: "kg"
       frequency: "Per representative test campaign or monthly"
       temporal_coverage: "Same period as reference output"
       site_scope: "All fuelled production-test stands"
-      aggregation_rule: "Fossil CO2 divided by accepted engine mass; zero only when no fuelled test occurs"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Analyzer calibration and test reports or auditable carbon-balance worksheet"
     - protocol_id: cp_reference_product
       process_id: "assembly_and_test"
@@ -795,19 +795,19 @@ data_sources:
     used_for: "Professional Chinese terminology for 点燃往复式活塞内燃发动机 and 气缸容量（排气量）超过1000毫升"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f0767e2cb41ad4661bd896c772d71f9d422549cf7e560f78fb1d62b93f385161"
+  source_sha256: "sha256:9470f99e275a3a19ac6ba9f1d601753d27e4f9062af41edae30570d76dd8b918"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6084"
+    - unit_id: "normative_6123"
       family: "system_boundary"
       span:
         start:
-          offset: 6084
-          line: 61
+          offset: 6123
+          line: 63
           column: 1
         end:
-          offset: 9304
-          line: 84
+          offset: 9343
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nThe product system is cradle-to-factory-gate. Primary and secondary material production and production of purchased engine components are represented through qualified upstream datasets. The foreground records site operations for the reported engine family, including applicable casting or forming, machining, cleaning, assembly and production testing. Capital equipment, engine installation, vehicle use, maintenance and end-of-life are outside the default boundary.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cradle_to_gate` | Complete engine product system | Include raw-material recovery, material processing, engine-component production, engine assembly and the treatment of wastes generated before factory-gate acceptance. Link qualified upstream datasets for purchased materials and components. | `argonne-anl-22-27-vehicle-production`; `mrozik-2020-si-engine-materials` |\n| `boundary_site_route` | Foreground site operations | Include only casting, heat treatment, machining and aqueous cleaning operations actually performed for the declared engine; disclose supplier datasets for operations performed elsewhere. | `usphs-1970-automotive-solid-wastes` |\n| `boundary_production_test` | Cold and hot production tests | Include all electricity, test fuel, rejected engine disposition and direct elementary emissions from production testing. Gasoline and hot-test combustion emissions apply only when a fuelled hot test occurs. | `argonne-anl-22-27-vehicle-production` |\n| `boundary_no_double_count` | Linked suppliers and site operations | Do not count the same component-making, fuel-combustion or waste-treatment burden in both a supplier dataset and the foreground stage. |  |\n| `boundary_exclusions` | Default PCR boundary | Exclude factory capital goods, worker commuting, engine installation, vehicle assembly, distribution, use, maintenance and end-of-life unless the study goal explicitly expands the boundary and reports those results separately. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Identified primary or secondary materials and purchased engine components at the point they enter the product system, with supplier production represented by upstream datasets |\n| starting_condition_role | Cradle-to-gate product-system input and foreground/supplier boundary declaration |\n| product_classification_scope | Complete CPC 43122 engine only; same-category complete-engine inputs are not silently embedded |\n| recursive_input_rule | If a complete CPC 43122 engine enters as an input, record it as a separate product flow and stop recursive expansion at its qualified upstream dataset; do not relabel it as parts or raw material |\n| upstream_dataset_requirement | Use geographically and technologically representative datasets for each purchased material and component; disclose recycled content, allocation method, production geography, reference year and data gaps |\n| disclosure | Declare engine model/family, mass state, cylinder capacity, included accessories, supplier-versus-site operations, casting and cleaning routes, test route, rejected-engine treatment and all exclusions |\n\n"
       headings:
@@ -826,12 +826,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6084
-              line: 61
+              offset: 6123
+              line: 63
               column: 1
             end:
-              offset: 6105
-              line: 61
+              offset: 6144
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -846,16 +846,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24362"
+    - unit_id: "normative_24072"
       family: "allocation"
       span:
         start:
-          offset: 24362
-          line: 369
+          offset: 24072
+          line: 377
           column: 1
         end:
-          offset: 25760
-          line: 379
+          offset: 25470
+          line: 387
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | Multi-stage or multi-product plants | Subdivide and meter component manufacture, assembly and testing before allocation whenever technically feasible. |  |\n| `allocation_causal_driver` | Shared electricity, fuel, water and consumables | Allocate shared quantities using a documented causal driver such as machine-hours, test-minutes, metered cell consumption or processed mass; use engine count only when resource use per engine is demonstrably uniform. |  |\n| `allocation_scrap` | Recyclable metal and other recovered material | Record each recovered material as its own physical output and disclose the recycling allocation convention. Do not subtract scrap revenue or an avoided-burden credit from foreground consumption without a declared study method. | `usphs-1970-automotive-solid-wastes` |\n| `allocation_rework_rejects` | Rework and rejected engines | Assign rework inputs and treatment burdens to the production period that generated them. Include the mass of accepted engines only in the reference-product denominator. |  |\n| `allocation_supplier_boundary` | Purchased components | Do not allocate or repeat burdens already contained in a linked supplier dataset; disclose any truncation or substitution used for missing supplier data. |  |\n\n"
       headings:
@@ -874,12 +874,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24362
-              line: 369
+              offset: 24072
+              line: 377
               column: 1
             end:
-              offset: 24402
-              line: 369
+              offset: 24112
+              line: 377
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -894,16 +894,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36119"
+    - unit_id: "normative_36221"
       family: "validation"
       span:
         start:
-          offset: 36119
-          line: 420
+          offset: 36221
+          line: 430
           column: 1
         end:
-          offset: 38143
-          line: 433
+          offset: 38245
+          line: 443
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Product identity and reference flow | Reject a dataset unless the reference product is a complete CPC 43122 engine above 1000 cc and reference mass, engine count, dry/filled state and included accessories are declared. | `un-cpc-3-0-structure-2025` |\n| `validation_boundary` | System boundary | Confirm that material/component supply, applicable component operations, assembly and production testing are included once, and that supplier-versus-site responsibilities and exclusions are disclosed. | `argonne-anl-22-27-vehicle-production`; `usphs-1970-automotive-solid-wastes` |\n| `validation_inventory_atomicity` | Process inventory | Confirm that each row is one product, waste or elementary exchange with one applicable property and unit; reject combined materials, utilities, fuels, wastes or emissions. |  |\n| `validation_bom_balance` | Material inputs | Reconcile incorporated material plus separately measured losses to accepted engine mass; investigate and disclose any unexplained residual exceeding the dataset's stated uncertainty. | `mrozik-2020-si-engine-materials` |\n| `validation_energy_units` | Electricity and gaseous fuel | Verify kWh-to-MJ conversion, gas reference conditions and the absence of power-to-energy substitution. |  |\n| `validation_route_conditions` | Conditional operations and rows | Mark natural gas, sodium hydroxide, spent foundry sand, gasoline and direct combustion emissions not applicable only with route evidence that the corresponding operation did not occur. |  |\n| `validation_combustion_double_count` | Direct fossil CO2 | Confirm direct site and hot-test fossil CO2 excludes upstream electricity and fuel-supply emissions and is linked to the same foreground fuel record. |  |\n| `validation_data_quality` | All rows | Confirm temporal alignment, meter reconciliation, supplier representativeness, calibration evidence and explicit data-gap disclosure. |  |\n\n"
       headings:
@@ -922,12 +922,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36119
-              line: 420
+              offset: 36221
+              line: 430
               column: 1
             end:
-              offset: 36141
-              line: 420
+              offset: 36243
+              line: 430
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -946,370 +946,370 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 6107
-          line: 63
+          offset: 6146
+          line: 65
           column: 1
         end:
-          offset: 6574
-          line: 63
+          offset: 6613
+          line: 65
           column: 468
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_cradle_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 6647
-          line: 67
+          offset: 6686
+          line: 69
           column: 1
         end:
-          offset: 7027
-          line: 67
+          offset: 7066
+          line: 69
           column: 381
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_site_route"
       identity_kind: "explicit"
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7028
-          line: 68
+          offset: 7067
+          line: 70
           column: 1
         end:
-          offset: 7310
-          line: 68
+          offset: 7349
+          line: 70
           column: 283
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_production_test"
       identity_kind: "explicit"
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7311
-          line: 69
+          offset: 7350
+          line: 71
           column: 1
         end:
-          offset: 7623
-          line: 69
+          offset: 7662
+          line: 71
           column: 313
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7624
-          line: 70
+          offset: 7663
+          line: 72
           column: 1
         end:
-          offset: 7833
-          line: 70
+          offset: 7872
+          line: 72
           column: 210
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7834
-          line: 71
+          offset: 7873
+          line: 73
           column: 1
         end:
-          offset: 8114
-          line: 71
+          offset: 8153
+          line: 73
           column: 281
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_24362"
+      unit_id: "normative_24072"
       source_span:
         start:
-          offset: 24475
-          line: 373
+          offset: 24185
+          line: 381
           column: 1
         end:
-          offset: 24663
-          line: 373
+          offset: 24373
+          line: 381
           column: 189
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal_driver"
       identity_kind: "explicit"
-      unit_id: "normative_24362"
+      unit_id: "normative_24072"
       source_span:
         start:
-          offset: 24664
-          line: 374
+          offset: 24374
+          line: 382
           column: 1
         end:
-          offset: 24966
-          line: 374
+          offset: 24676
+          line: 382
           column: 303
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_24362"
+      unit_id: "normative_24072"
       source_span:
         start:
-          offset: 24967
-          line: 375
+          offset: 24677
+          line: 383
           column: 1
         end:
-          offset: 25305
-          line: 375
+          offset: 25015
+          line: 383
           column: 339
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_24362"
+      unit_id: "normative_24072"
       source_span:
         start:
-          offset: 25306
-          line: 376
+          offset: 25016
+          line: 384
           column: 1
         end:
-          offset: 25541
-          line: 376
+          offset: 25251
+          line: 384
           column: 236
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_supplier_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_24362"
+      unit_id: "normative_24072"
       source_span:
         start:
-          offset: 25542
-          line: 377
+          offset: 25252
+          line: 385
           column: 1
         end:
-          offset: 25758
-          line: 377
+          offset: 25468
+          line: 385
           column: 217
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 36214
-          line: 424
+          offset: 36316
+          line: 434
           column: 1
         end:
-          offset: 36490
-          line: 424
+          offset: 36592
+          line: 434
           column: 277
     - pointer: "/validation_rules/1"
       rule_id: "validation_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 36491
-          line: 425
+          offset: 36593
+          line: 435
           column: 1
         end:
-          offset: 36816
-          line: 425
+          offset: 36918
+          line: 435
           column: 326
     - pointer: "/validation_rules/2"
       rule_id: "validation_inventory_atomicity"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 36817
-          line: 426
+          offset: 36919
+          line: 436
           column: 1
         end:
-          offset: 37050
-          line: 426
+          offset: 37152
+          line: 436
           column: 234
     - pointer: "/validation_rules/3"
       rule_id: "validation_bom_balance"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 37051
-          line: 427
+          offset: 37153
+          line: 437
           column: 1
         end:
-          offset: 37318
-          line: 427
+          offset: 37420
+          line: 437
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "validation_energy_units"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 37319
-          line: 428
+          offset: 37421
+          line: 438
           column: 1
         end:
-          offset: 37487
-          line: 428
+          offset: 37589
+          line: 438
           column: 169
     - pointer: "/validation_rules/5"
       rule_id: "validation_route_conditions"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 37488
-          line: 429
+          offset: 37590
+          line: 439
           column: 1
         end:
-          offset: 37745
-          line: 429
+          offset: 37847
+          line: 439
           column: 258
     - pointer: "/validation_rules/6"
       rule_id: "validation_combustion_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 37746
-          line: 430
+          offset: 37848
+          line: 440
           column: 1
         end:
-          offset: 37961
-          line: 430
+          offset: 38063
+          line: 440
           column: 216
     - pointer: "/validation_rules/7"
       rule_id: "validation_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 37962
-          line: 431
+          offset: 38064
+          line: 441
           column: 1
         end:
-          offset: 38141
-          line: 431
+          offset: 38243
+          line: 441
           column: 180
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 6084
-          line: 61
+          offset: 6123
+          line: 63
           column: 1
         end:
-          offset: 6105
-          line: 61
+          offset: 6144
+          line: 63
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 6107
-          line: 63
+          offset: 6146
+          line: 65
           column: 1
         end:
-          offset: 6574
-          line: 63
+          offset: 6613
+          line: 65
           column: 468
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 6647
-          line: 67
+          offset: 6686
+          line: 69
           column: 1
         end:
-          offset: 7027
-          line: 67
+          offset: 7066
+          line: 69
           column: 381
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7028
-          line: 68
+          offset: 7067
+          line: 70
           column: 1
         end:
-          offset: 7310
-          line: 68
+          offset: 7349
+          line: 70
           column: 283
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7311
-          line: 69
+          offset: 7350
+          line: 71
           column: 1
         end:
-          offset: 7623
-          line: 69
+          offset: 7662
+          line: 71
           column: 313
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7624
-          line: 70
+          offset: 7663
+          line: 72
           column: 1
         end:
-          offset: 7833
-          line: 70
+          offset: 7872
+          line: 72
           column: 210
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 7834
-          line: 71
+          offset: 7873
+          line: 73
           column: 1
         end:
-          offset: 8114
-          line: 71
+          offset: 8153
+          line: 73
           column: 281
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6084"
+      unit_id: "normative_6123"
       source_span:
         start:
-          offset: 8142
-          line: 75
+          offset: 8181
+          line: 77
           column: 1
         end:
-          offset: 9302
-          line: 82
+          offset: 9341
+          line: 84
           column: 218
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24362"
+      unit_id: "normative_24072"
       source_span:
         start:
-          offset: 24362
-          line: 369
+          offset: 24072
+          line: 377
           column: 1
         end:
-          offset: 24402
-          line: 369
+          offset: 24112
+          line: 377
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36119"
+      unit_id: "normative_36221"
       source_span:
         start:
-          offset: 36119
-          line: 420
+          offset: 36221
+          line: 430
           column: 1
         end:
-          offset: 36141
-          line: 420
+          offset: 36243
+          line: 430
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1318,5 +1318,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f0767e2cb41ad4661bd896c772d71f9d422549cf7e560f78fb1d62b93f385161"
-  generated_content_sha256: "sha256:14f111a23cae92099cc4dc03bf268cae27238ea8eb811a0b66835768615477da"
+    sha256: "sha256:9470f99e275a3a19ac6ba9f1d601753d27e4f9062af41edae30570d76dd8b918"
+  generated_content_sha256: "sha256:140bfb3713672c4fa124fb9d3f03ace391b22e24a3ece421032e3f8099910f31"

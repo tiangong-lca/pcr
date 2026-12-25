@@ -35,11 +35,13 @@ The minimum inventory below uses titanium plate as the representative wrought pr
 | How much | 1 kg net mass of conforming product |
 | How well | Meets the declared grade or alloy composition, geometry or particle-size distribution, temper or condition, surface finish, and quality acceptance criteria |
 | How long or cycle | At the plant gate; no use duration is assigned |
-| reference_flow_link | `reference_product_mass` |
+| reference_flow_link | `mf_titanium_plate` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Titanium Plate `f32fc628-252f-40fe-8f8d-fd0efb955e92` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ The minimum inventory below uses titanium plate as the representative wrought pr
 | Required qualifiers | principal metal and alloy or grade; product form; dimensions or particle-size distribution; temper, heat-treatment or powder condition; surface finish; recycled-content claim and accounting method; production route; facility geography; technology period; plant-gate packaging state |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The confirmed reference flow is the representative titanium-plate identity only; a different covered product requires an exact product flow rather than semantic reuse of this UUID.
+
+Product and gate — Select `mf_titanium_plate` for conforming titanium plate and `mp_magnesium_powder` for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate.
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +108,7 @@ Record the incoming titanium billet consumed by the representative forming route
 - Amount rule: measured accepted billet mass charged to the process, net of returned unopened stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -119,7 +123,7 @@ Record purchased or on-site-supplied electrical energy consumed by forming, mach
 - Amount rule: metered electricity attributable to the included process, converted from kWh where necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -134,7 +138,7 @@ Record gaseous natural gas only when a furnace, oven, dryer, or other included t
 - Amount rule: metered natural-gas volume attributable to included thermal operations; use `not_applicable` when none is burned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -149,7 +153,7 @@ Record process water that crosses the process boundary for contact cooling, rins
 - Amount rule: measured water input to included forming and surface-treatment operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -164,7 +168,7 @@ Record cutting-fluid make-up only when machining, grinding, drilling, turning, o
 - Amount rule: measured fresh cutting-fluid concentrate or delivered product added to the system; disclose dilution water separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_fluid_records`
@@ -179,7 +183,7 @@ Record sodium hydroxide only when an included alkaline cleaning, etching, or was
 - Amount rule: measured delivered sodium-hydroxide product or solution mass with concentration disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -194,7 +198,7 @@ Record industrial oxygen only when it is supplied to an included thermal cutting
 - Amount rule: metered oxygen volume attributable to the included operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_records`
@@ -216,12 +220,16 @@ No elementary input is prescribed for this gate-to-gate process. Resource extrac
 
 Record only plate that passes the declared product acceptance criteria. This output is the representative reference flow.
 
+Measurement basis — measured net conforming product mass; normalize the reported inventory to exactly 1 kg.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Titanium Plate `f32fc628-252f-40fe-8f8d-fd0efb955e92`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net conforming product mass; normalize the reported inventory to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_records`
@@ -238,7 +246,7 @@ Record titanium offcuts, turnings, and other recoverable solid titanium leaving 
 - Amount rule: measured titanium scrap mass leaving the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -253,7 +261,7 @@ Record removed cutting oil that leaves for treatment, recycling, or disposal. Do
 - Amount rule: measured mass removed from the cutting-fluid system and transferred off site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_fluid_records`
@@ -268,7 +276,7 @@ Record the aqueous waste stream from titanium acid etching, pickling, or rinsing
 - Amount rule: measured wastewater mass at the transfer point, with composition from representative sampling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -285,7 +293,7 @@ Record direct fossil carbon dioxide released from included natural-gas combustio
 - Amount rule: measured or facility-calculated direct fossil carbon-dioxide mass attributable to included combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -300,7 +308,7 @@ Record controlled titanium-bearing particulate crossing the stack or fugitive ai
 - Amount rule: measured release or calculation from captured dust and verified control performance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming titanium plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -323,7 +331,7 @@ Record the magnesium metal ingot or other declared solid magnesium feed entering
 - Amount rule: measured accepted magnesium feed mass charged to powder production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming magnesium powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -338,7 +346,7 @@ Record electricity consumed by milling, abrading, atomizing, classification, dry
 - Amount rule: metered electricity attributable to the included magnesium-powder process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming magnesium powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -353,7 +361,7 @@ Record gaseous natural gas only when it is burned in an included feed-heating, a
 - Amount rule: metered natural-gas volume attributable to the included powder operation; use `not_applicable` when none is burned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming magnesium powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -368,7 +376,7 @@ Record water only for a wet milling, wet atomizing, washing, or other water-cont
 - Amount rule: measured process-water input attributable to magnesium-powder production; use `not_applicable` for a verified dry route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming magnesium powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -395,7 +403,7 @@ Record only powder meeting the declared magnesium composition, moisture, particl
 - Amount rule: measured net conforming powder mass; normalize the reported inventory to exactly 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming magnesium metal powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_records`
@@ -416,7 +424,7 @@ Record direct fossil carbon dioxide only when an included powder-production unit
 - Amount rule: measured or facility-calculated direct fossil carbon-dioxide mass attributable to included combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming magnesium powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -433,17 +441,19 @@ Record direct fossil carbon dioxide only when an included powder-production unit
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Feedstock, conforming product, scrap, internal recycle, and off-spec mass | Scale and production records | timestamp; batch; flow identity; alloy or grade; gross mass; tare; net mass; disposition | Calibrated scales reconciled to batch and warehouse records | kg | Each batch or transfer | At least one representative continuous 12-month period, or the full campaign for campaign production | All included lines and storage transfer points | Sum net boundary masses by exact flow; retain internal recycle separately; normalize by conforming output | Calibration certificates; batch reconciliation; inventory opening and closing balances |
-| `cp_energy_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Electricity and natural gas | Meter, invoice, and equipment log | meter id; opening and closing reading; unit; fuel state; reference conditions; operating hours; downtime; allocation driver | Submeter preferred; reconcile to invoices and exclude unrelated loads | Native meter unit | Monthly and each campaign | Same period as product output | All included equipment and shared auxiliaries | Sum included consumption, apply documented conversion, then divide by conforming output mass | Meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_water_chemical_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Process water and sodium hydroxide | Meter, batch make-up, purchase, and stock records | water meter readings; chemical product identity; concentration; delivered mass; opening and closing stock; bath make-up; disposal | Meter water and reconcile chemical consumption by inventory balance | kg | Each bath make-up and monthly | Same period as product output | Included cooling, cleaning, etching, rinsing, and treatment systems | Report product or solution mass separately from concentration and dilution water | Meter checks; supplier certificate; bath log; stock reconciliation |
-| `cp_cutting_fluid_records` | `metal_forming_fabrication` | Cutting-fluid make-up and waste cutting oil | Fluid-system and waste-transfer records | formulation; concentrate mass; dilution water; sump inventory; change-out mass; recovered mass; destination | Reconcile additions, retained inventory, recovered oil, and transferred waste | kg | Each addition and change-out | Same period as product output | All included machining and grinding systems | Sum fresh product and boundary waste separately; do not combine oil and aqueous coolant | Supplier SDS; fluid log; waste manifest; mass-balance check |
-| `cp_gas_records` | `metal_forming_fabrication` | Industrial oxygen | Cylinder inventory or calibrated flow meter | gas identity; purity; pressure; temperature; flow; cylinder opening and closing mass or volume; operation | Meter flow or reconcile cylinder inventory at declared reference conditions | m3 | Each campaign or monthly | Same period as product output | Included thermal cutting and heating equipment | Sum exact gas only and normalize by conforming output | Meter calibration; supplier delivery record; cylinder reconciliation |
-| `cp_wastewater_records` | `metal_forming_fabrication` | Acidic titanium-bearing wastewater | Flow meter, tank transfer, and representative sample | transfer mass or volume; density; pH; acid species; titanium concentration; other constituents; treatment destination | Meter each transfer and sample using a documented representative plan | kg | Each transfer; composition at representative frequency | Same period as product output | Every included etching, pickling, rinse, and treatment discharge point | Convert volume with measured density where needed; keep distinct waste streams separate | Meter calibration; laboratory report; chain of custody; treatment manifest |
-| `cp_direct_emissions_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Direct fossil CO2 and metal particulate | CEMS, stack test, fuel/emissions calculation, or captured-dust balance | source id; period; measured concentration or mass; gas flow; fuel record; emission compartment; chemical form; particle-size basis; control efficiency; uncertainty | Prefer direct measurement; otherwise use a documented facility calculation from collected records | kg | Continuous, each test, or monthly calculation as applicable | Same period as product output | Every included stationary and fugitive release point | Sum by exact elementary flow and compartment; never include upstream electricity emissions | Calibration and stack-test reports; calculation workbook; control-device records |
+| `cp_material_mass_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Feedstock, conforming product, scrap, internal recycle, and off-spec mass | Scale and production records | timestamp; batch; flow identity; alloy or grade; gross mass; tare; net mass; disposition | Calibrated scales reconciled to batch and warehouse records. Sum net boundary masses by exact flow; retain internal recycle separately; normalize by conforming output | kg | Each batch or transfer | At least one representative continuous 12-month period, or the full campaign for campaign production | All included lines and storage transfer points | per 1 kg reference flow | Calibration certificates; batch reconciliation; inventory opening and closing balances |
+| `cp_energy_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Electricity and natural gas | Meter, invoice, and equipment log | meter id; opening and closing reading; unit; fuel state; reference conditions; operating hours; downtime; allocation driver | Submeter preferred; reconcile to invoices and exclude unrelated loads. Sum included consumption, apply documented conversion, then divide by conforming output mass | Native meter unit | Monthly and each campaign | Same period as product output | All included equipment and shared auxiliaries | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_water_chemical_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Process water and sodium hydroxide | Meter, batch make-up, purchase, and stock records | water meter readings; chemical product identity; concentration; delivered mass; opening and closing stock; bath make-up; disposal | Meter water and reconcile chemical consumption by inventory balance. Report product or solution mass separately from concentration and dilution water | kg | Each bath make-up and monthly | Same period as product output | Included cooling, cleaning, etching, rinsing, and treatment systems | per 1 kg reference flow | Meter checks; supplier certificate; bath log; stock reconciliation |
+| `cp_cutting_fluid_records` | `metal_forming_fabrication` | Cutting-fluid make-up and waste cutting oil | Fluid-system and waste-transfer records | formulation; concentrate mass; dilution water; sump inventory; change-out mass; recovered mass; destination | Reconcile additions, retained inventory, recovered oil, and transferred waste. Sum fresh product and boundary waste separately; do not combine oil and aqueous coolant | kg | Each addition and change-out | Same period as product output | All included machining and grinding systems | per 1 kg reference flow | Supplier SDS; fluid log; waste manifest; mass-balance check |
+| `cp_gas_records` | `metal_forming_fabrication` | Industrial oxygen | Cylinder inventory or calibrated flow meter | gas identity; purity; pressure; temperature; flow; cylinder opening and closing mass or volume; operation | Meter flow or reconcile cylinder inventory at declared reference conditions. Sum exact gas only and normalize by conforming output | m3 | Each campaign or monthly | Same period as product output | Included thermal cutting and heating equipment | per 1 kg reference flow | Meter calibration; supplier delivery record; cylinder reconciliation |
+| `cp_wastewater_records` | `metal_forming_fabrication` | Acidic titanium-bearing wastewater | Flow meter, tank transfer, and representative sample | transfer mass or volume; density; pH; acid species; titanium concentration; other constituents; treatment destination | Meter each transfer and sample using a documented representative plan. Convert volume with measured density where needed; keep distinct waste streams separate | kg | Each transfer; composition at representative frequency | Same period as product output | Every included etching, pickling, rinse, and treatment discharge point | per 1 kg reference flow | Meter calibration; laboratory report; chain of custody; treatment manifest |
+| `cp_direct_emissions_records` | `metal_forming_fabrication`; `magnesium_powder_production` | Direct fossil CO2 and metal particulate | CEMS, stack test, fuel/emissions calculation, or captured-dust balance | source id; period; measured concentration or mass; gas flow; fuel record; emission compartment; chemical form; particle-size basis; control efficiency; uncertainty | Prefer direct measurement; otherwise use a documented facility calculation from collected records. Sum by exact elementary flow and compartment; never include upstream electricity emissions | kg | Continuous, each test, or monthly calculation as applicable | Same period as product output | Every included stationary and fugitive release point | per 1 kg reference flow | Calibration and stack-test reports; calculation workbook; control-device records |
 
 ### Calculation Rules
 
@@ -453,6 +463,7 @@ Record direct fossil carbon dioxide only when an included powder-production unit
 | `calc_material_balance` | Metal or magnesium mass | Reconcile accepted feed = conforming product + boundary scrap or residue + closing in-process inventory - opening in-process inventory + documented unmeasured loss; investigate rather than hide a material residual | Feed, product, scrap, residue, and in-process inventory records | Batch and period mass-balance residual |  |
 | `calc_energy_conversion` | Electricity | MJ = metered kWh × 3.6 | Metered kWh | Electricity in MJ |  |
 | `calc_direct_emissions` | Direct fossil CO2 and particulate | Apply only the documented facility measurement or calculation method to collected source records; report method, factors, uncertainty, and compartment | Fuel, CEMS, stack-test, flow, concentration, and control records | kg of exact elementary flow |  |
+| `calc_route_output` | Reference quantity and route selection | Select `mf_titanium_plate` for conforming titanium plate and `mp_magnesium_powder` for magnesium powder. For any other covered article identify its own accepted output before use. Do not substitute titanium plate. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

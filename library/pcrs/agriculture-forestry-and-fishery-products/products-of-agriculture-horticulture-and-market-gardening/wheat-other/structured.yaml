@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net saleable grain on the declared as-received moisture basis"
   how_well: "Wheat suitable for its declared processing use; for common wheat and durum wheat intended for human-food processing within the scope of CXS 199-1995, moisture is not above 14.5% m/m and that standard's quality and safety qualifiers apply; other wheat types follow their separately declared destination specification"
   how_long_or_cycle: "One declared crop cycle and its associated postharvest conditioning lot; storage beyond the declared gate is excluded unless explicitly modelled"
-  reference_flow_link: "The quantity of the reference product output row tempered_wheat_reference_product equals 1,000 kg"
+  reference_flow_link: "tempered_wheat_reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_crop_cycle
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Purchased seed, fertilisers, amendments, crop-protection products, fuels, electricity, water supply, and transport services require geographically and temporally appropriate upstream datasets"
   disclosure: "Declare land-use history, crop rotation, tillage, irrigation, fertiliser and residue management, yield, grain moisture, co-product treatment, postharvest operations, storage duration included, and final gate"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Tempered wheat grain"
     uuid: "78bd12e1-801c-4f96-a880-dba39e22783c"
@@ -136,13 +136,13 @@ process_inventory:
           name: "Wheat seed for sowing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record purchased or retained sowing seed that enters the crop cycle. The exact seed flow UUID remains to be selected for the declared seed type and geography."
+          description: "Record purchased or retained sowing seed that enters the crop cycle. The exact seed flow UUID remains to be selected for the declared seed type and geography. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "measured seed issued to the declared field area"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -162,13 +162,13 @@ process_inventory:
           name: "Fertiliser and soil amendment products"
           flow_type: "product"
           property_unit: "Mass / kg product and kg declared nutrient"
-          description: "Record each mineral fertiliser, manure, compost, lime, urea, and other amendment separately with product mass, nutrient analysis, application date, and field area."
+          description: "Record each mineral fertiliser, manure, compost, lime, urea, and other amendment separately with product mass, nutrient analysis, application date, and field area. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "measured purchased, issued, or applied mass reconciled to field application records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -188,13 +188,13 @@ process_inventory:
           name: "Crop-protection products"
           flow_type: "product"
           property_unit: "Mass / kg formulated product and kg active ingredient"
-          description: "Record formulated herbicide, fungicide, insecticide, growth regulator, and seed-treatment products separately, including active ingredient concentration where available."
+          description: "Record formulated herbicide, fungicide, insecticide, growth regulator, and seed-treatment products separately, including active ingredient concentration where available. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "measured issued or applied formulated product mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -214,13 +214,13 @@ process_inventory:
           name: "Irrigation water supply"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Include irrigation water only where irrigation occurs. Record both delivered water and, where required by the study, the resource withdrawal and source type without double counting."
+          description: "Include irrigation water only where irrigation occurs. Record both delivered water and, where required by the study, the resource withdrawal and source type without double counting. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "metered, pump-runtime-derived, or water-account volume delivered to the field"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -240,13 +240,13 @@ process_inventory:
           name: "Field fuel and electricity supply"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record diesel, gasoline, electricity, and other energy carriers separately by operation; retain physical purchase or meter units and the conversion used to aggregate energy."
+          description: "Record diesel, gasoline, electricity, and other energy carriers separately by operation; retain physical purchase or meter units and the conversion used to aggregate energy. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "measured fuel issue and electricity meter records converted to MJ with disclosed factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "calculated_from_collection"
@@ -272,13 +272,13 @@ process_inventory:
           name: "Harvested non-seed wheat grain"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record gross harvested grain and the net saleable quantity after field-level rejects. Moisture shall be measured for every represented lot."
+          description: "Record gross harvested grain and the net saleable quantity after field-level rejects. Moisture shall be measured for every represented lot. Source basis — per cultivated hectare and per crop cycle."
           amount:
             expression: "measured scale-ticket or calibrated mass record for harvested and saleable grain"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cultivated hectare and per crop cycle"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "collected_record"
@@ -300,13 +300,13 @@ process_inventory:
           name: "Collected wheat straw or declared crop co-product"
           flow_type: "product"
           property_unit: "Mass / kg dry matter"
-          description: "Record straw or another crop product only when it is intentionally collected and leaves the field as a product. Residue left or incorporated in soil is not an output product."
+          description: "Record straw or another crop product only when it is intentionally collected and leaves the field as a product. Residue left or incorporated in soil is not an output product. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "measured or calculated collected dry mass, excluding residue returned to soil"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "calculated_from_collection"
@@ -329,13 +329,13 @@ process_inventory:
           name: "Nitrous oxide and associated managed-soil nitrogen emissions by compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg emitted substance"
-          description: "Calculate direct and indirect N2O and associated nitrogen-loss pathways from collected nitrogen inputs, residue management, and regional conditions using the declared IPCC tier or an accepted regional method."
+          description: "Calculate direct and indirect N2O and associated nitrogen-loss pathways from collected nitrogen inputs, residue management, and regional conditions using the declared IPCC tier or an accepted regional method. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "calculated separately for direct N2O, volatilization and deposition, and leaching and runoff pathways"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "calculated_from_collection"
@@ -357,13 +357,13 @@ process_inventory:
           name: "Carbon dioxide to air from lime and urea application"
           flow_type: "elementary"
           property_unit: "Mass / kg CO2"
-          description: "Calculate CO2 from lime and urea application when those inputs occur, using collected application masses and the selected IPCC method."
+          description: "Calculate CO2 from lime and urea application when those inputs occur, using collected application masses and the selected IPCC method. Source basis — per 1,000 kg net saleable grain output."
           amount:
             expression: "calculated from collected lime and urea application mass and declared carbon-content or default factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable grain output"
+              text: "per 1000 kg reference flow"
               kind: "crop_cycle"
             evidence:
               kind: "calculated_from_collection"
@@ -389,14 +389,14 @@ process_inventory:
           name: "Harvested non-seed wheat grain"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass and moisture of each received lot and reconcile it with the cultivation output or an upstream wheat dataset."
+          description: "Record the measured mass and moisture of each received lot and reconcile it with the cultivation output or an upstream wheat dataset. Source basis — per 1,000 kg net saleable tempered grain output."
           amount:
             expression: "measured received mass by lot before cleaning and conditioning"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable tempered grain output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_postharvest_inputs
@@ -415,14 +415,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record water added during tempering and any separately metered cleaning water. Do not infer water uptake from grain mass difference without a moisture balance."
+          description: "Record water added during tempering and any separately metered cleaning water. Do not infer water uptake from grain mass difference without a moisture balance. Source basis — per 1,000 kg net saleable tempered grain output."
           amount:
             expression: "measured water addition by lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable tempered grain output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_postharvest_inputs
@@ -441,14 +441,14 @@ process_inventory:
           name: "Electricity and fuel supply for postharvest operations"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record electricity and fuels separately for drying, conveying, aeration, cleaning, handling, and tempering."
+          description: "Record electricity and fuels separately for drying, conveying, aeration, cleaning, handling, and tempering. Source basis — per 1,000 kg net saleable tempered grain output."
           amount:
             expression: "measured meters, invoices, or equipment logs converted to MJ with disclosed factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable tempered grain output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_postharvest_inputs
@@ -475,13 +475,13 @@ process_inventory:
           flow_ref:
             uuid: "78bd12e1-801c-4f96-a880-dba39e22783c"
           property_unit: "Mass / kg"
-          description: "This is the declared reference product after the included drying, cleaning, handling, and tempering operations."
+          description: "This is the declared reference product after the included drying, cleaning, handling, and tempering operations. Output measurement — exactly 1,000 kg net saleable product on the declared moisture basis."
           amount:
-            expression: "exactly 1,000 kg net saleable product on the declared moisture basis"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "source_rule"
@@ -501,14 +501,14 @@ process_inventory:
           name: "Wheat cleaning screenings and rejects"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record screenings, stones, dust collected as waste, and grain rejected from the saleable product. Material sold or used as a co-product shall be recorded as a product flow instead."
+          description: "Record screenings, stones, dust collected as waste, and grain rejected from the saleable product. Material sold or used as a co-product shall be recorded as a product flow instead. Source basis — per 1,000 kg net saleable tempered grain output."
           amount:
             expression: "measured rejected or collected waste mass by lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable tempered grain output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_postharvest_outputs
@@ -528,14 +528,14 @@ process_inventory:
           name: "Particulate matter to air from grain handling"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or calculated uncaptured particulate emissions from drying, conveying, and cleaning; do not include dust already counted in collected screenings."
+          description: "Record measured or calculated uncaptured particulate emissions from drying, conveying, and cleaning; do not include dust already counted in collected screenings. Source basis — per 1,000 kg net saleable tempered grain output."
           amount:
             expression: "measured emissions or calculated emissions from equipment-specific factors and throughput"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable tempered grain output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_postharvest_outputs
@@ -578,60 +578,60 @@ dataset_production:
       flow_role: "Seed, fertiliser, amendment, crop-protection, irrigation, fuel, and electricity inputs"
       record_type: "invoices, issue logs, application logs, meters, field records"
       raw_fields: "product identity; quantity; nutrient or active-ingredient analysis; field area; date; operation; meter or invoice id"
-      collection_method: "reconcile purchases and issues to field application and meter records"
+      collection_method: "reconcile purchases and issues to field application and meter records. sum by product and field, then normalize by net saleable grain yield"
       unit: "native unit plus kg, m3, kWh, or MJ after documented conversion"
       frequency: "each application or operation"
       temporal_coverage: "full declared crop cycle"
       site_scope: "every represented field or homogeneous field group"
-      aggregation_rule: "sum by product and field, then normalize by net saleable grain yield"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoice or issue record, calibrated meter, application log, field map, and conversion factor source"
     - protocol_id: cp_harvest_outputs
       process_id: "crop_cultivation"
       flow_role: "Harvested grain and collected crop co-products"
       record_type: "scale tickets, yield monitor, moisture tests, field and storage logs"
       raw_fields: "gross mass; net mass; moisture; field area; lot id; reject mass; collected straw mass and dry-matter fraction"
-      collection_method: "calibrated scale or validated yield monitor reconciled to storage receipts"
+      collection_method: "calibrated scale or validated yield monitor reconciled to storage receipts. sum lot dry matter and as-received mass separately; retain yield-weighted moisture"
       unit: "kg, % m/m moisture, ha"
       frequency: "each harvest lot"
       temporal_coverage: "complete harvest period for the declared crop cycle"
       site_scope: "every represented field and storage receiving point"
-      aggregation_rule: "sum lot dry matter and as-received mass separately; retain yield-weighted moisture"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, moisture-meter calibration, lot reconciliation, and field-to-store mass balance"
     - protocol_id: cp_nitrogen_activity
       process_id: "crop_cultivation"
       flow_role: "Managed-soil nitrogen and carbon activity data"
       record_type: "fertiliser records, amendment analysis, yield and residue records, soil and management records"
       raw_fields: "synthetic N; organic N; residue yield and N content; removal fraction; urea; lime; soil type; climate; irrigation; method tier"
-      collection_method: "compile activity data required by the declared IPCC or accepted regional method"
+      collection_method: "compile activity data required by the declared IPCC or accepted regional method. calculate by stratum, sum emissions, then normalize by saleable grain output"
       unit: "kg N, kg product, kg dry matter, ha"
       frequency: "each application and annual crop-cycle calculation"
       temporal_coverage: "full crop cycle and applicable emission period"
       site_scope: "each represented field or homogeneous emission stratum"
-      aggregation_rule: "calculate by stratum, sum emissions, then normalize by saleable grain output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "source records, laboratory analyses, method version, factors, equations, and independent calculation check"
     - protocol_id: cp_postharvest_inputs
       process_id: "postharvest_conditioning"
       flow_role: "Received grain, conditioning water, electricity, and fuel"
       record_type: "receiving tickets, moisture tests, water and energy meters, invoices, batch logs"
       raw_fields: "lot id; received mass and moisture; water added; electricity; fuel; operation; start and end time"
-      collection_method: "calibrated scale, moisture test, meter, invoice, or equipment log"
+      collection_method: "calibrated scale, moisture test, meter, invoice, or equipment log. allocate shared meter totals by measured throughput or operating time and disclose method"
       unit: "kg, % m/m moisture, m3, kWh, MJ"
       frequency: "each lot and billing period"
       temporal_coverage: "all lots and operations represented by the dataset"
       site_scope: "each represented receiving and conditioning site"
-      aggregation_rule: "allocate shared meter totals by measured throughput or operating time and disclose method"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale and meter calibration, invoices, batch sheets, and meter reconciliation"
     - protocol_id: cp_postharvest_outputs
       process_id: "postharvest_conditioning"
       flow_role: "Saleable grain, screenings, rejects, and dust"
       record_type: "dispatch tickets, moisture and grade tests, waste tickets, emission measurements or equipment factors"
       raw_fields: "saleable mass; moisture; grade; waste mass; disposition; particulate result or factor; throughput"
-      collection_method: "calibrated scale and laboratory or inspection records; measured emissions preferred"
+      collection_method: "calibrated scale and laboratory or inspection records; measured emissions preferred. reconcile incoming grain, water addition, saleable output, waste, and moisture change on wet and dry bases"
       unit: "kg and % m/m moisture"
       frequency: "each finished lot and waste movement"
       temporal_coverage: "all represented postharvest lots"
       site_scope: "each represented dispatch, storage, and waste-handling site"
-      aggregation_rule: "reconcile incoming grain, water addition, saleable output, waste, and moisture change on wet and dry bases"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, test report, waste receipt, mass-balance check, and factor source where used"
   calculation_rules:
     - id: calc_reference_normalization
@@ -683,6 +683,15 @@ dataset_production:
         - "water addition"
         - "waste and co-product mass"
       output: "wet-mass and dry-matter balance with unexplained difference"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -779,19 +788,19 @@ data_sources:
     used_for: "Good irrigated wheat-yield context used only in the broad yield plausibility screen"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:218e72f93a1f8bcceb3b83dbd715056910654e85c0f7f8eaafb6af9b11813a40"
+  source_sha256: "sha256:58c66e5d3fc3df5b503438331525dfcd6788e5c9ac5977c5ebb66a1972b6730b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6254"
+    - unit_id: "normative_6305"
       family: "system_boundary"
       span:
         start:
-          offset: 6254
-          line: 63
+          offset: 6305
+          line: 65
           column: 1
         end:
-          offset: 8986
-          line: 84
+          offset: 9037
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Field prepared for sowing at the start of the declared crop cycle, with prior land use, previous crop, soil condition, and retained residue state declared |\n| starting_condition_role | Foreground cultivation starting gate |\n| product_classification_scope | CPC 3.0 code 01112 non-seed wheat grain; CPC 01111 wheat seed is an upstream input category, not the reference product |\n| recursive_input_rule | If a CPC 01112 wheat product enters the foreground system, record it once at the physical receiving process and link a separate upstream dataset; do not expand another copy of this PCR inside the same foreground package |\n| upstream_dataset_requirement | Purchased seed, fertilisers, amendments, crop-protection products, fuels, electricity, water supply, and transport services require geographically and temporally appropriate upstream datasets |\n| disclosure | Declare land-use history, crop rotation, tillage, irrigation, fertiliser and residue management, yield, grain moisture, co-product treatment, postharvest operations, storage duration included, and final gate |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_crop_cycle` | foreground_system_boundary | Include field preparation, sowing, crop husbandry, irrigation where used, fertiliser and crop-protection application, harvest, and the postharvest operations needed to reach the declared reference grain state. | `fao-leap-animal-feeds-2016` |\n| `boundary_upstream_inputs` | upstream_dataset_links | Link upstream production and delivery datasets for every purchased material and energy input; keep the on-farm or postharvest use in the foreground inventory. | `eu-pef-2021-2279`; `fao-leap-animal-feeds-2016` |\n| `boundary_field_emissions` | direct_field_emissions | Include direct and indirect nitrogen emissions from managed soil, crop-residue nitrogen returned to soil, and CO2 from lime and urea when applicable; apply a declared IPCC tier or a reviewed regional method without double counting. | `ipcc-2019-managed-soils` |\n| `boundary_postharvest_gate` | postharvest_operations | Include drying, cleaning, handling, storage, and tempering only to the declared gate; disclose excluded storage or conditioning and do not include milling or food manufacture. | `codex-cxs-199-1995`; `eu-pef-2021-2279` |\n| `boundary_data_gaps` | completeness | Do not omit an environmentally relevant flow solely because primary data are missing. Use a documented proxy or provisional estimate, disclose the gap and uncertainty, and prioritize replacement with primary data. | `eu-pef-2021-2279`; `fao-leap-animal-feeds-2016` |\n\n"
       headings:
@@ -810,12 +819,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6254
-              line: 63
+              offset: 6305
+              line: 65
               column: 1
             end:
-              offset: 6275
-              line: 63
+              offset: 6326
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -830,16 +839,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26113"
+    - unit_id: "normative_26819"
       family: "allocation"
       span:
         start:
-          offset: 26113
-          line: 463
+          offset: 26819
+          line: 495
           column: 1
         end:
-          offset: 27550
-          line: 472
+          offset: 28256
+          line: 504
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | multifunctional_processes | Avoid allocation by subdividing cultivation and postharvest operations and assigning directly measured inputs, outputs, and emissions to the product or operation that causes them. | `eu-pef-2021-2279` |\n| `allocation_crop_coproducts` | collected_straw_and_other_coproducts | Residue returned to soil receives no product allocation. When straw or another co-product leaves the field and subdivision is not possible, apply a documented physical relationship that reflects causality; if no defensible physical relationship exists, use economic allocation with geography- and period-specific prices and report sensitivity. | `eu-pef-2021-2279`; `fao-leap-animal-feeds-2016` |\n| `allocation_rotation` | shared_rotation_operations | Assign crop-specific operations directly. Allocate genuinely shared multi-crop or multi-year operations by the physical driver such as treated area, operation time, or measured use, and disclose the chosen driver and period. | `fao-leap-animal-feeds-2016` |\n| `allocation_waste` | postharvest_rejects | Treat material without an intended market or internal productive use as waste. If screenings or rejected grain are sold or used productively, reclassify them as product flows and apply the multifunctionality hierarchy. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -858,12 +867,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26113
-              line: 463
+              offset: 26819
+              line: 495
               column: 1
             end:
-              offset: 26153
-              line: 463
+              offset: 26859
+              line: 495
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -878,16 +887,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35272"
+    - unit_id: "normative_36667"
       family: "validation"
       span:
         start:
-          offset: 35272
-          line: 505
+          offset: 36667
+          line: 538
           column: 1
         end:
-          offset: 37382
-          line: 517
+          offset: 38777
+          line: 550
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference_product | Confirm the reference output is 1,000 kg of flow `78bd12e1-801c-4f96-a880-dba39e22783c` with Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200c9a66`, and all required qualifiers. |  |\n| `validation_product_quality` | grain_quality | For common wheat and durum wheat declared suitable for human-food processing within the scope of CXS 199-1995, verify measured moisture is not above 14.5% m/m. For every wheat type, retain the separately applicable destination quality and safety evidence and do not extend CXS 199-1995 to an excluded type. | `codex-cxs-199-1995` |\n| `validation_crop_coverage` | crop_cultivation | Require complete crop-cycle coverage for material and energy inputs, harvest outputs, residue management, and direct field emissions; every omission or proxy shall be disclosed. | `eu-pef-2021-2279`; `fao-leap-animal-feeds-2016` |\n| `validation_nitrogen_method` | managed_soil_emissions | Reconcile nitrogen activity data to the declared emission equations, identify the IPCC tier or regional method and factors, and check direct and indirect pathways for missing terms and double counting. | `ipcc-2019-managed-soils` |\n| `validation_mass_balance` | postharvest_conditioning | Require wet-mass and dry-matter balances across received grain, water addition or removal, product, co-products, wastes, and measured losses; investigate any unexplained difference. |  |\n| `validation_allocation` | multifunctionality | Confirm direct assignment or subdivision was attempted before allocation, and retain the physical or economic allocation driver, period, factor, and sensitivity where allocation remains. | `eu-pef-2021-2279`; `fao-leap-animal-feeds-2016` |\n| `validation_reasoned_estimates` | provisional_ranges | Flag every `reasoned_estimate` as provisional and replace it with regional reviewed evidence before activation unless the review record explicitly accepts continued use. |  |\n\n"
       headings:
@@ -906,12 +915,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35272
-              line: 505
+              offset: 36667
+              line: 538
               column: 1
             end:
-              offset: 35294
-              line: 505
+              offset: 36689
+              line: 538
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -930,259 +939,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_crop_cycle"
       identity_kind: "explicit"
-      unit_id: "normative_6254"
+      unit_id: "normative_6305"
       source_span:
         start:
-          offset: 7516
-          line: 78
+          offset: 7567
+          line: 80
           column: 1
         end:
-          offset: 7813
-          line: 78
+          offset: 7864
+          line: 80
           column: 298
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6254"
+      unit_id: "normative_6305"
       source_span:
         start:
-          offset: 7814
-          line: 79
+          offset: 7865
+          line: 81
           column: 1
         end:
-          offset: 8081
-          line: 79
+          offset: 8132
+          line: 81
           column: 268
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_field_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_6254"
+      unit_id: "normative_6305"
       source_span:
         start:
-          offset: 8082
-          line: 80
+          offset: 8133
+          line: 82
           column: 1
         end:
-          offset: 8399
-          line: 80
+          offset: 8450
+          line: 82
           column: 318
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_postharvest_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6254"
+      unit_id: "normative_6305"
       source_span:
         start:
-          offset: 8400
-          line: 81
+          offset: 8451
+          line: 83
           column: 1
         end:
-          offset: 8677
-          line: 81
+          offset: 8728
+          line: 83
           column: 278
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_data_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_6254"
+      unit_id: "normative_6305"
       source_span:
         start:
-          offset: 8678
-          line: 82
+          offset: 8729
+          line: 84
           column: 1
         end:
-          offset: 8984
-          line: 82
+          offset: 9035
+          line: 84
           column: 307
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_26113"
+      unit_id: "normative_26819"
       source_span:
         start:
-          offset: 26226
-          line: 467
+          offset: 26932
+          line: 499
           column: 1
         end:
-          offset: 26479
-          line: 467
+          offset: 27185
+          line: 499
           column: 254
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_crop_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_26113"
+      unit_id: "normative_26819"
       source_span:
         start:
-          offset: 26480
-          line: 468
+          offset: 27186
+          line: 500
           column: 1
         end:
-          offset: 26948
-          line: 468
+          offset: 27654
+          line: 500
           column: 469
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rotation"
       identity_kind: "explicit"
-      unit_id: "normative_26113"
+      unit_id: "normative_26819"
       source_span:
         start:
-          offset: 26949
-          line: 469
+          offset: 27655
+          line: 501
           column: 1
         end:
-          offset: 27261
-          line: 469
+          offset: 27967
+          line: 501
           column: 313
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_26113"
+      unit_id: "normative_26819"
       source_span:
         start:
-          offset: 27262
-          line: 470
+          offset: 27968
+          line: 502
           column: 1
         end:
-          offset: 27548
-          line: 470
+          offset: 28254
+          line: 502
           column: 287
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 35367
-          line: 509
+          offset: 36762
+          line: 542
           column: 1
         end:
-          offset: 35663
-          line: 509
+          offset: 37058
+          line: 542
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validation_product_quality"
       identity_kind: "explicit"
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 35664
-          line: 510
+          offset: 37059
+          line: 543
           column: 1
         end:
-          offset: 36044
-          line: 510
+          offset: 37439
+          line: 543
           column: 381
     - pointer: "/validation_rules/2"
       rule_id: "validation_crop_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 36045
-          line: 511
+          offset: 37440
+          line: 544
           column: 1
         end:
-          offset: 36325
-          line: 511
+          offset: 37720
+          line: 544
           column: 281
     - pointer: "/validation_rules/3"
       rule_id: "validation_nitrogen_method"
       identity_kind: "explicit"
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 36326
-          line: 512
+          offset: 37721
+          line: 545
           column: 1
         end:
-          offset: 36615
-          line: 512
+          offset: 38010
+          line: 545
           column: 290
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 36616
-          line: 513
+          offset: 38011
+          line: 546
           column: 1
         end:
-          offset: 36859
-          line: 513
+          offset: 38254
+          line: 546
           column: 244
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 36860
-          line: 514
+          offset: 38255
+          line: 547
           column: 1
         end:
-          offset: 37148
-          line: 514
+          offset: 38543
+          line: 547
           column: 289
     - pointer: "/validation_rules/6"
       rule_id: "validation_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 37149
-          line: 515
+          offset: 38544
+          line: 548
           column: 1
         end:
-          offset: 37380
-          line: 515
+          offset: 38775
+          line: 548
           column: 232
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6254"
+      unit_id: "normative_6305"
       source_span:
         start:
-          offset: 6254
-          line: 63
+          offset: 6305
+          line: 65
           column: 1
         end:
-          offset: 6275
-          line: 63
+          offset: 6326
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6254"
+      unit_id: "normative_6305"
       source_span:
         start:
-          offset: 6303
-          line: 67
+          offset: 6354
+          line: 69
           column: 1
         end:
-          offset: 7443
-          line: 74
+          offset: 7494
+          line: 76
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26113"
+      unit_id: "normative_26819"
       source_span:
         start:
-          offset: 26113
-          line: 463
+          offset: 26819
+          line: 495
           column: 1
         end:
-          offset: 26153
-          line: 463
+          offset: 26859
+          line: 495
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35272"
+      unit_id: "normative_36667"
       source_span:
         start:
-          offset: 35272
-          line: 505
+          offset: 36667
+          line: 538
           column: 1
         end:
-          offset: 35294
-          line: 505
+          offset: 36689
+          line: 538
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1191,5 +1200,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:218e72f93a1f8bcceb3b83dbd715056910654e85c0f7f8eaafb6af9b11813a40"
-  generated_content_sha256: "sha256:82df74c8d1a01693d908af13872f9c28b3c97866976c2742d49daded12971b25"
+    sha256: "sha256:58c66e5d3fc3df5b503438331525dfcd6788e5c9ac5977c5ebb66a1972b6730b"
+  generated_content_sha256: "sha256:221ee692da1d06b8de3367d4e8bb1f72b9e0671f97af8ed0fb571efb72ea5311"

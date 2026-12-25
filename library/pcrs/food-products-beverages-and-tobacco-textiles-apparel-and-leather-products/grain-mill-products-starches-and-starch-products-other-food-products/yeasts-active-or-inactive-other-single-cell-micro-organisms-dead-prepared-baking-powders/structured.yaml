@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of conforming declared product"
   how_well: "Meets the declared product specification for identity, biological activity or dead/inactive state, physical form, moisture or dry matter, grade, formulation where applicable, and packaging state"
   how_long_or_cycle: "One production batch or reporting-period output at the factory gate; no use-stage duration is implied"
-  reference_flow_link: "The reference product output of packaging_and_dispatch, normalized to 1 kg net declared product"
+  reference_flow_link: "factory_gate_reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_route_specific_operations
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link all material purchased substrates, ingredients, cultures, nutrients, utilities, packaging materials, and externally treated wastes to geographically, temporally, technologically, and product-form appropriate datasets."
   disclosure: "Declare the actual product family, biological state, formulation or organism, physical form, moisture basis, grade, production route, reporting period, facility coverage, packaging state, excluded operations, same-category inputs, and product-flow substitution decision."
 reference_flow_definition:
-  reference_amount: "1 kg net declared product at factory gate"
+  reference_amount: "1"
   product_flow_ref:
     name: "dried yeast, feed-grade"
     uuid: "3ea5b163-5e50-4f40-bf13-8a6c3f10d1b6"
@@ -162,7 +162,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net declared product at factory gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -182,7 +182,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net declared product at factory gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -200,7 +200,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net declared product at factory gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -218,14 +218,14 @@ process_inventory:
           name: "Route-specific prepared feed or ingredient intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the prepared material transferred to cultivation, recovery, or formulation without treating the intermediate as the reference product."
+          description: "Record the prepared material transferred to cultivation, recovery, or formulation without treating the intermediate as the reference product. Source basis — Per process output transferred to the next applicable process."
           amount:
             expression: "Measured transfer mass by batch or reporting period"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per process output transferred to the next applicable process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_raw_material_preparation
@@ -243,7 +243,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg net declared product at factory gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -261,14 +261,14 @@ process_inventory:
           name: "Product-specific cultivation feed, inoculum, nutrients, and additives"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared carbon source, inoculum, nutrients, vitamins, pH-control agents, and other product inputs actually used in cultivation."
+          description: "Record prepared carbon source, inoculum, nutrients, vitamins, pH-control agents, and other product inputs actually used in cultivation. Source basis — Per kg recovered-broth or culture output."
           amount:
             expression: "Batch or reporting-period material issue records reconciled with returns and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg recovered-broth or culture output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_microbial_biomass_production
@@ -280,14 +280,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass or volume / kg or m3"
-          description: "Record process and cleaning water attributable to cultivation, distinguishing water retained in product from wastewater where measured."
+          description: "Record process and cleaning water attributable to cultivation, distinguishing water retained in product from wastewater where measured. Source basis — Per kg recovered-broth or culture output."
           amount:
             expression: "Metered or batch-recorded cultivation and cleaning water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg recovered-broth or culture output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_microbial_biomass_production
@@ -299,14 +299,14 @@ process_inventory:
           name: "Purchased electricity and thermal-energy carriers by carrier"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity for aeration, agitation, pumps and controls and thermal energy for sterilization or temperature control by actual carrier."
+          description: "Record electricity for aeration, agitation, pumps and controls and thermal energy for sterilization or temperature control by actual carrier. Source basis — Per kg recovered-broth or culture output."
           amount:
             expression: "Metered use or justified equipment-level allocation for cultivation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg recovered-broth or culture output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_microbial_biomass_production
@@ -324,14 +324,14 @@ process_inventory:
           name: "Product-specific cultivation broth or wet biomass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass and solids or dry-matter content of broth or wet biomass transferred to recovery."
+          description: "Record the mass and solids or dry-matter content of broth or wet biomass transferred to recovery. Source basis — Per cultivation batch."
           amount:
             expression: "Measured transfer mass with measured solids or dry-matter fraction"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per cultivation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_microbial_biomass_production
@@ -344,14 +344,14 @@ process_inventory:
           name: "Cultivation wastewater or discarded broth"
           flow_type: "waste"
           property_unit: "Mass or volume / kg or m3"
-          description: "Record discharged or treated broth, cleaning liquid, and other cultivation wastewater by treatment destination."
+          description: "Record discharged or treated broth, cleaning liquid, and other cultivation wastewater by treatment destination. Source basis — Per kg recovered-broth or culture output."
           amount:
             expression: "Metered discharge or treatment-transfer amount"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg recovered-broth or culture output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_microbial_biomass_production
@@ -364,14 +364,14 @@ process_inventory:
           name: "Carbon dioxide to air, with fossil or biogenic identity declared"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record biogenic or fossil carbon dioxide released directly from cultivation according to the declared carbon accounting method; do not infer zero from missing default data."
+          description: "Record biogenic or fossil carbon dioxide released directly from cultivation according to the declared carbon accounting method; do not infer zero from missing default data. Source basis — Per kg recovered-broth or culture output."
           amount:
             expression: "Site measurement or an approved carbon-balance calculation from collected foreground records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per kg recovered-broth or culture output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_microbial_biomass_production
@@ -383,14 +383,14 @@ process_inventory:
           name: "Product- and jurisdiction-appropriate VOC elementary flow to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record facility-specific volatile organic compound releases when applicable. EPA AP-42 factors shall not replace site records without an explicit suitability review because the source reports high variation among facilities and batches."
+          description: "Record facility-specific volatile organic compound releases when applicable. EPA AP-42 factors shall not replace site records without an explicit suitability review because the source reports high variation among facilities and batches. Source basis — Per kg recovered-broth or culture output."
           amount:
             expression: "Measured or facility-approved calculated release by reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg recovered-broth or culture output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_microbial_biomass_production
@@ -406,14 +406,14 @@ process_inventory:
           name: "Product-specific cultivation broth or wet biomass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the incoming microbial intermediate with measured mass and solids or dry-matter content."
+          description: "Record the incoming microbial intermediate with measured mass and solids or dry-matter content. Source basis — Per kg finished microbial product."
           amount:
             expression: "Measured transfer mass reconciled to the cultivation output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg finished microbial product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_biomass_recovery_finishing
@@ -425,14 +425,14 @@ process_inventory:
           name: "Product-specific recovery and finishing aids"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record water, emulsifiers, cutting oils, carriers, anti-caking agents, and other aids only when actually used, with the product-specific function disclosed."
+          description: "Record water, emulsifiers, cutting oils, carriers, anti-caking agents, and other aids only when actually used, with the product-specific function disclosed. Source basis — Per kg finished microbial product."
           amount:
             expression: "Batch issue or dosing record"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg finished microbial product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_biomass_recovery_finishing
@@ -444,14 +444,14 @@ process_inventory:
           name: "Purchased electricity and thermal-energy carriers by carrier"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and thermal energy for centrifugation, filtration, inactivation, extrusion, drying, milling, cooling and other applicable finishing operations by carrier."
+          description: "Record electricity and thermal energy for centrifugation, filtration, inactivation, extrusion, drying, milling, cooling and other applicable finishing operations by carrier. Source basis — Per kg finished microbial product."
           amount:
             expression: "Metered use or justified equipment-level allocation for the applicable operations"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg finished microbial product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_biomass_recovery_finishing
@@ -469,14 +469,14 @@ process_inventory:
           name: "Product-specific finished microbial product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the conforming active or inactive yeast or other dead single-cell microbial product in its declared as-sold form, together with moisture or dry-matter and biological-state evidence."
+          description: "Record the conforming active or inactive yeast or other dead single-cell microbial product in its declared as-sold form, together with moisture or dry-matter and biological-state evidence. Source basis — Per recovery and finishing batch."
           amount:
             expression: "Measured conforming product mass transferred to packaging"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per recovery and finishing batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_biomass_recovery_finishing
@@ -488,14 +488,14 @@ process_inventory:
           name: "Route-specific recovery waste or wastewater"
           flow_type: "waste"
           property_unit: "Mass or volume / kg or m3"
-          description: "Record separation liquid, rejected biomass, filter residues, off-specification material, and cleaning wastewater separately by treatment or recovery route."
+          description: "Record separation liquid, rejected biomass, filter residues, off-specification material, and cleaning wastewater separately by treatment or recovery route. Source basis — Per kg finished microbial product."
           amount:
             expression: "Weighed, metered, or transfer-document amount by waste type"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg finished microbial product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_biomass_recovery_finishing
@@ -508,14 +508,14 @@ process_inventory:
           name: "Pollutant-specific elementary flows to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record direct dust, particulate, VOC, combustion, or other releases from applicable recovery and drying equipment using facility-specific measurement or approved calculations."
+          description: "Record direct dust, particulate, VOC, combustion, or other releases from applicable recovery and drying equipment using facility-specific measurement or approved calculations. Source basis — Per kg finished microbial product."
           amount:
             expression: "Measured or facility-approved calculated releases by pollutant and reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg finished microbial product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_biomass_recovery_finishing
@@ -531,14 +531,14 @@ process_inventory:
           name: "Sodium or potassium bicarbonate used in the declared formulation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the actual sodium or potassium bicarbonate ingredient by supplier, grade, and lot."
+          description: "Record the actual sodium or potassium bicarbonate ingredient by supplier, grade, and lot. Source basis — Per kg conforming prepared baking powder."
           amount:
             expression: "Weighed batch dose reconciled with inventory issue records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg conforming prepared baking powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_baking_powder_formulation
@@ -550,14 +550,14 @@ process_inventory:
           name: "Declared acid-reacting material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each acid-reacting material in the declared formulation by chemical identity, supplier, grade, and lot."
+          description: "Record each acid-reacting material in the declared formulation by chemical identity, supplier, grade, and lot. Source basis — Per kg conforming prepared baking powder."
           amount:
             expression: "Weighed batch dose reconciled with inventory issue records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg conforming prepared baking powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_baking_powder_formulation
@@ -569,14 +569,14 @@ process_inventory:
           name: "Declared starch or neutral carrier"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record starch or other neutral material in the declared formulation by material identity, supplier, grade, and lot."
+          description: "Record starch or other neutral material in the declared formulation by material identity, supplier, grade, and lot. Source basis — Per kg conforming prepared baking powder."
           amount:
             expression: "Weighed batch dose reconciled with inventory issue records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg conforming prepared baking powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_baking_powder_formulation
@@ -588,14 +588,14 @@ process_inventory:
           name: "Purchased electricity and other energy carriers by carrier"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity and other energy used for conveying, sieving, dosing, blending, dust collection, quality control, and bulk transfer."
+          description: "Record electricity and other energy used for conveying, sieving, dosing, blending, dust collection, quality control, and bulk transfer. Source basis — Per kg conforming prepared baking powder."
           amount:
             expression: "Metered use or justified equipment-level allocation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg conforming prepared baking powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_baking_powder_formulation
@@ -612,14 +612,14 @@ process_inventory:
           name: "Prepared baking powder matching the declared formulation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the conforming bulk blend with formulation identifier and product-quality release evidence before packaging."
+          description: "Record the conforming bulk blend with formulation identifier and product-quality release evidence before packaging. Source basis — Per formulation batch."
           amount:
             expression: "Measured conforming product mass released to packaging"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per formulation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_baking_powder_formulation
@@ -632,14 +632,14 @@ process_inventory:
           name: "Prepared-baking-powder production waste by destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record off-specification blend, recovered dust, spills, and cleaning residues separately by reuse, rework, treatment, or disposal destination."
+          description: "Record off-specification blend, recovered dust, spills, and cleaning residues separately by reuse, rework, treatment, or disposal destination. Source basis — Per kg conforming prepared baking powder."
           amount:
             expression: "Weighed waste, rework, or transfer amount by batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg conforming prepared baking powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_baking_powder_formulation
@@ -651,14 +651,14 @@ process_inventory:
           name: "Pollutant-specific elementary flows to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record direct particulate or ingredient-specific air releases after control when applicable; a dust-collection record alone is not evidence that the release is zero."
+          description: "Record direct particulate or ingredient-specific air releases after control when applicable; a dust-collection record alone is not evidence that the release is zero. Source basis — Per kg conforming prepared baking powder."
           amount:
             expression: "Measured or facility-approved calculated release by reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg conforming prepared baking powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_baking_powder_formulation
@@ -673,14 +673,14 @@ process_inventory:
           name: "Declared bulk conforming product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the conforming microbial product or prepared baking powder transferred into packaging or bulk dispatch."
+          description: "Record the conforming microbial product or prepared baking powder transferred into packaging or bulk dispatch. Source basis — Per kg net declared product dispatched."
           amount:
             expression: "Measured transfer mass reconciled with the applicable upstream process output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg net declared product dispatched"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_and_dispatch
@@ -697,7 +697,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg net declared product dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -716,7 +716,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg net declared product dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -736,13 +736,13 @@ process_inventory:
           flow_ref:
             uuid: "3ea5b163-5e50-4f40-bf13-8a6c3f10d1b6"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference output. The selected Tiangong UUID represents dried yeast, feed-grade only. Replace it for any non-matching product or form and retain the product-flow identity decision with the data package."
+          description: "This is the reference output. The selected Tiangong UUID represents dried yeast, feed-grade only. Replace it for any non-matching product or form and retain the product-flow identity decision with the data package. Output measurement — 1 kg net conforming declared product at factory gate; packaging mass is excluded."
           amount:
-            expression: "1 kg net conforming declared product at factory gate; packaging mass is excluded"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -761,7 +761,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg net declared product dispatched"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -805,60 +805,60 @@ dataset_production:
       flow_role: "Primary materials, water, energy, intermediate output, residues, wastewater"
       record_type: "Purchase and issue records; scales; meters; batch and cleaning logs; waste transfers"
       raw_fields: "material_id; supplier; lot; opening_stock; receipts; issues; returns; closing_stock; measured_mass; water_volume; energy_by_carrier; intermediate_mass; waste_mass; wastewater_volume; timestamp"
-      collection_method: "Reconcile material and utility records to each batch or stable reporting period and retain route-specific identities"
+      collection_method: "Reconcile material and utility records to each batch or stable reporting period and retain route-specific identities. Sum verified inputs and outputs, apply stock-change corrections, then normalize to net conforming factory-gate output"
       unit: "kg; m3; kWh; MJ"
       frequency: "Each batch with reporting-period reconciliation"
       temporal_coverage: "Declared representative production period covering routine and material campaign variation"
       site_scope: "Every facility included in the dataset"
-      aggregation_rule: "Sum verified inputs and outputs, apply stock-change corrections, then normalize to net conforming factory-gate output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale and meter records; signed batch sheets; invoices; stock reconciliation; waste manifests"
     - protocol_id: cp_microbial_biomass_production
       process_id: "microbial_biomass_production"
       flow_role: "Cultivation inputs, wet biomass, wastewater, direct CO2 and VOC"
       record_type: "Fermentor batch records; dosing systems; utility meters; laboratory solids tests; discharge and emission records"
       raw_fields: "strain; batch_id; feed_mass; inoculum_mass; nutrient_mass; water; electricity; thermal_energy; aeration; broth_mass; solids_fraction; wastewater; measured_emissions; operating_time"
-      collection_method: "Collect per fermentor or campaign and reconcile transfers to recovery; distinguish measured emissions from calculations"
+      collection_method: "Collect per fermentor or campaign and reconcile transfers to recovery; distinguish measured emissions from calculations. Aggregate only comparable product and operating states; normalize to measured recovered-broth or culture output and then to reference product"
       unit: "kg; m3; kWh; MJ; h"
       frequency: "Each cultivation batch or campaign"
       temporal_coverage: "Declared representative period including material product and seasonal variation"
       site_scope: "Each cultivation line and facility included"
-      aggregation_rule: "Aggregate only comparable product and operating states; normalize to measured recovered-broth or culture output and then to reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Batch release records; calibrated meters; laboratory results; emission-monitoring method and calculation file"
     - protocol_id: cp_biomass_recovery_finishing
       process_id: "biomass_recovery_and_finishing"
       flow_role: "Recovery inputs, finished microbial product, wastes, wastewater, and direct air releases"
       record_type: "Transfer scales; moisture or solids tests; dosing and utility records; dryer and filter logs; waste and emission records"
       raw_fields: "batch_id; incoming_mass; incoming_solids; aids; water; electricity; thermal_energy; product_mass; moisture; biological_state_test; waste_mass; wastewater; pollutant_mass"
-      collection_method: "Reconcile each recovery and finishing batch from incoming intermediate through conforming product and all losses"
+      collection_method: "Reconcile each recovery and finishing batch from incoming intermediate through conforming product and all losses. Normalize to conforming product at the declared moisture basis; keep routes and forms separate unless representativeness is demonstrated"
       unit: "kg; m3; kWh; MJ"
       frequency: "Each batch with reporting-period reconciliation"
       temporal_coverage: "Declared representative period covering all included product forms and technologies"
       site_scope: "Each recovery, inactivation, drying, or finishing line included"
-      aggregation_rule: "Normalize to conforming product at the declared moisture basis; keep routes and forms separate unless representativeness is demonstrated"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale and meter records; laboratory moisture and state tests; equipment logs; waste manifests; emission records"
     - protocol_id: cp_baking_powder_formulation
       process_id: "baking_powder_formulation"
       flow_role: "Formulation ingredients, energy, conforming blend, off-specification material, recovered dust, and releases"
       record_type: "Supplier and lot records; calibrated dosing scales; batch sheets; utility meters; release tests; dust and waste records"
       raw_fields: "formulation_id; ingredient_identity; supplier; lot; dose_mass; opening_stock; closing_stock; energy; product_mass; release_result; rework_mass; waste_mass; collected_dust; emitted_dust"
-      collection_method: "Collect each ingredient dose and output by batch and reconcile the complete formulation mass balance"
+      collection_method: "Collect each ingredient dose and output by batch and reconcile the complete formulation mass balance. Keep formulations separate unless a weighted average is justified by production volumes and equivalent performance"
       unit: "kg; kWh; MJ"
       frequency: "Each formulation batch"
       temporal_coverage: "Declared representative period covering all included formulations"
       site_scope: "Each blending line and facility included"
-      aggregation_rule: "Keep formulations separate unless a weighted average is justified by production volumes and equivalent performance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved formulation; supplier certificates; calibrated scale records; signed batch and release records; waste and dust-control records"
     - protocol_id: cp_packaging_and_dispatch
       process_id: "packaging_and_dispatch"
       flow_role: "Bulk product, packaging, energy, reference output, rejects and dispatch losses"
       record_type: "Transfer and dispatch scales; packaging issue records; component weights; utility meters; packing logs; waste records"
       raw_fields: "product_id; batch_id; bulk_mass; package_component; component_mass; component_count; energy; dispatched_net_mass; packaging_mass; reject_mass; recovered_product; timestamp"
-      collection_method: "Reconcile bulk input, net dispatched product, packaging issued, rejects, recovered product, and stock change"
+      collection_method: "Reconcile bulk input, net dispatched product, packaging issued, rejects, recovered product, and stock change. Sum net conforming dispatch mass and normalize all inventory to 1 kg net product; exclude packaging mass from reference amount"
       unit: "kg; item; kWh; MJ"
       frequency: "Each packing or bulk-dispatch batch"
       temporal_coverage: "Same period as upstream foreground production"
       site_scope: "Every packing line, bulk-loading line, and facility included"
-      aggregation_rule: "Sum net conforming dispatch mass and normalize all inventory to 1 kg net product; exclude packaging mass from reference amount"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated dispatch scale; packaging specifications; issue records; shipment records; waste records"
   calculation_rules:
     - id: calc_reference_normalization
@@ -926,6 +926,15 @@ dataset_production:
       output: "kg packaging component per 1 kg net product"
       source_ids:
         - eu-commission-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all product outputs"
@@ -1039,19 +1048,19 @@ data_sources:
     used_for: "Life-cycle scope, modelling and data-quality expectations, packaging and supply-chain completeness, and verification expectations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:035688f5052e02da193ef6108aaa08ecbc3ce2ee81962ac12f5a2b94a3c1dbb3"
+  source_sha256: "sha256:6c0af95cddcfd506fb8fcb5ddc1a360e75aaf8912d31f30f5f8e5921a307216c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6996"
+    - unit_id: "normative_7069"
       family: "system_boundary"
       span:
         start:
-          offset: 6996
-          line: 66
+          offset: 7069
+          line: 70
           column: 1
         end:
-          offset: 10256
-          line: 87
+          offset: 10329
+          line: 91
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased substrates, cultures, ingredients, processing aids, utilities, and packaging are received at the reporting facility in their documented as-received state. |\n| starting_condition_role | Foreground manufacturing gate; upstream production remains in linked supplier or background datasets. |\n| product_classification_scope | CPC 3.0 subclass 23996, while each data package represents one specifically declared product and route. |\n| recursive_input_rule | A purchased input that is itself in CPC 23996 remains a visible product input linked to a separate upstream dataset; do not recursively absorb it into the same foreground process or relabel it with the representative UUID. |\n| upstream_dataset_requirement | Link all material purchased substrates, ingredients, cultures, nutrients, utilities, packaging materials, and externally treated wastes to geographically, temporally, technologically, and product-form appropriate datasets. |\n| disclosure | Declare the actual product family, biological state, formulation or organism, physical form, moisture basis, grade, production route, reporting period, facility coverage, packaging state, excluded operations, same-category inputs, and product-flow substitution decision. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_specific_operations` | Foreground manufacturing | Include every applicable controlled operation from input receipt through the declared factory-gate product. For microbial products this may include culture and feed preparation, aerobic cultivation, recovery, inactivation, drying and finishing; for prepared baking powder it includes ingredient receipt, dosing, blending, quality control and packing. | `us-epa-ap42-yeast-1995`; `canada-cfcs-baking-powder` |\n| `boundary_upstream_links` | Purchased inputs and services | Keep purchased materials, cultures, ingredients, energy, water supply, packaging, transport services, and external treatment as explicit inputs linked to appropriate upstream datasets; do not omit a material input merely because it is outside direct operational control. | `iso-14044-2006`; `eu-commission-pef-2021` |\n| `boundary_direct_releases` | Direct emissions and wastes | Record direct releases and treatment transfers from applicable fermentation, separation, drying, powder handling, cleaning, and wastewater operations using facility records; do not use the absence of a default factor as evidence of zero. | `us-epa-ap42-yeast-1995`; `iso-14044-2006` |\n| `boundary_category_not_route_average` | Product and route selection | Include only the process modules that apply to the declared product. Do not apply a dried-yeast process, biological activity assumption, or reference UUID to inactive yeast, other dead single-cell organisms, or prepared baking powder without an explicit match. | `un-cpc-v3-23996` |\n| `boundary_packaging_and_dispatch` | Factory-gate market state | Include packaging and dispatch preparation when they are part of the declared market state, keep packaging mass outside net product mass, and disclose any deliberate packaging exclusion. | `eu-commission-pef-2021` |\n\n"
       headings:
@@ -1070,12 +1079,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6996
-              line: 66
+              offset: 7069
+              line: 70
               column: 1
             end:
-              offset: 7017
-              line: 66
+              offset: 7090
+              line: 70
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1090,16 +1099,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36083"
+    - unit_id: "normative_36958"
       family: "allocation"
       span:
         start:
-          offset: 36083
-          line: 639
+          offset: 36958
+          line: 689
           column: 1
         end:
-          offset: 37898
-          line: 649
+          offset: 38773
+          line: 699
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | Separable products, routes, batches, and operations | Avoid allocation by separately measuring and modelling distinct product routes, batches, unit operations, rework loops, and waste-treatment activities whenever practical. | `iso-14044-2006` |\n| `allocation_physical_driver` | Unavoidable shared inputs and emissions | When subdivision is not practical, allocate shared burdens using a documented causal physical driver such as metered equipment use, processing time, dry-matter throughput, or another measurable relationship appropriate to the shared operation. | `iso-14044-2006` |\n| `allocation_other_relationship` | Shared burdens without a defensible physical relationship | Use another relationship, including economic allocation, only when no defensible causal physical basis exists; disclose the method, data period, prices or other parameters, and a sensitivity check. | `iso-14044-2006` |\n| `allocation_co_product_accounting` | Saleable co-products, recovered materials, and rework | Keep co-product quantities and destinations explicit. Do not treat internal rework as a second product, and do not credit exported material or energy without an explicitly declared system-expansion, substitution, or allocation method consistent with the study goal. | `iso-14044-2006`; `eu-commission-pef-2021` |\n| `allocation_category_routes` | Mixed production of microbial products and prepared baking powder | Do not allocate category-wide average burdens across materially different organisms, biological states, formulations, or product forms without documented representativeness and product-specific output quantities. | `un-cpc-v3-23996`; `iso-14044-2006` |\n\n"
       headings:
@@ -1118,12 +1127,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36083
-              line: 639
+              offset: 36958
+              line: 689
               column: 1
             end:
-              offset: 36123
-              line: 639
+              offset: 36998
+              line: 689
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1138,16 +1147,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48209"
+    - unit_id: "normative_49748"
       family: "validation"
       span:
         start:
-          offset: 48209
-          line: 685
+          offset: 49748
+          line: 736
           column: 1
         end:
-          offset: 50804
-          line: 699
+          offset: 52343
+          line: 750
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_product_identity` | Product category and dataset metadata | Fail conformance when the concrete product family, biological state, form, moisture or dry-matter basis, grade, formulation when applicable, production route, or packaging state is missing. | `un-cpc-v3-23996` |\n| `validate_reference_flow` | Reference flow | Require exactly 1 kg net conforming declared product at factory gate, Mass property, Units of mass unit group, kg reference unit, and all required qualifiers. | `iso-14044-2006` |\n| `validate_representative_uuid` | Tiangong product-flow identity | Reject silent use of `3ea5b163-5e50-4f40-bf13-8a6c3f10d1b6` for a product that is not matching dried yeast, feed-grade; require a closer verified flow when available and an explicit identity gap when none is available. | `un-cpc-v3-23996` |\n| `validate_route_coverage` | Process map and inventory | Require all and only applicable route modules: preparation and dispatch always, microbial cultivation and recovery/finishing for relevant microbial routes, and baking-powder formulation for prepared baking powder. | `us-epa-ap42-yeast-1995`; `canada-cfcs-baking-powder` |\n| `validate_mass_and_units` | Measurement and normalization | Require consistent mass units, stock-change reconciliation, net-product normalization, separate packaging mass, and measured moisture conversion when wet and dry bases are compared. | `iso-14044-2006` |\n| `validate_inventory_completeness` | Materials, utilities, wastes, and direct releases | Require material input, water, energy, product, waste, wastewater, packaging, and applicable direct-emission records; a missing default factor does not justify a zero flow. | `us-epa-ap42-yeast-1995`; `eu-commission-pef-2021` |\n| `validate_allocation` | Shared processes and co-products | Require subdivision where practical or a documented causal allocation driver; otherwise require the selected relationship, parameters, justification, and sensitivity check. | `iso-14044-2006` |\n| `validate_data_quality` | Foreground evidence | Require the collection period, site and line coverage, instruments, raw records, formulas, exclusions, proxies, and quality evidence needed to reproduce every material normalized value. | `iso-14044-2006`; `eu-commission-pef-2021` |\n| `validate_source_traceability` | Evidence-backed rules | Require every cited source id to resolve in Data Sources and distinguish source-constrained rules from foreground measurements and author judgment. | `iso-14044-2006` |\n\n"
       headings:
@@ -1166,12 +1175,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48209
-              line: 685
+              offset: 49748
+              line: 736
               column: 1
             end:
-              offset: 48231
-              line: 685
+              offset: 49770
+              line: 736
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1190,298 +1199,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_specific_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6996"
+      unit_id: "normative_7069"
       source_span:
         start:
-          offset: 8415
-          line: 81
+          offset: 8488
+          line: 85
           column: 1
         end:
-          offset: 8891
-          line: 81
+          offset: 8964
+          line: 85
           column: 477
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6996"
+      unit_id: "normative_7069"
       source_span:
         start:
-          offset: 8892
-          line: 82
+          offset: 8965
+          line: 86
           column: 1
         end:
-          offset: 9271
-          line: 82
+          offset: 9344
+          line: 86
           column: 380
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_6996"
+      unit_id: "normative_7069"
       source_span:
         start:
-          offset: 9272
-          line: 83
+          offset: 9345
+          line: 87
           column: 1
         end:
-          offset: 9617
-          line: 83
+          offset: 9690
+          line: 87
           column: 346
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_category_not_route_average"
       identity_kind: "explicit"
-      unit_id: "normative_6996"
+      unit_id: "normative_7069"
       source_span:
         start:
-          offset: 9618
-          line: 84
+          offset: 9691
+          line: 88
           column: 1
         end:
-          offset: 9972
-          line: 84
+          offset: 10045
+          line: 88
           column: 355
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_packaging_and_dispatch"
       identity_kind: "explicit"
-      unit_id: "normative_6996"
+      unit_id: "normative_7069"
       source_span:
         start:
-          offset: 9973
-          line: 85
+          offset: 10046
+          line: 89
           column: 1
         end:
-          offset: 10254
-          line: 85
+          offset: 10327
+          line: 89
           column: 282
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_36083"
+      unit_id: "normative_36958"
       source_span:
         start:
-          offset: 36196
-          line: 643
+          offset: 37071
+          line: 693
           column: 1
         end:
-          offset: 36479
-          line: 643
+          offset: 37354
+          line: 693
           column: 284
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_36083"
+      unit_id: "normative_36958"
       source_span:
         start:
-          offset: 36480
-          line: 644
+          offset: 37355
+          line: 694
           column: 1
         end:
-          offset: 36819
-          line: 644
+          offset: 37694
+          line: 694
           column: 340
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_36083"
+      unit_id: "normative_36958"
       source_span:
         start:
-          offset: 36820
-          line: 645
+          offset: 37695
+          line: 695
           column: 1
         end:
-          offset: 37134
-          line: 645
+          offset: 38009
+          line: 695
           column: 315
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_co_product_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_36083"
+      unit_id: "normative_36958"
       source_span:
         start:
-          offset: 37135
-          line: 646
+          offset: 38010
+          line: 696
           column: 1
         end:
-          offset: 37542
-          line: 646
+          offset: 38417
+          line: 696
           column: 408
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_category_routes"
       identity_kind: "explicit"
-      unit_id: "normative_36083"
+      unit_id: "normative_36958"
       source_span:
         start:
-          offset: 37543
-          line: 647
+          offset: 38418
+          line: 697
           column: 1
         end:
-          offset: 37896
-          line: 647
+          offset: 38771
+          line: 697
           column: 354
     - pointer: "/validation_rules/0"
       rule_id: "validate_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 48304
-          line: 689
+          offset: 49843
+          line: 740
           column: 1
         end:
-          offset: 48587
-          line: 689
+          offset: 50126
+          line: 740
           column: 284
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 48588
-          line: 690
+          offset: 50127
+          line: 741
           column: 1
         end:
-          offset: 48814
-          line: 690
+          offset: 50353
+          line: 741
           column: 227
     - pointer: "/validation_rules/2"
       rule_id: "validate_representative_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 48815
-          line: 691
+          offset: 50354
+          line: 742
           column: 1
         end:
-          offset: 49123
-          line: 691
+          offset: 50662
+          line: 742
           column: 309
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 49124
-          line: 692
+          offset: 50663
+          line: 743
           column: 1
         end:
-          offset: 49453
-          line: 692
+          offset: 50992
+          line: 743
           column: 330
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_and_units"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 49454
-          line: 693
+          offset: 50993
+          line: 744
           column: 1
         end:
-          offset: 49718
-          line: 693
+          offset: 51257
+          line: 744
           column: 265
     - pointer: "/validation_rules/5"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 49719
-          line: 694
+          offset: 51258
+          line: 745
           column: 1
         end:
-          offset: 50036
-          line: 694
+          offset: 51575
+          line: 745
           column: 318
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 50037
-          line: 695
+          offset: 51576
+          line: 746
           column: 1
         end:
-          offset: 50291
-          line: 695
+          offset: 51830
+          line: 746
           column: 255
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 50292
-          line: 696
+          offset: 51831
+          line: 747
           column: 1
         end:
-          offset: 50574
-          line: 696
+          offset: 52113
+          line: 747
           column: 283
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 50575
-          line: 697
+          offset: 52114
+          line: 748
           column: 1
         end:
-          offset: 50802
-          line: 697
+          offset: 52341
+          line: 748
           column: 228
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6996"
+      unit_id: "normative_7069"
       source_span:
         start:
-          offset: 6996
-          line: 66
-          column: 1
-        end:
-          offset: 7017
-          line: 66
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6996"
-      source_span:
-        start:
-          offset: 7045
+          offset: 7069
           line: 70
           column: 1
         end:
-          offset: 8342
-          line: 77
+          offset: 7090
+          line: 70
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7069"
+      source_span:
+        start:
+          offset: 7118
+          line: 74
+          column: 1
+        end:
+          offset: 8415
+          line: 81
           column: 288
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36083"
+      unit_id: "normative_36958"
       source_span:
         start:
-          offset: 36083
-          line: 639
+          offset: 36958
+          line: 689
           column: 1
         end:
-          offset: 36123
-          line: 639
+          offset: 36998
+          line: 689
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48209"
+      unit_id: "normative_49748"
       source_span:
         start:
-          offset: 48209
-          line: 685
+          offset: 49748
+          line: 736
           column: 1
         end:
-          offset: 48231
-          line: 685
+          offset: 49770
+          line: 736
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1490,5 +1499,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:035688f5052e02da193ef6108aaa08ecbc3ce2ee81962ac12f5a2b94a3c1dbb3"
-  generated_content_sha256: "sha256:200d82d1ff814400cbeee5ae5dcca13cba0e3db960c8a7184a016775592a20ff"
+    sha256: "sha256:6c0af95cddcfd506fb8fcb5ddc1a360e75aaf8912d31f30f5f8e5921a307216c"
+  generated_content_sha256: "sha256:4e7617a31529bcef1cddf1470a6ce6271acf93e7a10c45801bfadaadf64d3ba5"

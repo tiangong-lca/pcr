@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 符合要求的精炼棕榈油 |
 | How well | 满足所声明的物理或化学精炼路线、产品等级、规格、地域和散装状态；食用产品声明须注明适用的食品规格，例如 Codex CXS 210-1999 |
 | How long or cycle | 一个生产批次或声明的报告期，并归一化至 1,000 kg 合格产出；不指定使用寿命 |
-| reference_flow_link | `palm_oil_refining` 的参考产品产出，位于分提或零售包装之前 |
+| reference_flow_link | `refined_palm_oil_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Palm oil, refined `029b6008-a809-4d77-8612-47451f7c98fa` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | refining_route; product_grade; applicable_product_specification; production_geography; reporting_period; bulk_or_packaged_state; fractionation_status; allocation_basis |
 
 构建前景数据包时，须在数据集元数据、过程注释、参考流注释、产品描述或等效的数据包字段中声明 `Required qualifiers` 所列各项。缺少任何必需限定项，均会使该数据包的参考流定义不完整。
+
+产品及交付条件　`palm_oil_refining` 的参考产品产出，位于分提或零售包装之前
 
 ## 4. 测量与单位规则
 
@@ -99,12 +101,14 @@ sync_with: pcr.en-US.md
 
 当本过程在范围内时，记录将毛棕榈油运至炼油厂的载货运输。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：按实际运输方式选择的货运服务
 - 流属性 / 单位：运输服务 / tkm
 - 数量规则：毛棕榈油运输质量（吨）乘以载货距离（公里）
 - 数值模式：计算值（`calculated_value`）
 - 特异性：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cpo_transport`
@@ -132,12 +136,14 @@ sync_with: pcr.en-US.md
 
 记录报告期内跨越炼油厂边界的全部毛棕榈油，并核对期初和期末储罐库存。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：粗棕榈油 `c25748fe-ebcf-4a0e-bcf9-544edb1645b1`
 - 流属性 / 单位：质量 / kg
 - 数量规则：实测验收毛棕榈油质量经库存变化调整并归一化至合格精炼棕榈油产出；将结果与 MPOB 多炼油厂基准 1 kg RBD 棕榈油对应 1.055 kg 毛棕榈油比较，但不得以该基准替代前景数据
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
@@ -147,12 +153,14 @@ sync_with: pcr.en-US.md
 
 分别记录每种精炼助剂，包括磷酸或柠檬酸、漂白土或白土、化学精炼所用烧碱及其他路线特定化学品。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：路线特定的精炼助剂
 - 流属性 / 单位：质量 / kg
 - 数量规则：按具名材料记录实测领用量或投加量；不得将不同物质汇总成单一质量
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
@@ -162,12 +170,14 @@ sync_with: pcr.en-US.md
 
 记录精炼、泵送、真空系统、冷却、过滤、储存和经分配的共用公用工程所使用的计量电力。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：与声明电网和电压匹配的电力供应
 - 流属性 / 单位：能量 / kWh
 - 数量规则：报告期仪表读数或有记录的分表分配
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_water`
@@ -177,12 +187,14 @@ sync_with: pcr.en-US.md
 
 分别记录外购蒸汽和用于产生炼油蒸汽的每种燃料；不得重复计算锅炉燃料和外购蒸汽。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：外购蒸汽或具名锅炉燃料
 - 流属性 / 单位：声明的载能体属性 / 按实测采用 MJ、kg 或 m3
 - 数量规则：按载能体记录实测采购量、储罐平衡量或校准流量计数量
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_water`
@@ -192,12 +204,14 @@ sync_with: pcr.en-US.md
 
 记录用于蒸汽生产、清洗、冷却补水和路线特定精炼操作的淡水及其他供水。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：与实际水源匹配的供水
 - 流属性 / 单位：体积 / m3
 - 数量规则：按水源记录计量取水量或有记录的储罐平衡量
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_water`
@@ -215,12 +229,14 @@ sync_with: pcr.en-US.md
 
 仅将分提或零售包装之前符合要求的散装精炼棕榈油记录为参考产品。
 
+产出计量　经拒收、返工和储罐库存调整后精确为 1,000 kg。原始记录基准　1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：精炼棕榈油 `029b6008-a809-4d77-8612-47451f7c98fa`
 - 流属性 / 单位：质量 / kg
-- 数量规则：经拒收、返工和储罐库存调整后精确为 1,000 kg
+- 数量规则：1000 kg
 - 数值模式：固定值（`fixed_value`）
 - 特异性：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：标识引用（`identity_reference`）
 - 来源：`codex-cxs-210-1999`；`mpob-yung-2020-refining-lca`
@@ -229,12 +245,14 @@ sync_with: pcr.en-US.md
 
 当物理脱酸和脱臭期间分离的 PFAD 离开过程用于出售、回收、转移或进一步使用时，予以记录。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：棕榈脂肪酸馏出物 `3c7cf631-4a11-4b19-a183-b19aa396dab3`
 - 流属性 / 单位：质量 / kg
 - 数量规则：PFAD 储罐、地磅或发运实测质量，并按库存变化调整
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_and_wastes`
@@ -244,12 +262,14 @@ sync_with: pcr.en-US.md
 
 对于化学精炼，在产生、回收、出售或转移皂脚和棕榈酸化油时，须分别记录。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：与实际材料匹配的皂脚或棕榈酸化油
 - 流属性 / 单位：质量 / kg
 - 数量规则：按具名副产品和去向记录实测产出
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_and_wastes`
@@ -261,12 +281,14 @@ sync_with: pcr.en-US.md
 
 记录废白土和其他过滤残渣，并区分油回收、出售、处理或处置去向。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：废白土或具名过滤残渣
 - 流属性 / 单位：质量 / kg
 - 数量规则：实测外运质量，并按储存变化和回收油调整
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_and_wastes`
@@ -276,12 +298,14 @@ sync_with: pcr.en-US.md
 
 记录送往场内或外部处理的废水；保留其体积、BOD 和 COD 等实测质量参数及接收处理路线。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：送往所声明处理路线的废水
 - 流属性 / 单位：体积 / m3
 - 数量规则：内部循环之后、进入所选处理过程之前的实测排放体积
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_and_wastes`
@@ -293,12 +317,14 @@ sync_with: pcr.en-US.md
 
 根据实测燃料使用量和受控排放因子或烟囱实测值计算直接排放；生物源与化石碳流须分别保留。
 
+原始记录基准　每 1,000 kg 符合要求的精炼棕榈油产出。
+
 - 选定流：进入正确环境介质的物质特定基本排放流
 - 流属性 / 单位：质量 / kg
 - 数量规则：实测烟囱排放量，或实测燃料量乘以有记录且与载能体、技术和地域相符的排放因子
 - 数值模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 符合要求的精炼棕榈油产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_water`
@@ -314,13 +340,15 @@ sync_with: pcr.en-US.md
 
 当废水处理处于前景边界内时，记录外购处理服务、电力、化学品和其他投入。
 
+原始记录基准　每 m3 已处理炼油厂废水。
+
 - 选定流：与实际系统匹配的处理投入或服务
 - 流属性 / 单位：适用于各项投入的属性和单位
 - 数量规则：分配给炼油厂废水的实测数量或开票数量
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 m3 已处理炼油厂废水
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`mpob-yung-2020-refining-lca`
@@ -339,13 +367,15 @@ sync_with: pcr.en-US.md
 
 按实测质量和去向记录污泥及其他处理残余物。
 
+原始记录基准　每 m3 已处理炼油厂废水。
+
 - 选定流：与实际材料匹配的处理残余物
 - 流属性 / 单位：质量 / kg
 - 数量规则：实测外运质量，并按储存变化调整
 - 数值模式：前景记录（`foreground_record`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 m3 已处理炼油厂废水
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`mpob-yung-2020-refining-lca`
@@ -356,13 +386,15 @@ sync_with: pcr.en-US.md
 
 使用同一期间的浓度和流量数据，记录处理后排入水体的实测污染物负荷。
 
+原始记录基准　每 m3 已处理炼油厂废水。
+
 - 选定流：排入水体的物质特定基本排放流
 - 流属性 / 单位：质量 / kg
 - 数量规则：同期间处理水体积乘以实测排放浓度，并记录单位换算
 - 数值模式：计算值（`calculated_value`）
 - 特异性：场址特定（`site_specific`）
-- 归一化基准：每 m3 已处理炼油厂废水
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`mpob-yung-2020-refining-lca`
@@ -384,11 +416,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cpo_transport` | `cpo_inbound_transport` | 毛棕榈油交付 | 地磅和物流记录 | shipment_mass_t; origin; destination; loaded_distance_km; mode; vehicle_class; empty_return | 将逐批运输的地磅单与路线或承运商记录匹配 | t; km | 每批运输 | 与炼油产出相同的报告期 | 所有纳入的毛棕榈油交付 | 运输质量乘以载货距离后求和；空载返程单独处理 | 地磅单、承运商发票、路线证据及与毛棕榈油接收量的核对 |
-| `cp_material_balance` | `palm_oil_refining` | 毛棕榈油和精炼助剂 | 地磅、储罐、发票和投加记录 | opening_stock; receipts; issues_or_dosing; returns; closing_stock; rejected_or_reworked_mass; material_identity | 核对经校准仪表、储罐测量、地磅单、发票和批次投加日志 | 按材料采用 kg | 每批，并每月核对 | 覆盖完整声明报告期及代表性运行条件 | 服务于声明产品的全部炼油生产线和储罐 | 消耗量等于期初库存加接收量减期末库存及有记录的转移量；按合格产出归一化 | 校准记录、库存核对、供应商标识、批次日志及异常记录 |
-| `cp_energy_and_water` | `palm_oil_refining` | 电力、蒸汽、锅炉燃料、水和直接排放 | 仪表、采购、储罐、锅炉和烟囱记录 | meter_readings; purchases; stocks; carrier_identity; heating_value; steam_import; water_source; emission_measurement_or_factor | 可用时采用经校准分表；否则记录从全厂总量分配共用公用工程的方法 | kWh; MJ; kg; m3; 排放 kg | 连续或每班，按月汇总 | 与产品产出相同的报告期 | 服务于声明炼油过程的全部公用工程系统 | 核对采购量和库存，避免蒸汽/燃料重复计算，并按合格产出归一化 | 仪表校准、发票、锅炉日志、燃料分析、因子来源及核对 |
-| `cp_outputs_and_wastes` | `palm_oil_refining` | 精炼油、副产品、废物和废水 | 储罐、地磅、发运、废物转移和实验室记录 | opening_stock; production; dispatch; closing_stock; destination; market_status; wastewater_volume; BOD; COD | 将生产和发运记录与储罐及废物联单核对；按适用场址方法采样废水 | kg; m3; mg/L | 每批或每次发运；废水按许可或运行计划 | 与物料和公用工程投入相同的报告期 | 声明产品的全部产出储罐和废物路线 | 按具名产品或废物汇总经库存变化调整后的净产出，并保留去向 | 经校准的秤或储罐、销售记录、废物联单、样品监管链和实验室报告 |
-| `cp_wastewater_treatment` | `wastewater_treatment` | 处理投入、残余物和处理后水排放 | 处理仪表、化学品、污泥和实验室记录 | influent_volume; effluent_volume; chemical_use; energy_use; sludge_mass; analyte; concentration; sampling_time | 匹配同一处理期间的进水、出水、化学品、能源、污泥和实验室记录 | m3; kg; kWh; mg/L | 连续或每处理批次；按许可采样 | 与炼油厂废水相同的报告期 | 场内系统或有记录的外部处理路线 | 由匹配的流量和浓度计算负荷；按每 m3 处理量归一化处理清单 | 仪表校准、处理日志、实验室 QA/QC、废物转移记录及质量/负荷核对 |
+| `cp_cpo_transport` | `cpo_inbound_transport` | 毛棕榈油交付 | 地磅和物流记录 | shipment_mass_t; origin; destination; loaded_distance_km; mode; vehicle_class; empty_return | 将逐批运输的地磅单与路线或承运商记录匹配。运输质量乘以载货距离后求和；空载返程单独处理 | t; km | 每批运输 | 与炼油产出相同的报告期 | 所有纳入的毛棕榈油交付 | 每 1000 kg 参考流 | 地磅单、承运商发票、路线证据及与毛棕榈油接收量的核对 |
+| `cp_material_balance` | `palm_oil_refining` | 毛棕榈油和精炼助剂 | 地磅、储罐、发票和投加记录 | opening_stock; receipts; issues_or_dosing; returns; closing_stock; rejected_or_reworked_mass; material_identity | 核对经校准仪表、储罐测量、地磅单、发票和批次投加日志。消耗量等于期初库存加接收量减期末库存及有记录的转移量；按合格产出归一化 | 按材料采用 kg | 每批，并每月核对 | 覆盖完整声明报告期及代表性运行条件 | 服务于声明产品的全部炼油生产线和储罐 | 每 1000 kg 参考流 | 校准记录、库存核对、供应商标识、批次日志及异常记录 |
+| `cp_energy_and_water` | `palm_oil_refining` | 电力、蒸汽、锅炉燃料、水和直接排放 | 仪表、采购、储罐、锅炉和烟囱记录 | meter_readings; purchases; stocks; carrier_identity; heating_value; steam_import; water_source; emission_measurement_or_factor | 可用时采用经校准分表；否则记录从全厂总量分配共用公用工程的方法。核对采购量和库存，避免蒸汽/燃料重复计算，并按合格产出归一化 | kWh; MJ; kg; m3; 排放 kg | 连续或每班，按月汇总 | 与产品产出相同的报告期 | 服务于声明炼油过程的全部公用工程系统 | 每 1000 kg 参考流 | 仪表校准、发票、锅炉日志、燃料分析、因子来源及核对 |
+| `cp_outputs_and_wastes` | `palm_oil_refining` | 精炼油、副产品、废物和废水 | 储罐、地磅、发运、废物转移和实验室记录 | opening_stock; production; dispatch; closing_stock; destination; market_status; wastewater_volume; BOD; COD | 将生产和发运记录与储罐及废物联单核对；按适用场址方法采样废水。按具名产品或废物汇总经库存变化调整后的净产出，并保留去向 | kg; m3; mg/L | 每批或每次发运；废水按许可或运行计划 | 与物料和公用工程投入相同的报告期 | 声明产品的全部产出储罐和废物路线 | 每 1000 kg 参考流 | 经校准的秤或储罐、销售记录、废物联单、样品监管链和实验室报告 |
+| `cp_wastewater_treatment` | `wastewater_treatment` | 处理投入、残余物和处理后水排放 | 处理仪表、化学品、污泥和实验室记录 | influent_volume; effluent_volume; chemical_use; energy_use; sludge_mass; analyte; concentration; sampling_time | 匹配同一处理期间的进水、出水、化学品、能源、污泥和实验室记录。由匹配的流量和浓度计算负荷；按每 m3 处理量归一化处理清单 | m3; kg; kWh; mg/L | 连续或每处理批次；按许可采样 | 与炼油厂废水相同的报告期 | 场内系统或有记录的外部处理路线 | 每 1000 kg 参考流 | 仪表校准、处理日志、实验室 QA/QC、废物转移记录及质量/负荷核对 |
 | `cp_product_quality` | `palm_oil_refining` | 精炼棕榈油符合性 | 批次证书和实验室结果 | batch_id; route; grade; specification; test_method; result; acceptance_status; rework_or_rejection | 按适用规格和场址质量计划对每项声明产品取样和测试 | 取决于规格 | 每批或每个批号 | 整个报告期 | 计为合格产出的每个批号 | 只有验收产出进入参考量；拒收或返工油仍保留在质量平衡中 | 分析证书、测试方法、实验室 QA/QC 及放行记录 |
 
 ### 计算规则
@@ -400,6 +432,7 @@ sync_with: pcr.en-US.md
 | `calc_wastewater_load` | 排入水体的污染物 | load_kg = treated_water_volume_m3 * concentration_mg_per_L / 1000 | 匹配的处理水体积；分析物浓度 | 排放污染物 kg | `mpob-yung-2020-refining-lca` |
 | `calc_economic_allocation` | 可销售副产品的共同精炼负荷 | 对所有可销售副产品 j，allocation_share_i = mass_i * representative_price_i / sum(mass_j * representative_price_j) | 副产品质量；代表性价格；价格期间；币种和基准 | 各可销售副产品的分配份额 | `mpob-yung-2020-refining-lca` |
 | `calc_mass_balance` | 炼油厂质量平衡 | balance_gap = total_mass_inputs - total_mass_outputs - net_inventory_change；重要时单独记录蒸发或测量项 | 实测材料投入；产品；副产品；废物；库存变化 | 质量平衡差及核对说明 | `mpob-yung-2020-refining-lca` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -33,11 +33,11 @@ It excludes cathode-ray oscilloscopes and cathode-ray oscillographs; general-pur
 | How much | 1 kg net mass of finished instrument at the manufacturer gate |
 | How well | Configured for the declared signal, channel, network or transmission test; passed the manufacturer's calibration and functional acceptance criteria |
 | How long or cycle | One production batch normalized to 1 kg net finished output; use-stage duration is outside this cradle-to-gate reference |
-| reference_flow_link | Net mass of accepted finished-product output in `finished_telecommunications_instrument` |
+| reference_flow_link | `finished_telecommunications_instrument` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Instruments and apparatus (except cathode-ray oscilloscopes and oscillographs) for telecommunications `c867c593-71b0-499b-8f6f-3e606cfee4e9` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ It excludes cathode-ray oscilloscopes and cathode-ray oscillographs; general-pur
 | Required qualifiers | declared telecommunications test function; measured parameter and frequency or data-rate range; accuracy and calibration status; model and hardware configuration; included display, power supply, cables and accessories; net product mass; packaging configuration; manufacturing site and period; production technology; factory-gate boundary |
 
 The required qualifiers shall be declared in dataset metadata, process documentation, the reference-flow comment, the product description, or equivalent data-package fields. A data package missing these qualifiers has an incomplete reference-flow definition.
+
+Product and gate — Net mass of accepted finished-product output in `finished_telecommunications_instrument`
 
 ## 4. Measurement and Unit Rules
 
@@ -95,13 +97,15 @@ The required qualifiers shall be declared in dataset metadata, process documenta
 
 Purchased populated boards cross the foreground boundary as complete electronic assemblies. Record their mass from receiving or bill-of-material records.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Populated printed wiring board
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground mass installed in accepted and rejected assemblies, net of returned supplier packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_material_mass`
 - Sources:
@@ -110,13 +114,15 @@ Purchased populated boards cross the foreground boundary as complete electronic 
 
 Record the mass of the fabricated aluminium enclosure installed in the instrument; do not substitute unwrought aluminium.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Aluminium instrument enclosure
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground mass installed in accepted and rejected assemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_material_mass`
 - Sources:
@@ -125,13 +131,15 @@ Record the mass of the fabricated aluminium enclosure installed in the instrumen
 
 Include only when an LCD display module is installed in the declared configuration.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: LCD display module `264605c6-41b8-4baa-82b0-e27e815063a0`
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground installed module mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_material_mass`
 - Sources:
@@ -140,13 +148,15 @@ Include only when an LCD display module is installed in the declared configurati
 
 Include only for on-site soldering or rework. Record issued material minus unopened returns.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Lead-free solder + flux `4fbe5177-aa26-4ea6-b034-b59ad19f587e`
 - Flow property / unit: Mass / kg
 - Amount rule: Net foreground material issued to soldering and rework
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solder_material_balance`
 - Sources: `oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -155,13 +165,15 @@ Include only for on-site soldering or rework. Record issued material minus unope
 
 Include only when isopropanol is used for post-solder or precision cleaning.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Isopropanol `a4a75541-e156-4e30-947c-ba067a682afd`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased plus opening inventory minus closing inventory and transfers out
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_mass_balance`
 - Sources: `oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -170,13 +182,15 @@ Include only when isopropanol is used for post-solder or precision cleaning.
 
 Record electricity attributable to final assembly, soldering, cleaning, local extraction and rework.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented allocation from the assembly-area meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_by_process`
 - Sources:
@@ -193,13 +207,15 @@ Record electricity attributable to final assembly, soldering, cleaning, local ex
 
 This internal intermediate carries the same physical assembly into calibration without representing a market product.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Assembled telecommunications test instrument before calibration
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass transferred to calibration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_transfer_mass`
 - Sources:
@@ -210,13 +226,15 @@ This internal intermediate carries the same physical assembly into calibration w
 
 Record populated boards rejected and leaving the foreground for recycling or treatment; disclose destination and hazardous classification.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Waste populated printed wiring board `eb5ffe4a-49af-450c-9a31-3efdfd343f8a`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or manifested waste leaving the assembly process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_manifest`
 - Sources: `us-epa-electronics-sector-1995`
@@ -225,13 +243,15 @@ Record populated boards rejected and leaving the foreground for recycling or tre
 
 Include only when molten solder operations or rework generate separately collected dross.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Solder dross
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dross transferred to recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_manifest`
 - Sources: `oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -240,13 +260,15 @@ Include only when molten solder operations or rework generate separately collect
 
 Include only when spent isopropanol leaves the foreground as a separately managed waste.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: Spent isopropanol cleaning solvent
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or manifested spent solvent sent to recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_mass_balance`
 - Sources: `oecd-electronics-chemicals-2014`; `us-epa-electronics-sector-1995`
@@ -257,13 +279,15 @@ Include only when spent isopropanol leaves the foreground as a separately manage
 
 Include uncaptured isopropanol evaporation from cleaning. Do not report captured solvent both as an air emission and as spent solvent.
 
+Source basis — per kg assembled instrument output.
+
 - Selected flow: isopropanol `fe0acd60-3ddc-11dd-a843-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Site measurement or solvent mass-balance residual assigned to air after documented recovery and waste transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_mass_balance`
 - Sources: `oecd-electronics-chemicals-2014`
@@ -278,13 +302,15 @@ Include uncaptured isopropanol evaporation from cleaning. Do not report captured
 
 Use the same dataset-specific internal flow as the output from final assembly.
 
+Source basis — per kg accepted calibrated instrument output.
+
 - Selected flow: Assembled telecommunications test instrument before calibration
 - Flow property / unit: Mass / kg
 - Amount rule: Equal to the linked `assembled_instrument_output` transfer after reconciling work in progress
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted calibrated instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_transfer_mass`
 - Sources:
@@ -293,13 +319,15 @@ Use the same dataset-specific internal flow as the output from final assembly.
 
 Record test-bench, firmware-loading, calibration and environmental-conditioning electricity attributable to the batch.
 
+Source basis — per kg accepted calibrated instrument output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered energy or documented allocation from the test-area meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted calibrated instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_by_process`
 - Sources:
@@ -316,13 +344,15 @@ Record test-bench, firmware-loading, calibration and environmental-conditioning 
 
 Record accepted net instrument mass transferred to packaging; failed units remain in rework or are recorded in the applicable waste row.
 
+Source basis — per kg accepted calibrated instrument output.
+
 - Selected flow: Calibrated telecommunications test instrument before packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted calibrated instrument output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_transfer_mass`
 - Sources:
@@ -346,7 +376,7 @@ Use the same dataset-specific internal flow as the accepted output from calibrat
 - Amount rule: Equal to linked `calibrated_instrument_output` after reconciling work in progress
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_transfer_mass`
@@ -361,7 +391,7 @@ Record the mass of corrugated board boxes placed on the market with the product.
 - Amount rule: Foreground packaging specification or weighed packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -376,7 +406,7 @@ Include printed instruction-manual inserts supplied with the product.
 - Amount rule: Foreground packaging specification or weighed insert mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -394,12 +424,14 @@ Include printed instruction-manual inserts supplied with the product.
 
 The reference output is the accepted instrument at the manufacturer gate; packaging mass is inventoried separately and excluded from the net reference mass.
 
+Output measurement — 1 kg net accepted finished instrument.
+
 - Selected flow: Instruments and apparatus (except cathode-ray oscilloscopes and oscillographs) for telecommunications `c867c593-71b0-499b-8f6f-3e606cfee4e9`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net accepted finished instrument
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -424,13 +456,13 @@ The reference output is the accepted instrument at the manufacturer gate; packag
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_material_mass` | `final_assembly` | purchased components | receiving and bill-of-material records | part number; installed quantity; unit mass; rejects; returns | Reconcile approved bill of materials with receiving and production records; verify representative unit masses. | kg | per model and batch | representative consecutive production period, normally at least one complete reporting year when available | all final-assembly lines in scope | Sum installed and rejected mass by part, then normalize to assembled output. | controlled BOM revision; scale record or supplier mass; reconciliation |
-| `cp_solder_material_balance` | `final_assembly` | solder input and dross | material issue, return and waste records | opening stock; receipts; issues; returns; closing stock; dross mass | Reconcile material inventory over the reporting period and cross-check dross manifests. | kg | monthly and reporting-period total | same period as output | all soldering and rework stations in scope | Net solder use = opening + receipts - closing - transfers out; report dross separately. | inventory ledger; calibrated scale; waste manifest |
-| `cp_solvent_mass_balance` | `final_assembly` | isopropanol input, spent waste and air release | purchase, stock, recovery, waste and emission records | opening stock; receipts; closing stock; transfers; recovered solvent; spent solvent; measured air release | Reconcile all isopropanol pathways over one consistent period; quantify or explain residual uncertainty. | kg | monthly and reporting-period total | same period as output | all cleaning stations, storage and abatement in scope | Input = recovery + spent waste + air release + inventory change + documented residual. | inventory ledger; waste manifest; abatement record; measurement or balance calculation |
-| `cp_electricity_by_process` | `final_assembly`; `calibration_test` | electricity | meter and equipment runtime records | meter start/end; kWh; equipment; runtime; standby; batch output | Prefer submetering; otherwise allocate a documented area meter using measured equipment power and runtime. | kWh and MJ | per batch with monthly reconciliation | same period as output | assembly and test areas in scope | Convert kWh to MJ and normalize separately for assembly and calibration/test outputs. | meter identifier; calibration status; runtime log; allocation worksheet |
-| `cp_intermediate_transfer_mass` | `final_assembly`; `calibration_test`; `final_packaging` | internal intermediates | production transfer and work-in-progress records | quantity; unit mass; transfer status; rejects; opening/closing WIP | Reconcile transfers between processes without counting the same physical instrument twice. | kg | per batch | same period as output | all included process steps | Output of the sending process equals input to the receiving process after WIP reconciliation. | transfer record; scale or approved unit mass; WIP reconciliation |
-| `cp_waste_manifest` | `final_assembly` | electronic and solder waste | waste weighing and shipment records | waste type; gross/tare/net mass; date; destination; treatment; hazardous code | Segregate each waste type and retain transporter or treatment records. | kg | each shipment with reporting-period total | same period as output | all included assembly and rework stations | Sum net mass by atomic waste flow and destination; do not merge waste types. | calibrated scale; manifest; recycler receipt |
-| `cp_packaging_mass` | `final_packaging` | packaging inputs | packaging specification and issue records | component; material; unit mass; issued quantity; returns; packed output | Verify each packaging component mass and reconcile issues to packed output. | kg | per configuration and batch | same period as output | all packaging lines in scope | Sum each packaging component separately and normalize to net finished instrument mass. | approved packaging specification; scale record; issue reconciliation |
+| `cp_component_material_mass` | `final_assembly` | purchased components | receiving and bill-of-material records | part number; installed quantity; unit mass; rejects; returns | Reconcile approved bill of materials with receiving and production records; verify representative unit masses. Sum installed and rejected mass by part, then normalize to assembled output. | kg | per model and batch | representative consecutive production period, normally at least one complete reporting year when available | all final-assembly lines in scope | per 1 kg reference flow | controlled BOM revision; scale record or supplier mass; reconciliation |
+| `cp_solder_material_balance` | `final_assembly` | solder input and dross | material issue, return and waste records | opening stock; receipts; issues; returns; closing stock; dross mass | Reconcile material inventory over the reporting period and cross-check dross manifests. Net solder use = opening + receipts - closing - transfers out; report dross separately. | kg | monthly and reporting-period total | same period as output | all soldering and rework stations in scope | per 1 kg reference flow | inventory ledger; calibrated scale; waste manifest |
+| `cp_solvent_mass_balance` | `final_assembly` | isopropanol input, spent waste and air release | purchase, stock, recovery, waste and emission records | opening stock; receipts; closing stock; transfers; recovered solvent; spent solvent; measured air release | Reconcile all isopropanol pathways over one consistent period; quantify or explain residual uncertainty. Input = recovery + spent waste + air release + inventory change + documented residual. | kg | monthly and reporting-period total | same period as output | all cleaning stations, storage and abatement in scope | per 1 kg reference flow | inventory ledger; waste manifest; abatement record; measurement or balance calculation |
+| `cp_electricity_by_process` | `final_assembly`; `calibration_test` | electricity | meter and equipment runtime records | meter start/end; kWh; equipment; runtime; standby; batch output | Prefer submetering; otherwise allocate a documented area meter using measured equipment power and runtime. Convert kWh to MJ and normalize separately for assembly and calibration/test outputs. | kWh and MJ | per batch with monthly reconciliation | same period as output | assembly and test areas in scope | per 1 kg reference flow | meter identifier; calibration status; runtime log; allocation worksheet |
+| `cp_intermediate_transfer_mass` | `final_assembly`; `calibration_test`; `final_packaging` | internal intermediates | production transfer and work-in-progress records | quantity; unit mass; transfer status; rejects; opening/closing WIP | Reconcile transfers between processes without counting the same physical instrument twice. Output of the sending process equals input to the receiving process after WIP reconciliation. | kg | per batch | same period as output | all included process steps | per 1 kg reference flow | transfer record; scale or approved unit mass; WIP reconciliation |
+| `cp_waste_manifest` | `final_assembly` | electronic and solder waste | waste weighing and shipment records | waste type; gross/tare/net mass; date; destination; treatment; hazardous code | Segregate each waste type and retain transporter or treatment records. Sum net mass by atomic waste flow and destination; do not merge waste types. | kg | each shipment with reporting-period total | same period as output | all included assembly and rework stations | per 1 kg reference flow | calibrated scale; manifest; recycler receipt |
+| `cp_packaging_mass` | `final_packaging` | packaging inputs | packaging specification and issue records | component; material; unit mass; issued quantity; returns; packed output | Verify each packaging component mass and reconcile issues to packed output. Sum each packaging component separately and normalize to net finished instrument mass. | kg | per configuration and batch | same period as output | all packaging lines in scope | per 1 kg reference flow | approved packaging specification; scale record; issue reconciliation |
 
 ### Calculation Rules
 
@@ -440,6 +472,7 @@ The reference output is the accepted instrument at the manufacturer gate; packag
 | `calc_electricity_mj` | electricity rows | Electricity (MJ) = metered electricity (kWh) × 3.6. | kWh | MJ |  |
 | `calc_solvent_balance` | isopropanol pathways | Air release = reconciled isopropanol input - recovered solvent - spent solvent - closing inventory increase - other documented transfers; do not report a negative result and investigate material residuals. | input; recovery; waste; inventory change; transfers | isopropanol to air and balance residual | `oecd-electronics-chemicals-2014` |
 | `calc_internal_transfer` | internal intermediates | Receiving-process input = sending-process output adjusted only for documented work-in-progress movement; any loss must be assigned to a concrete waste or emission. | transfer mass; opening/closing WIP | linked intermediate input |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

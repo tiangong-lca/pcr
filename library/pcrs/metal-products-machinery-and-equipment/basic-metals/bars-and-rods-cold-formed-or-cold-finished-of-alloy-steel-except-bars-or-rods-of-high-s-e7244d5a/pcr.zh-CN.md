@@ -33,11 +33,11 @@ status: candidate
 | How much | 1,000 kg 参考产品净质量 |
 | How well | 满足声明的合金牌号、截面、尺寸公差、力学性能状态和表面加工规范 |
 | How long or cycle | 一个止于生产场址发运门的生产核算期；不表示使用寿命 |
-| reference_flow_link | 扣除包装、垫料、切头切尾、氧化铁皮、切屑及其他非产品物料后，合格输出净质量固定为 1,000 kg |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 冷成形或冷加工合金钢条、杆 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 合金牌号与成分规范；排除高速钢；排除硅锰钢；冷加工路线；输入产品形态；输出截面与尺寸；尺寸公差；交货形态；热处理状态；表面状态及规定时的粗糙度；是否施用防锈油；生产场址与地理；核算期；电力供应商、地理、电压、技术及交付边界 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明；缺失任一必需限定信息即视为该数据包的参考流定义不完整。
+
+产品及交付条件　扣除包装、垫料、切头切尾、氧化铁皮、切屑及其他非产品物料后，合格输出净质量固定为 1,000 kg
 
 ## 4. 计量与单位规则
 
@@ -98,12 +100,14 @@ status: candidate
 
 记录接收的热轧合金钢条、杆质量，并将牌号、尺寸和状态与上游数据集核对。
 
+原始记录基准　每 1,000 kg 合格参考产品净输出。
+
 - 选定流： 除锻造、热轧、热拉拔或挤压外未经进一步加工的合金钢条和杆（高速钢或硅锰钢条或杆除外） `c11c7e9a-d020-4b89-a50c-4a82c0f76943`
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 归属于核算期的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每 1,000 kg 合格参考产品净输出
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
@@ -113,12 +117,14 @@ status: candidate
 
 记录实际用于搬运、除鳞、酸洗、漂洗和泵送的交流电。
 
+原始记录基准　每 1,000 kg 合格参考产品净输出。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - 数量规则： 过程分表计量并换算为 MJ 的电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准： 每 1,000 kg 合格参考产品净输出
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议： `cp_surface_preparation_records`
@@ -128,13 +134,15 @@ status: candidate
 
 仅在路线消耗盐酸时纳入盐酸溶液，并记录供应溶液的质量和浓度。
 
+原始记录基准　每 1,000 kg 表面预处理后合金钢条、杆输出。
+
 - 选定流： 盐酸溶液
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 盐酸酸洗消耗的实测净补充液质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 表面预处理后合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -143,13 +151,15 @@ status: candidate
 
 仅在路线消耗硫酸时纳入硫酸溶液，并记录供应溶液的质量和浓度。
 
+原始记录基准　每 1,000 kg 表面预处理后合金钢条、杆输出。
+
 - 选定流： 硫酸溶液
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 硫酸酸洗消耗的实测净补充液质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 表面预处理后合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -158,13 +168,15 @@ status: candidate
 
 仅在实际用水时纳入工艺用水；计量跨越场址边界的新鲜补水，不计内部循环量。
 
+原始记录基准　每 1,000 kg 表面预处理后合金钢条、杆输出。
+
 - 选定流： 工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 实测新鲜工艺补水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 表面预处理后合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -181,13 +193,15 @@ status: candidate
 
 记录离开表面预处理过程的质量，并声明表面状态和路线。
 
+原始记录基准　每个表面预处理生产批次。
+
 - 选定流： 表面预处理后的合金钢条、杆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 表面预处理后的实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每个表面预处理生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -198,13 +212,15 @@ status: candidate
 
 仅在机械除鳞或铁皮分离产生该废物时纳入合金钢氧化铁皮。
 
+原始记录基准　每 1,000 kg 表面预处理后合金钢条、杆输出。
+
 - 选定流： 合金钢氧化铁皮废物
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 送往声明处理路线的实测收集氧化铁皮质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 表面预处理后合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -213,13 +229,15 @@ status: candidate
 
 仅在含铁废盐酸以废物形式离开前景时纳入。
 
+原始记录基准　每 1,000 kg 表面预处理后合金钢条、杆输出。
+
 - 选定流： 含铁废盐酸酸洗液
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 转往处理或再生的实测废液净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 表面预处理后合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -228,13 +246,15 @@ status: candidate
 
 仅在含铁废硫酸以废物形式离开前景时纳入。
 
+原始记录基准　每 1,000 kg 表面预处理后合金钢条、杆输出。
+
 - 选定流： 含铁废硫酸酸洗液
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 转往处理或再生的实测废液净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 表面预处理后合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -243,13 +263,15 @@ status: candidate
 
 仅在酸性漂洗废水转往场内或外部处理时纳入。
 
+原始记录基准　每 1,000 kg 表面预处理后合金钢条、杆输出。
+
 - 选定流： 酸性酸洗漂洗废水
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 转往处理的实测废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 表面预处理后合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_surface_preparation_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -265,13 +287,15 @@ status: candidate
 
 将表面预处理的实测输出传递至声明的冷加工路线。
 
+原始记录基准　每个冷加工生产批次。
+
 - 选定流： 表面预处理后的合金钢条、杆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 实测中间产品输入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每个冷加工生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -280,13 +304,15 @@ status: candidate
 
 记录声明的冷拉、磨削或剥皮设备及其直接辅助设备的用电。
 
+原始记录基准　每 1,000 kg 冷加工合金钢条、杆输出。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - 数量规则： 过程分表计量并换算为 MJ 的电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 冷加工合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `worldsteel-lci-methodology-2017`
@@ -295,13 +321,15 @@ status: candidate
 
 仅在路线采用冷拉时纳入一种已明确识别的拉拔润滑剂。
 
+原始记录基准　每 1,000 kg 冷拉合金钢条、杆输出。
+
 - 选定流： 钢材拉拔润滑剂
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 实测润滑剂净补充消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 冷拉合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -310,13 +338,15 @@ status: candidate
 
 仅在湿式磨削时纳入已识别的磨削液；净补充量不含循环液。
 
+原始记录基准　每 1,000 kg 磨削合金钢条、杆输出。
+
 - 选定流： 钢材磨削液
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 实测磨削液净补充消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 磨削合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -325,13 +355,15 @@ status: candidate
 
 将磨削路线消耗的具体磨料产品与磨削液分开纳入。
 
+原始记录基准　每 1,000 kg 磨削合金钢条、杆输出。
+
 - 选定流： 磨料 `685e7b7f-1555-4112-aa0b-3786e5508534`
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 实测磨料更换消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 磨削合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -348,13 +380,15 @@ status: candidate
 
 记录可选退火和最终整理前的冷加工输出，并声明路线和状态。
 
+原始记录基准　每个冷加工生产批次。
+
 - 选定流： 最终整理前的冷加工合金钢条、杆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 冷加工后的实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每个冷加工生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -365,13 +399,15 @@ status: candidate
 
 仅在含合金钢细屑的废拉拔润滑剂离开拉拔循环时纳入。
 
+原始记录基准　每 1,000 kg 冷拉合金钢条、杆输出。
+
 - 选定流： 废钢材拉拔润滑剂
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 转往处理的实测废润滑剂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 冷拉合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -380,13 +416,15 @@ status: candidate
 
 仅在含合金钢细屑的废磨削液离开磨削循环时纳入。
 
+原始记录基准　每 1,000 kg 磨削合金钢条、杆输出。
+
 - 选定流： 废钢材磨削液
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 转往处理的实测废液质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 磨削合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -395,13 +433,15 @@ status: candidate
 
 将磨削或剥皮去除的合金钢切屑作为独立废物交换纳入。
 
+原始记录基准　每 1,000 kg 磨削或剥皮合金钢条、杆输出。
+
 - 选定流： 钢切屑 `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 送往声明处理路线的实测切屑质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 磨削或剥皮合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -410,13 +450,15 @@ status: candidate
 
 冷加工产生的切头切尾以废物状态离开时予以纳入。
 
+原始记录基准　每 1,000 kg 冷加工合金钢条、杆输出。
+
 - 选定流： 合金钢切头切尾废物
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 送往声明处理路线的实测切头切尾质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准： 每 1,000 kg 冷加工合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `worldsteel-lci-methodology-2017`
@@ -425,13 +467,15 @@ status: candidate
 
 仅在含合金钢颗粒的废磨料被移出处理时纳入。
 
+原始记录基准　每 1,000 kg 磨削合金钢条、杆输出。
+
 - 选定流： 废磨料 `69bac8b0-e9df-4945-9c94-f65c63531203`
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 转往处理的实测废磨料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 磨削合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_cold_processing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -447,13 +491,15 @@ status: candidate
 
 仅在产品规范要求冷加工后热处理时纳入该中间产品。
 
+原始记录基准　每个退火生产批次。
+
 - 选定流： 待退火冷加工合金钢条、杆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 实测装炉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每个退火生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_annealing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -462,13 +508,15 @@ status: candidate
 
 仅在实际消耗时纳入气态天然气；声明供应地理、炉子功能与技术以及参考体积条件。
 
+原始记录基准　每 1,000 kg 退火后冷加工合金钢条、杆输出。
+
 - 选定流： 气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位： 体积 `93a60a56-a3c8-22da-a746-0800200c9a66`；体积 `93a60a57-a3c8-12da-a746-0800200c9a66`; m3
 - 数量规则： 声明参考条件下的天然气计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 退火后冷加工合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_annealing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -477,13 +525,15 @@ status: candidate
 
 记录供给炉控、风机、搬运和电加热区域的电量。
 
+原始记录基准　每 1,000 kg 退火后冷加工合金钢条、杆输出。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - 数量规则： 过程分表计量并换算为 MJ 的电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准： 每 1,000 kg 退火后冷加工合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议： `cp_annealing_records`
 - 来源： `worldsteel-lci-methodology-2017`
@@ -500,13 +550,15 @@ status: candidate
 
 记录输出质量，并声明热处理状态和合格状态。
 
+原始记录基准　每个退火生产批次。
+
 - 选定流： 退火后的冷加工合金钢条、杆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 退火后的实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每个退火生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_annealing_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -519,13 +571,15 @@ status: candidate
 
 纳入场内天然气燃烧直接排放的化石源二氧化碳；此处不计上游燃气供应排放。
 
+原始记录基准　每 1,000 kg 退火后冷加工合金钢条、杆输出。
+
 - 选定流： 二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 依据烟囱直接监测，或根据采集的燃气量、碳含量和氧化数据进行碳平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准： 每 1,000 kg 退火后冷加工合金钢条、杆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议： `cp_annealing_records`
 - 来源： `worldsteel-lci-methodology-2017`
@@ -540,13 +594,15 @@ status: candidate
 
 记录进入最终整理的中间产品，并声明退火或未退火状态。
 
+原始记录基准　每个最终整理生产批次。
+
 - 选定流： 最终整理前的冷加工合金钢条、杆
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 实测中间产品输入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每个最终整理生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准： 每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_final_conditioning_records`
 - 来源： `ec-jrc-fmp-bref-2022`
@@ -555,12 +611,14 @@ status: candidate
 
 记录用于矫直、切割、检验和发运准备的电量。
 
+原始记录基准　每 1,000 kg 合格参考产品净输出。
+
 - 选定流： 交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位： 净热值 `93a60a56-a3c8-11da-a746-0800200c9a66`；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - 数量规则： 过程分表计量并换算为 MJ 的电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准： 每 1,000 kg 合格参考产品净输出
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议： `cp_final_conditioning_records`
@@ -570,12 +628,14 @@ status: candidate
 
 仅在有意施用于可售产品时纳入已识别的防锈油。
 
+原始记录基准　每 1,000 kg 合格参考产品净输出。
+
 - 选定流： 钢材防锈油
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 施用于合格产品的实测防锈油净补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准： 每 1,000 kg 合格参考产品净输出
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_final_conditioning_records`
@@ -593,12 +653,14 @@ status: candidate
 
 这是声明的参考产品；其准确 Tiangong 产品流 UUID 尚未解决。
 
+产出计量　按参考流归一化得到恰好 1,000 kg 合格产品净质量。
+
 - 选定流： 冷成形或冷加工合金钢条、杆
-- 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
-- 数量规则： 按参考流归一化得到恰好 1,000 kg 合格产品净质量
+- 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则： 1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准： 每个声明参考流
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -608,12 +670,14 @@ status: candidate
 
 仅在规范、所有权转移、市场接受和非废物状态均有记录时，才将分选废料作为产品输出。
 
+原始记录基准　每 1,000 kg 合格参考产品净输出。
+
 - 选定流： 回收合金钢废料
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 以产品或共产品状态放行的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准： 每 1,000 kg 合格参考产品净输出
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_final_conditioning_records`
@@ -625,12 +689,14 @@ status: candidate
 
 仅在最终切余料以废物形式离开时纳入；不得与回收废料重复计量。
 
+原始记录基准　每 1,000 kg 合格参考产品净输出。
+
 - 选定流： 合金钢切余料废物
 - 流属性/单位： 质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - 数量规则： 送往声明废物处理路线的实测切余料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准： 每 1,000 kg 合格参考产品净输出
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议： `cp_final_conditioning_records`
@@ -652,12 +718,12 @@ status: candidate
 
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频次 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_surface_preparation_records` | `surface_preparation` | 原料、能源、化学品、水、预处理输出和废物 | 秤、发票、批次单、补充记录、仪表和转移单 | 日期；批次；牌号；输入/输出质量；kWh；酸种；溶液质量/浓度；水；废物质量/去向 | 按批次或仪表区间采集并与订单核对 | kg；kWh；仪表记录的 m3 | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 过程设备和直接辅助设备 | 汇总可归属记录，将电力换算为 MJ，扣除内部循环并归一化 | 校准；证书；测试；批次核对；转移单 |
-| `cp_cold_processing_records` | `cold_processing` | 中间产品、电力、辅助投入、输出和废物 | 秤、订单、路线日志、仪表、领用记录和废物记录 | 日期；批次；路线；尺寸；质量；kWh；润滑剂/磨削液/磨料质量；废物去向 | 冷拉、磨削或剥皮分别采集 | kg；kWh | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 冷加工线及直接辅助设备 | 按路线核对，将电力换算为 MJ，并按输出归一化 | 校准；路线日志；领用记录；转移单；检验 |
-| `cp_annealing_records` | `annealing` | 装炉料、燃气、电力、输出和化石源 CO2 | 秤、炉次日志、仪表、燃料分析和烟囱或碳记录 | 日期；批次；炉子；质量；温度周期；燃气及条件；燃气碳；kWh；化石源 CO2 | 每个退火批次采集；未运行时保留不适用证据 | kg；m3；kWh；kg CO2 | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 炉子及直接控制、风机和搬运 | 换算电力、归一化燃气、依据采集碳数据或监测计算 CO2，并归一化 | 校准；炉次日志；燃料证书；计算表或烟囱报告 |
-| `cp_final_conditioning_records` | `final_conditioning` | 中间产品、电力、防锈油、产品、废物和废料 | 秤、订单、仪表、领用记录、检验和转移记录 | 日期；批次；输入质量；kWh；防锈油；合格输出；废物；废料；状态；去向 | 按批次采集并核对每项钢料去向 | kg；kWh | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 最终作业和发运准备 | 换算电力，区分状态且不重复计量，归一化至 1,000 kg | 校准；放行；领用记录；状态证据；质量平衡签署 |
+| `cp_surface_preparation_records` | `surface_preparation` | 原料、能源、化学品、水、预处理输出和废物 | 秤、发票、批次单、补充记录、仪表和转移单 | 日期；批次；牌号；输入/输出质量；kWh；酸种；溶液质量/浓度；水；废物质量/去向 | 按批次或仪表区间采集并与订单核对。汇总可归属记录，将电力换算为 MJ，扣除内部循环并归一化 | kg；kWh；仪表记录的 m3 | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 过程设备和直接辅助设备 | 每 1000 kg 参考流 | 校准；证书；测试；批次核对；转移单 |
+| `cp_cold_processing_records` | `cold_processing` | 中间产品、电力、辅助投入、输出和废物 | 秤、订单、路线日志、仪表、领用记录和废物记录 | 日期；批次；路线；尺寸；质量；kWh；润滑剂/磨削液/磨料质量；废物去向 | 冷拉、磨削或剥皮分别采集。按路线核对，将电力换算为 MJ，并按输出归一化 | kg；kWh | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 冷加工线及直接辅助设备 | 每 1000 kg 参考流 | 校准；路线日志；领用记录；转移单；检验 |
+| `cp_annealing_records` | `annealing` | 装炉料、燃气、电力、输出和化石源 CO2 | 秤、炉次日志、仪表、燃料分析和烟囱或碳记录 | 日期；批次；炉子；质量；温度周期；燃气及条件；燃气碳；kWh；化石源 CO2 | 每个退火批次采集；未运行时保留不适用证据。换算电力、归一化燃气、依据采集碳数据或监测计算 CO2，并归一化 | kg；m3；kWh；kg CO2 | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 炉子及直接控制、风机和搬运 | 每 1000 kg 参考流 | 校准；炉次日志；燃料证书；计算表或烟囱报告 |
+| `cp_final_conditioning_records` | `final_conditioning` | 中间产品、电力、防锈油、产品、废物和废料 | 秤、订单、仪表、领用记录、检验和转移记录 | 日期；批次；输入质量；kWh；防锈油；合格输出；废物；废料；状态；去向 | 按批次采集并核对每项钢料去向。换算电力，区分状态且不重复计量，归一化至 1,000 kg | kg；kWh | 每批或仪表区间，按月汇总 | 有代表性的连续 12 个月 | 最终作业和发运准备 | 每 1000 kg 参考流 | 校准；放行；领用记录；状态证据；质量平衡签署 |
 
 ### 计算规则
 
@@ -668,6 +734,7 @@ status: candidate
 | `calc_material_balance` | 各过程及总前景 | 钢投入 = 产品 + 共产品 + 废物 + 内部转移 + 实测库存变化；调查残差 | 输入/输出/库存质量 | 质量平衡残差 | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | 燃气退火 | 使用烟囱直接监测，或依据采集的燃气量、参考条件换算、碳含量和氧化率计算 | 燃气；条件；碳；氧化率或烟囱结果 | kg 化石源 CO2 | `worldsteel-lci-methodology-2017` |
 | `calc_multi_product_allocation` | 不可分割批次 | 已分配交换量 = 共享交换量 × 参考产品合格质量 / 批次全部产品合格总质量 | 共享交换量；合格质量 | 已分配交换量 | `worldsteel-lci-methodology-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

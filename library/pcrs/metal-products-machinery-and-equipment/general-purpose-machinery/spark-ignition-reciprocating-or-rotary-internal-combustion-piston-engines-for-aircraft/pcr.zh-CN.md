@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口验收发动机净干重 1 kg |
 | How well | 符合申报的发动机型号或型号设计、放行要求、配置、额定功率，以及燃料、润滑油、冷却和点火规范 |
 | How long or cycle | 一个完整制造和工厂放行周期；使用、维护、大修及服役寿命不属于本工厂门口功能单位 |
-| reference_flow_link | 参考流正好是申报验收配置发动机的 1 kg；所有清单量均按该质量归一化 |
+| reference_flow_link | `reference_aircraft_engine` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 飞机用火花往复式或旋转式活塞内燃机 `c2f3c29e-d5cd-4267-a518-74b0131a7914` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 制造商与型号；往复式或旋转式结构；气缸排列或转子配置；点火与燃油系统型式；冷却方式；排量；增压状态；额定功率及条件；批准的燃料和润滑油规范；所含附件；净干重方法与排除项；认证或放行依据；生产路线；场址与地理范围；报告期；工厂门口状态 |
 
 所有`必需限定信息`必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中申报；缺失时参考流定义不完整。
+
+产品及交付条件　参考流正好是申报验收配置发动机的 1 kg；所有清单量均按该质量归一化
 
 ## 4. 计量与单位规则
 
@@ -105,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入合格发动机生产的实测质量扣除退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -120,7 +122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入合格发动机生产的实测质量扣除退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -135,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经共享仪表分配后的计量电能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_utilities`
@@ -150,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放补加质量扣除未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_consumables`
@@ -165,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放质量扣除已记录的回收或退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_consumables`
@@ -183,12 +185,14 @@ sync_with: pcr.en-US.md
 
 仅记录满足申报放行状态和净干重约定的发动机。
 
+产出计量　依据合格发动机实测净干重归一化后为 1 kg。
+
 - 选定流：飞机用火花往复式或旋转式活塞内燃机 `c2f3c29e-d5cd-4267-a518-74b0131a7914`
 - 流属性/单位：Mass / kg
-- 数量规则：依据合格发动机实测净干重归一化后为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：正好 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ec-pef-method-2021`, `faa-ac-33-2b`
@@ -204,7 +208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转出过程的铝废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_wastes`
@@ -219,7 +223,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转出过程的钢废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_wastes`
@@ -234,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转出的废切削油实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manufacturing_wastes`
@@ -257,7 +261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于纳入处理的计量电能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -272,7 +276,7 @@ sync_with: pcr.en-US.md
 - 数量规则：工艺用水实测投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -287,7 +291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按申报浓度基准实测发放质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -302,7 +306,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按申报参考条件计量的体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -327,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转出的实测质量或经换算的计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -339,12 +343,14 @@ sync_with: pcr.en-US.md
 
 仅记录前景直接化石二氧化碳，不含上游供应排放。
 
+原始记录基准　每 1 kg 放行净干重。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：烟气实测排放或依据计量燃料的碳平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_treatment_records`
@@ -365,7 +371,7 @@ sync_with: pcr.en-US.md
 - 数量规则：试验供给燃料实测质量扣除未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_engine_test_records`
@@ -380,7 +386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经记录分配后的试验台计量电能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_engine_test_records`
@@ -395,7 +401,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加注油量扣除回收油和留存在申报产品状态中的油量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_engine_test_records`
@@ -417,12 +423,14 @@ sync_with: pcr.en-US.md
 
 记录试验台直接化石二氧化碳，不含燃料上游生产排放。
 
+原始记录基准　每 1 kg 放行净干重。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：排气实测质量或依据消耗化石碳的碳平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_engine_test_records`
@@ -432,12 +440,14 @@ sync_with: pcr.en-US.md
 
 记录纳入试验程序期间直接排放到空气的化石一氧化碳。
 
+原始记录基准　每 1 kg 放行净干重。
+
 - 选定流：一氧化碳（化石源） `08a91e70-3ddc-11dd-924e-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测浓度结合排气流量和试验时间积分
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_engine_test_records`
@@ -447,12 +457,14 @@ sync_with: pcr.en-US.md
 
 按申报报告约定记录实测氮氧化物。尚未确认精确天工 UUID，须明确物种约定和折算基准。
 
+原始记录基准　每 1 kg 放行净干重。
+
 - 选定流：排放至空气的氮氧化物
 - 流属性/单位：Mass / kg
 - 数量规则：实测浓度结合排气流量和试验时间积分
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行净干重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_engine_test_records`
@@ -469,16 +481,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `engine_manufacturing_and_assembly` | 铝合金与合金钢投入 | ERP 领退料、收货和物料清单 | UUID；规范；状态；供应商；批次；领用/退回质量；型号；产出质量 | 将净领用量与型号生产订单核对 | kg | 每笔；按月汇总 | 同一期间，通常至少连续 12 个月 | 所有纳入场址 | 按原子材料汇总净领用量并除以合格产出质量 | 批准物料清单；证书；秤和 ERP 核对 |
-| `cp_manufacturing_utilities` | `engine_manufacturing_and_assembly` | 电力 | 专用/共享仪表 | 仪表；读数；倍率；分配驱动量；停机；产出质量 | 专用计量或经核对的因果分配 | kWh 与 MJ | 连续/班次；按月 | 完整报告期 | 纳入作业 | 扣除非生产负荷后分配、换算、归一化 | 校准；账单；分配表；工时 |
-| `cp_manufacturing_consumables` | `engine_manufacturing_and_assembly` | 切削液与润滑油 | 采购、领用、补加、回收、退回 | UUID；配方；浓度；领用/退回/回收质量；去向；型号 | 对每项具名耗材做质量平衡 | kg | 每笔；按月 | 完整报告期 | 纳入机加工与装配 | 领用减退回和回收后归一化 | 库存核对；票据；规范；秤 |
-| `cp_manufacturing_wastes` | `engine_manufacturing_and_assembly` | 铝废料、钢废料、废切削油 | 转移联单和容器称重 | UUID；材料；污染；毛重/皮重；去向；路线；订单 | 分流称量每次转移并核对库存 | kg | 每次；按月 | 含期初期末库存的完整期间 | 纳入作业 | 转出加期末减期初库存后归一化 | 联单；秤校准；库存；接收单 |
-| `cp_surface_treatment_records` | `chemical_surface_treatment` | 能源、水、氢氧化钠、废水、CO2 | 仪表、槽液表、领料、废水和燃料记录 | 路线；读数；浓度；质量；批次；处理基准；废水；密度；气体条件；碳因子 | 逐项采集原子交换并核对平衡 | kg、m3、kWh、MJ | 批次/连续；按月 | 每个纳入处理批次 | 每条纳入处理线 | 按处理面积、批次时间或质量因果分配后归一化 | 校准；槽液记录；分析；账单；转移记录 |
-| `cp_engine_test_records` | `engine_test` | 燃料、电力、润滑油、排气 | 燃油平衡、仪表、程序、排气测量、燃料分析 | 序列号/型号；试验；时间/负荷/转速；燃料；进/退质量；电力；油；排气流量；CO/NOx/CO2；碳 | 每次试验使用校准仪器或批准碳平衡采集 | kg、kWh、MJ、m3、浓度 | 每次试验 | 所有纳入试验 | 纳入试验台与发动机 | 按型号汇总、扣除退回量、归一化 | 试验报告；校准；燃料证书；放行；计算表 |
+| `cp_bom_materials` | `engine_manufacturing_and_assembly` | 铝合金与合金钢投入 | ERP 领退料、收货和物料清单 | UUID；规范；状态；供应商；批次；领用/退回质量；型号；产出质量 | 将净领用量与型号生产订单核对。按原子材料汇总净领用量并除以合格产出质量 | kg | 每笔；按月汇总 | 同一期间，通常至少连续 12 个月 | 所有纳入场址 | 每 1 kg 参考流 | 批准物料清单；证书；秤和 ERP 核对 |
+| `cp_manufacturing_utilities` | `engine_manufacturing_and_assembly` | 电力 | 专用/共享仪表 | 仪表；读数；倍率；分配驱动量；停机；产出质量 | 专用计量或经核对的因果分配。扣除非生产负荷后分配、换算、归一化 | kWh 与 MJ | 连续/班次；按月 | 完整报告期 | 纳入作业 | 每 1 kg 参考流 | 校准；账单；分配表；工时 |
+| `cp_manufacturing_consumables` | `engine_manufacturing_and_assembly` | 切削液与润滑油 | 采购、领用、补加、回收、退回 | UUID；配方；浓度；领用/退回/回收质量；去向；型号 | 对每项具名耗材做质量平衡。领用减退回和回收后归一化 | kg | 每笔；按月 | 完整报告期 | 纳入机加工与装配 | 每 1 kg 参考流 | 库存核对；票据；规范；秤 |
+| `cp_manufacturing_wastes` | `engine_manufacturing_and_assembly` | 铝废料、钢废料、废切削油 | 转移联单和容器称重 | UUID；材料；污染；毛重/皮重；去向；路线；订单 | 分流称量每次转移并核对库存。转出加期末减期初库存后归一化 | kg | 每次；按月 | 含期初期末库存的完整期间 | 纳入作业 | 每 1 kg 参考流 | 联单；秤校准；库存；接收单 |
+| `cp_surface_treatment_records` | `chemical_surface_treatment` | 能源、水、氢氧化钠、废水、CO2 | 仪表、槽液表、领料、废水和燃料记录 | 路线；读数；浓度；质量；批次；处理基准；废水；密度；气体条件；碳因子 | 逐项采集原子交换并核对平衡。按处理面积、批次时间或质量因果分配后归一化 | kg、m3、kWh、MJ | 批次/连续；按月 | 每个纳入处理批次 | 每条纳入处理线 | 每 1 kg 参考流 | 校准；槽液记录；分析；账单；转移记录 |
+| `cp_engine_test_records` | `engine_test` | 燃料、电力、润滑油、排气 | 燃油平衡、仪表、程序、排气测量、燃料分析 | 序列号/型号；试验；时间/负荷/转速；燃料；进/退质量；电力；油；排气流量；CO/NOx/CO2；碳 | 每次试验使用校准仪器或批准碳平衡采集。按型号汇总、扣除退回量、归一化 | kg、kWh、MJ、m3、浓度 | 每次试验 | 所有纳入试验 | 纳入试验台与发动机 | 每 1 kg 参考流 | 试验报告；校准；燃料证书；放行；计算表 |
 
 ### 计算规则
 

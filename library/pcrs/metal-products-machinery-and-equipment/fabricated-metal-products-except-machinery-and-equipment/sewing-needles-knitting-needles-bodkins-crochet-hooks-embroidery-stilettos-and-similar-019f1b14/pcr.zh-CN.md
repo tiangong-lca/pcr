@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 制造现场门口 1 kg 验收合格成品。 |
 | How well | 符合产品族声明的合金、尺寸、机械状态、适用时的尖端或刃口几何、表面状态、镀层及验收准则。 |
 | How long or cycle | 仅为生产阶段参考，不主张使用寿命等效性。比较使用需要耐久性时，应在本门到门参考之外增加声明使用寿命和更换率。 |
-| reference_flow_link | 功能单位由 1 kg 验收合格的 CPC 42997 成品流实现。 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 产品族；制品设计或零件号；基体金属和合金牌号；线材、带材或板材进料形态；尺寸或规格等级；适用时的热处理状态；表面状态和镀层体系；适用时的镀层厚度；验收合格产品无水质量基准；制造地理位置；技术路线；报告期；包装纳入状态 |
 
 构建前景数据包时，必须在数据集元数据、过程注释、参考流注释、产品描述或等效字段中声明 `Required qualifiers` 所列项目。缺少必需限定信息时，参考流定义不完整。
+
+产品及交付条件　功能单位由 1 kg 验收合格的 CPC 42997 成品流实现。
 
 ## 4. 测量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 发放到覆盖制造订单的批次净质量，减去可追溯的未使用退库量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_material_inputs`
@@ -119,7 +121,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 发放到覆盖制造订单的批次净质量，减去可追溯的未使用退库量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_material_inputs`
@@ -134,7 +136,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 发放到覆盖制造订单的批次净质量，减去可追溯的未使用退库量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_material_inputs`
@@ -149,7 +151,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 发放到覆盖制造订单的批次净质量，减去可追溯的未使用退库量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_material_inputs`
@@ -164,7 +166,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 分表电量，或按设备功率和经核实运行时间分配的共用电表电量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_energy_inputs`
@@ -179,7 +181,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 期初库存加采购和领用，减期末库存、未使用退回和单独回收油
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集计算（`calculated_from_collection`）
 - Collection protocol: `cp_material_inputs`
@@ -194,7 +196,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按声明参考工况计量的燃气量，扣除可证明无关的用户
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_energy_inputs`
@@ -209,7 +211,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 分配到覆盖订单的计量或罐体衡算净工艺水输入
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_water_and_liquid_wastes`
@@ -224,7 +226,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 期初槽液库存加投加量，减期末库存和有记录转移量，再分配到覆盖订单
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集计算（`calculated_from_collection`）
 - Collection protocol: `cp_surface_chemicals`
@@ -239,7 +241,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 期初槽液库存加 30% 溶液投加量，减期末库存和有记录转移量，再分配到覆盖订单
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集计算（`calculated_from_collection`）
 - Collection protocol: `cp_surface_chemicals`
@@ -254,7 +256,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 期初锌库存加收货和投加，减期末库存、回收锌和有记录转移量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集计算（`calculated_from_collection`）
 - Collection protocol: `cp_surface_chemicals`
@@ -269,7 +271,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 期初镍库存加收货和投加，减期末库存、回收镍和有记录转移量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集计算（`calculated_from_collection`）
 - Collection protocol: `cp_surface_chemicals`
@@ -296,7 +298,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 转入最终检验的净质量，包括随后验收合格和不合格单元
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_intermediate_and_output`
@@ -313,7 +315,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量离开过程去往再利用、回收或处理的分选边角料
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_solid_wastes`
@@ -328,7 +330,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量离开过程去往再利用、回收或处理的分选黄铜边角料
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_solid_wastes`
@@ -343,7 +345,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量离开过程去往再利用、回收或处理的分选铝边角料
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_solid_wastes`
@@ -358,7 +360,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按产生状态称量离开过程的切屑，并记录水分和夹带油基准
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_solid_wastes`
@@ -373,7 +375,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量或由罐体体积和实测密度计算送往回收、处理或处置的废液
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_water_and_liquid_wastes`
@@ -388,7 +390,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量或由罐体体积和实测密度计算送往酸回收、处理或处置的废液
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_water_and_liquid_wastes`
@@ -403,7 +405,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由计量体积和实测密度换算，或直接称量送往处理的废水
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_water_and_liquid_wastes`
@@ -418,7 +420,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由计量体积和实测密度换算，或直接称量送往处理的废水
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_water_and_liquid_wastes`
@@ -435,7 +437,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 直接测量，或由采集天然气用量和另行记录且适用当地的燃烧因子计算
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集计算（`calculated_from_collection`）
 - Collection protocol: `cp_direct_air_emissions`
@@ -450,7 +452,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 烟道质量直接测量，或报告期代表性 HCl 实测浓度乘以烟气流量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集计算（`calculated_from_collection`）
 - Collection protocol: `cp_direct_air_emissions`
@@ -471,7 +473,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 接收用于最终检验的净质量，并按有记录的期初和期末在制品调整
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_intermediate_and_output`
@@ -486,7 +488,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 分表电量，或按核实设备功率和运行时间分配的共用电表电量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_energy_inputs`
@@ -508,12 +510,14 @@ sync_with: pcr.en-US.md
 
 只记录符合声明验收规范的制成品。返工品保持在前景系统内；最终废弃材料计入相应分选废料或切屑输出。
 
+产出计量　最终检验后 1 kg 验收合格成品。
+
 - Selected flow: 铁或钢制的手用缝衣针、编结针、锥子、钩针、刺绣打眼锥及类似品，未另列明的铁或钢制的安全别针及其他别针，贱金属制的用于服装、鞋类、遮阳篷、手提包、旅行用具或其他制成物品的搭扣、附有搭扣的架框、环箍搭扣、钩、眼、眼孔及类似品，贱金属制的管形铆钉或开口铆钉，贱金属制的珠子及金属装饰片 `714e90b5-8c5e-4c5b-aac5-8c156b8f20f9`
 - Flow property / unit: 质量 / kg
-- Amount rule: 最终检验后 1 kg 验收合格成品
+- Amount rule: 1 kg
 - Value mode: 固定值（`fixed_value`）
 - Specificity: 通用（`generic`）
-- Normalization basis: 每 1 kg 验收合格成品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 标识引用（`identity_reference`）
 - Sources: `un-cpc-3-0-2025`
@@ -537,17 +541,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-### 数据采集规程
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
+### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `fabrication_finishing` | 金属原料和润滑油 | 地磅单、发票、领退料记录和库存账 | product_family, order_id, material_id, alloy_grade, product_state, opening_mass, received_mass, issued_mass, returned_mass, closing_mass | 核对实物库存和订单领用，保留供应商及牌号证据。 | kg | 每次收货和订单；每月核对 | 至少连续 12 个代表性月份，短期生产则覆盖全部批次 | 服务声明产品的全部设备和仓库 | 按精确材料标识汇总净消耗并归一化到合格产品质量。 | 校准秤记录、采购文件、库存核对和未解释损失审查 |
-| `cp_energy_inputs` | `fabrication_finishing`; `inspection_dispatch` | 电力和天然气 | 公用仪表、分表日志和设备运行记录 | meter_id, start_reading, end_reading, unit, reference_temperature, reference_pressure, equipment_id, operating_time, rated_or_measured_load, product_order | 优先专用仪表；否则按核实运行时间和负荷分配并记录无关用户。 | 电力 MJ；天然气 m3 | 仪表周期或批次；每月核对 | 至少连续 12 个代表性月份，短期生产则覆盖全部批次 | 全部覆盖生产和检验设备 | 电力按 1 kWh = 3.6 MJ 换算；各能源分别归一化。 | 仪表校准、账单、分配工作表和全厂核对 |
-| `cp_surface_chemicals` | `fabrication_finishing` | 碱洗剂、酸洗酸、锌和镍 | 采购、补加、分析、带出回收和库存记录 | bath_id, chemical_identity, concentration, opening_inventory, additions, closing_inventory, recovered_mass, transfer_mass, product_order, treated_area | 建立槽体特定物料平衡，不同化学品和浓度分开。 | kg | 每次投加和换槽；每月衡算 | 完整报告期 | 每个服务覆盖产品的槽 | 净消耗等于期初加投加减期末、回收和转移，再归一化。 | 供应商规格、槽液分析、校准投加和库存记录 |
-| `cp_water_and_liquid_wastes` | `fabrication_finishing` | 工艺水和液体废物 | 水表、罐位、密度测量、联单和废水分析 | stream_id, source_operation, volume, density, mass, pH, metal_concentration, acid_or_alkali_identity, destination, date | 可行时分别计量各分流；仅用代表性实测密度换算质量。 | kg | 连续或每次排放/换槽；每月核对 | 覆盖全部排放的完整报告期 | 全部覆盖清洗、酸洗和镀覆物流 | 工艺水、废碱、废酸、镀锌和镀镍漂洗废水分开并归一化。 | 仪表校准、罐体标定、实验室报告和废物联单 |
-| `cp_solid_wastes` | `fabrication_finishing` | 金属边角料和钢切屑 | 料箱称量、皮重记录和运输联单 | waste_identity, alloy, contamination_state, gross_mass, tare_mass, net_mass, destination, date, product_order | 称量各分选废物容器并记录切屑含水或含油基准。 | kg | 每个容器或发运 | 完整报告期 | 全部覆盖成形、机加工、磨尖和磨削操作 | 按精确金属和物理状态汇总，不扣除再生信用。 | 秤具校准、分选检查和接收/回收联单 |
-| `cp_direct_air_emissions` | `fabrication_finishing` | 化石二氧化碳和氯化氢 | 燃气表、燃烧因子、烟气流量和浓度测量 | fuel_volume, reference_conditions, factor_id, stack_flow, HCl_concentration, sampling_time, control_status, production_order | 由采集燃料和适用因子计算化石 CO2；由代表性浓度和烟气流量计算 HCl 或直接测量。 | kg | 燃气按仪表周期；HCl 按许可或代表性频率 | 覆盖运行和控制系统的完整报告期 | 服务覆盖订单的燃烧设备和盐酸酸洗排气 | 仅汇总技术和减排等效时段，再归一化。 | 燃料记录、因子来源、认可烟气报告、控制日志和覆盖声明 |
-| `cp_intermediate_and_output` | `fabrication_finishing`; `inspection_dispatch` | 内部转移和合格产品 | 生产订单、在制品台账、检验和称量记录 | product_family, order_id, transfer_mass, opening_wip, closing_wip, accepted_mass, reject_mass, rework_mass, scale_id | 按产品族核对转移、合格、不合格、返工和在制品质量。 | kg | 每批或订单 | 完整报告期 | 全部覆盖生产和最终检验点 | 按在制品变动调整转移量；以合格输出为归一化分母。 | 校准秤、签字转移记录、检验处置和核对记录 |
+| `cp_material_inputs` | `fabrication_finishing` | 金属原料和润滑油 | 地磅单、发票、领退料记录和库存账 | product_family, order_id, material_id, alloy_grade, product_state, opening_mass, received_mass, issued_mass, returned_mass, closing_mass | 核对实物库存和订单领用，保留供应商及牌号证据。按精确材料标识汇总净消耗并归一化到合格产品质量。 | kg | 每次收货和订单；每月核对 | 至少连续 12 个代表性月份，短期生产则覆盖全部批次 | 服务声明产品的全部设备和仓库 | 每 1 kg 参考流 | 校准秤记录、采购文件、库存核对和未解释损失审查 |
+| `cp_energy_inputs` | `fabrication_finishing`; `inspection_dispatch` | 电力和天然气 | 公用仪表、分表日志和设备运行记录 | meter_id, start_reading, end_reading, unit, reference_temperature, reference_pressure, equipment_id, operating_time, rated_or_measured_load, product_order | 优先专用仪表；否则按核实运行时间和负荷分配并记录无关用户。电力按 1 kWh = 3.6 MJ 换算；各能源分别归一化。 | 电力 MJ；天然气 m3 | 仪表周期或批次；每月核对 | 至少连续 12 个代表性月份，短期生产则覆盖全部批次 | 全部覆盖生产和检验设备 | 每 1 kg 参考流 | 仪表校准、账单、分配工作表和全厂核对 |
+| `cp_surface_chemicals` | `fabrication_finishing` | 碱洗剂、酸洗酸、锌和镍 | 采购、补加、分析、带出回收和库存记录 | bath_id, chemical_identity, concentration, opening_inventory, additions, closing_inventory, recovered_mass, transfer_mass, product_order, treated_area | 建立槽体特定物料平衡，不同化学品和浓度分开。净消耗等于期初加投加减期末、回收和转移，再归一化。 | kg | 每次投加和换槽；每月衡算 | 完整报告期 | 每个服务覆盖产品的槽 | 每 1 kg 参考流 | 供应商规格、槽液分析、校准投加和库存记录 |
+| `cp_water_and_liquid_wastes` | `fabrication_finishing` | 工艺水和液体废物 | 水表、罐位、密度测量、联单和废水分析 | stream_id, source_operation, volume, density, mass, pH, metal_concentration, acid_or_alkali_identity, destination, date | 可行时分别计量各分流；仅用代表性实测密度换算质量。工艺水、废碱、废酸、镀锌和镀镍漂洗废水分开并归一化。 | kg | 连续或每次排放/换槽；每月核对 | 覆盖全部排放的完整报告期 | 全部覆盖清洗、酸洗和镀覆物流 | 每 1 kg 参考流 | 仪表校准、罐体标定、实验室报告和废物联单 |
+| `cp_solid_wastes` | `fabrication_finishing` | 金属边角料和钢切屑 | 料箱称量、皮重记录和运输联单 | waste_identity, alloy, contamination_state, gross_mass, tare_mass, net_mass, destination, date, product_order | 称量各分选废物容器并记录切屑含水或含油基准。按精确金属和物理状态汇总，不扣除再生信用。 | kg | 每个容器或发运 | 完整报告期 | 全部覆盖成形、机加工、磨尖和磨削操作 | 每 1 kg 参考流 | 秤具校准、分选检查和接收/回收联单 |
+| `cp_direct_air_emissions` | `fabrication_finishing` | 化石二氧化碳和氯化氢 | 燃气表、燃烧因子、烟气流量和浓度测量 | fuel_volume, reference_conditions, factor_id, stack_flow, HCl_concentration, sampling_time, control_status, production_order | 由采集燃料和适用因子计算化石 CO2；由代表性浓度和烟气流量计算 HCl 或直接测量。仅汇总技术和减排等效时段，再归一化。 | kg | 燃气按仪表周期；HCl 按许可或代表性频率 | 覆盖运行和控制系统的完整报告期 | 服务覆盖订单的燃烧设备和盐酸酸洗排气 | 每 1 kg 参考流 | 燃料记录、因子来源、认可烟气报告、控制日志和覆盖声明 |
+| `cp_intermediate_and_output` | `fabrication_finishing`; `inspection_dispatch` | 内部转移和合格产品 | 生产订单、在制品台账、检验和称量记录 | product_family, order_id, transfer_mass, opening_wip, closing_wip, accepted_mass, reject_mass, rework_mass, scale_id | 按产品族核对转移、合格、不合格、返工和在制品质量。按在制品变动调整转移量；以合格输出为归一化分母。 | kg | 每批或订单 | 完整报告期 | 全部覆盖生产和最终检验点 | 每 1 kg 参考流 | 校准秤、签字转移记录、检验处置和核对记录 |
 
 ### 计算规则
 

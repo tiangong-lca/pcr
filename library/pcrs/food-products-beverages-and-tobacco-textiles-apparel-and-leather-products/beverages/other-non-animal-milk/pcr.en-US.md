@@ -37,11 +37,11 @@ The route must identify the actual plant species and ingredient form. A flow for
 | How much | 1 kg of packaged conforming beverage at the manufacturing facility gate |
 | How well | Meets the declared plant species, recipe, solids, fortification, fermentation, sensory, microbiological-release, heat-treatment, packaging, and storage specifications |
 | How long or cycle | At factory release; shelf life and storage regime are declared qualifiers rather than a service-duration conversion |
-| reference_flow_link | One kilogram of conforming packaged other non-animal milk is the reference for normalising all included foreground exchanges |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other non-animal milk, packaged, at plant (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The route must identify the actual plant species and ingredient form. A flow for
 | Required qualifiers | plant species and plant family; raw-material form; recipe and plant-base share; dry-matter or solids basis; oil, sweetener, salt, stabiliser, enzyme, and fortification status; extraction and filtration route; fermentation organism and route when used; homogenisation; heat-treatment regime and release criterion; packaging format and net fill; ambient or refrigerated storage; geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One kilogram of conforming packaged other non-animal milk is the reference for normalising all included foreground exchanges
 
 ## 4. Measurement and Unit Rules
 
@@ -116,7 +118,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when pea is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -130,7 +132,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when chickpea is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -144,7 +146,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when lupin is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -158,7 +160,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when millet is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -172,7 +174,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when spelt is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -186,7 +188,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when quinoa is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -200,7 +202,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when cashew is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -214,7 +216,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when hazelnut is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -228,7 +230,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when walnut is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -242,7 +244,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when peanut is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -256,7 +258,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when sesame is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -270,7 +272,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when hemp is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -284,7 +286,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when tiger nut is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -298,7 +300,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: received mass when potato is used as the plant base
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -322,7 +324,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected pea seed mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -336,7 +338,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected chickpea seed mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -350,7 +352,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected lupin seed mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -364,7 +366,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected millet grain mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -378,7 +380,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected spelt grain mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -392,7 +394,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected quinoa grain mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -406,7 +408,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected cashew nut mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -420,7 +422,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected hazelnut mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -434,7 +436,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected walnut mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -448,7 +450,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected peanut mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -462,7 +464,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected sesame seed mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -476,7 +478,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected hemp seed mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -490,7 +492,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected tiger nut tuber mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -504,7 +506,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected potato tuber mass leaving receiving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -526,7 +528,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered water entering soaking vessels
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_utilities`
@@ -550,7 +552,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured drained soaking liquor not transferred into product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -572,7 +574,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered water entering wet grinding or extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_utilities`
@@ -586,7 +588,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered use or documented equipment allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -610,7 +612,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured spill, purge, or unrecovered slurry mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -632,7 +634,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered or allocated electricity for filtration, centrifugation, or decanting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -656,7 +658,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured wet mass removed by filters, decanters, or centrifuges; declare moisture and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -670,7 +672,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered or mass-balanced liquid leaving filtration as wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -692,7 +694,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered water dosed into the beverage recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -706,7 +708,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when rapeseed oil is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -720,7 +722,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when sunflower oil is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -734,7 +736,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when sucrose is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -748,7 +750,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued wet mass and declared solids when glucose syrup is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -762,7 +764,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when sodium chloride is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -776,7 +778,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when gellan gum is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -790,7 +792,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when xanthan gum is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -804,7 +806,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when sunflower lecithin is in the recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -818,7 +820,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when calcium carbonate fortification is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -832,7 +834,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued mass when tricalcium phosphate fortification is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -846,7 +848,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued active mass when vitamin B2 fortification is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -860,7 +862,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued active mass when vitamin B12 fortification is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -874,7 +876,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued active mass when vitamin D2 fortification is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_recipe`
@@ -888,7 +890,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered or allocated mixer and pump electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -912,7 +914,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured batch or purge mass not returned to saleable product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -934,7 +936,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued formulated-product and active-enzyme mass when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_enzyme_fermentation`
@@ -948,7 +950,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued formulated-product and active-enzyme mass when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_enzyme_fermentation`
@@ -962,7 +964,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued formulated-product and active-enzyme mass when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_enzyme_fermentation`
@@ -994,7 +996,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured inoculum mass for each declared species and strain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_enzyme_fermentation`
@@ -1009,7 +1011,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured inoculum mass for each declared species and strain
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_enzyme_fermentation`
@@ -1024,7 +1026,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered agitation, pumping, instrumentation, and temperature-control electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -1048,7 +1050,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured batch or purge mass rejected after fermentation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -1064,7 +1066,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured vented mass or calculated from substrate conversion for yeast-containing fermentation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_enzyme_fermentation`
@@ -1084,7 +1086,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered or equipment-allocated homogeniser electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -1116,7 +1118,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered or allocated electrical use for heating, pumps, controls, and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -1130,7 +1132,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered steam energy or mass converted using measured pressure and enthalpy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_utilities`
@@ -1144,7 +1146,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered purchased heat when not represented as steam
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_utilities`
@@ -1168,7 +1170,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured start-up, shutdown, hold, or failed-release mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -1190,7 +1192,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued bottle count multiplied by verified bottle mass when glass bottles are used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1204,7 +1206,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued bottle count multiplied by verified bottle mass when PET bottles are used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1218,7 +1220,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued carton count multiplied by verified empty-carton mass when cartons are used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1232,7 +1234,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued closure count multiplied by verified component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1246,7 +1248,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued closure count multiplied by verified component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1260,7 +1262,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued label count multiplied by verified label mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1274,7 +1276,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued label count multiplied by verified label mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1288,7 +1290,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued box count multiplied by verified box mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -1302,7 +1304,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued film roll mass minus verified return and unused stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1316,7 +1318,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered or allocated filling-line electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -1333,12 +1335,14 @@ Record this atomic exchange separately for the declared route and determine its 
 
 Record this atomic exchange separately for the declared route and determine its quantity with the row-specific amount rule below.
 
+Output measurement — fixed reference amount of conforming product released.
+
 - Selected flow: Other non-animal milk, packaged, at plant (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of conforming product released
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -1354,7 +1358,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected or broken glass-bottle mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1368,7 +1372,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected PET-bottle mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1382,7 +1386,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected carton and carton-offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1396,7 +1400,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected HDPE-closure mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1410,7 +1414,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected aluminium-closure mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1424,7 +1428,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected paper-label mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1438,7 +1442,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected polypropylene-label mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1452,7 +1456,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured rejected or damaged corrugated-box mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1466,7 +1470,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured offcut and rejected-film mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -1480,7 +1484,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured start-up, shutdown, spill, and rejected-fill product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -1502,7 +1506,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered refrigeration electricity allocated by product mass and storage time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants_storage`
@@ -1516,7 +1520,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: purchased top-up mass allocated to the represented refrigeration service
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants_storage`
@@ -1530,7 +1534,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: purchased top-up mass allocated to the represented refrigeration service
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants_storage`
@@ -1544,7 +1548,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: purchased top-up mass allocated to the represented refrigeration service
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants_storage`
@@ -1570,7 +1574,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured loss or inventory-balance loss of R717
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants_storage`
@@ -1584,7 +1588,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured loss or inventory-balance loss of R744
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants_storage`
@@ -1598,7 +1602,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured loss or inventory-balance loss of R134a
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerants_storage`
@@ -1618,7 +1622,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered cleaning and final-rinse water allocated to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1632,7 +1636,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued solution mass and active sodium hydroxide concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1646,7 +1650,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued solution mass and active nitric acid concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1660,7 +1664,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued solution mass and active peracetic acid concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1674,7 +1678,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued solution mass and active chlorine concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1688,7 +1692,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: submetered or documented allocation for CIP, compressors, pumps, boilers, and water treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -1702,7 +1706,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered lower-heating-value energy for represented boiler or heater service
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1716,7 +1720,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: invoiced or metered carrier quantity converted using supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1730,7 +1734,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: tank or invoice quantity converted using supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1744,7 +1748,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: issued quantity converted using supplier heating value for stationary or mobile facility equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1768,7 +1772,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered or mass-balanced cleaning wastewater leaving CIP and manual cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residues_wastewater`
@@ -1782,7 +1786,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured discarded caustic solution after documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1796,7 +1800,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured discarded acidic solution after documented reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1810,7 +1814,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured discarded disinfectant solution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1824,7 +1828,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured discarded sodium hypochlorite disinfectant solution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning`
@@ -1835,12 +1839,14 @@ Record this atomic exchange separately for the declared route and determine its 
 
 Record this atomic exchange separately for the declared route and determine its quantity with the row-specific amount rule below.
 
+Source basis — per 1 kg conforming packaged beverage.
+
 - Selected flow: Carbon dioxide, fossil, to air (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated from each on-site fuel record and a disclosed factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1849,12 +1855,14 @@ Record this atomic exchange separately for the declared route and determine its 
 
 Record this atomic exchange separately for the declared route and determine its quantity with the row-specific amount rule below.
 
+Source basis — per 1 kg conforming packaged beverage.
+
 - Selected flow: Nitrogen oxides, to air (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated separately for each combusted fuel
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1863,12 +1871,14 @@ Record this atomic exchange separately for the declared route and determine its 
 
 Record this atomic exchange separately for the declared route and determine its quantity with the row-specific amount rule below.
 
+Source basis — per 1 kg conforming packaged beverage.
+
 - Selected flow: Sulfur dioxide, to air (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated separately for each combusted fuel and sulfur content
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1877,12 +1887,14 @@ Record this atomic exchange separately for the declared route and determine its 
 
 Record this atomic exchange separately for the declared route and determine its quantity with the row-specific amount rule below.
 
+Source basis — per 1 kg conforming packaged beverage.
+
 - Selected flow: Carbon monoxide, to air (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated separately for each combusted fuel
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1891,12 +1903,14 @@ Record this atomic exchange separately for the declared route and determine its 
 
 Record this atomic exchange separately for the declared route and determine its quantity with the row-specific amount rule below.
 
+Source basis — per 1 kg conforming packaged beverage.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated separately for each combusted fuel
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuels_emissions`
@@ -1918,7 +1932,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered wastewater entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1940,7 +1954,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured wet sludge mass with dry-solids content and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1956,7 +1970,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: metered discharge mass with monitored concentration and load data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1970,7 +1984,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured or modelled emission from the declared treatment technology
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -1984,7 +1998,7 @@ Record this atomic exchange separately for the declared route and determine its 
 - Amount rule: measured or modelled emission from the declared treatment technology
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged beverage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -2000,21 +2014,23 @@ Record this atomic exchange separately for the declared route and determine its 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_materials_recipe` | `receive_prepare_base`; `formulate` | Plant bases and recipe ingredients | receiving, inventory, batch and recipe records | material identity; supplier; lot; received mass; issued mass; returns; moisture or active content; recipe; product output | reconcile purchase, stock, issue and batch records | kg, kg dry matter, or kg active substance | each lot and batch | representative production period | all represented lines | sum net issued mass by atomic material and recipe; normalise to released product | invoices, lot records, calibrated scales, recipe approval, stock reconciliation |
-| `cp_water_utilities` | `soak_base`; `grind_extract`; `formulate`; `heat_treat`; `cleaning_utilities` | Water, steam, and purchased heat | meters and operating logs | meter opening/closing; flow; steam pressure; temperature; condensate; heat meter; downtime | read dedicated meters or apply documented engineering allocation | kg, m3, MJ | batch or daily | representative production period | all represented utilities | subtract unrelated use and normalise by released product | meter calibration, allocation rationale, operating logs |
-| `cp_process_energy` | all foreground production processes | Process electricity | submeter and equipment records | kWh; runtime; load; line; batch; product output | submeter directly or allocate from verified equipment runtime and load | kWh | batch, shift, or daily | representative production period | all represented lines | sum by process and normalise by released product | calibrated meter or documented allocation model |
-| `cp_enzyme_fermentation` | `enzyme_treat`; `ferment` | Enzymes, cultures, controls, and fermentation gas | issue records, batch sheets, control historian | identity; species; strain; issued mass; activity; inoculum; time; temperature; pH; endpoint; reject; vent data | record each enzyme and culture separately and retain validated process controls | kg, activity unit, h, degrees C, pH, kg gas | each batch | all represented fermented batches | all fermentation equipment serving represented batches | aggregate only identical route and product variants | supplier certificate, batch record, calibrated sensors, release decision |
-| `cp_packaging` | `fill_package` | Packaging inputs and rejects | issue, count, component specification and waste records | component identity; material; count; unit mass; issued mass; returns; rejects | count components and verify unit mass or reconcile issued mass | item and kg | each packaging run | representative production period | each packaging format | calculate each component separately and normalise by net product mass | component specification, calibrated scale, line reconciliation |
+| `cp_materials_recipe` | `receive_prepare_base`; `formulate` | Plant bases and recipe ingredients | receiving, inventory, batch and recipe records | material identity; supplier; lot; received mass; issued mass; returns; moisture or active content; recipe; product output | reconcile purchase, stock, issue and batch records. sum net issued mass by atomic material and recipe; normalise to released product | kg, kg dry matter, or kg active substance | each lot and batch | representative production period | all represented lines | per 1 kg reference flow | invoices, lot records, calibrated scales, recipe approval, stock reconciliation |
+| `cp_water_utilities` | `soak_base`; `grind_extract`; `formulate`; `heat_treat`; `cleaning_utilities` | Water, steam, and purchased heat | meters and operating logs | meter opening/closing; flow; steam pressure; temperature; condensate; heat meter; downtime | read dedicated meters or apply documented engineering allocation. subtract unrelated use and normalise by released product | kg, m3, MJ | batch or daily | representative production period | all represented utilities | per 1 kg reference flow | meter calibration, allocation rationale, operating logs |
+| `cp_process_energy` | all foreground production processes | Process electricity | submeter and equipment records | kWh; runtime; load; line; batch; product output | submeter directly or allocate from verified equipment runtime and load. sum by process and normalise by released product | kWh | batch, shift, or daily | representative production period | all represented lines | per 1 kg reference flow | calibrated meter or documented allocation model |
+| `cp_enzyme_fermentation` | `enzyme_treat`; `ferment` | Enzymes, cultures, controls, and fermentation gas | issue records, batch sheets, control historian | identity; species; strain; issued mass; activity; inoculum; time; temperature; pH; endpoint; reject; vent data | record each enzyme and culture separately and retain validated process controls. aggregate only identical route and product variants | kg, activity unit, h, degrees C, pH, kg gas | each batch | all represented fermented batches | all fermentation equipment serving represented batches | per 1 kg reference flow | supplier certificate, batch record, calibrated sensors, release decision |
+| `cp_packaging` | `fill_package` | Packaging inputs and rejects | issue, count, component specification and waste records | component identity; material; count; unit mass; issued mass; returns; rejects | count components and verify unit mass or reconcile issued mass. calculate each component separately and normalise by net product mass | item and kg | each packaging run | representative production period | each packaging format | per 1 kg reference flow | component specification, calibrated scale, line reconciliation |
 | `cp_product_release` | `fill_package` | Reference product and product loss | batch, tank, filler and release records | tank mass or volume; density; filled count; net fill; rejects; release status | reconcile treated product, packaged output, retained stock, and loss | kg | each batch and filling run | representative production period | all represented products | include only conforming released mass in denominator | calibrated tank/filler records, density record, release certificate |
-| `cp_residues_wastewater` | all production processes | Residues, rejects, product loss, and wastewater | waste tickets, container weights, meters and mass balance | stream identity; wet mass; dry solids; volume; density; destination; treatment | measure each stream separately; prohibit mixed residual labels | kg, kg dry matter, or m3 | batch, shift, or shipment | representative production period | all represented lines | subtract tare; convert volume with measured density; normalise to released product | scale tickets, meter records, analytical certificate, destination evidence |
-| `cp_cleaning` | `cleaning_utilities` | Cleaning water and chemicals | CIP historian, issue and concentration records | cycle; circuit; water; chemical identity; solution mass; active concentration; temperature; time; conductivity; pH; reuse; discard | collect by chemical and cleaning circuit | kg, m3, degrees C, min, pH | each cleaning cycle | representative production period | all product-contact circuits | allocate only when dedicated data are unavailable and disclose driver | calibrated sensors, chemical certificates, sanitation verification |
-| `cp_fuels_emissions` | `cleaning_utilities` | Each fuel and direct combustion emission | fuel meters, invoices, composition and stack records | carrier; quantity; heating value; carbon and sulfur content; stack concentration; flow; runtime | record each fuel separately; calculate each emission with disclosed factor when not measured | MJ and kg | monthly or operating period | representative production period | all on-site combustion sources | allocate by metered useful service or documented operating driver | supplier certificate, calibrated meter, stack test, factor reference |
-| `cp_refrigerants_storage` | `cold_store` | Refrigeration electricity and each refrigerant | electricity meters, charge, purchase, service and leak records | kWh; refrigerant identity; charge; top-up; recovery; disposal; storage mass; duration | inventory balance by refrigerant and allocate electricity by mass-time or measured load | kWh, kg, kg-day | monthly and each service event | representative production period | all cold stores serving product | calculate loss separately for R717, R744, and R134a | service log, purchase/recovery tickets, leak inspection, meter record |
-| `cp_wastewater_treatment` | `treat_wastewater` | Influent, effluent, sludge, methane, and nitrous oxide | meters, laboratory results, sludge tickets and treatment logs | flow; pH; temperature; COD or TOC; nitrogen; phosphorus; solids; sludge mass and dry solids; gas | monitor at relevant inlet, treatment, discharge, and sludge-removal points | kg, m3, mg/L, kg dry matter | continuous flow plus sampling frequency justified by permit and variability | representative production period | on-site treatment system | calculate loads as flow times concentration; normalise to released product | calibrated meters, accredited tests, permit reports, sludge destination records |
+| `cp_residues_wastewater` | all production processes | Residues, rejects, product loss, and wastewater | waste tickets, container weights, meters and mass balance | stream identity; wet mass; dry solids; volume; density; destination; treatment | measure each stream separately; prohibit mixed residual labels. subtract tare; convert volume with measured density; normalise to released product | kg, kg dry matter, or m3 | batch, shift, or shipment | representative production period | all represented lines | per 1 kg reference flow | scale tickets, meter records, analytical certificate, destination evidence |
+| `cp_cleaning` | `cleaning_utilities` | Cleaning water and chemicals | CIP historian, issue and concentration records | cycle; circuit; water; chemical identity; solution mass; active concentration; temperature; time; conductivity; pH; reuse; discard | collect by chemical and cleaning circuit. allocate only when dedicated data are unavailable and disclose driver | kg, m3, degrees C, min, pH | each cleaning cycle | representative production period | all product-contact circuits | per 1 kg reference flow | calibrated sensors, chemical certificates, sanitation verification |
+| `cp_fuels_emissions` | `cleaning_utilities` | Each fuel and direct combustion emission | fuel meters, invoices, composition and stack records | carrier; quantity; heating value; carbon and sulfur content; stack concentration; flow; runtime | record each fuel separately; calculate each emission with disclosed factor when not measured. allocate by metered useful service or documented operating driver | MJ and kg | monthly or operating period | representative production period | all on-site combustion sources | per 1 kg reference flow | supplier certificate, calibrated meter, stack test, factor reference |
+| `cp_refrigerants_storage` | `cold_store` | Refrigeration electricity and each refrigerant | electricity meters, charge, purchase, service and leak records | kWh; refrigerant identity; charge; top-up; recovery; disposal; storage mass; duration | inventory balance by refrigerant and allocate electricity by mass-time or measured load. calculate loss separately for R717, R744, and R134a | kWh, kg, kg-day | monthly and each service event | representative production period | all cold stores serving product | per 1 kg reference flow | service log, purchase/recovery tickets, leak inspection, meter record |
+| `cp_wastewater_treatment` | `treat_wastewater` | Influent, effluent, sludge, methane, and nitrous oxide | meters, laboratory results, sludge tickets and treatment logs | flow; pH; temperature; COD or TOC; nitrogen; phosphorus; solids; sludge mass and dry solids; gas | monitor at relevant inlet, treatment, discharge, and sludge-removal points. calculate loads as flow times concentration; normalise to released product | kg, m3, mg/L, kg dry matter | continuous flow plus sampling frequency justified by permit and variability | representative production period | on-site treatment system | per 1 kg reference flow | calibrated meters, accredited tests, permit reports, sludge destination records |
 
 ### Calculation Rules
 

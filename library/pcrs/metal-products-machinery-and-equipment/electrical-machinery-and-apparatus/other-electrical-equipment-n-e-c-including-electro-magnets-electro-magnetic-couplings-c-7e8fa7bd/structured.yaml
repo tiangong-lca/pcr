@@ -138,7 +138,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -158,7 +158,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -178,7 +178,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -198,7 +198,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -226,7 +226,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -246,7 +246,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -272,7 +272,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -292,7 +292,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -320,7 +320,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -346,7 +346,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -366,7 +366,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -386,7 +386,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -412,7 +412,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -438,7 +438,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -456,13 +456,13 @@ process_inventory:
           name: "Finished other electrical equipment n.e.c."
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only accepted equipment conforming to the declared configuration and factory acceptance criteria. Rejects and rework-in-progress shall not enter the reference-product mass."
+          description: "Record only accepted equipment conforming to the declared configuration and factory acceptance criteria. Rejects and rework-in-progress shall not enter the reference-product mass. Output measurement — measured net mass of accepted finished equipment released at the factory gate."
           amount:
-            expression: "measured net mass of accepted finished equipment released at the factory gate"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg accepted finished equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -495,48 +495,48 @@ dataset_production:
       flow_role: "electrical steel, magnet wire, industrial oxygen, electricity, steel scrap, copper scrap"
       record_type: "batch issue, meter, cylinder, invoice, and waste-transfer records"
       raw_fields: "product_model; batch_id; accepted_product_mass_kg; electrical_steel_kg; magnet_wire_kg; oxygen_m3; oxygen_reference_conditions; electricity_kwh; steel_scrap_kg; copper_scrap_kg; material_state; destination"
-      collection_method: "reconcile calibrated scales and meters, material issues and returns, and waste transfer tickets to the same production batches"
+      collection_method: "reconcile calibrated scales and meters, material issues and returns, and waste transfer tickets to the same production batches. sum attributable records, convert electricity to MJ, and divide by accepted net product mass"
       unit: "kg; m3; kWh"
       frequency: "each batch with monthly reconciliation"
       temporal_coverage: "at least 12 representative months or the full campaign for campaign production"
       site_scope: "every included fabrication and winding site"
-      aggregation_rule: "sum attributable records, convert electricity to MJ, and divide by accepted net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; invoices; issue and return records; batch genealogy; waste transfer tickets"
     - protocol_id: cp_electronic_assembly_batch
       process_id: "electronic_assembly"
       flow_role: "printed wire board, electricity, printed-board scrap"
       record_type: "batch issue, submeter, reject, and waste-transfer records"
       raw_fields: "product_model; batch_id; accepted_product_mass_kg; board_mass_kg; board_state; electricity_kwh; board_scrap_kg; destination"
-      collection_method: "reconcile board issues, returns, rejects, submeter readings, and waste transfers to accepted units"
+      collection_method: "reconcile board issues, returns, rejects, submeter readings, and waste transfers to accepted units. sum attributable records, convert electricity to MJ, and divide by accepted net product mass"
       unit: "kg; kWh"
       frequency: "each batch with monthly reconciliation"
       temporal_coverage: "at least 12 representative months or the full campaign"
       site_scope: "every included electronic-assembly site"
-      aggregation_rule: "sum attributable records, convert electricity to MJ, and divide by accepted net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and meter calibration; bill of materials; reject logs; waste transfer tickets"
     - protocol_id: cp_cleaning_batch
       process_id: "aqueous_cleaning_surface_prep"
       flow_role: "process water, sodium hydroxide, electricity, metal-bearing wastewater"
       record_type: "meter, tank-balance, chemical issue, analysis, and waste-transfer records"
       raw_fields: "product_model; batch_id; accepted_product_mass_kg; water_kg; sodium_hydroxide_solution_kg; sodium_hydroxide_mass_fraction; electricity_kwh; wastewater_kg_or_m3; density; pH; dissolved_metals; suspended_metals; treatment_state; destination"
-      collection_method: "reconcile calibrated meters and tank balances with chemical issues, laboratory analyses, and wastewater transfer records"
+      collection_method: "reconcile calibrated meters and tank balances with chemical issues, laboratory analyses, and wastewater transfer records. calculate contained sodium hydroxide, convert electricity to MJ and wastewater volume to mass only with recorded density, then divide by accepted net product mass"
       unit: "kg; kWh; mass fraction"
       frequency: "each batch or bath event with monthly reconciliation"
       temporal_coverage: "at least 12 representative months or the full campaign"
       site_scope: "every included cleaning and surface-preparation site"
-      aggregation_rule: "calculate contained sodium hydroxide, convert electricity to MJ and wastewater volume to mass only with recorded density, then divide by accepted net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrations; supplier concentration certificate; bath logs; laboratory reports; transfer tickets"
     - protocol_id: cp_final_assembly_batch
       process_id: "final_assembly_test"
       flow_role: "final electricity and accepted finished equipment"
       record_type: "submeter, production release, weighing, test, and rework records"
       raw_fields: "product_model; configuration_revision; batch_id; accepted_units; accepted_net_mass_kg; rejected_mass_kg; rework_status; electricity_kwh; test_specification; test_result; packaging_condition"
-      collection_method: "reconcile calibrated product scales and process submeters with release and acceptance-test records"
+      collection_method: "reconcile calibrated product scales and process submeters with release and acceptance-test records. convert electricity to MJ, exclude unresolved rejects and rework-in-progress, and normalize all included process totals to accepted net mass"
       unit: "kg; kWh"
       frequency: "each released batch with monthly reconciliation"
       temporal_coverage: "at least 12 representative months or the full campaign"
       site_scope: "every final-assembly and acceptance-test site"
-      aggregation_rule: "convert electricity to MJ, exclude unresolved rejects and rework-in-progress, and normalize all included process totals to accepted net mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and meter calibration; release records; test reports; configuration-controlled bill of materials"
   calculation_rules:
     - id: calc_reference_normalization
@@ -661,7 +661,7 @@ data_sources:
     used_for: "Functional-unit framing, foreground input/output collection, data quality, process boundary, and allocation hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4b3e99e38476b8baf83bce6442e45c3b307f2b3b19a823059847a60e072cbc29"
+  source_sha256: "sha256:6fb8cb7a8b5821c9e53d46c320e90608f413b3f4c4985a0199e3bda53b870353"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_6617"
@@ -712,16 +712,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22738"
+    - unit_id: "normative_22575"
       family: "allocation"
       span:
         start:
-          offset: 22738
-          line: 339
+          offset: 22575
+          line: 341
           column: 1
         end:
-          offset: 23878
-          line: 347
+          offset: 23715
+          line: 349
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | multifunctional foreground operations | Avoid allocation by subdividing independently metered operations and assigning material, energy, waste, and emission records to the declared equipment family. If subdivision is not practicable, assess system expansion before applying allocation. | `eu-jrc-pef-methods-2022` |\n| `allocation_physical_then_other` | residual shared burdens | After documented subdivision and system-expansion attempts, allocate remaining shared burdens using a causal physical relationship such as machine time, energy demand, or mass. Use another relationship only when no relevant physical relation exists, and disclose the rationale and sensitivity. | `eu-jrc-pef-methods-2022` |\n| `allocation_scrap_outputs` | steel, copper, and printed-board scrap | Report measured scrap as waste crossing the foreground boundary. Do not subtract an avoided burden from the foreground inventory; any recycling credit or burden belongs to an explicitly declared downstream model. |  |\n\n"
       headings:
@@ -740,12 +740,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22738
-              line: 339
+              offset: 22575
+              line: 341
               column: 1
             end:
-              offset: 22778
-              line: 339
+              offset: 22615
+              line: 341
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -760,16 +760,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31204"
+    - unit_id: "normative_31283"
       family: "validation"
       span:
         start:
-          offset: 31204
-          line: 379
+          offset: 31283
+          line: 383
           column: 1
         end:
-          offset: 33459
-          line: 392
+          offset: 33538
+          line: 396
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Fail validation if the declared equipment type, model or family, rated function, configuration revision, net-mass method, manufacturing route, site, reporting period, test criteria, or factory-gate condition is missing. | `un-cpc-3-0-2025` |\n| `validate_route_inventory` | process map and inventory | Require final assembly and acceptance testing. For every conditional route marked applicable, require its detailed atomic input and output records; for every route marked not applicable, require evidence of absence or an outsourced upstream dataset. |  |\n| `validate_uuid_semantics` | UUID-bearing rows | Confirm public state code 100, exact English and Chinese baseName, flow type, classification, property, unit group, and reference unit. Reject proxies, lower-ranked duplicate identities, and unverified UUIDs. |  |\n| `validate_reference_balance` | accepted product and normalization | Require accepted finished-equipment mass greater than zero, exclude rejects and rework-in-progress, and verify every normalized amount uses the same accepted net-mass denominator. |  |\n| `validate_energy_overlap` | electricity rows | Verify submeter boundaries do not overlap between fabrication, electronic assembly, cleaning, and final assembly. Reconcile process totals to the site meter and explain residual shared electricity. |  |\n| `validate_material_waste_balance` | material-bearing processes | Check issued material against accepted incorporated mass, returns, wastes, direct emissions, and inventory change. Flag unexplained residuals and inconsistent bare/populated board or insulated-wire states. | `eu-jrc-pef-methods-2022` |\n| `validate_unresolved_identities` | UUID-empty rows | Keep `finished_equipment` and `metal_bearing_cleaning_wastewater` UUIDs empty until an exact state-100 identity is directly verified; do not substitute a narrower finished product or generic wastewater. |  |\n| `validate_comparison_limits` | downstream use | Reject comparative assertions between unlike equipment functions, rated performances, configurations, or service lives under this mass-based factory-gate rule. |  |\n\n"
       headings:
@@ -788,12 +788,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31204
-              line: 379
+              offset: 31283
+              line: 383
               column: 1
             end:
-              offset: 31226
-              line: 379
+              offset: 31305
+              line: 383
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -864,145 +864,145 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_22738"
+      unit_id: "normative_22575"
       source_span:
         start:
-          offset: 22851
-          line: 343
+          offset: 22688
+          line: 345
           column: 1
         end:
-          offset: 23199
-          line: 343
+          offset: 23036
+          line: 345
           column: 349
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_other"
       identity_kind: "explicit"
-      unit_id: "normative_22738"
+      unit_id: "normative_22575"
       source_span:
         start:
-          offset: 23200
-          line: 344
+          offset: 23037
+          line: 346
           column: 1
         end:
-          offset: 23586
-          line: 344
+          offset: 23423
+          line: 346
           column: 387
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_22738"
+      unit_id: "normative_22575"
       source_span:
         start:
-          offset: 23587
-          line: 345
+          offset: 23424
+          line: 347
           column: 1
         end:
-          offset: 23876
-          line: 345
+          offset: 23713
+          line: 347
           column: 290
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 31299
-          line: 383
+          offset: 31378
+          line: 387
           column: 1
         end:
-          offset: 31591
-          line: 383
+          offset: 31670
+          line: 387
           column: 293
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 31592
-          line: 384
+          offset: 31671
+          line: 388
           column: 1
         end:
-          offset: 31905
-          line: 384
+          offset: 31984
+          line: 388
           column: 314
     - pointer: "/validation_rules/2"
       rule_id: "validate_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 31906
-          line: 385
+          offset: 31985
+          line: 389
           column: 1
         end:
-          offset: 32169
-          line: 385
+          offset: 32248
+          line: 389
           column: 264
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 32170
-          line: 386
+          offset: 32249
+          line: 390
           column: 1
         end:
-          offset: 32424
-          line: 386
+          offset: 32503
+          line: 390
           column: 255
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_overlap"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 32425
-          line: 387
+          offset: 32504
+          line: 391
           column: 1
         end:
-          offset: 32676
-          line: 387
+          offset: 32755
+          line: 391
           column: 252
     - pointer: "/validation_rules/5"
       rule_id: "validate_material_waste_balance"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 32677
-          line: 388
+          offset: 32756
+          line: 392
           column: 1
         end:
-          offset: 32979
-          line: 388
+          offset: 33058
+          line: 392
           column: 303
     - pointer: "/validation_rules/6"
       rule_id: "validate_unresolved_identities"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 32980
-          line: 389
+          offset: 33059
+          line: 393
           column: 1
         end:
-          offset: 33242
-          line: 389
+          offset: 33321
+          line: 393
           column: 263
     - pointer: "/validation_rules/7"
       rule_id: "validate_comparison_limits"
       identity_kind: "explicit"
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 33243
-          line: 390
+          offset: 33322
+          line: 394
           column: 1
         end:
-          offset: 33457
-          line: 390
+          offset: 33536
+          line: 394
           column: 215
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1031,27 +1031,27 @@ normative_context:
           column: 277
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22738"
+      unit_id: "normative_22575"
       source_span:
         start:
-          offset: 22738
-          line: 339
+          offset: 22575
+          line: 341
           column: 1
         end:
-          offset: 22778
-          line: 339
+          offset: 22615
+          line: 341
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31204"
+      unit_id: "normative_31283"
       source_span:
         start:
-          offset: 31204
-          line: 379
+          offset: 31283
+          line: 383
           column: 1
         end:
-          offset: 31226
-          line: 379
+          offset: 31305
+          line: 383
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1060,5 +1060,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4b3e99e38476b8baf83bce6442e45c3b307f2b3b19a823059847a60e072cbc29"
-  generated_content_sha256: "sha256:5176fa60767379fde504543ee60b01d1bdd549ac172da0149546fd91c29a3d7b"
+    sha256: "sha256:6fb8cb7a8b5821c9e53d46c320e90608f413b3f4c4985a0199e3bda53b870353"
+  generated_content_sha256: "sha256:0da17f07a01fbb08442206f3cb79a44acdfaeebc446d69ff9901d3f33424fce5"

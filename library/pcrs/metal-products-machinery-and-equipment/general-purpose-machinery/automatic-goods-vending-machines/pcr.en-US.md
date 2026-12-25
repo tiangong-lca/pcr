@@ -33,11 +33,11 @@ The PCR excludes machines that dispense only cash, tickets or services; automate
 | How much | One accepted finished machine of the declared model |
 | How well | Meets the manufacturer's declared vendible capacity, dispensing reliability, electrical safety, temperature function where applicable, and final acceptance criteria |
 | How long or cycle | One machine with a declared design service life; this declaration describes function and durability, while this PCR quantifies factory-gate production only |
-| reference_flow_link | Output row `finished_vending_machine` from process `machine_assembly_testing_packaging` |
+| reference_flow_link | `finished_vending_machine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured net mass in kg of one accepted finished machine, excluding dispatch packaging |
+| Reference amount | M |
 | Reference product flow | Automatic goods vending machines `0b858929-f07a-4c83-b3f7-fa69f1fa8e0d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The PCR excludes machines that dispense only cash, tickets or services; automate
 | Required qualifiers | model identifier; manufacturing geography and reference year; net machine mass; cabinet and dispensing configuration; packaged-goods type; vendible capacity; payment or authorization technology; ambient, heated, refrigerated or combination configuration; compartment temperatures; rated voltage and frequency; measured acceptance-test energy; refrigerant species and factory charge when applicable; design service life; dispatch packaging; allocation method |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Output row `finished_vending_machine` from process `machine_assembly_testing_packaging`
+
+Quantity basis — Measured net mass in kg of one accepted finished machine, excluding dispatch packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -54,6 +58,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `batch_to_machine` | batch production records | Mass, energy or item count as recorded | kg, MJ or item | Use model-specific batches. Divide batch totals only by accepted machines of the same declared model and retain rejected-unit and work-in-progress reconciliation. |
 | `electricity_conversion` | assembly and acceptance-test electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the meter reading in kWh and convert to MJ with 1 kWh = 3.6 MJ; state voltage, grid geography and meter boundary. |
 | `refrigerant_species_mass` | refrigerant charge and charging loss | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep each refrigerant species in a separate row. Reconcile purchased, returned, recovered, inventory-change, installed-charge and measured-release masses; never report a combined refrigerant amount. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -100,7 +105,7 @@ Record the mass of the purchased cabinet-and-frame assembly crossing into final 
 - Amount rule: measured received mass attributable to accepted machines of the declared model
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -115,7 +120,7 @@ Record one purchased condensing-unit assembly only for a refrigerated or combina
 - Amount rule: measured received mass when an integral condensing unit is installed; otherwise document not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted refrigerated or combination machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -130,7 +135,7 @@ Record the mass of the declared electric motor installed for dispensing or fan d
 - Amount rule: summed installed mass of electric motors in the accepted machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -145,7 +150,7 @@ Record the installed mass of the main printed wiring board; declare populated or
 - Amount rule: summed installed board mass in the accepted machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -160,7 +165,7 @@ Record an assembled LCD module only when the declared model contains this displa
 - Amount rule: measured installed mass when an LCD module is fitted; otherwise document not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -175,7 +180,7 @@ Record the model-specific spiral, conveyor, locker or other single dispensing-me
 - Amount rule: measured installed assembly mass in the accepted machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -190,7 +195,7 @@ Record the single embedded payment or authorization module installed in the decl
 - Amount rule: measured installed module mass in the accepted machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -205,7 +210,7 @@ Record electricity metered for final assembly, firmware loading and factory acce
 - Amount rule: metered kWh attributable to the model-specific batch multiplied by 3.6 MJ/kWh and divided by accepted machines
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_and_test_records`
@@ -220,7 +225,7 @@ Record water only when it crosses the foreground boundary for machine or test-fi
 - Amount rule: measured delivered water attributable to the model-specific batch; otherwise document not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -235,7 +240,7 @@ Record only when the accepted machine is charged with R404A; do not combine with
 - Amount rule: cylinder-mass decrease attributable to accepted R404A machines, reconciled to installed charge, recovery and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted R404A machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_mass_balance`
@@ -250,7 +255,7 @@ Record only when the accepted machine is charged with R134a; do not combine with
 - Amount rule: cylinder-mass decrease attributable to accepted R134a machines, reconciled to installed charge, recovery and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted R134a machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_mass_balance`
@@ -265,7 +270,7 @@ Record propane only when refrigerant-grade R290 is charged; retain purity and sa
 - Amount rule: cylinder-mass decrease attributable to accepted R290 machines, reconciled to installed charge, recovery and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted R290 machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_mass_balance`
@@ -280,7 +285,7 @@ Record a EURO wooden pallet only when supplied with the machine; state whether i
 - Amount rule: measured pallet mass multiplied by the attributable pallet fraction per packed machine; otherwise document not applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packed machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -295,7 +300,7 @@ Record the mass of formed corrugated-board boxes supplied with the packed machin
 - Amount rule: measured corrugated-box mass attributable to one accepted packed machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packed machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_mass`
@@ -317,12 +322,14 @@ No elementary flow enters the final assembly process.
 
 Record the accepted complete machine at net mass before dispatch packaging.
 
+Output measurement — measured net mass of one accepted finished machine.
+
 - Selected flow: Automatic goods vending machines `0b858929-f07a-4c83-b3f7-fa69f1fa8e0d`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of one accepted finished machine
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_machine_acceptance`
@@ -339,7 +346,7 @@ Record wastewater sent to on-site or off-site treatment only when process water 
 - Amount rule: measured wastewater mass attributable to the model-specific batch; otherwise document not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted finished machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -356,7 +363,7 @@ Record a direct R404A release only for the R404A route; the elementary-flow UUID
 - Amount rule: positive unaccounted R404A mass from the species-specific charging balance after excluding captured material; otherwise document not applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted R404A machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_mass_balance`
@@ -371,7 +378,7 @@ Record a direct HFC-134a release only for the R134a route. TianGong provides no 
 - Amount rule: positive unaccounted R134a mass from the species-specific charging balance after excluding captured material; otherwise document not applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted R134a machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_mass_balance`
@@ -386,7 +393,7 @@ Record a direct propane release only for the R290 route; the elementary-flow UUI
 - Amount rule: positive unaccounted propane mass from the species-specific charging balance after excluding captured material; otherwise document not applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted R290 machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_mass_balance`
@@ -407,11 +414,12 @@ Record a direct propane release only for the R290 route; the elementary-flow UUI
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_and_packaging_mass` | `machine_assembly_testing_packaging` | purchased components and dispatch packaging | bill of material, receipt, scale record | model_id; component_id; flow_name; supplier; supply_state; quantity; unit_mass; total_mass; pallet_share; reuse_state | Reconcile approved bill of material to receipts and weigh representative components or packed units | kg and item | each model revision; reconcile monthly | current model revision and reporting year | final assembly site and declared suppliers | Sum identical-flow masses for accepted model units; keep different component identities separate | calibrated-scale record, supplier specification, receipt and revision-controlled bill of material |
-| `cp_utility_and_test_records` | `machine_assembly_testing_packaging` | assembly and test electricity | submeter and test log | meter_id; start_kWh; end_kWh; model_id; accepted_units; rejected_units; test_mode; voltage; timestamp | Read dedicated meter or allocate a shared meter by logged machine-specific cycle time | kWh | each production batch | representative production period, normally at least 12 consecutive months | final assembly and acceptance-test boundary | Subtract verified non-production loads, convert kWh to MJ and divide by accepted model units | meter calibration, time log, production order and reconciliation |
-| `cp_water_balance` | `machine_assembly_testing_packaging` | process water and wastewater | meter, invoice and discharge record | inlet_mass_or_volume; wastewater_mass_or_volume; density; batch_id; model_id; treatment_destination; composition | Meter process-only water and wastewater or reconcile calibrated tank/weight records; keep sanitary water outside the boundary | kg, with measured density for volume conversion | each batch or monthly | same period as production inventory | final assembly and test-fixture cleaning boundary | Attribute only assembly or test-fixture cleaning records to the model-specific batch | meter calibration, invoices, sampling results and discharge manifest |
-| `cp_refrigerant_mass_balance` | `machine_assembly_testing_packaging` | refrigerant charge and release | cylinder scale, charge station and recovery log | species; cylinder_open_mass; cylinder_close_mass; purchased_mass; returned_mass; recovered_mass; inventory_change; accepted_installed_charge; rejected_unit_charge; captured_loss; measured_release | Perform a closed mass balance separately for R404A, R134a and propane R290 using calibrated scales and charge-station records | kg | each cylinder and production batch | same period as refrigerated-model production | final refrigerant charging and recovery boundary | Reconcile each species; assign installed charge to accepted units and positive uncaptured imbalance to the matching elementary-emission row | scale calibration, cylinder IDs, machine serial numbers, leak check and recovery record |
+| `cp_component_and_packaging_mass` | `machine_assembly_testing_packaging` | purchased components and dispatch packaging | bill of material, receipt, scale record | model_id; component_id; flow_name; supplier; supply_state; quantity; unit_mass; total_mass; pallet_share; reuse_state | Reconcile approved bill of material to receipts and weigh representative components or packed units. Sum identical-flow masses for accepted model units; keep different component identities separate | kg and item | each model revision; reconcile monthly | current model revision and reporting year | final assembly site and declared suppliers | per reference flow | calibrated-scale record, supplier specification, receipt and revision-controlled bill of material |
+| `cp_utility_and_test_records` | `machine_assembly_testing_packaging` | assembly and test electricity | submeter and test log | meter_id; start_kWh; end_kWh; model_id; accepted_units; rejected_units; test_mode; voltage; timestamp | Read dedicated meter or allocate a shared meter by logged machine-specific cycle time. Subtract verified non-production loads, convert kWh to MJ and divide by accepted model units | kWh | each production batch | representative production period, normally at least 12 consecutive months | final assembly and acceptance-test boundary | per reference flow | meter calibration, time log, production order and reconciliation |
+| `cp_water_balance` | `machine_assembly_testing_packaging` | process water and wastewater | meter, invoice and discharge record | inlet_mass_or_volume; wastewater_mass_or_volume; density; batch_id; model_id; treatment_destination; composition | Meter process-only water and wastewater or reconcile calibrated tank/weight records; keep sanitary water outside the boundary. Attribute only assembly or test-fixture cleaning records to the model-specific batch | kg, with measured density for volume conversion | each batch or monthly | same period as production inventory | final assembly and test-fixture cleaning boundary | per reference flow | meter calibration, invoices, sampling results and discharge manifest |
+| `cp_refrigerant_mass_balance` | `machine_assembly_testing_packaging` | refrigerant charge and release | cylinder scale, charge station and recovery log | species; cylinder_open_mass; cylinder_close_mass; purchased_mass; returned_mass; recovered_mass; inventory_change; accepted_installed_charge; rejected_unit_charge; captured_loss; measured_release | Perform a closed mass balance separately for R404A, R134a and propane R290 using calibrated scales and charge-station records. Reconcile each species; assign installed charge to accepted units and positive uncaptured imbalance to the matching elementary-emission row | kg | each cylinder and production batch | same period as refrigerated-model production | final refrigerant charging and recovery boundary | per reference flow | scale calibration, cylinder IDs, machine serial numbers, leak check and recovery record |
 | `cp_finished_machine_acceptance` | `machine_assembly_testing_packaging` | accepted reference product | scale, serial-number and acceptance record | model_id; serial_number; net_mass; packaged_mass; vendible_capacity; configuration; temperature_class; voltage; frequency; test_energy; refrigerant; charge; acceptance_result | Weigh each unit or a justified model sample and link acceptance results to the production order | kg and declared performance units | each accepted unit or statistically controlled lot | current model revision and reporting year | final assembly and acceptance-test boundary | Average net mass only within one materially unchanged model; reference amount is the declared model value | calibrated scale, acceptance checklist, safety test and model specification |
+| `cp_accepted_unit_mass` | `machine_assembly_testing_packaging` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or other verified net mass records for the accepted machine. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -421,6 +429,7 @@ Record a direct propane release only for the R290 route; the elementary-flow UUI
 | `calc_electricity_mj` | `assembly_electricity` | electricity_MJ = net metered kWh × 3.6 / accepted machines of the same model | start and end kWh; excluded loads; accepted model units | MJ per accepted finished machine |  |
 | `calc_refrigerant_charge_and_loss` | refrigerant input and species-specific charging-loss rows | net refrigerant used = opening inventory + purchases - closing inventory - returns; uncaptured loss = net used - accepted installed charge - rejected-unit charge - recovered or captured mass. Investigate negative or materially unbalanced results. | species-specific cylinder, inventory, installed-charge, recovery and release records | installed charge and uncaptured loss in kg per accepted machine | `eu-2019-2024-direct-sales-refrigeration` |
 | `calc_reference_mass_reconciliation` | reference output and packaging | packaged mass check = net machine mass + wooden pallet share + corrugated-board boxes + any separately declared packaging; unexplained difference requires correction or disclosure | net and packaged scale records; each packaging row | reconciled reference mass and packaging disclosure |  |
+| `calc_accepted_unit` | Declared functional unit | Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

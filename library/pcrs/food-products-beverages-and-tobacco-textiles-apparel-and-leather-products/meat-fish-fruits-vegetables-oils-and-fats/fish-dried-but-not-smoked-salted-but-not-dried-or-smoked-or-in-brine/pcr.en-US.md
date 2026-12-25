@@ -33,11 +33,11 @@ The PCR excludes smoked and smoke-dried fish, edible fish meal, fish offal sold 
 | How much | 1 kg net mass of conforming product, excluding packaging |
 | How well | Meets the declared species, product form, preservation route, food-safety plan, quality specification, packaging, and storage regime |
 | How long or cycle | One production lot delivered at the processing-facility gate; shelf-life is separately declared and substantiated |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the reference product flow on a net-product mass basis |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product mass |
+| Reference amount | 1 |
 | Reference product flow | Fish, dried but not smoked, salted but not dried or smoked, or in brine `39347f84-4a1d-414b-89f0-746f31b01aa6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The PCR excludes smoked and smoke-dried fish, edible fish meal, fish offal sold 
 | Required qualifiers | fish species and scientific or trade identity; wild or farmed origin where known; whole/split/dressed/fillet form; dried/salted/brined route; salting or brining method; drying method and endpoint claim where applicable; drained or undrained sale basis for brined product; storage temperature regime; packaging system; geographic and temporal scope |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference-flow comments, product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the reference product flow on a net-product mass basis
+
+Quantity basis — 1 kg net product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +106,7 @@ Record the mass and declared identity of every accepted fresh, chilled, or froze
 - Amount rule: Measured received fish mass attributable to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fish_receipt`
@@ -125,7 +129,7 @@ Record metered electricity and measured fuels used for chilled/frozen holding or
 - Amount rule: Metered energy or allocated shared-meter energy for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fish_receipt`
@@ -148,13 +152,15 @@ Record metered electricity and measured fuels used for chilled/frozen holding or
 
 Calculate the accepted mass transferred to preparation after rejection and any thaw-drip loss.
 
+Source basis — per kg accepted conditioned fish.
+
 - Selected flow: Accepted fish intermediate; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: received fish minus rejected fish and measured conditioning losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted conditioned fish
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fish_receipt`
 
@@ -164,13 +170,15 @@ Calculate the accepted mass transferred to preparation after rejection and any t
 
 Record rejected material and separately identify edible diversion, by-product recovery, wastewater, or waste treatment destination.
 
+Source basis — per 1 kg received fish.
+
 - Selected flow: Rejected fish or thaw loss by actual destination; UUID pending exact identity review
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected fish plus separately measured or calculated thaw-drip loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg received fish
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fish_receipt`
 - Range: Provisional receipt-loss QA screen
@@ -192,13 +200,15 @@ Record rejected material and separately identify edible diversion, by-product re
 
 Transfer the accepted intermediate without double counting its upstream burden.
 
+Source basis — per kg prepared fish output.
+
 - Selected flow: Accepted fish intermediate; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balanced accepted conditioned fish
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation`
 
@@ -206,13 +216,15 @@ Transfer the accepted intermediate without double counting its upstream burden.
 
 Record potable or otherwise legally suitable water used for washing and preparation.
 
+Source basis — per 1 kg prepared fish output.
+
 - Selected flow: Potable or process water by actual supply; UUID pending exact identity review
 - Flow property / unit: Volume / m3 or Mass / kg
 - Amount rule: Metered water attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation`
 - Sources: `codex-cxc-52-2003`
@@ -235,13 +247,15 @@ Record potable or otherwise legally suitable water used for washing and preparat
 
 Record edible fish transferred to salting, brining, drying, or final handling.
 
+Source basis — per kg prepared fish output.
+
 - Selected flow: Prepared fish intermediate; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured prepared edible fish mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation`
 
@@ -251,13 +265,15 @@ Record edible fish transferred to salting, brining, drying, or final handling.
 
 Separate marketable co-products from wastes and record each destination.
 
+Source basis — per 1 kg accepted fish input.
+
 - Selected flow: Fish offcuts or rejects by actual disposition; UUID pending exact identity review
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted fish input
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation`
 - Range: Provisional preparation-loss QA screen
@@ -273,13 +289,15 @@ Separate marketable co-products from wastes and record each destination.
 
 Record wastewater sent to treatment, including entrained solids when separately measured.
 
+Source basis — per 1 kg prepared fish output.
+
 - Selected flow: Wastewater by actual receiving treatment; UUID pending exact identity review
 - Flow property / unit: Volume / m3 or Mass / kg
 - Amount rule: metered discharge or water input minus measured carryover and evaporation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation`
 - Range: Provisional preparation-wastewater QA screen
@@ -301,13 +319,15 @@ Record wastewater sent to treatment, including entrained solids when separately 
 
 Record prepared fish entering the declared salting or brining route.
 
+Source basis — per kg salted or brined fish output.
+
 - Selected flow: Prepared fish intermediate; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured prepared fish mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg salted or brined fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
 
@@ -315,13 +335,15 @@ Record prepared fish entering the declared salting or brining route.
 
 Record new food-grade salt added by dry salting, wet salting, brining, injection, pickling, or replenishment; do not assume reused salt.
 
+Source basis — per 1 kg salted or brined fish output.
+
 - Selected flow: Sodium chloride or food-grade salt by actual supply; UUID pending exact identity review
 - Flow property / unit: Mass / kg
 - Amount rule: weighed salt added to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg salted or brined fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
 - Sources: `codex-cxc-52-2003`
@@ -338,13 +360,15 @@ Record new food-grade salt added by dry salting, wet salting, brining, injection
 
 Record potable water used to prepare or replenish brine when the route uses brine.
 
+Source basis — per 1 kg salted or brined fish output.
+
 - Selected flow: Potable water by actual supply; UUID pending exact identity review
 - Flow property / unit: Volume / m3 or Mass / kg
 - Amount rule: metered or batch-weighed make-up water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg salted or brined fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
 - Sources: `codex-cxc-52-2003`
@@ -367,13 +391,15 @@ Record potable water used to prepare or replenish brine when the route uses brin
 
 Record preserved fish mass and the route's measured salt/brine, time, temperature, and release criteria.
 
+Source basis — per kg preserved fish intermediate.
+
 - Selected flow: Salted or brined fish intermediate; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured fish-plus-retained-brine mass on the explicitly declared basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg preserved fish intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
 - Sources: `codex-cxc-52-2003`
@@ -384,13 +410,15 @@ Record preserved fish mass and the route's measured salt/brine, time, temperatur
 
 Record spent brine, drainage, and cleaning discharge separately from freshwater wastewater where treatment differs.
 
+Source basis — per 1 kg salted or brined fish output.
+
 - Selected flow: Spent brine or salt-bearing wastewater by actual treatment; UUID pending exact identity review
 - Flow property / unit: Volume / m3 or Mass / kg
 - Amount rule: measured discharge or batch balance by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg salted or brined fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salting_batch`
 - Range: Provisional spent-brine QA screen
@@ -412,13 +440,15 @@ Record spent brine, drainage, and cleaning discharge separately from freshwater 
 
 Record fish mass entering non-smoking drying and its prior salting state.
 
+Source basis — per kg dried fish output.
+
 - Selected flow: Prepared or salted fish intermediate; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass at dryer entry
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
 
@@ -426,13 +456,15 @@ Record fish mass entering non-smoking drying and its prior salting state.
 
 Record electricity and fuels consumed by fans, heaters, dehumidification, controls, and attributable auxiliary equipment; exclude smoking fuel.
 
+Source basis — per 1 kg dried product output.
+
 - Selected flow: Electricity and/or fuel carrier by actual dryer technology; UUIDs pending exact identity review
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: metered or engineering-allocated energy for the drying batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dried product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
 - Range: Provisional drying-energy QA screen
@@ -454,13 +486,15 @@ Record electricity and fuels consumed by fans, heaters, dehumidification, contro
 
 Record final dried fish mass and the product-specific validated drying endpoint; no universal moisture or water-activity limit is asserted by this PCR.
 
+Source basis — per kg dried fish output.
+
 - Selected flow: Dried fish intermediate; internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming dried fish mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
 - Sources: `codex-cxc-52-2003`
@@ -471,13 +505,15 @@ Record final dried fish mass and the product-specific validated drying endpoint;
 
 Record off-specification fish removed after drying and its disposition.
 
+Source basis — per 1 kg fish entering drying.
+
 - Selected flow: Off-specification dried fish by actual disposition; UUID pending exact identity review
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg fish entering drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
 - Range: Provisional drying-reject QA screen
@@ -504,7 +540,7 @@ Record dried, salted, or brined product transferred to sorting and packing witho
 - Amount rule: measured mass at packing entry
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_storage`
@@ -518,7 +554,7 @@ Record each packaging material by type and measured or bill-of-material mass.
 - Amount rule: bill-of-material or weighed packaging issued minus returned unused packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_storage`
@@ -541,7 +577,7 @@ Record route-required refrigeration, ventilation, or humidity-control energy thr
 - Amount rule: metered energy allocated by occupied capacity-time or another disclosed causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_storage`
@@ -564,12 +600,14 @@ Record route-required refrigeration, ventilation, or humidity-control energy thr
 
 The conforming packed product is the quantitative reference for all normalized foreground amounts.
 
+Output measurement — exactly 1 kg net product mass, excluding packaging.
+
 - Selected flow: Fish, dried but not smoked, salted but not dried or smoked, or in brine `39347f84-4a1d-414b-89f0-746f31b01aa6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net product mass, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -584,7 +622,7 @@ Record off-specification product and packaging waste separately by treatment or 
 - Amount rule: measured mass by waste type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_storage`
@@ -613,11 +651,11 @@ Record off-specification product and packaging waste separately by treatment or 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fish_receipt` | `fish_receipt_and_conditioning` | Received fish, rejects, thaw loss, and conditioning energy | Weighbridge/scale, receiving inspection, temperature log, meter, supplier lot record | lot_id; species; product_form; origin; input_state; gross_mass; tare_mass; accepted_mass; reject_mass; thaw_loss; receipt_temperature; holding_time; electricity; fuel; disposition | Calibrated weighing, acceptance inspection, continuous or batch temperature record, and attributable meter/invoice reading | kg; °C; h; kWh; MJ | Every lot; energy at least each production campaign | Representative operating period including normal seasonal variation | Each included facility and receiving/storage area | Sum lot quantities; subtract tare; allocate shared conditioning energy by measured causal driver; normalize to conforming output | Calibration, supplier specification, acceptance decision, temperature trace, meter reconciliation, and lot linkage |
-| `cp_preparation` | `fish_preparation` | Fish input/output, water, offcuts, and wastewater | Batch sheet, calibrated scale, water meter, waste ticket | lot_id; input_mass; prepared_mass; water_input; offcut_mass_by_disposition; reject_mass; wastewater_volume; solids_mass | Batch weighing and metering with disposition-specific waste records | kg; m3 | Every batch or continuous meter interval linked to batches | Representative operating period | Each preparation line | Mass balance by batch; aggregate only like product forms and routes; normalize to prepared and final outputs | Scale/meter calibration, batch reconciliation, and waste destination evidence |
-| `cp_salting_batch` | `salting_or_brining` | Fish, salt, brine water, preserved output, spent brine, time, and temperature | Recipe/batch sheet, scales, flow meter, salinometer or validated concentration test, temperature logger | lot_id; method; fish_input_mass; salt_mass; brine_water; brine_concentration; make_up; time; temperature; output_mass; spent_brine; discharge_destination | Weigh each batch addition and output; monitor concentration, time, and temperature under the validated plan | kg; m3; concentration unit; °C; h | Every batch with monitoring frequency defined by HACCP/quality plan | Representative operating period | Each salting/brining line and vessel | Batch mass balance; no averaging across materially different methods; normalize to preserved output and reference product | Calibration, recipe authorization, concentration checks, temperature/time record, corrective action, and lot release |
-| `cp_drying_batch` | `non_smoking_drying` | Dryer input/output, energy, endpoint, and rejects | Batch sheet, calibrated scales, energy meters, time/temperature/humidity logs, validated endpoint test | lot_id; dryer_id; input_mass; output_mass; reject_mass; electricity; fuel; start_time; end_time; temperature_profile; humidity_profile; endpoint_method; endpoint_result | Weigh input/output; meter energy; record operating profile; test the declared endpoint by validated method | kg; kWh; MJ; °C; h; declared endpoint unit | Every batch or continuous run segment | Representative seasons and loading conditions | Each dryer technology and site | Separate technologies and recipes; calculate yield and specific energy; normalize to dried and final product | Calibration, meter reconciliation, endpoint test record, deviation/corrective action, and lot release |
-| `cp_packing_storage` | `packing_and_storage` | Product, packaging, rejects, storage energy, duration, and temperature | Packing bill of materials, scales, warehouse system, temperature logger, meter, waste record | lot_id; packed_net_mass; drained_mass_if_applicable; packaging_mass_by_material; rejects; storage_start; storage_end; temperature_profile; energy; occupied_capacity; waste_destination | Weigh or reconcile packing materials and product; meter storage energy; continuously or periodically log storage condition under validated plan | kg; h; °C; kWh; MJ | Every packing lot; storage energy and conditions over attributable intervals | Representative operating period | Each packing line and storage system | Normalize packaging by net product; allocate storage energy by occupied capacity-time unless a better causal driver is measured | Net-content check, material reconciliation, temperature trace, meter calibration, lot code, and release record |
+| `cp_fish_receipt` | `fish_receipt_and_conditioning` | Received fish, rejects, thaw loss, and conditioning energy | Weighbridge/scale, receiving inspection, temperature log, meter, supplier lot record | lot_id; species; product_form; origin; input_state; gross_mass; tare_mass; accepted_mass; reject_mass; thaw_loss; receipt_temperature; holding_time; electricity; fuel; disposition | Calibrated weighing, acceptance inspection, continuous or batch temperature record, and attributable meter/invoice reading. Sum lot quantities; subtract tare; allocate shared conditioning energy by measured causal driver; normalize to conforming output | kg; °C; h; kWh; MJ | Every lot; energy at least each production campaign | Representative operating period including normal seasonal variation | Each included facility and receiving/storage area | per 1 kg reference flow | Calibration, supplier specification, acceptance decision, temperature trace, meter reconciliation, and lot linkage |
+| `cp_preparation` | `fish_preparation` | Fish input/output, water, offcuts, and wastewater | Batch sheet, calibrated scale, water meter, waste ticket | lot_id; input_mass; prepared_mass; water_input; offcut_mass_by_disposition; reject_mass; wastewater_volume; solids_mass | Batch weighing and metering with disposition-specific waste records. Mass balance by batch; aggregate only like product forms and routes; normalize to prepared and final outputs | kg; m3 | Every batch or continuous meter interval linked to batches | Representative operating period | Each preparation line | per 1 kg reference flow | Scale/meter calibration, batch reconciliation, and waste destination evidence |
+| `cp_salting_batch` | `salting_or_brining` | Fish, salt, brine water, preserved output, spent brine, time, and temperature | Recipe/batch sheet, scales, flow meter, salinometer or validated concentration test, temperature logger | lot_id; method; fish_input_mass; salt_mass; brine_water; brine_concentration; make_up; time; temperature; output_mass; spent_brine; discharge_destination | Weigh each batch addition and output; monitor concentration, time, and temperature under the validated plan. Batch mass balance; no averaging across materially different methods; normalize to preserved output and reference product | kg; m3; concentration unit; °C; h | Every batch with monitoring frequency defined by HACCP/quality plan | Representative operating period | Each salting/brining line and vessel | per 1 kg reference flow | Calibration, recipe authorization, concentration checks, temperature/time record, corrective action, and lot release |
+| `cp_drying_batch` | `non_smoking_drying` | Dryer input/output, energy, endpoint, and rejects | Batch sheet, calibrated scales, energy meters, time/temperature/humidity logs, validated endpoint test | lot_id; dryer_id; input_mass; output_mass; reject_mass; electricity; fuel; start_time; end_time; temperature_profile; humidity_profile; endpoint_method; endpoint_result | Weigh input/output; meter energy; record operating profile; test the declared endpoint by validated method. Separate technologies and recipes; calculate yield and specific energy; normalize to dried and final product | kg; kWh; MJ; °C; h; declared endpoint unit | Every batch or continuous run segment | Representative seasons and loading conditions | Each dryer technology and site | per 1 kg reference flow | Calibration, meter reconciliation, endpoint test record, deviation/corrective action, and lot release |
+| `cp_packing_storage` | `packing_and_storage` | Product, packaging, rejects, storage energy, duration, and temperature | Packing bill of materials, scales, warehouse system, temperature logger, meter, waste record | lot_id; packed_net_mass; drained_mass_if_applicable; packaging_mass_by_material; rejects; storage_start; storage_end; temperature_profile; energy; occupied_capacity; waste_destination | Weigh or reconcile packing materials and product; meter storage energy; continuously or periodically log storage condition under validated plan. Normalize packaging by net product; allocate storage energy by occupied capacity-time unless a better causal driver is measured | kg; h; °C; kWh; MJ | Every packing lot; storage energy and conditions over attributable intervals | Representative operating period | Each packing line and storage system | per 1 kg reference flow | Net-content check, material reconciliation, temperature trace, meter calibration, lot code, and release record |
 
 ### Calculation Rules
 
@@ -628,6 +666,7 @@ Record off-specification product and packaging waste separately by treatment or 
 | `calc_yield` | Preparation, preservation, drying, and packing | process yield = conforming process-output mass / eligible process-input fish mass on the same declared basis | eligible fish input; conforming output | kg/kg yield |  |
 | `calc_shared_energy` | Shared meters | attributable energy = measured shared energy x documented causal share; use production time, metered load, occupied capacity-time, or another justified physical driver before economic allocation | meter total; causal driver totals; product share | attributable kWh or MJ | eu-pef-2021-2279 |
 | `calc_allocation_share` | Multi-output process | Apply the selected Section 7 hierarchy and calculate shares from the same period and boundary as the allocated inventory; shares must sum to 1 within numerical tolerance | subdivided inventory or physical/economic driver data | allocated inventory and allocation shares | eu-pef-2021-2279 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

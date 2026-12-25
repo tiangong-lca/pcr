@@ -37,11 +37,11 @@ The category is intentionally broader than battery current-collector foil or pac
 | How much | 1 kg net mass of the sold foil product. Core, pallet, and removable transport packaging are excluded from the reference mass and inventoried separately. Coating, lacquer, ink, adhesive, laminate, or backing that remains part of the sold foil product is included in the reference mass and its mass fraction is declared. |
 | How well | Meets the customer or product specification declared for thickness and tolerance, alloy and temper, surface state, coil dimensions, and applicable pinhole and cleanliness requirements. No universal performance threshold is imposed by this PCR. |
 | How long or cycle | One declared production lot or campaign, or a production-weighted reporting period no longer than 12 consecutive months. |
-| reference_flow_link | Final output `delivered_aluminium_foil_coil` of `coil_packaging_and_dispatch`. |
+| reference_flow_link | `delivered_aluminium_foil_coil` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Aluminum foil `d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The category is intentionally broader than battery current-collector foil or pac
 | Required qualifiers | aluminium-layer nominal thickness and tolerance; aluminium alloy designation or declared chemistry; temper; foil-stock route; rolling pass route; annealing state and schedule or none; single rolling or double rolling and separation; slit width, edge condition, coil inner diameter and net coil mass; surface state and side distinction; surface treatment, coating, printing, lacquer, lamination, or backing composition and mass fraction or none; pinhole test method, sampled area, result and contractual criterion or not applicable; cleanliness, wettability, or residual rolling-oil test method, result and contractual criterion or not applicable; primary aluminium, external pre-consumer recycled aluminium, and external post-consumer recycled aluminium shares and chain-of-custody method; internal scrap-loop accounting; metal yield; delivered coil and removable packaging specification; production route, site geography, technology, and reference period. |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Final output `delivered_aluminium_foil_coil` of `coil_packaging_and_dispatch`.
 
 ## 4. Measurement and Unit Rules
 
@@ -110,13 +112,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record primary aluminium, external pre-consumer recycled aluminium, external post-consumer recycled aluminium, and alloying additions as separate inputs on a contained-aluminium or constituent-mass basis.
 
+Source basis — per 1 kg foil stock output.
+
 - Selected flow: Declared aluminium ingot, slab, molten metal, scrap, and alloying inputs
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts plus opening stock minus closing stock, with each recycled-content class kept separate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg foil stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `environdec-pcr-2022-08`
@@ -125,13 +129,15 @@ Record primary aluminium, external pre-consumer recycled aluminium, external pos
 
 Record electricity, fuels, steam, and purchased heat separately for melting, casting, hot rolling, or continuous casting performed inside the boundary.
 
+Source basis — per 1 kg foil stock output.
+
 - Selected flow: Electricity and declared thermal-energy carriers
 - Flow property / unit: Energy / kWh and MJ by carrier
 - Amount rule: Metered use allocated to the included foil-stock operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg foil stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
 - Sources: `european-aluminium-2018`
@@ -144,13 +150,15 @@ Record electricity, fuels, steam, and purchased heat separately for melting, cas
 
 Record the mass of hot-rolled or continuous-cast strip transferred to cold rolling and identify the route.
 
+Source basis — per 1 kg foil stock output.
+
 - Selected flow: Declared foil stock
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balanced foil stock output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg foil stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `european-aluminium-2018`
@@ -161,13 +169,15 @@ Record the mass of hot-rolled or continuous-cast strip transferred to cold rolli
 
 Record dross, salt slag, refractory waste, off-specification metal not internally recovered, and destination.
 
+Source basis — per 1 kg foil stock output.
+
 - Selected flow: Declared foil-stock residues by waste classification
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dispatch or calculated mass balance by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg foil stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_waste_records`
 - Sources: `european-aluminium-2018`
@@ -182,13 +192,15 @@ Record dross, salt slag, refractory waste, off-specification metal not internall
 
 Record foil stock by route, alloy, temper, thickness, and supplier or internal source.
 
+Source basis — per 1 kg rolled foil output.
+
 - Selected flow: Declared foil stock
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed input adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `european-aluminium-2018`
@@ -197,13 +209,15 @@ Record foil stock by route, alloy, temper, thickness, and supplier or internal s
 
 Record electricity, rolling oils or emulsions, filters, and make-up cooling media separately; recycled or recovered lubricant shall not be double-counted as fresh input.
 
+Source basis — per 1 kg rolled foil output.
+
 - Selected flow: Electricity, rolling lubricant, filters, and declared cooling auxiliaries
 - Flow property / unit: Energy / kWh; Mass / kg; Volume / m3 as applicable
 - Amount rule: Metered energy and issued material quantities assigned to the rolling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_auxiliary_ledger`
 - Sources: `european-aluminium-2018`
@@ -216,13 +230,15 @@ Record electricity, rolling oils or emulsions, filters, and make-up cooling medi
 
 Record output mass, nominal gauge, measured tolerance, rolling passes, speed or route identifier, and the next controlled operation.
 
+Source basis — per 1 kg rolled foil output.
+
 - Selected flow: Rolled aluminium foil coil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed rolled output adjusted for work in progress
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `european-aluminium-2018`
@@ -233,13 +249,15 @@ Record output mass, nominal gauge, measured tolerance, rolling passes, speed or 
 
 Record edge scrap, breaks, rejected foil, spent lubricant, filters, and wastewater by internal-recovery or external destination.
 
+Source basis — per 1 kg rolled foil output.
+
 - Selected flow: Declared rolling scrap and spent auxiliary waste
 - Flow property / unit: Mass / kg; Volume / m3 for wastewater
 - Amount rule: Weighed, metered, or mass-balanced quantity by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_waste_records`
 - Sources: `european-aluminium-2018`
@@ -250,13 +268,15 @@ Record edge scrap, breaks, rejected foil, spent lubricant, filters, and wastewat
 
 Record measured or permitted volatile-organic-compound and other direct releases from rolling and lubricant handling without substituting published industry averages.
 
+Source basis — per 1 kg rolled foil output.
+
 - Selected flow: Declared direct emissions to air or water
 - Flow property / unit: Mass / kg by substance
 - Amount rule: Site measurement or calculation from collected operating records and approved emission factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rolled foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_waste_records`
 - Sources: `european-aluminium-2018`
@@ -271,13 +291,15 @@ Record measured or permitted volatile-organic-compound and other direct releases
 
 Record foil mass, alloy, incoming temper, thickness, and coil identifier for every declared anneal.
 
+Source basis — per 1 kg annealed foil output.
+
 - Selected flow: Rolled aluminium foil coil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed batch input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg annealed foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `european-aluminium-2018`
@@ -286,13 +308,15 @@ Record foil mass, alloy, incoming temper, thickness, and coil identifier for eve
 
 Record electricity, fuel, purchased heat, and process-atmosphere gases by furnace or batch, together with the declared time-temperature schedule.
 
+Source basis — per 1 kg annealed foil output.
+
 - Selected flow: Electricity, fuel, heat, and declared atmosphere gases
 - Flow property / unit: Energy / kWh and MJ; Mass or Volume for gases
 - Amount rule: Metered or batch-assigned use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg annealed foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
 - Sources: `european-aluminium-2018`
@@ -305,13 +329,15 @@ Record electricity, fuel, purchased heat, and process-atmosphere gases by furnac
 
 Record output mass, declared temper, annealing schedule, and released surface condition.
 
+Source basis — per 1 kg annealed foil output.
+
 - Selected flow: Annealed aluminium foil coil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed batch output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg annealed foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_roll_release`
 - Sources: `european-aluminium-2018`
@@ -326,13 +352,15 @@ Record output mass, declared temper, annealing schedule, and released surface co
 
 Record both paired layers, including mass, gauge, alloy, and side orientation.
 
+Source basis — per 1 kg separated foil output.
+
 - Selected flow: Rolled aluminium foil coils for pairing
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed paired inputs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg separated foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `european-aluminium-2018`; `eafa-alufoil-production`
@@ -341,13 +369,15 @@ Record both paired layers, including mass, gauge, alloy, and side orientation.
 
 Record electricity and fresh rolling lubricant used for paired rolling and separation.
 
+Source basis — per 1 kg separated foil output.
+
 - Selected flow: Electricity and rolling lubricant
 - Flow property / unit: Energy / kWh; Mass / kg
 - Amount rule: Metered energy and issued lubricant assigned to the operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg separated foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_auxiliary_ledger`
 - Sources: `european-aluminium-2018`; `eafa-alufoil-production`
@@ -360,13 +390,15 @@ Record electricity and fresh rolling lubricant used for paired rolling and separ
 
 Record separated output mass and distinguish bright and matt sides or other side-specific conditions created by the route.
 
+Source basis — per 1 kg separated foil output.
+
 - Selected flow: Separated aluminium foil coils
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed output adjusted for work in progress
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg separated foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_roll_release`
 - Sources: `european-aluminium-2018`; `eafa-alufoil-production`
@@ -381,13 +413,15 @@ Record separated output mass and distinguish bright and matt sides or other side
 
 Record coil mass, gauge, alloy/temper, width, and preceding process route.
 
+Source basis — per 1 kg saleable foil before optional conversion and packaging.
+
 - Selected flow: Declared rolled or annealed aluminium foil coil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed input adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable foil before optional conversion and packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `european-aluminium-2018`; `eafa-alufoil-production`
@@ -396,13 +430,15 @@ Record coil mass, gauge, alloy/temper, width, and preceding process route.
 
 Record metered electricity and separately inventoried consumables used for slitting, inspection, and winding.
 
+Source basis — per 1 kg saleable foil before optional conversion and packaging.
+
 - Selected flow: Electricity and declared finishing consumables
 - Flow property / unit: Energy / kWh; Mass / kg
 - Amount rule: Metered or production-assigned use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable foil before optional conversion and packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_auxiliary_ledger`
 - Sources: `eafa-alufoil-production`
@@ -415,13 +451,15 @@ Record metered electricity and separately inventoried consumables used for slitt
 
 Record saleable foil mass, slit width, edge condition, coil dimensions, pinhole test, and cleanliness or wettability result for the released lot.
 
+Source basis — per 1 kg saleable foil before optional conversion and packaging.
+
 - Selected flow: Finished aluminium foil coil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed released output passing the declared customer specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable foil before optional conversion and packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_roll_release`
 - Sources: `en-546-1-2007`; `astm-b926-2025`; `astm-f22-2021`
@@ -432,13 +470,15 @@ Record saleable foil mass, slit width, edge condition, coil dimensions, pinhole 
 
 Record trim, breaks, rejected coils, and their internal-recovery or external destination.
 
+Source basis — per 1 kg saleable foil before optional conversion and packaging.
+
 - Selected flow: Aluminium trim and rejected foil by destination
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balanced quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable foil before optional conversion and packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_waste_records`
 - Sources: `european-aluminium-2018`
@@ -453,13 +493,15 @@ Record trim, breaks, rejected coils, and their internal-recovery or external des
 
 Record base-foil mass and all required foil qualifiers before conversion.
 
+Source basis — per 1 kg converted foil output.
+
 - Selected flow: Declared finished aluminium foil coil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed input adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg converted foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_ledger`
 - Sources: `eafa-alufoil-production`
@@ -468,13 +510,15 @@ Record base-foil mass and all required foil qualifiers before conversion.
 
 Record treatment chemicals, coating solids, solvents, inks, lacquers, adhesives, laminates, backing materials, electricity, and thermal energy separately.
 
+Source basis — per 1 kg converted foil output.
+
 - Selected flow: Declared surface materials, backing materials, electricity, and thermal-energy carriers
 - Flow property / unit: Mass / kg; Energy / kWh and MJ
 - Amount rule: Issued material and metered or batch-assigned energy use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg converted foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_ledger`
 - Sources: `eafa-alufoil-production`
@@ -487,13 +531,15 @@ Record treatment chemicals, coating solids, solvents, inks, lacquers, adhesives,
 
 Record output mass and dry mass fraction of aluminium and every coating, ink, lacquer, adhesive, laminate, or backing constituent.
 
+Source basis — per 1 kg converted foil output.
+
 - Selected flow: Declared converted aluminium foil coil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed output with constituent fractions calculated from collected records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg converted foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment_ledger`
 - Sources: `eafa-alufoil-production`
@@ -504,13 +550,15 @@ Record output mass and dry mass fraction of aluminium and every coating, ink, la
 
 Record coating residues, solvent-bearing waste, wastewater, rejected laminates, and their treatment or recovery destinations.
 
+Source basis — per 1 kg converted foil output.
+
 - Selected flow: Declared surface-conversion waste by destination
 - Flow property / unit: Mass / kg; Volume / m3 for wastewater
 - Amount rule: Weighed, metered, or mass-balanced quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg converted foil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_waste_records`
 - Sources: `eafa-alufoil-production`
@@ -525,13 +573,15 @@ Record coating residues, solvent-bearing waste, wastewater, rejected laminates, 
 
 Record clean and contaminated scrap separately by origin process and preserve its loop identity.
 
+Source basis — per 1 kg recovered aluminium output.
+
 - Selected flow: Internal aluminium process scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed transfer into recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg recovered aluminium output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_scrap_ledger`
 - Sources: `european-aluminium-2018`; `environdec-pcr-2022-08`
@@ -542,13 +592,15 @@ Record clean and contaminated scrap separately by origin process and preserve it
 
 Record electricity, fuels, fluxes, salts, and other auxiliaries used in onsite remelting or recovery preparation.
 
+Source basis — per 1 kg recovered aluminium output.
+
 - Selected flow: Electricity, thermal-energy carriers, fluxes, and salts
 - Flow property / unit: Energy / kWh and MJ; Mass / kg
 - Amount rule: Metered or issued quantity assigned to recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg recovered aluminium output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_auxiliary_ledger`
 - Sources: `european-aluminium-2018`
@@ -561,13 +613,15 @@ Record electricity, fuels, fluxes, salts, and other auxiliaries used in onsite r
 
 Record recovered metal mass, receiving process, and any offsite transfer; do not count returned metal as fresh recycled-content input.
 
+Source basis — per 1 kg recovered aluminium output.
+
 - Selected flow: Recovered aluminium
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed recovered-metal output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg recovered aluminium output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_scrap_ledger`
 - Sources: `european-aluminium-2018`; `environdec-pcr-2022-08`
@@ -578,13 +632,15 @@ Record recovered metal mass, receiving process, and any offsite transfer; do not
 
 Record unrecovered metal, dross, salt slag, treatment residues, and destination.
 
+Source basis — per 1 kg recovered aluminium output.
+
 - Selected flow: Declared scrap-recovery residues by destination
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dispatch or mass-balance difference supported by records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg recovered aluminium output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_internal_scrap_ledger`
 - Sources: `european-aluminium-2018`
@@ -604,7 +660,7 @@ Record the released foil mass and link it to the applicable plain or converted f
 - Amount rule: Weighed released foil mass excluding core and removable packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net delivered foil product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_dispatch_ledger`
@@ -619,7 +675,7 @@ Record core, spool, interleaf, wrap, desiccant, pallet, strapping, and other rem
 - Amount rule: Weighed item mass or bill-of-material quantity reconciled to dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net delivered foil product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_dispatch_ledger`
@@ -633,12 +689,14 @@ Record core, spool, interleaf, wrap, desiccant, pallet, strapping, and other rem
 
 This is the reference product. It represents net saleable foil mass at the producer gate and carries the complete qualifier set in Section 3.
 
+Output measurement — fixed at 1 kg net sold foil product.
+
 - Selected flow: Aluminum foil `d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed at 1 kg net sold foil product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -659,14 +717,14 @@ This is the reference product. It represents net saleable foil mass at the produ
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_ledger` | all applicable production processes | aluminium and intermediate product mass | scale tickets, ERP receipts/issues, production and stock records | material id; alloy; recycled class; supplier/internal origin; opening stock; receipts; issues; closing stock; output; scrap; timestamp | Reconcile calibrated weighing and inventory records by process and product family. | kg | each batch or shift; aggregate monthly | same reporting period as reference output | all included sites and outsourced controlled steps | production-weighted sum with opening/closing work-in-progress correction | scale calibration; inventory reconciliation; batch genealogy |
-| `cp_energy_metering` | `foil_stock_production`; `annealing` | energy by carrier and operation | meters, fuel invoices, furnace batch logs | carrier; meter id; opening/closing reading; quantity; heating-value convention; batch; timestamp | Prefer submetering; allocate shared meters using documented causal drivers and reconcile to invoices. | kWh or MJ by carrier | continuous or each batch; reconcile monthly | same reporting period as reference output | all included sites | summed use divided by corresponding process output | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_energy_and_auxiliary_ledger` | `foil_rolling`; `double_rolling_and_separation`; `slitting_finishing_and_winding`; `internal_scrap_recovery` | electricity and operating auxiliaries | submeters, issue records, lubricant and consumable ledgers | process; carrier/material; quantity; returned/recovered quantity; batch; timestamp | Reconcile metered energy and fresh material issues, excluding recirculated lubricant from fresh input. | kWh, MJ, kg, or m3 | each shift or batch; aggregate monthly | same reporting period as reference output | all included lines | production-weighted sum per process output | meter/scale calibration; purchase and stock reconciliation |
-| `cp_surface_treatment_ledger` | `surface_treatment_coating_or_backing` | surface material, backing, and energy | formulation, issue, coat-weight, meter, and production records | material; dry solids; solvent; input mass; returned mass; coat weight; backing mass; energy; output mass; batch | Reconcile formulation and issue records to measured coat weight and output constituent mass. | kg, kg/kg product, kWh, MJ | each formulation and batch | same reporting period as reference output | all included conversion lines | mass-weighted formulation and energy per converted output | formulation approval; balance reconciliation; test certificate |
-| `cp_emissions_waste_records` | all applicable production processes | direct releases and waste destinations | stack/water monitoring, permits, waste manifests, treatment records | substance/waste code; quantity; method; factor; destination; recovery status; timestamp | Use direct measurement where available; otherwise calculate from collected activity and documented factors. | kg or m3 by flow | per monitoring plan and each dispatch | representative of the reporting period | all included emission points and waste routes | measured sum or documented calculation divided by process output | laboratory report; permit record; manifest; factor provenance |
-| `cp_quality_roll_release` | `foil_rolling`; `annealing`; `double_rolling_and_separation`; `slitting_finishing_and_winding` | foil specification and released quantity | mill certificates, inspection and laboratory records | alloy; temper; nominal/measured thickness; tolerance; width; edge; side; coil mass; pinhole method/area/count; cleanliness or wettability method/result; acceptance criterion; release status | Link every released coil or sampled lot to its measured specification and declared contractual criteria. | mm or µm; mm; kg; method-specific result | each coil or statistically defined lot | same reporting period as reference output | all included finishing lines | retain lot results; production-weight summaries shall preserve ranges and rejected mass | instrument calibration; sampling plan; certificate of analysis |
-| `cp_internal_scrap_ledger` | `internal_scrap_recovery` | internal scrap loop and recovery loss | scrap tickets, remelt batches, recovered-metal and residue records | origin process; scrap class; input mass; recovered metal; return destination; residue; stock change; timestamp | Trace scrap from originating process through recovery or transfer without reclassifying it as external recycled input. | kg | each transfer and recovery batch | same reporting period as reference output | all included recovery locations | loop balance by scrap class and period | scale calibration; batch genealogy; mass-balance reconciliation |
-| `cp_packaging_dispatch_ledger` | `coil_packaging_and_dispatch` | net foil, core, packaging, and dispatch | final scale ticket, bill of materials, packaging and shipment records | coil id; net foil mass; core material/mass; packaging material/mass; customer specification; dispatch timestamp | Reconcile net and gross weights and retain material-specific packaging quantities. | kg | each dispatched coil | same reporting period as reference output | all dispatch locations | sum net output and each packaging material, then normalize to net foil mass | calibrated scale; shipment reconciliation; packaging specification |
+| `cp_material_mass_ledger` | all applicable production processes | aluminium and intermediate product mass | scale tickets, ERP receipts/issues, production and stock records | material id; alloy; recycled class; supplier/internal origin; opening stock; receipts; issues; closing stock; output; scrap; timestamp | Reconcile calibrated weighing and inventory records by process and product family. production-weighted sum with opening/closing work-in-progress correction | kg | each batch or shift; aggregate monthly | same reporting period as reference output | all included sites and outsourced controlled steps | per 1 kg reference flow | scale calibration; inventory reconciliation; batch genealogy |
+| `cp_energy_metering` | `foil_stock_production`; `annealing` | energy by carrier and operation | meters, fuel invoices, furnace batch logs | carrier; meter id; opening/closing reading; quantity; heating-value convention; batch; timestamp | Prefer submetering; allocate shared meters using documented causal drivers and reconcile to invoices. summed use divided by corresponding process output | kWh or MJ by carrier | continuous or each batch; reconcile monthly | same reporting period as reference output | all included sites | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_energy_and_auxiliary_ledger` | `foil_rolling`; `double_rolling_and_separation`; `slitting_finishing_and_winding`; `internal_scrap_recovery` | electricity and operating auxiliaries | submeters, issue records, lubricant and consumable ledgers | process; carrier/material; quantity; returned/recovered quantity; batch; timestamp | Reconcile metered energy and fresh material issues, excluding recirculated lubricant from fresh input. production-weighted sum per process output | kWh, MJ, kg, or m3 | each shift or batch; aggregate monthly | same reporting period as reference output | all included lines | per 1 kg reference flow | meter/scale calibration; purchase and stock reconciliation |
+| `cp_surface_treatment_ledger` | `surface_treatment_coating_or_backing` | surface material, backing, and energy | formulation, issue, coat-weight, meter, and production records | material; dry solids; solvent; input mass; returned mass; coat weight; backing mass; energy; output mass; batch | Reconcile formulation and issue records to measured coat weight and output constituent mass. mass-weighted formulation and energy per converted output | kg, kg/kg product, kWh, MJ | each formulation and batch | same reporting period as reference output | all included conversion lines | per 1 kg reference flow | formulation approval; balance reconciliation; test certificate |
+| `cp_emissions_waste_records` | all applicable production processes | direct releases and waste destinations | stack/water monitoring, permits, waste manifests, treatment records | substance/waste code; quantity; method; factor; destination; recovery status; timestamp | Use direct measurement where available; otherwise calculate from collected activity and documented factors. measured sum or documented calculation divided by process output | kg or m3 by flow | per monitoring plan and each dispatch | representative of the reporting period | all included emission points and waste routes | per 1 kg reference flow | laboratory report; permit record; manifest; factor provenance |
+| `cp_quality_roll_release` | `foil_rolling`; `annealing`; `double_rolling_and_separation`; `slitting_finishing_and_winding` | foil specification and released quantity | mill certificates, inspection and laboratory records | alloy; temper; nominal/measured thickness; tolerance; width; edge; side; coil mass; pinhole method/area/count; cleanliness or wettability method/result; acceptance criterion; release status | Link every released coil or sampled lot to its measured specification and declared contractual criteria. retain lot results; production-weight summaries shall preserve ranges and rejected mass | mm or µm; mm; kg; method-specific result | each coil or statistically defined lot | same reporting period as reference output | all included finishing lines | per 1 kg reference flow | instrument calibration; sampling plan; certificate of analysis |
+| `cp_internal_scrap_ledger` | `internal_scrap_recovery` | internal scrap loop and recovery loss | scrap tickets, remelt batches, recovered-metal and residue records | origin process; scrap class; input mass; recovered metal; return destination; residue; stock change; timestamp | Trace scrap from originating process through recovery or transfer without reclassifying it as external recycled input. loop balance by scrap class and period | kg | each transfer and recovery batch | same reporting period as reference output | all included recovery locations | per 1 kg reference flow | scale calibration; batch genealogy; mass-balance reconciliation |
+| `cp_packaging_dispatch_ledger` | `coil_packaging_and_dispatch` | net foil, core, packaging, and dispatch | final scale ticket, bill of materials, packaging and shipment records | coil id; net foil mass; core material/mass; packaging material/mass; customer specification; dispatch timestamp | Reconcile net and gross weights and retain material-specific packaging quantities. sum net output and each packaging material, then normalize to net foil mass | kg | each dispatched coil | same reporting period as reference output | all dispatch locations | per 1 kg reference flow | calibrated scale; shipment reconciliation; packaging specification |
 
 ### Calculation Rules
 
@@ -679,6 +737,7 @@ This is the reference product. It represents net saleable foil mass at the produ
 | `calc_constituent_fraction` | converted foil | Constituent fraction = dry mass of each aluminium, coating, ink, lacquer, adhesive, laminate, or backing constituent / total dry sold-product mass; fractions sum to 1 within declared rounding. | formulation, coat-weight, backing, base-foil, and output records | kg constituent/kg sold product | `eafa-alufoil-production` |
 | `calc_weighted_aggregation` | multiple products, lines, or sites | Aggregate each normalized inventory flow using net saleable foil mass as weight; do not average ratios without their production weights. | site/line/grade quantities and net outputs | production-weighted inventory | `iso-14044-2006` |
 | `calc_direct_emission` | calculated direct releases | Emission = collected activity quantity × documented emission factor × applicable control-device adjustment; retain factor identity, unit, period, and control efficiency evidence. | activity record; factor; control record | substance-specific direct emission | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net beverage mass"
   how_well: "Released product meeting declared alcohol content, formulation, carbonation, stabilization, and packaging specifications"
   how_long_or_cycle: "One released production lot at the plant gate; no storage or service duration is included"
-  reference_flow_link: "The reference flow is the net beverage mass required to deliver the functional unit; packaging is recorded separately as an input"
+  reference_flow_link: "packaged_non_alcoholic_beer"
 system_boundary:
   rules:
     - rule_id: boundary_core_brewing
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use representative upstream datasets for all material ingredients, packaging, fuels, electricity, water supply, treatment chemicals, and external waste or wastewater treatment"
   disclosure: "Declare product route, facility boundary, excluded operations, allocation choices, data period, geography, alcohol specification, packaging format, outsourced operations, and any same-category intermediate input"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Non-alcoholic beer"
     uuid: "6fe10289-5a7d-4ca7-a73c-e698bca5a320"
@@ -153,7 +153,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -180,7 +180,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -207,7 +207,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -234,7 +234,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -267,7 +267,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -294,7 +294,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -322,7 +322,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -350,7 +350,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -381,7 +381,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -408,7 +408,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -435,7 +435,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -468,7 +468,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -495,7 +495,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -523,7 +523,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -551,7 +551,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -582,7 +582,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -603,14 +603,14 @@ process_inventory:
           name: "Alcohol-control energy and process media"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record route-specific electricity, heat, vacuum, water, membrane or adsorbent replacement, and other process aids separately where the route uses them."
+          description: "Record route-specific electricity, heat, vacuum, water, membrane or adsorbent replacement, and other process aids separately where the route uses them. Source basis — per 1 kg alcohol-controlled beverage output."
           amount:
             expression: "Metered energy plus separately recorded replacement media; preserve original units by item"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg alcohol-controlled beverage output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_alcohol_control_records
@@ -641,7 +641,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -668,7 +668,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -689,14 +689,14 @@ process_inventory:
           name: "Alcohol-control waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record wastewater, spent membranes, adsorbents, and unrecovered concentrates by actual treatment route."
+          description: "Record wastewater, spent membranes, adsorbents, and unrecovered concentrates by actual treatment route. Source basis — per 1 kg alcohol-controlled beverage output."
           amount:
             expression: "Measured waste mass or discharge volume converted with measured density"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg alcohol-controlled beverage output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_alcohol_control_records
@@ -727,7 +727,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -754,7 +754,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -781,7 +781,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -810,13 +810,13 @@ process_inventory:
           flow_ref:
             uuid: "6fe10289-5a7d-4ca7-a73c-e698bca5a320"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the declared reference product output. Its amount is net beverage mass; packaging is not included in the 1 kg reference amount."
+          description: "This is the declared reference product output. Its amount is net beverage mass; packaging is not included in the 1 kg reference amount. Output measurement — 1 kg released net beverage passing product and alcohol-content checks."
           amount:
-            expression: "1 kg released net beverage passing product and alcohol-content checks"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -844,7 +844,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -871,7 +871,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -904,7 +904,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -931,7 +931,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -957,7 +957,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -992,7 +992,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1019,7 +1019,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1046,7 +1046,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg released net beverage"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1091,72 +1091,72 @@ dataset_production:
       flow_role: "ingredients, water, wort, residues, and waste"
       record_type: "batch sheets, weigh records, tank levels, density tests, and dispatch records"
       raw_fields: "batch_id; material_id; input_mass; input_volume; density; temperature; wort_output; residue_mass; destination"
-      collection_method: "reconcile signed batch and inventory records to vessel transfers"
+      collection_method: "reconcile signed batch and inventory records to vessel transfers. sum batch quantities, adjust opening and closing inventory, then normalize to released net product mass"
       unit: "kg; L; kg/L; °C"
       frequency: "each batch"
       temporal_coverage: "at least one representative continuous 12-month period or all batches if production is shorter"
       site_scope: "all foreground brewhouse lines producing the declared product"
-      aggregation_rule: "sum batch quantities, adjust opening and closing inventory, then normalize to released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales or meters; batch sign-off; density test; material and destination traceability"
     - protocol_id: cp_brewhouse_energy_records
       process_id: "brewhouse_preparation"
       flow_role: "electricity, heat, fuel, and direct emissions"
       record_type: "submeter, fuel invoice, steam record, operating log, and emissions test or factor record"
       raw_fields: "meter_id; start_reading; end_reading; fuel_quantity; steam_quantity; operating_hours; pollutant; factor; factor_source"
-      collection_method: "read dedicated meters where available and document causal allocation for shared supply"
+      collection_method: "read dedicated meters where available and document causal allocation for shared supply. convert to MJ, calculate pollutant-specific releases, and normalize to released net product mass"
       unit: "kWh; MJ; kg fuel; kg pollutant"
       frequency: "monthly and each material campaign"
       temporal_coverage: "same period as product output"
       site_scope: "all brewhouse equipment and on-site residue drying in scope"
-      aggregation_rule: "convert to MJ, calculate pollutant-specific releases, and normalize to released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; factor identity and version; allocation workbook"
     - protocol_id: cp_fermentation_batch_records
       process_id: "fermentation_conditioning"
       flow_role: "wort, energy, fermentation outputs, residues, and air releases"
       record_type: "transfer meter, fermentation log, refrigeration meter, gas-flow record, laboratory result, and waste ticket"
       raw_fields: "batch_id; inlet_mass; inlet_density; yeast_mass; energy; outlet_mass; alcohol_content; recovered_co2; recovered_yeast; residue_mass; vent_measurement"
-      collection_method: "reconcile vessel transfers and laboratory release records for each lot"
+      collection_method: "reconcile vessel transfers and laboratory release records for each lot. calculate transfers, recovery, losses, and emissions on a batch basis and normalize to released net product mass"
       unit: "kg; L; kg/L; MJ; % vol"
       frequency: "each batch with monthly utility reconciliation"
       temporal_coverage: "same period as product output"
       site_scope: "all fermentation, aging, filtration, and conditioning vessels in scope"
-      aggregation_rule: "calculate transfers, recovery, losses, and emissions on a batch basis and normalize to released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated transfer and gas meters; laboratory QA; vessel reconciliation; waste destination records"
     - protocol_id: cp_alcohol_control_records
       process_id: "alcohol_control"
       flow_role: "inlet and outlet beverage, alcohol content, energy, media, recovered alcohol, and waste"
       record_type: "process run log, transfer meter, laboratory result, energy meter, media replacement, recovery log, and waste manifest"
       raw_fields: "run_id; route; inlet_mass; inlet_abv; outlet_mass; outlet_abv; energy; water; media_mass; recovered_ethanol; wastewater; waste_destination"
-      collection_method: "record every alcohol-control run and preserve inlet/outlet mass and alcohol analysis"
+      collection_method: "record every alcohol-control run and preserve inlet/outlet mass and alcohol analysis. reconcile route-specific mass and alcohol balance and normalize accepted output to released net product mass"
       unit: "kg; L; % vol; MJ"
       frequency: "each run"
       temporal_coverage: "same period as product output"
       site_scope: "every alcohol-control unit or contracted operation used for the product"
-      aggregation_rule: "reconcile route-specific mass and alcohol balance and normalize accepted output to released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "analytical method and calibration; meter records; recovery specification; contractor data when outsourced"
     - protocol_id: cp_packaging_release_records
       process_id: "packaging_release"
       flow_role: "bulk beverage, packaging, energy, released product, filling loss, and rejects"
       record_type: "filler counters, tank levels, component specifications, weigh checks, line meters, release certificate, and reject log"
       raw_fields: "lot_id; inlet_mass; density; packed_units; net_content; component_mass; energy; rejected_units; beverage_loss; release_abv"
-      collection_method: "reconcile line input, released output, rejects, and inventory change for each product-format lot"
+      collection_method: "reconcile line input, released output, rejects, and inventory change for each product-format lot. calculate net beverage output and component masses by format, then normalize to 1 kg net beverage"
       unit: "kg; item; kg/item; MJ; % vol"
       frequency: "each packaging lot"
       temporal_coverage: "same period as product output"
       site_scope: "all filling and packaging lines producing the declared product"
-      aggregation_rule: "calculate net beverage output and component masses by format, then normalize to 1 kg net beverage"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "legal metrology or checkweigh records; component specifications; release approval; alcohol test; line reconciliation"
     - protocol_id: cp_site_service_records
       process_id: "site_services"
       flow_role: "service water, chemicals, shared energy, wastewater, sludge, and direct releases"
       record_type: "site and submeter readings, chemical inventory, utility invoices, discharge meter, laboratory analysis, waste ticket, and refrigerant log"
       raw_fields: "period; meter_id; water; energy; chemical_mass; wastewater; concentration; sludge_mass; refrigerant_added; fuel; allocation_driver"
-      collection_method: "reconcile site totals with submetered processes and document residual service allocation"
+      collection_method: "reconcile site totals with submetered processes and document residual service allocation. subtract directly assigned use, allocate residual services by causal drivers, and normalize to released net product mass"
       unit: "kg; m3; kWh; MJ; mg/L; kg pollutant"
       frequency: "monthly with annual reconciliation"
       temporal_coverage: "same representative period as product output"
       site_scope: "complete foreground facility, excluding documented unrelated production before allocation"
-      aggregation_rule: "subtract directly assigned use, allocate residual services by causal drivers, and normalize to released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated meters; invoice balance; discharge laboratory QA; waste manifests; refrigerant service records; allocation review"
   calculation_rules:
     - id: calc_normalize_to_reference_mass
@@ -1221,6 +1221,15 @@ dataset_production:
         - "pollutant concentration"
         - "sampling period"
       output: "kg pollutant per 1 kg released net beverage"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -1321,19 +1330,19 @@ data_sources:
     used_for: "Goal and scope, life-cycle inventory structure, allocation hierarchy, reporting, and interpretation requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:349b3b4b8fc43cf6d682f7682760ef37ff6dd42bf59ff2c703745b3a2433a697"
+  source_sha256: "sha256:68f276aab39be137ae5bca706e6ac6a363d15a51057bb5b17f22510ad0e430e5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5703"
+    - unit_id: "normative_5750"
       family: "system_boundary"
       span:
         start:
-          offset: 5703
-          line: 61
+          offset: 5750
+          line: 63
           column: 1
         end:
-          offset: 8511
-          line: 82
+          offset: 8558
+          line: 84
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Ingredients, process aids, packaging, and utilities are received at the foreground facility with quantity, supplier, composition or grade, and upstream dataset references declared |\n| starting_condition_role | Gate-to-gate foreground starting condition with linked cradle-to-gate background datasets for purchased inputs |\n| product_classification_scope | Finished non-alcoholic beer-type beverages within the semantic product scope; CPC 3.0 code 24492 is mapping context rather than canonical identity |\n| recursive_input_rule | A purchased intermediate non-alcoholic beer within the same category is recorded once as an input and linked to an upstream dataset; its production is not recursively rebuilt inside this foreground package |\n| upstream_dataset_requirement | Use representative upstream datasets for all material ingredients, packaging, fuels, electricity, water supply, treatment chemicals, and external waste or wastewater treatment |\n| disclosure | Declare product route, facility boundary, excluded operations, allocation choices, data period, geography, alcohol specification, packaging format, outsourced operations, and any same-category intermediate input |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_core_brewing` | foreground production | Include ingredient receiving and handling, wort preparation, fermentation, conditioning, stabilization, filling, packaging, on-site utilities, cleaning, and wastewater handling when performed by or for the reporting facility. | us-epa-ap42-malt-beverages-1996 |\n| `boundary_route_specific_alcohol_control` | alcohol-control route | Include fermentation arrest, dilution or blending, membrane separation, thermal alcohol removal, recovered alcohol handling, and associated energy, water, media, losses, and emissions whenever used; disclose omitted route stages as not applicable. |  |\n| `boundary_direct_releases` | site emissions and wastes | Include measured or calculated fermentation carbon dioxide and volatile organic releases, combustion and refrigerant emissions, wastewater, sludge, spent yeast, spent grain, trub, filter media, cleaning losses, and packaging rejects. | us-epa-ap42-malt-beverages-1996 |\n| `boundary_purchased_inputs` | upstream supply | Link each purchased material, packaging component, energy carrier, water supply, and outsourced treatment service to an upstream dataset; do not treat missing upstream burdens as zero. | iso-14044-lca-2006 |\n| `boundary_downstream_exclusion` | gate dataset | Exclude distribution, retail, serving, consumer refrigeration, and end-of-life from this gate dataset and disclose them as downstream exclusions. | iso-14044-lca-2006 |\n\n"
       headings:
@@ -1352,12 +1361,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5703
-              line: 61
+              offset: 5750
+              line: 63
               column: 1
             end:
-              offset: 5724
-              line: 61
+              offset: 5771
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1372,16 +1381,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44367"
+    - unit_id: "normative_44318"
       family: "allocation"
       span:
         start:
-          offset: 44367
-          line: 921
+          offset: 44318
+          line: 929
           column: 1
         end:
-          offset: 46052
-          line: 930
+          offset: 46003
+          line: 938
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | all foreground operations | Prefer process subdivision and direct measurement. Assign separately metered ingredients, utilities, emissions, wastes, and packaging to the product lot before any allocation. | iso-14044-lca-2006 |\n| `allocation_recovered_outputs` | spent grain, yeast, carbon dioxide, ethanol, and other recovered outputs | Treat an output as a co-product only when it is separately measured, meets a declared specification, and has documented beneficial use. Otherwise record it as waste. If subdivision cannot resolve shared burdens, use a documented physical relationship that reflects the process; use economic allocation only when no defensible physical relationship exists and report a sensitivity result. | iso-14044-lca-2006; us-epa-ap42-malt-beverages-1996 |\n| `allocation_recycling_no_avoided_credit` | packaging scrap, organic residues, wastewater products, and recovered materials | Report the actual outgoing material and treatment route. Do not subtract an avoided-production credit inside this gate inventory unless the broader study applies and documents a consistent recycling or substitution method. | iso-14044-lca-2006 |\n| `allocation_shared_site_services` | shared utilities, cleaning, refrigeration, and wastewater treatment | Allocate shared services using measured demand where available; otherwise use a documented causal driver such as operating hours, mass throughput, thermal load, or wastewater load. Do not allocate solely by total sales value without justification. | iso-14044-lca-2006 |\n\n"
       headings:
@@ -1400,12 +1409,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44367
-              line: 921
+              offset: 44318
+              line: 929
               column: 1
             end:
-              offset: 44407
-              line: 921
+              offset: 44358
+              line: 929
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1420,16 +1429,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56050"
+    - unit_id: "normative_56690"
       family: "validation"
       span:
         start:
-          offset: 56050
-          line: 967
+          offset: 56690
+          line: 976
           column: 1
         end:
-          offset: 58791
-          line: 982
+          offset: 59431
+          line: 991
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require exactly 1 kg net beverage using the declared Tiangong product flow, Mass property, units-of-mass group, and kg unit. |  |\n| `validate_required_qualifiers` | dataset metadata | Fail completeness when any required qualifier is missing, including applicable alcohol threshold, measured alcohol content and method, formulation family, route, carbonation, stabilization, packaging, geography, period, and density basis where used. | ttb-malt-beverage-alcohol-content-2023 |\n| `validate_alcohol_claim` | released product | Require a measured alcohol result and compare it with the declared jurisdictional or market specification; do not assume one global threshold or infer compliance from the product name. | ttb-malt-beverage-alcohol-content-2023 |\n| `validate_process_coverage` | process inventory | Require brewhouse preparation, fermentation and conditioning, packaging and release, and site services; require the alcohol-control process whenever a distinct arrest, separation, dilution, or blending stage is declared. | us-epa-ap42-malt-beverages-1996 |\n| `validate_interprocess_transfers` | wort, conditioned beverage, and bulk beverage | Match each inter-process output and input on the same mass, density, lot, and inventory-change basis; explain any difference. |  |\n| `validate_mass_balance` | each process and reporting period | Flag unexplained stage or site mass-balance residuals and prohibit balancing by silently deleting losses, wastes, recovered outputs, or emissions. | iso-14044-lca-2006 |\n| `validate_no_double_counting` | water, energy, recovered carbon dioxide, packaging, wastewater, and shared services | Ensure formulation and cleaning water, direct and shared energy, purchased and recovered carbon dioxide, packaging mass and net beverage mass, and process-specific and site wastewater are not double counted. |  |\n| `validate_allocation` | co-products and shared services | Require documented subdivision or allocation driver, co-product criterion, and sensitivity when economic allocation is used. | iso-14044-lca-2006 |\n| `validate_range_use` | provisional reasoned estimates | Treat values outside provisional ranges as review flags rather than automatic errors when verified foreground evidence is present; reject substitution of a provisional midpoint for missing foreground data without disclosure. |  |\n| `validate_sources_and_background` | external evidence and purchased inputs | Require every cited source id to resolve and every material purchased input or treatment service to have an upstream dataset or a disclosed data gap. | iso-14044-lca-2006 |\n\n"
       headings:
@@ -1448,12 +1457,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56050
-              line: 967
+              offset: 56690
+              line: 976
               column: 1
             end:
-              offset: 56072
-              line: 967
+              offset: 56712
+              line: 976
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1472,298 +1481,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_core_brewing"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7066
-          line: 76
+          offset: 7113
+          line: 78
           column: 1
         end:
-          offset: 7379
-          line: 76
+          offset: 7426
+          line: 78
           column: 314
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_specific_alcohol_control"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7380
-          line: 77
+          offset: 7427
+          line: 79
           column: 1
         end:
-          offset: 7702
-          line: 77
+          offset: 7749
+          line: 79
           column: 323
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7703
-          line: 78
+          offset: 7750
+          line: 80
           column: 1
         end:
-          offset: 8031
-          line: 78
+          offset: 8078
+          line: 80
           column: 329
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_purchased_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 8032
-          line: 79
+          offset: 8079
+          line: 81
           column: 1
         end:
-          offset: 8289
-          line: 79
+          offset: 8336
+          line: 81
           column: 258
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 8290
-          line: 80
+          offset: 8337
+          line: 82
           column: 1
         end:
-          offset: 8509
-          line: 80
+          offset: 8556
+          line: 82
           column: 220
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44318"
       source_span:
         start:
-          offset: 44480
-          line: 925
+          offset: 44431
+          line: 933
           column: 1
         end:
-          offset: 44744
-          line: 925
+          offset: 44695
+          line: 933
           column: 265
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recovered_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44318"
       source_span:
         start:
-          offset: 44745
-          line: 926
+          offset: 44696
+          line: 934
           column: 1
         end:
-          offset: 45298
-          line: 926
+          offset: 45249
+          line: 934
           column: 554
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recycling_no_avoided_credit"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44318"
       source_span:
         start:
-          offset: 45299
-          line: 927
+          offset: 45250
+          line: 935
           column: 1
         end:
-          offset: 45671
-          line: 927
+          offset: 45622
+          line: 935
           column: 373
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_site_services"
       identity_kind: "explicit"
-      unit_id: "normative_44367"
+      unit_id: "normative_44318"
       source_span:
         start:
-          offset: 45672
-          line: 928
+          offset: 45623
+          line: 936
           column: 1
         end:
-          offset: 46050
-          line: 928
+          offset: 46001
+          line: 936
           column: 379
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56145
-          line: 971
+          offset: 56785
+          line: 980
           column: 1
         end:
-          offset: 56325
-          line: 971
+          offset: 56965
+          line: 980
           column: 181
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56326
-          line: 972
+          offset: 56966
+          line: 981
           column: 1
         end:
-          offset: 56672
-          line: 972
+          offset: 57312
+          line: 981
           column: 347
     - pointer: "/validation_rules/2"
       rule_id: "validate_alcohol_claim"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56673
-          line: 973
+          offset: 57313
+          line: 982
           column: 1
         end:
-          offset: 56948
-          line: 973
+          offset: 57588
+          line: 982
           column: 276
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56949
-          line: 974
+          offset: 57589
+          line: 983
           column: 1
         end:
-          offset: 57257
-          line: 974
+          offset: 57897
+          line: 983
           column: 309
     - pointer: "/validation_rules/4"
       rule_id: "validate_interprocess_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 57258
-          line: 975
+          offset: 57898
+          line: 984
           column: 1
         end:
-          offset: 57474
-          line: 975
+          offset: 58114
+          line: 984
           column: 217
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 57475
-          line: 976
+          offset: 58115
+          line: 985
           column: 1
         end:
-          offset: 57708
-          line: 976
+          offset: 58348
+          line: 985
           column: 234
     - pointer: "/validation_rules/6"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 57709
-          line: 977
+          offset: 58349
+          line: 986
           column: 1
         end:
-          offset: 58041
-          line: 977
+          offset: 58681
+          line: 986
           column: 333
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 58042
-          line: 978
+          offset: 58682
+          line: 987
           column: 1
         end:
-          offset: 58249
-          line: 978
+          offset: 58889
+          line: 987
           column: 208
     - pointer: "/validation_rules/8"
       rule_id: "validate_range_use"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 58250
-          line: 979
+          offset: 58890
+          line: 988
           column: 1
         end:
-          offset: 58537
-          line: 979
+          offset: 59177
+          line: 988
           column: 288
     - pointer: "/validation_rules/9"
       rule_id: "validate_sources_and_background"
       identity_kind: "explicit"
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 58538
-          line: 980
+          offset: 59178
+          line: 989
           column: 1
         end:
-          offset: 58789
-          line: 980
+          offset: 59429
+          line: 989
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 5703
-          line: 61
+          offset: 5750
+          line: 63
           column: 1
         end:
-          offset: 5724
-          line: 61
+          offset: 5771
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 5752
-          line: 65
+          offset: 5799
+          line: 67
           column: 1
         end:
-          offset: 6993
-          line: 72
+          offset: 7040
+          line: 74
           column: 229
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44367"
+      unit_id: "normative_44318"
       source_span:
         start:
-          offset: 44367
-          line: 921
+          offset: 44318
+          line: 929
           column: 1
         end:
-          offset: 44407
-          line: 921
+          offset: 44358
+          line: 929
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56050"
+      unit_id: "normative_56690"
       source_span:
         start:
-          offset: 56050
-          line: 967
+          offset: 56690
+          line: 976
           column: 1
         end:
-          offset: 56072
-          line: 967
+          offset: 56712
+          line: 976
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1772,5 +1781,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:349b3b4b8fc43cf6d682f7682760ef37ff6dd42bf59ff2c703745b3a2433a697"
-  generated_content_sha256: "sha256:58412bb1a332623b3bc3103726038ff53fc273790c3ce370f9bd89e19a9610d9"
+    sha256: "sha256:68f276aab39be137ae5bca706e6ac6a363d15a51057bb5b17f22510ad0e430e5"
+  generated_content_sha256: "sha256:07df276118bd78237d65164a8212da2356fbe699ea292b09ff426bf08cac3451"

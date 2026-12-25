@@ -35,11 +35,11 @@ The reference amount is net yarn mass. Paperboard cores, labels, and outer film 
 | How much | 1 kg net yarn mass, excluding the paperboard core, label, outer film, and other packaging. |
 | How well | Finished and saleable, with the fibre identity, construction, linear density, colour and finishing state, and retail package form declared. |
 | How long or cycle | One completed foreground retail-winding and packaging batch; no use duration is assigned. |
-| reference_flow_link | The measured net mass of conforming retail yarn output from `retail_winding_packaging`. |
+| reference_flow_link | `retail_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net yarn mass |
+| Reference amount | 1 |
 | Reference product flow | Man-made filament yarn (other than sewing thread), put up for retail sale `561c51b1-b4f9-4eea-b081-e096bf93820b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The reference amount is net yarn mass. Paperboard cores, labels, and outer film 
 | Required qualifiers | fibre origin as synthetic or artificial; polymer or regenerated-cellulosic fibre family and mass fraction; mono- or multifilament form; yarn construction and ply or cable status; linear density in tex with the measurement or conversion basis; colour and dyeing or finishing state; retail package form; net yarn mass excluding packaging; foreground production geography; electricity supply scenario |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The measured net mass of conforming retail yarn output from `retail_winding_packaging`.
+
+Quantity basis — 1 kg net yarn mass
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +103,7 @@ This is the composition- and construction-matched yarn entering mechanical retai
 - Amount rule: Record the calibrated net mass issued to the retail-winding batch, adjusted for documented opening and closing work-in-progress.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -114,7 +118,7 @@ This card represents one explicit supply scenario: 1-35 kV alternating current, 
 - Amount rule: Record submetered or meter-allocated electricity for the retail-winding and packaging batch, convert the recorded unit to MJ auditably, and normalize to measured net yarn output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_metering`
@@ -129,7 +133,7 @@ This is the single paperboard core incorporated into the retail yarn put-up. Its
 - Amount rule: Record issued core count and measured representative unit mass, reconcile unused returns, and calculate the mass incorporated into the batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -144,7 +148,7 @@ This is the paper label incorporated into the retail package. Adhesive, ink, or 
 - Amount rule: Record issued label count and measured representative unit mass, reconcile unused returns, and calculate the mass incorporated into the batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -159,7 +163,7 @@ This is the single LDPE outer-film component when the declared retail package us
 - Amount rule: Record film roll or bag mass issued, unused returns, and measured same-material waste; calculate the mass incorporated into the batch. Record zero only with evidence that no outer film is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -179,12 +183,14 @@ No default elementary input is assigned to this mechanical foreground process. A
 
 This is the conforming foreground output and the reference product. Its recorded amount is net yarn mass and excludes all packaging mass.
 
+Output measurement — Record calibrated gross and tare readings for conforming packages and report net yarn mass for the batch.
+
 - Selected flow: Man-made filament yarn (other than sewing thread), put up for retail sale `561c51b1-b4f9-4eea-b081-e096bf93820b`
 - Flow property / unit: Mass / kg
-- Amount rule: Record calibrated gross and tare readings for conforming packages and report net yarn mass for the batch.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_mass_balance`
@@ -201,7 +207,7 @@ This card records only man-made filament yarn offcuts, tangled yarn, and rejecte
 - Amount rule: Separately weigh the yarn waste from each batch and retain its declared recovery or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_tracking`
@@ -216,7 +222,7 @@ This card records damaged or rejected paperboard yarn-winding tubes generated on
 - Amount rule: Separately weigh rejected paperboard tubes by batch and retain their recovery or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_tracking`
@@ -231,7 +237,7 @@ This card records only LDPE film trim, damaged bags, or rejected outer film gene
 - Amount rule: Separately weigh the LDPE film waste by batch and retain its recovery or disposal destination. Record zero only when no LDPE film is used and the absence is documented.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg measured net retail yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_tracking`
@@ -251,14 +257,16 @@ No default elementary output is assigned to this mechanical foreground process. 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_mass_balance` | `retail_winding_packaging` | received_nonretail_filament_yarn; retail_product | scale and batch production records | lot_id; batch_id; fibre_family; composition; construction; linear_density; colour_finish; opening_wip_mass; received_net_mass; closing_wip_mass; product_gross_mass; product_tare_mass; product_net_mass | Calibrated scale readings tied to lot and batch identifiers; retain gross, tare, and net records. | kg | every lot and batch | complete reporting period with no omitted production batch | all retail-winding lines in the declared foreground site | sum by batch, reconcile work-in-progress, then normalize to conforming net yarn output | scale calibration status; signed batch record; lot traceability; gross-tare-net reconciliation |
-| `cp_electricity_metering` | `retail_winding_packaging` | cn_medium_voltage_electricity | electricity meter and machine-operation records | meter_id; start_reading; end_reading; recorded_unit; reading_time; machine_id; operating_time; batch_id; allocation_parameter | Prefer a dedicated submeter; otherwise use a documented physical allocation from the site meter to the batch. | native meter unit and MJ after conversion | each batch or shift with batch linkage | complete reporting period including start-up, shutdown, and idle energy assigned by the declared rule | all winding, conveying, labelling, and film-packing equipment inside the foreground boundary | subtract sequential readings, allocate only when needed, convert auditably to MJ, and normalize to net yarn output | meter identifier and calibration; reading evidence; operating log; conversion factor provenance; allocation calculation |
-| `cp_packaging_components` | `retail_winding_packaging` | paperboard_yarn_core; paper_retail_label; ldpe_retail_packaging_film | stores issue, return, supplier specification, and representative weighing records | component_id; material; supplier_lot; issued_count_or_mass; returned_unused_count_or_mass; sampled_unit_mass; incorporated_count; batch_id | Reconcile issued and returned components; determine component mass by direct weighing or count multiplied by a current measured representative unit mass. | count and kg | every packaging lot and production batch | complete reporting period | all packaging stations inside the foreground site | calculate each material and component separately and normalize incorporated mass to net yarn output | supplier specification; sample-weighing record; scale calibration; issue-return reconciliation |
-| `cp_waste_tracking` | `retail_winding_packaging` | filament_yarn_winding_waste; waste_paperboard_yarn_core; waste_ldpe_packaging_film | segregated waste weighing and destination records | waste_row_id; batch_id; container_tare; gross_mass; net_mass; material_identity; destination; transfer_date; transfer_record | Segregate and weigh each named waste stream; prohibit cross-material aggregation. | kg | every waste container and batch allocation | complete reporting period | all waste generation points inside the foreground boundary | sum each row_id by batch and normalize to net yarn output without avoided-burden credit | scale calibration; container label; transfer note; recycler or disposal receipt |
+| `cp_yarn_mass_balance` | `retail_winding_packaging` | received_nonretail_filament_yarn; retail_product | scale and batch production records | lot_id; batch_id; fibre_family; composition; construction; linear_density; colour_finish; opening_wip_mass; received_net_mass; closing_wip_mass; product_gross_mass; product_tare_mass; product_net_mass | Calibrated scale readings tied to lot and batch identifiers; retain gross, tare, and net records. sum by batch, reconcile work-in-progress, then normalize to conforming net yarn output | kg | every lot and batch | complete reporting period with no omitted production batch | all retail-winding lines in the declared foreground site | per 1 kg reference flow | scale calibration status; signed batch record; lot traceability; gross-tare-net reconciliation |
+| `cp_electricity_metering` | `retail_winding_packaging` | cn_medium_voltage_electricity | electricity meter and machine-operation records | meter_id; start_reading; end_reading; recorded_unit; reading_time; machine_id; operating_time; batch_id; allocation_parameter | Prefer a dedicated submeter; otherwise use a documented physical allocation from the site meter to the batch. subtract sequential readings, allocate only when needed, convert auditably to MJ, and normalize to net yarn output | native meter unit and MJ after conversion | each batch or shift with batch linkage | complete reporting period including start-up, shutdown, and idle energy assigned by the declared rule | all winding, conveying, labelling, and film-packing equipment inside the foreground boundary | per 1 kg reference flow | meter identifier and calibration; reading evidence; operating log; conversion factor provenance; allocation calculation |
+| `cp_packaging_components` | `retail_winding_packaging` | paperboard_yarn_core; paper_retail_label; ldpe_retail_packaging_film | stores issue, return, supplier specification, and representative weighing records | component_id; material; supplier_lot; issued_count_or_mass; returned_unused_count_or_mass; sampled_unit_mass; incorporated_count; batch_id | Reconcile issued and returned components; determine component mass by direct weighing or count multiplied by a current measured representative unit mass. calculate each material and component separately and normalize incorporated mass to net yarn output | count and kg | every packaging lot and production batch | complete reporting period | all packaging stations inside the foreground site | per 1 kg reference flow | supplier specification; sample-weighing record; scale calibration; issue-return reconciliation |
+| `cp_waste_tracking` | `retail_winding_packaging` | filament_yarn_winding_waste; waste_paperboard_yarn_core; waste_ldpe_packaging_film | segregated waste weighing and destination records | waste_row_id; batch_id; container_tare; gross_mass; net_mass; material_identity; destination; transfer_date; transfer_record | Segregate and weigh each named waste stream; prohibit cross-material aggregation. sum each row_id by batch and normalize to net yarn output without avoided-burden credit | kg | every waste container and batch allocation | complete reporting period | all waste generation points inside the foreground boundary | per 1 kg reference flow | scale calibration; container label; transfer note; recycler or disposal receipt |
 
 ### Calculation Rules
 

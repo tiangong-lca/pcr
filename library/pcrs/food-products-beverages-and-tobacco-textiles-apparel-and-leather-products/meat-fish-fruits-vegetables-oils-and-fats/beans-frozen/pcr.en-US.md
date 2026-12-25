@@ -41,7 +41,7 @@ This PCR excludes dried beans, canned or otherwise shelf-stable beans, peas, mix
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Beans, frozen `d6a6b877-75b8-48c5-b219-857c70de3e3d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -108,7 +108,7 @@ Record the weighed mass of accepted fresh beans entering preparation, including 
 - Amount rule: measured accepted fresh-bean mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen bean product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
@@ -126,13 +126,15 @@ Record the weighed mass of accepted fresh beans entering preparation, including 
 
 Record net make-up water used for washing, fluming, sorting, and equipment rinsing; separately disclose recycled circulation.
 
+Source basis — per 1 kg accepted fresh beans.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: metered net make-up water allocated to frozen-bean production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted fresh beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources:
@@ -149,13 +151,15 @@ Record net make-up water used for washing, fluming, sorting, and equipment rinsi
 
 Record metered or defensibly submeter-allocated electricity for conveying, sorting, cutting, pumps, and preparation equipment.
 
+Source basis — per 1 kg accepted fresh beans.
+
 - Selected flow: Electricity supply matching facility geography and voltage level
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity allocated to receiving and preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted fresh beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources:
@@ -176,13 +180,15 @@ Record metered or defensibly submeter-allocated electricity for conveying, sorti
 
 Calculate prepared bean mass after trimming, shelling, sorting, washing, and cutting as applicable, before blanching.
 
+Source basis — per 1 kg accepted fresh beans.
+
 - Selected flow: Prepared beans, intermediate product
 - Flow property / unit: Mass / kg
 - Amount rule: measured prepared-bean mass or mass balance from accepted input less segregated residues and losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted fresh beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources:
@@ -201,13 +207,15 @@ Calculate prepared bean mass after trimming, shelling, sorting, washing, and cut
 
 Record stems, strings, pods or shells where removed, defective beans, foreign vegetable matter, and other segregated preparation residues by destination.
 
+Source basis — per 1 kg accepted fresh beans.
+
 - Selected flow: Bean preparation residues
 - Flow property / unit: Mass / kg
 - Amount rule: measured residue mass by treatment or recovery destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted fresh beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources:
@@ -224,13 +232,15 @@ Record stems, strings, pods or shells where removed, defective beans, foreign ve
 
 Record wastewater leaving preparation, net of measured internal recycling, and identify whether it is sent to on-site or external treatment.
 
+Source basis — per 1 kg accepted fresh beans.
+
 - Selected flow: Food-processing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge or calculated net water balance for preparation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted fresh beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources:
@@ -257,13 +267,15 @@ No elementary flow is prescribed by default. Record direct releases only when me
 
 Record the prepared-bean mass transferred from preparation to the blancher.
 
+Source basis — per 1 kg blanched and cooled beans.
+
 - Selected flow: Prepared beans, intermediate product
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg blanched and cooled beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blanching_cooling_records`
 - Sources: `codex-cxs-320-2015`
@@ -280,13 +292,15 @@ Record the prepared-bean mass transferred from preparation to the blancher.
 
 Record purchased steam or heat by meter; if fuel is combusted on site, record the fuel and direct emissions instead of duplicating purchased heat.
 
+Source basis — per 1 kg blanched and cooled beans.
+
 - Selected flow: Steam, heat, or fuel matching the declared blanching technology
 - Flow property / unit: Energy / MJ
 - Amount rule: metered thermal energy or carrier quantity converted using a disclosed heating value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg blanched and cooled beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blanching_cooling_records`
 - Sources: `codex-cxs-320-2015`
@@ -303,13 +317,15 @@ Record purchased steam or heat by meter; if fuel is combusted on site, record th
 
 Record net make-up water for blanching and cooling, separately from internally recirculated water.
 
+Source basis — per 1 kg blanched and cooled beans.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: metered net make-up water allocated to blanching and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg blanched and cooled beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blanching_cooling_records`
 - Sources:
@@ -330,13 +346,15 @@ Record net make-up water for blanching and cooling, separately from internally r
 
 Record the mass after adequate blanching, cooling, and draining or dewatering and before quick freezing.
 
+Source basis — per 1 kg prepared beans entering blanching.
+
 - Selected flow: Blanched and cooled beans, intermediate product
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass after cooling and draining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared beans entering blanching
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blanching_cooling_records`
 - Sources: `codex-cxs-320-2015`
@@ -355,13 +373,15 @@ Record the mass after adequate blanching, cooling, and draining or dewatering an
 
 Record net wastewater discharge, including controlled overflow and cleaning discharge allocated to the process, by treatment destination.
 
+Source basis — per 1 kg blanched and cooled beans.
+
 - Selected flow: Food-processing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge or calculated water balance after internal recycling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg blanched and cooled beans
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_blanching_cooling_records`
 - Sources:
@@ -388,13 +408,15 @@ Record direct combustion emissions only when fuel is burned within this process 
 
 Record the cooled, drained bean mass entering the quick-freezing equipment.
 
+Source basis — per 1 kg bulk frozen beans leaving the freezer.
+
 - Selected flow: Blanched and cooled beans, intermediate product
 - Flow property / unit: Mass / kg
 - Amount rule: measured freezer-feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg bulk frozen beans leaving the freezer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quick_freezing_records`
 - Sources:
@@ -411,13 +433,15 @@ Record the cooled, drained bean mass entering the quick-freezing equipment.
 
 Record electricity for freezing equipment and process-attributable refrigeration auxiliaries; prevent overlap with frozen-storage electricity.
 
+Source basis — per 1 kg bulk frozen beans leaving the freezer.
+
 - Selected flow: Electricity supply matching facility geography and voltage level
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or submeter-allocated electricity for quick freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg bulk frozen beans leaving the freezer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quick_freezing_records`
 - Sources: `codex-cxs-320-2015`; `codex-cxc-8-1976`
@@ -434,13 +458,15 @@ Record electricity for freezing equipment and process-attributable refrigeration
 
 Calculate process-attributable refrigerant make-up from system-level purchase, recovery, charge, and inventory records using an explicit allocation basis.
 
+Source basis — per 1 kg frozen product handled by the connected refrigeration system.
+
 - Selected flow: Refrigerant matching the installed system
 - Flow property / unit: Mass / kg
 - Amount rule: allocated refrigerant inventory loss over the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen product handled by the connected refrigeration system
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory_records`
 - Sources:
@@ -461,13 +487,15 @@ Calculate process-attributable refrigerant make-up from system-level purchase, r
 
 Record conforming frozen bean mass after the product thermal centre reaches the declared freezing condition and before final packaging or storage allocation.
 
+Source basis — per 1 kg blanched beans entering the freezer.
+
 - Selected flow: Bulk frozen beans, intermediate product
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming freezer output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg blanched beans entering the freezer
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quick_freezing_records`
 - Sources: `codex-cxs-320-2015`; `codex-cxc-8-1976`
@@ -486,13 +514,15 @@ Record conforming frozen bean mass after the product thermal centre reaches the 
 
 Report the identity and allocated mass of unrecovered refrigerant loss as a direct elementary emission; report zero only with complete charge and recovery reconciliation.
 
+Source basis — per 1 kg frozen product handled by the connected refrigeration system.
+
 - Selected flow: Refrigerant emission to air matching the installed substance
 - Flow property / unit: Mass / kg
 - Amount rule: calculated unrecovered refrigerant loss allocated to frozen-bean throughput
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen product handled by the connected refrigeration system
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory_records`
 - Sources:
@@ -520,7 +550,7 @@ Record the bulk frozen bean mass transferred into packaging and facility-gate fr
 - Amount rule: measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen bean product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_records`
@@ -543,7 +573,7 @@ Record primary and allocated secondary packaging separately by material and excl
 - Amount rule: purchased packaging issued to conforming product less documented returns and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen bean product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_records`
@@ -561,12 +591,14 @@ Record primary and allocated secondary packaging separately by material and excl
 
 Record electricity allocated to in-plant frozen storage from completion of freezing until dispatch, using the declared storage duration and excluding downstream distribution.
 
+Source basis — per 1 kg net conforming frozen bean product for the declared in-plant storage duration.
+
 - Selected flow: Electricity supply matching facility geography and voltage level
 - Flow property / unit: Energy / kWh
 - Amount rule: metered storage electricity allocated by occupied capacity-time or measured product throughput and declared duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen bean product for the declared in-plant storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_records`
@@ -588,12 +620,14 @@ Record electricity allocated to in-plant frozen storage from completion of freez
 
 This is the declared reference product at the processing-facility gate after normalization to net product mass.
 
+Output measurement — fixed reference amount of 1 kg net frozen beans excluding packaging.
+
 - Selected flow: Beans, frozen `d6a6b877-75b8-48c5-b219-857c70de3e3d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net frozen beans excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference frozen bean product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -619,7 +653,7 @@ Record damaged, trimmed, or unused packaging leaving the foreground system by ma
 - Amount rule: measured packaging waste or calculated material balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen bean product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_records`
@@ -642,7 +676,7 @@ Record off-specification or damaged frozen beans by recovery, rework, food use, 
 - Amount rule: measured nonconforming mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen bean product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_records`
@@ -675,11 +709,11 @@ Record direct refrigerant emissions from frozen storage under `refrigerant_to_ai
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_preparation_records` | `receiving_and_preparation` | fresh beans, prepared beans, water, electricity, residues, and wastewater | receiving, production, meter, and waste records | lot id; species/type; supplier; incoming mass; accepted mass; prepared mass; water intake; recycled water; discharge; electricity; residue mass; destination; timestamps | calibrated scales, calibrated water and electricity meters, batch records, and waste transfer records | kg; m3; kWh | per lot or batch with monthly meter reconciliation | representative production period, normally at least 12 consecutive months or the full seasonal campaign | all lines and shifts producing the declared product at the facility | sum attributable records, reconcile inventory change, allocate shared meters by documented causal driver, then normalize to net reference output | calibration certificates, meter identifiers, lot traceability, reconciliation, and signed waste records |
-| `cp_blanching_cooling_records` | `blanching_and_cooling` | bean transfer, thermal energy, water, wastewater, time, and temperature | batch, meter, boiler or heat-supply, and temperature records | batch id; input/output mass; blanch time; blanch temperature; cooling condition; steam/heat/fuel; make-up water; recycled water; discharge; timestamps | calibrated scales and temperature sensors, energy and water meters, and batch-control export | kg; °C; s or min; MJ; m3 | per batch for mass and temperature; continuous or shift meter readings with monthly reconciliation | representative production period, normally at least 12 consecutive months or the full seasonal campaign | all relevant blanchers, coolers, lines, and shifts | reconcile batch mass and utility meters; allocate shared utilities by measured run time, throughput, or heat duty; normalize to stage output and reference flow | sensor and meter calibration, batch completeness, utility reconciliation, and deviation records |
-| `cp_quick_freezing_records` | `quick_freezing` | freezer feed, freezer output, electricity, and product temperature | batch, meter, freezer-control, and temperature records | batch id; feed mass; conforming output mass; electricity; freezer technology; air set point; thermal-centre measurement; stabilization time; excursion record | calibrated scales, submeter or defensible meter allocation, and calibrated product-temperature probe or validated equivalent method | kg; kWh; °C; min | per batch for mass and thermal-centre verification; continuous or shift electricity data | representative production period, normally at least 12 consecutive months or the full seasonal campaign | every freezer and shift producing the declared product | reconcile feed and output mass; allocate freezer electricity by metered line use or throughput-time; normalize to conforming output | scale and temperature-probe calibration, meter coverage, control-system export, and excursion disposition |
-| `cp_refrigerant_inventory_records` | `quick_freezing` | refrigerant make-up and emission | refrigeration-system inventory and maintenance records | refrigerant identity; opening charge; additions; recovery; transfer; closing charge; service date; leak event; connected equipment; frozen throughput | annual or campaign mass-balance reconciliation supported by purchase, recovery, and maintenance records | kg | each service event with annual or campaign reconciliation | same reporting period as production data | all refrigeration systems serving freezing and included frozen storage | unrecovered loss = opening charge + additions - recovery - transfers - closing charge; allocate once by metered refrigeration duty or documented throughput-time | invoices, service logs, recovery records, charge inventory, and reconciliation sign-off |
-| `cp_packaging_storage_records` | `packaging_and_frozen_storage` | bulk frozen input, packaging, storage electricity, finished product, and wastes | packaging issue, production, warehouse, dispatch, meter, and waste records | batch id; product input/output mass; packaging material and mass; packaging inventory; storage entry/exit; storage duration; air and product temperatures; electricity; waste mass; destination | calibrated scales, packaging inventory records, warehouse-management timestamps, calibrated temperature monitoring, electricity meters, and waste records | kg; kWh; °C; day | per batch or dispatch; continuous temperature; monthly electricity reconciliation | representative production period, normally at least 12 consecutive months or the full seasonal campaign | all packaging lines and frozen stores serving the declared product | reconcile product and packaging balances; allocate storage electricity by occupied capacity-time or measured refrigeration duty; normalize to net dispatched product | scale and sensor calibration, inventory reconciliation, dispatch traceability, temperature logs, and excursion disposition |
+| `cp_receiving_preparation_records` | `receiving_and_preparation` | fresh beans, prepared beans, water, electricity, residues, and wastewater | receiving, production, meter, and waste records | lot id; species/type; supplier; incoming mass; accepted mass; prepared mass; water intake; recycled water; discharge; electricity; residue mass; destination; timestamps | calibrated scales, calibrated water and electricity meters, batch records, and waste transfer records. sum attributable records, reconcile inventory change, allocate shared meters by documented causal driver, then normalize to net reference output | kg; m3; kWh | per lot or batch with monthly meter reconciliation | representative production period, normally at least 12 consecutive months or the full seasonal campaign | all lines and shifts producing the declared product at the facility | per 1 kg reference flow | calibration certificates, meter identifiers, lot traceability, reconciliation, and signed waste records |
+| `cp_blanching_cooling_records` | `blanching_and_cooling` | bean transfer, thermal energy, water, wastewater, time, and temperature | batch, meter, boiler or heat-supply, and temperature records | batch id; input/output mass; blanch time; blanch temperature; cooling condition; steam/heat/fuel; make-up water; recycled water; discharge; timestamps | calibrated scales and temperature sensors, energy and water meters, and batch-control export. reconcile batch mass and utility meters; allocate shared utilities by measured run time, throughput, or heat duty; normalize to stage output and reference flow | kg; °C; s or min; MJ; m3 | per batch for mass and temperature; continuous or shift meter readings with monthly reconciliation | representative production period, normally at least 12 consecutive months or the full seasonal campaign | all relevant blanchers, coolers, lines, and shifts | per 1 kg reference flow | sensor and meter calibration, batch completeness, utility reconciliation, and deviation records |
+| `cp_quick_freezing_records` | `quick_freezing` | freezer feed, freezer output, electricity, and product temperature | batch, meter, freezer-control, and temperature records | batch id; feed mass; conforming output mass; electricity; freezer technology; air set point; thermal-centre measurement; stabilization time; excursion record | calibrated scales, submeter or defensible meter allocation, and calibrated product-temperature probe or validated equivalent method. reconcile feed and output mass; allocate freezer electricity by metered line use or throughput-time; normalize to conforming output | kg; kWh; °C; min | per batch for mass and thermal-centre verification; continuous or shift electricity data | representative production period, normally at least 12 consecutive months or the full seasonal campaign | every freezer and shift producing the declared product | per 1 kg reference flow | scale and temperature-probe calibration, meter coverage, control-system export, and excursion disposition |
+| `cp_refrigerant_inventory_records` | `quick_freezing` | refrigerant make-up and emission | refrigeration-system inventory and maintenance records | refrigerant identity; opening charge; additions; recovery; transfer; closing charge; service date; leak event; connected equipment; frozen throughput | annual or campaign mass-balance reconciliation supported by purchase, recovery, and maintenance records. unrecovered loss = opening charge + additions - recovery - transfers - closing charge; allocate once by metered refrigeration duty or documented throughput-time | kg | each service event with annual or campaign reconciliation | same reporting period as production data | all refrigeration systems serving freezing and included frozen storage | per 1 kg reference flow | invoices, service logs, recovery records, charge inventory, and reconciliation sign-off |
+| `cp_packaging_storage_records` | `packaging_and_frozen_storage` | bulk frozen input, packaging, storage electricity, finished product, and wastes | packaging issue, production, warehouse, dispatch, meter, and waste records | batch id; product input/output mass; packaging material and mass; packaging inventory; storage entry/exit; storage duration; air and product temperatures; electricity; waste mass; destination | calibrated scales, packaging inventory records, warehouse-management timestamps, calibrated temperature monitoring, electricity meters, and waste records. reconcile product and packaging balances; allocate storage electricity by occupied capacity-time or measured refrigeration duty; normalize to net dispatched product | kg; kWh; °C; day | per batch or dispatch; continuous temperature; monthly electricity reconciliation | representative production period, normally at least 12 consecutive months or the full seasonal campaign | all packaging lines and frozen stores serving the declared product | per 1 kg reference flow | scale and sensor calibration, inventory reconciliation, dispatch traceability, temperature logs, and excursion disposition |
 
 ### Calculation Rules
 
@@ -690,6 +724,7 @@ Record direct refrigerant emissions from frozen storage under `refrigerant_to_ai
 | `cr_shared_utility_allocation` | shared electricity, heat, water, and cold storage | allocate shared totals using the most causal measured driver available, in order: submetered use, equipment run-time multiplied by measured load, mass-throughput time, or occupied capacity-time; disclose the chosen driver | shared meter total; driver measurements; production output | attributable utility amount | `iso-14044-2006` |
 | `cr_refrigerant_loss` | connected refrigeration systems | unrecovered refrigerant loss = opening charge + additions - recovery - transfers - closing charge; allocate the result once across products served by the system | charge inventory; purchases; recovery; transfers; throughput or refrigeration-duty driver | kg refrigerant emitted per reference flow | `mass-balance-identity` |
 | `cr_storage_duration` | frozen-storage electricity | storage allocation driver = occupied product mass × storage duration; allocate common storage electricity by the declared driver unless direct metering is available | warehouse entry/exit timestamps; occupied mass; electricity meter | kWh storage electricity per reference flow and declared duration | `codex-cxc-8-1976` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

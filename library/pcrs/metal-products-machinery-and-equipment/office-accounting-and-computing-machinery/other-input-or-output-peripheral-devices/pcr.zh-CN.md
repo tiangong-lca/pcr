@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 同型号合格完整设备，同时报告对应台数 |
 | How well | 通过声明的协议、接口、读写及验收测试，记录判废条件 |
 | How long or cycle | 一个制造报告期；不作使用寿命主张。服务比较需另行声明工作周期及寿命 |
-| reference_flow_link | reference_product |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -94,7 +94,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格完整设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly_test`
@@ -109,7 +109,7 @@ inclusion_condition：安装 ABS 外壳时。记录模塑成品质量、树脂�
 - 数量规则：报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格完整设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly_test`
@@ -124,7 +124,7 @@ inclusion_condition：设备配有 USB 电缆时。记录完整电缆质量、�
 - 数量规则：报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格完整设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly_test`
@@ -139,7 +139,7 @@ inclusion_condition：设备配有 USB 电缆时。记录完整电缆质量、�
 - 数量规则：报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格完整设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly_test`
@@ -152,13 +152,15 @@ inclusion_condition：设备配有 USB 电缆时。记录完整电缆质量、�
 
 按单一型号及配置记录合格完整设备。排除包装质量。包装过程使用相同的合格产出分母。
 
+产出计量　报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg。
+
 - 选定流：其他输入或输出外围设备 `25b5cd7d-87b6-4790-8626-ce835d1edcad`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 单位组：`93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格完整设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly_test`
@@ -175,7 +177,7 @@ inclusion_condition：无法修复的读卡器组件离厂处理时。记录实�
 - 数量规则：报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格完整设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly_test`
@@ -196,7 +198,7 @@ inclusion_condition：交付使用瓦楞纸箱时。称量分摊到合格设备�
 - 数量规则：报告期实测数量除以合格设备净质量；参考产出归一化为 1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格完整设备
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_packing`
@@ -210,12 +212,14 @@ inclusion_condition：交付使用瓦楞纸箱时。称量分摊到合格设备�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_assembly_test | assembly_test | 组件；电力；合格和废弃设备 | 生产记录 | 型号；批次；组件领退料质量；期初期末库存；合格台数；单台净质量；废品质量；kWh；测试时长；功率；返工；处理去向 | 称量并核对库存；计量含测试主机的用电；保留验收及废物转移记录 | kg; count; kWh; h | 逐批及逐计量间隔 | 声明的连续代表性报告期 | 单场址及型号 | 合计净领用及实测能耗，除以合格净质量，避免重复计返工 | 校准；物料清单；库存核对；供应商组成；测试日志 |
-| cp_packing | packing | 纸箱消耗 | 包装记录 | 纸箱质量；领退数量；合格设备质量；配置 | 称量代表性纸箱，核对领用及交付记录 | kg; count | 每批发货 | 与装配相同报告期 | 相同场址及型号 | 纸箱净用量除以合格设备质量 | 秤校准及包装物料清单 |
+| cp_assembly_test | assembly_test | 组件；电力；合格和废弃设备 | 生产记录 | 型号；批次；组件领退料质量；期初期末库存；合格台数；单台净质量；废品质量；kWh；测试时长；功率；返工；处理去向 | 称量并核对库存；计量含测试主机的用电；保留验收及废物转移记录。合计净领用及实测能耗，除以合格净质量，避免重复计返工 | kg; count; kWh; h | 逐批及逐计量间隔 | 声明的连续代表性报告期 | 单场址及型号 | 每 1 kg 参考流 | 校准；物料清单；库存核对；供应商组成；测试日志 |
+| cp_packing | packing | 纸箱消耗 | 包装记录 | 纸箱质量；领退数量；合格设备质量；配置 | 称量代表性纸箱，核对领用及交付记录。纸箱净用量除以合格设备质量 | kg; count | 每批发货 | 与装配相同报告期 | 相同场址及型号 | 每 1 kg 参考流 | 秤校准及包装物料清单 |
 
 ### 计算规则
 

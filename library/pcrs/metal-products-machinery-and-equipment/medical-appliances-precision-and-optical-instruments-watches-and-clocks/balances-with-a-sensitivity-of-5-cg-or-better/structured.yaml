@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Each purchased material or component requires a geographically and technologically representative upstream dataset matching composition and product state; component datasets must not double count material production already decomposed in the bill of materials."
   disclosure: "Declare foreground sites, supplier-versus-in-house fabrication split, sensing technology, product and packaging mass, sensitivity basis, included accessories, allocation choices, electricity geography, data year, cut-offs and any extended life-cycle modules."
 reference_flow_definition:
-  reference_amount: "1 Item(s)"
+  reference_amount: "1"
   product_flow_ref:
     name: "Balance with a sensitivity of 5 cg or better (Tiangong UUID unresolved)"
     uuid: ""
@@ -126,7 +126,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -147,7 +147,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -168,7 +168,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -189,7 +189,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted complete balance fitted with a glass draft shield"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -210,7 +210,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -229,7 +229,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -249,7 +249,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -269,7 +269,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -289,7 +289,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -307,7 +307,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -325,13 +325,13 @@ process_inventory:
           name: "Balance with a sensitivity of 5 cg or better (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
-          description: "Record only complete balances that pass the declared acceptance tests and meet the category sensitivity threshold."
+          description: "Record only complete balances that pass the declared acceptance tests and meet the category sensitivity threshold. Output measurement — counted accepted balances; normalize to exactly one accepted unit."
           amount:
-            expression: "counted accepted balances; normalize to exactly one accepted unit"
+            expression: "1 Item(s)"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "one accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -354,7 +354,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -374,7 +374,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -392,7 +392,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -412,7 +412,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per accepted complete balance"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -445,24 +445,24 @@ dataset_production:
       flow_role: "material, component and packaging inputs"
       record_type: "approved bill of materials; supplier declarations; receiving and weighing records"
       raw_fields: "model_id; supplier_part_id; material_or_component_identity; composition; quantity_per_unit; measured_mass; included_accessories; packaging_configuration; supplier_geography; product_state"
-      collection_method: "Reconcile the released bill of materials to measured product and packaging mass; verify supplier composition and prevent component/material double counting"
+      collection_method: "Reconcile the released bill of materials to measured product and packaging mass; verify supplier composition and prevent component/material double counting. Sum verified input mass by atomic flow and divide by accepted balances; retain route-specific not-applicable evidence"
       unit: "kg and Item(s)"
       frequency: "each engineering release and supplier change"
       temporal_coverage: "production-weighted configuration for the reporting period"
       site_scope: "all foreground product models and supplying sites in scope"
-      aggregation_rule: "Sum verified input mass by atomic flow and divide by accepted balances; retain route-specific not-applicable evidence"
+      aggregation_rule: "per reference flow"
       quality_evidence: "signed bill-of-materials release; calibration record for scales; supplier specification; mass-reconciliation record"
     - protocol_id: cp_electricity_records
       process_id: "balance_manufacture"
       flow_role: "purchased manufacturing electricity"
       record_type: "calibrated meter, submeter and electricity-invoice records"
       raw_fields: "meter_id; opening_reading; closing_reading; unit; voltage_level; grid_supplier; production_period; machine_or_test_time; accepted_units; rejected_units"
-      collection_method: "Read calibrated meters or invoices and map submetered and allocated loads to fabrication, assembly, adjustment, warm-up and testing"
+      collection_method: "Read calibrated meters or invoices and map submetered and allocated loads to fabrication, assembly, adjustment, warm-up and testing. Convert kWh to MJ and allocate with the declared causal driver; divide by accepted units while retaining rejected-unit burdens"
       unit: "kWh or MJ"
       frequency: "monthly or production batch"
       temporal_coverage: "at least twelve representative months or the complete shorter campaign"
       site_scope: "every foreground manufacturing site"
-      aggregation_rule: "Convert kWh to MJ and allocate with the declared causal driver; divide by accepted units while retaining rejected-unit burdens"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration or invoice reconciliation; allocation-driver record; completeness check against site total"
     - protocol_id: cp_accepted_output
       process_id: "balance_manufacture"
@@ -481,12 +481,12 @@ dataset_production:
       flow_role: "segregated manufacturing wastes"
       record_type: "scale tickets, waste transfer notes, recycler receipts and mass-balance records"
       raw_fields: "waste_id; material_identity; gross_mass; tare_mass; destination; treatment_route; hazardous_status; production_period; accepted_units"
-      collection_method: "Use calibrated floor-scale tickets, recycler receipts or mass-balance records; keep steel, aluminium, ABS and populated PCB waste separate"
+      collection_method: "Use calibrated floor-scale tickets, recycler receipts or mass-balance records; keep steel, aluminium, ABS and populated PCB waste separate. Net waste mass equals gross minus tare; allocate by direct process record or declared causal driver and divide by accepted units"
       unit: "kg"
       frequency: "each shipment with monthly reconciliation"
       temporal_coverage: "same period as production and electricity records"
       site_scope: "every foreground manufacturing site"
-      aggregation_rule: "Net waste mass equals gross minus tare; allocate by direct process record or declared causal driver and divide by accepted units"
+      aggregation_rule: "per reference flow"
       quality_evidence: "scale calibration; waste transfer note; recycler receipt; material segregation audit"
   calculation_rules:
     - id: calc_rule_1
@@ -597,18 +597,18 @@ data_sources:
     used_for: "Representative product construction evidence for ABS, die-cast aluminium, stainless steel, glass, PET and electrical supply; not a quantitative range source"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9654f947cbb15e9acaed2bf8c6edd08759ef40b1d3d70f1ee96e0c7bae0d4b16"
+  source_sha256: "sha256:924154d65988beb8666838b20c3e66767372b55653251ba1621e1d0ec7204bdc"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5542"
+    - unit_id: "normative_5534"
       family: "system_boundary"
       span:
         start:
-          offset: 5542
+          offset: 5534
           line: 60
           column: 1
         end:
-          offset: 8468
+          offset: 8460
           line: 82
           column: 1
       markdown: "## 5. System Boundary\n\nThe cradle-to-gate model includes upstream production of inventoried materials, components, electricity and sales packaging plus foreground fabrication, assembly, adjustment, performance testing and packaging. Supplier processes are represented by compatible upstream datasets. Direct facility exchanges are not duplicated in supplier datasets.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Product-specific bill of materials and supplier component states at receipt, together with site utility and waste records for the manufacturing period |\n| starting_condition_role | Primary foreground evidence for the aggregated cradle-to-gate manufacturing model |\n| product_classification_scope | Complete balances within this PCR; separately sold parts, accessories, weights and other weighing machinery remain outside this category |\n| recursive_input_rule | A same-category balance used as a test or reference instrument is capital equipment, not a consumed balance input. A balance incorporated for resale must be disclosed and represented by a separate upstream dataset rather than recursively applying this PCR inside the same foreground process. |\n| upstream_dataset_requirement | Each purchased material or component requires a geographically and technologically representative upstream dataset matching composition and product state; component datasets must not double count material production already decomposed in the bill of materials. |\n| disclosure | Declare foreground sites, supplier-versus-in-house fabrication split, sensing technology, product and packaging mass, sensitivity basis, included accessories, allocation choices, electricity geography, data year, cut-offs and any extended life-cycle modules. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_rule_1` | cradle_to_gate_model | Include upstream production of every inventoried material, component, electricity and packaging input plus foreground fabrication, assembly, adjustment, testing and packaging through the accepted factory-gate output. | `un-cpc-3-0-structure-2025`; `mettler-toledo-me-reference-manual` |\n| `boundary_rule_2` | route_specific_operations | Include an in-house fabrication operation only when it is performed by the reporting site; otherwise represent the received component with a compatible supplier dataset and prevent double counting of its constituent material route. |  |\n| `boundary_rule_3` | extended_modules | Report use, maintenance, calibration services, distribution and end-of-life separately when brought into scope; they are not part of this cradle-to-gate reference result. |  |\n| `boundary_rule_4` | metrological_identity | Retain evidence that the output satisfies the 5 cg-or-better identity and distinguish sensitivity from discrimination, repeatability and warm-up characteristics. | `oiml-r76-1-2006` |\n\n"
@@ -628,11 +628,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5542
+              offset: 5534
               line: 60
               column: 1
             end:
-              offset: 5563
+              offset: 5555
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -648,16 +648,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21566"
+    - unit_id: "normative_21393"
       family: "allocation"
       span:
         start:
-          offset: 21566
-          line: 335
+          offset: 21393
+          line: 337
           column: 1
         end:
-          offset: 22745
-          line: 344
+          offset: 22572
+          line: 346
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | foreground_subdivision | Prefer subdivision and direct metering for balance models, fabrication cells and acceptance-test stations before applying allocation. |  |\n| `allocation_rule_2` | shared_site_electricity_and_waste | When direct metering is unavailable, allocate shared electricity and waste using a documented causal driver such as machine time, tested-unit time or measured mass throughput; accepted-unit count may be used only when product models have comparable resource intensity. |  |\n| `allocation_rule_3` | scrap_and_recycling | Report scrap mass and receiving route explicitly. Do not subtract avoided virgin production or assign a recycling credit unless the chosen study method requires it and the allocation method is declared consistently. |  |\n| `allocation_rule_4` | rejected_and_reworked_units | Exclude rejected units from the reference denominator; retain their attributable materials, electricity and waste in the foreground totals. Reworked units contribute only incremental rework burdens before acceptance. |  |\n\n"
       headings:
@@ -676,12 +676,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21566
-              line: 335
+              offset: 21393
+              line: 337
               column: 1
             end:
-              offset: 21606
-              line: 335
+              offset: 21433
+              line: 337
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -696,16 +696,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29439"
+    - unit_id: "normative_29475"
       family: "validation"
       span:
         start:
-          offset: 29439
-          line: 374
+          offset: 29475
+          line: 378
           column: 1
         end:
-          offset: 30667
-          line: 384
+          offset: 30703
+          line: 388
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | reference_flow | Confirm exactly one accepted balance is the reference amount and verify documented sensitivity is 5 cg (50 mg) or better. | `un-cpc-3-0-structure-2025`; `oiml-r76-1-2006` |\n| `validation_rule_2` | inventory_reconciliation | Confirm all 15 prescribed atomic rows are present or carry documented not-applicable evidence, and confirm each collected or calculated row links to its collection protocol. |  |\n| `validation_rule_3` | bilingual_uuid_identity | Confirm English and Chinese UUID-bearing flow names exactly match the state-100 Tiangong baseNames and that UUID, property and unit group agree across languages. |  |\n| `validation_rule_4` | mass_and_route_consistency | Reconcile material, component, packaging and waste masses; confirm supplier components and their decomposed constituent materials are not double counted. | `mettler-toledo-me-reference-manual` |\n| `validation_rule_5` | allocation_and_period | Confirm electricity and waste allocation uses the declared causal driver, rejected units remain outside the denominator, and production, utility and waste periods align. |  |\n\n"
       headings:
@@ -724,12 +724,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29439
-              line: 374
+              offset: 29475
+              line: 378
               column: 1
             end:
-              offset: 29461
-              line: 374
+              offset: 29497
+              line: 378
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -748,233 +748,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5542"
+      unit_id: "normative_5534"
       source_span:
         start:
-          offset: 5565
+          offset: 5557
           line: 62
           column: 1
         end:
-          offset: 5909
+          offset: 5901
           line: 62
           column: 345
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_5542"
+      unit_id: "normative_5534"
       source_span:
         start:
-          offset: 7401
+          offset: 7393
           line: 77
           column: 1
         end:
-          offset: 7732
+          offset: 7724
           line: 77
           column: 332
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_5542"
+      unit_id: "normative_5534"
       source_span:
         start:
-          offset: 7733
+          offset: 7725
           line: 78
           column: 1
         end:
-          offset: 8019
+          offset: 8011
           line: 78
           column: 287
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_5542"
+      unit_id: "normative_5534"
       source_span:
         start:
-          offset: 8020
+          offset: 8012
           line: 79
           column: 1
         end:
-          offset: 8236
+          offset: 8228
           line: 79
           column: 217
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_5542"
+      unit_id: "normative_5534"
       source_span:
         start:
-          offset: 8237
+          offset: 8229
           line: 80
           column: 1
         end:
-          offset: 8466
+          offset: 8458
           line: 80
           column: 230
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_21566"
+      unit_id: "normative_21393"
       source_span:
         start:
-          offset: 21679
-          line: 339
+          offset: 21506
+          line: 341
           column: 1
         end:
-          offset: 21866
-          line: 339
+          offset: 21693
+          line: 341
           column: 188
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_21566"
+      unit_id: "normative_21393"
       source_span:
         start:
-          offset: 21867
-          line: 340
+          offset: 21694
+          line: 342
           column: 1
         end:
-          offset: 22200
-          line: 340
+          offset: 22027
+          line: 342
           column: 334
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_21566"
+      unit_id: "normative_21393"
       source_span:
         start:
-          offset: 22201
-          line: 341
+          offset: 22028
+          line: 343
           column: 1
         end:
-          offset: 22467
-          line: 341
+          offset: 22294
+          line: 343
           column: 267
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_21566"
+      unit_id: "normative_21393"
       source_span:
         start:
-          offset: 22468
-          line: 342
+          offset: 22295
+          line: 344
           column: 1
         end:
-          offset: 22743
-          line: 342
+          offset: 22570
+          line: 344
           column: 276
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_29439"
+      unit_id: "normative_29475"
       source_span:
         start:
-          offset: 29534
-          line: 378
+          offset: 29570
+          line: 382
           column: 1
         end:
-          offset: 29747
-          line: 378
+          offset: 29783
+          line: 382
           column: 214
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_29439"
+      unit_id: "normative_29475"
       source_span:
         start:
-          offset: 29748
-          line: 379
+          offset: 29784
+          line: 383
           column: 1
         end:
-          offset: 29977
-          line: 379
+          offset: 30013
+          line: 383
           column: 230
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_29439"
+      unit_id: "normative_29475"
       source_span:
         start:
-          offset: 29978
-          line: 380
+          offset: 30014
+          line: 384
           column: 1
         end:
-          offset: 30194
-          line: 380
+          offset: 30230
+          line: 384
           column: 217
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_29439"
+      unit_id: "normative_29475"
       source_span:
         start:
-          offset: 30195
-          line: 381
+          offset: 30231
+          line: 385
           column: 1
         end:
-          offset: 30442
-          line: 381
+          offset: 30478
+          line: 385
           column: 248
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_29439"
+      unit_id: "normative_29475"
       source_span:
         start:
-          offset: 30443
-          line: 382
+          offset: 30479
+          line: 386
           column: 1
         end:
-          offset: 30665
-          line: 382
+          offset: 30701
+          line: 386
           column: 223
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5542"
+      unit_id: "normative_5534"
       source_span:
         start:
-          offset: 5542
+          offset: 5534
           line: 60
           column: 1
         end:
-          offset: 5563
+          offset: 5555
           line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5542"
+      unit_id: "normative_5534"
       source_span:
         start:
-          offset: 5937
+          offset: 5929
           line: 66
           column: 1
         end:
-          offset: 7328
+          offset: 7320
           line: 73
           column: 276
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21566"
+      unit_id: "normative_21393"
       source_span:
         start:
-          offset: 21566
-          line: 335
+          offset: 21393
+          line: 337
           column: 1
         end:
-          offset: 21606
-          line: 335
+          offset: 21433
+          line: 337
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29439"
+      unit_id: "normative_29475"
       source_span:
         start:
-          offset: 29439
-          line: 374
+          offset: 29475
+          line: 378
           column: 1
         end:
-          offset: 29461
-          line: 374
+          offset: 29497
+          line: 378
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -983,5 +983,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9654f947cbb15e9acaed2bf8c6edd08759ef40b1d3d70f1ee96e0c7bae0d4b16"
-  generated_content_sha256: "sha256:39c5f62b9c1456295057836a2f8d3129e79ef602ab3122b7e4baf0c9bb2ae4c3"
+    sha256: "sha256:924154d65988beb8666838b20c3e66767372b55653251ba1621e1d0ec7204bdc"
+  generated_content_sha256: "sha256:704f67244b70824ac7cf13db199f288bc4211c560a92743ed890bf702252061b"

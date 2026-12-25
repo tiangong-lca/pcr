@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，不含包装 |
 | How well | 符合生产者声明的组成、固形物或干物质含量、物态、食品安全规格和放行标准 |
 | How long or cycle | 设施门口一个已放行生产批次；声明放行前储存温度和储存时长 |
-| reference_flow_link | Tiangong Product 流 `0238a5c5-5b90-4881-8277-cd862a581eb8` |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 肉类、鱼类、甲壳类、软体动物或其他水生无脊椎动物的提取物和汁液 `0238a5c5-5b90-4881-8277-cd862a581eb8` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 精确动物物种；精确组织、器官、部位或加工部分；产品身份必须恰为 `extract` 或 `juice`；水提、热提、压榨或酶辅助路线；物态；实测固形物或干物质含量；浓缩状态；脱脂状态；盐和加工助剂状态；保藏处理；包装组件；储存温度；生产地域；生产期间 |
 
 构建前景数据包时，`必需限定信息` 中每项信息都必须在元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息即表示参考流不完整。类别级 Tiangong 名称不授权创建混合物种、混合组织、混合产品或混合状态数据集。
+
+产品及交付条件　Tiangong Product 流 `0238a5c5-5b90-4881-8277-cd862a581eb8`
+
+计量口径　1 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -116,7 +120,7 @@ Beef skeletal muscle 仅在数据包锁定该精确物种和组织时跨越设�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -131,7 +135,7 @@ Chicken skeletal muscle 仅在数据包锁定该精确物种和组织时跨越�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -146,7 +150,7 @@ Atlantic cod skeletal muscle 仅在数据包锁定该精确物种和组织时跨
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -161,7 +165,7 @@ Whiteleg shrimp meat 仅在数据包锁定该精确物种和组织时跨越设�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -176,7 +180,7 @@ Blue crab meat 仅在数据包锁定该精确物种和组织时跨越设施边�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -191,7 +195,7 @@ Blue mussel meat 仅在数据包锁定该精确物种和组织时跨越设施边
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -206,7 +210,7 @@ European squid mantle 仅在数据包锁定该精确物种和组织时跨越设�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -221,7 +225,7 @@ Sea cucumber body wall 仅在数据包锁定该精确物种和组织时跨越设
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -236,7 +240,7 @@ Grid electricity 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：计量并分配给实际使用该电力的批次或期间。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_utility_records`
@@ -251,7 +255,7 @@ Potable process water 仅在实际跨越本过程边界时作为一个具体交�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_water_records`
@@ -266,7 +270,7 @@ Potable water ice 仅在实际跨越本过程边界时作为一个具体交换�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_material_mass`
@@ -291,7 +295,7 @@ Raw-material rinse wastewater 作为一个物理上独立的废物流记录，�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_wastewater_records`
@@ -314,7 +318,7 @@ Grid electricity 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：计量并分配给实际使用该电力的批次或期间。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_utility_records`
@@ -329,7 +333,7 @@ Purchased steam 仅在实际跨越本过程边界时作为一个具体交换独�
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_extraction_utility_records`
@@ -344,7 +348,7 @@ Purchased hot water 仅在实际跨越本过程边界时作为一个具体交换
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_extraction_utility_records`
@@ -359,7 +363,7 @@ Potable process water 仅在实际跨越本过程边界时作为一个具体交�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_ingredient_mass`
@@ -374,7 +378,7 @@ Sodium chloride 仅在实际跨越本过程边界时作为一个具体交换独�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_ingredient_mass`
@@ -389,7 +393,7 @@ Papain 仅在实际跨越本过程边界时作为一个具体交换独立记录�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_ingredient_mass`
@@ -404,7 +408,7 @@ Citric acid 仅在实际跨越本过程边界时作为一个具体交换独立�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_ingredient_mass`
@@ -419,7 +423,7 @@ Hydrochloric acid 仅在实际跨越本过程边界时作为一个具体交换�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_ingredient_mass`
@@ -434,7 +438,7 @@ Sodium hydroxide 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_ingredient_mass`
@@ -449,7 +453,7 @@ Polydimethylsiloxane 仅在实际跨越本过程边界时作为一个具体交�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_ingredient_mass`
@@ -482,7 +486,7 @@ Grid electricity 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：计量并分配给实际使用该电力的批次或期间。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_utility_records`
@@ -497,7 +501,7 @@ Potable process water 仅在实际跨越本过程边界时作为一个具体交�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_utility_records`
@@ -512,7 +516,7 @@ Diatomaceous earth 仅在实际跨越本过程边界时作为一个具体交换�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filter_media_mass`
@@ -527,7 +531,7 @@ Activated carbon 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filter_media_mass`
@@ -542,7 +546,7 @@ Cellulose filter aid 仅在实际跨越本过程边界时作为一个具体交�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filter_media_mass`
@@ -557,7 +561,7 @@ Polypropylene filter cartridge 仅在实际跨越本过程边界时作为一个�
 - 数量规则：由相应采集协议的实测记录计算，并保留分配依据和单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_filter_media_mass`
@@ -572,7 +576,7 @@ Polyethersulfone ultrafiltration membrane 仅在实际跨越本过程边界时�
 - 数量规则：由相应采集协议的实测记录计算，并保留分配依据和单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_filter_media_mass`
@@ -595,7 +599,7 @@ Recovered beef fat 仅在符合已声明规格并有证据表明离开设施用�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_mass`
@@ -610,7 +614,7 @@ Recovered Atlantic cod oil 仅在符合已声明规格并有证据表明离开�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_mass`
@@ -625,7 +629,7 @@ Recovered whiteleg shrimp oil 仅在符合已声明规格并有证据表明离�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_mass`
@@ -640,7 +644,7 @@ Recovered whiteleg shrimp shell 仅在符合已声明规格并有证据表明离
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_mass`
@@ -655,7 +659,7 @@ Recovered blue crab shell 仅在符合已声明规格并有证据表明离开设
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_mass`
@@ -672,7 +676,7 @@ Beef extraction press cake 作为一个物理上独立的废物流记录，不�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -687,7 +691,7 @@ Atlantic cod extraction press cake 作为一个物理上独立的废物流记录
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -702,7 +706,7 @@ Whiteleg shrimp extraction press cake 作为一个物理上独立的废物流记
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -717,7 +721,7 @@ Blue mussel extraction press cake 作为一个物理上独立的废物流记录�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -732,7 +736,7 @@ European squid extraction press cake 作为一个物理上独立的废物流记�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -747,7 +751,7 @@ Sea cucumber extraction press cake 作为一个物理上独立的废物流记录
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -762,7 +766,7 @@ Spent diatomaceous earth 作为一个物理上独立的废物流记录，不得�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -777,7 +781,7 @@ Spent activated carbon 作为一个物理上独立的废物流记录，不得与
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_waste_mass`
@@ -792,7 +796,7 @@ Spent polypropylene filter cartridge 作为一个物理上独立的废物流记�
 - 数量规则：由相应采集协议的实测记录计算，并保留分配依据和单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_separation_waste_mass`
@@ -807,7 +811,7 @@ Spent polyethersulfone ultrafiltration membrane 作为一个物理上独立的�
 - 数量规则：由相应采集协议的实测记录计算，并保留分配依据和单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_separation_waste_mass`
@@ -822,7 +826,7 @@ Separation wastewater 作为一个物理上独立的废物流记录，不得与�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separation_wastewater_records`
@@ -845,7 +849,7 @@ Grid electricity 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：计量并分配给实际使用该电力的批次或期间。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_utility_records`
@@ -860,7 +864,7 @@ Purchased steam 仅在实际跨越本过程边界时作为一个具体交换独�
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_concentration_utility_records`
@@ -875,7 +879,7 @@ Purchased hot water 仅在实际跨越本过程边界时作为一个具体交换
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_concentration_utility_records`
@@ -890,7 +894,7 @@ Compressed air 仅在实际跨越本过程边界时作为一个具体交换独�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_compressed_air_records`
@@ -915,7 +919,7 @@ Evaporator condensate wastewater 作为一个物理上独立的废物流记录�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_evaporator_condensate_records`
@@ -932,7 +936,7 @@ Particulate matter, less than or equal to 10 micrometres, to air 作为一个独
 - 数量规则：用物质特定实测浓度和对应干气体积计算，或采用有记录的场址特定燃料平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_stack_measurements`
@@ -953,7 +957,7 @@ Grid electricity 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：计量并分配给实际使用该电力的批次或期间。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooling_utility_records`
@@ -968,7 +972,7 @@ Purchased chilled water 仅在实际跨越本过程边界时作为一个具体�
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling_utility_records`
@@ -983,7 +987,7 @@ Ammonia refrigerant, R717 按具体物质单独记录，不得与其他制冷剂
 - 数量规则：按该具体物质的期初、补充、回收、退回和期末库存平衡计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling_refrigerant_inventory`
@@ -1010,7 +1014,7 @@ Ammonia to air 作为一个独立基本流记录，并由同一报告区间的�
 - 数量规则：按该具体物质的期初、补充、回收、退回和期末库存平衡计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooling_refrigerant_inventory`
@@ -1031,7 +1035,7 @@ Potable process water 仅在实际跨越本过程边界时作为一个具体交�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_utility_records`
@@ -1046,7 +1050,7 @@ Grid electricity 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：计量并分配给实际使用该电力的批次或期间。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_utility_records`
@@ -1061,7 +1065,7 @@ Purchased steam 仅在实际跨越本过程边界时作为一个具体交换独�
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_utility_records`
@@ -1076,7 +1080,7 @@ Purchased hot water 仅在实际跨越本过程边界时作为一个具体交换
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_utility_records`
@@ -1091,7 +1095,7 @@ Sodium hydroxide 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cip_chemical_mass`
@@ -1106,7 +1110,7 @@ Nitric acid 仅在实际跨越本过程边界时作为一个具体交换独立�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cip_chemical_mass`
@@ -1121,7 +1125,7 @@ Peracetic acid 仅在实际跨越本过程边界时作为一个具体交换独�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cip_chemical_mass`
@@ -1136,7 +1140,7 @@ Sodium hypochlorite 仅在实际跨越本过程边界时作为一个具体交换
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cip_chemical_mass`
@@ -1161,7 +1165,7 @@ Cleaning-in-place wastewater 作为一个物理上独立的废物流记录，不
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cip_wastewater_records`
@@ -1176,7 +1180,7 @@ Wastewater-treatment sludge 作为一个物理上独立的废物流记录，不�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_sludge_mass`
@@ -1193,7 +1197,7 @@ Chemical oxygen demand to water 作为一个独立基本流记录，并由同一
 - 数量规则：实测该污染物浓度乘以同一时段对应排放体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_discharge_sampling`
@@ -1208,7 +1212,7 @@ Biochemical oxygen demand, 5 days, to water 作为一个独立基本流记录，
 - 数量规则：实测该污染物浓度乘以同一时段对应排放体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_discharge_sampling`
@@ -1223,7 +1227,7 @@ Total suspended solids to water 作为一个独立基本流记录，并由同一
 - 数量规则：实测该污染物浓度乘以同一时段对应排放体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_discharge_sampling`
@@ -1238,7 +1242,7 @@ Total nitrogen to water 作为一个独立基本流记录，并由同一报告�
 - 数量规则：实测该污染物浓度乘以同一时段对应排放体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_discharge_sampling`
@@ -1253,7 +1257,7 @@ Total phosphorus to water 作为一个独立基本流记录，并由同一报告
 - 数量规则：实测该污染物浓度乘以同一时段对应排放体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_discharge_sampling`
@@ -1268,7 +1272,7 @@ Chloride to water 作为一个独立基本流记录，并由同一报告区间�
 - 数量规则：实测该污染物浓度乘以同一时段对应排放体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_discharge_sampling`
@@ -1289,7 +1293,7 @@ Natural gas 仅在实际跨越本过程边界时作为一个具体交换独立�
 - 数量规则：依据相应采集协议的前景记录直接取得该具体交换量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_mass_energy`
@@ -1304,7 +1308,7 @@ Diesel fuel 仅在实际跨越本过程边界时作为一个具体交换独立�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_mass_energy`
@@ -1319,7 +1323,7 @@ Liquefied petroleum gas 仅在实际跨越本过程边界时作为一个具体�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_mass_energy`
@@ -1334,7 +1338,7 @@ Boiler feedwater 仅在实际跨越本过程边界时作为一个具体交换独
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_water_records`
@@ -1357,7 +1361,7 @@ On-site generated steam 仅在实际跨越本过程边界时作为一个具体�
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_generated_heat_records`
@@ -1372,7 +1376,7 @@ On-site generated hot water 仅在实际跨越本过程边界时作为一个具�
 - 数量规则：由实测质量或流量以及实测焓或温度差计算有用能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_generated_heat_records`
@@ -1389,7 +1393,7 @@ Boiler blowdown wastewater 作为一个物理上独立的废物流记录，不�
 - 数量规则：由经校准仪表直接计量，或由有记录的经校准罐体积推导。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_blowdown_records`
@@ -1406,7 +1410,7 @@ Carbon dioxide, fossil, to air 作为一个独立基本流记录，并由同一�
 - 数量规则：用物质特定实测浓度和对应干气体积计算，或采用有记录的场址特定燃料平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stack_emissions`
@@ -1421,7 +1425,7 @@ Nitrogen oxides, expressed as nitrogen dioxide, to air 作为一个独立基本�
 - 数量规则：用物质特定实测浓度和对应干气体积计算，或采用有记录的场址特定燃料平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stack_emissions`
@@ -1436,7 +1440,7 @@ Sulfur dioxide to air 作为一个独立基本流记录，并由同一报告区�
 - 数量规则：用物质特定实测浓度和对应干气体积计算，或采用有记录的场址特定燃料平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stack_emissions`
@@ -1451,7 +1455,7 @@ Particulate matter, less than or equal to 10 micrometres, to air 作为一个独
 - 数量规则：用物质特定实测浓度和对应干气体积计算，或采用有记录的场址特定燃料平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stack_emissions`
@@ -1466,7 +1470,7 @@ Carbon monoxide to air 作为一个独立基本流记录，并由同一报告区
 - 数量规则：用物质特定实测浓度和对应干气体积计算，或采用有记录的场址特定燃料平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stack_emissions`
@@ -1481,7 +1485,7 @@ Methane to air 作为一个独立基本流记录，并由同一报告区间的�
 - 数量规则：用物质特定实测浓度和对应干气体积计算，或采用有记录的场址特定燃料平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stack_emissions`
@@ -1502,7 +1506,7 @@ Carbon dioxide refrigerant, R744 按具体物质单独记录，不得与其他�
 - 数量规则：按该具体物质的期初、补充、回收、退回和期末库存平衡计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_refrigerant_inventory`
@@ -1517,7 +1521,7 @@ Carbon dioxide refrigerant, R744 按具体物质单独记录，不得与其他�
 - 数量规则：按该具体物质的期初、补充、回收、退回和期末库存平衡计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_refrigerant_inventory`
@@ -1532,7 +1536,7 @@ Glass bottle 作为一个具体包装组件独立记录，不与其他包装组�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1547,7 +1551,7 @@ High-density polyethylene bottle 作为一个具体包装组件独立记录，�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1562,7 +1566,7 @@ Steel drum 作为一个具体包装组件独立记录，不与其他包装组件
 - 数量规则：由相应采集协议的实测记录计算，并保留分配依据和单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1577,7 +1581,7 @@ Kraft-paper sack 作为一个具体包装组件独立记录，不与其他包装
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1592,7 +1596,7 @@ Low-density polyethylene liner 作为一个具体包装组件独立记录，不�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1607,7 +1611,7 @@ Paperboard carton 作为一个具体包装组件独立记录，不与其他包�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1622,7 +1626,7 @@ Wooden pallet 作为一个具体包装组件独立记录，不与其他包装组
 - 数量规则：由相应采集协议的实测记录计算，并保留分配依据和单位换算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1637,7 +1641,7 @@ Low-density polyethylene stretch film 作为一个具体包装组件独立记录
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_component_mass`
@@ -1655,12 +1659,14 @@ Low-density polyethylene stretch film 作为一个具体包装组件独立记录
 
 该输出是具有已锁定物种、组织、物态、固形物含量和包装配置的一种提取物或汁液。
 
+产出计量　恰好 1 kg 不含包装的合格净产品。
+
 - 选定流：肉类、鱼类、甲壳类、软体动物或其他水生无脊椎动物的提取物和汁液 `0238a5c5-5b90-4881-8277-cd862a581eb8`
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
-- 数量规则：恰好 1 kg 不含包装的合格净产品。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3.0-21185`
@@ -1676,7 +1682,7 @@ Waste glass bottle 作为一个物理上独立的废物流记录，不得与其�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste_mass`
@@ -1691,7 +1697,7 @@ Waste high-density polyethylene bottle 作为一个物理上独立的废物流�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste_mass`
@@ -1706,7 +1712,7 @@ Waste steel drum 作为一个物理上独立的废物流记录，不得与其他
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste_mass`
@@ -1721,7 +1727,7 @@ Waste kraft-paper sack 作为一个物理上独立的废物流记录，不得与
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste_mass`
@@ -1736,7 +1742,7 @@ Waste low-density polyethylene 作为一个物理上独立的废物流记录，�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste_mass`
@@ -1751,7 +1757,7 @@ Waste paperboard carton 作为一个物理上独立的废物流记录，不得�
 - 数量规则：由经校准称量或库存记录直接取得该具体交换质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste_mass`
@@ -1768,7 +1774,7 @@ Carbon dioxide, fossil, to air 作为一个独立基本流记录，并由同一�
 - 数量规则：按该具体物质的期初、补充、回收、退回和期末库存平衡计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_refrigerant_inventory`
@@ -1783,7 +1789,7 @@ Carbon dioxide, fossil, to air 作为一个独立基本流记录，并由同一�
 - 数量规则：按该具体物质的期初、补充、回收、退回和期末库存平衡计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_refrigerant_inventory`
@@ -1803,41 +1809,43 @@ Carbon dioxide, fossil, to air 作为一个独立基本流记录，并由同一�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_material_mass` | `raw_material_receipt_and_preparation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_receipt_utility_records` | `raw_material_receipt_and_preparation` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | kWh | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_receipt_water_records` | `raw_material_receipt_and_preparation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_receipt_wastewater_records` | `raw_material_receipt_and_preparation` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_extraction_utility_records` | `aqueous_extraction_or_hydrolysis` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | kWh; kg; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_extraction_ingredient_mass` | `aqueous_extraction_or_hydrolysis` | 每种具名物质 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg or m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_separation_utility_records` | `separation_and_clarification` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | kWh or m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_filter_media_mass` | `separation_and_clarification` | 每种具名过滤介质 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_coproduct_mass` | `separation_and_clarification` | 每个已放行共产品 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_separation_waste_mass` | `separation_and_clarification` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_separation_wastewater_records` | `separation_and_clarification` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_concentration_utility_records` | `concentration_or_drying` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | kWh; kg; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_compressed_air_records` | `concentration_or_drying` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_evaporator_condensate_records` | `concentration_or_drying` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_drying_stack_measurements` | `concentration_or_drying` | 每种具名空气排放 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 将物质特定实测浓度与同一时段实测气体或废水体积配对。 | kg/m3 and m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_cooling_utility_records` | `cooling_packaging_and_storage` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | kWh; m3; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_cooling_refrigerant_inventory` | `cooling_packaging_and_storage` | 氨制冷剂 | 充注与库存记录 | 物质；期初库存；采购；补充；回收；退回；期末库存；设备 | 对冷却设备完成 R717 专项质量平衡 | kg | 每次维修事件及年度结算 | 完整报告期 | 设备与设施 | 单独计算 R717 损失，并按有记录的设备维修活动分配 | 维修发票、钢瓶称量和库存签字 |
-| `cp_storage_refrigerant_inventory` | `packaging_and_storage` | 二氧化碳和 HFC-134a 制冷剂 | 充注与库存记录 | 物质；期初库存；采购；补充；回收；退回；期末库存；设备 | 对 R744 和 R134a 储存设备分别完成质量平衡 | kg | 每次维修事件及年度结算 | 完整报告期 | 设备与设施 | 按物质分别计算损失，并按有记录的设备维修活动分配 | 维修发票、钢瓶称量和库存签字 |
-| `cp_sanitation_utility_records` | `cleaning_and_wastewater_management` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3; kWh; kg; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_cip_chemical_mass` | `cleaning_and_wastewater_management` | 每种具名物质 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_cip_wastewater_records` | `cleaning_and_wastewater_management` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_wastewater_sludge_mass` | `cleaning_and_wastewater_management` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_wastewater_discharge_sampling` | `cleaning_and_wastewater_management` | 每种具名水体污染物 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 将物质特定实测浓度与同一时段实测气体或废水体积配对。 | m3 and kg/m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_fuel_mass_energy` | `onsite_energy_generation` | 每种具名燃料 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg or MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_boiler_water_records` | `onsite_energy_generation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_generated_heat_records` | `onsite_energy_generation` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_boiler_blowdown_records` | `onsite_energy_generation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_stack_emissions` | `onsite_energy_generation` | 每种具名空气排放 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 将物质特定实测浓度与同一时段实测气体或废水体积配对。 | kg/m3 and m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_packaging_component_mass` | `packaging_and_storage` | 每个包装组件 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
+| `cp_receipt_material_mass` | `raw_material_receipt_and_preparation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_receipt_utility_records` | `raw_material_receipt_and_preparation` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | kWh | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_receipt_water_records` | `raw_material_receipt_and_preparation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_receipt_wastewater_records` | `raw_material_receipt_and_preparation` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_extraction_utility_records` | `aqueous_extraction_or_hydrolysis` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | kWh; kg; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_extraction_ingredient_mass` | `aqueous_extraction_or_hydrolysis` | 每种具名物质 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg or m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_separation_utility_records` | `separation_and_clarification` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | kWh or m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_filter_media_mass` | `separation_and_clarification` | 每种具名过滤介质 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_coproduct_mass` | `separation_and_clarification` | 每个已放行共产品 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_separation_waste_mass` | `separation_and_clarification` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_separation_wastewater_records` | `separation_and_clarification` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_concentration_utility_records` | `concentration_or_drying` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | kWh; kg; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_compressed_air_records` | `concentration_or_drying` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_evaporator_condensate_records` | `concentration_or_drying` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_drying_stack_measurements` | `concentration_or_drying` | 每种具名空气排放 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 将物质特定实测浓度与同一时段实测气体或废水体积配对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg/m3 and m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_cooling_utility_records` | `cooling_packaging_and_storage` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | kWh; m3; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_cooling_refrigerant_inventory` | `cooling_packaging_and_storage` | 氨制冷剂 | 充注与库存记录 | 物质；期初库存；采购；补充；回收；退回；期末库存；设备 | 对冷却设备完成 R717 专项质量平衡。单独计算 R717 损失，并按有记录的设备维修活动分配 | kg | 每次维修事件及年度结算 | 完整报告期 | 设备与设施 | 每 1 kg 参考流 | 维修发票、钢瓶称量和库存签字 |
+| `cp_storage_refrigerant_inventory` | `packaging_and_storage` | 二氧化碳和 HFC-134a 制冷剂 | 充注与库存记录 | 物质；期初库存；采购；补充；回收；退回；期末库存；设备 | 对 R744 和 R134a 储存设备分别完成质量平衡。按物质分别计算损失，并按有记录的设备维修活动分配 | kg | 每次维修事件及年度结算 | 完整报告期 | 设备与设施 | 每 1 kg 参考流 | 维修发票、钢瓶称量和库存签字 |
+| `cp_sanitation_utility_records` | `cleaning_and_wastewater_management` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3; kWh; kg; MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_cip_chemical_mass` | `cleaning_and_wastewater_management` | 每种具名物质 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_cip_wastewater_records` | `cleaning_and_wastewater_management` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_wastewater_sludge_mass` | `cleaning_and_wastewater_management` | 每种具体废物流 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_wastewater_discharge_sampling` | `cleaning_and_wastewater_management` | 每种具名水体污染物 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 将物质特定实测浓度与同一时段实测气体或废水体积配对。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 and kg/m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_fuel_mass_energy` | `onsite_energy_generation` | 每种具名燃料 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg or MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_boiler_water_records` | `onsite_energy_generation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_generated_heat_records` | `onsite_energy_generation` | 按载体拆分的公用工程 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | MJ | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_boiler_blowdown_records` | `onsite_energy_generation` | 协议对应的具体交换 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 读取经校准专用仪表；仅在有记录时由经校准罐体或热力参数推导。按具体交换汇总并归一化至 1 kg 合格净产品 | m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_stack_emissions` | `onsite_energy_generation` | 每种具名空气排放 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 将物质特定实测浓度与同一时段实测气体或废水体积配对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg/m3 and m3 | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
+| `cp_packaging_component_mass` | `packaging_and_storage` | 每个包装组件 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
 | `cp_reference_product_mass` | `packaging_and_storage` | 已放行参考产品 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
-| `cp_packaging_waste_mass` | `packaging_and_storage` | 每种包装废物 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 按具体交换汇总并归一化至 1 kg 合格净产品 | 校准记录、原始记录和复核签字 |
+| `cp_packaging_waste_mass` | `packaging_and_storage` | 每种包装废物 | 场址原始记录 | 具体流身份；数值；单位；时间；批次；设备；去向；质量证据 | 用经校准秤、库存或批次记录分别计量每个具体流，并与批次或报告期核对。按具体交换汇总并归一化至 1 kg 合格净产品 | kg | 每批次、事件或规定监测周期 | 完整代表期 | 设施或排放点 | 每 1 kg 参考流 | 校准记录、原始记录和复核签字 |
 
 ### 计算规则
 

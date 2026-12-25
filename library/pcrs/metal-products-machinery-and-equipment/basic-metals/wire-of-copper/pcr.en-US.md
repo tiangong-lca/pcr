@@ -33,11 +33,11 @@ The representative product is uncoated bare wire at the factory gate. A metallic
 | How much | 1,000 kg net mass of conforming wire at the factory gate, excluding reel, spool, and packaging mass |
 | How well | Meets the declared product specification for composition or purity, dimensions and tolerances, temper, surface condition, and applicable electrical and mechanical properties |
 | How long or cycle | Production during the declared reporting period; no use-phase service is included |
-| reference_flow_link | Factory-gate output of `finishing_inspection_and_packaging` |
+| reference_flow_link | `conforming_copper_wire_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | copper wire `4f197beb-7b3b-11dd-ad8b-0800200c9a66` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The representative product is uncoated bare wire at the factory gate. A metallic
 | Required qualifiers | copper or copper-alloy grade and governing specification; purity or composition; nominal diameter or cross-sectional area and tolerance; round or profiled shape; individual-wire or pre-stranding state; declared temper state (hard-drawn / intermediate / annealed / soft); bare surface and any metallic treatment; wire-rod source and production route; primary and recycled-content basis where claimed; production geography and reference period; declared conductivity or resistivity and mechanical-property basis where specified |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — Factory-gate output of `finishing_inspection_and_packaging`
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +104,14 @@ Rules:
 
 Record the gross metal-bearing rod crossing the foreground boundary. No default UUID is assigned until an identity matching the declared grade, route, dimensions, and quantitative reference is confirmed.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Copper or copper-alloy wire rod
 - Flow property / unit: Mass / kg
 - Amount rule: measured gross rod input on the declared metal-mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rod_input_records`
@@ -117,12 +121,14 @@ Record the gross metal-bearing rod crossing the foreground boundary. No default 
 
 Record cleaning, descaling, or pickling agents only when consumed by the declared route, separated by substance or formulation.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Surface-preparation chemical by substance or formulation
 - Flow property / unit: Mass / kg
 - Amount rule: net consumed mass from issue, inventory, return, and disposal records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
@@ -132,12 +138,14 @@ Record cleaning, descaling, or pickling agents only when consumed by the declare
 
 Record freshwater or supplied process water used for cleaning, rinsing, or pickling and distinguish gross circulation from net intake.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: measured or balanced net water intake
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
@@ -155,13 +163,15 @@ Record freshwater or supplied process water used for cleaning, rinsing, or pickl
 
 Record the metal mass transferred to the first drawing pass after any surface preparation.
 
+Source basis — process reference.
+
 - Selected flow: Prepared copper or copper-alloy wire rod
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated mass balance from rod input and preparation losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_mass_balance_records`
 - Sources: `asm-copper-wire-cable-1998`
@@ -172,12 +182,14 @@ Record the metal mass transferred to the first drawing pass after any surface pr
 
 Record collected oxide, scale, sludge, and copper-bearing cleaning residues by treatment destination.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Copper-bearing preparation residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured collected waste mass, including moisture-basis disclosure where material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
@@ -187,12 +199,14 @@ Record collected oxide, scale, sludge, and copper-bearing cleaning residues by t
 
 Record spent cleaning or pickling bath and rinse-water waste when discharged or sent to treatment.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Spent preparation bath or rinse
 - Flow property / unit: Mass / kg
 - Amount rule: measured or balanced mass sent to onsite or offsite treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
@@ -210,13 +224,15 @@ Record spent cleaning or pickling bath and rinse-water waste when discharged or 
 
 Record the copper-bearing transfer entering the represented drawing sequence.
 
+Source basis — process reference.
+
 - Selected flow: Prepared copper or copper-alloy rod or prior-pass wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated stage balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_mass_balance_records`
 - Sources: `asm-copper-wire-cable-1998`
@@ -225,12 +241,14 @@ Record the copper-bearing transfer entering the represented drawing sequence.
 
 Include rod breakdown, intermediate and fine drawing, capstans, pumps, cooling, filtration, and line auxiliaries represented by the meter boundary.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Electricity supplied to drawing
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drawing_energy_records`
@@ -240,12 +258,14 @@ Include rod breakdown, intermediate and fine drawing, capstans, pumps, cooling, 
 
 Record each lubricant, emulsion concentrate, additive, and make-up component separately; do not count the circulating bath charge as consumed material.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Drawing lubricant or emulsion component
 - Flow property / unit: Mass / kg
 - Amount rule: net consumed mass from issue, inventory, recovery, and disposal records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drawing_auxiliary_records`
@@ -255,12 +275,14 @@ Record each lubricant, emulsion concentrate, additive, and make-up component sep
 
 Record make-up and discharged water for drawing cooling, emulsion preparation, and cleaning, excluding closed-loop recirculation.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: measured or balanced net water intake
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drawing_auxiliary_records`
@@ -278,13 +300,15 @@ Record make-up and discharged water for drawing cooling, emulsion preparation, a
 
 Record wire leaving the represented drawing sequence before conditional annealing or finishing.
 
+Source basis — process reference.
+
 - Selected flow: Drawn copper or copper-alloy wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated stage balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_mass_balance_records`
 - Sources: `astm-b1-2018`; `bechem-wire-drawing`
@@ -295,12 +319,14 @@ Record wire leaving the represented drawing sequence before conditional annealin
 
 Record breaks, end cuts, start-up wire, and other copper-bearing drawing scrap, distinguishing internal return from offsite recovery.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Copper-bearing drawing scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by destination and internal-return status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
@@ -310,12 +336,14 @@ Record breaks, end cuts, start-up wire, and other copper-bearing drawing scrap, 
 
 Record spent drawing fluid, filter residue, and wastewater by onsite or offsite treatment route.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Spent drawing fluid and wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured or balanced mass leaving the drawing loop for treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
@@ -333,13 +361,15 @@ Record spent drawing fluid, filter residue, and wastewater by onsite or offsite 
 
 Record the wire mass entering batch, strand, resistance, induction, or other declared annealing equipment.
 
+Source basis — process reference.
+
 - Selected flow: Hard-drawn copper or copper-alloy wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated stage balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_mass_balance_records`
 - Sources: `astm-b3-2024`; `aoyama-copper-wire-annealing-1989`
@@ -348,12 +378,14 @@ Record the wire mass entering batch, strand, resistance, induction, or other dec
 
 Record electricity for heating, drives, protective-atmosphere equipment, cooling, drying, and included auxiliaries.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Electricity supplied to annealing
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_energy_records`
@@ -363,12 +395,14 @@ Record electricity for heating, drives, protective-atmosphere equipment, cooling
 
 Record direct fuel, protective atmosphere gas, cooling or annealing fluid, and make-up water as separate flows when used.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Annealing fuel or process auxiliary by substance
 - Flow property / unit: Mass or energy / kg or MJ
 - Amount rule: measured net consumption by fuel, gas, fluid, or water type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_auxiliary_records`
@@ -386,13 +420,15 @@ Record direct fuel, protective atmosphere gas, cooling or annealing fluid, and m
 
 Record wire transferred from annealing to finishing with the achieved temper and surface state declared.
 
+Source basis — process reference.
+
 - Selected flow: Annealed copper or copper-alloy wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated stage balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_mass_balance_records`
 - Sources: `astm-b3-2024`; `aoyama-copper-wire-annealing-1989`
@@ -403,12 +439,14 @@ Record wire transferred from annealing to finishing with the achieved temper and
 
 Record annealing rejects, copper scrap, spent fluid, and wastewater separately by material and destination.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Annealing scrap or spent fluid by material
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by material, treatment destination, and internal-return status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
@@ -426,13 +464,15 @@ Record annealing rejects, copper scrap, spent fluid, and wastewater separately b
 
 Record the wire mass entering cleaning, drying, dimensional and property inspection, spooling, and packing.
 
+Source basis — process reference.
+
 - Selected flow: Drawn or annealed copper or copper-alloy wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated stage balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_mass_balance_records`
 - Sources: `astm-b1-2018`; `astm-b3-2024`; `astm-b250-2026`
@@ -441,12 +481,14 @@ Record the wire mass entering cleaning, drying, dimensional and property inspect
 
 Record reels, spools, coils, liners, wraps, pallets, and other packaging separately from the reference-product mass.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Packaging material by material and item type
 - Flow property / unit: Mass / kg
 - Amount rule: measured or purchasing-record mass supplied to conforming product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -464,12 +506,14 @@ Record reels, spools, coils, liners, wraps, pallets, and other packaging separat
 
 This is the reference product. Record only uninsulated individual wire meeting the declared grade, dimensions, temper, surface state, and quality specification.
 
+Output measurement — measured net conforming product mass excluding reel, spool, pallet, and packaging. Source basis — 1,000 kg conforming copper wire output.
+
 - Selected flow: copper wire `4f197beb-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net conforming product mass excluding reel, spool, pallet, and packaging
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_output_and_quality_records`
@@ -481,12 +525,14 @@ This is the reference product. Record only uninsulated individual wire meeting t
 
 Record rejected wire and end cuts separately from conforming output and distinguish rework, internal return, and offsite recovery.
 
+Source basis — per 1,000 kg conforming copper wire output.
+
 - Selected flow: Off-specification copper wire and end cuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming copper wire output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
@@ -512,15 +558,15 @@ Rules:
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rod_input_records` | rod_receipt_and_preparation | Copper or copper-alloy wire rod | receiving or internal-transfer record | lot id; supplier or source; grade; composition or purity; diameter; mass; date; primary/recycled-content basis if claimed | calibrated scale or weighbridge reconciled to inventory | kg | per lot or transfer | full reporting period | all represented wire-production sites | sum matching lots; preserve grade and route strata; normalize by conforming output | scale calibration; lot certificate; supplier declaration; inventory reconciliation |
-| `cp_surface_preparation_records` | rod_receipt_and_preparation | Surface-preparation chemicals and water | chemical issue, bath, and meter record | substance; concentration where relevant; opening stock; receipts; closing stock; recovery; disposal; water intake; batch or line | inventory balance and calibrated meter | kg; m3 | per batch with monthly reconciliation | full reporting period | each represented preparation line | calculate net consumption; separate circulation from make-up and discharge | stock reconciliation; meter calibration; bath log; waste manifest |
-| `cp_drawing_energy_records` | wire_drawing | Drawing electricity | electricity meter and production log | meter id; opening and closing reading; line; machine state; operating time; wire mass; product family | line submeter or documented shared-meter allocation | kWh | continuous or per shift | full reporting period including representative operating states | each represented drawing line | subtract excluded loads; aggregate by product stratum; normalize by conforming output | meter calibration; energy bill reconciliation; allocation worksheet |
-| `cp_drawing_auxiliary_records` | wire_drawing | Drawing lubricant, emulsion, and process water | issue, inventory, bath, and water-meter record | formulation; concentrate; additives; opening stock; receipts; closing stock; recovered quantity; disposal; water intake | inventory balance, purchase/issue record, and meter | kg; m3 | per issue or batch with monthly reconciliation | full reporting period | each represented drawing line | report net consumption; exclude circulating charge; normalize by conforming output | inventory reconciliation; formulation data; meter calibration; treatment record |
-| `cp_annealing_energy_records` | annealing | Annealing electricity and fuel | meter, fuel, and production log | equipment; batch or run; electricity; fuel quantity; calorific value; operating time; wire mass; temper | equipment submeter, fuel meter, or documented shared-meter allocation | kWh; MJ | per batch or continuous run | full reporting period including start-up and normal operation | each represented annealing unit | aggregate by annealing route and temper; normalize by conforming output | meter calibration; fuel invoice; calorific-value source; allocation worksheet |
-| `cp_annealing_auxiliary_records` | annealing | Protective gas, fluid, and water | issue, inventory, flow-meter, and treatment record | substance; quantity; opening and closing stock; recovery; discharge; batch or run | inventory balance and calibrated flow meter | kg; m3 | per batch or shift with monthly reconciliation | full reporting period | each represented annealing unit | report net consumption and discharge by substance; normalize by conforming output | inventory reconciliation; meter calibration; treatment record |
-| `cp_stage_mass_balance_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Interstage copper-bearing transfers | production, coil, reel, and scale record | lot or coil id; input mass; output mass; breaks; end cuts; rejects; internal return; exported scrap; date | calibrated scale plus production tracking | kg | per lot, coil, or batch | full reporting period | all represented foreground stages | reconcile each stage and the total metal balance; preserve rework and internal-return loops | scale calibration; lot genealogy; production reconciliation |
-| `cp_waste_and_recovery_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Copper scrap, residues, spent fluid, and wastewater | waste, recovery, and treatment record | material; mass; moisture basis where relevant; composition; internal return; rework; carrier; destination; treatment | calibrated scale, tank balance, manifest, and internal-return ledger | kg | per movement with monthly reconciliation | full reporting period | all represented foreground stages and onsite treatment | aggregate by material and destination; do not net internal return against exported waste | scale calibration; manifest; treatment invoice; internal-return reconciliation |
-| `cp_packaging_records` | finishing_inspection_and_packaging | Packaging materials | bill of materials, issue, and purchasing record | material; item type; item mass; quantity; reuse status; product lot | measured item mass or supplier specification reconciled to issues | kg | per product lot with monthly reconciliation | full reporting period | represented packing operations | sum packaging by material; exclude from reference-product mass | bill of materials; supplier specification; issue reconciliation |
+| `cp_rod_input_records` | rod_receipt_and_preparation | Copper or copper-alloy wire rod | receiving or internal-transfer record | lot id; supplier or source; grade; composition or purity; diameter; mass; date; primary/recycled-content basis if claimed | calibrated scale or weighbridge reconciled to inventory. sum matching lots; preserve grade and route strata; normalize by conforming output | kg | per lot or transfer | full reporting period | all represented wire-production sites | per 1000 kg reference flow | scale calibration; lot certificate; supplier declaration; inventory reconciliation |
+| `cp_surface_preparation_records` | rod_receipt_and_preparation | Surface-preparation chemicals and water | chemical issue, bath, and meter record | substance; concentration where relevant; opening stock; receipts; closing stock; recovery; disposal; water intake; batch or line | inventory balance and calibrated meter. calculate net consumption; separate circulation from make-up and discharge | kg; m3 | per batch with monthly reconciliation | full reporting period | each represented preparation line | per 1000 kg reference flow | stock reconciliation; meter calibration; bath log; waste manifest |
+| `cp_drawing_energy_records` | wire_drawing | Drawing electricity | electricity meter and production log | meter id; opening and closing reading; line; machine state; operating time; wire mass; product family | line submeter or documented shared-meter allocation. subtract excluded loads; aggregate by product stratum; normalize by conforming output | kWh | continuous or per shift | full reporting period including representative operating states | each represented drawing line | per 1000 kg reference flow | meter calibration; energy bill reconciliation; allocation worksheet |
+| `cp_drawing_auxiliary_records` | wire_drawing | Drawing lubricant, emulsion, and process water | issue, inventory, bath, and water-meter record | formulation; concentrate; additives; opening stock; receipts; closing stock; recovered quantity; disposal; water intake | inventory balance, purchase/issue record, and meter. report net consumption; exclude circulating charge; normalize by conforming output | kg; m3 | per issue or batch with monthly reconciliation | full reporting period | each represented drawing line | per 1000 kg reference flow | inventory reconciliation; formulation data; meter calibration; treatment record |
+| `cp_annealing_energy_records` | annealing | Annealing electricity and fuel | meter, fuel, and production log | equipment; batch or run; electricity; fuel quantity; calorific value; operating time; wire mass; temper | equipment submeter, fuel meter, or documented shared-meter allocation. aggregate by annealing route and temper; normalize by conforming output | kWh; MJ | per batch or continuous run | full reporting period including start-up and normal operation | each represented annealing unit | per 1000 kg reference flow | meter calibration; fuel invoice; calorific-value source; allocation worksheet |
+| `cp_annealing_auxiliary_records` | annealing | Protective gas, fluid, and water | issue, inventory, flow-meter, and treatment record | substance; quantity; opening and closing stock; recovery; discharge; batch or run | inventory balance and calibrated flow meter. report net consumption and discharge by substance; normalize by conforming output | kg; m3 | per batch or shift with monthly reconciliation | full reporting period | each represented annealing unit | per 1000 kg reference flow | inventory reconciliation; meter calibration; treatment record |
+| `cp_stage_mass_balance_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Interstage copper-bearing transfers | production, coil, reel, and scale record | lot or coil id; input mass; output mass; breaks; end cuts; rejects; internal return; exported scrap; date | calibrated scale plus production tracking. reconcile each stage and the total metal balance; preserve rework and internal-return loops | kg | per lot, coil, or batch | full reporting period | all represented foreground stages | per 1000 kg reference flow | scale calibration; lot genealogy; production reconciliation |
+| `cp_waste_and_recovery_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Copper scrap, residues, spent fluid, and wastewater | waste, recovery, and treatment record | material; mass; moisture basis where relevant; composition; internal return; rework; carrier; destination; treatment | calibrated scale, tank balance, manifest, and internal-return ledger. aggregate by material and destination; do not net internal return against exported waste | kg | per movement with monthly reconciliation | full reporting period | all represented foreground stages and onsite treatment | per 1000 kg reference flow | scale calibration; manifest; treatment invoice; internal-return reconciliation |
+| `cp_packaging_records` | finishing_inspection_and_packaging | Packaging materials | bill of materials, issue, and purchasing record | material; item type; item mass; quantity; reuse status; product lot | measured item mass or supplier specification reconciled to issues. sum packaging by material; exclude from reference-product mass | kg | per product lot with monthly reconciliation | full reporting period | represented packing operations | per 1000 kg reference flow | bill of materials; supplier specification; issue reconciliation |
 | `cp_final_output_and_quality_records` | finishing_inspection_and_packaging | Conforming copper wire | final scale, test, and release record | lot or coil id; net wire mass; grade; composition or purity evidence; diameter or area; tolerance; shape; temper; surface state; conductivity or resistivity where specified; mechanical tests where specified; disposition | calibrated scale and applicable product test methods | kg | per released lot or coil | full reporting period | all represented product families and sites | sum only conforming released mass matching declared qualifiers; retain strata | scale and test-equipment calibration; certificate of analysis; release record |
 
 ### Calculation Rules
@@ -533,6 +579,7 @@ Rules:
 | `calculate_net_auxiliary_use` | Circulating lubricant, emulsion, bath, gas, and water systems | net use = opening inventory + receipts - closing inventory - recovered amount transferred out; report discharge separately and document the balance boundary | `cp_surface_preparation_records`; `cp_drawing_auxiliary_records`; `cp_annealing_auxiliary_records` | net auxiliary input and separately reported discharge | `bechem-wire-drawing` |
 | `allocate_shared_energy` | Shared energy meter | allocated energy = shared-meter net energy × documented physical driver for the product stratum / total driver over the same meter period | `cp_drawing_energy_records`; `cp_annealing_energy_records` | allocated kWh or MJ by product stratum | `iso-14044-2006` |
 | `separate_internal_copper_return` | Internal copper scrap loop | record the internal-return mass and associated onsite reprocessing once; exclude the same mass from external waste and external raw-material totals | `cp_stage_mass_balance_records`; `cp_waste_and_recovery_records` | internal-loop disclosure and non-double-counted inventory | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

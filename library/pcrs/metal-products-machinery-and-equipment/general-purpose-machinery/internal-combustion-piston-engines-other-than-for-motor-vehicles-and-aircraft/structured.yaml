@@ -44,7 +44,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each purchased material, component, consumable, fuel, water, and electricity input to a geographically and technologically representative upstream dataset; disclose unresolved supplier-specific inputs"
   disclosure: "Declare purchased-versus-in-house component scope, included accessories and after-treatment, machining and cleaning routes, test coverage, fuel and test cycle, site utilities, waste destinations, allocation basis, production geography, and reference period"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Internal combustion piston engine, other than for motor vehicles and aircraft"
     uuid: ""
@@ -138,13 +138,13 @@ process_inventory:
           flow_ref:
             uuid: "4f2d85d4-e6ed-4f74-8063-492513b93cde"
           property_unit: "Mass / kg"
-          description: "Record the mass of alloy steel entering site-controlled manufacture for shafts, gears, fasteners, valves, or other declared engine parts. Grade, product form, recycled content claim, supplier geography, and upstream route remain required qualifiers."
+          description: "Record the mass of alloy steel entering site-controlled manufacture for shafts, gears, fasteners, valves, or other declared engine parts. Grade, product form, recycled content claim, supplier geography, and upstream route remain required qualifiers. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "net alloy-steel input issued to the declared engine production during the reference period"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -156,13 +156,13 @@ process_inventory:
           name: "Gray cast iron"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record gray cast iron entering site-controlled manufacture for blocks, heads, liners, housings, or other declared parts. The Tiangong UUID remains unresolved; do not substitute pig iron."
+          description: "Record gray cast iron entering site-controlled manufacture for blocks, heads, liners, housings, or other declared parts. The Tiangong UUID remains unresolved; do not substitute pig iron. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "net gray-cast-iron input issued to the declared engine production during the reference period"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -176,13 +176,13 @@ process_inventory:
           flow_ref:
             uuid: "28b47d6d-68b4-4810-b764-01a1fc1352dc"
           property_unit: "Mass / kg"
-          description: "Record aluminium alloy when the declared engine uses aluminium blocks, heads, pistons, housings, or other site-controlled parts. Alloy designation, product form, supplier geography, and upstream route remain required qualifiers."
+          description: "Record aluminium alloy when the declared engine uses aluminium blocks, heads, pistons, housings, or other site-controlled parts. Alloy designation, product form, supplier geography, and upstream route remain required qualifiers. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "net aluminium-alloy input issued to the declared engine production"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -196,13 +196,13 @@ process_inventory:
           flow_ref:
             uuid: "576d250f-4f36-4385-939d-0f03b8f95a10"
           property_unit: "Mass / kg"
-          description: "Record net cutting-fluid concentrate or ready-to-use fluid crossing the site boundary for machining. Declare formulation class, dilution basis, make-up, recovery, and closing stock."
+          description: "Record net cutting-fluid concentrate or ready-to-use fluid crossing the site boundary for machining. Declare formulation class, dilution basis, make-up, recovery, and closing stock. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "purchased and opening-stock cutting fluid plus make-up, less recovered closing stock and off-site returned fluid"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -217,13 +217,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record process water added to water-miscible cutting fluids, parts washing, or machining systems within this process. Cooling-tower make-up outside the allocated machining system is not included here."
+          description: "Record process water added to water-miscible cutting fluids, parts washing, or machining systems within this process. Cooling-tower make-up outside the allocated machining system is not included here. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered or tank-balance process-water input allocated to component machining"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -237,13 +237,13 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value / MJ"
-          description: "Record imported electricity for machine tools, pumps, mist collection, washing, and process-local auxiliaries assigned to machining."
+          description: "Record imported electricity for machine tools, pumps, mist collection, washing, and process-local auxiliaries assigned to machining. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered machining electricity, or documented machine-time allocation of site electricity"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -261,13 +261,13 @@ process_inventory:
           name: "Machined engine parts, internal intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass of conforming machined parts transferred to assembly as a foreground internal intermediate. Create a dataset-local internal flow paired with machined_engine_parts_input."
+          description: "Record the measured mass of conforming machined parts transferred to assembly as a foreground internal intermediate. Create a dataset-local internal flow paired with machined_engine_parts_input. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "accepted transfer mass recorded at machining release"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -282,13 +282,13 @@ process_inventory:
           flow_ref:
             uuid: "c978e4fc-350b-4fb6-8021-90eb5a6ed034"
           property_unit: "Mass / kg"
-          description: "Record segregated steel chips and swarf leaving machining for recycling, treatment, or disposal; declare entrained-fluid treatment and destination."
+          description: "Record segregated steel chips and swarf leaving machining for recycling, treatment, or disposal; declare entrained-fluid treatment and destination. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "calibrated outgoing mass plus closing stock less opening stock for the reference period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -301,13 +301,13 @@ process_inventory:
           name: "Aluminium-alloy machining chips"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record aluminium-alloy chips and swarf separately when aluminium machining occurs. The UUID remains unresolved because the candidates did not provide the required material-specific mass identity."
+          description: "Record aluminium-alloy chips and swarf separately when aluminium machining occurs. The UUID remains unresolved because the candidates did not provide the required material-specific mass identity. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "calibrated outgoing mass plus closing stock less opening stock for the reference period"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -320,13 +320,13 @@ process_inventory:
           name: "Spent metalworking fluid"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent metalworking fluid leaving the site, excluding separately weighed free metal chips. Declare whether the waste is oil-based or water-miscible and its off-site destination."
+          description: "Record spent metalworking fluid leaving the site, excluding separately weighed free metal chips. Declare whether the waste is oil-based or water-miscible and its off-site destination. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "consignment mass or tank balance for spent metalworking fluid sent off site"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -345,13 +345,13 @@ process_inventory:
           name: "Machined engine parts, internal intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the receiving side of the foreground internal transfer from machined_engine_parts_output using the same dataset-local flow and amount."
+          description: "Record the receiving side of the foreground internal transfer from machined_engine_parts_output using the same dataset-local flow and amount. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "accepted transfer mass received by assembly"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -365,13 +365,13 @@ process_inventory:
           flow_ref:
             uuid: "aec6f1a5-7b09-4704-870d-434d3ada0edd"
           property_unit: "Mass / kg"
-          description: "Record lubricating oil filled into and shipped with the engine. Do not include test oil that is recovered and remains in the test system unless net consumption crosses the process boundary."
+          description: "Record lubricating oil filled into and shipped with the engine. Do not include test oil that is recovered and remains in the test system unless net consumption crosses the process boundary. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "calibrated fill mass shipped with accepted engines plus unrecovered test-system losses assigned to the product"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -385,13 +385,13 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Record sodium hydroxide only when it is added to an aqueous parts-cleaning bath. Declare product concentration and report the active-product mass consistently."
+          description: "Record sodium hydroxide only when it is added to an aqueous parts-cleaning bath. Declare product concentration and report the active-product mass consistently. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "purchased sodium-hydroxide product added to cleaning baths, adjusted for concentration when records are solution mass"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -406,13 +406,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record process water used in aqueous cleaning, rinsing, leak testing, or product filling within assembly; declare any water shipped inside the engine separately in the flow comment."
+          description: "Record process water used in aqueous cleaning, rinsing, leak testing, or product filling within assembly; declare any water shipped inside the engine separately in the flow comment. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered or tank-balance process-water input allocated to assembly and cleaning"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -427,13 +427,13 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value / MJ"
-          description: "Record imported electricity for cleaning, assembly tools, filling, ventilation, and process-local auxiliaries assigned to this process."
+          description: "Record imported electricity for cleaning, assembly tools, filling, ventilation, and process-local auxiliaries assigned to this process. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered assembly electricity, or documented production-time allocation of site electricity"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -451,13 +451,13 @@ process_inventory:
           name: "Assembled untested internal-combustion piston engine, internal intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass of the assembled engine transferred to final inspection and testing as a foreground internal intermediate. Create a dataset-local flow paired with untested_engine_input."
+          description: "Record the measured mass of the assembled engine transferred to final inspection and testing as a foreground internal intermediate. Create a dataset-local flow paired with untested_engine_input. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "accepted transfer mass recorded at assembly release"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -472,13 +472,13 @@ process_inventory:
           flow_ref:
             uuid: "d2d44ce1-c0f4-461d-9413-f4b33e0d200f"
           property_unit: "Mass / kg"
-          description: "Record wastewater crossing the assembly-process boundary to sewer or treatment when aqueous cleaning, rinsing, or leak testing occurs. Declare destination and whether mass includes entrained oil or cleaner."
+          description: "Record wastewater crossing the assembly-process boundary to sewer or treatment when aqueous cleaning, rinsing, or leak testing occurs. Declare destination and whether mass includes entrained oil or cleaner. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "discharge-meter reading or tank balance for wastewater sent to treatment"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -497,13 +497,13 @@ process_inventory:
           name: "Assembled untested internal-combustion piston engine, internal intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the receiving side of the foreground internal transfer from untested_engine_output using the same dataset-local flow and amount."
+          description: "Record the receiving side of the foreground internal transfer from untested_engine_output using the same dataset-local flow and amount. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "accepted transfer mass received by final inspection and testing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -517,13 +517,13 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass / kg"
-          description: "Record diesel fuel consumed only for compression-ignition engine hot tests or fuel-system acceptance tests. Grade, biofuel fraction, supplier, and test route remain required qualifiers."
+          description: "Record diesel fuel consumed only for compression-ignition engine hot tests or fuel-system acceptance tests. Grade, biofuel fraction, supplier, and test route remain required qualifiers. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "opening stock plus receipts less closing stock, returns, and separately measured fuel used outside the declared tests"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -538,13 +538,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record gaseous natural gas only for engines tested on that fuel. Declare composition, supply pressure, and volume reference conditions."
+          description: "Record gaseous natural gas only for engines tested on that fuel. Declare composition, supply pressure, and volume reference conditions. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "test-cell meter volume at declared reference conditions less non-test consumption"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -559,13 +559,13 @@ process_inventory:
           flow_ref:
             uuid: "e6677cd5-b574-4e00-a3bd-c373ac796135"
           property_unit: "Mass / kg"
-          description: "Record gasoline only for spark-ignition engine hot tests or fuel-system acceptance tests. Grade, oxygenate and biofuel content, supplier, and test route remain required qualifiers."
+          description: "Record gasoline only for spark-ignition engine hot tests or fuel-system acceptance tests. Grade, oxygenate and biofuel content, supplier, and test route remain required qualifiers. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "opening stock plus receipts less closing stock, returns, and separately measured non-test consumption"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -580,13 +580,13 @@ process_inventory:
           flow_ref:
             uuid: "67b723a9-6f63-4802-adca-b52ce7967d47"
           property_unit: "Net calorific value / MJ"
-          description: "Record imported electricity for dynamometers, pumps, controls, ventilation, and test-cell auxiliaries. Record exported or recovered dynamometer power separately and do not net it without disclosure."
+          description: "Record imported electricity for dynamometers, pumps, controls, ventilation, and test-cell auxiliaries. Record exported or recovered dynamometer power separately and do not net it without disclosure. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "submetered imported test-cell electricity; exported or recovered electricity is not deducted from this input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -605,13 +605,13 @@ process_inventory:
           name: "Internal combustion piston engine, other than for motor vehicles and aircraft"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the reference product. The generic Tiangong product-flow UUID remains unresolved; excluded aircraft flows and narrower diesel or small-gasoline identities shall not be substituted."
+          description: "This is the reference product. The generic Tiangong product-flow UUID remains unresolved; excluded aircraft flows and narrower diesel or small-gasoline identities shall not be substituted. Output measurement — 1,000 kg normalized accepted complete-engine output, based on calibrated net product mass. Source basis — 1,000 kg accepted complete engine output."
           amount:
-            expression: "1,000 kg normalized accepted complete-engine output, based on calibrated net product mass"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -629,13 +629,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record fossil carbon dioxide released during fuelled factory tests, excluding upstream electricity emissions and downstream use-phase emissions."
+          description: "Record fossil carbon dioxide released during fuelled factory tests, excluding upstream electricity emissions and downstream use-phase emissions. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "integrated measured exhaust mass or fuel-carbon-balance result for tests performed during the reference period"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -650,13 +650,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record fossil carbon monoxide released during fuelled factory tests to air, unspecified."
+          description: "Record fossil carbon monoxide released during fuelled factory tests to air, unspecified. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "exhaust concentration multiplied by exhaust flow and integrated over each applicable test interval"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -669,13 +669,13 @@ process_inventory:
           name: "Nitrogen oxides to air, unspecified"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrogen oxides released during fuelled factory tests, using the reporting convention declared by the applicable test method. Do not substitute nitrous oxide for this unresolved flow."
+          description: "Record nitrogen oxides released during fuelled factory tests, using the reporting convention declared by the applicable test method. Do not substitute nitrous oxide for this unresolved flow. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "exhaust concentration multiplied by exhaust flow and integrated over each applicable test interval"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -691,13 +691,13 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record particle-size-unspecified particulate matter released during fuelled factory tests when the applicable test method measures PM. Preserve a measured size fraction as an additional distinct flow rather than replacing this identity without disclosure."
+          description: "Record particle-size-unspecified particulate matter released during fuelled factory tests when the applicable test method measures PM. Preserve a measured size fraction as an additional distinct flow rather than replacing this identity without disclosure. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "total particulate mass calculated from filter or instrument results and exhaust flow over applicable test intervals"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -711,13 +711,13 @@ process_inventory:
           name: "Methane to air, unspecified"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record methane released during a fuelled factory test when it is measured or required by the declared test method. The exact Tiangong elementary-flow UUID remains unresolved."
+          description: "Record methane released during a fuelled factory test when it is measured or required by the declared test method. The exact Tiangong elementary-flow UUID remains unresolved. Source basis — per 1,000 kg accepted complete engine output."
           amount:
             expression: "exhaust concentration multiplied by exhaust flow and integrated over each applicable test interval"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted complete engine output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -750,96 +750,96 @@ dataset_production:
       flow_role: "purchased metal inputs"
       record_type: "approved BOM, goods receipts, issue and stock records"
       raw_fields: "engine_model; material_grade; product_form; supplier; received_mass; issued_mass; opening_stock; closing_stock; rejects"
-      collection_method: "reconcile purchasing and stores records to the approved engine-family BOM"
+      collection_method: "reconcile purchasing and stores records to the approved engine-family BOM. sum net issued mass by material identity and divide by accepted reference-product mass"
       unit: "kg"
       frequency: "each receipt and monthly reconciliation"
       temporal_coverage: "at least 12 consecutive representative months or complete shorter production campaign"
       site_scope: "all supplying stores and machining areas in the declared site"
-      aggregation_rule: "sum net issued mass by material identity and divide by accepted reference-product mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales; supplier certificates; BOM revision; stock reconciliation"
     - protocol_id: cp_machining_consumables
       process_id: "component_machining"
       flow_role: "cutting fluid and process water"
       record_type: "purchase, make-up, recovery, tank-level, and submeter records"
       raw_fields: "fluid_product; concentration; opening_stock; receipts; make_up; recovered_return; closing_stock; water_meter"
-      collection_method: "material balance for cutting fluid and direct meter or tank balance for water"
+      collection_method: "material balance for cutting fluid and direct meter or tank balance for water. calculate net input, allocate only shared systems with documented machine time or treated mass, and normalize by accepted output"
       unit: "kg"
       frequency: "each addition; monthly balance"
       temporal_coverage: "same reference period as production"
       site_scope: "all in-scope machining systems"
-      aggregation_rule: "calculate net input, allocate only shared systems with documented machine time or treated mass, and normalize by accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "tank calibration; purchase invoices; meter checks; concentration tests"
     - protocol_id: cp_process_energy
       process_id: "all_processes"
       flow_role: "imported electricity"
       record_type: "revenue meter, process submeter, machine runtime, and production records"
       raw_fields: "meter_start; meter_end; process_id; runtime; rated_or_metered_load; imported_kWh; exported_kWh; accepted_output_mass"
-      collection_method: "prefer process submeters; otherwise allocate site electricity using documented runtime and load"
+      collection_method: "prefer process submeters; otherwise allocate site electricity using documented runtime and load. imported kWh × 3.6 MJ/kWh; keep exported or recovered power separate; normalize by accepted output"
       unit: "kWh and MJ"
       frequency: "continuous or shift; monthly reconciliation"
       temporal_coverage: "same reference period as production"
       site_scope: "all in-scope production and test areas"
-      aggregation_rule: "imported kWh × 3.6 MJ/kWh; keep exported or recovered power separate; normalize by accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; interval data; allocation worksheet; grid contract"
     - protocol_id: cp_internal_transfers
       process_id: "component_machining_assembly_finishing_final_inspection_testing"
       flow_role: "internal product transfers"
       record_type: "transfer ticket, production execution record, and calibrated scale"
       raw_fields: "source_process; destination_process; engine_model; quantity; net_mass; timestamp; acceptance_status"
-      collection_method: "weigh or derive from unit count and verified model mass at each transfer gate"
+      collection_method: "weigh or derive from unit count and verified model mass at each transfer gate. pair each output and input; investigate non-zero transfer imbalance before aggregation"
       unit: "kg"
       frequency: "each batch or shift"
       temporal_coverage: "complete reference period"
       site_scope: "all in-scope internal transfer points"
-      aggregation_rule: "pair each output and input; investigate non-zero transfer imbalance before aggregation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; matched transfer IDs; rejection and rework log"
     - protocol_id: cp_assembly_consumables
       process_id: "assembly_finishing"
       flow_role: "oil, cleaner, and process water"
       record_type: "fill specification, issue record, bath log, concentration test, water meter, and stock record"
       raw_fields: "engine_model; oil_fill_mass; cleaner_product_mass; concentration; bath_make_up; water_input; opening_stock; closing_stock"
-      collection_method: "direct fill measurement and product or bath material balances"
+      collection_method: "direct fill measurement and product or bath material balances. sum net consumed product by concrete flow and normalize by accepted output"
       unit: "kg"
       frequency: "each batch or shift; monthly reconciliation"
       temporal_coverage: "same reference period as production"
       site_scope: "all cleaning, filling, and assembly lines in scope"
-      aggregation_rule: "sum net consumed product by concrete flow and normalize by accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated dispensers; concentration tests; meter checks; approved fill specification"
     - protocol_id: cp_waste_outputs
       process_id: "component_machining_assembly_finishing"
       flow_role: "chips, spent fluid, and wastewater"
       record_type: "weighbridge ticket, waste consignment, bin or tank level, discharge meter, and stock record"
       raw_fields: "waste_identity; origin_process; opening_stock; generated_or_shipped_mass; closing_stock; destination; treatment_route"
-      collection_method: "segregated calibrated weighing or tank/discharge balance"
+      collection_method: "segregated calibrated weighing or tank/discharge balance. outgoing mass plus closing stock less opening stock; avoid double counting entrained fluid and free chips"
       unit: "kg"
       frequency: "each shipment and monthly reconciliation"
       temporal_coverage: "same reference period as production"
       site_scope: "all in-scope waste storage and discharge points"
-      aggregation_rule: "outgoing mass plus closing stock less opening stock; avoid double counting entrained fluid and free chips"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale or meter calibration; consignment note; destination acceptance; stock reconciliation"
     - protocol_id: cp_test_fuels
       process_id: "final_inspection_testing"
       flow_role: "fuelled factory-test inputs"
       record_type: "test-cell fuel meter, batch certificate, stock record, and test log"
       raw_fields: "engine_family; engine_id; fuel_grade; biofraction; density; gas_composition; reference_conditions; opening_stock; receipts; closing_stock; non_test_use; test_cycle"
-      collection_method: "direct test-cell metering preferred; otherwise fuel-stock balance reconciled to test logs"
+      collection_method: "direct test-cell metering preferred; otherwise fuel-stock balance reconciled to test logs. sum each concrete fuel separately, subtract documented non-test use, and normalize by accepted output"
       unit: "kg or m3"
       frequency: "each test; daily or monthly balance"
       temporal_coverage: "complete reference period"
       site_scope: "all in-scope test cells"
-      aggregation_rule: "sum each concrete fuel separately, subtract documented non-test use, and normalize by accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; fuel certificate; matched engine and test IDs; stock reconciliation"
     - protocol_id: cp_test_emissions
       process_id: "final_inspection_testing"
       flow_role: "direct exhaust constituents"
       record_type: "analyser, exhaust-flow, filter, fuel-carbon, duty-cycle, and test-acceptance records"
       raw_fields: "engine_id; test_interval; constituent; concentration; exhaust_flow; sample_flow; filter_mass; fuel_carbon; work; result_status"
-      collection_method: "apply the declared laboratory or acceptance-test method to each actual test interval"
+      collection_method: "apply the declared laboratory or acceptance-test method to each actual test interval. integrate constituent mass over each interval, sum accepted and failed test burdens assigned to production, and normalize by accepted output"
       unit: "kg"
       frequency: "each fuelled test"
       temporal_coverage: "complete reference period or statistically documented sampling plan"
       site_scope: "all in-scope hot-test cells and represented engine families"
-      aggregation_rule: "integrate constituent mass over each interval, sum accepted and failed test burdens assigned to production, and normalize by accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "analyser calibration; zero/span checks; flow calibration; filter handling log; test-method identifier"
     - protocol_id: cp_final_product
       process_id: "final_inspection_testing"
@@ -988,18 +988,18 @@ data_sources:
     used_for: "Factory-test fuel/work records and exhaust-constituent mass measurement or calculation method"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:936de98a9cb33f7d679b066fadc6cdc5e07727f26edc967b0a33696ccaaf9f28"
+  source_sha256: "sha256:735d11173c606d792e7ca7faa4352c6335e3b427dc94ee8a6e8ccfc3cc55ff13"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6544"
+    - unit_id: "normative_6540"
       family: "system_boundary"
       span:
         start:
-          offset: 6544
+          offset: 6540
           line: 61
           column: 1
         end:
-          offset: 9305
+          offset: 9301
           line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Specification-conforming purchased metals, castings, bought-in parts, process consumables, fuels, water, and electricity delivered to the engine manufacturing site |\n| starting_condition_role | Foreground entry condition for machining, assembly, filling, inspection, and testing; upstream production remains required through linked supplier or background datasets |\n| product_classification_scope | Complete internal-combustion piston engines within the reviewed semantic boundary; classification references provide mapping context but do not narrow or expand the canonical PCR |\n| recursive_input_rule | A complete engine of the same category received for remanufacture or incorporation is not modelled as a raw material in this new-engine PCR; disclose it and use a separately governed remanufacturing or assembly model instead of recursively applying this PCR |\n| upstream_dataset_requirement | Link each purchased material, component, consumable, fuel, water, and electricity input to a geographically and technologically representative upstream dataset; disclose unresolved supplier-specific inputs |\n| disclosure | Declare purchased-versus-in-house component scope, included accessories and after-treatment, machining and cleaning routes, test coverage, fuel and test cycle, site utilities, waste destinations, allocation basis, production geography, and reference period |\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cradle_to_gate` | all foreground processes | Include manufacturing-site machining, cleaning, assembly, filling, inspection, testing, direct emissions, and wastes through release of the complete engine at the factory gate; exclude distribution, use, maintenance, and end-of-life. | `un-cpc-3-0-structure-2025` |\n| `boundary_purchased_inputs` | purchased materials and components | Do not omit the upstream production of bought-in castings, metals, components, consumables, energy, or fuels merely because their manufacture occurs outside the engine plant; represent them with linked upstream datasets. |  |\n| `boundary_route_condition` | conditional rows | Include each conditional material, cleaner, fuel, waste, or emission only when records show that the route occurred; record a documented zero or not-applicable finding rather than substituting another exchange. |  |\n| `boundary_test_scope` | final inspection and testing | Include test-cell fuel, imported electricity, direct exhaust, rejected units, and treatment flows for tests performed before factory release; identify the tested engine family and actual duty cycle. | `eu-regulation-2016-1628`; `us-epa-40-cfr-1065-15` |\n\n"
@@ -1019,11 +1019,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6544
+              offset: 6540
               line: 61
               column: 1
             end:
-              offset: 6565
+              offset: 6561
               line: 61
               column: 22
           text: "## 5. System Boundary"
@@ -1039,16 +1039,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35197"
+    - unit_id: "normative_36455"
       family: "allocation"
       span:
         start:
-          offset: 35197
-          line: 583
+          offset: 36455
+          line: 639
           column: 1
         end:
-          offset: 36399
-          line: 592
+          offset: 37657
+          line: 648
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Prefer subdivision, submetering, engine-family production records, and direct mass tracking so that allocation is avoided. |  |\n| `allocation_shared_operations` | shared machining, assembly, and utilities | If direct measurement is unavailable, allocate shared machine electricity by recorded machine time and rated or metered load, cleaning by bath throughput or treated mass, and assembly utilities by production time; disclose the selected driver and sensitivity. |  |\n| `allocation_scrap` | metal chips and other wastes | Report waste output at the point it leaves the foreground system. Do not subtract scrap sale revenue or avoided primary-material burdens from the foreground inventory; any recycling credit belongs to a separately declared downstream modelling convention. |  |\n| `allocation_test_power` | dynamometer energy | Keep imported electricity, recovered shaft energy, and exported electricity as separate exchanges. Do not silently net recovered or exported energy against test-cell imports. | `us-epa-40-cfr-1065-15` |\n\n"
       headings:
@@ -1067,12 +1067,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35197
-              line: 583
+              offset: 36455
+              line: 639
               column: 1
             end:
-              offset: 35237
-              line: 583
+              offset: 36495
+              line: 639
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1087,16 +1087,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46246"
+    - unit_id: "normative_47893"
       family: "validation"
       span:
         start:
-          offset: 46246
-          line: 628
+          offset: 47893
+          line: 686
           column: 1
         end:
-          offset: 48160
-          line: 640
+          offset: 49807
+          line: 698
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_product_identity` | reference flow | Fail the data package if the product is a motor-vehicle engine, aircraft engine, gas turbine, complete generating set, or parts-only output, or if required engine qualifiers are absent. | `un-cpc-3-0-structure-2025` |\n| `validation_reference_amount` | reference product | Confirm that accepted complete-engine net mass equals exactly 1,000 kg after normalization and excludes transport packaging. |  |\n| `validation_internal_transfers` | internal intermediates | Require paired internal output and input amounts to agree for each transfer identity after documented rejection, rework, and stock adjustments. |  |\n| `validation_material_reconciliation` | material and waste rows | Reconcile major metal inputs with product, chips, rejected parts, and stock changes; investigate and disclose residual imbalance rather than forcing closure. |  |\n| `validation_test_applicability` | test fuels and emissions | For every hot-tested engine family, require its concrete fuel row, duty-cycle/test identifier, test burden, and each constituent required or measured by the declared method; for no-hot-test routes, require documented not-applicable evidence. | `eu-regulation-2016-1628`; `us-epa-40-cfr-1065-15` |\n| `validation_uuid_semantics` | UUID-bearing rows | Confirm public state-100 flow identity, flow type, classification, property, unit group, product state, geography, technology, and general comment before publication; unresolved generic and internal flows remain explicit blockers to publication, not permission to use a proxy. |  |\n| `validation_ranges` | important flows | Treat missing external ranges as declared evidence needs and use collected foreground values; do not create a numeric range from one case, snippets, or incompatible source boundaries. |  |\n\n"
       headings:
@@ -1115,12 +1115,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46246
-              line: 628
+              offset: 47893
+              line: 686
               column: 1
             end:
-              offset: 46268
-              line: 628
+              offset: 47915
+              line: 686
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1139,246 +1139,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_cradle_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6544"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 8109
+          offset: 8105
           line: 76
           column: 1
         end:
-          offset: 8431
+          offset: 8427
           line: 76
           column: 323
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_purchased_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6544"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 8432
+          offset: 8428
           line: 77
           column: 1
         end:
-          offset: 8726
+          offset: 8722
           line: 77
           column: 295
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_condition"
       identity_kind: "explicit"
-      unit_id: "normative_6544"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 8727
+          offset: 8723
           line: 78
           column: 1
         end:
-          offset: 8992
+          offset: 8988
           line: 78
           column: 266
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_test_scope"
       identity_kind: "explicit"
-      unit_id: "normative_6544"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 8993
+          offset: 8989
           line: 79
           column: 1
         end:
-          offset: 9303
+          offset: 9299
           line: 79
           column: 311
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_35197"
+      unit_id: "normative_36455"
       source_span:
         start:
-          offset: 35310
-          line: 587
+          offset: 36568
+          line: 643
           column: 1
         end:
-          offset: 35487
-          line: 587
+          offset: 36745
+          line: 643
           column: 178
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_35197"
+      unit_id: "normative_36455"
       source_span:
         start:
-          offset: 35488
-          line: 588
+          offset: 36746
+          line: 644
           column: 1
         end:
-          offset: 35831
-          line: 588
+          offset: 37089
+          line: 644
           column: 344
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_35197"
+      unit_id: "normative_36455"
       source_span:
         start:
-          offset: 35832
-          line: 589
+          offset: 37090
+          line: 645
           column: 1
         end:
-          offset: 36145
-          line: 589
+          offset: 37403
+          line: 645
           column: 314
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_test_power"
       identity_kind: "explicit"
-      unit_id: "normative_35197"
+      unit_id: "normative_36455"
       source_span:
         start:
-          offset: 36146
-          line: 590
+          offset: 37404
+          line: 646
           column: 1
         end:
-          offset: 36397
-          line: 590
+          offset: 37655
+          line: 646
           column: 252
     - pointer: "/validation_rules/0"
       rule_id: "validation_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 46341
-          line: 632
+          offset: 47988
+          line: 690
           column: 1
         end:
-          offset: 46609
-          line: 632
+          offset: 48256
+          line: 690
           column: 269
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 46610
-          line: 633
+          offset: 48257
+          line: 691
           column: 1
         end:
-          offset: 46793
-          line: 633
+          offset: 48440
+          line: 691
           column: 184
     - pointer: "/validation_rules/2"
       rule_id: "validation_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 46794
-          line: 634
+          offset: 48441
+          line: 692
           column: 1
         end:
-          offset: 47003
-          line: 634
+          offset: 48650
+          line: 692
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validation_material_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 47004
-          line: 635
+          offset: 48651
+          line: 693
           column: 1
         end:
-          offset: 47233
-          line: 635
+          offset: 48880
+          line: 693
           column: 230
     - pointer: "/validation_rules/4"
       rule_id: "validation_test_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 47234
-          line: 636
+          offset: 48881
+          line: 694
           column: 1
         end:
-          offset: 47593
-          line: 636
+          offset: 49240
+          line: 694
           column: 360
     - pointer: "/validation_rules/5"
       rule_id: "validation_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 47594
-          line: 637
+          offset: 49241
+          line: 695
           column: 1
         end:
-          offset: 47927
-          line: 637
+          offset: 49574
+          line: 695
           column: 334
     - pointer: "/validation_rules/6"
       rule_id: "validation_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 47928
-          line: 638
+          offset: 49575
+          line: 696
           column: 1
         end:
-          offset: 48158
-          line: 638
+          offset: 49805
+          line: 696
           column: 231
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6544"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 6544
+          offset: 6540
           line: 61
           column: 1
         end:
-          offset: 6565
+          offset: 6561
           line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6544"
+      unit_id: "normative_6540"
       source_span:
         start:
-          offset: 6593
+          offset: 6589
           line: 65
           column: 1
         end:
-          offset: 8036
+          offset: 8032
           line: 72
           column: 274
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35197"
+      unit_id: "normative_36455"
       source_span:
         start:
-          offset: 35197
-          line: 583
+          offset: 36455
+          line: 639
           column: 1
         end:
-          offset: 35237
-          line: 583
+          offset: 36495
+          line: 639
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46246"
+      unit_id: "normative_47893"
       source_span:
         start:
-          offset: 46246
-          line: 628
+          offset: 47893
+          line: 686
           column: 1
         end:
-          offset: 46268
-          line: 628
+          offset: 47915
+          line: 686
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1387,5 +1387,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:936de98a9cb33f7d679b066fadc6cdc5e07727f26edc967b0a33696ccaaf9f28"
-  generated_content_sha256: "sha256:36eca2bba0e7a0bee09e7cc69e1339a23f9850379a4f91a6efb685720a1e85d9"
+    sha256: "sha256:735d11173c606d792e7ca7faa4352c6335e3b427dc94ee8a6e8ccfc3cc55ff13"
+  generated_content_sha256: "sha256:cd23fd1551a67a3b053b5dac1fc3ba22369cf35a81eb478afb005fe33aa961c6"

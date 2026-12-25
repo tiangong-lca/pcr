@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | 数量是多少 | 1 kg 润滑油净重，不含包装质量 |
 | 性能如何 | 符合所申报产品族与性能规范，且石油油品或从沥青矿物取得的油品质量占比至少为 70% |
 | 时间或周期 | 在有记录的代表性生产期内生产的一批成品；不包含使用阶段服务 |
-| reference_flow_link | 质量放行后的可销售润滑油净质量，不含包装、返回同一批次系统的返工料、超差品或废物 |
+| reference_flow_link | `reference_lubricating_oil` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 润滑油 `66628f20-9d33-4997-bd6c-6357453fa268` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必填限定信息 | 产品族和预期润滑用途；液态；石油油品质量分数；基础油组别及原生或再精炼份额；添加剂包身份与质量分数；黏度或性能等级及适用规范；散装或包装形式；生产地区；生产期 |
 
 构建前景数据包时，所有必填限定信息必须在数据集元数据、过程注释、参考流注释、产品说明或等效字段中声明。通用分类代码或商品名不能替代这些限定信息。
+
+采用质检放行的可销售润滑油净质量，扣除包装、返回批次系统的返工料、超差品和废物。
 
 ## 4. 测量与单位规则
 
@@ -81,14 +83,14 @@ sync_with: pcr.en-US.md
 
 ### 过程图
 
-| process_id | 过程名称 | inclusion | inclusion_condition | 作用 | quantitative_reference |
+| process_id | 过程名称 | inclusion | inclusion_condition | 建模角色 | quantitative_reference |
 | --- | --- | --- | --- | --- | --- |
 | `formulation_blending` | 配方、调和、调质与质量控制 | required | 始终包含 | 将接收组分生产为合格散装成品润滑油的前景过程 | 转至发运的合格调和油 kg |
 | `filling_dispatch` | 灌装、包装或散装装载与发运 | required | 始终包含；散装产品记录无初级包装的装载 | 在工厂发运门交付参考产品净重 | 1 kg 成品润滑油净重 |
 
 ### 过程：配方、调和、调质与质量控制（`formulation_blending`）
 
-#### 投入
+#### 输入
 
 ##### 产品流
 
@@ -100,9 +102,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：归属于合格成品润滑油的计量或称重批次投入质量
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials`
 - 来源：`unsd-cpc-3-0`
@@ -124,9 +126,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：称重或计量加入批次的组分质量
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials`
 - 来源：`api-tr-1533-2023`
@@ -148,9 +150,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：能量 / kWh
 - 数量规则：转运、搅拌、加热或冷却、过滤和质量控制设备消耗的分表或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_utilities`
 - 来源：`api-tr-1533-2023`
@@ -171,9 +173,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：能量 / MJ
 - 数量规则：实测能耗或燃料消耗，或根据表计读数和载体属性形成的有记录计算
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_utilities`
 - 来源：`api-tr-1533-2023`
@@ -194,9 +196,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：实测取水或分配的可归属用水，扣除单独记录的非生产需求
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_utilities`
 - 数量范围：待场址记录替换的临时宽筛查范围
@@ -212,7 +214,7 @@ sync_with: pcr.en-US.md
 
 ##### 基本流
 
-#### 产出
+#### 输出
 
 ##### 产品流
 
@@ -224,9 +226,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：转至发运作业的已放行储罐或批次质量
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：产品特定（`product_specific`）
-- 归一化基准：灌装损失和包装前的过程产出
-- 基准类型：过程产出（`process_output`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_outputs_wastes`
 
@@ -240,9 +242,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：称重发运量或库存变动，并与废物联单和批次记录核对
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_outputs_wastes`
 - 数量范围：待场址记录替换的临时宽损失筛查
@@ -262,9 +264,9 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：可归属于润滑油生产的计量排放量或有记录的水量平衡
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_outputs_wastes`
 - 数量范围：待场址记录替换的临时宽排放筛查
@@ -286,15 +288,15 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：可归属于生产期的各物质实测值或监管计算值
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转至发运的合格调和润滑油
-- 基准类型：过程产出（`process_output`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
 
 ### 过程：灌装、包装或散装装载与发运（`filling_dispatch`）
 
-#### 投入
+#### 输入
 
 ##### 产品流
 
@@ -306,8 +308,8 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：进入发运作业的转移流量计或储罐库存质量
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 发运的成品润滑油净重
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_materials`
@@ -320,8 +322,8 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：归属于成品润滑油净重的采购或领用包装质量，并按可重复使用容器循环次数调整
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 发运的成品润滑油净重
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_materials`
@@ -343,8 +345,8 @@ sync_with: pcr.en-US.md
 - 流属性/单位：能量 / kWh
 - 数量规则：发运作业消耗的分表或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 发运的成品润滑油净重
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_utilities`
@@ -361,7 +363,7 @@ sync_with: pcr.en-US.md
 
 ##### 基本流
 
-#### 产出
+#### 输出
 
 ##### 产品流
 
@@ -371,10 +373,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：润滑油 `66628f20-9d33-4997-bd6c-6357453fa268`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 合格润滑油净重
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
-- 特异性：通用（`generic`）
-- 归一化基准：发运门 1 kg 成品润滑油净重
+- 适用范围：通用（`generic`）
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`mass-balance-identity`
@@ -389,8 +391,8 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：称重废物，或将计件废物换算为质量，并与包装和润滑油领用记录核对
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 发运的成品润滑油净重
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_outputs_wastes`
@@ -413,8 +415,8 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：可归属于发运作业的实测值或监管计算值
 - 数值来源模式：前景记录（`foreground_record`）
-- 特异性：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 发运的成品润滑油净重
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -435,19 +437,19 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_materials` | `formulation_blending` | 基础油、添加剂和配方物料 | 批次配方、称量票、转移流量计、储罐库存 | batch_id; product_code; supplier_flow; material_role; base_oil_group; virgin_or_rerefined; opening_mass; received_mass; charged_mass; closing_mass; unit; density; temperature | 对每批次核对配方、称量/流量记录和储罐库存 | kg；L 经密度换算 | 每批次 | 覆盖至少连续 12 个月的代表期 | 服务于申报产品的全部生产线与储罐 | 按产品汇总可归属物料并除以合格调和产出；核对库存变动 | 经校准秤或流量计记录、配方批准、供应商规范、储罐核对 |
-| `cp_blending_utilities` | `formulation_blending` | 电力、热、蒸汽、燃料和水 | 公用工程表计、账单、设备日志 | meter_id; carrier; opening_reading; closing_reading; unit; line_or_area; operating_hours; batch_ids; allocation_basis | 优先分表；否则核对场址总量并应用批准的分配规则 | kWh; MJ; kg; m3 | 每月，已分表时按批次 | 同一代表性 12 个月期间 | 调和、加热、冷却、过滤、实验室和可归属辅助设备 | 扣除非生产需求，仅分配经核对余量并按合格产出归一化 | 表计校准、账单、燃料分析、分配工作表、核对签字 |
-| `cp_blending_outputs_wastes` | `formulation_blending` | 放行产品、返工料、油性废物、过滤材料和废水 | 储罐转移、生产报告、废物联单、废水表计 | batch_id; released_mass; rework_returned; waste_stream; waste_mass; wastewater_volume_or_mass; treatment_route; opening_inventory; closing_inventory | 将放行产品和全部非产品产出与物料投入核对 | kg；m3 经密度换算 | 每批次及每次废物发运 | 同一代表性 12 个月期间 | 所有纳入的调和作业 | 按产品族和处理路线汇总；返工留在平衡内，废物置于平衡外 | 已签字放行记录、联单、废水日志、库存核对 |
-| `cp_direct_emissions` | `formulation_blending`; `filling_dispatch` | 直接基本流释放 | 烟道或无组织测量、许可报告、排放计算 | substance; compartment; measurement_method; activity_data; factor; measured_amount; uncertainty; reporting_period; process_area | 有实测值时使用实测；否则使用监管计算方法并保留输入 | kg 物质 | 测量或许可报告频率 | 同一代表性 12 个月期间 | 所有纳入的排放点与过程区域 | 按物质和环境区室求和，不重复供应商数据集排放 | 实验室报告、经校准仪器、许可申报、计算工作簿 |
-| `cp_filling_materials` | `filling_dispatch` | 散装润滑油转移与包装 | 灌装流量计、储罐库存、物料清单、采购与领用记录 | product_code; package_type; material; unit_count; tare_mass; recycled_content; reuse_cycles; lubricant_in; lubricant_out; rejected_units | 将润滑油转移和包装领用与可销售发运质量核对 | kg；计件换算 kg | 每批次或发运批 | 同一代表性 12 个月期间 | 产品全部灌装线与散装装载点 | 按材料汇总包装并除以发运润滑油净重；散装包装报告为零 | 经校准灌装机、皮重测试、包装规范、领用记录、发运记录 |
-| `cp_filling_utilities` | `filling_dispatch` | 发运电力和燃料 | 公用工程表计、设备日志、燃料记录 | meter_id; carrier; readings; operating_hours; line; product_lots; allocation_basis | 对发运区域公用工程分表，或对核对后用量进行分配 | kWh; MJ | 每月，已分表时按发运批 | 同一代表性 12 个月期间 | 灌装、贴标、输送和散装装载 | 采用有记录的因果依据；强度相近时可按产出净质量分配 | 表计记录、账单、分配工作表、主管批准 |
-| `cp_filling_outputs_wastes` | `filling_dispatch` | 可销售产品、灌装损失与包装废品 | 发运记录、生产线核对、废物联单 | lot_id; lubricant_in; net_product_out; package_issue; package_reject; lubricant_loss; rework_return; waste_mass; treatment_route | 核对每个发运批并保持废物去向可追溯 | kg；计件换算 kg | 每发运批及每次废物发运 | 同一代表性 12 个月期间 | 所有纳入的灌装与装载作业 | 汇总可销售产出和非产品产出；返回返工料不得计为废物 | 已签字发运记录、生产线平衡、称量票、联单 |
+| `cp_batch_materials` | `formulation_blending` | 基础油、添加剂和配方物料 | 批次配方、称量票、转移流量计、储罐库存 | batch_id; product_code; supplier_flow; material_role; base_oil_group; virgin_or_rerefined; opening_mass; received_mass; charged_mass; closing_mass; unit; density; temperature | 对每批次核对配方、称量/流量记录和储罐库存。按产品汇总可归属物料并除以合格调和产出；核对库存变动 | kg；L 经密度换算 | 每批次 | 覆盖至少连续 12 个月的代表期 | 服务于申报产品的全部生产线与储罐 | 每 1 kg 参考流 | 经校准秤或流量计记录、配方批准、供应商规范、储罐核对 |
+| `cp_blending_utilities` | `formulation_blending` | 电力、热、蒸汽、燃料和水 | 公用工程表计、账单、设备日志 | meter_id; carrier; opening_reading; closing_reading; unit; line_or_area; operating_hours; batch_ids; allocation_basis | 优先分表；否则核对场址总量并应用批准的分配规则。扣除非生产需求，仅分配经核对余量并按合格产出归一化 | kWh; MJ; kg; m3 | 每月，已分表时按批次 | 同一代表性 12 个月期间 | 调和、加热、冷却、过滤、实验室和可归属辅助设备 | 每 1 kg 参考流 | 表计校准、账单、燃料分析、分配工作表、核对签字 |
+| `cp_blending_outputs_wastes` | `formulation_blending` | 放行产品、返工料、油性废物、过滤材料和废水 | 储罐转移、生产报告、废物联单、废水表计 | batch_id; released_mass; rework_returned; waste_stream; waste_mass; wastewater_volume_or_mass; treatment_route; opening_inventory; closing_inventory | 将放行产品和全部非产品产出与物料投入核对。按产品族和处理路线汇总；返工留在平衡内，废物置于平衡外 | kg；m3 经密度换算 | 每批次及每次废物发运 | 同一代表性 12 个月期间 | 所有纳入的调和作业 | 每 1 kg 参考流 | 已签字放行记录、联单、废水日志、库存核对 |
+| `cp_direct_emissions` | `formulation_blending`; `filling_dispatch` | 直接基本流释放 | 烟道或无组织测量、许可报告、排放计算 | substance; compartment; measurement_method; activity_data; factor; measured_amount; uncertainty; reporting_period; process_area | 有实测值时使用实测；否则使用监管计算方法并保留输入。按物质和环境区室求和，不重复供应商数据集排放 | kg 物质 | 测量或许可报告频率 | 同一代表性 12 个月期间 | 所有纳入的排放点与过程区域 | 每 1 kg 参考流 | 实验室报告、经校准仪器、许可申报、计算工作簿 |
+| `cp_filling_materials` | `filling_dispatch` | 散装润滑油转移与包装 | 灌装流量计、储罐库存、物料清单、采购与领用记录 | product_code; package_type; material; unit_count; tare_mass; recycled_content; reuse_cycles; lubricant_in; lubricant_out; rejected_units | 将润滑油转移和包装领用与可销售发运质量核对。按材料汇总包装并除以发运润滑油净重；散装包装报告为零 | kg；计件换算 kg | 每批次或发运批 | 同一代表性 12 个月期间 | 产品全部灌装线与散装装载点 | 每 1 kg 参考流 | 经校准灌装机、皮重测试、包装规范、领用记录、发运记录 |
+| `cp_filling_utilities` | `filling_dispatch` | 发运电力和燃料 | 公用工程表计、设备日志、燃料记录 | meter_id; carrier; readings; operating_hours; line; product_lots; allocation_basis | 对发运区域公用工程分表，或对核对后用量进行分配。采用有记录的因果依据；强度相近时可按产出净质量分配 | kWh; MJ | 每月，已分表时按发运批 | 同一代表性 12 个月期间 | 灌装、贴标、输送和散装装载 | 每 1 kg 参考流 | 表计记录、账单、分配工作表、主管批准 |
+| `cp_filling_outputs_wastes` | `filling_dispatch` | 可销售产品、灌装损失与包装废品 | 发运记录、生产线核对、废物联单 | lot_id; lubricant_in; net_product_out; package_issue; package_reject; lubricant_loss; rework_return; waste_mass; treatment_route | 核对每个发运批并保持废物去向可追溯。汇总可销售产出和非产品产出；返回返工料不得计为废物 | kg；计件换算 kg | 每发运批及每次废物发运 | 同一代表性 12 个月期间 | 所有纳入的灌装与装载作业 | 每 1 kg 参考流 | 已签字发运记录、生产线平衡、称量票、联单 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_normalized_amount` | 每个前景清单行 | 归一化数量 = 代表期可归属数量 / 同期发运的合格参考产品净质量 kg | 可归属行数量；发运润滑油净质量 | 每 1 kg 参考产品的数量 | mass-balance-identity |
+| `calc_normalized_amount` | 每个前景清单行 | 归一化数量 = 代表期可归属数量 / 同期发运的合格参考产品净质量 kg。按每 kg 中间产出记录的强度先乘相应中间品实际产量（kg），再除以最终合格净产量（kg）。核对同期损耗及库存变动，已按最终参考流归一的结果不再相除。 | 可归属行数量；发运润滑油净质量 | 每 1 kg 参考产品的数量 | mass-balance-identity |
 | `calc_volume_to_mass` | 体积记录的液体 | 质量 = 实测体积 × 记录温度下密度；可获得产品特定密度时不得使用通用密度 | 体积；密度；测量温度 | kg 物料 | api-tr-1533-2023 |
 | `calc_petroleum_fraction` | 配方身份 | 石油占比 = 石油油品和从沥青矿物取得的油品质量 / 润滑油配方总净质量；结果不得低于 0.70 | 批次配方质量与物料身份 | kg 石油油品/kg 配方 | unsd-cpc-3-0; mass-balance-identity |
 | `calc_process_mass_balance` | 每个过程和批次族 | 残差 = 总质量投入 - 产品净产出 - 已记录返工转移 - 废物产出 - 实测基本流质量释放 - 期末库存增加 + 期初库存减少；调查并披露残差 | 物料、产品、废物、排放与库存记录 | 质量平衡残差与闭合声明 | mass-balance-identity |

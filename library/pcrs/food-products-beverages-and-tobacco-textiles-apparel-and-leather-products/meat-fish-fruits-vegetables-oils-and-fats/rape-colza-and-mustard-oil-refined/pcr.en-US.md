@@ -35,11 +35,11 @@ Crude oils, hydrogenated or interesterified fats, biodiesel, isolated allyl isot
 | How much | 1 kg net refined oil |
 | How well | The declared oil identity, grade, refining route, and market specification are met; food-grade oil is linked to the applicable named-oil and food-safety specification |
 | How long or cycle | One production batch or a representative production campaign whose dates and averaging period are declared |
-| reference_flow_link | The reference output of the `refining_train` process |
+| reference_flow_link | `refined_named_oil` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Rape, colza and mustard oil, refined `e30cf6ff-7dfb-4972-affc-6cab3ae17283` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Crude oils, hydrogenated or interesterified fats, biodiesel, isolated allyl isot
 | Required qualifiers | oil source: rape or colza, low-erucic canola, or mustard; species or commercial oil designation; food, feed, or technical grade; chemical or physical refining route; crude-oil pretreatment state; production geography; production period; bulk delivery state; allocation treatment; applicable product specification |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference output of the `refining_train` process
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record the crude rape, colza, canola, or mustard fixed oil entering the refinery
 - Amount rule: Measured net crude-oil input assigned to the production batch or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -119,13 +121,15 @@ Record the crude rape, colza, canola, or mustard fixed oil entering the refinery
 
 Collect fresh and reused water separately for degumming, neutralisation washing, steam makeup, cleaning, and cooling. The range is an annual installation-level screen and shall not replace metered foreground data.
 
+Source basis — per 1 tonne net refined oil output.
+
 - Selected flow: Site-specific process-water product flow; UUID to be selected for water source and treatment state
 - Flow property / unit: Volume / m3
 - Amount rule: Metered net water withdrawal allocated to the refining train, excluding recirculated volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 tonne net refined oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `eu-fdm-bat-2019`
@@ -143,13 +147,15 @@ Collect fresh and reused water separately for degumming, neutralisation washing,
 
 Include sodium hydroxide or the actual alkali only when chemical neutralisation occurs; preserve concentration and convert the inventory to both solution mass and active-alkali mass.
 
+Source basis — per 1 tonne oil processed through chemical neutralisation.
+
 - Selected flow: Site-specific sodium hydroxide or other alkali product flow; UUID to be selected for concentration and market state
 - Flow property / unit: Mass / kg
 - Amount rule: Measured solution consumption and calculated active-alkali mass from batch dosing records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 tonne oil processed through chemical neutralisation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_dosing`
 - Sources: `eu-fdm-bref-2019`
@@ -167,13 +173,15 @@ Include sodium hydroxide or the actual alkali only when chemical neutralisation 
 
 Include phosphoric acid or citric acid when used for acid degumming or pretreatment. Preserve acid identity and concentration; do not sum different acids without a separate calculation field.
 
+Source basis — per 1 tonne oil treated with the declared acid.
+
 - Selected flow: Site-specific phosphoric-acid or citric-acid product flow; UUID to be selected for acid identity and concentration
 - Flow property / unit: Mass / kg
 - Amount rule: Measured acid solution consumption and calculated active-acid mass from dosing records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 tonne oil treated with the declared acid
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_dosing`
 - Sources: `eu-fdm-bref-2019`
@@ -191,13 +199,15 @@ Include phosphoric acid or citric acid when used for acid degumming or pretreatm
 
 Record bleaching earth, activated carbon, and filter aid separately. This row covers the bleaching earth mass; additional media remain distinct product flows in the foreground record.
 
+Source basis — per 1 tonne oil entering bleaching.
+
 - Selected flow: Site-specific bleaching-earth product flow; UUID to be selected for activated or non-activated grade
 - Flow property / unit: Mass / kg
 - Amount rule: Measured bleaching-earth input from batch recipes or silo mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 tonne oil entering bleaching
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_dosing`
 - Sources: `eu-fdm-bref-2019`
@@ -215,13 +225,15 @@ Record bleaching earth, activated carbon, and filter aid separately. This row co
 
 Collect electricity, steam, direct fuel, and purchased heat as separate carrier rows before calculating total final energy. The screening interval is a yearly stand-alone-refinery total and is not a default amount for an individual batch.
 
+Source basis — per 1 tonne net refined oil output.
+
 - Selected flow: Site-specific electricity, steam, heat, and fuel product flows; UUIDs to be selected separately for each carrier
 - Flow property / unit: Carrier-native energy property / kWh or MJ
 - Amount rule: Metered or invoice-reconciled final energy assigned to refining, separated by carrier and converted with documented factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 tonne net refined oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
 - Sources: `eu-fdm-bat-2019`
@@ -245,13 +257,15 @@ No waste input is prescribed. If off-site residues are accepted for co-processin
 
 Record only water taken directly from the environment as an elementary input. Purchased municipal or industrial water remains the product-flow input `refinery_water`.
 
+Source basis — per 1 tonne net refined oil output.
+
 - Selected flow: Site-specific freshwater or other environmental water-compartment flow; UUID to be selected for source compartment
 - Flow property / unit: Volume / m3
 - Amount rule: Metered direct abstraction assigned to the refining train
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 tonne net refined oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources:
@@ -264,12 +278,14 @@ Record only water taken directly from the environment as an elementary input. Pu
 
 This is the quantitative reference output. It shall meet the declared oil identity, grade, and product specification and shall be measured after refining losses and before excluded retail packaging.
 
+Output measurement — exactly 1 kg net refined oil as the normalized reference output.
+
 - Selected flow: Rape, colza and mustard oil, refined `e30cf6ff-7dfb-4972-affc-6cab3ae17283`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net refined oil as the normalized reference output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -292,7 +308,7 @@ Record gums or lecithin, soapstock or recovered acid oil, and deodoriser distill
 - Amount rule: Measured sale or transfer mass by co-product identity; zero for a co-product not produced or treated as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_residue_mass`
@@ -317,7 +333,7 @@ Record spent bleaching earth, non-marketable gums or soapstock, filter aid, slud
 - Amount rule: Measured dispatched mass or tank and container mass balance by residue type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net refined oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_residue_mass`
@@ -335,13 +351,15 @@ Record spent bleaching earth, non-marketable gums or soapstock, filter aid, slud
 
 Record process wastewater sent to on-site or off-site treatment separately from uncontaminated cooling-water discharge. Include flow, receiving treatment, and measured pollutant loads where applicable.
 
+Source basis — per 1 tonne net refined oil output.
+
 - Selected flow: Site-specific wastewater flow; UUID to be selected for wastewater identity and treatment destination
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater discharge assigned to the refining train, separated by stream and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 tonne net refined oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -360,13 +378,15 @@ Record process wastewater sent to on-site or off-site treatment separately from 
 
 Quantify site emissions caused by the refining train, including combustion emissions and any residual volatile organic compounds from deodorisation or vacuum systems. Do not duplicate emissions already contained in purchased energy or off-site treatment datasets.
 
+Source basis — per 1 tonne net refined oil output.
+
 - Selected flow: Site-specific elementary flows to the actual air or water compartments; UUIDs to be selected for each measured substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emissions or calculations from measured activity data and a cited method factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 tonne net refined oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-fdm-bat-2019`
@@ -386,13 +406,13 @@ Quantify site emissions caused by the refining train, including combustion emiss
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `refining_train` | Crude-oil input and internal oil transfers | Weighbridge, calibrated tank gauge, batch sheet, and inventory reconciliation | material identity; supplier; batch; opening stock; receipts; transfers; closing stock; net mass; temperature; moisture or volatile convention | Reconcile calibrated mass or volume-and-density records to each batch and monthly inventory | kg | Each receipt and batch; monthly reconciliation | At least 12 representative consecutive months or a declared complete campaign | All units supplying the reported refinery output | Sum net input by oil identity and assign only to conforming output batches; document stock changes and rework | Calibration certificates; tank tables; weigh tickets; signed reconciliation; specification or certificate of analysis |
-| `cp_water_records` | `refining_train` | Fresh water, reused water, cooling water, and direct abstraction | Meter and water-balance record | source; meter id; opening and closing reading; withdrawal; recirculation; discharge; purpose; batch or period | Read source and sub-meters; reconcile fresh intake, reuse, evaporation, product carryover, and discharge | m3 | Daily or batch readings; monthly reconciliation | Same period as product output | Whole refinery with sub-meter allocation to refining | Net fresh water equals withdrawal minus exported or returned uncontaminated water; recirculated volume is disclosed separately | Meter calibration; utility invoice; water-balance sign-off |
-| `cp_chemical_dosing` | `refining_train` | Alkali, acid, bleaching earth, activated carbon, and filter aid | Recipe, dosing meter, purchase, and stock record | chemical identity; concentration; lot; gross solution mass; active fraction; batch; opening and closing stock | Reconcile automated dosing or weighed batch additions with purchase and inventory records | kg | Each batch; monthly reconciliation | Same period as product output | All refining lines in scope | Calculate active reagent as solution mass multiplied by certified active fraction; retain each chemical separately | Dosing calibration; supplier certificate; batch recipe; stock reconciliation |
-| `cp_energy_records` | `refining_train` | Electricity, steam, purchased heat, and fuels | Meter, invoice, boiler log, and energy-balance record | carrier; meter id; quantity; unit; heating value; steam condition; generation efficiency; allocation key; period | Read sub-meters where available and reconcile with invoices or fuel stocks | kWh or MJ | Continuous or daily; monthly reconciliation | At least 12 representative consecutive months or a complete campaign | Refining train and declared shared utilities | Preserve carriers; convert to final energy with documented factors; assign shared utility use by metered demand before any allocation | Meter calibration; invoices; boiler logs; documented conversion factors; energy-balance review |
-| `cp_output_and_residue_mass` | `refining_train` | Refined oil, co-products, and solid or liquid residues | Tank, scale, dispatch, sales, and waste-transfer record | output identity; product or waste status; batch; net mass; moisture; oil content where relevant; destination; revenue or disposal route | Reconcile production tanks, packaged bulk dispatch, co-product sales, and waste transfers | kg | Each batch or dispatch; monthly reconciliation | Same period as input and utility records | All output and residue handling areas in scope | Sum by identity and destination; keep marketable co-products separate from wastes and internal recycle | Calibrated scales or tank tables; dispatch documents; sales records; waste transfer notes; laboratory oil-content result |
-| `cp_wastewater_records` | `refining_train` | Process wastewater and pollutant load | Flow meter, composite sample, and treatment record | stream; flow; COD; BOD; total suspended solids; total nitrogen; total phosphorus; oils and grease; pH; treatment destination | Meter discharge and sample under the applicable permit or site monitoring plan | m3 and kg pollutant | Flow continuous or daily; laboratory frequency justified by variability | Same period as product output and representative operating conditions | All refinery wastewater outlets in scope | Calculate pollutant load as concentration multiplied by compatible measured flow; separate uncontaminated cooling water | Meter calibration; accredited laboratory report; chain of custody; treatment operator record |
-| `cp_direct_emissions` | `refining_train` | Direct air and water emissions | Stack test, continuous monitor, leak record, and method calculation | substance; compartment; concentration; flow; operating hours; fuel activity; factor; abatement status | Use measured emission and gas-flow data where available; otherwise calculate from collected activity and cited factor | kg | Permit frequency and after material process change | Same period as product output or a justified representative test | All direct emission points serving the refining train | Integrate measured rate over operating time or multiply measured activity by the cited factor; prevent double counting with energy datasets | Accredited test report; monitor QA; activity record; factor reference; uncertainty statement |
+| `cp_material_mass` | `refining_train` | Crude-oil input and internal oil transfers | Weighbridge, calibrated tank gauge, batch sheet, and inventory reconciliation | material identity; supplier; batch; opening stock; receipts; transfers; closing stock; net mass; temperature; moisture or volatile convention | Reconcile calibrated mass or volume-and-density records to each batch and monthly inventory. Sum net input by oil identity and assign only to conforming output batches; document stock changes and rework | kg | Each receipt and batch; monthly reconciliation | At least 12 representative consecutive months or a declared complete campaign | All units supplying the reported refinery output | per 1 kg reference flow | Calibration certificates; tank tables; weigh tickets; signed reconciliation; specification or certificate of analysis |
+| `cp_water_records` | `refining_train` | Fresh water, reused water, cooling water, and direct abstraction | Meter and water-balance record | source; meter id; opening and closing reading; withdrawal; recirculation; discharge; purpose; batch or period | Read source and sub-meters; reconcile fresh intake, reuse, evaporation, product carryover, and discharge. Net fresh water equals withdrawal minus exported or returned uncontaminated water; recirculated volume is disclosed separately | m3 | Daily or batch readings; monthly reconciliation | Same period as product output | Whole refinery with sub-meter allocation to refining | per 1 kg reference flow | Meter calibration; utility invoice; water-balance sign-off |
+| `cp_chemical_dosing` | `refining_train` | Alkali, acid, bleaching earth, activated carbon, and filter aid | Recipe, dosing meter, purchase, and stock record | chemical identity; concentration; lot; gross solution mass; active fraction; batch; opening and closing stock | Reconcile automated dosing or weighed batch additions with purchase and inventory records. Calculate active reagent as solution mass multiplied by certified active fraction; retain each chemical separately | kg | Each batch; monthly reconciliation | Same period as product output | All refining lines in scope | per 1 kg reference flow | Dosing calibration; supplier certificate; batch recipe; stock reconciliation |
+| `cp_energy_records` | `refining_train` | Electricity, steam, purchased heat, and fuels | Meter, invoice, boiler log, and energy-balance record | carrier; meter id; quantity; unit; heating value; steam condition; generation efficiency; allocation key; period | Read sub-meters where available and reconcile with invoices or fuel stocks. Preserve carriers; convert to final energy with documented factors; assign shared utility use by metered demand before any allocation | kWh or MJ | Continuous or daily; monthly reconciliation | At least 12 representative consecutive months or a complete campaign | Refining train and declared shared utilities | per 1 kg reference flow | Meter calibration; invoices; boiler logs; documented conversion factors; energy-balance review |
+| `cp_output_and_residue_mass` | `refining_train` | Refined oil, co-products, and solid or liquid residues | Tank, scale, dispatch, sales, and waste-transfer record | output identity; product or waste status; batch; net mass; moisture; oil content where relevant; destination; revenue or disposal route | Reconcile production tanks, packaged bulk dispatch, co-product sales, and waste transfers. Sum by identity and destination; keep marketable co-products separate from wastes and internal recycle | kg | Each batch or dispatch; monthly reconciliation | Same period as input and utility records | All output and residue handling areas in scope | per 1 kg reference flow | Calibrated scales or tank tables; dispatch documents; sales records; waste transfer notes; laboratory oil-content result |
+| `cp_wastewater_records` | `refining_train` | Process wastewater and pollutant load | Flow meter, composite sample, and treatment record | stream; flow; COD; BOD; total suspended solids; total nitrogen; total phosphorus; oils and grease; pH; treatment destination | Meter discharge and sample under the applicable permit or site monitoring plan. Calculate pollutant load as concentration multiplied by compatible measured flow; separate uncontaminated cooling water | m3 and kg pollutant | Flow continuous or daily; laboratory frequency justified by variability | Same period as product output and representative operating conditions | All refinery wastewater outlets in scope | per 1 kg reference flow | Meter calibration; accredited laboratory report; chain of custody; treatment operator record |
+| `cp_direct_emissions` | `refining_train` | Direct air and water emissions | Stack test, continuous monitor, leak record, and method calculation | substance; compartment; concentration; flow; operating hours; fuel activity; factor; abatement status | Use measured emission and gas-flow data where available; otherwise calculate from collected activity and cited factor. Integrate measured rate over operating time or multiply measured activity by the cited factor; prevent double counting with energy datasets | kg | Permit frequency and after material process change | Same period as product output or a justified representative test | All direct emission points serving the refining train | per 1 kg reference flow | Accredited test report; monitor QA; activity record; factor reference; uncertainty statement |
 
 ### Calculation Rules
 
@@ -403,6 +423,7 @@ Quantify site emissions caused by the refining train, including combustion emiss
 | `calc_final_energy` | Refinery energy screen | total final energy = purchased electricity + purchased heat + fuel lower-heating-value input + net imported steam energy; keep carrier rows available | Metered carrier quantities; heating values; steam enthalpy; exported energy | MWh final energy per tonne refined oil | `eu-fdm-bat-2019` |
 | `calc_oil_phase_closure` | Oil-bearing inputs and outputs | closure = (refined oil + oil contained in co-products + oil contained in wastes + measured oil losses) / crude-oil input x 100 | Crude-oil input; output masses; measured oil contents; identified losses | Oil-phase mass closure percent | `mass-balance-identity` |
 | `calc_physical_allocation` | Remaining shared burdens | allocation fraction for output i = net mass of marketable output i / sum of net masses of all marketable outputs | Measured refined-oil and marketable co-product masses | Output-specific allocation fractions summing to 1 | `eu-pef-2021`; `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

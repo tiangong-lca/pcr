@@ -38,7 +38,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 表带，金属表带除外 `19a79c1e-d7a4-422d-b754-47ea82969f9f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,13 +96,15 @@ sync_with: pcr.en-US.md
 
 记录“成品牛皮革投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Finished bovine leather
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`; `jrc-tanning-hides-skins-bref-2013`
@@ -111,13 +113,15 @@ sync_with: pcr.en-US.md
 
 记录“硅橡胶配混料投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Silicone rubber compound
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -126,13 +130,15 @@ sync_with: pcr.en-US.md
 
 记录“热塑性聚氨酯投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Thermoplastic polyurethane granules
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -141,13 +147,15 @@ sync_with: pcr.en-US.md
 
 记录“聚酰胺织带投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Polyamide 6.6 woven webbing
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -156,13 +164,15 @@ sync_with: pcr.en-US.md
 
 记录“聚酯增强材料投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Polyester woven reinforcement fabric
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -171,13 +181,15 @@ sync_with: pcr.en-US.md
 
 记录“颜料母粒投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Silicone-compatible pigment masterbatch
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -186,13 +198,15 @@ sync_with: pcr.en-US.md
 
 记录“本体转换用电”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则按有记录的设备运行时间与负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -201,13 +215,15 @@ sync_with: pcr.en-US.md
 
 记录“模具冷却水投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Process cooling water
 - 流属性/单位：Volume / m3
 - 数量规则：归属于批次的计量补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -228,13 +244,15 @@ sync_with: pcr.en-US.md
 
 记录“转换后表带本体输出”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每个本体转换批次。
+
 - 选定流：Converted non-metal watch-strap body component
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经校准称量的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个本体转换批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -245,13 +263,15 @@ sync_with: pcr.en-US.md
 
 记录“皮革裁切边角料”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Finished leather cutting offcuts
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经皮重修正并按处置去向称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -260,13 +280,15 @@ sync_with: pcr.en-US.md
 
 记录“硅橡胶成型废料”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Cured silicone rubber moulding scrap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经皮重修正并按处置去向称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -275,13 +297,15 @@ sync_with: pcr.en-US.md
 
 记录“TPU 成型废料”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Thermoplastic polyurethane moulding scrap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经皮重修正并按处置去向称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -290,13 +314,15 @@ sync_with: pcr.en-US.md
 
 记录“聚酰胺织带边角料”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Polyamide 6.6 webbing offcuts
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经皮重修正并按处置去向称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -305,13 +331,15 @@ sync_with: pcr.en-US.md
 
 记录“冷却水排放”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格转换后表带本体。
+
 - 选定流：Spent mould cooling water
 - 流属性/单位：Volume / m3
 - 数量规则：归属于批次的计量排放量或批次水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格转换后表带本体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_conversion`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -331,13 +359,15 @@ sync_with: pcr.en-US.md
 
 记录“转换后表带本体投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Converted non-metal watch-strap body component
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -346,13 +376,15 @@ sync_with: pcr.en-US.md
 
 记录“不锈钢表扣投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Stainless steel watch-strap buckle
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -361,13 +393,15 @@ sync_with: pcr.en-US.md
 
 记录“生耳投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Stainless steel watch spring bar
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -376,13 +410,15 @@ sync_with: pcr.en-US.md
 
 记录“表扣针舌投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Stainless steel buckle tongue
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -391,13 +427,15 @@ sync_with: pcr.en-US.md
 
 记录“硅橡胶表带圈投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Silicone rubber watch-strap keeper
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -406,13 +444,15 @@ sync_with: pcr.en-US.md
 
 记录“缝纫线投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：聚酯缝纫线
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -421,13 +461,15 @@ sync_with: pcr.en-US.md
 
 记录“组装胶黏剂投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Waterborne polyurethane adhesive
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据相应采集协议的批次记录、计量、称量或质量平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -436,13 +478,15 @@ sync_with: pcr.en-US.md
 
 记录“组装用电”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则按有记录的设备运行时间与负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -463,13 +507,15 @@ sync_with: pcr.en-US.md
 
 记录“组装后表带输出”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每个组装批次。
+
 - 选定流：Assembled non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经校准称量的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个组装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -480,13 +526,15 @@ sync_with: pcr.en-US.md
 
 记录“线头废料”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Waste polyester sewing thread
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次废物称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -495,13 +543,15 @@ sync_with: pcr.en-US.md
 
 记录“固化胶黏剂废物”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Cured polyurethane adhesive waste
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经皮重修正并按处置去向称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -510,13 +560,15 @@ sync_with: pcr.en-US.md
 
 记录“组装不合格品”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格组装表带。
+
 - 选定流：Rejected non-metal watch-strap assembly
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：按处置去向称量的不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hardware_assembly`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -536,13 +588,15 @@ sync_with: pcr.en-US.md
 
 记录“组装后表带投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Assembled non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -551,13 +605,15 @@ sync_with: pcr.en-US.md
 
 记录“封边涂层投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Waterborne polyurethane leather edge coating
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据相应采集协议的批次记录、计量、称量或质量平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -566,13 +622,15 @@ sync_with: pcr.en-US.md
 
 记录“清洁溶剂投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Isopropyl alcohol
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据批次领用、退料、库存核对或配方称量记录取得净投入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -581,13 +639,15 @@ sync_with: pcr.en-US.md
 
 记录“表面处理用水投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：依据相应采集协议的批次记录、计量、称量或质量平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -596,13 +656,15 @@ sync_with: pcr.en-US.md
 
 记录“清洁布投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Cotton cleaning cloth
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -611,13 +673,15 @@ sync_with: pcr.en-US.md
 
 记录“表面处理用电”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则按有记录的设备运行时间与负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -626,13 +690,15 @@ sync_with: pcr.en-US.md
 
 记录“外购热水投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：归属于批次的计量热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -641,13 +707,15 @@ sync_with: pcr.en-US.md
 
 记录“直燃干燥燃料”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：按声明低位热值基准计量的燃料能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -668,13 +736,15 @@ sync_with: pcr.en-US.md
 
 记录“表面处理后表带输出”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每个表面处理批次。
+
 - 选定流：Finished non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经校准称量的合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个表面处理批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -685,13 +755,15 @@ sync_with: pcr.en-US.md
 
 记录“涂层残余废物”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Waste waterborne polyurethane edge coating
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经皮重修正并按处置去向称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -700,13 +772,15 @@ sync_with: pcr.en-US.md
 
 记录“废清洁布”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Used cotton cleaning cloth
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -715,13 +789,15 @@ sync_with: pcr.en-US.md
 
 记录“表面处理废水”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Watch-strap finishing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：归属于批次的计量排放量或批次水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -732,13 +808,15 @@ sync_with: pcr.en-US.md
 
 记录“异丙醇向空气排放”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：Isopropyl alcohol to air
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：异丙醇领用量减退回量、收集废物中残留量及捕集量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`
@@ -747,13 +825,15 @@ sync_with: pcr.en-US.md
 
 记录“化石二氧化碳排放”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：前景天然气记录乘以有文件支持的场址或供应商燃烧因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`
@@ -762,13 +842,15 @@ sync_with: pcr.en-US.md
 
 记录“氮氧化物排放”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 表面处理后表带。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：场址监测结果或前景燃料记录乘以有文件支持的设备特定因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 表面处理后表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_finishing`
 - 来源：`ec-pef-method-2021-2279`
@@ -784,13 +866,15 @@ sync_with: pcr.en-US.md
 
 记录“表面处理后表带投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格表带。
+
 - 选定流：Finished non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_control`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -799,13 +883,15 @@ sync_with: pcr.en-US.md
 
 记录“未涂饰组装表带投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格表带。
+
 - 选定流：Assembled non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_control`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -814,13 +900,15 @@ sync_with: pcr.en-US.md
 
 记录“质检用电”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格表带。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则按有记录的设备运行时间与负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_control`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -841,13 +929,15 @@ sync_with: pcr.en-US.md
 
 记录“合格表带输出”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每个质量控制批次。
+
 - 选定流：Accepted non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：经校准称量的合格净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个质量控制批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_control`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -858,13 +948,15 @@ sync_with: pcr.en-US.md
 
 记录“最终不合格表带”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 合格表带。
+
 - 选定流：Rejected non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：按处置去向称量的不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_control`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -884,13 +976,15 @@ sync_with: pcr.en-US.md
 
 记录“合格表带投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：Accepted non-metal watch strap
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -899,13 +993,15 @@ sync_with: pcr.en-US.md
 
 记录“LDPE 包装袋投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：Low-density polyethylene watch-strap bag
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -914,13 +1010,15 @@ sync_with: pcr.en-US.md
 
 记录“折叠纸盒投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：Paperboard watch-strap folding carton
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -929,13 +1027,15 @@ sync_with: pcr.en-US.md
 
 记录“纸质内页投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：Printed paper watch-strap insert
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：数量乘以同一 SKU 和生产期的实测平均单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -944,13 +1044,15 @@ sync_with: pcr.en-US.md
 
 记录“瓦楞运输箱投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：瓦楞纸板运输箱
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：空箱质量按装箱件数或经核实的占用质量分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -959,13 +1061,15 @@ sync_with: pcr.en-US.md
 
 记录“纸质胶带投入”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：Water-activated paper packaging tape
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：领用卷材质量减经核实的剩余量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -974,13 +1078,15 @@ sync_with: pcr.en-US.md
 
 记录“包装用电”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则按有记录的设备运行时间与负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1001,13 +1107,15 @@ sync_with: pcr.en-US.md
 
 记录“参考表带输出”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+产出计量　经校准的净质量并归一化至 1 kg 参考量。原始记录基准　每个包装批次。
+
 - 选定流：表带，金属表带除外 `19a79c1e-d7a4-422d-b754-47ea82969f9f`
-- 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
-- 数量规则：经校准的净质量并归一化至 1 kg 参考量
+- 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1018,13 +1126,15 @@ sync_with: pcr.en-US.md
 
 记录“破损纸板包装废物”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：Waste paperboard packaging
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次废物称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1033,13 +1143,15 @@ sync_with: pcr.en-US.md
 
 记录“LDPE 包装废料”作为跨越本过程边界的单一交换；按声明路线适用，未发生时明确标记为不适用。
 
+原始记录基准　每 1 kg 净成品表带。
+
 - 选定流：废低密度聚乙烯薄膜
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：批次废物称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净成品表带
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`ec-pef-method-2021-2279`; `ec-apparel-footwear-pefcr-2025`
@@ -1064,11 +1176,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_body_conversion` | `p_body_conversion` | 表带本体材料、公用工程、合格组件和路线特定废物 | 批次领料、仪表、生产和废物记录 | batch_id; SKU; material grade; issued and returned mass; item count; machine; meter start/end; accepted mass; waste mass and disposition | 经校准称量、库存核对、分表或有记录的设备时间计算以及批次谱系 | kg; kWh; m3 | 每批次 | 代表性生产期，通常为连续 12 个月或较短活动的完整期间 | 所有受控本体转换线 | 对每个原子交换求和并按合格转换本体质量归一化 | 校准记录；供应商标签；批次单；仪表；废物票据；签署核对表 |
-| `cp_hardware_assembly` | `p_hardware_assembly` | 本体组件、五金、连接材料、电力、组装输出和废物 | BoM、批次领用、计数、仪表和不合格记录 | batch_id; SKU; component type; count; mean unit mass; adhesive issue; thread issue; meter start/end; accepted and rejected mass | BoM 核对、校准称量、组件计数及分表或设备时间计算 | kg; count; kWh | 每批次 | 与参考生产相同期间 | 所有受控组装线 | 件数换算质量，各指定流求和并按合格组装质量归一化 | 经批准 BoM；抽样称量；批次流转单；仪表与不合格记录 |
-| `cp_surface_finishing` | `p_surface_finishing` | 涂层、溶剂、水、公用工程、成品、废物和直接排放 | 配方、库存、仪表、废物、捕集和排放记录 | batch_id; coating issue/return; solvent issue/return; water; electricity; hot water; natural gas; captured solvent; waste mass; discharge; emission factor | 经校准领用称量、仪表、废物记录及质量平衡或监测排放计算 | kg; kWh; MJ; m3 | 每批次及每个相关排放期 | 与参考生产相同期间 | 所有受控表面处理及直燃干燥设备 | 每个原子投入、废物和排放按成品质量归一化 | 配方批准；SDS；校准；仪表；废物联单；监测或因子记录 |
-| `cp_quality_control` | `p_quality_control` | 来料表带、电力、合格输出和不合格品 | 批次转移、测试、检验、仪表和不合格记录 | batch_id; SKU; route; input mass; test plan; result; accepted mass; rejected mass; disposition; electricity | 校准称量、受控检验测试及分表或设备时间计算 | kg; kWh | 每批次 | 与参考生产相同期间 | 所有最终放行工位 | 汇总合格和不合格质量并按合格净质量归一化 | 测试计划；检验日志；校准；放行和处置批准 |
-| `cp_packaging` | `p_packaging` | 合格表带、各包装组件、电力、参考输出和包装废物 | 包装规范、计数、领用、称量、仪表和废物记录 | batch_id; SKU; accepted strap mass; packaging SKU; count; unit mass; electricity; damaged package mass; packed quantity | 经批准包装 BoM、组件抽样、校准称量及仪表或设备时间计算 | kg; count; kWh | 每批次 | 与参考生产相同期间 | 所有包装线 | 每种包装件数换算质量，按表带净质量归一化 | 包装规范；供应商记录；抽样质量；仪表；废物票据 |
+| `cp_body_conversion` | `p_body_conversion` | 表带本体材料、公用工程、合格组件和路线特定废物 | 批次领料、仪表、生产和废物记录 | batch_id; SKU; material grade; issued and returned mass; item count; machine; meter start/end; accepted mass; waste mass and disposition | 经校准称量、库存核对、分表或有记录的设备时间计算以及批次谱系。对每个原子交换求和并按合格转换本体质量归一化 | kg; kWh; m3 | 每批次 | 代表性生产期，通常为连续 12 个月或较短活动的完整期间 | 所有受控本体转换线 | 每 1 kg 参考流 | 校准记录；供应商标签；批次单；仪表；废物票据；签署核对表 |
+| `cp_hardware_assembly` | `p_hardware_assembly` | 本体组件、五金、连接材料、电力、组装输出和废物 | BoM、批次领用、计数、仪表和不合格记录 | batch_id; SKU; component type; count; mean unit mass; adhesive issue; thread issue; meter start/end; accepted and rejected mass | BoM 核对、校准称量、组件计数及分表或设备时间计算。件数换算质量，各指定流求和并按合格组装质量归一化 | kg; count; kWh | 每批次 | 与参考生产相同期间 | 所有受控组装线 | 每 1 kg 参考流 | 经批准 BoM；抽样称量；批次流转单；仪表与不合格记录 |
+| `cp_surface_finishing` | `p_surface_finishing` | 涂层、溶剂、水、公用工程、成品、废物和直接排放 | 配方、库存、仪表、废物、捕集和排放记录 | batch_id; coating issue/return; solvent issue/return; water; electricity; hot water; natural gas; captured solvent; waste mass; discharge; emission factor | 经校准领用称量、仪表、废物记录及质量平衡或监测排放计算。每个原子投入、废物和排放按成品质量归一化 | kg; kWh; MJ; m3 | 每批次及每个相关排放期 | 与参考生产相同期间 | 所有受控表面处理及直燃干燥设备 | 每 1 kg 参考流 | 配方批准；SDS；校准；仪表；废物联单；监测或因子记录 |
+| `cp_quality_control` | `p_quality_control` | 来料表带、电力、合格输出和不合格品 | 批次转移、测试、检验、仪表和不合格记录 | batch_id; SKU; route; input mass; test plan; result; accepted mass; rejected mass; disposition; electricity | 校准称量、受控检验测试及分表或设备时间计算。汇总合格和不合格质量并按合格净质量归一化 | kg; kWh | 每批次 | 与参考生产相同期间 | 所有最终放行工位 | 每 1 kg 参考流 | 测试计划；检验日志；校准；放行和处置批准 |
+| `cp_packaging` | `p_packaging` | 合格表带、各包装组件、电力、参考输出和包装废物 | 包装规范、计数、领用、称量、仪表和废物记录 | batch_id; SKU; accepted strap mass; packaging SKU; count; unit mass; electricity; damaged package mass; packed quantity | 经批准包装 BoM、组件抽样、校准称量及仪表或设备时间计算。每种包装件数换算质量，按表带净质量归一化 | kg; count; kWh | 每批次 | 与参考生产相同期间 | 所有包装线 | 每 1 kg 参考流 | 包装规范；供应商记录；抽样质量；仪表；废物票据 |
 
 ### 计算规则
 
@@ -1081,6 +1193,7 @@ sync_with: pcr.en-US.md
 | `calc_isopropanol_air` | 表面处理溶剂 | 异丙醇领用量 − 退回量 − 收集废物中残留量 − 捕集量 | 库存与废物记录；捕集记录 | kg 异丙醇向空气排放 | `ec-pef-method-2021-2279` |
 | `calc_direct_combustion` | 直燃干燥 | 对每种排放分别用天然气能量乘以有文件支持的特定因子 | 天然气能量；因子身份和单位 | kg 指定基本流排放 | `ec-pef-method-2021-2279` |
 | `calc_packaging_mass` | 包装 | 每个包装 SKU 数量 × 实测空包装单件质量；共享运输箱按装箱件数或占用质量分配 | 数量；单件质量；分配驱动因素 | 按包装材料的 kg | `ec-apparel-footwear-pefcr-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 净干质量 |
+| 参考数量 | 1000 |
 | 参考产品流 | 铬铁 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 铬质量分数；碳质量分数及牌号；适用时的硅质量分数；生产路线；炉型及密闭形式；物理形态和粒度等级；水分基准；回收金属含量；设施地理位置；报告期 |
 
 清单行 `output_ferrochromium` 即未解决的参考产品行。由于可用环境中无法对 Tiangong 候选项进行混合检索和直接读取，未赋予 UUID。
+
+计量口径　1,000 kg 净干质量
 
 ## 4. 计量与单位规则
 
@@ -101,13 +103,15 @@ sync_with: pcr.en-US.md
 
 记录进入厂内团聚的干基铬精矿。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：铬精矿
 - 流属性/单位：质量 / kg
 - 数量规则：报告期实际称量的干基原料消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 仅在实际作为球团黏结剂加入时记录膨润土。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：膨润土 `e01d9941-db32-46cb-b577-ebc584597a2d`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实际称量的黏结剂加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -131,13 +137,15 @@ sync_with: pcr.en-US.md
 
 仅在团聚或烧结步骤实际加入时记录焦粉。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：焦粉 `2934bd2d-a22f-4936-9bd3-20ff707605f4`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实际称量的焦粉加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -146,13 +154,15 @@ sync_with: pcr.en-US.md
 
 记录磨矿、混合、团聚、输送及其治理设备的可归属交流电。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：交流电 `e773703a-f0ce-4a1e-b795-cb09dc7f2749`
 - 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属于本过程的交流电计量值，按披露的精确换算由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -161,13 +171,15 @@ sync_with: pcr.en-US.md
 
 仅在厂内炉料干燥或烧结实际燃烧时记录输送的气态天然气。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / 体积 `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
 - 数量规则：在已披露参考状态下计量或与发票核对的输送气体体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -176,13 +188,15 @@ sync_with: pcr.en-US.md
 
 记录造球或制备烟气治理使用的新鲜补充水。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：工艺水
 - 流属性/单位：体积 / m3
 - 数量规则：跨越设施边界的新鲜补充水计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -199,13 +213,15 @@ sync_with: pcr.en-US.md
 
 记录转入冶炼的干基已制备炉料内部产品流。
 
+原始记录基准　过程输出。
+
 - 选定流：团聚铬矿炉料
 - 流属性/单位：质量 / kg
 - 数量规则：实际称量的干基已制备炉料输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -216,13 +232,15 @@ sync_with: pcr.en-US.md
 
 记录制备烟气净化捕集且扣除有记录厂内回用后的粉尘。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：捕集的含铬矿粉尘
 - 流属性/单位：质量 / kg
 - 数量规则：离开本过程或返回厂内的捕集粉尘称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_preparation`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -233,13 +251,15 @@ sync_with: pcr.en-US.md
 
 记录物料处理和团聚治理后向空气排放的颗粒物。
 
+原始记录基准　每单位已制备炉料输出。
+
 - 选定流：颗粒物，粒径未特指 `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：本过程有组织和无组织颗粒物排放监测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位已制备炉料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_charge_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -254,13 +274,15 @@ sync_with: pcr.en-US.md
 
 记录加入炉内的干基铬矿、球团或团聚料，并在数据集中具体说明其物理状态。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：铬铁矿石 `2cd03bf2-5ea3-46e4-9d3e-f13b6b22ea7d`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实际称量的干基铬矿炉料加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -269,13 +291,15 @@ sync_with: pcr.en-US.md
 
 记录作为碳还原剂消耗的冶金焦炭。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：冶金焦 `a94c42b1-7fa9-42f3-a9d1-1e7353e8490d`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实际称量的干焦加入量，扣除退回的未用物料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -284,13 +308,15 @@ sync_with: pcr.en-US.md
 
 记录作为特定熔剂或炉料调整物加入的石英岩。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：石英岩
 - 流属性/单位：质量 / kg
 - 数量规则：实际称量的干石英岩加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -299,13 +325,15 @@ sync_with: pcr.en-US.md
 
 仅在实际加入冶炼炉料时记录石灰。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：石灰 `c431c0c3-3f5e-4b7b-af99-2ebbdcaf5f99`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实际称量的干石灰加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -314,13 +342,15 @@ sync_with: pcr.en-US.md
 
 记录矿热炉消耗的自焙电极糊。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：自焙电极糊
 - 流属性/单位：质量 / kg
 - 数量规则：炉次期间期初库存加购入量减转出量和期末库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -329,13 +359,15 @@ sync_with: pcr.en-US.md
 
 记录炉体及直接相关炉气治理系统的总计量用电。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：交流电 `e773703a-f0ce-4a1e-b795-cb09dc7f2749`
 - 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属于炉体运行及直接治理的交流电计量值，按披露的精确换算由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -344,13 +376,15 @@ sync_with: pcr.en-US.md
 
 记录加入炉体冷却回路的新鲜水，不包括循环水。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：冷却水
 - 流属性/单位：体积 / m3
 - 数量规则：跨越设施边界的补充水计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -367,13 +401,15 @@ sync_with: pcr.en-US.md
 
 记录在精炼或精整前出炉的熔融高碳铬铁。
 
+原始记录基准　过程输出。
+
 - 选定流：熔融高碳铬铁
 - 流属性/单位：质量 / kg
 - 数量规则：与钢包称量和生产记录核对的出炉金属质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -382,13 +418,15 @@ sync_with: pcr.en-US.md
 
 记录外供或作为已计量内部能源使用的净化炉气，不得与直接空气排放合并。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：富一氧化碳炉气
 - 流属性/单位：能量 / MJ
 - 数量规则：干基气体计量体积乘以实测低位热值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smelting_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -399,13 +437,15 @@ sync_with: pcr.en-US.md
 
 记录厂内回收或外运管理前从冶炼炉排出的炉渣。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：铬铁炉渣
 - 流属性/单位：质量 / kg
 - 数量规则：称量或由体积和密度确定的炉渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -414,13 +454,15 @@ sync_with: pcr.en-US.md
 
 记录炉体、出炉和一次烟气净化捕集且扣除有记录厂内回用后的粉尘。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：捕集的铬铁炉尘
 - 流属性/单位：质量 / kg
 - 数量规则：按去向称量的捕集粉尘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -431,13 +473,15 @@ sync_with: pcr.en-US.md
 
 记录还原气氧化、放散燃烧及可归属于冶炼的现场燃烧所产生并排入空气的化石源二氧化碳。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：由现场监测或碳平衡确定的化石源直接排放，并披露方法和碳来源；非化石源二氧化碳须另行记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smelting_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -446,13 +490,15 @@ sync_with: pcr.en-US.md
 
 记录回收、燃烧、放散和治理后排入空气的一氧化碳。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：一氧化碳（化石源） `08a91e70-3ddc-11dd-924e-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：现场监测的烟囱和已量化无组织化石源一氧化碳排放；非化石源一氧化碳须另行记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -461,13 +507,15 @@ sync_with: pcr.en-US.md
 
 记录炉体和出炉治理后排入空气的颗粒物。
 
+原始记录基准　每单位出炉高碳铬铁。
+
 - 选定流：颗粒物，粒径未特指 `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：烟囱监测量加已量化无组织排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位出炉高碳铬铁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smelting_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -482,13 +530,15 @@ sync_with: pcr.en-US.md
 
 记录加入脱碳或路线特定精炼的高碳铬铁。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：高碳铬铁
 - 流属性/单位：质量 / kg
 - 数量规则：按认证成分称量的合金加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -497,13 +547,15 @@ sync_with: pcr.en-US.md
 
 记录硅热还原时实际加入的硅铬合金。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：硅铬合金 `d8f78abf-5c6a-45c6-909a-161ada78f835`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：按认证成分称量的加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -512,13 +564,15 @@ sync_with: pcr.en-US.md
 
 记录硅热精炼路线加入的铬矿石。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：铬铁矿石 `2cd03bf2-5ea3-46e4-9d3e-f13b6b22ea7d`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实际称量的干铬矿加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -527,13 +581,15 @@ sync_with: pcr.en-US.md
 
 记录为形成精炼渣而加入的石灰。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：石灰 `c431c0c3-3f5e-4b7b-af99-2ebbdcaf5f99`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实际称量的干石灰加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -542,13 +598,15 @@ sync_with: pcr.en-US.md
 
 仅在吹氧中碳路线中记录氧气。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / 体积 `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
 - 数量规则：在已披露参考状态下计量的送入转炉工业氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -557,13 +615,15 @@ sync_with: pcr.en-US.md
 
 记录电弧炉、转炉、反应包及精炼治理设备的计量用电。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：交流电 `e773703a-f0ce-4a1e-b795-cb09dc7f2749`
 - 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属于精炼路线的交流电计量值，按披露的精确换算由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_inputs`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -580,13 +640,15 @@ sync_with: pcr.en-US.md
 
 记录转入精整的熔融中碳或低碳铬铁。
 
+原始记录基准　过程输出。
+
 - 选定流：熔融精炼铬铁
 - 流属性/单位：质量 / kg
 - 数量规则：按实测成分确定的出炉或钢包称量合金质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -597,13 +659,15 @@ sync_with: pcr.en-US.md
 
 记录在回收、回用或外运管理前从精炼分离的炉渣。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：铬铁精炼渣
 - 流属性/单位：质量 / kg
 - 数量规则：称量或由体积和密度确定的炉渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -612,13 +676,15 @@ sync_with: pcr.en-US.md
 
 记录精炼容器和反应包捕集且扣除有记录回用后的粉尘。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：捕集的铬铁精炼粉尘
 - 流属性/单位：质量 / kg
 - 数量规则：按去向称量的捕集粉尘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_outputs`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -629,13 +695,15 @@ sync_with: pcr.en-US.md
 
 记录精炼容器和反应包治理后排入空气的颗粒物。
 
+原始记录基准　每单位精炼铬铁输出。
+
 - 选定流：颗粒物，粒径未特指 `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：烟囱监测量加已量化无组织排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位精炼铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -650,13 +718,15 @@ sync_with: pcr.en-US.md
 
 记录进入浇铸或粒化的熔融合金，并与供应过程核对。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：熔融铬铁
 - 流属性/单位：质量 / kg
 - 数量规则：进入精整的钢包称量或出炉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -665,13 +735,15 @@ sync_with: pcr.en-US.md
 
 记录浇铸辅助设备、破碎、筛分、输送及精整治理的交流电计量值。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：交流电 `e773703a-f0ce-4a1e-b795-cb09dc7f2749`
 - 流属性/单位：净热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / 能量 `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：可归属于精整的交流电计量值，按披露的精确换算由 kWh 换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -680,13 +752,15 @@ sync_with: pcr.en-US.md
 
 厂内进行炉渣粒化时记录新鲜补充水，不包括循环水。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：工艺水
 - 流属性/单位：体积 / m3
 - 数量规则：粒化循环的新鲜补充水计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -703,12 +777,14 @@ sync_with: pcr.en-US.md
 
 本行为声明参考产品。记录粒度加工和质量验收后的干基净可销售铬铁。
 
+产出计量　实测净干合格产品质量，并归一化到 1,000 kg。原始记录基准　1,000 kg 净干可销售铬铁。
+
 - 选定流：铬铁
 - 流属性/单位：质量 / kg
-- 数量规则：实测净干合格产品质量，并归一化到 1,000 kg
+- 数量规则：1000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 净干可销售铬铁
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_records`
@@ -718,13 +794,15 @@ sync_with: pcr.en-US.md
 
 将炉渣处理或粒度加工残余物中回收的金属作为独立内部或外供产品流记录。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：回收铬铁
 - 流属性/单位：质量 / kg
 - 数量规则：按去向和实测牌号称量的回收金属质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -735,13 +813,15 @@ sync_with: pcr.en-US.md
 
 记录以废物身份离开设施的已处理或未处理铬铁炉渣，并披露去向和金属回收状态。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：铬铁炉渣
 - 流属性/单位：质量 / kg
 - 数量规则：扣除厂内回用后离开设施的炉渣称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -750,13 +830,15 @@ sync_with: pcr.en-US.md
 
 记录浇铸、破碎、筛分和产品处理捕集且扣除回用后的粉尘。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：捕集的铬铁产品粉尘
 - 流属性/单位：质量 / kg
 - 数量规则：按去向称量的捕集粉尘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -765,13 +847,15 @@ sync_with: pcr.en-US.md
 
 记录厂内循环后从炉渣粒化系统排污或排放的废水。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：炉渣粒化废水
 - 流属性/单位：体积 / m3
 - 数量规则：跨越设施边界的排污或排放体积计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -782,13 +866,15 @@ sync_with: pcr.en-US.md
 
 记录浇铸、破碎、筛分和物料处理治理后排入空气的颗粒物。
 
+原始记录基准　每单位可销售铬铁输出。
+
 - 选定流：颗粒物，粒径未特指 `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：烟囱监测量加已量化无组织排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位可销售铬铁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986`
@@ -808,16 +894,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_charge_preparation` | `charge_preparation` | 物料、水、燃料、电力和已制备炉料 | 秤量、仪表、发票、库存记录 | 期初库存；收货；期末库存；干物质；仪表读数；炉料输出 | 将经校准秤量和仪表与批次及月度生产日志核对 | kg、m3、kWh、MJ | 按批次或每日记录并按月汇总 | 至少一个代表性报告年度或完整批次 | 服务于产品的所有厂内制备线 | 按生产线汇总净消耗和产出，再归一化到已制备炉料及参考产品 | 校准记录；水分检测；库存核对；仪表覆盖率 |
-| `cp_charge_emissions` | `charge_preparation` | 排放颗粒物 | 烟囱测试、连续监测、无组织排放调查 | 浓度；干烟气流量；运行时间；捕集状态；无组织估算 | 采用场址认可方法量化有组织和无组织排放 | kg、mg/Nm3、Nm3 | 按监测计划频次并在重大变更后开展 | 与生产记录同期 | 所有相关制备排放点 | 对浓度和流量按运行时间积分并核对捕集状态 | 采样报告；检出限；运行日志；治理设施状态 |
-| `cp_smelting_inputs` | `carbothermic_smelting` | 炉料、电力和冷却补充水 | 秤量、配料单、仪表、库存记录 | 各物料干基加入量；成分；电力；补充水；炉时 | 将配料单、校准仪表和库存变动与各炉次核对 | kg、kWh、m3 | 按批次或班次记录并按月汇总 | 完整炉次和报告期 | 生产声明合金的每座炉 | 按炉和路线汇总，排除厂内循环，并归一化到出炉合金及参考产品 | 秤和仪表校准；化验；库存核对 |
-| `cp_smelting_outputs` | `carbothermic_smelting` | 出炉合金、炉渣、捕集粉尘和回收炉气 | 钢包秤、残余物秤、气体计量和分析 | 出炉金属；炉渣；各去向粉尘；干气体积；气体成分；热值 | 核对出炉质量和残余物去向，并由实测体积和热值计算炉气能量 | kg、Nm3、MJ | 按炉次或班次记录并按月汇总 | 与炉料投入同期 | 服务于产品的炉体、烟气治理和残余物处理 | 汇总输出，核对内部转移和质量平衡差异 | 秤和气表校准；实验室化验；去向记录 |
-| `cp_smelting_emissions` | `carbothermic_smelting` | 直接 CO2、CO 和颗粒物 | 烟囱及无组织监测、碳平衡记录 | 浓度；气体流量；运行时间；碳投入；外供炉气；放散燃烧；捕集状态 | 量化监测排放；采用碳平衡时保留全部碳输入和输出项 | kg、kg C、mg/Nm3、Nm3 | 按监测计划并按月汇总 | 与炉料投入和输出同期 | 所有冶炼主要及二次排放点 | 对监测排放积分，核对碳平衡且不重复计算回收炉气 | 监测报告；校准；碳化验；放散和治理日志 |
-| `cp_refining_inputs` | `medium_low_carbon_refining` | 合金、矿石、还原剂、石灰、氧气和电力 | 秤量、配料单、气表、电表 | 加入质量和成分；氧气；电力；容器身份 | 将每炉或每包记录与精炼生产记录核对 | kg、Nm3、kWh | 每炉或每批记录并按月汇总 | 完整精炼批次 | 生产声明牌号的所有容器 | 汇总路线特定投入并归一化到合格精炼合金 | 秤和仪表校准；证书和化验；炉次日志 |
-| `cp_refining_outputs` | `medium_low_carbon_refining` | 精炼合金、炉渣和捕集粉尘 | 钢包秤、残余物秤、实验室化验 | 合金质量和成分；炉渣；各去向粉尘 | 核对各炉次输出、投入炉料和残余物去向 | kg | 每炉或每批记录并按月汇总 | 与精炼投入同期 | 服务于该牌号的全部容器和治理系统 | 汇总输出并核对质量平衡差异 | 秤校准；化验；去向记录 |
-| `cp_refining_emissions` | `medium_low_carbon_refining` | 排放颗粒物 | 烟囱测试、连续监测、无组织调查 | 浓度；气体流量；运行时间；集气罩状态 | 采用场址认可方法量化有组织和无组织排放 | kg、mg/Nm3、Nm3 | 按监测计划频次 | 与精炼记录同期 | 所有精炼排放点 | 对浓度和流量按运行时间积分 | 采样报告；检出限；治理设施状态 |
-| `cp_finishing_records` | `finishing_and_recovery` | 熔融投入、电力、水、合格产品、回收金属、炉渣、粉尘和废水 | 秤量、产品发运、仪表、实验室和去向记录 | 熔融质量；电力；水；合格干产品；牌号；粒度；回收金属；炉渣；粉尘；废水 | 核对生产、质量验收、库存和发运记录，并实施干质量修正 | kg、kWh、m3 | 按批次或每日记录并按月汇总 | 完整报告期 | 服务于产品的所有精整和回收线 | 汇总合格干产品及全部残余物，将完整前景系统归一化到 1,000 kg | 秤和仪表校准；水分和化验报告；发运和去向记录 |
-| `cp_finishing_emissions` | `finishing_and_recovery` | 排放颗粒物 | 烟囱测试和无组织调查 | 浓度；气体流量；运行时间；捕集状态 | 量化浇铸、破碎、筛分和物料处理的有组织与无组织排放 | kg、mg/Nm3、Nm3 | 按监测计划频次 | 与精整记录同期 | 所有精整排放点 | 对监测排放积分并核对运行覆盖率 | 监测报告；校准；治理设施和生产日志 |
+| `cp_charge_preparation` | `charge_preparation` | 物料、水、燃料、电力和已制备炉料 | 秤量、仪表、发票、库存记录 | 期初库存；收货；期末库存；干物质；仪表读数；炉料输出 | 将经校准秤量和仪表与批次及月度生产日志核对。按生产线汇总净消耗和产出，再归一化到已制备炉料及参考产品 | kg、m3、kWh、MJ | 按批次或每日记录并按月汇总 | 至少一个代表性报告年度或完整批次 | 服务于产品的所有厂内制备线 | 每 1000 kg 参考流 | 校准记录；水分检测；库存核对；仪表覆盖率 |
+| `cp_charge_emissions` | `charge_preparation` | 排放颗粒物 | 烟囱测试、连续监测、无组织排放调查 | 浓度；干烟气流量；运行时间；捕集状态；无组织估算 | 采用场址认可方法量化有组织和无组织排放。对浓度和流量按运行时间积分并核对捕集状态 | kg、mg/Nm3、Nm3 | 按监测计划频次并在重大变更后开展 | 与生产记录同期 | 所有相关制备排放点 | 每 1000 kg 参考流 | 采样报告；检出限；运行日志；治理设施状态 |
+| `cp_smelting_inputs` | `carbothermic_smelting` | 炉料、电力和冷却补充水 | 秤量、配料单、仪表、库存记录 | 各物料干基加入量；成分；电力；补充水；炉时 | 将配料单、校准仪表和库存变动与各炉次核对。按炉和路线汇总，排除厂内循环，并归一化到出炉合金及参考产品 | kg、kWh、m3 | 按批次或班次记录并按月汇总 | 完整炉次和报告期 | 生产声明合金的每座炉 | 每 1000 kg 参考流 | 秤和仪表校准；化验；库存核对 |
+| `cp_smelting_outputs` | `carbothermic_smelting` | 出炉合金、炉渣、捕集粉尘和回收炉气 | 钢包秤、残余物秤、气体计量和分析 | 出炉金属；炉渣；各去向粉尘；干气体积；气体成分；热值 | 核对出炉质量和残余物去向，并由实测体积和热值计算炉气能量。汇总输出，核对内部转移和质量平衡差异 | kg、Nm3、MJ | 按炉次或班次记录并按月汇总 | 与炉料投入同期 | 服务于产品的炉体、烟气治理和残余物处理 | 每 1000 kg 参考流 | 秤和气表校准；实验室化验；去向记录 |
+| `cp_smelting_emissions` | `carbothermic_smelting` | 直接 CO2、CO 和颗粒物 | 烟囱及无组织监测、碳平衡记录 | 浓度；气体流量；运行时间；碳投入；外供炉气；放散燃烧；捕集状态 | 量化监测排放；采用碳平衡时保留全部碳输入和输出项。对监测排放积分，核对碳平衡且不重复计算回收炉气 | kg、kg C、mg/Nm3、Nm3 | 按监测计划并按月汇总 | 与炉料投入和输出同期 | 所有冶炼主要及二次排放点 | 每 1000 kg 参考流 | 监测报告；校准；碳化验；放散和治理日志 |
+| `cp_refining_inputs` | `medium_low_carbon_refining` | 合金、矿石、还原剂、石灰、氧气和电力 | 秤量、配料单、气表、电表 | 加入质量和成分；氧气；电力；容器身份 | 将每炉或每包记录与精炼生产记录核对。汇总路线特定投入并归一化到合格精炼合金 | kg、Nm3、kWh | 每炉或每批记录并按月汇总 | 完整精炼批次 | 生产声明牌号的所有容器 | 每 1000 kg 参考流 | 秤和仪表校准；证书和化验；炉次日志 |
+| `cp_refining_outputs` | `medium_low_carbon_refining` | 精炼合金、炉渣和捕集粉尘 | 钢包秤、残余物秤、实验室化验 | 合金质量和成分；炉渣；各去向粉尘 | 核对各炉次输出、投入炉料和残余物去向。汇总输出并核对质量平衡差异 | kg | 每炉或每批记录并按月汇总 | 与精炼投入同期 | 服务于该牌号的全部容器和治理系统 | 每 1000 kg 参考流 | 秤校准；化验；去向记录 |
+| `cp_refining_emissions` | `medium_low_carbon_refining` | 排放颗粒物 | 烟囱测试、连续监测、无组织调查 | 浓度；气体流量；运行时间；集气罩状态 | 采用场址认可方法量化有组织和无组织排放。对浓度和流量按运行时间积分 | kg、mg/Nm3、Nm3 | 按监测计划频次 | 与精炼记录同期 | 所有精炼排放点 | 每 1000 kg 参考流 | 采样报告；检出限；治理设施状态 |
+| `cp_finishing_records` | `finishing_and_recovery` | 熔融投入、电力、水、合格产品、回收金属、炉渣、粉尘和废水 | 秤量、产品发运、仪表、实验室和去向记录 | 熔融质量；电力；水；合格干产品；牌号；粒度；回收金属；炉渣；粉尘；废水 | 核对生产、质量验收、库存和发运记录，并实施干质量修正。汇总合格干产品及全部残余物，将完整前景系统归一化到 1,000 kg | kg、kWh、m3 | 按批次或每日记录并按月汇总 | 完整报告期 | 服务于产品的所有精整和回收线 | 每 1000 kg 参考流 | 秤和仪表校准；水分和化验报告；发运和去向记录 |
+| `cp_finishing_emissions` | `finishing_and_recovery` | 排放颗粒物 | 烟囱测试和无组织调查 | 浓度；气体流量；运行时间；捕集状态 | 量化浇铸、破碎、筛分和物料处理的有组织与无组织排放。对监测排放积分并核对运行覆盖率 | kg、mg/Nm3、Nm3 | 按监测计划频次 | 与精整记录同期 | 所有精整排放点 | 每 1000 kg 参考流 | 监测报告；校准；治理设施和生产日志 |
 
 ### 计算规则
 
@@ -828,6 +914,7 @@ sync_with: pcr.en-US.md
 | `calc_internal_transfer` | internal intermediates | 成对核对供应过程输出和接收过程输入；匹配内部转移在汇总边界上的数量为零，损失仍须显式记录 | 成对转移质量；库存变动；损失记录 | 已核对内部转移及未解释差异 | `eu-jrc-nfm-bref-2017` |
 | `calc_furnace_gas_energy` | cleaned furnace gas | 回收炉气能量 = 实测干气体积 × 实测低位热值 | 干气体积；低位热值 | MJ 回收炉气 | `eu-jrc-nfm-bref-2017` |
 | `calc_monitored_release` | monitored air emission | 排放质量 = 污染物浓度与干气体流量的时间积分，并实施单位和参考状态换算 | 浓度；气体流量；时间；参考状态 | kg 污染物排放 | `us-epa-ap42-ferroalloy-1986` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

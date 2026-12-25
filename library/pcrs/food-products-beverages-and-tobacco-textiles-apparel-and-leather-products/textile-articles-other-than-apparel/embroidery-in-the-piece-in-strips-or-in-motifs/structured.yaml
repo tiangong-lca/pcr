@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net saleable embroidery, excluding transport packaging"
   how_well: "Conforms to the declared piece, strip, or motif form and declared substrate, thread, backing, stitch construction, dimensions, appearance requirements, and finishing state"
   how_long_or_cycle: "One foreground production batch at the manufacturing gate; no use-phase service life is assigned to this intermediate textile product"
-  reference_flow_link: "ref_embroidery_output"
+  reference_flow_link: "reference_output"
 system_boundary:
   rules:
     - rule_id: boundary_required_operations
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative datasets for each received substrate, thread, backing or stabilizer, electricity supply, packaging component, and off-site waste treatment route; add datasets for any route-specific chemicals, fuels, heat, water, or finishing service actually used"
   disclosure: "Declare product form, site boundary, included and outsourced operations, substrate/thread/backing identities, stitch-program scope, equipment route, packing scope, production period, allocation choices, cut-offs, rejected output treatment, and unresolved data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Embroidery in the piece, in strips or in motifs"
     uuid: "0fed9734-6186-489c-a6a0-cca6894e944d"
@@ -135,7 +135,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -154,7 +154,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -167,14 +167,14 @@ process_inventory:
           name: "Site electricity supply for substrate preparation"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record the electricity consumed by cutting, framing, hooping, stabilization, and directly attributable preparation equipment. Manual-only preparation records zero metered electricity with route evidence."
+          description: "Record the electricity consumed by cutting, framing, hooping, stabilization, and directly attributable preparation equipment. Manual-only preparation records zero metered electricity with route evidence. Source basis — per kg prepared substrate transferred to embroidery."
           amount:
             expression: "Submetered electricity or equipment meter reading for the preparation batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared substrate transferred to embroidery"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_records
@@ -198,7 +198,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -211,14 +211,14 @@ process_inventory:
           name: "Embroidery-backing offcuts, exact composition and destination declared"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record backing or stabilizer offcuts leaving preparation, separated by exact material and treatment destination."
+          description: "Record backing or stabilizer offcuts leaving preparation, separated by exact material and treatment destination. Source basis — per kg prepared substrate transferred to embroidery."
           amount:
             expression: "Weighed offcuts removed from the batch, net of verified internal reuse"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared substrate transferred to embroidery"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -241,7 +241,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -259,7 +259,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -279,7 +279,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -299,7 +299,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -319,7 +319,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -338,7 +338,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -363,7 +363,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -383,7 +383,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -401,7 +401,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -425,7 +425,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -443,7 +443,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -461,7 +461,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -479,7 +479,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -500,13 +500,13 @@ process_inventory:
           flow_ref:
             uuid: "0fed9734-6186-489c-a6a0-cca6894e944d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the inspected net product mass before transport packaging is added and link it to the declared piece, strip, or motif form and all required qualifiers."
+          description: "Record the inspected net product mass before transport packaging is added and link it to the declared piece, strip, or motif form and all required qualifiers. Output measurement — 1 kg net saleable embroidery at the declared conditioning state."
           amount:
-            expression: "1 kg net saleable embroidery at the declared conditioning state"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -526,7 +526,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable embroidery"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -564,72 +564,72 @@ dataset_production:
       flow_role: "substrate, backing, and intermediates"
       record_type: "warehouse issue, return, scale, and work-in-progress records"
       raw_fields: "batch_id; supplier_product_id; material_composition; opening_mass; issued_mass; returned_mass; closing_mass; transfer_mass; moisture_or_conditioning_state"
-      collection_method: "Calibrated weighing and batch reconciliation"
+      collection_method: "Calibrated weighing and batch reconciliation. Sum net issues and transfers by exact material; reconcile opening + receipts - returns - closing inventory to outputs and waste; normalize to net saleable output"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Representative continuous 12-month period or all batches in a shorter declared campaign"
       site_scope: "All in-scope lines and storage points"
-      aggregation_rule: "Sum net issues and transfers by exact material; reconcile opening + receipts - returns - closing inventory to outputs and waste; normalize to net saleable output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; supplier specification; stock reconciliation; exception log"
     - protocol_id: cp_thread_mass_balance
       process_id: "embroidery_operation"
       flow_role: "each embroidery-thread material"
       record_type: "cone issue/return records, cone weights, and trimming collection"
       raw_fields: "batch_id; thread_product_id; fibre_composition; colour_lot; linear_density; full_cone_mass; issued_cones; returned_cone_mass; empty_cone_mass; trimming_mass"
-      collection_method: "Weigh thread issued, returned, remaining, and trimmed by exact product"
+      collection_method: "Weigh thread issued, returned, remaining, and trimmed by exact product. Net thread consumed = issued thread mass - usable returned thread mass - unchanged stock; reconcile with incorporated thread and trimmings"
       unit: "kg"
       frequency: "Each batch and thread product"
       temporal_coverage: "Same production period as reference output"
       site_scope: "Every in-scope machine and thread store"
-      aggregation_rule: "Net thread consumed = issued thread mass - usable returned thread mass - unchanged stock; reconcile with incorporated thread and trimmings"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated balance; cone tare control; lot traceability; reconciliation variance"
     - protocol_id: cp_electricity_records
       process_id: "substrate_preparation_embroidery_operation_inspection_and_packing"
       flow_role: "electricity"
       record_type: "utility meter, submeter, machine meter, and operating log"
       raw_fields: "meter_id; opening_reading; closing_reading; batch_id; machine_id; operating_time; stitch_count; compressor_operating_time; allocation_driver"
-      collection_method: "Prefer submeters; otherwise retain total meter data and a causal physical allocation driver"
+      collection_method: "Prefer submeters; otherwise retain total meter data and a causal physical allocation driver. Difference meter readings; deduct only separately metered out-of-scope loads; allocate shared loads with the declared driver; normalize to net saleable mass"
       unit: "kWh"
       frequency: "Meter interval and each batch"
       temporal_coverage: "Representative continuous 12-month period or declared campaign"
       site_scope: "All in-scope machines and direct support systems"
-      aggregation_rule: "Difference meter readings; deduct only separately metered out-of-scope loads; allocate shared loads with the declared driver; normalize to net saleable mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration or utility bill reconciliation; machine log; allocation worksheet"
     - protocol_id: cp_waste_records
       process_id: "substrate_preparation_embroidery_operation_inspection_and_packing"
       flow_role: "backing offcuts, thread trimmings, defective embroidery, and final rejects"
       record_type: "segregated container weights and waste transfer records"
       raw_fields: "batch_id; waste_id; material_composition; gross_mass; tare_mass; net_mass; internal_reuse_mass; destination; transporter_or_treatment_reference"
-      collection_method: "Weigh each specific waste stream and record destination"
+      collection_method: "Weigh each specific waste stream and record destination. Sum net waste by exact composition and destination; subtract only verified internal reuse returned to the same inventory"
       unit: "kg"
       frequency: "Each batch or container"
       temporal_coverage: "Same production period as reference output"
       site_scope: "All in-scope waste collection points"
-      aggregation_rule: "Sum net waste by exact composition and destination; subtract only verified internal reuse returned to the same inventory"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale checks; photographs or labels; transfer note; recycler or treatment receipt"
     - protocol_id: cp_product_and_quality_records
       process_id: "embroidery_operation_inspection_and_packing"
       flow_role: "intermediate and saleable embroidered product"
       record_type: "production order, stitch program, quality inspection, dimension, count, and scale records"
       raw_fields: "batch_id; product_form; substrate_id; thread_ids; backing_id; stitch_type; stitch_count; stitch_density; colour_count; embroidered_area; piece_or_strip_dimensions; gross_output_mass; reject_mass; net_saleable_mass; conditioning_state"
-      collection_method: "Link production and inspection records to calibrated output weighing"
+      collection_method: "Link production and inspection records to calibrated output weighing. Sum net accepted mass after final inspection; retain rejects separately; normalize all exchanges to accepted mass"
       unit: "kg; m2; count; m"
       frequency: "Each batch"
       temporal_coverage: "Same production period as inventory"
       site_scope: "All in-scope embroidery and inspection lines"
-      aggregation_rule: "Sum net accepted mass after final inspection; retain rejects separately; normalize all exchanges to accepted mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; approved specification; stitch-program revision; inspection report; batch genealogy"
     - protocol_id: cp_packaging_records
       process_id: "inspection_and_packing"
       flow_role: "each packaging component"
       record_type: "packaging issue, return, specification, and packed-unit records"
       raw_fields: "batch_id; packaging_product_id; material_grade; recycled_content; issued_mass; returned_mass; packed_units"
-      collection_method: "Weigh or use verified piece mass multiplied by packed quantity for each component"
+      collection_method: "Weigh or use verified piece mass multiplied by packed quantity for each component. Net packaging issued = issued - returned; report separately from reference product mass"
       unit: "kg"
       frequency: "Each batch and packaging component"
       temporal_coverage: "Same production period as reference output"
       site_scope: "All in-scope packing lines"
-      aggregation_rule: "Net packaging issued = issued - returned; report separately from reference product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification; piece-mass verification; stock reconciliation"
   calculation_rules:
     - id: calc_normalized_exchange
@@ -687,6 +687,15 @@ dataset_production:
         - "motif dimensions"
         - "digitized embroidered area"
       output: "m2 per kg and declared form-specific supplementary result"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -784,19 +793,19 @@ data_sources:
     used_for: "Peer-reviewed evidence that embroidery plants require explicit foreground electricity and direct-support energy records and that machine, compressor, and lighting loads should be measured or causally allocated"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a6fbe5bd8a8758d9eead31264e008b7ac79e07cb30726abcf075c0f6d3b5c45f"
+  source_sha256: "sha256:4c0923ee3a039bf82e3589b7fd3f6a52a2292432c8c728b197c98c79094d5141"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6840"
+    - unit_id: "normative_6876"
       family: "system_boundary"
       span:
         start:
-          offset: 6840
-          line: 61
+          offset: 6876
+          line: 63
           column: 1
         end:
-          offset: 9671
-          line: 80
+          offset: 9707
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received textile substrate, embroidery thread, and any backing or stabilizer crossing the foreground boundary, each with supplier product identity, composition, quantity, moisture or conditioning state, origin, and upstream dataset reference |\n| starting_condition_role | Purchased or internally transferred foreground inputs; their upstream fibre, yarn, fabric, thread, backing, and auxiliary-material production remains represented by linked upstream datasets |\n| product_classification_scope | Embroidery supplied in piece, strip, or motif form; downstream garments, made-up articles, lace, tulle, tufted textiles, and quilted products remain outside this category |\n| recursive_input_rule | When already embroidered material of the same category enters further in-scope embroidery or finishing, record it as a product input with its own upstream dataset and do not recreate already completed embroidery stages in the current package |\n| upstream_dataset_requirement | Link representative datasets for each received substrate, thread, backing or stabilizer, electricity supply, packaging component, and off-site waste treatment route; add datasets for any route-specific chemicals, fuels, heat, water, or finishing service actually used |\n| disclosure | Declare product form, site boundary, included and outsourced operations, substrate/thread/backing identities, stitch-program scope, equipment route, packing scope, production period, allocation choices, cut-offs, rejected output treatment, and unresolved data gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_required_operations` | Foreground embroidery manufacture | Include receipt and preparation of substrate and thread, route-specific backing or stabilization, embroidery-machine operation, attributable compressor and direct-support electricity, thread trimming, inspection, and packing. Include digitizing and other finishing only when performed within the reporting organization for the declared output. | `cay-embroidery-energy-2018`; `iso-4915-stitch-types-1991` |\n| `boundary_same_category_input` | Further embroidery or finishing of received embroidery | Treat received same-category embroidery as a disclosed product input with an upstream dataset and avoid double counting its completed operations. | `eu-pef-method-2021` |\n| `boundary_cutoff` | Material, energy, waste, and emission flows | Avoid cut-offs. Any exclusion shall be quantified, justified, disclosed, and shall not conceal a route-defining input, hazardous substance, regulated emission, or significant material or energy flow; the cumulative PEF cut-off ceiling is an upper limit, not an automatic exclusion rule. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -815,12 +824,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6840
-              line: 61
+              offset: 6876
+              line: 63
               column: 1
             end:
-              offset: 6861
-              line: 61
+              offset: 6897
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -835,16 +844,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27101"
+    - unit_id: "normative_27089"
       family: "allocation"
       span:
         start:
-          offset: 27101
-          line: 444
+          offset: 27089
+          line: 452
           column: 1
         end:
-          offset: 28559
-          line: 453
+          offset: 28547
+          line: 461
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared embroidery lines and support systems | First avoid allocation through batch-level metering, time-resolved records, equipment subdivision, or separate production runs. | `eu-pef-method-2021` |\n| `allocation_physical` | Shared electricity, preparation, inspection, and packing burdens | When subdivision is not feasible, allocate using a documented physical driver causally related to resource use, such as machine operating time, stitch count, compressed-air operating time, processed substrate mass, or packed mass. Do not use output mass alone when stitch density or machine time materially drives consumption. | `eu-pef-method-2021`; `cay-embroidery-energy-2018` |\n| `allocation_rejects` | Saleable output and rejected embroidery | Assign inputs and processing burdens to the batch before separating saleable output from rejects. Credit recycling or recovered material only under the declared downstream modelling method; do not subtract waste mass from input records without traceable internal reuse. | `eu-pef-method-2021` |\n| `allocation_economic_exception` | Joint products lacking a defensible physical relationship | Use economic allocation only when subdivision and a causal physical relationship are not feasible; document prices, period, currency, calculation, and sensitivity. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -863,12 +872,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27101
-              line: 444
+              offset: 27089
+              line: 452
               column: 1
             end:
-              offset: 27141
-              line: 444
+              offset: 27129
+              line: 452
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -883,16 +892,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37420"
+    - unit_id: "normative_38097"
       family: "validation"
       span:
         start:
-          offset: 37420
-          line: 487
+          offset: 38097
+          line: 496
           column: 1
         end:
-          offset: 39416
-          line: 499
+          offset: 40093
+          line: 508
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Product category and reference flow | Confirm exact CPC 27913 scope, piece/strip/motif form, reference UUID, Mass property, kg unit, and all required qualifiers; reject downstream garments, lace, tulle, tufted, quilted, or service-only outputs. | `un-cpc-3-0-27913-2025` |\n| `validate_atomic_inventory` | Process inventory | Confirm every card represents one concrete material, energy, waste, or product exchange. Reject combined utilities, mixed material selectors, plural waste collections, and UUIDs that were not confirmed by exact public-row readback. |  |\n| `validate_mass_balance` | Substrate, backing, thread, product, rejects, waste, and work-in-progress | Require a batch mass-balance calculation and investigation of unexplained residuals; do not force closure by changing measured records. | `eu-pef-method-2021` |\n| `validate_electricity` | Preparation, embroidery, and finalization electricity | Confirm meter boundaries, allocation drivers, operating periods, and kWh units. Shared electricity shall reconcile to the meter total without overlap or omitted residual. | `cay-embroidery-energy-2018`; `eu-pef-method-2021` |\n| `validate_composition` | Substrate, thread, and retained backing | Confirm declared composition from supplier records and representative verification; where ISO 1833 is used, record the applicable part, sampling, result, and tolerance. | `iso-1833-fibre-analysis-2020` |\n| `validate_conditioning` | Reference and balance masses | Confirm that textile masses share a declared conditioning or moisture basis and that packaging is excluded from the reference amount. | `iso-139-conditioning-2005` |\n| `validate_sources_and_quality` | Dataset package | Confirm all cited sources resolve, foreground records cover the declared period and site, proxies and cut-offs are disclosed, and unresolved UUIDs remain explicit. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -911,12 +920,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37420
-              line: 487
+              offset: 38097
+              line: 496
               column: 1
             end:
-              offset: 37442
-              line: 487
+              offset: 38119
+              line: 496
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -935,233 +944,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6840"
+      unit_id: "normative_6876"
       source_span:
         start:
-          offset: 8549
-          line: 76
+          offset: 8585
+          line: 78
           column: 1
         end:
-          offset: 9026
-          line: 76
+          offset: 9062
+          line: 78
           column: 478
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_same_category_input"
       identity_kind: "explicit"
-      unit_id: "normative_6840"
+      unit_id: "normative_6876"
       source_span:
         start:
-          offset: 9027
-          line: 77
+          offset: 9063
+          line: 79
           column: 1
         end:
-          offset: 9289
-          line: 77
+          offset: 9325
+          line: 79
           column: 263
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_6840"
+      unit_id: "normative_6876"
       source_span:
         start:
-          offset: 9290
-          line: 78
+          offset: 9326
+          line: 80
           column: 1
         end:
-          offset: 9669
-          line: 78
+          offset: 9705
+          line: 80
           column: 380
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_27101"
+      unit_id: "normative_27089"
       source_span:
         start:
-          offset: 27214
-          line: 448
+          offset: 27202
+          line: 456
           column: 1
         end:
-          offset: 27435
-          line: 448
+          offset: 27423
+          line: 456
           column: 222
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_27101"
+      unit_id: "normative_27089"
       source_span:
         start:
-          offset: 27436
-          line: 449
+          offset: 27424
+          line: 457
           column: 1
         end:
-          offset: 27910
-          line: 449
+          offset: 27898
+          line: 457
           column: 475
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_27101"
+      unit_id: "normative_27089"
       source_span:
         start:
-          offset: 27911
-          line: 450
+          offset: 27899
+          line: 458
           column: 1
         end:
-          offset: 28272
-          line: 450
+          offset: 28260
+          line: 458
           column: 362
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_economic_exception"
       identity_kind: "explicit"
-      unit_id: "normative_27101"
+      unit_id: "normative_27089"
       source_span:
         start:
-          offset: 28273
-          line: 451
+          offset: 28261
+          line: 459
           column: 1
         end:
-          offset: 28557
-          line: 451
+          offset: 28545
+          line: 459
           column: 285
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 37515
-          line: 491
+          offset: 38192
+          line: 500
           column: 1
         end:
-          offset: 37811
-          line: 491
+          offset: 38488
+          line: 500
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 37812
-          line: 492
+          offset: 38489
+          line: 501
           column: 1
         end:
-          offset: 38100
-          line: 492
+          offset: 38777
+          line: 501
           column: 289
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 38101
-          line: 493
+          offset: 38778
+          line: 502
           column: 1
         end:
-          offset: 38365
-          line: 493
+          offset: 39042
+          line: 502
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "validate_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 38366
-          line: 494
+          offset: 39043
+          line: 503
           column: 1
         end:
-          offset: 38674
-          line: 494
+          offset: 39351
+          line: 503
           column: 309
     - pointer: "/validation_rules/4"
       rule_id: "validate_composition"
       identity_kind: "explicit"
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 38675
-          line: 495
+          offset: 39352
+          line: 504
           column: 1
         end:
-          offset: 38947
-          line: 495
+          offset: 39624
+          line: 504
           column: 273
     - pointer: "/validation_rules/5"
       rule_id: "validate_conditioning"
       identity_kind: "explicit"
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 38948
-          line: 496
+          offset: 39625
+          line: 505
           column: 1
         end:
-          offset: 39172
-          line: 496
+          offset: 39849
+          line: 505
           column: 225
     - pointer: "/validation_rules/6"
       rule_id: "validate_sources_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 39173
-          line: 497
+          offset: 39850
+          line: 506
           column: 1
         end:
-          offset: 39414
-          line: 497
+          offset: 40091
+          line: 506
           column: 242
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6840"
+      unit_id: "normative_6876"
       source_span:
         start:
-          offset: 6840
-          line: 61
+          offset: 6876
+          line: 63
           column: 1
         end:
-          offset: 6861
-          line: 61
+          offset: 6897
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6840"
+      unit_id: "normative_6876"
       source_span:
         start:
-          offset: 6889
-          line: 65
+          offset: 6925
+          line: 67
           column: 1
         end:
-          offset: 8476
-          line: 72
+          offset: 8512
+          line: 74
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27101"
+      unit_id: "normative_27089"
       source_span:
         start:
-          offset: 27101
-          line: 444
+          offset: 27089
+          line: 452
           column: 1
         end:
-          offset: 27141
-          line: 444
+          offset: 27129
+          line: 452
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37420"
+      unit_id: "normative_38097"
       source_span:
         start:
-          offset: 37420
-          line: 487
+          offset: 38097
+          line: 496
           column: 1
         end:
-          offset: 37442
-          line: 487
+          offset: 38119
+          line: 496
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1170,5 +1179,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a6fbe5bd8a8758d9eead31264e008b7ac79e07cb30726abcf075c0f6d3b5c45f"
-  generated_content_sha256: "sha256:126fdee34e7ce6b1d3e4f3a3ac0d63bc48056325d253e2535ba9128ef8de6967"
+    sha256: "sha256:4c0923ee3a039bf82e3589b7fd3f6a52a2292432c8c728b197c98c79094d5141"
+  generated_content_sha256: "sha256:cc9ac7849a5f78cf2aaef0e056c18f53907467bb72ae9afac63ba10638ca9cce"

@@ -35,11 +35,11 @@ Standalone loudspeakers, headphones, microphones, audio-frequency amplifiers, mo
 | How much | 1 kg net mass of conforming finished apparatus at the producer gate. |
 | How well | Passes the manufacturer's declared recording and/or playback function and applicable electrical, acoustic, storage/media, control, and safety acceptance tests; the tested functions and acceptance criteria are disclosed. |
 | How long or cycle | One producer-gate delivery of finished apparatus; design life, warranty, expected service life, duty cycle, and replacement assumptions are declared separately when use or life-cycle results are reported. |
-| reference_flow_link | Output row `finished_apparatus` of process `final_test_packaging`. |
+| reference_flow_link | `finished_apparatus` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Sound recording or reproducing apparatus `cf3287f1-47c4-472c-86ab-a9e5ac93a858` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Standalone loudspeakers, headphones, microphones, audio-frequency amplifiers, mo
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
 The net apparatus mass includes installed components, including an integrated battery, but excludes separate transport packaging and optional detachable accessories not necessary for the declared normal function. Any included cable, external power supply, remote control, removable battery, or bundled medium shall be identified and its treatment in the reference mass stated.
+
+Product and gate — Output row `finished_apparatus` of process `final_test_packaging`.
 
 ## 4. Measurement and Unit Rules
 
@@ -115,7 +117,7 @@ Record populated and bare circuit boards, integrated circuits, signal converters
 - Amount rule: Sum verified quantity times part mass for audio-electronics items attributable to the declared product output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -130,7 +132,7 @@ Record motors, transports, optical or magnetic heads, decks, trays, mechanical m
 - Amount rule: Sum verified BOM quantities and part masses assigned to drive and media-handling hardware.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -145,7 +147,7 @@ Record installed flash, solid-state, magnetic, or other storage hardware separat
 - Amount rule: Sum verified BOM quantities and part masses assigned to internal storage hardware.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -160,7 +162,7 @@ Record displays, touch panels, switches, keys, knobs, indicators, control boards
 - Amount rule: Sum verified BOM quantities and part masses assigned to display and control hardware.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -175,7 +177,7 @@ Record installed or included batteries, cells, battery-management hardware, hold
 - Amount rule: Measured or supplier-declared mass of included battery subsystem attributable to the reference output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -190,7 +192,7 @@ Record internal power supplies, included external adapters, chargers, converters
 - Amount rule: Sum verified masses of included power-supply hardware attributable to the reference output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -205,7 +207,7 @@ Record housing panels, frames, fasteners, feet, seals, heat sinks, acoustic or v
 - Amount rule: Sum verified BOM quantities and masses assigned to enclosure and structural hardware.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -220,7 +222,7 @@ Record included cables, antennas, internal transducers, integrated speakers or a
 - Amount rule: Sum verified BOM quantities and masses for all other items included in the declared reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_mass`
@@ -237,7 +239,7 @@ Record packaging removed from purchased components and its measured treatment de
 - Amount rule: Measured incoming packaging waste leaving BOM-control and kitting operations.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -258,7 +260,7 @@ This intermediate output transfers the reconciled component set to assembly with
 - Amount rule: Sum accepted component-group masses after incoming rejects and packaging are excluded.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_component_mass`
@@ -278,13 +280,15 @@ This intermediate output transfers the reconciled component set to assembly with
 
 Record the released component set consumed in electronics, mechanical, drive, storage, display/control, battery/power, and enclosure integration.
 
+Source basis — per kg assembled apparatus output.
+
 - Selected flow: Product-specific released component-set intermediate flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass from `released_component_set`, adjusted only for documented inventory changes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_materials`
 - Sources: `mass-balance-identity`
@@ -293,13 +297,15 @@ Record the released component set consumed in electronics, mechanical, drive, st
 
 Record metered electricity for board assembly when in scope, mechanical integration, cleaning, firmware loading, compressed-air generation allocated to the line, and supporting equipment.
 
+Source basis — per kg assembled apparatus output.
+
 - Selected flow: Electricity supply matching the declared site, voltage level, geography, and reference period
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered line electricity minus documented non-product loads, allocated under section 7 and divided by accepted assembled output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_energy_output`
 - Sources: `eu-pef-2021`
@@ -308,13 +314,15 @@ Record metered electricity for board assembly when in scope, mechanical integrat
 
 Record solders, adhesives, coatings, cleaning agents, lubricants, fasteners, process gases, and other consumables from purchase and issue records; do not hide material process losses in the finished BOM.
 
+Source basis — per kg assembled apparatus output.
+
 - Selected flow: Substance- or product-specific assembly consumable flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued quantity minus documented return to stock, normalized to accepted assembled output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_materials`
 - Sources: `eu-pef-2021`
@@ -331,13 +339,15 @@ Record solders, adhesives, coatings, cleaning agents, lubricants, fasteners, pro
 
 Record the mass of assembled apparatus transferred to configuration and final test, before final rejects and packaging.
 
+Source basis — per kg assembled apparatus output.
+
 - Selected flow: Product-specific assembled-apparatus intermediate flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured accepted transfer mass at the assembly-to-test handoff.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_yield`
 - Sources: `mass-balance-identity`
@@ -348,13 +358,15 @@ Record the mass of assembled apparatus transferred to configuration and final te
 
 Record board, component, metal, plastic, cable, battery, mixed electronic, and hazardous waste separately by measured mass and destination.
 
+Source basis — per kg assembled apparatus output.
+
 - Selected flow: Site-specific assembly waste flow by material, hazard class, and treatment route
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured scrap and reject mass generated during the reporting period, net of documented reuse in the same process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-pef-2021`
@@ -365,13 +377,15 @@ Record board, component, metal, plastic, cable, battery, mixed electronic, and h
 
 Record measured or permitted releases from soldering, cleaning, coating, or other in-scope assembly operations by substance and compartment. Do not report upstream emissions from purchased electricity or materials as direct foreground releases.
 
+Source basis — per kg assembled apparatus output.
+
 - Selected flow: Substance-specific elementary flow to air, water, or soil
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or documented engineering calculation for the reporting period, normalized to accepted assembled output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-pef-2021`
@@ -391,7 +405,7 @@ Record assembled apparatus entering software or firmware configuration, calibrat
 - Amount rule: Measured transfer mass received from `assembled_apparatus`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_yield`
@@ -406,7 +420,7 @@ Record metered electricity for configuration, recording/playback tests, display/
 - Amount rule: Metered test and finishing electricity allocated under section 7 and divided by conforming net finished output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_energy_output`
@@ -421,7 +435,7 @@ Record primary, secondary, and tertiary packaging by material and mass. Packagin
 - Amount rule: Issued packaging quantity times measured or supplier-declared item mass, reconciled to packed output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -439,12 +453,14 @@ Record primary, secondary, and tertiary packaging by material and mass. Packagin
 
 This is the conforming reference product after declared recording and/or playback, control, storage/media, power, and safety acceptance tests.
 
+Output measurement — Measure conforming net output and normalize the published reference output to exactly 1 kg; retain unit count, average unit mass, subtype, and test pass records.
+
 - Selected flow: Sound recording or reproducing apparatus `cf3287f1-47c4-472c-86ab-a9e5ac93a858`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measure conforming net output and normalize the published reference output to exactly 1 kg; retain unit count, average unit mass, subtype, and test pass records.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_yield`
@@ -461,7 +477,7 @@ Record failed units, replaced parts, spent test media, battery rejects, and fini
 - Amount rule: Measured outbound reject and waste mass after subtracting documented same-process rework returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -484,7 +500,7 @@ Record electricity calculated separately for each supported operating mode from 
 - Amount rule: Sum measured mode power times declared hours, divided by 1,000, over the declared reference period and lifetime; avoid double counting overlapping modes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared service profile of the apparatus represented by 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mode_power_service`
@@ -507,7 +523,7 @@ Report the service as separate recording and/or playback hours with declared sig
 - Amount rule: Declared hours by supported mode and reference period, linked to the measured mode-power record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared reference period and apparatus lifetime
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mode_power_service`
@@ -534,7 +550,7 @@ Record the discarded product mass reaching the declared collection route after e
 - Amount rule: Reference-product mass reaching the treatment system under the declared regional collection and lifetime scenario.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus placed on the market
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -555,7 +571,7 @@ Record verified outputs prepared for reuse, component recovery, recycling, or en
 - Amount rule: Measured treatment output or region- and technology-specific scenario amount, before application of the declared recycling allocation rule.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per kg discarded apparatus entering treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -572,7 +588,7 @@ Record residual fractions sent to further treatment, incineration, or disposal, 
 - Amount rule: Measured or scenario-specific residual output mass reconciled with recovered outputs and direct releases.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per kg discarded apparatus entering treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -595,15 +611,15 @@ Record residual fractions sent to further treatment, incineration, or disposal, 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_component_mass` | `component_supply_bom` | All required component groups and released component set | BOM, part master, supplier declaration, receipt, and weighing record | product model/family; subtype qualifiers; part number; component group; material class; quantity; part mass; included accessory flag; battery chemistry/capacity/removability; supplier; origin; evidence revision | Reconcile engineering BOM to production BOM and procurement receipts; weigh missing high-mass parts; record explicit zero or not applicable by group | kg and unit count | Each material BOM revision and at least each reporting period | Same models and production period as output | All sites supplying or assembling included components | Sum quantity times verified part mass by component group; production-weight model variants only with disclosed production shares | Approved BOM revision, scale calibration, supplier declaration, receipt reconciliation, and unresolved-mass log |
-| `cp_assembly_materials` | `apparatus_assembly` | Released components and assembly consumables | Material issue, return, inventory, recipe, and transfer records | material/part id; opening stock; issued amount; returned amount; closing stock; batch; line; output mass; date | Use mass balance over the shortest complete production period; distinguish installed material, process loss, and returned stock | kg | Per batch or monthly, whichever gives reliable reconciliation | Representative continuous production period, normally at least one month | Each included assembly site and line | Net issue = opening stock + receipts - closing stock - documented return; normalize to accepted output | Inventory ledger, issue tickets, transfer records, scales, and reconciliation residual |
-| `cp_site_energy_output` | `apparatus_assembly`; `final_test_packaging` | Assembly, test, finishing, and packaging electricity | Submeter, equipment meter, runtime, and accepted-output records | meter id; start/end reading; interval; voltage; electricity source; line; machine hours; test hours; non-product load; accepted/rejected output mass | Prefer dedicated submeters; otherwise combine rated or measured equipment power with logged runtime and validate against site meter | kWh; h; kg | Meter interval or batch; aggregate monthly | Same period as material and output records | Each included site and shared utility system | Subtract documented out-of-scope loads; subdivide or allocate using section 7; divide by accepted output | Meter calibration, photos/export, runtime logs, site-bill reconciliation, and allocation worksheet |
-| `cp_product_output_yield` | `apparatus_assembly`; `final_test_packaging` | Assembled transfer, conforming output, rejects, and rework | Production, weighing, serial, test, rework, and shipment records | product id; subtype; unit count; gross and net mass; accepted/rejected status; test result; rework loop; date; line | Reconcile unit counts and measured masses across assembly, test, rework, reject, and shipment records | kg and unit count | Per batch; aggregate monthly | Same period as inputs and energy | Each included site and final-test route | Sum only conforming net product in denominator; keep rework returns and outbound rejects separate | Calibrated scales, test logs, serial traceability, shipment record, and yield reconciliation |
-| `cp_waste_records` | `component_supply_bom`; `apparatus_assembly`; `final_test_packaging` | Packaging waste, assembly scrap, rejects, and treatment route | Waste scale ticket, internal collection log, manifest, and contractor statement | waste type; component group; hazard class; gross/tare/net mass; destination; recovery/disposal route; date; site | Weigh segregated waste; for mixed waste use documented sorting study and disclose sampling uncertainty | kg | Each shipment, aggregated over reporting period | Same period as production | Each included site and contracted first destination | Sum net mass by waste type and destination; subtract documented same-process returns only | Scale tickets, legal manifests where applicable, contractor certificates, and mass reconciliation |
-| `cp_direct_emissions` | `apparatus_assembly` | Direct releases | Continuous/periodic measurement, permit report, or engineering calculation | substance; compartment; concentration; flow; duration; method; detection limit; control efficiency; date | Use measured site releases where available; document equations and source parameters for engineering calculations | kg by substance | Per permit or measurement frequency, aligned to reporting period | Same production period or justified representative period | Each included emitting operation and site | Sum by substance and compartment; subdivide or allocate under section 7 | Laboratory report, instrument calibration, permit filing, and calculation record |
-| `cp_packaging_records` | `final_test_packaging` | Outgoing packaging | Packaging BOM, purchase, issue, and weighing records | packaging id; material; quantity; item mass; recycled content; product model; shipment configuration | Reconcile packaging BOM with issues and packed-unit counts; weigh representative items where supplier mass is absent | kg and unit count | Each packaging revision and reporting period | Same shipped-product period | All included final packing sites | Sum quantity times item mass by material and packaging level | Packaging specification, scale record, issue ledger, and shipment reconciliation |
-| `cp_mode_power_service` | `use_power_profile` | Mode power, service hours, charging, and lifetime | Laboratory measurement and declared scenario record | exact model/variant; firmware; input voltage/frequency; power supply; battery state; mode; signal/source/media; load/output setting; connectivity; display state; measured W; stabilization; duration; auto-power-down time; hours/year; years | Measure supported modes under documented stable conditions; use IEC 62087-6 procedures where applicable; construct transparent scenario from mode hours | W; h; kWh | Each power-relevant hardware/firmware revision and each scenario revision | Current product configuration and stated use reference period | Tested variants and declared use geography | Use production-weighted variants only with disclosed weights; compute each mode separately and sum without overlap | Accredited or controlled test report, calibrated meter, raw time series, firmware id, scenario source, and sensitivity analysis |
-| `cp_end_of_life_scenario` | `end_of_life` | Collection, reuse, dismantling, recovery, and residuals | Regional statistics, treatment records, composition/BOM, and scenario assumptions | geography; year; lifetime; collection rate; reuse/repair share; battery removal; component removal; treatment route; material yield; recovered output; residual; substitution quality | Link treatment routes to declared composition; use measured operator data where available and otherwise disclose secondary-data representativeness | kg and fraction | Each scenario or major treatment/composition revision | Scenario year and product cohort stated | Declared market and treatment geography | Reconcile inputs to recovered outputs, residual waste, direct releases, and stock change; show allocation separately | Treatment operator record or official statistics, scenario citation, mass balance, and uncertainty/sensitivity record |
+| `cp_bom_component_mass` | `component_supply_bom` | All required component groups and released component set | BOM, part master, supplier declaration, receipt, and weighing record | product model/family; subtype qualifiers; part number; component group; material class; quantity; part mass; included accessory flag; battery chemistry/capacity/removability; supplier; origin; evidence revision | Reconcile engineering BOM to production BOM and procurement receipts; weigh missing high-mass parts; record explicit zero or not applicable by group. Sum quantity times verified part mass by component group; production-weight model variants only with disclosed production shares | kg and unit count | Each material BOM revision and at least each reporting period | Same models and production period as output | All sites supplying or assembling included components | per 1 kg reference flow | Approved BOM revision, scale calibration, supplier declaration, receipt reconciliation, and unresolved-mass log |
+| `cp_assembly_materials` | `apparatus_assembly` | Released components and assembly consumables | Material issue, return, inventory, recipe, and transfer records | material/part id; opening stock; issued amount; returned amount; closing stock; batch; line; output mass; date | Use mass balance over the shortest complete production period; distinguish installed material, process loss, and returned stock. Net issue = opening stock + receipts - closing stock - documented return; normalize to accepted output | kg | Per batch or monthly, whichever gives reliable reconciliation | Representative continuous production period, normally at least one month | Each included assembly site and line | per 1 kg reference flow | Inventory ledger, issue tickets, transfer records, scales, and reconciliation residual |
+| `cp_site_energy_output` | `apparatus_assembly`; `final_test_packaging` | Assembly, test, finishing, and packaging electricity | Submeter, equipment meter, runtime, and accepted-output records | meter id; start/end reading; interval; voltage; electricity source; line; machine hours; test hours; non-product load; accepted/rejected output mass | Prefer dedicated submeters; otherwise combine rated or measured equipment power with logged runtime and validate against site meter. Subtract documented out-of-scope loads; subdivide or allocate using section 7; divide by accepted output | kWh; h; kg | Meter interval or batch; aggregate monthly | Same period as material and output records | Each included site and shared utility system | per 1 kg reference flow | Meter calibration, photos/export, runtime logs, site-bill reconciliation, and allocation worksheet |
+| `cp_product_output_yield` | `apparatus_assembly`; `final_test_packaging` | Assembled transfer, conforming output, rejects, and rework | Production, weighing, serial, test, rework, and shipment records | product id; subtype; unit count; gross and net mass; accepted/rejected status; test result; rework loop; date; line | Reconcile unit counts and measured masses across assembly, test, rework, reject, and shipment records. Sum only conforming net product in denominator; keep rework returns and outbound rejects separate | kg and unit count | Per batch; aggregate monthly | Same period as inputs and energy | Each included site and final-test route | per 1 kg reference flow | Calibrated scales, test logs, serial traceability, shipment record, and yield reconciliation |
+| `cp_waste_records` | `component_supply_bom`; `apparatus_assembly`; `final_test_packaging` | Packaging waste, assembly scrap, rejects, and treatment route | Waste scale ticket, internal collection log, manifest, and contractor statement | waste type; component group; hazard class; gross/tare/net mass; destination; recovery/disposal route; date; site | Weigh segregated waste; for mixed waste use documented sorting study and disclose sampling uncertainty. Sum net mass by waste type and destination; subtract documented same-process returns only | kg | Each shipment, aggregated over reporting period | Same period as production | Each included site and contracted first destination | per 1 kg reference flow | Scale tickets, legal manifests where applicable, contractor certificates, and mass reconciliation |
+| `cp_direct_emissions` | `apparatus_assembly` | Direct releases | Continuous/periodic measurement, permit report, or engineering calculation | substance; compartment; concentration; flow; duration; method; detection limit; control efficiency; date | Use measured site releases where available; document equations and source parameters for engineering calculations. Sum by substance and compartment; subdivide or allocate under section 7 | kg by substance | Per permit or measurement frequency, aligned to reporting period | Same production period or justified representative period | Each included emitting operation and site | per 1 kg reference flow | Laboratory report, instrument calibration, permit filing, and calculation record |
+| `cp_packaging_records` | `final_test_packaging` | Outgoing packaging | Packaging BOM, purchase, issue, and weighing records | packaging id; material; quantity; item mass; recycled content; product model; shipment configuration | Reconcile packaging BOM with issues and packed-unit counts; weigh representative items where supplier mass is absent. Sum quantity times item mass by material and packaging level | kg and unit count | Each packaging revision and reporting period | Same shipped-product period | All included final packing sites | per 1 kg reference flow | Packaging specification, scale record, issue ledger, and shipment reconciliation |
+| `cp_mode_power_service` | `use_power_profile` | Mode power, service hours, charging, and lifetime | Laboratory measurement and declared scenario record | exact model/variant; firmware; input voltage/frequency; power supply; battery state; mode; signal/source/media; load/output setting; connectivity; display state; measured W; stabilization; duration; auto-power-down time; hours/year; years | Measure supported modes under documented stable conditions; use IEC 62087-6 procedures where applicable; construct transparent scenario from mode hours. Use production-weighted variants only with disclosed weights; compute each mode separately and sum without overlap | W; h; kWh | Each power-relevant hardware/firmware revision and each scenario revision | Current product configuration and stated use reference period | Tested variants and declared use geography | per 1 kg reference flow | Accredited or controlled test report, calibrated meter, raw time series, firmware id, scenario source, and sensitivity analysis |
+| `cp_end_of_life_scenario` | `end_of_life` | Collection, reuse, dismantling, recovery, and residuals | Regional statistics, treatment records, composition/BOM, and scenario assumptions | geography; year; lifetime; collection rate; reuse/repair share; battery removal; component removal; treatment route; material yield; recovered output; residual; substitution quality | Link treatment routes to declared composition; use measured operator data where available and otherwise disclose secondary-data representativeness. Reconcile inputs to recovered outputs, residual waste, direct releases, and stock change; show allocation separately | kg and fraction | Each scenario or major treatment/composition revision | Scenario year and product cohort stated | Declared market and treatment geography | per 1 kg reference flow | Treatment operator record or official statistics, scenario citation, mass balance, and uncertainty/sensitivity record |
 
 ### Calculation Rules
 
@@ -615,6 +631,7 @@ Record residual fractions sent to further treatment, incineration, or disposal, 
 | `calc_use_energy` | Optional use profile | E = sum(P_mode × h_mode) / 1,000, with P in W and h in hours; add separately measured charging or external-power losses only when not already inside mode measurements. | Measured power by supported mode, hours by mode, reference period, lifetime | kWh per reference period and lifetime | `iec-62087-6`; `itu-l-1410-2024` |
 | `calc_mass_reconciliation` | Manufacturing and end-of-life processes | Residual = total mass inputs - product outputs - waste outputs - measured elementary mass outputs - documented stock change. Investigate rather than force residual to zero. | All mass-bearing inputs/outputs and stock change | Absolute and percentage mass-balance residual | `mass-balance-identity` |
 | `calc_variant_weighting` | Product-family dataset | Weighted result = sum(production share_v × result_v); shares sum to 1 and each variant meets the category and qualifier requirements. Do not average different market states. | Variant-specific inventory and actual production shares | Production-weighted family result plus variant spread | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

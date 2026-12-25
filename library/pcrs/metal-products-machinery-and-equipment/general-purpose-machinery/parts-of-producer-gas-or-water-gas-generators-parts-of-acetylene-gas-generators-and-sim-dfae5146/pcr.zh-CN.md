@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 成品零件 |
 | How well | 符合已声明的图样、材料牌号、尺寸公差、压力或检漏要求、表面状态、清洁度和验收规范 |
 | How long or cycle | 一次零件工厂大门交付；使用寿命不属于本从摇篮到工厂大门的参考 |
-| reference_flow_link | 检验后合格 `finished_machinery_part` 输出的实测质量；单独报告的运输包装不计入，但销售规范规定包装为产品组成部分时除外 |
+| reference_flow_link | `finished_machinery_part` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 发生炉煤气或水煤气发生器零件，乙炔发生器及类似水法气体发生器零件，43912次级所列制品的零件，冷藏和冷冻设备及热泵的零件，利用改变温度的方法处理材料的机械用零件 `cdee7105-36d3-4fd3-8418-f9498bf159bc` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件族及功能；适用设备族；图样或规范标识；主要材料和牌号；成品质量；制造路线；连接和表面处理路线；制冷剂类型及保留充注量或干燥状态；测试方法；地理范围；参考期；包装纳入情况 |
 
 构建前景数据包时，`必需限定信息` 中的项目必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。
+
+产品及交付条件　检验后合格 `finished_machinery_part` 输出的实测质量；单独报告的运输包装不计入，但销售规范规定包装为产品组成部分时除外
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去有记录的未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -117,7 +119,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：实测领用质量减去有记录的未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -131,7 +133,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：实测领用质量减去有记录的未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -145,7 +147,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：实测领用质量减去有记录的未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -159,7 +161,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：加入生产批次的新鲜补加液实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -173,7 +175,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：分表电量或由共用电表按因果驱动分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
@@ -197,7 +199,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：离开过程的废钢实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -211,7 +213,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：作为新产生不锈钢废料离开过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -225,7 +227,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：作为铝废料离开过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -239,7 +241,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：作为铜废料离开过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -253,7 +255,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：移出循环系统的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_waste_mass`
@@ -275,7 +277,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：分表电量或由共用电表按因果驱动分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
@@ -289,7 +291,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：供应商质量、钢瓶质量差或按已声明条件由计量体积换算的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_gas`
@@ -303,7 +305,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：已声明参考条件下的计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_gas`
@@ -317,7 +319,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：计量或批次记录的用水输入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -331,7 +333,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：新鲜补加液中的氢氧化钠活性质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_chemistry`
@@ -355,7 +357,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：排放或转移废水的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -371,7 +373,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：分配至生产批次的烟道实测排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission`
@@ -391,7 +393,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：分表电量或由共用电表按因果驱动分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
@@ -405,7 +407,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：引入范围内系统的 R404A 实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_balance`
@@ -422,12 +424,14 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 
 仅记录符合图样和放行准则的合格输出。
 
+产出计量　合格成品实测质量归一化为恰好 1 kg 参考输出。
+
 - 选定流：发生炉煤气或水煤气发生器零件，乙炔发生器及类似水法气体发生器零件，43912次级所列制品的零件，冷藏和冷冻设备及热泵的零件，利用改变温度的方法处理材料的机械用零件 `cdee7105-36d3-4fd3-8418-f9498bf159bc`
 - 流属性/单位：Mass / kg
-- 数量规则：合格成品实测质量归一化为恰好 1 kg 参考输出
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_release`
@@ -445,7 +449,7 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 - 数量规则：期初库存加购入量和回收入量，减保留充注量、回收出量及期末库存
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -461,17 +465,19 @@ BOM 含不锈钢板材时记录一种化学牌号明确的交换。在获得内�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_waste_mass` | `material_preparation` | 指定金属输入、切削液和分选废物 | BOM 领用、退料、称量和转移记录 | part_id; batch_id; material_grade; flow_name; issued_mass; returned_mass; waste_mass; disposition; timestamp | 按每个流核对领用和退料与校准秤或转移记录 | kg | 每批或订单 | 连续代表性生产期 | 每个场址和路线 | 按原子流和批次求和，再按合格输出归一化 | BOM 版本；证书；秤校准；转移单；核对记录 |
-| `cp_energy_metering` | 所有过程 | 电力 | 分表或共用表分配记录 | meter_id; opening; closing; unit; interval; process_id; machine_time; batch_id | 优先分表，否则按因果驱动分配 | 原表单位和 MJ | 每批或最短区间 | 与生产同期 | 每个场址 | 读数差扣除非生产负荷，按过程分配、换算并归一化 | 校准；分配表；生产日志 |
-| `cp_process_gas` | `joining_cleaning_finishing` | 天然气和二氧化碳 | 仪表、钢瓶或供应商记录 | gas_identity; opening; closing; delivered; returned; temperature; pressure; moisture_basis; batch_id | 表差或钢瓶/供应商记录核对 | m3 或 kg | 每批或交付区间 | 与作业同期 | 每个场址 | 仅按声明条件换算、分配并归一化 | 校准；交付单；钢瓶核对 |
-| `cp_water_balance` | `joining_cleaning_finishing` | 工艺用水和废水 | 输入、排放和转移记录 | source; input; discharge; density; oil; metals; detergent; pH; treatment; destination; batch_id | 分别测量输入和排放并表征 | kg | 每批或每日 | 与作业同期 | 每个场址 | 按记录密度换算，输入输出分别求和并归一化 | 校准；实验室结果；排放记录 |
-| `cp_cleaning_chemistry` | `joining_cleaning_finishing` | 氢氧化钠 | 采购、浓度和槽液补加记录 | product_mass; sodium_hydroxide_fraction; make_up_mass; returned_mass; bath_id; batch_id | 由补加质量和已验证浓度计算活性质量 | kg 活性物 | 每次补加和批次 | 与清洗同期 | 每条线 | 按批次汇总新鲜补加活性质量并归一化 | 供应商证书；浓度检测；秤；槽液日志 |
-| `cp_direct_emission` | `joining_cleaning_finishing` | 化石源二氧化碳 | 烟道测量记录 | period; concentration; exhaust_flow; temperature; pressure; moisture; operating_time; batch_id | 代表性运行下场址测量 | kg | 每次代表性测试和批次 | 与燃烧同期 | 每个排放点 | 积分质量、分配并归一化 | 采样报告；校准；运行日志 |
-| `cp_refrigerant_balance` | `assembly_testing_release` | R404A 输入、保留、回收、库存和释放 | 钢瓶及充注系统平衡 | identity; opening_inventory; purchased; recovered_in; retained; recovered_out; closing_inventory; batch_id | 在完整回路内用校准秤或充注机记录 | kg | 每批及换瓶 | 与测试同期 | 每个回路 | 按身份和批次闭合，由核对差计算释放 | 校准；钢瓶日志；充注记录；核对 |
+| `cp_material_and_waste_mass` | `material_preparation` | 指定金属输入、切削液和分选废物 | BOM 领用、退料、称量和转移记录 | part_id; batch_id; material_grade; flow_name; issued_mass; returned_mass; waste_mass; disposition; timestamp | 按每个流核对领用和退料与校准秤或转移记录。按原子流和批次求和，再按合格输出归一化 | kg | 每批或订单 | 连续代表性生产期 | 每个场址和路线 | 每 1 kg 参考流 | BOM 版本；证书；秤校准；转移单；核对记录 |
+| `cp_energy_metering` | 所有过程 | 电力 | 分表或共用表分配记录 | meter_id; opening; closing; unit; interval; process_id; machine_time; batch_id | 优先分表，否则按因果驱动分配。读数差扣除非生产负荷，按过程分配、换算并归一化 | 原表单位和 MJ | 每批或最短区间 | 与生产同期 | 每个场址 | 每 1 kg 参考流 | 校准；分配表；生产日志 |
+| `cp_process_gas` | `joining_cleaning_finishing` | 天然气和二氧化碳 | 仪表、钢瓶或供应商记录 | gas_identity; opening; closing; delivered; returned; temperature; pressure; moisture_basis; batch_id | 表差或钢瓶/供应商记录核对。仅按声明条件换算、分配并归一化 | m3 或 kg | 每批或交付区间 | 与作业同期 | 每个场址 | 每 1 kg 参考流 | 校准；交付单；钢瓶核对 |
+| `cp_water_balance` | `joining_cleaning_finishing` | 工艺用水和废水 | 输入、排放和转移记录 | source; input; discharge; density; oil; metals; detergent; pH; treatment; destination; batch_id | 分别测量输入和排放并表征。按记录密度换算，输入输出分别求和并归一化 | kg | 每批或每日 | 与作业同期 | 每个场址 | 每 1 kg 参考流 | 校准；实验室结果；排放记录 |
+| `cp_cleaning_chemistry` | `joining_cleaning_finishing` | 氢氧化钠 | 采购、浓度和槽液补加记录 | product_mass; sodium_hydroxide_fraction; make_up_mass; returned_mass; bath_id; batch_id | 由补加质量和已验证浓度计算活性质量。按批次汇总新鲜补加活性质量并归一化 | kg 活性物 | 每次补加和批次 | 与清洗同期 | 每条线 | 每 1 kg 参考流 | 供应商证书；浓度检测；秤；槽液日志 |
+| `cp_direct_emission` | `joining_cleaning_finishing` | 化石源二氧化碳 | 烟道测量记录 | period; concentration; exhaust_flow; temperature; pressure; moisture; operating_time; batch_id | 代表性运行下场址测量。积分质量、分配并归一化 | kg | 每次代表性测试和批次 | 与燃烧同期 | 每个排放点 | 每 1 kg 参考流 | 采样报告；校准；运行日志 |
+| `cp_refrigerant_balance` | `assembly_testing_release` | R404A 输入、保留、回收、库存和释放 | 钢瓶及充注系统平衡 | identity; opening_inventory; purchased; recovered_in; retained; recovered_out; closing_inventory; batch_id | 在完整回路内用校准秤或充注机记录。按身份和批次闭合，由核对差计算释放 | kg | 每批及换瓶 | 与测试同期 | 每个回路 | 每 1 kg 参考流 | 校准；钢瓶日志；充注记录；核对 |
 | `cp_product_release` | `assembly_testing_release` | 合格输出 | 放行、检验和称量记录 | part_id; drawing_revision; batch_id; gross_mass; excluded_packaging_mass; conforming; reject; rework; release_time | 称量合格输出并核对废品和返工 | kg | 每批 | 与输入同期 | 每个场址 | 汇总合格质量，扣除排除包装并归一化为 1 kg | 校准；检验；放行；废品返工日志 |
 
 ### 计算规则

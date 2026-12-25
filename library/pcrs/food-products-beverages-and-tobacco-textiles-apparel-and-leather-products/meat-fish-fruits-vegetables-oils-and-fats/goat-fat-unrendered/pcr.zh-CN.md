@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净质量，不含包装、托盘、容器、游离冰和其他皮重 |
 | How well | 仅含山羊来源且未熬制、未精炼，并声明实际组织来源、附着非脂肪组织、等级、卫生处置与冷链状态 |
 | How long or cycle | 一个生产与交接批次；声明交接前纳入的储存时间和配送环节 |
-| reference_flow_link | 声明交接点 1 kg 符合要求的未熬制山羊脂肪净质量 |
+| reference_flow_link | `reference_product_at_handover` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 山羊物种身份；解剖组织来源；附着肌肉、结缔组织和骨的程度；食用级或技术级及处置用途；宰后检验状态；未熬制处理状态；未冷却/冷藏/冷冻状态；交接时产品温度；净重与皮重方法；包装形式；储存时间；发运起点与合同交接点；纳入的配送环节（如有） |
 
 构建前景数据包时，`必需限定信息` 应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失限定信息会使参考流定义不完整。仅写“山羊脂肪”不足以界定本类别，因为组织组成、卫生处置和冷链状态会实质性改变数据生产边界。
+
+产品及交付条件　声明交接点 1 kg 符合要求的未熬制山羊脂肪净质量
 
 ## 4. 计量与单位规则
 
@@ -104,13 +106,15 @@ sync_with: pcr.en-US.md
 
 记录进入分离关口的实际山羊单一物种组织，并链接上游屠宰/分割数据集。不得替换为绵羊、牛或混合物种投入。
 
+原始记录基准　每 1 kg 未熬制山羊脂肪净输出。
+
 - 选定流：带脂肪组织的山羊胴体部位或分割肉
 - 流属性/单位：Mass / kg
 - 数量规则：按可追溯批次实测净投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未熬制山羊脂肪净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tissue_lot_and_mass`
 - 来源：`codex-cxc-58-2005`
@@ -119,13 +123,15 @@ sync_with: pcr.en-US.md
 
 记录分割、修整、通风、清洁及本过程关口内其他作业的计量或分配电量。
 
+原始记录基准　每 1 kg 未熬制山羊脂肪净输出。
+
 - 选定流：分离与卫生作业供电
 - 流属性/单位：Energy / kWh
 - 数量规则：电表计量，或基于电表并对批次有文件化依据的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未熬制山羊脂肪净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resources_and_emissions`
 - 来源：`eu-fdm-bat-2019-2031`
@@ -134,13 +140,15 @@ sync_with: pcr.en-US.md
 
 记录跨越过程边界的饮用/工艺水和清洁或卫生产品。当供应流不同时，在数据集中将水和各材料记录为独立交换。
 
+原始记录基准　每 1 kg 未熬制山羊脂肪净输出。
+
 - 选定流：分离区供应的水和清洁材料
 - 流属性/单位：Mass or volume / 按实测记录为 kg 或 m3
 - 数量规则：可归属于本过程的仪表、批次、领料或采购记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未熬制山羊脂肪净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resources_and_emissions`
 - 来源：`codex-cxc-58-2005`; `eu-fdm-bat-2019-2031`
@@ -157,12 +165,14 @@ sync_with: pcr.en-US.md
 
 这是任何熬制之前的独立含脂肪组织输出。记录解剖来源、附着非脂肪组织、等级、检验处置和实测状态。
 
+原始记录基准　每个分离批次并归一到 1 kg 参考产品。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
 - 数量规则：离开分离/修整的批次核实净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个分离批次并归一到 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_output_state`
@@ -172,13 +182,15 @@ sync_with: pcr.en-US.md
 
 肉、食用内脏、骨、皮或其他输出与脂肪分离共享负荷时分别记录。根据实际处置判定其为共产品、残余物或废物。
 
+原始记录基准　每个分离批次。
+
 - 选定流：同一山羊批次的场址特定共产品
 - 流属性/单位：Mass / kg
 - 数量规则：按输出类别实测质量并记录去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个分离批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_allocation`
 - 来源：`eu-pef-2021-2279`
@@ -189,13 +201,15 @@ sync_with: pcr.en-US.md
 
 把拒收或送往废物管理的材料与可销售未熬制脂肪及其他共产品分开记录，并记录处置和原因。
 
+原始记录基准　每个分离批次。
+
 - 选定流：判废或弃置的山羊组织
 - 流属性/单位：Mass / kg
 - 数量规则：按批次和去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个分离批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_allocation`
 - 来源：`codex-cxc-58-2005`; `eu-pef-2021-2279`
@@ -204,13 +218,15 @@ sync_with: pcr.en-US.md
 
 记录废水量和适用场址计划要求的监测参数。本 PCR 不推定污染物浓度或法律限值。
 
+原始记录基准　每 1 kg 未熬制山羊脂肪净输出。
+
 - 选定流：分离与卫生处理废水
 - 流属性/单位：Volume / m3
 - 数量规则：计量、平衡或以其他有记录方式归属于该过程的排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未熬制山羊脂肪净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resources_and_emissions`
 - 来源：`eu-fdm-bat-2019-2031`
@@ -227,13 +243,15 @@ sync_with: pcr.en-US.md
 
 保持相同批次身份，并记录调节前温度和状态。
 
+原始记录基准　每 1 kg 调节后输出。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
 - 数量规则：进入冷却或冷冻的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 调节后输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cold_chain_energy_and_state`
 - 来源：`codex-cxc-58-2005`
@@ -242,13 +260,15 @@ sync_with: pcr.en-US.md
 
 记录冷却、冷冻、风机、泵及过程关口内相关温控暂存的实际用电。
 
+原始记录基准　每 1 kg 调节后未熬制山羊脂肪。
+
 - 选定流：冷调节过程供电
 - 流属性/单位：Energy / kWh
 - 数量规则：计量电量，或对批次和运行期有文件化依据的电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 调节后未熬制山羊脂肪
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cold_chain_energy_and_state`
 - 来源：`codex-cxc-58-2005`; `eu-fdm-bat-2019-2031`
@@ -257,13 +277,15 @@ sync_with: pcr.en-US.md
 
 记录可归属于报告期的制冷剂补充，并以设备或服务记录进行有依据的分配。
 
+原始记录基准　每报告期输出并归一到 1 kg 调节后产品。
+
 - 选定流：场址特定制冷剂补充
 - 流属性/单位：Mass / kg
 - 数量规则：根据服务或库存记录确定纳入设备的制冷剂补充
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每报告期输出并归一到 1 kg 调节后产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
 - 来源：`eu-fdm-bat-2019-2031`
@@ -280,12 +302,14 @@ sync_with: pcr.en-US.md
 
 记录净质量、实测温度、状态、起止时间及滴液或库存变化。冷却或冷冻不会把组织转化为已熬制脂肪。
 
+原始记录基准　每个调节批次并归一到 1 kg 参考产品。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
 - 数量规则：核实的净输出质量，并有时间戳温度与状态记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个调节批次并归一到 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cold_chain_energy_and_state`
@@ -297,13 +321,15 @@ sync_with: pcr.en-US.md
 
 记录实际移除物或无法解释的质量损失；不得使用绵羊、牛或通用肉类默认值。
 
+原始记录基准　每个调节批次。
+
 - 选定流：冷调节产生的滴液、渗出液或弃置物
 - 流属性/单位：Mass / kg
 - 数量规则：实测收集质量或质量平衡差，并披露方法
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个调节批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cold_chain_energy_and_state`
 - 来源：
@@ -314,13 +340,15 @@ sync_with: pcr.en-US.md
 
 仅记录由核实的服务和库存记录计算所得的场址特定制冷剂损失；在产出数据集中识别实际物质。
 
+原始记录基准　每报告期输出并归一到 1 kg 调节后产品。
+
 - 选定流：场址特定制冷剂空气排放
 - 流属性/单位：Mass / kg
 - 数量规则：分配到纳入设备与报告期输出的制冷剂质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每报告期输出并归一到 1 kg 调节后产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
 - 来源：`eu-fdm-bat-2019-2031`
@@ -335,13 +363,15 @@ sync_with: pcr.en-US.md
 
 在包装过程保持批次身份和实际冷链状态。
 
+原始记录基准　每个包装批次。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
 - 数量规则：进入包装的实测产品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_tare`
 - 来源：
@@ -350,13 +380,15 @@ sync_with: pcr.en-US.md
 
 按材料分别记录每种包装、内衬、吸收物、标签、容器、托盘或冰的质量和复用状态。包装不属于参考产品质量。
 
+原始记录基准　每 1 kg 已包装产品净质量。
+
 - 选定流：场址特定包装材料和可重复使用运输物品
 - 流属性/单位：Mass or count / kg 或件（含质量换算）
 - 数量规则：按材料和批次实测或采购记录；计件记录需要有文件化单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装产品净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_tare`
 - 来源：`eu-pef-2021-2279`
@@ -373,12 +405,14 @@ sync_with: pcr.en-US.md
 
 把脂肪净质量与皮重分开报告，并保留未熬制身份和状态限定信息。
 
+原始记录基准　每个包装批次并归一到 1 kg 参考产品。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
 - 数量规则：包装总重减实测包装、容器、托盘和游离冰皮重
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装批次并归一到 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_tare`
@@ -390,13 +424,15 @@ sync_with: pcr.en-US.md
 
 按材料和去向记录实际包装废物。
 
+原始记录基准　每 1 kg 已包装产品净质量。
+
 - 选定流：场址特定包装废物
 - 流属性/单位：Mass / kg
 - 数量规则：按材料实测或库存平衡得到的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已包装产品净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_tare`
 - 来源：`eu-fdm-bat-2019-2031`
@@ -413,13 +449,15 @@ sync_with: pcr.en-US.md
 
 记录接收净质量、状态、温度、时间和包装。即时转移应有零时长储存记录，不得假设冷藏负荷。
 
+原始记录基准　每个发运批次。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
 - 数量规则：进入发运关口的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个发运批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_dispatch_handover`
 - 来源：`codex-cxc-58-2005`
@@ -428,12 +466,14 @@ sync_with: pcr.en-US.md
 
 记录声明储存期内冷藏、风机、搬运与发运的实际能源。
 
+原始记录基准　每 1 kg 发运产品净质量。
+
 - 选定流：储存与发运供电
 - 流属性/单位：Energy / kWh
 - 数量规则：电表计量，并按有文件化依据的时间、体积、质量或设备使用驱动量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 发运产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时间（`storage_duration`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_dispatch_handover`
@@ -451,12 +491,14 @@ sync_with: pcr.en-US.md
 
 合同交接点为发运关口时，本输出实现参考流。记录净质量、温度、状态、包装、发运时间和接收方或后续数据集链接。
 
+产出计量　发运交接的核实净质量。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
-- 数量规则：发运交接的核实净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_dispatch_handover`
@@ -468,13 +510,15 @@ sync_with: pcr.en-US.md
 
 把拒收质量、原因、温度历史和去向与可销售产品分开记录。
 
+原始记录基准　每个发运批次。
+
 - 选定流：拒收或腐败的未熬制山羊脂肪
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测拒收净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个发运批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_dispatch_handover`
 - 来源：`codex-cxc-58-2005`
@@ -485,13 +529,15 @@ sync_with: pcr.en-US.md
 
 仅记录由纳入储存设备的核实服务和库存记录计算所得的场址特定制冷剂损失；在产出数据集中识别实际物质。
 
+原始记录基准　每报告期发运输出并归一到 1 kg 产品。
+
 - 选定流：场址特定冷藏制冷剂空气排放
 - 流属性/单位：Mass / kg
 - 数量规则：分配到纳入冷藏设备与报告期输出的制冷剂质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每报告期发运输出并归一到 1 kg 产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_refrigerant_records`
 - 来源：`eu-fdm-bat-2019-2031`
@@ -506,12 +552,14 @@ sync_with: pcr.en-US.md
 
 仅在运输位于前景内时纳入此投入，并保留批次、包装、温度和状态记录。
 
+原始记录基准　每个配送批次。
+
 - 选定流：山羊脂肪，未分割 `40180a73-975d-407f-aa3e-63588b6bf076`
 - 流属性/单位：Mass / kg
 - 数量规则：核实的发运净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个配送批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_transport_and_handover`
@@ -521,12 +569,14 @@ sync_with: pcr.en-US.md
 
 采用实际路线、车辆或承运服务、载荷、制冷状态和纳入的返程/调位处理。若直接建模燃料，不得再纳入重叠的运输服务数据集。
 
+原始记录基准　每 1 kg 送至声明交接点的产品净质量。
+
 - 选定流：路线特定冷藏运输服务
 - 流属性/单位：Transport service / t·km
 - 数量规则：发运净质量（吨）乘路线特定距离（千米）
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 送至声明交接点的产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_transport_and_handover`
@@ -549,7 +599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明目的地交接处接受的核实净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_transport_and_handover`
@@ -576,16 +626,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_tissue_lot_and_mass` | `fat_separation_and_trimming` | 山羊胴体部位/分割肉投入和组织身份 | 批次接收、分割和检验记录 | lot_id; goat species confirmation; animal/lot origin; post-mortem inspection and disposition; anatomical source; attached muscle/connective tissue/bone; gross_mass; tare_mass; net_mass; timestamp | 把秤单与检验/分割记录关联到同一批次；可用时保留照片或编码组织说明 | kg | 每批次 | 覆盖完整报告期且不遗漏生产日 | 每个纳入屠宰或分割场址 | 按批次汇总核实净投入质量；聚合前保留场址和组织类别 | 秤校准、检验/处置记录、批次谱系、物种声明与完整性核对 |
-| `cp_fat_output_state` | `fat_separation_and_trimming` | 未熬制脂肪输出质量与状态 | 批次输出和产品规格记录 | lot_id; output_mass; tare; anatomical_source; attached_nonfat_tissue; grade; unrendered_confirmation; product_temperature; state; timestamp | 核实净重并把产品状态观察关联至批次 | kg 与 °C | 每批次及交接 | 完整报告期 | 每个纳入生产场址 | 仅汇总符合要求的山羊单一物种未熬制脂肪；食用/技术等级和状态分开保留 | 秤校准、产品规格、带时间戳温度与批次追溯 |
-| `cp_resources_and_emissions` | `fat_separation_and_trimming` | 水、能源、清洁材料、废水、废物和直接排放 | 仪表、批次、库存、服务和监测记录 | meter_id; start/end readings; material_id; quantity; process_area; wastewater_volume; monitored_parameter; waste_mass; destination; reporting_period | 优先分表计量；否则从场址总量按有文件化因果依据分配并保留原始总量 | 原始仪表或采购单位，并明确换算 | 连续或每批次/班次；按月汇总 | 至少一个有代表性的报告年或全部可用生产季日 | 每个纳入场址与公用系统 | 按过程和期间求和，仅对共享剩余用披露驱动量分配，并归一到符合要求输出 | 仪表校准、发票、库存核对、监测报告与生产日覆盖 |
-| `cp_coproduct_waste_allocation` | `fat_separation_and_trimming` | 共产品/废物质量、处置与分配输入 | 输出、销售、转移、废物和价格记录 | lot_id; output_category; mass; disposition; destination; revenue_or_price; currency; price_period; direct_resource_link; waste_status_basis | 每个输出关联质量与处置；只有分配需要时采集同期价值 | kg 与声明货币/kg | 每批次；价格序列按所选分配期间 | 与共享过程清单相同期间 | 每个纳入场址和去向路线 | 先直接归属，仅分配共享剩余；把因子核对至可分配负荷 100% | 秤记录、合同/发票、废物转移记录、分配工作表和敏感性检查 |
-| `cp_cold_chain_energy_and_state` | `cold_conditioning` | 冷却/冷冻能源、时间、温度与产品质量 | 仪表、批次、设备和温度记录 | lot_id; equipment_id; entry/exit_mass; entry/exit_temperature; state; start/end_time; electricity_reading; defrost_or_idle_allocation | 带时间戳产品/库温测量与分表计量，或有文件化设备分配 | kg、°C、h、kWh | 每批次；能源按仪表间隔 | 完整报告期，适用时包括启动、空载和化霜 | 每个纳入冷调节系统 | 按设备和批次汇总，核对质量变化，归一到调节后符合要求输出 | 校准温度设备、仪表校准、设备日志与报警/偏差记录 |
-| `cp_refrigerant_records` | `cold_conditioning` | 制冷剂补充与排放 | 制冷剂库存和服务记录 | refrigerant_identity; equipment_id; opening_stock; purchases; additions; recoveries; closing_stock; service_date; leak_event | 对纳入设备做年度或服务期间质量平衡 | kg 制冷剂 | 每次服务/泄漏；年度核对 | 与产品输出相同报告期 | 每个纳入制冷系统 | 按物质计算损失，并用有文件化设备服务和输出驱动量分配 | 合格服务记录、采购/回收证据与库存核对 |
-| `cp_packaging_and_tare` | `packaging` | 包装投入、复用、皮重与废物 | 物料表、计件、称重、库存和废物记录 | material_id; item_count; unit_mass; batch_mass; reuse_cycles; gross_pack_mass; tare_mass; free_ice_mass; waste_mass; destination | 称量代表性物品，把领用/退回库存与包装批次核对 | kg 与件 | 每种包装配置和批次 | 完整报告期 | 每个纳入包装场址 | 按材料求和；可复用物品按核实使用次数摊销；全部皮重留在产品净重之外 | 校准秤、供应商规格、库存核对、复用日志与废物转移记录 |
-| `cp_storage_dispatch_handover` | `cold_storage_and_dispatch` | 储存能源、时长、发运质量、状态与拒收 | 仓储、仪表、库存和发运记录 | lot_id; receipt/dispatch_mass; receipt/dispatch_temperature; state; receipt/dispatch_time; storage_zone; electricity; rejects; reject_reason; handover_party | 批次关联仓储管理和仪表记录；即时转移保留零时长记录 | kg、°C、h、kWh | 每次入库和发运；能源按仪表间隔 | 完整报告期 | 每个纳入仓库和发运关口 | 按有文件化因果驱动量分配共享能源；保留批次时长与状态；核对期初/期末库存 | 仪表校准、仓储日志、发运接受、温度记录与库存核对 |
-| `cp_storage_refrigerant_records` | `cold_storage_and_dispatch` | 冷藏制冷剂排放 | 制冷剂库存和服务记录 | refrigerant_identity; equipment_id; opening_stock; purchases; additions; recoveries; closing_stock; transfers; service_date; leak_event | 对纳入冷藏设备做报告期质量平衡 | kg 制冷剂 | 每次服务/泄漏；年度或生产期核对 | 与发运产品相同报告期 | 每个纳入冷藏制冷系统 | 按物质计算损失，仅用有文件化输出或设备使用驱动量分配到纳入储存设备 | 合格服务记录、采购/回收证据与库存核对 |
-| `cp_transport_and_handover` | `outbound_transport_to_handover` | 纳入的配送服务与交接接受 | 发运、路线、承运、燃料/服务、温度和接受记录 | shipment_id; lot_id; net_mass; origin; destination; contractual_handover; route_distance; vehicle_type; payload; empty_return; refrigeration; departure/arrival_time; temperatures; accepted_mass | 把承运记录或车载/路线证据与发运和收货接受关联 | kg、km、t·km、°C、h | 每个纳入发运 | 完整报告期 | 每条纳入路线和承运方式 | 净吨数 × 路线千米计算 t·km；一致处理返程/调位和制冷；归一到接受质量 | 地磅/发运记录、路线证据、承运发票、温度日志与签收 |
+| `cp_tissue_lot_and_mass` | `fat_separation_and_trimming` | 山羊胴体部位/分割肉投入和组织身份 | 批次接收、分割和检验记录 | lot_id; goat species confirmation; animal/lot origin; post-mortem inspection and disposition; anatomical source; attached muscle/connective tissue/bone; gross_mass; tare_mass; net_mass; timestamp | 把秤单与检验/分割记录关联到同一批次；可用时保留照片或编码组织说明。按批次汇总核实净投入质量；聚合前保留场址和组织类别 | kg | 每批次 | 覆盖完整报告期且不遗漏生产日 | 每个纳入屠宰或分割场址 | 每 1 kg 参考流 | 秤校准、检验/处置记录、批次谱系、物种声明与完整性核对 |
+| `cp_fat_output_state` | `fat_separation_and_trimming` | 未熬制脂肪输出质量与状态 | 批次输出和产品规格记录 | lot_id; output_mass; tare; anatomical_source; attached_nonfat_tissue; grade; unrendered_confirmation; product_temperature; state; timestamp | 核实净重并把产品状态观察关联至批次。仅汇总符合要求的山羊单一物种未熬制脂肪；食用/技术等级和状态分开保留 | kg 与 °C | 每批次及交接 | 完整报告期 | 每个纳入生产场址 | 每 1 kg 参考流 | 秤校准、产品规格、带时间戳温度与批次追溯 |
+| `cp_resources_and_emissions` | `fat_separation_and_trimming` | 水、能源、清洁材料、废水、废物和直接排放 | 仪表、批次、库存、服务和监测记录 | meter_id; start/end readings; material_id; quantity; process_area; wastewater_volume; monitored_parameter; waste_mass; destination; reporting_period | 优先分表计量；否则从场址总量按有文件化因果依据分配并保留原始总量。按过程和期间求和，仅对共享剩余用披露驱动量分配，并归一到符合要求输出 | 原始仪表或采购单位，并明确换算 | 连续或每批次/班次；按月汇总 | 至少一个有代表性的报告年或全部可用生产季日 | 每个纳入场址与公用系统 | 每 1 kg 参考流 | 仪表校准、发票、库存核对、监测报告与生产日覆盖 |
+| `cp_coproduct_waste_allocation` | `fat_separation_and_trimming` | 共产品/废物质量、处置与分配输入 | 输出、销售、转移、废物和价格记录 | lot_id; output_category; mass; disposition; destination; revenue_or_price; currency; price_period; direct_resource_link; waste_status_basis | 每个输出关联质量与处置；只有分配需要时采集同期价值。先直接归属，仅分配共享剩余；把因子核对至可分配负荷 100% | kg 与声明货币/kg | 每批次；价格序列按所选分配期间 | 与共享过程清单相同期间 | 每个纳入场址和去向路线 | 每 1 kg 参考流 | 秤记录、合同/发票、废物转移记录、分配工作表和敏感性检查 |
+| `cp_cold_chain_energy_and_state` | `cold_conditioning` | 冷却/冷冻能源、时间、温度与产品质量 | 仪表、批次、设备和温度记录 | lot_id; equipment_id; entry/exit_mass; entry/exit_temperature; state; start/end_time; electricity_reading; defrost_or_idle_allocation | 带时间戳产品/库温测量与分表计量，或有文件化设备分配。按设备和批次汇总，核对质量变化，归一到调节后符合要求输出 | kg、°C、h、kWh | 每批次；能源按仪表间隔 | 完整报告期，适用时包括启动、空载和化霜 | 每个纳入冷调节系统 | 每 1 kg 参考流 | 校准温度设备、仪表校准、设备日志与报警/偏差记录 |
+| `cp_refrigerant_records` | `cold_conditioning` | 制冷剂补充与排放 | 制冷剂库存和服务记录 | refrigerant_identity; equipment_id; opening_stock; purchases; additions; recoveries; closing_stock; service_date; leak_event | 对纳入设备做年度或服务期间质量平衡。按物质计算损失，并用有文件化设备服务和输出驱动量分配 | kg 制冷剂 | 每次服务/泄漏；年度核对 | 与产品输出相同报告期 | 每个纳入制冷系统 | 每 1 kg 参考流 | 合格服务记录、采购/回收证据与库存核对 |
+| `cp_packaging_and_tare` | `packaging` | 包装投入、复用、皮重与废物 | 物料表、计件、称重、库存和废物记录 | material_id; item_count; unit_mass; batch_mass; reuse_cycles; gross_pack_mass; tare_mass; free_ice_mass; waste_mass; destination | 称量代表性物品，把领用/退回库存与包装批次核对。按材料求和；可复用物品按核实使用次数摊销；全部皮重留在产品净重之外 | kg 与件 | 每种包装配置和批次 | 完整报告期 | 每个纳入包装场址 | 每 1 kg 参考流 | 校准秤、供应商规格、库存核对、复用日志与废物转移记录 |
+| `cp_storage_dispatch_handover` | `cold_storage_and_dispatch` | 储存能源、时长、发运质量、状态与拒收 | 仓储、仪表、库存和发运记录 | lot_id; receipt/dispatch_mass; receipt/dispatch_temperature; state; receipt/dispatch_time; storage_zone; electricity; rejects; reject_reason; handover_party | 批次关联仓储管理和仪表记录；即时转移保留零时长记录。按有文件化因果驱动量分配共享能源；保留批次时长与状态；核对期初/期末库存 | kg、°C、h、kWh | 每次入库和发运；能源按仪表间隔 | 完整报告期 | 每个纳入仓库和发运关口 | 每 1 kg 参考流 | 仪表校准、仓储日志、发运接受、温度记录与库存核对 |
+| `cp_storage_refrigerant_records` | `cold_storage_and_dispatch` | 冷藏制冷剂排放 | 制冷剂库存和服务记录 | refrigerant_identity; equipment_id; opening_stock; purchases; additions; recoveries; closing_stock; transfers; service_date; leak_event | 对纳入冷藏设备做报告期质量平衡。按物质计算损失，仅用有文件化输出或设备使用驱动量分配到纳入储存设备 | kg 制冷剂 | 每次服务/泄漏；年度或生产期核对 | 与发运产品相同报告期 | 每个纳入冷藏制冷系统 | 每 1 kg 参考流 | 合格服务记录、采购/回收证据与库存核对 |
+| `cp_transport_and_handover` | `outbound_transport_to_handover` | 纳入的配送服务与交接接受 | 发运、路线、承运、燃料/服务、温度和接受记录 | shipment_id; lot_id; net_mass; origin; destination; contractual_handover; route_distance; vehicle_type; payload; empty_return; refrigeration; departure/arrival_time; temperatures; accepted_mass | 把承运记录或车载/路线证据与发运和收货接受关联。净吨数 × 路线千米计算 t·km；一致处理返程/调位和制冷；归一到接受质量 | kg、km、t·km、°C、h | 每个纳入发运 | 完整报告期 | 每条纳入路线和承运方式 | 每 1 kg 参考流 | 地磅/发运记录、路线证据、承运发票、温度日志与签收 |
 
 ### 计算规则
 
@@ -597,6 +647,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 纳入制冷设备 | loss_by_substance = opening_stock + purchases − additions_to_other_systems − recovered − closing_stock，并按有文件记录的转移调整；仅分配至纳入设备和输出 | 库存、采购、补充、回收、转移和设备输出记录 | 每种物质每 1 kg 产品的制冷剂排放 kg |  |
 | `calc_transport_service` | 纳入的出站配送 | transport_service_tkm = net_delivered_mass_kg / 1000 × route_distance_km；记录空返/调位和制冷处理 | net_delivered_mass_kg; route_distance_km; vehicle and return records | 每批交付及每 1 kg 接受产品的 t·km | `eu-pef-2021-2279` |
 | `calc_shared_allocation` | 共享屠宰或分割剩余负荷 | 仅在直接归属后使用有文件化研究特定或适用 PEF 分配因子；因子输入应与山羊输出、时期、地域、组织/处置类别及系统关口相匹配，分配份额应与可分配总量核对 | shared residual inventory; output categories; mass/physical drivers or economic values; allocation factors | 各输出已分配负荷、核对结果与敏感性 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

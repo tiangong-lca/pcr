@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格成品净质量，不含任何包装质量 |
 | How well | 符合所声明的动物/用途类别、材料、尺寸、载荷或约束等级、缝制、五金、饰面和检验准则 |
 | How long or cycle | 一个生产报告期；可披露预期使用寿命，但本工厂门质量参考不规定使用寿命 |
-| reference_flow_link | `final_inspection_packaging` 中的 `reference_product_output` |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 任何材料制成的牲畜用鞍具和挽具 `850d448a-711c-4151-8745-7aece3fc2acb` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品子型；动物和预期用途；材料清单；产品尺寸或尺码；适用时的载荷/约束等级；结构与缝制；五金合金与表面处理；涂层/胶黏剂体系；包装配置；生产地域与期间 |
 
 构建前景数据包时，每项必需限定信息均应在元数据、过程说明、参考流备注或等效字段中声明。缺少任何一项限定信息即视为数据包不完整。
+
+产品及交付条件　`final_inspection_packaging` 中的 `reference_product_output`
 
 ## 4. 计量与单位规则
 
@@ -107,7 +109,7 @@ Finished bovine leather 作为一项单独记录的投入跨越材料准备与�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -122,7 +124,7 @@ Polyurethane-coated polyester fabric 作为一项单独记录的投入跨越材�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -137,7 +139,7 @@ Woven polyester webbing 作为一项单独记录的投入跨越材料准备与�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -152,7 +154,7 @@ Ethylene-vinyl acetate foam padding 作为一项单独记录的投入跨越材�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -167,7 +169,7 @@ Marker paper 作为一项单独记录的投入跨越材料准备与裁切边界�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -182,7 +184,7 @@ Electricity, facility supply 作为一项单独记录的投入跨越材料准备
 - 数量规则：记录专用电表/能源表读数，或记录经核对的设施总表按有文件支持的因果驱动分配所得份额。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -212,7 +214,7 @@ Cut saddlery component kit 是单独记录并转移至下一前景过程的中�
 - 数量规则：记录转移至下一过程的称量质量或批次核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -230,7 +232,7 @@ Finished bovine leather offcut 作为一股单独识别的废物流离开材料�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -245,7 +247,7 @@ Polyurethane-coated polyester fabric offcut 作为一股单独识别的废物流
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -260,7 +262,7 @@ Woven polyester webbing offcut 作为一股单独识别的废物流离开材料�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -275,7 +277,7 @@ Ethylene-vinyl acetate foam offcut 作为一股单独识别的废物流离开材
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -290,7 +292,7 @@ Waste marker paper 作为一股单独识别的废物流离开材料准备与裁�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_cutting_records`
@@ -317,7 +319,7 @@ Cut saddlery component kit 作为一项单独记录的投入跨越缝制与五�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -332,7 +334,7 @@ Polyester sewing thread 作为一项单独记录的投入跨越缝制与五金�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -347,7 +349,7 @@ Stainless steel saddlery buckle 作为一项单独记录的投入跨越缝制与
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -362,7 +364,7 @@ Stainless steel D-ring 作为一项单独记录的投入跨越缝制与五金装
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -377,7 +379,7 @@ Stainless steel saddlery rivet 作为一项单独记录的投入跨越缝制与�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -392,7 +394,7 @@ Brass saddlery eyelet 作为一项单独记录的投入跨越缝制与五金装�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -407,7 +409,7 @@ Waterborne polyurethane adhesive 作为一项单独记录的投入跨越缝制�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -422,7 +424,7 @@ Electricity, facility supply 作为一项单独记录的投入跨越缝制与五
 - 数量规则：记录专用电表/能源表读数，或记录经核对的设施总表按有文件支持的因果驱动分配所得份额。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -437,7 +439,7 @@ Compressed air, facility supply 作为一项单独记录的投入跨越缝制与
 - 数量规则：按声明的压力和计量条件记录交付量或计量体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -467,7 +469,7 @@ Assembled unfinished saddlery or harness 是单独记录并转移至下一前景
 - 数量规则：记录转移至下一过程的称量质量或批次核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -485,7 +487,7 @@ Waste polyester sewing thread 作为一股单独识别的废物流离开缝制�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -500,7 +502,7 @@ Rejected stainless steel saddlery hardware 作为一股单独识别的废物流�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -515,7 +517,7 @@ Waste waterborne polyurethane adhesive 作为一股单独识别的废物流离�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_hardware_records`
@@ -542,7 +544,7 @@ Assembled unfinished saddlery or harness 作为一项单独记录的投入跨越
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -557,7 +559,7 @@ Waterborne acrylic leather edge coating 作为一项单独记录的投入跨越�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -572,7 +574,7 @@ Waterborne polyurethane leather topcoat 作为一项单独记录的投入跨越�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -587,7 +589,7 @@ Isopropanol 作为一项单独记录的投入跨越边缘处理、表面整理�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -602,7 +604,7 @@ Process water 作为一项单独记录的投入跨越边缘处理、表面整理
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -617,7 +619,7 @@ Electricity, facility supply 作为一项单独记录的投入跨越边缘处理
 - 数量规则：记录专用电表/能源表读数，或记录经核对的设施总表按有文件支持的因果驱动分配所得份额。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_utility_records`
@@ -632,7 +634,7 @@ Natural gas 作为一项单独记录的投入跨越边缘处理、表面整理�
 - 数量规则：记录专用电表/能源表读数，或记录经核对的设施总表按有文件支持的因果驱动分配所得份额。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_utility_records`
@@ -662,7 +664,7 @@ Finished unpacked saddlery or harness 是单独记录并转移至下一前景过
 - 数量规则：记录转移至下一过程的称量质量或批次核对质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -680,7 +682,7 @@ Waste waterborne acrylic leather edge coating 作为一股单独识别的废物�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -695,7 +697,7 @@ Waste waterborne polyurethane leather topcoat 作为一股单独识别的废物�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -710,7 +712,7 @@ Waste isopropanol cleaning solvent 作为一股单独识别的废物流离开边
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -725,7 +727,7 @@ Aqueous leather surface-finishing wastewater 作为一股单独识别的废物�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_finishing_material_records`
@@ -743,7 +745,7 @@ Isopropanol, to air 作为一种单独定量的基本排放离开边缘处理、
 - 数量规则：根据实测异丙醇投入、分别计量的回收量和废液量以及任何直接排放测量值计算，并记录溶剂平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_finishing_emission_records`
@@ -758,7 +760,7 @@ Carbon dioxide, fossil, to air 作为一种单独定量的基本排放离开边�
 - 数量规则：根据实测天然气能量和适用且已引用的排放因子计算，或采用烟道直接测量；保留计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_finishing_emission_records`
@@ -773,7 +775,7 @@ Nitrogen dioxide, to air 作为一种单独定量的基本排放离开边缘处�
 - 数量规则：根据实测天然气能量和适用且已引用的排放因子计算，或采用烟道直接测量；保留计算记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_finishing_emission_records`
@@ -795,7 +797,7 @@ Finished unpacked saddlery or harness 作为一项单独记录的投入跨越最
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -810,7 +812,7 @@ Electricity, facility supply 作为一项单独记录的投入跨越最终检验
 - 数量规则：记录专用电表/能源表读数，或记录经核对的设施总表按有文件支持的因果驱动分配所得份额。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -825,7 +827,7 @@ Paper hangtag 作为一项单独记录的投入跨越最终检验与包装边界
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -840,7 +842,7 @@ Low-density polyethylene protective bag 作为一项单独记录的投入跨越�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -855,7 +857,7 @@ Corrugated paperboard shipping carton 作为一项单独记录的投入跨越最
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -870,7 +872,7 @@ Polypropylene packing tape 作为一项单独记录的投入跨越最终检验�
 - 数量规则：记录跨越本过程边界的称量量、发票量或库存核对量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -895,12 +897,14 @@ Polypropylene packing tape 作为一项单独记录的投入跨越最终检验�
 
 经检验合格的成品作为参考产品离开报告设施。净产品质量不含吊牌、保护袋、纸箱和胶带的质量。
 
+产出计量　固定为 1 kg 合格成品净质量；不计任何包装质量。
+
 - 选定流：任何材料制成的牲畜用鞍具和挽具 `850d448a-711c-4151-8745-7aece3fc2acb`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：固定为 1 kg 合格成品净质量；不计任何包装质量。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份参考（`identity_reference`）
 - 采集协议：`cp_reference_output_records`
@@ -918,7 +922,7 @@ Waste corrugated paperboard 作为一股单独识别的废物流离开最终检�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -933,7 +937,7 @@ Waste low-density polyethylene film 作为一股单独识别的废物流离开�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -948,7 +952,7 @@ Waste polypropylene packing tape 作为一股单独识别的废物流离开最�
 - 数量规则：记录离开过程的称量量或容器核对量，并记录实际处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging_records`
@@ -971,16 +975,18 @@ Waste polypropylene packing tape 作为一股单独识别的废物流离开最�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_cutting_records` | `material_cutting` | 材料、电力、中间产品和边角料行 | 采购/库存、裁切批次、分表和废物记录 | 流名称；材料规格；期初/期末库存；采购；批次发料；产出；废物；kWh；时间戳 | 核对库存和批次发料；称量产出/边角料；读取分表或分配已核对总表 | kg; kWh | 每批，按月汇总 | 与参考产出相同报告期 | 报告设施 | 按原子流求和后除以合格参考产品质量 | 校准、发票、库存台账、批次单、计量记录和废物联单 |
-| `cp_assembly_hardware_records` | `assembly_hardware` | 线、各五金件、胶黏剂、电力、压缩空气、中间产品和废物行 | BOM、领退料、设备、计量和废物记录 | 原子项目；合金/配方；数量；质量；批次；设备时间；kWh；m3；废物；去向 | 核对 BOM 与领退料及批次产出；分别计量或分配公用工程 | kg; kWh; m3 | 每批，按月汇总 | 同一报告期 | 报告设施 | 按原子流求和并归一化到参考质量 | 批准的 BOM、供应商规格、批次记录、计量记录和废物联单 |
-| `cp_surface_finishing_material_records` | `surface_finishing` | 涂层、溶剂、水、中间产品及废物/废水行 | 配方、领退料、批次、水表和废物记录 | 配方；固含量；投入质量；退回质量；水；产出；废物；废水；去向 | 核对化学品领退；称量废物；计量用水；记录路线适用性 | kg | 每个整理批次 | 同一报告期 | 报告设施整理区域 | 各原子流分别求和并归一化到参考质量 | 供应商 SDS/规格、批次单、用水记录、废物联单和废水记录 |
-| `cp_surface_finishing_utility_records` | `surface_finishing` | 电力和天然气行 | 分表、燃气发票和设备日志 | kWh；燃气体积；热值；MJ；设备时间；批次；时间戳 | 读取电表和燃气表；使用当期供应商热值换算天然气 | kWh; MJ | 每批或每个计量间隔，按月汇总 | 同一报告期 | 整理/干燥设备 | 直接求和或按设备时间有因果地分配 | 仪表校准、发票和设备日志 |
-| `cp_surface_finishing_emission_records` | `surface_finishing` | 异丙醇、化石 CO2 和二氧化氮空气排放行 | 溶剂平衡、烟道测量或排放因子计算 | 实测投入；回收；废物；留存质量；燃气 MJ；因子；实测浓度；流量；持续时间 | 计算溶剂余量和燃烧排放或直接测量；引用每个因子 | kg | 每个生产活动或报告期 | 同一报告期 | 整理/干燥排放点 | 每种化学物种单独汇总 | 计算表、因子引用、采样报告和质量平衡闭合 |
-| `cp_final_packaging_records` | `final_inspection_packaging` | 未包装产品、电力、各包装组件和包装废物 | 检验、包装 BOM、领退料、计量和废物记录 | 合格/不合格质量；包装项目；领用/退回质量；kWh；废物；去向 | 核对合格产出和各包装组件；称量包装废物；读取或分配电表 | kg; kWh | 每批，按月汇总 | 同一报告期 | 检验和包装区域 | 各原子流求和并归一化到合格产品净质量 | 检验放行、包装规格、库存记录、计量记录和废物联单 |
+| `cp_material_cutting_records` | `material_cutting` | 材料、电力、中间产品和边角料行 | 采购/库存、裁切批次、分表和废物记录 | 流名称；材料规格；期初/期末库存；采购；批次发料；产出；废物；kWh；时间戳 | 核对库存和批次发料；称量产出/边角料；读取分表或分配已核对总表。按原子流求和后除以合格参考产品质量 | kg; kWh | 每批，按月汇总 | 与参考产出相同报告期 | 报告设施 | 每 1 kg 参考流 | 校准、发票、库存台账、批次单、计量记录和废物联单 |
+| `cp_assembly_hardware_records` | `assembly_hardware` | 线、各五金件、胶黏剂、电力、压缩空气、中间产品和废物行 | BOM、领退料、设备、计量和废物记录 | 原子项目；合金/配方；数量；质量；批次；设备时间；kWh；m3；废物；去向 | 核对 BOM 与领退料及批次产出；分别计量或分配公用工程。按原子流求和并归一化到参考质量 | kg; kWh; m3 | 每批，按月汇总 | 同一报告期 | 报告设施 | 每 1 kg 参考流 | 批准的 BOM、供应商规格、批次记录、计量记录和废物联单 |
+| `cp_surface_finishing_material_records` | `surface_finishing` | 涂层、溶剂、水、中间产品及废物/废水行 | 配方、领退料、批次、水表和废物记录 | 配方；固含量；投入质量；退回质量；水；产出；废物；废水；去向 | 核对化学品领退；称量废物；计量用水；记录路线适用性。各原子流分别求和并归一化到参考质量 | kg | 每个整理批次 | 同一报告期 | 报告设施整理区域 | 每 1 kg 参考流 | 供应商 SDS/规格、批次单、用水记录、废物联单和废水记录 |
+| `cp_surface_finishing_utility_records` | `surface_finishing` | 电力和天然气行 | 分表、燃气发票和设备日志 | kWh；燃气体积；热值；MJ；设备时间；批次；时间戳 | 读取电表和燃气表；使用当期供应商热值换算天然气。直接求和或按设备时间有因果地分配 | kWh; MJ | 每批或每个计量间隔，按月汇总 | 同一报告期 | 整理/干燥设备 | 每 1 kg 参考流 | 仪表校准、发票和设备日志 |
+| `cp_surface_finishing_emission_records` | `surface_finishing` | 异丙醇、化石 CO2 和二氧化氮空气排放行 | 溶剂平衡、烟道测量或排放因子计算 | 实测投入；回收；废物；留存质量；燃气 MJ；因子；实测浓度；流量；持续时间 | 计算溶剂余量和燃烧排放或直接测量；引用每个因子。每种化学物种单独汇总 | kg | 每个生产活动或报告期 | 同一报告期 | 整理/干燥排放点 | 每 1 kg 参考流 | 计算表、因子引用、采样报告和质量平衡闭合 |
+| `cp_final_packaging_records` | `final_inspection_packaging` | 未包装产品、电力、各包装组件和包装废物 | 检验、包装 BOM、领退料、计量和废物记录 | 合格/不合格质量；包装项目；领用/退回质量；kWh；废物；去向 | 核对合格产出和各包装组件；称量包装废物；读取或分配电表。各原子流求和并归一化到合格产品净质量 | kg; kWh | 每批，按月汇总 | 同一报告期 | 检验和包装区域 | 每 1 kg 参考流 | 检验放行、包装规格、库存记录、计量记录和废物联单 |
 | `cp_reference_output_records` | `final_inspection_packaging` | 参考产品 | 最终放行和净质量记录 | 产品子型；限定信息；合格件数；净质量；包装皮重；批次；日期 | 包装前称量合格产品，并与最终放行记录核对 | kg | 每个放行批次 | 同一报告期 | 报告设施 | 合计合格净质量并归一化到正好 1 kg | 校准秤记录、批次放行和已声明限定信息 |
 
 ### 计算规则

@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格钢管净质量 |
 | How well | 符合生产者声明的产品规范和验收试验，不合格材料不计入合格产出 |
 | How long or cycle | 一个生产批次；制管厂门到门边界不规定使用寿命 |
-| reference_flow_link | 由跨越制管厂边界的合格钢管质量实现功能单位 |
+| reference_flow_link | `fw_steel_pipe` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 钢种和合金类别；外径；壁厚；长度；纵向或螺旋接缝；焊接技术；热处理状态；表面和涂层状态；端部加工；适用产品规范；检验验收依据；生产地理范围和时期 |
 
 构建前景数据包时，所有必需限定信息必须在元数据、参考流备注或等效产品说明字段中声明。
+
+产品及交付条件　由跨越制管厂边界的合格钢管质量实现功能单位
 
 ## 4. 计量与单位规则
 
@@ -98,7 +100,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至申报产品批次的实测钢卷净投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格钢管产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_welding`
@@ -113,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：申报批次的计量电力，并保留仪表单位换算记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格钢管产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_welding`
@@ -128,7 +130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于申报批次的计量补充工艺用水或质量换算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格钢管产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_welding`
@@ -143,7 +145,7 @@ sync_with: pcr.en-US.md
 - 数量规则：有记录参考条件下的计量气体体积；仅当没有为该批次服务的纳入燃气工序时可记为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格钢管产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_welding`
@@ -158,7 +160,7 @@ sync_with: pcr.en-US.md
 - 数量规则：申报批次领用称量值减去有记录退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格钢管产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_welding`
@@ -176,12 +178,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过已声明检验和规范验收条件的钢管。
 
+产出计量　制管厂门口合格钢管实测净质量。
+
 - 选定流：钢管和空心型材 `370d14a6-55f3-4fdd-90b2-84751125ff00`
 - 流属性/单位：Mass / kg
-- 数量规则：制管厂门口合格钢管实测净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_welding`
@@ -198,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移出前景系统的称量废钢
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格钢管产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_welding`
@@ -215,7 +219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟气测量值，或使用已披露燃烧因子和氧化依据根据燃料记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格钢管产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_welding`
@@ -231,13 +235,15 @@ sync_with: pcr.en-US.md
 
 记录补充到酸洗线的新鲜 30% 盐酸溶液；不同供应浓度必须使用不同流身份，或明确记录浓度换算。
 
+原始记录基准　每 kg 离开酸洗工序的钢管。
+
 - 选定流：盐酸 `56414d25-a353-4d67-b362-87212ce6011d`
 - 流属性/单位：Mass / kg
 - 数量规则：归属于申报批次的实测交付溶液质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开酸洗工序的钢管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling`
 - 来源：`eu-fmp-bref-2022`
@@ -246,13 +252,15 @@ sync_with: pcr.en-US.md
 
 记录进入酸洗漂洗阶段的补充工艺用水，不包括内部循环水。
 
+原始记录基准　每 kg 离开酸洗工序的钢管。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：归属于申报批次的计量补充水或质量换算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开酸洗工序的钢管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling`
 - 来源：`eu-fmp-bref-2022`
@@ -261,13 +269,15 @@ sync_with: pcr.en-US.md
 
 仅在场内向酸洗废液或漂洗水加入氢氧化钠并在前景边界内中和时记录。
 
+原始记录基准　每 kg 离开酸洗工序的钢管。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass / kg
 - 数量规则：实测产品质量，并披露溶液浓度和干基换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开酸洗工序的钢管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling`
 - 来源：
@@ -286,13 +296,15 @@ sync_with: pcr.en-US.md
 
 当含溶解铁和夹带氧化皮的废盐酸酸洗液离开前景系统进行回收或处理时记录。由于未找到精确化学状态候选项，Tiangong UUID 仍未解决。
 
+原始记录基准　每 kg 离开酸洗工序的钢管。
+
 - 选定流：废盐酸酸洗液
 - 流属性/单位：Mass / kg
 - 数量规则：送往场外的称量废液，或使用体积和密度换算的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开酸洗工序的钢管
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pickling`
 - 来源：`eu-fmp-bref-2022`
@@ -309,13 +321,15 @@ sync_with: pcr.en-US.md
 
 记录加入镀锌浴并通过锌浴库存平衡归属于申报镀锌管批次的锌金属。
 
+原始记录基准　每 kg 镀层合格钢管产出。
+
 - 选定流：特高纯锌金属 `2d8ff1bd-e128-4c74-a99d-b8734c99bbd2`
 - 流属性/单位：Mass / kg
 - 数量规则：锌入库加期初库存，减期末库存和单独计量残渣，并分配至申报批次
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 镀层合格钢管产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_galvanizing`
 - 来源：`eu-fmp-bref-2022`
@@ -324,13 +338,15 @@ sync_with: pcr.en-US.md
 
 记录为镀锌管服务的场内清洗、漂洗或冷却阶段使用的补充工艺用水。
 
+原始记录基准　每 kg 镀层合格钢管产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：归属于申报批次的计量补充水或质量换算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 镀层合格钢管产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanizing`
 - 来源：`eu-fmp-bref-2022`
@@ -339,13 +355,15 @@ sync_with: pcr.en-US.md
 
 记录镀锌锅或相关纳入干燥阶段直接消耗的气态天然气。
 
+原始记录基准　每 kg 镀层合格钢管产出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：归属于申报批次、在有记录参考条件下的计量气体体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 镀层合格钢管产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_galvanizing`
 - 来源：`eu-fmp-bref-2022`
@@ -366,13 +384,15 @@ sync_with: pcr.en-US.md
 
 仅记录纳入镀锌过程天然气燃烧产生的直接化石源二氧化碳。
 
+原始记录基准　每 kg 镀层合格钢管产出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：烟气测量值，或使用已披露燃烧因子和氧化依据根据燃料记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 镀层合格钢管产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_galvanizing`
 - 来源：
@@ -391,9 +411,9 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_forming_welding` | `forming_welding` | 物料、公用工程、产出、废钢和直接 CO2 | 生产、秤量、仪表、发票和检验记录 | 钢卷质量；电力；用水；气体体积及参考条件；焊丝领用和退料；合格管质量；废钢质量；燃料因子；直接 CO2 | 将批次记录与生产线仪表、经校准秤具和合格产出记录核对 | kg, MJ, m3 | 每批次，按月汇总 | 具有代表性的连续 12 个月，或覆盖较短申报生产期的全部批次 | 服务于申报生产线的全部设备，共用服务须明确分配 | 汇总各原子交换并除以合格钢管净质量 | 校准记录、仪表核对、库存平衡、不合格品日志和主管批准 |
-| `cp_pickling` | `acid_pickling` | 酸、水、中和剂和废酸洗液 | 交付、槽体、仪表、批次和废物转移记录 | 溶液质量和浓度；水质量或体积；氢氧化钠质量和浓度；废液质量或体积和密度 | 按批次核对槽体库存、收货、实测添加量和场外转移 | kg | 每次换槽和每批次，按月汇总 | 与钢管批次相同的时期 | 服务于申报产品的全部酸洗和漂洗阶段 | 计算新鲜投入净量和外送废液量，再除以离开酸洗的钢管质量 | 浓度证书、经校准槽体或秤量记录、密度方法和转移联单 |
-| `cp_galvanizing` | `hot_dip_galvanizing` | 锌、水、气体和直接 CO2 | 库存、采购、仪表、生产和排放因子记录 | 锌收货和库存；锌残渣；用水；气体体积及参考条件；镀层产出；燃料因子；直接 CO2 | 将锌浴金属和公用工程仪表与镀层钢管批次核对 | kg, m3 | 每批次，按月汇总 | 与镀层钢管批次相同的时期 | 服务于申报产品的镀锌阶段 | 计算每单位镀层产出质量的净锌及各项公用工程或排放 | 锌浴盘点、认证秤具、仪表校准、残渣记录和因子来源 |
+| `cp_forming_welding` | `forming_welding` | 物料、公用工程、产出、废钢和直接 CO2 | 生产、秤量、仪表、发票和检验记录 | 钢卷质量；电力；用水；气体体积及参考条件；焊丝领用和退料；合格管质量；废钢质量；燃料因子；直接 CO2 | 将批次记录与生产线仪表、经校准秤具和合格产出记录核对。汇总各原子交换并除以合格钢管净质量 | kg, MJ, m3 | 每批次，按月汇总 | 具有代表性的连续 12 个月，或覆盖较短申报生产期的全部批次 | 服务于申报生产线的全部设备，共用服务须明确分配 | 每 1 kg 参考流 | 校准记录、仪表核对、库存平衡、不合格品日志和主管批准 |
+| `cp_pickling` | `acid_pickling` | 酸、水、中和剂和废酸洗液 | 交付、槽体、仪表、批次和废物转移记录 | 溶液质量和浓度；水质量或体积；氢氧化钠质量和浓度；废液质量或体积和密度 | 按批次核对槽体库存、收货、实测添加量和场外转移。计算新鲜投入净量和外送废液量，再除以离开酸洗的钢管质量 | kg | 每次换槽和每批次，按月汇总 | 与钢管批次相同的时期 | 服务于申报产品的全部酸洗和漂洗阶段 | 每 1 kg 参考流 | 浓度证书、经校准槽体或秤量记录、密度方法和转移联单 |
+| `cp_galvanizing` | `hot_dip_galvanizing` | 锌、水、气体和直接 CO2 | 库存、采购、仪表、生产和排放因子记录 | 锌收货和库存；锌残渣；用水；气体体积及参考条件；镀层产出；燃料因子；直接 CO2 | 将锌浴金属和公用工程仪表与镀层钢管批次核对。计算每单位镀层产出质量的净锌及各项公用工程或排放 | kg, m3 | 每批次，按月汇总 | 与镀层钢管批次相同的时期 | 服务于申报产品的镀锌阶段 | 每 1 kg 参考流 | 锌浴盘点、认证秤具、仪表校准、残渣记录和因子来源 |
 
 ### 计算规则
 
@@ -403,6 +423,7 @@ sync_with: pcr.en-US.md
 | `calc_water_mass` | 按体积记录的水 | 水质量 = 计量体积 × 记录条件下的实测或合理密度；保留体积和密度 | 水体积；密度 | kg 工艺用水 |  |
 | `calc_direct_co2` | 天然气直接燃烧 | 直接化石源 CO2 = 记录的气体活动量 × 已披露燃料特定因子 × 氧化比例；不得加入上游供应链 CO2 | 气体活动量；因子；氧化比例 | kg 直接化石源 CO2 |  |
 | `calc_zinc_balance` | 镀锌锌投入 | 归属净锌量 = 收货 + 期初锌浴库存 - 期末锌浴库存 - 单独计量残渣，并披露批次分配方法 | 锌收货；库存；残渣；批次分配驱动因素 | kg 锌金属 | `eu-fmp-bref-2022` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -41,7 +41,7 @@ The canonical foreground result is un-packaged product at the manufacturing faci
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Fermented Dairy Products `62cf4ac0-49ff-484a-9d1e-73e6df7f7743` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,7 +105,7 @@ Record milk, cream, skimmed milk, milk powder, whey-derived dairy ingredients, a
 - Amount rule: measured accepted wet mass by ingredient and batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
@@ -120,7 +120,7 @@ Record sugar, fruit preparations, flavours, stabilizers, salts, potable formulat
 - Amount rule: measured batch issue or dosing record by ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
@@ -152,7 +152,7 @@ The prepared mix is the measured intermediate after standardization, optional ho
 - Amount rule: calculated from measured ingredient inputs, transfers, and preparation losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_materials`
@@ -185,7 +185,7 @@ Record the transferred prepared dairy mix entering the fermentation or acidifica
 - Amount rule: measured transfer mass or calculated mass from calibrated vessel volume and product-specific density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_operation`
@@ -200,7 +200,7 @@ Record the identity and amount of each starter or other microorganism when micro
 - Amount rule: measured or supplier-certified culture dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_operation`
@@ -215,7 +215,7 @@ Record acid or acidity regulator identity and dose when direct acidification is 
 - Amount rule: measured dosing record by substance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_operation`
@@ -238,7 +238,7 @@ Record the mass transferred after the declared endpoint pH or acidity, including
 - Amount rule: measured transfer mass reconciled to vessel and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_operation`
@@ -263,7 +263,7 @@ Record bulk product received from fermentation or acidification and reconcile it
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_losses`
@@ -273,13 +273,15 @@ Record bulk product received from fermentation or acidification and reconcile it
 
 Record packaging by material and component when packaging is within the declared scope. For the canonical unpackaged reference, report packaging separately and do not add it to the 1 kg product amount.
 
+Source basis — per 1 kg packaged net product.
+
 - Selected flow: Declared packaging material
 - Flow property / unit: Mass / kg
 - Amount rule: purchased or issued packaging mass minus verified stock change, normalized by packed net product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged net product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `dairy-pefcr-2025`
@@ -293,7 +295,7 @@ Collect metered electricity for preparation, fermentation or acidification, pump
 - Amount rule: metered purchased plus on-site electricity consumed, net of exported electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_utilities`
@@ -308,7 +310,7 @@ Collect fuel and purchased heat by carrier for heat treatment, hot water, sanita
 - Amount rule: metered or invoiced lower-heating-value energy by carrier, with conversion documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -320,13 +322,15 @@ Collect fuel and purchased heat by carrier for heat treatment, hot water, sanita
 
 Record rejected containers, lids, labels, cartons, and films by material and treatment route.
 
+Source basis — per 1 kg packaged net product.
+
 - Selected flow: Packaging waste, declared material
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap or packaging mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged net product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `dairy-pefcr-2025`
@@ -350,7 +354,7 @@ Record refrigerant substance and annual leakage from systems serving the foregro
 - Amount rule: annual refrigerant additions plus opening charge minus closing charge and recovered quantity, allocated to product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_utilities`
@@ -364,12 +368,14 @@ Record refrigerant substance and annual leakage from systems serving the foregro
 
 This is the declared reference product after quality release at the facility cold-storage or dispatch gate.
 
+Output measurement — fixed reference amount of released net product.
+
 - Selected flow: Fermented Dairy Products `62cf4ac0-49ff-484a-9d1e-73e6df7f7743`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference amount of released net product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `dairy-pefcr-2025`
@@ -385,7 +391,7 @@ Record spills, start-up and changeover losses, rejected product, and expired on-
 - Amount rule: measured loss, reject, and recovery records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_losses`
@@ -416,7 +422,7 @@ Record make-up water for formulation, rinsing, cleaning-in-place, manual cleanin
 - Amount rule: metered withdrawal minus separately metered internal reuse, with formulation water identified
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -431,7 +437,7 @@ Record each acid cleaning agent as supplied and retain active concentration when
 - Amount rule: purchased or issued mass minus stock change, allocated to product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -446,7 +452,7 @@ Record each alkaline cleaning agent as supplied and retain active concentration 
 - Amount rule: purchased or issued mass minus stock change, allocated to product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -471,7 +477,7 @@ Record wastewater volume and measured COD or other locally material load before 
 - Amount rule: metered wastewater sent to treatment; do not assume equality with water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net product after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -495,13 +501,13 @@ Record wastewater volume and measured COD or other locally material load before 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_materials` | `dairy_preparation` | dairy and non-dairy inputs; prepared mix | batch production records | ingredient_id; supplier; lot_id; accepted_mass; dry_matter_fraction; dosing_mass; prepared_mix_mass; transfer_loss | calibrated scales, tank load cells, or volume plus measured density; reconcile to recipe and stock movement | kg wet mass; kg dry matter | each batch | representative continuous 12-month period | all lines producing the declared product | sum accepted inputs and outputs, then normalize to released net product | calibration certificates; supplier specifications; batch reconciliation; stock records |
-| `cp_route_operation` | `fermentation_or_acidification` | culture, acidifier, treated bulk product, and route qualifiers | batch log and quality record | batch_id; culture_id; culture_dose; acidifier_id; acidifier_dose; starting_mass; endpoint_mass; pH; titratable_acidity; time; temperature; heat_treatment | dosing records, calibrated pH or acidity measurement, time-temperature historian, and vessel mass or volume record | kg; pH; acidity; deg C; h | each batch | same period as production output | every included route and product family | aggregate mass by route; keep route qualifiers separate before normalization | instrument calibration; culture or acidifier certificate; batch release record |
-| `cp_facility_utilities` | `finishing_and_cold_storage` | electricity, thermal energy, and refrigerant loss | meter, invoice, and refrigerant service record | electricity_import; onsite_generation; electricity_export; fuel_quantity; fuel_LHV; purchased_heat; opening_charge; additions; recovered_refrigerant; closing_charge; allocation_driver | utility meters and invoices; documented lower-heating-value conversion; refrigerant mass balance | kWh; MJ; kg | monthly, with annual reconciliation | representative continuous 12-month period | complete facility plus disclosed submeter coverage | subtract exports; avoid double counting; directly assign submetered use and allocate remainder by section 7 | meter identifiers; invoices; conversion factors; service logs; production totals |
-| `cp_packaging_records` | `finishing_and_cold_storage` | packaging inputs and scrap | bill of materials, issue, stock, and scrap records | material_id; component; issued_mass; opening_stock; closing_stock; scrap_mass; packed_product_mass | weighed components or supplier mass specifications reconciled to stock and filled units | kg | each packaging campaign; monthly aggregation | same period as product output | all packaging used for the declared product | consumed mass = issues plus opening stock minus closing stock; normalize to packed net product | supplier specification; inventory reconciliation; scrap tickets |
-| `cp_output_and_losses` | `finishing_and_cold_storage` | released product and product losses | batch release, filling, stock, and waste records | batch_id; filled_net_mass; bulk_dispatch_mass; released_mass; reject_mass; spill_mass; recovered_mass; destination | calibrated filler checks, dispatch scales, tank measurements, and waste records | kg | each batch | same period as input and utility data | all batches and routes in the dataset | sum released product; classify and reconcile each loss; normalize inventory to released mass | calibration records; release certificate; dispatch record; waste transfer evidence |
-| `cp_sanitation_records` | `sanitation_and_wastewater` | water and cleaning agents | meter, CIP recipe, purchase, issue, and stock records | water_withdrawal; reused_water; formulation_water; cleaner_id; supplied_concentration; cleaner_mass; opening_stock; closing_stock; allocation_driver | water meters; CIP control logs; chemical issue and stock reconciliation | L or m3; kg | each cleaning cycle where available; monthly minimum | representative continuous 12-month period | all included process lines and shared sanitation systems | directly assign line records; allocate shared remainder by section 7; do not subtract reuse twice | meter calibration; CIP historian; chemical specifications; inventory reconciliation |
-| `cp_wastewater_records` | `sanitation_and_wastewater` | wastewater volume and load | effluent meter, sampling, and treatment record | discharge_volume; treatment_destination; COD_concentration; sampling_time; sample_method; recovered_high_strength_streams | calibrated flow meter and representative composite sampling before treatment | m3; mg/L COD | continuous volume; representative sampling by permit or site plan | same period as production and water records | all foreground drains with exclusions disclosed | volume-weight concentration to annual load; allocate by direct line record or section 7 | meter calibration; laboratory report; chain of custody; treatment receipt |
+| `cp_batch_materials` | `dairy_preparation` | dairy and non-dairy inputs; prepared mix | batch production records | ingredient_id; supplier; lot_id; accepted_mass; dry_matter_fraction; dosing_mass; prepared_mix_mass; transfer_loss | calibrated scales, tank load cells, or volume plus measured density; reconcile to recipe and stock movement. sum accepted inputs and outputs, then normalize to released net product | kg wet mass; kg dry matter | each batch | representative continuous 12-month period | all lines producing the declared product | per 1 kg reference flow | calibration certificates; supplier specifications; batch reconciliation; stock records |
+| `cp_route_operation` | `fermentation_or_acidification` | culture, acidifier, treated bulk product, and route qualifiers | batch log and quality record | batch_id; culture_id; culture_dose; acidifier_id; acidifier_dose; starting_mass; endpoint_mass; pH; titratable_acidity; time; temperature; heat_treatment | dosing records, calibrated pH or acidity measurement, time-temperature historian, and vessel mass or volume record. aggregate mass by route; keep route qualifiers separate before normalization | kg; pH; acidity; deg C; h | each batch | same period as production output | every included route and product family | per 1 kg reference flow | instrument calibration; culture or acidifier certificate; batch release record |
+| `cp_facility_utilities` | `finishing_and_cold_storage` | electricity, thermal energy, and refrigerant loss | meter, invoice, and refrigerant service record | electricity_import; onsite_generation; electricity_export; fuel_quantity; fuel_LHV; purchased_heat; opening_charge; additions; recovered_refrigerant; closing_charge; allocation_driver | utility meters and invoices; documented lower-heating-value conversion; refrigerant mass balance. subtract exports; avoid double counting; directly assign submetered use and allocate remainder by section 7 | kWh; MJ; kg | monthly, with annual reconciliation | representative continuous 12-month period | complete facility plus disclosed submeter coverage | per 1 kg reference flow | meter identifiers; invoices; conversion factors; service logs; production totals |
+| `cp_packaging_records` | `finishing_and_cold_storage` | packaging inputs and scrap | bill of materials, issue, stock, and scrap records | material_id; component; issued_mass; opening_stock; closing_stock; scrap_mass; packed_product_mass | weighed components or supplier mass specifications reconciled to stock and filled units. consumed mass = issues plus opening stock minus closing stock; normalize to packed net product | kg | each packaging campaign; monthly aggregation | same period as product output | all packaging used for the declared product | per 1 kg reference flow | supplier specification; inventory reconciliation; scrap tickets |
+| `cp_output_and_losses` | `finishing_and_cold_storage` | released product and product losses | batch release, filling, stock, and waste records | batch_id; filled_net_mass; bulk_dispatch_mass; released_mass; reject_mass; spill_mass; recovered_mass; destination | calibrated filler checks, dispatch scales, tank measurements, and waste records. sum released product; classify and reconcile each loss; normalize inventory to released mass | kg | each batch | same period as input and utility data | all batches and routes in the dataset | per 1 kg reference flow | calibration records; release certificate; dispatch record; waste transfer evidence |
+| `cp_sanitation_records` | `sanitation_and_wastewater` | water and cleaning agents | meter, CIP recipe, purchase, issue, and stock records | water_withdrawal; reused_water; formulation_water; cleaner_id; supplied_concentration; cleaner_mass; opening_stock; closing_stock; allocation_driver | water meters; CIP control logs; chemical issue and stock reconciliation. directly assign line records; allocate shared remainder by section 7; do not subtract reuse twice | L or m3; kg | each cleaning cycle where available; monthly minimum | representative continuous 12-month period | all included process lines and shared sanitation systems | per 1 kg reference flow | meter calibration; CIP historian; chemical specifications; inventory reconciliation |
+| `cp_wastewater_records` | `sanitation_and_wastewater` | wastewater volume and load | effluent meter, sampling, and treatment record | discharge_volume; treatment_destination; COD_concentration; sampling_time; sample_method; recovered_high_strength_streams | calibrated flow meter and representative composite sampling before treatment. volume-weight concentration to annual load; allocate by direct line record or section 7 | m3; mg/L COD | continuous volume; representative sampling by permit or site plan | same period as production and water records | all foreground drains with exclusions disclosed | per 1 kg reference flow | meter calibration; laboratory report; chain of custody; treatment receipt |
 
 ### Calculation Rules
 
@@ -512,6 +518,7 @@ Record wastewater volume and measured COD or other locally material load before 
 | `calculate_refrigerant_loss` | refrigeration systems | emitted refrigerant = opening charge + additions - closing charge - recovered quantity; negative results require reconciliation and are not accepted | opening charge; additions; closing charge; recovered quantity | kg refrigerant emitted before allocation | `dairy-pefcr-2025` |
 | `calculate_cod_load` | wastewater | COD load = wastewater volume x measured COD concentration with consistent L and mass units | discharge volume; COD concentration | kg COD before allocation | `dairy-pefcr-2025`; `ifc-dairy-processing-ehs-2007` |
 | `reconcile_product_mass` | each batch and annual dataset | inputs = released product + separately recovered product + material waste + wastewater-borne product solids + inventory change, within a disclosed reconciliation tolerance | input masses; outputs; losses; stock change | mass-balance residual and relative difference | `ifc-dairy-processing-ehs-2007` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -37,11 +37,11 @@ This manufacturing PCR does not prescribe a universal use-stage functional unit,
 | How much | 1 kg net mass of finished instrument, excluding packaging |
 | How well | Conforming to the declared product specification and calibration or functional acceptance criteria; the measured electrical quantity, function, range, accuracy class or uncertainty, recording capability, and product configuration shall be declared |
 | How long or cycle | One completed manufacturing batch or reporting period normalized to released product mass; no universal use-stage service life is implied |
-| reference_flow_link | `reference_product_mass` |
+| reference_flow_link | `released_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Instruments and apparatus for measuring or checking electrical quantities n.e.c. `cf601a2b-131a-41c5-a82f-b20a0c90cdad` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This manufacturing PCR does not prescribe a universal use-stage functional unit,
 | Required qualifiers | measured electrical quantity; instrument function; measurement range; accuracy class or stated uncertainty; recording capability; model or product-family identifier; hardware configuration; included accessories; calibration or acceptance standard and result; net product mass; manufacturing site; reporting period; released-product quantity; market geography |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `reference_product_mass`
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ Record each purchased input separately at the identity and aggregation level nee
 - Amount rule: measured accepted mass by input identity and lot during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_received_inputs`
@@ -132,7 +134,7 @@ Accepted input mass is carried forward by material or component identity after s
 - Amount rule: calculated accepted mass by input identity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_received_inputs`
@@ -149,7 +151,7 @@ Record measured mass and destination for rejected inputs and packaging that beco
 - Amount rule: measured mass by waste identity and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_rejects`
@@ -172,7 +174,7 @@ Record the accepted parts, printed circuit boards or bare boards, electronic com
 - Amount rule: measured issued quantity minus measured return to stock by input identity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_materials`
@@ -187,7 +189,7 @@ Record metered electricity and other energy carriers used by included machining,
 - Amount rule: direct meter reading or calculated share of a documented shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_energy`
@@ -210,7 +212,7 @@ Record the measured mass of prepared parts and subassemblies transferred to fina
 - Amount rule: measured accepted output mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prepared_subassemblies`
@@ -227,7 +229,7 @@ Record each waste identity, mass, hazardous status, and first external treatment
 - Amount rule: measured waste mass by identity and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_waste`
@@ -244,7 +246,7 @@ Record process-specific direct releases to air, water, or soil where preparation
 - Amount rule: measured release or calculation from monitored concentration and discharge volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_emissions`
@@ -265,7 +267,7 @@ Record each purchased or internally prepared enclosure, board, sensor, transduce
 - Amount rule: measured issued quantity minus return to stock by component identity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_inputs`
@@ -280,7 +282,7 @@ Record direct or allocated electricity and other energy carriers for assembly, j
 - Amount rule: direct meter reading or calculated share of a documented shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
@@ -303,7 +305,7 @@ Record assembled instrument mass transferred to calibration or functional testin
 - Amount rule: measured assembled output mass transferred to test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembled_output`
@@ -320,7 +322,7 @@ Record discarded components, offcuts, spent joining materials, and irreparable a
 - Amount rule: measured waste mass by identity and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_waste`
@@ -343,7 +345,7 @@ Carry forward assembled-instrument mass and model identity into each applicable 
 - Amount rule: measured input mass entering test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_inputs`
@@ -358,7 +360,7 @@ Record electricity for test benches, conditioning, burn-in where used, and produ
 - Amount rule: direct metering, timed equipment power calculation, or measured consumable issue minus return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_energy_consumables`
@@ -381,7 +383,7 @@ Record only instruments meeting declared calibration or functional acceptance cr
 - Amount rule: measured conforming net instrument mass before packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conforming_output`
@@ -398,7 +400,7 @@ Separate reworkable products from waste. Record irreparable failed instruments, 
 - Amount rule: measured waste mass after excluding items returned to rework or inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_rejects`
@@ -421,7 +423,7 @@ Carry forward conforming net instrument mass without packaging. Included accesso
 - Amount rule: measured conforming net product mass sent to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_product_input`
@@ -436,7 +438,7 @@ Record each packaging material, manual, and label separately by material identit
 - Amount rule: measured issued mass minus unused return by packaging identity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inputs`
@@ -454,12 +456,14 @@ Record each packaging material, manual, and label separately by material identit
 
 This is the quantitative reference output. It is the net mass of conforming finished instruments released from the manufacturing site and excludes packaging mass.
 
+Output measurement — exactly 1 kg after normalization from measured released net product mass.
+
 - Selected flow: Instruments and apparatus for measuring or checking electrical quantities n.e.c. `cf601a2b-131a-41c5-a82f-b20a0c90cdad`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization from measured released net product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `pep-ecopassport-pcr-2021`
@@ -475,7 +479,7 @@ Record offcuts, damaged packaging, obsolete labels or manuals, and other packagi
 - Amount rule: measured waste mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -495,28 +499,30 @@ Record offcuts, damaged packaging, obsolete labels or manuals, and other packagi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_received_inputs` | `materials_component_receipt` | received and accepted input accounting | ERP receipt, bill of materials, supplier document, and scale record | input identity; supplier; lot; Tiangong flow UUID; quantity; unit; gross mass; tare; net mass; accepted mass; returned mass; date | reconcile purchase receipts, BOM issues, and calibrated scale records by input identity | kg or resolved input unit | each lot; aggregate monthly | full reporting period, normally 12 consecutive months where available | every manufacturing site in scope | sum accepted mass by identity and site; normalize by net released product mass | purchase receipt; BOM revision; supplier specification; scale calibration; reconciliation sign-off |
-| `cp_receipt_rejects` | `materials_component_receipt` | receipt rejects and damaged packaging | nonconformance and waste transfer records | waste identity; hazardous status; mass; unit; return or waste status; destination; date | weigh each reject stream and reconcile supplier returns separately | kg | each event; aggregate monthly | full reporting period | every receiving area in scope | sum waste mass by identity and destination; exclude supplier returns that remain products | nonconformance report; scale record; waste manifest; return authorization |
-| `cp_preparation_materials` | `parts_electronics_preparation` | materials consumed in in-house preparation | material issue and return records | route; input identity; issued quantity; returned quantity; unit; lot; date | reconcile issued and returned quantities for each included route | kg or resolved input unit | each batch; aggregate monthly | full reporting period | each in-house preparation route | consumed quantity equals issued minus unused return; normalize by released mass | ERP issue/return record; route traveller; stock reconciliation |
-| `cp_preparation_energy` | `parts_electronics_preparation` | preparation electricity and energy carriers | meter, equipment log, and production record | meter id; start/end reading; energy carrier; unit; route; runtime; allocation driver; period | direct submetering preferred; otherwise calculate a documented share of a shared meter | kWh or MJ | continuous or each batch; aggregate monthly | full reporting period | each included preparation route | sum direct energy or apply disclosed causal allocation; normalize by released mass | meter calibration; utility invoice; equipment log; allocation worksheet |
-| `cp_prepared_subassemblies` | `parts_electronics_preparation` | accepted prepared output | route traveller and scale record | subassembly identity; model; route; accepted quantity; net mass; unit; transfer date | weigh or count with verified count-to-mass conversion at transfer | kg | each batch | full reporting period | each included preparation route | sum accepted output by route and model; normalize by released mass | transfer record; scale calibration; inspection acceptance |
-| `cp_preparation_waste` | `parts_electronics_preparation` | preparation waste | waste log and transfer document | waste identity; hazardous status; mass; unit; route; destination; date | weigh by waste stream and reconcile with external transfer documents | kg | each event; aggregate monthly | full reporting period | each included preparation route | sum by waste identity and destination; normalize by released mass | scale record; waste manifest; treatment receipt |
-| `cp_preparation_emissions` | `parts_electronics_preparation` | direct preparation emissions | monitoring and discharge record | substance; compartment; concentration; flow or volume; measured mass; calculation factor; period | use calibrated direct monitoring or calculate from monitored concentration and discharge volume | resolved elementary-flow unit | monitoring frequency required by process control or permit | full reporting period | each direct emission point in scope | sum measured or calculated release by substance and compartment; normalize by released mass | calibration record; laboratory report; permit report; calculation sheet |
-| `cp_assembly_inputs` | `final_assembly` | assembly component consumption | BOM, issue, return, and route records | component identity; model; issued quantity; returned quantity; unit; lot; date | reconcile product-model BOM with issued and returned quantities | kg or resolved component unit | each batch; aggregate monthly | full reporting period | every final assembly line in scope | consumed quantity equals issued minus unused return by component; normalize by released mass | BOM revision; issue/return record; route traveller; reconciliation sign-off |
-| `cp_assembly_energy` | `final_assembly` | assembly electricity and utilities | meter and production records | meter id; start/end reading; energy carrier; unit; line; runtime; allocation driver; period | direct submetering preferred; otherwise documented causal allocation | kWh or MJ | continuous or each batch; aggregate monthly | full reporting period | every final assembly line in scope | sum direct energy or apply disclosed allocation; normalize by released mass | meter calibration; utility invoice; equipment log; allocation worksheet |
-| `cp_assembled_output` | `final_assembly` | assembled instrument output | transfer and scale record | model; batch; assembled count; net mass; unit; test-route destination; date | weigh transfer batches or apply verified count-to-mass conversion | kg | each batch | full reporting period | every final assembly line in scope | sum assembled mass transferred to test; normalize by released mass | transfer record; scale calibration; count-to-mass worksheet |
-| `cp_assembly_waste` | `final_assembly` | assembly waste and rejects | waste and nonconformance records | waste identity; component identity; hazardous status; mass; rework status; destination; date | weigh waste; keep rework and return-to-stock records separate | kg | each event; aggregate monthly | full reporting period | every final assembly line in scope | sum only material leaving product or rework loops as waste; normalize by released mass | waste log; nonconformance report; waste manifest |
-| `cp_test_inputs` | `calibration_functional_testing` | instruments entering calibration or functional test | test-route and transfer records | model; batch; test procedure; input count; input net mass; date | reconcile transfer records with test-system batch records | kg | each batch | full reporting period | every calibration and test route in scope | sum input mass by route and model; normalize by released mass | transfer record; test-system log; scale or conversion evidence |
-| `cp_test_energy_consumables` | `calibration_functional_testing` | test energy and consumables | meter, equipment, test-system, and inventory records | test route; equipment id; power; runtime; metered energy; consumable identity; issued/returned quantity; unit; period | direct meter reading or power multiplied by recorded runtime; consumables from issue minus return | kWh, MJ, kg, or resolved unit | each batch or continuous; aggregate monthly | full reporting period | every calibration and test route in scope | calculate energy and consumable use by route; normalize by conforming released mass | meter calibration; equipment specification; runtime log; inventory record; calculation sheet |
-| `cp_conforming_output` | `calibration_functional_testing` | conforming calibrated or verified output | calibration certificate and acceptance record | model; serial or batch id; measured function; range; accuracy or uncertainty; recording capability; test standard; result; conforming count; net mass; date | accept only units meeting declared criteria; weigh or use verified count-to-mass conversion | kg | each batch | full reporting period | every calibration and test route in scope | sum conforming net mass by model and route; normalize by released mass | calibration certificate; test report; acceptance record; scale or conversion evidence |
-| `cp_test_rejects` | `calibration_functional_testing` | failed units, parts, and spent consumables | nonconformance, rework, and waste records | identity; failure mode; mass; rework status; return-to-stock status; waste status; destination; date | reconcile failures into rework, returned parts, and waste without double counting | kg | each event; aggregate monthly | full reporting period | every calibration and test route in scope | sum waste only after removing successful rework and return-to-stock quantities; normalize by released mass | test log; nonconformance report; rework closure; waste manifest |
-| `cp_packaging_product_input` | `packaging_release` | conforming product entering packaging | transfer and scale record | model; batch; conforming count; net mass; included accessories; date | weigh net product before packaging or apply verified count-to-mass conversion | kg | each batch | full reporting period | every packaging line in scope | sum net product mass entering packaging; reconcile to released mass and packaging rejects | transfer record; scale calibration; product configuration record |
-| `cp_packaging_inputs` | `packaging_release` | packaging, manuals, and labels consumed | packaging BOM and issue/return records | material identity; packaging level; reusable status; issued mass; returned mass; unit; model; date | reconcile packaging BOM with issued and returned mass | kg | each batch; aggregate monthly | full reporting period | every packaging line in scope | consumed mass equals issued minus unused return by material; normalize by net released mass | packaging BOM; supplier specification; issue/return record; scale calibration |
-| `cp_packaging_waste` | `packaging_release` | packaging and labelling waste | waste and obsolete-stock records | waste identity; mass; hazardous status; destination; reason; date | weigh waste by material and reconcile obsolete stock destruction | kg | each event; aggregate monthly | full reporting period | every packaging line in scope | sum by waste material and destination; normalize by net released mass | scale record; waste log; destruction authorization; waste manifest |
+| `cp_received_inputs` | `materials_component_receipt` | received and accepted input accounting | ERP receipt, bill of materials, supplier document, and scale record | input identity; supplier; lot; Tiangong flow UUID; quantity; unit; gross mass; tare; net mass; accepted mass; returned mass; date | reconcile purchase receipts, BOM issues, and calibrated scale records by input identity. sum accepted mass by identity and site; normalize by net released product mass | kg or resolved input unit | each lot; aggregate monthly | full reporting period, normally 12 consecutive months where available | every manufacturing site in scope | per 1 kg reference flow | purchase receipt; BOM revision; supplier specification; scale calibration; reconciliation sign-off |
+| `cp_receipt_rejects` | `materials_component_receipt` | receipt rejects and damaged packaging | nonconformance and waste transfer records | waste identity; hazardous status; mass; unit; return or waste status; destination; date | weigh each reject stream and reconcile supplier returns separately. sum waste mass by identity and destination; exclude supplier returns that remain products | kg | each event; aggregate monthly | full reporting period | every receiving area in scope | per 1 kg reference flow | nonconformance report; scale record; waste manifest; return authorization |
+| `cp_preparation_materials` | `parts_electronics_preparation` | materials consumed in in-house preparation | material issue and return records | route; input identity; issued quantity; returned quantity; unit; lot; date | reconcile issued and returned quantities for each included route. consumed quantity equals issued minus unused return; normalize by released mass | kg or resolved input unit | each batch; aggregate monthly | full reporting period | each in-house preparation route | per 1 kg reference flow | ERP issue/return record; route traveller; stock reconciliation |
+| `cp_preparation_energy` | `parts_electronics_preparation` | preparation electricity and energy carriers | meter, equipment log, and production record | meter id; start/end reading; energy carrier; unit; route; runtime; allocation driver; period | direct submetering preferred; otherwise calculate a documented share of a shared meter. sum direct energy or apply disclosed causal allocation; normalize by released mass | kWh or MJ | continuous or each batch; aggregate monthly | full reporting period | each included preparation route | per 1 kg reference flow | meter calibration; utility invoice; equipment log; allocation worksheet |
+| `cp_prepared_subassemblies` | `parts_electronics_preparation` | accepted prepared output | route traveller and scale record | subassembly identity; model; route; accepted quantity; net mass; unit; transfer date | weigh or count with verified count-to-mass conversion at transfer. sum accepted output by route and model; normalize by released mass | kg | each batch | full reporting period | each included preparation route | per 1 kg reference flow | transfer record; scale calibration; inspection acceptance |
+| `cp_preparation_waste` | `parts_electronics_preparation` | preparation waste | waste log and transfer document | waste identity; hazardous status; mass; unit; route; destination; date | weigh by waste stream and reconcile with external transfer documents. sum by waste identity and destination; normalize by released mass | kg | each event; aggregate monthly | full reporting period | each included preparation route | per 1 kg reference flow | scale record; waste manifest; treatment receipt |
+| `cp_preparation_emissions` | `parts_electronics_preparation` | direct preparation emissions | monitoring and discharge record | substance; compartment; concentration; flow or volume; measured mass; calculation factor; period | use calibrated direct monitoring or calculate from monitored concentration and discharge volume. sum measured or calculated release by substance and compartment; normalize by released mass | resolved elementary-flow unit | monitoring frequency required by process control or permit | full reporting period | each direct emission point in scope | per 1 kg reference flow | calibration record; laboratory report; permit report; calculation sheet |
+| `cp_assembly_inputs` | `final_assembly` | assembly component consumption | BOM, issue, return, and route records | component identity; model; issued quantity; returned quantity; unit; lot; date | reconcile product-model BOM with issued and returned quantities. consumed quantity equals issued minus unused return by component; normalize by released mass | kg or resolved component unit | each batch; aggregate monthly | full reporting period | every final assembly line in scope | per 1 kg reference flow | BOM revision; issue/return record; route traveller; reconciliation sign-off |
+| `cp_assembly_energy` | `final_assembly` | assembly electricity and utilities | meter and production records | meter id; start/end reading; energy carrier; unit; line; runtime; allocation driver; period | direct submetering preferred; otherwise documented causal allocation. sum direct energy or apply disclosed allocation; normalize by released mass | kWh or MJ | continuous or each batch; aggregate monthly | full reporting period | every final assembly line in scope | per 1 kg reference flow | meter calibration; utility invoice; equipment log; allocation worksheet |
+| `cp_assembled_output` | `final_assembly` | assembled instrument output | transfer and scale record | model; batch; assembled count; net mass; unit; test-route destination; date | weigh transfer batches or apply verified count-to-mass conversion. sum assembled mass transferred to test; normalize by released mass | kg | each batch | full reporting period | every final assembly line in scope | per 1 kg reference flow | transfer record; scale calibration; count-to-mass worksheet |
+| `cp_assembly_waste` | `final_assembly` | assembly waste and rejects | waste and nonconformance records | waste identity; component identity; hazardous status; mass; rework status; destination; date | weigh waste; keep rework and return-to-stock records separate. sum only material leaving product or rework loops as waste; normalize by released mass | kg | each event; aggregate monthly | full reporting period | every final assembly line in scope | per 1 kg reference flow | waste log; nonconformance report; waste manifest |
+| `cp_test_inputs` | `calibration_functional_testing` | instruments entering calibration or functional test | test-route and transfer records | model; batch; test procedure; input count; input net mass; date | reconcile transfer records with test-system batch records. sum input mass by route and model; normalize by released mass | kg | each batch | full reporting period | every calibration and test route in scope | per 1 kg reference flow | transfer record; test-system log; scale or conversion evidence |
+| `cp_test_energy_consumables` | `calibration_functional_testing` | test energy and consumables | meter, equipment, test-system, and inventory records | test route; equipment id; power; runtime; metered energy; consumable identity; issued/returned quantity; unit; period | direct meter reading or power multiplied by recorded runtime; consumables from issue minus return. calculate energy and consumable use by route; normalize by conforming released mass | kWh, MJ, kg, or resolved unit | each batch or continuous; aggregate monthly | full reporting period | every calibration and test route in scope | per 1 kg reference flow | meter calibration; equipment specification; runtime log; inventory record; calculation sheet |
+| `cp_conforming_output` | `calibration_functional_testing` | conforming calibrated or verified output | calibration certificate and acceptance record | model; serial or batch id; measured function; range; accuracy or uncertainty; recording capability; test standard; result; conforming count; net mass; date | accept only units meeting declared criteria; weigh or use verified count-to-mass conversion. sum conforming net mass by model and route; normalize by released mass | kg | each batch | full reporting period | every calibration and test route in scope | per 1 kg reference flow | calibration certificate; test report; acceptance record; scale or conversion evidence |
+| `cp_test_rejects` | `calibration_functional_testing` | failed units, parts, and spent consumables | nonconformance, rework, and waste records | identity; failure mode; mass; rework status; return-to-stock status; waste status; destination; date | reconcile failures into rework, returned parts, and waste without double counting. sum waste only after removing successful rework and return-to-stock quantities; normalize by released mass | kg | each event; aggregate monthly | full reporting period | every calibration and test route in scope | per 1 kg reference flow | test log; nonconformance report; rework closure; waste manifest |
+| `cp_packaging_product_input` | `packaging_release` | conforming product entering packaging | transfer and scale record | model; batch; conforming count; net mass; included accessories; date | weigh net product before packaging or apply verified count-to-mass conversion. sum net product mass entering packaging; reconcile to released mass and packaging rejects | kg | each batch | full reporting period | every packaging line in scope | per 1 kg reference flow | transfer record; scale calibration; product configuration record |
+| `cp_packaging_inputs` | `packaging_release` | packaging, manuals, and labels consumed | packaging BOM and issue/return records | material identity; packaging level; reusable status; issued mass; returned mass; unit; model; date | reconcile packaging BOM with issued and returned mass. consumed mass equals issued minus unused return by material; normalize by net released mass | kg | each batch; aggregate monthly | full reporting period | every packaging line in scope | per 1 kg reference flow | packaging BOM; supplier specification; issue/return record; scale calibration |
+| `cp_packaging_waste` | `packaging_release` | packaging and labelling waste | waste and obsolete-stock records | waste identity; mass; hazardous status; destination; reason; date | weigh waste by material and reconcile obsolete stock destruction. sum by waste material and destination; normalize by net released mass | kg | each event; aggregate monthly | full reporting period | every packaging line in scope | per 1 kg reference flow | scale record; waste log; destruction authorization; waste manifest |
 
 ### Calculation Rules
 

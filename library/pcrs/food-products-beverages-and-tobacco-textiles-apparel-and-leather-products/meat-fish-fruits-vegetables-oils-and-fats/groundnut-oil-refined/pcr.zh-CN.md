@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 符合 Codex CXS 210-1999 或所声明的等效适用规范，并记录精炼路线和质量依据 |
 | How long or cycle | 一个有代表性的连续或批次炼油生产期，按可销售产品归一化 |
-| reference_flow_link | 功能单位由下列天工产品流及 Mass 属性表示 |
+| reference_flow_link | `refined_groundnut_oil` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 花生油，精炼 `f3a626d9-6e6e-42c2-9542-4824ab538765` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 纯花生油或已声明的调和状态；化学或物理精炼路线；食用品质规范；炼油厂地理位置；技术和基准年；散装状态；毛油起始条件 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由下列天工产品流及 Mass 属性表示
 
 ## 4. 计量与单位规则
 
@@ -100,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测毛油接收量减去属于报告期的库存增加
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crude_oil_receipts`
@@ -118,13 +120,15 @@ sync_with: pcr.en-US.md
 
 记录水化、洗涤、化学品稀释和离心机清洗中可归属于该过程的用水。
 
+原始记录基准　每 1 kg 中间油输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：脱胶与中和的计量或批次表供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_water`
 - 来源：
@@ -141,13 +145,15 @@ sync_with: pcr.en-US.md
 
 记录酸法脱胶所用磷酸。如实际使用柠檬酸或其他经批准的试剂，应以准确的采购物质替换选定流，并保留活性物质计算。
 
+原始记录基准　每 1 kg 中间油输出。
+
 - 选定流：磷酸 `9396269a-cf0d-4b38-ae6d-ab6b91e1dc87`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg 活性酸
 - 数量规则：采购溶液质量乘以记录的活性酸浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_chemicals`
 - 来源：`jrc-fdm-bref-2019`
@@ -165,13 +171,15 @@ sync_with: pcr.en-US.md
 
 记录化学精炼路线使用的氢氧化钠。对于有记录的物理精炼路线，将本行标记为不适用；不得在未记录路线的情况下直接填零。
 
+原始记录基准　每 1 kg 中间油输出。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg 活性 NaOH
 - 数量规则：采购溶液质量乘以记录的 NaOH 浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_chemicals`
 - 来源：`jrc-fdm-bref-2019`
@@ -189,13 +197,15 @@ sync_with: pcr.en-US.md
 
 记录泵送、混合、辅助加热、离心和过程控制的计量电力。应选择与场址地理和供电电压相符的天工电力流。
 
+原始记录基准　每 1 kg 中间油输出。
+
 - 选定流：交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：分表读数，或依据炼油厂总电表的工程分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_degumming_energy`
 - 来源：
@@ -225,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移量，或由投入、分别实测的分离物流和库存变化计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_balance`
@@ -235,13 +245,15 @@ sync_with: pcr.en-US.md
 
 仅在有明确有益用途和经济价值时，将分离胶质、皂脚或酸化油记录为产品输出；否则按废物记录同一实测质量及去向。
 
+原始记录基准　每 1 kg 中间油输出。
+
 - 选定流：皂脚、胶质或酸化油；路线特定前景输出
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测分离物流质量；商业基准要求时按水分修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
 - 来源：`jrc-fdm-bref-2019`
@@ -260,13 +272,15 @@ sync_with: pcr.en-US.md
 
 记录离开过程并送往厂内或外部处理的水相废液，包括选择处理数据集所需的实测污染物特征。
 
+原始记录基准　每 1 kg 中间油输出。
+
 - 选定流：植物油炼制废水；须按场址选择处理特定流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量排放量或水量平衡，不含循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 中间油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
 - 来源：`jrc-fdm-bref-2019`
@@ -291,13 +305,15 @@ sync_with: pcr.en-US.md
 
 记录从上一过程接收的前景中间流，不得重复计入毛油上游负荷。
 
+原始记录基准　每 1 kg 脱色油输出。
+
 - 选定流：脱胶或中和花生油；前景中间流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移量或经核对的中间流质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_balance`
 - 来源：`mass-balance-identity`
@@ -306,13 +322,15 @@ sync_with: pcr.en-US.md
 
 记录实际投加的新鲜脱色白土或其他吸附剂。除非珍珠岩或助滤剂单独消耗并记录，不得以其代替脱色白土。
 
+原始记录基准　每 1 kg 脱色油输出。
+
 - 选定流：脱色白土 `a49e60f4-17c1-45c4-95db-4c0c6e593a85`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：过磅单、采购库存平衡或批次投料记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_materials`
 - 来源：`jrc-fdm-bref-2019`
@@ -330,13 +348,15 @@ sync_with: pcr.en-US.md
 
 使用与场址相符的电力流记录真空、搅拌、泵送和过滤用电。
 
+原始记录基准　每 1 kg 脱色油输出。
+
 - 选定流：交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - 数量规则：分表读数或有记录的工程分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_energy`
 - 来源：
@@ -366,7 +386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移量，或投入油减去实测滞留油和其他损失并按库存变化修正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_balance`
@@ -378,13 +398,15 @@ sync_with: pcr.en-US.md
 
 记录湿废吸附剂、含油率、回收做法和最终去向。应选择与地理及处理方式相符的废物流，不得假设现有中国特定天工流可普遍适用。
 
+原始记录基准　每 1 kg 脱色油输出。
+
 - 选定流：废脱色白土；待选择场址和处理特定废物流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg 湿废物
 - 数量规则：实测外运质量；与新鲜白土、滞留油和水分核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
 - 来源：`jrc-fdm-bref-2019`
@@ -414,7 +436,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移量或经核对的中间流质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_balance`
@@ -429,7 +451,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测交付热量，或蒸汽质量乘以有记录的可用焓差
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorisation_energy`
@@ -452,7 +474,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表读数或有记录的工程分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorisation_energy`
@@ -478,12 +500,14 @@ sync_with: pcr.en-US.md
 
 本流为定量参考输出。仅计入满足所声明规范的可销售散装油；返回过程的不合格油为内部返工。
 
+产出计量　根据实测可销售输出归一化后的固定参考数量 1 kg。
+
 - 选定流：花生油，精炼 `f3a626d9-6e6e-42c2-9542-4824ab538765`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据实测可销售输出归一化后的固定参考数量 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`mass-balance-identity`
@@ -497,7 +521,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按库存变化修正的实测收集质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
@@ -522,7 +546,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放量或冷凝物平衡，不含清洁循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste`
@@ -547,7 +571,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测烟气浓度乘以干烟气流量和运行时间，不扣除无文件依据的抵扣
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售精炼花生油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_air_emissions`
@@ -575,16 +599,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_crude_oil_receipts` | `degumming_neutralisation` | 毛油投入 | 储罐和地磅记录 | 接收质量、罐位、密度基准、库存变化、供应商、批次 | 校准衡器或经核对的储罐库存 | kg | 每次接收及每月结账 | 代表性 12 个月，或有理由的生产期 | 报告炼油厂 | 接收量减库存增加和非过程转移 | 校准、发票、库存核对 |
-| `cp_degumming_water` | `degumming_neutralisation` | 工艺水及水相排放 | 水表和批次记录 | 表计起止值、批次体积、循环量、排放量 | 校准流量计或批次合计 | kg 或按密度换算的 m3 | 每批或每日 | 与产品输出同一期间 | 生产线 | 净新水和净排放量 | 仪表校准、水量平衡 |
-| `cp_degumming_chemicals` | `degumming_neutralisation` | 酸和碱 | 批次表及采购库存记录 | 溶液质量、浓度、批号、库存变化、路线 | 称量和库存核对 | kg 溶液及质量分数 | 每批 | 与产品输出同一期间 | 生产线 | 活性物质等于溶液质量乘浓度 | 分析证书、衡器校准、库存核对 |
-| `cp_degumming_energy` | `degumming_neutralisation` | 电力 | 分表或工程分摊 | 表计读数、运行时数、额定负荷、分摊因子 | 优先分表；否则采用有记录的负荷小时法 | kWh | 每日或每批 | 与产品输出同一期间 | 生产线 | 表计求和；共享负荷按实测运行因子分摊 | 仪表校准、设备日志 |
-| `cp_bleaching_materials` | `bleaching_filtration` | 脱色白土 | 批次和库存记录 | 投料质量、接收量、库存变化、吸附剂品级 | 校准批次衡器和库存核对 | kg | 每批 | 与产品输出同一期间 | 生产线 | 投料量与采购和库存移动核对 | 衡器校准、发票、批次表 |
-| `cp_bleaching_energy` | `bleaching_filtration` | 电力 | 分表或工程分摊 | 表计读数、运行时数、额定负荷、分摊因子 | 优先分表；否则采用有记录的负荷小时法 | kWh | 每日或每批 | 与产品输出同一期间 | 生产线 | 表计求和；共享负荷按实测运行因子分摊 | 仪表校准、设备日志 |
-| `cp_deodorisation_energy` | `deodorisation_finishing` | 蒸汽热和电力 | 蒸汽及电表 | 蒸汽质量、压力、温度、冷凝状态、电表读数、运行时间 | 校准仪表和热力学换算 | kg 蒸汽、MJ、kWh | 每小时或每批 | 与产品输出同一期间 | 生产线 | 交付热按实测焓差计算；电力取分表值 | 仪表校准、蒸汽性质方法、运行日志 |
-| `cp_intermediate_balance` | 所有必需过程 | 中间油 | 储罐和转移记录 | 期初期末库存、转移质量、返工、取样、实测分离物流 | 校准质量流量或经核对的储罐 | kg | 每次转移及每月结账 | 与产品输出同一期间 | 报告炼油厂 | 相邻过程转移核对且不重复计算 | 校准、签字转移记录、平衡闭合 |
-| `cp_coproduct_waste` | 所有必需过程 | 共产品和废物 | 过磅单及去向记录 | 质量、水分或含油率、分类、去向、收入、处理 | 校准衡器及运输文件 | kg | 每次外运 | 与产品输出同一期间 | 报告炼油厂 | 按物流和去向汇总，仅按声明的商业基准修正 | 过磅单、发票、废物联单、分析 |
-| `cp_direct_air_emissions` | `deodorisation_finishing` | 直接空气排放 | 烟气测试或连续监测 | 物质、浓度、干烟气流量、温度、压力、运行时间 | 认可的烟气方法或校准连续监测仪 | kg 物质 | 法规测试或连续 | 报告期内代表性运行状态 | 排放口 | 浓度乘标准化烟气流量和运行时间 | 实验室报告、方法、检出限、校准 |
+| `cp_crude_oil_receipts` | `degumming_neutralisation` | 毛油投入 | 储罐和地磅记录 | 接收质量、罐位、密度基准、库存变化、供应商、批次 | 校准衡器或经核对的储罐库存。接收量减库存增加和非过程转移 | kg | 每次接收及每月结账 | 代表性 12 个月，或有理由的生产期 | 报告炼油厂 | 每 1 kg 参考流 | 校准、发票、库存核对 |
+| `cp_degumming_water` | `degumming_neutralisation` | 工艺水及水相排放 | 水表和批次记录 | 表计起止值、批次体积、循环量、排放量 | 校准流量计或批次合计。净新水和净排放量 | kg 或按密度换算的 m3 | 每批或每日 | 与产品输出同一期间 | 生产线 | 每 1 kg 参考流 | 仪表校准、水量平衡 |
+| `cp_degumming_chemicals` | `degumming_neutralisation` | 酸和碱 | 批次表及采购库存记录 | 溶液质量、浓度、批号、库存变化、路线 | 称量和库存核对。活性物质等于溶液质量乘浓度 | kg 溶液及质量分数 | 每批 | 与产品输出同一期间 | 生产线 | 每 1 kg 参考流 | 分析证书、衡器校准、库存核对 |
+| `cp_degumming_energy` | `degumming_neutralisation` | 电力 | 分表或工程分摊 | 表计读数、运行时数、额定负荷、分摊因子 | 优先分表；否则采用有记录的负荷小时法。表计求和；共享负荷按实测运行因子分摊 | kWh | 每日或每批 | 与产品输出同一期间 | 生产线 | 每 1 kg 参考流 | 仪表校准、设备日志 |
+| `cp_bleaching_materials` | `bleaching_filtration` | 脱色白土 | 批次和库存记录 | 投料质量、接收量、库存变化、吸附剂品级 | 校准批次衡器和库存核对。投料量与采购和库存移动核对 | kg | 每批 | 与产品输出同一期间 | 生产线 | 每 1 kg 参考流 | 衡器校准、发票、批次表 |
+| `cp_bleaching_energy` | `bleaching_filtration` | 电力 | 分表或工程分摊 | 表计读数、运行时数、额定负荷、分摊因子 | 优先分表；否则采用有记录的负荷小时法。表计求和；共享负荷按实测运行因子分摊 | kWh | 每日或每批 | 与产品输出同一期间 | 生产线 | 每 1 kg 参考流 | 仪表校准、设备日志 |
+| `cp_deodorisation_energy` | `deodorisation_finishing` | 蒸汽热和电力 | 蒸汽及电表 | 蒸汽质量、压力、温度、冷凝状态、电表读数、运行时间 | 校准仪表和热力学换算。交付热按实测焓差计算；电力取分表值 | kg 蒸汽、MJ、kWh | 每小时或每批 | 与产品输出同一期间 | 生产线 | 每 1 kg 参考流 | 仪表校准、蒸汽性质方法、运行日志 |
+| `cp_intermediate_balance` | 所有必需过程 | 中间油 | 储罐和转移记录 | 期初期末库存、转移质量、返工、取样、实测分离物流 | 校准质量流量或经核对的储罐。相邻过程转移核对且不重复计算 | kg | 每次转移及每月结账 | 与产品输出同一期间 | 报告炼油厂 | 每 1 kg 参考流 | 校准、签字转移记录、平衡闭合 |
+| `cp_coproduct_waste` | 所有必需过程 | 共产品和废物 | 过磅单及去向记录 | 质量、水分或含油率、分类、去向、收入、处理 | 校准衡器及运输文件。按物流和去向汇总，仅按声明的商业基准修正 | kg | 每次外运 | 与产品输出同一期间 | 报告炼油厂 | 每 1 kg 参考流 | 过磅单、发票、废物联单、分析 |
+| `cp_direct_air_emissions` | `deodorisation_finishing` | 直接空气排放 | 烟气测试或连续监测 | 物质、浓度、干烟气流量、温度、压力、运行时间 | 认可的烟气方法或校准连续监测仪。浓度乘标准化烟气流量和运行时间 | kg 物质 | 法规测试或连续 | 报告期内代表性运行状态 | 排放口 | 每 1 kg 参考流 | 实验室报告、方法、检出限、校准 |
 
 ### 计算规则
 
@@ -596,6 +620,7 @@ sync_with: pcr.en-US.md
 | `calculation_rule_4` | 过程和场址质量平衡 | 质量平衡差等于投入加库存减少，减产品、共产品、废物、排放和库存增加；报告闭合率和经调查的残差 | 所有实测质量物流及库存变化 | 质量平衡残差和闭合率 | `mass-balance-identity` |
 | `calculation_rule_5` | 经济分配 | 共产品份额等于代表期内该共产品净销售价值除以全部分配输出的总净销售价值；价格基准须一致并报告质量敏感性 | 输出质量、净价格、期间 | 分配份额 | `iso-14044-2006` |
 | `calculation_rule_6` | 直接空气排放 | 排放质量等于实测浓度乘标准化干烟气流量和运行时间，并记录单位及低于检出限的处理 | 烟气浓度、气体流量、时间 | 每 kg 产品的 kg 物质 | `jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

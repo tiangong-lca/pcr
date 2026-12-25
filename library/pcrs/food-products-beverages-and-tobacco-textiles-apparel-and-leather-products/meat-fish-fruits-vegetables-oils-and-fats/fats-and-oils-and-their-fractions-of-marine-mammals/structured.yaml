@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product mass"
   how_well: "Meets the producer's declared product specification and destination-market requirements; species, source, product state, intended use, and regulatory chain are complete"
   how_long_or_cycle: "At factory-gate transfer for the declared batch; no service duration is assigned"
-  reference_flow_link: "The reference product output in product_finishing_storage is normalized to 1 kg net product"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: sb_scope_identity
@@ -63,7 +63,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Species-, geography-, acquisition-route-, and period-representative datasets for all material stages before the declared starting condition, with authorization and chain-of-custody metadata retained"
   disclosure: "Declare species, stock or population and geography, acquisition and material route, legal and ethical applicability, permits or other authorization references, custody transfers, processing route, product state, intended use, destination market, cut-offs, allocation choices, and data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Fats and oils and their fractions, of marine mammals"
     uuid: "e203a8c3-0e12-46f4-bef7-fb2bb53cc8a3"
@@ -164,13 +164,13 @@ process_inventory:
           name: "Species-declared marine-mammal source material or CPC 21526 oil/fraction; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each received lot separately. The record shall distinguish lipid-bearing material from recovered oil or fraction and shall link the physical lot to its complete regulatory chain and upstream dataset."
+          description: "Record each received lot separately. The record shall distinguish lipid-bearing material from recovered oil or fraction and shall link the physical lot to its complete regulatory chain and upstream dataset. Source basis — per production batch leading to the reference product."
           amount:
             expression: "measured gross and net received mass by lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production batch leading to the reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -182,13 +182,13 @@ process_inventory:
           name: "Mode-specific transport service; no Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Transport service / tkm or actual carrier activity unit"
-          description: "Record the actual origin, mode, distance, payload, temperature control, and trip allocation for transport from the upstream dataset gate to the first foreground gate."
+          description: "Record the actual origin, mode, distance, payload, temperature control, and trip allocation for transport from the upstream dataset gate to the first foreground gate. Source basis — per production batch leading to the reference product."
           amount:
             expression: "calculated from verified shipment mass and route distance or direct carrier record"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per production batch leading to the reference product"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -206,14 +206,14 @@ process_inventory:
           name: "Accepted species-declared source material or oil intermediate; no Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass released to the declared next operation after species, documentation, and physical acceptance checks."
+          description: "Record the measured mass released to the declared next operation after species, documentation, and physical acceptance checks. Source basis — per receipt lot."
           amount:
             expression: "measured accepted mass by lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per receipt lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_source_chain_and_receipt
@@ -225,14 +225,14 @@ process_inventory:
           name: "Destination-specific rejected material or waste; no Tiangong UUID selected"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected, quarantined, returned, destroyed, or diverted material separately with reason and final destination. Do not treat legally ineligible material as an accepted input."
+          description: "Record rejected, quarantined, returned, destroyed, or diverted material separately with reason and final destination. Do not treat legally ineligible material as an accepted input. Source basis — per receipt lot."
           amount:
             expression: "measured mass by disposition route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per receipt lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -249,14 +249,14 @@ process_inventory:
           name: "Accepted species-declared lipid-bearing material; no Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the accepted lot mass and its as-received basis at entry to the actual recovery operation."
+          description: "Record the accepted lot mass and its as-received basis at entry to the actual recovery operation. Source basis — per recovery batch."
           amount:
             expression: "measured feed mass by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per recovery batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -267,14 +267,14 @@ process_inventory:
           name: "Site-specific water and steam supply flows; no Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Volume, mass, or energy / measured meter unit"
-          description: "Record separately metered process water and steam that cross the process boundary; preserve their measured state and unit."
+          description: "Record separately metered process water and steam that cross the process boundary; preserve their measured state and unit. Source basis — per recovery batch."
           amount:
             expression: "metered use allocated to the recovery batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per recovery batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_steam
@@ -285,14 +285,14 @@ process_inventory:
           name: "Site- and carrier-specific energy supply flows; no Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Energy or mass / metered carrier unit"
-          description: "Record electricity, each fuel, and purchased heat separately. Do not infer recovery energy from another species, lot, or fish-oil process."
+          description: "Record electricity, each fuel, and purchased heat separately. Do not infer recovery energy from another species, lot, or fish-oil process. Source basis — per recovery batch."
           amount:
             expression: "metered or invoice-reconciled use allocated to the recovery batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per recovery batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_and_fuels
@@ -309,14 +309,14 @@ process_inventory:
           name: "Species-declared recovered marine-mammal oil intermediate; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the separated oil mass and declared state. This is an internal intermediate unless it proceeds directly to product finishing as the declared crude or rendered product."
+          description: "Record the separated oil mass and declared state. This is an internal intermediate unless it proceeds directly to product finishing as the declared crude or rendered product. Source basis — per recovery batch."
           amount:
             expression: "measured recovered oil mass by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per recovery batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -328,14 +328,14 @@ process_inventory:
           name: "Destination-specific residue, co-product, or waste; no Tiangong UUID selected"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record each residue or co-product separately by actual legal status and destination; a saleable output is not labelled as waste solely to avoid allocation."
+          description: "Record each residue or co-product separately by actual legal status and destination; a saleable output is not labelled as waste solely to avoid allocation. Source basis — per recovery batch."
           amount:
             expression: "measured mass by output and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per recovery batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -346,14 +346,14 @@ process_inventory:
           name: "Destination-specific wastewater flow; no Tiangong UUID selected"
           flow_type: "waste"
           property_unit: "Volume / m3, with measured pollutant loads retained separately"
-          description: "Record discharged or transferred wastewater volume and measured characteristics needed by the selected treatment dataset."
+          description: "Record discharged or transferred wastewater volume and measured characteristics needed by the selected treatment dataset. Source basis — per recovery batch or reconciled reporting period."
           amount:
             expression: "metered or mass-balance-derived discharge by batch or reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per recovery batch or reconciled reporting period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -365,14 +365,14 @@ process_inventory:
           name: "Pollutant-specific elementary flows selected during dataset construction; no UUID inferred"
           flow_type: "elementary"
           property_unit: "Mass / kg pollutant"
-          description: "Record only measured or permit-method-calculated emissions that cross the environment boundary; link captured streams to treatment rather than reporting them as direct emissions."
+          description: "Record only measured or permit-method-calculated emissions that cross the environment boundary; link captured streams to treatment rather than reporting them as direct emissions. Source basis — per reconciled production output."
           amount:
             expression: "measured or approved-method-calculated load by reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per reconciled production output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emissions_monitoring
@@ -387,14 +387,14 @@ process_inventory:
           name: "Species-declared recovered or purchased marine-mammal oil; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the species, source lots, state, and measured mass of each oil feed entering the declared refining sequence."
+          description: "Record the species, source lots, state, and measured mass of each oil feed entering the declared refining sequence. Source basis — per refining batch."
           amount:
             expression: "measured feed mass by refining batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per refining batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -405,14 +405,14 @@ process_inventory:
           name: "Actual site-specific utility and processing-aid flows; no UUID inferred"
           flow_type: "product"
           property_unit: "Mass, volume, or energy / measured unit"
-          description: "Record water, electricity, fuels, heat, filtration media, adsorbents, alkali, acids, and other aids separately when actually used; retain concentration and recovered or discarded fate."
+          description: "Record water, electricity, fuels, heat, filtration media, adsorbents, alkali, acids, and other aids separately when actually used; retain concentration and recovered or discarded fate. Source basis — per refining batch."
           amount:
             expression: "metered, weighed, or invoice-reconciled amount by refining batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per refining batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utilities_and_aids
@@ -429,14 +429,14 @@ process_inventory:
           name: "Species-declared refined marine-mammal oil intermediate; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record measured refined oil mass and the actual operations performed. Do not claim a uniform composition or quality level from the process label alone."
+          description: "Record measured refined oil mass and the actual operations performed. Do not claim a uniform composition or quality level from the process label alone. Source basis — per refining batch."
           amount:
             expression: "measured refined oil mass by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per refining batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -448,14 +448,14 @@ process_inventory:
           name: "Actual destination-specific refining residue or waste; no UUID inferred"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record soapstock, gums, spent media, distillates, sludge, or other actual outputs separately by measured mass and destination, without assuming that any named residue always occurs."
+          description: "Record soapstock, gums, spent media, distillates, sludge, or other actual outputs separately by measured mass and destination, without assuming that any named residue always occurs. Source basis — per refining batch."
           amount:
             expression: "measured mass by stream and destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per refining batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -466,14 +466,14 @@ process_inventory:
           name: "Destination-specific wastewater flow; no Tiangong UUID selected"
           flow_type: "waste"
           property_unit: "Volume / m3, with pollutant loads retained separately"
-          description: "Record actual discharge or transfer volume and measured characteristics; keep water reused internally out of the discharge total."
+          description: "Record actual discharge or transfer volume and measured characteristics; keep water reused internally out of the discharge total. Source basis — per refining batch or reporting period."
           amount:
             expression: "metered discharge by batch or reconciled reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per refining batch or reporting period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -485,14 +485,14 @@ process_inventory:
           name: "Pollutant-specific elementary flows selected during dataset construction; no UUID inferred"
           flow_type: "elementary"
           property_unit: "Mass / kg pollutant"
-          description: "Record pollutant-specific direct releases from the actual refining system using measured or approved calculation records."
+          description: "Record pollutant-specific direct releases from the actual refining system using measured or approved calculation records. Source basis — per reconciled refining output."
           amount:
             expression: "measured or approved-method-calculated load"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per reconciled refining output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emissions_monitoring
@@ -507,14 +507,14 @@ process_inventory:
           name: "Species-declared marine-mammal oil feed; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass, species, lot composition, and state of oil entering the actual physical fractionation operation."
+          description: "Record the measured mass, species, lot composition, and state of oil entering the actual physical fractionation operation. Source basis — per fractionation batch."
           amount:
             expression: "measured feed mass by fractionation batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per fractionation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -525,14 +525,14 @@ process_inventory:
           name: "Actual site-specific energy and auxiliary flows; no UUID inferred"
           flow_type: "product"
           property_unit: "Mass or energy / measured unit"
-          description: "Record electricity, heat, cooling, refrigerant make-up, and filtration or separation aids separately for the actual technology."
+          description: "Record electricity, heat, cooling, refrigerant make-up, and filtration or separation aids separately for the actual technology. Source basis — per fractionation batch."
           amount:
             expression: "metered or weighed amount by fractionation batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per fractionation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utilities_and_aids
@@ -549,14 +549,14 @@ process_inventory:
           name: "Declared target fraction of species-declared marine-mammal oil; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass and declared cut or specification of the fraction that proceeds to product finishing."
+          description: "Record the measured mass and declared cut or specification of the fraction that proceeds to product finishing. Source basis — per fractionation batch."
           amount:
             expression: "measured target-fraction mass by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per fractionation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -567,14 +567,14 @@ process_inventory:
           name: "Declared co-fraction of species-declared marine-mammal oil; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every other marketable fraction separately by measured mass, specification, and destination."
+          description: "Record every other marketable fraction separately by measured mass, specification, and destination. Source basis — per fractionation batch."
           amount:
             expression: "measured mass for each co-fraction by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per fractionation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -586,14 +586,14 @@ process_inventory:
           name: "Actual destination-specific fractionation waste; no UUID inferred"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record only actual off-specification material, unrecovered holdup removed from the system, and spent media, each with measured mass and destination."
+          description: "Record only actual off-specification material, unrecovered holdup removed from the system, and spent media, each with measured mass and destination. Source basis — per fractionation batch."
           amount:
             expression: "measured mass by stream and destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per fractionation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -605,14 +605,14 @@ process_inventory:
           name: "Substance-specific elementary flows selected during dataset construction; no UUID inferred"
           flow_type: "elementary"
           property_unit: "Mass / kg substance"
-          description: "Record actual refrigerant losses and other direct releases using equipment service records or approved monitoring methods."
+          description: "Record actual refrigerant losses and other direct releases using equipment service records or approved monitoring methods. Source basis — per reconciled fractionation output."
           amount:
             expression: "measured or service-record-calculated loss"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per reconciled fractionation output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_emissions_monitoring
@@ -627,14 +627,14 @@ process_inventory:
           name: "Declared species-specific crude, rendered, refined, or fractionated marine-mammal oil; no additional Tiangong UUID selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass and product state transferred from the last applicable production operation."
+          description: "Record the measured mass and product state transferred from the last applicable production operation. Source basis — per finished-product batch."
           amount:
             expression: "measured transfer mass by product batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per finished-product batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_mass_balance
@@ -651,7 +651,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per shipped reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -663,13 +663,13 @@ process_inventory:
           name: "Site- and carrier-specific energy supply flows; no UUID inferred"
           flow_type: "product"
           property_unit: "Energy or mass / metered carrier unit"
-          description: "Record electricity, heat, cooling, and other energy used for finishing, maintaining the declared storage condition, and transfer."
+          description: "Record electricity, heat, cooling, and other energy used for finishing, maintaining the declared storage condition, and transfer. Source basis — per shipped reference product."
           amount:
             expression: "metered use allocated by measured operating driver and storage time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per shipped reference product"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -689,13 +689,13 @@ process_inventory:
           flow_ref:
             uuid: "e203a8c3-0e12-46f4-bef7-fb2bb53cc8a3"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the net transferred mass of the fully qualified product. The dataset shall carry all reference-flow qualifiers and shall not imply certification or legal approval from the Tiangong UUID."
+          description: "Record the net transferred mass of the fully qualified product. The dataset shall carry all reference-flow qualifiers and shall not imply certification or legal approval from the Tiangong UUID. Output measurement — fixed normalization to 1 kg net reference product from measured batch output."
           amount:
-            expression: "fixed normalization to 1 kg net reference product from measured batch output"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net reference product at factory-gate transfer"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -708,14 +708,14 @@ process_inventory:
           name: "Destination-specific product or packaging waste; no UUID inferred"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record off-specification oil, clean-out material, spills recovered as waste, and packaging waste separately with actual treatment or recovery destination."
+          description: "Record off-specification oil, clean-out material, spills recovered as waste, and packaging waste separately with actual treatment or recovery destination. Source basis — per finished-product batch."
           amount:
             expression: "measured mass by stream and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per finished-product batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -758,96 +758,96 @@ dataset_production:
       flow_role: "source identity, legal and ethical applicability, custody, received and accepted mass, and transport"
       record_type: "permits and authorizations; species record; stock/population and geography; acquisition route; custody documents; inspection and weigh records; shipment route"
       raw_fields: "lot_id; common_name; scientific_name; stock_population; origin_geography; acquisition_route; jurisdictions; permit_or_authorization_ids; validity_dates; custody_parties_and_dates; intended_use; destination_market; gross_mass; tare_mass; accepted_mass; rejection_mass; origin; mode; distance; payload"
-      collection_method: "verify documents against lot identity and validity; retain copies or durable references; use calibrated receiving scale and carrier records"
+      collection_method: "verify documents against lot identity and validity; retain copies or durable references; use calibrated receiving scale and carrier records. no aggregation across species or incompatible authorization routes; mass-weight only compatible lots"
       unit: "kg; km; tkm"
       frequency: "every lot and shipment"
       temporal_coverage: "all lots represented by the dataset"
       site_scope: "every supplying route and receiving site"
-      aggregation_rule: "no aggregation across species or incompatible authorization routes; mass-weight only compatible lots"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "authorization validity check; custody reconciliation; scale calibration; shipment evidence; exception log"
     - protocol_id: cp_batch_mass_balance
       process_id: "all_production_processes"
       flow_role: "feed, intermediate, product, co-product, residue, retained stock, and loss mass"
       record_type: "scale tickets; tank gauges; calibrated meters; batch sheets; inventory movements"
       raw_fields: "batch_id; lot_ids; opening_stock; each_input_mass; each_output_mass; closing_stock; moisture_or_basis; measurement_time; instrument_id"
-      collection_method: "measure each transfer on a consistent declared basis and reconcile the batch"
+      collection_method: "measure each transfer on a consistent declared basis and reconcile the batch. normalize only after batch reconciliation; aggregate mass-weighted by qualified product output"
       unit: "kg"
       frequency: "every batch; stock reconciliation at least per reporting period"
       temporal_coverage: "all production batches represented"
       site_scope: "every foreground site and applicable unit process"
-      aggregation_rule: "normalize only after batch reconciliation; aggregate mass-weighted by qualified product output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; signed batch sheet; reconciliation residual and investigation"
     - protocol_id: cp_water_and_steam
       process_id: "primary_oil_recovery"
       flow_role: "water and steam"
       record_type: "meters; condensate records; utility logs"
       raw_fields: "meter_id; opening_reading; closing_reading; water_source; steam_mass_or_energy; batch_or_period; allocation_driver"
-      collection_method: "direct metering preferred; otherwise reconcile a submetered period using documented operating drivers"
+      collection_method: "direct metering preferred; otherwise reconcile a submetered period using documented operating drivers. allocate only to operations using the utility and normalize to reconciled output"
       unit: "m3; kg; MJ"
       frequency: "each batch or shortest representative metered period"
       temporal_coverage: "representative operating periods including cleaning"
       site_scope: "each site and relevant operation"
-      aggregation_rule: "allocate only to operations using the utility and normalize to reconciled output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; reading logs; allocation calculation"
     - protocol_id: cp_energy_and_fuels
       process_id: "all_production_processes"
       flow_role: "electricity, fuel, purchased heat, and cooling"
       record_type: "submeters; fuel issue records; invoices; equipment logs"
       raw_fields: "carrier; quantity; unit; meter_or_invoice_id; batch_or_period; operating_driver; allocation_factor"
-      collection_method: "meter by carrier and operation where practicable; reconcile invoices to site totals"
+      collection_method: "meter by carrier and operation where practicable; reconcile invoices to site totals. keep carriers separate; allocate shared energy using measured operating drivers"
       unit: "kWh; MJ; kg; m3"
       frequency: "each batch or monthly with operational reconciliation"
       temporal_coverage: "representative operating and seasonal periods"
       site_scope: "each site and technology"
-      aggregation_rule: "keep carriers separate; allocate shared energy using measured operating drivers"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; calculation record"
     - protocol_id: cp_utilities_and_aids
       process_id: "oil_refining_physical_fractionation"
       flow_role: "water, energy, cooling, processing aids, filtration media, and refrigerant make-up"
       record_type: "issue records; recipes; weigh records; meters; maintenance logs"
       raw_fields: "material_or_carrier; concentration; quantity; unit; batch_id; recovered_quantity; disposal_route"
-      collection_method: "weigh, meter, or reconcile issued quantity to batch and retained stock"
+      collection_method: "weigh, meter, or reconcile issued quantity to batch and retained stock. report each aid and carrier separately; subtract documented returned unused stock only"
       unit: "kg; m3; kWh; MJ"
       frequency: "every batch or issue"
       temporal_coverage: "all applicable batches"
       site_scope: "each site and technology"
-      aggregation_rule: "report each aid and carrier separately; subtract documented returned unused stock only"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated instrument; issue and return records; batch sign-off"
     - protocol_id: cp_waste_and_discharge
       process_id: "all_production_processes"
       flow_role: "rejected material, residues, co-products, solid waste, and wastewater"
       record_type: "weigh records; manifests; invoices; tank or flow meters; laboratory results"
       raw_fields: "stream_id; legal_status; mass_or_volume; destination; treatment; sale_or_transfer_value_if_applicable; flow; pH; temperature; relevant_pollutant_concentrations"
-      collection_method: "measure each material stream and discharge; characterize wastewater for the selected treatment or emission model"
+      collection_method: "measure each material stream and discharge; characterize wastewater for the selected treatment or emission model. keep streams and destinations separate; calculate loads from matched flow and concentration records"
       unit: "kg; m3; kg pollutant"
       frequency: "every batch or shipment; wastewater by monitoring plan"
       temporal_coverage: "all represented production and discharge periods"
       site_scope: "each site and discharge or transfer point"
-      aggregation_rule: "keep streams and destinations separate; calculate loads from matched flow and concentration records"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale or meter calibration; transfer manifest; laboratory QA; destination evidence"
     - protocol_id: cp_emissions_monitoring
       process_id: "all_production_processes"
       flow_role: "direct air and water emissions and refrigerant loss"
       record_type: "stack or discharge monitoring; permit calculations; leak and service records"
       raw_fields: "substance; source; concentration; flow; duration; direct_mass; method; detection_limit; service_addition; recovered_refrigerant; period"
-      collection_method: "use applicable approved monitoring or mass-balance method and distinguish captured from directly released streams"
+      collection_method: "use applicable approved monitoring or mass-balance method and distinguish captured from directly released streams. calculate load from matched measurements; normalize to reconciled product output"
       unit: "kg substance; concentration and flow units"
       frequency: "at permit or method frequency and after material process changes"
       temporal_coverage: "all operating periods represented"
       site_scope: "source-specific before justified aggregation"
-      aggregation_rule: "calculate load from matched measurements; normalize to reconciled product output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "method reference; calibration; laboratory QA; maintenance and exception records"
     - protocol_id: cp_packaging_and_storage
       process_id: "product_finishing_storage"
       flow_role: "packaging, storage duration, product transfer, and allocated storage energy"
       record_type: "bill of materials; packaging issue records; warehouse logs; energy meters; dispatch weights"
       raw_fields: "packaging_material; quantity; unit; batch_id; storage_condition; entry_time; dispatch_time; storage_energy; allocation_driver; net_product_mass"
-      collection_method: "reconcile issued packaging and storage records to dispatched batches; meter or allocate storage energy by documented driver"
+      collection_method: "reconcile issued packaging and storage records to dispatched batches; meter or allocate storage energy by documented driver. exclude packaging from reference mass; allocate storage energy by occupied capacity and duration or a better measured driver"
       unit: "kg; item; day; kWh; MJ"
       frequency: "every dispatch batch; energy monthly or shorter"
       temporal_coverage: "all stored and shipped product represented"
       site_scope: "each warehouse and delivered form"
-      aggregation_rule: "exclude packaging from reference mass; allocate storage energy by occupied capacity and duration or a better measured driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "bill-of-material check; stock reconciliation; meter and dispatch records"
   calculation_rules:
     - id: calc_net_received_mass
@@ -916,6 +916,15 @@ dataset_production:
         - foreground_amount
         - qualified_reference_product_mass
       output: "inventory amount per 1 kg reference product"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dqr_identity_chain
@@ -1029,19 +1038,19 @@ data_sources:
     used_for: "Scope limitation only: primary animal by-product production such as rendering and fat melting is not addressed; do not apply FDM BAT-AELs or environmental performance values to this PCR"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:7316fe7506b8616185cb468cf466d38a54b1fcc8b666fef74e13e3113bbf2580"
+  source_sha256: "sha256:d03254461bd39ea97694ae3f1322f0142cf03a33b756f6c23bd614ad8588dc5a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6937"
+    - unit_id: "normative_6974"
       family: "system_boundary"
       span:
         start:
-          offset: 6937
-          line: 65
+          offset: 6974
+          line: 67
           column: 1
         end:
-          offset: 10503
-          line: 89
+          offset: 10540
+          line: 91
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_scope_identity` | product-category selection | Include only products within CPC 3.0 subclass 21526 and keep fish oils, other animal fats, and chemically modified animal fats outside this PCR. | `unsd-cpc-3-exp-notes-2025` |\n| `sb_regulatory_chain` | every source lot and destination market | Identify species, source population or stock and geography, acquisition route, applicable jurisdiction, authorization documents, chain-of-custody transfers, processing eligibility, intended use, and destination-market status; reject conformance when this chain is incomplete or inapplicable. |  |\n| `sb_upstream_acquisition` | source-material acquisition before the first foreground gate | Link harvest, collection, landing, carcass handling, by-product generation, and transport to specific upstream datasets when they occur outside the foreground boundary; disclose excluded stages and do not treat legal or ethical screening as a substitute for their environmental inventory. | `eu-pef-2021` |\n| `sb_foreground_route` | processing under the operator's control | Include all actually performed receipt, preparation, oil recovery, separation, refining, physical fractionation, finishing, storage, treatment, and on-site utility operations through factory-gate transfer. | `eu-pef-2021` |\n| `sb_same_category_input` | purchased marine-mammal oil or fraction entering foreground processing | Keep the same-category input as an explicit product flow with its own upstream dataset and qualifiers; do not recursively re-create its upstream production inside the receiving process. |  |\n| `sb_cxs_fish_oil_exclusion` | product specification and validation | Do not apply CXS 329-2017 fish-oil identities, composition ranges, or processing assumptions to marine-mammal fats or oils. | `codex-cxs-329-2017` |\n| `sb_named_animal_fat_limit` | product specification and validation | Do not use CXS 211-1999 as a marine-mammal composition, identity, or process specification. | `codex-cxs-211-1999` |\n| `sb_fdm_bat_scope_limit` | technology and emission claims | Do not present EU FDM BAT as a product-specific BAT basis for primary rendering or fat melting; its stated scope excludes primary products from animal by-products such as rendering and fat melting. | `eu-fdm-bat-2019` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Legally eligible, species-declared lipid-bearing material or same-category oil/fraction at the first foreground-controlled receiving point |\n| starting_condition_role | Separates upstream acquisition and transport datasets from foreground processing while preserving the regulatory and physical chain |\n| product_classification_scope | CPC 3.0 subclass 21526 only |\n| recursive_input_rule | Record a purchased CPC 21526 input explicitly and link its upstream dataset; never replace it with an internally generated loop or an unqualified generic animal/fish oil proxy |\n| upstream_dataset_requirement | Species-, geography-, acquisition-route-, and period-representative datasets for all material stages before the declared starting condition, with authorization and chain-of-custody metadata retained |\n| disclosure | Declare species, stock or population and geography, acquisition and material route, legal and ethical applicability, permits or other authorization references, custody transfers, processing route, product state, intended use, destination market, cut-offs, allocation choices, and data gaps |\n\n"
       headings:
@@ -1060,12 +1069,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6937
-              line: 65
+              offset: 6974
+              line: 67
               column: 1
             end:
-              offset: 6958
-              line: 65
+              offset: 6995
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1080,16 +1089,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33398"
+    - unit_id: "normative_34495"
       family: "allocation"
       span:
         start:
-          offset: 33398
-          line: 561
+          offset: 34495
+          line: 617
           column: 1
         end:
-          offset: 35308
-          line: 572
+          offset: 36405
+          line: 628
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | species, source lots, routes, and separately metered operations | Prefer subdivision and direct assignment; do not pool species, legal source routes, or product states when records permit separate modelling. | `eu-pef-2021` |\n| `allocation_internal_transfers` | intermediate oil transferred between foreground processes | Carry measured intermediate mass and directly attributable utilities forward without creating an artificial co-product credit or recursive same-category input. |  |\n| `allocation_marketable_outputs` | oil, physical fractions, and other marketable outputs | Identify each independently usable output and assign directly measured operations first; if shared burdens remain, select a physical relationship that reflects the process, or use economic allocation when no defensible physical relationship exists, and disclose the method and rationale. | `eu-pef-2021` |\n| `allocation_fractionation` | target and co-fractions | Do not assume equal composition, value, or yield; use measured fraction masses and product-specific records, disclose shared-burden allocation, and test a materially plausible alternative allocation basis. |  |\n| `allocation_residue_status` | residues, recovered materials, and wastes | Determine product, co-product, residue, or waste status from actual legal status, use, and destination; do not relabel a marketable output as waste to avoid allocation, and do not credit recovery without a documented substitution or end-of-waste model. |  |\n| `allocation_upstream_source` | source material arising with other activities or products | Use the upstream dataset's reviewed multifunctionality treatment and disclose it; do not assign zero upstream burden merely because the material is called a by-product. | `eu-pef-2021` |\n\n"
       headings:
@@ -1108,12 +1117,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33398
-              line: 561
+              offset: 34495
+              line: 617
               column: 1
             end:
-              offset: 33438
-              line: 561
+              offset: 34535
+              line: 617
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1128,16 +1137,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47151"
+    - unit_id: "normative_48987"
       family: "validation"
       span:
         start:
-          offset: 47151
-          line: 612
+          offset: 48987
+          line: 669
           column: 1
         end:
-          offset: 49903
-          line: 627
+          offset: 51739
+          line: 684
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Confirm product flow UUID `e203a8c3-0e12-46f4-bef7-fb2bb53cc8a3`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, reference unit kg, and normalization to 1 kg net product. |  |\n| `val_product_scope` | product identity | Confirm CPC 21526 scope, declared marine-mammal species and product state, and exclusion of fish oil, other animal fat, unidentified blends, and chemically modified products outside the subclass. | `unsd-cpc-3-exp-notes-2025` |\n| `val_regulatory_chain` | every represented lot | Fail conformance if species, source geography and population or stock, acquisition route, applicable jurisdictions, authorization validity, custody transfers, processing eligibility, intended use, or destination-market status is missing, inconsistent, expired, or inapplicable. |  |\n| `val_route_completeness` | process map | Include every operation actually performed and exclude only genuinely absent conditional processes; link all upstream acquisition and transport outside the foreground gate to qualified datasets. | `eu-pef-2021` |\n| `val_mass_balance` | every batch and aggregation | Check consistent measurement basis and reconciliation of inputs, outputs, co-products, residues, retained stock, and loss; investigate and disclose material residuals. |  |\n| `val_inventory_completeness` | each included process | Verify collected values or explicit not-applicable declarations for water, energy carriers, aids, outputs, wastes, wastewater, direct emissions, packaging, and storage relevant to the actual route. |  |\n| `val_allocation` | multifunctional processes | Verify subdivision and direct assignment were attempted first, every marketable output is identified, the remaining allocation relationship and rationale are disclosed, and a materially plausible alternative is tested. | `eu-pef-2021` |\n| `val_standard_non_transfer` | standard use | Reject any use of CXS 329 fish-oil values or CXS 211 named-animal-fat values as marine-mammal composition, identity, process, or numerical defaults. | `codex-cxs-329-2017`; `codex-cxs-211-1999` |\n| `val_bat_claim` | BAT or regulatory claim | Reject a claim that EU FDM BAT provides product-specific BAT for primary rendering or fat melting; record the actually applicable jurisdictional requirement separately. | `eu-fdm-bat-2019` |\n| `val_data_quality` | publication candidate | Verify temporal, technological, geographical, species, route, and product-state representativeness; list data gaps and proxy use; do not publish a reasoned estimate as a measured foreground value. | `eu-pef-2021` |\n\n"
       headings:
@@ -1156,12 +1165,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47151
-              line: 612
+              offset: 48987
+              line: 669
               column: 1
             end:
-              offset: 47173
-              line: 612
+              offset: 49009
+              line: 669
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1180,363 +1189,363 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_scope_identity"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 7031
-          line: 69
+          offset: 7068
+          line: 71
           column: 1
         end:
-          offset: 7260
-          line: 69
+          offset: 7297
+          line: 71
           column: 230
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_regulatory_chain"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 7261
-          line: 70
+          offset: 7298
+          line: 72
           column: 1
         end:
-          offset: 7625
-          line: 70
+          offset: 7662
+          line: 72
           column: 365
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_upstream_acquisition"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 7626
-          line: 71
+          offset: 7663
+          line: 73
           column: 1
         end:
-          offset: 8025
-          line: 71
+          offset: 8062
+          line: 73
           column: 400
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_foreground_route"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 8026
-          line: 72
+          offset: 8063
+          line: 74
           column: 1
         end:
-          offset: 8317
-          line: 72
+          offset: 8354
+          line: 74
           column: 292
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_same_category_input"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 8318
-          line: 73
+          offset: 8355
+          line: 75
           column: 1
         end:
-          offset: 8610
-          line: 73
+          offset: 8647
+          line: 75
           column: 293
     - pointer: "/system_boundary/rules/5"
       rule_id: "sb_cxs_fish_oil_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 8611
-          line: 74
+          offset: 8648
+          line: 76
           column: 1
         end:
-          offset: 8830
-          line: 74
+          offset: 8867
+          line: 76
           column: 220
     - pointer: "/system_boundary/rules/6"
       rule_id: "sb_named_animal_fat_limit"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 8831
-          line: 75
+          offset: 8868
+          line: 77
           column: 1
         end:
-          offset: 9018
-          line: 75
+          offset: 9055
+          line: 77
           column: 188
     - pointer: "/system_boundary/rules/7"
       rule_id: "sb_fdm_bat_scope_limit"
       identity_kind: "explicit"
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 9019
-          line: 76
+          offset: 9056
+          line: 78
           column: 1
         end:
-          offset: 9300
-          line: 76
+          offset: 9337
+          line: 78
           column: 282
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_33398"
+      unit_id: "normative_34495"
       source_span:
         start:
-          offset: 33511
-          line: 565
+          offset: 34608
+          line: 621
           column: 1
         end:
-          offset: 33765
-          line: 565
+          offset: 34862
+          line: 621
           column: 255
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_33398"
+      unit_id: "normative_34495"
       source_span:
         start:
-          offset: 33766
-          line: 566
+          offset: 34863
+          line: 622
           column: 1
         end:
-          offset: 34026
-          line: 566
+          offset: 35123
+          line: 622
           column: 261
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_marketable_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_33398"
+      unit_id: "normative_34495"
       source_span:
         start:
-          offset: 34027
-          line: 567
+          offset: 35124
+          line: 623
           column: 1
         end:
-          offset: 34424
-          line: 567
+          offset: 35521
+          line: 623
           column: 398
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_fractionation"
       identity_kind: "explicit"
-      unit_id: "normative_33398"
+      unit_id: "normative_34495"
       source_span:
         start:
-          offset: 34425
-          line: 568
+          offset: 35522
+          line: 624
           column: 1
         end:
-          offset: 34692
-          line: 568
+          offset: 35789
+          line: 624
           column: 268
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_33398"
+      unit_id: "normative_34495"
       source_span:
         start:
-          offset: 34693
-          line: 569
+          offset: 35790
+          line: 625
           column: 1
         end:
-          offset: 35026
-          line: 569
+          offset: 36123
+          line: 625
           column: 334
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_upstream_source"
       identity_kind: "explicit"
-      unit_id: "normative_33398"
+      unit_id: "normative_34495"
       source_span:
         start:
-          offset: 35027
-          line: 570
+          offset: 36124
+          line: 626
           column: 1
         end:
-          offset: 35306
-          line: 570
+          offset: 36403
+          line: 626
           column: 280
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 47246
-          line: 616
+          offset: 49082
+          line: 673
           column: 1
         end:
-          offset: 47526
-          line: 616
+          offset: 49362
+          line: 673
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "val_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 47527
-          line: 617
+          offset: 49363
+          line: 674
           column: 1
         end:
-          offset: 47797
-          line: 617
+          offset: 49633
+          line: 674
           column: 271
     - pointer: "/validation_rules/2"
       rule_id: "val_regulatory_chain"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 47798
-          line: 618
+          offset: 49634
+          line: 675
           column: 1
         end:
-          offset: 48131
-          line: 618
+          offset: 49967
+          line: 675
           column: 334
     - pointer: "/validation_rules/3"
       rule_id: "val_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 48132
-          line: 619
+          offset: 49968
+          line: 676
           column: 1
         end:
-          offset: 48387
-          line: 619
+          offset: 50223
+          line: 676
           column: 256
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 48388
-          line: 620
+          offset: 50224
+          line: 677
           column: 1
         end:
-          offset: 48613
-          line: 620
+          offset: 50449
+          line: 677
           column: 226
     - pointer: "/validation_rules/5"
       rule_id: "val_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 48614
-          line: 621
+          offset: 50450
+          line: 678
           column: 1
         end:
-          offset: 48873
-          line: 621
+          offset: 50709
+          line: 678
           column: 260
     - pointer: "/validation_rules/6"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 48874
-          line: 622
+          offset: 50710
+          line: 679
           column: 1
         end:
-          offset: 49159
-          line: 622
+          offset: 50995
+          line: 679
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "val_standard_non_transfer"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 49160
-          line: 623
+          offset: 50996
+          line: 680
           column: 1
         end:
-          offset: 49402
-          line: 623
+          offset: 51238
+          line: 680
           column: 243
     - pointer: "/validation_rules/8"
       rule_id: "val_bat_claim"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 49403
-          line: 624
+          offset: 51239
+          line: 681
           column: 1
         end:
-          offset: 49639
-          line: 624
+          offset: 51475
+          line: 681
           column: 237
     - pointer: "/validation_rules/9"
       rule_id: "val_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 49640
-          line: 625
+          offset: 51476
+          line: 682
           column: 1
         end:
-          offset: 49901
-          line: 625
+          offset: 51737
+          line: 682
           column: 262
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 6937
-          line: 65
+          offset: 6974
+          line: 67
           column: 1
         end:
-          offset: 6958
-          line: 65
+          offset: 6995
+          line: 67
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6937"
+      unit_id: "normative_6974"
       source_span:
         start:
-          offset: 9328
-          line: 80
+          offset: 9365
+          line: 82
           column: 1
         end:
-          offset: 10501
-          line: 87
+          offset: 10538
+          line: 89
           column: 307
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33398"
+      unit_id: "normative_34495"
       source_span:
         start:
-          offset: 33398
-          line: 561
+          offset: 34495
+          line: 617
           column: 1
         end:
-          offset: 33438
-          line: 561
+          offset: 34535
+          line: 617
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47151"
+      unit_id: "normative_48987"
       source_span:
         start:
-          offset: 47151
-          line: 612
+          offset: 48987
+          line: 669
           column: 1
         end:
-          offset: 47173
-          line: 612
+          offset: 49009
+          line: 669
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1545,5 +1554,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:7316fe7506b8616185cb468cf466d38a54b1fcc8b666fef74e13e3113bbf2580"
-  generated_content_sha256: "sha256:a821a92256285fc90a00da735283f1c557def33bf54261b412ae04a0b7019cf8"
+    sha256: "sha256:d03254461bd39ea97694ae3f1322f0142cf03a33b756f6c23bd614ad8588dc5a"
+  generated_content_sha256: "sha256:d5381b21bb2b0e4191f8fa37325d4805670a602bba76825d9c32df9b3746a160"

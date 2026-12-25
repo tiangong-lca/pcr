@@ -37,7 +37,7 @@ Pig iron is distinguished from steel and other ferro-alloys by its iron-carbon c
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Pig iron or spiegeleisen in pigs, blocks, or other primary forms |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,12 +99,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record lump iron ore charged to the furnace when it is used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Lump iron ore
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -114,12 +116,14 @@ Record lump iron ore charged to the furnace when it is used.
 
 Record iron ore sinter charged to the furnace when it is used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Iron ore sinter
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -129,12 +133,14 @@ Record iron ore sinter charged to the furnace when it is used.
 
 Record iron ore pellets charged to the furnace when they are used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Iron ore pellets
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -144,12 +150,14 @@ Record iron ore pellets charged to the furnace when they are used.
 
 Record manganese ore only for a declared spiegeleisen campaign in which it crosses the furnace boundary.
 
+Source basis — per 1,000 kg accepted solid spiegeleisen product.
+
 - Selected flow: Manganese ore
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged for the spiegeleisen campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted solid spiegeleisen product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -159,12 +167,14 @@ Record manganese ore only for a declared spiegeleisen campaign in which it cross
 
 Record metallurgical coke charged as reductant and structural burden.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Metallurgical coke
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -174,12 +184,14 @@ Record metallurgical coke charged as reductant and structural burden.
 
 Record pulverized coal injected at the tuyeres when this fuel-substitution route operates.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Pulverized coal
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or weighed mass injected during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -189,12 +201,14 @@ Record pulverized coal injected at the tuyeres when this fuel-substitution route
 
 Record natural gas crossing the furnace or hot-stove boundary when used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / Nm3
 - Amount rule: Metered normal volume at the declared reference condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_gases`
@@ -204,12 +218,14 @@ Record natural gas crossing the furnace or hot-stove boundary when used.
 
 Record heavy fuel oil injected at the tuyeres when used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Heavy fuel oil
 - Flow property / unit: Mass / kg
 - Amount rule: Metered mass consumed during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -219,12 +235,14 @@ Record heavy fuel oil injected at the tuyeres when used.
 
 Record limestone charged to control slag chemistry when used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Limestone
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -234,12 +252,14 @@ Record limestone charged to control slag chemistry when used.
 
 Record dolomite charged to control slag chemistry when used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Dolomite
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -249,12 +269,14 @@ Record dolomite charged to control slag chemistry when used.
 
 Record olivine charged to control slag chemistry when used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Olivine
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass charged during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -264,12 +286,14 @@ Record olivine charged to control slag chemistry when used.
 
 Record oxygen supplied for blast enrichment or injection when used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / Nm3
 - Amount rule: Metered oxygen normal volume supplied during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -279,12 +303,14 @@ Record oxygen supplied for blast enrichment or injection when used.
 
 Record net electricity consumed by burden handling, furnace auxiliaries, cast-house equipment, and attributable hot-blast systems.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered net electricity consumed by the process, converted from kWh to MJ at exactly 3.6 MJ/kWh
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_electricity`
@@ -294,12 +320,14 @@ Record net electricity consumed by burden handling, furnace auxiliaries, cast-ho
 
 Record fresh makeup water entering furnace cooling and cast-house water systems; do not count internal recirculation as a new input.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered boundary withdrawal less documented return to the supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_water`
@@ -309,12 +337,14 @@ Record fresh makeup water entering furnace cooling and cast-house water systems;
 
 Record the net consumption of alumina-carbon refractory lining attributable to the furnace and cast house.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Alumina-carbon refractory
 - Flow property / unit: Mass / kg
 - Amount rule: Installed mass minus recovered reusable stock, apportioned over product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_materials`
@@ -324,12 +354,14 @@ Record the net consumption of alumina-carbon refractory lining attributable to t
 
 Record heat-resistant clay injected to close the taphole.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Blast-furnace taphole clay
 - Flow property / unit: Mass / kg
 - Amount rule: Measured issued mass less returned unused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials`
@@ -347,12 +379,14 @@ Record heat-resistant clay injected to close the taphole.
 
 Record hot metal tapped and transferred to primary-form casting as an internal product flow.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Molten pig iron or spiegeleisen
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balanced hot-metal output transferred to casting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_outputs`
@@ -362,12 +396,14 @@ Record hot metal tapped and transferred to primary-form casting as an internal p
 
 Record untreated top gas transferred to gas cleaning as an internal product flow.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Raw blast-furnace top gas
 - Flow property / unit: Volume / Nm3
 - Amount rule: Metered normal volume transferred to gas cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_gases`
@@ -377,12 +413,14 @@ Record untreated top gas transferred to gas cleaning as an internal product flow
 
 Record molten slag separated from hot metal and transferred to treatment, sale preparation, or disposal.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Molten blast-furnace slag
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balanced slag output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_outputs`
@@ -394,12 +432,14 @@ Record molten slag separated from hot metal and transferred to treatment, sale p
 
 Record dust captured from tapping and runner operations as one collected waste stream.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Cast-house collected dust
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass removed from collection equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_wastes`
@@ -411,12 +451,14 @@ Record dust captured from tapping and runner operations as one collected waste s
 
 Record direct carbon dioxide released by the furnace and attributable hot-blast combustion.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Validated monitored or carbon-balance mass emitted
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_air_emissions`
@@ -426,12 +468,14 @@ Record direct carbon dioxide released by the furnace and attributable hot-blast 
 
 Record direct carbon monoxide released through stacks and measured process vents.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Carbon monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Validated concentration-flow-time mass emitted
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_air_emissions`
@@ -441,12 +485,14 @@ Record direct carbon monoxide released through stacks and measured process vents
 
 Record direct sulfur dioxide released through furnace, stove, and cast-house exhausts.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Validated concentration-flow-time mass emitted
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_air_emissions`
@@ -456,12 +502,14 @@ Record direct sulfur dioxide released through furnace, stove, and cast-house exh
 
 Record nitrogen monoxide separately when speciation is measured or calculated.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Validated speciated concentration-flow-time mass emitted
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_air_emissions`
@@ -471,12 +519,14 @@ Record nitrogen monoxide separately when speciation is measured or calculated.
 
 Record nitrogen dioxide separately when speciation is measured or calculated.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Validated speciated concentration-flow-time mass emitted
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_air_emissions`
@@ -486,12 +536,14 @@ Record nitrogen dioxide separately when speciation is measured or calculated.
 
 Record direct PM10 mass after abatement and from quantified fugitive capture points.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Particulate matter, ≤10 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Validated concentration-flow-time mass emitted
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_air_emissions`
@@ -507,12 +559,14 @@ Record direct PM10 mass after abatement and from quantified fugitive capture poi
 
 Record the internal hot-metal input received from the cast house.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Molten pig iron or spiegeleisen
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balanced hot metal received by casting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cast_materials`
@@ -522,12 +576,14 @@ Record the internal hot-metal input received from the cast house.
 
 Record net electricity consumed by casting, conveying, and product handling.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered net electricity consumed by the process, converted from kWh to MJ at exactly 3.6 MJ/kWh
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_electricity`
@@ -537,12 +593,14 @@ Record net electricity consumed by casting, conveying, and product handling.
 
 Record fresh makeup water entering the casting and cooling system; do not count recirculated water as a new input.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered boundary makeup volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_water`
@@ -560,12 +618,14 @@ Record fresh makeup water entering the casting and cooling system; do not count 
 
 Record accepted pig iron or spiegeleisen after solidification and final quality release.
 
+Output measurement — Weighed accepted product released at the steelworks gate. Source basis — 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Pig iron or spiegeleisen in pigs, blocks, or other primary forms
 - Flow property / unit: Mass / kg
-- Amount rule: Weighed accepted product released at the steelworks gate
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_product_output`
@@ -577,12 +637,14 @@ Record accepted pig iron or spiegeleisen after solidification and final quality 
 
 Record solid casting pieces rejected from the declared product output before any internal remelting or external dispatch.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Rejected pig-iron or spiegeleisen casting pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed rejected mass leaving the accepted-product stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cast_materials`
@@ -600,12 +662,14 @@ Record solid casting pieces rejected from the declared product output before any
 
 Record untreated blast-furnace top gas entering the cleaning train.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Raw blast-furnace top gas
 - Flow property / unit: Volume / Nm3
 - Amount rule: Metered normal volume entering gas cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_cleaning_gases`
@@ -615,12 +679,14 @@ Record untreated blast-furnace top gas entering the cleaning train.
 
 Record net electricity consumed by dust catchers, scrubbers, precipitators, pumps, and fans.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered net electricity consumed by gas cleaning, converted from kWh to MJ at exactly 3.6 MJ/kWh
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_cleaning_electricity`
@@ -630,12 +696,14 @@ Record net electricity consumed by dust catchers, scrubbers, precipitators, pump
 
 Record fresh makeup water only when wet gas cleaning is used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Gas-scrubbing water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered boundary makeup volume to wet scrubbers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_cleaning_water`
@@ -653,12 +721,14 @@ Record fresh makeup water only when wet gas cleaning is used.
 
 Record cleaned gas transferred for internal fuel use, export, flaring, or another declared destination.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Cleaned blast-furnace gas
 - Flow property / unit: Volume / Nm3
 - Amount rule: Metered normal volume leaving gas cleaning, disaggregated by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_cleaning_gases`
@@ -670,12 +740,14 @@ Record cleaned gas transferred for internal fuel use, export, flaring, or anothe
 
 Record coarse dust removed by dry pre-cleaning as one collected waste stream.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Coarse blast-furnace gas-cleaning dust
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured mass removed from dry pre-cleaning equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_cleaning_wastes`
@@ -685,12 +757,14 @@ Record coarse dust removed by dry pre-cleaning as one collected waste stream.
 
 Record sludge removed from wet gas cleaning when that route is used.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Blast-furnace gas-cleaning sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Net wet or dry mass removed, with solids basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_cleaning_wastes`
@@ -700,12 +774,14 @@ Record sludge removed from wet gas cleaning when that route is used.
 
 Record wastewater transferred from wet gas cleaning to on-site or external treatment.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Blast-furnace gas-scrubbing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater volume leaving the gas-cleaning water loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_cleaning_water`
@@ -723,12 +799,14 @@ Record wastewater transferred from wet gas cleaning to on-site or external treat
 
 Record molten blast-furnace slag entering the on-site processing route.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Molten blast-furnace slag
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balanced slag received by processing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slag_materials`
@@ -738,12 +816,14 @@ Record molten blast-furnace slag entering the on-site processing route.
 
 Record fresh makeup water only when wet slag granulation operates.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Slag-granulation water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered boundary makeup volume to granulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slag_water`
@@ -753,12 +833,14 @@ Record fresh makeup water only when wet slag granulation operates.
 
 Record net electricity consumed by granulation, dewatering, crushing, screening, and conveying performed on-site.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered net electricity consumed by slag processing, converted from kWh to MJ at exactly 3.6 MJ/kWh
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slag_electricity`
@@ -776,12 +858,14 @@ Record net electricity consumed by granulation, dewatering, crushing, screening,
 
 Record granulated slag dispatched as a saleable co-product when the granulation route operates and product criteria are met.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Granulated blast-furnace slag
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dry-equivalent saleable output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slag_materials`
@@ -791,12 +875,14 @@ Record granulated slag dispatched as a saleable co-product when the granulation 
 
 Record air-cooled slag dispatched as a saleable co-product when that route operates and product criteria are met.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Air-cooled blast-furnace slag
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed saleable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slag_materials`
@@ -808,12 +894,14 @@ Record air-cooled slag dispatched as a saleable co-product when that route opera
 
 Record slag leaving as waste when it does not meet a co-product specification and is sent to a declared disposal route.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Blast-furnace slag for disposal
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed mass dispatched to disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slag_materials`
@@ -831,12 +919,14 @@ Record slag leaving as waste when it does not meet a co-product specification an
 
 Record net electricity consumed by pumps, mixing, separation, and sludge handling.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered net electricity consumed by wastewater treatment, converted from kWh to MJ at exactly 3.6 MJ/kWh
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_electricity`
@@ -848,12 +938,14 @@ Record net electricity consumed by pumps, mixing, separation, and sludge handlin
 
 Record blast-furnace gas-scrubbing wastewater entering on-site treatment.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Blast-furnace gas-scrubbing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater volume entering treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_feed`
@@ -871,12 +963,14 @@ Record blast-furnace gas-scrubbing wastewater entering on-site treatment.
 
 Record dewatered sludge leaving on-site wastewater treatment, with solids basis and destination declared.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Gas-scrubbing wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet or dry mass removed, with solids basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_sludge`
@@ -888,12 +982,14 @@ Record dewatered sludge leaving on-site wastewater treatment, with solids basis 
 
 Record the treated water volume discharged to a freshwater receiving compartment.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Water to freshwater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered treated-effluent discharge volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_discharge`
@@ -903,12 +999,14 @@ Record the treated water volume discharged to a freshwater receiving compartment
 
 Record measured suspended-solids mass in the treated discharge.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Suspended solids to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Validated concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_discharge`
@@ -918,12 +1016,14 @@ Record measured suspended-solids mass in the treated discharge.
 
 Record measured total iron mass in the treated discharge.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Iron to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Validated total-iron concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_discharge`
@@ -933,12 +1033,14 @@ Record measured total iron mass in the treated discharge.
 
 Record measured total lead mass in the treated discharge.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Lead to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Validated total-lead concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_discharge`
@@ -948,12 +1050,14 @@ Record measured total lead mass in the treated discharge.
 
 Record measured total zinc mass in the treated discharge.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Zinc to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Validated total-zinc concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_discharge`
@@ -963,12 +1067,14 @@ Record measured total zinc mass in the treated discharge.
 
 Record measured easily released cyanide mass in the treated discharge.
 
+Source basis — per 1,000 kg accepted solid primary-form product.
+
 - Selected flow: Easily released cyanide to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Validated easily released cyanide concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted solid primary-form product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_discharge`
@@ -986,32 +1092,34 @@ Record measured easily released cyanide mass in the treated discharge.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bf_materials` | `blast_furnace_ironmaking` | Burden, reductant, flux, oxygen, refractory, and taphole consumables | Weighbridge, feeder, stock, invoice, and issue records | opening_stock; receipts; transfers_in; closing_stock; transfers_out; measured_feed; product_grade | Reconcile stock movement and calibrated feeder or weighbridge totals | kg | Per shift or batch; aggregate monthly | Same reporting period as product output | All blast furnaces included in the dataset | Net consumption = opening + receipts + transfers in - closing - transfers out; reconcile with measured feed | Calibration records, stock reconciliation, material certificates, and variance investigation |
-| `cp_bf_gases` | `blast_furnace_ironmaking` | Natural gas and raw top gas | Gas meters and composition analyses | normal_volume; temperature; pressure; moisture; lower_heating_value; destination | Calibrated flow metering at declared reference conditions | Nm3 | Continuous; aggregate monthly | Same reporting period as product output | All included furnaces and hot stoves | Sum valid interval volumes; gap-fill only by documented adjacent-period method | Meter calibration, data-availability report, and gas analysis |
-| `cp_bf_electricity` | `blast_furnace_ironmaking` | Process electricity | Revenue or submeter data | imported_kWh; exported_kWh; meter_id; allocation_key | Calibrated metering and documented partition of shared loads | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included furnace, cast house, and attributable hot-blast equipment | Net import minus export; shared load by delivered service | Meter calibration and reconciliation to site electricity balance |
-| `cp_bf_water` | `blast_furnace_ironmaking` | Makeup water | Water meters and water-balance records | withdrawal_m3; supplier_return_m3; recycled_m3; meter_id | Boundary metering with recirculation recorded separately | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Included furnace and cast-house water systems | Boundary withdrawal minus supplier return; exclude internal recirculation | Meter calibration and closed water-balance review |
-| `cp_bf_outputs` | `blast_furnace_ironmaking` | Molten iron and molten slag | Ladle weights, level/volume records, and production logs | tap_id; molten_iron_kg; slag_kg; transfer_destination | Direct weighing where available; otherwise validated vessel-volume and density balance | kg | Every tap | Same reporting period as product output | Every tap supplying the declared product | Sum valid taps by product campaign and destination | Scale calibration, tap reconciliation, and mass-balance closure |
-| `cp_bf_wastes` | `blast_furnace_ironmaking` | Cast-house dust | Waste container weights and destination records | container_id; gross_mass; tare_mass; moisture; destination | Weigh each shipment or container; report dry basis when used | kg | Each removal | Same reporting period as product output | All included cast-house collection systems | Sum net mass by destination; keep internal recovery separate | Scale records, waste manifests, and moisture tests |
-| `cp_bf_air_emissions` | `blast_furnace_ironmaking` | Direct air elementary flows | Continuous monitors, stack tests, gas flow, operating logs, and carbon balance | concentration; flow_rate; duration; oxygen_reference; operating_state; fuel_carbon | Validated monitoring or representative sampling with measured flow; carbon balance for CO2 where justified | kg | Continuous or permit-compliant campaign | Representative of normal and abnormal operation in the reporting period | All material stacks and quantified capture points | Convert concentration and flow to mass by interval; aggregate valid intervals and disclose gaps | Calibration, laboratory QA/QC, detection limits, coverage, and uncertainty |
-| `cp_cast_materials` | `pig_casting_and_cooling` | Molten input and rejected pieces | Ladle weights and casting production logs | molten_input_kg; reject_kg; return_destination; product_kind | Reconcile molten input, accepted product, rejects, and returns | kg | Every cast or batch | Same reporting period as product output | All casting lines producing the declared product | Sum by product campaign; do not double-count returned rejects | Scale calibration and casting mass-balance closure |
-| `cp_cast_electricity` | `pig_casting_and_cooling` | Casting electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included casting and product-handling equipment | Net metered consumption | Meter calibration and site-balance reconciliation |
-| `cp_cast_water` | `pig_casting_and_cooling` | Cooling-water makeup | Water meters | makeup_m3; recycled_m3; blowdown_m3 | Boundary metering with recirculation separate | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Included casting water loop | Sum makeup only; reconcile with blowdown and losses | Meter calibration and water-balance closure |
+| `cp_bf_materials` | `blast_furnace_ironmaking` | Burden, reductant, flux, oxygen, refractory, and taphole consumables | Weighbridge, feeder, stock, invoice, and issue records | opening_stock; receipts; transfers_in; closing_stock; transfers_out; measured_feed; product_grade | Reconcile stock movement and calibrated feeder or weighbridge totals. Net consumption = opening + receipts + transfers in - closing - transfers out; reconcile with measured feed | kg | Per shift or batch; aggregate monthly | Same reporting period as product output | All blast furnaces included in the dataset | per 1000 kg reference flow | Calibration records, stock reconciliation, material certificates, and variance investigation |
+| `cp_bf_gases` | `blast_furnace_ironmaking` | Natural gas and raw top gas | Gas meters and composition analyses | normal_volume; temperature; pressure; moisture; lower_heating_value; destination | Calibrated flow metering at declared reference conditions. Sum valid interval volumes; gap-fill only by documented adjacent-period method | Nm3 | Continuous; aggregate monthly | Same reporting period as product output | All included furnaces and hot stoves | per 1000 kg reference flow | Meter calibration, data-availability report, and gas analysis |
+| `cp_bf_electricity` | `blast_furnace_ironmaking` | Process electricity | Revenue or submeter data | imported_kWh; exported_kWh; meter_id; allocation_key | Calibrated metering and documented partition of shared loads. Net import minus export; shared load by delivered service | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included furnace, cast house, and attributable hot-blast equipment | per 1000 kg reference flow | Meter calibration and reconciliation to site electricity balance |
+| `cp_bf_water` | `blast_furnace_ironmaking` | Makeup water | Water meters and water-balance records | withdrawal_m3; supplier_return_m3; recycled_m3; meter_id | Boundary metering with recirculation recorded separately. Boundary withdrawal minus supplier return; exclude internal recirculation | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Included furnace and cast-house water systems | per 1000 kg reference flow | Meter calibration and closed water-balance review |
+| `cp_bf_outputs` | `blast_furnace_ironmaking` | Molten iron and molten slag | Ladle weights, level/volume records, and production logs | tap_id; molten_iron_kg; slag_kg; transfer_destination | Direct weighing where available; otherwise validated vessel-volume and density balance. Sum valid taps by product campaign and destination | kg | Every tap | Same reporting period as product output | Every tap supplying the declared product | per 1000 kg reference flow | Scale calibration, tap reconciliation, and mass-balance closure |
+| `cp_bf_wastes` | `blast_furnace_ironmaking` | Cast-house dust | Waste container weights and destination records | container_id; gross_mass; tare_mass; moisture; destination | Weigh each shipment or container; report dry basis when used. Sum net mass by destination; keep internal recovery separate | kg | Each removal | Same reporting period as product output | All included cast-house collection systems | per 1000 kg reference flow | Scale records, waste manifests, and moisture tests |
+| `cp_bf_air_emissions` | `blast_furnace_ironmaking` | Direct air elementary flows | Continuous monitors, stack tests, gas flow, operating logs, and carbon balance | concentration; flow_rate; duration; oxygen_reference; operating_state; fuel_carbon | Validated monitoring or representative sampling with measured flow; carbon balance for CO2 where justified. Convert concentration and flow to mass by interval; aggregate valid intervals and disclose gaps | kg | Continuous or permit-compliant campaign | Representative of normal and abnormal operation in the reporting period | All material stacks and quantified capture points | per 1000 kg reference flow | Calibration, laboratory QA/QC, detection limits, coverage, and uncertainty |
+| `cp_cast_materials` | `pig_casting_and_cooling` | Molten input and rejected pieces | Ladle weights and casting production logs | molten_input_kg; reject_kg; return_destination; product_kind | Reconcile molten input, accepted product, rejects, and returns. Sum by product campaign; do not double-count returned rejects | kg | Every cast or batch | Same reporting period as product output | All casting lines producing the declared product | per 1000 kg reference flow | Scale calibration and casting mass-balance closure |
+| `cp_cast_electricity` | `pig_casting_and_cooling` | Casting electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering. Net metered consumption | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included casting and product-handling equipment | per 1000 kg reference flow | Meter calibration and site-balance reconciliation |
+| `cp_cast_water` | `pig_casting_and_cooling` | Cooling-water makeup | Water meters | makeup_m3; recycled_m3; blowdown_m3 | Boundary metering with recirculation separate. Sum makeup only; reconcile with blowdown and losses | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Included casting water loop | per 1000 kg reference flow | Meter calibration and water-balance closure |
 | `cp_cast_product_output` | `pig_casting_and_cooling` | Accepted reference product | Calibrated product scales and quality-release records | product_mass_kg; product_kind; grade; chemistry; physical_form; release_status | Weigh accepted released product and link laboratory certificate | kg | Every lot | Same reporting period as all inventory rows | All accepted output represented by the dataset | Sum accepted lots only; normalize inventory to 1,000 kg | Scale calibration, lot traceability, and chemistry certificate |
-| `cp_gas_cleaning_gases` | `blast_furnace_gas_cleaning` | Raw and cleaned blast-furnace gas | Gas meters, composition, and destination logs | raw_Nm3; clean_Nm3; temperature; pressure; lower_heating_value; destination | Calibrated inlet and outlet gas metering at common reference conditions | Nm3 | Continuous; aggregate monthly | Same reporting period as product output | Complete gas-cleaning train for included furnaces | Reconcile raw, clean, vented, and flared volumes | Meter calibration, gas analysis, and volume-balance closure |
-| `cp_gas_cleaning_electricity` | `blast_furnace_gas_cleaning` | Gas-cleaning electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included cleaning train | Net metered consumption | Meter calibration and site-balance reconciliation |
-| `cp_gas_cleaning_water` | `blast_furnace_gas_cleaning` | Scrubbing-water makeup and wastewater | Water meters | makeup_m3; recycled_m3; wastewater_m3; solids | Calibrated inlet and outlet metering | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Wet cleaning train only | Reconcile makeup, recirculation, evaporation, sludge water, and wastewater | Meter calibration and water-balance closure |
-| `cp_gas_cleaning_wastes` | `blast_furnace_gas_cleaning` | Coarse dust and sludge | Container weights, moisture tests, and destination records | gross_mass; tare_mass; moisture; solids; destination | Weigh each removal and declare wet or dry basis | kg | Each removal | Same reporting period as product output | Included dry and wet cleaning stages | Sum net mass by material and destination | Scale records, moisture tests, and waste manifests |
-| `cp_slag_materials` | `blast_furnace_slag_processing` | Molten slag, products, and disposal slag | Ladle weights, belt scales, product dispatch, and waste manifests | input_kg; granulated_kg; air_cooled_kg; disposal_kg; moisture; destination | Reconcile processing input and all outputs by route | kg | Every batch or dispatch | Same reporting period as product output | All on-site slag routes | Sum by route and destination on a consistent moisture basis | Scale calibration, dispatch records, specification tests, and mass-balance closure |
-| `cp_slag_water` | `blast_furnace_slag_processing` | Granulation-water makeup | Water meters | makeup_m3; recycled_m3; blowdown_m3 | Boundary metering with recirculation separate | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Wet granulation route only | Sum makeup only and reconcile the loop | Meter calibration and water-balance closure |
-| `cp_slag_electricity` | `blast_furnace_slag_processing` | Slag-processing electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included slag-processing equipment | Net metered consumption | Meter calibration and site-balance reconciliation |
-| `cp_wastewater_feed` | `gas_scrubbing_wastewater_treatment` | Scrubber wastewater feed | Inlet meter and sampling | inflow_m3; suspended_solids; iron; lead; zinc; cyanide | Calibrated flow meter and representative composite sampling | m3 | Continuous flow; sampling per control plan | Same reporting period as product output | On-site treatment of included scrubber water | Sum valid inflow intervals and retain concentration records | Meter calibration, chain of custody, laboratory QA/QC, and detection limits |
-| `cp_wastewater_electricity` | `gas_scrubbing_wastewater_treatment` | Treatment electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included treatment equipment | Net metered consumption | Meter calibration and site-balance reconciliation |
-| `cp_wastewater_sludge` | `gas_scrubbing_wastewater_treatment` | Treatment sludge | Container weights, solids tests, and manifests | gross_mass; tare_mass; solids_fraction; destination | Weigh each removal and declare wet or dry basis | kg | Each removal | Same reporting period as product output | Included treatment system | Sum net mass by destination | Scale records, solids tests, and waste manifests |
-| `cp_wastewater_discharge` | `gas_scrubbing_wastewater_treatment` | Water and pollutant discharge | Effluent meter and laboratory analyses | discharge_m3; suspended_solids; total_iron; total_lead; total_zinc; easily_released_cyanide | Calibrated flow meter with qualified grab or composite sampling | m3 and kg | Continuous flow; sampling per control plan | Representative of the reporting period | Every included discharge point | Water volume from meter; pollutant mass = concentration × matched discharge volume | Meter calibration, chain of custody, laboratory QA/QC, detection limits, and data coverage |
+| `cp_gas_cleaning_gases` | `blast_furnace_gas_cleaning` | Raw and cleaned blast-furnace gas | Gas meters, composition, and destination logs | raw_Nm3; clean_Nm3; temperature; pressure; lower_heating_value; destination | Calibrated inlet and outlet gas metering at common reference conditions. Reconcile raw, clean, vented, and flared volumes | Nm3 | Continuous; aggregate monthly | Same reporting period as product output | Complete gas-cleaning train for included furnaces | per 1000 kg reference flow | Meter calibration, gas analysis, and volume-balance closure |
+| `cp_gas_cleaning_electricity` | `blast_furnace_gas_cleaning` | Gas-cleaning electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering. Net metered consumption | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included cleaning train | per 1000 kg reference flow | Meter calibration and site-balance reconciliation |
+| `cp_gas_cleaning_water` | `blast_furnace_gas_cleaning` | Scrubbing-water makeup and wastewater | Water meters | makeup_m3; recycled_m3; wastewater_m3; solids | Calibrated inlet and outlet metering. Reconcile makeup, recirculation, evaporation, sludge water, and wastewater | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Wet cleaning train only | per 1000 kg reference flow | Meter calibration and water-balance closure |
+| `cp_gas_cleaning_wastes` | `blast_furnace_gas_cleaning` | Coarse dust and sludge | Container weights, moisture tests, and destination records | gross_mass; tare_mass; moisture; solids; destination | Weigh each removal and declare wet or dry basis. Sum net mass by material and destination | kg | Each removal | Same reporting period as product output | Included dry and wet cleaning stages | per 1000 kg reference flow | Scale records, moisture tests, and waste manifests |
+| `cp_slag_materials` | `blast_furnace_slag_processing` | Molten slag, products, and disposal slag | Ladle weights, belt scales, product dispatch, and waste manifests | input_kg; granulated_kg; air_cooled_kg; disposal_kg; moisture; destination | Reconcile processing input and all outputs by route. Sum by route and destination on a consistent moisture basis | kg | Every batch or dispatch | Same reporting period as product output | All on-site slag routes | per 1000 kg reference flow | Scale calibration, dispatch records, specification tests, and mass-balance closure |
+| `cp_slag_water` | `blast_furnace_slag_processing` | Granulation-water makeup | Water meters | makeup_m3; recycled_m3; blowdown_m3 | Boundary metering with recirculation separate. Sum makeup only and reconcile the loop | m3 | Continuous or daily; aggregate monthly | Same reporting period as product output | Wet granulation route only | per 1000 kg reference flow | Meter calibration and water-balance closure |
+| `cp_slag_electricity` | `blast_furnace_slag_processing` | Slag-processing electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering. Net metered consumption | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included slag-processing equipment | per 1000 kg reference flow | Meter calibration and site-balance reconciliation |
+| `cp_wastewater_feed` | `gas_scrubbing_wastewater_treatment` | Scrubber wastewater feed | Inlet meter and sampling | inflow_m3; suspended_solids; iron; lead; zinc; cyanide | Calibrated flow meter and representative composite sampling. Sum valid inflow intervals and retain concentration records | m3 | Continuous flow; sampling per control plan | Same reporting period as product output | On-site treatment of included scrubber water | per 1000 kg reference flow | Meter calibration, chain of custody, laboratory QA/QC, and detection limits |
+| `cp_wastewater_electricity` | `gas_scrubbing_wastewater_treatment` | Treatment electricity | Submeter data | imported_kWh; exported_kWh; meter_id | Calibrated submetering. Net metered consumption | kWh | Continuous; aggregate monthly | Same reporting period as product output | Included treatment equipment | per 1000 kg reference flow | Meter calibration and site-balance reconciliation |
+| `cp_wastewater_sludge` | `gas_scrubbing_wastewater_treatment` | Treatment sludge | Container weights, solids tests, and manifests | gross_mass; tare_mass; solids_fraction; destination | Weigh each removal and declare wet or dry basis. Sum net mass by destination | kg | Each removal | Same reporting period as product output | Included treatment system | per 1000 kg reference flow | Scale records, solids tests, and waste manifests |
+| `cp_wastewater_discharge` | `gas_scrubbing_wastewater_treatment` | Water and pollutant discharge | Effluent meter and laboratory analyses | discharge_m3; suspended_solids; total_iron; total_lead; total_zinc; easily_released_cyanide | Calibrated flow meter with qualified grab or composite sampling. Water volume from meter; pollutant mass = concentration × matched discharge volume | m3 and kg | Continuous flow; sampling per control plan | Representative of the reporting period | Every included discharge point | per 1000 kg reference flow | Meter calibration, chain of custody, laboratory QA/QC, detection limits, and data coverage |
 
 ### Calculation Rules
 

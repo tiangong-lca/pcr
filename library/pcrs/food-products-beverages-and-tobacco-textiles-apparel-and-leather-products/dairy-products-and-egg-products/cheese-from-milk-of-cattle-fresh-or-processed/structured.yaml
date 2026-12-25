@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "link cattle milk, natural cheese, ingredients, packaging, electricity, fuel, water supply, and waste treatment to representative upstream datasets for the declared geography and technology"
   disclosure: "declare route, plant location, reporting period, dairy-input origin and composition, product form, ripening/holding time, packaging state, co-product destinations, excluded operations, and proxy datasets"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Cheese from milk of cattle, fresh or processed"
     uuid: "221efbce-690d-492b-9d15-79d0ac862e35"
@@ -134,14 +134,14 @@ process_inventory:
           flow_ref:
             uuid: "aa8aebbb-724a-417b-8372-2dccd499ce71"
           property_unit: "Mass / kg"
-          description: "Record cattle milk crossing the plant boundary, including accepted and rejected loads, composition, temperature, and upstream dataset identity."
+          description: "Record cattle milk crossing the plant boundary, including accepted and rejected loads, composition, temperature, and upstream dataset identity. Source basis — per 1 kg finished cheese from the natural/fresh route."
           amount:
             expression: "measured accepted cattle-milk mass normalized to finished cheese output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished cheese from the natural/fresh route"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_natural_route_batch_balance
@@ -163,14 +163,14 @@ process_inventory:
           flow_ref:
             uuid: "d71ffeab-e448-497c-9246-30967da0da78"
           property_unit: "Mass / kg"
-          description: "Record each ingredient separately in the data package even when this PCR groups their collection rule. Product specifications determine which cultures, enzymes, salts, water, and permitted ingredients apply."
+          description: "Record each ingredient separately in the data package even when this PCR groups their collection rule. Product specifications determine which cultures, enzymes, salts, water, and permitted ingredients apply. Source basis — per 1 kg finished cheese from the natural/fresh route."
           amount:
             expression: "measured quantity of each ingredient issued to the batch, with concentration and active-content basis disclosed where relevant"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished cheese from the natural/fresh route"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_natural_route_batch_balance
@@ -191,13 +191,13 @@ process_inventory:
           flow_ref:
             uuid: "221efbce-690d-492b-9d15-79d0ac862e35"
           property_unit: "Mass / kg"
-          description: "Record net conforming product mass after the full declared route, including ripening, drying, or grating losses when those operations occur before the plant gate."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Record net conforming product mass after the full declared route, including ripening, drying, or grating losses when those operations occur before the plant gate. Output measurement — fixed reference output supported by measured batch yield."
           amount:
-            expression: "fixed reference output supported by measured batch yield"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -211,14 +211,14 @@ process_inventory:
           flow_ref:
             uuid: "7ee9083e-5a51-476e-b96f-1501752e169a"
           property_unit: "Mass / kg"
-          description: "Record wet whey mass, solids content, destination, and whether it is sold, internally processed, fed, digested, or treated as wastewater."
+          description: "Record wet whey mass, solids content, destination, and whether it is sold, internally processed, fed, digested, or treated as wastewater. Source basis — per 1 kg finished cheese from the natural/fresh route."
           amount:
             expression: "measured or mass-balance-calculated whey leaving curd separation"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished cheese from the natural/fresh route"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_natural_route_batch_balance
@@ -240,14 +240,14 @@ process_inventory:
           name: "route- and destination-specific waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Keep food-grade co-products separate from waste. Record off-spec solids and their destination only when they are not recovered as a product."
+          description: "Keep food-grade co-products separate from waste. Record off-spec solids and their destination only when they are not recovered as a product. Source basis — per 1 kg finished cheese from the natural/fresh route."
           amount:
             expression: "measured rejects, trimmings, floor loss, and unrecovered product solids"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished cheese from the natural/fresh route"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_natural_route_batch_balance
@@ -274,14 +274,14 @@ process_inventory:
           flow_ref:
             uuid: "221efbce-690d-492b-9d15-79d0ac862e35"
           property_unit: "Mass / kg"
-          description: "Record each natural-cheese input and link its upstream dataset without recursively embedding this PCR in the processed-cheese foreground process."
+          description: "Record each natural-cheese input and link its upstream dataset without recursively embedding this PCR in the processed-cheese foreground process. Source basis — per 1 kg finished processed cheese."
           amount:
             expression: "measured natural-cheese mass charged to the processed-cheese batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished processed cheese"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_processed_route_batch_balance
@@ -301,14 +301,14 @@ process_inventory:
           name: "separate route-specific product flows for each formulation component"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every formulation component separately with concentration and dry-matter basis. Do not infer permitted ingredients from this PCR; use the applicable product specification and jurisdiction."
+          description: "Record every formulation component separately with concentration and dry-matter basis. Do not infer permitted ingredients from this PCR; use the applicable product specification and jurisdiction. Source basis — per 1 kg finished processed cheese."
           amount:
             expression: "measured batch formulation quantity for each component"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished processed cheese"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_processed_route_batch_balance
@@ -334,7 +334,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -347,14 +347,14 @@ process_inventory:
           name: "route- and destination-specific waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record cleaned rinds, trimmings, start-up losses, and off-spec product by destination; exclude internally reworked material from waste and disclose rework."
+          description: "Record cleaned rinds, trimmings, start-up losses, and off-spec product by destination; exclude internally reworked material from waste and disclose rework. Source basis — per 1 kg finished processed cheese."
           amount:
             expression: "measured non-reworked solid loss"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished processed cheese"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_processed_route_batch_balance
@@ -380,14 +380,14 @@ process_inventory:
           name: "geography- and carrier-specific electricity, fuel, or steam flow"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity, fuels, purchased steam, and recovered heat as separate carriers. Allocate shared site utilities using metering or a documented causal driver."
+          description: "Record electricity, fuels, purchased steam, and recovered heat as separate carriers. Allocate shared site utilities using metering or a documented causal driver. Source basis — per 1 kg finished cheese at plant gate."
           amount:
             expression: "metered or invoice-reconciled carrier-specific use attributable to the declared cheese route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished cheese at plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_utility_records
@@ -407,14 +407,14 @@ process_inventory:
           name: "geography- and source-specific water supply flow"
           flow_type: "product"
           property_unit: "Mass or Volume / kg or m3"
-          description: "Record product water, brine make-up, cooling water make-up, cleaning-in-place water, and other water uses separately when meters or engineering balances permit."
+          description: "Record product water, brine make-up, cooling water make-up, cleaning-in-place water, and other water uses separately when meters or engineering balances permit. Source basis — per 1 kg finished cheese at plant gate."
           amount:
             expression: "metered water intake minus demonstrably unrelated site uses"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished cheese at plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_water_wastewater_records
@@ -434,14 +434,14 @@ process_inventory:
           name: "material- and geography-specific packaging flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each primary, secondary, and tertiary packaging material by material type and distinguish reusable transport packaging."
+          description: "Record each primary, secondary, and tertiary packaging material by material type and distinguish reusable transport packaging. Source basis — per 1 kg packaged finished cheese; zero for declared unpackaged product."
           amount:
             expression: "packaging bill of materials reconciled to packed product output"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged finished cheese; zero for declared unpackaged product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_records
@@ -469,14 +469,14 @@ process_inventory:
           name: "treatment- and destination-specific wastewater flow"
           flow_type: "waste"
           property_unit: "Volume or Mass / m3 or kg"
-          description: "Record wastewater volume or mass, destination, and measured pollutant data; keep recovered whey and saleable solids out of wastewater."
+          description: "Record wastewater volume or mass, destination, and measured pollutant data; keep recovered whey and saleable solids out of wastewater. Source basis — per 1 kg finished cheese at plant gate."
           amount:
             expression: "metered discharge or validated water balance, net of separately reused water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished cheese at plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_water_wastewater_records
@@ -496,14 +496,14 @@ process_inventory:
           name: "material- and treatment-specific waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record discarded packaging, spent filters, cleaning-agent containers, and sludge by treatment destination; do not merge them with wastewater or product losses."
+          description: "Record discarded packaging, spent filters, cleaning-agent containers, and sludge by treatment destination; do not merge them with wastewater or product losses. Source basis — per 1 kg finished cheese at plant gate."
           amount:
             expression: "measured or waste-contractor-recorded mass by waste class"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished cheese at plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_water_wastewater_records
@@ -523,14 +523,14 @@ process_inventory:
           name: "substance- and compartment-specific elementary flow"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record refrigerant losses and measured or calculated on-site combustion emissions as separate elementary flows with the selected refrigerant or fuel-specific emission factor."
+          description: "Record refrigerant losses and measured or calculated on-site combustion emissions as separate elementary flows with the selected refrigerant or fuel-specific emission factor. Source basis — per 1 kg finished cheese at plant gate."
           amount:
             expression: "refrigerant inventory balance and fuel-specific monitored or calculated emissions"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished cheese at plant gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_site_utility_records
@@ -577,60 +577,60 @@ dataset_production:
       flow_role: "dairy inputs, ingredients, cheese, whey, and solid losses"
       record_type: "batch production and laboratory records"
       raw_fields: "batch id; cattle-milk kg; composition; ingredient kg; cheese kg; whey kg; reject kg; moisture/FDM; timestamps"
-      collection_method: "calibrated tanks/scales reconciled with batch sheets and laboratory results"
+      collection_method: "calibrated tanks/scales reconciled with batch sheets and laboratory results. sum accepted flows by product, apply rework consistently, and normalize to conforming cheese kg"
       unit: "kg and composition units"
       frequency: "each batch"
       temporal_coverage: "representative continuous 12-month period or all batches in declared campaign"
       site_scope: "all included natural/fresh cheese lines"
-      aggregation_rule: "sum accepted flows by product, apply rework consistently, and normalize to conforming cheese kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter/scale calibration, batch reconciliation, laboratory methods, and signed yield review"
     - protocol_id: cp_processed_route_batch_balance
       process_id: "processed_cheese_manufacture"
       flow_role: "natural cheese, formulation ingredients, finished product, and losses"
       record_type: "formulation and batch records"
       raw_fields: "batch id; input cheese kg; component kg; rework kg; output kg; reject kg; formulation; timestamps"
-      collection_method: "calibrated scales and recipe system reconciled to packed output"
+      collection_method: "calibrated scales and recipe system reconciled to packed output. sum non-reworked inputs and outputs by product and normalize to conforming output kg"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "representative continuous 12-month period or all batches in declared campaign"
       site_scope: "all included processed-cheese lines"
-      aggregation_rule: "sum non-reworked inputs and outputs by product and normalize to conforming output kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, approved formulation, batch reconciliation, and release record"
     - protocol_id: cp_site_utility_records
       process_id: "site_utilities_cleaning_and_dispatch"
       flow_role: "electricity, fuels, steam, refrigeration, and direct emissions"
       record_type: "meter, invoice, fuel, and refrigerant records"
       raw_fields: "carrier; meter id; quantity; unit; period; allocation driver; refrigerant charge/addition/recovery"
-      collection_method: "calibrated submeter where available, otherwise invoice reconciliation and documented engineering allocation"
+      collection_method: "calibrated submeter where available, otherwise invoice reconciliation and documented engineering allocation. subtract unrelated loads, allocate shared loads by causal driver, and normalize by product output"
       unit: "kWh; MJ; kg"
       frequency: "monthly with annual reconciliation"
       temporal_coverage: "same period as production data, normally 12 consecutive months"
       site_scope: "included plant and attributable shared services"
-      aggregation_rule: "subtract unrelated loads, allocate shared loads by causal driver, and normalize by product output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, invoice totals, fuel records, and refrigerant service logs"
     - protocol_id: cp_cleaning_water_wastewater_records
       process_id: "site_utilities_cleaning_and_dispatch"
       flow_role: "water, cleaning chemicals, wastewater, and support waste"
       record_type: "meter, chemical issue, discharge, and waste-contractor records"
       raw_fields: "water source; intake; reuse; discharge; cleaning chemical kg; COD/BOD/TSS where available; waste class; destination; period"
-      collection_method: "meters and invoices reconciled by water balance; representative effluent sampling"
+      collection_method: "meters and invoices reconciled by water balance; representative effluent sampling. water intake - reusable/product water = discharge + evaporation/other documented losses; normalize by raw-material and cheese mass"
       unit: "m3; kg; mg/L"
       frequency: "daily or batch capture with monthly aggregation"
       temporal_coverage: "same period as production data, normally 12 consecutive months"
       site_scope: "included plant and attributable wastewater system"
-      aggregation_rule: "water intake - reusable/product water = discharge + evaporation/other documented losses; normalize by raw-material and cheese mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, balance closure, sampling plan, laboratory accreditation, and disposal receipts"
     - protocol_id: cp_packaging_records
       process_id: "site_utilities_cleaning_and_dispatch"
       flow_role: "primary, secondary, and tertiary packaging"
       record_type: "packaging bill of materials and issue records"
       raw_fields: "packaging item; material; unit mass; units issued; returns; product kg"
-      collection_method: "approved bill of materials reconciled with warehouse issues and packed output"
+      collection_method: "approved bill of materials reconciled with warehouse issues and packed output. net packaging issued less reusable returns, divided by packed product kg"
       unit: "kg"
       frequency: "each packaging specification and monthly issue reconciliation"
       temporal_coverage: "same period as packed production"
       site_scope: "all packaging supplied with or used to dispatch the declared product"
-      aggregation_rule: "net packaging issued less reusable returns, divided by packed product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification, unit-mass check, and warehouse reconciliation"
   calculation_rules:
     - id: normalize_batch_flows
@@ -677,6 +677,25 @@ dataset_production:
       output: "allocation factors summing to 1 for the allocated burden"
       source_ids:
         - eu-2021-2279-environmental-footprint
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use finished_cattle_milk_cheese for natural cheese or finished_processed_cheese for processed cheese. Retain the actual natural cheese feed when further processed. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and route"
@@ -759,18 +778,18 @@ data_sources:
     used_for: "system-boundary linkage, allocation hierarchy, and allocation-factor evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:437ac1331e3f8623bd0256d0a0c65c3929609da33c698004524a4341e4392fa2"
+  source_sha256: "sha256:3339e96d5abeb1b8c4b84b4221c10a660836946ca627a7ddeb2c92b9428b7999"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5795"
+    - unit_id: "normative_5792"
       family: "system_boundary"
       span:
         start:
-          offset: 5795
+          offset: 5792
           line: 58
           column: 1
         end:
-          offset: 8263
+          offset: 8260
           line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | cattle milk or cattle-milk cheese received at the manufacturing plant, with mass, composition, temperature, origin, and upstream dataset reference declared |\n| starting_condition_role | purchased dairy input and foreground plant-gate starting condition |\n| product_classification_scope | cattle-milk cheese matching CPC 3.0 `22251` and the declared cheese specification |\n| recursive_input_rule | a cattle-milk cheese input used to make processed cheese remains an explicit technosphere input and links to its own upstream dataset; this PCR is not recursively reapplied inside the same foreground process |\n| upstream_dataset_requirement | link cattle milk, natural cheese, ingredients, packaging, electricity, fuel, water supply, and waste treatment to representative upstream datasets for the declared geography and technology |\n| disclosure | declare route, plant location, reporting period, dairy-input origin and composition, product form, ripening/holding time, packaging state, co-product destinations, excluded operations, and proxy datasets |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_operations` | foreground manufacturing | Include every unit operation performed at the reporting plant from dairy-input receipt through dispatch-ready cheese, including route-specific milk preparation, coagulation, curd treatment, drainage, salting, pressing, ripening, processing, drying, packaging, refrigeration, cleaning, and on-site wastewater handling. | `us-epa-ap42-9-6-1-cheese` |\n| `boundary_product_identity` | product inclusion | Confirm that the output is cheese made from cattle milk or cattle-milk products and disclose whether it is fresh/unripened, ripened, mould-ripened, whey cheese, grated/powdered, or processed. | `codex-cxs-283-1978-2024` |\n| `boundary_upstream_links` | purchased inputs | Keep farm milk production and manufacture of purchased materials outside the foreground gate but link representative upstream datasets; do not treat an omitted upstream dataset as zero burden. | `eu-2021-2279-environmental-footprint` |\n| `boundary_whey_recovery` | whey and acid whey | Record separated whey and its destination; include on-site concentration, drying, reuse, feed preparation, or wastewater routing when performed at the plant. | `us-epa-ap42-9-6-1-cheese`; `eu-2019-2031-fdm-bat` |\n\n"
@@ -790,11 +809,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5795
+              offset: 5792
               line: 58
               column: 1
             end:
-              offset: 5816
+              offset: 5813
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -810,16 +829,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25793"
+    - unit_id: "normative_26461"
       family: "allocation"
       span:
         start:
-          offset: 25793
-          line: 455
+          offset: 26461
+          line: 485
           column: 1
         end:
-          offset: 27476
-          line: 465
+          offset: 28144
+          line: 495
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | multifunctional plant and shared operations | Avoid allocation where possible by unit-process subdivision, route-specific metering, or system expansion; collect inventory only for operations directly attributable to the declared cheese when subdivision is feasible. | `eu-2021-2279-environmental-footprint` |\n| `allocation_physical_relation` | inseparable cheese, whey, cream, and other co-products | If allocation cannot be avoided, use a documented causal physical relationship relevant to the co-product functions; do not select wet mass solely because it is convenient. | `eu-2021-2279-environmental-footprint` |\n| `allocation_other_relation` | multifunctional output without defensible physical relation | If no relevant physical relationship can be demonstrated, use an explicitly justified other relationship such as economic allocation, disclose price geography and averaging period, and provide a sensitivity result for material co-products. | `eu-2021-2279-environmental-footprint` |\n| `allocation_whey_status` | separated whey and acid whey | Classify recovered whey as a co-product when it has a further use or market destination and record its amount and destination; classify it as waste only when discarded to treatment under the declared conditions. | `eu-2019-2031-fdm-bat`; `us-epa-ap42-9-6-1-cheese` |\n| `allocation_rework` | internal rework | Return internally reworked cheese or curd to the batch mass balance without creating a co-product credit; disclose the rework quantity and associated additional utilities. |  |\n\n"
       headings:
@@ -838,12 +857,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25793
-              line: 455
+              offset: 26461
+              line: 485
               column: 1
             end:
-              offset: 25833
-              line: 455
+              offset: 26501
+              line: 485
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -858,16 +877,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35052"
+    - unit_id: "normative_36845"
       family: "validation"
       span:
         start:
-          offset: 35052
-          line: 498
+          offset: 36845
+          line: 530
           column: 1
         end:
-          offset: 36930
-          line: 509
+          offset: 38723
+          line: 541
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Confirm exactly 1 kg net finished cheese uses product flow `221efbce-690d-492b-9d15-79d0ac862e35`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validate_route_and_qualifiers` | dataset identity | Reject conformance when cattle-milk share, product form, route, moisture/FDM basis, ripening condition, formulation, packaging state, geography, or plant gate is missing. | `codex-cxs-283-1978-2024` |\n| `validate_process_completeness` | foreground process inventory | Require one applicable cheese-manufacturing route plus site utilities/cleaning/dispatch; every performed route operation and every material input, co-product, waste, and direct emission must be represented or explicitly justified as not applicable. | `us-epa-ap42-9-6-1-cheese` |\n| `validate_whey_and_allocation` | whey and other co-products | Require amount, composition basis, destination, product/waste classification, allocation decision, and allocation-factor sum; do not accept zero-burden recovered whey or undocumented economic allocation. | `eu-2019-2031-fdm-bat`; `eu-2021-2279-environmental-footprint` |\n| `validate_bat_context` | cheese-dominant installation | When applicability conditions are met, report—not silently convert—the annual energy and wastewater indicators per tonne raw materials and explain values outside 0.10-0.22 MWh/t and 0.75-2.5 m3/t respectively; these indicative values are QA context, not product-output limits. | `eu-2019-2031-fdm-bat` |\n| `validate_provisional_ranges` | reasoned-estimate ranges | Flag each provisional range for replacement or explicit methodology review; never substitute the range midpoint for missing foreground data. |  |\n\n"
       headings:
@@ -886,12 +905,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35052
-              line: 498
+              offset: 36845
+              line: 530
               column: 1
             end:
-              offset: 35074
-              line: 498
+              offset: 36867
+              line: 530
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -910,246 +929,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5795"
+      unit_id: "normative_5792"
       source_span:
         start:
-          offset: 7032
+          offset: 7029
           line: 73
           column: 1
         end:
-          offset: 7439
+          offset: 7436
           line: 73
           column: 408
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_5795"
+      unit_id: "normative_5792"
       source_span:
         start:
-          offset: 7440
+          offset: 7437
           line: 74
           column: 1
         end:
-          offset: 7713
+          offset: 7710
           line: 74
           column: 274
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5795"
+      unit_id: "normative_5792"
       source_span:
         start:
-          offset: 7714
+          offset: 7711
           line: 75
           column: 1
         end:
-          offset: 7998
+          offset: 7995
           line: 75
           column: 285
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_whey_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_5795"
+      unit_id: "normative_5792"
       source_span:
         start:
-          offset: 7999
+          offset: 7996
           line: 76
           column: 1
         end:
-          offset: 8261
+          offset: 8258
           line: 76
           column: 263
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_25793"
+      unit_id: "normative_26461"
       source_span:
         start:
-          offset: 25906
-          line: 459
+          offset: 26574
+          line: 489
           column: 1
         end:
-          offset: 26243
-          line: 459
+          offset: 26911
+          line: 489
           column: 338
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_25793"
+      unit_id: "normative_26461"
       source_span:
         start:
-          offset: 26244
-          line: 460
+          offset: 26912
+          line: 490
           column: 1
         end:
-          offset: 26551
-          line: 460
+          offset: 27219
+          line: 490
           column: 308
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_25793"
+      unit_id: "normative_26461"
       source_span:
         start:
-          offset: 26552
-          line: 461
+          offset: 27220
+          line: 491
           column: 1
         end:
-          offset: 26928
-          line: 461
+          offset: 27596
+          line: 491
           column: 377
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_whey_status"
       identity_kind: "explicit"
-      unit_id: "normative_25793"
+      unit_id: "normative_26461"
       source_span:
         start:
-          offset: 26929
-          line: 462
+          offset: 27597
+          line: 492
           column: 1
         end:
-          offset: 27255
-          line: 462
+          offset: 27923
+          line: 492
           column: 327
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_25793"
+      unit_id: "normative_26461"
       source_span:
         start:
-          offset: 27256
-          line: 463
+          offset: 27924
+          line: 493
           column: 1
         end:
-          offset: 27474
-          line: 463
+          offset: 28142
+          line: 493
           column: 219
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_35052"
+      unit_id: "normative_36845"
       source_span:
         start:
-          offset: 35147
-          line: 502
+          offset: 36940
+          line: 534
           column: 1
         end:
-          offset: 35421
-          line: 502
+          offset: 37214
+          line: 534
           column: 275
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_and_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_35052"
+      unit_id: "normative_36845"
       source_span:
         start:
-          offset: 35422
-          line: 503
+          offset: 37215
+          line: 535
           column: 1
         end:
-          offset: 35677
-          line: 503
+          offset: 37470
+          line: 535
           column: 256
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_35052"
+      unit_id: "normative_36845"
       source_span:
         start:
-          offset: 35678
-          line: 504
+          offset: 37471
+          line: 536
           column: 1
         end:
-          offset: 36024
-          line: 504
+          offset: 37817
+          line: 536
           column: 347
     - pointer: "/validation_rules/3"
       rule_id: "validate_whey_and_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35052"
+      unit_id: "normative_36845"
       source_span:
         start:
-          offset: 36025
-          line: 505
+          offset: 37818
+          line: 537
           column: 1
         end:
-          offset: 36359
-          line: 505
+          offset: 38152
+          line: 537
           column: 335
     - pointer: "/validation_rules/4"
       rule_id: "validate_bat_context"
       identity_kind: "explicit"
-      unit_id: "normative_35052"
+      unit_id: "normative_36845"
       source_span:
         start:
-          offset: 36360
-          line: 506
+          offset: 38153
+          line: 538
           column: 1
         end:
-          offset: 36721
-          line: 506
+          offset: 38514
+          line: 538
           column: 362
     - pointer: "/validation_rules/5"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_35052"
+      unit_id: "normative_36845"
       source_span:
         start:
-          offset: 36722
-          line: 507
+          offset: 38515
+          line: 539
           column: 1
         end:
-          offset: 36928
-          line: 507
+          offset: 38721
+          line: 539
           column: 207
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5795"
+      unit_id: "normative_5792"
       source_span:
         start:
-          offset: 5795
+          offset: 5792
           line: 58
           column: 1
         end:
-          offset: 5816
+          offset: 5813
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5795"
+      unit_id: "normative_5792"
       source_span:
         start:
-          offset: 5844
+          offset: 5841
           line: 62
           column: 1
         end:
-          offset: 6959
+          offset: 6956
           line: 69
           column: 221
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25793"
+      unit_id: "normative_26461"
       source_span:
         start:
-          offset: 25793
-          line: 455
+          offset: 26461
+          line: 485
           column: 1
         end:
-          offset: 25833
-          line: 455
+          offset: 26501
+          line: 485
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35052"
+      unit_id: "normative_36845"
       source_span:
         start:
-          offset: 35052
-          line: 498
+          offset: 36845
+          line: 530
           column: 1
         end:
-          offset: 35074
-          line: 498
+          offset: 36867
+          line: 530
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1158,5 +1177,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:437ac1331e3f8623bd0256d0a0c65c3929609da33c698004524a4341e4392fa2"
-  generated_content_sha256: "sha256:fed5f4ee804acb3d1bbf3596f0d949de31a28cdb66d627580c85bd44ed2efce5"
+    sha256: "sha256:3339e96d5abeb1b8c4b84b4221c10a660836946ca627a7ddeb2c92b9428b7999"
+  generated_content_sha256: "sha256:f67df38b3c15a819c760b661b694484ba72bc8dbd5628339f4a44a39a6da7d10"

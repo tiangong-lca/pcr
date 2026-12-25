@@ -35,11 +35,11 @@ Hat forms, bodies and hoods sold as unfinished products under CPC 28261 are outs
 | How much | 1 kg net finished product mass, excluding packaging |
 | How well | Conforms to the declared product type, material construction, size, finish, component specification and acceptance criteria |
 | How long or cycle | One reported production period; no consumer service-life claim is included |
-| reference_flow_link | The accepted net mass output of the packaging process, normalized to 1 kg |
+| reference_flow_link | `reference_finished_headgear_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg accepted finished headgear, excluding packaging |
+| Reference amount | 1 |
 | Reference product flow | Hats and other headgear, of felt, or plaited or made by assembling strips of any material, or knitted or crocheted or made up from lace or other textile fabric in the piece, hair-nets `b00baec8-ce3f-4e11-99c7-8a40167d2f4f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Hat forms, bodies and hoods sold as unfinished products under CPC 28261 are outs
 | Required qualifiers | product type; principal material and fibre composition; construction route; reference size or dimensions; finished item count per kg; felt-body or plait source where applicable; knit or crochet specification where applicable; wet-finishing operations; lining, sweatband, frame, elastic and trim configuration; facility geography; production period; packaging configuration |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The accepted net mass output of the packaging process, normalized to 1 kg
+
+Quantity basis — 1 kg accepted finished headgear, excluding packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -103,13 +107,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 A purchased felt body or hood crosses the facility boundary for trimming, blocking or assembly; obtain its mass from receiving and issue records for the declared felt composition.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Felt hat body
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued felt-body mass minus unused bodies returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `historic-england-plaiters-lea-2011`
@@ -118,13 +124,15 @@ A purchased felt body or hood crosses the facility boundary for trimming, blocki
 
 Plait or another declared strip material enters when a body is assembled from spiralled or joined strips; record the issued mass for the specific material.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Plaited strip for headgear
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued plaited-strip mass minus unused strip returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `historic-england-plaiters-lea-2011`
@@ -133,13 +141,15 @@ Plait or another declared strip material enters when a body is assembled from sp
 
 Finished woven, knitted, crocheted or other non-lace textile piece goods cross the boundary for pattern cutting; declare fibre composition, construction and finish with the measured issue mass.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Finished textile fabric in the piece
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued fabric mass minus unused fabric returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -148,13 +158,15 @@ Finished woven, knitted, crocheted or other non-lace textile piece goods cross t
 
 Lace piece goods are recorded separately from other textile fabric so their material identity and cutting loss remain traceable.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Finished lace fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued lace mass minus unused lace returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `un-cpc-3-0-28262`
@@ -163,13 +175,15 @@ Lace piece goods are recorded separately from other textile fabric so their mate
 
 Yarn enters when the headgear or hair-net body is knitted or crocheted in the foreground; record each declared yarn specification as its own implemented dataset exchange.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Textile yarn for knitted or crocheted headgear
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued yarn mass minus unused yarn returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -178,13 +192,15 @@ Yarn enters when the headgear or hair-net body is knitted or crocheted in the fo
 
 Thread used to join plaits or cut panels is one incorporated material input; determine its mass by issue/return weighing or documented consumption calculation.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated consumed thread mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -193,13 +209,15 @@ Thread used to join plaits or cut panels is one incorporated material input; det
 
 Electricity supplied to knitting/crocheting machines, cutters, extraction and joining equipment is obtained from a dedicated meter or documented allocation of a site meter.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Electricity, low voltage, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: measured formation-process electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -216,13 +234,15 @@ Electricity supplied to knitting/crocheting machines, cutters, extraction and jo
 
 Accepted bodies or cut component sets leave formation for blocking or final assembly; weigh the batch or reconcile a product-specific mass balance.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Formed textile headgear body
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted formed-body mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources:
@@ -233,13 +253,15 @@ Accepted bodies or cut component sets leave formation for blocking or final asse
 
 Fabric pieces removed during pattern cutting cross the process boundary as a composition-specific waste stream with measured mass and destination.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Waste textile cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured textile cutting-offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -248,13 +270,15 @@ Fabric pieces removed during pattern cutting cross the process boundary as a com
 
 Ends and rejected lengths of the declared plait or strip material are weighed separately from other textile waste and linked to their receiving treatment.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Waste plaited strip offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured plaited-strip offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `historic-england-plaiters-lea-2011`
@@ -263,13 +287,15 @@ Ends and rejected lengths of the declared plait or strip material are weighed se
 
 Yarn ends, startup waste and rejected knitted or crocheted material are collected as one declared fibre-composition waste stream.
 
+Source basis — per kg accepted formed headgear body output.
+
 - Selected flow: Waste textile yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured yarn waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_body_formation_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -286,13 +312,15 @@ Yarn ends, startup waste and rejected knitted or crocheted material are collecte
 
 The formed felt, plaited, knitted/crocheted or fabric body enters conditioning and shaping with its route and measured mass retained.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Formed textile headgear body
 - Flow property / unit: Mass / kg
 - Amount rule: measured formed-body mass entering blocking
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ilo-isco-68-hatmaking`; `historic-england-plaiters-lea-2011`
@@ -301,13 +329,15 @@ The formed felt, plaited, knitted/crocheted or fabric body enters conditioning a
 
 Water sprayed, poured or used to condition the body is recorded from a process meter or batch charge records.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured blocking-process water use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -316,13 +346,15 @@ Water sprayed, poured or used to condition the body is recorded from a process m
 
 Purchased or separately generated steam entering the blocking equipment is metered independently of hot water and fuel.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Steam supplied to headgear blocking
 - Flow property / unit: Mass / kg
 - Amount rule: measured steam supplied to blocking
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `historic-england-plaiters-lea-2011`
@@ -331,13 +363,15 @@ Purchased or separately generated steam entering the blocking equipment is meter
 
 Hot water crossing the blocking-process boundary is recorded separately when it is supplied as a heat carrier rather than counted as steam.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Hot water supplied to headgear blocking
 - Flow property / unit: Mass / kg
 - Amount rule: measured hot-water supply to blocking
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -346,13 +380,15 @@ Hot water crossing the blocking-process boundary is recorded separately when it 
 
 Electricity supplied to presses, blocking machines, pumps, extraction and direct auxiliaries is metered or physically allocated.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Electricity, low voltage, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: measured blocking-process electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -361,13 +397,15 @@ Electricity supplied to presses, blocking machines, pumps, extraction and direct
 
 Natural gas is recorded only when burned within the foreground boundary for blocking heat; its quantity is not combined with LPG or purchased steam.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Natural gas burned for blocking heat
 - Flow property / unit: Energy / MJ
 - Amount rule: measured natural-gas consumption assigned to blocking
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ec-pef-method-2021`
@@ -376,13 +414,15 @@ Natural gas is recorded only when burned within the foreground boundary for bloc
 
 LPG is recorded as a separate fuel only when burned within the foreground boundary for blocking heat.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Liquefied petroleum gas burned for blocking heat
 - Flow property / unit: Mass / kg
 - Amount rule: measured LPG consumption assigned to blocking
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ec-pef-method-2021`
@@ -399,13 +439,15 @@ LPG is recorded as a separate fuel only when burned within the foreground bounda
 
 The accepted shaped body is weighed after conditioning to the documented moisture state and transferred to finishing or assembly.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Blocked and shaped textile headgear body
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted shaped-body mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -416,13 +458,15 @@ The accepted shaped body is weighed after conditioning to the documented moistur
 
 Water leaving blocking as a wastewater stream is measured before treatment or transfer and is not combined with solid waste.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Wastewater from headgear blocking
 - Flow property / unit: Mass / kg
 - Amount rule: measured blocking wastewater mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -433,13 +477,15 @@ Water leaving blocking as a wastewater stream is measured before treatment or tr
 
 Direct fossil carbon dioxide is calculated from the separately recorded natural-gas or LPG consumption using a disclosed applicable factor.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated direct fossil CO2 from foreground blocking fuel combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ec-pef-method-2021`
@@ -448,13 +494,15 @@ Direct fossil carbon dioxide is calculated from the separately recorded natural-
 
 Direct nitrogen-oxide emissions are obtained from stack measurement or calculated from each recorded fuel and a disclosed technology-specific factor.
 
+Source basis — per kg accepted shaped headgear body output.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated nitrogen oxides from foreground blocking fuel combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted shaped headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_blocking_records`
 - Sources: `ec-pef-method-2021`
@@ -469,13 +517,15 @@ Direct nitrogen-oxide emissions are obtained from stack measurement or calculate
 
 The shaped body crosses into washing, dyeing, stiffening or proofing with its measured incoming mass and moisture condition.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Blocked and shaped textile headgear body
 - Flow property / unit: Mass / kg
 - Amount rule: measured shaped-body mass entering wet finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `historic-england-plaiters-lea-2011`
@@ -484,13 +534,15 @@ The shaped body crosses into washing, dyeing, stiffening or proofing with its me
 
 Water charged to washing, dyeing, rinsing, stiffening or proofing is recorded from meters or batch recipes.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet-finishing water use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -499,13 +551,15 @@ Water charged to washing, dyeing, rinsing, stiffening or proofing is recorded fr
 
 Steam entering wet-finishing equipment is metered separately from hot water and electricity.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Steam supplied to textile finishing
 - Flow property / unit: Mass / kg
 - Amount rule: measured steam supplied to wet finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -514,13 +568,15 @@ Steam entering wet-finishing equipment is metered separately from hot water and 
 
 Hot water supplied as a thermal carrier is measured as its own exchange and not merged with steam or process water at ambient conditions.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Hot water supplied to textile finishing
 - Flow property / unit: Mass / kg
 - Amount rule: measured hot-water supply to wet finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -529,13 +585,15 @@ Hot water supplied as a thermal carrier is measured as its own exchange and not 
 
 Electricity supplied to vessels, pumps, dryers, extraction and direct auxiliaries is metered or physically allocated.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Electricity, low voltage, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: measured wet-finishing electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -544,13 +602,15 @@ Electricity supplied to vessels, pumps, dryers, extraction and direct auxiliarie
 
 The actual colour-specific formulated dye is recorded independently from stiffeners, repellents and detergents.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Textile dye formulation
 - Flow property / unit: Mass / kg
 - Amount rule: measured dye-formulation charge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -559,13 +619,15 @@ The actual colour-specific formulated dye is recorded independently from stiffen
 
 The declared stiffener formulation is recorded as one chemical input when used to set the body or brim.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Textile stiffening agent formulation
 - Flow property / unit: Mass / kg
 - Amount rule: measured stiffening-formulation charge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `historic-england-plaiters-lea-2011`
@@ -574,13 +636,15 @@ The declared stiffener formulation is recorded as one chemical input when used t
 
 The product-specific proofing formulation is recorded separately when applied; its chemical identity and solids content are retained.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Textile water-repellent agent formulation
 - Flow property / unit: Mass / kg
 - Amount rule: measured water-repellent formulation charge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -589,13 +653,15 @@ The product-specific proofing formulation is recorded separately when applied; i
 
 The detergent used for foreground washing is recorded as one formulation and is not combined with dye or finishing agents.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Textile detergent formulation
 - Flow property / unit: Mass / kg
 - Amount rule: measured detergent-formulation charge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -612,13 +678,15 @@ The detergent used for foreground washing is recorded as one formulation and is 
 
 The accepted body leaves wet finishing after drying and conditioning to the documented moisture state.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Finished textile headgear body
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted wet-finished body mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources:
@@ -629,13 +697,15 @@ The accepted body leaves wet finishing after drying and conditioning to the docu
 
 Combined aqueous discharge from the documented wet-finishing line is measured before treatment and characterized by the facility sampling plan.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Wastewater from textile headgear finishing
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet-finishing wastewater mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -646,13 +716,15 @@ Combined aqueous discharge from the documented wet-finishing line is measured be
 
 Direct NMVOC is recorded only when an applied finishing formulation or drying operation produces a verified release, using measurement or a formulation mass balance.
 
+Source basis — per kg accepted finished headgear body output.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated direct NMVOC release from wet finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted finished headgear body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_finishing_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -667,13 +739,15 @@ Direct NMVOC is recorded only when an applied finishing formulation or drying op
 
 The accepted formed, shaped or wet-finished body enters final assembly with its route and incoming mass retained.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Finished textile headgear body
 - Flow property / unit: Mass / kg
 - Amount rule: measured body mass entering final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -682,13 +756,15 @@ The accepted formed, shaped or wet-finished body enters final assembly with its 
 
 The declared lining fabric is weighed or calculated from issued cut pieces and recorded separately from the headgear shell.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Textile lining fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated incorporated lining mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `ilo-isco-68-hatmaking`; `afw-pefcr-v3-1-2025`
@@ -697,13 +773,15 @@ The declared lining fabric is weighed or calculated from issued cut pieces and r
 
 The specified sweatband crosses the assembly boundary as one component input with measured or supplier-declared mass.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Textile sweatband
 - Flow property / unit: Mass / kg
 - Amount rule: measured incorporated sweatband mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -712,13 +790,15 @@ The specified sweatband crosses the assembly boundary as one component input wit
 
 Ribbon used as an external band or decoration is recorded independently with its fibre composition and incorporated mass.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Textile ribbon trim
 - Flow property / unit: Mass / kg
 - Amount rule: measured incorporated ribbon mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `historic-england-plaiters-lea-2011`
@@ -727,13 +807,15 @@ Ribbon used as an external band or decoration is recorded independently with its
 
 Steel wire used for a brim or internal frame is recorded as one metal component and not grouped with textile trims.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Steel wire headgear frame
 - Flow property / unit: Mass / kg
 - Amount rule: measured incorporated steel-wire mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -742,13 +824,15 @@ Steel wire used for a brim or internal frame is recorded as one metal component 
 
 Elastic used for fit retention is recorded as a separate component with its declared polymer/textile composition and incorporated mass.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Textile elastic band
 - Flow property / unit: Mass / kg
 - Amount rule: measured incorporated elastic-band mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -757,13 +841,15 @@ Elastic used for fit retention is recorded as a separate component with its decl
 
 Thread used to attach lining, bands, trims or panels is calculated from issued and returned bobbins or a documented seam-consumption method.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated consumed assembly-thread mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `ilo-isco-68-hatmaking`
@@ -772,13 +858,15 @@ Thread used to attach lining, bands, trims or panels is calculated from issued a
 
 The actual adhesive formulation applied to fix trims or components is recorded separately from stiffeners and coatings.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Headgear assembly adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: measured adhesive formulation consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -787,13 +875,15 @@ The actual adhesive formulation applied to fix trims or components is recorded s
 
 Electricity supplied to sewing, trimming, pressing, extraction and inspection equipment is metered or physically allocated.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Electricity, low voltage, at factory
 - Flow property / unit: Energy / kWh
 - Amount rule: measured final-assembly electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -810,13 +900,15 @@ Electricity supplied to sewing, trimming, pressing, extraction and inspection eq
 
 Accepted items leaving inspection are weighed without packaging and reconciled to rejects and all incorporated components.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Accepted finished textile headgear
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted net finished-headgear mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -827,13 +919,15 @@ Accepted items leaving inspection are weighed without packaging and reconciled t
 
 Textile lining offcuts are weighed as one composition-specific waste exchange and linked to their receiving treatment; every other assembly waste material is reported in a separate implementation row.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Waste textile lining offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured textile assembly-waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -842,13 +936,15 @@ Textile lining offcuts are weighed as one composition-specific waste exchange an
 
 Steel-wire ends and rejected frame pieces are recorded separately from textile waste with measured mass and destination.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Waste steel wire offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured steel-wire offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -857,13 +953,15 @@ Steel-wire ends and rejected frame pieces are recorded separately from textile w
 
 Rejected completed items that leave the process as waste are weighed separately and linked to the actual receiving treatment.
 
+Source basis — per kg accepted finished headgear output.
+
 - Selected flow: Waste defective textile headgear
 - Flow property / unit: Mass / kg
 - Amount rule: measured defective finished-headgear mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished headgear output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -885,7 +983,7 @@ Accepted net product enters packaging with the same product specification and me
 - Amount rule: measured accepted net headgear mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -900,7 +998,7 @@ A rigid paperboard box immediately containing the headgear is weighed separately
 - Amount rule: measured paperboard hat-box mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -915,7 +1013,7 @@ Tissue wrapping placed around or inside the product is weighed as its own paper 
 - Amount rule: measured tissue-paper mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -930,7 +1028,7 @@ The polyethylene film bag immediately containing the product is recorded separat
 - Amount rule: measured polyethylene-bag mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -945,7 +1043,7 @@ The paper hangtag is recorded as one packaging component with its measured mass 
 - Amount rule: measured paper-hangtag mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -960,7 +1058,7 @@ The share of each corrugated shipping carton assigned to the packed product is c
 - Amount rule: calculated corrugated-carton mass assigned to the reference product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -975,7 +1073,7 @@ Electricity supplied to packing, sealing, labelling and direct packaging auxilia
 - Amount rule: measured packaging-process electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -993,12 +1091,14 @@ Electricity supplied to packing, sealing, labelling and direct packaging auxilia
 
 The verified CPC 28262 product flow leaves packaging at exactly 1 kg net accepted headgear mass; packaging remains separate.
 
+Output measurement — accepted net finished-headgear mass normalized to exactly 1 kg.
+
 - Selected flow: Hats and other headgear, of felt, or plaited or made by assembling strips of any material, or knitted or crocheted or made up from lace or other textile fabric in the piece, hair-nets `b00baec8-ce3f-4e11-99c7-8a40167d2f4f`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (`93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: accepted net finished-headgear mass normalized to exactly 1 kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (`93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1015,7 +1115,7 @@ Damaged or unused corrugated shipping-carton material is recorded as one corruga
 - Amount rule: measured corrugated shipping-carton waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1030,7 +1130,7 @@ Damaged or unused polyethylene film is weighed separately from paper-based packa
 - Amount rule: measured polyethylene packaging-waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1054,11 +1154,11 @@ Damaged or unused polyethylene film is weighed separately from paper-based packa
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_body_formation_records` | `headgear_body_formation` | material inputs, electricity, accepted bodies and formation waste | BOM; issue/return slips; scales; machine or area meter; waste transfer records | product code; route; material specification; issued mass; returned mass; meter start/end; accepted output mass; each waste mass and destination | Reconcile each batch from issued material through accepted output and separately weighed waste | kg; kWh | Per batch, aggregated monthly | Representative production period, normally at least 12 months or the complete campaign | All in-scope formation lines and subcontractors | Sum homogeneous records by product specification, then divide by accepted formed-body mass | Scale calibration; meter identity; signed issue/return records; BOM revision; waste receipts; reconciliation residual |
-| `cp_blocking_records` | `blocking_shaping` | body input, water, utilities, fuel, output, wastewater and direct emissions | Batch log; water/steam/hot-water/fuel/electricity meters; scales; stack data | product code; body mass; water; steam; hot water; electricity; natural gas; LPG; output mass; wastewater; fuel factor or stack result | Record every supplied carrier separately and reconcile conditioned input, shaped output and water change | kg; kWh; MJ | Per batch or shift, aggregated monthly | Representative production period | All blocking equipment and associated direct heat supply | Normalize totals to accepted shaped-body mass; calculate emissions from recorded fuel only when not directly measured | Meter calibration; fuel invoice reconciliation; moisture record; stack report or factor reference; operator log |
-| `cp_wet_finishing_records` | `wet_finishing` | body input, water, utilities, each formulation, output, wastewater and NMVOC | Batch recipe; chemical issue; meters; scales; wastewater and air monitoring | product code; recipe id; input/output mass and moisture; water; steam; hot water; electricity; each formulation mass and composition; wastewater; NMVOC data | Link every recipe charge and monitored release to the batch and finishing operation | kg; kWh | Per batch, aggregated monthly | Representative production period | All in-scope wet-finishing and drying lines | Sum by product and operation, subtract documented returns, then divide by accepted dry finished-body mass | Recipe approval; chemical SDS/specification; meter calibration; laboratory results; moisture method; discharge record |
-| `cp_final_assembly_records` | `final_assembly_inspection` | body, components, electricity, accepted product and each waste | BOM; component issue/return; scales; electricity meter; inspection and waste records | product code; BOM revision; each component specification and mass; electricity; accepted item count and mass; textile waste; metal waste; defective product; destination | Reconcile incorporated components and rejected material to accepted net product for each product specification | kg; item; kWh | Per batch, aggregated monthly | Representative production period | All final assembly and inspection lines and subcontractors | Sum homogeneous batches and divide by accepted net headgear mass | BOM coverage report; scale calibration; inspection criteria; reject log; waste transfer receipts; mass-balance residual |
-| `cp_packaging_records` | `packaging` | net product, each packaging component, electricity and packaging waste | Packaging specification; count; tare weighing; meter; waste records | product code; net product count/mass; each packaging component count and empty mass; grouped carton contents; electricity; paper waste; polyethylene waste | Weigh representative empty components and reconcile issued, returned, used and wasted packaging | kg; item; kWh | Per packaging configuration and monthly aggregation | Representative production period | All product packing lines | Convert counts to mass, allocate grouped packaging by contained net product mass, then normalize to 1 kg net product | Calibrated scale; packaging specification; issue/return records; packing list; meter identity; waste receipt |
+| `cp_body_formation_records` | `headgear_body_formation` | material inputs, electricity, accepted bodies and formation waste | BOM; issue/return slips; scales; machine or area meter; waste transfer records | product code; route; material specification; issued mass; returned mass; meter start/end; accepted output mass; each waste mass and destination | Reconcile each batch from issued material through accepted output and separately weighed waste. Sum homogeneous records by product specification, then divide by accepted formed-body mass | kg; kWh | Per batch, aggregated monthly | Representative production period, normally at least 12 months or the complete campaign | All in-scope formation lines and subcontractors | per 1 kg reference flow | Scale calibration; meter identity; signed issue/return records; BOM revision; waste receipts; reconciliation residual |
+| `cp_blocking_records` | `blocking_shaping` | body input, water, utilities, fuel, output, wastewater and direct emissions | Batch log; water/steam/hot-water/fuel/electricity meters; scales; stack data | product code; body mass; water; steam; hot water; electricity; natural gas; LPG; output mass; wastewater; fuel factor or stack result | Record every supplied carrier separately and reconcile conditioned input, shaped output and water change. Normalize totals to accepted shaped-body mass; calculate emissions from recorded fuel only when not directly measured | kg; kWh; MJ | Per batch or shift, aggregated monthly | Representative production period | All blocking equipment and associated direct heat supply | per 1 kg reference flow | Meter calibration; fuel invoice reconciliation; moisture record; stack report or factor reference; operator log |
+| `cp_wet_finishing_records` | `wet_finishing` | body input, water, utilities, each formulation, output, wastewater and NMVOC | Batch recipe; chemical issue; meters; scales; wastewater and air monitoring | product code; recipe id; input/output mass and moisture; water; steam; hot water; electricity; each formulation mass and composition; wastewater; NMVOC data | Link every recipe charge and monitored release to the batch and finishing operation. Sum by product and operation, subtract documented returns, then divide by accepted dry finished-body mass | kg; kWh | Per batch, aggregated monthly | Representative production period | All in-scope wet-finishing and drying lines | per 1 kg reference flow | Recipe approval; chemical SDS/specification; meter calibration; laboratory results; moisture method; discharge record |
+| `cp_final_assembly_records` | `final_assembly_inspection` | body, components, electricity, accepted product and each waste | BOM; component issue/return; scales; electricity meter; inspection and waste records | product code; BOM revision; each component specification and mass; electricity; accepted item count and mass; textile waste; metal waste; defective product; destination | Reconcile incorporated components and rejected material to accepted net product for each product specification. Sum homogeneous batches and divide by accepted net headgear mass | kg; item; kWh | Per batch, aggregated monthly | Representative production period | All final assembly and inspection lines and subcontractors | per 1 kg reference flow | BOM coverage report; scale calibration; inspection criteria; reject log; waste transfer receipts; mass-balance residual |
+| `cp_packaging_records` | `packaging` | net product, each packaging component, electricity and packaging waste | Packaging specification; count; tare weighing; meter; waste records | product code; net product count/mass; each packaging component count and empty mass; grouped carton contents; electricity; paper waste; polyethylene waste | Weigh representative empty components and reconcile issued, returned, used and wasted packaging. Convert counts to mass, allocate grouped packaging by contained net product mass, then normalize to 1 kg net product | kg; item; kWh | Per packaging configuration and monthly aggregation | Representative production period | All product packing lines | per 1 kg reference flow | Calibrated scale; packaging specification; issue/return records; packing list; meter identity; waste receipt |
 
 ### Calculation Rules
 
@@ -1071,6 +1171,7 @@ Damaged or unused polyethylene film is weighed separately from paper-based packa
 | `calc_shared_electricity` | shared meter | process electricity = metered total × causal process driver / sum of causal drivers | meter total; machine time and measured/rated power or validated physical driver | allocated process kWh | `afw-pefcr-v3-1-2025` |
 | `calc_direct_combustion_emissions` | blocking fuel combustion | calculate each emission separately from recorded fuel and a disclosed applicable factor, or use direct measurement | fuel quantity and properties; factor or stack measurement | kg of one specified elementary emission | `ec-pef-method-2021` |
 | `calc_group_packaging` | corrugated carton and other grouped packaging | assigned packaging mass = measured empty package mass × reference-product net mass / total net product mass contained | empty packaging mass; contained product count and net mass | kg packaging assigned to reference product | `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

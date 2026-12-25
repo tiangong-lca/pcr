@@ -35,11 +35,11 @@ ASTM B161-25 identifies cold-worked seamless nickel pipe and tube and associated
 | How much | 1,000 kg accepted product |
 | How well | Conforms to the declared material, dimensional, heat-treatment, surface-condition, and inspection or test specification |
 | How long or cycle | One production lot at the factory gate; no use-stage service duration is represented |
-| reference_flow_link | The reference flow is the measured accepted-product mass normalized to 1,000 kg after rejects and fabrication scrap have been separated |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Tubes, pipes and tube or pipe fittings, of nickel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ ASTM B161-25 identifies cold-worked seamless nickel pipe and tube and associated
 | Required qualifiers | product form; nickel or nickel-alloy grade and material standard; seamless, welded, or wrought-fitting route; nominal dimensions and wall thickness; heat-treatment condition; surface and descaling condition; inspection or test standard; manufacturing geography; production technology; feedstock recycled-content claim; production period; accepted-product yield |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the measured accepted-product mass normalized to 1,000 kg after rejects and fabrication scrap have been separated
 
 ## 4. Measurement and Unit Rules
 
@@ -95,12 +97,14 @@ The single integrated process prevents route variants from multiplying common ut
 
 Record the mass of nickel or nickel-alloy billet that physically enters the process when the declared product follows a seamless extrusion, piercing, or drawing route.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Nickel-alloy billet
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass consumed by the declared seamless production lot; use `not_applicable` only when the selected route does not use billet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -110,12 +114,14 @@ Record the mass of nickel or nickel-alloy billet that physically enters the proc
 
 Record the mass of flat-rolled nickel material that is formed and welded when the declared product follows a welded tube or pipe route.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Flat-rolled nickel material
 - Flow property / unit: Mass / kg
 - Amount rule: measured flat-rolled feedstock mass consumed by the declared welded production lot; use `not_applicable` only when the selected route does not use flat-rolled feedstock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -125,12 +131,14 @@ Record the mass of flat-rolled nickel material that is formed and welded when th
 
 Record the mass of nickel-alloy forging stock that is shaped into a wrought fitting when this feedstock form is used. Other actual fitting feedstock forms must be added as their own atomic rows.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Nickel-alloy forging
 - Flow property / unit: Mass / kg
 - Amount rule: measured forging mass consumed by the declared fitting production lot; use `not_applicable` only when the selected route does not use forging stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_records`
@@ -140,12 +148,14 @@ Record the mass of nickel-alloy forging stock that is shaped into a wrought fitt
 
 Record metered electrical energy consumed by forming, welding, heat treatment, finishing, testing, ventilation, and directly attributable auxiliary equipment within the foreground boundary.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to the declared production lot and converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -155,12 +165,14 @@ Record metered electrical energy consumed by forming, welding, heat treatment, f
 
 Record natural gas combusted on site for furnaces or other directly attributable heating. Use `not_applicable` when no natural gas crosses the foreground boundary.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered or purchase-reconciled gas volume at the declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas_records`
@@ -170,12 +182,14 @@ Record natural gas combusted on site for furnaces or other directly attributable
 
 Record net process water supplied for cooling, rinsing, descaling, cleaning, or hydrostatic testing when it crosses the foreground boundary. Exclude recirculated water that does not cross the boundary.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water mass, or measured volume converted with documented density, less separately metered return leaving as product water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water_records`
@@ -185,12 +199,14 @@ Record net process water supplied for cooling, rinsing, descaling, cleaning, or 
 
 Record industrial argon supplied to welding or protected-atmosphere operations when it physically crosses the foreground boundary. Do not combine it with carbon dioxide, helium, nitrogen, or another gas.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Industrial argon
 - Flow property / unit: Volume / m3
 - Amount rule: metered, cylinder-stock-reconciled, or supplier-invoiced argon volume at the declared reference conditions; use `not_applicable` when argon is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_argon_records`
@@ -208,12 +224,14 @@ Record industrial argon supplied to welding or protected-atmosphere operations w
 
 Record only product that has passed the declared dimensional, condition, and inspection or test requirements at the factory gate. Rejects and offcuts are not included in this output.
 
+Output measurement — measured accepted-product mass normalized to exactly 1,000 kg. Source basis — 1,000 kg accepted reference product.
+
 - Selected flow: Tubes, pipes and tube or pipe fittings, of nickel
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted-product mass normalized to exactly 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_accepted_product_records`
@@ -225,12 +243,14 @@ Record only product that has passed the declared dimensional, condition, and ins
 
 Record offcuts, chips, trimmings, rejected pieces, and other metallic fabrication scrap only when they are segregated as one nickel-alloy scrap stream with the declared grade family. Smelter slag is not this flow.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Nickel-alloy fabrication scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass leaving the foreground process as segregated nickel-alloy fabrication scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_records`
@@ -240,12 +260,14 @@ Record offcuts, chips, trimmings, rejected pieces, and other metallic fabricatio
 
 Record aqueous waste from wet descaling, rinsing, cleaning, or hydrostatic-test water management only when it leaves the foreground process as a separately characterized nickel-bearing wastewater stream.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: Nickel-bearing process wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured wastewater volume leaving the foreground boundary; use `not_applicable` when no such wastewater stream leaves the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -257,12 +279,14 @@ Record aqueous waste from wet descaling, rinsing, cleaning, or hydrostatic-test 
 
 Calculate only the direct fossil carbon dioxide emitted from natural gas combusted inside the foreground boundary. Upstream fuel-supply and electricity-generation emissions remain in background datasets.
 
+Source basis — per 1,000 kg accepted product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: recorded natural-gas use multiplied by the documented site, supplier, or jurisdictional carbon content and oxidation basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_natural_gas_records`
@@ -278,18 +302,20 @@ Calculate only the direct fossil carbon dioxide emitted from natural gas combust
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `integrated_nickel_product_manufacture` | nickel-bearing feedstock | weighbridge, scale, goods-receipt, stock, and production-order records | material grade; product form; supplier; lot; gross mass; tare; returned mass; route | reconcile calibrated mass records to production orders and inventory movements | kg | each receipt and production lot | representative continuous 12-month period or all lots in a shorter declared campaign | all foreground manufacturing operations | sum net consumed mass by atomic feedstock row, then normalize by accepted-product mass | scale calibration; material certificates; purchase and stock reconciliation; lot traceability |
-| `cp_electricity_records` | `integrated_nickel_product_manufacture` | electricity | submeter and facility meter records | meter id; opening and closing readings; kWh; production order; allocation driver | use submetered consumption first; reconcile to facility totals and document any allocation | kWh and MJ | each shift or production lot; monthly reconciliation | representative continuous 12-month period or declared campaign | all included equipment and attributable auxiliaries | convert kWh to MJ, allocate only unavoidable shared use, and normalize by accepted-product mass | meter calibration; invoices; reconciliation and allocation worksheet |
-| `cp_natural_gas_records` | `integrated_nickel_product_manufacture` | natural gas and direct fossil CO2 | gas meter, invoice, fuel analysis, and production records | volume; pressure; temperature; dry or wet basis; carbon content or calorific value; oxidation basis; furnace; production order | reconcile meters and invoices; retain the factor source used for direct CO2 calculation | m3 and kg CO2 | each production lot or monthly with production-order allocation | representative continuous 12-month period or declared campaign | on-site combustion within the foreground boundary | correct volume to the declared condition, allocate by causal furnace driver, calculate direct CO2, and normalize by accepted-product mass | meter calibration; invoices; gas specification; factor document; calculation worksheet |
-| `cp_process_water_records` | `integrated_nickel_product_manufacture` | process water | water meters, tank records, and operating logs | inlet volume or mass; return; discharge; density; operation; production order | meter make-up and separately metered return; document density conversion where used | kg and m3 | each shift or production lot; monthly reconciliation | representative continuous 12-month period or declared campaign | all included wet operations | calculate net boundary-crossing process water and normalize by accepted-product mass | meter calibration; water balance; density basis; operating log |
-| `cp_argon_records` | `integrated_nickel_product_manufacture` | industrial argon | gas meter, cylinder stock, and invoice records | gas identity; purity; cylinder capacity; opening and closing stock; receipts; pressure; temperature; production order | meter or reconcile cylinder stock and purchases, excluding other shielding gases | m3 | each production lot; monthly reconciliation | representative continuous 12-month period or declared campaign | welding or protected-atmosphere operations that use argon | correct to the declared volume condition and normalize by accepted-product mass | gas certificate; meter calibration or cylinder reconciliation; invoices |
+| `cp_material_mass_records` | `integrated_nickel_product_manufacture` | nickel-bearing feedstock | weighbridge, scale, goods-receipt, stock, and production-order records | material grade; product form; supplier; lot; gross mass; tare; returned mass; route | reconcile calibrated mass records to production orders and inventory movements. sum net consumed mass by atomic feedstock row, then normalize by accepted-product mass | kg | each receipt and production lot | representative continuous 12-month period or all lots in a shorter declared campaign | all foreground manufacturing operations | per 1000 kg reference flow | scale calibration; material certificates; purchase and stock reconciliation; lot traceability |
+| `cp_electricity_records` | `integrated_nickel_product_manufacture` | electricity | submeter and facility meter records | meter id; opening and closing readings; kWh; production order; allocation driver | use submetered consumption first; reconcile to facility totals and document any allocation. convert kWh to MJ, allocate only unavoidable shared use, and normalize by accepted-product mass | kWh and MJ | each shift or production lot; monthly reconciliation | representative continuous 12-month period or declared campaign | all included equipment and attributable auxiliaries | per 1000 kg reference flow | meter calibration; invoices; reconciliation and allocation worksheet |
+| `cp_natural_gas_records` | `integrated_nickel_product_manufacture` | natural gas and direct fossil CO2 | gas meter, invoice, fuel analysis, and production records | volume; pressure; temperature; dry or wet basis; carbon content or calorific value; oxidation basis; furnace; production order | reconcile meters and invoices; retain the factor source used for direct CO2 calculation. correct volume to the declared condition, allocate by causal furnace driver, calculate direct CO2, and normalize by accepted-product mass | m3 and kg CO2 | each production lot or monthly with production-order allocation | representative continuous 12-month period or declared campaign | on-site combustion within the foreground boundary | per 1000 kg reference flow | meter calibration; invoices; gas specification; factor document; calculation worksheet |
+| `cp_process_water_records` | `integrated_nickel_product_manufacture` | process water | water meters, tank records, and operating logs | inlet volume or mass; return; discharge; density; operation; production order | meter make-up and separately metered return; document density conversion where used. calculate net boundary-crossing process water and normalize by accepted-product mass | kg and m3 | each shift or production lot; monthly reconciliation | representative continuous 12-month period or declared campaign | all included wet operations | per 1000 kg reference flow | meter calibration; water balance; density basis; operating log |
+| `cp_argon_records` | `integrated_nickel_product_manufacture` | industrial argon | gas meter, cylinder stock, and invoice records | gas identity; purity; cylinder capacity; opening and closing stock; receipts; pressure; temperature; production order | meter or reconcile cylinder stock and purchases, excluding other shielding gases. correct to the declared volume condition and normalize by accepted-product mass | m3 | each production lot; monthly reconciliation | representative continuous 12-month period or declared campaign | welding or protected-atmosphere operations that use argon | per 1000 kg reference flow | gas certificate; meter calibration or cylinder reconciliation; invoices |
 | `cp_accepted_product_records` | `integrated_nickel_product_manufacture` | accepted product | calibrated scale, production, inspection, and test records | product form; grade; dimensions; route; lot; measured mass; disposition; test status | sum only accepted saleable product mass linked to the declared lot | kg | each production lot | all represented lots | factory-gate accepted product | divide every included exchange by accepted mass and multiply by 1,000 kg | scale calibration; inspection release; test certificate; lot reconciliation |
-| `cp_scrap_records` | `integrated_nickel_product_manufacture` | nickel-alloy fabrication scrap | scrap scales, bins, transfer notes, and disposition records | grade family; source operation; mass; destination; recovery status; lot | weigh segregated metallic scrap and prevent mixing with slag or non-nickel waste | kg | each bin transfer and production lot | representative continuous 12-month period or declared campaign | all included fabrication and finishing operations | sum segregated scrap by grade family and normalize by accepted-product mass | scale calibration; bin identification; transfer note; mass-balance reconciliation |
-| `cp_wastewater_records` | `integrated_nickel_product_manufacture` | nickel-bearing process wastewater | discharge meter, tank, treatment, and laboratory records | volume; source operation; nickel concentration; other declared constituents; treatment; destination; lot | meter the separately characterized stream and retain representative analyses | m3 | each discharge or daily total; analysis at the documented compliance frequency | representative continuous 12-month period or declared campaign | wet operations within the foreground boundary | sum only the qualifying stream leaving the boundary and normalize by accepted-product mass | meter calibration; sampling plan; laboratory report; treatment and discharge record |
+| `cp_scrap_records` | `integrated_nickel_product_manufacture` | nickel-alloy fabrication scrap | scrap scales, bins, transfer notes, and disposition records | grade family; source operation; mass; destination; recovery status; lot | weigh segregated metallic scrap and prevent mixing with slag or non-nickel waste. sum segregated scrap by grade family and normalize by accepted-product mass | kg | each bin transfer and production lot | representative continuous 12-month period or declared campaign | all included fabrication and finishing operations | per 1000 kg reference flow | scale calibration; bin identification; transfer note; mass-balance reconciliation |
+| `cp_wastewater_records` | `integrated_nickel_product_manufacture` | nickel-bearing process wastewater | discharge meter, tank, treatment, and laboratory records | volume; source operation; nickel concentration; other declared constituents; treatment; destination; lot | meter the separately characterized stream and retain representative analyses. sum only the qualifying stream leaving the boundary and normalize by accepted-product mass | m3 | each discharge or daily total; analysis at the documented compliance frequency | representative continuous 12-month period or declared campaign | wet operations within the foreground boundary | per 1000 kg reference flow | meter calibration; sampling plan; laboratory report; treatment and discharge record |
 
 ### Calculation Rules
 

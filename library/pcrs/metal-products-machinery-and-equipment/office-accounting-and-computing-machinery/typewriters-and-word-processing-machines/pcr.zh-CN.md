@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 以 1 kg 整机净质量为生产声明单位；记录每台整机质量 |
 | How well | 通过型号特定的键盘响应及打印或文字处理功能验收 |
 | How long or cycle | 一个生产批次；该部分清单不含全寿命服务，生命周期比较须另行定义 |
-| reference_flow_link | reference_product：1 kg；乘以实测每台质量得到每台机器清单 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 型号；机械/电动/电子驱动；打印技术；文本存储及显示配置；每台质量；随附附件；验收条件；地域；生产期间；组件起始边界 |
 
 数据集元数据须声明全部限定信息。按质量归一的工厂数据集不代表功能等效；比较须采用相同的文本产出、质量、工作周期、寿命和下游边界。
+
+产品及交付条件　reference_product：1 kg；乘以实测每台质量得到每台机器清单
 
 ## 4. 计量与单位规则
 
@@ -95,7 +97,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -109,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -123,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -137,7 +139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -151,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -165,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -179,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -193,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_energy`
@@ -207,7 +209,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -220,12 +222,14 @@ sync_with: pcr.en-US.md
 
 记录验收合格整机净质量；声明所含附件并排除运输包装。
 
+产出计量　采集批次数量并除以合格整机净质量；归一后参考产出等于 1 kg。
+
 - 选定流：打字机和文字处理机 `23a1e086-b873-4bcc-89a9-e300fab7eef6`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：采集批次数量并除以合格整机净质量；归一后参考产出等于 1 kg。
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_material`
@@ -241,7 +245,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_waste`
@@ -255,7 +259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_waste`
@@ -269,7 +273,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集该交换实际批次数量并除以合格整机净质量。不发生该交换时须记录不适用依据。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格整机净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_waste`
@@ -284,13 +288,15 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_material | machine_assembly | 组件、包装及参考质量 | 物料清单和批次验收 | 型号、组件代码、领退料 kg、库存变动、合格台数、每台净 kg、所含子组件 | 称量代表性型号组件，将领料、库存和合格产量核对 | kg | 每批 | 声明的代表性生产期间 | 声明装配场址 | 净领料 kg 除以合格净产出 kg；产出 kg 为台数乘以实测每台 kg | 校准、物料清单版本及测试验收记录 |
-| cp_energy | machine_assembly | 装配用电 | 分表及厂区账单 | 电表编号、始末 kWh、产线工时、厂区总量、分配份额、产出 kg | 计量产线；辅助负荷份额与厂区总量核对 | MJ | 每批或核对后的报告期 | 与生产期间一致 | 同一场址 | 净 kWh 乘以 3.6 后除以合格产出 kg | 电表校准、账单及分配依据 |
-| cp_waste | machine_assembly | 分选废品 | 称量单及转移单 | 废物流编号、材料、危险属性、kg、日期、去向、库存变动、产出 kg | 分别称量各废物流；核对外运量和库存变化 | kg | 每次外运及批次核对 | 同一生产期间 | 同一场址 | 产生废物 kg 除以合格产出 kg | 称量记录、转移单及去向证据 |
+| cp_material | machine_assembly | 组件、包装及参考质量 | 物料清单和批次验收 | 型号、组件代码、领退料 kg、库存变动、合格台数、每台净 kg、所含子组件 | 称量代表性型号组件，将领料、库存和合格产量核对。净领料 kg 除以合格净产出 kg；产出 kg 为台数乘以实测每台 kg | kg | 每批 | 声明的代表性生产期间 | 声明装配场址 | 每 1 kg 参考流 | 校准、物料清单版本及测试验收记录 |
+| cp_energy | machine_assembly | 装配用电 | 分表及厂区账单 | 电表编号、始末 kWh、产线工时、厂区总量、分配份额、产出 kg | 计量产线；辅助负荷份额与厂区总量核对。净 kWh 乘以 3.6 后除以合格产出 kg | MJ | 每批或核对后的报告期 | 与生产期间一致 | 同一场址 | 每 1 kg 参考流 | 电表校准、账单及分配依据 |
+| cp_waste | machine_assembly | 分选废品 | 称量单及转移单 | 废物流编号、材料、危险属性、kg、日期、去向、库存变动、产出 kg | 分别称量各废物流；核对外运量和库存变化。产生废物 kg 除以合格产出 kg | kg | 每次外运及批次核对 | 同一生产期间 | 同一场址 | 每 1 kg 参考流 | 称量记录、转移单及去向证据 |
 
 ### 计算规则
 

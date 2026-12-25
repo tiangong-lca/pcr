@@ -33,11 +33,11 @@ The boundary includes POS terminals and network-connectable cash registers, ATMs
 | How much | 1 kg of finished reference product at the factory gate |
 | How well | Conforms to the declared model configuration and has passed the manufacturer's release, functional and security tests |
 | How long or cycle | One reported production period; service life and use-phase duty cycle are declared separately and are outside this factory-gate functional unit |
-| reference_flow_link | The normalized output row `finished_terminal_output` provides the reference product |
+| reference_flow_link | `finished_terminal_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Point-of-sale terminals, ATMs and similar machines `2c387020-8faf-4bc5-bdc3-a3111560c91b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The boundary includes POS terminals and network-connectable cash registers, ATMs
 | Required qualifiers | product family (POS terminal, connected cash register, ATM, or similar machine); model and hardware configuration; unit mass; display type; enclosure material; power-supply type; integrated printer, card reader, keypad, cash dispenser and safe presence; software/firmware release; test coverage; packing included or excluded; production geography; reporting period; factory-gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The normalized output row `finished_terminal_output` provides the reference product
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Record the mass of the populated PCB assembly installed in the finished machine 
 - Amount rule: Measured net installed mass plus documented assembly loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_packaging_mass`
@@ -114,7 +116,7 @@ Record the mass of each LCD display module installed in products that contain on
 - Amount rule: Measured net installed mass plus documented assembly loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_packaging_mass`
@@ -129,7 +131,7 @@ Record the mass of the internal or bundled AC/DC power-supply unit. Keep the UUI
 - Amount rule: Measured net installed or bundled mass plus documented assembly loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_packaging_mass`
@@ -144,7 +146,7 @@ Record the mass of the painted steel enclosure or safe body installed in the dec
 - Amount rule: Measured net installed mass plus documented fabrication or fitting loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_packaging_mass`
@@ -159,7 +161,7 @@ Record the mass of the injection-moulded ABS enclosure installed in the declared
 - Amount rule: Measured net installed mass plus documented fitting loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_packaging_mass`
@@ -174,7 +176,7 @@ Record purchased electricity metered for assembly, configuration, functional/sec
 - Amount rule: Metered electricity attributable to the reporting period, converted to MJ and normalized by released product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_metering`
@@ -189,7 +191,7 @@ Record corrugated board boxes consumed for products whose factory-gate reference
 - Amount rule: Measured box mass issued to conforming products, net of documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_packaging_mass`
@@ -204,7 +206,7 @@ Record the mass of expanded polyethylene foam inserts used to protect the finish
 - Amount rule: Measured insert mass issued to conforming products, net of documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_packaging_mass`
@@ -222,12 +224,14 @@ Record the mass of expanded polyethylene foam inserts used to protect the finish
 
 Record only conforming finished products released at the factory gate. The exact Tiangong state-100 reference-product flow is used.
 
+Output measurement — Measured released product mass normalized to exactly 1 kg.
+
 - Selected flow: Point-of-sale terminals, ATMs and similar machines `2c387020-8faf-4bc5-bdc3-a3111560c91b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured released product mass normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output_mass`
@@ -244,7 +248,7 @@ Record rejected or damaged populated boards that become waste at the reporting f
 - Amount rule: Weighed segregated populated-board waste sent to storage or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_segregated_waste_mass`
@@ -259,7 +263,7 @@ Record steel offcuts generated by enclosure fitting or onsite fabrication. Use n
 - Amount rule: Weighed segregated steel offcuts leaving the process as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_segregated_waste_mass`
@@ -274,7 +278,7 @@ Record ABS enclosure trimming, fitting or breakage waste as one segregated polym
 - Amount rule: Weighed segregated ABS scrap leaving the process as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_segregated_waste_mass`
@@ -289,7 +293,7 @@ Record damaged boxes and cardboard offcuts that become waste at the reporting fa
 - Amount rule: Weighed cardboard packaging waste leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released finished terminal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_segregated_waste_mass`
@@ -309,14 +313,16 @@ No direct elementary exchange is prescribed for this assembly process. Site-spec
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_packaging_mass` | `terminal_final_assembly` | installed components and shipped packaging | BOM, goods issue, receiving record, calibrated scale record | model id; component id; quantity issued; quantity returned; measured unit mass; reject mass; packing inclusion | Reconcile released-model BOM with warehouse issues/returns and model-specific scale checks | kg | Each model/revision and reporting period | Complete reporting period | All reporting-site assembly and packing lines | Sum net issued mass attributable to released products; add documented onsite loss only once | Approved BOM revision, issue/return reconciliation, scale calibration, variance investigation |
-| `cp_electricity_metering` | `terminal_final_assembly` | assembly and test electricity | electricity meter and equipment runtime record | meter start/end; multiplier; line/test station; runtime; model; released mass; allocation driver | Read dedicated meters where available; otherwise reconcile shared meters and documented causal allocation drivers | kWh and MJ | At least monthly and at model/test-programme change | Complete reporting period | All included assembly, configuration, test and packing equipment | Convert kWh to MJ, subtract documented excluded loads, allocate residual shared use, divide by released mass | Meter identifier and calibration, bill reconciliation, load boundary diagram, allocation record |
+| `cp_component_packaging_mass` | `terminal_final_assembly` | installed components and shipped packaging | BOM, goods issue, receiving record, calibrated scale record | model id; component id; quantity issued; quantity returned; measured unit mass; reject mass; packing inclusion | Reconcile released-model BOM with warehouse issues/returns and model-specific scale checks. Sum net issued mass attributable to released products; add documented onsite loss only once | kg | Each model/revision and reporting period | Complete reporting period | All reporting-site assembly and packing lines | per 1 kg reference flow | Approved BOM revision, issue/return reconciliation, scale calibration, variance investigation |
+| `cp_electricity_metering` | `terminal_final_assembly` | assembly and test electricity | electricity meter and equipment runtime record | meter start/end; multiplier; line/test station; runtime; model; released mass; allocation driver | Read dedicated meters where available; otherwise reconcile shared meters and documented causal allocation drivers. Convert kWh to MJ, subtract documented excluded loads, allocate residual shared use, divide by released mass | kWh and MJ | At least monthly and at model/test-programme change | Complete reporting period | All included assembly, configuration, test and packing equipment | per 1 kg reference flow | Meter identifier and calibration, bill reconciliation, load boundary diagram, allocation record |
 | `cp_product_output_mass` | `terminal_final_assembly` | released finished product | release record and calibrated scale record | model; serial/batch; released quantity; unpacked mass; packed mass; packing declaration | Reconcile release records with model-specific measured mass and reject records | kg | Each model/revision and reporting period | Complete reporting period | All included production lines | Sum only conforming released mass in the declared packing state | Release authorization, scale calibration, packed/unpacked mass reconciliation |
-| `cp_segregated_waste_mass` | `terminal_final_assembly` | PCB, steel, ABS and cardboard waste | waste-container scale ticket and transfer manifest | waste identity; container tare/gross; contamination; date; source line; destination; supplier return flag | Weigh each segregated stream and reconcile internal storage change and outbound manifests | kg | Each transfer; aggregate monthly | Complete reporting period including opening and closing stock | All included production and waste-storage areas | Net generated waste = outbound + closing stock - opening stock; exclude documented non-waste supplier returns | Scale calibration, photographs/labels, manifests, stock reconciliation, contamination notes |
+| `cp_segregated_waste_mass` | `terminal_final_assembly` | PCB, steel, ABS and cardboard waste | waste-container scale ticket and transfer manifest | waste identity; container tare/gross; contamination; date; source line; destination; supplier return flag | Weigh each segregated stream and reconcile internal storage change and outbound manifests. Net generated waste = outbound + closing stock - opening stock; exclude documented non-waste supplier returns | kg | Each transfer; aggregate monthly | Complete reporting period including opening and closing stock | All included production and waste-storage areas | per 1 kg reference flow | Scale calibration, photographs/labels, manifests, stock reconciliation, contamination notes |
 
 ### Calculation Rules
 

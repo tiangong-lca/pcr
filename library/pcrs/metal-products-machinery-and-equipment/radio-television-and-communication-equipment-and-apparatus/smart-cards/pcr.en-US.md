@@ -35,11 +35,13 @@ This PCR does not cover bare semiconductor dies or wafers, standalone integrated
 | How much | 1 kg of accepted smart cards, excluding packaging unless packaging is explicitly included and separately reported |
 | How well | Meets the declared physical, interface, electrical, visual, personalization, and quality-acceptance specification |
 | How long or cycle | One production lot or reporting campaign; service life is disclosed separately and is not the normalization basis |
-| reference_flow_link | Accepted reference-product output from `p_final_test_packaging`, or from `p_lamination_print_cut` when personalization and separate final packaging are outside the declared boundary |
+| reference_flow_link | `reference_smart_cards` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ This PCR does not cover bare semiconductor dies or wafers, standalone integrated
 | Required qualifiers | interface: contact/contactless/dual-interface; card-body material and layer construction; chip/module type and whether supplied as die, module, or inlay; antenna conductor, substrate, and integration route when applicable; single-chip or multi-chip implementation; dimensions and thickness; measured unit mass; personalization state and included personalization operations; application class; accepted-card count and mass; scrap, reject, and rework count and mass; packaging inclusion; manufacturing geography and reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Accepted reference-product output from `p_final_test_packaging`, or from `p_lamination_print_cut` when personalization and separate final packaging are outside the declared boundary
 
 ## 4. Measurement and Unit Rules
 
@@ -102,13 +106,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record each resin, polymer sheet, paper/fibre layer, coating, overlay, recycled-content feedstock, or other declared card-body material that crosses the foreground boundary. Material family, grade, recycled or biobased content, supplier dataset, and issued/returned mass must remain distinguishable.
 
+Source basis — per kg prepared card-body output.
+
 - Selected flow: Route-specific card-body material or prepared sheet; exact Tiangong UUID selected by declared material profile
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass minus documented unused returns, normalized to prepared card-body output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared card-body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_card_body_records`
 - Sources: `iso-iec-7810-2019`
@@ -117,13 +123,15 @@ Record each resin, polymer sheet, paper/fibre layer, coating, overlay, recycled-
 
 Record metered electricity, heat, compressed air, and other energy carriers used for compounding, sheet preparation, printing preparation, forming, or blank preparation within this process.
 
+Source basis — per kg prepared card-body output.
+
 - Selected flow: Site- and carrier-specific energy flow
 - Flow property / unit: Energy / MJ or kWh as metered
 - Amount rule: metered process energy allocated to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared card-body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_card_body_records`
 
@@ -139,13 +147,15 @@ Record metered electricity, heat, compressed air, and other energy carriers used
 
 Record the conforming intermediate output transferred to antenna/inlay, module, or lamination operations, with material construction and dimensions preserved.
 
+Source basis — per kg prepared card-body output.
+
 - Selected flow: Prepared smart-card body sheet or blank; exact Tiangong UUID selected if a matching published row exists
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared card-body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_card_body_records`
 
@@ -155,13 +165,15 @@ Record the conforming intermediate output transferred to antenna/inlay, module, 
 
 Record trim, start-up losses, off-specification sheets, and rejected blanks separately by material family and destination. Recycled internal returns must not be counted both as waste output and new external input.
 
+Source basis — per kg prepared card-body output.
+
 - Selected flow: Route- and material-specific production waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste leaving the process, separated from internally reworked or recycled material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared card-body output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_card_body_records`
 
@@ -177,13 +189,15 @@ Record trim, start-up losses, off-specification sheets, and rejected blanks sepa
 
 For contactless or dual-interface cards, record conductor material and geometry route, inlay substrate, conductive adhesive or connection material, and purchased antenna/inlay inputs. Omit this row for contact-only products and state that it is not applicable.
 
+Source basis — per kg conforming inlay or antenna-equipped body.
+
 - Selected flow: Route-specific antenna conductor, substrate, and connection materials; exact Tiangong UUIDs selected by declared design
 - Flow property / unit: Mass / kg
 - Amount rule: measured material issues minus documented returns for accepted inlay output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming inlay or antenna-equipped body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_antenna_inlay_records`
 - Sources: `iso-iec-14443-1-2018`; `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -192,13 +206,15 @@ For contactless or dual-interface cards, record conductor material and geometry 
 
 Record metered energy for wire embedding, etching, printing, bonding, testing, and other included antenna or inlay operations.
 
+Source basis — per kg conforming inlay or antenna-equipped body.
+
 - Selected flow: Site- and carrier-specific energy flow
 - Flow property / unit: Energy / MJ or kWh as metered
 - Amount rule: metered process energy assigned to the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming inlay or antenna-equipped body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_antenna_inlay_records`
 
@@ -214,13 +230,15 @@ Record metered energy for wire embedding, etching, printing, bonding, testing, a
 
 Record output mass and count after continuity, resonance, or other declared electrical acceptance tests.
 
+Source basis — per kg conforming inlay or antenna-equipped body.
+
 - Selected flow: Product-specific contactless antenna inlay or antenna-equipped card body
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming output mass and accepted count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming inlay or antenna-equipped body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_antenna_inlay_records`
 
@@ -230,13 +248,15 @@ Record output mass and count after continuity, resonance, or other declared elec
 
 Record conductor, substrate, connection, and electrical-test rejects by material and destination.
 
+Source basis — per kg conforming inlay or antenna-equipped body.
+
 - Selected flow: Route-specific antenna/inlay production waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass leaving the process, net of successful rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming inlay or antenna-equipped body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_antenna_inlay_records`
 
@@ -252,13 +272,15 @@ Record conductor, substrate, connection, and electrical-test rejects by material
 
 Record the exact secure IC form and interface configuration: bare die, contact module, contactless module/inlay, or dual-interface module/inlay. Do not substitute the verified contact-module flow for contactless-only or dual-interface products.
 
+Source basis — per kg conforming module-equipped card construction.
+
 - Selected flow: Product- and interface-specific chip/module/inlay; exact Tiangong UUID selected after profile matching
 - Flow property / unit: Mass / kg
 - Amount rule: measured received and issued mass, reconciled with module count and sampled unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming module-equipped card construction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_module_embedding_records`
 - Sources: `emvco-contact-chip`; `iso-iec-14443-1-2018`; `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -267,13 +289,15 @@ Record the exact secure IC form and interface configuration: bare die, contact m
 
 Record cavity preparation, adhesives, conductive connections, encapsulants, solder or bonding materials, and metered energy used in the declared attachment route.
 
+Source basis — per kg conforming module-equipped card construction.
+
 - Selected flow: Route-specific attachment material and energy flows
 - Flow property / unit: Mass / kg for materials; energy / MJ or kWh for carriers
 - Amount rule: measured material issues and metered energy assigned to the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming module-equipped card construction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_module_embedding_records`
 
@@ -289,13 +313,15 @@ Record cavity preparation, adhesives, conductive connections, encapsulants, sold
 
 Record conforming output mass and count after connection and basic electrical checks.
 
+Source basis — per kg conforming module-equipped card construction.
+
 - Selected flow: Product-specific module-equipped smart-card construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming output mass and accepted count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming module-equipped card construction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_module_embedding_records`
 
@@ -305,13 +331,15 @@ Record conforming output mass and count after connection and basic electrical ch
 
 Record damaged chips/modules, failed connections, rejected bodies, and recovered components separately, with final destinations.
 
+Source basis — per kg conforming module-equipped card construction.
+
 - Selected flow: Route-specific electronic and card-body production wastes
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass leaving the process, net of documented recovery and successful rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming module-equipped card construction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_module_embedding_records`
 
@@ -327,13 +355,15 @@ Record damaged chips/modules, failed connections, rejected bodies, and recovered
 
 Record prepared bodies, antenna/inlays where applicable, module-equipped constructions, overlays, inks, coatings, adhesives, and security or surface features entering the declared operations.
 
+Source basis — per kg conforming unpersonalized cards.
+
 - Selected flow: Product-specific prepared constructions and route-specific materials
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred intermediate mass plus net issued auxiliary material mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming unpersonalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lamination_print_cut_records`
 - Sources: `iso-iec-7810-2019`; `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -342,13 +372,15 @@ Record prepared bodies, antenna/inlays where applicable, module-equipped constru
 
 Record metered electricity, heat, compressed air, and other energy used for layer assembly, lamination/pressing, printing, curing, finishing, punching, and cutting.
 
+Source basis — per kg conforming unpersonalized cards.
+
 - Selected flow: Site- and carrier-specific energy flow
 - Flow property / unit: Energy / MJ or kWh as metered
 - Amount rule: metered process energy assigned to the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unpersonalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lamination_print_cut_records`
 
@@ -364,13 +396,15 @@ Record metered electricity, heat, compressed air, and other energy used for laye
 
 Record dimensionally, visually, and electrically conforming cards before product-specific personalization. When this is the reference product, link it to the declared reference flow and state that personalization is excluded.
 
+Source basis — per kg conforming unpersonalized cards.
+
 - Selected flow: Smart card, unpersonalized (embedded module, laminated/finished) `d0e27754-4f25-412f-b693-80d41310168e` only when the product and boundary match this narrower identity
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming output mass and accepted count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming unpersonalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lamination_print_cut_records`
 
@@ -380,13 +414,15 @@ Record dimensionally, visually, and electrically conforming cards before product
 
 Record trim, delamination, print rejects, dimension rejects, and damaged electronic constructions separately by material/electronic content and destination.
 
+Source basis — per kg conforming unpersonalized cards.
+
 - Selected flow: Route-specific composite or electronic-containing production waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass leaving the process, net of successful rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unpersonalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lamination_print_cut_records`
 
@@ -402,13 +438,15 @@ Record trim, delamination, print rejects, dimension rejects, and damaged electro
 
 Record the incoming physical cards by mass, count, interface, material construction, chip/module, antenna configuration, dimensions, and prior personalization state. The upstream card dataset must not be reconstructed inside this process.
 
+Source basis — per kg accepted personalized cards.
+
 - Selected flow: Smart card, unpersonalized (embedded module, laminated/finished) `d0e27754-4f25-412f-b693-80d41310168e` only when the incoming card matches this narrower identity
 - Flow property / unit: Mass / kg
 - Amount rule: measured incoming lot mass reconciled with card count and unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted personalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_personalization_records`
 - Sources: `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -417,13 +455,15 @@ Record the incoming physical cards by mass, count, interface, material construct
 
 Record overlays, ribbons, inks, laser consumables, labels, carriers, key-injection or encoding equipment energy, and other physical inputs. Digital profiles or subscription services are not mass inputs to the physical card and must not be modelled as smart-card products.
 
+Source basis — per kg accepted personalized cards.
+
 - Selected flow: Route-specific personalization material and energy flows
 - Flow property / unit: Mass / kg for materials; energy / MJ or kWh for carriers
 - Amount rule: measured material issues and metered energy assigned to the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted personalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_personalization_records`
 - Sources: `nist-fips-201-3-front-end`; `gsma-sgp22-v3-1`
@@ -440,13 +480,15 @@ Record overlays, ribbons, inks, laser consumables, labels, carriers, key-injecti
 
 Record mass and count after required logical, visual, and interface tests, with personalization state and application class declared.
 
+Source basis — per kg accepted personalized cards.
+
 - Selected flow: Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass or accepted count multiplied by representative measured unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted personalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_personalization_records`
 
@@ -456,13 +498,15 @@ Record mass and count after required logical, visual, and interface tests, with 
 
 Record incorrect orders, encoding failures, visual defects, security rejects, successful rework, and secure destruction by count, mass, reason, and destination.
 
+Source basis — per kg accepted personalized cards.
+
 - Selected flow: Route-specific electronic-containing reject card waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass leaving the process after subtracting successfully reworked cards
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted personalized cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_personalization_records`
 - Sources: `lindgreen-debit-card-lca-2017`
@@ -479,13 +523,15 @@ Record incorrect orders, encoding failures, visual defects, security rejects, su
 
 Record incoming cards by prior personalization state and reconcile mass and count with released, reworked, and rejected outputs.
 
+Source basis — per kg accepted reference cards.
+
 - Selected flow: Product-specific unpersonalized, pre-personalized, or personalized smart cards
 - Flow property / unit: Mass / kg
 - Amount rule: measured incoming mass reconciled with card count and representative unit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted reference cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release_records`
 
@@ -493,13 +539,15 @@ Record incoming cards by prior personalization state and reconcile mass and coun
 
 Record trays, carriers, envelopes, cartons, labels, protective materials, and metered testing/packaging energy. Packaging mass remains outside the smart-card reference mass unless explicitly declared otherwise.
 
+Source basis — per kg accepted reference cards.
+
 - Selected flow: Packaging material and site-specific energy flows
 - Flow property / unit: Mass / kg for packaging; energy / MJ or kWh for carriers
 - Amount rule: measured packaging issues and metered energy assigned to the released lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted reference cards
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release_records`
 
@@ -515,12 +563,18 @@ Record trays, carriers, envelopes, cartons, labels, protective materials, and me
 
 This is the reference output. Record accepted mass, count, measured unit-mass basis, interface, material construction, chip/module, antenna where applicable, dimensions, personalization state, and packaging inclusion.
 
+Calculation — measured accepted lot mass; count-derived mass is allowed only under `calc_reference_mass`.
+
+Measurement basis — Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Smart cards `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted lot mass; count-derived mass is allowed only under `calc_reference_mass`
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted reference smart cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release_records`
@@ -536,7 +590,7 @@ Record failed cards, cards routed to rework, cards destroyed after failed rework
 - Amount rule: measured waste mass leaving final release, excluding cards still in open rework and avoiding double counting with upstream reject rows
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted reference cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release_records`
@@ -559,12 +613,12 @@ Record failed cards, cards routed to rework, cards destroyed after failed rework
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_card_body_records` | `p_card_body` | materials, energy, conforming output, trim and rejects | purchase/issue/return logs; meters; production and waste tickets | material_id; material_family; grade; recycled_or_biobased_content; issued_mass; returned_mass; energy_by_carrier; accepted_mass; accepted_count; trim_mass; reject_mass; destination | Reconcile stores records, calibrated meters, line counters, and waste tickets by lot | kg; card; kWh; MJ | per lot and monthly reconciliation | representative reporting campaign, normally at least 12 months or all campaigns for seasonal/short production | all foreground card-body lines in scope | sum net material and energy by lot; keep internal recycle separate; normalize to conforming output | calibration records; material specifications; supplier records; lot reconciliation; waste transfer evidence |
-| `cp_antenna_inlay_records` | `p_antenna_inlay` | conductor/substrate/connection inputs, energy, conforming inlay, rejects | bill of materials; issue/return logs; meters; electrical-test and reject logs | interface; antenna_route; conductor; substrate; connection_material; issued_mass; returned_mass; energy; processed_count; accepted_count; reject_count; reject_mass; test_result; destination | Reconcile material issues with inlay counts and mass; retain continuity/resonance or declared acceptance results | kg; item; kWh; MJ | per lot | representative reporting campaign | all contactless/dual-interface inlay lines in scope | net issues and energy divided by conforming output; successful rework retained separately | material certificates; meter calibration; electrical-test records; waste tickets |
-| `cp_module_embedding_records` | `p_module_embedding` | chip/module/inlay inputs, attachment materials, energy, conforming output, rejects | receiving, issue, placement/bonding, electrical-test, rework and reject records | interface; module_id; chip_form; chip_count; module_count; sampled_unit_mass; issued_mass; attachment_material; energy; accepted_count; reject_count; reject_mass; recovered_count; destination | Reconcile secure-component serial/count records with material mass, line output, and defect disposition | kg; item; kWh; MJ | per lot | representative reporting campaign | all module-attachment lines in scope | calculate mass from measured lot mass or statistically supported unit mass; normalize net inputs to conforming output | supplier specification; count reconciliation; sampling plan; test and destruction records |
-| `cp_lamination_print_cut_records` | `p_lamination_print_cut` | layered inputs, auxiliaries, energy, dimensions, conforming cards, trim and defects | batch recipes; issue/return logs; meters; dimension/visual/electrical QC; waste tickets | layer_construction; input_mass; overlay_ink_adhesive_mass; energy; sheet_count; card_count; length_mm; width_mm; thickness_mm; unit_mass; accepted_count; accepted_mass; trim_mass; defect_mass; rework_count; destination | Reconcile batch records with calibrated dimension and mass sampling, counters, and waste records | kg; card; mm; kWh; MJ | per lot | representative reporting campaign | all lamination/printing/cutting lines in scope | sum accepted and rejected outputs; normalize net materials and energy to accepted unpersonalized mass | recipe approval; instrument calibration; QC sampling plan; waste transfer evidence |
-| `cp_personalization_records` | `p_personalization` | incoming cards, personalization materials/energy, accepted cards, rework and rejects | secure inventory, job, encoding/key-injection, visual personalization, test, rework and destruction records | application_class; incoming_state; target_state; interface; incoming_count; incoming_mass; material_issue; energy; accepted_count; accepted_mass; rework_count; reject_count; reject_mass; defect_reason; destruction_destination | Reconcile secure card custody with job completion and destruction evidence without storing secret credentials in the LCA dataset | kg; card; kWh; MJ | per personalization job/lot | representative reporting campaign | all personalization facilities in scope | incoming = accepted + open rework + rejected, adjusted only for documented transfers; normalize to accepted mass | custody reconciliation; equipment logs; acceptance tests; secure destruction certificate |
-| `cp_final_release_records` | `p_final_test_packaging` | final-test input, accepted reference output, packaging, rework, reject and waste | final QC; calibrated lot weights; card counts; packaging issues; rework and waste records | interface; material_system; module; antenna; dimensions; personalization_state; input_count; accepted_count; accepted_mass; sampled_unit_mass; sample_size; packaging_mass; energy; rework_count; reject_count; reject_mass; destination | Weigh released lots net of packaging or use an approved representative unit-mass sampling plan; reconcile all dispositions | kg; card; mm; kWh; MJ | per released lot | representative reporting campaign | all final release and packaging lines in scope | accepted reference mass plus separately reported packaging; reconcile input and all output dispositions | scale calibration; sampling plan; release certificate; packaging specification; waste/destruction evidence |
+| `cp_card_body_records` | `p_card_body` | materials, energy, conforming output, trim and rejects | purchase/issue/return logs; meters; production and waste tickets | material_id; material_family; grade; recycled_or_biobased_content; issued_mass; returned_mass; energy_by_carrier; accepted_mass; accepted_count; trim_mass; reject_mass; destination | Reconcile stores records, calibrated meters, line counters, and waste tickets by lot. sum net material and energy by lot; keep internal recycle separate; normalize to conforming output | kg; card; kWh; MJ | per lot and monthly reconciliation | representative reporting campaign, normally at least 12 months or all campaigns for seasonal/short production | all foreground card-body lines in scope | per 1 kg reference flow | calibration records; material specifications; supplier records; lot reconciliation; waste transfer evidence |
+| `cp_antenna_inlay_records` | `p_antenna_inlay` | conductor/substrate/connection inputs, energy, conforming inlay, rejects | bill of materials; issue/return logs; meters; electrical-test and reject logs | interface; antenna_route; conductor; substrate; connection_material; issued_mass; returned_mass; energy; processed_count; accepted_count; reject_count; reject_mass; test_result; destination | Reconcile material issues with inlay counts and mass; retain continuity/resonance or declared acceptance results. net issues and energy divided by conforming output; successful rework retained separately | kg; item; kWh; MJ | per lot | representative reporting campaign | all contactless/dual-interface inlay lines in scope | per 1 kg reference flow | material certificates; meter calibration; electrical-test records; waste tickets |
+| `cp_module_embedding_records` | `p_module_embedding` | chip/module/inlay inputs, attachment materials, energy, conforming output, rejects | receiving, issue, placement/bonding, electrical-test, rework and reject records | interface; module_id; chip_form; chip_count; module_count; sampled_unit_mass; issued_mass; attachment_material; energy; accepted_count; reject_count; reject_mass; recovered_count; destination | Reconcile secure-component serial/count records with material mass, line output, and defect disposition. calculate mass from measured lot mass or statistically supported unit mass; normalize net inputs to conforming output | kg; item; kWh; MJ | per lot | representative reporting campaign | all module-attachment lines in scope | per 1 kg reference flow | supplier specification; count reconciliation; sampling plan; test and destruction records |
+| `cp_lamination_print_cut_records` | `p_lamination_print_cut` | layered inputs, auxiliaries, energy, dimensions, conforming cards, trim and defects | batch recipes; issue/return logs; meters; dimension/visual/electrical QC; waste tickets | layer_construction; input_mass; overlay_ink_adhesive_mass; energy; sheet_count; card_count; length_mm; width_mm; thickness_mm; unit_mass; accepted_count; accepted_mass; trim_mass; defect_mass; rework_count; destination | Reconcile batch records with calibrated dimension and mass sampling, counters, and waste records. sum accepted and rejected outputs; normalize net materials and energy to accepted unpersonalized mass | kg; card; mm; kWh; MJ | per lot | representative reporting campaign | all lamination/printing/cutting lines in scope | per 1 kg reference flow | recipe approval; instrument calibration; QC sampling plan; waste transfer evidence |
+| `cp_personalization_records` | `p_personalization` | incoming cards, personalization materials/energy, accepted cards, rework and rejects | secure inventory, job, encoding/key-injection, visual personalization, test, rework and destruction records | application_class; incoming_state; target_state; interface; incoming_count; incoming_mass; material_issue; energy; accepted_count; accepted_mass; rework_count; reject_count; reject_mass; defect_reason; destruction_destination | Reconcile secure card custody with job completion and destruction evidence without storing secret credentials in the LCA dataset. incoming = accepted + open rework + rejected, adjusted only for documented transfers; normalize to accepted mass | kg; card; kWh; MJ | per personalization job/lot | representative reporting campaign | all personalization facilities in scope | per 1 kg reference flow | custody reconciliation; equipment logs; acceptance tests; secure destruction certificate |
+| `cp_final_release_records` | `p_final_test_packaging` | final-test input, accepted reference output, packaging, rework, reject and waste | final QC; calibrated lot weights; card counts; packaging issues; rework and waste records | interface; material_system; module; antenna; dimensions; personalization_state; input_count; accepted_count; accepted_mass; sampled_unit_mass; sample_size; packaging_mass; energy; rework_count; reject_count; reject_mass; destination | Weigh released lots net of packaging or use an approved representative unit-mass sampling plan; reconcile all dispositions. accepted reference mass plus separately reported packaging; reconcile input and all output dispositions | kg; card; mm; kWh; MJ | per released lot | representative reporting campaign | all final release and packaging lines in scope | per 1 kg reference flow | scale calibration; sampling plan; release certificate; packaging specification; waste/destruction evidence |
 
 ### Calculation Rules
 
@@ -576,6 +630,8 @@ Record failed cards, cards routed to rework, cards destroyed after failed rework
 | `calc_rework_rate_count` | each process | rework_rate_count_percent = 100 x cards_entering_rework / processed_card_count; report the fraction later accepted and the fraction later scrapped. | processed_card_count; rework_entry_count; rework_accepted_count; rework_scrapped_count | rework rate and disposition shares |  |
 | `calc_normalized_inventory` | all foreground rows | normalized_amount = reconciled lot amount / accepted reference mass_kg, after applying documented allocation for shared operations. | reconciled lot amount; accepted reference mass; allocation driver | amount per 1 kg accepted smart cards |  |
 | `calc_mass_reconciliation` | each process | Compare net mass inputs with conforming output, scrap/reject output, recovered components, emissions if measured, and inventory change. Investigate and disclose unexplained imbalance; do not force balance by inventing flows. | net mass inputs; conforming outputs; wastes; recoveries; measured releases; opening/closing inventory | mass-reconciliation result and unexplained difference |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_smart_cards` at final test and release. When personalization and separate final packaging are both outside the boundary and the cards are released after cutting, use `unpersonalized_cards`. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ Excluded products are tomato paste, concentrated tomato juice sold as such, toma
 | How much | 1,000 kg net tomato juice, excluding packaging |
 | How well | Conforms to the declared direct-extraction or from-concentrate identity, recipe, soluble-solids basis, preservation route, packaging state, and applicable market requirements |
 | How long or cycle | One representative production batch or campaign ending at facility-gate release; shelf life is a required product qualifier rather than the functional duration |
-| reference_flow_link | The measured conforming net product output is normalized to the 1,000 kg reference amount |
+| reference_flow_link | `tomato_juice_reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net tomato juice |
+| Reference amount | 1000 |
 | Reference product flow | Tomato juice `0e1f9da3-8a58-4fab-a793-1edde8bead88` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Excluded products are tomato paste, concentrated tomato juice sold as such, toma
 | Required qualifiers | production route: direct extraction or from concentrate; source-material specification; soluble-solids or recipe basis; added salt, acid, or other ingredients; preservation route; package or bulk configuration; net product mass; product temperature at release; shelf-life or storage condition; geography; reference period; technology and facility |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The measured conforming net product output is normalized to the 1,000 kg reference amount
+
+Quantity basis — 1,000 kg net tomato juice
 
 ## 4. Measurement and Unit Rules
 
@@ -101,12 +105,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record mature tomatoes received for direct extraction. For a from-concentrate-only facility, record the concentrate under the formulation process and report zero here with the route disclosed.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Fresh tomatoes (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass entering preparation, excluding returned loads and separately recorded packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -124,12 +130,14 @@ Record mature tomatoes received for direct extraction. For a from-concentrate-on
 
 Record supplied water used for source-material washing and preparation, excluding water already counted in a closed-loop internal transfer.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Process water (Tiangong UUID unresolved)
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or otherwise measured water entering the preparation operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_use`
@@ -155,12 +163,14 @@ Record supplied water used for source-material washing and preparation, excludin
 
 Calculate prepared material from measured accepted source material, sorting rejects, other removed material, and stock change.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Prepared tomatoes, internal product flow (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted source mass minus measured preparation rejects and other removed material, adjusted for measured stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -180,12 +190,14 @@ Calculate prepared material from measured accepted source material, sorting reje
 
 Record rejected tomatoes, foreign material, and other removed solids by actual destination; do not combine recovered product with disposed waste.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Preparation rejects (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected and removed mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -203,12 +215,14 @@ Record rejected tomatoes, foreign material, and other removed solids by actual d
 
 Record wastewater leaving preparation, including its destination and whether it enters onsite treatment or an external system.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Preparation wastewater (Tiangong UUID unresolved)
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or calculated balance supported by water records and retained calculation inputs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -234,12 +248,14 @@ Record wastewater leaving preparation, including its destination and whether it 
 
 Record the measured internal prepared-tomato transfer or a received juice intermediate without double counting the source-material input.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Prepared tomatoes or tomato juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer into extraction and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_mass`
@@ -257,12 +273,14 @@ Record the measured internal prepared-tomato transfer or a received juice interm
 
 Record metered electricity for crushing, pumping, extraction, finishing, deaeration, homogenization, and associated line operation.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Electricity supply (Tiangong UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or allocated facility-meter electricity using a documented operating basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -280,12 +298,14 @@ Record metered electricity for crushing, pumping, extraction, finishing, deaerat
 
 Record steam, hot water, or fuel-derived heat used by the actual extraction and finishing route without embedding undocumented boiler efficiency.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Delivered thermal energy carrier (Tiangong UUID unresolved)
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered heat or measured fuel quantity converted with a documented supplier or laboratory heating value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -311,12 +331,14 @@ Record steam, hot water, or fuel-derived heat used by the actual extraction and 
 
 Record the mass transferred from extraction and finishing to formulation or preservation.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Extracted tomato juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured intermediate output, reconciled with feed, pomace, other residuals, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_extraction_mass`
@@ -336,12 +358,14 @@ Record the mass transferred from extraction and finishing to formulation or pres
 
 Record each materially different residual by actual recovery, feed, treatment, or disposal destination where records permit disaggregation.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Tomato extraction residuals (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured residual mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -367,12 +391,14 @@ Record each materially different residual by actual recovery, feed, treatment, o
 
 Record extracted juice and purchased concentrate as separate input rows in the foreground dataset when both are used; this PCR row defines their shared role only.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Extracted tomato juice or tomato juice concentrate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured batch input by source-material form and supplier lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_inputs`
@@ -390,12 +416,14 @@ Record extracted juice and purchased concentrate as separate input rows in the f
 
 Record water added to reconstitute concentrate or implement the declared recipe separately from cleaning water.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Potable process water (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or weighed batch addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_inputs`
@@ -413,12 +441,14 @@ Record water added to reconstitute concentrate or implement the declared recipe 
 
 Record every added ingredient by identity, lot, and measured mass; zero is valid when no ingredient is added.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Declared recipe ingredients (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or supplier-recorded addition by ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_inputs`
@@ -444,12 +474,14 @@ Record every added ingredient by identity, lot, and measured mass; zero is valid
 
 Calculate conditioned juice from measured recipe inputs, recovered returns, measured losses, and stock change, then verify the declared product specification.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Conditioned tomato juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Sum of measured recipe inputs and eligible returns minus measured losses, adjusted for stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_recipe_inputs`
@@ -477,12 +509,14 @@ Calculate conditioned juice from measured recipe inputs, recovered returns, meas
 
 Record the measured product entering the actual thermal, chilled, or frozen preservation and filling route.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Conditioned tomato juice intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer into preservation and filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -500,12 +534,14 @@ Record the measured product entering the actual thermal, chilled, or frozen pres
 
 Record primary, secondary, and tertiary packaging separately in the foreground dataset and distinguish reusable packaging and pallets.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Packaging materials by material and component (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Package count multiplied by verified unit mass, or direct measured issued mass minus returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
@@ -523,12 +559,14 @@ Record primary, secondary, and tertiary packaging separately in the foreground d
 
 Record metered electricity for pumping, heating systems, cooling or freezing, filling, closure, conveying, and packaging.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Electricity supply (Tiangong UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or allocated facility-meter electricity using documented operating evidence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -546,12 +584,14 @@ Record metered electricity for pumping, heating systems, cooling or freezing, fi
 
 Record delivered heat or fuel used for the actual validated preservation route and retain its measured conversion basis.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Delivered thermal energy carrier (Tiangong UUID unresolved)
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered heat or measured fuel quantity converted with a documented heating value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -577,12 +617,14 @@ Record delivered heat or fuel used for the actual validated preservation route a
 
 This is the sole UUID-resolved reference product row. Measure conforming net output, exclude packaging mass, and normalize it to the PCR reference amount.
 
+Output measurement — Measured conforming net output normalized to exactly 1,000 kg. Source basis — 1,000 kg conforming net tomato juice.
+
 - Selected flow: Tomato juice `0e1f9da3-8a58-4fab-a793-1edde8bead88`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured conforming net output normalized to exactly 1,000 kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output`
@@ -603,12 +645,14 @@ This is the sole UUID-resolved reference product row. Measure conforming net out
 
 Record off-specification product, start-up and shutdown losses, spills, and retained rework separately by actual destination.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Off-specification tomato juice (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by destination, with eligible internal rework excluded from final waste only after reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -626,12 +670,14 @@ Record off-specification product, start-up and shutdown losses, spills, and reta
 
 Record packaging scrap and rejected containers by material and destination.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Packaging scrap by material (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass or rejected count multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
@@ -649,12 +695,14 @@ Record packaging scrap and rejected containers by material and destination.
 
 Record wastewater generated by cleaning, sterilization, cooling, filling, and packaging operations by destination.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Process wastewater (Tiangong UUID unresolved)
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or retained water-balance calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -674,12 +722,14 @@ Record wastewater generated by cleaning, sterilization, cooling, filling, and pa
 
 Include only when the selected route uses onsite refrigeration and a charge-balance, service, or leak record supports a direct release.
 
+Source basis — per 1,000 kg conforming net tomato juice using the documented production allocation period.
+
 - Selected flow: Refrigerant substance by actual identity (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Annual or campaign refrigerant loss allocated using documented equipment service and charge-balance records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice using the documented production allocation period
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -703,12 +753,14 @@ Include only when the selected route uses onsite refrigeration and a charge-bala
 
 Disaggregate electricity and each treatment aid in the foreground dataset; this shared row defines the collection role for the conditional treatment process.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Electricity and treatment aids by actual input (Tiangong UUID unresolved)
 - Flow property / unit: Energy / kWh for electricity; Mass / kg for treatment aids
 - Amount rule: Metered electricity and measured treatment-aid additions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -728,12 +780,14 @@ Disaggregate electricity and each treatment aid in the foreground dataset; this 
 
 Record internal wastewater, pomace, rejects, and other residuals without duplicating their originating process outputs.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Residual received by actual waste identity (Tiangong UUID unresolved)
 - Flow property / unit: Volume / m3 or Mass / kg
 - Amount rule: Measured internal transfer reconciled to originating process records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -757,12 +811,14 @@ Record internal wastewater, pomace, rejects, and other residuals without duplica
 
 Record a recovered output as a product only when it has a documented recipient and substitutes a specified product or service; otherwise retain it as a waste flow.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Recovered material or energy by actual product identity (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg or Energy / MJ
 - Amount rule: Measured dispatched quantity supported by recipient or sales records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -782,12 +838,14 @@ Record a recovered output as a product only when it has a documented recipient a
 
 Record treatment sludge and other residual waste by measured mass, composition where required, and destination.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Treatment residual waste by actual identity (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dispatched or stored mass adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -807,12 +865,14 @@ Record treatment sludge and other residual waste by measured mass, composition w
 
 Record treated effluent volume and each measured direct pollutant or gas as separate elementary flows with the actual receiving compartment.
 
+Source basis — per 1,000 kg conforming net tomato juice.
+
 - Selected flow: Treated effluent and measured direct release by actual identity (Tiangong UUID unresolved)
 - Flow property / unit: Volume / m3 for effluent; substance-specific Mass / kg for pollutant releases
 - Amount rule: Metered effluent and measured or permitted-monitoring-based direct release, disaggregated by substance and compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming net tomato juice
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -837,21 +897,23 @@ Record treated effluent volume and each measured direct pollutant or gas as sepa
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `raw_receipt_preparation` | accepted source material, prepared tomatoes, and preparation rejects | weighbridge, calibrated scale, receiving, and stock records | timestamp; batch; supplier lot; gross; tare; net mass; acceptance status; stock change; destination | Reconcile accepted deliveries, preparation output, rejects, returns, and inventory | kg | Each load or batch | At least one representative continuous production period, normally 12 months where available | All included lines and storage points at the reporting facility | Sum by product and route; subtract returns; reconcile opening and closing stock; normalize with `calc_reference_normalization` | Scale calibration, delivery tickets, batch records, stock reconciliation, and exception log |
-| `cp_water_use` | `raw_receipt_preparation`; `formulation_reconstitution`; `preservation_packaging` | washing, recipe, cleaning, cooling, and other water | water meter, batch meter, or justified water balance | meter id; opening and closing reading; batch; use area; recycled volume; discharge volume | Meter each material water use where practicable and separate recipe water from cleaning and utility water | m3 or kg | Each batch or daily meter interval | Same representative period as product output | All included water users | Subtract documented recirculated internal water; aggregate by use and normalize with `calc_reference_normalization` | Meter calibration, meter map, batch sheet, and water-balance reconciliation |
-| `cp_extraction_mass` | `juice_extraction_finishing` | extraction feed, juice intermediate, and extraction residuals | flowmeter, tank level, calibrated scale, and batch records | batch; input mass; intermediate output mass; residual mass; stock change; rework | Measure transfers and reconcile the extraction mass balance | kg | Each batch | Same representative period as product output | All included extraction and finishing lines | Sum accepted transfers; account for rework once; reconcile stock change and normalize | Instrument calibration, batch sheet, and signed mass-balance review |
-| `cp_recipe_inputs` | `formulation_reconstitution` | concentrate, extracted juice, water, salt, acid, other ingredients, and conditioned juice | recipe system, batch scale, laboratory, and supplier lot records | batch; ingredient identity; lot; quantity; soluble-solids result; recipe revision; output mass; loss; stock change | Record each addition and verify the finished product against the declared recipe and product specification | kg and declared laboratory unit | Each batch | Same representative period as product output | Every included formulation tank and product variant | Aggregate by product variant; calculate with `calc_reconstitution_balance`; normalize | Scale calibration, recipe authorization, certificates, laboratory results, and deviation records |
-| `cp_metered_energy` | `juice_extraction_finishing`; `preservation_packaging`; `onsite_residuals_treatment` | electricity, steam, hot water, fuels, refrigeration, and compressed air | submeter, utility invoice, fuel issue, and operating-hour record | meter id; opening and closing reading; fuel mass or volume; heating value; operating time; allocation driver | Prefer submeters; otherwise allocate facility totals with documented operating or engineering evidence | kWh or MJ | Continuous, batch, shift, or invoice interval | Same representative period as product output | All included equipment and shared utilities | Convert with documented factors; subtract exports; allocate shared use transparently; normalize | Meter calibration, invoices, fuel specifications, equipment logs, and allocation calculation |
-| `cp_packaging_mass` | `preservation_packaging` | packaging issued, returned, rejected, and incorporated | bill of materials, count, supplier unit mass, and scale record | component; material; count; unit mass; issued; returned; rejected; reuse cycles | Calculate each component mass from verified count and unit mass or direct measurement | kg | Each packaging lot or product batch | Same representative period as product output | Primary, secondary, tertiary, and reusable packaging in scope | Issued minus returned stock; separate product packaging from scrap; normalize | Supplier specification, sampled unit-mass check, bill of materials, and stock record |
-| `cp_product_output` | `preservation_packaging` | preservation feed, conforming net tomato juice, off-specification product, and rework | batch meter, filler count, checkweigher, tank record, and release record | batch; product code; route; gross; tare; net mass; package count; released mass; off-spec mass; rework; stock change | Measure conforming net product separately from packaging and reconcile preservation and filling outputs | kg | Each batch | Same representative period as all inventory inputs | Every included product and filling line | Sum released net mass; exclude packaging; account for rework once; normalize to 1,000 kg | Instrument calibration, quality release, checkweigher results, batch record, and reconciliation |
-| `cp_waste_records` | all foreground processes | rejects, pomace, off-specification product, packaging scrap, wastewater, and other waste | scale, waste manifest, meter, invoice, and internal transfer record | waste identity; origin; mass or volume; destination; date; carrier; recovery status; stock change | Measure or reconcile each material waste stream and destination | kg or m3 | Each dispatch, batch, or meter interval | Same representative period as product output | All included foreground processes | Sum by identity and destination; prevent duplicate internal transfers; normalize | Scale or meter calibration, manifests, invoices, treatment receipts, and stock records |
+| `cp_material_mass` | `raw_receipt_preparation` | accepted source material, prepared tomatoes, and preparation rejects | weighbridge, calibrated scale, receiving, and stock records | timestamp; batch; supplier lot; gross; tare; net mass; acceptance status; stock change; destination | Reconcile accepted deliveries, preparation output, rejects, returns, and inventory. Sum by product and route; subtract returns; reconcile opening and closing stock; normalize with `calc_reference_normalization` | kg | Each load or batch | At least one representative continuous production period, normally 12 months where available | All included lines and storage points at the reporting facility | per 1000 kg reference flow | Scale calibration, delivery tickets, batch records, stock reconciliation, and exception log |
+| `cp_water_use` | `raw_receipt_preparation`; `formulation_reconstitution`; `preservation_packaging` | washing, recipe, cleaning, cooling, and other water | water meter, batch meter, or justified water balance | meter id; opening and closing reading; batch; use area; recycled volume; discharge volume | Meter each material water use where practicable and separate recipe water from cleaning and utility water. Subtract documented recirculated internal water; aggregate by use and normalize with `calc_reference_normalization` | m3 or kg | Each batch or daily meter interval | Same representative period as product output | All included water users | per 1000 kg reference flow | Meter calibration, meter map, batch sheet, and water-balance reconciliation |
+| `cp_extraction_mass` | `juice_extraction_finishing` | extraction feed, juice intermediate, and extraction residuals | flowmeter, tank level, calibrated scale, and batch records | batch; input mass; intermediate output mass; residual mass; stock change; rework | Measure transfers and reconcile the extraction mass balance. Sum accepted transfers; account for rework once; reconcile stock change and normalize | kg | Each batch | Same representative period as product output | All included extraction and finishing lines | per 1000 kg reference flow | Instrument calibration, batch sheet, and signed mass-balance review |
+| `cp_recipe_inputs` | `formulation_reconstitution` | concentrate, extracted juice, water, salt, acid, other ingredients, and conditioned juice | recipe system, batch scale, laboratory, and supplier lot records | batch; ingredient identity; lot; quantity; soluble-solids result; recipe revision; output mass; loss; stock change | Record each addition and verify the finished product against the declared recipe and product specification. Aggregate by product variant; calculate with `calc_reconstitution_balance`; normalize | kg and declared laboratory unit | Each batch | Same representative period as product output | Every included formulation tank and product variant | per 1000 kg reference flow | Scale calibration, recipe authorization, certificates, laboratory results, and deviation records |
+| `cp_metered_energy` | `juice_extraction_finishing`; `preservation_packaging`; `onsite_residuals_treatment` | electricity, steam, hot water, fuels, refrigeration, and compressed air | submeter, utility invoice, fuel issue, and operating-hour record | meter id; opening and closing reading; fuel mass or volume; heating value; operating time; allocation driver | Prefer submeters; otherwise allocate facility totals with documented operating or engineering evidence. Convert with documented factors; subtract exports; allocate shared use transparently; normalize | kWh or MJ | Continuous, batch, shift, or invoice interval | Same representative period as product output | All included equipment and shared utilities | per 1000 kg reference flow | Meter calibration, invoices, fuel specifications, equipment logs, and allocation calculation |
+| `cp_packaging_mass` | `preservation_packaging` | packaging issued, returned, rejected, and incorporated | bill of materials, count, supplier unit mass, and scale record | component; material; count; unit mass; issued; returned; rejected; reuse cycles | Calculate each component mass from verified count and unit mass or direct measurement. Issued minus returned stock; separate product packaging from scrap; normalize | kg | Each packaging lot or product batch | Same representative period as product output | Primary, secondary, tertiary, and reusable packaging in scope | per 1000 kg reference flow | Supplier specification, sampled unit-mass check, bill of materials, and stock record |
+| `cp_product_output` | `preservation_packaging` | preservation feed, conforming net tomato juice, off-specification product, and rework | batch meter, filler count, checkweigher, tank record, and release record | batch; product code; route; gross; tare; net mass; package count; released mass; off-spec mass; rework; stock change | Measure conforming net product separately from packaging and reconcile preservation and filling outputs. Sum released net mass; exclude packaging; account for rework once; normalize to 1,000 kg | kg | Each batch | Same representative period as all inventory inputs | Every included product and filling line | per 1000 kg reference flow | Instrument calibration, quality release, checkweigher results, batch record, and reconciliation |
+| `cp_waste_records` | all foreground processes | rejects, pomace, off-specification product, packaging scrap, wastewater, and other waste | scale, waste manifest, meter, invoice, and internal transfer record | waste identity; origin; mass or volume; destination; date; carrier; recovery status; stock change | Measure or reconcile each material waste stream and destination. Sum by identity and destination; prevent duplicate internal transfers; normalize | kg or m3 | Each dispatch, batch, or meter interval | Same representative period as product output | All included foreground processes | per 1000 kg reference flow | Scale or meter calibration, manifests, invoices, treatment receipts, and stock records |
 | `cp_thermal_process` | `preservation_packaging` | actual preservation process and release evidence | validated process schedule, temperature, time, flow, pressure, and deviation records | process authority or validation reference; product; pH or relevant property; temperature; residence time; flow rate; hold; deviation; disposition | Retain the site- and product-specific validated schedule and continuous or batch monitoring required by the selected process | Declared process units | Each batch with continuous records where applicable | Same representative period as product output and current validated process | Every included preservation line and product route | No averaging across failed critical limits; link each released batch to valid monitoring and deviation disposition | Validation study or process authority record, calibrated sensors, monitoring charts, deviation and release records |
-| `cp_treatment_records` | `onsite_residuals_treatment` | received residuals, treatment inputs, recovered outputs, sludge, and stored material | meter, scale, treatment log, laboratory, dispatch, and stock record | stream identity; input; chemical; electricity; output; quality; destination; stock change | Reconcile each treatment operation and retain evidence for recovered product status | kg, m3, kWh, or MJ | Each batch, day, or dispatch | Same representative period as product output | All onsite residual treatment and recovery | Sum inputs and outputs; reconcile stock and moisture basis; normalize | Meter and scale calibration, laboratory reports, treatment logs, recipient evidence, and manifests |
-| `cp_direct_emissions` | `preservation_packaging`; `onsite_residuals_treatment` | refrigerants, treated effluent, and measured direct releases | service record, charge balance, stack or effluent monitoring, and permit record | substance; compartment; measured value; method; detection limit; equipment; charge added or recovered; effluent volume; sampling period | Record each substance and compartment separately using measured or permitted-monitoring evidence | kg or m3 | Per event and reporting interval | Same representative period as product output | All included direct release points | Apply documented sampling and allocation method; report below-detection treatment; normalize | Laboratory accreditation where applicable, calibration, service records, permits, and calculation file |
+| `cp_treatment_records` | `onsite_residuals_treatment` | received residuals, treatment inputs, recovered outputs, sludge, and stored material | meter, scale, treatment log, laboratory, dispatch, and stock record | stream identity; input; chemical; electricity; output; quality; destination; stock change | Reconcile each treatment operation and retain evidence for recovered product status. Sum inputs and outputs; reconcile stock and moisture basis; normalize | kg, m3, kWh, or MJ | Each batch, day, or dispatch | Same representative period as product output | All onsite residual treatment and recovery | per 1000 kg reference flow | Meter and scale calibration, laboratory reports, treatment logs, recipient evidence, and manifests |
+| `cp_direct_emissions` | `preservation_packaging`; `onsite_residuals_treatment` | refrigerants, treated effluent, and measured direct releases | service record, charge balance, stack or effluent monitoring, and permit record | substance; compartment; measured value; method; detection limit; equipment; charge added or recovered; effluent volume; sampling period | Record each substance and compartment separately using measured or permitted-monitoring evidence. Apply documented sampling and allocation method; report below-detection treatment; normalize | kg or m3 | Per event and reporting interval | Same representative period as product output | All included direct release points | per 1000 kg reference flow | Laboratory accreditation where applicable, calibration, service records, permits, and calculation file |
 
 ### Calculation Rules
 

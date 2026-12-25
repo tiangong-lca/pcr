@@ -35,11 +35,11 @@ The foreground boundary starts after lawful farming or capture and inbound trans
 | How much | 1 kg |
 | How well | Passed applicable legal, food-safety, species-identity, product-state, and facility release requirements; packaging mass excluded |
 | How long or cycle | One production lot through facility-gate release |
-| reference_flow_link | Exact public Tiangong Product flow verified at state 100 |
+| reference_flow_link | `cpc21170_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Other meat and edible offal, fresh, chilled or frozen `e67d4710-2094-4972-85a2-9e593546ae82` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The foreground boundary starts after lawful farming or capture and inbound trans
 | Required qualifiers | CPC 21170; one common species name; one scientific species name; reptile or non-poultry-bird scope evidence; lawful origin; one skeletal-meat or named edible-organ identity; meat or organ declaration; exactly one fresh, chilled, or frozen state; net product mass; production site; reporting period; conditioning technology; storage duration; packaging composition reported separately |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete. The official broad flow name supplies category identity only and does not authorize a mixed species, tissue, or state output.
+
+Product and gate — Exact public Tiangong Product flow verified at state 100
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -121,7 +125,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Nile crocodile (Crocodylus niloticus) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -139,7 +143,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Rock dove (Columba livia) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -157,7 +161,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Red grouse (Lagopus lagopus scotica) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -175,7 +179,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Common ostrich (Struthio camelus) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -193,7 +197,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Grey partridge (Perdix perdix) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -211,7 +215,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Common pheasant (Phasianus colchicus) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -229,7 +233,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Common quail (Coturnix coturnix) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -247,7 +251,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Wild mallard (Anas platyrhynchos) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -265,7 +269,7 @@ This card is limited to one explicitly named species and begins the foreground b
 - Amount rule: Record calibrated live mass of Wild greylag goose (Anser anser) entering receiving and link it to species identity and lawful-origin records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -283,7 +287,7 @@ Electricity operates gates, inspection, lighting, ventilation, and handling equi
 - Amount rule: Use the receiving-area submeter and calculate the lot share from documented equipment activity.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_inputs`
@@ -301,7 +305,7 @@ Water is supplied for animal watering and receiving-area operation.
 - Amount rule: Record the receiving and holding-area water meter for the declared lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -327,7 +331,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Nile crocodile (Crocodylus niloticus) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -345,7 +349,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Rock dove (Columba livia) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -363,7 +367,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Red grouse (Lagopus lagopus scotica) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -381,7 +385,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Common ostrich (Struthio camelus) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -399,7 +403,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Grey partridge (Perdix perdix) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -417,7 +421,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Common pheasant (Phasianus colchicus) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -435,7 +439,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Common quail (Coturnix coturnix) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -453,7 +457,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Wild mallard (Anas platyrhynchos) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -471,7 +475,7 @@ This species-specific intermediate transfers accepted animals to slaughter witho
 - Amount rule: Record calibrated accepted live mass of Wild greylag goose (Anser anser) transferred to slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -491,7 +495,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Nile crocodile (Crocodylus niloticus) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -509,7 +513,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Nile crocodile (Crocodylus niloticus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -527,7 +531,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Rock dove (Columba livia) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -545,7 +549,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Rock dove (Columba livia).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -563,7 +567,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Red grouse (Lagopus lagopus scotica) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -581,7 +585,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Red grouse (Lagopus lagopus scotica).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -599,7 +603,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Common ostrich (Struthio camelus) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -617,7 +621,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Common ostrich (Struthio camelus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -635,7 +639,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Grey partridge (Perdix perdix) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -653,7 +657,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Grey partridge (Perdix perdix).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -671,7 +675,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Common pheasant (Phasianus colchicus) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -689,7 +693,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Common pheasant (Phasianus colchicus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -707,7 +711,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Common quail (Coturnix coturnix) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -725,7 +729,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Common quail (Coturnix coturnix).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -743,7 +747,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Wild mallard (Anas platyrhynchos) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -761,7 +765,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Wild mallard (Anas platyrhynchos).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -779,7 +783,7 @@ The excreta is a single species-specific solid waste stream.
 - Amount rule: Record separately collected wet mass of excreta from Wild greylag goose (Anser anser) using container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -797,7 +801,7 @@ This is the receiving wash-water stream generated while processing one declared 
 - Amount rule: Record a dedicated drain meter or calculate volume from matched wash-water records for Wild greylag goose (Anser anser).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -823,7 +827,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Nile crocodile (Crocodylus niloticus) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -841,7 +845,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Rock dove (Columba livia) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -859,7 +863,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Red grouse (Lagopus lagopus scotica) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -877,7 +881,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Common ostrich (Struthio camelus) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -895,7 +899,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Grey partridge (Perdix perdix) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -913,7 +917,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Common pheasant (Phasianus colchicus) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -931,7 +935,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Common quail (Coturnix coturnix) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -949,7 +953,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Wild mallard (Anas platyrhynchos) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -967,7 +971,7 @@ This input retains the exact species identity established at receiving.
 - Amount rule: Use the calibrated accepted-animal transfer for Wild greylag goose (Anser anser) from receiving.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -985,7 +989,7 @@ Electricity operates restraint, stunning where applicable, hoisting, cutting, pu
 - Amount rule: Use a slaughter-line submeter; calculate shared use only from metered activity.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -1003,7 +1007,7 @@ This water excludes later tissue washing and facility sanitation water.
 - Amount rule: Record metered water supplied directly to slaughter, evisceration, and primary washing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -1029,7 +1033,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Nile crocodile (Crocodylus niloticus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1047,7 +1051,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Nile crocodile (Crocodylus niloticus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1065,7 +1069,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Nile crocodile (Crocodylus niloticus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1083,7 +1087,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed kidney from Nile crocodile (Crocodylus niloticus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1101,7 +1105,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed stomach from Nile crocodile (Crocodylus niloticus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1119,7 +1123,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Rock dove (Columba livia) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1137,7 +1141,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Rock dove (Columba livia) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1155,7 +1159,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Rock dove (Columba livia) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1173,7 +1177,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Rock dove (Columba livia) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1191,7 +1195,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Red grouse (Lagopus lagopus scotica) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1209,7 +1213,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Red grouse (Lagopus lagopus scotica) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1227,7 +1231,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Red grouse (Lagopus lagopus scotica) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1245,7 +1249,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Red grouse (Lagopus lagopus scotica) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1263,7 +1267,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Common ostrich (Struthio camelus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1281,7 +1285,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Common ostrich (Struthio camelus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1299,7 +1303,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Common ostrich (Struthio camelus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1317,7 +1321,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Common ostrich (Struthio camelus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1335,7 +1339,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Grey partridge (Perdix perdix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1353,7 +1357,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Grey partridge (Perdix perdix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1371,7 +1375,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Grey partridge (Perdix perdix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1389,7 +1393,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Grey partridge (Perdix perdix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1407,7 +1411,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Common pheasant (Phasianus colchicus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1425,7 +1429,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Common pheasant (Phasianus colchicus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1443,7 +1447,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Common pheasant (Phasianus colchicus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1461,7 +1465,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Common pheasant (Phasianus colchicus) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1479,7 +1483,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Common quail (Coturnix coturnix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1497,7 +1501,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Common quail (Coturnix coturnix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1515,7 +1519,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Common quail (Coturnix coturnix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1533,7 +1537,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Common quail (Coturnix coturnix) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1551,7 +1555,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Wild mallard (Anas platyrhynchos) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1569,7 +1573,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Wild mallard (Anas platyrhynchos) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1587,7 +1591,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Wild mallard (Anas platyrhynchos) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1605,7 +1609,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Wild mallard (Anas platyrhynchos) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1623,7 +1627,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed skeletal meat from Wild greylag goose (Anser anser) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1641,7 +1645,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed liver from Wild greylag goose (Anser anser) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1659,7 +1663,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed heart from Wild greylag goose (Anser anser) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1677,7 +1681,7 @@ This is one tissue-specific intermediate and cannot represent another meat cut o
 - Amount rule: Weigh the separated untrimmed gizzard from Wild greylag goose (Anser anser) before transfer to preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1695,7 +1699,7 @@ The skin is a species-specific co-product only when destination evidence proves 
 - Amount rule: Record calibrated skin mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1713,7 +1717,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Nile crocodile (Crocodylus niloticus) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1731,7 +1735,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Nile crocodile (Crocodylus niloticus) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1749,7 +1753,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1767,7 +1771,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Rock dove (Columba livia) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1785,7 +1789,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Rock dove (Columba livia) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1803,7 +1807,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1821,7 +1825,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Red grouse (Lagopus lagopus scotica) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1839,7 +1843,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Red grouse (Lagopus lagopus scotica) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1857,7 +1861,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1875,7 +1879,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Common ostrich (Struthio camelus) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1893,7 +1897,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Common ostrich (Struthio camelus) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1911,7 +1915,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1929,7 +1933,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Grey partridge (Perdix perdix) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1947,7 +1951,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Grey partridge (Perdix perdix) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1965,7 +1969,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -1983,7 +1987,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Common pheasant (Phasianus colchicus) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2001,7 +2005,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Common pheasant (Phasianus colchicus) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2019,7 +2023,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2037,7 +2041,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Common quail (Coturnix coturnix) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2055,7 +2059,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Common quail (Coturnix coturnix) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2073,7 +2077,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2091,7 +2095,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Wild mallard (Anas platyrhynchos) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2109,7 +2113,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Wild mallard (Anas platyrhynchos) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2127,7 +2131,7 @@ The feathers is a species-specific co-product only when destination evidence pro
 - Amount rule: Record calibrated feathers mass accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2145,7 +2149,7 @@ Recovered blood is kept separate from waste blood of the same species.
 - Amount rule: Record calibrated blood mass from Wild greylag goose (Anser anser) collected for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2163,7 +2167,7 @@ Recovered fat is a distinct species-specific co-product.
 - Amount rule: Record calibrated fat mass from Wild greylag goose (Anser anser) accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2183,7 +2187,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Nile crocodile (Crocodylus niloticus) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2201,7 +2205,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Nile crocodile (Crocodylus niloticus) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2219,7 +2223,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Nile crocodile (Crocodylus niloticus).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2237,7 +2241,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Nile crocodile (Crocodylus niloticus) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2255,7 +2259,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Nile crocodile (Crocodylus niloticus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2273,7 +2277,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Rock dove (Columba livia) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2291,7 +2295,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Rock dove (Columba livia) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2309,7 +2313,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Rock dove (Columba livia).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2327,7 +2331,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Rock dove (Columba livia) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2345,7 +2349,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Rock dove (Columba livia).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2363,7 +2367,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Red grouse (Lagopus lagopus scotica) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2381,7 +2385,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Red grouse (Lagopus lagopus scotica) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2399,7 +2403,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Red grouse (Lagopus lagopus scotica).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2417,7 +2421,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Red grouse (Lagopus lagopus scotica) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2435,7 +2439,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Red grouse (Lagopus lagopus scotica).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2453,7 +2457,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Common ostrich (Struthio camelus) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2471,7 +2475,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Common ostrich (Struthio camelus) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2489,7 +2493,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Common ostrich (Struthio camelus).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2507,7 +2511,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Common ostrich (Struthio camelus) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2525,7 +2529,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Common ostrich (Struthio camelus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2543,7 +2547,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Grey partridge (Perdix perdix) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2561,7 +2565,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Grey partridge (Perdix perdix) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2579,7 +2583,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Grey partridge (Perdix perdix).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2597,7 +2601,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Grey partridge (Perdix perdix) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2615,7 +2619,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Grey partridge (Perdix perdix).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2633,7 +2637,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Common pheasant (Phasianus colchicus) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2651,7 +2655,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Common pheasant (Phasianus colchicus) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2669,7 +2673,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Common pheasant (Phasianus colchicus).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2687,7 +2691,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Common pheasant (Phasianus colchicus) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2705,7 +2709,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Common pheasant (Phasianus colchicus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2723,7 +2727,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Common quail (Coturnix coturnix) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2741,7 +2745,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Common quail (Coturnix coturnix) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2759,7 +2763,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Common quail (Coturnix coturnix).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2777,7 +2781,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Common quail (Coturnix coturnix) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2795,7 +2799,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Common quail (Coturnix coturnix).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2813,7 +2817,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Wild mallard (Anas platyrhynchos) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2831,7 +2835,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Wild mallard (Anas platyrhynchos) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2849,7 +2853,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Wild mallard (Anas platyrhynchos).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2867,7 +2871,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Wild mallard (Anas platyrhynchos) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2885,7 +2889,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Wild mallard (Anas platyrhynchos).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2903,7 +2907,7 @@ Waste blood is mutually exclusive with recovered blood for the same physical qua
 - Amount rule: Record calibrated blood mass from Wild greylag goose (Anser anser) classified and dispatched as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2921,7 +2925,7 @@ This card contains bone only and excludes tissue trimming and digestive contents
 - Amount rule: Record separately weighed bone mass from Wild greylag goose (Anser anser) sent to a waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2939,7 +2943,7 @@ Digestive contents are kept separate from edible organs, tissue waste, and waste
 - Amount rule: Record separately collected wet digestive-content mass from Wild greylag goose (Anser anser).
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2957,7 +2961,7 @@ This species-specific residual excludes bone, blood, digestive contents, and edi
 - Amount rule: Record calibrated non-edible tissue mass from Wild greylag goose (Anser anser) dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2975,7 +2979,7 @@ This species-specific wastewater carries concentrated load from bleeding, evisce
 - Amount rule: Use a dedicated meter or a matched process-water balance for slaughter wastewater from Wild greylag goose (Anser anser).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -2995,7 +2999,7 @@ Ammonia is one substance-specific direct air release.
 - Amount rule: Calculate mass from measured exhaust flow and temporally matched ammonia concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air`
@@ -3013,7 +3017,7 @@ Hydrogen sulfide is recorded separately from ammonia.
 - Amount rule: Calculate mass from measured exhaust flow and temporally matched hydrogen sulfide concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air`
@@ -3037,7 +3041,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Nile crocodile (Crocodylus niloticus) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3055,7 +3059,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Nile crocodile (Crocodylus niloticus) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3073,7 +3077,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Nile crocodile (Crocodylus niloticus) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3091,7 +3095,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Nile crocodile (Crocodylus niloticus) kidney.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3109,7 +3113,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Nile crocodile (Crocodylus niloticus) stomach.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3127,7 +3131,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Rock dove (Columba livia) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3145,7 +3149,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Rock dove (Columba livia) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3163,7 +3167,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Rock dove (Columba livia) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3181,7 +3185,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Rock dove (Columba livia) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3199,7 +3203,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Red grouse (Lagopus lagopus scotica) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3217,7 +3221,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Red grouse (Lagopus lagopus scotica) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3235,7 +3239,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Red grouse (Lagopus lagopus scotica) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3253,7 +3257,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Red grouse (Lagopus lagopus scotica) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3271,7 +3275,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common ostrich (Struthio camelus) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3289,7 +3293,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common ostrich (Struthio camelus) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3307,7 +3311,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common ostrich (Struthio camelus) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3325,7 +3329,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common ostrich (Struthio camelus) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3343,7 +3347,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Grey partridge (Perdix perdix) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3361,7 +3365,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Grey partridge (Perdix perdix) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3379,7 +3383,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Grey partridge (Perdix perdix) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3397,7 +3401,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Grey partridge (Perdix perdix) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3415,7 +3419,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common pheasant (Phasianus colchicus) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3433,7 +3437,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common pheasant (Phasianus colchicus) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3451,7 +3455,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common pheasant (Phasianus colchicus) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3469,7 +3473,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common pheasant (Phasianus colchicus) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3487,7 +3491,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common quail (Coturnix coturnix) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3505,7 +3509,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common quail (Coturnix coturnix) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3523,7 +3527,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common quail (Coturnix coturnix) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3541,7 +3545,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Common quail (Coturnix coturnix) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3559,7 +3563,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild mallard (Anas platyrhynchos) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3577,7 +3581,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild mallard (Anas platyrhynchos) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3595,7 +3599,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild mallard (Anas platyrhynchos) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3613,7 +3617,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild mallard (Anas platyrhynchos) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3631,7 +3635,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild greylag goose (Anser anser) skeletal meat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3649,7 +3653,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild greylag goose (Anser anser) liver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3667,7 +3671,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild greylag goose (Anser anser) heart.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3685,7 +3689,7 @@ The input is limited to one species and one meat or organ identity.
 - Amount rule: Use the calibrated transfer mass for untrimmed Wild greylag goose (Anser anser) gizzard.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3703,7 +3707,7 @@ Electricity operates trimming, washing, inspection, pumping, and handling equipm
 - Amount rule: Use the preparation-area submeter and a documented activity share for common equipment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3721,7 +3725,7 @@ Water used for tissue preparation is separate from slaughter and sanitation wate
 - Amount rule: Record the preparation-area water meter for the declared lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_inputs`
@@ -3747,7 +3751,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Nile crocodile (Crocodylus niloticus) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3765,7 +3769,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Nile crocodile (Crocodylus niloticus) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3783,7 +3787,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Nile crocodile (Crocodylus niloticus) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3801,7 +3805,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Nile crocodile (Crocodylus niloticus) kidney after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3819,7 +3823,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Nile crocodile (Crocodylus niloticus) stomach after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3837,7 +3841,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Rock dove (Columba livia) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3855,7 +3859,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Rock dove (Columba livia) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3873,7 +3877,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Rock dove (Columba livia) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3891,7 +3895,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Rock dove (Columba livia) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3909,7 +3913,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Red grouse (Lagopus lagopus scotica) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3927,7 +3931,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Red grouse (Lagopus lagopus scotica) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3945,7 +3949,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Red grouse (Lagopus lagopus scotica) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3963,7 +3967,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Red grouse (Lagopus lagopus scotica) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3981,7 +3985,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common ostrich (Struthio camelus) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -3999,7 +4003,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common ostrich (Struthio camelus) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4017,7 +4021,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common ostrich (Struthio camelus) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4035,7 +4039,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common ostrich (Struthio camelus) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4053,7 +4057,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Grey partridge (Perdix perdix) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4071,7 +4075,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Grey partridge (Perdix perdix) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4089,7 +4093,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Grey partridge (Perdix perdix) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4107,7 +4111,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Grey partridge (Perdix perdix) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4125,7 +4129,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common pheasant (Phasianus colchicus) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4143,7 +4147,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common pheasant (Phasianus colchicus) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4161,7 +4165,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common pheasant (Phasianus colchicus) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4179,7 +4183,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common pheasant (Phasianus colchicus) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4197,7 +4201,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common quail (Coturnix coturnix) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4215,7 +4219,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common quail (Coturnix coturnix) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4233,7 +4237,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common quail (Coturnix coturnix) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4251,7 +4255,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Common quail (Coturnix coturnix) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4269,7 +4273,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild mallard (Anas platyrhynchos) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4287,7 +4291,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild mallard (Anas platyrhynchos) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4305,7 +4309,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild mallard (Anas platyrhynchos) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4323,7 +4327,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild mallard (Anas platyrhynchos) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4341,7 +4345,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild greylag goose (Anser anser) skeletal meat after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4359,7 +4363,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild greylag goose (Anser anser) liver after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4377,7 +4381,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild greylag goose (Anser anser) heart after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4395,7 +4399,7 @@ This card is the fresh state of one explicit species-tissue variant.
 - Amount rule: Record calibrated net accepted mass of fresh Wild greylag goose (Anser anser) gizzard after trimming, washing, and inspection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4415,7 +4419,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Nile crocodile (Crocodylus niloticus) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4433,7 +4437,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Nile crocodile (Crocodylus niloticus) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4451,7 +4455,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Nile crocodile (Crocodylus niloticus) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4469,7 +4473,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Nile crocodile (Crocodylus niloticus) kidney separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4487,7 +4491,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Nile crocodile (Crocodylus niloticus) stomach separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4505,7 +4509,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Rock dove (Columba livia) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4523,7 +4527,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Rock dove (Columba livia) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4541,7 +4545,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Rock dove (Columba livia) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4559,7 +4563,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Rock dove (Columba livia) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4577,7 +4581,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Red grouse (Lagopus lagopus scotica) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4595,7 +4599,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Red grouse (Lagopus lagopus scotica) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4613,7 +4617,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Red grouse (Lagopus lagopus scotica) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4631,7 +4635,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Red grouse (Lagopus lagopus scotica) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4649,7 +4653,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common ostrich (Struthio camelus) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4667,7 +4671,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common ostrich (Struthio camelus) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4685,7 +4689,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common ostrich (Struthio camelus) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4703,7 +4707,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common ostrich (Struthio camelus) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4721,7 +4725,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Grey partridge (Perdix perdix) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4739,7 +4743,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Grey partridge (Perdix perdix) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4757,7 +4761,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Grey partridge (Perdix perdix) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4775,7 +4779,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Grey partridge (Perdix perdix) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4793,7 +4797,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common pheasant (Phasianus colchicus) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4811,7 +4815,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common pheasant (Phasianus colchicus) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4829,7 +4833,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common pheasant (Phasianus colchicus) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4847,7 +4851,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common pheasant (Phasianus colchicus) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4865,7 +4869,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common quail (Coturnix coturnix) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4883,7 +4887,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common quail (Coturnix coturnix) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4901,7 +4905,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common quail (Coturnix coturnix) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4919,7 +4923,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Common quail (Coturnix coturnix) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4937,7 +4941,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild mallard (Anas platyrhynchos) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4955,7 +4959,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild mallard (Anas platyrhynchos) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4973,7 +4977,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild mallard (Anas platyrhynchos) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -4991,7 +4995,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild mallard (Anas platyrhynchos) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5009,7 +5013,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild greylag goose (Anser anser) skeletal meat separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5027,7 +5031,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild greylag goose (Anser anser) liver separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5045,7 +5049,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild greylag goose (Anser anser) heart separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5063,7 +5067,7 @@ This waste is specific to one species and one meat or organ identity.
 - Amount rule: Weigh rejected trimming material from Wild greylag goose (Anser anser) gizzard separately from every other tissue.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5081,7 +5085,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Nile crocodile (Crocodylus niloticus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5099,7 +5103,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Rock dove (Columba livia).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5117,7 +5121,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Red grouse (Lagopus lagopus scotica).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5135,7 +5139,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Common ostrich (Struthio camelus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5153,7 +5157,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Grey partridge (Perdix perdix).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5171,7 +5175,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Common pheasant (Phasianus colchicus).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5189,7 +5193,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Common quail (Coturnix coturnix).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5207,7 +5211,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Wild mallard (Anas platyrhynchos).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5225,7 +5229,7 @@ This species-specific stream carries water from meat or organ washing and inspec
 - Amount rule: Record a segregated drain meter or calculate volume from matched washing records for Wild greylag goose (Anser anser).
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -5251,7 +5255,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Nile crocodile (Crocodylus niloticus) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5269,7 +5273,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Nile crocodile (Crocodylus niloticus) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5287,7 +5291,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Nile crocodile (Crocodylus niloticus) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5305,7 +5309,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Nile crocodile (Crocodylus niloticus) kidney mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5323,7 +5327,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Nile crocodile (Crocodylus niloticus) stomach mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5341,7 +5345,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Rock dove (Columba livia) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5359,7 +5363,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Rock dove (Columba livia) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5377,7 +5381,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Rock dove (Columba livia) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5395,7 +5399,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Rock dove (Columba livia) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5413,7 +5417,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Red grouse (Lagopus lagopus scotica) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5431,7 +5435,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Red grouse (Lagopus lagopus scotica) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5449,7 +5453,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Red grouse (Lagopus lagopus scotica) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5467,7 +5471,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Red grouse (Lagopus lagopus scotica) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5485,7 +5489,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common ostrich (Struthio camelus) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5503,7 +5507,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common ostrich (Struthio camelus) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5521,7 +5525,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common ostrich (Struthio camelus) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5539,7 +5543,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common ostrich (Struthio camelus) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5557,7 +5561,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Grey partridge (Perdix perdix) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5575,7 +5579,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Grey partridge (Perdix perdix) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5593,7 +5597,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Grey partridge (Perdix perdix) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5611,7 +5615,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Grey partridge (Perdix perdix) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5629,7 +5633,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common pheasant (Phasianus colchicus) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5647,7 +5651,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common pheasant (Phasianus colchicus) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5665,7 +5669,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common pheasant (Phasianus colchicus) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5683,7 +5687,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common pheasant (Phasianus colchicus) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5701,7 +5705,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common quail (Coturnix coturnix) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5719,7 +5723,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common quail (Coturnix coturnix) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5737,7 +5741,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common quail (Coturnix coturnix) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5755,7 +5759,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Common quail (Coturnix coturnix) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5773,7 +5777,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild mallard (Anas platyrhynchos) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5791,7 +5795,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild mallard (Anas platyrhynchos) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5809,7 +5813,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild mallard (Anas platyrhynchos) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5827,7 +5831,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild mallard (Anas platyrhynchos) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5845,7 +5849,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild greylag goose (Anser anser) skeletal meat mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5863,7 +5867,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild greylag goose (Anser anser) liver mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5881,7 +5885,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild greylag goose (Anser anser) heart mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5899,7 +5903,7 @@ This input enters only the chilled or frozen route for one species-tissue varian
 - Amount rule: Use the measured fresh Wild greylag goose (Anser anser) gizzard mass assigned to chilling or freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -5917,7 +5921,7 @@ Electricity for chilling is separate from freezing and storage electricity.
 - Amount rule: Use the chilling-system submeter and calculate the lot share from measured residence and occupancy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_utilities`
@@ -5935,7 +5939,7 @@ Electricity for freezing is separate from chilling and frozen storage.
 - Amount rule: Use the freezer submeter and calculate the lot share from measured residence and occupancy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_utilities`
@@ -5953,7 +5957,7 @@ This water excludes cleaning water recorded in hygiene operations.
 - Amount rule: Record metered water used directly by chilling, freezing, or defrost equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_utilities`
@@ -5971,7 +5975,7 @@ R717 make-up is recorded separately from every other refrigerant species.
 - Amount rule: Record R717 make-up by circuit from cylinder weights and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -5989,7 +5993,7 @@ R744 make-up is recorded separately from every other refrigerant species.
 - Amount rule: Record R744 make-up by circuit from cylinder weights and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -6007,7 +6011,7 @@ R290 make-up is recorded separately from every other refrigerant species.
 - Amount rule: Record R290 make-up by circuit from cylinder weights and service records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -6033,7 +6037,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6051,7 +6055,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6069,7 +6073,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6087,7 +6091,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6105,7 +6109,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6123,7 +6127,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6141,7 +6145,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) kidney transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6159,7 +6163,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) kidney transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6177,7 +6181,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) stomach transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6195,7 +6199,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) stomach transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6213,7 +6217,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6231,7 +6235,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6249,7 +6253,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6267,7 +6271,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6285,7 +6289,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6303,7 +6307,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6321,7 +6325,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6339,7 +6343,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6357,7 +6361,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6375,7 +6379,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6393,7 +6397,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6411,7 +6415,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6429,7 +6433,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6447,7 +6451,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6465,7 +6469,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6483,7 +6487,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6501,7 +6505,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6519,7 +6523,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6537,7 +6541,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6555,7 +6559,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6573,7 +6577,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6591,7 +6595,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6609,7 +6613,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6627,7 +6631,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6645,7 +6649,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6663,7 +6667,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6681,7 +6685,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6699,7 +6703,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6717,7 +6721,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6735,7 +6739,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6753,7 +6757,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6771,7 +6775,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6789,7 +6793,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6807,7 +6811,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6825,7 +6829,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6843,7 +6847,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6861,7 +6865,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6879,7 +6883,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6897,7 +6901,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6915,7 +6919,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6933,7 +6937,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6951,7 +6955,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6969,7 +6973,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -6987,7 +6991,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7005,7 +7009,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7023,7 +7027,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7041,7 +7045,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7059,7 +7063,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7077,7 +7081,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7095,7 +7099,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7113,7 +7117,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7131,7 +7135,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7149,7 +7153,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7167,7 +7171,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7185,7 +7189,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7203,7 +7207,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7221,7 +7225,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7239,7 +7243,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) skeletal meat transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7257,7 +7261,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7275,7 +7279,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) liver transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7293,7 +7297,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7311,7 +7315,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) heart transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7329,7 +7333,7 @@ This output is limited to one species, one meat or organ identity, and the chill
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7347,7 +7351,7 @@ This output is limited to one species, one meat or organ identity, and the froze
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) gizzard transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_products`
@@ -7367,7 +7371,7 @@ Defrost wastewater is kept separate from condensate and sanitation wastewater.
 - Amount rule: Record a dedicated defrost drain meter or calculate volume from matched defrost-water records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_utilities`
@@ -7385,7 +7389,7 @@ Condensate is one specific aqueous output from the cold system.
 - Amount rule: Record the condensate drain meter after subtracting documented reuse.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_utilities`
@@ -7405,7 +7409,7 @@ This is a direct R717 release to air only.
 - Amount rule: Calculate R717 loss by species- and circuit-specific inventory reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -7423,7 +7427,7 @@ This is a direct R744 release to air only.
 - Amount rule: Calculate R744 loss by species- and circuit-specific inventory reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -7441,7 +7445,7 @@ This is a direct R290 release to air only.
 - Amount rule: Calculate R290 loss by species- and circuit-specific inventory reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -7465,7 +7469,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Nile crocodile (Crocodylus niloticus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7483,7 +7487,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7501,7 +7505,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7519,7 +7523,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Nile crocodile (Crocodylus niloticus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7537,7 +7541,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7555,7 +7559,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7573,7 +7577,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Nile crocodile (Crocodylus niloticus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7591,7 +7595,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7609,7 +7613,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7627,7 +7631,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Nile crocodile (Crocodylus niloticus) kidney assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7645,7 +7649,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) kidney assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7663,7 +7667,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) kidney assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7681,7 +7685,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Nile crocodile (Crocodylus niloticus) stomach assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7699,7 +7703,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Nile crocodile (Crocodylus niloticus) stomach assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7717,7 +7721,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Nile crocodile (Crocodylus niloticus) stomach assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7735,7 +7739,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Rock dove (Columba livia) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7753,7 +7757,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7771,7 +7775,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7789,7 +7793,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Rock dove (Columba livia) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7807,7 +7811,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7825,7 +7829,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7843,7 +7847,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Rock dove (Columba livia) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7861,7 +7865,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7879,7 +7883,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7897,7 +7901,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Rock dove (Columba livia) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7915,7 +7919,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Rock dove (Columba livia) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7933,7 +7937,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Rock dove (Columba livia) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7951,7 +7955,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Red grouse (Lagopus lagopus scotica) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7969,7 +7973,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -7987,7 +7991,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8005,7 +8009,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Red grouse (Lagopus lagopus scotica) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8023,7 +8027,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8041,7 +8045,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8059,7 +8063,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Red grouse (Lagopus lagopus scotica) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8077,7 +8081,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8095,7 +8099,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8113,7 +8117,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Red grouse (Lagopus lagopus scotica) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8131,7 +8135,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Red grouse (Lagopus lagopus scotica) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8149,7 +8153,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Red grouse (Lagopus lagopus scotica) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8167,7 +8171,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common ostrich (Struthio camelus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8185,7 +8189,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8203,7 +8207,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8221,7 +8225,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common ostrich (Struthio camelus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8239,7 +8243,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8257,7 +8261,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8275,7 +8279,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common ostrich (Struthio camelus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8293,7 +8297,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8311,7 +8315,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8329,7 +8333,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common ostrich (Struthio camelus) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8347,7 +8351,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common ostrich (Struthio camelus) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8365,7 +8369,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common ostrich (Struthio camelus) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8383,7 +8387,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Grey partridge (Perdix perdix) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8401,7 +8405,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8419,7 +8423,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8437,7 +8441,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Grey partridge (Perdix perdix) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8455,7 +8459,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8473,7 +8477,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8491,7 +8495,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Grey partridge (Perdix perdix) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8509,7 +8513,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8527,7 +8531,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8545,7 +8549,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Grey partridge (Perdix perdix) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8563,7 +8567,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Grey partridge (Perdix perdix) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8581,7 +8585,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Grey partridge (Perdix perdix) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8599,7 +8603,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common pheasant (Phasianus colchicus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8617,7 +8621,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8635,7 +8639,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8653,7 +8657,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common pheasant (Phasianus colchicus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8671,7 +8675,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8689,7 +8693,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8707,7 +8711,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common pheasant (Phasianus colchicus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8725,7 +8729,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8743,7 +8747,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8761,7 +8765,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common pheasant (Phasianus colchicus) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8779,7 +8783,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common pheasant (Phasianus colchicus) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8797,7 +8801,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common pheasant (Phasianus colchicus) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8815,7 +8819,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common quail (Coturnix coturnix) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8833,7 +8837,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8851,7 +8855,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8869,7 +8873,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common quail (Coturnix coturnix) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8887,7 +8891,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8905,7 +8909,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8923,7 +8927,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common quail (Coturnix coturnix) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8941,7 +8945,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8959,7 +8963,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8977,7 +8981,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Common quail (Coturnix coturnix) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -8995,7 +8999,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Common quail (Coturnix coturnix) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9013,7 +9017,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Common quail (Coturnix coturnix) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9031,7 +9035,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild mallard (Anas platyrhynchos) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9049,7 +9053,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9067,7 +9071,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9085,7 +9089,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild mallard (Anas platyrhynchos) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9103,7 +9107,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9121,7 +9125,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9139,7 +9143,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild mallard (Anas platyrhynchos) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9157,7 +9161,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9175,7 +9179,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9193,7 +9197,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild mallard (Anas platyrhynchos) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9211,7 +9215,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild mallard (Anas platyrhynchos) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9229,7 +9233,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild mallard (Anas platyrhynchos) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9247,7 +9251,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild greylag goose (Anser anser) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9265,7 +9269,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9283,7 +9287,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) skeletal meat assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9301,7 +9305,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild greylag goose (Anser anser) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9319,7 +9323,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9337,7 +9341,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) liver assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9355,7 +9359,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild greylag goose (Anser anser) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9373,7 +9377,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9391,7 +9395,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) heart assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9409,7 +9413,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of fresh Wild greylag goose (Anser anser) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9427,7 +9431,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of chilled Wild greylag goose (Anser anser) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9445,7 +9449,7 @@ This is one fully specified species-tissue-state input; one dataset may activate
 - Amount rule: Record calibrated net mass of frozen Wild greylag goose (Anser anser) gizzard assigned to the released reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_variant_selection`
@@ -9463,7 +9467,7 @@ Packaging electricity excludes chilled and frozen storage meters.
 - Amount rule: Use the packaging-line submeter and a documented lot share.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_records`
@@ -9481,7 +9485,7 @@ Chilled storage electricity applies only to the chilled reference state.
 - Amount rule: Use the chilled-room submeter and measured product residence and occupancy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_records`
@@ -9499,7 +9503,7 @@ Frozen storage electricity applies only to the frozen reference state.
 - Amount rule: Use the frozen-room submeter and measured product residence and occupancy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_records`
@@ -9517,7 +9521,7 @@ LDPE film is one material-specific packaging component.
 - Amount rule: Calculate issued LDPE film less returned material for the released lot.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -9535,7 +9539,7 @@ The corrugated fibreboard box is separate from labels, film, and pallets.
 - Amount rule: Calculate box count multiplied by verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -9553,7 +9557,7 @@ Paper labels are one independently measured packaging material.
 - Amount rule: Calculate label count multiplied by verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -9571,7 +9575,7 @@ The reusable wood pallet remains separate from single-use packaging components.
 - Amount rule: Calculate allocated pallet mass from verified pallet mass and documented reuse cycles.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -9592,12 +9596,14 @@ The reusable wood pallet remains separate from single-use packaging components.
 
 The broad official Tiangong flow is used as category identity only; the actual dataset output is one fully specified species-tissue-state variant.
 
+Output measurement — Record exactly 1 kg net conforming product for one declared species, one declared skeletal-meat or organ identity, and one declared fresh, chilled, or frozen state; exclude packaging mass.
+
 - Selected flow: Other meat and edible offal, fresh, chilled or frozen `e67d4710-2094-4972-85a2-9e593546ae82`
 - Flow property / unit: Mass / kg
-- Amount rule: Record exactly 1 kg net conforming product for one declared species, one declared skeletal-meat or organ identity, and one declared fresh, chilled, or frozen state; exclude packaging mass.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -9617,7 +9623,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Nile crocodile (Crocodylus niloticus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9635,7 +9641,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Nile crocodile (Crocodylus niloticus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9653,7 +9659,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Nile crocodile (Crocodylus niloticus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9671,7 +9677,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Nile crocodile (Crocodylus niloticus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9689,7 +9695,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Nile crocodile (Crocodylus niloticus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9707,7 +9713,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Nile crocodile (Crocodylus niloticus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9725,7 +9731,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Nile crocodile (Crocodylus niloticus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9743,7 +9749,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Nile crocodile (Crocodylus niloticus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9761,7 +9767,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Nile crocodile (Crocodylus niloticus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9779,7 +9785,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Nile crocodile (Crocodylus niloticus) kidney separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9797,7 +9803,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Nile crocodile (Crocodylus niloticus) kidney separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9815,7 +9821,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Nile crocodile (Crocodylus niloticus) kidney separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9833,7 +9839,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Nile crocodile (Crocodylus niloticus) stomach separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9851,7 +9857,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Nile crocodile (Crocodylus niloticus) stomach separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9869,7 +9875,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Nile crocodile (Crocodylus niloticus) stomach separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9887,7 +9893,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Rock dove (Columba livia) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9905,7 +9911,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Rock dove (Columba livia) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9923,7 +9929,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Rock dove (Columba livia) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9941,7 +9947,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Rock dove (Columba livia) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9959,7 +9965,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Rock dove (Columba livia) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9977,7 +9983,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Rock dove (Columba livia) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -9995,7 +10001,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Rock dove (Columba livia) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10013,7 +10019,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Rock dove (Columba livia) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10031,7 +10037,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Rock dove (Columba livia) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10049,7 +10055,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Rock dove (Columba livia) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10067,7 +10073,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Rock dove (Columba livia) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10085,7 +10091,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Rock dove (Columba livia) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10103,7 +10109,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Red grouse (Lagopus lagopus scotica) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10121,7 +10127,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Red grouse (Lagopus lagopus scotica) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10139,7 +10145,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Red grouse (Lagopus lagopus scotica) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10157,7 +10163,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Red grouse (Lagopus lagopus scotica) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10175,7 +10181,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Red grouse (Lagopus lagopus scotica) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10193,7 +10199,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Red grouse (Lagopus lagopus scotica) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10211,7 +10217,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Red grouse (Lagopus lagopus scotica) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10229,7 +10235,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Red grouse (Lagopus lagopus scotica) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10247,7 +10253,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Red grouse (Lagopus lagopus scotica) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10265,7 +10271,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Red grouse (Lagopus lagopus scotica) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10283,7 +10289,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Red grouse (Lagopus lagopus scotica) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10301,7 +10307,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Red grouse (Lagopus lagopus scotica) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10319,7 +10325,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common ostrich (Struthio camelus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10337,7 +10343,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common ostrich (Struthio camelus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10355,7 +10361,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common ostrich (Struthio camelus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10373,7 +10379,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common ostrich (Struthio camelus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10391,7 +10397,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common ostrich (Struthio camelus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10409,7 +10415,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common ostrich (Struthio camelus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10427,7 +10433,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common ostrich (Struthio camelus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10445,7 +10451,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common ostrich (Struthio camelus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10463,7 +10469,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common ostrich (Struthio camelus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10481,7 +10487,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common ostrich (Struthio camelus) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10499,7 +10505,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common ostrich (Struthio camelus) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10517,7 +10523,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common ostrich (Struthio camelus) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10535,7 +10541,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Grey partridge (Perdix perdix) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10553,7 +10559,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Grey partridge (Perdix perdix) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10571,7 +10577,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Grey partridge (Perdix perdix) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10589,7 +10595,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Grey partridge (Perdix perdix) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10607,7 +10613,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Grey partridge (Perdix perdix) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10625,7 +10631,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Grey partridge (Perdix perdix) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10643,7 +10649,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Grey partridge (Perdix perdix) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10661,7 +10667,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Grey partridge (Perdix perdix) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10679,7 +10685,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Grey partridge (Perdix perdix) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10697,7 +10703,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Grey partridge (Perdix perdix) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10715,7 +10721,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Grey partridge (Perdix perdix) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10733,7 +10739,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Grey partridge (Perdix perdix) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10751,7 +10757,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common pheasant (Phasianus colchicus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10769,7 +10775,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common pheasant (Phasianus colchicus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10787,7 +10793,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common pheasant (Phasianus colchicus) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10805,7 +10811,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common pheasant (Phasianus colchicus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10823,7 +10829,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common pheasant (Phasianus colchicus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10841,7 +10847,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common pheasant (Phasianus colchicus) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10859,7 +10865,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common pheasant (Phasianus colchicus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10877,7 +10883,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common pheasant (Phasianus colchicus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10895,7 +10901,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common pheasant (Phasianus colchicus) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10913,7 +10919,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common pheasant (Phasianus colchicus) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10931,7 +10937,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common pheasant (Phasianus colchicus) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10949,7 +10955,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common pheasant (Phasianus colchicus) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10967,7 +10973,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common quail (Coturnix coturnix) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -10985,7 +10991,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common quail (Coturnix coturnix) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11003,7 +11009,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common quail (Coturnix coturnix) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11021,7 +11027,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common quail (Coturnix coturnix) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11039,7 +11045,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common quail (Coturnix coturnix) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11057,7 +11063,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common quail (Coturnix coturnix) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11075,7 +11081,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common quail (Coturnix coturnix) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11093,7 +11099,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common quail (Coturnix coturnix) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11111,7 +11117,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common quail (Coturnix coturnix) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11129,7 +11135,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Common quail (Coturnix coturnix) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11147,7 +11153,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Common quail (Coturnix coturnix) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11165,7 +11171,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Common quail (Coturnix coturnix) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11183,7 +11189,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild mallard (Anas platyrhynchos) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11201,7 +11207,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild mallard (Anas platyrhynchos) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11219,7 +11225,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild mallard (Anas platyrhynchos) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11237,7 +11243,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild mallard (Anas platyrhynchos) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11255,7 +11261,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild mallard (Anas platyrhynchos) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11273,7 +11279,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild mallard (Anas platyrhynchos) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11291,7 +11297,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild mallard (Anas platyrhynchos) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11309,7 +11315,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild mallard (Anas platyrhynchos) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11327,7 +11333,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild mallard (Anas platyrhynchos) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11345,7 +11351,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild mallard (Anas platyrhynchos) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11363,7 +11369,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild mallard (Anas platyrhynchos) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11381,7 +11387,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild mallard (Anas platyrhynchos) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11399,7 +11405,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild greylag goose (Anser anser) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11417,7 +11423,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild greylag goose (Anser anser) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11435,7 +11441,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild greylag goose (Anser anser) skeletal meat separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11453,7 +11459,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild greylag goose (Anser anser) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11471,7 +11477,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild greylag goose (Anser anser) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11489,7 +11495,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild greylag goose (Anser anser) liver separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11507,7 +11513,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild greylag goose (Anser anser) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11525,7 +11531,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild greylag goose (Anser anser) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11543,7 +11549,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild greylag goose (Anser anser) heart separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11561,7 +11567,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected fresh Wild greylag goose (Anser anser) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11579,7 +11585,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected chilled Wild greylag goose (Anser anser) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11597,7 +11603,7 @@ This reject retains one species, one tissue, and one state identity.
 - Amount rule: Weigh rejected frozen Wild greylag goose (Anser anser) gizzard separately from every other variant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11615,7 +11621,7 @@ This waste contains LDPE packaging film only.
 - Amount rule: Weigh LDPE film offcuts and damaged film separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11633,7 +11639,7 @@ This waste contains corrugated fibreboard packaging only.
 - Amount rule: Weigh damaged or discarded corrugated fibreboard packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -11651,7 +11657,7 @@ This waste contains paper labels only.
 - Amount rule: Calculate unused and damaged paper-label mass from counts and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste`
@@ -11669,7 +11675,7 @@ Damaged wood pallets are a distinct packaging waste stream.
 - Amount rule: Calculate pallet waste from verified pallet mass and documented retirement from use.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste`
@@ -11695,7 +11701,7 @@ Electricity operates pumps, pressure washers, dosing equipment, and ventilation.
 - Amount rule: Use the sanitation-system submeter and a documented hygiene-cycle lot share.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -11713,7 +11719,7 @@ Hygiene water is separate from process water in production stages.
 - Amount rule: Record metered water assigned to sanitation cycles for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -11731,7 +11737,7 @@ Purchased steam is one imported heat carrier and does not represent on-site fuel
 - Amount rule: Calculate delivered steam energy from the supplier meter and documented steam condition.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_carriers`
@@ -11749,7 +11755,7 @@ Purchased hot water is separate from steam and on-site fuels.
 - Amount rule: Calculate delivered energy from measured hot-water quantity and temperature change.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_carriers`
@@ -11767,7 +11773,7 @@ Natural gas is one on-site heat-generation route.
 - Amount rule: Calculate energy from the calibrated gas meter and period-matched quality data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_carriers`
@@ -11785,7 +11791,7 @@ Diesel is one on-site heat-generation route.
 - Amount rule: Calculate energy from calibrated tank or purchase records and documented fuel properties.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_carriers`
@@ -11803,7 +11809,7 @@ Liquefied petroleum gas is one on-site heat-generation route.
 - Amount rule: Calculate energy from calibrated tank or purchase records and documented fuel properties.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_carriers`
@@ -11821,7 +11827,7 @@ Sodium hydroxide is one chemical species.
 - Amount rule: Record issued sodium hydroxide mass from stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -11839,7 +11845,7 @@ Nitric acid is one chemical species and is separate from alkali cleaner.
 - Amount rule: Record issued nitric acid mass from stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -11857,7 +11863,7 @@ Peracetic acid is one disinfectant species.
 - Amount rule: Record issued peracetic acid mass from stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -11885,7 +11891,7 @@ Routine sanitation wastewater is separate from high-organic-load wastewater.
 - Amount rule: Record the routine sanitation-drain meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_wastewater`
@@ -11903,7 +11909,7 @@ This stream carries concentrated blood, fat, or tissue residues from sanitation.
 - Amount rule: Record the segregated high-load drain meter or calculate volume from matched wash-water records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hygiene_wastewater`
@@ -11923,7 +11929,7 @@ Fossil carbon dioxide is one direct combustion release.
 - Amount rule: Calculate mass from measured fossil-fuel use and a documented fuel-specific carbon balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -11941,7 +11947,7 @@ Nitrogen monoxide is separate from nitrogen dioxide.
 - Amount rule: Use direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -11959,7 +11965,7 @@ Nitrogen dioxide is separate from nitrogen monoxide.
 - Amount rule: Use direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -11977,7 +11983,7 @@ Sulfur dioxide is one substance-specific direct release.
 - Amount rule: Use measured fuel sulfur content or direct measurement to calculate mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -11995,7 +12001,7 @@ Fine particulate matter is recorded in one aerodynamic size fraction.
 - Amount rule: Use direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -12013,7 +12019,7 @@ Coarse particulate matter is separate from the below-2.5-micrometre fraction.
 - Amount rule: Use direct measurement or a verified equipment-specific factor applied to measured fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -12037,7 +12043,7 @@ Electricity operates pumps, aeration, separation, and sludge handling.
 - Amount rule: Use the treatment-plant submeter and calculate the lot share from treated volume or pollutant load.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -12055,7 +12061,7 @@ This input excludes wastewater and reclaimed-water recirculation.
 - Amount rule: Record clean water used for reagent preparation or equipment operation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -12073,7 +12079,7 @@ Calcium hydroxide is one pH-control or precipitation reagent.
 - Amount rule: Record issued calcium hydroxide mass from treatment stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -12091,7 +12097,7 @@ Aluminium sulfate is one precipitation reagent.
 - Amount rule: Record issued aluminium sulfate mass from treatment stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -12109,7 +12115,7 @@ Ferric chloride is one precipitation reagent.
 - Amount rule: Record issued ferric chloride mass from treatment stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -12129,7 +12135,7 @@ Routine wastewater remains separate from high-organic-load wastewater.
 - Amount rule: Sum metered routine wastewater entering on-site treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -12147,7 +12153,7 @@ High-organic-load wastewater is one distinct treatment input.
 - Amount rule: Sum metered high-organic-load wastewater entering on-site treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -12171,7 +12177,7 @@ Treated water is a product only when quality and destination evidence prove prod
 - Amount rule: Record the reclaimed-water meter at transfer to documented productive use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -12191,7 +12197,7 @@ This is a sewer or off-site treatment transfer, not a direct surface-water relea
 - Amount rule: Record the final sewer-transfer meter after on-site treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -12209,7 +12215,7 @@ Screening solids are separate from grease skim and sludge.
 - Amount rule: Record wet mass removed by screens and sent to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -12227,7 +12233,7 @@ Grease skim is separate from biological and chemical sludge.
 - Amount rule: Record wet mass removed by grease separation or flotation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -12245,7 +12251,7 @@ Biological sludge is one distinct treatment residue.
 - Amount rule: Record wet mass and measured dry-matter fraction of biological sludge.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -12263,7 +12269,7 @@ Chemical precipitation sludge is separate from biological sludge.
 - Amount rule: Record wet mass and measured dry-matter fraction of chemical precipitation sludge.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -12283,7 +12289,7 @@ COD is one direct water-release parameter.
 - Amount rule: Multiply final-effluent volume by temporally matched COD concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -12301,7 +12307,7 @@ BOD5 is recorded separately from COD.
 - Amount rule: Multiply final-effluent volume by temporally matched BOD5 concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -12319,7 +12325,7 @@ Total nitrogen is one direct water-release parameter.
 - Amount rule: Multiply final-effluent volume by temporally matched total-nitrogen concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -12337,7 +12343,7 @@ Total phosphorus is one direct water-release parameter.
 - Amount rule: Multiply final-effluent volume by temporally matched total-phosphorus concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -12355,7 +12361,7 @@ Total suspended solids are separate from oxygen-demand and nutrient parameters.
 - Amount rule: Multiply final-effluent volume by temporally matched suspended-solids concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -12373,7 +12379,7 @@ Ammonia is one direct air release from treatment.
 - Amount rule: Calculate mass from measured treatment exhaust flow and temporally matched ammonia concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_air`
@@ -12391,7 +12397,7 @@ Hydrogen sulfide is recorded separately from ammonia.
 - Amount rule: Calculate mass from measured treatment exhaust flow and temporally matched hydrogen sulfide concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21170 product for one declared species-tissue-state variant at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_air`
@@ -12416,32 +12422,34 @@ Hydrogen sulfide is recorded separately from ammonia.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_inputs` | `species_receiving` | species-specific live animals, electricity, and water | scale ticket; species record; origin record; utility meter | timestamp; lot_id; species_common_name; scientific_name; origin_status; scale_id; gross_mass; tare_mass; meter_id; opening_reading; closing_reading | Link calibrated animal mass and utilities to the lot after inbound transport ends. | kg; kWh; m3 | each lot | full study period | receiving and holding area | sum each row_id once; allocate shared utilities by documented activity | scale and meter calibration; species identity; lawful-origin record; meter reconciliation |
-| `cp_receiving_outputs` | `species_receiving` | accepted species transfer, excreta, and species-specific wash wastewater | transfer scale; acceptance log; waste scale; drain meter | timestamp; lot_id; row_id; species_common_name; scientific_name; accepted_mass; waste_mass; drain_volume; destination | Measure each species-specific output independently and retain destination evidence. | kg; m3 | each lot | full study period | receiving and holding area | sum each row_id once; no cross-species aggregation | calibration; signed acceptance; waste destination; water balance |
-| `cp_slaughter_inputs` | `slaughter_primary_separation` | accepted animals, slaughter electricity, and water | transfer scale; electricity meter; water meter | timestamp; lot_id; species_common_name; scientific_name; source_process; mass; meter_id; opening_reading; closing_reading | Link one species-specific accepted transfer and utilities to the slaughter lot. | kg; kWh; m3 | each lot | full study period | slaughter line | sum direct records; allocate shared utilities by documented equipment activity | transfer reconciliation; scale and meter calibration; operating log |
-| `cp_slaughter_outputs` | `slaughter_primary_separation` | species-tissue intermediates, named co-products, residuals, and wastewater | scale; inspection record; destination record; wastewater meter | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; legal_status; mass; volume; destination | Weigh each physical output separately and determine product or waste status before aggregation. | kg; m3 | each lot | full study period | slaughter and primary-separation area | sum each row_id once; prohibit overlap between product and waste status | scale calibration; inspection; destination evidence; species mass balance |
-| `cp_slaughter_air` | `slaughter_primary_separation` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to exhaust flow and slaughter operation. | kg | monitoring campaign and material change | representative operation within study period | slaughter release points | integrate each substance mass flow over applicable operating time | laboratory report; method; instrument calibration |
-| `cp_preparation_inputs` | `meat_offal_preparation` | untrimmed species-tissue inputs, electricity, and water | transfer scale; utility meter; preparation log | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; mass; meter_id; opening_reading; closing_reading | Link every species-tissue transfer and utility record to preparation. | kg; kWh; m3 | each lot | full study period | meat and offal preparation area | sum each row_id once; allocate shared utilities by documented operation | scale and meter calibration; transfer and preparation records |
-| `cp_preparation_outputs` | `meat_offal_preparation` | fresh species-tissue outputs, trimming waste, and wash wastewater | product scale; reject scale; inspection record; drain meter | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; accepted_mass; rejected_mass; volume; destination | Measure accepted product, trimming waste, and wastewater independently. | kg; m3 | each lot | full study period | meat and offal preparation area | sum each row_id once; reconcile each tissue input to outputs | scale calibration; inspection; destination; mass and water balance |
-| `cp_conditioning_products` | `state_conditioning` | fresh inputs and chilled or frozen outputs | transfer scale; temperature record; state release | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; mass; temperature; residence_time | Link every species-tissue input and output to exactly one declared market state. | kg | each lot | full study period | chiller and freezer | sum each state-specific row once; prevent state mixing | scale calibration; temperature log; state release |
-| `cp_conditioning_utilities` | `state_conditioning` | chilling electricity, freezing electricity, water, defrost wastewater, and condensate | submeter; water meter; drain meter; operating log | timestamp; lot_id; equipment_id; meter_id; opening_reading; closing_reading; residence_time; occupancy; destination | Measure each cold-system utility and aqueous output separately. | kWh; m3 | each lot | full study period | cold-system equipment | sum each row_id once; allocate by measured residence and occupancy | meter calibration; equipment log; water balance |
-| `cp_refrigerant_inventory` | `state_conditioning` | R717, R744, and R290 make-up and releases | purchase; cylinder stock; service log; leak record; circuit inventory | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | Reconcile each refrigerant species and circuit independently. | kg | each service event and annual closure | full study period | cold-system circuits inside boundary | opening stock plus receipts minus closing stock, recovery, and documented transfers | invoice; cylinder weights; service record; leak-detector log |
-| `cp_variant_selection` | `variant_packaging_release` | fully specified species-tissue-state inputs | product scale; variant declaration; release record | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; tissue_kind; market_state; net_mass | Measure exactly one fully specified variant for the reference output. | kg | each lot | full study period | packaging and release area | sum exactly one applicable variant row to released net product mass | scale calibration; signed variant declaration; state record |
-| `cp_packaging_bom` | `variant_packaging_release` | each named packaging component | product-specific BoM; issue-return record; component count | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | Calculate every named packaging component separately from BoM and stock records. | kg | each lot | full study period | packaging line | sum each component separately; reusable pallets by documented use cycles | approved BoM; stock ledger; unit-mass test; pallet ledger |
-| `cp_release_records` | `variant_packaging_release` | packaging electricity, state-specific storage electricity, and reference output | electricity submeter; storage occupancy; release scale; quality record | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; market_state; output_net_mass; meter_reading; storage_duration; release_status | Determine net conforming product mass and stage electricity for the released variant. | kg; kWh | each lot | full study period | packaging, storage, and release area | sum released net product once; exclude packaging mass | scale and meter calibration; signed release; temperature record |
-| `cp_packaging_waste` | `variant_packaging_release` | state-specific rejects and each packaging waste | waste scale; reject log; component count | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; gross_mass; tare_mass; count; destination | Measure each fully specified reject and each material-specific packaging waste separately. | kg | each lot | full study period | packaging and release area | sum each row_id once; exclude rejects from reference mass | waste ticket; reject record; scale calibration |
-| `cp_hygiene_inputs` | `hygiene_heat_generation` | electricity, water, sodium hydroxide, nitric acid, and peracetic acid | submeter; chemical stock and dosing log; sanitation record | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | Assign each measured sanitation resource to the lot and retain chemical identity. | kg; m3; kWh | each sanitation cycle | full study period | foreground sanitation systems | sum each substance separately; allocate shared cycles by time or cleaned area | meter calibration; stock reconciliation; dosing log; sanitation record |
-| `cp_heat_carriers` | `hygiene_heat_generation` | purchased steam, purchased hot water, natural gas, diesel, and liquefied petroleum gas | supplier meter; boiler meter; tank and purchase ledger | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | Record each imported heat carrier or on-site fuel separately and reconcile alternative heat routes. | MJ | each sanitation cycle and monthly closure | full study period | heat systems serving sanitation | convert each carrier with documented properties; prohibit double counting | invoice; calibrated meter; fuel-quality record; boiler log |
-| `cp_hygiene_wastewater` | `hygiene_heat_generation` | routine and high-organic-load sanitation wastewater | segregated drain meter; sanitation-cycle log | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | Measure routine and high-load sanitation wastewater independently. | m3 | each sanitation cycle | full study period | sanitation drains | sum each stream once by destination | drain-meter calibration; flow diagram; transfer record |
-| `cp_combustion_releases` | `hygiene_heat_generation` | each named direct combustion release | fuel meter; direct monitoring; verified equipment factor | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | Determine each substance release from direct measurement or a verified factor applied to measured fuel. | kg | monitoring campaign and reporting period | full study period | on-site combustion equipment | calculate each substance separately; exclude upstream purchased heat | monitoring report; fuel record; factor provenance; calculation review |
-| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | wastewater inputs, electricity, water, and each treatment reagent | influent meter; submeter; chemical stock and dosing log | timestamp; lot_id; row_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | Measure every wastewater stream and reagent independently at the treatment boundary. | kg; m3; kWh | daily and each lot allocation | full study period | on-site wastewater-treatment plant | sum each row_id separately; allocate shared treatment by measured volume or load | meter calibration; chemical reconciliation; treatment log |
-| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | reclaimed water, sewer wastewater, screening solids, grease skim, and each sludge | outlet meter; waste scale; destination and quality record | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | Measure each treatment output separately and establish product or waste status. | kg; m3 | daily and each dispatch | full study period | on-site wastewater-treatment plant | sum each row_id once; keep reuse, sewer, and residue destinations distinct | meter and scale calibration; laboratory result; dispatch record |
-| `cp_water_discharge` | `onsite_wastewater_treatment` | COD, BOD5, total nitrogen, total phosphorus, and total suspended solids releases | final-effluent meter; accredited laboratory analysis | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | Match each parameter concentration to the same direct-discharge period. | kg | permit monitoring frequency and material change | full study period | final direct-discharge point | effluent volume multiplied by temporally matched concentration for each parameter | laboratory accreditation; chain of custody; meter calibration; calculation review |
-| `cp_wwtp_air` | `onsite_wastewater_treatment` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to treatment airflow and operating time. | kg | monitoring campaign and material change | representative operation within study period | wastewater-treatment air-release points | integrate each substance mass flow over applicable operating time | laboratory report; method; instrument calibration |
+| `cp_receiving_inputs` | `species_receiving` | species-specific live animals, electricity, and water | scale ticket; species record; origin record; utility meter | timestamp; lot_id; species_common_name; scientific_name; origin_status; scale_id; gross_mass; tare_mass; meter_id; opening_reading; closing_reading | Link calibrated animal mass and utilities to the lot after inbound transport ends. sum each row_id once; allocate shared utilities by documented activity | kg; kWh; m3 | each lot | full study period | receiving and holding area | per 1 kg reference flow | scale and meter calibration; species identity; lawful-origin record; meter reconciliation |
+| `cp_receiving_outputs` | `species_receiving` | accepted species transfer, excreta, and species-specific wash wastewater | transfer scale; acceptance log; waste scale; drain meter | timestamp; lot_id; row_id; species_common_name; scientific_name; accepted_mass; waste_mass; drain_volume; destination | Measure each species-specific output independently and retain destination evidence. sum each row_id once; no cross-species aggregation | kg; m3 | each lot | full study period | receiving and holding area | per 1 kg reference flow | calibration; signed acceptance; waste destination; water balance |
+| `cp_slaughter_inputs` | `slaughter_primary_separation` | accepted animals, slaughter electricity, and water | transfer scale; electricity meter; water meter | timestamp; lot_id; species_common_name; scientific_name; source_process; mass; meter_id; opening_reading; closing_reading | Link one species-specific accepted transfer and utilities to the slaughter lot. sum direct records; allocate shared utilities by documented equipment activity | kg; kWh; m3 | each lot | full study period | slaughter line | per 1 kg reference flow | transfer reconciliation; scale and meter calibration; operating log |
+| `cp_slaughter_outputs` | `slaughter_primary_separation` | species-tissue intermediates, named co-products, residuals, and wastewater | scale; inspection record; destination record; wastewater meter | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; legal_status; mass; volume; destination | Weigh each physical output separately and determine product or waste status before aggregation. sum each row_id once; prohibit overlap between product and waste status | kg; m3 | each lot | full study period | slaughter and primary-separation area | per 1 kg reference flow | scale calibration; inspection; destination evidence; species mass balance |
+| `cp_slaughter_air` | `slaughter_primary_separation` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to exhaust flow and slaughter operation. integrate each substance mass flow over applicable operating time | kg | monitoring campaign and material change | representative operation within study period | slaughter release points | per 1 kg reference flow | laboratory report; method; instrument calibration |
+| `cp_preparation_inputs` | `meat_offal_preparation` | untrimmed species-tissue inputs, electricity, and water | transfer scale; utility meter; preparation log | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; mass; meter_id; opening_reading; closing_reading | Link every species-tissue transfer and utility record to preparation. sum each row_id once; allocate shared utilities by documented operation | kg; kWh; m3 | each lot | full study period | meat and offal preparation area | per 1 kg reference flow | scale and meter calibration; transfer and preparation records |
+| `cp_preparation_outputs` | `meat_offal_preparation` | fresh species-tissue outputs, trimming waste, and wash wastewater | product scale; reject scale; inspection record; drain meter | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; accepted_mass; rejected_mass; volume; destination | Measure accepted product, trimming waste, and wastewater independently. sum each row_id once; reconcile each tissue input to outputs | kg; m3 | each lot | full study period | meat and offal preparation area | per 1 kg reference flow | scale calibration; inspection; destination; mass and water balance |
+| `cp_conditioning_products` | `state_conditioning` | fresh inputs and chilled or frozen outputs | transfer scale; temperature record; state release | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; mass; temperature; residence_time | Link every species-tissue input and output to exactly one declared market state. sum each state-specific row once; prevent state mixing | kg | each lot | full study period | chiller and freezer | per 1 kg reference flow | scale calibration; temperature log; state release |
+| `cp_conditioning_utilities` | `state_conditioning` | chilling electricity, freezing electricity, water, defrost wastewater, and condensate | submeter; water meter; drain meter; operating log | timestamp; lot_id; equipment_id; meter_id; opening_reading; closing_reading; residence_time; occupancy; destination | Measure each cold-system utility and aqueous output separately. sum each row_id once; allocate by measured residence and occupancy | kWh; m3 | each lot | full study period | cold-system equipment | per 1 kg reference flow | meter calibration; equipment log; water balance |
+| `cp_refrigerant_inventory` | `state_conditioning` | R717, R744, and R290 make-up and releases | purchase; cylinder stock; service log; leak record; circuit inventory | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | Reconcile each refrigerant species and circuit independently. opening stock plus receipts minus closing stock, recovery, and documented transfers | kg | each service event and annual closure | full study period | cold-system circuits inside boundary | per 1 kg reference flow | invoice; cylinder weights; service record; leak-detector log |
+| `cp_variant_selection` | `variant_packaging_release` | fully specified species-tissue-state inputs | product scale; variant declaration; release record | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; tissue_kind; market_state; net_mass | Measure exactly one fully specified variant for the reference output. sum exactly one applicable variant row to released net product mass | kg | each lot | full study period | packaging and release area | per 1 kg reference flow | scale calibration; signed variant declaration; state record |
+| `cp_packaging_bom` | `variant_packaging_release` | each named packaging component | product-specific BoM; issue-return record; component count | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | Calculate every named packaging component separately from BoM and stock records. sum each component separately; reusable pallets by documented use cycles | kg | each lot | full study period | packaging line | per 1 kg reference flow | approved BoM; stock ledger; unit-mass test; pallet ledger |
+| `cp_release_records` | `variant_packaging_release` | packaging electricity, state-specific storage electricity, and reference output | electricity submeter; storage occupancy; release scale; quality record | timestamp; lot_id; species_common_name; scientific_name; tissue_identity; market_state; output_net_mass; meter_reading; storage_duration; release_status | Determine net conforming product mass and stage electricity for the released variant. sum released net product once; exclude packaging mass | kg; kWh | each lot | full study period | packaging, storage, and release area | per 1 kg reference flow | scale and meter calibration; signed release; temperature record |
+| `cp_packaging_waste` | `variant_packaging_release` | state-specific rejects and each packaging waste | waste scale; reject log; component count | timestamp; lot_id; row_id; species_common_name; scientific_name; tissue_identity; market_state; gross_mass; tare_mass; count; destination | Measure each fully specified reject and each material-specific packaging waste separately. sum each row_id once; exclude rejects from reference mass | kg | each lot | full study period | packaging and release area | per 1 kg reference flow | waste ticket; reject record; scale calibration |
+| `cp_hygiene_inputs` | `hygiene_heat_generation` | electricity, water, sodium hydroxide, nitric acid, and peracetic acid | submeter; chemical stock and dosing log; sanitation record | timestamp; lot_id; cycle_id; substance; issued_mass; concentration; meter_reading | Assign each measured sanitation resource to the lot and retain chemical identity. sum each substance separately; allocate shared cycles by time or cleaned area | kg; m3; kWh | each sanitation cycle | full study period | foreground sanitation systems | per 1 kg reference flow | meter calibration; stock reconciliation; dosing log; sanitation record |
+| `cp_heat_carriers` | `hygiene_heat_generation` | purchased steam, purchased hot water, natural gas, diesel, and liquefied petroleum gas | supplier meter; boiler meter; tank and purchase ledger | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | Record each imported heat carrier or on-site fuel separately and reconcile alternative heat routes. convert each carrier with documented properties; prohibit double counting | MJ | each sanitation cycle and monthly closure | full study period | heat systems serving sanitation | per 1 kg reference flow | invoice; calibrated meter; fuel-quality record; boiler log |
+| `cp_hygiene_wastewater` | `hygiene_heat_generation` | routine and high-organic-load sanitation wastewater | segregated drain meter; sanitation-cycle log | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | Measure routine and high-load sanitation wastewater independently. sum each stream once by destination | m3 | each sanitation cycle | full study period | sanitation drains | per 1 kg reference flow | drain-meter calibration; flow diagram; transfer record |
+| `cp_combustion_releases` | `hygiene_heat_generation` | each named direct combustion release | fuel meter; direct monitoring; verified equipment factor | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | Determine each substance release from direct measurement or a verified factor applied to measured fuel. calculate each substance separately; exclude upstream purchased heat | kg | monitoring campaign and reporting period | full study period | on-site combustion equipment | per 1 kg reference flow | monitoring report; fuel record; factor provenance; calculation review |
+| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | wastewater inputs, electricity, water, and each treatment reagent | influent meter; submeter; chemical stock and dosing log | timestamp; lot_id; row_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | Measure every wastewater stream and reagent independently at the treatment boundary. sum each row_id separately; allocate shared treatment by measured volume or load | kg; m3; kWh | daily and each lot allocation | full study period | on-site wastewater-treatment plant | per 1 kg reference flow | meter calibration; chemical reconciliation; treatment log |
+| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | reclaimed water, sewer wastewater, screening solids, grease skim, and each sludge | outlet meter; waste scale; destination and quality record | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | Measure each treatment output separately and establish product or waste status. sum each row_id once; keep reuse, sewer, and residue destinations distinct | kg; m3 | daily and each dispatch | full study period | on-site wastewater-treatment plant | per 1 kg reference flow | meter and scale calibration; laboratory result; dispatch record |
+| `cp_water_discharge` | `onsite_wastewater_treatment` | COD, BOD5, total nitrogen, total phosphorus, and total suspended solids releases | final-effluent meter; accredited laboratory analysis | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | Match each parameter concentration to the same direct-discharge period. effluent volume multiplied by temporally matched concentration for each parameter | kg | permit monitoring frequency and material change | full study period | final direct-discharge point | per 1 kg reference flow | laboratory accreditation; chain of custody; meter calibration; calculation review |
+| `cp_wwtp_air` | `onsite_wastewater_treatment` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to treatment airflow and operating time. integrate each substance mass flow over applicable operating time | kg | monitoring campaign and material change | representative operation within study period | wastewater-treatment air-release points | per 1 kg reference flow | laboratory report; method; instrument calibration |
 
 ### Calculation Rules
 

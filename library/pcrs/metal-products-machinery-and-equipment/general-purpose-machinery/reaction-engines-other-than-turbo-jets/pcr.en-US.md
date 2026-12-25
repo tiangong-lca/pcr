@@ -41,11 +41,11 @@ conditional exchanges and tests apply without changing the canonical category.
 | How much | 1 kg accepted dry engine mass at the manufacturing factory gate |
 | How well | Conforms to the declared engine configuration, material and cleanliness specifications, and acceptance criteria |
 | How long or cycle | One factory-gate delivery; declared design life, duty cycle, starts, or impulse capability is disclosed but the use stage is outside this production inventory |
-| reference_flow_link | The accepted dry product output is normalized to the reference product flow below |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Reaction engines other than turbo-jets `f425fe92-1cdd-45c2-9695-3486a06fbf2c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -54,6 +54,8 @@ conditional exchanges and tests apply without changing the canonical category.
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset
 metadata, process notes, the reference flow comment, the product description, or an equivalent data-package field.
+
+Product and gate — The accepted dry product output is normalized to the reference product flow below
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ declared bill of materials contains stainless steel.
 - Amount rule: Net stainless-steel input from accepted material issues less documented return to stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_inputs`
@@ -124,7 +126,7 @@ Record this alloy only when the bill of materials identifies aluminium-magnesium
 - Amount rule: Net aluminium-magnesium alloy input from accepted material issues less documented return to stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_inputs`
@@ -139,7 +141,7 @@ Record titanium plate only when it is issued to the declared engine configuratio
 - Amount rule: Net titanium-plate input from accepted material issues less documented return to stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_inputs`
@@ -155,7 +157,7 @@ factory support within this process.
 - Amount rule: Metered or allocated delivered electricity for the reporting-period manufacturing output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_electricity`
@@ -171,7 +173,7 @@ cooling-water flow.
 - Amount rule: Measured cleaning and rinse-water mass, or measured volume converted with documented density and temperature
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -187,7 +189,7 @@ concentration and report pure-product-equivalent mass separately from carrier wa
 - Amount rule: Purchased sodium-hydroxide product mass multiplied by declared mass fraction used in production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -203,7 +205,7 @@ uses. No exact TianGong flow UUID was confirmed.
 - Amount rule: Net crate mass allocated to shipped accepted engines
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_crate`
@@ -221,12 +223,14 @@ uses. No exact TianGong flow UUID was confirmed.
 
 The accepted dry engine is the reference product after the declared manufacturing and acceptance-test sequence.
 
+Output measurement — Measured accepted dry engine mass normalized to 1 kg reference product.
+
 - Selected flow: Reaction engines other than turbo-jets `f425fe92-1cdd-45c2-9695-3486a06fbf2c`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured accepted dry engine mass normalized to 1 kg reference product
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output`
@@ -244,7 +248,7 @@ contamination, and destination.
 - Amount rule: Measured net machining-scrap mass transferred out of the foreground process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_machining_scrap`
@@ -260,7 +264,7 @@ other wastewater. No exact TianGong flow UUID was confirmed.
 - Amount rule: Measured discharged solution mass attributable to engine production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_spent_cleaning_solution`
@@ -284,7 +288,7 @@ to the accepted production units.
 - Amount rule: Metered test-stand electricity attributed to accepted engines in the test campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_electricity`
@@ -300,7 +304,7 @@ for methane, hydrogen, kerosene, or another test fuel.
 - Amount rule: Metered natural-gas volume corrected to the declared reference temperature and absolute pressure
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fluids`
@@ -316,7 +320,7 @@ reference conditions, and whether supply is purchased or generated on site.
 - Amount rule: Metered gaseous-oxygen volume corrected to the declared reference temperature and absolute pressure
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fluids`
@@ -344,7 +348,7 @@ embedded in electricity, gas, or oxygen datasets are not repeated here.
 - Amount rule: Measured direct fossil-carbon-dioxide mass discharged during attributable natural-gas acceptance testing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted dry reaction engine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fossil_co2`
@@ -361,20 +365,22 @@ embedded in electricity, gas, or oxygen datasets are not repeated here.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `engine_manufacture` | stainless steel, aluminium-magnesium alloy, and titanium plate inputs | receiving and material-issue records | flow UUID; material designation; grade; stock form; lot; issued mass; returned mass; supplier; upstream dataset | reconcile accepted receipts, work-order issues, and returns to stock | kg | each lot and work order | full reporting period | all production areas serving the declared engine | sum net issued mass by atomic material and divide by accepted dry output mass | purchase record; material certificate; calibrated scale record; work-order trace |
-| `cp_manufacturing_electricity` | `engine_manufacture` | manufacturing electricity | electricity meter and allocation record | meter id; opening and closing reading; kWh; machine or area; allocation driver; downtime; accepted output mass | use submeter first; allocate residual facility consumption with documented causal driver | kWh and MJ | continuous meter, aggregated monthly | full reporting period | manufacturing, cleaning, assembly, and attributable support | convert kWh to MJ, subtract excluded loads, then divide by accepted dry output mass | meter calibration; utility invoice; load map; allocation worksheet |
-| `cp_cleaning_inputs` | `engine_manufacture` | process water and sodium hydroxide | bath make-up, rinse meter, and chemical issue records | water mass or volume; temperature; density; sodium-hydroxide product mass; concentration; bath id; engine work orders | meter water and weigh chemical additions; link batches to cleaned engine hardware | kg and m3 | each bath make-up, addition, and discharge | full reporting period | all in-scope precision-cleaning lines | calculate water mass and pure-product-equivalent sodium hydroxide; divide attributable totals by accepted dry output mass | calibrated meter or scale; chemical certificate; bath log; work-order trace |
-| `cp_packaging_crate` | `engine_manufacture` | wooden shipping crate | packaging bill and reuse log | crate id; tare mass; engine id; new or reused status; prior and expected uses | weigh the crate and record each documented use | kg | each shipment | full reporting period | factory-gate packaging | allocate new-crate mass once or amortize reusable-crate mass over documented uses; divide by shipped accepted dry mass | scale calibration; packing list; reuse log |
-| `cp_machining_scrap` | `engine_manufacture` | machining metal scrap | scrap container and dispatch records | container id; tare and gross mass; alloy segregation; contamination; work orders; destination | weigh each outbound scrap container and link to production work orders | kg | each dispatch | full reporting period | all in-scope machining areas | subtract tare, sum attributable net scrap, and divide by accepted dry output mass | calibrated scale; dispatch note; segregation log |
-| `cp_spent_cleaning_solution` | `engine_manufacture` | spent sodium-hydroxide cleaning solution | bath discharge record | bath id; solution mass or volume; density; sodium-hydroxide concentration; contamination; destination; work orders | weigh discharge or convert measured volume with documented density | kg | each discharge | full reporting period | in-scope alkaline cleaning lines | calculate attributable discharged mass and divide by accepted dry output mass | discharge log; meter or scale calibration; waste transfer record; bath analysis |
+| `cp_material_inputs` | `engine_manufacture` | stainless steel, aluminium-magnesium alloy, and titanium plate inputs | receiving and material-issue records | flow UUID; material designation; grade; stock form; lot; issued mass; returned mass; supplier; upstream dataset | reconcile accepted receipts, work-order issues, and returns to stock. sum net issued mass by atomic material and divide by accepted dry output mass | kg | each lot and work order | full reporting period | all production areas serving the declared engine | per 1 kg reference flow | purchase record; material certificate; calibrated scale record; work-order trace |
+| `cp_manufacturing_electricity` | `engine_manufacture` | manufacturing electricity | electricity meter and allocation record | meter id; opening and closing reading; kWh; machine or area; allocation driver; downtime; accepted output mass | use submeter first; allocate residual facility consumption with documented causal driver. convert kWh to MJ, subtract excluded loads, then divide by accepted dry output mass | kWh and MJ | continuous meter, aggregated monthly | full reporting period | manufacturing, cleaning, assembly, and attributable support | per 1 kg reference flow | meter calibration; utility invoice; load map; allocation worksheet |
+| `cp_cleaning_inputs` | `engine_manufacture` | process water and sodium hydroxide | bath make-up, rinse meter, and chemical issue records | water mass or volume; temperature; density; sodium-hydroxide product mass; concentration; bath id; engine work orders | meter water and weigh chemical additions; link batches to cleaned engine hardware. calculate water mass and pure-product-equivalent sodium hydroxide; divide attributable totals by accepted dry output mass | kg and m3 | each bath make-up, addition, and discharge | full reporting period | all in-scope precision-cleaning lines | per 1 kg reference flow | calibrated meter or scale; chemical certificate; bath log; work-order trace |
+| `cp_packaging_crate` | `engine_manufacture` | wooden shipping crate | packaging bill and reuse log | crate id; tare mass; engine id; new or reused status; prior and expected uses | weigh the crate and record each documented use. allocate new-crate mass once or amortize reusable-crate mass over documented uses; divide by shipped accepted dry mass | kg | each shipment | full reporting period | factory-gate packaging | per 1 kg reference flow | scale calibration; packing list; reuse log |
+| `cp_machining_scrap` | `engine_manufacture` | machining metal scrap | scrap container and dispatch records | container id; tare and gross mass; alloy segregation; contamination; work orders; destination | weigh each outbound scrap container and link to production work orders. subtract tare, sum attributable net scrap, and divide by accepted dry output mass | kg | each dispatch | full reporting period | all in-scope machining areas | per 1 kg reference flow | calibrated scale; dispatch note; segregation log |
+| `cp_spent_cleaning_solution` | `engine_manufacture` | spent sodium-hydroxide cleaning solution | bath discharge record | bath id; solution mass or volume; density; sodium-hydroxide concentration; contamination; destination; work orders | weigh discharge or convert measured volume with documented density. calculate attributable discharged mass and divide by accepted dry output mass | kg | each discharge | full reporting period | in-scope alkaline cleaning lines | per 1 kg reference flow | discharge log; meter or scale calibration; waste transfer record; bath analysis |
 | `cp_product_output` | `engine_manufacture` | accepted dry reaction engine | final inspection and weighing record | engine id; model; configuration; dry-mass inclusions; gross mass; removable test fluid; packaging tare; acceptance status | calibrated final weighing after drainage and before external shipping package | kg | every accepted engine | full reporting period | all declared production sites | sum accepted dry mass; exclude rejected units from output but retain their burdens | calibrated scale record; configuration baseline; acceptance release |
-| `cp_test_electricity` | `acceptance_testing` | acceptance-test electricity | test-stand meter record | test id; engine id; meter readings; kWh; auxiliary loads; accepted or failed result | submeter the test stand and its attributable auxiliaries | kWh and MJ | every test | full reporting period | all in-scope test stands | sum all attributable tests including failures and retests; convert to MJ and divide by accepted dry output mass | meter calibration; test log; engine serial trace |
-| `cp_test_fluids` | `acceptance_testing` | gaseous natural gas and industrial oxygen | calibrated flow-meter and supply record | gas identity; purity or composition; meter id; measured volume; temperature; absolute pressure; test id; engine id | meter each gas separately and correct to the declared reference conditions | m3 | every test | full reporting period | all in-scope test stands | sum corrected volume by atomic gas including failed tests and divide by accepted dry output mass | meter calibration; gas certificate; test log; pressure and temperature record |
-| `cp_test_fossil_co2` | `acceptance_testing` | direct fossil carbon dioxide | exhaust measurement record | test id; engine id; CO2 concentration; exhaust flow; temperature; pressure; duration; calibration gases | integrate calibrated concentration and exhaust-flow measurements over each test | kg | every natural-gas test | full reporting period | natural-gas test exhaust boundary | sum measured direct fossil CO2 including failed tests and divide by accepted dry output mass | analyzer and flow calibration; raw time series; test log |
+| `cp_test_electricity` | `acceptance_testing` | acceptance-test electricity | test-stand meter record | test id; engine id; meter readings; kWh; auxiliary loads; accepted or failed result | submeter the test stand and its attributable auxiliaries. sum all attributable tests including failures and retests; convert to MJ and divide by accepted dry output mass | kWh and MJ | every test | full reporting period | all in-scope test stands | per 1 kg reference flow | meter calibration; test log; engine serial trace |
+| `cp_test_fluids` | `acceptance_testing` | gaseous natural gas and industrial oxygen | calibrated flow-meter and supply record | gas identity; purity or composition; meter id; measured volume; temperature; absolute pressure; test id; engine id | meter each gas separately and correct to the declared reference conditions. sum corrected volume by atomic gas including failed tests and divide by accepted dry output mass | m3 | every test | full reporting period | all in-scope test stands | per 1 kg reference flow | meter calibration; gas certificate; test log; pressure and temperature record |
+| `cp_test_fossil_co2` | `acceptance_testing` | direct fossil carbon dioxide | exhaust measurement record | test id; engine id; CO2 concentration; exhaust flow; temperature; pressure; duration; calibration gases | integrate calibrated concentration and exhaust-flow measurements over each test. sum measured direct fossil CO2 including failed tests and divide by accepted dry output mass | kg | every natural-gas test | full reporting period | natural-gas test exhaust boundary | per 1 kg reference flow | analyzer and flow calibration; raw time series; test log |
 
 ### Calculation Rules
 

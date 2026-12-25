@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净质量，不含包装。 |
 | How well | 满足已声明的来源动物、改性路线与程度、精炼状态、等级、水分和杂质、适用时的脂肪酸或固体脂肪特征，以及适用法规或客户限值。 |
 | How long or cycle | 一个具有代表性的生产批次或已声明报告期，归一化至 1 kg 合格产出。 |
-| reference_flow_link | `finishing_and_dispatch` 的参考产品输出；内部中间流不构成额外功能单位。 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 来源动物种属或来源脂肪系列；来源脂肪的炼制和精炼状态；改性路线或路线顺序；适用时部分或完全氢化及其程度；化学或酶法酯交换；适用时再酯化或反油酸化细节；食品级、饲料级或工业级；适用时脂肪酸、反式脂肪酸、碘值、固体脂肪、熔融、水分、杂质及残余催化剂规格；地理、技术、报告期、交付形态和温度、分配方法、所含后处理及包装纳入状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。不适用的限定信息必须说明“不适用”并给出理由；静默遗漏会使参考流不完整。
+
+产品及交付条件　`finishing_and_dispatch` 的参考产品输出；内部中间流不构成额外功能单位。
 
 ## 4. 计量与单位规则
 
@@ -104,12 +106,14 @@ sync_with: pcr.en-US.md
 
 按动物种属、炼制路线、精炼状态、等级、供应商或分配差异分别记录批次；有更具体身份时应替换通用候选流。
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：其他动物脂肪，渲染 `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测接收净质量加期初库存减期末库存，排除转出产品系统的拒收批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_records`
@@ -125,12 +129,14 @@ sync_with: pcr.en-US.md
 
 ###### 调理电力（`conditioning_electricity`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表电量或基于设施电表的有依据分配；保留原始 kWh 并换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_records`
@@ -145,12 +151,14 @@ sync_with: pcr.en-US.md
 
 ###### 调理工艺水（`conditioning_water`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量进水或罐体液位平衡，扣除有记录的循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_records`
@@ -175,12 +183,14 @@ sync_with: pcr.en-US.md
 
 ###### 调理后动物脂肪中间体（`conditioned_animal_fat`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：其他动物脂肪，渲染 `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：至下一前景过程的实测转移量，并与投入、残余物、废水及库存变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_feedstock_records`
@@ -197,12 +207,14 @@ sync_with: pcr.en-US.md
 
 ###### 调理残余物（`conditioning_residues`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：路线特定调理残余物；Tiangong UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测发运量、容器质量差或有记录支持的质量平衡残差
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_records`
@@ -217,12 +229,14 @@ sync_with: pcr.en-US.md
 
 ###### 调理废水（`conditioning_wastewater`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：废水 `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量排放或有记录的水量平衡，按场内和场外处理路线区分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_records`
@@ -245,13 +259,15 @@ sync_with: pcr.en-US.md
 
 ###### 调理后动物脂肪进料（`hydrogenation_fat_feed`）
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：其他动物脂肪，渲染 `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：经罐体库存变化调整的实测批次投料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_records`
 
@@ -259,13 +275,15 @@ sync_with: pcr.en-US.md
 
 按气表或钢瓶和储罐库存记录氢供应；选择与实际生产路线和交付状态一致的 Tiangong 产品流 UUID，不得将已确认的煤制甲醇制乙烯路线 Hydrogen 流当作通用默认值。
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：Hydrogen；路线适配的 Tiangong 产品流 UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：期初库存加采购量，减期末库存、回收氢和有记录的转出量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -280,13 +298,15 @@ sync_with: pcr.en-US.md
 
 ###### 氢化催化剂（`hydrogenation_catalyst`）
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：镍加氢催化剂 `33ee71d1-f1f9-4a85-857e-d3e009330523`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：新鲜催化剂投料减回收未用催化剂，并单独报告重复使用次数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -302,13 +322,15 @@ sync_with: pcr.en-US.md
 
 ###### 氢化电力（`hydrogenation_electricity`）
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表 kWh 或基于设施电表的有依据分配，换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_records`
 - 数量范围：临时氢化电力筛查
@@ -322,13 +344,15 @@ sync_with: pcr.en-US.md
 
 ###### 氢化蒸汽（`hydrogenation_steam`）
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量蒸汽质量并修正冷凝水回流；同时按已声明蒸汽状态计算有用热
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -351,13 +375,15 @@ sync_with: pcr.en-US.md
 
 ###### 氢化动物脂肪中间体（`hydrogenated_intermediate`）
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：部分或全部氢化、酯间化、再酯化或氨化的动物脂肪及其馏分，不论是否精制，但未经进一步制备 `d4cec444-0873-445d-b0ef-04e9c796eced`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转至后处理的实测中间体，扣除滞留催化剂、过滤残余物、排放物和库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_records`
 - 数量范围：临时氢化收率筛查
@@ -373,13 +399,15 @@ sync_with: pcr.en-US.md
 
 ###### 废氢化催化剂（`spent_hydrogenation_catalyst`）
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：催化剂废料 `234379c3-585e-479e-8512-d647e4be69a2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测回收或废弃催化剂加过滤介质中滞留催化剂，并与新鲜及复用催化剂核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -397,13 +425,15 @@ sync_with: pcr.en-US.md
 
 ###### 排入空气的无组织或放空氢（`hydrogen_to_air`）
 
+原始记录基准　每 1,000 kg 氢化中间体。
+
 - 选定流：氢 `08a91e70-3ddc-11dd-949c-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测放空量，或扣除消耗、回收、库存变化和转移后的氢平衡残差
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 氢化中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_records`
 - 数量范围：临时氢释放筛查
@@ -423,13 +453,15 @@ sync_with: pcr.en-US.md
 
 ###### 动物脂肪进料及相容共进料（`non_hydrogenation_fat_feed`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：主动物脂肪进料使用 其他动物脂肪，渲染 `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`；共进料 UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：经库存和内部循环调整的实测批次投料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 数量范围：临时脂肪总进料需求量
@@ -443,13 +475,15 @@ sync_with: pcr.en-US.md
 
 ###### 路线催化剂、酶或试剂（`route_reagent`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：路线特定催化剂、酶或试剂；Tiangong UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测新鲜投料减回收可复用物料，并报告活性含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -464,13 +498,15 @@ sync_with: pcr.en-US.md
 
 ###### 改性电力（`non_hydrogenation_electricity`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表 kWh 或基于设施电表的有依据分配，换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 数量范围：临时改性电力筛查
@@ -484,13 +520,15 @@ sync_with: pcr.en-US.md
 
 ###### 改性蒸汽（`non_hydrogenation_steam`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量蒸汽质量并修正冷凝水回流，使用已声明方法换算有用热
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -505,13 +543,15 @@ sync_with: pcr.en-US.md
 
 ###### 改性工艺水（`non_hydrogenation_water`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量进水或批次投水减有记录的循环及回收水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -534,13 +574,15 @@ sync_with: pcr.en-US.md
 
 ###### 路线改性动物脂肪中间体（`non_hydrogenation_intermediate`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：部分或全部氢化、酯间化、再酯化或氨化的动物脂肪及其馏分，不论是否精制，但未经进一步制备 `d4cec444-0873-445d-b0ef-04e9c796eced`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转至后处理的实测中间体，并与残余物、废水、回收物料及库存变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 数量范围：临时改性收率筛查
@@ -556,13 +598,15 @@ sync_with: pcr.en-US.md
 
 ###### 废路线催化剂或残余物（`spent_route_material`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：路线特定废物料；Tiangong UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测发运量或容器平衡，并与新鲜及回收路线物料核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 数量范围：临时废路线物料筛查
@@ -576,13 +620,15 @@ sync_with: pcr.en-US.md
 
 ###### 改性废水（`non_hydrogenation_wastewater`）
 
+原始记录基准　每 1,000 kg 路线改性中间体。
+
 - 选定流：废水 `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量排放或有记录的水量平衡，并记录处理路线和关键污染物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 路线改性中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_non_hydrogenation_records`
 - 来源：`ec-jrc-fdm-bref-2019`
@@ -606,12 +652,14 @@ sync_with: pcr.en-US.md
 
 ###### 改性动物脂肪中间体（`finishing_intermediate`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：部分或全部氢化、酯间化、再酯化或氨化的动物脂肪及其馏分，不论是否精制，但未经进一步制备 `d4cec444-0873-445d-b0ef-04e9c796eced`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：经内部循环和罐体库存变化调整的实测后处理转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -626,12 +674,14 @@ sync_with: pcr.en-US.md
 
 ###### 脱色土（`bleaching_earth`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：脱色土 `68d5c9c4-5b4b-419d-a1ca-245d8673eda0`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发至批次的新鲜物料减未使用退回物料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -647,12 +697,14 @@ sync_with: pcr.en-US.md
 
 ###### 后处理电力（`finishing_electricity`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：分表 kWh 或基于设施电表的有依据分配，换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -667,12 +719,14 @@ sync_with: pcr.en-US.md
 
 ###### 后处理蒸汽（`finishing_steam`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量蒸汽质量并修正冷凝水回流，使用已声明方法换算有用热
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -696,12 +750,14 @@ sync_with: pcr.en-US.md
 
 ###### 合格改性动物脂肪（`reference_product`）
 
+产出计量　批次归一化后恰为 1,000 kg 合格净产品，再投影至 PCR 的 1 kg 参考流。原始记录基准　1,000 kg 合格最终产品。
+
 - 选定流：部分或全部氢化、酯间化、再酯化或氨化的动物脂肪及其馏分，不论是否精制，但未经进一步制备 `d4cec444-0873-445d-b0ef-04e9c796eced`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：批次归一化后恰为 1,000 kg 合格净产品，再投影至 PCR 的 1 kg 参考流
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_records`
@@ -717,12 +773,14 @@ sync_with: pcr.en-US.md
 
 ###### 回收脂肪馏出物或其他共产品（`recovered_fat_coproduct`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：路线特定回收共产品；Tiangong UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：经库存变化调整的实测转移或发运量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -739,12 +797,14 @@ sync_with: pcr.en-US.md
 
 ###### 废过滤介质和脱色土（`spent_filter_media`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：废过滤介质或脱色土；Tiangong UUID 未解析
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测发运量或容器平衡，包含经分析或运行确定的滞留油和催化剂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -760,12 +820,14 @@ sync_with: pcr.en-US.md
 
 ###### 后处理废水（`finishing_wastewater`）
 
+原始记录基准　每 1,000 kg 合格最终产品。
+
 - 选定流：废水 `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量排放或有记录的水量平衡，按处理路线区分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -799,10 +861,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_records` | `feedstock_receipt_conditioning` | 来源脂肪、公用工程、调理中间体、残余物、废水 | 地磅、罐体、仪表、批次、供应商、实验室和废物发运记录 | 批次 ID；种属/来源脂肪系列；供应商；炼制/精炼状态；等级；期初/期末库存；毛重/皮重/净重；水分；杂质；电力；水；调理产出；残余物；废水；时间戳 | 校准秤和罐体、公用工程仪表、供应商文件、实验室结果及签字废物记录 | kg；kWh；MJ；m3 | 每批原料和生产批；公用工程至少每月或每生产周期 | 完整代表性生产周期及已声明报告期 | 前景设施全部接收、储存和调理设备 | 核对库存和批次转移；按合格最终产品质量归一化；不同种属、等级或路线保持分开 | 校准状态；仪表覆盖；供应商追溯；实验室方法；库存核对；缺失数据日志 |
-| `cp_hydrogenation_records` | `hydrogenation` | 脂肪进料、氢、催化剂、电力、蒸汽、中间体、废催化剂和放空氢 | 批次表、气表、钢瓶或储罐库存、催化剂领用/退回、公用工程仪表、产品检测、回收和废物记录 | 批次 ID；进料质量和品质；氢期初/采购/期末/回收/放空；催化剂组成和活性含量；新鲜/复用/回收质量；kWh；蒸汽状态和质量；产出质量和品质；废催化剂；时间戳 | 校准质量和气体计量、库存核对、批次控制系统、公用工程仪表、实验室结果及发运记录 | kg；kWh；MJ | 每批，并按月或生产周期核对 | 完整代表性氢化生产周期及报告期 | 全部氢化反应器、气体系统、分离及直接受控公用工程 | 计算净氢耗和催化剂用量；核对质量与氢平衡；按氢化中间体及最终产品归一化 | 仪表校准；气体纯度；催化剂证书；批次谱系；产品分析；平衡残差和调查 |
-| `cp_non_hydrogenation_records` | `non_hydrogenation_modification` | 脂肪和共进料、路线试剂、酶或催化剂、公用工程、中间体、残余物、废水 | 批次表、物料领用/退回、公用工程仪表、酶床或反应器日志、实验室、回收及废物记录 | 路线 ID；进料及共进料质量；催化剂/酶/试剂身份、浓度和质量；复用和回收；kWh；蒸汽；水；产出质量和品质；残余物；废水；时间戳 | 校准秤和仪表、批次控制记录、供应商证书、实验室检测及发运记录 | kg；kWh；MJ；m3 | 每批，并按月或生产周期核对 | 完整代表性路线生产周期及报告期 | 前景设施内每条化学或酶法显著不同的路线 | 路线分开；计算净试剂用量和路线收率；按路线产出和最终产品归一化 | 校准；供应商证书；路线条件；适用时酶活；实验室方法；质量平衡残差 |
-| `cp_finishing_records` | `finishing_and_dispatch` | 中间体、脱色土、公用工程、参考产品、共产品、过滤介质、废水和品质 | 罐体及批次记录、过滤器和脱臭器日志、物料领用、公用工程仪表、实验室放行、发运及废物记录 | 中间体质量；库存；脱色土或助滤剂质量；kWh；蒸汽状态和质量；废水；冷凝水；过滤残余物；回收馏分；最终产品净质量；等级；路线；品质结果；交付状态；时间戳 | 校准秤、罐体和仪表、过程日志、实验室放行记录、发运文件及签字废物记录 | kg；kWh；MJ；m3 | 每批和每次发运，并按月或生产周期核对 | 完整代表性后处理生产周期及报告期 | 边界内全部后处理、储存、成型和散装发运设备 | 仅合格产出计作参考产品；核对投入、产出、循环、残余物、库存和废水；归一化至 1,000 kg | 校准；批次谱系；实验室放行；发运质量；处理去向；平衡残差和纠正措施 |
+| `cp_feedstock_records` | `feedstock_receipt_conditioning` | 来源脂肪、公用工程、调理中间体、残余物、废水 | 地磅、罐体、仪表、批次、供应商、实验室和废物发运记录 | 批次 ID；种属/来源脂肪系列；供应商；炼制/精炼状态；等级；期初/期末库存；毛重/皮重/净重；水分；杂质；电力；水；调理产出；残余物；废水；时间戳 | 校准秤和罐体、公用工程仪表、供应商文件、实验室结果及签字废物记录。核对库存和批次转移；按合格最终产品质量归一化；不同种属、等级或路线保持分开 | kg；kWh；MJ；m3 | 每批原料和生产批；公用工程至少每月或每生产周期 | 完整代表性生产周期及已声明报告期 | 前景设施全部接收、储存和调理设备 | 每 1 kg 参考流 | 校准状态；仪表覆盖；供应商追溯；实验室方法；库存核对；缺失数据日志 |
+| `cp_hydrogenation_records` | `hydrogenation` | 脂肪进料、氢、催化剂、电力、蒸汽、中间体、废催化剂和放空氢 | 批次表、气表、钢瓶或储罐库存、催化剂领用/退回、公用工程仪表、产品检测、回收和废物记录 | 批次 ID；进料质量和品质；氢期初/采购/期末/回收/放空；催化剂组成和活性含量；新鲜/复用/回收质量；kWh；蒸汽状态和质量；产出质量和品质；废催化剂；时间戳 | 校准质量和气体计量、库存核对、批次控制系统、公用工程仪表、实验室结果及发运记录。计算净氢耗和催化剂用量；核对质量与氢平衡；按氢化中间体及最终产品归一化 | kg；kWh；MJ | 每批，并按月或生产周期核对 | 完整代表性氢化生产周期及报告期 | 全部氢化反应器、气体系统、分离及直接受控公用工程 | 每 1 kg 参考流 | 仪表校准；气体纯度；催化剂证书；批次谱系；产品分析；平衡残差和调查 |
+| `cp_non_hydrogenation_records` | `non_hydrogenation_modification` | 脂肪和共进料、路线试剂、酶或催化剂、公用工程、中间体、残余物、废水 | 批次表、物料领用/退回、公用工程仪表、酶床或反应器日志、实验室、回收及废物记录 | 路线 ID；进料及共进料质量；催化剂/酶/试剂身份、浓度和质量；复用和回收；kWh；蒸汽；水；产出质量和品质；残余物；废水；时间戳 | 校准秤和仪表、批次控制记录、供应商证书、实验室检测及发运记录。路线分开；计算净试剂用量和路线收率；按路线产出和最终产品归一化 | kg；kWh；MJ；m3 | 每批，并按月或生产周期核对 | 完整代表性路线生产周期及报告期 | 前景设施内每条化学或酶法显著不同的路线 | 每 1 kg 参考流 | 校准；供应商证书；路线条件；适用时酶活；实验室方法；质量平衡残差 |
+| `cp_finishing_records` | `finishing_and_dispatch` | 中间体、脱色土、公用工程、参考产品、共产品、过滤介质、废水和品质 | 罐体及批次记录、过滤器和脱臭器日志、物料领用、公用工程仪表、实验室放行、发运及废物记录 | 中间体质量；库存；脱色土或助滤剂质量；kWh；蒸汽状态和质量；废水；冷凝水；过滤残余物；回收馏分；最终产品净质量；等级；路线；品质结果；交付状态；时间戳 | 校准秤、罐体和仪表、过程日志、实验室放行记录、发运文件及签字废物记录。仅合格产出计作参考产品；核对投入、产出、循环、残余物、库存和废水；归一化至 1,000 kg | kg；kWh；MJ；m3 | 每批和每次发运，并按月或生产周期核对 | 完整代表性后处理生产周期及报告期 | 边界内全部后处理、储存、成型和散装发运设备 | 每 1 kg 参考流 | 校准；批次谱系；实验室放行；发运质量；处理去向；平衡残差和纠正措施 |
 
 ### 计算规则
 
@@ -815,6 +877,8 @@ sync_with: pcr.en-US.md
 | `calc_shared_utility` | 共享电力、蒸汽、热、水、真空和处理 | 优先直接计量；无法计量时仅按有记录的相关物理驱动因素分配，并报告依据和敏感性 | 设施公用工程总量；直接仪表；运行时间；产量；设备负荷 | 产品归属公用工程量 | `eu-environmental-footprint-2021-2279` |
 | `calc_steam_energy` | 蒸汽投入 | 按已声明压力和温度下蒸汽及冷凝水焓计算有用热；不得以蒸汽质量代替能量 | 蒸汽质量；压力；温度；冷凝水状态和回流 | MJ 有用热及保留的蒸汽质量记录 |  |
 | `calc_water_balance` | 每个用水过程 | 进水 = 排放废水 + 蒸发 + 产品和残余物含水 + 库存变化 + 有记录损失；循环水单独保留 | 进水；排放；蒸发；产品/残余物含水；库存；循环 | 水量平衡和未解释残差 | `ec-jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

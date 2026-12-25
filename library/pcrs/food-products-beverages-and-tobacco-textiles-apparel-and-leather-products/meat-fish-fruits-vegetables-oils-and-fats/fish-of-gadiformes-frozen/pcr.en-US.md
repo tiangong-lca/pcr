@@ -39,7 +39,7 @@ The required foreground route includes receipt and cold holding, product-form pr
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net frozen fish mass |
+| Reference amount | 1 |
 | Reference product flow | Fish of Gadiformes, frozen `d2a5f478-6f93-455d-83df-ddfd9e622c9d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The required foreground route includes receipt and cold holding, product-form pr
 | Required qualifiers | species or declared species mix; wild-caught or farmed origin; catch/farm and landing region; whole/eviscerated/headed or other non-fillet form; with/without skin and head; freezing technology; glazing state and glaze exclusion method; package configuration; frozen-storage temperature and duration; factory-gate geography and period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net frozen fish mass
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record fish entering the facility by species or declared species mix, wild or fa
 - Amount rule: Measured accepted and rejected receipt mass before normalization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -130,13 +132,15 @@ Record fish entering the facility by species or declared species mix, wild or fa
 
 Record the mass transferred from receipt to the next in-scope operation without losing lot identity.
 
+Source basis — per kg accepted fish output.
+
 - Selected flow: Accepted Gadiformes fish (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated as received mass less rejected or diverted mass and verified against transfer weights
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `codex-cxc-52-2003`
@@ -147,13 +151,15 @@ Record the mass transferred from receipt to the next in-scope operation without 
 
 Record rejected fish, damaged material, and receipt residues separately by reason and destination; a saleable diversion is a product or co-product, not waste.
 
+Source basis — per kg accepted fish output.
+
 - Selected flow: Rejected fish or receipt residue by destination (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by rejection reason and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_destination`
 - Sources: `codex-cxc-52-2003`
@@ -170,13 +176,15 @@ Record rejected fish, damaged material, and receipt residues separately by reaso
 
 Record metered water used for washing, equipment cleaning, and sanitation attributable to this route, separated from glaze water.
 
+Source basis — per 1 kg prepared fish output.
+
 - Selected flow: Process water (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Metered use or documented batch allocation from a calibrated shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `codex-cxc-52-2003`
@@ -193,13 +201,15 @@ Record metered water used for washing, equipment cleaning, and sanitation attrib
 
 Record electricity for conveyors, pumps, grading, cutting, sanitation support, and other preparation equipment when these loads are not separately metered.
 
+Source basis — per 1 kg prepared fish output.
+
 - Selected flow: Electricity, supplied (UUID pending exact review)
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered consumption or documented equipment-load allocation to production hours
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources:
@@ -224,13 +234,15 @@ Record electricity for conveyors, pumps, grading, cutting, sanitation support, a
 
 Record the fish mass after actual washing, grading, and dressing steps and before freezing.
 
+Source basis — per kg prepared fish output.
+
 - Selected flow: Prepared Gadiformes fish (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass reconciled with raw fish, retained co-products, residues, and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `codex-cxc-52-2003`
@@ -247,13 +259,15 @@ Record the fish mass after actual washing, grading, and dressing steps and befor
 
 Record heads, viscera, frames, trimmings, roe, liver, or other outputs as co-products only when they have a documented beneficial destination and transaction or internal use.
 
+Source basis — per kg prepared fish output.
+
 - Selected flow: Fish co-product by material and destination (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by co-product type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_destination`
 - Sources: `eu-pef-2021-2279`
@@ -264,13 +278,15 @@ Record heads, viscera, frames, trimmings, roe, liver, or other outputs as co-pro
 
 Record non-saleable organic residues and off-spec fish by material state and treatment destination.
 
+Source basis — per 1 kg prepared fish output.
+
 - Selected flow: Fish-processing residue by destination (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or mass-balance-calculated residue sent to each treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_destination`
 - Sources:
@@ -287,13 +303,15 @@ Record non-saleable organic residues and off-spec fish by material state and tre
 
 Record wastewater transferred to treatment, preserving whether measurements are discharge volume, mass, or pollutant load.
 
+Source basis — per 1 kg prepared fish output.
+
 - Selected flow: Wastewater to treatment (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Metered discharge or documented water-balance calculation, with treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_balance`
 - Sources:
@@ -318,13 +336,15 @@ Record wastewater transferred to treatment, preserving whether measurements are 
 
 Record electricity, fuel, purchased cooling, or other energy used to freeze product, keeping each carrier separate.
 
+Source basis — per 1 kg net frozen fish output.
+
 - Selected flow: Energy carrier used for freezing (UUID pending exact review)
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Sub-metered consumption or engineering allocation using measured load and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `codex-cxs-190-1995`
@@ -341,13 +361,15 @@ Record electricity, fuel, purchased cooling, or other energy used to freeze prod
 
 When glazing occurs, record water or glazing solution applied and the measured retained glaze separately from net fish mass.
 
+Source basis — per 1 kg net frozen fish output excluding glaze.
+
 - Selected flow: Potable water or clean seawater for glazing (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Metered glazing water and measured retained glaze by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen fish output excluding glaze
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glaze_net_mass`
 - Sources: `codex-cxs-190-1995`
@@ -364,13 +386,15 @@ When glazing occurs, record water or glazing solution applied and the measured r
 
 Record refrigerant added to the equipment serving freezing and in-scope frozen storage and allocate shared systems using documented operating evidence.
 
+Source basis — per 1 kg net frozen fish output.
+
 - Selected flow: Refrigerant by chemical identity (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Purchase and service records adjusted for inventory change and assigned to the represented equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources:
@@ -387,13 +411,15 @@ Record refrigerant added to the equipment serving freezing and in-scope frozen s
 
 Record accepted frozen fish on the declared deglazed or otherwise glaze-excluded net fish basis.
 
+Source basis — per kg net frozen fish output.
+
 - Selected flow: Fish of Gadiformes, frozen `d2a5f478-6f93-455d-83df-ddfd9e622c9d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured accepted frozen fish mass excluding added glaze and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net frozen fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glaze_net_mass`
 - Sources: `codex-cxs-190-1995`
@@ -406,13 +432,15 @@ Record accepted frozen fish on the declared deglazed or otherwise glaze-excluded
 
 Record calculated losses to air by refrigerant chemical identity; do not use an unspecified generic refrigerant emission.
 
+Source basis — per 1 kg net frozen fish output.
+
 - Selected flow: Refrigerant emission to air by chemical identity (UUID pending exact review)
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant make-up plus opening stock minus closing stock and documented recovery or transfer, allocated to in-scope equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen fish output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `eu-pef-2021-2279`
@@ -440,7 +468,7 @@ Record primary, secondary, and tertiary packaging by material and reusable statu
 - Amount rule: Bill-of-material or issue records reconciled to packed units and packaging scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -458,12 +486,14 @@ Record primary, secondary, and tertiary packaging by material and reusable statu
 
 Record packing-line and frozen-storage electricity through factory dispatch, allocating shared cold rooms by measured energy and compatible occupancy or product-time drivers.
 
+Source basis — per 1 kg net reference product and declared storage duration.
+
 - Selected flow: Electricity, supplied (UUID pending exact review)
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered consumption or documented allocation from facility meters
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -489,12 +519,14 @@ Record packing-line and frozen-storage electricity through factory dispatch, all
 
 This is the quantitative reference leaving the factory system after release and before downstream distribution.
 
+Output measurement — Exactly 1 kg accepted net frozen fish excluding packaging and added glaze after normalization.
+
 - Selected flow: Fish of Gadiformes, frozen `d2a5f478-6f93-455d-83df-ddfd9e622c9d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg accepted net frozen fish excluding packaging and added glaze after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -511,7 +543,7 @@ Record packaging scrap and rejected packed product separately by material, reaso
 - Amount rule: Measured waste or reconciled difference between issued, incorporated, returned, and stocked material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_destination`
@@ -535,14 +567,14 @@ Record packaging scrap and rejected packed product separately by material, reaso
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `receipt_holding`; `fish_preparation`; `freezing_glazing`; `packing_storage` | Fish inputs, transfers, product, stock, rejects, and co-products | Scale, ERP, batch, and inventory records | lot_id; species; source_system; origin; product_form; gross_mass; tare; glaze_basis; accepted_mass; rejected_mass; opening_stock; closing_stock | Calibrated scales linked to lot and production records | kg | Each lot and reporting-period close | At least the represented production period, including start/end stock | All facilities and lines represented | Sum compatible lots; reconcile input + opening stock = outputs + losses + closing stock before normalization | Scale calibration, signed lot records, ERP extracts, and documented reconciliation |
-| `cp_utility_records` | `fish_preparation` | Water and shared preparation utilities | Meter and invoice records | meter_id; opening_reading; closing_reading; calibration; use_area; production_hours; allocation_driver | Direct sub-meter or documented allocation from calibrated shared meter | kg, m3, kWh, or MJ | Per batch where available and at least monthly | Same period as production denominator | All represented preparation operations | Aggregate by carrier and use; convert with documented factors; allocate only residual shared use | Meter calibration, invoices, allocation worksheet, and exception log |
-| `cp_energy_records` | `fish_preparation`; `freezing_glazing`; `packing_storage` | Electricity, fuel, purchased cooling, and storage energy | Sub-meter, fuel, and equipment records | carrier; meter_id; reading; fuel_mass_or_volume; load; operating_time; cooling_purchase; process; storage_days | Direct measurement preferred; documented engineering allocation otherwise | kWh, MJ, kg, L | Continuous or per shift, reconciled monthly | Same period as production plus represented storage | All relevant freezing, packing, and cold-store equipment | Aggregate separately by carrier and process; allocate shared cold storage using measured energy and compatible product-time | Meter calibration, invoices, load tests, run-hour logs, and allocation worksheet |
-| `cp_glaze_net_mass` | `freezing_glazing`; `packing_storage` | Glaze application and net fish mass | Batch recipe, water meter, gross/net weight, and deglazing test | lot_id; pre_glaze_mass; applied_water; post_glaze_mass; deglazed_mass; test_method; sample_count | Lot measurement using documented glaze-exclusion method | kg | Each represented glazing campaign and release lot | Same period as reference output | Every glazing line and product form represented | Calculate retained glaze and net fish by lot; production-weight aggregate only compatible products | Scale calibration, sample record, test method, and release record |
-| `cp_residue_destination` | `receipt_holding`; `fish_preparation`; `packing_storage` | Rejects, co-products, organic residues, and packaging waste | Weighbridge, bin, sales, and waste-transfer records | material; mass; wet_or_dry_basis; destination; sale_or_fee; transporter; treatment | Weigh each dispatch or use documented container tare and count | kg and currency where relevant | Each transfer | Full represented production period | All represented lines and contracted destinations | Aggregate separately by material and destination; preserve saleable co-products separately from waste | Tickets, invoices, manifests, destination confirmation, and moisture record where used |
-| `cp_water_wastewater_balance` | `fish_preparation` | Water input and wastewater transfer | Water meters, discharge meters, sampling, and treatment records | water_input; product_retention; evaporation; wastewater_mass_or_volume; pollutant_load; destination | Metering plus documented balance; sample pollutant loads under applicable permit or plant plan | kg, m3, and measured load units | Meter readings at least monthly; sampling at required frequency | Same period as production | All represented wet-processing areas and discharge points | Reconcile water input to retained, evaporated, reused, and discharged quantities without inventing missing pollutant concentrations | Meter calibration, laboratory results, permit records, and balance closure |
-| `cp_refrigerant_balance` | `freezing_glazing`; `packing_storage` | Refrigerant make-up, recovery, inventory, and fugitive loss | Purchase, service, cylinder, and equipment records | refrigerant_identity; opening_stock; purchases; additions; recovery; transfer; closing_stock; equipment_id; service_date | Technician records and mass balance by chemical | kg | Each service event and annual/reporting-period close | Same period as production, with stock boundaries | All freezing and cold-store equipment in scope | Calculate loss by chemical; allocate shared equipment using documented operating or cooling-load evidence | Service certificates, purchase records, cylinder weights, recovery records, and signed balance |
-| `cp_packaging_records` | `packing_storage` | Primary, secondary, and tertiary packaging | BOM, issue, return, scrap, and packed-unit records | material; unit_mass; units_issued; units_returned; units_packed; scrap; reusable_cycles | Verified BOM plus periodic weighing and inventory reconciliation | kg | Per configuration and reporting period | Same period as packed output | All represented sale configurations | Sum by material; reconcile issued = packed + scrap + returns + stock change | Supplier specifications, check weights, inventory records, and reusable-asset logs |
+| `cp_material_mass_balance` | `receipt_holding`; `fish_preparation`; `freezing_glazing`; `packing_storage` | Fish inputs, transfers, product, stock, rejects, and co-products | Scale, ERP, batch, and inventory records | lot_id; species; source_system; origin; product_form; gross_mass; tare; glaze_basis; accepted_mass; rejected_mass; opening_stock; closing_stock | Calibrated scales linked to lot and production records. Sum compatible lots; reconcile input + opening stock = outputs + losses + closing stock before normalization | kg | Each lot and reporting-period close | At least the represented production period, including start/end stock | All facilities and lines represented | per 1 kg reference flow | Scale calibration, signed lot records, ERP extracts, and documented reconciliation |
+| `cp_utility_records` | `fish_preparation` | Water and shared preparation utilities | Meter and invoice records | meter_id; opening_reading; closing_reading; calibration; use_area; production_hours; allocation_driver | Direct sub-meter or documented allocation from calibrated shared meter. Aggregate by carrier and use; convert with documented factors; allocate only residual shared use | kg, m3, kWh, or MJ | Per batch where available and at least monthly | Same period as production denominator | All represented preparation operations | per 1 kg reference flow | Meter calibration, invoices, allocation worksheet, and exception log |
+| `cp_energy_records` | `fish_preparation`; `freezing_glazing`; `packing_storage` | Electricity, fuel, purchased cooling, and storage energy | Sub-meter, fuel, and equipment records | carrier; meter_id; reading; fuel_mass_or_volume; load; operating_time; cooling_purchase; process; storage_days | Direct measurement preferred; documented engineering allocation otherwise. Aggregate separately by carrier and process; allocate shared cold storage using measured energy and compatible product-time | kWh, MJ, kg, L | Continuous or per shift, reconciled monthly | Same period as production plus represented storage | All relevant freezing, packing, and cold-store equipment | per 1 kg reference flow | Meter calibration, invoices, load tests, run-hour logs, and allocation worksheet |
+| `cp_glaze_net_mass` | `freezing_glazing`; `packing_storage` | Glaze application and net fish mass | Batch recipe, water meter, gross/net weight, and deglazing test | lot_id; pre_glaze_mass; applied_water; post_glaze_mass; deglazed_mass; test_method; sample_count | Lot measurement using documented glaze-exclusion method. Calculate retained glaze and net fish by lot; production-weight aggregate only compatible products | kg | Each represented glazing campaign and release lot | Same period as reference output | Every glazing line and product form represented | per 1 kg reference flow | Scale calibration, sample record, test method, and release record |
+| `cp_residue_destination` | `receipt_holding`; `fish_preparation`; `packing_storage` | Rejects, co-products, organic residues, and packaging waste | Weighbridge, bin, sales, and waste-transfer records | material; mass; wet_or_dry_basis; destination; sale_or_fee; transporter; treatment | Weigh each dispatch or use documented container tare and count. Aggregate separately by material and destination; preserve saleable co-products separately from waste | kg and currency where relevant | Each transfer | Full represented production period | All represented lines and contracted destinations | per 1 kg reference flow | Tickets, invoices, manifests, destination confirmation, and moisture record where used |
+| `cp_water_wastewater_balance` | `fish_preparation` | Water input and wastewater transfer | Water meters, discharge meters, sampling, and treatment records | water_input; product_retention; evaporation; wastewater_mass_or_volume; pollutant_load; destination | Metering plus documented balance; sample pollutant loads under applicable permit or plant plan. Reconcile water input to retained, evaporated, reused, and discharged quantities without inventing missing pollutant concentrations | kg, m3, and measured load units | Meter readings at least monthly; sampling at required frequency | Same period as production | All represented wet-processing areas and discharge points | per 1 kg reference flow | Meter calibration, laboratory results, permit records, and balance closure |
+| `cp_refrigerant_balance` | `freezing_glazing`; `packing_storage` | Refrigerant make-up, recovery, inventory, and fugitive loss | Purchase, service, cylinder, and equipment records | refrigerant_identity; opening_stock; purchases; additions; recovery; transfer; closing_stock; equipment_id; service_date | Technician records and mass balance by chemical. Calculate loss by chemical; allocate shared equipment using documented operating or cooling-load evidence | kg | Each service event and annual/reporting-period close | Same period as production, with stock boundaries | All freezing and cold-store equipment in scope | per 1 kg reference flow | Service certificates, purchase records, cylinder weights, recovery records, and signed balance |
+| `cp_packaging_records` | `packing_storage` | Primary, secondary, and tertiary packaging | BOM, issue, return, scrap, and packed-unit records | material; unit_mass; units_issued; units_returned; units_packed; scrap; reusable_cycles | Verified BOM plus periodic weighing and inventory reconciliation. Sum by material; reconcile issued = packed + scrap + returns + stock change | kg | Per configuration and reporting period | Same period as packed output | All represented sale configurations | per 1 kg reference flow | Supplier specifications, check weights, inventory records, and reusable-asset logs |
 
 ### Calculation Rules
 
@@ -553,6 +585,7 @@ Record packaging scrap and rejected packed product separately by material, reaso
 | `calc_glaze_exclusion` | Glazed frozen product | net fish mass = gross glazed product mass - measured retained glaze mass using the declared test method | Gross mass; deglazed mass or retained-glaze measurement | Net fish mass and glaze mass | `codex-cxs-190-1995` |
 | `calc_refrigerant_loss` | Freezing and cold-store equipment | loss = opening refrigerant inventory + purchases + transfers in - closing inventory - recovered refrigerant - transfers out | Refrigerant stock, purchase, service, recovery, and transfer records | Loss to air by refrigerant chemical identity | `eu-pef-2021-2279` |
 | `calc_allocation_factor` | Unavoidable joint production | physical factor = selected causal physical quantity for output / total selected causal quantity; economic factor = net value of output / total positive net value, with zero or negative values treated explicitly | Output quantities; causal measure or contemporaneous net values | Declared allocation factors and sensitivity result | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

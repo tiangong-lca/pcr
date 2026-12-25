@@ -37,11 +37,11 @@ Codex CXS 210-1999 identifies the relevant mustard and rapeseed botanical source
 | How much | 1 kg |
 | How well | Product identity, seed species/type, low-erucic or canola claim when applicable, extraction route, crude-oil conditioning state, mass basis, and plant-gate state are declared; refined oil is excluded |
 | How long or cycle | One production batch or a documented reporting-period production mix normalized to 1 kg of qualifying crude oil output |
-| reference_flow_link | The functional unit is realized by the declared 1 kg reference product flow at the oil-mill or extraction-plant gate |
+| reference_flow_link | `reference_crude_oil_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Rape, colza and mustard oil, crude `092932e3-7b6d-430d-b6e5-722b8f4e1c6d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Codex CXS 210-1999 identifies the relevant mustard and rapeseed botanical source
 | Required qualifiers | seed species/type; low-erucic or canola status when claimed; extraction route; solvent used when applicable; crude-oil clarification/degumming state; as-received or dry-matter basis; moisture and volatile matter basis; plant and geography; reporting period; allocation method and co-products |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the declared 1 kg reference product flow at the oil-mill or extraction-plant gate
 
 ## 4. Measurement and Unit Rules
 
@@ -98,13 +100,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record each rape/rapeseed, colza, or mustard seed stream that crosses the oil-mill boundary. Preserve species/type, supplier, origin, moisture, foreign matter, and mass basis rather than merging unlike seed streams before quality checks.
 
+Source basis — Per kg prepared seed delivered to extraction and subsequently normalized to 1 kg reference crude oil.
+
 - Selected flow: Rape or colza seed `be87e81e-303f-4607-a1f5-0cb5ef2d8f74` for qualifying rape/colza seed; resolve a matching public mustard-seed product flow for mustard routes
 - Flow property / unit: Mass / kg
 - Amount rule: Measured inbound accepted seed mass, adjusted only by documented weighbridge corrections and reported on the declared mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg prepared seed delivered to extraction and subsequently normalized to 1 kg reference crude oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_receipts`
 - Sources: `codex-cxs-210-named-vegetable-oils`; `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -113,13 +117,15 @@ Record each rape/rapeseed, colza, or mustard seed stream that crosses the oil-mi
 
 Record metered or allocated electricity and each thermal-energy carrier used for conveying, cleaning, drying, cracking, conditioning, dehulling, flaking, or pressing preparation.
 
+Source basis — Per kg prepared seed delivered to extraction.
+
 - Selected flow: Site-specific purchased electricity and thermal-energy carrier matching invoices and meters
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered use, or an explicitly documented allocation from a shared meter to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg prepared seed delivered to extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -134,13 +140,15 @@ Record metered or allocated electricity and each thermal-energy carrier used for
 
 Record the prepared seed mass after removal of foreign matter and route-specific hull fractions. This is an internal foreground transfer and must reconcile with seed input, removed material, moisture change, and recorded losses.
 
+Source basis — Per kg prepared seed delivered to extraction.
+
 - Selected flow: Internal prepared rape/colza/mustard seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass or calculated mass balance from accepted seed, removed material, and measured moisture change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg prepared seed delivered to extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_seed_receipts`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -151,13 +159,15 @@ Record the prepared seed mass after removal of foreign matter and route-specific
 
 Record foreign material, rejected seed, and route-specific separated material according to its actual destination. A material sold or used as a co-product must be a product flow rather than waste.
 
+Source basis — Per kg prepared seed delivered to extraction.
+
 - Selected flow: Site-specific seed-cleaning residue or rejected-seed waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or otherwise measured outbound quantity by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg prepared seed delivered to extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_outputs`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -168,13 +178,15 @@ Record foreign material, rejected seed, and route-specific separated material ac
 
 Record measured or permitted particulate emissions from receiving, conveying, cleaning, drying, cracking, dehulling, and flaking when these emissions cross the environment boundary. Do not use AP-42 factors as facility measurements when site records are available.
 
+Source basis — Per kg prepared seed delivered to extraction.
+
 - Selected flow: Site-specific particulate matter emission flow with compartment declared
 - Flow property / unit: Mass / kg
 - Amount rule: Stack or fugitive-emission measurement, permit inventory, or disclosed site model; report the method and control device
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg prepared seed delivered to extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_wastewater`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -189,13 +201,15 @@ Record measured or permitted particulate emissions from receiving, conveying, cl
 
 Record the internal prepared-seed transfer using the same batch identity, mass basis, and amount as the upstream prepared-seed output.
 
+Source basis — Per kg crude-oil intermediate recovered.
+
 - Selected flow: Internal prepared rape/colza/mustard seed intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Equal to `prepared_seed_output` for the linked batch or reporting-period balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg crude-oil intermediate recovered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_seed_receipts`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -204,13 +218,15 @@ Record the internal prepared-seed transfer using the same batch identity, mass b
 
 Record electricity and every fuel, steam, or heat carrier used by presses, extractors, evaporators, desolventizers, condensers, pumps, dryers, and solvent recovery equipment.
 
+Source basis — Per kg crude-oil intermediate recovered.
+
 - Selected flow: Site-specific purchased electricity and thermal-energy carrier matching invoices and meters
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered use or documented shared-utility allocation to the extraction process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg crude-oil intermediate recovered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`; `eu-pef-2021-2279`
@@ -219,13 +235,15 @@ Record electricity and every fuel, steam, or heat carrier used by presses, extra
 
 Include this row only for a solvent-extraction route. Select the actual solvent product flow; do not substitute a generic organic-solvent UUID when the purchased material is known.
 
+Source basis — Per kg crude-oil intermediate recovered.
+
 - Selected flow: Site-specific extraction solvent product flow, normally hexane where facility records identify hexane
 - Flow property / unit: Mass / kg or Volume / L, consistently with the solvent balance
 - Amount rule: Purchases plus opening stock minus closing stock, corrected for transfers and recovered solvent returned from outside the balance boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg crude-oil intermediate recovered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -240,13 +258,15 @@ Include this row only for a solvent-extraction route. Select the actual solvent 
 
 Record crude oil after pressing and/or solvent removal and before final plant-gate clarification or bulk-storage adjustments.
 
+Source basis — Per kg crude-oil intermediate recovered.
+
 - Selected flow: Rape, colza and mustard oil, crude `092932e3-7b6d-430d-b6e5-722b8f4e1c6d`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass to crude-oil clarification or storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg crude-oil intermediate recovered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_outputs`
 - Sources: `codex-cxs-210-named-vegetable-oils`; `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -255,13 +275,15 @@ Record crude oil after pressing and/or solvent removal and before final plant-ga
 
 Record each marketable meal, press cake, hull, or other co-product separately with its actual identity, composition basis, mass, and destination. Do not use a soybean-meal flow for rape/colza/mustard meal.
 
+Source basis — Per kg crude-oil intermediate recovered.
+
 - Selected flow: Route- and feedstock-specific meal, press-cake, or hull product flow resolved from foreground output identity
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed outbound or internal-transfer mass by co-product and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg crude-oil intermediate recovered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_outputs`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`; `eu-pef-2021-2279`
@@ -272,13 +294,15 @@ Record each marketable meal, press cake, hull, or other co-product separately wi
 
 Record spent filters, unrecovered sludge, contaminated absorbents, off-spec material, and other wastes by treatment destination. Materials recovered as products or recycled solvent are not waste flows.
 
+Source basis — Per kg crude-oil intermediate recovered.
+
 - Selected flow: Site-specific waste flow by composition and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed shipment, waste manifest, or inventory-change balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg crude-oil intermediate recovered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_outputs`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -289,13 +313,15 @@ Record spent filters, unrecovered sludge, contaminated absorbents, off-spec mate
 
 Include this row only when solvent is used. Calculate the loss from a closed solvent balance and reconcile it with available measured or permitted air emissions, wastewater carryover, and solvent retained in products or co-products.
 
+Source basis — Per kg crude-oil intermediate recovered.
+
 - Selected flow: Actual solvent emitted to air with compartment declared
 - Flow property / unit: Mass / kg
 - Amount rule: Closed solvent balance, with measured emissions preferred and all non-air destinations separately recorded
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg crude-oil intermediate recovered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
 - Sources: `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -315,7 +341,7 @@ Link the intermediate input to the extraction output without changing product id
 - Amount rule: Measured linked transfer plus separately measured qualifying purchased crude oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg qualifying crude-oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_outputs`
@@ -330,7 +356,7 @@ Record electricity, heat, water, inert gas, filter aid, and other processing aid
 - Amount rule: Metered, purchased, or inventory-balanced quantity by utility or aid
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg qualifying crude-oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_utilities`
@@ -346,12 +372,14 @@ Record electricity, heat, water, inert gas, filter aid, and other processing aid
 
 This is the reference output. It must remain crude oil and must not include alkali refining, bleaching, deodorisation, or other downstream refining operations.
 
+Output measurement — Exactly 1 kg after normalization; retain the measured unnormalized output and declared mass basis.
+
 - Selected flow: Rape, colza and mustard oil, crude `092932e3-7b6d-430d-b6e5-722b8f4e1c6d`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg after normalization; retain the measured unnormalized output and declared mass basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_material_outputs`
@@ -368,7 +396,7 @@ Record each waste stream from settling, centrifugation, filtration, degumming wh
 - Amount rule: Weighed shipment, wastewater meter, manifest, or documented balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg qualifying crude-oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_wastewater`
@@ -390,11 +418,11 @@ Record each waste stream from settling, centrifugation, filtration, degumming wh
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_seed_receipts` | `seed_receiving_preparation` | Seed input and prepared-seed transfer | Weighbridge, intake inspection, moisture test, and batch record | date; batch_id; supplier; origin; seed species/type; low-erucic/canola claim; gross_mass; tare_mass; accepted_mass; moisture; foreign_matter; rejected_mass; mass_basis | Calibrated weighbridge and documented sampling/test method | kg; % | Each delivery or batch | Complete reporting period, normally 12 consecutive months or the full seasonal campaign | Every facility and included intake line | Sum accepted mass by seed type and batch; keep moisture-basis conversions separate | Calibration records; laboratory method; reconciliation to supplier invoice and stock movement |
-| `cp_energy_utilities` | all | Electricity, fuel, steam, heat, water, inert gas, and processing aids | Meter, invoice, tank dip, or inventory record | timestamp; meter_id; opening; closing; purchases; stock_change; carrier; unit; process_assignment; allocation_key | Calibrated submeter preferred; otherwise documented allocation from facility total | kWh; MJ; kg; L; m3 | Meter interval and monthly close | Same period as product output | Each facility and utility system | Sum direct meters; allocate only shared use with documented causal key | Meter calibration; invoices; stock reconciliation; allocation worksheet |
-| `cp_material_outputs` | all | Crude oil, prepared seed, meal/cake, hulls, residues, and other outputs | Scale ticket, production log, tank gauge, shipment, or inventory record | date; batch_id; material_identity; product_or_waste; gross_mass; tare_mass; moisture_or_volatiles; destination; opening_stock; closing_stock | Calibrated scale or tank measurement with documented density where volume is converted | kg; L; m3; % | Each batch or transfer and monthly close | Complete reporting period | Every included process and storage location | Sum by identity and destination; reconcile transfers and stock change; normalize only after period closure | Calibration; delivery/manifest records; stock reconciliation; product test certificate |
-| `cp_solvent_balance` | `oil_extraction_recovery` | Solvent make-up, recovery, stock, carryover, wastewater, and air loss | Purchase, tank, recovery meter, laboratory, emission, and wastewater records | solvent_identity; purchases; opening_stock; closing_stock; recovered_internal; offsite_transfer; oil_carryover; meal_carryover; wastewater_load; measured_air_release; density; unit | Closed mass balance using consistent unit; reconcile with measured emissions and discharge data | kg or L | Daily or batch record with monthly closure | Entire solvent-route reporting period | Complete solvent system including tanks and recovery | Inputs minus stocks, outputs, recovered transfers, and non-air destinations equals residual loss; explain imbalance | Tank calibration; invoices; laboratory tests; emission and discharge reports; signed balance review |
-| `cp_emissions_wastewater` | all | Particulate, solvent, wastewater, and treatment residues | Stack/fugitive test, permit inventory, wastewater meter/sample, and waste manifest | source; substance; compartment; concentration; flow_rate; duration; volume; treatment; destination; method; detection_limit | Site measurement or disclosed regulatory calculation | kg; m3 | By monitoring plan and each shipment | Same period as production | Every included emission point and discharge | Integrate measured load over operating time; subtract neither treatment nor recovery without records | Accredited test or method reference; permit report; manifest; detection-limit handling |
+| `cp_seed_receipts` | `seed_receiving_preparation` | Seed input and prepared-seed transfer | Weighbridge, intake inspection, moisture test, and batch record | date; batch_id; supplier; origin; seed species/type; low-erucic/canola claim; gross_mass; tare_mass; accepted_mass; moisture; foreign_matter; rejected_mass; mass_basis | Calibrated weighbridge and documented sampling/test method. Sum accepted mass by seed type and batch; keep moisture-basis conversions separate | kg; % | Each delivery or batch | Complete reporting period, normally 12 consecutive months or the full seasonal campaign | Every facility and included intake line | per 1 kg reference flow | Calibration records; laboratory method; reconciliation to supplier invoice and stock movement |
+| `cp_energy_utilities` | all | Electricity, fuel, steam, heat, water, inert gas, and processing aids | Meter, invoice, tank dip, or inventory record | timestamp; meter_id; opening; closing; purchases; stock_change; carrier; unit; process_assignment; allocation_key | Calibrated submeter preferred; otherwise documented allocation from facility total. Sum direct meters; allocate only shared use with documented causal key | kWh; MJ; kg; L; m3 | Meter interval and monthly close | Same period as product output | Each facility and utility system | per 1 kg reference flow | Meter calibration; invoices; stock reconciliation; allocation worksheet |
+| `cp_material_outputs` | all | Crude oil, prepared seed, meal/cake, hulls, residues, and other outputs | Scale ticket, production log, tank gauge, shipment, or inventory record | date; batch_id; material_identity; product_or_waste; gross_mass; tare_mass; moisture_or_volatiles; destination; opening_stock; closing_stock | Calibrated scale or tank measurement with documented density where volume is converted. Sum by identity and destination; reconcile transfers and stock change; normalize only after period closure | kg; L; m3; % | Each batch or transfer and monthly close | Complete reporting period | Every included process and storage location | per 1 kg reference flow | Calibration; delivery/manifest records; stock reconciliation; product test certificate |
+| `cp_solvent_balance` | `oil_extraction_recovery` | Solvent make-up, recovery, stock, carryover, wastewater, and air loss | Purchase, tank, recovery meter, laboratory, emission, and wastewater records | solvent_identity; purchases; opening_stock; closing_stock; recovered_internal; offsite_transfer; oil_carryover; meal_carryover; wastewater_load; measured_air_release; density; unit | Closed mass balance using consistent unit; reconcile with measured emissions and discharge data. Inputs minus stocks, outputs, recovered transfers, and non-air destinations equals residual loss; explain imbalance | kg or L | Daily or batch record with monthly closure | Entire solvent-route reporting period | Complete solvent system including tanks and recovery | per 1 kg reference flow | Tank calibration; invoices; laboratory tests; emission and discharge reports; signed balance review |
+| `cp_emissions_wastewater` | all | Particulate, solvent, wastewater, and treatment residues | Stack/fugitive test, permit inventory, wastewater meter/sample, and waste manifest | source; substance; compartment; concentration; flow_rate; duration; volume; treatment; destination; method; detection_limit | Site measurement or disclosed regulatory calculation. Integrate measured load over operating time; subtract neither treatment nor recovery without records | kg; m3 | By monitoring plan and each shipment | Same period as production | Every included emission point and discharge | per 1 kg reference flow | Accredited test or method reference; permit report; manifest; detection-limit handling |
 
 ### Calculation Rules
 
@@ -405,6 +433,7 @@ Record each waste stream from settling, centrifugation, filtration, degumming wh
 | `calc_stock_change` | Stored seed, solvent, crude oil, co-products, and wastes | consumed_or_produced = measured transfers adjusted by opening stock minus closing stock using one cut-off time | purchases/transfers; opening stock; closing stock; measurement basis | closed-period material amount | eu-pef-2021-2279 |
 | `calc_solvent_loss` | Solvent route | residual solvent loss = solvent inputs + opening stock - closing stock - recovered/offsite solvent - quantified carryover to oil, meal, wastewater, and other destinations; compare the residual with measured air release and disclose imbalance | all `cp_solvent_balance` fields | solvent loss and reconciliation gap per kg crude oil | us-epa-ap42-9-11-1-vegetable-oil-processing |
 | `calc_allocation_fraction` | Multi-output process | allocation_fraction_i = selected allocation basis for co-product i / sum of the same basis across all co-products | co-product outputs; physical relationship data or representative values/prices | allocation fraction for each co-product; total = 1.000 | eu-pef-2021-2279; ilcd-format-1-1-process |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

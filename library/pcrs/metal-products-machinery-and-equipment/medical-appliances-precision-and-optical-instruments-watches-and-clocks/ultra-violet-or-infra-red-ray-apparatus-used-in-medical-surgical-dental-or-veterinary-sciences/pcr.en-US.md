@@ -35,11 +35,11 @@ The base foreground package covers component receipt, apparatus assembly, final 
 | How much | Operation of one complete apparatus under the declared utilization profile |
 | How well | At the declared wavelength band, radiant output or irradiance, treatment or diagnostic performance, exposure-control configuration, and applicable safety classification |
 | How long or cycle | The declared reference service life, stated in years and operating hours or treatment cycles, including the declared maintenance and source-replacement regime |
-| reference_flow_link | One market-ready apparatus, with lifecycle exchanges normalized to that apparatus and its declared reference service life |
+| reference_flow_link | `packaged_apparatus` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Market-ready ultra-violet or infra-red medical apparatus (Tiangong UUID unresolved) |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -47,6 +47,8 @@ The base foreground package covers component receipt, apparatus assembly, final 
 | Required qualifiers | ultraviolet, infrared, or combined source; intended medical/surgical/dental/veterinary purpose; wavelength band; source technology; rated radiant output or irradiance; exposure-control mode; mains or battery supply; apparatus model and configuration; installed source count; net and packaged mass; production geography and year; declared service life; utilization profile; cleaning/disinfection state; sterile state if any; supplied accessories; packaging configuration; end-of-life geography when included |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One market-ready apparatus, with lifecycle exchanges normalized to that apparatus and its declared reference service life
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +103,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record one ultraviolet emitter module when it is installed in the declared apparatus; omit this row only for an infrared-only configuration.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Ultraviolet light-source module (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass of ultraviolet emitter modules installed in accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
 - Sources: `iec-60601-2-57-2023`
@@ -116,13 +120,15 @@ Record one ultraviolet emitter module when it is installed in the declared appar
 
 Record one infrared emitter module when it is installed in the declared apparatus; omit this row only for an ultraviolet-only configuration.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Infrared light-source module (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass of infrared emitter modules installed in accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
 - Sources: `iec-60601-2-57-2023`
@@ -131,13 +137,15 @@ Record one infrared emitter module when it is installed in the declared apparatu
 
 Record this input only when an unpopulated printed wire board crosses the assembly boundary; a purchased populated control assembly requires its own future exact flow identity.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Printed Wire Board `a8bd954c-59b3-4317-b4de-02a17d6da5ca`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured accepted mass of printed wire boards installed in accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
 - Sources:
@@ -146,13 +154,15 @@ Record this input only when an unpopulated printed wire board crosses the assemb
 
 Record the finished aluminium-alloy housing when it crosses the boundary as one purchased apparatus component.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Aluminium-alloy apparatus housing (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted housing mass installed in accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
 - Sources:
@@ -161,13 +171,15 @@ Record the finished aluminium-alloy housing when it crosses the boundary as one 
 
 Record the finished stainless-steel housing when it crosses the boundary as one purchased apparatus component.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Stainless-steel apparatus housing (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted housing mass installed in accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
 - Sources:
@@ -176,13 +188,15 @@ Record the finished stainless-steel housing when it crosses the boundary as one 
 
 Record this input only when an optical glass pressing blank is processed at the assembly site; purchased finished optics require their own product identity.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Optical Glass Pressing Blank `a68c2948-174f-4e17-a3ee-f2b289d50d18`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured accepted mass of optical glass pressing blanks consumed in accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
 - Sources:
@@ -191,13 +205,15 @@ Record this input only when an optical glass pressing blank is processed at the 
 
 Record the supplied mains power cable or internal power-cable assembly as one product input when present.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Medical apparatus power cable (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass of power cables installed in or supplied with accepted apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
 - Sources:
@@ -206,13 +222,15 @@ Record the supplied mains power cable or internal power-cable assembly as one pr
 
 Record metered electricity used for mechanical and electrical assembly, control configuration, burn-in, and final electrical and optical/radiometric testing.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or facility-submetered electricity attributable to accepted apparatus
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_utilities`
 - Sources:
@@ -221,13 +239,15 @@ Record metered electricity used for mechanical and electrical assembly, control 
 
 Record process water used for component or apparatus cleaning at the assembly site when it crosses the process boundary.
 
+Source basis — per accepted assembled apparatus.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or batch-record process-water mass attributable to accepted apparatus
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted assembled apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_utilities`
 - Sources:
@@ -244,13 +264,15 @@ Record process water used for component or apparatus cleaning at the assembly si
 
 Record complete apparatus that passed the declared electrical, optical/radiometric, software/control, and release tests before sales packaging.
 
+Source basis — per apparatus assembly campaign.
+
 - Selected flow: Assembled ultra-violet or infra-red medical apparatus (Tiangong UUID unresolved)
 - Flow property / unit: Number of items / item
 - Amount rule: Count of accepted assembled apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per apparatus assembly campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_units`
 - Sources: `un-cpc-3-0-structure-2025`; `iec-60601-2-57-2023`
@@ -269,13 +291,15 @@ Record complete apparatus that passed the declared electrical, optical/radiometr
 
 Record corrugated-board sales and transit boxes consumed for the reference apparatus.
 
+Source basis — per released packaged apparatus.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured box mass consumed for released packaged apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per released packaged apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
 - Sources:
@@ -284,13 +308,15 @@ Record corrugated-board sales and transit boxes consumed for the reference appar
 
 Record non-cellular polyethylene film consumed as bag, wrap, or protective film; retain film grade and thickness as foreground qualifiers.
 
+Source basis — per released packaged apparatus.
+
 - Selected flow: Polyethylene `1ff32f1d-77ac-4a6f-b91c-67b08b13e55a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured polyethylene film mass consumed for released packaged apparatus
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per released packaged apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
 - Sources:
@@ -299,13 +325,15 @@ Record non-cellular polyethylene film consumed as bag, wrap, or protective film;
 
 Record electricity used by packaging equipment and final release operations when separately metered or allocated by a physical driver.
 
+Source basis — per released packaged apparatus.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered packaging electricity attributable to released apparatus
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per released packaged apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_utilities`
 - Sources:
@@ -322,13 +350,15 @@ Record electricity used by packaging equipment and final release operations when
 
 Record the released reference product with all included accessories, instructions, and sales packaging.
 
+Output measurement — Count of released packaged apparatus. Source basis — per packaging campaign.
+
 - Selected flow: Market-ready ultra-violet or infra-red medical apparatus (Tiangong UUID unresolved)
-- Flow property / unit: Number of items / item
-- Amount rule: Count of released packaged apparatus
+- Flow property / unit: Number of items / Item(s)
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_units`
 - Sources: `un-cpc-3-0-structure-2025`
@@ -347,12 +377,14 @@ Record the released reference product with all included accessories, instruction
 
 Record each road leg for the packaged apparatus using actual shipped mass and route distance.
 
+Source basis — per delivered reference apparatus.
+
 - Selected flow: Road freight transport service `482c5e1a-bd9d-53d0-afeb-f2d3b56e8179`
 - Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km; unit group Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca`
 - Amount rule: Shipped mass multiplied by road-route distance for each leg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per delivered reference apparatus
+- Normalization basis: per reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distribution_routes`
@@ -362,12 +394,14 @@ Record each road leg for the packaged apparatus using actual shipped mass and ro
 
 Record container-ship sea transport only when it occurs in the declared distribution route.
 
+Source basis — per delivered reference apparatus.
+
 - Selected flow: Freight transport by sea, container ship `eb46993a-20d8-400e-81eb-66732ff4900b`
 - Flow property / unit: mass*distance `118f2a40-50ec-457c-aa60-9bc6b6af9931` / kg*km; unit group Unit of kg*km `3620148f-c5db-48ce-9065-a10092089aca`
 - Amount rule: Shipped mass multiplied by sea-route distance for each container-ship leg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per delivered reference apparatus
+- Normalization basis: per reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distribution_routes`
@@ -400,7 +434,7 @@ Record apparatus electricity over the declared utilization profile, including st
 - Amount rule: Sum of metered electricity by operating mode over the reference service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per reference apparatus service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_logs`
@@ -415,7 +449,7 @@ Record process water only when the validated instructions prescribe water-based 
 - Amount rule: Measured water per cleaning event multiplied by recorded event count over the reference service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per reference apparatus service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_logs`
@@ -430,7 +464,7 @@ Record one ultraviolet replacement-emitter product flow when the service log sho
 - Amount rule: Measured mass of replacement ultraviolet emitter modules installed over the reference service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reference apparatus service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance_logs`
@@ -445,7 +479,7 @@ Record one infrared replacement-emitter product flow when the service log shows 
 - Amount rule: Measured mass of replacement infrared emitter modules installed over the reference service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reference apparatus service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance_logs`
@@ -470,7 +504,7 @@ Record spent ultraviolet lamps separately from the apparatus and from infrared l
 - Amount rule: Measured mass of ultraviolet lamps removed over the reference service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reference apparatus service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance_logs`
@@ -485,7 +519,7 @@ Record spent infrared lamps separately from the apparatus and from ultraviolet l
 - Amount rule: Measured mass of infrared lamps removed over the reference service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reference apparatus service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_maintenance_logs`
@@ -510,7 +544,7 @@ Record the complete discarded apparatus entering the declared collection or trea
 - Amount rule: Measured net mass of the discarded apparatus entering the declared end-of-life route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per discarded reference apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_records`
@@ -541,14 +575,14 @@ Record the complete discarded apparatus entering the declared collection or trea
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_assembly_bom` | `apparatus_assembly` | installed component input | approved BOM, goods receipt, and production issue | model; revision; component identity; supplier; batch; accepted mass; issued mass; return mass; accepted apparatus count | Reconcile approved BOM to warehouse issues and accepted build records | kg and item | each batch or campaign | representative continuous 12-month period or all production if shorter | every assembly site in scope | Net accepted component mass divided by accepted assembled apparatus; keep configuration-specific records separate | approved BOM revision, supplier specification, calibrated scale record, and reconciliation sign-off |
-| `cp_assembly_utilities` | `apparatus_assembly`; `packaging_release` | electricity and process water | utility meter, submeter, and production log | meter start/end; kWh; water mass or volume; density assumption if converted; operating hours; apparatus count; allocation driver | Read dedicated meters where available; otherwise allocate a reconciled facility meter using a causal physical driver | kWh, MJ, kg, and h | monthly and each representative campaign | representative continuous 12-month period or all production if shorter | each assembly and packaging site | Subtract documented non-production loads, allocate by the declared driver, and divide by accepted output | meter calibration, invoice reconciliation, downtime log, and allocation worksheet |
-| `cp_output_units` | `apparatus_assembly`; `packaging_release` | accepted output | release and test record | serial or lot; model; configuration; accepted count; rejected count; net mass; packaged mass; test status | Count only units passing the declared release tests and measure representative net and gross masses | item and kg | each batch | entire reporting period | every release site | Sum accepted units by configuration; do not net rejects into accepted output | signed release record, test result, and scale calibration |
-| `cp_packaging_bom` | `packaging_release` | packaging input | packaging specification and issue record | packaging component identity; material; grade; unit mass; issued count; return or scrap count; released apparatus count | Reconcile packaging BOM to issued quantities and released units | kg and item | each packaging configuration and revision | reporting period | every packaging site | Net packaging mass divided by released apparatus; separate reusable transport packaging | approved packaging specification, supplier declaration, and issue reconciliation |
-| `cp_distribution_routes` | `distribution` | freight service | shipment and route record | origin; destination; mode; vehicle or vessel class; shipped gross mass; distance; load factor convention; empty return; delivered units | Match carrier documents to geospatial or carrier distance records | kg, km, and kg*km | each shipment or representative route stratum | reporting period | all included distribution routes | Calculate each mode and leg separately, then divide by delivered reference apparatus | bill of lading, carrier invoice, route record, and mass reconciliation |
-| `cp_use_logs` | `use_maintenance` | use electricity and cleaning water | meter, treatment log, and validated instructions | model; operating mode; power; duration; treatments; standby time; cleaning events; water per event; service-life basis | Meter representative apparatus or use validated mode-specific power data with recorded utilization | kWh, MJ, h, cycle, and kg water | per test campaign with annual utilization update | declared reference service life scenario | declared user geography and setting | Sum mode energy and event water over the declared utilization profile; keep user settings separate | calibrated meter, protocol, instructions for use, and scenario approval |
-| `cp_maintenance_logs` | `use_maintenance` | replacement emitter and spent lamp | service and parts record | serial; date; emitter type; part number; installed mass; removed mass; failure mode; operating hours; treatment route | Reconcile service tickets, parts issues, and removed-component records | item, kg, and h | each maintenance event | declared reference service life | included installed base or representative service sample | Sum installed and removed mass by source technology per reference apparatus | service ticket, part specification, scale record, and waste consignment note |
-| `cp_end_of_life_records` | `end_of_life` | discarded apparatus | collection and treatment record | model; net mass; contamination status; collection route; treatment facility; downstream dataset; geography | Match asset retirement to collection and treatment documentation | item and kg | each disposal event or representative scenario update | declared end-of-life scenario year | declared end-of-life geography | Keep collected, reused, treated, recovered, recycled, and disposed routes separate; normalize to one discarded apparatus | asset retirement record, waste transfer note, facility evidence, and scenario approval |
+| `cp_assembly_bom` | `apparatus_assembly` | installed component input | approved BOM, goods receipt, and production issue | model; revision; component identity; supplier; batch; accepted mass; issued mass; return mass; accepted apparatus count | Reconcile approved BOM to warehouse issues and accepted build records. Net accepted component mass divided by accepted assembled apparatus; keep configuration-specific records separate | kg and item | each batch or campaign | representative continuous 12-month period or all production if shorter | every assembly site in scope | per reference flow | approved BOM revision, supplier specification, calibrated scale record, and reconciliation sign-off |
+| `cp_assembly_utilities` | `apparatus_assembly`; `packaging_release` | electricity and process water | utility meter, submeter, and production log | meter start/end; kWh; water mass or volume; density assumption if converted; operating hours; apparatus count; allocation driver | Read dedicated meters where available; otherwise allocate a reconciled facility meter using a causal physical driver. Subtract documented non-production loads, allocate by the declared driver, and divide by accepted output | kWh, MJ, kg, and h | monthly and each representative campaign | representative continuous 12-month period or all production if shorter | each assembly and packaging site | per reference flow | meter calibration, invoice reconciliation, downtime log, and allocation worksheet |
+| `cp_output_units` | `apparatus_assembly`; `packaging_release` | accepted output | release and test record | serial or lot; model; configuration; accepted count; rejected count; net mass; packaged mass; test status | Count only units passing the declared release tests and measure representative net and gross masses. Sum accepted units by configuration; do not net rejects into accepted output | item and kg | each batch | entire reporting period | every release site | per reference flow | signed release record, test result, and scale calibration |
+| `cp_packaging_bom` | `packaging_release` | packaging input | packaging specification and issue record | packaging component identity; material; grade; unit mass; issued count; return or scrap count; released apparatus count | Reconcile packaging BOM to issued quantities and released units. Net packaging mass divided by released apparatus; separate reusable transport packaging | kg and item | each packaging configuration and revision | reporting period | every packaging site | per reference flow | approved packaging specification, supplier declaration, and issue reconciliation |
+| `cp_distribution_routes` | `distribution` | freight service | shipment and route record | origin; destination; mode; vehicle or vessel class; shipped gross mass; distance; load factor convention; empty return; delivered units | Match carrier documents to geospatial or carrier distance records. Calculate each mode and leg separately, then divide by delivered reference apparatus | kg, km, and kg*km | each shipment or representative route stratum | reporting period | all included distribution routes | per reference flow | bill of lading, carrier invoice, route record, and mass reconciliation |
+| `cp_use_logs` | `use_maintenance` | use electricity and cleaning water | meter, treatment log, and validated instructions | model; operating mode; power; duration; treatments; standby time; cleaning events; water per event; service-life basis | Meter representative apparatus or use validated mode-specific power data with recorded utilization. Sum mode energy and event water over the declared utilization profile; keep user settings separate | kWh, MJ, h, cycle, and kg water | per test campaign with annual utilization update | declared reference service life scenario | declared user geography and setting | per reference flow | calibrated meter, protocol, instructions for use, and scenario approval |
+| `cp_maintenance_logs` | `use_maintenance` | replacement emitter and spent lamp | service and parts record | serial; date; emitter type; part number; installed mass; removed mass; failure mode; operating hours; treatment route | Reconcile service tickets, parts issues, and removed-component records. Sum installed and removed mass by source technology per reference apparatus | item, kg, and h | each maintenance event | declared reference service life | included installed base or representative service sample | per reference flow | service ticket, part specification, scale record, and waste consignment note |
+| `cp_end_of_life_records` | `end_of_life` | discarded apparatus | collection and treatment record | model; net mass; contamination status; collection route; treatment facility; downstream dataset; geography | Match asset retirement to collection and treatment documentation. Keep collected, reused, treated, recovered, recycled, and disposed routes separate; normalize to one discarded apparatus | item and kg | each disposal event or representative scenario update | declared end-of-life scenario year | declared end-of-life geography | per reference flow | asset retirement record, waste transfer note, facility evidence, and scenario approval |
 
 ### Calculation Rules
 
@@ -559,6 +593,7 @@ Record the complete discarded apparatus entering the declared collection or trea
 | `calc_transport_service` | road and sea freight | shipped gross mass in kg × route distance in km / delivered apparatus count | shipped mass; leg distance; delivered count | kg*km per delivered apparatus | `eu-pef-2021-2279` |
 | `calc_lifetime_use` | use electricity and cleaning water | Sum mode- or event-specific amount × event count over the declared reference service life | operating-mode power and hours; standby power and hours; cleaning water and event count | MJ electricity and kg process water per reference service life | `eu-mdr-2017-745`; `eu-pef-2021-2279` |
 | `calc_replacement_balance` | replacement emitter and spent lamp rows | Sum installed replacement mass and removed spent-lamp mass separately by ultraviolet and infrared technology | service records; installed part mass; removed part mass | kg replacement product and kg spent lamp per reference service life | `eu-mdr-2017-745` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in Item(s) for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 Item(s) reference flow |  |
 
 ### Data Quality Requirements
 

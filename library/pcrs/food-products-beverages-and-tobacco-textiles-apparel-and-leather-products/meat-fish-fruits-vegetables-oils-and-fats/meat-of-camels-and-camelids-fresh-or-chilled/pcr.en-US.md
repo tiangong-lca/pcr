@@ -31,11 +31,11 @@ This PCR applies to factory-gate production of fresh or chilled meat from camels
 | How much | 1 kg net mass of accepted meat, excluding separately inventoried packaging and non-meat co-products. |
 | How well | Meets the declared food-safety, inspection, temperature, species, cut, bone-status, and packaging specification and has not been frozen. |
 | How long or cycle | One slaughter and processing output at factory gate; no retail shelf-life, cooking yield, or consumption claim. |
-| reference_flow_link | `reference_meat_output` in process `p5_packaging_storage`. |
+| reference_flow_link | `reference_meat_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of camels and camelids, fresh or chilled `43edde93-b716-4329-93a4-2eb708e1e7e3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ This PCR applies to factory-gate production of fresh or chilled meat from camels
 | Required qualifiers | camelid species; sex or production class when material; carcass, side, quarter, or cut form; bone-in or boneless status; fresh or chilled state; product temperature and acceptance point; slaughter and cutting route; edible-product scope; packaging configuration; slaughter site; geography; technology; reporting period |
 
 All Required qualifiers shall be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field.
+
+Product and gate — `reference_meat_output` in process `p5_packaging_storage`.
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +103,15 @@ All Required qualifiers shall be declared in dataset metadata, process notes, th
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Live camelid for slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass from animal, lot, scale, issue, or transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -116,13 +120,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process-water volume or complete site water total allocated by the documented physical rule.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -131,13 +137,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with the documented physical driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -146,13 +154,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Low-sulphur diesel fuel
 - Flow property / unit: Energy / MJ
 - Amount rule: Measured fuel quantity converted with a documented net calorific value and assigned to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -168,13 +178,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Stunned camelid for slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -184,13 +196,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Camelid manure
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -199,13 +213,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Waste straw bedding
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -214,13 +230,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Dead-on-arrival camelid carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -230,13 +248,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -245,13 +265,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg stunned live animal.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg stunned live animal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_reception_records`
 - Sources: `jrc-sa-bref-2024`
@@ -267,13 +289,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Stunned camelid for slaughter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass from animal, lot, scale, issue, or transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -282,13 +306,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process-water volume or complete site water total allocated by the documented physical rule.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -297,13 +323,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered hot-water energy or calculated energy from measured volume and temperature difference.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -312,13 +340,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with the documented physical driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -327,13 +357,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered steam energy or calculated energy from measured mass and documented steam conditions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -342,13 +374,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Measured fuel quantity converted with a documented net calorific value and assigned to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -357,13 +391,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Measured fuel quantity converted with a documented net calorific value and assigned to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -379,13 +415,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Hot dressed camelid carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -394,13 +432,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Camelid blood
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -409,13 +449,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Camelid hide
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -424,13 +466,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Camelid slaughter fat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -439,13 +483,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Edible camelid liver
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -454,13 +500,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Edible camelid heart
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -469,13 +517,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Edible camelid kidney
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -484,13 +534,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Inedible camelid viscera
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -500,13 +552,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Camelid digestive tract contents
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -515,13 +569,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Condemned camelid tissue
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -530,13 +586,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Untreated wastewater from camelid slaughter
 - Flow property / unit: Volume / m3
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -546,13 +604,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -561,13 +621,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -576,13 +638,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg hot dressed carcass.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_slaughter_records`
 - Sources: `jrc-sa-bref-2024`
@@ -598,13 +662,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Hot dressed camelid carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass from animal, lot, scale, issue, or transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -613,13 +679,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with the documented physical driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -628,13 +696,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process-water volume or complete site water total allocated by the documented physical rule.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -643,13 +713,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Refrigerant R-717 ammonia
 - Flow property / unit: Mass / kg
 - Amount rule: Opening inventory plus purchases minus closing inventory, recovered amount, and documented transfers.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -658,13 +730,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Refrigerant R-404A
 - Flow property / unit: Mass / kg
 - Amount rule: Opening inventory plus purchases minus closing inventory, recovered amount, and documented transfers.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -680,13 +754,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Chilled dressed camelid carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -696,13 +772,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Wastewater from camelid carcass chilling
 - Flow property / unit: Volume / m3
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -711,13 +789,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Condemned chilled camelid carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -727,13 +807,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -742,13 +824,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg chilled dressed carcass.
+
 - Selected flow: Refrigerant R-404A to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg chilled dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_chilling_records`
 - Sources: `jrc-sa-bref-2024`
@@ -764,13 +848,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Chilled dressed camelid carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass from animal, lot, scale, issue, or transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -779,13 +865,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with the documented physical driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -794,13 +882,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange entering the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process-water volume or complete site water total allocated by the documented physical rule.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -816,13 +906,15 @@ Record this one named exchange entering the process when applicable; retain its 
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Unpacked chilled camelid meat cuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -831,13 +923,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Camelid bones
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -846,13 +940,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Camelid fat trimmings
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated mass and declared edible, inedible, sale, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -862,13 +958,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Condemned camelid meat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -877,13 +975,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Wastewater from camelid meat cutting
 - Flow property / unit: Volume / m3
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -893,13 +993,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -908,13 +1010,15 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 Record this one named exchange leaving the process when applicable; retain its measured identity, route condition, and destination.
 
+Source basis — per kg unpacked fresh or chilled meat.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unpacked fresh or chilled meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_cutting_records`
 - Sources: `jrc-sa-bref-2024`
@@ -935,7 +1039,7 @@ Record this single carcass-route input when an accepted whole or side carcass by
 - Amount rule: Measured accepted mass transferred from carcass chilling.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -950,7 +1054,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured net mass from animal, lot, scale, issue, or transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -965,7 +1069,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Sub-metered use or complete meter total allocated with the documented physical driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -980,7 +1084,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Opening inventory plus purchases minus closing inventory, recovered amount, and documented transfers.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -995,7 +1099,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Opening inventory plus purchases minus closing inventory, recovered amount, and documented transfers.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1010,7 +1114,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1025,7 +1129,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1040,7 +1144,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1055,7 +1159,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured replacement or loss mass allocated over documented crate uses; do not record circulating crate throughput as consumption.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1070,7 +1174,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1087,12 +1191,14 @@ Record this one named exchange entering the process when applicable; retain its 
 
 This is the accepted factory-gate reference product. It excludes frozen meat, edible or inedible offal, and separately inventoried packaging mass.
 
+Output measurement — exactly 1 kg net mass of accepted fresh or chilled meat.
+
 - Selected flow: Meat of camels and camelids, fresh or chilled `43edde93-b716-4329-93a4-2eb708e1e7e3`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg net mass of accepted fresh or chilled meat.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -1107,7 +1213,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1122,7 +1228,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1137,7 +1243,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1152,7 +1258,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1167,7 +1273,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1183,7 +1289,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1198,7 +1304,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1220,7 +1326,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Metered process-water volume or complete site water total allocated by the documented physical rule.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1235,7 +1341,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Metered delivered hot-water energy or calculated energy from measured volume and temperature difference.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1250,7 +1356,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Sub-metered use or complete meter total allocated with the documented physical driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1265,7 +1371,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Metered delivered steam energy or calculated energy from measured mass and documented steam conditions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1280,7 +1386,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured fuel quantity converted with a documented net calorific value and assigned to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1295,7 +1401,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured active-product mass from chemical issue, concentration, and solution-use records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1310,7 +1416,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured active-product mass from chemical issue, concentration, and solution-use records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1325,7 +1431,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured active-product mass from chemical issue, concentration, and solution-use records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1349,7 +1455,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1364,7 +1470,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1380,7 +1486,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p6_sanitation_records`
@@ -1402,7 +1508,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Sub-metered use or complete meter total allocated with the documented physical driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1417,7 +1523,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured active-product mass from chemical issue, concentration, and solution-use records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1432,7 +1538,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured active-product mass from chemical issue, concentration, and solution-use records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1448,7 +1554,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1463,7 +1569,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1478,7 +1584,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1493,7 +1599,7 @@ Record this one named exchange entering the process when applicable; retain its 
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1515,7 +1621,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured volume of this named wastewater stream at the stated process or treatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1530,7 +1636,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1545,7 +1651,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured segregated waste-transfer mass by named material and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1561,7 +1667,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1576,7 +1682,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1591,7 +1697,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1606,7 +1712,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 - Amount rule: Measured release or calculated load from monitored activity data and a documented factor or concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p7_wastewater_records`
@@ -1629,13 +1735,13 @@ Record this one named exchange leaving the process when applicable; retain its m
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_p1_reception_records` | `p1_reception_stunning` | live animals, utilities, manure, bedding, mortalities, emissions | receipt; scale; lairage; fuel and meter logs | species; lot; count; live_mass; receipt_time; water; electricity; diesel; manure; bedding; mortality | Match accepted animals and reception records to stunned-animal output. | kg; count; m3; kWh; MJ | receipt and shift | representative declared period | all reception/stunning areas | Aggregate by species/class and reconcile count/mass. | calibrated scale; traceability; meters |
-| `cp_p2_slaughter_records` | `p2_slaughter_dressing` | animal, utilities, carcass, co-products, waste, wastewater, emissions | slaughter lot; scales; inspection; transfers | lot; count; live_mass; hot_mass; each_output_mass; destination; utilities; wastewater; emission activity | Link each lot to carcass, every co-product, condemnation, and utility record. | kg; count; m3; kWh; MJ | lot and shift | representative declared period | all slaughter/dressing lines | Reconcile lot mass before normalization. | calibrated scales/meters; inspection; receipts; balance |
-| `cp_p3_chilling_records` | `p3_carcass_chilling` | carcass, refrigeration, water, rejects, wastewater, emissions | scales; temperature; meter; service | lot; hot_mass; chilled_mass; time; temperature; electricity; water; refrigerant; reject; wastewater | Match mass and temperature history to refrigeration records. | kg; Celsius; kWh; m3 | lot and continuous temperature | representative declared period | all chill rooms | Normalize to accepted chilled mass. | scale; logger; meter; service record |
-| `cp_p4_cutting_records` | `p4_cutting_deboning` | carcass, utilities, meat, bones, fat, rejects, wastewater | cutting lot; cut sheet; scales; meters | lot; input; cuts; bones; fat; condemned; water; electricity; wastewater | Reconcile each cutting lot by form and bone status. | kg; kWh; m3 | lot and shift | representative declared period | all cutting rooms | Aggregate compatible cuts after lot balance. | scales/meters; cut sheet; inspection |
-| `cp_p5_packaging_records` | `p5_packaging_storage` | meat, refrigeration, packaging, reject, waste, reference output | packing lot; scale; specs; cold-store meters | lot; product_form; net_mass; each_packaging_mass; accepted; reject; electricity; refrigerant; temperature | Match packed lot and cold-store records to accepted net output. | kg; kWh; Celsius | lot and continuous temperature | representative declared period | all packing/cold storage | Normalize to exactly 1 kg net meat. | scale; specs; logger; service record |
-| `cp_p6_sanitation_records` | `p6_cleaning_sanitation` | water, heat, utilities, chemicals, wastewater | schedule; chemical issue; meters; concentration | area; cycle; water; hot_water; steam; electricity; gas; each solution; concentration; wastewater | Match sanitation cycles to serviced areas and lots. | kg; m3; kWh; MJ | sanitation cycle | representative declared period | all serviced areas | Calculate active chemical mass and allocate by verified cleaning driver. | sign-off; SDS; concentration; meters |
-| `cp_p7_wastewater_records` | `p7_wastewater_treatment` | wastewater, chemicals, electricity, effluent, screenings, sludge, water emissions | flow meter; treatment log; issue; samples | source; volume; electricity; chemical; effluent; screenings; sludge; COD; N; P; TSS | Keep source streams separate and reconcile treatment output and loads. | m3; kg; kWh | continuous flow and sampling | representative declared period | on-site treatment | Calculate loads from matched flow/concentration. | calibration; lab QA; custody; balance |
+| `cp_p1_reception_records` | `p1_reception_stunning` | live animals, utilities, manure, bedding, mortalities, emissions | receipt; scale; lairage; fuel and meter logs | species; lot; count; live_mass; receipt_time; water; electricity; diesel; manure; bedding; mortality | Match accepted animals and reception records to stunned-animal output. Aggregate by species/class and reconcile count/mass. | kg; count; m3; kWh; MJ | receipt and shift | representative declared period | all reception/stunning areas | per 1 kg reference flow | calibrated scale; traceability; meters |
+| `cp_p2_slaughter_records` | `p2_slaughter_dressing` | animal, utilities, carcass, co-products, waste, wastewater, emissions | slaughter lot; scales; inspection; transfers | lot; count; live_mass; hot_mass; each_output_mass; destination; utilities; wastewater; emission activity | Link each lot to carcass, every co-product, condemnation, and utility record. Reconcile lot mass before normalization. | kg; count; m3; kWh; MJ | lot and shift | representative declared period | all slaughter/dressing lines | per 1 kg reference flow | calibrated scales/meters; inspection; receipts; balance |
+| `cp_p3_chilling_records` | `p3_carcass_chilling` | carcass, refrigeration, water, rejects, wastewater, emissions | scales; temperature; meter; service | lot; hot_mass; chilled_mass; time; temperature; electricity; water; refrigerant; reject; wastewater | Match mass and temperature history to refrigeration records. Normalize to accepted chilled mass. | kg; Celsius; kWh; m3 | lot and continuous temperature | representative declared period | all chill rooms | per 1 kg reference flow | scale; logger; meter; service record |
+| `cp_p4_cutting_records` | `p4_cutting_deboning` | carcass, utilities, meat, bones, fat, rejects, wastewater | cutting lot; cut sheet; scales; meters | lot; input; cuts; bones; fat; condemned; water; electricity; wastewater | Reconcile each cutting lot by form and bone status. Aggregate compatible cuts after lot balance. | kg; kWh; m3 | lot and shift | representative declared period | all cutting rooms | per 1 kg reference flow | scales/meters; cut sheet; inspection |
+| `cp_p5_packaging_records` | `p5_packaging_storage` | meat, refrigeration, packaging, reject, waste, reference output | packing lot; scale; specs; cold-store meters | lot; product_form; net_mass; each_packaging_mass; accepted; reject; electricity; refrigerant; temperature | Match packed lot and cold-store records to accepted net output. Normalize to exactly 1 kg net meat. | kg; kWh; Celsius | lot and continuous temperature | representative declared period | all packing/cold storage | per 1 kg reference flow | scale; specs; logger; service record |
+| `cp_p6_sanitation_records` | `p6_cleaning_sanitation` | water, heat, utilities, chemicals, wastewater | schedule; chemical issue; meters; concentration | area; cycle; water; hot_water; steam; electricity; gas; each solution; concentration; wastewater | Match sanitation cycles to serviced areas and lots. Calculate active chemical mass and allocate by verified cleaning driver. | kg; m3; kWh; MJ | sanitation cycle | representative declared period | all serviced areas | per 1 kg reference flow | sign-off; SDS; concentration; meters |
+| `cp_p7_wastewater_records` | `p7_wastewater_treatment` | wastewater, chemicals, electricity, effluent, screenings, sludge, water emissions | flow meter; treatment log; issue; samples | source; volume; electricity; chemical; effluent; screenings; sludge; COD; N; P; TSS | Keep source streams separate and reconcile treatment output and loads. Calculate loads from matched flow/concentration. | m3; kg; kWh | continuous flow and sampling | representative declared period | on-site treatment | per 1 kg reference flow | calibration; lab QA; custody; balance |
 
 ### Calculation Rules
 
@@ -1651,6 +1757,7 @@ Record this one named exchange leaving the process when applicable; retain its m
 | `calc_active_chemical` | individual chemicals | active mass = solution mass × documented active concentration | solution; concentration | kg active | jrc-sa-bref-2024 |
 | `calc_effluent_load` | individual water emissions | load = matched effluent volume × representative concentration with unit conversion | volume; concentration | kg to water | jrc-sa-bref-2024 |
 | `calc_economic_allocation` | residual co-product allocation | share = revenue of named output ÷ total contemporaneous revenue of allocated outputs | mass; price; period | burden share | ec-pef-method-2021 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

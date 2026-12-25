@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口 1,000 kg 合格线材净重，不含线盘、线轴和包装质量 |
 | How well | 符合声明产品规范中的成分或纯度、尺寸及公差、状态、表面状况，以及适用的电气和力学性能 |
 | How long or cycle | 声明报告期内的生产；不包括使用阶段服务 |
-| reference_flow_link | `finishing_inspection_and_packaging` 的工厂门口输出 |
+| reference_flow_link | `conforming_copper_wire_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 铜线材 `4f197beb-7b3b-11dd-ad8b-0800200c9a66` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 铜或铜合金牌号及所依据规范；纯度或成分；标称线径或截面积及公差；圆形或异形；单线或绞合前状态；声明的材料状态（硬态 / 中间状态 / 退火态 / 软态）；裸线表面及任何金属处理；线杆来源及生产路线；提出主张时的原生与再生含量口径；生产地域和参考期；有规定时声明的电导率或电阻率及力学性能口径 |
 
 构建前景数据包时，每项必需限定信息都应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`finishing_inspection_and_packaging` 的工厂门口输出
 
 ## 4. 计量与单位规则
 
@@ -102,12 +104,14 @@ sync_with: pcr.en-US.md
 
 记录跨越前景边界的含金属线杆总量。在确认与声明牌号、路线、尺寸和定量参考相匹配的身份之前，不指定默认 UUID。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Copper or copper-alloy wire rod
 - 流属性/单位：Mass / kg
 - 数量规则：按声明金属质量口径实测线杆总投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rod_input_records`
@@ -117,12 +121,14 @@ sync_with: pcr.en-US.md
 
 仅在声明路线实际消耗时记录清洗、除鳞或酸洗药剂，并按物质或配方分开。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Surface-preparation chemical by substance or formulation
 - 流属性/单位：Mass / kg
 - 数量规则：根据领用、库存、退回和处置记录计算净消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_preparation_records`
@@ -132,12 +138,14 @@ sync_with: pcr.en-US.md
 
 记录清洗、漂洗或酸洗使用的新水或外供工艺水，并区分循环总量与净取水量。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Process water
 - 流属性/单位：Volume / m3
 - 数量规则：实测或平衡计算的净取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_preparation_records`
@@ -155,13 +163,15 @@ sync_with: pcr.en-US.md
 
 记录经任何表面准备后转移到第一道拉丝的金属质量。
 
+原始记录基准　过程参考。
+
 - 选定流：Prepared copper or copper-alloy wire rod
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或根据线杆投入和准备损失计算质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：过程参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stage_mass_balance_records`
 - 来源：`asm-copper-wire-cable-1998`
@@ -172,12 +182,14 @@ sync_with: pcr.en-US.md
 
 按处理去向记录收集的氧化物、氧化皮、污泥和含铜清洗残渣。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Copper-bearing preparation residue
 - 流属性/单位：Mass / kg
 - 数量规则：实测收集废物质量，水分口径有实质影响时予以声明
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery_records`
@@ -187,12 +199,14 @@ sync_with: pcr.en-US.md
 
 清洗或酸洗槽液和漂洗水排放或送处理时予以记录。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Spent preparation bath or rinse
 - 流属性/单位：Mass / kg
 - 数量规则：实测或平衡计算送场内或场外处理的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery_records`
@@ -210,13 +224,15 @@ sync_with: pcr.en-US.md
 
 记录进入所表示拉丝序列的含铜转移量。
 
+原始记录基准　过程参考。
+
 - 选定流：Prepared copper or copper-alloy rod or prior-pass wire
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或计算阶段平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：过程参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stage_mass_balance_records`
 - 来源：`asm-copper-wire-cable-1998`
@@ -225,12 +241,14 @@ sync_with: pcr.en-US.md
 
 纳入计量边界所表示的大拉、中拉和细拉、卷筒、泵、冷却、过滤及产线辅机。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Electricity supplied to drawing
 - 流属性/单位：Energy / kWh
 - 数量规则：分表用电或依据文件从公表分配的用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drawing_energy_records`
@@ -240,12 +258,14 @@ sync_with: pcr.en-US.md
 
 分别记录各润滑剂、乳化液浓缩物、添加剂和补加组分；不得把循环槽液装载量计为消耗物料。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Drawing lubricant or emulsion component
 - 流属性/单位：Mass / kg
 - 数量规则：根据领用、库存、回收和处置记录计算净消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drawing_auxiliary_records`
@@ -255,12 +275,14 @@ sync_with: pcr.en-US.md
 
 记录拉丝冷却、乳化液配制和清洗的补加水及排水，不计闭路循环量。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Process water
 - 流属性/单位：Volume / m3
 - 数量规则：实测或平衡计算的净取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drawing_auxiliary_records`
@@ -278,13 +300,15 @@ sync_with: pcr.en-US.md
 
 记录在条件性退火或整理之前离开所表示拉丝序列的线材。
 
+原始记录基准　过程参考。
+
 - 选定流：Drawn copper or copper-alloy wire
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或计算阶段平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：过程参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stage_mass_balance_records`
 - 来源：`astm-b1-2018`; `bechem-wire-drawing`
@@ -295,12 +319,14 @@ sync_with: pcr.en-US.md
 
 记录断线、端头、开机线及其他含铜拉丝废料，并区分内部回用和场外回收。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Copper-bearing drawing scrap
 - 流属性/单位：Mass / kg
 - 数量规则：按去向和内部回用状态实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery_records`
@@ -310,12 +336,14 @@ sync_with: pcr.en-US.md
 
 按场内或场外处理路线记录废拉丝液、过滤残渣和废水。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Spent drawing fluid and wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：实测或平衡计算离开拉丝循环送处理的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery_records`
@@ -333,13 +361,15 @@ sync_with: pcr.en-US.md
 
 记录进入批式、连续、阻抗、感应或其他声明退火设备的线材质量。
 
+原始记录基准　过程参考。
+
 - 选定流：Hard-drawn copper or copper-alloy wire
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或计算阶段平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：过程参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stage_mass_balance_records`
 - 来源：`astm-b3-2024`; `aoyama-copper-wire-annealing-1989`
@@ -348,12 +378,14 @@ sync_with: pcr.en-US.md
 
 记录加热、传动、保护气设备、冷却、干燥和纳入辅机的用电。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Electricity supplied to annealing
 - 流属性/单位：Energy / kWh
 - 数量规则：分表用电或依据文件从公表分配的用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_annealing_energy_records`
@@ -363,12 +395,14 @@ sync_with: pcr.en-US.md
 
 使用时把直接燃料、保护气体、冷却或退火液和补加水分别记录。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Annealing fuel or process auxiliary by substance
 - 流属性/单位：Mass or energy / kg or MJ
 - 数量规则：按燃料、气体、液体或水类型实测净消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_annealing_auxiliary_records`
@@ -386,13 +420,15 @@ sync_with: pcr.en-US.md
 
 记录从退火转移至整理的线材，并声明达到的状态和表面状态。
 
+原始记录基准　过程参考。
+
 - 选定流：Annealed copper or copper-alloy wire
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或计算阶段平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：过程参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stage_mass_balance_records`
 - 来源：`astm-b3-2024`; `aoyama-copper-wire-annealing-1989`
@@ -403,12 +439,14 @@ sync_with: pcr.en-US.md
 
 按材料和去向分别记录退火不合格品、铜废料、废液和废水。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Annealing scrap or spent fluid by material
 - 流属性/单位：Mass / kg
 - 数量规则：按材料、处理去向和内部回用状态实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery_records`
@@ -426,13 +464,15 @@ sync_with: pcr.en-US.md
 
 记录进入清洁、干燥、尺寸及性能检验、收线和包装的线材质量。
 
+原始记录基准　过程参考。
+
 - 选定流：Drawn or annealed copper or copper-alloy wire
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或计算阶段平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：过程参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_stage_mass_balance_records`
 - 来源：`astm-b1-2018`; `astm-b3-2024`; `astm-b250-2026`
@@ -441,12 +481,14 @@ sync_with: pcr.en-US.md
 
 线盘、线轴、卷芯、衬垫、包材、托盘和其他包装应与参考产品质量分开记录。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Packaging material by material and item type
 - 流属性/单位：Mass / kg
 - 数量规则：实测或采购记录中供给合格产品的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -464,12 +506,14 @@ sync_with: pcr.en-US.md
 
 这是参考产品。仅记录符合声明牌号、尺寸、状态、表面状态和质量规范的非绝缘单线。
 
+产出计量　实测合格产品净重，不含线盘、线轴、托盘和包装。原始记录基准　1,000 kg 合格铜线输出。
+
 - 选定流：铜线材 `4f197beb-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass / kg
-- 数量规则：实测合格产品净重，不含线盘、线轴、托盘和包装
+- 数量规则：1000 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_output_and_quality_records`
@@ -481,12 +525,14 @@ sync_with: pcr.en-US.md
 
 不合格线材和端头应与合格输出分开记录，并区分返工、内部回用和场外回收。
 
+原始记录基准　每 1,000 kg 合格铜线输出。
+
 - 选定流：Off-specification copper wire and end cuts
 - 流属性/单位：Mass / kg
 - 数量规则：按处置方式实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格铜线输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery_records`
@@ -512,15 +558,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rod_input_records` | rod_receipt_and_preparation | Copper or copper-alloy wire rod | 收货或内部转移记录 | 批号；供应商或来源；牌号；成分或纯度；直径；质量；日期；提出主张时的原生/再生含量口径 | 校准秤或地磅，并与库存核对 | kg | 每批或每次转移 | 完整报告期 | 所有被表示的线材生产场址 | 汇总匹配批次；保留牌号和路线分层；按合格输出归一化 | 秤校准；批次证书；供应商声明；库存核对 |
-| `cp_surface_preparation_records` | rod_receipt_and_preparation | Surface-preparation chemicals and water | 化学品领用、槽液和仪表记录 | 物质；相关时的浓度；期初库存；收料；期末库存；回收；处置；取水；批次或产线 | 库存平衡和校准仪表 | kg; m3 | 每批并每月核对 | 完整报告期 | 每条被表示的准备产线 | 计算净消耗；区分循环、补加和排放 | 库存核对；仪表校准；槽液日志；废物联单 |
-| `cp_drawing_energy_records` | wire_drawing | Drawing electricity | 电表和生产日志 | 仪表编号；起止读数；产线；设备状态；运行时间；线材质量；产品族 | 产线分表或有文件的公表分配 | kWh | 连续或每班 | 完整报告期，含有代表性的运行状态 | 每条被表示的拉丝产线 | 扣除排除负荷；按产品分层汇总；按合格输出归一化 | 仪表校准；电费账单核对；分配工作表 |
-| `cp_drawing_auxiliary_records` | wire_drawing | Drawing lubricant, emulsion, and process water | 领用、库存、槽液和水表记录 | 配方；浓缩物；添加剂；期初库存；收料；期末库存；回收量；处置；取水 | 库存平衡、采购/领用记录和仪表 | kg; m3 | 每次领用或每批并每月核对 | 完整报告期 | 每条被表示的拉丝产线 | 报告净消耗；排除循环装载量；按合格输出归一化 | 库存核对；配方资料；仪表校准；处理记录 |
-| `cp_annealing_energy_records` | annealing | Annealing electricity and fuel | 仪表、燃料和生产日志 | 设备；批次或运行；电量；燃料量；热值；运行时间；线材质量；状态 | 设备分表、燃料表或有文件的公表分配 | kWh; MJ | 每批或连续运行 | 完整报告期，含开机和正常运行 | 每台被表示的退火设备 | 按退火路线和状态汇总；按合格输出归一化 | 仪表校准；燃料发票；热值来源；分配工作表 |
-| `cp_annealing_auxiliary_records` | annealing | Protective gas, fluid, and water | 领用、库存、流量计和处理记录 | 物质；数量；期初期末库存；回收；排放；批次或运行 | 库存平衡和校准流量计 | kg; m3 | 每批或每班并每月核对 | 完整报告期 | 每台被表示的退火设备 | 按物质报告净消耗和排放；按合格输出归一化 | 库存核对；仪表校准；处理记录 |
-| `cp_stage_mass_balance_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Interstage copper-bearing transfers | 生产、盘卷、线轴和秤量记录 | 批号或卷号；投入质量；输出质量；断线；端头；不合格品；内部回用；外运废料；日期 | 校准秤和生产追踪 | kg | 每批、每卷或每炉 | 完整报告期 | 所有被表示的前景阶段 | 核对各阶段和总金属平衡；保留返工和内部回用回路 | 秤校准；批次谱系；生产核对 |
-| `cp_waste_and_recovery_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Copper scrap, residues, spent fluid, and wastewater | 废物、回收和处理记录 | 材料；质量；相关时的水分口径；成分；内部回用；返工；承运方；去向；处理 | 校准秤、槽罐平衡、联单和内部回用台账 | kg | 每次转移并每月核对 | 完整报告期 | 所有被表示的前景阶段和场内处理 | 按材料和去向汇总；不得以内部回用冲减外运废物 | 秤校准；联单；处理发票；内部回用核对 |
-| `cp_packaging_records` | finishing_inspection_and_packaging | Packaging materials | 物料清单、领用和采购记录 | 材料；物品类型；单件质量；数量；复用状态；产品批次 | 实测单件质量或供应商规范，并与领用核对 | kg | 每产品批次并每月核对 | 完整报告期 | 被表示的包装作业 | 按材料汇总包装；不计入参考产品质量 | 物料清单；供应商规范；领用核对 |
+| `cp_rod_input_records` | rod_receipt_and_preparation | Copper or copper-alloy wire rod | 收货或内部转移记录 | 批号；供应商或来源；牌号；成分或纯度；直径；质量；日期；提出主张时的原生/再生含量口径 | 校准秤或地磅，并与库存核对。汇总匹配批次；保留牌号和路线分层；按合格输出归一化 | kg | 每批或每次转移 | 完整报告期 | 所有被表示的线材生产场址 | 每 1000 kg 参考流 | 秤校准；批次证书；供应商声明；库存核对 |
+| `cp_surface_preparation_records` | rod_receipt_and_preparation | Surface-preparation chemicals and water | 化学品领用、槽液和仪表记录 | 物质；相关时的浓度；期初库存；收料；期末库存；回收；处置；取水；批次或产线 | 库存平衡和校准仪表。计算净消耗；区分循环、补加和排放 | kg; m3 | 每批并每月核对 | 完整报告期 | 每条被表示的准备产线 | 每 1000 kg 参考流 | 库存核对；仪表校准；槽液日志；废物联单 |
+| `cp_drawing_energy_records` | wire_drawing | Drawing electricity | 电表和生产日志 | 仪表编号；起止读数；产线；设备状态；运行时间；线材质量；产品族 | 产线分表或有文件的公表分配。扣除排除负荷；按产品分层汇总；按合格输出归一化 | kWh | 连续或每班 | 完整报告期，含有代表性的运行状态 | 每条被表示的拉丝产线 | 每 1000 kg 参考流 | 仪表校准；电费账单核对；分配工作表 |
+| `cp_drawing_auxiliary_records` | wire_drawing | Drawing lubricant, emulsion, and process water | 领用、库存、槽液和水表记录 | 配方；浓缩物；添加剂；期初库存；收料；期末库存；回收量；处置；取水 | 库存平衡、采购/领用记录和仪表。报告净消耗；排除循环装载量；按合格输出归一化 | kg; m3 | 每次领用或每批并每月核对 | 完整报告期 | 每条被表示的拉丝产线 | 每 1000 kg 参考流 | 库存核对；配方资料；仪表校准；处理记录 |
+| `cp_annealing_energy_records` | annealing | Annealing electricity and fuel | 仪表、燃料和生产日志 | 设备；批次或运行；电量；燃料量；热值；运行时间；线材质量；状态 | 设备分表、燃料表或有文件的公表分配。按退火路线和状态汇总；按合格输出归一化 | kWh; MJ | 每批或连续运行 | 完整报告期，含开机和正常运行 | 每台被表示的退火设备 | 每 1000 kg 参考流 | 仪表校准；燃料发票；热值来源；分配工作表 |
+| `cp_annealing_auxiliary_records` | annealing | Protective gas, fluid, and water | 领用、库存、流量计和处理记录 | 物质；数量；期初期末库存；回收；排放；批次或运行 | 库存平衡和校准流量计。按物质报告净消耗和排放；按合格输出归一化 | kg; m3 | 每批或每班并每月核对 | 完整报告期 | 每台被表示的退火设备 | 每 1000 kg 参考流 | 库存核对；仪表校准；处理记录 |
+| `cp_stage_mass_balance_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Interstage copper-bearing transfers | 生产、盘卷、线轴和秤量记录 | 批号或卷号；投入质量；输出质量；断线；端头；不合格品；内部回用；外运废料；日期 | 校准秤和生产追踪。核对各阶段和总金属平衡；保留返工和内部回用回路 | kg | 每批、每卷或每炉 | 完整报告期 | 所有被表示的前景阶段 | 每 1000 kg 参考流 | 秤校准；批次谱系；生产核对 |
+| `cp_waste_and_recovery_records` | rod_receipt_and_preparation; wire_drawing; annealing; finishing_inspection_and_packaging | Copper scrap, residues, spent fluid, and wastewater | 废物、回收和处理记录 | 材料；质量；相关时的水分口径；成分；内部回用；返工；承运方；去向；处理 | 校准秤、槽罐平衡、联单和内部回用台账。按材料和去向汇总；不得以内部回用冲减外运废物 | kg | 每次转移并每月核对 | 完整报告期 | 所有被表示的前景阶段和场内处理 | 每 1000 kg 参考流 | 秤校准；联单；处理发票；内部回用核对 |
+| `cp_packaging_records` | finishing_inspection_and_packaging | Packaging materials | 物料清单、领用和采购记录 | 材料；物品类型；单件质量；数量；复用状态；产品批次 | 实测单件质量或供应商规范，并与领用核对。按材料汇总包装；不计入参考产品质量 | kg | 每产品批次并每月核对 | 完整报告期 | 被表示的包装作业 | 每 1000 kg 参考流 | 物料清单；供应商规范；领用核对 |
 | `cp_final_output_and_quality_records` | finishing_inspection_and_packaging | Conforming copper wire | 最终秤量、试验和放行记录 | 批号或卷号；线材净重；牌号；成分或纯度证据；线径或面积；公差；形状；状态；表面状态；有规定时的电导率或电阻率；有规定时的力学试验；处置 | 校准秤和适用产品试验方法 | kg | 每个放行批次或卷 | 完整报告期 | 所有被表示的产品族和场址 | 仅汇总匹配声明限定信息的合格放行质量；保留分层 | 秤及试验设备校准；分析证书；放行记录 |
 
 ### 计算规则
@@ -533,6 +579,7 @@ sync_with: pcr.en-US.md
 | `calculate_net_auxiliary_use` | 循环润滑剂、乳化液、槽液、气体和水系统 | 净用量 = 期初库存 + 收料 - 期末库存 - 转出的回收量；排放单独报告并记录平衡边界 | `cp_surface_preparation_records`; `cp_drawing_auxiliary_records`; `cp_annealing_auxiliary_records` | 净辅料投入和单独报告的排放 | `bechem-wire-drawing` |
 | `allocate_shared_energy` | 共用能源仪表 | 分配能源 = 公表净能源 × 产品分层的有文件物理驱动量 / 同一计量期驱动量总和 | `cp_drawing_energy_records`; `cp_annealing_energy_records` | 按产品分层分配的 kWh 或 MJ | `iso-14044-2006` |
 | `separate_internal_copper_return` | 内部铜废料回路 | 内部回用质量及相关场内再加工仅记录一次；从外部废物和外部原料总量中排除同一质量 | `cp_stage_mass_balance_records`; `cp_waste_and_recovery_records` | 内部回路披露和无重复计算的清单 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

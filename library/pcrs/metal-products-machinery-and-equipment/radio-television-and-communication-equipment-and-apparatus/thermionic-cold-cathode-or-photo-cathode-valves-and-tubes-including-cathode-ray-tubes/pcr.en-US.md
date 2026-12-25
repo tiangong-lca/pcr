@@ -32,7 +32,7 @@ This PCR governs foreground data production for finished electron valves and tub
 | How much | Declared unit: 1 kg of accepted finished tubes of one model; record item count and mean net mass |
 | How well | Meet declared manufacturer acceptance tests, electrical ratings and model-specific response requirements |
 | How long or cycle | One manufacturing campaign; service life is a disclosed product qualifier, not included operational energy |
-| reference_flow_link | finished_tube |
+| reference_flow_link | `finished_tube` |
 
 | Field | Value |
 | --- | --- |
@@ -94,10 +94,10 @@ Include only water-only final rinsing actually performed; meter fresh water, not
 
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_rinse`
@@ -113,10 +113,10 @@ Include when rinsing discharges a liquid waste stream; record mass, composition 
 
 - Selected flow: Wastewater from cleaning `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_rinse`
@@ -134,10 +134,10 @@ Measure net assemblies consumed including those later rejected; link the exact u
 
 - Selected flow: Assembled electronic valve or tube, unsealed `5a46a125-0b34-4e90-b714-2e46bb5c1257`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_lot`
@@ -149,10 +149,10 @@ inclusion_condition: frit sealing occurs and frit is not already in the assembly
 
 - Selected flow: Lead-containing glass sealing frit
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_lot`
@@ -164,10 +164,10 @@ inclusion_condition: this purchased getter is installed in the foreground and is
 
 - Selected flow: BaAl4/Ni evaporable getter device
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_lot`
@@ -179,10 +179,10 @@ Meter sealing, bakeout, dry pumping, activation, ageing and acceptance tests, in
 
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_energy`
@@ -193,14 +193,14 @@ Meter sealing, bakeout, dry pumping, activation, ageing and acceptance tests, in
 
 ###### Thermionic, cold cathode or photo-cathode valves and tubes (including cathode ray tubes) (`finished_tube`)
 
-Weigh accepted sealed tubes without transport packaging; reconcile item count and acceptance logs.
+Weigh accepted sealed tubes without transport packaging; reconcile item count and acceptance logs. Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
 
 - Selected flow: Thermionic, cold cathode or photo-cathode valves and tubes (including cathode ray tubes) `ac3173f5-f70e-4122-a541-ac35b54330cc`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` (unit group `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_lot`
@@ -213,10 +213,10 @@ Record intact rejected tubes transferred out for treatment or recovery, with env
 
 - Selected flow: Rejected sealed electron tube
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_lot`
@@ -234,10 +234,10 @@ Include only when this box is used; weigh net box consumption per dispatched acc
 
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect campaign quantity under the linked protocol; normalize by accepted net tube mass in the same campaign.
+- Amount rule: Campaign quantity recorded under the linked protocol / accepted net tube mass (kg) in the same campaign.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net finished tube mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_pack`
@@ -255,10 +255,10 @@ Include only when this box is used; weigh net box consumption per dispatched acc
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_rinse | rinse | rinse_water; rinse_wastewater | water_meter; waste_transfer | time; inlet/outlet mass; temperature; density; composition; destination | calibrated meters and weighing; sampling; transfer tickets | kg | each batch | complete representative campaign with start/end dates | declared site and equipment | sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | calibration; original logs; supporting tickets |
-| cp_lot | finish | unsealed_assembly; sealing_frit; getter_device; finished_tube; rejected_tube | batch_record | batch; model; count; net mass; issues and stocks; test results; waste destination | weighing; stores reconciliation; test logs | kg | each batch | complete representative campaign with start/end dates | declared site and equipment | sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | calibration; original logs; supporting tickets |
-| cp_energy | finish | electricity | meter_record | equipment; timestamps; kWh; batch; occupancy; standby; allocation share | submeter readings; measured power and time for shared equipment | kWh | each batch | complete representative campaign with start/end dates | declared site and equipment | sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | calibration; original logs; supporting tickets |
-| cp_pack | pack | corrugated_box | stores_record | box grade; count; unit mass; dispatch batch; stock changes | weighing and dispatch reconciliation | kg | each batch | complete representative campaign with start/end dates | declared site and equipment | sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | calibration; original logs; supporting tickets |
+| cp_rinse | rinse | rinse_water; rinse_wastewater | water_meter; waste_transfer | time; inlet/outlet mass; temperature; density; composition; destination | calibrated meters and weighing; sampling; transfer tickets. sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | kg | each batch | complete representative campaign with start/end dates | declared site and equipment | per 1 kg reference flow | calibration; original logs; supporting tickets |
+| cp_lot | finish | unsealed_assembly; sealing_frit; getter_device; finished_tube; rejected_tube | batch_record | batch; model; count; net mass; issues and stocks; test results; waste destination | weighing; stores reconciliation; test logs. sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | kg | each batch | complete representative campaign with start/end dates | declared site and equipment | per 1 kg reference flow | calibration; original logs; supporting tickets |
+| cp_energy | finish | electricity | meter_record | equipment; timestamps; kWh; batch; occupancy; standby; allocation share | submeter readings; measured power and time for shared equipment. sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | kWh | each batch | complete representative campaign with start/end dates | declared site and equipment | per 1 kg reference flow | calibration; original logs; supporting tickets |
+| cp_pack | pack | corrugated_box | stores_record | box grade; count; unit mass; dispatch batch; stock changes | weighing and dispatch reconciliation. sum actual quantities then divide by same-campaign accepted net mass; document absent operations as not applicable | kg | each batch | complete representative campaign with start/end dates | declared site and equipment | per 1 kg reference flow | calibration; original logs; supporting tickets |
 
 ### Calculation Rules
 

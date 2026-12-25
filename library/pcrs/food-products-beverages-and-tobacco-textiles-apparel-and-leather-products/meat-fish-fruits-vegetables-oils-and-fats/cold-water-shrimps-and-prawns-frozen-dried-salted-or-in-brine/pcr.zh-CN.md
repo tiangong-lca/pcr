@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 虾产品净质量 |
 | How well | 符合声明的市场规格和保藏路线，产品形态及食品安全控制已记录 |
 | How long or cycle | 一个生产批次至工厂门放行；披露货架期但不给予使用时长信用 |
-| reference_flow_link | `pack_store` 的包装产品输出净质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 产品净质量，不包括包装、冻结镀冰和游离盐水或沥液 |
+| 参考数量 | 1 |
 | 参考产品流 | 冷水虾和对虾，冷冻的、干的、盐腌的或盐水的 `49df5af0-c626-4914-acf6-3ed9640172e9` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 保藏路线（冷冻、干制、盐腌、盐水保藏中恰好一种）；物种或商业名称；生制/部分熟制/熟制状态；去壳/带壳及带头/去头形态；冷冻产品的镀冰与否及去镀冰基准；盐腌/盐水产品的盐或盐水配方；干制产品的干燥终点或水分规格；净质量方法；储存温度和时长；生产的地理和时间范围 |
 
 构建前景数据包时，必须在元数据、过程说明、参考流备注、产品说明或等效字段中声明所有必需限定信息。缺失限定信息时，参考流不完整。
+
+产品及交付条件　`pack_store` 的包装产品输出净质量
+
+计量口径　1 kg 产品净质量，不包括包装、冻结镀冰和游离盐水或沥液
 
 ## 4. 计量与单位规则
 
@@ -94,13 +98,15 @@ sync_with: pcr.en-US.md
 
 该产品输入在加工厂接收时跨越前景边界，并建立批次身份和质量。
 
+原始记录基准　每 kg 预处理虾输出。
+
 - 选定流：原料冷水虾或对虾（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：按批次和产品形态称量接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_preparation`
 - 来源：`codex-cxc-52-2003`
@@ -109,13 +115,15 @@ sync_with: pcr.en-US.md
 
 记录为接触、清洗、冷却或支持该批次而跨越边界的水和冰。
 
+原始记录基准　每 kg 预处理虾输出。
+
 - 选定流：饮用品质工艺水和/或清洁冰（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：计量或通过采购平衡获得与批次接触或为其服务的水和冰
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_preparation`
 - 来源：`codex-cxc-52-2003`; `codex-cxs-92-1981`
@@ -132,13 +140,15 @@ sync_with: pcr.en-US.md
 
 记录可归属于实际预处理操作的电力和热能。
 
+原始记录基准　每 kg 预处理虾输出。
+
 - 选定流：电力和/或热能，分开记录（UUID 待审）
 - 流属性/单位：Energy / kWh 电力和 MJ 热能
 - 数量规则：用于预处理及已声明熟制/冷却的计量、发票或设备运行时间推导能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_preparation`
 
@@ -154,13 +164,15 @@ sync_with: pcr.en-US.md
 
 该中间产品将实测预处理质量转移到声明的保藏路线。
 
+原始记录基准　本过程定量参考。
+
 - 选定流：预处理冷水虾中间产品（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：转入保藏过程的称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：本过程定量参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_preparation`
 
@@ -170,13 +182,15 @@ sync_with: pcr.en-US.md
 
 按组成和实际经济或废物去向记录分离固体。
 
+原始记录基准　每 kg 预处理虾输出。
+
 - 选定流：按实际去向分列的虾头、虾壳、剔除虾及其他分离固体（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：称量或质量平衡各种实质不同的残余物，并记录销售、回收、处理或处置
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_preparation`
 
@@ -184,13 +198,15 @@ sync_with: pcr.en-US.md
 
 记录流向场内或外部处理的液体排放、实测数量和去向。
 
+原始记录基准　每 kg 预处理虾输出。
+
 - 选定流：按处理路线分列的工艺废水（UUID 待审）
 - 流属性/单位：Mass 或 volume / kg 或 m3
 - 数量规则：计量排放或用水平衡，并保留处理去向和相关负荷数据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_and_preparation`
 
@@ -206,13 +222,15 @@ sync_with: pcr.en-US.md
 
 该输入是从预处理进入所选保藏路线的实测连接。
 
+原始记录基准　每 kg 保藏虾输出。
+
 - 选定流：预处理冷水虾中间产品（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：来自 `receive_prepare` 的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 保藏虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_route`
 
@@ -220,13 +238,15 @@ sync_with: pcr.en-US.md
 
 仅记录声明路线使用的电力和热量，并将能源载体分开。
 
+原始记录基准　每 kg 保藏虾输出。
+
 - 选定流：声明路线使用的电力、燃料、蒸汽或热量，作为独立流记录（UUID 待审）
 - 流属性/单位：Energy / kWh 电力和 MJ 热能
 - 数量规则：冷冻、干燥、盐水配制、泵送、加热、冷却及本过程内路线特定储存的计量或设备运行时间推导能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 保藏虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_route`
 - 数量范围：路线能源的暂定 QA 筛查
@@ -242,13 +262,15 @@ sync_with: pcr.en-US.md
 
 记录实际进入声明保藏操作的每种材料，并核算再循环和排放。
 
+原始记录基准　每 kg 保藏虾输出。
+
 - 选定流：水、冰、食品级盐和其他已声明盐水配料，分开记录（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：仅记录声明路线实际使用的材料；区分保留材料、再循环、排放和废弃
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 保藏虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_route`
 - 来源：`codex-cxc-52-2003`; `codex-cxs-92-1981`
@@ -273,13 +295,15 @@ sync_with: pcr.en-US.md
 
 该输出将路线特定的保藏质量从已验证终点转移到最终包装。
 
+原始记录基准　本过程定量参考。
+
 - 选定流：与声明路线匹配的冷冻、干制、盐腌或盐水冷水虾中间产品（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：路线终点后、最终包装前称量输出；镀冰或游离盐水单独记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：本过程定量参考
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_route`
 - 来源：`codex-cxc-52-2003`; `codex-cxs-92-1981`
@@ -290,13 +314,15 @@ sync_with: pcr.en-US.md
 
 记录路线特定液体废物及其处理去向，不混合不兼容的排放类型。
 
+原始记录基准　每 kg 保藏虾输出。
+
 - 选定流：按实际路线分列的废水、解冻/冷却水、废盐水或清洗排放（UUID 待审）
 - 流属性/单位：Mass 或 volume / kg 或 m3
 - 数量规则：计量或平衡数量并记录处理路线；当具实质影响时表征盐或相关负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 保藏虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_route`
 
@@ -304,13 +330,15 @@ sync_with: pcr.en-US.md
 
 按实际回收或处理去向记录离开保藏过程的固体和产品损失。
 
+原始记录基准　每 kg 保藏虾输出。
+
 - 选定流：按去向分列的路线特定剔除物、碎屑、破损或其他产品损失（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：称量或质量平衡残余物，并记录去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 保藏虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_route`
 
@@ -320,13 +348,15 @@ sync_with: pcr.en-US.md
 
 当使用制冷时，记录可归属于保藏设备的各种制冷剂对空气的损失。
 
+原始记录基准　每 kg 保藏虾输出。
+
 - 选定流：释放到空气的制冷剂种类（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：按设备负荷和批次分配到各种类的年度充注量或泄漏记录；只有记录了无制冷路线或验证无损失时才可记录零
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 保藏虾输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preservation_route`
 
@@ -345,7 +375,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 `preserve_route` 的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_storage`
@@ -359,7 +389,7 @@ sync_with: pcr.en-US.md
 - 数量规则：物料清单或采购-生产平衡；除非建模其使用份额，否则不包括可重复使用资产
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_storage`
@@ -376,12 +406,14 @@ sync_with: pcr.en-US.md
 
 记录包装和场内储存电力，并按负载和时长分配共享储存。
 
+原始记录基准　每 kg 净质量参考产品。
+
 - 选定流：包装及路线适用的冷藏、干燥或常温储存电力（UUID 待审）
 - 流属性/单位：Energy / kWh
 - 数量规则：计量电力，按设备负荷、储存容积或质量及记录的储存时长分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_storage`
@@ -398,12 +430,14 @@ sync_with: pcr.en-US.md
 
 该工厂门输出在排除包装和游离液后实现 1 kg 净质量参考流。
 
+产出计量　固定为 1 kg 产品净质量，不包括包装、镀冰和游离盐水/沥液。
+
 - 选定流：冷水虾和对虾，冷冻的、干的、盐腌的或盐水的 `49df5af0-c626-4914-acf6-3ed9640172e9`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定为 1 kg 产品净质量，不包括包装、镀冰和游离盐水/沥液
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份参考（`identity_reference`）
 - 采集协议：`cp_packaging_and_storage`
@@ -420,7 +454,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量或通过生产平衡得到数量；食品废物与包装废物分开记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_storage`
@@ -431,12 +465,14 @@ sync_with: pcr.en-US.md
 
 当使用制冷时，记录可归属于场内储存设备的各种制冷剂对空气的损失。
 
+原始记录基准　每 kg 净质量参考产品。
+
 - 选定流：释放到空气的制冷剂种类（UUID 待审）
 - 流属性/单位：Mass / kg
 - 数量规则：按负荷和储存时长分配到种类的充注量或泄漏记录；只有在未使用制冷或验证无损失时才可记录零
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净质量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_storage`
@@ -455,9 +491,9 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_and_preparation` | `receive_prepare` | 批次身份、接收/预处理质量、水、冰、能源、残余物、废水 | 称重单、仪表、发票、批次和卫生记录 | lot_id; species; origin; raw_or_cooked_state; product_form; receipt_temperature; received_mass; prepared_mass; water_mass; ice_mass; electricity; thermal_energy; residue_mass_by_destination; wastewater_quantity | 校准秤和仪表；核对采购与批次日志 | kg; m3; kWh; MJ; degC | 质量和身份逐批记录；仪表/发票期间分配到批次 | 有代表性的运行期，通常为 12 个月，并披露季节性 | 为该产品服务的所有前景生产线和公用工程 | 按过程和路线汇总，共享公用工程按实测驱动因子分配，归一化到预处理输出 | 校准、发票、批次可追溯性、仪表覆盖率、质量平衡闭合 |
-| `cp_preservation_route` | `preserve_route` | 路线材料、能源、控制、输出、损失、废水、制冷剂 | 批次配方、控制日志、仪表、秤、维护和排放记录 | route; input_mass; output_mass; water; ice; salt; brine_ingredients; electricity; fuel_or_heat; time_temperature_or_drying_endpoint; glaze_mass; spent_brine; wastewater; solids; refrigerant_species; refrigerant_recharge | 每批记录实际路线；计量或从已记录的设备运行时间计算；核对材料和制冷剂平衡 | kg; m3; kWh; MJ; degC; h | 路线和质量逐批记录；控制连续或按批记录；制冷剂年度核对 | 有代表性的运行期，通常为 12 个月，按路线分层 | 每条路线和技术生产线；不得跨路线平均 | 只在一条声明路线内汇总；归一化到保藏输出 | 路线日志、校准控制、配方、发票、维护日志、放行记录 |
-| `cp_packaging_and_storage` | `pack_store` | 净质量、镀冰/游离液、包装、能源、时长、剔除物、制冷剂 | 包装称重、BOM、仪表、仓库和维护日志 | lot_id; gross_mass; packaging_mass; glaze_or_free_liquid_mass; net_product_mass; packaging_by_material; electricity; storage_temperature; storage_duration; rejects; refrigerant_species; refrigerant_recharge | 用已记录的去镀冰或沥液方法确定净质量；核对包装和仓库能源 | kg; kWh; degC; day | 净质量和 BOM 逐批记录；连续温度记录；能源按发票/仪表期间记录 | 有代表性的运行期，通常为 12 个月 | 放行前使用的所有包装线和场内储存 | 包装和剔除物归一化到净产品；储存能源和泄漏按负载及时长分配 | 秤校准、BOM、去镀冰/沥液方法、温度日志、仪表覆盖率、维护记录 |
+| `cp_receiving_and_preparation` | `receive_prepare` | 批次身份、接收/预处理质量、水、冰、能源、残余物、废水 | 称重单、仪表、发票、批次和卫生记录 | lot_id; species; origin; raw_or_cooked_state; product_form; receipt_temperature; received_mass; prepared_mass; water_mass; ice_mass; electricity; thermal_energy; residue_mass_by_destination; wastewater_quantity | 校准秤和仪表；核对采购与批次日志。按过程和路线汇总，共享公用工程按实测驱动因子分配，归一化到预处理输出 | kg; m3; kWh; MJ; degC | 质量和身份逐批记录；仪表/发票期间分配到批次 | 有代表性的运行期，通常为 12 个月，并披露季节性 | 为该产品服务的所有前景生产线和公用工程 | 每 1 kg 参考流 | 校准、发票、批次可追溯性、仪表覆盖率、质量平衡闭合 |
+| `cp_preservation_route` | `preserve_route` | 路线材料、能源、控制、输出、损失、废水、制冷剂 | 批次配方、控制日志、仪表、秤、维护和排放记录 | route; input_mass; output_mass; water; ice; salt; brine_ingredients; electricity; fuel_or_heat; time_temperature_or_drying_endpoint; glaze_mass; spent_brine; wastewater; solids; refrigerant_species; refrigerant_recharge | 每批记录实际路线；计量或从已记录的设备运行时间计算；核对材料和制冷剂平衡。只在一条声明路线内汇总；归一化到保藏输出 | kg; m3; kWh; MJ; degC; h | 路线和质量逐批记录；控制连续或按批记录；制冷剂年度核对 | 有代表性的运行期，通常为 12 个月，按路线分层 | 每条路线和技术生产线；不得跨路线平均 | 每 1 kg 参考流 | 路线日志、校准控制、配方、发票、维护日志、放行记录 |
+| `cp_packaging_and_storage` | `pack_store` | 净质量、镀冰/游离液、包装、能源、时长、剔除物、制冷剂 | 包装称重、BOM、仪表、仓库和维护日志 | lot_id; gross_mass; packaging_mass; glaze_or_free_liquid_mass; net_product_mass; packaging_by_material; electricity; storage_temperature; storage_duration; rejects; refrigerant_species; refrigerant_recharge | 用已记录的去镀冰或沥液方法确定净质量；核对包装和仓库能源。包装和剔除物归一化到净产品；储存能源和泄漏按负载及时长分配 | kg; kWh; degC; day | 净质量和 BOM 逐批记录；连续温度记录；能源按发票/仪表期间记录 | 有代表性的运行期，通常为 12 个月 | 放行前使用的所有包装线和场内储存 | 每 1 kg 参考流 | 秤校准、BOM、去镀冰/沥液方法、温度日志、仪表覆盖率、维护记录 |
 
 ### 计算规则
 
@@ -467,6 +503,7 @@ sync_with: pcr.en-US.md
 | `calc_process_yield` | `receive_prepare`; `preserve_route` | 产率 = 实测产品输出 / 实测产品输入；按路线和产品形态分别报告 | input_mass; output_mass | process_yield |  |
 | `calc_inventory_normalization` | 所有流 | 归一化数量 = 可归属流数量 / 净质量参考产品 | attributable flow quantity; net_product_mass | amount per 1 kg reference flow | `eu-pef-2021-2279` |
 | `calc_refrigerant_release` | 使用制冷的保藏和储存 | 各种制冷剂释放 = 可归属充注量或核对损失 / 净质量参考产品 | refrigerant_species; recharge_or_loss; allocation_driver; net_product_mass | kg refrigerant per kg reference flow |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -36,7 +36,7 @@ For wax blanks or another unrecorded master substrate, instantiate a separate pr
 | How much | Declared unit: 1 kg net accepted blanks of one design; disclose blank count and usable recording-surface area associated with that mass |
 | How well | Meet the purchaser's documented dimensions, flatness, surface integrity, adhesion and cutting-compatibility specification; no recorded information at dispatch |
 | How long or cycle | One production lot through factory dispatch; disclose supplier storage conditions and shelf-life evidence, with no assumed recording lifetime or replication count |
-| reference_flow_link | `reference_blank` is the sole quantitative reference output of `inspection_pack`; it excludes packaging mass |
+| reference_flow_link | `reference_blank` |
 
 | Field | Value |
 | --- | --- |
@@ -48,6 +48,8 @@ For wax blanks or another unrecorded master substrate, instantiate a separate pr
 | Required qualifiers | Unrecorded state; master-blank function; substrate material and alloy; coating formulation identifier and solids content; blank diameter and thickness; coated sides; usable recording area; net mass per blank; accepted count; surface and cutting acceptance specification; storage requirements; manufacturing geography and technology; reporting period; supplier starting condition; included packaging; foreground and upstream boundaries |
 
 These qualifiers must be recorded in the foreground package. The declared mass unit is not a claim that equal masses of different blank designs deliver equivalent recording service. Downstream recording duration and replication yield require separate functional-unit modelling.
+
+Product and gate — `reference_blank` is the sole quantitative reference output of `inspection_pack`; it excludes packaging mass
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record purchased prepared discs by actual alloy, geometry and surface state; ups
 - Amount rule: Net substrate mass issued minus returns, including substrates ultimately rejected, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_materials`
@@ -119,7 +121,7 @@ This is one supplied coating formulation, with recipe identifier, solids fractio
 - Amount rule: Net liquid lacquer consumption corrected for stock changes and returns, divided by M_accept; retain dry-solids mass separately.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_materials`
@@ -134,7 +136,7 @@ inclusion_condition: on-site aqueous substrate washing, rinsing or dilution occu
 - Amount rule: Metered supplied water mass, with measured density if converted from volume, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_utilities`
@@ -149,7 +151,7 @@ inclusion_condition: a documented NaOH substrate-cleaning bath is used. Record a
 - Amount rule: NaOH solution issued times measured NaOH mass fraction, corrected for returns, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_materials`
@@ -164,7 +166,7 @@ Include preparation, application, electrical drying and ventilation; retain actu
 - Amount rule: Attributable measured kWh times 3.6, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_utilities`
@@ -179,7 +181,7 @@ inclusion_condition: acetone is separately added as thinner or cleaning solvent.
 - Amount rule: Net separately added acetone solvent mass corrected for stock changes, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
@@ -198,7 +200,7 @@ Internal transfer to inspection with measured substrate-plus-dry-coating mass; d
 - Amount rule: Dry transfer mass divided by M_accept; match coated_blank_in after documented stock changes.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_materials`
@@ -215,7 +217,7 @@ inclusion_condition: spent NaOH substrate-washing liquor leaves the process. Rec
 - Amount rule: Exported spent liquor wet mass adjusted for storage, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_wastes`
@@ -230,7 +232,7 @@ Collect unusable liquid coating separately from wash liquor and dry rejected dis
 - Amount rule: Measured exported liquid lacquer waste mass divided by M_accept; solvent content also enters the species balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_wastes`
@@ -247,7 +249,7 @@ inclusion_condition: acetone is present and released during coating, drying or c
 - Amount rule: Measured or reconciled species-balance acetone release divided by M_accept; record method and uncertainty.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
@@ -268,7 +270,7 @@ Receive the matching internal coated-blank transfer. A purchased coated blank in
 - Amount rule: Received dry blank mass divided by M_accept; reconcile with coated_blank_out.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
@@ -283,7 +285,7 @@ inclusion_condition: a paper sleeve is supplied. Declare paper grade, coating an
 - Amount rule: Issued sleeve mass minus unused returns, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
@@ -298,7 +300,7 @@ inclusion_condition: corrugated board boxes protect the dispatched blanks. Recor
 - Amount rule: Net box consumption mass divided by M_accept, using a documented shipment allocation for shared boxes.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
@@ -313,7 +315,7 @@ Record inspection and packing equipment electricity separately from coating to p
 - Amount rule: Attributable measured kWh times 3.6, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pack_energy`
@@ -327,12 +329,14 @@ Record inspection and packing equipment electricity separately from coating to p
 
 The sole accepted reference output excludes packaging, rejects and blanks with recorded information. Retain acceptance evidence and lot-specific mass-to-count conversion.
 
+Output measurement — M_accept / M_accept = 1 kg per declared unit; M_accept must be measured and positive.
+
 - Selected flow: Unrecorded aluminum-backed nitrocellulose lacquer disc blank
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: M_accept / M_accept = 1 kg per declared unit; M_accept must be measured and positive.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
@@ -349,7 +353,7 @@ Include failed blanks and destructive samples leaving as waste, with coating ret
 - Amount rule: Measured rejected composite disc mass sent to treatment, divided by M_accept.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted unrecorded blank output, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch`
@@ -365,16 +369,18 @@ Include failed blanks and destructive samples leaving as waste, with coating ret
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_coating_materials` | blank_coating | Substrate, lacquer and alkali inputs; coated transfer | Weighing and stock records | lot_id; supplier; substrate_alloy; received_mass; opening_stock; closing_stock; issued_mass; returned_mass; formulation_id; solids_fraction; NaOH_fraction; transfer_mass | Calibrated weighing, stock reconciliation, supplier specification and assay | kg; mass fraction | Every lot and stock closure | All lots in the declared continuous reporting period, including startup and rework | Named coating site and subcontractor handovers | Sum net consumption and transfers separately, then divide by accepted dry output mass | Scale calibration; invoices; formulation and assay records; linked lot tickets |
-| `cp_coating_utilities` | blank_coating | Water and electricity | Meter records | meter_id; timestamps; opening_reading; closing_reading; process_assignment; shared_driver; water_density; water_temperature | Meter deltas; documented physical allocation if shared | kg; m3; kWh | Every shift or metered campaign | Same period as production; include drying and ventilation outside active coating time | Coating, preparation and attributable auxiliary equipment | Net meter delta allocated once; density-based water conversion and exact energy conversion; normalize by accepted output | Calibration; meter diagram; bills; driver reconciliation |
-| `cp_solvent_balance` | blank_coating | Acetone supply and air release | Composition, test and balance records | species; formulation_mass; solvent_fraction; added_solvent_mass; inventory_change; residual_in_product; waste_solvent_mass; recovered_export; destruction_mass; stack_mass; fugitive_mass | Supplier composition plus site assay, stock balance and representative stack/fugitive measurements; log control-system operation | kg/species | Each formulation and campaign; after recipe or control change | Same complete production period | Whole coating and cleaning solvent system including drying and local recovery | Per-species input equals air release plus product retention, wastes, recovery export, destruction and inventory increase; internal recovered reuse cancels | Composition certificate; test method; sampling coverage; residual and recovery records; closure uncertainty |
-| `cp_coating_wastes` | blank_coating | Alkaline wash liquor and liquid lacquer waste | Waste handover records | stream_id; batch; wet_mass; water_fraction; solvent_fraction; pH; destination; carrier; transfer_date | Weigh separately at each transfer; sample stream composition; verify treatment receiver | kg; mass fraction; pH | Each transfer and representative sampling campaign | All transfers and stock changes in the production period | Coating site to named treatment handover | Net exported wet mass per stream, with composition; no combination of spent lacquer and wash liquor | Weighbridge tickets; waste manifests; analytical results; treatment contract |
-| `cp_dispatch` | inspection_pack | Coated transfer, packaging, accepted and rejected blanks | Lot inspection and dispatch records | lot_id; incoming_blank_mass; accepted_count; unit_mass_samples; accepted_mass; reject_mass; stock_change; sleeve_mass; box_mass; surface_test; dimensions; cutting_test; unrecorded_check; storage_conditions | Calibrated weighing and count reconciliation; purchaser-specific inspection; packaging issue and return records | kg; count; mm; m2 | Every lot; sample unit mass and quality under a documented acceptance plan | Same period as coating including rejects and opening/closing stock | Named inspection and packing site | Reconcile transfer to accepted output, rejects and stock; net packaging consumption per accepted output; no averaging of incompatible designs | Test records; sampling plan; scale certificates; dispatch tickets; packaging specifications |
-| `cp_pack_energy` | inspection_pack | Inspection and packing electricity | Meter and equipment records | meter_id; kWh; run_time; standby_time; allocation_driver; lot_id | Submeter or validated equipment study reconciled to facility meter | kWh | Each lot or shift | Same period as accepted output | Inspection and packing equipment | Attribute once, include measured standby, convert to MJ and normalize | Calibration; equipment study; facility reconciliation |
+| `cp_coating_materials` | blank_coating | Substrate, lacquer and alkali inputs; coated transfer | Weighing and stock records | lot_id; supplier; substrate_alloy; received_mass; opening_stock; closing_stock; issued_mass; returned_mass; formulation_id; solids_fraction; NaOH_fraction; transfer_mass | Calibrated weighing, stock reconciliation, supplier specification and assay. Sum net consumption and transfers separately, then divide by accepted dry output mass | kg; mass fraction | Every lot and stock closure | All lots in the declared continuous reporting period, including startup and rework | Named coating site and subcontractor handovers | per 1 kg reference flow | Scale calibration; invoices; formulation and assay records; linked lot tickets |
+| `cp_coating_utilities` | blank_coating | Water and electricity | Meter records | meter_id; timestamps; opening_reading; closing_reading; process_assignment; shared_driver; water_density; water_temperature | Meter deltas; documented physical allocation if shared. Net meter delta allocated once; density-based water conversion and exact energy conversion; normalize by accepted output | kg; m3; kWh | Every shift or metered campaign | Same period as production; include drying and ventilation outside active coating time | Coating, preparation and attributable auxiliary equipment | per 1 kg reference flow | Calibration; meter diagram; bills; driver reconciliation |
+| `cp_solvent_balance` | blank_coating | Acetone supply and air release | Composition, test and balance records | species; formulation_mass; solvent_fraction; added_solvent_mass; inventory_change; residual_in_product; waste_solvent_mass; recovered_export; destruction_mass; stack_mass; fugitive_mass | Supplier composition plus site assay, stock balance and representative stack/fugitive measurements; log control-system operation. Per-species input equals air release plus product retention, wastes, recovery export, destruction and inventory increase; internal recovered reuse cancels | kg/species | Each formulation and campaign; after recipe or control change | Same complete production period | Whole coating and cleaning solvent system including drying and local recovery | per 1 kg reference flow | Composition certificate; test method; sampling coverage; residual and recovery records; closure uncertainty |
+| `cp_coating_wastes` | blank_coating | Alkaline wash liquor and liquid lacquer waste | Waste handover records | stream_id; batch; wet_mass; water_fraction; solvent_fraction; pH; destination; carrier; transfer_date | Weigh separately at each transfer; sample stream composition; verify treatment receiver. Net exported wet mass per stream, with composition; no combination of spent lacquer and wash liquor | kg; mass fraction; pH | Each transfer and representative sampling campaign | All transfers and stock changes in the production period | Coating site to named treatment handover | per 1 kg reference flow | Weighbridge tickets; waste manifests; analytical results; treatment contract |
+| `cp_dispatch` | inspection_pack | Coated transfer, packaging, accepted and rejected blanks | Lot inspection and dispatch records | lot_id; incoming_blank_mass; accepted_count; unit_mass_samples; accepted_mass; reject_mass; stock_change; sleeve_mass; box_mass; surface_test; dimensions; cutting_test; unrecorded_check; storage_conditions | Calibrated weighing and count reconciliation; purchaser-specific inspection; packaging issue and return records. Reconcile transfer to accepted output, rejects and stock; net packaging consumption per accepted output; no averaging of incompatible designs | kg; count; mm; m2 | Every lot; sample unit mass and quality under a documented acceptance plan | Same period as coating including rejects and opening/closing stock | Named inspection and packing site | per 1 kg reference flow | Test records; sampling plan; scale certificates; dispatch tickets; packaging specifications |
+| `cp_pack_energy` | inspection_pack | Inspection and packing electricity | Meter and equipment records | meter_id; kWh; run_time; standby_time; allocation_driver; lot_id | Submeter or validated equipment study reconciled to facility meter. Attribute once, include measured standby, convert to MJ and normalize | kWh | Each lot or shift | Same period as accepted output | Inspection and packing equipment | per 1 kg reference flow | Calibration; equipment study; facility reconciliation |
 
 ### Calculation Rules
 

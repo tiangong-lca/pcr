@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg |
 | How well | 声明氧化铝含量、杂质、粒度规格和水分基准 |
 | How long or cycle | 已声明报告期内的生产，通常为连续 12 个月 |
-| reference_flow_link | 精炼厂门口的可销售氧化铝净产量 |
+| reference_flow_link | `calc_alumina` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 氧化铝（铝的氧化物），人造刚玉除外 `2b64b550-00d6-4210-aa50-7c061511518d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 干质量基准；氧化铝品级和杂质规格；非熔融状态；拜耳法路线；工厂地域；报告期；包装或散装交付状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　精炼厂门口的可销售氧化铝净产量
 
 ## 4. 计量与单位规则
 
@@ -96,12 +98,14 @@ sync_with: pcr.en-US.md
 
 记录进入精炼厂装卸与磨矿的收到态铝土矿。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：铝土矿
 - 流属性/单位：Mass / kg
 - 数量规则：地磅或皮带秤净质量，并修正至已声明水分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rmh_bauxite`
@@ -111,12 +115,14 @@ sync_with: pcr.en-US.md
 
 记录铝土矿装卸与磨矿消耗的计量交流电。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：交流电 `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或按运行记录分配共用电表
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rmh_electricity`
@@ -138,12 +144,14 @@ sync_with: pcr.en-US.md
 
 记录铝土矿装卸与磨矿经控制后排入空气的总颗粒物。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：排入空气的总颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：烟道或无组织源实测；否则采用有文件依据的场址质量平衡或认可排放因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rmh_total_particulate`
@@ -159,12 +167,14 @@ sync_with: pcr.en-US.md
 
 记录跨越本过程边界的工艺补充水，不计内部循环水。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：补充水净计量，扣除有记录的内部循环
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dcp_process_water`
@@ -174,12 +184,14 @@ sync_with: pcr.en-US.md
 
 记录进入母液循环的外购氢氧化钠补充量。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass / kg
 - 数量规则：发票量或罐存变化量，按实测浓度折算为 100% 氢氧化钠当量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dcp_sodium_hydroxide`
@@ -189,12 +201,14 @@ sync_with: pcr.en-US.md
 
 按明确化学组成的质量基准记录精炼用石灰中的氧化钙。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：氧化钙
 - 流属性/单位：Mass / kg
 - 数量规则：交付质量乘以实测氧化钙质量分数，排除水分和惰性成分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dcp_calcium_oxide`
@@ -204,12 +218,14 @@ sync_with: pcr.en-US.md
 
 记录该过程组消耗的交流电。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：交流电 `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或按运行记录分配共用电表
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dcp_electricity`
@@ -219,12 +235,14 @@ sync_with: pcr.en-US.md
 
 记录交付溶出及相关精炼用户的蒸汽，包括外购蒸汽或条件性现场过程供应的蒸汽。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：工业蒸汽 `ea4e839d-d854-4a7a-a362-b4ccb8dc61ff`
 - 流属性/单位：Mass / kg
 - 数量规则：交付蒸汽实测质量，扣除单独计量的凝结水回流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dcp_industrial_steam`
@@ -244,12 +262,14 @@ sync_with: pcr.en-US.md
 
 记录从铝酸钠溶液中分离并转往赤泥管理的赤泥。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：铝土矿消化产生的赤泥 `2d27a130-27dc-48d9-bc6a-c2428bb6907b`
 - 流属性/单位：Mass / kg
 - 数量规则：实测浆体或固体质量，并保留干固体分数和夹带母液基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dcp_red_mud`
@@ -267,12 +287,14 @@ sync_with: pcr.en-US.md
 
 记录焙烧过程直接燃烧的气态天然气。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：按已记录参考条件计量并归属于焙烧的天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_calc_natural_gas`
@@ -282,12 +304,14 @@ sync_with: pcr.en-US.md
 
 记录焙烧、冷却、回收与产品处理消耗的交流电。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：交流电 `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或按运行记录分配共用电表
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_calc_electricity`
@@ -305,12 +329,14 @@ sync_with: pcr.en-US.md
 
 记录从精炼厂发运的合格氧化铝净量，不计内部循环和留在场内的不合格料。
 
+产出计量　精炼厂门口的可销售干质量净量。原始记录基准　1,000 kg 干燥氧化铝输出。
+
 - 选定流：氧化铝（铝的氧化物），人造刚玉除外 `2b64b550-00d6-4210-aa50-7c061511518d`
 - 流属性/单位：Mass / kg
-- 数量规则：精炼厂门口的可销售干质量净量
+- 数量规则：1000 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_calc_alumina`
@@ -324,12 +350,14 @@ sync_with: pcr.en-US.md
 
 记录焙烧燃料燃烧的直接化石源二氧化碳，不计上游电力排放。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量，或根据场址燃料量、组成和氧化基准计算碳平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_calc_fossil_carbon_dioxide`
@@ -339,12 +367,14 @@ sync_with: pcr.en-US.md
 
 记录焙烧与产品处理经控制后排入空气的总颗粒物。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：排入空气的总颗粒物
 - 流属性/单位：Mass / kg
 - 数量规则：烟道实测；否则采用有文件依据的场址质量平衡或认可排放因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_calc_total_particulate`
@@ -360,12 +390,14 @@ sync_with: pcr.en-US.md
 
 记录赤泥管理边界内使用的工艺补充水。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：补充水净计量，排除内部回收水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_process_water`
@@ -375,12 +407,14 @@ sync_with: pcr.en-US.md
 
 记录泵送、浓缩、过滤或其他已声明赤泥作业使用的交流电。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：交流电 `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表电量，或按设备运行记录分配共用电表
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_electricity`
@@ -392,12 +426,14 @@ sync_with: pcr.en-US.md
 
 记录由澄清过程进入本过程的赤泥，并与对应输出保持相同水分和固体基准。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：铝土矿消化产生的赤泥 `2d27a130-27dc-48d9-bc6a-c2428bb6907b`
 - 流属性/单位：Mass / kg
 - 数量规则：与上游赤泥输出核对的转运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_red_mud_input`
@@ -415,12 +451,14 @@ sync_with: pcr.en-US.md
 
 记录离开前景管理过程、转往已声明储存、处理、利用或处置路线的赤泥。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：铝土矿消化产生的赤泥 `2d27a130-27dc-48d9-bc6a-c2428bb6907b`
 - 流属性/单位：Mass / kg
 - 数量规则：实测转运质量，并核对干固体分数、水分、去向与库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_red_mud_output`
@@ -438,12 +476,14 @@ sync_with: pcr.en-US.md
 
 本条件过程适用时，记录设施运行锅炉燃烧的气态天然气。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：按已记录参考条件计量的锅炉天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_natural_gas`
@@ -453,12 +493,14 @@ sync_with: pcr.en-US.md
 
 现场蒸汽生产适用时，记录作为锅炉给水供应的工艺用水净量。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：给水实测量扣除单独计量的凝结水回流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_process_water`
@@ -476,12 +518,14 @@ sync_with: pcr.en-US.md
 
 记录设施运行锅炉交付精炼用户的工业蒸汽。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：工业蒸汽 `ea4e839d-d854-4a7a-a362-b4ccb8dc61ff`
 - 流属性/单位：Mass / kg
 - 数量规则：交付蒸汽实测质量，并保留压力和温度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_industrial_steam`
@@ -495,12 +539,14 @@ sync_with: pcr.en-US.md
 
 本条件过程适用时，记录锅炉天然气燃烧产生的直接化石源二氧化碳。
 
+原始记录基准　每 1,000 kg 干燥氧化铝输出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量，或根据场址燃料量、组成和氧化基准计算碳平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 干燥氧化铝输出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_fossil_carbon_dioxide`
@@ -519,32 +565,34 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rmh_bauxite` | `raw_material_handling` | `rmh_bauxite` | 地磅和水分记录 | 总量；退料；水分；干固体 | 核对收货与皮带秤 | kg | 每次交货及每月 | 报告期 | 精炼厂 | 净质量归一化 | 校准秤；水分化验 |
-| `cp_rmh_electricity` | `raw_material_handling` | `rmh_electricity` | 电表 | kWh；表号；时间 | 分表或分配共用表 | MJ | 每小时或每月 | 报告期 | 过程组 | 汇总、按 3.6 换算并归一化 | 校准与覆盖率 |
-| `cp_rmh_total_particulate` | `raw_material_handling` | `rmh_total_particulate` | 排放记录 | 浓度；气量；时间；控制状态 | 实测或文件化计算 | kg | 测试期及每月运行 | 报告期代表工况 | 排放点 | 汇总控制后排放 | 测试报告；控制设施运行率 |
-| `cp_dcp_process_water` | `digestion_clarification_precipitation` | `dcp_process_water` | 水表 | 体积或质量；密度；循环量 | 补水净计量 | kg | 每日或每月 | 报告期 | 过程组 | 扣循环后归一化 | 校准与水衡算 |
-| `cp_dcp_sodium_hydroxide` | `digestion_clarification_precipitation` | `dcp_sodium_hydroxide` | 罐存和化验 | 溶液质量；浓度；库存 | 物料衡算 | kg | 交货及每月 | 报告期 | 过程组 | 折纯 NaOH | 罐校准与化验 |
-| `cp_dcp_calcium_oxide` | `digestion_clarification_precipitation` | `dcp_calcium_oxide` | 收货和化验 | 交付质量；CaO 分数；库存 | 物料衡算 | kg | 交货及每月 | 报告期 | 过程组 | 折纯 CaO | 秤和证书或化验 |
-| `cp_dcp_electricity` | `digestion_clarification_precipitation` | `dcp_electricity` | 电表 | kWh；表号；时间 | 分表或因果分配 | MJ | 每小时或每月 | 报告期 | 过程组 | 汇总、换算、归一化 | 校准和分配记录 |
-| `cp_dcp_industrial_steam` | `digestion_clarification_precipitation` | `dcp_industrial_steam` | 蒸汽表 | 质量；压力；温度；凝结水 | 交付净蒸汽计量 | kg | 每小时或每月 | 报告期 | 过程组 | 汇总净交付并归一化 | 校准和蒸汽衡算 |
-| `cp_dcp_red_mud` | `digestion_clarification_precipitation` | `dcp_red_mud` | 赤泥计量和化验 | 浆体；固体；水分；母液 | 转运计量和固体衡算 | kg | 每日或每月 | 报告期 | 过程组 | 一致报告所声明湿基或干基 | 计量和固体化验 |
-| `cp_calc_natural_gas` | `calcination_product_handling` | `calc_natural_gas` | 气表 | 体积；温度；压力；组成 | 专用表 | m3 | 每小时或每月 | 报告期 | 焙烧 | 按声明条件汇总并归一化 | 校准和气质 |
-| `cp_calc_electricity` | `calcination_product_handling` | `calc_electricity` | 电表 | kWh；表号；时间 | 分表或因果分配 | MJ | 每小时或每月 | 报告期 | 过程组 | 汇总、换算、归一化 | 校准和分配记录 |
+| `cp_rmh_bauxite` | `raw_material_handling` | `rmh_bauxite` | 地磅和水分记录 | 总量；退料；水分；干固体 | 核对收货与皮带秤。净质量归一化 | kg | 每次交货及每月 | 报告期 | 精炼厂 | 每 1000 kg 参考流 | 校准秤；水分化验 |
+| `cp_rmh_electricity` | `raw_material_handling` | `rmh_electricity` | 电表 | kWh；表号；时间 | 分表或分配共用表。汇总、按 3.6 换算并归一化 | MJ | 每小时或每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 校准与覆盖率 |
+| `cp_rmh_total_particulate` | `raw_material_handling` | `rmh_total_particulate` | 排放记录 | 浓度；气量；时间；控制状态 | 实测或文件化计算。汇总控制后排放 | kg | 测试期及每月运行 | 报告期代表工况 | 排放点 | 每 1000 kg 参考流 | 测试报告；控制设施运行率 |
+| `cp_dcp_process_water` | `digestion_clarification_precipitation` | `dcp_process_water` | 水表 | 体积或质量；密度；循环量 | 补水净计量。扣循环后归一化 | kg | 每日或每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 校准与水衡算 |
+| `cp_dcp_sodium_hydroxide` | `digestion_clarification_precipitation` | `dcp_sodium_hydroxide` | 罐存和化验 | 溶液质量；浓度；库存 | 物料衡算。折纯 NaOH | kg | 交货及每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 罐校准与化验 |
+| `cp_dcp_calcium_oxide` | `digestion_clarification_precipitation` | `dcp_calcium_oxide` | 收货和化验 | 交付质量；CaO 分数；库存 | 物料衡算。折纯 CaO | kg | 交货及每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 秤和证书或化验 |
+| `cp_dcp_electricity` | `digestion_clarification_precipitation` | `dcp_electricity` | 电表 | kWh；表号；时间 | 分表或因果分配。汇总、换算、归一化 | MJ | 每小时或每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 校准和分配记录 |
+| `cp_dcp_industrial_steam` | `digestion_clarification_precipitation` | `dcp_industrial_steam` | 蒸汽表 | 质量；压力；温度；凝结水 | 交付净蒸汽计量。汇总净交付并归一化 | kg | 每小时或每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 校准和蒸汽衡算 |
+| `cp_dcp_red_mud` | `digestion_clarification_precipitation` | `dcp_red_mud` | 赤泥计量和化验 | 浆体；固体；水分；母液 | 转运计量和固体衡算。一致报告所声明湿基或干基 | kg | 每日或每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 计量和固体化验 |
+| `cp_calc_natural_gas` | `calcination_product_handling` | `calc_natural_gas` | 气表 | 体积；温度；压力；组成 | 专用表。按声明条件汇总并归一化 | m3 | 每小时或每月 | 报告期 | 焙烧 | 每 1000 kg 参考流 | 校准和气质 |
+| `cp_calc_electricity` | `calcination_product_handling` | `calc_electricity` | 电表 | kWh；表号；时间 | 分表或因果分配。汇总、换算、归一化 | MJ | 每小时或每月 | 报告期 | 过程组 | 每 1000 kg 参考流 | 校准和分配记录 |
 | `cp_calc_alumina` | `calcination_product_handling` | `calc_alumina` | 产品秤和质量记录 | 质量；水分；品级；不合格料；退料 | 发运与生产核对 | kg | 每批及每月 | 报告期 | 厂门 | 合格产品净干质量 | 校准秤和化验 |
-| `cp_calc_fossil_carbon_dioxide` | `calcination_product_handling` | `calc_fossil_carbon_dioxide` | 排放或燃料记录 | CO2；燃料；碳；氧化率 | 直测或碳平衡 | kg | 连续或每月 | 报告期 | 焙烧排放源 | 汇总直接化石 CO2 | 监测 QA 或燃料证书 |
-| `cp_calc_total_particulate` | `calcination_product_handling` | `calc_total_particulate` | 排放记录 | 浓度；气量；时间；控制状态 | 实测或文件化计算 | kg | 测试期及每月运行 | 报告期代表工况 | 排放点 | 汇总控制后排放 | 测试报告；控制设施运行率 |
-| `cp_residue_process_water` | `red_mud_management` | `residue_process_water` | 水表 | 体积或质量；密度；回收水 | 补水净计量 | kg | 每日或每月 | 报告期 | 赤泥区 | 扣回收水并归一化 | 校准和水衡算 |
-| `cp_residue_electricity` | `red_mud_management` | `residue_electricity` | 电表 | kWh；设备时间 | 分表或因果分配 | MJ | 每小时或每月 | 报告期 | 赤泥区 | 汇总、换算、归一化 | 校准和运行记录 |
-| `cp_residue_red_mud_input` | `red_mud_management` | `residue_red_mud_input` | 转运记录 | 质量；固体；水分 | 与上游输出核对 | kg | 每日或每月 | 报告期 | 过程转移 | 同基准汇总 | 质量和固体核对 |
-| `cp_residue_red_mud_output` | `red_mud_management` | `residue_red_mud_output` | 转运和库存 | 质量；固体；水分；去向；库存 | 去向与库存衡算 | kg | 每次转运及每月 | 报告期 | 赤泥区 | 输出与库存变化核对投入 | 测量、秤、化验、去向记录 |
-| `cp_utility_natural_gas` | `onsite_steam_generation` | `utility_natural_gas` | 气表 | 体积；条件；组成 | 锅炉气表 | m3 | 每小时或每月 | 报告期 | 现场锅炉 | 按声明条件汇总并归一化 | 校准和气质 |
-| `cp_utility_process_water` | `onsite_steam_generation` | `utility_process_water` | 水表 | 给水；凝结水 | 净给水计量 | kg | 每小时或每月 | 报告期 | 现场锅炉 | 给水减凝结水 | 校准和汽水衡算 |
-| `cp_utility_industrial_steam` | `onsite_steam_generation` | `utility_industrial_steam` | 蒸汽表 | 质量；压力；温度 | 交付蒸汽计量 | kg | 每小时或每月 | 报告期 | 现场锅炉 | 汇总交付并归一化 | 校准和蒸汽衡算 |
-| `cp_utility_fossil_carbon_dioxide` | `onsite_steam_generation` | `utility_fossil_carbon_dioxide` | 排放或燃料记录 | CO2；燃料；碳；氧化率 | 直测或碳平衡 | kg | 连续或每月 | 报告期 | 锅炉排放源 | 汇总直接化石 CO2 | 监测 QA 或燃料证书 |
+| `cp_calc_fossil_carbon_dioxide` | `calcination_product_handling` | `calc_fossil_carbon_dioxide` | 排放或燃料记录 | CO2；燃料；碳；氧化率 | 直测或碳平衡。汇总直接化石 CO2 | kg | 连续或每月 | 报告期 | 焙烧排放源 | 每 1000 kg 参考流 | 监测 QA 或燃料证书 |
+| `cp_calc_total_particulate` | `calcination_product_handling` | `calc_total_particulate` | 排放记录 | 浓度；气量；时间；控制状态 | 实测或文件化计算。汇总控制后排放 | kg | 测试期及每月运行 | 报告期代表工况 | 排放点 | 每 1000 kg 参考流 | 测试报告；控制设施运行率 |
+| `cp_residue_process_water` | `red_mud_management` | `residue_process_water` | 水表 | 体积或质量；密度；回收水 | 补水净计量。扣回收水并归一化 | kg | 每日或每月 | 报告期 | 赤泥区 | 每 1000 kg 参考流 | 校准和水衡算 |
+| `cp_residue_electricity` | `red_mud_management` | `residue_electricity` | 电表 | kWh；设备时间 | 分表或因果分配。汇总、换算、归一化 | MJ | 每小时或每月 | 报告期 | 赤泥区 | 每 1000 kg 参考流 | 校准和运行记录 |
+| `cp_residue_red_mud_input` | `red_mud_management` | `residue_red_mud_input` | 转运记录 | 质量；固体；水分 | 与上游输出核对。同基准汇总 | kg | 每日或每月 | 报告期 | 过程转移 | 每 1000 kg 参考流 | 质量和固体核对 |
+| `cp_residue_red_mud_output` | `red_mud_management` | `residue_red_mud_output` | 转运和库存 | 质量；固体；水分；去向；库存 | 去向与库存衡算。输出与库存变化核对投入 | kg | 每次转运及每月 | 报告期 | 赤泥区 | 每 1000 kg 参考流 | 测量、秤、化验、去向记录 |
+| `cp_utility_natural_gas` | `onsite_steam_generation` | `utility_natural_gas` | 气表 | 体积；条件；组成 | 锅炉气表。按声明条件汇总并归一化 | m3 | 每小时或每月 | 报告期 | 现场锅炉 | 每 1000 kg 参考流 | 校准和气质 |
+| `cp_utility_process_water` | `onsite_steam_generation` | `utility_process_water` | 水表 | 给水；凝结水 | 净给水计量。给水减凝结水 | kg | 每小时或每月 | 报告期 | 现场锅炉 | 每 1000 kg 参考流 | 校准和汽水衡算 |
+| `cp_utility_industrial_steam` | `onsite_steam_generation` | `utility_industrial_steam` | 蒸汽表 | 质量；压力；温度 | 交付蒸汽计量。汇总交付并归一化 | kg | 每小时或每月 | 报告期 | 现场锅炉 | 每 1000 kg 参考流 | 校准和蒸汽衡算 |
+| `cp_utility_fossil_carbon_dioxide` | `onsite_steam_generation` | `utility_fossil_carbon_dioxide` | 排放或燃料记录 | CO2；燃料；碳；氧化率 | 直测或碳平衡。汇总直接化石 CO2 | kg | 连续或每月 | 报告期 | 锅炉排放源 | 每 1000 kg 参考流 | 监测 QA 或燃料证书 |
 
 ### 计算规则
 

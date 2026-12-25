@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of finished saleable product"
   how_well: "conforms to the declared fibre composition, construction, dimensions, mass per item, finishing route, and applicable fitness-for-use specification"
   how_long_or_cycle: "factory-gate product; service life is not asserted by this mass-based production reference"
-  reference_flow_link: "the reference amount is the dry net mass of the quality-released product before optional transport packaging"
+  reference_flow_link: "reference_blanket_output"
 system_boundary:
   rules:
     - rule_id: boundary_required_operations
@@ -42,7 +42,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "link each received textile, thread, chemical, fuel, water, electricity, and packaging material to a representative upstream dataset with geography, technology, and reference year disclosed"
   disclosure: "declare which cutting, sewing, brushing/raising, washing, finishing, drying, inspection, and packaging operations are on site or outsourced, and identify any omitted operation with justification"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Blanket"
     uuid: "b7478885-d1a2-4ced-9240-4737fc0b8020"
@@ -132,14 +132,14 @@ process_inventory:
           name: "Ready-to-make blanket body textile"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the specific received textile that becomes the blanket body, including fibre composition, construction, finish, supplier lot, and conditioned mass. Its UUID remains unresolved because generic fabric records do not preserve these qualifiers."
+          description: "Record the specific received textile that becomes the blanket body, including fibre composition, construction, finish, supplier lot, and conditioned mass. Its UUID remains unresolved because generic fabric records do not preserve these qualifiers. Source basis — per kg conditioned blanket body textile released to cutting."
           amount:
             expression: "weigh or reconcile supplier-certified conditioned textile mass received for the declared product lots"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conditioned blanket body textile released to cutting"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -157,14 +157,14 @@ process_inventory:
           name: "Conditioned blanket body textile"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This intermediate is the measured textile released after quarantine, identification, and conditioning; it is distinct from generic fabric and therefore remains UUID-unresolved."
+          description: "This intermediate is the measured textile released after quarantine, identification, and conditioning; it is distinct from generic fabric and therefore remains UUID-unresolved. Source basis — per kg conditioned blanket body textile released to cutting."
           amount:
             expression: "measured conditioned mass released to cutting"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conditioned blanket body textile released to cutting"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -183,14 +183,14 @@ process_inventory:
           name: "Conditioned blanket body textile"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the conditioned material issued to cutting by product lot; the unresolved UUID must match the output identity declared by the preceding process."
+          description: "Record the conditioned material issued to cutting by product lot; the unresolved UUID must match the output identity declared by the preceding process. Source basis — per kg unfinished blanket output."
           amount:
             expression: "measured conditioned textile issued to cutting"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unfinished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_mass_balance
@@ -201,14 +201,14 @@ process_inventory:
           name: "Sewing thread"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each actual sewing-thread material and linear-density specification separately in the foreground package; this card represents the single sewing-thread exchange used for the declared product."
+          description: "Record each actual sewing-thread material and linear-density specification separately in the foreground package; this card represents the single sewing-thread exchange used for the declared product. Source basis — per kg unfinished blanket output."
           amount:
             expression: "weigh issued thread less returned usable thread, or convert verified length by supplier linear density"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unfinished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_mass_balance
@@ -219,14 +219,14 @@ process_inventory:
           name: "Purchased grid electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered purchased electricity for cutting, sewing, trimming, and local extraction. The UUID is unresolved until voltage level and supply geography are matched to one compatible public flow."
+          description: "Record metered purchased electricity for cutting, sewing, trimming, and local extraction. The UUID is unresolved until voltage level and supply geography are matched to one compatible public flow. Source basis — per kg unfinished blanket output."
           amount:
             expression: "submetered electricity; otherwise reconciled site-meter electricity allocated by documented machine runtime and rated load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfinished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_records
@@ -244,14 +244,14 @@ process_inventory:
           name: "Unfinished assembled blanket"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass of assembled blanket output before any declared wet finishing and final packaging; no exact public intermediate identity was verified."
+          description: "Record the mass of assembled blanket output before any declared wet finishing and final packaging; no exact public intermediate identity was verified. Source basis — per kg unfinished blanket output."
           amount:
             expression: "measured accepted output from cutting and make-up"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unfinished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_mass_balance
@@ -265,14 +265,14 @@ process_inventory:
           flow_ref:
             uuid: "cd3a2b81-3287-457e-9501-2a39f59cec99"
           property_unit: "Mass / kg"
-          description: "Record separately weighed blanket-body offcuts leaving cutting as a waste flow; reusable components returned to production are internal loops, not waste outputs."
+          description: "Record separately weighed blanket-body offcuts leaving cutting as a waste flow; reusable components returned to production are internal loops, not waste outputs. Source basis — per kg unfinished blanket output."
           amount:
             expression: "measured offcut mass by lot and destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unfinished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_mass_balance
@@ -289,14 +289,14 @@ process_inventory:
           name: "Unfinished assembled blanket"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the unfinished blanket entering the specific wet-finishing route; the intermediate UUID remains unresolved."
+          description: "Record the unfinished blanket entering the specific wet-finishing route; the intermediate UUID remains unresolved. Source basis — per kg dry wet-finished blanket output."
           amount:
             expression: "measured dry mass charged to the wet-finishing route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry wet-finished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_process_batch
@@ -310,14 +310,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record water entering washing, preparation, finishing, and rinsing from meters or batch recipes, without merging it with wastewater output."
+          description: "Record water entering washing, preparation, finishing, and rinsing from meters or batch recipes, without merging it with wastewater output. Source basis — per kg dry wet-finished blanket output."
           amount:
             expression: "metered or tank-volume water charged to included wet operations"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry wet-finished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_process_batch
@@ -332,14 +332,14 @@ process_inventory:
           flow_ref:
             uuid: "c1214ed0-28a4-4273-a8c9-a4f29351747a"
           property_unit: "Mass / kg"
-          description: "Record the formulated liquid detergent charged to the blanket washing operation; other chemicals must be added as separate atomic exchanges."
+          description: "Record the formulated liquid detergent charged to the blanket washing operation; other chemicals must be added as separate atomic exchanges. Source basis — per kg dry wet-finished blanket output."
           amount:
             expression: "batch issue or dosing-system mass for the declared product lots"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry wet-finished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chemical_dosing
@@ -354,14 +354,14 @@ process_inventory:
           flow_ref:
             uuid: "2289d57c-b3aa-4288-a69c-c0f7aa016702"
           property_unit: "Mass / kg"
-          description: "Record the single formulated finishing agent used for the declared blanket route, with product name, function, composition disclosure, and batch dose; additional agents require additional cards in the foreground package."
+          description: "Record the single formulated finishing agent used for the declared blanket route, with product name, function, composition disclosure, and batch dose; additional agents require additional cards in the foreground package. Source basis — per kg dry wet-finished blanket output."
           amount:
             expression: "batch issue or calibrated dosing-system mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry wet-finished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chemical_dosing
@@ -376,14 +376,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass / kg"
-          description: "Record purchased steam crossing the site boundary for wet processing or drying; exclude steam generated inside the separately modelled on-site heat process."
+          description: "Record purchased steam crossing the site boundary for wet processing or drying; exclude steam generated inside the separately modelled on-site heat process. Source basis — per kg dry wet-finished blanket output."
           amount:
             expression: "metered steam mass supplied to the included wet-finishing and drying operations"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry wet-finished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_records
@@ -401,14 +401,14 @@ process_inventory:
           name: "Wet-finished blanket"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the dry, conditioned blanket leaving the declared wet-finishing route; the UUID remains unresolved until an exact intermediate record exists."
+          description: "Record the dry, conditioned blanket leaving the declared wet-finishing route; the UUID remains unresolved until an exact intermediate record exists. Source basis — per kg dry wet-finished blanket output."
           amount:
             expression: "measured dry conditioned output accepted for inspection"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry wet-finished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_process_batch
@@ -422,14 +422,14 @@ process_inventory:
           flow_ref:
             uuid: "48438fa9-4988-405c-ba44-646f134e2ecc"
           property_unit: "Mass / kg"
-          description: "Record wastewater transferred to on-site or off-site treatment, preserving the discharge/treatment route and the batch or meter link."
+          description: "Record wastewater transferred to on-site or off-site treatment, preserving the discharge/treatment route and the batch or meter link. Source basis — per kg dry wet-finished blanket output."
           amount:
             expression: "measured wastewater mass or measured volume converted with documented density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry wet-finished blanket output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_records
@@ -451,13 +451,13 @@ process_inventory:
           flow_ref:
             uuid: "4bfd1abb-9106-495a-a291-ce410f205691"
           property_unit: "Gross calorific value / MJ"
-          description: "Record natural gas consumed for direct or indirect process heat from calibrated fuel meters or reconciled invoices; do not combine it with purchased steam."
+          description: "Record natural gas consumed for direct or indirect process heat from calibrated fuel meters or reconciled invoices; do not combine it with purchased steam. Source basis — per MJ gross calorific value natural gas consumed."
           amount:
             expression: "metered gas quantity converted with the supplier gross calorific value for the reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per MJ gross calorific value natural gas consumed"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "collected_record"
@@ -482,13 +482,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide from the same natural-gas inventory using a measured stack result or an explicitly documented accepted combustion-factor calculation."
+          description: "Record direct fossil carbon dioxide from the same natural-gas inventory using a measured stack result or an explicitly documented accepted combustion-factor calculation. Source basis — per MJ gross calorific value natural gas consumed."
           amount:
             expression: "measured emission or calculated from metered fuel and a documented accepted factor"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per MJ gross calorific value natural gas consumed"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "collected_record"
@@ -511,7 +511,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net finished blanket output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -529,7 +529,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net finished blanket output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -550,7 +550,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net finished blanket output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -568,7 +568,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net finished blanket output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -588,7 +588,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net finished blanket output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -608,13 +608,13 @@ process_inventory:
           flow_ref:
             uuid: "b7478885-d1a2-4ced-9240-4737fc0b8020"
           property_unit: "Mass / kg"
-          description: "This is the declared reference product after final inspection, at dry net mass and with its packaging state separately disclosed."
+          description: "This is the declared reference product after final inspection, at dry net mass and with its packaging state separately disclosed. Output measurement — measured dry net mass of quality-released blanket output."
           amount:
-            expression: "measured dry net mass of quality-released blanket output"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg net finished blanket output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -654,96 +654,96 @@ dataset_production:
       flow_role: "received and conditioned textile mass"
       record_type: "weighbridge, scale, receipt, and lot release records"
       raw_fields: "material identity, fibre composition, construction, supplier lot, gross mass, tare, conditioned mass, moisture basis, release status"
-      collection_method: "calibrated weighing and lot reconciliation"
+      collection_method: "calibrated weighing and lot reconciliation. sum accepted lot mass and reconcile opening stock plus receipts minus issues and closing stock"
       unit: "kg"
       frequency: "each receipt and release lot"
       temporal_coverage: "representative reporting year"
       site_scope: "all supplying stores and conditioning areas serving the product"
-      aggregation_rule: "sum accepted lot mass and reconcile opening stock plus receipts minus issues and closing stock"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, supplier specification, lot traceability, stock reconciliation"
     - protocol_id: cp_cutting_mass_balance
       process_id: "cutting_makeup"
       flow_role: "textile, thread, output, and offcut mass"
       record_type: "issue, return, scale, and production records"
       raw_fields: "SKU, lot, issued textile, returned textile, thread issue/return, accepted output, offcuts, rejects"
-      collection_method: "calibrated weighing; verified thread length-to-mass conversion only where weighing is impracticable"
+      collection_method: "calibrated weighing; verified thread length-to-mass conversion only where weighing is impracticable. reconcile material inputs with accepted output, offcuts, rejects, and inventory change"
       unit: "kg"
       frequency: "each production lot"
       temporal_coverage: "representative reporting year"
       site_scope: "all cutting and make-up lines"
-      aggregation_rule: "reconcile material inputs with accepted output, offcuts, rejects, and inventory change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, batch reconciliation, exception log"
     - protocol_id: cp_wet_process_batch
       process_id: "wet_finishing_drying"
       flow_role: "blanket and process-water balance"
       record_type: "batch sheet, water meter, tank level, and conditioned mass records"
       raw_fields: "route, batch, textile charge, water meter start/end, tank volume, dry output, moisture basis"
-      collection_method: "batch-linked meters and calibrated weighing"
+      collection_method: "batch-linked meters and calibrated weighing. sum batch records and normalize by accepted dry output"
       unit: "kg"
       frequency: "each wet-process batch"
       temporal_coverage: "representative reporting year"
       site_scope: "all included wet-finishing and drying equipment"
-      aggregation_rule: "sum batch records and normalize by accepted dry output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, recipe version, mass/water reconciliation"
     - protocol_id: cp_chemical_dosing
       process_id: "wet_finishing_drying"
       flow_role: "detergent and finishing-agent dose"
       record_type: "recipe, issue, return, and dosing-system records"
       raw_fields: "product name, supplier, function, composition/SDS reference, batch, dose, returned quantity"
-      collection_method: "calibrated dosing system or issue-minus-return weighing"
+      collection_method: "calibrated dosing system or issue-minus-return weighing. sum net dose by named chemical and product route"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "representative reporting year"
       site_scope: "all chemical preparation and dosing points"
-      aggregation_rule: "sum net dose by named chemical and product route"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, approved recipe, purchase/stock reconciliation, SDS"
     - protocol_id: cp_wastewater_records
       process_id: "wet_finishing_drying"
       flow_role: "wastewater to treatment"
       record_type: "flow meter, batch discharge, treatment transfer, and sampling records"
       raw_fields: "route, volume or mass, density if converted, destination, sampling time, monitored parameters"
-      collection_method: "continuous meter or batch tank measurement linked to discharge route"
+      collection_method: "continuous meter or batch tank measurement linked to discharge route. sum by treatment destination; convert volume only with documented density"
       unit: "kg"
       frequency: "each batch or continuous meter interval"
       temporal_coverage: "representative reporting year"
       site_scope: "all included wet-process discharges"
-      aggregation_rule: "sum by treatment destination; convert volume only with documented density"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, sample chain of custody, influent/effluent reconciliation"
     - protocol_id: cp_energy_records
       process_id: "cutting_makeup"
       flow_role: "purchased electricity and steam"
       record_type: "utility meters, invoices, runtime, and load records"
       raw_fields: "meter start/end, carrier, voltage or steam condition, runtime, load, allocation driver, product output"
-      collection_method: "submeter; otherwise reconciled site meter with documented causal allocation"
+      collection_method: "submeter; otherwise reconciled site meter with documented causal allocation. sum direct readings; allocate documented shared remainder and reconcile to invoice/site meter"
       unit: "kWh or kg"
       frequency: "meter interval and monthly reconciliation"
       temporal_coverage: "representative reporting year"
       site_scope: "all included equipment and utility headers"
-      aggregation_rule: "sum direct readings; allocate documented shared remainder and reconcile to invoice/site meter"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, invoice reconciliation, allocation worksheet"
     - protocol_id: cp_fuel_combustion
       process_id: "onsite_heat_generation"
       flow_role: "natural gas and direct fossil CO2"
       record_type: "fuel meter, supplier calorific value, stack measurement, and calculation record"
       raw_fields: "gas quantity, unit, gross calorific value, meter period, equipment, operating hours, measured emission or factor identity"
-      collection_method: "calibrated fuel meter plus stack result or documented accepted factor calculation"
+      collection_method: "calibrated fuel meter plus stack result or documented accepted factor calculation. convert each period to MJ GCV and link emissions to the same fuel inventory"
       unit: "MJ and kg"
       frequency: "meter interval and reporting period"
       temporal_coverage: "representative reporting year"
       site_scope: "all on-site combustion serving included operations"
-      aggregation_rule: "convert each period to MJ GCV and link emissions to the same fuel inventory"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, supplier certificate, stack report or factor provenance, reconciliation"
     - protocol_id: cp_packaging_release
       process_id: "inspection_packaging"
       flow_role: "packaging inputs and reference output"
       record_type: "packaging issue/return, label count, scale, inspection, and release records"
       raw_fields: "SKU, lot, blanket count, net product mass, box mass, film mass, label count/mass, rejected units, packaging state"
-      collection_method: "calibrated weighing plus count-to-mass conversion from verified component mass"
+      collection_method: "calibrated weighing plus count-to-mass conversion from verified component mass. reconcile net released product and each packaging material separately"
       unit: "kg"
       frequency: "each packing lot"
       temporal_coverage: "representative reporting year"
       site_scope: "all inspection and packing lines"
-      aggregation_rule: "reconcile net released product and each packaging material separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, component specification, release record, packaging reconciliation"
   calculation_rules:
     - id: calc_normalize_reference
@@ -797,6 +797,15 @@ dataset_production:
       source_ids:
         - eu-textiles-bat-2022
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and intermediates"
@@ -905,19 +914,19 @@ data_sources:
     used_for: "transparent data fields, collection, calculation, quality, and exchange documentation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:98697cc3e1d2ef060f2107d7c6573fdf9aea9dc5656ded55e499dbb19b585525"
+  source_sha256: "sha256:9e65218fbd7d520085bfe1c0a060905edd921b1dc7534d4e8a886cc60a93408c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5163"
+    - unit_id: "normative_5207"
       family: "system_boundary"
       span:
         start:
-          offset: 5163
-          line: 58
+          offset: 5207
+          line: 60
           column: 1
         end:
-          offset: 7379
-          line: 77
+          offset: 7423
+          line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | ready-to-make blanket body textile and auxiliary materials received at the blanket manufacturing site |\n| starting_condition_role | foreground gate-to-gate starting condition; upstream fibre, yarn, fabric formation, dyeing, and finishing burdens remain in linked supplier datasets unless performed on site |\n| product_classification_scope | CPC 3.0 subclass 27110 only; electrical products and other made-up textile categories are excluded |\n| recursive_input_rule | a purchased blanket or travelling rug already in CPC 27110 is an upstream product input and must use a separately declared supplier dataset; it must not be re-created recursively inside this foreground process |\n| upstream_dataset_requirement | link each received textile, thread, chemical, fuel, water, electricity, and packaging material to a representative upstream dataset with geography, technology, and reference year disclosed |\n| disclosure | declare which cutting, sewing, brushing/raising, washing, finishing, drying, inspection, and packaging operations are on site or outsourced, and identify any omitted operation with justification |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_required_operations` | foreground blanket manufacture | Include receipt/conditioning, cutting and make-up, inspection, reference-product output, and packaging exchanges; include washing, dyeing, printing, finishing, drying, direct heating, and wastewater treatment whenever performed for the declared product. | `jrc-textiles-bref-2023`; `eu-textiles-bat-2022` |\n| `boundary_input_output_inventory` | each included process | Maintain an operation-specific inventory of material, chemical, water, energy, product, waste, wastewater, and direct elementary exchanges; do not hide wet processing or on-site combustion in a generic utility total. | `eu-textiles-bat-2022`; `ifc-textile-ehs-2007` |\n| `boundary_outsourcing` | outsourced operations | Disclose outsourced operations and link their datasets; an outsourced operation is not a valid cut-off solely because it occurs off site. | `iso-14044-2006` |\n\n"
       headings:
@@ -936,12 +945,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5163
-              line: 58
+              offset: 5207
+              line: 60
               column: 1
             end:
-              offset: 5184
-              line: 58
+              offset: 5228
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -956,16 +965,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26295"
+    - unit_id: "normative_26959"
       family: "allocation"
       span:
         start:
-          offset: 26295
-          line: 509
+          offset: 26959
+          line: 545
           column: 1
         end:
-          offset: 27537
-          line: 518
+          offset: 28201
+          line: 554
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all shared foreground operations | First avoid allocation by submetering, batch segregation, line-level mass balances, and subdivision of independently operated processes. | `iso-14044-2006` |\n| `allocation_causal` | shared utilities and common services | Where subdivision is not practicable, allocate with a documented physical causal driver such as machine runtime and load, steam demand, water meter, processed mass, or occupied batch capacity. | `iso-14044-2006` |\n| `allocation_multi_product` | facilities producing several blanket SKUs or other textile products | Do not use revenue allocation unless a physical relationship cannot be established and the study explicitly justifies the alternative; disclose the allocation base, totals, assigned amounts, and sensitivity. | `iso-14044-2006` |\n| `allocation_recycling` | offcuts, rejects, recovered chemicals, and reusable packaging | Record the actual destination and keep internal reuse as an internal loop; do not credit recycling, reuse, or avoided production without an explicitly declared downstream modelling convention. | `iso-14044-2006` |\n\n"
       headings:
@@ -984,12 +993,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26295
-              line: 509
+              offset: 26959
+              line: 545
               column: 1
             end:
-              offset: 26335
-              line: 509
+              offset: 26999
+              line: 545
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1004,16 +1013,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35836"
+    - unit_id: "normative_37239"
       family: "validation"
       span:
         start:
-          offset: 35836
-          line: 554
+          offset: 37239
+          line: 591
           column: 1
         end:
-          offset: 37922
-          line: 567
+          offset: 39325
+          line: 604
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require flow UUID `b7478885-d1a2-4ced-9240-4737fc0b8020`, public state 100 Product flow evidence, exact CPC 27110 scope, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. | `un-stats-cpc-3-2025` |\n| `validate_required_qualifiers` | reference product metadata | Fail completeness when any required qualifier is missing or when the product contains an electrical device or circuit. | `eu-ecolabel-textiles-2014` |\n| `validate_atomic_inventory` | process inventory | Require each inventory card to represent one exchange, retain only a directly verified UUID, and preserve an explicit unresolved reason for every UUID-free row. | `iso-14048-2002` |\n| `validate_process_route` | process boundary | Require all required processes and every applicable conditional operation; reconcile outsourced operations to linked datasets. | `jrc-textiles-bref-2023`; `eu-textiles-bat-2022` |\n| `validate_foreground_values` | inventory amounts | Require every published amount to originate from a foreground record or an identified calculation over foreground records; this candidate PCR supplies no AI-authored numerical ranges or defaults. | `iso-14044-2006`; `iso-14048-2002` |\n| `validate_mass_balance` | each production stage and reporting period | Require documented reconciliation of material inputs, accepted outputs, wastes, transfers, and inventory change, with investigated and disclosed residuals. | `eu-textiles-bat-2022`; `iso-14044-2006` |\n| `validate_allocation` | shared operations | Require subdivision or a documented causal physical allocation driver, complete totals, assigned quantities, and sensitivity where allocation materially affects results. | `iso-14044-2006` |\n| `validate_source_traceability` | data package | Require raw-record lineage, calibration/quality evidence, source ids for normative rules, and linked upstream dataset metadata. | `iso-14048-2002` |\n\n"
       headings:
@@ -1032,12 +1041,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35836
-              line: 554
+              offset: 37239
+              line: 591
               column: 1
             end:
-              offset: 35858
-              line: 554
+              offset: 37261
+              line: 591
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1056,246 +1065,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5163"
+      unit_id: "normative_5207"
       source_span:
         start:
-          offset: 6463
-          line: 73
+          offset: 6507
+          line: 75
           column: 1
         end:
-          offset: 6837
-          line: 73
+          offset: 6881
+          line: 75
           column: 375
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_input_output_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_5163"
+      unit_id: "normative_5207"
       source_span:
         start:
-          offset: 6838
-          line: 74
+          offset: 6882
+          line: 76
           column: 1
         end:
-          offset: 7167
-          line: 74
+          offset: 7211
+          line: 76
           column: 330
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_outsourcing"
       identity_kind: "explicit"
-      unit_id: "normative_5163"
+      unit_id: "normative_5207"
       source_span:
         start:
-          offset: 7168
-          line: 75
+          offset: 7212
+          line: 77
           column: 1
         end:
-          offset: 7377
-          line: 75
+          offset: 7421
+          line: 77
           column: 210
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_26295"
+      unit_id: "normative_26959"
       source_span:
         start:
-          offset: 26408
-          line: 513
+          offset: 27072
+          line: 549
           column: 1
         end:
-          offset: 26623
-          line: 513
+          offset: 27287
+          line: 549
           column: 216
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal"
       identity_kind: "explicit"
-      unit_id: "normative_26295"
+      unit_id: "normative_26959"
       source_span:
         start:
-          offset: 26624
-          line: 514
+          offset: 27288
+          line: 550
           column: 1
         end:
-          offset: 26900
-          line: 514
+          offset: 27564
+          line: 550
           column: 277
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_multi_product"
       identity_kind: "explicit"
-      unit_id: "normative_26295"
+      unit_id: "normative_26959"
       source_span:
         start:
-          offset: 26901
-          line: 515
+          offset: 27565
+          line: 551
           column: 1
         end:
-          offset: 27230
-          line: 515
+          offset: 27894
+          line: 551
           column: 330
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_26295"
+      unit_id: "normative_26959"
       source_span:
         start:
-          offset: 27231
-          line: 516
+          offset: 27895
+          line: 552
           column: 1
         end:
-          offset: 27535
-          line: 516
+          offset: 28199
+          line: 552
           column: 305
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 35931
-          line: 558
+          offset: 37334
+          line: 595
           column: 1
         end:
-          offset: 36245
-          line: 558
+          offset: 37648
+          line: 595
           column: 315
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 36246
-          line: 559
+          offset: 37649
+          line: 596
           column: 1
         end:
-          offset: 36460
-          line: 559
+          offset: 37863
+          line: 596
           column: 215
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 36461
-          line: 560
+          offset: 37864
+          line: 597
           column: 1
         end:
-          offset: 36694
-          line: 560
+          offset: 38097
+          line: 597
           column: 234
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 36695
-          line: 561
+          offset: 38098
+          line: 598
           column: 1
         end:
-          offset: 36922
-          line: 561
+          offset: 38325
+          line: 598
           column: 228
     - pointer: "/validation_rules/4"
       rule_id: "validate_foreground_values"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 36923
-          line: 562
+          offset: 38326
+          line: 599
           column: 1
         end:
-          offset: 37210
-          line: 562
+          offset: 38613
+          line: 599
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 37211
-          line: 563
+          offset: 38614
+          line: 600
           column: 1
         end:
-          offset: 37484
-          line: 563
+          offset: 38887
+          line: 600
           column: 274
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 37485
-          line: 564
+          offset: 38888
+          line: 601
           column: 1
         end:
-          offset: 37721
-          line: 564
+          offset: 39124
+          line: 601
           column: 237
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 37722
-          line: 565
+          offset: 39125
+          line: 602
           column: 1
         end:
-          offset: 37920
-          line: 565
+          offset: 39323
+          line: 602
           column: 199
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5163"
+      unit_id: "normative_5207"
       source_span:
         start:
-          offset: 5163
-          line: 58
+          offset: 5207
+          line: 60
           column: 1
         end:
-          offset: 5184
-          line: 58
+          offset: 5228
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5163"
+      unit_id: "normative_5207"
       source_span:
         start:
-          offset: 5212
-          line: 62
+          offset: 5256
+          line: 64
           column: 1
         end:
-          offset: 6390
-          line: 69
+          offset: 6434
+          line: 71
           column: 212
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26295"
+      unit_id: "normative_26959"
       source_span:
         start:
-          offset: 26295
-          line: 509
+          offset: 26959
+          line: 545
           column: 1
         end:
-          offset: 26335
-          line: 509
+          offset: 26999
+          line: 545
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35836"
+      unit_id: "normative_37239"
       source_span:
         start:
-          offset: 35836
-          line: 554
+          offset: 37239
+          line: 591
           column: 1
         end:
-          offset: 35858
-          line: 554
+          offset: 37261
+          line: 591
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1304,5 +1313,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:98697cc3e1d2ef060f2107d7c6573fdf9aea9dc5656ded55e499dbb19b585525"
-  generated_content_sha256: "sha256:e166ccd361909c7747ac02e214fa00eab11c27c41eb005e75287cc57e088bd5a"
+    sha256: "sha256:9e65218fbd7d520085bfe1c0a060905edd921b1dc7534d4e8a886cc60a93408c"
+  generated_content_sha256: "sha256:9be75e66fcfb300e1fd4269bf43632f27f41d32a6bacb0e03ff113b440b158ed"

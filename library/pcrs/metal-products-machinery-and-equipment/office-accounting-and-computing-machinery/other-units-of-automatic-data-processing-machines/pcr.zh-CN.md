@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 制造工厂门口 1 kg 成品净产品 |
 | How well | 符合已声明功能、原生容量指标、测试配置、接口、功率特征、热设计和验收准则 |
 | How long or cycle | 一个制造批次按 1 kg 合格产品归一化；若建模使用阶段扩展，则另行声明运行寿命和模式—时间分布 |
-| reference_flow_link | 所有生产投入、废物和排放均按合格净产品质量归一化；件数采用每件合格产品的实测净质量换算 |
+| reference_flow_link | `factory_gate_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | 其他自动数据处理设备 `b3854d4e-54f5-4fad-9457-2f899c4a1653` |
 | Reference flow property | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 设备族; 主要数据处理功能; 原生功能或容量额定值及测试方法; 支持时的额定 / 活动 / 空闲 / 睡眠 / 关闭功率状态; 机箱或外壳形式及机架或板卡形态; PCB 和子组件配置; 附带集成存储的类型和容量（如有）; 接口类型和数量; 集成冷却类型和冷却剂充注量（如有）; 电源配置; 固件或固定程序状态; 单件净质量; 是否包含包装; 交付边界; 制造地域; 报告期; 批次和良率基准 |
 
 构建前景数据包时，`Required qualifiers` 中各项必须在数据集元数据、过程备注、参考流注释、产品说明或等效数据包字段中声明。缺少必需限定信息会使该数据包的参考流定义不完整。
+
+产品及交付条件　所有生产投入、废物和排放均按合格净产品质量归一化；件数采用每件合格产品的实测净质量换算
 
 ## 4. 测量与单位规则
 
@@ -111,7 +113,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 可归属于合格生产的 BOM 和收货质量；已知时包括经良率修正的上游数量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 工厂门口合格净产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_bom_mass_and_kitting`
@@ -126,7 +128,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 特定配置 BOM 质量和收货记录
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 工厂门口合格净产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_bom_mass_and_kitting`
@@ -141,7 +143,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按接口类型和随附电缆组统计的 BOM 质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 工厂门口合格净产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_bom_mass_and_kitting`
@@ -156,7 +158,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 发运配置的 BOM 质量和充注记录
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 工厂门口合格净产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_bom_mass_and_kitting`
@@ -171,7 +173,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 从属集成存储的 BOM 质量和配置记录
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 工厂门口合格净产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_bom_mass_and_kitting`
@@ -189,13 +191,15 @@ sync_with: pcr.en-US.md
 
 记录转入装配的完整特定配置套件，并保留所选设备族和 BOM 修订版的可追溯性。
 
+原始记录基准　每 kg 转入装配的齐套输出。
+
 - Selected flow: 已声明设备的齐套零部件与子组件
 - Flow property / unit: 质量 / kg
 - Amount rule: 合格发料零部件质量之和减去有记录的收货或齐套损失
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 转入装配的齐套输出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_bom_mass_and_kitting`
 - Sources: `etsi-es-203-199-v1-3-1`
@@ -211,7 +215,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 与零部件和齐套同一报告期的称量或核对废物
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1 kg 工厂门口合格净产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_bom_mass_and_kitting`
@@ -229,13 +233,15 @@ sync_with: pcr.en-US.md
 
 记录厂内 PCBA、模块与最终装配所消耗套件的质量和配置。
 
+原始记录基准　每 kg 装配单元输出。
+
 - Selected flow: 已声明设备的齐套零部件与子组件
 - Flow property / unit: 质量 / kg
 - Amount rule: 将产线发料和退料记录与装配输出及废料核对
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 装配单元输出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_assembly_energy_and_yield`
 - Sources: `etsi-es-203-199-v1-3-1`
@@ -244,13 +250,15 @@ sync_with: pcr.en-US.md
 
 记录装配线计量电力及可归属设施供电和冷却的明确分配份额。计量负荷与分配计算须可分离。
 
+原始记录基准　每 kg 装配单元输出。
+
 - Selected flow: 与制造地域和报告期匹配的电力供应
 - Flow property / unit: 能量 / kWh
 - Amount rule: 产线计量电力加有记录的共享设施电力和冷却物理分配
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 kg 装配单元输出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_assembly_energy_and_yield`
 - Sources: `etsi-es-203-199-v1-3-1`
@@ -259,13 +267,15 @@ sync_with: pcr.en-US.md
 
 记录焊料、胶黏剂、清洗剂、热界面材料、润滑剂，以及适用时充入随设备发运集成冷却系统的冷却剂。
 
+原始记录基准　每 kg 装配单元输出。
+
 - Selected flow: 场地和材料特定的辅助产品流
 - Flow property / unit: 质量 / kg，或按体积记录并提供密度换算
 - Amount rule: 采购发料、加料或充注记录减有记录的退料
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 装配单元输出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_assembly_energy_and_yield`
 - Sources: `etsi-es-203-199-v1-3-1`
@@ -282,13 +292,15 @@ sync_with: pcr.en-US.md
 
 记录转入功能测试的装配单元，并保留设备族、配置、接口、供电、冷却、存储和固件标识。
 
+原始记录基准　每 kg 装配单元输出。
+
 - Selected flow: 等待验收测试的已装配 CPC 45289 设备
 - Flow property / unit: 质量 / kg
 - Amount rule: 装配单元的实测转移质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 装配单元输出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_assembly_energy_and_yield`
 - Sources: `unstats-cpc-3-0-45289`
@@ -299,13 +311,15 @@ sync_with: pcr.en-US.md
 
 按材料和处理路线记录报废零部件、板材与金属废料、废辅助材料、废冷却剂及其他装配残余物。
 
+原始记录基准　每 kg 装配单元输出。
+
 - Selected flow: 按材料和处理路线划分的场地特定废物流
 - Flow property / unit: 质量 / kg
 - Amount rule: 装配报告期的称量废物和物料平衡核对
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 kg 装配单元输出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_assembly_energy_and_yield`
 - Sources: `etsi-es-203-199-v1-3-1`
@@ -322,13 +336,15 @@ sync_with: pcr.en-US.md
 
 记录进入验收测试序列的设备配置和质量。
 
+原始记录基准　每 kg 合格测试单元。
+
 - Selected flow: 等待验收测试的已装配 CPC 45289 设备
 - Flow property / unit: 质量 / kg
 - Amount rule: 进入测试件数乘以特定配置实测质量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 合格测试单元
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_test_configuration_power`
 - Sources: `unstats-cpc-3-0-45289`
@@ -337,13 +353,15 @@ sync_with: pcr.en-US.md
 
 记录受测设备及可归属测试设备的用电，保留实测功率状态、工作负载或容量设置、持续时间和共享测试台分配。
 
+原始记录基准　每 kg 合格测试单元。
+
 - Selected flow: 与测试场地地域和报告期匹配的电力供应
 - Flow property / unit: 能量 / kWh
 - Amount rule: 各状态实测功率乘测试时间之和，加共享测试台电力的有记录物理分配
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 kg 合格测试单元
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_test_configuration_power`
 - Sources: `etsi-es-203-199-v1-3-1`
@@ -360,13 +378,15 @@ sync_with: pcr.en-US.md
 
 记录通过已声明功能、容量、接口、热、功率和固件验收准则的设备。
 
+原始记录基准　每 kg 合格测试单元。
+
 - Selected flow: 包装前合格 CPC 45289 设备
 - Flow property / unit: 质量 / kg
 - Amount rule: 合格件数乘以特定配置实测净质量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 合格测试单元
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_test_configuration_power`
 - Sources: `unstats-cpc-3-0-45289`
@@ -377,13 +397,15 @@ sync_with: pcr.en-US.md
 
 记录送往返工、回收或废物处理的失效设备和零件，不得将返工品计作新产品输出。
 
+原始记录基准　每 kg 合格测试单元。
+
 - Selected flow: 场地特定的不合格、返工和废物流
 - Flow property / unit: 质量 / kg
 - Amount rule: 按去向统计失效件数与实测质量，扣除成功返工并返回同一批次的设备
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 kg 合格测试单元
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_test_configuration_power`
 - Sources: `etsi-es-203-199-v1-3-1`
@@ -405,7 +427,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 转移质量与工厂门口放行产品核对
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 工厂门口参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_packaging_and_warehouse`
@@ -420,7 +442,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 已发包装减退回或未用材料，并与已包装放行设备核对
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 工厂门口参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_packaging_and_warehouse`
@@ -435,7 +457,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量电力或按放行产品质量有记录的物理分配
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1 kg 工厂门口参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_packaging_and_warehouse`
@@ -453,12 +475,14 @@ sync_with: pcr.en-US.md
 
 记录制造工厂门口的合格成品净产品，包装质量单独报告。
 
+产出计量　固定参考输出 1 kg 合格净产品。
+
 - Selected flow: 其他自动数据处理设备 `b3854d4e-54f5-4fad-9457-2f899c4a1653`
 - Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 固定参考输出 1 kg 合格净产品
+- Amount rule: 1 kg
 - Value mode: 固定值（`fixed_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 工厂门口 1 kg 合格净产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 身份参考（`identity_reference`）
 - Collection protocol:
@@ -475,7 +499,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量废物与包装发放和退回记录核对
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场地特定（`site_specific`）
-- Normalization basis: 每 1 kg 工厂门口参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_packaging_and_warehouse`
@@ -493,12 +517,14 @@ sync_with: pcr.en-US.md
 
 记录进入已声明交付路线的工厂门口产品和包装质量，并保留工厂门口结果。
 
+原始记录基准　每个已声明交付批次。
+
 - Selected flow: 其他自动数据处理设备 `b3854d4e-54f5-4fad-9457-2f899c4a1653`
 - Flow property / unit: 质量 / kg
 - Amount rule: 发运记录中的净产品质量和包装质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 路线特定（`route_specific`）
-- Normalization basis: 每个已声明交付批次
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 运输服务（`transport_service`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_delivery_route`
@@ -508,12 +534,14 @@ sync_with: pcr.en-US.md
 
 按实际运输方式、距离、发运质量、利用率以及温控或特殊处理要求记录每个运输区段。
 
+原始记录基准　每个已声明交付批次。
+
 - Selected flow: 路线和方式特定的货运服务
 - Flow property / unit: 运输服务 / tonne-km
 - Amount rule: 吨计发运质量乘以区段公里数，仅按所选运输数据集约定调整
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 路线特定（`route_specific`）
-- Normalization basis: 每个已声明交付批次
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 运输服务（`transport_service`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_delivery_route`
@@ -531,12 +559,14 @@ sync_with: pcr.en-US.md
 
 将已交付产品记录为明确的下游扩展；不得替换或遮蔽工厂门口参考输出。
 
+原始记录基准　每个已声明交付批次。
+
 - Selected flow: 已声明路线的交付后 CPC 45289 设备
 - Flow property / unit: 质量 / kg
 - Amount rule: 由发运和收货记录确认的交付净产品质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 路线特定（`route_specific`）
-- Normalization basis: 每个已声明交付批次
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 运输服务（`transport_service`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_delivery_route`
@@ -562,11 +592,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass_and_kitting` | `parts_supply_and_kitting` | 产品 BOM、收货、发料套件和来料废物 | BOM 导出；收货记录；称量记录；物料处置记录 | 设备族；产品和 BOM 修订版；供应商零件号；部件类别；数量；实测单件质量；板面积；可得时芯片面积；存储容量；接口数量；冷却和电源配置；废物质量与路线 | 导出受控 BOM，核对收货和产线发料，并用校准秤称量代表性零部件与废物 | kg；件；m2 板；mm2 芯片；原生容量单位 | 每次 BOM 修订和生产批次 | 与装配输出相同报告期 | 已声明配置涉及的全部场地和供应商 | 按配置汇总可归属投入与废物，用实测单件质量换算件数，并按合格净产品质量归一化 | 批准 BOM；收货记录；校准证书；供应商数据集引用；核对报告 |
-| `cp_assembly_energy_and_yield` | `assembly_and_integration` | 装配投入、电力、辅助材料、输出与废料 | 产线电表；生产执行记录；发退料日志；废物联单 | 产线；配置；起止表数；输出件数和质量；机器时间；设施冷却和供电分配因子；辅助材料与冷却剂发料；废料及路线 | 可得时读取专用仪表并记录共享设施负荷的物理分配；核对物料发放、输出、退料和废料 | kWh；kg；件；机器小时 | 每批次，并按月核对仪表 | 有代表性的连续生产期，通常不少于一个月 | 范围内每个装配场地 | 用已声明物理因子分配共享负荷，并按装配输出 kg 归一化净投入 | 仪表校准；生产日志；分配工作表；质量平衡闭合；废物凭证 |
-| `cp_test_configuration_power` | `functional_test` | 功能、容量、热、功率、验收和不合格记录 | 测试系统导出；功率分析仪；热日志；返工与处置日志 | 设备族；配置；固件；原生容量和测试方法；接口状态；冷却状态；功率模式；工作负载；W；持续时间；环境条件；通过或失败；不合格质量及去向 | 用校准仪器运行已声明验收序列，并保留模式—时间和工作负载设置 | W；kWh；原生容量单位；摄氏度；kg；件 | 每个受测批次和配置 | 与报告测试输出相同期间 | 范围内每个测试场地和测试台类型 | 汇总各状态能量，按实测测试时间分配共享测试台能量，并按合格测试质量归一化 | 测试程序；校准记录；原始结果文件；通过—失败日志；返工闭合 |
-| `cp_packaging_and_warehouse` | `packaging_and_factory_gate` | 合格产品、包装、仓库能源与包装废物 | 发运放行；包装发料；称量记录；仓库电表；废物联单 | 净产品质量；合格件数；包装材料和质量；托盘复用；仪表或分配因子；放行数量；包装废物及路线 | 将合格产品与发运放行核对，按材料称量包装，并计量或物理分配仓储与包装能源 | kg；件；kWh | 每批次，并按月核对 | 与工厂门口放行相同报告期 | 范围内全部包装和仓储场地 | 包装、能耗和废物按 1 kg 放行净产品归一化，同时单独保留包装 | 发运记录；包装规格；秤和仪表校准；废物凭证 |
-| `cp_delivery_route` | `outbound_delivery` | 条件性出厂交付 | 提单；承运商记录；发运和收货确认 | 起点；终点；方式；区段距离；净重和毛重；利用率；特殊处理；交付质量；损失或损坏 | 采集实际路线区段和承运商数据；仅在标注为情景时使用建模路线 | kg；tonne-km；km | 每票运输或代表性路线类别 | 已声明交付期 | 扩展中全部路线 | 逐段计算 tonne-km，汇总路线结果，并使交付与工厂门口生产分离 | 提单；承运商发票；路线证据；收货确认 |
+| `cp_bom_mass_and_kitting` | `parts_supply_and_kitting` | 产品 BOM、收货、发料套件和来料废物 | BOM 导出；收货记录；称量记录；物料处置记录 | 设备族；产品和 BOM 修订版；供应商零件号；部件类别；数量；实测单件质量；板面积；可得时芯片面积；存储容量；接口数量；冷却和电源配置；废物质量与路线 | 导出受控 BOM，核对收货和产线发料，并用校准秤称量代表性零部件与废物。按配置汇总可归属投入与废物，用实测单件质量换算件数，并按合格净产品质量归一化 | kg；件；m2 板；mm2 芯片；原生容量单位 | 每次 BOM 修订和生产批次 | 与装配输出相同报告期 | 已声明配置涉及的全部场地和供应商 | 每 1 kg 参考流 | 批准 BOM；收货记录；校准证书；供应商数据集引用；核对报告 |
+| `cp_assembly_energy_and_yield` | `assembly_and_integration` | 装配投入、电力、辅助材料、输出与废料 | 产线电表；生产执行记录；发退料日志；废物联单 | 产线；配置；起止表数；输出件数和质量；机器时间；设施冷却和供电分配因子；辅助材料与冷却剂发料；废料及路线 | 可得时读取专用仪表并记录共享设施负荷的物理分配；核对物料发放、输出、退料和废料。用已声明物理因子分配共享负荷，并按装配输出 kg 归一化净投入 | kWh；kg；件；机器小时 | 每批次，并按月核对仪表 | 有代表性的连续生产期，通常不少于一个月 | 范围内每个装配场地 | 每 1 kg 参考流 | 仪表校准；生产日志；分配工作表；质量平衡闭合；废物凭证 |
+| `cp_test_configuration_power` | `functional_test` | 功能、容量、热、功率、验收和不合格记录 | 测试系统导出；功率分析仪；热日志；返工与处置日志 | 设备族；配置；固件；原生容量和测试方法；接口状态；冷却状态；功率模式；工作负载；W；持续时间；环境条件；通过或失败；不合格质量及去向 | 用校准仪器运行已声明验收序列，并保留模式—时间和工作负载设置。汇总各状态能量，按实测测试时间分配共享测试台能量，并按合格测试质量归一化 | W；kWh；原生容量单位；摄氏度；kg；件 | 每个受测批次和配置 | 与报告测试输出相同期间 | 范围内每个测试场地和测试台类型 | 每 1 kg 参考流 | 测试程序；校准记录；原始结果文件；通过—失败日志；返工闭合 |
+| `cp_packaging_and_warehouse` | `packaging_and_factory_gate` | 合格产品、包装、仓库能源与包装废物 | 发运放行；包装发料；称量记录；仓库电表；废物联单 | 净产品质量；合格件数；包装材料和质量；托盘复用；仪表或分配因子；放行数量；包装废物及路线 | 将合格产品与发运放行核对，按材料称量包装，并计量或物理分配仓储与包装能源。包装、能耗和废物按 1 kg 放行净产品归一化，同时单独保留包装 | kg；件；kWh | 每批次，并按月核对 | 与工厂门口放行相同报告期 | 范围内全部包装和仓储场地 | 每 1 kg 参考流 | 发运记录；包装规格；秤和仪表校准；废物凭证 |
+| `cp_delivery_route` | `outbound_delivery` | 条件性出厂交付 | 提单；承运商记录；发运和收货确认 | 起点；终点；方式；区段距离；净重和毛重；利用率；特殊处理；交付质量；损失或损坏 | 采集实际路线区段和承运商数据；仅在标注为情景时使用建模路线。逐段计算 tonne-km，汇总路线结果，并使交付与工厂门口生产分离 | kg；tonne-km；km | 每票运输或代表性路线类别 | 已声明交付期 | 扩展中全部路线 | 每 1 kg 参考流 | 提单；承运商发票；路线证据；收货确认 |
 
 ### 计算规则
 
@@ -577,6 +607,7 @@ sync_with: pcr.en-US.md
 | `calc_process_energy` | 装配、测试、仓储与包装 | 归一化能量 =（实测专用能量 + 物理分配的共享能量）/ 合格过程输出质量 | 起止表数；共享负荷总量；分配因子；合格输出质量 | 每 kg 过程输出的 kWh | `etsi-es-203-199-v1-3-1` |
 | `calc_power_profile` | 设备功率限定信息和可选使用阶段扩展 | 使用能量 = 各状态特定功率乘以该状态时间之和；保留工作负载、容量、冷却和接口设置 | 各状态 W；各状态小时；工作负载与配置 | 已声明特征的 kWh | `etsi-es-203-199-v1-3-1` |
 | `calc_delivery` | 条件性出厂交付 | 运输服务 = 各路线区段发运吨数乘以区段公里数之和 | 发运质量；距离；方式；路线区段 | 按方式和路线统计的 tonne-km | `etsi-es-203-199-v1-3-1` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

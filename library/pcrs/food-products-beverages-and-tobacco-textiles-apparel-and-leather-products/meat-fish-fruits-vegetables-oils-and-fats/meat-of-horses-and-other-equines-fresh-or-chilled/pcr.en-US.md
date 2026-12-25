@@ -40,7 +40,7 @@ The dataset shall declare equine species, animal origin, slaughter and cutting s
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of horses and other equines, fresh or chilled `ac93b427-13d9-411d-9521-36baea644bb5` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,13 +98,15 @@ The default boundary is cradle-to-factory-gate. Foreground control begins when l
 
 Record live horses or other equines crossing the slaughter-site gate; farm production and inbound transport remain in the upstream animal dataset.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Live horse for slaughter
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated liveweight received by identified lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -113,13 +115,15 @@ Record live horses or other equines crossing the slaughter-site gate; farm produ
 
 Record water supplied for drinking, pen washing or animal cleaning during controlled reception.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered water attributable to received lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -128,13 +132,15 @@ Record water supplied for drinking, pen washing or animal cleaning during contro
 
 Record electricity for reception lighting, ventilation, gates and directly attributable equipment.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -143,13 +149,15 @@ Record electricity for reception lighting, ventilation, gates and directly attri
 
 Record wheat straw bedding introduced into lairage pens when used.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Wheat straw bedding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net issued dry bedding mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -170,13 +178,15 @@ None.
 
 Record live equines accepted and transferred to the slaughter line after identity and fitness controls.
 
+Source basis — per reception lot.
+
 - Selected flow: Accepted live horse for slaughter
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated accepted liveweight
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per reception lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -187,13 +197,15 @@ Record live equines accepted and transferred to the slaughter line after identit
 
 Record manure removed from controlled reception and lairage as a distinct waste stream.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Equine manure
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed manure leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -202,13 +214,15 @@ Record manure removed from controlled reception and lairage as a distinct waste 
 
 Record spent straw bedding removed from pens separately from manure when managed separately.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Used wheat straw bedding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed used bedding by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -217,13 +231,15 @@ Record spent straw bedding removed from pens separately from manure when managed
 
 Record wastewater from pen washing and animal cleaning crossing to treatment.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Lairage wash wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or documented water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -232,13 +248,15 @@ Record wastewater from pen washing and animal cleaning crossing to treatment.
 
 Record a dead or rejected animal leaving reception for controlled treatment as one waste exchange.
 
+Source basis — per 1 kg accepted live equine mass.
+
 - Selected flow: Condemned equine carcass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed condemned animal mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted live equine mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -258,13 +276,15 @@ None.
 
 Record accepted live equines entering stunning and slaughter.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Accepted live horse for slaughter
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Lot transfer liveweight
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -273,13 +293,15 @@ Record accepted live equines entering stunning and slaughter.
 
 Record water used for carcass dressing, equipment rinsing and direct slaughter operations.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process water attributable to slaughter lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -288,13 +310,15 @@ Record water used for carcass dressing, equipment rinsing and direct slaughter o
 
 Record electricity for stunning, hoists, cutting, pumps and directly attributable slaughter equipment.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -303,13 +327,15 @@ Record electricity for stunning, hoists, cutting, pumps and directly attributabl
 
 Record purchased steam crossing the facility boundary for slaughter operations when used.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased steam energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -318,13 +344,15 @@ Record purchased steam crossing the facility boundary for slaughter operations w
 
 Record purchased hot water as a separate utility when it crosses the facility boundary.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased hot-water energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -333,13 +361,15 @@ Record purchased hot water as a separate utility when it crosses the facility bo
 
 Record natural gas consumed by controlled slaughter-line heating equipment.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered fuel energy on a declared lower-heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -348,13 +378,15 @@ Record natural gas consumed by controlled slaughter-line heating equipment.
 
 Record LPG consumed by slaughter-line heating equipment when this fuel is used.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Stock-reconciled LPG energy on a declared lower-heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -375,13 +407,15 @@ None.
 
 Record accepted dressed carcasses transferred to chilling after removal of hide, blood and viscera.
 
+Source basis — per slaughter lot.
+
 - Selected flow: Dressed equine carcass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated hot carcass mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -390,13 +424,15 @@ Record accepted dressed carcasses transferred to chilling after removal of hide,
 
 Record hygienically collected blood directed to an edible use as a separate co-product.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Edible equine blood
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed collected edible blood
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -405,13 +441,15 @@ Record hygienically collected blood directed to an edible use as a separate co-p
 
 Record inspected equine liver released for edible use; offal is not part of the reference meat flow.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Edible equine liver
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed released liver mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -420,13 +458,15 @@ Record inspected equine liver released for edible use; offal is not part of the 
 
 Record inspected equine heart released for edible use as a separate co-product.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Edible equine heart
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed released heart mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -435,13 +475,15 @@ Record inspected equine heart released for edible use as a separate co-product.
 
 Record the raw hide leaving the slaughter process for further processing.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Raw equine hide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed hide mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -450,13 +492,15 @@ Record the raw hide leaving the slaughter process for further processing.
 
 Record separated adipose tissue directed to rendering as a distinct co-product.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Raw equine adipose tissue for rendering
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed fat mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -467,13 +511,15 @@ Record separated adipose tissue directed to rendering as a distinct co-product.
 
 Record blood not collected for edible use and sent to treatment or rendering as a distinct waste stream.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Non-edible equine blood
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured or mass-balanced non-edible blood
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -482,13 +528,15 @@ Record blood not collected for edible use and sent to treatment or rendering as 
 
 Record removed gastrointestinal contents leaving slaughter as a separate waste stream.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Equine gastrointestinal contents
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed container change corrected for tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -497,13 +545,15 @@ Record removed gastrointestinal contents leaving slaughter as a separate waste s
 
 Record inspected viscera rejected from edible use and sent to controlled treatment.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Condemned equine viscera
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed condemned viscera by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -512,13 +562,15 @@ Record inspected viscera rejected from edible use and sent to controlled treatme
 
 Record wastewater from slaughter and carcass dressing crossing to treatment.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Slaughterhouse wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or process water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -529,13 +581,15 @@ Record wastewater from slaughter and carcass dressing crossing to treatment.
 
 Calculate direct fossil carbon dioxide from on-site natural-gas or LPG combustion as an individual elementary flow.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Fuel record multiplied by a documented fuel-specific combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-pef-method-2021-2279`
@@ -544,13 +598,15 @@ Calculate direct fossil carbon dioxide from on-site natural-gas or LPG combustio
 
 Record or calculate nitrogen oxides from controlled combustion as a separate elementary flow.
 
+Source basis — per 1 kg accepted dressed carcass.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Monitoring result or fuel record multiplied by a documented equipment-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter`
 - Sources: `ec-pef-method-2021-2279`
@@ -566,13 +622,15 @@ Record or calculate nitrogen oxides from controlled combustion as a separate ele
 
 Record dressed carcasses entering controlled chilling.
 
+Source basis — per 1 kg accepted chilled carcass.
+
 - Selected flow: Dressed equine carcass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Lot transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -581,13 +639,15 @@ Record dressed carcasses entering controlled chilling.
 
 Record electricity consumed by carcass chillers, fans, pumps and controls.
 
+Source basis — per 1 kg accepted chilled carcass.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered refrigeration electricity or documented load-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -596,13 +656,15 @@ Record electricity consumed by carcass chillers, fans, pumps and controls.
 
 Record R-717 make-up crossing the foreground boundary when the declared refrigeration system uses it.
 
+Source basis — per 1 kg accepted chilled carcass.
+
 - Selected flow: Refrigerant ammonia (R-717)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Maintenance stock issue attributable to the refrigeration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -623,13 +685,15 @@ None.
 
 Record accepted carcasses that remain fresh or chilled and have not been frozen.
 
+Source basis — per chilling lot.
+
 - Selected flow: Chilled equine carcass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated chilled carcass mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per chilling lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -640,13 +704,15 @@ Record accepted carcasses that remain fresh or chilled and have not been frozen.
 
 Record collected condensate discharged to treatment when it crosses the process boundary.
 
+Source basis — per 1 kg accepted chilled carcass.
+
 - Selected flow: Carcass chiller condensate wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered condensate discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -655,13 +721,15 @@ Record collected condensate discharged to treatment when it crosses the process 
 
 Record carcasses rejected after chilling and sent to controlled treatment.
 
+Source basis — per 1 kg accepted chilled carcass.
+
 - Selected flow: Rejected chilled equine carcass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed rejected carcass mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -672,13 +740,15 @@ Record carcasses rejected after chilling and sent to controlled treatment.
 
 Calculate R-717 released from the declared refrigeration system as one specific elementary emission.
 
+Source basis — per 1 kg accepted chilled carcass.
+
 - Selected flow: Ammonia (R-717) to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Refrigerant make-up minus documented recovery and retained stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted chilled carcass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling`
 - Sources: `ec-pef-method-2021-2279`
@@ -694,13 +764,15 @@ Calculate R-717 released from the declared refrigeration system as one specific 
 
 Record chilled carcasses or sides entering standard cutting and deboning.
 
+Source basis — per 1 kg accepted meat before packaging.
+
 - Selected flow: Chilled equine carcass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Lot transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -709,13 +781,15 @@ Record chilled carcasses or sides entering standard cutting and deboning.
 
 Record water used directly for cutting-room rinsing or product-contact operations.
 
+Source basis — per 1 kg accepted meat before packaging.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered cutting-room water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -724,13 +798,15 @@ Record water used directly for cutting-room rinsing or product-contact operation
 
 Record electricity for saws, knives, conveyors, local cooling and directly attributable equipment.
 
+Source basis — per 1 kg accepted meat before packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -751,13 +827,15 @@ None.
 
 Record accepted skeletal meat cuts transferred to packaging without freezing.
 
+Source basis — per cutting lot.
+
 - Selected flow: Equine meat, fresh or chilled, unpacked
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Calibrated accepted meat mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per cutting lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -766,13 +844,15 @@ Record accepted skeletal meat cuts transferred to packaging without freezing.
 
 Record separated bones directed to a declared recovery or rendering use.
 
+Source basis — per 1 kg accepted meat before packaging.
+
 - Selected flow: Raw equine bones
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed bone mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -781,13 +861,15 @@ Record separated bones directed to a declared recovery or rendering use.
 
 Record edible or renderable fat trimmings separately from meat and other tissues.
 
+Source basis — per 1 kg accepted meat before packaging.
+
 - Selected flow: Raw equine fat trimmings
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed fat trimming mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -798,13 +880,15 @@ Record edible or renderable fat trimmings separately from meat and other tissues
 
 Record tissue rejected during cutting and sent to controlled treatment.
 
+Source basis — per 1 kg accepted meat before packaging.
+
 - Selected flow: Condemned equine tissue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed condemned tissue by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -813,13 +897,15 @@ Record tissue rejected during cutting and sent to controlled treatment.
 
 Record cutting-room wastewater crossing to treatment.
 
+Source basis — per 1 kg accepted meat before packaging.
+
 - Selected flow: Meat cutting wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or documented water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -839,13 +925,15 @@ None.
 
 Record water used for cleaning and disinfection of controlled production areas.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered sanitation water or documented area-time allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -854,13 +942,15 @@ Record water used for cleaning and disinfection of controlled production areas.
 
 Record electricity for pumps, pressure washers, dosing and sanitation equipment.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or documented equipment-time allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -869,13 +959,15 @@ Record electricity for pumps, pressure washers, dosing and sanitation equipment.
 
 Record purchased steam used for sanitation when it crosses the facility boundary.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased steam energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -884,13 +976,15 @@ Record purchased steam used for sanitation when it crosses the facility boundary
 
 Record purchased hot water crossing the facility boundary for cleaning and disinfection.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased hot-water energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -899,13 +993,15 @@ Record purchased hot water crossing the facility boundary for cleaning and disin
 
 Record natural gas consumed by an on-site sanitation hot-water or steam system.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered fuel energy on a declared lower-heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -914,13 +1010,15 @@ Record natural gas consumed by an on-site sanitation hot-water or steam system.
 
 Record sodium hydroxide active substance used in the declared cleaning formulation.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Formulation issue multiplied by verified sodium-hydroxide concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -929,13 +1027,15 @@ Record sodium hydroxide active substance used in the declared cleaning formulati
 
 Record peracetic acid active substance used in the declared disinfectant formulation.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Peracetic acid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Formulation issue multiplied by verified peracetic-acid concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -960,13 +1060,15 @@ None.
 
 Record spent cleaning and disinfection water crossing to treatment.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Slaughterhouse sanitation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered sanitation discharge or water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -975,13 +1077,15 @@ Record spent cleaning and disinfection water crossing to treatment.
 
 Record solids removed by wastewater screening as one waste stream.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Slaughterhouse wastewater screenings
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed screenings corrected for container tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -990,13 +1094,15 @@ Record solids removed by wastewater screening as one waste stream.
 
 Record sludge leaving controlled wastewater treatment as a distinct waste stream.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Slaughterhouse wastewater-treatment sludge
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed sludge with declared dry-matter basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-jrc-sa-bref-2024`
@@ -1007,13 +1113,15 @@ Record sludge leaving controlled wastewater treatment as a distinct waste stream
 
 Calculate direct fossil carbon dioxide from sanitation boiler natural gas.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Fuel record multiplied by a documented combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-pef-method-2021-2279`
@@ -1022,13 +1130,15 @@ Calculate direct fossil carbon dioxide from sanitation boiler natural gas.
 
 Record or calculate nitrogen oxides from the sanitation boiler separately.
 
+Source basis — per 1 kg accepted meat.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Monitoring result or fuel record multiplied by a documented equipment factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg accepted meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation`
 - Sources: `ec-pef-method-2021-2279`
@@ -1044,13 +1154,15 @@ Record or calculate nitrogen oxides from the sanitation boiler separately.
 
 Record accepted unpacked meat entering packaging and cold storage.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Equine meat, fresh or chilled, unpacked
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Lot transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1059,13 +1171,15 @@ Record accepted unpacked meat entering packaging and cold storage.
 
 Record the declared PA/PE vacuum film used for primary packaging.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Polyamide-polyethylene vacuum packaging film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Roll issue less verified remainder
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1074,13 +1188,15 @@ Record the declared PA/PE vacuum film used for primary packaging.
 
 Record PET trays used for the declared product presentation.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Polyethylene terephthalate meat tray
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean empty-tray mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1089,13 +1205,15 @@ Record PET trays used for the declared product presentation.
 
 Record cellulose absorbent pads applied to the declared pack.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Cellulose absorbent meat pad
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean dry pad mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1104,13 +1222,15 @@ Record cellulose absorbent pads applied to the declared pack.
 
 Record printed paper labels applied to packs or shipping units.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Printed paper meat label
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured mean label mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1119,13 +1239,15 @@ Record printed paper labels applied to packs or shipping units.
 
 Record the attributable share of corrugated shipping cartons.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Corrugated paperboard meat shipping carton
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Empty-carton mass allocated by packed net meat mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1134,13 +1256,15 @@ Record the attributable share of corrugated shipping cartons.
 
 Record electricity for vacuum packaging, sealing, labelling and directly attributable equipment.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or documented equipment-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1149,13 +1273,15 @@ Record electricity for vacuum packaging, sealing, labelling and directly attribu
 
 Record chilled-room refrigeration electricity separately from packaging electricity.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered cold-room electricity allocated by occupied mass and time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1164,13 +1290,15 @@ Record chilled-room refrigeration electricity separately from packaging electric
 
 Record R-717 make-up attributable to cold storage when this declared refrigeration technology is used.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Refrigerant ammonia (R-717)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Maintenance stock issue attributable to the cold-storage system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1179,13 +1307,15 @@ Record R-717 make-up attributable to cold storage when this declared refrigerati
 
 Record diesel consumed by backup generation attributable to chilled storage when operated.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or stock-reconciled diesel on a declared lower-heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1206,13 +1336,15 @@ None.
 
 Record released fresh or chilled equine skeletal meat at factory gate; removable packaging is excluded from reference mass.
 
+Output measurement — Calibrated net meat mass normalized to 1 kg. Source basis — per packaging and storage lot.
+
 - Selected flow: Meat of horses and other equines, fresh or chilled `ac93b427-13d9-411d-9521-36baea644bb5`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Calibrated net meat mass normalized to 1 kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per packaging and storage lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1223,13 +1355,15 @@ Record released fresh or chilled equine skeletal meat at factory gate; removable
 
 Record damaged or trimmed PA/PE film leaving packaging as waste.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Waste polyamide-polyethylene film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed packaging waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1238,13 +1372,15 @@ Record damaged or trimmed PA/PE film leaving packaging as waste.
 
 Record damaged cartons and paperboard leaving packaging as waste.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Waste corrugated paperboard
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed paperboard waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1253,13 +1389,15 @@ Record damaged cartons and paperboard leaving packaging as waste.
 
 Record packaged meat rejected before factory-gate release and sent to controlled treatment.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Rejected fresh or chilled equine meat
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed rejected net meat mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product specific (`product_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1270,13 +1408,15 @@ Record packaged meat rejected before factory-gate release and sent to controlled
 
 Calculate R-717 released from the cold-storage refrigeration system as a separate elementary flow.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Ammonia (R-717) to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Refrigerant make-up minus documented recovery and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1285,13 +1425,15 @@ Calculate R-717 released from the cold-storage refrigeration system as a separat
 
 Calculate fossil carbon dioxide from diesel burned for backup cold-storage electricity.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Diesel record multiplied by a documented combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1300,13 +1442,15 @@ Calculate fossil carbon dioxide from diesel burned for backup cold-storage elect
 
 Record or calculate nitrogen oxides from backup diesel combustion separately.
 
+Source basis — per 1 kg net reference meat.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Monitoring result or diesel record multiplied by a documented equipment factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: per 1 kg net reference meat
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `ec-pef-method-2021-2279`
@@ -1327,12 +1471,12 @@ Record or calculate nitrogen oxides from backup diesel combustion separately.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_reception` | `p_animal_reception` | Live animals, water, electricity, accepted animals and reception wastes | Animal register, weighbridge, meter, bedding and waste records | animal_or_lot_id; species; origin; liveweight; arrival; acceptance; water; electricity; bedding; manure; wastewater; rejected mass | Calibrated liveweight, meters, stock issue and waste weighing linked to lot identity | kg; m3; kWh | Every lot | Representative production period, normally 12 consecutive months or the complete shorter campaign | All controlled reception and lairage areas | Sum each atomic exchange and normalize by accepted liveweight | Identity records; scale calibration; meters; stock and waste tickets |
-| `cp_slaughter` | `p_slaughter_dressing` | Animals, water, stage energy, carcass, specific co-products, wastes and combustion emissions | Slaughter batch, meter, weighing, inspection and destination records | lot_id; liveweight; water; electricity; steam; hot_water; gas; LPG; carcass_mass; each co-product; each waste; destination; factor | Calibrated scales, sub-meters, product and inspection records, destination tickets and documented emission calculations | kg; m3; kWh; MJ | Every lot and meter period | Same period as reference production | All controlled slaughter and dressing lines | Normalize each exchange by accepted dressed carcass mass and retain gross outputs | Calibration; batch genealogy; meters; inspection; destination and factor records |
-| `cp_chilling` | `p_carcass_chilling` | Carcass, electricity, R-717, chilled output, condensate, rejects and release | Lot transfer, refrigeration meter and maintenance records | lot_id; input_mass; output_mass; temperature_state; electricity; refrigerant_issue; recovery; stock_change; condensate; reject_mass | Calibrated weighing, sub-metering, refrigeration logs and refrigerant balance | kg; kWh; m3 | Every lot and maintenance event | Same period as reference production | All controlled carcass chillers | Normalize by accepted chilled carcass mass | Lot record; meter; maintenance log; refrigerant reconciliation |
-| `cp_cutting` | `p_cutting_deboning` | Chilled carcass, water, electricity, meat, bones, fat, condemned tissue and wastewater | Cutting batch, meter, weighing and destination records | lot_id; presentation; bone_status; input_mass; water; electricity; accepted_meat; bones; fat; condemned_tissue; wastewater | Calibrated batch weighing, meters and destination records | kg; m3; kWh | Every cutting lot | Same period as reference production | All controlled cutting and deboning rooms | Normalize by accepted meat before packaging and reconcile named outputs | Batch genealogy; calibration; meters; inspection and destination records |
-| `cp_sanitation` | `p_cleaning_sanitation` | Water, energy, active chemicals, wastewater, screenings, sludge and emissions | Sanitation schedule, recipe, stock, meter and treatment records | area; duration; water; electricity; steam; hot_water; gas; formulation_mass; active_concentration; wastewater; screenings; sludge; factors | Meters, verified formulation concentrations, stock reconciliation, waste weighing and documented emission calculations | kg; m3; kWh; MJ | Every sanitation cycle and treatment period | Same period as reference production | All controlled processing areas and on-site wastewater treatment | Allocate by cleaned area-time or measured process driver and normalize by accepted meat | Schedule; SDS; recipe; meters; calibration; treatment and factor records |
-| `cp_packaging_storage` | `p_packaging_cold_storage` | Meat, each package, stage electricity, R-717, diesel, reference output, wastes and emissions | Packaging BoM, count, weighing, meter, storage and maintenance records | lot_id; net_meat; package_SKU; count; unit_mass; packaging_electricity; storage_electricity; mass_time; refrigerant; diesel; rejects; waste | Approved BoM, calibrated net weighing, component sampling, sub-metering and maintenance balance | kg; count; kWh; MJ | Every lot, storage period and maintenance event | Same period as reference production | All controlled packing and chilled-storage areas | Normalize by net released meat; allocate shared cold storage by occupied mass-time | BoM; sample weights; scale and meter calibration; cold-room and maintenance logs |
+| `cp_reception` | `p_animal_reception` | Live animals, water, electricity, accepted animals and reception wastes | Animal register, weighbridge, meter, bedding and waste records | animal_or_lot_id; species; origin; liveweight; arrival; acceptance; water; electricity; bedding; manure; wastewater; rejected mass | Calibrated liveweight, meters, stock issue and waste weighing linked to lot identity. Sum each atomic exchange and normalize by accepted liveweight | kg; m3; kWh | Every lot | Representative production period, normally 12 consecutive months or the complete shorter campaign | All controlled reception and lairage areas | per 1 kg reference flow | Identity records; scale calibration; meters; stock and waste tickets |
+| `cp_slaughter` | `p_slaughter_dressing` | Animals, water, stage energy, carcass, specific co-products, wastes and combustion emissions | Slaughter batch, meter, weighing, inspection and destination records | lot_id; liveweight; water; electricity; steam; hot_water; gas; LPG; carcass_mass; each co-product; each waste; destination; factor | Calibrated scales, sub-meters, product and inspection records, destination tickets and documented emission calculations. Normalize each exchange by accepted dressed carcass mass and retain gross outputs | kg; m3; kWh; MJ | Every lot and meter period | Same period as reference production | All controlled slaughter and dressing lines | per 1 kg reference flow | Calibration; batch genealogy; meters; inspection; destination and factor records |
+| `cp_chilling` | `p_carcass_chilling` | Carcass, electricity, R-717, chilled output, condensate, rejects and release | Lot transfer, refrigeration meter and maintenance records | lot_id; input_mass; output_mass; temperature_state; electricity; refrigerant_issue; recovery; stock_change; condensate; reject_mass | Calibrated weighing, sub-metering, refrigeration logs and refrigerant balance. Normalize by accepted chilled carcass mass | kg; kWh; m3 | Every lot and maintenance event | Same period as reference production | All controlled carcass chillers | per 1 kg reference flow | Lot record; meter; maintenance log; refrigerant reconciliation |
+| `cp_cutting` | `p_cutting_deboning` | Chilled carcass, water, electricity, meat, bones, fat, condemned tissue and wastewater | Cutting batch, meter, weighing and destination records | lot_id; presentation; bone_status; input_mass; water; electricity; accepted_meat; bones; fat; condemned_tissue; wastewater | Calibrated batch weighing, meters and destination records. Normalize by accepted meat before packaging and reconcile named outputs | kg; m3; kWh | Every cutting lot | Same period as reference production | All controlled cutting and deboning rooms | per 1 kg reference flow | Batch genealogy; calibration; meters; inspection and destination records |
+| `cp_sanitation` | `p_cleaning_sanitation` | Water, energy, active chemicals, wastewater, screenings, sludge and emissions | Sanitation schedule, recipe, stock, meter and treatment records | area; duration; water; electricity; steam; hot_water; gas; formulation_mass; active_concentration; wastewater; screenings; sludge; factors | Meters, verified formulation concentrations, stock reconciliation, waste weighing and documented emission calculations. Allocate by cleaned area-time or measured process driver and normalize by accepted meat | kg; m3; kWh; MJ | Every sanitation cycle and treatment period | Same period as reference production | All controlled processing areas and on-site wastewater treatment | per 1 kg reference flow | Schedule; SDS; recipe; meters; calibration; treatment and factor records |
+| `cp_packaging_storage` | `p_packaging_cold_storage` | Meat, each package, stage electricity, R-717, diesel, reference output, wastes and emissions | Packaging BoM, count, weighing, meter, storage and maintenance records | lot_id; net_meat; package_SKU; count; unit_mass; packaging_electricity; storage_electricity; mass_time; refrigerant; diesel; rejects; waste | Approved BoM, calibrated net weighing, component sampling, sub-metering and maintenance balance. Normalize by net released meat; allocate shared cold storage by occupied mass-time | kg; count; kWh; MJ | Every lot, storage period and maintenance event | Same period as reference production | All controlled packing and chilled-storage areas | per 1 kg reference flow | BoM; sample weights; scale and meter calibration; cold-room and maintenance logs |
 
 ### Calculation Rules
 
@@ -1345,6 +1489,7 @@ Record or calculate nitrogen oxides from backup diesel combustion separately.
 | `calc_combustion_emission` | Natural gas, LPG and diesel | Multiply each foreground fuel record by a documented fuel- and equipment-specific factor for each named emission | fuel energy; factor and unit | kg named elementary emission | `ec-pef-method-2021-2279` |
 | `calc_component_packaging_mass` | Counted packaging | Count × measured mean empty unit mass for the same packaging SKU and period | count; sampled unit masses | kg named packaging component | `ec-pef-method-2021-2279` |
 | `calc_cold_storage_allocation` | Shared chilled storage | Metered cold-room electricity × declared product occupied mass-time / total occupied mass-time | meter; product mass; storage time; total mass-time | kWh attributable to product lot | `ec-pef-method-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

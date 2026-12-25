@@ -33,11 +33,11 @@ Mining, ore beneficiation, mine-site leaching, scrap collection before refinery 
 | How much | 1 kg net gold product at the facility gate |
 | How well | Conforming to the producer's declared fineness, physical form, dimensions or particle specification, alloy status, and platinum-plating status |
 | How long or cycle | One production lot or campaign represented by the reporting period; no use duration is assigned |
-| reference_flow_link | The output row `output_gold` is the quantitative reference |
+| reference_flow_link | `output_gold` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Gold `4ceb691b-15cf-4775-b55e-06a0370973a7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Mining, ore beneficiation, mine-site leaching, scrap collection before refinery 
 | Required qualifiers | final physical form; gold fineness and assay method; alloy composition; platinum-plating presence and coating basis; production route; primary/intermediate or recycled feed route; facility geography; reporting period; net-mass boundary; packaging exclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The output row `output_gold` is the quantitative reference
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Doré bullion is recorded when it enters the foreground gate as a product input.
 - Amount rule: measured net mass of accepted doré lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_assay`
@@ -114,7 +116,7 @@ Record metered alternating-current electricity consumed by included production a
 - Amount rule: measured electricity consumption allocated to included operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -129,7 +131,7 @@ Record gaseous natural gas when used in included furnaces, dryers, or thermal en
 - Amount rule: measured delivered gas at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -144,7 +146,7 @@ Record industrial oxygen only when used in cupellation, oxy-fuel melting, oxidat
 - Amount rule: measured oxygen delivered at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_reagent_records`
@@ -159,7 +161,7 @@ Record process water supplied for dissolution, washing, granulation, electrolyte
 - Amount rule: measured fresh process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -174,7 +176,7 @@ Record hydrochloric acid solution only for a route that consumes it. Supplied co
 - Amount rule: measured mass of supplied hydrochloric acid solution and recorded concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
@@ -189,7 +191,7 @@ Record nitric acid only when aqua regia or another included nitric-acid operatio
 - Amount rule: measured mass of supplied nitric acid with concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
@@ -204,7 +206,7 @@ Record sodium hydroxide consumed in off-gas scrubbing, wastewater neutralization
 - Amount rule: measured mass of supplied sodium hydroxide product or solution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
@@ -219,7 +221,7 @@ Record quicklime only when consumed in attributable wastewater neutralization. D
 - Amount rule: measured mass of quicklime consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
@@ -234,7 +236,7 @@ Record sulfur dioxide only when used to precipitate gold from solution; retain p
 - Amount rule: measured mass supplied to gold precipitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_reagent_records`
@@ -249,7 +251,7 @@ Record chlorine only when used in Miller refining, hydrochloric-acid/chlorine di
 - Amount rule: measured mass supplied to included operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_reagent_records`
@@ -266,7 +268,7 @@ Record accepted waste and scrap of gold or gold-clad metal only for the secondar
 - Amount rule: measured net mass of accepted gold-scrap lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_assay`
@@ -284,12 +286,14 @@ No elementary input is prescribed. Any directly withdrawn resource must be added
 
 Record the saleable product after final assay and weighing. Form, fineness, dimensions or particle specification, alloy composition, and platinum-plating status must match the declared reference product.
 
+Output measurement — measured net mass of conforming saleable gold product.
+
 - Selected flow: Gold `4ceb691b-15cf-4775-b55e-06a0370973a7`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of conforming saleable gold product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_assay`
@@ -306,7 +310,7 @@ Record one measured wastewater stream transferred from included operations to tr
 - Amount rule: measured mass of the defined refinery wastewater stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -321,7 +325,7 @@ Record dewatered metal-hydroxide sludge generated by neutralizing and filtering 
 - Amount rule: measured wet mass with dry-matter fraction and destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -333,12 +337,14 @@ Record dewatered metal-hydroxide sludge generated by neutralizing and filtering 
 
 Record direct fossil carbon dioxide from combustion within included operations. Exclude upstream electricity emissions.
 
+Source basis — per 1 kg reference gold product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated direct fossil CO2 from measured fuel use and documented carbon/oxidation basis, or measured stack mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel_records`
@@ -353,7 +359,7 @@ Record measured post-abatement hydrogen chloride released from included refinery
 - Amount rule: measured post-abatement stack release integrated over the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emission_records`
@@ -368,7 +374,7 @@ Record measured post-abatement chlorine when chlorine operations apply. Select a
 - Amount rule: measured post-abatement stack release integrated over the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emission_records`
@@ -383,7 +389,7 @@ Record nitrogen-oxide monitoring as nitrogen dioxide mass only when the method r
 - Amount rule: measured post-abatement nitrogen dioxide release integrated over the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference gold product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emission_records`
@@ -400,17 +406,19 @@ Record nitrogen-oxide monitoring as nitrogen dioxide mass only when the method r
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_and_assay` | `gold_refining_and_forming` | accepted feed, product, and contained-gold balance | scale record and laboratory assay | lot_id; time; gross_mass; tare_mass; net_mass; dry_fraction; Au_assay; other_assays; assay_method; sample_id; form; disposition | Calibrated weighing and documented representative sampling/assay for each lot | kg; mass fraction | Every lot | Full reporting period | Receiving, intermediate, and dispatch points | Calculate contained metal by lot before period aggregation | Scale calibration; sampling plan; laboratory QA/QC; chain of custody; reconciliation |
-| `cp_energy_and_fuel_records` | `gold_refining_and_forming` | electricity, natural gas, and direct fossil CO2 | meter, invoice, and fuel specification | meter_id; readings; unit; time; allocation_driver; gas_conditions; carbon_factor; oxidation_basis | Read calibrated meters, reconcile invoices, and assign only included operations | MJ; kWh; m3 | At least monthly and at campaign change | Full reporting period | Included production and control equipment | Sum each carrier, subtract documented exports, normalize to product, and calculate direct CO2 separately | Calibration; invoices; reconciliation; fuel specification |
-| `cp_gas_reagent_records` | `gold_refining_and_forming` | oxygen, sulfur dioxide, and chlorine | flow meter, tank/cylinder issue, or invoice | identity; purity; state; mass_or_volume; reference_conditions; issue_quantity; operation; lot_id | Reconcile delivery and issue records to operation and campaign | kg; m3 | Each delivery or issue | Full reporting period | Included refining operations | Sum each gas separately by consuming route | Calibration; supplier certificate; stock reconciliation |
-| `cp_water_records` | `gold_refining_and_forming` | fresh process water | water meter and transfer record | meter_id; source; readings; unit; density; operation; recycled_return | Meter fresh water separately from recycled water | kg; m3 | At least monthly | Full reporting period | Included supply points | Convert volume only with documented density; prevent recycled-water double count | Calibration; water balance; invoice or abstraction record |
-| `cp_reagent_records` | `gold_refining_and_forming` | liquid and solid reagents | purchase, stock, batch, and dosing records | identity; concentration; grade; state; opening_stock; receipts; closing_stock; issued; returns; operation; lot_id | Reconcile stock change and dosing for each chemical separately | kg product; kg active | Each batch with monthly reconciliation | Full reporting period | Reagent stores and dosing points | Use opening plus receipts minus closing minus returns; report product and active basis separately | Supplier certificate; stock reconciliation; calibrated dosing record |
-| `cp_waste_records` | `gold_refining_and_forming` | wastewater and hydroxide sludge | meter/scale, analysis, and transfer manifest | stream_id; stage; mass_or_volume; density; pH; dry_fraction; metals; anions; destination; waste_code; date | Meter each defined stream and retain representative analysis and transfer evidence | kg; m3; mass fraction | Each transfer or continuous total | Full reporting period | Attributable treatment transfers | Aggregate each stream by treatment state and destination; prevent pre/post-treatment double count | Calibration; laboratory QA/QC; manifest; treatment log |
-| `cp_stack_emission_records` | `gold_refining_and_forming` | post-abatement HCl, chlorine, and NO2 | monitor or stack test plus operating log | source_id; pollutant; concentration; flow; reference_conditions; correction; duration; method; detection_limit; hours; abatement_status | Pair concentration with dry-gas flow and operating time using the applicable method | kg; mg/Nm3; Nm3/h | Permit frequency or continuous | Representative operating states in the reporting period | Each attributable emission point | Calculate mass by source and sum only like substances on the same chemical basis | Calibration; accredited report; detection-limit rule; operating logs |
+| `cp_material_mass_and_assay` | `gold_refining_and_forming` | accepted feed, product, and contained-gold balance | scale record and laboratory assay | lot_id; time; gross_mass; tare_mass; net_mass; dry_fraction; Au_assay; other_assays; assay_method; sample_id; form; disposition | Calibrated weighing and documented representative sampling/assay for each lot. Calculate contained metal by lot before period aggregation | kg; mass fraction | Every lot | Full reporting period | Receiving, intermediate, and dispatch points | per 1 kg reference flow | Scale calibration; sampling plan; laboratory QA/QC; chain of custody; reconciliation |
+| `cp_energy_and_fuel_records` | `gold_refining_and_forming` | electricity, natural gas, and direct fossil CO2 | meter, invoice, and fuel specification | meter_id; readings; unit; time; allocation_driver; gas_conditions; carbon_factor; oxidation_basis | Read calibrated meters, reconcile invoices, and assign only included operations. Sum each carrier, subtract documented exports, normalize to product, and calculate direct CO2 separately | MJ; kWh; m3 | At least monthly and at campaign change | Full reporting period | Included production and control equipment | per 1 kg reference flow | Calibration; invoices; reconciliation; fuel specification |
+| `cp_gas_reagent_records` | `gold_refining_and_forming` | oxygen, sulfur dioxide, and chlorine | flow meter, tank/cylinder issue, or invoice | identity; purity; state; mass_or_volume; reference_conditions; issue_quantity; operation; lot_id | Reconcile delivery and issue records to operation and campaign. Sum each gas separately by consuming route | kg; m3 | Each delivery or issue | Full reporting period | Included refining operations | per 1 kg reference flow | Calibration; supplier certificate; stock reconciliation |
+| `cp_water_records` | `gold_refining_and_forming` | fresh process water | water meter and transfer record | meter_id; source; readings; unit; density; operation; recycled_return | Meter fresh water separately from recycled water. Convert volume only with documented density; prevent recycled-water double count | kg; m3 | At least monthly | Full reporting period | Included supply points | per 1 kg reference flow | Calibration; water balance; invoice or abstraction record |
+| `cp_reagent_records` | `gold_refining_and_forming` | liquid and solid reagents | purchase, stock, batch, and dosing records | identity; concentration; grade; state; opening_stock; receipts; closing_stock; issued; returns; operation; lot_id | Reconcile stock change and dosing for each chemical separately. Use opening plus receipts minus closing minus returns; report product and active basis separately | kg product; kg active | Each batch with monthly reconciliation | Full reporting period | Reagent stores and dosing points | per 1 kg reference flow | Supplier certificate; stock reconciliation; calibrated dosing record |
+| `cp_waste_records` | `gold_refining_and_forming` | wastewater and hydroxide sludge | meter/scale, analysis, and transfer manifest | stream_id; stage; mass_or_volume; density; pH; dry_fraction; metals; anions; destination; waste_code; date | Meter each defined stream and retain representative analysis and transfer evidence. Aggregate each stream by treatment state and destination; prevent pre/post-treatment double count | kg; m3; mass fraction | Each transfer or continuous total | Full reporting period | Attributable treatment transfers | per 1 kg reference flow | Calibration; laboratory QA/QC; manifest; treatment log |
+| `cp_stack_emission_records` | `gold_refining_and_forming` | post-abatement HCl, chlorine, and NO2 | monitor or stack test plus operating log | source_id; pollutant; concentration; flow; reference_conditions; correction; duration; method; detection_limit; hours; abatement_status | Pair concentration with dry-gas flow and operating time using the applicable method. Calculate mass by source and sum only like substances on the same chemical basis | kg; mg/Nm3; Nm3/h | Permit frequency or continuous | Representative operating states in the reporting period | Each attributable emission point | per 1 kg reference flow | Calibration; accredited report; detection-limit rule; operating logs |
 
 ### Calculation Rules
 

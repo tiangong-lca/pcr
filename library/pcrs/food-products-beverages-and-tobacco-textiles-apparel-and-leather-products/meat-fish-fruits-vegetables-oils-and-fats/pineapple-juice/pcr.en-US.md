@@ -35,11 +35,11 @@ The default product system is cradle-to-final-manufacturing-gate. Foreground pro
 | How much | 1 kg net pineapple juice, excluding primary, secondary, and tertiary packaging |
 | How well | Unfermented but fermentable; direct juice retains the soluble-solids level of the extracted juice except permitted same-species blending; reconstituted juice targets at least 12.8 degrees Brix at 20 degrees C unless a documented applicable authenticity provision permits another value |
 | How long or cycle | One released production lot at the final manufacturing plant gate after the declared preservation and filling steps; no use duration is assigned |
-| reference_flow_link | Final product output row `pineapple_juice_output` |
+| reference_flow_link | `pineapple_juice_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Pineapple juice `3d2b95ad-8673-4718-a728-e1e7d17b4271` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The default product system is cradle-to-final-manufacturing-gate. Foreground pro
 | Required qualifiers | production route: direct or from concentrate; pineapple species or commercial variety when known; juice form: clear or cloudy; measured degrees Brix and measurement temperature; preservation technology; packaging format and net fill; storage-temperature requirement; production geography; production period; allocation treatment for pineapple residues and other co-products |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Final product output row `pineapple_juice_output`
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +113,7 @@ Record fresh pineapple accepted for the direct route or pineapple juice concentr
 - Amount rule: weigh accepted starting material by lot and subtract documented receiving rejects from gross receipt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -127,12 +131,14 @@ Record fresh pineapple accepted for the direct route or pineapple juice concentr
 
 Record transport from the supplier dispatch point to the processing plant for starting material and other major supplies.
 
+Source basis — per 1 kg final pineapple juice.
+
 - Selected flow: Freight transport service; Tiangong UUID unresolved
 - Flow property / unit: Transport service / tkm
 - Amount rule: transported mass in tonnes multiplied by route distance in kilometres
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport_records`
@@ -155,7 +161,7 @@ Record potable or otherwise specification-compliant water supplied for fruit was
 - Amount rule: metered withdrawal minus separately metered recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -177,13 +183,15 @@ Record potable or otherwise specification-compliant water supplied for fruit was
 
 Record the mass transferred to extraction or reconstitution after receiving losses and rejects.
 
+Source basis — per receiving-process output.
+
 - Selected flow: Accepted pineapple material; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-fruit-processing-1995`
@@ -199,7 +207,7 @@ Record damaged, immature, contaminated, or otherwise nonconforming material by i
 - Amount rule: weighed rejects by destination and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_records`
@@ -223,13 +231,15 @@ Record damaged, immature, contaminated, or otherwise nonconforming material by i
 
 Transfer the accepted direct-route fruit mass without adding another upstream burden.
 
+Source basis — per extraction-process output.
+
 - Selected flow: Accepted pineapple material; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer from `accepted_material`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per extraction-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-fruit-processing-1995`; `fao-fruit-juice-processing-2001`
@@ -243,7 +253,7 @@ Record electricity for conveyors, peeling or preparation, crushers, extractors, 
 - Amount rule: submetered electricity or allocated facility meter data for the extraction process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -265,13 +275,15 @@ Record electricity for conveyors, peeling or preparation, crushers, extractors, 
 
 Record juice leaving mechanical extraction and finishing before final formulation or preservation.
 
+Source basis — per extraction-process output.
+
 - Selected flow: Raw pineapple juice intermediate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured tank transfer or mass-balance calculation from calibrated vessel levels and density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per extraction-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 - Sources: `fao-fruit-processing-1995`; `codex-cxs-247-2005`
@@ -287,7 +299,7 @@ Measure each separable residue stream and declare whether it is waste, a co-prod
 - Amount rule: weighed wet mass by residue type and destination; record dry matter when used for allocation or sale
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_records`
@@ -311,12 +323,14 @@ Measure each separable residue stream and declare whether it is waste, a co-prod
 
 Record raw finished juice for the direct route or pineapple juice concentrate for the from-concentrate route; never merge the two without route-share metadata.
 
+Source basis — per batch and per 1 kg final pineapple juice.
+
 - Selected flow: Raw pineapple juice intermediate or pineapple juice concentrate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch and per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_formulation`
@@ -331,7 +345,7 @@ Record potable water incorporated into from-concentrate juice. Set this row to z
 - Amount rule: metered or batch-weighed water actually incorporated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_formulation`
@@ -354,7 +368,7 @@ Record restored pineapple aroma, pulp or cells and every permitted ingredient or
 - Amount rule: batch-weighed amount by named material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_formulation`
@@ -368,13 +382,15 @@ Record restored pineapple aroma, pulp or cells and every permitted ingredient or
 
 Record the released batch transferred to preservation after formulation and Brix verification.
 
+Source basis — per blending-process output.
+
 - Selected flow: Standardized pineapple juice intermediate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch output after samples, spills, and hold-up losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per blending-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_formulation`
 - Sources: `codex-cxs-247-2005`; `eu-directive-2012-12`
@@ -394,7 +410,7 @@ Record electricity for pumps, heat exchangers, chillers, aseptic equipment, fill
 - Amount rule: submetered electricity or documented allocation of facility meter data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -417,7 +433,7 @@ Record steam, hot water, direct fuel, or other thermal supply for pasteurization
 - Amount rule: metered thermal energy or fuel quantity converted with a declared factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -440,7 +456,7 @@ Record primary container, closure, label, secondary carton or film, pallet share
 - Amount rule: purchased or issued packaging less documented unused returns, divided by conforming net juice output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -462,12 +478,14 @@ Record primary container, closure, label, secondary carton or film, pallet share
 
 This is the reference product after declared preservation and filling. Packaging is inventoried separately and excluded from the reference mass.
 
+Output measurement — 1 kg conforming net juice after normalization from collected production records.
+
 - Selected flow: Pineapple juice `3d2b95ad-8673-4718-a728-e1e7d17b4271`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg conforming net juice after normalization from collected production records
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_product_release`
@@ -493,7 +511,7 @@ Record damaged containers, start-up and changeover losses, off-specification fil
 - Amount rule: weighed or mass-balanced quantity by material and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residual_records`
@@ -522,7 +540,7 @@ Record clean-in-place, clean-out-of-place, floor, container, and equipment-rinse
 - Amount rule: metered water by cleaning circuit or allocated from facility records using documented cleaning schedules
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -545,7 +563,7 @@ Record each detergent, disinfectant, acid, alkali, or sanitation agent by active
 - Amount rule: issued quantity corrected for inventory change and unused returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -572,7 +590,7 @@ Record wastewater from washing, extraction, formulation, cooling, cleaning, and 
 - Amount rule: metered discharge or water balance, with measured concentration or load data retained separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -595,7 +613,7 @@ Record sludge, screenings, and separated solids by wet mass, dry matter when ava
 - Amount rule: weighed removal or calculated from measured volume and solids concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final pineapple juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -625,16 +643,16 @@ Record sludge, screenings, and separated solids by wet mass, dry matter when ava
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `fruit_or_concentrate_receipt`; `juice_extraction` | starting material, accepted material, intermediates, and residues | weighbridge, calibrated scale, tank, and batch records | lot id; route; material name; gross mass; reject mass; transfer mass; density and temperature if volume-derived | direct weighing or calibrated tank measurement | kg | each lot or batch | full declared production period | every included site and route | sum by material and route; reconcile opening and closing inventories | calibration records; batch tickets; inventory reconciliation |
-| `cp_transport_records` | `fruit_or_concentrate_receipt` | incoming transport | supplier dispatch and freight records | material; shipped mass; origin; destination; distance; mode; vehicle; load factor; empty return | document review and route calculation | kg, km, tkm | each shipment or representative route with coverage stated | full declared production period | all material incoming routes | mass-weighted tkm by material and mode | invoices; delivery notes; route evidence |
-| `cp_water_records` | `fruit_or_concentrate_receipt`; `cleaning_and_residuals` | washing, cleaning, cooling, and incorporated water | meters, tank records, and utility bills | meter id; opening and closing readings; reuse; purpose; downtime; production output | calibrated meter preferred; documented balance otherwise | kg or m3 | continuous or each shift; monthly reconciliation | full declared production period | each site and major water circuit | withdrawal minus measured reuse, normalized to conforming output | meter calibration; bill reconciliation; water balance |
-| `cp_energy_records` | `juice_extraction`; `preservation_and_packaging` | electricity, fuel, steam, heat, and refrigeration | submeters, main meters, fuel invoices, and equipment logs | carrier; quantity; unit; meter; process; operating time; conversion factor; losses | submetering preferred; documented allocation if shared | kWh, MJ, and supplier unit | continuous or each shift; monthly reconciliation | full declared production period | each site and route | sum by carrier and process; normalize to conforming output | meter calibration; invoices; conversion-factor source |
-| `cp_batch_formulation` | `reconstitution_and_blending` | juice base, water, permitted inputs, samples, and output | formulation sheet and batch tank records | batch id; route; ingredient identity; input mass; Brix; temperature; output mass; samples; spills; hold-up | batch weighing and quality-control measurement | kg and degrees Brix | every batch | full declared production period | all formulation tanks and routes | reconcile batch inputs, output, losses, and inventory | signed batch sheet; refractometer calibration; release result |
-| `cp_packaging_records` | `preservation_and_packaging` | packaging components | issue, purchase, return, and production records | component; material; unit mass; issued count; returned count; rejected count; net product mass | component weighing plus inventory reconciliation | kg and count | each packaging run; monthly reconciliation | full declared production period | every packaging format and site | net component mass divided by conforming net juice | supplier specification; scale calibration; stock reconciliation |
+| `cp_material_mass_balance` | `fruit_or_concentrate_receipt`; `juice_extraction` | starting material, accepted material, intermediates, and residues | weighbridge, calibrated scale, tank, and batch records | lot id; route; material name; gross mass; reject mass; transfer mass; density and temperature if volume-derived | direct weighing or calibrated tank measurement. sum by material and route; reconcile opening and closing inventories | kg | each lot or batch | full declared production period | every included site and route | per 1 kg reference flow | calibration records; batch tickets; inventory reconciliation |
+| `cp_transport_records` | `fruit_or_concentrate_receipt` | incoming transport | supplier dispatch and freight records | material; shipped mass; origin; destination; distance; mode; vehicle; load factor; empty return | document review and route calculation. mass-weighted tkm by material and mode | kg, km, tkm | each shipment or representative route with coverage stated | full declared production period | all material incoming routes | per 1 kg reference flow | invoices; delivery notes; route evidence |
+| `cp_water_records` | `fruit_or_concentrate_receipt`; `cleaning_and_residuals` | washing, cleaning, cooling, and incorporated water | meters, tank records, and utility bills | meter id; opening and closing readings; reuse; purpose; downtime; production output | calibrated meter preferred; documented balance otherwise. withdrawal minus measured reuse, normalized to conforming output | kg or m3 | continuous or each shift; monthly reconciliation | full declared production period | each site and major water circuit | per 1 kg reference flow | meter calibration; bill reconciliation; water balance |
+| `cp_energy_records` | `juice_extraction`; `preservation_and_packaging` | electricity, fuel, steam, heat, and refrigeration | submeters, main meters, fuel invoices, and equipment logs | carrier; quantity; unit; meter; process; operating time; conversion factor; losses | submetering preferred; documented allocation if shared. sum by carrier and process; normalize to conforming output | kWh, MJ, and supplier unit | continuous or each shift; monthly reconciliation | full declared production period | each site and route | per 1 kg reference flow | meter calibration; invoices; conversion-factor source |
+| `cp_batch_formulation` | `reconstitution_and_blending` | juice base, water, permitted inputs, samples, and output | formulation sheet and batch tank records | batch id; route; ingredient identity; input mass; Brix; temperature; output mass; samples; spills; hold-up | batch weighing and quality-control measurement. reconcile batch inputs, output, losses, and inventory | kg and degrees Brix | every batch | full declared production period | all formulation tanks and routes | per 1 kg reference flow | signed batch sheet; refractometer calibration; release result |
+| `cp_packaging_records` | `preservation_and_packaging` | packaging components | issue, purchase, return, and production records | component; material; unit mass; issued count; returned count; rejected count; net product mass | component weighing plus inventory reconciliation. net component mass divided by conforming net juice | kg and count | each packaging run; monthly reconciliation | full declared production period | every packaging format and site | per 1 kg reference flow | supplier specification; scale calibration; stock reconciliation |
 | `cp_final_product_release` | `preservation_and_packaging` | conforming final juice | filler, checkweigher, tank, and release records | lot; package count; net fill; bulk mass; nonconforming mass; route; Brix; preservation; storage requirement | calibrated mass measurement and quality release | kg | each lot | full declared production period | every included line, route, and format | sum only conforming net juice; exclude packaging | checkweigher and scale calibration; signed release record |
-| `cp_cleaning_records` | `cleaning_and_residuals` | cleaning chemicals and cycles | chemical issue, concentration, and cleaning schedule records | chemical; formulation; concentration; issued quantity; return; cycle; equipment; date | inventory difference and dosing records | kg | each cleaning cycle; monthly reconciliation | full declared production period | all included cleaning circuits | sum net chemical use by process; normalize to conforming output | stock reconciliation; dosing calibration; sanitation log |
-| `cp_wastewater_records` | `cleaning_and_residuals` | wastewater and treatment residuals | discharge meter, laboratory analysis, hauler, and treatment records | volume or mass; source; destination; COD or other measured load; sludge mass; dry matter; treatment | direct meter and laboratory measurement preferred; documented water balance otherwise | kg, m3, and concentration unit | continuous or each discharge; periodic analysis | full declared production period | each outfall and treatment route | sum by destination; retain concentration and load separately | meter calibration; laboratory report; treatment or hauler receipt |
-| `cp_residual_records` | all foreground processes | rejects, residues, spills, and packaging waste | scales, bins, stock movement, sale, and waste transfer records | stream; source process; wet mass; dry matter; destination; legal status; revenue if co-product | direct weighing and destination documentation | kg | each removal or shift; monthly reconciliation | full declared production period | all included sites and residual routes | sum by stream and destination; prevent double counting | scale calibration; transfer note; sale or treatment receipt |
+| `cp_cleaning_records` | `cleaning_and_residuals` | cleaning chemicals and cycles | chemical issue, concentration, and cleaning schedule records | chemical; formulation; concentration; issued quantity; return; cycle; equipment; date | inventory difference and dosing records. sum net chemical use by process; normalize to conforming output | kg | each cleaning cycle; monthly reconciliation | full declared production period | all included cleaning circuits | per 1 kg reference flow | stock reconciliation; dosing calibration; sanitation log |
+| `cp_wastewater_records` | `cleaning_and_residuals` | wastewater and treatment residuals | discharge meter, laboratory analysis, hauler, and treatment records | volume or mass; source; destination; COD or other measured load; sludge mass; dry matter; treatment | direct meter and laboratory measurement preferred; documented water balance otherwise. sum by destination; retain concentration and load separately | kg, m3, and concentration unit | continuous or each discharge; periodic analysis | full declared production period | each outfall and treatment route | per 1 kg reference flow | meter calibration; laboratory report; treatment or hauler receipt |
+| `cp_residual_records` | all foreground processes | rejects, residues, spills, and packaging waste | scales, bins, stock movement, sale, and waste transfer records | stream; source process; wet mass; dry matter; destination; legal status; revenue if co-product | direct weighing and destination documentation. sum by stream and destination; prevent double counting | kg | each removal or shift; monthly reconciliation | full declared production period | all included sites and residual routes | per 1 kg reference flow | scale calibration; transfer note; sale or treatment receipt |
 
 ### Calculation Rules
 
@@ -646,6 +664,7 @@ Record sludge, screenings, and separated solids by wet mass, dry matter when ava
 | `calc_batch_mass_balance` | extraction and formulation | input mass + opening inventory = output mass + closing inventory + measured residues + rejects + samples + spills + other losses | batch and inventory records | closure ratio and unexplained loss | `walker-et-al-2018` |
 | `calc_water_balance` | plant water | withdrawal + water in inputs = incorporated water + wastewater + evaporation + water in products and residues + inventory change; report unresolved difference | water meters; formulation; wastewater; evaporation estimate; output mass | water balance per period and normalized water rows | `walker-et-al-2018` |
 | `calc_shared_utility_allocation` | shared energy and water | allocate only after subdivision and metering have been attempted; use a measured causal driver such as operating time, throughput, or thermal duty and disclose the driver | facility total; submeter data; operating driver; route output | process- and route-specific utility amount | `iso-14044-2006`; `walker-et-al-2018` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

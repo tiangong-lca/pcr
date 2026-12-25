@@ -35,11 +35,11 @@ Cocoa butter recovered as a saleable co-product is included. Cocoa cake, cocoa p
 | How much | 1,000 kg net cocoa paste at the declared plant gate |
 | How well | Meets the declared product specification and market requirements; remains a paste rather than cocoa cake or powder; defatting and alkalisation status are stated |
 | How long or cycle | One production lot or reporting-period aggregate delivered at the plant gate; no service duration |
-| reference_flow_link | The mass of conforming net cocoa paste output after off-spec material and packaging tare are excluded |
+| reference_flow_link | `reference_cocoa_paste_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Cocoa paste, whether or not defatted `5b331659-2216-4cc7-9e6d-11bb0b50226f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Cocoa butter recovered as a saleable co-product is included. Cocoa cake, cocoa p
 | Required qualifiers | cocoa-butter mass fraction; defatting status and technology; whole-bean or purchased-nib starting route; roasting status; alkalisation status and agent; moisture basis; product physical state; packaging state; geography; technology; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The mass of conforming net cocoa paste output after off-spec material and packaging tare are excluded
 
 ## 4. Measurement and Unit Rules
 
@@ -100,13 +102,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Merchantable cocoa beans enter cleaning, roasting, cracking and winnowing as one raw-material exchange; purchased nibs bypass this process.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Cocoa beans
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured accepted cocoa-bean mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -115,13 +119,15 @@ Merchantable cocoa beans enter cleaning, roasting, cracking and winnowing as one
 
 Grid electricity supplied to bean preparation and roasting is recorded separately from purchased heat and on-site fuels.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Electricity, grid supply
 - Flow property / unit: Energy / kWh; flow property and unit-group UUIDs unresolved
 - Amount rule: measured bean preparation and roasting grid-electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -130,13 +136,15 @@ Grid electricity supplied to bean preparation and roasting is recorded separatel
 
 Purchased steam crossing the facility boundary for bean preparation and roasting is metered separately from hot water and direct fuels.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased steam supplied to bean preparation and roasting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -145,13 +153,15 @@ Purchased steam crossing the facility boundary for bean preparation and roasting
 
 Purchased hot water used by bean preparation and roasting is recorded as one heat-supply exchange and is not pooled with steam.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Hot water, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased hot-water energy supplied to bean preparation and roasting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -160,13 +170,15 @@ Purchased hot water used by bean preparation and roasting is recorded as one hea
 
 Natural gas burned on site for bean preparation and roasting is recorded from its own meter or fuel reconciliation.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured natural-gas energy used for bean preparation and roasting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -175,13 +187,15 @@ Natural gas burned on site for bean preparation and roasting is recorded from it
 
 Diesel burned on site for bean preparation and roasting is recorded independently from natural gas and LPG.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured diesel energy used for bean preparation and roasting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -190,13 +204,15 @@ Diesel burned on site for bean preparation and roasting is recorded independentl
 
 Liquefied petroleum gas burned on site for bean preparation and roasting is recorded as its own fuel exchange.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured LPG energy used for bean preparation and roasting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -205,13 +221,15 @@ Liquefied petroleum gas burned on site for bean preparation and roasting is reco
 
 Water supplied directly to bean preparation and roasting is measured separately from plant sanitation water.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured process-water mass supplied to bean preparation and roasting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -228,13 +246,15 @@ Water supplied directly to bean preparation and roasting is measured separately 
 
 Prepared cocoa nibs transferred to grinding are weighed with moisture, roasting state and lot identity retained.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Cocoa nibs
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured prepared cocoa-nib mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -243,13 +263,15 @@ Prepared cocoa nibs transferred to grinding are weighed with moisture, roasting 
 
 Cocoa shells leaving as a documented saleable output are weighed separately from shells consigned as waste.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Cocoa shells for further processing
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured saleable cocoa-shell mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -260,13 +282,15 @@ Cocoa shells leaving as a documented saleable output are weighed separately from
 
 Cocoa shells consigned to waste treatment are weighed as one specific waste and linked to their receiving treatment.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Waste cocoa shells
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured waste cocoa-shell mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -275,13 +299,15 @@ Cocoa shells consigned to waste treatment are weighed as one specific waste and 
 
 Stones removed during bean cleaning are weighed separately from cocoa-derived residues.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Waste stones from cocoa-bean cleaning
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured rejected-stone mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -290,13 +316,15 @@ Stones removed during bean cleaning are weighed separately from cocoa-derived re
 
 Immature, damaged or otherwise rejected cocoa beans not returned to a supplier are weighed as a specific cocoa-bean waste.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Waste rejected cocoa beans
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured rejected cocoa-bean mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -305,13 +333,15 @@ Immature, damaged or otherwise rejected cocoa beans not returned to a supplier a
 
 Cocoa dust captured from preparation equipment is weighed separately and linked to its actual treatment.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Waste collected cocoa dust
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured collected cocoa-dust mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -320,13 +350,15 @@ Cocoa dust captured from preparation equipment is weighed separately and linked 
 
 Wastewater from wet bean cleaning or preparation washdown is measured before common treatment and remains distinct from direct water emissions.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Wastewater from cocoa-bean preparation
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or mass-balance-calculated bean-preparation wastewater
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cocoa nib output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bean_preparation_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `mass-balance-identity`
@@ -337,12 +369,14 @@ Wastewater from wet bean cleaning or preparation washdown is measured before com
 
 Fossil carbon dioxide from the separately recorded on-site fuels used by bean preparation and roasting is measured or calculated as one elementary exchange.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated fossil carbon dioxide released by bean preparation and roasting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bean_preparation_records`
@@ -352,12 +386,14 @@ Fossil carbon dioxide from the separately recorded on-site fuels used by bean pr
 
 Nitrogen oxides from direct fuel combustion for bean preparation and roasting are measured or calculated separately from every other pollutant.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated nitrogen oxides released by bean preparation and roasting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bean_preparation_records`
@@ -367,12 +403,14 @@ Nitrogen oxides from direct fuel combustion for bean preparation and roasting ar
 
 Sulfur oxides from direct fuel combustion for bean preparation and roasting are quantified as one distinct air emission.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Sulfur oxides to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated sulfur oxides released by bean preparation and roasting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bean_preparation_records`
@@ -382,12 +420,14 @@ Sulfur oxides from direct fuel combustion for bean preparation and roasting are 
 
 Primary PM2.5 from direct fuel combustion for bean preparation and roasting is measured or calculated separately from gaseous emissions.
 
+Source basis — per kg prepared cocoa nib output.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated primary PM2.5 released by bean preparation and roasting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared cocoa nib output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bean_preparation_records`
@@ -403,13 +443,15 @@ Primary PM2.5 from direct fuel combustion for bean preparation and roasting is m
 
 Prepared nibs transferred from the foreground preparation process enter grinding as one traceable intermediate exchange.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Cocoa nibs
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured internally prepared cocoa-nib mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -418,13 +460,15 @@ Prepared nibs transferred from the foreground preparation process enter grinding
 
 Purchased nibs crossing the facility boundary enter grinding separately from internally prepared nibs and retain their upstream dataset reference.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Cocoa nibs, purchased
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured purchased cocoa-nib mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -433,13 +477,15 @@ Purchased nibs crossing the facility boundary enter grinding separately from int
 
 Grid electricity supplied to nib grinding and paste manufacture is recorded separately from purchased heat and on-site fuels.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Electricity, grid supply
 - Flow property / unit: Energy / kWh; flow property and unit-group UUIDs unresolved
 - Amount rule: measured nib grinding and paste manufacture grid-electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -448,13 +494,15 @@ Grid electricity supplied to nib grinding and paste manufacture is recorded sepa
 
 Purchased steam crossing the facility boundary for nib grinding and paste manufacture is metered separately from hot water and direct fuels.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased steam supplied to nib grinding and paste manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -463,13 +511,15 @@ Purchased steam crossing the facility boundary for nib grinding and paste manufa
 
 Purchased hot water used by nib grinding and paste manufacture is recorded as one heat-supply exchange and is not pooled with steam.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Hot water, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased hot-water energy supplied to nib grinding and paste manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -478,13 +528,15 @@ Purchased hot water used by nib grinding and paste manufacture is recorded as on
 
 Water supplied directly to nib grinding and paste manufacture is measured separately from plant sanitation water.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured process-water mass supplied to nib grinding and paste manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -493,13 +545,15 @@ Water supplied directly to nib grinding and paste manufacture is measured separa
 
 Potassium carbonate used for alkalisation is weighed as one chemical input with grade and recipe identity retained.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Potassium carbonate
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured potassium-carbonate mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -508,13 +562,15 @@ Potassium carbonate used for alkalisation is weighed as one chemical input with 
 
 Sodium carbonate used for alkalisation is recorded separately from every other alkalising chemical.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Sodium carbonate
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured sodium-carbonate mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -523,13 +579,15 @@ Sodium carbonate used for alkalisation is recorded separately from every other a
 
 Potassium hydroxide used for alkalisation is recorded from the product-specific dosing record.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Potassium hydroxide
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured potassium-hydroxide mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -538,13 +596,15 @@ Potassium hydroxide used for alkalisation is recorded from the product-specific 
 
 Sodium hydroxide used as an alkalising agent is recorded independently from sodium-hydroxide cleaning formulation.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured alkalising sodium-hydroxide mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -561,13 +621,15 @@ Sodium hydroxide used as an alkalising agent is recorded independently from sodi
 
 Paste leaving grinding before optional defatting or final conditioning is weighed with cocoa-butter content, moisture and alkalisation status.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Cocoa paste intermediate
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured cocoa-paste intermediate mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -578,13 +640,15 @@ Paste leaving grinding before optional defatting or final conditioning is weighe
 
 Filter residue removed from the grinding line is weighed separately from spills and off-spec paste.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Waste cocoa grinding filter residue
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured cocoa grinding filter-residue mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -593,13 +657,15 @@ Filter residue removed from the grinding line is weighed separately from spills 
 
 Cocoa material collected from a grinding-line spill and not returned as controlled rework is recorded as one waste exchange.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Waste spilled cocoa material
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured spilled cocoa-material mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -608,13 +674,15 @@ Cocoa material collected from a grinding-line spill and not returned as controll
 
 Off-spec paste leaving grinding for treatment rather than internal rework is weighed independently from other residues.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Waste off-spec cocoa paste from grinding
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured off-spec grinding-paste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -623,13 +691,15 @@ Off-spec paste leaving grinding for treatment rather than internal rework is wei
 
 Wastewater attributable to grinding or alkalisation is measured before common treatment as one stage-specific waste flow.
 
+Source basis — per kg cocoa-paste intermediate output.
+
 - Selected flow: Wastewater from cocoa nib grinding
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or mass-balance-calculated grinding wastewater
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa-paste intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_records`
 - Sources: `eu-jrc-fdm-bref-2019`; `mass-balance-identity`
@@ -646,13 +716,15 @@ Wastewater attributable to grinding or alkalisation is measured before common tr
 
 Cocoa paste entering pressing or another declared defatting technology is weighed with moisture and inlet cocoa-butter content.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Cocoa paste intermediate
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured cocoa-paste feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -661,13 +733,15 @@ Cocoa paste entering pressing or another declared defatting technology is weighe
 
 Grid electricity supplied to paste defatting is recorded separately from purchased heat and on-site fuels.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Electricity, grid supply
 - Flow property / unit: Energy / kWh; flow property and unit-group UUIDs unresolved
 - Amount rule: measured paste defatting grid-electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -676,13 +750,15 @@ Grid electricity supplied to paste defatting is recorded separately from purchas
 
 Purchased steam crossing the facility boundary for paste defatting is metered separately from hot water and direct fuels.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased steam supplied to paste defatting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -691,13 +767,15 @@ Purchased steam crossing the facility boundary for paste defatting is metered se
 
 Purchased hot water used by paste defatting is recorded as one heat-supply exchange and is not pooled with steam.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Hot water, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased hot-water energy supplied to paste defatting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -714,13 +792,15 @@ Purchased hot water used by paste defatting is recorded as one heat-supply excha
 
 The retained fraction is recorded here only when it remains a paste and meets the declared product specification.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Defatted cocoa paste
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured defatted cocoa-paste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -729,13 +809,15 @@ The retained fraction is recorded here only when it remains a paste and meets th
 
 Saleable cocoa butter recovered during defatting is weighed separately from paste and cocoa cake for allocation.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Cocoa butter
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured recovered cocoa-butter mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -744,13 +826,15 @@ Saleable cocoa butter recovered during defatting is weighed separately from past
 
 Solid cocoa cake produced by pressing is weighed as a specific co-product and cannot be included in reference cocoa-paste mass.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Cocoa cake
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured cocoa-cake mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `codex-cxs-141-1983-2025`; `eu-jrc-fdm-bref-2019`
@@ -761,13 +845,15 @@ Solid cocoa cake produced by pressing is weighed as a specific co-product and ca
 
 Non-saleable filter residue from defatting is weighed as one specific waste and linked to its treatment.
 
+Source basis — per kg cocoa paste entering defatting.
+
 - Selected flow: Waste cocoa defatting filter residue
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured defatting filter-residue mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cocoa paste entering defatting
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_defatting_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -784,12 +870,14 @@ Non-saleable filter residue from defatting is weighed as one specific waste and 
 
 Cocoa paste transferred from grinding or defatting enters final conditioning as an internal intermediate with rework separately identified.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cocoa paste intermediate
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured internal cocoa-paste mass entering finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -799,12 +887,14 @@ Cocoa paste transferred from grinding or defatting enters final conditioning as 
 
 Purchased cocoa paste crossing the facility boundary is recorded separately from internally produced paste and retains its upstream dataset reference.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cocoa paste, purchased
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured purchased cocoa-paste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -814,12 +904,14 @@ Purchased cocoa paste crossing the facility boundary is recorded separately from
 
 Grid electricity supplied to paste finishing and packing is recorded separately from purchased heat and on-site fuels.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Electricity, grid supply
 - Flow property / unit: Energy / kWh; flow property and unit-group UUIDs unresolved
 - Amount rule: measured paste finishing and packing grid-electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -829,12 +921,14 @@ Grid electricity supplied to paste finishing and packing is recorded separately 
 
 Purchased steam crossing the facility boundary for paste finishing and packing is metered separately from hot water and direct fuels.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased steam supplied to paste finishing and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -844,12 +938,14 @@ Purchased steam crossing the facility boundary for paste finishing and packing i
 
 Purchased hot water used by paste finishing and packing is recorded as one heat-supply exchange and is not pooled with steam.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Hot water, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased hot-water energy supplied to paste finishing and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -859,12 +955,14 @@ Purchased hot water used by paste finishing and packing is recorded as one heat-
 
 A polyethylene liner contacting or enclosing cocoa paste is weighed separately from every rigid package and transport component.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene packaging liner
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured polyethylene-liner mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -874,12 +972,14 @@ A polyethylene liner contacting or enclosing cocoa paste is weighed separately f
 
 A steel drum used for cocoa-paste dispatch is recorded as one packaging component by measured empty mass and count.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Steel packaging drum
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured steel-drum mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -889,12 +989,14 @@ A steel drum used for cocoa-paste dispatch is recorded as one packaging componen
 
 A corrugated carton used for blocks or liners is weighed separately from the liner and pallet.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Corrugated paperboard carton
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured corrugated-carton mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -904,12 +1006,14 @@ A corrugated carton used for blocks or liners is weighed separately from the lin
 
 A wooden pallet assigned to dispatched product is recorded from pallet mass and the documented reuse allocation.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Wooden transport pallet
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured wood-pallet mass assigned to product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -919,12 +1023,14 @@ A wooden pallet assigned to dispatched product is recorded from pallet mass and 
 
 Polypropylene strapping used to secure the package is weighed independently from polyethylene film.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polypropylene packaging strap
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured polypropylene-strap mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -934,12 +1040,14 @@ Polypropylene strapping used to secure the package is weighed independently from
 
 Paper labels applied to the package are recorded as one paper input separately from corrugated board.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Paper packaging label
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured paper-label mass used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -957,12 +1065,14 @@ Paper labels applied to the package are recorded as one paper input separately f
 
 Conforming net cocoa paste leaves the foreground plant gate at exactly 1,000 kg after packaging tare is excluded; this is the only inventory row carrying the verified reference UUID.
 
+Output measurement — conforming net cocoa-paste mass normalized to exactly 1,000 kg. Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cocoa paste, whether or not defatted `5b331659-2216-4cc7-9e6d-11bb0b50226f`
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
-- Amount rule: conforming net cocoa-paste mass normalized to exactly 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
@@ -974,12 +1084,14 @@ Conforming net cocoa paste leaves the foreground plant gate at exactly 1,000 kg 
 
 Off-spec paste not returned as controlled internal rework is weighed as one product-specific waste and linked to its destination.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste off-spec cocoa paste
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured off-spec cocoa-paste waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -989,12 +1101,14 @@ Off-spec paste not returned as controlled internal rework is weighed as one prod
 
 Damaged, trimmed or unused polyethylene liner material is weighed separately from all other packaging waste.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste polyethylene packaging film
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured waste polyethylene-film mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -1004,12 +1118,14 @@ Damaged, trimmed or unused polyethylene liner material is weighed separately fro
 
 A rejected steel drum leaving as waste is recorded by its measured mass and actual treatment destination.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste steel packaging drum
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured waste steel-drum mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -1019,12 +1135,14 @@ A rejected steel drum leaving as waste is recorded by its measured mass and actu
 
 Damaged or unused corrugated carton material is weighed as one paperboard waste exchange.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste corrugated paperboard
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured waste corrugated-paperboard mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -1034,12 +1152,14 @@ Damaged or unused corrugated carton material is weighed as one paperboard waste 
 
 A non-reusable wooden pallet consigned to treatment is recorded separately from paper, steel and plastic packaging.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste wooden pallet
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured waste wood-pallet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -1049,12 +1169,14 @@ A non-reusable wooden pallet consigned to treatment is recorded separately from 
 
 Discarded polypropylene strapping is weighed independently from polyethylene liner waste.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste polypropylene packaging strap
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured waste polypropylene-strap mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -1064,12 +1186,14 @@ Discarded polypropylene strapping is weighed independently from polyethylene lin
 
 Rejected or unused paper label stock is weighed separately from corrugated paperboard.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste paper label stock
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured waste paper-label mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -1087,12 +1211,14 @@ Rejected or unused paper label stock is weighed separately from corrugated paper
 
 Water supplied to cleaning and sanitation is metered separately from water added to cocoa-processing stages.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Process water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured plant-sanitation water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1102,12 +1228,14 @@ Water supplied to cleaning and sanitation is metered separately from water added
 
 Grid electricity supplied to plant cleaning and sanitation is recorded separately from purchased heat and on-site fuels.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Electricity, grid supply
 - Flow property / unit: Energy / kWh; flow property and unit-group UUIDs unresolved
 - Amount rule: measured plant cleaning and sanitation grid-electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1117,12 +1245,14 @@ Grid electricity supplied to plant cleaning and sanitation is recorded separatel
 
 Purchased steam crossing the facility boundary for plant cleaning and sanitation is metered separately from hot water and direct fuels.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased steam supplied to plant cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1132,12 +1262,14 @@ Purchased steam crossing the facility boundary for plant cleaning and sanitation
 
 Purchased hot water used by plant cleaning and sanitation is recorded as one heat-supply exchange and is not pooled with steam.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Hot water, purchased
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured purchased hot-water energy supplied to plant cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1147,12 +1279,14 @@ Purchased hot water used by plant cleaning and sanitation is recorded as one hea
 
 Natural gas burned on site for plant cleaning and sanitation is recorded from its own meter or fuel reconciliation.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured natural-gas energy used for plant cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1162,12 +1296,14 @@ Natural gas burned on site for plant cleaning and sanitation is recorded from it
 
 Diesel burned on site for plant cleaning and sanitation is recorded independently from natural gas and LPG.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured diesel energy used for plant cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1177,12 +1313,14 @@ Diesel burned on site for plant cleaning and sanitation is recorded independentl
 
 Liquefied petroleum gas burned on site for plant cleaning and sanitation is recorded as its own fuel exchange.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ; flow property and unit-group UUIDs unresolved
 - Amount rule: measured LPG energy used for plant cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1192,12 +1330,14 @@ Liquefied petroleum gas burned on site for plant cleaning and sanitation is reco
 
 Supplied sodium-hydroxide cleaning formulation is recorded by formulation mass with active concentration retained.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Sodium hydroxide cleaning formulation
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured sodium-hydroxide cleaning-formulation mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1207,12 +1347,14 @@ Supplied sodium-hydroxide cleaning formulation is recorded by formulation mass w
 
 Supplied nitric-acid cleaning formulation is weighed separately from alkaline cleaner and disinfectant.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Nitric acid cleaning formulation
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured nitric-acid cleaning-formulation mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1222,12 +1364,14 @@ Supplied nitric-acid cleaning formulation is weighed separately from alkaline cl
 
 Supplied peracetic-acid disinfectant is recorded as one formulation with active concentration retained.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Peracetic acid disinfectant formulation
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured peracetic-acid disinfectant-formulation mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1237,12 +1381,14 @@ Supplied peracetic-acid disinfectant is recorded as one formulation with active 
 
 Supplied sodium-hypochlorite disinfectant is recorded independently from peracetic acid.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Sodium hypochlorite disinfectant formulation
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured sodium-hypochlorite disinfectant-formulation mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1262,12 +1408,14 @@ Supplied sodium-hypochlorite disinfectant is recorded independently from peracet
 
 Wastewater collected from the alkaline cleaning step is measured separately before equalisation.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Wastewater from alkaline plant cleaning
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured alkaline-cleaning wastewater mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1277,12 +1425,14 @@ Wastewater collected from the alkaline cleaning step is measured separately befo
 
 Wastewater collected from the acid cleaning step is measured separately from alkaline wash water.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Wastewater from acid plant cleaning
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured acid-cleaning wastewater mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1292,12 +1442,14 @@ Wastewater collected from the acid cleaning step is measured separately from alk
 
 Wastewater from peracetic-acid disinfection is recorded as one composition-specific wastewater exchange.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Wastewater from peracetic acid disinfection
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured peracetic-disinfection wastewater mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1307,12 +1459,14 @@ Wastewater from peracetic-acid disinfection is recorded as one composition-speci
 
 Wastewater from sodium-hypochlorite disinfection is recorded independently from every other sanitation wastewater.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Wastewater from sodium hypochlorite disinfection
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured hypochlorite-disinfection wastewater mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1322,12 +1476,14 @@ Wastewater from sodium-hypochlorite disinfection is recorded independently from 
 
 Discarded cleaning cloth is weighed as one solid waste and linked to its actual treatment.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste used cleaning cloth
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured used cleaning-cloth waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1339,12 +1495,14 @@ Discarded cleaning cloth is weighed as one solid waste and linked to its actual 
 
 Fossil carbon dioxide from the separately recorded on-site fuels used by plant cleaning and sanitation is measured or calculated as one elementary exchange.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated fossil carbon dioxide released by plant cleaning and sanitation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1354,12 +1512,14 @@ Fossil carbon dioxide from the separately recorded on-site fuels used by plant c
 
 Nitrogen oxides from direct fuel combustion for plant cleaning and sanitation are measured or calculated separately from every other pollutant.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated nitrogen oxides released by plant cleaning and sanitation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1369,12 +1529,14 @@ Nitrogen oxides from direct fuel combustion for plant cleaning and sanitation ar
 
 Sulfur oxides from direct fuel combustion for plant cleaning and sanitation are quantified as one distinct air emission.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Sulfur oxides to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated sulfur oxides released by plant cleaning and sanitation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1384,12 +1546,14 @@ Sulfur oxides from direct fuel combustion for plant cleaning and sanitation are 
 
 Primary PM2.5 from direct fuel combustion for plant cleaning and sanitation is measured or calculated separately from gaseous emissions.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated primary PM2.5 released by plant cleaning and sanitation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation_records`
@@ -1405,13 +1569,15 @@ Primary PM2.5 from direct fuel combustion for plant cleaning and sanitation is m
 
 Grid electricity supplied to on-site wastewater treatment is metered separately from production electricity.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Electricity, grid supply
 - Flow property / unit: Energy / kWh; flow property and unit-group UUIDs unresolved
 - Amount rule: measured wastewater-treatment grid-electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1420,13 +1586,15 @@ Grid electricity supplied to on-site wastewater treatment is metered separately 
 
 Ferric-chloride formulation dosed to on-site wastewater treatment is recorded separately with concentration retained.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Ferric chloride wastewater-treatment formulation
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured ferric-chloride treatment-formulation mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1435,13 +1603,15 @@ Ferric-chloride formulation dosed to on-site wastewater treatment is recorded se
 
 Polyacrylamide flocculant used in wastewater treatment is weighed as one supplied formulation.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Polyacrylamide flocculant formulation
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured polyacrylamide-flocculant formulation mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1452,13 +1622,15 @@ Polyacrylamide flocculant used in wastewater treatment is weighed as one supplie
 
 The physical wastewater mixture entering on-site treatment after equalisation is measured at the treatment inlet as one waste exchange.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Equalised cocoa-processing wastewater
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured equalised wastewater mass entering treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1475,13 +1647,15 @@ The physical wastewater mixture entering on-site treatment after equalisation is
 
 Dewatered sludge removed from on-site treatment is weighed separately and linked to its receiving treatment.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Sludge from cocoa-processing wastewater treatment
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured dewatered wastewater-sludge mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1492,13 +1666,15 @@ Dewatered sludge removed from on-site treatment is weighed separately and linked
 
 Chemical oxygen demand in final effluent is calculated from matched concentration and discharge mass or volume.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: calculated COD mass discharged to water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1507,13 +1683,15 @@ Chemical oxygen demand in final effluent is calculated from matched concentratio
 
 Five-day biochemical oxygen demand is reported as one water emission using the matched effluent result.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Biochemical oxygen demand, 5 days, to water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: calculated BOD5 mass discharged to water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1522,13 +1700,15 @@ Five-day biochemical oxygen demand is reported as one water emission using the m
 
 Total nitrogen in final effluent is calculated separately from every other monitored parameter.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Nitrogen, total, to water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: calculated total-nitrogen mass discharged to water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1537,13 +1717,15 @@ Total nitrogen in final effluent is calculated separately from every other monit
 
 Total phosphorus in final effluent is calculated as one distinct water emission.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Phosphorus, total, to water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: calculated total-phosphorus mass discharged to water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1552,13 +1734,15 @@ Total phosphorus in final effluent is calculated as one distinct water emission.
 
 Suspended solids in final effluent are calculated separately using the matched concentration and discharge record.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Suspended solids to water
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: calculated suspended-solids mass discharged to water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1567,13 +1751,15 @@ Suspended solids in final effluent are calculated separately using the matched c
 
 Biogenic methane released by on-site treatment is measured or calculated as one air emission when anaerobic conditions occur.
 
+Source basis — per kg equalised cocoa-processing wastewater treated.
+
 - Selected flow: Methane, biogenic, to air
 - Flow property / unit: Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
 - Amount rule: measured or calculated biogenic methane released to air
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg equalised cocoa-processing wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_records`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -1592,12 +1778,12 @@ Biogenic methane released by on-site treatment is measured or calculated as one 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bean_preparation_records` | `bean_to_nib_preparation` | beans; each utility carrier; nibs; each shell, reject, dust and wastewater output; each combustion emission | receiving and batch logs; calibrated scales; carrier meters or invoices; waste and monitoring records | bean and nib mass/moisture; electricity; steam; hot water; natural gas; diesel; LPG; water; each output mass; stock change; emission measurement or factor | reconcile each material, carrier and output independently by batch or reporting period | kg; kWh; MJ; % m/m | each lot and monthly carrier reconciliation | representative continuous 12-month period or all batches for a shorter campaign | every foreground preparation site | preserve each carrier and output row, reconcile mass, and normalise to prepared nib output | calibration; supplier certificate; moisture result; fuel and heat records; batch genealogy; waste ticket; emission workpaper |
-| `cp_grinding_records` | `nib_grinding_paste_manufacture` | internal nibs; purchased nibs; each utility; each alkalising chemical; paste; each residue and wastewater | batch recipe; scales; dosing and transfer logs; utility meters; laboratory and waste records | each nib source mass; paste mass; electricity; steam; hot water; water; each chemical mass; moisture; cocoa-butter content; each waste mass; stock change | reconcile every input, chemical, transfer and output for each grinding batch | kg; kWh; MJ; % m/m | each batch and monthly meter reconciliation | representative continuous 12-month period or all batches for a shorter campaign | every foreground grinding line | keep internal and purchased nibs and each chemical separate, then normalise to paste intermediate | calibration; formulation approval; chemical specification; sample identity; genealogy; mass-balance sign-off |
-| `cp_defatting_records` | `paste_defatting` | feed paste; electricity; steam; hot water; defatted paste; cocoa butter; cocoa cake; filter residue | feed and product scales; press log; carrier meters; laboratory fat analysis; waste record | feed mass/moisture/fat; each utility; each product mass/moisture/fat; residue mass; stock change | reconcile each defatting campaign on a common moisture basis and keep all saleable outputs separate | kg; kWh; MJ; % m/m | each campaign and monthly carrier reconciliation | all defatting campaigns in the reference period | every foreground defatting line | calculate saleable dry-mass outputs and allocation factors, then normalise to paste feed | calibrated scales and meters; laboratory method; sample identity; campaign mass balance; allocation approval |
-| `cp_finishing_records` | `paste_finishing_packing` | internal paste; purchased paste; each utility; each package component; reference product; off-spec paste; each packaging waste | transfer and dispatch records; filling scale; utility meters; component issues and tare weights; waste records | each paste source; electricity; steam; hot water; each component count and mass; net product; tare; off-spec paste; each packaging waste; stock change | reconcile each paste source, carrier, packaging component and waste for every finished lot | kg; kWh; MJ; item | each lot and monthly reconciliation | representative continuous 12-month period or all lots for a shorter campaign | every foreground finishing and packing site | subtract tare, preserve every packaging material separately, and normalise conforming output to 1,000 kg | scale and meter calibration; packaging specification; issue/return log; lot release; dispatch and waste tickets |
-| `cp_cleaning_sanitation_records` | `plant_cleaning_sanitation` | water; each utility and fuel; each cleaning or disinfecting formulation; each sanitation wastewater; cloth waste; each combustion emission | sanitation schedule; meters; fuel and chemical issues; wastewater and emission records | water; electricity; steam; hot water; natural gas; diesel; LPG; each formulation mass and concentration; each wastewater and solid-waste mass; emission result or factor | record every carrier, formulation, wastewater and emission independently for each sanitation event | kg; kWh; MJ | each sanitation event or shift, aggregated monthly | representative continuous 12-month period or all campaign events | all in-scope plant sanitation systems | assign shared sanitation by a documented causal driver and normalise to reference output | calibration; invoice; SDS and formulation specification; sanitation log; waste receipt; emission workpaper |
-| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | equalised wastewater; electricity; ferric chloride; polyacrylamide; sludge; COD; BOD5; nitrogen; phosphorus; suspended solids; methane | inlet flow or mass meter; chemical issues; electricity meter; sludge scale; laboratory and gas records | inlet and discharge quantity; each chemical; electricity; sludge mass/moisture; each matched concentration; methane measurement or model fields | match representative samples to measured discharge and calculate each emission separately | kg; kWh; mg/L | flow continuous or daily; sampling by permit or operating plan | representative continuous 12-month period or complete campaign | complete on-site treatment boundary | calculate each mass load separately and assign treatment inventory by measured wastewater quantity | laboratory quality record; sampling plan; meter calibration; chemical record; sludge receipt; calculation workpaper |
+| `cp_bean_preparation_records` | `bean_to_nib_preparation` | beans; each utility carrier; nibs; each shell, reject, dust and wastewater output; each combustion emission | receiving and batch logs; calibrated scales; carrier meters or invoices; waste and monitoring records | bean and nib mass/moisture; electricity; steam; hot water; natural gas; diesel; LPG; water; each output mass; stock change; emission measurement or factor | reconcile each material, carrier and output independently by batch or reporting period. preserve each carrier and output row, reconcile mass, and normalise to prepared nib output | kg; kWh; MJ; % m/m | each lot and monthly carrier reconciliation | representative continuous 12-month period or all batches for a shorter campaign | every foreground preparation site | per 1000 kg reference flow | calibration; supplier certificate; moisture result; fuel and heat records; batch genealogy; waste ticket; emission workpaper |
+| `cp_grinding_records` | `nib_grinding_paste_manufacture` | internal nibs; purchased nibs; each utility; each alkalising chemical; paste; each residue and wastewater | batch recipe; scales; dosing and transfer logs; utility meters; laboratory and waste records | each nib source mass; paste mass; electricity; steam; hot water; water; each chemical mass; moisture; cocoa-butter content; each waste mass; stock change | reconcile every input, chemical, transfer and output for each grinding batch. keep internal and purchased nibs and each chemical separate, then normalise to paste intermediate | kg; kWh; MJ; % m/m | each batch and monthly meter reconciliation | representative continuous 12-month period or all batches for a shorter campaign | every foreground grinding line | per 1000 kg reference flow | calibration; formulation approval; chemical specification; sample identity; genealogy; mass-balance sign-off |
+| `cp_defatting_records` | `paste_defatting` | feed paste; electricity; steam; hot water; defatted paste; cocoa butter; cocoa cake; filter residue | feed and product scales; press log; carrier meters; laboratory fat analysis; waste record | feed mass/moisture/fat; each utility; each product mass/moisture/fat; residue mass; stock change | reconcile each defatting campaign on a common moisture basis and keep all saleable outputs separate. calculate saleable dry-mass outputs and allocation factors, then normalise to paste feed | kg; kWh; MJ; % m/m | each campaign and monthly carrier reconciliation | all defatting campaigns in the reference period | every foreground defatting line | per 1000 kg reference flow | calibrated scales and meters; laboratory method; sample identity; campaign mass balance; allocation approval |
+| `cp_finishing_records` | `paste_finishing_packing` | internal paste; purchased paste; each utility; each package component; reference product; off-spec paste; each packaging waste | transfer and dispatch records; filling scale; utility meters; component issues and tare weights; waste records | each paste source; electricity; steam; hot water; each component count and mass; net product; tare; off-spec paste; each packaging waste; stock change | reconcile each paste source, carrier, packaging component and waste for every finished lot. subtract tare, preserve every packaging material separately, and normalise conforming output to 1,000 kg | kg; kWh; MJ; item | each lot and monthly reconciliation | representative continuous 12-month period or all lots for a shorter campaign | every foreground finishing and packing site | per 1000 kg reference flow | scale and meter calibration; packaging specification; issue/return log; lot release; dispatch and waste tickets |
+| `cp_cleaning_sanitation_records` | `plant_cleaning_sanitation` | water; each utility and fuel; each cleaning or disinfecting formulation; each sanitation wastewater; cloth waste; each combustion emission | sanitation schedule; meters; fuel and chemical issues; wastewater and emission records | water; electricity; steam; hot water; natural gas; diesel; LPG; each formulation mass and concentration; each wastewater and solid-waste mass; emission result or factor | record every carrier, formulation, wastewater and emission independently for each sanitation event. assign shared sanitation by a documented causal driver and normalise to reference output | kg; kWh; MJ | each sanitation event or shift, aggregated monthly | representative continuous 12-month period or all campaign events | all in-scope plant sanitation systems | per 1000 kg reference flow | calibration; invoice; SDS and formulation specification; sanitation log; waste receipt; emission workpaper |
+| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | equalised wastewater; electricity; ferric chloride; polyacrylamide; sludge; COD; BOD5; nitrogen; phosphorus; suspended solids; methane | inlet flow or mass meter; chemical issues; electricity meter; sludge scale; laboratory and gas records | inlet and discharge quantity; each chemical; electricity; sludge mass/moisture; each matched concentration; methane measurement or model fields | match representative samples to measured discharge and calculate each emission separately. calculate each mass load separately and assign treatment inventory by measured wastewater quantity | kg; kWh; mg/L | flow continuous or daily; sampling by permit or operating plan | representative continuous 12-month period or complete campaign | complete on-site treatment boundary | per 1000 kg reference flow | laboratory quality record; sampling plan; meter calibration; chemical record; sludge receipt; calculation workpaper |
 
 ### Calculation Rules
 
@@ -1610,6 +1796,7 @@ Biogenic methane released by on-site treatment is measured or calculated as one 
 | `calc_combustion_emission` | each direct air emission | emission mass = each separately recorded on-site fuel quantity × its disclosed applicable factor, summed only for the same elementary flow; use direct measurement when available | natural gas, diesel or LPG record; fuel properties; factor or measurement | kg of one specified elementary emission | `eu-jrc-fdm-bref-2019` |
 | `calc_effluent_load` | each treated-effluent emission | discharged mass = matched concentration × measured discharge quantity with documented density and unit conversion | one parameter concentration; discharge quantity; sampling representativeness | kg of one specified water emission | `eu-jrc-fdm-bref-2019` |
 | `calc_packaging_component` | each packaging input | component mass = issued count × measured empty unit mass - returned unused component mass, with reusable pallets assigned by documented use share | count; unit mass; returns; reuse share | kg of one packaging component per reference product | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

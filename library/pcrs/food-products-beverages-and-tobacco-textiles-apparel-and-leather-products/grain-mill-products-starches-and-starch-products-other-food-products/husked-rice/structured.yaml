@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net husked rice"
   how_well: "Meets the declared product specification and applicable legal/contract quality limits; moisture and impurity basis declared; not intentionally whitened or polished"
   how_long_or_cycle: "One production lot at the declared mill/factory gate; no use-duration function applies to this mass product"
-  reference_flow_link: "One kilogram of net conforming output from dehusking_and_separation, or from the last included conditioning/packaging process when that later gate is declared"
+  reference_flow_link: "husked_rice_output"
 system_boundary:
   rules:
     - rule_id: boundary_paddy_start
@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link a geographically and temporally representative paddy-rice supply dataset and separate datasets for purchased electricity, fuels, packaging, transport, and waste treatment where those flows cross the selected boundary"
   disclosure: "Declare starting gate, output gate, included operations, outsourced operations, internal transfers, moisture basis, stock change, co-product destinations, packaging status, and any deviation from the default route"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Husked rice"
     uuid: "f762700e-8463-40fa-a164-0ecd28c744d6"
@@ -151,7 +151,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -177,7 +177,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -209,7 +209,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -231,14 +231,14 @@ process_inventory:
           name: "Grain-cleaning rejects"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Measure rejects removed by screens, destoners, magnets, or manual sorting and record treatment or disposal destination."
+          description: "Measure rejects removed by screens, destoners, magnets, or manual sorting and record treatment or disposal destination. Source basis — per kg paddy received."
           amount:
             expression: "measured reject mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg paddy received"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residue_outputs_cleaning
@@ -269,7 +269,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -295,7 +295,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -323,13 +323,13 @@ process_inventory:
           flow_ref:
             uuid: "f762700e-8463-40fa-a164-0ecd28c744d6"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record net conforming husked rice after separation. The product has only the husk removed; intentional bran or germ removal is excluded."
+          description: "Record net conforming husked rice after separation. The product has only the husk removed; intentional bran or germ removal is excluded. Measurement basis — exactly 1 kg net conforming reference product after normalization. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "exactly 1 kg net conforming reference product after normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -356,7 +356,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -383,7 +383,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -410,7 +410,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net husked rice reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -434,14 +434,14 @@ process_inventory:
           name: "Husked rice"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal transfer or separately purchased husked rice. Purchased same-category input must retain its upstream dataset and must not be treated as internally produced."
+          description: "Record the internal transfer or separately purchased husked rice. Purchased same-category input must retain its upstream dataset and must not be treated as internally produced. Source basis — per 1 kg conditioned husked rice released."
           amount:
             expression: "measured input mass and origin by lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conditioned husked rice released"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_mass_and_moisture
@@ -452,14 +452,14 @@ process_inventory:
           name: "Electricity, supplied to the facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Include when conditioning or storage occurs before the declared output gate."
+          description: "Include when conditioning or storage occurs before the declared output gate. Source basis — per 1 kg conditioned husked rice released."
           amount:
             expression: "measured electricity attributable to the included lot and storage period"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conditioned husked rice released"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy_conditioning
@@ -478,14 +478,14 @@ process_inventory:
           name: "Thermal energy carrier or fuel, technology-specific"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include when thermal drying is used. Preserve the purchased energy-carrier identity and link its supply dataset; if fuel is combusted on-site, add fuel-specific direct emissions using documented factors or measurements in the concrete dataset."
+          description: "Include when thermal drying is used. Preserve the purchased energy-carrier identity and link its supply dataset; if fuel is combusted on-site, add fuel-specific direct emissions using documented factors or measurements in the concrete dataset. Source basis — per 1 kg conditioned husked rice released."
           amount:
             expression: "measured purchased energy or fuel converted to lower/heating-value energy with the declared basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conditioned husked rice released"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy_conditioning
@@ -510,14 +510,14 @@ process_inventory:
           name: "Husked rice"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record product released from conditioning/storage with mass, moisture, release date, and storage loss reconciled."
+          description: "Record product released from conditioning/storage with mass, moisture, release date, and storage loss reconciled. Source basis — per 1 kg conditioned husked rice released."
           amount:
             expression: "measured net released mass; use as the reference output when this is the declared gate"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conditioned husked rice released"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_mass_and_moisture
@@ -530,14 +530,14 @@ process_inventory:
           name: "Off-specification husked rice or storage loss"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record measured mass lost or removed during conditioning/storage and its destination."
+          description: "Record measured mass lost or removed during conditioning/storage and its destination. Source basis — per 1 kg conditioned husked rice released."
           amount:
             expression: "calculated from measured input, output, stock change, sampling removals, and moisture change; reconcile with physical records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conditioned husked rice released"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conditioning_mass_and_moisture
@@ -563,14 +563,14 @@ process_inventory:
           name: "Husked rice"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured product mass entering the packaging line and reconcile it with packaged output, spills, samples, and stock change."
+          description: "Record the measured product mass entering the packaging line and reconcile it with packaged output, spills, samples, and stock change. Source basis — per 1 kg net packaged husked rice."
           amount:
             expression: "measured net product input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged husked rice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -589,14 +589,14 @@ process_inventory:
           name: "Packaging material, material-specific"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each material and component separately, including bags, liners, labels, closures, cartons, and pallets when within the declared gate."
+          description: "Record each material and component separately, including bags, liners, labels, closures, cartons, and pallets when within the declared gate. Source basis — per 1 kg net packaged husked rice."
           amount:
             expression: "purchased or issued mass less documented unused return, normalized to packed product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packaged husked rice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -629,7 +629,7 @@ process_inventory:
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -651,14 +651,14 @@ process_inventory:
           name: "Packaging scrap and spilled product, material-specific"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record packaging offcuts, damaged containers, and spilled rice separately by material and destination."
+          description: "Record packaging offcuts, damaged containers, and spilled rice separately by material and destination. Source basis — per 1 kg net packaged husked rice."
           amount:
             expression: "measured scrap and spill mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packaged husked rice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -707,120 +707,120 @@ dataset_production:
       flow_role: "paddy input and cleaned-paddy transfer"
       record_type: "weighbridge, scale, lot, moisture, impurity, and stock records"
       raw_fields: "timestamp; supplier/origin; lot_id; gross_mass; tare_mass; net_mass; moisture_percent; impurity_percent; opening_stock; closing_stock"
-      collection_method: "calibrated weighbridge/scale plus representative moisture and impurity sampling"
+      collection_method: "calibrated weighbridge/scale plus representative moisture and impurity sampling. sum net mass by lot and period; reconcile transfers and stock change; normalize to net reference output"
       unit: "kg; % m/m"
       frequency: "each receipt and each internal transfer"
       temporal_coverage: "full reporting period, with seasonal campaigns represented"
       site_scope: "every included facility and outsourced cleaning operation"
-      aggregation_rule: "sum net mass by lot and period; reconcile transfers and stock change; normalize to net reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration certificate; sampling plan; weigh tickets; stock reconciliation"
     - protocol_id: cp_process_energy_cleaning
       process_id: "paddy_receipt_and_cleaning"
       flow_role: "cleaning electricity"
       record_type: "utility meter, submeter, and equipment log"
       raw_fields: "meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours"
-      collection_method: "prefer process submetering; otherwise reconcile facility totals and document allocation"
+      collection_method: "prefer process submetering; otherwise reconcile facility totals and document allocation. subtract non-production uses; allocate only documented shared energy; normalize to reference output"
       unit: "kWh"
       frequency: "each batch/campaign or at least monthly"
       temporal_coverage: "full reporting period"
       site_scope: "every included receipt and cleaning line"
-      aggregation_rule: "subtract non-production uses; allocate only documented shared energy; normalize to reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; meter photos/exports; allocation worksheet"
     - protocol_id: cp_residue_outputs_cleaning
       process_id: "paddy_receipt_and_cleaning"
       flow_role: "cleaning rejects"
       record_type: "scale tickets, container counts with verified mass, transfer notes, and treatment records"
       raw_fields: "date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition"
-      collection_method: "weigh each cleaning-reject stream or use verified container mass and periodic checks"
+      collection_method: "weigh each cleaning-reject stream or use verified container mass and periodic checks. sum by material and destination; reconcile to cleaning mass balance"
       unit: "kg; % m/m"
       frequency: "each transfer or batch"
       temporal_coverage: "full reporting period"
       site_scope: "all included cleaning-residue collection points"
-      aggregation_rule: "sum by material and destination; reconcile to cleaning mass balance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; transfer receipt; treatment record; photographs or sampling record where relevant"
     - protocol_id: cp_process_energy_dehusking
       process_id: "dehusking_and_separation"
       flow_role: "dehusking electricity"
       record_type: "utility meter, submeter, and equipment log"
       raw_fields: "meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours"
-      collection_method: "prefer process submetering; otherwise reconcile facility totals and document allocation"
+      collection_method: "prefer process submetering; otherwise reconcile facility totals and document allocation. subtract non-production uses; allocate only documented shared energy; normalize to reference output"
       unit: "kWh"
       frequency: "each batch/campaign or at least monthly"
       temporal_coverage: "full reporting period"
       site_scope: "every included dehusking and separation line"
-      aggregation_rule: "subtract non-production uses; allocate only documented shared energy; normalize to reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; meter photos/exports; allocation worksheet"
     - protocol_id: cp_residue_outputs_dehusking
       process_id: "dehusking_and_separation"
       flow_role: "husk, fines, and off-spec product"
       record_type: "scale tickets, container counts with verified mass, transfer notes, sales/treatment records"
       raw_fields: "date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition"
-      collection_method: "weigh each dehusking residue stream or use verified container mass and periodic checks"
+      collection_method: "weigh each dehusking residue stream or use verified container mass and periodic checks. sum by material and destination; reconcile to dehusking mass balance"
       unit: "kg; % m/m"
       frequency: "each transfer or batch"
       temporal_coverage: "full reporting period"
       site_scope: "all included dehusking-residue collection points"
-      aggregation_rule: "sum by material and destination; reconcile to dehusking mass balance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; transfer receipt; buyer/treatment record; photographs or sampling record where relevant"
     - protocol_id: cp_dehusking_mass_outputs
       process_id: "dehusking_and_separation"
       flow_role: "cleaned paddy input and husked-rice output"
       record_type: "inlet/outlet scale, production log, laboratory quality result, and stock record"
       raw_fields: "batch_id; input_mass; output_mass; moisture_in; moisture_out; bran_removal_or_milling_state; start_time; end_time; opening_stock; closing_stock"
-      collection_method: "calibrated mass measurement and lot-linked quality sampling"
+      collection_method: "calibrated mass measurement and lot-linked quality sampling. reconcile input/output and stocks; normalize net conforming output to 1 kg"
       unit: "kg; % m/m"
       frequency: "each production batch or continuous-run shift"
       temporal_coverage: "full reporting period"
       site_scope: "every included dehusking line"
-      aggregation_rule: "reconcile input/output and stocks; normalize net conforming output to 1 kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; batch log; moisture result; product specification/inspection record"
     - protocol_id: cp_air_emissions
       process_id: "dehusking_and_separation"
       flow_role: "particulate released to air"
       record_type: "stack test, dust-collector record, operating hours, material throughput, and factor documentation"
       raw_fields: "emission_point; pollutant_identity; measured_concentration_or_factor; gas_flow_or_throughput; operating_time; control_efficiency; method"
-      collection_method: "direct compliant measurement preferred; otherwise documented calculation tied to collected activity"
+      collection_method: "direct compliant measurement preferred; otherwise documented calculation tied to collected activity. calculate released mass by emission point and normalize to reference output; keep captured dust in waste outputs"
       unit: "kg pollutant; method-native units"
       frequency: "per test and operating period"
       temporal_coverage: "representative operating conditions within reporting period"
       site_scope: "every material emission point"
-      aggregation_rule: "calculate released mass by emission point and normalize to reference output; keep captured dust in waste outputs"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "test report; instrument calibration; factor provenance; control-device maintenance log"
     - protocol_id: cp_conditioning_mass_and_moisture
       process_id: "conditioning_and_storage"
       flow_role: "conditioned product and storage loss"
       record_type: "batch mass, moisture tests, silo/bin stock, temperature/aeration, and release records"
       raw_fields: "lot_id; input_mass; output_mass; moisture_in; moisture_out; opening_stock; closing_stock; storage_days; rejected_mass"
-      collection_method: "calibrated mass measurement, representative moisture sampling, and stock reconciliation"
+      collection_method: "calibrated mass measurement, representative moisture sampling, and stock reconciliation. reconcile product, moisture change, removals, and stock; normalize to released product"
       unit: "kg; % m/m; day"
       frequency: "each lot transfer; stock at least monthly"
       temporal_coverage: "entire included storage/conditioning interval"
       site_scope: "each included dryer, bin, warehouse, or contractor"
-      aggregation_rule: "reconcile product, moisture change, removals, and stock; normalize to released product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; laboratory/moisture-meter checks; inventory count; release certificate"
     - protocol_id: cp_process_energy_conditioning
       process_id: "conditioning_and_storage"
       flow_role: "conditioning electricity and purchased thermal energy"
       record_type: "utility meter, submeter, fuel invoice, tank/stock, and equipment log"
       raw_fields: "meter_id; opening_reading; closing_reading; fuel_quantity; unit; heating_value_basis; allocation_driver; operating_hours"
-      collection_method: "prefer process submetering; otherwise reconcile facility totals and document allocation"
+      collection_method: "prefer process submetering; otherwise reconcile facility totals and document allocation. subtract non-production uses; allocate only documented shared energy; normalize to conditioned product"
       unit: "kWh; MJ; fuel-native unit"
       frequency: "each batch/campaign or at least monthly"
       temporal_coverage: "entire included storage/conditioning interval"
       site_scope: "each included dryer, bin, warehouse, or contractor"
-      aggregation_rule: "subtract non-production uses; allocate only documented shared energy; normalize to conditioned product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; meter photos/exports; allocation worksheet"
     - protocol_id: cp_packaging_records
       process_id: "packaging"
       flow_role: "rice input/output, packaging material, and scrap"
       record_type: "packaging bill of materials, issue/return records, packed-unit count, net-content checks, scrap and spill logs"
       raw_fields: "package_type; material; unit_mass; units_used; unused_return; product_input; net_product_output; scrap_mass; spill_mass"
-      collection_method: "verified BOM plus scale/count records and periodic net-content checks"
+      collection_method: "verified BOM plus scale/count records and periodic net-content checks. calculate actual packaging consumption and reconcile rice input/output; exclude packaging from reference mass"
       unit: "kg; item"
       frequency: "each packaging run"
       temporal_coverage: "full reporting period"
       site_scope: "every included packaging line"
-      aggregation_rule: "calculate actual packaging consumption and reconcile rice input/output; exclude packaging from reference mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification; scale calibration; issue/return record; net-content inspection"
   calculation_rules:
     - id: calc_reference_normalization
@@ -883,6 +883,25 @@ dataset_production:
       output: "burden assigned to husked rice and each co-product"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use husked_rice_output at dehusking, conditioned_husked_rice_output after conditioning or storage, or packaged_husked_rice_output after packaging. Choose the last included output. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -978,19 +997,19 @@ data_sources:
     used_for: "Process reconciliation, stock adjustment, internal transfers, normalization, and co-product share checks"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:684c68d087ed5eefefd8edfb51d3864266c0cbd7a263d1b024d5e75e4bb34d15"
+  source_sha256: "sha256:e740d21a6245d09af21ff34a523d66d21df0c2ba64a6cb55d35910fe7e937d0d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6316"
+    - unit_id: "normative_6521"
       family: "system_boundary"
       span:
         start:
-          offset: 6316
-          line: 65
+          offset: 6521
+          line: 69
           column: 1
         end:
-          offset: 9295
-          line: 87
+          offset: 9500
+          line: 91
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Paddy rice received at the selected mill/factory gate with husk retained; supplier/origin, receipt mass, moisture, impurity status, and delivery period declared |\n| starting_condition_role | Upstream product input to the foreground transformation; cultivation and off-site delivery burdens are supplied by linked upstream datasets |\n| product_classification_scope | The output reference product is CPC 3.0 23162 Husked rice; the classification reference does not include paddy rice or milled/whitened rice in this PCR |\n| recursive_input_rule | Purchased or transferred husked rice entering an included conditioning, storage, blending, or packaging step is recorded as a separate upstream product input and is not recursively regenerated by the dehusking inventory |\n| upstream_dataset_requirement | Link a geographically and temporally representative paddy-rice supply dataset and separate datasets for purchased electricity, fuels, packaging, transport, and waste treatment where those flows cross the selected boundary |\n| disclosure | Declare starting gate, output gate, included operations, outsourced operations, internal transfers, moisture basis, stock change, co-product destinations, packaging status, and any deviation from the default route |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_paddy_start` | foreground starting boundary | Begin the foreground transformation with received paddy that retains its husk; keep upstream cultivation and off-site paddy delivery in linked upstream datasets. | `codex-cxs-198-1995-rice` |\n| `boundary_required_operations` | required foreground operations | Include paddy receipt/cleaning and dehusking/separation. Include all on-site energy, material inputs, husk, rejects, dust, and directly measured emissions attributable to those operations. |  |\n| `boundary_conditional_operations` | conditioning, storage, and packaging | Include drying, aeration, storage, blending, and packaging only when performed before the declared output gate; disclose omitted or outsourced operations and link their datasets when they remain within the study boundary. |  |\n| `boundary_product_exclusions` | product identity | Exclude intentional bran/germ removal, whitening, polishing, parboiling, cooking, and flour production from the reference-product process. | `codex-cxs-198-1995-rice` |\n| `boundary_recursive_input` | same-category product inputs | Record externally supplied husked rice as an upstream input to the applicable downstream step and prevent recursive re-creation of its dehusking burdens. |  |\n| `boundary_coproducts_and_waste` | husk, recovered rice, rejects, and dust | Measure all output fractions and classify each destination as co-product, waste, internal recycle, treatment, or disposal; do not omit a fraction because it has no revenue. | `mass-balance-identity` |\n\n"
       headings:
@@ -1009,12 +1028,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6316
-              line: 65
+              offset: 6521
+              line: 69
               column: 1
             end:
-              offset: 6337
-              line: 65
+              offset: 6542
+              line: 69
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1029,16 +1048,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30497"
+    - unit_id: "normative_31096"
       family: "allocation"
       span:
         start:
-          offset: 30497
-          line: 577
+          offset: 31096
+          line: 603
           column: 1
         end:
-          offset: 31989
-          line: 587
+          offset: 32588
+          line: 613
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all multifunctional foreground operations | First avoid allocation through process subdivision, separate metering, and physical tracking of husked rice, husk, recovered kernels, and waste destinations. | `iso-14044-2006` |\n| `allocation_husk` | rice husk and any other co-product leaving the system | When subdivision cannot resolve shared burdens, use a documented physical relationship that reflects the underlying process. Mass allocation may be used only when justified for the declared goal and scope; record wet/dry basis and moisture. | `iso-14044-2006` |\n| `allocation_waste` | outputs classified as waste | Do not assign co-product credit solely because a waste is transferred. Model treatment and any accepted recycling, recovery, or substitution convention consistently with the governing study method and disclose it. | `iso-14044-2006` |\n| `allocation_internal_use` | husk or fines used on-site | Keep internal use visible: record the material output and its receiving process input, then prevent double counting of avoided purchased energy or material. | `mass-balance-identity` |\n| `allocation_sensitivity` | material allocation choices | Report allocation method, allocated shares, co-product status and destination, and a sensitivity case when a plausible alternative materially changes the reference-product result. | `iso-14044-2006` |\n\n"
       headings:
@@ -1057,12 +1076,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30497
-              line: 577
+              offset: 31096
+              line: 603
               column: 1
             end:
-              offset: 30537
-              line: 577
+              offset: 31136
+              line: 603
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1077,16 +1096,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43411"
+    - unit_id: "normative_45308"
       family: "validation"
       span:
         start:
-          offset: 43411
-          line: 627
+          offset: 45308
+          line: 655
           column: 1
         end:
-          offset: 45885
-          line: 641
+          offset: 47782
+          line: 669
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | product identity and scope | Confirm the product is husked rice with the husk removed and bran normally retained. Reject paddy rice, intentionally milled/whitened rice, parboiled rice, and further-processed rice products. | `codex-cxs-198-1995-rice` |\n| `validation_reference_flow` | quantitative reference | Require exactly 1 kg net husked rice using product-flow UUID `f762700e-8463-40fa-a164-0ecd28c744d6`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validation_qualifiers` | reference product metadata | Require every reference-flow qualifier, including dehusking state, gate, moisture basis, origin, technology, conditioning/packaging status, grade/specification, and production period. | `codex-cxs-198-1995-rice` |\n| `validation_process_completeness` | process inventory | Require `paddy_receipt_and_cleaning` and `dehusking_and_separation`; require conditional process sections when those operations occur before the declared gate. |  |\n| `validation_mass_balance` | each foreground process and reporting period | Require a documented mass balance including inputs, products, husk, wastes, moisture change, and stock change; unresolved imbalance must be quantified and disclosed. | `mass-balance-identity` |\n| `validation_moisture_and_quality` | direct-human-consumption product claiming Codex conformity | Verify moisture is no more than 15% m/m and check applicable extraneous-matter limits for husked rice; otherwise verify and disclose the controlling market specification. | `codex-cxs-198-1995-rice` |\n| `validation_allocation` | multifunctional operations | Require subdivision evidence or a justified allocation method, same-basis shares summing to 1, co-product destinations, and sensitivity disclosure when material. | `iso-14044-2006` |\n| `validation_provisional_ranges` | provisional QA screens | Flag values outside a `reasoned_estimate` QA guardrail for review, but do not replace measured data or fail conformance solely because a provisional unsourced range is exceeded. |  |\n| `validation_source_traceability` | non-foreground factors and datasets | Require stable identity, version/date, geography, technology, unit basis, and calculation linkage for each external dataset or factor used by the completed data package. | `iso-14044-2006` |\n\n"
       headings:
@@ -1105,12 +1124,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43411
-              line: 627
+              offset: 45308
+              line: 655
               column: 1
             end:
-              offset: 43433
-              line: 627
+              offset: 45330
+              line: 655
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1129,311 +1148,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_paddy_start"
       identity_kind: "explicit"
-      unit_id: "normative_6316"
+      unit_id: "normative_6521"
       source_span:
         start:
-          offset: 7756
-          line: 80
+          offset: 7961
+          line: 84
           column: 1
         end:
-          offset: 8005
-          line: 80
+          offset: 8210
+          line: 84
           column: 250
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6316"
+      unit_id: "normative_6521"
       source_span:
         start:
-          offset: 8006
-          line: 81
+          offset: 8211
+          line: 85
           column: 1
         end:
-          offset: 8267
-          line: 81
+          offset: 8472
+          line: 85
           column: 262
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_conditional_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6316"
+      unit_id: "normative_6521"
       source_span:
         start:
-          offset: 8268
-          line: 82
+          offset: 8473
+          line: 86
           column: 1
         end:
-          offset: 8571
-          line: 82
+          offset: 8776
+          line: 86
           column: 304
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_product_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6316"
+      unit_id: "normative_6521"
       source_span:
         start:
-          offset: 8572
-          line: 83
+          offset: 8777
+          line: 87
           column: 1
         end:
-          offset: 8793
-          line: 83
+          offset: 8998
+          line: 87
           column: 222
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_6316"
+      unit_id: "normative_6521"
       source_span:
         start:
-          offset: 8794
-          line: 84
+          offset: 8999
+          line: 88
           column: 1
         end:
-          offset: 9014
-          line: 84
+          offset: 9219
+          line: 88
           column: 221
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_coproducts_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_6316"
+      unit_id: "normative_6521"
       source_span:
         start:
-          offset: 9015
-          line: 85
+          offset: 9220
+          line: 89
           column: 1
         end:
-          offset: 9293
-          line: 85
+          offset: 9498
+          line: 89
           column: 279
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 30610
-          line: 581
+          offset: 31209
+          line: 607
           column: 1
         end:
-          offset: 30855
-          line: 581
+          offset: 31454
+          line: 607
           column: 246
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_husk"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 30856
-          line: 582
+          offset: 31455
+          line: 608
           column: 1
         end:
-          offset: 31195
-          line: 582
+          offset: 31794
+          line: 608
           column: 340
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 31196
-          line: 583
+          offset: 31795
+          line: 609
           column: 1
         end:
-          offset: 31483
-          line: 583
+          offset: 32082
+          line: 609
           column: 288
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_use"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 31484
-          line: 584
+          offset: 32083
+          line: 610
           column: 1
         end:
-          offset: 31727
-          line: 584
+          offset: 32326
+          line: 610
           column: 244
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_sensitivity"
       identity_kind: "explicit"
-      unit_id: "normative_30497"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 31728
-          line: 585
+          offset: 32327
+          line: 611
           column: 1
         end:
-          offset: 31987
-          line: 585
+          offset: 32586
+          line: 611
           column: 260
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 43506
-          line: 631
+          offset: 45403
+          line: 659
           column: 1
         end:
-          offset: 43783
-          line: 631
+          offset: 45680
+          line: 659
           column: 278
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 43784
-          line: 632
+          offset: 45681
+          line: 660
           column: 1
         end:
-          offset: 44068
-          line: 632
+          offset: 45965
+          line: 660
           column: 285
     - pointer: "/validation_rules/2"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 44069
-          line: 633
+          offset: 45966
+          line: 661
           column: 1
         end:
-          offset: 44339
-          line: 633
+          offset: 46236
+          line: 661
           column: 271
     - pointer: "/validation_rules/3"
       rule_id: "validation_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 44340
-          line: 634
+          offset: 46237
+          line: 662
           column: 1
         end:
-          offset: 44562
-          line: 634
+          offset: 46459
+          line: 662
           column: 223
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 44563
-          line: 635
+          offset: 46460
+          line: 663
           column: 1
         end:
-          offset: 44833
-          line: 635
+          offset: 46730
+          line: 663
           column: 271
     - pointer: "/validation_rules/5"
       rule_id: "validation_moisture_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 44834
-          line: 636
+          offset: 46731
+          line: 664
           column: 1
         end:
-          offset: 45133
-          line: 636
+          offset: 47030
+          line: 664
           column: 300
     - pointer: "/validation_rules/6"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 45134
-          line: 637
+          offset: 47031
+          line: 665
           column: 1
         end:
-          offset: 45373
-          line: 637
+          offset: 47270
+          line: 665
           column: 240
     - pointer: "/validation_rules/7"
       rule_id: "validation_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 45374
-          line: 638
+          offset: 47271
+          line: 666
           column: 1
         end:
-          offset: 45617
-          line: 638
+          offset: 47514
+          line: 666
           column: 244
     - pointer: "/validation_rules/8"
       rule_id: "validation_source_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 45618
-          line: 639
+          offset: 47515
+          line: 667
           column: 1
         end:
-          offset: 45883
-          line: 639
+          offset: 47780
+          line: 667
           column: 266
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6316"
+      unit_id: "normative_6521"
       source_span:
         start:
-          offset: 6316
-          line: 65
-          column: 1
-        end:
-          offset: 6337
-          line: 65
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6316"
-      source_span:
-        start:
-          offset: 6365
+          offset: 6521
           line: 69
           column: 1
         end:
-          offset: 7683
-          line: 76
+          offset: 6542
+          line: 69
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6521"
+      source_span:
+        start:
+          offset: 6570
+          line: 73
+          column: 1
+        end:
+          offset: 7888
+          line: 80
           column: 231
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30497"
+      unit_id: "normative_31096"
       source_span:
         start:
-          offset: 30497
-          line: 577
+          offset: 31096
+          line: 603
           column: 1
         end:
-          offset: 30537
-          line: 577
+          offset: 31136
+          line: 603
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43411"
+      unit_id: "normative_45308"
       source_span:
         start:
-          offset: 43411
-          line: 627
+          offset: 45308
+          line: 655
           column: 1
         end:
-          offset: 43433
-          line: 627
+          offset: 45330
+          line: 655
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1442,5 +1461,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:684c68d087ed5eefefd8edfb51d3864266c0cbd7a263d1b024d5e75e4bb34d15"
-  generated_content_sha256: "sha256:185ab7f5be2791d0bf47809158a1fe44125767d1afaaaf80b23b235ac1b7dc9a"
+    sha256: "sha256:e740d21a6245d09af21ff34a523d66d21df0c2ba64a6cb55d35910fe7e937d0d"
+  generated_content_sha256: "sha256:c048111df42641b45aad3fc1dfca933ad2ba8529df6fc176513588efe8b12245"

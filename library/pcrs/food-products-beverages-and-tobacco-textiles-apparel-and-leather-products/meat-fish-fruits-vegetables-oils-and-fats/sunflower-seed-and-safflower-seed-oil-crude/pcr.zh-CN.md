@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 识别物种与油型；证明其粗制且未精炼；声明提取路线、溶剂使用、脱胶状态和质量基准 |
 | How long or cycle | 一个生产批次或生产期；不赋予使用期功能 |
-| reference_flow_link | 在声明油厂大门处 1 kg 符合限定条件的参考产品流 |
+| reference_flow_link | `crude_oil_reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 葵花籽和红花籽油，原油 `e48ecaca-7bfe-427a-a117-7eeeb8253565` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 油籽物种；品种或油型；提取路线；所用溶剂及回收安排；脱胶状态；粗油质量规范；水分与挥发物基准；地理；生产期；油厂大门；分配方法 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　在声明油厂大门处 1 kg 符合限定条件的参考产品流
 
 ## 4. 计量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按实测水分记录接收油籽质量，与库存变化核对后按合格粗油产出归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：油厂大门处每 1 kg 合格粗油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_received_oilseed`
@@ -131,13 +133,15 @@ sync_with: pcr.en-US.md
 
 记录清理、可选脱壳、破碎、调质和可选轧片后送往压榨或溶剂萃取的质量。该流是场址中间流，不是参考产品。
 
+原始记录基准　每 kg 接收油籽及每 1 kg 合格粗油产出。
+
 - 选定流：场址特定的制备后葵花籽或红花籽中间流
 - 流属性/单位：Mass / kg
 - 数量规则：制备后实测转移质量，并与分离物料和制备库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 接收油籽及每 1 kg 合格粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prepared_seed_mass`
 - 来源：
@@ -156,13 +160,15 @@ sync_with: pcr.en-US.md
 
 只有在无预定共产品用途或经济价值时，才把去除的杂质、不合格油籽和壳记录为废物；否则相关部分应归类为产品共产品。
 
+原始记录基准　每 kg 接收油籽。
+
 - 选定流：选择路线特定的制备残余物或废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测分离残余物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接收油籽
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_residue_mass`
 - 来源：
@@ -182,13 +188,15 @@ sync_with: pcr.en-US.md
 
 记录油籽接收、清理、脱壳、破碎、调质和输送中通过末端治理后排放的粉尘。不得把已捕集粉尘再次报告为基本流排放。
 
+原始记录基准　每吨接收油籽及每 1 kg 合格粗油产出。
+
 - 选定流：选择与监测粒径和环境区室匹配的 Tiangong 颗粒物基本流
 - 流属性/单位：Mass / kg
 - 数量规则：烟道或无组织实测量，或活动量乘以有文件依据的场址排放因子与治理效率
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨接收油籽及每 1 kg 合格粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
 - 来源：
@@ -216,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于分配至该提取批次、经核对的制备油籽产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格粗油产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_prepared_seed_mass`
@@ -240,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测电表用量扣除外送和无关负荷；共享负荷仅通过有文件依据的驱动因子分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格粗油产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -263,7 +271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测燃料低位热值投入或外购热/蒸汽能量，并与电力分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格粗油产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -281,13 +289,15 @@ sync_with: pcr.en-US.md
 
 仅在使用己烷或含己烷萃取溶剂时纳入。记录外购补充量和生产期库存变化；内部回收再用溶剂不得重复计作新增外部投入。
 
+原始记录基准　每吨清洁油籽及每 1 kg 合格粗油产出。
+
 - 选定流：选择化学身份经核实的公开 Tiangong 己烷产品流
 - 流属性/单位：Mass / kg
 - 数量规则：外购补充量加期初库存减期末库存，并校正转移与库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每吨清洁油籽及每 1 kg 合格粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hexane_balance`
 - 来源：
@@ -310,7 +320,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测取水扣除单独排放的未受污染水；报告内部回用水但不得重复计作外部供水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨合格粗油产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater`
@@ -336,12 +346,14 @@ sync_with: pcr.en-US.md
 
 参考产出在完成路线特定脱溶与澄清后、下游精炼前，于声明油厂大门实测；不同物种的生产应分别报告。
 
+产出计量　实测合格粗油净质量；所有交换均归一化为恰好 1 kg 参考产出。
+
 - 选定流：葵花籽和红花籽油，原油 `e48ecaca-7bfe-427a-a117-7eeeb8253565`
 - 流属性/单位：Mass / kg
-- 数量规则：实测合格粗油净质量；所有交换均归一化为恰好 1 kg 参考产出
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：油厂大门处 1 kg 合格粗油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_crude_oil_output_quality`
@@ -365,7 +377,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品与去向分别实测声明水分下的共产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格粗油产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_residue_mass`
@@ -391,7 +403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测离开过程的残余物质量，扣除返回过程的回收油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格粗油产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_residue_mass`
@@ -414,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测排水量，并校正内部回用与库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨合格粗油产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater`
@@ -434,13 +446,15 @@ sync_with: pcr.en-US.md
 
 仅在溶剂路线纳入。将实测或计算的有组织与无组织排放同生产期溶剂平衡核对；当有实测溶剂随油、粕、水或废物离开时，不得假定全部补充溶剂均进入空气。
 
+原始记录基准　每吨清洁油籽及每 1 kg 合格粗油产出。
+
 - 选定流：选择化学身份和环境区室经核实的 Tiangong 己烷空气排放基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放加有文件依据的无组织估算，并同己烷总平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨清洁油籽及每 1 kg 合格粗油产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hexane_balance`
 - 来源：
@@ -469,14 +483,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_received_oilseed` | seed_receipt_and_preparation | 接收油籽 | 地磅与批次质量记录 | 批次 id；物种；品种/油型；来源；毛重；皮重；净重；水分；损伤/杂质；接收时间 | 校准地磅加代表性批次取样 | kg；% | 每个接收批次 | 完整声明生产期 | 服务该生产期的所有接收点 | 汇总合格批次净重；单列拒收批次；报告生产量加权水分 | 秤校准；取样程序；批次证书；库存核对 |
-| `cp_prepared_seed_mass` | seed_receipt_and_preparation | 制备油籽与分离制备物料 | 转移秤与制备日志 | 生产期 id；制备路线；投入质量；产出质量；壳；筛除物；水分；库存变化 | 校准皮带秤、料斗秤或批次质量核对 | kg；% | 每批次或连续班次汇总 | 完整声明生产期 | 服务该生产期的所有制备线 | 投入加期初库存减产出与期末库存；披露水分基准后归一化 | 校准；批次日志；质量平衡闭合 |
-| `cp_energy_records` | crude_oil_extraction_and_clarification | 电力、燃料、热与蒸汽 | 仪表、账单和燃料库存记录 | 仪表 id；期初/期末读数；燃料量；热值；蒸汽质量/焓；外送；共享负荷驱动因子；停机 | 分表读数或经核对的采购与库存记录 | kWh；MJ；kg 燃料 | 连续或每班次；每月核对 | 覆盖生产期的所有月份 | 服务该生产期的全部装置 | 扣除外送与无关负荷；按有文件依据因子换算；共享负荷仅按可审计驱动因子分配 | 仪表校准；账单；燃料证书；核对记录 |
-| `cp_hexane_balance` | crude_oil_extraction_and_clarification | 己烷补充、回收与损失 | 采购、储罐、回收、产品、废水、废物与排放记录 | 溶剂组成；采购；期初/期末库存；转移；回收体积；密度/温度；油/粕/水/废物中溶剂；有组织/无组织排放 | 校准储罐/仪表和分析测量支持的质量平衡 | kg | 每日运行记录；生产期和年度核对 | 完整声明生产期及年度核对期间 | 范围内全部溶剂萃取线 | 按实测温度/密度换算体积；总投入减回收期末库存和已量化输出等于未解析损失；单独报告空气份额 | 储罐校准；采购记录；实验室结果；泄漏/排口监测；闭合声明 |
-| `cp_water_wastewater` | crude_oil_extraction_and_clarification | 工艺水与废水 | 水表与排放记录 | 取水；回用；分流冷却水；排放体积；去向；COD/TOC；TSS；油脂；pH；温度 | 相关排口的校准仪表和代表性取样 | m3；mg/L；pH | 连续计量；按许可或监测计划取样 | 完整声明生产期 | 全部相关取水与排放点 | 不重复计算回用水；按路线报告直接、间接及单独排放的未污染水 | 校准；样品交接链；实验室资质；排放核对 |
+| `cp_received_oilseed` | seed_receipt_and_preparation | 接收油籽 | 地磅与批次质量记录 | 批次 id；物种；品种/油型；来源；毛重；皮重；净重；水分；损伤/杂质；接收时间 | 校准地磅加代表性批次取样。汇总合格批次净重；单列拒收批次；报告生产量加权水分 | kg；% | 每个接收批次 | 完整声明生产期 | 服务该生产期的所有接收点 | 每 1 kg 参考流 | 秤校准；取样程序；批次证书；库存核对 |
+| `cp_prepared_seed_mass` | seed_receipt_and_preparation | 制备油籽与分离制备物料 | 转移秤与制备日志 | 生产期 id；制备路线；投入质量；产出质量；壳；筛除物；水分；库存变化 | 校准皮带秤、料斗秤或批次质量核对。投入加期初库存减产出与期末库存；披露水分基准后归一化 | kg；% | 每批次或连续班次汇总 | 完整声明生产期 | 服务该生产期的所有制备线 | 每 1 kg 参考流 | 校准；批次日志；质量平衡闭合 |
+| `cp_energy_records` | crude_oil_extraction_and_clarification | 电力、燃料、热与蒸汽 | 仪表、账单和燃料库存记录 | 仪表 id；期初/期末读数；燃料量；热值；蒸汽质量/焓；外送；共享负荷驱动因子；停机 | 分表读数或经核对的采购与库存记录。扣除外送与无关负荷；按有文件依据因子换算；共享负荷仅按可审计驱动因子分配 | kWh；MJ；kg 燃料 | 连续或每班次；每月核对 | 覆盖生产期的所有月份 | 服务该生产期的全部装置 | 每 1 kg 参考流 | 仪表校准；账单；燃料证书；核对记录 |
+| `cp_hexane_balance` | crude_oil_extraction_and_clarification | 己烷补充、回收与损失 | 采购、储罐、回收、产品、废水、废物与排放记录 | 溶剂组成；采购；期初/期末库存；转移；回收体积；密度/温度；油/粕/水/废物中溶剂；有组织/无组织排放 | 校准储罐/仪表和分析测量支持的质量平衡。按实测温度/密度换算体积；总投入减回收期末库存和已量化输出等于未解析损失；单独报告空气份额 | kg | 每日运行记录；生产期和年度核对 | 完整声明生产期及年度核对期间 | 范围内全部溶剂萃取线 | 每 1 kg 参考流 | 储罐校准；采购记录；实验室结果；泄漏/排口监测；闭合声明 |
+| `cp_water_wastewater` | crude_oil_extraction_and_clarification | 工艺水与废水 | 水表与排放记录 | 取水；回用；分流冷却水；排放体积；去向；COD/TOC；TSS；油脂；pH；温度 | 相关排口的校准仪表和代表性取样。不重复计算回用水；按路线报告直接、间接及单独排放的未污染水 | m3；mg/L；pH | 连续计量；按许可或监测计划取样 | 完整声明生产期 | 全部相关取水与排放点 | 每 1 kg 参考流 | 校准；样品交接链；实验室资质；排放核对 |
 | `cp_crude_oil_output_quality` | crude_oil_extraction_and_clarification | 合格粗油产出 | 罐计量/秤、发运与实验室记录 | 物种；油型；提取路线；批次；净质量；水分/挥发物；不溶杂质；密度；质量检验；脱胶状态；发运时间 | 校准储罐/秤测量和代表性实验室检验 | kg；%；g/ml | 每个罐批与发运批 | 完整声明生产期 | 范围内全部粗油储罐与发运点 | 仅汇总符合声明粗油身份的批次；所有交换按合格净质量归一化 | 校准；实验室方法与结果；批次放行；发运核对 |
-| `cp_coproduct_residue_mass` | seed_receipt_and_preparation; crude_oil_extraction_and_clarification | 共产品、壳、筛除物、粕、饼和残余物 | 秤、库存、发运和废物转移记录 | 物料 id；产品/废物状态；质量；水分；残油；去向；价格；币种；处置/处理 | 校准秤加库存与发运核对 | kg；%；币种/kg | 每批次或发运批 | 完整声明生产期 | 全部制备、提取、储存和废物交接点 | 按物料、水分基准、状态和去向聚合；不得合并有价值产品与废物 | 校准；销售发票；废物联单；库存闭合 |
-| `cp_air_emissions` | seed_receipt_and_preparation; crude_oil_extraction_and_clarification | 粉尘与路线特定空气排放 | 烟道检测、连续监测、泄漏调查和运行小时记录 | 污染物/流；区室；浓度；流量；运行时间；治理设备；效率；无组织方法 | 适用标准测量或有文件依据的活动因子计算 | kg；mg/Nm3 | 按许可/监测计划及重大变更后 | 代表性正常运行并披露异常事件 | 全部相关排口、无组织源与治理设备 | 按实测浓度、气量和时间计算质量排放；另加无组织估算；不重复计算捕集物 | 检测报告；仪器校准；运行日志；治理设备记录 |
+| `cp_coproduct_residue_mass` | seed_receipt_and_preparation; crude_oil_extraction_and_clarification | 共产品、壳、筛除物、粕、饼和残余物 | 秤、库存、发运和废物转移记录 | 物料 id；产品/废物状态；质量；水分；残油；去向；价格；币种；处置/处理 | 校准秤加库存与发运核对。按物料、水分基准、状态和去向聚合；不得合并有价值产品与废物 | kg；%；币种/kg | 每批次或发运批 | 完整声明生产期 | 全部制备、提取、储存和废物交接点 | 每 1 kg 参考流 | 校准；销售发票；废物联单；库存闭合 |
+| `cp_air_emissions` | seed_receipt_and_preparation; crude_oil_extraction_and_clarification | 粉尘与路线特定空气排放 | 烟道检测、连续监测、泄漏调查和运行小时记录 | 污染物/流；区室；浓度；流量；运行时间；治理设备；效率；无组织方法 | 适用标准测量或有文件依据的活动因子计算。按实测浓度、气量和时间计算质量排放；另加无组织估算；不重复计算捕集物 | kg；mg/Nm3 | 按许可/监测计划及重大变更后 | 代表性正常运行并披露异常事件 | 全部相关排口、无组织源与治理设备 | 每 1 kg 参考流 | 检测报告；仪器校准；运行日志；治理设备记录 |
 
 ### 计算规则
 
@@ -489,6 +503,7 @@ sync_with: pcr.en-US.md
 | `calc_water_intensity` | 工艺水与废水 | 外部供水量或废水排放量 / 合格粗油吨数，分别报告 | `cp_water_wastewater`; `cp_crude_oil_output_quality` | m3/t 粗油 | `eu-fdm-bat-2019-2031` |
 | `calc_allocation_factors` | 不可分共享负荷 | 各共产品所选驱动因子值 / 驱动因子值总和；核实因子在舍入容差内合计为 1.000 | `cp_coproduct_residue_mass`; 分配决策记录 | 分配因子与质量分配敏感性因子 | `eu-pef-2021-2279` |
 | `calc_extraction_mass_balance` | 提取与澄清 | 制备油籽 + 物料辅助品 = 粗油 + 共产品 + 废物 + 实测库存变化 + 已量化排放 + 未解析差值 | `cp_prepared_seed_mass`; `cp_crude_oil_output_quality`; `cp_coproduct_residue_mass`; `cp_hexane_balance`; `cp_water_wastewater`; `cp_air_emissions` | 生产期质量平衡闭合与未解析差值 | `fao-ebrd-sunflower-oils-2010`; `eu-fdm-bat-2019-2031` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

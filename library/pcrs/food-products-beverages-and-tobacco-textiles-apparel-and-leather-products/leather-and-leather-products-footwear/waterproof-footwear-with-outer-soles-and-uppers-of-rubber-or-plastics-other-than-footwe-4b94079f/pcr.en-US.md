@@ -31,11 +31,11 @@ This PCR applies to factory-gate production of waterproof footwear whose outer s
 | How much | 1 kg net mass of quality-accepted finished footwear, excluding separately inventoried packaging. |
 | How well | Meets the declared product specification and waterproof quality test, with declared construction, polymer composition, size basis, and absence of a protective metal toe-cap. |
 | How long or cycle | One factory-gate manufacturing output; no service-life or wear-duration claim. |
-| reference_flow_link | `reference_footwear_output` in process `p5_packaging`. |
+| reference_flow_link | `reference_footwear_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Waterproof footwear, with outer soles and uppers of rubber or plastics, other than footwear incorporating a protective metal toe-cap `c419cb3e-b7f4-44b5-9f7c-ed1ebfc6260b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ This PCR applies to factory-gate production of waterproof footwear whose outer s
 | Required qualifiers | footwear form; size range and count represented by 1 kg; upper polymer; outer-sole polymer; integral or assembled construction; compound source; lining; sealing system; finish; waterproof test and acceptance criterion; confirmation of no protective metal toe-cap; packaging; site; geography; technology; reporting period |
 
 All Required qualifiers shall be declared in dataset metadata, process notes, reference-flow comment, product description, or an equivalent field.
+
+Product and gate — `reference_footwear_output` in process `p5_packaging`.
 
 ## 4. Measurement and Unit Rules
 
@@ -98,13 +100,15 @@ All Required qualifiers shall be declared in dataset metadata, process notes, re
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Polyvinyl chloride resin
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -112,13 +116,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Acrylonitrile-butadiene rubber
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -126,13 +132,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Natural rubber
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -140,13 +148,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Dioctyl terephthalate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -154,13 +164,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Calcium carbonate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -168,13 +180,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Carbon black
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -182,13 +196,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Zinc oxide
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -196,13 +212,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Sulfur
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -210,13 +228,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with documented equipment-time and verified-load records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -224,13 +244,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced fuel use converted with a documented net calorific value and allocated to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -246,13 +268,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Plasticized polyvinyl chloride compound for footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -260,13 +284,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Compounded rubber for footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -276,13 +302,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Waste plasticized polyvinyl chloride compound
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -290,13 +318,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Waste compounded rubber
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p1_compounding_records`
 ##### Elementary flows
@@ -305,13 +335,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -319,13 +351,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted compound.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted compound
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p1_compounding_records`
 
@@ -340,13 +374,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Plasticized polyvinyl chloride compound for footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -354,13 +390,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Compounded rubber for footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -368,13 +406,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Ethylene-vinyl acetate granules
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -382,13 +422,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Thermoplastic polyurethane granules
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -396,13 +438,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with documented equipment-time and verified-load records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -410,13 +454,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered steam or supplier record allocated to the process; declare pressure and condensate treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -424,13 +470,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced fuel use converted with a documented net calorific value and allocated to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -438,13 +486,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process-water volume or a complete water balance allocated to the operation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -452,13 +502,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Aqueous silicone mold-release agent
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -466,13 +518,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Refrigerant R-410A
 - Flow property / unit: Mass / kg
 - Amount rule: Opening stock plus purchases minus closing stock, recovered amount, and documented transfers.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -488,13 +542,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Molded waterproof footwear upper
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -502,13 +558,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Molded waterproof footwear outer sole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -516,13 +574,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Integral molded waterproof footwear shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -532,13 +592,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Waste polyvinyl chloride footwear scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -546,13 +608,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Waste rubber footwear scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p2_forming_records`
 ##### Elementary flows
@@ -561,13 +625,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -575,13 +641,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Refrigerant R-410A to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -589,13 +657,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -603,13 +673,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted formed component.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p2_forming_records`
 
@@ -624,13 +696,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Molded waterproof footwear upper
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -638,13 +712,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Molded waterproof footwear outer sole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -652,13 +728,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Integral molded waterproof footwear shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -666,13 +744,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Polyester knitted footwear lining
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -680,13 +760,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent. Tanning remains upstream unless it is actually performed at the reporting footwear site.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Finished bovine leather footwear lining
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass; declare species, finish, supplier, and an upstream dataset covering tanning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 - Sources: `jrc-tanning-bref`
@@ -695,13 +777,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -709,13 +793,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Vulcanized rubber footwear sealing strip
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -723,13 +809,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -737,13 +825,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Polyisocyanate adhesive hardener
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -751,13 +841,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with documented equipment-time and verified-load records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -765,13 +857,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Compressed air, 700 kPa
 - Flow property / unit: Volume / m3
 - Amount rule: Metered volume or calculated volume from verified compressor runtime, load, and delivery records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -779,13 +873,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced fuel use converted with a documented net calorific value and allocated to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -801,13 +897,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Assembled waterproof footwear before finishing
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -817,13 +915,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Waste polyester lining offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -831,13 +931,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Waste finished bovine leather offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -845,13 +947,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Waste polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -859,13 +963,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Defective assembled waterproof footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p3_assembly_records`
 ##### Elementary flows
@@ -874,13 +980,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -888,13 +996,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted assembled footwear.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted assembled footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p3_assembly_records`
 
@@ -909,13 +1019,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Assembled waterproof footwear before finishing
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -923,13 +1035,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process-water volume or a complete water balance allocated to the operation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -937,13 +1051,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered use or complete meter total allocated with documented equipment-time and verified-load records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -951,13 +1067,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered delivered steam or supplier record allocated to the process; declare pressure and condensate treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -965,13 +1083,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Isopropanol
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -979,13 +1099,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange entering the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Waterborne polyurethane footwear coating
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net issued mass from batch formulation and stock records; retain chemical identity and concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -1001,13 +1123,15 @@ Record this one named exchange entering the process when applicable; document no
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Finished waterproof footwear before packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass transferred to the next foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -1017,13 +1141,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Wastewater from waterproof footwear testing
 - Flow property / unit: Volume / m3
 - Amount rule: Measured discharged volume, kept distinct from sampled pollutant concentrations and treatment records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -1031,13 +1157,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Waste isopropanol
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -1045,13 +1173,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Waste waterborne polyurethane coating
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -1059,13 +1189,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Defective finished waterproof footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 ##### Elementary flows
@@ -1074,13 +1206,15 @@ Record this one named exchange leaving the process when applicable; document not
 
 Record this one named exchange leaving the process when applicable; document not-applicable status when it is absent.
 
+Source basis — per kg accepted footwear before packaging.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted footwear before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p4_finishing_testing_records`
 
@@ -1100,7 +1234,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Measured net issued or transferred mass from lot-level warehouse, BOM, and process records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1114,7 +1248,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Sub-metered use or complete meter total allocated with documented equipment-time and verified-load records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1128,7 +1262,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Metered or invoiced fuel use converted with a documented net calorific value and allocated to the process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1142,7 +1276,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1156,7 +1290,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1170,7 +1304,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1184,7 +1318,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1198,7 +1332,7 @@ Record this one named exchange entering the process when applicable; document no
 - Amount rule: Measured packaging mass from specifications, purchase records, and product-specific packing counts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1216,12 +1350,14 @@ Record this one named exchange entering the process when applicable; document no
 
 This is the quality-accepted factory-gate output; packaging mass is inventoried separately and the product incorporates no protective metal toe-cap.
 
+Output measurement — exactly 1 kg net mass of quality-accepted finished footwear.
+
 - Selected flow: Waterproof footwear, with outer soles and uppers of rubber or plastics, other than footwear incorporating a protective metal toe-cap `c419cb3e-b7f4-44b5-9f7c-ed1ebfc6260b`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg net mass of quality-accepted finished footwear.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -1236,7 +1372,7 @@ Record this one named exchange leaving the process when applicable; document not
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1250,7 +1386,7 @@ Record this one named exchange leaving the process when applicable; document not
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1264,7 +1400,7 @@ Record this one named exchange leaving the process when applicable; document not
 - Amount rule: Measured waste-transfer mass by material and destination, net of documented in-process reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1279,7 +1415,7 @@ Record this one named exchange leaving the process when applicable; document not
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1293,7 +1429,7 @@ Record this one named exchange leaving the process when applicable; document not
 - Amount rule: Measured release or calculated release from monitored activity and a documented emission factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_p5_packaging_records`
@@ -1315,11 +1451,11 @@ Record this one named exchange leaving the process when applicable; document not
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_p1_compounding_records` | `p1_compounding` | ingredients, utilities, compound, waste, emissions | batch sheets; stocks; meters; waste records | batch; formulation; identity; issued mass; output; waste; electricity; fuel; emission activity | Reconcile each formulation batch to material issues and accepted compound. | kg; kWh; MJ; m3 | each batch and monthly | representative period, normally 12 months unless justified | all compounding lines | Normalize reconciled batches to accepted compound. | calibrated scales/meters; batch approval; mass balance |
-| `cp_p2_forming_records` | `p2_component_forming` | forming materials, utilities, components, scrap, emissions | machine logs; meters; maintenance logs | machine; mould; material; runtime; utilities; accepted mass; scrap; refrigerant balance | Match materials and utilities to forming batches. | kg; kWh; MJ; m3 | batch or shift | representative period | all forming equipment | Aggregate by component and route, then normalize to accepted mass. | traceability; calibration; scrap destination; refrigerant reconciliation |
-| `cp_p3_assembly_records` | `p3_assembly_sealing` | components, linings, joining materials, utilities, waste | BOM; issue and line records; adhesive logs | style; size; component masses; joining materials; utilities; output; waste | Link product BOM and net issue to line output and waste. | kg; kWh; MJ; m3 | lot or shift | representative period | all assembly lines | Preserve integral, assembled, leather-lined, and textile-lined routes. | BOM revision; lot traceability; line balance; waste receipts |
-| `cp_p4_finishing_testing_records` | `p4_finishing_testing` | chemicals, test water, utilities, product, wastewater, rejects | recipes; test logs; meters; stocks | lot; chemical; test method; tested/accepted units; utilities; wastewater; rejects | Match finishing and waterproof-test records to accepted output. | kg; unit; kWh; MJ; m3 | each lot and monthly | representative period | all finishing/test stations | Calculate use, discharge, and rejects per accepted mass. | test and meter calibration; recipes; wastewater records |
-| `cp_p5_packaging_records` | `p5_packaging` | final mass, counts, packaging, fuel, waste | inspection; scales; packaging specs; invoices | style; size; count; net mass; each packaging mass; electricity; diesel; waste | Measure net product and each packaging item separately. | kg; count; kWh; MJ | each lot and period | representative period | all packing/handling | Normalize to exactly 1 kg net accepted footwear. | scale calibration; specifications; count-to-mass sample; invoices |
+| `cp_p1_compounding_records` | `p1_compounding` | ingredients, utilities, compound, waste, emissions | batch sheets; stocks; meters; waste records | batch; formulation; identity; issued mass; output; waste; electricity; fuel; emission activity | Reconcile each formulation batch to material issues and accepted compound. Normalize reconciled batches to accepted compound. | kg; kWh; MJ; m3 | each batch and monthly | representative period, normally 12 months unless justified | all compounding lines | per 1 kg reference flow | calibrated scales/meters; batch approval; mass balance |
+| `cp_p2_forming_records` | `p2_component_forming` | forming materials, utilities, components, scrap, emissions | machine logs; meters; maintenance logs | machine; mould; material; runtime; utilities; accepted mass; scrap; refrigerant balance | Match materials and utilities to forming batches. Aggregate by component and route, then normalize to accepted mass. | kg; kWh; MJ; m3 | batch or shift | representative period | all forming equipment | per 1 kg reference flow | traceability; calibration; scrap destination; refrigerant reconciliation |
+| `cp_p3_assembly_records` | `p3_assembly_sealing` | components, linings, joining materials, utilities, waste | BOM; issue and line records; adhesive logs | style; size; component masses; joining materials; utilities; output; waste | Link product BOM and net issue to line output and waste. Preserve integral, assembled, leather-lined, and textile-lined routes. | kg; kWh; MJ; m3 | lot or shift | representative period | all assembly lines | per 1 kg reference flow | BOM revision; lot traceability; line balance; waste receipts |
+| `cp_p4_finishing_testing_records` | `p4_finishing_testing` | chemicals, test water, utilities, product, wastewater, rejects | recipes; test logs; meters; stocks | lot; chemical; test method; tested/accepted units; utilities; wastewater; rejects | Match finishing and waterproof-test records to accepted output. Calculate use, discharge, and rejects per accepted mass. | kg; unit; kWh; MJ; m3 | each lot and monthly | representative period | all finishing/test stations | per 1 kg reference flow | test and meter calibration; recipes; wastewater records |
+| `cp_p5_packaging_records` | `p5_packaging` | final mass, counts, packaging, fuel, waste | inspection; scales; packaging specs; invoices | style; size; count; net mass; each packaging mass; electricity; diesel; waste | Measure net product and each packaging item separately. Normalize to exactly 1 kg net accepted footwear. | kg; count; kWh; MJ | each lot and period | representative period | all packing/handling | per 1 kg reference flow | scale calibration; specifications; count-to-mass sample; invoices |
 
 ### Calculation Rules
 
@@ -1333,6 +1469,7 @@ Record this one named exchange leaving the process when applicable; document not
 | `calc_refrigerant_loss` | R-410A | loss = opening + purchases − closing − recovered − transfers | service/stock records | kg loss | ec-pef-method-2021 |
 | `calc_wastewater_pollutant` | wastewater pollutant | load = discharged volume × representative measured concentration with unit conversion | volume; concentration | kg to water | ec-pef-method-2021 |
 | `calc_production_weighting` | products and routes | weighted exchange = sum of route exchange × accepted-mass share | route exchange; mass | weighted exchange | af-pefcr-3-1-2025 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

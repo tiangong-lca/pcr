@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 验收合格成品零件净质量 |
 | How well | 符合已声明图纸版本、材料规范、安全等级、尺寸及其他关键特性的验收准则，并具有完整制造和检验可追溯性 |
 | How long or cycle | 一个完整制造与验收周期；服役寿命和反应堆运行不在本从摇篮到工厂大门参考范围内 |
-| reference_flow_link | 将 `final_reactor_part` 报告的验收合格产品净质量归一化为恰好 1 kg |
+| reference_flow_link | `final_reactor_part` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 核反应堆成品零件（Tiangong UUID 未解决） |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件标识和图纸版本；反应堆类型和预期用途；安全等级或声明的非安全级；材料牌号和锻件规范；制造路线和特殊过程状态；验收准则和放行状态；净质量基准；制造场址、地域和参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　将 `final_reactor_part` 报告的验收合格产品净质量归一化为恰好 1 kg
 
 ## 4. 计量与单位规则
 
@@ -107,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：为已声明验收合格零件产出所消耗的合格锻件验收质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -122,7 +124,7 @@ sync_with: pcr.en-US.md
 - 数量规则：本过程实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -137,7 +139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入本过程的补充水和直流水实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -162,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开本过程的低合金钢机加工切屑实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
@@ -179,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：成形与机加工直接排入未特指空气的实测或排污许可清单颗粒物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -200,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入热加工工序的实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -215,7 +217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：输送至纳入炉窑或燃烧器的气态天然气实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_gas`
@@ -230,7 +232,7 @@ sync_with: pcr.en-US.md
 - 数量规则：热切割所消耗的计量或供应商发票工业氧气量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_gas`
@@ -257,7 +259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入场内燃烧器直接化石二氧化碳的实测量或场址排放清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -278,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：碱洗过程实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -293,7 +295,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入纳入碱洗过程的补充水和冲洗水实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -308,7 +310,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商发票或批记录中加入清洗槽的氢氧化钠质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_chemical`
@@ -333,7 +335,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开纳入清洗过程的废碱液实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste`
@@ -356,7 +358,7 @@ sync_with: pcr.en-US.md
 - 数量规则：检验与验收实测电力或按物理关系分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -371,7 +373,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入水压试验系统的补充水实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -389,12 +391,14 @@ sync_with: pcr.en-US.md
 
 仅当零件的已声明关键特性、检验状态和制造记录满足验收计划后，才记录其放行产品质量。不合格或未放行零件不得计为参考产品。
 
+产出计量　将采集的验收合格产品净质量归一化后恰好为 1 kg。
+
 - 选定流：核反应堆成品零件（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
-- 数量规则：将采集的验收合格产品净质量归一化后恰好为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格核反应堆成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_accepted_output`
@@ -415,18 +419,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_bom` | `material_shaping` | 合格锻件投入 | 接收记录、物料清单和材料证书 | part_id; drawing_revision; heat_or_lot; material_grade; product_state; received_mass_kg; accepted_mass_kg; certificate_id | 将接收称量、物料清单发料和证书追溯与验收合格零件批次核对 | kg | 每次接收及每个生产批次 | 完整的已声明参考期 | 为前景零件供货的全部场址 | 汇总消耗的验收合格锻件质量；仅扣除有文件记录并以未使用状态离开的退料 | 经校准称量记录；证书；材料验收和追溯记录 |
-| `cp_electricity` | 全部纳入过程 | 过程电力 | 结算电表、分表或设备能耗记录 | meter_id; process_id; start_reading; end_reading; unit; allocation_driver; accepted_output_kg | 优先采用过程分表；否则用有文件记录的因果物理驱动量分配共用电表 | kWh 和 MJ | 每批或每月 | 至少连续 12 个有代表性的月份；一次性制造采用完整生产周期 | 全部前景制造和验收场址 | 按过程汇总，转换为 MJ 后归一化 | 电表校准；账单；分配工作表；停机和异常记录 |
-| `cp_water` | `material_shaping`; `alkaline_cleaning`; `inspection_acceptance` | 工艺用水投入 | 水表、储罐或批记录 | source; process_id; volume_or_mass; unit; density; reference_conditions; reuse_volume; discharge_destination | 计量跨越边界的补充水和直流水；厂内循环水不重复计入 | kg；适用时保留原始 m3 | 每批或每月 | 与验收合格产出相同期间 | 全部使用水的前景场址 | 按过程汇总净边界投入并归一化 | 水表校准；批记录；密度或换算记录；水平衡 |
-| `cp_fuel_gas` | `thermal_operations` | 天然气投入 | 燃气表或供应商发票 | meter_id; volume_m3; pressure; temperature; dry_wet_basis; composition; process_share | 计量纳入燃烧器的燃气，或用物理驱动量分配共用燃气表 | m3 | 每批或每月 | 与验收合格产出相同期间 | 纳入前景的炉窑和燃烧器 | 在统一声明参考条件下汇总并归一化 | 经校准燃气表；发票核对；分配工作表 |
-| `cp_process_gas` | `thermal_operations` | 工业氧气投入 | 钢瓶、储罐或流量计记录 | supplier; purity; delivery_mode; volume_m3; pressure; temperature; process_id | 核对供应商交付和库存变化，或采用经校准的过程流量计 | m3 | 每批或每个交付期 | 与验收合格产出相同期间 | 纳入的热切割工序 | 交付量加期初库存减期末库存，分配至过程并归一化 | 发票；库存记录；流量计校准；参考条件记录 |
-| `cp_process_chemical` | `alkaline_cleaning` | 氢氧化钠投入 | 批配方和采购记录 | product_state; concentration; solution_mass_kg; sodium_hydroxide_mass_kg; bath_id; additions; carryover | 根据经核实的产品浓度和批次加入量计算纯氢氧化钠产品质量 | kg | 每个清洗槽及每批 | 与验收合格产出相同期间 | 纳入的碱洗线 | 汇总氢氧化钠质量而非溶液总质量，并归一化 | 安全数据表；证书；经校准秤；批记录；浓度核验 |
-| `cp_waste` | `material_shaping`; `alkaline_cleaning` | 分离机加工切屑或废碱液 | 地磅、容器秤和废物转移联单 | row_id; waste_identity; mass_kg; container_tare; date; destination; hazardous_classification; pH_or_contaminants | 每个分离废物流外运前称量并扣除容器皮重 | kg | 每个容器或每次发运 | 与验收合格产出相同期间 | 全部前景废物收集点 | 按原子废物身份和去向汇总并归一化 | 经校准秤；废物联单；组成或 pH 证据；接收凭证 |
-| `cp_direct_emissions` | `material_shaping`; `thermal_operations` | 直接颗粒物或化石二氧化碳 | 烟道测试、连续监测或受监管场址排放清单 | flow_identity; source_id; concentration; flow_rate; operating_time; measured_mass_kg; control_status; method | 可用时采用源特定测量；否则采用场址有文件记录的排放清单，不导入上游排放 | kg | 每次监测并按期汇总 | 与验收合格产出相同期间且运行条件具有代表性 | 全部前景直接排放点 | 按基本流身份和排放源汇总后归一化 | 方法报告；校准；运行日志；控制设备状态；排放清单核对 |
+| `cp_material_bom` | `material_shaping` | 合格锻件投入 | 接收记录、物料清单和材料证书 | part_id; drawing_revision; heat_or_lot; material_grade; product_state; received_mass_kg; accepted_mass_kg; certificate_id | 将接收称量、物料清单发料和证书追溯与验收合格零件批次核对。汇总消耗的验收合格锻件质量；仅扣除有文件记录并以未使用状态离开的退料 | kg | 每次接收及每个生产批次 | 完整的已声明参考期 | 为前景零件供货的全部场址 | 每 1 kg 参考流 | 经校准称量记录；证书；材料验收和追溯记录 |
+| `cp_electricity` | 全部纳入过程 | 过程电力 | 结算电表、分表或设备能耗记录 | meter_id; process_id; start_reading; end_reading; unit; allocation_driver; accepted_output_kg | 优先采用过程分表；否则用有文件记录的因果物理驱动量分配共用电表。按过程汇总，转换为 MJ 后归一化 | kWh 和 MJ | 每批或每月 | 至少连续 12 个有代表性的月份；一次性制造采用完整生产周期 | 全部前景制造和验收场址 | 每 1 kg 参考流 | 电表校准；账单；分配工作表；停机和异常记录 |
+| `cp_water` | `material_shaping`; `alkaline_cleaning`; `inspection_acceptance` | 工艺用水投入 | 水表、储罐或批记录 | source; process_id; volume_or_mass; unit; density; reference_conditions; reuse_volume; discharge_destination | 计量跨越边界的补充水和直流水；厂内循环水不重复计入。按过程汇总净边界投入并归一化 | kg；适用时保留原始 m3 | 每批或每月 | 与验收合格产出相同期间 | 全部使用水的前景场址 | 每 1 kg 参考流 | 水表校准；批记录；密度或换算记录；水平衡 |
+| `cp_fuel_gas` | `thermal_operations` | 天然气投入 | 燃气表或供应商发票 | meter_id; volume_m3; pressure; temperature; dry_wet_basis; composition; process_share | 计量纳入燃烧器的燃气，或用物理驱动量分配共用燃气表。在统一声明参考条件下汇总并归一化 | m3 | 每批或每月 | 与验收合格产出相同期间 | 纳入前景的炉窑和燃烧器 | 每 1 kg 参考流 | 经校准燃气表；发票核对；分配工作表 |
+| `cp_process_gas` | `thermal_operations` | 工业氧气投入 | 钢瓶、储罐或流量计记录 | supplier; purity; delivery_mode; volume_m3; pressure; temperature; process_id | 核对供应商交付和库存变化，或采用经校准的过程流量计。交付量加期初库存减期末库存，分配至过程并归一化 | m3 | 每批或每个交付期 | 与验收合格产出相同期间 | 纳入的热切割工序 | 每 1 kg 参考流 | 发票；库存记录；流量计校准；参考条件记录 |
+| `cp_process_chemical` | `alkaline_cleaning` | 氢氧化钠投入 | 批配方和采购记录 | product_state; concentration; solution_mass_kg; sodium_hydroxide_mass_kg; bath_id; additions; carryover | 根据经核实的产品浓度和批次加入量计算纯氢氧化钠产品质量。汇总氢氧化钠质量而非溶液总质量，并归一化 | kg | 每个清洗槽及每批 | 与验收合格产出相同期间 | 纳入的碱洗线 | 每 1 kg 参考流 | 安全数据表；证书；经校准秤；批记录；浓度核验 |
+| `cp_waste` | `material_shaping`; `alkaline_cleaning` | 分离机加工切屑或废碱液 | 地磅、容器秤和废物转移联单 | row_id; waste_identity; mass_kg; container_tare; date; destination; hazardous_classification; pH_or_contaminants | 每个分离废物流外运前称量并扣除容器皮重。按原子废物身份和去向汇总并归一化 | kg | 每个容器或每次发运 | 与验收合格产出相同期间 | 全部前景废物收集点 | 每 1 kg 参考流 | 经校准秤；废物联单；组成或 pH 证据；接收凭证 |
+| `cp_direct_emissions` | `material_shaping`; `thermal_operations` | 直接颗粒物或化石二氧化碳 | 烟道测试、连续监测或受监管场址排放清单 | flow_identity; source_id; concentration; flow_rate; operating_time; measured_mass_kg; control_status; method | 可用时采用源特定测量；否则采用场址有文件记录的排放清单，不导入上游排放。按基本流身份和排放源汇总后归一化 | kg | 每次监测并按期汇总 | 与验收合格产出相同期间且运行条件具有代表性 | 全部前景直接排放点 | 每 1 kg 参考流 | 方法报告；校准；运行日志；控制设备状态；排放清单核对 |
 | `cp_accepted_output` | `inspection_acceptance` | 验收合格成品零件 | 生产放行和检验档案 | part_id; drawing_revision; material_heat_or_lot; safety_class; acceptance_plan; inspection_results; release_status; net_mass_kg; release_date | 称量验收合格清洁零件，并将身份与已放行制造档案核对 | kg | 每个放行零件或批次 | 完整的已声明参考期 | 全部前景放行点 | 仅汇总验收合格且已放行的净质量，并作为归一化分母 | 经校准秤；材料追溯；检验与试验记录；签署放行记录 |
 
 ### 计算规则

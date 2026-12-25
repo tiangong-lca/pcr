@@ -35,11 +35,11 @@ The representative route is assembly and factory testing of one finished electri
 | How much | 1 kg of finished product. |
 | How well | Conforms to the declared product subtype, outgoing luminous flux or illuminated visual area, rated electrical or fuel-system characteristics, included components, safety/performance test criteria, and packaging state. |
 | How long or cycle | One factory production cycle to the manufacturing gate; assigned service life and replaceable-component assumptions must be declared for any downstream functional comparison. |
-| reference_flow_link | Exactly 1 kg of accepted packed finished-product output from `final_testing_and_packaging`; item count and packaging mass are mandatory qualifiers. |
+| reference_flow_link | `finished_lighting_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished packaged lighting or illuminated-identification product within this PCR scope |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The representative route is assembly and factory testing of one finished electri
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
 The mass-based reference amount is a factory-production accounting basis, not a claim of functional equivalence across product subtypes. Comparative lighting studies must normalize products to compatible light output, service life, operating pattern, and delivered function.
+
+Product and gate — Exactly 1 kg of accepted packed finished-product output from `final_testing_and_packaging`; item count and packaging mass are mandatory qualifiers.
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record the one product-specific metal chassis entering on-site pretreatment or c
 - Amount rule: Weighed or BOM-derived mass entering the finishing line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_materials`
@@ -121,7 +123,7 @@ Record the specific powder coating formulation consumed; do not combine it with 
 - Amount rule: Opening stock plus receipts minus closing stock and separately recovered powder
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finish_materials`
@@ -136,7 +138,7 @@ Include only when sodium hydroxide is actually added to the metal-pretreatment b
 - Amount rule: As-supplied sodium hydroxide product mass issued to the finishing line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_materials`
@@ -151,7 +153,7 @@ Record process water supplied to pretreatment, rinsing, or booth cleaning within
 - Amount rule: Metered or tank-balance water entering the finishing process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_materials`
@@ -166,7 +168,7 @@ Record electricity supplied to pretreatment pumps, ventilation, powder applicati
 - Amount rule: Submetered electricity or documented equipment-runtime allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_energy`
@@ -181,7 +183,7 @@ Include only when gaseous natural gas is burned in an on-site curing oven.
 - Amount rule: Metered gas allocated to the declared finishing batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_energy`
@@ -204,7 +206,7 @@ Record the one product-specific coated chassis transferred to assembly.
 - Amount rule: Accepted coated chassis mass transferred to `product_assembly`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finish_outputs`
@@ -221,7 +223,7 @@ Record the aqueous metal-pretreatment effluent transferred to the actual on-site
 - Amount rule: Metered discharge or tank balance, excluding clean stormwater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_outputs`
@@ -236,7 +238,7 @@ Record unrecovered thermoset powder-coating waste leaving the process.
 - Amount rule: Weighed collected powder sent to its documented waste route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finish_outputs`
@@ -248,12 +250,14 @@ Record unrecovered thermoset powder-coating waste leaving the process.
 
 Include direct fossil carbon dioxide only for on-site natural-gas combustion; upstream grid emissions are excluded from this row.
 
+Calculation — Calculate from allocated gas quantity, supplier carbon factor, and documented oxidation factor using `calc_fossil_co2`.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Calculate from allocated gas quantity, supplier carbon factor, and documented oxidation factor using `calc_fossil_co2`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finish_energy`
@@ -274,7 +278,7 @@ Use this row when the declared product is assembled without the on-site finishin
 - Amount rule: Weighed or BOM-derived mass issued to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -289,7 +293,7 @@ Use this row only when `surface_finishing` produces the coated chassis.
 - Amount rule: Mass transferred from `coated_chassis`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -304,7 +308,7 @@ Include the product-specific glass lens, diffuser, shade, or chimney when suppli
 - Amount rule: Verified BOM quantity multiplied by measured component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -319,7 +323,7 @@ Include the one polycarbonate lens or diffuser actually supplied; do not combine
 - Amount rule: Verified BOM quantity multiplied by measured component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -334,7 +338,7 @@ Include the steel bracket or mounting plate delivered with the declared finished
 - Amount rule: Verified BOM quantity multiplied by measured component mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -349,7 +353,7 @@ Include insulated copper wire cut and installed in an electric product.
 - Amount rule: Issued length multiplied by verified mass per metre, net of recorded offcuts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -364,7 +368,7 @@ Include only when an LED module is delivered as part of the declared product.
 - Amount rule: Verified BOM quantity multiplied by measured module mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -379,7 +383,7 @@ Include the specific driver, ballast, or control gear supplied with the product.
 - Amount rule: Verified BOM quantity multiplied by measured control-gear mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -394,7 +398,7 @@ Include one declared battery chemistry only when the portable electric lamp is s
 - Amount rule: Supplied battery count multiplied by measured as-sold battery mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -409,7 +413,7 @@ Include the reservoir when a non-electrical lamp is sold with a liquid-fuel cont
 - Amount rule: Verified BOM quantity multiplied by measured empty reservoir mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -424,7 +428,7 @@ Include the wick only when supplied with the non-electrical lamp.
 - Amount rule: Supplied wick count or length multiplied by verified mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -439,7 +443,7 @@ Include the one product-specific sign or name-plate face panel supplied with an 
 - Amount rule: Verified BOM quantity multiplied by measured panel mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -454,7 +458,7 @@ Record the as-supplied two-part epoxy adhesive consumed in assembly.
 - Amount rule: Opening stock plus receipts minus closing stock and separately weighed uncured waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -469,7 +473,7 @@ Include only when soldering is performed under foreground control.
 - Amount rule: Issued paste mass minus returned usable paste, allocated to accepted assemblies
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -484,7 +488,7 @@ Record electricity for assembly tools, soldering, local extraction, and assembly
 - Amount rule: Submetered electricity or documented runtime allocation to the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
@@ -507,7 +511,7 @@ Record each accepted assembled product transferred to final test before sales pa
 - Amount rule: Accepted assembly count multiplied by measured unpacked product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_outputs`
@@ -524,7 +528,7 @@ Record oxidized lead-free solder dross leaving the soldering operation.
 - Amount rule: Weighed dross transferred to the documented recycling or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_outputs`
@@ -539,7 +543,7 @@ Record a failed populated electronic lighting assembly only when it leaves foreg
 - Amount rule: Weighed rejected electronic assemblies sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_outputs`
@@ -562,7 +566,7 @@ Record the unpacked assembled product received from `product_assembly`.
 - Amount rule: Mass transferred from `assembled_unpacked_product`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_pack_inputs`
@@ -577,7 +581,7 @@ Record electricity used for burn-in, electrical safety, photometric, sign illumi
 - Amount rule: Submetered test and packing electricity or documented test-power × duration allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_energy`
@@ -592,7 +596,7 @@ Include the corrugated fibreboard carton delivered with the product.
 - Amount rule: Carton count multiplied by verified dry carton mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_pack_inputs`
@@ -607,7 +611,7 @@ Include the one low-density polyethylene film bag supplied as primary protective
 - Amount rule: Bag count multiplied by verified film-bag mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_pack_inputs`
@@ -625,12 +629,14 @@ Include the one low-density polyethylene film bag supplied as primary protective
 
 This is the declared reference-product output after acceptance testing and packing.
 
+Output measurement — Exactly 1 kg of accepted finished product; record corresponding item count and packaging mass.
+
 - Selected flow: Finished packaged lighting or illuminated-identification product within this PCR scope
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg of accepted finished product; record corresponding item count and packaging mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_outputs`
@@ -647,7 +653,7 @@ Record a failed complete lighting product only when it leaves foreground control
 - Amount rule: Weighed failed finished products sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_outputs`
@@ -662,7 +668,7 @@ Record corrugated fibreboard offcuts or damaged cartons leaving packing as waste
 - Amount rule: Weighed carton scrap sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_outputs`
@@ -677,7 +683,7 @@ Record low-density polyethylene film offcuts or rejected bags leaving packing as
 - Amount rule: Weighed film scrap sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged lighting product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_outputs`
@@ -697,19 +703,21 @@ Record low-density polyethylene film offcuts or rejected bags leaving packing as
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_finish_materials` | `surface_finishing` | chassis, coating, sodium hydroxide, and water inputs | purchase, issue, stock, BOM, scale, and meter records | material identity; lot; opening stock; receipts; issues; returns; closing stock; chassis count and mass; water meter | reconcile stock balance to finishing batches and verified BOM | kg | each batch; monthly reconciliation | representative continuous 12 months or declared campaign | all finishing lines serving declared product | net consumed quantity divided by kg of accepted reference product | calibrated scale/meter records; stock reconciliation; batch traveller |
-| `cp_finish_energy` | `surface_finishing` | electricity and natural gas inputs and direct combustion CO2 | utility submeters, invoices, runtime logs, and supplier fuel data | meter start/end; kWh; m3; reference conditions; equipment runtime; product throughput; carbon factor; oxidation factor | submeter or allocate by documented equipment runtime and throughput | MJ; m3; kg | each batch or monthly meter period | same period as production denominator | all finishing utilities and curing equipment | allocated utility divided by kg of accepted reference product; calculate direct CO2 separately | meter calibration; invoice reconciliation; supplier fuel specification |
-| `cp_finish_outputs` | `surface_finishing` | coated chassis and finishing wastes | transfer count, scale, effluent meter, tank, and waste manifest records | accepted chassis count and mass; effluent mass or volume; powder waste mass; destination | reconcile output, inventory change, and waste to input material balance | kg | each batch and each waste shipment | same period as finishing inputs | all finishing outputs under site control | total output or waste divided by kg of accepted reference product | transfer tickets; scale checks; discharge meter; waste manifests |
-| `cp_assembly_bom` | `product_assembly` | product-specific assembly inputs | controlled BOM, issue/return, component count, mass and length records | model; BOM revision; component identity; quantity; unit mass; wire length and mass per metre; opening/closing consumable stock | verify BOM against as-built sample and reconcile issued consumables | kg | each model revision; each production batch | representative 12 months or declared campaign | all assembly lines serving declared product | net component or consumable mass divided by kg of accepted reference product | approved BOM; change control; calibrated component weights; stock reconciliation |
-| `cp_assembly_energy` | `product_assembly` | assembly electricity | submeter and equipment-runtime records | kWh; meter period; equipment power; runtime; line throughput | submeter or allocate by documented runtime | MJ | batch or monthly | same period as assembly output | all assembly equipment and local extraction | allocated electricity divided by accepted assemblies | meter calibration; runtime log; invoice reconciliation |
-| `cp_assembly_outputs` | `product_assembly` | accepted assemblies and assembly wastes | production count, mass, reject and waste records | accepted count; unpacked mass; solder dross mass; rejected assembly mass; disposition | reconcile transfers, rework, rejects, and waste to issued inputs | kg | each batch and each waste shipment | same period as assembly inputs | all assembly outputs under site control | output or waste divided by kg of accepted reference product | batch traveller; calibrated scale; reject log; waste manifest |
-| `cp_test_pack_inputs` | `final_testing_and_packaging` | assembled product and packaging inputs | transfer count, packaging BOM, issue and component-weight records | assembly count/mass; carton count/mass; bag count/mass; packaging revision | reconcile issued packaging to packed output and packaging scrap | kg | each batch | representative 12 months or declared campaign | all final-test and packing lines | net input divided by kg of accepted packed product | packing BOM; component weight checks; issue/return records |
-| `cp_test_energy` | `final_testing_and_packaging` | testing and packing electricity | test logs, submeter and equipment power-time records | kWh; test type; power; duration; tested units; packing runtime | submeter or calculate power × time and reconcile to the meter | MJ | each test batch or monthly | same period as accepted packed output | all test rigs and packing equipment | allocated electricity divided by kg of accepted packed product | test-system calibration; meter record; test log |
-| `cp_final_outputs` | `final_testing_and_packaging` | accepted reference product and final wastes | acceptance, packing, scale, reject and waste records | accepted item count; net and gross mass; failed count/mass; rework; carton scrap; film scrap; destination | count accepted products and weigh each segregated waste stream | item; kg | each batch and each waste shipment | representative 12 months or declared campaign | all factory-gate outputs for declared product | exactly 1 kg accepted product as reference; each waste divided by accepted product mass | acceptance report; scale calibration; reject disposition; waste manifest |
+| `cp_finish_materials` | `surface_finishing` | chassis, coating, sodium hydroxide, and water inputs | purchase, issue, stock, BOM, scale, and meter records | material identity; lot; opening stock; receipts; issues; returns; closing stock; chassis count and mass; water meter | reconcile stock balance to finishing batches and verified BOM. net consumed quantity divided by kg of accepted reference product | kg | each batch; monthly reconciliation | representative continuous 12 months or declared campaign | all finishing lines serving declared product | per 1 kg reference flow | calibrated scale/meter records; stock reconciliation; batch traveller |
+| `cp_finish_energy` | `surface_finishing` | electricity and natural gas inputs and direct combustion CO2 | utility submeters, invoices, runtime logs, and supplier fuel data | meter start/end; kWh; m3; reference conditions; equipment runtime; product throughput; carbon factor; oxidation factor | submeter or allocate by documented equipment runtime and throughput. allocated utility divided by kg of accepted reference product; calculate direct CO2 separately | MJ; m3; kg | each batch or monthly meter period | same period as production denominator | all finishing utilities and curing equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; supplier fuel specification |
+| `cp_finish_outputs` | `surface_finishing` | coated chassis and finishing wastes | transfer count, scale, effluent meter, tank, and waste manifest records | accepted chassis count and mass; effluent mass or volume; powder waste mass; destination | reconcile output, inventory change, and waste to input material balance. total output or waste divided by kg of accepted reference product | kg | each batch and each waste shipment | same period as finishing inputs | all finishing outputs under site control | per 1 kg reference flow | transfer tickets; scale checks; discharge meter; waste manifests |
+| `cp_assembly_bom` | `product_assembly` | product-specific assembly inputs | controlled BOM, issue/return, component count, mass and length records | model; BOM revision; component identity; quantity; unit mass; wire length and mass per metre; opening/closing consumable stock | verify BOM against as-built sample and reconcile issued consumables. net component or consumable mass divided by kg of accepted reference product | kg | each model revision; each production batch | representative 12 months or declared campaign | all assembly lines serving declared product | per 1 kg reference flow | approved BOM; change control; calibrated component weights; stock reconciliation |
+| `cp_assembly_energy` | `product_assembly` | assembly electricity | submeter and equipment-runtime records | kWh; meter period; equipment power; runtime; line throughput | submeter or allocate by documented runtime. allocated electricity divided by accepted assemblies | MJ | batch or monthly | same period as assembly output | all assembly equipment and local extraction | per 1 kg reference flow | meter calibration; runtime log; invoice reconciliation |
+| `cp_assembly_outputs` | `product_assembly` | accepted assemblies and assembly wastes | production count, mass, reject and waste records | accepted count; unpacked mass; solder dross mass; rejected assembly mass; disposition | reconcile transfers, rework, rejects, and waste to issued inputs. output or waste divided by kg of accepted reference product | kg | each batch and each waste shipment | same period as assembly inputs | all assembly outputs under site control | per 1 kg reference flow | batch traveller; calibrated scale; reject log; waste manifest |
+| `cp_test_pack_inputs` | `final_testing_and_packaging` | assembled product and packaging inputs | transfer count, packaging BOM, issue and component-weight records | assembly count/mass; carton count/mass; bag count/mass; packaging revision | reconcile issued packaging to packed output and packaging scrap. net input divided by kg of accepted packed product | kg | each batch | representative 12 months or declared campaign | all final-test and packing lines | per 1 kg reference flow | packing BOM; component weight checks; issue/return records |
+| `cp_test_energy` | `final_testing_and_packaging` | testing and packing electricity | test logs, submeter and equipment power-time records | kWh; test type; power; duration; tested units; packing runtime | submeter or calculate power × time and reconcile to the meter. allocated electricity divided by kg of accepted packed product | MJ | each test batch or monthly | same period as accepted packed output | all test rigs and packing equipment | per 1 kg reference flow | test-system calibration; meter record; test log |
+| `cp_final_outputs` | `final_testing_and_packaging` | accepted reference product and final wastes | acceptance, packing, scale, reject and waste records | accepted item count; net and gross mass; failed count/mass; rework; carton scrap; film scrap; destination | count accepted products and weigh each segregated waste stream. exactly 1 kg accepted product as reference; each waste divided by accepted product mass | item; kg | each batch and each waste shipment | representative 12 months or declared campaign | all factory-gate outputs for declared product | per 1 kg reference flow | acceptance report; scale calibration; reject disposition; waste manifest |
 
 ### Calculation Rules
 

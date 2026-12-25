@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net released product, excluding packaging mass"
   how_well: "Passes all five scope gates and meets the declared composition, concentration or sweetening basis, physical state, heat treatment, packaging, and release specification"
   how_long_or_cycle: "One declared production lot or representative production period at factory-gate release; shelf life and storage condition are qualifiers, not additional product quantity"
-  reference_flow_link: "cpc_22229_product_at_factory_gate"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_scope_gate
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link every dairy base, sweetener, other ingredient, energy carrier, water supply, cleaning agent, refrigerant, packaging material, transport service, and off-site treatment to a representative upstream dataset when in study scope"
   disclosure: "Declare the five gate results, product-flow fit or replacement review, facility, period, product route, included and outsourced steps, composition basis, storage condition, allocation method, co-products, losses, treatment destinations, data gaps, and all exclusions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Milk — representative only when the actual qualifying CPC 22229 product is milk; replace for cream or any non-matching product and require manual review"
     uuid: "84a8c346-2832-400b-a2a6-421ef7701958"
@@ -164,14 +164,14 @@ process_inventory:
           name: "Raw cow milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Raw cow milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Raw cow milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -184,14 +184,14 @@ process_inventory:
           name: "Raw buffalo milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Raw buffalo milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Raw buffalo milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -204,14 +204,14 @@ process_inventory:
           name: "Raw goat milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Raw goat milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Raw goat milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -224,14 +224,14 @@ process_inventory:
           name: "Raw sheep milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Raw sheep milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Raw sheep milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -244,14 +244,14 @@ process_inventory:
           name: "Raw camel milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Raw camel milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Raw camel milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -264,14 +264,14 @@ process_inventory:
           name: "Cow-milk cream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cow-milk cream is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Cow-milk cream is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -284,14 +284,14 @@ process_inventory:
           name: "Skim milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Skim milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Skim milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -304,14 +304,14 @@ process_inventory:
           name: "Concentrated milk"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Concentrated milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Concentrated milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -324,14 +324,14 @@ process_inventory:
           name: "Concentrated cream"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Concentrated cream is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained."
+          description: "Concentrated cream is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured accepted mass after rejection and inventory change for this dairy input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_identity_and_mass
@@ -344,14 +344,14 @@ process_inventory:
           name: "Sucrose"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sucrose is recorded as one formulation or process-aid input when it is dosed into the represented production lot."
+          description: "Sucrose is recorded as one formulation or process-aid input when it is dosed into the represented production lot. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_records
@@ -363,14 +363,14 @@ process_inventory:
           name: "Glucose syrup"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Glucose syrup is recorded as one formulation or process-aid input when it is dosed into the represented production lot."
+          description: "Glucose syrup is recorded as one formulation or process-aid input when it is dosed into the represented production lot. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_records
@@ -382,14 +382,14 @@ process_inventory:
           name: "Fructose"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Fructose is recorded as one formulation or process-aid input when it is dosed into the represented production lot."
+          description: "Fructose is recorded as one formulation or process-aid input when it is dosed into the represented production lot. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_records
@@ -401,14 +401,14 @@ process_inventory:
           name: "Lactose"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lactose is recorded as one formulation or process-aid input when it is dosed into the represented production lot."
+          description: "Lactose is recorded as one formulation or process-aid input when it is dosed into the represented production lot. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_records
@@ -420,14 +420,14 @@ process_inventory:
           name: "Sodium citrate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium citrate is recorded as one formulation or process-aid input when it is dosed into the represented production lot."
+          description: "Sodium citrate is recorded as one formulation or process-aid input when it is dosed into the represented production lot. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_records
@@ -439,14 +439,14 @@ process_inventory:
           name: "Polydimethylsiloxane antifoam"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polydimethylsiloxane antifoam is recorded as one formulation or process-aid input when it is dosed into the represented production lot."
+          description: "Polydimethylsiloxane antifoam is recorded as one formulation or process-aid input when it is dosed into the represented production lot. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_records
@@ -458,14 +458,14 @@ process_inventory:
           name: "Potable mains water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Potable mains water supplied across the facility boundary for receipt and preparation is recorded separately from direct environmental withdrawals and recovered water."
+          description: "Potable mains water supplied across the facility boundary for receipt and preparation is recorded separately from direct environmental withdrawals and recovered water. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "metered mains-water volume directly assigned to receipt and preparation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -477,14 +477,14 @@ process_inventory:
           name: "Electricity, medium voltage, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity, medium voltage, grid mix consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Electricity, medium voltage, grid mix consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "metered electricity consumption directly assigned to receipt and preparation; shared totals are allocated once and reconciled"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -496,14 +496,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased steam consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Purchased steam consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "metered delivered steam energy, or energy calculated from measured steam mass and retained supply conditions directly assigned to receipt and preparation; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -515,14 +515,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased hot water consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Purchased hot water consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "metered delivered hot-water energy, or energy calculated from measured flow and retained supply and return temperatures directly assigned to receipt and preparation; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -534,14 +534,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Natural gas consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "metered energy, or measured gas quantity converted with a documented supplier heating value directly assigned to receipt and preparation; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -553,14 +553,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Diesel fuel consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Diesel fuel consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured fuel quantity converted with a documented supplier heating value directly assigned to receipt and preparation; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -572,14 +572,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Liquefied petroleum gas consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Liquefied petroleum gas consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured fuel quantity converted with a documented supplier heating value directly assigned to receipt and preparation; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -591,14 +591,14 @@ process_inventory:
           name: "Ammonia refrigerant (R-717)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input."
+          description: "Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emission_records
@@ -610,14 +610,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input."
+          description: "1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emission_records
@@ -629,14 +629,14 @@ process_inventory:
           name: "R-404A refrigerant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "R-404A refrigerant charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input."
+          description: "R-404A refrigerant charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emission_records
@@ -651,14 +651,14 @@ process_inventory:
           name: "Water, ground"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "Water, ground withdrawn directly from the environment for receipt and preparation is one elementary input and is not duplicated as mains-water supply."
+          description: "Water, ground withdrawn directly from the environment for receipt and preparation is one elementary input and is not duplicated as mains-water supply. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "metered direct withdrawal assigned to receipt and preparation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -670,14 +670,14 @@ process_inventory:
           name: "Water, surface"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "Water, surface withdrawn directly from the environment for receipt and preparation is one elementary input and is not duplicated as mains-water supply."
+          description: "Water, surface withdrawn directly from the environment for receipt and preparation is one elementary input and is not duplicated as mains-water supply. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "metered direct withdrawal assigned to receipt and preparation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -697,7 +697,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -716,7 +716,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -735,7 +735,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -749,14 +749,14 @@ process_inventory:
           name: "Rejected raw milk"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected raw milk leaving receipt or preparation is recorded as one waste exchange with its measured destination retained."
+          description: "Rejected raw milk leaving receipt or preparation is recorded as one waste exchange with its measured destination retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured waste mass assigned once to the recorded recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_and_solids_balance
@@ -768,14 +768,14 @@ process_inventory:
           name: "Rejected dairy cream"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected dairy cream leaving receipt or preparation is recorded as one waste exchange with its measured destination retained."
+          description: "Rejected dairy cream leaving receipt or preparation is recorded as one waste exchange with its measured destination retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured waste mass assigned once to the recorded recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_and_solids_balance
@@ -787,14 +787,14 @@ process_inventory:
           name: "Dairy formulation spill"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Dairy formulation spill leaving receipt or preparation is recorded as one waste exchange with its measured destination retained."
+          description: "Dairy formulation spill leaving receipt or preparation is recorded as one waste exchange with its measured destination retained. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured waste mass assigned once to the recorded recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_and_solids_balance
@@ -807,14 +807,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Carbon dioxide, fossil, to air from on-site combustion serving receipt and preparation is reported as one elementary output."
+          description: "Carbon dioxide, fossil, to air from on-site combustion serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -826,14 +826,14 @@ process_inventory:
           name: "Methane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Methane to air from on-site combustion serving receipt and preparation is reported as one elementary output."
+          description: "Methane to air from on-site combustion serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -845,14 +845,14 @@ process_inventory:
           name: "Dinitrogen monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Dinitrogen monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output."
+          description: "Dinitrogen monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -864,14 +864,14 @@ process_inventory:
           name: "Nitrogen monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output."
+          description: "Nitrogen monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -883,14 +883,14 @@ process_inventory:
           name: "Nitrogen dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen dioxide to air from on-site combustion serving receipt and preparation is reported as one elementary output."
+          description: "Nitrogen dioxide to air from on-site combustion serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -902,14 +902,14 @@ process_inventory:
           name: "Carbon monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Carbon monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output."
+          description: "Carbon monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -921,14 +921,14 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Sulfur dioxide to air from on-site combustion serving receipt and preparation is reported as one elementary output."
+          description: "Sulfur dioxide to air from on-site combustion serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -940,14 +940,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Ammonia to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output."
+          description: "Ammonia to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -959,14 +959,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "1,1,1,2-Tetrafluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output."
+          description: "1,1,1,2-Tetrafluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -978,14 +978,14 @@ process_inventory:
           name: "Pentafluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Pentafluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output."
+          description: "Pentafluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -997,14 +997,14 @@ process_inventory:
           name: "1,1,1-Trifluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "1,1,1-Trifluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output."
+          description: "1,1,1-Trifluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output. Source basis — per measured kg of prepared dairy mix."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of prepared dairy mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1020,14 +1020,14 @@ process_inventory:
           name: "Prepared dairy mix"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared dairy mix entering qualifying treatment is the same single internal product as the preparation-stage output."
+          description: "Prepared dairy mix entering qualifying treatment is the same single internal product as the preparation-stage output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured transfer mass for the represented lot or period"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_and_solids_balance
@@ -1039,14 +1039,14 @@ process_inventory:
           name: "Potable mains water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Potable mains water supplied across the facility boundary for qualifying treatment is recorded separately from direct environmental withdrawals and recovered water."
+          description: "Potable mains water supplied across the facility boundary for qualifying treatment is recorded separately from direct environmental withdrawals and recovered water. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "metered mains-water volume directly assigned to qualifying treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -1058,14 +1058,14 @@ process_inventory:
           name: "Electricity, medium voltage, grid mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity, medium voltage, grid mix consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Electricity, medium voltage, grid mix consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "metered electricity consumption directly assigned to qualifying treatment; shared totals are allocated once and reconciled"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -1077,14 +1077,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased steam consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Purchased steam consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "metered delivered steam energy, or energy calculated from measured steam mass and retained supply conditions directly assigned to qualifying treatment; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -1096,14 +1096,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased hot water consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Purchased hot water consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "metered delivered hot-water energy, or energy calculated from measured flow and retained supply and return temperatures directly assigned to qualifying treatment; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -1115,14 +1115,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Natural gas consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "metered energy, or measured gas quantity converted with a documented supplier heating value directly assigned to qualifying treatment; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -1134,14 +1134,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Diesel fuel consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Diesel fuel consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured fuel quantity converted with a documented supplier heating value directly assigned to qualifying treatment; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -1153,14 +1153,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Liquefied petroleum gas consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input."
+          description: "Liquefied petroleum gas consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured fuel quantity converted with a documented supplier heating value directly assigned to qualifying treatment; shared totals are allocated once and reconciled"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -1172,14 +1172,14 @@ process_inventory:
           name: "Ammonia refrigerant (R-717)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input."
+          description: "Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emission_records
@@ -1191,14 +1191,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input."
+          description: "1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emission_records
@@ -1210,14 +1210,14 @@ process_inventory:
           name: "R-404A refrigerant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "R-404A refrigerant charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input."
+          description: "R-404A refrigerant charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_emission_records
@@ -1232,14 +1232,14 @@ process_inventory:
           name: "Water, ground"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "Water, ground withdrawn directly from the environment for qualifying treatment is one elementary input and is not duplicated as mains-water supply."
+          description: "Water, ground withdrawn directly from the environment for qualifying treatment is one elementary input and is not duplicated as mains-water supply. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "metered direct withdrawal assigned to qualifying treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -1251,14 +1251,14 @@ process_inventory:
           name: "Water, surface"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "Water, surface withdrawn directly from the environment for qualifying treatment is one elementary input and is not duplicated as mains-water supply."
+          description: "Water, surface withdrawn directly from the environment for qualifying treatment is one elementary input and is not duplicated as mains-water supply. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "metered direct withdrawal assigned to qualifying treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -1278,7 +1278,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1292,14 +1292,14 @@ process_inventory:
           name: "Process condensate"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Process condensate recovered from concentration is one product output when it is reused or leaves the treatment accounting boundary."
+          description: "Process condensate recovered from concentration is one product output when it is reused or leaves the treatment accounting boundary. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured output quantity with quality, destination, and reuse or market status retained"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -1311,14 +1311,14 @@ process_inventory:
           name: "Milk permeate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Milk permeate leaving a membrane concentration operation as a usable co-product is recorded as one positive product output."
+          description: "Milk permeate leaving a membrane concentration operation as a usable co-product is recorded as one positive product output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured output quantity with quality, destination, and reuse or market status retained"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_and_solids_balance
@@ -1331,14 +1331,14 @@ process_inventory:
           name: "Off-specification treated dairy product"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Off-specification treated dairy product diverted from the treatment stage is recorded as one waste exchange."
+          description: "Off-specification treated dairy product diverted from the treatment stage is recorded as one waste exchange. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured diverted mass assigned once to its recorded recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_and_solids_balance
@@ -1351,14 +1351,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Carbon dioxide, fossil, to air from on-site combustion serving qualifying treatment is reported as one elementary output."
+          description: "Carbon dioxide, fossil, to air from on-site combustion serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1370,14 +1370,14 @@ process_inventory:
           name: "Methane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Methane to air from on-site combustion serving qualifying treatment is reported as one elementary output."
+          description: "Methane to air from on-site combustion serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1389,14 +1389,14 @@ process_inventory:
           name: "Dinitrogen monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Dinitrogen monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output."
+          description: "Dinitrogen monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1408,14 +1408,14 @@ process_inventory:
           name: "Nitrogen monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output."
+          description: "Nitrogen monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1427,14 +1427,14 @@ process_inventory:
           name: "Nitrogen dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen dioxide to air from on-site combustion serving qualifying treatment is reported as one elementary output."
+          description: "Nitrogen dioxide to air from on-site combustion serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1446,14 +1446,14 @@ process_inventory:
           name: "Carbon monoxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Carbon monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output."
+          description: "Carbon monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1465,14 +1465,14 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Sulfur dioxide to air from on-site combustion serving qualifying treatment is reported as one elementary output."
+          description: "Sulfur dioxide to air from on-site combustion serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1484,14 +1484,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Ammonia to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output."
+          description: "Ammonia to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1503,14 +1503,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "1,1,1,2-Tetrafluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output."
+          description: "1,1,1,2-Tetrafluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1522,14 +1522,14 @@ process_inventory:
           name: "Pentafluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Pentafluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output."
+          description: "Pentafluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1541,14 +1541,14 @@ process_inventory:
           name: "1,1,1-Trifluoroethane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "1,1,1-Trifluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output."
+          description: "1,1,1-Trifluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output. Source basis — per measured kg of treated intermediate."
           amount:
             expression: "calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per measured kg of treated intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emission_records
@@ -1570,7 +1570,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1589,7 +1589,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1609,7 +1609,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1629,7 +1629,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1649,7 +1649,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1669,7 +1669,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1689,7 +1689,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1709,7 +1709,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1729,7 +1729,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1749,7 +1749,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1769,7 +1769,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1789,7 +1789,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1809,7 +1809,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1828,7 +1828,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1847,7 +1847,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1866,7 +1866,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1885,7 +1885,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1904,7 +1904,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1923,7 +1923,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1942,7 +1942,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1961,7 +1961,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1982,13 +1982,13 @@ process_inventory:
           flow_ref:
             uuid: "84a8c346-2832-400b-a2a6-421ef7701958"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "The UUID-bearing Milk flow is retained as the reference only when the released qualifying product is milk. A cream or semantically different product requires a separately reviewed replacement flow before modelling or publication."
+          description: "The UUID-bearing Milk flow is retained as the reference only when the released qualifying product is milk. A cream or semantically different product requires a separately reviewed replacement flow before modelling or publication. Output measurement — exactly 1 kg net released product as the quantitative reference."
           amount:
-            expression: "exactly 1 kg net released product as the quantitative reference"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -2009,7 +2009,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2028,7 +2028,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2048,7 +2048,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2068,7 +2068,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2088,7 +2088,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2108,7 +2108,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2128,7 +2128,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2148,7 +2148,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2168,7 +2168,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2188,7 +2188,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2208,7 +2208,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2228,7 +2228,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2249,7 +2249,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2268,7 +2268,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2287,7 +2287,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2306,7 +2306,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2325,7 +2325,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2344,7 +2344,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2363,7 +2363,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2382,7 +2382,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2401,7 +2401,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2420,7 +2420,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2439,7 +2439,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2462,7 +2462,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2481,7 +2481,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2500,7 +2500,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2519,7 +2519,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2538,7 +2538,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2557,7 +2557,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2576,7 +2576,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2595,7 +2595,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2614,7 +2614,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2633,7 +2633,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2652,7 +2652,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2674,7 +2674,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2693,7 +2693,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2716,7 +2716,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2735,7 +2735,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2754,7 +2754,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2773,7 +2773,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2792,7 +2792,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2811,7 +2811,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2830,7 +2830,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2850,7 +2850,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2869,7 +2869,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2888,7 +2888,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2907,7 +2907,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2926,7 +2926,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2945,7 +2945,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2964,7 +2964,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2983,7 +2983,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3002,7 +3002,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3021,7 +3021,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3040,7 +3040,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3059,7 +3059,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3078,7 +3078,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net released product after direct assignment or allocation"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3119,108 +3119,108 @@ dataset_production:
       flow_role: "dairy base and accepted materials"
       record_type: "receiving, supplier, certificate, scale, tank, and inventory records"
       raw_fields: "product identity; supplier; species; lot; gross/net mass; composition; temperature; rejects; opening/closing inventory"
-      collection_method: "calibrated scales or tanks reconciled to supplier and acceptance records"
+      collection_method: "calibrated scales or tanks reconciled to supplier and acceptance records. accepted input plus inventory change, assigned to represented lots"
       unit: "kg; composition unit"
       frequency: "each delivery and lot"
       temporal_coverage: "representative production period"
       site_scope: "all supplying points and receiving tanks"
-      aggregation_rule: "accepted input plus inventory change, assigned to represented lots"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; certificates; acceptance log; reconciliation"
     - protocol_id: cp_formulation_records
       process_id: "receipt_and_preparation"
       flow_role: "sweeteners and formulation ingredients"
       record_type: "bill of materials, batch sheet, issue and return records"
       raw_fields: "ingredient identity; lot; issued mass; return; dose; formulation version; produced mass"
-      collection_method: "reconcile warehouse issue and batch dosing to released lots"
+      collection_method: "reconcile warehouse issue and batch dosing to released lots. net issued mass assigned directly to lots"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "representative production period"
       site_scope: "all formulation lines"
-      aggregation_rule: "net issued mass assigned directly to lots"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "approved formulation; scale calibration; batch sign-off"
     - protocol_id: cp_mass_and_solids_balance
       process_id: "receipt_and_preparation_qualifying_treatment"
       flow_role: "intermediates, co-products, water removal, and losses"
       record_type: "tank, meter, laboratory, inventory, recovery, and waste records"
       raw_fields: "opening/closing inventory; wet mass; composition; transfers; recovered water; co-products; losses"
-      collection_method: "reconcile wet mass and measured composition across each bounded process"
+      collection_method: "reconcile wet mass and measured composition across each bounded process. aggregate only after lot/process reconciliation"
       unit: "kg; kg solids; m3"
       frequency: "each lot or production day"
       temporal_coverage: "representative production period"
       site_scope: "all included vessels and lines"
-      aggregation_rule: "aggregate only after lot/process reconciliation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "signed balance; laboratory QA; exception log"
     - protocol_id: cp_utility_records
       process_id: "all_processes"
       flow_role: "electricity, fuel, heat, steam, cooling, and compressed air"
       record_type: "submeter, invoice, fuel, runtime, and equipment records"
       raw_fields: "carrier; meter start/end; quantity; unit; equipment; operating time; allocation key"
-      collection_method: "prefer submeters; otherwise calculate from collected equipment records or allocate residual facility totals"
+      collection_method: "prefer submeters; otherwise calculate from collected equipment records or allocate residual facility totals. direct assignment first; allocate only residual shared totals"
       unit: "kWh; MJ; carrier unit"
       frequency: "continuous, each batch, or monthly"
       temporal_coverage: "same period as product output"
       site_scope: "all included operations"
-      aggregation_rule: "direct assignment first; allocate only residual shared totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice tie-out; calculation workbook"
     - protocol_id: cp_released_product
       process_id: "filling_and_storage"
       flow_role: "treated input and released reference product"
       record_type: "filler, bulk-dispatch, scale, release, warehouse, and inventory records"
       raw_fields: "actual product name; product-flow UUID; gate results; net mass; composition; package; release status; temperature; inventory"
-      collection_method: "calibrated filling or dispatch measurement reconciled to released lots"
+      collection_method: "calibrated filling or dispatch measurement reconciled to released lots. accepted released net mass only"
       unit: "kg"
       frequency: "each lot"
       temporal_coverage: "representative production period"
       site_scope: "all filling and bulk-dispatch lines"
-      aggregation_rule: "accepted released net mass only"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "release certificate; scale calibration; manual flow-fit review"
     - protocol_id: cp_packaging_records
       process_id: "filling_and_storage"
       flow_role: "packaging and packaging waste"
       record_type: "bill of materials, issue, return, scrap, and filled-unit records"
       raw_fields: "material; component; unit mass; issued quantity; returns; scrap; filled units"
-      collection_method: "mass records or count multiplied by measured component mass"
+      collection_method: "mass records or count multiplied by measured component mass. net material by component per released mass"
       unit: "kg; item count"
       frequency: "each lot or shift"
       temporal_coverage: "representative production period"
       site_scope: "all packaging lines"
-      aggregation_rule: "net material by component per released mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification; count-to-mass check; reconciliation"
     - protocol_id: cp_cleaning_records
       process_id: "sanitation_and_effluent"
       flow_role: "water and cleaning agents"
       record_type: "CIP recipe, flowmeter, dosing, purchase, and cycle records"
       raw_fields: "circuit; cycle; water; chemical identity; concentration; dose; duration; recovered volume"
-      collection_method: "meter water and chemical dose by circuit; reconcile purchases and inventory"
+      collection_method: "meter water and chemical dose by circuit; reconcile purchases and inventory. direct cycle assignment first; allocate shared cycles transparently"
       unit: "m3; kg"
       frequency: "each cycle or shift"
       temporal_coverage: "representative production period"
       site_scope: "all product-contact circuits and cleaning areas"
-      aggregation_rule: "direct cycle assignment first; allocate shared cycles transparently"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; recipe control; issue reconciliation"
     - protocol_id: cp_water_and_wastewater_records
       process_id: "receipt_and_preparation_qualifying_treatment_sanitation_and_effluent"
       flow_role: "mains water, direct water withdrawals, recovered water, wastewater, sludge, and water emissions"
       record_type: "flowmeter, sample, laboratory, sludge, and dispatch records"
       raw_fields: "source; volume; destination; concentration; sampling time; sludge wet/dry mass; treatment route"
-      collection_method: "meter flows and use representative sampling for calculated loads"
+      collection_method: "meter flows and use representative sampling for calculated loads. prevent double counting between off-site waste flow and direct emission"
       unit: "m3; kg; concentration unit"
       frequency: "continuous volume and plan-defined sampling"
       temporal_coverage: "representative production period"
       site_scope: "all drains, recovery points, and treatment outlets"
-      aggregation_rule: "prevent double counting between off-site waste flow and direct emission"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; chain of custody; laboratory QA; dispatch tickets"
     - protocol_id: cp_direct_emission_records
       process_id: "receipt_and_preparation_qualifying_treatment_filling_and_storage_sanitation_and_effluent"
       flow_role: "direct combustion and refrigerant emissions"
       record_type: "fuel, stack, refrigerant charge, service, recovery, and incident records"
       raw_fields: "substance; compartment; fuel; measured emission; charge; additions; recovery; factor"
-      collection_method: "direct measurement or transparent calculation from collected records"
+      collection_method: "direct measurement or transparent calculation from collected records. substance-specific totals assigned to causing operations"
       unit: "kg"
       frequency: "event, service, or reporting period"
       temporal_coverage: "representative production period"
       site_scope: "all included combustion and refrigeration equipment"
-      aggregation_rule: "substance-specific totals assigned to causing operations"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "monitoring report; service log; factor/version record"
   calculation_rules:
     - id: calc_normalization
@@ -3285,6 +3285,15 @@ dataset_production:
       output: "kg substance emitted"
       source_ids:
         - eu-fdm-bref-2019
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_scope_identity
       applies_to: "product and reference flow"
@@ -3409,19 +3418,19 @@ data_sources:
     used_for: "Dairy-manufacturing process decomposition and foreground collection coverage for materials, energy, water, cleaning, recovery, wastewater, waste, monitoring, and direct emissions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0953d1a7a4dd7485d39645d648710fadf57c8ba56e52b37771eaab6c789b1e68"
+  source_sha256: "sha256:8a21093be2358612e949e050286dad72f755840ba8e8162a0eb01f0bd02409d0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_9014"
+    - unit_id: "normative_9058"
       family: "system_boundary"
       span:
         start:
-          offset: 9014
-          line: 72
+          offset: 9058
+          line: 74
           column: 1
         end:
-          offset: 12259
-          line: 93
+          offset: 12303
+          line: 95
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted dairy base and other formulation ingredients at the manufacturing facility, with identity, supplier, quantity, composition, temperature where relevant, acceptance status, and upstream-dataset reference declared |\n| starting_condition_role | Foreground collection begins at facility receipt; agricultural production and manufacture of purchased inputs remain upstream datasets |\n| product_classification_scope | Only products passing the ordered CPC 22229 gate in Section 1; category selection is independent of the representative Milk flow |\n| recursive_input_rule | A same-category transferred product or rework is a distinct technosphere input with origin, quantity, composition, and supplying dataset; terminate recursion at that dataset and prevent duplication of its prior production |\n| upstream_dataset_requirement | Link every dairy base, sweetener, other ingredient, energy carrier, water supply, cleaning agent, refrigerant, packaging material, transport service, and off-site treatment to a representative upstream dataset when in study scope |\n| disclosure | Declare the five gate results, product-flow fit or replacement review, facility, period, product route, included and outsourced steps, composition basis, storage condition, allocation method, co-products, losses, treatment destinations, data gaps, and all exclusions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_scope_gate` | product category selection | Include a product only after all five CPC 22229 scope gates pass. An unresolved n.e.c. decision or non-matching representative flow requires manual review and cannot be treated as automatic coverage. | `unsd-cpc-22229`; `codex-cxs-206-1999`; `codex-cxs-207-1999` |\n| `boundary_factory_gate_operations` | foreground dairy manufacture | Include receipt and storage, applicable standardization and blending, the qualifying concentration or sweetening operation, heat treatment and cooling when used, filling or bulk dispatch, on-site storage, cleaning, product losses, wastes, wastewater, and applicable direct emissions through factory-gate release. | `eu-fdm-bref-2019` |\n| `boundary_upstream_links` | purchased inputs and services | Keep agricultural production and manufacture of ingredients, utilities, chemicals, packaging, and refrigerants outside the foreground operation, but connect them through explicit upstream datasets for cradle-to-gate or broader studies. | `eu-pef-2021-2279` |\n| `boundary_downstream_separation` | downstream lifecycle stages | Distribution after the factory gate, retail, use, food loss, packaging end-of-life, and product end-of-life are separate downstream modules and must not be folded into the factory-gate foreground result. | `eu-pef-2021-2279` |\n| `boundary_no_missing_as_zero` | all foreground activity data | Collect applicable materials, energy, water, chemicals, refrigerants, packaging, co-products, losses, wastewater, wastes, and direct emissions. A missing record is a data gap, not a zero flow; zero requires evidence that the activity or exchange did not occur. | `eu-pef-2021-2279`; `eu-fdm-bref-2019` |\n\n"
       headings:
@@ -3440,12 +3449,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 9014
-              line: 72
+              offset: 9058
+              line: 74
               column: 1
             end:
-              offset: 9035
-              line: 72
+              offset: 9079
+              line: 74
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -3460,16 +3469,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_132230"
+    - unit_id: "normative_133348"
       family: "allocation"
       span:
         start:
-          offset: 132230
-          line: 2426
+          offset: 133348
+          line: 2566
           column: 1
         end:
-          offset: 133842
-          line: 2436
+          offset: 134960
+          line: 2576
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_first` | all multi-output and shared operations | First avoid allocation through subdivision, separate metering, batch records, or expansion of the process description; directly assign product-specific ingredients, packaging, energy, losses, and treatment records. | `eu-pef-2021-2279` |\n| `allocation_physical_then_economic` | inseparable co-products and remaining shared burdens | When subdivision cannot resolve a shared burden, use a documented physical relationship reflecting the underlying process causality. If no defensible physical relationship exists, use a documented economic relationship and perform a sensitivity check. | `eu-pef-2021-2279` |\n| `allocation_foreground_factors` | every allocated quantity | Derive quantities, composition, physical parameters, prices, and allocation factors from the same representative foreground period; no category-wide default factor is supplied by this PCR. | `eu-pef-2021-2279` |\n| `allocation_positive_outputs` | dairy co-products and recovered materials | Record co-products as positive outputs with identity, amount, composition, destination, and economic status. Do not use avoided-product substitution unless the declared study method separately requires and documents it. | `eu-pef-2021-2279` |\n| `allocation_reconciliation` | allocated results | Factors for each shared burden must sum to 1 within documented rounding tolerance, and allocated quantities must reconcile to the unallocated total. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -3488,12 +3497,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 132230
-              line: 2426
+              offset: 133348
+              line: 2566
               column: 1
             end:
-              offset: 132270
-              line: 2426
+              offset: 133388
+              line: 2566
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -3508,16 +3517,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_143653"
+    - unit_id: "normative_145535"
       family: "validation"
       span:
         start:
-          offset: 143653
-          line: 2476
+          offset: 145535
+          line: 2617
           column: 1
         end:
-          offset: 146745
-          line: 2491
+          offset: 148627
+          line: 2632
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope_path` | product category | Reject automatic applicability unless the product passes `scope_gate_1_dairy_identity` through `scope_gate_5_nec_review` and the recorded CPC path is `222 > 2222 > 22229`. | `unsd-cpc-22229`; `codex-cxs-206-1999`; `codex-cxs-207-1999` |\n| `validation_named_exclusions` | classification decision | Reject evaporated milk, condensed milk, all solid-form milk or cream products, processed liquid milk, fresh cream, whey, fermented or acidified products, and non-dairy products from this PCR. | `unsd-cpc-22229`; `codex-cxs-206-1999`; `codex-cxs-207-1999` |\n| `validation_reference_flow_fit` | reference product identity | Permit Milk `84a8c346-2832-400b-a2a6-421ef7701958` only when the actual qualifying product is milk. For cream or another semantic mismatch, require a replacement flow UUID and manual review; otherwise fail identity completeness. | `unsd-cpc-22229`; `codex-cxs-206-1999` |\n| `validation_reference_quantity` | reference flow | Require exactly 1 kg net released product using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg; packaging mass is separate. | `eu-pef-2021-2279` |\n| `validation_required_qualifiers` | foreground package metadata | Fail completeness when any required qualifier in Section 3 is missing, ambiguous, or inconsistent with the declared product, scope gate, route, or actual product flow. | `unsd-cpc-22229`; `codex-cxs-206-1999` |\n| `validation_process_coverage` | foreground inventory | Require all four process-map rows and every applicable material, utility, packaging, cleaning, loss, waste, wastewater, co-product, and direct-emission record; a zero requires evidence and a missing record remains a gap. | `eu-fdm-bref-2019`; `eu-pef-2021-2279` |\n| `validation_foreground_only` | non-reference quantities | Reject publication-quality completeness when a non-reference amount is an unsupported default, proxy, or reasoned numerical estimate instead of a foreground record or calculation from collected records. | `eu-pef-2021-2279` |\n| `validation_balances` | mass and solids | Require same-period mass balances and, when used in identity or allocation, solids balances; report and explain unresolved differences and retained inventory. | `eu-fdm-bref-2019`; `eu-pef-2021-2279` |\n| `validation_allocation` | multi-output and shared operations | Require direct assignment first, a documented physical or economic factor basis for residual burdens, factors summing to 1 within rounding tolerance, reconciliation to shared totals, and sensitivity when economic allocation is used. | `eu-pef-2021-2279` |\n| `validation_no_double_count` | recovery, wastewater, utilities, and shared totals | Reject duplicate counting between internal transfers and final output, recovered water and purchased water, off-site wastewater treatment and direct water emissions, or assigned process data and residual facility totals. | `eu-pef-2021-2279`; `eu-fdm-bref-2019` |\n\n"
       headings:
@@ -3536,12 +3545,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 143653
-              line: 2476
+              offset: 145535
+              line: 2617
               column: 1
             end:
-              offset: 143675
-              line: 2476
+              offset: 145557
+              line: 2617
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3560,311 +3569,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_scope_gate"
       identity_kind: "explicit"
-      unit_id: "normative_9014"
+      unit_id: "normative_9058"
       source_span:
         start:
-          offset: 10548
-          line: 87
+          offset: 10592
+          line: 89
           column: 1
         end:
-          offset: 10867
-          line: 87
+          offset: 10911
+          line: 89
           column: 320
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_factory_gate_operations"
       identity_kind: "explicit"
-      unit_id: "normative_9014"
+      unit_id: "normative_9058"
       source_span:
         start:
-          offset: 10868
-          line: 88
+          offset: 10912
+          line: 90
           column: 1
         end:
-          offset: 11273
-          line: 88
+          offset: 11317
+          line: 90
           column: 406
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_9014"
+      unit_id: "normative_9058"
       source_span:
         start:
-          offset: 11274
-          line: 89
+          offset: 11318
+          line: 91
           column: 1
         end:
-          offset: 11594
-          line: 89
+          offset: 11638
+          line: 91
           column: 321
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_separation"
       identity_kind: "explicit"
-      unit_id: "normative_9014"
+      unit_id: "normative_9058"
       source_span:
         start:
-          offset: 11595
-          line: 90
+          offset: 11639
+          line: 92
           column: 1
         end:
-          offset: 11888
-          line: 90
+          offset: 11932
+          line: 92
           column: 294
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_no_missing_as_zero"
       identity_kind: "explicit"
-      unit_id: "normative_9014"
+      unit_id: "normative_9058"
       source_span:
         start:
-          offset: 11889
-          line: 91
+          offset: 11933
+          line: 93
           column: 1
         end:
-          offset: 12257
-          line: 91
+          offset: 12301
+          line: 93
           column: 369
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_132230"
+      unit_id: "normative_133348"
       source_span:
         start:
-          offset: 132343
-          line: 2430
+          offset: 133461
+          line: 2570
           column: 1
         end:
-          offset: 132650
-          line: 2430
+          offset: 133768
+          line: 2570
           column: 308
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_132230"
+      unit_id: "normative_133348"
       source_span:
         start:
-          offset: 132651
-          line: 2431
+          offset: 133769
+          line: 2571
           column: 1
         end:
-          offset: 133020
-          line: 2431
+          offset: 134138
+          line: 2571
           column: 370
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_foreground_factors"
       identity_kind: "explicit"
-      unit_id: "normative_132230"
+      unit_id: "normative_133348"
       source_span:
         start:
-          offset: 133021
-          line: 2432
+          offset: 134139
+          line: 2572
           column: 1
         end:
-          offset: 133295
-          line: 2432
+          offset: 134413
+          line: 2572
           column: 275
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_positive_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_132230"
+      unit_id: "normative_133348"
       source_span:
         start:
-          offset: 133296
-          line: 2433
+          offset: 134414
+          line: 2573
           column: 1
         end:
-          offset: 133616
-          line: 2433
+          offset: 134734
+          line: 2573
           column: 321
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_132230"
+      unit_id: "normative_133348"
       source_span:
         start:
-          offset: 133617
-          line: 2434
+          offset: 134735
+          line: 2574
           column: 1
         end:
-          offset: 133840
-          line: 2434
+          offset: 134958
+          line: 2574
           column: 224
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope_path"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 143748
-          line: 2480
+          offset: 145630
+          line: 2621
           column: 1
         end:
-          offset: 144031
-          line: 2480
+          offset: 145913
+          line: 2621
           column: 284
     - pointer: "/validation_rules/1"
       rule_id: "validation_named_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 144032
-          line: 2481
+          offset: 145914
+          line: 2622
           column: 1
         end:
-          offset: 144348
-          line: 2481
+          offset: 146230
+          line: 2622
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validation_reference_flow_fit"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 144349
-          line: 2482
+          offset: 146231
+          line: 2623
           column: 1
         end:
-          offset: 144685
-          line: 2482
+          offset: 146567
+          line: 2623
           column: 337
     - pointer: "/validation_rules/3"
       rule_id: "validation_reference_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 144686
-          line: 2483
+          offset: 146568
+          line: 2624
           column: 1
         end:
-          offset: 144941
-          line: 2483
+          offset: 146823
+          line: 2624
           column: 256
     - pointer: "/validation_rules/4"
       rule_id: "validation_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 144942
-          line: 2484
+          offset: 146824
+          line: 2625
           column: 1
         end:
-          offset: 145219
-          line: 2484
+          offset: 147101
+          line: 2625
           column: 278
     - pointer: "/validation_rules/5"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 145220
-          line: 2485
+          offset: 147102
+          line: 2626
           column: 1
         end:
-          offset: 145540
-          line: 2485
+          offset: 147422
+          line: 2626
           column: 321
     - pointer: "/validation_rules/6"
       rule_id: "validation_foreground_only"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 145541
-          line: 2486
+          offset: 147423
+          line: 2627
           column: 1
         end:
-          offset: 145826
-          line: 2486
+          offset: 147708
+          line: 2627
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "validation_balances"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 145827
-          line: 2487
+          offset: 147709
+          line: 2628
           column: 1
         end:
-          offset: 146072
-          line: 2487
+          offset: 147954
+          line: 2628
           column: 246
     - pointer: "/validation_rules/8"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 146073
-          line: 2488
+          offset: 147955
+          line: 2629
           column: 1
         end:
-          offset: 146393
-          line: 2488
+          offset: 148275
+          line: 2629
           column: 321
     - pointer: "/validation_rules/9"
       rule_id: "validation_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 146394
-          line: 2489
+          offset: 148276
+          line: 2630
           column: 1
         end:
-          offset: 146743
-          line: 2489
+          offset: 148625
+          line: 2630
           column: 350
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_9014"
+      unit_id: "normative_9058"
       source_span:
         start:
-          offset: 9014
-          line: 72
+          offset: 9058
+          line: 74
           column: 1
         end:
-          offset: 9035
-          line: 72
+          offset: 9079
+          line: 74
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_9014"
+      unit_id: "normative_9058"
       source_span:
         start:
-          offset: 9063
-          line: 76
+          offset: 9107
+          line: 78
           column: 1
         end:
-          offset: 10475
-          line: 83
+          offset: 10519
+          line: 85
           column: 284
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_132230"
+      unit_id: "normative_133348"
       source_span:
         start:
-          offset: 132230
-          line: 2426
+          offset: 133348
+          line: 2566
           column: 1
         end:
-          offset: 132270
-          line: 2426
+          offset: 133388
+          line: 2566
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_143653"
+      unit_id: "normative_145535"
       source_span:
         start:
-          offset: 143653
-          line: 2476
+          offset: 145535
+          line: 2617
           column: 1
         end:
-          offset: 143675
-          line: 2476
+          offset: 145557
+          line: 2617
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3873,5 +3882,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0953d1a7a4dd7485d39645d648710fadf57c8ba56e52b37771eaab6c789b1e68"
-  generated_content_sha256: "sha256:aa7aa688651e0a6c3c32b70f8a77af2b2ff846b4e7ab2a6f78eab9f5e8602af3"
+    sha256: "sha256:8a21093be2358612e949e050286dad72f755840ba8e8162a0eb01f0bd02409d0"
+  generated_content_sha256: "sha256:f264617e542001153f5f3ef13d6bd82135141952d4af3c5b52f55f8220928bd9"

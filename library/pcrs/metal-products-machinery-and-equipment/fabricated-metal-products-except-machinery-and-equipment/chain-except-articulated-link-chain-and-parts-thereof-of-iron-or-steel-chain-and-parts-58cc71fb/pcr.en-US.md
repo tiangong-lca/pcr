@@ -37,7 +37,7 @@ Articulated link chain, wire rope, stranded wire or cable, chain slings assemble
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Chain (except articulated link chain) or chain part, of iron, steel or copper |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -100,7 +100,7 @@ Record purchased non-alloy steel wire consumed in iron/non-alloy-steel chain or 
 - Amount rule: Net issued mass minus measured reusable return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -115,7 +115,7 @@ Record low-alloy or other alloy-steel wire only for an alloy-steel product route
 - Amount rule: Net issued mass minus measured reusable return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -130,7 +130,7 @@ Record purchased copper wire rod only for copper chain or part production.
 - Amount rule: Net issued mass minus measured reusable return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -145,7 +145,7 @@ Record delivered electricity for forming, drawing, welding, heat treatment, clea
 - Amount rule: Metered delivered electricity allocated from operation-level or site-level records, converted under `electricity_conversion`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -160,7 +160,7 @@ Record gaseous natural gas delivered to onsite furnaces or other directly attrib
 - Amount rule: Metered delivered volume under declared reference conditions, net of separately metered non-product uses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -175,7 +175,7 @@ Record net make-up process water entering cleaning, rinsing, quenching, scrubbin
 - Amount rule: Metered make-up water plus documented tank additions minus recovered water exported from the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -190,7 +190,7 @@ Record purchased 30% hydrochloric acid solution only when used for pickling, str
 - Amount rule: Net purchased or issued solution mass at 30% concentration, excluding recovered acid reused within the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -205,7 +205,7 @@ Record purchased sulfuric acid only when used for steel or copper pickling or ac
 - Amount rule: Net purchased or issued solution mass at declared concentration, excluding recovered acid reused within the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -220,7 +220,7 @@ Record purchased 27.5% hydrogen peroxide solution only when used in copper brigh
 - Amount rule: Net issued solution mass at 27.5% concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -235,7 +235,7 @@ Record sodium hydroxide used for alkaline cleaning, neutralization or attributab
 - Amount rule: Net issued product or solution mass, with supplied concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -250,7 +250,7 @@ Record special-high-grade unwrought zinc consumed only when the finished chain o
 - Amount rule: Purchased zinc charged to the coating system minus measured recovered metal and closing inventory, assigned to conforming product and separately recorded residues
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -265,7 +265,7 @@ Record calcium stearate make-up only when it is the specific dry-drawing lubrica
 - Amount rule: Net issued fresh lubricant minus separately recovered reusable lubricant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -280,7 +280,7 @@ Record fresh quenching-oil make-up only for an onsite oil-quench heat-treatment 
 - Amount rule: Net fresh oil addition minus recovered oil exported for reuse; do not count recirculated bath inventory as consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -302,12 +302,14 @@ None expected as direct inputs. Natural resource extraction embodied in purchase
 
 Record only dry, unpackaged conforming chain or separately marketed chain parts released at the factory gate. The exact TianGong product-flow UUID is unresolved.
 
+Output measurement — 1 kg net conforming product by definition.
+
 - Selected flow: Chain (except articulated link chain) or chain part, of iron, steel or copper
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net conforming product by definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `un-cpc-3-0-2025`; `eu-chain-certification-1973`
@@ -323,7 +325,7 @@ Record segregated steel offcuts, flash, cropped ends and rejected steel links le
 - Amount rule: Measured outbound mass plus documented inventory change, excluding internally remelted or directly reused pieces
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -338,7 +340,7 @@ Record segregated copper offcuts and rejected copper links or parts leaving for 
 - Amount rule: Measured outbound mass plus documented inventory change, excluding internally reused copper
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -353,7 +355,7 @@ Record spent hydrochloric- or sulfuric-acid pickling liquor leaving the site bou
 - Amount rule: Measured outbound mass plus documented tank inventory change, net of onsite-regenerated acid returned to use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -368,7 +370,7 @@ Record segregated acidic rinse wastewater exported to sewer or offsite treatment
 - Amount rule: Metered or mass-balanced net wastewater crossing the site boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -385,7 +387,7 @@ Record measured net particulate matter released to air after capture and abateme
 - Amount rule: Sum measured channelled and quantified fugitive releases after abatement; avoid double counting captured dust recorded as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -400,7 +402,7 @@ Record measured net hydrogen chloride released to air from hydrochloric-acid pic
 - Amount rule: Measured channelled plus quantified fugitive HCl release after abatement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -415,7 +417,7 @@ Record measured aggregate NOx released to air from onsite fuel combustion using 
 - Amount rule: Measured channelled plus quantified fugitive NOx release after abatement, with NO2-equivalent or other reporting basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -430,7 +432,7 @@ Record direct fossil carbon dioxide from onsite natural-gas combustion or other 
 - Amount rule: Direct stack measurement or a disclosed site carbon balance based on collected fuel records, with method and factor source retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -446,16 +448,18 @@ Record direct fossil carbon dioxide from onsite natural-gas combustion or other 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `chain_manufacturing` | Each metal feedstock row | Purchase, issue, return and inventory records | material/grade; supplier; lot; opening stock; receipts; issues; reusable returns; closing stock; mass | Calibrated scales reconciled to stores and production records | kg | Each lot; aggregate monthly | Representative continuous 12-month period or declared shorter campaign | All lines producing the declared product | receipts + opening stock - closing stock - reusable returns, assigned by product route | Scale calibration, supplier certificates, lot traceability and stock reconciliation |
-| `cp_energy_inputs` | `chain_manufacturing` | Electricity and natural gas | Utility meters, invoices and operating logs | meter id; opening/closing reading; unit; reference conditions; operation; downtime; product quantity | Submeter preferred; otherwise site meter allocated by causal driver | kWh, MJ, m3 | Continuous or each shift; aggregate monthly | Representative continuous 12-month period or declared shorter campaign | All attributable production and pollution-control equipment | Net delivered amount less excluded uses, allocated and normalized to conforming product mass | Meter calibration, invoice reconciliation, allocation worksheet and operating-hours log |
-| `cp_water_chemicals` | `chain_manufacturing` | Each water or chemical row | Meter, batch, purchase, issue and tank-inventory records | substance; concentration; lot; opening/closing inventory; additions; recovered return; export; treated product mass | Calibrated flow meter or scale plus bath/tank balance | kg | Each batch or shift; aggregate monthly | Representative continuous 12-month period or declared shorter campaign | Each applicable cleaning, drawing, heat-treatment, coating or treatment line | Net fresh input = additions + receipts + opening stock - closing stock - recovered export; normalize to product mass | Calibration, safety data sheet, concentration analysis, batch sheet and tank balance |
+| `cp_material_inputs` | `chain_manufacturing` | Each metal feedstock row | Purchase, issue, return and inventory records | material/grade; supplier; lot; opening stock; receipts; issues; reusable returns; closing stock; mass | Calibrated scales reconciled to stores and production records. receipts + opening stock - closing stock - reusable returns, assigned by product route | kg | Each lot; aggregate monthly | Representative continuous 12-month period or declared shorter campaign | All lines producing the declared product | per 1 kg reference flow | Scale calibration, supplier certificates, lot traceability and stock reconciliation |
+| `cp_energy_inputs` | `chain_manufacturing` | Electricity and natural gas | Utility meters, invoices and operating logs | meter id; opening/closing reading; unit; reference conditions; operation; downtime; product quantity | Submeter preferred; otherwise site meter allocated by causal driver. Net delivered amount less excluded uses, allocated and normalized to conforming product mass | kWh, MJ, m3 | Continuous or each shift; aggregate monthly | Representative continuous 12-month period or declared shorter campaign | All attributable production and pollution-control equipment | per 1 kg reference flow | Meter calibration, invoice reconciliation, allocation worksheet and operating-hours log |
+| `cp_water_chemicals` | `chain_manufacturing` | Each water or chemical row | Meter, batch, purchase, issue and tank-inventory records | substance; concentration; lot; opening/closing inventory; additions; recovered return; export; treated product mass | Calibrated flow meter or scale plus bath/tank balance. Net fresh input = additions + receipts + opening stock - closing stock - recovered export; normalize to product mass | kg | Each batch or shift; aggregate monthly | Representative continuous 12-month period or declared shorter campaign | Each applicable cleaning, drawing, heat-treatment, coating or treatment line | per 1 kg reference flow | Calibration, safety data sheet, concentration analysis, batch sheet and tank balance |
 | `cp_product_output` | `chain_manufacturing` | Reference product | Release, scale and quality records | product id; material/grade; dimensions; joining method; heat treatment; coating; test specification/result; dry net mass; rejects | Calibrated scale linked to release inspection | kg | Each production lot | Representative continuous 12-month period or declared shorter campaign | All conforming product made at the declared site | Sum dry unpackaged released mass; exclude rejects, packaging and stock not released | Scale calibration, inspection record, material certificate and test certificate where applicable |
-| `cp_waste_outputs` | `chain_manufacturing` | Each waste row | Waste scales/manifests, tank levels and recovery logs | waste identity; composition; origin; mass; opening/closing inventory; recovery; destination; treatment | Weighbridge/scale or documented density-volume conversion with tank balance | kg | Each shipment; reconcile monthly | Representative continuous 12-month period or declared shorter campaign | All attributable waste and wastewater leaving the site | Outbound mass + closing stock - opening stock; subtract internal reuse and prevent duplicate reporting | Scale calibration, manifest, laboratory composition/pH, tank record and recycler/treatment receipt |
-| `cp_direct_emissions` | `chain_manufacturing` | Each elementary emission row | Continuous monitoring, stack tests, mass balance and fugitive estimate records | pollutant; source; flow; concentration; test period; abatement status; reporting basis; operating time | Applicable calibrated monitoring or validated site calculation | kg | Continuous where installed; otherwise each required test and monthly calculation | Representative continuous 12-month period or declared shorter campaign | All attributable point and quantified fugitive sources | Sum post-abatement releases by pollutant and normalize to conforming product mass | Calibration, sampling standard, laboratory report, detection limit, uncertainty and operating log |
+| `cp_waste_outputs` | `chain_manufacturing` | Each waste row | Waste scales/manifests, tank levels and recovery logs | waste identity; composition; origin; mass; opening/closing inventory; recovery; destination; treatment | Weighbridge/scale or documented density-volume conversion with tank balance. Outbound mass + closing stock - opening stock; subtract internal reuse and prevent duplicate reporting | kg | Each shipment; reconcile monthly | Representative continuous 12-month period or declared shorter campaign | All attributable waste and wastewater leaving the site | per 1 kg reference flow | Scale calibration, manifest, laboratory composition/pH, tank record and recycler/treatment receipt |
+| `cp_direct_emissions` | `chain_manufacturing` | Each elementary emission row | Continuous monitoring, stack tests, mass balance and fugitive estimate records | pollutant; source; flow; concentration; test period; abatement status; reporting basis; operating time | Applicable calibrated monitoring or validated site calculation. Sum post-abatement releases by pollutant and normalize to conforming product mass | kg | Continuous where installed; otherwise each required test and monthly calculation | Representative continuous 12-month period or declared shorter campaign | All attributable point and quantified fugitive sources | per 1 kg reference flow | Calibration, sampling standard, laboratory report, detection limit, uncertainty and operating log |
 
 ### Calculation Rules
 

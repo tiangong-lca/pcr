@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of dry, saleable boiler as shipped, excluding temporary test water"
   how_well: "Conforms to the declared boiler design, rated thermal output, working pressure, outlet medium and temperature, fuel or heat source, integral-component scope and factory acceptance requirements"
   how_long_or_cycle: "One production lot at factory gate; not normalized to operating life or lifetime heat output"
-  reference_flow_link: "The measured dry saleable mass of the boiler_reference_product output is normalized to 1 kg"
+  reference_flow_link: "boiler_reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -42,7 +42,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link every purchased atomic product input to a geographically and technologically representative upstream dataset; add separate atomic rows for configuration-specific components not listed in the minimum inventory."
   disclosure: "Declare component scope, purchased-versus-fabricated split, boiler design and pressure class, output medium, fuel/heat source, test route, coating route, factory geography, reporting period and all exclusions."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Steam/vapour-generating or super-heated-water boiler (UUID unresolved)"
     uuid: ""
@@ -124,7 +124,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -145,7 +145,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -166,7 +166,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -187,7 +187,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -208,7 +208,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -230,7 +230,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -251,7 +251,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -271,7 +271,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -291,7 +291,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -309,13 +309,13 @@ process_inventory:
           name: "Steam/vapour-generating or super-heated-water boiler (UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record dry saleable boiler mass after factory acceptance and before shipment. Temporary test water and separately sold auxiliary plant are not part of this output."
+          description: "Record dry saleable boiler mass after factory acceptance and before shipment. Temporary test water and separately sold auxiliary plant are not part of this output. Output measurement — measured or BOM-reconciled dry mass of accepted saleable boilers."
           amount:
-            expression: "measured or BOM-reconciled dry mass of accepted saleable boilers"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "normalized to 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -338,7 +338,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -358,7 +358,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -377,7 +377,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -396,7 +396,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -417,7 +417,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dry saleable boiler output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -452,60 +452,60 @@ dataset_production:
       flow_role: "material inputs and saleable boiler output"
       record_type: "controlled BOM, stores issue, return, job and final weight records"
       raw_fields: "product_id; material_grade; flow_identity; supplier; issued_mass; returned_mass; installed_mass; scrap_link; dry_product_mass; unit"
-      collection_method: "reconcile ERP/BOM quantities to job records and calibrated weighing where available"
+      collection_method: "reconcile ERP/BOM quantities to job records and calibrated weighing where available. sum net issued atomic material and accepted dry output by product configuration, then normalize by dry saleable output mass"
       unit: "kg"
       frequency: "each production order; aggregate for reporting period"
       temporal_coverage: "complete reporting period"
       site_scope: "all included production lines at the declared factory"
-      aggregation_rule: "sum net issued atomic material and accepted dry output by product configuration, then normalize by dry saleable output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "approved BOM revision; stores ledger; scale calibration; job closeout; mass reconciliation"
     - protocol_id: cp_energy_and_gas_records
       process_id: "boiler_manufacture"
       flow_role: "electricity, natural gas and industrial oxygen"
       record_type: "submeter, main meter, invoice and production-driver records"
       raw_fields: "meter_id; start_reading; end_reading; fuel_or_gas_identity; reference_temperature; reference_pressure; allocation_driver; product_id; unit"
-      collection_method: "prefer process submeters; otherwise allocate the reconciled factory meter with a causal documented driver"
+      collection_method: "prefer process submeters; otherwise allocate the reconciled factory meter with a causal documented driver. subtract verified non-production use, allocate shared use, and normalize to dry saleable boiler mass"
       unit: "MJ; m3"
       frequency: "monthly and each applicable test campaign"
       temporal_coverage: "complete reporting period"
       site_scope: "included fabrication, coating and testing areas"
-      aggregation_rule: "subtract verified non-production use, allocate shared use, and normalize to dry saleable boiler mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; allocation workbook; reference-condition record"
     - protocol_id: cp_hydrostatic_test_water_records
       process_id: "boiler_manufacture"
       flow_role: "test-water input and wastewater output"
       record_type: "test sheet, water meter and discharge record"
       raw_fields: "product_id; test_id; input_volume_or_mass; reused_quantity; retained_quantity; discharged_quantity; destination; density; unit"
-      collection_method: "meter each fill and discharge or reconcile a dedicated tank balance"
+      collection_method: "meter each fill and discharge or reconcile a dedicated tank balance. convert to mass where needed, keep reuse explicit, sum fresh input and discharged output separately, normalize by dry saleable output mass"
       unit: "kg; m3"
       frequency: "each hydrostatic test"
       temporal_coverage: "complete reporting period"
       site_scope: "all included test bays"
-      aggregation_rule: "convert to mass where needed, keep reuse explicit, sum fresh input and discharged output separately, normalize by dry saleable output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated meter; signed test report; tank balance; discharge manifest"
     - protocol_id: cp_waste_dispatch_records
       process_id: "boiler_manufacture"
       flow_role: "steel scrap"
       record_type: "segregated bin weight and dispatch record"
       raw_fields: "waste_identity; alloy_family; gross_weight; tare; internal_reuse; destination; date; unit"
-      collection_method: "weigh each dispatch and reconcile to production-area scrap bins"
+      collection_method: "weigh each dispatch and reconcile to production-area scrap bins. sum net externally dispatched scrap attributable to boiler production and normalize by dry saleable output mass"
       unit: "kg"
       frequency: "each dispatch; monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all included fabrication areas"
-      aggregation_rule: "sum net externally dispatched scrap attributable to boiler production and normalize by dry saleable output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "weighbridge ticket; waste manifest; bin reconciliation"
     - protocol_id: cp_air_emission_records
       process_id: "boiler_manufacture"
       flow_role: "welding particulate, coating VOC and fossil CO2"
       record_type: "stack test, CEMS, coating issue, supplier composition, consumable use, fuel and control records"
       raw_fields: "source_id; pollutant_identity; measured_concentration; gas_flow; operating_time; consumable_mass; VOC_fraction; recovered_mass; control_efficiency; gas_volume; carbon_content; unit"
-      collection_method: "use compliant measurements where available; otherwise use a transparent source-specific mass balance tied to collected activity and control data"
+      collection_method: "use compliant measurements where available; otherwise use a transparent source-specific mass balance tied to collected activity and control data. calculate gross and controlled releases by route, avoid double counting, sum by atomic flow and normalize by dry saleable output mass"
       unit: "kg; m3"
       frequency: "each test campaign or monthly activity balance"
       temporal_coverage: "representative campaigns covering the reporting period and all applicable routes"
       site_scope: "all included emission points and documented fugitive releases"
-      aggregation_rule: "calculate gross and controlled releases by route, avoid double counting, sum by atomic flow and normalize by dry saleable output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory report; instrument calibration; supplier SDS; control log; activity reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -659,19 +659,19 @@ data_sources:
     used_for: "Allocation hierarchy, materiality, data quality and transparent modelling requirements"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:04cd9d323d90494094b1bf02667fce0ea958927d95ce89995fe862b5b28b83d0"
+  source_sha256: "sha256:73d8a74c7807b84691c94a1a170bf9d48780341f5a161e98f412d1fb5d28eb3c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6207"
+    - unit_id: "normative_6251"
       family: "system_boundary"
       span:
         start:
-          offset: 6207
-          line: 61
+          offset: 6251
+          line: 63
           column: 1
         end:
-          offset: 8746
-          line: 80
+          offset: 8790
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased plates, insulation, refractory, welding consumables, coatings, energy and water cross the factory boundary with supplier and product-state records; the foreground starts at receipt by the boiler manufacturer. |\n| starting_condition_role | Factory-gate input condition for foreground fabrication and assembly; upstream production remains represented by linked supplier or secondary datasets. |\n| product_classification_scope | Finished boiler equipment within the semantic boundary above; classification identity does not include separately supplied auxiliary plant, boiler parts or delivered steam/heat. |\n| recursive_input_rule | If a purchased input is itself a finished boiler in this category, record it as one disclosed supplier product input with its own upstream dataset and do not recursively reproduce its manufacture inside this foreground process. |\n| upstream_dataset_requirement | Link every purchased atomic product input to a geographically and technologically representative upstream dataset; add separate atomic rows for configuration-specific components not listed in the minimum inventory. |\n| disclosure | Declare component scope, purchased-versus-fabricated split, boiler design and pressure class, output medium, fuel/heat source, test route, coating route, factory geography, reporting period and all exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground product system | Include material receipt through cutting, forming, welding, assembly, applicable insulation/refractory/coating, factory testing and shipment preparation; exclude customer-site installation, distribution, operation, maintenance and end of life. | eu-steam-boilers-ecodesign-2014 |\n| `boundary_integral_components` | product configuration | Include economizers, air preheaters, burners, controls and other items only when integral to the boiler product as sold; separately supplied auxiliary plant is outside this PCR product identity and shall be modelled separately. | eu-steam-boilers-ecodesign-2014; un-cpc-3-0-structure-2025 |\n| `boundary_complete_bom` | purchased and fabricated components | Reconcile the complete product bill of materials to the dry shipped mass and add each omitted configuration-specific material or component as one atomic exchange with a disclosed upstream dataset. | eu-steam-boilers-ecodesign-2014; eu-pef-method-2021 |\n\n"
       headings:
@@ -690,12 +690,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6207
-              line: 61
+              offset: 6251
+              line: 63
               column: 1
             end:
-              offset: 6228
-              line: 61
+              offset: 6272
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -710,16 +710,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22016"
+    - unit_id: "normative_21907"
       family: "allocation"
       span:
         start:
-          offset: 22016
-          line: 331
+          offset: 21907
+          line: 335
           column: 1
         end:
-          offset: 23200
-          line: 340
+          offset: 23091
+          line: 344
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared factory operations | Subdivide meters, work orders and material issues to the boiler process wherever practicable before applying allocation. | eu-pef-method-2021 |\n| `allocation_physical_second` | inseparable shared operations | If subdivision is not practicable, allocate by a documented causal physical relationship such as machine time, energy demand or processed mass; justify why that relationship represents the shared operation. | eu-pef-method-2021 |\n| `allocation_other_last` | residual multifunctionality | Use another relationship, including economic allocation, only after documenting why subdivision and a causal physical relationship are not feasible; disclose the factor, period and sensitivity. | eu-pef-method-2021 |\n| `scrap_no_unreported_credit` | steel scrap output | Report scrap mass and receiving route separately. Do not subtract an avoided-primary-steel credit inside the foreground inventory unless the downstream modelling method is explicitly declared and applied consistently. | eu-pef-method-2021 |\n\n"
       headings:
@@ -738,12 +738,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22016
-              line: 331
+              offset: 21907
+              line: 335
               column: 1
             end:
-              offset: 22056
-              line: 331
+              offset: 21947
+              line: 335
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -758,16 +758,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30607"
+    - unit_id: "normative_30765"
       family: "validation"
       span:
         start:
-          offset: 30607
-          line: 373
+          offset: 30765
+          line: 379
           column: 1
         end:
-          offset: 32712
-          line: 386
+          offset: 32870
+          line: 392
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_reference` | dataset identity | Confirm the canonical PCR id, finished-boiler boundary, all required qualifiers, dry-mass reference amount and unresolved reference-product UUID status. | un-cpc-3-0-structure-2025; eu-steam-boilers-ecodesign-2014 |\n| `validate_process_presence` | process inventory | Require `boiler_manufacture` and all applicable atomic input, waste and elementary flow cards; conditional rows must be present or explicitly shown not applicable with evidence. | eu-steam-boilers-ecodesign-2014; us-epa-ap42-electric-arc-welding; us-epa-ap42-other-metal-coating |\n| `validate_no_use_phase` | system boundary | Reject lifetime boiler fuel, generated steam or hot-water service, customer-site feedwater treatment and distribution from the factory-gate foreground inventory. | eu-steam-boilers-ecodesign-2014 |\n| `validate_bom_mass` | mass reconciliation | Check that net issued material is reconciled to dry product, scrap, wastes, emissions and stock change; investigate material differences rather than balancing them with an unspecified flow. | eu-pef-method-2021 |\n| `validate_energy_separation` | energy inventory | Confirm electricity and natural gas remain separate atomic exchanges and that natural gas and direct fossil CO2 are either jointly applicable or their difference is explained. |  |\n| `validate_water_balance` | hydrostatic testing | Confirm fresh test-water input, measured reuse/retention and wastewater discharge are not double counted and that temporary water is excluded from dry product mass. |  |\n| `validate_allocation_disclosure` | shared operations | Confirm subdivision was attempted first and every remaining allocation driver, factor, period and sensitivity is disclosed. | eu-pef-method-2021 |\n| `validate_uuid_gaps` | unresolved identities | Keep UUID-empty carbon-steel plate, reference boiler, welding particulate and coating VOC rows unresolved until an exact public state-100 identity is confirmed; do not substitute a proxy. |  |\n\n"
       headings:
@@ -786,12 +786,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30607
-              line: 373
+              offset: 30765
+              line: 379
               column: 1
             end:
-              offset: 30629
-              line: 373
+              offset: 30787
+              line: 379
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -810,246 +810,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6207"
+      unit_id: "normative_6251"
       source_span:
         start:
-          offset: 7740
-          line: 76
+          offset: 7784
+          line: 78
           column: 1
         end:
-          offset: 8075
-          line: 76
+          offset: 8119
+          line: 78
           column: 336
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_integral_components"
       identity_kind: "explicit"
-      unit_id: "normative_6207"
+      unit_id: "normative_6251"
       source_span:
         start:
-          offset: 8076
-          line: 77
+          offset: 8120
+          line: 79
           column: 1
         end:
-          offset: 8425
-          line: 77
+          offset: 8469
+          line: 79
           column: 350
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_complete_bom"
       identity_kind: "explicit"
-      unit_id: "normative_6207"
+      unit_id: "normative_6251"
       source_span:
         start:
-          offset: 8426
-          line: 78
+          offset: 8470
+          line: 80
           column: 1
         end:
-          offset: 8744
-          line: 78
+          offset: 8788
+          line: 80
           column: 319
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_22016"
+      unit_id: "normative_21907"
       source_span:
         start:
-          offset: 22129
-          line: 335
+          offset: 22020
+          line: 339
           column: 1
         end:
-          offset: 22333
-          line: 335
+          offset: 22224
+          line: 339
           column: 205
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_second"
       identity_kind: "explicit"
-      unit_id: "normative_22016"
+      unit_id: "normative_21907"
       source_span:
         start:
-          offset: 22334
-          line: 336
+          offset: 22225
+          line: 340
           column: 1
         end:
-          offset: 22628
-          line: 336
+          offset: 22519
+          line: 340
           column: 295
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_last"
       identity_kind: "explicit"
-      unit_id: "normative_22016"
+      unit_id: "normative_21907"
       source_span:
         start:
-          offset: 22629
-          line: 337
+          offset: 22520
+          line: 341
           column: 1
         end:
-          offset: 22903
-          line: 337
+          offset: 22794
+          line: 341
           column: 275
     - pointer: "/allocation_rules/3"
       rule_id: "scrap_no_unreported_credit"
       identity_kind: "explicit"
-      unit_id: "normative_22016"
+      unit_id: "normative_21907"
       source_span:
         start:
-          offset: 22904
-          line: 338
+          offset: 22795
+          line: 342
           column: 1
         end:
-          offset: 23198
-          line: 338
+          offset: 23089
+          line: 342
           column: 295
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_reference"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 30702
-          line: 377
+          offset: 30860
+          line: 383
           column: 1
         end:
-          offset: 30974
-          line: 377
+          offset: 31132
+          line: 383
           column: 273
     - pointer: "/validation_rules/1"
       rule_id: "validate_process_presence"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 30975
-          line: 378
+          offset: 31133
+          line: 384
           column: 1
         end:
-          offset: 31307
-          line: 378
+          offset: 31465
+          line: 384
           column: 333
     - pointer: "/validation_rules/2"
       rule_id: "validate_no_use_phase"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 31308
-          line: 379
+          offset: 31466
+          line: 385
           column: 1
         end:
-          offset: 31551
-          line: 379
+          offset: 31709
+          line: 385
           column: 244
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_mass"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 31552
-          line: 380
+          offset: 31710
+          line: 386
           column: 1
         end:
-          offset: 31810
-          line: 380
+          offset: 31968
+          line: 386
           column: 259
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 31811
-          line: 381
+          offset: 31969
+          line: 387
           column: 1
         end:
-          offset: 32043
-          line: 381
+          offset: 32201
+          line: 387
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "validate_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 32044
-          line: 382
+          offset: 32202
+          line: 388
           column: 1
         end:
-          offset: 32264
-          line: 382
+          offset: 32422
+          line: 388
           column: 221
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 32265
-          line: 383
+          offset: 32423
+          line: 389
           column: 1
         end:
-          offset: 32468
-          line: 383
+          offset: 32626
+          line: 389
           column: 204
     - pointer: "/validation_rules/7"
       rule_id: "validate_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 32469
-          line: 384
+          offset: 32627
+          line: 390
           column: 1
         end:
-          offset: 32710
-          line: 384
+          offset: 32868
+          line: 390
           column: 242
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6207"
+      unit_id: "normative_6251"
       source_span:
         start:
-          offset: 6207
-          line: 61
+          offset: 6251
+          line: 63
           column: 1
         end:
-          offset: 6228
-          line: 61
+          offset: 6272
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6207"
+      unit_id: "normative_6251"
       source_span:
         start:
-          offset: 6256
-          line: 65
+          offset: 6300
+          line: 67
           column: 1
         end:
-          offset: 7667
-          line: 72
+          offset: 7711
+          line: 74
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22016"
+      unit_id: "normative_21907"
       source_span:
         start:
-          offset: 22016
-          line: 331
+          offset: 21907
+          line: 335
           column: 1
         end:
-          offset: 22056
-          line: 331
+          offset: 21947
+          line: 335
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30607"
+      unit_id: "normative_30765"
       source_span:
         start:
-          offset: 30607
-          line: 373
+          offset: 30765
+          line: 379
           column: 1
         end:
-          offset: 30629
-          line: 373
+          offset: 30787
+          line: 379
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1058,5 +1058,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:04cd9d323d90494094b1bf02667fce0ea958927d95ce89995fe862b5b28b83d0"
-  generated_content_sha256: "sha256:e58a78e8242b9efb76608ed59f6c91c35bcb5fd7a3ac88215b03a3b4d74cb3ff"
+    sha256: "sha256:73d8a74c7807b84691c94a1a170bf9d48780341f5a161e98f412d1fb5d28eb3c"
+  generated_content_sha256: "sha256:84004b2fcdb55ec1a3573163e87789b4c02d3760ac6cf56f4734cf34fe6a3b34"

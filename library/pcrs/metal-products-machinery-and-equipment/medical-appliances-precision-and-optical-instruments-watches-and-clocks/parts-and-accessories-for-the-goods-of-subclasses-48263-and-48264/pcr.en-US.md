@@ -33,11 +33,11 @@ Complete measuring instruments, generic raw materials not yet transformed into i
 | How much | 1 kg net mass of saleable finished parts or accessories, excluding primary packaging |
 | How well | Meets the declared drawing, material specification, dimensional tolerance, compatibility and functional inspection criteria for the named host-instrument family |
 | How long or cycle | One production lot released at the factory gate; no service-life equivalence is claimed |
-| reference_flow_link | The net mass of conforming finished output in row `finished_meter_part` |
+| reference_flow_link | `finished_meter_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts and accessories for the goods of subclasses 48263 and 48264 (UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Complete measuring instruments, generic raw materials not yet transformed into i
 | Required qualifiers | host-instrument subclass and family; part/accessory name and function; drawing or model identifier; principal material and grade; electronics content; manufacturing route; calibration or test requirement; net mass; primary packaging status; manufacturing geography; production period |
 
 When constructing a foreground data package, every required qualifier must be declared in metadata, product description, reference-flow comment or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The net mass of conforming finished output in row `finished_meter_part`
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Include only when stainless-steel sheet is cut or formed into the declared part;
 - Amount rule: Measured received mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
@@ -117,7 +119,7 @@ Include only when primary aluminium-alloy sheet is used; disclose alloy, thickne
 - Amount rule: Measured received mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
@@ -131,7 +133,7 @@ Include only when brass plate or strip is converted into the declared part; disc
 - Amount rule: Measured received mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
@@ -145,7 +147,7 @@ Include only when ABS is moulded at the reporting site; disclose grade, additive
 - Amount rule: Measured ABS granulate issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
@@ -159,7 +161,7 @@ Record purchased electricity consumed by forming, machining, moulding, cleaning 
 - Amount rule: Metered electricity attributable to the production lot, with shared use allocated by documented machine time or submeter data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_energy`
@@ -173,7 +175,7 @@ Include only when process water crosses the boundary for washing, rinsing or sol
 - Amount rule: Metered or batch-recorded make-up water supplied to included operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -187,7 +189,7 @@ Include only when sodium hydroxide is consumed in an alkaline cleaning bath; rec
 - Amount rule: Purchased solution mass multiplied by documented sodium-hydroxide mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -201,7 +203,7 @@ Include only when gaseous natural gas is burned on site for heat treatment, dryi
 - Amount rule: Metered or invoice-reconciled gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_energy`
@@ -215,7 +217,7 @@ Include only when industrial oxygen is supplied to an on-site oxygen-assisted cu
 - Amount rule: Metered cylinder or bulk-supply volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_energy`
@@ -239,7 +241,7 @@ Include only for the stainless-sheet route; record segregated offcuts and reject
 - Amount rule: Measured segregated stainless-steel scrap mass leaving the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -253,7 +255,7 @@ Include only for the aluminium route; record segregated offcuts and rejected pie
 - Amount rule: Measured segregated aluminium scrap mass leaving the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -267,7 +269,7 @@ Include only for on-site ABS moulding; keep clean regrind internally recirculate
 - Amount rule: Measured ABS runners, trimming scrap and rejected mouldings leaving the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -281,7 +283,7 @@ Include when spent bath, rinse water or other aqueous cleaning effluent leaves t
 - Amount rule: Measured discharge mass, or measured volume converted using documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -297,7 +299,7 @@ Include only the direct fossil carbon dioxide released by on-site combustion of 
 - Amount rule: Natural-gas quantity multiplied by a documented site or jurisdiction combustion factor and oxidation basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -317,7 +319,7 @@ Include only when a printed wire board is physically incorporated into the salea
 - Amount rule: Measured or supplier-declared board mass incorporated into accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronics_records`
@@ -331,7 +333,7 @@ Include electricity for soldering, programming, calibration benches and function
 - Amount rule: Submetered electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronics_records`
@@ -345,7 +347,7 @@ Include only when purchased methane is consumed as a calibration medium and cros
 - Amount rule: Supplier record or cylinder mass balance for methane consumed by the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calibration_media`
@@ -359,7 +361,7 @@ Include only when purchased carbon dioxide is consumed as a calibration medium; 
 - Amount rule: Supplier record or cylinder mass balance for carbon dioxide consumed by the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calibration_media`
@@ -391,7 +393,7 @@ Record purchased electricity for assembly tools, inspection equipment and packin
 - Amount rule: Submetered electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release`
@@ -405,7 +407,7 @@ Include only when corrugated board boxes are supplied with the factory-gate prod
 - Amount rule: Measured or purchase-record box mass assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release`
@@ -422,12 +424,14 @@ Include only when corrugated board boxes are supplied with the factory-gate prod
 
 This is the reference-product output. Record only saleable dedicated parts or accessories that satisfy the declared release criteria; keep packaging mass separate.
 
+Output measurement — Measured net mass of conforming released parts, excluding primary packaging.
+
 - Selected flow: Parts and accessories for the goods of subclasses 48263 and 48264 (UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net mass of conforming released parts, excluding primary packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net finished part output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release`
@@ -447,18 +451,20 @@ This is the reference-product output. Record only saleable dedicated parts or ac
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_materials` | `part_fabrication` | material inputs | receiving, stores issue and BOM records | material identity; grade; form; supplier; received mass; issued mass; returned mass; lot id | Reconcile calibrated scale records, stores transactions and production BOM | kg | each lot | representative production period, normally at least 12 months or all lots for shorter campaigns | each reporting site and outsourced conversion step | Sum net issued mass by atomic material flow and normalize to conforming output | purchase specification, scale calibration, BOM revision and stock reconciliation |
-| `cp_fabrication_energy` | `part_fabrication` | electricity, natural gas and industrial oxygen | meters, invoices, cylinder records and equipment logs | meter start/end; energy or gas quantity; reference conditions; equipment hours; lot id | Submeter where available; otherwise reconcile invoice totals to documented causal drivers | MJ or m3 | monthly and each lot allocation | same period as output records | each reporting site | Subtract unrelated use, allocate residual shared use by documented driver and normalize to conforming output | meter calibration, invoice reconciliation and allocation workbook |
-| `cp_cleaning_records` | `part_fabrication` | process water, sodium hydroxide and wastewater | bath make-up, chemical issue, water meter and discharge records | water quantity; solution quantity; NaOH fraction; bath changes; discharge quantity; density; treatment state | Record each bath make-up and discharge; reconcile with site water balance | kg | each bath change and monthly reconciliation | same period as output records | each reporting site | Convert solution to pure NaOH equivalent, sum make-up and discharge, normalize to conforming output | chemical certificate, meter/scale calibration and water-balance check |
-| `cp_fabrication_wastes` | `part_fabrication` | segregated material scrap | scrap-bin weights, rejection logs and shipment records | material identity; grade; gross and tare mass; internal regrind; destination; lot id | Weigh segregated outputs and exclude internal recirculation until it crosses the boundary | kg | each shipment with lot allocation | same period as output records | each reporting site | Sum net outward scrap by atomic material and normalize to conforming output | calibrated scale, rejection record and waste transfer record |
-| `cp_combustion_emissions` | `part_fabrication` | direct fossil carbon dioxide | fuel meter and emission-factor record | gas volume; reference conditions; factor; factor unit; oxidation basis; fossil fraction | Apply `calc_direct_fossil_co2` to collected natural-gas use | kg | each reporting period | same period as gas records | each reporting site with direct combustion | Calculate, sum and normalize to conforming output | factor source retained in dataset, unit check and independent recalculation |
-| `cp_electronics_records` | `electronics_calibration` | printed wire board and electricity | supplier BOM, scale, equipment log and submeter | board identity; board mass; supplier; accepted quantity; electricity; operating time; lot id | Reconcile incorporated board mass and electronics-line electricity to accepted parts | kg and MJ | each lot | same period as output records | each applicable line and site | Sum accepted incorporated board mass and attributable electricity, then normalize | supplier declaration, BOM revision, scale/meter calibration and yield reconciliation |
-| `cp_calibration_media` | `electronics_calibration` | methane and carbon-dioxide calibration gases | cylinder receipt, pressure or mass record and calibration log | gas identity; purity; cylinder start/end mass or pressure; reference conditions; vent/recovery status; lot id | Use cylinder mass balance or calibrated gas-flow measurement | kg | each cylinder change and lot | same period as calibration records | each calibration line | Subtract returned or recovered quantity, assign consumed quantity to calibrated accepted parts and normalize | supplier certificate, cylinder record, instrument calibration and leak check |
-| `cp_final_release` | `final_assembly_packing` | assembly electricity, corrugated boxes and reference product | submeter/equipment log, packaging issue, scale and release records | electricity; box mass; conforming product net mass; rejects; drawing/model; release status; lot id | Reconcile final-operation inputs with calibrated net product weights and quality release | MJ and kg | each lot | same period as all input records | each reporting site | Sum released net product mass, keep packaging separate, allocate final electricity and normalize all values | scale/meter calibration, packing specification, release certificate and mass-balance review |
+| `cp_fabrication_materials` | `part_fabrication` | material inputs | receiving, stores issue and BOM records | material identity; grade; form; supplier; received mass; issued mass; returned mass; lot id | Reconcile calibrated scale records, stores transactions and production BOM. Sum net issued mass by atomic material flow and normalize to conforming output | kg | each lot | representative production period, normally at least 12 months or all lots for shorter campaigns | each reporting site and outsourced conversion step | per 1 kg reference flow | purchase specification, scale calibration, BOM revision and stock reconciliation |
+| `cp_fabrication_energy` | `part_fabrication` | electricity, natural gas and industrial oxygen | meters, invoices, cylinder records and equipment logs | meter start/end; energy or gas quantity; reference conditions; equipment hours; lot id | Submeter where available; otherwise reconcile invoice totals to documented causal drivers. Subtract unrelated use, allocate residual shared use by documented driver and normalize to conforming output | MJ or m3 | monthly and each lot allocation | same period as output records | each reporting site | per 1 kg reference flow | meter calibration, invoice reconciliation and allocation workbook |
+| `cp_cleaning_records` | `part_fabrication` | process water, sodium hydroxide and wastewater | bath make-up, chemical issue, water meter and discharge records | water quantity; solution quantity; NaOH fraction; bath changes; discharge quantity; density; treatment state | Record each bath make-up and discharge; reconcile with site water balance. Convert solution to pure NaOH equivalent, sum make-up and discharge, normalize to conforming output | kg | each bath change and monthly reconciliation | same period as output records | each reporting site | per 1 kg reference flow | chemical certificate, meter/scale calibration and water-balance check |
+| `cp_fabrication_wastes` | `part_fabrication` | segregated material scrap | scrap-bin weights, rejection logs and shipment records | material identity; grade; gross and tare mass; internal regrind; destination; lot id | Weigh segregated outputs and exclude internal recirculation until it crosses the boundary. Sum net outward scrap by atomic material and normalize to conforming output | kg | each shipment with lot allocation | same period as output records | each reporting site | per 1 kg reference flow | calibrated scale, rejection record and waste transfer record |
+| `cp_combustion_emissions` | `part_fabrication` | direct fossil carbon dioxide | fuel meter and emission-factor record | gas volume; reference conditions; factor; factor unit; oxidation basis; fossil fraction | Apply `calc_direct_fossil_co2` to collected natural-gas use. Calculate, sum and normalize to conforming output | kg | each reporting period | same period as gas records | each reporting site with direct combustion | per 1 kg reference flow | factor source retained in dataset, unit check and independent recalculation |
+| `cp_electronics_records` | `electronics_calibration` | printed wire board and electricity | supplier BOM, scale, equipment log and submeter | board identity; board mass; supplier; accepted quantity; electricity; operating time; lot id | Reconcile incorporated board mass and electronics-line electricity to accepted parts. Sum accepted incorporated board mass and attributable electricity, then normalize | kg and MJ | each lot | same period as output records | each applicable line and site | per 1 kg reference flow | supplier declaration, BOM revision, scale/meter calibration and yield reconciliation |
+| `cp_calibration_media` | `electronics_calibration` | methane and carbon-dioxide calibration gases | cylinder receipt, pressure or mass record and calibration log | gas identity; purity; cylinder start/end mass or pressure; reference conditions; vent/recovery status; lot id | Use cylinder mass balance or calibrated gas-flow measurement. Subtract returned or recovered quantity, assign consumed quantity to calibrated accepted parts and normalize | kg | each cylinder change and lot | same period as calibration records | each calibration line | per 1 kg reference flow | supplier certificate, cylinder record, instrument calibration and leak check |
+| `cp_final_release` | `final_assembly_packing` | assembly electricity, corrugated boxes and reference product | submeter/equipment log, packaging issue, scale and release records | electricity; box mass; conforming product net mass; rejects; drawing/model; release status; lot id | Reconcile final-operation inputs with calibrated net product weights and quality release. Sum released net product mass, keep packaging separate, allocate final electricity and normalize all values | MJ and kg | each lot | same period as all input records | each reporting site | per 1 kg reference flow | scale/meter calibration, packing specification, release certificate and mass-balance review |
 
 ### Calculation Rules
 

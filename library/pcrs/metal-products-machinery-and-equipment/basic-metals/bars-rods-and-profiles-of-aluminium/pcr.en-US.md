@@ -37,7 +37,7 @@ The semantic boundary is a semi-finished aluminium product defined by its elonga
 | How much | 1 m3 net solid-metal volume of saleable product |
 | How well | Conforms to the declared alloy designation, dimensional tolerance, temper, surface condition, and acceptance specification |
 | How long or cycle | One production lot through the extrusion and thermal-finishing route; no use-stage duration is assigned |
-| reference_flow_link | The reference flow is the net solid-metal volume of conforming product after cropping, cutting, rejection, and process-scrap separation, determined from accepted cross-section and length or from net mass and verified alloy density |
+| reference_flow_link | `aluminium_bars_rods_profiles` |
 
 | Field | Value |
 | --- | --- |
@@ -49,6 +49,8 @@ The semantic boundary is a semi-finished aluminium product defined by its elonga
 | Required qualifiers | product form (bar, rod, or profile); alloy designation; primary and recycled content basis of the billet; nominal cross-section and dimensions; solid-metal volume method; verified alloy density and mass equivalent; temper and heat-treatment state; cooling or quenching route; surface condition; production geography; technology and press class; reporting period; whether any excluded finishing operation is separately reported |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the net solid-metal volume of conforming product after cropping, cutting, rejection, and process-scrap separation, determined from accepted cross-section and length or from net mass and verified alloy density
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +101,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the mass of homogenized billet crossing the plant gate into the extrusion route, including billet pieces later cropped or rejected.
 
+Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: Homogenized aluminum ingot `5f84bf23-8a6f-4816-98ec-cb358579250f`
 - Flow property / unit: Mass / kg
 - Amount rule: measured received billet mass assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aluminium_billet_receipts`
@@ -114,12 +118,14 @@ Record the mass of homogenized billet crossing the plant gate into the extrusion
 
 Record electricity imported across the site boundary for billet heating, press drives, cooling, handling, straightening, cutting, age-hardening equipment, and allocated auxiliaries.
 
+Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered imported electricity assigned to the production lot and converted according to `electricity_energy`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -129,12 +135,14 @@ Record electricity imported across the site boundary for billet heating, press d
 
 Record purchased natural gas only when it crosses the foreground boundary for direct-fired billet or age-hardening furnaces; otherwise report the row as not applicable in the produced dataset.
 
+Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: reference-condition-corrected supplier or meter volume assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas_meter`
@@ -144,12 +152,14 @@ Record purchased natural gas only when it crosses the foreground boundary for di
 
 Record make-up or once-through water that crosses the process boundary for quenching or direct cooling. Do not count closed-loop recirculation as repeated input.
 
+Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up and once-through water assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water_meter`
@@ -171,12 +181,14 @@ No elementary flow is an input to the declared foreground process.
 
 Record only conforming mill-finished product released for sale. The selected state-100 reference flow is the representative aluminium extrusion profile within CPC 41532; product-form qualifiers extend the PCR boundary to bars and rods without changing this reference identity.
 
+Output measurement — exactly 1 m3 net solid-metal volume of saleable reference product after normalization. Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: Section bar extrusion, aluminium `779eeee0-048a-4559-aa19-cf246c835580`
 - Flow property / unit: Volume / m3
-- Amount rule: exactly 1 m3 net solid-metal volume of saleable reference product after normalization
+- Amount rule: 1 m3
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `unsd-cpc-3-0-structure-2025`
@@ -187,12 +199,14 @@ Record only conforming mill-finished product released for sale. The selected sta
 
 Record aluminium billet ends, extrusion discard, cutting and trimming scrap, and rejected lengths that leave the process for internal or external recovery. Keep contaminated scrap separately described in dataset metadata.
 
+Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass assigned to the production lot before any recycling credit or substitution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aluminium_scrap_mass`
@@ -204,12 +218,14 @@ Record aluminium billet ends, extrusion discard, cutting and trimming scrap, and
 
 Record direct fossil carbon dioxide emitted at the foreground site from combustion of natural gas included in this process. Do not add upstream electricity emissions here.
 
+Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-specific monitored value or documented fuel-carbon mass balance assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -219,12 +235,14 @@ Record direct fossil carbon dioxide emitted at the foreground site from combusti
 
 Record nitrogen oxides from foreground fuel combustion as the facility reports them, including the declared NOx-as-NO2 convention. Keep the UUID unresolved because the audited candidates were nitrous oxide rather than nitrogen oxides.
 
+Source basis — per 1 m3 net solid-volume reference product.
+
 - Selected flow: nitrogen oxides
 - Flow property / unit: Mass / kg
 - Amount rule: site-specific stack-monitoring or permit-report mass assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 net solid-volume reference product
+- Normalization basis: per 1 m3 reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -242,17 +260,19 @@ No external numerical ranges are prescribed. Each important flow remains a foreg
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 m3, use the attributable total divided by the corresponding qualifying output in m3. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_aluminium_billet_receipts` | `aluminium_extrusion_and_thermal_finishing` | homogenized aluminium ingot input | receiving scale, ERP receipt, and lot genealogy | timestamp; supplier; billet lot; alloy; dimensions; gross mass; tare mass; recycled-content basis | reconcile calibrated receiving-scale records to ERP issues and press lot | kg | each receipt and production lot | full reporting period | all billet entering the declared process | sum net billet mass assigned to conforming and rejected lot output; prevent double counting of internal returns | scale calibration; receipt; ERP reconciliation; lot trace |
-| `cp_electricity_meter` | `aluminium_extrusion_and_thermal_finishing` | purchased electricity input | revenue meter and submeters | opening reading; closing reading; interval use; unit; meter id; press/furnace assignment; loss boundary | reconcile site imports to equipment submeters and allocate residual auxiliaries causally | kWh and MJ | interval data aggregated by lot, at least monthly reconciliation | full reporting period | all equipment inside the declared process | subtract exports, convert kWh to MJ, assign by measured interval or documented equipment load and time, normalize by net solid product volume | meter calibration; utility invoice; submeter reconciliation; allocation worksheet |
-| `cp_natural_gas_meter` | `aluminium_extrusion_and_thermal_finishing` | gaseous natural gas input | supplier invoice and furnace meter | volume; reference temperature; reference pressure; meter id; furnace; operating interval; lot assignment | reconcile supplier volume to furnace meters | m3 | interval data aggregated by lot, at least monthly reconciliation | full reporting period | direct-fired equipment inside the declared process | correct to declared reference conditions, subtract out-of-boundary uses, allocate by measured furnace interval, normalize by net solid product volume | meter calibration; supplier statement; furnace log; reconciliation |
-| `cp_process_water_meter` | `aluminium_extrusion_and_thermal_finishing` | direct process water input | make-up or once-through water meter | opening reading; closing reading; source; destination; recirculation status; discharge linkage; lot assignment | meter boundary-crossing make-up and once-through water; exclude internal recirculation | kg or m3 | interval data aggregated by lot, at least monthly reconciliation | full reporting period | quench and direct-cooling systems inside the declared process | convert volume with documented density when needed, subtract non-process uses, normalize by net solid product volume | meter calibration; water balance; density basis; maintenance record |
+| `cp_aluminium_billet_receipts` | `aluminium_extrusion_and_thermal_finishing` | homogenized aluminium ingot input | receiving scale, ERP receipt, and lot genealogy | timestamp; supplier; billet lot; alloy; dimensions; gross mass; tare mass; recycled-content basis | reconcile calibrated receiving-scale records to ERP issues and press lot. sum net billet mass assigned to conforming and rejected lot output; prevent double counting of internal returns | kg | each receipt and production lot | full reporting period | all billet entering the declared process | per 1 m3 reference flow | scale calibration; receipt; ERP reconciliation; lot trace |
+| `cp_electricity_meter` | `aluminium_extrusion_and_thermal_finishing` | purchased electricity input | revenue meter and submeters | opening reading; closing reading; interval use; unit; meter id; press/furnace assignment; loss boundary | reconcile site imports to equipment submeters and allocate residual auxiliaries causally. subtract exports, convert kWh to MJ, assign by measured interval or documented equipment load and time, normalize by net solid product volume | kWh and MJ | interval data aggregated by lot, at least monthly reconciliation | full reporting period | all equipment inside the declared process | per 1 m3 reference flow | meter calibration; utility invoice; submeter reconciliation; allocation worksheet |
+| `cp_natural_gas_meter` | `aluminium_extrusion_and_thermal_finishing` | gaseous natural gas input | supplier invoice and furnace meter | volume; reference temperature; reference pressure; meter id; furnace; operating interval; lot assignment | reconcile supplier volume to furnace meters. correct to declared reference conditions, subtract out-of-boundary uses, allocate by measured furnace interval, normalize by net solid product volume | m3 | interval data aggregated by lot, at least monthly reconciliation | full reporting period | direct-fired equipment inside the declared process | per 1 m3 reference flow | meter calibration; supplier statement; furnace log; reconciliation |
+| `cp_process_water_meter` | `aluminium_extrusion_and_thermal_finishing` | direct process water input | make-up or once-through water meter | opening reading; closing reading; source; destination; recirculation status; discharge linkage; lot assignment | meter boundary-crossing make-up and once-through water; exclude internal recirculation. convert volume with documented density when needed, subtract non-process uses, normalize by net solid product volume | kg or m3 | interval data aggregated by lot, at least monthly reconciliation | full reporting period | quench and direct-cooling systems inside the declared process | per 1 m3 reference flow | meter calibration; water balance; density basis; maintenance record |
 | `cp_product_mass` | `aluminium_extrusion_and_thermal_finishing` | net saleable product output | final scale, geometry record, dispatch record, and quality release | lot; alloy; form; accepted cross-section; length; density; solid volume; gross mass; tare; rejected mass; release status | determine solid-metal volume from accepted geometry or verified net mass and alloy density, then reconcile to dispatch and quality records | m3 and kg | each lot | full reporting period | all conforming output inside the declared process | sum net released solid-metal volume only; exclude voids, packaging, attachments, and rejected material | scale and dimensional-equipment calibration; density basis; release certificate; dispatch reconciliation; dimensional and temper inspection |
-| `cp_aluminium_scrap_mass` | `aluminium_extrusion_and_thermal_finishing` | aluminium process scrap output | scrap scale and container movement record | lot; scrap type; alloy; contamination state; gross mass; tare; destination; internal return flag | weigh each scrap movement and reconcile to billet/product mass balance | kg | each movement and production lot | full reporting period | all process scrap generated inside the declared process | sum net scrap by state and destination; identify internal returns; normalize by net solid product volume | scale calibration; movement ticket; destination receipt; mass-balance reconciliation |
-| `cp_direct_air_emissions` | `aluminium_extrusion_and_thermal_finishing` | direct fossil carbon dioxide and nitrogen oxides outputs | stack monitoring, permit report, and fuel-carbon calculation records | pollutant; concentration; gas flow; operating time; fuel volume; fuel composition; oxidation factor; NOx reporting convention; stack; lot assignment | use calibrated continuous or periodic monitoring where available; otherwise use a documented facility fuel-carbon balance for fossil CO2 | kg | monitoring interval or permit frequency with monthly lot reconciliation | full reporting period | direct-fired equipment inside the declared process | subtract non-process sources, aggregate pollutant mass by stack and lot, normalize by net solid product volume; never include upstream electricity emissions | analyzer calibration; laboratory certificate; permit report; fuel analysis; calculation worksheet |
+| `cp_aluminium_scrap_mass` | `aluminium_extrusion_and_thermal_finishing` | aluminium process scrap output | scrap scale and container movement record | lot; scrap type; alloy; contamination state; gross mass; tare; destination; internal return flag | weigh each scrap movement and reconcile to billet/product mass balance. sum net scrap by state and destination; identify internal returns; normalize by net solid product volume | kg | each movement and production lot | full reporting period | all process scrap generated inside the declared process | per 1 m3 reference flow | scale calibration; movement ticket; destination receipt; mass-balance reconciliation |
+| `cp_direct_air_emissions` | `aluminium_extrusion_and_thermal_finishing` | direct fossil carbon dioxide and nitrogen oxides outputs | stack monitoring, permit report, and fuel-carbon calculation records | pollutant; concentration; gas flow; operating time; fuel volume; fuel composition; oxidation factor; NOx reporting convention; stack; lot assignment | use calibrated continuous or periodic monitoring where available; otherwise use a documented facility fuel-carbon balance for fossil CO2. subtract non-process sources, aggregate pollutant mass by stack and lot, normalize by net solid product volume; never include upstream electricity emissions | kg | monitoring interval or permit frequency with monthly lot reconciliation | full reporting period | direct-fired equipment inside the declared process | per 1 m3 reference flow | analyzer calibration; laboratory certificate; permit report; fuel analysis; calculation worksheet |
 
 ### Calculation Rules
 

@@ -39,11 +39,11 @@ sync_with: pcr.en-US.md
 | How much | 代表性 1.5 L 单次使用 PET 瓶装水产品中 1 kg 水净含量，不包括任何包装皮重 |
 | How well | 符合适用的化学、微生物、放射性和感官要求；声明水源类型、处理链、含气状态和包装配置；包装密封且适销 |
 | How long or cycle | 已声明生产批次的一次工厂出厂交付；不主张储存寿命或使用阶段服务 |
-| reference_flow_link | 以下参考数量按瓶装水净质量实现功能单位；包装数量作为单独清单投入归一化至该输出 |
+| reference_flow_link | `bottled_water_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 瓶装水净含量 |
+| 参考数量 | 1 |
 | 参考产品流 | 在瓶装厂出厂的一瓶 1.5 L 单次使用 PET 瓶装静态预制饮用水，未加甜味剂或调味剂 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 水身份：预制/按来源定义/泉水/天然矿泉水；水源名称和位置；供水类型；静态/含气状态；每个处理步骤；每种添加物；瓶标称容积；瓶材及再生含量；瓶盖材料；标签材料；纸箱与膜配置；包装皮重；可重复使用或单次使用状态；场址；地理范围；报告期；生产批次覆盖；质量放行规范 |
 
 产品流 UUID 仍未解决。特意保留此单数且具体的可读产品身份；不得替换为通用饮料、自来水、仅限天然矿泉水、调味水或仅包装 UUID。Tiangong 直接读取已核验公开的质量流属性 `93a60a56-a3c8-11da-a746-0800200b9a66` 和质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`，两者均为版本 03.00.003、状态码 100；参考单位为 kg。
+
+产品及交付条件　以下参考数量按瓶装水净质量实现功能单位；包装数量作为单独清单投入归一化至该输出
+
+计量口径　1 kg 瓶装水净含量
 
 ## 4. 计量与单位规则
 
@@ -113,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过水源和接收质量控制后的经校准进水表接收量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_water`
@@ -131,13 +135,15 @@ sync_with: pcr.en-US.md
 
 已接收原水作为一个计量中间流转入处理，或在法律和技术上有依据时直接转入灌装。
 
+原始记录基准　每 kg 已接收原水转移量。
+
 - 选定流：转入瓶装水生产的已接收原水
 - 流属性/单位：质量 / kg
 - 数量规则：匹配进水表与转移表，或采用罐体质量平衡量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已接收原水转移量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_water`
 - 来源：`fao-who-cxc-48-2001`
@@ -156,13 +162,15 @@ sync_with: pcr.en-US.md
 
 该流是进入已声明处理链的计量原水中间流。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：转入瓶装水生产的已接收原水
 - 流属性/单位：质量 / kg
 - 数量规则：与原水转移记录匹配的处理进料表计量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -171,13 +179,15 @@ sync_with: pcr.en-US.md
 
 电力驱动实际运行的泵送、过滤、紫外、臭氧发生、反渗透和控制设备。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：供应瓶装水处理设备的电网电力
 - 流属性/单位：能量 / kWh
 - 数量规则：分表计量，或由匹配总表形成有文件依据的工程分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_treatment`
 - 来源：`us-epa-awg-lca-2019`; `garfi-et-al-2016`
@@ -186,13 +196,15 @@ sync_with: pcr.en-US.md
 
 仅在已声明预制水处理路线实际加注时记录次氯酸钠。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：水处理用次氯酸钠溶液
 - 流属性/单位：质量 / kg
 - 数量规则：由批次加药和浓度记录得到实际使用溶液质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -201,13 +213,15 @@ sync_with: pcr.en-US.md
 
 供应给水的臭氧是独立条件交换，不与氯或紫外处理合并。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：供应瓶装水处理的臭氧
 - 流属性/单位：质量 / kg
 - 数量规则：臭氧发生器输出，或由经验证浓度与处理水流量计算的投加量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`; `us-epa-awg-lca-2019`
@@ -216,13 +230,15 @@ sync_with: pcr.en-US.md
 
 实际处理链更换或补充颗粒活性炭时单独记录。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：饮用水处理用颗粒活性炭
 - 流属性/单位：质量 / kg
 - 数量规则：按两次更换间匹配的处理水量摊分领用质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -231,13 +247,15 @@ sync_with: pcr.en-US.md
 
 仅当六偏磷酸钠是实际反渗透阻垢剂时记录；其他配方须另设原子卡片。
 
+原始记录基准　每 kg 反渗透产水。
+
 - 选定流：反渗透阻垢用六偏磷酸钠
 - 流属性/单位：质量 / kg
 - 数量规则：由溶液领用、有效浓度和加药记录计算实际使用质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 反渗透产水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -246,13 +264,15 @@ sync_with: pcr.en-US.md
 
 仅在用于 pH 调节或分配至本过程的膜清洗时记录处理级氢氧化钠。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：瓶装水处理用氢氧化钠溶液
 - 流属性/单位：质量 / kg
 - 数量规则：由领用和加药记录得到实际使用溶液质量，并保留有效浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -261,13 +281,15 @@ sync_with: pcr.en-US.md
 
 盐酸用于处理 pH 调节或分配至本过程的膜维护时作为独立条件交换。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：瓶装水处理用盐酸溶液
 - 流属性/单位：质量 / kg
 - 数量规则：由领用和加药记录得到实际使用溶液质量，并保留有效浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -276,13 +298,15 @@ sync_with: pcr.en-US.md
 
 未留在瓶装产品中的反洗、冲洗或补充水须与原料水和清洗水分开计量。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：瓶装水处理用工艺水
 - 流属性/单位：体积 / m3
 - 数量规则：专用水表或经验证的循环体积计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -299,13 +323,15 @@ sync_with: pcr.en-US.md
 
 可放行静态水是供应碳酸化或灌装的计量中间流。
 
+原始记录基准　每 kg 处理后静态水输出。
+
 - 选定流：用于瓶装的处理后静态饮用水
 - 流属性/单位：质量 / kg
 - 数量规则：符合已声明放行规范的经校准转移表计量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 处理后静态水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxs-227-2001`; `who-gdwq-2026`
@@ -316,13 +342,15 @@ sync_with: pcr.en-US.md
 
 过滤器反洗水、反渗透浓水及其他处理废水仅在进入同一计量合并处理流时汇总。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：瓶装水处理合并废水
 - 流属性/单位：体积 / m3
 - 数量规则：合并处理废水总管计量，或采用经验证的水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -331,13 +359,15 @@ sync_with: pcr.en-US.md
 
 处理链产生的沉淀或脱水固体作为单独称量废物离开。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：瓶装水处理产生的脱水污泥
 - 流属性/单位：质量 / kg
 - 数量规则：称量湿质量并保留干固体比例。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -346,13 +376,15 @@ sync_with: pcr.en-US.md
 
 每个废过滤滤芯按质量记录，不与污泥或废活性炭合并。
 
+原始记录基准　每 kg 处理水输出。
+
 - 选定流：废饮用水过滤滤芯
 - 流属性/单位：质量 / kg
 - 数量规则：按匹配处理水量摊分称量的废滤芯质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_treatment`
 - 来源：`fao-who-cxc-48-2001`
@@ -368,13 +400,15 @@ sync_with: pcr.en-US.md
 
 处理水仅在已声明含气路线进入本过程。
 
+原始记录基准　每 kg 含气水输出。
+
 - 选定流：用于瓶装的处理后静态饮用水
 - 流属性/单位：质量 / kg
 - 数量规则：经校准的碳酸化进料表计量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 含气水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carbonation`
 - 来源：`fao-who-cxs-227-2001`
@@ -383,13 +417,15 @@ sync_with: pcr.en-US.md
 
 加注水中的外购或回收食品级二氧化碳是独立产品交换。
 
+原始记录基准　每 kg 含气水输出。
+
 - 选定流：瓶装水碳酸化用食品级二氧化碳
 - 流属性/单位：质量 / kg
 - 数量规则：供应商质量平衡或经校准质量流量计的加注量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 含气水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carbonation`
 - 来源：`fao-who-cxs-227-2001`; `eu-2009-54-ec`
@@ -398,13 +434,15 @@ sync_with: pcr.en-US.md
 
 冷却、泵送和加注用电与灌装线用电分开记录。
 
+原始记录基准　每 kg 含气水输出。
+
 - 选定流：供应瓶装水碳酸化设备的电网电力
 - 流属性/单位：能量 / kWh
 - 数量规则：分表计量，或由匹配公用工程总表形成有文件依据的分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含气水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carbonation`
 - 来源：`fao-who-cxc-48-2001`
@@ -421,13 +459,15 @@ sync_with: pcr.en-US.md
 
 含气水作为计量中间流转入灌装，不与静态水合并。
 
+原始记录基准　每 kg 含气水输出。
+
 - 选定流：用于瓶装的含气饮用水
 - 流属性/单位：质量 / kg
 - 数量规则：符合已声明二氧化碳规范的经校准转移表计量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 含气水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carbonation`
 - 来源：`fao-who-cxs-227-2001`
@@ -440,13 +480,15 @@ sync_with: pcr.en-US.md
 
 未保留在产品中的二氧化碳作为一种直接空气排放报告，并披露其来源。
 
+原始记录基准　每 kg 含气水输出。
+
 - 选定流：瓶装水碳酸化过程排入空气的二氧化碳
 - 流属性/单位：质量 / kg
 - 数量规则：同一期间二氧化碳投入减去产品保留量和单独回收量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 含气水输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_carbonation`
 - 来源：`fao-who-cxs-227-2001`
@@ -466,7 +508,7 @@ sync_with: pcr.en-US.md
 - 数量规则：静态水批次经校准的灌装机入口表计量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -481,7 +523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：含气水批次经校准的灌装机入口表计量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -496,7 +538,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用瓶坯件数乘以批次特定平均瓶坯质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -511,7 +553,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用瓶盖件数乘以批次特定平均瓶盖质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -526,7 +568,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用标签件数乘以批次特定平均干标签质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -541,7 +583,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸箱领用件数乘以批次特定平均干纸箱质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -556,7 +598,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至合格包装的薄膜领用或卷材质量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -571,7 +613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或由匹配场址总表形成有文件依据的分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -586,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表标准体积，或声明标准状态的压缩机工程分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -604,12 +646,14 @@ sync_with: pcr.en-US.md
 
 该单数参考产品以水净质量计量，并以密封 1.5 L PET 瓶出厂。
 
+产出计量　通过质量和包装检查后放行的合格水净质量。
+
 - 选定流：在瓶装厂出厂的一瓶 1.5 L 单次使用 PET 瓶装静态预制饮用水，未加甜味剂或调味剂
 - 流属性/单位：质量 / kg
-- 数量规则：通过质量和包装检查后放行的合格水净质量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -626,7 +670,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由拒收件数和核验灌装质量计算拒收单元内水净质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -641,7 +685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离线 PET 废料，扣除有文件记录的过程内回用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -656,7 +700,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量，或由瓶盖废料件数换算质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -671,7 +715,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量标签废料，或拒收标签件数乘以平均干标签质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -686,7 +730,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开装箱线的干纸箱废料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -701,7 +745,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开装箱线的薄膜废料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_packaging`
@@ -716,7 +760,7 @@ sync_with: pcr.en-US.md
 - 数量规则：灌装区专用排水表或经验证的水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_packaging`
@@ -739,7 +783,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清洗总管水表或归属于报告期的经验证循环体积合计。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -749,12 +793,14 @@ sync_with: pcr.en-US.md
 
 CIP 或洗瓶使用的氢氧化钠与酸和消毒剂分开记录。
 
+原始记录基准　归属于已声明输出的每个清洗批次。
+
 - 选定流：瓶装水设备清洗用氢氧化钠溶液
 - 流属性/单位：质量 / kg
 - 数量规则：由领用、浓度和循环记录计算实际使用溶液质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：归属于已声明输出的每个清洗批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -764,12 +810,14 @@ CIP 或洗瓶使用的氢氧化钠与酸和消毒剂分开记录。
 
 批准清洗方案含过氧乙酸时，将其作为独立消毒化学品。
 
+原始记录基准　归属于已声明输出的每个清洗批次。
+
 - 选定流：瓶装水设备消毒用过氧乙酸溶液
 - 流属性/单位：质量 / kg
 - 数量规则：由领用、浓度和循环记录计算实际使用溶液质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：归属于已声明输出的每个清洗批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -779,12 +827,14 @@ CIP 或洗瓶使用的氢氧化钠与酸和消毒剂分开记录。
 
 泵、洗瓶机和消毒系统用电与生产线用电分开。
 
+原始记录基准　归属于已声明输出的每个清洗批次。
+
 - 选定流：供应瓶装水清洗消毒设备的电网电力
 - 流属性/单位：能量 / kWh
 - 数量规则：分表计量，或由设备功率和循环时间形成有文件依据的分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：归属于已声明输出的每个清洗批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -794,12 +844,14 @@ CIP 或洗瓶使用的氢氧化钠与酸和消毒剂分开记录。
 
 输送到清洗设备的外购蒸汽是一项热产品交换，不与燃料合并。
 
+原始记录基准　归属于已声明输出的每个清洗批次。
+
 - 选定流：瓶装水设备清洗用外购饱和蒸汽
 - 流属性/单位：质量 / kg
 - 数量规则：计量输送蒸汽，并保留压力和冷凝水处理信息。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：归属于已声明输出的每个清洗批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -809,12 +861,14 @@ CIP 或洗瓶使用的氢氧化钠与酸和消毒剂分开记录。
 
 仅在场内燃烧供清洗热量时纳入天然气，不与 LPG 或柴油合并。
 
+原始记录基准　归属于已声明输出的每个清洗批次。
+
 - 选定流：瓶装水清洗供热燃烧的天然气
 - 流属性/单位：能量 / MJ
 - 数量规则：按有文件依据的锅炉效率将燃气表量分配至清洗供热。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：归属于已声明输出的每个清洗批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -824,12 +878,14 @@ CIP 或洗瓶使用的氢氧化钠与酸和消毒剂分开记录。
 
 LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
+原始记录基准　归属于已声明输出的每个清洗批次。
+
 - 选定流：瓶装水清洗供热燃烧的液化石油气
 - 流属性/单位：质量 / kg
 - 数量规则：按有文件依据的锅炉效率将储罐或发票质量分配至清洗供热。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：归属于已声明输出的每个清洗批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -839,12 +895,14 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 柴油仅在实际用于清洗供热时记录，不与其他燃料合并。
 
+原始记录基准　归属于已声明输出的每个清洗批次。
+
 - 选定流：瓶装水清洗供热燃烧的柴油
 - 流属性/单位：质量 / kg
 - 数量规则：按有文件依据的锅炉效率将储罐或发票质量分配至清洗供热。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：归属于已声明输出的每个清洗批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -869,7 +927,7 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 - 数量规则：清洗排水表或经验证的循环水量平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -884,7 +942,7 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 - 数量规则：称量或罐量计量送外的浓缩溶液。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格瓶装水净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -896,12 +954,14 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 场内燃料燃烧产生的化石二氧化碳与氮氧化物分开报告。
 
+原始记录基准　归属于清洗供热的每项燃料清单。
+
 - 选定流：瓶装水清洗供热排入空气的化石二氧化碳
 - 流属性/单位：质量 / kg
 - 数量规则：由匹配的天然气、LPG 或柴油记录进行燃料特定碳平衡，排除生物碳。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：归属于清洗供热的每项燃料清单
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -911,12 +971,14 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 场内燃料燃烧产生的氮氧化物作为一种物质特定空气排放报告。
 
+原始记录基准　归属于清洗供热的每项燃料清单。
+
 - 选定流：瓶装水清洗供热排入空气的氮氧化物
 - 流属性/单位：质量 / kg
 - 数量规则：烟气实测，或将披露的燃料和设备特定因子用于匹配燃料用量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：归属于清洗供热的每项燃料清单
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -932,13 +994,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 计量的处理、灌装和清洗废水进入场内处理，同时保留其源流记录。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：瓶装水厂合并工艺废水
 - 流属性/单位：体积 / m3
 - 数量规则：进水流量计与三类产废水流核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：`fao-who-cxc-48-2001`
@@ -947,13 +1011,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 泵送、曝气、加药和脱水用电与生产用电分开。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：供应瓶装水废水处理的电网电力
 - 流属性/单位：能量 / kWh
 - 数量规则：分表计量或有文件依据的设备分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -962,13 +1028,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 仅在实际废水处理路线加注时记录三氯化铁。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：瓶装水废水处理用三氯化铁溶液
 - 流属性/单位：质量 / kg
 - 数量规则：由领用、浓度和加药记录计算实际使用溶液质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -985,13 +1053,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 处理后出水在回用、转入下水道或排放前于处理出口计量。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：处理后的瓶装水厂出水
 - 流属性/单位：体积 / m3
 - 数量规则：按去向记录经校准出水流量计量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1002,13 +1072,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 场内废水处理污泥与原水处理污泥分开称量。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：瓶装水厂废水处理产生的脱水污泥
 - 流属性/单位：质量 / kg
 - 数量规则：称量湿质量，并保留干固体比例和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1017,13 +1089,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 废水中去除的粗固体作为独立废物流记录。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：瓶装水厂废水处理产生的筛渣
 - 流属性/单位：质量 / kg
 - 数量规则：称量筛渣并保留含水基准和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1034,13 +1108,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 处理后排放 COD 与 BOD 和悬浮物分开报告。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：处理后出水中排入水体的化学需氧量
 - 流属性/单位：质量 / kg
 - 数量规则：流量加权 COD 浓度乘以匹配出水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1049,13 +1125,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 处理后排放 BOD 是独立计量水排放。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：处理后出水中排入水体的生化需氧量
 - 流属性/单位：质量 / kg
 - 数量规则：流量加权 BOD 浓度乘以匹配出水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1064,13 +1142,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 处理后总悬浮固体与需氧量指标分开报告。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：处理后出水中排入水体的总悬浮固体
 - 流属性/单位：质量 / kg
 - 数量规则：流量加权 TSS 浓度乘以匹配出水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1079,13 +1159,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 处理后出水总氮是一种物质特定直接排放。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：处理后出水中排入水体的总氮
 - 流属性/单位：质量 / kg
 - 数量规则：流量加权总氮浓度乘以匹配出水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1094,13 +1176,15 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 处理后出水总磷不与氮或悬浮物合并。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：处理后出水中排入水体的总磷
 - 流属性/单位：质量 / kg
 - 数量规则：流量加权总磷浓度乘以匹配出水体积。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
 - 来源：
@@ -1122,12 +1206,12 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_water` | `raw_water_receipt` | 原水接收与转移 | 计量表、罐体、水源批准和质量放行记录 | 水源身份；法定水类型；期初/期末表数；罐液位；接收和拒收体积；检测结果；转移量 | 校准进水和转移表，与罐体变化和放行状态核对 | kg；m3 | 每批或每日，按月核对 | 至少连续 12 个代表性月份或完整生产期 | 范围内每个水源和瓶装场址 | 汇总水源特定接收量；拒收水和未解释差额分开 | 计量校准；水源许可；实验室放行记录；平衡核对 |
-| `cp_water_treatment` | `water_treatment` | 处理投入、输出和残余物 | 分表、加药、批次、更换和排放记录 | 进/出水；电力；每种化学品名称、浓度和剂量；工艺水；废水；污泥；滤芯件数和质量 | 直接计量和领用记录；仅由采集字段计算有效或摊销质量 | kg；m3；kWh | 每批或每日；更换按事件 | 与参考生产同期间 | 每条处理链 | 保留路线合计，按放行处理水归一化并核对水量 | 校准；化学品证书；批记录；维护更换日志；实验室放行结果 |
-| `cp_carbonation` | `carbonation` | 碳酸化投入、产品和损失 | 水和 CO2 质量流量、电力和产品检测记录 | 水进料；CO2 投入；电力；产品 CO2；回收和排放 CO2 | 校准质量流量和匹配产品检测 | kg；kWh | 每批，按月汇总 | 与含气水生产同期间 | 每条碳酸化线 | 按批次做碳平衡；不得混合静态和含气生产 | 计量校准；气体证书；产品放行检测；平衡核对 |
-| `cp_filling_packaging` | `filling_packaging` | 灌装、包装和线损 | 灌装表、产量件数、包装领用、抽样质量、电力、压缩空气和拒收记录 | 水进料；合格和拒收件；净灌装量；瓶坯、瓶盖、标签、纸箱和膜领用；组件质量；各包装废料；电力；压缩空气；废水 | 校准灌装和公用工程表、ERP 领用、件数和代表性称量 | kg；件；kWh；Nm3；m3 | 每批或班次，按月汇总 | 至少 12 个代表性月份或完整生产期 | 每种包装规格和灌装线 | 以合格水净量为分母；每个组件和废物流保持分开 | 检重验证；秤和表校准；材料核对；拒收日志；包装规范 |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | 清洗水、化学品、能源、燃料和排水 | CIP/洗瓶循环、公用工程、化学品领用、燃料和排水记录 | 清洗水；NaOH；过氧乙酸；电力；蒸汽；天然气；LPG；柴油；废水；废浓缩液；循环和生产线 | 自动循环日志和计量；领用记录；由采集量计算有效质量和燃料排放 | m3；kg；kWh；MJ | 每次清洗循环，按月汇总 | 与生产同期间 | 范围内每条线、罐体、灌装机和可重复容器洗瓶机 | 专用循环直接归属，共享循环按有文件依据的因果驱动因素分配 | 批准消毒方案；浓度验证；计量校准；燃料发票；排放记录 |
-| `cp_wastewater` | `wastewater_handling` | 进水、处理投入、出水、污泥和排放 | 流量、实验室、化学品领用、电力、污泥和去向记录 | 源流和进水体积；电力；三氯化铁；出水体积；污泥；筛渣；COD；BOD；TSS；总氮；总磷 | 校准流量计、代表性混合采样、实验室分析、秤和领用记录 | m3；kg；kWh；mg/L | 连续流量；按许可或风险频率采样；按月平衡 | 与生产同期间 | 每个处理设施和排放去向 | 匹配浓度与流量期间，分别计算各负荷并核对进水/出水/残余物 | 采样方案；实验室 QA/QC；表秤校准；样品流转；排放合规记录 |
+| `cp_raw_water` | `raw_water_receipt` | 原水接收与转移 | 计量表、罐体、水源批准和质量放行记录 | 水源身份；法定水类型；期初/期末表数；罐液位；接收和拒收体积；检测结果；转移量 | 校准进水和转移表，与罐体变化和放行状态核对。汇总水源特定接收量；拒收水和未解释差额分开 | kg；m3 | 每批或每日，按月核对 | 至少连续 12 个代表性月份或完整生产期 | 范围内每个水源和瓶装场址 | 每 1 kg 参考流 | 计量校准；水源许可；实验室放行记录；平衡核对 |
+| `cp_water_treatment` | `water_treatment` | 处理投入、输出和残余物 | 分表、加药、批次、更换和排放记录 | 进/出水；电力；每种化学品名称、浓度和剂量；工艺水；废水；污泥；滤芯件数和质量 | 直接计量和领用记录；仅由采集字段计算有效或摊销质量。保留路线合计，按放行处理水归一化并核对水量 | kg；m3；kWh | 每批或每日；更换按事件 | 与参考生产同期间 | 每条处理链 | 每 1 kg 参考流 | 校准；化学品证书；批记录；维护更换日志；实验室放行结果 |
+| `cp_carbonation` | `carbonation` | 碳酸化投入、产品和损失 | 水和 CO2 质量流量、电力和产品检测记录 | 水进料；CO2 投入；电力；产品 CO2；回收和排放 CO2 | 校准质量流量和匹配产品检测。按批次做碳平衡；不得混合静态和含气生产 | kg；kWh | 每批，按月汇总 | 与含气水生产同期间 | 每条碳酸化线 | 每 1 kg 参考流 | 计量校准；气体证书；产品放行检测；平衡核对 |
+| `cp_filling_packaging` | `filling_packaging` | 灌装、包装和线损 | 灌装表、产量件数、包装领用、抽样质量、电力、压缩空气和拒收记录 | 水进料；合格和拒收件；净灌装量；瓶坯、瓶盖、标签、纸箱和膜领用；组件质量；各包装废料；电力；压缩空气；废水 | 校准灌装和公用工程表、ERP 领用、件数和代表性称量。以合格水净量为分母；每个组件和废物流保持分开 | kg；件；kWh；Nm3；m3 | 每批或班次，按月汇总 | 至少 12 个代表性月份或完整生产期 | 每种包装规格和灌装线 | 每 1 kg 参考流 | 检重验证；秤和表校准；材料核对；拒收日志；包装规范 |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | 清洗水、化学品、能源、燃料和排水 | CIP/洗瓶循环、公用工程、化学品领用、燃料和排水记录 | 清洗水；NaOH；过氧乙酸；电力；蒸汽；天然气；LPG；柴油；废水；废浓缩液；循环和生产线 | 自动循环日志和计量；领用记录；由采集量计算有效质量和燃料排放。专用循环直接归属，共享循环按有文件依据的因果驱动因素分配 | m3；kg；kWh；MJ | 每次清洗循环，按月汇总 | 与生产同期间 | 范围内每条线、罐体、灌装机和可重复容器洗瓶机 | 每 1 kg 参考流 | 批准消毒方案；浓度验证；计量校准；燃料发票；排放记录 |
+| `cp_wastewater` | `wastewater_handling` | 进水、处理投入、出水、污泥和排放 | 流量、实验室、化学品领用、电力、污泥和去向记录 | 源流和进水体积；电力；三氯化铁；出水体积；污泥；筛渣；COD；BOD；TSS；总氮；总磷 | 校准流量计、代表性混合采样、实验室分析、秤和领用记录。匹配浓度与流量期间，分别计算各负荷并核对进水/出水/残余物 | m3；kg；kWh；mg/L | 连续流量；按许可或风险频率采样；按月平衡 | 与生产同期间 | 每个处理设施和排放去向 | 每 1 kg 参考流 | 采样方案；实验室 QA/QC；表秤校准；样品流转；排放合规记录 |
 
 ### 计算规则
 
@@ -1140,6 +1224,7 @@ LPG 是仅用于实际 LPG 供热路线的替代燃料卡片。
 | `calc_shared_energy` | 共享电力、蒸汽或燃料 | 分配量 = 匹配总量 x 已声明生产线因果驱动量 / 匹配因果驱动量合计；保留驱动因素和分母 | 计量或发票、运行时间、额定负荷或交付热量 | 分配的 kWh、kg 蒸汽、MJ 或 kg 燃料 |  |
 | `calc_emission_load` | 每种直接水排放 | 负荷 = 流量加权浓度 x 匹配出水体积并换算单位；分别计算 COD、BOD、TSS、总氮和总磷 | 浓度、出水量和采样覆盖 | kg 排入水体的物质 |  |
 | `calc_combustion_emissions` | 场内燃料燃烧 | 对每种燃料分别应用经核验的碳平衡和源特定烟气数据或披露因子；不得合并燃料量 | 天然气、LPG 或柴油量；含碳量；烟气结果或因子 | kg 化石 CO2 和 kg NOx 排入空气 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

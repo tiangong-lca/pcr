@@ -40,7 +40,7 @@ The scope includes on-site receiving, washing and trimming, conditional scraping
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming processed ginger, excluding packaging mass. |
+| Reference amount | 1 |
 | Reference product flow | Ginger, processed `5dfbf3ec-4630-4bae-bbc6-fc931194cf64` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,8 @@ The scope includes on-site receiving, washing and trimming, conditional scraping
 | Required qualifiers | route; botanical species; raw-material state; preparation style; final form; moisture basis; particle-size specification and result when applicable; brine composition, thermal treatment, net contents and drained ginger mass when applicable; packaging specification; site; line; production period; release specification |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field. Any missing required qualifier makes the reference-flow definition incomplete.
+
+Quantity basis — 1 kg net conforming processed ginger, excluding packaging mass.
 
 ## 4. Measurement and Unit Rules
 
@@ -118,12 +120,14 @@ When constructing a foreground data package, every item in `Required qualifiers`
 
 Record Fresh mature ginger rhizomes as one atomic product input when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Source basis — Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass.
+
 - Selected flow: Fresh mature ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Measure net mass by lot at receipt after tare correction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -133,12 +137,14 @@ Record Fresh mature ginger rhizomes as one atomic product input when it crosses 
 
 Record Fresh tender ginger rhizomes as one atomic product input when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Fresh tender ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Measure net mass by lot at receipt after tare correction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -148,12 +154,14 @@ Record Fresh tender ginger rhizomes as one atomic product input when it crosses 
 
 Record Purchased dried whole ginger as one atomic product input when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased dried whole ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure net dry-ginger mass from receipt scales and supplier documents.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -163,12 +171,14 @@ Record Purchased dried whole ginger as one atomic product input when it crosses 
 
 Record Grid electricity as one atomic product input when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the receiving-area sub-meter or allocate a shared meter with documented equipment time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -178,12 +188,14 @@ Record Grid electricity as one atomic product input when it crosses the Route an
 
 Record Diesel fuel as one atomic product input when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Record purchased or tank-issued diesel attributable to receiving equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -193,12 +205,14 @@ Record Diesel fuel as one atomic product input when it crosses the Route and raw
 
 Record Liquefied petroleum gas as one atomic product input when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Record cylinder or tank withdrawal attributable to receiving equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -216,12 +230,14 @@ Record Liquefied petroleum gas as one atomic product input when it crosses the R
 
 Record Accepted mature ginger rhizomes as one atomic product output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Accepted mature ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Measure accepted net mass after inspection and lot segregation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -231,12 +247,14 @@ Record Accepted mature ginger rhizomes as one atomic product output when it cros
 
 Record Accepted tender ginger rhizomes as one atomic product output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Accepted tender ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Measure accepted net mass after inspection and lot segregation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -246,12 +264,14 @@ Record Accepted tender ginger rhizomes as one atomic product output when it cros
 
 Record Accepted purchased dried whole ginger as one atomic product output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Accepted purchased dried whole ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure accepted net mass and retain moisture or condition evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -263,12 +283,14 @@ Record Accepted purchased dried whole ginger as one atomic product output when i
 
 Record Rejected mature ginger rhizomes as one atomic waste output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Rejected mature ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected mature rhizomes by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -278,12 +300,14 @@ Record Rejected mature ginger rhizomes as one atomic waste output when it crosse
 
 Record Rejected tender ginger rhizomes as one atomic waste output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Rejected tender ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected tender rhizomes by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -293,12 +317,14 @@ Record Rejected tender ginger rhizomes as one atomic waste output when it crosse
 
 Record Rejected purchased dried ginger as one atomic waste output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Rejected purchased dried ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected purchased dried ginger by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -308,12 +334,14 @@ Record Rejected purchased dried ginger as one atomic waste output when it crosse
 
 Record Discarded jute ginger sack as one atomic waste output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Discarded jute ginger sack
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh discarded jute sacks separately from every other packaging waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -323,12 +351,14 @@ Record Discarded jute ginger sack as one atomic waste output when it crosses the
 
 Record Discarded polyethylene ginger sack as one atomic waste output when it crosses the Route and raw-material lock; receiving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Discarded polyethylene ginger sack
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh discarded polyethylene sacks separately from every other packaging waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_scope_receiving`
@@ -346,12 +376,14 @@ Record Discarded polyethylene ginger sack as one atomic waste output when it cro
 
 Record Accepted mature ginger rhizomes as one atomic product input when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Accepted mature ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured accepted mass from receiving batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -361,12 +393,14 @@ Record Accepted mature ginger rhizomes as one atomic product input when it cross
 
 Record Accepted tender ginger rhizomes as one atomic product input when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Accepted tender ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured accepted mass from receiving batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -376,12 +410,14 @@ Record Accepted tender ginger rhizomes as one atomic product input when it cross
 
 Record Process water for ginger washing as one atomic product input when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Process water for ginger washing
 - Flow property / unit: Mass / kg
 - Amount rule: Measure make-up water delivered to the ginger washer or wash tank.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -391,12 +427,14 @@ Record Process water for ginger washing as one atomic product input when it cros
 
 Record Grid electricity as one atomic product input when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the washing and trimming sub-meter or document the causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -414,12 +452,14 @@ Record Grid electricity as one atomic product input when it crosses the Washing 
 
 Record Washed mature ginger rhizomes as one atomic product output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Washed mature ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Measure washed mature-rhizome mass at batch transfer.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -429,12 +469,14 @@ Record Washed mature ginger rhizomes as one atomic product output when it crosse
 
 Record Washed tender ginger rhizomes as one atomic product output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Washed tender ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Measure washed tender-rhizome mass at batch transfer.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -446,12 +488,14 @@ Record Washed tender ginger rhizomes as one atomic product output when it crosse
 
 Record Removed ginger shoots as one atomic waste output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Removed ginger shoots
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh removed ginger shoots before storage or dispatch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -461,12 +505,14 @@ Record Removed ginger shoots as one atomic waste output when it crosses the Wash
 
 Record Removed ginger roots as one atomic waste output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Removed ginger roots
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh removed ginger roots before storage or dispatch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -476,12 +522,14 @@ Record Removed ginger roots as one atomic waste output when it crosses the Washi
 
 Record Mineral soil removed from ginger as one atomic waste output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Mineral soil removed from ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh mineral soil collected from the washer or trap by batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -491,12 +539,14 @@ Record Mineral soil removed from ginger as one atomic waste output when it cross
 
 Record Stones removed from ginger as one atomic waste output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Stones removed from ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh stones removed from ginger separately from mineral soil.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -506,12 +556,14 @@ Record Stones removed from ginger as one atomic waste output when it crosses the
 
 Record Ginger washing wastewater as one atomic waste output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger washing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure stream volume or mass before on-site or external treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_trimming`
@@ -523,12 +575,14 @@ Record Ginger washing wastewater as one atomic waste output when it crosses the 
 
 Record Ginger solids to water as one atomic elementary output when it crosses the Washing and trimming foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger solids to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from measured suspended ginger solids and washing-water flow at the discharge point.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_trimming`
@@ -544,12 +598,14 @@ Record Ginger solids to water as one atomic elementary output when it crosses th
 
 Record Washed mature ginger rhizomes as one atomic product input when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Washed mature ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured batch mass from washing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -559,12 +615,14 @@ Record Washed mature ginger rhizomes as one atomic product input when it crosses
 
 Record Washed tender ginger rhizomes as one atomic product input when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Washed tender ginger rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured batch mass from washing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -574,12 +632,14 @@ Record Washed tender ginger rhizomes as one atomic product input when it crosses
 
 Record Process water for ginger preparation as one atomic product input when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Process water for ginger preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Measure water supplied to the declared scraping, peeling or slicing operation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -589,12 +649,14 @@ Record Process water for ginger preparation as one atomic product input when it 
 
 Record Grid electricity as one atomic product input when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the preparation equipment sub-meter or document the causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -612,12 +674,14 @@ Record Grid electricity as one atomic product input when it crosses the Scraping
 
 Record Scraped whole mature ginger as one atomic product output when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scraped whole mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the declared scraped-whole output at batch transfer.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -627,12 +691,14 @@ Record Scraped whole mature ginger as one atomic product output when it crosses 
 
 Record Sliced mature ginger as one atomic product output when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sliced mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure sliced mature-ginger mass and record slice specification.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -642,12 +708,14 @@ Record Sliced mature ginger as one atomic product output when it crosses the Scr
 
 Record Scraped whole tender ginger as one atomic product output when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scraped whole tender ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the declared scraped-whole tender-ginger output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -657,12 +725,14 @@ Record Scraped whole tender ginger as one atomic product output when it crosses 
 
 Record Sliced tender ginger as one atomic product output when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sliced tender ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure sliced tender-ginger mass and record slice specification.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -674,12 +744,14 @@ Record Sliced tender ginger as one atomic product output when it crosses the Scr
 
 Record Ginger peel as one atomic waste output when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger peel
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh ginger peel separately at collection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -689,12 +761,14 @@ Record Ginger peel as one atomic waste output when it crosses the Scraping, peel
 
 Record Ginger trimming pieces as one atomic waste output when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger trimming pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh trimming pieces separately from peel and rejected whole rhizomes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -704,12 +778,14 @@ Record Ginger trimming pieces as one atomic waste output when it crosses the Scr
 
 Record Ginger preparation wastewater as one atomic waste output when it crosses the Scraping, peeling and slicing foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger preparation wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the preparation wastewater stream before treatment or dispatch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scraping_peeling_slicing`
@@ -727,12 +803,14 @@ Record Ginger preparation wastewater as one atomic waste output when it crosses 
 
 Record Scraped whole mature ginger as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scraped whole mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured scraped-whole mass from preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -742,12 +820,14 @@ Record Scraped whole mature ginger as one atomic product input when it crosses t
 
 Record Sliced mature ginger as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sliced mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured sliced-ginger mass from preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -757,12 +837,14 @@ Record Sliced mature ginger as one atomic product input when it crosses the Dryi
 
 Record Process water for ginger scalding as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Process water for ginger scalding
 - Flow property / unit: Mass / kg
 - Amount rule: Measure water supplied to the scalding vessel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -772,12 +854,14 @@ Record Process water for ginger scalding as one atomic product input when it cro
 
 Record Calcium oxide as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Calcium oxide
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual calcium oxide mass from batch dosing records; do not apply a default dose.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -787,12 +871,14 @@ Record Calcium oxide as one atomic product input when it crosses the Drying pret
 
 Record Grid electricity as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the pretreatment sub-meter or document the causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -802,12 +888,14 @@ Record Grid electricity as one atomic product input when it crosses the Drying p
 
 Record Purchased saturated steam as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased steam energy delivered to the pretreatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -817,12 +905,14 @@ Record Purchased saturated steam as one atomic product input when it crosses the
 
 Record Purchased hot water as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased hot-water energy delivered to the pretreatment boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -832,12 +922,14 @@ Record Purchased hot water as one atomic product input when it crosses the Dryin
 
 Record Natural gas as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Natural gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure natural gas supplied to the pretreatment heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -847,12 +939,14 @@ Record Natural gas as one atomic product input when it crosses the Drying pretre
 
 Record Diesel fuel as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Measure diesel supplied to the pretreatment heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -862,12 +956,14 @@ Record Diesel fuel as one atomic product input when it crosses the Drying pretre
 
 Record Liquefied petroleum gas as one atomic product input when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure LPG supplied to the pretreatment heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -885,12 +981,14 @@ Record Liquefied petroleum gas as one atomic product input when it crosses the D
 
 Record Scalded whole mature ginger as one atomic product output when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scalded whole mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure scalded whole-ginger mass at transfer to drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -900,12 +998,14 @@ Record Scalded whole mature ginger as one atomic product output when it crosses 
 
 Record Scalded sliced mature ginger as one atomic product output when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scalded sliced mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure scalded sliced-ginger mass at transfer to drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -917,12 +1017,14 @@ Record Scalded sliced mature ginger as one atomic product output when it crosses
 
 Record Spent ginger scalding water as one atomic waste output when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent ginger scalding water
 - Flow property / unit: Mass / kg
 - Amount rule: Measure spent scalding water before treatment or dispatch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -932,12 +1034,14 @@ Record Spent ginger scalding water as one atomic waste output when it crosses th
 
 Record Calcium-containing ginger pretreatment wastewater as one atomic waste output when it crosses the Drying pretreatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Calcium-containing ginger pretreatment wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure this stream separately when calcium oxide bleaching is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_pretreatment`
@@ -955,12 +1059,14 @@ Record Calcium-containing ginger pretreatment wastewater as one atomic waste out
 
 Record Scraped whole mature ginger as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scraped whole mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured prepared mass when no pretreatment is operated.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -970,12 +1076,14 @@ Record Scraped whole mature ginger as one atomic product input when it crosses t
 
 Record Sliced mature ginger as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sliced mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured prepared mass when no pretreatment is operated.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -985,12 +1093,14 @@ Record Sliced mature ginger as one atomic product input when it crosses the Dryi
 
 Record Scalded whole mature ginger as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scalded whole mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured mass from pretreatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1000,12 +1110,14 @@ Record Scalded whole mature ginger as one atomic product input when it crosses t
 
 Record Scalded sliced mature ginger as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scalded sliced mature ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured mass from pretreatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1015,12 +1127,14 @@ Record Scalded sliced mature ginger as one atomic product input when it crosses 
 
 Record Grid electricity as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the dryer and fan sub-meter or document the causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1030,12 +1144,14 @@ Record Grid electricity as one atomic product input when it crosses the Drying f
 
 Record Purchased saturated steam as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure steam energy delivered to the dryer heat exchanger.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1045,12 +1161,14 @@ Record Purchased saturated steam as one atomic product input when it crosses the
 
 Record Purchased hot water as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure hot-water energy delivered to the drying system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1060,12 +1178,14 @@ Record Purchased hot water as one atomic product input when it crosses the Dryin
 
 Record Natural gas as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Natural gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure natural gas at the dryer burner.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1075,12 +1195,14 @@ Record Natural gas as one atomic product input when it crosses the Drying foregr
 
 Record Diesel fuel as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Measure diesel at the dryer burner or generator.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1090,12 +1212,14 @@ Record Diesel fuel as one atomic product input when it crosses the Drying foregr
 
 Record Liquefied petroleum gas as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure LPG at the dryer burner.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1105,12 +1229,14 @@ Record Liquefied petroleum gas as one atomic product input when it crosses the D
 
 Record Ammonia refrigerant (R717) as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ammonia refrigerant (R717)
 - Flow property / unit: Mass / kg
 - Amount rule: Record service-log make-up mass for the drying circuit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1120,12 +1246,14 @@ Record Ammonia refrigerant (R717) as one atomic product input when it crosses th
 
 Record Carbon dioxide refrigerant (R744) as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Carbon dioxide refrigerant (R744)
 - Flow property / unit: Mass / kg
 - Amount rule: Record service-log make-up mass for the drying circuit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1135,12 +1263,14 @@ Record Carbon dioxide refrigerant (R744) as one atomic product input when it cro
 
 Record R404A refrigerant as one atomic product input when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: R404A refrigerant
 - Flow property / unit: Mass / kg
 - Amount rule: Record service-log make-up mass only when this exact refrigerant is installed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1158,12 +1288,14 @@ Record R404A refrigerant as one atomic product input when it crosses the Drying 
 
 Record Dried whole ginger as one atomic product output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Dried whole ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure dried whole-ginger mass and record moisture release result.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1173,12 +1305,14 @@ Record Dried whole ginger as one atomic product output when it crosses the Dryin
 
 Record Dried ginger pieces as one atomic product output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Dried ginger pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Measure dried-piece mass and record style and moisture release result.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1190,12 +1324,14 @@ Record Dried ginger pieces as one atomic product output when it crosses the Dryi
 
 Record Off-specification dried ginger as one atomic waste output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Off-specification dried ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh off-specification dried ginger separately by disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying`
@@ -1207,12 +1343,14 @@ Record Off-specification dried ginger as one atomic waste output when it crosses
 
 Record Water vapour to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Water vapour to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from reconciled inlet and dried-product moisture masses or measure condensate-equivalent loss.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1222,12 +1360,14 @@ Record Water vapour to air as one atomic elementary output when it crosses the D
 
 Record Ginger particulate matter to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from monitored outlet concentration and gas flow or a documented site mass balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1237,12 +1377,14 @@ Record Ginger particulate matter to air as one atomic elementary output when it 
 
 Record Carbon dioxide, fossil, to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1252,12 +1394,14 @@ Record Carbon dioxide, fossil, to air as one atomic elementary output when it cr
 
 Record Nitrogen monoxide to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1267,12 +1411,14 @@ Record Nitrogen monoxide to air as one atomic elementary output when it crosses 
 
 Record Nitrogen dioxide to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1282,12 +1428,14 @@ Record Nitrogen dioxide to air as one atomic elementary output when it crosses t
 
 Record Sulfur dioxide to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1297,12 +1445,14 @@ Record Sulfur dioxide to air as one atomic elementary output when it crosses the
 
 Record Particulate matter, diameter below 2.5 µm, to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Particulate matter, diameter below 2.5 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1312,12 +1462,14 @@ Record Particulate matter, diameter below 2.5 µm, to air as one atomic elementa
 
 Record Ammonia (R717) to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual refrigerant loss from circuit inventory and recovery records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1327,12 +1479,14 @@ Record Ammonia (R717) to air as one atomic elementary output when it crosses the
 
 Record Carbon dioxide refrigerant (R744) to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Carbon dioxide refrigerant (R744) to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual refrigerant loss from circuit inventory and recovery records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1342,12 +1496,14 @@ Record Carbon dioxide refrigerant (R744) to air as one atomic elementary output 
 
 Record R404A refrigerant to air as one atomic elementary output when it crosses the Drying foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual refrigerant loss from circuit inventory and recovery records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying`
@@ -1363,12 +1519,14 @@ Record R404A refrigerant to air as one atomic elementary output when it crosses 
 
 Record Dried whole ginger as one atomic product input when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Dried whole ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured mass from drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1378,12 +1536,14 @@ Record Dried whole ginger as one atomic product input when it crosses the Dry cl
 
 Record Dried ginger pieces as one atomic product input when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Dried ginger pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured mass from drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1393,12 +1553,14 @@ Record Dried ginger pieces as one atomic product input when it crosses the Dry c
 
 Record Grid electricity as one atomic product input when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the air screen and separator sub-meter or document causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1408,12 +1570,14 @@ Record Grid electricity as one atomic product input when it crosses the Dry clea
 
 Record Compressed air as one atomic product input when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Measure compressed-air volume and convert using the documented compressor-specific energy relation when needed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1431,12 +1595,14 @@ Record Compressed air as one atomic product input when it crosses the Dry cleani
 
 Record Cleaned graded dried whole ginger as one atomic product output when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Cleaned graded dried whole ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure cleaned whole-ginger mass by declared grade.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1446,12 +1612,14 @@ Record Cleaned graded dried whole ginger as one atomic product output when it cr
 
 Record Cleaned graded dried ginger pieces as one atomic product output when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Cleaned graded dried ginger pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Measure cleaned ginger-piece mass by declared style and grade.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1463,12 +1631,14 @@ Record Cleaned graded dried ginger pieces as one atomic product output when it c
 
 Record Dried ginger screenings as one atomic waste output when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Dried ginger screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh screenings at the separator discharge.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1478,12 +1648,14 @@ Record Dried ginger screenings as one atomic waste output when it crosses the Dr
 
 Record Foreign matter removed from dried ginger as one atomic waste output when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Foreign matter removed from dried ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh foreign matter separately from ginger screenings.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1493,12 +1665,14 @@ Record Foreign matter removed from dried ginger as one atomic waste output when 
 
 Record Collected ginger dust as one atomic waste output when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Collected ginger dust
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh dust collected by vacuum, cyclone or filter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1510,12 +1684,14 @@ Record Collected ginger dust as one atomic waste output when it crosses the Dry 
 
 Record Ginger particulate matter to air as one atomic elementary output when it crosses the Dry cleaning and grading foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from measured outlet concentration and gas flow or a documented dust mass balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_cleaning_grading`
@@ -1531,12 +1707,14 @@ Record Ginger particulate matter to air as one atomic elementary output when it 
 
 Record Cleaned graded dried whole ginger as one atomic product input when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Cleaned graded dried whole ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured mass from dry cleaning and grading or receipt.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1546,12 +1724,14 @@ Record Cleaned graded dried whole ginger as one atomic product input when it cro
 
 Record Cleaned graded dried ginger pieces as one atomic product input when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Cleaned graded dried ginger pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured mass from dry cleaning and grading.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1561,12 +1741,14 @@ Record Cleaned graded dried ginger pieces as one atomic product input when it cr
 
 Record Grid electricity as one atomic product input when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the mill and sieve sub-meter or document causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1584,12 +1766,14 @@ Record Grid electricity as one atomic product input when it crosses the Crushing
 
 Record Crushed dried ginger as one atomic product output when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Crushed dried ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Measure crushed ginger mass and record equipment and particle-size specification.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1599,12 +1783,14 @@ Record Crushed dried ginger as one atomic product output when it crosses the Cru
 
 Record Ground dried ginger powder as one atomic product output when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ground dried ginger powder
 - Flow property / unit: Mass / kg
 - Amount rule: Measure ground ginger powder mass and record mill and particle-size specification.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1614,12 +1800,14 @@ Record Ground dried ginger powder as one atomic product output when it crosses t
 
 Record Oversize dried ginger particles for internal regrinding as one atomic product output when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Oversize dried ginger particles for internal regrinding
 - Flow property / unit: Mass / kg
 - Amount rule: Measure oversize particles returned to the same locked batch and avoid double counting.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1631,12 +1819,14 @@ Record Oversize dried ginger particles for internal regrinding as one atomic pro
 
 Record Undersize ginger powder screenings as one atomic waste output when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Undersize ginger powder screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh undersize material sent out of the product route by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1646,12 +1836,14 @@ Record Undersize ginger powder screenings as one atomic waste output when it cro
 
 Record Collected ginger grinding dust as one atomic waste output when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Collected ginger grinding dust
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh dust collected by the mill extraction system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1663,12 +1855,14 @@ Record Collected ginger grinding dust as one atomic waste output when it crosses
 
 Record Ginger particulate matter to air as one atomic elementary output when it crosses the Crushing, grinding and sieving foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from measured outlet concentration and gas flow or a documented dust mass balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_crushing_grinding_sieving`
@@ -1684,12 +1878,14 @@ Record Ginger particulate matter to air as one atomic elementary output when it 
 
 Record Process water for sodium chloride brine as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Process water for sodium chloride brine
 - Flow property / unit: Mass / kg
 - Amount rule: Measure water charged to the brine make-up vessel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1699,12 +1895,14 @@ Record Process water for sodium chloride brine as one atomic product input when 
 
 Record Sodium chloride as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual sodium chloride mass from the locked batch formula.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1714,12 +1912,14 @@ Record Sodium chloride as one atomic product input when it crosses the Brine pre
 
 Record Acetic acid as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual dose only when specified and currently authorised; do not infer it from category permission.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1729,12 +1929,14 @@ Record Acetic acid as one atomic product input when it crosses the Brine prepara
 
 Record Citric acid as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Citric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual dose only when specified and currently authorised; do not infer it from category permission.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1744,12 +1946,14 @@ Record Citric acid as one atomic product input when it crosses the Brine prepara
 
 Record Sodium benzoate as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sodium benzoate
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual dose only when the exact preservative is used and currently authorised for the product and market.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1759,12 +1963,14 @@ Record Sodium benzoate as one atomic product input when it crosses the Brine pre
 
 Record Potassium sorbate as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Potassium sorbate
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual dose only when the exact preservative is used and currently authorised for the product and market.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1774,12 +1980,14 @@ Record Potassium sorbate as one atomic product input when it crosses the Brine p
 
 Record Grid electricity as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the brine-room sub-meter or document causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1789,12 +1997,14 @@ Record Grid electricity as one atomic product input when it crosses the Brine pr
 
 Record Purchased saturated steam as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased steam energy delivered to the brine vessel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1804,12 +2014,14 @@ Record Purchased saturated steam as one atomic product input when it crosses the
 
 Record Purchased hot water as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased hot-water energy delivered to brine preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1819,12 +2031,14 @@ Record Purchased hot water as one atomic product input when it crosses the Brine
 
 Record Natural gas as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Natural gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure natural gas supplied to the brine heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1834,12 +2048,14 @@ Record Natural gas as one atomic product input when it crosses the Brine prepara
 
 Record Diesel fuel as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Measure diesel supplied to the brine heater or generator.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1849,12 +2065,14 @@ Record Diesel fuel as one atomic product input when it crosses the Brine prepara
 
 Record Liquefied petroleum gas as one atomic product input when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure LPG supplied to the brine heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1872,12 +2090,14 @@ Record Liquefied petroleum gas as one atomic product input when it crosses the B
 
 Record Sodium chloride brine for ginger preservation as one atomic product output when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sodium chloride brine for ginger preservation
 - Flow property / unit: Mass / kg
 - Amount rule: Measure prepared brine mass and retain the locked formula, concentration and pH records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1889,12 +2109,14 @@ Record Sodium chloride brine for ginger preservation as one atomic product outpu
 
 Record Off-specification sodium chloride brine as one atomic waste output when it crosses the Brine preparation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Off-specification sodium chloride brine
 - Flow property / unit: Mass / kg
 - Amount rule: Measure off-specification brine separately before recovery, treatment or disposal.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_preparation`
@@ -1912,12 +2134,14 @@ Record Off-specification sodium chloride brine as one atomic waste output when i
 
 Record Scraped whole tender ginger as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Scraped whole tender ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured prepared mass for the locked whole style.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -1927,12 +2151,14 @@ Record Scraped whole tender ginger as one atomic product input when it crosses t
 
 Record Sliced tender ginger as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sliced tender ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured prepared mass for the locked sliced style.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -1942,12 +2168,14 @@ Record Sliced tender ginger as one atomic product input when it crosses the Brin
 
 Record Sodium chloride brine for ginger preservation as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sodium chloride brine for ginger preservation
 - Flow property / unit: Mass / kg
 - Amount rule: Measure brine delivered to the filler and reconcile spills and retained packing medium.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -1957,12 +2185,14 @@ Record Sodium chloride brine for ginger preservation as one atomic product input
 
 Record Glass jar as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Glass jar
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual tare mass and count of glass jars consumed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -1972,12 +2202,14 @@ Record Glass jar as one atomic product input when it crosses the Brine filling, 
 
 Record Tinplate steel jar lid as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Tinplate steel jar lid
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual lid mass and count consumed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -1987,12 +2219,14 @@ Record Tinplate steel jar lid as one atomic product input when it crosses the Br
 
 Record High-density polyethylene pail as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: High-density polyethylene pail
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual pail mass and count consumed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2002,12 +2236,14 @@ Record High-density polyethylene pail as one atomic product input when it crosse
 
 Record Polypropylene pail lid as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Polypropylene pail lid
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual lid mass and count consumed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2017,12 +2253,14 @@ Record Polypropylene pail lid as one atomic product input when it crosses the Br
 
 Record Grid electricity as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the filler, sealer and thermal-process sub-meter or document causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2032,12 +2270,14 @@ Record Grid electricity as one atomic product input when it crosses the Brine fi
 
 Record Purchased saturated steam as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased steam energy delivered to the thermal process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2047,12 +2287,14 @@ Record Purchased saturated steam as one atomic product input when it crosses the
 
 Record Purchased hot water as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased hot-water energy delivered to the thermal process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2062,12 +2304,14 @@ Record Purchased hot water as one atomic product input when it crosses the Brine
 
 Record Natural gas as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Natural gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure natural gas supplied to the thermal-process heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2077,12 +2321,14 @@ Record Natural gas as one atomic product input when it crosses the Brine filling
 
 Record Diesel fuel as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Measure diesel supplied to the thermal-process heater or generator.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2092,12 +2338,14 @@ Record Diesel fuel as one atomic product input when it crosses the Brine filling
 
 Record Liquefied petroleum gas as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure LPG supplied to the thermal-process heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2107,12 +2355,14 @@ Record Liquefied petroleum gas as one atomic product input when it crosses the B
 
 Record Process cooling water as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Process cooling water
 - Flow property / unit: Mass / kg
 - Amount rule: Measure cooling-water make-up delivered to the cooling boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2122,12 +2372,14 @@ Record Process cooling water as one atomic product input when it crosses the Bri
 
 Record Ammonia refrigerant (R717) as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ammonia refrigerant (R717)
 - Flow property / unit: Mass / kg
 - Amount rule: Record service-log make-up mass for the cooling circuit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2137,12 +2389,14 @@ Record Ammonia refrigerant (R717) as one atomic product input when it crosses th
 
 Record Carbon dioxide refrigerant (R744) as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Carbon dioxide refrigerant (R744)
 - Flow property / unit: Mass / kg
 - Amount rule: Record service-log make-up mass for the cooling circuit.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2152,12 +2406,14 @@ Record Carbon dioxide refrigerant (R744) as one atomic product input when it cro
 
 Record R404A refrigerant as one atomic product input when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: R404A refrigerant
 - Flow property / unit: Mass / kg
 - Amount rule: Record service-log make-up mass only when this exact refrigerant is installed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2175,12 +2431,14 @@ Record R404A refrigerant as one atomic product input when it crosses the Brine f
 
 Record Ginger in brine in a sealed glass jar as one atomic product output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger in brine in a sealed glass jar
 - Flow property / unit: Mass / kg
 - Amount rule: Measure net product contents separately from glass-jar and steel-lid tare mass; record drained ginger mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2190,12 +2448,14 @@ Record Ginger in brine in a sealed glass jar as one atomic product output when i
 
 Record Ginger in brine in a sealed high-density polyethylene pail as one atomic product output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger in brine in a sealed high-density polyethylene pail
 - Flow property / unit: Mass / kg
 - Amount rule: Measure net product contents separately from pail and lid tare mass; record drained ginger mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2207,12 +2467,14 @@ Record Ginger in brine in a sealed high-density polyethylene pail as one atomic 
 
 Record Spent sodium chloride brine as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent sodium chloride brine
 - Flow property / unit: Mass / kg
 - Amount rule: Measure spent brine before reuse, treatment or dispatch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2222,12 +2484,14 @@ Record Spent sodium chloride brine as one atomic waste output when it crosses th
 
 Record Brine filling wastewater as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Brine filling wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure brine filling wastewater separately from cooling, washing and cleaning wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2237,12 +2501,14 @@ Record Brine filling wastewater as one atomic waste output when it crosses the B
 
 Record Brined-ginger cooling wastewater as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Brined-ginger cooling wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure brined-ginger cooling wastewater separately from filling, washing and cleaning wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2252,12 +2518,14 @@ Record Brined-ginger cooling wastewater as one atomic waste output when it cross
 
 Record Off-specification ginger in brine as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Off-specification ginger in brine
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh off-specification brined ginger and its retained brine by disposition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2267,12 +2535,14 @@ Record Off-specification ginger in brine as one atomic waste output when it cros
 
 Record Broken glass jar waste as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Broken glass jar waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh broken glass separately and exclude contained ginger or brine from this packaging-waste row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2282,12 +2552,14 @@ Record Broken glass jar waste as one atomic waste output when it crosses the Bri
 
 Record Tinplate steel lid waste as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Tinplate steel lid waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected steel lids separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2297,12 +2569,14 @@ Record Tinplate steel lid waste as one atomic waste output when it crosses the B
 
 Record High-density polyethylene pail waste as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: High-density polyethylene pail waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected HDPE pails separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2312,12 +2586,14 @@ Record High-density polyethylene pail waste as one atomic waste output when it c
 
 Record Polypropylene pail-lid waste as one atomic waste output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Polypropylene pail-lid waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh rejected polypropylene lids separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2329,12 +2605,14 @@ Record Polypropylene pail-lid waste as one atomic waste output when it crosses t
 
 Record Carbon dioxide, fossil, to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2344,12 +2622,14 @@ Record Carbon dioxide, fossil, to air as one atomic elementary output when it cr
 
 Record Nitrogen monoxide to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2359,12 +2639,14 @@ Record Nitrogen monoxide to air as one atomic elementary output when it crosses 
 
 Record Nitrogen dioxide to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2374,12 +2656,14 @@ Record Nitrogen dioxide to air as one atomic elementary output when it crosses t
 
 Record Sulfur dioxide to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2389,12 +2673,14 @@ Record Sulfur dioxide to air as one atomic elementary output when it crosses the
 
 Record Particulate matter, diameter below 2.5 µm, to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Particulate matter, diameter below 2.5 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2404,12 +2690,14 @@ Record Particulate matter, diameter below 2.5 µm, to air as one atomic elementa
 
 Record Ammonia (R717) to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual refrigerant loss from circuit inventory and recovery records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2419,12 +2707,14 @@ Record Ammonia (R717) to air as one atomic elementary output when it crosses the
 
 Record Carbon dioxide refrigerant (R744) to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Carbon dioxide refrigerant (R744) to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual refrigerant loss from circuit inventory and recovery records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2434,12 +2724,14 @@ Record Carbon dioxide refrigerant (R744) to air as one atomic elementary output 
 
 Record R404A refrigerant to air as one atomic elementary output when it crosses the Brine filling, sealing and conditional thermal treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual refrigerant loss from circuit inventory and recovery records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_brine_filling_thermal`
@@ -2455,12 +2747,14 @@ Record R404A refrigerant to air as one atomic elementary output when it crosses 
 
 Record Cleaned graded dried whole ginger as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Cleaned graded dried whole ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured conforming product mass for the single locked product form.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2470,12 +2764,14 @@ Record Cleaned graded dried whole ginger as one atomic product input when it cro
 
 Record Cleaned graded dried ginger pieces as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Cleaned graded dried ginger pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured conforming product mass for the single locked product form.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2485,12 +2781,14 @@ Record Cleaned graded dried ginger pieces as one atomic product input when it cr
 
 Record Crushed dried ginger as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Crushed dried ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured conforming product mass for the single locked product form.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2500,12 +2798,14 @@ Record Crushed dried ginger as one atomic product input when it crosses the Pack
 
 Record Ground dried ginger powder as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ground dried ginger powder
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured conforming product mass for the single locked product form.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2515,12 +2815,14 @@ Record Ground dried ginger powder as one atomic product input when it crosses th
 
 Record Ginger in brine in a sealed glass jar as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger in brine in a sealed glass jar
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured conforming product mass for the single locked product form.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2530,12 +2832,14 @@ Record Ginger in brine in a sealed glass jar as one atomic product input when it
 
 Record Ginger in brine in a sealed high-density polyethylene pail as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger in brine in a sealed high-density polyethylene pail
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer measured conforming product mass for the single locked product form.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2545,12 +2849,14 @@ Record Ginger in brine in a sealed high-density polyethylene pail as one atomic 
 
 Record Kraft-paper laminated multiwall bag as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Kraft-paper laminated multiwall bag
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual packaging-component mass consumed for conforming released product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2560,12 +2866,14 @@ Record Kraft-paper laminated multiwall bag as one atomic product input when it c
 
 Record Low-density polyethylene inner liner as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Low-density polyethylene inner liner
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual packaging-component mass consumed for conforming released product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2575,12 +2883,14 @@ Record Low-density polyethylene inner liner as one atomic product input when it 
 
 Record Corrugated fibreboard box as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Corrugated fibreboard box
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual packaging-component mass consumed for conforming released product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2590,12 +2900,14 @@ Record Corrugated fibreboard box as one atomic product input when it crosses the
 
 Record Paper product label as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Paper product label
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual packaging-component mass consumed for conforming released product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2605,12 +2917,14 @@ Record Paper product label as one atomic product input when it crosses the Packa
 
 Record Wooden pallet as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual packaging-component mass consumed for conforming released product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2620,12 +2934,14 @@ Record Wooden pallet as one atomic product input when it crosses the Packaging, 
 
 Record Linear low-density polyethylene stretch film as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Linear low-density polyethylene stretch film
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual packaging-component mass consumed for conforming released product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2635,12 +2951,14 @@ Record Linear low-density polyethylene stretch film as one atomic product input 
 
 Record Grid electricity as one atomic product input when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the packaging-line sub-meter or document causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2658,12 +2976,14 @@ Record Grid electricity as one atomic product input when it crosses the Packagin
 
 This is the sole CPC 23927 reference product exchange. It represents the one locked dry or ginger-in-brine product form and excludes packaging mass; the verified Tiangong product UUID is used only on this row.
 
+Output measurement — Calculate 1 kg from reconciled net conforming released product mass on the locked route basis; exclude packaging mass and disclose the brine mass basis when applicable.
+
 - Selected flow: Ginger, processed `5dfbf3ec-4630-4bae-bbc6-fc931194cf64`
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate 1 kg from reconciled net conforming released product mass on the locked route basis; exclude packaging mass and disclose the brine mass basis when applicable.
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -2675,12 +2995,14 @@ This is the sole CPC 23927 reference product exchange. It represents the one loc
 
 Record Off-specification packaged processed ginger as one atomic waste output when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Off-specification packaged processed ginger
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh product contents separately from every discarded packaging component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2690,12 +3012,14 @@ Record Off-specification packaged processed ginger as one atomic waste output wh
 
 Record Kraft-paper laminated bag waste as one atomic waste output when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Kraft-paper laminated bag waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh this packaging waste separately at the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2705,12 +3029,14 @@ Record Kraft-paper laminated bag waste as one atomic waste output when it crosse
 
 Record Low-density polyethylene liner waste as one atomic waste output when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Low-density polyethylene liner waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh this packaging waste separately at the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2720,12 +3046,14 @@ Record Low-density polyethylene liner waste as one atomic waste output when it c
 
 Record Corrugated fibreboard box waste as one atomic waste output when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Corrugated fibreboard box waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh this packaging waste separately at the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2735,12 +3063,14 @@ Record Corrugated fibreboard box waste as one atomic waste output when it crosse
 
 Record Paper label waste as one atomic waste output when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Paper label waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh this packaging waste separately at the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2750,12 +3080,14 @@ Record Paper label waste as one atomic waste output when it crosses the Packagin
 
 Record Wood pallet waste as one atomic waste output when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Wood pallet waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh this packaging waste separately at the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2765,12 +3097,14 @@ Record Wood pallet waste as one atomic waste output when it crosses the Packagin
 
 Record Linear low-density polyethylene stretch-film waste as one atomic waste output when it crosses the Packaging, specification check and release foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Linear low-density polyethylene stretch-film waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh this packaging waste separately at the packaging line.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2788,12 +3122,14 @@ Record Linear low-density polyethylene stretch-film waste as one atomic waste ou
 
 Record Process water for equipment cleaning as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Process water for equipment cleaning
 - Flow property / unit: Mass / kg
 - Amount rule: Measure cleaning-water make-up by cleaning event and route attribution.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2803,12 +3139,14 @@ Record Process water for equipment cleaning as one atomic product input when it 
 
 Record Grid electricity as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the sanitation sub-meter or document causal allocation by cleaning time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2818,12 +3156,14 @@ Record Grid electricity as one atomic product input when it crosses the Cleaning
 
 Record Purchased saturated steam as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased steam energy delivered to cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2833,12 +3173,14 @@ Record Purchased saturated steam as one atomic product input when it crosses the
 
 Record Purchased hot water as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Measure purchased hot-water energy delivered to cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2848,12 +3190,14 @@ Record Purchased hot water as one atomic product input when it crosses the Clean
 
 Record Natural gas as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Natural gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure natural gas supplied to the cleaning-water heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2863,12 +3207,14 @@ Record Natural gas as one atomic product input when it crosses the Cleaning and 
 
 Record Diesel fuel as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Measure diesel supplied to the cleaning-water heater or generator.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2878,12 +3224,14 @@ Record Diesel fuel as one atomic product input when it crosses the Cleaning and 
 
 Record Liquefied petroleum gas as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Measure LPG supplied to the cleaning-water heater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2893,12 +3241,14 @@ Record Liquefied petroleum gas as one atomic product input when it crosses the C
 
 Record Sodium hydroxide as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual chemical mass from the cleaning event; identify concentration and exclude carrier water from this chemical row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2908,12 +3258,14 @@ Record Sodium hydroxide as one atomic product input when it crosses the Cleaning
 
 Record Nitric acid as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Nitric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual chemical mass from the cleaning event; identify concentration and exclude carrier water from this chemical row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2923,12 +3275,14 @@ Record Nitric acid as one atomic product input when it crosses the Cleaning and 
 
 Record Phosphoric acid as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Phosphoric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual chemical mass from the cleaning event; identify concentration and exclude carrier water from this chemical row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2938,12 +3292,14 @@ Record Phosphoric acid as one atomic product input when it crosses the Cleaning 
 
 Record Peracetic acid as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Peracetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual chemical mass from the cleaning event; identify concentration and exclude carrier water from this chemical row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2953,12 +3309,14 @@ Record Peracetic acid as one atomic product input when it crosses the Cleaning a
 
 Record Sodium hypochlorite as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sodium hypochlorite
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual chemical mass from the cleaning event; identify concentration and exclude carrier water from this chemical row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2968,12 +3326,14 @@ Record Sodium hypochlorite as one atomic product input when it crosses the Clean
 
 Record Ethanol as one atomic product input when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ethanol
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual chemical mass from the cleaning event; identify concentration and exclude carrier water from this chemical row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2993,12 +3353,14 @@ Record Ethanol as one atomic product input when it crosses the Cleaning and sani
 
 Record Spent sodium hydroxide cleaning solution as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent sodium hydroxide cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the spent solution separately before mixing, recovery or treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3008,12 +3370,14 @@ Record Spent sodium hydroxide cleaning solution as one atomic waste output when 
 
 Record Spent nitric acid cleaning solution as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent nitric acid cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the spent solution separately before mixing, recovery or treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3023,12 +3387,14 @@ Record Spent nitric acid cleaning solution as one atomic waste output when it cr
 
 Record Spent phosphoric acid cleaning solution as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent phosphoric acid cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the spent solution separately before mixing, recovery or treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3038,12 +3404,14 @@ Record Spent phosphoric acid cleaning solution as one atomic waste output when i
 
 Record Spent peracetic acid disinfecting solution as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent peracetic acid disinfecting solution
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the spent solution separately before mixing, recovery or treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3053,12 +3421,14 @@ Record Spent peracetic acid disinfecting solution as one atomic waste output whe
 
 Record Spent sodium hypochlorite disinfecting solution as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent sodium hypochlorite disinfecting solution
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the spent solution separately before mixing, recovery or treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3068,12 +3438,14 @@ Record Spent sodium hypochlorite disinfecting solution as one atomic waste outpu
 
 Record Spent ethanol sanitising solution as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent ethanol sanitising solution
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the spent solution separately before mixing, recovery or treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3083,12 +3455,14 @@ Record Spent ethanol sanitising solution as one atomic waste output when it cros
 
 Record Ginger-processing equipment cleaning wastewater as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger-processing equipment cleaning wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure wet-cleaning wastewater separately from ginger washing and brine-filling wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3098,12 +3472,14 @@ Record Ginger-processing equipment cleaning wastewater as one atomic waste outpu
 
 Record Dry-collected ginger processing residue as one atomic waste output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Dry-collected ginger processing residue
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh residue collected by brushing, scraping or vacuum cleaning before wet cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3115,12 +3491,14 @@ Record Dry-collected ginger processing residue as one atomic waste output when i
 
 Record Carbon dioxide, fossil, to air as one atomic elementary output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3130,12 +3508,14 @@ Record Carbon dioxide, fossil, to air as one atomic elementary output when it cr
 
 Record Nitrogen monoxide to air as one atomic elementary output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3145,12 +3525,14 @@ Record Nitrogen monoxide to air as one atomic elementary output when it crosses 
 
 Record Nitrogen dioxide to air as one atomic elementary output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3160,12 +3542,14 @@ Record Nitrogen dioxide to air as one atomic elementary output when it crosses t
 
 Record Sulfur dioxide to air as one atomic elementary output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3175,12 +3559,14 @@ Record Sulfur dioxide to air as one atomic elementary output when it crosses the
 
 Record Particulate matter, diameter below 2.5 µm, to air as one atomic elementary output when it crosses the Cleaning and sanitation foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Particulate matter, diameter below 2.5 µm, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from measured fuel use and documented site-specific or applicable emission factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3196,12 +3582,14 @@ Record Particulate matter, diameter below 2.5 µm, to air as one atomic elementa
 
 Record Grid electricity as one atomic product input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Read the treatment-plant sub-meter or document causal allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3211,12 +3599,14 @@ Record Grid electricity as one atomic product input when it crosses the On-site 
 
 Record Ferric chloride as one atomic product input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ferric chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual ferric chloride mass from dosing records; identify commercial concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3226,12 +3616,14 @@ Record Ferric chloride as one atomic product input when it crosses the On-site w
 
 Record Polyacrylamide flocculant as one atomic product input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Polyacrylamide flocculant
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual polyacrylamide mass from dosing records; identify formulation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3241,12 +3633,14 @@ Record Polyacrylamide flocculant as one atomic product input when it crosses the
 
 Record Sodium hydroxide as one atomic product input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual sodium hydroxide mass from treatment dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3258,12 +3652,14 @@ Record Sodium hydroxide as one atomic product input when it crosses the On-site 
 
 Record Ginger washing wastewater as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger washing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the incoming stream separately at the treatment inlet; do not combine its inventory row with another wastewater source.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3273,12 +3669,14 @@ Record Ginger washing wastewater as one atomic waste input when it crosses the O
 
 Record Ginger preparation wastewater as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger preparation wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the incoming stream separately at the treatment inlet; do not combine its inventory row with another wastewater source.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3288,12 +3686,14 @@ Record Ginger preparation wastewater as one atomic waste input when it crosses t
 
 Record Spent ginger scalding water as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent ginger scalding water
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the incoming stream separately at the treatment inlet; do not combine its inventory row with another wastewater source.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3303,12 +3703,14 @@ Record Spent ginger scalding water as one atomic waste input when it crosses the
 
 Record Calcium-containing ginger pretreatment wastewater as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Calcium-containing ginger pretreatment wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the incoming stream separately at the treatment inlet; do not combine its inventory row with another wastewater source.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3318,12 +3720,14 @@ Record Calcium-containing ginger pretreatment wastewater as one atomic waste inp
 
 Record Brine filling wastewater as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Brine filling wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure brine filling wastewater separately at the treatment inlet.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3333,12 +3737,14 @@ Record Brine filling wastewater as one atomic waste input when it crosses the On
 
 Record Brined-ginger cooling wastewater as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Brined-ginger cooling wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure brined-ginger cooling wastewater separately at the treatment inlet.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3348,12 +3754,14 @@ Record Brined-ginger cooling wastewater as one atomic waste input when it crosse
 
 Record Ginger-processing equipment cleaning wastewater as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger-processing equipment cleaning wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the incoming stream separately at the treatment inlet; do not combine its inventory row with another wastewater source.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3363,12 +3771,14 @@ Record Ginger-processing equipment cleaning wastewater as one atomic waste input
 
 Record Spent sodium chloride brine as one atomic waste input when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Spent sodium chloride brine
 - Flow property / unit: Mass / kg
 - Amount rule: Measure the incoming stream separately at the treatment inlet; do not combine its inventory row with another wastewater source.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3386,12 +3796,14 @@ Record Spent sodium chloride brine as one atomic waste input when it crosses the
 
 Record Treated ginger-processing wastewater as one atomic waste output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Treated ginger-processing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Measure treated effluent mass or volume at the discharge boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3401,12 +3813,14 @@ Record Treated ginger-processing wastewater as one atomic waste output when it c
 
 Record Ginger-processing wastewater screenings as one atomic waste output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger-processing wastewater screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh screenings after dewatering and record wet or dry basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3416,12 +3830,14 @@ Record Ginger-processing wastewater screenings as one atomic waste output when i
 
 Record Ginger-processing wastewater treatment sludge as one atomic waste output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Ginger-processing wastewater treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh sludge by dispatch and record solids content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3431,12 +3847,14 @@ Record Ginger-processing wastewater treatment sludge as one atomic waste output 
 
 Record Concentrated sodium chloride brine waste as one atomic waste output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Concentrated sodium chloride brine waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measure concentrate separately when brine is segregated or concentrated.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3448,12 +3866,14 @@ Record Concentrated sodium chloride brine waste as one atomic waste output when 
 
 Record Chemical oxygen demand to water as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual pollutant load from measured effluent flow and representative measured concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3463,12 +3883,14 @@ Record Chemical oxygen demand to water as one atomic elementary output when it c
 
 Record Biochemical oxygen demand, 5 days, to water as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Biochemical oxygen demand, 5 days, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual pollutant load from measured effluent flow and representative measured concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3478,12 +3900,14 @@ Record Biochemical oxygen demand, 5 days, to water as one atomic elementary outp
 
 Record Total organic carbon to water as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Total organic carbon to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual pollutant load from measured effluent flow and representative measured concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3493,12 +3917,14 @@ Record Total organic carbon to water as one atomic elementary output when it cro
 
 Record Total suspended solids to water as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Total suspended solids to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual pollutant load from measured effluent flow and representative measured concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3508,12 +3934,14 @@ Record Total suspended solids to water as one atomic elementary output when it c
 
 Record Total nitrogen to water as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Total nitrogen to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual pollutant load from measured effluent flow and representative measured concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3523,12 +3951,14 @@ Record Total nitrogen to water as one atomic elementary output when it crosses t
 
 Record Total phosphorus to water as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Total phosphorus to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual pollutant load from measured effluent flow and representative measured concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3538,12 +3968,14 @@ Record Total phosphorus to water as one atomic elementary output when it crosses
 
 Record Chloride to water as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Chloride to water
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the individual pollutant load from measured effluent flow and representative measured concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3553,12 +3985,14 @@ Record Chloride to water as one atomic elementary output when it crosses the On-
 
 Record Methane to air as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Methane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from site monitoring or a documented plant-specific treatment model; do not apply an unspecified default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3568,12 +4002,14 @@ Record Methane to air as one atomic elementary output when it crosses the On-sit
 
 Record Dinitrogen monoxide to air as one atomic elementary output when it crosses the On-site wastewater treatment foreground boundary; include it only when the locked route and site records demonstrate this exchange.
 
+Use the net output of the declared ginger processing batch, excluding packaging.
+
 - Selected flow: Dinitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from site monitoring or a documented plant-specific treatment model; do not apply an unspecified default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per declared route batch, normalized to 1 kg net conforming Ginger, processed output excluding packaging mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3591,22 +4027,24 @@ Record Dinitrogen monoxide to air as one atomic elementary output when it crosse
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_route_scope_receiving` | `route_scope_receiving` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_washing_trimming` | `washing_trimming` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_scraping_peeling_slicing` | `scraping_peeling_slicing` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_drying_pretreatment` | `drying_pretreatment` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_drying` | `drying` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_dry_cleaning_grading` | `dry_cleaning_grading` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_crushing_grinding_sieving` | `crushing_grinding_sieving` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_brine_preparation` | `brine_preparation` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_brine_filling_thermal` | `brine_filling_thermal` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_packaging_release` | `packaging_release` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
-| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_route_scope_receiving` | `route_scope_receiving` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_washing_trimming` | `washing_trimming` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_scraping_peeling_slicing` | `scraping_peeling_slicing` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_drying_pretreatment` | `drying_pretreatment` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_drying` | `drying` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_dry_cleaning_grading` | `dry_cleaning_grading` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_crushing_grinding_sieving` | `crushing_grinding_sieving` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_brine_preparation` | `brine_preparation` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_brine_filling_thermal` | `brine_filling_thermal` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_packaging_release` | `packaging_release` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
+| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | all atomic exchanges | batch record, meter, invoice, laboratory result, waste ticket or emission calculation record | batch_id; route_id; product_form; timestamp; flow_name; quantity; unit; meter_or_ticket_id; measurement_method; allocation_driver; evidence_file | Collect route-specific primary records at the exchange point; reconcile them to the batch mass balance and retain source documents. Aggregate only homogeneous batches with the same route, raw-material state, product form, particle-size specification and package; normalize after reconciliation. | native recorded unit and normalized unit | each batch or continuous meter interval, aggregated monthly | representative consecutive production period with dates disclosed | reporting site and named line | per 1 kg reference flow | calibration record, invoice or ticket, laboratory method, batch traceability, reconciliation and reviewer sign-off |
 
 ### Calculation Rules
 

@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净纱线，不含运输包装和可重复使用载体。 |
 | How well | 符合已声明的纤维或纸张身份、纱线结构、线密度、捻向与捻度、水分基准、处理状态及质量规范。 |
 | How long or cycle | 一个完整生产批次；不赋予使用期限功能。 |
-| reference_flow_link | 功能单位由下述单一参考产品流实现。 |
+| reference_flow_link | `finished_yarn_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 植物纺织用纤维纱（包括亚麻、黄麻、椰皮纤维和大麻），皮棉除外，纸纱 `bf8e0cc2-c99b-43a9-b306-d31a7fb8c11f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | route; botanical fibre species or paper grade; single/plied/cabled construction; linear density in tex; twist direction; twist level; moisture basis and measured moisture content; treatment state; package form; plant geography; production period |
 
 构建前景数据包时，每项必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，该数据包的参考流不完整。
+
+产品及交付条件　功能单位由下述单一参考产品流实现。
 
 ## 4. 计量与单位规则
 
@@ -97,12 +99,14 @@ sync_with: pcr.en-US.md
 
 仅对接收适纺亚麻熟条的亚麻纱生产批次记录此投入。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：亚麻熟条 `728fa78a-f638-4d63-86c6-f752fe31b5a2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：投入生产批次的亚麻熟条净称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -112,12 +116,14 @@ sync_with: pcr.en-US.md
 
 仅对黄麻纱生产批次记录此投入。未解析名称指一种适纺的已加工黄麻纤维产品，不指麻屑或混合废物流。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Processed jute fibre for spinning
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：投入生产批次的已加工黄麻纤维净称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -127,12 +133,14 @@ sync_with: pcr.en-US.md
 
 仅对大麻纱生产批次记录此投入，并保留纱厂接收时已声明的准备状态。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Processed true hemp fibre for spinning
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：投入生产批次的已加工大麻纤维净称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -142,12 +150,14 @@ sync_with: pcr.en-US.md
 
 仅对椰壳纤维纱生产批次记录此投入，并保留纱厂接收时已声明的准备状态。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Processed coir fibre for spinning
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：投入生产批次的已加工椰壳纤维净称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -157,12 +167,14 @@ sync_with: pcr.en-US.md
 
 纸纱批次应把纸张原料记录为一种纸条产品。场内分切时，计量投入是分切前纸张，但产品说明仍须识别制成纸条的纸张等级。
 
+原始记录基准　同一生产批次每 1 kg 净成品纸纱。
+
 - 选定流：Paper strip for paper-yarn twisting
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：生产批次投入分切、折叠或加捻的纸张净称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纸纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -172,12 +184,14 @@ sync_with: pcr.en-US.md
 
 记录已声明消费混合下供应的 1-35 kV 交流电。本行不得与热、蒸汽或燃料合并。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：归属于该生产批次的准备、纺纱或加捻、并捻、络筒、调湿和本地辅助设备的计量电量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -187,12 +201,14 @@ sync_with: pcr.en-US.md
 
 仅在纸条润湿、湿法纺纱、调湿或可归属于生产批次的清洗用水跨越过程边界时记录。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：归属于生产批次的水表计量或罐体称量工艺水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
@@ -202,12 +218,14 @@ sync_with: pcr.en-US.md
 
 仅在准备、纺纱、并捻或络筒期间把矿物润滑油施加到纤维或纱线上时记录。其他配制助剂应在前景数据包中分别作为化学或商业身份明确的原子卡记录。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Mineral lubricating oil
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：扣除有据退回量后，发放并由生产批次消耗的净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lubricating_oil`
@@ -225,12 +243,14 @@ sync_with: pcr.en-US.md
 
 只记录符合已声明批次规范和参考流限定信息的纱线。
 
+产出计量　在已声明水分基准下称量的合格净纱线输出，不含运输包装和可重复使用载体。
+
 - 选定流：植物纺织用纤维纱（包括亚麻、黄麻、椰皮纤维和大麻），皮棉除外，纸纱 `bf8e0cc2-c99b-43a9-b306-d31a7fb8c11f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：在已声明水分基准下称量的合格净纱线输出，不含运输包装和可重复使用载体。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_yarn`
@@ -242,12 +262,14 @@ sync_with: pcr.en-US.md
 
 仅在亚麻纱批次产生且废弃材料以亚麻纤维形式离开过程时记录。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Discarded flax fibre from yarn manufacture
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往已声明废物去向的废弃亚麻纤维称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_wastes`
@@ -257,12 +279,14 @@ sync_with: pcr.en-US.md
 
 仅在黄麻纱批次产生且废弃材料以黄麻纤维形式离开过程时记录。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Discarded jute fibre from yarn manufacture
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往已声明废物去向的废弃黄麻纤维称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_wastes`
@@ -272,12 +296,14 @@ sync_with: pcr.en-US.md
 
 仅在大麻纱批次产生且废弃材料以大麻纤维形式离开过程时记录。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Discarded true hemp fibre from yarn manufacture
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往已声明废物去向的废弃大麻纤维称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_wastes`
@@ -287,12 +313,14 @@ sync_with: pcr.en-US.md
 
 仅在椰壳纤维纱批次产生且废弃材料以椰壳纤维形式离开过程时记录。
 
+原始记录基准　同一生产批次每 1 kg 净成品纱。
+
 - 选定流：Discarded coir fibre from yarn manufacture
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往已声明废物去向的废弃椰壳纤维称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_wastes`
@@ -302,12 +330,14 @@ sync_with: pcr.en-US.md
 
 仅在纸纱批次产生且废弃纸条离开过程进入废物管理时记录。
 
+原始记录基准　同一生产批次每 1 kg 净成品纸纱。
+
 - 选定流：Discarded paper strip from paper-yarn manufacture
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往已声明废物去向的废弃纸条称量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一生产批次每 1 kg 净成品纸纱
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_wastes`
@@ -328,16 +358,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `yarn_manufacturing` | `flax_sliver_input`, `jute_fibre_input`, `hemp_fibre_input`, `coir_fibre_input`, `paper_strip_input` | 地磅、秤、批次领用及退料记录 | lot_id; material_identity; supplier; preparation_or_paper_grade; gross_mass; tare_mass; returned_mass; moisture_basis; timestamp | 将收货和批次领料记录与校准秤记录核对，并扣除有据退料。 | kg | 每批 | 覆盖报告期的连续记录 | 报告场址全部纱线生产线 | 按原子材料和批次汇总净投入，不得合并不同材料身份。 | 校准记录；供应商规范；收货记录；批次领料和退料记录 |
-| `cp_electricity` | `yarn_manufacturing` | `medium_voltage_electricity_input` | 电表和生产日志 | meter_id; voltage_level; supply_mix; opening_reading; closing_reading; unit; allocation_key; lot_id; timestamp | 优先使用专用电表；否则依据有据机器运行时间和额定负荷分配经核对的分表总量。 | 电表原单位和 MJ | 每批或每班 | 包括全部运行模式的代表性报告期 | 全部范围内准备、纺纱或加捻、并捻、络筒、调湿及辅助设备 | 用有据单位公式换算，并除以净合格纱线质量。 | 电表校准；与电费单核对；机器运行日志 |
-| `cp_process_water` | `yarn_manufacturing` | `process_water_input` | 水表、罐体质量或批次加水记录 | meter_or_vessel_id; purpose; route; opening_reading; closing_reading; volume_or_mass; temperature_or_density; lot_id; timestamp | 只计量归属于批次的工艺水，并保留体积转质量的证据。 | kg | 每批或每班 | 代表性报告期 | 仅纸条润湿、湿法纺纱、调湿和可归属清洗 | 汇总可归属水质量并除以净合格纱线质量。 | 水表校准；批次单；换算记录 |
-| `cp_lubricating_oil` | `yarn_manufacturing` | `mineral_lubricating_oil_input` | 化学品领用及退回记录 | product_name; composition_or_specification; container_id; issued_mass; returned_mass; lot_id; use_point; timestamp | 称量发放和退回容器，仅把净消耗归属于批次。 | kg | 每次领用和每批 | 完整报告期 | 全部范围内使用点 | 按确切产品身份汇总净消耗并除以净合格纱线质量。 | 秤校准；安全数据表；领用和退回记录 |
+| `cp_material_inputs` | `yarn_manufacturing` | `flax_sliver_input`, `jute_fibre_input`, `hemp_fibre_input`, `coir_fibre_input`, `paper_strip_input` | 地磅、秤、批次领用及退料记录 | lot_id; material_identity; supplier; preparation_or_paper_grade; gross_mass; tare_mass; returned_mass; moisture_basis; timestamp | 将收货和批次领料记录与校准秤记录核对，并扣除有据退料。按原子材料和批次汇总净投入，不得合并不同材料身份。 | kg | 每批 | 覆盖报告期的连续记录 | 报告场址全部纱线生产线 | 每 1 kg 参考流 | 校准记录；供应商规范；收货记录；批次领料和退料记录 |
+| `cp_electricity` | `yarn_manufacturing` | `medium_voltage_electricity_input` | 电表和生产日志 | meter_id; voltage_level; supply_mix; opening_reading; closing_reading; unit; allocation_key; lot_id; timestamp | 优先使用专用电表；否则依据有据机器运行时间和额定负荷分配经核对的分表总量。用有据单位公式换算，并除以净合格纱线质量。 | 电表原单位和 MJ | 每批或每班 | 包括全部运行模式的代表性报告期 | 全部范围内准备、纺纱或加捻、并捻、络筒、调湿及辅助设备 | 每 1 kg 参考流 | 电表校准；与电费单核对；机器运行日志 |
+| `cp_process_water` | `yarn_manufacturing` | `process_water_input` | 水表、罐体质量或批次加水记录 | meter_or_vessel_id; purpose; route; opening_reading; closing_reading; volume_or_mass; temperature_or_density; lot_id; timestamp | 只计量归属于批次的工艺水，并保留体积转质量的证据。汇总可归属水质量并除以净合格纱线质量。 | kg | 每批或每班 | 代表性报告期 | 仅纸条润湿、湿法纺纱、调湿和可归属清洗 | 每 1 kg 参考流 | 水表校准；批次单；换算记录 |
+| `cp_lubricating_oil` | `yarn_manufacturing` | `mineral_lubricating_oil_input` | 化学品领用及退回记录 | product_name; composition_or_specification; container_id; issued_mass; returned_mass; lot_id; use_point; timestamp | 称量发放和退回容器，仅把净消耗归属于批次。按确切产品身份汇总净消耗并除以净合格纱线质量。 | kg | 每次领用和每批 | 完整报告期 | 全部范围内使用点 | 每 1 kg 参考流 | 秤校准；安全数据表；领用和退回记录 |
 | `cp_finished_yarn` | `yarn_manufacturing` | `finished_yarn_output` | 成品秤和质量放行记录 | lot_id; gross_mass; tare_mass; net_mass; moisture_content; moisture_basis; material_identity; construction; tex; twist_direction; twist_level; treatment_state; package_form; release_status | 将合格纱线与载体和次品纱分开称量；保留质量放行记录和试验条件。 | kg | 每批 | 完整报告期 | 报告场址全部纱线生产线 | 在已声明水分基准下汇总合格净纱线；次品纱不得作为参考产品。 | 秤校准；水分试验；ISO 2060 或等效记录；ISO 2061 或等效记录；批次放行证书 |
-| `cp_solid_wastes` | `yarn_manufacturing` | `flax_fibre_waste`, `jute_fibre_waste`, `hemp_fibre_waste`, `coir_fibre_waste`, `paper_strip_waste` | 废物秤、容器和外运记录 | lot_id; exact_material_identity; container_id; gross_mass; tare_mass; destination; recovery_or_disposal_route; timestamp | 分开收集并称量每项原子废物流；连续收集无法逐批称量时采用有据抽样和核对方法。 | kg | 每批或每次废物外运 | 完整报告期 | 全部范围内废物收集点 | 分别汇总每种确切废物材料，并除以净合格纱线质量。 | 秤校准；废物转移单；去向证据；核对记录 |
+| `cp_solid_wastes` | `yarn_manufacturing` | `flax_fibre_waste`, `jute_fibre_waste`, `hemp_fibre_waste`, `coir_fibre_waste`, `paper_strip_waste` | 废物秤、容器和外运记录 | lot_id; exact_material_identity; container_id; gross_mass; tare_mass; destination; recovery_or_disposal_route; timestamp | 分开收集并称量每项原子废物流；连续收集无法逐批称量时采用有据抽样和核对方法。分别汇总每种确切废物材料，并除以净合格纱线质量。 | kg | 每批或每次废物外运 | 完整报告期 | 全部范围内废物收集点 | 每 1 kg 参考流 | 秤校准；废物转移单；去向证据；核对记录 |
 
 ### 计算规则
 

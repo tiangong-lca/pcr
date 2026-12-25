@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 可食产品净质量，不含包装 |
 | How well | 健全的欧亚葡萄干，不包括 currant 类型，并满足所申报的含水率、形态、处理、涂层、清洁度和食品级规范 |
 | How long or cycle | 包装设施门口放行的一个生产批次；贮存时间不属于功能单位，建模时应另行申报 |
-| reference_flow_link | 1 kg 参考产品流实现该功能单位 |
+| reference_flow_link | `packaged_raisins` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 葡萄干 `e2741aa4-2dfe-487f-a0fe-fd5d6dd3302d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 葡萄物种及品种或品种组；籽类型和形态；干燥技术；未经处理、经处理或经保藏状态；浸渍、硫处理、漂白、巴氏杀菌、涂层和去籽状态；放行含水率及测试方法；调湿方式；净质量基准；散装或零售包装形式及包装材料；食品级规范；生产地域和时期 |
 
 构建前景数据包时，`必需限定信息` 中每一项均应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中申报。缺失限定信息将使参考流不完整。
+
+产品及交付条件　1 kg 参考产品流实现该功能单位
+
+计量口径　1 kg 净质量
 
 ## 4. 计量与单位规则
 
@@ -108,7 +112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给代表批次的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_batch`
@@ -131,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供给该批次的实测或对账水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_batch`
@@ -153,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应形态计量的材料质量；仅在有不使用记录时记零或省略
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_batch`
@@ -180,7 +184,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_batch`
@@ -204,7 +208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往各处理或回收路线的实测或质量平衡对账数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_batch`
@@ -232,7 +236,7 @@ sync_with: pcr.en-US.md
 - 数量规则：`grape_receiving_pretreatment` 的链接实测输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_batch`
@@ -254,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给批次的计量、发票或设备日志能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch`
@@ -280,7 +284,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测干燥器出口质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_batch`
@@ -300,12 +304,14 @@ sync_with: pcr.en-US.md
 
 根据批次质量和含水率平衡计算去除水量。实测液体排放或废水应另行报告，不得归类为排入空气的水。
 
+计算依据　按 `calc_drying_water_balance` 计算。
+
 - 选定流：Water to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_drying_water_balance` 计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_batch`
@@ -333,7 +339,7 @@ sync_with: pcr.en-US.md
 - 数量规则：`grape_drying` 的链接实测输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_batch`
@@ -355,7 +361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按供应形态实测的施用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_batch`
@@ -378,7 +384,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给批次的计量或设备日志能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_batch`
@@ -404,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：放行至包装的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_batch`
@@ -429,7 +435,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往各去向的实测或质量平衡对账数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_batch`
@@ -457,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：`raisin_finishing` 的链接实测输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_batch`
@@ -479,7 +485,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测、物料清单或采购对账包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_batch`
@@ -502,7 +508,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给包装输出的计量或设备日志能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_batch`
@@ -523,12 +529,14 @@ sync_with: pcr.en-US.md
 
 参考输出为经核实的放行葡萄干可食净质量。包装质量和皮重保持为独立投入。
 
+产出计量　固定归一化输出 1 kg 经核实葡萄干净质量。
+
 - 选定流：葡萄干 `e2741aa4-2dfe-487f-a0fe-fd5d6dd3302d`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定归一化输出 1 kg 经核实葡萄干净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-pef-2021-2279`
@@ -553,7 +561,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往各处理或回收去向的实测或材料平衡对账数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装葡萄干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_batch`
@@ -577,14 +585,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_batch` | `grape_receiving_pretreatment` | 接收葡萄、水、处理材料、预处理葡萄和残余物 | 批次记录 | batch_id; supplier_lot; grape_species; variety_group; origin; received_mass_kg; incoming_condition; water_kg; material_name; material_mass_kg; prepared_mass_kg; residue_type; residue_mass_kg; destination | 使用校准秤、仪表、配方单和废物记录对同一批次进行对账 | kg | 每批 | 代表生产期内全部批次 | 所有纳入的接收和预处理操作 | 按已识别流和批次求和，再除以经核实包装净输出 | 校准记录；供应商证书；配方记录；批次质量平衡；废物转移记录 |
-| `cp_drying_batch` | `grape_drying` | 葡萄投入、能源载体、干燥输出、含水率和去除水量 | 批次和仪表记录 | batch_id; drying_technique; sequence; grape_input_kg; input_moisture_pct; energy_carrier; energy_quantity; energy_unit; dried_output_kg; exit_moisture_pct; liquid_loss_kg; drying_time | 批次关联秤、含水率测试、公用工程仪表、发票和设备日志 | kg; % by mass; kWh; MJ; h | 每批和每个计量期间 | 覆盖季节变化的全部代表性干燥批次 | 所有申报干燥设备和阶段 | 将能源对账至批次；计算产出质量加权含水率和批次质量平衡；归一化至包装净输出 | 秤和含水率方法记录；仪表对账；路线日志；质量平衡闭合 |
-| `cp_finishing_batch` | `raisin_finishing` | 干葡萄投入、调湿材料、能源、合格葡萄干和残余物 | 批次记录 | batch_id; dried_input_kg; operation; water_added_kg; material_name; material_mass_kg; energy_quantity; energy_unit; accepted_mass_kg; release_moisture_pct; style; treatment_status; residue_type; residue_mass_kg; destination | 校准秤、实验室或经验证含水率方法、配方单、仪表和处置记录 | kg; % by mass; kWh; MJ | 每批 | 代表期内全部整理批次 | 所有纳入的调湿、清洁、分选、涂层和巴氏杀菌操作 | 按流分别求和；按质量加权含水率结果；归一化至包装净输出 | 校准和测试记录；食品级供应商规范；批次放行；残余物对账 |
-| `cp_packaging_batch` | `raisin_packaging` | 葡萄干投入、净输出、包装材料、能源和废料 | 包装运行记录 | batch_id; package_format; units_filled; declared_net_mass_kg; verified_net_mass_kg; tare_kg; material_name; material_mass_kg; energy_quantity; energy_unit; scrap_type; scrap_mass_kg; destination | 检重秤或校准秤、包装物料清单、库存对账、仪表和废料记录 | kg; kWh; MJ; count | 每次包装运行 | 与代表性葡萄干批次关联的全部运行 | 所有纳入的散装和零售包装配置 | 计算核实净输出；分别汇总各包装材料和废物路线；归一化至净输出 | 秤检查；法定计量或内部核实记录；物料清单；库存和废料对账 |
+| `cp_receiving_batch` | `grape_receiving_pretreatment` | 接收葡萄、水、处理材料、预处理葡萄和残余物 | 批次记录 | batch_id; supplier_lot; grape_species; variety_group; origin; received_mass_kg; incoming_condition; water_kg; material_name; material_mass_kg; prepared_mass_kg; residue_type; residue_mass_kg; destination | 使用校准秤、仪表、配方单和废物记录对同一批次进行对账。按已识别流和批次求和，再除以经核实包装净输出 | kg | 每批 | 代表生产期内全部批次 | 所有纳入的接收和预处理操作 | 每 1 kg 参考流 | 校准记录；供应商证书；配方记录；批次质量平衡；废物转移记录 |
+| `cp_drying_batch` | `grape_drying` | 葡萄投入、能源载体、干燥输出、含水率和去除水量 | 批次和仪表记录 | batch_id; drying_technique; sequence; grape_input_kg; input_moisture_pct; energy_carrier; energy_quantity; energy_unit; dried_output_kg; exit_moisture_pct; liquid_loss_kg; drying_time | 批次关联秤、含水率测试、公用工程仪表、发票和设备日志。将能源对账至批次；计算产出质量加权含水率和批次质量平衡；归一化至包装净输出 | kg; % by mass; kWh; MJ; h | 每批和每个计量期间 | 覆盖季节变化的全部代表性干燥批次 | 所有申报干燥设备和阶段 | 每 1 kg 参考流 | 秤和含水率方法记录；仪表对账；路线日志；质量平衡闭合 |
+| `cp_finishing_batch` | `raisin_finishing` | 干葡萄投入、调湿材料、能源、合格葡萄干和残余物 | 批次记录 | batch_id; dried_input_kg; operation; water_added_kg; material_name; material_mass_kg; energy_quantity; energy_unit; accepted_mass_kg; release_moisture_pct; style; treatment_status; residue_type; residue_mass_kg; destination | 校准秤、实验室或经验证含水率方法、配方单、仪表和处置记录。按流分别求和；按质量加权含水率结果；归一化至包装净输出 | kg; % by mass; kWh; MJ | 每批 | 代表期内全部整理批次 | 所有纳入的调湿、清洁、分选、涂层和巴氏杀菌操作 | 每 1 kg 参考流 | 校准和测试记录；食品级供应商规范；批次放行；残余物对账 |
+| `cp_packaging_batch` | `raisin_packaging` | 葡萄干投入、净输出、包装材料、能源和废料 | 包装运行记录 | batch_id; package_format; units_filled; declared_net_mass_kg; verified_net_mass_kg; tare_kg; material_name; material_mass_kg; energy_quantity; energy_unit; scrap_type; scrap_mass_kg; destination | 检重秤或校准秤、包装物料清单、库存对账、仪表和废料记录。计算核实净输出；分别汇总各包装材料和废物路线；归一化至净输出 | kg; kWh; MJ; count | 每次包装运行 | 与代表性葡萄干批次关联的全部运行 | 所有纳入的散装和零售包装配置 | 每 1 kg 参考流 | 秤检查；法定计量或内部核实记录；物料清单；库存和废料对账 |
 
 ### 计算规则
 

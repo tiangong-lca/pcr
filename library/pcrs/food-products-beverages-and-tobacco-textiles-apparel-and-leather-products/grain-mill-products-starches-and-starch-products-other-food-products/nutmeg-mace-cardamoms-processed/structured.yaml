@@ -16,7 +16,7 @@ functional_unit:
   how_much: "1 kg net powder as delivered in the declared 25 kg lined sack"
   how_well: "Ground/powdered seed only; moisture <= 8.0% w/w; total ash <= 3.0% dry basis; acid-insoluble ash <= 0.5% dry basis; water-insoluble ash <= 1.5% dry basis; volatile oil >= 5.0 ml/100 g dry basis; no live insects; particle-size contract declared"
   how_long_or_cycle: "One released production lot; on-site holding through factory-gate dispatch only"
-  reference_flow_link: "rf_ground_nutmeg_powder"
+  reference_flow_link: "reference_ground_nutmeg_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -61,7 +61,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Require traceable datasets for dried shelled kernels, electricity, purchased saturated steam, potable water, kraft paper, LDPE and ethanol disinfectant; disclose proxy geography, technology, age and omitted operations"
   disclosure: "Declare the exact route_lock, all included processes, meter coverage, moisture basis, particle-size contract, packaging bill, sanitation events, waste destinations, direct releases, cut-offs and proxies"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Nutmeg, mace, cardamoms, processed"
     uuid: "55268cb7-f7b1-4d34-9c53-cc3f158b52d8"
@@ -185,7 +185,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed reference powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -207,14 +207,14 @@ process_inventory:
           name: "Electricity, low voltage, at facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg cleaned whole kernels."
           amount:
             expression: "Metered electricity for intake conveyor, aspirator, sorter, magnets and dust collection"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cleaned whole kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_cleaning
@@ -241,14 +241,14 @@ process_inventory:
           name: "Cleaned whole nutmeg kernels, Myristica fragrans"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per receiving-cleaning lot."
           amount:
             expression: "Measured kernels released to steam treatment after inventory correction"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per receiving-cleaning lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_cleaning
@@ -261,14 +261,14 @@ process_inventory:
           name: "Rejected nutmeg kernels"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg cleaned whole kernels."
           amount:
             expression: "Weighed mouldy, insect-damaged or otherwise rejected kernels sent to declared waste destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cleaned whole kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_cleaning
@@ -289,14 +289,14 @@ process_inventory:
           name: "Plant debris separated from nutmeg kernels"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried kernel input."
           amount:
             expression: "Weighed stems, leaves and other plant debris sent to declared waste destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dried kernel input"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_cleaning
@@ -308,14 +308,14 @@ process_inventory:
           name: "Stones separated from nutmeg kernels"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried kernel input."
           amount:
             expression: "Weighed stones sent to declared waste destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dried kernel input"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_cleaning
@@ -327,14 +327,14 @@ process_inventory:
           name: "Metal foreign matter separated from nutmeg kernels"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried kernel input."
           amount:
             expression: "Weighed ferrous and non-ferrous metal pieces sent to declared waste destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dried kernel input"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_cleaning
@@ -346,14 +346,14 @@ process_inventory:
           name: "Captured nutmeg dust from receiving and cleaning"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg cleaned whole kernels."
           amount:
             expression: "Weighed dust removed from aspiration and filters and transferred as waste"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cleaned whole kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_cleaning
@@ -367,14 +367,14 @@ process_inventory:
           name: "Particulate matter, aerodynamic diameter < 10 um, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg cleaned whole kernels."
           amount:
             expression: "pm10_kg = measured_concentration_kg_per_m3 * exhaust_volume_m3, after documented control"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cleaned whole kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_receiving_cleaning
@@ -398,14 +398,14 @@ process_inventory:
           name: "Cleaned whole nutmeg kernels, Myristica fragrans"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per steam-treatment campaign."
           amount:
             expression: "Measured mass charged to the continuous steam system"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per steam-treatment campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_steam_decontamination
@@ -418,14 +418,14 @@ process_inventory:
           name: "Saturated steam, purchased, at facility"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg steam-treated kernels."
           amount:
             expression: "Metered steam delivered to the treatment chamber, corrected for condensate return when applicable"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg steam-treated kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_steam_decontamination
@@ -446,14 +446,14 @@ process_inventory:
           name: "Electricity, low voltage, at facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg steam-treated kernels."
           amount:
             expression: "Metered electricity for conveyors, vacuum, controls, fans and auxiliaries"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg steam-treated kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_steam_decontamination
@@ -479,14 +479,14 @@ process_inventory:
           name: "Steam-treated wet whole nutmeg kernels, Myristica fragrans"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per steam-treatment campaign."
           amount:
             expression: "Measured mass leaving treatment with moisture, time and temperature linked to campaign record"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per steam-treatment campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_steam_decontamination
@@ -500,14 +500,14 @@ process_inventory:
           name: "Steam-treatment condensate wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg steam-treated kernels."
           amount:
             expression: "Metered or mass-balance-calculated condensate collected for sewer or off-site treatment; do not merge with sanitation wastewater"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg steam-treated kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_steam_decontamination
@@ -534,14 +534,14 @@ process_inventory:
           name: "Steam-treated wet whole nutmeg kernels, Myristica fragrans"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per dryer lot."
           amount:
             expression: "Measured wet-kernel mass charged to the dryer"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per dryer lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electric_drying_cooling
@@ -554,14 +554,14 @@ process_inventory:
           name: "Electricity, low voltage, at facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried cooled kernels."
           amount:
             expression: "Metered electricity for electric heaters, circulation fans, exhaust fans, conveyors and cooling fans"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dried cooled kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electric_drying_cooling
@@ -588,14 +588,14 @@ process_inventory:
           name: "Dried and cooled whole nutmeg kernels, Myristica fragrans"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per dryer lot."
           amount:
             expression: "Measured released mass after moisture and temperature acceptance"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per dryer lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electric_drying_cooling
@@ -611,14 +611,14 @@ process_inventory:
           name: "Water, vapour, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg dried cooled kernels."
           amount:
             expression: "water_vapour_kg = wet_kernel_water_kg - dried_kernel_water_kg - collected_liquid_water_kg"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg dried cooled kernels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_electric_drying_cooling
@@ -643,14 +643,14 @@ process_inventory:
           name: "Dried and cooled whole nutmeg kernels, Myristica fragrans"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per milling lot."
           amount:
             expression: "Measured kernel mass charged to milling after inventory correction"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per milling lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_sieving
@@ -663,14 +663,14 @@ process_inventory:
           name: "Electricity, low voltage, at facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg conforming loose powder."
           amount:
             expression: "Metered electricity for hammer mill, sieve, conveyor, magnet, metal detector and dust collector"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming loose powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_sieving
@@ -697,14 +697,14 @@ process_inventory:
           name: "Ground nutmeg powder, Myristica fragrans, loose"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per milling lot."
           amount:
             expression: "Measured powder passing the declared sieve and metal-control release criteria"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per milling lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_sieving
@@ -718,14 +718,14 @@ process_inventory:
           name: "Off-spec ground nutmeg powder"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg conforming loose powder."
           amount:
             expression: "Weighed off-spec powder sent to waste; documented internal rework is excluded from net waste and retained as an internal loop"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming loose powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_sieving
@@ -745,14 +745,14 @@ process_inventory:
           name: "Captured nutmeg dust from milling and sieving"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg conforming loose powder."
           amount:
             expression: "Weighed dust removed from filters and transferred as waste; do not merge with off-spec powder"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming loose powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_sieving
@@ -766,14 +766,14 @@ process_inventory:
           name: "Particulate matter, aerodynamic diameter < 10 um, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per 1 kg conforming loose powder."
           amount:
             expression: "pm10_kg = measured_concentration_kg_per_m3 * exhaust_volume_m3, after documented control"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming loose powder"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_grinding_sieving
@@ -797,14 +797,14 @@ process_inventory:
           name: "Ground nutmeg powder, Myristica fragrans, loose"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per packing lot."
           amount:
             expression: "Measured loose powder issued to packing after inventory correction"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packing lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing
@@ -822,7 +822,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed reference powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -849,7 +849,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed reference powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -876,7 +876,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed reference powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -905,13 +905,13 @@ process_inventory:
           flow_ref:
             uuid: "55268cb7-f7b1-4d34-9c53-cc3f158b52d8"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Output measurement — Fixed reference amount of 1 kg net conforming packed powder."
           amount:
-            expression: "Fixed reference amount of 1 kg net conforming packed powder"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg packed reference powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -931,7 +931,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed reference powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -950,7 +950,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed reference powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -975,7 +975,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed reference powder supported by sanitation interval"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1011,7 +1011,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed reference powder supported by sanitation interval"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1039,14 +1039,14 @@ process_inventory:
           name: "Water, potable, at facility"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per documented cleaning event, then allocated only to attributable production."
           amount:
             expression: "Metered minimum water used in the controlled event"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per documented cleaning event, then allocated only to attributable production"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_controlled_wet_cleaning
@@ -1066,14 +1066,14 @@ process_inventory:
           name: "Ethanol, food-contact disinfectant, active ingredient"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per documented cleaning event, then allocated only to attributable production."
           amount:
             expression: "Issued disinfectant solution mass multiplied by measured or certificate active-ethanol fraction"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per documented cleaning event, then allocated only to attributable production"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_controlled_wet_cleaning
@@ -1093,14 +1093,14 @@ process_inventory:
           name: "Electricity, low voltage, at facility"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per documented cleaning event, then allocated only to attributable production."
           amount:
             expression: "Metered or runtime-allocated electricity for ventilation and complete post-cleaning drying"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per documented cleaning event, then allocated only to attributable production"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_controlled_wet_cleaning
@@ -1120,14 +1120,14 @@ process_inventory:
           name: "Controlled-cleaning wastewater containing ethanol residues"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per documented cleaning event, then allocated only to attributable production."
           amount:
             expression: "Metered or event water-balance wastewater transferred to sewer or off-site treatment"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per documented cleaning event, then allocated only to attributable production"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_controlled_wet_cleaning
@@ -1141,14 +1141,14 @@ process_inventory:
           name: "Ethanol, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — per documented cleaning event, then allocated only to attributable production."
           amount:
             expression: "ethanol_to_air_kg = ethanol_input_kg - ethanol_in_wastewater_kg - ethanol_in_collected_residue_kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per documented cleaning event, then allocated only to attributable production"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_controlled_wet_cleaning
@@ -1182,84 +1182,84 @@ dataset_production:
       flow_role: "all_atomic_cards"
       record_type: "batch_meter_waste_emission_records"
       raw_fields: "lot_id; species; kernel_form; input_mass_kg; input_moisture_percent; output_mass_kg; rejected_kernel_mass_kg; plant_debris_mass_kg; stone_mass_kg; metal_mass_kg; captured_dust_mass_kg; electricity_kwh; pm10_concentration_kg_per_m3; exhaust_volume_m3; inventory_change_kg"
-      collection_method: "calibrated_weighing; calibrated_metering; representative_sampling; direct_waste_weighing; substance_specific_emission_measurement"
+      collection_method: "calibrated_weighing; calibrated_metering; representative_sampling; direct_waste_weighing; substance_specific_emission_measurement. inventory_correct_each_atomic_flow_then_normalize_to_cleaned_kernel_output_and_reference_product"
       unit: "kg; kWh; percent_wet_basis; kg_per_m3; m3"
       frequency: "each_lot_and_meter_interval"
       temporal_coverage: "all_represented_lots_and_operating_modes"
       site_scope: "reporting_facility_receiving_and_cleaning_equipment"
-      aggregation_rule: "inventory_correct_each_atomic_flow_then_normalize_to_cleaned_kernel_output_and_reference_product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale_calibration; meter_calibration; sampling_report; lot_traceability; mass_balance; destination_receipt"
     - protocol_id: cp_steam_decontamination
       process_id: "steam_decontamination"
       flow_role: "all_atomic_cards"
       record_type: "campaign_meter_process_validation_records"
       raw_fields: "campaign_id; kernel_input_kg; steam_input_kg; condensate_return_kg; electricity_kwh; treatment_time_s; treatment_temperature_c; pressure_kpa; wet_kernel_output_kg; output_moisture_percent; condensate_wastewater_kg"
-      collection_method: "calibrated_weighing; steam_metering; electricity_metering; continuous_time_temperature_logging; wastewater_metering_or_balance"
+      collection_method: "calibrated_weighing; steam_metering; electricity_metering; continuous_time_temperature_logging; wastewater_metering_or_balance. campaign_reconcile_then_normalize_to_steam_treated_kernel_output_and_reference_product"
       unit: "kg; kWh; s; degC; kPa; percent_wet_basis"
       frequency: "each_campaign_and_meter_interval"
       temporal_coverage: "all_represented_treatment_campaigns"
       site_scope: "reporting_facility_continuous_steam_system"
-      aggregation_rule: "campaign_reconcile_then_normalize_to_steam_treated_kernel_output_and_reference_product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "validation_study; sensor_calibration; steam_meter_calibration; time_temperature_record; water_balance; lot_traceability"
     - protocol_id: cp_electric_drying_cooling
       process_id: "electric_drying_cooling"
       flow_role: "all_atomic_cards"
       record_type: "dryer_batch_meter_laboratory_records"
       raw_fields: "dryer_lot_id; wet_kernel_input_kg; input_moisture_percent; electricity_kwh; dryer_time_h; dryer_temperature_c; dried_kernel_output_kg; output_moisture_percent; output_temperature_c; collected_liquid_water_kg"
-      collection_method: "calibrated_weighing; electricity_metering; continuous_temperature_logging; validated_moisture_test; water_mass_balance"
+      collection_method: "calibrated_weighing; electricity_metering; continuous_temperature_logging; validated_moisture_test; water_mass_balance. paired_moisture_mass_balance_then_normalize_to_dried_cooled_kernel_output_and_reference_product"
       unit: "kg; kWh; h; degC; percent_wet_basis"
       frequency: "each_dryer_lot_and_meter_interval"
       temporal_coverage: "all_represented_dryer_lots"
       site_scope: "reporting_facility_electric_dryer_and_ambient_cooler"
-      aggregation_rule: "paired_moisture_mass_balance_then_normalize_to_dried_cooled_kernel_output_and_reference_product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale_calibration; meter_calibration; moisture_method; temperature_log; release_record; water_balance"
     - protocol_id: cp_grinding_sieving
       process_id: "grinding_sieving"
       flow_role: "all_atomic_cards"
       record_type: "mill_batch_meter_quality_waste_emission_records"
       raw_fields: "mill_lot_id; kernel_input_kg; electricity_kwh; sieve_spec; powder_output_kg; offspec_waste_kg; captured_dust_kg; pm10_concentration_kg_per_m3; exhaust_volume_m3; rework_kg; inventory_change_kg"
-      collection_method: "calibrated_weighing; electricity_metering; sieve_test; direct_waste_weighing; substance_specific_emission_measurement"
+      collection_method: "calibrated_weighing; electricity_metering; sieve_test; direct_waste_weighing; substance_specific_emission_measurement. exclude_internal_rework_from_net_exchange_totals_reconcile_atomic_flows_then_normalize_to_conforming_loose_powder"
       unit: "kg; kWh; kg_per_m3; m3"
       frequency: "each_mill_lot_and_meter_interval"
       temporal_coverage: "all_represented_milling_lots_and_particle_sizes"
       site_scope: "reporting_facility_mill_sieve_metal_control_and_dust_collector"
-      aggregation_rule: "exclude_internal_rework_from_net_exchange_totals_reconcile_atomic_flows_then_normalize_to_conforming_loose_powder"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale_calibration; meter_calibration; sieve_test; metal_detector_check; sampling_report; mass_balance"
     - protocol_id: cp_packing
       process_id: "packing"
       flow_role: "all_atomic_cards"
       record_type: "packing_batch_bom_meter_quality_waste_records"
       raw_fields: "packing_lot_id; loose_powder_input_kg; conforming_sack_count; rejected_sack_count; net_powder_output_kg; kraft_mass_per_sack_kg; ldpe_mass_per_liner_kg; kraft_scrap_kg; ldpe_scrap_kg; electricity_kwh; moisture_percent; volatile_oil_ml_per_100g_dry; particle_size_result"
-      collection_method: "calibrated_weighing; verified_component_mass; packaging_issue_reconciliation; electricity_metering; validated_laboratory_test"
+      collection_method: "calibrated_weighing; verified_component_mass; packaging_issue_reconciliation; electricity_metering; validated_laboratory_test. component_specific_packaging_balance_and_net_product_normalization_to_1kg_reference_product"
       unit: "kg; count; kWh; percent_wet_basis; ml_per_100g_dry"
       frequency: "each_packing_lot_and_meter_interval"
       temporal_coverage: "all_represented_packing_lots"
       site_scope: "reporting_facility_25kg_lined_sack_line"
-      aggregation_rule: "component_specific_packaging_balance_and_net_product_normalization_to_1kg_reference_product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale_calibration; packaging_bom; component_mass_check; meter_calibration; laboratory_release; lot_traceability"
     - protocol_id: cp_dry_sanitation
       process_id: "dry_sanitation"
       flow_role: "all_atomic_cards"
       record_type: "sanitation_runtime_waste_records"
       raw_fields: "sanitation_event_id; start_time; end_time; supported_lot_ids; vacuum_runtime_h; vacuum_power_kw; electricity_kwh; collected_residue_kg; waste_destination"
-      collection_method: "sanitation_log; meter_or_runtime_power_calculation; direct_residue_weighing"
+      collection_method: "sanitation_log; meter_or_runtime_power_calculation; direct_residue_weighing. allocate_only_to_supported_lots_by_recorded_output_mass_never_to_unrelated_production"
       unit: "h; kW; kWh; kg"
       frequency: "each_sanitation_event"
       temporal_coverage: "all_routine_events_supporting_represented_lots"
       site_scope: "post_treatment_dry_hygiene_area"
-      aggregation_rule: "allocate_only_to_supported_lots_by_recorded_output_mass_never_to_unrelated_production"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sanitation_verification; equipment_record; waste_scale_record; destination_receipt; lot_linkage"
     - protocol_id: cp_controlled_wet_cleaning
       process_id: "controlled_wet_cleaning"
       flow_role: "all_atomic_cards"
       record_type: "corrective_event_water_chemical_energy_waste_emission_records"
       raw_fields: "event_id; trigger; attributable_lot_ids; water_input_kg; disinfectant_solution_kg; ethanol_fraction; electricity_kwh; wastewater_kg; wastewater_ethanol_kg; collected_residue_ethanol_kg; drying_verification; restart_authorization"
-      collection_method: "event_authorization; water_metering; chemical_issue_reconciliation; electricity_metering_or_runtime_calculation; wastewater_metering_or_balance; ethanol_mass_balance"
+      collection_method: "event_authorization; water_metering; chemical_issue_reconciliation; electricity_metering_or_runtime_calculation; wastewater_metering_or_balance; ethanol_mass_balance. event_specific_atomic_balance_allocate_only_to_attributable_lots_no_probability_weighting"
       unit: "kg; fraction; kWh"
       frequency: "each_gated_corrective_event"
       temporal_coverage: "only_documented_events_attributable_to_represented_production"
       site_scope: "controlled_cleaning_area_and_affected_equipment"
-      aggregation_rule: "event_specific_atomic_balance_allocate_only_to_attributable_lots_no_probability_weighting"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "corrective_action_record; meter_calibration; supplier_certificate; drying_verification; environmental_result; restart_authorization; event_mass_balance"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1335,6 +1335,15 @@ dataset_production:
       output: "controlled_cleaning_ethanol_air_kg"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_route_identity
       applies_to: "Reference product and all material lots"
@@ -1450,19 +1459,19 @@ data_sources:
     used_for: "Normalization; dry-mass and water-vapour calculation; packaging and ethanol balances; process reconciliation; physical QA bounds; no-credit waste handling"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9d9c53d1c43556044b5f367daa5357ea75f63d133eeb19a87266f3d9b24ccc97"
+  source_sha256: "sha256:86cb745cdffcf45c28907bee16d1ac1a6b5409de9162cd4404f9c9a3ea24955f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6108"
+    - unit_id: "normative_6158"
       family: "system_boundary"
       span:
         start:
-          offset: 6108
-          line: 64
+          offset: 6158
+          line: 66
           column: 1
         end:
-          offset: 9831
-          line: 89
+          offset: 9881
+          line: 91
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground begins at the reporting facility's receipt of dried whole shelled *Myristica fragrans* kernels with an upstream dataset and ends at release of conforming packed ground powder at the same facility gate. Included operations are receiving inspection, dry sorting and foreign-matter control, continuous saturated-steam treatment, electric redrying and ambient cooling, hammer milling, sieving, dust collection, metal control, lined-sack packing, routine dry sanitation, conditional controlled wet cleaning, on-site wastewater collection before transfer, waste handling before transfer, and direct releases.\n\nAgriculture, harvest, fruit opening, mace separation, primary seed drying, shell cracking, upstream transport before kernel receipt, downstream distribution, food use and packaging end-of-life are outside the foreground and require separate datasets when included in an LCA. No refrigeration and no fuel combustion occur in the locked foreground route. A facility using refrigerated cooling, a fuel-fired dryer, on-site steam generation, irradiation, fumigation or another microbial-reduction route must not average that route into this dataset.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Receipt of dried whole shelled *Myristica fragrans* Houtt. kernels with supplier, origin, lot, moisture, condition and upstream dataset declared |\n| starting_condition_role | Upstream cut-in point; all locked-route operations after receipt are foreground |\n| product_classification_scope | Ground/powdered nutmeg seed under this semantic route; CPC 3.0 code 23923 is classification context, not permission to mix species or forms |\n| recursive_input_rule | Internal conforming powder rework remains an internal loop; purchased processed nutmeg powder is a separate input with its own upstream dataset and may not recursively replace dried-kernel input |\n| upstream_dataset_requirement | Require traceable datasets for dried shelled kernels, electricity, purchased saturated steam, potable water, kraft paper, LDPE and ethanol disinfectant; disclose proxy geography, technology, age and omitted operations |\n| disclosure | Declare the exact route_lock, all included processes, meter coverage, moisture basis, particle-size contract, packaging bill, sanitation events, waste destinations, direct releases, cut-offs and proxies |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_lock` | Product and process scope | Include only the locked *Myristica fragrans* ground-powder route; reject aggregation with mace, cardamom, whole/broken nutmeg or another decontamination route. | `codex-cxs-352-2022` |\n| `boundary_process_completeness` | Foreground operations | Include receiving/cleaning, steam treatment, electric redrying/cooling, milling/sieving, packing and dry sanitation; include controlled wet cleaning only for documented events meeting its gate. | `codex-cxs-352-2022`; `codex-cxc-75-2015`; `fao-herb-spice-quality-assurance`; `fda-spice-risk-profile-2017` |\n| `boundary_atomic_inventory` | Inventory exchanges | Apply `atomic_flows:v1`; every carrier, material, cleaning agent, waste and direct emission is a separate row, and aggregate placeholders are invalid. |  |\n| `boundary_post_lethality_hygiene` | After steam treatment | Keep post-treatment drying, grinding and packing areas dry and segregated; record material or utility consequences of controls and corrective sanitation. | `codex-cxc-75-2015` |\n| `boundary_factory_gate` | Reference product | End at net conforming powder in the declared lined sack at the processor gate; downstream transport, use and end-of-life are excluded. |  |\n\n"
       headings:
@@ -1481,12 +1490,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6108
-              line: 64
+              offset: 6158
+              line: 66
               column: 1
             end:
-              offset: 6129
-              line: 64
+              offset: 6179
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1501,16 +1510,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_60049"
+    - unit_id: "normative_61173"
       family: "allocation"
       span:
         start:
-          offset: 60049
-          line: 1220
+          offset: 61173
+          line: 1282
           column: 1
         end:
-          offset: 61441
-          line: 1229
+          offset: 62565
+          line: 1291
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_directly` | Shared utilities and sanitation | Use submetering and process subdivision first. Allocate a shared meter only from documented equipment runtime and rated-load or measured-load data. Allocate sanitation only to lots supported by its recorded interval or corrective event. | `mass-balance-identity` |\n| `allocation_no_coproduct_route` | Locked foreground route | The declared route produces one reference product and wastes; no co-product allocation is permitted. Internal rework is an internal loop and receives no separate credit or burden. | `mass-balance-identity` |\n| `allocation_waste_destination` | Rejected kernels, foreign matter, dust, off-spec powder, packaging scrap and wastewater | Keep each output as a waste flow with its actual destination. Do not apply avoided-burden credit. If an output is sold as a product, the dataset no longer conforms to `allocation_no_coproduct_route` and requires explicit re-authoring and review. | `mass-balance-identity` |\n| `allocation_no_route_average` | Steam, sanitation and alternative technologies | Do not probability-weight, market-average or otherwise combine the locked route with untreated, irradiation, fumigation, fuel-dried, refrigerated or no-event corrective-cleaning routes. |  |\n\n"
       headings:
@@ -1529,12 +1538,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 60049
-              line: 1220
+              offset: 61173
+              line: 1282
               column: 1
             end:
-              offset: 60089
-              line: 1220
+              offset: 61213
+              line: 1282
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1549,16 +1558,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_72101"
+    - unit_id: "normative_73939"
       family: "validation"
       span:
         start:
-          offset: 72101
-          line: 1270
+          offset: 73939
+          line: 1333
           column: 1
         end:
-          offset: 74972
-          line: 1286
+          offset: 76810
+          line: 1349
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail unless reference amount is 1 kg, product UUID is `55268cb7-f7b1-4d34-9c53-cc3f158b52d8`, type is Product flow, quantitative property is Mass, and every required qualifier is present. | `codex-cxs-352-2022` |\n| `validate_species_form_lock` | Product scope | Fail if species is not `Myristica_fragrans_Houtt`, product_form is not `ground_powdered_seed`, or any mace, cardamom, whole/broken product or blend is averaged into the inventory. | `codex-cxs-352-2022` |\n| `validate_route_lock` | Process map | Fail if the dataset mixes or substitutes untreated, irradiation, fumigation, fuel-fired drying, refrigerated cooling or another microbial-reduction route. | `codex-cxc-75-2015`; `fda-spice-risk-profile-2017` |\n| `validate_quality_limits` | Packed powder | Fail when moisture > 8.0% w/w, total ash > 3.0% dry basis, acid-insoluble ash > 0.5% dry basis, water-insoluble ash > 1.5% dry basis, volatile oil < 5.0 ml/100 g dry basis, live insects > 0 per 100 g, or required test evidence is absent. | `codex-cxs-352-2022` |\n| `validate_process_gate` | Controlled wet cleaning | Fail if the conditional process is included without a documented trigger and attributable lots, or if it is probability-weighted with no-event production. | `codex-cxc-75-2015` |\n| `validate_atomic_flows` | Every inventory exchange | Fail on aggregate placeholders or merged electricity/steam/water, merged packaging materials, merged cleaning agents, merged waste types, or merged direct-emission substances. |  |\n| `validate_uuid_policy` | Inventory flow identities | Require the reference output as the only flow UUID at candidate stage; before reviewed/published use, require every other selected flow to be resolved and state_code=100 reread without changing row semantics. |  |\n| `validate_mass_balance` | Each included process | Require moisture-consistent input/output/waste/release/inventory reconciliation and documented investigation of material residuals. | `mass-balance-identity` |\n| `validate_steam_control` | Steam decontamination | Require a validated product-specific time/temperature/pressure regime and complete campaign logs; this PCR does not prescribe a universal lethality schedule. | `codex-cxc-75-2015`; `fda-spice-risk-profile-2017` |\n| `validate_post_treatment_dryness` | Drying, cooling, milling and packing | Require complete drying verification before milling/packing and moisture-control records preventing post-treatment recontamination. | `codex-cxc-75-2015` |\n| `validate_reasoned_estimates` | Provisional ranges | Treat exceedance as a review flag, not automatic non-conformance; do not publish a provisional value as an authoritative default without replacement evidence or explicit review acceptance. |  |\n\n"
       headings:
@@ -1577,12 +1586,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 72101
-              line: 1270
+              offset: 73939
+              line: 1333
               column: 1
             end:
-              offset: 72123
-              line: 1270
+              offset: 73961
+              line: 1333
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1601,337 +1610,337 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 6131
-          line: 66
+          offset: 6181
+          line: 68
           column: 1
         end:
-          offset: 6748
-          line: 66
+          offset: 6798
+          line: 68
           column: 618
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 6750
-          line: 68
+          offset: 6800
+          line: 70
           column: 1
         end:
-          offset: 7295
-          line: 68
+          offset: 7345
+          line: 70
           column: 546
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_lock"
       identity_kind: "explicit"
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 8586
-          line: 83
+          offset: 8636
+          line: 85
           column: 1
         end:
-          offset: 8824
-          line: 83
+          offset: 8874
+          line: 85
           column: 239
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 8825
-          line: 84
+          offset: 8875
+          line: 86
           column: 1
         end:
-          offset: 9191
-          line: 84
+          offset: 9241
+          line: 86
           column: 367
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 9192
-          line: 85
+          offset: 9242
+          line: 87
           column: 1
         end:
-          offset: 9401
-          line: 85
+          offset: 9451
+          line: 87
           column: 210
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_post_lethality_hygiene"
       identity_kind: "explicit"
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 9402
-          line: 86
+          offset: 9452
+          line: 88
           column: 1
         end:
-          offset: 9641
-          line: 86
+          offset: 9691
+          line: 88
           column: 240
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 9642
-          line: 87
+          offset: 9692
+          line: 89
           column: 1
         end:
-          offset: 9829
-          line: 87
+          offset: 9879
+          line: 89
           column: 188
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_directly"
       identity_kind: "explicit"
-      unit_id: "normative_60049"
+      unit_id: "normative_61173"
       source_span:
         start:
-          offset: 60162
-          line: 1224
+          offset: 61286
+          line: 1286
           column: 1
         end:
-          offset: 60496
-          line: 1224
+          offset: 61620
+          line: 1286
           column: 335
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_no_coproduct_route"
       identity_kind: "explicit"
-      unit_id: "normative_60049"
+      unit_id: "normative_61173"
       source_span:
         start:
-          offset: 60497
-          line: 1225
+          offset: 61621
+          line: 1287
           column: 1
         end:
-          offset: 60766
-          line: 1225
+          offset: 61890
+          line: 1287
           column: 270
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste_destination"
       identity_kind: "explicit"
-      unit_id: "normative_60049"
+      unit_id: "normative_61173"
       source_span:
         start:
-          offset: 60767
-          line: 1226
+          offset: 61891
+          line: 1288
           column: 1
         end:
-          offset: 61165
-          line: 1226
+          offset: 62289
+          line: 1288
           column: 399
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_no_route_average"
       identity_kind: "explicit"
-      unit_id: "normative_60049"
+      unit_id: "normative_61173"
       source_span:
         start:
-          offset: 61166
-          line: 1227
+          offset: 62290
+          line: 1289
           column: 1
         end:
-          offset: 61439
-          line: 1227
+          offset: 62563
+          line: 1289
           column: 274
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 72196
-          line: 1274
+          offset: 74034
+          line: 1337
           column: 1
         end:
-          offset: 72459
-          line: 1274
+          offset: 74297
+          line: 1337
           column: 264
     - pointer: "/validation_rules/1"
       rule_id: "validate_species_form_lock"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 72460
-          line: 1275
+          offset: 74298
+          line: 1338
           column: 1
         end:
-          offset: 72713
-          line: 1275
+          offset: 74551
+          line: 1338
           column: 254
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_lock"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 72714
-          line: 1276
+          offset: 74552
+          line: 1339
           column: 1
         end:
-          offset: 72963
-          line: 1276
+          offset: 74801
+          line: 1339
           column: 250
     - pointer: "/validation_rules/3"
       rule_id: "validate_quality_limits"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 72964
-          line: 1277
+          offset: 74802
+          line: 1340
           column: 1
         end:
-          offset: 73272
-          line: 1277
+          offset: 75110
+          line: 1340
           column: 309
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_gate"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 73273
-          line: 1278
+          offset: 75111
+          line: 1341
           column: 1
         end:
-          offset: 73505
-          line: 1278
+          offset: 75343
+          line: 1341
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 73506
-          line: 1279
+          offset: 75344
+          line: 1342
           column: 1
         end:
-          offset: 73741
-          line: 1279
+          offset: 75579
+          line: 1342
           column: 236
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_policy"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 73742
-          line: 1280
+          offset: 75580
+          line: 1343
           column: 1
         end:
-          offset: 74010
-          line: 1280
+          offset: 75848
+          line: 1343
           column: 269
     - pointer: "/validation_rules/7"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 74011
-          line: 1281
+          offset: 75849
+          line: 1344
           column: 1
         end:
-          offset: 74222
-          line: 1281
+          offset: 76060
+          line: 1344
           column: 212
     - pointer: "/validation_rules/8"
       rule_id: "validate_steam_control"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 74223
-          line: 1282
+          offset: 76061
+          line: 1345
           column: 1
         end:
-          offset: 74488
-          line: 1282
+          offset: 76326
+          line: 1345
           column: 266
     - pointer: "/validation_rules/9"
       rule_id: "validate_post_treatment_dryness"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 74489
-          line: 1283
+          offset: 76327
+          line: 1346
           column: 1
         end:
-          offset: 74721
-          line: 1283
+          offset: 76559
+          line: 1346
           column: 233
     - pointer: "/validation_rules/10"
       rule_id: "validate_reasoned_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 74722
-          line: 1284
+          offset: 76560
+          line: 1347
           column: 1
         end:
-          offset: 74970
-          line: 1284
+          offset: 76808
+          line: 1347
           column: 249
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 6108
-          line: 64
+          offset: 6158
+          line: 66
           column: 1
         end:
-          offset: 6129
-          line: 64
+          offset: 6179
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6108"
+      unit_id: "normative_6158"
       source_span:
         start:
-          offset: 7323
-          line: 72
+          offset: 7373
+          line: 74
           column: 1
         end:
-          offset: 8513
-          line: 79
+          offset: 8563
+          line: 81
           column: 220
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_60049"
+      unit_id: "normative_61173"
       source_span:
         start:
-          offset: 60049
-          line: 1220
+          offset: 61173
+          line: 1282
           column: 1
         end:
-          offset: 60089
-          line: 1220
+          offset: 61213
+          line: 1282
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_72101"
+      unit_id: "normative_73939"
       source_span:
         start:
-          offset: 72101
-          line: 1270
+          offset: 73939
+          line: 1333
           column: 1
         end:
-          offset: 72123
-          line: 1270
+          offset: 73961
+          line: 1333
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1940,5 +1949,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9d9c53d1c43556044b5f367daa5357ea75f63d133eeb19a87266f3d9b24ccc97"
-  generated_content_sha256: "sha256:daaed99e1b648f97c7453a76407f7db3e74080475419da9d47dbc6b83d5b7119"
+    sha256: "sha256:86cb745cdffcf45c28907bee16d1ac1a6b5409de9162cd4404f9c9a3ea24955f"
+  generated_content_sha256: "sha256:34350a9dcfae1893be7e1ee2b591e6c7596af6562ff54fa97178559cc3f9e34d"

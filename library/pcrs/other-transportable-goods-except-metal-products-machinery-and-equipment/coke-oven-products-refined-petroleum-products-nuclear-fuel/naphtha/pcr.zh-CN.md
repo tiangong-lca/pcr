@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 净可销售石脑油。 |
 | How well | 符合买方、炼厂或法规声明规格，保持在 CPC 33330 类别边界内，并披露实际馏程、牌号、处理状态和主要质量属性。 |
 | How long or cycle | 一个有代表性的生产批次或报告期，并核对期初和期末库存。 |
-| reference_flow_link | 在声明的炼厂门口交接点转移的合格石脑油净质量。 |
+| reference_flow_link | `reference_naphtha` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 石脑油 `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 实际初馏点和终馏点或声明馏程；轻质、重质或全馏程牌号；直馏、裂化、加氢处理、甜化或调和路线；硫、苯或其他合同组成限值；有规定时的水分和沉淀物基准；炼厂技术和进料构成；地理范围；参考年份；分配方法；交接点；采用体积转质量时的密度和参考温度 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息会使该数据包的参考流定义不完整。
+
+产品及交付条件　在声明的炼厂门口交接点转移的合格石脑油净质量。
 
 ## 4. 计量与单位规则
 
@@ -98,12 +100,14 @@ sync_with: pcr.en-US.md
 
 记录进入所含分离装置的每种原油或未成品石油进料；上游负荷或质量明显不同时，分开记录进料等级或进口中间体。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：路线特定的原油或未成品炼厂进料
 - 流属性/单位：质量 / kg
 - 数量规则：库存核对后计量的所含装置净进料量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refinery_mass_balance`
@@ -113,12 +117,14 @@ sync_with: pcr.en-US.md
 
 记录进料准备和分馏消耗的电力、蒸汽、工艺热、燃料气及其他载能体；保持回收热和内部燃料可见以防重复计算。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：载能体特定的电力、蒸汽、工艺热和燃料
 - 流属性/单位：能量 / 按记录使用 MJ 或 kWh
 - 数量规则：归属于所含装置的计量或工程核算载能体消耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -128,12 +134,14 @@ sync_with: pcr.en-US.md
 
 记录跨越前景边界的净工艺水、锅炉给水、脱盐化学品、缓蚀剂及其他外购化学品。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：载体或物质特定的水和工艺化学品
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：归属于所含装置的外购量或净取用量，不含内部循环。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_water_records`
@@ -151,12 +159,14 @@ sync_with: pcr.en-US.md
 
 记录从分离转移到处理或储存的净石脑油馏分；具体数据包必须声明牌号和馏程，不得把所有侧线馏分视为可互换。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：石脑油 `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：对内部循环和罐存变化核对后的净计量转移质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refinery_mass_balance`
@@ -166,13 +176,15 @@ sync_with: pcr.en-US.md
 
 记录离开分离装置的每种共生产石油馏分、炼厂气、作为产品再利用的水流或可销售物料；这些数量用于定义多功能过程和分配因子。
 
+原始记录基准　分配前每报告期处理量。
+
 - 选定流：产品特定的炼厂共产品流
 - 流属性/单位：与产品相符的质量或能量 / kg 或 MJ
 - 数量规则：按产品牌号和去向计量的净共产品输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配前每报告期处理量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refinery_mass_balance`
 - 来源：`us-epa-ap42-refining-2015`; `eu-pef-2021`
@@ -183,12 +195,14 @@ sync_with: pcr.en-US.md
 
 按去向和处理路线记录所含进料准备与分离装置产生的脱盐污泥、罐体或分离器残余物、废过滤器及其他废物。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：针对所记录废物及处理路线选择的 Tiangong 废物流
 - 流属性/单位：质量 / kg
 - 数量规则：称量值或由处置和处理记录支持的质量平衡估算值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -200,12 +214,14 @@ sync_with: pcr.en-US.md
 
 按监测或计算的物质报告直接燃烧与工艺排放、火炬、放空和设备泄漏；每种物质选择单独 Tiangong 基本流，不得使用未说明的汇总排放流。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：物质特定的向空气基本流
 - 流属性/单位：质量 / kg
 - 数量规则：所含装置的实测或与许可一致的计算排放，包括经分配的共享源。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -215,12 +231,14 @@ sync_with: pcr.en-US.md
 
 按物质和接收环境报告处理后的直接水排放；送到其他前景处理单元的废水在最终排放前保留为内部转移。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：物质和环境介质特定的向水基本流
 - 流属性/单位：质量 / kg
 - 数量规则：实测排放浓度乘以对应排放体积，修正内部循环并关联至同一时期。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_releases`
@@ -236,12 +254,14 @@ sync_with: pcr.en-US.md
 
 记录进入稳定、加氢处理、甜化、馏程调整或规格调和的实际石脑油物流。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：石脑油 `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：库存和循环核对后的净计量输入质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_mass_balance`
@@ -251,12 +271,14 @@ sync_with: pcr.en-US.md
 
 按载体或物质分别记录氢气、碱液或其他处理化学品、电力、蒸汽、燃料和水；只记录实际实施处理所需的输入。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：载体或物质特定的处理输入流
 - 流属性/单位：质量、能量或体积 / kg、MJ、kWh 或 m3
 - 数量规则：归属于处理装置和报告期的计量或外购数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_inputs`
@@ -274,12 +296,14 @@ sync_with: pcr.en-US.md
 
 记录离开处理的净合格石脑油，并将不合格品、循环和库存变化保持可见。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：石脑油 `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：不合格品转移、循环和库存变化修正后的净计量合格输出。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_mass_balance`
@@ -289,13 +313,15 @@ sync_with: pcr.en-US.md
 
 按物流和去向记录从处理路线产生并离开该装置的燃料气、硫化物流、回收油或其他共产品。
 
+原始记录基准　分配前每报告期处理量。
+
 - 选定流：产品特定的回收流或共产品流
 - 流属性/单位：质量或能量 / kg 或 MJ
 - 数量规则：按物流和去向计量的净输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：分配前每报告期处理量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_mass_balance`
 - 来源：`us-epa-ap42-refining-2015`; `eu-refinery-bat-2014`
@@ -306,12 +332,14 @@ sync_with: pcr.en-US.md
 
 记录废催化剂、废碱液、吸附剂、过滤介质及处理路线产生的其他废物，并声明去向。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：针对所记录材料及处理路线选择的 Tiangong 废物流
 - 流属性/单位：质量 / kg
 - 数量规则：分配至所代表运行期的称量更换量或处置量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -323,12 +351,14 @@ sync_with: pcr.en-US.md
 
 按物质、环境介质和来源报告处理路线的燃烧、工艺、放空和水排放。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：物质和环境介质特定的基本流
 - 流属性/单位：质量 / kg
 - 数量规则：归属于所含处理路线的实测或与许可一致的计算排放。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -344,12 +374,14 @@ sync_with: pcr.en-US.md
 
 记录进入最终产品储罐、规格调和和装载系统的石脑油。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：石脑油 `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：经期初和期末库存核对后的净计量接收质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_dispatch`
@@ -359,12 +391,14 @@ sync_with: pcr.en-US.md
 
 记录石脑油储存、泵送、调和、蒸气控制和装载消耗的电力、燃料、惰性气体及其他材料。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：载体或物质特定的最终处理输入流
 - 流属性/单位：质量或能量 / kg、MJ 或 kWh
 - 数量规则：归属于石脑油储存和装载的计量或外购数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -382,12 +416,14 @@ sync_with: pcr.en-US.md
 
 这是声明交接点的参考产品；必须由可追溯的罐存和交接记录支持质量与规格符合性。
 
+产出计量　将核对后的合格石脑油净交接质量精确归一化至 1,000 kg。
+
 - 选定流：石脑油 `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：将核对后的合格石脑油净交接质量精确归一化至 1,000 kg。
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1,000 kg 参考流
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_dispatch`
@@ -399,12 +435,14 @@ sync_with: pcr.en-US.md
 
 记录最终储存和装载边界产生的罐底物、清洗残余物、过滤材料、不合格品处置及其他废物。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：针对所记录废物及处理路线选择的 Tiangong 废物流
 - 流属性/单位：质量 / kg
 - 数量规则：代表期的称量处置量或有库存支持的质量平衡值。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -416,12 +454,14 @@ sync_with: pcr.en-US.md
 
 按物质和来源报告储罐呼吸与工作损失、装载损失、蒸气控制残余排放和相关设备泄漏。
 
+原始记录基准　每 1,000 kg 炼厂门口净可销售石脑油。
+
 - 选定流：物质特定的向空气基本流，适用时包括报告的非甲烷挥发性有机物和苯
 - 流属性/单位：质量 / kg
 - 数量规则：实测蒸气控制出口排放，或使用实际处理量、蒸气属性、装载方式、捕集效率、控制效率和停机时间进行与许可一致的计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 炼厂门口净可销售石脑油
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_voc`
@@ -442,16 +482,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_refinery_mass_balance` | `refinery_separation` | 炼厂进料、分离石脑油和共产品 | 交接仪表、液位计、实验室放行记录和生产台账 | stream_id; grade; opening_inventory; receipts; transfers; recycle; closing_inventory; saleable_output; meter_unit; density; reference_temperature | 校准质量流量计，或结合密度并与储罐及生产记录匹配的体积流量计。 | kg；保留源单位 | 每批或每班，月度核对 | 至少一个有代表性的 12 个月期间；批次生产覆盖全部批次 | 全部所含分离装置及相连储罐 | 同期核对进料与输出，调查未解释差额，在分配后归一化。 | 校准记录；罐存核对；实验室放行证书；签署生产台账 |
-| `cp_treatment_mass_balance` | `naphtha_treatment` | 石脑油输入、合格输出、循环、不合格品和共产品 | 装置仪表、液位计、实验室记录和运行日志 | stream_id; input_mass; output_mass; recycle_mass; offspec_mass; inventory_change; treatment_route; quality_result | 校准仪表与批次或期间质量平衡核对。 | kg | 每批或每班，月度核对 | 与代表处理批次相同期间 | 每个所含处理装置 | 核对全部烃类输入和输出，分别保留不合格品及循环。 | 仪表校准；实验室分析；运行日志；核对批准记录 |
-| `cp_treatment_inputs` | `naphtha_treatment` | 氢气、处理化学品、水和处理公用工程 | 流量计、公用工程仪表、领用记录、采购记录和库存台账 | input_id; quantity; concentration; meter_start; meter_end; opening_stock; receipts; issues; closing_stock; unit | 优先按载体或物质直接计量，否则对代表处理装置核对采购、领用和库存变化。 | kg；m3；kWh；MJ；保留源单位 | 连续或每次领用，月度核对 | 与代表处理批次相同期间 | 每个所含处理装置及其专用输入储存区 | 按载体或物质分别计算净消耗，分开记录回收或退回物料，并仅在厂区平衡后分配共享公用工程。 | 仪表校准；发票；领用记录；盘点；公用工程平衡；分配记录 |
-| `cp_storage_dispatch` | `storage_and_loading` | 石脑油接收、罐存、调和转移和发运 | 液位计、交接仪表、提单和放行证书 | tank_id; opening_inventory; receipts; blend_transfers; returns; closing_inventory; dispatch_mass; grade; destination; custody_point | 交接质量流量计，或使用物流特定密度和参考温度的体积流量计。 | kg；具换算证据时可用 L 或 m3 | 每次转移，月度核对 | 与生产相同报告期 | 全部成品罐和装载系统 | 净发运量为实测发运量减退货，并核对库存和内部转移。 | 仪表检定；液位记录；提单；质量放行证书 |
-| `cp_energy_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | 电力、蒸汽、热、燃料和回收能源 | 公用工程仪表、燃料台账和工程分配记录 | carrier; meter_start; meter_end; heating_value; import; export; recovered_energy; unit; allocation_driver | 优先直接分表计量，否则依据完整厂区公用工程平衡进行有记录的工程分配。 | kWh；MJ；kg 蒸汽；保留源单位 | 连续或每班读数，月度核对 | 与代表生产相同期间 | 所含装置和共享公用工程 | 各载能体分别取净值，完成厂区平衡后分配共享公用工程，不得跨载能体抵销。 | 仪表校准；发票；公用工程平衡；分配工作表 |
-| `cp_material_and_water_records` | `refinery_separation`; `naphtha_treatment` | 水、氢气、催化剂、碱液和处理化学品 | 采购、领用、仪表和库存记录 | material_id; quantity; concentration; opening_stock; receipts; issues; closing_stock; recycle; unit | 按物质和浓度计量使用量或进行库存变化核对。 | kg；m3；保留源单位 | 每次领用或连续计量，月度核对 | 与代表生产相同期间 | 所含装置和储存区 | 净消耗等于期初库存加接收量减期末库存、已记录转移或退货。 | 发票；仪表校准；盘点；规格或分析证书 |
-| `cp_direct_emissions` | `refinery_separation`; `naphtha_treatment` | 燃烧、工艺、放空、火炬和无组织排放 | 连续监测、烟囱测试、泄漏检测、火炬与活动记录和许可计算 | source_id; pollutant; measured_concentration; flow_rate; duration; activity; factor; control_efficiency; downtime; method | 优先采用适用的直接测量，否则用现行场址活动数据和有记录的法规或工程方法。 | kg 污染物；保留源单位 | 依许可或方法规定频率，至少覆盖每种重要运行模式 | 与代表生产相同期间，包括开停工和异常事件 | 全部可归因直接源及分配后的共享源 | 对实测排放随时间积分；其他排放由活动和方法计算；只扣除经验证的捕集或回收。 | 监测 QA/QC；烟囱测试；泄漏检测记录；火炬日志；许可报告；计算文件 |
-| `cp_wastewater_releases` | `refinery_separation`; `naphtha_treatment` | 废水和最终向水排放 | 流量计、混合样、实验室结果和处理日志 | discharge_point; volume; pollutant; concentration; sample_time; detection_limit; treatment_route; receiving_compartment | 适用时采用流量比例混合采样，并配对对应排放体积。 | m3；mg/L；kg | 许可频率及重大工艺变更后 | 与代表生产相同期间 | 全部所含排放口和外包处理转移 | 污染物质量等于浓度乘以对应体积；按披露规则处理未检出值；避免重复计算内部转移。 | 认可实验室结果；采样日志；流量计校准；许可报告 |
-| `cp_waste_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | 污泥、废处理材料、罐底物和其他废物 | 地磅单、废物联单、承包商记录和库存台账 | waste_id; composition; mass; date; origin_unit; destination; treatment_route; opening_stock; closing_stock | 优先直接称量，否则采用有记录的库存变化质量平衡。 | kg | 每次外运和月度库存 | 与代表生产相同期间；只有理由充分时才将批次废物年化 | 全部所含装置和临时废物储存 | 汇总外运废物和库存变化，分别记录回收、利用、处理和处置路线。 | 地磅校准；联单；承包商证书；盘点 |
-| `cp_storage_voc` | `storage_and_loading` | 储罐、装载和设备泄漏排放 | 储罐参数、处理量、蒸气属性、装载方式、蒸气控制监测和泄漏检测 | source_id; throughput; liquid_temperature; vapor_pressure; vapor_molecular_weight; loading_mode; capture_efficiency; control_efficiency; downtime; measured_outlet; leak_rate | 有要求时直接监测，否则使用场址特定输入按有记录的 AP-42 或许可一致方法计算。 | kg 污染物；保留源单位 | 每次装载或每月计算；安装控制设施时连续监测 | 与代表发运相同期间 | 全部石脑油储罐、装车台及相关设备 | 按源和物质计算，加上控制残余和非受控停机排放，将回收蒸气保留为内部流。 | 控制监测；计算文件；泄漏检测；处理量和蒸气属性记录 |
+| `cp_refinery_mass_balance` | `refinery_separation` | 炼厂进料、分离石脑油和共产品 | 交接仪表、液位计、实验室放行记录和生产台账 | stream_id; grade; opening_inventory; receipts; transfers; recycle; closing_inventory; saleable_output; meter_unit; density; reference_temperature | 校准质量流量计，或结合密度并与储罐及生产记录匹配的体积流量计。同期核对进料与输出，调查未解释差额，在分配后归一化。 | kg；保留源单位 | 每批或每班，月度核对 | 至少一个有代表性的 12 个月期间；批次生产覆盖全部批次 | 全部所含分离装置及相连储罐 | 每 1000 kg 参考流 | 校准记录；罐存核对；实验室放行证书；签署生产台账 |
+| `cp_treatment_mass_balance` | `naphtha_treatment` | 石脑油输入、合格输出、循环、不合格品和共产品 | 装置仪表、液位计、实验室记录和运行日志 | stream_id; input_mass; output_mass; recycle_mass; offspec_mass; inventory_change; treatment_route; quality_result | 校准仪表与批次或期间质量平衡核对。核对全部烃类输入和输出，分别保留不合格品及循环。 | kg | 每批或每班，月度核对 | 与代表处理批次相同期间 | 每个所含处理装置 | 每 1000 kg 参考流 | 仪表校准；实验室分析；运行日志；核对批准记录 |
+| `cp_treatment_inputs` | `naphtha_treatment` | 氢气、处理化学品、水和处理公用工程 | 流量计、公用工程仪表、领用记录、采购记录和库存台账 | input_id; quantity; concentration; meter_start; meter_end; opening_stock; receipts; issues; closing_stock; unit | 优先按载体或物质直接计量，否则对代表处理装置核对采购、领用和库存变化。按载体或物质分别计算净消耗，分开记录回收或退回物料，并仅在厂区平衡后分配共享公用工程。 | kg；m3；kWh；MJ；保留源单位 | 连续或每次领用，月度核对 | 与代表处理批次相同期间 | 每个所含处理装置及其专用输入储存区 | 每 1000 kg 参考流 | 仪表校准；发票；领用记录；盘点；公用工程平衡；分配记录 |
+| `cp_storage_dispatch` | `storage_and_loading` | 石脑油接收、罐存、调和转移和发运 | 液位计、交接仪表、提单和放行证书 | tank_id; opening_inventory; receipts; blend_transfers; returns; closing_inventory; dispatch_mass; grade; destination; custody_point | 交接质量流量计，或使用物流特定密度和参考温度的体积流量计。净发运量为实测发运量减退货，并核对库存和内部转移。 | kg；具换算证据时可用 L 或 m3 | 每次转移，月度核对 | 与生产相同报告期 | 全部成品罐和装载系统 | 每 1000 kg 参考流 | 仪表检定；液位记录；提单；质量放行证书 |
+| `cp_energy_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | 电力、蒸汽、热、燃料和回收能源 | 公用工程仪表、燃料台账和工程分配记录 | carrier; meter_start; meter_end; heating_value; import; export; recovered_energy; unit; allocation_driver | 优先直接分表计量，否则依据完整厂区公用工程平衡进行有记录的工程分配。各载能体分别取净值，完成厂区平衡后分配共享公用工程，不得跨载能体抵销。 | kWh；MJ；kg 蒸汽；保留源单位 | 连续或每班读数，月度核对 | 与代表生产相同期间 | 所含装置和共享公用工程 | 每 1000 kg 参考流 | 仪表校准；发票；公用工程平衡；分配工作表 |
+| `cp_material_and_water_records` | `refinery_separation`; `naphtha_treatment` | 水、氢气、催化剂、碱液和处理化学品 | 采购、领用、仪表和库存记录 | material_id; quantity; concentration; opening_stock; receipts; issues; closing_stock; recycle; unit | 按物质和浓度计量使用量或进行库存变化核对。净消耗等于期初库存加接收量减期末库存、已记录转移或退货。 | kg；m3；保留源单位 | 每次领用或连续计量，月度核对 | 与代表生产相同期间 | 所含装置和储存区 | 每 1000 kg 参考流 | 发票；仪表校准；盘点；规格或分析证书 |
+| `cp_direct_emissions` | `refinery_separation`; `naphtha_treatment` | 燃烧、工艺、放空、火炬和无组织排放 | 连续监测、烟囱测试、泄漏检测、火炬与活动记录和许可计算 | source_id; pollutant; measured_concentration; flow_rate; duration; activity; factor; control_efficiency; downtime; method | 优先采用适用的直接测量，否则用现行场址活动数据和有记录的法规或工程方法。对实测排放随时间积分；其他排放由活动和方法计算；只扣除经验证的捕集或回收。 | kg 污染物；保留源单位 | 依许可或方法规定频率，至少覆盖每种重要运行模式 | 与代表生产相同期间，包括开停工和异常事件 | 全部可归因直接源及分配后的共享源 | 每 1000 kg 参考流 | 监测 QA/QC；烟囱测试；泄漏检测记录；火炬日志；许可报告；计算文件 |
+| `cp_wastewater_releases` | `refinery_separation`; `naphtha_treatment` | 废水和最终向水排放 | 流量计、混合样、实验室结果和处理日志 | discharge_point; volume; pollutant; concentration; sample_time; detection_limit; treatment_route; receiving_compartment | 适用时采用流量比例混合采样，并配对对应排放体积。污染物质量等于浓度乘以对应体积；按披露规则处理未检出值；避免重复计算内部转移。 | m3；mg/L；kg | 许可频率及重大工艺变更后 | 与代表生产相同期间 | 全部所含排放口和外包处理转移 | 每 1000 kg 参考流 | 认可实验室结果；采样日志；流量计校准；许可报告 |
+| `cp_waste_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | 污泥、废处理材料、罐底物和其他废物 | 地磅单、废物联单、承包商记录和库存台账 | waste_id; composition; mass; date; origin_unit; destination; treatment_route; opening_stock; closing_stock | 优先直接称量，否则采用有记录的库存变化质量平衡。汇总外运废物和库存变化，分别记录回收、利用、处理和处置路线。 | kg | 每次外运和月度库存 | 与代表生产相同期间；只有理由充分时才将批次废物年化 | 全部所含装置和临时废物储存 | 每 1000 kg 参考流 | 地磅校准；联单；承包商证书；盘点 |
+| `cp_storage_voc` | `storage_and_loading` | 储罐、装载和设备泄漏排放 | 储罐参数、处理量、蒸气属性、装载方式、蒸气控制监测和泄漏检测 | source_id; throughput; liquid_temperature; vapor_pressure; vapor_molecular_weight; loading_mode; capture_efficiency; control_efficiency; downtime; measured_outlet; leak_rate | 有要求时直接监测，否则使用场址特定输入按有记录的 AP-42 或许可一致方法计算。按源和物质计算，加上控制残余和非受控停机排放，将回收蒸气保留为内部流。 | kg 污染物；保留源单位 | 每次装载或每月计算；安装控制设施时连续监测 | 与代表发运相同期间 | 全部石脑油储罐、装车台及相关设备 | 每 1000 kg 参考流 | 控制监测；计算文件；泄漏检测；处理量和蒸气属性记录 |
 
 ### 计算规则
 
@@ -462,6 +502,7 @@ sync_with: pcr.en-US.md
 | `calc_normalized_inventory` | 每个清单行 | 归一化数量 = 已分配的报告期行数量 ÷ 报告期净合格石脑油输出 × 1,000 kg。 | 行数量；分配因子；净合格输出 | 每 1,000 kg 参考产品的数量 | `eu-pef-2021` |
 | `calc_pollutant_release` | 计算的基本流 | 污染物质量 = 实测质量速率积分值，或活动量 × 适用因子并按经验证的捕集和控制效率调整；保留方法、因子版本、运行模式和停机时间。 | 监测数据或活动量；因子；捕集效率；控制效率；停机时间 | 按来源和环境介质列出的污染物质量 | `us-epa-ap42-refining-2015`; `us-epa-ap42-petroleum-liquids-2008`; `eu-refinery-bat-2014` |
 | `calc_allocation_factor` | 共享炼厂装置或公用工程负荷 | 分配因子 = 石脑油的声明分配驱动值 ÷ 全部共产品该驱动值之和；对共享输入、废物和排放一致应用，并记录例外。 | 共产品数量；物理或经济驱动；使用时的价格和价格期 | 石脑油分配因子 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

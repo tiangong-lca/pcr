@@ -35,11 +35,11 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 | How much | 制造商工厂门口 1 kg 合格物镜组件 |
 | How well | 满足所代表产品系列的光学、机械、接口、清洁度和验收测试规范 |
 | How long or cycle | 一个生产报告期；使用寿命性能不属于本工厂门口参考流 |
-| reference_flow_link | `objective_lens_assembly_testing_packaging` 的合格输出 `assembly_objective_lens`，按实测成品净质量归一化 |
+| reference_flow_link | `assembly_objective_lens` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 照相机、放映机或照相放大机或缩影器用物镜 `cfef9f14-3271-428b-bebe-47ded2db11d4` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 | 必需限定信息 | 预定应用；产品系列或型号；焦距范围；最大光圈或 f 值；成像幅面或投影格式；卡口与接口；基片材料；镀膜规范；调焦与光圈机构；电子内容；工厂门口包装状态；生产地域；技术；报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`objective_lens_assembly_testing_packaging` 的合格输出 `assembly_objective_lens`，按实测成品净质量归一化
 
 ## 4. 计量与单位规则
 
@@ -108,7 +110,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：投入生产的实测净质量，扣除有记录的未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glass_fabrication_records`
@@ -123,7 +125,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测氧化铈消耗质量，扣除退回或内部回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glass_fabrication_records`
@@ -138,7 +140,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测补充水和一次通过工艺水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glass_fabrication_records`
@@ -153,7 +155,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测交付电力，由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_glass_fabrication_records`
@@ -176,7 +178,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：转入镀膜或装配的实测合格中间体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glass_fabrication_records`
@@ -193,7 +195,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：离开过程的已收集光学玻璃研磨细屑实测干质量，扣除有记录的内部再利用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glass_fabrication_records`
@@ -208,7 +210,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测湿废水质量及固含量记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_glass_fabrication_records`
@@ -233,7 +235,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测 PMMA 粒料领用量，扣除返回同一过程的有记录洁净回料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polymer_molding_records`
@@ -248,7 +250,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测聚碳酸酯粒料领用量，扣除返回同一过程的有记录洁净回料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polymer_molding_records`
@@ -263,7 +265,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测环烯烃共聚物树脂领用量，扣除返回同一过程的有记录洁净回料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polymer_molding_records`
@@ -278,7 +280,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测交付电力，由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_polymer_molding_records`
@@ -301,7 +303,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：转入镀膜或装配的实测合格中间体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polymer_molding_records`
@@ -318,7 +320,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：未作为洁净回料返回的实测不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_polymer_molding_records`
@@ -343,7 +345,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：进入镀膜的实测未镀膜玻璃元件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_records`
@@ -358,7 +360,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：进入镀膜的实测未镀膜聚合物元件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_records`
@@ -373,7 +375,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测原生靶材或前驱体消耗质量，扣除回收材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_records`
@@ -388,7 +390,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测交付电力，由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_records`
@@ -403,7 +405,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测补充水和一次通过清洗水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_records`
@@ -426,7 +428,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：转入装配的实测合格镀膜元件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_records`
@@ -453,7 +455,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：投入零件制造的实测合金原料，扣除未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optomechanical_fabrication_records`
@@ -468,7 +470,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测交付电力，由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_optomechanical_fabrication_records`
@@ -491,7 +493,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：转入装配的实测合格机加工镜筒质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optomechanical_fabrication_records`
@@ -508,7 +510,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：交给内部回收或外部接收方的实测铝废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optomechanical_fabrication_records`
@@ -533,7 +535,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：投入合格及不合格装配批次的实测镀膜元件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_testing_packaging_records`
@@ -548,7 +550,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：投入合格及不合格装配批次的实测或物料清单镜筒质量，并与退料核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_testing_packaging_records`
@@ -563,7 +565,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测混合后施胶质量加有记录的未固化损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_testing_packaging_records`
@@ -578,7 +580,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：实测交付电力，由 kWh 换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_testing_packaging_records`
@@ -593,7 +595,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：与合格产品一起包装的实测瓦楞纸箱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_testing_packaging_records`
@@ -611,12 +613,14 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 
 仅记录通过所声明光学、机械、清洁度和包装验收标准的组件。
 
+产出计量　合格成品净质量归一化为恰好 1 kg。
+
 - 选定流：照相机、放映机或照相放大机或缩影器用物镜 `cfef9f14-3271-428b-bebe-47ded2db11d4`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`；kg
-- 数量规则：合格成品净质量归一化为恰好 1 kg
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：工厂门口 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_testing_packaging_records`
@@ -633,7 +637,7 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 - 数量规则：送往所声明处理路线的实测不合格组件净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格物镜组件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_testing_packaging_records`
@@ -652,15 +656,17 @@ CPC 叶级验证产品身份，但不规定制造路线。前景数据包应声�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_glass_fabrication_records` | `glass_lens_element_fabrication` | 光学玻璃材料、水、电力、合格元件、玻璃废物和废水 | 批次领料、计量、生产和废物记录 | 产品型号；玻璃牌号；毛坯质量；氧化铈领用和退回；水表；电表；合格元件质量；玻璃废物质量；废水质量；固含量；处理路线 | 按生产批次核对材料领用、校准计量、合格输出和废物转移票据 | kg；kWh；MJ | 每批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和适用生产单元 | 按过程和产品系列求和，扣除有记录内部退回，换算单位后除以合格物镜质量 | 采购与领用记录；计量校准；批次流转单；检验结果；废物票据；质量平衡核对 |
-| `cp_polymer_molding_records` | `polymer_lens_element_molding` | 聚合物粒料、电力、合格成型元件和不合格品 | 批次领料、计量、成型和不合格品记录 | 型号；聚合物牌号；原生粒料质量；回料返回；电力；合格元件质量；不合格品质量；处理路线 | 核对干燥机和成型单元记录、材料领用与检验后批次输出 | kg；kWh；MJ | 每成型批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和成型单元 | 按聚合物和产品系列汇总原生投入及未回收不合格品，换算电力后按合格物镜质量归一化 | 树脂证明；领用记录；设备日志；计量记录；检验和不合格品记录 |
-| `cp_coating_records` | `optical_coating` | 镜片元件、镀膜材料、清洗水、电力和合格镀膜元件 | 镀膜批次、靶材领用、计量、清洗和检验记录 | 基片身份；膜层配方；靶材或前驱体领用与退回；投入镜片质量和合格输出；水；电力；不合格质量；腔体和批次编号 | 核对镀膜流转单、靶材质量变化或领用记录、计量和验收检验 | kg；kWh；MJ | 每镀膜批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施、清洗线和镀膜腔体 | 仅汇总采用相同已声明技术和配方的批次，再按合格物镜质量归一化 | 配方批准；靶材领用或称量；校准计量；腔体日志；镀膜检验 |
-| `cp_optomechanical_fabrication_records` | `optomechanical_component_fabrication` | 合金投入、电力、合格零件和铝废料 | 材料领用、设备、计量、检验和废料记录 | 产品型号；合金牌号；原料质量；电力；合格零件质量；铝废料质量；切削液污染状态；回收路线 | 核对原料领用和退回、合格零件与已分选废料称量 | kg；kWh；MJ | 每批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和机加工单元 | 按合金和零件系列求和，换算电力后按合格物镜质量归一化 | 材料证明；称重票据；设备和计量记录；检验结果；回收方收据 |
-| `cp_assembly_testing_packaging_records` | `objective_lens_assembly_testing_packaging` | 零件、胶粘剂、电力、包装、合格产品和最终不合格品 | 物料清单、批次领用、计量、测试、包装和不合格品记录 | 型号；光学元件质量；零件组合质量；胶粘剂混合与损失；电力；各包装组件质量；合格产品净质量；测试结果；不合格品质量与路线 | 将 BOM 领用与序列号或批次验收、包装记录和不合格组件处置核对 | kg；kWh；MJ | 每装配批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和装配或测试线 | 按产品系列汇总合格和不合格批次，换算电力，并将每项交换除以合格成品净质量 | BOM 版本；领用记录；计量校准；测试报告；序列号或批次验收；包装规范；废物票据 |
+| `cp_glass_fabrication_records` | `glass_lens_element_fabrication` | 光学玻璃材料、水、电力、合格元件、玻璃废物和废水 | 批次领料、计量、生产和废物记录 | 产品型号；玻璃牌号；毛坯质量；氧化铈领用和退回；水表；电表；合格元件质量；玻璃废物质量；废水质量；固含量；处理路线 | 按生产批次核对材料领用、校准计量、合格输出和废物转移票据。按过程和产品系列求和，扣除有记录内部退回，换算单位后除以合格物镜质量 | kg；kWh；MJ | 每批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和适用生产单元 | 每 1 kg 参考流 | 采购与领用记录；计量校准；批次流转单；检验结果；废物票据；质量平衡核对 |
+| `cp_polymer_molding_records` | `polymer_lens_element_molding` | 聚合物粒料、电力、合格成型元件和不合格品 | 批次领料、计量、成型和不合格品记录 | 型号；聚合物牌号；原生粒料质量；回料返回；电力；合格元件质量；不合格品质量；处理路线 | 核对干燥机和成型单元记录、材料领用与检验后批次输出。按聚合物和产品系列汇总原生投入及未回收不合格品，换算电力后按合格物镜质量归一化 | kg；kWh；MJ | 每成型批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和成型单元 | 每 1 kg 参考流 | 树脂证明；领用记录；设备日志；计量记录；检验和不合格品记录 |
+| `cp_coating_records` | `optical_coating` | 镜片元件、镀膜材料、清洗水、电力和合格镀膜元件 | 镀膜批次、靶材领用、计量、清洗和检验记录 | 基片身份；膜层配方；靶材或前驱体领用与退回；投入镜片质量和合格输出；水；电力；不合格质量；腔体和批次编号 | 核对镀膜流转单、靶材质量变化或领用记录、计量和验收检验。仅汇总采用相同已声明技术和配方的批次，再按合格物镜质量归一化 | kg；kWh；MJ | 每镀膜批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施、清洗线和镀膜腔体 | 每 1 kg 参考流 | 配方批准；靶材领用或称量；校准计量；腔体日志；镀膜检验 |
+| `cp_optomechanical_fabrication_records` | `optomechanical_component_fabrication` | 合金投入、电力、合格零件和铝废料 | 材料领用、设备、计量、检验和废料记录 | 产品型号；合金牌号；原料质量；电力；合格零件质量；铝废料质量；切削液污染状态；回收路线 | 核对原料领用和退回、合格零件与已分选废料称量。按合金和零件系列求和，换算电力后按合格物镜质量归一化 | kg；kWh；MJ | 每批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和机加工单元 | 每 1 kg 参考流 | 材料证明；称重票据；设备和计量记录；检验结果；回收方收据 |
+| `cp_assembly_testing_packaging_records` | `objective_lens_assembly_testing_packaging` | 零件、胶粘剂、电力、包装、合格产品和最终不合格品 | 物料清单、批次领用、计量、测试、包装和不合格品记录 | 型号；光学元件质量；零件组合质量；胶粘剂混合与损失；电力；各包装组件质量；合格产品净质量；测试结果；不合格品质量与路线 | 将 BOM 领用与序列号或批次验收、包装记录和不合格组件处置核对。按产品系列汇总合格和不合格批次，换算电力，并将每项交换除以合格成品净质量 | kg；kWh；MJ | 每装配批次，公用工程汇总不得粗于每月 | 代表性连续 12 个月或有说明的生产活动期 | 各报告设施和装配或测试线 | 每 1 kg 参考流 | BOM 版本；领用记录；计量校准；测试报告；序列号或批次验收；包装规范；废物票据 |
 
 ### 计算规则
 

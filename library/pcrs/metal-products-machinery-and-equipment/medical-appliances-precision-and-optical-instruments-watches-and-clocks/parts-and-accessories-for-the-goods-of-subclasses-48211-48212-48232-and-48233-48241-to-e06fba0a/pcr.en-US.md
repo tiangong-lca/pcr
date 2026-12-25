@@ -35,11 +35,11 @@ The representative route is a precision alloy-steel instrument part produced by 
 | How much | 1 kg net mass of accepted product, excluding packaging. |
 | How well | Meets the declared dimensional, surface, optical, electrical, medical, compatibility and acceptance specifications applicable to the selected product. |
 | How long or cycle | One delivery at the factory gate; service life and use cycles are outside this cradle-to-gate reference. |
-| reference_flow_link | 1 kg of the declared accepted reference product at the factory gate. |
+| reference_flow_link | `output_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts and accessories for the goods of subclasses 48211, 48212, 48232 and 48233, 48241 to 48249, 48251 to 48253, microtomes, parts and accessories n.e.c., for optical, photographic, cinematographic, precision, medical or surgical machines, instruments, apparatus and appliances `4e3c502e-82f3-4d0e-9cba-7e9b49eae4cb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The representative route is a precision alloy-steel instrument part produced by 
 | Required qualifiers | product type (part, accessory or microtome); host-equipment class and compatibility or microtome function; principal material and complete material composition; net product mass; manufacturing route; forming, cleaning and surface-treatment specification; dimensional and performance acceptance specification; electronics presence; sterile/non-sterile state and sterilization inclusion; packaging configuration; manufacturing geography and technology; data period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of the declared accepted reference product at the factory gate.
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Purchased alloy-steel bar or rod crosses the site gate as the principal material
 - Amount rule: purchased stock mass issued to the product lot, corrected for opening and closing inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_inputs`
@@ -118,7 +120,7 @@ Meter electricity used by cutting, milling, turning, grinding, polishing, pumps 
 - Amount rule: metered or submeter-allocated electrical energy attributable to the product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_inputs`
@@ -133,7 +135,7 @@ Record process water added to cutting-fluid make-up and direct part washing with
 - Amount rule: metered make-up water crossing the machining process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_inputs`
@@ -148,7 +150,7 @@ Record purchased cutting-fluid concentrate or ready-to-use fluid added to the ma
 - Amount rule: purchased cutting-fluid mass added during the reporting period, inventory-corrected
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_inputs`
@@ -171,7 +173,7 @@ Weigh conforming machined and polished parts leaving this process before optiona
 - Amount rule: measured mass of conforming parts transferred to the next process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_machining_outputs`
@@ -188,7 +190,7 @@ Weigh chips, swarf, offcuts and rejected low-alloy steel parts sent to the same 
 - Amount rule: measured segregated scrap mass leaving the machining process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_outputs`
@@ -203,7 +205,7 @@ Record drained spent coolant leaving the recirculating machining system for reco
 - Amount rule: measured mass from waste shipment, tank drawdown and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_outputs`
@@ -226,7 +228,7 @@ Include this transfer only when the conditional process occurs in-house. It is a
 - Amount rule: measured mass transferred into the conditional process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_inputs`
@@ -241,7 +243,7 @@ Include electricity for directly attributable forming equipment, bath circulatio
 - Amount rule: metered or submeter-allocated electricity attributable to treated product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_inputs`
@@ -256,7 +258,7 @@ Include fresh make-up and rinse water crossing the conditional surface-treatment
 - Amount rule: metered make-up and rinse-water mass attributable to treated product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_inputs`
@@ -271,7 +273,7 @@ Include sodium hydroxide only when physically added for alkaline cleaning, etchi
 - Amount rule: active-product mass purchased and added, corrected for bath inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_inputs`
@@ -294,7 +296,7 @@ Weigh conforming parts after the declared forming, treatment, rinsing and drying
 - Amount rule: measured mass of conforming finished parts transferred to final assembly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_outputs`
@@ -311,7 +313,7 @@ Record aqueous cleaning and rinse wastewater transferred to treatment. Declare m
 - Amount rule: measured wastewater mass leaving the conditional process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_outputs`
@@ -326,7 +328,7 @@ Record spent alkaline bath solution separately from routine rinse wastewater, wi
 - Amount rule: measured tank drawdown or waste shipment mass leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_outputs`
@@ -349,7 +351,7 @@ Include this atomic transfer only when `forming_surface_treatment` is not applic
 - Amount rule: measured transferred mass entering assembly when the conditional treatment process is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
@@ -364,7 +366,7 @@ Include this atomic transfer only when `forming_surface_treatment` applies; reco
 - Amount rule: measured transferred mass entering assembly from the conditional process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
@@ -379,7 +381,7 @@ Include the purchased electronic/sensing subassembly only for a declared product
 - Amount rule: measured purchased subassembly mass incorporated into accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
@@ -394,7 +396,7 @@ Record steel screw mass physically incorporated into the accepted product; decla
 - Amount rule: purchased screw mass issued minus unused returned inventory and assembly rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
@@ -409,7 +411,7 @@ Record each single polyethylene bag used to protect the declared product. Resin 
 - Amount rule: measured mass of polyethylene bags packed with accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
@@ -424,7 +426,7 @@ Record corrugated board boxes separately from the polyethylene bag and any addit
 - Amount rule: measured mass of corrugated board boxes packed with accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
@@ -439,7 +441,7 @@ Meter electricity for directly attributable assembly tools, inspection, function
 - Amount rule: metered or submeter-allocated electricity attributable to accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_inputs`
@@ -457,12 +459,14 @@ Meter electricity for directly attributable assembly tools, inspection, function
 
 This output is the accepted, functionally tested and delivery-packaged product expressed as net product mass. Packaging mass remains in separate input rows.
 
+Output measurement — measured accepted net product output normalized to exactly 1 kg.
+
 - Selected flow: Parts and accessories for the goods of subclasses 48211, 48212, 48232 and 48233, 48241 to 48249, 48251 to 48253, microtomes, parts and accessories n.e.c., for optical, photographic, cinematographic, precision, medical or surgical machines, instruments, apparatus and appliances `4e3c502e-82f3-4d0e-9cba-7e9b49eae4cb`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted net product output normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_output`
@@ -483,15 +487,17 @@ This output is the accepted, functionally tested and delivery-packaged product e
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_machining_inputs` | `precision_machining` | purchased stock, cutting fluid, process water and electricity | purchase, inventory, batch issue and meter records | lot_id; product_id; stock_grade; opening_inventory; receipts; issues; closing_inventory; water_meter; electricity_meter; cutting_fluid_addition | Reconcile material issues to inventory; read dedicated meters or allocate documented submeters to the production lot. | kg; MJ | each lot with monthly reconciliation | representative continuous 12-month period or disclosed shorter campaign | all site operations within machining boundary | sum attributable records, subtract inventory changes, divide by accepted net product mass | calibrated scale and meter records; purchase invoices; lot traveller; inventory reconciliation |
-| `cp_machining_outputs` | `precision_machining` | machined part, low-alloy scrap and spent coolant | transfer, scale, tank and waste shipment records | lot_id; conforming_part_mass; scrap_mass; scrap_grade; coolant_drawdown; coolant_shipment; destination | Weigh conforming transfer and segregated scrap; reconcile spent coolant by tank level and shipment documents. | kg | each lot and waste shipment | same period as machining inputs | machining cell and coolant system | sum outputs by lot and reconcile with inputs and stock changes | calibrated scale; transfer record; waste manifest; tank-level log |
-| `cp_surface_inputs` | `forming_surface_treatment` | parts, sodium hydroxide, process water and electricity | batch, bath, dosing and meter records | lot_id; input_part_mass; process_sequence; treated_area; water_meter; electricity_meter; sodium_hydroxide_receipts; bath_opening; bath_closing | Collect only when the conditional process applies; reconcile additions and bath inventory by treatment campaign. | kg; m2; MJ | each treatment batch with monthly bath reconciliation | same period as product dataset | all in-house forming and aqueous treatment lines used for product | sum attributable batch inputs and divide by accepted net product mass | batch traveller; bath analysis; calibrated dosing and utility meters |
-| `cp_surface_outputs` | `forming_surface_treatment` | finished part, cleaning wastewater and waste alkaline liquor | transfer, effluent meter/tank and waste shipment records | lot_id; finished_part_mass; wastewater_mass_or_volume; density; wastewater_composition; spent_bath_mass; destination | Weigh finished transfer; meter or weigh segregated aqueous streams; retain composition samples and destination records. | kg | each batch and discharge/shipment | same period as surface inputs | treatment line through transfer to treatment or recovery | sum each distinct stream; convert volume only with documented density | calibrated scale/meter; laboratory analysis; tank log; waste manifest |
-| `cp_assembly_inputs` | `assembly_test_packaging` | mechanical parts, electronics, screws, packaging and electricity | bill of materials, goods issue, assembly, meter and packaging records | lot_id; part_mass; electronics_mass; screw_mass; bag_mass; box_mass; electricity_meter; accepted_count; reject_count | Reconcile issued components and packaging to accepted units and returned inventory; meter attributable electricity. | kg; MJ | each assembly lot | same period as final output | final assembly, acceptance test and packaging area | sum net issues and attributable energy, divide by accepted net product mass | approved bill of materials; calibrated scale/meter; batch record; acceptance record |
+| `cp_machining_inputs` | `precision_machining` | purchased stock, cutting fluid, process water and electricity | purchase, inventory, batch issue and meter records | lot_id; product_id; stock_grade; opening_inventory; receipts; issues; closing_inventory; water_meter; electricity_meter; cutting_fluid_addition | Reconcile material issues to inventory; read dedicated meters or allocate documented submeters to the production lot. sum attributable records, subtract inventory changes, divide by accepted net product mass | kg; MJ | each lot with monthly reconciliation | representative continuous 12-month period or disclosed shorter campaign | all site operations within machining boundary | per 1 kg reference flow | calibrated scale and meter records; purchase invoices; lot traveller; inventory reconciliation |
+| `cp_machining_outputs` | `precision_machining` | machined part, low-alloy scrap and spent coolant | transfer, scale, tank and waste shipment records | lot_id; conforming_part_mass; scrap_mass; scrap_grade; coolant_drawdown; coolant_shipment; destination | Weigh conforming transfer and segregated scrap; reconcile spent coolant by tank level and shipment documents. sum outputs by lot and reconcile with inputs and stock changes | kg | each lot and waste shipment | same period as machining inputs | machining cell and coolant system | per 1 kg reference flow | calibrated scale; transfer record; waste manifest; tank-level log |
+| `cp_surface_inputs` | `forming_surface_treatment` | parts, sodium hydroxide, process water and electricity | batch, bath, dosing and meter records | lot_id; input_part_mass; process_sequence; treated_area; water_meter; electricity_meter; sodium_hydroxide_receipts; bath_opening; bath_closing | Collect only when the conditional process applies; reconcile additions and bath inventory by treatment campaign. sum attributable batch inputs and divide by accepted net product mass | kg; m2; MJ | each treatment batch with monthly bath reconciliation | same period as product dataset | all in-house forming and aqueous treatment lines used for product | per 1 kg reference flow | batch traveller; bath analysis; calibrated dosing and utility meters |
+| `cp_surface_outputs` | `forming_surface_treatment` | finished part, cleaning wastewater and waste alkaline liquor | transfer, effluent meter/tank and waste shipment records | lot_id; finished_part_mass; wastewater_mass_or_volume; density; wastewater_composition; spent_bath_mass; destination | Weigh finished transfer; meter or weigh segregated aqueous streams; retain composition samples and destination records. sum each distinct stream; convert volume only with documented density | kg | each batch and discharge/shipment | same period as surface inputs | treatment line through transfer to treatment or recovery | per 1 kg reference flow | calibrated scale/meter; laboratory analysis; tank log; waste manifest |
+| `cp_assembly_inputs` | `assembly_test_packaging` | mechanical parts, electronics, screws, packaging and electricity | bill of materials, goods issue, assembly, meter and packaging records | lot_id; part_mass; electronics_mass; screw_mass; bag_mass; box_mass; electricity_meter; accepted_count; reject_count | Reconcile issued components and packaging to accepted units and returned inventory; meter attributable electricity. sum net issues and attributable energy, divide by accepted net product mass | kg; MJ | each assembly lot | same period as final output | final assembly, acceptance test and packaging area | per 1 kg reference flow | approved bill of materials; calibrated scale/meter; batch record; acceptance record |
 | `cp_final_output` | `assembly_test_packaging` | accepted reference product | final inspection and dispatch records | lot_id; product_type; compatibility_or_function; accepted_count; accepted_net_mass; packaging_mass; reject_mass; specification_result | Weigh accepted product without packaging and link it to passed acceptance specifications and dispatch records. | kg | each finished lot | representative continuous 12-month period or disclosed campaign | all accepted production at declared site | sum accepted net mass and normalize all rows to 1 kg | calibrated final scale; inspection release; nonconformance log; dispatch record |
 
 ### Calculation Rules

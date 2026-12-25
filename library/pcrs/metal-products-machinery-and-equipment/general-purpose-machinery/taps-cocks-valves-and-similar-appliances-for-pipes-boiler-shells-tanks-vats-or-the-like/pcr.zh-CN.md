@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 制造工厂门处 1 kg 经检验合格的钢制阀门 |
 | How well | 符合已声明的阀门类型、公称尺寸、压力等级、阀体和内件材料牌号、端部连接、阀座/密封系统、驱动方式、适用产品标准和验收试验记录 |
 | How long or cycle | 已声明的设计寿命或工作循环基准；工厂门清单按产品质量归一化，不包括使用阶段运行 |
-| reference_flow_link | `final_testing` 中 1 kg 验收合格成品输出，不含包装以及报废或返工件 |
+| reference_flow_link | `te_steel_valve` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 钢制阀门 `3cb88a81-618f-4fa5-814e-46399b121622` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 阀门类型和功能；受控流体；阀体、阀盖、阀杆、启闭件、阀座和密封的材料/牌号；公称尺寸；压力等级或额定压力；温度等级；端部连接；驱动方式；涂覆或电镀路线；适用产品与试验标准；试验介质、压力、持续时间和验收结果；工厂地域和技术；报告期；包装纳入情况；再生含量和废料处理选择；产品质量计量基准 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`final_testing` 中 1 kg 验收合格成品输出，不含包装以及报废或返工件
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按申报生产批次分配的实测来料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 检验合格钢制阀门
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按申报生产批次分配的实测来料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 检验合格钢制阀门
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
@@ -131,13 +133,15 @@ sync_with: pcr.en-US.md
 
 记录供应给机床、零件清洗机、泵、过滤装置和本过程可直接归因辅助设备的电力。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -146,13 +150,15 @@ sync_with: pcr.en-US.md
 
 记录进入机加工系统的新鲜切削液浓缩液和补加液；不得与清洗化学品或废切削液合并。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：切削液 `576d250f-4f36-4385-939d-0f03b8f95a10`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：领用新鲜质量减去有记录的未开封退回量；稀释水另行记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -161,13 +167,15 @@ sync_with: pcr.en-US.md
 
 记录本过程切削液稀释、零件清洗和水洗加入的水，扣除由其他过程进入且单独计量的回用水。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：跨越过程边界的实测补加水和漂洗水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -176,13 +184,15 @@ sync_with: pcr.en-US.md
 
 仅当碱洗槽实际加入氢氧化钠时纳入；按供货质量记录并披露溶液浓度。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：归属于申报生产批次的实测供货状态补加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -199,13 +209,15 @@ sync_with: pcr.en-US.md
 
 将验收合格并转入表面处理或装配的机加工阀体记录为一个场址特定内部中间流。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：机加工钢阀体
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -214,13 +226,15 @@ sync_with: pcr.en-US.md
 
 将验收合格并转入表面处理或装配的机加工阀盖记录为一个场址特定内部中间流。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：机加工钢阀盖
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -231,13 +245,15 @@ sync_with: pcr.en-US.md
 
 记录从申报阀体和阀盖去除的钢屑及细屑；先扣除另行回收和计量的切削液。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：钢切屑 `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移废物质量，并披露夹带液体基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -246,13 +262,15 @@ sync_with: pcr.en-US.md
 
 仅当单独识别的有色金属内件或部件进行机加工时纳入；保留合金身份，不得与钢切屑合并。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：有色金属机加工切屑
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移的合金特定废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -261,13 +279,15 @@ sync_with: pcr.en-US.md
 
 记录从机加工系统移出并送往处理或回收的失效切削液；除非单独回收和计量，不得重复计入切屑夹带液。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：废切削液 `62b6a738-fb6a-4570-a95a-9255ec0dcb2b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开机加工液系统的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -276,13 +296,15 @@ sync_with: pcr.en-US.md
 
 在零件清洗和漂洗水进入现场处理或离开场址送往处理的位置记录水性废水。
 
+原始记录基准　每 1 kg 机加工阀体和阀盖合计输出。
+
 - 选定流：清洗废水 `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测废水质量，包括已声明的倒槽液和漂洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 机加工阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_machining_records`
 - 来源：
@@ -299,13 +321,15 @@ sync_with: pcr.en-US.md
 
 记录转入已声明涂覆或电镀路线的机加工阀体。
 
+原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
+
 - 选定流：机加工钢阀体
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 表面处理阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -314,13 +338,15 @@ sync_with: pcr.en-US.md
 
 记录转入已声明涂覆或电镀路线的机加工阀盖。
 
+原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
+
 - 选定流：机加工钢阀盖
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 表面处理阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -329,13 +355,15 @@ sync_with: pcr.en-US.md
 
 记录供应给申报路线的清洗、整流、喷涂、回收、通风、固化、泵和可直接归因辅助设备的电力。
 
+原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：路线电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 表面处理阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -344,13 +372,15 @@ sync_with: pcr.en-US.md
 
 记录预处理、槽液、漂洗和路线特定清洗加入的水，扣除过程内部实测循环水。
 
+原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：跨越过程边界的实测补加水和漂洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 表面处理阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -359,13 +389,15 @@ sync_with: pcr.en-US.md
 
 仅用于已声明的电镀锌或等效金属锌涂层路线；保留阳极牌号、纯度和补加记录。
 
+原始记录基准　每 1 kg 镀锌阀体和阀盖合计输出。
+
 - 选定流：特高纯锌金属 `2d8ff1bd-e128-4c74-a99d-b8734c99bbd2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：归属于申报批次的实测锌金属补加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 镀锌阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -374,13 +406,15 @@ sync_with: pcr.en-US.md
 
 仅用于已声明的粉末涂装路线；记录新鲜粉末领用量减去未开封退回量，回收粉末在清除前留在过程内部。
 
+原始记录基准　每 1 kg 粉末涂装阀体和阀盖合计输出。
+
 - 选定流：涂料（粉末） `6e3010f9-fbd3-48f6-95fc-c1b38d2800d2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：申报批次实测消耗的新鲜粉末质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粉末涂装阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -397,13 +431,15 @@ sync_with: pcr.en-US.md
 
 记录转入装配的合格处理阀体，并识别具体电镀、转化膜或涂层体系。
 
+原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
+
 - 选定流：表面处理钢阀体
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 表面处理阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -412,13 +448,15 @@ sync_with: pcr.en-US.md
 
 记录转入装配的合格处理阀盖，并识别具体电镀、转化膜或涂层体系。
 
+原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
+
 - 选定流：表面处理钢阀盖
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 表面处理阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -429,13 +467,15 @@ sync_with: pcr.en-US.md
 
 仅当路线特定的倒槽液、漂洗水、洗涤器用水和水性预处理废水在处理前实际合并时，才记录为一个已表征废水流；否则应添加单独原子废水行。
 
+原始记录基准　每 1 kg 表面处理阀体和阀盖合计输出。
+
 - 选定流：金属表面处理废水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：在处理或转移边界实测质量，并披露化学组成和来源操作
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 表面处理阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -444,13 +484,15 @@ sync_with: pcr.en-US.md
 
 仅用于粉末涂装路线，记录作为废物转移的未回收过喷粉末或清除粉末。
 
+原始记录基准　每 1 kg 粉末涂装阀体和阀盖合计输出。
+
 - 选定流：粉末涂装废弃物 `9aa53a82-5462-400e-9096-efab7718201f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测干基或收集状态废物质量，并披露基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粉末涂装阀体和阀盖合计输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -467,13 +509,15 @@ sync_with: pcr.en-US.md
 
 记录转入装配的机加工或表面处理阀体，并使用与供给过程相同的前景中间流身份。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：装配用成品钢阀体
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发往合格和不合格装配件的实测阀体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -482,13 +526,15 @@ sync_with: pcr.en-US.md
 
 记录转入装配的机加工或表面处理阀盖，并使用与供给过程相同的前景中间流身份。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：装配用成品钢阀盖
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发往合格和不合格装配件的实测阀盖质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -497,13 +543,15 @@ sync_with: pcr.en-US.md
 
 记录被申报阀门吸收的产品特定钢制阀杆，并保留钢材牌号、涂层、供应商和图纸版本。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：钢制阀杆
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：物料清单数量与实测领用和退回质量核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -512,13 +560,15 @@ sync_with: pcr.en-US.md
 
 记录产品特定的钢制阀瓣、塞体、球体、闸板、针体或其他单一申报启闭件设计；一个数据集中不得合并多个备选件。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：钢制阀瓣
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：申报阀瓣设计的物料清单数量，并与领退料记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -527,13 +577,15 @@ sync_with: pcr.en-US.md
 
 仅当申报阀门使用弹性体阀座或密封时纳入，并识别精确的弹性体配方和部件形状。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：弹性体阀座
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：申报阀座设计的物料清单数量，并与领退料记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -542,13 +594,15 @@ sync_with: pcr.en-US.md
 
 用已审核紧固件产品流记录被申报阀门吸收的钢制螺栓、螺母、螺钉或螺柱，并保留等级、涂层和件数到质量换算。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：钢紧固件 `ebfe08f5-42c8-484e-b39a-684a35981c24`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：件数乘以经验证的单件质量，并与领退料记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -557,13 +611,15 @@ sync_with: pcr.en-US.md
 
 仅纳入保留在产品中或装配期间消耗的润滑脂；识别产品配方，不得与机加工切削液合并。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：阀门装配润滑脂
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测领用量减去可回收退回量，并分配到申报装配件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -572,13 +628,15 @@ sync_with: pcr.en-US.md
 
 记录装配工具、压装设备、搬运设备和可直接归因辅助设备的电力。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：过程电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -595,13 +653,15 @@ sync_with: pcr.en-US.md
 
 记录获得成品验收状态前转入最终试验的已装配阀门。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：已装配未试验钢制阀门
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量，包括之后返工或报废的装配件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -612,13 +672,15 @@ sync_with: pcr.en-US.md
 
 仅记录在拆除可复用内件、弹性体、流体和其他单独管理材料后，生产过程中不可修复的钢制不合格件；送返工的装配件留在前景系统内。
 
+原始记录基准　每 1 kg 未试验钢制阀门装配件。
+
 - 选定流：新钢废料 `bd11f214-0a1c-4d5d-ba77-c7f6a5780f33`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：最终报废处置后从装配过程转出的实测钢废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未试验钢制阀门装配件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -640,7 +702,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测试验批次投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 检验合格钢制阀门
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_testing_records`
@@ -655,7 +717,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格、返工和不合格试验循环使用的实测新鲜补加水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 检验合格钢制阀门
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_testing_records`
@@ -670,7 +732,7 @@ sync_with: pcr.en-US.md
 - 数量规则：试验台电表读数或共享电表的有记录分配值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 检验合格钢制阀门
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_testing_records`
@@ -688,12 +750,14 @@ sync_with: pcr.en-US.md
 
 仅记录满足申报验收准则且已排水的产品。本行是唯一参考产品输出。
 
+产出计量　实测合格产品净质量并归一化为恰好 1 kg。
+
 - 选定流：钢制阀门 `3cb88a81-618f-4fa5-814e-46399b121622`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测合格产品净质量并归一化为恰好 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：恰好 1 kg 检验合格钢制阀门
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_testing_records`
@@ -710,7 +774,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在处理或转移边界实测排放试验水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 检验合格钢制阀门
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_testing_records`
@@ -734,10 +798,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_machining_records` | `component_machining_cleaning` | 全部投入、中间输出、切屑、废切削液和清洗废水 | 仪表、衡器、领退料、转移和废物联单记录 | lot_id; product_model; component_id; supplier; material_grade; opening_stock; receipts; issues; returns; closing_stock; meter_start; meter_end; water_mass_or_volume; density; accepted_transfer_mass; waste_mass; retained_fluid_basis | 校准仪表与衡器，并与库存和转移记录核对 | kg; MJ; 保留原始仪表单位 | 每批或每班，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 服务于申报产品的全部机床、清洗机、槽体和废物点 | 汇总净领用和实测交换；共享仪表按有记录机器工时或加工质量分配，并按合格输出归一化 | 校准状态；发票；领退料记录；批次流转卡；衡器票据；仪表日志；废物联单；核对签字 |
-| `cp_surface_treatment_records` | `surface_treatment` | 路线特定部件、电力、水、锌、粉末涂料、废水和涂覆废物 | 槽液、涂装线、仪表、领退料、转移和废物记录 | lot_id; route_id; bath_id; coating_product; opening_stock; issues; recovered_powder; returns; closing_stock; meter_start; meter_end; make_up_water; treated_input_mass; treated_output_mass; wastewater_mass; waste_mass; chemistry | 校准仪表/衡器与槽液和涂料库存核对 | kg; MJ; 保留原始仪表单位 | 每批或每班，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 范围内各电镀、预处理、粉末、固化、漂洗和废物系统 | 电镀和粉末路线分开；汇总净消耗和输出并按处理输出归一化 | 校准；批记录；槽液分析；涂料领退记录；仪表日志；废物联单；路线核对 |
-| `cp_assembly_records` | `valve_assembly` | 被产品吸收的部件、润滑脂、电力、装配输出和新钢废料 | BOM、工单、领退料、衡器、仪表、返工和不合格记录 | product_model; drawing_revision; lot_id; component_id; item_count; verified_unit_mass; issues; returns; grease_issue; meter_start; meter_end; assembled_mass; rework_count; reject_disposition; scrap_mass | BOM 计算并用校准质量和生产记录检查 | kg; MJ; 件数作为原始字段保留 | 每工单或每班，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 服务于申报产品的全部装配和返工工位 | 件数乘以验证单件质量；核对领料、退料、装配输出、返工和废料 | 受控 BOM；图纸；单件质量验证；仪表日志；返工流转卡；不合格和废料记录 |
-| `cp_testing_records` | `final_testing` | 装配投入、水压水、电力、合格产品和废弃试验水 | 试验、仪表、衡器、补水、排水、返工和报废记录 | product_model; serial_or_lot; test_standard; medium; pressure; temperature; hold_time; acceptance_result; retest_count; input_mass; accepted_mass; water_make_up; water_discharge; meter_start; meter_end; drainage_state | 校准试验台、仪表和成品衡器，并保留验收记录 | kg; MJ; 压力和时间使用申报单位 | 每次验收试验，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 服务于申报产品的全部最终试验台和关联水系统 | 汇总合格排水后质量；纳入合格、复试和不合格循环资源；按合格质量归一化 | 校准证书；签字/电子试验记录；仪表日志；排水记录；工单追溯 |
+| `cp_machining_records` | `component_machining_cleaning` | 全部投入、中间输出、切屑、废切削液和清洗废水 | 仪表、衡器、领退料、转移和废物联单记录 | lot_id; product_model; component_id; supplier; material_grade; opening_stock; receipts; issues; returns; closing_stock; meter_start; meter_end; water_mass_or_volume; density; accepted_transfer_mass; waste_mass; retained_fluid_basis | 校准仪表与衡器，并与库存和转移记录核对。汇总净领用和实测交换；共享仪表按有记录机器工时或加工质量分配，并按合格输出归一化 | kg; MJ; 保留原始仪表单位 | 每批或每班，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 服务于申报产品的全部机床、清洗机、槽体和废物点 | 每 1 kg 参考流 | 校准状态；发票；领退料记录；批次流转卡；衡器票据；仪表日志；废物联单；核对签字 |
+| `cp_surface_treatment_records` | `surface_treatment` | 路线特定部件、电力、水、锌、粉末涂料、废水和涂覆废物 | 槽液、涂装线、仪表、领退料、转移和废物记录 | lot_id; route_id; bath_id; coating_product; opening_stock; issues; recovered_powder; returns; closing_stock; meter_start; meter_end; make_up_water; treated_input_mass; treated_output_mass; wastewater_mass; waste_mass; chemistry | 校准仪表/衡器与槽液和涂料库存核对。电镀和粉末路线分开；汇总净消耗和输出并按处理输出归一化 | kg; MJ; 保留原始仪表单位 | 每批或每班，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 范围内各电镀、预处理、粉末、固化、漂洗和废物系统 | 每 1 kg 参考流 | 校准；批记录；槽液分析；涂料领退记录；仪表日志；废物联单；路线核对 |
+| `cp_assembly_records` | `valve_assembly` | 被产品吸收的部件、润滑脂、电力、装配输出和新钢废料 | BOM、工单、领退料、衡器、仪表、返工和不合格记录 | product_model; drawing_revision; lot_id; component_id; item_count; verified_unit_mass; issues; returns; grease_issue; meter_start; meter_end; assembled_mass; rework_count; reject_disposition; scrap_mass | BOM 计算并用校准质量和生产记录检查。件数乘以验证单件质量；核对领料、退料、装配输出、返工和废料 | kg; MJ; 件数作为原始字段保留 | 每工单或每班，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 服务于申报产品的全部装配和返工工位 | 每 1 kg 参考流 | 受控 BOM；图纸；单件质量验证；仪表日志；返工流转卡；不合格和废料记录 |
+| `cp_testing_records` | `final_testing` | 装配投入、水压水、电力、合格产品和废弃试验水 | 试验、仪表、衡器、补水、排水、返工和报废记录 | product_model; serial_or_lot; test_standard; medium; pressure; temperature; hold_time; acceptance_result; retest_count; input_mass; accepted_mass; water_make_up; water_discharge; meter_start; meter_end; drainage_state | 校准试验台、仪表和成品衡器，并保留验收记录。汇总合格排水后质量；纳入合格、复试和不合格循环资源；按合格质量归一化 | kg; MJ; 压力和时间使用申报单位 | 每次验收试验，按月汇总 | 至少一个代表性生产年度，较短生产活动则覆盖全活动 | 服务于申报产品的全部最终试验台和关联水系统 | 每 1 kg 参考流 | 校准证书；签字/电子试验记录；仪表日志；排水记录；工单追溯 |
 
 ### 计算规则
 
@@ -749,6 +813,7 @@ sync_with: pcr.en-US.md
 | `calc_electricity_mj` | 电力行 | 电力 MJ = 实测 kWh × 3.6；保留原始 kWh 读数和仪表边界 | 仪表起止读数或分配 kWh | MJ 电力 |
 | `calc_water_mass` | 水流 | 无直接质量时，水质量 = 实测体积 × 有记录密度；保留体积、温度、密度和不确定度 | 水体积；温度；密度 | kg 水质量 | |
 | `calc_mass_reconciliation` | 每个过程 | 将投入和期初在制品与产品输出、废物、实测损失及期末在制品比较；调查并披露物料残差 | 过程全部质量流和库存变化 | 经签字的过程物料平衡核对 | |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

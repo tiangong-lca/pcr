@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 净重 1 kg，不含包装质量 |
 | How well | 符合所声明牌号/成分、粒度分布、形貌、表面处理或润滑剂含量、含水率和污染物限值 |
 | How long or cycle | 数据集参考期内一个具有代表性的生产批次 |
-| reference_flow_link | `powder_flake_manufacture` 的 `reference_product` 输出 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净干产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 铝粉及片状粉末 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 粉末或片状粉末；铝或合金牌号与成分；粒度分布；形貌；表面涂层、钝化或润滑剂含量；含水率；生产路线和雾化气体；原料来源和再生含量；包装；地理范围；参考期 |
 
 所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。
+
+产品及交付条件　`powder_flake_manufacture` 的 `reference_product` 输出
+
+计量口径　1 kg 净干产品
 
 ## 4. 计量与单位规则
 
@@ -102,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入批次的合格原料，扣除库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_mass_records`
@@ -117,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量发往研磨批次的粉末，扣除库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干合格片状粉末
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_mass_records`
@@ -132,7 +136,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电表计量或依据设备功率与批次工时核算，并按第 7 节分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -147,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量供应量，扣除库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：氮气路线每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -162,7 +166,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量供应量，扣除库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：氩气路线每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -177,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明条件计量供气；无体积表时记录压缩机电力，二者不得重复
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：空气路线每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -192,7 +196,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考条件计量并分配至生产批次的场内用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：采用直接燃气时每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -207,7 +211,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量补水或直流水，扣除单独计量的非工艺用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -222,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量发往批次的数量，并扣除退回库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：使用时每 1 kg 净干合格片状粉末
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_mass_records`
@@ -237,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单袋质量乘以交付袋数，不含未转移的可复用包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：袋装产品每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_mass_records`
@@ -254,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量投入批次的合格废料，扣除拒收量和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：废料路线每 1 kg 净干合格片状粉末
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_mass_records`
@@ -272,12 +276,14 @@ sync_with: pcr.en-US.md
 
 这是符合所声明规格的净可售干产品；类别层级 UUID 尚未解决。
 
+产出计量　归一化后恰为 1 kg 净干合格产品；不含包装质量。
+
 - 选定流：铝粉及片状粉末
 - 流属性/单位：质量 / kg
-- 数量规则：归一化后恰为 1 kg 净干合格产品；不含包装质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流恒等式
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -294,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量外运质量并与转移记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：发生外运时每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_mass_records`
@@ -309,7 +315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量外运质量，并依据有记录的寿命或运行时间分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：适用时每 1 kg 净干合格雾化产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_mass_records`
@@ -321,12 +327,14 @@ sync_with: pcr.en-US.md
 
 记录场内天然气燃烧产生的直接化石源二氧化碳，不含上游排放。
 
+原始记录基准　燃烧化石燃料时每 1 kg 净干合格产品。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
 - 数量规则：烟道测量或经核实的场址排放记录分配至批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：燃烧化石燃料时每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
@@ -341,7 +349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据烟道测试、连续监测或控制系统质量平衡确定控制后的净排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净干合格产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
@@ -358,14 +366,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_solid_mass_records` | `powder_flake_manufacture` | 固体输入与输出 | 秤、库存、生产和外运记录 | 时间；材料；牌号；批号；毛重；皮重；含水基准；期初库存；期末库存；去向；仪器 | 按批次核对接收、领用、库存变化、产品和外运 | kg | 每次交易及批次结束 | 连续代表性批次 | 所声明生产线和仓储 | 按材料与批次汇总净质量后归一化 | 校准；库存核对；批号和转移记录 |
-| `cp_energy_and_gas_records` | `powder_flake_manufacture` | 电力和各供应气体 | 仪表、发票、储罐和设备记录 | 时间；仪表；期初；期末；原单位；气体压力；气体温度；设备；工时；分配键 | 优先专表；核对共用总量并使用有记录的因果分配 | 原单位；MJ；m3 | 连续或每班，按月核对 | 与产品相同批次 | 生产线及披露的共用公用工程 | 扣除非生产用量，分配至批次后归一化 | 校准；发票；历史数据库；分配表 |
-| `cp_water_records` | `powder_flake_manufacture` | 工艺补水 | 补水或直流水表 | 时间；仪表；期初；期末；单位；密度基准；排放去向；工时 | 计量跨边界用水并排除循环流量 | kg | 连续或每班，按月核对 | 与产品相同批次 | 服务于生产线的水连接 | 扣除非工艺用水并归一化 | 校准；水平衡；发票 |
-| `cp_direct_emission_records` | `powder_flake_manufacture` | 直接二氧化碳和铝颗粒物 | 烟道、核实排放或控制系统平衡 | 时间；污染物；浓度；烟气流量；时长；检出限；控制状态；方法；不确定性 | 将控制后的净排放匹配至运行批次 | kg | 依据监测方案及重大变化 | 数据集期间代表性运行 | 所有直接排放点 | 积分批次排放后归一化 | 实验室；校准；烟道测试；核对 |
+| `cp_solid_mass_records` | `powder_flake_manufacture` | 固体输入与输出 | 秤、库存、生产和外运记录 | 时间；材料；牌号；批号；毛重；皮重；含水基准；期初库存；期末库存；去向；仪器 | 按批次核对接收、领用、库存变化、产品和外运。按材料与批次汇总净质量后归一化 | kg | 每次交易及批次结束 | 连续代表性批次 | 所声明生产线和仓储 | 每 1 kg 参考流 | 校准；库存核对；批号和转移记录 |
+| `cp_energy_and_gas_records` | `powder_flake_manufacture` | 电力和各供应气体 | 仪表、发票、储罐和设备记录 | 时间；仪表；期初；期末；原单位；气体压力；气体温度；设备；工时；分配键 | 优先专表；核对共用总量并使用有记录的因果分配。扣除非生产用量，分配至批次后归一化 | 原单位；MJ；m3 | 连续或每班，按月核对 | 与产品相同批次 | 生产线及披露的共用公用工程 | 每 1 kg 参考流 | 校准；发票；历史数据库；分配表 |
+| `cp_water_records` | `powder_flake_manufacture` | 工艺补水 | 补水或直流水表 | 时间；仪表；期初；期末；单位；密度基准；排放去向；工时 | 计量跨边界用水并排除循环流量。扣除非工艺用水并归一化 | kg | 连续或每班，按月核对 | 与产品相同批次 | 服务于生产线的水连接 | 每 1 kg 参考流 | 校准；水平衡；发票 |
+| `cp_direct_emission_records` | `powder_flake_manufacture` | 直接二氧化碳和铝颗粒物 | 烟道、核实排放或控制系统平衡 | 时间；污染物；浓度；烟气流量；时长；检出限；控制状态；方法；不确定性 | 将控制后的净排放匹配至运行批次。积分批次排放后归一化 | kg | 依据监测方案及重大变化 | 数据集期间代表性运行 | 所有直接排放点 | 每 1 kg 参考流 | 实验室；校准；烟道测试；核对 |
 
 ### 计算规则
 

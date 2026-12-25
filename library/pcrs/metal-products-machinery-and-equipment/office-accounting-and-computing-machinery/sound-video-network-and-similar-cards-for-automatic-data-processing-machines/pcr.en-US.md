@@ -35,11 +35,11 @@ The reference boundary starts with purchased materials, components, and services
 | How much | `1 kg` net accepted card, excluding detachable packaging, separately supplied cables, spares, and accessories |
 | How well | Meets the declared electrical, functional, thermal, host-interface, connector, firmware, and factory acceptance specification for the named card configuration |
 | How long or cycle | One defined production lot or reporting year at the factory gate; no use-life claim is included in this cradle-to-gate reference flow |
-| reference_flow_link | The quantitative reference is the exact Tiangong CPC 3.0 `45281` product flow stated below |
+| reference_flow_link | `reference_card_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | `1 kg` |
+| Reference amount | 1 |
 | Reference product flow | `cc906112-5ebd-437c-b701-88faeeac2f81` — Sound, video, network and similar cards for automatic data processing machines |
 | Reference flow property | `93a60a56-a3c8-11da-a746-0800200b9a66` — Mass |
 | Reference unit group | `93a60a57-a4c8-11da-a746-0800200c9a66` — Units of mass |
@@ -47,6 +47,8 @@ The reference boundary starts with purchased materials, components, and services
 | Required qualifiers | `card_type`; `primary_function`; `host_interface_and_form_factor`; `performance_class`; `primary_chip_model_and_package_technology`; `die_or_package_count_and_mass_basis`; `pcb_area_layer_count_thickness_surface_finish_and_mass`; `onboard_memory_technology_capacity_device_count_and_mass`; `cooling_architecture_materials_and_mass`; `external_connector_and_port_type_count_and_included_modules`; `support_component_groups_and_mass`; `firmware_version_and_test_profile`; `net_card_mass`; `manufacturing_site_country_and_reporting_period`; `production_route`; `yield_and_allocation_basis`; `packaging_exclusion` |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The quantitative reference is the exact Tiangong CPC 3.0 `45281` product flow stated below
 
 ## 4. Measurement and Unit Rules
 
@@ -112,7 +114,7 @@ Record each primary processor, controller, accelerator, codec or comparable func
 - Amount rule: Foreground received-and-issued mass reconciled to the declared configuration and accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted net card mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
@@ -127,7 +129,7 @@ Record board area, layer count, thickness, surface finish, panel yield and accep
 - Amount rule: Foreground issued mass plus attributable incoming rejects, normalized to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted net card mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
@@ -142,7 +144,7 @@ Record memory technology, capacity, device count, package style and mass separat
 - Amount rule: Foreground issued mass for the declared configuration, including attributable incoming rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted net card mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
@@ -157,7 +159,7 @@ Record heat sink, heat pipe or vapour chamber, fan, shroud, cold plate, liquid-c
 - Amount rule: Foreground issued dry mass for the declared cooling architecture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted net card mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
@@ -172,7 +174,7 @@ Record host edge connector, network/audio/video ports, transceiver cages or incl
 - Amount rule: Foreground issued mass for the declared configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted net card mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
@@ -187,7 +189,7 @@ Record passive components, power-delivery parts, oscillators, auxiliary controll
 - Amount rule: Difference between measured complete-card mass and all separately measured required layers, checked against procurement and placement records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted net card mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_specific_bom`
@@ -204,7 +206,7 @@ Record receiving packaging and components rejected before assembly by material o
 - Amount rule: Weighed or documented rejected mass and packaging mass for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted net card mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
@@ -220,13 +222,15 @@ Record receiving packaging and components rejected before assembly by material o
 
 Transfer the verified component layers to printed-board and final assembly without treating the kit as an external co-product.
 
+Source basis — Accepted net card mass.
+
 - Selected flow: Internal intermediate kitted component set
 - Flow property / unit: Mass / `kg`
 - Amount rule: Sum of issued component-layer masses after receiving rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted net card mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_specific_bom`
 - Sources: `mass-balance-identity`
@@ -245,13 +249,15 @@ Transfer the verified component layers to printed-board and final assembly witho
 
 When this conditional foreground process applies, record laminates, copper, films, masks, finishes, plating and etching chemicals, cleaning agents, water and each energy carrier separately for the controlled line.
 
+Source basis — Accepted bare PCB mass issued to card assembly.
+
 - Selected flow: Site- and technology-specific material, chemical, water and utility flows selected during dataset construction
 - Flow property / unit: Mass, volume, or energy / `kg`, `m3`, `kWh`, or `MJ`
 - Amount rule: Metered, purchased-and-issued, or stock-balanced amounts allocated to the declared board family
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted bare PCB mass issued to card assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_materials_water`
 - Sources: `eu-pef-2021-2279`; `iec-62474-2018`
@@ -262,13 +268,15 @@ When this conditional foreground process applies, record laminates, copper, film
 
 Keep solid board scrap, spent process materials, treatment residues and wastewater distinct by treatment route.
 
+Source basis — Accepted bare PCB mass issued to card assembly.
+
 - Selected flow: Site-specific waste and wastewater flows selected by composition and destination
 - Flow property / unit: Mass or volume / `kg` or `m3`
 - Amount rule: Weighed, metered, or treatment-record amount reconciled to the controlled fabrication line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted bare PCB mass issued to card assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `mass-balance-identity`
@@ -279,13 +287,15 @@ Keep solid board scrap, spent process materials, treatment residues and wastewat
 
 Record measured direct releases to air and water after site treatment by named substance and receiving compartment; never infer them from purchased chemical mass alone.
 
+Source basis — Accepted bare PCB mass issued to card assembly.
+
 - Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
 - Flow property / unit: Mass / `kg`
 - Amount rule: Site monitoring or compliant engineering calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted bare PCB mass issued to card assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
 - Sources: `eu-pef-2021-2279`
@@ -298,13 +308,15 @@ Record measured direct releases to air and water after site treatment by named s
 
 Transfer only inspected bare boards meeting the declared design and finish specification to assembly.
 
+Source basis — Process output.
+
 - Selected flow: Internal accepted bare PCB for the declared card configuration
 - Flow property / unit: Mass / `kg`
 - Amount rule: Measured accepted dry mass after fabrication yield losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `mass-balance-identity`
@@ -323,13 +335,15 @@ Transfer only inspected bare boards meeting the declared design and finish speci
 
 When this conditional foreground process applies, record wafers or dies, substrates, leadframes, encapsulants, bonding materials, process gases and chemicals, ultrapure water, and each utility separately for the controlled technology route.
 
+Source basis — Accepted package mass or count issued to card assembly, reconciled to mass.
+
 - Selected flow: Site- and technology-specific semiconductor material, chemical, water and utility flows selected during dataset construction
 - Flow property / unit: Mass, volume, or energy / compatible recorded unit
 - Amount rule: Metered or production-accounted amounts allocated to the declared die/package family using documented tool and yield records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted package mass or count issued to card assembly, reconciled to mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_materials_water`
 - Sources: `itu-t-l1410-2024`; `eu-pef-2021-2279`
@@ -340,13 +354,15 @@ When this conditional foreground process applies, record wafers or dies, substra
 
 Record rejected wafers, dies and packages, spent chemicals, abatement residues and wastewater separately by treatment route.
 
+Source basis — Accepted package mass or count issued to card assembly, reconciled to mass.
+
 - Selected flow: Site-specific waste flows selected by composition and destination
 - Flow property / unit: Mass or volume / compatible recorded unit
 - Amount rule: Production and treatment records reconciled to controlled fabrication yields
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted package mass or count issued to card assembly, reconciled to mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `mass-balance-identity`
@@ -357,13 +373,15 @@ Record rejected wafers, dies and packages, spent chemicals, abatement residues a
 
 Record measured releases after abatement by substance and compartment, including any process-gas destruction basis; do not derive releases solely from purchases.
 
+Source basis — Accepted package mass or count issued to card assembly, reconciled to mass.
+
 - Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
 - Flow property / unit: Mass / `kg`
 - Amount rule: Site monitoring or documented engineering calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted package mass or count issued to card assembly, reconciled to mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
 - Sources: `eu-pef-2021-2279`
@@ -376,13 +394,15 @@ Record measured releases after abatement by substance and compartment, including
 
 Transfer tested packages by model and package technology to card assembly.
 
+Source basis — Process output.
+
 - Selected flow: Internal accepted semiconductor packages for the declared card configuration
 - Flow property / unit: Mass / `kg`; retain count
 - Amount rule: Accepted package mass after fabrication and test yield losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `mass-balance-identity`
@@ -401,13 +421,15 @@ Transfer tested packages by model and package technology to card assembly.
 
 Issue the separately recorded primary chip/package, PCB, memory and support-component layers to the exact board configuration.
 
+Source basis — Accepted assembled PCBA mass.
+
 - Selected flow: Kitted component layers or controlled-fabrication intermediate outputs
 - Flow property / unit: Mass / `kg`
 - Amount rule: Lot-specific issued mass including attributable placement and assembly losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Accepted assembled PCBA mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
 - Sources: `itu-t-l1410-2024`; `eu-pef-2021-2279`
@@ -416,13 +438,15 @@ Issue the separately recorded primary chip/package, PCB, memory and support-comp
 
 Record solder alloy or paste, flux, adhesives, cleaners, conformal coating and electricity separately for printing, placement, reflow, selective or wave soldering, cleaning, coating and inspection.
 
+Source basis — Accepted assembled PCBA mass.
+
 - Selected flow: Site-specific assembly material and utility flows selected during dataset construction
 - Flow property / unit: Mass or energy / `kg`, `kWh`, or `MJ`
 - Amount rule: Issued material and metered energy allocated to the declared assembly route and accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted assembled PCBA mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_materials_water`
 - Sources: `ipc-jstd001j-a610j-2024`; `eu-pef-2021-2279`
@@ -433,13 +457,15 @@ Record solder alloy or paste, flux, adhesives, cleaners, conformal coating and e
 
 Record rejected boards and components, solder dross, spent wipes, masks, cleaners and coating wastes separately from rework that remains inside the system.
 
+Source basis — Accepted assembled PCBA mass.
+
 - Selected flow: Site-specific assembly waste flows selected by material and destination
 - Flow property / unit: Mass / `kg`
 - Amount rule: Weighed or documented waste generated for the reporting period after accounting for successful internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted assembled PCBA mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `ipc-jstd001j-a610j-2024`; `mass-balance-identity`
@@ -450,13 +476,15 @@ Record rejected boards and components, solder dross, spent wipes, masks, cleaner
 
 Record measured or permitted releases from soldering, cleaning and coating by substance and compartment where they occur.
 
+Source basis — Accepted assembled PCBA mass.
+
 - Selected flow: Substance- and compartment-specific elementary flows selected during dataset construction
 - Flow property / unit: Mass / `kg`
 - Amount rule: Site monitoring or documented engineering calculation, net of captured waste sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted assembled PCBA mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_emissions`
 - Sources: `ipc-jstd001j-a610j-2024`
@@ -469,13 +497,15 @@ Record measured or permitted releases from soldering, cleaning and coating by su
 
 Transfer inspected PCB assemblies to final mechanical integration.
 
+Source basis — Process output.
+
 - Selected flow: Internal accepted assembled PCBA
 - Flow property / unit: Mass / `kg`
 - Amount rule: Measured accepted mass after assembly rejects and unrecoverable losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `ipc-jstd001j-a610j-2024`
@@ -494,13 +524,15 @@ Transfer inspected PCB assemblies to final mechanical integration.
 
 Combine the accepted PCBA with separately measured cooling, thermal-interface, bracket, housing, external-interface and included-module layers.
 
+Source basis — Mechanically complete card mass.
+
 - Selected flow: Internal accepted PCBA and supplier-specific final assembly components
 - Flow property / unit: Mass / `kg`; retain component count
 - Amount rule: Lot-specific issued mass for the declared final configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Mechanically complete card mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
 - Sources: `itu-t-l1410-2024`; `ipc-1752a-2018`
@@ -509,13 +541,15 @@ Combine the accepted PCBA with separately measured cooling, thermal-interface, b
 
 Record electricity, fasteners, adhesives, thermal-interface material and other consumables not already included in purchased subassemblies.
 
+Source basis — Mechanically complete card mass.
+
 - Selected flow: Site-specific utility and consumable flows selected during dataset construction
 - Flow property / unit: Mass or energy / `kg`, `kWh`, or `MJ`
 - Amount rule: Metered or issued amount allocated to accepted mechanically complete cards
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Mechanically complete card mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_materials_water`
 - Sources: `eu-pef-2021-2279`
@@ -526,13 +560,15 @@ Record electricity, fasteners, adhesives, thermal-interface material and other c
 
 Record rejected cooling parts, brackets, connectors, modules, fasteners, liners and other assembly residues by destination.
 
+Source basis — Mechanically complete card mass.
+
 - Selected flow: Site-specific waste flows selected by material and destination
 - Flow property / unit: Mass / `kg`
 - Amount rule: Weighed or documented waste after recoverable parts and rework are accounted for
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Mechanically complete card mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `mass-balance-identity`
@@ -547,13 +583,15 @@ Record rejected cooling parts, brackets, connectors, modules, fasteners, liners 
 
 Transfer the assembled configuration to firmware loading and acceptance testing.
 
+Source basis — Process output.
+
 - Selected flow: Internal mechanically complete card
 - Flow property / unit: Mass / `kg`
 - Amount rule: Measured mass of completed configurations issued to test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_specific_bom`
 - Sources: `mass-balance-identity`
@@ -572,13 +610,15 @@ Transfer the assembled configuration to firmware loading and acceptance testing.
 
 Record cards entering test, firmware or configuration image, electricity for test equipment and any consumed test media. Test time alone is not energy.
 
+Source basis — Accepted finished card mass.
+
 - Selected flow: Internal mechanically complete cards and site-specific electricity flow
 - Flow property / unit: Mass and energy / `kg` and `kWh`
 - Amount rule: Tested card mass and metered test energy allocated by measured test duration and equipment load where direct metering is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted finished card mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_acceptance`
 - Sources: `ipc-jstd001j-a610j-2024`; `eu-pef-2021-2279`
@@ -589,13 +629,15 @@ Record cards entering test, firmware or configuration image, electricity for tes
 
 Record only units and components that leave internal rework as waste; reworked cards remain internal and their extra energy and materials stay in the process inventory.
 
+Source basis — Accepted finished card mass.
+
 - Selected flow: Site-specific rejected-card or component waste flow selected by material and destination
 - Flow property / unit: Mass / `kg`
 - Amount rule: Weighed unrecoverable rejects after rework disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted finished card mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_rework`
 - Sources: `ipc-jstd001j-a610j-2024`
@@ -610,13 +652,15 @@ Record only units and components that leave internal rework as waste; reworked c
 
 Release only cards that meet the declared electrical, functional, thermal, host-interface, connector, firmware and acceptance specification.
 
+Source basis — Process output.
+
 - Selected flow: Exact finished-card configuration prior to detachable packaging
 - Flow property / unit: Mass / `kg`
 - Amount rule: Measured accepted net mass after test and final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_identity_mass`
 - Sources: `ipc-jstd001j-a610j-2024`
@@ -640,7 +684,7 @@ Record accepted card mass and every detachable antistatic bag, tray, cushion, ca
 - Amount rule: Accepted card mass plus purchased-and-used packaging mass for the same dispatch population
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Net accepted card mass at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -657,7 +701,7 @@ Record packaging waste by material and destination.
 - Amount rule: Weighed or stock-balanced packaging loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Net accepted card mass at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -673,12 +717,14 @@ Record packaging waste by material and destination.
 
 The output is the exact CPC 3.0 `45281` Tiangong product flow and carries all required card-specific qualifiers.
 
+Output measurement — Fixed normalization output of `1 kg` net accepted card; detachable packaging and separately supplied accessories are excluded from output mass.
+
 - Selected flow: `cc906112-5ebd-437c-b701-88faeeac2f81` — Sound, video, network and similar cards for automatic data processing machines
-- Flow property / unit: `93a60a56-a3c8-11da-a746-0800200b9a66` Mass / `kg`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Fixed normalization output of `1 kg` net accepted card; detachable packaging and separately supplied accessories are excluded from output mass
+- Flow property / unit: `93a60a56-a3c8-11da-a746-0800200b9a66` Mass / `kg`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_reference_identity_mass`
@@ -714,15 +760,15 @@ The output is the exact CPC 3.0 `45281` Tiangong product flow and carries all re
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_reference_identity_mass` | `firmware_test_and_acceptance`; `packaging_and_dispatch` | Accepted reference product | Scale and acceptance records | configuration_id, serial_or_lot, gross_card_mass, detachable_items_mass, net_card_mass, acceptance_status | Calibrated weighing linked to final acceptance | `kg` | Each lot or statistically justified sample | Same reporting period | Each manufacturing site | Sum accepted net mass only; report sampling expansion | Calibration record, sample plan, acceptance log |
-| `cp_product_specific_bom` | `component_receipt_and_kitting`; all assembly processes | Required component layers | Engineering BOM and mass roll-up | part_number, revision, layer, quantity, measured_or_declared_mass, unit, source, effective_date | Freeze the exact BOM revision and reconcile to measured card mass | `kg` plus count | Each configuration or engineering change | Effective production period | Each product and site | Aggregate only within the six required layers plus disclosed support groups | Approved BOM, change record, mass reconciliation |
+| `cp_reference_identity_mass` | `firmware_test_and_acceptance`; `packaging_and_dispatch` | Accepted reference product | Scale and acceptance records | configuration_id, serial_or_lot, gross_card_mass, detachable_items_mass, net_card_mass, acceptance_status | Calibrated weighing linked to final acceptance. Sum accepted net mass only; report sampling expansion | `kg` | Each lot or statistically justified sample | Same reporting period | Each manufacturing site | per 1 kg reference flow | Calibration record, sample plan, acceptance log |
+| `cp_product_specific_bom` | `component_receipt_and_kitting`; all assembly processes | Required component layers | Engineering BOM and mass roll-up | part_number, revision, layer, quantity, measured_or_declared_mass, unit, source, effective_date | Freeze the exact BOM revision and reconcile to measured card mass. Aggregate only within the six required layers plus disclosed support groups | `kg` plus count | Each configuration or engineering change | Effective production period | Each product and site | per 1 kg reference flow | Approved BOM, change record, mass reconciliation |
 | `cp_supplier_layer_data` | `component_receipt_and_kitting` | Purchased components | Supplier declaration and upstream dataset | supplier, site, part_number, technology, composition, mass, declaration_standard, dataset_id, validity | Collect part-specific supplier declarations and datasets; document fallback by layer | Native and `kg` | Supplier or design change | Valid for reporting period | Named supplier/site where available | No cross-layer or cross-technology substitution | Supplier declaration, IEC/IPC data, dataset review |
 | `cp_process_energy` | Controlled fabrication, assembly, test and dispatch | Utilities | Meter, tool log, and calculation | meter_id, carrier, start, end, consumption, tool_state, load, operating_time, allocation_driver | Prefer submetering; otherwise calculate from measured load and operating time and reconcile to site meter | `kWh`, `MJ` | Continuous, batch, or shift | Representative reporting period | Each controlled site/process | Sum by carrier; allocate with declared causal driver | Meter calibration, invoices, tool logs, reconciliation |
-| `cp_process_materials_water` | Controlled fabrication and assembly | Consumables and water | Purchase, issue, return, recovery and stock records | material_id, composition, opening_stock, purchases, issues, returns, recovery, closing_stock, process | Stock-balance each named material and assign to process | `kg`, `m3`, or native unit | Batch or monthly | Full reporting period | Each controlled site/process | Opening plus purchases minus closing, returns and transfers | Inventory ledger, issue tickets, composition record |
-| `cp_water_emissions` | Controlled fabrication and assembly | Water and direct releases | Metering, monitoring and permit records | source_or_substance, quantity, unit, compartment, treatment, sampling_method, detection_limit, period | Measure intake/discharge and direct releases; use documented compliant calculation where monitoring is unavailable | `m3`, `kg` | Permit or operational frequency | Full reporting period | Each emission point | Sum by substance, compartment and treatment; handle non-detects explicitly | Laboratory report, permit return, calculation sheet |
-| `cp_yield_waste_rework` | All manufacturing processes | Yield, rejects, rework and waste | Manufacturing execution and waste records | input_count_mass, accepted_count_mass, reject_reason, rework_route, waste_mass, destination, recovery | Reconcile input, accepted output, internal rework and exiting waste | Count and `kg` | Each lot, monthly reconciliation | Full reporting period | Each process/site | Do not double count rework; sum exiting waste by type and destination | Yield report, weigh ticket, waste manifest, reconciliation |
-| `cp_test_acceptance` | `firmware_test_and_acceptance` | Function and quality | Test system and disposition records | firmware_version, test_profile, interface, performance_metric, threshold, result, duration, power_or_energy, disposition | Link automated or controlled manual tests to configuration and accepted mass | Declared technical unit, seconds, `kWh` | Each unit or justified sampling plan | Same production period | Each test route | Report pass, rework and scrap populations separately | Test procedure, calibration, test log, disposition |
-| `cp_packaging` | Receipt and dispatch | Packaging | Packaging specification and stock balance | material, item_mass, item_count, recycled_content, reusable_cycles, issued, wasted, destination | Weigh representative items and reconcile purchased/issued quantities | `kg` | Packaging change or monthly | Full reporting period | Each dispatch site | Sum by material and reusable-use basis; never add to net card mass | Packaging specification, scale record, stock ledger |
+| `cp_process_materials_water` | Controlled fabrication and assembly | Consumables and water | Purchase, issue, return, recovery and stock records | material_id, composition, opening_stock, purchases, issues, returns, recovery, closing_stock, process | Stock-balance each named material and assign to process. Opening plus purchases minus closing, returns and transfers | `kg`, `m3`, or native unit | Batch or monthly | Full reporting period | Each controlled site/process | per 1 kg reference flow | Inventory ledger, issue tickets, composition record |
+| `cp_water_emissions` | Controlled fabrication and assembly | Water and direct releases | Metering, monitoring and permit records | source_or_substance, quantity, unit, compartment, treatment, sampling_method, detection_limit, period | Measure intake/discharge and direct releases; use documented compliant calculation where monitoring is unavailable. Sum by substance, compartment and treatment; handle non-detects explicitly | `m3`, `kg` | Permit or operational frequency | Full reporting period | Each emission point | per 1 kg reference flow | Laboratory report, permit return, calculation sheet |
+| `cp_yield_waste_rework` | All manufacturing processes | Yield, rejects, rework and waste | Manufacturing execution and waste records | input_count_mass, accepted_count_mass, reject_reason, rework_route, waste_mass, destination, recovery | Reconcile input, accepted output, internal rework and exiting waste. Do not double count rework; sum exiting waste by type and destination | Count and `kg` | Each lot, monthly reconciliation | Full reporting period | Each process/site | per 1 kg reference flow | Yield report, weigh ticket, waste manifest, reconciliation |
+| `cp_test_acceptance` | `firmware_test_and_acceptance` | Function and quality | Test system and disposition records | firmware_version, test_profile, interface, performance_metric, threshold, result, duration, power_or_energy, disposition | Link automated or controlled manual tests to configuration and accepted mass. Report pass, rework and scrap populations separately | Declared technical unit, seconds, `kWh` | Each unit or justified sampling plan | Same production period | Each test route | per 1 kg reference flow | Test procedure, calibration, test log, disposition |
+| `cp_packaging` | Receipt and dispatch | Packaging | Packaging specification and stock balance | material, item_mass, item_count, recycled_content, reusable_cycles, issued, wasted, destination | Weigh representative items and reconcile purchased/issued quantities. Sum by material and reusable-use basis; never add to net card mass | `kg` | Packaging change or monthly | Full reporting period | Each dispatch site | per 1 kg reference flow | Packaging specification, scale record, stock ledger |
 | `cp_allocation_drivers` | Shared operations | Allocation | Meter, MES and accounting records | shared_resource, total_quantity, product_quantity, driver, driver_total, rationale | Select and document a physical causal driver before allocation | Native driver unit | Each reporting period | Same as shared activity | Each shared process/site | Allocated amount equals shared total multiplied by product driver share | Driver study, meter/tool logs, allocation calculation |
 
 ### Calculation Rules
@@ -737,6 +783,7 @@ The output is the exact CPC 3.0 `45281` Tiangong product flow and carries all re
 | `calc_stock_balance` | Process materials and packaging | `consumed = opening_stock + purchases + inbound_transfers - closing_stock - returns - outbound_transfers - recovered_for_reuse` | Stock and transaction records | Process consumption | `mass-balance-identity` |
 | `calc_yield` | Each process | `mass_yield = accepted_output_mass / total_input_mass_of_corresponding_product_material`; report count yield separately where relevant | Input, accepted output, rejects | Mass yield and count yield | `mass-balance-identity` |
 | `calc_shared_allocation` | Shared activity | `allocated_amount = shared_amount * product_driver / sum(all_product_drivers)` | Shared amount; causal driver values | Allocated foreground amount | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

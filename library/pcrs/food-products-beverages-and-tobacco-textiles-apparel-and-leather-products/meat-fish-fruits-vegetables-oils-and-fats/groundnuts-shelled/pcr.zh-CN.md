@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 去壳花生净重。 |
 | How well | 处于声明的脱壳路线、生制/干燥状态、水分含量及基准、等级或花生仁尺寸类别、被拒物料规则、黄曲霉毒素控制状态及限值基准和包装状态。 |
 | How long or cycle | 设施厂门交接时的一个声明生产批次；报告交接前已纳入的储存时长。 |
-| reference_flow_link | 功能单位由通用天工产品流 `66ce8a77-8fe1-4513-910c-741aebeec043` 的恰好 1 kg 实现；除非另行要求报告干物质结果，否则按收到时净重归一化。 |
+| reference_flow_link | `groundnuts_shelled_reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净重 |
+| 参考数量 | 1 |
 | 参考产品流 | 去壳花生 `66ce8a77-8fe1-4513-910c-741aebeec043` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 脱壳路线和起始条件；生制或干燥状态；水分含量、测量基准和方法；等级或花生仁尺寸类别；预期用途和适用产品规范；被拒物料定义、质量和处置；黄曲霉毒素取样、检测方法、结果、限值基准和批次决定；净重称量基准；包装类型、材料、皮重和散装/包装状态；已纳入的厂门前储存时长 |
 
 构建前景数据包时，`必需限定信息` 中的每一项都应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息会使该数据包的参考流定义不完整。
+
+产品及交付条件　功能单位由通用天工产品流 `66ce8a77-8fe1-4513-910c-741aebeec043` 的恰好 1 kg 实现；除非另行要求报告干物质结果，否则按收到时净重归一化。
+
+计量口径　1 kg 净重
 
 ## 4. 计量与单位规则
 
@@ -107,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入前景边界的已接受净重实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_incoming_lot_records`
@@ -129,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给该批次的计量用电或计算设备用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -157,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：预清理后的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_and_residue_mass`
@@ -181,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按不合格类别和处置测得的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_and_residue_mass`
@@ -205,7 +209,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排放到空气的未捕集粉尘实测值或计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_records`
@@ -233,7 +237,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入脱壳的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_and_residue_mass`
@@ -255,7 +259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给批次的计量用电或计算设备用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -285,7 +289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入控制和处置步骤的实测花生仁质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_and_residue_mass`
@@ -307,7 +311,7 @@ sync_with: pcr.en-US.md
 - 数量规则：销售或转移给有文件证明的有益用途的花生壳干重或收到时实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shell_and_reject_disposition`
@@ -331,7 +335,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按废物目的地测得的花生壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shell_and_reject_disposition`
@@ -353,7 +357,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物料类别和处置测得的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shell_and_reject_disposition`
@@ -377,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排放到空气的未捕集粉尘实测值或计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dust_records`
@@ -405,7 +409,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入控制步骤的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_aflatoxin_grade_and_lot_decision`
@@ -427,7 +431,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给批次的计量用电或计算设备用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -457,7 +461,7 @@ sync_with: pcr.en-US.md
 - 数量规则：为声明预期用途接受的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_aflatoxin_grade_and_lot_decision`
@@ -479,7 +483,7 @@ sync_with: pcr.en-US.md
 - 数量规则：具有规范、必要时的分析放行、接收方和预期用途文件的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shell_and_reject_disposition`
@@ -503,7 +507,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按拒收原因和有文件证明的处理或处置目的地测得的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shell_and_reject_disposition`
@@ -533,7 +537,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终净重称量前的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_net_mass_and_packaging`
@@ -555,7 +559,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给产出批次的包装实测质量或物料清单数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_net_mass_and_packaging`
@@ -577,7 +581,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给批次和声明储存时长的计量用电或计算设备用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -602,12 +606,14 @@ sync_with: pcr.en-US.md
 
 这是最终批次决定和净重称量后的通用散装或包装去壳花生产出。其限定信息在不改变所选天工流身份的情况下保留产品状态。
 
+产出计量　按 `calc_reference_normalization` 归一化后恰好 1 kg 净重。原始记录基准　声明水分和包装状态下的 1 kg 去壳花生净产出。
+
 - 选定流：去壳花生 `66ce8a77-8fe1-4513-910c-741aebeec043`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按 `calc_reference_normalization` 归一化后恰好 1 kg 净重
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：声明水分和包装状态下的 1 kg 去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_net_mass_and_packaging`
@@ -623,7 +629,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料类别和处置测得的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 最终去壳花生净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_net_mass_and_packaging`
@@ -650,17 +656,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_incoming_lot_records` | `receiving_and_precleaning` | 进厂带壳花生 | 地磅、接收、供应商、水分和检查记录 | lot_id; supplier_id; origin; delivery_basis; gross_mass; tare_mass; net_mass; moisture_value; moisture_basis; method; grade_observation; acceptance_decision; timestamp | 经校准的毛重减皮重称量，关联批次身份，并进行代表性水分取样和接收检查。 | kg; % | 每个进厂批次 | 整个声明生产期 | 进入所代表设施或抽样总体的所有供应批次 | 按批次汇总已接受净重；被拒批次单独保留；未经校正不得合并不同水分基准。 | 校准记录；取样记录；供应商文件；签署的接收决定。 |
-| `cp_intermediate_and_residue_mass` | `receiving_and_precleaning; shelling_and_size_grading` | 中间转移和预清理残余物 | 批次秤、料斗、库存和不合格物日志 | lot_id; process_id; material_class; gross_mass; tare_mass; net_mass; moisture_value; destination; timestamp | 称量转移和分离物料，或核对经校准的批次秤和库存变化。 | kg; % | 每批次或生产运行 | 整个声明生产期 | 所代表的所有生产线和班次 | 在一致水分基准下按批次、过程和物料类别汇总；保留库存变化。 | 秤校准；批次日志；库存核对；处置记录。 |
-| `cp_energy_records` | `receiving_and_precleaning; shelling_and_size_grading; aflatoxin_control_and_lot_disposition; net_mass_packaging_and_dispatch` | 按操作划分的电力 | 电表、分表、设备功率和运行时间记录 | meter_id; start_reading; end_reading; equipment_id; rated_or_measured_power; operating_time; lot_id; allocation_driver | 优先使用经校准的分表；否则用功率乘以记录运行时间计算，并与设施总表核对。 | kWh | 每批次/运行或电表间隔 | 覆盖声明运行变异的代表性期间 | 所有纳入设备和所代表班次 | 扣除排除负荷；按记录运行时间或其他因果驱动因子分配共享用电；按已接受净产出归一化。 | 电表校准；公用事业账单核对；设备日志；分配工作表。 |
-| `cp_shell_and_reject_disposition` | `shelling_and_size_grading; aflatoxin_control_and_lot_disposition` | 花生壳、被拒物料和受控物料 | 批次秤、挑选日志、检测放行、销售/转移和废物记录 | lot_id; material_class; rejection_reason; gross_mass; tare_mass; net_mass; moisture_basis; analytical_release; recipient; intended_use; product_or_waste_route; treatment_destination; timestamp | 称量每股隔离物流，并将其关联到相互排斥的产品改作他用或废物处置证据。 | kg | 每批次和每次装运 | 整个声明生产期 | 所有花生壳、不合格物、样品和受控物料目的地 | 按批次、类别和路线汇总；禁止同一部分同时出现在产品与废物总量。 | 秤校准；实验室结果；法律/合同规范；转移单；废物联单。 |
-| `cp_aflatoxin_grade_and_lot_decision` | `aflatoxin_control_and_lot_disposition` | 花生仁等级和黄曲霉毒素控制决定 | 取样、实验室、分选机和放行/拒收记录 | lot_id; intended_use; grade_or_size_class; sampling_plan; sample_mass; laboratory_id; analytical_method; result; unit; reporting_limit; applicable_limit; limit_source; sort_passes; accepted_mass; rejected_mass; decision; timestamp | 采用声明的代表性取样方案和经验证分析方法；将结果和目视/电子挑选记录关联到精确批次及处置。 | 声明的浓度单位；kg | 每个受控批次和每次复检 | 整个声明生产期 | 作为已接受产出表示的每个批次 | 不得跨独立接受/拒收批次平均以掩盖不合格结果；只在批次处置后汇总质量。 | 交接链；认可或具备其他资格的实验室记录；方法标识；分选机日志；签署的批次放行。 |
-| `cp_dust_records` | `receiving_and_precleaning; shelling_and_size_grading` | 捕集和未捕集颗粒物 | 烟道/区域监测、除尘器质量、维护和运行记录 | process_id; lot_id; monitoring_method; concentration_or_mass; air_volume; captured_dust_mass; operating_time; control_efficiency_basis | 可行时测量直接释放；否则由监测风量和浓度或有文件支持的设备模型计算，并扣除作为废物记录的捕集物料。 | kg；辅助浓度和风量单位 | 代表性监测事件和每个生产汇总间隔 | 设备和控制状态的代表性期间 | 所有纳入的产尘和控制设备 | 按过程和期间计算释放质量；避免重复计算捕集粉尘和空气排放；按已接受产出归一化。 | 监测报告；校准；除尘器日志；维护记录；计算工作表。 |
-| `cp_final_net_mass_and_packaging` | `net_mass_packaging_and_dispatch` | 最终产出、包装和厂门前储存 | 包装线、秤、物料清单、仓库和发运记录 | lot_id; output_gross_mass; tare_mass; net_mass; moisture_value; grade; package_type; packaging_material; packaging_mass; bulk_or_packaged; storage_start; storage_end; dispatch_time | 经校准的毛重减皮重称量；将包装件数和材料规范与包装消耗及仓库移动核对。 | kg；小时或日 | 每个包装或散装批次及发运 | 整个声明生产期 | 所有最终产出和包装配置 | 按合格批次汇总最终净重；按材料和层级汇总包装；计算已纳入储存时长；按 1 kg 净产出归一化。 | 秤校准；包装规范；物料清单；仓库记录；发运文件。 |
+| `cp_incoming_lot_records` | `receiving_and_precleaning` | 进厂带壳花生 | 地磅、接收、供应商、水分和检查记录 | lot_id; supplier_id; origin; delivery_basis; gross_mass; tare_mass; net_mass; moisture_value; moisture_basis; method; grade_observation; acceptance_decision; timestamp | 经校准的毛重减皮重称量，关联批次身份，并进行代表性水分取样和接收检查。按批次汇总已接受净重；被拒批次单独保留；未经校正不得合并不同水分基准。 | kg; % | 每个进厂批次 | 整个声明生产期 | 进入所代表设施或抽样总体的所有供应批次 | 每 1 kg 参考流 | 校准记录；取样记录；供应商文件；签署的接收决定。 |
+| `cp_intermediate_and_residue_mass` | `receiving_and_precleaning; shelling_and_size_grading` | 中间转移和预清理残余物 | 批次秤、料斗、库存和不合格物日志 | lot_id; process_id; material_class; gross_mass; tare_mass; net_mass; moisture_value; destination; timestamp | 称量转移和分离物料，或核对经校准的批次秤和库存变化。在一致水分基准下按批次、过程和物料类别汇总；保留库存变化。 | kg; % | 每批次或生产运行 | 整个声明生产期 | 所代表的所有生产线和班次 | 每 1 kg 参考流 | 秤校准；批次日志；库存核对；处置记录。 |
+| `cp_energy_records` | `receiving_and_precleaning; shelling_and_size_grading; aflatoxin_control_and_lot_disposition; net_mass_packaging_and_dispatch` | 按操作划分的电力 | 电表、分表、设备功率和运行时间记录 | meter_id; start_reading; end_reading; equipment_id; rated_or_measured_power; operating_time; lot_id; allocation_driver | 优先使用经校准的分表；否则用功率乘以记录运行时间计算，并与设施总表核对。扣除排除负荷；按记录运行时间或其他因果驱动因子分配共享用电；按已接受净产出归一化。 | kWh | 每批次/运行或电表间隔 | 覆盖声明运行变异的代表性期间 | 所有纳入设备和所代表班次 | 每 1 kg 参考流 | 电表校准；公用事业账单核对；设备日志；分配工作表。 |
+| `cp_shell_and_reject_disposition` | `shelling_and_size_grading; aflatoxin_control_and_lot_disposition` | 花生壳、被拒物料和受控物料 | 批次秤、挑选日志、检测放行、销售/转移和废物记录 | lot_id; material_class; rejection_reason; gross_mass; tare_mass; net_mass; moisture_basis; analytical_release; recipient; intended_use; product_or_waste_route; treatment_destination; timestamp | 称量每股隔离物流，并将其关联到相互排斥的产品改作他用或废物处置证据。按批次、类别和路线汇总；禁止同一部分同时出现在产品与废物总量。 | kg | 每批次和每次装运 | 整个声明生产期 | 所有花生壳、不合格物、样品和受控物料目的地 | 每 1 kg 参考流 | 秤校准；实验室结果；法律/合同规范；转移单；废物联单。 |
+| `cp_aflatoxin_grade_and_lot_decision` | `aflatoxin_control_and_lot_disposition` | 花生仁等级和黄曲霉毒素控制决定 | 取样、实验室、分选机和放行/拒收记录 | lot_id; intended_use; grade_or_size_class; sampling_plan; sample_mass; laboratory_id; analytical_method; result; unit; reporting_limit; applicable_limit; limit_source; sort_passes; accepted_mass; rejected_mass; decision; timestamp | 采用声明的代表性取样方案和经验证分析方法；将结果和目视/电子挑选记录关联到精确批次及处置。不得跨独立接受/拒收批次平均以掩盖不合格结果；只在批次处置后汇总质量。 | 声明的浓度单位；kg | 每个受控批次和每次复检 | 整个声明生产期 | 作为已接受产出表示的每个批次 | 每 1 kg 参考流 | 交接链；认可或具备其他资格的实验室记录；方法标识；分选机日志；签署的批次放行。 |
+| `cp_dust_records` | `receiving_and_precleaning; shelling_and_size_grading` | 捕集和未捕集颗粒物 | 烟道/区域监测、除尘器质量、维护和运行记录 | process_id; lot_id; monitoring_method; concentration_or_mass; air_volume; captured_dust_mass; operating_time; control_efficiency_basis | 可行时测量直接释放；否则由监测风量和浓度或有文件支持的设备模型计算，并扣除作为废物记录的捕集物料。按过程和期间计算释放质量；避免重复计算捕集粉尘和空气排放；按已接受产出归一化。 | kg；辅助浓度和风量单位 | 代表性监测事件和每个生产汇总间隔 | 设备和控制状态的代表性期间 | 所有纳入的产尘和控制设备 | 每 1 kg 参考流 | 监测报告；校准；除尘器日志；维护记录；计算工作表。 |
+| `cp_final_net_mass_and_packaging` | `net_mass_packaging_and_dispatch` | 最终产出、包装和厂门前储存 | 包装线、秤、物料清单、仓库和发运记录 | lot_id; output_gross_mass; tare_mass; net_mass; moisture_value; grade; package_type; packaging_material; packaging_mass; bulk_or_packaged; storage_start; storage_end; dispatch_time | 经校准的毛重减皮重称量；将包装件数和材料规范与包装消耗及仓库移动核对。按合格批次汇总最终净重；按材料和层级汇总包装；计算已纳入储存时长；按 1 kg 净产出归一化。 | kg；小时或日 | 每个包装或散装批次及发运 | 整个声明生产期 | 所有最终产出和包装配置 | 每 1 kg 参考流 | 秤校准；包装规范；物料清单；仓库记录；发运文件。 |
 
 ### 计算规则
 

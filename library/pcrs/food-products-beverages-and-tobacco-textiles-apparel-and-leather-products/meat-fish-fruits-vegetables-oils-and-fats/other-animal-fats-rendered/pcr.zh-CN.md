@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格产品；不含包装质量。 |
 | How well | 满足声明的合同规格、污染控制、适用动物副产品状态及放行准则。 |
 | How long or cycle | 声明报告期内一个可识别批次或连续生产批次。 |
-| reference_flow_link | 参考交换为过程 `packaging_storage_release` 中的产出卡 `packaging_reference_product_output`。 |
+| reference_flow_link | `packaging_reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 其他动物脂肪，渲染 `42e4d7de-ef5e-4dd5-96f9-8680da80c5db` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | exact animal species or wool source; anatomical tissue or upstream product feedstock; exact CPC 21529 product identity; dry-rendering or wet-rendering route and separation steps for rendered-tissue products; upstream rendering route for fraction feeds; wool-scouring recovery route for wool-grease products; batch or continuous mode; product grade; human-consumption/feed/technical intended-use status; site geography; reporting period; packaging configuration; co-product and waste destinations |
 
 构建前景数据包时，每项必需限定信息均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。仅有通用“其他动物脂肪”标签而无具体产品与来源身份的数据包不完整。
+
+产品及交付条件　参考交换为过程 `packaging_storage_release` 中的产出卡 `packaging_reference_product_output`。
 
 ## 4. 计量与单位规则
 
@@ -115,7 +117,7 @@ Horse fat, unrendered 是独立来源投入。接收记录须识别动物种类�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -130,7 +132,7 @@ Rabbit fat, unrendered 是独立来源投入。接收记录须识别动物种类
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -145,7 +147,7 @@ Bear fat, unrendered 是独立来源投入。接收记录须识别动物种类�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -160,7 +162,7 @@ Crab fat, unrendered 是独立来源投入。接收记录须识别动物种类�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -175,7 +177,7 @@ Mollusc fat, unrendered 是独立来源投入。接收记录须识别动物种�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -190,7 +192,7 @@ Turtle fat, unrendered 是独立来源投入。接收记录须识别动物种类
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -205,7 +207,7 @@ Bovine bone tissue 是独立来源投入。接收记录须识别动物种类、�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -220,7 +222,7 @@ Bovine marrow tissue 是独立来源投入。接收记录须识别动物种类�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -235,7 +237,7 @@ Bovine foot tissue 是独立来源投入。接收记录须识别动物种类、�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -250,7 +252,7 @@ Chrysalis biomass 是独立来源投入。接收记录须识别动物种类、�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -265,7 +267,7 @@ Egg yolk 是独立来源投入。接收记录须识别动物种类、解剖物�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -280,7 +282,7 @@ Electricity, grid 是来源物料接收与分隔边界上的一个原子交换�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -295,7 +297,7 @@ Diesel fuel 是来源物料接收与分隔边界上的一个原子交换。仅�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -325,7 +327,7 @@ Rejected horse fat 是来源物料接收与分隔边界上的一个原子交换�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -340,7 +342,7 @@ Rejected rabbit fat 是来源物料接收与分隔边界上的一个原子交换
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -355,7 +357,7 @@ High-density polyethylene feedstock-container waste 是来源物料接收与分�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开来源物料接收与分隔的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_receiving`
@@ -379,7 +381,7 @@ Electricity, grid 是干法熬炼、分离与净化边界上的一个原子交�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -394,7 +396,7 @@ Purchased steam 是干法熬炼、分离与净化边界上的一个原子交换�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -409,7 +411,7 @@ Purchased hot water 是干法熬炼、分离与净化边界上的一个原子交
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -424,7 +426,7 @@ Natural gas 是干法熬炼、分离与净化边界上的一个原子交换。�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -439,7 +441,7 @@ Diesel fuel 是干法熬炼、分离与净化边界上的一个原子交换。�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -454,7 +456,7 @@ Liquefied petroleum gas 是干法熬炼、分离与净化边界上的一个原�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -469,7 +471,7 @@ Liquefied petroleum gas 是干法熬炼、分离与净化边界上的一个原�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -484,7 +486,7 @@ Diatomaceous earth filter aid 是干法熬炼、分离与净化边界上的一�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -499,7 +501,7 @@ Activated carbon filtration medium 是干法熬炼、分离与净化边界上的
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -514,7 +516,7 @@ Cellulose filter sheet 是干法熬炼、分离与净化边界上的一个原子
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -540,7 +542,7 @@ Horse rendered protein meal 是干法熬炼、分离与净化边界上的一个�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -555,7 +557,7 @@ Rabbit rendered protein meal 是干法熬炼、分离与净化边界上的一个
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -570,7 +572,7 @@ Bovine bone rendering solids 是干法熬炼、分离与净化边界上的一个
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -586,7 +588,7 @@ Spent diatomaceous earth 是干法熬炼、分离与净化边界上的一个原�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -601,7 +603,7 @@ Spent activated carbon 是干法熬炼、分离与净化边界上的一个原子
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -616,7 +618,7 @@ Used cellulose filter sheet 是干法熬炼、分离与净化边界上的一个�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开干法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dry_rendering`
@@ -627,12 +629,14 @@ Used cellulose filter sheet 是干法熬炼、分离与净化边界上的一个�
 
 Carbon dioxide, fossil, to air 是干法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_rendering`
@@ -642,12 +646,14 @@ Carbon dioxide, fossil, to air 是干法熬炼、分离与净化边界上的一�
 
 Nitrogen oxides to air 是干法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_rendering`
@@ -657,12 +663,14 @@ Nitrogen oxides to air 是干法熬炼、分离与净化边界上的一个原子
 
 Sulfur dioxide to air 是干法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_rendering`
@@ -672,12 +680,14 @@ Sulfur dioxide to air 是干法熬炼、分离与净化边界上的一个原子�
 
 Particulate matter, diameter below 2.5 um, to air 是干法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：Particulate matter, diameter below 2.5 um, to air
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_rendering`
@@ -687,12 +697,14 @@ Particulate matter, diameter below 2.5 um, to air 是干法熬炼、分离与净
 
 Ammonia to air 是干法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_rendering`
@@ -702,12 +714,14 @@ Ammonia to air 是干法熬炼、分离与净化边界上的一个原子交换�
 
 Hydrogen sulfide to air 是干法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：硫化氢，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_rendering`
@@ -717,12 +731,14 @@ Hydrogen sulfide to air 是干法熬炼、分离与净化边界上的一个原�
 
 Trimethylamine to air 是干法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：Trimethylamine to air
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dry_rendering`
@@ -742,7 +758,7 @@ Electricity, grid 是湿法熬炼、分离与净化边界上的一个原子交�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -757,7 +773,7 @@ Purchased steam 是湿法熬炼、分离与净化边界上的一个原子交换�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -772,7 +788,7 @@ Purchased hot water 是湿法熬炼、分离与净化边界上的一个原子交
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -787,7 +803,7 @@ Natural gas 是湿法熬炼、分离与净化边界上的一个原子交换。�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -802,7 +818,7 @@ Diesel fuel 是湿法熬炼、分离与净化边界上的一个原子交换。�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -817,7 +833,7 @@ Liquefied petroleum gas 是湿法熬炼、分离与净化边界上的一个原�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -832,7 +848,7 @@ Process water 是湿法熬炼、分离与净化边界上的一个原子交换。
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -847,7 +863,7 @@ Diatomaceous earth filter aid 是湿法熬炼、分离与净化边界上的一�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -862,7 +878,7 @@ Activated carbon filtration medium 是湿法熬炼、分离与净化边界上的
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -877,7 +893,7 @@ Cellulose filter sheet 是湿法熬炼、分离与净化边界上的一个原子
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -903,7 +919,7 @@ Horse rendered protein meal 是湿法熬炼、分离与净化边界上的一个�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -918,7 +934,7 @@ Rabbit rendered protein meal 是湿法熬炼、分离与净化边界上的一个
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -933,7 +949,7 @@ Bovine bone rendering solids 是湿法熬炼、分离与净化边界上的一个
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -948,7 +964,7 @@ Horse rendering aqueous phase 仅在具有文件化用途且按产品控制离�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -963,7 +979,7 @@ Rabbit rendering aqueous phase 仅在具有文件化用途且按产品控制离�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -978,7 +994,7 @@ Bovine bone rendering aqueous phase 仅在具有文件化用途且按产品控�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -994,7 +1010,7 @@ Spent diatomaceous earth 是湿法熬炼、分离与净化边界上的一个原�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -1009,7 +1025,7 @@ Spent activated carbon 是湿法熬炼、分离与净化边界上的一个原子
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -1024,7 +1040,7 @@ Used cellulose filter sheet 是湿法熬炼、分离与净化边界上的一个�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开湿法熬炼、分离与净化的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_rendering`
@@ -1035,12 +1051,14 @@ Used cellulose filter sheet 是湿法熬炼、分离与净化边界上的一个�
 
 Carbon dioxide, fossil, to air 是湿法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_rendering`
@@ -1050,12 +1068,14 @@ Carbon dioxide, fossil, to air 是湿法熬炼、分离与净化边界上的一�
 
 Nitrogen oxides to air 是湿法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_rendering`
@@ -1065,12 +1085,14 @@ Nitrogen oxides to air 是湿法熬炼、分离与净化边界上的一个原子
 
 Sulfur dioxide to air 是湿法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_rendering`
@@ -1080,12 +1102,14 @@ Sulfur dioxide to air 是湿法熬炼、分离与净化边界上的一个原子�
 
 Particulate matter, diameter below 2.5 um, to air 是湿法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：Particulate matter, diameter below 2.5 um, to air
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_rendering`
@@ -1095,12 +1119,14 @@ Particulate matter, diameter below 2.5 um, to air 是湿法熬炼、分离与净
 
 Ammonia to air 是湿法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_rendering`
@@ -1110,12 +1136,14 @@ Ammonia to air 是湿法熬炼、分离与净化边界上的一个原子交换�
 
 Hydrogen sulfide to air 是湿法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：硫化氢，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_rendering`
@@ -1125,12 +1153,14 @@ Hydrogen sulfide to air 是湿法熬炼、分离与净化边界上的一个原�
 
 Trimethylamine to air 是湿法熬炼、分离与净化边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：Trimethylamine to air
 - 流属性/单位：Mass / kg
-- 数量规则：有直接烟气或作业边界监测时使用监测值；否则依据实测活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_rendering`
@@ -1150,7 +1180,7 @@ Pig fat, rendered 是分提的上游产品投入。其来源动物、熬制路�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1165,7 +1195,7 @@ Tallow 是分提的上游产品投入。其来源动物、熬制路线、供应�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1180,7 +1210,7 @@ Electricity, grid 是已熬制脂肪分提边界上的一个原子交换。仅�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1195,7 +1225,7 @@ Purchased steam 是已熬制脂肪分提边界上的一个原子交换。仅当�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1210,7 +1240,7 @@ Purchased hot water 是已熬制脂肪分提边界上的一个原子交换。仅
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1225,7 +1255,7 @@ Natural gas 是已熬制脂肪分提边界上的一个原子交换。仅当该�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1240,7 +1270,7 @@ Diesel fuel 是已熬制脂肪分提边界上的一个原子交换。仅当该�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1255,7 +1285,7 @@ Liquefied petroleum gas 是已熬制脂肪分提边界上的一个原子交换�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1270,7 +1300,7 @@ Process water 是已熬制脂肪分提边界上的一个原子交换。仅当该
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1285,7 +1315,7 @@ Diatomaceous earth filter aid 是已熬制脂肪分提边界上的一个原子�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1311,7 +1341,7 @@ Lard oil 是一个 CPC 21529 分提产品。数据集须声明该具名产出是
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1326,7 +1356,7 @@ Lard stearin 是一个 CPC 21529 分提产品。数据集须声明该具名产�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1341,7 +1371,7 @@ Oleo-oil 是一个 CPC 21529 分提产品。数据集须声明该具名产出是
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1356,7 +1386,7 @@ Oleostearin 是一个 CPC 21529 分提产品。数据集须声明该具名产出
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1371,7 +1401,7 @@ Tallow oil 是一个 CPC 21529 分提产品。数据集须声明该具名产出�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1387,7 +1417,7 @@ Spent diatomaceous earth 是已熬制脂肪分提边界上的一个原子交换�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开已熬制脂肪分提的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fat_fractionation`
@@ -1411,7 +1441,7 @@ Spent diatomaceous earth 是已熬制脂肪分提边界上的一个原子交换�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1426,7 +1456,7 @@ Electricity, grid 是羊毛脂分离与衍生物加工边界上的一个原子�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1441,7 +1471,7 @@ Purchased steam 是羊毛脂分离与衍生物加工边界上的一个原子交�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1456,7 +1486,7 @@ Purchased hot water 是羊毛脂分离与衍生物加工边界上的一个原子
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1471,7 +1501,7 @@ Natural gas 是羊毛脂分离与衍生物加工边界上的一个原子交换�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1486,7 +1516,7 @@ Diesel fuel 是羊毛脂分离与衍生物加工边界上的一个原子交换�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1501,7 +1531,7 @@ Liquefied petroleum gas 是羊毛脂分离与衍生物加工边界上的一个�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1516,7 +1546,7 @@ Process water 是羊毛脂分离与衍生物加工边界上的一个原子交换
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1531,7 +1561,7 @@ Sodium carbonate 仅在所声明羊毛脂路线实际使用且采购或投加记
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1546,7 +1576,7 @@ Sulfuric acid 仅在所声明羊毛脂路线实际使用且采购或投加记录
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1561,7 +1591,7 @@ Diatomaceous earth filter aid 仅在所声明羊毛脂路线实际使用且采�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1587,7 +1617,7 @@ Lanolin 是一个具名 CPC 21529 产品。其生产批次、等级及参考产�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1602,7 +1632,7 @@ Wool alcohols 是一个具名 CPC 21529 产品。其生产批次、等级及参�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1617,7 +1647,7 @@ Wool grease olein 是一个具名 CPC 21529 产品。其生产批次、等级及
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1632,7 +1662,7 @@ Wool grease stearin 是一个具名 CPC 21529 产品。其生产批次、等级�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1648,7 +1678,7 @@ Wool-scouring grit 是羊毛脂分离与衍生物加工边界上的一个原子�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1663,7 +1693,7 @@ Wool-grease separation sludge 是羊毛脂分离与衍生物加工边界上的�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1678,7 +1708,7 @@ Wool-scouring wastewater 是羊毛脂分离与衍生物加工边界上的一个�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1693,7 +1723,7 @@ Spent diatomaceous earth 是羊毛脂分离与衍生物加工边界上的一个�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开羊毛脂分离与衍生物加工的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wool_grease`
@@ -1717,7 +1747,7 @@ Steel packaging drum 是一个包装组件。记录其对所声明产品批次�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1732,7 +1762,7 @@ High-density polyethylene packaging drum 是一个包装组件。记录其对所
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1747,7 +1777,7 @@ Low-density polyethylene packaging liner 是一个包装组件。记录其对所
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1762,7 +1792,7 @@ Corrugated fibreboard carton 是一个包装组件。记录其对所声明产品
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1777,7 +1807,7 @@ Wooden pallet 是一个包装组件。记录其对所声明产品批次的领用
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1792,7 +1822,7 @@ Polyethylene stretch film 是一个包装组件。记录其对所声明产品批
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1807,7 +1837,7 @@ Electricity, grid 是包装、成品储存与放行边界上的一个原子交�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1828,12 +1858,14 @@ Electricity, grid 是包装、成品储存与放行边界上的一个原子交�
 
 这是精确 CPC 21529 已核验的天工 Product 参考流。每个数据集须通过强制的动物来源、原料、具名脂肪或油产品及路线限定信息使数据库通用名称具体化。
 
+产出计量　按 `calc_reference_net_mass` 扣除包装皮重后设为恰好 1 kg 净合格产品；具体产品身份仍为必需限定信息。
+
 - 选定流：其他动物脂肪，渲染 `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_reference_net_mass` 扣除包装皮重后设为恰好 1 kg 净合格产品；具体产品身份仍为必需限定信息。
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -1849,7 +1881,7 @@ Steel packaging waste 是包装、成品储存与放行边界上的一个原子�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1864,7 +1896,7 @@ High-density polyethylene packaging waste 是包装、成品储存与放行边�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1879,7 +1911,7 @@ Low-density polyethylene liner waste 是包装、成品储存与放行边界上�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1894,7 +1926,7 @@ Corrugated fibreboard packaging waste 是包装、成品储存与放行边界上
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1909,7 +1941,7 @@ Wooden pallet waste 是包装、成品储存与放行边界上的一个原子交
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1924,7 +1956,7 @@ Polyethylene stretch-film waste 是包装、成品储存与放行边界上的一
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开包装、成品储存与放行的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1948,7 +1980,7 @@ Process water 是设备清洗与消毒边界上的一个原子交换。仅当该
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -1963,7 +1995,7 @@ Purchased hot water 是设备清洗与消毒边界上的一个原子交换。仅
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -1978,7 +2010,7 @@ Electricity, grid 是设备清洗与消毒边界上的一个原子交换。仅�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -1993,7 +2025,7 @@ Sodium hydroxide 是设备清洗与消毒边界上的一个原子交换。仅当
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2008,7 +2040,7 @@ Nitric acid 是设备清洗与消毒边界上的一个原子交换。仅当该�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2023,7 +2055,7 @@ Sodium hypochlorite 是设备清洗与消毒边界上的一个原子交换。仅
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2038,7 +2070,7 @@ Peracetic acid 是设备清洗与消毒边界上的一个原子交换。仅当�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2068,7 +2100,7 @@ Equipment pre-rinse wastewater 是可单独识别的废水流。记录其计量�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2083,7 +2115,7 @@ Alkaline cleaning wastewater 是可单独识别的废水流。记录其计量或
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2098,7 +2130,7 @@ Acid cleaning wastewater 是可单独识别的废水流。记录其计量或储�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2113,7 +2145,7 @@ Disinfection wastewater 是可单独识别的废水流。记录其计量或储�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开设备清洗与消毒的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -2137,7 +2169,7 @@ Electricity, grid 是场内废水处理边界上的一个原子交换。仅当�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2152,7 +2184,7 @@ Ferric chloride 是场内废水处理边界上的一个原子交换。仅当该�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2167,7 +2199,7 @@ Calcium hydroxide 是场内废水处理边界上的一个原子交换。仅当�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2182,7 +2214,7 @@ Sodium hydroxide 是场内废水处理边界上的一个原子交换。仅当该
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2198,7 +2230,7 @@ Dry-rendering condensate wastewater 是场内处理的一个废水投入。须�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2213,7 +2245,7 @@ Wet-rendering aqueous wastewater 是场内处理的一个废水投入。须分�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2228,7 +2260,7 @@ Wool-scouring wastewater 是场内处理的一个废水投入。须分别记录�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2243,7 +2275,7 @@ Alkaline cleaning wastewater 是场内处理的一个废水投入。须分别记
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2258,7 +2290,7 @@ Acid cleaning wastewater 是场内处理的一个废水投入。须分别记录�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2273,7 +2305,7 @@ Disinfection wastewater 是场内处理的一个废水投入。须分别记录�
 - 数量规则：根据经校准仪表、秤、发票、领用记录或批次日志记录分配给场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2299,7 +2331,7 @@ Wastewater-treatment screenings 是场内废水处理边界上的一个原子交
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2314,7 +2346,7 @@ Dissolved-air-flotation sludge 是场内废水处理边界上的一个原子交�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2329,7 +2361,7 @@ Biological wastewater-treatment sludge 是场内废水处理边界上的一个�
 - 数量规则：根据经校准秤、转移记录、废物联单或实验室支持的计算记录离开场内废水处理的数量；不得用默认值替代。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -2340,12 +2372,14 @@ Biological wastewater-treatment sludge 是场内废水处理边界上的一个�
 
 Chemical oxygen demand to water 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2355,12 +2389,14 @@ Chemical oxygen demand to water 是场内废水处理边界上的一个原子交
 
 Biochemical oxygen demand to water 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+
 - 选定流：Biochemical oxygen demand to water
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2370,12 +2406,14 @@ Biochemical oxygen demand to water 是场内废水处理边界上的一个原子
 
 Total suspended solids to water 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+
 - 选定流：总悬浮固体，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2385,12 +2423,14 @@ Total suspended solids to water 是场内废水处理边界上的一个原子交
 
 Total nitrogen to water 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+
 - 选定流：总氮，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2400,12 +2440,14 @@ Total nitrogen to water 是场内废水处理边界上的一个原子交换。�
 
 Total phosphorus to water 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+
 - 选定流：总磷，排入水体
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2415,12 +2457,14 @@ Total phosphorus to water 是场内废水处理边界上的一个原子交换。
 
 Animal fat to water 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+
 - 选定流：Animal fat to water
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2430,12 +2474,14 @@ Animal fat to water 是场内废水处理边界上的一个原子交换。仅当
 
 Ammoniacal nitrogen to water 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+
 - 选定流：Ammoniacal nitrogen to water
 - 流属性/单位：Mass / kg
-- 数量规则：按 `calc_effluent_load` 使用匹配的出水体积与代表性实测浓度计算排放负荷；不得使用作者默认浓度。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2445,12 +2491,14 @@ Ammoniacal nitrogen to water 是场内废水处理边界上的一个原子交换
 
 Methane to air 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：甲烷，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2460,12 +2508,14 @@ Methane to air 是场内废水处理边界上的一个原子交换。仅当该�
 
 Nitrous oxide to air 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2475,12 +2525,14 @@ Nitrous oxide to air 是场内废水处理边界上的一个原子交换。仅�
 
 Ammonia to air 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2490,12 +2542,14 @@ Ammonia to air 是场内废水处理边界上的一个原子交换。仅当该�
 
 Hydrogen sulfide to air 是场内废水处理边界上的一个原子交换。仅当该具名流实际存在且可追溯至所声明批次时记录。
 
+计算依据　有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+
 - 选定流：硫化氢，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：有直接监测时使用监测值；否则依据实测处理活动量和文件化场址特定因子按 `calc_air_emission` 计算。不得使用作者默认值。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格 CPC 21529 产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater`
@@ -2514,18 +2568,20 @@ Hydrogen sulfide to air 是场内废水处理边界上的一个原子交换。�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_receiving` | `source_material_receiving` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_dry_rendering` | `dry_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_wet_rendering` | `wet_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_fat_fractionation` | `rendered_fat_fractionation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_wool_grease` | `wool_grease_processing` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_packaging_release` | `packaging_storage_release` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_cleaning` | `cleaning_disinfection` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
-| `cp_wastewater` | `onsite_wastewater_treatment` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 核对来源特定流量计、处理日志、化学品投加、实验室样品监管链结果、污泥联单及排放记录。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_source_receiving` | `source_material_receiving` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_dry_rendering` | `dry_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_wet_rendering` | `wet_rendering_separation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_fat_fractionation` | `rendered_fat_fractionation` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_wool_grease` | `wool_grease_processing` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_packaging_release` | `packaging_storage_release` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_cleaning` | `cleaning_disinfection` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 对每个原子行核对批次台账与经校准仪表或秤、发票、领用记录、实验室结果、转移记录及废物联单。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
+| `cp_wastewater` | `onsite_wastewater_treatment` | all authored atomic rows | batch ledger; meter; scale; invoice; laboratory result; transfer or waste record | timestamp; batch_id; flow_name; quantity; unit; meter_or_scale_id; source_or_destination; evidence_reference | 核对来源特定流量计、处理日志、化学品投加、实验室样品监管链结果、污泥联单及排放记录。仅汇总同一具名流和过程的记录；共享记录须按明确计算规则分配。 | row-specific unit | each batch or metering interval | representative declared reporting period | foreground facility | 每 1 kg 参考流 | calibration evidence; invoices; signed logs; laboratory QA/QC; mass-balance reconciliation |
 
 ### 计算规则
 

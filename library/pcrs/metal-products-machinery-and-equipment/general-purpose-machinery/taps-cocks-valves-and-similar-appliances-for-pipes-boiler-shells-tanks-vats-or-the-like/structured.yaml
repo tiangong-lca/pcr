@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of conforming finished steel valve at the manufacturing factory gate"
   how_well: "Meets the declared valve type, nominal size, pressure class, body and trim material grades, end connection, seat/seal system, actuation, applicable product standard, and recorded acceptance test"
   how_long_or_cycle: "The declared design service life or duty-cycle basis; the factory-gate inventory itself is normalized to product mass and does not include use-stage operation"
-  reference_flow_link: "One kilogram of accepted finished output from final_testing, excluding packaging and rejected or reworked units"
+  reference_flow_link: "te_steel_valve"
 system_boundary:
   rules:
     - rule_id: boundary_start
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased component, chemical, coating, water, electricity, and treatment service crossing the boundary requires a geographically and technologically representative upstream dataset or a disclosed data gap"
   disclosure: "Declare purchased-versus-in-house component manufacture, machining operations, cleaning chemistry, coating/plating route, assembly configuration, testing method, rework loops, reject treatment, water recirculation, wastewater boundary, packaging inclusion, reporting period, geography, and allocation choices"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Steel valve"
     uuid: "3cb88a81-618f-4fa5-814e-46399b121622"
@@ -157,7 +157,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming tested steel valve"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -175,7 +175,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming tested steel valve"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -189,14 +189,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record electricity delivered to machine tools, parts washers, pumps, filtration, and directly attributable auxiliaries in this process."
+          description: "Record electricity delivered to machine tools, parts washers, pumps, filtration, and directly attributable auxiliaries in this process. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "process meter reading or documented allocation from a shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -209,14 +209,14 @@ process_inventory:
           flow_ref:
             uuid: "576d250f-4f36-4385-939d-0f03b8f95a10"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record fresh cutting fluid concentrate and make-up delivered to the machining system; do not combine it with cleaning chemical or spent fluid."
+          description: "Record fresh cutting fluid concentrate and make-up delivered to the machining system; do not combine it with cleaning chemical or spent fluid. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "issued fresh mass minus documented unopened returns, with dilution water recorded separately"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -229,14 +229,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record water added to cutting-fluid dilution, parts washing, and aqueous rinsing in this process, net of separately measured reused water entering from another process."
+          description: "Record water added to cutting-fluid dilution, parts washing, and aqueous rinsing in this process, net of separately measured reused water entering from another process. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured make-up and rinse-water mass crossing the process boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -249,14 +249,14 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Include only when sodium hydroxide is actually charged to an alkaline cleaning bath; record as supplied mass and disclose solution concentration."
+          description: "Include only when sodium hydroxide is actually charged to an alkaline cleaning bath; record as supplied mass and disclose solution concentration. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured as-supplied replenishment attributable to the declared production lots"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -273,14 +273,14 @@ process_inventory:
           name: "Machined steel valve body"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the accepted machined body transferred to surface treatment or assembly as one site-specific internal intermediate."
+          description: "Record the accepted machined body transferred to surface treatment or assembly as one site-specific internal intermediate. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured accepted transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -291,14 +291,14 @@ process_inventory:
           name: "Machined steel valve bonnet"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the accepted machined bonnet transferred to surface treatment or assembly as one site-specific internal intermediate."
+          description: "Record the accepted machined bonnet transferred to surface treatment or assembly as one site-specific internal intermediate. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured accepted transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -312,14 +312,14 @@ process_inventory:
           flow_ref:
             uuid: "6a16eab5-8097-4e37-8d28-aa1e81b8bb5c"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record steel chips and fines removed from the declared body and bonnet, after recovery of separately measured cutting fluid."
+          description: "Record steel chips and fines removed from the declared body and bonnet, after recovery of separately measured cutting fluid. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured as-transferred waste mass, with retained-fluid basis disclosed"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -330,14 +330,14 @@ process_inventory:
           name: "Non-ferrous metal machining swarf"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Include only when a separately identified non-ferrous trim or component is machined; keep alloy identity and do not combine this row with steel swarf."
+          description: "Include only when a separately identified non-ferrous trim or component is machined; keep alloy identity and do not combine this row with steel swarf. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured as-transferred alloy-specific waste mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -350,14 +350,14 @@ process_inventory:
           flow_ref:
             uuid: "62b6a738-fb6a-4570-a95a-9255ec0dcb2b"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record exhausted cutting fluid removed from the machining system for treatment or recovery; do not include fluid retained on swarf unless separately recovered and measured."
+          description: "Record exhausted cutting fluid removed from the machining system for treatment or recovery; do not include fluid retained on swarf unless separately recovered and measured. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured waste mass leaving the machining-fluid system"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -370,14 +370,14 @@ process_inventory:
           flow_ref:
             uuid: "f0402393-e82c-47e8-9cd8-a486c97f3e89"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record aqueous effluent from parts washing and rinsing at the point it enters on-site treatment or leaves the site for treatment."
+          description: "Record aqueous effluent from parts washing and rinsing at the point it enters on-site treatment or leaves the site for treatment. Source basis — per 1 kg combined machined body and bonnet output."
           amount:
             expression: "measured wastewater mass, including declared bath dumps and rinses"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg combined machined body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_machining_records
@@ -394,14 +394,14 @@ process_inventory:
           name: "Machined steel valve body"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the machined body transferred into the declared coating or plating route."
+          description: "Record the machined body transferred into the declared coating or plating route. Source basis — per 1 kg surface-treated body and bonnet output."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg surface-treated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -412,14 +412,14 @@ process_inventory:
           name: "Machined steel valve bonnet"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the machined bonnet transferred into the declared coating or plating route."
+          description: "Record the machined bonnet transferred into the declared coating or plating route. Source basis — per 1 kg surface-treated body and bonnet output."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg surface-treated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -432,14 +432,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record electricity delivered to cleaning, rectification, spray, recovery, ventilation, curing, pumps, and directly attributable auxiliaries for the declared route."
+          description: "Record electricity delivered to cleaning, rectification, spray, recovery, ventilation, curing, pumps, and directly attributable auxiliaries for the declared route. Source basis — per 1 kg surface-treated body and bonnet output."
           amount:
             expression: "route meter reading or documented shared-meter allocation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg surface-treated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -452,14 +452,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record water added to pretreatment, baths, rinses, and route-specific cleaning, net of measured recirculated water internal to the process."
+          description: "Record water added to pretreatment, baths, rinses, and route-specific cleaning, net of measured recirculated water internal to the process. Source basis — per 1 kg surface-treated body and bonnet output."
           amount:
             expression: "measured make-up and rinse water crossing the process boundary"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg surface-treated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -472,14 +472,14 @@ process_inventory:
           flow_ref:
             uuid: "2d8ff1bd-e128-4c74-a99d-b8734c99bbd2"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Include only for a declared zinc electroplating or equivalent metallic-zinc coating route; keep anode grade, purity, and replenishment records."
+          description: "Include only for a declared zinc electroplating or equivalent metallic-zinc coating route; keep anode grade, purity, and replenishment records. Source basis — per 1 kg zinc-coated body and bonnet output."
           amount:
             expression: "measured zinc-metal replenishment attributable to the declared lots"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg zinc-coated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -492,14 +492,14 @@ process_inventory:
           flow_ref:
             uuid: "6e3010f9-fbd3-48f6-95fc-c1b38d2800d2"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Include only for the declared powder-coating route; record fresh powder issued net of unopened returns, with recovered powder remaining inside the process until purged."
+          description: "Include only for the declared powder-coating route; record fresh powder issued net of unopened returns, with recovered powder remaining inside the process until purged. Source basis — per 1 kg powder-coated body and bonnet output."
           amount:
             expression: "measured fresh powder consumed by the declared lots"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg powder-coated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -516,14 +516,14 @@ process_inventory:
           name: "Surface-treated steel valve body"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the accepted treated body transferred to assembly; identify the specific plating, conversion, or coating system."
+          description: "Record the accepted treated body transferred to assembly; identify the specific plating, conversion, or coating system. Source basis — per 1 kg surface-treated body and bonnet output."
           amount:
             expression: "measured accepted transfer mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg surface-treated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -534,14 +534,14 @@ process_inventory:
           name: "Surface-treated steel valve bonnet"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the accepted treated bonnet transferred to assembly; identify the specific plating, conversion, or coating system."
+          description: "Record the accepted treated bonnet transferred to assembly; identify the specific plating, conversion, or coating system. Source basis — per 1 kg surface-treated body and bonnet output."
           amount:
             expression: "measured accepted transfer mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg surface-treated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -553,14 +553,14 @@ process_inventory:
           name: "Metal surface-treatment wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the route-specific bath dumps, rinses, scrubber water, and aqueous pretreatment effluent as one characterized wastewater stream only when they are actually combined before treatment; otherwise add separate atomic wastewater rows."
+          description: "Record the route-specific bath dumps, rinses, scrubber water, and aqueous pretreatment effluent as one characterized wastewater stream only when they are actually combined before treatment; otherwise add separate atomic wastewater rows. Source basis — per 1 kg surface-treated body and bonnet output."
           amount:
             expression: "measured mass at the treatment or transfer boundary with chemistry and contributing operations disclosed"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg surface-treated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -573,14 +573,14 @@ process_inventory:
           flow_ref:
             uuid: "9aa53a82-5462-400e-9096-efab7718201f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Include only for the powder-coating route and record unrecovered overspray or purged powder transferred as waste."
+          description: "Include only for the powder-coating route and record unrecovered overspray or purged powder transferred as waste. Source basis — per 1 kg powder-coated body and bonnet output."
           amount:
             expression: "measured dry or as-collected waste mass with basis disclosed"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg powder-coated body and bonnet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_surface_treatment_records
@@ -597,14 +597,14 @@ process_inventory:
           name: "Finished steel valve body for assembly"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the machined or surface-treated body transferred into assembly, using the same foreground intermediate identity as the supplying process."
+          description: "Record the machined or surface-treated body transferred into assembly, using the same foreground intermediate identity as the supplying process. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "measured body mass issued to accepted and rejected assemblies"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_records
@@ -615,14 +615,14 @@ process_inventory:
           name: "Finished steel valve bonnet for assembly"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the machined or surface-treated bonnet transferred into assembly, using the same foreground intermediate identity as the supplying process."
+          description: "Record the machined or surface-treated bonnet transferred into assembly, using the same foreground intermediate identity as the supplying process. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "measured bonnet mass issued to accepted and rejected assemblies"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_records
@@ -633,14 +633,14 @@ process_inventory:
           name: "Steel valve stem"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the product-specific steel stem incorporated into the declared valve; keep steel grade, coating, supplier, and drawing revision."
+          description: "Record the product-specific steel stem incorporated into the declared valve; keep steel grade, coating, supplier, and drawing revision. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "bill-of-material quantity reconciled to measured issued and returned mass"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_records
@@ -651,14 +651,14 @@ process_inventory:
           name: "Steel valve disc"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the product-specific steel disc, plug, ball, gate, needle, or other single declared closure-member design; do not combine multiple alternatives in one dataset."
+          description: "Record the product-specific steel disc, plug, ball, gate, needle, or other single declared closure-member design; do not combine multiple alternatives in one dataset. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "bill-of-material quantity for the declared disc design reconciled to issue and return records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_records
@@ -669,14 +669,14 @@ process_inventory:
           name: "Elastomer valve seat"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Include only when the declared valve uses an elastomer seat or seal and identify the exact elastomer formulation and component geometry."
+          description: "Include only when the declared valve uses an elastomer seat or seal and identify the exact elastomer formulation and component geometry. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "bill-of-material quantity for the declared seat design reconciled to issue and return records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_records
@@ -689,14 +689,14 @@ process_inventory:
           flow_ref:
             uuid: "ebfe08f5-42c8-484e-b39a-684a35981c24"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record steel bolts, nuts, screws, or studs incorporated in the declared valve as the audited fastener product flow; retain grade, coating, and item-to-mass calculation."
+          description: "Record steel bolts, nuts, screws, or studs incorporated in the declared valve as the audited fastener product flow; retain grade, coating, and item-to-mass calculation. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "item count multiplied by verified unit mass and reconciled to issue and return records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_assembly_records
@@ -707,14 +707,14 @@ process_inventory:
           name: "Valve assembly lubricating grease"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Include only grease retained in or consumed during assembly; identify product formulation and do not combine it with machining cutting fluid."
+          description: "Include only grease retained in or consumed during assembly; identify product formulation and do not combine it with machining cutting fluid. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "measured issue less recoverable returns, allocated to the declared assemblies"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_records
@@ -727,14 +727,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record electricity for assembly tools, presses, handling equipment, and directly attributable auxiliaries."
+          description: "Record electricity for assembly tools, presses, handling equipment, and directly attributable auxiliaries. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "process meter reading or documented shared-meter allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_records
@@ -751,14 +751,14 @@ process_inventory:
           name: "Assembled untested steel valve"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the assembled valve transferred to final testing before it has obtained accepted finished-product status."
+          description: "Record the assembled valve transferred to final testing before it has obtained accepted finished-product status. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "measured transfer mass including units subsequently reworked or rejected"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_records
@@ -772,14 +772,14 @@ process_inventory:
           flow_ref:
             uuid: "bd11f214-0a1c-4d5d-ba77-c7f6a5780f33"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only unrecoverable steel rejected during production after reusable trim, elastomers, fluids, and other separately managed materials have been removed; units sent to rework remain inside the foreground system."
+          description: "Record only unrecoverable steel rejected during production after reusable trim, elastomers, fluids, and other separately managed materials have been removed; units sent to rework remain inside the foreground system. Source basis — per 1 kg assembled untested steel valve."
           amount:
             expression: "measured steel scrap mass transferred out of assembly after final reject disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg assembled untested steel valve"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_records
@@ -802,7 +802,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming tested steel valve"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -822,7 +822,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming tested steel valve"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -842,7 +842,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming tested steel valve"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -862,13 +862,13 @@ process_inventory:
           flow_ref:
             uuid: "3cb88a81-618f-4fa5-814e-46399b121622"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only drained units that pass the declared acceptance criteria. This is the single reference product output."
+          description: "Record only drained units that pass the declared acceptance criteria. This is the single reference product output. Output measurement — measured accepted net product mass normalized to exactly 1 kg."
           amount:
-            expression: "measured accepted net product mass normalized to exactly 1 kg"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "exactly 1 kg conforming tested steel valve"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -887,7 +887,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming tested steel valve"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -925,48 +925,48 @@ dataset_production:
       flow_role: "all inputs, intermediate outputs, swarf, spent cutting fluid, and cleaning wastewater"
       record_type: "meter, scale, material issue/return, transfer, and waste manifest records"
       raw_fields: "lot_id; product_model; component_id; supplier; material_grade; opening_stock; receipts; issues; returns; closing_stock; meter_start; meter_end; water_mass_or_volume; density; accepted_transfer_mass; waste_mass; retained_fluid_basis"
-      collection_method: "calibrated meters and scales reconciled with inventory and transfer records"
+      collection_method: "calibrated meters and scales reconciled with inventory and transfer records. sum net issues and measured exchanges; allocate shared meters by documented machine time or processed mass and normalize to accepted output"
       unit: "kg; MJ; original meter unit retained"
       frequency: "per lot or shift, aggregated monthly"
       temporal_coverage: "at least one representative production year or the full shorter campaign"
       site_scope: "all machines, washers, tanks, and waste points serving the declared product"
-      aggregation_rule: "sum net issues and measured exchanges; allocate shared meters by documented machine time or processed mass and normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration status; invoices; issue/return records; lot travellers; scale tickets; meter logs; waste manifests; reconciliation sign-off"
     - protocol_id: cp_surface_treatment_records
       process_id: "surface_treatment"
       flow_role: "route-specific components, electricity, water, zinc, powder coating, wastewater, and coating waste"
       record_type: "bath, coating-line, meter, issue/return, transfer, and waste records"
       raw_fields: "lot_id; route_id; bath_id; coating_product; opening_stock; issues; recovered_powder; returns; closing_stock; meter_start; meter_end; make_up_water; treated_input_mass; treated_output_mass; wastewater_mass; waste_mass; chemistry"
-      collection_method: "calibrated meters/scales plus bath and coating inventory reconciliation"
+      collection_method: "calibrated meters/scales plus bath and coating inventory reconciliation. keep electroplating and powder-coating routes separate; sum net consumption and outputs and normalize to treated output"
       unit: "kg; MJ; original meter unit retained"
       frequency: "per batch or shift, aggregated monthly"
       temporal_coverage: "at least one representative production year or the full shorter campaign"
       site_scope: "each plating, pretreatment, powder, cure, rinse, and waste system in scope"
-      aggregation_rule: "keep electroplating and powder-coating routes separate; sum net consumption and outputs and normalize to treated output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; batch sheets; bath analyses; coating issue/return logs; meter logs; waste manifests; route reconciliation"
     - protocol_id: cp_assembly_records
       process_id: "valve_assembly"
       flow_role: "incorporated components, grease, electricity, assembled output, and new steel scrap"
       record_type: "bill of materials, work order, issue/return, scale, meter, rework, and nonconformance records"
       raw_fields: "product_model; drawing_revision; lot_id; component_id; item_count; verified_unit_mass; issues; returns; grease_issue; meter_start; meter_end; assembled_mass; rework_count; reject_disposition; scrap_mass"
-      collection_method: "BOM calculation checked against calibrated mass and production records"
+      collection_method: "BOM calculation checked against calibrated mass and production records. calculate incorporated mass from count and verified unit mass; reconcile issues, returns, assembled output, rework, and scrap"
       unit: "kg; MJ; item(s) retained as raw field"
       frequency: "per work order or shift, aggregated monthly"
       temporal_coverage: "at least one representative production year or the full shorter campaign"
       site_scope: "all assembly cells and rework stations serving the declared product"
-      aggregation_rule: "calculate incorporated mass from count and verified unit mass; reconcile issues, returns, assembled output, rework, and scrap"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "controlled BOM; drawings; unit-mass verification; meter logs; rework travellers; nonconformance and scrap records"
     - protocol_id: cp_testing_records
       process_id: "final_testing"
       flow_role: "assembled input, hydrostatic water, electricity, accepted product, and discarded test water"
       record_type: "test record, meter, scale, water make-up, drainage, rework, and reject records"
       raw_fields: "product_model; serial_or_lot; test_standard; medium; pressure; temperature; hold_time; acceptance_result; retest_count; input_mass; accepted_mass; water_make_up; water_discharge; meter_start; meter_end; drainage_state"
-      collection_method: "calibrated test stand, meters, and final-product scale with retained acceptance record"
+      collection_method: "calibrated test stand, meters, and final-product scale with retained acceptance record. sum accepted drained mass; include resources for pass, retest, and fail cycles; normalize all exchanges to accepted mass"
       unit: "kg; MJ; pressure and time in declared units"
       frequency: "every acceptance test, aggregated monthly"
       temporal_coverage: "at least one representative production year or the full shorter campaign"
       site_scope: "all final-test stands and linked water systems serving the declared product"
-      aggregation_rule: "sum accepted drained mass; include resources for pass, retest, and fail cycles; normalize all exchanges to accepted mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration certificates; signed/electronic test records; meter logs; drainage records; traceability to work order"
   calculation_rules:
     - id: calc_normalize_reference
@@ -1020,6 +1020,15 @@ dataset_production:
       inputs:
         - "all mass flows and stock change for the process"
       output: "signed process mass-balance reconciliation"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -1101,19 +1110,19 @@ data_sources:
     used_for: "Original official page verified for electrolytic and chemical metal-surface-treatment scope, water-based processes, and associated activities"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0c4082e1ef925261cbf724bc3d434e108696fb269f05833484e519dea352221b"
+  source_sha256: "sha256:1a71e913dc1cf9697ec30c723b8cbbfb1824590871e2389cdf7c0f86815dfd1a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6654"
+    - unit_id: "normative_6688"
       family: "system_boundary"
       span:
         start:
-          offset: 6654
-          line: 63
+          offset: 6688
+          line: 65
           column: 1
         end:
-          offset: 9627
-          line: 83
+          offset: 9661
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Rough steel valve bodies and bonnets plus separately supplied stems, closure members, seats/seals, fasteners, coatings, process chemicals, water, and energy received at the manufacturing site |\n| starting_condition_role | Foreground entry condition; upstream manufacture and delivery of each received product input remain linked upstream datasets |\n| product_classification_scope | Finished mechanical flow-control appliances in CPC 43240; this PCR does not convert loose CPC 43254 parts into a finished-product identity |\n| recursive_input_rule | If a finished CPC 43240 valve is consumed as an input, record that exact valve as a linked upstream product flow and disclose why it is consumed; do not recursively expand it through this PCR inside the same process. Internal unfinished bodies, bonnets, and assembled units use site-specific foreground intermediate flows. |\n| upstream_dataset_requirement | Every purchased component, chemical, coating, water, electricity, and treatment service crossing the boundary requires a geographically and technologically representative upstream dataset or a disclosed data gap |\n| disclosure | Declare purchased-versus-in-house component manufacture, machining operations, cleaning chemistry, coating/plating route, assembly configuration, testing method, rework loops, reject treatment, water recirculation, wastewater boundary, packaging inclusion, reporting period, geography, and allocation choices |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_start` | foreground production | Start at the stated received-component condition. Treat upstream body casting, forging, bar production, elastomer production, fastener manufacture, coating manufacture, electricity, water, and chemical supply as linked inputs unless performed on site and explicitly added as separate atomic foreground processes. | `us-epa-mpm-2003` |\n| `boundary_operations` | process inclusion | Include machining/cleaning, assembly, and acceptance testing when performed for the declared product. Include electroplating, powder coating, or other surface treatment only when performed for the product and identify each route-specific input and output separately. | `us-epa-mpm-2003`; `eu-jrc-stm-bref-2006` |\n| `boundary_end` | factory-gate output | End with drained, accepted finished product at the factory gate. Exclude installation, distribution, use-stage actuation and leakage, maintenance, and end-of-life; state separately whether packaging is added. | `us-epa-mpm-2003` |\n| `boundary_wastewater` | liquid outputs | Record cleaning, surface-treatment, and hydrostatic-test waters at the point they leave their generating process; link on-site treatment as a separate process or disclose transfer to an external treatment dataset without converting waste to an elementary emission. | `us-epa-mpm-2003` |\n\n"
       headings:
@@ -1132,12 +1141,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6654
-              line: 63
+              offset: 6688
+              line: 65
               column: 1
             end:
-              offset: 6675
-              line: 63
+              offset: 6709
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1152,16 +1161,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39745"
+    - unit_id: "normative_40928"
       family: "allocation"
       span:
         start:
-          offset: 39745
-          line: 721
+          offset: 40928
+          line: 785
           column: 1
         end:
-          offset: 41136
-          line: 731
+          offset: 42319
+          line: 795
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared manufacturing operations | First avoid allocation through submetering, lot-specific material issue, machine time, bath loading, test cycles, and direct waste measurement. | |\n| `allocation_mass` | unavoidable shared operations | If physical subdivision is not practicable, allocate shared material and energy burdens by a documented causal parameter; use processed mass only when it reasonably represents machine, bath, or handling demand. | |\n| `allocation_rework` | rework loops | Keep reworked units and all incremental machining, cleaning, coating, assembly, and testing exchanges inside the foreground system; allocate them to conforming output, not to a co-product. | |\n| `allocation_scrap` | steel swarf and new steel scrap | Record waste mass and downstream recycling or treatment separately. Do not subtract avoided virgin-metal burdens from the foreground inventory unless the study applies and discloses a consistent recycling allocation method. | |\n| `allocation_no_product_credit` | wastewater and coating waste | Treat spent fluid, wastewater, and powder-coating waste as wastes unless a documented marketable co-product meeting a specification leaves the site; disclose any departure and its allocation basis. | `us-epa-mpm-2003` |\n\n"
       headings:
@@ -1180,12 +1189,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39745
-              line: 721
+              offset: 40928
+              line: 785
               column: 1
             end:
-              offset: 39785
-              line: 721
+              offset: 40968
+              line: 785
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1200,16 +1209,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49191"
+    - unit_id: "normative_51013"
       family: "validation"
       span:
         start:
-          offset: 49191
-          line: 764
+          offset: 51013
+          line: 829
           column: 1
         end:
-          offset: 50987
-          line: 775
+          offset: 52809
+          line: 840
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Confirm that `te_steel_valve` is the only reference product output, uses UUID `3cb88a81-618f-4fa5-814e-46399b121622`, is measured by Mass in kg, and represents drained accepted steel valves rather than parts, untested units, packaging, or non-steel appliances. | `un-cpc-3-0-structure-2025` |\n| `validate_inventory_completeness` | process inventory | Verify that all 37 defined rows have either the audited UUID shown here or an explicit unresolved identity in the manifest, and that added site-specific flows are atomic and route-specific. | |\n| `validate_mass_balance` | each process and full foreground system | Reconcile measured inputs, internal transfers, accepted output, rework, wastes, stock change, and disclosed residuals. Investigate unexplained residuals before dataset release. | |\n| `validate_route_condition` | conditional rows | Require zinc input only for a declared zinc-coating route, powder coating and powder waste only for a declared powder route, and hydrostatic water/wastewater only for a declared water-test route; do not average mutually exclusive routes. | `eu-jrc-stm-bref-2006` |\n| `validate_testing` | final product acceptance | Verify traceability from accepted product mass to the applicable test standard, medium, pressure, temperature, hold time, result, retest, and reject records; exclude failed units from the reference output. | `us-epa-mpm-2003` |\n| `validate_no_external_ranges` | quantity checks | Treat all quantities as foreground records or calculations from them. No external numeric range is authorized until at least two independent, original-text, system-boundary-compatible sources support it. | |\n\n"
       headings:
@@ -1228,12 +1237,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49191
-              line: 764
+              offset: 51013
+              line: 829
               column: 1
             end:
-              offset: 49213
-              line: 764
+              offset: 51035
+              line: 829
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1252,246 +1261,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_start"
       identity_kind: "explicit"
-      unit_id: "normative_6654"
+      unit_id: "normative_6688"
       source_span:
         start:
-          offset: 8285
-          line: 78
+          offset: 8319
+          line: 80
           column: 1
         end:
-          offset: 8664
-          line: 78
+          offset: 8698
+          line: 80
           column: 380
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6654"
+      unit_id: "normative_6688"
       source_span:
         start:
-          offset: 8665
-          line: 79
+          offset: 8699
+          line: 81
           column: 1
         end:
-          offset: 9023
-          line: 79
+          offset: 9057
+          line: 81
           column: 359
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_end"
       identity_kind: "explicit"
-      unit_id: "normative_6654"
+      unit_id: "normative_6688"
       source_span:
         start:
-          offset: 9024
-          line: 80
+          offset: 9058
+          line: 82
           column: 1
         end:
-          offset: 9295
-          line: 80
+          offset: 9329
+          line: 82
           column: 272
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_6654"
+      unit_id: "normative_6688"
       source_span:
         start:
-          offset: 9296
-          line: 81
+          offset: 9330
+          line: 83
           column: 1
         end:
-          offset: 9625
-          line: 81
+          offset: 9659
+          line: 83
           column: 330
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_39745"
+      unit_id: "normative_40928"
       source_span:
         start:
-          offset: 39858
-          line: 725
+          offset: 41041
+          line: 789
           column: 1
         end:
-          offset: 40062
-          line: 725
+          offset: 41245
+          line: 789
           column: 205
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass"
       identity_kind: "explicit"
-      unit_id: "normative_39745"
+      unit_id: "normative_40928"
       source_span:
         start:
-          offset: 40063
-          line: 726
+          offset: 41246
+          line: 790
           column: 1
         end:
-          offset: 40331
-          line: 726
+          offset: 41514
+          line: 790
           column: 269
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_39745"
+      unit_id: "normative_40928"
       source_span:
         start:
-          offset: 40332
-          line: 727
+          offset: 41515
+          line: 791
           column: 1
         end:
-          offset: 40563
-          line: 727
+          offset: 41746
+          line: 791
           column: 232
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_39745"
+      unit_id: "normative_40928"
       source_span:
         start:
-          offset: 40564
-          line: 728
+          offset: 41747
+          line: 792
           column: 1
         end:
-          offset: 40848
-          line: 728
+          offset: 42031
+          line: 792
           column: 285
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_product_credit"
       identity_kind: "explicit"
-      unit_id: "normative_39745"
+      unit_id: "normative_40928"
       source_span:
         start:
-          offset: 40849
-          line: 729
+          offset: 42032
+          line: 793
           column: 1
         end:
-          offset: 41134
-          line: 729
+          offset: 42317
+          line: 793
           column: 286
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_49191"
+      unit_id: "normative_51013"
       source_span:
         start:
-          offset: 49286
-          line: 768
+          offset: 51108
+          line: 833
           column: 1
         end:
-          offset: 49629
-          line: 768
+          offset: 51451
+          line: 833
           column: 344
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_49191"
+      unit_id: "normative_51013"
       source_span:
         start:
-          offset: 49630
-          line: 769
+          offset: 51452
+          line: 834
           column: 1
         end:
-          offset: 49881
-          line: 769
+          offset: 51703
+          line: 834
           column: 252
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_49191"
+      unit_id: "normative_51013"
       source_span:
         start:
-          offset: 49882
-          line: 770
+          offset: 51704
+          line: 835
           column: 1
         end:
-          offset: 50132
-          line: 770
+          offset: 51954
+          line: 835
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_condition"
       identity_kind: "explicit"
-      unit_id: "normative_49191"
+      unit_id: "normative_51013"
       source_span:
         start:
-          offset: 50133
-          line: 771
+          offset: 51955
+          line: 836
           column: 1
         end:
-          offset: 50447
-          line: 771
+          offset: 52269
+          line: 836
           column: 315
     - pointer: "/validation_rules/4"
       rule_id: "validate_testing"
       identity_kind: "explicit"
-      unit_id: "normative_49191"
+      unit_id: "normative_51013"
       source_span:
         start:
-          offset: 50448
-          line: 772
+          offset: 52270
+          line: 837
           column: 1
         end:
-          offset: 50725
-          line: 772
+          offset: 52547
+          line: 837
           column: 278
     - pointer: "/validation_rules/5"
       rule_id: "validate_no_external_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_49191"
+      unit_id: "normative_51013"
       source_span:
         start:
-          offset: 50726
-          line: 773
+          offset: 52548
+          line: 838
           column: 1
         end:
-          offset: 50985
-          line: 773
+          offset: 52807
+          line: 838
           column: 260
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6654"
+      unit_id: "normative_6688"
       source_span:
         start:
-          offset: 6654
-          line: 63
+          offset: 6688
+          line: 65
           column: 1
         end:
-          offset: 6675
-          line: 63
+          offset: 6709
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6654"
+      unit_id: "normative_6688"
       source_span:
         start:
-          offset: 6703
-          line: 67
+          offset: 6737
+          line: 69
           column: 1
         end:
-          offset: 8212
-          line: 74
+          offset: 8246
+          line: 76
           column: 326
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39745"
+      unit_id: "normative_40928"
       source_span:
         start:
-          offset: 39745
-          line: 721
+          offset: 40928
+          line: 785
           column: 1
         end:
-          offset: 39785
-          line: 721
+          offset: 40968
+          line: 785
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49191"
+      unit_id: "normative_51013"
       source_span:
         start:
-          offset: 49191
-          line: 764
+          offset: 51013
+          line: 829
           column: 1
         end:
-          offset: 49213
-          line: 764
+          offset: 51035
+          line: 829
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1500,5 +1509,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0c4082e1ef925261cbf724bc3d434e108696fb269f05833484e519dea352221b"
-  generated_content_sha256: "sha256:0a17aed4b843aa35bde7c53cfb8383bda8d9e2ddb6d184adb48e0604b5b64100"
+    sha256: "sha256:1a71e913dc1cf9697ec30c723b8cbbfb1824590871e2389cdf7c0f86815dfd1a"
+  generated_content_sha256: "sha256:8927026081085b2c8b90b40ed3247e980e875b441833c70d550c1c37cd12658d"

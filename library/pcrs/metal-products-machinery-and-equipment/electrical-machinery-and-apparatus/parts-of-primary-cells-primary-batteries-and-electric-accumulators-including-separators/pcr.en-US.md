@@ -35,11 +35,11 @@ The confirmed reference product is a battery separator. The process and data rul
 | How much | 1 kg net dry mass of accepted separator product, excluding outbound distribution packaging |
 | How well | Meets the producer's declared material construction, thickness, porosity, mechanical, thermal, cleanliness, and compatibility specifications; rejected product is excluded from the reference amount |
 | How long or cycle | One production reporting period, with lot and campaign coverage disclosed |
-| reference_flow_link | The accepted output `separator_product` normalized to 1 kg |
+| reference_flow_link | `separator_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Battery Separator `e99018c0-aaf6-4f02-81cd-3dadeda4fabb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The confirmed reference product is a battery separator. The process and data rul
 | Required qualifiers | part family; primary or rechargeable battery application; electrochemical system; separator polymer and layer construction; coating material and coating status; dry or wet separator process; thickness; porosity or air-permeability specification; width and delivery form; accepted-product moisture basis; recycled-content claim; production geography; technology; reporting period; allocation method; packaging exclusion or inclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The accepted output `separator_product` normalized to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record polyethylene in primary form when the declared separator uses a PE wet-pr
 - Amount rule: measured net polyethylene charged to the route, including startup material and losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -117,7 +119,7 @@ Record separator-grade polypropylene in primary form only for dry PP or PP-conta
 - Amount rule: measured net polypropylene charged to the route, including startup material and losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -132,7 +134,7 @@ Record liquid paraffin used as the pore-forming diluent only for a wet separator
 - Amount rule: measured fresh and make-up liquid paraffin entering the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -147,7 +149,7 @@ Record aluminium oxide only when an alumina-coated separator is produced; declar
 - Amount rule: measured dry aluminium oxide entering the coating operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -162,7 +164,7 @@ Record metered electricity for extrusion, stretching, extraction, coating, dryin
 - Amount rule: measured route electricity at the declared meter boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -177,7 +179,7 @@ Record process water that crosses the boundary for cooling, washing, extraction 
 - Amount rule: measured fresh and make-up process water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -192,7 +194,7 @@ Record gaseous natural gas only when it is burned on site for route-dedicated th
 - Amount rule: measured natural gas delivered to route-dedicated heaters or allocated from a documented common meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -208,14 +210,18 @@ Record gaseous natural gas only when it is burned on site for route-dedicated th
 
 ###### Accepted battery separator (`separator_product`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record only separator mass that passes release inspection. Startup web, edge trim, and rejected rolls are excluded from this output.
+
+Output measurement — accepted net dry separator mass normalized to exactly 1 kg.
 
 - Selected flow: Battery Separator `e99018c0-aaf6-4f02-81cd-3dadeda4fabb`
 - Flow property / unit: Mass / kg
-- Amount rule: accepted net dry separator mass normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_separator_records`
@@ -232,7 +238,7 @@ Record dry PE startup web, edge trim, and rejected separator only when transferr
 - Amount rule: weighed PE separator offcut and reject mass leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -247,7 +253,7 @@ Record dry PP startup web, edge trim, and rejected separator only when transferr
 - Amount rule: weighed PP separator offcut and reject mass leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -264,7 +270,7 @@ Record measured direct fossil carbon dioxide from on-site natural-gas combustion
 - Amount rule: measured or facility-verified direct stack emission allocated to the separator route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted separator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separator_records`
@@ -285,7 +291,7 @@ Record this input only for a declared nickel-rich NMC cathode; do not use it for
 - Amount rule: measured dry active material charged to cathode slurry or dry-electrode mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -300,7 +306,7 @@ Record battery-grade graphite powder only for a graphite negative-electrode rout
 - Amount rule: measured dry graphite powder charged to anode slurry or dry-electrode mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -315,7 +321,7 @@ Record carbon black used as a conductive additive; do not combine it with active
 - Amount rule: measured dry carbon black charged to electrode mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -330,7 +336,7 @@ Record PVDF only when the declared electrode formulation uses this binder.
 - Amount rule: measured dry PVDF binder charged to mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -345,7 +351,7 @@ Record gross fresh and make-up NMP entering the foreground boundary for an NMP-b
 - Amount rule: measured purchased and make-up NMP crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -360,7 +366,7 @@ Record aluminium foil only for an electrode manufactured on aluminium current co
 - Amount rule: measured aluminium foil issued to coating, including edge trim and startup losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -375,7 +381,7 @@ Record copper foil only for an electrode manufactured on copper current collecto
 - Amount rule: measured copper foil issued to coating, including edge trim and startup losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -390,7 +396,7 @@ Record metered electricity for mixing, coating, drying, solvent recovery, calend
 - Amount rule: measured route electricity at the declared meter boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -405,7 +411,7 @@ Record water crossing the boundary for aqueous slurry, equipment cleaning, cooli
 - Amount rule: measured fresh and make-up process water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -420,7 +426,7 @@ Record gaseous natural gas only when burned on site for electrode drying or solv
 - Amount rule: measured natural gas delivered to route-dedicated thermal equipment or allocated from a documented common meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -443,7 +449,7 @@ Record this output only for a conforming graphite negative electrode released re
 - Amount rule: accepted net dry electrode mass normalized to exactly 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted graphite anode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electrode_records`
@@ -458,7 +464,7 @@ Record this output only for a conforming coated cathode released ready for batte
 - Amount rule: accepted net dry cathode mass normalized to exactly 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted cathode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electrode_records`
@@ -475,7 +481,7 @@ Record coated aluminium-foil startup material, edge trim, and rejected nickel-ri
 - Amount rule: weighed coated NMC cathode offcuts and rejects leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -490,7 +496,7 @@ Record coated copper-foil startup material, edge trim, and rejected graphite ano
 - Amount rule: weighed coated graphite-anode offcuts and rejects leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -507,7 +513,7 @@ Record measured residual NMP released to air after recovery and controls; do not
 - Amount rule: measured residual NMP air emission for the electrode route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -522,7 +528,7 @@ Record measured direct fossil carbon dioxide from on-site natural-gas combustion
 - Amount rule: measured or facility-verified direct stack emission allocated to the electrode route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted electrode
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_records`
@@ -543,7 +549,7 @@ Record lead-antimony alloy only for a declared cast-grid or small-part route usi
 - Amount rule: measured alloy charged to grid or small-part casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted lead-acid grid or plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -558,7 +564,7 @@ Record lead oxide powder only when paste is prepared on site; do not combine it 
 - Amount rule: measured dry lead oxide charged to paste mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted lead-acid plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -573,7 +579,7 @@ Record sulfuric acid entering paste preparation or separate plate formation; dec
 - Amount rule: measured gross acid solution crossing the foreground boundary, with acid concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted lead-acid plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -588,7 +594,7 @@ Record refined barium sulfate only when used in a declared negative-paste expand
 - Amount rule: measured dry barium sulfate charged to negative-paste mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted negative plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -603,7 +609,7 @@ Record carbon black only when it is separately charged to a negative-paste expan
 - Amount rule: measured dry carbon black charged to negative-paste mixing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted negative plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -618,7 +624,7 @@ Record process water crossing the boundary for paste mixing, plate rinsing, cool
 - Amount rule: measured fresh and make-up process water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted lead-acid grid or plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -633,7 +639,7 @@ Record metered electricity for mixing, pasting, curing, optional plate formation
 - Amount rule: measured route electricity at the declared meter boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted lead-acid grid or plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -648,7 +654,7 @@ Record gaseous natural gas only when burned on site for alloy melting, curing, d
 - Amount rule: measured natural gas delivered to route equipment or allocated from a documented common meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted lead-acid grid or plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -671,7 +677,7 @@ Record this output only for a conforming cast or stamped grid released as a sepa
 - Amount rule: accepted net grid mass normalized to exactly 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted grid
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lead_part_records`
@@ -686,7 +692,7 @@ Record this output only for a conforming pasted, cured, or separately formed pla
 - Amount rule: accepted net dry plate mass normalized to exactly 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lead_part_records`
@@ -703,7 +709,7 @@ Record lead-antimony casting scrap, grid offcuts, and rejected grids leaving the
 - Amount rule: weighed lead-antimony grid scrap transferred off site or to an independently modelled treatment process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted lead-acid grid or plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -718,7 +724,7 @@ Record rejected pasted or formed lead-acid plates and plate offcuts leaving the 
 - Amount rule: weighed pasted or formed plate scrap transferred off site or to an independently modelled treatment process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted lead-acid plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -735,7 +741,7 @@ Record measured lead and lead-compound releases to air expressed as elemental le
 - Amount rule: measured total operational lead release to unspecified air allocated to the selected part route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted lead-acid grid or plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -750,7 +756,7 @@ Record measured sulfuric acid mist only when plate formation or another acid ope
 - Amount rule: measured sulfuric acid mist released after controls from part-level acid operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted lead-acid plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -765,7 +771,7 @@ Record measured direct fossil carbon dioxide from on-site natural-gas combustion
 - Amount rule: measured or facility-verified direct stack emission allocated to the lead-part route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted lead-acid grid or plate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lead_part_records`
@@ -782,13 +788,15 @@ Record measured direct fossil carbon dioxide from on-site natural-gas combustion
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_separator_records` | `separator_manufacturing` | all separator inputs, accepted output, offcut waste, and direct emissions | batch issue records; utility meters; weighbridge or waste manifests; release inspection; stack or facility emission records | material identity; supplier; lot; opening and closing stock; issued mass; returned mass; electricity; gas volume and reference conditions; water; accepted dry output; offcut mass; direct CO2; route and coating state | reconcile purchasing and inventory movements to batch records; read dedicated meters or allocate documented common meters; weigh accepted and rejected web; use verified direct-emission records | kg; MJ; m3 | each batch with monthly aggregation | representative consecutive production period, normally at least 12 months or the full shorter campaign | all on-site operations serving the declared separator route | subtract documented returns and stock change from gross issues; normalize each exchange by accepted dry separator mass; keep dry and wet routes separate | calibrated meter and scale records; material certificates; batch sheets; release test results; waste transfer records; emission-monitoring or verified inventory records |
-| `cp_electrode_records` | `lithium_ion_electrode_manufacturing` | all electrode inputs, accepted outputs, offcut waste, NMP emission, and direct CO2 | formulation and batch records; foil issue records; meters; solvent recovery logs; reject logs; release inspection; air-emission records | polarity; chemistry; dry ingredients; solvent; foil type and mass; electricity; gas; water; recovered NMP; waste solvent; accepted dry electrode; offcut mass; NMP to air; direct CO2 | reconcile weighed formulation and foil records with inventory change; meter utilities; reconcile solvent input, recovery, waste, retained solvent, stock change, and measured release; weigh accepted and rejected electrode | kg; MJ; m3 | each batch and roll with monthly aggregation | representative consecutive production period, normally at least 12 months or the full shorter campaign | all on-site operations serving the declared electrode route, including allocated dry-room and recovery services | keep cathode and anode, chemistry, solvent route, and current collector separate; normalize by accepted dry electrode mass | calibrated scales and meters; formulation certificates; coating and drying logs; solvent-recovery balance; release tests; waste manifests; emission records |
-| `cp_lead_part_records` | `lead_acid_grid_plate_manufacturing` | all lead-part inputs, accepted outputs, scrap, lead emission, acid mist, and direct CO2 | melt and casting logs; paste recipes; acid and water records; meters; curing or formation logs; scrap records; release inspection; emission records | alloy composition and mass; lead oxide; acid mass and concentration; barium sulfate; carbon black; water; electricity; gas reference conditions; accepted grid or plate mass; plate polarity and state; lead scrap; lead to air; acid mist; direct CO2 | reconcile material issues and stock change; read meters; weigh accepted product and off-site scrap; use route-specific measured emissions after controls | kg; MJ; m3 | each batch with monthly aggregation | representative consecutive production period, normally at least 12 months or the full shorter campaign | all on-site operations serving the declared grid or plate route and its controls | separate cast and stamped grids, positive and negative pastes, and formed and unformed plate states; normalize by accepted dry grid or plate mass | calibrated scales and meters; alloy and chemical certificates; batch and cure records; release tests; waste manifests; stack-test or verified emission records |
+| `cp_separator_records` | `separator_manufacturing` | all separator inputs, accepted output, offcut waste, and direct emissions | batch issue records; utility meters; weighbridge or waste manifests; release inspection; stack or facility emission records | material identity; supplier; lot; opening and closing stock; issued mass; returned mass; electricity; gas volume and reference conditions; water; accepted dry output; offcut mass; direct CO2; route and coating state | reconcile purchasing and inventory movements to batch records; read dedicated meters or allocate documented common meters; weigh accepted and rejected web; use verified direct-emission records. subtract documented returns and stock change from gross issues; normalize each exchange by accepted dry separator mass; keep dry and wet routes separate | kg; MJ; m3 | each batch with monthly aggregation | representative consecutive production period, normally at least 12 months or the full shorter campaign | all on-site operations serving the declared separator route | per 1 kg reference flow | calibrated meter and scale records; material certificates; batch sheets; release test results; waste transfer records; emission-monitoring or verified inventory records |
+| `cp_electrode_records` | `lithium_ion_electrode_manufacturing` | all electrode inputs, accepted outputs, offcut waste, NMP emission, and direct CO2 | formulation and batch records; foil issue records; meters; solvent recovery logs; reject logs; release inspection; air-emission records | polarity; chemistry; dry ingredients; solvent; foil type and mass; electricity; gas; water; recovered NMP; waste solvent; accepted dry electrode; offcut mass; NMP to air; direct CO2 | reconcile weighed formulation and foil records with inventory change; meter utilities; reconcile solvent input, recovery, waste, retained solvent, stock change, and measured release; weigh accepted and rejected electrode. keep cathode and anode, chemistry, solvent route, and current collector separate; normalize by accepted dry electrode mass | kg; MJ; m3 | each batch and roll with monthly aggregation | representative consecutive production period, normally at least 12 months or the full shorter campaign | all on-site operations serving the declared electrode route, including allocated dry-room and recovery services | per 1 kg reference flow | calibrated scales and meters; formulation certificates; coating and drying logs; solvent-recovery balance; release tests; waste manifests; emission records |
+| `cp_lead_part_records` | `lead_acid_grid_plate_manufacturing` | all lead-part inputs, accepted outputs, scrap, lead emission, acid mist, and direct CO2 | melt and casting logs; paste recipes; acid and water records; meters; curing or formation logs; scrap records; release inspection; emission records | alloy composition and mass; lead oxide; acid mass and concentration; barium sulfate; carbon black; water; electricity; gas reference conditions; accepted grid or plate mass; plate polarity and state; lead scrap; lead to air; acid mist; direct CO2 | reconcile material issues and stock change; read meters; weigh accepted product and off-site scrap; use route-specific measured emissions after controls. separate cast and stamped grids, positive and negative pastes, and formed and unformed plate states; normalize by accepted dry grid or plate mass | kg; MJ; m3 | each batch with monthly aggregation | representative consecutive production period, normally at least 12 months or the full shorter campaign | all on-site operations serving the declared grid or plate route and its controls | per 1 kg reference flow | calibrated scales and meters; alloy and chemical certificates; batch and cure records; release tests; waste manifests; stack-test or verified emission records |
 
 ### Calculation Rules
 
@@ -799,6 +807,7 @@ Record measured direct fossil carbon dioxide from on-site natural-gas combustion
 | `calc_common_meter_allocation` | common utility meters | allocated utility = common-meter quantity × documented causal share; causal shares shall sum to one over the meter boundary | common-meter reading; route driver totals | route-specific electricity, gas, or water |  |
 | `calc_output_and_scrap_balance` | accepted product and solid scrap | reconcile input solids with accepted output, off-site scrap, captured residues, retained process material, and documented stock change; investigate unexplained imbalance rather than assigning it to a generic waste row | material issues; accepted output; scrap; residues; stock change | disclosed mass-balance closure |  |
 | `calc_solvent_balance` | NMP and wet-separator process oil | reconcile fresh input, recovered internal recycle, off-site waste, residual product retention, air release, and stock change without double counting internal recycle as a boundary flow | solvent or process-oil input; recovery; waste; retained mass; air emission; stock change | disclosed solvent balance | `hawley-li-ion-electrode-manufacturing-2019`; `mun-won-polyolefin-separator-manufacturing-2021` |
+| `calc_route_output` | Reference quantity and route selection | Use separator_product for the specified separator. For other covered components check electrode_graphite_anode_product, electrode_cathode_product, lead_grid_product or lead_plate_product against the actual product. Do not transfer the separator UUID or its dry basis to other parts. Require the corresponding declared unit and identity. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

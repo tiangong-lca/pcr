@@ -33,7 +33,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净质量，包括整体表面涂层，不包括可重复使用运输器具 |
 | How well | 符合已声明牌号或规范及其磁性能、几何、容差、工艺和涂层要求 |
 | How long or cycle | 一个完成的生产和发运批次；该从摇篮到大门声明单位不主张使用寿命功能 |
-| reference_flow_link | `electrical_steel_finishing` 的参考输出应等于用于归一化所有纳入过程的可销售质量 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 取向类别（GOES 或 NOES）；半工艺或全工艺交付状态；牌号和适用规范；公称厚度与宽度；卷、带或片形态；涂层类型和涂层质量或无涂层声明；适用时的磁性测试依据及保证损耗/磁感等级；炼钢路线；铸造与轧制路线；最终退火和脱碳路线；GOES 的磁畴细化状态；生产场址与地理范围；报告期；工厂门定义 |
 
 构建前景数据包时，必须在数据集元数据、过程注释、参考流注释、产品说明或等效数据包字段中声明 `Required qualifiers` 所列项目。缺少任何必需限定符都会使该数据包的参考流定义不完整。
+
+产品及交付条件　`electrical_steel_finishing` 的参考输出应等于用于归一化所有纳入过程的可销售质量
 
 ## 4. 测量与单位规则
 
@@ -96,13 +98,15 @@ sync_with: pcr.en-US.md
 
 记录穿越所选起始边界的全部外购矿基铁源、DRI/HBI、生铁、废钢、铁合金、含硅添加料、石灰和精炼材料。保持同一系统内返回的内部废钢可识别，并与外购废钢分开。
 
+原始记录基准　每 kg 铸造电工钢板坯、带或热轧带产出。
+
 - Selected flow: 已声明金属炉料、铁合金和精炼材料
 - Flow property / unit: 质量 / kg
 - Amount rule: 按合格铸造电工钢产出分配的实测收货或批次加料记录
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 路线特定（`route_specific`）
-- Normalization basis: 每 kg 铸造电工钢板坯、带或热轧带产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -111,13 +115,15 @@ sync_with: pcr.en-US.md
 
 记录纳入的炼钢、二次冶金、铸造和辅助服务所用计量电力、燃料、氧气、氮气、氩气、蒸汽及其他外部供应公用工程。
 
+原始记录基准　每 kg 铸造电工钢板坯、带或热轧带产出。
+
 - Selected flow: 已声明电力、燃料、气体、蒸汽和公用工程产品
 - Flow property / unit: 能量或质量或体积 / 保留源单位并按有文件依据的因子换算
 - Amount rule: 计量用量加上向合格铸造产出分配的有文件依据共享公用工程
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 铸造电工钢板坯、带或热轧带产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -134,13 +140,15 @@ sync_with: pcr.en-US.md
 
 记录转入轧制的实测合格产出，并保持炉次或铸次标识与成分及路线记录关联。
 
+原始记录基准　每过程输出批次。
+
 - Selected flow: 成分受控电工钢板坯、薄带或热轧带
 - Flow property / unit: 质量 / kg
 - Amount rule: 实测合格转移质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每过程输出批次
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `doe-grid-supply-chain-2022`; `mehdi-et-al-2024`
@@ -151,13 +159,15 @@ sync_with: pcr.en-US.md
 
 按实测质量、去向和内部返回状态分别记录每项回收共产品和废物；不得把可销售炉渣、返回金属、危险粉尘和处置污泥合并为一个未限定数量。
 
+原始记录基准　每 kg 铸造电工钢产出。
+
 - Selected flow: 按去向声明的炉渣、粉尘、污泥或不合格金属流
 - Flow property / unit: 质量 / kg
 - Amount rule: 按残余物类型和去向实测的产出
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 铸造电工钢产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -168,13 +178,15 @@ sync_with: pcr.en-US.md
 
 在可得的最细过程层级记录实测或按许可方法计算的空气、水体和土壤排放，包括场址相关的受监测温室气体、酸化、颗粒物、金属和废水参数。
 
+原始记录基准　每 kg 铸造电工钢产出。
+
 - Selected flow: 按物质和环境介质声明的基本排放
 - Flow property / unit: 质量 / kg
 - Amount rule: 分配给纳入生产的监测或计算规程结果
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 铸造电工钢产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -189,13 +201,15 @@ sync_with: pcr.en-US.md
 
 记录进入再加热、轧制、除鳞和表面准备的成分受控基材实测质量和身份。
 
+原始记录基准　每 kg 已准备热轧带产出。
+
 - Selected flow: 电工钢板坯、直接铸带或已声明热轧带基材
 - Flow property / unit: 质量 / kg
 - Amount rule: 扣除未进入本过程材料后的实测装料质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 路线特定（`route_specific`）
-- Normalization basis: 每 kg 已准备热轧带产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`; `mehdi-et-al-2024`
@@ -204,13 +218,15 @@ sync_with: pcr.en-US.md
 
 记录声明过程边界内使用的计量再加热燃料、电力、冷却与除鳞水，以及任何酸洗或表面准备化学品。
 
+原始记录基准　每 kg 已准备热轧带产出。
+
 - Selected flow: 已声明燃料、电力、水和表面处理产品
 - Flow property / unit: 能量或质量或体积 / 保留源单位并按有文件依据的因子换算
 - Amount rule: 分配给已准备热轧带产出的计量或发票支持消耗
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 已准备热轧带产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`; `worldsteel-lci-methodology`
@@ -227,13 +243,15 @@ sync_with: pcr.en-US.md
 
 记录转入冷加工或按声明中间交付状态出售的合格热轧带质量。
 
+原始记录基准　每过程输出批次。
+
 - Selected flow: 已准备电工钢热轧带
 - Flow property / unit: 质量 / kg
 - Amount rule: 实测合格转移或销售质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每过程输出批次
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`; `mehdi-et-al-2024`
@@ -244,13 +262,15 @@ sync_with: pcr.en-US.md
 
 分别记录氧化铁皮、切边、废处理残余物和不合格热轧带，包括内部循环和外部处理去向。
 
+原始记录基准　每 kg 已准备热轧带产出。
+
 - Selected flow: 按类型和去向声明的热轧残余物流
 - Flow property / unit: 质量 / kg
 - Amount rule: 按处置方式实测的残余物质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 已准备热轧带产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`
@@ -267,13 +287,15 @@ sync_with: pcr.en-US.md
 
 记录进入各冷减薄和退火路线的已识别热轧带质量，保留炉次、钢卷、取向类别和牌号族关联。
 
+原始记录基准　每 kg 冷加工电工钢产出。
+
 - Selected flow: 已准备电工钢热轧带
 - Flow property / unit: 质量 / kg
 - Amount rule: 实测输入钢卷质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 冷加工电工钢产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `mehdi-et-al-2024`
@@ -282,13 +304,15 @@ sync_with: pcr.en-US.md
 
 记录声明路线实际使用的计量电力、退火和脱碳燃料或气体、冷却水、轧制润滑剂、清洗剂、酸洗剂和退火隔离剂。
 
+原始记录基准　每 kg 冷加工电工钢产出。
+
 - Selected flow: 已声明电力、燃料、工艺气体、水、润滑、清洗和退火产品
 - Flow property / unit: 能量或质量或体积 / 保留源单位并按有文件依据的因子换算
 - Amount rule: 分配给合格产出的计量、批次领用或发票支持用量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 kg 冷加工电工钢产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-fmp-bref-2022`; `mehdi-et-al-2024`; `doe-grid-supply-chain-2022`
@@ -305,13 +329,15 @@ sync_with: pcr.en-US.md
 
 记录已声明冷减薄、脱碳、初次/中间/最终退火和织构形成序列后的合格产出，并将省略步骤明确标记为不适用。
 
+原始记录基准　每过程输出批次。
+
 - Selected flow: 处于已声明交付状态的冷轧或退火电工钢
 - Flow property / unit: 质量 / kg
 - Amount rule: 实测合格产出质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每过程输出批次
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `iec-60404-8-4-2022`; `iec-60404-8-7-2020`; `mehdi-et-al-2024`
@@ -322,13 +348,15 @@ sync_with: pcr.en-US.md
 
 将金属切边和不合格品与废酸洗液、润滑剂、污泥及其他处理残余物分开记录，包括回收或处置去向。
 
+原始记录基准　每 kg 冷加工电工钢产出。
+
 - Selected flow: 按类型和去向声明的冷加工残余物
 - Flow property / unit: 质量或体积 / 源单位
 - Amount rule: 按处置方式实测的残余物数量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 冷加工电工钢产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-fmp-bref-2022`
@@ -339,13 +367,15 @@ sync_with: pcr.en-US.md
 
 按物质和环境介质记录受监测或按规程计算的炉窑、酸处理、涂层准备、废水及其他直接排放。
 
+原始记录基准　每 kg 冷加工电工钢产出。
+
 - Selected flow: 按物质和环境介质声明的基本排放
 - Flow property / unit: 质量 / kg
 - Amount rule: 分配给纳入生产的监测或计算规程结果
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 冷加工电工钢产出
-- Basis kind: 过程输出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-fmp-bref-2022`; `worldsteel-lci-methodology`
@@ -365,7 +395,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 实测输入卷、带或片质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 可销售参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -380,7 +410,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 分配给可销售产品的计量或批次领用数量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 可销售参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -398,12 +428,14 @@ sync_with: pcr.en-US.md
 
 记录经必需磁性、几何、涂层和表面质量验收后的声明工厂门可销售净质量。
 
+产出计量　从实测可销售产出归一化后的固定参考量 1 kg。
+
 - Selected flow: 硅电工钢平轧产品 `8863bbb7-7bc4-4ff1-ab21-4a01addf2ad4`
 - Flow property / unit: 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 从实测可销售产出归一化后的固定参考量 1 kg
+- Amount rule: 1 kg
 - Value mode: 固定值（`fixed_value`）
 - Specificity: 不适用（`not_applicable`）
-- Normalization basis: 1 kg 可销售参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 身份引用（`identity_reference`）
 - Sources: `worldsteel-lci-methodology`; `iec-60404-8-4-2022`; `iec-60404-8-7-2020`
@@ -419,7 +451,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按处置方式实测的残余物质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 kg 可销售参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 收集记录（`collected_record`）
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -436,7 +468,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 分配给可销售产出的监测或计算规程结果
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 kg 可销售参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据收集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -451,16 +483,16 @@ sync_with: pcr.en-US.md
 | `alloc_residual_multioutput` | 不可分割的剩余多输出操作 | 若细分和有依据的系统扩展不可行，选择反映因果生产过程的物理关系；否则采用另一种有依据的关系，并披露方法、因子、受影响流和敏感性。 | `iso-20915-2018` |
 | `alloc_scrap_transparency` | 内部、消费前和消费后钢铁废料 | 区分内部返回料与外购消费前和消费后废料。将任何寿命终止回收负担或抵扣与从摇篮到大门结果分开报告，并防止与下游模型重复计算。 | `worldsteel-lci-methodology`; `iso-20915-2018` |
 
-## 8. 前景数据收集、计算与质量规则
+## 8. 前景数据采集、计算与质量规则
 
-### 数据收集规程
+### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steelmaking_casting_records` | `steelmaking_and_casting` | 全部输入、输出、残余物和直接排放行 | 地磅、批次/炉次、仪表、实验室、排放监测和去向记录 | heat_id; route; charge and alloy quantities; utility meter values; cast output; composition; residue type/mass/destination; emission substance/value/method | 将生产、采购、仪表、实验室和环境记录协调至炉次/铸造生产活动 | 源单位，归一化至 kg 参考产品 | 每炉/批或连续仪表；每月协调 | 代表性报告年；短于一年但至少六个月的时段须说明理由 | 全部纳入的炼钢、铸造、辅助、回收和处理单元 | 按路线和牌号族求和，协调质量，再除以向下游关联的合格可销售质量 | 校准仪器；发票；实验室证书；仪表覆盖；环境计算规程；协调签署 |
-| `cp_hot_rolling_records` | `hot_rolling_and_surface_preparation` | 基材、操作输入、已准备热轧带和残余物 | 钢卷/板坯跟踪、炉窑和公用工程仪表、化学品领用、水、地磅和废物记录 | heat_id; slab_id; input_mass; fuel; electricity; water; chemical; hot_band_mass; scale; trim; reject; residue_destination | 贯通再加热、轧制、除鳞、酸洗和转移关联板坯/热轧带标识 | 源单位，归一化至 kg 已准备热轧带和参考产品 | 每卷/生产活动；每月协调 | 代表性报告年；更短时段须说明理由 | 全部纳入的热轧和表面准备线 | 按路线汇总匹配输入/输出并除以合格产出质量 | 校准秤/仪表；钢卷谱系；物料平衡；废物转移记录 |
-| `cp_cold_processing_records` | `cold_rolling_and_annealing` | 基材、操作输入、冷加工产出、残余物和排放 | 钢卷谱系、轧制/退火日志、公用工程仪表、工艺气体和化学品领用、质量测试及环境记录 | coil_id; orientation_class; grade; input/output_mass; pass_sequence; anneal/decarburize route; electricity; fuel; gas; water; lubricant; chemical; residue; emission | 将每次冷减薄和热处理生产活动关联至合格产品及受监测排放 | 源单位，归一化至 kg 冷加工产出和参考产品 | 每卷/生产活动；连续仪表每月协调 | 代表性报告年；路线特定生产活动应覆盖正常运行 | 全部纳入的冷轧机、退火/脱碳、清洗和处理单元 | 在任何加权组合前按 GOES/NOES、交付状态和实质不同路线分别汇总 | 钢卷可追溯性；校准仪表；实验室/磁性测试记录；处理记录；物料平衡 |
-| `cp_finishing_dispatch_records` | `electrical_steel_finishing` | 精整基材、涂层/磁畴细化/包装输入、参考产品、残余物和排放 | 卷/片跟踪、涂层和炉窑记录、磁畴细化日志、质量证书、秤、仪表、包装和废物记录 | coil_id; grade/specification; thickness; width; orientation_class; supply_condition; coating_type/mass; domain_refined; magnetic_test_basis/result; input_mass; saleable_mass; utility/consumable; reject/residue/destination | 将最终操作和验收测试与声明门口发票所示可销售质量协调 | 源单位，归一化至 kg 可销售参考产品 | 每卷/批；每月协调 | 代表性报告年及全部声明产品族 | 全部纳入的最终退火、涂层、磁畴细化、检验、分条、包装和发运操作 | 按限定产品族汇总验收可销售质量和关联负担；仅对相容产品族按产量加权 | 校准秤/仪表；涂层和磁性测试证书；批次谱系；发票和发运协调 |
+| `cp_steelmaking_casting_records` | `steelmaking_and_casting` | 全部输入、输出、残余物和直接排放行 | 地磅、批次/炉次、仪表、实验室、排放监测和去向记录 | heat_id; route; charge and alloy quantities; utility meter values; cast output; composition; residue type/mass/destination; emission substance/value/method | 将生产、采购、仪表、实验室和环境记录协调至炉次/铸造生产活动。按路线和牌号族求和，协调质量，再除以向下游关联的合格可销售质量 | 源单位，归一化至 kg 参考产品 | 每炉/批或连续仪表；每月协调 | 代表性报告年；短于一年但至少六个月的时段须说明理由 | 全部纳入的炼钢、铸造、辅助、回收和处理单元 | 每 1 kg 参考流 | 校准仪器；发票；实验室证书；仪表覆盖；环境计算规程；协调签署 |
+| `cp_hot_rolling_records` | `hot_rolling_and_surface_preparation` | 基材、操作输入、已准备热轧带和残余物 | 钢卷/板坯跟踪、炉窑和公用工程仪表、化学品领用、水、地磅和废物记录 | heat_id; slab_id; input_mass; fuel; electricity; water; chemical; hot_band_mass; scale; trim; reject; residue_destination | 贯通再加热、轧制、除鳞、酸洗和转移关联板坯/热轧带标识。按路线汇总匹配输入/输出并除以合格产出质量 | 源单位，归一化至 kg 已准备热轧带和参考产品 | 每卷/生产活动；每月协调 | 代表性报告年；更短时段须说明理由 | 全部纳入的热轧和表面准备线 | 每 1 kg 参考流 | 校准秤/仪表；钢卷谱系；物料平衡；废物转移记录 |
+| `cp_cold_processing_records` | `cold_rolling_and_annealing` | 基材、操作输入、冷加工产出、残余物和排放 | 钢卷谱系、轧制/退火日志、公用工程仪表、工艺气体和化学品领用、质量测试及环境记录 | coil_id; orientation_class; grade; input/output_mass; pass_sequence; anneal/decarburize route; electricity; fuel; gas; water; lubricant; chemical; residue; emission | 将每次冷减薄和热处理生产活动关联至合格产品及受监测排放。在任何加权组合前按 GOES/NOES、交付状态和实质不同路线分别汇总 | 源单位，归一化至 kg 冷加工产出和参考产品 | 每卷/生产活动；连续仪表每月协调 | 代表性报告年；路线特定生产活动应覆盖正常运行 | 全部纳入的冷轧机、退火/脱碳、清洗和处理单元 | 每 1 kg 参考流 | 钢卷可追溯性；校准仪表；实验室/磁性测试记录；处理记录；物料平衡 |
+| `cp_finishing_dispatch_records` | `electrical_steel_finishing` | 精整基材、涂层/磁畴细化/包装输入、参考产品、残余物和排放 | 卷/片跟踪、涂层和炉窑记录、磁畴细化日志、质量证书、秤、仪表、包装和废物记录 | coil_id; grade/specification; thickness; width; orientation_class; supply_condition; coating_type/mass; domain_refined; magnetic_test_basis/result; input_mass; saleable_mass; utility/consumable; reject/residue/destination | 将最终操作和验收测试与声明门口发票所示可销售质量协调。按限定产品族汇总验收可销售质量和关联负担；仅对相容产品族按产量加权 | 源单位，归一化至 kg 可销售参考产品 | 每卷/批；每月协调 | 代表性报告年及全部声明产品族 | 全部纳入的最终退火、涂层、磁畴细化、检验、分条、包装和发运操作 | 每 1 kg 参考流 | 校准秤/仪表；涂层和磁性测试证书；批次谱系；发票和发运协调 |
 
 ### 计算规则
 
@@ -470,6 +502,7 @@ sync_with: pcr.en-US.md
 | `calc_production_weighted_mix` | 多路线、多场址或多牌号族数据集 | 组合数量 = sum(amount_i × saleable_mass_i) / sum(saleable_mass_i)；保留每个组成及权重 | 路线/场址/产品族结果和可销售净质量 | 披露覆盖度的产量加权结果 | `worldsteel-lci-methodology` |
 | `calc_process_mass_balance` | 每个前景过程和关联链 | 协调已识别质量输入 = 产品 + 共产品 + 废物 + 排放输出 + 有文件依据的库存变化；调查而非强制闭合物料差异 | 实测材料输入/输出、排放和期初/期末库存 | 过程物料平衡说明和未解决差异 | `worldsteel-lci-methodology` |
 | `calc_coating_mass` | 涂层产品 | 整体涂层质量应实测，或根据经核实的涂覆面积和单位面积涂层质量计算；结果应采用与参考产品质量相同的约定 | 涂覆面积；单位面积涂层质量或直接质量测量；可销售产品质量 | 涂层质量和涂层质量分数 | `iec-60404-8-4-2022`; `iec-60404-8-7-2020` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

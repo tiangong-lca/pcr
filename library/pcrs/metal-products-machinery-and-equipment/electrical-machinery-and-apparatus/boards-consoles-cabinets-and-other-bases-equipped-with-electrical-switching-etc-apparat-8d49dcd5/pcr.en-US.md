@@ -33,11 +33,11 @@ The data package must describe the actual configuration. A bare enclosure, one s
 | How much | The mass corresponding to one declared delivered assembly, reported through a 1 kg reference amount. |
 | How well | The declared rated voltage and current, short-circuit capability, protection/control configuration, IP rating, cooling method and application. |
 | How long or cycle | One declared reference service life and operating scenario; no category-wide lifetime or load profile is assumed. |
-| reference_flow_link | The functional unit is linked to the total net kg of the complete assembly; the data package must state kg per delivered assembly and scale the 1 kg reference result to the declared unit. |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Boards, consoles, cabinets and other bases, equipped with electrical switching etc. apparatus, for electric control or the distribution of electricity, for a voltage not exceeding 1000 V `961bc3fa-a52f-47fe-afc0-0abac92f5fd1` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The data package must describe the actual configuration. A bare enclosure, one s
 | Required qualifiers | model and application; AC or DC; rated voltage; rated assembly current and relevant circuit currents; declared short-circuit withstand, making or breaking ratings; indoor or outdoor use; enclosure construction and material masses; busbar material and mass; installed switching, protection, control, metering and communication configuration; IP rating; cooling method and auxiliary power; net assembly mass; delivery accessories and packaging boundary; reference service life; operating/load profile when use is modelled; production geography, technology and period; applicable verification or factory-test basis |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, test documentation or an equivalent field. Missing qualifiers make the reference flow definition incomplete.
+
+Product and gate — The functional unit is linked to the total net kg of the complete assembly; the data package must state kg per delivered assembly and scale the 1 kg reference result to the declared unit.
 
 ## 4. Measurement and Unit Rules
 
@@ -100,13 +102,15 @@ The foreground manufacturing boundary begins when purchased materials, fabricate
 
 Record sheet or structural metal, copper or aluminium conductor stock, coatings, chemicals and other inputs actually consumed by site-controlled fabrication.
 
+Source basis — per kg accepted fabricated parts.
+
 - Selected flow: Route-specific fabrication materials and treatment inputs
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted input mass from purchasing, stores and batch records, by material and grade
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fabricated parts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
 - Sources: `pep-psr-0005-ed3-1`
@@ -115,13 +119,15 @@ Record sheet or structural metal, copper or aluminium conductor stock, coatings,
 
 Record metered electricity and fuels for cutting, punching, bending, joining, busbar processing and finishing.
 
+Source basis — per kg accepted fabricated parts.
+
 - Selected flow: Site-specific electricity and fuel inputs
 - Flow property / unit: Energy / kWh or fuel-specific unit
 - Amount rule: Metered use allocated to the declared production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fabricated parts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_energy`
 - Sources: `pep-psr-0005-ed3-1`
@@ -138,13 +144,15 @@ Record metered electricity and fuels for cutting, punching, bending, joining, bu
 
 Record accepted parts transferred to assembly; keep enclosure steel or aluminium and copper or aluminium busbar masses separately identifiable.
 
+Source basis — per fabrication batch.
+
 - Selected flow: Fabricated enclosure, base and busbar subassembly
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per fabrication batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
 - Sources: `iec-61439-1-2020`
@@ -155,13 +163,15 @@ Record accepted parts transferred to assembly; keep enclosure steel or aluminium
 
 Record metal scrap, spent treatment materials and other process waste by material and actual destination.
 
+Source basis — per kg accepted fabricated parts.
+
 - Selected flow: Route-specific fabrication waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste by type and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fabricated parts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_waste`
 - Sources: `pep-psr-0005-ed3-1`
@@ -172,13 +182,15 @@ Record metal scrap, spent treatment materials and other process waste by materia
 
 When site-controlled finishing produces direct releases, record measured or mass-balance-derived air and water emissions individually; do not represent treatment waste as an elementary flow.
 
+Source basis — per kg accepted fabricated parts.
+
 - Selected flow: Substance-specific direct air or water release
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or documented material balance for the declared fabrication batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fabricated parts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_releases`
 - Sources: `pep-psr-0005-ed3-1`
@@ -193,13 +205,15 @@ When site-controlled finishing produces direct releases, record measured or mass
 
 Record the mass and quantity of the enclosure/base, busbars, switching and protection devices, control and metering electronics, communication devices, internal wires and connectors, insulation, auxiliaries, active-cooling equipment, fasteners and mandatory accessories by part and material.
 
+Source basis — per kg complete tested assembly.
+
 - Selected flow: Configuration-specific installed components and materials
 - Flow property / unit: Mass / kg
 - Amount rule: Net installed mass reconciled from the as-built bill of materials, part weights and measured assembly mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg complete tested assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
 - Sources: `pep-psr-0005-ed3-1`; `abb-enviline-ess750-epd-2023`
@@ -208,13 +222,15 @@ Record the mass and quantity of the enclosure/base, busbars, switching and prote
 
 Record electricity and other energy for assembly, wiring, programming, inspection, testing and rework.
 
+Source basis — per kg complete tested assembly.
+
 - Selected flow: Site-specific assembly and test energy
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or invoice-reconciled energy allocated to the declared model and production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg complete tested assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
 - Sources: `pep-psr-0005-ed3-1`
@@ -231,13 +247,15 @@ Record electricity and other energy for assembly, wiring, programming, inspectio
 
 Record the configured assembly that has passed the declared factory inspection and verification basis.
 
+Source basis — per completed assembly.
+
 - Selected flow: Complete factory-tested low-voltage equipped assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net assembly mass excluding delivery packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per completed assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_test`
 - Sources: `iec-61439-1-2020`; `iec-61439-2-2020`
@@ -248,13 +266,15 @@ Record the configured assembly that has passed the declared factory inspection a
 
 Record rejected components, wire and busbar offcuts, damaged electronics, consumables and incoming packaging waste without netting recycling credits from the input inventory.
 
+Source basis — per kg complete tested assembly.
+
 - Selected flow: Configuration-specific assembly and test waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste by type, cause and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg complete tested assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_waste`
 - Sources: `pep-psr-0005-ed3-1`
@@ -271,13 +291,15 @@ Record rejected components, wire and busbar offcuts, damaged electronics, consum
 
 Transfer the net tested assembly without changing its mass or configuration.
 
+Source basis — per delivered assembly.
+
 - Selected flow: Complete factory-tested low-voltage equipped assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Equal to the accepted output of `assembly_testing`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per delivered assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_reconciliation`
 - Sources:
@@ -286,13 +308,15 @@ Transfer the net tested assembly without changing its mass or configuration.
 
 Record wood, cardboard, paper, plastics, pallets, corrosion protection, restraints and separately delivered mandatory accessories by material and mass.
 
+Source basis — per delivered assembly.
+
 - Selected flow: Delivery packaging and separately delivered mandatory accessories
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by packaging material and accessory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per delivered assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `pep-psr-0005-ed3-1`; `abb-enviline-ess750-epd-2023`
@@ -309,12 +333,14 @@ Record wood, cardboard, paper, plastics, pallets, corrosion protection, restrain
 
 Output the complete assembly at the declared gate. Packaging mass is linked but excluded from the 1 kg net-product reference amount.
 
+Output measurement — 1 kg net complete assembly; state kg and packaging kg per delivered assembly.
+
 - Selected flow: Boards, consoles, cabinets and other bases, equipped with electrical switching etc. apparatus, for electric control or the distribution of electricity, for a voltage not exceeding 1000 V `961bc3fa-a52f-47fe-afc0-0abac92f5fd1`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net complete assembly; state kg and packaging kg per delivered assembly
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product at dispatch gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_reconciliation`
@@ -339,7 +365,7 @@ When a use-stage result is requested, record losses of conductors and installed 
 - Amount rule: Calculated from declared loss measurements or technical calculations, auxiliary/cooling power, operating profile, service life and replacement records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared assembly over declared reference service life
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_scenario`
@@ -372,17 +398,17 @@ When a use-stage result is requested, record losses of conductors and installed 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_materials` | `fabrication_finishing` | fabrication materials and accepted parts | fabrication BOM and purchasing/stores record | model; part number; supplier; material/grade; quantity; unit mass; input mass; accepted-part mass; enclosure mass; busbar mass; recycled-content claim | Reconcile controlled fabrication BOM, drawings, scales and supplier declarations to the accepted batch. | kg, item | each model/revision and representative fabrication batch | declared production period | each reporting site and outsourced fabricator | Sum input and accepted mass by material and grade; keep enclosure and busbar materials separate. | approved fabrication BOM; weighing record; supplier declaration |
-| `cp_assembly_bom` | `assembly_testing` | installed BOM | as-built BOM and component record | model; part number; supplier; function; material; quantity; unit mass; installed mass; enclosure mass; busbar mass; device/electronics mass | Reconcile controlled BOM, drawings, part weights and scale records to the as-built unit. | kg, item | each model/revision and representative production lot | declared production period | each reporting assembly site | Sum installed mass by material and functional group; keep enclosure, busbars, devices, electronics, wires, cooling and accessories separate. | approved BOM revision; weighing record; supplier declaration |
-| `cp_fabrication_energy` | `fabrication_finishing` | fabrication energy | meter, submeter, equipment log or invoice | meter boundary; start/end reading; energy carrier; fabrication activity; operating time; model; lot; accepted output mass; allocation driver | Prefer process submetering; reconcile with site invoices and fabrication records. | kWh or carrier-specific unit | each lot or no less frequently than the available meter/invoice period | representative declared fabrication period | each reporting fabrication site | Subtract unrelated loads and allocate remaining use to accepted fabricated-part output with the rule in section 7. | meter calibration/status; invoice reconciliation; production log |
-| `cp_assembly_energy` | `assembly_testing` | assembly and testing energy | meter, submeter, equipment log or invoice | meter boundary; start/end reading; energy carrier; assembly/test activity; operating time; model; lot; tested output mass; allocation driver | Prefer process submetering; reconcile with site invoices and assembly/test records. | kWh or carrier-specific unit | each lot or no less frequently than the available meter/invoice period | representative declared assembly period | each reporting assembly site | Subtract unrelated loads and allocate remaining use to complete tested output with the rule in section 7. | meter calibration/status; invoice reconciliation; production log |
-| `cp_fabrication_waste` | `fabrication_finishing` | fabrication waste | scale ticket and waste transfer record | fabrication activity; material; hazard class; gross/tare/net mass; destination; treatment; date; lot | Reconcile fabrication waste logs with transporter or treatment records. | kg | each shipment and fabrication period | same period as fabrication inventory | each reporting fabrication site | Sum by material and actual treatment destination; do not net against inputs. | scale ticket; transfer note; treatment evidence |
-| `cp_assembly_waste` | `assembly_testing` | assembly and testing waste | scale ticket and waste transfer record | assembly/test activity; material; hazard class; gross/tare/net mass; destination; treatment; date; lot | Reconcile assembly/test waste logs with transporter or treatment records. | kg | each shipment and assembly period | same period as assembly inventory | each reporting assembly site | Sum by material and actual treatment destination; do not net against inputs. | scale ticket; transfer note; treatment evidence |
-| `cp_direct_releases` | `fabrication_finishing` | direct air and water releases | stack/wastewater measurement or material-balance record | substance; compartment; measurement boundary; concentration; volume or mass; batch; method; date | Use site measurement where available; otherwise use a documented input-output material balance without converting waste transfers into emissions. | kg | each monitored period or fabrication batch | same period as fabrication inventory | each reporting finishing site | Sum each substance and compartment separately and normalize to accepted fabricated-part output. | laboratory or meter record; calculation and balance closure |
-| `cp_configuration_test` | `assembly_testing` | ratings, configuration and tested assembly | approved design, nameplate and test record | model; serial/lot; AC/DC; rated voltage/current; circuit ratings; short-circuit ratings; IP; enclosure/busbar materials; protection/control list; cooling; auxiliary power; dimensions; net mass; test basis/result | Extract from controlled engineering and factory-test records and reconcile to the shipped configuration. | declared engineering units and kg | each model/revision and tested lot | current declared model and production period | each reporting site | Do not average unlike configurations unless the product mix and weighting are reported. | approved drawing; nameplate; design verification; routine/factory test record |
-| `cp_packaging` | `packaging_dispatch` | delivery packaging and accessories | packing specification and weighing record | packaging material; quantity; mass; reusable status; accessory identity/mass; destination | Weigh or calculate from controlled packing specifications and verify against shipments. | kg per assembly | each packing design/revision and representative shipment | declared shipping period | each dispatch site | Sum by packaging material; keep packaging and separately delivered accessories distinct from net product mass. | packing list; scale record; packaging specification |
-| `cp_mass_reconciliation` | `packaging_dispatch` | mass balance and reference output | BOM, scale and transfer record | installed material mass; net tested mass; accessory mass; packaging mass; rework/reject mass; delivered mass | Reconcile as-built BOM and process transfers to calibrated scale records. | kg | each model/revision and representative lot | same period as BOM and production data | each reporting site | Explain all residual differences; do not force an unexplained residual into an unspecified material. | signed reconciliation; calibration evidence; variance investigation |
-| `cp_use_scenario` | `use_operation` | use losses, auxiliaries, cooling, life and replacements | type/routine test, engineering calculation, operating profile and maintenance record | load points; current; voltage; power loss; auxiliary/cooling power; hours by load; ambient condition; service life; maintenance; replacement type/count; grid geography | Use applicable-standard measurement, laboratory report, engineering calculation or manufacturer data and document the chosen scenario. | W, kWh, h, year, item, kg | each declared use scenario and model revision | declared service life | declared application and geography | Integrate losses and auxiliary/cooling demand over declared hours; keep replacement inventory explicit. | test/calculation report; scenario justification; maintenance plan |
+| `cp_fabrication_materials` | `fabrication_finishing` | fabrication materials and accepted parts | fabrication BOM and purchasing/stores record | model; part number; supplier; material/grade; quantity; unit mass; input mass; accepted-part mass; enclosure mass; busbar mass; recycled-content claim | Reconcile controlled fabrication BOM, drawings, scales and supplier declarations to the accepted batch. Sum input and accepted mass by material and grade; keep enclosure and busbar materials separate. | kg, item | each model/revision and representative fabrication batch | declared production period | each reporting site and outsourced fabricator | per 1 kg reference flow | approved fabrication BOM; weighing record; supplier declaration |
+| `cp_assembly_bom` | `assembly_testing` | installed BOM | as-built BOM and component record | model; part number; supplier; function; material; quantity; unit mass; installed mass; enclosure mass; busbar mass; device/electronics mass | Reconcile controlled BOM, drawings, part weights and scale records to the as-built unit. Sum installed mass by material and functional group; keep enclosure, busbars, devices, electronics, wires, cooling and accessories separate. | kg, item | each model/revision and representative production lot | declared production period | each reporting assembly site | per 1 kg reference flow | approved BOM revision; weighing record; supplier declaration |
+| `cp_fabrication_energy` | `fabrication_finishing` | fabrication energy | meter, submeter, equipment log or invoice | meter boundary; start/end reading; energy carrier; fabrication activity; operating time; model; lot; accepted output mass; allocation driver | Prefer process submetering; reconcile with site invoices and fabrication records. Subtract unrelated loads and allocate remaining use to accepted fabricated-part output with the rule in section 7. | kWh or carrier-specific unit | each lot or no less frequently than the available meter/invoice period | representative declared fabrication period | each reporting fabrication site | per 1 kg reference flow | meter calibration/status; invoice reconciliation; production log |
+| `cp_assembly_energy` | `assembly_testing` | assembly and testing energy | meter, submeter, equipment log or invoice | meter boundary; start/end reading; energy carrier; assembly/test activity; operating time; model; lot; tested output mass; allocation driver | Prefer process submetering; reconcile with site invoices and assembly/test records. Subtract unrelated loads and allocate remaining use to complete tested output with the rule in section 7. | kWh or carrier-specific unit | each lot or no less frequently than the available meter/invoice period | representative declared assembly period | each reporting assembly site | per 1 kg reference flow | meter calibration/status; invoice reconciliation; production log |
+| `cp_fabrication_waste` | `fabrication_finishing` | fabrication waste | scale ticket and waste transfer record | fabrication activity; material; hazard class; gross/tare/net mass; destination; treatment; date; lot | Reconcile fabrication waste logs with transporter or treatment records. Sum by material and actual treatment destination; do not net against inputs. | kg | each shipment and fabrication period | same period as fabrication inventory | each reporting fabrication site | per 1 kg reference flow | scale ticket; transfer note; treatment evidence |
+| `cp_assembly_waste` | `assembly_testing` | assembly and testing waste | scale ticket and waste transfer record | assembly/test activity; material; hazard class; gross/tare/net mass; destination; treatment; date; lot | Reconcile assembly/test waste logs with transporter or treatment records. Sum by material and actual treatment destination; do not net against inputs. | kg | each shipment and assembly period | same period as assembly inventory | each reporting assembly site | per 1 kg reference flow | scale ticket; transfer note; treatment evidence |
+| `cp_direct_releases` | `fabrication_finishing` | direct air and water releases | stack/wastewater measurement or material-balance record | substance; compartment; measurement boundary; concentration; volume or mass; batch; method; date | Use site measurement where available; otherwise use a documented input-output material balance without converting waste transfers into emissions. Sum each substance and compartment separately and normalize to accepted fabricated-part output. | kg | each monitored period or fabrication batch | same period as fabrication inventory | each reporting finishing site | per 1 kg reference flow | laboratory or meter record; calculation and balance closure |
+| `cp_configuration_test` | `assembly_testing` | ratings, configuration and tested assembly | approved design, nameplate and test record | model; serial/lot; AC/DC; rated voltage/current; circuit ratings; short-circuit ratings; IP; enclosure/busbar materials; protection/control list; cooling; auxiliary power; dimensions; net mass; test basis/result | Extract from controlled engineering and factory-test records and reconcile to the shipped configuration. Do not average unlike configurations unless the product mix and weighting are reported. | declared engineering units and kg | each model/revision and tested lot | current declared model and production period | each reporting site | per 1 kg reference flow | approved drawing; nameplate; design verification; routine/factory test record |
+| `cp_packaging` | `packaging_dispatch` | delivery packaging and accessories | packing specification and weighing record | packaging material; quantity; mass; reusable status; accessory identity/mass; destination | Weigh or calculate from controlled packing specifications and verify against shipments. Sum by packaging material; keep packaging and separately delivered accessories distinct from net product mass. | kg per assembly | each packing design/revision and representative shipment | declared shipping period | each dispatch site | per 1 kg reference flow | packing list; scale record; packaging specification |
+| `cp_mass_reconciliation` | `packaging_dispatch` | mass balance and reference output | BOM, scale and transfer record | installed material mass; net tested mass; accessory mass; packaging mass; rework/reject mass; delivered mass | Reconcile as-built BOM and process transfers to calibrated scale records. Explain all residual differences; do not force an unexplained residual into an unspecified material. | kg | each model/revision and representative lot | same period as BOM and production data | each reporting site | per 1 kg reference flow | signed reconciliation; calibration evidence; variance investigation |
+| `cp_use_scenario` | `use_operation` | use losses, auxiliaries, cooling, life and replacements | type/routine test, engineering calculation, operating profile and maintenance record | load points; current; voltage; power loss; auxiliary/cooling power; hours by load; ambient condition; service life; maintenance; replacement type/count; grid geography | Use applicable-standard measurement, laboratory report, engineering calculation or manufacturer data and document the chosen scenario. Integrate losses and auxiliary/cooling demand over declared hours; keep replacement inventory explicit. | W, kWh, h, year, item, kg | each declared use scenario and model revision | declared service life | declared application and geography | per 1 kg reference flow | test/calculation report; scenario justification; maintenance plan |
 
 ### Calculation Rules
 
@@ -393,6 +419,7 @@ When a use-stage result is requested, record losses of conductors and installed 
 | `calc_factory_energy_intensity` | fabrication and assembly/testing | allocated process energy per kg = process energy assigned to the declared model or lot ÷ accepted kg output | energy record; production record; allocation driver | kWh per kg process output | `pep-psr-0005-ed3-1` |
 | `calc_waste_intensity` | production waste | waste per kg = waste mass attributed to the declared process/model ÷ accepted kg process output | waste records; accepted output mass | kg waste per kg output by type and destination |  |
 | `calc_use_energy` | optional use stage | use energy = sum over declared load states of measured or calculated assembly loss × hours + auxiliary/control power × hours + active-cooling power × hours; add explicit replacement inventories | loss data; auxiliary/cooling demand; load/time profile; life; replacements | kWh and replacement inventory per declared assembly life | `pep-psr-0005-ed3-1` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

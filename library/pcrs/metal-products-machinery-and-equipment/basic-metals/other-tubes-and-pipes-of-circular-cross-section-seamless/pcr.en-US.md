@@ -33,11 +33,13 @@ Welded or open-seam pipe, cast pipe, non-circular tube or hollow profile, non-fe
 | How much | 1,000 kg net mass of conforming product |
 | How well | Meets the declared steel grade, outside diameter, wall thickness, length, dimensional tolerance, heat-treatment state, surface condition, and applicable customer specification |
 | How long or cycle | One production batch or campaign ending at the factory gate; no use-stage service life is represented |
-| reference_flow_link | The net weighed conforming output after all included hot forming and declared conditional finishing, excluding packaging mass |
+| reference_flow_link | `reference_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Other tubes and pipes, of circular cross-section, seamless; UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,8 @@ Welded or open-seam pipe, cast pipe, non-circular tube or hollow profile, non-fe
 | Required qualifiers | steel grade and alloy family; billet, bloom, or round-bar input form; outside diameter; wall thickness; product length; hot-finished or cold-finished state; piercing and rolling technology; heat-treatment state; surface condition; furnace fuel; production site and geography; production period; allocation treatment; excluded coating and packaging confirmation |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The net weighed conforming output after all included hot forming and declared conditional finishing, excluding packaging mass
 
 ## 4. Measurement and Unit Rules
 
@@ -94,13 +98,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Received grade-specific billet, bloom, or round bar crosses the foreground boundary before reheating and piercing.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: Steel billet or bloom; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured received net mass allocated to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_material_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -109,13 +115,15 @@ Received grade-specific billet, bloom, or round bar crosses the foreground bound
 
 Electricity powers the piercing, rolling, sizing, pumps, fans, handling, and cooling equipment assigned to hot forming.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hot_electricity`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -124,13 +132,15 @@ Electricity powers the piercing, rolling, sizing, pumps, fans, handling, and coo
 
 Natural gas is recorded only when it crosses the boundary as fuel for input heating or in-line reheating.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered consumed volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_fuels`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -139,13 +149,15 @@ Natural gas is recorded only when it crosses the boundary as fuel for input heat
 
 Heavy fuel oil is recorded only for an oil-fired input-heating or reheating furnace; it is not combined with natural gas.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: heavy fuel oil `9490cf0e-a790-44a1-9c2f-3793bbdb452d`
 - Flow property / unit: Mass / kg
 - Amount rule: tank-balance or invoice mass consumed by the assigned furnace
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_fuels`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -154,13 +166,15 @@ Heavy fuel oil is recorded only for an oil-fired input-heating or reheating furn
 
 Supplied process water used for scale removal, equipment cooling, or direct-contact cooling is recorded as one concrete water product crossing the mill boundary; internal recirculation is not counted again.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered make-up water entering the assigned hot-forming water circuits
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_water`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -169,13 +183,15 @@ Supplied process water used for scale removal, equipment cooling, or direct-cont
 
 Hot rolling oil consumed by the rolling or mandrel-lubrication system is recorded net of recovered oil returned to the same system.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: Hot rolling oil `b6d54639-2da8-49b3-89d2-e14324bb14c8`
 - Flow property / unit: Mass / kg
 - Amount rule: issued mass minus unused returned mass during the batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hot_oil`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -192,13 +208,19 @@ Hot rolling oil consumed by the rolling or mandrel-lubrication system is recorde
 
 The weighed hot-finished circular seamless steel tube is the process output, sold directly or transferred to declared heat treatment or cold finishing.
 
+Source basis — per hot-forming production batch.
+
+Measurement basis — measured conforming net output mass.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Other tubes and pipes, of circular cross-section, seamless; UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: measured conforming net output mass
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per hot-forming production batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_material_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -209,13 +231,15 @@ The weighed hot-finished circular seamless steel tube is the process output, sol
 
 Oxide scale physically removed from the heated and rolled steel and recovered from dry collection or the water circuit is recorded by mass.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry or as-received mass with moisture and oil content declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_wastes`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -224,13 +248,15 @@ Oxide scale physically removed from the heated and rolled steel and recovered fr
 
 Crop ends, cuttings, pierced rejects, and rejected hot-formed tube sections leaving the foreground as steel scrap are recorded separately from mill scale.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed scrap mass assigned to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_wastes`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -241,13 +267,15 @@ Crop ends, cuttings, pierced rejects, and rejected hot-formed tube sections leav
 
 Fossil carbon dioxide released by the hot-forming furnaces is recorded as a direct foreground emission; upstream electricity emissions are excluded from this row.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-measured mass or calculated mass from collected fuel carbon content and oxidation records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hot_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -256,13 +284,15 @@ Fossil carbon dioxide released by the hot-forming furnaces is recorded as a dire
 
 Nitrogen oxides from input-heating and reheating furnace stacks are recorded at the monitored site compartment; the generic PCR uses unspecified air.
 
+Source basis — per 1,000 kg hot-finished conforming tube output.
+
 - Selected flow: Nitrogen oxides `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - Flow property / unit: Mass / kg
 - Amount rule: monitored or permit-method mass assigned to the batch from measured concentration and dry-gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hot-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hot_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -277,13 +307,15 @@ Nitrogen oxides from input-heating and reheating furnace stacks are recorded at 
 
 Hot-finished seamless tube crosses into a separately metered normalising, tempering, or other declared heat-treatment process.
 
+Source basis — per 1,000 kg heat-treated conforming tube output.
+
 - Selected flow: Circular-section seamless steel tube before heat treatment; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured input transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg heat-treated conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -292,13 +324,15 @@ Hot-finished seamless tube crosses into a separately metered normalising, temper
 
 Electricity assigned to the heat-treatment furnace auxiliaries, fans, pumps, handling, and controls is recorded separately from hot forming.
 
+Source basis — per 1,000 kg heat-treated conforming tube output.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg heat-treated conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_electricity`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -307,13 +341,15 @@ Electricity assigned to the heat-treatment furnace auxiliaries, fans, pumps, han
 
 Natural gas is recorded only when used by the separate heat-treatment furnace.
 
+Source basis — per 1,000 kg heat-treated conforming tube output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered consumed volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg heat-treated conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_fuels`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -322,13 +358,15 @@ Natural gas is recorded only when used by the separate heat-treatment furnace.
 
 Heavy fuel oil is recorded only when used by the separate heat-treatment furnace and is not combined with natural gas.
 
+Source basis — per 1,000 kg heat-treated conforming tube output.
+
 - Selected flow: heavy fuel oil `9490cf0e-a790-44a1-9c2f-3793bbdb452d`
 - Flow property / unit: Mass / kg
 - Amount rule: tank-balance or invoice mass consumed by the assigned furnace
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg heat-treated conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_fuels`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -345,13 +383,15 @@ Heavy fuel oil is recorded only when used by the separate heat-treatment furnace
 
 The conforming tube leaving the separate thermal cycle is weighed before transfer or sale.
 
+Source basis — per heat-treatment batch.
+
 - Selected flow: Other tubes and pipes, of circular cross-section, seamless; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming net output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per heat-treatment batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -364,13 +404,15 @@ The conforming tube leaving the separate thermal cycle is weighed before transfe
 
 Fossil carbon dioxide released by the separate heat-treatment furnace is assigned only to that process.
 
+Source basis — per 1,000 kg heat-treated conforming tube output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-measured mass or calculated mass from collected fuel carbon content and oxidation records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg heat-treated conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -379,13 +421,15 @@ Fossil carbon dioxide released by the separate heat-treatment furnace is assigne
 
 Nitrogen oxides released by the separate heat-treatment furnace are assigned from the applicable stack record.
 
+Source basis — per 1,000 kg heat-treated conforming tube output.
+
 - Selected flow: Nitrogen oxides `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - Flow property / unit: Mass / kg
 - Amount rule: monitored or permit-method mass calculated from measured concentration and dry-gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg heat-treated conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -400,13 +444,15 @@ Nitrogen oxides released by the separate heat-treatment furnace are assigned fro
 
 Hot-finished or heat-treated seamless tube crosses into cold drawing or cold pilgering as a measured interprocess input.
 
+Source basis — per 1,000 kg cold-finished conforming tube output.
+
 - Selected flow: Circular-section seamless steel tube before cold finishing; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured input transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cold-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -415,13 +461,15 @@ Hot-finished or heat-treated seamless tube crosses into cold drawing or cold pil
 
 Electricity assigned to cold drawing or pilgering, handling, and auxiliary equipment is separately submetered.
 
+Source basis — per 1,000 kg cold-finished conforming tube output.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cold-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_electricity`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -430,13 +478,15 @@ Electricity assigned to cold drawing or pilgering, handling, and auxiliary equip
 
 Cold rolling oil entering the cold reduction system is recorded net of unused oil returned to storage.
 
+Source basis — per 1,000 kg cold-finished conforming tube output.
+
 - Selected flow: cold rolling oil `a9417245-6f45-4df3-8f04-227ed8a1be58`
 - Flow property / unit: Mass / kg
 - Amount rule: issued mass minus unused returned mass during the batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cold-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_oil`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -453,13 +503,15 @@ Cold rolling oil entering the cold reduction system is recorded net of unused oi
 
 The conforming cold-finished circular seamless steel tube is weighed after the declared reduction and inspection.
 
+Source basis — per cold-finishing batch.
+
 - Selected flow: Other tubes and pipes, of circular cross-section, seamless; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming net output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cold-finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -470,13 +522,15 @@ The conforming cold-finished circular seamless steel tube is weighed after the d
 
 Cold-finishing crop ends, cuttings, and rejected sections leaving the process are recorded as post-industrial steel scrap.
 
+Source basis — per 1,000 kg cold-finished conforming tube output.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed scrap mass assigned to the cold-finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cold-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_wastes`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -485,13 +539,15 @@ Cold-finishing crop ends, cuttings, and rejected sections leaving the process ar
 
 Cold rolling oil removed from service and transferred for treatment or recovery is recorded by waste transfer mass.
 
+Source basis — per 1,000 kg cold-finished conforming tube output.
+
 - Selected flow: Used lubricating oil `55d93375-7f04-4166-b2a2-88ce929051a5`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass removed from the cold-finishing oil circuit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cold-finished conforming tube output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_wastes`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -512,21 +568,21 @@ Cold rolling oil removed from service and transferred for treatment or recovery 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_hot_material_mass` | `hot_tube_forming` | billet input and hot tube output | scale and production record | batch_id; grade; input_form; input_mass_kg; output_mass_kg; reject_mass_kg | calibrated receiving and product scales reconciled to batch records | kg | each batch | all batches in reporting period | hot tube line | sum assigned masses and normalize by conforming output | scale calibration; batch reconciliation; reject log |
-| `cp_hot_electricity` | `hot_tube_forming` | alternating-current electricity | submeter | meter_start_kWh; meter_end_kWh; downtime_kWh; batch_output_kg | read dedicated meter or documented engineering submeter | kWh | shift and batch | full reporting period | hot-forming equipment | net kWh multiplied by 3.6 and divided by conforming output | meter calibration; assignment log |
-| `cp_hot_fuels` | `hot_tube_forming` | natural gas or heavy fuel oil | meter, tank, or invoice | fuel_identity; meter_or_mass_start; meter_or_mass_end; reference_conditions; assigned_output_kg | dedicated gas meter or tank mass balance | m3 or kg | shift and delivery | full reporting period | hot-forming furnaces | aggregate each fuel separately and normalize by conforming output | meter calibration; tank reconciliation; invoice |
-| `cp_hot_water` | `hot_tube_forming` | supplied process water | make-up water meter | meter_start; meter_end; unit; temperature; density_if_converted; assigned_output_kg | meter external make-up only and exclude recirculated internal water | m3 or kg | shift | full reporting period | assigned hot-forming water circuits | convert to kg when needed and normalize by conforming output | meter calibration; circuit diagram; conversion record |
-| `cp_hot_oil` | `hot_tube_forming` | hot rolling oil | stores and return record | issued_mass_kg; returned_unused_mass_kg; recovered_internal_mass_kg; batch_output_kg | reconcile issued and returned inventory | kg | batch | full reporting period | hot-forming lubrication system | issued minus unused returned; do not recount internal recovery | stores ledger; return ticket |
-| `cp_hot_wastes` | `hot_tube_forming` | mill scale and steel scrap | scale and waste transfer record | waste_identity; gross_mass_kg; tare_mass_kg; moisture; oil_content; destination; batch_id | weigh each segregated waste stream | kg | container or batch | full reporting period | hot-forming line | net each waste separately and normalize by output | calibrated scale; transfer note; composition sample |
-| `cp_hot_emissions` | `hot_tube_forming` | direct furnace emissions | stack monitoring and fuel record | stack_id; pollutant; concentration; dry_gas_flow; operating_hours; fuel_carbon; fuel_mass_or_volume; oxidation_basis | site monitoring or documented mass-balance calculation | kg | monitoring interval and batch | representative operating period covering reporting period | hot-forming furnaces only | calculate pollutant mass, assign by operating record, and normalize by output | monitor calibration; laboratory report; calculation sheet |
-| `cp_heat_mass` | `separate_heat_treatment` | tube input and output | scale and batch record | batch_id; grade; input_mass_kg; output_mass_kg; reject_mass_kg | calibrated process scales | kg | each heat-treatment batch | all included batches | separate heat-treatment line | reconcile input, output, and rejects; normalize by conforming output | scale calibration; batch record |
-| `cp_heat_electricity` | `separate_heat_treatment` | alternating-current electricity | submeter | meter_start_kWh; meter_end_kWh; batch_output_kg | dedicated meter | kWh | batch | all included batches | heat-treatment line | net kWh multiplied by 3.6 and normalized by output | meter calibration; batch assignment |
-| `cp_heat_fuels` | `separate_heat_treatment` | natural gas or heavy fuel oil | meter, tank, or invoice | fuel_identity; meter_or_mass_start; meter_or_mass_end; reference_conditions; batch_output_kg | dedicated gas meter or tank mass balance | m3 or kg | batch | all included batches | heat-treatment furnace | aggregate each fuel separately and normalize by output | meter calibration; invoice; tank reconciliation |
-| `cp_heat_emissions` | `separate_heat_treatment` | direct furnace emissions | stack monitoring and fuel record | stack_id; pollutant; concentration; dry_gas_flow; operating_hours; fuel_carbon; oxidation_basis | site monitoring or documented mass-balance calculation | kg | monitoring interval and batch | representative operating period | heat-treatment furnace only | calculate pollutant mass and normalize by heat-treated output | monitor calibration; laboratory report; calculation sheet |
-| `cp_cold_mass` | `cold_tube_finishing` | tube input and output | scale and production record | batch_id; grade; input_mass_kg; output_mass_kg; reject_mass_kg | calibrated process scales | kg | each batch | all included batches | cold-finishing line | reconcile input, output, and rejects; normalize by conforming output | scale calibration; production log |
-| `cp_cold_electricity` | `cold_tube_finishing` | alternating-current electricity | submeter | meter_start_kWh; meter_end_kWh; batch_output_kg | dedicated or documented engineering submeter | kWh | shift and batch | all included batches | cold-finishing line | net kWh multiplied by 3.6 and normalized by output | meter calibration; assignment log |
-| `cp_cold_oil` | `cold_tube_finishing` | cold rolling oil | stores and return record | issued_mass_kg; returned_unused_mass_kg; recovered_internal_mass_kg; batch_output_kg | reconcile issued and returned inventory | kg | batch | all included batches | cold-finishing oil system | issued minus unused returned; do not recount internal recovery | stores ledger; return ticket |
-| `cp_cold_wastes` | `cold_tube_finishing` | steel scrap and used lubricating oil | scale and waste transfer record | waste_identity; gross_mass_kg; tare_mass_kg; contamination; destination; batch_id | weigh each segregated waste stream | kg | container or batch | all included batches | cold-finishing line | net each waste separately and normalize by output | calibrated scale; waste transfer note |
+| `cp_hot_material_mass` | `hot_tube_forming` | billet input and hot tube output | scale and production record | batch_id; grade; input_form; input_mass_kg; output_mass_kg; reject_mass_kg | calibrated receiving and product scales reconciled to batch records. sum assigned masses and normalize by conforming output | kg | each batch | all batches in reporting period | hot tube line | per 1000 kg reference flow | scale calibration; batch reconciliation; reject log |
+| `cp_hot_electricity` | `hot_tube_forming` | alternating-current electricity | submeter | meter_start_kWh; meter_end_kWh; downtime_kWh; batch_output_kg | read dedicated meter or documented engineering submeter. net kWh multiplied by 3.6 and divided by conforming output | kWh | shift and batch | full reporting period | hot-forming equipment | per 1000 kg reference flow | meter calibration; assignment log |
+| `cp_hot_fuels` | `hot_tube_forming` | natural gas or heavy fuel oil | meter, tank, or invoice | fuel_identity; meter_or_mass_start; meter_or_mass_end; reference_conditions; assigned_output_kg | dedicated gas meter or tank mass balance. aggregate each fuel separately and normalize by conforming output | m3 or kg | shift and delivery | full reporting period | hot-forming furnaces | per 1000 kg reference flow | meter calibration; tank reconciliation; invoice |
+| `cp_hot_water` | `hot_tube_forming` | supplied process water | make-up water meter | meter_start; meter_end; unit; temperature; density_if_converted; assigned_output_kg | meter external make-up only and exclude recirculated internal water. convert to kg when needed and normalize by conforming output | m3 or kg | shift | full reporting period | assigned hot-forming water circuits | per 1000 kg reference flow | meter calibration; circuit diagram; conversion record |
+| `cp_hot_oil` | `hot_tube_forming` | hot rolling oil | stores and return record | issued_mass_kg; returned_unused_mass_kg; recovered_internal_mass_kg; batch_output_kg | reconcile issued and returned inventory. issued minus unused returned; do not recount internal recovery | kg | batch | full reporting period | hot-forming lubrication system | per 1000 kg reference flow | stores ledger; return ticket |
+| `cp_hot_wastes` | `hot_tube_forming` | mill scale and steel scrap | scale and waste transfer record | waste_identity; gross_mass_kg; tare_mass_kg; moisture; oil_content; destination; batch_id | weigh each segregated waste stream. net each waste separately and normalize by output | kg | container or batch | full reporting period | hot-forming line | per 1000 kg reference flow | calibrated scale; transfer note; composition sample |
+| `cp_hot_emissions` | `hot_tube_forming` | direct furnace emissions | stack monitoring and fuel record | stack_id; pollutant; concentration; dry_gas_flow; operating_hours; fuel_carbon; fuel_mass_or_volume; oxidation_basis | site monitoring or documented mass-balance calculation. calculate pollutant mass, assign by operating record, and normalize by output | kg | monitoring interval and batch | representative operating period covering reporting period | hot-forming furnaces only | per 1000 kg reference flow | monitor calibration; laboratory report; calculation sheet |
+| `cp_heat_mass` | `separate_heat_treatment` | tube input and output | scale and batch record | batch_id; grade; input_mass_kg; output_mass_kg; reject_mass_kg | calibrated process scales. reconcile input, output, and rejects; normalize by conforming output | kg | each heat-treatment batch | all included batches | separate heat-treatment line | per 1000 kg reference flow | scale calibration; batch record |
+| `cp_heat_electricity` | `separate_heat_treatment` | alternating-current electricity | submeter | meter_start_kWh; meter_end_kWh; batch_output_kg | dedicated meter. net kWh multiplied by 3.6 and normalized by output | kWh | batch | all included batches | heat-treatment line | per 1000 kg reference flow | meter calibration; batch assignment |
+| `cp_heat_fuels` | `separate_heat_treatment` | natural gas or heavy fuel oil | meter, tank, or invoice | fuel_identity; meter_or_mass_start; meter_or_mass_end; reference_conditions; batch_output_kg | dedicated gas meter or tank mass balance. aggregate each fuel separately and normalize by output | m3 or kg | batch | all included batches | heat-treatment furnace | per 1000 kg reference flow | meter calibration; invoice; tank reconciliation |
+| `cp_heat_emissions` | `separate_heat_treatment` | direct furnace emissions | stack monitoring and fuel record | stack_id; pollutant; concentration; dry_gas_flow; operating_hours; fuel_carbon; oxidation_basis | site monitoring or documented mass-balance calculation. calculate pollutant mass and normalize by heat-treated output | kg | monitoring interval and batch | representative operating period | heat-treatment furnace only | per 1000 kg reference flow | monitor calibration; laboratory report; calculation sheet |
+| `cp_cold_mass` | `cold_tube_finishing` | tube input and output | scale and production record | batch_id; grade; input_mass_kg; output_mass_kg; reject_mass_kg | calibrated process scales. reconcile input, output, and rejects; normalize by conforming output | kg | each batch | all included batches | cold-finishing line | per 1000 kg reference flow | scale calibration; production log |
+| `cp_cold_electricity` | `cold_tube_finishing` | alternating-current electricity | submeter | meter_start_kWh; meter_end_kWh; batch_output_kg | dedicated or documented engineering submeter. net kWh multiplied by 3.6 and normalized by output | kWh | shift and batch | all included batches | cold-finishing line | per 1000 kg reference flow | meter calibration; assignment log |
+| `cp_cold_oil` | `cold_tube_finishing` | cold rolling oil | stores and return record | issued_mass_kg; returned_unused_mass_kg; recovered_internal_mass_kg; batch_output_kg | reconcile issued and returned inventory. issued minus unused returned; do not recount internal recovery | kg | batch | all included batches | cold-finishing oil system | per 1000 kg reference flow | stores ledger; return ticket |
+| `cp_cold_wastes` | `cold_tube_finishing` | steel scrap and used lubricating oil | scale and waste transfer record | waste_identity; gross_mass_kg; tare_mass_kg; contamination; destination; batch_id | weigh each segregated waste stream. net each waste separately and normalize by output | kg | container or batch | all included batches | cold-finishing line | per 1000 kg reference flow | calibrated scale; waste transfer note |
 
 ### Calculation Rules
 
@@ -536,6 +592,8 @@ Cold rolling oil removed from service and transferred for treatment or recovery 
 | `calc_oil_consumed` | hot and cold rolling oil inputs | Consumed oil mass = issued oil - unused oil returned; oil recirculated within the same process is not a new input | stores issues; unused returns; batch output | kg oil per process output basis |  |
 | `calc_furnace_pollutant_mass` | direct furnace CO2 and nitrogen oxides | Use site-approved fuel carbon balance or concentration × dry-gas-flow × operating-time method; document units, oxygen correction, moisture basis, and process assignment | fuel and stack records | kg pollutant per process output basis | `ec-jrc-fmp-bref-2022` |
 | `calc_process_mass_balance` | each process | Reconcile input tube or billet mass with conforming tube output, segregated steel scrap, mill scale where applicable, and documented inventory change; investigate unexplained imbalance rather than forcing closure | material scale records; waste records; inventory change | documented mass-balance closure |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_product` for hot-finished tubes sold directly. If further processed, use `ht_finished_tube` after separate heat treatment or `cf_finished_tube` after cold finishing according to the last operation. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

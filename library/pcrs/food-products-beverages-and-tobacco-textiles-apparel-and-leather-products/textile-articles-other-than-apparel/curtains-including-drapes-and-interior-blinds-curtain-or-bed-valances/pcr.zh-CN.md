@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净成品，不含运输包装 |
 | How well | 满足已声明的织物成分、尺寸、结构、遮光功能、整理和配件配置等产品规格 |
 | How long or cycle | 一个已完成的工厂门生产批次；使用寿命不属于本从摇篮到工厂门参考 |
-| reference_flow_link | 最终检验放行的合格成品净质量 |
+| reference_flow_link | `final_curtain_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 窗帘（包括悬垂窗帘）及室内窗帘，窗帘挂布及床沿挂布 `e25f1284-93c9-4898-960e-3a91f026451b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品子类型；按质量计的纤维组成；织物结构；成品宽度和垂度；面密度；衬里或涂层状态；不透明度或透光等级；阻燃处理状态；帘头类型；孔眼或五金材料；定制或库存制造；生产地理区域；报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　最终检验放行的合格成品净质量
 
 ## 4. 计量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录声明生产批次发往裁剪的实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -119,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告批次归属于材料裁剪的计量电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity_records`
@@ -137,13 +139,15 @@ sync_with: pcr.en-US.md
 
 裁剪后的聚酯窗帘帘片是从裁剪转入缝制的实测中间产品。其质量在缝制和配件安装前记录。
 
+原始记录基准　每 kg 裁剪帘片输出。
+
 - 选定流：Cut woven polyester curtain panels
 - 流属性/单位：Mass / kg
 - 数量规则：记录转入缝制的合格裁剪帘片实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁剪帘片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
 - 来源：`ilo-garment-supply-chain-2021`
@@ -159,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明去向记录离开裁剪过程的边角料和修边废料实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_records`
@@ -177,13 +181,15 @@ sync_with: pcr.en-US.md
 
 裁剪后的机织聚酯帘片作为 `material_cutting` 的内部产品输出进入缝制。扣除有文件记录的暂扣或退回后，该数量必须等于验收的过程间转移记录。
 
+原始记录基准　每 kg 已组装窗帘输出。
+
 - 选定流：Cut woven polyester curtain panels
 - 流属性/单位：Mass / kg
 - 数量规则：记录缝制过程从材料裁剪接收的实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已组装窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
 - 来源：`ilo-garment-supply-chain-2021`
@@ -197,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告批次领用和消耗的聚酯缝纫线质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -212,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：当声明设计含帘头带时，记录报告批次领用的帘头带实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -227,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告批次安装孔眼的实测总质量，或计数乘以经核实的平均单位质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -242,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告批次归属于缝制与组装的计量电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity_records`
@@ -260,13 +266,15 @@ sync_with: pcr.en-US.md
 
 已组装聚酯窗帘是缝制、折边和声明配件安装后的合格中间输出。在条件性湿整理或最终包装前记录其实测质量。
 
+原始记录基准　每 kg 已组装窗帘输出。
+
 - 选定流：Assembled woven polyester curtain
 - 流属性/单位：Mass / kg
 - 数量规则：记录从组装转入整理或最终检验的实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已组装窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 - 来源：`ilo-garment-supply-chain-2021`
@@ -285,13 +293,15 @@ sync_with: pcr.en-US.md
 
 仅当报告场址对已组装织物产品实施水洗、漂白、漂洗或化学整理时，工艺用水才进入系统。应与生活用水和冷却水分开计量。
 
+原始记录基准　每 kg 已整理窗帘输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：记录适用整理批次的计量工艺用水投入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已整理窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -300,13 +310,15 @@ sync_with: pcr.en-US.md
 
 当氢氧化钠用于煮练、pH 调节或其他已声明整理配方时，将其记录为单项化学交换。不得与其他碱或工艺化学品合并。
 
+原始记录基准　每 kg 已整理窗帘输出。
+
 - 选定流：Sodium hydroxide, 100% active-substance equivalent
 - 流属性/单位：Mass / kg
 - 数量规则：记录交付制剂质量和活性浓度，然后报告计算所得的活性物质当量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已整理窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_issue_records`
 - 来源：`eu-textiles-bat-2022-2508`
@@ -315,13 +327,15 @@ sync_with: pcr.en-US.md
 
 仅当声明的窗帘漂白或整理配方使用过氧化氢时，将其记录为单项化学交换。数量按活性物质当量报告。
 
+原始记录基准　每 kg 已整理窗帘输出。
+
 - 选定流：Hydrogen peroxide, 100% active-substance equivalent
 - 流属性/单位：Mass / kg
 - 数量规则：记录交付制剂质量和活性浓度，然后报告计算所得的活性物质当量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已整理窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_issue_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -330,13 +344,15 @@ sync_with: pcr.en-US.md
 
 当采购的饱和蒸汽供给水洗、干燥、熨烫或热定形设备时，其跨越整理边界。随前景记录声明供应商压力和凝结水处理方式。
 
+原始记录基准　每 kg 已整理窗帘输出。
+
 - 选定流：Saturated steam at declared supplier pressure
 - 流属性/单位：Mass / kg
 - 数量规则：记录供给适用整理批次的采购饱和蒸汽计量质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已整理窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -345,13 +361,15 @@ sync_with: pcr.en-US.md
 
 低压交流电为泵、水洗机、干燥机、拉幅机、控制装置及直接相关整理设备供电。该项应与蒸汽及其他热投入分开记录。
 
+原始记录基准　每 kg 已整理窗帘输出。
+
 - 选定流：交流电 `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位：Energy / kWh
 - 数量规则：记录归属于适用湿法或热法整理批次的计量电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已整理窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity_records`
 - 来源：`eu-textiles-bat-2022-2508`
@@ -368,13 +386,15 @@ sync_with: pcr.en-US.md
 
 已整理聚酯窗帘是声明的湿法或热法整理操作后的合格中间输出。在过程状态调节后、包装前记录其实测质量。
 
+原始记录基准　每 kg 已整理窗帘输出。
+
 - 选定流：Wet- or thermal-finished woven polyester curtain
 - 流属性/单位：Mass / kg
 - 数量规则：记录从整理转入最终检验的实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已整理窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -385,13 +405,15 @@ sync_with: pcr.en-US.md
 
 纺织整理废水是离开水洗、漂白、漂洗或化学整理过程的单独计量水性废物流。单独管理的高负荷物流必须在前景数据包中作为额外原子废物流行保留。
 
+原始记录基准　每 kg 已整理窗帘输出。
+
 - 选定流：Wastewater from wet finishing of polyester curtains
 - 流属性/单位：Mass / kg
 - 数量规则：记录适用整理批次排放或转移的废水实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已整理窗帘输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 来源：`jrc-textiles-bref-2023`; `eu-textiles-bat-2022-2508`
@@ -408,13 +430,15 @@ sync_with: pcr.en-US.md
 
 进入最终检验的窗帘是内部组装输出，或在适用时为厂内整理输出。其验收转移质量构成最终过程投入。
 
+原始记录基准　每 kg 合格窗帘成品输出。
+
 - 选定流：Assembled woven polyester curtain
 - 流属性/单位：Mass / kg
 - 数量规则：记录进入最终检验的窗帘实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格窗帘成品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
 - 来源：`ilo-garment-supply-chain-2021`
@@ -428,7 +452,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告批次归属于最终检验与包装的计量电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity_records`
@@ -443,7 +467,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告批次消耗的 PE-LD 薄膜实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -458,7 +482,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录报告批次消耗的瓦楞纸箱实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -476,12 +500,14 @@ sync_with: pcr.en-US.md
 
 合格窗帘成品在检验后放行，是完整前景清单的归一化产品流。其净质量不含 PE-LD 薄膜和瓦楞纸箱。
 
+产出计量　记录在工厂门放行的合格成品净实测质量。
+
 - 选定流：窗帘（包括悬垂窗帘）及室内窗帘，窗帘挂布及床沿挂布 `e25f1284-93c9-4898-960e-3a91f026451b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：记录在工厂门放行的合格成品净实测质量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output_records`
@@ -498,7 +524,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向记录从最终检验送往处置或外部回收的实测质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_records`
@@ -521,13 +547,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `material_cutting`; `sewing_assembly`; `inspection_packaging` | 面料、帘片、缝纫线、帘头带、孔眼和包装组件 | 接收、发料、退料、库存和经核实的单位质量记录 | material identity; composition; lot; gross issue; return; count; verified unit mass; net consumed mass | 校准秤与受控库存记录；孔眼质量可使用计数和经核实的平均单位质量 | kg | 每生产批次 | 完整报告期 | 所有纳入的制造线 | 按行和批次汇总净消耗质量；将发料减退料与实物库存移动核对 | 校准记录；批次追溯；库存核对；单位质量试验记录 |
-| `cp_process_electricity_records` | `material_cutting`; `sewing_assembly`; `wet_finishing`; `inspection_packaging` | 低压电力 | 过程分表记录 | meter id; opening reading; closing reading; kWh; process id; lot; operating interval; allocation driver if shared | 校准分表；仅在没有专用分表时采用有文件的物理分配 | kWh | 每批次或电表区间 | 完整报告期 | 所有纳入过程 | 计算经验证读数差并分配至过程和批次；过程间不得重复计算 | 电表校准；抄表日志；分配工作表；电费账单核对 |
-| `cp_water_records` | `wet_finishing` | 工艺用水和纺织整理废水 | 进水与出水仪表记录 | meter id; opening reading; closing reading; volume or mass; density conversion if used; lot; discharge route | 校准水表和废水表；需要时记录质量换算 | kg | 每整理批次或仪表区间 | 完整报告期 | 所有纳入的湿整理线和排放点 | 按批次分别汇总进水和出水；保留水平衡核对 | 仪表校准；水平衡检查；排放日志；相关实验室记录 |
-| `cp_chemical_issue_records` | `wet_finishing` | 氢氧化钠和过氧化氢 | 批次配方、发料和浓度记录 | chemical identity; CAS or specification; supplier; formulation mass; active concentration; returned mass; lot | 将受控配方和库存发料记录与供应商规格或安全数据表核对 | kg active substance | 每整理批次 | 完整报告期 | 每条纳入的整理配方和生产线 | 制剂质量 × 经核实的活性质量分数，再减有文件的退料 | 供应商规格；安全数据表；批次单；库存核对 |
-| `cp_steam_records` | `wet_finishing` | 采购饱和蒸汽 | 蒸汽仪表记录 | meter id; opening reading; closing reading; steam mass; pressure; condensate return; lot | 校准蒸汽表和供应商记录 | kg | 每整理批次或仪表区间 | 完整报告期 | 所有纳入的蒸汽用户 | 将经验证的读数差分配至适用整理批次 | 仪表校准；供应商发票；压力日志；凝结水记录 |
-| `cp_waste_mass_records` | `material_cutting`; `inspection_packaging` | 纺织裁剪废料和不合格窗帘成品 | 废物秤和转移记录 | waste identity; source process; lot; gross mass; tare; net mass; destination; rework status | 在产生或发运时使用校准秤，并与转移文件核对 | kg | 每次废物转移 | 完整报告期 | 所有纳入的废物产生点 | 按行、批次和去向汇总净废物质量；排除作为库存或内部返工保留的材料 | 秤具校准；转移单；去向接收凭证；返工日志 |
-| `cp_production_output_records` | `sewing_assembly`; `wet_finishing`; `inspection_packaging` | 中间产品和合格成品输出 | 生产与检验记录 | product id; lot; subtype; qualifiers; gross mass; packaging mass; net product mass; accepted quantity; rejected quantity | 与生产和最终检验放行记录关联的校准秤 | kg | 每生产批次 | 完整报告期 | 所有纳入的产品线 | 汇总合格产品净质量；包装与不合格产品分开记录 | 秤具校准；检验放行；产品规格；批次谱系 |
+| `cp_material_mass_records` | `material_cutting`; `sewing_assembly`; `inspection_packaging` | 面料、帘片、缝纫线、帘头带、孔眼和包装组件 | 接收、发料、退料、库存和经核实的单位质量记录 | material identity; composition; lot; gross issue; return; count; verified unit mass; net consumed mass | 校准秤与受控库存记录；孔眼质量可使用计数和经核实的平均单位质量。按行和批次汇总净消耗质量；将发料减退料与实物库存移动核对 | kg | 每生产批次 | 完整报告期 | 所有纳入的制造线 | 每 1 kg 参考流 | 校准记录；批次追溯；库存核对；单位质量试验记录 |
+| `cp_process_electricity_records` | `material_cutting`; `sewing_assembly`; `wet_finishing`; `inspection_packaging` | 低压电力 | 过程分表记录 | meter id; opening reading; closing reading; kWh; process id; lot; operating interval; allocation driver if shared | 校准分表；仅在没有专用分表时采用有文件的物理分配。计算经验证读数差并分配至过程和批次；过程间不得重复计算 | kWh | 每批次或电表区间 | 完整报告期 | 所有纳入过程 | 每 1 kg 参考流 | 电表校准；抄表日志；分配工作表；电费账单核对 |
+| `cp_water_records` | `wet_finishing` | 工艺用水和纺织整理废水 | 进水与出水仪表记录 | meter id; opening reading; closing reading; volume or mass; density conversion if used; lot; discharge route | 校准水表和废水表；需要时记录质量换算。按批次分别汇总进水和出水；保留水平衡核对 | kg | 每整理批次或仪表区间 | 完整报告期 | 所有纳入的湿整理线和排放点 | 每 1 kg 参考流 | 仪表校准；水平衡检查；排放日志；相关实验室记录 |
+| `cp_chemical_issue_records` | `wet_finishing` | 氢氧化钠和过氧化氢 | 批次配方、发料和浓度记录 | chemical identity; CAS or specification; supplier; formulation mass; active concentration; returned mass; lot | 将受控配方和库存发料记录与供应商规格或安全数据表核对。制剂质量 × 经核实的活性质量分数，再减有文件的退料 | kg active substance | 每整理批次 | 完整报告期 | 每条纳入的整理配方和生产线 | 每 1 kg 参考流 | 供应商规格；安全数据表；批次单；库存核对 |
+| `cp_steam_records` | `wet_finishing` | 采购饱和蒸汽 | 蒸汽仪表记录 | meter id; opening reading; closing reading; steam mass; pressure; condensate return; lot | 校准蒸汽表和供应商记录。将经验证的读数差分配至适用整理批次 | kg | 每整理批次或仪表区间 | 完整报告期 | 所有纳入的蒸汽用户 | 每 1 kg 参考流 | 仪表校准；供应商发票；压力日志；凝结水记录 |
+| `cp_waste_mass_records` | `material_cutting`; `inspection_packaging` | 纺织裁剪废料和不合格窗帘成品 | 废物秤和转移记录 | waste identity; source process; lot; gross mass; tare; net mass; destination; rework status | 在产生或发运时使用校准秤，并与转移文件核对。按行、批次和去向汇总净废物质量；排除作为库存或内部返工保留的材料 | kg | 每次废物转移 | 完整报告期 | 所有纳入的废物产生点 | 每 1 kg 参考流 | 秤具校准；转移单；去向接收凭证；返工日志 |
+| `cp_production_output_records` | `sewing_assembly`; `wet_finishing`; `inspection_packaging` | 中间产品和合格成品输出 | 生产与检验记录 | product id; lot; subtype; qualifiers; gross mass; packaging mass; net product mass; accepted quantity; rejected quantity | 与生产和最终检验放行记录关联的校准秤。汇总合格产品净质量；包装与不合格产品分开记录 | kg | 每生产批次 | 完整报告期 | 所有纳入的产品线 | 每 1 kg 参考流 | 秤具校准；检验放行；产品规格；批次谱系 |
 
 ### 计算规则
 
@@ -537,6 +563,7 @@ sync_with: pcr.en-US.md
 | `calc_active_chemical_mass` | 氢氧化钠和过氧化氢制剂 | 活性物质当量质量 = 净制剂质量 × 经核实的活性质量分数 | formulation issue; formulation return; active mass fraction | kg active substance | `eu-textiles-bat-2022-2508` |
 | `calc_reference_normalization` | 所有清单交换 | 归一化交换 = 报告期交换量 ÷ 合格成品净质量 | exchange amount; accepted net finished-product mass | exchange amount per 1 kg reference product | `iso-14044-2006`; `iso-tr-14049-2012` |
 | `calc_textile_mass_balance` | 从裁剪到最终检验 | 将采购的织物和辅料投入与合格产品、实测中间库存变化、纺织废物、不合格产品和保留返工进行核对；调查并披露残差。 | material inputs; product outputs; waste outputs; stock change; retained rework | mass-balance reconciliation | `iso-14044-2006`; `eu-textiles-bat-2022-2508` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

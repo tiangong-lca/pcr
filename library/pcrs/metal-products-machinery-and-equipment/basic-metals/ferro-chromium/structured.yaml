@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use composition-, state-, geography-, technology-, and time-representative datasets for chromite, coke or other reductants, fluxes, electricity, oxygen, fuels, water, and purchased alloy intermediates"
   disclosure: "Declare ore form, preparation route, furnace and closure type, reductant, refining route, off-gas use or flare, dust control, water recirculation, slag treatment, product grade, recovery loops, and any excluded on-site operation"
 reference_flow_definition:
-  reference_amount: "1,000 kg net dry mass"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Ferro-chromium"
     uuid: ""
@@ -141,14 +141,14 @@ process_inventory:
           name: "Chromite concentrate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record dry chromite concentrate entering on-site agglomeration."
+          description: "Record dry chromite concentrate entering on-site agglomeration. Source basis — per mass of prepared burden output."
           amount:
             expression: "Weighed dry feed consumed during the reporting period"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -162,14 +162,14 @@ process_inventory:
           flow_ref:
             uuid: "e01d9941-db32-46cb-b577-ebc584597a2d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record bentonite only when it is physically charged as the pellet binder."
+          description: "Record bentonite only when it is physically charged as the pellet binder. Source basis — per mass of prepared burden output."
           amount:
             expression: "Weighed binder charged"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -183,14 +183,14 @@ process_inventory:
           flow_ref:
             uuid: "2934bd2d-a22f-4936-9bd3-20ff707605f4"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record coke breeze when it is charged to the agglomeration or sintering step."
+          description: "Record coke breeze when it is charged to the agglomeration or sintering step. Source basis — per mass of prepared burden output."
           amount:
             expression: "Weighed coke breeze charged"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -204,14 +204,14 @@ process_inventory:
           flow_ref:
             uuid: "e773703a-f0ce-4a1e-b795-cb09dc7f2749"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record metered electricity used by grinding, mixing, agglomeration, conveying, and associated controls."
+          description: "Record metered electricity used by grinding, mixing, agglomeration, conveying, and associated controls. Source basis — per mass of prepared burden output."
           amount:
             expression: "Metered alternating-current electricity attributable to this process, converted from kWh to MJ with the disclosed exact conversion"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -225,14 +225,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / Units of volume 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
-          description: "Record delivered natural gas only when combusted in on-site burden drying or sintering."
+          description: "Record delivered natural gas only when combusted in on-site burden drying or sintering. Source basis — per mass of prepared burden output."
           amount:
             expression: "Metered or invoice-reconciled delivered gas volume at disclosed reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -244,14 +244,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record fresh make-up water used for pelletising or preparation gas cleaning."
+          description: "Record fresh make-up water used for pelletising or preparation gas cleaning. Source basis — per mass of prepared burden output."
           amount:
             expression: "Metered fresh make-up water crossing the facility boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -269,14 +269,14 @@ process_inventory:
           name: "Agglomerated chromite burden"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the dry prepared burden transferred to smelting as an internal product flow."
+          description: "Record the dry prepared burden transferred to smelting as an internal product flow. Source basis — process output."
           amount:
             expression: "Weighed dry prepared burden output"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -289,14 +289,14 @@ process_inventory:
           name: "Collected chromite-bearing dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dust removed from preparation gas cleaning, net of documented internal recycle."
+          description: "Record dust removed from preparation gas cleaning, net of documented internal recycle. Source basis — per mass of prepared burden output."
           amount:
             expression: "Weighed collected dust leaving this process or returned internally"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_preparation
@@ -311,14 +311,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record particulate matter released to air after control from material handling and agglomeration."
+          description: "Record particulate matter released to air after control from material handling and agglomeration. Source basis — per mass of prepared burden output."
           amount:
             expression: "Stack or fugitive release measurement for this process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per mass of prepared burden output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_charge_emissions
@@ -337,14 +337,14 @@ process_inventory:
           flow_ref:
             uuid: "2cd03bf2-5ea3-46e4-9d3e-f13b6b22ea7d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record dry chromite ore, pellet, or agglomerate charged to the furnace; describe the specific physical state without combining separate flows."
+          description: "Record dry chromite ore, pellet, or agglomerate charged to the furnace; describe the specific physical state without combining separate flows. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Weighed dry chromite burden charged"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_inputs
@@ -358,14 +358,14 @@ process_inventory:
           flow_ref:
             uuid: "a94c42b1-7fa9-42f3-a9d1-1e7353e8490d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record metallurgical coke consumed as the carbon reductant."
+          description: "Record metallurgical coke consumed as the carbon reductant. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Weighed dry coke charged, net of returned unused material"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_inputs
@@ -378,14 +378,14 @@ process_inventory:
           name: "Quartzite"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record quartzite charged as a specific flux or burden adjustment."
+          description: "Record quartzite charged as a specific flux or burden adjustment. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Weighed dry quartzite charged"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_inputs
@@ -399,14 +399,14 @@ process_inventory:
           flow_ref:
             uuid: "c431c0c3-3f5e-4b7b-af99-2ebbdcaf5f99"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record lime only when charged to the smelting burden."
+          description: "Record lime only when charged to the smelting burden. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Weighed dry lime charged"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_inputs
@@ -418,14 +418,14 @@ process_inventory:
           name: "Søderberg electrode paste"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record electrode paste consumed by the submerged-arc furnace."
+          description: "Record electrode paste consumed by the submerged-arc furnace. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Inventory change plus purchases minus transfers for the furnace campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_inputs
@@ -439,14 +439,14 @@ process_inventory:
           flow_ref:
             uuid: "e773703a-f0ce-4a1e-b795-cb09dc7f2749"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record gross metered furnace and directly associated off-gas-control electricity."
+          description: "Record gross metered furnace and directly associated off-gas-control electricity. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Metered alternating-current electricity attributable to furnace operation and direct controls, converted from kWh to MJ with the disclosed exact conversion"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_inputs
@@ -458,14 +458,14 @@ process_inventory:
           name: "Cooling water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record fresh water added to the furnace cooling loop, excluding recirculated water."
+          description: "Record fresh water added to the furnace cooling loop, excluding recirculated water. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Metered make-up water crossing the facility boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_inputs
@@ -483,14 +483,14 @@ process_inventory:
           name: "Molten high-carbon ferro-chromium"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record molten high-carbon ferro-chromium tapped before refining or finishing."
+          description: "Record molten high-carbon ferro-chromium tapped before refining or finishing. Source basis — process output."
           amount:
             expression: "Tapped metal mass reconciled to ladle weights and production records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_outputs
@@ -503,14 +503,14 @@ process_inventory:
           name: "Carbon-monoxide-rich furnace gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record cleaned furnace gas exported or used as a measured internal energy carrier; do not merge it with direct air emissions."
+          description: "Record cleaned furnace gas exported or used as a measured internal energy carrier; do not merge it with direct air emissions. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Metered dry gas volume multiplied by measured lower heating value"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_smelting_outputs
@@ -524,14 +524,14 @@ process_inventory:
           name: "Ferro-chromium furnace slag"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record slag tapped from the smelting furnace before on-site recovery or off-site management."
+          description: "Record slag tapped from the smelting furnace before on-site recovery or off-site management. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Weighed or volume-and-density-determined slag mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_outputs
@@ -544,14 +544,14 @@ process_inventory:
           name: "Collected ferro-chromium furnace dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dust captured from furnace, tapping, and primary gas cleaning, net of documented internal recycle."
+          description: "Record dust captured from furnace, tapping, and primary gas cleaning, net of documented internal recycle. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Weighed collected dust by destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_outputs
@@ -567,14 +567,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record carbon dioxide released to air from reduction gas oxidation, flaring, and on-site combustion attributable to smelting."
+          description: "Record carbon dioxide released to air from reduction gas oxidation, flaring, and on-site combustion attributable to smelting. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Site-monitored or carbon-balance-derived fossil direct release, with method and carbon origin disclosed; any non-fossil carbon dioxide must be recorded separately"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_smelting_emissions
@@ -588,14 +588,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record carbon monoxide released to air after recovery, combustion, flaring, and control."
+          description: "Record carbon monoxide released to air after recovery, combustion, flaring, and control. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Site-monitored stack and disclosed fugitive fossil carbon-monoxide release; any non-fossil carbon monoxide must be recorded separately"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_emissions
@@ -610,14 +610,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record particulate matter released to air after furnace and tapping controls."
+          description: "Record particulate matter released to air after furnace and tapping controls. Source basis — per mass of tapped high-carbon ferro-chromium."
           amount:
             expression: "Stack measurement plus quantified fugitive releases"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of tapped high-carbon ferro-chromium"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smelting_emissions
@@ -634,14 +634,14 @@ process_inventory:
           name: "High-carbon ferro-chromium"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record high-carbon ferro-chromium charged for decarburisation or route-specific refining."
+          description: "Record high-carbon ferro-chromium charged for decarburisation or route-specific refining. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Weighed charged alloy by certified composition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_inputs
@@ -656,14 +656,14 @@ process_inventory:
           flow_ref:
             uuid: "d8f78abf-5c6a-45c6-909a-161ada78f835"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record ferro-silico-chromium when physically charged for silicothermic reduction."
+          description: "Record ferro-silico-chromium when physically charged for silicothermic reduction. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Weighed charged mass by certified composition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_inputs
@@ -678,14 +678,14 @@ process_inventory:
           flow_ref:
             uuid: "2cd03bf2-5ea3-46e4-9d3e-f13b6b22ea7d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record chromite ore charged to a silicothermic refining route."
+          description: "Record chromite ore charged to a silicothermic refining route. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Weighed dry chromite charged"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_inputs
@@ -700,14 +700,14 @@ process_inventory:
           flow_ref:
             uuid: "c431c0c3-3f5e-4b7b-af99-2ebbdcaf5f99"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record lime charged to form the refining slag."
+          description: "Record lime charged to form the refining slag. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Weighed dry lime charged"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_inputs
@@ -722,14 +722,14 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / Units of volume 93a60a57-a3c8-12da-a746-0800200c9a66 / m3"
-          description: "Record oxygen only for an oxygen-blown medium-carbon route."
+          description: "Record oxygen only for an oxygen-blown medium-carbon route. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Metered industrial oxygen volume delivered to the converter at disclosed reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_inputs
@@ -743,14 +743,14 @@ process_inventory:
           flow_ref:
             uuid: "e773703a-f0ce-4a1e-b795-cb09dc7f2749"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record metered electricity for arc furnaces, converters, ladles, and refining controls."
+          description: "Record metered electricity for arc furnaces, converters, ladles, and refining controls. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Metered alternating-current electricity attributable to the refining route, converted from kWh to MJ with the disclosed exact conversion"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_inputs
@@ -768,14 +768,14 @@ process_inventory:
           name: "Molten refined ferro-chromium"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the molten medium- or low-carbon ferro-chromium transferred to finishing."
+          description: "Record the molten medium- or low-carbon ferro-chromium transferred to finishing. Source basis — process output."
           amount:
             expression: "Tapped or ladle-weighed alloy mass by measured composition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_outputs
@@ -789,14 +789,14 @@ process_inventory:
           name: "Ferro-chromium refining slag"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record slag separated from refining before recovery, recycle, or off-site management."
+          description: "Record slag separated from refining before recovery, recycle, or off-site management. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Weighed or volume-and-density-determined slag mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_outputs
@@ -809,14 +809,14 @@ process_inventory:
           name: "Collected ferro-chromium refining dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dust captured from refining vessels and reaction ladles, net of documented recycle."
+          description: "Record dust captured from refining vessels and reaction ladles, net of documented recycle. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Weighed collected dust by destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_outputs
@@ -832,14 +832,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record particulate matter released to air after refining-vessel and ladle controls."
+          description: "Record particulate matter released to air after refining-vessel and ladle controls. Source basis — per mass of refined ferro-chromium output."
           amount:
             expression: "Stack measurement plus quantified fugitive releases"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of refined ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refining_emissions
@@ -856,14 +856,14 @@ process_inventory:
           name: "Molten ferro-chromium"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the molten alloy entering casting or granulation and reconcile it with the supplying process."
+          description: "Record the molten alloy entering casting or granulation and reconcile it with the supplying process. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Ladle-weighed or tapped mass entering finishing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -878,14 +878,14 @@ process_inventory:
           flow_ref:
             uuid: "e773703a-f0ce-4a1e-b795-cb09dc7f2749"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record metered electricity for casting auxiliaries, crushing, screening, conveyors, and finishing controls."
+          description: "Record metered electricity for casting auxiliaries, crushing, screening, conveyors, and finishing controls. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Metered alternating-current electricity attributable to finishing, converted from kWh to MJ with the disclosed exact conversion"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -898,14 +898,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record fresh make-up water when slag is granulated on site; exclude recirculated water."
+          description: "Record fresh make-up water when slag is granulated on site; exclude recirculated water. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Metered fresh make-up water to the granulation loop"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -923,13 +923,13 @@ process_inventory:
           name: "Ferro-chromium"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This row is the declared reference product. Record dry net saleable ferro-chromium after sizing and quality acceptance."
+          description: "This row is the declared reference product. Record dry net saleable ferro-chromium after sizing and quality acceptance. Output measurement — Measured net dry accepted product mass, normalized to 1,000 kg. Source basis — 1,000 kg net dry marketable ferro-chromium."
           amount:
-            expression: "Measured net dry accepted product mass, normalized to 1,000 kg"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net dry marketable ferro-chromium"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -943,14 +943,14 @@ process_inventory:
           name: "Recovered ferro-chromium"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record metal recovered from slag treatment or sizing residues as a separate internal or exported product flow."
+          description: "Record metal recovered from slag treatment or sizing residues as a separate internal or exported product flow. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Weighed recovered metal by destination and measured grade"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -963,14 +963,14 @@ process_inventory:
           name: "Ferro-chromium slag"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record treated or untreated ferro-chromium slag leaving the facility as waste; disclose destination and metal recovery status."
+          description: "Record treated or untreated ferro-chromium slag leaving the facility as waste; disclose destination and metal recovery status. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Weighed slag leaving the facility, net of internal recycle"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -983,14 +983,14 @@ process_inventory:
           name: "Collected ferro-chromium product dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dust captured from casting, crushing, screening, and product handling, net of recycle."
+          description: "Record dust captured from casting, crushing, screening, and product handling, net of recycle. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Weighed collected dust by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1003,14 +1003,14 @@ process_inventory:
           name: "Slag-granulation wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater purged or discharged from slag granulation after internal recirculation."
+          description: "Record wastewater purged or discharged from slag granulation after internal recirculation. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Metered purge or discharge volume crossing the facility boundary"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1025,14 +1025,14 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
-          description: "Record particulate matter released to air after casting, crushing, screening, and handling controls."
+          description: "Record particulate matter released to air after casting, crushing, screening, and handling controls. Source basis — per mass of marketable ferro-chromium output."
           amount:
             expression: "Stack measurement plus quantified fugitive releases"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per mass of marketable ferro-chromium output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_emissions
@@ -1069,120 +1069,120 @@ dataset_production:
       flow_role: "material, water, fuel, electricity, and prepared burden"
       record_type: "scales, meters, invoices, stock records"
       raw_fields: "opening stock; receipts; closing stock; dry matter; meter readings; prepared burden mass"
-      collection_method: "Reconcile calibrated scales and meters to batch and monthly production logs"
+      collection_method: "Reconcile calibrated scales and meters to batch and monthly production logs. Sum net consumed input and output by line, then normalize to prepared burden and reference product"
       unit: "kg, m3, kWh, MJ"
       frequency: "batch or daily, aggregated monthly"
       temporal_coverage: "at least one representative reporting year or complete campaign"
       site_scope: "all on-site preparation lines serving the product"
-      aggregation_rule: "Sum net consumed input and output by line, then normalize to prepared burden and reference product"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration records; moisture tests; stock reconciliation; meter coverage"
     - protocol_id: cp_charge_emissions
       process_id: "charge_preparation"
       flow_role: "released particulate matter"
       record_type: "stack tests, continuous monitors, fugitive survey"
       raw_fields: "concentration; dry gas flow; operating time; capture state; fugitive estimate"
-      collection_method: "Apply site-approved monitoring method to controlled and quantified fugitive releases"
+      collection_method: "Apply site-approved monitoring method to controlled and quantified fugitive releases. Integrate concentration and flow over operating time and reconcile capture status"
       unit: "kg, mg/Nm3, Nm3"
       frequency: "monitoring-plan frequency and after material change"
       temporal_coverage: "same period as production records"
       site_scope: "all relevant preparation release points"
-      aggregation_rule: "Integrate concentration and flow over operating time and reconcile capture status"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "sampling report; detection limits; operating log; control-device status"
     - protocol_id: cp_smelting_inputs
       process_id: "carbothermic_smelting"
       flow_role: "furnace materials, electricity, and cooling-water make-up"
       record_type: "scales, charge sheets, meters, stock records"
       raw_fields: "dry charged mass by material; composition; electricity; make-up water; furnace hours"
-      collection_method: "Reconcile charge sheets, calibrated meters, and inventory movements to each furnace campaign"
+      collection_method: "Reconcile charge sheets, calibrated meters, and inventory movements to each furnace campaign. Sum by furnace and route; exclude internal recirculation; normalize to tapped alloy and reference product"
       unit: "kg, kWh, m3"
       frequency: "batch or shift, aggregated monthly"
       temporal_coverage: "complete campaign and reporting period"
       site_scope: "every furnace producing the declared alloy"
-      aggregation_rule: "Sum by furnace and route; exclude internal recirculation; normalize to tapped alloy and reference product"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; meter coverage; assays; stock reconciliation"
     - protocol_id: cp_smelting_outputs
       process_id: "carbothermic_smelting"
       flow_role: "tapped alloy, slag, captured dust, and recovered furnace gas"
       record_type: "ladle scales, residue scales, gas meters, gas analysis"
       raw_fields: "tapped metal; slag; dust by destination; dry gas volume; gas composition; heating value"
-      collection_method: "Reconcile tapped mass and residue destinations; calculate gas energy from measured volume and heating value"
+      collection_method: "Reconcile tapped mass and residue destinations; calculate gas energy from measured volume and heating value. Sum outputs; reconcile internal transfers and mass-balance differences"
       unit: "kg, Nm3, MJ"
       frequency: "tap or shift, aggregated monthly"
       temporal_coverage: "same period as furnace inputs"
       site_scope: "furnace, gas cleaning, and residue handling serving the product"
-      aggregation_rule: "Sum outputs; reconcile internal transfers and mass-balance differences"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; laboratory assays; gas-meter calibration; destination records"
     - protocol_id: cp_smelting_emissions
       process_id: "carbothermic_smelting"
       flow_role: "direct CO2, CO, and particulate releases"
       record_type: "stack and fugitive monitoring plus carbon-balance records"
       raw_fields: "concentration; gas flow; operating time; carbon inputs; exported gas; flare use; capture state"
-      collection_method: "Quantify monitored releases; where CO2 uses a carbon balance, retain every carbon input and output term"
+      collection_method: "Quantify monitored releases; where CO2 uses a carbon balance, retain every carbon input and output term. Integrate measured releases and reconcile carbon balance without double counting recovered gas"
       unit: "kg, kg C, mg/Nm3, Nm3"
       frequency: "monitoring-plan frequency, aggregated monthly"
       temporal_coverage: "same period as furnace inputs and outputs"
       site_scope: "all primary and secondary smelting release points"
-      aggregation_rule: "Integrate measured releases and reconcile carbon balance without double counting recovered gas"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitoring reports; calibration; carbon assays; flare and control logs"
     - protocol_id: cp_refining_inputs
       process_id: "medium_low_carbon_refining"
       flow_role: "alloy, ore, reductant, lime, oxygen, and electricity"
       record_type: "scales, charge sheets, gas meters, electricity meters"
       raw_fields: "charged mass and composition; oxygen; electricity; vessel identity"
-      collection_method: "Reconcile each heat or ladle to refining production records"
+      collection_method: "Reconcile each heat or ladle to refining production records. Sum route-specific inputs and normalize to accepted refined alloy"
       unit: "kg, Nm3, kWh"
       frequency: "heat or batch, aggregated monthly"
       temporal_coverage: "complete refining campaign"
       site_scope: "all vessels producing the declared grade"
-      aggregation_rule: "Sum route-specific inputs and normalize to accepted refined alloy"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale and meter calibration; certificates and assays; heat logs"
     - protocol_id: cp_refining_outputs
       process_id: "medium_low_carbon_refining"
       flow_role: "refined alloy, slag, and collected dust"
       record_type: "ladle scales, residue scales, laboratory assays"
       raw_fields: "alloy mass and composition; slag; dust by destination"
-      collection_method: "Reconcile each heat output and residue with input charge and destination records"
+      collection_method: "Reconcile each heat output and residue with input charge and destination records. Sum outputs and reconcile mass-balance differences"
       unit: "kg"
       frequency: "heat or batch, aggregated monthly"
       temporal_coverage: "same period as refining inputs"
       site_scope: "all vessels and controls serving the grade"
-      aggregation_rule: "Sum outputs and reconcile mass-balance differences"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; assays; destination records"
     - protocol_id: cp_refining_emissions
       process_id: "medium_low_carbon_refining"
       flow_role: "released particulate matter"
       record_type: "stack tests, continuous monitors, fugitive survey"
       raw_fields: "concentration; gas flow; operating time; hood state"
-      collection_method: "Apply site-approved monitoring method to controlled and quantified fugitive releases"
+      collection_method: "Apply site-approved monitoring method to controlled and quantified fugitive releases. Integrate concentration and flow over operating time"
       unit: "kg, mg/Nm3, Nm3"
       frequency: "monitoring-plan frequency"
       temporal_coverage: "same period as refining records"
       site_scope: "all refining release points"
-      aggregation_rule: "Integrate concentration and flow over operating time"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "sampling report; detection limits; control-device status"
     - protocol_id: cp_finishing_records
       process_id: "finishing_and_recovery"
       flow_role: "molten input, electricity, water, accepted product, recovered metal, slag, dust, and wastewater"
       record_type: "scales, product dispatch, meters, laboratory and destination records"
       raw_fields: "molten mass; electricity; water; accepted dry product; grade; size; recovered metal; slag; dust; wastewater"
-      collection_method: "Reconcile production, quality acceptance, inventory, and dispatch records; apply dry-mass correction"
+      collection_method: "Reconcile production, quality acceptance, inventory, and dispatch records; apply dry-mass correction. Sum accepted dry product and all residues; normalize the full foreground system to 1,000 kg"
       unit: "kg, kWh, m3"
       frequency: "batch or daily, aggregated monthly"
       temporal_coverage: "complete reporting period"
       site_scope: "all finishing and recovery lines serving the product"
-      aggregation_rule: "Sum accepted dry product and all residues; normalize the full foreground system to 1,000 kg"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale and meter calibration; moisture and assay reports; dispatch and destination records"
     - protocol_id: cp_finishing_emissions
       process_id: "finishing_and_recovery"
       flow_role: "released particulate matter"
       record_type: "stack tests and fugitive survey"
       raw_fields: "concentration; gas flow; operating time; capture state"
-      collection_method: "Quantify controlled and fugitive releases for casting, crushing, screening, and handling"
+      collection_method: "Quantify controlled and fugitive releases for casting, crushing, screening, and handling. Integrate measured releases and reconcile operating coverage"
       unit: "kg, mg/Nm3, Nm3"
       frequency: "monitoring-plan frequency"
       temporal_coverage: "same period as finishing records"
       site_scope: "all finishing release points"
-      aggregation_rule: "Integrate measured releases and reconcile operating coverage"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitoring reports; calibration; control-device and production logs"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1233,6 +1233,15 @@ dataset_production:
       output: "kg pollutant released"
       source_ids:
         - us-epa-ap42-ferroalloy-1986
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1327,19 +1336,19 @@ data_sources:
     used_for: "Professional Chinese product name, English correspondence, and product-specification identity. No conformance limit is used as an empirical range."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a696c09a401b34ec2badccd687f48f4970381101f24cf90e711c60baa3d4cf1d"
+  source_sha256: "sha256:ce8f0f82d81b0b07e7b60b7c2d652bb6b475660a8fd78260c57c5baf5bbba970"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5668"
+    - unit_id: "normative_5691"
       family: "system_boundary"
       span:
         start:
-          offset: 5668
-          line: 61
+          offset: 5691
+          line: 63
           column: 1
         end:
-          offset: 8218
-          line: 81
+          offset: 8241
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased chromite ore or concentrate, reductants, fluxes, electrode materials, gases, electricity, water, and any purchased alloy intermediate at the ferro-chromium facility gate |\n| starting_condition_role | Upstream product inputs whose production is represented by separate background datasets |\n| product_classification_scope | Production of marketable ferro-chromium only; route-specific internal intermediates remain within the foreground system |\n| recursive_input_rule | A purchased ferro-chromium intermediate in the same category is recorded once as an input with supplier dataset identity, grade, state, and mass; its upstream production is not recreated inside the receiving process unless the site actually produces it |\n| upstream_dataset_requirement | Use composition-, state-, geography-, technology-, and time-representative datasets for chromite, coke or other reductants, fluxes, electricity, oxygen, fuels, water, and purchased alloy intermediates |\n| disclosure | Declare ore form, preparation route, furnace and closure type, reductant, refining route, off-gas use or flare, dust control, water recirculation, slag treatment, product grade, recovery loops, and any excluded on-site operation |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_facility_gate` | foreground_system | Include all on-site operations from receipt of production inputs through solid marketable ferro-chromium at the facility gate, including abatement and on-site residue handling attributable to the product. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986` |\n| `boundary_route_condition` | route_selection | Include burden preparation, carbothermic smelting, and medium/low-carbon refining only when performed for the declared product; disclose purchased intermediates and do not model an absent route. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986` |\n| `boundary_release_accounting` | emissions_and_residues | Record captured dust, slag, wastewater, recovered furnace gas, and released carbon dioxide, carbon monoxide, and particulate matter as distinct exchanges; do not treat collection as elimination. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986` |\n| `boundary_upstream_separation` | upstream_inputs | Exclude upstream extraction and production from the foreground process while requiring linked background datasets for each purchased input. | `cpc-3-0-official-2025` |\n\n"
       headings:
@@ -1358,12 +1367,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5668
-              line: 61
+              offset: 5691
+              line: 63
               column: 1
             end:
-              offset: 5689
-              line: 61
+              offset: 5712
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1378,16 +1387,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42385"
+    - unit_id: "normative_44286"
       family: "allocation"
       span:
         start:
-          offset: 42385
-          line: 796
+          offset: 44286
+          line: 882
           column: 1
         end:
-          offset: 43799
-          line: 805
+          offset: 45700
+          line: 891
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | multi_process_facility | Prefer physical subdivision and direct metering for burden preparation, smelting, refining, finishing, gas use, dust control, and slag recovery before allocating shared burdens. | `eu-jrc-nfm-bref-2017` |\n| `allocation_internal_recycle` | internal_recycle | Recycled dust, recovered metal, slag returns, and furnace gas used within the assessed foreground system carry their measured internal transfer and shall not create an additional external product credit or duplicate burden. | `eu-jrc-nfm-bref-2017` |\n| `allocation_exported_coproduct` | exported_coproducts | For exported recovered metal or cleaned furnace gas, first expand the system when a documented displaced function is supportable; otherwise use a documented physical relationship such as energy content for furnace gas or metal mass for recovered alloy. Do not apply an undisclosed economic allocation. | `eu-jrc-nfm-bref-2017` |\n| `allocation_waste_status` | slag_and_dust | Treat slag and dust as waste unless the dataset documents product status, destination, and function. Waste treatment burdens remain assigned to ferro-chromium production through the point where the waste-management system accepts the flow. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986` |\n\n"
       headings:
@@ -1406,12 +1415,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42385
-              line: 796
+              offset: 44286
+              line: 882
               column: 1
             end:
-              offset: 42425
-              line: 796
+              offset: 44326
+              line: 882
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1426,16 +1435,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53622"
+    - unit_id: "normative_56352"
       family: "validation"
       span:
         start:
-          offset: 53622
-          line: 844
+          offset: 56352
+          line: 931
           column: 1
         end:
-          offset: 55541
-          line: 856
+          offset: 58271
+          line: 943
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | reference_product | Reject a package that omits ferro-chromium grade, chromium and carbon contents, production route, physical form, dry-mass basis, or the link to `output_ferrochromium`. | `cpc-3-0-official-2025`; `samr-gbt-5683-2024` |\n| `validation_route` | process_map | Require at least one alloy-production route and every applicable preparation, refining, abatement, and finishing process; reject invented operations and unexplained conditional exclusions. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986` |\n| `validation_atomic_inventory` | process_inventory | Require each row to represent one atomic exchange and keep electricity, fuels, water, raw materials, wastes, recovered gas, and each elementary emission separate. | `eu-jrc-nfm-bref-2017` |\n| `validation_internal_balance` | internal_transfers | Flag unmatched internal transfers of prepared burden, molten alloy, recovered metal, slag, dust, or furnace gas and require an explanation for material-balance differences. | `eu-jrc-nfm-bref-2017` |\n| `validation_release_control` | emissions_and_residues | Require captured dust and slag to remain explicit and require released CO2, CO, and particulate matter after control to be reported separately when applicable. | `eu-jrc-nfm-bref-2017`; `us-epa-ap42-ferroalloy-1986` |\n| `validation_allocation` | coproducts_and_waste | Reject duplicate credits for internal recycle and reject undisclosed allocation for exported gas or recovered metal; require waste/product status and destination for slag and dust. | `eu-jrc-nfm-bref-2017` |\n| `validation_uuid_and_range_gaps` | review_readiness | Keep the PCR in review-required status while UUIDs and independent range evidence remain unresolved; absence of those references does not authorize a proxy UUID or invented range. |  |\n\n"
       headings:
@@ -1454,12 +1463,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53622
-              line: 844
+              offset: 56352
+              line: 931
               column: 1
             end:
-              offset: 53644
-              line: 844
+              offset: 56374
+              line: 931
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1478,246 +1487,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_facility_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5668"
+      unit_id: "normative_5691"
       source_span:
         start:
-          offset: 7070
-          line: 76
+          offset: 7093
+          line: 78
           column: 1
         end:
-          offset: 7381
-          line: 76
+          offset: 7404
+          line: 78
           column: 312
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_condition"
       identity_kind: "explicit"
-      unit_id: "normative_5668"
+      unit_id: "normative_5691"
       source_span:
         start:
-          offset: 7382
-          line: 77
+          offset: 7405
+          line: 79
           column: 1
         end:
-          offset: 7683
-          line: 77
+          offset: 7706
+          line: 79
           column: 302
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_release_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_5668"
+      unit_id: "normative_5691"
       source_span:
         start:
-          offset: 7684
-          line: 78
+          offset: 7707
+          line: 80
           column: 1
         end:
-          offset: 7995
-          line: 78
+          offset: 8018
+          line: 80
           column: 312
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_separation"
       identity_kind: "explicit"
-      unit_id: "normative_5668"
+      unit_id: "normative_5691"
       source_span:
         start:
-          offset: 7996
-          line: 79
+          offset: 8019
+          line: 81
           column: 1
         end:
-          offset: 8216
-          line: 79
+          offset: 8239
+          line: 81
           column: 221
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_42385"
+      unit_id: "normative_44286"
       source_span:
         start:
-          offset: 42498
-          line: 800
+          offset: 44399
+          line: 886
           column: 1
         end:
-          offset: 42762
-          line: 800
+          offset: 44663
+          line: 886
           column: 265
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_42385"
+      unit_id: "normative_44286"
       source_span:
         start:
-          offset: 42763
-          line: 801
+          offset: 44664
+          line: 887
           column: 1
         end:
-          offset: 43066
-          line: 801
+          offset: 44967
+          line: 887
           column: 304
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_exported_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_42385"
+      unit_id: "normative_44286"
       source_span:
         start:
-          offset: 43067
-          line: 802
+          offset: 44968
+          line: 888
           column: 1
         end:
-          offset: 43453
-          line: 802
+          offset: 45354
+          line: 888
           column: 387
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_42385"
+      unit_id: "normative_44286"
       source_span:
         start:
-          offset: 43454
-          line: 803
+          offset: 45355
+          line: 889
           column: 1
         end:
-          offset: 43797
-          line: 803
+          offset: 45698
+          line: 889
           column: 344
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 53717
-          line: 848
+          offset: 56447
+          line: 935
           column: 1
         end:
-          offset: 53980
-          line: 848
+          offset: 56710
+          line: 935
           column: 264
     - pointer: "/validation_rules/1"
       rule_id: "validation_route"
       identity_kind: "explicit"
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 53981
-          line: 849
+          offset: 56711
+          line: 936
           column: 1
         end:
-          offset: 54264
-          line: 849
+          offset: 56994
+          line: 936
           column: 284
     - pointer: "/validation_rules/2"
       rule_id: "validation_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 54265
-          line: 850
+          offset: 56995
+          line: 937
           column: 1
         end:
-          offset: 54508
-          line: 850
+          offset: 57238
+          line: 937
           column: 244
     - pointer: "/validation_rules/3"
       rule_id: "validation_internal_balance"
       identity_kind: "explicit"
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 54509
-          line: 851
+          offset: 57239
+          line: 938
           column: 1
         end:
-          offset: 54763
-          line: 851
+          offset: 57493
+          line: 938
           column: 255
     - pointer: "/validation_rules/4"
       rule_id: "validation_release_control"
       identity_kind: "explicit"
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 54764
-          line: 852
+          offset: 57494
+          line: 939
           column: 1
         end:
-          offset: 55039
-          line: 852
+          offset: 57769
+          line: 939
           column: 276
     - pointer: "/validation_rules/5"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 55040
-          line: 853
+          offset: 57770
+          line: 940
           column: 1
         end:
-          offset: 55298
-          line: 853
+          offset: 58028
+          line: 940
           column: 259
     - pointer: "/validation_rules/6"
       rule_id: "validation_uuid_and_range_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 55299
-          line: 854
+          offset: 58029
+          line: 941
           column: 1
         end:
-          offset: 55539
-          line: 854
+          offset: 58269
+          line: 941
           column: 241
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5668"
+      unit_id: "normative_5691"
       source_span:
         start:
-          offset: 5668
-          line: 61
+          offset: 5691
+          line: 63
           column: 1
         end:
-          offset: 5689
-          line: 61
+          offset: 5712
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5668"
+      unit_id: "normative_5691"
       source_span:
         start:
-          offset: 5717
-          line: 65
+          offset: 5740
+          line: 67
           column: 1
         end:
-          offset: 6997
-          line: 72
+          offset: 7020
+          line: 74
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42385"
+      unit_id: "normative_44286"
       source_span:
         start:
-          offset: 42385
-          line: 796
+          offset: 44286
+          line: 882
           column: 1
         end:
-          offset: 42425
-          line: 796
+          offset: 44326
+          line: 882
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53622"
+      unit_id: "normative_56352"
       source_span:
         start:
-          offset: 53622
-          line: 844
+          offset: 56352
+          line: 931
           column: 1
         end:
-          offset: 53644
-          line: 844
+          offset: 56374
+          line: 931
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1726,5 +1735,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a696c09a401b34ec2badccd687f48f4970381101f24cf90e711c60baa3d4cf1d"
-  generated_content_sha256: "sha256:10665e2401f5ee76b52747ffa6d7dbd32188789d02ca9fe8a3daacc8bb574572"
+    sha256: "sha256:ce8f0f82d81b0b07e7b60b7c2d652bb6b475660a8fd78260c57c5baf5bbba970"
+  generated_content_sha256: "sha256:eb1bbac7ec07b4a34725bb4d21754cf4b980d5cdde06f4a12e2e82cf3a22d9c3"

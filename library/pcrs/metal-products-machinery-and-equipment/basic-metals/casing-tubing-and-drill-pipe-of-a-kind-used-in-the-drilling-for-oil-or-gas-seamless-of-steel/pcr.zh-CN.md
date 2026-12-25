@@ -36,11 +36,11 @@ sync_with: pcr.en-US.md
 | How much | 声明工厂门口的 1 kg 合格产品。 |
 | How well | 符合声明的买方规范、尺寸、钢级、热处理、力学性能、检验和试验要求。 |
 | How long or cycle | 声明制管路线的一个生产批次；本工厂门口功能单位不包括使用寿命。 |
-| reference_flow_link | 合格产品净产出行 `ft_reference_product`。 |
+| reference_flow_link | `ft_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 用于钻探石油或天然气的钢制无缝套管、油管和钻杆 `955ae8bd-1b86-4080-a5e2-795460a0ebae` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 套管、油管或钻杆；适用产品规范及版本；钢级；外径；壁厚；长度；热处理状态；端部加工和连接型式；平端、带接箍或带钻杆接头状态；涂层或表面处理；检验和试验状态；生产场址；地理区域；生产期间；钢坯或大方坯投入状态；是否包括上游炼钢；排除可拆卸包装 |
 
 构建前景数据包时，所有必需限定信息必须在元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，参考流不完整。
+
+产品及交付条件　合格产品净产出行 `ft_reference_product`。
 
 ## 4. 计量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入加热炉的钢坯净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -119,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入加热炉的大方坯净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -134,7 +136,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明基准状态计量的天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -149,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付燃油质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -164,7 +166,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明基准状态计量的工业氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -179,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量电力，保留原始电表单位和换算记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -201,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加热钢坯产出实测或质量平衡量；使用大方坯原料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -216,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加热大方坯产出实测或质量平衡量；使用钢坯原料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -232,7 +234,7 @@ sync_with: pcr.en-US.md
 - 数量规则：回收湿重或干重实测值，并声明含水基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -248,7 +250,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排放实测值，或根据燃料计量量和有据可查的碳含量计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -263,7 +265,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟气排放实测值或监管报告值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_billet_heating_records`
@@ -283,7 +285,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加热钢坯投入实测或质量平衡量；使用大方坯原料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -298,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加热大方坯投入实测或质量平衡量；使用钢坯原料时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -313,7 +315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量或从共用电表按有据可查方法分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -328,7 +330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量工艺补水量，并声明水源和循环边界
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -350,7 +352,7 @@ sync_with: pcr.en-US.md
 - 数量规则：毛管产出实测或质量平衡量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -366,7 +368,7 @@ sync_with: pcr.en-US.md
 - 数量规则：回收湿重或干重实测值，并声明含水基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -381,7 +383,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排往声明处理终点的计量或质量平衡量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -397,7 +399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：空气排放实测值或监管报告值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_piercing_rolling_records`
@@ -417,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：毛管投入实测或质量平衡量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -432,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明基准状态计量的天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -447,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付燃油质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -462,7 +464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量或从共用电表按有据可查方法分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -477,7 +479,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量补水质量，并声明水源、排污和循环边界
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -499,7 +501,7 @@ sync_with: pcr.en-US.md
 - 数量规则：热处理管坯产出实测或质量平衡量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -517,7 +519,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排放实测值，或根据燃料计量量和有据可查的碳含量计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -532,7 +534,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟气排放实测值或监管报告值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -552,7 +554,7 @@ sync_with: pcr.en-US.md
 - 数量规则：热处理管坯投入实测或质量平衡量；轧态路线为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -567,7 +569,7 @@ sync_with: pcr.en-US.md
 - 数量规则：轧态管坯投入实测或质量平衡量；经过热处理时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -582,7 +584,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量或从共用电表按有据可查方法分配的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -597,7 +599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量工艺补水量，并声明试验水回用边界
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -612,7 +614,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入清洗槽的氢氧化钠有效成分质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -627,7 +629,7 @@ sync_with: pcr.en-US.md
 - 数量规则：切削液补加或净消耗质量，不包括循环库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -642,7 +644,7 @@ sync_with: pcr.en-US.md
 - 数量规则：并入发运钻杆的接头质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -657,7 +659,7 @@ sync_with: pcr.en-US.md
 - 数量规则：并入发运参考产品的接箍质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -672,7 +674,7 @@ sync_with: pcr.en-US.md
 - 数量规则：涂料领用量减去实测退料或回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -687,7 +689,7 @@ sync_with: pcr.en-US.md
 - 数量规则：螺纹脂涂敷净质量的实测值或领料记录值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -704,12 +706,14 @@ sync_with: pcr.en-US.md
 
 记录离开声明工厂门的合格套管、油管或钻杆净质量，并识别产品形式和端部加工状态。
 
+产出计量　发运合格产品净质量实测值，不含可拆卸运输包装。
+
 - 选定流：用于钻探石油或天然气的钢制无缝套管、油管和钻杆 `955ae8bd-1b86-4080-a5e2-795460a0ebae`
 - 流属性/单位：Mass / kg
-- 数量规则：发运合格产品净质量实测值，不含可拆卸运输包装
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -725,7 +729,7 @@ sync_with: pcr.en-US.md
 - 数量规则：废钢质量称量值，并声明去向以及水分或油污基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -740,7 +744,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排往声明处理终点的计量或质量平衡量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明工厂门口参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_testing_records`
@@ -758,14 +762,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_billet_heating_records` | `billet_heating_conditioning` | 所有列明投入和产出 | 称量记录、生产日志、公用工程表、燃料发票和烟气监测记录 | 时间戳；批次；产品形式；钢级；投入/产出质量；表底/表止；气体状态；燃料属性；排放基准；停机 | 将批次记录与经校准计量表和发票协调 | kg；m3；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 场址内服务于声明产品的全部设备 | 汇总有效记录，扣除有据可查的退料，共用表仅按披露的物理驱动量分配，再按合格产出归一化 | 校准证书、发票、批次谱系、计量覆盖和协调残差 |
-| `cp_piercing_rolling_records` | `piercing_hot_rolling` | 所有列明投入和产出 | 生产日志、电表、水表、废物联单和排放监测记录 | 时间戳；批次；中间产品质量；电力；补水；循环；氧化铁皮质量和水分；废水质量及去向；颗粒物结果 | 按批次和运行期间关联记录，并协调水和钢材平衡 | kg；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 场址内穿孔、延伸、轧制、除鳞及相应处理 | 仅汇总边界相同的记录，并按毛管和参考产品质量归一化 | 计量校准、地磅单、实验室报告、排放记录和平衡闭合 |
-| `cp_heat_treatment_records` | `heat_treatment` | 所有列明投入和产出 | 路线日志、公用工程表、燃料发票、水表和烟气监测记录 | 时间戳；批次；钢级；热处理周期；投入/产出质量；气体状态；燃油质量；电力；冷却补水；排放 | 将路线和公用工程记录关联到热处理批次，并分开未经热处理的轧态批次 | kg；m3；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 场址内热处理和控制冷却设备 | 按声明路线汇总，并按热处理产出和最终参考产品归一化 | 周期记录、校准、发票、计量覆盖和排放监测证据 |
-| `cp_finishing_testing_records` | `finishing_testing` | 所有列明投入和产出 | 生产订单、材料领料、公用工程表、试验记录、称量记录和废物/排放记录 | 批次；产品形式；规范；尺寸；钢级；端部加工；组件质量；耗材领退；水；电力；试验状态；产品质量；废钢；废水 | 保持从管坯到合格发运产品及不合格产出的批次谱系 | kg；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 声明工厂门内所有精整、连接、检验、试验及现场处理 | 仅汇总合格产品；任何汇总前先区分套管、油管、钻杆及连接状态 | 材质证书、检验/试验报告、校准、领料记录、废物联单和发运质量 |
+| `cp_billet_heating_records` | `billet_heating_conditioning` | 所有列明投入和产出 | 称量记录、生产日志、公用工程表、燃料发票和烟气监测记录 | 时间戳；批次；产品形式；钢级；投入/产出质量；表底/表止；气体状态；燃料属性；排放基准；停机 | 将批次记录与经校准计量表和发票协调。汇总有效记录，扣除有据可查的退料，共用表仅按披露的物理驱动量分配，再按合格产出归一化 | kg；m3；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 场址内服务于声明产品的全部设备 | 每 1 kg 参考流 | 校准证书、发票、批次谱系、计量覆盖和协调残差 |
+| `cp_piercing_rolling_records` | `piercing_hot_rolling` | 所有列明投入和产出 | 生产日志、电表、水表、废物联单和排放监测记录 | 时间戳；批次；中间产品质量；电力；补水；循环；氧化铁皮质量和水分；废水质量及去向；颗粒物结果 | 按批次和运行期间关联记录，并协调水和钢材平衡。仅汇总边界相同的记录，并按毛管和参考产品质量归一化 | kg；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 场址内穿孔、延伸、轧制、除鳞及相应处理 | 每 1 kg 参考流 | 计量校准、地磅单、实验室报告、排放记录和平衡闭合 |
+| `cp_heat_treatment_records` | `heat_treatment` | 所有列明投入和产出 | 路线日志、公用工程表、燃料发票、水表和烟气监测记录 | 时间戳；批次；钢级；热处理周期；投入/产出质量；气体状态；燃油质量；电力；冷却补水；排放 | 将路线和公用工程记录关联到热处理批次，并分开未经热处理的轧态批次。按声明路线汇总，并按热处理产出和最终参考产品归一化 | kg；m3；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 场址内热处理和控制冷却设备 | 每 1 kg 参考流 | 周期记录、校准、发票、计量覆盖和排放监测证据 |
+| `cp_finishing_testing_records` | `finishing_testing` | 所有列明投入和产出 | 生产订单、材料领料、公用工程表、试验记录、称量记录和废物/排放记录 | 批次；产品形式；规范；尺寸；钢级；端部加工；组件质量；耗材领退；水；电力；试验状态；产品质量；废钢；废水 | 保持从管坯到合格发运产品及不合格产出的批次谱系。仅汇总合格产品；任何汇总前先区分套管、油管、钻杆及连接状态 | kg；MJ | 每批及每月协调 | 覆盖正常运行变化的完整代表性报告期，或有理由说明的较短生产期 | 声明工厂门内所有精整、连接、检验、试验及现场处理 | 每 1 kg 参考流 | 材质证书、检验/试验报告、校准、领料记录、废物联单和发运质量 |
 
 ### 计算规则
 

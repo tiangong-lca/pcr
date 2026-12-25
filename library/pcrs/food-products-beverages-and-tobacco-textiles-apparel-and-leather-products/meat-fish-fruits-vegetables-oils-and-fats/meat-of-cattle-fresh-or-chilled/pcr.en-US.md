@@ -33,11 +33,11 @@ Covered products are cattle carcass meat and saleable bone-in or boneless cuts i
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Declared product form, cattle class where known, intended-use grade, bone status, packaging state, thermal state, dispatch temperature, and included route |
 | How long or cycle | One production batch or campaign normalized to 1 kg; coverage represents the declared reporting period |
-| reference_flow_link | Final saleable cattle-meat output of the selected foreground route |
+| reference_flow_link | `slaughter_meat_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Beef `06f53118-716c-472d-b6f2-c5924840395c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Covered products are cattle carcass meat and saleable bone-in or boneless cuts i
 | Required qualifiers | fresh or chilled state; product form or cut; cattle class where known; intended-use grade; bone status; net mass basis; packaging state; dispatch temperature; facility gate; included route; reporting period |
 
 The selected Tiangong flow supplies identity only. Every foreground package must declare the required qualifiers rather than inherit an undeclared database route qualifier.
+
+Product and gate — Final saleable cattle-meat output of the selected foreground route
 
 ## 4. Measurement and Unit Rules
 
@@ -100,13 +102,15 @@ The selected Tiangong flow supplies identity only. Every foreground package must
 
 Accepted live cattle anchor the slaughter-stage mass balance.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Cow `aba9fdf6-b7e4-45cc-a0dd-034cec2b4fc0`
 - Flow property / unit: Mass / kg live mass
 - Amount rule: Batch-accepted live mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
 - Sources:
@@ -123,13 +127,15 @@ Accepted live cattle anchor the slaughter-stage mass balance.
 
 Record supplied water net of documented internal recirculation.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered or invoiced net supplied water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources:
@@ -146,13 +152,15 @@ Record supplied water net of documented internal recirculation.
 
 Record electricity attributable to reception, slaughter, dressing, pumping, ventilation, and sanitation.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered attributable electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources:
@@ -169,13 +177,15 @@ Record electricity attributable to reception, slaughter, dressing, pumping, vent
 
 Record purchased heat or each on-site fuel separately.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Heat `260672cc-62f0-48c3-b09e-22e71519be74`
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered heat or calculated net fuel energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources:
@@ -198,14 +208,16 @@ Record purchased heat or each on-site fuel separately.
 
 ###### Saleable cattle meat (`slaughter_meat_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record the saleable fresh or chilled output and link any downstream on-site process to it.
 
 - Selected flow: Beef `06f53118-716c-472d-b6f2-c5924840395c`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg normalized output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: declared reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -224,13 +236,15 @@ Record the saleable fresh or chilled output and link any downstream on-site proc
 
 Record hides as product only with beneficial-use disposition evidence.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Rawhide `440c2098-2f4e-4632-9dcf-32329bcbe4de`
 - Flow property / unit: Mass / kg wet hide
 - Amount rule: Measured product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
 - Sources:
@@ -247,13 +261,15 @@ Record hides as product only with beneficial-use disposition evidence.
 
 Record edible offal separately when transferred as product.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Edible offal of cattle, fresh, chilled or frozen `a6673976-2ef4-4502-b9f5-bbc57099bb40`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
 - Sources:
@@ -272,13 +288,15 @@ Record edible offal separately when transferred as product.
 
 Use a matching waste identity when available; do not substitute an unrelated wastewater UUID.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Slaughterhouse wastewater sent to treatment
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered discharge net of recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastes`
 - Sources:
@@ -295,13 +313,15 @@ Use a matching waste identity when available; do not substitute an unrelated was
 
 Record treatment-bound blood, bone, condemned material, and inedible residues by actual route.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Inedible animal material sent to treatment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by material and route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastes`
 - Sources:
@@ -320,12 +340,14 @@ Record treatment-bound blood, bone, condemned material, and inedible residues by
 
 Record each emitted elementary flow separately from fuel consumption.
 
+Source basis — per 1 kg saleable meat output.
+
 - Selected flow: Select each applicable elementary flow to air
 - Flow property / unit: Mass / kg emitted substance
 - Amount rule: Collected fuel quantity times an applicable documented factor, or direct measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable meat output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_direct_releases`
@@ -349,13 +371,15 @@ Record each emitted elementary flow separately from fuel consumption.
 
 Link this input to the upstream slaughter output.
 
+Source basis — per 1 kg chilled output.
+
 - Selected flow: Beef `06f53118-716c-472d-b6f2-c5924840395c`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured incoming mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg chilled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_mass_energy`
 - Sources:
@@ -372,13 +396,15 @@ Link this input to the upstream slaughter output.
 
 Record refrigeration, fan, pump, and cold-room electricity.
 
+Source basis — per 1 kg chilled output.
+
 - Selected flow: Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered attributable electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg chilled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_mass_energy`
 - Sources:
@@ -395,13 +421,15 @@ Record refrigeration, fan, pump, and cold-room electricity.
 
 Record the actual refrigerant type and equipment-specific net make-up.
 
+Source basis — per 1 kg chilled output.
+
 - Selected flow: Refrigerant, R134a `210b4222-adda-4097-9e79-f2c9a6c172e4`
 - Flow property / unit: Mass / kg refrigerant
 - Amount rule: Opening plus purchases minus closing, transfers, and recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg chilled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_refrigerant`
 - Sources:
@@ -426,13 +454,15 @@ Record the actual refrigerant type and equipment-specific net make-up.
 
 Record product mass and exit temperature.
 
+Source basis — chilling-process output.
+
 - Selected flow: Beef `06f53118-716c-472d-b6f2-c5924840395c`
 - Flow property / unit: Mass / kg
 - Amount rule: 1 kg normalized chilled output
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: chilling-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
 - Sources: `mass-balance-identity`
@@ -454,13 +484,15 @@ Record product mass and exit temperature.
 
 Report unrecovered equipment-specific loss and exclude recovered refrigerant.
 
+Source basis — per 1 kg chilled output.
+
 - Selected flow: Select applicable refrigerant elementary flow to air
 - Flow property / unit: Mass / kg refrigerant
 - Amount rule: Net unrecovered refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg chilled output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_refrigerant`
 - Sources:
@@ -483,13 +515,15 @@ Report unrecovered equipment-specific loss and exclude recovered refrigerant.
 
 Link the same-category input to the upstream process.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Beef `06f53118-716c-472d-b6f2-c5924840395c`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured incoming mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_outputs`
 - Sources:
@@ -506,13 +540,15 @@ Link the same-category input to the upstream process.
 
 Record electricity for cutting, packaging, room conditioning, and packaged holding.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Electricity, medium voltage `460ac059-9bff-49b1-9d19-503be31bd127`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered attributable electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_utilities`
 - Sources:
@@ -529,13 +565,15 @@ Record electricity for cutting, packaging, room conditioning, and packaged holdi
 
 Record process and sanitation water.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered net supplied water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_utilities`
 - Sources:
@@ -552,13 +590,15 @@ Record process and sanitation water.
 
 Record actual primary packaging by material.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Polyethylene film `e64eb06c-6dc9-45f1-b003-3dc6c44b27e2`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued mass minus verified unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_outputs`
 - Sources:
@@ -575,13 +615,15 @@ Record actual primary packaging by material.
 
 Record cardboard that leaves the facility with the product.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Corrugated cardboard `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued mass minus verified unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_outputs`
 - Sources:
@@ -606,12 +648,14 @@ Record cardboard that leaves the facility with the product.
 
 Record net product separately from packaging.
 
+Output measurement — 1 kg normalized net output.
+
 - Selected flow: Beef `06f53118-716c-472d-b6f2-c5924840395c`
-- Flow property / unit: Mass / kg net product
-- Amount rule: 1 kg normalized net output
+- Flow property / unit: Mass  net product / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: declared reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -630,13 +674,15 @@ Record net product separately from packaging.
 
 Record each beneficially used co-product separately.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Tallow `74260d26-09ba-4d24-93bd-c7687c2f2511`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by actual product identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_outputs`
 - Sources:
@@ -647,13 +693,15 @@ Record each beneficially used co-product separately.
 
 Record treatment-bound trim, bone, condemned material, and packaging scrap by route.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Cutting and packaging residues sent to treatment
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by material and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_outputs`
 - Sources:
@@ -670,13 +718,15 @@ Record treatment-bound trim, bone, condemned material, and packaging scrap by ro
 
 Record discharge net of recirculation.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Cutting-room wastewater sent to treatment
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_packaging_utilities`
 - Sources:
@@ -695,13 +745,15 @@ Record discharge net of recirculation.
 
 Report equipment-specific loss once and exclude recovered refrigerant.
 
+Source basis — per 1 kg net saleable output.
+
 - Selected flow: Select applicable refrigerant elementary flow to air
 - Flow property / unit: Mass / kg refrigerant
 - Amount rule: Net unrecovered refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaged_refrigerant`
 - Sources:
@@ -730,15 +782,15 @@ Report equipment-specific loss once and exclude recovered refrigerant.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_slaughter_mass_outputs` | `slaughter_dressing` | live cattle, meat, hides, offal, and co-products | scale and production/dispatch log | batch_id; cattle_class; head_count; live_mass; output_id; output_mass; destination; time | Export calibrated batch scale and disposition records | kg and count | Each batch or dispatch | Full reporting period | Every included receiving and output point | Sum by batch and disposition; normalize to saleable meat | Calibration; batch reconciliation; destination evidence |
-| `cp_slaughter_utilities` | `slaughter_dressing` | water, electricity, heat or fuel | meter, invoice, and stock record | meter_id; opening; closing; quantity; unit; fuel_ncv; allocation_basis | Use dedicated meters or documented physical allocation | kg; m3; kWh; MJ | Meter interval, aggregated monthly | Full reporting period | Included slaughter and sanitation systems | Net consumption normalized to output | Calibration; invoice and stock reconciliation |
-| `cp_slaughter_wastes` | `slaughter_dressing` | wastewater and animal residues | effluent meter, waste scale, manifest | stream_id; mass_or_volume; recirculation; route; manifest_id | Meter discharge and weigh solids by route | kg or m3 | Continuous or each dispatch | Full reporting period | All discharge and transfer points | Subtract recirculation; sum by route; normalize | Calibration; manifests; treatment receipts |
-| `cp_slaughter_direct_releases` | `slaughter_dressing` | direct fuel emissions | fuel record, factor record, or measurement | fuel_id; quantity; pollutant_id; factor; factor_unit; factor_source; measured_release | Calculate each pollutant from collected fuel or measure directly | kg substance | Each fuel period or monitoring event | Full reporting period | On-site combustion in scope | Sum each elementary flow separately and normalize | Fuel reconciliation; factor citation; monitoring report |
-| `cp_chilling_mass_energy` | `chilling_cold_holding` | meat, temperature, time, and electricity | scale, temperature, time, and meter record | batch_id; input_mass; output_mass; entry_temp; exit_temp; entry_time; exit_time; electricity | Link batches to calibrated records and meters | kg; °C; time; kWh | Each batch and meter interval | Full reporting period and holding duration | Included chillers and cold rooms | Normalize linked mass and energy to chilled output | Calibration; batch linkage; meter reconciliation |
-| `cp_chilling_refrigerant` | `chilling_cold_holding` | refrigerant make-up and release | inventory and service record | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | Equipment-specific inventory balance | kg refrigerant | Each service and period close | Full reporting period | Chilling equipment only | Calculate net unrecovered loss once per equipment | Purchases; service logs; recovery certificates |
-| `cp_cutting_packaging_outputs` | `cutting_packaging` | meat, packaging, co-products, and residues | scale, bill of materials, stock, and disposition record | batch_id; meat_input; product_output; material_id; opening; receipts; issues; returns; closing; scrap; destination | Reconcile scales and stock movements by batch/material | kg | Each batch and stock period | Full reporting period | Included cutting and packaging lines | Sum by identity and disposition; normalize to net output | Calibration; stock and mass reconciliation |
-| `cp_cutting_packaging_utilities` | `cutting_packaging` | electricity, water, and wastewater | meter and invoice record | meter_id; opening; closing; unit; allocation_basis; discharge; recirculation | Use dedicated meters or documented shared-load allocation | kg; m3; kWh; MJ | Meter interval, aggregated monthly | Full reporting period | Included operations and sanitation | Net supply/discharge normalized to net output | Calibration; invoice reconciliation; allocation worksheet |
-| `cp_packaged_refrigerant` | `cutting_packaging` | packaged-holding refrigerant release | inventory and service record | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | Balance only equipment not assigned to chilling | kg refrigerant | Each service and period close | Full reporting period | Packaged cold holding | Calculate net unrecovered loss once per equipment | Service logs; recovery certificates; scope reconciliation |
+| `cp_slaughter_mass_outputs` | `slaughter_dressing` | live cattle, meat, hides, offal, and co-products | scale and production/dispatch log | batch_id; cattle_class; head_count; live_mass; output_id; output_mass; destination; time | Export calibrated batch scale and disposition records. Sum by batch and disposition; normalize to saleable meat | kg and count | Each batch or dispatch | Full reporting period | Every included receiving and output point | per 1 kg reference flow | Calibration; batch reconciliation; destination evidence |
+| `cp_slaughter_utilities` | `slaughter_dressing` | water, electricity, heat or fuel | meter, invoice, and stock record | meter_id; opening; closing; quantity; unit; fuel_ncv; allocation_basis | Use dedicated meters or documented physical allocation. Net consumption normalized to output | kg; m3; kWh; MJ | Meter interval, aggregated monthly | Full reporting period | Included slaughter and sanitation systems | per 1 kg reference flow | Calibration; invoice and stock reconciliation |
+| `cp_slaughter_wastes` | `slaughter_dressing` | wastewater and animal residues | effluent meter, waste scale, manifest | stream_id; mass_or_volume; recirculation; route; manifest_id | Meter discharge and weigh solids by route. Subtract recirculation; sum by route; normalize | kg or m3 | Continuous or each dispatch | Full reporting period | All discharge and transfer points | per 1 kg reference flow | Calibration; manifests; treatment receipts |
+| `cp_slaughter_direct_releases` | `slaughter_dressing` | direct fuel emissions | fuel record, factor record, or measurement | fuel_id; quantity; pollutant_id; factor; factor_unit; factor_source; measured_release | Calculate each pollutant from collected fuel or measure directly. Sum each elementary flow separately and normalize | kg substance | Each fuel period or monitoring event | Full reporting period | On-site combustion in scope | per 1 kg reference flow | Fuel reconciliation; factor citation; monitoring report |
+| `cp_chilling_mass_energy` | `chilling_cold_holding` | meat, temperature, time, and electricity | scale, temperature, time, and meter record | batch_id; input_mass; output_mass; entry_temp; exit_temp; entry_time; exit_time; electricity | Link batches to calibrated records and meters. Normalize linked mass and energy to chilled output | kg; °C; time; kWh | Each batch and meter interval | Full reporting period and holding duration | Included chillers and cold rooms | per 1 kg reference flow | Calibration; batch linkage; meter reconciliation |
+| `cp_chilling_refrigerant` | `chilling_cold_holding` | refrigerant make-up and release | inventory and service record | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | Equipment-specific inventory balance. Calculate net unrecovered loss once per equipment | kg refrigerant | Each service and period close | Full reporting period | Chilling equipment only | per 1 kg reference flow | Purchases; service logs; recovery certificates |
+| `cp_cutting_packaging_outputs` | `cutting_packaging` | meat, packaging, co-products, and residues | scale, bill of materials, stock, and disposition record | batch_id; meat_input; product_output; material_id; opening; receipts; issues; returns; closing; scrap; destination | Reconcile scales and stock movements by batch/material. Sum by identity and disposition; normalize to net output | kg | Each batch and stock period | Full reporting period | Included cutting and packaging lines | per 1 kg reference flow | Calibration; stock and mass reconciliation |
+| `cp_cutting_packaging_utilities` | `cutting_packaging` | electricity, water, and wastewater | meter and invoice record | meter_id; opening; closing; unit; allocation_basis; discharge; recirculation | Use dedicated meters or documented shared-load allocation. Net supply/discharge normalized to net output | kg; m3; kWh; MJ | Meter interval, aggregated monthly | Full reporting period | Included operations and sanitation | per 1 kg reference flow | Calibration; invoice reconciliation; allocation worksheet |
+| `cp_packaged_refrigerant` | `cutting_packaging` | packaged-holding refrigerant release | inventory and service record | type; opening; purchases; additions; closing; transfers; recovery; equipment_id | Balance only equipment not assigned to chilling. Calculate net unrecovered loss once per equipment | kg refrigerant | Each service and period close | Full reporting period | Packaged cold holding | per 1 kg reference flow | Service logs; recovery certificates; scope reconciliation |
 
 ### Calculation Rules
 
@@ -750,6 +802,8 @@ Report equipment-specific loss once and exclude recovered refrigerant.
 | `calc_energy_conversion` | energy | Convert with documented factors while preserving original unit and carrier | quantity; unit; factor | kWh or MJ by carrier |  |
 | `calc_refrigerant_loss` | refrigeration | Opening + purchases + additions - closing - transfers - recovered quantity | stock and service fields | kg unrecovered refrigerant | `mass-balance-identity` |
 | `calc_packaging_consumption` | packaging | Opening + receipts - closing - unused returns; report scrap and shipped packaging separately | stock and output fields | kg consumed, scrapped, and shipped | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Select slaughter_meat_output for direct release, chilled_meat_output after chilling alone or final_meat_output after cutting or packing. Reconcile measured transfers and losses. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

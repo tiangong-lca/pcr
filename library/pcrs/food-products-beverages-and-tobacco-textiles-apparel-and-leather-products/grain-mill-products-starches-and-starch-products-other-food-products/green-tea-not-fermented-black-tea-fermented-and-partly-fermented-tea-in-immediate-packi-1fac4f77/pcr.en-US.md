@@ -35,11 +35,11 @@ The Tiangong reference product flow selected below is an exact category-labelled
 | How much | 1 kg net tea content, excluding the mass of packaging |
 | How well | Conforming to the declared tea identity, processing route, commercial specification, ingredient declaration, and packaging configuration |
 | How long or cycle | One delivery of a non-durable food product at the packaging output gate; no service duration is assigned |
-| reference_flow_link | The reference flow is the net conforming packaged-tea output needed to provide the functional unit |
+| reference_flow_link | `packaged_tea_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net tea content at the immediate-packaging output gate |
+| Reference amount | 1 |
 | Reference product flow | Green tea (not fermented), black tea (fermented) and partly fermented tea, in immediate packings of a content not exceeding 3 kg `549f6c0d-6dd6-488d-a7c4-b1d5821fe309` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The Tiangong reference product flow selected below is an exact category-labelled
 | Required qualifiers | specific tea form; fermentation state (green / black / partly fermented); presentation (loose / bagged / other); net content per immediate package; packaging material and component configuration; fresh-leaf or made-tea starting condition; processing and finishing route; ingredients and treatments; production geography; reporting period; moisture basis; allocation method |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete. Before assigning the representative UUID, search for and use a more specific real product flow when it matches the declared tea form; if the representative is retained, state that it is a category-level proxy and do not imply a narrower product identity.
+
+Product and gate — The reference flow is the net conforming packaged-tea output needed to provide the functional unit
+
+Quantity basis — 1 kg net tea content at the immediate-packaging output gate
 
 ## 4. Measurement and Unit Rules
 
@@ -99,14 +103,16 @@ When constructing a foreground data package, every item in `Required qualifiers`
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Fresh Camellia sinensis tea shoots and leaves
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tea_material_receipts`
 - Sources:
@@ -123,14 +129,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when green tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged green tea, not fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tea_material_receipts`
 - Sources:
@@ -147,14 +155,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when black tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged black tea, fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tea_material_receipts`
 - Sources:
@@ -171,14 +181,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when partly fermented tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged partly fermented tea
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tea_material_receipts`
 - Sources:
@@ -195,14 +207,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Use for a metered 35–330 kV grid supply point; do not duplicate the same supply under another voltage card.
 - Selected flow: High-voltage alternating current, 35–330 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -219,14 +233,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Use for a metered 1–35 kV grid supply point; do not duplicate the same supply under another voltage card.
 - Selected flow: Medium-voltage alternating current, 1–35 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -243,14 +259,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Use for a metered grid supply point below 1 kV; do not duplicate the same supply under another voltage card.
 - Selected flow: Low-voltage alternating current, below 1 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -267,14 +285,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Use only for photovoltaic electricity generated and consumed within the declared foreground boundary; exclude exported electricity.
 - Selected flow: On-site photovoltaic alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -291,14 +311,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when steam heat crosses the foreground boundary; omit when on-site fuel rows fully represent heat generation.
 - Selected flow: Heat from steam `cbc1f372-5c64-4ad5-a938-89b9396758c9`
 - Flow property / unit: Gross calorific value `93a60a56-a3c8-14da-a746-0800200c9a66` / MJ
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -315,14 +337,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when hot water supplied as heat crosses the foreground boundary; keep steam heat separate.
 - Selected flow: Purchased hot-water heat
 - Flow property / unit: Energy / MJ
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -339,14 +363,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when gaseous natural gas is consumed for the declared process.
 - Selected flow: Natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -363,14 +389,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when liquefied petroleum gas is consumed for the declared process.
 - Selected flow: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -387,14 +415,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when diesel oil is consumed for the declared process.
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -411,14 +441,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when heavy fuel oil with the stated sulfur grade is consumed; represent a different grade in a separately reviewed row.
 - Selected flow: Heavy fuel oil, 1.0 wt.% sulfur `53afe53a-7bbc-4b82-8e39-df2c6bbb2c46`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -435,14 +467,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when the declared hard-coal grade is consumed; do not use this row for another coal grade.
 - Selected flow: Hard coal
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -459,14 +493,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when biomass briquettes are consumed; preserve feedstock and moisture grade in exchange documentation.
 - Selected flow: Biomass briquette fuel
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -483,14 +519,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when biogas of the stated methane range is consumed; document reference temperature and pressure.
 - Selected flow: Biogas, 50–80% methane
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -507,14 +545,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when compressed air crosses the declared process boundary; document pressure and reference conditions.
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -531,14 +571,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when R-134a is added to in-scope cooling equipment.
 - Selected flow: Refrigerant, R134a `86e15f5d-a7dd-40be-8dc4-ac9fa826a309`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -555,14 +597,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when R-404A is added to in-scope cooling equipment.
 - Selected flow: Refrigerant, R404A `76513c71-a148-484e-865f-2ab54afb4331`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -579,14 +623,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when anhydrous ammonia is added as refrigerant to in-scope equipment.
 - Selected flow: Anhydrous ammonia refrigerant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -603,14 +649,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for treated water derived from groundwater; do not duplicate the same water under the surface-water card.
 - Selected flow: Drinking water, from groundwater `4f197bf2-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources:
@@ -627,14 +675,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for treated water derived from surface water; do not duplicate the same water under the groundwater card.
 - Selected flow: Drinking water, from surface water `4f197bf3-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources:
@@ -651,14 +701,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only when deionised water crosses the process boundary; keep it separate from drinking-water supplies.
 - Selected flow: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources:
@@ -683,14 +735,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when green tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged green tea, not fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -707,14 +761,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when black tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged black tea, fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -731,14 +787,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when partly fermented tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged partly fermented tea
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -757,14 +815,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Tea stalk waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -781,14 +841,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Tea fibre waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -805,14 +867,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Off-grade tea waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -829,14 +893,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Captured tea dust waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -853,14 +919,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Tea-processing wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources:
@@ -879,14 +947,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Carbon dioxide, fossil, emission to air, unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -903,14 +973,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Carbon dioxide, biogenic, emission to air, unspecified `08a91e70-3ddc-11dd-9c15-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -927,14 +999,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Carbon monoxide, fossil, emission to air, unspecified `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -951,14 +1025,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Nitrogen dioxide, emission to air, unspecified `08a91e70-3ddc-11dd-96e5-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -975,14 +1051,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Nitrogen monoxide, emission to air, unspecified `08a91e70-3ddc-11dd-96ee-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -999,14 +1077,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Sulfur dioxide, emission to air, unspecified
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1023,14 +1103,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Methane, fossil, emission to air, unspecified `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1047,14 +1129,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Nitrous oxide, emission to air, unspecified `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1071,14 +1155,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Particles, PM10, emission to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1095,14 +1181,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Particles, PM2.5, emission to air, unspecified `08a91e70-3ddc-11dd-9293-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1119,14 +1207,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: HFC-134a, emission to air, unspecified `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1143,14 +1233,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: R-404A refrigerant, emission to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1167,14 +1259,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured made tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Ammonia, emission to air, unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured made tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1197,14 +1291,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when green tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged green tea, not fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tea_material_receipts`
 - Sources:
@@ -1221,14 +1317,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when black tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged black tea, fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tea_material_receipts`
 - Sources:
@@ -1245,14 +1343,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when partly fermented tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged partly fermented tea
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tea_material_receipts`
 - Sources:
@@ -1269,14 +1369,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Food-grade jasmine flowers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_route_records`
 - Sources:
@@ -1293,14 +1395,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Food-grade bergamot essential oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_route_records`
 - Sources:
@@ -1317,14 +1421,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Food-grade ethyl acetate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_route_records`
 - Sources:
@@ -1341,14 +1447,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Food-grade carbon dioxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_route_records`
 - Sources:
@@ -1365,14 +1473,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Use for a metered 35–330 kV grid supply point; do not duplicate the same supply under another voltage card.
 - Selected flow: High-voltage alternating current, 35–330 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1389,14 +1499,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Use for a metered 1–35 kV grid supply point; do not duplicate the same supply under another voltage card.
 - Selected flow: Medium-voltage alternating current, 1–35 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1413,14 +1525,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Use for a metered grid supply point below 1 kV; do not duplicate the same supply under another voltage card.
 - Selected flow: Low-voltage alternating current, below 1 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1437,14 +1551,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Use only for photovoltaic electricity generated and consumed within the declared foreground boundary; exclude exported electricity.
 - Selected flow: On-site photovoltaic alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1461,14 +1577,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when steam heat crosses the foreground boundary; omit when on-site fuel rows fully represent heat generation.
 - Selected flow: Heat from steam `cbc1f372-5c64-4ad5-a938-89b9396758c9`
 - Flow property / unit: Gross calorific value `93a60a56-a3c8-14da-a746-0800200c9a66` / MJ
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1485,14 +1603,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when hot water supplied as heat crosses the foreground boundary; keep steam heat separate.
 - Selected flow: Purchased hot-water heat
 - Flow property / unit: Energy / MJ
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1509,14 +1629,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when gaseous natural gas is consumed for the declared process.
 - Selected flow: Natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1533,14 +1655,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when liquefied petroleum gas is consumed for the declared process.
 - Selected flow: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1557,14 +1681,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when diesel oil is consumed for the declared process.
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1581,14 +1707,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when heavy fuel oil with the stated sulfur grade is consumed; represent a different grade in a separately reviewed row.
 - Selected flow: Heavy fuel oil, 1.0 wt.% sulfur `53afe53a-7bbc-4b82-8e39-df2c6bbb2c46`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1605,14 +1733,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when the declared hard-coal grade is consumed; do not use this row for another coal grade.
 - Selected flow: Hard coal
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1629,14 +1759,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when biomass briquettes are consumed; preserve feedstock and moisture grade in exchange documentation.
 - Selected flow: Biomass briquette fuel
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1653,14 +1785,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when biogas of the stated methane range is consumed; document reference temperature and pressure.
 - Selected flow: Biogas, 50–80% methane
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1677,14 +1811,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when compressed air crosses the declared process boundary; document pressure and reference conditions.
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1701,14 +1837,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when R-134a is added to in-scope cooling equipment.
 - Selected flow: Refrigerant, R134a `86e15f5d-a7dd-40be-8dc4-ac9fa826a309`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1725,14 +1863,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when R-404A is added to in-scope cooling equipment.
 - Selected flow: Refrigerant, R404A `76513c71-a148-484e-865f-2ab54afb4331`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1749,14 +1889,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only when anhydrous ammonia is added as refrigerant to in-scope equipment.
 - Selected flow: Anhydrous ammonia refrigerant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -1781,14 +1923,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when green tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged green tea, not fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -1805,14 +1949,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when black tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged black tea, fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -1829,14 +1975,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when partly fermented tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged partly fermented tea
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -1855,14 +2003,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Spent jasmine flowers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1879,14 +2029,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Off-grade tea waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1903,14 +2055,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Captured tea dust waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1927,14 +2081,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Decaffeination wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources:
@@ -1951,14 +2107,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Spent ethyl acetate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -1977,14 +2135,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Particles, PM10, emission to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -2001,14 +2161,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Particles, PM2.5, emission to air, unspecified `08a91e70-3ddc-11dd-9293-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -2025,14 +2187,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: HFC-134a, emission to air, unspecified `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -2049,14 +2213,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: R-404A refrigerant, emission to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -2073,14 +2239,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per kg of measured finished tea output from this process.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Ammonia, emission to air, unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of measured finished tea output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -2103,14 +2271,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when green tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged green tea, not fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -2127,14 +2297,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when black tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged black tea, fermented
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -2151,14 +2323,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when partly fermented tea is present in this transfer; preserve form and moisture basis.
 - Selected flow: Unpackaged partly fermented tea
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_inventory_records`
 - Sources:
@@ -2175,14 +2349,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Tea-bag filter paper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2199,14 +2375,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Cotton tea-bag thread
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2223,14 +2401,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Aluminium wire `89db8507-09bd-45f8-ba96-4e459058412c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2247,14 +2427,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Polypropylene packaging film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2271,14 +2453,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Polyethylene packaging film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2295,14 +2479,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Aluminium foil `d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2319,14 +2505,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Paperboard packing box `12d5d744-7725-4dbc-b102-43c80547f777`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2343,14 +2531,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Steel food can `f09b782f-b3db-4b1e-8473-597edcc5b6d7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2367,14 +2557,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Glass jar `eca48ea8-ab83-444f-98b2-15ab82570c80`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2391,14 +2583,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a China production mix matching the verified label flow; use a separately reviewed atomic row for another supply geography.
 - Selected flow: Paper packaging label `d5890643-6859-42b5-9e05-556b072c6a8c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2415,14 +2609,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Water-based food-packaging adhesive
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2439,14 +2635,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Food-contact packaging printing ink
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2463,14 +2661,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a China production mix matching the verified plastic-closure flow; use a separately reviewed atomic row for another supply geography.
 - Selected flow: Primary packaging, plastic closure `0161e346-2ac3-48be-b61d-e94ebb6f4b0f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2487,14 +2687,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Corrugated cardboard `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2511,14 +2713,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Low-density polyethylene stretch film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2535,14 +2739,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Wooden pallet `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2559,14 +2765,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a China production mix matching the verified moulded-pulp insert flow; use a separately reviewed atomic row for another supply geography.
 - Selected flow: Moulded pulp packaging insert `2452c680-7e60-4e7d-b170-fb98ac7a9fe2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
 - Sources:
@@ -2583,14 +2791,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use for a metered 35–330 kV grid supply point; do not duplicate the same supply under another voltage card.
 - Selected flow: High-voltage alternating current, 35–330 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2607,14 +2817,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use for a metered 1–35 kV grid supply point; do not duplicate the same supply under another voltage card.
 - Selected flow: Medium-voltage alternating current, 1–35 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2631,14 +2843,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use for a metered grid supply point below 1 kV; do not duplicate the same supply under another voltage card.
 - Selected flow: Low-voltage alternating current, below 1 kV, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2655,14 +2869,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use only for photovoltaic electricity generated and consumed within the declared foreground boundary; exclude exported electricity.
 - Selected flow: On-site photovoltaic alternating current
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2679,14 +2895,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when steam heat crosses the foreground boundary; omit when on-site fuel rows fully represent heat generation.
 - Selected flow: Heat from steam `cbc1f372-5c64-4ad5-a938-89b9396758c9`
 - Flow property / unit: Gross calorific value `93a60a56-a3c8-14da-a746-0800200c9a66` / MJ
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2703,14 +2921,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when hot water supplied as heat crosses the foreground boundary; keep steam heat separate.
 - Selected flow: Purchased hot-water heat
 - Flow property / unit: Energy / MJ
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2727,14 +2947,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when gaseous natural gas is consumed for the declared process.
 - Selected flow: Natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2751,14 +2973,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when liquefied petroleum gas is consumed for the declared process.
 - Selected flow: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2775,14 +2999,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when diesel oil is consumed for the declared process.
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2799,14 +3025,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when heavy fuel oil with the stated sulfur grade is consumed; represent a different grade in a separately reviewed row.
 - Selected flow: Heavy fuel oil, 1.0 wt.% sulfur `53afe53a-7bbc-4b82-8e39-df2c6bbb2c46`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2823,14 +3051,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when the declared hard-coal grade is consumed; do not use this row for another coal grade.
 - Selected flow: Hard coal
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2847,14 +3077,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when biomass briquettes are consumed; preserve feedstock and moisture grade in exchange documentation.
 - Selected flow: Biomass briquette fuel
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2871,14 +3103,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when biogas of the stated methane range is consumed; document reference temperature and pressure.
 - Selected flow: Biogas, 50–80% methane
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2895,14 +3129,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when compressed air crosses the declared process boundary; document pressure and reference conditions.
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2919,14 +3155,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when R-134a is added to in-scope cooling equipment.
 - Selected flow: Refrigerant, R134a `86e15f5d-a7dd-40be-8dc4-ac9fa826a309`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2943,14 +3181,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when R-404A is added to in-scope cooling equipment.
 - Selected flow: Refrigerant, R404A `76513c71-a148-484e-865f-2ab54afb4331`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2967,14 +3207,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only when anhydrous ammonia is added as refrigerant to in-scope equipment.
 - Selected flow: Anhydrous ammonia refrigerant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel_records`
 - Sources:
@@ -2999,13 +3241,15 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Output measurement — Exactly 1 kg net conforming tea content, excluding packaging mass.
+
 - Applicability: Required quantitative-reference output for every conforming data package.
 - Selected flow: Green tea (not fermented), black tea (fermented) and partly fermented tea, in immediate packings of a content not exceeding 3 kg `549f6c0d-6dd6-488d-a7c4-b1d5821fe309`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net conforming tea content, excluding packaging mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -3025,14 +3269,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Discarded tea-bag filter paper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3049,14 +3295,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use this flow only for discarded polyethylene packaging sent to the cleaned mechanical-recycling route; do not apply this UUID to any other route, which remains an unresolved identity gap.
 - Selected flow: Waste polyethylene `7e78f0a8-c042-47ca-a742-3bac92be1477`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3073,14 +3321,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use this flow only for discarded polypropylene packaging sent to the mechanical-recycling route; do not apply this UUID to any other route, which remains an unresolved identity gap.
 - Selected flow: Polypropylene waste `88215d1b-e6b6-4ec7-af7f-83375e80637b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3097,14 +3347,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Packaging waste, cardboard `72270223-04b1-4986-a546-94e5a0821317`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3121,14 +3373,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use this flow only for discarded aluminium packaging sent to the aluminium-scrap recycling route; do not apply this UUID to any other route, which remains an unresolved identity gap.
 - Selected flow: Aluminium scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3145,14 +3399,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Use this flow only for discarded tinplate-steel packaging sent to the documented steel-scrap sorting route; do not apply this UUID to any other route, which remains an unresolved identity gap.
 - Selected flow: Tinplate steel scrap `8a2f76f2-95c1-4c2c-8997-e84be2114a87`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3169,14 +3425,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Glass packaging waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3193,14 +3451,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Discarded wooden pallet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3217,14 +3477,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include when this atomic exchange is present in the declared route; omit only with documented absence.
 - Selected flow: Rejected tea waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3243,14 +3505,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Particles, PM10, emission to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3267,14 +3531,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Particles, PM2.5, emission to air, unspecified `08a91e70-3ddc-11dd-9293-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3291,14 +3557,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: HFC-134a, emission to air, unspecified `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3315,14 +3583,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: R-404A refrigerant, emission to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3339,14 +3609,16 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 Record this exchange separately so one row identifies one physical or chemical flow.
 
+Source basis — per 1 kg net conforming packaged tea output.
+
 - Applicability: Include only for a measured release or a release calculated from collected activity data under a cited factor method.
 - Selected flow: Ammonia, emission to air, unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured, reconciled, or calculated quantity of this atomic exchange from the cited foreground protocol
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming packaged tea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
 - Sources:
@@ -3374,13 +3646,13 @@ Record this exchange separately so one row identifies one physical or chemical f
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_recipe_and_route_records` | `tea_primary_manufacture`; `tea_finishing_blending` | Tea identity, recipe, and route | Batch route sheet and approved product specification | batch_id; tea_type; material_form; oxidation_or_fermentation_state; process_steps; ingredient_ids; ingredient_quantities; treatment; moisture_basis | Reconcile approved recipe and executed batch route; retain deviations and release decision | kg and declared route fields | Every batch | Same period as foreground inventory | Every represented site and product route | Mass-weight route records by conforming net output; do not combine undeclared tea forms | Signed route sheet; approved specification; batch release record |
-| `cp_tea_material_receipts` | `tea_primary_manufacture`; `tea_finishing_blending` | Fresh leaf, made tea, and ingredients received | Calibrated scale ticket, goods receipt, supplier lot record | date; supplier; lot_id; material_identity; origin; gross_mass; tare; net_mass; moisture; accepted_mass; rejected_mass; upstream_dataset_id | Reconcile scale tickets to goods receipts and lot inventory | kg as received; moisture in declared basis | Every receipt or batch | Same period as foreground inventory | All suppliers and sites represented | Sum accepted mass by material identity and route; preserve supplier coverage | Scale calibration; receipt reconciliation; supplier certificate where applicable |
-| `cp_energy_and_fuel_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Electricity, fuel, and purchased heat | Submeter, main meter, fuel receipt, run-time allocation record | meter_id; opening; closing; unit; fuel_identity; purchased_quantity; stock_change; process_time; allocation_key; conversion_factor | Prefer process submetering; reconcile allocated values to site meters and purchases | Raw meter or purchase unit; converted kWh or MJ when needed | Per batch, shift, or meter interval | At least one representative year or the full shorter campaign | Every represented site | Sum by energy carrier; allocate only residual shared use under section 7 | Meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_water_records` | `tea_primary_manufacture`; `tea_finishing_blending` | Supplied water and wastewater | Water meter, discharge meter, cleaning log, treatment record | source; opening; closing; use_area; discharge_volume; stock_or_evaporation_basis; destination; treatment | Meter process and cleaning water where possible; otherwise reconcile a documented water balance | m3 or kg | Per meter interval and cleaning event | Same period as foreground inventory | Every represented site | Sum supply and discharge by source and destination; normalize to process output | Meter calibration; water balance; treatment invoice or log |
-| `cp_packaging_bom_records` | `tea_immediate_packaging` | Immediate, secondary, and tertiary packaging | Approved BOM, component specification, unit-mass test, issue and return record | sku; package_net_content; component_id; material; unit_mass; units_issued; units_returned; conforming_packs; rejects; shipment_allocation | Verify component unit mass and reconcile BOM issues, returns, output, and waste | g or kg per component; package content in kg | Every SKU and production campaign | Same period as foreground inventory | All packaging formats represented | Calculate component mass per net kg output; keep components and materials separate | Approved BOM; calibrated unit-mass test; inventory reconciliation; label record |
-| `cp_output_and_inventory_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Intermediate and final product output | Calibrated scale, production count, stock and release record | batch_id; product_identity; gross_mass; tare; net_tea_mass; packaging_mass; pack_count; net_content_per_pack; moisture; stock_change; disposition | Reconcile weighed output and pack count to released stock and declared net content | kg net tea; kg packaging; count | Every batch | Same period as foreground inventory | Every represented product and site | Sum conforming net output; keep packaging mass and nonconforming dispositions separate | Scale calibration; legal metrology or label check; release and stock reconciliation |
-| `cp_waste_and_emission_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Residues, rejects, packaging waste, wastewater, and direct emissions | Waste scale ticket, transfer note, treatment invoice, emissions monitor, fuel calculation record | material_or_substance; mass_or_volume; origin_process; disposition; treatment; compartment; monitor_result; activity_data; factor_source | Measure transferred material; calculate emissions only from collected activity data and a cited factor method | kg, m3, or measured concentration and flow | Every transfer or monitoring interval | Same period as foreground inventory | Every represented site | Sum separately by identity, disposition, treatment, and environmental compartment | Scale ticket; transfer note; treatment receipt; monitor calibration; cited calculation sheet |
+| `cp_recipe_and_route_records` | `tea_primary_manufacture`; `tea_finishing_blending` | Tea identity, recipe, and route | Batch route sheet and approved product specification | batch_id; tea_type; material_form; oxidation_or_fermentation_state; process_steps; ingredient_ids; ingredient_quantities; treatment; moisture_basis | Reconcile approved recipe and executed batch route; retain deviations and release decision. Mass-weight route records by conforming net output; do not combine undeclared tea forms | kg and declared route fields | Every batch | Same period as foreground inventory | Every represented site and product route | per 1 kg reference flow | Signed route sheet; approved specification; batch release record |
+| `cp_tea_material_receipts` | `tea_primary_manufacture`; `tea_finishing_blending` | Fresh leaf, made tea, and ingredients received | Calibrated scale ticket, goods receipt, supplier lot record | date; supplier; lot_id; material_identity; origin; gross_mass; tare; net_mass; moisture; accepted_mass; rejected_mass; upstream_dataset_id | Reconcile scale tickets to goods receipts and lot inventory. Sum accepted mass by material identity and route; preserve supplier coverage | kg as received; moisture in declared basis | Every receipt or batch | Same period as foreground inventory | All suppliers and sites represented | per 1 kg reference flow | Scale calibration; receipt reconciliation; supplier certificate where applicable |
+| `cp_energy_and_fuel_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Electricity, fuel, and purchased heat | Submeter, main meter, fuel receipt, run-time allocation record | meter_id; opening; closing; unit; fuel_identity; purchased_quantity; stock_change; process_time; allocation_key; conversion_factor | Prefer process submetering; reconcile allocated values to site meters and purchases. Sum by energy carrier; allocate only residual shared use under section 7 | Raw meter or purchase unit; converted kWh or MJ when needed | Per batch, shift, or meter interval | At least one representative year or the full shorter campaign | Every represented site | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_water_records` | `tea_primary_manufacture`; `tea_finishing_blending` | Supplied water and wastewater | Water meter, discharge meter, cleaning log, treatment record | source; opening; closing; use_area; discharge_volume; stock_or_evaporation_basis; destination; treatment | Meter process and cleaning water where possible; otherwise reconcile a documented water balance. Sum supply and discharge by source and destination; normalize to process output | m3 or kg | Per meter interval and cleaning event | Same period as foreground inventory | Every represented site | per 1 kg reference flow | Meter calibration; water balance; treatment invoice or log |
+| `cp_packaging_bom_records` | `tea_immediate_packaging` | Immediate, secondary, and tertiary packaging | Approved BOM, component specification, unit-mass test, issue and return record | sku; package_net_content; component_id; material; unit_mass; units_issued; units_returned; conforming_packs; rejects; shipment_allocation | Verify component unit mass and reconcile BOM issues, returns, output, and waste. Calculate component mass per net kg output; keep components and materials separate | g or kg per component; package content in kg | Every SKU and production campaign | Same period as foreground inventory | All packaging formats represented | per 1 kg reference flow | Approved BOM; calibrated unit-mass test; inventory reconciliation; label record |
+| `cp_output_and_inventory_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Intermediate and final product output | Calibrated scale, production count, stock and release record | batch_id; product_identity; gross_mass; tare; net_tea_mass; packaging_mass; pack_count; net_content_per_pack; moisture; stock_change; disposition | Reconcile weighed output and pack count to released stock and declared net content. Sum conforming net output; keep packaging mass and nonconforming dispositions separate | kg net tea; kg packaging; count | Every batch | Same period as foreground inventory | Every represented product and site | per 1 kg reference flow | Scale calibration; legal metrology or label check; release and stock reconciliation |
+| `cp_waste_and_emission_records` | `tea_primary_manufacture`; `tea_finishing_blending`; `tea_immediate_packaging` | Residues, rejects, packaging waste, wastewater, and direct emissions | Waste scale ticket, transfer note, treatment invoice, emissions monitor, fuel calculation record | material_or_substance; mass_or_volume; origin_process; disposition; treatment; compartment; monitor_result; activity_data; factor_source | Measure transferred material; calculate emissions only from collected activity data and a cited factor method. Sum separately by identity, disposition, treatment, and environmental compartment | kg, m3, or measured concentration and flow | Every transfer or monitoring interval | Same period as foreground inventory | Every represented site | per 1 kg reference flow | Scale ticket; transfer note; treatment receipt; monitor calibration; cited calculation sheet |
 
 ### Calculation Rules
 
@@ -3391,6 +3663,7 @@ Record this exchange separately so one row identifies one physical or chemical f
 | `calc_flow_normalization` | Foreground input and output rows | Normalized amount = reporting-period amount attributable to the product divided by net conforming reference output in the same period. | attributable_flow_amount; net_reference_output | flow amount per kg net packaged tea | |
 | `calc_tea_mass_balance` | Each controlled tea process | Mass-balance discrepancy = tea-material inputs plus applicable ingredients minus conforming tea outputs minus separately recorded co-products, rework transfers, samples, waste, and stock change; investigate and disclose unexplained discrepancy rather than forcing it to zero. | tea_material_inputs; ingredient_inputs; product_outputs; co_products; rework; samples; waste; stock_change | kg discrepancy and percentage of tea-material input | |
 | `calc_shared_burden_allocation` | Shared foreground utilities and services | Allocated amount = reconciled shared total multiplied by the documented allocation factor selected under section 7; the sum over products shall equal the shared total subject only to disclosed rounding. | shared_total; allocation_basis_by_product; selected_method | allocated amount by product | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

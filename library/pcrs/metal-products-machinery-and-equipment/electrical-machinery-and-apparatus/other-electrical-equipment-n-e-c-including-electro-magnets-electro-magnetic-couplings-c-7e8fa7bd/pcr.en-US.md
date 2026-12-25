@@ -101,7 +101,7 @@ Record flat-rolled silicon-electrical steel when it is cut, laminated, stacked, 
 - Amount rule: measured as-received mass issued to the included process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_core_fabrication_batch`
@@ -115,7 +115,7 @@ Record the mass of insulated winding wire issued to on-site coil winding. Declar
 - Amount rule: measured as-received wire mass issued to winding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_core_fabrication_batch`
@@ -129,7 +129,7 @@ Record industrial oxygen only when it crosses the process boundary for on-site o
 - Amount rule: supplier invoice, cylinder balance, or calibrated meter volume attributable to included fabrication
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_core_fabrication_batch`
@@ -143,7 +143,7 @@ Record metered purchased electricity used for cutting, stamping, winding, joinin
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_core_fabrication_batch`
@@ -161,7 +161,7 @@ Record weighed ferrous offcuts, punchings, laminations, and rejected steel piece
 - Amount rule: measured mass transferred out of the process as ferrous waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_core_fabrication_batch`
@@ -175,7 +175,7 @@ Record weighed copper-bearing winding offcuts and rejected wire leaving the proc
 - Amount rule: measured mass transferred out of the process as copper scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_core_fabrication_batch`
@@ -195,7 +195,7 @@ Record the mass of printed wire boards issued to the declared equipment. Declare
 - Amount rule: measured board mass issued to accepted units plus attributable rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_batch`
@@ -209,7 +209,7 @@ Record metered purchased electricity for board installation, soldering, rework, 
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_batch`
@@ -227,7 +227,7 @@ Record rejected, damaged, or off-spec printed wiring boards leaving the process 
 - Amount rule: measured mass transferred from electronic assembly as printed-board scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_batch`
@@ -247,7 +247,7 @@ Record water supplied to the included aqueous cleaning, degreasing, rinsing, or 
 - Amount rule: calibrated make-up and rinse-water meter readings or tank-balance records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_batch`
@@ -261,7 +261,7 @@ Record sodium hydroxide only when used in the declared alkaline cleaning or surf
 - Amount rule: contained sodium hydroxide mass from weighed or invoiced solution mass multiplied by verified concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_batch`
@@ -275,7 +275,7 @@ Record purchased electricity for bath circulation, heating, extraction, pumping,
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_batch`
@@ -293,7 +293,7 @@ Record the aqueous waste transferred from cleaning, rinsing, or bath maintenance
 - Amount rule: measured wastewater mass, or measured volume converted using recorded density, transferred out of the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_batch`
@@ -313,7 +313,7 @@ Record purchased electricity for final mechanical and electrical assembly, funct
 - Amount rule: process-submetered energy or auditable equipment-load calculation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_batch`
@@ -326,12 +326,14 @@ Record purchased electricity for final mechanical and electrical assembly, funct
 
 Record only accepted equipment conforming to the declared configuration and factory acceptance criteria. Rejects and rework-in-progress shall not enter the reference-product mass.
 
+Output measurement — measured net mass of accepted finished equipment released at the factory gate.
+
 - Selected flow: Finished other electrical equipment n.e.c.
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of accepted finished equipment released at the factory gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_batch`
@@ -346,14 +348,16 @@ Record only accepted equipment conforming to the declared configuration and fact
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_core_fabrication_batch` | `core_fabrication_winding` | electrical steel, magnet wire, industrial oxygen, electricity, steel scrap, copper scrap | batch issue, meter, cylinder, invoice, and waste-transfer records | product_model; batch_id; accepted_product_mass_kg; electrical_steel_kg; magnet_wire_kg; oxygen_m3; oxygen_reference_conditions; electricity_kwh; steel_scrap_kg; copper_scrap_kg; material_state; destination | reconcile calibrated scales and meters, material issues and returns, and waste transfer tickets to the same production batches | kg; m3; kWh | each batch with monthly reconciliation | at least 12 representative months or the full campaign for campaign production | every included fabrication and winding site | sum attributable records, convert electricity to MJ, and divide by accepted net product mass | calibration records; invoices; issue and return records; batch genealogy; waste transfer tickets |
-| `cp_electronic_assembly_batch` | `electronic_assembly` | printed wire board, electricity, printed-board scrap | batch issue, submeter, reject, and waste-transfer records | product_model; batch_id; accepted_product_mass_kg; board_mass_kg; board_state; electricity_kwh; board_scrap_kg; destination | reconcile board issues, returns, rejects, submeter readings, and waste transfers to accepted units | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or the full campaign | every included electronic-assembly site | sum attributable records, convert electricity to MJ, and divide by accepted net product mass | scale and meter calibration; bill of materials; reject logs; waste transfer tickets |
-| `cp_cleaning_batch` | `aqueous_cleaning_surface_prep` | process water, sodium hydroxide, electricity, metal-bearing wastewater | meter, tank-balance, chemical issue, analysis, and waste-transfer records | product_model; batch_id; accepted_product_mass_kg; water_kg; sodium_hydroxide_solution_kg; sodium_hydroxide_mass_fraction; electricity_kwh; wastewater_kg_or_m3; density; pH; dissolved_metals; suspended_metals; treatment_state; destination | reconcile calibrated meters and tank balances with chemical issues, laboratory analyses, and wastewater transfer records | kg; kWh; mass fraction | each batch or bath event with monthly reconciliation | at least 12 representative months or the full campaign | every included cleaning and surface-preparation site | calculate contained sodium hydroxide, convert electricity to MJ and wastewater volume to mass only with recorded density, then divide by accepted net product mass | calibrations; supplier concentration certificate; bath logs; laboratory reports; transfer tickets |
-| `cp_final_assembly_batch` | `final_assembly_test` | final electricity and accepted finished equipment | submeter, production release, weighing, test, and rework records | product_model; configuration_revision; batch_id; accepted_units; accepted_net_mass_kg; rejected_mass_kg; rework_status; electricity_kwh; test_specification; test_result; packaging_condition | reconcile calibrated product scales and process submeters with release and acceptance-test records | kg; kWh | each released batch with monthly reconciliation | at least 12 representative months or the full campaign | every final-assembly and acceptance-test site | convert electricity to MJ, exclude unresolved rejects and rework-in-progress, and normalize all included process totals to accepted net mass | scale and meter calibration; release records; test reports; configuration-controlled bill of materials |
+| `cp_core_fabrication_batch` | `core_fabrication_winding` | electrical steel, magnet wire, industrial oxygen, electricity, steel scrap, copper scrap | batch issue, meter, cylinder, invoice, and waste-transfer records | product_model; batch_id; accepted_product_mass_kg; electrical_steel_kg; magnet_wire_kg; oxygen_m3; oxygen_reference_conditions; electricity_kwh; steel_scrap_kg; copper_scrap_kg; material_state; destination | reconcile calibrated scales and meters, material issues and returns, and waste transfer tickets to the same production batches. sum attributable records, convert electricity to MJ, and divide by accepted net product mass | kg; m3; kWh | each batch with monthly reconciliation | at least 12 representative months or the full campaign for campaign production | every included fabrication and winding site | per 1 kg reference flow | calibration records; invoices; issue and return records; batch genealogy; waste transfer tickets |
+| `cp_electronic_assembly_batch` | `electronic_assembly` | printed wire board, electricity, printed-board scrap | batch issue, submeter, reject, and waste-transfer records | product_model; batch_id; accepted_product_mass_kg; board_mass_kg; board_state; electricity_kwh; board_scrap_kg; destination | reconcile board issues, returns, rejects, submeter readings, and waste transfers to accepted units. sum attributable records, convert electricity to MJ, and divide by accepted net product mass | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or the full campaign | every included electronic-assembly site | per 1 kg reference flow | scale and meter calibration; bill of materials; reject logs; waste transfer tickets |
+| `cp_cleaning_batch` | `aqueous_cleaning_surface_prep` | process water, sodium hydroxide, electricity, metal-bearing wastewater | meter, tank-balance, chemical issue, analysis, and waste-transfer records | product_model; batch_id; accepted_product_mass_kg; water_kg; sodium_hydroxide_solution_kg; sodium_hydroxide_mass_fraction; electricity_kwh; wastewater_kg_or_m3; density; pH; dissolved_metals; suspended_metals; treatment_state; destination | reconcile calibrated meters and tank balances with chemical issues, laboratory analyses, and wastewater transfer records. calculate contained sodium hydroxide, convert electricity to MJ and wastewater volume to mass only with recorded density, then divide by accepted net product mass | kg; kWh; mass fraction | each batch or bath event with monthly reconciliation | at least 12 representative months or the full campaign | every included cleaning and surface-preparation site | per 1 kg reference flow | calibrations; supplier concentration certificate; bath logs; laboratory reports; transfer tickets |
+| `cp_final_assembly_batch` | `final_assembly_test` | final electricity and accepted finished equipment | submeter, production release, weighing, test, and rework records | product_model; configuration_revision; batch_id; accepted_units; accepted_net_mass_kg; rejected_mass_kg; rework_status; electricity_kwh; test_specification; test_result; packaging_condition | reconcile calibrated product scales and process submeters with release and acceptance-test records. convert electricity to MJ, exclude unresolved rejects and rework-in-progress, and normalize all included process totals to accepted net mass | kg; kWh | each released batch with monthly reconciliation | at least 12 representative months or the full campaign | every final-assembly and acceptance-test site | per 1 kg reference flow | scale and meter calibration; release records; test reports; configuration-controlled bill of materials |
 
 ### Calculation Rules
 

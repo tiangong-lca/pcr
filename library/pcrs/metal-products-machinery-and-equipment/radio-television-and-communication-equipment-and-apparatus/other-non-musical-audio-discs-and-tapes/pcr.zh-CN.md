@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 其他非音乐类音频光盘和磁带 `c034b78e-2758-4e41-a0dd-6932715d2beb` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -103,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测的批次未记录光学介质投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：光盘路线每 1 kg 经接收的已记录成品载体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_campaign_mass_balance`
@@ -117,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测的批次未记录磁性介质投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：磁带路线每 1 kg 经接收的已记录成品载体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_campaign_mass_balance`
@@ -131,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次计量电力扣除有记录的非生产负荷；共用电表无法细分时按第 7 节分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 经接收的已记录成品载体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_campaign_electricity`
@@ -148,12 +148,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过声明的内容完整性和播放接收检查，并且符合第 1 节产品边界的载体。
 
+产出计量　批次归一化后恰为 1 kg。
+
 - 选定流：其他非音乐类音频光盘和磁带 `c034b78e-2758-4e41-a0dd-6932715d2beb`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：批次归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_campaign_mass_balance`
@@ -169,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越前景边界的光盘路线不合格品实测质量或质量平衡核算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：光盘路线每 1 kg 经接收的已记录成品载体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_campaign_mass_balance`
@@ -183,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越前景边界的磁带路线不合格品实测质量或质量平衡核算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：磁带路线每 1 kg 经接收的已记录成品载体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_campaign_mass_balance`
@@ -200,12 +202,14 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_campaign_mass_balance` | `recording_finishing` | 未记录载体投入、经接收成品和路线特定不合格品 | 地磅、校准秤、生产件数和不合格品日志 | campaign_id; format; route; input_mass_kg; accepted_count; accepted_sample_mass_kg; accepted_output_mass_kg; optical_reject_mass_kg; magnetic_reject_mass_kg; waste_destination | 称量批次投入和不合格品；直接称量合格输出，或使用批次特定实测平均质量把件数换算为质量 | kg | 每个批次，并记录每批不合格品 | 覆盖正常格式和运行条件的代表性生产期 | 每个录制或复制场址和生产线 | 按批次汇总路线特定质量；核对投入、合格输出、在制品留存和不合格品；归一化到 1 kg 合格输出 | 有效校准记录；签字的生产和不合格品日志；件数转质量抽样记录；有记录的核对结果 |
-| `cp_campaign_electricity` | `recording_finishing` | 交付电力 | 结算电表、分表、设备记录仪和生产计划 | meter_id; reading_start_kWh; reading_end_kWh; logger_kWh; campaign_start; campaign_end; downtime_kWh; non_production_kWh; accepted_output_mass_kg | 优先使用批次分表；否则把电表读数与运行日志核对，并采用分配规则 | 保留 kWh，投影为 MJ | 每个批次或连续记录后按批次汇总 | 与质量平衡相同的生产期 | 每个场址和纳入生产线 | 批次净 kWh = 终止读数减起始读数，再减有记录的停机和非生产用电；除以合格输出 kg；乘 3.6 得 MJ/kg | 电表规范或校准证据；带时间戳读数；生产计划；分配记录 |
+| `cp_campaign_mass_balance` | `recording_finishing` | 未记录载体投入、经接收成品和路线特定不合格品 | 地磅、校准秤、生产件数和不合格品日志 | campaign_id; format; route; input_mass_kg; accepted_count; accepted_sample_mass_kg; accepted_output_mass_kg; optical_reject_mass_kg; magnetic_reject_mass_kg; waste_destination | 称量批次投入和不合格品；直接称量合格输出，或使用批次特定实测平均质量把件数换算为质量。按批次汇总路线特定质量；核对投入、合格输出、在制品留存和不合格品；归一化到 1 kg 合格输出 | kg | 每个批次，并记录每批不合格品 | 覆盖正常格式和运行条件的代表性生产期 | 每个录制或复制场址和生产线 | 每 1 kg 参考流 | 有效校准记录；签字的生产和不合格品日志；件数转质量抽样记录；有记录的核对结果 |
+| `cp_campaign_electricity` | `recording_finishing` | 交付电力 | 结算电表、分表、设备记录仪和生产计划 | meter_id; reading_start_kWh; reading_end_kWh; logger_kWh; campaign_start; campaign_end; downtime_kWh; non_production_kWh; accepted_output_mass_kg | 优先使用批次分表；否则把电表读数与运行日志核对，并采用分配规则。批次净 kWh = 终止读数减起始读数，再减有记录的停机和非生产用电；除以合格输出 kg；乘 3.6 得 MJ/kg | 保留 kWh，投影为 MJ | 每个批次或连续记录后按批次汇总 | 与质量平衡相同的生产期 | 每个场址和纳入生产线 | 每 1 kg 参考流 | 电表规范或校准证据；带时间戳读数；生产计划；分配记录 |
 
 ### 计算规则
 

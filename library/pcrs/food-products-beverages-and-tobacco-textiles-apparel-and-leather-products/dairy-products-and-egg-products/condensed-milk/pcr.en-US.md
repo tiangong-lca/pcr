@@ -35,11 +35,11 @@ Codex composition limits, quality factors, and dairy naming rules are used only 
 | How much | 1 kg net condensed milk product |
 | How well | Conforming to the declared milkfat, total milk solids, milk-protein-in-solids-not-fat, sweetener, quality, and package specifications |
 | How long or cycle | One production lot at the manufacturing gate; no use-duration service is claimed |
-| reference_flow_link | Net saleable product output of `final_packaging_and_dispatch` |
+| reference_flow_link | `reference_condensed_milk` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Condensed Milk `5db242cb-3e7b-46fc-89cc-d676dd2a1fd3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Codex composition limits, quality factors, and dairy naming rules are used only 
 | Required qualifiers | product subtype; sweetener type and mass fraction; milkfat mass fraction; total milk-solids mass fraction; milk protein in milk-solids-not-fat; package or bulk-dispatch format and net mass; production technology; production geography; reference period; allocation method |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data-package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net saleable product output of `final_packaging_and_dispatch`
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record each received milk, milk powder, cream, milkfat product, milk retentate, 
 - Amount rule: measured received mass consumed by the represented lots, corrected for inventory change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
@@ -126,7 +128,7 @@ Record water added to product or used in directly attributable reception and sta
 - Amount rule: metered or batch-recorded water consumed in the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -160,7 +162,7 @@ Record the mass transferred to the concentration process, with composition and i
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
@@ -182,7 +184,7 @@ Record cream, skim milk, or other standardized components only when they leave t
 - Amount rule: measured exported co-product mass, zero when no component leaves the system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
@@ -206,7 +208,7 @@ Record spilled or rejected milk, cleaning liquid, and other reception losses by 
 - Amount rule: measured or mass-balance-calculated waste sent to each treatment route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_losses`
@@ -234,13 +236,15 @@ No direct elementary output is prescribed for this process. Any measured direct 
 
 Record the measured internal transfer from milk reception and standardization.
 
+Source basis — per 1 kg bulk condensed milk output.
+
 - Selected flow: Standardized milk intermediate; Tiangong flow UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured standardized milk transferred into the represented batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg bulk condensed milk output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
 - Range: Provisional concentration-feed QA guardrail
@@ -261,7 +265,7 @@ Record sugar separately from potable water, sodium chloride, composition-adjusti
 - Amount rule: measured issued mass minus documented returns for each represented ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
@@ -284,7 +288,7 @@ Record fuel by mass or volume and purchased steam by delivered energy; retain lo
 - Amount rule: metered thermal energy allocated to represented heat treatment and concentration operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -307,7 +311,7 @@ Record metered electricity for pumps, vacuum generation, concentration, cooling,
 - Amount rule: metered or engineering-allocated electricity consumed by represented operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -330,7 +334,7 @@ Record process water and clean-in-place water attributable to represented batche
 - Amount rule: metered water intake allocated to concentration and formulation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -360,13 +364,15 @@ No elementary input is prescribed; upstream resources and emissions remain in li
 
 Record bulk condensed milk transferred to final cooling, finishing, and dispatch with lot composition and mass retained.
 
+Source basis — per 1 kg bulk condensed milk output.
+
 - Selected flow: Bulk condensed milk intermediate; Tiangong flow UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg bulk condensed milk output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_materials`
 - Range: Bulk-output normalization check
@@ -388,7 +394,7 @@ Record evaporator condensate as an internal or exported product flow only when i
 - Amount rule: measured condensate reused or exported, split by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -412,7 +418,7 @@ Record cleaning wastewater, unrecovered condensate routed to treatment, off-spec
 - Amount rule: measured discharge plus mass-balance-calculated product loss, split by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_losses`
@@ -437,7 +443,7 @@ Include this row only when fuel is combusted inside the foreground boundary. Det
 - Amount rule: fuel quantity multiplied by the documented carrier-specific carbon dioxide factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -465,7 +471,7 @@ Record the measured internal transfer from concentration and formulation.
 - Amount rule: measured bulk transfer mass attributable to saleable and rejected units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_output`
@@ -487,7 +493,7 @@ Record primary, secondary, and attributable transport packaging separately by ma
 - Amount rule: issued packaging minus documented unused returns, including expected line rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_output`
@@ -509,7 +515,7 @@ Record electricity used for cooling, agitation or crystallization control, filli
 - Amount rule: metered or engineering-allocated electricity consumed by represented operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -538,12 +544,14 @@ No elementary input is prescribed; upstream burdens remain in linked product dat
 
 This is the sole reference product output. Normalize the completed inventory to exactly 1 kg net product while retaining the actual gross production and reject records used in the calculation.
 
+Output measurement — fixed reference output of 1 kg net saleable condensed milk.
+
 - Selected flow: Condensed Milk `5db242cb-3e7b-46fc-89cc-d676dd2a1fd3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg net saleable condensed milk
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Range: Exact reference-flow normalization
@@ -567,7 +575,7 @@ Record off-spec condensed milk and packaging rejects separately by material and 
 - Amount rule: measured rejected mass sent to each reuse, recycling, recovery, or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable condensed milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_output`
@@ -599,11 +607,11 @@ No direct elementary output is prescribed for this process. Add any measured ref
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_materials` | `milk_reception_and_standardization`; `concentration_and_formulation` | received materials, internal transfers, formulation ingredients, composition, and exported dairy components | weighbridge, calibrated tank or line meter, batch sheet, inventory ledger, laboratory release record | material id; supplier; lot; opening and closing inventory; received, issued, returned, transferred, and exported mass; milkfat; total milk solids; protein in milk-solids-not-fat; sweetener fraction | reconcile physical meter or scale records with batch and inventory records | kg; kg/kg | each lot, aggregated monthly or annually | at least 12 representative consecutive months or the full campaign when shorter | all included lines and storage tanks | sum net consumed or transferred mass by material and lot, then divide by net saleable reference-product mass | calibration records; inventory reconciliation; lot traceability; laboratory method and quality-control results |
-| `cp_utilities` | all process ids | electricity, fuels, steam, water, and recovered condensate | fiscal or submeter reading, fuel invoice, boiler log, utility allocation record | meter id; opening and closing reading; unit; fuel quantity; heating-value basis; steam conditions; condensate quantity; allocation driver; downtime | prefer process submeters; otherwise allocate a reconciled site total using documented operating hours, throughput, or engineering load | kWh; MJ; kg; m3 | continuous or per shift, aggregated monthly | same reference period as production | all included utilities and directly attributable auxiliaries | subtract verified non-PCR uses and divide the remaining amount by net saleable product; retain the allocation driver | meter calibration; invoice reconciliation; site energy and water balance; allocation worksheet |
-| `cp_wastewater_and_losses` | `milk_reception_and_standardization`; `concentration_and_formulation` | product loss, cleaning liquid, condensate disposition, wastewater, and treatment route | effluent meter, waste ticket, batch deviation, mass-balance record, laboratory analysis | stream id; origin; mass or volume; density; product solids; COD or other reported pollutant; destination; treatment; date | measure each material route; calculate unmeasured product loss only as a disclosed residual | kg; m3; kg pollutant | per batch or daily, aggregated monthly | same reference period as production | every included discharge and loss route | sum by stream and destination, convert with measured density where needed, and normalize to reference output | meter calibration; chain-of-custody or treatment ticket; laboratory result; signed mass-balance review |
-| `cp_packaging_and_output` | `final_packaging_and_dispatch` | packaging input, gross product, net saleable output, off-spec product, and packaging reject | bill of materials, line counter, checkweigher, warehouse release, reject log | product lot; package material; units issued, returned, filled, accepted, and rejected; declared net mass; bulk dispatch mass; waste destination | reconcile packaging issue and line-output records to released product and rejects | kg; item | each packaging lot or production shift | same reference period as production | every included package or bulk-dispatch format | calculate net saleable product from accepted units and verified net mass; aggregate materials and rejects by type | checkweigher calibration; bill of materials; warehouse reconciliation; reject disposition record |
-| `cp_direct_emissions` | `concentration_and_formulation` | direct fuel-combustion and other measured releases | fuel record, continuous monitor, stack test, leak log, emission calculation | fuel quantity; carbon content or factor; oxidation factor; monitored concentration and flow; operating time; refrigerant added and recovered | use monitored mass where available; otherwise calculate from collected activity and a cited carrier-specific factor | kg; kg/h; concentration unit | per fuel lot, monitoring interval, test, or maintenance event | same reference period as production | all in-boundary combustion and direct release points | calculate by source, sum over the reference period, and divide by net saleable output without including upstream emissions | meter or monitor calibration; laboratory report; factor reference; calculation review |
+| `cp_batch_materials` | `milk_reception_and_standardization`; `concentration_and_formulation` | received materials, internal transfers, formulation ingredients, composition, and exported dairy components | weighbridge, calibrated tank or line meter, batch sheet, inventory ledger, laboratory release record | material id; supplier; lot; opening and closing inventory; received, issued, returned, transferred, and exported mass; milkfat; total milk solids; protein in milk-solids-not-fat; sweetener fraction | reconcile physical meter or scale records with batch and inventory records. sum net consumed or transferred mass by material and lot, then divide by net saleable reference-product mass | kg; kg/kg | each lot, aggregated monthly or annually | at least 12 representative consecutive months or the full campaign when shorter | all included lines and storage tanks | per 1 kg reference flow | calibration records; inventory reconciliation; lot traceability; laboratory method and quality-control results |
+| `cp_utilities` | all process ids | electricity, fuels, steam, water, and recovered condensate | fiscal or submeter reading, fuel invoice, boiler log, utility allocation record | meter id; opening and closing reading; unit; fuel quantity; heating-value basis; steam conditions; condensate quantity; allocation driver; downtime | prefer process submeters; otherwise allocate a reconciled site total using documented operating hours, throughput, or engineering load. subtract verified non-PCR uses and divide the remaining amount by net saleable product; retain the allocation driver | kWh; MJ; kg; m3 | continuous or per shift, aggregated monthly | same reference period as production | all included utilities and directly attributable auxiliaries | per 1 kg reference flow | meter calibration; invoice reconciliation; site energy and water balance; allocation worksheet |
+| `cp_wastewater_and_losses` | `milk_reception_and_standardization`; `concentration_and_formulation` | product loss, cleaning liquid, condensate disposition, wastewater, and treatment route | effluent meter, waste ticket, batch deviation, mass-balance record, laboratory analysis | stream id; origin; mass or volume; density; product solids; COD or other reported pollutant; destination; treatment; date | measure each material route; calculate unmeasured product loss only as a disclosed residual. sum by stream and destination, convert with measured density where needed, and normalize to reference output | kg; m3; kg pollutant | per batch or daily, aggregated monthly | same reference period as production | every included discharge and loss route | per 1 kg reference flow | meter calibration; chain-of-custody or treatment ticket; laboratory result; signed mass-balance review |
+| `cp_packaging_and_output` | `final_packaging_and_dispatch` | packaging input, gross product, net saleable output, off-spec product, and packaging reject | bill of materials, line counter, checkweigher, warehouse release, reject log | product lot; package material; units issued, returned, filled, accepted, and rejected; declared net mass; bulk dispatch mass; waste destination | reconcile packaging issue and line-output records to released product and rejects. calculate net saleable product from accepted units and verified net mass; aggregate materials and rejects by type | kg; item | each packaging lot or production shift | same reference period as production | every included package or bulk-dispatch format | per 1 kg reference flow | checkweigher calibration; bill of materials; warehouse reconciliation; reject disposition record |
+| `cp_direct_emissions` | `concentration_and_formulation` | direct fuel-combustion and other measured releases | fuel record, continuous monitor, stack test, leak log, emission calculation | fuel quantity; carbon content or factor; oxidation factor; monitored concentration and flow; operating time; refrigerant added and recovered | use monitored mass where available; otherwise calculate from collected activity and a cited carrier-specific factor. calculate by source, sum over the reference period, and divide by net saleable output without including upstream emissions | kg; kg/h; concentration unit | per fuel lot, monitoring interval, test, or maintenance event | same reference period as production | all in-boundary combustion and direct release points | per 1 kg reference flow | meter or monitor calibration; laboratory report; factor reference; calculation review |
 
 ### Calculation Rules
 
@@ -615,6 +623,7 @@ No direct elementary output is prescribed for this process. Add any measured ref
 | `calc_mass_balance` | each process and reporting period | mass-balance residual = total wet-mass inputs - measured product and co-product outputs - measured waste and wastewater outputs - quantified water vapour or other measured releases; investigate and disclose material residuals | batch materials; product output; condensate; waste; wastewater; emissions | kg and percent residual | `mass-balance-identity` |
 | `calc_energy` | purchased energy | delivered energy = metered energy or fuel quantity × documented heating value; keep electricity and each fuel carrier separate | utility records from `cp_utilities` | kWh electricity and MJ thermal energy per reference product | `eu-fdm-bat-2019-2031` |
 | `calc_allocation_factor` | exported co-products | allocation factor = selected documented physical or economic indicator for one output divided by the sum of that indicator across jointly produced outputs | output quantities and solids or contemporaneous price records | dimensionless burden share | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 净产品质量 1 kg |
 | How well | 符合采购方声明的高速钢牌号、尺寸、形态、表面状态和交付状态 |
 | How long or cycle | 一个已完成的生产和发运批次；不表示使用阶段寿命 |
-| reference_flow_link | 1 kg 合格厂门产品输出等于 1 kg 参考流 |
+| reference_flow_link | `pr_hss_bars_rods` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 高速钢棒材和杆材 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 高速钢牌号及适用的牌号规范；直棒或杆材/盘卷形态；公称尺寸和尺寸公差；热加工技术；热处理状态；表面状态；钢坯来源和钢坯生产路线；生产场址和地理区域；基准期；净质量及包装排除说明 |
 
 构建前景数据包时，每项必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。Tiangong 参考产品 UUID 缺失仍是明确的审查事项，不得用相邻的普通合金钢、硅锰钢、非合金钢或平板钢材流替代。
+
+产品及交付条件　1 kg 合格厂门产品输出等于 1 kg 参考流
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量或经库存核对后投入生产批次的钢坯质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -116,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由炉级记录或有理据的场址级记录分配至所声明产品批次的天然气计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_metering`
@@ -131,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景过程计量电量；缺少分表时，使用有文件依据的方法从场址电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
@@ -146,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量供应至适用前景燃烧器的氧气；未富氧时根据炉窑记录将本行标为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：采用富氧时，每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_metering`
@@ -161,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量补充水减去有记录的前景边界外过程转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_metering`
@@ -176,7 +178,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付溶液质量乘以批次特定 NaOH 质量分数，并根据清洗槽期初和期末库存调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：采用 NaOH 清洗时，每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -194,12 +196,14 @@ sync_with: pcr.en-US.md
 
 这是所声明交付状态下完成全部生产者实施工序后的参考产品输出。在确认该产品类别的精确公开 state-100 流之前，UUID 保持为空。
 
+产出计量　参考产品输出 1 kg；归一化前保留生产批次实测输出。
+
 - 选定流：高速钢棒材和杆材
 - 流属性/单位：质量 / kg
-- 数量规则：参考产品输出 1 kg；归一化前保留生产批次实测输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 合格厂门产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`un-cpc-3-0-structure-2025`
@@ -215,7 +219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量分离的氧化铁皮，根据储存期初和期末库存调整，并归属至所声明产品批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -230,7 +234,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量或由体积和密度计算送往场内或场外处理的废液，并根据槽液库存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：采用碱洗时，每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -247,7 +251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场址实测直接化石源 CO2，或与天然气记录核对且单独记录的燃料碳计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格高速钢棒材或杆材输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_air_emissions`
@@ -264,15 +268,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `billet_to_bar_rod` | 钢坯、产品、氢氧化钠、轧制氧化铁皮和废碱液 | 校准后的磅单、批次单、采购记录、槽液记录和库存记录 | lot_id; grade; input_mass_kg; output_mass_kg; solution_mass_kg; concentration_mass_fraction; waste_mass_kg; opening_inventory_kg; closing_inventory_kg | 按牌号和批次核对实物收货、领用、退回、产品质量和废物转移 | kg | 每批；每月和每年汇总 | 优先采用一个代表性年度；较短时期应说明理由并覆盖所有声明运行模式 | 生产场址及指定前景产线 | 汇总跨边界数量，加期末库存、减期初库存，仅分配有文件依据的共用量，再除以合格产品质量 | 衡器校准；库存核对；证书；槽液分析；废物转移记录；异常日志 |
-| `cp_gas_metering` | `billet_to_bar_rod` | 气态天然气和工业氧气 | 经校准的炉窑或供应流量计及供应商对账单 | timestamp; meter_id; gas_identity; volume; temperature; pressure; wet_dry_basis; product_lot; furnace_status | 在批次或生产周期边界读取流量计并与供应商总量核对；换算至同一声明体积参考状态 | m3 | 连续或每班；每月核对 | 与产品输出相同的代表性时期，并覆盖所有适用炉窑模式 | 生产场址及适用炉窑 | 汇总按实测炉窑运行或有文件依据的因果分配归属的标准化气体体积，再除以合格产品质量 | 流量计校准；供应商核对；炉窑日志；分配理由 |
-| `cp_energy_metering` | `billet_to_bar_rod` | 外购电力 | 结算电表、分表或设备电表记录 | timestamp; meter_id; kWh; voltage_level; supplier_or_grid; product_lot; equipment_status | 优先使用过程分表；否则核对场址购电，并按有文件依据的设备负荷、时间或加工质量进行分配 | kWh 和 MJ | 连续或每班；每月核对 | 与产品输出和全部声明路线状态相同的代表性时期 | 生产场址及前景设备 | 扣除有记录的外送电量和范围外用电，将 kWh 换算为 MJ，仅分配剩余共用电量，再除以合格产品质量 | 电表校准；发票核对；负荷研究；电网或供应商证据 |
-| `cp_water_metering` | `billet_to_bar_rod` | 工艺补充水 | 经校准的补水表、储罐记录和水量平衡记录 | timestamp; meter_id; source; volume_or_mass; temperature; density; recycle_flow; discharge_flow; product_lot | 计量跨越前景边界的净用水，并核对补充、循环、蒸发和排放 | kg | 连续或每日；每月核对 | 与产品输出相同的代表性时期；停机和维护影响重大时一并覆盖 | 生产场址及除鳞或冷却回路 | 必要时用有文件依据的密度将体积换算为质量，扣除范围外转移，再将净补充水除以合格产品质量 | 仪表校准；年度水量平衡；维护日志；核对差异 |
-| `cp_direct_air_emissions` | `billet_to_bar_rod` | 直接化石源二氧化碳 | 烟气监测、法定排放报告或燃料碳清单 | source_id; timestamp; fossil_CO2_kg; measurement_method; natural_gas_volume; carbon_factor; oxidation_factor; product_lot | 有条件时使用排放源特定监测；否则保留透明的燃料碳计算并与天然气流量计核对 | kg | 连续、生产周期或报告期；每年核对 | 与天然气记录相同的代表性时期及前景燃烧源 | 仅限生产场址的前景炉窑 | 汇总范围内排放源的直接化石源 CO2，排除上游发电和场外供应排放，再除以合格产品质量 | 监测 QA/QC；计算工作簿；燃料证书；法定报告或清单核对 |
+| `cp_material_mass_balance` | `billet_to_bar_rod` | 钢坯、产品、氢氧化钠、轧制氧化铁皮和废碱液 | 校准后的磅单、批次单、采购记录、槽液记录和库存记录 | lot_id; grade; input_mass_kg; output_mass_kg; solution_mass_kg; concentration_mass_fraction; waste_mass_kg; opening_inventory_kg; closing_inventory_kg | 按牌号和批次核对实物收货、领用、退回、产品质量和废物转移。汇总跨边界数量，加期末库存、减期初库存，仅分配有文件依据的共用量，再除以合格产品质量 | kg | 每批；每月和每年汇总 | 优先采用一个代表性年度；较短时期应说明理由并覆盖所有声明运行模式 | 生产场址及指定前景产线 | 每 1 kg 参考流 | 衡器校准；库存核对；证书；槽液分析；废物转移记录；异常日志 |
+| `cp_gas_metering` | `billet_to_bar_rod` | 气态天然气和工业氧气 | 经校准的炉窑或供应流量计及供应商对账单 | timestamp; meter_id; gas_identity; volume; temperature; pressure; wet_dry_basis; product_lot; furnace_status | 在批次或生产周期边界读取流量计并与供应商总量核对；换算至同一声明体积参考状态。汇总按实测炉窑运行或有文件依据的因果分配归属的标准化气体体积，再除以合格产品质量 | m3 | 连续或每班；每月核对 | 与产品输出相同的代表性时期，并覆盖所有适用炉窑模式 | 生产场址及适用炉窑 | 每 1 kg 参考流 | 流量计校准；供应商核对；炉窑日志；分配理由 |
+| `cp_energy_metering` | `billet_to_bar_rod` | 外购电力 | 结算电表、分表或设备电表记录 | timestamp; meter_id; kWh; voltage_level; supplier_or_grid; product_lot; equipment_status | 优先使用过程分表；否则核对场址购电，并按有文件依据的设备负荷、时间或加工质量进行分配。扣除有记录的外送电量和范围外用电，将 kWh 换算为 MJ，仅分配剩余共用电量，再除以合格产品质量 | kWh 和 MJ | 连续或每班；每月核对 | 与产品输出和全部声明路线状态相同的代表性时期 | 生产场址及前景设备 | 每 1 kg 参考流 | 电表校准；发票核对；负荷研究；电网或供应商证据 |
+| `cp_water_metering` | `billet_to_bar_rod` | 工艺补充水 | 经校准的补水表、储罐记录和水量平衡记录 | timestamp; meter_id; source; volume_or_mass; temperature; density; recycle_flow; discharge_flow; product_lot | 计量跨越前景边界的净用水，并核对补充、循环、蒸发和排放。必要时用有文件依据的密度将体积换算为质量，扣除范围外转移，再将净补充水除以合格产品质量 | kg | 连续或每日；每月核对 | 与产品输出相同的代表性时期；停机和维护影响重大时一并覆盖 | 生产场址及除鳞或冷却回路 | 每 1 kg 参考流 | 仪表校准；年度水量平衡；维护日志；核对差异 |
+| `cp_direct_air_emissions` | `billet_to_bar_rod` | 直接化石源二氧化碳 | 烟气监测、法定排放报告或燃料碳清单 | source_id; timestamp; fossil_CO2_kg; measurement_method; natural_gas_volume; carbon_factor; oxidation_factor; product_lot | 有条件时使用排放源特定监测；否则保留透明的燃料碳计算并与天然气流量计核对。汇总范围内排放源的直接化石源 CO2，排除上游发电和场外供应排放，再除以合格产品质量 | kg | 连续、生产周期或报告期；每年核对 | 与天然气记录相同的代表性时期及前景燃烧源 | 仅限生产场址的前景炉窑 | 每 1 kg 参考流 | 监测 QA/QC；计算工作簿；燃料证书；法定报告或清单核对 |
 
 ### 计算规则
 

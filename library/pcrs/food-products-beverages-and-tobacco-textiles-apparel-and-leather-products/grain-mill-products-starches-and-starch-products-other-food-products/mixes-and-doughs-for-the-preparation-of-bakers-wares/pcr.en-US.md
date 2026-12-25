@@ -35,11 +35,13 @@ Included products are retail, food-service, or industrial dry bakery premixes; u
 | How much | 1 kg net product, excluding packaging |
 | How well | Conforming to the declared `route_code`, formulation, leavening mode, moisture, make-up state, storage temperature, shelf-life, and quality specification |
 | How long or cycle | One production campaign normalized to 1 kg of released product after route-specific storage to the declared factory gate |
-| reference_flow_link | 0252f353-8398-4eab-9e26-6a13e4b4f06b |
+| reference_flow_link | `reference_product_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Mixes and doughs for the preparation of bakers' wares `0252f353-8398-4eab-9e26-6a13e4b4f06b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +51,8 @@ Included products are retail, food-service, or industrial dry bakery premixes; u
 The Tiangong record has a verified UUID, English base name, CPC 23180 classification leaf, `Product flow` type, and `Mass` quantitative reference. Its `common:generalComment` incorrectly states CPC 232. Treat that comment as a metadata defect: it is not evidence for scope, process selection, amounts, or any other methodological rule.
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — 0252f353-8398-4eab-9e26-6a13e4b4f06b
 
 ## 4. Measurement and Unit Rules
 
@@ -114,12 +118,14 @@ When constructing a foreground data package, every item in `Required qualifiers`
 
 Record wheat flour only when present in the locked formulation.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Wheat flour
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return, normalized to released product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -129,12 +135,14 @@ Record wheat flour only when present in the locked formulation.
 
 Record rice flour separately when used, including gluten-free formulations.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Rice flour
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return, normalized to released product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -144,12 +152,14 @@ Record rice flour separately when used, including gluten-free formulations.
 
 Record maize flour separately when used.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Maize flour
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return, normalized to released product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -159,12 +169,14 @@ Record maize flour separately when used.
 
 Record potato starch separately when used as a formulation ingredient; the input does not change the output category identity.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Potato starch
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return, normalized to released product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -174,12 +186,14 @@ Record potato starch separately when used as a formulation ingredient; the input
 
 Record added formulation water separately from cleaning water and ingredient moisture.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Potable water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or weighed water charged to the locked formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
@@ -189,12 +203,14 @@ Record added formulation water separately from cleaning water and ingredient moi
 
 Record baker's yeast only for yeast or mixed leavening modes.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Baker's yeast
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue, reported as received product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -204,12 +220,14 @@ Record baker's yeast only for yeast or mixed leavening modes.
 
 Record food-grade sodium chloride separately when used.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -219,12 +237,14 @@ Record food-grade sodium chloride separately when used.
 
 Record sucrose separately from other sweeteners when used.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Sucrose
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -234,12 +254,14 @@ Record sucrose separately from other sweeteners when used.
 
 Record palm shortening separately when used; another fat or oil requires its own named atomic flow card in the foreground package.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Palm shortening
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -249,12 +271,14 @@ Record palm shortening separately when used; another fat or oil requires its own
 
 Record skim milk powder separately when used.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Skim milk powder
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -264,12 +288,14 @@ Record skim milk powder separately when used.
 
 Record whole egg powder separately when used; liquid egg requires its own named row in the foreground package.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Whole egg powder
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -279,12 +305,14 @@ Record whole egg powder separately when used; liquid egg requires its own named 
 
 Record sodium hydrogen carbonate separately for chemical or mixed leavening.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Sodium hydrogen carbonate
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -294,12 +322,14 @@ Record sodium hydrogen carbonate separately for chemical or mixed leavening.
 
 Record monocalcium phosphate separately when it is the declared leavening acid.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Monocalcium phosphate
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -309,12 +339,14 @@ Record monocalcium phosphate separately when it is the declared leavening acid.
 
 Record the declared mono- and diglyceride emulsifier preparation separately when used.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Mono- and diglycerides of fatty acids
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -324,12 +356,14 @@ Record the declared mono- and diglyceride emulsifier preparation separately when
 
 Record the formulated alpha-amylase preparation separately when used, using purchased preparation mass rather than active enzyme mass unless both are reported.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Alpha-amylase enzyme preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue of the purchased preparation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -339,12 +373,14 @@ Record the formulated alpha-amylase preparation separately when used, using purc
 
 Record calcium propionate separately when used as a preservative.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Calcium propionate
 - Flow property / unit: Mass / kg
 - Amount rule: Net batch issue minus documented return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
@@ -354,12 +390,14 @@ Record calcium propionate separately when used as a preservative.
 
 Record electricity for unloading, conveying, storage, sieving before dosing, and weighing that is attributable to the selected formulation.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or calculated equipment power × operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_dosing_energy`
@@ -381,13 +419,15 @@ Record electricity for unloading, conveying, storage, sieving before dosing, and
 
 Record the mass transferred to dry blending or wet mixing; ingredient identities remain available in the underlying inventory.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Dosed formulation batch
 - Flow property / unit: Mass / kg
 - Amount rule: Sum of net individual ingredient charges after receiving and dosing losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_mass`
 - Sources:
@@ -398,12 +438,14 @@ Record the mass transferred to dry blending or wet mixing; ingredient identities
 
 Record separately weighed wheat-flour spills and rejected wheat flour sent to the declared treatment route. Each other discarded ingredient shall use its own specifically named atomic waste-flow card.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Waste wheat flour
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded ingredient mass net of documented return or rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_dosing_losses`
@@ -421,12 +463,14 @@ Record separately weighed wheat-flour spills and rejected wheat flour sent to th
 
 Record paper ingredient sacks discarded after emptying; reusable or returned packaging is reported separately.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Waste kraft paper sacks
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed discarded paper sack mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_dosing_losses`
@@ -436,12 +480,14 @@ Record paper ingredient sacks discarded after emptying; reusable or returned pac
 
 Record plastic ingredient liners discarded after emptying.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Waste polyethylene liners
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed discarded liner mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_dosing_losses`
@@ -453,12 +499,14 @@ Record plastic ingredient liners discarded after emptying.
 
 Record captured-and-released or directly emitted flour particulate mass from receiving and dosing, based on monitoring or a documented site emission calculation.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Particulate matter, flour dust, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emission or calculated handled mass × site-specific release factor after control
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_dosing_losses`
@@ -474,13 +522,15 @@ Record captured-and-released or directly emitted flour particulate mass from rec
 
 Record the dosed formulation entering the dry route without adding wet-route material.
 
+Source basis — per 1,000 kg dry blend output.
+
 - Selected flow: Dosed dry formulation batch
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transferred batch mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg dry blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_blend_records`
 - Sources:
@@ -489,13 +539,15 @@ Record the dosed formulation entering the dry route without adding wet-route mat
 
 Record electricity for sieving, conveying, blending, and dust collection on the dry route.
 
+Source basis — per 1,000 kg dry blend output.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or equipment power × operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_blend_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -516,13 +568,15 @@ Record electricity for sieving, conveying, blending, and dust collection on the 
 
 Record dry premix released to packaging.
 
+Source basis — per 1,000 kg dry blend output.
+
 - Selected flow: Blended dry bakery premix
 - Flow property / unit: Mass / kg
 - Amount rule: Measured good output mass after dry blending
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg dry blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_blend_records`
 - Sources:
@@ -533,13 +587,15 @@ Record dry premix released to packaging.
 
 Record screened oversize, off-specification blend, and unreworked line residue as one declared waste treatment flow only when their treatment route is the same; otherwise split them.
 
+Source basis — per 1,000 kg dry blend output.
+
 - Selected flow: Rejected dry bakery premix
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dry reject mass net of documented same-product rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_blend_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -558,13 +614,15 @@ Record screened oversize, off-specification blend, and unreworked line residue a
 
 Record dry blending particulate released after the actual control system.
 
+Source basis — per 1,000 kg dry blend output.
+
 - Selected flow: Particulate matter, flour dust, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emission or calculated handled mass × site-specific release factor after control
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry blend output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_blend_records`
 - Sources: `eu-fdm-bref-2019`
@@ -579,13 +637,15 @@ Record dry blending particulate released after the actual control system.
 
 Record the dosed formulation entering the selected wet route.
 
+Source basis — per 1,000 kg mixed dough or batter output.
+
 - Selected flow: Dosed wet formulation batch
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transferred batch mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg mixed dough or batter output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dough_mixing_records`
 - Sources: `us-epa-bakery-oven-act-1992`
@@ -594,13 +654,15 @@ Record the dosed formulation entering the selected wet route.
 
 Record electricity for mixers, kneaders, pumps, and local conveying.
 
+Source basis — per 1,000 kg mixed dough or batter output.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or equipment power × loaded operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg mixed dough or batter output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dough_mixing_records`
 - Sources: `us-epa-bakery-oven-act-1992`; `eu-emas-food-beverage-2017`
@@ -621,13 +683,15 @@ Record electricity for mixers, kneaders, pumps, and local conveying.
 
 Record the measured mixed output and identify dough or batter state in product metadata.
 
+Source basis — per 1,000 kg mixed dough or batter output.
+
 - Selected flow: Mixed bakery dough or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured good output mass from the mixer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg mixed dough or batter output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dough_mixing_records`
 - Sources: `us-epa-bakery-oven-act-1992`
@@ -638,13 +702,15 @@ Record the measured mixed output and identify dough or batter state in product m
 
 Record dough or batter rejected during mixing and transfer, net of same-product rework.
 
+Source basis — per 1,000 kg mixed dough or batter output.
+
 - Selected flow: Rejected wet bakery dough or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected mass net of documented same-product rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg mixed dough or batter output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dough_mixing_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -669,13 +735,15 @@ Record dough or batter rejected during mixing and transfer, net of same-product 
 
 Record mixed dough entering only the fermentation, resting, dividing, or shaping steps actually performed.
 
+Source basis — per 1,000 kg product leaving this process.
+
 - Selected flow: Mixed bakery dough
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transferred dough mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg product leaving this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_makeup_records`
 - Sources: `us-epa-bakery-oven-act-1992`
@@ -684,13 +752,15 @@ Record mixed dough entering only the fermentation, resting, dividing, or shaping
 
 Record electricity for agitation, conveyors, dividers, rounders, moulders, and controlled rooms that are actually used.
 
+Source basis — per 1,000 kg product leaving this process.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or equipment power × operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg product leaving this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_makeup_records`
 - Sources: `us-epa-bakery-oven-act-1992`; `eu-emas-food-beverage-2017`
@@ -707,13 +777,15 @@ Record electricity for agitation, conveyors, dividers, rounders, moulders, and c
 
 Record purchased steam separately when used for controlled humidity; onsite steam is supplied by `onsite_thermal_utility` and is not also recorded as purchased steam.
 
+Source basis — per 1,000 kg product leaving this process.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Metered steam quantity converted with measured or supplier enthalpy difference
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg product leaving this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_makeup_records`
 - Sources:
@@ -726,13 +798,15 @@ Record purchased steam separately when used for controlled humidity; onsite stea
 
 Record bulk, divided, or shaped product as declared by `make_up_state`.
 
+Source basis — per 1,000 kg product leaving this process.
+
 - Selected flow: Prepared unbaked bakery dough
 - Flow property / unit: Mass / kg
 - Amount rule: Measured good output mass after the last included operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg product leaving this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_makeup_records`
 - Sources: `us-epa-bakery-oven-act-1992`
@@ -743,13 +817,15 @@ Record bulk, divided, or shaped product as declared by `make_up_state`.
 
 Record dough rejected during fermentation, resting, dividing, or shaping, net of rework.
 
+Source basis — per 1,000 kg product leaving this process.
+
 - Selected flow: Rejected prepared bakery dough
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected mass net of documented same-product rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg product leaving this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_makeup_records`
 - Sources:
@@ -760,13 +836,15 @@ Record dough rejected during fermentation, resting, dividing, or shaping, net of
 
 Record biogenic carbon dioxide released before the factory gate only when yeast fermentation occurs and the release is measured or calculated from a documented mass balance.
 
+Source basis — per 1,000 kg product leaving this process.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or documented substrate-to-carbon-dioxide calculation for the included fermentation time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg product leaving this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_makeup_records`
 - Sources: `us-epa-bakery-oven-act-1992`
@@ -775,13 +853,15 @@ Record biogenic carbon dioxide released before the factory gate only when yeast 
 
 Record ethanol released before baking only when yeast fermentation occurs and a site measurement or defensible pre-oven balance is available; do not apply bakery oven emission factors to unbaked dough production.
 
+Source basis — per 1,000 kg product leaving this process.
+
 - Selected flow: Ethanol, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Site measurement or documented pre-oven fermentation balance only
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg product leaving this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fermentation_makeup_records`
 - Sources: `us-epa-bakery-oven-act-1992`
@@ -796,13 +876,15 @@ Record ethanol released before baking only when yeast fermentation occurs and a 
 
 Record the wet product entering the locked chilled or frozen route.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Unconditioned wet bakery dough or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass entering conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_route_records`
 - Sources:
@@ -811,12 +893,14 @@ Record the wet product entering the locked chilled or frozen route.
 
 Record chilling or freezing electricity and cold-storage electricity for the selected state; retain separate meter channels where available and never average chilled and frozen routes.
 
+Source basis — per 1,000 kg released chilled or frozen product and declared storage duration.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Conditioning sub-meter kWh + allocated cold-store kWh for actual tonne-day residence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -834,12 +918,14 @@ Record chilling or freezing electricity and cold-storage electricity for the sel
 
 Record net ammonia addition attributable to the selected cold route when ammonia is the installed refrigerant.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Ammonia, refrigerant grade
 - Flow property / unit: Mass / kg
 - Amount rule: Opening charge + purchases - closing charge - recovered mass, allocated only after system reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -849,12 +935,14 @@ Record net ammonia addition attributable to the selected cold route when ammonia
 
 Record net R404A addition separately when R404A is the installed refrigerant.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Refrigerant R404A
 - Flow property / unit: Mass / kg
 - Amount rule: Opening charge + purchases - closing charge - recovered mass, allocated only after system reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -864,12 +952,14 @@ Record net R404A addition separately when R404A is the installed refrigerant.
 
 Record net R134a addition separately when R134a is the installed refrigerant.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Refrigerant R134a
 - Flow property / unit: Mass / kg
 - Amount rule: Opening charge + purchases - closing charge - recovered mass, allocated only after system reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -879,12 +969,14 @@ Record net R134a addition separately when R134a is the installed refrigerant.
 
 Record net R744 carbon dioxide addition separately when R744 is the installed refrigerant.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Carbon dioxide, refrigerant grade, R744
 - Flow property / unit: Mass / kg
 - Amount rule: Opening charge + purchases - closing charge - recovered mass, allocated only after system reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -898,12 +990,14 @@ Record net R744 carbon dioxide addition separately when R744 is the installed re
 
 Record only the selected market state and actual release temperature after the declared packaging sequence and factory cold storage; quick-frozen claims require thermal-centre and cold-chain records.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Mixes and doughs for the preparation of bakers' wares `0252f353-8398-4eab-9e26-6a13e4b4f06b`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net released reference product for normalization
+- Amount rule: Use the net released mass of the selected product. Divide results for the 1,000 kg batch by 1,000 for reporting.
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -915,13 +1009,15 @@ Record only the selected market state and actual release temperature after the d
 
 Record temperature-abused, freezer-damaged, or otherwise rejected product net of rework.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Rejected chilled or frozen bakery dough or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected mass net of documented same-product rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_route_records`
 - Sources: `codex-cxc-8-1976`; `eu-emas-food-beverage-2017`
@@ -932,12 +1028,14 @@ Record temperature-abused, freezer-damaged, or otherwise rejected product net of
 
 Record reconciled ammonia loss to air separately.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Reconciled ammonia loss not transferred to recovery or waste treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -947,12 +1045,14 @@ Record reconciled ammonia loss to air separately.
 
 Record reconciled R404A loss to air separately.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Refrigerant R404A, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Reconciled R404A loss not transferred to recovery or waste treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -962,12 +1062,14 @@ Record reconciled R404A loss to air separately.
 
 Record reconciled R134a loss to air separately.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Refrigerant R134a, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Reconciled R134a loss not transferred to recovery or waste treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -977,12 +1079,14 @@ Record reconciled R134a loss to air separately.
 
 Record reconciled R744 loss to air separately from combustion and biogenic carbon dioxide.
 
+Source basis — per 1,000 kg released chilled or frozen product.
+
 - Selected flow: Carbon dioxide, fossil, to air, from refrigerant R744
 - Flow property / unit: Mass / kg
 - Amount rule: Reconciled R744 loss not transferred to recovery or waste treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released chilled or frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_route_records`
@@ -998,13 +1102,15 @@ Record reconciled R744 loss to air separately from combustion and biogenic carbo
 
 Record the good product mass entering packaging from exactly one route.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Unpacked bakery mix, dough, or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources:
@@ -1013,13 +1119,15 @@ Record the good product mass entering packaging from exactly one route.
 
 Record electricity for filling, sealing, labelling, case packing, and pallet wrapping.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered electricity or equipment power × operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1036,13 +1144,15 @@ Record electricity for filling, sealing, labelling, case packing, and pallet wra
 
 Record LDPE film separately when used for liners, pouches, or wrapping.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Issued LDPE film - returned film - measured LDPE scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1051,13 +1161,15 @@ Record LDPE film separately when used for liners, pouches, or wrapping.
 
 Record polypropylene film separately when used.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Polypropylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Issued polypropylene film - returned film - measured polypropylene scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1066,13 +1178,15 @@ Record polypropylene film separately when used.
 
 Record kraft paper bag mass separately when used.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Kraft paper bag
 - Flow property / unit: Mass / kg
 - Amount rule: Issued bag count × verified mass per bag - returned bag mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1081,13 +1195,15 @@ Record kraft paper bag mass separately when used.
 
 Record corrugated board cases separately when used.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Corrugated board case
 - Flow property / unit: Mass / kg
 - Amount rule: Issued case count × verified mass per case - returned case mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1096,13 +1212,15 @@ Record corrugated board cases separately when used.
 
 Record pallet stretch film separately when used.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Polyethylene stretch film
 - Flow property / unit: Mass / kg
 - Amount rule: Issued stretch-film roll mass - remaining roll mass - measured scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1123,13 +1241,15 @@ Record pallet stretch film separately when used.
 
 Record packed product gross mass and retain net product and each packaging component separately.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Packed bakery mix, dough, or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net product + measured packaging mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources:
@@ -1140,13 +1260,15 @@ Record packed product gross mass and retain net product and each packaging compo
 
 Record LDPE scrap separately from other polymers and paper.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Waste low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Measured LDPE trim and rejected-film mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1155,13 +1277,15 @@ Record LDPE scrap separately from other polymers and paper.
 
 Record polypropylene scrap separately.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Waste polypropylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Measured polypropylene trim and rejected-film mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1170,13 +1294,15 @@ Record polypropylene scrap separately.
 
 Record kraft-paper bag and label scrap separately from corrugated board and polymer scrap.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Waste kraft paper
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected kraft-paper bag and label mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1185,13 +1311,15 @@ Record kraft-paper bag and label scrap separately from corrugated board and poly
 
 Record corrugated-board case scrap separately from kraft paper and polymer scrap.
 
+Source basis — per 1,000 kg net product packed.
+
 - Selected flow: Waste corrugated board
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected corrugated-board case mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net product packed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `eu-emas-food-beverage-2017`
@@ -1208,12 +1336,14 @@ Record corrugated-board case scrap separately from kraft paper and polymer scrap
 
 Record packed dry mix or ambient wet product entering ambient storage.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Packed ambient bakery mix, dough, or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received into ambient finished storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ambient_storage_records`
@@ -1223,12 +1353,14 @@ Record packed dry mix or ambient wet product entering ambient storage.
 
 Record attributable lighting, ventilation, and handling electricity; exclude cold-store electricity.
 
+Source basis — per 1,000 kg released reference product and declared storage duration.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered kWh or warehouse kWh allocated by product mass × residence time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ambient_storage_records`
@@ -1250,12 +1382,18 @@ Record attributable lighting, ventilation, and handling electricity; exclude col
 
 Record net released product mass; packaging remains separate.
 
+Source basis — per 1,000 kg released reference product.
+
+Measurement basis — Use the net released mass of the selected product. Divide results for the 1,000 kg batch by 1,000 for reporting.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Mixes and doughs for the preparation of bakers' wares `0252f353-8398-4eab-9e26-6a13e4b4f06b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1,000 kg net released reference product for normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -1267,12 +1405,14 @@ Record net released product mass; packaging remains separate.
 
 Record expired, damaged, or contaminated ambient product net of rework.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Rejected ambient bakery mix, dough, or batter
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded mass net of documented same-product rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ambient_storage_records`
@@ -1290,12 +1430,14 @@ Record expired, damaged, or contaminated ambient product net of rework.
 
 Record electricity for pumps, floor machines, clean-in-place systems, and ventilation during cleaning.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered cleaning electricity or equipment power × cleaning time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1313,12 +1455,14 @@ Record electricity for pumps, floor machines, clean-in-place systems, and ventil
 
 Record potable or process water used for wet cleaning separately from formulation water.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered cleaning water or calibrated flow × duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1336,12 +1480,14 @@ Record potable or process water used for wet cleaning separately from formulatio
 
 Record purchased hot water separately when no onsite utility supplies it.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Hot water, purchased
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Metered mass × measured or supplier enthalpy difference
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1351,12 +1497,14 @@ Record purchased hot water separately when no onsite utility supplies it.
 
 Record purchased steam separately when used and not supplied by the onsite thermal utility.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Metered steam mass × measured or supplier enthalpy difference
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1366,12 +1514,14 @@ Record purchased steam separately when used and not supplied by the onsite therm
 
 Record purchased sodium hydroxide product mass separately, with concentration disclosed.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Sodium hydroxide cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased formulated-product mass issued to included cleaning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1381,12 +1531,14 @@ Record purchased sodium hydroxide product mass separately, with concentration di
 
 Record purchased nitric acid product mass separately, with concentration disclosed.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Nitric acid cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased formulated-product mass issued to included cleaning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1396,12 +1548,14 @@ Record purchased nitric acid product mass separately, with concentration disclos
 
 Record purchased peracetic-acid sanitizer mass separately, with concentration disclosed.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Peracetic acid sanitizer
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased formulated-product mass issued to included sanitation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -1417,12 +1571,14 @@ Record purchased peracetic-acid sanitizer mass separately, with concentration di
 
 Record wastewater volume sent to the declared onsite or external treatment route.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Wastewater from bakery mix and dough cleaning
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge volume attributable to included cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_records`
@@ -1440,12 +1596,14 @@ Record wastewater volume sent to the declared onsite or external treatment route
 
 Record dry-cleaned and screened food solids sent to the declared treatment route.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Recovered bakery mix and dough solids from cleaning
 - Flow property / unit: Mass / kg
 - Amount rule: Measured recovered solids net of documented rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent_records`
@@ -1457,12 +1615,14 @@ Record dry-cleaned and screened food solids sent to the declared treatment route
 
 Record direct COD load only for onsite final discharge; omit when an external treatment dataset already carries the pollutant releases.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Flow-weighted COD concentration × direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_records`
@@ -1472,12 +1632,14 @@ Record direct COD load only for onsite final discharge; omit when an external tr
 
 Record direct BOD5 load separately when monitored and directly discharged.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Biochemical oxygen demand, 5-day, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Flow-weighted BOD5 concentration × direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_records`
@@ -1487,12 +1649,14 @@ Record direct BOD5 load separately when monitored and directly discharged.
 
 Record direct suspended-solids load separately when monitored and directly discharged.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Total suspended solids, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Flow-weighted suspended-solids concentration × direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_records`
@@ -1502,12 +1666,14 @@ Record direct suspended-solids load separately when monitored and directly disch
 
 Record direct total-nitrogen load separately when monitored and directly discharged.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Nitrogen, total, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Flow-weighted total-nitrogen concentration × direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_records`
@@ -1517,12 +1683,14 @@ Record direct total-nitrogen load separately when monitored and directly dischar
 
 Record direct total-phosphorus load separately when monitored and directly discharged.
 
+Source basis — per 1,000 kg released reference product.
+
 - Selected flow: Phosphorus, total, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Flow-weighted total-phosphorus concentration × direct-discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_records`
@@ -1538,12 +1706,14 @@ Record direct total-phosphorus load separately when monitored and directly disch
 
 Record natural gas separately when burned onsite for included steam or hot water.
 
+Source basis — per MJ useful steam or hot water supplied to included processes.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Metered gas quantity × site or supplier net calorific value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied to included processes
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -1561,12 +1731,14 @@ Record natural gas separately when burned onsite for included steam or hot water
 
 Record LPG separately when burned onsite; do not combine with natural gas or diesel.
 
+Source basis — per MJ useful steam or hot water supplied to included processes.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Metered LPG mass or volume × site or supplier net calorific value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied to included processes
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -1584,12 +1756,14 @@ Record LPG separately when burned onsite; do not combine with natural gas or die
 
 Record diesel separately when burned in an included boiler or heater.
 
+Source basis — per MJ useful steam or hot water supplied to included processes.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Metered diesel volume × density × site or supplier net calorific value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied to included processes
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -1607,12 +1781,14 @@ Record diesel separately when burned in an included boiler or heater.
 
 Record boiler fans, pumps, controls, and water-treatment electricity separately.
 
+Source basis — per MJ useful steam or hot water supplied to included processes.
+
 - Selected flow: Electricity, supplied to the manufacturing site
 - Flow property / unit: Energy / kWh
 - Amount rule: Sub-metered utility electricity or equipment power × operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied to included processes
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -1622,12 +1798,14 @@ Record boiler fans, pumps, controls, and water-treatment electricity separately.
 
 Record treated feedwater entering the onsite utility separately from cleaning water.
 
+Source basis — per MJ useful steam or hot water supplied to included processes.
+
 - Selected flow: Boiler feedwater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered makeup feedwater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied to included processes
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -1641,13 +1819,15 @@ Record treated feedwater entering the onsite utility separately from cleaning wa
 
 Record useful steam delivered to included processes.
 
+Source basis — per MJ useful steam supplied.
+
 - Selected flow: Steam, onsite
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Delivered steam mass × measured enthalpy difference
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful steam supplied
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility_records`
 - Sources:
@@ -1656,13 +1836,15 @@ Record useful steam delivered to included processes.
 
 Record useful hot water delivered to included processes.
 
+Source basis — per MJ useful hot water supplied.
+
 - Selected flow: Hot water, onsite
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: Delivered water mass × heat capacity × measured temperature rise
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful hot water supplied
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility_records`
 - Sources:
@@ -1673,13 +1855,15 @@ Record useful hot water delivered to included processes.
 
 Record boiler blowdown sent to the declared treatment route.
 
+Source basis — per MJ useful steam or hot water supplied.
+
 - Selected flow: Boiler blowdown wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or calculated blowdown volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility_records`
 - Sources:
@@ -1690,12 +1874,14 @@ Record boiler blowdown sent to the declared treatment route.
 
 Record fossil carbon dioxide separately for the actual fuel inventory.
 
+Source basis — per MJ useful steam or hot water supplied.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Fuel net calorific energy × disclosed fuel-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -1705,12 +1891,14 @@ Record fossil carbon dioxide separately for the actual fuel inventory.
 
 Record combustion methane separately.
 
+Source basis — per MJ useful steam or hot water supplied.
+
 - Selected flow: Methane, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Fuel net calorific energy × disclosed fuel- and technology-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -1720,12 +1908,14 @@ Record combustion methane separately.
 
 Record combustion nitrous oxide separately.
 
+Source basis — per MJ useful steam or hot water supplied.
+
 - Selected flow: Nitrous oxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Fuel net calorific energy × disclosed fuel- and technology-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -1735,12 +1925,14 @@ Record combustion nitrous oxide separately.
 
 Record nitrogen oxides separately as the inventory convention requires.
 
+Source basis — per MJ useful steam or hot water supplied.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or fuel net calorific energy × disclosed technology-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -1750,12 +1942,14 @@ Record nitrogen oxides separately as the inventory convention requires.
 
 Record carbon monoxide separately.
 
+Source basis — per MJ useful steam or hot water supplied.
+
 - Selected flow: Carbon monoxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or fuel net calorific energy × disclosed technology-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -1765,12 +1959,14 @@ Record carbon monoxide separately.
 
 Record PM2.5 separately when applicable to the selected fuel and equipment.
 
+Source basis — per MJ useful steam or hot water supplied.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or fuel net calorific energy × disclosed technology-specific emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ useful steam or hot water supplied
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -1795,19 +1991,19 @@ Record PM2.5 separately when applicable to the selected fuel and equipment.
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_route_formulation_release` | `ingredient_receiving_and_dosing` | route and product identity | production master and release record | route_code; formulation_id; leavening_mode; make_up_state; moisture_or_water_mass_fraction; storage_temperature_setpoint; storage_duration; packaging_configuration; shelf_life; released_net_mass_kg | Approved product specification joined to released lots | kg; °C; h | Each released lot | Representative consecutive campaigns covering at least one year or the full available campaign period if shorter | Every included production site and line | Keep routes and formulations separate; sum only released lots with identical required qualifiers | Approved formula; batch genealogy; release certificate; calibrated product scale; temperature record |
-| `cp_ingredient_mass` | `ingredient_receiving_and_dosing` | each named ingredient input | weigh ticket and batch issue record | ingredient_name; supplier_lot; formulation_id; issued_kg; returned_kg; reworked_kg; ingredient_moisture_fraction; batch_id | Calibrated weigh system reconciled to inventory issues and returns | kg | Each batch | Same lots and campaigns as product output | Every included dosing line | net_ingredient_kg = issued_kg - returned_kg; normalize only within one formulation_id and route_code | Scale calibration; supplier lot; recipe approval; issue-return reconciliation |
-| `cp_receiving_dosing_energy` | `ingredient_receiving_and_dosing` | receiving and dosing electricity | meter or equipment log | meter_start_kwh; meter_end_kwh; equipment_kw; loaded_runtime_h; batch_id | Dedicated meter preferred; otherwise verified power × loaded runtime | kWh | Each campaign or meter interval | At least one representative year or full campaign period | Each included receiving and dosing system | Subtract documented idle or unrelated use; divide by released net mass for the same route | Meter identifier and calibration; runtime log; reconciliation to facility bill |
-| `cp_receiving_dosing_losses` | `ingredient_receiving_and_dosing` | ingredient waste, incoming packaging waste, and dust | waste ticket, mass balance, and emission record | waste_name; treatment_route; gross_kg; reworked_kg; captured_dust_kg; released_dust_kg; batch_id | Weigh each waste stream; use monitored or site-approved dust calculation | kg | Each batch or waste pickup | Same campaigns as product output | Each included receiving and dosing system | Keep paper, plastic, food waste, captured dust, and released dust separate | Waste scale calibration; treatment receipt; filter log; emission calculation |
-| `cp_dry_blend_records` | `dry_sieving_and_blending` | dry route mass, electricity, reject, and dust | batch, meter, and waste record | route_code; batch_input_kg; good_output_kg; reject_kg; rework_kg; meter_kwh; runtime_h; released_dust_kg | Calibrated mass records plus dedicated meter or verified power × runtime | kg; kWh | Each dry batch | Representative consecutive dry-route campaigns | Each dry line | Normalize only dry_mix_ambient batches; reconcile input = good output + reject + dust + stock change | Scale and meter calibration; batch genealogy; dust-control log |
-| `cp_dough_mixing_records` | `dough_mixing_and_kneading` | wet route mass, electricity, and reject | batch, mixer, and waste record | route_code; batch_input_kg; good_output_kg; reject_kg; rework_kg; meter_kwh; mixer_kw; loaded_runtime_h | Calibrated mass records and dedicated meter or verified power × loaded runtime | kg; kWh | Each wet batch | Representative consecutive wet-route campaigns | Each mixer and wet line | Keep ambient, chilled, and frozen route_code values separate; reconcile mass by batch | Scale and meter calibration; mixer log; batch genealogy |
-| `cp_fermentation_makeup_records` | `fermentation_resting_and_makeup` | included operations, energy, steam, mass, and direct fermentation releases | process historian, batch, and emission record | operation_codes; leavening_mode; input_kg; output_kg; reject_kg; rework_kg; meter_kwh; steam_kg; steam_enthalpy_mj_per_kg; fermentation_time_h; released_co2_kg; released_ethanol_kg | Record only performed operations; meter utilities and use site measurement or documented pre-oven balance for releases | kg; kWh; MJ; h | Each batch or campaign | Representative consecutive campaigns for each selected operation set | Each included fermentation and make-up line | Aggregate only identical operation_codes and leavening_mode; no bakery-oven factor transfer | Historian export; utility meter; batch genealogy; emission-method record |
-| `cp_cold_route_records` | `temperature_conditioning_and_cold_storage` | conditioning, storage, refrigerant, temperature, and loss | energy meter, temperature logger, refrigerant ledger, and stock record | route_code; conditioning_method; input_kg; released_kg; reject_kg; conditioning_kwh; storage_kwh; storage_duration_h; product_temperature_c; refrigerant_name; opening_charge_kg; purchased_kg; recovered_kg; closing_charge_kg | Separate conditioning and storage meters where available; calibrated continuous temperature log; annual refrigerant mass balance by named chemical | kg; kWh; h; °C | Each batch plus continuous temperature and annual refrigerant reconciliation | At least one full seasonal year when the route operates year-round | Each cold system and route | Keep chilled and frozen route_code values separate; allocate shared storage only by tonne-day adjusted for documented temperature lift | Meter and logger calibration; refrigerant invoices and recovery records; stock reconciliation; alarm log |
-| `cp_packaging_records` | `packaging` | each named packaging input, scrap, and electricity | bill of materials, issue record, scale, and meter | material_name; package_count; verified_mass_per_item_kg; issued_kg; returned_kg; scrap_kg; packed_net_product_kg; meter_kwh | Count × verified item mass or direct weighing; dedicated meter or verified power × runtime | kg; kWh | Each packaging campaign | Same released lots as reference product | Each packaging line and configuration | Keep LDPE, PP, kraft paper, corrugated board, and stretch film separate; reconcile issued = packed + scrap + returned | Packaging specification; scale and meter calibration; issue-return reconciliation |
-| `cp_ambient_storage_records` | `ambient_finished_storage` | ambient storage energy, residence, release, and loss | warehouse meter and stock movement | route_code; lot_id; mass_in_kg; mass_out_kg; discarded_kg; meter_kwh; entry_time; release_time | Dedicated meter preferred; otherwise complete warehouse meter allocated by mass × residence time | kg; kWh; h | Each stock movement and meter interval | At least one representative year or full campaign period | Each ambient warehouse | Include only dry_mix_ambient and wet_dough_ambient; reconcile stock change and losses | Meter calibration; warehouse stock ledger; release record |
-| `cp_cleaning_records` | `cleaning_and_sanitation` | cleaning electricity, water, heat, and each named chemical | cleaning log, issue record, and utility meter | cleaning_cycle_id; area_or_equipment; route_code; water_m3; electricity_kwh; hot_water_kg; inlet_temperature_c; outlet_temperature_c; steam_kg; sodium_hydroxide_solution_kg; nitric_acid_solution_kg; peracetic_acid_solution_kg; product_concentration | Meter utilities and weigh or reconcile each formulated chemical issue | m3; kWh; kg; °C | Each cleaning cycle | Representative production and changeover cycles over the reporting period | Every included line and shared sanitation system | Assign direct cycles to route; allocate shared cycles by documented causal driver and reconcile to site totals | Cleaning schedule; meter calibration; chemical issue record; concentration certificate |
-| `cp_effluent_records` | `cleaning_and_sanitation` | wastewater, recovered solids, and direct pollutant loads | flow meter, laboratory sample, and waste ticket | discharge_destination; wastewater_m3; solids_kg; cod_mg_per_l; bod5_mg_per_l; tss_mg_per_l; total_n_mg_per_l; total_p_mg_per_l; sample_time; flow_period | Flow-proportional composite sampling and accredited or controlled laboratory method; weigh screened solids | m3; kg; mg/L | Each discharge period with sampling frequency justified by variability | Same reporting period as production | Every discharge point and treatment route in scope | concentration_kg_per_m3 × matching discharge_m3; report direct releases only at the final onsite discharge point | Flow-meter calibration; chain of custody; method and detection limit; treatment receipt |
-| `cp_thermal_utility_records` | `onsite_thermal_utility` | each fuel, electricity, feedwater, useful heat, and blowdown | fuel meter, utility meter, water meter, and operating log | fuel_name; fuel_quantity; density_kg_per_l; ncv_mj_per_unit; electricity_kwh; feedwater_m3; steam_kg; steam_enthalpy_mj_per_kg; hot_water_kg; temperature_rise_c; blowdown_m3 | Meter every carrier separately and calculate useful output from measured thermodynamic state | MJ; kWh; m3; kg; °C | Each meter interval | At least one representative year or complete campaign period | Each included boiler or heater | No carrier averaging; reconcile fuel energy to useful heat, losses, and stock change | Meter calibration; fuel invoice; supplier NCV; steam or hot-water state record |
-| `cp_combustion_emissions` | `onsite_thermal_utility` | each combustion emission | stack test, continuous monitor, or fuel-factor calculation | fuel_name; fuel_energy_mj; pollutant_name; measured_concentration; exhaust_flow; emission_factor; factor_unit; factor_source | Prefer stack or continuous measurement; otherwise multiply separate fuel energy by a current disclosed fuel- and technology-specific factor | kg; MJ | Each test or factor interval | Same period as fuel inventory | Each combustion unit | Calculate each substance and fuel separately; aggregate only after calculation | Test report or monitor QA; factor citation; fuel-energy reconciliation |
+| `cp_ingredient_mass` | `ingredient_receiving_and_dosing` | each named ingredient input | weigh ticket and batch issue record | ingredient_name; supplier_lot; formulation_id; issued_kg; returned_kg; reworked_kg; ingredient_moisture_fraction; batch_id | Calibrated weigh system reconciled to inventory issues and returns. net_ingredient_kg = issued_kg - returned_kg; normalize only within one formulation_id and route_code | kg | Each batch | Same lots and campaigns as product output | Every included dosing line | per 1 kg reference flow | Scale calibration; supplier lot; recipe approval; issue-return reconciliation |
+| `cp_receiving_dosing_energy` | `ingredient_receiving_and_dosing` | receiving and dosing electricity | meter or equipment log | meter_start_kwh; meter_end_kwh; equipment_kw; loaded_runtime_h; batch_id | Dedicated meter preferred; otherwise verified power × loaded runtime. Subtract documented idle or unrelated use; divide by released net mass for the same route | kWh | Each campaign or meter interval | At least one representative year or full campaign period | Each included receiving and dosing system | per 1 kg reference flow | Meter identifier and calibration; runtime log; reconciliation to facility bill |
+| `cp_receiving_dosing_losses` | `ingredient_receiving_and_dosing` | ingredient waste, incoming packaging waste, and dust | waste ticket, mass balance, and emission record | waste_name; treatment_route; gross_kg; reworked_kg; captured_dust_kg; released_dust_kg; batch_id | Weigh each waste stream; use monitored or site-approved dust calculation. Keep paper, plastic, food waste, captured dust, and released dust separate | kg | Each batch or waste pickup | Same campaigns as product output | Each included receiving and dosing system | per 1 kg reference flow | Waste scale calibration; treatment receipt; filter log; emission calculation |
+| `cp_dry_blend_records` | `dry_sieving_and_blending` | dry route mass, electricity, reject, and dust | batch, meter, and waste record | route_code; batch_input_kg; good_output_kg; reject_kg; rework_kg; meter_kwh; runtime_h; released_dust_kg | Calibrated mass records plus dedicated meter or verified power × runtime. Normalize only dry_mix_ambient batches; reconcile input = good output + reject + dust + stock change | kg; kWh | Each dry batch | Representative consecutive dry-route campaigns | Each dry line | per 1 kg reference flow | Scale and meter calibration; batch genealogy; dust-control log |
+| `cp_dough_mixing_records` | `dough_mixing_and_kneading` | wet route mass, electricity, and reject | batch, mixer, and waste record | route_code; batch_input_kg; good_output_kg; reject_kg; rework_kg; meter_kwh; mixer_kw; loaded_runtime_h | Calibrated mass records and dedicated meter or verified power × loaded runtime. Keep ambient, chilled, and frozen route_code values separate; reconcile mass by batch | kg; kWh | Each wet batch | Representative consecutive wet-route campaigns | Each mixer and wet line | per 1 kg reference flow | Scale and meter calibration; mixer log; batch genealogy |
+| `cp_fermentation_makeup_records` | `fermentation_resting_and_makeup` | included operations, energy, steam, mass, and direct fermentation releases | process historian, batch, and emission record | operation_codes; leavening_mode; input_kg; output_kg; reject_kg; rework_kg; meter_kwh; steam_kg; steam_enthalpy_mj_per_kg; fermentation_time_h; released_co2_kg; released_ethanol_kg | Record only performed operations; meter utilities and use site measurement or documented pre-oven balance for releases. Aggregate only identical operation_codes and leavening_mode; no bakery-oven factor transfer | kg; kWh; MJ; h | Each batch or campaign | Representative consecutive campaigns for each selected operation set | Each included fermentation and make-up line | per 1 kg reference flow | Historian export; utility meter; batch genealogy; emission-method record |
+| `cp_cold_route_records` | `temperature_conditioning_and_cold_storage` | conditioning, storage, refrigerant, temperature, and loss | energy meter, temperature logger, refrigerant ledger, and stock record | route_code; conditioning_method; input_kg; released_kg; reject_kg; conditioning_kwh; storage_kwh; storage_duration_h; product_temperature_c; refrigerant_name; opening_charge_kg; purchased_kg; recovered_kg; closing_charge_kg | Separate conditioning and storage meters where available; calibrated continuous temperature log; annual refrigerant mass balance by named chemical. Keep chilled and frozen route_code values separate; allocate shared storage only by tonne-day adjusted for documented temperature lift | kg; kWh; h; °C | Each batch plus continuous temperature and annual refrigerant reconciliation | At least one full seasonal year when the route operates year-round | Each cold system and route | per 1 kg reference flow | Meter and logger calibration; refrigerant invoices and recovery records; stock reconciliation; alarm log |
+| `cp_packaging_records` | `packaging` | each named packaging input, scrap, and electricity | bill of materials, issue record, scale, and meter | material_name; package_count; verified_mass_per_item_kg; issued_kg; returned_kg; scrap_kg; packed_net_product_kg; meter_kwh | Count × verified item mass or direct weighing; dedicated meter or verified power × runtime. Keep LDPE, PP, kraft paper, corrugated board, and stretch film separate; reconcile issued = packed + scrap + returned | kg; kWh | Each packaging campaign | Same released lots as reference product | Each packaging line and configuration | per 1 kg reference flow | Packaging specification; scale and meter calibration; issue-return reconciliation |
+| `cp_ambient_storage_records` | `ambient_finished_storage` | ambient storage energy, residence, release, and loss | warehouse meter and stock movement | route_code; lot_id; mass_in_kg; mass_out_kg; discarded_kg; meter_kwh; entry_time; release_time | Dedicated meter preferred; otherwise complete warehouse meter allocated by mass × residence time. Include only dry_mix_ambient and wet_dough_ambient; reconcile stock change and losses | kg; kWh; h | Each stock movement and meter interval | At least one representative year or full campaign period | Each ambient warehouse | per 1 kg reference flow | Meter calibration; warehouse stock ledger; release record |
+| `cp_cleaning_records` | `cleaning_and_sanitation` | cleaning electricity, water, heat, and each named chemical | cleaning log, issue record, and utility meter | cleaning_cycle_id; area_or_equipment; route_code; water_m3; electricity_kwh; hot_water_kg; inlet_temperature_c; outlet_temperature_c; steam_kg; sodium_hydroxide_solution_kg; nitric_acid_solution_kg; peracetic_acid_solution_kg; product_concentration | Meter utilities and weigh or reconcile each formulated chemical issue. Assign direct cycles to route; allocate shared cycles by documented causal driver and reconcile to site totals | m3; kWh; kg; °C | Each cleaning cycle | Representative production and changeover cycles over the reporting period | Every included line and shared sanitation system | per 1 kg reference flow | Cleaning schedule; meter calibration; chemical issue record; concentration certificate |
+| `cp_effluent_records` | `cleaning_and_sanitation` | wastewater, recovered solids, and direct pollutant loads | flow meter, laboratory sample, and waste ticket | discharge_destination; wastewater_m3; solids_kg; cod_mg_per_l; bod5_mg_per_l; tss_mg_per_l; total_n_mg_per_l; total_p_mg_per_l; sample_time; flow_period | Flow-proportional composite sampling and accredited or controlled laboratory method; weigh screened solids. concentration_kg_per_m3 × matching discharge_m3; report direct releases only at the final onsite discharge point | m3; kg; mg/L | Each discharge period with sampling frequency justified by variability | Same reporting period as production | Every discharge point and treatment route in scope | per 1 kg reference flow | Flow-meter calibration; chain of custody; method and detection limit; treatment receipt |
+| `cp_thermal_utility_records` | `onsite_thermal_utility` | each fuel, electricity, feedwater, useful heat, and blowdown | fuel meter, utility meter, water meter, and operating log | fuel_name; fuel_quantity; density_kg_per_l; ncv_mj_per_unit; electricity_kwh; feedwater_m3; steam_kg; steam_enthalpy_mj_per_kg; hot_water_kg; temperature_rise_c; blowdown_m3 | Meter every carrier separately and calculate useful output from measured thermodynamic state. No carrier averaging; reconcile fuel energy to useful heat, losses, and stock change | MJ; kWh; m3; kg; °C | Each meter interval | At least one representative year or complete campaign period | Each included boiler or heater | per 1 kg reference flow | Meter calibration; fuel invoice; supplier NCV; steam or hot-water state record |
+| `cp_combustion_emissions` | `onsite_thermal_utility` | each combustion emission | stack test, continuous monitor, or fuel-factor calculation | fuel_name; fuel_energy_mj; pollutant_name; measured_concentration; exhaust_flow; emission_factor; factor_unit; factor_source | Prefer stack or continuous measurement; otherwise multiply separate fuel energy by a current disclosed fuel- and technology-specific factor. Calculate each substance and fuel separately; aggregate only after calculation | kg; MJ | Each test or factor interval | Same period as fuel inventory | Each combustion unit | per 1 kg reference flow | Test report or monitor QA; factor citation; fuel-energy reconciliation |
 
 ### Calculation Rules
 
@@ -1823,6 +2019,9 @@ Record PM2.5 separately when applicable to the selected fuel and equipment.
 | `calc_combustion_emission` | Each fuel and pollutant | pollutant_kg = fuel_energy_mj × disclosed_emission_factor_kg_per_mj; do not calculate until factor source, fuel, technology, and oxidation basis are declared | fuel_energy_mj; emission_factor_kg_per_mj | kg individual pollutant |  |
 | `calc_effluent_load` | Each direct water pollutant | pollutant_kg = flow_weighted_concentration_mg_per_l × matching_discharge_m3 / 1000 | concentration_mg_per_l; discharge_m3 | kg individual pollutant to water | `eu-fdm-bref-2019` |
 | `calc_mass_balance` | Each process and whole foreground system | mass_balance_gap_kg = total_mass_inputs_kg - total_mass_outputs_kg - measured_direct_mass_emissions_kg - stock_change_kg; report gap and investigate against the route-specific threshold | all mass inputs; all product and waste outputs; direct mass emissions; stock change | kg and percent mass-balance gap | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
+| `calc_route_output` | Reference quantity and route selection | Use `reference_product_output` for ambient release and `cold_reference_product_output` for chilled or frozen release. Use the declared temperature and the corresponding storage records. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

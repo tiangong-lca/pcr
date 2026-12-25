@@ -39,7 +39,7 @@ The category has a material methodology need because the product is a configurab
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net machine mass |
+| Reference amount | 1000 |
 | Reference product flow | Calendering or other rolling machine, except for metals or glass (UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The category has a material methodology need because the product is a configurab
 | Required qualifiers | processed material family; machine configuration and trade name; factory location and reporting period; net machine mass; working width; roll count, material, diameter and surface finish; line force; speed range; roll-temperature-control capability; installed power; motor rating and efficiency class; control architecture and voltage; frame-supply route; included accessories; packaging mass and material; factory acceptance test boundary |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, reference-flow comments, the product description, or an equivalent data-package field. The 1,000 kg reference amount is a normalization identity; the actual machine mass and number of machines represented shall also be disclosed.
+
+Quantity basis — 1,000 kg net machine mass
 
 ## 4. Measurement and Unit Rules
 
@@ -96,12 +98,14 @@ When constructing a foreground data package, every required qualifier shall be d
 
 Record alloy steel plate crossing into manufacturer-controlled frame fabrication. Apply only to the in-house fabrication route and retain grade, thickness, surface state, recycled-content claim, supplier, and origin.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Steel Plate `421db3a5-394d-410b-8ebf-af23a37fc878`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net steel-plate receipts issued to accepted frame work orders, less documented returns to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -111,12 +115,14 @@ Record alloy steel plate crossing into manufacturer-controlled frame fabrication
 
 Record purchased electrical energy consumed by cutting, forming, machining, welding, finishing, extraction, and directly supporting frame-fabrication equipment when the process is in scope.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated meter difference for accepted frame work orders
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_electricity`
@@ -136,12 +142,14 @@ Record purchased electrical energy consumed by cutting, forming, machining, weld
 
 Record low-alloy steel offcuts and chips leaving the reporting facility as waste. Keep alloy grade, contamination state, mass, and treatment destination with the foreground record.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Low-alloy steel scrap `afedcccd-b9f3-4941-8ba4-d3135b8abb67`
 - Flow property / unit: Mass / kg
 - Amount rule: measured outbound mass attributable to accepted frame work orders
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fabrication_scrap`
@@ -159,12 +167,14 @@ Record low-alloy steel offcuts and chips leaving the reporting facility as waste
 
 Record a purchased coated and painted principal structure only for the externally fabricated frame route. The supplier boundary shall include fabrication and coating; do not combine this amount with the same frame mass under `steel_plate`.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Coated and painted machine structures and components `b9bcd4e3-4971-448a-9077-1bc397c7c591`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted supplier-delivery mass installed in the reference machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -174,12 +184,14 @@ Record a purchased coated and painted principal structure only for the externall
 
 Record the complete installed roll assembly as one purchased or internally transferred component. Its roll count, shell and core materials, surface treatment, dimensions, mass, supplier, and included bearings shall be declared; the Tiangong UUID remains unresolved.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Calender roll assembly (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted installed mass from the machine bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -189,12 +201,14 @@ Record the complete installed roll assembly as one purchased or internally trans
 
 Record the installed principal industrial AC drive motor. Declare rated output, voltage, efficiency class, mass, supplier, and whether auxiliary motors are included in this row.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted installed mass from the machine bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -204,12 +218,14 @@ Record the installed principal industrial AC drive motor. Declare rated output, 
 
 Record the installed electronic control unit as supplied. Declare control architecture, rated voltage, mass, supplier, and the boundary between the unit and separately inventoried drives or motors.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Electronic control unit `ff5a65c8-7726-48b4-b794-6bacd21ab77e`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted installed mass from the machine bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -219,12 +235,14 @@ Record the installed electronic control unit as supplied. Declare control archit
 
 Record finished lubricating oil placed in the delivered machine before acceptance. Declare lubricant grade, viscosity, supplier, density used for any volume-to-mass conversion, and whether test oil remains in the product.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: lubricating oil `aec6f1a5-7b09-4704-870d-434d3ada0edd`
 - Flow property / unit: Mass / kg
 - Amount rule: measured lubricant mass retained in the accepted machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -234,12 +252,14 @@ Record finished lubricating oil placed in the delivered machine before acceptanc
 
 Record purchased electricity consumed by assembly tools, handling, controls commissioning, no-load and loaded acceptance tests, and directly supporting equipment. Exclude customer use-stage electricity.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or allocated meter difference for accepted machine work orders and tests
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_electricity`
@@ -267,12 +287,14 @@ Record purchased electricity consumed by assembly tools, handling, controls comm
 
 Record only sawn softwood incorporated into the delivery skid, blocking, or crate. Moisture content, treatment, wood species group, mass, and reusable-packaging status shall be declared; the Tiangong UUID remains unresolved.
 
+Source basis — per 1,000 kg accepted net machine mass.
+
 - Selected flow: Sawn softwood packaging lumber (UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry-basis-equivalent mass applied to accepted machines
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net machine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -290,12 +312,14 @@ Record only sawn softwood incorporated into the delivery skid, blocking, or crat
 
 Record the accepted net mass of the complete machine after factory testing and before packaging mass is added. The machine product-flow UUID remains unresolved; do not substitute a glass product or a metal/glass rolling machine.
 
+Output measurement — fixed reference output of 1,000 kg accepted net machine mass.
+
 - Selected flow: Calendering or other rolling machine, except for metals or glass (UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output of 1,000 kg accepted net machine mass
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Collection protocol: `cp_product_mass_acceptance`
@@ -316,14 +340,16 @@ Record the accepted net mass of the complete machine after factory testing and b
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `frame_fabrication`; `machine_assembly_test` | Installed material and component inputs | ERP receipt, approved bill of materials, issue/return record, supplier mass declaration, and acceptance record | work_order; part_id; supplier; material_or_component; grade_or_model; gross_mass; returned_mass; installed_mass; geography; acceptance_status | Reconcile accepted BOM quantities to weighed or supplier-declared masses and subtract documented returns | kg | Each accepted machine or homogeneous production batch | Complete reporting period, normally at least 12 consecutive months or all units in a shorter disclosed campaign | All manufacturer-controlled sites producing the declared machines | Sum accepted installed masses by row and divide by accepted net machine mass, then multiply by 1,000 kg | Approved BOM revision, receiving record, scale calibration or supplier declaration, and work-order reconciliation |
-| `cp_factory_electricity` | `frame_fabrication`; `machine_assembly_test` | Purchased electricity | Revenue meter, submeter, test log, and production work-order record | meter_id; opening_reading; closing_reading; test_kWh; operating_hours; work_order; accepted_mass; grid_geography; voltage; supplier_product; losses_boundary | Prefer dedicated submeters; otherwise subtract excluded loads and allocate the remaining meter difference using documented equipment power-hours | kWh | Per work order or test, aggregated monthly | Same period as accepted production; disclose shutdowns and abnormal tests | All reporting-facility meters serving included processes | Convert kWh to MJ and normalize to 1,000 kg accepted net machine mass under `calc_allocate_shared_electricity` | Meter calibration or utility invoice, allocation workbook, test record, and meter-boundary diagram |
-| `cp_fabrication_scrap` | `frame_fabrication` | Low-alloy steel scrap output | Waste scale ticket, scrap-bin log, material issue record, and treatment receipt | alloy_grade; work_order; gross_bin_mass; tare_mass; contamination; destination; treatment; accepted_frame_mass | Weigh segregated low-alloy scrap and reconcile it to steel issued and accepted frame mass | kg | Each shipment with work-order attribution; aggregate monthly | Same period as in-house frame fabrication | Reporting-facility fabrication area and outbound waste boundary | Sum attributable net scrap mass and normalize to 1,000 kg accepted net machine mass | Calibrated scale ticket, segregation inspection, mass-balance reconciliation, and treatment receipt |
-| `cp_packaging_bom` | `delivery_packaging` | Softwood packaging input | Packaging BOM, purchase record, moisture measurement, and packing checklist | work_order; wood_type; treatment; wet_mass; moisture_content; dry_basis_mass; reusable_status; accepted_machine_mass | Weigh lumber or reconcile piece dimensions and density, then convert to the declared mass basis | kg | Each packed machine | Complete reporting period | Final packing area | Sum packaging lumber applied to accepted machines and normalize to 1,000 kg accepted net machine mass | Packing checklist, scale or dimensional record, moisture record, and purchase specification |
+| `cp_component_bom` | `frame_fabrication`; `machine_assembly_test` | Installed material and component inputs | ERP receipt, approved bill of materials, issue/return record, supplier mass declaration, and acceptance record | work_order; part_id; supplier; material_or_component; grade_or_model; gross_mass; returned_mass; installed_mass; geography; acceptance_status | Reconcile accepted BOM quantities to weighed or supplier-declared masses and subtract documented returns. Sum accepted installed masses by row and divide by accepted net machine mass, then multiply by 1,000 kg | kg | Each accepted machine or homogeneous production batch | Complete reporting period, normally at least 12 consecutive months or all units in a shorter disclosed campaign | All manufacturer-controlled sites producing the declared machines | per 1000 kg reference flow | Approved BOM revision, receiving record, scale calibration or supplier declaration, and work-order reconciliation |
+| `cp_factory_electricity` | `frame_fabrication`; `machine_assembly_test` | Purchased electricity | Revenue meter, submeter, test log, and production work-order record | meter_id; opening_reading; closing_reading; test_kWh; operating_hours; work_order; accepted_mass; grid_geography; voltage; supplier_product; losses_boundary | Prefer dedicated submeters; otherwise subtract excluded loads and allocate the remaining meter difference using documented equipment power-hours. Convert kWh to MJ and normalize to 1,000 kg accepted net machine mass under `calc_allocate_shared_electricity` | kWh | Per work order or test, aggregated monthly | Same period as accepted production; disclose shutdowns and abnormal tests | All reporting-facility meters serving included processes | per 1000 kg reference flow | Meter calibration or utility invoice, allocation workbook, test record, and meter-boundary diagram |
+| `cp_fabrication_scrap` | `frame_fabrication` | Low-alloy steel scrap output | Waste scale ticket, scrap-bin log, material issue record, and treatment receipt | alloy_grade; work_order; gross_bin_mass; tare_mass; contamination; destination; treatment; accepted_frame_mass | Weigh segregated low-alloy scrap and reconcile it to steel issued and accepted frame mass. Sum attributable net scrap mass and normalize to 1,000 kg accepted net machine mass | kg | Each shipment with work-order attribution; aggregate monthly | Same period as in-house frame fabrication | Reporting-facility fabrication area and outbound waste boundary | per 1000 kg reference flow | Calibrated scale ticket, segregation inspection, mass-balance reconciliation, and treatment receipt |
+| `cp_packaging_bom` | `delivery_packaging` | Softwood packaging input | Packaging BOM, purchase record, moisture measurement, and packing checklist | work_order; wood_type; treatment; wet_mass; moisture_content; dry_basis_mass; reusable_status; accepted_machine_mass | Weigh lumber or reconcile piece dimensions and density, then convert to the declared mass basis. Sum packaging lumber applied to accepted machines and normalize to 1,000 kg accepted net machine mass | kg | Each packed machine | Complete reporting period | Final packing area | per 1000 kg reference flow | Packing checklist, scale or dimensional record, moisture record, and purchase specification |
 | `cp_product_mass_acceptance` | `delivery_packaging` | Reference machine output | Final acceptance certificate, calibrated scale or reconciled engineering mass statement, and serial-number register | serial_number; configuration; net_machine_mass; packaging_mass; acceptance_date; accepted_status | Determine net accepted machine mass separately from packaging and rejected or reworked units | kg | Each accepted machine | Complete reporting period | Factory-gate output boundary | Sum accepted net machine mass; all reported flows are normalized to exactly 1,000 kg | Acceptance certificate, serial-number register, weighing evidence, and packaging subtraction record |
 
 ### Calculation Rules

@@ -37,11 +37,11 @@ Excluded are loose parts sold separately; pumps and compressors; hydraulic or pn
 | How much | 1 kg of conforming finished steel valve at the manufacturing factory gate |
 | How well | Meets the declared valve type, nominal size, pressure class, body and trim material grades, end connection, seat/seal system, actuation, applicable product standard, and recorded acceptance test |
 | How long or cycle | The declared design service life or duty-cycle basis; the factory-gate inventory itself is normalized to product mass and does not include use-stage operation |
-| reference_flow_link | One kilogram of accepted finished output from `final_testing`, excluding packaging and rejected or reworked units |
+| reference_flow_link | `te_steel_valve` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Steel valve `3cb88a81-618f-4fa5-814e-46399b121622` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Excluded are loose parts sold separately; pumps and compressors; hydraulic or pn
 | Required qualifiers | valve type and function; controlled fluid; body, bonnet, stem, closure-member, seat and seal materials/grades; nominal size; pressure class or rated pressure; temperature rating; end connection; actuation; coating or plating route; applicable product and test standard; test medium, pressure, duration and acceptance result; factory geography and technology; reporting period; packaging inclusion; recycled-content and scrap treatment choices; product mass measurement basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One kilogram of accepted finished output from `final_testing`, excluding packaging and rejected or reworked units
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record the received, unfinished steel pressure-containing body entering machinin
 - Amount rule: measured received mass allocated to the declared production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming tested steel valve
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -121,7 +123,7 @@ Record the received unfinished steel bonnet or cover that will retain pressure o
 - Amount rule: measured received mass allocated to the declared production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming tested steel valve
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -131,13 +133,15 @@ Record the received unfinished steel bonnet or cover that will retain pressure o
 
 Record electricity delivered to machine tools, parts washers, pumps, filtration, and directly attributable auxiliaries in this process.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: process meter reading or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -146,13 +150,15 @@ Record electricity delivered to machine tools, parts washers, pumps, filtration,
 
 Record fresh cutting fluid concentrate and make-up delivered to the machining system; do not combine it with cleaning chemical or spent fluid.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Cutting Fluid `576d250f-4f36-4385-939d-0f03b8f95a10`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: issued fresh mass minus documented unopened returns, with dilution water recorded separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -161,13 +167,15 @@ Record fresh cutting fluid concentrate and make-up delivered to the machining sy
 
 Record water added to cutting-fluid dilution, parts washing, and aqueous rinsing in this process, net of separately measured reused water entering from another process.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured make-up and rinse-water mass crossing the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -176,13 +184,15 @@ Record water added to cutting-fluid dilution, parts washing, and aqueous rinsing
 
 Include only when sodium hydroxide is actually charged to an alkaline cleaning bath; record as supplied mass and disclose solution concentration.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-supplied replenishment attributable to the declared production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -199,13 +209,15 @@ Include only when sodium hydroxide is actually charged to an alkaline cleaning b
 
 Record the accepted machined body transferred to surface treatment or assembly as one site-specific internal intermediate.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Machined steel valve body
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -214,13 +226,15 @@ Record the accepted machined body transferred to surface treatment or assembly a
 
 Record the accepted machined bonnet transferred to surface treatment or assembly as one site-specific internal intermediate.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Machined steel valve bonnet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -231,13 +245,15 @@ Record the accepted machined bonnet transferred to surface treatment or assembly
 
 Record steel chips and fines removed from the declared body and bonnet, after recovery of separately measured cutting fluid.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-transferred waste mass, with retained-fluid basis disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -246,13 +262,15 @@ Record steel chips and fines removed from the declared body and bonnet, after re
 
 Include only when a separately identified non-ferrous trim or component is machined; keep alloy identity and do not combine this row with steel swarf.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Non-ferrous metal machining swarf
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-transferred alloy-specific waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -261,13 +279,15 @@ Include only when a separately identified non-ferrous trim or component is machi
 
 Record exhausted cutting fluid removed from the machining system for treatment or recovery; do not include fluid retained on swarf unless separately recovered and measured.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Spent coolant `62b6a738-fb6a-4570-a95a-9255ec0dcb2b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured waste mass leaving the machining-fluid system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -276,13 +296,15 @@ Record exhausted cutting fluid removed from the machining system for treatment o
 
 Record aqueous effluent from parts washing and rinsing at the point it enters on-site treatment or leaves the site for treatment.
 
+Source basis — per 1 kg combined machined body and bonnet output.
+
 - Selected flow: Wastewater from cleaning `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured wastewater mass, including declared bath dumps and rinses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg combined machined body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
 - Sources:
@@ -299,13 +321,15 @@ Record aqueous effluent from parts washing and rinsing at the point it enters on
 
 Record the machined body transferred into the declared coating or plating route.
 
+Source basis — per 1 kg surface-treated body and bonnet output.
+
 - Selected flow: Machined steel valve body
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg surface-treated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -314,13 +338,15 @@ Record the machined body transferred into the declared coating or plating route.
 
 Record the machined bonnet transferred into the declared coating or plating route.
 
+Source basis — per 1 kg surface-treated body and bonnet output.
+
 - Selected flow: Machined steel valve bonnet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg surface-treated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -329,13 +355,15 @@ Record the machined bonnet transferred into the declared coating or plating rout
 
 Record electricity delivered to cleaning, rectification, spray, recovery, ventilation, curing, pumps, and directly attributable auxiliaries for the declared route.
 
+Source basis — per 1 kg surface-treated body and bonnet output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: route meter reading or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg surface-treated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -344,13 +372,15 @@ Record electricity delivered to cleaning, rectification, spray, recovery, ventil
 
 Record water added to pretreatment, baths, rinses, and route-specific cleaning, net of measured recirculated water internal to the process.
 
+Source basis — per 1 kg surface-treated body and bonnet output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured make-up and rinse water crossing the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg surface-treated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -359,13 +389,15 @@ Record water added to pretreatment, baths, rinses, and route-specific cleaning, 
 
 Include only for a declared zinc electroplating or equivalent metallic-zinc coating route; keep anode grade, purity, and replenishment records.
 
+Source basis — per 1 kg zinc-coated body and bonnet output.
+
 - Selected flow: Special High Grade zinc metal `2d8ff1bd-e128-4c74-a99d-b8734c99bbd2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured zinc-metal replenishment attributable to the declared lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg zinc-coated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -374,13 +406,15 @@ Include only for a declared zinc electroplating or equivalent metallic-zinc coat
 
 Include only for the declared powder-coating route; record fresh powder issued net of unopened returns, with recovered powder remaining inside the process until purged.
 
+Source basis — per 1 kg powder-coated body and bonnet output.
+
 - Selected flow: Powder Coating `6e3010f9-fbd3-48f6-95fc-c1b38d2800d2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured fresh powder consumed by the declared lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg powder-coated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -397,13 +431,15 @@ Include only for the declared powder-coating route; record fresh powder issued n
 
 Record the accepted treated body transferred to assembly; identify the specific plating, conversion, or coating system.
 
+Source basis — per 1 kg surface-treated body and bonnet output.
+
 - Selected flow: Surface-treated steel valve body
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg surface-treated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -412,13 +448,15 @@ Record the accepted treated body transferred to assembly; identify the specific 
 
 Record the accepted treated bonnet transferred to assembly; identify the specific plating, conversion, or coating system.
 
+Source basis — per 1 kg surface-treated body and bonnet output.
+
 - Selected flow: Surface-treated steel valve bonnet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg surface-treated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -429,13 +467,15 @@ Record the accepted treated bonnet transferred to assembly; identify the specifi
 
 Record the route-specific bath dumps, rinses, scrubber water, and aqueous pretreatment effluent as one characterized wastewater stream only when they are actually combined before treatment; otherwise add separate atomic wastewater rows.
 
+Source basis — per 1 kg surface-treated body and bonnet output.
+
 - Selected flow: Metal surface-treatment wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass at the treatment or transfer boundary with chemistry and contributing operations disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg surface-treated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -444,13 +484,15 @@ Record the route-specific bath dumps, rinses, scrubber water, and aqueous pretre
 
 Include only for the powder-coating route and record unrecovered overspray or purged powder transferred as waste.
 
+Source basis — per 1 kg powder-coated body and bonnet output.
+
 - Selected flow: Powder coating waste `9aa53a82-5462-400e-9096-efab7718201f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured dry or as-collected waste mass with basis disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg powder-coated body and bonnet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
 - Sources:
@@ -467,13 +509,15 @@ Include only for the powder-coating route and record unrecovered overspray or pu
 
 Record the machined or surface-treated body transferred into assembly, using the same foreground intermediate identity as the supplying process.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Finished steel valve body for assembly
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured body mass issued to accepted and rejected assemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -482,13 +526,15 @@ Record the machined or surface-treated body transferred into assembly, using the
 
 Record the machined or surface-treated bonnet transferred into assembly, using the same foreground intermediate identity as the supplying process.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Finished steel valve bonnet for assembly
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured bonnet mass issued to accepted and rejected assemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -497,13 +543,15 @@ Record the machined or surface-treated bonnet transferred into assembly, using t
 
 Record the product-specific steel stem incorporated into the declared valve; keep steel grade, coating, supplier, and drawing revision.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Steel valve stem
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: bill-of-material quantity reconciled to measured issued and returned mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -512,13 +560,15 @@ Record the product-specific steel stem incorporated into the declared valve; kee
 
 Record the product-specific steel disc, plug, ball, gate, needle, or other single declared closure-member design; do not combine multiple alternatives in one dataset.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Steel valve disc
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: bill-of-material quantity for the declared disc design reconciled to issue and return records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -527,13 +577,15 @@ Record the product-specific steel disc, plug, ball, gate, needle, or other singl
 
 Include only when the declared valve uses an elastomer seat or seal and identify the exact elastomer formulation and component geometry.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Elastomer valve seat
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: bill-of-material quantity for the declared seat design reconciled to issue and return records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -542,13 +594,15 @@ Include only when the declared valve uses an elastomer seat or seal and identify
 
 Record steel bolts, nuts, screws, or studs incorporated in the declared valve as the audited fastener product flow; retain grade, coating, and item-to-mass calculation.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Steel fasteners `ebfe08f5-42c8-484e-b39a-684a35981c24`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: item count multiplied by verified unit mass and reconciled to issue and return records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -557,13 +611,15 @@ Record steel bolts, nuts, screws, or studs incorporated in the declared valve as
 
 Include only grease retained in or consumed during assembly; identify product formulation and do not combine it with machining cutting fluid.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Valve assembly lubricating grease
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured issue less recoverable returns, allocated to the declared assemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -572,13 +628,15 @@ Include only grease retained in or consumed during assembly; identify product fo
 
 Record electricity for assembly tools, presses, handling equipment, and directly attributable auxiliaries.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: process meter reading or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -595,13 +653,15 @@ Record electricity for assembly tools, presses, handling equipment, and directly
 
 Record the assembled valve transferred to final testing before it has obtained accepted finished-product status.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: Assembled untested steel valve
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass including units subsequently reworked or rejected
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -612,13 +672,15 @@ Record the assembled valve transferred to final testing before it has obtained a
 
 Record only unrecoverable steel rejected during production after reusable trim, elastomers, fluids, and other separately managed materials have been removed; units sent to rework remain inside the foreground system.
 
+Source basis — per 1 kg assembled untested steel valve.
+
 - Selected flow: New steel scrap `bd11f214-0a1c-4d5d-ba77-c7f6a5780f33`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured steel scrap mass transferred out of assembly after final reject disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled untested steel valve
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -640,7 +702,7 @@ Record the same assembled intermediate received from `valve_assembly`, preservin
 - Amount rule: measured test-lot input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming tested steel valve
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_testing_records`
@@ -655,7 +717,7 @@ Include only when water is the declared test medium. Record fresh make-up crossi
 - Amount rule: measured fresh make-up water for accepted, reworked, and rejected test cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming tested steel valve
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_testing_records`
@@ -670,7 +732,7 @@ Record electricity for pumps, compressors, controls, data acquisition, drying, a
 - Amount rule: test-stand meter reading or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming tested steel valve
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_testing_records`
@@ -688,12 +750,14 @@ Record electricity for pumps, compressors, controls, data acquisition, drying, a
 
 Record only drained units that pass the declared acceptance criteria. This is the single reference product output.
 
+Output measurement — measured accepted net product mass normalized to exactly 1 kg.
+
 - Selected flow: Steel valve `3cb88a81-618f-4fa5-814e-46399b121622`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured accepted net product mass normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg conforming tested steel valve
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_testing_records`
@@ -710,7 +774,7 @@ Include only discarded test water leaving the test system. Keep additives, conta
 - Amount rule: measured discharged test-water mass at the treatment or transfer boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming tested steel valve
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_testing_records`
@@ -734,10 +798,10 @@ Include only discarded test water leaving the test system. Keep additives, conta
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_machining_records` | `component_machining_cleaning` | all inputs, intermediate outputs, swarf, spent cutting fluid, and cleaning wastewater | meter, scale, material issue/return, transfer, and waste manifest records | lot_id; product_model; component_id; supplier; material_grade; opening_stock; receipts; issues; returns; closing_stock; meter_start; meter_end; water_mass_or_volume; density; accepted_transfer_mass; waste_mass; retained_fluid_basis | calibrated meters and scales reconciled with inventory and transfer records | kg; MJ; original meter unit retained | per lot or shift, aggregated monthly | at least one representative production year or the full shorter campaign | all machines, washers, tanks, and waste points serving the declared product | sum net issues and measured exchanges; allocate shared meters by documented machine time or processed mass and normalize to accepted output | calibration status; invoices; issue/return records; lot travellers; scale tickets; meter logs; waste manifests; reconciliation sign-off |
-| `cp_surface_treatment_records` | `surface_treatment` | route-specific components, electricity, water, zinc, powder coating, wastewater, and coating waste | bath, coating-line, meter, issue/return, transfer, and waste records | lot_id; route_id; bath_id; coating_product; opening_stock; issues; recovered_powder; returns; closing_stock; meter_start; meter_end; make_up_water; treated_input_mass; treated_output_mass; wastewater_mass; waste_mass; chemistry | calibrated meters/scales plus bath and coating inventory reconciliation | kg; MJ; original meter unit retained | per batch or shift, aggregated monthly | at least one representative production year or the full shorter campaign | each plating, pretreatment, powder, cure, rinse, and waste system in scope | keep electroplating and powder-coating routes separate; sum net consumption and outputs and normalize to treated output | calibration; batch sheets; bath analyses; coating issue/return logs; meter logs; waste manifests; route reconciliation |
-| `cp_assembly_records` | `valve_assembly` | incorporated components, grease, electricity, assembled output, and new steel scrap | bill of materials, work order, issue/return, scale, meter, rework, and nonconformance records | product_model; drawing_revision; lot_id; component_id; item_count; verified_unit_mass; issues; returns; grease_issue; meter_start; meter_end; assembled_mass; rework_count; reject_disposition; scrap_mass | BOM calculation checked against calibrated mass and production records | kg; MJ; item(s) retained as raw field | per work order or shift, aggregated monthly | at least one representative production year or the full shorter campaign | all assembly cells and rework stations serving the declared product | calculate incorporated mass from count and verified unit mass; reconcile issues, returns, assembled output, rework, and scrap | controlled BOM; drawings; unit-mass verification; meter logs; rework travellers; nonconformance and scrap records |
-| `cp_testing_records` | `final_testing` | assembled input, hydrostatic water, electricity, accepted product, and discarded test water | test record, meter, scale, water make-up, drainage, rework, and reject records | product_model; serial_or_lot; test_standard; medium; pressure; temperature; hold_time; acceptance_result; retest_count; input_mass; accepted_mass; water_make_up; water_discharge; meter_start; meter_end; drainage_state | calibrated test stand, meters, and final-product scale with retained acceptance record | kg; MJ; pressure and time in declared units | every acceptance test, aggregated monthly | at least one representative production year or the full shorter campaign | all final-test stands and linked water systems serving the declared product | sum accepted drained mass; include resources for pass, retest, and fail cycles; normalize all exchanges to accepted mass | calibration certificates; signed/electronic test records; meter logs; drainage records; traceability to work order |
+| `cp_machining_records` | `component_machining_cleaning` | all inputs, intermediate outputs, swarf, spent cutting fluid, and cleaning wastewater | meter, scale, material issue/return, transfer, and waste manifest records | lot_id; product_model; component_id; supplier; material_grade; opening_stock; receipts; issues; returns; closing_stock; meter_start; meter_end; water_mass_or_volume; density; accepted_transfer_mass; waste_mass; retained_fluid_basis | calibrated meters and scales reconciled with inventory and transfer records. sum net issues and measured exchanges; allocate shared meters by documented machine time or processed mass and normalize to accepted output | kg; MJ; original meter unit retained | per lot or shift, aggregated monthly | at least one representative production year or the full shorter campaign | all machines, washers, tanks, and waste points serving the declared product | per 1 kg reference flow | calibration status; invoices; issue/return records; lot travellers; scale tickets; meter logs; waste manifests; reconciliation sign-off |
+| `cp_surface_treatment_records` | `surface_treatment` | route-specific components, electricity, water, zinc, powder coating, wastewater, and coating waste | bath, coating-line, meter, issue/return, transfer, and waste records | lot_id; route_id; bath_id; coating_product; opening_stock; issues; recovered_powder; returns; closing_stock; meter_start; meter_end; make_up_water; treated_input_mass; treated_output_mass; wastewater_mass; waste_mass; chemistry | calibrated meters/scales plus bath and coating inventory reconciliation. keep electroplating and powder-coating routes separate; sum net consumption and outputs and normalize to treated output | kg; MJ; original meter unit retained | per batch or shift, aggregated monthly | at least one representative production year or the full shorter campaign | each plating, pretreatment, powder, cure, rinse, and waste system in scope | per 1 kg reference flow | calibration; batch sheets; bath analyses; coating issue/return logs; meter logs; waste manifests; route reconciliation |
+| `cp_assembly_records` | `valve_assembly` | incorporated components, grease, electricity, assembled output, and new steel scrap | bill of materials, work order, issue/return, scale, meter, rework, and nonconformance records | product_model; drawing_revision; lot_id; component_id; item_count; verified_unit_mass; issues; returns; grease_issue; meter_start; meter_end; assembled_mass; rework_count; reject_disposition; scrap_mass | BOM calculation checked against calibrated mass and production records. calculate incorporated mass from count and verified unit mass; reconcile issues, returns, assembled output, rework, and scrap | kg; MJ; item(s) retained as raw field | per work order or shift, aggregated monthly | at least one representative production year or the full shorter campaign | all assembly cells and rework stations serving the declared product | per 1 kg reference flow | controlled BOM; drawings; unit-mass verification; meter logs; rework travellers; nonconformance and scrap records |
+| `cp_testing_records` | `final_testing` | assembled input, hydrostatic water, electricity, accepted product, and discarded test water | test record, meter, scale, water make-up, drainage, rework, and reject records | product_model; serial_or_lot; test_standard; medium; pressure; temperature; hold_time; acceptance_result; retest_count; input_mass; accepted_mass; water_make_up; water_discharge; meter_start; meter_end; drainage_state | calibrated test stand, meters, and final-product scale with retained acceptance record. sum accepted drained mass; include resources for pass, retest, and fail cycles; normalize all exchanges to accepted mass | kg; MJ; pressure and time in declared units | every acceptance test, aggregated monthly | at least one representative production year or the full shorter campaign | all final-test stands and linked water systems serving the declared product | per 1 kg reference flow | calibration certificates; signed/electronic test records; meter logs; drainage records; traceability to work order |
 
 ### Calculation Rules
 
@@ -749,6 +813,7 @@ Include only discarded test water leaving the test system. Keep additives, conta
 | `calc_electricity_mj` | electricity rows | electricity in MJ = measured kWh × 3.6; retain the original kWh reading and meter boundary | meter start/end or allocated kWh | electricity in MJ | |
 | `calc_water_mass` | water rows | water mass = measured volume × documented density when direct mass is unavailable; retain volume, temperature, density, and uncertainty | water volume; temperature; density | water mass in kg | |
 | `calc_mass_reconciliation` | each process | compare inputs plus opening work-in-process with product outputs, wastes, measured losses, and closing work-in-process; investigate and disclose material residuals | all mass flows and stock change for the process | signed process mass-balance reconciliation | |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -38,11 +38,11 @@ The category contains substantially different technologies. The data package sha
 | How much | 1 kg net mass of quality-released finished equipment, excluding transport packaging |
 | How well | Product type, operating principle, working gas, lubrication state, rated flow or pumping speed, inlet and discharge or base pressure, input power, and applicable factory test method are declared |
 | How long or cycle | One completed manufacturing and factory-release event; no use-life service is included |
-| reference_flow_link | `rf_finished_pump_or_compressor` |
+| reference_flow_link | `out_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished equipment at the manufacturer gate |
+| Reference amount | 1 |
 | Reference product flow | Hermetic refrigeration compressor `a2a3427c-5d93-494b-a1fd-bcab42fea432` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,10 @@ The category contains substantially different technologies. The data package sha
 | Required qualifiers | covered product type; model/family; operating principle; working gas or service; lubricant-injected or lubricant-free state; drive and control configuration; rated flow, capacity, or pumping speed; inlet and discharge pressure or base pressure; test gas and test conditions; rated input power; included accessories; net dry mass; factory-installed fluid mass; packaging state; manufacturing geography; production period |
 
 When constructing a foreground data package, all `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Compressor performance declarations shall identify test conditions compatible with ISO 1217 where applicable; vacuum-pump declarations shall identify the ISO 21360-1 performance quantity and method where applicable. A qualifier outside either standard's scope shall state the manufacturer test method.
+
+Product and gate — `rf_finished_pump_or_compressor`
+
+Quantity basis — 1 kg net finished equipment at the manufacturer gate
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +112,7 @@ Record cast iron entering the product-specific BoM when the equipment contains c
 - Amount rule: measured as-supplied cast-iron mass attributable to the declared product output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_procurement`
@@ -123,7 +127,7 @@ Record carbon steel entering shafts, frames, vessels, fasteners, or other declar
 - Amount rule: measured as-supplied carbon-steel mass attributable to the declared product output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_procurement`
@@ -138,7 +142,7 @@ Record aluminium alloy entering housings, rotors, heat-transfer components, or o
 - Amount rule: measured as-supplied aluminium-alloy mass attributable to the declared product output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_procurement`
@@ -153,7 +157,7 @@ Record insulated winding wire incorporated into an in-house motor or electromagn
 - Amount rule: measured winding-wire mass incorporated into the declared product output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_procurement`
@@ -186,7 +190,7 @@ Record metered electricity used by machining, coolant circulation, parts washing
 - Amount rule: metered electricity attributable to in-scope machining and parts cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_cleaning_records`
@@ -201,7 +205,7 @@ Record process water fed to on-site aqueous parts cleaning; do not combine it wi
 - Amount rule: measured process-water mass supplied to parts cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_cleaning_records`
@@ -216,7 +220,7 @@ Record compressor washing oil used to remove machining residues or clean interna
 - Amount rule: measured fresh compressor-washing-oil input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_cleaning_records`
@@ -231,7 +235,7 @@ Record sodium hydroxide on a pure-substance-equivalent basis when an alkaline aq
 - Amount rule: measured sodium-hydroxide product mass, with concentration recorded for solution products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_cleaning_records`
@@ -256,7 +260,7 @@ Record segregated steel chips, turnings, offcuts, and rejected steel parts leavi
 - Amount rule: measured net mass sent to the declared waste-management route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_cleaning_records`
@@ -271,7 +275,7 @@ Record spent compressor washing oil separately from aqueous wastewater and decla
 - Amount rule: measured spent oil mass leaving the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_cleaning_records`
@@ -286,7 +290,7 @@ Record the aqueous waste stream from parts cleaning at the point it leaves the f
 - Amount rule: measured cleaning-wastewater mass leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_cleaning_records`
@@ -309,7 +313,7 @@ Record gaseous natural gas supplied to an in-scope furnace, burner, or thermal s
 - Amount rule: metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_operations_records`
@@ -324,7 +328,7 @@ Record industrial oxygen used in an oxygen-assisted joining or cutting operation
 - Amount rule: metered industrial-oxygen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_operations_records`
@@ -351,7 +355,7 @@ Record fossil carbon dioxide emitted directly from the in-scope natural-gas comb
 - Amount rule: stack measurement or site-specific calculation reconciled to metered natural gas and documented fuel composition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -372,7 +376,7 @@ Record electricity used for assembly, leak testing, run-in, performance testing,
 - Amount rule: metered electricity attributable to assembly, factory testing, and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_test_energy`
@@ -387,7 +391,7 @@ Record the mass of corrugated cardboard installed as the shipment carton, sleeve
 - Amount rule: measured corrugated-cardboard mass installed per shipped product configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -402,7 +406,7 @@ Record allocated pallet mass only when the shipped product uses a EURO wooden pa
 - Amount rule: measured pallet mass divided by the documented number of products and, for reusable pallets, documented uses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -417,7 +421,7 @@ Record polyethylene film used for wrapping or moisture protection. The UUID rema
 - Amount rule: measured polyethylene-film mass installed per shipped product configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -435,12 +439,14 @@ Record polyethylene film used for wrapping or moisture protection. The UUID rema
 
 Record the net mass of finished equipment that passed the declared factory release test. The Tiangong identity is the exact mass-based representative hermetic refrigeration compressor, while other covered equipment types retain their declared type qualifiers.
 
+Output measurement — 1 kg net quality-released finished equipment.
+
 - Selected flow: Hermetic refrigeration compressor `a2a3427c-5d93-494b-a1fd-bcab42fea432`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net quality-released finished equipment
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: reference flow output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-2025`; `us-doe-10-cfr-431-app-a-2024`; `din-iso-21360-1-2025`
@@ -460,16 +466,18 @@ Record the net mass of finished equipment that passed the declared factory relea
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_procurement` | `material_component_preparation` | product-specific BoM inputs | released BoM, purchase receipt, stock issue | material name; grade; supplier state; gross issue; returned material; incorporated mass; product model; batch output | Reconcile released BoM and weighed issues/returns to production batch | kg | each batch or production order | representative production period, normally at least 12 months or all available production for a newer model | every manufacturing site in scope | sum net incorporated and attributable issue mass, then normalize by net conforming output | approved BoM revision; scale calibration; purchase and stock reconciliation |
-| `cp_machining_cleaning_records` | `machining_parts_cleaning` | machining energy, cleaning inputs, and process wastes | submeter, batch log, chemical issue, water meter, waste transfer record | electricity; water; washing oil; sodium-hydroxide product and concentration; batch id; machine hours; steel scrap; spent oil; wastewater; treatment route | Read meters and reconcile consumable issues and waste manifests by batch or causal operating time | kg; MJ | each batch, shift, or meter interval | same period as product output | each site performing the operation | subtract documented non-production use, allocate by causal machine time or throughput, and normalize by net conforming output | meter calibration; bath log; waste manifest; mass-balance review |
-| `cp_thermal_operations_records` | `thermal_joining_surface_operations` | gaseous thermal inputs | gas meter, cylinder issue, production log | natural-gas volume; oxygen volume; reference conditions; purity; operation hours; batch output | Reconcile gas meters or cylinder changes to production orders | m3 | each batch or meter interval | same period as product output | each site performing the operation | convert to one declared volume basis, allocate by causal operation time or throughput, and normalize by net conforming output | meter certificate; supplier certificate; production log |
-| `cp_direct_air_emissions` | `thermal_joining_surface_operations` | direct fossil carbon dioxide | stack measurement or site emission record | CO2 mass or concentration and flow; natural-gas volume; fuel composition; operating hours; batch output | Use direct measurement where available; otherwise retain the separate source-backed calculation record used by the site | kg | each monitored period | same period as thermal inputs | each direct-emission source in scope | reconcile to fuel record and normalize by net conforming output | monitoring report; instrument calibration; fuel certificate; calculation worksheet |
-| `cp_assembly_test_energy` | `assembly_testing_packaging` | assembly and release-test electricity | submeter, test stand log, production counter | electricity; product model; test duration; test gas; inlet/discharge/base pressure; rated flow or pumping speed; conforming output | Link test-stand and assembly energy to released serial numbers or production batches | MJ | each batch or test sequence | same period as product output | every assembly and test site | exclude failed-test energy only if failed products and their treatment are separately recorded; normalize by net conforming output | calibrated meter; test report; serial-number traceability |
-| `cp_packaging_records` | `assembly_testing_packaging` | installed shipment packaging | packaging specification, issue record, scale record, pallet ledger | cardboard mass; pallet standard and mass; film polymer and mass; products per pallet; documented pallet uses; losses | Weigh the approved package configuration and reconcile packaging issues to shipped units | kg | each package design and when changed | current packaging configuration during study period | every dispatch configuration in scope | allocate shared and reusable packaging using recorded products and uses, then normalize by net product mass | approved packaging specification; scale calibration; pallet tracking record |
+| `cp_bom_procurement` | `material_component_preparation` | product-specific BoM inputs | released BoM, purchase receipt, stock issue | material name; grade; supplier state; gross issue; returned material; incorporated mass; product model; batch output | Reconcile released BoM and weighed issues/returns to production batch. sum net incorporated and attributable issue mass, then normalize by net conforming output | kg | each batch or production order | representative production period, normally at least 12 months or all available production for a newer model | every manufacturing site in scope | per 1 kg reference flow | approved BoM revision; scale calibration; purchase and stock reconciliation |
+| `cp_machining_cleaning_records` | `machining_parts_cleaning` | machining energy, cleaning inputs, and process wastes | submeter, batch log, chemical issue, water meter, waste transfer record | electricity; water; washing oil; sodium-hydroxide product and concentration; batch id; machine hours; steel scrap; spent oil; wastewater; treatment route | Read meters and reconcile consumable issues and waste manifests by batch or causal operating time. subtract documented non-production use, allocate by causal machine time or throughput, and normalize by net conforming output | kg; MJ | each batch, shift, or meter interval | same period as product output | each site performing the operation | per 1 kg reference flow | meter calibration; bath log; waste manifest; mass-balance review |
+| `cp_thermal_operations_records` | `thermal_joining_surface_operations` | gaseous thermal inputs | gas meter, cylinder issue, production log | natural-gas volume; oxygen volume; reference conditions; purity; operation hours; batch output | Reconcile gas meters or cylinder changes to production orders. convert to one declared volume basis, allocate by causal operation time or throughput, and normalize by net conforming output | m3 | each batch or meter interval | same period as product output | each site performing the operation | per 1 kg reference flow | meter certificate; supplier certificate; production log |
+| `cp_direct_air_emissions` | `thermal_joining_surface_operations` | direct fossil carbon dioxide | stack measurement or site emission record | CO2 mass or concentration and flow; natural-gas volume; fuel composition; operating hours; batch output | Use direct measurement where available; otherwise retain the separate source-backed calculation record used by the site. reconcile to fuel record and normalize by net conforming output | kg | each monitored period | same period as thermal inputs | each direct-emission source in scope | per 1 kg reference flow | monitoring report; instrument calibration; fuel certificate; calculation worksheet |
+| `cp_assembly_test_energy` | `assembly_testing_packaging` | assembly and release-test electricity | submeter, test stand log, production counter | electricity; product model; test duration; test gas; inlet/discharge/base pressure; rated flow or pumping speed; conforming output | Link test-stand and assembly energy to released serial numbers or production batches. exclude failed-test energy only if failed products and their treatment are separately recorded; normalize by net conforming output | MJ | each batch or test sequence | same period as product output | every assembly and test site | per 1 kg reference flow | calibrated meter; test report; serial-number traceability |
+| `cp_packaging_records` | `assembly_testing_packaging` | installed shipment packaging | packaging specification, issue record, scale record, pallet ledger | cardboard mass; pallet standard and mass; film polymer and mass; products per pallet; documented pallet uses; losses | Weigh the approved package configuration and reconcile packaging issues to shipped units. allocate shared and reusable packaging using recorded products and uses, then normalize by net product mass | kg | each package design and when changed | current packaging configuration during study period | every dispatch configuration in scope | per 1 kg reference flow | approved packaging specification; scale calibration; pallet tracking record |
 | `cp_finished_output` | `assembly_testing_packaging` | quality-released product output | calibrated scale and release record | product model; serial or batch; net dry mass; installed fluid mass; accessories; packaging mass; pass/fail result; test method | Weigh quality-released product net of transport packaging and link to factory test result | kg | each unit or statistically controlled batch | same period as all foreground inputs | every final assembly site | sum net conforming output only and preserve rejected-product treatment records | scale calibration; release certificate; factory test report |
 
 ### Calculation Rules

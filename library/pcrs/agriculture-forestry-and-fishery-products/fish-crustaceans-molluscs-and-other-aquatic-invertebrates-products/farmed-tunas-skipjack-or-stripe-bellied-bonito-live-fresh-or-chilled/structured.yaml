@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "declared species, farmed or aquaculture-fattened proof, stock origin, culture route, live/fresh/chilled state, whole or declared product basis, size grade, harvest and holding condition, and gate"
   how_long_or_cycle: "one aquaculture production batch, fattening campaign, harvest lot, or reporting period normalized to marketable product output"
-  reference_flow_link: "Reference amount and product flow below"
+  reference_flow_link: "marketable_live_fresh_or_chilled_farmed_tuna"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "hatchery, supplier, juvenile, capture-based stocking, feed, bait, or service dataset, or documented source, species, batch, count or mass, life stage, capture or supplier permit, transfer loss, health or biosecurity status, and certification or permit evidence"
   disclosure: "disclose species, culture route, biological starting condition, farmed production evidence, capture area and permit where capture-based, stocking density or biomass, cage or tank system, feed or bait regime, feed supplier and feed basis, marine ingredient or bait species where available, water source and temperature where controlled, dissolved oxygen and salinity where relevant, vessel fuel and farm servicing, health treatments, welfare handling, mortality and escape records, harvest and holding conditions, product form, packaging state, declared gate, and unresolved Tiangong UUID substitutions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled"
     uuid: "2d170776-6886-4a54-9341-ee064d0f182a"
@@ -216,14 +216,14 @@ process_inventory:
           flow_ref:
             uuid: "20aa3377-d508-4626-bddd-867de01d7ba7"
           property_unit: "Mass or count with life stage / kg, item, egg count, or stage count"
-          description: "This row records purchased, internally produced, transferred, or capture-based tuna stock entering the declared aquaculture route."
+          description: "This row records purchased, internally produced, transferred, or capture-based tuna stock entering the declared aquaculture route. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured count, mass where measurable, life stage, accepted quantity, capture or supplier origin, and transfer loss entering hatchery, grow-out, or fattening"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
@@ -248,14 +248,14 @@ process_inventory:
           flow_ref:
             uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
           property_unit: "Mass, volume, fuel, or energy / kg, m3, L, MJ, or kWh"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured or allocated water, oxygen, vessel fuel, towing, transport, anesthetic, transfer equipment, and handling inputs by stocking event"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per stocking event and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
@@ -279,14 +279,14 @@ process_inventory:
           flow_ref:
             uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
           property_unit: "Mass or count / kg or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per stocking event and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured mortality count, mortality mass where available, rejected stock, residue mass, disposal route, and recovery route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per stocking event and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mortality_residue_and_escape_records
@@ -311,14 +311,14 @@ process_inventory:
           flow_ref:
             uuid: "20aa3377-d508-4626-bddd-867de01d7ba7"
           property_unit: "Mass or count with mean size / kg or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — accepted stock entering controlled grow-out or fattening."
           amount:
             expression: "calculated accepted stock after capture, receipt, transport, acclimation, grading, and transfer losses"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "accepted stock entering controlled grow-out or fattening"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
@@ -347,14 +347,14 @@ process_inventory:
           flow_ref:
             uuid: "20aa3377-d508-4626-bddd-867de01d7ba7"
           property_unit: "Mass or count / kg or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "accepted stock allocated to each cage, tank, net pen, or site with stocking date, mean mass, count, and biomass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_stock_origin_capture_transfer_and_stocking_records
@@ -377,14 +377,14 @@ process_inventory:
           flow_ref:
             uuid: "40685ba7-0e7f-41bc-92b0-cec9e6696f19"
           property_unit: "Mass, volume, active ingredient, or dose / kg, L, g active ingredient, or dose"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured formulated feed, fresh bait, frozen bait, live feed, medicated feed, additives, feeding losses, and supplier or bait species basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_feed_bait_and_feed_composition_records
@@ -409,14 +409,14 @@ process_inventory:
           flow_ref:
             uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
           property_unit: "Mass, volume, energy, fuel, item count, length, or service quantity / kg, m3, kWh, L, MJ, item, m, or service unit"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per culture unit and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured or allocated water where controlled, electricity, vessel fuel, cage materials, net cleaning, monitoring, oxygenation, farm servicing, and maintenance inputs"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per culture unit and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_energy_vessel_cage_and_site_records
@@ -440,14 +440,14 @@ process_inventory:
           flow_ref:
             uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
           property_unit: "Mass or count / kg or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured mortality count and mass, feed residue, sludge or organic residue, escape count where applicable, fate, disposal route, recovery route, and receiving environment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per grow-out or fattening batch and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mortality_residue_and_escape_records
@@ -473,14 +473,14 @@ process_inventory:
           flow_ref:
             uuid: "2d170776-6886-4a54-9341-ee064d0f182a"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — harvest-size biomass entering final handling."
           amount:
             expression: "calculated harvest-size live biomass after stocking, growth, feed or bait inputs, mortalities, escapes, and grading"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "harvest-size biomass entering final handling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_harvest_product_packout_records
@@ -509,14 +509,14 @@ process_inventory:
           flow_ref:
             uuid: "2d170776-6886-4a54-9341-ee064d0f182a"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured harvested biomass entering grading, bleeding, live holding, chilling, packing, or dispatch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_harvest_product_packout_records
@@ -539,13 +539,13 @@ process_inventory:
           flow_ref:
             uuid: "7336a8ee-9e4d-49a6-9fe5-ce285f613245"
           property_unit: "Mass, volume, energy, or item count / kg, m3, kWh, or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured packaging, ice, chilling, washing, live-holding oxygen, electricity, refrigerant service, and dispatch preparation quantities"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -570,13 +570,13 @@ process_inventory:
           flow_ref:
             uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
           property_unit: "Mass or volume / kg or m3"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured rejected fish, handling losses, bleed water, wastewater, packaging waste, residue mass, disposal route, recovery route, and receiving environment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -602,13 +602,13 @@ process_inventory:
           flow_ref:
             uuid: "2d170776-6886-4a54-9341-ee064d0f182a"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Output measurement — fixed reference output after declared grading, chilling, drainage, packaging tare exclusion, and product-form normalization."
           amount:
-            expression: "fixed reference output after declared grading, chilling, drainage, packaging tare exclusion, and product-form normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -637,13 +637,13 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Fuel, energy, mass, or transport service / L, MJ, kWh, kg, or tonne-km"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg delivered reference product or tonne-km."
           amount:
             expression: "include only when the declared reference flow is delivered beyond the farm, harvest, dispatch, or packhouse gate; record distance, mode, load factor, temperature control, live-holding condition, and return logistics where relevant"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg delivered reference product or tonne-km"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "collected_record"
@@ -677,7 +677,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "delivered reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -720,84 +720,84 @@ dataset_production:
       flow_role: "biological stock, capture-based stock, transfer, accepted stocking"
       record_type: "hatchery record, supplier invoice, capture log, permit, transfer log, stocking log, mortality log"
       raw_fields: "species, origin, capture area, permit, supplier, life stage, count, mean mass, total mass, transfer route, stocking date, cage or tank, accepted count, accepted mass, transfer mortality"
-      collection_method: "batch records reconciled to cage or tank inventory"
+      collection_method: "batch records reconciled to cage or tank inventory. reconcile source stock plus transfers minus mortalities and rejects to accepted stocked biomass; normalize to marketable output"
       unit: "kg, item, date, permit id"
       frequency: "each stocking event"
       temporal_coverage: "full reporting period or production campaign"
       site_scope: "hatchery, supplier, capture vessel, transfer route, cage, tank, or farm site"
-      aggregation_rule: "reconcile source stock plus transfers minus mortalities and rejects to accepted stocked biomass; normalize to marketable output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier documents, permits, transfer logs, cage inventory, mortality records, and manager sign-off"
     - protocol_id: cp_feed_bait_and_feed_composition_records
       process_id: "growout_fattening_and_husbandry"
       flow_role: "feed, fresh bait, formulated feed, additives, feeding losses"
       record_type: "feed invoice, feed log, bait purchase, bait species log, formulation sheet, feeding record"
       raw_fields: "feed or bait type, supplier, species, mass, dry/wet/as-fed basis, moisture, feeding date, cage or lot, uneaten feed, additive or medication, marine ingredient disclosure"
-      collection_method: "weigh tickets, supplier declarations, feed-system records, and stockkeeper logs"
+      collection_method: "weigh tickets, supplier declarations, feed-system records, and stockkeeper logs. sum feed or bait mass by batch and basis; convert only with moisture or supplier evidence; normalize to marketable output"
       unit: "kg, %, dose, date"
       frequency: "each feed delivery and feeding period"
       temporal_coverage: "full grow-out or fattening campaign"
       site_scope: "each cage, tank, site, and feed supplier"
-      aggregation_rule: "sum feed or bait mass by batch and basis; convert only with moisture or supplier evidence; normalize to marketable output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices, feed declarations, feed logs, formulation sheets, and reconciliation to inventory"
     - protocol_id: cp_water_energy_vessel_cage_and_site_records
       process_id: "growout_fattening_and_husbandry_stock_capture_hatchery_transfer_and_stocking"
       flow_role: "water, oxygen, electricity, fuel, vessel service, cage materials, site service"
       record_type: "meter log, fuel invoice, vessel log, oxygen log, cage maintenance log, net cleaning log, service invoice"
       raw_fields: "electricity, fuel, oxygen, water, vessel hours, distance, cage, net, anchor, float, cleaning, maintenance, allocation driver, site and batch"
-      collection_method: "metered records, invoices, vessel logs, and maintenance records"
+      collection_method: "metered records, invoices, vessel logs, and maintenance records. allocate shared records by direct meter, operation log, biomass-time, cage-time, or declared physical driver"
       unit: "kWh, L, MJ, kg, m3, item, m, h, tonne-km"
       frequency: "monthly and each major operation"
       temporal_coverage: "full reporting period or campaign"
       site_scope: "farm site, vessel, cage, tank, hatchery, or delivery route"
-      aggregation_rule: "allocate shared records by direct meter, operation log, biomass-time, cage-time, or declared physical driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter readings, invoices, service logs, allocation worksheet, and calibration records where relevant"
     - protocol_id: cp_mortality_residue_and_escape_records
       process_id: "stock_capture_hatchery_transfer_and_stocking_growout_fattening_and_husbandry_harvest_live_holding_chilling_and_packout"
       flow_role: "mortalities, rejected stock, residue, uneaten feed, sludge, escapes, wastewater"
       record_type: "mortality log, escape report, residue log, wastewater record, disposal note"
       raw_fields: "date, species, count, mass, cause, cage or tank, fate, disposal route, recovery route, escape count, corrective action, receiving environment"
-      collection_method: "daily husbandry records, incident reports, waste tickets, and treatment records"
+      collection_method: "daily husbandry records, incident reports, waste tickets, and treatment records. sum and classify by fate; reconcile stock balance and product mass; normalize to reference output"
       unit: "kg, item, m3, date"
       frequency: "each event and monthly reconciliation"
       temporal_coverage: "full reporting period or campaign"
       site_scope: "cage, tank, transfer route, harvest area, packhouse, or waste route"
-      aggregation_rule: "sum and classify by fate; reconcile stock balance and product mass; normalize to reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "mortality records, waste transfer notes, escape incident files, treatment records, and supervisor review"
     - protocol_id: cp_harvest_product_packout_records
       process_id: "growout_fattening_and_husbandry_harvest_live_holding_chilling_and_packout"
       flow_role: "harvest biomass, grading, product form, marketable output"
       record_type: "harvest log, grading sheet, packout record, sales note, scale ticket"
       raw_fields: "harvest date, species, cage or tank, live mass, product form, count, size grade, bleeding or gutting status, chilled or live state, rejected mass, marketable mass, destination"
-      collection_method: "calibrated scales, grading records, sales records, and packhouse reconciliation"
+      collection_method: "calibrated scales, grading records, sales records, and packhouse reconciliation. reconcile harvested biomass plus purchases minus rejects and residues to marketable output; normalize all flows to 1 kg reference product"
       unit: "kg, item, grade, date"
       frequency: "each harvest and packing lot"
       temporal_coverage: "full reporting period or campaign"
       site_scope: "harvest site, live-holding unit, packhouse, or dispatch gate"
-      aggregation_rule: "reconcile harvested biomass plus purchases minus rejects and residues to marketable output; normalize all flows to 1 kg reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, harvest sheets, packout records, dispatch records, and sales reconciliation"
     - protocol_id: cp_packaging_ice_chilling_and_dispatch_records
       process_id: "harvest_live_holding_chilling_and_packout"
       flow_role: "packaging, ice, live holding, chilling, washing, refrigerant service"
       record_type: "packaging invoice, ice log, temperature log, water meter, oxygen log, refrigerant service record, dispatch sheet"
       raw_fields: "packaging material, item count, tare, ice mass, oxygen, water, electricity, refrigerant service, temperature, holding time, lot, destination"
-      collection_method: "invoices, meters, temperature records, and dispatch records"
+      collection_method: "invoices, meters, temperature records, and dispatch records. allocate to product lots by measured lot, package count, product mass, holding time, or temperature-control zone"
       unit: "kg, item, m3, kWh, deg C, h"
       frequency: "each packing lot and monthly reconciliation"
       temporal_coverage: "harvest, holding, packing, and dispatch period"
       site_scope: "packhouse, live-holding unit, cold room, dispatch gate"
-      aggregation_rule: "allocate to product lots by measured lot, package count, product mass, holding time, or temperature-control zone"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices, temperature logs, calibration records, dispatch sheets, and operator review"
     - protocol_id: cp_delivery_records
       process_id: "delivery_to_declared_gate"
       flow_role: "delivered product, transport energy, live or chilled delivery condition"
       record_type: "delivery note, transport invoice, fuel record, route plan, temperature or live-holding log"
       raw_fields: "origin, destination, distance, mode, load mass, fuel, electricity, ice, oxygen, temperature, live-holding duration, return logistics"
-      collection_method: "carrier documents, vehicle logs, meter records, and dispatch reconciliation"
+      collection_method: "carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant"
       unit: "kg, km, tonne-km, L, kWh, h, deg C"
       frequency: "each delivery route"
       temporal_coverage: "delivery period in declared scope"
       site_scope: "delivery route, vehicle, vessel, or carrier"
-      aggregation_rule: "calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "carrier invoice, route record, temperature log, and dispatch sign-off"
   calculation_rules:
     - id: normalize_to_reference_product
@@ -870,6 +870,23 @@ dataset_production:
       output: "tonne-km and delivered product inventory"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and biological stock"
@@ -963,18 +980,18 @@ data_sources:
     used_for: "normalization, allocation, stock balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:114d502b683c01b53b0d9cae7bb77dc2cd27c10055ba64fe63ae6b359713607f"
+  source_sha256: "sha256:ac5d93199f938b759a70e726cebd82622e7b0ebbe938f7ccee179e1c3ea41235"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_11132"
+    - unit_id: "normative_11136"
       family: "system_boundary"
       span:
         start:
-          offset: 11132
+          offset: 11136
           line: 79
           column: 1
         end:
-          offset: 14220
+          offset: 14224
           line: 101
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary covers foreground-controlled farmed tuna-category production to the declared farm, harvest, packhouse, dispatch, or delivery gate:\n\n1. Broodstock, egg, larval, juvenile, or supplier stock sourcing for full-cycle aquaculture where present, or capture-based wild juvenile or subadult stock capture, purchase, transfer, and stocking when the aquaculture route depends on wild stock.\n2. Controlled grow-out, ranching, or fattening husbandry, including stocking, feeding with fresh bait or formulated feed, water control where relevant, cage or net-pen operation, vessel servicing, aeration or oxygenation where relevant, health management, welfare handling, escape prevention, mortalities, residue management, and directly controlled maintenance.\n3. Harvest, grading, stunning or bleeding where performed, washing, live holding, chilling, packaging, and declared gate release.\n4. Delivery to the declared gate when the reference flow is delivered product rather than farm, harvest, dispatch, or packhouse gate product.\n\nCapital goods and long-lived infrastructure are included only when the declared data package scope requires them. Purchased juveniles, captured stock, feed, bait, packaging, ice, oxygen, electricity, fuel, chemicals, health treatments, cage materials, and vessel services require upstream datasets unless the same operator controls and reports their production in the foreground package.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | declared_hatchery_supplier_or_capture_based_stocking_event |\n| starting_condition_role | aquaculture_stock_identity_and_biological_starting_condition |\n| product_classification_scope | current CPC 3.0 product category `04252`, `Farmed tunas, skipjack or stripe-bellied bonito, live, fresh or chilled` |\n| recursive_input_rule | farmed tuna broodstock, eggs, larvae, juveniles, or supplier stock used to produce market product are recorded as declared biological starting conditions with supplier, hatchery, farm, source, life-stage, capture-based status, and health disclosure, not recursively as finished reference product output |\n| upstream_dataset_requirement | hatchery, supplier, juvenile, capture-based stocking, feed, bait, or service dataset, or documented source, species, batch, count or mass, life stage, capture or supplier permit, transfer loss, health or biosecurity status, and certification or permit evidence |\n| disclosure | disclose species, culture route, biological starting condition, farmed production evidence, capture area and permit where capture-based, stocking density or biomass, cage or tank system, feed or bait regime, feed supplier and feed basis, marine ingredient or bait species where available, water source and temperature where controlled, dissolved oxygen and salinity where relevant, vessel fuel and farm servicing, health treatments, welfare handling, mortality and escape records, harvest and holding conditions, product form, packaging state, declared gate, and unresolved Tiangong UUID substitutions |\n\n"
@@ -994,11 +1011,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 11132
+              offset: 11136
               line: 79
               column: 1
             end:
-              offset: 11153
+              offset: 11157
               line: 79
               column: 22
           text: "## 5. System Boundary"
@@ -1014,16 +1031,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36725"
+    - unit_id: "normative_37287"
       family: "allocation"
       span:
         start:
-          offset: 36725
-          line: 495
+          offset: 37287
+          line: 523
           column: 1
         end:
-          offset: 38605
-          line: 504
+          offset: 39167
+          line: 532
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable live, fresh, or chilled farmed tuna output | Treat the declared reference product as the single reference product unless roe, offal, mortalities, residues, or processing outputs are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `capture_based_stock_boundary` | capture-based aquaculture routes | Do not allocate away wild stock capture, transfer losses, or mortality by excluding them from the foreground package. Assign them to the aquaculture product unless a reviewed upstream wild-stock dataset and allocation rule are declared. | stock capture or purchase records, transfer loss, accepted stocked biomass, discarded or dead stock, and permit evidence | `fao-capture-based-aquaculture-guidelines-2011` |\n| `shared_site_and_cage_allocation` | multi-species, multi-lot, or shared-service farms | Allocate shared electricity, vessel fuel, oxygen, site service, net cleaning, and holding infrastructure by measured meter, batch log, biomass-time, cage-time, or another declared physical driver before economic allocation. | meters, service logs, cage or tank occupancy, biomass-time, harvest mass, and allocation driver | `asc-farm-standard-2025` |\n| `packaging_and_delivery_allocation` | mixed-product packing or delivery | Allocate packaging, ice, live-holding, refrigeration, and delivery loads by measured product mass, package count, pallet, trip, temperature-control zone, or tonne-km as applicable. | dispatch records, package counts, load mass, distance, temperature condition, and return logistics | `codex-cxc-52-2003` |\n\n"
       headings:
@@ -1042,12 +1059,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36725
-              line: 495
+              offset: 37287
+              line: 523
               column: 1
             end:
-              offset: 36765
-              line: 495
+              offset: 37327
+              line: 523
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1062,16 +1079,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49574"
+    - unit_id: "normative_51182"
       family: "validation"
       span:
         start:
-          offset: 49574
-          line: 540
+          offset: 51182
+          line: 570
           column: 1
         end:
-          offset: 51252
-          line: 552
+          offset: 52860
+          line: 582
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `2d170776-6886-4a54-9341-ee064d0f182a` unless a more specific Tiangong farmed tuna-category product flow is documented. | error | Reference flow must use the farmed tunas, skipjack, or stripe-bellied bonito product identity or document a reviewed replacement. |\n| `val_not_wild_only` | Dataset has controlled aquaculture, ranching, or fattening evidence beyond wild capture and post-capture handling. | error | Wild capture only belongs under the wild tuna PCR, not this farmed product PCR. |\n| `val_capture_based_stock_trace` | Capture-based routes include capture or supplier origin, permit or legal evidence, transfer, stocking, mortality, and harvest reconciliation. | error | Capture-based aquaculture route is missing required stock traceability evidence. |\n| `val_mass_basis` | Product mass basis is declared as live, fresh, chilled, gutted, bled, drained, ice-excluded, or another stated product basis. | error | Product mass basis is missing or ambiguous. |\n| `val_feed_bait_basis` | Feed or bait rows distinguish dry, wet, fresh, frozen, live, thawed, medicated, or declared feed basis. | warning | Feed or bait basis should be declared before comparing or normalizing inputs. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -1090,12 +1107,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49574
-              line: 540
+              offset: 51182
+              line: 570
               column: 1
             end:
-              offset: 49596
-              line: 540
+              offset: 51204
+              line: 570
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1114,259 +1131,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_11132"
+      unit_id: "normative_11136"
       source_span:
         start:
-          offset: 11308
+          offset: 11312
           line: 83
           column: 1
         end:
-          offset: 11555
+          offset: 11559
           line: 83
           column: 248
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_11132"
+      unit_id: "normative_11136"
       source_span:
         start:
-          offset: 11556
+          offset: 11560
           line: 84
           column: 1
         end:
-          offset: 11918
+          offset: 11922
           line: 84
           column: 363
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_11132"
+      unit_id: "normative_11136"
       source_span:
         start:
-          offset: 11919
+          offset: 11923
           line: 85
           column: 1
         end:
-          offset: 12048
+          offset: 12052
           line: 85
           column: 130
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_11132"
+      unit_id: "normative_11136"
       source_span:
         start:
-          offset: 12049
+          offset: 12053
           line: 86
           column: 1
         end:
-          offset: 12190
+          offset: 12194
           line: 86
           column: 142
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_11132"
+      unit_id: "normative_11136"
       source_span:
         start:
-          offset: 12192
+          offset: 12196
           line: 88
           column: 1
         end:
-          offset: 12579
+          offset: 12583
           line: 88
           column: 388
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36725"
+      unit_id: "normative_37287"
       source_span:
         start:
-          offset: 36862
-          line: 499
+          offset: 37424
+          line: 527
           column: 1
         end:
-          offset: 37298
-          line: 499
+          offset: 37860
+          line: 527
           column: 437
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36725"
+      unit_id: "normative_37287"
       source_span:
         start:
-          offset: 37299
-          line: 500
+          offset: 37861
+          line: 528
           column: 1
         end:
-          offset: 37780
-          line: 500
+          offset: 38342
+          line: 528
           column: 482
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36725"
+      unit_id: "normative_37287"
       source_span:
         start:
-          offset: 37781
-          line: 501
+          offset: 38343
+          line: 529
           column: 1
         end:
-          offset: 38221
-          line: 501
+          offset: 38783
+          line: 529
           column: 441
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_36725"
+      unit_id: "normative_37287"
       source_span:
         start:
-          offset: 38222
-          line: 502
+          offset: 38784
+          line: 530
           column: 1
         end:
-          offset: 38603
-          line: 502
+          offset: 39165
+          line: 530
           column: 382
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 49672
-          line: 544
+          offset: 51280
+          line: 574
           column: 1
         end:
-          offset: 49998
-          line: 544
+          offset: 51606
+          line: 574
           column: 327
     - pointer: "/validation_rules/1"
       rule_id: "val_not_wild_only"
       identity_kind: "explicit"
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 49999
-          line: 545
+          offset: 51607
+          line: 575
           column: 1
         end:
-          offset: 50229
-          line: 545
+          offset: 51837
+          line: 575
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "val_capture_based_stock_trace"
       identity_kind: "explicit"
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 50230
-          line: 546
+          offset: 51838
+          line: 576
           column: 1
         end:
-          offset: 50500
-          line: 546
+          offset: 52108
+          line: 576
           column: 271
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 50501
-          line: 547
+          offset: 52109
+          line: 577
           column: 1
         end:
-          offset: 50703
-          line: 547
+          offset: 52311
+          line: 577
           column: 203
     - pointer: "/validation_rules/4"
       rule_id: "val_feed_bait_basis"
       identity_kind: "explicit"
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 50704
-          line: 548
+          offset: 52312
+          line: 578
           column: 1
         end:
-          offset: 50925
-          line: 548
+          offset: 52533
+          line: 578
           column: 222
     - pointer: "/validation_rules/5"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 50926
-          line: 549
+          offset: 52534
+          line: 579
           column: 1
         end:
-          offset: 51073
-          line: 549
+          offset: 52681
+          line: 579
           column: 148
     - pointer: "/validation_rules/6"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 51074
-          line: 550
+          offset: 52682
+          line: 580
           column: 1
         end:
-          offset: 51250
-          line: 550
+          offset: 52858
+          line: 580
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_11132"
+      unit_id: "normative_11136"
       source_span:
         start:
-          offset: 11132
+          offset: 11136
           line: 79
           column: 1
         end:
-          offset: 11153
+          offset: 11157
           line: 79
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_11132"
+      unit_id: "normative_11136"
       source_span:
         start:
-          offset: 12607
+          offset: 12611
           line: 92
           column: 1
         end:
-          offset: 14218
+          offset: 14222
           line: 99
           column: 619
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36725"
+      unit_id: "normative_37287"
       source_span:
         start:
-          offset: 36725
-          line: 495
+          offset: 37287
+          line: 523
           column: 1
         end:
-          offset: 36765
-          line: 495
+          offset: 37327
+          line: 523
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49574"
+      unit_id: "normative_51182"
       source_span:
         start:
-          offset: 49574
-          line: 540
+          offset: 51182
+          line: 570
           column: 1
         end:
-          offset: 49596
-          line: 540
+          offset: 51204
+          line: 570
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1375,5 +1392,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:114d502b683c01b53b0d9cae7bb77dc2cd27c10055ba64fe63ae6b359713607f"
-  generated_content_sha256: "sha256:64c3b784dfd75931c82510380e27842dfa9c4ae8df24e7dd80742e60fc37a1fc"
+    sha256: "sha256:ac5d93199f938b759a70e726cebd82622e7b0ebbe938f7ccee179e1c3ea41235"
+  generated_content_sha256: "sha256:1264686a3eeda91dceb62702cd6c131887414c0ec14d863c5bed9b6b9e77bf18"

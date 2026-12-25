@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 调湿净生丝，不含包装 |
 | How well | 满足声明合同或标准中的蚕种/纤维类型、名义线密度、包装形态、质量等级和检验方法、适用的疵点/匀度类别以及丝胶或煮练减量状态 |
 | How long or cycle | 缫丝厂门口的一个生产批次；该中间产品不赋予使用寿命 |
-| reference_flow_link | 功能单位由按声明商业含水基准计的恰好 1 kg 天工 Raw Silk 产品流实现 |
+| reference_flow_link | `reference_raw_silk` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 调湿净生丝（未加捻） |
+| 参考数量 | 1 |
 | 参考产品流 | 生丝 `343df125-d682-4ffa-8829-5fbc785bdbc9` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 蚕种或商业纤维类型；桑蚕或非桑蚕路线；鲜茧或干燥/杀蛹蚕茧起始状态；手工、坐缫、多绪、半自动或自动缫丝技术；直接或间接缫丝；是否复摇；包装形态；名义线密度及单位；质量等级和检验方法；丝胶/煮练减量状态；约定商业回潮率或干质量换算；地域；参考年份；分配方法 |
 
 构建前景数据包时，所有必需限定信息均须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。天工身份不得被解释为补足任何缺失限定信息。
+
+产品及交付条件　功能单位由按声明商业含水基准计的恰好 1 kg 天工 Raw Silk 产品流实现
+
+计量口径　1 kg 调湿净生丝（未加捻）
 
 ## 4. 计量与单位规则
 
@@ -116,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_receipt`
@@ -147,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_receipt`
@@ -178,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_receipt`
@@ -200,7 +204,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_receipt`
@@ -222,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_receipt`
@@ -263,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_receipt`
@@ -287,7 +291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_receipt`
@@ -317,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_receipt`
@@ -357,7 +361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -379,7 +383,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -401,7 +405,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -423,7 +427,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -452,7 +456,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -481,7 +485,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -510,7 +514,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -551,7 +555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -573,7 +577,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -595,7 +599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -619,7 +623,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -649,7 +653,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cocoon_drying`
@@ -681,7 +685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -710,7 +714,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -739,7 +743,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -768,7 +772,7 @@ sync_with: pcr.en-US.md
 - 数量规则：二氧化氮质量实测值、以二氧化氮当量表示的氮氧化物实测值，或原子活动量乘以单独识别的现行二氧化氮当量因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -797,7 +801,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -826,7 +830,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cocoon_drying`
@@ -861,7 +865,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -892,7 +896,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -923,7 +927,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -945,7 +949,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -967,7 +971,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -997,7 +1001,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1026,7 +1030,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1055,7 +1059,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1085,7 +1089,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1114,7 +1118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1143,7 +1147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1172,7 +1176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1201,7 +1205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1231,7 +1235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1261,7 +1265,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1303,7 +1307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1324,7 +1328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1346,7 +1350,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1376,7 +1380,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1398,7 +1402,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1420,7 +1424,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1444,7 +1448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1474,7 +1478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1504,7 +1508,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooking_reeling`
@@ -1536,7 +1540,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1565,7 +1569,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1594,7 +1598,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1623,7 +1627,7 @@ sync_with: pcr.en-US.md
 - 数量规则：二氧化氮质量实测值、以二氧化氮当量表示的氮氧化物实测值，或原子活动量乘以单独识别的现行二氧化氮当量因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1652,7 +1656,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1681,7 +1685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cooking_reeling`
@@ -1716,7 +1720,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rereeling`
@@ -1737,7 +1741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rereeling`
@@ -1759,7 +1763,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rereeling`
@@ -1789,7 +1793,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rereeling`
@@ -1818,7 +1822,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rereeling`
@@ -1859,7 +1863,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rereeling`
@@ -1882,7 +1886,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rereeling`
@@ -1912,7 +1916,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rereeling`
@@ -1952,7 +1956,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -1973,7 +1977,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -2002,7 +2006,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -2031,7 +2035,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -2060,7 +2064,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -2092,16 +2096,18 @@ sync_with: pcr.en-US.md
 
 适用条件：仅在该具名材料或操作适用时。
 
+产出计量　按声明含水基准恰好 1 kg 调湿净生丝。
+
 - 流名称：调湿生丝（未加捻）
 - 方向：输出（`outputs`）
 - 流类型：产品流（`product`）
 - 选定流：生丝 `343df125-d682-4ffa-8829-5fbc785bdbc9`
 - UUID 状态：confirmed — 2026-08-12 经 flow-hybrid-search 命中并由天工 flow get 直读核验：state_code=100、Product flow、Mass / kg、版本 01.01.001
 - 流属性/单位：Mass / kg
-- 数量规则：按声明含水基准恰好 1 kg 调湿净生丝
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_release_testing`
@@ -2124,7 +2130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -2154,7 +2160,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -2183,7 +2189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_testing`
@@ -2222,7 +2228,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_management`
@@ -2252,7 +2258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_management`
@@ -2282,7 +2288,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_management`
@@ -2312,7 +2318,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_management`
@@ -2344,7 +2350,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2374,7 +2380,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2412,7 +2418,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residual_management`
@@ -2436,7 +2442,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按同质路线和批次计量；不得与其他行合并
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2468,7 +2474,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2498,7 +2504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2528,7 +2534,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2558,7 +2564,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2588,7 +2594,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测值，或原子活动量乘以单独识别的现行因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 同一路线调湿净生丝
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residual_management`
@@ -2618,16 +2624,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cocoon_receipt` | `cocoon_receipt_preparation` | 各具名蚕茧、接收副产品/废物、电力 | 秤单、供应商批次、检验、表计 | gross_mass; tare; net_mass; fresh_or_dried; moisture; species; supplier; origin; accepted_mass; each_named_reject; electricity | 逐批校准称量、检验与计量 | kg; percent; kWh | 每批；电力至少每月 | 连续生产至少 12 个代表月，季节生产覆盖全部代表批次 | 各缫丝厂及供应商-产地组分开 | 仅在同质路线内求和并归一化 | 秤校准、供应商记录、含水率方法、批次对账、表计证据 |
-| `cp_cocoon_drying` | `cocoon_stifling_drying` | 各具名鲜/干茧、各原子能源载体、每种废物和每种排放 | 批次表、表计、燃料领用、含水率试验 | species; fresh_mass; dried_mass; moisture; dryer_type; runtime; each_fuel; electricity; each_waste; each_pollutant | 批次称量、含水率试验、表计或燃料平衡 | kg; percent; m3; kWh | 每批；能源至少每日 | 完整干燥季 | 每台干燥机与场址分开 | 逐载体、逐蚕种归一化 | 校准、发票、批次日志、排放因子来源 |
-| `cp_cooking_reeling` | `cocoon_cooking_reeling` | 各具名蚕茧、水、每种能源/助剂、生丝、各副产品/废物/污染物 | 批次/机台表、表计、投料、称量、实验室与排水记录 | cocoon_species_and_condition; machine; water; each_energy_carrier; each_chemical; raw_silk; each_pupae; each_byproduct; each_waste; each_pollutant | 每批或班次计量，保留路线身份 | kg; m3; MJ; kWh; Nm3; concentration | 每批/班次；按许可或控制频率监测排水 | 至少 12 个代表月或完整季节 | 场址、水系统、缫丝技术分开 | 路线内闭合水和质量平衡后归一化 | 校准、生产日志、实验室 QA、发票、样品监管链 |
-| `cp_rereeling` | `raw_silk_rereeling_finishing` | 生丝、水、乳化油、电力、蒸汽、废水和不合格丝 | 批次表、秤、表计、投料和废品记录 | input_mass; package_in; water; emulsified_oil; electricity; steam; output_mass; package_out; wastewater; reject_mass | 批次称量与计量 | kg; kWh; MJ | 每批 | 报告期全部复摇批次 | 各产线和路线分开 | 按同一含水基准归一化 | 校准、批次追溯、投料记录 |
-| `cp_release_testing` | `conditioning_testing_packing` | 调湿质量、线密度、疵点/匀度、每种包装、每种废物、电力 | 检验证书、调湿日志、秤、烘箱、包装 BOM、表计 | lot; gross; tare; dry_mass_or_moisture; regain; conditioning; linear_density; quality_result; carton; pe_film; pallet; electricity; each_waste | 按声明合同或标准，校准设备 | kg; percent; dtex or denier; kWh | 每个放行批次 | 报告期全部放行批次 | 规格与路线分开 | 计算调湿净质量，仅汇总同质合格批次 | 方法版本、证书、校准、原始观测、抽样记录 |
-| `cp_residual_management` | `onsite_wastewater_treatment` | 两种具名废水、各处理化学品、电力、回用水、污泥和各水污染物 | 处理日志、表计、秤、实验室数据 | each_wastewater; flow; each_chemical; electricity; reclaimed_water; sludge; discharge; COD; TN; TP; suspended_solids | 产生过程与处理记录对账，按许可和工艺需求监测 | kg; m3; kWh; concentration | 流量连续/每日；化学指标按许可 | 含峰值季节的完整报告年 | 各处理线分开 | 按实测量和因果处理驱动分配 | 实验室 QA、表计校准、转移单、处理与排放记录 |
+| `cp_cocoon_receipt` | `cocoon_receipt_preparation` | 各具名蚕茧、接收副产品/废物、电力 | 秤单、供应商批次、检验、表计 | gross_mass; tare; net_mass; fresh_or_dried; moisture; species; supplier; origin; accepted_mass; each_named_reject; electricity | 逐批校准称量、检验与计量。仅在同质路线内求和并归一化 | kg; percent; kWh | 每批；电力至少每月 | 连续生产至少 12 个代表月，季节生产覆盖全部代表批次 | 各缫丝厂及供应商-产地组分开 | 每 1 kg 参考流 | 秤校准、供应商记录、含水率方法、批次对账、表计证据 |
+| `cp_cocoon_drying` | `cocoon_stifling_drying` | 各具名鲜/干茧、各原子能源载体、每种废物和每种排放 | 批次表、表计、燃料领用、含水率试验 | species; fresh_mass; dried_mass; moisture; dryer_type; runtime; each_fuel; electricity; each_waste; each_pollutant | 批次称量、含水率试验、表计或燃料平衡。逐载体、逐蚕种归一化 | kg; percent; m3; kWh | 每批；能源至少每日 | 完整干燥季 | 每台干燥机与场址分开 | 每 1 kg 参考流 | 校准、发票、批次日志、排放因子来源 |
+| `cp_cooking_reeling` | `cocoon_cooking_reeling` | 各具名蚕茧、水、每种能源/助剂、生丝、各副产品/废物/污染物 | 批次/机台表、表计、投料、称量、实验室与排水记录 | cocoon_species_and_condition; machine; water; each_energy_carrier; each_chemical; raw_silk; each_pupae; each_byproduct; each_waste; each_pollutant | 每批或班次计量，保留路线身份。路线内闭合水和质量平衡后归一化 | kg; m3; MJ; kWh; Nm3; concentration | 每批/班次；按许可或控制频率监测排水 | 至少 12 个代表月或完整季节 | 场址、水系统、缫丝技术分开 | 每 1 kg 参考流 | 校准、生产日志、实验室 QA、发票、样品监管链 |
+| `cp_rereeling` | `raw_silk_rereeling_finishing` | 生丝、水、乳化油、电力、蒸汽、废水和不合格丝 | 批次表、秤、表计、投料和废品记录 | input_mass; package_in; water; emulsified_oil; electricity; steam; output_mass; package_out; wastewater; reject_mass | 批次称量与计量。按同一含水基准归一化 | kg; kWh; MJ | 每批 | 报告期全部复摇批次 | 各产线和路线分开 | 每 1 kg 参考流 | 校准、批次追溯、投料记录 |
+| `cp_release_testing` | `conditioning_testing_packing` | 调湿质量、线密度、疵点/匀度、每种包装、每种废物、电力 | 检验证书、调湿日志、秤、烘箱、包装 BOM、表计 | lot; gross; tare; dry_mass_or_moisture; regain; conditioning; linear_density; quality_result; carton; pe_film; pallet; electricity; each_waste | 按声明合同或标准，校准设备。计算调湿净质量，仅汇总同质合格批次 | kg; percent; dtex or denier; kWh | 每个放行批次 | 报告期全部放行批次 | 规格与路线分开 | 每 1 kg 参考流 | 方法版本、证书、校准、原始观测、抽样记录 |
+| `cp_residual_management` | `onsite_wastewater_treatment` | 两种具名废水、各处理化学品、电力、回用水、污泥和各水污染物 | 处理日志、表计、秤、实验室数据 | each_wastewater; flow; each_chemical; electricity; reclaimed_water; sludge; discharge; COD; TN; TP; suspended_solids | 产生过程与处理记录对账，按许可和工艺需求监测。按实测量和因果处理驱动分配 | kg; m3; kWh; concentration | 流量连续/每日；化学指标按许可 | 含峰值季节的完整报告年 | 各处理线分开 | 每 1 kg 参考流 | 实验室 QA、表计校准、转移单、处理与排放记录 |
 
 ### 计算规则
 
